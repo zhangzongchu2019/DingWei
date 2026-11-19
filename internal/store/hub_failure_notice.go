@@ -152,12 +152,19 @@ func enqueueHubFailureNoticeTx(ctx context.Context, tx *sql.Tx, d model.SessionD
 	var senderSessionName = from[0]
 	var senderRoute subagent.DeliveryRoute
 	var routeRaw string
+	isSubAgentSource := strings.HasPrefix(d.SourceType, "session_inbound/subagent/")
 	err := tx.QueryRowContext(ctx, `SELECT route_json FROM session_delivery_sub_route WHERE delivery_id=?`, d.ID).Scan(&routeRaw)
 	if err == nil {
 		if err := json.Unmarshal([]byte(routeRaw), &senderRoute); err != nil {
 			return false, err
 		}
-		if senderRoute.From != nil {
+		if senderRoute.From == nil {
+			if isSubAgentSource {
+				// A child-origin delivery must keep its validated sender binding. Do
+				// not fall back to an endpoint that happens to use the child name.
+				return false, nil
+			}
+		} else {
 			scope := senderRoute.From
 			parsed, parseErr := subagent.Parse(scope.FullName, "")
 			if parseErr != nil || scope.RootID == "" || scope.NodeID == "" || scope.Generation < 1 || scope.FullName != from[0] || subagent.FullName(parsed.Root+"."+parsed.Owner, parsed.Path) != scope.FullName || !sameSubAgentPath(scope.Path, parsed.Path) {
@@ -172,7 +179,7 @@ func enqueueHubFailureNoticeTx(ctx context.Context, tx *sql.Tx, d model.SessionD
 		}
 	} else if err != sql.ErrNoRows {
 		return false, err
-	} else if strings.HasPrefix(d.SourceType, "session_inbound/subagent/") {
+	} else if isSubAgentSource {
 		parsed, parseErr := subagent.Parse(from[0], "")
 		if parseErr != nil || len(parsed.Path) > 0 {
 			// A child-origin delivery without its validated route is not safely routable.
