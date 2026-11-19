@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: C5A-001 范围与终态标记
-系统 SHALL 仅对「创建时刻严格早于该席运维提供的升级截止时刻 ∧ state∈｛admission_unknown，injected，delivered｝ ∧ archived_at IS NULL」的 session_delivery 行置终态 dead、last_error='archived_pre_upgrade'，并写 archived_at／archived_from（原 state）／archive_cutoff／archive_batch／archive_operator；MUST NOT 触碰截止时刻及之后创建的行、其他状态行或已归档行，MUST NOT 删除任何行。
+系统 SHALL 仅对「创建时刻严格早于该席升级截止时刻（该席 helper 升级 0.2.3.41 后首次连接时刻，读法与资格门见 C5A-002）∧ state∈｛admission_unknown，injected，delivered｝ ∧ archived_at IS NULL」的 session_delivery 行置终态 dead、last_error='archived_pre_upgrade'，并写 archived_at／archived_from（原 state）／archive_cutoff／archive_batch／archive_operator；MUST NOT 触碰截止时刻及之后创建的行、其他状态行或已归档行，MUST NOT 删除任何行。
 
 #### Scenario: C5A-S001 范围内归档
 - **WHEN** 某席截止时刻前创建的 admission_unknown／injected／delivered 行被运维 apply
@@ -12,7 +12,7 @@
 - **THEN** 该行不被归档，任何列不变
 
 ### Requirement: C5A-002 运维幂等执行
-系统 SHALL 仅允许 management 角色经 Console 执行归档；dry-run MUST 先出逐席清单与计数；apply MUST 带 expected_total，不符即整批中止；重复 apply 归档 0 行；每次 apply 写审计（actor、batch、cutoffs、逐席计数）。输入 cutoffs MUST 校验：可解析、过去时刻、席存在、无重复，违规整批拒绝。
+系统 SHALL 仅允许 management 角色经 Console 执行归档；dry-run MUST 先出逐席清单与计数（含该席 endpoint version、cutoff、来源）；apply MUST 带 expected_total，不符即整批中止；重复 apply 归档 0 行；每次 apply 写审计（actor、batch、逐席 cutoff／来源／endpoint version／计数）。cutoff SHALL 为该席 helper 升级 0.2.3.41 后首次连接时刻；输入 MUST 校验：可解析、过去时刻、席存在、无重复、来源∈｛helper_update_audit，ops_host_record｝，且该席 session_endpoint.version 逐字＝0.2.3.41（未升级席不执行）；helper_update_audit 源的时刻 MUST 服务端重读 confirmed 审计与 catalog 版本复核；违规整批拒绝。
 
 #### Scenario: C5A-S003 非管理拒绝
 - **WHEN** 非 management 角色调用 dry-run 或 apply
@@ -21,6 +21,14 @@
 #### Scenario: C5A-S004 幂等与护栏
 - **WHEN** 同一 cutoffs 重复 apply，或 apply 时 expected_total 与实算不符
 - **THEN** 前者归档 0 行并报告零，后者整批中止零变更
+
+#### Scenario: C5A-S011 未升级席位拒绝
+- **WHEN** dry-run 或 apply 的 cutoffs 含 session_endpoint.version 为空或不等于 0.2.3.41 的席位
+- **THEN** 整批拒绝并列违规席，零行变更
+
+#### Scenario: C5A-S012 时刻来源复核与留痕
+- **WHEN** helper_update_audit 源传入的 cutoff 与服务端重读的 confirmed 审计 ts 或 catalog 版本不符，或来源字段缺失／非法
+- **THEN** 整批拒绝零变更；合规 apply 的批次审计含逐席 cutoff、来源、endpoint version
 
 ### Requirement: C5A-003 不计状态栏不通知不重投
 归档件 SHALL 不计入状态栏 unknown：Hub 转发 helper 自报 inbox_lag 时按「该席归档 ID∩上报 deliveries map 中 unknown 件」扣减 dispatch_unknown_count 并从 map 过滤归档 ID；逐件状态查询对归档件返回 archived 阶段。归档 MUST NOT 触发失败通知（含追溯扫描），MUST NOT 被 claim、重投或续租。
