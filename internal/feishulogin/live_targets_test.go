@@ -53,7 +53,7 @@ func TestLiveTargetsManualIdentityStoreFailureIsTemporary(t *testing.T) {
 	f, s := liveFixture(t, false)
 	s.resolveErr = errors.New("identity PG unavailable")
 	_, err := f.handler.Start(context.Background(), StartRequest{ShortName: "mybot", TargetAgent: "Helper.zzc"})
-	if !errors.Is(err, ErrStateUnavailable) {
+	if !errors.Is(err, ErrConsentPolicyUnavailable) {
 		t.Fatalf("manual identity storage fault became invalid input or successful fallback: %v", err)
 	}
 	if f.issuer.calls != 0 {
