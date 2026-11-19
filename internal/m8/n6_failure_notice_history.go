@@ -78,8 +78,11 @@ func (h *Hub) projectFailureNoticeHistoryBatchAt(ctx context.Context, repo n6Fai
 		return err
 	}
 	for _, item := range items {
-		if err := h.projectFailureNoticeHistoryOne(ctx, item); err != nil {
-			class := n6HistoryProjectionErrorClass(err)
+		itemCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
+		projectErr := h.projectFailureNoticeHistoryOne(itemCtx, item)
+		cancel()
+		if projectErr != nil {
+			class := n6HistoryProjectionErrorClass(projectErr)
 			delay := n6HistoryRetryDelay(item.Attempts)
 			if retryErr := repo.RetryHubFailureNoticeView(ctx, item.NoticeID, class, now, delay); retryErr != nil {
 				log.Printf("n6_history_projection_gap error_class=retry_state_write_failed")

@@ -3254,13 +3254,15 @@
       return N6_FAILURE_DISMISS_PREFIX + encodeURIComponent(owner) + ':' + encodeURIComponent(session) + ':' + encodeURIComponent(id);
     }
     function n6FailureNoticeDismissed(id) {
-      if (n6FailureNoticeDismissedMemory.has(id)) return true;
+      const key = n6FailureDismissKey(id);
+      if (n6FailureNoticeDismissedMemory.has(key)) return true;
       try { return window.localStorage.getItem(n6FailureDismissKey(id)) === '1'; } catch (_) { return false; }
     }
     function dismissN6FailureNotice(id) {
       if (!id) return;
-      n6FailureNoticeDismissedMemory.add(id);
-      try { window.localStorage.setItem(n6FailureDismissKey(id), '1'); } catch (_) {}
+      const key = n6FailureDismissKey(id);
+      n6FailureNoticeDismissedMemory.add(key);
+      try { window.localStorage.setItem(key, '1'); } catch (_) {}
       if (n6FailureNoticeActive?.id === id) {
         n6FailureNoticeActive.node.remove();
         n6FailureNoticeActive = null;
@@ -3271,7 +3273,7 @@
       if (n6FailureNoticeActive) return;
       while (n6FailureNoticeQueue.length) {
         const item = n6FailureNoticeQueue.shift();
-        n6FailureNoticeQueued.delete(item.id);
+        n6FailureNoticeQueued.delete(item.key);
         if (n6FailureNoticeDismissed(item.id)) continue;
         const box = document.createElement('section');
         box.className = 'n6-failure-notice';
@@ -3290,7 +3292,7 @@
         source.textContent = '原投递 ID：' + String(item.event.data?.source_id || '');
         box.append(title, close, body, source);
         n6FailureNoticeRegion.replaceChildren(box);
-        n6FailureNoticeActive = { id: item.id, node: box };
+        n6FailureNoticeActive = { id: item.id, key: item.key, node: box };
         close.focus({ preventScroll: true });
         return;
       }
@@ -3298,9 +3300,10 @@
     }
     function showN6FailureNotice(ev) {
       const id = String(ev?.message_id || '');
-      if (!id || ev?.data?.code !== 'hub_failure_notice' || n6FailureNoticeDismissed(id) || n6FailureNoticeQueued.has(id)) return;
-      n6FailureNoticeQueued.add(id);
-      n6FailureNoticeQueue.push({ id, event: ev });
+      const key = id ? n6FailureDismissKey(id) : '';
+      if (!id || ev?.data?.code !== 'hub_failure_notice' || n6FailureNoticeDismissed(id) || n6FailureNoticeQueued.has(key)) return;
+      n6FailureNoticeQueued.add(key);
+      n6FailureNoticeQueue.push({ id, key, event: ev });
       showNextN6FailureNotice();
     }
     window.addEventListener('keydown', event => {
@@ -3310,8 +3313,8 @@
       }
     });
     window.addEventListener('storage', event => {
-      if (n6FailureNoticeActive && event.key === n6FailureDismissKey(n6FailureNoticeActive.id) && event.newValue === '1') {
-        n6FailureNoticeDismissedMemory.add(n6FailureNoticeActive.id);
+      if (n6FailureNoticeActive && event.key === n6FailureNoticeActive.key && event.newValue === '1') {
+        n6FailureNoticeDismissedMemory.add(event.key);
         n6FailureNoticeActive.node.remove();
         n6FailureNoticeActive = null;
         showNextN6FailureNotice();
