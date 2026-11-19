@@ -48,3 +48,21 @@ Both mutations were applied only to temporary working copies, logs were retained
 ## Evidence integrity and limits
 
 The initial failed store log is intentionally preserved alongside the corrected store log. `run-build-tests.log` likewise preserves the first failure caused by a stale renderer source-string assertion; `test_renderer_iter2.py` now asserts the notice-specific branch, and the final build log is green. Full browser coverage was run before the final store-only migration correction; renderer/test bytes were unchanged by that correction. No Hub deployment, main push, or release artifact was made.
+
+## Slice A F1 rework: verified subagent sender route
+
+The independent review found that `enqueueHubFailureNoticeTx` resolved only the envelope `From` endpoint. For child-agent deliveries, that address is not sufficient to recover the verified root/node route, so the delivery could become `dead` while no notice was queued. The fix is isolated from Slice B: it reads the persisted route associated with the source delivery, validates the complete root/node/generation/full-name/path binding, and stores that verified source identity in a dedicated route sidecar for the isolated notice queue. It does not infer a route by truncating a name or redirect to a current same-name endpoint. If a child sender has no valid persisted binding, resolution fails closed. Parent sender behavior is retained.
+
+The product change and regression tests are separate append-only commits. The SQLite regression exercises the validated route through ACK v2 terminal failure, confirms the root/node identity is retained for notice delivery, checks duplicate ACK idempotency, and adds a same-name endpoint collision so a current endpoint cannot substitute for the persisted child identity. A mutation that removes the persisted-route lookup makes the regression red at the business assertion (`notice=0` while the source delivery is dead and its ingress route remains present).
+
+F1-specific verification is recorded separately from the Slice B gates above; the Slice B m8 five-run results predate F1 and are not claimed as F1 verification.
+
+| F1 gate | Result |
+|---|---|
+| `go test ./internal/store -count=1` | PASS, rc=0; 85.383s |
+| `go test ./internal/store -run '^TestDeliveryACKV2SubAgentSenderNoticeRetainsVerifiedRoute$' -count=1 -v` | PASS; child root/node/generation and stable recipient route retained; duplicate ACK leaves exactly one notice and route |
+| `go test ./internal/m8 -run '^TestN6FailureNoticeHistoryAppendRetryAndStableLiveEvent$' -count=1 -v` | PASS |
+| F1 route-lookup mutation | Expected red, rc=1 at `child notice route missing`; delivery is dead with `session_unavailable`, notice count=0, persisted ingress route count=1 |
+| Isolated `scripts/run-build-tests.sh` | PASS, rc=0; `BUILD_TESTS_OK helper_profiles=2 python=27 shell=2`; inventory=97 |
+
+Raw logs: `evidence/f1-store-count1.log`, `evidence/f1-route-regression.log`, `evidence/f1-history-retry.log`, `evidence/f1-mutation-verified-route.log`, and `evidence/f1-run-build-tests.log`.

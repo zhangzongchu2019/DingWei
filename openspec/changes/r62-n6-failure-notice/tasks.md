@@ -21,6 +21,7 @@
 - [x] Slice B History projection: bounded leased retries use stable-ID `AppendIdempotent`; a History gap is logged with a fixed error class, and the live event is published only after durable History append.
 - [x] Slice B View notice: fixed notice renders in the Activity dock with a closable non-modal alert; owner/session/notice-ID dismissal survives History replay and cross-tab refresh without duplicate prompts.
 - [x] Slice B regression: real SQLite + History DB covers append failure, retry, lease reclaim/crash window, fixed payload, and no duplicate row; renderer regression covers close, duplicate live event, refresh/history replay, and positive delivery-ID exclusion.
+- [x] Slice A F1: resolve a subagent sender from the persisted, validated source-delivery route; preserve its root/node/generation identity in the isolated notice route record; fail closed if the persisted binding is absent or inconsistent. Regression covers dead-to-notice, duplicate ACK, and same-name endpoint collision.
 
 ## 交接记录
 

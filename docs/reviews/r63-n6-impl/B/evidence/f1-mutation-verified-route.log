@@ -1,0 +1,6 @@
+=== RUN   TestDeliveryACKV2SubAgentSenderNoticeRetainsVerifiedRoute
+    session_delivery_ack_test.go:217: child notice route missing: sql: no rows in result set state=dead error=session_unavailable source_type=session_inbound/subagent/d2f429864f91ae2c544bb4b6fac56bd336fcc1f50b7a6e1e6f4246f6ad54e024 notices=0 ingress_routes=1
+--- FAIL: TestDeliveryACKV2SubAgentSenderNoticeRetainsVerifiedRoute (0.15s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	0.155s
+FAIL
