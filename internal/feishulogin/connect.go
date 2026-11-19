@@ -52,6 +52,7 @@ button{margin-top:1.5rem;padding:.65rem 1.2rem}.hint{color:#52606d}.error{color:
 <body>
 <h1>接入外部 Agent</h1>
 <p class="hint">外部 Agent 名将为 短名_AG序号</p>
+<p class="hint">再次授权将复用原席位（保留编组与配对期限）。现有连接保持在线；同一席位最多 4 个并发连接，超出时最旧连接将被自动替换。同一席位的多个客户端共享一个收件箱、谁先取谁处理：消息由先响应的客户端租得，处理期间（最长约 5 秒）其他客户端暂看不到该条。</p>
 {{if .Error}}<p class="error" role="alert">{{.Error}}</p>{{end}}
 <form method="post" action="" autocomplete="off">
 <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
@@ -80,6 +81,7 @@ type connectPageData struct {
 	TargetAgent string
 	Error       string
 	Automatic   bool
+	ClientID    string
 }
 
 // ServeConnectPage renders the self-contained connection form on GET and
@@ -96,6 +98,17 @@ func (h *Handler) ServeConnectPage(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Allow", http.MethodGet+", "+http.MethodPost)
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 	}
+}
+
+// ServeConnectPageWithClient 由网关装配调用，绑定已验证的 OAuth client_id（仅审计）。
+// POST 路径的 client_id 取自渲染时已绑定入 CSRF state 的值，浏览器不可篡改。
+func (h *Handler) ServeConnectPageWithClient(w http.ResponseWriter, r *http.Request, clientID string) {
+	if r.Method == http.MethodGet {
+		setConnectPageHeaders(w.Header(), h.connectCSP)
+		h.renderConnectPage(w, r, http.StatusOK, connectPageData{AttemptID: r.URL.Query().Get("attempt_id"), ClientID: clientID})
+		return
+	}
+	h.ServeConnectPage(w, r)
 }
 
 func setConnectPageHeaders(header http.Header, csp string) {
@@ -132,6 +145,7 @@ func (h *Handler) postConnectPage(w http.ResponseWriter, r *http.Request) {
 	data := connectPageData{
 		AttemptID: attempt.Request.AttemptID, ShortName: r.PostForm.Get("short_name"),
 		TargetAgent: r.PostForm.Get("target_agent"),
+		ClientID: attempt.Request.ClientID,
 	}
 	if attempt.Request.Automatic {
 		data.Automatic = true
@@ -145,6 +159,7 @@ func (h *Handler) postConnectPage(w http.ResponseWriter, r *http.Request) {
 	}
 	started, err := h.Start(r.Context(), StartRequest{
 		ShortName: data.ShortName, TargetAgent: data.TargetAgent, AttemptID: data.AttemptID, Automatic: data.Automatic,
+		ClientID: data.ClientID,
 	})
 	if err != nil {
 		if !errors.Is(err, ErrInvalidStart) {
@@ -179,7 +194,7 @@ func (h *Handler) renderConnectPage(w http.ResponseWriter, r *http.Request, stat
 	attempt := LoginAttempt{
 		StateHash: hashState(token), Purpose: StatePurposeConnectForm,
 		AppID: h.appID, RedirectURI: h.redirectURI,
-		Request: IssueRequest{AttemptID: data.AttemptID, Automatic: data.Automatic, TargetAgent: data.TargetAgent}, CreatedAt: now, ExpiresAt: now.Add(h.stateTTL),
+		Request: IssueRequest{AttemptID: data.AttemptID, Automatic: data.Automatic, TargetAgent: data.TargetAgent, ClientID: data.ClientID}, CreatedAt: now, ExpiresAt: now.Add(h.stateTTL),
 	}
 	if err := h.states.Create(r.Context(), attempt); err != nil {
 		http.Error(w, "login unavailable", http.StatusInternalServerError)

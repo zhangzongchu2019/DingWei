@@ -35,6 +35,15 @@ func (s *Service) ExistingSeats(ctx context.Context, p extshared.Principal) ([]e
 }
 
 func (s *Service) Reauthenticate(ctx context.Context, p extshared.Principal, seatID string) (string, Seat, string, error) {
+	return s.reauthenticate(ctx, p, seatID, "")
+}
+
+// ReauthenticateWithClient 携带网关已验证的 OAuth client_id（仅审计 detail，不作安全边界）。
+func (s *Service) ReauthenticateWithClient(ctx context.Context, p extshared.Principal, seatID, clientID string) (string, Seat, string, error) {
+	return s.reauthenticate(ctx, p, seatID, clientID)
+}
+
+func (s *Service) reauthenticate(ctx context.Context, p extshared.Principal, seatID, clientID string) (string, Seat, string, error) {
 	var seat Seat
 	if s.Resource == "" || seatID == "" || !validPrincipal(p) || (extshared.SameTenantAdmission{}).Check(ctx, p, s.TenantKey) != nil {
 		return "", seat, "", extshared.ErrNotPermitted
@@ -65,10 +74,25 @@ func (s *Service) Reauthenticate(ctx context.Context, p extshared.Principal, sea
 		if _, err = tx.Exec(ctx, `UPDATE np_extseat SET routing_enabled=true WHERE agent_id=$1`, seatID); err != nil {
 			return err
 		}
-		if _, err = tx.Exec(ctx, `INSERT INTO np_extseat_token(id,token_hash,seat_id,auth_generation,created_at,last_auth_at,expires_at,audience,scopes) VALUES($1,$2,$3,$4,$5,$5,$6,$7,$8)`, id, identity.HashSecret(raw), seatID, seat.AuthGeneration, now, seat.ExpiresAt, s.Resource, extshared.ScopeString()); err != nil {
+		if err := s.applyReuseTokenPolicy(ctx, tx, seat.OwnerLC, seatID, seat.AuthGeneration, id, raw, now, clientID); err != nil {
 			return err
 		}
-		return s.audit(ctx, tx, seat.OwnerLC, "extseat.reauthenticated", seatID, now)
+		if err := s.audit(ctx, tx, seat.OwnerLC, "extseat.reauthenticated", seatID, now); err != nil {
+			return err
+		}
+		targetID := ""
+		if seat.Group != "" {
+			var present bool
+			if err := tx.QueryRow(ctx, `SELECT to_regclass('np_temp_group') IS NOT NULL`).Scan(&present); err != nil {
+				return err
+			}
+			if present {
+				if err := tx.QueryRow(ctx, `SELECT COALESCE(target_agent_id,'') FROM np_temp_group WHERE code=$1`, string(seat.Group)).Scan(&targetID); err != nil && !errors.Is(err, sql.ErrNoRows) {
+					return err
+				}
+			}
+		}
+		return s.policyRecheck(ctx, tx, seat, targetID)
 	})
 	if e != nil {
 		return "", Seat{}, "", e

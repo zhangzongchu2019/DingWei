@@ -84,6 +84,7 @@ func (h *Handler) Start(ctx context.Context, req StartRequest) (StartResult, err
 		StateHash: hashState(state), Purpose: StatePurposeOAuth, AppID: h.appID, RedirectURI: h.redirectURI,
 		Request: IssueRequest{
 			ShortName: req.ShortName, TargetAgent: req.TargetAgent, AttemptID: req.AttemptID, Automatic: req.Automatic,
+			ClientID: req.ClientID,
 		},
 		CreatedAt: now, ExpiresAt: now.Add(h.stateTTL),
 	}
