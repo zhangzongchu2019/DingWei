@@ -159,7 +159,11 @@ func wireR53(ctx context.Context, cfg r53Config, checker extwire.TableChecker, g
 		if err != nil {
 			return mcpgw.Config{}, err
 		}
-		policies := &consenttargets.Store{Pool: d.pool, Access: seats.Access}
+		access, err := repo.NewAccessCtx(cfg.tenantKey, "live-consent-oauth")
+		if err != nil {
+			return mcpgw.Config{}, err
+		}
+		policies := &consenttargets.Store{Pool: d.pool, Access: access}
 		if err = policies.Seed(ctx, seeds); err != nil {
 			return mcpgw.Config{}, err
 		}

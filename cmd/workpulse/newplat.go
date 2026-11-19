@@ -191,7 +191,11 @@ func wireNewPlatform(ctx context.Context, mux httpapi.Mux, hub *m8.Hub, cfg newP
 	hub.SetConsoleHostedPageEnabled(hostedOn)
 	api := &httpapi.API{Svc: svc, Claims: ob, ClaimBots: hub.ClaimGuidance, Actor: n3.Actor, RenewSession: n3.RenewSession, PublicOrigin: cfg.publicOrigin, TrustedOrigins: cfg.trustedOrigins, TrustProxy: cfg.trustProxy, Online: hub.AgentOnline, Hosted: cfg.hosted, HostedAccess: cfg.hostedAccess}
 	if cfg.consentTenant != "" && pool != nil {
-		policies := &consenttargets.Store{Pool: pool, Access: repo.SystemCtx()}
+		access, err := repo.NewAccessCtx(cfg.consentTenant, "live-consent-admin")
+		if err != nil {
+			return err
+		}
+		policies := &consenttargets.Store{Pool: pool, Access: access}
 		if _, err := policies.Read(ctx, cfg.consentTenant); err != nil {
 			return fmt.Errorf("newplat consent policy schema unavailable: %w", err)
 		}
