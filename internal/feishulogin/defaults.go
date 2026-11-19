@@ -112,6 +112,9 @@ func (h *Handler) selectTarget(ctx context.Context, req CallbackRequest) (Callba
 	if req.AttemptID != "" && a.Request.AttemptID != req.AttemptID {
 		return CallbackResult{}, callbackFailure(FailureAuthorizationUsed, TargetCategoryUnverified, req.AttemptID, ErrInvalidState)
 	}
+	if h.live != nil {
+		return h.selectLiveTarget(ctx, a, req)
+	}
 	if a.Purpose != StatePurposeSelection || a.AppID != h.appID || a.RedirectURI != h.redirectURI || !a.Request.Automatic || a.Request.Principal.TenantKey != h.teamTenantKey || a.Request.Principal.Subject == "" || !extshared.ValidShortName(a.Request.ShortName) || !(h.allowedTarget(ctx, req.Target) || (h.allowUnpaired && req.Target == "__no_pair__") || (h.allowReauthentication && strings.HasPrefix(req.Target, "__seat__") && len(req.Target) > 8 && len(req.Target) <= 136)) {
 		return CallbackResult{}, ErrInvalidStart
 	}
