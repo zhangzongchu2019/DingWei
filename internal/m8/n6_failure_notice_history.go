@@ -2,12 +2,14 @@ package m8
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"log"
 	"strings"
 	"time"
 
 	"github.com/zhangzongchu2019/dingwei/internal/store"
+	"github.com/zhangzongchu2019/dingwei/internal/subagent"
 )
 
 type n6FailureNoticeHistoryRepository interface {
@@ -127,8 +129,42 @@ func (h *Hub) resolveN6HistoryIdentity(ctx context.Context, item store.HubFailur
 		if h.Identity == nil {
 			return "", "", errN6HistoryIdentity
 		}
-		ag, user, err := h.Identity.ResolveFullName(ctx, item.SenderSession)
+		fullName := ""
+		rootAgentID := ""
+		if strings.TrimSpace(item.SenderRouteJSON) != "" {
+			var route subagent.DeliveryRoute
+			if err := json.Unmarshal([]byte(item.SenderRouteJSON), &route); err != nil || route.From == nil {
+				return "", "", errN6HistoryIdentity
+			}
+			scope := route.From
+			parsed, err := subagent.Parse(scope.FullName, "")
+			if err != nil || len(parsed.Path) == 0 || scope.RootID == "" || scope.NodeID == "" || scope.Generation < 1 ||
+				subagent.FullName(parsed.Root+"."+parsed.Owner, parsed.Path) != scope.FullName ||
+				item.SenderSession != parsed.Root {
+				return "", "", errN6HistoryIdentity
+			}
+			fullName = parsed.Root + "." + parsed.Owner
+			rootAgentID = scope.RootID
+		} else {
+			endpoints, err := h.Repo.ListSessionEndpoints(ctx)
+			if err != nil {
+				return "", "", errN6HistoryIdentity
+			}
+			for _, endpoint := range endpoints {
+				if endpoint.KeyID == item.SenderKeyID && endpoint.SessionName == item.SenderSession && endpoint.FullSessionName != "" {
+					fullName = endpoint.FullSessionName
+					break
+				}
+			}
+		}
+		if fullName == "" {
+			return "", "", errN6HistoryIdentity
+		}
+		ag, user, err := h.Identity.ResolveFullName(ctx, fullName)
 		if err != nil || ag == nil || user == nil || !strings.EqualFold(user.UserIDLC(), strings.TrimPrefix(item.SenderKeyID, "u_")) {
+			return "", "", errN6HistoryIdentity
+		}
+		if rootAgentID != "" && ag.ID != rootAgentID {
 			return "", "", errN6HistoryIdentity
 		}
 		return AgentKeyID(ag.OwnerLC), ag.ID, nil
