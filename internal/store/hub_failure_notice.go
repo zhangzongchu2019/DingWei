@@ -40,10 +40,11 @@ func (s *SQLite) ClaimHubFailureNoticeViews(ctx context.Context, now time.Time, 
 		return nil, err
 	}
 	defer tx.Rollback()
-	rows, err := tx.QueryContext(ctx, `SELECT notice_id,source_delivery_id,sender_key_id,sender_session_name,target_label,reason_code,created_at,view_attempts
-		FROM hub_failure_notice_outbox WHERE (view_state='pending' AND view_next_attempt_ms<=?)
-		OR (view_state='projecting' AND view_lease_until_ms<=?)
-		ORDER BY created_at,notice_id LIMIT ?`, now.UnixMilli(), now.UnixMilli(), limit)
+	rows, err := tx.QueryContext(ctx, `SELECT n.notice_id,n.source_delivery_id,n.sender_key_id,n.sender_session_name,n.target_label,n.reason_code,n.created_at,p.attempts
+		FROM hub_failure_notice_outbox n JOIN hub_failure_notice_view_projection p ON p.notice_id=n.notice_id
+		WHERE (p.state='pending' AND p.next_attempt_ms<=?)
+		OR (p.state='projecting' AND p.lease_until_ms<=?)
+		ORDER BY n.created_at,n.notice_id LIMIT ?`, now.UnixMilli(), now.UnixMilli(), limit)
 	if err != nil {
 		return nil, err
 	}
@@ -65,8 +66,8 @@ func (s *SQLite) ClaimHubFailureNoticeViews(ctx context.Context, now time.Time, 
 	rows.Close()
 	claimed := make([]HubFailureNoticeView, 0, len(candidates))
 	for _, item := range candidates {
-		res, err := tx.ExecContext(ctx, `UPDATE hub_failure_notice_outbox SET view_state='projecting',view_attempts=view_attempts+1,view_lease_until_ms=?
-			WHERE notice_id=? AND ((view_state='pending' AND view_next_attempt_ms<=?) OR (view_state='projecting' AND view_lease_until_ms<=?))`, now.Add(lease).UnixMilli(), item.NoticeID, now.UnixMilli(), now.UnixMilli())
+		res, err := tx.ExecContext(ctx, `UPDATE hub_failure_notice_view_projection SET state='projecting',attempts=attempts+1,lease_until_ms=?
+			WHERE notice_id=? AND ((state='pending' AND next_attempt_ms<=?) OR (state='projecting' AND lease_until_ms<=?))`, now.Add(lease).UnixMilli(), item.NoticeID, now.UnixMilli(), now.UnixMilli())
 		if err != nil {
 			return nil, err
 		}
@@ -82,8 +83,8 @@ func (s *SQLite) ClaimHubFailureNoticeViews(ctx context.Context, now time.Time, 
 }
 
 func (s *SQLite) CompleteHubFailureNoticeView(ctx context.Context, noticeID string, now time.Time) error {
-	_, err := s.db.ExecContext(ctx, `UPDATE hub_failure_notice_outbox SET view_state='projected',view_projected_at_ms=?,view_lease_until_ms=0,view_last_error_class=''
-		WHERE notice_id=? AND view_state='projecting'`, now.UTC().UnixMilli(), noticeID)
+	_, err := s.db.ExecContext(ctx, `UPDATE hub_failure_notice_view_projection SET state='projected',projected_at_ms=?,lease_until_ms=0,last_error_class=''
+		WHERE notice_id=? AND state='projecting'`, now.UTC().UnixMilli(), noticeID)
 	return err
 }
 
@@ -97,8 +98,8 @@ func (s *SQLite) RetryHubFailureNoticeView(ctx context.Context, noticeID, errorC
 	if len(errorClass) > 32 {
 		errorClass = errorClass[:32]
 	}
-	_, err := s.db.ExecContext(ctx, `UPDATE hub_failure_notice_outbox SET view_state='pending',view_next_attempt_ms=?,view_lease_until_ms=0,view_last_error_class=?
-		WHERE notice_id=? AND view_state='projecting'`, now.UTC().Add(delay).UnixMilli(), errorClass, noticeID)
+	_, err := s.db.ExecContext(ctx, `UPDATE hub_failure_notice_view_projection SET state='pending',next_attempt_ms=?,lease_until_ms=0,last_error_class=?
+		WHERE notice_id=? AND state='projecting'`, now.UTC().Add(delay).UnixMilli(), errorClass, noticeID)
 	return err
 }
 
@@ -161,5 +162,11 @@ VALUES(?,?,?,?,?,?,?,?,'pending',0,?)`, id, d.ID, from[1], senderSession, origin
 		return false, err
 	}
 	n, err := r.RowsAffected()
-	return n > 0, err
+	if err != nil || n == 0 {
+		return false, err
+	}
+	if _, err := tx.ExecContext(ctx, `INSERT OR IGNORE INTO hub_failure_notice_view_projection(notice_id) VALUES(?)`, id); err != nil {
+		return false, err
+	}
+	return true, nil
 }
