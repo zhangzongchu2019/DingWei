@@ -45,13 +45,16 @@ func (s *livePolicyFake) Resolve(_ context.Context, name string) (string, error)
 	return "", consenttargets.ErrTarget
 }
 
-type startupPolicyTrap struct{}
+type startupPolicyTrap struct{ calls int }
 
-func (startupPolicyTrap) Allowed(string) []string { panic("live policy consulted startup allowlist") }
-func (startupPolicyTrap) Valid(context.Context, string) bool {
-	panic("live policy used startup target validity")
+func (s *startupPolicyTrap) Allowed(string) []string { s.calls++; return []string{"Stale.zzc"} }
+func (s *startupPolicyTrap) Valid(context.Context, string) bool {
+	s.calls++
+	return true
 }
-func (startupPolicyTrap) Recent(context.Context, extshared.Principal) (string, error) { return "", nil }
+func (*startupPolicyTrap) Recent(context.Context, extshared.Principal) (string, error) {
+	return "", nil
+}
 func liveFixture(t *testing.T, initialized bool) (*connectFixture, *livePolicyFake) {
 	f := newConnectFixture(t)
 	s := &livePolicyFake{p: consenttargets.Policy{Tenant: "tenant-1", Initialized: initialized}, manualID: "helper-id"}
@@ -60,7 +63,13 @@ func liveFixture(t *testing.T, initialized bool) (*connectFixture, *livePolicyFa
 		s.p.Targets = []consenttargets.Target{{AgentID: "helper-id", FullName: "Helper.zzc", Available: true}}
 	}
 	f.handler.live = s
-	f.handler.defaults = startupPolicyTrap{}
+	old := &startupPolicyTrap{}
+	f.handler.defaults = old
+	t.Cleanup(func() {
+		if old.calls != 0 {
+			t.Fatalf("live consent used startup policy fallback: %d calls", old.calls)
+		}
+	})
 	return f, s
 }
 func liveSelection(t *testing.T, f *connectFixture) CallbackResult {

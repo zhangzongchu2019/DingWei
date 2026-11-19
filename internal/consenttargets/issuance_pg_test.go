@@ -34,6 +34,77 @@ func guard(f *fixture, b Binding, tenant, target string) error {
 	ctx := WithBinding(f.ctx, b)
 	return f.s.Pool.InTx(ctx, f.s.Access, nil, func(tx repo.Tx) error { return f.s.GuardTx(ctx, tx, tenant, target) })
 }
+
+func TestLiveTargetsWritersLockIdentityBeforePolicyPG(t *testing.T) {
+	for _, mode := range []string{"replace", "seed"} {
+		t.Run(mode, func(t *testing.T) {
+			f := newFixture(t)
+			b := Binding{Known: true, Tenant: "tenant-a", TargetID: "agent-00"}
+			if mode == "replace" {
+				f.replace("tenant-a", 0, "agent-00")
+				b.Initialized, b.Revision = true, 1
+			}
+			ctx, cancel := context.WithTimeout(WithBinding(f.ctx, b), 5*time.Second)
+			defer cancel()
+			ownerLocked, finish := make(chan struct{}), make(chan struct{})
+			defer func() {
+				select {
+				case <-finish:
+				default:
+					close(finish)
+				}
+			}()
+			issuerDone := make(chan error, 1)
+			go func() {
+				issuerDone <- f.s.Pool.InTx(ctx, f.s.Access, nil, func(tx repo.Tx) error {
+					if _, err := tx.Exec(ctx, `SELECT state FROM np_user WHERE user_id_lc='owner' FOR UPDATE`); err != nil {
+						return err
+					}
+					close(ownerLocked)
+					select {
+					case <-finish:
+					case <-ctx.Done():
+						return ctx.Err()
+					}
+					return f.s.GuardTx(ctx, tx, "tenant-a", "agent-00")
+				})
+			}()
+			select {
+			case <-ownerLocked:
+			case <-ctx.Done():
+				t.Fatal(ctx.Err())
+			}
+			writerDone := make(chan error, 1)
+			go func() {
+				if mode == "seed" {
+					writerDone <- f.s.Seed(ctx, map[string][]string{"tenant-a": {"agent0.ow"}})
+					return
+				}
+				_, err := f.s.Replace(ctx, "admin", "tenant-a", 1, []string{"agent-00"}, "same identity")
+				writerDone <- err
+			}()
+			deadline := time.Now().Add(2 * time.Second)
+			for f.count(`SELECT count(*) FROM pg_locks WHERE locktype='transactionid' AND NOT granted`) == 0 {
+				select {
+				case err := <-writerDone:
+					t.Fatalf("writer did not validate/lock active target identity: %v", err)
+				default:
+				}
+				if time.Now().After(deadline) {
+					t.Fatal("did not observe writer waiting for issuance owner row")
+				}
+				time.Sleep(5 * time.Millisecond)
+			}
+			close(finish)
+			if err := <-issuerDone; err != nil {
+				t.Fatalf("policy/identity lock inversion blocked final issuance fence: %v", err)
+			}
+			if err := <-writerDone; err != nil {
+				t.Fatalf("policy writer failed after ordered issuance commit: %v", err)
+			}
+		})
+	}
+}
 func TestLiveTargetsIssuanceBindingAndEmptyManualBoundariesPG(t *testing.T) {
 	f := newFixture(t)
 	manual := Binding{Known: true, Tenant: "tenant-a", TargetID: "agent-00"}
