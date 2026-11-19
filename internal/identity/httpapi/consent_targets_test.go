@@ -14,10 +14,16 @@ import (
 
 type consentPolicySpy struct {
 	reads, edits  int
+	denials       int
 	actor, tenant string
 	revision      int64
 	ids           []string
 	err           error
+}
+
+func (s *consentPolicySpy) RecordDenied(_ context.Context, _, _, _ string) error {
+	s.denials++
+	return nil
 }
 
 func (s *consentPolicySpy) ReadForAdmin(_ context.Context, actor, tenant string) (consenttargets.Policy, error) {
@@ -56,7 +62,7 @@ func TestLiveTargetsHumanAdminBoundaryBeforePolicyProjection(t *testing.T) {
 		actor, bearer string
 		status        int
 	}{
-		{"", "-", 401}, {"alice", "-", 403}, {"manager", "-", 403}, {"disabled", "-", 403}, {"mustchange", "-", 403},
+		{"", "-", 401}, {"alice", "-", 403}, {"manager", "-", 403}, {"disabled", "-", 401}, {"mustchange", "-", 403},
 		{"admin", "Bearer agent-fixture-credential", 403}, {"admin", "", 403}, {"", "Bearer agent-fixture-credential", 403},
 	} {
 		w := consentCall(e, tc.actor, tc.bearer, "GET", consentPath, "", "")
@@ -66,6 +72,9 @@ func TestLiveTargetsHumanAdminBoundaryBeforePolicyProjection(t *testing.T) {
 	}
 	if spy.reads != 0 || spy.edits != 0 {
 		t.Fatalf("rejected caller reached privileged policy projection: reads=%d edits=%d", spy.reads, spy.edits)
+	}
+	if spy.denials != 8 {
+		t.Fatalf("early authentication or role denial was not security-audited: %d", spy.denials)
 	}
 	w := consentCall(e, "admin", "-", "GET", consentPath, "", "")
 	if w.Code != 200 || spy.reads != 1 || spy.actor != "admin" || spy.tenant != "trusted-tenant" || !strings.Contains(w.Body.String(), `"max_targets":64`) {
