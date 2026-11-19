@@ -4,12 +4,33 @@ import (
 	"context"
 	"errors"
 	"os"
+	"strings"
 	"testing"
 
 	"github.com/zhangzongchu2019/dingwei/internal/consenttargets"
 	"github.com/zhangzongchu2019/dingwei/internal/extshared"
 	"github.com/zhangzongchu2019/dingwei/internal/repo"
 )
+
+type tentativeEvictionGroups struct {
+	Groups
+	oldSeat, oldToken string
+	touched           bool
+}
+
+func (g *tentativeEvictionGroups) CreateTempGroup(ctx context.Context, tx repo.Tx, r CreateGroupRequest) (Group, error) {
+	g.touched = true
+	// A test-only predecessor operation models dedup's tentative generation /
+	// oldest-token eviction in the same transaction. The policy hook stays
+	// strictly read-only; the final integrated 0116 algorithm is not claimed here.
+	if _, err := tx.Exec(ctx, `UPDATE np_extseat SET auth_generation=auth_generation+1 WHERE agent_id=$1`, g.oldSeat); err != nil {
+		return Group{}, err
+	}
+	if _, err := tx.Exec(ctx, `UPDATE np_extseat_token SET revoked_at=$2 WHERE id=$1`, g.oldToken, r.At); err != nil {
+		return Group{}, err
+	}
+	return g.Groups.CreateTempGroup(ctx, tx, r)
+}
 
 func TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG(t *testing.T) {
 	f := ordinaryFixture(t)
@@ -33,17 +54,30 @@ func TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG(t *testing.T) {
 	p := extshared.Principal{Provider: "feishu", TenantKey: "tenant", Issuer: "app", Subject: "policy-subject", DisplayName: "Policy Subject"}
 	b := consenttargets.Binding{Known: true, Tenant: "tenant", Initialized: true, Revision: 1, TargetID: "helper"}
 	ctx := consenttargets.WithBinding(f.ctx, b)
-	_, seat, _, err := f.s.IssueToken(ctx, p, "policy", "helper.ho")
+	oldBearer, seat, _, err := f.s.IssueToken(ctx, p, "policy", "helper.ho")
 	if err != nil {
 		t.Fatal(err)
 	}
 	if _, err = policy.Replace(f.ctx, "policyadmin", "tenant", 1, nil, "remove before another issue"); err != nil {
 		t.Fatal(err)
 	}
+	predecessor := &tentativeEvictionGroups{Groups: f.s.Groups, oldSeat: seat.AgentID, oldToken: strings.SplitN(oldBearer, ".", 2)[0]}
+	f.s.Groups = predecessor
 	if _, _, _, err = f.s.IssueToken(ctx, p, "removed", "helper.ho"); !errors.Is(err, consenttargets.ErrRevision) {
 		t.Fatalf("removed policy issued real seat/token: %v", err)
 	}
-	row, _ := f.pool.QueryRow(f.ctx, f.access, `SELECT count(*) FROM np_extseat`)
+	if !predecessor.touched {
+		t.Fatal("policy check ran before tentative dedup/issuance work")
+	}
+	if _, err = f.s.Authenticate(f.ctx, oldBearer); err != nil {
+		t.Fatalf("policy rejection revoked an existing token or generation: %v", err)
+	}
+	row, _ := f.pool.QueryRow(f.ctx, f.access, `SELECT count(*) FROM np_extseat_token`)
+	var tokenCount int
+	if err = row.Scan(&tokenCount); err != nil || tokenCount != 1 {
+		t.Fatalf("policy rejection leaked new token: %d err=%v", tokenCount, err)
+	}
+	row, _ = f.pool.QueryRow(f.ctx, f.access, `SELECT count(*) FROM np_extseat`)
 	var n int
 	if err = row.Scan(&n); err != nil || n != 1 {
 		t.Fatalf("failed policy guard leaked a new durable seat: n=%d err=%v", n, err)

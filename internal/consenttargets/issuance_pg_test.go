@@ -3,11 +3,32 @@ package consenttargets
 import (
 	"context"
 	"errors"
+	"fmt"
 	"testing"
 	"time"
 
 	"github.com/zhangzongchu2019/dingwei/internal/repo"
 )
+
+func TestLiveTargetsIssuanceHookOnlyNeeds0117ReadPermissionsPG(t *testing.T) {
+	f := newFixture(t)
+	f.replace("tenant-a", 0, "agent-00")
+	role := fmt.Sprintf("consent_hook_%d", time.Now().UnixNano())
+	f.exec(`CREATE ROLE ` + role + ` NOLOGIN`)
+	f.exec(`GRANT USAGE ON SCHEMA public TO ` + role)
+	f.exec(`GRANT SELECT ON np_consent_target_policy,np_consent_target_member TO ` + role)
+	t.Cleanup(func() { f.exec(`DROP OWNED BY ` + role); f.exec(`DROP ROLE ` + role) })
+	ctx := WithBinding(f.ctx, Binding{Known: true, Tenant: "tenant-a", Initialized: true, Revision: 1, TargetID: "agent-00"})
+	err := f.s.Pool.InTx(ctx, f.s.Access, nil, func(tx repo.Tx) error {
+		if _, err := tx.Exec(ctx, `SET LOCAL ROLE `+role); err != nil {
+			return err
+		}
+		return f.s.GuardTx(ctx, tx, "tenant-a", "agent-00")
+	})
+	if err != nil {
+		t.Fatalf("read-only 0117 hook accessed identity/dedup/credential tables or wrote policy: %v", err)
+	}
+}
 
 func guard(f *fixture, b Binding, tenant, target string) error {
 	ctx := WithBinding(f.ctx, b)
