@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/zhangzongchu2019/dingwei/internal/model"
+	"github.com/zhangzongchu2019/dingwei/internal/subagent"
 )
 
 // HubFailureNoticeView is the minimum safe data needed to project a fixed N-6
@@ -18,6 +19,7 @@ type HubFailureNoticeView struct {
 	SourceDeliveryID string
 	SenderKeyID      string
 	SenderSession    string
+	SenderRouteJSON  string
 	TargetLabel      string
 	ReasonCode       string
 	CreatedAt        time.Time
@@ -40,8 +42,9 @@ func (s *SQLite) ClaimHubFailureNoticeViews(ctx context.Context, now time.Time, 
 		return nil, err
 	}
 	defer tx.Rollback()
-	rows, err := tx.QueryContext(ctx, `SELECT n.notice_id,n.source_delivery_id,n.sender_key_id,n.sender_session_name,n.target_label,n.reason_code,n.created_at,p.attempts
+	rows, err := tx.QueryContext(ctx, `SELECT n.notice_id,n.source_delivery_id,n.sender_key_id,n.sender_session_name,COALESCE(r.route_json,''),n.target_label,n.reason_code,n.created_at,p.attempts
 		FROM hub_failure_notice_outbox n JOIN hub_failure_notice_view_projection p ON p.notice_id=n.notice_id
+		LEFT JOIN hub_failure_notice_sender_route r ON r.notice_id=n.notice_id
 		WHERE (p.state='pending' AND p.next_attempt_ms<=?)
 		OR (p.state='projecting' AND p.lease_until_ms<=?)
 		ORDER BY n.created_at,n.notice_id LIMIT ?`, now.UnixMilli(), now.UnixMilli(), limit)
@@ -52,7 +55,7 @@ func (s *SQLite) ClaimHubFailureNoticeViews(ctx context.Context, now time.Time, 
 	for rows.Next() {
 		var item HubFailureNoticeView
 		var created string
-		if err := rows.Scan(&item.NoticeID, &item.SourceDeliveryID, &item.SenderKeyID, &item.SenderSession, &item.TargetLabel, &item.ReasonCode, &created, &item.Attempts); err != nil {
+		if err := rows.Scan(&item.NoticeID, &item.SourceDeliveryID, &item.SenderKeyID, &item.SenderSession, &item.SenderRouteJSON, &item.TargetLabel, &item.ReasonCode, &created, &item.Attempts); err != nil {
 			rows.Close()
 			return nil, err
 		}
@@ -145,8 +148,39 @@ func enqueueHubFailureNoticeTx(ctx context.Context, tx *sql.Tx, d model.SessionD
 	if len(from) != 2 || from[0] == "" || from[1] == "" || from[0] == "workpulse" {
 		return false, nil
 	}
+	var senderRouteJSON string
+	var senderSessionName = from[0]
+	var senderRoute subagent.DeliveryRoute
+	var routeRaw string
+	err := tx.QueryRowContext(ctx, `SELECT route_json FROM session_delivery_sub_route WHERE delivery_id=?`, d.ID).Scan(&routeRaw)
+	if err == nil {
+		if err := json.Unmarshal([]byte(routeRaw), &senderRoute); err != nil {
+			return false, err
+		}
+		if senderRoute.From != nil {
+			scope := senderRoute.From
+			parsed, parseErr := subagent.Parse(scope.FullName, "")
+			if parseErr != nil || scope.RootID == "" || scope.NodeID == "" || scope.Generation < 1 || scope.FullName != from[0] || subagent.FullName(parsed.Root+"."+parsed.Owner, parsed.Path) != scope.FullName || !sameSubAgentPath(scope.Path, parsed.Path) {
+				return false, nil
+			}
+			senderSessionName = parsed.Root
+			rawRoute, marshalErr := json.Marshal(subagent.DeliveryRoute{From: scope})
+			if marshalErr != nil {
+				return false, marshalErr
+			}
+			senderRouteJSON = string(rawRoute)
+		}
+	} else if err != sql.ErrNoRows {
+		return false, err
+	} else if strings.HasPrefix(d.SourceType, "session_inbound/subagent/") {
+		parsed, parseErr := subagent.Parse(from[0], "")
+		if parseErr != nil || len(parsed.Path) > 0 {
+			// A child-origin delivery without its validated route is not safely routable.
+			return false, nil
+		}
+	}
 	var senderSession string
-	if err := tx.QueryRowContext(ctx, `SELECT session_name FROM session_endpoint WHERE key_id=? AND session_name=?`, from[1], from[0]).Scan(&senderSession); err != nil {
+	if err := tx.QueryRowContext(ctx, `SELECT session_name FROM session_endpoint WHERE key_id=? AND session_name=?`, from[1], senderSessionName).Scan(&senderSession); err != nil {
 		if err == sql.ErrNoRows {
 			return false, nil
 		}
@@ -165,8 +199,25 @@ VALUES(?,?,?,?,?,?,?,?,'pending',0,?)`, id, d.ID, from[1], senderSession, origin
 	if err != nil || n == 0 {
 		return false, err
 	}
+	if senderRouteJSON != "" {
+		if _, err := tx.ExecContext(ctx, `INSERT INTO hub_failure_notice_sender_route(notice_id,route_json) VALUES(?,?)`, id, senderRouteJSON); err != nil {
+			return false, err
+		}
+	}
 	if _, err := tx.ExecContext(ctx, `INSERT OR IGNORE INTO hub_failure_notice_view_projection(notice_id) VALUES(?)`, id); err != nil {
 		return false, err
 	}
 	return true, nil
+}
+
+func sameSubAgentPath(a, b []string) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := range a {
+		if a[i] != b[i] {
+			return false
+		}
+	}
+	return true
 }
