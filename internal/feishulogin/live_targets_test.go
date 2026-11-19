@@ -209,3 +209,16 @@ func TestLiveTargetsConnectRevisionAndSameNameReplacementFailClosed(t *testing.T
 		t.Fatalf("same-name replacement inherited manual target identity: %v calls=%d", err, f.issuer.calls)
 	}
 }
+
+func TestLiveTargetsEligibilityUsesCurrentIdentityNotPresence(t *testing.T) {
+	f, s := liveFixture(t, true)
+	f.handler.allowUnpaired = true
+	s.p.Targets = append(s.p.Targets, consenttargets.Target{AgentID: "unavailable-id", FullName: "Unavailable.zzc", Available: false})
+	selection := liveSelection(t, f)
+	if len(selection.Targets) != 1 || selection.Targets[0] != "Helper.zzc" {
+		t.Fatalf("unavailable identity became eligible or valid offline identity disappeared: %v", selection.Targets)
+	}
+	if _, err := f.handler.Callback(context.Background(), CallbackRequest{Selection: selection.Selection, Target: "Unavailable.zzc", AttemptID: "outer-attempt-1"}); err == nil || f.issuer.calls != 0 {
+		t.Fatalf("unavailable choice issued token: err=%v calls=%d", err, f.issuer.calls)
+	}
+}
