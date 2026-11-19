@@ -1,0 +1,1 @@
+{"command": ["go", "test", "-json", "-p", "1", "-timeout", "30m", "./internal/feishulogin/", "./internal/identity/httpapi/", "./internal/extwire/", "-count=3"], "rc": 1, "source": "6cb308c1e8457f16f3b4c842c7f3a10ceb76d20d", "utc": "2026-11-19T16:35:27.368072+00:00"}

@@ -1,0 +1,97 @@
+{
+  "source": "f0a68772f557a143d4d8f9625e7bc8af75042628",
+  "tree": "2280eca6cd66faa749b11aad929747a5997f5861",
+  "go_mutations": 22,
+  "browser_mutations": 3,
+  "final_gates": [
+    {
+      "command": [
+        "go",
+        "test",
+        "-json",
+        "-p",
+        "1",
+        "-timeout",
+        "30m",
+        "./internal/consenttargets/",
+        "./internal/extseat/",
+        "-run",
+        "LiveTargets|ConsentPolicy",
+        "-count=3"
+      ],
+      "rc": 0,
+      "source": "f0a68772f557a143d4d8f9625e7bc8af75042628",
+      "utc": "2026-11-19T17:15:13.210879+00:00",
+      "name": "checkpoint2-policy-frozen",
+      "counts": {
+        "pass_all": 48,
+        "pass_top": 42
+      },
+      "skip": [],
+      "sha256": "66bcc5ee458a4f3d8e827ab13828168f03a5c89681b94153ca10cabd14bfe71c"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-json",
+        "-p",
+        "1",
+        "-timeout",
+        "30m",
+        "./internal/feishulogin/",
+        "./internal/identity/httpapi/",
+        "./internal/extwire/",
+        "-count=3"
+      ],
+      "rc": 0,
+      "source": "f0a68772f557a143d4d8f9625e7bc8af75042628",
+      "utc": "2026-11-19T17:15:35.630859+00:00",
+      "name": "checkpoint2-http-login-frozen",
+      "counts": {
+        "pass_all": 624,
+        "pass_top": 330
+      },
+      "skip": [],
+      "sha256": "bc6120c5aab25a87f56bdd0ffb9dc5c4500a21aa75e50b102e568ce6c05f9557"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-json",
+        "-p",
+        "1",
+        "-timeout",
+        "30m",
+        "./cmd/workpulse/",
+        "./internal/m8/",
+        "-run",
+        "TestR53|TestNewPlatform|TestWireNewPlatform|TestLiveTargets",
+        "-count=1"
+      ],
+      "rc": 0,
+      "source": "f0a68772f557a143d4d8f9625e7bc8af75042628",
+      "utc": "2026-11-19T17:16:01.847120+00:00",
+      "name": "checkpoint2-wiring-frozen",
+      "counts": {
+        "pass_all": 102,
+        "pass_top": 67
+      },
+      "skip": [],
+      "sha256": "8758b9e8d5ca5bbb9c2d968edcfadd495c7873e2739d9a63341362fb8ef5c99a"
+    },
+    {
+      "command": [
+        "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+        "validate",
+        "--all",
+        "--strict"
+      ],
+      "rc": 0,
+      "source": "f0a68772f557a143d4d8f9625e7bc8af75042628",
+      "utc": "2026-11-19T17:16:02.299030+00:00"
+    }
+  ],
+  "full_release_gates_complete": false
+}
