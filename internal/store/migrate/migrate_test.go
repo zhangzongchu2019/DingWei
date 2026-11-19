@@ -672,12 +672,12 @@ func TestMigrate_ConcurrentRunnersAllSucceed(t *testing.T) {
 		}
 	}
 
-	// 终态：账 19 条、digest 与正文一致、身份域 CheckSchema 过（＝Hub 真起得来）。
+	// 终态：账 20 条、digest 与正文一致、身份域 CheckSchema 过（＝Hub 真起得来）。
 	probe := pools[0]
 	rows := ledgerRows(t, probe)
 
-	if len(rows) != 19 {
-		t.Fatalf("账上 %d 条，要 19 条", len(rows))
+	if len(rows) != 20 {
+		t.Fatalf("账上 %d 条，要 20 条", len(rows))
 	}
 	for _, e := range entries {
 		if rows[e.Name].digest != Digest(e.Body) {
@@ -693,7 +693,7 @@ func TestMigrate_ConcurrentRunnersAllSucceed(t *testing.T) {
 		t.Fatalf("并发之后重跑 MigrateEntries: %v", err)
 	}
 
-	if len(rep.Applied) != 0 || len(rep.Skipped) != 19 {
-		t.Errorf("重跑 Applied=%v Skipped=%v，要空转十九条", rep.Applied, rep.Skipped)
+	if len(rep.Applied) != 0 || len(rep.Skipped) != 20 {
+		t.Errorf("重跑 Applied=%v Skipped=%v，要空转二十条", rep.Applied, rep.Skipped)
 	}
 }
