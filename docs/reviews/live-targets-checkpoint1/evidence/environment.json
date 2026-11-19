@@ -1,0 +1,11 @@
+{
+  "go": "go1.22.2 linux/amd64",
+  "python": "3.12.3 locked interpreter",
+  "PG": "embedded isolated PostgreSQL, HUB_TEST_PG_STRICT=1",
+  "inherited_environment": "stripped; explicit test whitelist only",
+  "source": "54ce66d6cf5774fbeaa1f54996246acf8b792462",
+  "parallel_gate_jobs": 1,
+  "isolated_home": true,
+  "isolated_tmpdir_on_data_disk": true,
+  "production_access": false
+}

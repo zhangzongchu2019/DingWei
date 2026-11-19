@@ -10,12 +10,12 @@
 ## Before implementation
 
 - [x] Incorporate qwen's 08:27 duplicate-account read-only findings relayed by the lead.
-- [ ] Obtain the pending owner decision on deduplication semantics.
-- [ ] Confirm separately whether the legacy manual-target flow should ever be removed for tenants without policy.
-- [ ] Reconcile the final r62 migration ledger; do not assume 0115 is reserved.
-- [ ] Confirm the admin page/API integration point and existing platform-admin auth hook.
-- [ ] Freeze the target-row cap (default proposal: preserve 64 per tenant).
-- [ ] Implement PG policy, revision, audit, idempotent seed and tenant isolation.
+- [x] Owner chose dedup A (㊿-补139①); separate implementation, no table writes here.
+- [x] Preserve the legacy uninitialized manual flow; removal is explicitly outside this assignment.
+- [x] Leader assigns 0117 (0115 DCR, 0116 dedup); baseline ledger checked before implementation.
+- [x] Admin hook and platform tab checked; see docs/design/LIVE-TARGETS-IMPLEMENTATION.md (implementation pending).
+- [x] Leader freezes MaxTargets=64, no environment override.
+- [x] PG contract checkpoint at 54ce66d6c: policy, revision, audit, seed, tenant isolation; evidence in docs/reviews/live-targets-checkpoint1/.
 - [ ] Replace the startup-only target source with per-open PG reads and fresh selection/issuance checks.
 - [ ] Add admin interface and cross-Hub freshness behavior.
 - [ ] Add rollback runbook and old-binary config synchronization procedure.

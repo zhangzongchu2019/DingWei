@@ -85,3 +85,7 @@ This is a docs-only proposal. For a future implementation, rollback is code-firs
 ## Effort estimate
 
 Rough implementation estimate: 7–14 engineer-days, excluding the unresolved duplicate-account redesign and production rollout. Breakdown: PG schema/store/audit/seed 2–4d; platform-admin API/page and auth 2–4d; OAuth read/revision/revalidation flow 1–2d; multi-Hub, rollback, and browser/PG regression work 2–4d. Add 2–5d if the duplicate-account ruling requires changing seat/token idempotency or data reconciliation. Estimates are broad because the final admin page integration and migration ledger are not yet inspected at implementation time.
+
+## Implementation ruling — 2026-11-19
+
+Leader ruling 15:38:41Z freezes MaxTargets=64 (constant, no env override), migration 0117, human-cookie-only active platform_admin authorization plus transaction-time role recheck. Owner dedup A is decided and implemented separately; no dedup-table writes belong here. The legacy manual path remains for uninitialized tenants. Exact implementation contracts and the three delivery checkpoints are in docs/design/LIVE-TARGETS-IMPLEMENTATION.md. The original pending-decision text above is historical design context, superseded by these rulings.

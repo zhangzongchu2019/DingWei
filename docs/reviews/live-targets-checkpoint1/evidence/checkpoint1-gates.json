@@ -1,0 +1,424 @@
+[
+  {
+    "name": "policy3",
+    "args": [
+      "./internal/consenttargets",
+      "-count=3"
+    ],
+    "rc": 0,
+    "start": "2026-11-19T15:50:59.410798+00:00",
+    "end": "2026-11-19T15:51:25.013166+00:00",
+    "sha256": "18d7ccee65dc936e617f0eb2f872f30cb27a74140b93eab0b36797e3d0276c70",
+    "pass": [
+      "TestLiveTargetsSeedParserDistinguishesAbsentEmptyAndMalformed",
+      "TestLiveTargetsCapacityConstantAndAtomicRejection",
+      "TestLiveTargetsTenantIsolationRevisionAndEmptyState",
+      "TestLiveTargetsRoleRecheckAndAuditFailClosed",
+      "TestLiveTargetsSeedAtomicIdempotentAndDoesNotOverwriteAdmin",
+      "TestLiveTargetsStableIDAndCurrentIdentity",
+      "TestLiveTargetsConcurrentCASAndCrossHubFreshness",
+      "TestLiveTargetsPGFailureDoesNotBecomeManualOrEmpty",
+      "TestLiveTargetsSeedParserDistinguishesAbsentEmptyAndMalformed",
+      "TestLiveTargetsCapacityConstantAndAtomicRejection",
+      "TestLiveTargetsTenantIsolationRevisionAndEmptyState",
+      "TestLiveTargetsRoleRecheckAndAuditFailClosed",
+      "TestLiveTargetsSeedAtomicIdempotentAndDoesNotOverwriteAdmin",
+      "TestLiveTargetsStableIDAndCurrentIdentity",
+      "TestLiveTargetsConcurrentCASAndCrossHubFreshness",
+      "TestLiveTargetsPGFailureDoesNotBecomeManualOrEmpty",
+      "TestLiveTargetsSeedParserDistinguishesAbsentEmptyAndMalformed",
+      "TestLiveTargetsCapacityConstantAndAtomicRejection",
+      "TestLiveTargetsTenantIsolationRevisionAndEmptyState",
+      "TestLiveTargetsRoleRecheckAndAuditFailClosed",
+      "TestLiveTargetsSeedAtomicIdempotentAndDoesNotOverwriteAdmin",
+      "TestLiveTargetsStableIDAndCurrentIdentity",
+      "TestLiveTargetsConcurrentCASAndCrossHubFreshness",
+      "TestLiveTargetsPGFailureDoesNotBecomeManualOrEmpty"
+    ],
+    "fail": [],
+    "skip": [],
+    "build_failed": false
+  },
+  {
+    "name": "migration3",
+    "args": [
+      "./internal/store/migrate",
+      "-count=3"
+    ],
+    "rc": 0,
+    "start": "2026-11-19T15:51:25.013476+00:00",
+    "end": "2026-11-19T15:52:36.878084+00:00",
+    "sha256": "29a2fc231dacac834204ec2e99c5eec9e58ebf71d5709a704b09e44cb3344bad",
+    "pass": [
+      "TestConsent0108AppliesAfter0110And0111OnlyOnce",
+      "TestExternalDisplayNameMigrationBackfillsWithoutChangingAddress",
+      "TestConsentMigrationLedgerPG",
+      "TestDomainOf_NumberRangeMapping",
+      "TestLedgerInDomains_PartitionsRealLedger",
+      "TestMigrate_RejectsBadDomainSetBeforeTouchingDB",
+      "TestMigrate_DomainScopingOnRealLedger/Hub_\u4fa7\u53ea\u65bd\u52a0_Hub_\u57df",
+      "TestMigrate_DomainScopingOnRealLedger/fanout_\u4fa7\u53ea\u65bd\u52a0_fanout_\u57df",
+      "TestMigrate_DomainScopingOnRealLedger/\u65e2\u6709_Hub_\u5347\u7ea7\u5e94\u7528\u5168\u90e8\u540e\u7eed_Hub_\u8fc1\u79fb",
+      "TestMigrate_DomainScopingOnRealLedger/fanout_\u5e93\u4e0a\u8dd1_Hub_\u4fa7_Migrate_\u21d2_\u62d2\u7edd\u4e14\u4e0d\u52a8\u5e93",
+      "TestMigrate_DomainScopingOnRealLedger/Hub_\u5e93\u4e0a\u8dd1_fanout_\u4fa7_Migrate_\u21d2_\u62d2\u7edd\u4e14\u4e0d\u52a8\u5e93",
+      "TestMigrate_DomainScopingOnRealLedger",
+      "TestExternalGroupMigration0113AddsOptionalPairAndStableRoute",
+      "TestGroupCommunicationMigrationKeepsOldCatalogCompatible",
+      "TestMigrate_RealLedgerSatisfiesIdentityCheckSchema",
+      "TestMigrate_AuditLogAcceptsIdentityWrites",
+      "TestLedgerShapeMatchesDomainDDL",
+      "TestFrozenBodyMatchesSelfReportedSHA/0100_identity_baseline.sql",
+      "TestFrozenBodyMatchesSelfReportedSHA/0400_fanout_baseline.sql",
+      "TestFrozenBodyMatchesSelfReportedSHA",
+      "TestAppliedEntriesAreImmutable",
+      "TestLedger_EmbeddedEntries",
+      "TestRegister_DuplicatePanics",
+      "TestRegister_EmptyNameOrBodyPanics/\u7f3a\u540d\u5b57",
+      "TestRegister_EmptyNameOrBodyPanics/\u6b63\u6587\u53ea\u6709\u7a7a\u767d",
+      "TestRegister_EmptyNameOrBodyPanics",
+      "TestLedger_RegisterCollidingWithEmbeddedIsError",
+      "TestLedger_RegisteredEntriesSortWithEmbedded",
+      "TestMigrateEntries_AppliesSortedOnceAndRecordsClock",
+      "TestMigrateEntries_RefusesChangedEntry",
+      "TestMigrateEntries_FailedEntryLeavesNoTrace",
+      "TestMigrateEntries_RejectsBadInputBeforeTouchingDB/\u7f3a\u540d\u5b57",
+      "TestMigrateEntries_RejectsBadInputBeforeTouchingDB/\u540d\u5b57\u4e0d\u5e26_.sql",
+      "TestMigrateEntries_RejectsBadInputBeforeTouchingDB/\u6b63\u6587\u4e3a\u7a7a",
+      "TestMigrateEntries_RejectsBadInputBeforeTouchingDB/\u540c\u6279\u649e\u540d",
+      "TestMigrateEntries_RejectsBadInputBeforeTouchingDB",
+      "TestMigrateEntries_RejectsZeroClock",
+      "TestMigrateEntries_NilClockUsesReal",
+      "TestMigrateEntries_NilPoolIsError",
+      "TestMigrateEntries_LedgerInsertFailureRollsBackDDL",
+      "TestMigrate_ConcurrentRunnersAllSucceed",
+      "TestR31HostedBaselineCatalogue",
+      "TestR31HostedEmptyAndR30Adoption/empty",
+      "TestR31HostedEmptyAndR30Adoption/r30-direct-with-data",
+      "TestR31HostedEmptyAndR30Adoption",
+      "TestR31HostedPartialShapeRefusesAdoption",
+      "TestConsent0108AppliesAfter0110And0111OnlyOnce",
+      "TestExternalDisplayNameMigrationBackfillsWithoutChangingAddress",
+      "TestConsentMigrationLedgerPG",
+      "TestDomainOf_NumberRangeMapping",
+      "TestLedgerInDomains_PartitionsRealLedger",
+      "TestMigrate_RejectsBadDomainSetBeforeTouchingDB",
+      "TestMigrate_DomainScopingOnRealLedger/Hub_\u4fa7\u53ea\u65bd\u52a0_Hub_\u57df",
+      "TestMigrate_DomainScopingOnRealLedger/fanout_\u4fa7\u53ea\u65bd\u52a0_fanout_\u57df",
+      "TestMigrate_DomainScopingOnRealLedger/\u65e2\u6709_Hub_\u5347\u7ea7\u5e94\u7528\u5168\u90e8\u540e\u7eed_Hub_\u8fc1\u79fb",
+      "TestMigrate_DomainScopingOnRealLedger/fanout_\u5e93\u4e0a\u8dd1_Hub_\u4fa7_Migrate_\u21d2_\u62d2\u7edd\u4e14\u4e0d\u52a8\u5e93",
+      "TestMigrate_DomainScopingOnRealLedger/Hub_\u5e93\u4e0a\u8dd1_fanout_\u4fa7_Migrate_\u21d2_\u62d2\u7edd\u4e14\u4e0d\u52a8\u5e93",
+      "TestMigrate_DomainScopingOnRealLedger",
+      "TestExternalGroupMigration0113AddsOptionalPairAndStableRoute",
+      "TestGroupCommunicationMigrationKeepsOldCatalogCompatible",
+      "TestMigrate_RealLedgerSatisfiesIdentityCheckSchema",
+      "TestMigrate_AuditLogAcceptsIdentityWrites",
+      "TestLedgerShapeMatchesDomainDDL",
+      "TestFrozenBodyMatchesSelfReportedSHA/0100_identity_baseline.sql",
+      "TestFrozenBodyMatchesSelfReportedSHA/0400_fanout_baseline.sql",
+      "TestFrozenBodyMatchesSelfReportedSHA",
+      "TestAppliedEntriesAreImmutable",
+      "TestLedger_EmbeddedEntries",
+      "TestRegister_DuplicatePanics",
+      "TestRegister_EmptyNameOrBodyPanics/\u7f3a\u540d\u5b57",
+      "TestRegister_EmptyNameOrBodyPanics/\u6b63\u6587\u53ea\u6709\u7a7a\u767d",
+      "TestRegister_EmptyNameOrBodyPanics",
+      "TestLedger_RegisterCollidingWithEmbeddedIsError",
+      "TestLedger_RegisteredEntriesSortWithEmbedded",
+      "TestMigrateEntries_AppliesSortedOnceAndRecordsClock",
+      "TestMigrateEntries_RefusesChangedEntry",
+      "TestMigrateEntries_FailedEntryLeavesNoTrace",
+      "TestMigrateEntries_RejectsBadInputBeforeTouchingDB/\u7f3a\u540d\u5b57",
+      "TestMigrateEntries_RejectsBadInputBeforeTouchingDB/\u540d\u5b57\u4e0d\u5e26_.sql",
+      "TestMigrateEntries_RejectsBadInputBeforeTouchingDB/\u6b63\u6587\u4e3a\u7a7a",
+      "TestMigrateEntries_RejectsBadInputBeforeTouchingDB/\u540c\u6279\u649e\u540d",
+      "TestMigrateEntries_RejectsBadInputBeforeTouchingDB",
+      "TestMigrateEntries_RejectsZeroClock",
+      "TestMigrateEntries_NilClockUsesReal",
+      "TestMigrateEntries_NilPoolIsError",
+      "TestMigrateEntries_LedgerInsertFailureRollsBackDDL",
+      "TestMigrate_ConcurrentRunnersAllSucceed",
+      "TestR31HostedBaselineCatalogue",
+      "TestR31HostedEmptyAndR30Adoption/empty",
+      "TestR31HostedEmptyAndR30Adoption/r30-direct-with-data",
+      "TestR31HostedEmptyAndR30Adoption",
+      "TestR31HostedPartialShapeRefusesAdoption",
+      "TestConsent0108AppliesAfter0110And0111OnlyOnce",
+      "TestExternalDisplayNameMigrationBackfillsWithoutChangingAddress",
+      "TestConsentMigrationLedgerPG",
+      "TestDomainOf_NumberRangeMapping",
+      "TestLedgerInDomains_PartitionsRealLedger",
+      "TestMigrate_RejectsBadDomainSetBeforeTouchingDB",
+      "TestMigrate_DomainScopingOnRealLedger/Hub_\u4fa7\u53ea\u65bd\u52a0_Hub_\u57df",
+      "TestMigrate_DomainScopingOnRealLedger/fanout_\u4fa7\u53ea\u65bd\u52a0_fanout_\u57df",
+      "TestMigrate_DomainScopingOnRealLedger/\u65e2\u6709_Hub_\u5347\u7ea7\u5e94\u7528\u5168\u90e8\u540e\u7eed_Hub_\u8fc1\u79fb",
+      "TestMigrate_DomainScopingOnRealLedger/fanout_\u5e93\u4e0a\u8dd1_Hub_\u4fa7_Migrate_\u21d2_\u62d2\u7edd\u4e14\u4e0d\u52a8\u5e93",
+      "TestMigrate_DomainScopingOnRealLedger/Hub_\u5e93\u4e0a\u8dd1_fanout_\u4fa7_Migrate_\u21d2_\u62d2\u7edd\u4e14\u4e0d\u52a8\u5e93",
+      "TestMigrate_DomainScopingOnRealLedger",
+      "TestExternalGroupMigration0113AddsOptionalPairAndStableRoute",
+      "TestGroupCommunicationMigrationKeepsOldCatalogCompatible",
+      "TestMigrate_RealLedgerSatisfiesIdentityCheckSchema",
+      "TestMigrate_AuditLogAcceptsIdentityWrites",
+      "TestLedgerShapeMatchesDomainDDL",
+      "TestFrozenBodyMatchesSelfReportedSHA/0100_identity_baseline.sql",
+      "TestFrozenBodyMatchesSelfReportedSHA/0400_fanout_baseline.sql",
+      "TestFrozenBodyMatchesSelfReportedSHA",
+      "TestAppliedEntriesAreImmutable",
+      "TestLedger_EmbeddedEntries",
+      "TestRegister_DuplicatePanics",
+      "TestRegister_EmptyNameOrBodyPanics/\u7f3a\u540d\u5b57",
+      "TestRegister_EmptyNameOrBodyPanics/\u6b63\u6587\u53ea\u6709\u7a7a\u767d",
+      "TestRegister_EmptyNameOrBodyPanics",
+      "TestLedger_RegisterCollidingWithEmbeddedIsError",
+      "TestLedger_RegisteredEntriesSortWithEmbedded",
+      "TestMigrateEntries_AppliesSortedOnceAndRecordsClock",
+      "TestMigrateEntries_RefusesChangedEntry",
+      "TestMigrateEntries_FailedEntryLeavesNoTrace",
+      "TestMigrateEntries_RejectsBadInputBeforeTouchingDB/\u7f3a\u540d\u5b57",
+      "TestMigrateEntries_RejectsBadInputBeforeTouchingDB/\u540d\u5b57\u4e0d\u5e26_.sql",
+      "TestMigrateEntries_RejectsBadInputBeforeTouchingDB/\u6b63\u6587\u4e3a\u7a7a",
+      "TestMigrateEntries_RejectsBadInputBeforeTouchingDB/\u540c\u6279\u649e\u540d",
+      "TestMigrateEntries_RejectsBadInputBeforeTouchingDB",
+      "TestMigrateEntries_RejectsZeroClock",
+      "TestMigrateEntries_NilClockUsesReal",
+      "TestMigrateEntries_NilPoolIsError",
+      "TestMigrateEntries_LedgerInsertFailureRollsBackDDL",
+      "TestMigrate_ConcurrentRunnersAllSucceed",
+      "TestR31HostedBaselineCatalogue",
+      "TestR31HostedEmptyAndR30Adoption/empty",
+      "TestR31HostedEmptyAndR30Adoption/r30-direct-with-data",
+      "TestR31HostedEmptyAndR30Adoption",
+      "TestR31HostedPartialShapeRefusesAdoption"
+    ],
+    "fail": [],
+    "skip": [],
+    "build_failed": false
+  },
+  {
+    "name": "M1-role-type",
+    "args": [
+      "./internal/consenttargets",
+      "-run",
+      "^TestLiveTargetsRoleRecheckAndAuditFailClosed$",
+      "-count=1"
+    ],
+    "rc": 1,
+    "start": "2026-11-19T15:52:36.879157+00:00",
+    "end": "2026-11-19T15:52:38.632149+00:00",
+    "sha256": "31a472ef9d1c4052e246acc05328fcdfd0a037c23f9d363e2a677586d26d822a",
+    "pass": [],
+    "fail": [
+      "TestLiveTargetsRoleRecheckAndAuditFailClosed"
+    ],
+    "skip": [],
+    "build_failed": false
+  },
+  {
+    "name": "M1-role-type-restored",
+    "args": [
+      "./internal/consenttargets",
+      "-run",
+      "^TestLiveTargetsRoleRecheckAndAuditFailClosed$",
+      "-count=1"
+    ],
+    "rc": 0,
+    "start": "2026-11-19T15:52:38.632821+00:00",
+    "end": "2026-11-19T15:52:40.404543+00:00",
+    "sha256": "e3305315ba3873fca2fa0295b98d07125834592a3fcfe92a0785a923aa1e43b5",
+    "pass": [
+      "TestLiveTargetsRoleRecheckAndAuditFailClosed"
+    ],
+    "fail": [],
+    "skip": [],
+    "build_failed": false
+  },
+  {
+    "name": "M2-transaction-role",
+    "args": [
+      "./internal/consenttargets",
+      "-run",
+      "^TestLiveTargetsRoleRecheckAndAuditFailClosed$",
+      "-count=1"
+    ],
+    "rc": 1,
+    "start": "2026-11-19T15:52:40.405067+00:00",
+    "end": "2026-11-19T15:52:42.094914+00:00",
+    "sha256": "876a42a39f8164381e2bdc0a5f4b03504dca0a6ffc4636141211c77f9101eed0",
+    "pass": [],
+    "fail": [
+      "TestLiveTargetsRoleRecheckAndAuditFailClosed"
+    ],
+    "skip": [],
+    "build_failed": false
+  },
+  {
+    "name": "M2-transaction-role-restored",
+    "args": [
+      "./internal/consenttargets",
+      "-run",
+      "^TestLiveTargetsRoleRecheckAndAuditFailClosed$",
+      "-count=1"
+    ],
+    "rc": 0,
+    "start": "2026-11-19T15:52:42.095302+00:00",
+    "end": "2026-11-19T15:52:43.746335+00:00",
+    "sha256": "e3da06fb1c2c2262d640e1af2660db01f04877226c6d25bf2b3c81d233cfb9e6",
+    "pass": [
+      "TestLiveTargetsRoleRecheckAndAuditFailClosed"
+    ],
+    "fail": [],
+    "skip": [],
+    "build_failed": false
+  },
+  {
+    "name": "M3-tenant-read",
+    "args": [
+      "./internal/consenttargets",
+      "-run",
+      "^TestLiveTargetsTenantIsolationRevisionAndEmptyState$",
+      "-count=1"
+    ],
+    "rc": 1,
+    "start": "2026-11-19T15:52:43.746872+00:00",
+    "end": "2026-11-19T15:52:45.445918+00:00",
+    "sha256": "fd57436d10658f27bd0ad9266ca9cd17fd4ea000aff759c6cbf84a7c470f0667",
+    "pass": [],
+    "fail": [
+      "TestLiveTargetsTenantIsolationRevisionAndEmptyState"
+    ],
+    "skip": [],
+    "build_failed": false
+  },
+  {
+    "name": "M3-tenant-read-restored",
+    "args": [
+      "./internal/consenttargets",
+      "-run",
+      "^TestLiveTargetsTenantIsolationRevisionAndEmptyState$",
+      "-count=1"
+    ],
+    "rc": 0,
+    "start": "2026-11-19T15:52:45.446335+00:00",
+    "end": "2026-11-19T15:52:47.562121+00:00",
+    "sha256": "df6d8940e819cb2d1d56435be49d2977e863cb0ed85985e1b3f964a02590a4b2",
+    "pass": [
+      "TestLiveTargetsTenantIsolationRevisionAndEmptyState"
+    ],
+    "fail": [],
+    "skip": [],
+    "build_failed": false
+  },
+  {
+    "name": "M4-seed-overwrite",
+    "args": [
+      "./internal/consenttargets",
+      "-run",
+      "^TestLiveTargetsSeedAtomicIdempotentAndDoesNotOverwriteAdmin$",
+      "-count=1"
+    ],
+    "rc": 1,
+    "start": "2026-11-19T15:52:47.562778+00:00",
+    "end": "2026-11-19T15:52:49.279355+00:00",
+    "sha256": "751a3c11139548a3f99866a5e15fdcb756ce69d56df8979d20e2b901871c13b1",
+    "pass": [],
+    "fail": [
+      "TestLiveTargetsSeedAtomicIdempotentAndDoesNotOverwriteAdmin"
+    ],
+    "skip": [],
+    "build_failed": false
+  },
+  {
+    "name": "M4-seed-overwrite-restored",
+    "args": [
+      "./internal/consenttargets",
+      "-run",
+      "^TestLiveTargetsSeedAtomicIdempotentAndDoesNotOverwriteAdmin$",
+      "-count=1"
+    ],
+    "rc": 0,
+    "start": "2026-11-19T15:52:49.279771+00:00",
+    "end": "2026-11-19T15:52:50.931353+00:00",
+    "sha256": "ce6c9b0dc2dd0f193b28b878735774da4c0784ec58ad67c116b258730afb3337",
+    "pass": [
+      "TestLiveTargetsSeedAtomicIdempotentAndDoesNotOverwriteAdmin"
+    ],
+    "fail": [],
+    "skip": [],
+    "build_failed": false
+  },
+  {
+    "name": "M5-audit-optional",
+    "args": [
+      "./internal/consenttargets",
+      "-run",
+      "^TestLiveTargetsRoleRecheckAndAuditFailClosed$",
+      "-count=1"
+    ],
+    "rc": 1,
+    "start": "2026-11-19T15:52:50.931974+00:00",
+    "end": "2026-11-19T15:52:52.662354+00:00",
+    "sha256": "f20296fdf945f5ee83cd6e76f18e8131bea6dc13163ba64681c9705bd1229a88",
+    "pass": [],
+    "fail": [
+      "TestLiveTargetsRoleRecheckAndAuditFailClosed"
+    ],
+    "skip": [],
+    "build_failed": false
+  },
+  {
+    "name": "M5-audit-optional-restored",
+    "args": [
+      "./internal/consenttargets",
+      "-run",
+      "^TestLiveTargetsRoleRecheckAndAuditFailClosed$",
+      "-count=1"
+    ],
+    "rc": 0,
+    "start": "2026-11-19T15:52:52.662786+00:00",
+    "end": "2026-11-19T15:52:54.386932+00:00",
+    "sha256": "dacbf401c31b61f6005e34ef7d8b88916cff6e23bf9cba2b486b7bdc704eb170",
+    "pass": [
+      "TestLiveTargetsRoleRecheckAndAuditFailClosed"
+    ],
+    "fail": [],
+    "skip": [],
+    "build_failed": false
+  },
+  {
+    "name": "M6-cap-65",
+    "args": [
+      "./internal/consenttargets",
+      "-run",
+      "^TestLiveTargetsCapacityConstantAndAtomicRejection$",
+      "-count=1"
+    ],
+    "rc": 1,
+    "start": "2026-11-19T15:52:54.387668+00:00",
+    "end": "2026-11-19T15:52:54.952591+00:00",
+    "sha256": "8a213c9f32fdbbb1de5a415e2fa59a4f151069c9bb12c3273ce0d6e0c2998eb4",
+    "pass": [],
+    "fail": [
+      "TestLiveTargetsCapacityConstantAndAtomicRejection"
+    ],
+    "skip": [],
+    "build_failed": false
+  },
+  {
+    "name": "M6-cap-65-restored",
+    "args": [
+      "./internal/consenttargets",
+      "-run",
+      "^TestLiveTargetsCapacityConstantAndAtomicRejection$",
+      "-count=1"
+    ],
+    "rc": 0,
+    "start": "2026-11-19T15:52:54.953653+00:00",
+    "end": "2026-11-19T15:52:56.621754+00:00",
+    "sha256": "6898debfec78162aaf3f7257c4c72d932b282d2918ccb97e622e6b80cc42f3bd",
+    "pass": [
+      "TestLiveTargetsCapacityConstantAndAtomicRejection"
+    ],
+    "fail": [],
+    "skip": [],
+    "build_failed": false
+  }
+]
