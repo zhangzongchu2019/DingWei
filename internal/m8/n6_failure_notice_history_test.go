@@ -144,13 +144,28 @@ func TestN6FailureNoticeHistoryProjectsEnrolledSubAgentFromShortEndpoint(t *test
 	if err != nil {
 		t.Fatal(err)
 	}
-	rootFullName := strings.ToLower(e.svc.FullName(e.ctx, root))
+	rootFullName := e.svc.FullName(e.ctx, root)
+	rootRouteName := strings.ToLower(rootFullName)
 	rootSession := strings.ToLower(root.Name)
-	if err := db.UpsertSessionEndpoint(e.ctx, model.SessionEndpoint{
-		KeyID: AgentKeyID(root.OwnerLC), SessionName: rootSession, FullSessionName: rootFullName,
-		OwnerKey: AgentKeyID(root.OwnerLC), Active: true,
-	}); err != nil {
+	conn, status, body := e.dial(e.cred, "version=0.2.3.39&tool=codex")
+	if conn == nil {
+		t.Fatalf("credential WS enrollment status=%d body=%s", status, body)
+	}
+	reader(conn)
+	t.Cleanup(func() { conn.CloseNow() })
+	waitSessionOnline(t, h, AgentKeyID(root.OwnerLC), rootSession)
+	endpoints, err := db.ListSessionEndpoints(e.ctx)
+	if err != nil {
 		t.Fatal(err)
+	}
+	endpointFound := false
+	for _, endpoint := range endpoints {
+		if endpoint.KeyID == AgentKeyID(root.OwnerLC) && endpoint.SessionName == rootSession && endpoint.FullSessionName == rootFullName {
+			endpointFound = true
+		}
+	}
+	if !endpointFound {
+		t.Fatalf("credential WS did not persist short session plus canonical full name: %+v", endpoints)
 	}
 	history, err := store.OpenSessionHistory(filepath.Join(t.TempDir(), "history.db"))
 	if err != nil {
@@ -162,7 +177,7 @@ func TestN6FailureNoticeHistoryProjectsEnrolledSubAgentFromShortEndpoint(t *test
 	}
 	h.SessionHistory, h.SessionHistoryEnabled = history, true
 
-	scope := &subagent.Scope{RootID: root.ID, FullName: "aa." + rootFullName, NodeID: "node-a", Generation: 1, Path: []string{"aa"}}
+	scope := &subagent.Scope{RootID: root.ID, FullName: "aa." + rootRouteName, NodeID: "node-a", Generation: 1, Path: []string{"aa"}}
 	route, err := json.Marshal(subagent.DeliveryRoute{From: scope})
 	if err != nil {
 		t.Fatal(err)
