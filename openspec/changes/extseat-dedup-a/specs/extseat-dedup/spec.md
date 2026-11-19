@@ -26,12 +26,20 @@
 - **WHEN** 原配对组已失效，席位 routing_enabled 且为普通组成员
 - **THEN** 复用原席位，普通组通信可用，原配对组期限与成员不变
 
-### Requirement: ESD-003 单活令牌代际
-服务 SHALL 在任一路径复用既有席位（配对自动、无配对自动、手选恢复）时于同事务把席位 auth_generation 加一并签发新代际令牌；该席位所有旧代际令牌下次使用 MUST 返回 ErrTokenRevoked。新开户代际仍为 1；Revoke 语义不变。
+### Requirement: ESD-003 复用令牌多活与上限（丙）
+服务 SHALL 在任一路径复用既有席位（配对自动、无配对自动、手选恢复）时不抬升 auth_generation，按现 generation 签发新令牌，旧令牌保持有效；每席位活令牌（revoked_at IS NULL ∧ 未过期）上限 N＝4（代码常量，测试钉值，MUST NOT 经 env 或配置改变），超限 MUST 于同事务吊销最旧一枚（按签发时刻最早，置其 revoked_at）；签发与淘汰 MUST 入审计（client_id 入 detail，不作安全边界、不进去重键，不记 bearer）。新开户代际仍为 1；席位 Revoke 仍一键吊销全部令牌；load() 逐枚 revoked_at 与代际校验不变。
 
-#### Scenario: ESD-S006 复用吊销旧令牌
-- **WHEN** 复用签发完成后，持旧 bearer 调用 Authenticate
-- **THEN** 返回 ErrTokenRevoked，新 bearer 可正常认证
+#### Scenario: ESD-S006 复用保留旧令牌（多活）
+- **WHEN** 复用签发完成后，持旧 bearer 与新 bearer 分别调用 Authenticate（活令牌数未超 N）
+- **THEN** 两者均认证成功（代际未抬），席位活令牌数 ≤N
+
+#### Scenario: ESD-S015 上限淘汰最旧
+- **WHEN** 席位已有 N＝4 枚活令牌，复用签发第 5 枚
+- **THEN** 签发时刻最早一枚 revoked_at 被置、下次使用返回 ErrTokenRevoked，其余 3 枚与新枚不受影响，审计含签发与淘汰行（client_id detail、无 bearer）
+
+#### Scenario: ESD-S016 席位 Revoke 全吊销
+- **WHEN** 多活令牌席位被 Revoke
+- **THEN** 全部令牌下次使用返回 ErrTokenRevoked，席位与 Agent 撤销态不变
 
 #### Scenario: ESD-S007 冻结恢复语义不回归
 - **WHEN** 运行 GROUPS 既有恢复格（过期令牌恢复原席位、无配对稳定身份）
