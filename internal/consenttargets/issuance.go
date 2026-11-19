@@ -34,11 +34,15 @@ func (s *Store) GuardTx(ctx context.Context, tx repo.Tx, principalTenant, target
 	if err := lock(ctx, tx, b.Tenant, false); err != nil {
 		return err
 	}
-	p, err := read(ctx, tx, b.Tenant)
-	if err != nil {
+	var revision int64
+	initialized := true
+	err := tx.QueryRow(ctx, `SELECT revision FROM np_consent_target_policy WHERE tenant_key=$1`, b.Tenant).Scan(&revision)
+	if errors.Is(err, sql.ErrNoRows) {
+		initialized = false
+	} else if err != nil {
 		return err
 	}
-	if p.Revision != b.Revision || p.Initialized != b.Initialized {
+	if revision != b.Revision || initialized != b.Initialized {
 		return ErrRevision
 	}
 	if targetID == "" {
@@ -52,19 +56,18 @@ func (s *Store) GuardTx(ctx context.Context, tx repo.Tx, principalTenant, target
 	if b.TargetID != targetID {
 		return ErrTarget
 	}
-	if p.Initialized {
-		found := false
-		for _, t := range p.Targets {
-			if t.AgentID == targetID && t.Available {
-				found = true
-				break
-			}
+	if initialized {
+		var found bool
+		if err := tx.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM np_consent_target_member WHERE tenant_key=$1 AND agent_id=$2)`, b.Tenant, targetID).Scan(&found); err != nil {
+			return err
 		}
 		if !found {
 			return ErrTarget
 		}
 	}
-	return target(ctx, tx, targetID)
+	// The owning issuance service still validates/locks target identity and AG.
+	// This hook only reads 0117; it does not change or infer group permission.
+	return nil
 }
 
 // Resolve captures a stable identity for the legacy manual (uninitialized)

@@ -57,11 +57,6 @@ func (s *Service) Reauthenticate(ctx context.Context, p extshared.Principal, sea
 		if err != nil {
 			return err
 		}
-		if s.ConsentGuard != nil {
-			if err = s.ConsentGuard(ctx, tx, p, ""); err != nil {
-				return err
-			}
-		}
 		now := s.now()
 		seat.ID = seat.AgentID
 		seat.FullName = seat.Name + "." + seat.ownerShort
@@ -73,7 +68,10 @@ func (s *Service) Reauthenticate(ctx context.Context, p extshared.Principal, sea
 		if _, err = tx.Exec(ctx, `INSERT INTO np_extseat_token(id,token_hash,seat_id,auth_generation,created_at,last_auth_at,expires_at,audience,scopes) VALUES($1,$2,$3,$4,$5,$5,$6,$7,$8)`, id, identity.HashSecret(raw), seatID, seat.AuthGeneration, now, seat.ExpiresAt, s.Resource, extshared.ScopeString()); err != nil {
 			return err
 		}
-		return s.audit(ctx, tx, seat.OwnerLC, "extseat.reauthenticated", seatID, now)
+		if err = s.audit(ctx, tx, seat.OwnerLC, "extseat.reauthenticated", seatID, now); err != nil {
+			return err
+		}
+		return s.finishConsent(ctx, tx, p, "")
 	})
 	if e != nil {
 		return "", Seat{}, "", e

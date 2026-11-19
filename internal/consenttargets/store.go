@@ -256,6 +256,21 @@ func (s *Store) Replace(ctx context.Context, actor, tenant string, expected int6
 			}
 			return err
 		}
+		// Identity locks precede the policy lock, matching issuance (identity /
+		// dedup work first, read-only policy fence last). Never hold an exclusive
+		// policy lock while waiting for a user row that issuance may own.
+		ordered, validationErr := normalizedIDs(ids)
+		if validationErr == nil {
+			for _, id := range ordered {
+				if err := target(ctx, tx, id); err != nil {
+					if !errors.Is(err, ErrTarget) {
+						return err
+					}
+					validationErr = err
+					break
+				}
+			}
+		}
 		if err := lock(ctx, tx, tenant, true); err != nil {
 			return err
 		}
@@ -269,19 +284,10 @@ func (s *Store) Replace(ctx context.Context, actor, tenant string, expected int6
 		if len(reason) > 256 || !utf8.ValidString(reason) || strings.ContainsRune(reason, 0) {
 			return deny(ErrInvalid, old.Revision)
 		}
-		ids, err := normalizedIDs(ids)
-		if err != nil {
-			return deny(err, old.Revision)
+		if validationErr != nil {
+			return deny(validationErr, old.Revision)
 		}
-		for _, id := range ids {
-			if err = target(ctx, tx, id); err != nil {
-				if errors.Is(err, ErrTarget) {
-					return deny(err, old.Revision)
-				}
-				return err
-			}
-		}
-		result, err = write(ctx, tx, old, ids, actor, "admin", reason, s.now())
+		result, err = write(ctx, tx, old, ordered, actor, "admin", reason, s.now())
 		return err
 	})
 	if err != nil {
@@ -315,6 +321,36 @@ func (s *Store) Seed(ctx context.Context, seeds map[string][]string) error {
 	}
 	sort.Strings(tenants)
 	return s.tx(ctx, func(tx repo.Tx) error {
+		prepared := map[string][]string{}
+		// Resolve and lock identities before taking policy locks, like Replace and
+		// issuance. A second Hub may already be serving requests while this seeds.
+		for _, tenant := range tenants {
+			var initialized bool
+			if err := tx.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM np_consent_target_policy WHERE tenant_key=$1)`, tenant).Scan(&initialized); err != nil {
+				return err
+			}
+			if initialized {
+				continue
+			}
+			ids := []string{}
+			for _, name := range seeds[tenant] {
+				var id string
+				err := tx.QueryRow(ctx, `SELECT a.id FROM np_agent a JOIN np_user u ON u.user_id_lc=a.owner_lc
+WHERE lower(a.name||'.'||u.short_name)=lower($1) AND a.state='active' AND u.state='active' AND a.origin<>'external' FOR SHARE OF a,u`, name).Scan(&id)
+				if errors.Is(err, sql.ErrNoRows) {
+					return ErrTarget
+				}
+				if err != nil {
+					return err
+				}
+				ids = append(ids, id)
+			}
+			normalized, err := normalizedIDs(ids)
+			if err != nil {
+				return err
+			}
+			prepared[tenant] = normalized
+		}
 		for _, tenant := range tenants {
 			if err := lock(ctx, tx, tenant, true); err != nil {
 				return err
@@ -328,23 +364,10 @@ func (s *Store) Seed(ctx context.Context, seeds map[string][]string) error {
 			if old.Initialized {
 				continue
 			}
-			ids := []string{}
-			for _, name := range seeds[tenant] {
-				var id string
-				err = tx.QueryRow(ctx, `SELECT a.id FROM np_agent a JOIN np_user u ON u.user_id_lc=a.owner_lc
-WHERE lower(a.name||'.'||u.short_name)=lower($1) AND a.state='active' AND u.state='active' AND a.origin<>'external' FOR SHARE OF a,u`, name).Scan(&id)
-				if errors.Is(err, sql.ErrNoRows) {
-					return ErrTarget
-				}
-				if err != nil {
-					return err
-				}
-				ids = append(ids, id)
-			}
-			ids, err = normalizedIDs(ids)
-			if err != nil {
-				return err
-			}
+			ids, ok := prepared[tenant]
+			if !ok {
+				return ErrRevision
+			} // an out-of-band deletion is not initialization authority
 			if _, err = write(ctx, tx, old, ids, "system:consent-seed", "seed", "bootstrap", s.now()); err != nil {
 				return err
 			}
