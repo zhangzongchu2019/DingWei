@@ -16,6 +16,7 @@
 
 ```sh
 umask 077
+LIVE_TENANT_URLENCODED="$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$LIVE_TENANT")"
 curl --fail-with-body --silent --show-error \
   --cookie /run/private/console-cookie.jar \
   --output /run/private/live-policy.json \
@@ -23,8 +24,12 @@ curl --fail-with-body --silent --show-error \
 jq -e --arg tenant "$LIVE_TENANT" '
   .policy.tenant_key == $tenant and
   (.policy.revision | type == "number") and
+  (.policy.initialized | type == "boolean") and
+  (if .policy.initialized then .policy.revision >= 1 else .policy.revision == 0 end) and
   (.policy.targets | type == "array") and
   (.policy.targets | length <= 64) and
+  (.policy.targets | map(.agent_id) | length == (unique | length)) and
+  (.policy.targets | map(.full_name) | length == (unique | length)) and
   all(.policy.targets[]; .available == true and (.agent_id | type == "string") and (.full_name | type == "string"))
 ' /run/private/live-policy.json >/dev/null
 jq 'if .policy.initialized then
@@ -35,7 +40,7 @@ sha256sum /run/private/live-policy.json /run/private/old-consent-targets.json
 ```
 
 4. 若 GET 失败、租户不符、目标不可用、稳定 ID/名称不唯一、超过64、revision不明，停止；不能取旧 seed 或在线清单代替。若有不可用旧 ID，须在冻结前由管理员明确更新批准名单后重做快照，不能导出时静默删掉。initialized=false 的租户保留原手工模式；initialized=true 的空列表按上一节检查自动流程，否则继续阻断新 OAuth。
-5. 通过发布记录登记执行人、UTC、可信 tenant、revision、稳定 ID 集合、两个快照 SHA 和停写状态。配置内容只交受控部署配置，不把 cookie 或任何凭据混入快照。复读 GET 的 revision 和集合必须仍一致；任何变化重新停止并导出，不能混合两份快照。
+5. 导出审计由发布记录承担，GET 不宣称新增 PG 审计行。通过发布记录登记执行人、UTC、可信 tenant、revision、稳定 ID 集合、两个快照 SHA 和停写状态。配置内容只交受控部署配置，不把 cookie 或任何凭据混入快照。复读 GET 的 revision 和集合必须仍一致；任何变化重新停止并导出，不能混合两份快照。
 6. 由 prodops 按批准的旧 release set 停/换/起，使用同一最新 PG 与完整0117账本；把上一步 JSON 精确同步至旧件的静态配置，按原有配置加载方式设置 `DW_MCP_CONSENT_TARGETS_JSON`。不把这个 JSON 当 env shell 脚本 source。多 Hub 必须逐个使用相同快照、重启并确认，不能保留未同步旧实例。
 7. 在批准的测试身份上核旧程序启动、原迁移 digest 未变、名单快照对应、旧空列表没有回到手工输入，再按 GO 恢复允许的入口。若失败，保持入口阻断，不猜配置、不恢复旧库。旧实例在运行时无法自动同步后续 PG 编辑，所以编辑冻结须保持至全部前滚或另有批准同步流程。
 
