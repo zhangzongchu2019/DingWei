@@ -23,6 +23,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 SUITES = (
+	("console_live_targets", "node", ROOT / "view-service/console-live-targets-regression.js"),
     ("history_provenance", "node", ROOT / "view-service/history-provenance-browser-regression.js"),
     ("console_extseat_groups", "node", ROOT / "view-service/console-extseat-groups-regression.js"),
     ("renderer_model_admission", "node", ROOT / "view-service/renderer-model-admission-regression.js"),
