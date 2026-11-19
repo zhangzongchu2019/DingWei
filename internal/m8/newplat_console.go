@@ -60,6 +60,9 @@ func (h *Hub) handleNewPlatformConsolePlatform(w http.ResponseWriter, r *http.Re
 		if u, e := h.Identity.Store.GetUser(r.Context(), userLC); e == nil {
 			resp["agent_list_admin"] = u.State == identity.UserActive && u.Type == identity.UserPlatformAdmin
 			resp["hosted_node_admin"] = h.consoleHostedEnabled && u.State == identity.UserActive && u.Type == identity.UserPlatformAdmin
+			if h.consoleConsentTenant != "" && u.State == identity.UserActive && u.Type == identity.UserPlatformAdmin {
+				resp["consent_targets_tenant"] = h.consoleConsentTenant
+			}
 		}
 	}
 	// feishu_bound：【当前登录者本人】是否已有飞书身份（页面据此在「绑定飞书」按钮与「飞书已绑定」小字间切换）。

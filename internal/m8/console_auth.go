@@ -284,6 +284,9 @@ func (h *Hub) HandleConsolePage(w http.ResponseWriter, r *http.Request) {
 // The browser never probes an endpoint to guess whether the feature exists.
 func (h *Hub) SetConsoleHostedPageEnabled(enabled bool) { h.consoleHostedEnabled = enabled }
 
+// Startup only, after policy storage and management routes are verified.
+func (h *Hub) SetConsoleConsentTargetsTenant(tenant string) { h.consoleConsentTenant = tenant }
+
 // SetConsoleHostedAccessCheck is installed from the same startup policy/session
 // resolver as the hosted HTTP fence. A missing check is always closed.
 func (h *Hub) SetConsoleHostedAccessCheck(check func(*http.Request) bool) {
