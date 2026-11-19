@@ -17,6 +17,8 @@ var RequiredTables = []string{
 	"np_temp_group", "np_temp_group_member", "np_temp_group_use",
 	// 0107_mcpgw_oauth.sql（B 路）
 	"mcpgw_oauth",
+	// 0117_live_consent_targets.sql (runtime reads never use env fallback).
+	"np_consent_target_policy", "np_consent_target_member", "np_consent_target_audit",
 }
 
 // TableChecker 由装配层用实际的库连接实现（例如 SELECT to_regclass($1) IS NOT NULL）。
