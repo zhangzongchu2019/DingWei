@@ -242,6 +242,71 @@ func TestDeliveryACKV2SubAgentSenderNoticeRetainsVerifiedRoute(t *testing.T) {
 	}
 }
 
+func TestDeliveryACKV2SubAgentNoticeFailsClosedWhenStoredRouteHasNoFrom(t *testing.T) {
+	db, ctx := newTestSQLite(t)
+	now := time.Date(2026, 11, 19, 23, 20, 0, 0, time.UTC)
+	if err := db.BeginSubAgentConnection(ctx, "root-agent", 1); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.ReportSubAgentTree(ctx, "root-agent", subagent.Snapshot{ConnSeq: 1, Revision: 1, Nodes: []subagent.Node{{NodeID: "node-a", Name: "child", State: "active", Generation: 1}}}); err != nil {
+		t.Fatal(err)
+	}
+	source, err := db.ResolveSubAgent(ctx, "root-agent", 1, []string{"child"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	source.FullName = "child.sender.user"
+	for _, name := range []string{"sender", "child.sender.user"} {
+		if err := db.UpsertSessionEndpoint(ctx, model.SessionEndpoint{KeyID: "source-key", SessionName: name, Active: true}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := db.SetSessionEndpointDeliveryACK(ctx, "source-key", "sender", true); err != nil {
+		t.Fatal(err)
+	}
+	original := model.Envelope{ID: "child-source-missing-route", From: "child.sender.user#source-key", To: "target#target-key", Body: "MUST NOT BE COPIED"}
+	raw, err := json.Marshal(original)
+	if err != nil {
+		t.Fatal(err)
+	}
+	deliveryID := "child-source-missing-from"
+	d := model.SessionDelivery{ID: deliveryID, KeyID: "target-key", SessionName: "target", SourceMessageID: original.ID,
+		Envelope: string(raw), SourceType: "session_inbound", State: "sent", Attempts: 1, CreatedAt: now, SubRoute: &subagent.DeliveryRoute{From: source}}
+	if err := db.EnqueueSessionDelivery(ctx, d); err != nil {
+		t.Fatal(err)
+	}
+	// Simulate a persisted route record with no sender binding. A matching
+	// current endpoint must not be used as a replacement identity.
+	withoutFrom, err := json.Marshal(subagent.DeliveryRoute{To: source})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.db.ExecContext(ctx, `UPDATE session_delivery_sub_route SET route_json=? WHERE delivery_id=?`, string(withoutFrom), deliveryID); err != nil {
+		t.Fatal(err)
+	}
+	bound, err := db.BindSessionDeliveryACK(ctx, deliveryID, d.KeyID, d.SessionName, 2, "driver")
+	if err != nil {
+		t.Fatal(err)
+	}
+	queued := model.SessionDeliveryACK{DeliveryID: deliveryID, KeyID: d.KeyID, SessionName: d.SessionName, Protocol: 2, ProcessingMode: "driver", Generation: bound.AckGeneration, Phase: "queued", OccurredAt: now}
+	if _, _, err := db.ApplySessionDeliveryACK(ctx, queued, now); err != nil {
+		t.Fatal(err)
+	}
+	failure := queued
+	failure.Phase, failure.FailureReason, failure.Retryable = "failed", "session_unavailable", false
+	dead, changed, err := db.ApplySessionDeliveryACK(ctx, failure, now.Add(time.Second))
+	if err != nil || !changed || dead.State != "dead" {
+		t.Fatalf("subagent terminal ACK changed=%v delivery=%+v err=%v", changed, dead, err)
+	}
+	var notices int
+	if err := db.db.QueryRowContext(ctx, `SELECT count(*) FROM hub_failure_notice_outbox WHERE source_delivery_id=?`, deliveryID).Scan(&notices); err != nil {
+		t.Fatal(err)
+	}
+	if notices != 0 {
+		t.Fatalf("N6_MISSING_VERIFIED_CHILD_FROM_MUST_FAIL_CLOSED: dead=%s notices=%d; same-name endpoint must not receive it", dead.State, notices)
+	}
+}
+
 func TestLegacyQueueFullTerminalDoesNotCreateNegotiatedNotice(t *testing.T) {
 	db, ctx := newTestSQLite(t)
 	if err := db.UpsertSessionEndpoint(ctx, model.SessionEndpoint{KeyID: "sender-key", SessionName: "sender", Active: true}); err != nil {
