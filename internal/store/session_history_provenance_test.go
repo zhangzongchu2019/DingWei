@@ -245,6 +245,120 @@ func TestHistoryProvenanceAgentCapacityEvictsOldestEvent(t *testing.T) {
 	assertHistoryAccounting(t, h)
 }
 
+// Force a real queued echo to be the only event eviction candidate while
+// accounting remains internally consistent. This reproduces the indirect
+// sidecar deletion path without allocating a 64 MB payload.
+func queueEchoAtAgentCapacity(t *testing.T, h *SessionHistory, owner, agent, session, eventID, delivery string, now time.Time) {
+	t.Helper()
+	ctx := context.Background()
+	if _, err := h.Append(ctx, owner, agent, session, eventID, "session_event", historyEcho(delivery, delivery, "", "queued"), now); err != nil {
+		t.Fatal(err)
+	}
+	var actual int64
+	if err := h.db.QueryRow(`SELECT record_bytes FROM session_history_event WHERE event_id=?`, eventID).Scan(&actual); err != nil {
+		t.Fatal(err)
+	}
+	target := SessionHistoryAgentMaxBytes - 100
+	if _, err := h.db.Exec(`UPDATE session_history_event SET record_bytes=? WHERE event_id=?`, target, eventID); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := h.db.Exec(`UPDATE session_history_generation SET retained_bytes=retained_bytes+? WHERE owner_key=? AND agent_key_id=? AND session_name=?`, target-actual, owner, agent, session); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := h.db.Exec(`UPDATE session_history_runtime_state SET retained_bytes=retained_bytes+? WHERE singleton=1`, target-actual); err != nil {
+		t.Fatal(err)
+	}
+	assertHistoryAccounting(t, h)
+}
+
+func assertProofRow(t *testing.T, h *SessionHistory, owner, agent, session, delivery string, want int) {
+	t.Helper()
+	var got int
+	if err := h.db.QueryRow(`SELECT count(*) FROM session_history_provenance WHERE owner_key=? AND agent_key_id=? AND session_name=? AND delivery_id=?`, owner, agent, session, delivery).Scan(&got); err != nil {
+		t.Fatal(err)
+	}
+	if got != want {
+		t.Fatalf("F1_PROTECTED_PROVENANCE_ROW_COUNT agent=%s delivery=%s got=%d want=%d", agent, delivery, got, want)
+	}
+}
+
+func TestHistoryProvenanceQueuedEchoEvictionPreservesNewProofAcrossRepeatedRemember(t *testing.T) {
+	h := newHistoryTest(t)
+	ctx := context.Background()
+	now := time.Unix(100, 0)
+	queueEchoAtAgentCapacity(t, h, "o", "a", "s", "queued-d", "d", now)
+
+	// First Remember evicts the old queued echo to make room. The same
+	// delivery is then observed again; the idempotent retry must keep the
+	// retained proof until the admitted echo consumes it.
+	rememberProof(t, h, "o", "a", "s", "d", now.Add(time.Second))
+	assertProofRow(t, h, "o", "a", "s", "d", 1)
+	var queued int
+	if err := h.db.QueryRow(`SELECT count(*) FROM session_history_event WHERE event_id='queued-d'`).Scan(&queued); err != nil {
+		t.Fatal(err)
+	}
+	if queued != 0 {
+		t.Fatalf("F1_OLD_QUEUED_EVENT_NOT_EVICTED rows=%d", queued)
+	}
+	rememberProof(t, h, "o", "a", "s", "d", now.Add(2*time.Second))
+	assertProofRow(t, h, "o", "a", "s", "d", 1)
+	if _, err := h.Append(ctx, "o", "a", "s", "admitted-d", "session_event", historyEcho("d", "d", "turn-d", "admitted"), now.Add(3*time.Second)); err != nil {
+		t.Fatal(err)
+	}
+	if !hasHistoryProof(t, h, "o", "a", "s") || proofCount(t, h) != 0 {
+		t.Fatal("F1_ADMITTED_ECHO_LOST_PROTECTED_PROVENANCE")
+	}
+	assertHistoryAccounting(t, h)
+}
+
+func TestHistoryProvenanceQueuedEchoEvictionPreservesProofsForConcurrentRemember(t *testing.T) {
+	h := newHistoryTest(t)
+	ctx := context.Background()
+	now := time.Unix(200, 0)
+	for i, agent := range []string{"agent-a", "agent-b"} {
+		queueEchoAtAgentCapacity(t, h, "o", agent, "s", "queued-"+agent, "d-"+agent, now.Add(time.Duration(i)*time.Second))
+	}
+	type result struct {
+		agent string
+		err   error
+	}
+	start := make(chan struct{})
+	results := make(chan result, 2)
+	for i, agent := range []string{"agent-a", "agent-b"} {
+		i, agent := i, agent
+		go func() {
+			<-start
+			err := h.RememberInputProvenance(ctx, "o", agent, "s", "d-"+agent, historyProof(), now.Add(time.Duration(10+i)*time.Second))
+			results <- result{agent: agent, err: err}
+		}()
+	}
+	close(start)
+	for range 2 {
+		r := <-results
+		if r.err != nil {
+			t.Fatalf("concurrent Remember agent=%s: %v", r.agent, r.err)
+		}
+	}
+	for _, agent := range []string{"agent-a", "agent-b"} {
+		assertProofRow(t, h, "o", agent, "s", "d-"+agent, 1)
+		if _, err := h.Append(ctx, "o", agent, "s", "admitted-"+agent, "session_event", historyEcho("d-"+agent, "d-"+agent, "turn-"+agent, "admitted"), now.Add(time.Minute)); err != nil {
+			t.Fatal(err)
+		}
+		page, err := h.Page(ctx, "o", agent, "s", "", nil)
+		if err != nil || len(page.Events) != 1 {
+			t.Fatalf("agent=%s page events=%d err=%v", agent, len(page.Events), err)
+		}
+		var event map[string]any
+		if err := json.Unmarshal(page.Events[0].Event, &event); err != nil {
+			t.Fatal(err)
+		}
+		if _, ok := event["provenance"]; !ok {
+			t.Fatalf("F1_CONCURRENT_ADMITTED_ECHO_LOST_PROOF agent=%s", agent)
+		}
+	}
+	assertHistoryAccounting(t, h)
+}
+
 func TestHistoryProvenanceGlobalCapacityEvictsOldestEvent(t *testing.T) {
 	h := newHistoryTest(t)
 	ctx := context.Background()
