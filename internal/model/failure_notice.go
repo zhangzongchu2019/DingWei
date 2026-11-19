@@ -20,3 +20,10 @@ func DeliveryFailureReasonAllowed(reason string) bool {
 	}
 	return false
 }
+
+// N6FailureNoticeReasonAllowed limits the new isolated system-notice queue to
+// Hub-confirmed terminal failures. Historical archive markers are deliberately
+// excluded: archiving old stuck rows is not a delivery failure notification.
+func N6FailureNoticeReasonAllowed(reason string) bool {
+	return reason == "session_unavailable"
+}

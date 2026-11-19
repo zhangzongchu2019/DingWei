@@ -123,6 +123,41 @@ func TestDeliveryACKV2QueueFullCannotOverrideDurableQueuedReceipt(t *testing.T) 
 	}
 }
 
+func TestDeliveryACKV2SessionUnavailableWritesIsolatedNoticeAtomically(t *testing.T) {
+	db, ctx, a, now := v2DeliveryFixture(t)
+	if err := db.UpsertSessionEndpoint(ctx, model.SessionEndpoint{KeyID: "sender-key", SessionName: "sender", Active: true}); err != nil {
+		t.Fatal(err)
+	}
+	original := model.Envelope{ID: "unavailable-message", From: "sender#sender-key", To: "seat#owner", Body: "MUST NOT BE COPIED"}
+	raw, _ := json.Marshal(original)
+	if _, err := db.db.ExecContext(ctx, `UPDATE session_delivery SET envelope_json=?,source_type='session_inbound' WHERE id=?`, string(raw), a.DeliveryID); err != nil {
+		t.Fatal(err)
+	}
+	mustApplyACK(t, db, ctx, a, now)
+	failure := model.SessionDeliveryACK{DeliveryID: a.DeliveryID, KeyID: a.KeyID, SessionName: a.SessionName, Protocol: 2,
+		ProcessingMode: "driver", Generation: 1, Phase: "failed", FailureReason: "session_unavailable", Retryable: false, OccurredAt: now}
+	dead, changed, err := db.ApplySessionDeliveryACK(ctx, failure, now)
+	if err != nil || !changed || dead.State != "dead" || dead.LastError != "session_unavailable" {
+		t.Fatalf("session_unavailable terminal: %+v changed=%t err=%v", dead, changed, err)
+	}
+	var count int
+	if err := db.db.QueryRowContext(ctx, `SELECT count(*) FROM hub_failure_notice_outbox WHERE source_delivery_id=?`, a.DeliveryID).Scan(&count); err != nil || count != 1 {
+		t.Fatalf("isolated notice count=%d err=%v", count, err)
+	}
+	if err := db.db.QueryRowContext(ctx, `SELECT count(*) FROM session_delivery WHERE source_type='failure_notice' AND source_message_id=?`, a.DeliveryID).Scan(&count); err != nil || count != 0 {
+		t.Fatalf("N-6 notice leaked into ordinary Claim queue: count=%d err=%v", count, err)
+	}
+	if claimed, err := db.ClaimSessionDelivery(ctx, "sender-key", "sender", now.Add(time.Second)); err != nil || claimed != nil {
+		t.Fatalf("legacy Claim saw isolated N-6 notice: claimed=%+v err=%v", claimed, err)
+	}
+	if _, changed, err := db.ApplySessionDeliveryACK(ctx, failure, now); err != nil || changed {
+		t.Fatalf("duplicate terminal ACK changed state: changed=%t err=%v", changed, err)
+	}
+	if err := db.db.QueryRowContext(ctx, `SELECT count(*) FROM hub_failure_notice_outbox WHERE source_delivery_id=?`, a.DeliveryID).Scan(&count); err != nil || count != 1 {
+		t.Fatalf("duplicate notice count=%d err=%v", count, err)
+	}
+}
+
 func TestLegacyQueueFullTerminalDoesNotCreateNegotiatedNotice(t *testing.T) {
 	db, ctx := newTestSQLite(t)
 	if err := db.UpsertSessionEndpoint(ctx, model.SessionEndpoint{KeyID: "sender-key", SessionName: "sender", Active: true}); err != nil {

@@ -308,3 +308,31 @@ func TestFailureNoticeSafeTargetAndChineseReason(t *testing.T) {
 		t.Fatal("bounded valid target rejected")
 	}
 }
+
+func TestN6ArchivedPreUpgradeReasonNeverCreatesNotice(t *testing.T) {
+	db, ctx := newTestSQLite(t)
+	now := time.Now().UTC()
+	if err := db.UpsertSessionEndpoint(ctx, model.SessionEndpoint{KeyID: "sender-key", SessionName: "sender", Active: true}); err != nil {
+		t.Fatal(err)
+	}
+	d := model.SessionDelivery{ID: "archived-old-delivery", KeyID: "owner", SessionName: "target", SourceType: "session_inbound",
+		State: "dead", LastError: "archived_pre_upgrade", Envelope: `{"id":"old","from":"sender#sender-key","to":"target#owner","body":"old"}`}
+	tx, err := db.db.BeginTx(ctx, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	created, err := enqueueHubFailureNoticeTx(ctx, tx, d, d.LastError, now)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if created {
+		t.Fatal("N6_ARCHIVE_REASON_MUST_NOT_NOTIFY: archived_pre_upgrade entered notice outbox")
+	}
+	if err := tx.Commit(); err != nil {
+		t.Fatal(err)
+	}
+	var count int
+	if err := db.db.QueryRowContext(ctx, `SELECT count(*) FROM hub_failure_notice_outbox WHERE source_delivery_id=?`, d.ID).Scan(&count); err != nil || count != 0 {
+		t.Fatalf("N6_ARCHIVE_REASON_MUST_NOT_NOTIFY: outbox rows=%d err=%v", count, err)
+	}
+}
