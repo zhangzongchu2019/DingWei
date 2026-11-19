@@ -210,6 +210,9 @@ func (h *Handler) issue(ctx context.Context, attempt LoginAttempt) (CallbackResu
 	}
 	issued, err := h.tokens.IssueToken(ctx, attempt.Request)
 	if err != nil {
+		if h.live != nil && errors.Is(err, consenttargets.ErrUnavailable) {
+			return CallbackResult{}, ErrConsentPolicyUnavailable
+		}
 		if h.live != nil && (errors.Is(err, consenttargets.ErrRevision) || errors.Is(err, consenttargets.ErrTarget)) {
 			return h.refreshLive(ctx, attempt)
 		}

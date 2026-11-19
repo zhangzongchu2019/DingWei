@@ -32,7 +32,7 @@ func (s *Store) GuardTx(ctx context.Context, tx repo.Tx, principalTenant, target
 		return ErrRevision
 	}
 	if err := lock(ctx, tx, b.Tenant, false); err != nil {
-		return err
+		return errors.Join(ErrUnavailable, err)
 	}
 	var revision int64
 	initialized := true
@@ -40,7 +40,7 @@ func (s *Store) GuardTx(ctx context.Context, tx repo.Tx, principalTenant, target
 	if errors.Is(err, sql.ErrNoRows) {
 		initialized = false
 	} else if err != nil {
-		return err
+		return errors.Join(ErrUnavailable, err)
 	}
 	if revision != b.Revision || initialized != b.Initialized {
 		return ErrRevision
@@ -59,7 +59,7 @@ func (s *Store) GuardTx(ctx context.Context, tx repo.Tx, principalTenant, target
 	if initialized {
 		var found bool
 		if err := tx.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM np_consent_target_member WHERE tenant_key=$1 AND agent_id=$2)`, b.Tenant, targetID).Scan(&found); err != nil {
-			return err
+			return errors.Join(ErrUnavailable, err)
 		}
 		if !found {
 			return ErrTarget
