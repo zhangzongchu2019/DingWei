@@ -10,6 +10,10 @@ import (
 	"github.com/zhangzongchu2019/dingwei/internal/extshared"
 )
 
+// ErrConsentPolicyUnavailable preserves temporary storage classification at
+// the HTTP boundary without changing legacy authentication rejection behavior.
+var ErrConsentPolicyUnavailable = errors.Join(ErrStateUnavailable, errors.New("feishulogin: consent policy temporarily unavailable"))
+
 // LiveTargets is a request-time PG read boundary. It never reads presence or
 // falls back to the startup seed; all error paths retain their errors.
 type LiveTargets interface {
@@ -45,10 +49,10 @@ func (h *Handler) readLive(ctx context.Context) (consenttargets.Policy, error) {
 	defer cancel()
 	p, err := h.live.Read(ctx, h.teamTenantKey)
 	if err != nil {
-		return consenttargets.Policy{}, ErrStateUnavailable
+		return consenttargets.Policy{}, ErrConsentPolicyUnavailable
 	}
 	if p.Tenant != h.teamTenantKey {
-		return consenttargets.Policy{}, ErrStateUnavailable
+		return consenttargets.Policy{}, ErrConsentPolicyUnavailable
 	}
 	return p, nil
 }
@@ -57,7 +61,7 @@ func (h *Handler) resolveLive(ctx context.Context, name string) (string, error) 
 	defer cancel()
 	id, err := h.live.Resolve(ctx, name)
 	if err != nil && !errors.Is(err, consenttargets.ErrTarget) {
-		return "", ErrStateUnavailable
+		return "", ErrConsentPolicyUnavailable
 	}
 	return id, err
 }
