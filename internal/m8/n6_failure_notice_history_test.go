@@ -1,0 +1,145 @@
+package m8
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"log"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/zhangzongchu2019/dingwei/internal/model"
+	"github.com/zhangzongchu2019/dingwei/internal/store"
+)
+
+func seedN6HistoryNotice(t *testing.T, h *Hub, db *store.SQLite, ctx context.Context, now time.Time) string {
+	t.Helper()
+	if err := db.UpsertSessionEndpoint(ctx, model.SessionEndpoint{KeyID: "sender-key", SessionName: "sender", OwnerKey: "owner", Active: false}); err != nil {
+		t.Fatal(err)
+	}
+	if err := db.UpsertSessionEndpoint(ctx, model.SessionEndpoint{KeyID: "target-key", SessionName: "target", OwnerKey: "target-owner", Active: false}); err != nil {
+		t.Fatal(err)
+	}
+	original := model.Envelope{ID: "source-message", From: "sender#sender-key", To: "target#target-key", Body: "PRIVATE ORIGINAL BODY MUST NOT LEAK"}
+	raw, _ := json.Marshal(original)
+	deliveryID := "n6-history-source"
+	if err := db.EnqueueSessionDelivery(ctx, model.SessionDelivery{ID: deliveryID, KeyID: "target-key", SessionName: "target", SourceMessageID: original.ID, SourceType: "session_inbound", Envelope: string(raw), State: "queued", CreatedAt: now, NextAttemptAt: now}); err != nil {
+		t.Fatal(err)
+	}
+	claimed, err := db.ClaimSessionDelivery(ctx, "target-key", "target", now)
+	if err != nil || claimed == nil {
+		t.Fatalf("claim source delivery: %+v %v", claimed, err)
+	}
+	bound, err := db.BindSessionDeliveryACK(ctx, deliveryID, "target-key", "target", 2, "driver")
+	if err != nil {
+		t.Fatalf("bind ACK: %v", err)
+	}
+	queued := model.SessionDeliveryACK{DeliveryID: deliveryID, KeyID: "target-key", SessionName: "target", Protocol: 2, ProcessingMode: "driver", Generation: bound.AckGeneration, Phase: "queued", OccurredAt: now}
+	if _, _, err := db.ApplySessionDeliveryACK(ctx, queued, now); err != nil {
+		t.Fatalf("queued ACK: %v", err)
+	}
+	failure := queued
+	failure.Phase, failure.FailureReason, failure.Retryable = "failed", "session_unavailable", false
+	if _, changed, err := db.ApplySessionDeliveryACK(ctx, failure, now.Add(time.Millisecond)); err != nil || !changed {
+		t.Fatalf("terminal ACK changed=%v err=%v", changed, err)
+	}
+	h.NowFunc = func() time.Time { return now.Add(time.Second) }
+	return deliveryID
+}
+
+func TestN6FailureNoticeHistoryAppendRetryAndStableLiveEvent(t *testing.T) {
+	h, db, ctx := newTestHub(t)
+	base := time.Date(2026, 11, 19, 10, 0, 0, 0, time.UTC)
+	history, err := store.OpenSessionHistory(filepath.Join(t.TempDir(), "history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = history.Close() })
+	if err := history.SetEnabled(ctx, true, base); err != nil {
+		t.Fatal(err)
+	}
+	h.SessionHistory, h.SessionHistoryEnabled = history, true
+	deliveryID := seedN6HistoryNotice(t, h, db, ctx, base)
+	if deliveryID != "n6-history-source" {
+		t.Fatal(deliveryID)
+	}
+	repo := h.Repo.(n6FailureNoticeHistoryRepository)
+	// A disabled History store is a durable projection failure: it must alert,
+	// leave the SQLite outbox retryable, and not publish a false live success.
+	if err := history.SetEnabled(ctx, false, base.Add(2*time.Second)); err != nil {
+		t.Fatal(err)
+	}
+	var logBuf bytes.Buffer
+	oldWriter := log.Writer()
+	log.SetOutput(&logBuf)
+	t.Cleanup(func() { log.SetOutput(oldWriter) })
+	if err := h.projectFailureNoticeHistoryBatch(ctx, repo); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(logBuf.String(), "n6_history_projection_gap error_class=history_disabled") {
+		t.Fatalf("missing bounded history gap alert: %q", logBuf.String())
+	}
+	if len(h.sessionEventRingForTest("sender-key", "sender")) != 0 {
+		t.Fatal("failed History append was published as successful live event")
+	}
+	if err := history.SetEnabled(ctx, true, base.Add(5*time.Second)); err != nil {
+		t.Fatal(err)
+	}
+	now := base.Add(5 * time.Second)
+	claimed, err := repo.ClaimHubFailureNoticeViews(ctx, now, time.Second, 1)
+	if err != nil || len(claimed) != 1 {
+		t.Fatalf("retry claim=%+v err=%v", claimed, err)
+	}
+	if err := h.projectFailureNoticeHistoryOne(ctx, claimed[0]); err != nil {
+		t.Fatal(err)
+	}
+	page, err := history.Page(ctx, "owner", "sender-key", "sender", "", nil)
+	if err != nil || len(page.Events) != 1 {
+		t.Fatalf("history events=%d err=%v page=%+v", len(page.Events), err, page)
+	}
+	event := page.Events[0]
+	if event.EventID != model.FailureNoticeDeliveryID("n6-history-source") {
+		t.Fatalf("event ID not stable from source notice: %q", event.EventID)
+	}
+	var payload map[string]any
+	if err := json.Unmarshal(event.Event, &payload); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(event.Event), "PRIVATE ORIGINAL BODY") || payload["delivery_id"] != nil || payload["turn_id"] != nil {
+		t.Fatalf("unsafe notice projection: %s", event.Event)
+	}
+	if payload["message_id"] != event.EventID || payload["kind"] != "error" {
+		t.Fatalf("wrong event contract: %s", event.Event)
+	}
+	if got := h.sessionEventRingForTest("sender-key", "sender"); len(got) != 1 || !strings.Contains(got[0], event.EventID) {
+		t.Fatalf("live event ring=%v", got)
+	}
+	// Simulate a crash after Append commit but before outbox completion: reclaim
+	// after lease expiry and append again. Stable event_id must return same row.
+	claimed, err = repo.ClaimHubFailureNoticeViews(ctx, now.Add(2*time.Second), time.Second, 1)
+	if err != nil || len(claimed) != 1 {
+		t.Fatalf("expired projection lease claim=%+v err=%v", claimed, err)
+	}
+	if err := h.projectFailureNoticeHistoryOne(ctx, claimed[0]); err != nil {
+		t.Fatal(err)
+	}
+	if err := repo.CompleteHubFailureNoticeView(ctx, claimed[0].NoticeID, now.Add(2*time.Second)); err != nil {
+		t.Fatal(err)
+	}
+	page, err = history.Page(ctx, "owner", "sender-key", "sender", "", nil)
+	if err != nil || len(page.Events) != 1 {
+		t.Fatalf("retry created duplicate history row: count=%d err=%v", len(page.Events), err)
+	}
+}
+
+func (h *Hub) sessionEventRingForTest(keyID, session string) []string {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	st := h.terminals[terminalKey(keyID, session)]
+	if st == nil {
+		return nil
+	}
+	return append([]string(nil), st.eventRing...)
+}
