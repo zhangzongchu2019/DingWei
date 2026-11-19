@@ -14,6 +14,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/zhangzongchu2019/dingwei/internal/consenttargets"
 	"github.com/zhangzongchu2019/dingwei/internal/extshared"
 	"github.com/zhangzongchu2019/dingwei/internal/identity"
 	"github.com/zhangzongchu2019/dingwei/internal/trustedorigin"
@@ -41,6 +42,12 @@ type API struct {
 	Hosted func(ctx context.Context, agentID string) (map[string]any, bool)
 	// HostedAccess gates hosted-only projections; the ordinary Agent list remains available.
 	HostedAccess func(*http.Request) bool
+	// The tenant comes from trusted server configuration, never the URL/body.
+	ConsentTenant   string
+	ConsentPolicies interface {
+		ReadForAdmin(context.Context, string, string) (consenttargets.Policy, error)
+		Replace(context.Context, string, string, int64, []string, string) (consenttargets.Policy, error)
+	}
 }
 
 const maxBody = 4 << 10
@@ -63,6 +70,8 @@ func (a *API) Register(mux Mux) {
 	mux.HandleFunc("POST /api/console/enroll/applications/{id}/reject", a.console(a.reject))
 	mux.HandleFunc("GET /api/console/agents", a.console(a.listAgents))
 	mux.HandleFunc("GET /api/console/platform/agents", a.adminAgents)
+	mux.HandleFunc("GET /api/console/platform/consent-targets/{tenant}", a.consentTargets)
+	mux.HandleFunc("PUT /api/console/platform/consent-targets/{tenant}", a.consentTargets)
 	mux.HandleFunc("POST /api/console/agents/{id}/revoke", a.console(a.revoke))
 }
 
