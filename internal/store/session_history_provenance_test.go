@@ -245,6 +245,82 @@ func TestHistoryProvenanceAgentCapacityEvictsOldestEvent(t *testing.T) {
 	assertHistoryAccounting(t, h)
 }
 
+func TestHistoryProvenanceGlobalCapacityEvictsOldestEvent(t *testing.T) {
+	h := newHistoryTest(t)
+	ctx := context.Background()
+	now := time.Unix(100, 0)
+	// A single Agent is capped at 64 MB, so use 32 different Agents to model
+	// the real 2 GB global limit without violating any per-Agent limit.
+	const agents = 32
+	bytesPerAgent := SessionHistoryGlobalMaxBytes / agents
+	for i := 0; i < agents; i++ {
+		agent := fmt.Sprintf("agent-%02d", i)
+		eventID := fmt.Sprintf("old-event-%02d", i)
+		if _, err := h.Append(ctx, "o", agent, "s", eventID, "session_event", []byte(`{"kind":"assistant_text","text":"old"}`), now.Add(time.Duration(i)*time.Second)); err != nil {
+			t.Fatal(err)
+		}
+		var actual int64
+		if err := h.db.QueryRow(`SELECT record_bytes FROM session_history_event WHERE event_id=?`, eventID).Scan(&actual); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := h.db.Exec(`UPDATE session_history_event SET record_bytes=? WHERE event_id=?`, bytesPerAgent, eventID); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := h.db.Exec(`UPDATE session_history_generation SET retained_bytes=? WHERE owner_key='o' AND agent_key_id=? AND session_name='s'`, bytesPerAgent, agent); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := h.db.Exec(`UPDATE session_history_runtime_state SET retained_bytes=retained_bytes+?-? WHERE singleton=1`, bytesPerAgent, actual); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if bytesPerAgent >= SessionHistoryAgentMaxBytes {
+		t.Fatalf("fixture would exceed per-Agent cap: %d", bytesPerAgent)
+	}
+	var before int64
+	if err := h.db.QueryRow(`SELECT retained_bytes FROM session_history_runtime_state WHERE singleton=1`).Scan(&before); err != nil {
+		t.Fatal(err)
+	}
+	if before != SessionHistoryGlobalMaxBytes {
+		t.Fatalf("global fixture bytes=%d want cap=%d", before, SessionHistoryGlobalMaxBytes)
+	}
+	rememberProof(t, h, "o", "target", "s", "new-proof", now.Add(time.Hour))
+
+	var oldest, secondOldest, proof int
+	if err := h.db.QueryRow(`SELECT count(*) FROM session_history_event WHERE event_id='old-event-00'`).Scan(&oldest); err != nil {
+		t.Fatal(err)
+	}
+	if err := h.db.QueryRow(`SELECT count(*) FROM session_history_event WHERE event_id='old-event-01'`).Scan(&secondOldest); err != nil {
+		t.Fatal(err)
+	}
+	if err := h.db.QueryRow(`SELECT count(*) FROM session_history_provenance WHERE owner_key='o' AND agent_key_id='target' AND delivery_id='new-proof'`).Scan(&proof); err != nil {
+		t.Fatal(err)
+	}
+	if oldest != 0 || secondOldest != 1 || proof != 1 {
+		t.Fatalf("global oldest eviction oldest=%d second_oldest=%d new_proof=%d", oldest, secondOldest, proof)
+	}
+	var after, targetGeneration, targetProofBytes int64
+	if err := h.db.QueryRow(`SELECT retained_bytes FROM session_history_runtime_state WHERE singleton=1`).Scan(&after); err != nil {
+		t.Fatal(err)
+	}
+	if err := h.db.QueryRow(`SELECT retained_bytes FROM session_history_generation WHERE owner_key='o' AND agent_key_id='target' AND session_name='s'`).Scan(&targetGeneration); err != nil {
+		t.Fatal(err)
+	}
+	if err := h.db.QueryRow(`SELECT record_bytes FROM session_history_provenance WHERE owner_key='o' AND agent_key_id='target' AND session_name='s' AND delivery_id='new-proof'`).Scan(&targetProofBytes); err != nil {
+		t.Fatal(err)
+	}
+	if targetGeneration != targetProofBytes || after != SessionHistoryGlobalMaxBytes-bytesPerAgent+targetProofBytes {
+		t.Fatalf("global retained bytes after=%d target_generation=%d target_proof=%d", after, targetGeneration, targetProofBytes)
+	}
+	assertHistoryAccounting(t, h)
+	var gaps int
+	if err := h.db.QueryRow(`SELECT count(*) FROM session_history_gap WHERE owner_key='o' AND agent_key_id='agent-00' AND reason='global_capacity'`).Scan(&gaps); err != nil {
+		t.Fatal(err)
+	}
+	if gaps != 1 {
+		t.Fatalf("global oldest event gap count=%d", gaps)
+	}
+}
+
 func TestHistoryProvenanceFailureCategoriesAreFixed(t *testing.T) {
 	for _, tc := range []struct {
 		err  error
