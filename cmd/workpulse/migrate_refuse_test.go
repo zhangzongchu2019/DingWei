@@ -72,8 +72,23 @@ func TestEmptyDBHubEntryMigratesAndCreatesNoAccount(t *testing.T) {
 	if n := ledgerProbeCount(t, dsn, `SELECT count(*) FROM np_user`); n != 0 {
 		t.Errorf("np_user 有 %d 行：Hub 入口不该建号（建号只归 bootstrap-admin）", n)
 	}
-	if n := ledgerProbeCount(t, dsn, `SELECT count(*) FROM schema_migrations`); n != 16 {
-		t.Fatalf("账上 %d 条，要 16 条（含 0001_core_baseline、0100_identity_baseline、0101_group_communication、0102_device_claim、0103_agent_last_source_r31、0104_np_session_created_at、0105_extseat、0106_tempgroup、0107_mcpgw_oauth、0108_extseat_short_name、0110_extseat_expect_reply、0111_extseat_feishu_copy、0114_agent_feishu_summary_copy、0200_hosted_r30_baseline、0201_hosted_node_access_r31、0300_console_transport_slot）", n)
+	// 固定清单包含基线已有 NAME/GROUPS 及本片 0117；不从待测迁移器
+	// 动态取 expected，否则漏注册某一迁移也可能被计数断言放过。
+	wantMigrations := []string{
+		"0001_core_baseline.sql", "0100_identity_baseline.sql", "0101_group_communication.sql",
+		"0102_device_claim.sql", "0103_agent_last_source_r31.sql", "0104_np_session_created_at.sql",
+		"0105_extseat.sql", "0106_tempgroup.sql", "0107_mcpgw_oauth.sql", "0108_extseat_short_name.sql",
+		"0110_extseat_expect_reply.sql", "0111_extseat_feishu_copy.sql", "0112_np_agent_display_name.sql",
+		"0113_extseat_groups.sql", "0114_agent_feishu_summary_copy.sql", "0117_live_consent_targets.sql",
+		"0200_hosted_r30_baseline.sql", "0201_hosted_node_access_r31.sql", "0300_console_transport_slot.sql",
+	}
+	if n := ledgerProbeCount(t, dsn, `SELECT count(*) FROM schema_migrations`); n != len(wantMigrations) {
+		t.Fatalf("账上 %d 条，要 %d 条：%v", n, len(wantMigrations), wantMigrations)
+	}
+	for _, name := range wantMigrations {
+		if n := ledgerProbeCount(t, dsn, `SELECT count(*) FROM schema_migrations WHERE version=$1`, name); n != 1 {
+			t.Errorf("迁移 %s 账本行数=%d，要1", name, n)
+		}
 	}
 	// 重启：仍成功，且账不增（digest 记账只跑一次那条语义在装配点上也要成立）。
 	_, _, c2, err := openNewPlatformStore(context.Background(), dsn)
@@ -81,8 +96,8 @@ func TestEmptyDBHubEntryMigratesAndCreatesNoAccount(t *testing.T) {
 		t.Fatalf("重启 openNewPlatformStore: %v", err)
 	}
 	c2()
-	if n := ledgerProbeCount(t, dsn, `SELECT count(*) FROM schema_migrations`); n != 16 {
-		t.Errorf("重启后账上 %d 条，要仍是 16 条", n)
+	if n := ledgerProbeCount(t, dsn, `SELECT count(*) FROM schema_migrations`); n != len(wantMigrations) {
+		t.Errorf("重启后账上 %d 条，要仍是 %d 条", n, len(wantMigrations))
 	}
 }
 
