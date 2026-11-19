@@ -151,6 +151,25 @@ func safeFailureNoticeTarget(session string) string {
 	return "Agent「" + session + "」"
 }
 
+// safeFailureNoticeTargetLabel validates the already-sanitized label persisted
+// in the outbox. Re-sanitizing the formatted label as a raw session name would
+// reject its framing punctuation and hide every valid target behind a placeholder.
+func safeFailureNoticeTargetLabel(label string) string {
+	const placeholder = "目标 Agent（名称无法安全显示）"
+	const prefix, suffix = "Agent「", "」"
+	if label == placeholder {
+		return label
+	}
+	if !strings.HasPrefix(label, prefix) || !strings.HasSuffix(label, suffix) {
+		return placeholder
+	}
+	name := strings.TrimSuffix(strings.TrimPrefix(label, prefix), suffix)
+	if safeFailureNoticeTarget(name) != label {
+		return placeholder
+	}
+	return label
+}
+
 func failureNoticeReasonText(reason string) string {
 	switch reason {
 	case "outbound_permission_denied":

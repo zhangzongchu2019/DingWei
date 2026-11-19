@@ -123,7 +123,7 @@ func (n HubFailureNoticeView) EventJSON() ([]byte, error) {
 		"schema_version": "delivery.v2",
 		"kind":           "error",
 		"message_id":     n.NoticeID,
-		"text":           "目标 " + safeFailureNoticeTarget(n.TargetLabel) + "：" + n6FixedFailureText(n.ReasonCode),
+		"text":           "目标 " + safeFailureNoticeTargetLabel(n.TargetLabel) + "：" + n6FixedFailureText(n.ReasonCode),
 		"data":           map[string]any{"code": "hub_failure_notice", "source_id": n.SourceDeliveryID},
 		"updated_at":     n.CreatedAt.UTC().Format(time.RFC3339Nano),
 	}
