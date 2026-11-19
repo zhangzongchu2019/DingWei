@@ -14,11 +14,12 @@ import (
 )
 
 type livePolicyFake struct {
-	p        consenttargets.Policy
-	err      error
-	reads    int
-	onRead   func(int)
-	manualID string
+	p          consenttargets.Policy
+	err        error
+	reads      int
+	onRead     func(int)
+	manualID   string
+	resolveErr error
 }
 
 func (s *livePolicyFake) Read(_ context.Context, tenant string) (consenttargets.Policy, error) {
@@ -31,6 +32,9 @@ func (s *livePolicyFake) Read(_ context.Context, tenant string) (consenttargets.
 	return p, s.err
 }
 func (s *livePolicyFake) Resolve(_ context.Context, name string) (string, error) {
+	if s.resolveErr != nil {
+		return "", s.resolveErr
+	}
 	if s.err != nil {
 		return "", s.err
 	}
@@ -43,6 +47,18 @@ func (s *livePolicyFake) Resolve(_ context.Context, name string) (string, error)
 		}
 	}
 	return "", consenttargets.ErrTarget
+}
+
+func TestLiveTargetsManualIdentityStoreFailureIsTemporary(t *testing.T) {
+	f, s := liveFixture(t, false)
+	s.resolveErr = errors.New("identity PG unavailable")
+	_, err := f.handler.Start(context.Background(), StartRequest{ShortName: "mybot", TargetAgent: "Helper.zzc"})
+	if !errors.Is(err, ErrStateUnavailable) {
+		t.Fatalf("manual identity storage fault became invalid input or successful fallback: %v", err)
+	}
+	if f.issuer.calls != 0 {
+		t.Fatal("identity store failure issued token")
+	}
 }
 
 type startupPolicyTrap struct{ calls int }
