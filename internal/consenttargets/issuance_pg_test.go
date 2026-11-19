@@ -216,3 +216,13 @@ func TestLiveTargetsIssuanceHoldsPolicyUntilCommitPG(t *testing.T) {
 		t.Fatalf("later issuance ignored committed removal: %v", err)
 	}
 }
+
+func TestLiveTargetsIssuanceStorageFaultHasUnavailableClassPG(t *testing.T) {
+	f := newFixture(t)
+	f.replace("tenant-a", 0, "agent-00")
+	b := Binding{Known: true, Tenant: "tenant-a", Initialized: true, Revision: 1, TargetID: "agent-00"}
+	f.exec(`ALTER TABLE np_consent_target_member RENAME TO policy_member_offline`)
+	if err := guard(f, b, "tenant-a", "agent-00"); !errors.Is(err, ErrUnavailable) || errors.Is(err, ErrTarget) {
+		t.Fatalf("policy transaction storage fault became target rejection: %v", err)
+	}
+}

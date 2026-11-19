@@ -222,3 +222,14 @@ func TestLiveTargetsEligibilityUsesCurrentIdentityNotPresence(t *testing.T) {
 		t.Fatalf("unavailable choice issued token: err=%v calls=%d", err, f.issuer.calls)
 	}
 }
+
+func TestLiveTargetsTransactionStorageFaultRemainsTemporary(t *testing.T) {
+	f, _ := liveFixture(t, true)
+	f.handler.allowUnpaired = true
+	selection := liveSelection(t, f)
+	f.issuer.err = consenttargets.ErrUnavailable
+	r, err := f.handler.Callback(context.Background(), CallbackRequest{Selection: selection.Selection, Target: "Helper.zzc", AttemptID: "outer-attempt-1"})
+	if !errors.Is(err, ErrConsentPolicyUnavailable) || r.Token != "" || f.issuer.calls != 1 {
+		t.Fatalf("final policy store failure was not temporary: err=%v calls=%d", err, f.issuer.calls)
+	}
+}
