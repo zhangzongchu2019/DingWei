@@ -28,7 +28,11 @@ func newFixture(t *testing.T) *fixture {
 		t.Fatal(err)
 	}
 	at := time.Date(2026, 11, 19, 0, 0, 0, 0, time.UTC)
-	f := &fixture{&Store{Pool: p, Access: repo.SystemCtx(), Now: func() time.Time { return at }}, ctx, t}
+	access, err := repo.NewAccessCtx("test", "live-consent-policy-fixture")
+	if err != nil {
+		t.Fatal(err)
+	}
+	f := &fixture{&Store{Pool: p, Access: access, Now: func() time.Time { return at }}, ctx, t}
 	f.exec(`INSERT INTO np_user(user_id_lc,user_id,short_name,short_name_lc,type,state,created_at)
 VALUES ('admin','admin','ad','ad','platform_admin','active',$1),('manager','manager','mg','mg','manager','active',$1),('disabled','disabled','ds','ds','platform_admin','disabled',$1),('owner','owner','ow','ow','member','active',$1)`, at)
 	for i := 0; i < 65; i++ {
