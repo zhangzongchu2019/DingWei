@@ -4,11 +4,127 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"fmt"
 	"strings"
 	"time"
 
 	"github.com/zhangzongchu2019/dingwei/internal/model"
 )
+
+// HubFailureNoticeView is the minimum safe data needed to project a fixed N-6
+// notice into one sender's owner-scoped View history.
+type HubFailureNoticeView struct {
+	NoticeID         string
+	SourceDeliveryID string
+	SenderKeyID      string
+	SenderSession    string
+	TargetLabel      string
+	ReasonCode       string
+	CreatedAt        time.Time
+	Attempts         int
+}
+
+// ClaimHubFailureNoticeViews leases a bounded batch for history projection.
+// A lease makes multi-Hub workers safe; AppendIdempotent covers a crash after
+// history commit but before CompleteHubFailureNoticeView.
+func (s *SQLite) ClaimHubFailureNoticeViews(ctx context.Context, now time.Time, lease time.Duration, limit int) ([]HubFailureNoticeView, error) {
+	if limit <= 0 || limit > 100 {
+		limit = 20
+	}
+	if lease <= 0 {
+		lease = 30 * time.Second
+	}
+	now = now.UTC()
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
+	rows, err := tx.QueryContext(ctx, `SELECT notice_id,source_delivery_id,sender_key_id,sender_session_name,target_label,reason_code,created_at,view_attempts
+		FROM hub_failure_notice_outbox WHERE (view_state='pending' AND view_next_attempt_ms<=?)
+		OR (view_state='projecting' AND view_lease_until_ms<=?)
+		ORDER BY created_at,notice_id LIMIT ?`, now.UnixMilli(), now.UnixMilli(), limit)
+	if err != nil {
+		return nil, err
+	}
+	var candidates []HubFailureNoticeView
+	for rows.Next() {
+		var item HubFailureNoticeView
+		var created string
+		if err := rows.Scan(&item.NoticeID, &item.SourceDeliveryID, &item.SenderKeyID, &item.SenderSession, &item.TargetLabel, &item.ReasonCode, &created, &item.Attempts); err != nil {
+			rows.Close()
+			return nil, err
+		}
+		item.CreatedAt, _ = time.Parse(time.RFC3339Nano, created)
+		candidates = append(candidates, item)
+	}
+	if err := rows.Err(); err != nil {
+		rows.Close()
+		return nil, err
+	}
+	rows.Close()
+	claimed := make([]HubFailureNoticeView, 0, len(candidates))
+	for _, item := range candidates {
+		res, err := tx.ExecContext(ctx, `UPDATE hub_failure_notice_outbox SET view_state='projecting',view_attempts=view_attempts+1,view_lease_until_ms=?
+			WHERE notice_id=? AND ((view_state='pending' AND view_next_attempt_ms<=?) OR (view_state='projecting' AND view_lease_until_ms<=?))`, now.Add(lease).UnixMilli(), item.NoticeID, now.UnixMilli(), now.UnixMilli())
+		if err != nil {
+			return nil, err
+		}
+		if n, _ := res.RowsAffected(); n == 1 {
+			item.Attempts++
+			claimed = append(claimed, item)
+		}
+	}
+	if err := tx.Commit(); err != nil {
+		return nil, err
+	}
+	return claimed, nil
+}
+
+func (s *SQLite) CompleteHubFailureNoticeView(ctx context.Context, noticeID string, now time.Time) error {
+	_, err := s.db.ExecContext(ctx, `UPDATE hub_failure_notice_outbox SET view_state='projected',view_projected_at_ms=?,view_lease_until_ms=0,view_last_error_class=''
+		WHERE notice_id=? AND view_state='projecting'`, now.UTC().UnixMilli(), noticeID)
+	return err
+}
+
+func (s *SQLite) RetryHubFailureNoticeView(ctx context.Context, noticeID, errorClass string, now time.Time, delay time.Duration) error {
+	if delay < time.Second {
+		delay = time.Second
+	}
+	if delay > 10*time.Minute {
+		delay = 10 * time.Minute
+	}
+	if len(errorClass) > 32 {
+		errorClass = errorClass[:32]
+	}
+	_, err := s.db.ExecContext(ctx, `UPDATE hub_failure_notice_outbox SET view_state='pending',view_next_attempt_ms=?,view_lease_until_ms=0,view_last_error_class=?
+		WHERE notice_id=? AND view_state='projecting'`, now.UTC().Add(delay).UnixMilli(), errorClass, noticeID)
+	return err
+}
+
+func n6FixedFailureText(reason string) string {
+	switch reason {
+	case "session_unavailable":
+		return "投递已作废：目标会话暂不可用。"
+	default:
+		return "投递已作废。"
+	}
+}
+
+func (n HubFailureNoticeView) EventJSON() ([]byte, error) {
+	if n.NoticeID == "" || n.SourceDeliveryID == "" {
+		return nil, fmt.Errorf("failure notice identity unavailable")
+	}
+	event := map[string]any{
+		"schema_version": "delivery.v2",
+		"kind":           "error",
+		"message_id":     n.NoticeID,
+		"text":           "目标 " + safeFailureNoticeTarget(n.TargetLabel) + "：" + n6FixedFailureText(n.ReasonCode),
+		"data":           map[string]any{"code": "hub_failure_notice", "source_id": n.SourceDeliveryID},
+		"updated_at":     n.CreatedAt.UTC().Format(time.RFC3339Nano),
+	}
+	return json.Marshal(event)
+}
 
 // enqueueHubFailureNoticeTx writes a N-6 notice to the isolated system queue.
 // It is called in the same transaction as the source delivery terminal update.

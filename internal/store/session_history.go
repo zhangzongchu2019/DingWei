@@ -60,6 +60,7 @@ type historyAppendRequest struct {
 	payload            []byte
 	now                time.Time
 	recordBytes        int64
+	idempotent         bool
 	result             chan historyAppendResult
 }
 
@@ -270,6 +271,21 @@ func disabledAt(v bool, n int64) any {
 // Concurrent callers are synchronously joined to a bounded group commit; each returns only
 // after the transaction containing its own cursor commits.
 func (h *SessionHistory) Append(ctx context.Context, owner, agent, session, eventID, eventType string, payload []byte, now time.Time) (SessionHistoryCursor, error) {
+	return h.append(ctx, owner, agent, session, eventID, eventType, payload, now, false)
+}
+
+// AppendIdempotent writes one event under a stable event ID. If that exact ID
+// already exists in this owner/agent/session history, it returns its original
+// cursor without adding a second row. Durable cross-database projectors use it
+// to recover after committing history but before acknowledging their outbox.
+func (h *SessionHistory) AppendIdempotent(ctx context.Context, owner, agent, session, eventID, eventType string, payload []byte, now time.Time) (SessionHistoryCursor, error) {
+	if eventID == "" {
+		return SessionHistoryCursor{}, errors.New("idempotent history event ID required")
+	}
+	return h.append(ctx, owner, agent, session, eventID, eventType, payload, now, true)
+}
+
+func (h *SessionHistory) append(ctx context.Context, owner, agent, session, eventID, eventType string, payload []byte, now time.Time, idempotent bool) (SessionHistoryCursor, error) {
 	if h == nil {
 		return SessionHistoryCursor{}, errors.New("history store unavailable")
 	}
@@ -302,7 +318,8 @@ func (h *SessionHistory) Append(ctx context.Context, owner, agent, session, even
 	defer cancel()
 	request := &historyAppendRequest{ctx: ctx, key: key, eventID: eventID, eventType: eventType,
 		payload: append([]byte(nil), payload...), now: now, recordBytes: recordBytes,
-		result: make(chan historyAppendResult, 1)}
+		idempotent: idempotent,
+		result:     make(chan historyAppendResult, 1)}
 	h.appendMu.RLock()
 	if h.appendClosed {
 		h.appendMu.RUnlock()
@@ -422,6 +439,18 @@ func (h *SessionHistory) appendBatchTx(batch []*historyAppendRequest) ([]Session
 	var totalBytes int64
 	for i, request := range batch {
 		key := request.key
+		if request.idempotent {
+			var existing SessionHistoryCursor
+			err = tx.QueryRowContext(ctx, `SELECT generation,seq FROM session_history_event WHERE owner_key=? AND agent_key_id=? AND session_name=? AND event_id=? ORDER BY received_at_ms,seq LIMIT 1`, key.owner, key.agent, key.session, request.eventID).Scan(&existing.Generation, &existing.Seq)
+			if err == nil {
+				cursors[i] = existing
+				continue
+			}
+			if !errors.Is(err, sql.ErrNoRows) {
+				return nil, err
+			}
+			err = nil
+		}
 		state := states[key]
 		if state == nil {
 			generation, ensureErr := ensureHistoryGeneration(ctx, tx, key)

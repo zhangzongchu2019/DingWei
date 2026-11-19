@@ -199,6 +199,9 @@ func run(logger *slog.Logger) error {
 	}
 	prefixHub.SessionHistory = historyStore
 	prefixHub.SessionHistoryEnabled = sessionHistoryEnabled
+	if historyStore != nil && sessionHistoryEnabled {
+		prefixHub.StartFailureNoticeHistoryProjector(ctx)
+	}
 	if historyStore != nil {
 		startRunTask(ctx, "session_history_cleanup", func() {
 			ticker := time.NewTicker(time.Minute)
