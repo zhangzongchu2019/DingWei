@@ -616,6 +616,14 @@ func oldestRowsForEviction(rows []historyRowKey, bytesNeeded int64) []historyRow
 	return selected
 }
 func deleteHistoryRows(ctx context.Context, tx *sql.Tx, rows []historyRowKey, reason string) error {
+	return deleteHistoryRowsProtected(ctx, tx, rows, reason, nil)
+}
+
+// deleteHistoryRowsProtected carries the new provenance key through the
+// event-to-sidecar cascade. A queued echo can be the eviction candidate even
+// when its sidecar row was excluded from the candidate set; deleting that
+// event must not then delete the just-written protected evidence indirectly.
+func deleteHistoryRowsProtected(ctx context.Context, tx *sql.Tx, rows []historyRowKey, reason string, protected *historyRowKey) error {
 	for _, r := range rows {
 		if r.delivery != "" {
 			if _, e := tx.ExecContext(ctx, `DELETE FROM session_history_provenance WHERE owner_key=? AND agent_key_id=? AND session_name=? AND generation=? AND delivery_id=?`, r.owner, r.agent, r.session, r.generation, r.delivery); e != nil {
@@ -623,12 +631,22 @@ func deleteHistoryRows(ctx context.Context, tx *sql.Tx, rows []historyRowKey, re
 			}
 			continue
 		}
-		// An unconsumed queued echo can still have evidence. Evicting that
-		// event removes its exact evidence in the same transaction as well.
-		if _, e := tx.ExecContext(ctx, `DELETE FROM session_history_provenance WHERE owner_key=? AND agent_key_id=? AND session_name=? AND generation=? AND delivery_id=(SELECT json_extract(payload_json,'$.delivery_id') FROM session_history_event WHERE owner_key=? AND agent_key_id=? AND session_name=? AND generation=? AND seq=?)`, r.owner, r.agent, r.session, r.generation, r.owner, r.agent, r.session, r.generation, r.seq); e != nil {
+		// An unconsumed queued echo can still have evidence. Read its delivery
+		// explicitly so the protected key is checked across this cascade too.
+		var linkedDelivery string
+		e := tx.QueryRowContext(ctx, `SELECT COALESCE(json_extract(payload_json,'$.delivery_id'),'') FROM session_history_event WHERE owner_key=? AND agent_key_id=? AND session_name=? AND generation=? AND seq=?`, r.owner, r.agent, r.session, r.generation, r.seq).Scan(&linkedDelivery)
+		if e != nil {
 			return e
 		}
-		if _, e := tx.ExecContext(ctx, `DELETE FROM session_history_event WHERE owner_key=? AND agent_key_id=? AND session_name=? AND generation=? AND seq=?`, r.owner, r.agent, r.session, r.generation, r.seq); e != nil {
+		protectedLinked := linkedDelivery != "" && protected != nil &&
+			r.owner == protected.owner && r.agent == protected.agent && r.session == protected.session &&
+			r.generation == protected.generation && linkedDelivery == protected.delivery
+		if linkedDelivery != "" && !protectedLinked {
+			if _, e = tx.ExecContext(ctx, `DELETE FROM session_history_provenance WHERE owner_key=? AND agent_key_id=? AND session_name=? AND generation=? AND delivery_id=?`, r.owner, r.agent, r.session, r.generation, linkedDelivery); e != nil {
+				return e
+			}
+		}
+		if _, e = tx.ExecContext(ctx, `DELETE FROM session_history_event WHERE owner_key=? AND agent_key_id=? AND session_name=? AND generation=? AND seq=?`, r.owner, r.agent, r.session, r.generation, r.seq); e != nil {
 			return e
 		}
 		if _, e := tx.ExecContext(ctx, `UPDATE session_history_generation SET retained_bytes=MAX(0,retained_bytes-?),gap_through_seq=MAX(gap_through_seq,?),oldest_seq=COALESCE((SELECT MIN(seq) FROM session_history_event WHERE owner_key=? AND agent_key_id=? AND session_name=? AND generation=?),0) WHERE owner_key=? AND agent_key_id=? AND session_name=?`, r.bytes, r.seq, r.owner, r.agent, r.session, r.generation, r.owner, r.agent, r.session); e != nil {
@@ -685,7 +703,7 @@ func (h *SessionHistory) enforceAgentLimitTxProtected(ctx context.Context, tx *s
 		if len(batch) == 0 {
 			return errHistoryAgentCapacity
 		}
-		if e = deleteHistoryRows(ctx, tx, batch, "agent_capacity"); e != nil {
+		if e = deleteHistoryRowsProtected(ctx, tx, batch, "agent_capacity", protected); e != nil {
 			return e
 		}
 		if e = ctx.Err(); e != nil {
@@ -715,7 +733,7 @@ func (h *SessionHistory) enforceGlobalLimitTxProtected(ctx context.Context, tx *
 		if len(batch) == 0 {
 			return errHistoryGlobalCapacity
 		}
-		if e = deleteHistoryRows(ctx, tx, batch, "global_capacity"); e != nil {
+		if e = deleteHistoryRowsProtected(ctx, tx, batch, "global_capacity", protected); e != nil {
 			return e
 		}
 		if e = ctx.Err(); e != nil {
