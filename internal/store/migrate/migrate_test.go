@@ -631,8 +631,8 @@ func TestMigrate_ConcurrentRunnersAllSucceed(t *testing.T) {
 		t.Fatalf("Ledger: %v", err)
 	}
 
-	if len(entries) != 19 {
-		t.Fatalf("账本 %d 条（%v），本格按 19 条写断言（变了就改本格，别改断言数字糊过去）",
+	if len(entries) != 20 {
+		t.Fatalf("账本 %d 条（%v），本格按 20 条写断言（变了就改本格，别改断言数字糊过去）",
 			len(entries), names(entries))
 	}
 
