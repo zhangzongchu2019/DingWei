@@ -1,0 +1,7 @@
+--- FAIL: TestHistoryProvenanceQueuedEchoEvictionPreservesNewProofAcrossRepeatedRemember (0.02s)
+    session_history_provenance_test.go:295: F1_PROTECTED_PROVENANCE_ROW_COUNT agent=a delivery=d got=0 want=1
+--- FAIL: TestHistoryProvenanceQueuedEchoEvictionPreservesProofsForConcurrentRemember (0.02s)
+    session_history_provenance_test.go:343: F1_PROTECTED_PROVENANCE_ROW_COUNT agent=agent-a delivery=d-agent-a got=0 want=1
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	0.053s
+FAIL
