@@ -10,8 +10,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/zhangzongchu2019/dingwei/internal/identity"
 	"github.com/zhangzongchu2019/dingwei/internal/model"
 	"github.com/zhangzongchu2019/dingwei/internal/store"
+	"github.com/zhangzongchu2019/dingwei/internal/subagent"
 )
 
 func seedN6HistoryNotice(t *testing.T, h *Hub, db *store.SQLite, ctx context.Context, now time.Time) string {
@@ -131,6 +133,52 @@ func TestN6FailureNoticeHistoryAppendRetryAndStableLiveEvent(t *testing.T) {
 	page, err = history.Page(ctx, "owner", "sender-key", "sender", "", nil)
 	if err != nil || len(page.Events) != 1 {
 		t.Fatalf("retry created duplicate history row: count=%d err=%v", len(page.Events), err)
+	}
+}
+
+func TestN6FailureNoticeHistoryProjectsEnrolledSubAgentFromShortEndpoint(t *testing.T) {
+	e := newAgentEnv(t)
+	h, db := e.hub, e.hub.Repo.(*store.SQLite)
+	h.Onboarding = identity.NewOnboarding(e.svc)
+	root, err := e.svc.Store.GetAgent(e.ctx, e.agID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rootFullName := strings.ToLower(e.svc.FullName(e.ctx, root))
+	rootSession := strings.ToLower(root.Name)
+	if err := db.UpsertSessionEndpoint(e.ctx, model.SessionEndpoint{
+		KeyID: AgentKeyID(root.OwnerLC), SessionName: rootSession, FullSessionName: rootFullName,
+		OwnerKey: AgentKeyID(root.OwnerLC), Active: true,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	history, err := store.OpenSessionHistory(filepath.Join(t.TempDir(), "history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = history.Close() })
+	if err := history.SetEnabled(e.ctx, true, time.Now()); err != nil {
+		t.Fatal(err)
+	}
+	h.SessionHistory, h.SessionHistoryEnabled = history, true
+
+	scope := &subagent.Scope{RootID: root.ID, FullName: "aa." + rootFullName, NodeID: "node-a", Generation: 1, Path: []string{"aa"}}
+	route, err := json.Marshal(subagent.DeliveryRoute{From: scope})
+	if err != nil {
+		t.Fatal(err)
+	}
+	now := time.Date(2026, 11, 19, 23, 0, 0, 0, time.UTC)
+	item := store.HubFailureNoticeView{
+		NoticeID: "notice-subagent", SourceDeliveryID: "source-subagent",
+		SenderKeyID: AgentKeyID(root.OwnerLC), SenderSession: rootSession,
+		SenderRouteJSON: string(route), TargetLabel: "Agent「target」", ReasonCode: "session_unavailable", CreatedAt: now,
+	}
+	if err := h.projectFailureNoticeHistoryOne(e.ctx, item); err != nil {
+		t.Fatalf("N6_ENROLLED_SUBAGENT_SHORT_ENDPOINT_PROJECTS: %v", err)
+	}
+	page, err := history.Page(e.ctx, AgentKeyID(root.OwnerLC), root.ID, rootSession, "", nil)
+	if err != nil || len(page.Events) != 1 || page.Events[0].EventID != item.NoticeID {
+		t.Fatalf("N6_ENROLLED_SUBAGENT_HISTORY_ROW: count=%d err=%v page=%+v", len(page.Events), err, page)
 	}
 }
 
