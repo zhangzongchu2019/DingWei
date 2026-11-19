@@ -27,7 +27,7 @@
 - **THEN** 复用原席位，普通组通信可用，原配对组期限与成员不变
 
 ### Requirement: ESD-003 复用令牌多活与上限（丙）
-服务 SHALL 在任一路径复用既有席位（配对自动、无配对自动、手选恢复）时不抬升 auth_generation，按现 generation 签发新令牌，旧令牌保持有效；每席位活令牌（revoked_at IS NULL ∧ 未过期）上限 N＝4（代码常量，测试钉值，MUST NOT 经 env 或配置改变），超限 MUST 于同事务吊销最旧一枚（按签发时刻最早，置其 revoked_at）；签发与淘汰 MUST 入审计（client_id 入 detail，不作安全边界、不进去重键，不记 bearer）。新开户代际仍为 1；席位 Revoke 仍一键吊销全部令牌；load() 逐枚 revoked_at 与代际校验不变。复用事务失败 MUST NOT 吊销任何既有令牌、MUST NOT 留下可用新令牌；并发与锁等待下活令牌 MUST NOT 超 N、MUST NOT 重复淘汰；锁等待期间被淘汰或吊销的令牌提交新业务前 MUST 被 load() 复核拒绝。
+服务 SHALL 在任一路径复用既有席位（配对自动、无配对自动、手选恢复）时不抬升 auth_generation，按现 generation 签发新令牌，旧令牌保持有效；每席位活令牌（revoked_at IS NULL ∧ 未过期）上限 N＝4（代码常量，测试钉值，MUST NOT 经 env 或配置改变），超限 MUST 于同事务吊销最旧一枚（按签发时刻最早，置其 revoked_at）；签发与淘汰 MUST 入审计（client_id 入 detail，不作安全边界、不进去重键，不记 bearer）。新开户代际仍为 1；席位 Revoke 仍一键吊销全部令牌；load() 逐枚 revoked_at 与代际校验不变。复用事务失败 MUST NOT 吊销任何既有令牌、MUST NOT 留下可用新令牌；并发与锁等待下活令牌 MUST NOT 超 N、MUST NOT 重复淘汰；锁等待期间被淘汰或吊销的令牌提交新业务前 MUST 被 load() 复核拒绝。复用事务内任何失败（含下游只读策略复核）MUST 整体回滚，包括已执行的 cap 淘汰。
 
 #### Scenario: ESD-S006 复用保留旧令牌（多活）
 - **WHEN** 复用签发完成后，持旧 bearer 与新 bearer 分别调用 Authenticate（活令牌数未超 N）
@@ -52,6 +52,10 @@
 #### Scenario: ESD-S018 并发与锁等待复核
 - **WHEN** 同席位并发复用，或认证后等待锁期间发生淘汰／Revoke
 - **THEN** 活令牌数 ≤N、同一最旧枚不被重复淘汰（审计淘汰行唯一），被淘汰／吊销的令牌提交新业务前被 load() 复核拒绝
+
+#### Scenario: ESD-S021 策略复核失败回滚淘汰
+- **WHEN** 复用命中且事务内已发生 cap 淘汰，签发事务内只读策略复核（LIVE-TARGETS 名单钩子或其模拟桩）失败
+- **THEN** 整体回滚，全部既有令牌 revoked_at 不变且仍可用，无新令牌，席位行与代际不变
 
 ### Requirement: ESD-004 无配对复用键
 服务 SHALL 把无配对自动复用键定为主体四元组哈希（ag_code IS NULL 且未撤销），忽略本次短名；多候选时按确定性排序取唯一席位，保留原地址。0113 既有唯一索引不删除。此改为开户键、不改授权：候选集 MUST NOT 混入有 AG 席位、MUST NOT 合并历史候选的授权（落选席位令牌与成员不合并、不迁移）；复用保留已有普通组成员、抄送偏好与既有消息绑定，MUST NOT 把新短名写回旧地址；复用前后当前授权仍独立校验，去重命中不直接放行。
