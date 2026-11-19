@@ -14,9 +14,13 @@
 - [x] Review R3：仅显式协商 `failure_notice_v1` 的新 helper 可进入专用 consumer；旧 helper 不投普通 CLI input。外部 MCP client 的本地 LLM 行为不声称由服务端控制。
 - [x] Review R3-58：内部 notices 使用普通 `session_delivery` 外的隔离 durable queue；旧 Claim/drain 不可见；增加旧 Hub/旧 helper adapter 调用 0 与前滚按同 ID 恰补收一次的回退格。
 - [x] Review D1：queue_full “未提交”通知资格仍要求 N-1b 双向协商与 ACK v2 受限边界；legacy raw reason/last_error 不扩大 allowlist。
-- [ ] R63-C5：归档旧信 `dead/archived_pre_upgrade` 不进入 N-6 通知 allowlist；持久终态回归覆盖该 reason，加入通知 allowlist 的变异必须在业务断言处失败。
+- [x] R63-C5：归档旧信 `dead/archived_pre_upgrade` 不进入 N-6 通知 allowlist；持久终态回归覆盖该 reason，加入通知 allowlist 的变异必须在业务断言处失败。
 - [x] Slice A: SQLite migration 0078 adds isolated `hub_failure_notice_outbox`; exact `failed/session_unavailable` ACK writes the notice in the same transaction as `dead`, stable notice ID deduplicates, and ordinary `session_delivery` Claim/drain remains unable to read it.
 - [x] Slice A C5 guard: archived reason regression red under allowlist-inclusion mutation.
+- [x] Slice B: SQLite migration 0079 creates an isolated, restart-safe History projection state table; existing notice IDs are backfilled idempotently, and new state is inserted with each N-6 notice.
+- [x] Slice B History projection: bounded leased retries use stable-ID `AppendIdempotent`; a History gap is logged with a fixed error class, and the live event is published only after durable History append.
+- [x] Slice B View notice: fixed notice renders in the Activity dock with a closable non-modal alert; owner/session/notice-ID dismissal survives History replay and cross-tab refresh without duplicate prompts.
+- [x] Slice B regression: real SQLite + History DB covers append failure, retry, lease reclaim/crash window, fixed payload, and no duplicate row; renderer regression covers close, duplicate live event, refresh/history replay, and positive delivery-ID exclusion.
 
 ## 交接记录
 

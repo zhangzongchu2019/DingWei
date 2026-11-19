@@ -22,7 +22,7 @@ The terminal classification table now includes C5 `dead/archived_pre_upgrade` as
 |---|---|
 | Focused store tests | PASS: `TestN6ArchivedPreUpgradeReasonNeverCreatesNotice`, `TestDeliveryACKV2SessionUnavailableWritesIsolatedNoticeAtomically` |
 | `go test ./internal/store -count=3 -p 1 -timeout 90m`, `HUB_TEST_PG_STRICT=1` | PASS, rc 0, 263.759s |
-| `HUB_TEST_PG_STRICT=1 go test -v ./internal/m8 -count=5 -p 1 -timeout 90m` | PASS, rc 0, 1253.311s; 8,170 PASS and 225 SKIP markers including subtests; 0 FAIL markers; 0 `interrupted (9)` occurrences |
+| `HUB_TEST_PG_STRICT=1 go test -v ./internal/m8 -count=5 -p 1 -timeout 90m` | One command with Go's `-count=5` repetition flag; rc 0, 1253.311s; 8,170 PASS and 225 SKIP markers including subtests; 0 FAIL markers; 0 `interrupted (9)` occurrences. This was not five separately invoked serial package runs and it has no per-invocation rc. |
 | `PATH=/tmp/lockvenv/bin:$PATH DW_DESKTOP_INTEGRATION_PYTHON=/tmp/lockvenv/bin/python3 ./build.sh --test-only` | PASS, `BUILD_TESTS_OK helper_profiles=2 python=27 shell=2` |
 | `PATH=/tmp/lockvenv/bin:$PATH DW_DESKTOP_INTEGRATION_PYTHON=/tmp/lockvenv/bin/python3 SOURCE_COMMIT=177114a1e17e1867162913013f38b3d2a7d1ee30 ./build.sh /tmp/r63-n6-build` | PASS on clean source commit; go1.22.2; four binaries built outside the repository (not a release artifact) |
 | OpenSpec 1.16.0 `validate r62-n6-failure-notice --strict --no-interactive` | PASS, valid |
@@ -31,7 +31,7 @@ The terminal classification table now includes C5 `dead/archived_pre_upgrade` as
 
 An initial build attempt used `/usr/bin/python3` and failed helper case discovery because the locked helper dependencies were not on that interpreter. Passing reruns prepended `/tmp/lockvenv/bin` and explicitly set `DW_DESKTOP_INTEGRATION_PYTHON`; the final `SOURCE_COMMIT` run also verified a clean source tree and built binaries under `/tmp`. The environment failure is not counted as a source failure.
 
-The 45 unique m8 skip cases (135 top-level and 90 nested skip markers across five repetitions) use the opt-in/environment conditions listed in `docs/reviews/r62-integration/evidence/second-segment/SKIP-CONDITIONS.md`; they were not treated as unexplained skips. Full raw m8 output is `evidence/m8-count5.log`.
+The 45 unique m8 skip cases (135 top-level and 90 nested skip markers across the five Go repetitions) use the opt-in/environment conditions listed in `docs/reviews/r62-integration/evidence/second-segment/SKIP-CONDITIONS.md`; they were not treated as unexplained skips. Full raw m8 output is `evidence/m8-count5.log`. Slice B adds five separately invoked serial full-package runs and reports each invocation independently.
 
 ## Implementation limits at this checkpoint
 
