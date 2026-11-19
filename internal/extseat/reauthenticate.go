@@ -57,6 +57,11 @@ func (s *Service) Reauthenticate(ctx context.Context, p extshared.Principal, sea
 		if err != nil {
 			return err
 		}
+		if s.ConsentGuard != nil {
+			if err = s.ConsentGuard(ctx, tx, p, ""); err != nil {
+				return err
+			}
+		}
 		now := s.now()
 		seat.ID = seat.AgentID
 		seat.FullName = seat.Name + "." + seat.ownerShort

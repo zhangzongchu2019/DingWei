@@ -36,6 +36,9 @@ type Service struct {
 	Rand           io.Reader
 	QueueLimit     int
 	ExternalGroups bool // 仅控制新开户/新入组；已存关系在回退时保留
+	// Optional live policy recheck in this service's existing issuance tx.
+	// It reads policy only; deduplication remains owned by the issuance path.
+	ConsentGuard func(context.Context, repo.Tx, extshared.Principal, string) error
 }
 
 func (s *Service) now() time.Time {
@@ -159,6 +162,25 @@ func (s *Service) issueToken(ctx context.Context, p extshared.Principal, short, 
 		}
 		if _, e = tx.Exec(ctx, `UPDATE np_external_principal SET display_name=$2 WHERE id=$1`, ph, p.DisplayName); e != nil {
 			return e
+		}
+		if s.ConsentGuard != nil {
+			// Owner locks precede policy locks, including reauthentication. This
+			// avoids a policy writer holding this administrator's user row while
+			// issuance holds policy and later upgrades the same owner row lock.
+			var ownerState string
+			if err := tx.QueryRow(ctx, `SELECT state FROM np_user WHERE user_id_lc=$1 FOR UPDATE`, owner).Scan(&ownerState); err != nil {
+				return err
+			}
+			if ownerState != "active" {
+				return extshared.ErrNotPermitted
+			}
+			targetID := ""
+			if ag != nil {
+				targetID = ag.ID
+			}
+			if err := s.ConsentGuard(ctx, tx, p, targetID); err != nil {
+				return err
+			}
 		}
 		seat = Seat{ID: "ex_" + id, AgentID: "ex_" + id, OwnerLC: owner, Principal: p, TokenID: tid, AuthGeneration: 1, ExpiresAt: now.Add(extshared.TokenTTL)}
 		if unpaired {
