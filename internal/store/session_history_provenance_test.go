@@ -180,23 +180,79 @@ func TestHistoryProvenanceIdempotencyTrustAndBounds(t *testing.T) {
 	if proofCount(t, h) != 1 {
 		t.Fatal("rejected proof changed rows")
 	}
-	for _, global := range []bool{false, true} {
-		t.Run(fmt.Sprint("quota-", global), func(t *testing.T) {
-			hh := newHistoryTest(t)
-			rememberProof(t, hh, "o", "a", "s", "old", now)
-			query := `UPDATE session_history_generation SET retained_bytes=?`
-			cap := SessionHistoryAgentMaxBytes
-			if global {
-				query = `UPDATE session_history_runtime_state SET retained_bytes=?`
-				cap = SessionHistoryGlobalMaxBytes
-			}
-			if _, e := hh.db.Exec(query, cap); e != nil {
-				t.Fatal(e)
-			}
-			if e := hh.RememberInputProvenance(ctx, "o", "a", "s", "new", historyProof(), now); e == nil {
-				t.Fatal("quota allowed sidecar")
-			}
-		})
+	hh := newHistoryTest(t)
+	rememberProof(t, hh, "o", "a", "s", "old", now)
+	// Keep the ledger one byte beyond the cap even after the old sidecar is
+	// evicted, so the transaction has no eligible history left to reclaim.
+	if _, e := hh.db.Exec(`UPDATE session_history_runtime_state SET retained_bytes=?`, SessionHistoryGlobalMaxBytes+1); e != nil {
+		t.Fatal(e)
+	}
+	if e := hh.RememberInputProvenance(ctx, "o", "a", "s", "new", historyProof(), now); !errors.Is(e, ErrHistoryProvenanceGlobalCapacity) {
+		t.Fatalf("global capacity err=%v", e)
+	}
+	if proofCount(t, hh) != 1 {
+		t.Fatal("global capacity failure did not roll back new provenance")
+	}
+}
+
+func TestHistoryProvenanceAgentCapacityEvictsOldestEvent(t *testing.T) {
+	h := newHistoryTest(t)
+	ctx := context.Background()
+	now := time.Unix(100, 0)
+	if _, err := h.Append(ctx, "o", "a", "s", "old-event", "session_event", []byte(`{"kind":"assistant_text","text":"old"}`), now); err != nil {
+		t.Fatal(err)
+	}
+	// Build a representative near-capacity accounting row without allocating
+	// 64 MB of body bytes; the eviction path relies on retained_bytes metadata.
+	oldBytes := SessionHistoryAgentMaxBytes - 100
+	if _, err := h.db.Exec(`UPDATE session_history_event SET record_bytes=? WHERE event_id='old-event'`, oldBytes); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := h.db.Exec(`UPDATE session_history_generation SET retained_bytes=? WHERE owner_key='o' AND agent_key_id='a' AND session_name='s'`, oldBytes); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := h.db.Exec(`UPDATE session_history_runtime_state SET retained_bytes=? WHERE singleton=1`, oldBytes); err != nil {
+		t.Fatal(err)
+	}
+	rememberProof(t, h, "o", "a", "s", "new-proof", now.Add(time.Second))
+	var events, sidecars int
+	if err := h.db.QueryRow(`SELECT count(*) FROM session_history_event WHERE owner_key='o' AND agent_key_id='a'`).Scan(&events); err != nil {
+		t.Fatal(err)
+	}
+	if err := h.db.QueryRow(`SELECT count(*) FROM session_history_provenance WHERE owner_key='o' AND agent_key_id='a' AND delivery_id='new-proof'`).Scan(&sidecars); err != nil {
+		t.Fatal(err)
+	}
+	if events != 0 || sidecars != 1 {
+		t.Fatalf("agent-capacity eviction events=%d sidecars=%d", events, sidecars)
+	}
+	var retained, global int64
+	if err := h.db.QueryRow(`SELECT retained_bytes FROM session_history_generation WHERE owner_key='o' AND agent_key_id='a' AND session_name='s'`).Scan(&retained); err != nil {
+		t.Fatal(err)
+	}
+	if err := h.db.QueryRow(`SELECT retained_bytes FROM session_history_runtime_state WHERE singleton=1`).Scan(&global); err != nil {
+		t.Fatal(err)
+	}
+	if retained != global || retained > SessionHistoryAgentMaxBytes || global > SessionHistoryGlobalMaxBytes {
+		t.Fatalf("retained accounting agent=%d global=%d", retained, global)
+	}
+	var gaps int
+	if err := h.db.QueryRow(`SELECT count(*) FROM session_history_gap WHERE owner_key='o' AND agent_key_id='a' AND reason='agent_capacity'`).Scan(&gaps); err != nil {
+		t.Fatal(err)
+	}
+	if gaps != 1 {
+		t.Fatalf("oldest event eviction gap count=%d", gaps)
+	}
+	assertHistoryAccounting(t, h)
+}
+
+func TestHistoryProvenanceFailureCategoriesAreFixed(t *testing.T) {
+	for _, tc := range []struct {
+		err  error
+		want string
+	}{{ErrSessionHistoryDisabled, "disabled"}, {ErrHistoryProvenanceInvalid, "invalid"}, {ErrHistoryProvenanceOversize, "oversize"}, {ErrHistoryProvenanceAgentCapacity, "agent_capacity"}, {ErrHistoryProvenanceGlobalCapacity, "global_capacity"}, {errors.New("secret-bearing driver error"), "sql"}} {
+		if got := HistoryProvenanceFailureCategory(tc.err); got != tc.want {
+			t.Fatalf("category(%v)=%q want %q", tc.err, got, tc.want)
+		}
 	}
 }
 

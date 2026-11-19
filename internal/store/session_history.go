@@ -664,6 +664,10 @@ func deleteHistoryRows(ctx context.Context, tx *sql.Tx, rows []historyRowKey, re
 }
 
 func (h *SessionHistory) enforceAgentLimitTx(ctx context.Context, tx *sql.Tx, owner, agent string) error {
+	return h.enforceAgentLimitTxProtected(ctx, tx, owner, agent, nil)
+}
+
+func (h *SessionHistory) enforceAgentLimitTxProtected(ctx context.Context, tx *sql.Tx, owner, agent string, protected *historyRowKey) error {
 	for {
 		var n int64
 		if e := tx.QueryRowContext(ctx, `SELECT COALESCE(SUM(retained_bytes),0) FROM session_history_generation WHERE owner_key=? AND agent_key_id=?`, owner, agent).Scan(&n); e != nil {
@@ -676,9 +680,10 @@ func (h *SessionHistory) enforceAgentLimitTx(ctx context.Context, tx *sql.Tx, ow
 		if e != nil {
 			return e
 		}
+		batch = excludeProtectedHistoryRow(batch, protected)
 		batch = oldestRowsForEviction(batch, n-SessionHistoryAgentMaxBytes)
 		if len(batch) == 0 {
-			return errors.New("history agent quota counter inconsistent")
+			return errHistoryAgentCapacity
 		}
 		if e = deleteHistoryRows(ctx, tx, batch, "agent_capacity"); e != nil {
 			return e
@@ -689,6 +694,10 @@ func (h *SessionHistory) enforceAgentLimitTx(ctx context.Context, tx *sql.Tx, ow
 	}
 }
 func (h *SessionHistory) enforceGlobalLimitTx(ctx context.Context, tx *sql.Tx) error {
+	return h.enforceGlobalLimitTxProtected(ctx, tx, nil)
+}
+
+func (h *SessionHistory) enforceGlobalLimitTxProtected(ctx context.Context, tx *sql.Tx, protected *historyRowKey) error {
 	for {
 		var n int64
 		if e := tx.QueryRowContext(ctx, `SELECT retained_bytes FROM session_history_runtime_state WHERE singleton=1`).Scan(&n); e != nil {
@@ -701,9 +710,10 @@ func (h *SessionHistory) enforceGlobalLimitTx(ctx context.Context, tx *sql.Tx) e
 		if e != nil {
 			return e
 		}
+		batch = excludeProtectedHistoryRow(batch, protected)
 		batch = oldestRowsForEviction(batch, n-SessionHistoryGlobalMaxBytes)
 		if len(batch) == 0 {
-			return errors.New("history global quota counter inconsistent")
+			return errHistoryGlobalCapacity
 		}
 		if e = deleteHistoryRows(ctx, tx, batch, "global_capacity"); e != nil {
 			return e
