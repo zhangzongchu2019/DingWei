@@ -111,7 +111,7 @@ func TestLiveTargetsIssuanceBindingAndEmptyManualBoundariesPG(t *testing.T) {
 	if err := guard(f, manual, "tenant-a", "agent-00"); err != nil {
 		t.Fatalf("uninitialized manual flow lost: %v", err)
 	}
-	f.replace("tenant-a", 0, "agent-00")
+	f.replace("tenant-a", 0, "agent-00", "agent-01")
 	if err := guard(f, manual, "tenant-a", "agent-00"); !errors.Is(err, ErrRevision) {
 		t.Fatalf("policy initialized after manual form but old form issued: %v", err)
 	}
@@ -120,7 +120,7 @@ func TestLiveTargetsIssuanceBindingAndEmptyManualBoundariesPG(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := guard(f, b, "tenant-a", "agent-01"); !errors.Is(err, ErrTarget) {
-		t.Fatalf("same-name/other stable target bypass: %v", err)
+		t.Fatalf("different approved stable target replaced bound selection: %v", err)
 	}
 	if err := guard(f, b, "tenant-b", "agent-00"); !errors.Is(err, ErrRevision) {
 		t.Fatalf("principal tenant bypass: %v", err)

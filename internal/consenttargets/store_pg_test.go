@@ -286,3 +286,20 @@ func TestLiveTargetsPGFailureDoesNotBecomeManualOrEmpty(t *testing.T) {
 		t.Fatalf("raw PG error leaked to public code: %s", code)
 	}
 }
+
+func TestLiveTargetsAdminReadRechecksCurrentRolePG(t *testing.T) {
+	f := newFixture(t)
+	f.replace("tenant-a", 0, "agent-00")
+	if p, err := f.s.ReadForAdmin(f.ctx, "admin", "tenant-a"); err != nil || len(p.Targets) != 1 {
+		t.Fatalf("active administrator read denied: %v", err)
+	}
+	for _, actor := range []string{"manager", "disabled", "missing"} {
+		if _, err := f.s.ReadForAdmin(f.ctx, actor, "tenant-a"); !errors.Is(err, ErrForbidden) {
+			t.Fatalf("nonadmin read policy inside PG: actor=%s err=%v", actor, err)
+		}
+	}
+	f.exec(`UPDATE np_user SET type='manager' WHERE user_id_lc='admin'`)
+	if _, err := f.s.ReadForAdmin(f.ctx, "admin", "tenant-a"); !errors.Is(err, ErrForbidden) {
+		t.Fatalf("read transaction trusted stale role: %v", err)
+	}
+}

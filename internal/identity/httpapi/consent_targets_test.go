@@ -143,3 +143,13 @@ func TestLiveTargetsHTTPRejectsAmbiguousOrUnboundedEdits(t *testing.T) {
 		t.Fatal("invalid requests reached policy writes")
 	}
 }
+
+func TestLiveTargetsAdminReadRoleChangeIsAudited(t *testing.T) {
+	e := newAdminViewEnv(t)
+	spy := &consentPolicySpy{err: consenttargets.ErrForbidden}
+	e.api.ConsentPolicies, e.api.ConsentTenant = spy, "trusted-tenant"
+	w := consentCall(e, "admin", "-", "GET", consentPath, "", "")
+	if w.Code != 403 || spy.denials != 1 || spy.reads != 1 {
+		t.Fatalf("transaction role loss was not denied and audited: status=%d denials=%d reads=%d", w.Code, spy.denials, spy.reads)
+	}
+}
