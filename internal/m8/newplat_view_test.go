@@ -705,24 +705,37 @@ func TestNewPlatformConsolePlatformFeishuBoundIsSessionOnlyAndAbsentOnDBError(t 
 
 // The management role also includes managers; the live-target editor must not.
 func TestLiveTargetsConsoleMetadataRequiresCurrentPlatformAdmin(t *testing.T) {
- v := newViewEnv(t)
- mux := http.NewServeMux()
- mux.HandleFunc("GET /api/console/platform", v.hub.RequireConsolePrincipal(v.hub.RequireConsolePlatformAction("read", v.hub.HandleConsolePlatform)))
- for _, tc := range []struct { role identity.UserType; tenant string; want bool }{
-  {identity.UserPlatformAdmin, "trusted-team", true},
-  {identity.UserManager, "trusted-team", false},
-  {identity.UserMember, "trusted-team", false},
-  {identity.UserPlatformAdmin, "", false},
- } {
-  if err := v.svc.Store.SetUserType(v.ctx, "zzc", tc.role); err != nil { t.Fatal(err) }
-  v.hub.SetConsoleConsentTargetsTenant(tc.tenant)
-  r := httptest.NewRequest("GET", "/api/console/platform?tenant=attacker", nil)
-  r.AddCookie(&http.Cookie{Name:httpapi.SessionCookie, Value:v.tokZZC})
-  w := httptest.NewRecorder(); mux.ServeHTTP(w,r)
-  var body map[string]any
-  if w.Code != 200 { t.Fatalf("metadata status=%d role=%s", w.Code, tc.role) }
-  if err := json.Unmarshal(w.Body.Bytes(), &body); err != nil { t.Fatal(err) }
-  got, present := body["consent_targets_tenant"]
-  if present != tc.want || (present && got != tc.tenant) { t.Fatalf("live policy editor scope leaked or missing: role=%s configured=%q body=%s", tc.role, tc.tenant, w.Body.String()) }
- }
+	v := newViewEnv(t)
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /api/console/platform", v.hub.RequireConsolePrincipal(v.hub.RequireConsolePlatformAction("read", v.hub.HandleConsolePlatform)))
+	for _, tc := range []struct {
+		role   identity.UserType
+		tenant string
+		want   bool
+	}{
+		{identity.UserPlatformAdmin, "trusted-team", true},
+		{identity.UserManager, "trusted-team", false},
+		{identity.UserMember, "trusted-team", false},
+		{identity.UserPlatformAdmin, "", false},
+	} {
+		if err := v.svc.Store.SetUserType(v.ctx, "zzc", tc.role); err != nil {
+			t.Fatal(err)
+		}
+		v.hub.SetConsoleConsentTargetsTenant(tc.tenant)
+		r := httptest.NewRequest("GET", "/api/console/platform?tenant=attacker", nil)
+		r.AddCookie(&http.Cookie{Name: httpapi.SessionCookie, Value: v.tokZZC})
+		w := httptest.NewRecorder()
+		mux.ServeHTTP(w, r)
+		var body map[string]any
+		if w.Code != 200 {
+			t.Fatalf("metadata status=%d role=%s", w.Code, tc.role)
+		}
+		if err := json.Unmarshal(w.Body.Bytes(), &body); err != nil {
+			t.Fatal(err)
+		}
+		got, present := body["consent_targets_tenant"]
+		if present != tc.want || (present && got != tc.tenant) {
+			t.Fatalf("live policy editor scope leaked or missing: role=%s configured=%q body=%s", tc.role, tc.tenant, w.Body.String())
+		}
+	}
 }
