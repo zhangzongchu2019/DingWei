@@ -1,0 +1,12 @@
+[
+  {
+    "file": "rollback-old-first-old-source.jsonl.gz",
+    "raw_sha256": "91e9d9e31c74d599a8a49d769eb8314bfdc0c3dc3d126d389581305b933adecf",
+    "raw_bytes": 652
+  },
+  {
+    "file": "rollback-old-second-old-source.jsonl.gz",
+    "raw_sha256": "f31252bfe8b7dc8b78b16b550af0325f606aa0ef37752ec9834ed8ac79d66050",
+    "raw_bytes": 6434
+  }
+]

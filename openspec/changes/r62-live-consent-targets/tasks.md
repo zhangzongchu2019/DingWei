@@ -18,5 +18,5 @@
 - [x] PG contract checkpoint at 54ce66d6c: policy, revision, audit, seed, tenant isolation; evidence in docs/reviews/live-targets-checkpoint1/.
 - [x] Replace startup-only source with per-open PG reads and fresh selection/issuance checks (f0a68772f:internal/feishulogin/live_targets.go; docs/reviews/live-targets-checkpoint2/).
 - [x] Add admin interface and cross-Hub freshness behavior (f0a68772f:internal/extwire/live_targets_http_pg_test.go; checkpoint-two FINAL-GATES.json and VERIFY.py).
-- [ ] Add rollback runbook and old-binary config synchronization procedure.
+- [x] Add rollback runbook and static config synchronization procedure (569c367a1:tools/live-targets/run-old-source-rollback.py; 04c9c75b4:docs/runbooks/LIVE-TARGETS-ROLLBACK.md; docs/reviews/live-targets-final/PRE-FREEZE.md).
 - [ ] Run PG, browser, multi-Hub, failure, mutation, and r62 NAME/GROUPS/COPY integration gates.

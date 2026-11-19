@@ -1,0 +1,8 @@
+7350d5b58fc6a0a036bfa79e738276e5841320820207f9ebac415888bc978760  docs/reviews/live-targets-final/PRE-FREEZE.md
+bcf72a29d13a648409ff3d090cb56d87b6fa5f739cacbe6f9b0706c25fdf46c2  docs/reviews/live-targets-final/evidence/RAW-MANIFEST-PREFREEZE.json
+3390240ab17a45745ac9495bfccf705df332480ff7aa0c1a6af9175fa269b37c  docs/reviews/live-targets-final/evidence/migration-slot-scan.json
+546c1618170cbf9a8360278d8e0e3aa9977352b5b019197206f1c920f3e5e217  docs/reviews/live-targets-final/evidence/rollback-old-first-old-source.jsonl.gz
+8125dfb593dba19640d13b4e1f3659ad3f3470e5fcb454ab6f87a40f5870fef9  docs/reviews/live-targets-final/evidence/rollback-old-first-result.json
+87321909253d1237ca5494942d6cc8ed74d9fd27a4e815ea92eb071641cfd4ae  docs/reviews/live-targets-final/evidence/rollback-old-second-old-source.jsonl.gz
+9a4fc3808604e583b991401c7b44dc134296a0b50bcf5eeed25f0d59d9e23b98  docs/reviews/live-targets-final/evidence/rollback-old-second-result.json
+fe8c6ffd3748dbcc84dbd64ac1575d2ab12a18120f902d527fafd329a3d5321c  docs/reviews/live-targets-final/evidence/rollback-snapshot-jq.json

@@ -1,0 +1,24 @@
+{
+  "old_ref": "5248e813a11443f1f0a2948508337fd1e6ee5eec",
+  "current_ref": "569c367a1e032a39bd241734ada5da30c2dea357",
+  "command": [
+    "go",
+    "test",
+    "-json",
+    "./cmd/workpulse/",
+    "-run",
+    "^TestLiveTargetsOldSourceRollbackConfigPG$",
+    "-count=1",
+    "-p",
+    "1",
+    "-timeout",
+    "15m"
+  ],
+  "rc": 0,
+  "old_worktree_clean": true,
+  "migration_sha256": "73702bd91b75cbbf23607f26620f46c3e865b490b811d6ead65a5dba15d8ab91",
+  "fixture_sha256": "07b98e52d1fb8f4be786b27025cc133cfbcaaf67ea4d777c0bcd9c85c99b0a7d",
+  "log_sha256": "f31252bfe8b7dc8b78b16b550af0325f606aa0ef37752ec9834ed8ac79d66050",
+  "method": "one owned test file temporarily injected; hash-checked and removed; tracked production source unchanged",
+  "scope": "old-source Go test process, actual production wiring and HTTP handlers, isolated real PG; no deployed Hub or real Feishu"
+}
