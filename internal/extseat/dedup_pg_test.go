@@ -252,6 +252,7 @@ func TestDedupG9MultiCandidateDeterministicLoserUntouchedPG(t *testing.T) {
 	if _, e := f.pool.Exec(f.ctx, f.access, `UPDATE np_temp_group SET dissolved_at=$2, dissolve_reason='test' WHERE code=$1`, ag1, f.clock.now()); e != nil {
 		t.Fatal(e)
 	}
+	f.clock.add(time.Second)
 	_, b, ag2 := f.pairedIssue(t, p, "aa2", "helper.ho")
 	if a.ID == b.ID {
 		t.Fatal("G9 setup: second seat not created")
