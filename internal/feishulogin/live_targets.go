@@ -2,7 +2,9 @@ package feishulogin
 
 import (
 	"context"
+	"errors"
 	"strings"
+	"time"
 
 	"github.com/zhangzongchu2019/dingwei/internal/consenttargets"
 	"github.com/zhangzongchu2019/dingwei/internal/extshared"
@@ -39,6 +41,8 @@ func samePolicy(b consenttargets.Binding, p consenttargets.Policy) bool {
 	return b.Known && b.Tenant == p.Tenant && b.Revision == p.Revision && b.Initialized == p.Initialized
 }
 func (h *Handler) readLive(ctx context.Context) (consenttargets.Policy, error) {
+	ctx, cancel := context.WithTimeout(ctx, 3*time.Second)
+	defer cancel()
 	p, err := h.live.Read(ctx, h.teamTenantKey)
 	if err != nil {
 		return consenttargets.Policy{}, ErrStateUnavailable
@@ -47,6 +51,15 @@ func (h *Handler) readLive(ctx context.Context) (consenttargets.Policy, error) {
 		return consenttargets.Policy{}, ErrStateUnavailable
 	}
 	return p, nil
+}
+func (h *Handler) resolveLive(ctx context.Context, name string) (string, error) {
+	ctx, cancel := context.WithTimeout(ctx, 3*time.Second)
+	defer cancel()
+	id, err := h.live.Resolve(ctx, name)
+	if err != nil && !errors.Is(err, consenttargets.ErrTarget) {
+		return "", ErrStateUnavailable
+	}
+	return id, err
 }
 func (h *Handler) liveStartBinding(ctx context.Context, req StartRequest) (consenttargets.Binding, error) {
 	p, err := h.readLive(ctx)
@@ -76,8 +89,11 @@ func (h *Handler) liveStartBinding(ctx context.Context, req StartRequest) (conse
 	if !extshared.ValidShortName(req.ShortName) || len(req.ShortName) > 8 || !validTargetAgentFullName(req.TargetAgent) {
 		return b, ErrInvalidStart
 	}
-	b.TargetID, err = h.live.Resolve(ctx, req.TargetAgent)
+	b.TargetID, err = h.resolveLive(ctx, req.TargetAgent)
 	if err != nil {
+		if errors.Is(err, ErrStateUnavailable) {
+			return b, err
+		}
 		return b, ErrInvalidStart
 	}
 	return b, nil
@@ -171,8 +187,11 @@ func (h *Handler) checkLiveIssue(ctx context.Context, a LoginAttempt) error {
 		}
 		return nil
 	}
-	id, err := h.live.Resolve(ctx, a.Request.TargetAgent)
-	if err != nil || id != a.Request.Policy.TargetID || a.Request.Automatic {
+	id, err := h.resolveLive(ctx, a.Request.TargetAgent)
+	if err != nil {
+		return err
+	}
+	if id != a.Request.Policy.TargetID || a.Request.Automatic {
 		return consenttargets.ErrTarget
 	}
 	return nil
