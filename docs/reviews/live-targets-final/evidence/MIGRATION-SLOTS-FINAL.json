@@ -1,0 +1,20 @@
+{
+  "main": {
+    "ref": "03b248ba2a940ab4137da3ecb035b221c92bf7a0",
+    "slots": [
+      "internal/store/migrate/migrations/0115_mcpgw_dcr.sql"
+    ]
+  },
+  "dedup": {
+    "ref": "09cabc5d4f9eb9fe3c1e17a1eaf85cf6d0cf4d16",
+    "slots": []
+  },
+  "ours": {
+    "ref": "dba709f47bec9abe38dd583208f8f58d632eab51",
+    "slots": [
+      "internal/store/migrate/migrations/0117_live_consent_targets.sql"
+    ]
+  },
+  "utc": "2026-11-19T21:58:00.405949+00:00",
+  "result": "0117 only ours; main0115 DCR; dedup0116; integrator must recheck merged source"
+}
