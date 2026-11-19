@@ -309,6 +309,38 @@ func TestFailureNoticeSafeTargetAndChineseReason(t *testing.T) {
 	}
 }
 
+func TestN6FailureNoticeEventPreservesSanitizedTargetLabel(t *testing.T) {
+	valid := safeFailureNoticeTarget("opus50ts")
+	event, err := (HubFailureNoticeView{
+		NoticeID: "notice-id", SourceDeliveryID: "source-id", TargetLabel: valid,
+		ReasonCode: "session_unavailable", CreatedAt: time.Date(2026, 11, 19, 23, 0, 0, 0, time.UTC),
+	}).EventJSON()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var payload map[string]any
+	if err := json.Unmarshal(event, &payload); err != nil {
+		t.Fatal(err)
+	}
+	if got := payload["text"]; got != "目标 Agent「opus50ts」：投递已作废：目标会话暂不可用。" {
+		t.Fatalf("N6_TARGET_LABEL_MUST_NOT_BE_SANITIZED_TWICE: text=%q", got)
+	}
+
+	unsafe, err := (HubFailureNoticeView{
+		NoticeID: "notice-unsafe", SourceDeliveryID: "source-id", TargetLabel: "Agent「<script>」",
+		ReasonCode: "session_unavailable",
+	}).EventJSON()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(unsafe, &payload); err != nil {
+		t.Fatal(err)
+	}
+	if got := payload["text"]; got != "目标 目标 Agent（名称无法安全显示）：投递已作废：目标会话暂不可用。" {
+		t.Fatalf("N6_UNSAFE_STORED_TARGET_LABEL_MUST_FAIL_CLOSED: text=%q", got)
+	}
+}
+
 func TestN6ArchivedPreUpgradeReasonNeverCreatesNotice(t *testing.T) {
 	db, ctx := newTestSQLite(t)
 	now := time.Now().UTC()
