@@ -49,7 +49,38 @@ func (a *API) consentTargets(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, 401, "unauthenticated", nil)
 		return
 	}
-	a.console(a.editConsentTargets)(w, r)
+	entered := false
+	capture := &consentStatus{ResponseWriter: w}
+	a.console(func(w http.ResponseWriter, r *http.Request, actor string) {
+		entered = true
+		a.editConsentTargets(w, r, actor)
+	})(capture, r)
+	if !entered {
+		reason := "unauthenticated"
+		if capture.status == http.StatusForbidden {
+			reason = "forbidden"
+		}
+		a.consentDenied(r, "", reason)
+	}
+}
+
+// Capture only the status, never a response/request body or a credential.
+type consentStatus struct {
+	http.ResponseWriter
+	status int
+}
+
+func (w *consentStatus) WriteHeader(status int) {
+	if w.status == 0 {
+		w.status = status
+	}
+	w.ResponseWriter.WriteHeader(status)
+}
+func (w *consentStatus) Write(body []byte) (int, error) {
+	if w.status == 0 {
+		w.status = http.StatusOK
+	}
+	return w.ResponseWriter.Write(body)
 }
 
 func (a *API) editConsentTargets(w http.ResponseWriter, r *http.Request, actor string) {
