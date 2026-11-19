@@ -176,6 +176,10 @@ func TestDeliveryACKV2SubAgentSenderNoticeRetainsVerifiedRoute(t *testing.T) {
 	if err := db.UpsertSessionEndpoint(ctx, model.SessionEndpoint{KeyID: "source-key", SessionName: "sender", Active: true}); err != nil {
 		t.Fatal(err)
 	}
+	// A same-named current session must not replace the persisted child sender.
+	if err := db.UpsertSessionEndpoint(ctx, model.SessionEndpoint{KeyID: "source-key", SessionName: "child.sender.user", Active: true}); err != nil {
+		t.Fatal(err)
+	}
 	if err := db.SetSessionEndpointDeliveryACK(ctx, "source-key", "sender", true); err != nil {
 		t.Fatal(err)
 	}
