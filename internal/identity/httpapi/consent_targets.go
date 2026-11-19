@@ -110,6 +110,9 @@ func (a *API) editConsentTargets(w http.ResponseWriter, r *http.Request, actor s
 	if r.Method == http.MethodGet {
 		policy, err := a.ConsentPolicies.ReadForAdmin(ctx, actor, a.ConsentTenant)
 		if err != nil {
+			if errors.Is(err, consenttargets.ErrForbidden) {
+				a.consentDenied(r, actor, "forbidden")
+			}
 			consentError(w, err)
 			return
 		}
