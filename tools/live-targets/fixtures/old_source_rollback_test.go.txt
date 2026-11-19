@@ -20,7 +20,7 @@ import (
 	"github.com/zhangzongchu2019/dingwei/internal/tempgroup"
 )
 
-// Compiled only as an overlay in the pinned pre-LIVE source tree. This test
+// Injected only as a test in the pinned pre-LIVE source tree. This test
 // process runs that source's actual production constructors and HTTP handlers.
 func TestLiveTargetsOldSourceRollbackConfigPG(t *testing.T) {
 	t.Setenv("DW_R53_EXTSEAT", "1")

@@ -33,19 +33,31 @@ a.evidence_dir.mkdir(parents=True, exist_ok=True)
 scratch = Path(tempfile.mkdtemp(prefix='live-rollback-', dir=env.get('TMPDIR')))
 tree = scratch/'old'
 subprocess.run(['git', 'worktree', 'add', '--detach', str(tree), a.old_ref], cwd=root, check=True, stdout=subprocess.DEVNULL)
+probe = tree/'cmd/workpulse/live_targets_rollback_fixture_test.go'
+fixture_bytes = fixture.read_bytes()
+injected = False
 try:
-    overlay = scratch/'overlay.json'
-    overlay.write_text(json.dumps({'Replace': {str(tree/'cmd/workpulse/live_targets_rollback_overlay_test.go'): str(fixture)}}))
-    command = ['go', 'test', '-json', '-overlay='+str(overlay), './cmd/workpulse/', '-run', '^TestLiveTargetsOldSourceRollbackConfigPG$', '-count=1', '-p', '1', '-timeout', '15m']
+    with probe.open('xb') as out:
+        out.write(fixture_bytes)
+    injected = True
+    command = ['go', 'test', '-json', './cmd/workpulse/', '-run', '^TestLiveTargetsOldSourceRollbackConfigPG$', '-count=1', '-p', '1', '-timeout', '15m']
     log = a.evidence_dir/'old-source.jsonl'
     with log.open('w') as out:
         result = subprocess.run(command, cwd=tree, env=env, stdout=out, stderr=subprocess.STDOUT)
+    if probe.read_bytes() != fixture_bytes:
+        raise RuntimeError('preserving changed fixture at '+str(probe))
+    probe.unlink()
+    injected = False
     clean = not subprocess.check_output(['git', 'status', '--porcelain'], cwd=tree).strip()
-    record = {'old_ref': a.old_ref, 'current_ref': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip(), 'command': command, 'rc': result.returncode, 'old_worktree_clean': clean, 'migration_sha256': hashlib.sha256(migration.read_bytes()).hexdigest(), 'fixture_sha256': hashlib.sha256(fixture.read_bytes()).hexdigest(), 'log_sha256': hashlib.sha256(log.read_bytes()).hexdigest(), 'scope': 'old-source Go test process, actual production wiring and HTTP handlers, isolated real PG; no deployed Hub or real Feishu'}
+    record = {'old_ref': a.old_ref, 'current_ref': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip(), 'command': command, 'rc': result.returncode, 'old_worktree_clean': clean, 'migration_sha256': hashlib.sha256(migration.read_bytes()).hexdigest(), 'fixture_sha256': hashlib.sha256(fixture_bytes).hexdigest(), 'log_sha256': hashlib.sha256(log.read_bytes()).hexdigest(), 'method': 'one owned test file temporarily injected; hash-checked and removed; tracked production source unchanged', 'scope': 'old-source Go test process, actual production wiring and HTTP handlers, isolated real PG; no deployed Hub or real Feishu'}
     (a.evidence_dir/'result.json').write_text(json.dumps(record, indent=2))
     if not clean:
         raise RuntimeError('old worktree changed; refusing cleanup')
 finally:
+    if injected:
+        if probe.read_bytes() != fixture_bytes:
+            raise RuntimeError('preserving changed fixture at '+str(probe))
+        probe.unlink()
     if subprocess.check_output(['git', 'status', '--porcelain'], cwd=tree).strip():
         raise RuntimeError('preserving changed test worktree at '+str(tree))
     subprocess.run(['git', 'worktree', 'remove', str(tree)], cwd=root, check=True, stdout=subprocess.DEVNULL)
