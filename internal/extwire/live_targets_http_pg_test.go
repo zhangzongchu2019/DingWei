@@ -73,8 +73,11 @@ func newLiveHTTPFixture(t *testing.T) *liveHTTPFixture {
 		t.Fatal(err)
 	}
 	at := time.Now().UTC()
-	_, err = f.pools[0].Exec(f.ctx, f.access, `INSERT INTO np_user(user_id_lc,user_id,short_name,short_name_lc,type,state,created_at) VALUES('admin','admin','ad','ad','platform_admin','active',$1);
-INSERT INTO np_agent(id,owner_lc,name,name_lc,origin,state,created_at) VALUES('helper-a','admin','HelperA','helpera','selfhost','active',$1),('helper-b','admin','HelperB','helperb','selfhost','active',$1)`, at)
+	_, err = f.pools[0].Exec(f.ctx, f.access, `INSERT INTO np_user(user_id_lc,user_id,short_name,short_name_lc,type,state,created_at) VALUES('admin','admin','ad','ad','platform_admin','active',$1)`, at)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = f.pools[0].Exec(f.ctx, f.access, `INSERT INTO np_agent(id,owner_lc,name,name_lc,origin,state,created_at) VALUES('helper-a','admin','HelperA','helpera','selfhost','active',$1),('helper-b','admin','HelperB','helperb','selfhost','active',$1)`, at)
 	if err != nil {
 		t.Fatal(err)
 	}
