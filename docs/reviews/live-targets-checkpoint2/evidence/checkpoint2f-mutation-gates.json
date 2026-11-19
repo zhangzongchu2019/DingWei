@@ -1,0 +1,1498 @@
+[
+  {
+    "name": "C2F-M01-http-role-build",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/identity/httpapi/",
+      "-run",
+      "^$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "e6fac94d8957ba8ff55a2fabe8427bf207f7f7d9c0de9f0ecb43a2e868b43769",
+    "utc": "2026-11-19T17:22:39.400694+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M01-http-role",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/identity/httpapi/",
+      "-run",
+      "^TestLiveTargetsHumanAdminBoundaryBeforePolicyProjection$"
+    ],
+    "rc": 1,
+    "fail": [
+      "TestLiveTargetsHumanAdminBoundaryBeforePolicyProjection"
+    ],
+    "invalid_failure": false,
+    "sha256": "9c8ffef9814a927e8cf7b7ef2f2cc4c922d70a13f2301cebbf60694ee77da340",
+    "utc": "2026-11-19T17:22:39.919749+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M01-http-role-restored",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/identity/httpapi/",
+      "-run",
+      "^TestLiveTargetsHumanAdminBoundaryBeforePolicyProjection$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "5053e4eb5584a075a583b784c1fb546f6a9028176e0c3c419ffb2b167139401f",
+    "utc": "2026-11-19T17:22:40.433860+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M02-http-bearer-build",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/identity/httpapi/",
+      "-run",
+      "^$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "0b0ea7c37046effeb2e7c1c49f30cc5baa0bf8b51252884c7060d4e864fcb506",
+    "utc": "2026-11-19T17:22:40.971066+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M02-http-bearer",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/identity/httpapi/",
+      "-run",
+      "^TestLiveTargetsHumanAdminBoundaryBeforePolicyProjection$"
+    ],
+    "rc": 1,
+    "fail": [
+      "TestLiveTargetsHumanAdminBoundaryBeforePolicyProjection"
+    ],
+    "invalid_failure": false,
+    "sha256": "b0bb3b585044e43fb685907f46614fb4cf38bb67727fc26319233f64d1c075b3",
+    "utc": "2026-11-19T17:22:41.514892+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M02-http-bearer-restored",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/identity/httpapi/",
+      "-run",
+      "^TestLiveTargetsHumanAdminBoundaryBeforePolicyProjection$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "f9a5b0cb283f56d366c56868b55f57a4fe77447799fcf29683a1e925ac42f4e0",
+    "utc": "2026-11-19T17:22:42.056170+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M03-http-tenant-build",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/identity/httpapi/",
+      "-run",
+      "^$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "cf31ac769af81f9f8b4d52093fc369a6439a4be03f8f95d96d315e77a46b2562",
+    "utc": "2026-11-19T17:22:42.605325+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M03-http-tenant",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/identity/httpapi/",
+      "-run",
+      "^TestLiveTargetsHTTPTrustedTenantOriginCASAndFixedErrors$"
+    ],
+    "rc": 1,
+    "fail": [
+      "TestLiveTargetsHTTPTrustedTenantOriginCASAndFixedErrors"
+    ],
+    "invalid_failure": false,
+    "sha256": "66eaa28d893b2305b54b86781db7325eae4910c57b5f96e79b37f391e95adb50",
+    "utc": "2026-11-19T17:22:43.129858+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M03-http-tenant-restored",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/identity/httpapi/",
+      "-run",
+      "^TestLiveTargetsHTTPTrustedTenantOriginCASAndFixedErrors$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "e77c25d810901ef1a813aaef7f9f754741464f2b8a227bd66b78d599e656fcb7",
+    "utc": "2026-11-19T17:22:43.664114+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M04-tx-admin-build",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "9161eca66e566b8f65b82d007c8f16cc11595f825a64d2bf0cf2a7fbcf64067d",
+    "utc": "2026-11-19T17:22:44.228969+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M04-tx-admin",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^TestLiveTargetsRoleRecheckAndAuditFailClosed$"
+    ],
+    "rc": 1,
+    "fail": [
+      "TestLiveTargetsRoleRecheckAndAuditFailClosed"
+    ],
+    "invalid_failure": false,
+    "sha256": "e6a6b78561c2121f91bdeeeb75cd0b0a47d9af847fc4f111ff170aba76c290e9",
+    "utc": "2026-11-19T17:22:45.840602+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M04-tx-admin-restored",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^TestLiveTargetsRoleRecheckAndAuditFailClosed$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "13755f7fdc814e35f47f0a258af9302853cdc2c30b0a7ed6abf67d6f29670284",
+    "utc": "2026-11-19T17:22:47.579701+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M05-tenant-read-build",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "72f3c0dfeb2361971ffe725a7671eb23507981e7ef2694bf19207e36de0271f3",
+    "utc": "2026-11-19T17:22:48.141525+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M05-tenant-read",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^TestLiveTargetsTenantIsolationRevisionAndEmptyState$"
+    ],
+    "rc": 1,
+    "fail": [
+      "TestLiveTargetsTenantIsolationRevisionAndEmptyState"
+    ],
+    "invalid_failure": false,
+    "sha256": "58eb560a49f573b32173704dece722958229d195629d67d4cb0c27fefc352f73",
+    "utc": "2026-11-19T17:22:49.851964+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M05-tenant-read-restored",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^TestLiveTargetsTenantIsolationRevisionAndEmptyState$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "e97672ea00727abea7aa805d13eee658658d5f25b47c45951c80b617d613c732",
+    "utc": "2026-11-19T17:22:51.575941+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M06-cap-build",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "6b7fb1f2b88c4b2b14c49788d64402f4216ab9148802ccf821e95ef670b9958e",
+    "utc": "2026-11-19T17:22:52.164000+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M06-cap",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^TestLiveTargetsCapacityConstantAndAtomicRejection$"
+    ],
+    "rc": 1,
+    "fail": [
+      "TestLiveTargetsCapacityConstantAndAtomicRejection"
+    ],
+    "invalid_failure": false,
+    "sha256": "6aed9f5a3143fe09d1d054011f5c02e40f2c4cf8c5dd13d2635e1520dca80b97",
+    "utc": "2026-11-19T17:22:52.686337+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M06-cap-restored",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^TestLiveTargetsCapacityConstantAndAtomicRejection$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "d242f650f402fe4bb86a70ae84e14eab817061ad8dec7158008a300f64db1f0d",
+    "utc": "2026-11-19T17:22:54.401216+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M07-seed-build",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "e4376fd8ae064e4b29683b2b85ef33417efdf0e75cef551869b3f9cef90cafcb",
+    "utc": "2026-11-19T17:22:54.942936+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M07-seed",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^TestLiveTargetsSeedAtomicIdempotentAndDoesNotOverwriteAdmin$"
+    ],
+    "rc": 1,
+    "fail": [
+      "TestLiveTargetsSeedAtomicIdempotentAndDoesNotOverwriteAdmin"
+    ],
+    "invalid_failure": false,
+    "sha256": "bca3614e38aa8b071661dde328f51a4ed45340aa836e3cddcebba66424ae64cc",
+    "utc": "2026-11-19T17:22:56.541749+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M07-seed-restored",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^TestLiveTargetsSeedAtomicIdempotentAndDoesNotOverwriteAdmin$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "bb618fbffd5375ee534ed1b0de8d77782451f55cb999bb21227c53e3306aed12",
+    "utc": "2026-11-19T17:22:58.159336+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M08-audit-build",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "1a48defb6b3b97fa30eb57383790737d7ac2f26c22a5ff33993c67f3ce28f94b",
+    "utc": "2026-11-19T17:22:58.729137+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M08-audit",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^TestLiveTargetsRoleRecheckAndAuditFailClosed$"
+    ],
+    "rc": 1,
+    "fail": [
+      "TestLiveTargetsRoleRecheckAndAuditFailClosed"
+    ],
+    "invalid_failure": false,
+    "sha256": "d1f131b49808d0a0d88b35aa3a915a7818a944a9c2ceb0a668f09fad7befc08c",
+    "utc": "2026-11-19T17:23:00.354388+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M08-audit-restored",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^TestLiveTargetsRoleRecheckAndAuditFailClosed$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "bbec36de007602556ab5b38c6e3664daa54135d59095639945a35e0f6227faec",
+    "utc": "2026-11-19T17:23:01.975538+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M09-selection-revision-build",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/feishulogin/",
+      "-run",
+      "^$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "654e9dc2c1581bc63cceebf1bc4dd749e7fa164594aa1097c89d29b390481d9b",
+    "utc": "2026-11-19T17:23:02.736963+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M09-selection-revision",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/feishulogin/",
+      "-run",
+      "^TestLiveTargetsStaleSelectionRequiresNewConsent$"
+    ],
+    "rc": 1,
+    "fail": [
+      "TestLiveTargetsStaleSelectionRequiresNewConsent"
+    ],
+    "invalid_failure": false,
+    "sha256": "d4ed7667dc2328a41f4c2f15b926ce756ec576fb812cbdad1e005548bd33de10",
+    "utc": "2026-11-19T17:23:03.325707+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M09-selection-revision-restored",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/feishulogin/",
+      "-run",
+      "^TestLiveTargetsStaleSelectionRequiresNewConsent$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "6e74a17eebc92d6b3ddf149459d98c31252fb67f635e46bf928e29b97b39da49",
+    "utc": "2026-11-19T17:23:03.950377+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M10-issue-fresh-build",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/feishulogin/",
+      "-run",
+      "^$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "108366837504c3f76dab9909f1912bdaeab469638a6cec1ebf4edf1c8dbf9973",
+    "utc": "2026-11-19T17:23:04.784832+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M10-issue-fresh",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/feishulogin/",
+      "-run",
+      "^TestLiveTargetsFreshIssuanceCheckIsIndependentOfSelection$"
+    ],
+    "rc": 1,
+    "fail": [
+      "TestLiveTargetsFreshIssuanceCheckIsIndependentOfSelection"
+    ],
+    "invalid_failure": false,
+    "sha256": "97e4b0c5b2be15b325918724e482e4d3a7f954f0e2259f1a466a871389491b69",
+    "utc": "2026-11-19T17:23:05.374050+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M10-issue-fresh-restored",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/feishulogin/",
+      "-run",
+      "^TestLiveTargetsFreshIssuanceCheckIsIndependentOfSelection$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "ba05ac9f4ca7476d5951d5342e1c25f623caac55c312b6aefb66d3c1466cbaad",
+    "utc": "2026-11-19T17:23:05.951897+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M11-final-hook-build",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/extseat/",
+      "-run",
+      "^$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "87c55abf8c6bcd56f18493f8d3d46f48f268b5f15673a99576bc8e049cbffd59",
+    "utc": "2026-11-19T17:23:06.486152+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M11-final-hook",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/extseat/",
+      "-run",
+      "^TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG$"
+    ],
+    "rc": 1,
+    "fail": [
+      "TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG"
+    ],
+    "invalid_failure": false,
+    "sha256": "b45ea1b3f63306644c264d00fdfe15ef239682ec83b4762119ea750a60aefb6d",
+    "utc": "2026-11-19T17:23:08.151802+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M11-final-hook-restored",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/extseat/",
+      "-run",
+      "^TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "6c83447bf4ba30697f4e5f73b44b845882404776c0c52ad2dd638fd2d88be8ff",
+    "utc": "2026-11-19T17:23:09.650035+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M12-guard-revision-build",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "0ac70490556cd6bae7c433ee9fb5950bcf37b67a52ff322350af863299fe2b48",
+    "utc": "2026-11-19T17:23:10.215574+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M12-guard-revision",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^TestLiveTargetsIssuanceBindingAndEmptyManualBoundariesPG$"
+    ],
+    "rc": 1,
+    "fail": [
+      "TestLiveTargetsIssuanceBindingAndEmptyManualBoundariesPG"
+    ],
+    "invalid_failure": false,
+    "sha256": "dc770e64c1f023bfcdb9f7e355e8346dc466757751337fe4b3bb745cd857d01f",
+    "utc": "2026-11-19T17:23:11.835660+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M12-guard-revision-restored",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^TestLiveTargetsIssuanceBindingAndEmptyManualBoundariesPG$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "31e3d055c08ac45a65375f737d4bfca543fa385839ff1b6fc9eceeea995c662d",
+    "utc": "2026-11-19T17:23:13.449877+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M13-stable-target-build",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "dcee5a4f4f60eea0a8192573f4f94c1b5184599d3aa87a0532d6850e1c472a01",
+    "utc": "2026-11-19T17:23:14.034189+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M13-stable-target",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^TestLiveTargetsIssuanceBindingAndEmptyManualBoundariesPG$"
+    ],
+    "rc": 1,
+    "fail": [
+      "TestLiveTargetsIssuanceBindingAndEmptyManualBoundariesPG"
+    ],
+    "invalid_failure": false,
+    "sha256": "05a7c49b9caf3da0e26b967821716d9a706b2b7e279e635d642355343903b4d1",
+    "utc": "2026-11-19T17:23:15.637981+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M13-stable-target-restored",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^TestLiveTargetsIssuanceBindingAndEmptyManualBoundariesPG$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "41ce886f6b1c2defca213d0da4928d0eac03dc2deba044e54bd1fac53efc4f92",
+    "utc": "2026-11-19T17:23:17.238161+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M14-metadata-role-build",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/m8/",
+      "-run",
+      "^$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "d18204a953e9645253e62914742826f4bfcef8a76f2b5c9db911a0d4e08c09d6",
+    "utc": "2026-11-19T17:23:19.662644+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M14-metadata-role",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/m8/",
+      "-run",
+      "^TestLiveTargetsConsoleMetadataRequiresCurrentPlatformAdmin$"
+    ],
+    "rc": 1,
+    "fail": [
+      "TestLiveTargetsConsoleMetadataRequiresCurrentPlatformAdmin"
+    ],
+    "invalid_failure": false,
+    "sha256": "c95458167a0cbe9f17fcd3c077d97dcc631e77e0b3decee373ae353046fc14b7",
+    "utc": "2026-11-19T17:23:22.171605+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M14-metadata-role-restored",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/m8/",
+      "-run",
+      "^TestLiveTargetsConsoleMetadataRequiresCurrentPlatformAdmin$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "da62aa3f28384c3dcbc2729b3eb8c9adccf6b7d8924336885622153a06be445c",
+    "utc": "2026-11-19T17:23:24.832785+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M15-read-admin-build",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "ef612c46b042fdf0667d67acc1cf12f39f9bfa7846928d6c7c0ec5cbe87d7af5",
+    "utc": "2026-11-19T17:23:25.379210+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M15-read-admin",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^TestLiveTargetsAdminReadRechecksCurrentRolePG$"
+    ],
+    "rc": 1,
+    "fail": [
+      "TestLiveTargetsAdminReadRechecksCurrentRolePG"
+    ],
+    "invalid_failure": false,
+    "sha256": "73ff60f82464d0b5aad8d43d6ff405ab82af70a9f41a5b7a46db80e2d54915f6",
+    "utc": "2026-11-19T17:23:27.009058+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M15-read-admin-restored",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^TestLiveTargetsAdminReadRechecksCurrentRolePG$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "cc652267e89bfc40721258308cdf1c08c60e090c1dab32dd7d0d8739439c03c6",
+    "utc": "2026-11-19T17:23:28.642819+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M16-principal-tenant-build",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "93ade3fd2b9feb790974b1290f736fcf7e36cb73d789582dd42c559744deb509",
+    "utc": "2026-11-19T17:23:29.226618+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M16-principal-tenant",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^TestLiveTargetsIssuanceBindingAndEmptyManualBoundariesPG$"
+    ],
+    "rc": 1,
+    "fail": [
+      "TestLiveTargetsIssuanceBindingAndEmptyManualBoundariesPG"
+    ],
+    "invalid_failure": false,
+    "sha256": "b4774b19db0f221a9633a970cc7898334ab80c73aa1bef5b59745e578676e1ec",
+    "utc": "2026-11-19T17:23:30.831043+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M16-principal-tenant-restored",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^TestLiveTargetsIssuanceBindingAndEmptyManualBoundariesPG$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "8a5b7c49d0b91f897844c83fb78b4d4b74a7dec8382fc27bfd563b74439add14",
+    "utc": "2026-11-19T17:23:32.463793+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M17-member-build",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "fc0c340ee04f3df296791f04428e8e2523745d846064543b5d93fe219ee9229a",
+    "utc": "2026-11-19T17:23:32.990297+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M17-member",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^TestLiveTargetsIssuanceBindingAndEmptyManualBoundariesPG$"
+    ],
+    "rc": 1,
+    "fail": [
+      "TestLiveTargetsIssuanceBindingAndEmptyManualBoundariesPG"
+    ],
+    "invalid_failure": false,
+    "sha256": "0b4610e36c76fcacae76e5df235811890d42cfcc65ea81910e4ab70728b7fdbe",
+    "utc": "2026-11-19T17:23:34.768239+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M17-member-restored",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/consenttargets/",
+      "-run",
+      "^TestLiveTargetsIssuanceBindingAndEmptyManualBoundariesPG$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "9e4b162c901343479016bc5c537cae1f213f9caca523f0ae84b918744b52d174",
+    "utc": "2026-11-19T17:23:36.378304+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M18-manual-identity-build",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/feishulogin/",
+      "-run",
+      "^$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "071d6b5a134db0359172c068e7626150832d1278ffc9c19e6c114e24125a75ef",
+    "utc": "2026-11-19T17:23:37.151622+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M18-manual-identity",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/feishulogin/",
+      "-run",
+      "^TestLiveTargetsConnectRevisionAndSameNameReplacementFailClosed$"
+    ],
+    "rc": 1,
+    "fail": [
+      "TestLiveTargetsConnectRevisionAndSameNameReplacementFailClosed"
+    ],
+    "invalid_failure": false,
+    "sha256": "1892e44a14367e2c0040db9165f9df550a56162c9382ea5764d368c8d307283e",
+    "utc": "2026-11-19T17:23:37.767626+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M18-manual-identity-restored",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/feishulogin/",
+      "-run",
+      "^TestLiveTargetsConnectRevisionAndSameNameReplacementFailClosed$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "c351314897081ac9f7ff55462680ca419ba5ea32e349beb449763226d555a349",
+    "utc": "2026-11-19T17:23:38.405244+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M19-read-fault-build",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/feishulogin/",
+      "-run",
+      "^$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "c452ccec70cf7112a93f4986df1d3ccdba0aff2e70d1721cee7a6420cf03e617",
+    "utc": "2026-11-19T17:23:39.208465+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M19-read-fault",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/feishulogin/",
+      "-run",
+      "^TestLiveTargetsTransactionConflictRefreshesInsteadOfIssuing$"
+    ],
+    "rc": 1,
+    "fail": [
+      "TestLiveTargetsTransactionConflictRefreshesInsteadOfIssuing"
+    ],
+    "invalid_failure": false,
+    "sha256": "d20dbc650399b0ee735c954707c2d830e22eed09f14832ee4887fba4e0def75a",
+    "utc": "2026-11-19T17:23:39.807746+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M19-read-fault-restored",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/feishulogin/",
+      "-run",
+      "^TestLiveTargetsTransactionConflictRefreshesInsteadOfIssuing$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "52d7fd7e449dc2c2492bef1df2b88f408c4041516b3607ddc41f1dd2bf4dc94f",
+    "utc": "2026-11-19T17:23:40.360178+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M20-production-live-build",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./cmd/workpulse/",
+      "-run",
+      "^$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "1268b403db0416a4a8071ead69fef93bc33752c8d1d969f275d81dc0fe81203e",
+    "utc": "2026-11-19T17:23:43.487614+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M20-production-live",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./cmd/workpulse/",
+      "-run",
+      "^TestLiveTargetsProductionWiringPG$"
+    ],
+    "rc": 1,
+    "fail": [
+      "TestLiveTargetsProductionWiringPG"
+    ],
+    "invalid_failure": false,
+    "sha256": "e37e775ab8c737c7f6f7a6afb151605f445106be73f6ef4b211bbec06e298248",
+    "utc": "2026-11-19T17:23:46.385175+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M20-production-live-restored",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./cmd/workpulse/",
+      "-run",
+      "^TestLiveTargetsProductionWiringPG$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "4495edcc037b204526b33cf4b75e1b60a0216577cab4f0ef1f3feff100028195",
+    "utc": "2026-11-19T17:23:50.856156+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M21-explicit-empty-build",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/feishulogin/",
+      "-run",
+      "^$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "1d6217ac28e7200409b9631c36d39f137bd8cc4710893939cdc24efc8676678d",
+    "utc": "2026-11-19T17:23:51.422639+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M21-explicit-empty",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/feishulogin/",
+      "-run",
+      "^TestLiveTargetsUninitializedManualAndExplicitEmpty$"
+    ],
+    "rc": 1,
+    "fail": [
+      "TestLiveTargetsUninitializedManualAndExplicitEmpty"
+    ],
+    "invalid_failure": false,
+    "sha256": "d1515fe215dc0d2300120421d644b0be13a354d5ea6d554a8a6081bba5245df4",
+    "utc": "2026-11-19T17:23:51.978396+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M21-explicit-empty-restored",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/feishulogin/",
+      "-run",
+      "^TestLiveTargetsUninitializedManualAndExplicitEmpty$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "843b5980a2d23843c75187b2ac1d791bbb698fd4fd4fd6bd5fd165d5a4e08d95",
+    "utc": "2026-11-19T17:23:52.546410+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M22-eligibility-build",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/feishulogin/",
+      "-run",
+      "^$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "69e2fe0a416cfb36e6925338b7e8066760bc4468b81567ae648237b2414df2bb",
+    "utc": "2026-11-19T17:23:53.135960+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M22-eligibility",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/feishulogin/",
+      "-run",
+      "^TestLiveTargetsEligibilityUsesCurrentIdentityNotPresence$"
+    ],
+    "rc": 1,
+    "fail": [
+      "TestLiveTargetsEligibilityUsesCurrentIdentityNotPresence"
+    ],
+    "invalid_failure": false,
+    "sha256": "1d4d2ec529783eda5f0399b21b1d94d9c44d35d9647ecc52b588bc4778ce5887",
+    "utc": "2026-11-19T17:23:53.733157+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  },
+  {
+    "name": "C2F-M22-eligibility-restored",
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "5m",
+      "./internal/feishulogin/",
+      "-run",
+      "^TestLiveTargetsEligibilityUsesCurrentIdentityNotPresence$"
+    ],
+    "rc": 0,
+    "fail": [],
+    "invalid_failure": false,
+    "sha256": "f98f43310494b1df9661ecc8eaf41d88e5b245ab8afa761cbfb674bc0c201ae6",
+    "utc": "2026-11-19T17:23:54.347720+00:00",
+    "source": "c03a511a5c272286e67d72aa2fd849cd722d9d90"
+  }
+]

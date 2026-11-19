@@ -1,0 +1,88 @@
+[
+  {
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-p",
+      "1",
+      "-timeout",
+      "30m",
+      "./internal/consenttargets/",
+      "./internal/extseat/",
+      "-run",
+      "LiveTargets|ConsentPolicy",
+      "-count=3"
+    ],
+    "rc": 0,
+    "source": "0357fca9c0b22aa74b56d18534ab9357da828ffe",
+    "utc": "2026-11-19T17:27:29.423716+00:00",
+    "name": "checkpoint2-policy-temporary",
+    "counts": {
+      "pass_all": 51,
+      "pass_top": 45
+    },
+    "skip": []
+  },
+  {
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-p",
+      "1",
+      "-timeout",
+      "30m",
+      "./internal/feishulogin/",
+      "./internal/identity/httpapi/",
+      "./internal/extwire/",
+      "-count=3"
+    ],
+    "rc": 0,
+    "source": "0357fca9c0b22aa74b56d18534ab9357da828ffe",
+    "utc": "2026-11-19T17:27:52.333592+00:00",
+    "name": "checkpoint2-http-login-temporary",
+    "counts": {
+      "pass_all": 627,
+      "pass_top": 333
+    },
+    "skip": []
+  },
+  {
+    "command": [
+      "go",
+      "test",
+      "-json",
+      "-p",
+      "1",
+      "-timeout",
+      "30m",
+      "./cmd/workpulse/",
+      "./internal/m8/",
+      "./internal/mcpgw/",
+      "-run",
+      "TestR53|TestNewPlatform|TestWireNewPlatform|TestLiveTargets",
+      "-count=1"
+    ],
+    "rc": 0,
+    "source": "0357fca9c0b22aa74b56d18534ab9357da828ffe",
+    "utc": "2026-11-19T17:28:12.757363+00:00",
+    "name": "checkpoint2-wiring-temporary",
+    "counts": {
+      "pass_all": 103,
+      "pass_top": 68
+    },
+    "skip": []
+  },
+  {
+    "command": [
+      "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+      "validate",
+      "--all",
+      "--strict"
+    ],
+    "rc": 0,
+    "source": "0357fca9c0b22aa74b56d18534ab9357da828ffe",
+    "utc": "2026-11-19T17:28:13.180634+00:00"
+  }
+]

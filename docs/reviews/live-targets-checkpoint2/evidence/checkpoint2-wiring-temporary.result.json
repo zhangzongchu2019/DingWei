@@ -1,0 +1,1 @@
+{"command": ["go", "test", "-json", "-p", "1", "-timeout", "30m", "./cmd/workpulse/", "./internal/m8/", "./internal/mcpgw/", "-run", "TestR53|TestNewPlatform|TestWireNewPlatform|TestLiveTargets", "-count=1"], "rc": 0, "source": "0357fca9c0b22aa74b56d18534ab9357da828ffe", "utc": "2026-11-19T17:28:12.757363+00:00"}
