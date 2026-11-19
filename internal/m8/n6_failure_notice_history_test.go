@@ -197,6 +197,79 @@ func TestN6FailureNoticeHistoryProjectsEnrolledSubAgentFromShortEndpoint(t *test
 	}
 }
 
+func TestN6FailureNoticeHistoryProjectsEnrolledRootFromShortEndpoint(t *testing.T) {
+	e := newAgentEnv(t)
+	e.hub.Onboarding = identity.NewOnboarding(e.svc)
+	conn, status, body := e.dial(e.cred, "version=0.3.0&tool=codex")
+	if conn == nil {
+		t.Fatalf("credential WS enrollment status=%d body=%s", status, body)
+	}
+	reader(conn)
+	t.Cleanup(func() { conn.CloseNow() })
+	db := e.hub.Repo.(*store.SQLite)
+	now := time.Now().UTC()
+	var endpointFound bool
+	for i := 0; i < 100; i++ {
+		endpoints, err := db.ListSessionEndpoints(e.ctx)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, endpoint := range endpoints {
+			if endpoint.KeyID == AgentKeyID("zzc") && endpoint.SessionName == "opus50ts" {
+				endpointFound = true
+				break
+			}
+		}
+		if endpointFound {
+			break
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+	if !endpointFound {
+		t.Fatal("N6_AUTHENTICATED_ROOT_ENDPOINT_NOT_REGISTERED")
+	}
+	history, err := store.OpenSessionHistory(filepath.Join(t.TempDir(), "root-notice-history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = history.Close() })
+	if err := history.SetEnabled(e.ctx, true, now); err != nil {
+		t.Fatal(err)
+	}
+	e.hub.SessionHistory, e.hub.SessionHistoryEnabled = history, true
+
+	original, err := json.Marshal(model.Envelope{ID: "root-notice-source", From: "opus50ts#" + AgentKeyID("zzc"), Body: "PRIVATE"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	delivery := model.SessionDelivery{ID: "n6-authenticated-root-projection", KeyID: "target-key", SessionName: "target", Envelope: string(original), SourceType: "session_inbound", State: "sent", Attempts: 1, CreatedAt: now}
+	if err := db.EnqueueSessionDelivery(e.ctx, delivery); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.BindSessionDeliveryACK(e.ctx, delivery.ID, delivery.KeyID, delivery.SessionName, 2, "driver"); err != nil {
+		t.Fatal(err)
+	}
+	ack := model.SessionDeliveryACK{DeliveryID: delivery.ID, KeyID: delivery.KeyID, SessionName: delivery.SessionName, Protocol: 2, ProcessingMode: "driver", Generation: 1, Phase: "queued", OccurredAt: now}
+	if _, _, err := db.ApplySessionDeliveryACK(e.ctx, ack, now); err != nil {
+		t.Fatal(err)
+	}
+	ack.Phase, ack.FailureReason = "failed", "session_unavailable"
+	if _, _, err := db.ApplySessionDeliveryACK(e.ctx, ack, now); err != nil {
+		t.Fatal(err)
+	}
+	notices, err := db.ClaimHubFailureNoticeViews(e.ctx, now.Add(time.Second), time.Second, 1)
+	if err != nil || len(notices) != 1 {
+		t.Fatalf("N6_ROOT_NOTICE_CLAIM: notices=%d err=%v", len(notices), err)
+	}
+	if err := e.hub.projectFailureNoticeHistoryOne(e.ctx, notices[0]); err != nil {
+		t.Fatalf("N6_AUTHENTICATED_SHORT_ENDPOINT_PROJECTS_HISTORY: %v", err)
+	}
+	page, err := history.Page(e.ctx, AgentKeyID("zzc"), e.agID, "opus50ts", "", nil)
+	if err != nil || len(page.Events) != 1 {
+		t.Fatalf("N6_ROOT_HISTORY_NOTICE_PRESENT: events=%d err=%v", len(page.Events), err)
+	}
+}
+
 func (h *Hub) sessionEventRingForTest(keyID, session string) []string {
 	h.mu.Lock()
 	defer h.mu.Unlock()

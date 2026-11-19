@@ -341,6 +341,53 @@ func TestN6FailureNoticeEventPreservesSanitizedTargetLabel(t *testing.T) {
 	}
 }
 
+func TestN6FailureNoticeOutboxTargetLabelSurvivesEventJSON(t *testing.T) {
+	db, ctx := newTestSQLite(t)
+	now := time.Date(2026, 10, 27, 8, 0, 0, 123456000, time.UTC)
+	if err := db.UpsertSessionEndpoint(ctx, model.SessionEndpoint{KeyID: "sender-key", SessionName: "sender", Active: true}); err != nil {
+		t.Fatal(err)
+	}
+	if err := db.SetSessionEndpointDeliveryACK(ctx, "sender-key", "sender", true); err != nil {
+		t.Fatal(err)
+	}
+	original, err := json.Marshal(model.Envelope{ID: "target-label-source", From: "sender#sender-key", To: "target42#owner", Body: "private"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	delivery := model.SessionDelivery{ID: "target-label-source", KeyID: "owner", SessionName: "target42", SourceMessageID: "target-label-source", Envelope: string(original), SourceType: "session_inbound", State: "sent", Attempts: 1, CreatedAt: now}
+	if err := db.EnqueueSessionDelivery(ctx, delivery); err != nil {
+		t.Fatal(err)
+	}
+	bound, err := db.BindSessionDeliveryACK(ctx, delivery.ID, delivery.KeyID, delivery.SessionName, 2, "driver")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ack := model.SessionDeliveryACK{DeliveryID: bound.ID, KeyID: bound.KeyID, SessionName: bound.SessionName, Protocol: 2, ProcessingMode: "driver", Generation: bound.AckGeneration, Phase: "queued", OccurredAt: now}
+	if _, _, err := db.ApplySessionDeliveryACK(ctx, ack, now); err != nil {
+		t.Fatal(err)
+	}
+	failed := ack
+	failed.Phase, failed.FailureReason, failed.Retryable = "failed", "session_unavailable", false
+	if _, _, err := db.ApplySessionDeliveryACK(ctx, failed, now.Add(time.Second)); err != nil {
+		t.Fatal(err)
+	}
+	views, err := db.ClaimHubFailureNoticeViews(ctx, now.Add(2*time.Second), time.Second, 1)
+	if err != nil || len(views) != 1 {
+		t.Fatalf("claim durable failure notice: count=%d err=%v", len(views), err)
+	}
+	event, err := views[0].EventJSON()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var payload map[string]any
+	if err := json.Unmarshal(event, &payload); err != nil {
+		t.Fatal(err)
+	}
+	if got := payload["text"]; got != "目标 Agent「target42」：投递已作废：目标会话暂不可用。" {
+		t.Fatalf("N6_OUTBOX_SAFE_TARGET_LABEL_MUST_SURVIVE_EVENT_JSON: text=%q", got)
+	}
+}
+
 func TestN6ArchivedPreUpgradeReasonNeverCreatesNotice(t *testing.T) {
 	db, ctx := newTestSQLite(t)
 	now := time.Now().UTC()
