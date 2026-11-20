@@ -1,6 +1,6 @@
 # 设计：同人重复授权自动去重（方案甲）
 
-基线 5248e813（r62 集成第一段）。本文行号均对该基线。需求编号见 specs/extseat-dedup/spec.md；决策点 PM01～PM05 见 proposal.md，本文已按裁定撰写：PM01 甲、PM02 会审有条件接受（组长 15:37:46Z 并入）、PM03 关闭／PM05 暂裁丙；业主若改甲按 §4 单一决策点小改切换。
+基线 5248e813（r62 集成第一段）。本文行号均对该基线。需求编号见 specs/extseat-dedup/spec.md；决策点 PM01～PM05 见 proposal.md，本文已按裁定撰写：PM01 甲、PM02 会审有条件接受（组长 15:37:46Z 并入）、PM03 关闭／PM05 暂裁丙；**2026-11-20 已切甲**（业主㊿-补143 7bf57f7b「同一个飞书账号，至多4个mcp-Agent，但，同一个IDE只能有一个」、组长 01:2xZ 切甲令）：ESD-003 与 §3／§4／§9／§11.4／§11.5 已按甲改写，丙条文仅作历史存档，详见 §12。
 
 ## 1 现状与成因
 
@@ -40,8 +40,8 @@ Reusable(候选, now)＝查询已过滤（未撤销、Agent active、属主 acti
 否则跳过该候选。语义依据：解散是属主／管理员显式动作，到期是权威期限，自动复活两者都违背 GROUPS 语义（recheckGroup tempgroup/service.go:90 同口径）；已入普通组的席位通信不依赖原配对组，复用保留成员即可（ESG-006／007 同口径）。组行永不物理删除（tempgroup/console.go:153 只标 dissolved_at），目标映射经 ag_code 永久可查（假设 A2）。
 
 复用时的行 effects（与手选恢复对齐、最小化）：
-- 不抬 auth_generation（丙，D3，ESD-003）；applyReuseTokenPolicy 数活令牌、超限同事务淘汰最旧一枚（§4）；
-- INSERT np_extseat_token 新 tid、现 generation、expires_at＝now＋TokenTTL（14d 滑动，extshared.go:64）；整个复用事务原子——失败不吊销任何既有令牌、不留下可用新令牌（会审条件②，ESD-S017）；
+- 同事务抬 auth_generation＋1（甲，D3，ESD-003，2026-11-20 切甲）；applyReuseTokenPolicy 按新代际插新枚，旧枚经 load() 代际比对即 ErrTokenRevoked，不物理删除、不改写 revoked_at（§4）；
+- INSERT np_extseat_token 新 tid、新 generation、expires_at＝now＋TokenTTL（14d 滑动，extshared.go:64）；整个复用事务原子——失败代际与新枚一并回滚、不物理删除任何既有令牌行、不留下可用新令牌（会审条件②，ESD-S017）；
 - 不改已受理 send_key 绑定（route_ref／generation／target）、不续消息期限、不创建默认目标（会审必补格3／5）；
 - 不 TouchGroup、不改 ag_code／ag_generation／组期限、不改组成员、不改 np_agent.display_name（与 Reauthenticate 一致；主体级 display_name 更新在既有 upsert 已做）；
 - routing_enabled 保留原值，不翻转（手选恢复置 true 是 GROUPS 冻结语义，不动；自动复用不改变装配门控 HasRoutingSeats 的现状）；
@@ -53,22 +53,22 @@ Reusable(候选, now)＝查询已过滤（未撤销、Agent active、属主 acti
 
 裁定状态：组长 2026-11-19T14:49:11Z 核收 R1（60f12d40）并暂裁丙——复用不抬代际、同席位多枚有效令牌、上限 N＝4、超限吊销最旧一枚、签发／淘汰入审计（client_id 入 detail，不作安全边界、不进键）；PM03 随之关闭。组长将「丙＋单收件箱附注」告知业主；业主若改选「再授权立即作废旧凭证」则回甲。本节按可小改切换撰写（cap 逻辑与代际抬升同一处判断）。
 
-会审令牌面条件（coder56 b1f285db REPORT PM03 节，按丙改写后照收——组长 15:37:46Z）：① 三个入口（配对自动／无配对自动／手选恢复）都走同一 cap＋最旧淘汰判断（下方单一决策点）；② 事务失败不得误吊销任何既有令牌（淘汰与新令牌 INSERT 同事务、失败整体回滚，ESD-S017／G21）；③ 并发与锁等待下 cap 不超限、不重复淘汰（G22／ESD-S018）；认证后等待锁期间发生淘汰／Revoke 的，旧令牌提交新业务前须被 load()／fresh 复核拒绝（load() 逐枚 revoked_at＋代际校验不变，不得绕过）；④ 交接与授权页明写「同席位多客户端共享收件箱、谁先取谁处理」的接管行为（下方文案＋tasks 交接记录／REPORT／发版说明）。coder56 原「三路统一 auth_generation+1」前提在丙下不成立；其独立核实的 GROUPS 两冻结格（group_routing_pg_test.go:189-217 只用 raw2、:372-419 旧令牌恢复前已过期）不依赖旧令牌存活，丙零触碰；「不是所有历史重复席位统一吊销、既有已受理投递不因复用删除／重建／换组」已并入 §8／§3。
+会审令牌面条件（coder56 b1f285db REPORT PM03 节，按丙改写后照收——组长 15:37:46Z）：① 三个入口（配对自动／无配对自动／手选恢复）都走同一代际＋1 判断（下方单一决策点，2026-11-20 已切甲）；② 事务失败不得误吊销任何既有令牌、不得留代际残留（代际抬升与新令牌 INSERT 同事务、失败整体回滚，ESD-S017／G21）；③ 并发与锁等待下代际串行、最终单有效（G18／G22／ESD-S018）；认证后等待锁期间发生淘汰／Revoke 的，旧令牌提交新业务前须被 load()／fresh 复核拒绝（load() 逐枚 revoked_at＋代际校验不变，不得绕过）；④ 交接与授权页明写「同席位多客户端共享收件箱、谁先取谁处理」的接管行为（下方文案＋tasks 交接记录／REPORT／发版说明）。coder56 原「三路统一 auth_generation+1」前提在甲下恢复为现行契约（2026-11-20 切甲）；其独立核实的 GROUPS 两冻结格（group_routing_pg_test.go:189-217 只用 raw2、:372-419 旧令牌恢复前已过期）不依赖旧令牌存活，丙零触碰；「不是所有历史重复席位统一吊销、既有已受理投递不因复用删除／重建／换组」已并入 §8／§3。
 
-与 LIVE-TARGETS 的签发事务交点（组长 15:56:56Z 约定）：coder56 LIVE-TARGETS 检查点一（dc96a820）已落 0117 与 store；按其契约将在既有 extseat PG 签发事务内加只读策略复核钩子（读 0117、不写 dedup 表、与管理更新串行，检查点二实现）。顺序约定：先 dedup 判复用与 cap 淘汰，后策略复核，任一失败整体回滚——不发新令牌、不吊销任何既有令牌。本席调用点：applyReuseTokenPolicy 在复用事务内、主体 advisory 锁（service.go:134）之后、新令牌 INSERT 之前；策略钩子位于 applyReuseTokenPolicy 之后（复用与新建两路皆然）、事务提交之前。淘汰与新令牌 INSERT 同事务（ESD-S017 原子性）⇒ 策略复核失败的回滚天然覆盖淘汰，无独立提交步骤；钩子只读、不改本片写集。G24／ESD-S021 钉「策略复核失败时淘汰也回滚」；LIVE-TARGETS 合入前 G24 用模拟策略钩子（事务内 fail-closed 桩），合入后按真 0117 读与钩子位置复核（集成门项）。
+与 LIVE-TARGETS 的签发事务交点（组长 15:56:56Z 约定）：coder56 LIVE-TARGETS 检查点一（dc96a820）已落 0117 与 store；按其契约将在既有 extseat PG 签发事务内加只读策略复核钩子（读 0117、不写 dedup 表、与管理更新串行，检查点二实现）。顺序约定：先 dedup 判复用与代际抬升，后策略复核，任一失败整体回滚——不发新令牌、不物理删除任何既有令牌行、不留代际残留。本席调用点：applyReuseTokenPolicy 在复用事务内、主体 advisory 锁（service.go:134）之后、新令牌 INSERT 之前；策略钩子位于 applyReuseTokenPolicy 之后（复用与新建两路皆然）、事务提交之前。代际抬升与新令牌 INSERT 同事务（ESD-S017 原子性）⇒ 策略复核失败的回滚天然覆盖代际，无独立提交步骤；钩子只读、不改本片写集。G24／ESD-S021 钉「策略复核失败时代际也回滚」；LIVE-TARGETS 合入前 G24 用模拟策略钩子（事务内 fail-closed 桩），合入后按真 0117 读与钩子位置复核（集成门项）。
 
 单一决策点（甲／丙切换枢纽）：三路复用（配对自动 issueToken 复用分支、无配对自动 service.go:164 起、手选 Reauthenticate reauthenticate.go:37）共用一个复用令牌策略 helper（拟名 applyReuseTokenPolicy，置于 service.go 复用事务内、主体 advisory 锁 :134 之后、新令牌 INSERT 之前）：
-- 丙（现行裁定）：不抬 auth_generation；数该席活令牌（revoked_at IS NULL ∧ expires_at＞now）；≥N 则置最旧一枚 revoked_at（签发时刻 created_at ASC 取首，同事务）；按现 generation 插新枚。
-- 甲（切换预案）：同事务代际＋1（旧代际全失效）＋插新枚；无数活／淘汰步骤。
-- 切换甲／丙＝该 helper 内一个策略分支＋授权页文案版（§11.4 甲版已备）＋G1／G12／S006 断言版；候选查询、复用判定、审计动作、0116 迁移均不动。Reauthenticate 现行为（只插新令牌、不抬代际、不吊销旧令牌）即丙的雏形，配对／无配对两路向其对齐。
+- 甲（现行裁定，2026-11-20 切甲）：同事务 UPDATE np_extseat.auth_generation＝generation＋1，按新代际插新枚，审计 detail 含 auth_generation；返回新代际供三路调用方同步 Seat.AuthGeneration。无数活／淘汰步骤。
+- 丙（退役存档）：不抬 auth_generation；数该席活令牌（revoked_at IS NULL ∧ expires_at＞now）；≥N 则置最旧一枚 revoked_at（created_at ASC 取首，同事务）；按现 generation 插新枚。随切甲退役。
+- 切换历史：2026-11-19T14:49:11Z 暂裁丙 → 2026-11-20 业主㊿-补143 定甲（组长 01:2xZ 令）。切换只动该 helper 策略分支＋授权页文案版＋G1／G12／G15／G16／G18／G21／G22／G24／S006／S015／S017／S018／S021 断言版；候选查询、复用判定、审计动作名、0116 迁移均不动。每人（ph）4 席配额与 client_family 键归 PM05A 另片，不在本 helper。
 
-N＝4 常量：extshared 新增 MaxLiveTokensPerSeat＝4（与 TokenTTL／GroupTTL 同处，extshared.go:63-66 邻位）；测试钉值（常量断言 ==4 ＋ G16 在 4→5 枚验证淘汰）；不进 env、不进配置、不可运行时改（组长 14:49:11Z 要求）。
+N＝4 常量（已退役）：MaxLiveTokensPerSeat＝4 与 extshared/dedup_cap_test.go 钉值格随切甲移除（丙的每席活令牌上限不再成立）；每人（ph）4 席配额归 PM05A 另片（新常量＋测试钉值、不进 env）。
 
-代际与 load()：复用不抬代际 ⇒ 同代际多活，load()（service.go:242／254）时钟／audience／scopes／代际校验全不变，逐枚 revoked_at 校验（tr.Valid）已有 ⇒ 被淘汰枚下次使用 ErrTokenRevoked；Authenticate／Send／Wait 热路径零改动、无新鉴权机制。新开户代际 1 不变。
+代际与 load()：复用抬代际 ⇒ 旧代际令牌全数经 load()（切甲后 service.go:298）代际比对（a.AuthGeneration != a.tokenGeneration ⇒ ErrTokenRevoked）失效，不物理删除、不改写 revoked_at；时钟／audience／scopes／逐枚 revoked_at 校验不变；Authenticate／Send／Wait 热路径零改动、无新鉴权机制。新开户代际 1 不变。
 
-Revoke 不变：service.go:354-363 已置全部令牌 revoked_at＋席位代际＋1＋席位／Agent 撤销 ⇒ 一键全吊销逃生门在多活下原样成立（G17／S016）。
+Revoke 不变：service.go:354-363 已置全部令牌 revoked_at＋席位代际＋1＋席位／Agent 撤销 ⇒ 一键全吊销逃生门在甲下原样成立（G17／S016；夹具直插同代际多枚验证全吊销）。
 
-审计：签发 extseat.token_issued、淘汰 extseat.token_evicted（actor＝属主或系统、target＝席位 ID、detail 含令牌 ID 与 client_id，不记 bearer）；audit() 现固定 after_json='{}'（service.go:380／382）需小扩或专用插入（约 15 行）。client_id 传参链：mcpgw（oauth.go:26／137 已持 ClientID）→feishulogin IssueRequest→extwire→extseat（types.go 扩字段），中等改动量；不作安全边界、不进键（与 DCR「client_id 不进身份」一致）。粒度限制：静态 Codex／Claude 共用产品级 client_id（两台 Codex 不可区分），标签只作 UX／审计。dedup_reused 动作照旧（ESD-007）。
+审计：签发 extseat.token_issued（actor＝属主或系统、target＝席位 ID、detail 含 token_id、client_id、auth_generation，不记 bearer）；淘汰 extseat.token_evicted 随切甲退役（甲无淘汰步骤，G16／G18／G24 断言零淘汰审计）；audit() 现固定 after_json='{}'（service.go:380／382）需小扩或专用插入（约 15 行）。client_id 传参链：mcpgw（oauth.go:26／137 已持 ClientID）→feishulogin IssueRequest→extwire→extseat（types.go 扩字段），中等改动量；不作安全边界、不进键（与 DCR「client_id 不进身份」一致）。粒度限制：静态 Codex／Claude 共用产品级 client_id（两台 Codex 不可区分），标签只作 UX／审计。dedup_reused 动作照旧（ESD-007）。
 
 GROUPS 冻结格：TestExternalGroupsExpiredTokenReauthPreservesIdentityAndPairDeadlinePG（group_routing_pg_test.go:373）旧令牌在恢复前已过期；TestExternalGroupsReauthenticationAndLegacySelectionPG（:189）只用新令牌断言。两者均不断言旧令牌存活；丙下旧令牌仍活、代际不变 ⇒ 对冻结语义零触碰（实现期全门复核）。PM02 会审已结论（b1f285db，组长 15:37:46Z 并入，见 §5）；其令牌面条件按丙改写后照收（本节）。
 
@@ -118,13 +118,13 @@ PM02 会审结论并入（coder56 review/coder56solzzc/dedup-a-pm02-20261119 tip
 
 ## 9 回归与刀（实现期）
 
-格（真 PG，extseat／tempgroup 夹具复用；PM05 暂裁丙，G1／G12 已按多活＋cap 改写）：G1 同人同目标再授权同席同 AG 新 bearer＋旧 bearer 仍有效（多活，ESD-S001／S006）；G2 不同目标新建（S002）；G3 不同主体不合并（S002）；G4 已撤销新建（S003）；G5 解散无普通组新建（S004）；G6 到期无普通组新建（S004）；G7 失效有普通组复用且期限不变（S005）；G8 自动时间戳短名不同仍复用（S001）；G9 多候选确定性取首、落选不动（S014）；G10 并发同主体同目标单席（advisory 锁，配对与无配对两路；会审必补格2：旧不同短名历史席位不批量迁移授权）；G11 目标同名新 ID 新建（ID 绑定）；G12 手选恢复与无配对复用旧令牌保持有效（多活＋cap 语义）＋GROUPS 冻结格全绿（S006／S007）；G13 抄送显式关随复用保留（S009）；G14 迁移幂等＋账本＋旧二进制兼容（S011／S012）；G15 两客户端先后授权同席 ⇒ 两令牌均认证成功、收件竞争租约（一条消息只被一个客户端租得，租约 5 秒，inbox.go:265）；G16 cap N＝4 溢出（常量钉值 ==4，4→5 枚）⇒ 最旧令牌 ErrTokenRevoked、其余不受影响、审计有淘汰行（S015）；G17 席位 Revoke ⇒ 全部令牌失效（S016）；G18 advisory 锁下并发复用 ⇒ 活令牌数 ≤N（无溢出竞态）；G19 无配对同主体不同自动短名复用 ⇒ 同 ID／地址、不增席、已入普通组成员与显式抄送偏好保留、不强制「未编组」、新短名不写回旧地址（S008 新口径，会审必补格1）；G20 复用后普通组直发仍可用、非共享组仍拒、显式失效 AG／普通组请求不借另一合法组、已受理 send_key 绑定（route_ref／generation／target）不变（S019，会审必补格3）；G21 三条复用入口事务失败 ⇒ 不吊销任何既有令牌、不留下可用新令牌（S017，会审条件②／必补格4 丙改写）；G22 并发复用与锁等待期淘汰／Revoke ⇒ 活令牌 ≤N、同一最旧枚不重复淘汰（审计淘汰行唯一）、被淘汰／吊销枚提交新业务前被 load() 复核拒绝（S018，会审条件③／必补格4 丙改写）；G23 复用不续 AG／消息期限、不创建默认目标、无任何有效组通信仍 403／1003／not_permitted 不泄露正文、跨 client_id 同主体仍复用且不跨主体（S020，会审必补格5；DCR／LIVE-TARGETS 集成重核名单与签发前检查为集成门项）；G24 策略复核失败淘汰也回滚：复用命中且事务内已发生 cap 淘汰，签发事务只读策略复核（LIVE-TARGETS 0117 钩子，合入前用模拟 fail-closed 桩）失败 ⇒ 整体回滚、全部既有令牌 revoked_at 不变且仍可用、无新令牌、席位行与代际不变；复核通过 ⇒ 新令牌正常签发、淘汰生效（S021，组长 15:56:56Z 约定；合入后按真钩子复核，集成门项）。
+格（真 PG，extseat／tempgroup 夹具复用；2026-11-20 已切甲，G1／G12／G15／G16／G18／G21／G22／G24 按甲改写）：G1 同人同目标再授权同席同 AG 新 bearer＋旧 bearer ErrTokenRevoked、代际＋1（甲，ESD-S001／S006）；G2 不同目标新建（S002）；G3 不同主体不合并（S002）；G4 已撤销新建（S003）；G5 解散无普通组新建（S004）；G6 到期无普通组新建（S004）；G7 失效有普通组复用且期限不变（S005）；G8 自动时间戳短名不同仍复用（S001）；G9 多候选确定性取首、落选不动（S014）；G10 并发同主体同目标单席（advisory 锁，配对与无配对两路；会审必补格2：旧不同短名历史席位不批量迁移授权）；G11 目标同名新 ID 新建（ID 绑定）；G12 手选恢复与无配对复用代际＋1、旧令牌 ErrTokenRevoked＋GROUPS 冻结格全绿（S006／S007）；G13 抄送显式关随复用保留（S009）；G14 迁移幂等＋账本＋旧二进制兼容（S011／S012）；G15 单收件箱租约机制格：甲下再授权抬代际即失效旧枚，本格以夹具直插同代际第二枚构造两客户端 ⇒ 两令牌均认证成功、收件竞争租约（一条消息只被一个客户端租得，租约 5 秒，inbox.go:265）；G16 甲再授权单有效（TestDedupG16AlphaReauthSingleValidCredentialPG：5 次连续授权代际＝5、前 4 枚 ErrTokenRevoked、仅最新有效、零淘汰审计、签发审计 5 行代际唯一、detail 含 client_id／auth_generation、不泄 bearer）（S015）；G17 席位 Revoke ⇒ 全部令牌失效（S016）；G18 advisory 锁下并发复用 ⇒ 代际按提交顺序串行递增（TestDedupG18ConcurrentAlphaGenerationsSerialPG：7 次并发＝代际 7、签发审计 7 行代际唯一）、最终仅 1 枚有效、零淘汰审计；G19 无配对同主体不同自动短名复用 ⇒ 同 ID／地址、不增席、已入普通组成员与显式抄送偏好保留、不强制「未编组」、新短名不写回旧地址（S008 新口径，会审必补格1）；G20 复用后普通组直发仍可用、非共享组仍拒、显式失效 AG／普通组请求不借另一合法组、已受理 send_key 绑定（route_ref／generation／target）不变（S019，会审必补格3）；G21 三条复用入口事务失败 ⇒ 代际不变、无新枚残留、既有令牌行不物理删除、失败前最新有效枚仍可用（S017，会审条件②／必补格4 甲改写）；G22 策略复核等待期新枚被吊销 ⇒ load() fresh 拒绝、旧枚按甲代际失效（TestDedupG22RecheckRevocationFreshRejectsPG，S018 甲改写；真实锁等待覆盖见常驻格 P1／F2-a／F2-b，§12）；G23 复用不续 AG／消息期限、不创建默认目标、无任何有效组通信仍 403／1003／not_permitted 不泄露正文、跨 client_id 同主体仍复用且不跨主体（S020，会审必补格5；DCR／LIVE-TARGETS 集成重核名单与签发前检查为集成门项）；G24 策略复核失败代际也回滚（TestDedupG24PolicyFailureRollsBackGenerationPG）：复用命中且事务内已抬代际，签发事务只读策略复核（LIVE-TARGETS 0117 钩子，合入前用模拟 fail-closed 桩）失败 ⇒ 整体回滚、代际还原、无新枚、失败前最新有效枚仍可用、零淘汰审计；复核通过 ⇒ 新令牌正常签发、代际生效（S021，组长 15:56:56Z 约定；合入后按真钩子复核，集成门项）。
 
-刀（每把编译 0、业务红、还原绿）：K1 删去重查询直走新建 ⇒ G1／G8／G9 红；K2 删 cap 计数（活令牌数检查）⇒ G16 溢出淘汰红／G18 并发红（丙语义，原「删代际抬升」随甲切换预案保留）；K3 目标按名字匹配 ⇒ G11 红；K4 删撤销／active 过滤 ⇒ G4 红；K5 删组存活／普通组判定一律复用 ⇒ G5／G6 红；K6 删 advisory 锁 ⇒ G10 并发红（-race）；K7 删 0116 ⇒ 账本格红；K8 删 cap 淘汰（最旧 revoked_at 置位）⇒ G16 红；K9 淘汰改最新 ⇒ G16 最旧断言红；K10 删 load() 逐枚 revoked_at 校验（tr.Valid）⇒ G16／G17 红；K11 删无配对查询主体／无 AG（ag_code IS NULL）条件 ⇒ G19／G3 红（配对／无配对串用，会审必补格1 刀）；K12 淘汰／新令牌移出复用事务（失败留吊销或可用新令牌）⇒ G21／G24 红（会审条件②刀；淘汰独立提交 ⇒ 策略复核失败留吊销残留）；K13 删锁等待后 load()／fresh 复核 ⇒ G22 红（会审必补格4 刀）；K14 删显式组重核（group_routing.go:58,113-145）⇒ G20 红（会审必补格3 刀）。
+刀（每把编译 0、业务红、还原绿）：K1 删去重查询直走新建 ⇒ G1／G8／G9 红；K2 删代际＋1（UPDATE np_extseat.auth_generation）⇒ G1／G12／G16 红（甲语义；原丙「删 cap 计数」退役）；K3 目标按名字匹配 ⇒ G11 红；K4 删撤销／active 过滤 ⇒ G4 红；K5 删组存活／普通组判定一律复用 ⇒ G5／G6 红；K6 删 advisory 锁 ⇒ G10 并发红（-race）；K7 删 0116 ⇒ 账本格红；K8 返回代际不同步 Seat（调用方仍用旧代际）⇒ G1／G12 代际断言红（原丙「删 cap 淘汰」退役）；K9 三路绕统一决策点（任一路不经 applyReuseTokenPolicy 直插令牌）⇒ 甲三路格红（原丙「淘汰改最新」退役）；K10 删 load() 逐枚 revoked_at 校验（tr.Valid）⇒ G17 红、常驻 P1 revoked 子格红（原 G16 最旧断言随丙退役）；K11 删无配对查询主体／无 AG（ag_code IS NULL）条件 ⇒ G19／G3 红（配对／无配对串用，会审必补格1 刀）；K12 代际 UPDATE／新令牌移出复用事务（独立提交）⇒ G21／G24 红（会审条件②刀；代际独立提交 ⇒ 策略复核失败留代际残留）；K13 删锁等待后 load()／fresh 复核 ⇒ G22 红、常驻 P1 红（会审必补格4 刀）；K14 删显式组重核（group_routing.go:58,113-145）⇒ G20 红（会审必补格3 刀）。
 
-coder56 会审必补格1～5（review/coder56solzzc/dedup-a-pm02-20261119 tip b1f285db REPORT）映射：格1→G19／G3／G9／G13（K11／K1）；格2→G10（K6）；格3→G20（K14）；格4→G21／G22（K12／K13；原「删代际更新须红」在丙下对应 K2 删 cap 计数／K8 删淘汰，代际抬升刀留甲切换预案）；格5→G23／G7（K5）。
+coder56 会审必补格1～5（review/coder56solzzc/dedup-a-pm02-20261119 tip b1f285db REPORT）映射：格1→G19／G3／G9／G13（K11／K1）；格2→G10（K6）；格3→G20（K14）；格4→G21／G22（K12／K13；已切甲：K2＝删代际＋1、K8＝返回代际不同步、K9＝三路绕决策点）；格5→G23／G7（K5）。
 
-门（实现期，按集成令口径）：canonical 双 profile；extseat／tempgroup／feishulogin／mcpgw 真 PG strict 三遍；迁移三遍；focused race；openspec strict；m8 整包串行五轮按 Z-3 三格白名单；浏览器全量 runner（本片无 View 改动，照跑）。性能：签发低频，增一次候选索引 SELECT＋一次活令牌 COUNT＋至多一次淘汰 UPDATE＋一次 INSERT；Authenticate／Send／Wait 热路径零改动，flood 判据不受影响。
+门（实现期，按集成令口径）：canonical 双 profile；extseat／tempgroup／feishulogin／mcpgw 真 PG strict 三遍；迁移三遍；focused race；openspec strict；m8 整包串行五轮按 Z-3 三格白名单；浏览器全量 runner（本片无 View 改动，照跑）。性能：签发低频，增一次候选索引 SELECT＋一次代际 UPDATE＋一次 INSERT（甲无数活／淘汰）；Authenticate／Send／Wait 热路径零改动，flood 判据不受影响。
 
 ## 10 披露
 
@@ -132,7 +132,7 @@ coder56 会审必补格1～5（review/coder56solzzc/dedup-a-pm02-20261119 tip b1
 - PM03／PM05 暂裁丙（14:49:11Z）后复用不抬代际，对 GROUPS 冻结语义零触碰（两格不断言旧令牌存活，实现期全门复核）；PM02 会审已结论有条件接受（b1f285db，组长 15:37:46Z 并入，§5）。甲切换预案保留于 §4 单一决策点。
 - DCR 签发路径为假设 A1，本基线不可实读，集成期验证。
 - 存量落选席位令牌在 TTL 内仍活，属设计内残余，清理另片。
-- R1 已核收、PM05 暂裁丙、PM03 关闭（组长 14:49:11Z）；ESD-003／§4／G1／G12 已按丙改写（本次提交），授权页丙版文案已并入单收件箱附注、N＝4 常量＋测试钉值不进 env。组长将「丙＋单收件箱附注」告知业主；业主若改选「再授权立即作废旧凭证」则按 §4 单一决策点小改切甲。
+- R1 已核收、PM05 暂裁丙、PM03 关闭（组长 14:49:11Z）；ESD-003／§4／G1／G12 曾按丙改写，授权页丙版文案曾并入单收件箱附注、N＝4 常量＋测试钉值不进 env。**2026-11-20 更新**：业主㊿-补143 定「再授权立即作废旧凭证」（甲），已按 §4 单一决策点切甲完成（§12）；丙文案与 N＝4 常量退役。
 - 丙安全残余：被盗／被弃用旧令牌在滑动 14d TTL 内、cap 淘汰或席位 Revoke 前仍可用（盗窃窗口大于甲）；缓解与逃生门见 §4，如实告知业主。
 - 无配对去重键改变 GROUPS 冻结开户语义（同一主体不能再靠不同短名自动创建多个无配对身份），系业主 ㊿-补139① 的技术落实，不冒称 GROUPS 原合同未变；dedup 通过后由组长登记对开户键合同的覆盖（会审 REPORT）。
 - 会审条件④：交接（tasks 交接记录）、REPORT 与发版说明明写「同席位多客户端共享收件箱、谁先取谁处理」接管行为；不是所有历史重复席位统一吊销、既有已受理投递不因复用删除／重建／换组（§3／§8）。
@@ -157,7 +157,7 @@ coder56 会审必补格1～5（review/coder56solzzc/dedup-a-pm02-20261119 tip b1
 
 ### 11.3 丙案：同席位多枚有效令牌＋上限＋最旧淘汰（不抬代际）
 
-- 机制：复用不抬 auth_generation，按现 generation 插新令牌（现 Reauthenticate 即此行为，load() 天然支持同代际多活令牌，零新增鉴权机制）。加上限：插入前数该席位活令牌（revoked_at IS NULL ∧ expires_at＞now），≥N（建议 N＝4）则先吊销最旧一枚（last_auth_at ASC NULLS FIRST、created_at ASC、id ASC；UPDATE 该行 revoked_at——逐枚吊销在 load() 已生效，tr.Valid 即 ErrTokenRevoked），再插新令牌。全程在既有 ph advisory 锁事务内，并发安全；三路复用共用同一 cap helper。
+- 【退役存档——2026-11-20 已切甲，现行契约见 §4／§12】机制（丙）：复用不抬 auth_generation，按现 generation 插新令牌（现 Reauthenticate 即此行为，load() 天然支持同代际多活令牌，零新增鉴权机制）。加上限：插入前数该席位活令牌（revoked_at IS NULL ∧ expires_at＞now），≥N（建议 N＝4）则先吊销最旧一枚（last_auth_at ASC NULLS FIRST、created_at ASC、id ASC；UPDATE 该行 revoked_at——逐枚吊销在 load() 已生效，tr.Valid 即 ErrTokenRevoked），再插新令牌。全程在既有 ph advisory 锁事务内，并发安全；三路复用共用同一 cap helper。
 - 逐枚可吊销：自动淘汰即逐枚；席位级 Revoke 仍全吊销＋撤席（不变）。人工「吊销指定一枚」入口（Console 按钮／Hub 端点）是新表面，中等改动量，建议后续片；本片给自动淘汰＋席位级吊销＋审计。
 - 客户端区分（可选增强）：签发审计记 client_id。mcpgw authorization 已持 ClientID（oauth.go:26／137），但未传入 feishulogin IssueRequest／extseat（types.go 无该字段）⇒ 需跨包传参（mcpgw→feishulogin→extwire→extseat 签名或 IssueRequest 扩字段），中等改动量。粒度限制：DCR 动态注册每实例一个 client_id（可区分）；静态 Codex／Claude 客户端共用产品级 client_id（两台 Codex 不可区分）⇒ 标签只作 UX／审计，不作安全边界、不进授权键（与 DCR「client_id 不进身份」一致）。若给 np_extseat_token 加可空 label 列（0116 扩一列，旧二进制忽略，回退安全）可支持 Console 显示「哪个客户端在线」；不加则零 schema 变更。建议：本片做 cap＋淘汰＋审计（client_id 入审计 detail），label 列与 Console 显示留后续。
 - 改动量估计（相对现稿）：复用路径去代际抬升、加 cap 计数＋淘汰 helper（约 40～60 行，三路共用）；audit() 现固定 after_json='{}'（service.go:380／382），携带签发／淘汰 detail 需小扩 audit 或专用插入（约 15 行）；授权页提示文案（selection.go／connect.go 模板，约 5～10 行）；新增格 G15～G18＋刀 K8～K10（§11.5）；0116 保持仅索引（不加 label 列时）。合计小到中等；无新鉴权机制、Authenticate／Send／Wait 热路径零改动。
@@ -171,11 +171,24 @@ coder56 会审必补格1～5（review/coder56solzzc/dedup-a-pm02-20261119 tip b1
   * 丙（已采纳，单收件箱附注并入正文——组长 14:49:11Z 要求；冻结文本见 §4）：「再次授权将复用原席位 {fullName}（保留编组与配对期限）。现有连接保持在线；同一席位最多 4 个并发连接，超出时最旧连接将被自动替换。同一席位的多个客户端共享一个收件箱、谁先取谁处理：消息由先响应的客户端租得，处理期间（最长约 5 秒）其他客户端暂看不到该条。」
   * 甲：「再次授权将复用原席位 {fullName}。授权成功后，该席位其他客户端的令牌将立即失效——另一个 IDE 会掉线，需要重新授权。」
   * 通用附注（单收件箱事实）：已并入丙版正文（上条）；甲版切换时同样附注（单收件箱为结构性事实，与令牌方案无关）。
-- 已裁丙（暂，组长 14:49:11Z）：ESD-003／§4／G1／G12 已按本点同步改写（本次提交）；PM03 关闭；授权页丙版文案含单收件箱附注、N＝4 常量＋测试钉值不进 env（§4）。业主若改甲：§4 决策点切代际抬升分支＋甲版文案＋G1／G12／S006 断言回改。
+- 裁定历史：暂裁丙（组长 14:49:11Z）→ 业主㊿-补143（7bf57f7b）定甲、组长 2026-11-20T01:2xZ 切甲令。**现行文案＝甲版**（含单收件箱附注），冻结文本已落 feishulogin/connect.go 与 mcpgw/selection.go：「再次授权将复用原席位（保留编组与配对期限）。授权成功后，该席位其他客户端的令牌将立即失效——另一个 IDE 会掉线，需要重新授权。同一席位的多个客户端共享一个收件箱、谁先取谁处理：消息由先响应的客户端租得，处理期间（最长约 5 秒）其他客户端暂看不到该条。」丙版文案退役。
 
-### 11.5 丙案附加格与刀（已采纳，PM05 暂裁丙）
+### 11.5 甲案附加格与刀（2026-11-20 切甲完成；原丙案映射退役存档见 git 历史）
 
-- G15 两客户端先后授权同席 ⇒ 两令牌均认证成功，收件竞争租约（一条消息只被一个客户端租得，租约 5 秒）；G16 cap N 溢出 ⇒ 最旧令牌 ErrTokenRevoked、其余不受影响、审计有淘汰行；G17 席位 Revoke ⇒ 全部令牌失效（不变）；G18 advisory 锁下并发复用 ⇒ 活令牌数 ≤N（无溢出竞态）；G19 无配对同主体不同自动短名复用 ⇒ 同 ID／地址、不增席、已入普通组成员与显式抄送偏好保留、不强制「未编组」、新短名不写回旧地址（S008 新口径，会审必补格1）；G20 复用后普通组直发仍可用、非共享组仍拒、显式失效 AG／普通组请求不借另一合法组、已受理 send_key 绑定（route_ref／generation／target）不变（S019，会审必补格3）；G21 三条复用入口事务失败 ⇒ 不吊销任何既有令牌、不留下可用新令牌（S017，会审条件②／必补格4 丙改写）；G22 并发复用与锁等待期淘汰／Revoke ⇒ 活令牌 ≤N、同一最旧枚不重复淘汰（审计淘汰行唯一）、被淘汰／吊销枚提交新业务前被 load() 复核拒绝（S018，会审条件③／必补格4 丙改写）；G23 复用不续 AG／消息期限、不创建默认目标、无任何有效组通信仍 403／1003／not_permitted 不泄露正文、跨 client_id 同主体仍复用且不跨主体（S020，会审必补格5；DCR／LIVE-TARGETS 集成重核名单与签发前检查为集成门项）；G24 策略复核失败淘汰也回滚：复用命中且事务内已发生 cap 淘汰，签发事务只读策略复核（LIVE-TARGETS 0117 钩子，合入前用模拟 fail-closed 桩）失败 ⇒ 整体回滚、全部既有令牌 revoked_at 不变且仍可用、无新令牌、席位行与代际不变；复核通过 ⇒ 新令牌正常签发、淘汰生效（S021，组长 15:56:56Z 约定；合入后按真钩子复核，集成门项）。
-- K8 删 cap 淘汰 ⇒ G16 红；K9 淘汰改最新 ⇒ G16 最旧断言红；K10 删 load() 逐枚 revoked_at 校验（tr.Valid）⇒ G16／G17 红；K11 删无配对查询主体／无 AG（ag_code IS NULL）条件 ⇒ G19／G3 红（配对／无配对串用，会审必补格1 刀）；K12 淘汰／新令牌移出复用事务（失败留吊销或可用新令牌）⇒ G21／G24 红（会审条件②刀；淘汰独立提交 ⇒ 策略复核失败留吊销残留）；K13 删锁等待后 load()／fresh 复核 ⇒ G22 红（会审必补格4 刀）；K14 删显式组重核（group_routing.go:58,113-145）⇒ G20 红（会审必补格3 刀）。
-- G1／G12 断言与 ESD-003 已同步更新（§9／spec）；K2 已改「删 cap 计数」语义；G15～G18／K8～K10 已并入 §9。甲切换时按 §4 单一决策点回改。
-- 会审并入（组长 15:37:46Z）：G19～G23／K11～K14 并入 §9（PM02 条件＋令牌面条件①～④丙改写＋必补格1～5 映射）；§3 复用 effects 已按丙补全（清除残留代际+1 文案）；授权页与交接文案改「谁先取谁处理」。
+- G15 单收件箱租约（夹具直插同代际第二枚构造两客户端）；G16 甲再授权单有效（5 次授权代际 5、前 4 枚失效、零淘汰审计、签发审计代际唯一）；G17 席位 Revoke 全吊销（不变）；G18 并发代际串行最终单有效；G19～G23 保留（成员、授权、期限、绑定、无目标不泄露、跨 client_id 同主体复用——甲下旧客户端令牌按 ESD-003 失效）；G21 事务失败代际回滚零误杀；G22 策略复核等待期吊销 fresh 拒（真实锁等待由常驻格 P1 覆盖）；G24 策略复核失败代际也回滚（fail-closed 桩，合入后真钩子复核）。
+- 常驻评审格（移植 coder56 复核 17e71384 探针，internal/extseat/dedup_alpha_review_pg_test.go）：TestReviewAlphaReuseInvalidatesSixLegacyCredentials（paired／unpaired／manual 三路，六枚旧凭证全失效仅新有效，ALPHA_REAUTH_NOT_EXCLUSIVE）；TestReviewDedupLegacyAboveCapConvergesOnReauthorization（F1 存量六枚收敛，甲版）；TestReviewDedupGroupExpiryWhileWaitingForPrincipalLock（F2-a 真实主体 advisory 锁等待跨 AG 到期）；TestReviewDedupGroupExpiryWhileWaitingForSeatRow（F2-b 真实候选行锁等待恰跨到期整点）；TestReviewDedupFreshTokenAfterActualRowLock（P1 revoked／expired 两子格，真实 token 行锁＋pg_stat_activity Lock 观测）；TestReviewDedupDistinctAuthenticatedClientsShareSingleLease（P2 甲版，两个分别认证客户端单收件箱租约）。
+- 刀：K2 删代际＋1；K8 返回代际不同步 Seat；K9 三路绕统一决策点；K12 代际 UPDATE 移出事务；K10／K13 fresh／revoked_at 防护（靶格改 G17／G22／常驻 P1）；K1／K3／K4／K5／K6／K7／K11／K14 保留原语义。K2／K8／K9 原丙语义（cap 计数／淘汰／最旧）退役。
+- 会审条件①～④甲改写：①三路同代际＋1 决策点；②事务失败零误杀零代际残留；③并发代际串行、锁等待 fresh 拒旧；④授权页甲版文案明写「另一个 IDE 会掉线」＋单收件箱附注（谁先取谁处理）。
+
+## 12 切甲修订记录（2026-11-20，S-EXTSEAT-DEDUP-A rework）
+
+依据：业主㊿-补143（rulings tip 7bf57f7b）「同一个飞书账号，至多4个mcp-Agent，但，同一个IDE只能有一个」；组长 2026-11-20T01:2xZ 派 S-EXTSEAT-DEDUP-PM05A 并令 DEDUP-A 本源按丙照常交终审、另片切甲。coder56 独立复核 17e71384（review/coder56solzzc/dedup-a-review-20261120）判 REWORK：F1（旧存量六枚不收敛）／F2（真实锁等待跨 AG 到期仍复用）两项阻断；组长 01:17Z 认阻断、令切甲处理 F1、F2 仍必修。本节记录修订契约，取代 §3／§4／§9／§11.4／§11.5 中丙条文。
+
+- F1 切甲：applyReuseTokenPolicy 三路（配对自动／无配对自动／手选恢复）统一同事务 auth_generation＋1＋按新代际插新枚＋审计（detail 增 auth_generation）；返回新代际，三路调用方同步 Seat.AuthGeneration。旧枚经 load() 代际比对即 ErrTokenRevoked，不物理删除、不改写 revoked_at；失败整体回滚（含代际与新枚）。丙的每席四枚 cap／最旧淘汰退役，MaxLiveTokensPerSeat 常量与 extshared/dedup_cap_test.go 钉值格移除。F1 存量六枚（基线公开 API 可达：先 IssueToken 再连续五次 Reauthenticate）经任一路再授权全数失效、仅新枚有效。
+- F2 锁后重采样：issueToken 在主体 advisory 锁取得后重采样 now；pairedReuseCandidate 在候选 seat 行锁（FOR UPDATE，rows.Close()）后重采样 now。真实锁等待跨 AG 到期不再复用过期候选（常驻格 F2-a／F2-b 以 pg_stat_activity Lock 等待观测证明，非 sleep 猜测）。手选恢复路径 now 本就在行锁后采样，不变。
+- 不变项：去重键（ph，目标 ID）／无配对键（ph）、候选查询与确定性排序、复用判定（ESD-002）、0116 索引迁移、审计动作名、GROUPS／COPY／DCR／LIVE-TARGETS 接口、单收件箱租约机制。每人 4 席配额与 client_family 键归 PM05A 另片（qwen38mvb4/extseat-dedup-pm05a，基 69d7e626，设计先行）。
+- 格改写：G1／G12（代际＋1 旧枚失效）、G15（夹具直插同代际第二枚）、G16→AlphaReauthSingleValidCredential、G18→ConcurrentAlphaGenerationsSerial、G21（代际回滚零误杀）、G22→RecheckRevocationFreshRejects、G24→PolicyFailureRollsBackGeneration；G2～G11／G13／G14／G17／G19／G20／G23 静态核与甲兼容、不改。常驻评审格六枚见 §11.5。
+- 刀改写：K2＝删代际＋1、K8＝返回代际不同步、K9＝三路绕决策点、K12＝代际 UPDATE 移出事务；K10／K13 靶格改 G17／G22／常驻 P1；K1／K3／K4／K5／K6／K7／K11／K14 保留。原丙 K2／K8／K9 退役。
+- 文案：授权／选择页甲版（§11.4 冻结文本），明写「另一个 IDE 会掉线，需要重新授权」＋单收件箱附注。
+- 已知限制（发版说明草稿沿用）：同产品两台电脑的两个 IDE 合并为一席且互踢（client_id 产品级粒度）；client_id 可伪造 ⇒ 审计标签不作安全边界；每人 4 席软上限待 PM05A。
+- 门：聚焦 extseat PG strict（TestDedup｜TestReview）count3＋逐刀编译0／业务红／还原绿；长门（canonical、m8 配对、浏览器、03 试合）由 coder56 终审按新冻结源一次跑，不拼旧读数。

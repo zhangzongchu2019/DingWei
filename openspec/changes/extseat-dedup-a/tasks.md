@@ -13,6 +13,8 @@
 - [x] T-10 交件报分支＋tip＋门读数，组长终审（复核 coder56；S-C5-ARCHIVE 短设计已交见 T-11；PM05 业主模型只读评估另件 docs/reviews/extseat-dedup-a-pm05/）。
 - [x] T-11 S-C5-ARCHIVE 短设计已交：分支 qwen38mvb4/c5-archive（组长 80710466f608／14:44:07Z 确认）基 5248e813，设计 ca5a37fa＋cutoff 读法补充 5c1ee40e（design §4.1：资格门 session_endpoint.version＝0.2.3.41、源一审计 confirmed ts／源二宿主连接日志，PM05 待裁），在 2026-11-20T04:00Z 期限前；其 PM01～05 已全部已裁（PM05 甲 15:27:06Z，tip 0f7bea51c 已报 f4dfd85ac59b），待组长单独冻结。
 
+- [ ] T-12 切甲 rework（2026-11-20，coder56 复核 17e71384 REWORK F1／F2＋组长切甲令）：F1 applyReuseTokenPolicy 三路代际＋1 单有效（MaxLiveTokensPerSeat 退役）；F2 主体锁／候选行锁后重采样判定钟；G1／G12／G15／G16／G18／G21／G22／G24 甲改写＋常驻评审格六枚（移植 17e71384 探针）；K2／K8／K9 换甲刀、K12 代际移出事务；ESD-003 甲版＋ESD-S022＋design §12；聚焦 extseat PG strict count3＋逐刀，长门交 coder56 终审一次跑。
+
 ## 交接记录
 
 - 2026-11-19T14:37:49Z，qwen38mvb4.zzc，commit（本提交）：完成 T-01 短设计（openspec change extseat-dedup-a，strict rc0（change 单验 valid；--all --strict 51 passed 0 failed），日志见 docs/reviews/extseat-dedup-a/evidence/）。阻塞：无；待组长复核裁定 PM01～PM04 与 0116 对号。下一步：T-02 冻结后按裁定期限实现；C5-ARCHIVE 排其后。

@@ -12,7 +12,7 @@
 - **THEN** 各新建独立席位与 AG，不复用、不合并
 
 ### Requirement: ESD-002 复用边界可判定
-服务 SHALL 仅在候选席位未撤销、Agent 与属主均 active，且（原配对组未解散未到期且代际一致，或席位 routing_enabled 且有普通组成员）时复用；任一不满足即按既有路径新建席位与 AG。已撤销席位 MUST NOT 被自动恢复；原配对组期限 MUST NOT 因复用而续期。
+服务 SHALL 仅在候选席位未撤销、Agent 与属主均 active，且（原配对组未解散未到期且代际一致，或席位 routing_enabled 且有普通组成员）时复用；任一不满足即按既有路径新建席位与 AG。已撤销席位 MUST NOT 被自动恢复；原配对组期限 MUST NOT 因复用而续期。复用判定钟 MUST 在取得主体 advisory 锁后与候选席位行锁（FOR UPDATE）后重新采样；锁等待期间 AG 到期的候选 MUST NOT 被复用。
 
 #### Scenario: ESD-S003 已撤销席位
 - **WHEN** 原席位已被 Revoke，同主体同目标再授权
@@ -26,36 +26,40 @@
 - **WHEN** 原配对组已失效，席位 routing_enabled 且为普通组成员
 - **THEN** 复用原席位，普通组通信可用，原配对组期限与成员不变
 
-### Requirement: ESD-003 复用令牌多活与上限（丙）
-服务 SHALL 在任一路径复用既有席位（配对自动、无配对自动、手选恢复）时不抬升 auth_generation，按现 generation 签发新令牌，旧令牌保持有效；每席位活令牌（revoked_at IS NULL ∧ 未过期）上限 N＝4（代码常量，测试钉值，MUST NOT 经 env 或配置改变），超限 MUST 于同事务吊销最旧一枚（按签发时刻最早，置其 revoked_at）；签发与淘汰 MUST 入审计（client_id 入 detail，不作安全边界、不进去重键，不记 bearer）。新开户代际仍为 1；席位 Revoke 仍一键吊销全部令牌；load() 逐枚 revoked_at 与代际校验不变。复用事务失败 MUST NOT 吊销任何既有令牌、MUST NOT 留下可用新令牌；并发与锁等待下活令牌 MUST NOT 超 N、MUST NOT 重复淘汰；锁等待期间被淘汰或吊销的令牌提交新业务前 MUST 被 load() 复核拒绝。复用事务内任何失败（含下游只读策略复核）MUST 整体回滚，包括已执行的 cap 淘汰。
+#### Scenario: ESD-S022 锁等待跨到期不复用
+- **WHEN** 签发请求真实等待主体 advisory 锁或候选席位行锁（pg_stat_activity Lock 观测），等待期间测试钟跨过原配对组到期整点后释放锁
+- **THEN** 不复用该过期候选，按既有路径新建席位与 AG（无普通组时），原组行与席位行不被修改
 
-#### Scenario: ESD-S006 复用保留旧令牌（多活）
-- **WHEN** 复用签发完成后，持旧 bearer 与新 bearer 分别调用 Authenticate（活令牌数未超 N）
-- **THEN** 两者均认证成功（代际未抬），席位活令牌数 ≤N
+### Requirement: ESD-003 复用令牌代际独占（甲）
+服务 SHALL 在三路复用（配对自动、无配对自动、手选恢复）任一路径复用既有席位时，于同一事务抬升 auth_generation＋1 并按新代际签发新令牌；旧令牌 MUST 于下次使用经 load() 代际比对即返回 ErrTokenRevoked，MUST NOT 物理删除或改写其 revoked_at。新开户代际为 1；席位 Revoke 仍一键吊销全部令牌；load() 各项校验不变。签发 MUST 入审计（detail 含 token_id、client_id、auth_generation，不记 bearer；client_id 不作安全边界、不进去重键）。复用事务任何失败（含下游只读策略复核）MUST 整体回滚代际与新令牌；并发复用经席位行锁串行，代际按提交顺序递增，最终仅最新一枚有效。丙的每席四枚上限与最旧淘汰随切甲退役（MaxLiveTokensPerSeat 常量移除）；每人（ph）4 席配额归 PM05A 另片。
 
-#### Scenario: ESD-S015 上限淘汰最旧
-- **WHEN** 席位已有 N＝4 枚活令牌，复用签发第 5 枚
-- **THEN** 签发时刻最早一枚 revoked_at 被置、下次使用返回 ErrTokenRevoked，其余 3 枚与新枚不受影响，审计含签发与淘汰行（client_id detail、无 bearer）
+#### Scenario: ESD-S006 复用抬代际旧枚即失效
+- **WHEN** 复用签发完成后，持旧 bearer 与新 bearer 分别调用 Authenticate
+- **THEN** 新枚认证成功、旧枚返回 ErrTokenRevoked，席位代际＋1，旧令牌行不物理删除、revoked_at 不被改写
+
+#### Scenario: ESD-S015 存量多枚收敛
+- **WHEN** 席位经旧路径合法积累六枚同代际未过期令牌（基线公开 API 可达），任一路径再授权
+- **THEN** 六枚旧令牌全数 ErrTokenRevoked、仅新枚有效，代际＋1，无淘汰审计，签发审计含新代际
 
 #### Scenario: ESD-S016 席位 Revoke 全吊销
-- **WHEN** 多活令牌席位被 Revoke
+- **WHEN** 持多枚有效令牌（含夹具构造的同代际令牌）的席位被 Revoke
 - **THEN** 全部令牌下次使用返回 ErrTokenRevoked，席位与 Agent 撤销态不变
 
 #### Scenario: ESD-S007 冻结恢复语义不回归
 - **WHEN** 运行 GROUPS 既有恢复格（过期令牌恢复原席位、无配对稳定身份）
 - **THEN** 原断言全绿：身份、地址、成员与 AG 期限保留，另一主体与已撤销席位仍不能恢复
 
-#### Scenario: ESD-S017 复用事务失败零吊销
-- **WHEN** 任一复用入口（配对自动、无配对自动、手选恢复）的事务在淘汰判断后失败（如新令牌 INSERT 约束冲突）
-- **THEN** 全部既有令牌 revoked_at 不变且仍可用，无可用新令牌残留，席位行与代际不变
+#### Scenario: ESD-S017 复用事务失败零误杀
+- **WHEN** 任一复用入口的事务在代际抬升后失败（如新令牌 INSERT 约束冲突）
+- **THEN** 整体回滚：代际不变、无可用新令牌残留、既有令牌行不物理删除，失败前最新有效令牌仍可用
 
-#### Scenario: ESD-S018 并发与锁等待复核
-- **WHEN** 同席位并发复用，或认证后等待锁期间发生淘汰／Revoke
-- **THEN** 活令牌数 ≤N、同一最旧枚不被重复淘汰（审计淘汰行唯一），被淘汰／吊销的令牌提交新业务前被 load() 复核拒绝
+#### Scenario: ESD-S018 并发代际串行与锁等待复核
+- **WHEN** 同席位并发复用，或认证后等待锁期间发生吊销／代际抬升
+- **THEN** 代际按提交顺序递增且审计签发代际唯一，最终仅一枚有效令牌，无淘汰审计；被吊销／代际已抬升的令牌提交新业务前被 load() 复核拒绝
 
-#### Scenario: ESD-S021 策略复核失败回滚淘汰
-- **WHEN** 复用命中且事务内已发生 cap 淘汰，签发事务内只读策略复核（LIVE-TARGETS 名单钩子或其模拟桩）失败
-- **THEN** 整体回滚，全部既有令牌 revoked_at 不变且仍可用，无新令牌，席位行与代际不变
+#### Scenario: ESD-S021 策略复核失败回滚代际
+- **WHEN** 复用命中且事务内已抬代际，签发事务内只读策略复核（LIVE-TARGETS 名单钩子或其模拟桩）失败
+- **THEN** 整体回滚：代际还原、无新令牌、失败前最新有效令牌仍可用，旧枚保持因此前成功复用而失效的状态
 
 ### Requirement: ESD-004 无配对复用键
 服务 SHALL 把无配对自动复用键定为主体四元组哈希（ag_code IS NULL 且未撤销），忽略本次短名；多候选时按确定性排序取唯一席位，保留原地址。0113 既有唯一索引不删除。此改为开户键、不改授权：候选集 MUST NOT 混入有 AG 席位、MUST NOT 合并历史候选的授权（落选席位令牌与成员不合并、不迁移）；复用保留已有普通组成员、抄送偏好与既有消息绑定，MUST NOT 把新短名写回旧地址；复用前后当前授权仍独立校验，去重命中不直接放行。
@@ -81,7 +85,7 @@
 
 #### Scenario: ESD-S020 无有效组拒绝与跨客户端复用
 - **WHEN** 复用席位无任何有效组时通信，或同主体经不同 client_id 再授权
-- **THEN** 前者 403／1003／not_permitted 且不泄露正文；后者仍复用同一席位（不跨主体、不新建）
+- **THEN** 前者 403／1003／not_permitted 且不泄露正文；后者仍复用同一席位（不跨主体、不新建），旧客户端令牌按 ESD-003 失效
 
 ### Requirement: ESD-006 迁移与回退
 本变更 SHALL 仅新增 0116 索引迁移（np_extseat 主体部分索引，无数据回填、无新列、无新状态），并同步迁移账本断言；旧二进制 MUST 能在迁移后 schema 上正常签发与认证，复用席位对旧二进制表现为普通席位行。
