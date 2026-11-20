@@ -193,3 +193,12 @@ coder56 会审必补格1～5（review/coder56solzzc/dedup-a-pm02-20261119 tip b1
 - 已知限制（发版说明草稿沿用）：同产品两台电脑的两个 IDE 合并为一席且互踢（client_id 产品级粒度）；client_id 可伪造 ⇒ 审计标签不作安全边界；每人 4 席软上限待 PM05A。
 - 门：聚焦 extseat PG strict（TestDedup｜TestReview）count3＋逐刀编译0／业务红／还原绿；长门（canonical、m8 配对、浏览器、03 试合）由 coder56 终审按新冻结源一次跑，不拼旧读数。
 - 发现一决议（r63 LIVE-TARGETS 试合，组长 2026-11-20T03:41Z 令并入）：reauthenticate 手选恢复删组目标回查块、按 LT 无目标恢复契约向 policyRecheck 传空 target（LT 冻结源 reauthenticate 本传 ""；DD 丙版曾回查 np_temp_group.target_agent_id 传钩子，合后 GuardTx 以非空 target 拒恢复）。常驻格 G25（ESD-S023）以 LT 契约桩证带组目标席位恢复可过；刀 K15 恢复传组码必红。G22／G24 fail-closed 桩不依赖 target，不受影响。
+
+## 13 F3 修订记录（2026-11-20，coder56 CHECKPOINT-F3＋组长 07:5xZ 两点补充）
+
+- 缺陷（复核方真实锁探针证实）：pairedReuseCandidate 候选 SELECT 以 FOR UPDATE OF s,a,u 锁席位／Agent／属主行，JOIN 的 np_temp_group 快照不在 EPQ 重取范围；席位锁等待期间另一事务提交解散后，READ COMMITTED 下旧 g.dissolved_at 仍为 NULL ⇒ 已解散配对被复用，违 ESD-002／S004。F2 的锁后重采样钟只挡到期、不挡解散。
+- 修复：取得席位行锁并重采样钟后，对候选 AG 以新语句 `SELECT dissolved_at,expires_at,generation FROM np_temp_group WHERE code=$1 FOR UPDATE` 重读并锁定，用新鲜值重判配对谓词；AG 行不存在则配对分支不成立、普通组分支另判。锁序 seat→AG：解散（tempgroup/console.go:127）、延期（tempgroup/service.go:136）、清扫（worker.go:14）均只锁 AG 不触 np_extseat，无环。
+- 固定锁序（组长补点一）：候选 AG 去重后按主键 code 升序逐一加锁，再按候选优先级（last_seen_at DESC／created_at DESC／agent_id DESC）重判；候选集合交叉的两个复用事务加锁次序全局一致，不成环。常驻格 TestDedupCrossingReuseLocksAGsInCanonicalOrder（count3）：夹具直接构造跨 ph 共享 AG 的交叉候选集（生产形状 AG 按主体建、同 ph 签发另有 advisory 锁串行，此格为防御性钉值），函数级直调 pairedReuseCandidate；持锁者锁较小 AG，pg_stat_activity 实观测两条 Lock 等待＋FOR UPDATE NOWAIT 探针证较大 AG 未被先持；刀 K17（sort.Strings 换恒假比较器＝候选优先级序）必红在探针断言。
+- FOR UPDATE vs FOR SHARE（组长补点二，选 FOR UPDATE）：复用路径现不写 AG 行（applyReuseTokenPolicy 只写 np_extseat／np_extseat_token／audit_log，policyRecheck 为只读钩子），FOR SHARE 亦挡解散且允许同 AG 并发复用。但全部 AG 写方均 FOR UPDATE，统一锁型消除同事务后续若写 AG 时的 SHARE→UPDATE 升级死锁面；同 ph 签发已被 pg_advisory_xact_lock(ph) 串行、跨 ph 不共享 AG，FOR SHARE 的并发收益在生产形状下为零。取更强且可单序陈述的 FOR UPDATE，理由留档备查。
+- 判别力：修前（bd83e726 原 service.go）TestDedupDissolvedGroupNotReusedAfterSeatRowLockWait 业务断言红（DEDUP_DISSOLVED_GROUP_REUSED_AFTER_SEAT_ROW_WAIT）；锁序格修前为等待超时红（原代码根本不锁 AG，无等待可观测），其判别力由 K17 业务红证明。刀 K16（谓词改用陈旧 JOIN 快照值）编译0／业务红／还原 SHA 同／还原绿。
+- 门：聚焦 extseat PG strict count3（TestDedup｜TestReview｜GROUPS 两冻结格，含两新格）＋extshared count1＋focused race；长门沿 rework 口径由 coder56 终审一次跑。

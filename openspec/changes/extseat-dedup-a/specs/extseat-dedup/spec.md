@@ -12,7 +12,7 @@
 - **THEN** 各新建独立席位与 AG，不复用、不合并
 
 ### Requirement: ESD-002 复用边界可判定
-服务 SHALL 仅在候选席位未撤销、Agent 与属主均 active，且（原配对组未解散未到期且代际一致，或席位 routing_enabled 且有普通组成员）时复用；任一不满足即按既有路径新建席位与 AG。已撤销席位 MUST NOT 被自动恢复；原配对组期限 MUST NOT 因复用而续期。复用判定钟 MUST 在取得主体 advisory 锁后与候选席位行锁（FOR UPDATE）后重新采样；锁等待期间 AG 到期的候选 MUST NOT 被复用。
+服务 SHALL 仅在候选席位未撤销、Agent 与属主均 active，且（原配对组未解散未到期且代际一致，或席位 routing_enabled 且有普通组成员）时复用；任一不满足即按既有路径新建席位与 AG。已撤销席位 MUST NOT 被自动恢复；原配对组期限 MUST NOT 因复用而续期。复用判定钟 MUST 在取得主体 advisory 锁后与候选席位行锁（FOR UPDATE）后重新采样；锁等待期间 AG 到期的候选 MUST NOT 被复用。配对候选的 AG 状态 MUST 在取得席位行锁后以新语句 FOR UPDATE 重读并锁定（不得沿用候选 SELECT 起始的 JOIN 快照）；一个事务锁多个候选 AG 时 MUST 按 AG 主键 code 升序加锁，再按候选优先级重判。
 
 #### Scenario: ESD-S003 已撤销席位
 - **WHEN** 原席位已被 Revoke，同主体同目标再授权
@@ -29,6 +29,10 @@
 #### Scenario: ESD-S022 锁等待跨到期不复用
 - **WHEN** 签发请求真实等待主体 advisory 锁或候选席位行锁（pg_stat_activity Lock 观测），等待期间测试钟跨过原配对组到期整点后释放锁
 - **THEN** 不复用该过期候选，按既有路径新建席位与 AG（无普通组时），原组行与席位行不被修改
+
+#### Scenario: ESD-S024 席位锁等待期解散不复用与候选 AG 固定锁序
+- **WHEN** 签发请求真实等待候选席位行锁期间另一事务提交解散原配对组（持久写＋提交后读回），或两席并发复用且候选 AG 集合交叉（持锁者锁住 code 较小的 AG）
+- **THEN** 前者不复用已解散配对、新建席位且不绑原 AG；后者两事务均先候较小 AG（两条真实 Lock 等待）且不得先持较大 AG（FOR UPDATE NOWAIT 探针成功），释放后均按候选优先级复用成功、无死锁
 
 ### Requirement: ESD-003 复用令牌代际独占（甲）
 服务 SHALL 在三路复用（配对自动、无配对自动、手选恢复）任一路径复用既有席位时，于同一事务抬升 auth_generation＋1 并按新代际签发新令牌；旧令牌 MUST 于下次使用经 load() 代际比对即返回 ErrTokenRevoked，MUST NOT 物理删除或改写其 revoked_at。新开户代际为 1；席位 Revoke 仍一键吊销全部令牌；load() 各项校验不变。签发 MUST 入审计（detail 含 token_id、client_id、auth_generation，不记 bearer；client_id 不作安全边界、不进去重键）。复用事务任何失败（含下游只读策略复核）MUST 整体回滚代际与新令牌；并发复用经席位行锁串行，代际按提交顺序递增，最终仅最新一枚有效。丙的每席四枚上限与最旧淘汰随切甲退役（MaxLiveTokensPerSeat 常量移除）；每人（ph）4 席配额归 PM05A 另片。
