@@ -87,6 +87,10 @@
 - **WHEN** 复用席位无任何有效组时通信，或同主体经不同 client_id 再授权
 - **THEN** 前者 403／1003／not_permitted 且不泄露正文；后者仍复用同一席位（不跨主体、不新建），旧客户端令牌按 ESD-003 失效
 
+#### Scenario: ESD-S023 手选恢复按 LT 契约传空目标
+- **WHEN** 原配对组目标非空的席位经手选恢复（Reauthenticate），策略复核桩执行 LIVE-TARGETS 无目标恢复契约（非空 target 必拒）
+- **THEN** 恢复成功：复核恰被调用一次且 target 为空、代际＋1、旧枚 ErrTokenRevoked、新枚有效；组目标 MUST NOT 被强加于无目标恢复
+
 ### Requirement: ESD-006 迁移与回退
 本变更 SHALL 仅新增 0116 索引迁移（np_extseat 主体部分索引，无数据回填、无新列、无新状态），并同步迁移账本断言；旧二进制 MUST 能在迁移后 schema 上正常签发与认证，复用席位对旧二进制表现为普通席位行。
 
