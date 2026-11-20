@@ -1,0 +1,11 @@
+import sys,subprocess,json,datetime,hashlib
+from pathlib import Path
+sys.path.insert(0,"/data/ai-dev-data/local-run-artifacts/coder56solzzc/r63-integration-20261120")
+from harness import *
+base=Path('/data/ai-dev-data/wt-coder-c5-03-migrator-probes');current=Path('/data/ai-dev-data/wt-coder-r63-integration-browser');proof=[]
+for f in ['view-service/renderer-flood-stress-regression.js','view-service/renderer-regression-selfhost.js']:
+ a=(base/f).read_bytes();b=(current/f).read_bytes();proof.append({'path':f,'same':a==b,'sha256':hashlib.sha256(b).hexdigest()});assert a==b
+(A/'FLOOD-HARNESS-IDENTITY.json').write_text(json.dumps(proof,indent=2)+'\n')
+for n,p in [('base03',base),('integration',current)]:
+ h=subprocess.check_output(['git','rev-parse','HEAD'],cwd=p,text=True).strip();start=Path('/proc/loadavg').read_text().strip();r,_=run('flood-control-'+n,['node','view-service/renderer-flood-stress-regression.js'],p,{'SOURCE_COMMIT':h,'STRESS_READINGS':str(A/('flood-readings-'+n+'.json'))})
+ (A/('flood-load-'+n+'.json')).write_text(json.dumps({'source':h,'rc':r['rc'],'start':start,'end':Path('/proc/loadavg').read_text().strip(),'utc':datetime.datetime.now(datetime.timezone.utc).isoformat()},indent=2)+'\n')

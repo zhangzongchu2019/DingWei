@@ -1,0 +1,12 @@
+[
+  {
+    "path": "view-service/renderer-flood-stress-regression.js",
+    "same": true,
+    "sha256": "e843e8df541e8321445a69b9061e03826ca01929e2be7a50fbb02aca38d2b7b2"
+  },
+  {
+    "path": "view-service/renderer-regression-selfhost.js",
+    "same": true,
+    "sha256": "a4755670a1006dc6d0c59ede13ee4e064b1a17a05c16c99bf82a8e24bf4e85d5"
+  }
+]

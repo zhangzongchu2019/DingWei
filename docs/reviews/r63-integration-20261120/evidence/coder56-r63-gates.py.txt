@@ -1,0 +1,26 @@
+import sys,json,hashlib,subprocess
+from pathlib import Path
+sys.path.insert(0,"/data/ai-dev-data/local-run-artifacts/coder56solzzc/r63-integration-20261120")
+from harness import *
+h=json.loads((A/'GATE-SOURCE.json').read_text())['source'];mode=sys.argv[1]
+if mode=='m8':
+ for i in range(1,6):run('m8-full-r'+str(i),['go','test','./internal/m8','-json','-count=1','-p','1','-timeout','60m'])
+ run('ViewMentionRoute-count20',['go','test','./internal/m8','-json','-run','^TestViewMentionRoute$','-count=20','-p','1','-timeout','30m'])
+elif mode=='pg':
+ for n,pkg in [('cmd-full','./cmd/workpulse/...'),('store-full','./internal/store/...'),('extseat-full','./internal/extseat'),('extshared-full','./internal/extshared'),('tempgroup-full','./internal/tempgroup')]:
+  run(n,['go','test',pkg,'-json','-count=1','-p','1','-timeout','60m'])
+elif mode=='browser':
+ B=Path('/data/ai-dev-data/wt-coder-r63-integration-browser')
+ run('browser-all',['python3','tools/run-browser-regressions.py','--receipt',str(A/'browser-receipt.txt')],B)
+ for n,args in [('strict-all',['--all']),('strict-integration-components',[])]:
+  if n=='strict-all':run(n,['/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec','validate','--all','--strict','--no-interactive'],B)
+elif mode=='build':
+ B=Path('/data/ai-dev-data/wt-coder-r63-integration-build');BIN=Path('/tmp/coder56-r63-build-outputs-20261120');BIN.mkdir(exist_ok=True)
+ for i in [1,2]:
+  r,_=run('official-build-'+str(i),['bash','build.sh',str(BIN/('build-'+str(i)))],B,{'SOURCE_COMMIT':h})
+  if r['rc']!=0:raise SystemExit('official build '+str(i)+' failed; keep raw output')
+ result={}
+ for name in ['workpulse','fcs','file-service','nodeagent']:
+  p=BIN/'build-1'/name;q=BIN/'build-2'/name;cmp=subprocess.run(['cmp',str(p),str(q)],stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+  result[name]={'cmp_rc':cmp.returncode,'build1_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'build2_sha256':hashlib.sha256(q.read_bytes()).hexdigest(),'size':p.stat().st_size}
+ (A/'BUILD-CMP.json').write_text(json.dumps({'source':h,'artifacts':result},indent=2)+'\n');assert all(x['cmp_rc']==0 for x in result.values());print('BUILD_CMP_OK 4/4',flush=True)

@@ -1,0 +1,2867 @@
+[
+  {
+    "name": "C5-N6-guard-business",
+    "source": "6d94038baf5324b01ac14483312faae443c441ad",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration-probes",
+    "command": [
+      "go",
+      "test",
+      "./internal/store",
+      "-json",
+      "-run",
+      "^TestR63C5ArchiveNeverEnqueuesN6Notice$",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "10m"
+    ],
+    "start": "2026-11-20T14:52:58.572219+00:00",
+    "end": "2026-11-20T14:52:59.682011+00:00",
+    "rc": 1,
+    "sha256": "bc31d62b860b3d85496bbc99081d519aa255b71fabd1f6af28fec257c9a698e5",
+    "counts": {
+      "fail_all": 1,
+      "fail_top": 1
+    },
+    "failed": [
+      "TestR63C5ArchiveNeverEnqueuesN6Notice"
+    ],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [
+      " M internal/store/hub_failure_notice.go"
+    ],
+    "failure_outputs": {
+      "TestR63C5ArchiveNeverEnqueuesN6Notice": [
+        "=== RUN   TestR63C5ArchiveNeverEnqueuesN6Notice\n",
+        "    r63_archive_n6_intersection_test.go:45: R63_C5_N6_ARCHIVE_ENQUEUED_NOTICE\n",
+        "--- FAIL: TestR63C5ArchiveNeverEnqueuesN6Notice (0.18s)\n"
+      ]
+    },
+    "skip_outputs": {}
+  },
+  {
+    "name": "C5-N6-guard-compile",
+    "source": "6d94038baf5324b01ac14483312faae443c441ad",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration-probes",
+    "command": [
+      "go",
+      "test",
+      "./internal/store",
+      "-run",
+      "^$",
+      "-p",
+      "1"
+    ],
+    "start": "2026-11-20T14:52:55.157186+00:00",
+    "end": "2026-11-20T14:52:58.524070+00:00",
+    "rc": 0,
+    "sha256": "05ceb86205bb96f5637008a0c09a7fbc489cfa63383a618d4c8e7f95f11c3510",
+    "counts": {},
+    "failed": [],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [
+      " M internal/store/hub_failure_notice.go"
+    ],
+    "failure_outputs": {},
+    "skip_outputs": {}
+  },
+  {
+    "name": "C5-N6-guard-restored-count3",
+    "source": "6d94038baf5324b01ac14483312faae443c441ad",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration-probes",
+    "command": [
+      "go",
+      "test",
+      "./internal/store",
+      "-json",
+      "-run",
+      "^TestR63C5ArchiveNeverEnqueuesN6Notice$",
+      "-count=3",
+      "-p",
+      "1",
+      "-timeout",
+      "10m"
+    ],
+    "start": "2026-11-20T14:52:59.726420+00:00",
+    "end": "2026-11-20T14:53:02.969043+00:00",
+    "rc": 0,
+    "sha256": "0451768bc6028f32a036b7e2cc0e114a0d94bf9ce5270ccb534272d3d603de01",
+    "counts": {
+      "pass_all": 3,
+      "pass_top": 3
+    },
+    "failed": [],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {},
+    "skip_outputs": {}
+  },
+  {
+    "name": "LT-final-guard-business",
+    "source": "6d94038baf5324b01ac14483312faae443c441ad",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration-probes",
+    "command": [
+      "go",
+      "test",
+      "./internal/extseat",
+      "-json",
+      "-run",
+      "^TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG$",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "10m"
+    ],
+    "start": "2026-11-20T14:52:30.464224+00:00",
+    "end": "2026-11-20T14:52:33.533663+00:00",
+    "rc": 1,
+    "sha256": "478bdd8c0220854e213de517d4be9a739319777e48a8433c63f95dd69a2c3ff8",
+    "counts": {
+      "fail_all": 1,
+      "fail_top": 1
+    },
+    "failed": [
+      "TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG"
+    ],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [
+      " M internal/extseat/service.go"
+    ],
+    "failure_outputs": {
+      "TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG": [
+        "=== RUN   TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG\n",
+        "    consent_policy_pg_test.go:65: removed policy issued real seat/token: <nil>\n",
+        "--- FAIL: TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG (2.54s)\n"
+      ]
+    },
+    "skip_outputs": {}
+  },
+  {
+    "name": "LT-final-guard-compile",
+    "source": "6d94038baf5324b01ac14483312faae443c441ad",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration-probes",
+    "command": [
+      "go",
+      "test",
+      "./internal/extseat",
+      "-run",
+      "^$",
+      "-p",
+      "1"
+    ],
+    "start": "2026-11-20T14:52:29.538233+00:00",
+    "end": "2026-11-20T14:52:30.401692+00:00",
+    "rc": 0,
+    "sha256": "152f3bc5f4a5a21c9f35410348be9db3e2497747729b64c8d6adbd960f05cb52",
+    "counts": {},
+    "failed": [],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [
+      " M internal/extseat/service.go"
+    ],
+    "failure_outputs": {},
+    "skip_outputs": {}
+  },
+  {
+    "name": "LT-final-guard-restored-count3",
+    "source": "6d94038baf5324b01ac14483312faae443c441ad",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration-probes",
+    "command": [
+      "go",
+      "test",
+      "./internal/extseat",
+      "-json",
+      "-run",
+      "^TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG$",
+      "-count=3",
+      "-p",
+      "1",
+      "-timeout",
+      "10m"
+    ],
+    "start": "2026-11-20T14:52:33.580121+00:00",
+    "end": "2026-11-20T14:52:42.569713+00:00",
+    "rc": 0,
+    "sha256": "8040ca660456e74528594e053d6905dbfb67c5659e74a8c70dac2f35eaa32367",
+    "counts": {
+      "pass_all": 3,
+      "pass_top": 3
+    },
+    "failed": [],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {},
+    "skip_outputs": {}
+  },
+  {
+    "name": "LT-order-before-reuse-business",
+    "source": "6d94038baf5324b01ac14483312faae443c441ad",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration-probes",
+    "command": [
+      "go",
+      "test",
+      "./internal/extseat",
+      "-json",
+      "-run",
+      "^TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG$",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "10m"
+    ],
+    "start": "2026-11-20T14:52:43.543842+00:00",
+    "end": "2026-11-20T14:52:46.557828+00:00",
+    "rc": 1,
+    "sha256": "1ad1a53b528f9e1f173916730b3f7a229b90b6d0585421c544b50a4008391017",
+    "counts": {
+      "fail_all": 1,
+      "fail_top": 1
+    },
+    "failed": [
+      "TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG"
+    ],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [
+      " M internal/extseat/service.go"
+    ],
+    "failure_outputs": {
+      "TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG": [
+        "=== RUN   TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG\n",
+        "    consent_policy_pg_test.go:65: removed policy issued real seat/token: LT_DD_POLICY_AFTER_TENTATIVE_REUSE: generation=1 want=2 tokens=1 want2\n",
+        "--- FAIL: TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG (2.49s)\n"
+      ]
+    },
+    "skip_outputs": {}
+  },
+  {
+    "name": "LT-order-before-reuse-compile",
+    "source": "6d94038baf5324b01ac14483312faae443c441ad",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration-probes",
+    "command": [
+      "go",
+      "test",
+      "./internal/extseat",
+      "-run",
+      "^$",
+      "-p",
+      "1"
+    ],
+    "start": "2026-11-20T14:52:42.635625+00:00",
+    "end": "2026-11-20T14:52:43.497712+00:00",
+    "rc": 0,
+    "sha256": "5152d6396715ca382cbb92bf517176598c5f7a1f3136a58834fdcf23e98e194a",
+    "counts": {},
+    "failed": [],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [
+      " M internal/extseat/service.go"
+    ],
+    "failure_outputs": {},
+    "skip_outputs": {}
+  },
+  {
+    "name": "LT-order-before-reuse-restored-count3",
+    "source": "6d94038baf5324b01ac14483312faae443c441ad",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration-probes",
+    "command": [
+      "go",
+      "test",
+      "./internal/extseat",
+      "-json",
+      "-run",
+      "^TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG$",
+      "-count=3",
+      "-p",
+      "1",
+      "-timeout",
+      "10m"
+    ],
+    "start": "2026-11-20T14:52:46.605346+00:00",
+    "end": "2026-11-20T14:52:55.091037+00:00",
+    "rc": 0,
+    "sha256": "47411ba4069c751d5d38a5e1dc6033d784f771943d7ddb3fec3d576350634ae5",
+    "counts": {
+      "pass_all": 3,
+      "pass_top": 3
+    },
+    "failed": [],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {},
+    "skip_outputs": {}
+  },
+  {
+    "name": "LT-original-probe-before-repair",
+    "source": "35732fc9438237026c26ae4a3c061abed9c2d63d",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration",
+    "command": [
+      "go",
+      "test",
+      "./internal/extseat",
+      "-json",
+      "-run",
+      "^TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG$",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "10m"
+    ],
+    "start": "2026-11-20T14:39:39.411278+00:00",
+    "end": "2026-11-20T14:39:45.267786+00:00",
+    "rc": 1,
+    "sha256": "32d445cb4d378f316de0c631c652acf9051629aeb490c6bb63e7e5926ca06aa5",
+    "counts": {
+      "fail_all": 1,
+      "fail_top": 1
+    },
+    "failed": [
+      "TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG"
+    ],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {
+      "TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG": [
+        "=== RUN   TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG\n",
+        "    consent_policy_pg_test.go:70: policy check ran before tentative dedup/issuance work\n",
+        "--- FAIL: TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG (4.99s)\n"
+      ]
+    },
+    "skip_outputs": {}
+  },
+  {
+    "name": "N6-driver-locked-runtime",
+    "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-json",
+      "-run",
+      "^TestFailureNoticeDriverTurnEndToEnd$",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "20m"
+    ],
+    "start": "2026-11-20T15:29:57.144101+00:00",
+    "end": "2026-11-20T15:30:02.573308+00:00",
+    "rc": 0,
+    "sha256": "b88e15c097b118de4806988bbe121f0e8b426d7c1aaa7360895b0491e48b7e20",
+    "counts": {
+      "pass_all": 11,
+      "pass_top": 1
+    },
+    "failed": [],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {},
+    "skip_outputs": {}
+  },
+  {
+    "name": "ViewMentionRoute-count20",
+    "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-json",
+      "-run",
+      "^TestViewMentionRoute$",
+      "-count=20",
+      "-p",
+      "1",
+      "-timeout",
+      "30m"
+    ],
+    "start": "2026-11-20T15:28:48.257555+00:00",
+    "end": "2026-11-20T15:29:53.809764+00:00",
+    "rc": 0,
+    "sha256": "e5ba34ee072cdd62763b63c7c21e46e1a57568efc3eacd3fbc6be0ec6358972f",
+    "counts": {
+      "pass_all": 240,
+      "pass_top": 20
+    },
+    "failed": [],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {},
+    "skip_outputs": {}
+  },
+  {
+    "name": "browser-all-final",
+    "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration-browser",
+    "command": [
+      "python3",
+      "tools/run-browser-regressions.py",
+      "--receipt",
+      "/data/ai-dev-data/local-run-artifacts/coder56solzzc/r63-integration-20261120/browser-receipt-final.txt"
+    ],
+    "start": "2026-11-20T15:18:43.041145+00:00",
+    "end": "2026-11-20T15:35:54.418293+00:00",
+    "rc": 0,
+    "sha256": "4729b4575df1e0171d2efaec852a2dcf9c46235a82f2b8bff0b0da0d46ffb1d6",
+    "counts": {},
+    "failed": [],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {},
+    "skip_outputs": {}
+  },
+  {
+    "name": "browser-all",
+    "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration-browser",
+    "command": [
+      "python3",
+      "tools/run-browser-regressions.py",
+      "--receipt",
+      "/data/ai-dev-data/local-run-artifacts/coder56solzzc/r63-integration-20261120/browser-receipt.txt"
+    ],
+    "start": "2026-11-20T14:54:33.612523+00:00",
+    "end": "2026-11-20T15:12:39.417306+00:00",
+    "rc": 2,
+    "sha256": "2fe6fc1ca8b5202b62dda88585a33e738a5b44f02a9dc0a5e8095643120ad881",
+    "counts": {},
+    "failed": [],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {},
+    "skip_outputs": {}
+  },
+  {
+    "name": "cmd-full",
+    "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration",
+    "command": [
+      "go",
+      "test",
+      "./cmd/workpulse/...",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "60m"
+    ],
+    "start": "2026-11-20T14:54:33.523362+00:00",
+    "end": "2026-11-20T14:59:32.682158+00:00",
+    "rc": 0,
+    "sha256": "e1beae3d6523f60285ed959bedbee699dff156366ac576d93c28715dee88b817",
+    "counts": {
+      "pass_all": 291,
+      "pass_top": 183,
+      "skip_all": 7,
+      "skip_top": 7
+    },
+    "failed": [],
+    "skipped": [
+      "TestDCRAdditiveMigrationOldBinaryAndForward",
+      "TestNPSessionPG8To9AndR50BinaryCompatibility",
+      "TestR31OldBinarySchemaReadCompatibility",
+      "TestHLCFaultProcessMatrix",
+      "TestHLCBindFailure",
+      "TestHLCLoadMatrix",
+      "TestHLCS007Full"
+    ],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {},
+    "skip_outputs": {
+      "TestDCRAdditiveMigrationOldBinaryAndForward": [
+        "=== RUN   TestDCRAdditiveMigrationOldBinaryAndForward\n",
+        "    mcpgw_dcr_rollback_test.go:34: requires independently built frozen 4a349ee5 executable via DW_DCR_OLD_BINARY\n",
+        "--- SKIP: TestDCRAdditiveMigrationOldBinaryAndForward (0.00s)\n"
+      ],
+      "TestNPSessionPG8To9AndR50BinaryCompatibility": [
+        "=== RUN   TestNPSessionPG8To9AndR50BinaryCompatibility\n",
+        "    np_session_migration_binary_test.go:26: set independently built current and certified R50 binary paths\n",
+        "--- SKIP: TestNPSessionPG8To9AndR50BinaryCompatibility (0.00s)\n"
+      ],
+      "TestR31OldBinarySchemaReadCompatibility": [
+        "=== RUN   TestR31OldBinarySchemaReadCompatibility\n",
+        "    r31_rollback_compat_test.go:23: requires independently built R30 binary via R31_R30_BINARY\n",
+        "--- SKIP: TestR31OldBinarySchemaReadCompatibility (0.00s)\n"
+      ],
+      "TestHLCFaultProcessMatrix": [
+        "=== RUN   TestHLCFaultProcessMatrix\n",
+        "    shutdown_fault_process_test.go:94: isolated fault/watchdog runner tests/hlc/fault_matrix.py\n",
+        "--- SKIP: TestHLCFaultProcessMatrix (0.00s)\n"
+      ],
+      "TestHLCBindFailure": [
+        "=== RUN   TestHLCBindFailure\n",
+        "    shutdown_fault_process_test.go:329: isolated startup failure runner\n",
+        "--- SKIP: TestHLCBindFailure (0.00s)\n"
+      ],
+      "TestHLCLoadMatrix": [
+        "=== RUN   TestHLCLoadMatrix\n",
+        "    shutdown_load_test.go:563: isolated actual-process matrix: tests/hlc/process_matrix.py\n",
+        "--- SKIP: TestHLCLoadMatrix (0.00s)\n"
+      ],
+      "TestHLCS007Full": [
+        "=== RUN   TestHLCS007Full\n",
+        "    shutdown_mixed_fault_process_test.go:164: isolated full mixed fault: tests/hlc/s007_full.py\n",
+        "--- SKIP: TestHLCS007Full (0.00s)\n"
+      ]
+    }
+  },
+  {
+    "name": "extseat-full",
+    "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration",
+    "command": [
+      "go",
+      "test",
+      "./internal/extseat",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "60m"
+    ],
+    "start": "2026-11-20T15:02:41.713543+00:00",
+    "end": "2026-11-20T15:06:25.129784+00:00",
+    "rc": 0,
+    "sha256": "4abed73766c33335e6fb320ff0eaa359e08f566cae04459bb1fa08d43051363d",
+    "counts": {
+      "pass_all": 117,
+      "pass_top": 78
+    },
+    "failed": [],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {},
+    "skip_outputs": {}
+  },
+  {
+    "name": "extshared-full",
+    "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration",
+    "command": [
+      "go",
+      "test",
+      "./internal/extshared",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "60m"
+    ],
+    "start": "2026-11-20T15:06:25.175617+00:00",
+    "end": "2026-11-20T15:06:25.369812+00:00",
+    "rc": 0,
+    "sha256": "44206dd513fdd881013c1995146c5ce4e512f45a8815405e62fb6be881634573",
+    "counts": {
+      "pass_all": 11,
+      "pass_top": 11
+    },
+    "failed": [],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {},
+    "skip_outputs": {}
+  },
+  {
+    "name": "flood-control-base03",
+    "source": "03b248ba2a940ab4137da3ecb035b221c92bf7a0",
+    "worktree": "/data/ai-dev-data/wt-coder-c5-03-migrator-probes",
+    "command": [
+      "node",
+      "view-service/renderer-flood-stress-regression.js"
+    ],
+    "start": "2026-11-20T15:15:56.212068+00:00",
+    "end": "2026-11-20T15:16:45.522675+00:00",
+    "rc": 0,
+    "sha256": "4d620e72bdce742b1fb35f9e3af2035da16d3a7ee77fa279b851bc2cdbe42cac",
+    "counts": {},
+    "failed": [],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {},
+    "skip_outputs": {}
+  },
+  {
+    "name": "flood-control-integration",
+    "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration-browser",
+    "command": [
+      "node",
+      "view-service/renderer-flood-stress-regression.js"
+    ],
+    "start": "2026-11-20T15:16:45.599154+00:00",
+    "end": "2026-11-20T15:17:34.374209+00:00",
+    "rc": 0,
+    "sha256": "67a89b373a5721e9e4c10fff655907462d2b51999c96a54008e6886fac89ba48",
+    "counts": {},
+    "failed": [],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {},
+    "skip_outputs": {}
+  },
+  {
+    "name": "integration-preflight-count3",
+    "source": "7204b22453ba41dab3e11d1932f5c26483658c2b",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration",
+    "command": [
+      "go",
+      "test",
+      "./internal/store/migrate",
+      "./internal/store",
+      "./internal/extseat",
+      "./cmd/workpulse",
+      "-json",
+      "-run",
+      "TestMigrate|TestConsent0108|TestR63|TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG|TestEmptyDBHubEntryMigratesAndCreatesNoAccount",
+      "-count=3",
+      "-p",
+      "1",
+      "-timeout",
+      "20m"
+    ],
+    "start": "2026-11-20T14:41:01.827905+00:00",
+    "end": "2026-11-20T14:43:19.566018+00:00",
+    "rc": 1,
+    "sha256": "41b70f52025099ac9d170993117ef0bf3f3ea9d2c85b389ee02928cf8a65bdc1",
+    "counts": {
+      "pass_all": 81,
+      "pass_top": 57,
+      "fail_all": 6,
+      "fail_top": 3
+    },
+    "failed": [
+      "TestMigrate_DomainScopingOnRealLedger/既有_Hub_升级应用全部后续_Hub_迁移",
+      "TestMigrate_DomainScopingOnRealLedger",
+      "TestMigrate_DomainScopingOnRealLedger/既有_Hub_升级应用全部后续_Hub_迁移",
+      "TestMigrate_DomainScopingOnRealLedger",
+      "TestMigrate_DomainScopingOnRealLedger/既有_Hub_升级应用全部后续_Hub_迁移",
+      "TestMigrate_DomainScopingOnRealLedger"
+    ],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [
+      "?? docs/reviews/r63-integration-20261120/"
+    ],
+    "failure_outputs": {
+      "TestMigrate_DomainScopingOnRealLedger/既有_Hub_升级应用全部后续_Hub_迁移": [
+        "=== RUN   TestMigrate_DomainScopingOnRealLedger/既有_Hub_升级应用全部后续_Hub_迁移\n",
+        "    domains_test.go:323: 表清单动了：\n",
+        "        迁前 [audit_log np_agent np_enroll_application np_group np_group_member np_identity np_registration_code np_session np_user schema_migrations]\n",
+        "        迁后 [audit_log console_transport_slot g4_account_grant g4_account_login g4_account_pool g4_audit g4_backup g4_hosted_seat g4_lifecycle_job g4_node g4_node_access_grant g4_node_credential g4_quota g4_quota_notice g4_seat_event g4_team_key mcpgw_dcr_binding mcpgw_dcr_bucket mcpgw_dcr_client mcpgw_oauth np_agent np_agent_feishu_copy_outbox np_consent_target_audit np_consent_target_member np_consent_target_policy np_device_claim np_enroll_application np_external_principal np_extseat np_extseat_feishu_copy np_extseat_inbox np_extseat_outbox np_extseat_send_key np_extseat_token np_group np_group_member np_identity np_registration_code np_session np_temp_group np_temp_group_member np_temp_group_use np_user schema_migrations]\n",
+        "    domains_test.go:328: 账多了条目：迁前 [0001_core_baseline.sql 0100_identity_baseline.sql]、迁后 [0001_core_baseline.sql 0100_identity_baseline.sql 0101_group_communication.sql 0102_device_claim.sql 0103_agent_last_source_r31.sql 0104_np_session_created_at.sql 0105_extseat.sql 0106_tempgroup.sql 0107_mcpgw_oauth.sql 0108_extseat_short_name.sql 0110_extseat_expect_reply.sql 0111_extseat_feishu_copy.sql 0112_np_agent_display_name.sql 0113_extseat_groups.sql 0114_agent_feishu_summary_copy.sql 0115_mcpgw_dcr.sql 0116_extseat_dedup.sql 0117_live_consent_targets.sql 0200_hosted_r30_baseline.sql 0201_hosted_node_access_r31.sql 0300_console_transport_slot.sql]\n",
+        "--- FAIL: TestMigrate_DomainScopingOnRealLedger/既有_Hub_升级应用全部后续_Hub_迁移 (0.18s)\n",
+        "=== RUN   TestMigrate_DomainScopingOnRealLedger/既有_Hub_升级应用全部后续_Hub_迁移\n",
+        "    domains_test.go:323: 表清单动了：\n",
+        "        迁前 [audit_log np_agent np_enroll_application np_group np_group_member np_identity np_registration_code np_session np_user schema_migrations]\n",
+        "        迁后 [audit_log console_transport_slot g4_account_grant g4_account_login g4_account_pool g4_audit g4_backup g4_hosted_seat g4_lifecycle_job g4_node g4_node_access_grant g4_node_credential g4_quota g4_quota_notice g4_seat_event g4_team_key mcpgw_dcr_binding mcpgw_dcr_bucket mcpgw_dcr_client mcpgw_oauth np_agent np_agent_feishu_copy_outbox np_consent_target_audit np_consent_target_member np_consent_target_policy np_device_claim np_enroll_application np_external_principal np_extseat np_extseat_feishu_copy np_extseat_inbox np_extseat_outbox np_extseat_send_key np_extseat_token np_group np_group_member np_identity np_registration_code np_session np_temp_group np_temp_group_member np_temp_group_use np_user schema_migrations]\n",
+        "    domains_test.go:328: 账多了条目：迁前 [0001_core_baseline.sql 0100_identity_baseline.sql]、迁后 [0001_core_baseline.sql 0100_identity_baseline.sql 0101_group_communication.sql 0102_device_claim.sql 0103_agent_last_source_r31.sql 0104_np_session_created_at.sql 0105_extseat.sql 0106_tempgroup.sql 0107_mcpgw_oauth.sql 0108_extseat_short_name.sql 0110_extseat_expect_reply.sql 0111_extseat_feishu_copy.sql 0112_np_agent_display_name.sql 0113_extseat_groups.sql 0114_agent_feishu_summary_copy.sql 0115_mcpgw_dcr.sql 0116_extseat_dedup.sql 0117_live_consent_targets.sql 0200_hosted_r30_baseline.sql 0201_hosted_node_access_r31.sql 0300_console_transport_slot.sql]\n",
+        "--- FAIL: TestMigrate_DomainScopingOnRealLedger/既有_Hub_升级应用全部后续_Hub_迁移 (0.13s)\n",
+        "=== RUN   TestMigrate_DomainScopingOnRealLedger/既有_Hub_升级应用全部后续_Hub_迁移\n",
+        "    domains_test.go:323: 表清单动了：\n",
+        "        迁前 [audit_log np_agent np_enroll_application np_group np_group_member np_identity np_registration_code np_session np_user schema_migrations]\n",
+        "        迁后 [audit_log console_transport_slot g4_account_grant g4_account_login g4_account_pool g4_audit g4_backup g4_hosted_seat g4_lifecycle_job g4_node g4_node_access_grant g4_node_credential g4_quota g4_quota_notice g4_seat_event g4_team_key mcpgw_dcr_binding mcpgw_dcr_bucket mcpgw_dcr_client mcpgw_oauth np_agent np_agent_feishu_copy_outbox np_consent_target_audit np_consent_target_member np_consent_target_policy np_device_claim np_enroll_application np_external_principal np_extseat np_extseat_feishu_copy np_extseat_inbox np_extseat_outbox np_extseat_send_key np_extseat_token np_group np_group_member np_identity np_registration_code np_session np_temp_group np_temp_group_member np_temp_group_use np_user schema_migrations]\n",
+        "    domains_test.go:328: 账多了条目：迁前 [0001_core_baseline.sql 0100_identity_baseline.sql]、迁后 [0001_core_baseline.sql 0100_identity_baseline.sql 0101_group_communication.sql 0102_device_claim.sql 0103_agent_last_source_r31.sql 0104_np_session_created_at.sql 0105_extseat.sql 0106_tempgroup.sql 0107_mcpgw_oauth.sql 0108_extseat_short_name.sql 0110_extseat_expect_reply.sql 0111_extseat_feishu_copy.sql 0112_np_agent_display_name.sql 0113_extseat_groups.sql 0114_agent_feishu_summary_copy.sql 0115_mcpgw_dcr.sql 0116_extseat_dedup.sql 0117_live_consent_targets.sql 0200_hosted_r30_baseline.sql 0201_hosted_node_access_r31.sql 0300_console_transport_slot.sql]\n",
+        "--- FAIL: TestMigrate_DomainScopingOnRealLedger/既有_Hub_升级应用全部后续_Hub_迁移 (0.14s)\n"
+      ],
+      "TestMigrate_DomainScopingOnRealLedger": [
+        "=== RUN   TestMigrate_DomainScopingOnRealLedger\n",
+        "--- FAIL: TestMigrate_DomainScopingOnRealLedger (4.10s)\n",
+        "=== RUN   TestMigrate_DomainScopingOnRealLedger\n",
+        "--- FAIL: TestMigrate_DomainScopingOnRealLedger (3.79s)\n",
+        "=== RUN   TestMigrate_DomainScopingOnRealLedger\n",
+        "--- FAIL: TestMigrate_DomainScopingOnRealLedger (3.59s)\n"
+      ]
+    },
+    "skip_outputs": {}
+  },
+  {
+    "name": "m8-full-r1",
+    "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "60m"
+    ],
+    "start": "2026-11-20T14:54:33.523498+00:00",
+    "end": "2026-11-20T15:02:13.749529+00:00",
+    "rc": 0,
+    "sha256": "8e49e7e44de3acf6289b16c504dbd2118f574312e34ab1655e98ba4da69b967f",
+    "counts": {
+      "pass_all": 1714,
+      "pass_top": 1022,
+      "skip_all": 29,
+      "skip_top": 11
+    },
+    "failed": [],
+    "skipped": [
+      "TestChangeEvidenceConsoleBrowser",
+      "TestMuxProductHTTP1EightSeats",
+      "TestConsolePlatformPayloadDump",
+      "TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel",
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude",
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex",
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist",
+      "TestDeliveryACKActualCLICancelAtomicBoundary/claude",
+      "TestDeliveryACKActualCLICancelAtomicBoundary/codex",
+      "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude",
+      "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex",
+      "TestDeliveryACKActualCLILateWireTerminal",
+      "TestFailureNoticeDriverTurnEndToEnd",
+      "TestGroupReplyMCP",
+      "TestHelperSelfUpdateEndToEnd/install_restart_confirm",
+      "TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory",
+      "TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason",
+      "TestHelper0232MixedVersionEndToEnd",
+      "TestEnvelopeReadTimeoutEnvironmentChild",
+      "TestSessionHistoryTwentyAgentPublishP99",
+      "TestSpecMCPEndToEnd"
+    ],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {},
+    "skip_outputs": {
+      "TestChangeEvidenceConsoleBrowser": [
+        "=== RUN   TestChangeEvidenceConsoleBrowser\n",
+        "    console_change_evidence_test.go:186: set CHANGEFLOW_PLAYWRIGHT to installed Playwright for Chrome integration\n",
+        "--- SKIP: TestChangeEvidenceConsoleBrowser (0.00s)\n"
+      ],
+      "TestMuxProductHTTP1EightSeats": [
+        "=== RUN   TestMuxProductHTTP1EightSeats\n",
+        "    console_mux_product_test.go:34: set MUX_PUPPETEER to installed puppeteer-core for actual Chrome product integration\n",
+        "--- SKIP: TestMuxProductHTTP1EightSeats (0.00s)\n"
+      ],
+      "TestConsolePlatformPayloadDump": [
+        "=== RUN   TestConsolePlatformPayloadDump\n",
+        "    console_platform_agentgroups_test.go:134: 仅在浏览器闸取真载荷时运行(设 DW_CONSOLE_PLATFORM_PAYLOAD_OUT)\n",
+        "--- SKIP: TestConsolePlatformPayloadDump (0.00s)\n"
+      ],
+      "TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel": [
+        "=== RUN   TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel\n",
+        "    console_task_board_page_test.go:122: K13 deferred: task case record model does not exist, so started state cannot be derived mechanically\n",
+        "--- SKIP: TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel (0.00s)\n"
+      ],
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude": [
+        "=== RUN   TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude\n",
+        "2026/11/20 14:57:00 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 14:57:00 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude (0.18s)\n"
+      ],
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex": [
+        "=== RUN   TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex\n",
+        "2026/11/20 14:57:00 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 14:57:00 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex (0.20s)\n"
+      ],
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit": [
+        "=== RUN   TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit\n",
+        "2026/11/20 14:57:00 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 14:57:00 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit (0.18s)\n"
+      ],
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected": [
+        "=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected\n",
+        "2026/11/20 14:57:00 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 14:57:00 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected (0.20s)\n"
+      ],
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm": [
+        "=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm\n",
+        "2026/11/20 14:57:00 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 14:57:00 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm (0.21s)\n"
+      ],
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected": [
+        "=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected\n",
+        "2026/11/20 14:57:01 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 14:57:01 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected (0.19s)\n"
+      ],
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm": [
+        "=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm\n",
+        "2026/11/20 14:57:01 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 14:57:01 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm (0.18s)\n"
+      ],
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread": [
+        "=== RUN   TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread\n",
+        "2026/11/20 14:57:01 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 14:57:01 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread (0.20s)\n"
+      ],
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist": [
+        "=== RUN   TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist\n",
+        "2026/11/20 14:57:01 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 14:57:01 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist (0.21s)\n"
+      ],
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread": [
+        "=== RUN   TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread\n",
+        "2026/11/20 14:57:01 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 14:57:01 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread (0.20s)\n"
+      ],
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist": [
+        "=== RUN   TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist\n",
+        "2026/11/20 14:57:02 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 14:57:02 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist (0.19s)\n"
+      ],
+      "TestDeliveryACKActualCLICancelAtomicBoundary/claude": [
+        "=== RUN   TestDeliveryACKActualCLICancelAtomicBoundary/claude\n",
+        "2026/11/20 14:57:02 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 14:57:02 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:592: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLICancelAtomicBoundary/claude (0.18s)\n"
+      ],
+      "TestDeliveryACKActualCLICancelAtomicBoundary/codex": [
+        "=== RUN   TestDeliveryACKActualCLICancelAtomicBoundary/codex\n",
+        "2026/11/20 14:57:02 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 14:57:02 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:592: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLICancelAtomicBoundary/codex (0.18s)\n"
+      ],
+      "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude": [
+        "=== RUN   TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude\n",
+        "2026/11/20 14:57:02 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 14:57:02 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:675: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude (0.30s)\n"
+      ],
+      "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex": [
+        "=== RUN   TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex\n",
+        "2026/11/20 14:57:02 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 14:57:02 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:675: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex (0.32s)\n"
+      ],
+      "TestDeliveryACKActualCLILateWireTerminal": [
+        "=== RUN   TestDeliveryACKActualCLILateWireTerminal\n",
+        "2026/11/20 14:57:03 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 14:57:03 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:733: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLILateWireTerminal (0.21s)\n"
+      ],
+      "TestFailureNoticeDriverTurnEndToEnd": [
+        "=== RUN   TestFailureNoticeDriverTurnEndToEnd\n",
+        "    failure_notice_driver_e2e_test.go:24: set DW_FAILURE_NOTICE_PYTHON to locked helper runtime\n",
+        "--- SKIP: TestFailureNoticeDriverTurnEndToEnd (0.00s)\n"
+      ],
+      "TestGroupReplyMCP": [
+        "=== RUN   TestGroupReplyMCP\n",
+        "    group_reply_test.go:104: requires locked helper Python; set DW_SPEC_E2E_PYTHON\n",
+        "--- SKIP: TestGroupReplyMCP (0.00s)\n"
+      ],
+      "TestHelperSelfUpdateEndToEnd/install_restart_confirm": [
+        "=== RUN   TestHelperSelfUpdateEndToEnd/install_restart_confirm\n",
+        "    helper_update_e2e_test.go:75: set DW_HELPER_E2E_PYTHON to locked helper runtime Python\n",
+        "--- SKIP: TestHelperSelfUpdateEndToEnd/install_restart_confirm (0.00s)\n"
+      ],
+      "TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory": [
+        "=== RUN   TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory\n",
+        "    helper_update_e2e_test.go:75: set DW_HELPER_E2E_PYTHON to locked helper runtime Python\n",
+        "--- SKIP: TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory (0.00s)\n"
+      ],
+      "TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason": [
+        "=== RUN   TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason\n",
+        "    helper_update_e2e_test.go:75: set DW_HELPER_E2E_PYTHON to locked helper runtime Python\n",
+        "--- SKIP: TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason (0.00s)\n"
+      ],
+      "TestHelper0232MixedVersionEndToEnd": [
+        "=== RUN   TestHelper0232MixedVersionEndToEnd\n",
+        "    helper_update_e2e_test.go:55: explicit immutable release pins required\n",
+        "--- SKIP: TestHelper0232MixedVersionEndToEnd (0.00s)\n"
+      ],
+      "TestEnvelopeReadTimeoutEnvironmentChild": [
+        "=== RUN   TestEnvelopeReadTimeoutEnvironmentChild\n",
+        "    hub_timeout_contract_test.go:50: subprocess probe only\n",
+        "--- SKIP: TestEnvelopeReadTimeoutEnvironmentChild (0.00s)\n"
+      ],
+      "TestSessionHistoryTwentyAgentPublishP99": [
+        "=== RUN   TestSessionHistoryTwentyAgentPublishP99\n",
+        "    session_history_test.go:520: set DW_SESSION_HISTORY_PERF=1 for isolated 20-agent latency gate\n",
+        "--- SKIP: TestSessionHistoryTwentyAgentPublishP99 (0.00s)\n"
+      ],
+      "TestSpecMCPEndToEnd": [
+        "=== RUN   TestSpecMCPEndToEnd\n",
+        "    spec_mcp_e2e_test.go:211: set DW_SPEC_E2E_PYTHON for actual helper/MCP subprocesses\n",
+        "--- SKIP: TestSpecMCPEndToEnd (0.00s)\n"
+      ]
+    }
+  },
+  {
+    "name": "m8-full-r2",
+    "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "60m"
+    ],
+    "start": "2026-11-20T15:02:13.804734+00:00",
+    "end": "2026-11-20T15:09:15.401971+00:00",
+    "rc": 0,
+    "sha256": "fb1e42485e9c418dedf0dec052962b5e97f25f0dcc26039fe37e28c68007356c",
+    "counts": {
+      "pass_all": 1714,
+      "pass_top": 1022,
+      "skip_all": 29,
+      "skip_top": 11
+    },
+    "failed": [],
+    "skipped": [
+      "TestChangeEvidenceConsoleBrowser",
+      "TestMuxProductHTTP1EightSeats",
+      "TestConsolePlatformPayloadDump",
+      "TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel",
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude",
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex",
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist",
+      "TestDeliveryACKActualCLICancelAtomicBoundary/claude",
+      "TestDeliveryACKActualCLICancelAtomicBoundary/codex",
+      "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude",
+      "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex",
+      "TestDeliveryACKActualCLILateWireTerminal",
+      "TestFailureNoticeDriverTurnEndToEnd",
+      "TestGroupReplyMCP",
+      "TestHelperSelfUpdateEndToEnd/install_restart_confirm",
+      "TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory",
+      "TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason",
+      "TestHelper0232MixedVersionEndToEnd",
+      "TestEnvelopeReadTimeoutEnvironmentChild",
+      "TestSessionHistoryTwentyAgentPublishP99",
+      "TestSpecMCPEndToEnd"
+    ],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {},
+    "skip_outputs": {
+      "TestChangeEvidenceConsoleBrowser": [
+        "=== RUN   TestChangeEvidenceConsoleBrowser\n",
+        "    console_change_evidence_test.go:186: set CHANGEFLOW_PLAYWRIGHT to installed Playwright for Chrome integration\n",
+        "--- SKIP: TestChangeEvidenceConsoleBrowser (0.00s)\n"
+      ],
+      "TestMuxProductHTTP1EightSeats": [
+        "=== RUN   TestMuxProductHTTP1EightSeats\n",
+        "    console_mux_product_test.go:34: set MUX_PUPPETEER to installed puppeteer-core for actual Chrome product integration\n",
+        "--- SKIP: TestMuxProductHTTP1EightSeats (0.00s)\n"
+      ],
+      "TestConsolePlatformPayloadDump": [
+        "=== RUN   TestConsolePlatformPayloadDump\n",
+        "    console_platform_agentgroups_test.go:134: 仅在浏览器闸取真载荷时运行(设 DW_CONSOLE_PLATFORM_PAYLOAD_OUT)\n",
+        "--- SKIP: TestConsolePlatformPayloadDump (0.00s)\n"
+      ],
+      "TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel": [
+        "=== RUN   TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel\n",
+        "    console_task_board_page_test.go:122: K13 deferred: task case record model does not exist, so started state cannot be derived mechanically\n",
+        "--- SKIP: TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel (0.00s)\n"
+      ],
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude": [
+        "=== RUN   TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude\n",
+        "2026/11/20 15:03:54 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:03:54 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude (0.19s)\n"
+      ],
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex": [
+        "=== RUN   TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex\n",
+        "2026/11/20 15:03:54 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:03:54 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex (0.18s)\n"
+      ],
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit": [
+        "=== RUN   TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit\n",
+        "2026/11/20 15:03:54 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:03:54 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit (0.18s)\n"
+      ],
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected": [
+        "=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected\n",
+        "2026/11/20 15:03:54 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:03:54 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected (0.18s)\n"
+      ],
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm": [
+        "=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm\n",
+        "2026/11/20 15:03:54 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:03:54 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected": [
+        "=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected\n",
+        "2026/11/20 15:03:54 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:03:54 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected (0.19s)\n"
+      ],
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm": [
+        "=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm\n",
+        "2026/11/20 15:03:55 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:03:55 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm (0.20s)\n"
+      ],
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread": [
+        "=== RUN   TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread\n",
+        "2026/11/20 15:03:55 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:03:55 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread (0.20s)\n"
+      ],
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist": [
+        "=== RUN   TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist\n",
+        "2026/11/20 15:03:55 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:03:55 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist (0.22s)\n"
+      ],
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread": [
+        "=== RUN   TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread\n",
+        "2026/11/20 15:03:55 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:03:55 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread (0.20s)\n"
+      ],
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist": [
+        "=== RUN   TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist\n",
+        "2026/11/20 15:03:55 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:03:55 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist (0.18s)\n"
+      ],
+      "TestDeliveryACKActualCLICancelAtomicBoundary/claude": [
+        "=== RUN   TestDeliveryACKActualCLICancelAtomicBoundary/claude\n",
+        "2026/11/20 15:03:56 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:03:56 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:592: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLICancelAtomicBoundary/claude (0.19s)\n"
+      ],
+      "TestDeliveryACKActualCLICancelAtomicBoundary/codex": [
+        "=== RUN   TestDeliveryACKActualCLICancelAtomicBoundary/codex\n",
+        "2026/11/20 15:03:56 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:03:56 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:592: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLICancelAtomicBoundary/codex (0.18s)\n"
+      ],
+      "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude": [
+        "=== RUN   TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude\n",
+        "2026/11/20 15:03:56 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:03:56 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:675: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude (0.30s)\n"
+      ],
+      "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex": [
+        "=== RUN   TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex\n",
+        "2026/11/20 15:03:56 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:03:56 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:675: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex (0.31s)\n"
+      ],
+      "TestDeliveryACKActualCLILateWireTerminal": [
+        "=== RUN   TestDeliveryACKActualCLILateWireTerminal\n",
+        "2026/11/20 15:03:57 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:03:57 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:733: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLILateWireTerminal (0.20s)\n"
+      ],
+      "TestFailureNoticeDriverTurnEndToEnd": [
+        "=== RUN   TestFailureNoticeDriverTurnEndToEnd\n",
+        "    failure_notice_driver_e2e_test.go:24: set DW_FAILURE_NOTICE_PYTHON to locked helper runtime\n",
+        "--- SKIP: TestFailureNoticeDriverTurnEndToEnd (0.00s)\n"
+      ],
+      "TestGroupReplyMCP": [
+        "=== RUN   TestGroupReplyMCP\n",
+        "    group_reply_test.go:104: requires locked helper Python; set DW_SPEC_E2E_PYTHON\n",
+        "--- SKIP: TestGroupReplyMCP (0.00s)\n"
+      ],
+      "TestHelperSelfUpdateEndToEnd/install_restart_confirm": [
+        "=== RUN   TestHelperSelfUpdateEndToEnd/install_restart_confirm\n",
+        "    helper_update_e2e_test.go:75: set DW_HELPER_E2E_PYTHON to locked helper runtime Python\n",
+        "--- SKIP: TestHelperSelfUpdateEndToEnd/install_restart_confirm (0.00s)\n"
+      ],
+      "TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory": [
+        "=== RUN   TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory\n",
+        "    helper_update_e2e_test.go:75: set DW_HELPER_E2E_PYTHON to locked helper runtime Python\n",
+        "--- SKIP: TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory (0.00s)\n"
+      ],
+      "TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason": [
+        "=== RUN   TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason\n",
+        "    helper_update_e2e_test.go:75: set DW_HELPER_E2E_PYTHON to locked helper runtime Python\n",
+        "--- SKIP: TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason (0.00s)\n"
+      ],
+      "TestHelper0232MixedVersionEndToEnd": [
+        "=== RUN   TestHelper0232MixedVersionEndToEnd\n",
+        "    helper_update_e2e_test.go:55: explicit immutable release pins required\n",
+        "--- SKIP: TestHelper0232MixedVersionEndToEnd (0.00s)\n"
+      ],
+      "TestEnvelopeReadTimeoutEnvironmentChild": [
+        "=== RUN   TestEnvelopeReadTimeoutEnvironmentChild\n",
+        "    hub_timeout_contract_test.go:50: subprocess probe only\n",
+        "--- SKIP: TestEnvelopeReadTimeoutEnvironmentChild (0.00s)\n"
+      ],
+      "TestSessionHistoryTwentyAgentPublishP99": [
+        "=== RUN   TestSessionHistoryTwentyAgentPublishP99\n",
+        "    session_history_test.go:520: set DW_SESSION_HISTORY_PERF=1 for isolated 20-agent latency gate\n",
+        "--- SKIP: TestSessionHistoryTwentyAgentPublishP99 (0.00s)\n"
+      ],
+      "TestSpecMCPEndToEnd": [
+        "=== RUN   TestSpecMCPEndToEnd\n",
+        "    spec_mcp_e2e_test.go:211: set DW_SPEC_E2E_PYTHON for actual helper/MCP subprocesses\n",
+        "--- SKIP: TestSpecMCPEndToEnd (0.00s)\n"
+      ]
+    }
+  },
+  {
+    "name": "m8-full-r3",
+    "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "60m"
+    ],
+    "start": "2026-11-20T15:09:15.451820+00:00",
+    "end": "2026-11-20T15:15:48.688676+00:00",
+    "rc": 0,
+    "sha256": "492be185106a9e14eedcdc2a4781fbc9739ce615c5708d09a6aaa7ab74306a72",
+    "counts": {
+      "pass_all": 1714,
+      "pass_top": 1022,
+      "skip_all": 29,
+      "skip_top": 11
+    },
+    "failed": [],
+    "skipped": [
+      "TestChangeEvidenceConsoleBrowser",
+      "TestMuxProductHTTP1EightSeats",
+      "TestConsolePlatformPayloadDump",
+      "TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel",
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude",
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex",
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist",
+      "TestDeliveryACKActualCLICancelAtomicBoundary/claude",
+      "TestDeliveryACKActualCLICancelAtomicBoundary/codex",
+      "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude",
+      "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex",
+      "TestDeliveryACKActualCLILateWireTerminal",
+      "TestFailureNoticeDriverTurnEndToEnd",
+      "TestGroupReplyMCP",
+      "TestHelperSelfUpdateEndToEnd/install_restart_confirm",
+      "TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory",
+      "TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason",
+      "TestHelper0232MixedVersionEndToEnd",
+      "TestEnvelopeReadTimeoutEnvironmentChild",
+      "TestSessionHistoryTwentyAgentPublishP99",
+      "TestSpecMCPEndToEnd"
+    ],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {},
+    "skip_outputs": {
+      "TestChangeEvidenceConsoleBrowser": [
+        "=== RUN   TestChangeEvidenceConsoleBrowser\n",
+        "    console_change_evidence_test.go:186: set CHANGEFLOW_PLAYWRIGHT to installed Playwright for Chrome integration\n",
+        "--- SKIP: TestChangeEvidenceConsoleBrowser (0.00s)\n"
+      ],
+      "TestMuxProductHTTP1EightSeats": [
+        "=== RUN   TestMuxProductHTTP1EightSeats\n",
+        "    console_mux_product_test.go:34: set MUX_PUPPETEER to installed puppeteer-core for actual Chrome product integration\n",
+        "--- SKIP: TestMuxProductHTTP1EightSeats (0.00s)\n"
+      ],
+      "TestConsolePlatformPayloadDump": [
+        "=== RUN   TestConsolePlatformPayloadDump\n",
+        "    console_platform_agentgroups_test.go:134: 仅在浏览器闸取真载荷时运行(设 DW_CONSOLE_PLATFORM_PAYLOAD_OUT)\n",
+        "--- SKIP: TestConsolePlatformPayloadDump (0.00s)\n"
+      ],
+      "TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel": [
+        "=== RUN   TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel\n",
+        "    console_task_board_page_test.go:122: K13 deferred: task case record model does not exist, so started state cannot be derived mechanically\n",
+        "--- SKIP: TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel (0.00s)\n"
+      ],
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude": [
+        "=== RUN   TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude\n",
+        "2026/11/20 15:10:44 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:10:44 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex": [
+        "=== RUN   TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex\n",
+        "2026/11/20 15:10:44 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:10:44 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit": [
+        "=== RUN   TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit\n",
+        "2026/11/20 15:10:44 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:10:44 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected": [
+        "=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected\n",
+        "2026/11/20 15:10:45 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:10:45 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm": [
+        "=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm\n",
+        "2026/11/20 15:10:45 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:10:45 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected": [
+        "=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected\n",
+        "2026/11/20 15:10:45 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:10:45 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm": [
+        "=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm\n",
+        "2026/11/20 15:10:45 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:10:45 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm (0.18s)\n"
+      ],
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread": [
+        "=== RUN   TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread\n",
+        "2026/11/20 15:10:45 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:10:45 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist": [
+        "=== RUN   TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist\n",
+        "2026/11/20 15:10:45 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:10:45 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist (0.18s)\n"
+      ],
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread": [
+        "=== RUN   TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread\n",
+        "2026/11/20 15:10:46 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:10:46 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist": [
+        "=== RUN   TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist\n",
+        "2026/11/20 15:10:46 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:10:46 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLICancelAtomicBoundary/claude": [
+        "=== RUN   TestDeliveryACKActualCLICancelAtomicBoundary/claude\n",
+        "2026/11/20 15:10:46 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:10:46 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:592: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLICancelAtomicBoundary/claude (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLICancelAtomicBoundary/codex": [
+        "=== RUN   TestDeliveryACKActualCLICancelAtomicBoundary/codex\n",
+        "2026/11/20 15:10:46 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:10:46 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:592: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLICancelAtomicBoundary/codex (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude": [
+        "=== RUN   TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude\n",
+        "2026/11/20 15:10:46 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:10:46 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:675: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude (0.27s)\n"
+      ],
+      "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex": [
+        "=== RUN   TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex\n",
+        "2026/11/20 15:10:47 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:10:47 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:675: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex (0.28s)\n"
+      ],
+      "TestDeliveryACKActualCLILateWireTerminal": [
+        "=== RUN   TestDeliveryACKActualCLILateWireTerminal\n",
+        "2026/11/20 15:10:47 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:10:47 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:733: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLILateWireTerminal (0.17s)\n"
+      ],
+      "TestFailureNoticeDriverTurnEndToEnd": [
+        "=== RUN   TestFailureNoticeDriverTurnEndToEnd\n",
+        "    failure_notice_driver_e2e_test.go:24: set DW_FAILURE_NOTICE_PYTHON to locked helper runtime\n",
+        "--- SKIP: TestFailureNoticeDriverTurnEndToEnd (0.00s)\n"
+      ],
+      "TestGroupReplyMCP": [
+        "=== RUN   TestGroupReplyMCP\n",
+        "    group_reply_test.go:104: requires locked helper Python; set DW_SPEC_E2E_PYTHON\n",
+        "--- SKIP: TestGroupReplyMCP (0.00s)\n"
+      ],
+      "TestHelperSelfUpdateEndToEnd/install_restart_confirm": [
+        "=== RUN   TestHelperSelfUpdateEndToEnd/install_restart_confirm\n",
+        "    helper_update_e2e_test.go:75: set DW_HELPER_E2E_PYTHON to locked helper runtime Python\n",
+        "--- SKIP: TestHelperSelfUpdateEndToEnd/install_restart_confirm (0.00s)\n"
+      ],
+      "TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory": [
+        "=== RUN   TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory\n",
+        "    helper_update_e2e_test.go:75: set DW_HELPER_E2E_PYTHON to locked helper runtime Python\n",
+        "--- SKIP: TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory (0.00s)\n"
+      ],
+      "TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason": [
+        "=== RUN   TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason\n",
+        "    helper_update_e2e_test.go:75: set DW_HELPER_E2E_PYTHON to locked helper runtime Python\n",
+        "--- SKIP: TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason (0.00s)\n"
+      ],
+      "TestHelper0232MixedVersionEndToEnd": [
+        "=== RUN   TestHelper0232MixedVersionEndToEnd\n",
+        "    helper_update_e2e_test.go:55: explicit immutable release pins required\n",
+        "--- SKIP: TestHelper0232MixedVersionEndToEnd (0.00s)\n"
+      ],
+      "TestEnvelopeReadTimeoutEnvironmentChild": [
+        "=== RUN   TestEnvelopeReadTimeoutEnvironmentChild\n",
+        "    hub_timeout_contract_test.go:50: subprocess probe only\n",
+        "--- SKIP: TestEnvelopeReadTimeoutEnvironmentChild (0.00s)\n"
+      ],
+      "TestSessionHistoryTwentyAgentPublishP99": [
+        "=== RUN   TestSessionHistoryTwentyAgentPublishP99\n",
+        "    session_history_test.go:520: set DW_SESSION_HISTORY_PERF=1 for isolated 20-agent latency gate\n",
+        "--- SKIP: TestSessionHistoryTwentyAgentPublishP99 (0.00s)\n"
+      ],
+      "TestSpecMCPEndToEnd": [
+        "=== RUN   TestSpecMCPEndToEnd\n",
+        "    spec_mcp_e2e_test.go:211: set DW_SPEC_E2E_PYTHON for actual helper/MCP subprocesses\n",
+        "--- SKIP: TestSpecMCPEndToEnd (0.00s)\n"
+      ]
+    }
+  },
+  {
+    "name": "m8-full-r4",
+    "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "60m"
+    ],
+    "start": "2026-11-20T15:15:48.739466+00:00",
+    "end": "2026-11-20T15:22:18.675902+00:00",
+    "rc": 0,
+    "sha256": "ab4e80fc573abfcd3bbbdbb35a62a3c001a1f4f2d9a1b479db93d93b2cece781",
+    "counts": {
+      "pass_all": 1714,
+      "pass_top": 1022,
+      "skip_all": 29,
+      "skip_top": 11
+    },
+    "failed": [],
+    "skipped": [
+      "TestChangeEvidenceConsoleBrowser",
+      "TestMuxProductHTTP1EightSeats",
+      "TestConsolePlatformPayloadDump",
+      "TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel",
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude",
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex",
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist",
+      "TestDeliveryACKActualCLICancelAtomicBoundary/claude",
+      "TestDeliveryACKActualCLICancelAtomicBoundary/codex",
+      "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude",
+      "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex",
+      "TestDeliveryACKActualCLILateWireTerminal",
+      "TestFailureNoticeDriverTurnEndToEnd",
+      "TestGroupReplyMCP",
+      "TestHelperSelfUpdateEndToEnd/install_restart_confirm",
+      "TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory",
+      "TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason",
+      "TestHelper0232MixedVersionEndToEnd",
+      "TestEnvelopeReadTimeoutEnvironmentChild",
+      "TestSessionHistoryTwentyAgentPublishP99",
+      "TestSpecMCPEndToEnd"
+    ],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {},
+    "skip_outputs": {
+      "TestChangeEvidenceConsoleBrowser": [
+        "=== RUN   TestChangeEvidenceConsoleBrowser\n",
+        "    console_change_evidence_test.go:186: set CHANGEFLOW_PLAYWRIGHT to installed Playwright for Chrome integration\n",
+        "--- SKIP: TestChangeEvidenceConsoleBrowser (0.00s)\n"
+      ],
+      "TestMuxProductHTTP1EightSeats": [
+        "=== RUN   TestMuxProductHTTP1EightSeats\n",
+        "    console_mux_product_test.go:34: set MUX_PUPPETEER to installed puppeteer-core for actual Chrome product integration\n",
+        "--- SKIP: TestMuxProductHTTP1EightSeats (0.00s)\n"
+      ],
+      "TestConsolePlatformPayloadDump": [
+        "=== RUN   TestConsolePlatformPayloadDump\n",
+        "    console_platform_agentgroups_test.go:134: 仅在浏览器闸取真载荷时运行(设 DW_CONSOLE_PLATFORM_PAYLOAD_OUT)\n",
+        "--- SKIP: TestConsolePlatformPayloadDump (0.00s)\n"
+      ],
+      "TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel": [
+        "=== RUN   TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel\n",
+        "    console_task_board_page_test.go:122: K13 deferred: task case record model does not exist, so started state cannot be derived mechanically\n",
+        "--- SKIP: TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel (0.00s)\n"
+      ],
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude": [
+        "=== RUN   TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude\n",
+        "2026/11/20 15:17:16 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:17:16 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude (0.18s)\n"
+      ],
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex": [
+        "=== RUN   TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex\n",
+        "2026/11/20 15:17:16 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:17:16 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex (0.19s)\n"
+      ],
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit": [
+        "=== RUN   TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit\n",
+        "2026/11/20 15:17:16 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:17:16 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected": [
+        "=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected\n",
+        "2026/11/20 15:17:17 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:17:17 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected (0.19s)\n"
+      ],
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm": [
+        "=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm\n",
+        "2026/11/20 15:17:17 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:17:17 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm (0.18s)\n"
+      ],
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected": [
+        "=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected\n",
+        "2026/11/20 15:17:17 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:17:17 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm": [
+        "=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm\n",
+        "2026/11/20 15:17:17 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:17:17 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm (0.18s)\n"
+      ],
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread": [
+        "=== RUN   TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread\n",
+        "2026/11/20 15:17:17 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:17:17 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist": [
+        "=== RUN   TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist\n",
+        "2026/11/20 15:17:17 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:17:17 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread": [
+        "=== RUN   TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread\n",
+        "2026/11/20 15:17:18 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:17:18 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist": [
+        "=== RUN   TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist\n",
+        "2026/11/20 15:17:18 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:17:18 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLICancelAtomicBoundary/claude": [
+        "=== RUN   TestDeliveryACKActualCLICancelAtomicBoundary/claude\n",
+        "2026/11/20 15:17:18 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:17:18 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:592: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLICancelAtomicBoundary/claude (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLICancelAtomicBoundary/codex": [
+        "=== RUN   TestDeliveryACKActualCLICancelAtomicBoundary/codex\n",
+        "2026/11/20 15:17:18 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:17:18 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:592: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLICancelAtomicBoundary/codex (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude": [
+        "=== RUN   TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude\n",
+        "2026/11/20 15:17:18 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:17:18 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:675: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude (0.27s)\n"
+      ],
+      "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex": [
+        "=== RUN   TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex\n",
+        "2026/11/20 15:17:19 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:17:19 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:675: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex (0.28s)\n"
+      ],
+      "TestDeliveryACKActualCLILateWireTerminal": [
+        "=== RUN   TestDeliveryACKActualCLILateWireTerminal\n",
+        "2026/11/20 15:17:19 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:17:19 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:733: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLILateWireTerminal (0.17s)\n"
+      ],
+      "TestFailureNoticeDriverTurnEndToEnd": [
+        "=== RUN   TestFailureNoticeDriverTurnEndToEnd\n",
+        "    failure_notice_driver_e2e_test.go:24: set DW_FAILURE_NOTICE_PYTHON to locked helper runtime\n",
+        "--- SKIP: TestFailureNoticeDriverTurnEndToEnd (0.00s)\n"
+      ],
+      "TestGroupReplyMCP": [
+        "=== RUN   TestGroupReplyMCP\n",
+        "    group_reply_test.go:104: requires locked helper Python; set DW_SPEC_E2E_PYTHON\n",
+        "--- SKIP: TestGroupReplyMCP (0.00s)\n"
+      ],
+      "TestHelperSelfUpdateEndToEnd/install_restart_confirm": [
+        "=== RUN   TestHelperSelfUpdateEndToEnd/install_restart_confirm\n",
+        "    helper_update_e2e_test.go:75: set DW_HELPER_E2E_PYTHON to locked helper runtime Python\n",
+        "--- SKIP: TestHelperSelfUpdateEndToEnd/install_restart_confirm (0.00s)\n"
+      ],
+      "TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory": [
+        "=== RUN   TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory\n",
+        "    helper_update_e2e_test.go:75: set DW_HELPER_E2E_PYTHON to locked helper runtime Python\n",
+        "--- SKIP: TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory (0.00s)\n"
+      ],
+      "TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason": [
+        "=== RUN   TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason\n",
+        "    helper_update_e2e_test.go:75: set DW_HELPER_E2E_PYTHON to locked helper runtime Python\n",
+        "--- SKIP: TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason (0.00s)\n"
+      ],
+      "TestHelper0232MixedVersionEndToEnd": [
+        "=== RUN   TestHelper0232MixedVersionEndToEnd\n",
+        "    helper_update_e2e_test.go:55: explicit immutable release pins required\n",
+        "--- SKIP: TestHelper0232MixedVersionEndToEnd (0.00s)\n"
+      ],
+      "TestEnvelopeReadTimeoutEnvironmentChild": [
+        "=== RUN   TestEnvelopeReadTimeoutEnvironmentChild\n",
+        "    hub_timeout_contract_test.go:50: subprocess probe only\n",
+        "--- SKIP: TestEnvelopeReadTimeoutEnvironmentChild (0.00s)\n"
+      ],
+      "TestSessionHistoryTwentyAgentPublishP99": [
+        "=== RUN   TestSessionHistoryTwentyAgentPublishP99\n",
+        "    session_history_test.go:520: set DW_SESSION_HISTORY_PERF=1 for isolated 20-agent latency gate\n",
+        "--- SKIP: TestSessionHistoryTwentyAgentPublishP99 (0.00s)\n"
+      ],
+      "TestSpecMCPEndToEnd": [
+        "=== RUN   TestSpecMCPEndToEnd\n",
+        "    spec_mcp_e2e_test.go:211: set DW_SPEC_E2E_PYTHON for actual helper/MCP subprocesses\n",
+        "--- SKIP: TestSpecMCPEndToEnd (0.00s)\n"
+      ]
+    }
+  },
+  {
+    "name": "m8-full-r5",
+    "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "60m"
+    ],
+    "start": "2026-11-20T15:22:18.726078+00:00",
+    "end": "2026-11-20T15:28:48.206504+00:00",
+    "rc": 0,
+    "sha256": "fd0074fcd721d2d82510d3d0e1de98641c01973b80fe198c425027c31995571b",
+    "counts": {
+      "pass_all": 1714,
+      "pass_top": 1022,
+      "skip_all": 29,
+      "skip_top": 11
+    },
+    "failed": [],
+    "skipped": [
+      "TestChangeEvidenceConsoleBrowser",
+      "TestMuxProductHTTP1EightSeats",
+      "TestConsolePlatformPayloadDump",
+      "TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel",
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude",
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex",
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist",
+      "TestDeliveryACKActualCLICancelAtomicBoundary/claude",
+      "TestDeliveryACKActualCLICancelAtomicBoundary/codex",
+      "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude",
+      "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex",
+      "TestDeliveryACKActualCLILateWireTerminal",
+      "TestFailureNoticeDriverTurnEndToEnd",
+      "TestGroupReplyMCP",
+      "TestHelperSelfUpdateEndToEnd/install_restart_confirm",
+      "TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory",
+      "TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason",
+      "TestHelper0232MixedVersionEndToEnd",
+      "TestEnvelopeReadTimeoutEnvironmentChild",
+      "TestSessionHistoryTwentyAgentPublishP99",
+      "TestSpecMCPEndToEnd"
+    ],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {},
+    "skip_outputs": {
+      "TestChangeEvidenceConsoleBrowser": [
+        "=== RUN   TestChangeEvidenceConsoleBrowser\n",
+        "    console_change_evidence_test.go:186: set CHANGEFLOW_PLAYWRIGHT to installed Playwright for Chrome integration\n",
+        "--- SKIP: TestChangeEvidenceConsoleBrowser (0.00s)\n"
+      ],
+      "TestMuxProductHTTP1EightSeats": [
+        "=== RUN   TestMuxProductHTTP1EightSeats\n",
+        "    console_mux_product_test.go:34: set MUX_PUPPETEER to installed puppeteer-core for actual Chrome product integration\n",
+        "--- SKIP: TestMuxProductHTTP1EightSeats (0.00s)\n"
+      ],
+      "TestConsolePlatformPayloadDump": [
+        "=== RUN   TestConsolePlatformPayloadDump\n",
+        "    console_platform_agentgroups_test.go:134: 仅在浏览器闸取真载荷时运行(设 DW_CONSOLE_PLATFORM_PAYLOAD_OUT)\n",
+        "--- SKIP: TestConsolePlatformPayloadDump (0.00s)\n"
+      ],
+      "TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel": [
+        "=== RUN   TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel\n",
+        "    console_task_board_page_test.go:122: K13 deferred: task case record model does not exist, so started state cannot be derived mechanically\n",
+        "--- SKIP: TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel (0.00s)\n"
+      ],
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude": [
+        "=== RUN   TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude\n",
+        "2026/11/20 15:23:45 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:23:45 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex": [
+        "=== RUN   TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex\n",
+        "2026/11/20 15:23:45 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:23:45 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit": [
+        "=== RUN   TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit\n",
+        "2026/11/20 15:23:45 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:23:45 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected": [
+        "=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected\n",
+        "2026/11/20 15:23:45 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:23:45 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm": [
+        "=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm\n",
+        "2026/11/20 15:23:45 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:23:45 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected": [
+        "=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected\n",
+        "2026/11/20 15:23:46 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:23:46 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm": [
+        "=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm\n",
+        "2026/11/20 15:23:46 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:23:46 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread": [
+        "=== RUN   TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread\n",
+        "2026/11/20 15:23:46 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:23:46 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist": [
+        "=== RUN   TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist\n",
+        "2026/11/20 15:23:46 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:23:46 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread": [
+        "=== RUN   TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread\n",
+        "2026/11/20 15:23:46 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:23:46 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist": [
+        "=== RUN   TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist\n",
+        "2026/11/20 15:23:46 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:23:46 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLICancelAtomicBoundary/claude": [
+        "=== RUN   TestDeliveryACKActualCLICancelAtomicBoundary/claude\n",
+        "2026/11/20 15:23:47 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:23:47 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:592: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLICancelAtomicBoundary/claude (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLICancelAtomicBoundary/codex": [
+        "=== RUN   TestDeliveryACKActualCLICancelAtomicBoundary/codex\n",
+        "2026/11/20 15:23:47 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:23:47 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:592: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLICancelAtomicBoundary/codex (0.17s)\n"
+      ],
+      "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude": [
+        "=== RUN   TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude\n",
+        "2026/11/20 15:23:47 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:23:47 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:675: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude (0.27s)\n"
+      ],
+      "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex": [
+        "=== RUN   TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex\n",
+        "2026/11/20 15:23:47 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:23:47 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:675: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex (0.26s)\n"
+      ],
+      "TestDeliveryACKActualCLILateWireTerminal": [
+        "=== RUN   TestDeliveryACKActualCLILateWireTerminal\n",
+        "2026/11/20 15:23:47 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n",
+        "2026/11/20 15:23:47 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n",
+        "    delivery_ack_real_cli_e2e_linux_test.go:733: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n",
+        "--- SKIP: TestDeliveryACKActualCLILateWireTerminal (0.17s)\n"
+      ],
+      "TestFailureNoticeDriverTurnEndToEnd": [
+        "=== RUN   TestFailureNoticeDriverTurnEndToEnd\n",
+        "    failure_notice_driver_e2e_test.go:24: set DW_FAILURE_NOTICE_PYTHON to locked helper runtime\n",
+        "--- SKIP: TestFailureNoticeDriverTurnEndToEnd (0.00s)\n"
+      ],
+      "TestGroupReplyMCP": [
+        "=== RUN   TestGroupReplyMCP\n",
+        "    group_reply_test.go:104: requires locked helper Python; set DW_SPEC_E2E_PYTHON\n",
+        "--- SKIP: TestGroupReplyMCP (0.00s)\n"
+      ],
+      "TestHelperSelfUpdateEndToEnd/install_restart_confirm": [
+        "=== RUN   TestHelperSelfUpdateEndToEnd/install_restart_confirm\n",
+        "    helper_update_e2e_test.go:75: set DW_HELPER_E2E_PYTHON to locked helper runtime Python\n",
+        "--- SKIP: TestHelperSelfUpdateEndToEnd/install_restart_confirm (0.00s)\n"
+      ],
+      "TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory": [
+        "=== RUN   TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory\n",
+        "    helper_update_e2e_test.go:75: set DW_HELPER_E2E_PYTHON to locked helper runtime Python\n",
+        "--- SKIP: TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory (0.00s)\n"
+      ],
+      "TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason": [
+        "=== RUN   TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason\n",
+        "    helper_update_e2e_test.go:75: set DW_HELPER_E2E_PYTHON to locked helper runtime Python\n",
+        "--- SKIP: TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason (0.00s)\n"
+      ],
+      "TestHelper0232MixedVersionEndToEnd": [
+        "=== RUN   TestHelper0232MixedVersionEndToEnd\n",
+        "    helper_update_e2e_test.go:55: explicit immutable release pins required\n",
+        "--- SKIP: TestHelper0232MixedVersionEndToEnd (0.00s)\n"
+      ],
+      "TestEnvelopeReadTimeoutEnvironmentChild": [
+        "=== RUN   TestEnvelopeReadTimeoutEnvironmentChild\n",
+        "    hub_timeout_contract_test.go:50: subprocess probe only\n",
+        "--- SKIP: TestEnvelopeReadTimeoutEnvironmentChild (0.00s)\n"
+      ],
+      "TestSessionHistoryTwentyAgentPublishP99": [
+        "=== RUN   TestSessionHistoryTwentyAgentPublishP99\n",
+        "    session_history_test.go:520: set DW_SESSION_HISTORY_PERF=1 for isolated 20-agent latency gate\n",
+        "--- SKIP: TestSessionHistoryTwentyAgentPublishP99 (0.00s)\n"
+      ],
+      "TestSpecMCPEndToEnd": [
+        "=== RUN   TestSpecMCPEndToEnd\n",
+        "    spec_mcp_e2e_test.go:211: set DW_SPEC_E2E_PYTHON for actual helper/MCP subprocesses\n",
+        "--- SKIP: TestSpecMCPEndToEnd (0.00s)\n"
+      ]
+    }
+  },
+  {
+    "name": "merge-DD-compile",
+    "source": "9a6df919a1be6105de8496a40690f9cf5de9eb36",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration",
+    "command": [
+      "go",
+      "test",
+      "./internal/extseat",
+      "./internal/feishulogin",
+      "./internal/extwire",
+      "./internal/mcpgw",
+      "./cmd/workpulse",
+      "-run",
+      "^$",
+      "-p",
+      "1"
+    ],
+    "start": "2026-11-20T14:37:28.535352+00:00",
+    "end": "2026-11-20T14:37:48.549711+00:00",
+    "rc": 0,
+    "sha256": "0558f5e0eebec0a8e859af62a35a9dfa5e4f5e9a74a4314c023c5b2c20dd31c5",
+    "counts": {},
+    "failed": [],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [
+      "A  docs/reviews/extseat-dedup-a-pm05/ASSESSMENT.md",
+      "A  docs/reviews/extseat-dedup-a/MUTATIONS.md",
+      "A  docs/reviews/extseat-dedup-a/REPORT.md",
+      "A  docs/reviews/extseat-dedup-a/SHA256SUMS",
+      "A  docs/reviews/extseat-dedup-a/VERIFY.py",
+      "A  docs/reviews/extseat-dedup-a/evidence/affected-packages-count1.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/baseline-green-dedup.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/browser.receipt",
+      "A  docs/reviews/extseat-dedup-a/evidence/build-test-only-venv-r2.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/build-test-only-venv-r3.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/build-test-only-venv.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/build-test-only.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/canonical-python.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/canonical-shell.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-a2-lock-inventory.md",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/DETAIL-base-verbatim.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/DETAIL-verbatim.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/README-repro.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-pglog-01/embedded_postgres_log3976585463",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-pglog-02/embedded_postgres_log616370467",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-pglog-03/embedded_postgres_log1333128350",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-pglog-04/embedded_postgres_log2882367537",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-pglog-05/embedded_postgres_log4051014620",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-pglog-06/embedded_postgres_log2405329472",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-pglog-07/embedded_postgres_log3108751138",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-pglog-08/embedded_postgres_log2186668993",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-pglog-09/embedded_postgres_log1624221356",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-pglog-10/embedded_postgres_log3734489693",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-pglog-11/embedded_postgres_log3923355637",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-pglog-12/embedded_postgres_log863869099",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-pglog-13/embedded_postgres_log2213397080",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-pglog-14/embedded_postgres_log3231633449",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-pglog-15/embedded_postgres_log2051562032",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-pglog-16/embedded_postgres_log1194585148",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-pglog-17/embedded_postgres_log1552924345",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-pglog-18/embedded_postgres_log633709408",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-pglog-19/embedded_postgres_log4221069777",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-pglog-20/embedded_postgres_log3195667374",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-pglog-21/embedded_postgres_log2041552028",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-pglog-22/embedded_postgres_log4056752764",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-pglog-23/embedded_postgres_log992349248",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-pglog-24/embedded_postgres_log1192422840",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-run-01.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-run-02.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-run-03.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-run-04.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-run-05.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-run-06.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-run-07.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-run-08.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-run-09.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-run-10.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-run-11.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-run-12.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-run-13.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-run-14.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-run-15.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-run-16.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-run-17.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-run-18.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-run-19.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-run-20.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-run-21.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-run-22.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-run-23.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/base-run-24.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/deadlock-repro-loop-base.sh",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/deadlock-repro-loop.sh",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/diag-original.patch",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/m8diag-full.sh",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/pglog-01/embedded_postgres_log1576588985",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/pglog-02/embedded_postgres_log3128025776",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/pglog-03/embedded_postgres_log1119805703",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/pglog-04/embedded_postgres_log1964422491",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/pglog-05/embedded_postgres_log466027018",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/pglog-06/embedded_postgres_log3189388183",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/pglog-07/embedded_postgres_log4112872675",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/pglog-08/embedded_postgres_log273703228",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/pglog-09/embedded_postgres_log1594403874",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/pglog-10/embedded_postgres_log3256636193",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/pglog-11/embedded_postgres_log807894395",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/pglog-12/embedded_postgres_log2450214422",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/pglog-13/embedded_postgres_log1054539033",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/run-01.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/run-02.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/run-03.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/run-04.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/run-05.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/run-06.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/run-07.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/run-08.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/run-09.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/run-10.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/run-11.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/run-12.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/run-13.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/deadlock-repro/summary.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/extseat-extshared-count1.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/focused-race.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/g9-stability-count20.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/knife-K1.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/knife-K10.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/knife-K11.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/knife-K12.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/knife-K13.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/knife-K14.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/knife-K2.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/knife-K3.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/knife-K4.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/knife-K5.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/knife-K6.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/knife-K7.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/knife-K8.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/knife-K9.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round1.analysis",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round1.conn-after.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round1.conn-before.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round1.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round1.log.gz",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round1.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round1.skips.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round1.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round2.analysis",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round2.conn-after.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round2.conn-before.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round2.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round2.log.gz",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round2.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round2.skips.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round2.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round3.analysis",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round3.conn-after.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round3.conn-before.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round3.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round3.log.gz",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round3.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round3.skips.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round3.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round4.analysis",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round4.conn-after.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round4.conn-before.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round4.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round4.log.gz",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round4.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round4.skips.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round4.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round5.analysis",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round5.conn-after.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round5.conn-before.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round5.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round5.log.gz",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round5.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round5.skips.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8-round5.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8b-round1.analysis",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8b-round1.conn-after.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8b-round1.conn-before.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8b-round1.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8b-round1.loadavg-end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8b-round1.loadavg-start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8b-round1.log.gz",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8b-round1.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8b-round1.skips.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8b-round1.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8b-round2.analysis",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8b-round2.conn-after.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8b-round2.conn-before.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8b-round2.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8b-round2.loadavg-end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8b-round2.loadavg-start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8b-round2.log.gz",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8b-round2.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8b-round2.skips.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8b-round2.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8b-round2.stop-analysis.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round1.analysis",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round1.conn-after.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round1.conn-before.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round1.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round1.loadavg-end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round1.loadavg-start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round1.log.gz",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round1.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round1.skips.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round1.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round2.analysis",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round2.conn-after.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round2.conn-before.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round2.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round2.loadavg-end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round2.loadavg-start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round2.log.gz",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round2.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round2.skips.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round2.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round3.analysis",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round3.conn-after.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round3.conn-before.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round3.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round3.loadavg-end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round3.loadavg-start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round3.log.gz",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round3.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round3.skips.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round3.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round4.conn-before.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round4.loadavg-start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round4.partial.log.gz",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-round4.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-stop-analysis.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-stop.conn.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8c-stop.loadavg",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B1.analysis",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B1.conn-after.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B1.conn-before.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B1.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B1.head",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B1.loadavg-end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B1.loadavg-start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B1.log.gz",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B1.m8status",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B1.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B1.skips.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B1.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B2.analysis",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B2.conn-after.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B2.conn-before.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B2.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B2.head",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B2.loadavg-end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B2.loadavg-start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B2.log.gz",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B2.m8status",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B2.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B2.skips.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B2.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B3.analysis",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B3.conn-after.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B3.conn-before.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B3.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B3.head",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B3.loadavg-end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B3.loadavg-start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B3.log.gz",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B3.m8status",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B3.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B3.skips.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B3.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B4.analysis",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B4.conn-after.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B4.conn-before.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B4.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B4.head",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B4.loadavg-end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B4.loadavg-start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B4.log.gz",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B4.m8status",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B4.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B4.skips.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B4.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B5.analysis",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B5.conn-after.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B5.conn-before.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B5.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B5.head",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B5.loadavg-end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B5.loadavg-start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B5.log.gz",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B5.m8status",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B5.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B5.skips.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-B5.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C1.analysis",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C1.conn-after.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C1.conn-before.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C1.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C1.head",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C1.loadavg-end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C1.loadavg-start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C1.log.gz",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C1.m8status",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C1.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C1.skips.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C1.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C2.analysis",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C2.conn-after.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C2.conn-before.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C2.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C2.head",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C2.loadavg-end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C2.loadavg-start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C2.log.gz",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C2.m8status",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C2.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C2.skips.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C2.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C3.analysis",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C3.conn-after.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C3.conn-before.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C3.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C3.head",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C3.loadavg-end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C3.loadavg-start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C3.log.gz",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C3.m8status",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C3.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C3.skips.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C3.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C4.analysis",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C4.conn-after.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C4.conn-before.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C4.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C4.head",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C4.loadavg-end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C4.loadavg-start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C4.log.gz",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C4.m8status",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C4.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C4.skips.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C4.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C5.analysis",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C5.conn-after.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C5.conn-before.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C5.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C5.head",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C5.loadavg-end",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C5.loadavg-start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C5.log.gz",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C5.m8status",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C5.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C5.skips.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-C5.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/m8p-summary.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/migrate-count1-first.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/openspec-strict-all-impl.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/openspec-strict-all-livetargets.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/openspec-strict-all-pm02.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/openspec-strict-all-r1.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/openspec-strict-all.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/openspec-strict-change-impl.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/openspec-strict-change-livetargets.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/openspec-strict-change-pm02.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/openspec-strict-change.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/pg-extseat-count3.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/pg-migrate-count3.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/pg-tempgroup-extshared-identity-count3.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f3/extshared-count1.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f3/extshared-count1.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f3/f3-cells-fixed-single.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f3/f3-cells-prefix-red.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f3/f3-knives-summary.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f3/focused-extseat-count3.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f3/focused-extseat-count3.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f3/focused-head.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f3/focused-race.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f3/focused-race.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f3/focused-source-sha.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f3/focused.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f3/focused.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f3/knife-K16.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f3/knife-K16.log.build",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f3/knife-K16.log.green",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f3/knife-K16.log.red",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f3/knife-K17.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f3/knife-K17.log.build",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f3/knife-K17.log.green",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f3/knife-K17.log.red",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f3/openspec-strict-all-f3.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f3/openspec-strict-change-f3.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/ENV-RED-round1-note.md",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/extshared-count1.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/extshared-count1.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/f4-cell-fixed-single.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/f4-cell-prefix-red.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/f4-knives-summary.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/focused-extseat-count3-r2.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/focused-extseat-count3-r2.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/focused-extseat-count3.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/focused-extseat-count3.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/focused-head-r2.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/focused-head.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/focused-r2.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/focused-r2.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/focused-race.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/focused-race.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/focused-source-sha-r2.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/focused-source-sha.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/focused.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/focused.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/knife-K18.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/knife-K18.log.build",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/knife-K18.log.green",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/knife-K18.log.red",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/openspec-strict-all-f4.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-f4/openspec-strict-change-f4.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/alpha-knives-K12-15-summary.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/alpha-knives-driver.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/alpha-knives-summary.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/alpha-knives.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/extshared-count1.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/extshared-count1.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/focused-extseat-count3.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/focused-extseat-count3.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/focused-head.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/focused-race.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/focused-race.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/focused.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/focused.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/knife-K1.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/knife-K10.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/knife-K11.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/knife-K12.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/knife-K13.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/knife-K14.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/knife-K15.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/knife-K2.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/knife-K3.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/knife-K4.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/knife-K5.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/knife-K6.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/knife-K7.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/knife-K8.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework-final/knife-K9.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/alpha-knives-K12-rerun-summary.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/alpha-knives-K8-rerun-summary.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/alpha-knives-driver.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/alpha-knives-summary.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/alpha-knives.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/extshared-count1.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/extshared-count1.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/focused-extseat-count3.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/focused-extseat-count3.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/focused-head.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/focused-race.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/focused-race.rc",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/focused.end",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/focused.start",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/knife-K1.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/knife-K10.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/knife-K11.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/knife-K12-attempt2-lockprobe.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/knife-K12-initial-hang.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/knife-K12.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/knife-K13.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/knife-K14.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/knife-K2.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/knife-K3.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/knife-K4.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/knife-K5.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/knife-K6.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/knife-K7.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/knife-K8-initial-buildfail.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/knife-K8.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/rework/knife-K9.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/ANALYSIS.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/base-01.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/base-02.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/base-03.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/base-04.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/base-05.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/base-06.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/base-07.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/base-08.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/base-09.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/base-10.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/base-11.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/base-12.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/base-13.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/base-14.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/base-15.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/base-16.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/base-17.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/base-18.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/base-19.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/base-20.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/base-conn-after.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/base-conn-before.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/cand-01.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/cand-02.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/cand-03.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/cand-04.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/cand-05.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/cand-06.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/cand-07.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/cand-08.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/cand-09.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/cand-10.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/cand-11.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/cand-12.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/cand-13.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/cand-14.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/cand-15.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/cand-16.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/cand-17.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/cand-18.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/cand-19.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/cand-20.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/cand-conn-after.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/cand-conn-before.json",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-sender-x20/summary.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/ANALYSIS.txt",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/base-01.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/base-02.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/base-03.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/base-04.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/base-05.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/base-06.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/base-07.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/base-08.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/base-09.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/base-10.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/base-11.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/base-12.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/base-13.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/base-14.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/base-15.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/base-16.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/base-17.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/base-18.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/base-19.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/base-20.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/cand-01.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/cand-02.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/cand-03.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/cand-04.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/cand-05.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/cand-06.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/cand-07.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/cand-08.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/cand-09.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/cand-10.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/cand-11.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/cand-12.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/cand-13.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/cand-14.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/cand-15.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/cand-16.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/cand-17.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/cand-18.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/cand-19.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/cand-20.log",
+      "A  docs/reviews/extseat-dedup-a/evidence/two-anchor-x20/summary.txt",
+      "A  docs/reviews/extseat-dedup-a/product-manifest.json",
+      "A  internal/extseat/dedup_alpha_review_pg_test.go",
+      "A  internal/extseat/dedup_f3_lockorder_pg_test.go",
+      "A  internal/extseat/dedup_f3_pg_test.go",
+      "A  internal/extseat/dedup_f4_pg_test.go",
+      "A  internal/extseat/dedup_pg_test.go",
+      "M  internal/extseat/reauthenticate.go",
+      "M  internal/extseat/service.go",
+      "M  internal/extwire/issuer.go",
+      "M  internal/feishulogin/connect.go",
+      "M  internal/feishulogin/handler.go",
+      "M  internal/feishulogin/types.go",
+      "M  internal/m8/claim_client_integration_test.go",
+      "M  internal/mcpgw/oauth.go",
+      "M  internal/mcpgw/selection.go",
+      "M  internal/store/migrate/consent_test.go",
+      "M  internal/store/migrate/domains_test.go",
+      "M  internal/store/migrate/ledger_test.go",
+      "M  internal/store/migrate/migrate_test.go",
+      "A  internal/store/migrate/migrations/0116_extseat_dedup.sql",
+      "A  openspec/changes/extseat-dedup-a/design.md",
+      "A  openspec/changes/extseat-dedup-a/proposal.md",
+      "A  openspec/changes/extseat-dedup-a/specs/extseat-dedup/context.md",
+      "A  openspec/changes/extseat-dedup-a/specs/extseat-dedup/spec.md",
+      "A  openspec/changes/extseat-dedup-a/tasks.md"
+    ],
+    "failure_outputs": {},
+    "skip_outputs": {}
+  },
+  {
+    "name": "migration-inventory-business",
+    "source": "6d94038baf5324b01ac14483312faae443c441ad",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration-probes",
+    "command": [
+      "go",
+      "test",
+      "./internal/store",
+      "-json",
+      "-run",
+      "^TestR63IntegratedMigrationInventory$",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "10m"
+    ],
+    "start": "2026-11-20T14:53:06.014357+00:00",
+    "end": "2026-11-20T14:53:07.041088+00:00",
+    "rc": 1,
+    "sha256": "0776ff75e08709034de42289b7d574f66f3106179970789fd33bd56f3120093e",
+    "counts": {
+      "fail_all": 1,
+      "fail_top": 1
+    },
+    "failed": [
+      "TestR63IntegratedMigrationInventory"
+    ],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [
+      " D internal/store/migrations/0082_c5_delivery_archive.sql"
+    ],
+    "failure_outputs": {
+      "TestR63IntegratedMigrationInventory": [
+        "=== RUN   TestR63IntegratedMigrationInventory\n",
+        "    r63_integrated_migration_inventory_test.go:15: r63 application migrations=80 want81\n",
+        "--- FAIL: TestR63IntegratedMigrationInventory (0.00s)\n"
+      ]
+    },
+    "skip_outputs": {}
+  },
+  {
+    "name": "migration-inventory-compile",
+    "source": "6d94038baf5324b01ac14483312faae443c441ad",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration-probes",
+    "command": [
+      "go",
+      "test",
+      "./internal/store",
+      "-run",
+      "^$",
+      "-p",
+      "1"
+    ],
+    "start": "2026-11-20T14:53:03.035435+00:00",
+    "end": "2026-11-20T14:53:05.963101+00:00",
+    "rc": 0,
+    "sha256": "05ceb86205bb96f5637008a0c09a7fbc489cfa63383a618d4c8e7f95f11c3510",
+    "counts": {},
+    "failed": [],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [
+      " D internal/store/migrations/0082_c5_delivery_archive.sql"
+    ],
+    "failure_outputs": {},
+    "skip_outputs": {}
+  },
+  {
+    "name": "migration-inventory-restored-count3",
+    "source": "6d94038baf5324b01ac14483312faae443c441ad",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration-probes",
+    "command": [
+      "go",
+      "test",
+      "./internal/store",
+      "-json",
+      "-run",
+      "^TestR63IntegratedMigrationInventory$",
+      "-count=3",
+      "-p",
+      "1",
+      "-timeout",
+      "10m"
+    ],
+    "start": "2026-11-20T14:53:07.090237+00:00",
+    "end": "2026-11-20T14:53:08.014239+00:00",
+    "rc": 0,
+    "sha256": "ae1eb6e7c7da7ccbe015a2ca6ce474e5c550a7b023a35cde6d7d090babae9e55",
+    "counts": {
+      "pass_all": 3,
+      "pass_top": 3
+    },
+    "failed": [],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {},
+    "skip_outputs": {}
+  },
+  {
+    "name": "migration-upgrade-delta-restored-count3",
+    "source": "45834423646d6911bc1d922ca1e02517d3fed7f6",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration",
+    "command": [
+      "go",
+      "test",
+      "./internal/store/migrate",
+      "-json",
+      "-run",
+      "^TestMigrate_DomainScopingOnRealLedger$/既有_Hub_升级应用全部后续_Hub_迁移$",
+      "-count=3",
+      "-p",
+      "1",
+      "-timeout",
+      "10m"
+    ],
+    "start": "2026-11-20T14:43:50.798671+00:00",
+    "end": "2026-11-20T14:44:00.515347+00:00",
+    "rc": 0,
+    "sha256": "117bf3b1815477c6b95d6832987a96d1c56b066dbf6a47bf65e1b69dca4db8bc",
+    "counts": {
+      "pass_all": 6,
+      "pass_top": 3
+    },
+    "failed": [],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [
+      "?? docs/reviews/r63-integration-20261120/"
+    ],
+    "failure_outputs": {},
+    "skip_outputs": {}
+  },
+  {
+    "name": "oauth-wire-full",
+    "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration",
+    "command": [
+      "go",
+      "test",
+      "./internal/feishulogin",
+      "./internal/mcpgw",
+      "./internal/extwire",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "40m"
+    ],
+    "start": "2026-11-20T14:54:34.650389+00:00",
+    "end": "2026-11-20T14:58:11.587907+00:00",
+    "rc": 0,
+    "sha256": "1b84cdafa4c064bfeb4064c2d94834dea1d90a4cd7f743966f7c321c20455e22",
+    "counts": {
+      "pass_all": 524,
+      "pass_top": 164,
+      "skip_all": 6,
+      "skip_top": 2
+    },
+    "failed": [],
+    "skipped": [
+      "TestBrowserAuthorizeChainReachesLoopback",
+      "TestBrowserCallbackExplainsMissingTarget",
+      "TestBrowserClaudeCodeLocalhostConsentChains/immediate-302",
+      "TestBrowserClaudeCodeLocalhostConsentChains/consent-page",
+      "TestBrowserCodexIPLoopbackConsentChains/immediate-302",
+      "TestBrowserCodexIPLoopbackConsentChains/consent-page"
+    ],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {},
+    "skip_outputs": {
+      "TestBrowserAuthorizeChainReachesLoopback": [
+        "=== RUN   TestBrowserAuthorizeChainReachesLoopback\n",
+        "    browser_e2e_test.go:31: browser E2E is opt-in: DW_BROWSER_E2E=1 NODE_PATH=<playwright>\n",
+        "--- SKIP: TestBrowserAuthorizeChainReachesLoopback (0.00s)\n"
+      ],
+      "TestBrowserCallbackExplainsMissingTarget": [
+        "=== RUN   TestBrowserCallbackExplainsMissingTarget\n",
+        "    browser_e2e_test.go:35: browser E2E is opt-in: DW_BROWSER_E2E=1 NODE_PATH=<playwright>\n",
+        "--- SKIP: TestBrowserCallbackExplainsMissingTarget (0.00s)\n"
+      ],
+      "TestBrowserClaudeCodeLocalhostConsentChains/immediate-302": [
+        "=== RUN   TestBrowserClaudeCodeLocalhostConsentChains/immediate-302\n",
+        "    browser_e2e_test.go:168: browser E2E is opt-in: DW_BROWSER_E2E=1 NODE_PATH=<playwright>\n",
+        "--- SKIP: TestBrowserClaudeCodeLocalhostConsentChains/immediate-302 (0.00s)\n"
+      ],
+      "TestBrowserClaudeCodeLocalhostConsentChains/consent-page": [
+        "=== RUN   TestBrowserClaudeCodeLocalhostConsentChains/consent-page\n",
+        "    browser_e2e_test.go:168: browser E2E is opt-in: DW_BROWSER_E2E=1 NODE_PATH=<playwright>\n",
+        "--- SKIP: TestBrowserClaudeCodeLocalhostConsentChains/consent-page (0.00s)\n"
+      ],
+      "TestBrowserCodexIPLoopbackConsentChains/immediate-302": [
+        "=== RUN   TestBrowserCodexIPLoopbackConsentChains/immediate-302\n",
+        "    browser_e2e_test.go:178: browser E2E is opt-in: DW_BROWSER_E2E=1 NODE_PATH=<playwright>\n",
+        "--- SKIP: TestBrowserCodexIPLoopbackConsentChains/immediate-302 (0.00s)\n"
+      ],
+      "TestBrowserCodexIPLoopbackConsentChains/consent-page": [
+        "=== RUN   TestBrowserCodexIPLoopbackConsentChains/consent-page\n",
+        "    browser_e2e_test.go:178: browser E2E is opt-in: DW_BROWSER_E2E=1 NODE_PATH=<playwright>\n",
+        "--- SKIP: TestBrowserCodexIPLoopbackConsentChains/consent-page (0.00s)\n"
+      ]
+    }
+  },
+  {
+    "name": "official-build-1",
+    "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration-build",
+    "command": [
+      "bash",
+      "build.sh",
+      "/tmp/coder56-r63-build-outputs-20261120/build-1"
+    ],
+    "start": "2026-11-20T14:54:33.524278+00:00",
+    "end": "2026-11-20T15:04:54.667132+00:00",
+    "rc": 0,
+    "sha256": "352cf971dcc86020885d030fd9c7886a49ff50ab108f4f27c5a38217d770c767",
+    "counts": {},
+    "failed": [],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {},
+    "skip_outputs": {}
+  },
+  {
+    "name": "official-build-2",
+    "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration-build",
+    "command": [
+      "bash",
+      "build.sh",
+      "/tmp/coder56-r63-build-outputs-20261120/build-2"
+    ],
+    "start": "2026-11-20T15:04:54.718328+00:00",
+    "end": "2026-11-20T15:14:05.539309+00:00",
+    "rc": 0,
+    "sha256": "c86fc4b5af3bd7b547b380e4711524696baf94117fbcc687a576806363e422b3",
+    "counts": {},
+    "failed": [],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {},
+    "skip_outputs": {}
+  },
+  {
+    "name": "store-full",
+    "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration",
+    "command": [
+      "go",
+      "test",
+      "./internal/store/...",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "60m"
+    ],
+    "start": "2026-11-20T14:59:32.736377+00:00",
+    "end": "2026-11-20T15:02:41.660785+00:00",
+    "rc": 0,
+    "sha256": "5cd8faa3df0e3de971f8ca729515473439bf5252924273a1fe2c193358c9fe39",
+    "counts": {
+      "pass_all": 819,
+      "pass_top": 478,
+      "skip_all": 5,
+      "skip_top": 5
+    },
+    "failed": [],
+    "skipped": [
+      "TestConsoleTaskLegacyDODMigrationPendingProductionCount",
+      "TestConsoleTaskStartRequiresAcceptanceLinkPendingStartGateRuling",
+      "TestFeishuStickyOldHubMigrationRollbackCompatibility",
+      "TestR10OldR48HubUpgradeAndRollbackOnIsolatedCopy",
+      "TestR10RestartChildAuthority"
+    ],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {},
+    "skip_outputs": {
+      "TestConsoleTaskLegacyDODMigrationPendingProductionCount": [
+        "=== RUN   TestConsoleTaskLegacyDODMigrationPendingProductionCount\n",
+        "    console_task_lineage_test.go:135: K17 covers new writes only; legacy acceptance_json rows containing \"DOD\" await the production count before any 0049 migration decision\n",
+        "--- SKIP: TestConsoleTaskLegacyDODMigrationPendingProductionCount (0.00s)\n"
+      ],
+      "TestConsoleTaskStartRequiresAcceptanceLinkPendingStartGateRuling": [
+        "=== RUN   TestConsoleTaskStartRequiresAcceptanceLinkPendingStartGateRuling\n",
+        "    console_task_lineage_test.go:139: future K7: enforce at the start gate using console_spec_task_acceptance, never acceptance_json; creation remains allowed with zero links until that timing is sealed\n",
+        "--- SKIP: TestConsoleTaskStartRequiresAcceptanceLinkPendingStartGateRuling (0.00s)\n"
+      ],
+      "TestFeishuStickyOldHubMigrationRollbackCompatibility": [
+        "=== RUN   TestFeishuStickyOldHubMigrationRollbackCompatibility\n",
+        "    feishu_sticky_compat_test.go:116: R14_OLD_HUB_BINARY not supplied; exact-r48 compatibility fixture is run by the R14 evidence gate\n",
+        "--- SKIP: TestFeishuStickyOldHubMigrationRollbackCompatibility (0.00s)\n"
+      ],
+      "TestR10OldR48HubUpgradeAndRollbackOnIsolatedCopy": [
+        "=== RUN   TestR10OldR48HubUpgradeAndRollbackOnIsolatedCopy\n",
+        "    task_dispatch_compat_test.go:196: exact-r48 binary not provided; supplied by the isolated R10 compatibility evidence gate\n",
+        "--- SKIP: TestR10OldR48HubUpgradeAndRollbackOnIsolatedCopy (0.00s)\n"
+      ],
+      "TestR10RestartChildAuthority": [
+        "=== RUN   TestR10RestartChildAuthority\n",
+        "    task_dispatch_restart_test.go:22: subprocess-only probe, exercised by TestR10SeparateProcessRestartPreservesAuthorityAndUnknownNotice\n",
+        "--- SKIP: TestR10RestartChildAuthority (0.00s)\n"
+      ]
+    }
+  },
+  {
+    "name": "strict-all",
+    "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration-browser",
+    "command": [
+      "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+      "validate",
+      "--all",
+      "--strict",
+      "--no-interactive"
+    ],
+    "start": "2026-11-20T15:12:39.491041+00:00",
+    "end": "2026-11-20T15:12:39.952428+00:00",
+    "rc": 0,
+    "sha256": "2a7ba01827e3b8ca7652fc47dfc66aafb00e71bcb6996eca08e2b5b12b2fd24c",
+    "counts": {},
+    "failed": [],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {},
+    "skip_outputs": {}
+  },
+  {
+    "name": "tempgroup-full",
+    "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+    "worktree": "/data/ai-dev-data/wt-coder-r63-integration",
+    "command": [
+      "go",
+      "test",
+      "./internal/tempgroup",
+      "-json",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "60m"
+    ],
+    "start": "2026-11-20T15:06:25.417828+00:00",
+    "end": "2026-11-20T15:07:20.700780+00:00",
+    "rc": 0,
+    "sha256": "a6034dc6be4fc72162a958407710f32e58a44e4e236c9915a78850704f11db8d",
+    "counts": {
+      "pass_all": 23,
+      "pass_top": 10
+    },
+    "failed": [],
+    "skipped": [],
+    "special": [],
+    "dirty_status": [],
+    "failure_outputs": {},
+    "skip_outputs": {}
+  }
+]

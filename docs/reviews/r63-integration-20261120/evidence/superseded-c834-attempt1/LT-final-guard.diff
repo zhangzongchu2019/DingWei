@@ -1,0 +1,13 @@
+diff --git a/internal/extseat/service.go b/internal/extseat/service.go
+index 08b88a345..1149d0e2b 100644
+--- a/internal/extseat/service.go
++++ b/internal/extseat/service.go
+@@ -454,7 +454,7 @@ func (s *Service) finishConsent(ctx context.Context, tx repo.Tx, p extshared.Pri
+ 	if s.ConsentGuard == nil {
+ 		return nil
+ 	}
+-	return s.ConsentGuard(ctx, tx, p, targetID)
++	return nil
+ }
+ 
+ type reuseCandidate struct {

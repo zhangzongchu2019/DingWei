@@ -1,0 +1,12 @@
+[
+  {
+    "knife": "LT-final-guard",
+    "compile": 0,
+    "business": 1,
+    "failed": [
+      "TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG"
+    ],
+    "restored": 0,
+    "restore_sha256": "fa0ae5d71b189636a61a0e48f94ef6618c6befbc88f7fe7c8cb6249434adb7f2"
+  }
+]

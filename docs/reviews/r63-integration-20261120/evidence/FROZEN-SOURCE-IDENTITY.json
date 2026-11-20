@@ -1,0 +1,71 @@
+{
+  "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+  "objects": [
+    {
+      "path": "third_party/modernc-sqlite",
+      "frozen_ref": "d060707159ea1eb7be6a5ab0a9558b17a68358d0",
+      "frozen_object": "7234df8e7602a68244f7aafd94e67d877906e3b5",
+      "integration_object": "7234df8e7602a68244f7aafd94e67d877906e3b5"
+    },
+    {
+      "path": "go.mod",
+      "frozen_ref": "d060707159ea1eb7be6a5ab0a9558b17a68358d0",
+      "frozen_object": "a25c91a292e6c9f30a5452b49b403daff316b06d",
+      "integration_object": "a25c91a292e6c9f30a5452b49b403daff316b06d"
+    },
+    {
+      "path": "go.sum",
+      "frozen_ref": "d060707159ea1eb7be6a5ab0a9558b17a68358d0",
+      "frozen_object": "871e6a788732f19d19a470cc34dfdb8e366b364f",
+      "integration_object": "871e6a788732f19d19a470cc34dfdb8e366b364f"
+    },
+    {
+      "path": "internal/store/migrate/migrations/0115_mcpgw_dcr.sql",
+      "frozen_ref": "03b248ba",
+      "frozen_object": "8f019c9861feed7130f61411a78d8c875985df6f",
+      "integration_object": "8f019c9861feed7130f61411a78d8c875985df6f"
+    },
+    {
+      "path": "internal/store/migrate/migrations/0116_extseat_dedup.sql",
+      "frozen_ref": "425c85b5",
+      "frozen_object": "b1dcfe77c0f3911ae9dfefd53a07bc727ddc8965",
+      "integration_object": "b1dcfe77c0f3911ae9dfefd53a07bc727ddc8965"
+    },
+    {
+      "path": "internal/store/migrate/migrations/0117_live_consent_targets.sql",
+      "frozen_ref": "3b657980",
+      "frozen_object": "c437e2c6c38009053fec38aa1e3bdd9c6ec0dc9c",
+      "integration_object": "c437e2c6c38009053fec38aa1e3bdd9c6ec0dc9c"
+    },
+    {
+      "path": "internal/store/migrations/0078_hub_failure_notice_outbox.sql",
+      "frozen_ref": "b44ff7cb",
+      "frozen_object": "35320e901700e9e01f36bf4bef8ae2861de3d86b",
+      "integration_object": "35320e901700e9e01f36bf4bef8ae2861de3d86b"
+    },
+    {
+      "path": "internal/store/migrations/0079_hub_failure_notice_view_projection.sql",
+      "frozen_ref": "b44ff7cb",
+      "frozen_object": "a6f0b035001e50514762aedc3de8ace8a3b7d1b6",
+      "integration_object": "a6f0b035001e50514762aedc3de8ace8a3b7d1b6"
+    },
+    {
+      "path": "internal/store/migrations/0080_hub_failure_notice_sender_route.sql",
+      "frozen_ref": "b44ff7cb",
+      "frozen_object": "54bc9d61ac8db8d38c357b84c0ee90d2e38d2f65",
+      "integration_object": "54bc9d61ac8db8d38c357b84c0ee90d2e38d2f65"
+    },
+    {
+      "path": "internal/store/migrations/0081_n6_sender_identity.sql",
+      "frozen_ref": "b44ff7cb",
+      "frozen_object": "8fae71778820f401acf1b89508413a04eeeebee2",
+      "integration_object": "8fae71778820f401acf1b89508413a04eeeebee2"
+    },
+    {
+      "path": "internal/store/migrations/0082_c5_delivery_archive.sql",
+      "frozen_ref": "5092f66f",
+      "frozen_object": "f818fe55a2d4f8b11d0d2d2cd8cf4334872d2718",
+      "integration_object": "f818fe55a2d4f8b11d0d2d2cd8cf4334872d2718"
+    }
+  ]
+}

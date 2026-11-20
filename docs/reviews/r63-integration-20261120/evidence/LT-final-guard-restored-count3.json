@@ -1,0 +1,32 @@
+{
+  "name": "LT-final-guard-restored-count3",
+  "source": "6d94038baf5324b01ac14483312faae443c441ad",
+  "worktree": "/data/ai-dev-data/wt-coder-r63-integration-probes",
+  "command": [
+    "go",
+    "test",
+    "./internal/extseat",
+    "-json",
+    "-run",
+    "^TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG$",
+    "-count=3",
+    "-p",
+    "1",
+    "-timeout",
+    "10m"
+  ],
+  "start": "2026-11-20T14:52:33.580121+00:00",
+  "end": "2026-11-20T14:52:42.569713+00:00",
+  "rc": 0,
+  "sha256": "8040ca660456e74528594e053d6905dbfb67c5659e74a8c70dac2f35eaa32367",
+  "counts": {
+    "pass_all": 3,
+    "pass_top": 3
+  },
+  "failed": [],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [],
+  "failure_outputs": {},
+  "skip_outputs": {}
+}

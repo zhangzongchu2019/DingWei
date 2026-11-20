@@ -1,0 +1,30 @@
+{
+  "name": "extshared-full",
+  "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+  "worktree": "/data/ai-dev-data/wt-coder-r63-integration",
+  "command": [
+    "go",
+    "test",
+    "./internal/extshared",
+    "-json",
+    "-count=1",
+    "-p",
+    "1",
+    "-timeout",
+    "60m"
+  ],
+  "start": "2026-11-20T15:06:25.175617+00:00",
+  "end": "2026-11-20T15:06:25.369812+00:00",
+  "rc": 0,
+  "sha256": "44206dd513fdd881013c1995146c5ce4e512f45a8815405e62fb6be881634573",
+  "counts": {
+    "pass_all": 11,
+    "pass_top": 11
+  },
+  "failed": [],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [],
+  "failure_outputs": {},
+  "skip_outputs": {}
+}

@@ -1,0 +1,21 @@
+from pathlib import Path
+import subprocess,json,datetime,hashlib,collections,os
+A=Path(__file__).parent; W=Path('/data/ai-dev-data/wt-coder-r63-integration'); P=Path('/data/ai-dev-data/wt-coder-r63-integration-probes');SOURCE='7ceae36c742690ad0c275aaf7b4b9bece9628db8';BASE='03b248ba2a940ab4137da3ecb035b221c92bf7a0'
+def run(name,cmd,work=W,extra=None):
+ e=json.loads((A/'env.json').read_text());e['PYTHONPATH']=str(work/'tools/sessionhelper');e.update(extra or {});p=A/(name+'.log');start=datetime.datetime.now(datetime.timezone.utc).isoformat()
+ with p.open('w') as f:r=subprocess.run(cmd,cwd=work,env=e,stdout=f,stderr=subprocess.STDOUT)
+ raw=p.read_bytes();counts=collections.Counter();failed=[];skipped=[];outputs={};special=[]
+ for l in raw.splitlines():
+  try:j=json.loads(l)
+  except:continue
+  if not isinstance(j,dict):continue
+  t=j.get('Test');act=j.get('Action');out=j.get('Output','')
+  if t and act=='output':outputs.setdefault(t,[]).append(out)
+  if t and act in ('pass','fail','skip'):
+   counts[act+'_all']+=1
+   if '/' not in t:counts[act+'_top']+=1
+   if act=='fail':failed.append(t)
+   if act=='skip':skipped.append(t)
+  if any(s in out for s in ['interrupted (9)','interrupted(9)','40P01','panic:','test timed out']):special.append({'test':t,'output':out})
+ record={'name':name,'source':subprocess.check_output(['git','rev-parse','HEAD'],cwd=work,text=True).strip(),'worktree':str(work),'command':cmd,'start':start,'end':datetime.datetime.now(datetime.timezone.utc).isoformat(),'rc':r.returncode,'sha256':hashlib.sha256(raw).hexdigest(),'counts':dict(counts),'failed':failed,'skipped':skipped,'special':special,'dirty_status':subprocess.check_output(['git','status','--porcelain'],cwd=work,text=True).splitlines(),'failure_outputs':{t:outputs.get(t,[]) for t in failed},'skip_outputs':{t:outputs.get(t,[]) for t in skipped}}
+ (A/(name+'.json')).write_text(json.dumps(record,indent=2)+'\n');print(name,'rc='+str(r.returncode),dict(counts),'failed='+str(failed),flush=True);return record,raw

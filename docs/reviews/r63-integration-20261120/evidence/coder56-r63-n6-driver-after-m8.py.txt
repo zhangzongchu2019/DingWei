@@ -1,0 +1,8 @@
+import sys,time,json
+sys.path.insert(0,"/data/ai-dev-data/local-run-artifacts/coder56solzzc/r63-integration-20261120")
+from harness import *
+expected=json.loads((A/'GATE-SOURCE.json').read_text())['source']
+while not (A/'ViewMentionRoute-count20.json').exists():time.sleep(10)
+j=json.loads((A/'ViewMentionRoute-count20.json').read_text());assert j['source']==expected
+runtime=json.loads((A/'env.json').read_text())['DW_DESKTOP_INTEGRATION_PYTHON']
+run('N6-driver-locked-runtime',['go','test','./internal/m8','-json','-run','^TestFailureNoticeDriverTurnEndToEnd$','-count=1','-p','1','-timeout','20m'],extra={'DW_FAILURE_NOTICE_PYTHON':runtime})

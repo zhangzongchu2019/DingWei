@@ -1,0 +1,42 @@
+{
+  "name": "C5-N6-guard-business",
+  "source": "6d94038baf5324b01ac14483312faae443c441ad",
+  "worktree": "/data/ai-dev-data/wt-coder-r63-integration-probes",
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-json",
+    "-run",
+    "^TestR63C5ArchiveNeverEnqueuesN6Notice$",
+    "-count=1",
+    "-p",
+    "1",
+    "-timeout",
+    "10m"
+  ],
+  "start": "2026-11-20T14:52:58.572219+00:00",
+  "end": "2026-11-20T14:52:59.682011+00:00",
+  "rc": 1,
+  "sha256": "bc31d62b860b3d85496bbc99081d519aa255b71fabd1f6af28fec257c9a698e5",
+  "counts": {
+    "fail_all": 1,
+    "fail_top": 1
+  },
+  "failed": [
+    "TestR63C5ArchiveNeverEnqueuesN6Notice"
+  ],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [
+    " M internal/store/hub_failure_notice.go"
+  ],
+  "failure_outputs": {
+    "TestR63C5ArchiveNeverEnqueuesN6Notice": [
+      "=== RUN   TestR63C5ArchiveNeverEnqueuesN6Notice\n",
+      "    r63_archive_n6_intersection_test.go:45: R63_C5_N6_ARCHIVE_ENQUEUED_NOTICE\n",
+      "--- FAIL: TestR63C5ArchiveNeverEnqueuesN6Notice (0.18s)\n"
+    ]
+  },
+  "skip_outputs": {}
+}

@@ -1,0 +1,42 @@
+{
+  "name": "migration-inventory-business",
+  "source": "6d94038baf5324b01ac14483312faae443c441ad",
+  "worktree": "/data/ai-dev-data/wt-coder-r63-integration-probes",
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-json",
+    "-run",
+    "^TestR63IntegratedMigrationInventory$",
+    "-count=1",
+    "-p",
+    "1",
+    "-timeout",
+    "10m"
+  ],
+  "start": "2026-11-20T14:53:06.014357+00:00",
+  "end": "2026-11-20T14:53:07.041088+00:00",
+  "rc": 1,
+  "sha256": "0776ff75e08709034de42289b7d574f66f3106179970789fd33bd56f3120093e",
+  "counts": {
+    "fail_all": 1,
+    "fail_top": 1
+  },
+  "failed": [
+    "TestR63IntegratedMigrationInventory"
+  ],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [
+    " D internal/store/migrations/0082_c5_delivery_archive.sql"
+  ],
+  "failure_outputs": {
+    "TestR63IntegratedMigrationInventory": [
+      "=== RUN   TestR63IntegratedMigrationInventory\n",
+      "    r63_integrated_migration_inventory_test.go:15: r63 application migrations=80 want81\n",
+      "--- FAIL: TestR63IntegratedMigrationInventory (0.00s)\n"
+    ]
+  },
+  "skip_outputs": {}
+}

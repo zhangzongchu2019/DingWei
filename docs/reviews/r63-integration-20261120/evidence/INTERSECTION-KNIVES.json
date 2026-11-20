@@ -1,0 +1,42 @@
+[
+  {
+    "knife": "LT-final-guard",
+    "compile": 0,
+    "business": 1,
+    "failed": [
+      "TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG"
+    ],
+    "restored": 0,
+    "restore_sha256": "fa0ae5d71b189636a61a0e48f94ef6618c6befbc88f7fe7c8cb6249434adb7f2"
+  },
+  {
+    "knife": "LT-order-before-reuse",
+    "compile": 0,
+    "business": 1,
+    "failed": [
+      "TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG"
+    ],
+    "restored": 0,
+    "restore_sha256": "fa0ae5d71b189636a61a0e48f94ef6618c6befbc88f7fe7c8cb6249434adb7f2"
+  },
+  {
+    "knife": "C5-N6-guard",
+    "compile": 0,
+    "business": 1,
+    "failed": [
+      "TestR63C5ArchiveNeverEnqueuesN6Notice"
+    ],
+    "restored": 0,
+    "restore_sha256": "3e763a906f7c0575e154de28bd7f1f16df0a0686f70a9527d4163d6f2ef108f2"
+  },
+  {
+    "knife": "migration-inventory",
+    "compile": 0,
+    "business": 1,
+    "failed": [
+      "TestR63IntegratedMigrationInventory"
+    ],
+    "restored": 0,
+    "restore_sha256": "24169eaea80e5520fe11d2daa7c03401bfccf82daf261c69ab34edef88b99d17"
+  }
+]

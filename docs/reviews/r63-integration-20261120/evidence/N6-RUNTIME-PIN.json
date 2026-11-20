@@ -1,0 +1,8 @@
+{
+  "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+  "runtime_version": "Python 3.12.3",
+  "runtime_executable_sha256": "1643dacd9feaedc58f3cc581e4d22577dfe25c09b10282936186ccf0f2e61118",
+  "driver_source": "tools/sessionhelper at fixed source",
+  "DW_FAILURE_NOTICE_PYTHON_equals_locked_helper_runtime": true,
+  "note": "runtime path and private environment are excluded; supplemental command log/metadata retained"
+}

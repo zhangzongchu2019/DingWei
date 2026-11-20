@@ -1,0 +1,27 @@
+{
+  "name": "LT-final-guard-compile",
+  "source": "6d94038baf5324b01ac14483312faae443c441ad",
+  "worktree": "/data/ai-dev-data/wt-coder-r63-integration-probes",
+  "command": [
+    "go",
+    "test",
+    "./internal/extseat",
+    "-run",
+    "^$",
+    "-p",
+    "1"
+  ],
+  "start": "2026-11-20T14:52:29.538233+00:00",
+  "end": "2026-11-20T14:52:30.401692+00:00",
+  "rc": 0,
+  "sha256": "152f3bc5f4a5a21c9f35410348be9db3e2497747729b64c8d6adbd960f05cb52",
+  "counts": {},
+  "failed": [],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [
+    " M internal/extseat/service.go"
+  ],
+  "failure_outputs": {},
+  "skip_outputs": {}
+}

@@ -1,0 +1,76 @@
+{
+  "name": "cmd-full",
+  "source": "c834af112fe34b24420f11f2f056b7648c20aeee",
+  "worktree": "/data/ai-dev-data/wt-coder-r63-integration",
+  "command": [
+    "go",
+    "test",
+    "./cmd/workpulse/...",
+    "-json",
+    "-count=1",
+    "-p",
+    "1",
+    "-timeout",
+    "60m"
+  ],
+  "start": "2026-11-20T14:45:46.664335+00:00",
+  "end": "2026-11-20T14:49:54.509889+00:00",
+  "rc": 0,
+  "sha256": "32b8a5df9fe573b4c7f3f22a7cf553f7ec59104fc7c7c43d4dd8cf2af1ecff6a",
+  "counts": {
+    "pass_all": 291,
+    "pass_top": 183,
+    "skip_all": 7,
+    "skip_top": 7
+  },
+  "failed": [],
+  "skipped": [
+    "TestDCRAdditiveMigrationOldBinaryAndForward",
+    "TestNPSessionPG8To9AndR50BinaryCompatibility",
+    "TestR31OldBinarySchemaReadCompatibility",
+    "TestHLCFaultProcessMatrix",
+    "TestHLCBindFailure",
+    "TestHLCLoadMatrix",
+    "TestHLCS007Full"
+  ],
+  "special": [],
+  "dirty_status": [],
+  "failure_outputs": {},
+  "skip_outputs": {
+    "TestDCRAdditiveMigrationOldBinaryAndForward": [
+      "=== RUN   TestDCRAdditiveMigrationOldBinaryAndForward\n",
+      "    mcpgw_dcr_rollback_test.go:34: requires independently built frozen 4a349ee5 executable via DW_DCR_OLD_BINARY\n",
+      "--- SKIP: TestDCRAdditiveMigrationOldBinaryAndForward (0.00s)\n"
+    ],
+    "TestNPSessionPG8To9AndR50BinaryCompatibility": [
+      "=== RUN   TestNPSessionPG8To9AndR50BinaryCompatibility\n",
+      "    np_session_migration_binary_test.go:26: set independently built current and certified R50 binary paths\n",
+      "--- SKIP: TestNPSessionPG8To9AndR50BinaryCompatibility (0.00s)\n"
+    ],
+    "TestR31OldBinarySchemaReadCompatibility": [
+      "=== RUN   TestR31OldBinarySchemaReadCompatibility\n",
+      "    r31_rollback_compat_test.go:23: requires independently built R30 binary via R31_R30_BINARY\n",
+      "--- SKIP: TestR31OldBinarySchemaReadCompatibility (0.00s)\n"
+    ],
+    "TestHLCFaultProcessMatrix": [
+      "=== RUN   TestHLCFaultProcessMatrix\n",
+      "    shutdown_fault_process_test.go:94: isolated fault/watchdog runner tests/hlc/fault_matrix.py\n",
+      "--- SKIP: TestHLCFaultProcessMatrix (0.00s)\n"
+    ],
+    "TestHLCBindFailure": [
+      "=== RUN   TestHLCBindFailure\n",
+      "    shutdown_fault_process_test.go:329: isolated startup failure runner\n",
+      "--- SKIP: TestHLCBindFailure (0.00s)\n"
+    ],
+    "TestHLCLoadMatrix": [
+      "=== RUN   TestHLCLoadMatrix\n",
+      "    shutdown_load_test.go:563: isolated actual-process matrix: tests/hlc/process_matrix.py\n",
+      "--- SKIP: TestHLCLoadMatrix (0.00s)\n"
+    ],
+    "TestHLCS007Full": [
+      "=== RUN   TestHLCS007Full\n",
+      "    shutdown_mixed_fault_process_test.go:164: isolated full mixed fault: tests/hlc/s007_full.py\n",
+      "--- SKIP: TestHLCS007Full (0.00s)\n"
+    ]
+  }
+}

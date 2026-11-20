@@ -1,0 +1,27 @@
+{
+  "name": "LT-order-before-reuse-compile",
+  "source": "6d94038baf5324b01ac14483312faae443c441ad",
+  "worktree": "/data/ai-dev-data/wt-coder-r63-integration-probes",
+  "command": [
+    "go",
+    "test",
+    "./internal/extseat",
+    "-run",
+    "^$",
+    "-p",
+    "1"
+  ],
+  "start": "2026-11-20T14:52:42.635625+00:00",
+  "end": "2026-11-20T14:52:43.497712+00:00",
+  "rc": 0,
+  "sha256": "5152d6396715ca382cbb92bf517176598c5f7a1f3136a58834fdcf23e98e194a",
+  "counts": {},
+  "failed": [],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [
+    " M internal/extseat/service.go"
+  ],
+  "failure_outputs": {},
+  "skip_outputs": {}
+}

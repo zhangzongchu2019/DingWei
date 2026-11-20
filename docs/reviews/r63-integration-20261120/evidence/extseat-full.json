@@ -1,0 +1,30 @@
+{
+  "name": "extseat-full",
+  "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+  "worktree": "/data/ai-dev-data/wt-coder-r63-integration",
+  "command": [
+    "go",
+    "test",
+    "./internal/extseat",
+    "-json",
+    "-count=1",
+    "-p",
+    "1",
+    "-timeout",
+    "60m"
+  ],
+  "start": "2026-11-20T15:02:41.713543+00:00",
+  "end": "2026-11-20T15:06:25.129784+00:00",
+  "rc": 0,
+  "sha256": "4abed73766c33335e6fb320ff0eaa359e08f566cae04459bb1fa08d43051363d",
+  "counts": {
+    "pass_all": 117,
+    "pass_top": 78
+  },
+  "failed": [],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [],
+  "failure_outputs": {},
+  "skip_outputs": {}
+}

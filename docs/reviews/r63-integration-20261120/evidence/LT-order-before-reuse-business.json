@@ -1,0 +1,42 @@
+{
+  "name": "LT-order-before-reuse-business",
+  "source": "6d94038baf5324b01ac14483312faae443c441ad",
+  "worktree": "/data/ai-dev-data/wt-coder-r63-integration-probes",
+  "command": [
+    "go",
+    "test",
+    "./internal/extseat",
+    "-json",
+    "-run",
+    "^TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG$",
+    "-count=1",
+    "-p",
+    "1",
+    "-timeout",
+    "10m"
+  ],
+  "start": "2026-11-20T14:52:43.543842+00:00",
+  "end": "2026-11-20T14:52:46.557828+00:00",
+  "rc": 1,
+  "sha256": "1ad1a53b528f9e1f173916730b3f7a229b90b6d0585421c544b50a4008391017",
+  "counts": {
+    "fail_all": 1,
+    "fail_top": 1
+  },
+  "failed": [
+    "TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG"
+  ],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [
+    " M internal/extseat/service.go"
+  ],
+  "failure_outputs": {
+    "TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG": [
+      "=== RUN   TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG\n",
+      "    consent_policy_pg_test.go:65: removed policy issued real seat/token: LT_DD_POLICY_AFTER_TENTATIVE_REUSE: generation=1 want=2 tokens=1 want2\n",
+      "--- FAIL: TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG (2.49s)\n"
+    ]
+  },
+  "skip_outputs": {}
+}

@@ -1,0 +1,13 @@
+diff --git a/internal/store/hub_failure_notice.go b/internal/store/hub_failure_notice.go
+index 732477255..6291e1587 100644
+--- a/internal/store/hub_failure_notice.go
++++ b/internal/store/hub_failure_notice.go
+@@ -135,7 +135,7 @@ func (n HubFailureNoticeView) EventJSON() ([]byte, error) {
+ // It is called in the same transaction as the source delivery terminal update.
+ // The ordinary session_delivery Claim/drain queries can never see this row.
+ func enqueueHubFailureNoticeTx(ctx context.Context, tx *sql.Tx, d model.SessionDelivery, reason string, now time.Time) (bool, error) {
+-	if !model.N6FailureNoticeReasonAllowed(reason) || d.Provenance == model.FailureNoticeProvenance {
++	if d.Provenance == model.FailureNoticeProvenance {
+ 		return false, nil
+ 	}
+ 	if d.SourceType != "session_inbound" && !strings.HasPrefix(d.SourceType, "session_inbound/subagent/") {

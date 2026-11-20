@@ -1,0 +1,27 @@
+{
+  "name": "C5-N6-guard-compile",
+  "source": "6d94038baf5324b01ac14483312faae443c441ad",
+  "worktree": "/data/ai-dev-data/wt-coder-r63-integration-probes",
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-run",
+    "^$",
+    "-p",
+    "1"
+  ],
+  "start": "2026-11-20T14:52:55.157186+00:00",
+  "end": "2026-11-20T14:52:58.524070+00:00",
+  "rc": 0,
+  "sha256": "05ceb86205bb96f5637008a0c09a7fbc489cfa63383a618d4c8e7f95f11c3510",
+  "counts": {},
+  "failed": [],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [
+    " M internal/store/hub_failure_notice.go"
+  ],
+  "failure_outputs": {},
+  "skip_outputs": {}
+}

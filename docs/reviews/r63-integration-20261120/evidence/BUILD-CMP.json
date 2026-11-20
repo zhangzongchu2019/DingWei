@@ -1,0 +1,29 @@
+{
+  "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+  "artifacts": {
+    "workpulse": {
+      "cmp_rc": 0,
+      "build1_sha256": "f74748486a8b102477c34685b2d633821866a5e8fb6808f55f41bc9ec5571b2b",
+      "build2_sha256": "f74748486a8b102477c34685b2d633821866a5e8fb6808f55f41bc9ec5571b2b",
+      "size": 43712664
+    },
+    "fcs": {
+      "cmp_rc": 0,
+      "build1_sha256": "f25dd230be265140bba86c4212ff736b82c3fcac5cca3ea6e6f3897a4160b69e",
+      "build2_sha256": "f25dd230be265140bba86c4212ff736b82c3fcac5cca3ea6e6f3897a4160b69e",
+      "size": 15597720
+    },
+    "file-service": {
+      "cmp_rc": 0,
+      "build1_sha256": "2b9f22ae9636eb00049068fb3d8b053f7da17d052e91c1ef2e8da44e7c6fad58",
+      "build2_sha256": "2b9f22ae9636eb00049068fb3d8b053f7da17d052e91c1ef2e8da44e7c6fad58",
+      "size": 9420952
+    },
+    "nodeagent": {
+      "cmp_rc": 0,
+      "build1_sha256": "31026a574ae4f05930d3f44767cc4e4aa1177c4bdb4052996c4bf04f50354c9b",
+      "build2_sha256": "31026a574ae4f05930d3f44767cc4e4aa1177c4bdb4052996c4bf04f50354c9b",
+      "size": 6099096
+    }
+  }
+}

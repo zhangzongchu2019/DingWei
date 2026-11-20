@@ -1,0 +1,26 @@
+import sys,hashlib,json
+from pathlib import Path
+sys.path.insert(0,"/data/ai-dev-data/local-run-artifacts/coder56solzzc/r63-integration-20261120")
+from harness import *
+P=Path('/data/ai-dev-data/wt-coder-r63-integration-probes')
+items=[
+ ('LT-final-guard','internal/extseat/service.go','return s.ConsentGuard(ctx, tx, p, targetID)','return nil','./internal/extseat','^TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG$'),
+ ('LT-order-before-reuse','internal/extseat/service.go','now = s.now() // F4：候选行锁（含 AG）已取得；锁后重采样判定钟再签发新枚。','if err := s.finishConsent(ctx, tx, seat.Principal, ag.ID); err != nil { return err }\nnow = s.now() // F4：候选行锁（含 AG）已取得；锁后重采样判定钟再签发新枚。','./internal/extseat','^TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG$'),
+ ('C5-N6-guard','internal/store/hub_failure_notice.go','if !model.N6FailureNoticeReasonAllowed(reason) || d.Provenance == model.FailureNoticeProvenance {','if d.Provenance == model.FailureNoticeProvenance {','./internal/store','^TestR63C5ArchiveNeverEnqueuesN6Notice$'),
+ ('migration-inventory','internal/store/migrations/0082_c5_delivery_archive.sql',None,None,'./internal/store','^TestR63IntegratedMigrationInventory$')]
+summary=[]
+for k,f,a,b,pkg,pat in items:
+ src=P/f;original=src.read_bytes()
+ try:
+  if a is None:src.unlink()
+  else:
+   assert original.count(a.encode())==1,(k,'anchor');src.write_bytes(original.replace(a.encode(),b.encode()))
+  (A/(k+'.diff')).write_bytes(subprocess.check_output(['git','diff','--',f],cwd=P))
+  build,_=run(k+'-compile',['go','test',pkg,'-run','^$','-p','1'],P)
+  red,_=run(k+'-business',['go','test',pkg,'-json','-run',pat,'-count=1','-p','1','-timeout','10m'],P)
+ finally:src.write_bytes(original)
+ assert src.read_bytes()==original
+ green,_=run(k+'-restored-count3',['go','test',pkg,'-json','-run',pat,'-count=3','-p','1','-timeout','10m'],P)
+ summary.append({'knife':k,'compile':build['rc'],'business':red['rc'],'failed':red['failed'],'restored':green['rc'],'restore_sha256':hashlib.sha256(original).hexdigest()})
+ (A/'INTERSECTION-KNIVES.json').write_text(json.dumps(summary,indent=2)+'\n')
+ assert build['rc']==0 and red['rc']==1 and red['failed'] and green['rc']==0,(k,'result')

@@ -1,0 +1,75 @@
+{
+  "name": "integration-preflight-count3",
+  "source": "7204b22453ba41dab3e11d1932f5c26483658c2b",
+  "worktree": "/data/ai-dev-data/wt-coder-r63-integration",
+  "command": [
+    "go",
+    "test",
+    "./internal/store/migrate",
+    "./internal/store",
+    "./internal/extseat",
+    "./cmd/workpulse",
+    "-json",
+    "-run",
+    "TestMigrate|TestConsent0108|TestR63|TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG|TestEmptyDBHubEntryMigratesAndCreatesNoAccount",
+    "-count=3",
+    "-p",
+    "1",
+    "-timeout",
+    "20m"
+  ],
+  "start": "2026-11-20T14:41:01.827905+00:00",
+  "end": "2026-11-20T14:43:19.566018+00:00",
+  "rc": 1,
+  "sha256": "41b70f52025099ac9d170993117ef0bf3f3ea9d2c85b389ee02928cf8a65bdc1",
+  "counts": {
+    "pass_all": 81,
+    "pass_top": 57,
+    "fail_all": 6,
+    "fail_top": 3
+  },
+  "failed": [
+    "TestMigrate_DomainScopingOnRealLedger/\u65e2\u6709_Hub_\u5347\u7ea7\u5e94\u7528\u5168\u90e8\u540e\u7eed_Hub_\u8fc1\u79fb",
+    "TestMigrate_DomainScopingOnRealLedger",
+    "TestMigrate_DomainScopingOnRealLedger/\u65e2\u6709_Hub_\u5347\u7ea7\u5e94\u7528\u5168\u90e8\u540e\u7eed_Hub_\u8fc1\u79fb",
+    "TestMigrate_DomainScopingOnRealLedger",
+    "TestMigrate_DomainScopingOnRealLedger/\u65e2\u6709_Hub_\u5347\u7ea7\u5e94\u7528\u5168\u90e8\u540e\u7eed_Hub_\u8fc1\u79fb",
+    "TestMigrate_DomainScopingOnRealLedger"
+  ],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [
+    "?? docs/reviews/r63-integration-20261120/"
+  ],
+  "failure_outputs": {
+    "TestMigrate_DomainScopingOnRealLedger/\u65e2\u6709_Hub_\u5347\u7ea7\u5e94\u7528\u5168\u90e8\u540e\u7eed_Hub_\u8fc1\u79fb": [
+      "=== RUN   TestMigrate_DomainScopingOnRealLedger/\u65e2\u6709_Hub_\u5347\u7ea7\u5e94\u7528\u5168\u90e8\u540e\u7eed_Hub_\u8fc1\u79fb\n",
+      "    domains_test.go:323: \u8868\u6e05\u5355\u52a8\u4e86\uff1a\n",
+      "        \u8fc1\u524d [audit_log np_agent np_enroll_application np_group np_group_member np_identity np_registration_code np_session np_user schema_migrations]\n",
+      "        \u8fc1\u540e [audit_log console_transport_slot g4_account_grant g4_account_login g4_account_pool g4_audit g4_backup g4_hosted_seat g4_lifecycle_job g4_node g4_node_access_grant g4_node_credential g4_quota g4_quota_notice g4_seat_event g4_team_key mcpgw_dcr_binding mcpgw_dcr_bucket mcpgw_dcr_client mcpgw_oauth np_agent np_agent_feishu_copy_outbox np_consent_target_audit np_consent_target_member np_consent_target_policy np_device_claim np_enroll_application np_external_principal np_extseat np_extseat_feishu_copy np_extseat_inbox np_extseat_outbox np_extseat_send_key np_extseat_token np_group np_group_member np_identity np_registration_code np_session np_temp_group np_temp_group_member np_temp_group_use np_user schema_migrations]\n",
+      "    domains_test.go:328: \u8d26\u591a\u4e86\u6761\u76ee\uff1a\u8fc1\u524d [0001_core_baseline.sql 0100_identity_baseline.sql]\u3001\u8fc1\u540e [0001_core_baseline.sql 0100_identity_baseline.sql 0101_group_communication.sql 0102_device_claim.sql 0103_agent_last_source_r31.sql 0104_np_session_created_at.sql 0105_extseat.sql 0106_tempgroup.sql 0107_mcpgw_oauth.sql 0108_extseat_short_name.sql 0110_extseat_expect_reply.sql 0111_extseat_feishu_copy.sql 0112_np_agent_display_name.sql 0113_extseat_groups.sql 0114_agent_feishu_summary_copy.sql 0115_mcpgw_dcr.sql 0116_extseat_dedup.sql 0117_live_consent_targets.sql 0200_hosted_r30_baseline.sql 0201_hosted_node_access_r31.sql 0300_console_transport_slot.sql]\n",
+      "--- FAIL: TestMigrate_DomainScopingOnRealLedger/\u65e2\u6709_Hub_\u5347\u7ea7\u5e94\u7528\u5168\u90e8\u540e\u7eed_Hub_\u8fc1\u79fb (0.18s)\n",
+      "=== RUN   TestMigrate_DomainScopingOnRealLedger/\u65e2\u6709_Hub_\u5347\u7ea7\u5e94\u7528\u5168\u90e8\u540e\u7eed_Hub_\u8fc1\u79fb\n",
+      "    domains_test.go:323: \u8868\u6e05\u5355\u52a8\u4e86\uff1a\n",
+      "        \u8fc1\u524d [audit_log np_agent np_enroll_application np_group np_group_member np_identity np_registration_code np_session np_user schema_migrations]\n",
+      "        \u8fc1\u540e [audit_log console_transport_slot g4_account_grant g4_account_login g4_account_pool g4_audit g4_backup g4_hosted_seat g4_lifecycle_job g4_node g4_node_access_grant g4_node_credential g4_quota g4_quota_notice g4_seat_event g4_team_key mcpgw_dcr_binding mcpgw_dcr_bucket mcpgw_dcr_client mcpgw_oauth np_agent np_agent_feishu_copy_outbox np_consent_target_audit np_consent_target_member np_consent_target_policy np_device_claim np_enroll_application np_external_principal np_extseat np_extseat_feishu_copy np_extseat_inbox np_extseat_outbox np_extseat_send_key np_extseat_token np_group np_group_member np_identity np_registration_code np_session np_temp_group np_temp_group_member np_temp_group_use np_user schema_migrations]\n",
+      "    domains_test.go:328: \u8d26\u591a\u4e86\u6761\u76ee\uff1a\u8fc1\u524d [0001_core_baseline.sql 0100_identity_baseline.sql]\u3001\u8fc1\u540e [0001_core_baseline.sql 0100_identity_baseline.sql 0101_group_communication.sql 0102_device_claim.sql 0103_agent_last_source_r31.sql 0104_np_session_created_at.sql 0105_extseat.sql 0106_tempgroup.sql 0107_mcpgw_oauth.sql 0108_extseat_short_name.sql 0110_extseat_expect_reply.sql 0111_extseat_feishu_copy.sql 0112_np_agent_display_name.sql 0113_extseat_groups.sql 0114_agent_feishu_summary_copy.sql 0115_mcpgw_dcr.sql 0116_extseat_dedup.sql 0117_live_consent_targets.sql 0200_hosted_r30_baseline.sql 0201_hosted_node_access_r31.sql 0300_console_transport_slot.sql]\n",
+      "--- FAIL: TestMigrate_DomainScopingOnRealLedger/\u65e2\u6709_Hub_\u5347\u7ea7\u5e94\u7528\u5168\u90e8\u540e\u7eed_Hub_\u8fc1\u79fb (0.13s)\n",
+      "=== RUN   TestMigrate_DomainScopingOnRealLedger/\u65e2\u6709_Hub_\u5347\u7ea7\u5e94\u7528\u5168\u90e8\u540e\u7eed_Hub_\u8fc1\u79fb\n",
+      "    domains_test.go:323: \u8868\u6e05\u5355\u52a8\u4e86\uff1a\n",
+      "        \u8fc1\u524d [audit_log np_agent np_enroll_application np_group np_group_member np_identity np_registration_code np_session np_user schema_migrations]\n",
+      "        \u8fc1\u540e [audit_log console_transport_slot g4_account_grant g4_account_login g4_account_pool g4_audit g4_backup g4_hosted_seat g4_lifecycle_job g4_node g4_node_access_grant g4_node_credential g4_quota g4_quota_notice g4_seat_event g4_team_key mcpgw_dcr_binding mcpgw_dcr_bucket mcpgw_dcr_client mcpgw_oauth np_agent np_agent_feishu_copy_outbox np_consent_target_audit np_consent_target_member np_consent_target_policy np_device_claim np_enroll_application np_external_principal np_extseat np_extseat_feishu_copy np_extseat_inbox np_extseat_outbox np_extseat_send_key np_extseat_token np_group np_group_member np_identity np_registration_code np_session np_temp_group np_temp_group_member np_temp_group_use np_user schema_migrations]\n",
+      "    domains_test.go:328: \u8d26\u591a\u4e86\u6761\u76ee\uff1a\u8fc1\u524d [0001_core_baseline.sql 0100_identity_baseline.sql]\u3001\u8fc1\u540e [0001_core_baseline.sql 0100_identity_baseline.sql 0101_group_communication.sql 0102_device_claim.sql 0103_agent_last_source_r31.sql 0104_np_session_created_at.sql 0105_extseat.sql 0106_tempgroup.sql 0107_mcpgw_oauth.sql 0108_extseat_short_name.sql 0110_extseat_expect_reply.sql 0111_extseat_feishu_copy.sql 0112_np_agent_display_name.sql 0113_extseat_groups.sql 0114_agent_feishu_summary_copy.sql 0115_mcpgw_dcr.sql 0116_extseat_dedup.sql 0117_live_consent_targets.sql 0200_hosted_r30_baseline.sql 0201_hosted_node_access_r31.sql 0300_console_transport_slot.sql]\n",
+      "--- FAIL: TestMigrate_DomainScopingOnRealLedger/\u65e2\u6709_Hub_\u5347\u7ea7\u5e94\u7528\u5168\u90e8\u540e\u7eed_Hub_\u8fc1\u79fb (0.14s)\n"
+    ],
+    "TestMigrate_DomainScopingOnRealLedger": [
+      "=== RUN   TestMigrate_DomainScopingOnRealLedger\n",
+      "--- FAIL: TestMigrate_DomainScopingOnRealLedger (4.10s)\n",
+      "=== RUN   TestMigrate_DomainScopingOnRealLedger\n",
+      "--- FAIL: TestMigrate_DomainScopingOnRealLedger (3.79s)\n",
+      "=== RUN   TestMigrate_DomainScopingOnRealLedger\n",
+      "--- FAIL: TestMigrate_DomainScopingOnRealLedger (3.59s)\n"
+    ]
+  },
+  "skip_outputs": {}
+}

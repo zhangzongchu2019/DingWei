@@ -1,0 +1,42 @@
+{
+  "name": "LT-final-guard-business",
+  "source": "c834af112fe34b24420f11f2f056b7648c20aeee",
+  "worktree": "/data/ai-dev-data/wt-coder-r63-integration-probes",
+  "command": [
+    "go",
+    "test",
+    "./internal/extseat",
+    "-json",
+    "-run",
+    "^TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG$",
+    "-count=1",
+    "-p",
+    "1",
+    "-timeout",
+    "10m"
+  ],
+  "start": "2026-11-20T14:47:28.774875+00:00",
+  "end": "2026-11-20T14:47:33.565327+00:00",
+  "rc": 1,
+  "sha256": "a22ffc65779fb8e5ba0bda8a4dab9a6da9f2902b94659a01142ab9cf3a7efb1e",
+  "counts": {
+    "fail_all": 1,
+    "fail_top": 1
+  },
+  "failed": [
+    "TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG"
+  ],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [
+    " M internal/extseat/service.go"
+  ],
+  "failure_outputs": {
+    "TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG": [
+      "=== RUN   TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG\n",
+      "    consent_policy_pg_test.go:64: removed policy issued real seat/token: <nil>\n",
+      "--- FAIL: TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG (4.11s)\n"
+    ]
+  },
+  "skip_outputs": {}
+}

@@ -1,0 +1,6 @@
+import sys
+from pathlib import Path
+sys.path.insert(0,"/data/ai-dev-data/local-run-artifacts/coder56solzzc/r63-integration-20261120")
+from harness import *
+B=Path("/data/ai-dev-data/wt-coder-r63-integration-browser")
+run("browser-all-final",["python3","tools/run-browser-regressions.py","--receipt",str(A/"browser-receipt-final.txt")],B)
