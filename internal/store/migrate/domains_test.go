@@ -236,8 +236,8 @@ func TestMigrate_DomainScopingOnRealLedger(t *testing.T) {
 		}
 		rows := ledgerRows(t, pool)
 
-		if len(rows) != 19 || rows["0103_agent_last_source_r31.sql"].digest == "" || rows["0200_hosted_r30_baseline.sql"].digest == "" || rows["0201_hosted_node_access_r31.sql"].digest == "" || rows["0102_device_claim.sql"].digest == "" || rows[coreEntry].digest == "" || rows[frozenIdentityEntry].digest == "" || rows["0101_group_communication.sql"].digest == "" || rows["0112_np_agent_display_name.sql"].digest == "" || rows["0113_extseat_groups.sql"].digest == "" || rows["0116_extseat_dedup.sql"].digest == "" {
-			t.Errorf("账上读到 %v，要 Hub 域十九条（含 %s 与 %s）", keysOf(rows), coreEntry, frozenIdentityEntry)
+		if len(rows) != 21 || rows["0103_agent_last_source_r31.sql"].digest == "" || rows["0200_hosted_r30_baseline.sql"].digest == "" || rows["0201_hosted_node_access_r31.sql"].digest == "" || rows["0102_device_claim.sql"].digest == "" || rows[coreEntry].digest == "" || rows[frozenIdentityEntry].digest == "" || rows["0101_group_communication.sql"].digest == "" || rows["0112_np_agent_display_name.sql"].digest == "" || rows["0113_extseat_groups.sql"].digest == "" || rows["0116_extseat_dedup.sql"].digest == "" {
+			t.Errorf("账上读到 %v，要 Hub 域二十一条（含 %s 与 %s）", keysOf(rows), coreEntry, frozenIdentityEntry)
 		}
 
 		if _, ok := rows[frozenFanoutEntry]; ok {
