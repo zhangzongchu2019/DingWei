@@ -1,0 +1,14 @@
+{
+  "reason": "Existing helper browser suite missing from SUITES; stop own canonical attempt before registering suite and restarting on new source; partial canonical not PASS",
+  "terminated_own_pids": [
+    3323,
+    5562,
+    6269,
+    6274,
+    6275,
+    6446,
+    6448,
+    6450,
+    6452
+  ]
+}

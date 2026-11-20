@@ -1,0 +1,125 @@
+[
+  {
+    "name": "targeted-green",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8/",
+      "-json",
+      "-run",
+      "^TestHelperUpdateReasonTextCoversKnownVocabulary$",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "10m"
+    ],
+    "source": "53b1e237b848a7b3c19f502e724edd4d10621dcf",
+    "start": "2026-11-20T02:54:26.308466+00:00",
+    "end": "2026-11-20T02:54:28.589318+00:00",
+    "rc": 0,
+    "sha256": "18fa3375d6c916949eb12798e10bd6f0cc5a33e8caf31ac4670cdd8f9906f141",
+    "passed": [
+      "TestHelperUpdateReasonTextCoversKnownVocabulary"
+    ],
+    "failed": [],
+    "skipped": []
+  },
+  {
+    "name": "browser-green",
+    "command": [
+      "node",
+      "view-service/console-helper-update-regression.js"
+    ],
+    "source": "53b1e237b848a7b3c19f502e724edd4d10621dcf",
+    "start": "2026-11-20T02:54:28.589638+00:00",
+    "end": "2026-11-20T02:54:32.982630+00:00",
+    "rc": 0,
+    "sha256": "1b50c10805081b7e73b61ab3bdf881561f9494de88a99e2f5d41c00cbb22c43f",
+    "passed": [],
+    "failed": [],
+    "skipped": []
+  },
+  {
+    "name": "M1-go-red",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8/",
+      "-json",
+      "-run",
+      "^TestHelperUpdateReasonTextCoversKnownVocabulary$",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "10m"
+    ],
+    "source": "53b1e237b848a7b3c19f502e724edd4d10621dcf",
+    "start": "2026-11-20T02:54:32.983448+00:00",
+    "end": "2026-11-20T02:54:35.325780+00:00",
+    "rc": 1,
+    "sha256": "ada4be2043cdc88112337cbd985468bfcb5f34756ee24b805b486dfbed112dbd",
+    "passed": [],
+    "failed": [
+      "TestHelperUpdateReasonTextCoversKnownVocabulary"
+    ],
+    "skipped": []
+  },
+  {
+    "name": "M1-browser-red",
+    "command": [
+      "node",
+      "view-service/console-helper-update-regression.js"
+    ],
+    "source": "53b1e237b848a7b3c19f502e724edd4d10621dcf",
+    "start": "2026-11-20T02:54:35.326093+00:00",
+    "end": "2026-11-20T02:54:37.963803+00:00",
+    "rc": 1,
+    "sha256": "6634ba8c2e2c27a973ab0200eb81a859352344fba2358987895da34efdfeacfb",
+    "passed": [],
+    "failed": [],
+    "skipped": []
+  },
+  {
+    "name": "M1-go-restored",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8/",
+      "-json",
+      "-run",
+      "^TestHelperUpdateReasonTextCoversKnownVocabulary$",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "10m"
+    ],
+    "source": "53b1e237b848a7b3c19f502e724edd4d10621dcf",
+    "start": "2026-11-20T02:54:37.964260+00:00",
+    "end": "2026-11-20T02:54:40.367436+00:00",
+    "rc": 0,
+    "sha256": "6ee8a7fb6c2939a2b7f81570736b5cfe39ce366d3c2a4ca30030cd4e7218e87e",
+    "passed": [
+      "TestHelperUpdateReasonTextCoversKnownVocabulary"
+    ],
+    "failed": [],
+    "skipped": []
+  },
+  {
+    "name": "M1-browser-restored",
+    "command": [
+      "node",
+      "view-service/console-helper-update-regression.js"
+    ],
+    "source": "53b1e237b848a7b3c19f502e724edd4d10621dcf",
+    "start": "2026-11-20T02:54:40.367785+00:00",
+    "end": "2026-11-20T02:54:44.814527+00:00",
+    "rc": 0,
+    "sha256": "1b50c10805081b7e73b61ab3bdf881561f9494de88a99e2f5d41c00cbb22c43f",
+    "passed": [],
+    "failed": [],
+    "skipped": []
+  }
+]

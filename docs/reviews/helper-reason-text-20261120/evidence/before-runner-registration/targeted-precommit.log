@@ -1,0 +1,5 @@
+=== RUN   TestHelperUpdateReasonTextCoversKnownVocabulary
+    helper_update_reason_text_test.go:74: covered 36 nonempty helper reason cases with 45 Console mappings
+--- PASS: TestHelperUpdateReasonTextCoversKnownVocabulary (0.00s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/m8	0.010s

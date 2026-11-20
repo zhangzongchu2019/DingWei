@@ -14,6 +14,8 @@
 
 - [x] T-04 补齐闭词表中文步骤与检查建议，保留未知回退。
 - [x] T-05 AST 闭词表覆盖测试及浏览器 download_failed 显示格。
-- [ ] T-06 删除 download_failed 必红刀、完整指定门、Git证据及交件。
+- [x] T-06 删除 download_failed 必红刀、完整指定门与Git证据；交件后等待组长复核重冻。
 
 2026-11-20 coder56solzzc：按组长新派单追加T-04～T-06；完成源码与测试，未自验收；阻塞无；下一步必红刀与全部指定门，N-6新锚优先。父提交5313b8c708907f3ed8b36b6eca02ac14ab9a9a5b。
+
+2026-11-20 coder56solzzc：S-R63-HELPER-REASON-TEXT自测完成，受测源码6e24bd18b969b24cca1ede98e38829cc6f07f40b（中文与覆盖53b1e237b、总runner登记6e24bd18b），36非空原因全部覆盖；M1删映射Go/浏览器同时业务红、恢复绿。canonical双profile各1290+9、m8定向25顶层46全层/0SKIP、整包1006顶层1694全层/29SKIP/0FAIL、浏览器57套aggregate0、strict52/0；SKIP具名与取证脚本两次修订过程见docs/reviews/helper-reason-text-20261120。派单后fetch仍5313b8c7，未见并发规格改动。阻塞无；下一步普通push交审，等待组长独立复核重冻。无main/部署/重启动作；N-6新冻结锚优先。

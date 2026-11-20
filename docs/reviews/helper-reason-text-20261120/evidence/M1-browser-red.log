@@ -1,0 +1,16 @@
+PASS does not fetch catalog until panel opened
+PASS latest default preserves explicit selection on refresh and recomputes eligibility
+PASS single uses registered SHA and one opaque Agent ID only
+PASS batch submits only explicitly selected eligible owned rows
+PASS old helper is manual-required with disabled action
+PASS installed and restarted stay unconfirmed, confirmed is explicit
+PASS rollback and failure reason visible without claiming success
+PASS package-invalid is explained while an unknown reason is redacted
+fixture status:  posts: []
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /升级包下载失败/. Input:
+
+'\tOne.owner\t0.2.3.1\t失败（目标 0.2.3.2） · 升级失败，原因未知\t升级'
+
+    at /data/ai-dev-data/wt-coder-r63-helper-release-order/view-service/console-helper-update-regression.js:58:11
+    at async test (/data/ai-dev-data/wt-coder-r63-helper-release-order/view-service/console-helper-update-regression.js:25:151)
+    at async /data/ai-dev-data/wt-coder-r63-helper-release-order/view-service/console-helper-update-regression.js:54:3

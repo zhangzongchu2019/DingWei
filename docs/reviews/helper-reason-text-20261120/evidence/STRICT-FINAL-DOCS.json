@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict",
+    "--no-interactive"
+  ],
+  "start": "2026-11-20T03:29:04.596503+00:00",
+  "end": "2026-11-20T03:29:04.876630+00:00",
+  "rc": 0
+}
