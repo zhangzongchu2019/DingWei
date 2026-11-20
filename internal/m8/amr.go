@@ -502,7 +502,7 @@ func (p *amrProcessor) ingestWithSourceAgentID(keyID, sessionName, sourceAgentID
 		body = amrTruncatedBody(body, p.routeBodyMax)
 	}
 	select {
-	case p.queue <- amrRouteJob{key: key, body: body, sourceAgentID: sourceAgentID, systemNotification: t.systemNotification}:
+	case p.queue <- amrRouteJob{key: key, body: body, sourceAgentID: t.sourceAgentID, systemNotification: t.systemNotification}:
 		p.stats.queued++
 		p.mu.Unlock()
 	default:
