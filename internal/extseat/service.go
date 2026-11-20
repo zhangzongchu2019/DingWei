@@ -10,6 +10,7 @@ import (
 	"errors"
 	"io"
 	"log"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -493,8 +494,32 @@ func (s *Service) pairedReuseCandidate(ctx context.Context, tx repo.Tx, ph, targ
 	}
 	rows.Close()
 	now = s.now() // F2：候选 seat 行锁（FOR UPDATE）已取得，等待可能恰跨 AG 到期整点；锁后重采样判定钟，过期即不复用、走新建。
+	// F3：席位锁等待期间另一事务可能已提交解散；READ COMMITTED 的 FOR UPDATE 只重取
+	// 被锁行（s/a/u），候选 SELECT 起始的 JOIN g 快照不随之刷新。锁后以新语句
+	// FOR UPDATE 重读并锁定 AG，用新鲜值重判；锁序 seat→AG（解散/延期/清扫只锁 AG
+	// 不触 np_extseat，无环）。AG 行不存在则配对分支不成立，普通组分支另判。
+	// 固定锁序：候选 AG 去重后按主键 code 升序逐一加锁，再按候选优先级重判；
+	// 候选集合交叉的两个复用事务加锁次序全局一致，不成环。
+	codes := make([]string, 0, len(candidates))
+	seen := make(map[string]bool, len(candidates))
 	for _, c := range candidates {
-		if !c.dissolved.Valid && now.Before(c.groupExpires) && c.generation == c.groupGeneration {
+		if !seen[string(c.group)] {
+			seen[string(c.group)] = true
+			codes = append(codes, string(c.group))
+		}
+	}
+	sort.Strings(codes)
+	states := make(map[string]lockedGroupState, len(codes))
+	for _, code := range codes {
+		st, e := s.lockedGroupStateTx(ctx, tx, code)
+		if e != nil {
+			return reuseCandidate{}, false, e
+		}
+		states[code] = st
+	}
+	for _, c := range candidates {
+		st := states[string(c.group)]
+		if st.found && !st.dissolved.Valid && now.Before(st.expires) && c.generation == st.generation {
 			return c, true, nil
 		}
 		if c.routingEnabled {
@@ -508,6 +533,31 @@ func (s *Service) pairedReuseCandidate(ctx context.Context, tx repo.Tx, ph, targ
 		}
 	}
 	return reuseCandidate{}, false, nil
+}
+
+type lockedGroupState struct {
+	dissolved  sql.NullTime
+	expires    time.Time
+	generation int64
+	found      bool
+}
+
+// lockedGroupStateTx F3：新语句重读 AG 状态并加行锁（快照新鲜＋与解散写串行）。
+// 选 FOR UPDATE 而非 FOR SHARE：复用路径现不写 AG 行，FOR SHARE 亦挡解散；但全部
+// AG 写方（解散/延期/清扫）均 FOR UPDATE，统一锁型避免同事务后续若写 AG 时的
+// SHARE→UPDATE 升级死锁面；同 ph 签发已被 advisory 锁串行，跨 ph 不共享 AG，
+// FOR SHARE 的并发收益在生产形状下为零，取更强且可单序陈述的 FOR UPDATE。
+func (s *Service) lockedGroupStateTx(ctx context.Context, tx repo.Tx, code string) (lockedGroupState, error) {
+	var st lockedGroupState
+	e := tx.QueryRow(ctx, `SELECT dissolved_at,expires_at,generation FROM np_temp_group WHERE code=$1 FOR UPDATE`, code).Scan(&st.dissolved, &st.expires, &st.generation)
+	if errors.Is(e, sql.ErrNoRows) {
+		return lockedGroupState{}, nil
+	}
+	if e != nil {
+		return lockedGroupState{}, e
+	}
+	st.found = true
+	return st, nil
 }
 
 // applyReuseTokenPolicy 三路复用共用单一决策点（甲，业主㊿-补143、组长 2026-11-20T01:2xZ 切甲）：
