@@ -3,7 +3,6 @@ package main
 import (
 	"bytes"
 	"context"
-	"database/sql"
 	"encoding/json"
 	"fmt"
 	"path/filepath"
@@ -12,6 +11,7 @@ import (
 	"time"
 
 	"github.com/zhangzongchu2019/dingwei/internal/model"
+	"github.com/zhangzongchu2019/dingwei/internal/repo"
 	"github.com/zhangzongchu2019/dingwei/internal/store"
 )
 
@@ -87,11 +87,15 @@ func (f deliveryArchiveFixture) args(t *testing.T, extra ...string) []string {
 // dry-run 输出与 apply 审计（unparseable=N）。
 func TestDeliveryArchiveDryRunReportsUnparseable(t *testing.T) {
 	f := newDeliveryArchiveFixture(t, "0.2.3.41")
-	raw, err := sql.Open("sqlite", f.dbPath)
+	raw, err := repo.OpenSQLite(f.ctx, f.dbPath)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := raw.ExecContext(f.ctx, `INSERT INTO session_delivery(id,key_id,session_name,envelope_json,source_type,state,attempts,next_attempt_at,created_at,updated_at)
+	access, err := repo.NewAccessCtx("test", "delivery-archive")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := raw.Exec(f.ctx, access, `INSERT INTO session_delivery(id,key_id,session_name,envelope_json,source_type,state,attempts,next_attempt_at,created_at,updated_at)
 		VALUES('dw-dlv_bad','u_arch','seat','{}','session_inbound','delivered',0,?,?,?)`,
 		"2026-11-19T12:00:00BAD", "2026-11-19T12:00:00BAD", "2026-11-19T12:00:00BAD"); err != nil {
 		t.Fatal(err)
