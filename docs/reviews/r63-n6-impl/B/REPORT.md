@@ -206,3 +206,10 @@ Rounds 1–4 and 6–7 passed; round 5 had the one approved interrupted-only fai
 ### Host load and disk evidence
 
 The round-05 output event carries timestamp `2026-11-20T04:24:34.279105296Z` (converted from its `-08:00` offset). Uptime was not captured directly for that round. Back-projecting from round 6's recorded start (`2026-11-20T04:44:24.028990Z`, uptime `2940763.13s`) gives an approximate round-05 event uptime of `2940763.13 - 1189.75 = 2939573.38s`; this is an estimate, not a direct sample. The historical `df -h /tmp` snapshot from the round-05 window was not retained. The available current sample, taken 2026-11-20T05:27Z, is `overlay 443G total, 365G used, 60G available, 86% used` mounted at `/`; it cannot establish the exact earlier disk state.
+
+
+## Freeze review: full browser runner evidence
+
+The full browser regression runner completed against source commit `c60e0eaa5364e379350b679fb1526bc70e7e35e2`: **rc=0**, **56/56 suites passed**, **0 failed suites**, **901.640s** elapsed. The runner logs explicit assertion counters in four suites: 131 + 87 + 17 + 220 = **455 explicitly counted assertions**; all four reported zero failures. The runner does not emit one aggregate assertion count across suites that report checks in different formats, so 455 is the sum of explicit `assertions=` counters only.
+
+The raw runner log is `docs/reviews/r63-n6/evidence/m8-z3-c60e0eaa/browser-full-c60e0eaa.log`; SHA-256: `707bc1eb26c4d92f703fb6013f332ce822e9035ad34c74dfbff1b4f8b6b29548`. Its receipt is stored alongside it, and both files are included in `SHA256SUMS`.
