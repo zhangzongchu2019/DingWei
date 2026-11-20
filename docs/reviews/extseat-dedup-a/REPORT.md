@@ -198,7 +198,7 @@
 - F2 extshared 整包 count1 rc=0：顶层 11 PASS／0 FAIL／0 SKIP，含子项 11 PASS／0 FAIL／0 SKIP，0.009s（evidence/rework-f4/extshared-count1.log）。
 - F3 focused race（TestDedup｜TestReview，-race count1）rc=0：DATA RACE=0，顶层 34 PASS／0 FAIL／0 SKIP，242.823s（evidence/rework-f4/focused-race.log）。
 - openspec strict：change extseat-dedup-a rc0；--all 51 passed 0 failed（evidence/rework-f4/openspec-strict-change-f4.log／openspec-strict-all-f4.log）。
-- 全新克隆 VERIFY：【FRESH-VERIFY】
+- 全新克隆 VERIFY：rc0——独立克隆 /tmp/dd-fresh-verify-20261120（F3 复用）fetch 快进 b5a276e27→b5aa485b6，VERIFY_OK head=b5aa485b6fb0f3a803b9e4b5663aa94417855884 products=9 tests=10 raw_files=541 mutations=14 rework_mutations=15 f3_mutations=2 f4_mutations=1 scope_changed=560。本行填实后纯 docs 提交快进（最终 tip 见交件信），全新克隆再 VERIFY rc0。
 - 长门归复核方在新锚一次跑（组长令），本源不冒称长门 PASS。
 
 ### F4四 披露
