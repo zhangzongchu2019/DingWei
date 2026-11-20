@@ -1,0 +1,6 @@
+ok  	github.com/zhangzongchu2019/dingwei/internal/store/migrate	263.334s
+ok  	github.com/zhangzongchu2019/dingwei/internal/feishulogin	0.053s
+ok  	github.com/zhangzongchu2019/dingwei/internal/mcpgw	137.142s
+ok  	github.com/zhangzongchu2019/dingwei/internal/extwire	3.781s
+ok  	github.com/zhangzongchu2019/dingwei/internal/tempgroup	87.172s
+ok  	github.com/zhangzongchu2019/dingwei/internal/identity	195.941s

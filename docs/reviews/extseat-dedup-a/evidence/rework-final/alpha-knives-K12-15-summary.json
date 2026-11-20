@@ -1,0 +1,38 @@
+[
+ {
+  "knife": "K12",
+  "note": "代际 UPDATE 移出复用事务独立提交（甲新语义）；脚手架：三处候选/席位 FOR UPDATE 同删以避免 tx 自锁挂起（披露，非靶保护）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K13",
+  "note": "删 load tr.Valid＋续期守卫（靶 G22，与 K10 同机制）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K14",
+  "note": "routedSend 显式 choice→direct（保留）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K15",
+  "note": "手选恢复改传组码（非空 target），LT 无目标契约刀（决议一）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ }
+]

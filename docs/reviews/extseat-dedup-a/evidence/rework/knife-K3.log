@@ -1,0 +1,22 @@
+=== KNIFE K3 (alpha rework) === 2026-11-20T04:04:41Z
+.note: 目标按名字匹配代稳定 ID（保留）
+--- mutation diff ---
+ docs/reviews/extseat-dedup-a/MUTATIONS.md  | 23 +++++++++++++++++++++++
+ docs/reviews/extseat-dedup-a/REPORT.md     | 25 +++++++++++++++++++++++++
+ internal/extseat/service.go                |  2 +-
+ openspec/changes/extseat-dedup-a/design.md |  4 ++--
+ 4 files changed, 51 insertions(+), 3 deletions(-)
+--- compile ---
+build_rc=0
+--- red test (TestDedupG11TargetSameNameNewIDNewSeatPG) ---
+=== RUN   TestDedupG11TargetSameNameNewIDNewSeatPG
+    dedup_pg_test.go:333: G11 same-name new-ID target bound to old seat
+--- FAIL: TestDedupG11TargetSameNameNewIDNewSeatPG (8.94s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	8.956s
+FAIL
+test_rc=1
+--- restored sha_ok=True ---
+ok  	github.com/zhangzongchu2019/dingwei/internal/extseat	13.344s
+green_rc=0
+=== END K3 2026-11-20T04:05:17Z ===

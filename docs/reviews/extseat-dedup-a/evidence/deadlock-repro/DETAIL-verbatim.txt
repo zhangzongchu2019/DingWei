@@ -1,0 +1,28 @@
+a1 DETAIL 原文抓取（cand eebc1ffef＋临时诊断插桩，run-13，2026-11-19T21:43:51Z 本地 13:43:51 PST）
+失败点：extseat_sender_e2e_test.go:227（插桩后行号；干净 tip 对应 :212＝seats.Ack 后的 t.Fatal(e)；r2 的 :209 为 seats.Wait——同走 authTx/load）。
+测试耗时 13.10s；PG 18.3 内嵌实例，log_lock_waits=on（ALTER SYSTEM＋pg_reload_conf，deadlock_timeout 默认 1s 未改）。
+
+客户端 PgError 全字段（diagPgErr）：
+code=40P01 msg=deadlock detected
+detail="Process 1823054 waits for ShareLock on transaction 818; blocked by process 1823053.
+Process 1823053 waits for ShareLock on transaction 819; blocked by process 1823054."
+hint="See server log for query details."
+where="while locking tuple (0,2) in relation \"np_agent\""
+src=deadlock.c:1138 routine=DeadLockReport
+
+服务端日志（pglog-13/embedded_postgres_log1054539033，行 34-48）：
+[1823054] LOG: process 1823054 detected deadlock while waiting for ShareLock on transaction 818 after 1000.072 ms
+[1823054] DETAIL: Process holding the lock: 1823053. Wait queue: .
+[1823054] CONTEXT: while locking tuple (0,2) in relation "np_agent"
+[1823054] STATEMENT: SELECT t.id,t.token_hash,t.expires_at,t.last_auth_at,s.last_seen_at,t.revoked_at,s.revoked_at,s.agent_id,s.auth_generation,t.auth_generation,COALESCE(s.ag_code,''),COALESCE(s.ag_generation,0),s.routing_enabled,a.name,a.owner_lc,a.state,u.short_name,u.state,p.provider,p.tenant_key,p.issuer,p.subject,p.union_id,p.display_name,t.audience,t.scopes FROM np_extseat_token t JOIN np_extseat s ON s.agent_id=t.seat_id JOIN np_agent a ON a.id=s.agent_id JOIN np_user u ON u.user_id_lc=a.owner_lc JOIN np_external_principal p ON p.id=s.principal_id WHERE t.id=$1 FOR UPDATE OF t,s,a,u
+[1823054] ERROR: deadlock detected
+[1823054] DETAIL: （环双方语句）
+  Process 1823054: （同上 load() 语句）
+  Process 1823053: SELECT p.tenant_key=$2 AND s.revoked_at IS NULL FROM np_extseat s JOIN np_external_principal p ON p.id=s.principal_id WHERE s.agent_id=$1 FOR SHARE OF s,p
+
+语句归属（逐字对码）：
+- 1823054＝extseat load()（internal/extseat/service.go，FOR UPDATE OF t,s,a,u，join 序 token→seat→agent→user）。与基线 5248e813 逐字节同（python 函数体比对 IDENTICAL）。调用方：seats.Ack／Wait／Send 的 authTx 前置。
+- 1823053＝identity.AuthorizeCommunicationTx 的外部席主体核（internal/identity/communication.go:73-79，FOR SHARE OF s,p）。该文件相对基线零改动。其前一步已按 a.id 序 FOR UPDATE OF a,u 锁两端 agent（含 np_agent tuple (0,2)）。
+
+环：T1(load) 持 token 行＋seat 行 UPDATE，要 np_agent (0,2)（T2 持）；T2(AuthorizeCommunicationTx) 持两端 agent UPDATE，要 seat 行 SHARE（T1 持）。
+并发源：sendLengthCLI 的 IPC 桥 goroutine（RouteEnvelope→routedEnqueue→RecheckCommunicationTx→AuthorizeCommunicationTx）与测试主 goroutine 的 Ack/Wait 重叠；或自动回程路由。双方语句均基线代码，本片新代码（复用/cap/审计）不在死锁窗口内执行（循环无再签发）。

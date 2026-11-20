@@ -223,7 +223,13 @@ func (g *Gateway) connect(w http.ResponseWriter, r *http.Request) {
 	}
 	// C 的重定向 state 与 B 事务关联，回调先验浏览器和期限再允许 C 签发。
 	captured := &loginResponse{header: make(http.Header)}
-	g.cfg.Login.ServeConnectPage(captured, r)
+	if lc, ok := g.cfg.Login.(interface {
+		ServeConnectPageWithClient(http.ResponseWriter, *http.Request, string)
+	}); ok {
+		lc.ServeConnectPageWithClient(captured, r, a.ClientID)
+	} else {
+		g.cfg.Login.ServeConnectPage(captured, r)
+	}
 	// Browsers check form-action on every hop of the form's redirect chain. When
 	// Feishu skips its consent page (already-authorized user) the chain runs
 	// connect POST → Feishu → callback → client loopback in one navigation, so

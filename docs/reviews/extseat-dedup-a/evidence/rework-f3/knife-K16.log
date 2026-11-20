@@ -1,0 +1,16 @@
+knife=K16 name=stale-snapshot-predicate cell=TestDedupDissolvedGroupNotReusedAfterSeatRowLockWait expect_token=DEDUP_DISSOLVED_GROUP_REUSED_AFTER_SEAT_ROW_WAIT
+baseline_sha256=1efb245f827f1b91fe748758dae78f46aa7ff5905e02d5a56e53b6b0813cc801
+mutation_count=1
+compile_rc=0
+mutated_test_rc=1 token_hit=True
+restore_sha_ok=True
+restored_test_rc=0
+RESULT=OK
+
+=== mutated run tail ===
+=== RUN   TestDedupDissolvedGroupNotReusedAfterSeatRowLockWait
+    dedup_f3_pg_test.go:80: DEDUP_DISSOLVED_GROUP_REUSED_AFTER_SEAT_ROW_WAIT despite committed owner dissolve
+--- FAIL: TestDedupDissolvedGroupNotReusedAfterSeatRowLockWait (13.89s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	13.906s
+FAIL

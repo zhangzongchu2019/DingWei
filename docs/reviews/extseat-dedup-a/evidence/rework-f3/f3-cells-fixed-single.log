@@ -1,0 +1,6 @@
+=== RUN   TestDedupCrossingReuseLocksAGsInCanonicalOrder
+--- PASS: TestDedupCrossingReuseLocksAGsInCanonicalOrder (4.19s)
+=== RUN   TestDedupDissolvedGroupNotReusedAfterSeatRowLockWait
+--- PASS: TestDedupDissolvedGroupNotReusedAfterSeatRowLockWait (7.60s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/extseat	11.805s

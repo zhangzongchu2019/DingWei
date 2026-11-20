@@ -1,0 +1,137 @@
+[
+ {
+  "knife": "K1",
+  "note": "删配对去重查询直走新建（保留）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K2",
+  "note": "删代际＋1 UPDATE（甲新语义）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K3",
+  "note": "目标按名字匹配代稳定 ID（保留）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K4",
+  "note": "删撤销／active 过滤（保留）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K5",
+  "note": "候选循环首条无条件复用（保留）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K6",
+  "note": "删 advisory 锁（保留，-race -count=3）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K7",
+  "note": "删 0116 迁移（保留，文件改名）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K8",
+  "note": "返回代际不同步 Seat（配对路，甲新语义）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K9",
+  "note": "手选恢复绕统一决策点直插同代际令牌（甲新语义）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K10",
+  "note": "删 load tr.Valid＋续期 revoked_at 守卫（靶常驻 P1 revoked）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K11",
+  "note": "删两候选主体谓词（保留）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K12",
+  "note": "代际 UPDATE 移出复用事务独立提交（甲新语义）；脚手架：三处候选/席位 FOR UPDATE 同删以避免 tx 自锁挂起（披露，非靶保护）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K13",
+  "note": "删 load tr.Valid＋续期守卫（靶 G22，与 K10 同机制）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K14",
+  "note": "routedSend 显式 choice→direct（保留）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K15",
+  "note": "手选恢复改传组码（非空 target），LT 无目标契约刀（决议一）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ }
+]

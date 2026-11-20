@@ -16,6 +16,14 @@ type SeatIssuer interface {
 	IssueToken(ctx context.Context, p extshared.Principal, short, target string) (string, extseat.Seat, string, error)
 }
 
+// clientSeatIssuer 可选携带 client_id（仅审计 detail，不作安全边界、不去重键）；
+// 测试替身不实现时回落原签名，client_id 不入审计。
+type clientSeatIssuer interface {
+	IssueTokenWithClient(ctx context.Context, p extshared.Principal, short, target, clientID string) (string, extseat.Seat, string, error)
+	IssueTokenWithoutPairWithClient(ctx context.Context, p extshared.Principal, short, clientID string) (string, extseat.Seat, string, error)
+	ReauthenticateWithClient(ctx context.Context, p extshared.Principal, seatID, clientID string) (string, extseat.Seat, string, error)
+}
+
 // Issuer 把 C 路的 feishulogin.TokenIssuer 接到 A 路。
 // 幂等：A 路 IssueToken 不接幂等键；重复签发由 C 路一次性 state 防住（回调重放不会再次进入这里），
 // 因此 req.AttemptID 在这里不使用。
@@ -42,7 +50,11 @@ func (a Issuer) IssueToken(ctx context.Context, req feishulogin.IssueRequest) (f
 		if !ok || req.TargetAgent != "" || req.WithoutPair {
 			return feishulogin.IssuedToken{}, extshared.ErrNotPermitted
 		}
-		raw, seat, group, err = issuer.Reauthenticate(ctx, req.Principal, req.ExistingSeatID)
+		if ci, ok2 := a.Seats.(clientSeatIssuer); ok2 && req.ClientID != "" {
+			raw, seat, group, err = ci.ReauthenticateWithClient(ctx, req.Principal, req.ExistingSeatID, req.ClientID)
+		} else {
+			raw, seat, group, err = issuer.Reauthenticate(ctx, req.Principal, req.ExistingSeatID)
+		}
 	} else if req.WithoutPair {
 		issuer, ok := a.Seats.(interface {
 			IssueTokenWithoutPair(context.Context, extshared.Principal, string) (string, extseat.Seat, string, error)
@@ -50,9 +62,17 @@ func (a Issuer) IssueToken(ctx context.Context, req feishulogin.IssueRequest) (f
 		if !ok || req.TargetAgent != "" {
 			return feishulogin.IssuedToken{}, extshared.ErrNotPermitted
 		}
-		raw, seat, group, err = issuer.IssueTokenWithoutPair(ctx, req.Principal, req.ShortName)
+		if ci, ok2 := a.Seats.(clientSeatIssuer); ok2 && req.ClientID != "" {
+			raw, seat, group, err = ci.IssueTokenWithoutPairWithClient(ctx, req.Principal, req.ShortName, req.ClientID)
+		} else {
+			raw, seat, group, err = issuer.IssueTokenWithoutPair(ctx, req.Principal, req.ShortName)
+		}
 	} else {
-		raw, seat, group, err = a.Seats.IssueToken(ctx, req.Principal, req.ShortName, req.TargetAgent)
+		if ci, ok := a.Seats.(clientSeatIssuer); ok && req.ClientID != "" {
+			raw, seat, group, err = ci.IssueTokenWithClient(ctx, req.Principal, req.ShortName, req.TargetAgent, req.ClientID)
+		} else {
+			raw, seat, group, err = a.Seats.IssueToken(ctx, req.Principal, req.ShortName, req.TargetAgent)
+		}
 	}
 	if err != nil {
 		return feishulogin.IssuedToken{}, err

@@ -10,6 +10,8 @@ import (
 	"errors"
 	"io"
 	"log"
+	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -36,9 +38,11 @@ type Service struct {
 	Rand           io.Reader
 	QueueLimit     int
 	ExternalGroups bool // 仅控制新开户/新入组；已存关系在回退时保留
-	// Optional live policy recheck in this service's existing issuance tx.
-	// It reads policy only; deduplication remains owned by the issuance path.
+	// ConsentGuard is the LIVE-TARGETS final read-only policy gate in this same transaction.
 	ConsentGuard func(context.Context, repo.Tx, extshared.Principal, string) error
+	// PolicyRecheck 由装配注入只读签发策略复核（LIVE-TARGETS 0117 名单钩子）；nil 时跳过。
+	// 位于复用/新建决策与令牌写入之后、事务提交之前；失败整体回滚（含 cap 淘汰）。
+	PolicyRecheck func(ctx context.Context, tx repo.Tx, seat Seat, targetAgentID string) error
 }
 
 func (s *Service) now() time.Time {
@@ -62,16 +66,6 @@ func (s *Service) tx(ctx context.Context, fn func(repo.Tx) error) error {
 	}
 	return s.Pool.InTx(ctx, s.Access, nil, fn)
 }
-
-// All issuance mutations (including dedup reuse/eviction when integrated) are
-// tentative until this final read-only policy check succeeds in the same tx.
-func (s *Service) finishConsent(ctx context.Context, tx repo.Tx, p extshared.Principal, targetID string) error {
-	if s.ConsentGuard == nil {
-		return nil
-	}
-	return s.ConsentGuard(ctx, tx, p, targetID)
-}
-
 func (s *Service) limit() int {
 	if s.QueueLimit > 0 {
 		return s.QueueLimit
@@ -86,17 +80,26 @@ func validPrincipal(p extshared.Principal) bool {
 
 // IssueToken 只供已验证飞书/OAuth交换内部调用，不是可公开任意签发端点。
 func (s *Service) IssueToken(ctx context.Context, p extshared.Principal, short, target string) (string, Seat, string, error) {
-	return s.issueToken(ctx, p, short, target, false)
+	return s.issueToken(ctx, p, short, target, false, "")
+}
+
+// IssueTokenWithClient 携带网关已验证的 OAuth client_id（仅审计 detail，不作安全边界、不去重键）。
+func (s *Service) IssueTokenWithClient(ctx context.Context, p extshared.Principal, short, target, clientID string) (string, Seat, string, error) {
+	return s.issueToken(ctx, p, short, target, false, clientID)
 }
 
 func (s *Service) IssueTokenWithoutPair(ctx context.Context, p extshared.Principal, short string) (string, Seat, string, error) {
+	return s.IssueTokenWithoutPairWithClient(ctx, p, short, "")
+}
+
+func (s *Service) IssueTokenWithoutPairWithClient(ctx context.Context, p extshared.Principal, short, clientID string) (string, Seat, string, error) {
 	if !s.ExternalGroups {
 		return "", Seat{}, "", extshared.ErrNotPermitted
 	}
-	return s.issueToken(ctx, p, short, "", true)
+	return s.issueToken(ctx, p, short, "", true, clientID)
 }
 
-func (s *Service) issueToken(ctx context.Context, p extshared.Principal, short, target string, unpaired bool) (string, Seat, string, error) {
+func (s *Service) issueToken(ctx context.Context, p extshared.Principal, short, target string, unpaired bool, clientID string) (string, Seat, string, error) {
 	var seat Seat
 	if s.Identity == nil || s.Groups == nil {
 		return "", seat, "", extshared.ErrNotPermitted
@@ -143,106 +146,131 @@ func (s *Service) issueToken(ctx context.Context, p extshared.Principal, short, 
 	now := s.now()
 	ph := digest([]string{p.Provider, p.TenantKey, p.Issuer, p.Subject})
 	e = s.tx(ctx, func(tx repo.Tx) error {
-		workErr := func() error {
-			// 串行同主体首次开户；不按显示名或union_id跨域合并。
-			if _, e := tx.Exec(ctx, `SELECT pg_advisory_xact_lock(hashtextextended($1,0))`, ph); e != nil {
-				return e
-			}
-			var owner string
-			e := tx.QueryRow(ctx, `SELECT owner_lc FROM np_external_principal WHERE id=$1`, ph).Scan(&owner)
+		// 串行同主体首次开户；不按显示名或union_id跨域合并。
+		if _, e := tx.Exec(ctx, `SELECT pg_advisory_xact_lock(hashtextextended($1,0))`, ph); e != nil {
+			return e
+		}
+		now = s.now() // F2：主体 advisory 锁等待可能跨 AG 到期，锁后重采样判定钟。
+		var owner string
+		e := tx.QueryRow(ctx, `SELECT owner_lc FROM np_external_principal WHERE id=$1`, ph).Scan(&owner)
+		if errors.Is(e, sql.ErrNoRows) {
+			e = tx.QueryRow(ctx, `SELECT i.user_id_lc FROM np_identity i JOIN np_user u ON u.user_id_lc=i.user_id_lc WHERE i.provider=$1 AND i.issuer=$2 AND i.subject=$3 AND u.state='active'`, p.Provider, p.Issuer, p.Subject).Scan(&owner)
 			if errors.Is(e, sql.ErrNoRows) {
-				e = tx.QueryRow(ctx, `SELECT i.user_id_lc FROM np_identity i JOIN np_user u ON u.user_id_lc=i.user_id_lc WHERE i.provider=$1 AND i.issuer=$2 AND i.subject=$3 AND u.state='active'`, p.Provider, p.Issuer, p.Subject).Scan(&owner)
-				if errors.Is(e, sql.ErrNoRows) {
-					owner = "ex" + ph[:24]
-					shortOwner := "ex" + ph[:14]
-					if _, e = tx.Exec(ctx, `INSERT INTO np_user(user_id,user_id_lc,short_name,short_name_lc,display_name,type,state,password_hash,must_change_password,created_at) VALUES($1,$1,$2,$2,$3,'member','active','',false,$4)`, owner, shortOwner, p.DisplayName, now); e != nil {
-						return e
-					}
-					if _, e = tx.Exec(ctx, `INSERT INTO np_identity(provider,issuer,subject,user_id_lc) VALUES($1,$2,$3,$4)`, p.Provider, p.Issuer, p.Subject, owner); e != nil {
-						return e
-					}
-				} else if e != nil {
+				owner = "ex" + ph[:24]
+				shortOwner := "ex" + ph[:14]
+				if _, e = tx.Exec(ctx, `INSERT INTO np_user(user_id,user_id_lc,short_name,short_name_lc,display_name,type,state,password_hash,must_change_password,created_at) VALUES($1,$1,$2,$2,$3,'member','active','',false,$4)`, owner, shortOwner, p.DisplayName, now); e != nil {
 					return e
 				}
-				_, e = tx.Exec(ctx, `INSERT INTO np_external_principal(id,provider,tenant_key,issuer,subject,union_id,display_name,owner_lc,created_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)`, ph, p.Provider, p.TenantKey, p.Issuer, p.Subject, p.UnionID, p.DisplayName, owner, now)
-				if e != nil {
+				if _, e = tx.Exec(ctx, `INSERT INTO np_identity(provider,issuer,subject,user_id_lc) VALUES($1,$2,$3,$4)`, p.Provider, p.Issuer, p.Subject, owner); e != nil {
 					return e
 				}
 			} else if e != nil {
 				return e
 			}
-			if _, e = tx.Exec(ctx, `UPDATE np_external_principal SET display_name=$2 WHERE id=$1`, ph, p.DisplayName); e != nil {
+			_, e = tx.Exec(ctx, `INSERT INTO np_external_principal(id,provider,tenant_key,issuer,subject,union_id,display_name,owner_lc,created_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)`, ph, p.Provider, p.TenantKey, p.Issuer, p.Subject, p.UnionID, p.DisplayName, owner, now)
+			if e != nil {
 				return e
 			}
-			seat = Seat{ID: "ex_" + id, AgentID: "ex_" + id, OwnerLC: owner, Principal: p, TokenID: tid, AuthGeneration: 1, ExpiresAt: now.Add(extshared.TokenTTL)}
-			if unpaired {
-				var existingID, existingName, ownerShort string
-				var existingGeneration int64
-				err := tx.QueryRow(ctx, `SELECT s.agent_id,a.name,s.auth_generation,u.short_name FROM np_extseat s JOIN np_agent a ON a.id=s.agent_id JOIN np_user u ON u.user_id_lc=a.owner_lc WHERE s.principal_id=$1 AND s.short_name=$2 AND s.ag_code IS NULL AND s.revoked_at IS NULL AND a.state='active' AND u.state='active' FOR UPDATE OF s,a,u`, ph, short).Scan(&existingID, &existingName, &existingGeneration, &ownerShort)
-				if err == nil {
-					seat.ID, seat.AgentID, seat.Name, seat.FullName, seat.AuthGeneration = existingID, existingID, existingName, existingName+"."+ownerShort, existingGeneration
-					_, err = tx.Exec(ctx, `INSERT INTO np_extseat_token(id,token_hash,seat_id,auth_generation,created_at,last_auth_at,expires_at,audience,scopes) VALUES($1,$2,$3,$4,$5,$5,$6,$7,$8)`, tid, identity.HashSecret(raw), seat.AgentID, existingGeneration, now, seat.ExpiresAt, s.Resource, extshared.ScopeString())
-					if err != nil {
-						return err
-					}
-					return s.audit(ctx, tx, owner, "extseat.reauthenticated", seat.ID, now)
-				}
-				if !errors.Is(err, sql.ErrNoRows) {
+		} else if e != nil {
+			return e
+		}
+		if _, e = tx.Exec(ctx, `UPDATE np_external_principal SET display_name=$2 WHERE id=$1`, ph, p.DisplayName); e != nil {
+			return e
+		}
+		seat = Seat{ID: "ex_" + id, AgentID: "ex_" + id, OwnerLC: owner, Principal: p, TokenID: tid, AuthGeneration: 1, ExpiresAt: now.Add(extshared.TokenTTL)}
+		if unpaired {
+			cand, found, err := s.unpairedReuseCandidate(ctx, tx, ph)
+			if err != nil {
+				return err
+			}
+			if found {
+				seat.ID, seat.AgentID, seat.Name, seat.FullName, seat.AuthGeneration = cand.agentID, cand.agentID, cand.name, cand.name+"."+cand.ownerShort, cand.authGeneration
+				now = s.now() // F4：候选席位行锁已取得；锁后重采样判定钟再签发新枚。
+				next, err := s.applyReuseTokenPolicy(ctx, tx, owner, seat.AgentID, cand.authGeneration, tid, raw, now, clientID)
+				if err != nil {
 					return err
 				}
+				seat.AuthGeneration = next
+				if err := s.audit(ctx, tx, owner, "extseat.reauthenticated", seat.ID, now); err != nil {
+					return err
+				}
+				return s.policyRecheck(ctx, tx, seat, "")
 			}
-			calls := 0
-			create := func(g Group) error {
-				calls++
-				if calls != 1 || (!unpaired && (g.Generation < 1 || g.Target.ID != ag.ID)) {
-					return extshared.ErrNotPermitted
-				}
-				name, e := extshared.AgentName(short, g.Code)
-				if unpaired {
-					name, e = extshared.UnpairedAgentName(short, seat.AgentID)
-				}
-				if e != nil {
-					return e
-				}
-				seat.Name = name
-				seat.Group = g.Code
-				seat.Generation = g.Generation
-				var ownerShort string
-				if e = tx.QueryRow(ctx, `SELECT short_name FROM np_user WHERE user_id_lc=$1 AND state='active' FOR UPDATE`, owner).Scan(&ownerShort); e != nil {
-					return e
-				}
-				seat.FullName = name + "." + ownerShort
-				if _, e = tx.Exec(ctx, `INSERT INTO np_agent(id,owner_lc,name,name_lc,group_code,origin,state,created_at,display_name) VALUES($1,$2,$3,$4,$5,'external','active',$6,$7)`, seat.AgentID, owner, name, strings.ToLower(name), string(g.Code), now, p.DisplayName); e != nil {
-					return e
-				}
-				if _, e = tx.Exec(ctx, `INSERT INTO np_extseat(agent_id,principal_id,short_name,ag_code,ag_generation,created_at,routing_enabled) VALUES($1,$2,$3,$4,$5,$6,$7)`, seat.AgentID, ph, short, optionalAG(g.Code), optionalGeneration(g.Generation), now, s.ExternalGroups || unpaired); e != nil {
-					return e
-				}
-				_, e = tx.Exec(ctx, `INSERT INTO np_extseat_token(id,token_hash,seat_id,auth_generation,created_at,last_auth_at,expires_at,audience,scopes) VALUES($1,$2,$3,1,$4,$4,$5,$6,$7)`, tid, identity.HashSecret(raw), seat.AgentID, now, seat.ExpiresAt, s.Resource, extshared.ScopeString())
-				return e
+		} else {
+			cand, found, err := s.pairedReuseCandidate(ctx, tx, ph, ag.ID, now)
+			if err != nil {
+				return err
 			}
-			var g Group
+			if found {
+				seat.ID, seat.AgentID, seat.Name, seat.FullName, seat.AuthGeneration = cand.agentID, cand.agentID, cand.name, cand.name+"."+cand.ownerShort, cand.authGeneration
+				seat.Group, seat.Generation = cand.group, cand.generation
+				now = s.now() // F4：候选行锁（含 AG）已取得；锁后重采样判定钟再签发新枚。
+				next, err := s.applyReuseTokenPolicy(ctx, tx, owner, seat.AgentID, cand.authGeneration, tid, raw, now, clientID)
+				if err != nil {
+					return err
+				}
+				seat.AuthGeneration = next
+				if err := s.audit(ctx, tx, owner, "extseat.dedup_reused", seat.ID, now); err != nil {
+					return err
+				}
+				return s.policyRecheck(ctx, tx, seat, ag.ID)
+			}
+		}
+		calls := 0
+		create := func(g Group) error {
+			calls++
+			if calls != 1 || (!unpaired && (g.Generation < 1 || g.Target.ID != ag.ID)) {
+				return extshared.ErrNotPermitted
+			}
+			name, e := extshared.AgentName(short, g.Code)
 			if unpaired {
-				e = create(g)
-			} else {
-				g, e = s.Groups.CreateTempGroup(ctx, tx, CreateGroupRequest{Principal: p, ExternalAgentID: seat.AgentID, OwnerLC: owner, Target: *ag, At: now, CreateExternal: create})
+				name, e = extshared.UnpairedAgentName(short, seat.AgentID)
 			}
 			if e != nil {
 				return e
 			}
-			if calls != 1 || seat.Group != g.Code || seat.Generation != g.Generation {
-				return extshared.ErrNotPermitted
+			seat.Name = name
+			seat.Group = g.Code
+			seat.Generation = g.Generation
+			var ownerShort string
+			if e = tx.QueryRow(ctx, `SELECT short_name FROM np_user WHERE user_id_lc=$1 AND state='active' FOR UPDATE`, owner).Scan(&ownerShort); e != nil {
+				return e
 			}
-			return s.audit(ctx, tx, owner, "extseat.issued", seat.ID, now)
-		}()
-		if workErr != nil {
-			return workErr
+			now = s.now() // F4：属主行锁已取得；锁后重采样判定钟并重算新枚有效期起点。
+			seat.ExpiresAt = now.Add(extshared.TokenTTL)
+			seat.FullName = name + "." + ownerShort
+			if _, e = tx.Exec(ctx, `INSERT INTO np_agent(id,owner_lc,name,name_lc,group_code,origin,state,created_at,display_name) VALUES($1,$2,$3,$4,$5,'external','active',$6,$7)`, seat.AgentID, owner, name, strings.ToLower(name), string(g.Code), now, p.DisplayName); e != nil {
+				return e
+			}
+			if _, e = tx.Exec(ctx, `INSERT INTO np_extseat(agent_id,principal_id,short_name,ag_code,ag_generation,created_at,routing_enabled) VALUES($1,$2,$3,$4,$5,$6,$7)`, seat.AgentID, ph, short, optionalAG(g.Code), optionalGeneration(g.Generation), now, s.ExternalGroups || unpaired); e != nil {
+				return e
+			}
+			_, e = tx.Exec(ctx, `INSERT INTO np_extseat_token(id,token_hash,seat_id,auth_generation,created_at,last_auth_at,expires_at,audience,scopes) VALUES($1,$2,$3,1,$4,$4,$5,$6,$7)`, tid, identity.HashSecret(raw), seat.AgentID, now, seat.ExpiresAt, s.Resource, extshared.ScopeString())
+			return e
+		}
+		var g Group
+		if unpaired {
+			e = create(g)
+		} else {
+			g, e = s.Groups.CreateTempGroup(ctx, tx, CreateGroupRequest{Principal: p, ExternalAgentID: seat.AgentID, OwnerLC: owner, Target: *ag, At: now, CreateExternal: create})
+		}
+		if e != nil {
+			return e
+		}
+		if calls != 1 || seat.Group != g.Code || seat.Generation != g.Generation {
+			return extshared.ErrNotPermitted
+		}
+		if e := s.audit(ctx, tx, owner, "extseat.issued", seat.ID, now); e != nil {
+			return e
+		}
+		if e := s.auditTokenDetail(ctx, tx, owner, "extseat.token_issued", seat.ID, now, tid, clientID, 1); e != nil {
+			return e
 		}
 		targetID := ""
 		if ag != nil {
 			targetID = ag.ID
 		}
-		return s.finishConsent(ctx, tx, p, targetID)
+		return s.policyRecheck(ctx, tx, seat, targetID)
 	})
 	if e != nil {
 		return "", Seat{}, "", e
@@ -403,6 +431,167 @@ func (s *Service) TouchGroup(ctx context.Context, tx repo.Tx, g Group, event str
 func (s *Service) audit(ctx context.Context, tx repo.Tx, actor, action, target string, at time.Time) error {
 	_, e := tx.Exec(ctx, `INSERT INTO audit_log(actor,action,target,after_json,ts) VALUES($1,$2,$3,'{}',$4)`, actor, action, target, at)
 	return e
+}
+
+// auditTokenDetail 记令牌签发审计：detail 含令牌 ID、client_id 与代际，不记 bearer。
+func (s *Service) auditTokenDetail(ctx context.Context, tx repo.Tx, actor, action, target string, at time.Time, tokenID, clientID string, generation int64) error {
+	detail, _ := json.Marshal(map[string]string{"token_id": tokenID, "client_id": clientID, "auth_generation": strconv.FormatInt(generation, 10)})
+	_, e := tx.Exec(ctx, `INSERT INTO audit_log(actor,action,target,after_json,ts) VALUES($1,$2,$3,$4,$5)`, actor, action, target, string(detail), at)
+	return e
+}
+
+// policyRecheck 只读策略复核钩子（LIVE-TARGETS 0117）；nil 跳过。失败整体回滚。
+func (s *Service) policyRecheck(ctx context.Context, tx repo.Tx, seat Seat, targetAgentID string) error {
+	if s.PolicyRecheck != nil {
+		if err := s.PolicyRecheck(ctx, tx, seat, targetAgentID); err != nil {
+			return err
+		}
+	}
+	return s.finishConsent(ctx, tx, seat.Principal, targetAgentID)
+}
+
+func (s *Service) finishConsent(ctx context.Context, tx repo.Tx, p extshared.Principal, targetID string) error {
+	if s.ConsentGuard == nil {
+		return nil
+	}
+	return s.ConsentGuard(ctx, tx, p, targetID)
+}
+
+type reuseCandidate struct {
+	agentID, name, ownerShort string
+	authGeneration            int64
+	group                     extshared.AGCode
+	generation                int64
+	routingEnabled            bool
+	dissolved                 sql.NullTime
+	groupExpires              time.Time
+	groupGeneration           int64
+}
+
+// unpairedReuseCandidate 无配对复用键＝ph（不含短名）；确定性排序取首，落选不动。
+func (s *Service) unpairedReuseCandidate(ctx context.Context, tx repo.Tx, ph string) (reuseCandidate, bool, error) {
+	var c reuseCandidate
+	e := tx.QueryRow(ctx, `SELECT s.agent_id,a.name,u.short_name,s.auth_generation FROM np_extseat s JOIN np_agent a ON a.id=s.agent_id JOIN np_user u ON u.user_id_lc=a.owner_lc WHERE s.principal_id=$1 AND s.ag_code IS NULL AND s.revoked_at IS NULL AND a.state='active' AND u.state='active' ORDER BY s.last_seen_at DESC NULLS LAST, s.created_at DESC, s.agent_id DESC LIMIT 1 FOR UPDATE OF s,a,u`, ph).Scan(&c.agentID, &c.name, &c.ownerShort, &c.authGeneration)
+	if errors.Is(e, sql.ErrNoRows) {
+		return c, false, nil
+	}
+	if e != nil {
+		return c, false, e
+	}
+	return c, true, nil
+}
+
+// pairedReuseCandidate 配对复用键＝（ph，目标稳定 ID）；Reusable＝活配对或普通组路由。
+func (s *Service) pairedReuseCandidate(ctx context.Context, tx repo.Tx, ph, targetID string, now time.Time) (reuseCandidate, bool, error) {
+	var present bool
+	if e := tx.QueryRow(ctx, `SELECT to_regclass('np_temp_group') IS NOT NULL`).Scan(&present); e != nil {
+		return reuseCandidate{}, false, e
+	}
+	if !present {
+		return reuseCandidate{}, false, nil
+	}
+	rows, e := tx.Query(ctx, `SELECT s.agent_id,a.name,u.short_name,s.auth_generation,COALESCE(s.ag_code,''),COALESCE(s.ag_generation,0),s.routing_enabled,g.dissolved_at,g.expires_at,g.generation FROM np_extseat s JOIN np_agent a ON a.id=s.agent_id JOIN np_user u ON u.user_id_lc=a.owner_lc JOIN np_temp_group g ON g.code=s.ag_code WHERE s.principal_id=$1 AND s.ag_code IS NOT NULL AND g.target_agent_id=$2 AND s.revoked_at IS NULL AND a.state='active' AND u.state='active' ORDER BY s.last_seen_at DESC NULLS LAST, s.created_at DESC, s.agent_id DESC FOR UPDATE OF s,a,u`, ph, targetID)
+	if e != nil {
+		return reuseCandidate{}, false, e
+	}
+	var candidates []reuseCandidate
+	for rows.Next() {
+		var c reuseCandidate
+		if e := rows.Scan(&c.agentID, &c.name, &c.ownerShort, &c.authGeneration, &c.group, &c.generation, &c.routingEnabled, &c.dissolved, &c.groupExpires, &c.groupGeneration); e != nil {
+			rows.Close()
+			return reuseCandidate{}, false, e
+		}
+		candidates = append(candidates, c)
+	}
+	if e := rows.Err(); e != nil {
+		rows.Close()
+		return reuseCandidate{}, false, e
+	}
+	rows.Close()
+	now = s.now() // F2：候选 seat 行锁（FOR UPDATE）已取得，等待可能恰跨 AG 到期整点；锁后重采样判定钟，过期即不复用、走新建。
+	// F3：席位锁等待期间另一事务可能已提交解散；READ COMMITTED 的 FOR UPDATE 只重取
+	// 被锁行（s/a/u），候选 SELECT 起始的 JOIN g 快照不随之刷新。锁后以新语句
+	// FOR UPDATE 重读并锁定 AG，用新鲜值重判；锁序 seat→AG（解散/延期/清扫只锁 AG
+	// 不触 np_extseat，无环）。AG 行不存在则配对分支不成立，普通组分支另判。
+	// 固定锁序：候选 AG 去重后按主键 code 升序逐一加锁，再按候选优先级重判；
+	// 候选集合交叉的两个复用事务加锁次序全局一致，不成环。
+	codes := make([]string, 0, len(candidates))
+	seen := make(map[string]bool, len(candidates))
+	for _, c := range candidates {
+		if !seen[string(c.group)] {
+			seen[string(c.group)] = true
+			codes = append(codes, string(c.group))
+		}
+	}
+	sort.Strings(codes)
+	states := make(map[string]lockedGroupState, len(codes))
+	for _, code := range codes {
+		st, e := s.lockedGroupStateTx(ctx, tx, code)
+		if e != nil {
+			return reuseCandidate{}, false, e
+		}
+		states[code] = st
+	}
+	now = s.now() // F4：全部候选 AG 锁已取得；锁等待可能跨到期整点，锁后重采样判定钟再重判复用谓词。
+	for _, c := range candidates {
+		st := states[string(c.group)]
+		if st.found && !st.dissolved.Valid && now.Before(st.expires) && c.generation == st.generation {
+			return c, true, nil
+		}
+		if c.routingEnabled {
+			ordinary, e := s.hasOrdinaryTx(ctx, tx, c.agentID)
+			if e != nil {
+				return reuseCandidate{}, false, e
+			}
+			if ordinary {
+				return c, true, nil
+			}
+		}
+	}
+	return reuseCandidate{}, false, nil
+}
+
+type lockedGroupState struct {
+	dissolved  sql.NullTime
+	expires    time.Time
+	generation int64
+	found      bool
+}
+
+// lockedGroupStateTx F3：新语句重读 AG 状态并加行锁（快照新鲜＋与解散写串行）。
+// 选 FOR UPDATE 而非 FOR SHARE：复用路径现不写 AG 行，FOR SHARE 亦挡解散；但全部
+// AG 写方（解散/延期/清扫）均 FOR UPDATE，统一锁型避免同事务后续若写 AG 时的
+// SHARE→UPDATE 升级死锁面；同 ph 签发已被 advisory 锁串行，跨 ph 不共享 AG，
+// FOR SHARE 的并发收益在生产形状下为零，取更强且可单序陈述的 FOR UPDATE。
+func (s *Service) lockedGroupStateTx(ctx context.Context, tx repo.Tx, code string) (lockedGroupState, error) {
+	var st lockedGroupState
+	e := tx.QueryRow(ctx, `SELECT dissolved_at,expires_at,generation FROM np_temp_group WHERE code=$1 FOR UPDATE`, code).Scan(&st.dissolved, &st.expires, &st.generation)
+	if errors.Is(e, sql.ErrNoRows) {
+		return lockedGroupState{}, nil
+	}
+	if e != nil {
+		return lockedGroupState{}, e
+	}
+	st.found = true
+	return st, nil
+}
+
+// applyReuseTokenPolicy 三路复用共用单一决策点（甲，业主㊿-补143、组长 2026-11-20T01:2xZ 切甲）：
+// 同事务抬代际 auth_generation+1、按新代际插新枚；旧枚经 load 的代际比对即 ErrTokenRevoked，
+// 不物理删除、不改写 revoked_at。失败整体回滚（含代际与新枚）。返回新代际供调用方同步 Seat。
+// 丙的每席四枚 cap／最旧淘汰随切甲退役（MaxLiveTokensPerSeat 常量移除）；每人四席归 PM05A 另片。
+func (s *Service) applyReuseTokenPolicy(ctx context.Context, tx repo.Tx, actor, seatID string, generation int64, tid, raw string, now time.Time, clientID string) (int64, error) {
+	next := generation + 1
+	if _, e := tx.Exec(ctx, `UPDATE np_extseat SET auth_generation=$2 WHERE agent_id=$1`, seatID, next); e != nil {
+		return 0, e
+	}
+	if _, e := tx.Exec(ctx, `INSERT INTO np_extseat_token(id,token_hash,seat_id,auth_generation,created_at,last_auth_at,expires_at,audience,scopes) VALUES($1,$2,$3,$4,$5,$5,$6,$7,$8)`, tid, identity.HashSecret(raw), seatID, next, now, now.Add(extshared.TokenTTL), s.Resource, extshared.ScopeString()); e != nil {
+		return 0, e
+	}
+	if e := s.auditTokenDetail(ctx, tx, actor, "extseat.token_issued", seatID, now, tid, clientID, next); e != nil {
+		return 0, e
+	}
+	return next, nil
 }
 
 // current 在锁/消费者调用之后重取时钟，expiry整点先拒绝，再允许副作用。

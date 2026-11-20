@@ -1,0 +1,20 @@
+[
+ {
+  "knife": "K16",
+  "note": "F3 谓词改用候选 SELECT 起始 JOIN 的陈旧快照值（删锁后重读判据）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K17",
+  "note": "sort.Strings 换恒假比较器＝候选优先级锁序（删固定锁序）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ }
+]

@@ -1,0 +1,45 @@
+=== ANCHOR base 5248e813a11443f1f0a2948508337fd1e6ee5eec start=2026-11-19T21:25:19Z ===
+base-01 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=4.78 4.80 5.08
+base-02 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=5.06 4.86 5.10
+base-03 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=5.29 4.92 5.11
+base-04 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=5.34 4.95 5.12
+base-05 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=5.47 5.02 5.14
+base-06 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=6.81 5.35 5.24
+base-07 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=6.98 5.47 5.28
+base-08 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=6.72 5.52 5.30
+base-09 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=6.89 5.64 5.35
+base-10 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=7.62 5.91 5.44
+base-11 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=7.24 5.94 5.47
+base-12 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=8.21 6.26 5.58
+base-13 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=8.13 6.40 5.65
+base-14 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=7.57 6.33 5.63
+base-15 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=6.91 6.25 5.62
+base-16 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=6.68 6.24 5.62
+base-17 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=6.50 6.21 5.62
+base-18 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=6.39 6.20 5.63
+base-19 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=6.88 6.33 5.69
+base-20 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=7.20 6.43 5.73
+=== ANCHOR base end=2026-11-19T21:31:57Z ===
+=== ANCHOR cand eebc1ffef9cae407dacbeedd94f32e22f7869263 start=2026-11-19T21:31:57Z ===
+cand-01 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=6.85 6.41 5.75
+cand-02 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=6.53 6.36 5.75
+cand-03 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=6.02 6.26 5.72
+cand-04 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=5.56 6.15 5.69
+cand-05 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=5.64 6.15 5.70
+cand-06 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=5.72 6.14 5.70
+cand-07 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=5.38 6.05 5.68
+cand-08 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=5.31 6.01 5.67
+cand-09 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=5.41 6.01 5.68
+cand-10 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=5.72 6.05 5.69
+cand-11 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=6.03 6.10 5.71
+cand-12 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=6.04 6.09 5.72
+cand-13 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=5.74 6.02 5.70
+cand-14 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=5.86 6.02 5.71
+cand-15 rc=1 fail_lines=1 deadlock40P01=1 ws_reader_deadline=0 interrupted_lines=0 loadavg=6.46 6.15 5.76
+cand-16 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=6.53 6.19 5.79
+cand-17 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=7.24 6.40 5.87
+cand-18 rc=1 fail_lines=1 deadlock40P01=1 ws_reader_deadline=0 interrupted_lines=0 loadavg=7.94 6.61 5.95
+cand-19 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=7.56 6.62 5.97
+cand-20 rc=0 fail_lines=0 deadlock40P01=0 ws_reader_deadline=0 interrupted_lines=0 loadavg=7.43 6.64 5.99
+=== ANCHOR cand end=2026-11-19T21:37:45Z ===
+TWO-ANCHOR SENDER X20 DONE

@@ -1,0 +1,11 @@
+[
+ {
+  "knife": "K18",
+  "note": "删全部候选 AG 锁取得后的重采样（判定钟回到 AG 锁前）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ }
+]

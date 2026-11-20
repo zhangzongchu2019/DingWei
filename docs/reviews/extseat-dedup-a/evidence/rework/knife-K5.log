@@ -1,0 +1,25 @@
+=== KNIFE K5 (alpha rework) === 2026-11-20T04:05:39Z
+.note: 候选循环首条无条件复用（保留）
+--- mutation diff ---
+ docs/reviews/extseat-dedup-a/MUTATIONS.md  | 23 +++++++++++++++++++++++
+ docs/reviews/extseat-dedup-a/REPORT.md     | 25 +++++++++++++++++++++++++
+ internal/extseat/service.go                |  1 +
+ openspec/changes/extseat-dedup-a/design.md |  4 ++--
+ 4 files changed, 51 insertions(+), 2 deletions(-)
+--- compile ---
+build_rc=0
+--- red test (TestDedupG5DissolvedNoOrdinaryNewBuildPG|TestDedupG6ExpiredNoOrdinaryNewBuildPG) ---
+=== RUN   TestDedupG5DissolvedNoOrdinaryNewBuildPG
+    dedup_pg_test.go:186: G5 dissolved group revived by reuse
+--- FAIL: TestDedupG5DissolvedNoOrdinaryNewBuildPG (5.39s)
+=== RUN   TestDedupG6ExpiredNoOrdinaryNewBuildPG
+    dedup_pg_test.go:207: G6 expired group revived by reuse
+--- FAIL: TestDedupG6ExpiredNoOrdinaryNewBuildPG (3.70s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	9.104s
+FAIL
+test_rc=1
+--- restored sha_ok=True ---
+ok  	github.com/zhangzongchu2019/dingwei/internal/extseat	8.597s
+green_rc=0
+=== END K5 2026-11-20T04:06:09Z ===

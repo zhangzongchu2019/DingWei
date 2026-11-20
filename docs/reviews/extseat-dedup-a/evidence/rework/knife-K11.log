@@ -1,0 +1,22 @@
+=== KNIFE K11 (alpha rework) === 2026-11-20T04:08:34Z
+.note: 删两候选主体谓词（保留）
+--- mutation diff ---
+ docs/reviews/extseat-dedup-a/MUTATIONS.md  | 23 +++++++++++++++++++++++
+ docs/reviews/extseat-dedup-a/REPORT.md     | 25 +++++++++++++++++++++++++
+ internal/extseat/service.go                |  4 ++--
+ openspec/changes/extseat-dedup-a/design.md |  4 ++--
+ 4 files changed, 52 insertions(+), 4 deletions(-)
+--- compile ---
+build_rc=0
+--- red test (TestDedupG3DifferentPrincipalNotMergedPG) ---
+=== RUN   TestDedupG3DifferentPrincipalNotMergedPG
+    dedup_pg_test.go:150: G3 different subject merged
+--- FAIL: TestDedupG3DifferentPrincipalNotMergedPG (18.54s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	18.555s
+FAIL
+test_rc=1
+--- restored sha_ok=True ---
+ok  	github.com/zhangzongchu2019/dingwei/internal/extseat	13.044s
+green_rc=0
+=== END K11 2026-11-20T04:09:19Z ===

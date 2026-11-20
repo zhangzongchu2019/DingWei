@@ -1,0 +1,39 @@
+=== KNIFE K2 (alpha rework) === 2026-11-20T04:03:01Z
+.note: 删代际＋1 UPDATE（甲新语义）
+--- mutation diff ---
+ docs/reviews/extseat-dedup-a/MUTATIONS.md  | 23 +++++++++++++++++++++++
+ docs/reviews/extseat-dedup-a/REPORT.md     | 25 +++++++++++++++++++++++++
+ internal/extseat/service.go                |  3 ---
+ openspec/changes/extseat-dedup-a/design.md |  4 ++--
+ 4 files changed, 50 insertions(+), 5 deletions(-)
+--- compile ---
+build_rc=0
+--- red test (TestDedupG1SamePrincipalSameTargetReusesSeatPG|TestDedupG12ManualRestoreAndUnpairedMultiLivePG|TestDedupG16AlphaReauthSingleValidCredentialPG|TestReviewAlphaReuseInvalidatesSixLegacyCredentials) ---
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials/paired
+    dedup_alpha_review_pg_test.go:78: new credential not usable: extshared: token revoked
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials/unpaired
+    dedup_alpha_review_pg_test.go:78: new credential not usable: extshared: token revoked
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials/manual
+    dedup_alpha_review_pg_test.go:78: new credential not usable: extshared: token revoked
+--- FAIL: TestReviewAlphaReuseInvalidatesSixLegacyCredentials (12.75s)
+    --- FAIL: TestReviewAlphaReuseInvalidatesSixLegacyCredentials/paired (3.79s)
+    --- FAIL: TestReviewAlphaReuseInvalidatesSixLegacyCredentials/unpaired (5.15s)
+    --- FAIL: TestReviewAlphaReuseInvalidatesSixLegacyCredentials/manual (3.81s)
+=== RUN   TestDedupG1SamePrincipalSameTargetReusesSeatPG
+    dedup_pg_test.go:124: G1 old bearer not revoked under alpha: <nil>
+--- FAIL: TestDedupG1SamePrincipalSameTargetReusesSeatPG (4.34s)
+=== RUN   TestDedupG12ManualRestoreAndUnpairedMultiLivePG
+    dedup_pg_test.go:349: G12 restore old bearer not revoked under alpha: <nil>
+--- FAIL: TestDedupG12ManualRestoreAndUnpairedMultiLivePG (3.70s)
+=== RUN   TestDedupG16AlphaReauthSingleValidCredentialPG
+    dedup_pg_test.go:453: G16 alpha generation=2 want 5
+--- FAIL: TestDedupG16AlphaReauthSingleValidCredentialPG (5.34s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	26.154s
+FAIL
+test_rc=1
+--- restored sha_ok=True ---
+ok  	github.com/zhangzongchu2019/dingwei/internal/extseat	61.376s
+green_rc=0
+=== END K2 2026-11-20T04:04:41Z ===

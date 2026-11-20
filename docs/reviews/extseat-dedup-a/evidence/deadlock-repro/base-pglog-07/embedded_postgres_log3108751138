@@ -1,0 +1,52 @@
+The files belonging to this database system will be owned by user "is3".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C.UTF-8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are enabled.
+
+creating directory /tmp/dingwei-pgtest-1789392666/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... America/Los_Angeles
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+Success. You can now start the database server using:
+
+    /home/is3/.embedded-postgres-go/extracted/bin/pg_ctl -D /tmp/dingwei-pgtest-1789392666/data -l logfile start
+
+waiting for server to start....2026-11-19 13:50:21.074 PST [1827705] LOG:  starting PostgreSQL 18.3 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+2026-11-19 13:50:21.075 PST [1827705] LOG:  listening on IPv4 address "127.0.0.1", port 40237
+2026-11-19 13:50:21.089 PST [1827705] LOG:  listening on Unix socket "/tmp/.s.PGSQL.40237"
+2026-11-19 13:50:21.107 PST [1827711] LOG:  database system was shut down at 2026-11-19 13:50:13 PST
+2026-11-19 13:50:21.119 PST [1827705] LOG:  database system is ready to accept connections
+ done
+server started
+2026-11-19 13:50:21.346 PST [1827705] LOG:  received SIGHUP, reloading configuration files
+2026-11-19 13:50:21.348 PST [1827705] LOG:  parameter "log_lock_waits" changed to "on"
+2026-11-19 13:50:24.980 PST [1827720] LOG:  process 1827720 detected deadlock while waiting for ShareLock on transaction 832 after 1000.089 ms
+2026-11-19 13:50:24.980 PST [1827720] DETAIL:  Process holding the lock: 1827719. Wait queue: .
+2026-11-19 13:50:24.980 PST [1827720] CONTEXT:  while locking tuple (0,2) in relation "np_agent"
+2026-11-19 13:50:24.980 PST [1827720] STATEMENT:  SELECT a.id,a.owner_lc,a.name,a.origin,a.state,u.short_name FROM np_agent a JOIN np_user u ON u.user_id_lc=a.owner_lc WHERE a.id IN ($1,$2) AND a.state='active' AND u.state='active' ORDER BY a.id FOR UPDATE OF a,u
+2026-11-19 13:50:24.980 PST [1827720] ERROR:  deadlock detected
+2026-11-19 13:50:24.980 PST [1827720] DETAIL:  Process 1827720 waits for ShareLock on transaction 832; blocked by process 1827719.
+	Process 1827719 waits for ShareLock on transaction 833; blocked by process 1827720.
+	Process 1827720: SELECT a.id,a.owner_lc,a.name,a.origin,a.state,u.short_name FROM np_agent a JOIN np_user u ON u.user_id_lc=a.owner_lc WHERE a.id IN ($1,$2) AND a.state='active' AND u.state='active' ORDER BY a.id FOR UPDATE OF a,u
+	Process 1827719: SELECT a.id,a.owner_lc,a.name,a.group_code,a.origin,a.state,a.created_at FROM np_agent a JOIN np_user u ON u.user_id_lc=a.owner_lc WHERE a.id=$1 AND u.state='active' FOR SHARE OF a,u
+2026-11-19 13:50:24.980 PST [1827720] HINT:  See server log for query details.
+2026-11-19 13:50:24.980 PST [1827720] CONTEXT:  while locking tuple (0,2) in relation "np_agent"
+2026-11-19 13:50:24.980 PST [1827720] STATEMENT:  SELECT a.id,a.owner_lc,a.name,a.origin,a.state,u.short_name FROM np_agent a JOIN np_user u ON u.user_id_lc=a.owner_lc WHERE a.id IN ($1,$2) AND a.state='active' AND u.state='active' ORDER BY a.id FOR UPDATE OF a,u
+2026-11-19 13:50:24.980 PST [1827719] LOG:  process 1827719 still waiting for ShareLock on transaction 833 after 1000.048 ms
+2026-11-19 13:50:24.980 PST [1827719] DETAIL:  Process holding the lock: 1827720. Wait queue: 1827719.
+2026-11-19 13:50:24.980 PST [1827719] CONTEXT:  while locking tuple (0,3) in relation "np_agent"
+2026-11-19 13:50:24.980 PST [1827719] STATEMENT:  SELECT a.id,a.owner_lc,a.name,a.group_code,a.origin,a.state,a.created_at FROM np_agent a JOIN np_user u ON u.user_id_lc=a.owner_lc WHERE a.id=$1 AND u.state='active' FOR SHARE OF a,u
+2026-11-19 13:50:24.980 PST [1827719] LOG:  process 1827719 acquired ShareLock on transaction 833 after 1000.296 ms
+2026-11-19 13:50:24.980 PST [1827719] CONTEXT:  while locking tuple (0,3) in relation "np_agent"
+2026-11-19 13:50:24.980 PST [1827719] STATEMENT:  SELECT a.id,a.owner_lc,a.name,a.group_code,a.origin,a.state,a.created_at FROM np_agent a JOIN np_user u ON u.user_id_lc=a.owner_lc WHERE a.id=$1 AND u.state='active' FOR SHARE OF a,u

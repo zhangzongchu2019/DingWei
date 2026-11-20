@@ -1,0 +1,26 @@
+=== KNIFE K9 (alpha rework) === 2026-11-20T05:28:40Z
+.note: 手选恢复绕统一决策点直插同代际令牌（甲新语义）
+--- mutation diff ---
+ docs/reviews/extseat-dedup-a/MUTATIONS.md | 23 +++++++++++++++++++
+ docs/reviews/extseat-dedup-a/REPORT.md    | 38 +++++++++++++++++++++++++++++++
+ internal/extseat/reauthenticate.go        |  4 +---
+ 3 files changed, 62 insertions(+), 3 deletions(-)
+--- compile ---
+build_rc=0
+--- red test (TestDedupG12ManualRestoreAndUnpairedMultiLivePG|TestReviewAlphaReuseInvalidatesSixLegacyCredentials/manual) ---
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials/manual
+    dedup_alpha_review_pg_test.go:81: ALPHA_REAUTH_NOT_EXCLUSIVE mode=manual old_generation=1 new_generation=1 old_survivors=6 want=0
+--- FAIL: TestReviewAlphaReuseInvalidatesSixLegacyCredentials (4.55s)
+    --- FAIL: TestReviewAlphaReuseInvalidatesSixLegacyCredentials/manual (4.55s)
+=== RUN   TestDedupG12ManualRestoreAndUnpairedMultiLivePG
+    dedup_pg_test.go:346: G12 restore generation: 1/1
+--- FAIL: TestDedupG12ManualRestoreAndUnpairedMultiLivePG (4.19s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	8.754s
+FAIL
+test_rc=1
+--- restored sha_ok=True ---
+ok  	github.com/zhangzongchu2019/dingwei/internal/extseat	8.882s
+green_rc=0
+=== END K9 2026-11-20T05:29:10Z ===

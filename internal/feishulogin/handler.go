@@ -93,6 +93,7 @@ func (h *Handler) Start(ctx context.Context, req StartRequest) (StartResult, err
 		Request: IssueRequest{
 			Policy:    req.Policy,
 			ShortName: req.ShortName, TargetAgent: req.TargetAgent, AttemptID: req.AttemptID, Automatic: req.Automatic,
+			ClientID: req.ClientID,
 		},
 		CreatedAt: now, ExpiresAt: now.Add(h.stateTTL),
 	}

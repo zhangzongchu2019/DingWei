@@ -1,0 +1,45 @@
+=== REPRO LOOP start=2026-11-19T21:39:38Z head=eebc1ffef9cae407dacbeedd94f32e22f7869263 N=40 ===
+run-01 rc=0 deadlock40P01=0 loadavg=5.05 5.87 5.79
+run-02 rc=0 deadlock40P01=0 loadavg=4.89 5.78 5.76
+run-03 rc=0 deadlock40P01=0 loadavg=5.88 5.96 5.82
+run-04 rc=0 deadlock40P01=0 loadavg=6.22 6.03 5.84
+run-05 rc=0 deadlock40P01=0 loadavg=5.99 5.99 5.83
+run-06 rc=0 deadlock40P01=0 loadavg=5.84 5.96 5.83
+run-07 rc=0 deadlock40P01=0 loadavg=5.73 5.93 5.82
+run-08 rc=0 deadlock40P01=0 loadavg=5.77 5.93 5.82
+run-09 rc=0 deadlock40P01=0 loadavg=5.91 5.95 5.83
+run-10 rc=0 deadlock40P01=0 loadavg=6.60 6.11 5.88
+run-11 rc=0 deadlock40P01=0 loadavg=6.28 6.07 5.88
+run-12 rc=0 deadlock40P01=0 loadavg=6.05 6.03 5.87
+run-13 rc=1 deadlock40P01=1 loadavg=5.90 5.99 5.86
+REPRODUCED at run-13 — DETAIL in run-13.log, server log in pglog-13/
+    extseat_sender_e2e_test.go:227: code=40P01 msg=deadlock detected detail="Process 1823054 waits for ShareLock on transaction 818; blocked by process 1823053.\nProcess 1823053 waits for ShareLock on transaction 819; blocked by process 1823054." hint="See server log for query details." where="while locking tuple (0,2) in relation \"np_agent\"" pos=0 table= constraint= src=deadlock.c:1138 routine=DeadLockReport
+{"conn_seq":1,"event":"session_end","last_worker_type":"delivery_ack","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":166,"queue_peak_items":1,"reader_age_ms":1317,"reader_frame_bytes":166,"reader_frame_type":"text","reason":"peer_normal","session":"kimi","utc":"2026-11-19T21:43:51.41381543Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":1341,"write_budget_ms":20000,"write_bytes":1049104}
+2026/11/19 13:43:51 session delivery lease release decision=requeue key_id=u_zzc session=kimi conn_seq=1 reason=session_disconnected released=0
+=== BASE REPRO LOOP start=2026-11-19T21:47:50Z head=5248e813a11443f1f0a2948508337fd1e6ee5eec N=40 ===
+base-run-01 rc=0 deadlock40P01=0 loadavg=3.96 4.77 5.38
+base-run-02 rc=0 deadlock40P01=0 loadavg=5.01 4.96 5.43
+base-run-03 rc=0 deadlock40P01=0 loadavg=4.70 4.90 5.40
+base-run-04 rc=0 deadlock40P01=0 loadavg=5.38 5.04 5.43
+base-run-05 rc=0 deadlock40P01=0 loadavg=6.92 5.45 5.56
+base-run-06 rc=0 deadlock40P01=0 loadavg=6.78 5.51 5.58
+base-run-07 rc=0 deadlock40P01=0 loadavg=6.09 5.43 5.55
+base-run-08 rc=0 deadlock40P01=0 loadavg=7.10 5.71 5.64
+base-run-09 rc=0 deadlock40P01=0 loadavg=6.98 5.76 5.65
+base-run-10 rc=0 deadlock40P01=0 loadavg=5.87 5.57 5.59
+base-run-11 rc=0 deadlock40P01=0 loadavg=5.43 5.49 5.57
+base-run-12 rc=0 deadlock40P01=0 loadavg=4.75 5.33 5.51
+base-run-13 rc=0 deadlock40P01=0 loadavg=5.04 5.37 5.52
+base-run-14 rc=0 deadlock40P01=0 loadavg=5.03 5.35 5.52
+base-run-15 rc=0 deadlock40P01=0 loadavg=4.86 5.30 5.50
+base-run-16 rc=0 deadlock40P01=0 loadavg=4.74 5.25 5.48
+base-run-17 rc=0 deadlock40P01=0 loadavg=4.71 5.23 5.47
+base-run-18 rc=0 deadlock40P01=0 loadavg=5.29 5.33 5.50
+base-run-19 rc=0 deadlock40P01=0 loadavg=6.70 5.65 5.60
+base-run-20 rc=0 deadlock40P01=0 loadavg=6.75 5.72 5.62
+base-run-21 rc=0 deadlock40P01=0 loadavg=6.56 5.74 5.63
+base-run-22 rc=0 deadlock40P01=0 loadavg=7.32 5.97 5.71
+base-run-23 rc=0 deadlock40P01=0 loadavg=6.72 5.94 5.71
+base-run-24 rc=1 deadlock40P01=1 loadavg=6.43 5.93 5.71
+BASE REPRODUCED at base-run-24 — DETAIL in base-run-24.log, server log in base-pglog-24/
+    extseat_sender_e2e_test.go:184: MCP_LEN_EXACT_UTF8 project code=40P01 msg=deadlock detected detail="Process 1832532 waits for ShareLock on transaction 836; blocked by process 1832530.\nProcess 1832530 waits for ShareLock on transaction 834; blocked by process 1832532." hint="See server log for query details." where="while locking tuple (0,2) in relation \"np_agent\"" pos=0 table= constraint= src=deadlock.c:1138 routine=DeadLockReport

@@ -1,0 +1,9 @@
+=== RUN   TestDedupCrossingReuseLocksAGsInCanonicalOrder
+    dedup_f3_lockorder_pg_test.go:102: both reuse transactions never observed waiting on the low AG lock
+--- FAIL: TestDedupCrossingReuseLocksAGsInCanonicalOrder (16.23s)
+=== RUN   TestDedupDissolvedGroupNotReusedAfterSeatRowLockWait
+    dedup_f3_pg_test.go:80: DEDUP_DISSOLVED_GROUP_REUSED_AFTER_SEAT_ROW_WAIT despite committed owner dissolve
+--- FAIL: TestDedupDissolvedGroupNotReusedAfterSeatRowLockWait (13.37s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	29.619s
+FAIL

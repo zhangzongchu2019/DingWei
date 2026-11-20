@@ -30,7 +30,7 @@ func TestConsent0108AppliesAfter0110And0111OnlyOnce(t *testing.T) {
 	}
 	before := ledgerRows(t, p)
 
-	if len(before) != 18 || before["0110_extseat_expect_reply.sql"].digest == "" || before["0111_extseat_feishu_copy.sql"].digest == "" || before["0112_np_agent_display_name.sql"].digest == "" || before["0113_extseat_groups.sql"].digest == "" || before["0114_agent_feishu_summary_copy.sql"].digest == "" || before["0115_mcpgw_dcr.sql"].digest == "" || before["0117_live_consent_targets.sql"].digest == "" {
+	if len(before) != 18 || before["0110_extseat_expect_reply.sql"].digest == "" || before["0111_extseat_feishu_copy.sql"].digest == "" || before["0112_np_agent_display_name.sql"].digest == "" || before["0113_extseat_groups.sql"].digest == "" || before["0114_agent_feishu_summary_copy.sql"].digest == "" || before["0115_mcpgw_dcr.sql"].digest == "" || before["0116_extseat_dedup.sql"].digest == "" || before["0117_live_consent_targets.sql"].digest == "" {
 		t.Fatalf("R57_LATE_0108_DEPLOYED_BASELINE %v", keysOf(before))
 	}
 	report, err := Migrate(ctx, p, HubDomains())

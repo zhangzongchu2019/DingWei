@@ -35,6 +35,15 @@ func (s *Service) ExistingSeats(ctx context.Context, p extshared.Principal) ([]e
 }
 
 func (s *Service) Reauthenticate(ctx context.Context, p extshared.Principal, seatID string) (string, Seat, string, error) {
+	return s.reauthenticate(ctx, p, seatID, "")
+}
+
+// ReauthenticateWithClient 携带网关已验证的 OAuth client_id（仅审计 detail，不作安全边界）。
+func (s *Service) ReauthenticateWithClient(ctx context.Context, p extshared.Principal, seatID, clientID string) (string, Seat, string, error) {
+	return s.reauthenticate(ctx, p, seatID, clientID)
+}
+
+func (s *Service) reauthenticate(ctx context.Context, p extshared.Principal, seatID, clientID string) (string, Seat, string, error) {
 	var seat Seat
 	if s.Resource == "" || seatID == "" || !validPrincipal(p) || (extshared.SameTenantAdmission{}).Check(ctx, p, s.TenantKey) != nil {
 		return "", seat, "", extshared.ErrNotPermitted
@@ -65,13 +74,16 @@ func (s *Service) Reauthenticate(ctx context.Context, p extshared.Principal, sea
 		if _, err = tx.Exec(ctx, `UPDATE np_extseat SET routing_enabled=true WHERE agent_id=$1`, seatID); err != nil {
 			return err
 		}
-		if _, err = tx.Exec(ctx, `INSERT INTO np_extseat_token(id,token_hash,seat_id,auth_generation,created_at,last_auth_at,expires_at,audience,scopes) VALUES($1,$2,$3,$4,$5,$5,$6,$7,$8)`, id, identity.HashSecret(raw), seatID, seat.AuthGeneration, now, seat.ExpiresAt, s.Resource, extshared.ScopeString()); err != nil {
+		next, err := s.applyReuseTokenPolicy(ctx, tx, seat.OwnerLC, seatID, seat.AuthGeneration, id, raw, now, clientID)
+		if err != nil {
 			return err
 		}
-		if err = s.audit(ctx, tx, seat.OwnerLC, "extseat.reauthenticated", seatID, now); err != nil {
+		seat.AuthGeneration = next
+		if err := s.audit(ctx, tx, seat.OwnerLC, "extseat.reauthenticated", seatID, now); err != nil {
 			return err
 		}
-		return s.finishConsent(ctx, tx, p, "")
+		// 手选恢复按 LIVE-TARGETS 无目标恢复契约传空 target（r63 试合决议一）；组目标不强加于恢复。
+		return s.policyRecheck(ctx, tx, seat, "")
 	})
 	if e != nil {
 		return "", Seat{}, "", e

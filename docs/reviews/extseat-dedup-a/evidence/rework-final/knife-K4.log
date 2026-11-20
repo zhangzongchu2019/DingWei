@@ -1,0 +1,21 @@
+=== KNIFE K4 (alpha rework) === 2026-11-20T05:26:06Z
+.note: 删撤销／active 过滤（保留）
+--- mutation diff ---
+ docs/reviews/extseat-dedup-a/MUTATIONS.md | 23 +++++++++++++++++++
+ docs/reviews/extseat-dedup-a/REPORT.md    | 38 +++++++++++++++++++++++++++++++
+ internal/extseat/service.go               |  2 +-
+ 3 files changed, 62 insertions(+), 1 deletion(-)
+--- compile ---
+build_rc=0
+--- red test (TestDedupG4RevokedSeatNewBuildPG) ---
+=== RUN   TestDedupG4RevokedSeatNewBuildPG
+    dedup_pg_test.go:169: G4 revoked seat restored
+--- FAIL: TestDedupG4RevokedSeatNewBuildPG (4.27s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	4.283s
+FAIL
+test_rc=1
+--- restored sha_ok=True ---
+ok  	github.com/zhangzongchu2019/dingwei/internal/extseat	4.867s
+green_rc=0
+=== END K4 2026-11-20T05:26:27Z ===

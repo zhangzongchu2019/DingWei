@@ -1,0 +1,13 @@
+=== KNIFE K7 ===
+--- mutation diff ---
+--- compile ---
+build_rc=0
+--- test (TestLedger_EmbeddedEntries|TestLedgerInDomains_PartitionsRealLedger)  ---
+--- FAIL: TestLedgerInDomains_PartitionsRealLedger (0.00s)
+    domains_test.go:119: HubDomains 取到 [0001_core_baseline.sql 0100_identity_baseline.sql 0101_group_communication.sql 0102_device_claim.sql 0103_agent_last_source_r31.sql 0104_np_session_created_at.sql 0105_extseat.sql 0106_tempgroup.sql 0107_mcpgw_oauth.sql 0108_extseat_short_name.sql 0110_extseat_expect_reply.sql 0111_extseat_feishu_copy.sql 0112_np_agent_display_name.sql 0113_extseat_groups.sql 0114_agent_feishu_summary_copy.sql 0200_hosted_r30_baseline.sql 0201_hosted_node_access_r31.sql 0300_console_transport_slot.sql]，要 0001_core_baseline.sql,0100_identity_baseline.sql（core＋identity，🔴 不含 fanout 的 0400_fanout_baseline.sql）
+--- FAIL: TestLedger_EmbeddedEntries (0.00s)
+    migrate_test.go:154: 账本条数 = 19（[0001_core_baseline.sql 0100_identity_baseline.sql 0101_group_communication.sql 0102_device_claim.sql 0103_agent_last_source_r31.sql 0104_np_session_created_at.sql 0105_extseat.sql 0106_tempgroup.sql 0107_mcpgw_oauth.sql 0108_extseat_short_name.sql 0110_extseat_expect_reply.sql 0111_extseat_feishu_copy.sql 0112_np_agent_display_name.sql 0113_extseat_groups.sql 0114_agent_feishu_summary_copy.sql 0200_hosted_r30_baseline.sql 0201_hosted_node_access_r31.sql 0300_console_transport_slot.sql 0400_fanout_baseline.sql]），要 20
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store/migrate	0.016s
+FAIL
+test_rc=1

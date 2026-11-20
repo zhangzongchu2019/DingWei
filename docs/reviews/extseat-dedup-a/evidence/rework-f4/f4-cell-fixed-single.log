@@ -1,0 +1,4 @@
+=== RUN   TestReviewDedupGroupExpiresWhileWaitingForFreshAGLock
+--- PASS: TestReviewDedupGroupExpiresWhileWaitingForFreshAGLock (11.59s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/extseat	11.607s

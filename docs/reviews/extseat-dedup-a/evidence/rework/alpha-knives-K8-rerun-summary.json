@@ -1,0 +1,11 @@
+[
+ {
+  "knife": "K8",
+  "note": "返回代际不同步 Seat（配对路，甲新语义）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ }
+]

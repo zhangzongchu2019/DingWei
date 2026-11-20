@@ -1,0 +1,21 @@
+=== KNIFE K14 (alpha rework) === 2026-11-20T05:41:03Z
+.note: routedSend 显式 choice→direct（保留）
+--- mutation diff ---
+ docs/reviews/extseat-dedup-a/MUTATIONS.md | 23 +++++++++++++++++++
+ docs/reviews/extseat-dedup-a/REPORT.md    | 38 +++++++++++++++++++++++++++++++
+ internal/extseat/group_routing.go         |  2 +-
+ 3 files changed, 62 insertions(+), 1 deletion(-)
+--- compile ---
+build_rc=0
+--- red test (TestDedupG20ReuseKeepsAcceptedBindingNoBorrowPG) ---
+=== RUN   TestDedupG20ReuseKeepsAcceptedBindingNoBorrowPG
+    dedup_pg_test.go:631: G20 dissolved explicit group borrowed grant
+--- FAIL: TestDedupG20ReuseKeepsAcceptedBindingNoBorrowPG (10.19s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	10.204s
+FAIL
+test_rc=1
+--- restored sha_ok=True ---
+ok  	github.com/zhangzongchu2019/dingwei/internal/extseat	11.386s
+green_rc=0
+=== END K14 2026-11-20T05:41:37Z ===

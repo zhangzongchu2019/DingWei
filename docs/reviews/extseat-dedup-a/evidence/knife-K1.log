@@ -1,0 +1,17 @@
+=== KNIFE K1 ===
+--- mutation diff ---
+ internal/extseat/service.go | 1 +
+ 1 file changed, 1 insertion(+)
+--- compile ---
+build_rc=0
+--- test (TestDedupG1SamePrincipalSameTargetReusesSeatPG|TestDedupG8AutomaticTimestampShortNamesReusePG|TestDedupG9MultiCandidateDeterministicLoserUntouchedPG)  ---
+--- FAIL: TestDedupG1SamePrincipalSameTargetReusesSeatPG (9.16s)
+    dedup_pg_test.go:107: G1 reuse identity: a=ex_fecff3b38773852275ffbd1e84d4f19c b=ex_54fba65b2bb96e1a35875991df254e08 ag=AG1/AG2
+--- FAIL: TestDedupG8AutomaticTimestampShortNamesReusePG (13.32s)
+    dedup_pg_test.go:244: G8 timestamp short names created duplicate seat
+--- FAIL: TestDedupG9MultiCandidateDeterministicLoserUntouchedPG (11.40s)
+    dedup_pg_test.go:268: G9 deterministic pick unstable: ex_3e54e63b9084cb136af97fcfbd4aee50 ex_480341e7212a1170f77adc41590b9723 want ex_bfb7f1e63f029574551f6422bf96d1b2
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	33.901s
+FAIL
+test_rc=1

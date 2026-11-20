@@ -1,0 +1,4 @@
+=== RUN   TestDedupCrossingReuseLocksAGsInCanonicalOrder
+--- PASS: TestDedupCrossingReuseLocksAGsInCanonicalOrder (15.08s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/extseat	15.095s

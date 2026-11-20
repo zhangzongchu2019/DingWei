@@ -127,6 +127,7 @@ type IssueRequest struct {
 	TargetAgent    string                 // target helper's canonical full name
 	AttemptID      string                 // optional caller-stable login attempt / idempotency identifier
 	Automatic      bool                   // server-bound intent; never accepted from callback query
+	ClientID       string                 // gateway-verified OAuth client_id, audit only
 }
 
 // IssuedToken is the A-lane result transported by the integration adapter.
@@ -190,6 +191,7 @@ type StartRequest struct {
 	TargetAgent string
 	AttemptID   string // optional opaque login attempt / idempotency identifier
 	Automatic   bool
+	ClientID    string // gateway-verified OAuth client_id; audit detail only
 }
 
 // StartResult tells B where to redirect the browser. Raw state occurs only in

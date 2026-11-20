@@ -1,0 +1,15 @@
+=== KNIFE K2 ===
+--- mutation diff ---
+ internal/extseat/service.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+--- compile ---
+build_rc=0
+--- test (TestDedupG16CapEvictsOldestPG|TestDedupG18ConcurrentCapNoDuplicateEvictionPG)  ---
+--- FAIL: TestDedupG16CapEvictsOldestPG (10.47s)
+    dedup_pg_test.go:442: G16 live tokens=5
+--- FAIL: TestDedupG18ConcurrentCapNoDuplicateEvictionPG (11.78s)
+    dedup_pg_test.go:510: G18 live tokens=7 exceeds cap
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	22.271s
+FAIL
+test_rc=1

@@ -1,0 +1,4 @@
+=== RUN   TestDedupDissolvedGroupNotReusedAfterSeatRowLockWait
+--- PASS: TestDedupDissolvedGroupNotReusedAfterSeatRowLockWait (9.60s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/extseat	9.616s

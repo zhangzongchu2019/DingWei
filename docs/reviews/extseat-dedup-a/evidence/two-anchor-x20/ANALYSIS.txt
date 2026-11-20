@@ -1,0 +1,9 @@
+S-EXTSEAT-DEDUP-A Z-3 裁定乙：FeishuOnce 格两锚同机串行 ×20（2026-11-19T20:47Z–20:5xZ）
+- 格：TestNewSessionNameNotifiesFeishuOnceAndReconnectFlappingStaySilent（internal/m8/hub_test.go:3707）
+- 法：-count=1 循环 20 次独立进程（非 -count=20 单进程），HUB_TEST_PG_STRICT=1，-p 1 -timeout 10m -v；逐次 rc＋interrupted 行计数＋loadavg（summary.txt 与各次原日志）。
+- 基线 5248e813a11443f1f0a2948508337fd1e6ee5eec（/tmp/wt-dedup-base）：红 7／20（05,06,08,15,16,19,20）。
+- 候选 eebc1ffef9cae407dacbeedd94f32e22f7869263（/tmp/wt-extseat-dedup-a）：红 9／20（01,02,03,04,06,10,13,15,16）。
+- 16 次红全部＝该格 FAIL＋hub_test.go:3741/3746 interrupted(9) 标记，无其它格红、无断言红。
+- 对照：比值 9/7≈1.29＜2，差值 2≤3 ⇒ 未触「候选 ≥2 倍且差值超 3」停线，按裁定进甲。
+- 负载：段内 loadavg 1min 6.7–15.0（共享机他席活跃；base-15 起与 cand 前段见 13–15 峰）。两锚红率均高（35%／45%），支持「负载敏感继承抖」定性；不推断因果、不外推概率。
+- 结论只作记录（裁定口径）；第一次五轮 2／5 原日志保留于 ../m8-round*，不与新五轮拼接。

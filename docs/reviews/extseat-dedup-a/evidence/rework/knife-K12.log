@@ -1,0 +1,34 @@
+=== KNIFE K12 (alpha rework) === 2026-11-20T04:59:33Z
+.note: 代际 UPDATE 移出复用事务独立提交（甲新语义）；脚手架：三处候选/席位 FOR UPDATE＋reauth routing_enabled UPDATE 同删以避免 tx 自锁挂起（披露，非靶保护；attempt2 仅删三锁仍经 routing_enabled 行锁自锁，pg_stat_activity 探针实证后补删）
+--- mutation diff ---
+ docs/reviews/extseat-dedup-a/MUTATIONS.md  | 23 +++++++++++++++++++++++
+ docs/reviews/extseat-dedup-a/REPORT.md     | 25 +++++++++++++++++++++++++
+ internal/extseat/reauthenticate.go         |  5 +----
+ internal/extseat/service.go                |  6 +++---
+ openspec/changes/extseat-dedup-a/design.md |  4 ++--
+ 5 files changed, 54 insertions(+), 9 deletions(-)
+--- compile ---
+build_rc=0
+--- red test (TestDedupG21TransactionFailureZeroRevocationPG|TestDedupG24PolicyFailureRollsBackGenerationPG) ---
+=== RUN   TestDedupG21TransactionFailureZeroRevocationPG
+=== RUN   TestDedupG21TransactionFailureZeroRevocationPG/paired
+    dedup_pg_test.go:708: G21 failed txn advanced generation: 5 want 4 err=<nil>
+=== RUN   TestDedupG21TransactionFailureZeroRevocationPG/unpaired
+    dedup_pg_test.go:688: ERROR: duplicate key value violates unique constraint "np_extseat_token_pkey" (SQLSTATE 23505)
+=== RUN   TestDedupG21TransactionFailureZeroRevocationPG/restore
+    dedup_pg_test.go:708: G21 failed txn advanced generation: 5 want 4 err=<nil>
+--- FAIL: TestDedupG21TransactionFailureZeroRevocationPG (10.82s)
+    --- FAIL: TestDedupG21TransactionFailureZeroRevocationPG/paired (0.25s)
+    --- FAIL: TestDedupG21TransactionFailureZeroRevocationPG/unpaired (0.04s)
+    --- FAIL: TestDedupG21TransactionFailureZeroRevocationPG/restore (0.05s)
+=== RUN   TestDedupG24PolicyFailureRollsBackGenerationPG
+    dedup_pg_test.go:804: G24 failed policy advanced generation: 5 want 4 err=<nil>
+--- FAIL: TestDedupG24PolicyFailureRollsBackGenerationPG (14.79s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	25.625s
+FAIL
+test_rc=1
+--- restored sha_ok=True ---
+ok  	github.com/zhangzongchu2019/dingwei/internal/extseat	27.781s
+green_rc=0
+=== END K12 2026-11-20T05:00:39Z ===
