@@ -4,6 +4,9 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"go/ast"
+	"go/parser"
+	"go/token"
 	"log"
 	"path/filepath"
 	"strings"
@@ -185,7 +188,7 @@ func TestN6FailureNoticeHistoryProjectsEnrolledSubAgentFromShortEndpoint(t *test
 	now := time.Date(2026, 11, 19, 23, 0, 0, 0, time.UTC)
 	item := store.HubFailureNoticeView{
 		NoticeID: "notice-subagent", SourceDeliveryID: "source-subagent",
-		SenderKeyID: AgentKeyID(root.OwnerLC), SenderSession: rootSession,
+		SenderKeyID: AgentKeyID(root.OwnerLC), SenderSession: rootSession, SenderAgentID: root.ID,
 		SenderRouteJSON: string(route), TargetLabel: "Agent「target」", ReasonCode: "session_unavailable", CreatedAt: now,
 	}
 	if err := h.projectFailureNoticeHistoryOne(e.ctx, item); err != nil {
@@ -242,7 +245,7 @@ func TestN6FailureNoticeHistoryProjectsEnrolledRootFromShortEndpoint(t *testing.
 	if err != nil {
 		t.Fatal(err)
 	}
-	delivery := model.SessionDelivery{ID: "n6-authenticated-root-projection", KeyID: "target-key", SessionName: "target", Envelope: string(original), SourceType: "session_inbound", State: "sent", Attempts: 1, CreatedAt: now}
+	delivery := model.SessionDelivery{ID: "n6-authenticated-root-projection", KeyID: "target-key", SessionName: "target", Envelope: string(original), SourceType: "session_inbound", SourceAgentID: e.agID, State: "sent", Attempts: 1, CreatedAt: now}
 	if err := db.EnqueueSessionDelivery(e.ctx, delivery); err != nil {
 		t.Fatal(err)
 	}
@@ -267,6 +270,164 @@ func TestN6FailureNoticeHistoryProjectsEnrolledRootFromShortEndpoint(t *testing.
 	page, err := history.Page(e.ctx, AgentKeyID("zzc"), e.agID, "opus50ts", "", nil)
 	if err != nil || len(page.Events) != 1 {
 		t.Fatalf("N6_ROOT_HISTORY_NOTICE_PRESENT: events=%d err=%v", len(page.Events), err)
+	}
+}
+
+func TestN6PendingRootNoticeKeepsOriginalIdentityAfterSameNameReenrollment(t *testing.T) {
+	e := newAgentEnv(t)
+	e.hub.Onboarding = identity.NewOnboarding(e.svc)
+	conn, status, body := e.dial(e.cred, "version=0.3.0&tool=codex")
+	if conn == nil {
+		t.Fatalf("credential WS %d %s", status, body)
+	}
+	reader(conn)
+	t.Cleanup(func() { conn.CloseNow() })
+	db := e.hub.Repo.(*store.SQLite)
+	now := time.Now().UTC()
+	history, err := store.OpenSessionHistory(filepath.Join(t.TempDir(), "re-enrollment-history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = history.Close() })
+	if err := history.SetEnabled(e.ctx, true, now); err != nil {
+		t.Fatal(err)
+	}
+	e.hub.SessionHistory, e.hub.SessionHistoryEnabled = history, true
+	oldID := e.agID
+	original, _ := json.Marshal(model.Envelope{ID: "reenroll-source", From: "opus50ts#" + AgentKeyID("zzc"), To: "target#target-key", Body: "PRIVATE"})
+	delivery := model.SessionDelivery{ID: "n6-reenroll-source", KeyID: "target-key", SessionName: "target", Envelope: string(original), SourceType: "session_inbound", SourceAgentID: oldID, State: "sent", Attempts: 1, CreatedAt: now}
+	if err := db.EnqueueSessionDelivery(e.ctx, delivery); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.BindSessionDeliveryACK(e.ctx, delivery.ID, delivery.KeyID, delivery.SessionName, 2, "driver"); err != nil {
+		t.Fatal(err)
+	}
+	ack := model.SessionDeliveryACK{DeliveryID: delivery.ID, KeyID: delivery.KeyID, SessionName: delivery.SessionName, Protocol: 2, ProcessingMode: "driver", Generation: 1, Phase: "queued", OccurredAt: now}
+	if _, _, err := db.ApplySessionDeliveryACK(e.ctx, ack, now); err != nil {
+		t.Fatal(err)
+	}
+	ack.Phase, ack.FailureReason = "failed", "session_unavailable"
+	if _, _, err := db.ApplySessionDeliveryACK(e.ctx, ack, now); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := e.svc.Revoke(e.ctx, "zzc", oldID); err != nil {
+		t.Fatal(err)
+	}
+	_, replacementID := e.enroll("replacement-device", "Opus50TS")
+	if replacementID == "" || replacementID == oldID {
+		t.Fatalf("replacement did not get distinct identity: old=%s new=%s", oldID, replacementID)
+	}
+	notices, err := db.ClaimHubFailureNoticeViews(e.ctx, now.Add(time.Second), time.Second, 1)
+	if err != nil || len(notices) != 1 || notices[0].SenderAgentID != oldID {
+		t.Fatalf("notice did not retain original stable sender: %+v err=%v", notices, err)
+	}
+	if err := e.hub.projectFailureNoticeHistoryOne(e.ctx, notices[0]); err != nil {
+		t.Fatal(err)
+	}
+	oldHistory, err := history.Page(e.ctx, AgentKeyID("zzc"), oldID, "opus50ts", "", nil)
+	if err != nil || len(oldHistory.Events) != 1 {
+		t.Fatalf("N6_ORIGINAL_IDENTITY_HISTORY_MISSING: count=%d err=%v", len(oldHistory.Events), err)
+	}
+	newHistory, err := history.Page(e.ctx, AgentKeyID("zzc"), replacementID, "opus50ts", "", nil)
+	if err != nil || len(newHistory.Events) != 0 {
+		t.Fatalf("N6_SAME_NAME_REENROLLMENT_INHERITED_NOTICE: count=%d err=%v", len(newHistory.Events), err)
+	}
+}
+
+func TestN6LegacyRootNoticeWithoutStableIdentityFailsClosed(t *testing.T) {
+	e := newAgentEnv(t)
+	e.hub.Onboarding = identity.NewOnboarding(e.svc)
+	conn, status, body := e.dial(e.cred, "version=0.3.0&tool=codex")
+	if conn == nil {
+		t.Fatalf("credential WS %d %s", status, body)
+	}
+	reader(conn)
+	t.Cleanup(func() { conn.CloseNow() })
+	history, err := store.OpenSessionHistory(filepath.Join(t.TempDir(), "missing-sender-id-history.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = history.Close() })
+	now := time.Now().UTC()
+	if err := history.SetEnabled(e.ctx, true, now); err != nil {
+		t.Fatal(err)
+	}
+	e.hub.SessionHistory, e.hub.SessionHistoryEnabled = history, true
+	item := store.HubFailureNoticeView{NoticeID: "legacy-no-id", SourceDeliveryID: "source", SenderKeyID: AgentKeyID("zzc"), SenderSession: "opus50ts", TargetLabel: "target", ReasonCode: "session_unavailable", CreatedAt: now}
+	if err := e.hub.projectFailureNoticeHistoryOne(e.ctx, item); err == nil {
+		t.Fatal("N6_MISSING_STABLE_ID_REBOUND_BY_ENDPOINT")
+	}
+	page, err := history.Page(e.ctx, AgentKeyID("zzc"), e.agID, "opus50ts", "", nil)
+	if err != nil || len(page.Events) != 0 {
+		t.Fatalf("missing identity produced history row: count=%d err=%v", len(page.Events), err)
+	}
+}
+
+func TestN6ProjectorStartsAfterIdentityWiring(t *testing.T) {
+	fs := token.NewFileSet()
+	f, err := parser.ParseFile(fs, filepath.Join("..", "..", "cmd", "workpulse", "main.go"), nil, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var start, wire token.Pos
+	for _, decl := range f.Decls {
+		fn, ok := decl.(*ast.FuncDecl)
+		if !ok || fn.Name.Name != "run" {
+			continue
+		}
+		ast.Inspect(fn.Body, func(node ast.Node) bool {
+			call, ok := node.(*ast.CallExpr)
+			if !ok {
+				return true
+			}
+			switch callee := call.Fun.(type) {
+			case *ast.Ident:
+				if callee.Name == "wireNewPlatform" {
+					wire = call.Pos()
+				}
+			case *ast.SelectorExpr:
+				if callee.Sel.Name == "StartFailureNoticeHistoryProjector" {
+					start = call.Pos()
+				}
+			}
+			return true
+		})
+	}
+	if start == token.NoPos || wire == token.NoPos || start < wire {
+		t.Fatalf("N6_PROJECTOR_STARTS_BEFORE_IDENTITY_WIRING: projector=%v identity=%v", fs.Position(start), fs.Position(wire))
+	}
+}
+
+func TestRouteToSessionPersistsAuthenticatedSenderAgentID(t *testing.T) {
+	e := newAgentEnv(t)
+	conn, status, body := e.dial(e.cred, "version=0.3.0&tool=codex")
+	if conn == nil {
+		t.Fatalf("credential WS %d %s", status, body)
+	}
+	reader(conn)
+	t.Cleanup(func() { conn.CloseNow() })
+	waitSessionOnline(t, e.hub, AgentKeyID("zzc"), "opus50ts")
+	db := e.hub.Repo.(*store.SQLite)
+	if err := db.UpsertSessionEndpoint(e.ctx, model.SessionEndpoint{KeyID: "target-key", SessionName: "offline-target", OwnerKey: "target-owner", Active: false}); err != nil {
+		t.Fatal(err)
+	}
+	if err := db.SetSessionEndpointDeliveryACK(e.ctx, "target-key", "offline-target", true); err != nil {
+		t.Fatal(err)
+	}
+	e.hub.mu.Lock()
+	source := e.hub.sessionClients[AgentKeyID("zzc")]["opus50ts"]
+	e.hub.mu.Unlock()
+	if source == nil || source.metricsAgentID != e.agID {
+		t.Fatalf("authenticated source client missing stable identity: %+v", source)
+	}
+	ctx := context.WithValue(e.ctx, subAgentClientKey{}, source)
+	env := model.Envelope{ID: "stable-source-capture", From: "opus50ts#" + AgentKeyID("zzc"), To: "offline-target#target-key", Body: "private"}
+	if err := e.hub.routeToSession(ctx, "target-key", "offline-target", env, false); err != nil {
+		t.Fatal(err)
+	}
+	delivery, err := db.ClaimSessionDelivery(e.ctx, "target-key", "offline-target", time.Now().UTC())
+	if err != nil || delivery == nil || delivery.SourceAgentID != e.agID {
+		t.Fatalf("authenticated source identity not persisted: delivery=%+v err=%v", delivery, err)
 	}
 }
 
