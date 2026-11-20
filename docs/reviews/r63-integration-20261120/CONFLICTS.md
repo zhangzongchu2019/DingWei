@@ -13,3 +13,5 @@ N4 D1：third_party/modernc-sqlite/UPSTREAM-SOURCE.md旧句称AUTHORS、CONTRIBU
 PM05A实施、D2返回expiry不一致修订、版本位、main推送和部署均不在本次范围。新加测试与钉值只在本集成分支，保留每片原始冻结历史。
 
 预检另暴露旧Hub升级增量断言漏计：新增表31→34、后续迁移17→19；单独458344236补正，保留原count3三轮红。只改测试钉值，旧表/旧账逐项身份断言不弱化。
+
+顺序负向刀暴露本席新探针在事务回调中t.Fatalf会留下事务，导致收尾阻塞；6d94038ba将同一断言和值改为返回fmt.Errorf，外层在回滚后业务红。产品未改。首候选c834的部分全门已停止并原样留证（含已完成cmd291PASS/7SKIP、OAuth524PASS/6SKIP），不计入最终五轮、不择优。修订后四刀均compile0/业务红/还原count3绿，正式门重新固定单一候选锚。
