@@ -183,6 +183,7 @@ func (s *Service) issueToken(ctx context.Context, p extshared.Principal, short, 
 			}
 			if found {
 				seat.ID, seat.AgentID, seat.Name, seat.FullName, seat.AuthGeneration = cand.agentID, cand.agentID, cand.name, cand.name+"."+cand.ownerShort, cand.authGeneration
+				now = s.now() // F4：候选席位行锁已取得；锁后重采样判定钟再签发新枚。
 				next, err := s.applyReuseTokenPolicy(ctx, tx, owner, seat.AgentID, cand.authGeneration, tid, raw, now, clientID)
 				if err != nil {
 					return err
@@ -201,6 +202,7 @@ func (s *Service) issueToken(ctx context.Context, p extshared.Principal, short, 
 			if found {
 				seat.ID, seat.AgentID, seat.Name, seat.FullName, seat.AuthGeneration = cand.agentID, cand.agentID, cand.name, cand.name+"."+cand.ownerShort, cand.authGeneration
 				seat.Group, seat.Generation = cand.group, cand.generation
+				now = s.now() // F4：候选行锁（含 AG）已取得；锁后重采样判定钟再签发新枚。
 				next, err := s.applyReuseTokenPolicy(ctx, tx, owner, seat.AgentID, cand.authGeneration, tid, raw, now, clientID)
 				if err != nil {
 					return err
@@ -232,6 +234,8 @@ func (s *Service) issueToken(ctx context.Context, p extshared.Principal, short, 
 			if e = tx.QueryRow(ctx, `SELECT short_name FROM np_user WHERE user_id_lc=$1 AND state='active' FOR UPDATE`, owner).Scan(&ownerShort); e != nil {
 				return e
 			}
+			now = s.now() // F4：属主行锁已取得；锁后重采样判定钟并重算新枚有效期起点。
+			seat.ExpiresAt = now.Add(extshared.TokenTTL)
 			seat.FullName = name + "." + ownerShort
 			if _, e = tx.Exec(ctx, `INSERT INTO np_agent(id,owner_lc,name,name_lc,group_code,origin,state,created_at,display_name) VALUES($1,$2,$3,$4,$5,'external','active',$6,$7)`, seat.AgentID, owner, name, strings.ToLower(name), string(g.Code), now, p.DisplayName); e != nil {
 				return e
@@ -517,6 +521,7 @@ func (s *Service) pairedReuseCandidate(ctx context.Context, tx repo.Tx, ph, targ
 		}
 		states[code] = st
 	}
+	now = s.now() // F4：全部候选 AG 锁已取得；锁等待可能跨到期整点，锁后重采样判定钟再重判复用谓词。
 	for _, c := range candidates {
 		st := states[string(c.group)]
 		if st.found && !st.dissolved.Valid && now.Before(st.expires) && c.generation == st.generation {
