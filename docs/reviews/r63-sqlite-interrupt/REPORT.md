@@ -27,3 +27,13 @@ The test `TestRegisteredFunctions/QueryContext_with_successful_interruption_shou
 2. `46a39bbaa7579d84d283ffb3f8ce1bf3d6d974ac` — upstream !86 interrupt-race port.
 3. `b08e750478e739abe05b8e728b75fe7de2af73eb` — manual !81 Rows handling and regression test port.
 4. `c7db0e62ee271236737237b1db2d47a85952d9c2` — boundary scanner excludes this isolated third-party module; its selftest confirms bundled SQLite's internal `sql.Open` does not affect the application boundary count.
+
+## S1 source restoration addendum
+
+The omission statement above records the pre-S1 state at `c40e3e10`; it is superseded by the source restoration below.
+
+- Source restoration commit: `88747e21bf690d57b6b4dbff6b74bd70540a801f`; tree `206386595a7fa6ce15ead81a0fb519c0676dd9bf`.
+- Restored all 1,252 upstream module paths previously absent from the frozen Git source. Two embed files were already present locally but ignored by Git; they are now tracked. The previously missing AUTHORS, CONTRIBUTORS, testdata, generated C sources, Makefile and builder metadata are included.
+- Verification used the Go checksum-verified v1.34.1 module archive and independently fetched upstream Git tag `8406fdaa4d6a65a3d8e27e32891d6307083e4c86`. The recomputed h1 is `h1:u3Yi6M0N8t9yKRDwhXcyp1eS5/ErhPTBggxWFuR6Hfk=`. All 1,323 upstream files are present; 1,321 are byte-identical to the module archive. The only two differences are the already-reviewed `sqlite.go` and `func_test.go` patches. Per-file upstream and local hashes are in `source-restoration/FILES.json`.
+- With the restored embed fixtures at the committed source anchor and Go 1.22.2, the exact `TestRegisteredFunctions/QueryContext_with_successful_interruption_should_not_leak_unclosed_Rows` targeted command now compiles and passes: rc 0, leaf PASS, 0.104s. This confirms the previous `embed.db: no matching files found` setup block is gone; it is not a full-package or double-build result.
+- The prior frozen-source failure and fixture-only red/green control evidence remain historical evidence and were not rewritten. No SQLite hunk changed in the source restoration commit. Full builds and long package gates remain unopened pending the new freeze-anchor ruling.
