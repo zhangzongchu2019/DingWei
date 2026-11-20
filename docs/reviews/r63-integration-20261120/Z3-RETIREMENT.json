@@ -1,0 +1,144 @@
+{
+  "authority": "S-R63-INTEGRATION leader conditional authorization 2026-11-20T14:4xZ",
+  "scope": "r63 current integration allowance only; frozen historical reports unchanged",
+  "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+  "interrupted_total": 0,
+  "rounds": [
+    {
+      "name": "m8-full-r1",
+      "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+      "command": [
+        "go",
+        "test",
+        "./internal/m8",
+        "-json",
+        "-count=1",
+        "-p",
+        "1",
+        "-timeout",
+        "60m"
+      ],
+      "start": "2026-11-20T14:54:33.523498+00:00",
+      "end": "2026-11-20T15:02:13.749529+00:00",
+      "rc": 0,
+      "sha256": "8e49e7e44de3acf6289b16c504dbd2118f574312e34ab1655e98ba4da69b967f",
+      "counts": {
+        "pass_all": 1714,
+        "pass_top": 1022,
+        "skip_all": 29,
+        "skip_top": 11
+      },
+      "failed": [],
+      "special": []
+    },
+    {
+      "name": "m8-full-r2",
+      "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+      "command": [
+        "go",
+        "test",
+        "./internal/m8",
+        "-json",
+        "-count=1",
+        "-p",
+        "1",
+        "-timeout",
+        "60m"
+      ],
+      "start": "2026-11-20T15:02:13.804734+00:00",
+      "end": "2026-11-20T15:09:15.401971+00:00",
+      "rc": 0,
+      "sha256": "fb1e42485e9c418dedf0dec052962b5e97f25f0dcc26039fe37e28c68007356c",
+      "counts": {
+        "pass_all": 1714,
+        "pass_top": 1022,
+        "skip_all": 29,
+        "skip_top": 11
+      },
+      "failed": [],
+      "special": []
+    },
+    {
+      "name": "m8-full-r3",
+      "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+      "command": [
+        "go",
+        "test",
+        "./internal/m8",
+        "-json",
+        "-count=1",
+        "-p",
+        "1",
+        "-timeout",
+        "60m"
+      ],
+      "start": "2026-11-20T15:09:15.451820+00:00",
+      "end": "2026-11-20T15:15:48.688676+00:00",
+      "rc": 0,
+      "sha256": "492be185106a9e14eedcdc2a4781fbc9739ce615c5708d09a6aaa7ab74306a72",
+      "counts": {
+        "pass_all": 1714,
+        "pass_top": 1022,
+        "skip_all": 29,
+        "skip_top": 11
+      },
+      "failed": [],
+      "special": []
+    },
+    {
+      "name": "m8-full-r4",
+      "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+      "command": [
+        "go",
+        "test",
+        "./internal/m8",
+        "-json",
+        "-count=1",
+        "-p",
+        "1",
+        "-timeout",
+        "60m"
+      ],
+      "start": "2026-11-20T15:15:48.739466+00:00",
+      "end": "2026-11-20T15:22:18.675902+00:00",
+      "rc": 0,
+      "sha256": "ab4e80fc573abfcd3bbbdbb35a62a3c001a1f4f2d9a1b479db93d93b2cece781",
+      "counts": {
+        "pass_all": 1714,
+        "pass_top": 1022,
+        "skip_all": 29,
+        "skip_top": 11
+      },
+      "failed": [],
+      "special": []
+    },
+    {
+      "name": "m8-full-r5",
+      "source": "a95117f1e5831efc87f0412741497acf7ebc2b95",
+      "command": [
+        "go",
+        "test",
+        "./internal/m8",
+        "-json",
+        "-count=1",
+        "-p",
+        "1",
+        "-timeout",
+        "60m"
+      ],
+      "start": "2026-11-20T15:22:18.726078+00:00",
+      "end": "2026-11-20T15:28:48.206504+00:00",
+      "rc": 0,
+      "sha256": "fd0074fcd721d2d82510d3d0e1de98641c01973b80fe198c425027c31995571b",
+      "counts": {
+        "pass_all": 1714,
+        "pass_top": 1022,
+        "skip_all": 29,
+        "skip_top": 11
+      },
+      "failed": [],
+      "special": []
+    }
+  ],
+  "utc": "2026-11-20T15:30:46.293651+00:00"
+}
