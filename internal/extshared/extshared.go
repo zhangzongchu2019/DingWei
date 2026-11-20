@@ -62,9 +62,6 @@ func ExternalDisplayNamesEnabled() bool {
 const (
 	// TokenTTL 令牌滑动存活期：每次成功鉴权交互续到 now＋TokenTTL。
 	TokenTTL = 14 * 24 * time.Hour
-	// MaxLiveTokensPerSeat 复用策略丙下每席位活令牌上限：超限同事务吊销最旧一枚。
-	// 代码常量＋测试钉值；不得经 env 或配置改变（组长 2026-11-19T14:49:11Z 裁定）。
-	MaxLiveTokensPerSeat = 4
 	// GroupTTL 临时编组滑动存活期：只由受理成功的发送与首次有效 received 确认续期，轮询不续。
 	GroupTTL = 7 * 24 * time.Hour
 	// MessageTTL 外部席位双向消息自受理入队起的存活期；续令牌、续编组都不延长它。

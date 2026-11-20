@@ -74,9 +74,11 @@ func (s *Service) reauthenticate(ctx context.Context, p extshared.Principal, sea
 		if _, err = tx.Exec(ctx, `UPDATE np_extseat SET routing_enabled=true WHERE agent_id=$1`, seatID); err != nil {
 			return err
 		}
-		if err := s.applyReuseTokenPolicy(ctx, tx, seat.OwnerLC, seatID, seat.AuthGeneration, id, raw, now, clientID); err != nil {
+		next, err := s.applyReuseTokenPolicy(ctx, tx, seat.OwnerLC, seatID, seat.AuthGeneration, id, raw, now, clientID)
+		if err != nil {
 			return err
 		}
+		seat.AuthGeneration = next
 		if err := s.audit(ctx, tx, seat.OwnerLC, "extseat.reauthenticated", seatID, now); err != nil {
 			return err
 		}

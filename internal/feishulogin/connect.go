@@ -52,7 +52,7 @@ button{margin-top:1.5rem;padding:.65rem 1.2rem}.hint{color:#52606d}.error{color:
 <body>
 <h1>接入外部 Agent</h1>
 <p class="hint">外部 Agent 名将为 短名_AG序号</p>
-<p class="hint">再次授权将复用原席位（保留编组与配对期限）。现有连接保持在线；同一席位最多 4 个并发连接，超出时最旧连接将被自动替换。同一席位的多个客户端共享一个收件箱、谁先取谁处理：消息由先响应的客户端租得，处理期间（最长约 5 秒）其他客户端暂看不到该条。</p>
+<p class="hint">再次授权将复用原席位（保留编组与配对期限）。授权成功后，该席位其他客户端的令牌将立即失效——另一个 IDE 会掉线，需要重新授权。同一席位的多个客户端共享一个收件箱、谁先取谁处理：消息由先响应的客户端租得，处理期间（最长约 5 秒）其他客户端暂看不到该条。</p>
 {{if .Error}}<p class="error" role="alert">{{.Error}}</p>{{end}}
 <form method="post" action="" autocomplete="off">
 <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
@@ -145,7 +145,7 @@ func (h *Handler) postConnectPage(w http.ResponseWriter, r *http.Request) {
 	data := connectPageData{
 		AttemptID: attempt.Request.AttemptID, ShortName: r.PostForm.Get("short_name"),
 		TargetAgent: r.PostForm.Get("target_agent"),
-		ClientID: attempt.Request.ClientID,
+		ClientID:    attempt.Request.ClientID,
 	}
 	if attempt.Request.Automatic {
 		data.Automatic = true

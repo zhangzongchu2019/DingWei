@@ -10,6 +10,7 @@ import (
 	"errors"
 	"io"
 	"log"
+	"strconv"
 	"strings"
 	"time"
 
@@ -146,6 +147,7 @@ func (s *Service) issueToken(ctx context.Context, p extshared.Principal, short, 
 		if _, e := tx.Exec(ctx, `SELECT pg_advisory_xact_lock(hashtextextended($1,0))`, ph); e != nil {
 			return e
 		}
+		now = s.now() // F2：主体 advisory 锁等待可能跨 AG 到期，锁后重采样判定钟。
 		var owner string
 		e := tx.QueryRow(ctx, `SELECT owner_lc FROM np_external_principal WHERE id=$1`, ph).Scan(&owner)
 		if errors.Is(e, sql.ErrNoRows) {
@@ -180,9 +182,11 @@ func (s *Service) issueToken(ctx context.Context, p extshared.Principal, short, 
 			}
 			if found {
 				seat.ID, seat.AgentID, seat.Name, seat.FullName, seat.AuthGeneration = cand.agentID, cand.agentID, cand.name, cand.name+"."+cand.ownerShort, cand.authGeneration
-				if err := s.applyReuseTokenPolicy(ctx, tx, owner, seat.AgentID, cand.authGeneration, tid, raw, now, clientID); err != nil {
+				next, err := s.applyReuseTokenPolicy(ctx, tx, owner, seat.AgentID, cand.authGeneration, tid, raw, now, clientID)
+				if err != nil {
 					return err
 				}
+				seat.AuthGeneration = next
 				if err := s.audit(ctx, tx, owner, "extseat.reauthenticated", seat.ID, now); err != nil {
 					return err
 				}
@@ -196,9 +200,11 @@ func (s *Service) issueToken(ctx context.Context, p extshared.Principal, short, 
 			if found {
 				seat.ID, seat.AgentID, seat.Name, seat.FullName, seat.AuthGeneration = cand.agentID, cand.agentID, cand.name, cand.name+"."+cand.ownerShort, cand.authGeneration
 				seat.Group, seat.Generation = cand.group, cand.generation
-				if err := s.applyReuseTokenPolicy(ctx, tx, owner, seat.AgentID, cand.authGeneration, tid, raw, now, clientID); err != nil {
+				next, err := s.applyReuseTokenPolicy(ctx, tx, owner, seat.AgentID, cand.authGeneration, tid, raw, now, clientID)
+				if err != nil {
 					return err
 				}
+				seat.AuthGeneration = next
 				if err := s.audit(ctx, tx, owner, "extseat.dedup_reused", seat.ID, now); err != nil {
 					return err
 				}
@@ -250,7 +256,7 @@ func (s *Service) issueToken(ctx context.Context, p extshared.Principal, short, 
 		if e := s.audit(ctx, tx, owner, "extseat.issued", seat.ID, now); e != nil {
 			return e
 		}
-		if e := s.auditTokenDetail(ctx, tx, owner, "extseat.token_issued", seat.ID, now, tid, clientID); e != nil {
+		if e := s.auditTokenDetail(ctx, tx, owner, "extseat.token_issued", seat.ID, now, tid, clientID, 1); e != nil {
 			return e
 		}
 		targetID := ""
@@ -420,9 +426,9 @@ func (s *Service) audit(ctx context.Context, tx repo.Tx, actor, action, target s
 	return e
 }
 
-// auditTokenDetail 记令牌签发/淘汰审计：detail 含令牌 ID 与 client_id，不记 bearer。
-func (s *Service) auditTokenDetail(ctx context.Context, tx repo.Tx, actor, action, target string, at time.Time, tokenID, clientID string) error {
-	detail, _ := json.Marshal(map[string]string{"token_id": tokenID, "client_id": clientID})
+// auditTokenDetail 记令牌签发审计：detail 含令牌 ID、client_id 与代际，不记 bearer。
+func (s *Service) auditTokenDetail(ctx context.Context, tx repo.Tx, actor, action, target string, at time.Time, tokenID, clientID string, generation int64) error {
+	detail, _ := json.Marshal(map[string]string{"token_id": tokenID, "client_id": clientID, "auth_generation": strconv.FormatInt(generation, 10)})
 	_, e := tx.Exec(ctx, `INSERT INTO audit_log(actor,action,target,after_json,ts) VALUES($1,$2,$3,$4,$5)`, actor, action, target, string(detail), at)
 	return e
 }
@@ -486,6 +492,7 @@ func (s *Service) pairedReuseCandidate(ctx context.Context, tx repo.Tx, ph, targ
 		return reuseCandidate{}, false, e
 	}
 	rows.Close()
+	now = s.now() // F2：候选 seat 行锁（FOR UPDATE）已取得，等待可能恰跨 AG 到期整点；锁后重采样判定钟，过期即不复用、走新建。
 	for _, c := range candidates {
 		if !c.dissolved.Valid && now.Before(c.groupExpires) && c.generation == c.groupGeneration {
 			return c, true, nil
@@ -503,30 +510,22 @@ func (s *Service) pairedReuseCandidate(ctx context.Context, tx repo.Tx, ph, targ
 	return reuseCandidate{}, false, nil
 }
 
-// applyReuseTokenPolicy 三路复用共用单一决策点（丙）：不抬代际；活令牌 ≥N 同事务吊销最旧一枚；
-// 按现 generation 插新枚。整个调用在复用事务内，失败整体回滚（含淘汰）。
-// 甲切换预案：此处改为代际＋1 分支（design §4），其余不动。
-func (s *Service) applyReuseTokenPolicy(ctx context.Context, tx repo.Tx, actor, seatID string, generation int64, tid, raw string, now time.Time, clientID string) error {
-	var live int
-	if e := tx.QueryRow(ctx, `SELECT COUNT(*) FROM np_extseat_token WHERE seat_id=$1 AND revoked_at IS NULL AND expires_at>$2`, seatID, now).Scan(&live); e != nil {
-		return e
+// applyReuseTokenPolicy 三路复用共用单一决策点（甲，业主㊿-补143、组长 2026-11-20T01:2xZ 切甲）：
+// 同事务抬代际 auth_generation+1、按新代际插新枚；旧枚经 load 的代际比对即 ErrTokenRevoked，
+// 不物理删除、不改写 revoked_at。失败整体回滚（含代际与新枚）。返回新代际供调用方同步 Seat。
+// 丙的每席四枚 cap／最旧淘汰随切甲退役（MaxLiveTokensPerSeat 常量移除）；每人四席归 PM05A 另片。
+func (s *Service) applyReuseTokenPolicy(ctx context.Context, tx repo.Tx, actor, seatID string, generation int64, tid, raw string, now time.Time, clientID string) (int64, error) {
+	next := generation + 1
+	if _, e := tx.Exec(ctx, `UPDATE np_extseat SET auth_generation=$2 WHERE agent_id=$1`, seatID, next); e != nil {
+		return 0, e
 	}
-	if live >= extshared.MaxLiveTokensPerSeat {
-		var oldest string
-		if e := tx.QueryRow(ctx, `SELECT id FROM np_extseat_token WHERE seat_id=$1 AND revoked_at IS NULL AND expires_at>$2 ORDER BY created_at ASC, id ASC LIMIT 1`, seatID, now).Scan(&oldest); e != nil {
-			return e
-		}
-		if _, e := tx.Exec(ctx, `UPDATE np_extseat_token SET revoked_at=$2 WHERE id=$1 AND revoked_at IS NULL`, oldest, now); e != nil {
-			return e
-		}
-		if e := s.auditTokenDetail(ctx, tx, actor, "extseat.token_evicted", seatID, now, oldest, clientID); e != nil {
-			return e
-		}
+	if _, e := tx.Exec(ctx, `INSERT INTO np_extseat_token(id,token_hash,seat_id,auth_generation,created_at,last_auth_at,expires_at,audience,scopes) VALUES($1,$2,$3,$4,$5,$5,$6,$7,$8)`, tid, identity.HashSecret(raw), seatID, next, now, now.Add(extshared.TokenTTL), s.Resource, extshared.ScopeString()); e != nil {
+		return 0, e
 	}
-	if _, e := tx.Exec(ctx, `INSERT INTO np_extseat_token(id,token_hash,seat_id,auth_generation,created_at,last_auth_at,expires_at,audience,scopes) VALUES($1,$2,$3,$4,$5,$5,$6,$7,$8)`, tid, identity.HashSecret(raw), seatID, generation, now, now.Add(extshared.TokenTTL), s.Resource, extshared.ScopeString()); e != nil {
-		return e
+	if e := s.auditTokenDetail(ctx, tx, actor, "extseat.token_issued", seatID, now, tid, clientID, next); e != nil {
+		return 0, e
 	}
-	return s.auditTokenDetail(ctx, tx, actor, "extseat.token_issued", seatID, now, tid, clientID)
+	return next, nil
 }
 
 // current 在锁/消费者调用之后重取时钟，expiry整点先拒绝，再允许副作用。
