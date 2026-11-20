@@ -3,21 +3,17 @@
   "branch": "qwen38mvb4/extseat-dedup-a",
   "baseline": "5248e813a11443f1f0a2948508337fd1e6ee5eec",
   "design_freeze": "09cabc5d4f9eb9fe3c1e17a1eaf85cf6d0cf4d16",
-  "product_commit": "ebea0515703590cefa4296f008086b6594df0d5d",
-  "test_commit": "32fed270264debf27ca0afcc01148b90ddc7ce08",
-  "test_stabilize_commit": "eebc1ffef9cae407dacbeedd94f32e22f7869263",
+  "product_commit": "3dedbcb2ae26a3ff9be1a31f5c8038b9a4ea49c4",
+  "test_commit": "f1fe69b9ed5788e1875bcd266684b8bf9079f0f8",
+  "test_stabilize_commit": "13bcb49ce858c338f8e02e3936e17b831a4fe747",
   "products": [
     {
       "path": "internal/extseat/reauthenticate.go",
-      "sha256": "6407bd4f1e751c497c10e20a53ecd9ef1f382fd7ad297dcea161ec677a6e82b3"
+      "sha256": "6f933d725b26dc4abbfa5bb79320c5e3a5fff0514523aaadecbca159940c251f"
     },
     {
       "path": "internal/extseat/service.go",
-      "sha256": "ad6590f8acee5f6390dad0efe430d0d45763f525759a0f059fa53a100f390b95"
-    },
-    {
-      "path": "internal/extshared/extshared.go",
-      "sha256": "78e4e7d9f35bc85a57ff963a6ab33f2c858b5f6505f5e5aa889d54af41a6b5d5"
+      "sha256": "0acd8b1430cc90ef37b0943dd370a09ac772b9379c93db3c8c4a907a989eee9a"
     },
     {
       "path": "internal/extwire/issuer.go",
@@ -25,7 +21,7 @@
     },
     {
       "path": "internal/feishulogin/connect.go",
-      "sha256": "5243b3defbcd9c1a71dc123c4801f35ea53932637675acf9bccadd661bb9c6bb"
+      "sha256": "8ff19e88f254abad1eb26ba2525c8ff17843334bde2b0c78221454a646172354"
     },
     {
       "path": "internal/feishulogin/handler.go",
@@ -41,7 +37,7 @@
     },
     {
       "path": "internal/mcpgw/selection.go",
-      "sha256": "6c3a52a14c31f3d38242e36bc0288e8230e0f75d5d7ce3885df77ece674d2fa6"
+      "sha256": "d9e991878c846e2b830f9f26f6abde0d002286784ab6963a31e7c07bc2f668b4"
     },
     {
       "path": "internal/store/migrate/migrations/0116_extseat_dedup.sql",
@@ -51,11 +47,7 @@
   "tests": [
     {
       "path": "internal/extseat/dedup_pg_test.go",
-      "sha256": "1d47cac58dd7bc3beecbc7141f3439d98c046ceb508b10c592047315a05e46c5"
-    },
-    {
-      "path": "internal/extshared/dedup_cap_test.go",
-      "sha256": "9d809861a488407d1e469ecb917a6343dba59795d2a23235e78c15948a390e18"
+      "sha256": "8a46a90c4b1cff9dd4d5df22b360ec004b39aa0e43732bef0fe4c31d59b5882e"
     },
     {
       "path": "internal/m8/claim_client_integration_test.go",
@@ -76,6 +68,33 @@
     {
       "path": "internal/store/migrate/migrate_test.go",
       "sha256": "8f4e74f093c08c9e275d76c1b42839fe91e885b98fbaf7eb39841baef0a37550"
+    },
+    {
+      "path": "internal/extseat/dedup_alpha_review_pg_test.go",
+      "sha256": "4e7d1e0213307e03233e06e0848e27a1321c9a27d965a8fc5e58da3206fcc929"
     }
-  ]
+  ],
+  "bing_delivery": {
+    "product_commit": "ebea0515703590cefa4296f008086b6594df0d5d",
+    "test_commit": "32fed270264debf27ca0afcc01148b90ddc7ce08",
+    "test_stabilize_commit": "eebc1ffef9cae407dacbeedd94f32e22f7869263"
+  },
+  "rework_commits": [
+    "3ba36a46b7e617f6f041273a9d5da6ede460ab62",
+    "e6853ad0b2ea0100aef426237e34cca679a22f6a",
+    "6a188201be519c301540bcb4ae33d6f67a3231b6",
+    "13bcb49ce858c338f8e02e3936e17b831a4fe747",
+    "3dedbcb2ae26a3ff9be1a31f5c8038b9a4ea49c4",
+    "f1fe69b9ed5788e1875bcd266684b8bf9079f0f8",
+    "e5572f82745dbabc325c9b8f59282729b6ae9f25"
+  ],
+  "alpha_switch": "owner rulings 50-bu143 7bf57f7b; coder56 REWORK 17e71384 F1/F2; leader 2026-11-20T01:17Z alpha order + 03:41Z finding-one order",
+  "finding_one": {
+    "product": "3dedbcb2ae26a3ff9be1a31f5c8038b9a4ea49c4",
+    "test": "f1fe69b9ed5788e1875bcd266684b8bf9079f0f8",
+    "openspec": "e5572f82745dbabc325c9b8f59282729b6ae9f25",
+    "cell": "TestDedupG25ManualRestoreTargetlessPolicyContractPG",
+    "knife": "K15",
+    "spec": "ESD-S023"
+  }
 }

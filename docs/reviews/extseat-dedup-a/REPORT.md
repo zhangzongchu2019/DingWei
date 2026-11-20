@@ -95,3 +95,44 @@
 - 四包：go test -p 1 ./internal/extseat/ ./internal/tempgroup/ ./internal/extshared/ ./internal/identity/ -count=3 -timeout 40m。
 - 刀：见 MUTATIONS.md（git checkout HEAD -- . 还原）。
 - VERIFY.py＋SHA256SUMS：见同目录（产品/测试/证据 SHA 核）。
+
+## 切甲 rework（2026-11-20，coder56 复核 REWORK F1／F2＋组长切甲令）
+
+### R〇 依据与锚
+- coder56 独立复核 review/coder56solzzc/dedup-a-review-20261120 tip 17e7138468bdc51e8a307aec916ed7201fdf7c0d：REWORK，F1（旧存量六枚同代际活令牌再授权不收敛）／F2（真实主体 advisory 锁／候选行锁等待跨 AG 到期仍复用）两项阻断；P1／P2 非阻断、D1 覆盖说明、A1 甲三路新验收。组长 01:17Z 认阻断、令切甲处理 F1、F2 仍必修；业主㊿-补143（7bf57f7b）「同一个飞书账号，至多4个mcp-Agent，但，同一个IDE只能有一个」⇒ 甲（再授权立即作废旧凭证）。每人 4 席配额与 client_family 键归 S-EXTSEAT-DEDUP-PM05A 另片（基 69d7e626，设计先行），不在本源。
+- 基线：原交件 69d7e626＋PM05 评估 2f1ac251（远端 tip）。rework 追加提交（产品／测试分提交）：
+  - 产品 3ba36a46b：F1 applyReuseTokenPolicy 三路统一同事务 auth_generation＋1＋按新代际插新枚＋审计（detail 增 auth_generation），返回新代际、三路调用方同步 Seat.AuthGeneration；旧枚经 load()（service.go:298）代际比对即 ErrTokenRevoked，不物理删除、不改写 revoked_at；失败整体回滚（含代际与新枚）。MaxLiveTokensPerSeat 常量退役。F2 issueToken 主体 advisory 锁后＋pairedReuseCandidate 候选行锁（rows.Close()）后重采样 now。授权页甲版文案（connect.go／selection.go）：「授权成功后，该席位其他客户端的令牌将立即失效——另一个 IDE 会掉线，需要重新授权」＋单收件箱附注。顺手 gofmt connect.go:148 既有字段对齐偏差（原件即有，非本轮引入）。
+  - 测试 e6853ad0b＋13bcb49ce（fmt import）：G1／G12／G15／G16／G18／G21／G22／G24 甲改写；G16→TestDedupG16AlphaReauthSingleValidCredentialPG、G18→TestDedupG18ConcurrentAlphaGenerationsSerialPG、G22→TestDedupG22RecheckRevocationFreshRejectsPG、G24→TestDedupG24PolicyFailureRollsBackGenerationPG；extshared/dedup_cap_test.go 常量钉值格随常量退役删除。G2～G11／G13／G14／G17／G19／G20／G23 静态核与甲兼容、不改（G17 全吊销受席位撤销＋代际多重保护；G9 落选席不被再授权故令牌仍有效；G20／G23 用最新枚）。
+  - openspec 6a188201b：ESD-003 甲版（代际独占，424 字符）＋S006／S015／S016／S017／S018／S021 甲断言＋ESD-002 锁钟条款＋ESD-S022 真实锁等待跨到期格＋S020 旧客户端令牌失效附注；design §3／§4／§9／§11.4／§11.5 改写＋§12 切甲修订记录；context／proposal／tasks 同步（T-12）。strict：change valid、--all 51／0。
+- 常驻评审格（移植 coder56 17e71384 探针，internal/extseat/dedup_alpha_review_pg_test.go，六枚）：TestReviewAlphaReuseInvalidatesSixLegacyCredentials（paired／unpaired／manual 三路，六枚旧凭证全失效仅新有效）；TestReviewDedupLegacyAboveCapConvergesOnReauthorization（F1 存量收敛甲版）；TestReviewDedupGroupExpiryWhileWaitingForPrincipalLock（F2-a）；TestReviewDedupGroupExpiryWhileWaitingForSeatRow（F2-b）；TestReviewDedupFreshTokenAfterActualRowLock（P1 revoked／expired，真实 token 行锁＋pg_stat_activity Lock 观测）；TestReviewDedupDistinctAuthenticatedClientsShareSingleLease（P2 甲版，夹具直插同代际第二枚构造两个分别认证客户端）。F2-a／F2-b／P1 均以 pg_stat_activity wait_event_type='Lock' 实测进锁，非 sleep 猜测。
+- 发现一决议并入（组长 2026-11-20T03:41Z 令，LT 复核 §三 决议一）：产品 3dedbcb2ae26a3ff9be1a31f5c8038b9a4ea49c4（reauthenticate 删组目标回查块、policyRecheck 传空 target，LT 无目标恢复契约）；测试 f1fe69b9ed5788e1875bcd266684b8bf9079f0f8（G25 TestDedupG25ManualRestoreTargetlessPolicyContractPG：带非空组目标席位恢复，LT 契约桩非空 target 必拒下恢复须过、复核恰一次 target 空、代际＋1、旧枚 ErrTokenRevoked、新枚有效）；openspec e5572f82745dbabc325c9b8f59282729b6ae9f25（ESD-S023＋design §12 发现一条＋G25／K15 表项）。刀 K15＝恢复改传组码（非空 target）⇒ G25 红。G22／G24 fail-closed 桩不依赖 target，不受影响。
+- 不做：不推 main、不部署、不动现网数据、不改 VERSION、0116 迁移不变（仅索引）。
+
+### R一 聚焦门（SOURCE_COMMIT＝本节产品提交，HUB_TEST_PG_STRICT=1，-p 1）
+- SOURCE_COMMIT=e5572f82745dbabc325c9b8f59282729b6ae9f25（发现一并入后最终锚）；2026-11-20T05:00:51Z～2026-11-20T05:41:58Z；env -i＋HUB_TEST_PG_STRICT=1、-p 1。F1 extseat 聚焦 count3（TestDedup｜TestReview｜GROUPS 两冻结格，含 G25）rc=0：顶层 99 PASS／0 FAIL／0 SKIP，含子项 123 PASS／0 FAIL／0 SKIP。F2 extshared 整包 count1 rc=0：顶层 11 PASS／0 FAIL／0 SKIP，含子项 11 PASS／0 FAIL／0 SKIP。F3 focused race（TestDedup｜TestReview，-race count1）rc=0：DATA RACE=0，顶层 31 PASS／0 FAIL／0 SKIP。F4 刀 rc=0：15 把全 OK（build=0／red=1／sha_ok／green=0），异常 0。原日志 evidence/rework-final/focused-*.log／extshared-count1.log／alpha-knives-driver.log。首遍（发现一前 13bcb49ce，14 刀）留档 evidence/rework/，不混计；K8／K12 首尝异常与 K12 attempt2 探针件同目录。
+
+### R二 刀（15 把，甲版＋发现一 K15）
+- K2／K8／K9／K12 换甲新语义：K2 删代际＋1 UPDATE（靶 G1／G12／G16／甲三路）；K8 返回代际不同步 Seat 配对路（靶 G1／甲 paired）；K9 手选恢复绕统一决策点直插同代际令牌（靶 G12／甲 manual）；K12 代际 UPDATE 移出复用事务经 s.Pool.Exec 独立提交（靶 G21 三路＋G24；attempt3 实测 G21 paired／unpaired／restore 与 G24 均红在代际断言「failed txn／policy advanced generation」——G24 第五次签发走复用路，原「G24 不敏感」判断更正）。🔴 K12 首尝仅换 Pool.Exec：复用事务已持候选行 FOR UPDATE 锁⇒跨连接 UPDATE 自锁挂起至 30min go test 超时（knife-K12-initial-hang.log，超时红不计业务刀）；重设计同删 unpaired／paired／restore 三处 FOR UPDATE 作脚手架（披露：锁删除非靶保护，靶保护＝代际 bump 的事务性）；attempt2 仍挂起——pg_stat_activity 探针实证 reauth 事务内 routing_enabled UPDATE（reauthenticate.go:74）先持席位行锁、Pool.Exec 代际 UPDATE 被同事务行锁挡死（knife-K12-attempt2-lockprobe.txt，kill 还原、不计业务刀）；attempt3 补删 routing_enabled UPDATE 脚手架后重跑，红在 G21「failed txn advanced generation」业务断言。K8 首尝删 seat.AuthGeneration=next 行致 next 未用编译错（knife-K8-initial-buildfail.log，不计），改 _ = next 重跑。两首尝日志均留档不混计。
+- K10／K13 同机制（load tr.Valid＋续期 UPDATE revoked_at 守卫两处冗余同删）：K10 靶常驻 P1 revoked 子格、K13 靶 G22；G17 受席位撤销／代际多重保护不红，如实记录（原丙 G16 最旧断言退役）。
+- K1／K3／K4／K5／K6／K7／K11／K14 保留原语义重跑（K6 -race -count=3；K7 以文件改名出 embed glob，还原后 SHA 同）。
+- 每刀：编译 0／靶格业务断言红 rc1（非编译错／panic）／原 SHA 还原／还原绿 rc0。逐刀原日志 evidence/rework-final/knife-K*.log（最终锚）、汇总 alpha-knives-summary.json；首遍（发现一前）留档 evidence/rework/。
+- K1（删配对去重查询直走新建（保留））：build=0／red=1／sha_ok=True／green=0 ⇒ OK（evidence/rework-final/knife-K1.log）。
+- K2（删代际＋1 UPDATE（甲新语义））：build=0／red=1／sha_ok=True／green=0 ⇒ OK（evidence/rework-final/knife-K2.log）。
+- K3（目标按名字匹配代稳定 ID（保留））：build=0／red=1／sha_ok=True／green=0 ⇒ OK（evidence/rework-final/knife-K3.log）。
+- K4（删撤销／active 过滤（保留））：build=0／red=1／sha_ok=True／green=0 ⇒ OK（evidence/rework-final/knife-K4.log）。
+- K5（候选循环首条无条件复用（保留））：build=0／red=1／sha_ok=True／green=0 ⇒ OK（evidence/rework-final/knife-K5.log）。
+- K6（删 advisory 锁（保留，-race -count=3））：build=0／red=1／sha_ok=True／green=0 ⇒ OK（evidence/rework-final/knife-K6.log）。
+- K7（删 0116 迁移（保留，文件改名））：build=0／red=1／sha_ok=True／green=0 ⇒ OK（evidence/rework-final/knife-K7.log）。
+- K8（返回代际不同步 Seat（配对路，甲新语义））：build=0／red=1／sha_ok=True／green=0 ⇒ OK（evidence/rework-final/knife-K8.log）。
+- K9（手选恢复绕统一决策点直插同代际令牌（甲新语义））：build=0／red=1／sha_ok=True／green=0 ⇒ OK（evidence/rework-final/knife-K9.log）。
+- K10（删 load tr.Valid＋续期 revoked_at 守卫（靶常驻 P1 revoked））：build=0／red=1／sha_ok=True／green=0 ⇒ OK（evidence/rework-final/knife-K10.log）。
+- K11（删两候选主体谓词（保留））：build=0／red=1／sha_ok=True／green=0 ⇒ OK（evidence/rework-final/knife-K11.log）。
+- K12（代际 UPDATE 移出复用事务独立提交（甲新语义）；脚手架：三处候选/席位 FOR UPDATE 同删以避免 tx 自锁挂起（披露，非靶保护））：build=0／red=1／sha_ok=True／green=0 ⇒ OK（evidence/rework-final/knife-K12.log）。
+- K13（删 load tr.Valid＋续期守卫（靶 G22，与 K10 同机制））：build=0／red=1／sha_ok=True／green=0 ⇒ OK（evidence/rework-final/knife-K13.log）。
+- K14（routedSend 显式 choice→direct（保留））：build=0／red=1／sha_ok=True／green=0 ⇒ OK（evidence/rework-final/knife-K14.log）。
+- K15（手选恢复改传组码（非空 target），LT 无目标契约刀（决议一））：build=0／red=1／sha_ok=True／green=0 ⇒ OK（evidence/rework-final/knife-K15.log）。
+
+### R三 长门交接
+- 长门（canonical 双 profile、m8 配对窗口、浏览器全量、03 试合 cmd 整包）按组长令由 coder56 终审对新冻结源一次跑，不拼旧读数；本源不冒称长门 PASS。原丙交件长门读数（§四～§六）仅对 69d7e626 有效。
+- 与 LIVE-TARGETS 交点：PolicyRecheck 钩子位置不变（applyReuseTokenPolicy 后、提交前）；G24 仍用 fail-closed 桩，真实 0116＋0117 组合留 r63 集成门（本席另件 live-targets-review 试合已证次序，见该件 §三）。
+- 发现一并入后对 LT 冻结 tip 3b657980 再试合一次（go build＋三发现格读数），随交件信报组长；LT 原格探针机制性失效（发现二）与迁移钉值（发现三）仍归 r63 集成者，不在本源修。

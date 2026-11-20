@@ -75,9 +75,18 @@ def main():
     knives = [rel for rel in listed if rel.startswith("evidence/knife-K") and rel.endswith(".log")]
     if len(knives) != 14:
         fail("expected 14 knife logs, found %d" % len(knives))
+    rework_knives = [rel for rel in listed if rel.startswith("evidence/rework-final/knife-K") and rel.endswith(".log")]
+    if len(rework_knives) != 15:
+        fail("expected 15 rework-final knife logs, found %d" % len(rework_knives))
+    for sub, want in (("evidence/rework", 14), ("evidence/rework-final", 15)):
+        sp = os.path.join(HERE, sub, "alpha-knives-summary.json")
+        with open(sp, encoding="utf-8") as sf:
+            summ = json.load(sf)
+        if len(summ) != want or any(x["verdict"] != "OK" for x in summ):
+            fail("rework knife summary bad: " + sub)
     print(
-        "VERIFY_OK head=%s products=%d tests=%d raw_files=%d mutations=%d scope_changed=%d"
-        % (head, counts["products"], counts["tests"], len(listed), len(knives), len(changed))
+        "VERIFY_OK head=%s products=%d tests=%d raw_files=%d mutations=%d rework_mutations=%d scope_changed=%d"
+        % (head, counts["products"], counts["tests"], len(listed), len(knives), len(rework_knives), len(changed))
     )
 
 

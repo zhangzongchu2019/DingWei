@@ -1,0 +1,11 @@
+[
+ {
+  "knife": "K12",
+  "note": "代际 UPDATE 移出复用事务独立提交（甲新语义）；脚手架：三处候选/席位 FOR UPDATE＋reauth routing_enabled UPDATE 同删以避免 tx 自锁挂起（披露，非靶保护；attempt2 仅删三锁仍经 routing_enabled 行锁自锁，pg_stat_activity 探针实证后补删）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ }
+]

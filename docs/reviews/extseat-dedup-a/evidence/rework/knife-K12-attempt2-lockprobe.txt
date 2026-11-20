@@ -1,0 +1,9 @@
+K12 attempt2（k12-rerun 首版：Pool.Exec＋删三处 FOR UPDATE）仍挂起，未计业务刀。
+2026-11-20T04:5xZ pg_stat_activity 探针（pgx 直连 pgtest 临时库 127.0.0.1:37871）：
+pid=2000111 state=idle in transaction wait=Client/ClientRead q=UPDATE np_extseat SET routing_enabled=true WHERE agent_id=$1
+pid=2000112 state=active wait=Lock/transactionid q=UPDATE np_extseat SET auth_generation=$2 WHERE agent_id=$1
+BLOCKED 2000112 [UPDATE np_extseat SET auth_generation=$2] BY 2000111 [UPDATE np_extseat SET routing_enabled=true]
+定因：reauthenticate 事务内 routing_enabled UPDATE（reauthenticate.go:74）先取席位行锁，
+Pool.Exec 独立连接的代际 UPDATE 被同一事务的行锁挡死 ⇒ 仍自锁。
+处置：kill go test（pid 1999717）与脚本，git checkout 还原两文件，pg_ctl stop 临时库；
+attempt3 补删 routing_enabled UPDATE 脚手架后重跑。knife-K12.log 缓冲随 kill 丢失（0 字节），本探针件为 attempt2 唯一存证。
