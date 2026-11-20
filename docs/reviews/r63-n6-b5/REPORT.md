@@ -28,3 +28,7 @@ Commit separation: implementation `866d4c5a`; regression test `f1aedbc8`; route 
 Disk check before browser gate: `/tmp` on overlay, 443G total, 366G used, 60G available (87%).
 
 All raw gate logs, receipts, six independent m8 JSONL runs, target diagnostic, timestamps, and SHA-256 manifests are in `evidence/`. The unchanged Z-3 allowed list was not expanded. Because round 05 has an out-of-list failure, this report records the work and evidence but does not claim all author gates green or freeze the candidate.
+
+## Follow-up diagnosis (append-only)
+
+The failed assertion's response was temporarily expanded to include HTTP status and body. In a 20-repeat run of the complete `TestViewMentionRoute`, two executions returned `404 session unavailable` with no mention receipts; the other executions passed. A second 20-repeat run with temporary logging at the view-input route boundary passed all executions and did not reproduce the underlying route error. This narrows the symptom to intermittent session resolution before mention routing; it does not establish a cause or justify changing the Z-3 allowlist. Both temporary source edits were restored, and the worktree is clean. The two diagnostic JSONL files are archived in `evidence/m8/` with the refreshed SHA manifest.
