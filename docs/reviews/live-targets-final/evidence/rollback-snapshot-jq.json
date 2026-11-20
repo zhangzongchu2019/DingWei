@@ -1,0 +1,26 @@
+[
+  {
+    "case": "empty",
+    "rc": 0
+  },
+  {
+    "case": "uninitialized",
+    "rc": 0
+  },
+  {
+    "case": "missing_init",
+    "rc": 1
+  },
+  {
+    "case": "badrevision",
+    "rc": 1
+  },
+  {
+    "case": "duplicate",
+    "rc": 1
+  },
+  {
+    "case": "unavailable",
+    "rc": 1
+  }
+]

@@ -1,0 +1,45 @@
+[
+  {
+    "name": "repo-boundary-gate",
+    "command": [
+      "sh",
+      "scripts/repo-boundary-gate.sh"
+    ],
+    "rc": 0,
+    "source": "1babafbeca3f175fc160abc1e5cba5d79cb66380"
+  },
+  {
+    "name": "dependency-ratchet",
+    "command": [
+      "sh",
+      "scripts/dependency-ratchet.sh"
+    ],
+    "rc": 0,
+    "source": "1babafbeca3f175fc160abc1e5cba5d79cb66380"
+  },
+  {
+    "name": "tenant-isolation-gate",
+    "command": [
+      "sh",
+      "scripts/tenant-isolation-gate.sh"
+    ],
+    "rc": 0,
+    "source": "1babafbeca3f175fc160abc1e5cba5d79cb66380"
+  },
+  {
+    "name": "policy-scoped",
+    "command": [
+      "go",
+      "test",
+      "./internal/consenttargets/",
+      "-json",
+      "-count=3",
+      "-p",
+      "1",
+      "-timeout",
+      "15m"
+    ],
+    "rc": 0,
+    "source": "1babafbeca3f175fc160abc1e5cba5d79cb66380"
+  }
+]

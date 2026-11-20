@@ -53,7 +53,7 @@ func TestMigrate_RealLedgerSatisfiesIdentityCheckSchema(t *testing.T) {
 	// 🔴 这份名单写死是有意的（与上面「缺表名单」同理）：它钉的是【Hub 域里到底有哪几条】，
 	// 引 LedgerInDomains() 去比就变成自己比自己。加一条 Hub 域条目 ⇒ 改这里，红一次是应当的。
 
-	if strings.Join(rep.Applied, ",") != "0001_core_baseline.sql,0100_identity_baseline.sql,0101_group_communication.sql,0102_device_claim.sql,0103_agent_last_source_r31.sql,0104_np_session_created_at.sql,0105_extseat.sql,0106_tempgroup.sql,0107_mcpgw_oauth.sql,0108_extseat_short_name.sql,0110_extseat_expect_reply.sql,0111_extseat_feishu_copy.sql,0112_np_agent_display_name.sql,0113_extseat_groups.sql,0114_agent_feishu_summary_copy.sql,0115_mcpgw_dcr.sql,0200_hosted_r30_baseline.sql,0201_hosted_node_access_r31.sql,0300_console_transport_slot.sql" {
+	if strings.Join(rep.Applied, ",") != "0001_core_baseline.sql,0100_identity_baseline.sql,0101_group_communication.sql,0102_device_claim.sql,0103_agent_last_source_r31.sql,0104_np_session_created_at.sql,0105_extseat.sql,0106_tempgroup.sql,0107_mcpgw_oauth.sql,0108_extseat_short_name.sql,0110_extseat_expect_reply.sql,0111_extseat_feishu_copy.sql,0112_np_agent_display_name.sql,0113_extseat_groups.sql,0114_agent_feishu_summary_copy.sql,0115_mcpgw_dcr.sql,0117_live_consent_targets.sql,0200_hosted_r30_baseline.sql,0201_hosted_node_access_r31.sql,0300_console_transport_slot.sql" {
 		t.Errorf("Applied = %v，要 Hub 域十九条按字典序（0400 属 fanout 域，不得进 Hub 库）", rep.Applied)
 	}
 	if err := identity.NewPGStore(pool).CheckSchema(ctx); err != nil {
@@ -208,7 +208,7 @@ func TestLedgerShapeMatchesDomainDDL(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, entry := range entries {
-		if entry.Name == "0105_extseat.sql" || entry.Name == "0106_tempgroup.sql" || entry.Name == "0107_mcpgw_oauth.sql" || entry.Name == "0108_extseat_short_name.sql" || entry.Name == "0110_extseat_expect_reply.sql" || entry.Name == "0111_extseat_feishu_copy.sql" || entry.Name == "0113_extseat_groups.sql" || entry.Name == "0114_agent_feishu_summary_copy.sql" || entry.Name == "0115_mcpgw_dcr.sql" {
+		if entry.Name == "0105_extseat.sql" || entry.Name == "0106_tempgroup.sql" || entry.Name == "0107_mcpgw_oauth.sql" || entry.Name == "0108_extseat_short_name.sql" || entry.Name == "0110_extseat_expect_reply.sql" || entry.Name == "0111_extseat_feishu_copy.sql" || entry.Name == "0113_extseat_groups.sql" || entry.Name == "0114_agent_feishu_summary_copy.sql" || entry.Name == "0115_mcpgw_dcr.sql" || entry.Name == "0117_live_consent_targets.sql" {
 
 			if _, err := trackA.Exec(ctx, testCtx(t), entry.Body); err != nil {
 				t.Fatal(err)

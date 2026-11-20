@@ -284,6 +284,9 @@ func (h *Hub) HandleConsolePage(w http.ResponseWriter, r *http.Request) {
 // The browser never probes an endpoint to guess whether the feature exists.
 func (h *Hub) SetConsoleHostedPageEnabled(enabled bool) { h.consoleHostedEnabled = enabled }
 
+// Startup only, after policy storage and management routes are verified.
+func (h *Hub) SetConsoleConsentTargetsTenant(tenant string) { h.consoleConsentTenant = tenant }
+
 // SetConsoleHostedAccessCheck is installed from the same startup policy/session
 // resolver as the hosted HTTP fence. A missing check is always closed.
 func (h *Hub) SetConsoleHostedAccessCheck(check func(*http.Request) bool) {
@@ -554,6 +557,9 @@ function dwThemeInit(){
 function renderPlatform(platform){
  hostedNodeAdmin=platform.hosted_node_admin===true;
  agentListAdmin=platform.agent_list_admin===true;
+ var nextConsentTenant=typeof platform.consent_targets_tenant==='string'?platform.consent_targets_tenant:'';
+ if(nextConsentTenant!==consentTenant)clearConsentTargetsView();consentTenant=nextConsentTenant;
+ if(!consentTenant){var consentCap=document.querySelector('#adminMenu button[data-capability=consent-targets]');if(consentCap)consentCap.hidden=true;var consentView=document.getElementById('adminConsentTargets');if(consentView)consentView.hidden=true;}
  var bindingEntry=document.getElementById('openSpecBindingEntry');if(bindingEntry&&!agentListAdmin)bindingEntry.remove();
  if(!agentListAdmin){clearAllAgentView();var oldCap=document.querySelector('#adminMenu button[data-capability=all-agents]');if(oldCap)oldCap.hidden=true;var oldView=document.getElementById('adminAllAgents');if(oldView)oldView.hidden=true;}
   var items=document.getElementById('platform-items'); items.replaceChildren();
@@ -609,7 +615,7 @@ function activate(session){
 function closeTab(session){
   var e=tabs.get(session); if(!e) return;
   function cleanup(label,fn){try{fn();}catch(err){console.warn('Console tab cleanup failed: '+label,err);}}
-  if(session==='__platform-admin')cleanup('admin',function(){clearAllAgentView();});
+  if(session==='__platform-admin')cleanup('admin',function(){clearAllAgentView();clearConsentTargetsView();});
   cleanup('view refresh',function(){if(e.pane.dataset.viewRefreshInstance)e.pane.contentWindow.postMessage({protocol:'dw-view-refresh/v1',instance:e.pane.dataset.viewRefreshInstance,generation:++dwViewRefreshGeneration,kind:'invalidate',active:false,resource:false},location.origin);});
   cleanup('mux unsubscribe',function(){if(CONSOLE_MUX_ENABLED&&window.DWConsoleMux)window.DWConsoleMux.remove(session,true);});
   // Independent idempotent release also covers a failed unsubscribe/reset step.
@@ -1692,6 +1698,15 @@ async function adminQuotaSave(uid,tr){
   quotaSavedId=uid;clearTimeout(quotaSavedTimer);quotaSavedTimer=setTimeout(function(){quotaSavedId='';var f=document.querySelector('.quota-row[data-user-id="'+uid+'"] .quota-fb');if(f&&f.textContent==='已保存')f.textContent='';},5000);
   refreshAdminQuotas();
 }
+var consentTenant='',consentRevision=0,consentSelected=new Set(),consentCandidates=new Map(),consentNext='',consentGeneration=0,consentAbort=null;
+function consentTargetsSection(){return '<section id=adminConsentTargets class="group-block" hidden><h3>实时可协作目标</h3><p>仅提供当前名单中的有效内部 Agent。空名单不提供内部目标；无目标接入仍按原有规则处理。</p><button id=consentRefresh type=button>刷新名单</button><div id=consentState role=status></div><div id=consentTargetItems></div><button id=consentMore type=button disabled>加载更多内部 Agent</button><div id=consentCount></div><label>变更说明 <input id=consentReason maxlength=64 autocomplete=off></label><button id=consentSave type=button disabled>保存名单</button><div id=consentFeedback role=status></div></section>';}
+function clearConsentTargetsView(){consentGeneration++;if(consentAbort)consentAbort.abort();consentAbort=null;consentSelected.clear();consentCandidates.clear();consentNext='';consentRevision=0;var rows=document.getElementById('consentTargetItems');if(rows)rows.replaceChildren();var count=document.getElementById('consentCount');if(count)count.textContent='';var save=document.getElementById('consentSave');if(save)save.disabled=true;var reason=document.getElementById('consentReason');if(reason)reason.value='';}
+async function consentRequest(path,method,body,signal){var timer,controller=new AbortController();function cancel(){controller.abort();}if(signal)signal.addEventListener('abort',cancel,{once:true});try{timer=setTimeout(cancel,10000);var options={method:method,cache:'no-store',credentials:'same-origin',signal:controller.signal};if(body!==undefined){options.headers={'Content-Type':'application/json'};options.body=JSON.stringify(body);}var r=await fetch(path,options),d=await r.json();if(!r.ok){var error=new Error(d.message||(r.status===403?'权限不足，请刷新页面。':'名单暂不可用，请稍后重试。'));error.status=r.status;throw error;}return d;}finally{clearTimeout(timer);if(signal)signal.removeEventListener('abort',cancel);}}
+function renderConsentTargets(){var rows=document.getElementById('consentTargetItems'),count=document.getElementById('consentCount');if(!rows||!count)return;rows.replaceChildren();consentCandidates.forEach(function(a,id){var label=document.createElement('label'),box=document.createElement('input'),text=document.createElement('span');box.type='checkbox';box.checked=consentSelected.has(id);box.dataset.agentId=id;box.disabled=a.available===false&&!box.checked;text.textContent=a.label+(a.available===false?'（当前不可用，请移除）':'');box.onchange=function(){if(box.checked&&consentSelected.size>=64){box.checked=false;document.getElementById('consentFeedback').textContent='每租户最多配置64个可协作目标，请先移除已有目标';return;}if(box.checked)consentSelected.add(id);else consentSelected.delete(id);count.textContent='已选择 '+consentSelected.size+' / 64';};label.append(box,text);rows.append(label,document.createElement('br'));});count.textContent='已选择 '+consentSelected.size+' / 64';var more=document.getElementById('consentMore');if(more)more.disabled=!consentNext;}
+async function loadConsentCandidates(after,generation,signal){var data=await consentRequest('/api/console/platform/agents?limit=200'+(after?'&after='+encodeURIComponent(after):''),'GET',undefined,signal);if(generation!==consentGeneration)return;(data.agents||[]).forEach(function(a){if(a.state!=='active'||a.agent_type==='external'||typeof a.agent_id!=='string')return;var known=consentCandidates.get(a.agent_id);if(known&&known.available===false)return;consentCandidates.set(a.agent_id,{label:(a.display_name?a.display_name+' — ':'')+a.full_name,available:true});});consentNext=typeof data.next_after==='string'?data.next_after:'';renderConsentTargets();}
+async function refreshConsentTargets(){if(!consentTenant)return;clearConsentTargetsView();var generation=consentGeneration,tenant=consentTenant,controller=new AbortController();consentAbort=controller;var state=document.getElementById('consentState'),feedback=document.getElementById('consentFeedback');if(!state||!feedback)return;state.textContent='加载中…';feedback.textContent='';try{var data=await consentRequest('/api/console/platform/consent-targets/'+encodeURIComponent(tenant),'GET',undefined,controller.signal);if(generation!==consentGeneration)return;var p=data.policy;if(!p||!Number.isSafeInteger(p.revision)||p.revision<0||data.max_targets!==64)throw new Error('名单响应无效，请刷新页面。');consentRevision=p.revision;(p.targets||[]).forEach(function(t){consentSelected.add(t.agent_id);consentCandidates.set(t.agent_id,{label:(t.display_name?t.display_name+' — ':'')+(t.full_name||'已失效目标'),available:t.available===true});});state.textContent=p.initialized?'名单版本 '+p.revision:'尚未初始化，保留现有接入方式；保存后按本名单生效。';renderConsentTargets();await loadConsentCandidates('',generation,controller.signal);if(generation===consentGeneration)document.getElementById('consentSave').disabled=false;}catch(error){if(generation!==consentGeneration)return;clearConsentTargetsView();state.textContent='名单未加载，不能保存。';feedback.textContent=error.name==='AbortError'?'加载超时，请重试。':error.message;}}
+async function saveConsentTargets(){var button=document.getElementById('consentSave'),feedback=document.getElementById('consentFeedback');if(!consentTenant||!button||button.disabled)return;if(consentSelected.size>64){feedback.textContent='每租户最多配置64个可协作目标，请先移除已有目标';return;}var generation=consentGeneration,tenant=consentTenant;button.disabled=true;feedback.textContent='保存中…';try{await consentRequest('/api/console/platform/consent-targets/'+encodeURIComponent(tenant),'PUT',{expected_revision:consentRevision,agent_ids:Array.from(consentSelected).sort(),reason:document.getElementById('consentReason').value.trim()||'平台管理更新'});if(generation===consentGeneration){await refreshConsentTargets();feedback.textContent='已保存';}}catch(error){if(generation!==consentGeneration)return;if(error.status===403)clearConsentTargetsView();else button.disabled=false;feedback.textContent=error.name==='AbortError'?'结果暂不确定，请先刷新名单确认，不要重复提交。':error.message;}}
+function initConsentTargets(){document.getElementById('consentRefresh').onclick=refreshConsentTargets;document.getElementById('consentSave').onclick=saveConsentTargets;document.getElementById('consentMore').onclick=async function(){if(!consentNext||!consentTenant)return;var button=this,generation=consentGeneration;button.disabled=true;try{await loadConsentCandidates(consentNext,generation,consentAbort&&consentAbort.signal);}catch(error){if(generation===consentGeneration){document.getElementById('consentFeedback').textContent='目标列表暂不可用，请刷新后重试。';button.disabled=false;}}};}
 var agentListAdmin=false,allAgentNext='',allAgentGeneration=0,allAgentAbort=null;
 function allAgentsSection(){return '<section id=adminAllAgents class="group-block" hidden><h3>全部 Agent（只读）</h3><button id=allAgentRefresh type=button>刷新</button><div class=console-table-scroll tabindex=0 role=region aria-label="表格，可横向滚动"><table class=group-table><thead><tr><th>所有者</th><th>Agent 全名</th><th>类型</th><th>主机 / 来源 IP</th><th>在线</th><th>状态</th></tr></thead><tbody id=allAgentItems></tbody></table></div><div id=allAgentStatus role=status></div><button id=allAgentNext type=button disabled>下一页</button></section>';}
 function clearAllAgentView(){allAgentGeneration++;if(allAgentAbort)allAgentAbort.abort();allAgentAbort=null;allAgentNext='';var body=document.getElementById('allAgentItems');if(body)body.replaceChildren();var next=document.getElementById('allAgentNext');if(next)next.disabled=true;}
@@ -1721,9 +1736,9 @@ function initHostedNodes(){if(!hostedNodeAdmin)return;document.getElementById('n
 
 function adminShowCapability(pane,id){
   var inv=pane.querySelector('#adminInvite'),q=pane.querySelector('#adminQuota');
-  if(inv)inv.hidden=id!=='invite';if(q)q.hidden=id!=='quota';var n=pane.querySelector('#adminNodes');if(n)n.hidden=id!=='nodes';if(id!=='nodes')clearNodeCredential();var all=pane.querySelector('#adminAllAgents');if(all)all.hidden=id!=='all-agents';if(id!=='all-agents')clearAllAgentView();
+  if(inv)inv.hidden=id!=='invite';if(q)q.hidden=id!=='quota';var n=pane.querySelector('#adminNodes');if(n)n.hidden=id!=='nodes';if(id!=='nodes')clearNodeCredential();var consent=pane.querySelector('#adminConsentTargets');if(consent)consent.hidden=id!=='consent-targets';var all=pane.querySelector('#adminAllAgents');if(all)all.hidden=id!=='all-agents';if(id!=='all-agents')clearAllAgentView();
   pane.querySelectorAll('#adminMenu button').forEach(function(b){if(b.dataset.capability===id)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
-  if(id==='quota')refreshAdminQuotas();if(id==='nodes')refreshHostedNodes();if(id==='all-agents')refreshAllAgents('');
+  if(id==='quota')refreshAdminQuotas();if(id==='nodes')refreshHostedNodes();if(id==='all-agents')refreshAllAgents('');if(id==='consent-targets')refreshConsentTargets();
 }
 function openPlatformAdminWorkspace(){
   if(tabs.has('__platform-admin')){activate('__platform-admin');return;}
@@ -1741,15 +1756,17 @@ function openPlatformAdminWorkspace(){
    +(FEATURE_HOSTED?'<section id=adminQuota class="group-block" hidden><h3>托管配额</h3><p class=group-feedback>每个用户一行：「已用 / 上限」并排，改完点该行的「保存」。内存与磁盘单位为 GB。新上限低于已用量也可保存，只限制新建，已有 Agent 不受影响。</p><div class=console-table-scroll tabindex=0 role=region aria-label="表格，可横向滚动"><table id=quotaTable class=group-table><thead><tr><th>用户</th><th>Agent 数</th><th>vCPU</th><th>内存</th><th>磁盘</th><th>操作</th></tr></thead><tbody id=quotaItems></tbody></table></div><div id=quotaEmpty hidden>暂无用户。</div><div id=quotaStatus role=status></div><button id=quotaRetry type=button hidden>重试加载</button></section>':'');
   if(hostedNodeAdmin)pane.insertAdjacentHTML('beforeend',hostedNodesSection());
   if(agentListAdmin)pane.insertAdjacentHTML('beforeend',allAgentsSection());
-  tab.onclick=function(e){if(e.target===x){clearNodeCredential();e.stopPropagation();closeTab('__platform-admin');}else activate('__platform-admin');};
+  if(consentTenant)pane.insertAdjacentHTML('beforeend',consentTargetsSection());
+  tab.onclick=function(e){if(e.target===x){clearNodeCredential();clearConsentTargetsView();e.stopPropagation();closeTab('__platform-admin');}else activate('__platform-admin');};
   document.getElementById('tabs').append(tab);document.getElementById('panes').append(pane);tabs.set('__platform-admin',{tab:tab,pane:pane});
   var menu=pane.querySelector('#adminMenu');
   if(agentListAdmin){var bindingLink=document.createElement('a');bindingLink.id='openSpecBindingEntry';bindingLink.href='/console/openspec-bindings';bindingLink.textContent='GitHub 身份绑定';menu.append(bindingLink);}
-  ADMIN_CAPABILITIES.concat(hostedNodeAdmin?[{id:'nodes',title:'托管主机'}]:[]).concat(agentListAdmin?[{id:'all-agents',title:'全部 Agent'}]:[]).forEach(function(c,i){var b=document.createElement('button');b.type='button';b.dataset.capability=c.id;b.textContent=c.title;if(i===0)b.setAttribute('aria-current','true');b.onclick=function(){adminShowCapability(pane,c.id);};menu.append(b);});
+  ADMIN_CAPABILITIES.concat(hostedNodeAdmin?[{id:'nodes',title:'托管主机'}]:[]).concat(agentListAdmin?[{id:'all-agents',title:'全部 Agent'}]:[]).concat(consentTenant?[{id:'consent-targets',title:'可协作目标'}]:[]).forEach(function(c,i){var b=document.createElement('button');b.type='button';b.dataset.capability=c.id;b.textContent=c.title;if(i===0)b.setAttribute('aria-current','true');b.onclick=function(){adminShowCapability(pane,c.id);};menu.append(b);});
   document.getElementById('inviteToggle').onclick=adminToggleInvite;document.getElementById('inviteCreate').onclick=adminCreateUser;document.getElementById('inviteCopy').onclick=adminCopyCode;document.getElementById('inviteDone').onclick=adminClearCode;
   document.getElementById('adminUsersRetry').onclick=refreshAdminUsers;
   var quotaRetryBtn=document.getElementById('quotaRetry');if(quotaRetryBtn)quotaRetryBtn.onclick=refreshAdminQuotas;
   if(hostedNodeAdmin)initHostedNodes();
+  if(consentTenant)initConsentTargets();
   if(agentListAdmin){document.getElementById('allAgentRefresh').onclick=function(){refreshAllAgents('');};document.getElementById('allAgentNext').onclick=function(){if(allAgentNext)refreshAllAgents(allAgentNext);};}
   activate('__platform-admin');refreshAdminUsers();
 }

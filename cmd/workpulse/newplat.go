@@ -9,6 +9,7 @@ import (
 	"os"
 	"strings"
 
+	"github.com/zhangzongchu2019/dingwei/internal/consenttargets"
 	"github.com/zhangzongchu2019/dingwei/internal/consolemux"
 	"github.com/zhangzongchu2019/dingwei/internal/identity"
 	"github.com/zhangzongchu2019/dingwei/internal/identity/httpapi"
@@ -37,6 +38,7 @@ type newPlatformConfig struct {
 	trustedOrigins []trustedorigin.Origin
 	pgDSN          string
 	trustProxy     bool
+	consentTenant  string
 	// codeKey 注册码派生密钥（WP_SECRET_KEY，与旧平台加密管道密钥同一个环境变量）；空 ⇒ 注册码随机、列表里取不回。
 	codeKey string
 	// hosted 列表托管子对象的提供函数，签名即 httpapi.API.Hosted。G4 装配编排器处一行：cfg.hosted = orch.HostedItem
@@ -55,10 +57,11 @@ func newPlatformConfigFromEnv() (newPlatformConfig, bool, error) {
 		return newPlatformConfig{}, false, nil
 	}
 	cfg := newPlatformConfig{
-		publicOrigin: strings.TrimSpace(os.Getenv("DW_PUBLIC_ORIGIN")),
-		pgDSN:        strings.TrimSpace(os.Getenv("DW_NEWPLAT_PG_DSN")),
-		trustProxy:   strings.TrimSpace(os.Getenv("DW_TRUST_PROXY")) == "1",
-		codeKey:      os.Getenv("WP_SECRET_KEY"),
+		publicOrigin:  strings.TrimSpace(os.Getenv("DW_PUBLIC_ORIGIN")),
+		pgDSN:         strings.TrimSpace(os.Getenv("DW_NEWPLAT_PG_DSN")),
+		trustProxy:    strings.TrimSpace(os.Getenv("DW_TRUST_PROXY")) == "1",
+		consentTenant: strings.TrimSpace(os.Getenv("DW_FEISHU_TEAM_TENANT_KEY")),
+		codeKey:       os.Getenv("WP_SECRET_KEY"),
 	}
 	trustedOrigins, err := trustedorigin.ParseList(os.Getenv("DW_TRUSTED_ORIGINS"))
 	if err != nil {
@@ -187,6 +190,18 @@ func wireNewPlatform(ctx context.Context, mux httpapi.Mux, hub *m8.Hub, cfg newP
 	// 页面只认真实装配结果；不能按 env、pool 非空或浏览器 404 猜测。
 	hub.SetConsoleHostedPageEnabled(hostedOn)
 	api := &httpapi.API{Svc: svc, Claims: ob, ClaimBots: hub.ClaimGuidance, Actor: n3.Actor, RenewSession: n3.RenewSession, PublicOrigin: cfg.publicOrigin, TrustedOrigins: cfg.trustedOrigins, TrustProxy: cfg.trustProxy, Online: hub.AgentOnline, Hosted: cfg.hosted, HostedAccess: cfg.hostedAccess}
+	if cfg.consentTenant != "" && pool != nil {
+		access, err := repo.NewAccessCtx(cfg.consentTenant, "live-consent-admin")
+		if err != nil {
+			return err
+		}
+		policies := &consenttargets.Store{Pool: pool, Access: access}
+		if _, err := policies.Read(ctx, cfg.consentTenant); err != nil {
+			return fmt.Errorf("newplat consent policy schema unavailable: %w", err)
+		}
+		api.ConsentTenant, api.ConsentPolicies = cfg.consentTenant, policies
+		hub.SetConsoleConsentTargetsTenant(cfg.consentTenant)
+	}
 	n3.Register(mux)
 	api.Register(mux)
 	mux.HandleFunc("GET /ws/agent", hub.HandleAgentWS)

@@ -36,6 +36,9 @@ type Service struct {
 	Rand           io.Reader
 	QueueLimit     int
 	ExternalGroups bool // 仅控制新开户/新入组；已存关系在回退时保留
+	// Optional live policy recheck in this service's existing issuance tx.
+	// It reads policy only; deduplication remains owned by the issuance path.
+	ConsentGuard func(context.Context, repo.Tx, extshared.Principal, string) error
 }
 
 func (s *Service) now() time.Time {
@@ -59,6 +62,16 @@ func (s *Service) tx(ctx context.Context, fn func(repo.Tx) error) error {
 	}
 	return s.Pool.InTx(ctx, s.Access, nil, fn)
 }
+
+// All issuance mutations (including dedup reuse/eviction when integrated) are
+// tentative until this final read-only policy check succeeds in the same tx.
+func (s *Service) finishConsent(ctx context.Context, tx repo.Tx, p extshared.Principal, targetID string) error {
+	if s.ConsentGuard == nil {
+		return nil
+	}
+	return s.ConsentGuard(ctx, tx, p, targetID)
+}
+
 func (s *Service) limit() int {
 	if s.QueueLimit > 0 {
 		return s.QueueLimit
@@ -130,96 +143,106 @@ func (s *Service) issueToken(ctx context.Context, p extshared.Principal, short, 
 	now := s.now()
 	ph := digest([]string{p.Provider, p.TenantKey, p.Issuer, p.Subject})
 	e = s.tx(ctx, func(tx repo.Tx) error {
-		// 串行同主体首次开户；不按显示名或union_id跨域合并。
-		if _, e := tx.Exec(ctx, `SELECT pg_advisory_xact_lock(hashtextextended($1,0))`, ph); e != nil {
-			return e
-		}
-		var owner string
-		e := tx.QueryRow(ctx, `SELECT owner_lc FROM np_external_principal WHERE id=$1`, ph).Scan(&owner)
-		if errors.Is(e, sql.ErrNoRows) {
-			e = tx.QueryRow(ctx, `SELECT i.user_id_lc FROM np_identity i JOIN np_user u ON u.user_id_lc=i.user_id_lc WHERE i.provider=$1 AND i.issuer=$2 AND i.subject=$3 AND u.state='active'`, p.Provider, p.Issuer, p.Subject).Scan(&owner)
+		workErr := func() error {
+			// 串行同主体首次开户；不按显示名或union_id跨域合并。
+			if _, e := tx.Exec(ctx, `SELECT pg_advisory_xact_lock(hashtextextended($1,0))`, ph); e != nil {
+				return e
+			}
+			var owner string
+			e := tx.QueryRow(ctx, `SELECT owner_lc FROM np_external_principal WHERE id=$1`, ph).Scan(&owner)
 			if errors.Is(e, sql.ErrNoRows) {
-				owner = "ex" + ph[:24]
-				shortOwner := "ex" + ph[:14]
-				if _, e = tx.Exec(ctx, `INSERT INTO np_user(user_id,user_id_lc,short_name,short_name_lc,display_name,type,state,password_hash,must_change_password,created_at) VALUES($1,$1,$2,$2,$3,'member','active','',false,$4)`, owner, shortOwner, p.DisplayName, now); e != nil {
+				e = tx.QueryRow(ctx, `SELECT i.user_id_lc FROM np_identity i JOIN np_user u ON u.user_id_lc=i.user_id_lc WHERE i.provider=$1 AND i.issuer=$2 AND i.subject=$3 AND u.state='active'`, p.Provider, p.Issuer, p.Subject).Scan(&owner)
+				if errors.Is(e, sql.ErrNoRows) {
+					owner = "ex" + ph[:24]
+					shortOwner := "ex" + ph[:14]
+					if _, e = tx.Exec(ctx, `INSERT INTO np_user(user_id,user_id_lc,short_name,short_name_lc,display_name,type,state,password_hash,must_change_password,created_at) VALUES($1,$1,$2,$2,$3,'member','active','',false,$4)`, owner, shortOwner, p.DisplayName, now); e != nil {
+						return e
+					}
+					if _, e = tx.Exec(ctx, `INSERT INTO np_identity(provider,issuer,subject,user_id_lc) VALUES($1,$2,$3,$4)`, p.Provider, p.Issuer, p.Subject, owner); e != nil {
+						return e
+					}
+				} else if e != nil {
 					return e
 				}
-				if _, e = tx.Exec(ctx, `INSERT INTO np_identity(provider,issuer,subject,user_id_lc) VALUES($1,$2,$3,$4)`, p.Provider, p.Issuer, p.Subject, owner); e != nil {
+				_, e = tx.Exec(ctx, `INSERT INTO np_external_principal(id,provider,tenant_key,issuer,subject,union_id,display_name,owner_lc,created_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)`, ph, p.Provider, p.TenantKey, p.Issuer, p.Subject, p.UnionID, p.DisplayName, owner, now)
+				if e != nil {
 					return e
 				}
 			} else if e != nil {
 				return e
 			}
-			_, e = tx.Exec(ctx, `INSERT INTO np_external_principal(id,provider,tenant_key,issuer,subject,union_id,display_name,owner_lc,created_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)`, ph, p.Provider, p.TenantKey, p.Issuer, p.Subject, p.UnionID, p.DisplayName, owner, now)
-			if e != nil {
+			if _, e = tx.Exec(ctx, `UPDATE np_external_principal SET display_name=$2 WHERE id=$1`, ph, p.DisplayName); e != nil {
 				return e
 			}
-		} else if e != nil {
-			return e
-		}
-		if _, e = tx.Exec(ctx, `UPDATE np_external_principal SET display_name=$2 WHERE id=$1`, ph, p.DisplayName); e != nil {
-			return e
-		}
-		seat = Seat{ID: "ex_" + id, AgentID: "ex_" + id, OwnerLC: owner, Principal: p, TokenID: tid, AuthGeneration: 1, ExpiresAt: now.Add(extshared.TokenTTL)}
-		if unpaired {
-			var existingID, existingName, ownerShort string
-			var existingGeneration int64
-			err := tx.QueryRow(ctx, `SELECT s.agent_id,a.name,s.auth_generation,u.short_name FROM np_extseat s JOIN np_agent a ON a.id=s.agent_id JOIN np_user u ON u.user_id_lc=a.owner_lc WHERE s.principal_id=$1 AND s.short_name=$2 AND s.ag_code IS NULL AND s.revoked_at IS NULL AND a.state='active' AND u.state='active' FOR UPDATE OF s,a,u`, ph, short).Scan(&existingID, &existingName, &existingGeneration, &ownerShort)
-			if err == nil {
-				seat.ID, seat.AgentID, seat.Name, seat.FullName, seat.AuthGeneration = existingID, existingID, existingName, existingName+"."+ownerShort, existingGeneration
-				_, err = tx.Exec(ctx, `INSERT INTO np_extseat_token(id,token_hash,seat_id,auth_generation,created_at,last_auth_at,expires_at,audience,scopes) VALUES($1,$2,$3,$4,$5,$5,$6,$7,$8)`, tid, identity.HashSecret(raw), seat.AgentID, existingGeneration, now, seat.ExpiresAt, s.Resource, extshared.ScopeString())
-				if err != nil {
+			seat = Seat{ID: "ex_" + id, AgentID: "ex_" + id, OwnerLC: owner, Principal: p, TokenID: tid, AuthGeneration: 1, ExpiresAt: now.Add(extshared.TokenTTL)}
+			if unpaired {
+				var existingID, existingName, ownerShort string
+				var existingGeneration int64
+				err := tx.QueryRow(ctx, `SELECT s.agent_id,a.name,s.auth_generation,u.short_name FROM np_extseat s JOIN np_agent a ON a.id=s.agent_id JOIN np_user u ON u.user_id_lc=a.owner_lc WHERE s.principal_id=$1 AND s.short_name=$2 AND s.ag_code IS NULL AND s.revoked_at IS NULL AND a.state='active' AND u.state='active' FOR UPDATE OF s,a,u`, ph, short).Scan(&existingID, &existingName, &existingGeneration, &ownerShort)
+				if err == nil {
+					seat.ID, seat.AgentID, seat.Name, seat.FullName, seat.AuthGeneration = existingID, existingID, existingName, existingName+"."+ownerShort, existingGeneration
+					_, err = tx.Exec(ctx, `INSERT INTO np_extseat_token(id,token_hash,seat_id,auth_generation,created_at,last_auth_at,expires_at,audience,scopes) VALUES($1,$2,$3,$4,$5,$5,$6,$7,$8)`, tid, identity.HashSecret(raw), seat.AgentID, existingGeneration, now, seat.ExpiresAt, s.Resource, extshared.ScopeString())
+					if err != nil {
+						return err
+					}
+					return s.audit(ctx, tx, owner, "extseat.reauthenticated", seat.ID, now)
+				}
+				if !errors.Is(err, sql.ErrNoRows) {
 					return err
 				}
-				return s.audit(ctx, tx, owner, "extseat.reauthenticated", seat.ID, now)
 			}
-			if !errors.Is(err, sql.ErrNoRows) {
-				return err
+			calls := 0
+			create := func(g Group) error {
+				calls++
+				if calls != 1 || (!unpaired && (g.Generation < 1 || g.Target.ID != ag.ID)) {
+					return extshared.ErrNotPermitted
+				}
+				name, e := extshared.AgentName(short, g.Code)
+				if unpaired {
+					name, e = extshared.UnpairedAgentName(short, seat.AgentID)
+				}
+				if e != nil {
+					return e
+				}
+				seat.Name = name
+				seat.Group = g.Code
+				seat.Generation = g.Generation
+				var ownerShort string
+				if e = tx.QueryRow(ctx, `SELECT short_name FROM np_user WHERE user_id_lc=$1 AND state='active' FOR UPDATE`, owner).Scan(&ownerShort); e != nil {
+					return e
+				}
+				seat.FullName = name + "." + ownerShort
+				if _, e = tx.Exec(ctx, `INSERT INTO np_agent(id,owner_lc,name,name_lc,group_code,origin,state,created_at,display_name) VALUES($1,$2,$3,$4,$5,'external','active',$6,$7)`, seat.AgentID, owner, name, strings.ToLower(name), string(g.Code), now, p.DisplayName); e != nil {
+					return e
+				}
+				if _, e = tx.Exec(ctx, `INSERT INTO np_extseat(agent_id,principal_id,short_name,ag_code,ag_generation,created_at,routing_enabled) VALUES($1,$2,$3,$4,$5,$6,$7)`, seat.AgentID, ph, short, optionalAG(g.Code), optionalGeneration(g.Generation), now, s.ExternalGroups || unpaired); e != nil {
+					return e
+				}
+				_, e = tx.Exec(ctx, `INSERT INTO np_extseat_token(id,token_hash,seat_id,auth_generation,created_at,last_auth_at,expires_at,audience,scopes) VALUES($1,$2,$3,1,$4,$4,$5,$6,$7)`, tid, identity.HashSecret(raw), seat.AgentID, now, seat.ExpiresAt, s.Resource, extshared.ScopeString())
+				return e
 			}
-		}
-		calls := 0
-		create := func(g Group) error {
-			calls++
-			if calls != 1 || (!unpaired && (g.Generation < 1 || g.Target.ID != ag.ID)) {
-				return extshared.ErrNotPermitted
-			}
-			name, e := extshared.AgentName(short, g.Code)
+			var g Group
 			if unpaired {
-				name, e = extshared.UnpairedAgentName(short, seat.AgentID)
+				e = create(g)
+			} else {
+				g, e = s.Groups.CreateTempGroup(ctx, tx, CreateGroupRequest{Principal: p, ExternalAgentID: seat.AgentID, OwnerLC: owner, Target: *ag, At: now, CreateExternal: create})
 			}
 			if e != nil {
 				return e
 			}
-			seat.Name = name
-			seat.Group = g.Code
-			seat.Generation = g.Generation
-			var ownerShort string
-			if e = tx.QueryRow(ctx, `SELECT short_name FROM np_user WHERE user_id_lc=$1 AND state='active' FOR UPDATE`, owner).Scan(&ownerShort); e != nil {
-				return e
+			if calls != 1 || seat.Group != g.Code || seat.Generation != g.Generation {
+				return extshared.ErrNotPermitted
 			}
-			seat.FullName = name + "." + ownerShort
-			if _, e = tx.Exec(ctx, `INSERT INTO np_agent(id,owner_lc,name,name_lc,group_code,origin,state,created_at,display_name) VALUES($1,$2,$3,$4,$5,'external','active',$6,$7)`, seat.AgentID, owner, name, strings.ToLower(name), string(g.Code), now, p.DisplayName); e != nil {
-				return e
-			}
-			if _, e = tx.Exec(ctx, `INSERT INTO np_extseat(agent_id,principal_id,short_name,ag_code,ag_generation,created_at,routing_enabled) VALUES($1,$2,$3,$4,$5,$6,$7)`, seat.AgentID, ph, short, optionalAG(g.Code), optionalGeneration(g.Generation), now, s.ExternalGroups || unpaired); e != nil {
-				return e
-			}
-			_, e = tx.Exec(ctx, `INSERT INTO np_extseat_token(id,token_hash,seat_id,auth_generation,created_at,last_auth_at,expires_at,audience,scopes) VALUES($1,$2,$3,1,$4,$4,$5,$6,$7)`, tid, identity.HashSecret(raw), seat.AgentID, now, seat.ExpiresAt, s.Resource, extshared.ScopeString())
-			return e
+			return s.audit(ctx, tx, owner, "extseat.issued", seat.ID, now)
+		}()
+		if workErr != nil {
+			return workErr
 		}
-		var g Group
-		if unpaired {
-			e = create(g)
-		} else {
-			g, e = s.Groups.CreateTempGroup(ctx, tx, CreateGroupRequest{Principal: p, ExternalAgentID: seat.AgentID, OwnerLC: owner, Target: *ag, At: now, CreateExternal: create})
+		targetID := ""
+		if ag != nil {
+			targetID = ag.ID
 		}
-		if e != nil {
-			return e
-		}
-		if calls != 1 || seat.Group != g.Code || seat.Generation != g.Generation {
-			return extshared.ErrNotPermitted
-		}
-		return s.audit(ctx, tx, owner, "extseat.issued", seat.ID, now)
+		return s.finishConsent(ctx, tx, p, targetID)
 	})
 	if e != nil {
 		return "", Seat{}, "", e

@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 
+	"github.com/zhangzongchu2019/dingwei/internal/consenttargets"
 	"github.com/zhangzongchu2019/dingwei/internal/extseat"
 	"github.com/zhangzongchu2019/dingwei/internal/extshared"
 	"github.com/zhangzongchu2019/dingwei/internal/feishulogin"
@@ -27,6 +28,7 @@ var _ feishulogin.TokenIssuer = Issuer{}
 
 // IssueToken 实现 feishulogin.TokenIssuer。
 func (a Issuer) IssueToken(ctx context.Context, req feishulogin.IssueRequest) (feishulogin.IssuedToken, error) {
+	ctx = consenttargets.WithBinding(ctx, req.Policy)
 	if a.Seats == nil || a.Resource == "" {
 		return feishulogin.IssuedToken{}, extshared.ErrNotPermitted
 	}

@@ -1,0 +1,252 @@
+[
+  {
+    "name": "C2T-M01-http-role",
+    "file": "internal/identity/httpapi/consent_targets.go",
+    "old": "u.Type != identity.UserPlatformAdmin",
+    "new": "false",
+    "scope": "",
+    "test": "TestLiveTargetsHumanAdminBoundaryBeforePolicyProjection",
+    "original_sha256": "7a8ca2e77e0cf56c8d1b2b07dd5c1a10fbf0b09a73e710a4956dc22cad26031e",
+    "restored_sha256": "7a8ca2e77e0cf56c8d1b2b07dd5c1a10fbf0b09a73e710a4956dc22cad26031e"
+  },
+  {
+    "name": "C2T-M02-http-bearer",
+    "file": "internal/identity/httpapi/consent_targets.go",
+    "old": "len(r.Header.Values(\"Authorization\")) != 0",
+    "new": "false",
+    "scope": "",
+    "test": "TestLiveTargetsHumanAdminBoundaryBeforePolicyProjection",
+    "original_sha256": "7a8ca2e77e0cf56c8d1b2b07dd5c1a10fbf0b09a73e710a4956dc22cad26031e",
+    "restored_sha256": "7a8ca2e77e0cf56c8d1b2b07dd5c1a10fbf0b09a73e710a4956dc22cad26031e"
+  },
+  {
+    "name": "C2T-M03-http-tenant",
+    "file": "internal/identity/httpapi/consent_targets.go",
+    "old": "r.PathValue(\"tenant\") != a.ConsentTenant",
+    "new": "false",
+    "scope": "",
+    "test": "TestLiveTargetsHTTPTrustedTenantOriginCASAndFixedErrors",
+    "original_sha256": "7a8ca2e77e0cf56c8d1b2b07dd5c1a10fbf0b09a73e710a4956dc22cad26031e",
+    "restored_sha256": "7a8ca2e77e0cf56c8d1b2b07dd5c1a10fbf0b09a73e710a4956dc22cad26031e"
+  },
+  {
+    "name": "C2T-M04-tx-admin",
+    "file": "internal/consenttargets/store.go",
+    "old": "if err := admin(ctx, tx, actor); err != nil {",
+    "new": "if err := error(nil); err != nil {",
+    "scope": "",
+    "test": "TestLiveTargetsRoleRecheckAndAuditFailClosed",
+    "original_sha256": "b1c6cd1caa6485b85c905eebb8fbaa7be7b7ea4771acae9ab8ba984984afdc2a",
+    "restored_sha256": "b1c6cd1caa6485b85c905eebb8fbaa7be7b7ea4771acae9ab8ba984984afdc2a"
+  },
+  {
+    "name": "C2T-M05-tenant-read",
+    "file": "internal/consenttargets/store.go",
+    "old": "WHERE m.tenant_key=$1 ORDER BY m.position",
+    "new": "WHERE $1::text IS NOT NULL ORDER BY m.position",
+    "scope": "",
+    "test": "TestLiveTargetsTenantIsolationRevisionAndEmptyState",
+    "original_sha256": "b1c6cd1caa6485b85c905eebb8fbaa7be7b7ea4771acae9ab8ba984984afdc2a",
+    "restored_sha256": "b1c6cd1caa6485b85c905eebb8fbaa7be7b7ea4771acae9ab8ba984984afdc2a"
+  },
+  {
+    "name": "C2T-M06-cap",
+    "file": "internal/consenttargets/store.go",
+    "old": "const MaxTargets = 64",
+    "new": "const MaxTargets = 65",
+    "scope": "",
+    "test": "TestLiveTargetsCapacityConstantAndAtomicRejection",
+    "original_sha256": "b1c6cd1caa6485b85c905eebb8fbaa7be7b7ea4771acae9ab8ba984984afdc2a",
+    "restored_sha256": "b1c6cd1caa6485b85c905eebb8fbaa7be7b7ea4771acae9ab8ba984984afdc2a"
+  },
+  {
+    "name": "C2T-M07-seed",
+    "file": "internal/consenttargets/store.go",
+    "old": "if old.Initialized {",
+    "new": "if false && old.Initialized {",
+    "scope": "",
+    "test": "TestLiveTargetsSeedAtomicIdempotentAndDoesNotOverwriteAdmin",
+    "original_sha256": "b1c6cd1caa6485b85c905eebb8fbaa7be7b7ea4771acae9ab8ba984984afdc2a",
+    "restored_sha256": "b1c6cd1caa6485b85c905eebb8fbaa7be7b7ea4771acae9ab8ba984984afdc2a"
+  },
+  {
+    "name": "C2T-M08-audit",
+    "file": "internal/consenttargets/store.go",
+    "old": "func audit(ctx context.Context, tx repo.Tx, actor, tenant, op, target string, old, next int64, reason string, at time.Time) error {",
+    "new": "func audit(ctx context.Context, tx repo.Tx, actor, tenant, op, target string, old, next int64, reason string, at time.Time) error {\n if op == \"replace\" { return nil }",
+    "scope": "",
+    "test": "TestLiveTargetsRoleRecheckAndAuditFailClosed",
+    "original_sha256": "b1c6cd1caa6485b85c905eebb8fbaa7be7b7ea4771acae9ab8ba984984afdc2a",
+    "restored_sha256": "b1c6cd1caa6485b85c905eebb8fbaa7be7b7ea4771acae9ab8ba984984afdc2a"
+  },
+  {
+    "name": "C2T-M09-selection-revision",
+    "file": "internal/feishulogin/live_targets.go",
+    "old": "if !samePolicy(a.Request.Policy, p) {",
+    "new": "if false {",
+    "scope": "func (h *Handler) selectLiveTarget",
+    "test": "TestLiveTargetsStaleSelectionRequiresNewConsent",
+    "original_sha256": "62d5d05c60b065a2ba54eef68ff6dbb6d3424c33a76f8b2d657967f30f43853b",
+    "restored_sha256": "62d5d05c60b065a2ba54eef68ff6dbb6d3424c33a76f8b2d657967f30f43853b"
+  },
+  {
+    "name": "C2T-M10-issue-fresh",
+    "file": "internal/feishulogin/handler.go",
+    "old": "if err := h.checkLiveIssue(ctx, attempt); err != nil {",
+    "new": "if err := error(nil); err != nil {",
+    "scope": "",
+    "test": "TestLiveTargetsFreshIssuanceCheckIsIndependentOfSelection",
+    "original_sha256": "2b95ccafd134b766266ae6b8080535adb7b256c7a69651d232fe6c9239ef6983",
+    "restored_sha256": "2b95ccafd134b766266ae6b8080535adb7b256c7a69651d232fe6c9239ef6983"
+  },
+  {
+    "name": "C2T-M11-final-hook",
+    "file": "internal/extseat/service.go",
+    "old": "return s.ConsentGuard(ctx, tx, p, targetID)",
+    "new": "return nil",
+    "scope": "",
+    "test": "TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG",
+    "original_sha256": "26533622c632ac78b49ba1e8a7398b4c330cb19d98cda6fa59ebc6b92b4226c8",
+    "restored_sha256": "26533622c632ac78b49ba1e8a7398b4c330cb19d98cda6fa59ebc6b92b4226c8"
+  },
+  {
+    "name": "C2T-M12-guard-revision",
+    "file": "internal/consenttargets/issuance.go",
+    "old": "if revision != b.Revision || initialized != b.Initialized {",
+    "new": "if false {",
+    "scope": "",
+    "test": "TestLiveTargetsIssuanceBindingAndEmptyManualBoundariesPG",
+    "original_sha256": "a060197426c6fb4f56a967772cacd26f6593e67a57fed5393b1e13960e10bae8",
+    "restored_sha256": "a060197426c6fb4f56a967772cacd26f6593e67a57fed5393b1e13960e10bae8"
+  },
+  {
+    "name": "C2T-M13-stable-target",
+    "file": "internal/consenttargets/issuance.go",
+    "old": "if b.TargetID != targetID {",
+    "new": "if false {",
+    "scope": "",
+    "test": "TestLiveTargetsIssuanceBindingAndEmptyManualBoundariesPG",
+    "original_sha256": "a060197426c6fb4f56a967772cacd26f6593e67a57fed5393b1e13960e10bae8",
+    "restored_sha256": "a060197426c6fb4f56a967772cacd26f6593e67a57fed5393b1e13960e10bae8"
+  },
+  {
+    "name": "C2T-M14-metadata-role",
+    "file": "internal/m8/newplat_console.go",
+    "old": "h.consoleConsentTenant != \"\" && u.State == identity.UserActive && u.Type == identity.UserPlatformAdmin",
+    "new": "h.consoleConsentTenant != \"\" && u.State == identity.UserActive",
+    "scope": "",
+    "test": "TestLiveTargetsConsoleMetadataRequiresCurrentPlatformAdmin",
+    "original_sha256": "729d4c712a60b6e4035c400bf8b663edfbf4aebb879af82246b886e6df722c1d",
+    "restored_sha256": "729d4c712a60b6e4035c400bf8b663edfbf4aebb879af82246b886e6df722c1d"
+  },
+  {
+    "name": "C2T-M15-read-admin",
+    "file": "internal/consenttargets/admin.go",
+    "old": "if err := admin(ctx, tx, actor); err != nil {",
+    "new": "if err := error(nil); err != nil {",
+    "scope": "",
+    "test": "TestLiveTargetsAdminReadRechecksCurrentRolePG",
+    "original_sha256": "de49fc1f2f506224aed17b50a2bb805c2fbce1d7a802e01925eaeccce9367462",
+    "restored_sha256": "de49fc1f2f506224aed17b50a2bb805c2fbce1d7a802e01925eaeccce9367462"
+  },
+  {
+    "name": "C2T-M16-principal-tenant",
+    "file": "internal/consenttargets/issuance.go",
+    "old": " || b.Tenant != principalTenant",
+    "new": "",
+    "scope": "",
+    "test": "TestLiveTargetsIssuanceBindingAndEmptyManualBoundariesPG",
+    "original_sha256": "a060197426c6fb4f56a967772cacd26f6593e67a57fed5393b1e13960e10bae8",
+    "restored_sha256": "a060197426c6fb4f56a967772cacd26f6593e67a57fed5393b1e13960e10bae8"
+  },
+  {
+    "name": "C2T-M17-member",
+    "file": "internal/consenttargets/issuance.go",
+    "old": "if !found {",
+    "new": "if false {",
+    "scope": "",
+    "test": "TestLiveTargetsIssuanceBindingAndEmptyManualBoundariesPG",
+    "original_sha256": "a060197426c6fb4f56a967772cacd26f6593e67a57fed5393b1e13960e10bae8",
+    "restored_sha256": "a060197426c6fb4f56a967772cacd26f6593e67a57fed5393b1e13960e10bae8"
+  },
+  {
+    "name": "C2T-M18-manual-identity",
+    "file": "internal/feishulogin/live_targets.go",
+    "old": "if id != a.Request.Policy.TargetID || a.Request.Automatic {",
+    "new": "if id == \"\" || a.Request.Automatic {",
+    "scope": "",
+    "test": "TestLiveTargetsConnectRevisionAndSameNameReplacementFailClosed",
+    "original_sha256": "62d5d05c60b065a2ba54eef68ff6dbb6d3424c33a76f8b2d657967f30f43853b",
+    "restored_sha256": "62d5d05c60b065a2ba54eef68ff6dbb6d3424c33a76f8b2d657967f30f43853b"
+  },
+  {
+    "name": "C2T-M19-read-fault",
+    "file": "internal/feishulogin/live_targets.go",
+    "old": "if err != nil {",
+    "new": "if err != nil && false {",
+    "scope": "func (h *Handler) readLive",
+    "test": "TestLiveTargetsTransactionConflictRefreshesInsteadOfIssuing",
+    "original_sha256": "62d5d05c60b065a2ba54eef68ff6dbb6d3424c33a76f8b2d657967f30f43853b",
+    "restored_sha256": "62d5d05c60b065a2ba54eef68ff6dbb6d3424c33a76f8b2d657967f30f43853b"
+  },
+  {
+    "name": "C2T-M20-production-live",
+    "file": "cmd/workpulse/r53_extseat.go",
+    "old": "LiveTargets: policies",
+    "new": "LiveTargets: nil",
+    "scope": "",
+    "test": "TestLiveTargetsProductionWiringPG",
+    "original_sha256": "01064e98486ccdf3cba7d369191495062ac229ffc3de2b55c23d5ba423ceeec6",
+    "restored_sha256": "01064e98486ccdf3cba7d369191495062ac229ffc3de2b55c23d5ba423ceeec6"
+  },
+  {
+    "name": "C2T-M21-explicit-empty",
+    "file": "internal/feishulogin/connect.go",
+    "old": "data.Automatic = p.Initialized || h.allowUnpaired || h.allowReauthentication",
+    "new": "data.Automatic = h.allowUnpaired || h.allowReauthentication",
+    "scope": "",
+    "test": "TestLiveTargetsUninitializedManualAndExplicitEmpty",
+    "original_sha256": "401f813f8cdedcf88cb60e2e35b06ab7424fbd7b87ede20e3330ba3425562896",
+    "restored_sha256": "401f813f8cdedcf88cb60e2e35b06ab7424fbd7b87ede20e3330ba3425562896"
+  },
+  {
+    "name": "C2T-M22-eligibility",
+    "file": "internal/feishulogin/live_targets.go",
+    "old": "if t.Available && validTargetAgentFullName(t.FullName) {",
+    "new": "if validTargetAgentFullName(t.FullName) {",
+    "scope": "",
+    "test": "TestLiveTargetsEligibilityUsesCurrentIdentityNotPresence",
+    "original_sha256": "62d5d05c60b065a2ba54eef68ff6dbb6d3424c33a76f8b2d657967f30f43853b",
+    "restored_sha256": "62d5d05c60b065a2ba54eef68ff6dbb6d3424c33a76f8b2d657967f30f43853b"
+  },
+  {
+    "name": "C2T-M23-callback-temporary",
+    "file": "internal/mcpgw/oauth.go",
+    "old": "if errors.Is(e, feishulogin.ErrConsentPolicyUnavailable) {",
+    "new": "if false && errors.Is(e, feishulogin.ErrConsentPolicyUnavailable) {",
+    "scope": "",
+    "test": "TestLiveTargetsCallbackPolicyFaultRemainsTemporary",
+    "original_sha256": "313d23c0841885e8e603a9e9d494e9622329d22135511177bd3733890b57eba2",
+    "restored_sha256": "313d23c0841885e8e603a9e9d494e9622329d22135511177bd3733890b57eba2"
+  },
+  {
+    "name": "C2T-M24-guard-unavailable",
+    "file": "internal/consenttargets/issuance.go",
+    "old": "`, b.Tenant, targetID).Scan(&found); err != nil {\n\t\t\treturn errors.Join(ErrUnavailable, err)",
+    "new": "`, b.Tenant, targetID).Scan(&found); err != nil {\n\t\t\treturn err",
+    "scope": "",
+    "test": "TestLiveTargetsIssuanceStorageFaultHasUnavailableClassPG",
+    "original_sha256": "a060197426c6fb4f56a967772cacd26f6593e67a57fed5393b1e13960e10bae8",
+    "restored_sha256": "a060197426c6fb4f56a967772cacd26f6593e67a57fed5393b1e13960e10bae8"
+  },
+  {
+    "name": "C2T-M25-issuer-temporary",
+    "file": "internal/feishulogin/handler.go",
+    "old": "if h.live != nil && errors.Is(err, consenttargets.ErrUnavailable) {",
+    "new": "if false && h.live != nil && errors.Is(err, consenttargets.ErrUnavailable) {",
+    "scope": "",
+    "test": "TestLiveTargetsTransactionStorageFaultRemainsTemporary",
+    "original_sha256": "2b95ccafd134b766266ae6b8080535adb7b256c7a69651d232fe6c9239ef6983",
+    "restored_sha256": "2b95ccafd134b766266ae6b8080535adb7b256c7a69651d232fe6c9239ef6983"
+  }
+]

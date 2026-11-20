@@ -1,0 +1,97 @@
+[
+  {
+    "file": "M1-role-type-restored.jsonl.gz",
+    "raw_sha256": "e3305315ba3873fca2fa0295b98d07125834592a3fcfe92a0785a923aa1e43b5",
+    "raw_bytes": 1544
+  },
+  {
+    "file": "M1-role-type.jsonl.gz",
+    "raw_sha256": "31a472ef9d1c4052e246acc05328fcdfd0a037c23f9d363e2a677586d26d822a",
+    "raw_bytes": 1834
+  },
+  {
+    "file": "M2-transaction-role-restored.jsonl.gz",
+    "raw_sha256": "e3da06fb1c2c2262d640e1af2660db01f04877226c6d25bf2b3c81d233cfb9e6",
+    "raw_bytes": 1543
+  },
+  {
+    "file": "M2-transaction-role.jsonl.gz",
+    "raw_sha256": "876a42a39f8164381e2bdc0a5f4b03504dca0a6ffc4636141211c77f9101eed0",
+    "raw_bytes": 1834
+  },
+  {
+    "file": "M3-tenant-read-restored.jsonl.gz",
+    "raw_sha256": "df6d8940e819cb2d1d56435be49d2977e863cb0ed85985e1b3f964a02590a4b2",
+    "raw_bytes": 1585
+  },
+  {
+    "file": "M3-tenant-read.jsonl.gz",
+    "raw_sha256": "fd57436d10658f27bd0ad9266ca9cd17fd4ea000aff759c6cbf84a7c470f0667",
+    "raw_bytes": 2050
+  },
+  {
+    "file": "M4-seed-overwrite-restored.jsonl.gz",
+    "raw_sha256": "ce6c9b0dc2dd0f193b28b878735774da4c0784ec58ad67c116b258730afb3337",
+    "raw_bytes": 1633
+  },
+  {
+    "file": "M4-seed-overwrite.jsonl.gz",
+    "raw_sha256": "751a3c11139548a3f99866a5e15fdcb756ce69d56df8979d20e2b901871c13b1",
+    "raw_bytes": 1921
+  },
+  {
+    "file": "M5-audit-optional-restored.jsonl.gz",
+    "raw_sha256": "dacbf401c31b61f6005e34ef7d8b88916cff6e23bf9cba2b486b7bdc704eb170",
+    "raw_bytes": 1542
+  },
+  {
+    "file": "M5-audit-optional.jsonl.gz",
+    "raw_sha256": "f20296fdf945f5ee83cd6e76f18e8131bea6dc13163ba64681c9705bd1229a88",
+    "raw_bytes": 1799
+  },
+  {
+    "file": "M6-cap-65-restored.jsonl.gz",
+    "raw_sha256": "6898debfec78162aaf3f7257c4c72d932b282d2918ccb97e622e6b80cc42f3bd",
+    "raw_bytes": 1574
+  },
+  {
+    "file": "M6-cap-65.jsonl.gz",
+    "raw_sha256": "8a213c9f32fdbbb1de5a415e2fa59a4f151069c9bb12c3273ce0d6e0c2998eb4",
+    "raw_bytes": 1830
+  },
+  {
+    "file": "checkpoint1-pg-first.jsonl.gz",
+    "raw_sha256": "f2db9f7f1c03a6d6a8372f6f548ecd62b6c2a06ad8ab80ab7ff2691a30a1744a",
+    "raw_bytes": 7135
+  },
+  {
+    "file": "initial-cd6656ed9-migration3.jsonl.gz",
+    "raw_sha256": "ed42e50f293bc0c85b9320315e1775a97ae8f9f53361f2d5d9e304ac54ef5e58",
+    "raw_bytes": 137446
+  },
+  {
+    "file": "initial-cd6656ed9-policy3.jsonl.gz",
+    "raw_sha256": "52669703f9f30112ef24d90e326350ac9b9e9683711d2e18064236871c7d30a8",
+    "raw_bytes": 23101
+  },
+  {
+    "file": "migration3.jsonl.gz",
+    "raw_sha256": "29a2fc231dacac834204ec2e99c5eec9e58ebf71d5709a704b09e44cb3344bad",
+    "raw_bytes": 127448
+  },
+  {
+    "file": "policy3.jsonl.gz",
+    "raw_sha256": "18d7ccee65dc936e617f0eb2f872f30cb27a74140b93eab0b36797e3d0276c70",
+    "raw_bytes": 23098
+  },
+  {
+    "file": "second-f0074b047-migration3.jsonl.gz",
+    "raw_sha256": "688261de690a8fa310a117f47f90ba90c2e0e0779856f1d255ea7a561b76471c",
+    "raw_bytes": 128181
+  },
+  {
+    "file": "second-f0074b047-policy3.jsonl.gz",
+    "raw_sha256": "e4f6c52d0ac1e13e7864a242036df1e0f1f1327959c34fd62b49f6e0fb6f1f5d",
+    "raw_bytes": 23095
+  }
+]

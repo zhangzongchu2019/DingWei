@@ -316,6 +316,10 @@ func (g *Gateway) callback(w http.ResponseWriter, r *http.Request) {
 	req.AttemptID = attempt
 	issued, e := g.cfg.Login.Callback(r.Context(), req)
 	if e != nil {
+		if errors.Is(e, feishulogin.ErrConsentPolicyUnavailable) {
+			g.failCallback(w, r, http.StatusServiceUnavailable, "temporarily_unavailable", feishulogin.FailureOther, attempt, feishulogin.TargetCategoryUnverified)
+			return
+		}
 		reason, attemptPrefix, targetCategory, ok := feishulogin.CallbackFailureDetails(e)
 		if !ok {
 			reason, attemptPrefix, targetCategory = feishulogin.FailureOther, attempt, feishulogin.TargetCategoryUnverified

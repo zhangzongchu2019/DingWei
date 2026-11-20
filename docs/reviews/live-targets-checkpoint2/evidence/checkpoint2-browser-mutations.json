@@ -1,0 +1,49 @@
+[
+  {
+    "name": "cap",
+    "command": [
+      "node",
+      "view-service/console-live-targets-regression.js",
+      "--mutate=cap"
+    ],
+    "rc": 1,
+    "sha256": "27cc68aceb0b77b481039f20466d7bffa85eb89cc03a1e7feb9d6bbc1f4512f6",
+    "source": "f0a68772f557a143d4d8f9625e7bc8af75042628",
+    "utc": "2026-11-19T17:13:09.617772+00:00"
+  },
+  {
+    "name": "escape",
+    "command": [
+      "node",
+      "view-service/console-live-targets-regression.js",
+      "--mutate=escape"
+    ],
+    "rc": 1,
+    "sha256": "5bc90c36a6c78b63932260d83d09ff1a6eeecbf05cb780c88e84326c9a70a23f",
+    "source": "f0a68772f557a143d4d8f9625e7bc8af75042628",
+    "utc": "2026-11-19T17:13:10.148961+00:00"
+  },
+  {
+    "name": "revision",
+    "command": [
+      "node",
+      "view-service/console-live-targets-regression.js",
+      "--mutate=revision"
+    ],
+    "rc": 1,
+    "sha256": "4d03e5acba826645ff641931ac2029d7ca08a32f96f2b68337fcec442806998a",
+    "source": "f0a68772f557a143d4d8f9625e7bc8af75042628",
+    "utc": "2026-11-19T17:13:10.775625+00:00"
+  },
+  {
+    "name": "none",
+    "command": [
+      "node",
+      "view-service/console-live-targets-regression.js"
+    ],
+    "rc": 0,
+    "sha256": "e2dbf2f26f0945c0596a3e22de44bcda84b7df5a96349ca01cac2fa7878e4f13",
+    "source": "f0a68772f557a143d4d8f9625e7bc8af75042628",
+    "utc": "2026-11-19T17:13:14.005952+00:00"
+  }
+]

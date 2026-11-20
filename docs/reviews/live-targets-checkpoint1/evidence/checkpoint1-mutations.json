@@ -1,0 +1,50 @@
+[
+  {
+    "name": "M1-role-type",
+    "old": "kind != string(identity.UserPlatformAdmin)",
+    "new": "false",
+    "test": "TestLiveTargetsRoleRecheckAndAuditFailClosed",
+    "original_sha256": "76108ba3e309370261ae356d14cf224b9e431fd979b5c14098dea0b8bb890f6f",
+    "restored_sha256": "76108ba3e309370261ae356d14cf224b9e431fd979b5c14098dea0b8bb890f6f"
+  },
+  {
+    "name": "M2-transaction-role",
+    "old": "if err := admin(ctx, tx, actor); err != nil {",
+    "new": "if err := error(nil); err != nil {",
+    "test": "TestLiveTargetsRoleRecheckAndAuditFailClosed",
+    "original_sha256": "76108ba3e309370261ae356d14cf224b9e431fd979b5c14098dea0b8bb890f6f",
+    "restored_sha256": "76108ba3e309370261ae356d14cf224b9e431fd979b5c14098dea0b8bb890f6f"
+  },
+  {
+    "name": "M3-tenant-read",
+    "old": "WHERE m.tenant_key=$1 ORDER BY m.position",
+    "new": "WHERE $1::text IS NOT NULL ORDER BY m.position",
+    "test": "TestLiveTargetsTenantIsolationRevisionAndEmptyState",
+    "original_sha256": "76108ba3e309370261ae356d14cf224b9e431fd979b5c14098dea0b8bb890f6f",
+    "restored_sha256": "76108ba3e309370261ae356d14cf224b9e431fd979b5c14098dea0b8bb890f6f"
+  },
+  {
+    "name": "M4-seed-overwrite",
+    "old": "if old.Initialized {",
+    "new": "if false && old.Initialized {",
+    "test": "TestLiveTargetsSeedAtomicIdempotentAndDoesNotOverwriteAdmin",
+    "original_sha256": "76108ba3e309370261ae356d14cf224b9e431fd979b5c14098dea0b8bb890f6f",
+    "restored_sha256": "76108ba3e309370261ae356d14cf224b9e431fd979b5c14098dea0b8bb890f6f"
+  },
+  {
+    "name": "M5-audit-optional",
+    "old": "func audit(ctx context.Context, tx repo.Tx, actor, tenant, op, target string, old, next int64, reason string, at time.Time) error {",
+    "new": "func audit(ctx context.Context, tx repo.Tx, actor, tenant, op, target string, old, next int64, reason string, at time.Time) error {\n if op == \"replace\" { return nil }",
+    "test": "TestLiveTargetsRoleRecheckAndAuditFailClosed",
+    "original_sha256": "76108ba3e309370261ae356d14cf224b9e431fd979b5c14098dea0b8bb890f6f",
+    "restored_sha256": "76108ba3e309370261ae356d14cf224b9e431fd979b5c14098dea0b8bb890f6f"
+  },
+  {
+    "name": "M6-cap-65",
+    "old": "const MaxTargets = 64",
+    "new": "const MaxTargets = 65",
+    "test": "TestLiveTargetsCapacityConstantAndAtomicRejection",
+    "original_sha256": "76108ba3e309370261ae356d14cf224b9e431fd979b5c14098dea0b8bb890f6f",
+    "restored_sha256": "76108ba3e309370261ae356d14cf224b9e431fd979b5c14098dea0b8bb890f6f"
+  }
+]

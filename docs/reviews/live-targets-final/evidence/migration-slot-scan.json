@@ -1,0 +1,26 @@
+[
+  {
+    "name": "main",
+    "ref": "e07ad81ebea94ba41316b011df751ab400091cc1",
+    "adjacent_migrations": []
+  },
+  {
+    "name": "dedup",
+    "ref": "09cabc5d4f9eb9fe3c1e17a1eaf85cf6d0cf4d16",
+    "adjacent_migrations": [
+      "internal/store/migrate/migrations/0112_np_agent_display_name.sql",
+      "internal/store/migrate/migrations/0113_extseat_groups.sql",
+      "internal/store/migrate/migrations/0114_agent_feishu_summary_copy.sql"
+    ]
+  },
+  {
+    "name": "r62",
+    "ref": "444643076f5933c4657535f8b5f0e2511c16b4e4",
+    "adjacent_migrations": [
+      "internal/store/migrate/migrations/0112_np_agent_display_name.sql",
+      "internal/store/migrate/migrations/0113_extseat_groups.sql",
+      "internal/store/migrate/migrations/0114_agent_feishu_summary_copy.sql",
+      "internal/store/migrate/migrations/0115_mcpgw_dcr.sql"
+    ]
+  }
+]

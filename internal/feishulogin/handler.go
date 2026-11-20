@@ -12,6 +12,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/zhangzongchu2019/dingwei/internal/consenttargets"
 	"github.com/zhangzongchu2019/dingwei/internal/extshared"
 	"github.com/zhangzongchu2019/dingwei/internal/identity"
 )
@@ -31,6 +32,7 @@ type Handler struct {
 	now                   func() time.Time
 	random                io.Reader
 	defaults              DefaultTargets
+	live                  LiveTargets
 	connectCSP            string
 }
 
@@ -54,14 +56,20 @@ func NewHandler(cfg Config) (*Handler, error) {
 	return &Handler{
 		allowUnpaired: cfg.AllowUnpaired, allowReauthentication: cfg.AllowReauthentication, appID: cfg.AppID, teamTenantKey: cfg.TeamTenantKey, redirectURI: cfg.RedirectURI,
 		oauth: cfg.OAuth, states: cfg.States, tokens: cfg.Tokens, stateTTL: cfg.StateTTL,
-		now: cfg.Now, random: cfg.Random, defaults: cfg.Defaults,
+		now: cfg.Now, random: cfg.Random, defaults: cfg.Defaults, live: cfg.LiveTargets,
 		connectCSP: connectPageCSPFor(authorizeOriginOf(cfg.OAuth, cfg.RedirectURI)),
 	}, nil
 }
 
 // Start begins Feishu login and binds the complete issuance intent to state.
 func (h *Handler) Start(ctx context.Context, req StartRequest) (StartResult, error) {
-	if req.Automatic {
+	if h.live != nil {
+		var err error
+		req.Policy, err = h.liveStartBinding(ctx, req)
+		if err != nil {
+			return StartResult{}, err
+		}
+	} else if req.Automatic {
 		if (!h.allowUnpaired && !h.allowReauthentication && (h.defaults == nil || len(h.defaults.Allowed(h.teamTenantKey)) == 0)) || req.ShortName != "" {
 			return StartResult{}, ErrInvalidStart
 		}
@@ -83,6 +91,7 @@ func (h *Handler) Start(ctx context.Context, req StartRequest) (StartResult, err
 	attempt := LoginAttempt{
 		StateHash: hashState(state), Purpose: StatePurposeOAuth, AppID: h.appID, RedirectURI: h.redirectURI,
 		Request: IssueRequest{
+			Policy:    req.Policy,
 			ShortName: req.ShortName, TargetAgent: req.TargetAgent, AttemptID: req.AttemptID, Automatic: req.Automatic,
 		},
 		CreatedAt: now, ExpiresAt: now.Add(h.stateTTL),
@@ -158,6 +167,9 @@ func (h *Handler) Callback(ctx context.Context, req CallbackRequest) (CallbackRe
 		return CallbackResult{}, callbackFailure(reason, TargetCategoryUnverified, attemptID, cause)
 	}
 	attempt.Request.Principal = proof
+	if h.live != nil {
+		return h.liveAfterProfile(ctx, attempt, profile)
+	}
 	if attempt.Request.Automatic {
 		attempt.Request.ShortName = AutomaticShortName(profile, h.now())
 		targets := h.validTargets(ctx)
@@ -186,11 +198,24 @@ func (h *Handler) issue(ctx context.Context, attempt LoginAttempt) (CallbackResu
 	if attempt.Request.ExistingSeatID != "" && (!h.allowReauthentication || attempt.Request.WithoutPair || attempt.Request.TargetAgent != "") {
 		return CallbackResult{}, ErrInvalidStart
 	}
-	if attempt.Request.Automatic && attempt.Request.ExistingSeatID == "" && !attempt.Request.WithoutPair && !h.allowedTarget(ctx, attempt.Request.TargetAgent) {
+	if h.live != nil {
+		if err := h.checkLiveIssue(ctx, attempt); err != nil {
+			if errors.Is(err, consenttargets.ErrRevision) || errors.Is(err, consenttargets.ErrTarget) {
+				return h.refreshLive(ctx, attempt)
+			}
+			return CallbackResult{}, err
+		}
+	} else if attempt.Request.Automatic && attempt.Request.ExistingSeatID == "" && !attempt.Request.WithoutPair && !h.allowedTarget(ctx, attempt.Request.TargetAgent) {
 		return CallbackResult{}, ErrInvalidStart
 	}
 	issued, err := h.tokens.IssueToken(ctx, attempt.Request)
 	if err != nil {
+		if h.live != nil && errors.Is(err, consenttargets.ErrUnavailable) {
+			return CallbackResult{}, ErrConsentPolicyUnavailable
+		}
+		if h.live != nil && (errors.Is(err, consenttargets.ErrRevision) || errors.Is(err, consenttargets.ErrTarget)) {
+			return h.refreshLive(ctx, attempt)
+		}
 		reason := FailureOther
 		targetCategory := TargetCategoryUnverified
 		cause := error(ErrTokenIssue)

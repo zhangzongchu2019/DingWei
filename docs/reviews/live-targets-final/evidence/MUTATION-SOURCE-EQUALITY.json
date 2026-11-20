@@ -1,0 +1,65 @@
+{
+  "mutation_source": "0357fca9c0b22aa74b56d18534ab9357da828ffe",
+  "full_gate_source": "dba709f47bec9abe38dd583208f8f58d632eab51",
+  "equal_files": [
+    {
+      "file": "cmd/workpulse/r53_extseat.go",
+      "sha256": "01064e98486ccdf3cba7d369191495062ac229ffc3de2b55c23d5ba423ceeec6"
+    },
+    {
+      "file": "internal/consenttargets/admin.go",
+      "sha256": "de49fc1f2f506224aed17b50a2bb805c2fbce1d7a802e01925eaeccce9367462"
+    },
+    {
+      "file": "internal/consenttargets/issuance.go",
+      "sha256": "a060197426c6fb4f56a967772cacd26f6593e67a57fed5393b1e13960e10bae8"
+    },
+    {
+      "file": "internal/consenttargets/store.go",
+      "sha256": "b1c6cd1caa6485b85c905eebb8fbaa7be7b7ea4771acae9ab8ba984984afdc2a"
+    },
+    {
+      "file": "internal/extseat/service.go",
+      "sha256": "26533622c632ac78b49ba1e8a7398b4c330cb19d98cda6fa59ebc6b92b4226c8"
+    },
+    {
+      "file": "internal/feishulogin/connect.go",
+      "sha256": "401f813f8cdedcf88cb60e2e35b06ab7424fbd7b87ede20e3330ba3425562896"
+    },
+    {
+      "file": "internal/feishulogin/handler.go",
+      "sha256": "2b95ccafd134b766266ae6b8080535adb7b256c7a69651d232fe6c9239ef6983"
+    },
+    {
+      "file": "internal/feishulogin/live_targets.go",
+      "sha256": "62d5d05c60b065a2ba54eef68ff6dbb6d3424c33a76f8b2d657967f30f43853b"
+    },
+    {
+      "file": "internal/identity/httpapi/consent_targets.go",
+      "sha256": "7a8ca2e77e0cf56c8d1b2b07dd5c1a10fbf0b09a73e710a4956dc22cad26031e"
+    },
+    {
+      "file": "internal/m8/newplat_console.go",
+      "sha256": "729d4c712a60b6e4035c400bf8b663edfbf4aebb879af82246b886e6df722c1d"
+    },
+    {
+      "file": "internal/mcpgw/oauth.go",
+      "sha256": "313d23c0841885e8e603a9e9d494e9622329d22135511177bd3733890b57eba2"
+    },
+    {
+      "file": "view-service/console-live-targets-regression.js",
+      "sha256": "e8d53b73956c54a40a0566ec7f967c345820f1ff188134b57a4d756d3557ec00"
+    }
+  ],
+  "equal_objects": {
+    "internal": "ae9085f9b2bdcc630339bee9f66672c7c1ebd07c",
+    "go.mod": "a03d5a9bcdb5ce6e7488482c9ad9ac0e2c087f80",
+    "go.sum": "871e6a788732f19d19a470cc34dfdb8e366b364f",
+    "VERSION": "7f2c31f9d91ef40cfe58e564f4006879af0db9d9"
+  },
+  "intentional_test_diff": [
+    "cmd/workpulse/migrate_refuse_test.go"
+  ],
+  "valid_go_cuts": 25,
+  "valid_browser_cuts": 3
+}

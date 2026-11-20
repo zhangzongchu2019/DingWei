@@ -8,7 +8,9 @@ import (
 	"net/http"
 	"net/url"
 
+	"github.com/zhangzongchu2019/dingwei/internal/consenttargets"
 	"github.com/zhangzongchu2019/dingwei/internal/extseat"
+	"github.com/zhangzongchu2019/dingwei/internal/extshared"
 	"github.com/zhangzongchu2019/dingwei/internal/feishu"
 	"github.com/zhangzongchu2019/dingwei/internal/feishulogin"
 	"github.com/zhangzongchu2019/dingwei/internal/lifecycle"
@@ -153,12 +155,35 @@ func wireR53(ctx context.Context, cfg r53Config, checker extwire.TableChecker, g
 				return mcpgw.Config{}, err
 			}
 		}
-		defaults, err := extwire.ParseConsentTargets(os.Getenv("DW_MCP_CONSENT_TARGETS_JSON"))
+		seeds, err := consenttargets.ParseSeed(os.Getenv("DW_MCP_CONSENT_TARGETS_JSON"))
+		if err != nil {
+			return mcpgw.Config{}, err
+		}
+		access, err := repo.NewAccessCtx(cfg.tenantKey, "live-consent-oauth")
+		if err != nil {
+			return mcpgw.Config{}, err
+		}
+		policies := &consenttargets.Store{Pool: d.pool, Access: access}
+		if err = policies.Seed(ctx, seeds); err != nil {
+			return mcpgw.Config{}, err
+		}
+		if _, err = policies.Read(ctx, cfg.tenantKey); err != nil {
+			return mcpgw.Config{}, err
+		}
+		seats.ConsentGuard = func(ctx context.Context, tx repo.Tx, p extshared.Principal, id string) error {
+			if p.TenantKey != cfg.tenantKey {
+				return extshared.ErrTenantRejected
+			}
+			return policies.GuardTx(ctx, tx, p.TenantKey, id)
+		}
+		// Defaults retains only the existing identity/recent-target adapter.
+		// Its static Allowed map is empty; runtime policy comes only from PG.
+		defaults, err := extwire.ParseConsentTargets("")
 		if err != nil {
 			return mcpgw.Config{}, err
 		}
 		defaults.Identity, defaults.Pool, defaults.Access = d.hub.Identity, d.pool, repo.SystemCtx()
-		login, err := feishulogin.NewHandler(feishulogin.Config{AllowReauthentication: allowReauthentication, AllowUnpaired: cfg.externalGroups, AppID: d.appID, TeamTenantKey: cfg.tenantKey, RedirectURI: redirect,
+		login, err := feishulogin.NewHandler(feishulogin.Config{LiveTargets: policies, AllowReauthentication: allowReauthentication, AllowUnpaired: cfg.externalGroups, AppID: d.appID, TeamTenantKey: cfg.tenantKey, RedirectURI: redirect,
 			Defaults: defaults, OAuth: oauth, States: mcpgw.LoginStates{Store: store}, Tokens: extwire.Issuer{Seats: seats, Resource: cfg.resource}})
 		if err != nil {
 			return mcpgw.Config{}, err

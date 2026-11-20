@@ -7,6 +7,8 @@ import (
 	"net/http"
 	"net/url"
 	"regexp"
+
+	"github.com/zhangzongchu2019/dingwei/internal/consenttargets"
 )
 
 const connectPageCSP = "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
@@ -144,9 +146,19 @@ func (h *Handler) postConnectPage(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	started, err := h.Start(r.Context(), StartRequest{
+		Policy:    attempt.Request.Policy,
 		ShortName: data.ShortName, TargetAgent: data.TargetAgent, AttemptID: data.AttemptID, Automatic: data.Automatic,
 	})
 	if err != nil {
+		if errors.Is(err, consenttargets.ErrRevision) {
+			data.Error = "名单已更新，请重新确认接入。"
+			h.renderConnectPage(w, r, http.StatusConflict, data)
+			return
+		}
+		if errors.Is(err, ErrStateUnavailable) {
+			http.Error(w, "login temporarily unavailable", http.StatusServiceUnavailable)
+			return
+		}
 		if !errors.Is(err, ErrInvalidStart) {
 			http.Error(w, "login unavailable", http.StatusInternalServerError)
 			return
@@ -159,7 +171,27 @@ func (h *Handler) postConnectPage(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) renderConnectPage(w http.ResponseWriter, r *http.Request, status int, data connectPageData) {
-	if h.allowUnpaired || h.allowReauthentication || (h.defaults != nil && len(h.defaults.Allowed(h.teamTenantKey)) > 0) {
+	var policy consenttargets.Binding
+	if h.live != nil {
+		p, err := h.readLive(r.Context())
+		if err != nil {
+			http.Error(w, "login temporarily unavailable", http.StatusServiceUnavailable)
+			return
+		}
+		policy = binding(p)
+		data.Automatic = p.Initialized || h.allowUnpaired || h.allowReauthentication
+		if data.Automatic {
+			targets := choices(p)
+			if len(targets) == 0 && !h.allowUnpaired && !h.allowReauthentication {
+				http.Error(w, "没有可用协作目标，请联系管理员。", http.StatusForbidden)
+				return
+			}
+			data.TargetAgent = ""
+			if len(targets) == 1 {
+				data.TargetAgent = targets[0]
+			}
+		}
+	} else if h.allowUnpaired || h.allowReauthentication || (h.defaults != nil && len(h.defaults.Allowed(h.teamTenantKey)) > 0) {
 		data.Automatic = true
 		targets := h.validTargets(r.Context())
 		if len(targets) == 0 && !h.allowUnpaired && !h.allowReauthentication {
@@ -179,7 +211,7 @@ func (h *Handler) renderConnectPage(w http.ResponseWriter, r *http.Request, stat
 	attempt := LoginAttempt{
 		StateHash: hashState(token), Purpose: StatePurposeConnectForm,
 		AppID: h.appID, RedirectURI: h.redirectURI,
-		Request: IssueRequest{AttemptID: data.AttemptID, Automatic: data.Automatic, TargetAgent: data.TargetAgent}, CreatedAt: now, ExpiresAt: now.Add(h.stateTTL),
+		Request: IssueRequest{Policy: policy, AttemptID: data.AttemptID, Automatic: data.Automatic, TargetAgent: data.TargetAgent}, CreatedAt: now, ExpiresAt: now.Add(h.stateTTL),
 	}
 	if err := h.states.Create(r.Context(), attempt); err != nil {
 		http.Error(w, "login unavailable", http.StatusInternalServerError)
