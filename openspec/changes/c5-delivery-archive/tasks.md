@@ -11,7 +11,7 @@
 - [ ] T-08 刀 K1～K12（K9 不执行）：编译 0／业务红／还原绿，逐把原日志（K1 删范围条件必红为派单必核；K7 删 operator 必填、K8 删资格门、K10 allowlist 误含 archived_pre_upgrade 必红；K11／K12 钉迁移器 legacy 标志根因修复；丙若并入加 K9）。
 - [ ] T-09 门：m8 全包 -count=1 落文件、全量浏览器 runner、run-build-tests、openspec strict、focused race、迁移账本；负载限额按组长令。
 - [ ] T-10 REPORT＋SHA256SUMS＋VERIFY＋回退手册（含披露：helper 自报事实、256 截断下界、回退显示降级〔PM02 接受，写进手册〕、回放触点、N-6 不通知类对接、cutoff 读法与 PM05 裁定〔甲〕）；交件报分支＋tip＋门读数，组长终审。
-- [x] T-11 C5-C1 修订（复核 259907cb 阻断＋组长 11:5xZ 令）：共享谓词改秒前缀宽超集＋Go time.Parse 纳秒精确判（候选/apply 同函数、事务内复判）；永久格 NanosecondPrecision／TimeOrderingAndBatchLimit／MalformedTimestampFailClosed＋K13 刀；本片其余 TEXT 时间比较自查、全仓同类登记候选；聚焦门＋全新克隆 VERIFY；最终长门留复核方新锚。
+- [x] T-11 C5-C1 修订（复核 259907cb 阻断＋组长 11:5xZ 令＋13:0xZ 补两点）：整表取候选（按席范围，不做 TEXT 时间比较）＋Go time.Parse 纳秒精确判（候选/apply 同函数、事务内复判）；不可解析行 fail-closed＋计数单列 dry-run/审计；永久格 NanosecondPrecision／TimeOrderingAndBatchLimit／MalformedTimestampFailClosed＋CLI Unparseable 格＋K13 刀；本片其余 TEXT 时间比较自查、全仓同类登记候选；聚焦门＋全新克隆 VERIFY；最终长门留复核方新锚。
 
 ## 交接记录
 
