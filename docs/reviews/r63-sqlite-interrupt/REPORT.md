@@ -55,3 +55,10 @@ upstream_files=1323 byte_identical=1321 approved_patch_differences=2 extra_prove
 patch_differences=func_test.go,sqlite.go
 extra_files=UPSTREAM-SOURCE.md
 ```
+
+### Clean-clone S1 targeted regression
+
+- Clean clone: `/tmp/n4-s1-clean-clone-6e9f572`, checked out from the pushed branch at `6e9f572d02c68b8c23f49380abbd6db7c75655b4`; tree `db173c207156d4c8590e6f59a0cdede513d61862`; `git status --short` was empty before the test.
+- Command, run from `third_party/modernc-sqlite`: `PATH=/tmp/lockvenv/bin:/usr/local/bin:/usr/bin:/bin GOTOOLCHAIN=local HUB_TEST_PG_STRICT=1 go test -json -run '^TestRegisteredFunctions/QueryContext_with_successful_interruption_should_not_leak_unclosed_Rows$' -count=1 -p 1 -timeout 5m .`
+- Result: rc 0; target leaf test PASS (1 run, 1 pass, 0 fail, 0 skip); parent `TestRegisteredFunctions` PASS; no `embed.db: no matching files found` or `embed2.db: no matching files found` output. Raw JSONL is `source-restoration/evidence/clean-clone-targeted-regression.jsonl`, SHA-256 `e21abefa04d2f3ed282a471b24d6198cbcb5a044d8851adf73a23d47759e187a`.
+- Target leaf event: `{"Time":"2026-11-20T00:23:28.088645744-08:00","Action":"pass","Package":"modernc.org/sqlite","Test":"TestRegisteredFunctions/QueryContext_with_successful_interruption_should_not_leak_unclosed_Rows","Elapsed":0.1}`
