@@ -138,3 +138,50 @@ The following 45 unique tests were skipped once in each of the five original ser
 | `TestR60OutboundControlBackpressureRecoversWithSendStatus` | Requires `DW_DESKTOP_INTEGRATION_PYTHON` for the isolated helper IPC integration. |
 | `TestSessionHistoryTwentyAgentPublishP99` | Opt-in performance gate; requires `DW_SESSION_HISTORY_PERF=1`. |
 | `TestSpecMCPEndToEnd` | Requires `DW_SPEC_E2E_PYTHON` for actual helper/MCP subprocesses. |
+
+
+## N-6 final handoff additions
+
+### Round 05 Z-3 failure event evidence
+
+Read from the original `m8-z3-round-05.jsonl`; the fail stream contains the named leaf test and package summary only:
+
+```text
+{"Test":"TestNewSessionNameNotifiesFeishuOnceAndReconnectFlappingStaySilent","Package":"github.com/zhangzongchu2019/dingwei/internal/m8"}
+{"Test":null,"Package":"github.com/zhangzongchu2019/dingwei/internal/m8"}
+```
+
+The named leaf output contains `interrupted (9)` and no got/want assertion text:
+
+```text
+=== RUN   TestNewSessionNameNotifiesFeishuOnceAndReconnectFlappingStaySilent
+
+2026/11/19 20:24:34 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+
+2026/11/19 20:24:34 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+
+2026/11/19 20:24:34 session version warning key_id=FB-u1-20261120-7beb48b6 owner=u1 session=u1-home-48b6 version="" required=0.2.3.41: 未上报版本,要求 0.2.3.41
+
+2026/11/19 20:24:34 session handshake timing key_id=FB-u1-20261120-7beb48b6 session=u1-home-48b6 total=1ms auth=0s accounts=0s owner=0s register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+
+{"conn_seq":1,"event":"session_end","last_worker_type":"unknown","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":0,"queue_peak_items":0,"reader_age_ms":"unknown","reader_frame_bytes":0,"reader_frame_type":"unknown","reason":"peer_normal","session":"u1-home-48b6","utc":"2026-11-20T04:24:34.279004126Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":5000,"write_bytes":4344}
+
+    hub_test.go:3741: interrupted (9)
+
+--- FAIL: TestNewSessionNameNotifiesFeishuOnceAndReconnectFlappingStaySilent (0.14s)
+
+```
+
+### Required-red mutations and restored-green reruns
+
+Each mutation below was applied in an isolated temporary c60 worktree, produced the expected red result, was restored clean, and then its positive regression was rerun on c60 and passed.
+
+| Area | Mutation red | Restored green |
+|---|---|---|
+| A-2 | rc=1; 3 pass, 2 fail; target matrix assertion `notices=0 want=1`; `/tmp/n6-m8-reruns/a2-must-red.jsonl` | rc=0; 5 pass, 0 fail, 0 skip; `/tmp/n6-m8-reruns/restored-green/a2.jsonl` |
+| B-3 | rc=1; 0 pass, 1 fail; `N6_PROJECTOR_STARTS_BEFORE_IDENTITY_WIRING`; `/tmp/n6-m8-reruns/b3-must-red.jsonl` | rc=0; 4 pass, 0 fail, 0 skip across the B-3/B-4 positive set; `/tmp/n6-m8-reruns/restored-green/b3-b4.jsonl` |
+| B-4 | rc=1; 1 pass, 1 fail; authenticated sender identity regression failed; `/tmp/n6-m8-reruns/b4-must-red.jsonl` | included in the same restored-green B-3/B-4 run above |
+
+### Portable five-round m8 logs
+
+The five original serial full-package run logs are committed as gzip files under `docs/reviews/r63-n6/evidence/m8-z3-c60e0eaa/`. Verify compressed artifact bytes with the adjacent `SHA256SUMS` using `sha256sum -c SHA256SUMS` from that directory.
