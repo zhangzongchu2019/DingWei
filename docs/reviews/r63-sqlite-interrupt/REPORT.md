@@ -37,3 +37,21 @@ The omission statement above records the pre-S1 state at `c40e3e10`; it is super
 - Verification used the Go checksum-verified v1.34.1 module archive and independently fetched upstream Git tag `8406fdaa4d6a65a3d8e27e32891d6307083e4c86`. The recomputed h1 is `h1:u3Yi6M0N8t9yKRDwhXcyp1eS5/ErhPTBggxWFuR6Hfk=`. All 1,323 upstream files are present; 1,321 are byte-identical to the module archive. The only two differences are the already-reviewed `sqlite.go` and `func_test.go` patches. Per-file upstream and local hashes are in `source-restoration/FILES.json`.
 - With the restored embed fixtures at the committed source anchor and Go 1.22.2, the exact `TestRegisteredFunctions/QueryContext_with_successful_interruption_should_not_leak_unclosed_Rows` targeted command now compiles and passes: rc 0, leaf PASS, 0.104s. This confirms the previous `embed.db: no matching files found` setup block is gone; it is not a full-package or double-build result.
 - The prior frozen-source failure and fixture-only red/green control evidence remain historical evidence and were not rewritten. No SQLite hunk changed in the source restoration commit. Full builds and long package gates remain unopened pending the new freeze-anchor ruling.
+
+### Comparison command and source-note preservation
+
+The existing `UPSTREAM-SOURCE.md` is byte-identical to its `c40e3e10` version (SHA-256 `c6c819858d7b113b29e98864d23d7e7fa470471b785d9b7f3f59aeee72723963`). The root `.gitignore` was not changed, and no `.gitignore` was added under the module directory; ignored official files were force-added to Git.
+
+Exact comparison command:
+
+```text
+python3 docs/reviews/r63-sqlite-interrupt/source-restoration/verify-files.py /home/dev/go/pkg/mod/cache/download/modernc.org/sqlite/@v/v1.34.1.zip third_party/modernc-sqlite
+```
+
+Output:
+
+```text
+upstream_files=1323 byte_identical=1321 approved_patch_differences=2 extra_provenance_files=1
+patch_differences=func_test.go,sqlite.go
+extra_files=UPSTREAM-SOURCE.md
+```
