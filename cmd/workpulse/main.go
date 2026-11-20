@@ -199,9 +199,6 @@ func run(logger *slog.Logger) error {
 	}
 	prefixHub.SessionHistory = historyStore
 	prefixHub.SessionHistoryEnabled = sessionHistoryEnabled
-	if historyStore != nil && sessionHistoryEnabled {
-		prefixHub.StartFailureNoticeHistoryProjector(ctx)
-	}
 	if historyStore != nil {
 		startRunTask(ctx, "session_history_cleanup", func() {
 			ticker := time.NewTicker(time.Minute)
@@ -388,6 +385,12 @@ func run(logger *slog.Logger) error {
 		}
 	} else if _, r53On, err := r53ConfigFromEnv(false); r53On {
 		return fmt.Errorf("r53 config: %w", err)
+	}
+	// Start N-6 projection only after the final identity mode has been wired.
+	// A pending notice must not be claimed while the hub is still in its legacy
+	// key-ID namespace and then marked complete before New Platform is ready.
+	if historyStore != nil && sessionHistoryEnabled {
+		prefixHub.StartFailureNoticeHistoryProjector(ctx)
 	}
 	configureCoordinateReviewFeishu(prefixHub, feishuGateway)
 	registerConsoleRoutes(mux, prefixHub, newplatOn)

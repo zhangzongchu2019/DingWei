@@ -19,6 +19,7 @@ type HubFailureNoticeView struct {
 	SourceDeliveryID string
 	SenderKeyID      string
 	SenderSession    string
+	SenderAgentID    string
 	SenderRouteJSON  string
 	TargetLabel      string
 	ReasonCode       string
@@ -42,7 +43,7 @@ func (s *SQLite) ClaimHubFailureNoticeViews(ctx context.Context, now time.Time, 
 		return nil, err
 	}
 	defer tx.Rollback()
-	rows, err := tx.QueryContext(ctx, `SELECT n.notice_id,n.source_delivery_id,n.sender_key_id,n.sender_session_name,COALESCE(r.route_json,''),n.target_label,n.reason_code,n.created_at,p.attempts
+	rows, err := tx.QueryContext(ctx, `SELECT n.notice_id,n.source_delivery_id,n.sender_key_id,n.sender_session_name,n.sender_agent_id,COALESCE(r.route_json,''),n.target_label,n.reason_code,n.created_at,p.attempts
 		FROM hub_failure_notice_outbox n JOIN hub_failure_notice_view_projection p ON p.notice_id=n.notice_id
 		LEFT JOIN hub_failure_notice_sender_route r ON r.notice_id=n.notice_id
 		WHERE (p.state='pending' AND p.next_attempt_ms<=?)
@@ -55,7 +56,7 @@ func (s *SQLite) ClaimHubFailureNoticeViews(ctx context.Context, now time.Time, 
 	for rows.Next() {
 		var item HubFailureNoticeView
 		var created string
-		if err := rows.Scan(&item.NoticeID, &item.SourceDeliveryID, &item.SenderKeyID, &item.SenderSession, &item.SenderRouteJSON, &item.TargetLabel, &item.ReasonCode, &created, &item.Attempts); err != nil {
+		if err := rows.Scan(&item.NoticeID, &item.SourceDeliveryID, &item.SenderKeyID, &item.SenderSession, &item.SenderAgentID, &item.SenderRouteJSON, &item.TargetLabel, &item.ReasonCode, &created, &item.Attempts); err != nil {
 			rows.Close()
 			return nil, err
 		}
@@ -152,14 +153,20 @@ func enqueueHubFailureNoticeTx(ctx context.Context, tx *sql.Tx, d model.SessionD
 	var senderSessionName = from[0]
 	var senderRoute subagent.DeliveryRoute
 	var routeRaw string
-	isSubAgentSource := strings.HasPrefix(d.SourceType, "session_inbound/subagent/")
+	// SourceType marks either endpoint as sub-agent traffic. It cannot tell
+	// whether only the target is a child, so determine source identity from the
+	// authenticated From scope/address instead.
+	fromIsChild := false
+	if parsed, parseErr := subagent.Parse(from[0], ""); parseErr == nil {
+		fromIsChild = len(parsed.Path) > 0
+	}
 	err := tx.QueryRowContext(ctx, `SELECT route_json FROM session_delivery_sub_route WHERE delivery_id=?`, d.ID).Scan(&routeRaw)
 	if err == nil {
 		if err := json.Unmarshal([]byte(routeRaw), &senderRoute); err != nil {
 			return false, err
 		}
 		if senderRoute.From == nil {
-			if isSubAgentSource {
+			if fromIsChild {
 				// A child-origin delivery must keep its validated sender binding. Do
 				// not fall back to an endpoint that happens to use the child name.
 				return false, nil
@@ -167,7 +174,7 @@ func enqueueHubFailureNoticeTx(ctx context.Context, tx *sql.Tx, d model.SessionD
 		} else {
 			scope := senderRoute.From
 			parsed, parseErr := subagent.Parse(scope.FullName, "")
-			if parseErr != nil || scope.RootID == "" || scope.NodeID == "" || scope.Generation < 1 || scope.FullName != from[0] || subagent.FullName(parsed.Root+"."+parsed.Owner, parsed.Path) != scope.FullName || !sameSubAgentPath(scope.Path, parsed.Path) {
+			if parseErr != nil || scope.RootID == "" || scope.NodeID == "" || scope.Generation < 1 || scope.FullName != from[0] || subagent.FullName(parsed.Root+"."+parsed.Owner, parsed.Path) != scope.FullName || !sameSubAgentPath(scope.Path, parsed.Path) || (d.SourceAgentID != "" && d.SourceAgentID != scope.RootID) {
 				return false, nil
 			}
 			senderSessionName = parsed.Root
@@ -179,10 +186,9 @@ func enqueueHubFailureNoticeTx(ctx context.Context, tx *sql.Tx, d model.SessionD
 		}
 	} else if err != sql.ErrNoRows {
 		return false, err
-	} else if isSubAgentSource {
-		parsed, parseErr := subagent.Parse(from[0], "")
-		if parseErr != nil || len(parsed.Path) > 0 {
-			// A child-origin delivery without its validated route is not safely routable.
+	} else if fromIsChild {
+		// A child-origin delivery without its validated route is not safely routable.
+		if parsed, parseErr := subagent.Parse(from[0], ""); parseErr != nil || len(parsed.Path) > 0 {
 			return false, nil
 		}
 	}
@@ -197,8 +203,8 @@ func enqueueHubFailureNoticeTx(ctx context.Context, tx *sql.Tx, d model.SessionD
 	id := model.FailureNoticeDeliveryID(d.ID)
 	stamp := now.UTC().Format(time.RFC3339Nano)
 	r, err := tx.ExecContext(ctx, `INSERT OR IGNORE INTO hub_failure_notice_outbox
-(notice_id,source_delivery_id,sender_key_id,sender_session_name,recipient_address,target_label,reason_code,created_at,state,attempts,next_attempt_at)
-VALUES(?,?,?,?,?,?,?,?,'pending',0,?)`, id, d.ID, from[1], senderSession, original.From, label, reason, stamp, stamp)
+(notice_id,source_delivery_id,sender_key_id,sender_session_name,sender_agent_id,recipient_address,target_label,reason_code,created_at,state,attempts,next_attempt_at)
+VALUES(?,?,?,?,?,?,?,?,?,'pending',0,?)`, id, d.ID, from[1], senderSession, d.SourceAgentID, original.From, label, reason, stamp, stamp)
 	if err != nil {
 		return false, err
 	}

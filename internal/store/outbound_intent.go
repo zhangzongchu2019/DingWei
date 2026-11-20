@@ -133,7 +133,7 @@ func (s *SQLite) CommitOutboundSessionDelivery(ctx context.Context, v model.Outb
 	if _, err = tx.ExecContext(ctx, `INSERT INTO outbound_intent (`+outboundIntentColumns+`) VALUES(?,?,?,?,?,?)`, v.SenderID, v.SourceMessageID, v.TargetID, v.Digest, v.DeliveryID, v.CreatedAt.UTC().Format(outboundIntentStamp)); err != nil {
 		return nil, false, err
 	}
-	if _, err = tx.ExecContext(ctx, `INSERT INTO session_delivery(id,key_id,session_name,envelope_json,source_message_id,source_type,provenance,state,attempts,next_attempt_at,last_error,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)`, d.ID, d.KeyID, d.SessionName, d.Envelope, d.SourceMessageID, d.SourceType, nullString(d.Provenance), d.State, d.Attempts, d.NextAttemptAt.UTC().Format(time.RFC3339Nano), d.LastError, d.CreatedAt.UTC().Format(time.RFC3339Nano), d.CreatedAt.UTC().Format(time.RFC3339Nano)); err != nil {
+	if _, err = tx.ExecContext(ctx, `INSERT INTO session_delivery(id,key_id,session_name,envelope_json,source_message_id,source_type,provenance,state,attempts,next_attempt_at,last_error,created_at,updated_at,source_agent_id) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, d.ID, d.KeyID, d.SessionName, d.Envelope, d.SourceMessageID, d.SourceType, nullString(d.Provenance), d.State, d.Attempts, d.NextAttemptAt.UTC().Format(time.RFC3339Nano), d.LastError, d.CreatedAt.UTC().Format(time.RFC3339Nano), d.CreatedAt.UTC().Format(time.RFC3339Nano), d.SourceAgentID); err != nil {
 		return nil, false, err
 	}
 	if err = tx.Commit(); err != nil {

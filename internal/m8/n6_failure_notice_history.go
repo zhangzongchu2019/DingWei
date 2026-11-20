@@ -129,6 +129,23 @@ func (h *Hub) resolveN6HistoryIdentity(ctx context.Context, item store.HubFailur
 		if h.Identity == nil {
 			return "", "", errN6HistoryIdentity
 		}
+		// New-platform notices are attached to the immutable identity captured
+		// when the source delivery was enqueued. Never resolve a pending root
+		// notice through today's session endpoint: a same-name re-enrollment is
+		// a different principal and must not inherit the old notice.
+		if item.SenderAgentID != "" {
+			ag, err := h.Identity.Store.GetAgent(ctx, item.SenderAgentID)
+			if err != nil || ag == nil || !strings.EqualFold(ag.OwnerLC, strings.TrimPrefix(item.SenderKeyID, "u_")) {
+				return "", "", errN6HistoryIdentity
+			}
+			if strings.TrimSpace(item.SenderRouteJSON) != "" {
+				var route subagent.DeliveryRoute
+				if err := json.Unmarshal([]byte(item.SenderRouteJSON), &route); err != nil || route.From == nil || route.From.RootID != ag.ID {
+					return "", "", errN6HistoryIdentity
+				}
+			}
+			return AgentKeyID(ag.OwnerLC), ag.ID, nil
+		}
 		fullName := ""
 		rootAgentID := ""
 		if strings.TrimSpace(item.SenderRouteJSON) != "" {
@@ -146,16 +163,10 @@ func (h *Hub) resolveN6HistoryIdentity(ctx context.Context, item store.HubFailur
 			fullName = parsed.Root + "." + parsed.Owner
 			rootAgentID = scope.RootID
 		} else {
-			endpoints, err := h.Repo.ListSessionEndpoints(ctx)
-			if err != nil {
-				return "", "", errN6HistoryIdentity
-			}
-			for _, endpoint := range endpoints {
-				if endpoint.KeyID == item.SenderKeyID && endpoint.SessionName == item.SenderSession && endpoint.FullSessionName != "" {
-					fullName = endpoint.FullSessionName
-					break
-				}
-			}
+			// Root notices created before stable sender IDs were persisted cannot
+			// be safely rebound by endpoint name. Leave them pending for explicit
+			// operator handling rather than risk attribution to a replacement.
+			return "", "", errN6HistoryIdentity
 		}
 		if fullName == "" {
 			return "", "", errN6HistoryIdentity
