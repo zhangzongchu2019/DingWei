@@ -4,33 +4,12 @@ import (
 	"context"
 	"errors"
 	"os"
-	"strings"
 	"testing"
 
 	"github.com/zhangzongchu2019/dingwei/internal/consenttargets"
 	"github.com/zhangzongchu2019/dingwei/internal/extshared"
 	"github.com/zhangzongchu2019/dingwei/internal/repo"
 )
-
-type tentativeEvictionGroups struct {
-	Groups
-	oldSeat, oldToken string
-	touched           bool
-}
-
-func (g *tentativeEvictionGroups) CreateTempGroup(ctx context.Context, tx repo.Tx, r CreateGroupRequest) (Group, error) {
-	g.touched = true
-	// A test-only predecessor operation models dedup's tentative generation /
-	// oldest-token eviction in the same transaction. The policy hook stays
-	// strictly read-only; the final integrated 0116 algorithm is not claimed here.
-	if _, err := tx.Exec(ctx, `UPDATE np_extseat SET auth_generation=auth_generation+1 WHERE agent_id=$1`, g.oldSeat); err != nil {
-		return Group{}, err
-	}
-	if _, err := tx.Exec(ctx, `UPDATE np_extseat_token SET revoked_at=$2 WHERE id=$1`, g.oldToken, r.At); err != nil {
-		return Group{}, err
-	}
-	return g.Groups.CreateTempGroup(ctx, tx, r)
-}
 
 func TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG(t *testing.T) {
 	f := ordinaryFixture(t)
@@ -61,13 +40,31 @@ func TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG(t *testing.T) {
 	if _, err = policy.Replace(f.ctx, "policyadmin", "tenant", 1, nil, "remove before another issue"); err != nil {
 		t.Fatal(err)
 	}
-	predecessor := &tentativeEvictionGroups{Groups: f.s.Groups, oldSeat: seat.AgentID, oldToken: strings.SplitN(oldBearer, ".", 2)[0]}
-	f.s.Groups = predecessor
+	// 真正的0116复用不经过CreateTempGroup；在名单钩子内观察同一事务已发生的
+	// 代际递增与新枚插入，随后让真实GuardTx拒绝并证明全部回滚。
+	tentativeReuseSeen := false
+	f.s.ConsentGuard = func(ctx context.Context, tx repo.Tx, p extshared.Principal, id string) error {
+		if id == "helper" {
+			var generation int64
+			if err := tx.QueryRow(ctx, `SELECT auth_generation FROM np_extseat WHERE agent_id=$1`, seat.AgentID).Scan(&generation); err != nil {
+				return err
+			}
+			var tokens int
+			if err := tx.QueryRow(ctx, `SELECT count(*) FROM np_extseat_token WHERE seat_id=$1`, seat.AgentID).Scan(&tokens); err != nil {
+				return err
+			}
+			if generation != seat.AuthGeneration+1 || tokens != 2 {
+				t.Fatalf("LT_DD_POLICY_AFTER_TENTATIVE_REUSE: generation=%d want=%d tokens=%d want2", generation, seat.AuthGeneration+1, tokens)
+			}
+			tentativeReuseSeen = true
+		}
+		return policy.GuardTx(ctx, tx, p.TenantKey, id)
+	}
 	if _, _, _, err = f.s.IssueToken(ctx, p, "removed", "helper.ho"); !errors.Is(err, consenttargets.ErrRevision) {
 		t.Fatalf("removed policy issued real seat/token: %v", err)
 	}
-	if !predecessor.touched {
-		t.Fatal("policy check ran before tentative dedup/issuance work")
+	if !tentativeReuseSeen {
+		t.Fatal("policy hook did not observe real tentative dedup reuse")
 	}
 	if _, err = f.s.Authenticate(f.ctx, oldBearer); err != nil {
 		t.Fatalf("policy rejection revoked an existing token or generation: %v", err)
@@ -81,6 +78,9 @@ func TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG(t *testing.T) {
 	var n int
 	if err = row.Scan(&n); err != nil || n != 1 {
 		t.Fatalf("failed policy guard leaked a new durable seat: n=%d err=%v", n, err)
+	}
+	f.s.ConsentGuard = func(ctx context.Context, tx repo.Tx, p extshared.Principal, id string) error {
+		return policy.GuardTx(ctx, tx, p.TenantKey, id)
 	}
 	if _, _, _, err = f.s.IssueToken(f.ctx, p, "missing", "helper.ho"); !errors.Is(err, consenttargets.ErrRevision) {
 		t.Fatalf("missing policy state bypassed real issue guard: %v", err)
