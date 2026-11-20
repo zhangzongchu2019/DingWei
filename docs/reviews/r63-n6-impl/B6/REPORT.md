@@ -26,4 +26,17 @@ The required identity-freeze mutation was business-red: rc=1, the permanent cros
 
 `../../r63-n6-b5/BACKGROUND-ROUTE-IDENTITY.md` has the B-5 full ingress list extended with the required cross-event accumulation and identity-freeze column. AMR is the only authenticated Agent-origin path in the inventory that accumulates a multi-event turn before background routing; the other rows identify request-time or durable-record freeze points, or why Agent source identity does not apply.
 
-Full author gates are pending until this B-6 source/test/doc anchor is settled; they are to run once on the final B-6 anchor under the group's order.
+## Full author gates
+
+The requested full author gates ran serially once at documentation/gate anchor `71bda1f3c45b685822e55cca23fe2b4832dd6f4a` (tree `8b7a5fdf9ad55e44eac0f48df689067a713ae137`), whose product source is the B-6 anchor `159a94063373c8a7f082ba9978360f62d1681a76`. No product or test source changed during these gates. Raw output, JSONL, receipts, UTC start/end stamps, and SHA-256 sums are in `evidence/author-gates/`.
+
+| Gate | Result |
+| --- | --- |
+| `./build.sh --test-only` | rc 0; 545 s (08:40:15Z–08:49:20Z); `BUILD_TESTS_OK helper_profiles=2 python=27 shell=2`, inventory 97. |
+| `HUB_TEST_PG_STRICT=1 go test -json ./internal/store -count=3 -p 1 -timeout 90m` | rc 0; 299 s; 2,050 PASS, 15 SKIP, 0 FAIL. |
+| `HUB_TEST_PG_STRICT=1 go test -json ./internal/store/... -count=3 -p 1 -timeout 90m` | rc 0; 517 s; store 2,050 PASS/15 SKIP, migrate 139 PASS, pgtest 205 PASS; total 2,394 PASS, 15 SKIP, 0 FAIL. |
+| `HUB_TEST_PG_STRICT=1 go test -json ./cmd/workpulse -count=1 -p 1 -timeout 90m` | rc 0; 243 s; 284 PASS, 7 SKIP, 0 FAIL. |
+| m8 Z-3 rounds 1–5, each separately: `HUB_TEST_PG_STRICT=1 go test -json ./internal/m8 -count=1 -p 1 -timeout 90m` | Rounds 1, 2, 4, 5 rc 0, each 1,664 PASS / 45 SKIP / 0 FAIL. Round 3 rc 1, 1,662 PASS / 45 SKIP and one leaf failure plus its package failure event: only `TestSessionNameReconnectKeepsNameAndReleaseReuses`, with output `hub_test.go:3505: interrupted (9)`. No got/want assertion appeared. The test and interruption line match the already documented Z-3 interrupted cell (`docs/reviews/r61-integration-stage2-n3/evidence/z3-admissibility-audit.json`, including prior baseline target runs); the unchanged three-cell allowance was not expanded. Thus this is four fully green rounds and one allowed interrupted-only round, not five rc-zero rounds. |
+| Full browser runner: `python3 tools/run-browser-regressions.py --receipt …` | rc 0; 1,029 s (09:34:24Z–09:51:33Z); 56/56 suites rc 0, aggregate_rc 0. The existing T-166 diagnostic appeared in `renderer_c2`; it did not fail a suite. Receipt records the exercised suite results; raw runner log and receipt are retained. |
+
+All store, migrate, pgtest, workpulse, and m8 SKIP counts and event records are preserved in their raw JSONL; no skips were inferred or omitted. Browser receipt SHA and every other retained gate file are listed in `evidence/author-gates/SHA256SUMS`.
