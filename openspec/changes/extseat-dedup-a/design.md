@@ -202,3 +202,11 @@ coder56 会审必补格1～5（review/coder56solzzc/dedup-a-pm02-20261119 tip b1
 - FOR UPDATE vs FOR SHARE（组长补点二，选 FOR UPDATE）：复用路径现不写 AG 行（applyReuseTokenPolicy 只写 np_extseat／np_extseat_token／audit_log，policyRecheck 为只读钩子），FOR SHARE 亦挡解散且允许同 AG 并发复用。但全部 AG 写方均 FOR UPDATE，统一锁型消除同事务后续若写 AG 时的 SHARE→UPDATE 升级死锁面；同 ph 签发已被 pg_advisory_xact_lock(ph) 串行、跨 ph 不共享 AG，FOR SHARE 的并发收益在生产形状下为零。取更强且可单序陈述的 FOR UPDATE，理由留档备查。
 - 判别力：修前（bd83e726 原 service.go）TestDedupDissolvedGroupNotReusedAfterSeatRowLockWait 业务断言红（DEDUP_DISSOLVED_GROUP_REUSED_AFTER_SEAT_ROW_WAIT）；锁序格修前为等待超时红（原代码根本不锁 AG，无等待可观测），其判别力由 K17 业务红证明。刀 K16（谓词改用陈旧 JOIN 快照值）编译0／业务红／还原 SHA 同／还原绿。
 - 门：聚焦 extseat PG strict count3（TestDedup｜TestReview｜GROUPS 两冻结格，含两新格）＋extshared count1＋focused race；长门沿 rework 口径由 coder56 终审一次跑。
+
+## 14 F4 修订记录（2026-11-20，coder56 CHECKPOINT-F4 8316c407＋组长 08:4xZ REWORK 令）
+
+- 缺陷：F3 在候选席位锁后采样 now（service.go 约 496），其后才对全部候选 AG 加 FOR UPDATE（约 552）；AG 锁等待期间组到期，仍用等待前的 now 判 now.Before(st.expires) 为真而复用过期配对，违 ESD-002 未到期总契约（ESD-S022 只枚举主体／席位两类等待，枚举遗漏不放宽总契约）。F3 新锁把 F2 的采样窗口拉大。复核方真实 PG 探针 count3 三次均红 DEDUP_EXPIRED_GROUP_REUSED_AFTER_FRESH_AG_LOCK_WAIT；因果对照（仅把采样挪到全部 AG 锁后）count3 三次绿。
+- 修复（最小改，锁／固定升序／新鲜 AG 值／谓词全不变）：pairedReuseCandidate 在 states 映射建全（全部候选 AG 锁取得）后、重判循环前补一次 now=s.now()。
+- 其余采样点审计（组长令逐处一行）：144／151 已合规（advisory 锁后重采样，F2）；294 已合规（load 行锁后）；346／367 已合规（Authenticate：load 锁后／组分支经 RecheckGroup AG 锁后 current() 重采样，else 分支 token 行已为本事务持有无新等待）；393 已合规（Recheck→authTx→current 锁后）；400 已合规（Revoke 纯时间戳无到期判定）；583 current() 已合规（契约即锁后重取）；hasOrdinaryTx 只读无锁、seen() 纯时间戳。另查得两处先采样后等锁，按令改齐：232 create() 属主行 FOR UPDATE 后重采样并重算 seat.ExpiresAt；复用两分支候选返回 found 后（applyReuseTokenPolicy 前）重采样——两处只影响新枚有效期起点，原方向保守（只会缩短新枚有效期、无复活面），统一为最后一把锁后采样。
+- 常驻格：TestReviewDedupGroupExpiresWhileWaitingForFreshAGLock（复核探针原样移植，断言逐字不变，仅更正其遗留 F3 注释头；真实持锁只锁 AG 不写＋正常 IssueToken＋新 AG SELECT 真实 Lock 观测＋等待中跨 expiry）。修前（b5a276e2 原 service.go）业务红、修后绿 count3。刀 K18＝删 AG 锁后重采样（采样回到锁前）⇒ 编译0／业务红 token 命中／还原 SHA 同／还原绿。
+- 门：与 F3 同口径聚焦 extseat count3＋extshared count1＋focused race＋openspec strict＋全新克隆 VERIFY rc0；长门由复核方在新锚一次跑。
