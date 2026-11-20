@@ -1,0 +1,16 @@
+knife=K17 name=candidate-priority-lock-order cell=TestDedupCrossingReuseLocksAGsInCanonicalOrder expect_token=DEDUP_AG_LOCK_ORDER_NOT_CANONICAL
+baseline_sha256=1efb245f827f1b91fe748758dae78f46aa7ff5905e02d5a56e53b6b0813cc801
+mutation_count=1
+compile_rc=0
+mutated_test_rc=1 token_hit=True
+restore_sha_ok=True
+restored_test_rc=0
+RESULT=OK
+
+=== mutated run tail ===
+=== RUN   TestDedupCrossingReuseLocksAGsInCanonicalOrder
+    dedup_f3_lockorder_pg_test.go:109: DEDUP_AG_LOCK_ORDER_NOT_CANONICAL high AG AG2 already held while both wait on low AG AG1: candidate-priority lock order
+--- FAIL: TestDedupCrossingReuseLocksAGsInCanonicalOrder (11.59s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	11.600s
+FAIL

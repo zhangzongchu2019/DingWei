@@ -51,3 +51,12 @@ K1～K6 于完整树首跑；K7～K14 于完整树重跑（K7 的 `git rm` 曾�
 | K14 | routedSend choice → Routing{Mode:"direct"} | G20 | build=0／red=1／sha_ok=True／green=0 ⇒ OK（evidence/rework-final/knife-K14.log） |
 
 披露（甲）：K10／K13 同机制不同判别格（P1 真实行锁等待期吊销／G22 策略复核等待期吊销）；G17 全席 Revoke 受 sr.Valid＋代际＋1 多重保护，单删 tr.Valid 不红，如实记录。K8 只动配对路调用方（无配对／手选两路同步保留），判别格 G1 与甲 paired 子格足矣；K9 只动手选路，判别格 G12 与甲 manual 子格。K2 删 UPDATE 后 next 仍＝generation＋1 用于插枚与审计 ⇒ 新枚代际与席位代际不一致，旧枚不失效、G16 代际断言红，属业务红非编译错。
+
+## F3 返工刀表（2026-11-20，2 把，evidence/rework-f3/knife-K*.log）
+
+| 刀 | 变异 | 判别格 | 读数 |
+| --- | --- | --- | --- |
+| K16 | F3 配对谓词改用候选 SELECT 起始 JOIN 的陈旧快照值（st.found 保留，dissolved/expires/generation 回退 c.dissolved/c.groupExpires/c.groupGeneration，删锁后重读判据） | TestDedupDissolvedGroupNotReusedAfterSeatRowLockWait | build=0／red=1／sha_ok=True／green=0 ⇒ OK（evidence/rework-f3/knife-K16.log） |
+| K17 | sort.Strings(codes) 换恒假比较器 sort.Slice（＝候选优先级锁序，删固定升序锁序） | TestDedupCrossingReuseLocksAGsInCanonicalOrder | build=0／red=1／sha_ok=True／green=0 ⇒ OK（evidence/rework-f3/knife-K17.log） |
+
+披露（F3）：K16 红在 DEDUP_DISSOLVED_GROUP_REUSED_AFTER_SEAT_ROW_WAIT（业务断言）；K17 红在 DEDUP_AG_LOCK_ORDER_NOT_CANONICAL（FOR UPDATE NOWAIT 探针证较大 AG 被先持）。修前（bd83e726 原 service.go）解散格业务红、锁序格等待超时红（原代码无 AG 锁语句），分列不混计；锁序格判别力由 K17 业务红证明。两刀还原 SHA 逐字节核同、还原绿。

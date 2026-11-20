@@ -1,0 +1,260 @@
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials/paired
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials/unpaired
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials/manual
+--- PASS: TestReviewAlphaReuseInvalidatesSixLegacyCredentials (13.71s)
+    --- PASS: TestReviewAlphaReuseInvalidatesSixLegacyCredentials/paired (3.77s)
+    --- PASS: TestReviewAlphaReuseInvalidatesSixLegacyCredentials/unpaired (3.95s)
+    --- PASS: TestReviewAlphaReuseInvalidatesSixLegacyCredentials/manual (6.00s)
+=== RUN   TestReviewDedupLegacyAboveCapConvergesOnReauthorization
+--- PASS: TestReviewDedupLegacyAboveCapConvergesOnReauthorization (3.90s)
+=== RUN   TestReviewDedupGroupExpiryWhileWaitingForPrincipalLock
+--- PASS: TestReviewDedupGroupExpiryWhileWaitingForPrincipalLock (3.90s)
+=== RUN   TestReviewDedupFreshTokenAfterActualRowLock
+=== RUN   TestReviewDedupFreshTokenAfterActualRowLock/revoked
+=== RUN   TestReviewDedupFreshTokenAfterActualRowLock/expired
+--- PASS: TestReviewDedupFreshTokenAfterActualRowLock (10.22s)
+    --- PASS: TestReviewDedupFreshTokenAfterActualRowLock/revoked (6.33s)
+    --- PASS: TestReviewDedupFreshTokenAfterActualRowLock/expired (3.89s)
+=== RUN   TestReviewDedupGroupExpiryWhileWaitingForSeatRow
+--- PASS: TestReviewDedupGroupExpiryWhileWaitingForSeatRow (3.77s)
+=== RUN   TestReviewDedupDistinctAuthenticatedClientsShareSingleLease
+--- PASS: TestReviewDedupDistinctAuthenticatedClientsShareSingleLease (4.49s)
+=== RUN   TestDedupCrossingReuseLocksAGsInCanonicalOrder
+--- PASS: TestDedupCrossingReuseLocksAGsInCanonicalOrder (5.15s)
+=== RUN   TestDedupDissolvedGroupNotReusedAfterSeatRowLockWait
+--- PASS: TestDedupDissolvedGroupNotReusedAfterSeatRowLockWait (3.92s)
+=== RUN   TestDedupG1SamePrincipalSameTargetReusesSeatPG
+--- PASS: TestDedupG1SamePrincipalSameTargetReusesSeatPG (3.78s)
+=== RUN   TestDedupG2DifferentTargetNewSeatPG
+--- PASS: TestDedupG2DifferentTargetNewSeatPG (6.53s)
+=== RUN   TestDedupG3DifferentPrincipalNotMergedPG
+--- PASS: TestDedupG3DifferentPrincipalNotMergedPG (3.93s)
+=== RUN   TestDedupG4RevokedSeatNewBuildPG
+--- PASS: TestDedupG4RevokedSeatNewBuildPG (3.80s)
+=== RUN   TestDedupG5DissolvedNoOrdinaryNewBuildPG
+--- PASS: TestDedupG5DissolvedNoOrdinaryNewBuildPG (5.86s)
+=== RUN   TestDedupG6ExpiredNoOrdinaryNewBuildPG
+--- PASS: TestDedupG6ExpiredNoOrdinaryNewBuildPG (4.16s)
+=== RUN   TestDedupG7DissolvedWithOrdinaryReusesNoTouchPG
+--- PASS: TestDedupG7DissolvedWithOrdinaryReusesNoTouchPG (3.82s)
+=== RUN   TestDedupG8AutomaticTimestampShortNamesReusePG
+--- PASS: TestDedupG8AutomaticTimestampShortNamesReusePG (4.15s)
+=== RUN   TestDedupG9MultiCandidateDeterministicLoserUntouchedPG
+--- PASS: TestDedupG9MultiCandidateDeterministicLoserUntouchedPG (5.42s)
+=== RUN   TestDedupG10ConcurrentSingleSeatPG
+--- PASS: TestDedupG10ConcurrentSingleSeatPG (3.83s)
+=== RUN   TestDedupG11TargetSameNameNewIDNewSeatPG
+--- PASS: TestDedupG11TargetSameNameNewIDNewSeatPG (3.81s)
+=== RUN   TestDedupG12ManualRestoreAndUnpairedMultiLivePG
+--- PASS: TestDedupG12ManualRestoreAndUnpairedMultiLivePG (9.97s)
+=== RUN   TestDedupG13CopyPreferencePreservedPG
+--- PASS: TestDedupG13CopyPreferencePreservedPG (24.10s)
+=== RUN   TestDedupG14MigrationIdempotentIndexPG
+--- PASS: TestDedupG14MigrationIdempotentIndexPG (16.47s)
+=== RUN   TestDedupG15TwoClientsShareInboxLeasePG
+--- PASS: TestDedupG15TwoClientsShareInboxLeasePG (16.08s)
+=== RUN   TestDedupG16AlphaReauthSingleValidCredentialPG
+--- PASS: TestDedupG16AlphaReauthSingleValidCredentialPG (9.48s)
+=== RUN   TestDedupG17RevokeAllLiveTokensPG
+--- PASS: TestDedupG17RevokeAllLiveTokensPG (12.55s)
+=== RUN   TestDedupG18ConcurrentAlphaGenerationsSerialPG
+--- PASS: TestDedupG18ConcurrentAlphaGenerationsSerialPG (11.54s)
+=== RUN   TestDedupG19UnpairedReusePreservesOrdinaryAndPreferencePG
+--- PASS: TestDedupG19UnpairedReusePreservesOrdinaryAndPreferencePG (16.89s)
+=== RUN   TestDedupG20ReuseKeepsAcceptedBindingNoBorrowPG
+--- PASS: TestDedupG20ReuseKeepsAcceptedBindingNoBorrowPG (14.58s)
+=== RUN   TestDedupG21TransactionFailureZeroRevocationPG
+=== RUN   TestDedupG21TransactionFailureZeroRevocationPG/paired
+=== RUN   TestDedupG21TransactionFailureZeroRevocationPG/unpaired
+=== RUN   TestDedupG21TransactionFailureZeroRevocationPG/restore
+--- PASS: TestDedupG21TransactionFailureZeroRevocationPG (12.04s)
+    --- PASS: TestDedupG21TransactionFailureZeroRevocationPG/paired (0.06s)
+    --- PASS: TestDedupG21TransactionFailureZeroRevocationPG/unpaired (0.11s)
+    --- PASS: TestDedupG21TransactionFailureZeroRevocationPG/restore (0.06s)
+=== RUN   TestDedupG22RecheckRevocationFreshRejectsPG
+--- PASS: TestDedupG22RecheckRevocationFreshRejectsPG (12.36s)
+=== RUN   TestDedupG23NoGroupDenyAndCrossClientReusePG
+--- PASS: TestDedupG23NoGroupDenyAndCrossClientReusePG (13.06s)
+=== RUN   TestDedupG24PolicyFailureRollsBackGenerationPG
+--- PASS: TestDedupG24PolicyFailureRollsBackGenerationPG (11.52s)
+=== RUN   TestDedupG25ManualRestoreTargetlessPolicyContractPG
+--- PASS: TestDedupG25ManualRestoreTargetlessPolicyContractPG (11.43s)
+=== RUN   TestExternalGroupsReauthenticationAndLegacySelectionPG
+--- PASS: TestExternalGroupsReauthenticationAndLegacySelectionPG (11.99s)
+=== RUN   TestExternalGroupsExpiredTokenReauthPreservesIdentityAndPairDeadlinePG
+--- PASS: TestExternalGroupsExpiredTokenReauthPreservesIdentityAndPairDeadlinePG (15.01s)
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials/paired
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials/unpaired
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials/manual
+--- PASS: TestReviewAlphaReuseInvalidatesSixLegacyCredentials (55.16s)
+    --- PASS: TestReviewAlphaReuseInvalidatesSixLegacyCredentials/paired (22.84s)
+    --- PASS: TestReviewAlphaReuseInvalidatesSixLegacyCredentials/unpaired (16.41s)
+    --- PASS: TestReviewAlphaReuseInvalidatesSixLegacyCredentials/manual (15.92s)
+=== RUN   TestReviewDedupLegacyAboveCapConvergesOnReauthorization
+--- PASS: TestReviewDedupLegacyAboveCapConvergesOnReauthorization (12.80s)
+=== RUN   TestReviewDedupGroupExpiryWhileWaitingForPrincipalLock
+--- PASS: TestReviewDedupGroupExpiryWhileWaitingForPrincipalLock (14.89s)
+=== RUN   TestReviewDedupFreshTokenAfterActualRowLock
+=== RUN   TestReviewDedupFreshTokenAfterActualRowLock/revoked
+=== RUN   TestReviewDedupFreshTokenAfterActualRowLock/expired
+--- PASS: TestReviewDedupFreshTokenAfterActualRowLock (19.49s)
+    --- PASS: TestReviewDedupFreshTokenAfterActualRowLock/revoked (9.52s)
+    --- PASS: TestReviewDedupFreshTokenAfterActualRowLock/expired (9.97s)
+=== RUN   TestReviewDedupGroupExpiryWhileWaitingForSeatRow
+--- PASS: TestReviewDedupGroupExpiryWhileWaitingForSeatRow (21.93s)
+=== RUN   TestReviewDedupDistinctAuthenticatedClientsShareSingleLease
+--- PASS: TestReviewDedupDistinctAuthenticatedClientsShareSingleLease (22.56s)
+=== RUN   TestDedupCrossingReuseLocksAGsInCanonicalOrder
+--- PASS: TestDedupCrossingReuseLocksAGsInCanonicalOrder (13.78s)
+=== RUN   TestDedupDissolvedGroupNotReusedAfterSeatRowLockWait
+--- PASS: TestDedupDissolvedGroupNotReusedAfterSeatRowLockWait (10.94s)
+=== RUN   TestDedupG1SamePrincipalSameTargetReusesSeatPG
+--- PASS: TestDedupG1SamePrincipalSameTargetReusesSeatPG (11.47s)
+=== RUN   TestDedupG2DifferentTargetNewSeatPG
+--- PASS: TestDedupG2DifferentTargetNewSeatPG (14.19s)
+=== RUN   TestDedupG3DifferentPrincipalNotMergedPG
+--- PASS: TestDedupG3DifferentPrincipalNotMergedPG (10.52s)
+=== RUN   TestDedupG4RevokedSeatNewBuildPG
+--- PASS: TestDedupG4RevokedSeatNewBuildPG (12.64s)
+=== RUN   TestDedupG5DissolvedNoOrdinaryNewBuildPG
+--- PASS: TestDedupG5DissolvedNoOrdinaryNewBuildPG (18.64s)
+=== RUN   TestDedupG6ExpiredNoOrdinaryNewBuildPG
+--- PASS: TestDedupG6ExpiredNoOrdinaryNewBuildPG (21.95s)
+=== RUN   TestDedupG7DissolvedWithOrdinaryReusesNoTouchPG
+--- PASS: TestDedupG7DissolvedWithOrdinaryReusesNoTouchPG (13.53s)
+=== RUN   TestDedupG8AutomaticTimestampShortNamesReusePG
+--- PASS: TestDedupG8AutomaticTimestampShortNamesReusePG (10.76s)
+=== RUN   TestDedupG9MultiCandidateDeterministicLoserUntouchedPG
+--- PASS: TestDedupG9MultiCandidateDeterministicLoserUntouchedPG (11.60s)
+=== RUN   TestDedupG10ConcurrentSingleSeatPG
+--- PASS: TestDedupG10ConcurrentSingleSeatPG (11.17s)
+=== RUN   TestDedupG11TargetSameNameNewIDNewSeatPG
+--- PASS: TestDedupG11TargetSameNameNewIDNewSeatPG (11.00s)
+=== RUN   TestDedupG12ManualRestoreAndUnpairedMultiLivePG
+--- PASS: TestDedupG12ManualRestoreAndUnpairedMultiLivePG (10.97s)
+=== RUN   TestDedupG13CopyPreferencePreservedPG
+--- PASS: TestDedupG13CopyPreferencePreservedPG (14.52s)
+=== RUN   TestDedupG14MigrationIdempotentIndexPG
+--- PASS: TestDedupG14MigrationIdempotentIndexPG (14.52s)
+=== RUN   TestDedupG15TwoClientsShareInboxLeasePG
+--- PASS: TestDedupG15TwoClientsShareInboxLeasePG (11.18s)
+=== RUN   TestDedupG16AlphaReauthSingleValidCredentialPG
+--- PASS: TestDedupG16AlphaReauthSingleValidCredentialPG (10.60s)
+=== RUN   TestDedupG17RevokeAllLiveTokensPG
+--- PASS: TestDedupG17RevokeAllLiveTokensPG (10.90s)
+=== RUN   TestDedupG18ConcurrentAlphaGenerationsSerialPG
+--- PASS: TestDedupG18ConcurrentAlphaGenerationsSerialPG (11.18s)
+=== RUN   TestDedupG19UnpairedReusePreservesOrdinaryAndPreferencePG
+--- PASS: TestDedupG19UnpairedReusePreservesOrdinaryAndPreferencePG (10.34s)
+=== RUN   TestDedupG20ReuseKeepsAcceptedBindingNoBorrowPG
+--- PASS: TestDedupG20ReuseKeepsAcceptedBindingNoBorrowPG (13.41s)
+=== RUN   TestDedupG21TransactionFailureZeroRevocationPG
+=== RUN   TestDedupG21TransactionFailureZeroRevocationPG/paired
+=== RUN   TestDedupG21TransactionFailureZeroRevocationPG/unpaired
+=== RUN   TestDedupG21TransactionFailureZeroRevocationPG/restore
+--- PASS: TestDedupG21TransactionFailureZeroRevocationPG (14.45s)
+    --- PASS: TestDedupG21TransactionFailureZeroRevocationPG/paired (0.09s)
+    --- PASS: TestDedupG21TransactionFailureZeroRevocationPG/unpaired (0.06s)
+    --- PASS: TestDedupG21TransactionFailureZeroRevocationPG/restore (0.06s)
+=== RUN   TestDedupG22RecheckRevocationFreshRejectsPG
+--- PASS: TestDedupG22RecheckRevocationFreshRejectsPG (11.27s)
+=== RUN   TestDedupG23NoGroupDenyAndCrossClientReusePG
+--- PASS: TestDedupG23NoGroupDenyAndCrossClientReusePG (11.90s)
+=== RUN   TestDedupG24PolicyFailureRollsBackGenerationPG
+--- PASS: TestDedupG24PolicyFailureRollsBackGenerationPG (10.34s)
+=== RUN   TestDedupG25ManualRestoreTargetlessPolicyContractPG
+--- PASS: TestDedupG25ManualRestoreTargetlessPolicyContractPG (9.23s)
+=== RUN   TestExternalGroupsReauthenticationAndLegacySelectionPG
+--- PASS: TestExternalGroupsReauthenticationAndLegacySelectionPG (11.79s)
+=== RUN   TestExternalGroupsExpiredTokenReauthPreservesIdentityAndPairDeadlinePG
+--- PASS: TestExternalGroupsExpiredTokenReauthPreservesIdentityAndPairDeadlinePG (9.89s)
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials/paired
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials/unpaired
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials/manual
+--- PASS: TestReviewAlphaReuseInvalidatesSixLegacyCredentials (39.05s)
+    --- PASS: TestReviewAlphaReuseInvalidatesSixLegacyCredentials/paired (12.41s)
+    --- PASS: TestReviewAlphaReuseInvalidatesSixLegacyCredentials/unpaired (11.80s)
+    --- PASS: TestReviewAlphaReuseInvalidatesSixLegacyCredentials/manual (14.84s)
+=== RUN   TestReviewDedupLegacyAboveCapConvergesOnReauthorization
+--- PASS: TestReviewDedupLegacyAboveCapConvergesOnReauthorization (13.67s)
+=== RUN   TestReviewDedupGroupExpiryWhileWaitingForPrincipalLock
+--- PASS: TestReviewDedupGroupExpiryWhileWaitingForPrincipalLock (14.93s)
+=== RUN   TestReviewDedupFreshTokenAfterActualRowLock
+=== RUN   TestReviewDedupFreshTokenAfterActualRowLock/revoked
+=== RUN   TestReviewDedupFreshTokenAfterActualRowLock/expired
+--- PASS: TestReviewDedupFreshTokenAfterActualRowLock (21.08s)
+    --- PASS: TestReviewDedupFreshTokenAfterActualRowLock/revoked (11.25s)
+    --- PASS: TestReviewDedupFreshTokenAfterActualRowLock/expired (9.82s)
+=== RUN   TestReviewDedupGroupExpiryWhileWaitingForSeatRow
+--- PASS: TestReviewDedupGroupExpiryWhileWaitingForSeatRow (11.29s)
+=== RUN   TestReviewDedupDistinctAuthenticatedClientsShareSingleLease
+--- PASS: TestReviewDedupDistinctAuthenticatedClientsShareSingleLease (5.66s)
+=== RUN   TestDedupCrossingReuseLocksAGsInCanonicalOrder
+--- PASS: TestDedupCrossingReuseLocksAGsInCanonicalOrder (4.33s)
+=== RUN   TestDedupDissolvedGroupNotReusedAfterSeatRowLockWait
+--- PASS: TestDedupDissolvedGroupNotReusedAfterSeatRowLockWait (3.86s)
+=== RUN   TestDedupG1SamePrincipalSameTargetReusesSeatPG
+--- PASS: TestDedupG1SamePrincipalSameTargetReusesSeatPG (4.29s)
+=== RUN   TestDedupG2DifferentTargetNewSeatPG
+--- PASS: TestDedupG2DifferentTargetNewSeatPG (5.38s)
+=== RUN   TestDedupG3DifferentPrincipalNotMergedPG
+--- PASS: TestDedupG3DifferentPrincipalNotMergedPG (3.85s)
+=== RUN   TestDedupG4RevokedSeatNewBuildPG
+--- PASS: TestDedupG4RevokedSeatNewBuildPG (3.84s)
+=== RUN   TestDedupG5DissolvedNoOrdinaryNewBuildPG
+--- PASS: TestDedupG5DissolvedNoOrdinaryNewBuildPG (5.54s)
+=== RUN   TestDedupG6ExpiredNoOrdinaryNewBuildPG
+--- PASS: TestDedupG6ExpiredNoOrdinaryNewBuildPG (3.96s)
+=== RUN   TestDedupG7DissolvedWithOrdinaryReusesNoTouchPG
+--- PASS: TestDedupG7DissolvedWithOrdinaryReusesNoTouchPG (3.74s)
+=== RUN   TestDedupG8AutomaticTimestampShortNamesReusePG
+--- PASS: TestDedupG8AutomaticTimestampShortNamesReusePG (4.32s)
+=== RUN   TestDedupG9MultiCandidateDeterministicLoserUntouchedPG
+--- PASS: TestDedupG9MultiCandidateDeterministicLoserUntouchedPG (5.25s)
+=== RUN   TestDedupG10ConcurrentSingleSeatPG
+--- PASS: TestDedupG10ConcurrentSingleSeatPG (3.82s)
+=== RUN   TestDedupG11TargetSameNameNewIDNewSeatPG
+--- PASS: TestDedupG11TargetSameNameNewIDNewSeatPG (3.87s)
+=== RUN   TestDedupG12ManualRestoreAndUnpairedMultiLivePG
+--- PASS: TestDedupG12ManualRestoreAndUnpairedMultiLivePG (5.97s)
+=== RUN   TestDedupG13CopyPreferencePreservedPG
+--- PASS: TestDedupG13CopyPreferencePreservedPG (3.75s)
+=== RUN   TestDedupG14MigrationIdempotentIndexPG
+--- PASS: TestDedupG14MigrationIdempotentIndexPG (3.70s)
+=== RUN   TestDedupG15TwoClientsShareInboxLeasePG
+--- PASS: TestDedupG15TwoClientsShareInboxLeasePG (4.56s)
+=== RUN   TestDedupG16AlphaReauthSingleValidCredentialPG
+--- PASS: TestDedupG16AlphaReauthSingleValidCredentialPG (6.17s)
+=== RUN   TestDedupG17RevokeAllLiveTokensPG
+--- PASS: TestDedupG17RevokeAllLiveTokensPG (3.81s)
+=== RUN   TestDedupG18ConcurrentAlphaGenerationsSerialPG
+--- PASS: TestDedupG18ConcurrentAlphaGenerationsSerialPG (4.06s)
+=== RUN   TestDedupG19UnpairedReusePreservesOrdinaryAndPreferencePG
+--- PASS: TestDedupG19UnpairedReusePreservesOrdinaryAndPreferencePG (5.86s)
+=== RUN   TestDedupG20ReuseKeepsAcceptedBindingNoBorrowPG
+--- PASS: TestDedupG20ReuseKeepsAcceptedBindingNoBorrowPG (3.79s)
+=== RUN   TestDedupG21TransactionFailureZeroRevocationPG
+=== RUN   TestDedupG21TransactionFailureZeroRevocationPG/paired
+=== RUN   TestDedupG21TransactionFailureZeroRevocationPG/unpaired
+=== RUN   TestDedupG21TransactionFailureZeroRevocationPG/restore
+--- PASS: TestDedupG21TransactionFailureZeroRevocationPG (3.97s)
+    --- PASS: TestDedupG21TransactionFailureZeroRevocationPG/paired (0.03s)
+    --- PASS: TestDedupG21TransactionFailureZeroRevocationPG/unpaired (0.02s)
+    --- PASS: TestDedupG21TransactionFailureZeroRevocationPG/restore (0.03s)
+=== RUN   TestDedupG22RecheckRevocationFreshRejectsPG
+--- PASS: TestDedupG22RecheckRevocationFreshRejectsPG (5.72s)
+=== RUN   TestDedupG23NoGroupDenyAndCrossClientReusePG
+--- PASS: TestDedupG23NoGroupDenyAndCrossClientReusePG (3.75s)
+=== RUN   TestDedupG24PolicyFailureRollsBackGenerationPG
+--- PASS: TestDedupG24PolicyFailureRollsBackGenerationPG (3.79s)
+=== RUN   TestDedupG25ManualRestoreTargetlessPolicyContractPG
+--- PASS: TestDedupG25ManualRestoreTargetlessPolicyContractPG (4.35s)
+=== RUN   TestExternalGroupsReauthenticationAndLegacySelectionPG
+--- PASS: TestExternalGroupsReauthenticationAndLegacySelectionPG (8.87s)
+=== RUN   TestExternalGroupsExpiredTokenReauthPreservesIdentityAndPairDeadlinePG
+--- PASS: TestExternalGroupsExpiredTokenReauthPreservesIdentityAndPairDeadlinePG (9.59s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/extseat	1066.257s

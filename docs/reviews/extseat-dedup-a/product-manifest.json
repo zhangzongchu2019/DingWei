@@ -3,8 +3,8 @@
   "branch": "qwen38mvb4/extseat-dedup-a",
   "baseline": "5248e813a11443f1f0a2948508337fd1e6ee5eec",
   "design_freeze": "09cabc5d4f9eb9fe3c1e17a1eaf85cf6d0cf4d16",
-  "product_commit": "3dedbcb2ae26a3ff9be1a31f5c8038b9a4ea49c4",
-  "test_commit": "f1fe69b9ed5788e1875bcd266684b8bf9079f0f8",
+  "product_commit": "e59820bed7a92fa63f167d6e2057910683ca59d8",
+  "test_commit": "d5974fc89e3da21fbb13464395f9f006a36bd107",
   "test_stabilize_commit": "13bcb49ce858c338f8e02e3936e17b831a4fe747",
   "products": [
     {
@@ -13,7 +13,7 @@
     },
     {
       "path": "internal/extseat/service.go",
-      "sha256": "0acd8b1430cc90ef37b0943dd370a09ac772b9379c93db3c8c4a907a989eee9a"
+      "sha256": "1efb245f827f1b91fe748758dae78f46aa7ff5905e02d5a56e53b6b0813cc801"
     },
     {
       "path": "internal/extwire/issuer.go",
@@ -72,6 +72,14 @@
     {
       "path": "internal/extseat/dedup_alpha_review_pg_test.go",
       "sha256": "4e7d1e0213307e03233e06e0848e27a1321c9a27d965a8fc5e58da3206fcc929"
+    },
+    {
+      "path": "internal/extseat/dedup_f3_pg_test.go",
+      "sha256": "701fa83f519f383b860721849a55e416d064505d58afa6cbb2a73bee294f53da"
+    },
+    {
+      "path": "internal/extseat/dedup_f3_lockorder_pg_test.go",
+      "sha256": "f7c678f21649816840502cc2bf339753ac7610c0265ce9253f0776d34e7ce90f"
     }
   ],
   "bing_delivery": {
@@ -96,5 +104,22 @@
     "cell": "TestDedupG25ManualRestoreTargetlessPolicyContractPG",
     "knife": "K15",
     "spec": "ESD-S023"
+  },
+  "f3_rework": {
+    "product": "e59820bed7a92fa63f167d6e2057910683ca59d8",
+    "test": "d5974fc89e3da21fbb13464395f9f006a36bd107",
+    "openspec": "92234bae97344ba19688a71958d7d59df43ee709",
+    "prior_product": "3dedbcb2ae26a3ff9be1a31f5c8038b9a4ea49c4",
+    "evidence_supplement": "885a9141ca1e6ec5485db8d0a6af775941e4928f",
+    "cells": [
+      "TestDedupDissolvedGroupNotReusedAfterSeatRowLockWait",
+      "TestDedupCrossingReuseLocksAGsInCanonicalOrder"
+    ],
+    "knives": [
+      "K16",
+      "K17"
+    ],
+    "spec": "ESD-S024",
+    "basis": "coder56 CHECKPOINT-F3 009118fe; leader 2026-11-20T07:5xZ dw-dlv_6ee45cd2 two addenda (canonical AG lock order + crossing cell; FOR UPDATE vs FOR SHARE rationale)"
   }
 }

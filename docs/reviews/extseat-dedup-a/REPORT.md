@@ -136,3 +136,35 @@
 - 长门（canonical 双 profile、m8 配对窗口、浏览器全量、03 试合 cmd 整包）按组长令由 coder56 终审对新冻结源一次跑，不拼旧读数；本源不冒称长门 PASS。原丙交件长门读数（§四～§六）仅对 69d7e626 有效。
 - 与 LIVE-TARGETS 交点：PolicyRecheck 钩子位置不变（applyReuseTokenPolicy 后、提交前）；G24 仍用 fail-closed 桩，真实 0116＋0117 组合留 r63 集成门（本席另件 live-targets-review 试合已证次序，见该件 §三）。
 - 发现一并入后对 LT 冻结 tip 3b657980 再试合一次（go build＋三发现格读数），随交件信报组长；LT 原格探针机制性失效（发现二）与迁移钉值（发现三）仍归 r63 集成者，不在本源修。
+
+## F3 返工（2026-11-20，coder56 CHECKPOINT-F3＋组长 07:5xZ 两点补充；检查点 2026-11-21T06:00Z）
+
+### F〇 依据与锚
+- 缺陷出处：review/coder56solzzc/dedup-a-review-20261120 tip 009118fe9eb096f5126fdec8f2292459ffff1a0e 之 CHECKPOINT-F3（真实持锁＋pg_stat_activity 探针）：pairedReuseCandidate 候选 SELECT `FOR UPDATE OF s,a,u` 只锁席位／Agent／属主行，JOIN 的 np_temp_group 快照不在 READ COMMITTED EPQ 重取范围；席位锁等待期间另一事务提交解散 ⇒ 陈旧 g.dissolved_at=NULL 致已解散配对被复用（违 ESD-002／S004）。F2 锁后重采样钟只挡到期、不挡解散。
+- 组长 07:5xZ 令（dw-dlv_6ee45cd29f54800d862f3cc68af63b69）方案准＋两点补充：①一个事务锁多个候选 AG 按主键固定顺序加锁＋「两席并发复用、候选集合交叉」count3 格；②复用路径不写 AG 行时 FOR UPDATE vs FOR SHARE 选型说理。两点均落，见 F一／F二。
+- 返工基：bd83e726（产品 3dedbcb2a）＋39 件证据补件 885a9141（只 docs，全新克隆 VERIFY rc0，已报组长 request_id 4ec5f0b29de8）。本节产品／测试提交只追加，旧锚不动。
+
+### F一 修复与选型
+- 修复（internal/extseat/service.go）：取得席位行锁并重采样钟后，候选 AG 去重按主键 code 升序，逐一以新语句 `SELECT dissolved_at,expires_at,generation FROM np_temp_group WHERE code=$1 FOR UPDATE` 重读并锁定（lockedGroupStateTx），再按候选优先级（last_seen_at DESC／created_at DESC／agent_id DESC）用新鲜值重判配对谓词；AG 行不存在则配对分支不成立、普通组分支另判。锁序 seat→AG：解散（tempgroup/console.go:127）、延期（tempgroup/service.go:136）、清扫（worker.go:14）均只锁 AG 不触 np_extseat，无环；固定 AG 升序使候选集合交叉的两个复用事务加锁次序全局一致（组长补点一）。
+- FOR UPDATE vs FOR SHARE（组长补点二，选 FOR UPDATE）：复用路径现不写 AG 行（applyReuseTokenPolicy 只写 np_extseat／np_extseat_token／audit_log；policyRecheck 只读钩子），FOR SHARE 亦挡解散且允许同 AG 并发复用。但全部 AG 写方均 FOR UPDATE，统一锁型消除同事务后续若写 AG 时的 SHARE→UPDATE 升级死锁面；同 ph 签发已被 pg_advisory_xact_lock(ph) 串行、AG 按主体建跨 ph 不共享，FOR SHARE 的并发收益在生产形状下为零。取更强且可单序陈述的 FOR UPDATE。
+- 交叉锁序格夹具披露：生产形状不存在跨 ph 共享 AG 的自然路径，TestDedupCrossingReuseLocksAGsInCanonicalOrder 以直接 SQL 插入构造交叉候选集（防御性钉值），函数级直调 pairedReuseCandidate（不经 IssueToken advisory 锁）；持锁者锁较小 AG，pg_stat_activity 实观测两条 Lock 等待，FOR UPDATE NOWAIT 探针证较大 AG 未被先持，释放后两事务均按优先级复用成功。
+
+### F二 常驻格与判别力（真 PG strict，-p 1）
+- TestDedupDissolvedGroupNotReusedAfterSeatRowLockWait（移植复核探针为常驻格）：真实席位行锁持有＋pg_stat_activity Lock 等待观测＋解散持久写（UPDATE dissolved_at＋DELETE np_group）＋提交后读回再释放；断言新席 ID≠旧且不绑原 AG，失败文案 DEDUP_DISSOLVED_GROUP_REUSED_AFTER_SEAT_ROW_WAIT。
+- TestDedupCrossingReuseLocksAGsInCanonicalOrder：失败文案 DEDUP_AG_LOCK_ORDER_NOT_CANONICAL（NOWAIT 探针）／等待观测超时／优先级复用断言。
+- 修前红（bd83e726 原 service.go 换入，两格同跑）：解散格业务断言红（DEDUP_DISSOLVED_GROUP_REUSED_AFTER_SEAT_ROW_WAIT despite committed owner dissolve）；锁序格为等待超时红（原代码根本不锁 AG，无等待可观测——如实单列，其判别力由 K17 业务红证明）。原日志 evidence/rework-f3/f3-cells-prefix-red.log；修后单跑两格 PASS（f3-cells-fixed-single.log）；还原修复版 SHA 逐字节核同。
+- 刀 K16（谓词改用陈旧 JOIN 快照值）：build=0／red=1（token 命中）／sha_ok=True／green=0 ⇒ OK（evidence/rework-f3/knife-K16.log）。
+- 刀 K17（sort.Strings 换恒假比较器＝候选优先级锁序）：build=0／red=1（DEDUP_AG_LOCK_ORDER_NOT_CANONICAL 命中）／sha_ok=True／green=0 ⇒ OK（evidence/rework-f3/knife-K17.log）。
+
+### F三 门读数（SOURCE_COMMIT＝本节产品提交；工作树门 focused-head=885a9141ca1e6ec5485db8d0a6af775941e4928f＋focused-source-sha.txt 钉源；2026-11-20T08:08:39Z～2026-11-20T08:30:28Z；env -i＋HUB_TEST_PG_STRICT=1，-p 1）
+- F1 extseat 聚焦 count3（TestDedup｜TestReview｜GROUPS 两冻结格，含 F3 两新格）rc=0：顶层 105 PASS／0 FAIL／0 SKIP，含子项 129 PASS／0 FAIL／0 SKIP，1066.257s（evidence/rework-f3/focused-extseat-count3.log）。
+- F2 extshared 整包 count1 rc=0：顶层 11 PASS／0 FAIL／0 SKIP，含子项 11 PASS／0 FAIL／0 SKIP，0.007s（evidence/rework-f3/extshared-count1.log）。
+- F3 focused race（TestDedup｜TestReview，-race count1）rc=0：DATA RACE=0，顶层 33 PASS／0 FAIL／0 SKIP，238.354s（evidence/rework-f3/focused-race.log）。
+- openspec strict：change extseat-dedup-a rc0；--all 51 passed 0 failed（evidence/rework-f3/openspec-strict-change-f3.log／openspec-strict-all-f3.log）。
+- 长门沿 rework 口径（R三）：canonical、m8 配对、浏览器全量、03 试合由 coder56 终审对新冻结源一次跑，本源不冒称长门 PASS。
+
+### F四 披露
+- 交叉锁序格为防御性夹具（跨 ph 共享 AG 直接 SQL 构造、函数级直调），不冒称生产自然形状；其价值在钉死「候选 AG 升序加锁」 invariant，K17 证判别力。
+- 修前锁序格红为等待超时红而非断言红（原代码无 AG 锁语句），与解散格的业务红分列，不混计。
+- F3 只改 pairedReuseCandidate 与其新 helper；unpaired／手选恢复两路不经候选 AG JOIN，不受影响（聚焦 count3 含 G1／G12／G21／G24／G25 全族复核）。
+- 39 件证据补件（885a9141）与本节分提交；.gitignore 第 44 行 *.log 挡日志，本节 evidence/rework-f3 各 .log 亦 git add -f 原样入 Git。
