@@ -3,6 +3,7 @@ package extseat
 import (
 	"context"
 	"errors"
+	"fmt"
 	"os"
 	"testing"
 
@@ -54,7 +55,7 @@ func TestLiveTargetsRealSeatIssuanceTransactionAndRestorePG(t *testing.T) {
 				return err
 			}
 			if generation != seat.AuthGeneration+1 || tokens != 2 {
-				t.Fatalf("LT_DD_POLICY_AFTER_TENTATIVE_REUSE: generation=%d want=%d tokens=%d want2", generation, seat.AuthGeneration+1, tokens)
+				return fmt.Errorf("LT_DD_POLICY_AFTER_TENTATIVE_REUSE: generation=%d want=%d tokens=%d want2", generation, seat.AuthGeneration+1, tokens)
 			}
 			tentativeReuseSeen = true
 		}
