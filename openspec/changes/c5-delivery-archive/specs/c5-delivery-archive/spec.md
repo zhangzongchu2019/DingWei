@@ -11,6 +11,10 @@
 - **WHEN** 行 created_at 等于或晚于截止时刻，或 state 为 queued／sent／processed／dead／cancelled／legacy_received／capability_pending
 - **THEN** 该行不被归档，任何列不变
 
+#### Scenario: C5A-S002b 纳秒级边界精确比较
+- **WHEN** created_at 与 cutoff 为 RFC3339Nano 可变小数位文本（整秒对小数秒、省尾零、相差 1ns、严格相等）
+- **THEN** 候选清单与 apply 均按真实时间先后判定（等于或晚于 cutoff 不归档、早于 cutoff 归档），不归档行整行不变；MUST NOT 以 TEXT 字典序、毫秒或浮点舍入代替纳秒级比较
+
 ### Requirement: C5A-002 运维幂等执行（CLI 为主）
 系统 SHALL 以 workpulse delivery-archive CLI 为运维执行面（--operator 必填、按席 --seat／--cutoff／--source，缺省 dry-run、--apply 执行），直接开应用库、与运行中 Hub 经 WAL＋busy_timeout 共存。dry-run MUST 先出该席清单与计数（含 endpoint version、cutoff、来源）；apply MUST 带 --expected-total，不符即中止零变更，≤500 行分批短事务，重复 apply 归档 0 行，每次写审计（operator、batch、cutoff／来源／endpoint version／计数）。cutoff SHALL 为该席升级 0.2.3.41 后首次连接时刻；输入校验、资格门（未升级席不执行）与来源复核见 C5A-S011／S012，违规该席 fail-closed 拒绝。Console 面板留后续片。
 
