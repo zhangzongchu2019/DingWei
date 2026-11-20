@@ -1,7 +1,7 @@
-3a840474a154c2f9feef898bcf409aa2b7434fe976d7ce5a1193daa1a2a6eb62  ./REPORT.md
+2fc1748553b35bafe31dedf9ec90f3a0c47ab8dff389158ecf7abb82d334360b  ./REPORT.md
 8d1cbdff29a0540643ec2f14da8c97719f9f9abb18d6891a41d81f75d70a75d9  ./ROLLBACK.md
 f306a33c32b83c7085898d0dd8e06065e87ddc221691953c8b128f90ca463449  ./VERIFY.py
-bde21fdd2f3742431f9a5de0f1bb4bf18aae1e299816783876c027cda12ba352  ./product-manifest.json
+f79d319b8aaa2732bb4fa4097d72c6ea3a5e8df165c9e825f6241ad6de120c87  ./product-manifest.json
 381ae26d33e9287a00e3516e7c98f1643255d899b341bd6a5988696dad471508  ./evidence/archive-suite-mutate-M1.log
 d5dde7952257f85cda52d121a165eeb24ea54110d75c6518a0d60b526117f28d  ./evidence/archive-suite-single-1.log
 d5dde7952257f85cda52d121a165eeb24ea54110d75c6518a0d60b526117f28d  ./evidence/archive-suite-single-2.log
@@ -70,6 +70,9 @@ bc9890b49a55806e785c37e6cc5bdc7da4104200868d4260aa23df036b2726ce  ./evidence/c5c
 2320f3ac6507be17f6c6878964b8fd66b8e7cc70312aa4f07db4bde868ce8928  ./evidence/c5c1-workpulse-full-retry.log
 9f1d62aa32e66edc0b8bb9e2f329589573e4d27d71918322d40c5207941aee56  ./evidence/c5c1-workpulse-full-skip-v1-intermediate.log
 22f1fdb76f9d3b5ba16be7ce1eca024b7e02c83a5dca1c58401e3dae26e4796d  ./evidence/c5c1-workpulse-full-timeout.log
+4e522344fdc9a890e627eb587368cc581792df19b6981e28e67828fb639b7397  ./evidence/c5c2-cli-focus-count3.log
+be5f3a6430a64d9b3023ea3f6771f261168d6fdca3778e7ecb2825c155098fe5  ./evidence/c5c2-repo-boundary-gate.log
+b0c07018ab20728d6ad72f2dec921271edd195ac11da75472aef51e01268cd41  ./evidence/c5c2-store-focus-count3.log
 4e0091d0e5ed3d12e9b40e087a20d38f83cb1f5fb624cbf73b259c2e9fe8975b  ./evidence/cmd-archive-count3.log
 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ./evidence/cmd-archive-count3.rc
 0bdc7362350e4859bd4c4ecc34da390322e95ccf7162c61c7aada5976f85d3c9  ./evidence/cutoff-read-method-survey.md

@@ -1,0 +1,32 @@
+=== RUN   TestDeliveryArchiveDryRunReportsUnparseable
+--- PASS: TestDeliveryArchiveDryRunReportsUnparseable (0.37s)
+=== RUN   TestDeliveryArchiveRequiresOperator
+--- PASS: TestDeliveryArchiveRequiresOperator (0.42s)
+=== RUN   TestDeliveryArchiveEligibilityAndSourceVerification
+--- PASS: TestDeliveryArchiveEligibilityAndSourceVerification (0.95s)
+=== RUN   TestDeliveryArchiveDryRunApplyGuardAndIdempotence
+--- PASS: TestDeliveryArchiveDryRunApplyGuardAndIdempotence (0.37s)
+=== RUN   TestDeliveryArchiveOpsHostRecordSource
+--- PASS: TestDeliveryArchiveOpsHostRecordSource (0.47s)
+=== RUN   TestDeliveryArchiveDryRunReportsUnparseable
+--- PASS: TestDeliveryArchiveDryRunReportsUnparseable (0.33s)
+=== RUN   TestDeliveryArchiveRequiresOperator
+--- PASS: TestDeliveryArchiveRequiresOperator (0.44s)
+=== RUN   TestDeliveryArchiveEligibilityAndSourceVerification
+--- PASS: TestDeliveryArchiveEligibilityAndSourceVerification (0.86s)
+=== RUN   TestDeliveryArchiveDryRunApplyGuardAndIdempotence
+--- PASS: TestDeliveryArchiveDryRunApplyGuardAndIdempotence (0.39s)
+=== RUN   TestDeliveryArchiveOpsHostRecordSource
+--- PASS: TestDeliveryArchiveOpsHostRecordSource (0.47s)
+=== RUN   TestDeliveryArchiveDryRunReportsUnparseable
+--- PASS: TestDeliveryArchiveDryRunReportsUnparseable (0.27s)
+=== RUN   TestDeliveryArchiveRequiresOperator
+--- PASS: TestDeliveryArchiveRequiresOperator (0.24s)
+=== RUN   TestDeliveryArchiveEligibilityAndSourceVerification
+--- PASS: TestDeliveryArchiveEligibilityAndSourceVerification (1.22s)
+=== RUN   TestDeliveryArchiveDryRunApplyGuardAndIdempotence
+--- PASS: TestDeliveryArchiveDryRunApplyGuardAndIdempotence (0.27s)
+=== RUN   TestDeliveryArchiveOpsHostRecordSource
+--- PASS: TestDeliveryArchiveOpsHostRecordSource (0.37s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/cmd/workpulse	7.480s

@@ -124,3 +124,21 @@
 ### 提交与边界
 
 只追加提交链：v1（秒前缀超集方案，组长补点前）产品 0ba8258d2e4a83687d63d2cbdc4eec8893939455→测试 015cf159cb33445518b4950bd1714e22a64c05ba→openspec 2028e48ad8f30e6b1c3ea241e3b57319d4f98b97，保留为中间历史；终版（组长 13:0xZ 补两点后）产品 72a9cd3f059ed4de1d5d65bfcd2ed9a7e0344ccf（session_delivery_archive.go＋delivery_archive_cli.go）→测试 4e55bc672c804d8109f99077a3a93e0e445972d6（store＋CLI 两测试件）→openspec a6de8e8e4b89996039f1b28e076eb0d8ad7729f2（design 终版机制＋tasks T-11）→本 docs 提交（REPORT 追记＋证据＋manifest＋SHA256SUMS）。manifest 产品/测试 SHA 按终版 Git 对象更新；旧冻结锚 91e0eb649/9816df8e4 与旧证据保留历史不抹除。修前红因果对照（c5c1-prefix-red.log）系 v1 测试面对冻结产品件所跑（边界语义与终版相同；终版新增计数 API 为新增面，冻结源无此 API、不可编译对照，如实披露）。未推 main、未部署、未执行任何现网归档；期限 2026-11-23T06:00Z。
+
+## C5-C2 追记（2026-11-20T14:2xZ，仅测试；组长令 dw-dlv_48931f9b，期限 2026-11-22T06:00Z）
+
+### 缺陷与修法
+
+复核方在 7ceae36c7 上跑 canonical rc1，红在首个 repo-boundary-gate：cmd/workpulse/delivery_archive_cli_test.go 的 TestDeliveryArchiveDryRunReportsUnparseable 用 sql.Open("sqlite", …) 直连库文件注入畸形 created_at 行，令「仓储包外建库」计数 5→6，该文件无例外。修法照仓内既有探针做法（migrate_refuse_test.go ledgerProbeExec 模式）：改走 internal/repo 受控 Pool——repo.OpenSQLite(f.ctx, f.dbPath)＋repo.NewAccessCtx("test", "delivery-archive")＋pool.Exec 执行同一条 INSERT，用后 Close；删除 database/sql 导入。不放宽闸、不加例外清单、不动基线；畸形行注入语义与全部 unparseable/C5_CUTOFF 断言逐字保留（仅建库路径与 Exec 调用形变化，7 加 3 删）。
+
+### 门读数（组长要求 3）
+
+- scripts/repo-boundary-gate.sh：rc0，建库 5（回基线）·逃逸 1（既有 board.go:84，持平未回升）；债/SystemCtx 各键持平（evidence/c5c2-repo-boundary-gate.log）。
+- cmd/workpulse -run DeliveryArchive -count=3：rc0，5 顶层×3＝15 PASS／0 FAIL（含 TestDeliveryArchiveDryRunReportsUnparseable 3/3；evidence/c5c2-cli-focus-count3.log）。
+- internal/store -run TestDeliveryArchive -count=3：rc0，21 顶层＋24 子格＝45 PASS／0 FAIL（evidence/c5c2-store-focus-count3.log）。
+- 产品文件 SHA 不变：session_delivery_archive.go c3d13940b95287c1290dd36c94ad1c703e52c0663ed680b005f2b1c0d1691742／delivery_archive_cli.go 5419ad3fb5223bbc9a7daad1c8309d909a560ba8fd6dca45a2b5f9572f2adfc4（与 C5-C1 终版逐字同）；store 测试件亦未动。复核方已跑的产品长门读数按组长令保留；canonical 由复核方在新锚完整重跑，本席不冒称。
+- 全新克隆 VERIFY：C5C2_VERIFY_READING。
+
+### 提交与边界
+
+只追加：测试 58db3c672f71b453858d13c9c44ebaa717d5351c（仅 delivery_archive_cli_test.go 一件）→本 docs 提交（追记＋3 件证据＋manifest 测试 SHA/test_commit 更新＋SHA256SUMS）。C5 分支按组长令为此解冻一次，交件后再冻结候复核。未动产品/闸/例外清单/基线，未推 main、未部署。
