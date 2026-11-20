@@ -1,0 +1,7 @@
+Must-red mutation against final source anchor 159a94063373c8a7f082ba9978360f62d1681a76:
+- Removed the partial-turn identity mismatch guard in amrProcessor.ingestWithSourceAgentID.
+- Removed sourceAgentID assignment from first amrTurn creation.
+- Changed route-job identity from t.sourceAgentID back to the terminal event sourceAgentID.
+- Targeted permanent test: TestN6B6PartialTurnIdentityChangeBeforeQueueDoesNotRebind.
+- Expected business failure observed: replacement B History contained the failure notice (got=1 want=0).
+- Restored internal/m8/amr.go byte-for-byte to its final-source copy; cmp returned 0.

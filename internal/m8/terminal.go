@@ -628,7 +628,10 @@ func (h *Hub) handleSessionEventEnvelopeContext(ctx context.Context, c *sessionC
 	h.publishSessionEvent(c.keyID, c.sessionName, sanitized)
 	h.convergeAdmissionUnknownAfterTurn(c.keyID, c.sessionName, sanitized)
 	if h.amr != nil {
-		h.amr.ingest(c.keyID, c.sessionName, sanitized)
+		// metricsAgentID is bound to this credential-authenticated connection.
+		// Freeze it at event ingress so the background AMR worker never has to
+		// resolve a possibly re-enrolled same-name endpoint later.
+		h.amr.ingestWithSourceAgentID(c.keyID, c.sessionName, c.metricsAgentID, sanitized)
 	}
 	// R-V2-0103：view 提及转来的那一轮，回合结束时把回复只读显示到发起页（不投递、不进 AMR）。
 	h.mentionMirror.observe(c.keyID, c.sessionName, sanitized)

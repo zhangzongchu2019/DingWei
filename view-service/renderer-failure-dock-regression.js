@@ -44,6 +44,7 @@ const fixture = JSON.parse(fixtureRaw);
       dockHidden: workspaceDock.hidden,
       unread: workspaceDockUnread.hidden ? '' : workspaceDockUnread.textContent,
       toasts: Array.from(document.querySelectorAll('.toast')).map(n => n.textContent),
+      n6Notice: document.querySelector('#n6FailureNoticeRegion .n6-failure-notice')?.textContent || '',
     }));
 
     // 腿一 · 装置自证:一开始看板是空的、隐藏的,正文区也是空的。
@@ -66,7 +67,27 @@ const fixture = JSON.parse(fixtureRaw);
       assert.ok(s.dockText.includes('#beta'), `看板卡应带目标写法,实为 ${JSON.stringify(s.dockText)}`);
       assert.strictEqual(s.dockHidden, false, '出现错误后看板入口必须出现(T-054)');
       assert.strictEqual(s.unread, '1', `未读角标应为 1,实为 ${JSON.stringify(s.unread)}`);
-      assert.ok(s.toasts.some(t => t.includes('目标会话无法补全')), `应有错误 toast,实为 ${JSON.stringify(s.toasts)}`);
+      assert.ok(s.n6Notice.includes('投递失败通知') && s.n6Notice.includes('dlv-golden'),
+        `N-6 应弹出带原通知/投递关联的可关闭提示,实为 ${JSON.stringify(s.n6Notice)}`);
+    });
+
+    // N-6 提示关闭状态按 stable message_id 持久化；同页重放、刷新后 history 重放均不再弹。
+    await page.evaluate(raw => handleIncomingEvent(JSON.parse(raw)), fixtureRaw);
+    await page.locator('#n6FailureNoticeRegion button').click();
+    await page.waitForTimeout(80);
+    await checks.check('N-6 关闭按 notice ID 去重，重复实时事件不再弹', async () => {
+      assert.strictEqual(await page.locator('#n6FailureNoticeRegion .n6-failure-notice').count(), 0);
+      const keys = await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('dw:n6-failure-dismissed:v1:')));
+      assert.strictEqual(keys.length, 1, `关闭状态应落在 localStorage，实为 ${JSON.stringify(keys)}`);
+    });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(100);
+    await page.evaluate(() => { clearInterval(statusTimer); resetConversation(); finishTimelineReplay(false); });
+    await page.evaluate(raw => handleIncomingEvent(JSON.parse(raw)), fixtureRaw);
+    await page.waitForTimeout(100);
+    await checks.check('刷新后 history 重放同一 notice ID 不重复弹', async () => {
+      assert.strictEqual(await page.locator('#n6FailureNoticeRegion .n6-failure-notice').count(), 0,
+        '刷新后的同一通知仍弹出，跨刷新去重失效');
     });
 
     // 腿三 · 🔴 渲染器侧阳性对照:同一个事件**只加一个 delivery_id** ⇒ 不再进看板。
@@ -83,6 +104,6 @@ const fixture = JSON.parse(fixtureRaw);
     });
 
     checks.finish();
-    console.log('failure-dock regression: ALL PASS (3/3)');
+    console.log('failure-dock regression: ALL PASS (5/5)');
   } finally { if (browser) await browser.close(); await server.close(); }
 })().catch(finishRegression);

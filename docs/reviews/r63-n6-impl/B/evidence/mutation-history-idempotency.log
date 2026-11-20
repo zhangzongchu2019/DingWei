@@ -1,0 +1,7 @@
+2026/11/19 20:54:27 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/19 20:54:27 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+--- FAIL: TestN6FailureNoticeHistoryAppendRetryAndStableLiveEvent (0.20s)
+    n6_failure_notice_history_test.go:126: constraint failed: UNIQUE constraint failed: session_history_event.event_id (2067)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.209s
+FAIL

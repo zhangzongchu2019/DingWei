@@ -1,0 +1,43 @@
+--- /tmp/n6-b6-mutation/amr.go.final-source	2026-11-20 00:38:11.541010123 -0800
++++ internal/m8/amr.go	2026-11-20 00:38:11.560655454 -0800
+@@ -422,21 +422,7 @@
+ 		return
+ 	}
+ 	t := p.turns[key]
+-	if t != nil && t.sourceAgentID != sourceAgentID {
+-		// A delivery/turn may span multiple WS events, but its authenticated
+-		// principal is fixed by the first admitted event. Do not let a same-name
+-		// replacement complete or inherit another Agent's buffered text.
+-		delete(p.turns, key)
+-		p.setCompletedLocked(key, now)
+-		p.capCompletedLocked()
+-		p.stats.eventsRejected++
+-		p.stats.failed++
+-		p.stats.partialTurnIdentityRejected++
+-		rejected := p.stats.partialTurnIdentityRejected
+-		p.mu.Unlock()
+-		log.Printf("amr decision=ignored reason=partial_turn_identity_mismatch rejected=%d delivery_id=%s turn_id=%s", rejected, ev.DeliveryID, ev.TurnID)
+-		return
+-	}
++
+ 	if t == nil {
+ 		p.evictOldestForSessionLocked(keyID, sessionName, now)
+ 		if p.activeForSessionLocked(keyID, sessionName) >= p.maxTurns {
+@@ -445,7 +431,7 @@
+ 			log.Printf("amr decision=failed reason=turn_capacity")
+ 			return
+ 		}
+-		t = &amrTurn{sourceAgentID: sourceAgentID, updated: now, started: now, ttl: p.turnTTLFor(keyID, sessionName)}
++		t = &amrTurn{updated: now, started: now, ttl: p.turnTTLFor(keyID, sessionName)}
+ 		p.turns[key] = t
+ 		p.stats.opened++
+ 	}
+@@ -502,7 +488,7 @@
+ 		body = amrTruncatedBody(body, p.routeBodyMax)
+ 	}
+ 	select {
+-	case p.queue <- amrRouteJob{key: key, body: body, sourceAgentID: t.sourceAgentID, systemNotification: t.systemNotification}:
++	case p.queue <- amrRouteJob{key: key, body: body, sourceAgentID: sourceAgentID, systemNotification: t.systemNotification}:
+ 		p.stats.queued++
+ 		p.mu.Unlock()
+ 	default:

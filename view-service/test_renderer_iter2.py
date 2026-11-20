@@ -52,7 +52,7 @@ class RendererIter2ContractTest(unittest.TestCase):
     def test_error_toast_does_not_expand_dock_and_history_is_retained(self):
         text = (ROOT / "renderer-canary-sse.html").read_text()
         self.assertIn("function showErrorToast(text)", text)
-        self.assertIn("appendDockCard('activity', card);\n      if (!replayInProgress) showErrorToast(text);", text)
+        self.assertIn("appendDockCard('activity', card);\n      if (ev.data?.code === 'hub_failure_notice') {\n        showN6FailureNotice(ev);\n      } else if (!replayInProgress) {\n        showErrorToast(text);\n      }", text)
         self.assertIn("setDockExpanded(false);", text)
 
     def test_view_only_change_keeps_event_transport_out_of_scope(self):

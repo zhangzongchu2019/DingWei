@@ -4477,6 +4477,36 @@ func (h *Hub) routeToSession(ctx context.Context, keyID, sessionName string, env
 			deliveryID = r52RetryDeliveryID(retryOf)
 		}
 		route, _ := ctx.Value(subAgentDeliveryKey{}).(*subagent.DeliveryRoute)
+		// Capture the authenticated stable root identity at enqueue time. A later
+		// endpoint lookup by session name could bind a pending N-6 notice to a
+		// same-name re-enrollment after the original identity was revoked.
+		sourceAgentID := ""
+		if route != nil && route.From != nil {
+			sourceAgentID = route.From.RootID
+		}
+		if sourceAgentID == "" {
+			if sourceClient, _ := ctx.Value(subAgentClientKey{}).(*sessionClient); sourceClient != nil && sourceClient.metricsAgentID != "" {
+				if source, parseErr := parseAddress(env.From); parseErr == nil && source.Kind == addressSession && source.KeyID == sourceClient.keyID && source.SessionName == sourceClient.sessionName {
+					sourceAgentID = sourceClient.metricsAgentID
+				}
+			}
+		}
+		if sourceAgentID == "" {
+			if captured, ok := ctx.Value(amrRootSourceIdentityContextKey{}).(amrRootSourceIdentity); ok && captured.agentID != "" {
+				if source, parseErr := parseAddress(env.From); parseErr == nil && source.Kind == addressSession {
+					sourceKey, sourceSession := source.KeyID, source.SessionName
+					if key := metaString(env.Meta, "source_key_id"); key != "" {
+						sourceKey = key
+						if session := metaString(env.Meta, "source_session_name"); session != "" {
+							sourceSession = session
+						}
+					}
+					if sourceKey == captured.keyID && sourceSession == captured.sessionName {
+						sourceAgentID = captured.agentID
+					}
+				}
+			}
+		}
 		if route != nil {
 			deliveryID = subAgentRouteDeliveryID(env.ID+"\x00"+keyID+"\x00"+sessionName, *route)
 		}
@@ -4500,7 +4530,7 @@ func (h *Hub) routeToSession(ctx context.Context, keyID, sessionName string, env
 			h.unclaimEnvelope(subAgentClaimKey(env), sig)
 			return err
 		}
-		delivery := model.SessionDelivery{SubRoute: route, ID: deliveryID, KeyID: keyID, SessionName: sessionName, Envelope: string(payload), SourceMessageID: env.ID, SourceType: deliverySourceType(env), Provenance: provenanceJSON(env)}
+		delivery := model.SessionDelivery{SubRoute: route, SourceAgentID: sourceAgentID, ID: deliveryID, KeyID: keyID, SessionName: sessionName, Envelope: string(payload), SourceMessageID: env.ID, SourceType: deliverySourceType(env), Provenance: provenanceJSON(env)}
 		if capabilityPending {
 			delivery.State = capabilityPendingState
 			delivery.Provenance = capabilityPendingProvenance

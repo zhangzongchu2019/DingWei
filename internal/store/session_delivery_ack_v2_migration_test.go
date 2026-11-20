@@ -60,6 +60,12 @@ func TestSessionDeliveryACKV2MigrationPreservesHistoricalRowsAndUnknownSemantics
 		}
 	}
 	applyDeliveryACKMigration(t, db, ctx)
+	// The fixture deliberately stops at the ACK-v2 migration. Current readers
+	// also select the later N-6 identity column, so add its harmless defaulted
+	// shape here without turning this test into a migration-chain test.
+	if _, err := db.db.ExecContext(ctx, `ALTER TABLE session_delivery ADD COLUMN source_agent_id TEXT NOT NULL DEFAULT ''`); err != nil {
+		t.Fatal(err)
+	}
 	for _, state := range states {
 		d, err := db.GetSessionDelivery(ctx, state)
 		if err != nil || d == nil {

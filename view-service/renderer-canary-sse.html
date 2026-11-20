@@ -588,6 +588,32 @@
       box-shadow: var(--shadow);
       overflow-wrap: anywhere;
     }
+    .n6-failure-notice-region {
+      position: fixed;
+      z-index: 101;
+      top: 58px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(560px, calc(100vw - 24px));
+      pointer-events: none;
+    }
+    .n6-failure-notice {
+      pointer-events: auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px 16px;
+      padding: 14px 16px;
+      border: 1px solid color-mix(in srgb, var(--danger) 55%, var(--line));
+      border-radius: 10px;
+      background: var(--panel);
+      color: var(--text);
+      box-shadow: var(--shadow);
+      overflow-wrap: anywhere;
+    }
+    .n6-failure-notice h2 { margin: 0; font-size: 16px; }
+    .n6-failure-notice p { grid-column: 1 / -1; margin: 0; }
+    .n6-failure-notice code { grid-column: 1 / -1; color: var(--muted); }
+    .n6-failure-notice button { min-width: 44px; min-height: 44px; }
     .integrity-notice-region { top: auto; bottom: 14px; }
     .integrity-notice {
       padding: 10px 12px;
@@ -1200,6 +1226,7 @@
       </div>
     </section>
     <div class="toast-region" id="toastRegion" aria-live="assertive" aria-atomic="true"></div>
+    <div class="n6-failure-notice-region" id="n6FailureNoticeRegion" aria-live="assertive"></div>
     <div class="toast-region integrity-notice-region" id="integrityNoticeRegion" aria-live="polite"></div>
 
     <footer class="composer">
@@ -1282,6 +1309,7 @@
     const workspaceDockBody = document.getElementById('workspaceDockBody');
     const workspaceDockUnread = document.getElementById('workspaceDockUnread');
     const toastRegion = document.getElementById('toastRegion');
+    const n6FailureNoticeRegion = document.getElementById('n6FailureNoticeRegion');
     const themeBtn = document.getElementById('themeBtn');
     const clockStatus = document.getElementById('clockStatus');
     const shotBtn = document.getElementById('shotBtn');
@@ -3214,6 +3242,84 @@
       while (toastRegion.children.length > 3) toastRegion.removeChild(toastRegion.firstChild);
       setTimeout(() => toast.remove(), 6000);
     }
+
+    const n6FailureNoticeQueue = [];
+    const n6FailureNoticeQueued = new Set();
+    const n6FailureNoticeDismissedMemory = new Set();
+    let n6FailureNoticeActive = null;
+    const N6_FAILURE_DISMISS_PREFIX = 'dw:n6-failure-dismissed:v1:';
+    function n6FailureDismissKey(id) {
+      const owner = String(stats.owner || 'owner-unresolved');
+      const session = String(stats.sessionName || window.location.pathname || 'session-unresolved');
+      return N6_FAILURE_DISMISS_PREFIX + encodeURIComponent(owner) + ':' + encodeURIComponent(session) + ':' + encodeURIComponent(id);
+    }
+    function n6FailureNoticeDismissed(id) {
+      const key = n6FailureDismissKey(id);
+      if (n6FailureNoticeDismissedMemory.has(key)) return true;
+      try { return window.localStorage.getItem(n6FailureDismissKey(id)) === '1'; } catch (_) { return false; }
+    }
+    function dismissN6FailureNotice(id) {
+      if (!id) return;
+      const key = n6FailureDismissKey(id);
+      n6FailureNoticeDismissedMemory.add(key);
+      try { window.localStorage.setItem(key, '1'); } catch (_) {}
+      if (n6FailureNoticeActive?.id === id) {
+        n6FailureNoticeActive.node.remove();
+        n6FailureNoticeActive = null;
+      }
+      showNextN6FailureNotice();
+    }
+    function showNextN6FailureNotice() {
+      if (n6FailureNoticeActive) return;
+      while (n6FailureNoticeQueue.length) {
+        const item = n6FailureNoticeQueue.shift();
+        n6FailureNoticeQueued.delete(item.key);
+        if (n6FailureNoticeDismissed(item.id)) continue;
+        const box = document.createElement('section');
+        box.className = 'n6-failure-notice';
+        box.setAttribute('role', 'alertdialog');
+        box.setAttribute('aria-modal', 'false');
+        const title = document.createElement('h2');
+        title.textContent = '投递失败通知';
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.textContent = '关闭';
+        close.setAttribute('aria-label', '关闭投递失败通知');
+        close.addEventListener('click', () => dismissN6FailureNotice(item.id));
+        const body = document.createElement('p');
+        body.textContent = String(item.event.text || '投递已作废。');
+        const source = document.createElement('code');
+        source.textContent = '原投递 ID：' + String(item.event.data?.source_id || '');
+        box.append(title, close, body, source);
+        n6FailureNoticeRegion.replaceChildren(box);
+        n6FailureNoticeActive = { id: item.id, key: item.key, node: box };
+        close.focus({ preventScroll: true });
+        return;
+      }
+      n6FailureNoticeRegion.replaceChildren();
+    }
+    function showN6FailureNotice(ev) {
+      const id = String(ev?.message_id || '');
+      const key = id ? n6FailureDismissKey(id) : '';
+      if (!id || ev?.data?.code !== 'hub_failure_notice' || n6FailureNoticeDismissed(id) || n6FailureNoticeQueued.has(key)) return;
+      n6FailureNoticeQueued.add(key);
+      n6FailureNoticeQueue.push({ id, key, event: ev });
+      showNextN6FailureNotice();
+    }
+    window.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && n6FailureNoticeActive) {
+        event.preventDefault();
+        dismissN6FailureNotice(n6FailureNoticeActive.id);
+      }
+    });
+    window.addEventListener('storage', event => {
+      if (n6FailureNoticeActive && event.key === n6FailureNoticeActive.key && event.newValue === '1') {
+        n6FailureNoticeDismissedMemory.add(event.key);
+        n6FailureNoticeActive.node.remove();
+        n6FailureNoticeActive = null;
+        showNextN6FailureNotice();
+      }
+    });
 
     registerDockSection('activity');
     setDockExpanded(false);
@@ -5161,7 +5267,11 @@
       const { card, content } = baseCard(ev, 'error', 'activity-card');
       content.innerHTML = `${escapeHtml(text)}<div class="subtitle">${escapeHtml(ev.data?.code || '')}</div>`;
       appendDockCard('activity', card);
-      if (!replayInProgress) showErrorToast(text);
+      if (ev.data?.code === 'hub_failure_notice') {
+        showN6FailureNotice(ev);
+      } else if (!replayInProgress) {
+        showErrorToast(text);
+      }
     }
 
     function renderUnknown(ev) {

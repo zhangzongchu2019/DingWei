@@ -308,3 +308,110 @@ func TestFailureNoticeSafeTargetAndChineseReason(t *testing.T) {
 		t.Fatal("bounded valid target rejected")
 	}
 }
+
+func TestN6FailureNoticeEventPreservesSanitizedTargetLabel(t *testing.T) {
+	valid := safeFailureNoticeTarget("opus50ts")
+	event, err := (HubFailureNoticeView{
+		NoticeID: "notice-id", SourceDeliveryID: "source-id", TargetLabel: valid,
+		ReasonCode: "session_unavailable", CreatedAt: time.Date(2026, 11, 19, 23, 0, 0, 0, time.UTC),
+	}).EventJSON()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var payload map[string]any
+	if err := json.Unmarshal(event, &payload); err != nil {
+		t.Fatal(err)
+	}
+	if got := payload["text"]; got != "目标 Agent「opus50ts」：投递已作废：目标会话暂不可用。" {
+		t.Fatalf("N6_TARGET_LABEL_MUST_NOT_BE_SANITIZED_TWICE: text=%q", got)
+	}
+
+	unsafe, err := (HubFailureNoticeView{
+		NoticeID: "notice-unsafe", SourceDeliveryID: "source-id", TargetLabel: "Agent「<script>」",
+		ReasonCode: "session_unavailable",
+	}).EventJSON()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(unsafe, &payload); err != nil {
+		t.Fatal(err)
+	}
+	if got := payload["text"]; got != "目标 目标 Agent（名称无法安全显示）：投递已作废：目标会话暂不可用。" {
+		t.Fatalf("N6_UNSAFE_STORED_TARGET_LABEL_MUST_FAIL_CLOSED: text=%q", got)
+	}
+}
+
+func TestN6FailureNoticeOutboxTargetLabelSurvivesEventJSON(t *testing.T) {
+	db, ctx := newTestSQLite(t)
+	now := time.Date(2026, 10, 27, 8, 0, 0, 123456000, time.UTC)
+	if err := db.UpsertSessionEndpoint(ctx, model.SessionEndpoint{KeyID: "sender-key", SessionName: "sender", Active: true}); err != nil {
+		t.Fatal(err)
+	}
+	if err := db.SetSessionEndpointDeliveryACK(ctx, "sender-key", "sender", true); err != nil {
+		t.Fatal(err)
+	}
+	original, err := json.Marshal(model.Envelope{ID: "target-label-source", From: "sender#sender-key", To: "target42#owner", Body: "private"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	delivery := model.SessionDelivery{ID: "target-label-source", KeyID: "owner", SessionName: "target42", SourceMessageID: "target-label-source", Envelope: string(original), SourceType: "session_inbound", State: "sent", Attempts: 1, CreatedAt: now}
+	if err := db.EnqueueSessionDelivery(ctx, delivery); err != nil {
+		t.Fatal(err)
+	}
+	bound, err := db.BindSessionDeliveryACK(ctx, delivery.ID, delivery.KeyID, delivery.SessionName, 2, "driver")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ack := model.SessionDeliveryACK{DeliveryID: bound.ID, KeyID: bound.KeyID, SessionName: bound.SessionName, Protocol: 2, ProcessingMode: "driver", Generation: bound.AckGeneration, Phase: "queued", OccurredAt: now}
+	if _, _, err := db.ApplySessionDeliveryACK(ctx, ack, now); err != nil {
+		t.Fatal(err)
+	}
+	failed := ack
+	failed.Phase, failed.FailureReason, failed.Retryable = "failed", "session_unavailable", false
+	if _, _, err := db.ApplySessionDeliveryACK(ctx, failed, now.Add(time.Second)); err != nil {
+		t.Fatal(err)
+	}
+	views, err := db.ClaimHubFailureNoticeViews(ctx, now.Add(2*time.Second), time.Second, 1)
+	if err != nil || len(views) != 1 {
+		t.Fatalf("claim durable failure notice: count=%d err=%v", len(views), err)
+	}
+	event, err := views[0].EventJSON()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var payload map[string]any
+	if err := json.Unmarshal(event, &payload); err != nil {
+		t.Fatal(err)
+	}
+	if got := payload["text"]; got != "目标 Agent「target42」：投递已作废：目标会话暂不可用。" {
+		t.Fatalf("N6_OUTBOX_SAFE_TARGET_LABEL_MUST_SURVIVE_EVENT_JSON: text=%q", got)
+	}
+}
+
+func TestN6ArchivedPreUpgradeReasonNeverCreatesNotice(t *testing.T) {
+	db, ctx := newTestSQLite(t)
+	now := time.Now().UTC()
+	if err := db.UpsertSessionEndpoint(ctx, model.SessionEndpoint{KeyID: "sender-key", SessionName: "sender", Active: true}); err != nil {
+		t.Fatal(err)
+	}
+	d := model.SessionDelivery{ID: "archived-old-delivery", KeyID: "owner", SessionName: "target", SourceType: "session_inbound",
+		State: "dead", LastError: "archived_pre_upgrade", Envelope: `{"id":"old","from":"sender#sender-key","to":"target#owner","body":"old"}`}
+	tx, err := db.db.BeginTx(ctx, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	created, err := enqueueHubFailureNoticeTx(ctx, tx, d, d.LastError, now)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if created {
+		t.Fatal("N6_ARCHIVE_REASON_MUST_NOT_NOTIFY: archived_pre_upgrade entered notice outbox")
+	}
+	if err := tx.Commit(); err != nil {
+		t.Fatal(err)
+	}
+	var count int
+	if err := db.db.QueryRowContext(ctx, `SELECT count(*) FROM hub_failure_notice_outbox WHERE source_delivery_id=?`, d.ID).Scan(&count); err != nil || count != 0 {
+		t.Fatalf("N6_ARCHIVE_REASON_MUST_NOT_NOTIFY: outbox rows=%d err=%v", count, err)
+	}
+}

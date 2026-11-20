@@ -182,6 +182,14 @@ func (s *SQLite) ApplySessionDeliveryACK(ctx context.Context, a model.SessionDel
 				if _, err := enqueueDeliveryFailureNoticeTx(ctx, tx, *dead, reason, now); err != nil {
 					return nil, false, err
 				}
+			} else if reason == "session_unavailable" {
+				dead, err := scanSessionDelivery(tx.QueryRowContext(ctx, sessionDeliverySelect+` WHERE id=?`, d.ID))
+				if err != nil {
+					return nil, false, err
+				}
+				if _, err := enqueueHubFailureNoticeTx(ctx, tx, *dead, reason, now); err != nil {
+					return nil, false, err
+				}
 			}
 			changed = true
 		} else if d.State != "dead" || d.LastError != reason {

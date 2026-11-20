@@ -1,0 +1,6 @@
+store: 纯数据迁移 0025_owner_links_page.sql 由 DINGWEI_MIGRATION_LEGACY_ACK 人工确认放行（仅补账，不执行）
+--- FAIL: TestMigrationLedger_LegacyAckBackfillsWithoutReplay (0.21s)
+    migration_ledger_test.go:172: 受控确认后仍拒: migrate 0079_hub_failure_notice_view_projection.sql: SQL logic error: duplicate column name: view_state (1)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	0.217s
+FAIL

@@ -113,6 +113,7 @@ type amrTurnKey struct {
 }
 
 type amrTurn struct {
+	sourceAgentID      string
 	text               string
 	updated            time.Time
 	started            time.Time
@@ -125,7 +126,26 @@ type amrTurn struct {
 type amrRouteJob struct {
 	key                amrTurnKey
 	body               string
+	sourceAgentID      string
 	systemNotification bool
+}
+
+// amrRootSourceIdentity is captured from the authenticated session client at
+// event ingress and carried across the AMR worker boundary. It must never be
+// reconstructed from a session name after enqueue.
+type amrRootSourceIdentity struct {
+	agentID     string
+	keyID       string
+	sessionName string
+}
+
+type amrRootSourceIdentityContextKey struct{}
+
+func withAMRRootSourceIdentity(ctx context.Context, identity amrRootSourceIdentity) context.Context {
+	if identity.agentID == "" || identity.keyID == "" || identity.sessionName == "" {
+		return ctx
+	}
+	return context.WithValue(ctx, amrRootSourceIdentityContextKey{}, identity)
 }
 
 type amrNoticeJob struct {
@@ -155,30 +175,31 @@ type amrPreparedTarget struct {
 // exclusive: opened = active + queued + closed + incomplete + failed.
 // closed is independently partitioned by the four closed* fields.
 type amrStats struct {
-	eventsObserved          uint64
-	opened                  uint64
-	queued                  uint64
-	closed                  uint64
-	incomplete              uint64
-	failed                  uint64
-	eventsRejected          uint64
-	missingIdentityOrReplay uint64 // S-AMR-LOG-HYGIENE:见 ingest 第一道门
-	viewBackfillDropped     uint64 // View-only completed-item snapshots must never enter AMR.
-	closedNonCandidate      uint64
-	closedCandidateRejected uint64
-	closedCandidateReady    uint64
-	closedDispatched        uint64
-	fragmentDuplicate       uint64
-	fragmentSnapshot        uint64
-	fragmentAppend          uint64
-	legacyRouteDropped      uint64
-	lateAfterTerminal       uint64
-	targetsAttempted        uint64
-	targetsDispatched       uint64
-	targetsFailed           uint64
-	queueUnderflow          uint64
-	notificationsSent       uint64
-	notificationsSuppressed uint64
+	eventsObserved              uint64
+	opened                      uint64
+	queued                      uint64
+	closed                      uint64
+	incomplete                  uint64
+	failed                      uint64
+	eventsRejected              uint64
+	missingIdentityOrReplay     uint64 // S-AMR-LOG-HYGIENE:见 ingest 第一道门
+	partialTurnIdentityRejected uint64
+	viewBackfillDropped         uint64 // View-only completed-item snapshots must never enter AMR.
+	closedNonCandidate          uint64
+	closedCandidateRejected     uint64
+	closedCandidateReady        uint64
+	closedDispatched            uint64
+	fragmentDuplicate           uint64
+	fragmentSnapshot            uint64
+	fragmentAppend              uint64
+	legacyRouteDropped          uint64
+	lateAfterTerminal           uint64
+	targetsAttempted            uint64
+	targetsDispatched           uint64
+	targetsFailed               uint64
+	queueUnderflow              uint64
+	notificationsSent           uint64
+	notificationsSuppressed     uint64
 	// 回程段 2(reply_to_origin.go)的三个计数,进心跳日志 ——
 	// 🔴 组长 C1:「回不去」必须有可见表现。日志是一次性的,计数是可被持续观察的。
 	replyOriginRouted      uint64
@@ -329,6 +350,12 @@ func (p *amrProcessor) shouldDropLegacyAgentRoute(keyID, session string, env mod
 }
 
 func (p *amrProcessor) ingest(keyID, sessionName, raw string) {
+	p.ingestWithSourceAgentID(keyID, sessionName, "", raw)
+}
+
+// ingestWithSourceAgentID is called only by the authenticated session-event
+// ingress. The stable ID is frozen into the job before it crosses to a worker.
+func (p *amrProcessor) ingestWithSourceAgentID(keyID, sessionName, sourceAgentID, raw string) {
 	var ev amrSessionEvent
 	if err := json.Unmarshal([]byte(raw), &ev); err != nil {
 		p.transitionFailed("invalid_json")
@@ -395,6 +422,21 @@ func (p *amrProcessor) ingest(keyID, sessionName, raw string) {
 		return
 	}
 	t := p.turns[key]
+	if t != nil && t.sourceAgentID != sourceAgentID {
+		// A delivery/turn may span multiple WS events, but its authenticated
+		// principal is fixed by the first admitted event. Do not let a same-name
+		// replacement complete or inherit another Agent's buffered text.
+		delete(p.turns, key)
+		p.setCompletedLocked(key, now)
+		p.capCompletedLocked()
+		p.stats.eventsRejected++
+		p.stats.failed++
+		p.stats.partialTurnIdentityRejected++
+		rejected := p.stats.partialTurnIdentityRejected
+		p.mu.Unlock()
+		log.Printf("amr decision=ignored reason=partial_turn_identity_mismatch rejected=%d delivery_id=%s turn_id=%s", rejected, ev.DeliveryID, ev.TurnID)
+		return
+	}
 	if t == nil {
 		p.evictOldestForSessionLocked(keyID, sessionName, now)
 		if p.activeForSessionLocked(keyID, sessionName) >= p.maxTurns {
@@ -403,7 +445,7 @@ func (p *amrProcessor) ingest(keyID, sessionName, raw string) {
 			log.Printf("amr decision=failed reason=turn_capacity")
 			return
 		}
-		t = &amrTurn{updated: now, started: now, ttl: p.turnTTLFor(keyID, sessionName)}
+		t = &amrTurn{sourceAgentID: sourceAgentID, updated: now, started: now, ttl: p.turnTTLFor(keyID, sessionName)}
 		p.turns[key] = t
 		p.stats.opened++
 	}
@@ -460,7 +502,7 @@ func (p *amrProcessor) ingest(keyID, sessionName, raw string) {
 		body = amrTruncatedBody(body, p.routeBodyMax)
 	}
 	select {
-	case p.queue <- amrRouteJob{key: key, body: body, systemNotification: t.systemNotification}:
+	case p.queue <- amrRouteJob{key: key, body: body, sourceAgentID: t.sourceAgentID, systemNotification: t.systemNotification}:
 		p.stats.queued++
 		p.mu.Unlock()
 	default:
@@ -877,14 +919,14 @@ func (p *amrProcessor) logStatsLocked() {
 	active := uint64(len(p.turns))
 	topOK := p.stats.opened == active+p.stats.queued+p.stats.closed+p.stats.incomplete+p.stats.failed
 	closedOK := p.stats.closed == p.stats.closedNonCandidate+p.stats.closedCandidateRejected+p.stats.closedCandidateReady+p.stats.closedDispatched
-	log.Printf("amr heartbeat events=%d opened=%d active=%d queued=%d closed=%d incomplete=%d failed=%d non_candidate=%d candidate_rejected=%d candidate_ready=%d dispatched=%d fragment_append=%d fragment_snapshot=%d fragment_dup=%d late_after_terminal=%d legacy_dropped=%d view_backfill_dropped=%d targets_attempted=%d targets_dispatched=%d targets_failed=%d queue_underflow=%d notifications_sent=%d notifications_suppressed=%d reply_origin_routed=%d reply_origin_skipped=%d reply_origin_unavailable=%d terminal_unknown=%v structured_failure_min_version=%s rejected_events=%d missing_identity_or_replay=%d top_invariant=%t closed_invariant=%t",
+	log.Printf("amr heartbeat events=%d opened=%d active=%d queued=%d closed=%d incomplete=%d failed=%d non_candidate=%d candidate_rejected=%d candidate_ready=%d dispatched=%d fragment_append=%d fragment_snapshot=%d fragment_dup=%d late_after_terminal=%d legacy_dropped=%d view_backfill_dropped=%d targets_attempted=%d targets_dispatched=%d targets_failed=%d queue_underflow=%d notifications_sent=%d notifications_suppressed=%d reply_origin_routed=%d reply_origin_skipped=%d reply_origin_unavailable=%d terminal_unknown=%v structured_failure_min_version=%s rejected_events=%d missing_identity_or_replay=%d partial_turn_identity_rejected=%d top_invariant=%t closed_invariant=%t",
 		p.stats.eventsObserved, p.stats.opened, active, p.stats.queued, p.stats.closed, p.stats.incomplete, p.stats.failed,
 		p.stats.closedNonCandidate, p.stats.closedCandidateRejected, p.stats.closedCandidateReady, p.stats.closedDispatched,
 		p.stats.fragmentAppend, p.stats.fragmentSnapshot, p.stats.fragmentDuplicate, p.stats.lateAfterTerminal, p.stats.legacyRouteDropped, p.stats.viewBackfillDropped,
 		p.stats.targetsAttempted, p.stats.targetsDispatched, p.stats.targetsFailed, p.stats.queueUnderflow,
 		p.stats.notificationsSent, p.stats.notificationsSuppressed,
 		p.stats.replyOriginRouted, p.stats.replyOriginSkipped, p.stats.replyOriginUnavailable,
-		p.stats.terminalUnknown, amrStructuredFailureMinVersion(), p.stats.eventsRejected, p.stats.missingIdentityOrReplay,
+		p.stats.terminalUnknown, amrStructuredFailureMinVersion(), p.stats.eventsRejected, p.stats.missingIdentityOrReplay, p.stats.partialTurnIdentityRejected,
 		topOK, closedOK)
 }
 
@@ -902,6 +944,9 @@ func (p *amrProcessor) process(job amrRouteJob) {
 	// Replies may quote an @ token but must never turn it into a new command.
 	ctx, cancel := context.WithTimeout(context.Background(), p.routeTimeout)
 	defer cancel()
+	ctx = withAMRRootSourceIdentity(ctx, amrRootSourceIdentity{
+		agentID: job.sourceAgentID, keyID: job.key.KeyID, sessionName: job.key.Session,
+	})
 	routeCtx, contextErr := p.hub.failureNoticeRouteContext(ctx, job.key)
 	if contextErr != nil {
 		p.closeJob("non_candidate")

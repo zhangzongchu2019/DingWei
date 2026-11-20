@@ -1,0 +1,17 @@
+Gate source: product source anchor 159a94063373c8a7f082ba9978360f62d1681a76; run at docs/gate anchor 71bda1f3c45b685822e55cca23fe2b4832dd6f4a.
+
+Canonical:
+PATH=/tmp/lockvenv/bin:/usr/local/bin:/usr/bin:/bin GOTOOLCHAIN=local ./build.sh --test-only
+
+Store:
+HUB_TEST_PG_STRICT=1 go test -json ./internal/store -count=3 -p 1 -timeout 90m
+HUB_TEST_PG_STRICT=1 go test -json ./internal/store/... -count=3 -p 1 -timeout 90m
+
+Workpulse:
+HUB_TEST_PG_STRICT=1 go test -json ./cmd/workpulse -count=1 -p 1 -timeout 90m
+
+m8 rounds 01 through 05; each was an independent serial process with the same command:
+HUB_TEST_PG_STRICT=1 go test -json ./internal/m8 -count=1 -p 1 -timeout 90m
+
+Browser full suite:
+PATH=/tmp/lockvenv/bin:/usr/local/bin:/usr/bin:/bin GOTOOLCHAIN=local NODE_PATH=/tmp/dw-playwright/node_modules PLAYWRIGHT_BROWSERS_PATH=/home/dev/.cache/ms-playwright python3 tools/run-browser-regressions.py --receipt /tmp/n6-b6-gates/browser-full.receipt

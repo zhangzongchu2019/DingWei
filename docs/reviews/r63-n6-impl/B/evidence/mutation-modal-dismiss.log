@@ -1,0 +1,22 @@
+  PASS 腿一 装置自证:初始无卡、看板隐藏
+  PASS 腿二 Hub 夹具事件落进错误看板、不进正文区
+  FAIL N-6 关闭按 notice ID 去重，重复实时事件不再弹: Expected values to be strictly equal:
+
+1 !== 0
+
+  FAIL 刷新后 history 重放同一 notice ID 不重复弹: 刷新后的同一通知仍弹出，跨刷新去重失效
+
+1 !== 0
+
+  PASS 腿三 阳性对照:加了 delivery_id 就进不了看板(被早退进回合正文)
+Error: 2 regression check(s) failed
+N-6 关闭按 notice ID 去重，重复实时事件不再弹: Expected values to be strictly equal:
+
+1 !== 0
+
+刷新后 history 重放同一 notice ID 不重复弹: 刷新后的同一通知仍弹出，跨刷新去重失效
+
+1 !== 0
+
+    at Object.finish (/home/dev/tmp/r63-n6-impl/view-service/renderer-regression-selfhost.js:20:34)
+    at /home/dev/tmp/r63-n6-impl/view-service/renderer-failure-dock-regression.js:106:12
