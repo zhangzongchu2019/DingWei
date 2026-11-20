@@ -1,0 +1,6 @@
+{
+  "mutation": "delete download_failed mapping",
+  "original_sha256": "4affc3df9932039e8e9f13ac921b2b017047d5b885ab17e6a8a59f5d9f271b89",
+  "restored_sha256": "4affc3df9932039e8e9f13ac921b2b017047d5b885ab17e6a8a59f5d9f271b89",
+  "both_go_and_browser_business_red": true
+}

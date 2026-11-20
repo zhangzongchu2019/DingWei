@@ -1,0 +1,10 @@
+{"Time":"2026-11-20T02:54:35.305426895Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/m8"}
+{"Time":"2026-11-20T02:54:35.312308472Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestHelperUpdateReasonTextCoversKnownVocabulary"}
+{"Time":"2026-11-20T02:54:35.31233209Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestHelperUpdateReasonTextCoversKnownVocabulary","Output":"=== RUN   TestHelperUpdateReasonTextCoversKnownVocabulary\n"}
+{"Time":"2026-11-20T02:54:35.313709676Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestHelperUpdateReasonTextCoversKnownVocabulary","Output":"    helper_update_reason_text_test.go:71: missing Chinese Console reason text for \"download_failed\"\n"}
+{"Time":"2026-11-20T02:54:35.314284619Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestHelperUpdateReasonTextCoversKnownVocabulary","Output":"    helper_update_reason_text_test.go:74: covered 36 nonempty helper reason cases with 44 Console mappings\n"}
+{"Time":"2026-11-20T02:54:35.314297758Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestHelperUpdateReasonTextCoversKnownVocabulary","Output":"--- FAIL: TestHelperUpdateReasonTextCoversKnownVocabulary (0.00s)\n"}
+{"Time":"2026-11-20T02:54:35.314301258Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestHelperUpdateReasonTextCoversKnownVocabulary","Elapsed":0}
+{"Time":"2026-11-20T02:54:35.314305747Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Output":"FAIL\n"}
+{"Time":"2026-11-20T02:54:35.314658433Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Output":"FAIL\tgithub.com/zhangzongchu2019/dingwei/internal/m8\t0.009s\n"}
+{"Time":"2026-11-20T02:54:35.31468706Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Elapsed":0.009}

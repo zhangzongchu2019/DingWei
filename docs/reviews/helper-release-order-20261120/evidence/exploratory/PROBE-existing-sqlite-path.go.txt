@@ -1,0 +1,12 @@
+package store
+import("context";"path/filepath";"testing")
+func TestReviewHROSQLiteHashFilenameAlias(t *testing.T){
+ root:=t.TempDir();a:=filepath.Join(root,"fixture#one.db");b:=filepath.Join(root,"fixture#two.db")
+ s,err:=OpenSQLite(a);if err!=nil{t.Fatal(err)};ctx:=context.Background();if err=s.Migrate(ctx);err!=nil{t.Fatal(err)}
+ if err=s.UpsertAppConfig(ctx,"review_fixture_marker",`{"fixture":true}`);err!=nil{t.Fatal(err)};if err=s.Close();err!=nil{t.Fatal(err)}
+ s,err=OpenSQLite(b);if err!=nil{t.Fatal(err)};defer s.Close();rows,err:=s.ListAppConfig(ctx);if err!=nil{t.Fatal(err)}
+ found:=false;for _,r:=range rows{if r.Key=="review_fixture_marker"{found=true}}
+ if !found{t.Fatal("expected diagnostic: hash fragment filenames alias under existing writable SQLite DSN")}
+ var seq int;var schema,actual string;if err=s.db.QueryRowContext(ctx,`PRAGMA database_list`).Scan(&seq,&schema,&actual);err!=nil{t.Fatal(err)}
+ t.Logf("EXISTING_SQLITE_HASH_FRAGMENT_ALIAS first=%s second=%s actual=%s",filepath.Base(a),filepath.Base(b),filepath.Base(actual))
+}

@@ -1,0 +1,9 @@
+{"Time":"2026-11-20T02:54:28.56930037Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/m8"}
+{"Time":"2026-11-20T02:54:28.576124743Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestHelperUpdateReasonTextCoversKnownVocabulary"}
+{"Time":"2026-11-20T02:54:28.576185487Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestHelperUpdateReasonTextCoversKnownVocabulary","Output":"=== RUN   TestHelperUpdateReasonTextCoversKnownVocabulary\n"}
+{"Time":"2026-11-20T02:54:28.577565012Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestHelperUpdateReasonTextCoversKnownVocabulary","Output":"    helper_update_reason_text_test.go:74: covered 36 nonempty helper reason cases with 45 Console mappings\n"}
+{"Time":"2026-11-20T02:54:28.5775889Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestHelperUpdateReasonTextCoversKnownVocabulary","Output":"--- PASS: TestHelperUpdateReasonTextCoversKnownVocabulary (0.00s)\n"}
+{"Time":"2026-11-20T02:54:28.577596609Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestHelperUpdateReasonTextCoversKnownVocabulary","Elapsed":0}
+{"Time":"2026-11-20T02:54:28.577661593Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Output":"PASS\n"}
+{"Time":"2026-11-20T02:54:28.578470164Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Output":"ok  \tgithub.com/zhangzongchu2019/dingwei/internal/m8\t0.009s\n"}
+{"Time":"2026-11-20T02:54:28.578491062Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Elapsed":0.009}

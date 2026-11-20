@@ -1,0 +1,10 @@
+--- a/internal/m8/console_helper_updates.js
++++ b/internal/m8/console_helper_updates.js
+@@ -17,7 +17,6 @@
+  origin_denied:'升级包来源不允许，请联系运维核对来源配置',
+  lock_changed:'依赖锁已变化，请联系运维核对升级包',
+  redirect_denied:'升级包下载重定向被拒绝，请联系运维核对下载地址',
+- download_failed:'升级包下载失败（该机未能完成下载，请查代理／DNS／文件服务）',
+  download_limit:'升级包下载超过大小限制，请联系运维核对包体积',
+  sha256_mismatch:'升级包校验失败，请联系运维核对包与登记摘要',
+  offer_mismatch:'升级请求与登记包不一致，请刷新后重新下发',

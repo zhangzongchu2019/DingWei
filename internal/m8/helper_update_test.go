@@ -238,7 +238,7 @@ func TestHelperUpdateHealthRequiresFreshAuthenticatedConnection(t *testing.T) {
 	if err := e.hub.RegisterHelperUpdateCatalog(e.ctx, "ops", catalog); err != nil {
 		t.Fatal(err)
 	}
-	conn, _, body := e.dial(e.cred, "version=0.2.3.1")
+	conn, _, body := e.dial(e.cred, "version=0.2.3.0")
 	if conn == nil {
 		t.Fatalf("dial: %s", body)
 	}
@@ -364,7 +364,7 @@ func TestHelperUpdateHealthRejectsMissingFreshNonce(t *testing.T) {
 	if err := e.hub.RegisterHelperUpdateCatalog(e.ctx, "ops", catalog); err != nil {
 		t.Fatal(err)
 	}
-	conn, _, _ := e.dial(e.cred, "version=0.2.3.1")
+	conn, _, _ := e.dial(e.cred, "version=0.2.3.0")
 	defer conn.CloseNow()
 	waitSessionOnline(t, e.hub, AgentKeyID("zzc"), "opus50ts")
 	e.sendEnv(conn, model.Envelope{ID: "caps-nonce", From: "opus50ts#enrolled", To: "workpulse#enrolled", Meta: map[string]any{"type": "session_capabilities", "helper_update_v1": true}})
@@ -462,7 +462,7 @@ func testHelperUpdateFailureReceiptReason(t *testing.T, receiptReason, wantReaso
 	if err := e.hub.RegisterHelperUpdateCatalog(e.ctx, "ops", catalog); err != nil {
 		t.Fatal(err)
 	}
-	conn, _, _ := e.dial(e.cred, "version=0.2.3.1")
+	conn, _, _ := e.dial(e.cred, "version=0.2.3.0")
 	defer conn.CloseNow()
 	waitSessionOnline(t, e.hub, AgentKeyID("zzc"), "opus50ts")
 	e.sendEnv(conn, model.Envelope{ID: "caps-failure-reason", From: "opus50ts#enrolled", To: "workpulse#enrolled", Meta: map[string]any{"type": "session_capabilities", "helper_update_v1": true}})
@@ -532,7 +532,7 @@ func TestHelperUpdateHealthNeverResurrectsTerminalJob(t *testing.T) {
 			if err := e.hub.RegisterHelperUpdateCatalog(e.ctx, "ops", catalog); err != nil {
 				t.Fatal(err)
 			}
-			conn, _, _ := e.dial(e.cred, "version=0.2.3.1")
+			conn, _, _ := e.dial(e.cred, "version=0.2.3.0")
 			waitSessionOnline(t, e.hub, AgentKeyID("zzc"), "opus50ts")
 			e.sendEnv(conn, model.Envelope{ID: "caps-terminal", From: "opus50ts#enrolled", To: "workpulse#enrolled", Meta: map[string]any{"type": "session_capabilities", "helper_update_v1": true}})
 			waitFor(t, time.Second, "helper update capability", func() bool {
@@ -609,7 +609,7 @@ func TestGetHelperUpdateJobRechecksPrincipalOwnership(t *testing.T) {
 	if err := e.hub.RegisterHelperUpdateCatalog(e.ctx, "ops", HelperUpdateCatalog{SHA256: digest, LockSHA256: digest, Version: "0.2.3.1", URL: "https://files.example/helper.tgz", FileServiceOrigin: "https://files.example", Platform: "linux"}); err != nil {
 		t.Fatal(err)
 	}
-	conn, _, _ := e.dial(e.cred, "version=0.2.3.1")
+	conn, _, _ := e.dial(e.cred, "version=0.2.3.0")
 	defer conn.CloseNow()
 	waitSessionOnline(t, e.hub, AgentKeyID("zzc"), "opus50ts")
 	e.sendEnv(conn, model.Envelope{ID: "caps-get-job", From: "opus50ts#enrolled", To: "workpulse#enrolled", Meta: map[string]any{"type": "session_capabilities", "helper_update_v1": true}})

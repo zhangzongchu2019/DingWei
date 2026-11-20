@@ -1,0 +1,11 @@
+{
+  "utc": "2026-11-20T00:25:25.858422+00:00",
+  "pids": [
+    3462017,
+    3486011,
+    3486099
+  ],
+  "source": "6d9a333089b11413bc6d93a011ecb39888352881",
+  "reason": "own test failed before version check; outside Z3; stopped remaining gates",
+  "m8": "partial fail, not pass"
+}

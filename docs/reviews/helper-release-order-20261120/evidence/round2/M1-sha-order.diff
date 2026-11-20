@@ -1,0 +1,11 @@
+--- a/internal/m8/console_helper_updates.go
++++ b/internal/m8/console_helper_updates.go
+@@ -162,7 +162,7 @@
+ 	sort.Slice(releases, func(i, j int) bool {
+ 		cmp, known := compareHelperUpdateVersions(releases[i].Version, releases[j].Version)
+ 		if known && cmp != 0 {
+-			return cmp > 0
++			return releases[i].SHA256 < releases[j].SHA256
+ 		}
+ 		_, leftKnown := compareHelperUpdateVersions(releases[i].Version, releases[i].Version)
+ 		_, rightKnown := compareHelperUpdateVersions(releases[j].Version, releases[j].Version)

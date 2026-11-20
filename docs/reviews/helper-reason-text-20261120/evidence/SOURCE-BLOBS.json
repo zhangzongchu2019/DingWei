@@ -1,0 +1,51 @@
+{
+  "source": "6e24bd18b969b24cca1ede98e38829cc6f07f40b",
+  "base": "5313b8c708907f3ed8b36b6eca02ac14ab9a9a5b",
+  "files": [
+    {
+      "path": "internal/m8/console_helper_updates.js",
+      "git_blob": "84f006265dfe6400dcd162d56c43cd37b85c924d",
+      "sha256": "4affc3df9932039e8e9f13ac921b2b017047d5b885ab17e6a8a59f5d9f271b89"
+    },
+    {
+      "path": "internal/m8/helper_update_reason_text_test.go",
+      "git_blob": "0a7ea37a123e0635b0e059450143e53678d7b63a",
+      "sha256": "b2e73215363d1a254da8fa43526619edd7062b9396115b386c61fa83d0eda1f3"
+    },
+    {
+      "path": "openspec/changes/helper-release-order/context.md",
+      "git_blob": "3a33cf2d72be9770c29082f477ce04468e854436",
+      "sha256": "71772f79d5d919dd16910056e4821a67a881c76ff4feb644f72d83631e8f46f1"
+    },
+    {
+      "path": "openspec/changes/helper-release-order/design.md",
+      "git_blob": "202c2d44d79e2a72e03d09d86eaad57e368456c1",
+      "sha256": "8932d30a1b5ea5900a61d105c30dca032965c3dee8a65f85d66e0a143dfebef0"
+    },
+    {
+      "path": "openspec/changes/helper-release-order/proposal.md",
+      "git_blob": "83c75729a978013e278f4a7c4c7d65e19d5ad82d",
+      "sha256": "1497f141256bb386915babc39775c67e33721267f60250b447efce37e0ae8379"
+    },
+    {
+      "path": "openspec/changes/helper-release-order/specs/helper-release-order/spec.md",
+      "git_blob": "e80870664a6665763324944dc009ecdc4e65c4af",
+      "sha256": "aab7b097c60cd733c17be715e7579992b4ea08be5ee2e4682de937d7ad497576"
+    },
+    {
+      "path": "openspec/changes/helper-release-order/tasks.md",
+      "git_blob": "6f4b97dc027ccff4638f4cb8ac1b85cf1a2f366c",
+      "sha256": "382d491c72e68663283c732862e09f80436d43b4995e5d4820f04ea1e7c81b24"
+    },
+    {
+      "path": "tools/run-browser-regressions.py",
+      "git_blob": "0121026547e8a033b9e21a5530f36d99eeb540f5",
+      "sha256": "ea8df245093b9d25a896e6447cede74bc23de80192b6b2b3bec930478bcecfdb"
+    },
+    {
+      "path": "view-service/console-helper-update-regression.js",
+      "git_blob": "550c1b8cb08ea0bd5d087185e74e0a391e5fc54f",
+      "sha256": "76aaefe7f7003998bbe8fc4a92b862ff0a0c866d58bd1d215d02bb9af21651b9"
+    }
+  ]
+}

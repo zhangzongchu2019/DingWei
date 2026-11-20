@@ -7,7 +7,7 @@ const go=fs.readFileSync(path.join(__dirname,'../internal/m8/console_auth.go'),'
 const marker='const consolePageHTML = `',start=go.indexOf(marker),end=go.indexOf('`\n\nfunc (h *Hub) HandleConsoleAgents',start);assert(start>=0&&end>start);
 const fullHTML=go.slice(start+marker.length,end)+'<script>'+source+'</script>';
 const SHA='a'.repeat(64),NEW='b'.repeat(64);
-const base=()=>({releases:[{sha256:SHA,version:'0.2.3.1',platform:'linux'}],agents:[
+const base=()=>({releases:[{sha256:SHA,version:'0.2.3.2',platform:'linux'}],agents:[
  {agent_id:'mine1',name:'One.owner',version:'0.2.3.1',eligible:true,online:true},
  {agent_id:'mine2',name:'Two.owner',version:'0.2.3.1',eligible:true,online:true},
  {agent_id:'old',name:'Legacy.owner',version:'0.2.3.0',eligible:false,reason:'manual_required'},
@@ -27,12 +27,37 @@ const base=()=>({releases:[{sha256:SHA,version:'0.2.3.1',platform:'linux'}],agen
  }
  try{
   await test('does not fetch catalog until panel opened',async h=>{assert.equal(h.gets,0);await h.page.click('#helperUpdateOpen');await h.page.locator('#helperUpdateRows tr').first().waitFor();assert.equal(h.gets,1);assert.equal(await h.page.locator('input:not([type=checkbox])').count(),0);assert.equal(await h.page.locator('#helperUpdateRelease').inputValue(),SHA);});
+  await test('latest default preserves explicit selection on refresh and recomputes eligibility',async h=>{
+   h.snapshot.releases=[{sha256:NEW,version:'0.2.3.41',platform:'linux'},{sha256:SHA,version:'0.2.3.9',platform:'linux'}];
+   h.snapshot.agents[0].version='0.2.3.41';h.snapshot.agents[1].version='0.2.3.9';
+   await h.page.click('#helperUpdateOpen');await h.page.locator('[data-agent-id=mine1]').waitFor();
+   assert.equal(await h.page.locator('#helperUpdateRelease').inputValue(),NEW);
+   assert.equal(await h.page.locator('[data-agent-id=mine1] button').isDisabled(),true);
+   assert.equal(await h.page.locator('[data-agent-id=mine1] input').isDisabled(),true);
+   assert.match(await h.page.locator('[data-agent-id=mine1]').innerText(),/已是该版本或更新/);
+   await h.page.locator('[data-agent-id=mine2] input').check();
+   await h.page.selectOption('#helperUpdateRelease',SHA);
+   for(const id of ['mine1','mine2']){assert.equal(await h.page.locator('[data-agent-id='+id+'] button').isDisabled(),true);assert.equal(await h.page.locator('[data-agent-id='+id+'] input').isDisabled(),true);}
+   assert.equal(await h.page.locator('#helperUpdateBatch').isDisabled(),true);
+   await Promise.all([h.page.waitForResponse('**/api/console/helper-updates'),h.page.click('#helperUpdateRefresh')]);await h.page.waitForFunction(()=>!document.getElementById('helperUpdateStatus').textContent.includes('加载中'));
+   assert.equal(await h.page.locator('#helperUpdateRelease').inputValue(),SHA);
+   await h.page.selectOption('#helperUpdateRelease',NEW);
+   assert.equal(await h.page.locator('[data-agent-id=mine2] button').isDisabled(),false);
+   assert.equal(await h.page.locator('[data-agent-id=mine1] button').isDisabled(),true);assert.equal(h.posts.length,0);
+  });
   await test('single uses registered SHA and one opaque Agent ID only',async h=>{await h.page.click('#helperUpdateOpen');await h.page.locator('[data-agent-id=mine1] button').click();await h.page.waitForFunction(()=>document.getElementById('helperUpdateStatus').textContent.includes('等待升级确认'));assert.deepEqual(h.posts,[{release_sha256:SHA,agent_ids:['mine1']}]);assert.match(await h.page.locator('[data-agent-id=mine1]').innerText(),/已下发/);assert.doesNotMatch(await h.page.locator('[data-agent-id=mine1]').innerText(),/已上线新版本/);});
   await test('batch submits only explicitly selected eligible owned rows',async h=>{await h.page.click('#helperUpdateOpen');await h.page.locator('[data-agent-id=mine1] input').check();await h.page.locator('[data-agent-id=mine2] input').check();await h.page.click('#helperUpdateBatch');await h.page.waitForFunction(()=>document.getElementById('helperUpdateStatus').textContent.includes('等待升级确认'));assert.deepEqual(h.posts[0],{release_sha256:SHA,agent_ids:['mine1','mine2']});assert.equal(await h.page.locator('[data-agent-id=old] input').isDisabled(),true);});
   await test('old helper is manual-required with disabled action',async h=>{await h.page.click('#helperUpdateOpen');await h.page.locator('[data-agent-id=old]').waitFor();assert.match(await h.page.locator('[data-agent-id=old]').innerText(),/先手动升级/);assert.equal(await h.page.locator('[data-agent-id=old] button').isDisabled(),true);});
   await test('installed and restarted stay unconfirmed, confirmed is explicit',async h=>{h.snapshot.agents[0].job={stage:'installed',version:'0.2.3.2'};h.snapshot.agents[1].job={stage:'restarted',version:'0.2.3.2'};await h.page.click('#helperUpdateOpen');await h.page.locator('[data-agent-id=mine1]').waitFor();assert.match(await h.page.locator('[data-agent-id=mine1]').innerText(),/等待重启确认/);assert.match(await h.page.locator('[data-agent-id=mine2]').innerText(),/等待版本确认/);h.snapshot.agents[0].job.stage='confirmed';await h.page.click('#helperUpdateRefresh');await h.page.waitForFunction(()=>document.querySelector('[data-agent-id=mine1]').textContent.includes('已上线新版本'));});
   await test('rollback and failure reason visible without claiming success',async h=>{h.snapshot.agents[0].job={stage:'rolled_back',reason:'sha_mismatch',version:'0.2.3.2'};await h.page.click('#helperUpdateOpen');await h.page.locator('[data-agent-id=mine1]').waitFor();const text=await h.page.locator('[data-agent-id=mine1]').innerText();assert.match(text,/已回滚/);assert.match(text,/包校验失败/);assert.doesNotMatch(text,/已上线新版本/);});
   await test('package-invalid is explained while an unknown reason is redacted',async h=>{h.snapshot.agents[0].job={stage:'failed',reason:'package_invalid',version:'0.2.3.2'};await h.page.click('#helperUpdateOpen');await h.page.locator('[data-agent-id=mine1]').waitFor();let text=await h.page.locator('[data-agent-id=mine1]').innerText();assert.match(text,/升级包与该 Agent 布局不匹配或包校验失败/);assert.doesNotMatch(text,/package_invalid/);h.snapshot.agents[0].job.reason='helper-internal-detail-must-not-leak';await h.page.click('#helperUpdateRefresh');await h.page.waitForFunction(()=>document.querySelector('[data-agent-id=mine1]').textContent.includes('原因未知'));text=await h.page.locator('[data-agent-id=mine1]').innerText();assert.doesNotMatch(text,/helper-internal-detail-must-not-leak/);});
+  await test('download failure explains the step and checks without claiming success',async h=>{
+   h.snapshot.agents[0].job={stage:'failed',reason:'download_failed',version:'0.2.3.2'};
+   await h.page.click('#helperUpdateOpen');await h.page.locator('[data-agent-id=mine1]').waitFor();
+   const text=await h.page.locator('[data-agent-id=mine1]').innerText();
+   assert.match(text,/升级包下载失败/);assert.match(text,/代理／DNS／文件服务/);
+   assert.doesNotMatch(text,/原因未知|download_failed|已上线新版本/);
+  });
   await test('prototype reason keys are treated as unknown',async h=>{h.snapshot.agents[0].job={stage:'failed',reason:'constructor',version:'0.2.3.2'};await h.page.click('#helperUpdateOpen');await h.page.locator('[data-agent-id=mine1]').waitFor();for(const reason of ['constructor','toString','__proto__']){h.snapshot.agents[0].job.reason=reason;await h.page.click('#helperUpdateRefresh');await h.page.waitForFunction(()=>document.querySelector('[data-agent-id=mine1]').textContent.includes('原因未知'));const text=await h.page.locator('[data-agent-id=mine1]').innerText();assert.doesNotMatch(text,new RegExp(reason.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));}});
   await test('empty catalog disables all issuance',async h=>{h.snapshot.releases=[];await h.page.click('#helperUpdateOpen');await h.page.locator('[data-agent-id=mine1]').waitFor();assert.match(await h.page.locator('#helperUpdateStatus').innerText(),/暂无运维登记/);assert.equal(await h.page.locator('[data-agent-id=mine1] button').isDisabled(),true);});
   await test('rendered remote names are text, not HTML',async h=>{h.snapshot.agents[0].name='<img src=x onerror="window.leaked=true">';await h.page.click('#helperUpdateOpen');await h.page.locator('[data-agent-id=mine1]').waitFor();assert.equal(await h.page.locator('#helperUpdateRows img').count(),0);assert.equal(await h.page.evaluate(()=>window.leaked),undefined);});

@@ -159,7 +159,18 @@ func (h *Hub) listConsoleHelperUpdates(w http.ResponseWriter, r *http.Request, a
 	for _, c := range catalogs {
 		releases = append(releases, release{c.SHA256, c.Version, c.Platform})
 	}
-	sort.Slice(releases, func(i, j int) bool { return releases[i].SHA256 < releases[j].SHA256 })
+	sort.Slice(releases, func(i, j int) bool {
+		cmp, known := compareHelperUpdateVersions(releases[i].Version, releases[j].Version)
+		if known && cmp != 0 {
+			return cmp > 0
+		}
+		_, leftKnown := compareHelperUpdateVersions(releases[i].Version, releases[i].Version)
+		_, rightKnown := compareHelperUpdateVersions(releases[j].Version, releases[j].Version)
+		if leftKnown != rightKnown {
+			return leftKnown
+		}
+		return releases[i].SHA256 < releases[j].SHA256
+	})
 	views := make([]consoleHelperAgent, 0, len(agents))
 	for _, ag := range agents {
 		if ag.OwnerLC != actor {
@@ -240,6 +251,9 @@ func (h *Hub) issueConsoleHelperUpdates(w http.ResponseWriter, r *http.Request, 
 			out.OK = true
 		} else {
 			out.Error = "unavailable"
+			if err.Error() == "version_not_new" {
+				out.Error = "version_not_new"
+			}
 			if strings.Contains(err.Error(), "helper_update_manual_required") {
 				out.Error = "manual_required"
 			}

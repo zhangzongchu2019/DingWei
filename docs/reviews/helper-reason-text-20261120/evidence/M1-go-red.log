@@ -1,0 +1,10 @@
+{"Time":"2026-11-20T02:55:36.306826643Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/m8"}
+{"Time":"2026-11-20T02:55:36.314184695Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestHelperUpdateReasonTextCoversKnownVocabulary"}
+{"Time":"2026-11-20T02:55:36.314263687Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestHelperUpdateReasonTextCoversKnownVocabulary","Output":"=== RUN   TestHelperUpdateReasonTextCoversKnownVocabulary\n"}
+{"Time":"2026-11-20T02:55:36.315587567Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestHelperUpdateReasonTextCoversKnownVocabulary","Output":"    helper_update_reason_text_test.go:71: missing Chinese Console reason text for \"download_failed\"\n"}
+{"Time":"2026-11-20T02:55:36.315619304Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestHelperUpdateReasonTextCoversKnownVocabulary","Output":"    helper_update_reason_text_test.go:74: covered 36 nonempty helper reason cases with 44 Console mappings\n"}
+{"Time":"2026-11-20T02:55:36.315627923Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestHelperUpdateReasonTextCoversKnownVocabulary","Output":"--- FAIL: TestHelperUpdateReasonTextCoversKnownVocabulary (0.00s)\n"}
+{"Time":"2026-11-20T02:55:36.315633073Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestHelperUpdateReasonTextCoversKnownVocabulary","Elapsed":0}
+{"Time":"2026-11-20T02:55:36.315705476Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Output":"FAIL\n"}
+{"Time":"2026-11-20T02:55:36.316530215Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Output":"FAIL\tgithub.com/zhangzongchu2019/dingwei/internal/m8\t0.010s\n"}
+{"Time":"2026-11-20T02:55:36.316559372Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Elapsed":0.01}

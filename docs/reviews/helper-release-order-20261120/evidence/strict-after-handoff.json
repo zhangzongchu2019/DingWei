@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict",
+    "--no-interactive"
+  ],
+  "rc": 0,
+  "utc_start": "2026-11-20T01:02:37.282185+00:00",
+  "end": "2026-11-20T01:02:37.574973+00:00",
+  "git_head": "c70e6a708cb9738b59d283372065674364cb9634",
+  "working_changes": "only OpenSpec tasks checkboxes and handoff",
+  "raw_sha256": "9c44372d05ed67be8ab656e684a3acbda1d06b5f0012b6c9160f965049d6b831"
+}
