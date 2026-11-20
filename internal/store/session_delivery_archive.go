@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"sort"
 	"strings"
 	"time"
 
@@ -15,7 +16,17 @@ import (
 // 的全部负向终态排除表天然排除归档行（零覆盖/零通知/零重投/零崩溃）。
 // 归档 UPDATE 故意不经 markDead／enqueueDeliveryFailureNoticeTx：归档是运维
 // 终态化，不是失败转移，不触发任何通知。
-const sessionDeliveryArchivePredicate = `key_id=? AND session_name=? AND created_at<? AND state IN ('admission_unknown','injected','delivered') AND archived_at IS NULL`
+const sessionDeliveryArchiveScopePredicate = `key_id=? AND session_name=? AND state IN ('admission_unknown','injected','delivered') AND archived_at IS NULL`
+
+const sessionDeliveryArchiveSecondsPrefixLayout = "2006-01-02T15:04:05"
+
+func sessionDeliveryArchiveCreatedBeforeCutoff(createdText string, cutoff time.Time) (time.Time, bool) {
+	created, err := time.Parse(time.RFC3339Nano, createdText)
+	if err != nil {
+		return time.Time{}, false
+	}
+	return created, created.Before(cutoff)
+}
 
 const deliveryArchiveReason = "archived_pre_upgrade"
 
@@ -37,10 +48,13 @@ type SessionDeliveryArchiveInfo struct {
 }
 
 // ListSessionDeliveryArchiveCandidates 逐席谓词：created_at 严格早于 cutoff
-// （等于不归档）∧ 三态 ∧ 未归档。按 (created_at,id) 稳定排序供批次令牌哈希。
+// （等于不归档）∧ 三态 ∧ 未归档。SQL 只按定宽秒前缀取宽超集，先后由
+// sessionDeliveryArchiveCreatedBeforeCutoff 纳秒级精确判定（RFC3339Nano
+// 省尾零，TEXT 字典序不等于时间序）。按真实 (created_at,id) 时间序稳定
+// 排序供批次令牌哈希。
 func (s *SQLite) ListSessionDeliveryArchiveCandidates(ctx context.Context, keyID, sessionName string, cutoff time.Time) ([]SessionDeliveryArchiveCandidate, error) {
-	rows, err := s.db.QueryContext(ctx, `SELECT id,state,created_at FROM session_delivery WHERE `+sessionDeliveryArchivePredicate+` ORDER BY created_at,id`,
-		keyID, sessionName, cutoff.UTC().Format(time.RFC3339Nano))
+	rows, err := s.db.QueryContext(ctx, `SELECT id,state,created_at FROM session_delivery WHERE `+sessionDeliveryArchiveScopePredicate+` AND substr(created_at,1,19)<=?`,
+		keyID, sessionName, cutoff.UTC().Truncate(time.Second).Format(sessionDeliveryArchiveSecondsPrefixLayout))
 	if err != nil {
 		return nil, err
 	}
@@ -52,9 +66,22 @@ func (s *SQLite) ListSessionDeliveryArchiveCandidates(ctx context.Context, keyID
 		if err := rows.Scan(&item.ID, &item.State, &created); err != nil {
 			return nil, err
 		}
-		item.CreatedAt, _ = time.Parse(time.RFC3339Nano, created)
+		createdAt, before := sessionDeliveryArchiveCreatedBeforeCutoff(created, cutoff)
+		if !before {
+			continue
+		}
+		item.CreatedAt = createdAt
 		out = append(out, item)
 	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	sort.Slice(out, func(left, right int) bool {
+		if out[left].CreatedAt.Equal(out[right].CreatedAt) {
+			return out[left].ID < out[right].ID
+		}
+		return out[left].CreatedAt.Before(out[right].CreatedAt)
+	})
 	return out, rows.Err()
 }
 
@@ -69,13 +96,58 @@ func (s *SQLite) ApplySessionDeliveryArchiveBatch(ctx context.Context, keyID, se
 		return 0, err
 	}
 	defer tx.Rollback()
+	type archivePick struct {
+		id      string
+		created time.Time
+	}
+	rows, err := tx.QueryContext(ctx, `SELECT id,created_at FROM session_delivery WHERE `+sessionDeliveryArchiveScopePredicate+` AND substr(created_at,1,19)<=?`,
+		keyID, sessionName, cutoff.UTC().Truncate(time.Second).Format(sessionDeliveryArchiveSecondsPrefixLayout))
+	if err != nil {
+		return 0, err
+	}
+	var picks []archivePick
+	for rows.Next() {
+		var id, created string
+		if err := rows.Scan(&id, &created); err != nil {
+			rows.Close()
+			return 0, err
+		}
+		createdAt, before := sessionDeliveryArchiveCreatedBeforeCutoff(created, cutoff)
+		if !before {
+			continue
+		}
+		picks = append(picks, archivePick{id: id, created: createdAt})
+	}
+	if err := rows.Err(); err != nil {
+		rows.Close()
+		return 0, err
+	}
+	rows.Close()
+	sort.Slice(picks, func(left, right int) bool {
+		if picks[left].created.Equal(picks[right].created) {
+			return picks[left].id < picks[right].id
+		}
+		return picks[left].created.Before(picks[right].created)
+	})
+	if len(picks) > limit {
+		picks = picks[:limit]
+	}
+	if len(picks) == 0 {
+		return 0, nil
+	}
+	placeholders := make([]string, len(picks))
+	args := make([]any, 0, len(picks)+6)
 	nowText := now.UTC().Format(time.RFC3339Nano)
+	args = append(args, deliveryArchiveReason, nowText, nowText, cutoff.UTC().Format(time.RFC3339Nano), batch, operator)
+	for index, pick := range picks {
+		placeholders[index] = "?"
+		args = append(args, pick.id)
+	}
 	result, err := tx.ExecContext(ctx, `UPDATE session_delivery
 		SET state='dead',last_error=?,lease_until=NULL,updated_at=?,
 		    archived_at=?,archived_from=state,archive_cutoff=?,archive_batch=?,archive_operator=?
-		WHERE id IN (SELECT id FROM session_delivery WHERE `+sessionDeliveryArchivePredicate+` ORDER BY created_at,id LIMIT ?)`,
-		deliveryArchiveReason, nowText, nowText, cutoff.UTC().Format(time.RFC3339Nano), batch, operator,
-		keyID, sessionName, cutoff.UTC().Format(time.RFC3339Nano), limit)
+		WHERE id IN (`+strings.Join(placeholders, ",")+`) AND state IN ('admission_unknown','injected','delivered') AND archived_at IS NULL`,
+		args...)
 	if err != nil {
 		return 0, err
 	}
