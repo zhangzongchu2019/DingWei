@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"database/sql"
 	"encoding/json"
 	"fmt"
 	"path/filepath"
@@ -80,6 +81,53 @@ func (f deliveryArchiveFixture) args(t *testing.T, extra ...string) []string {
 	t.Helper()
 	base := []string{"--operator", "ops-1", "--seat", f.seat, "--cutoff", f.confirmedTS(t).Format(time.RFC3339), "--source", "helper_update_audit", "--job-id", f.jobID}
 	return append(base, extra...)
+}
+
+// C5-C1 补点 2：不可解析 created_at 行 fail-closed 不归档，计数单列进
+// dry-run 输出与 apply 审计（unparseable=N）。
+func TestDeliveryArchiveDryRunReportsUnparseable(t *testing.T) {
+	f := newDeliveryArchiveFixture(t, "0.2.3.41")
+	raw, err := sql.Open("sqlite", f.dbPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := raw.ExecContext(f.ctx, `INSERT INTO session_delivery(id,key_id,session_name,envelope_json,source_type,state,attempts,next_attempt_at,created_at,updated_at)
+		VALUES('dw-dlv_bad','u_arch','seat','{}','session_inbound','delivered',0,?,?,?)`,
+		"2026-11-19T12:00:00BAD", "2026-11-19T12:00:00BAD", "2026-11-19T12:00:00BAD"); err != nil {
+		t.Fatal(err)
+	}
+	if err := raw.Close(); err != nil {
+		t.Fatal(err)
+	}
+	var out bytes.Buffer
+	if err := runDeliveryArchive(f.ctx, f.args(t), &out); err != nil {
+		t.Fatal(err)
+	}
+	line := out.String()
+	if !strings.Contains(line, "DELIVERY_ARCHIVE_DRY_RUN") || !strings.Contains(line, "total=3") || !strings.Contains(line, "unparseable=1") {
+		t.Fatalf("C5_CUTOFF_UNPARSEABLE_COUNT dry-run: %s", line)
+	}
+	out.Reset()
+	if err := runDeliveryArchive(f.ctx, f.args(t, "--apply", "--expected-total", "3"), &out); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(out.String(), "archived=3") {
+		t.Fatalf("apply output: %s", out.String())
+	}
+	audits, err := f.db.ListAuditByActorAction(f.ctx, "ops-1", "delivery_archive_applied", 10)
+	if err != nil || len(audits) != 1 {
+		t.Fatalf("audits=%+v err=%v", audits, err)
+	}
+	var detail map[string]any
+	if err := json.Unmarshal([]byte(audits[0].Target), &detail); err != nil {
+		t.Fatal(err)
+	}
+	if value, ok := detail["unparseable"].(float64); !ok || value != 1 {
+		t.Fatalf("C5_CUTOFF_UNPARSEABLE_COUNT audit detail: %+v", detail)
+	}
+	if info, err := f.db.GetSessionDeliveryArchive(f.ctx, "dw-dlv_bad"); err != nil || info != nil {
+		t.Fatalf("C5_CUTOFF_LEXICAL_APPLY malformed row archived: info=%+v err=%v", info, err)
+	}
 }
 
 // G9：--operator 缺失／空白拒绝（usage 错误，零行变更）。

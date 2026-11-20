@@ -365,10 +365,16 @@ func TestDeliveryArchiveCutoffTimeOrderingAndBatchLimit(t *testing.T) {
 func TestDeliveryArchiveCutoffMalformedTimestampFailClosed(t *testing.T) {
 	db, ctx := archiveTestDB(t)
 	cutoff := time.Date(2026, 11, 19, 12, 0, 0, 0, time.UTC)
+	if count, err := db.CountSessionDeliveryArchiveUnparseable(ctx, "u_arch", "seat"); err != nil || count != 0 {
+		t.Fatalf("clean seat unparseable=%d err=%v", count, err)
+	}
 	if _, err := db.db.ExecContext(ctx, `INSERT INTO session_delivery(id,key_id,session_name,envelope_json,source_type,state,attempts,next_attempt_at,created_at,updated_at)
 		VALUES('dw-dlv_bad','u_arch','seat','{"from":"seat#u_arch"}','session_inbound','delivered',0,?,?,?)`,
 		"2026-11-19T12:00:00BAD", "2026-11-19T12:00:00BAD", "2026-11-19T12:00:00BAD"); err != nil {
 		t.Fatal(err)
+	}
+	if count, err := db.CountSessionDeliveryArchiveUnparseable(ctx, "u_arch", "seat"); err != nil || count != 1 {
+		t.Fatalf("C5_CUTOFF_UNPARSEABLE_COUNT: unparseable=%d want=1 err=%v", count, err)
 	}
 	badBefore := archiveFullRow(t, db, ctx, "dw-dlv_bad")
 	candidates, err := db.ListSessionDeliveryArchiveCandidates(ctx, "u_arch", "seat", cutoff)
@@ -381,5 +387,9 @@ func TestDeliveryArchiveCutoffMalformedTimestampFailClosed(t *testing.T) {
 	}
 	if after := archiveFullRow(t, db, ctx, "dw-dlv_bad"); after != badBefore {
 		t.Fatalf("malformed row changed:\nbefore=%s\nafter =%s", badBefore, after)
+	}
+	insertArchiveRow(t, db, ctx, "dw-dlv_good", "delivered", cutoff.Add(-time.Hour), 2)
+	if count, err := db.CountSessionDeliveryArchiveUnparseable(ctx, "u_arch", "seat"); err != nil || count != 1 {
+		t.Fatalf("valid row must not change unparseable count: %d err=%v", count, err)
 	}
 }
