@@ -1,0 +1,13 @@
+{"Time":"2026-11-20T00:23:27.984822088-08:00","Action":"start","Package":"modernc.org/sqlite"}
+{"Time":"2026-11-20T00:23:27.987313235-08:00","Action":"output","Package":"modernc.org/sqlite","Output":"test binary compiled for linux/amd64\n"}
+{"Time":"2026-11-20T00:23:27.987453111-08:00","Action":"run","Package":"modernc.org/sqlite","Test":"TestRegisteredFunctions"}
+{"Time":"2026-11-20T00:23:27.98745885-08:00","Action":"output","Package":"modernc.org/sqlite","Test":"TestRegisteredFunctions","Output":"=== RUN   TestRegisteredFunctions\n"}
+{"Time":"2026-11-20T00:23:27.98787049-08:00","Action":"run","Package":"modernc.org/sqlite","Test":"TestRegisteredFunctions/QueryContext_with_successful_interruption_should_not_leak_unclosed_Rows"}
+{"Time":"2026-11-20T00:23:27.987893208-08:00","Action":"output","Package":"modernc.org/sqlite","Test":"TestRegisteredFunctions/QueryContext_with_successful_interruption_should_not_leak_unclosed_Rows","Output":"=== RUN   TestRegisteredFunctions/QueryContext_with_successful_interruption_should_not_leak_unclosed_Rows\n"}
+{"Time":"2026-11-20T00:23:28.088614117-08:00","Action":"output","Package":"modernc.org/sqlite","Test":"TestRegisteredFunctions/QueryContext_with_successful_interruption_should_not_leak_unclosed_Rows","Output":"--- PASS: TestRegisteredFunctions/QueryContext_with_successful_interruption_should_not_leak_unclosed_Rows (0.10s)\n"}
+{"Time":"2026-11-20T00:23:28.088645744-08:00","Action":"pass","Package":"modernc.org/sqlite","Test":"TestRegisteredFunctions/QueryContext_with_successful_interruption_should_not_leak_unclosed_Rows","Elapsed":0.1}
+{"Time":"2026-11-20T00:23:28.088674881-08:00","Action":"output","Package":"modernc.org/sqlite","Test":"TestRegisteredFunctions","Output":"--- PASS: TestRegisteredFunctions (0.10s)\n"}
+{"Time":"2026-11-20T00:23:28.088679591-08:00","Action":"pass","Package":"modernc.org/sqlite","Test":"TestRegisteredFunctions","Elapsed":0.1}
+{"Time":"2026-11-20T00:23:28.088702038-08:00","Action":"output","Package":"modernc.org/sqlite","Output":"PASS\n"}
+{"Time":"2026-11-20T00:23:28.089364124-08:00","Action":"output","Package":"modernc.org/sqlite","Output":"ok  \tmodernc.org/sqlite\t0.104s\n"}
+{"Time":"2026-11-20T00:23:28.089385271-08:00","Action":"pass","Package":"modernc.org/sqlite","Elapsed":0.105}

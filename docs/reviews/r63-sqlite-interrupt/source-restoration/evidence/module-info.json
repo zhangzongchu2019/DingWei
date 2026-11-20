@@ -1,0 +1,16 @@
+{
+	"Path": "modernc.org/sqlite",
+	"Version": "v1.34.1",
+	"Info": "/home/dev/go/pkg/mod/cache/download/modernc.org/sqlite/@v/v1.34.1.info",
+	"GoMod": "/home/dev/go/pkg/mod/cache/download/modernc.org/sqlite/@v/v1.34.1.mod",
+	"Zip": "/home/dev/go/pkg/mod/cache/download/modernc.org/sqlite/@v/v1.34.1.zip",
+	"Dir": "/home/dev/go/pkg/mod/modernc.org/sqlite@v1.34.1",
+	"Sum": "h1:u3Yi6M0N8t9yKRDwhXcyp1eS5/ErhPTBggxWFuR6Hfk=",
+	"GoModSum": "h1:pXV2xHxhzXZsgT/RtTFAPY6JJDEvOTcTdwADQCCWD4k=",
+	"Origin": {
+		"VCS": "git",
+		"URL": "https://gitlab.com/cznic/sqlite",
+		"Hash": "8406fdaa4d6a65a3d8e27e32891d6307083e4c86",
+		"Ref": "refs/tags/v1.34.1"
+	}
+}

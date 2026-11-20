@@ -1,0 +1,19 @@
+S1 official source verification
+
+Review verifier run against the pre-restoration c40e3e10 anchor, the official Go module archive, and an independently fetched upstream Git repository:
+N4_S1_VERIFY_OK verdict=REWORK deleted1252; official_hunks_byte_exact; frozen_setup_fail; supplemental_green_red_green
+
+Restoration anchor: 88747e21bf690d57b6b4dbff6b74bd70540a801f
+Source Git origin: https://gitlab.com/cznic/sqlite, tag v1.34.1, commit 8406fdaa4d6a65a3d8e27e32891d6307083e4c86
+Module archive h1: h1:u3Yi6M0N8t9yKRDwhXcyp1eS5/ErhPTBggxWFuR6Hfk=
+Module file count: 1323
+Local byte-identical files: 1321
+Local patched files: sqlite.go, func_test.go
+
+Targeted command from third_party/modernc-sqlite, Go 1.22.2 linux/amd64:
+HUB_TEST_PG_STRICT=1 go test -json -run '^TestRegisteredFunctions/QueryContext_with_successful_interruption_should_not_leak_unclosed_Rows$' -count=1 -p 1 -timeout 5m .
+Result: rc 0; target leaf PASS; elapsed 0.104s.
+Raw JSONL: targeted-regression.jsonl
+Raw JSONL SHA-256: eb2ef2cd9322e99e395974b6f878c82366077650bbe5a441bc4c690e5dbc28c8
+
+This evidence verifies source completeness and the targeted regression only. It is not a full package gate or either of the requested byte-comparison builds.

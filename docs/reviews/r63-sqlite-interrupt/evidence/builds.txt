@@ -1,0 +1,20 @@
+N-4 build evidence
+Source commit: c7db0e62ee271236737237b1db2d47a85952d9c2
+Toolchain: go version go1.22.2 linux/amd64
+Command (both runs): PATH=/tmp/lockvenv/bin:/usr/local/bin:/usr/bin:/bin SOURCE_COMMIT=c7db0e62ee271236737237b1db2d47a85952d9c2 ./build.sh /tmp/n4-r63/build-0N
+Canonical test gate: scripts/run-build-tests.sh; both runs ended BUILD_TESTS_OK helper_profiles=2 python=27 shell=2; internal/m8 rc0.
+
+Run 1: 2026-11-20T06:02:41Z to 2026-11-20T06:12:00Z; rc=0
+workpulse       5f4c14f7de97ec78d399b8ec34d276140c3dfd1d9d196f12c9d3de856da86670
+fcs             f4661855156e6a7b0092c523640994c935497b71f8541b1b3583ae3320270518
+file-service    5ed684fb91b5b2a1cf780bb4cb7f845b86bd5ec880f95704d179717cf39f7f27
+nodeagent       1291c5c405f399d736ec51b63e62fef34d08249c00eed3329e2136d41ddddb3f
+
+Run 2: 2026-11-20T06:12:05Z to 2026-11-20T06:21:13Z; rc=0
+workpulse       5f4c14f7de97ec78d399b8ec34d276140c3dfd1d9d196f12c9d3de856da86670
+fcs             f4661855156e6a7b0092c523640994c935497b71f8541b1b3583ae3320270518
+file-service    5ed684fb91b5b2a1cf780bb4cb7f845b86bd5ec880f95704d179717cf39f7f27
+nodeagent       1291c5c405f399d736ec51b63e62fef34d08249c00eed3329e2136d41ddddb3f
+
+Byte comparisons of run 1 vs run 2: workpulse=cmp rc0, fcs=cmp rc0, file-service=cmp rc0, nodeagent=cmp rc0.
+Raw canonical build logs are archived as evidence/build-01.log.gz and evidence/build-02.log.gz; this file captures each build's artifact hashes and elapsed interval.
