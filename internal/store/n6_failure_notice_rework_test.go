@@ -58,7 +58,13 @@ func TestN6RootSenderToChildTargetStillGetsNotice(t *testing.T) {
 					to = "bb.target.user#target-key"
 				}
 				raw, _ := json.Marshal(model.Envelope{ID: "n6-route-matrix", From: from, To: to, Body: "private"})
-				d := model.SessionDelivery{ID: "n6-route-matrix", KeyID: "target-key", SessionName: "target", Envelope: string(raw), SourceType: "session_inbound", State: "sent", Attempts: 1, CreatedAt: now}
+				sourceType := "session_inbound"
+				if targetChild {
+					// The legacy source type marks sub-agent traffic at either end;
+					// it must not be treated as proof that From is a child.
+					sourceType = "session_inbound/subagent/target"
+				}
+				d := model.SessionDelivery{ID: "n6-route-matrix", KeyID: "target-key", SessionName: "target", Envelope: string(raw), SourceType: sourceType, State: "sent", Attempts: 1, CreatedAt: now}
 				if sourceChild || targetChild {
 					d.SubRoute = route
 				}
