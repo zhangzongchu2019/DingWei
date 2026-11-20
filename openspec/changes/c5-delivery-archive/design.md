@@ -39,7 +39,7 @@ N1（组长 15:08:40Z 必补，PM01 认可 dead＋标记列）：**archived_pre_
 
 逐席谓词（key_id＋session_name 定位席）：created_at ＜ cutoff（严格早于；等于不归档）∧ state IN ('admission_unknown','injected','delivered') ∧ archived_at IS NULL。cutoff＝该席 helper 升级 0.2.3.41 后首次连接时刻（组长 14:44:07Z 口径；资格门与读法见 §4.1，未升级席不执行）。state='injected' 即 injected 未 processed、'delivered' 即 delivered 未 injected（processed 为独立终态），与派单三态逐字对应。queued／sent／capability_pending／processed／dead／cancelled／legacy_received 一律不碰。
 
-0078_c5_delivery_archive.sql（**应用库** SQLite 系列 internal/store/migrations/，go:embed sqlite.go:31、账本 schema_migrations sqlite.go:176/433；基线实读止 0077_outbound_intent.sql；PM03 组长 15:08:40Z 确认 0078）。🔴 辨库（PM03 组长要求）：**history 库**系列 internal/store/history_migrations/（go:embed session_history.go:32、账本 session_history_migrations session_history.go:155/171/186）已有 0078_history_provenance.sql——不同库、不同账本、同号不冲突；迁移文件头注释、设计与账本测试均写明所属库，避免运维混淆。与 DEDUP-A 的 PG 0116 又不同系列：
+0082_c5_delivery_archive.sql（**应用库** SQLite 系列 internal/store/migrations/，go:embed sqlite.go:31、账本 schema_migrations sqlite.go:176/433；基线实读止 0077_outbound_intent.sql；PM03 组长 15:08:40Z 确认 0078；🔴 编号后按组长 45873c54 令改 0082——0078～0081 归 r63 N-6 等片，本片应用库迁移占 0082，基线 5248e813 实读止 0077，编号空档由迁移器 fs.Glob＋sort 容忍，r63 集成时账本合流）。🔴 辨库（PM03 组长要求）：**history 库**系列 internal/store/history_migrations/（go:embed session_history.go:32、账本 session_history_migrations session_history.go:155/171/186）已有 0078_history_provenance.sql——不同库、不同账本、同号不冲突；迁移文件头注释、设计与账本测试均写明所属库，避免运维混淆。与 DEDUP-A 的 PG 0116 又不同系列：
 
     -- 应用库（internal/store/migrations/，schema_migrations 账本）；history 库另有 0078_history_provenance，勿混淆
     ALTER TABLE session_delivery ADD COLUMN archived_at TEXT;
@@ -50,7 +50,7 @@ N1（组长 15:08:40Z 必补，PM01 认可 dead＋标记列）：**archived_pre_
     CREATE INDEX IF NOT EXISTS idx_session_delivery_archived
       ON session_delivery(key_id, session_name, archived_at) WHERE archived_at IS NOT NULL;
 
-无数据回填（归档只由运维 CLI 执行）；**应用库** schema_migrations 账本断言同步（0077 锚见 outbound_intent_test.go:99/105 删 version='0077_outbound_intent.sql' 验账本拒收；migration_ledger_test.go 重启幂等格；实现期追加 0078_c5_delivery_archive.sql 计数/digest）。**history 库 session_history_migrations 账本不动**（session_history_provenance_test.go 属 history 库，本片不触）。旧二进制显式 21 列扫描忽略新列⇒不崩。
+无数据回填（归档只由运维 CLI 执行）；**应用库** schema_migrations 账本断言同步（0077 锚见 outbound_intent_test.go:99/105 删 version='0077_outbound_intent.sql' 验账本拒收；migration_ledger_test.go 重启幂等格；实现期追加 0082_c5_delivery_archive.sql 计数/digest）。**history 库 session_history_migrations 账本不动**（session_history_provenance_test.go 属 history 库，本片不触）。旧二进制显式 21 列扫描忽略新列⇒不崩。
 
 ## 4 运维执行面（C5A-002，PM04 已裁 CLI 为主）
 

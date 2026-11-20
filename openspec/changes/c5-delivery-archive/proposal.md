@@ -6,7 +6,7 @@
 
 ## What Changes
 
-- session_delivery 新增五个可空归档标记列（archived_at／archived_from／archive_cutoff／archive_batch／archive_operator）＋部分索引；**应用库** SQLite 迁移 0078_c5_delivery_archive.sql（internal/store/migrations/，schema_migrations 账本；基线实读止 0077；history 库 session_history_migrations 系列另有 0078_history_provenance，不同库不同账本；与 DEDUP-A 的 PG 0116 又不同系列）。
+- session_delivery 新增五个可空归档标记列（archived_at／archived_from／archive_cutoff／archive_batch／archive_operator）＋部分索引；**应用库** SQLite 迁移 0082_c5_delivery_archive.sql（internal/store/migrations/，schema_migrations 账本；基线实读止 0077；history 库 session_history_migrations 系列另有 0078_history_provenance，不同库不同账本；与 DEDUP-A 的 PG 0116 又不同系列）。
 - 归档载体用既有终态 dead＋last_error='archived_pre_upgrade'＋标记列，不用新 state 值（回退审计见 design §2：新 state 值会被旧二进制负向终态表清扫覆盖并发通知）。
 - 运维执行面（PM04 组长 15:08:40Z 改裁 CLI 为主）：新增 workpulse delivery-archive 子命令（--operator 必填、按席 --seat／--cutoff／--source、缺省 dry-run／--apply 执行、--expected-total 护栏、≤500 行分批短事务＋busy 等待、幂等重跑 0 行、审计同 Console 路径），照 helper-update-register 先例（cmd/workpulse/helper_update_cli.go）直接开应用库、与运行中 Hub 经 WAL＋busy_timeout 共存；Console 面板留后续片。
 - 状态栏 unknown 口径：Hub 转发 helper 自报 inbox_lag 时按「归档∩上报」扣减 dispatch_unknown_count 并过滤 deliveries map；逐件查询返回 archived 阶段。
@@ -27,6 +27,6 @@
 
 - PM01（载体，已认可＋N1 必补已落）：dead＋last_error='archived_pre_upgrade'＋五标记列（旧二进制全部消费方对 dead 终态排除，回退零风险，审计表见 design §1／§2）。N1：archived_pre_upgrade 属不通知类（DeliveryFailureReasonAllowed 不含，model/failure_notice.go:16-22）；r63 N-6（设计冻结 9cae701d）以 dead 为通知触发面、其分类表「新增 dead reason 默认不通知」⇒ 对接说明要求 N-6 表显式列 archived_pre_upgrade 为不通知（design §2，组长转 togpt60）；G15／K10 allowlist 误含即红。乙（新 state 值）不取（负向终态表覆盖＋发通知，回退违约）。
 - PM02（状态栏口径与回退显示降级，已接受）：Hub 交集扣减（helper map 上限 256，截断时扣减为下界、可能残余显示，接受并披露）；回退旧二进制状态栏恢复未扣减自报（归档件可能再现 unknown 显示），但不重投、不通知、不崩——如实写进回退手册；helper 侧归档不做。
-- PM03（迁移对号，应用库 0078 已确认）：应用库 internal/store/migrations/ 基线实读止 0077_outbound_intent.sql，本片占 0078_c5_delivery_archive.sql（schema_migrations 账本）；history 库 internal/store/history_migrations/ 已有 0078_history_provenance（session_history_migrations 账本）——不同库不同账本同号不冲突，迁移文件头／设计／账本测试写清所属库避免运维混淆。
+- PM03（迁移对号，应用库 0078 已确认；🔴 实现期按组长 45873c54 令改占 0082，0078～0081 归 r63 N-6 等片）：应用库 internal/store/migrations/ 基线实读止 0077_outbound_intent.sql，本片占 0082_c5_delivery_archive.sql（schema_migrations 账本）；history 库 internal/store/history_migrations/ 已有 0078_history_provenance（session_history_migrations 账本）——不同库不同账本同号不冲突，迁移文件头／设计／账本测试写清所属库避免运维混淆。
 - PM04（运维面，已改裁 CLI 为主）：新增 workpulse delivery-archive 子命令（--operator／--seat／--cutoff／--source／--expected-total／--apply，按席执行、≤500 行分批短事务＋busy 等待、幂等、审计同 Console 路径），照现网先例 workpulse helper-update-register（cmd/workpulse/helper_update_cli.go，--operator、直接开应用库、与运行中 Hub 共存，今天已由运维身份执行过）；Console platform-admin 需业主登录态运维拿不到⇒面板留后续片，本片不强求。
 - PM05（手工升级席 cutoff 时刻来源，已裁甲〔组长 15:27:06Z〕：本轮各席经业主在 Console 点升级属 Hub 驱动，cutoff 取源一 helper_update_confirmed 审计时刻、服务端复核；少数手工升级席取源二宿主 launcher 日志首条 .41 行，运维背书＋审计留痕，偏差认可；乙观测表本片不做。下列选项留档）：Hub 库不持久「首次 .41 连接时刻」（session_endpoint 单行覆盖、无连接历史表；证据 design §4.1）。甲＝资格门从 Hub 读＋时刻取宿主 launcher 日志（helper 每连接打一行 version）首条 .41，运维背书、审计留痕（建议：本轮唯一可精确重建法，但时刻部分非纯 Hub 读，须组长认可此偏差）；乙＝本片 0078 加版本切换观测表（注册时上报版本≠库内版本即写一行 observed_at），后续轮次可纯 Hub 读；本轮 .41 升级（r61）早于本片部署（r62）⇒观测不到本轮切换、仍须甲回填（可选加固，若并入加 G14／K9）；丙＝升级时轮询 Hub 席位投影近似（touch 粒度、事后不可重建，不建议）。（历史选项留档；已裁甲、乙不做。）

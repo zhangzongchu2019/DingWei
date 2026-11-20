@@ -67,8 +67,8 @@
 - **THEN** 零行变更、零通知、无错误
 
 ### Requirement: C5A-007 迁移与账本
-本变更 SHALL 仅新增**应用库** SQLite 迁移 0078_c5_delivery_archive.sql（internal/store/migrations/，五个可空列＋归档部分索引），同步应用库 schema_migrations 账本断言；history 库 session_history_migrations 系列（另有 0078_history_provenance，不同库不同账本）不动；迁移本身 MUST NOT 回填或修改任何数据行（归档只由运维 CLI 执行）。
+本变更 SHALL 仅新增**应用库** SQLite 迁移 0082_c5_delivery_archive.sql（internal/store/migrations/，五个可空列＋归档部分索引），同步应用库 schema_migrations 账本断言；history 库 session_history_migrations 系列（另有 0078_history_provenance，不同库不同账本）不动；迁移本身 MUST NOT 回填或修改任何数据行（归档只由运维 CLI 执行）。
 
 #### Scenario: C5A-S010 迁移幂等
 - **WHEN** 重复执行迁移并运行账本测试
-- **THEN** 不重复加列建索引，账本含 0078 且全绿，数据行零变更
+- **THEN** 不重复加列建索引，账本含 0082 且全绿，数据行零变更
