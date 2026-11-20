@@ -118,7 +118,7 @@
 - go build ./...（终版）：rc0（c5c1-final-build-all.log）。
 - focused race（终版，store -run TestDeliveryArchive -race）：rc0（75.4s），0 DATA RACE（c5c1-final-focused-race.log）。
 - openspec 1.16.0（终版）：change c5-delivery-archive strict rc0 valid；--all strict 51 通过 0 失败（c5c1-final-openspec-change.log／-all.log）。
-- 全新克隆 VERIFY：本 docs 提交推送后在全新克隆上跑，读数在紧随的 docs 追加提交里补记（本行占位不冒称已跑）。
+- 全新克隆 VERIFY rc0：推送后从 origin 全新克隆（--single-branch qwen38mvb4/c5-archive，克隆目录 /tmp/verify-c5-c1-clone-20261120T135858Z），HEAD=68dcac098ab2f6bd6dda5ed8f2f418bae081d11d，VERIFY_OK products=11 tests=7 raw_files=115 mutations=11 scope_changed=135。本行读数由紧随的 docs 追加提交补记（仅改本行与 SHA256SUMS 内 REPORT 摘要）。
 - canonical run-build-tests／m8 整包／浏览器全量等长门：不在本次聚焦门内冒称已跑，留复核方在新锚一次跑（组长令）。
 
 ### 提交与边界
