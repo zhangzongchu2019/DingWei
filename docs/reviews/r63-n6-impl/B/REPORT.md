@@ -66,3 +66,75 @@ F1-specific verification is recorded separately from the Slice B gates above; th
 | Isolated `scripts/run-build-tests.sh` | PASS, rc=0; `BUILD_TESTS_OK helper_profiles=2 python=27 shell=2`; inventory=97 |
 
 Raw logs: `evidence/f1-store-count1.log`, `evidence/f1-route-regression.log`, `evidence/f1-history-retry.log`, `evidence/f1-mutation-verified-route.log`, and `evidence/f1-run-build-tests.log`.
+
+
+## N-6 c60 author-gate completion and m8 skip register
+
+**Frozen product/source anchor:** `c60e0eaa5364e379350b679fb1526bc70e7e35e2`. The following evidence was collected against that exact source commit; this section is append-only.
+
+### Author gates
+
+| Gate | Result | Evidence |
+|---|---|---|
+| Full browser runner | PASS, rc=0, 56/56 suites; elapsed 901.640s | `/tmp/n6-m8-reruns/c60e0eaa-browser-full.receipt` (receipt generated 2026-11-20T05:18:38Z; `aggregate_rc=0`) |
+| A-2 positive regression | PASS, rc=0; 5 pass, 0 fail, 0 skip; 3.454s | `TestN6RootSenderToChildTargetStillGetsNotice`; `/tmp/n6-m8-reruns/a2-green.jsonl` |
+| B-3/B-4 positive regressions | PASS, rc=0; 4 pass, 0 fail, 0 skip; 2.840s | `TestN6ProjectorStartsAfterIdentityWiring`, `TestN6PendingRootNoticeKeepsOriginalIdentityAfterSameNameReenrollment`, `TestN6LegacyRootNoticeWithoutStableIdentityFailsClosed`, `TestRouteToSessionPersistsAuthenticatedSenderAgentID`; `/tmp/n6-m8-reruns/b3-b4-green.jsonl` |
+| A-2 required-red mutation | EXPECTED RED, rc=1; 3 pass, 2 fail; business assertion `N6_ORIGIN_TARGET_MATRIX: source_child=false target_child=true notices=0 want=1` | `/tmp/n6-m8-reruns/a2-must-red.jsonl`; SHA-256 `6ab1f9b9416f324831219e6dc51dde3a945ba71f699eceb5bf15bd1ef6afc99c` |
+| B-3 required-red mutation | EXPECTED RED, rc=1; 0 pass, 1 fail; `N6_PROJECTOR_STARTS_BEFORE_IDENTITY_WIRING` | `/tmp/n6-m8-reruns/b3-must-red.jsonl`; SHA-256 `6dc67afc9e1e87c01054b61efe3fa81f938b9f04a20eddcbbaf726d8e44e6257` |
+| B-4 required-red mutation | EXPECTED RED, rc=1; 1 pass, 1 fail; `TestRouteToSessionPersistsAuthenticatedSenderAgentID` failed after mutation blanked authenticated `SourceAgentID` | `/tmp/n6-m8-reruns/b4-must-red.jsonl`; SHA-256 `dfde2abce4390a85316a42a83f7831b1ae1e2acd19676a1e0a72513761815f2f` |
+
+All mutations were run in an isolated temporary worktree at c60 and the worktree was verified restored clean. No product source edits were made after c60. The five-round Z-3 decision relies on the original five serial full-package runs and the approved interrupted-only failure form; rounds 6 and 7 were also run serially and passed (rc=0 each), as extra retained evidence.
+
+### Five-round m8 skip names and conditions
+
+The following 45 unique tests were skipped once in each of the five original serial rounds (45 skip events per round). Conditions are listed per test.
+
+## `internal/m8` (45 unique names)
+
+| Test | Skip condition |
+|---|---|
+| `TestBlockerAcrossRealHTTPHelperIPCMCP` | Requires `DW_DESKTOP_INTEGRATION_PYTHON` to run the real helper IPC/MCP integration. |
+| `TestChangeEvidenceConsoleBrowser` | Requires `CHANGEFLOW_PLAYWRIGHT` to point to the installed Playwright module. |
+| `TestConsolePlatformPayloadDump` | Runs only when the browser payload-extraction gate sets `DW_CONSOLE_PLATFORM_PAYLOAD_OUT`. |
+| `TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel` | Deliberate K13 deferral: case-record model is absent, so started state cannot yet be derived. No environment opt-in exists. |
+| `TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread` | Requires `DW_ACK_V2_E2E_PYTHON` and the actual CLI/Hub acceptance fixture. |
+| `TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist` | Requires `DW_ACK_V2_E2E_PYTHON` and the actual CLI/Hub acceptance fixture. |
+| `TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread` | Requires `DW_ACK_V2_E2E_PYTHON` and the actual CLI/Hub acceptance fixture. |
+| `TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist` | Requires `DW_ACK_V2_E2E_PYTHON` and the actual CLI/Hub acceptance fixture. |
+| `TestDeliveryACKActualCLICancelAtomicBoundary/claude` | Requires `DW_ACK_V2_E2E_PYTHON` and the actual CLI/Hub acceptance fixture. |
+| `TestDeliveryACKActualCLICancelAtomicBoundary/codex` | Requires `DW_ACK_V2_E2E_PYTHON` and the actual CLI/Hub acceptance fixture. |
+| `TestDeliveryACKActualCLILateWireTerminal` | Requires `DW_ACK_V2_E2E_PYTHON` and the actual CLI/Hub acceptance fixture. |
+| `TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude` | Requires `DW_ACK_V2_E2E_PYTHON` and the actual CLI/Hub acceptance fixture. |
+| `TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex` | Requires `DW_ACK_V2_E2E_PYTHON` and the actual CLI/Hub acceptance fixture. |
+| `TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude` | Requires `DW_ACK_V2_E2E_PYTHON` and the actual CLI/Hub acceptance fixture. |
+| `TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit` | Requires `DW_ACK_V2_E2E_PYTHON` and the actual CLI/Hub acceptance fixture. |
+| `TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex` | Requires `DW_ACK_V2_E2E_PYTHON` and the actual CLI/Hub acceptance fixture. |
+| `TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected` | Requires `DW_ACK_V2_E2E_PYTHON` and the actual CLI/Hub acceptance fixture. |
+| `TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm` | Requires `DW_ACK_V2_E2E_PYTHON` and the actual CLI/Hub acceptance fixture. |
+| `TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected` | Requires `DW_ACK_V2_E2E_PYTHON` and the actual CLI/Hub acceptance fixture. |
+| `TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm` | Requires `DW_ACK_V2_E2E_PYTHON` and the actual CLI/Hub acceptance fixture. |
+| `TestDesktopMCPRoundTripAcrossRealHub` | Requires `DW_DESKTOP_INTEGRATION_PYTHON` / the isolated desktop Hub round-trip gate. |
+| `TestDeviceClaimAcrossActualClientAndHub` | Requires `DW_DESKTOP_INTEGRATION_PYTHON` / the isolated desktop Hub round-trip gate. |
+| `TestDeviceClaimAcrossActualClientAndPostgres` | Requires `DW_DESKTOP_INTEGRATION_PYTHON` / the isolated desktop PostgreSQL enrollment gate. |
+| `TestEnvelopeReadTimeoutEnvironmentChild` | Child-process-only test; exercised by parent `TestEnvelopeReadTimeoutDerivesFromEnvironment`, which sets `M8_TIMEOUT_CHILD=1`. |
+| `TestFailureNoticeDriverTurnEndToEnd` | Requires `DW_FAILURE_NOTICE_PYTHON` to select the locked helper runtime. |
+| `TestGroupReplyMCP` | Requires `DW_SPEC_E2E_PYTHON` for the locked helper runtime. |
+| `TestHelper0232MixedVersionEndToEnd` | Requires pinned `DW_HELPER_E2E_RELEASE_COMMIT`, `DW_HELPER_E2E_FACTORY_COMMIT`, and `DW_HELPER_E2E_HUB_BINARY` for the immutable old-release compatibility fixture. |
+| `TestHelperSelfUpdateEndToEnd/install_restart_confirm` | Requires immutable release pins and `DW_HELPER_E2E_PYTHON` (or `DW_SPEC_E2E_PYTHON`) plus the isolated self-update fixture. |
+| `TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason` | Requires immutable release pins and `DW_HELPER_E2E_PYTHON` (or `DW_SPEC_E2E_PYTHON`) plus the isolated self-update fixture. |
+| `TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory` | Requires immutable release pins and `DW_HELPER_E2E_PYTHON` (or `DW_SPEC_E2E_PYTHON`) plus the isolated self-update fixture. |
+| `TestHostedBodySendAcrossRealHub` | Requires `DW_DESKTOP_INTEGRATION_PYTHON` for the isolated real-Hub sender fixture. |
+| `TestHostedBodySendSameRequestIDAcrossCLIProcesses` | Requires `DW_DESKTOP_INTEGRATION_PYTHON` for the isolated multi-process sender fixture. |
+| `TestLegacyIngressBurstKeepsFIFOAndCommittedACK` | Requires `DW_DESKTOP_INTEGRATION_PYTHON` for a real legacy helper process. |
+| `TestLegacyIngressDefaultCycleLongBusinessKeepsPong` | Requires `DW_DESKTOP_INTEGRATION_PYTHON` for a real legacy helper process. |
+| `TestLegacyIngressLimitedWirePongCompetition` | Requires `DW_DESKTOP_INTEGRATION_PYTHON` for a real legacy helper process. |
+| `TestLegacyIngressReadPauseResumesWithoutDisconnect` | Requires `DW_DESKTOP_INTEGRATION_PYTHON` for a real legacy helper process. |
+| `TestLegacyIngressSmallControlBlockedPhysicalWrite` | Requires `DW_DESKTOP_INTEGRATION_PYTHON` for a real legacy helper process. |
+| `TestLegacyIngressSmallControlReadPause` | Requires `DW_DESKTOP_INTEGRATION_PYTHON` for a real legacy helper process. |
+| `TestMuxProductHTTP1EightSeats` | Requires `MUX_PUPPETEER` to point to installed `puppeteer-core`. |
+| `TestPilotQuestionAcrossRealHTTPHelperIPCMCP` | Requires `DW_DESKTOP_INTEGRATION_PYTHON` for the isolated loopback helper/MCP fixture. |
+| `TestPilotTemplateAcrossRealHTTPHelperIPCMCP` | Requires `DW_DESKTOP_INTEGRATION_PYTHON` for the isolated loopback helper/MCP fixture. |
+| `TestProjectContextAcrossRealHTTPHelperIPCMCP` | Requires `DW_DESKTOP_INTEGRATION_PYTHON` for the isolated loopback helper/MCP fixture. |
+| `TestR60OutboundControlBackpressureRecoversWithSendStatus` | Requires `DW_DESKTOP_INTEGRATION_PYTHON` for the isolated helper IPC integration. |
+| `TestSessionHistoryTwentyAgentPublishP99` | Opt-in performance gate; requires `DW_SESSION_HISTORY_PERF=1`. |
+| `TestSpecMCPEndToEnd` | Requires `DW_SPEC_E2E_PYTHON` for actual helper/MCP subprocesses. |
