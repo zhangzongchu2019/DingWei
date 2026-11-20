@@ -79,3 +79,48 @@
 - openspec strict：all 51／0，change valid。
 - 迁移器根因修复（超原清单三件）已先报组长（request_id 37e527e32a03），提请 coder56 重点复核。
 交件锚：产品／测试提交 SHA 见 product-manifest.json；交件 tip 见交件信。分支 qwen38mvb4/c5-archive，基线 5248e813，设计冻结 0f7bea51。未推 main、未部署、未动现网数据；归档执行须运维在部署后按席 cutoff 操作。
+
+## 🔴 C5-C1 阻断修订追记（2026-11-20T13:2xZ，组长 ee61e75b 令解冻返工）
+
+触发：coder56 检查点 259907cb（review/coder56solzzc/c5-archive-review-20261120，入口 docs/reviews/c5-9816-review-20261120/CHECKPOINT-C1.md）判 C5-C1 阻断：共享谓词 created_at<? 按 TEXT 字典序比较，RFC3339Nano 省尾零⇒字典序≠时间序；真实 EnqueueSessionDelivery 入库探针三种时间关系候选/apply 各 count3 共 24 FAIL（C5_CUTOFF_LEXICAL）。迁移器指定判据另列通过、helper x20 对照不沿用作者归因——均照录，不在本次修订范围。
+
+### 修法与为什么这样精确（要求 1＋组长 13:0xZ 补两点，dw-dlv_58b5046b）
+
+- 根因：RFC3339Nano 省略小数尾零（整秒省整个小数部分），ASCII '.'(0x2E) 排在 'Z'(0x5A) 前，故「…00.5Z」字典序小于「…00Z」而时间上晚 500ms；任何直接 TEXT `<`/`<=` 比较都可能误归档晚行、漏归档早行。
+- 组长补点 1 只读核（UTC/格式不变量）：写入路径代码核——session_delivery.created_at 全部三处写入（EnqueueSessionDelivery sqlite.go:2158、outbound_intent.go:136、failure_notice.go:121）均 `.UTC().Format(time.RFC3339Nano)`；全仓无 UPDATE 改写 created_at（grep 零命中）。但现网应用库（WP_DB_PATH 缺省 /data/workpulse.db）不在作者席可触达范围（本机 /data 无该库），存量行是否含 +hh:mm 偏移或它格式无法逐行实证⇒按组长备选取最保守者：**整表取候选**（SQL 只按 key_id/session_name/三态/archived_at IS NULL 取行，不做任何 TEXT 时间比较、不依赖任何文本格式不变量），精确判一律在 Go。
+- 修法（产品 internal/store/session_delivery_archive.go＋cmd/workpulse/delivery_archive_cli.go 两件）：
+  1. 候选与 apply 的 SQL 均只按席位范围取行（整表取候选）；先后由共享判定函数 sessionDeliveryArchiveCreatedBeforeCutoff 决定：time.Parse(RFC3339Nano) 后 `created.Before(cutoff)`——纳秒级、无舍入、严格早于（等于⇒false）。解析失败⇒一律不归档（fail-closed）。
+  2. 候选清单与 apply 共用该函数；apply 在事务内 SELECT 范围行→同函数复判→按真实 (created_at,id) 时间序排序→取前 limit 个 id→UPDATE（WHERE 仍带 state 三态∧archived_at IS NULL 幂等守卫，SET 子句逐字不变）。dry-run 清单与 apply 从此同源同序，--expected-total 护栏建立在正确清单上。
+  3. 组长补点 2：新增 CountSessionDeliveryArchiveUnparseable（该席三态∧未归档范围内 created_at 不可解析行数）；CLI dry-run 输出单列 `unparseable=N`，apply 审计 detail 增 unparseable 字段；不可解析行永不归档。
+  4. 不改写任何历史 created_at；不用毫秒、julianday 浮点或任何舍入；不新增迁移、不动 0082。
+- 代价披露：候选取数为按席范围内扫描（三态∧未归档行集），离线运维 CLI 可接受；实时 claim/send 热路径零改动。
+- 排序语义变化披露：原 ORDER BY created_at,id 是 TEXT 序；现候选与分批均按真实时间序（同刻按 id 升序）。批次令牌哈希（CLI sha256(ids)）随之反映真实时间序——这是修复的一部分，dry-run 与 apply 一致。
+
+### 永久格与必红刀（要求 2）
+
+- TestDeliveryArchiveCutoffNanosecondPrecision：8 子格＝整秒 cutoff 对晚 500ms 小数行（不归档）／小数 cutoff 对早 500ms 整秒行（归档）／省尾零晚 1ns（不归档）／省尾零早 1ns（归档）／严格相等整秒（不归档）／严格相等小数（不归档）／早 1ns（归档）／晚 1ns（不归档，cutoff 尾零省略形）。每格候选与 apply 各测，不归档行与范围外守卫行整行（11 列）不变断言；断言签名 C5_CUTOFF_LEXICAL_CANDIDATE／C5_CUTOFF_LEXICAL_APPLY。
+- TestDeliveryArchiveCutoffTimeOrderingAndBatchLimit：跨秒小数混合 6 行，断言真实时间序（含同刻 id 平局 a<b）＋limit=2 分批按时间序取首（4 批 2/2/1/0）＋晚行整行不变。
+- TestDeliveryArchiveCutoffMalformedTimestampFailClosed：不可解析 created_at（定宽前缀合法、整体非法）候选与 apply 均排除、整行不变。
+- TestDeliveryArchiveDryRunReportsUnparseable（CLI，组长补点 2）：真实夹具＋raw 插入不可解析行⇒dry-run 输出 total=3 且 unparseable=1；apply（expected-total=3）归档 3、审计 detail unparseable=1、不可解析行 GetSessionDeliveryArchive 返回 nil（未归档）。store 面 MalformedTimestampFailClosed 格同步断言计数（空席 0／插入后 1／加合法行仍 1）。
+- K13 刀（终版重跑）：共享判定函数改回 TEXT 字符串比较⇒编译 0；store 边界格业务红（3 顶层 FAIL／6 处 C5_CUTOFF 断言命中）＋CLI unparseable 格红（不可解析行被误归档，1 顶层／1 断言）；原 SHA 精确还原（store c3d13940b95287c1290dd36c94ad1c703e52c0663ed680b005f2b1c0d1691742／CLI 5419ad3fb5223bbc9a7daad1c8309d909a560ba8fd6dca45a2b5f9572f2adfc4）、还原双面绿。日志 c5c1-knife-K13-v2-*.log；v1 秒前缀方案时的旧刀日志 c5c1-knife-K13-*.log 保留为历史。
+- 修前红因果对照：还原冻结源 9816df8e4 产品件⇒新格红（含 malformed 格——旧码对非法文本忽略解析错误仍归档）；还原修后件 SHA 逐字同⇒绿（终版重跑另档）。
+
+### 本片其余时间比较自查与全仓候选（要求 3）
+
+逐处结论见 evidence/c5c1-selfcheck-timing-comparisons.txt：本片唯一 SQL TEXT 时间比较＝原 :18 谓词（已修）；ListAuditByActorAction 的 ORDER BY ts 为 RFC3339 秒级定宽（WriteAudit sqlite.go:3669），字典序＝时间序、仅排序无范围谓词，CLI 来源复核用解析后 Go time；m8 四件与 CLI 无 SQL 时间比较；sqlite.go C5 增量无新增比较；迁移器件无时间比较。全仓同类候选（不在本片修，登记候组长另派）：sqlite.go:2229/2289/2326（created_at<=）、2366/2367（next_attempt_at<=/>）、failure_notice.go:210/220（updated_at 窗）、outbound_intent.go:110/113（created_at>= 配额窗）、console_auth.go:59/82/129（expires_at）、console_spec_presplit.go:120、spec_clarification_login.go:24/49（expires_at<=）。PG 侧（extseat/hosted）timestamptz/now() 类型化比较非同类（g4_backup.created_at timestamptz，hosted/schema.go:159）。
+
+### 门读数（要求 4；聚焦门，最终长门留复核方新锚一次跑）
+
+- 聚焦 count3（终版）：store -run TestDeliveryArchive rc0；cmd/workpulse -run DeliveryArchive rc0；m8 -run Archive rc0（evidence/c5c1-final-*-focus-count3.log；v1 轮 c5c1-*-focus-count3.log 保留历史）。
+- store 整包 -count=1（终版）：rc0（213.9s，c5c1-final-store-full.log）。
+- cmd/workpulse 整包首轮：rc1＝包级 10 分钟默认超时 panic（running tests: TestHostedLifecycleNodeDown (1s)，该格自带 2s 死线、非归档路径；无业务断言 FAIL；当时机器并行负载 loadavg≈7），原日志保留 c5c1-workpulse-full-timeout.log。
+- cmd/workpulse 整包复跑（-timeout 25m，v1 件）：rc1（672s，非超时），唯一 FAIL＝TestEmptyDBHubEntryMigratesAndCreatesNoAccount（migrate_refuse_test.go:76「账上 18 条，要 16 条」）——🔴 既有钉值失配，非 C5-C1 引入：该格钉 newplat PG 账本 16 条，基线 5248e813 已含 18 条迁移（0112_np_agent_display_name／0113_extseat_groups 为它片并入）；C5 片与 C5-C1 均不动 newplat 迁移。因果对照：冻结源 9816df8e4 临时树单跑同格同签名红（c5c1-frozen-emptydb-red.log），当前树单跑同红（c5c1-current-emptydb-red.log）。按「不修无关格」纪律不在本片改钉值，登记报组长裁定（归集成片或另派钉值修订）；复核方最终长门会遇同红，先此披露。排除该格的整包对照：v1 件 -skip 轮 rc0（768.6s，c5c1-workpulse-full-skip-v1-intermediate.log）；终版件 -skip 轮 rc0（518.5s，c5c1-final-workpulse-full-skip.log）。
+- go build ./...（终版）：rc0（c5c1-final-build-all.log）。
+- focused race（终版，store -run TestDeliveryArchive -race）：rc0（75.4s），0 DATA RACE（c5c1-final-focused-race.log）。
+- openspec 1.16.0（终版）：change c5-delivery-archive strict rc0 valid；--all strict 51 通过 0 失败（c5c1-final-openspec-change.log／-all.log）。
+- 全新克隆 VERIFY：本 docs 提交推送后在全新克隆上跑，读数在紧随的 docs 追加提交里补记（本行占位不冒称已跑）。
+- canonical run-build-tests／m8 整包／浏览器全量等长门：不在本次聚焦门内冒称已跑，留复核方在新锚一次跑（组长令）。
+
+### 提交与边界
+
+只追加提交链：v1（秒前缀超集方案，组长补点前）产品 0ba8258d2e4a83687d63d2cbdc4eec8893939455→测试 015cf159cb33445518b4950bd1714e22a64c05ba→openspec 2028e48ad8f30e6b1c3ea241e3b57319d4f98b97，保留为中间历史；终版（组长 13:0xZ 补两点后）产品 72a9cd3f059ed4de1d5d65bfcd2ed9a7e0344ccf（session_delivery_archive.go＋delivery_archive_cli.go）→测试 4e55bc672c804d8109f99077a3a93e0e445972d6（store＋CLI 两测试件）→openspec a6de8e8e4b89996039f1b28e076eb0d8ad7729f2（design 终版机制＋tasks T-11）→本 docs 提交（REPORT 追记＋证据＋manifest＋SHA256SUMS）。manifest 产品/测试 SHA 按终版 Git 对象更新；旧冻结锚 91e0eb649/9816df8e4 与旧证据保留历史不抹除。修前红因果对照（c5c1-prefix-red.log）系 v1 测试面对冻结产品件所跑（边界语义与终版相同；终版新增计数 API 为新增面，冻结源无此 API、不可编译对照，如实披露）。未推 main、未部署、未执行任何现网归档；期限 2026-11-23T06:00Z。

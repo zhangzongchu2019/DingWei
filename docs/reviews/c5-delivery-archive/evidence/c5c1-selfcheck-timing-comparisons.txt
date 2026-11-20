@@ -1,0 +1,32 @@
+C5-C1 要求3 自查：本片其余 created_at／RFC3339Nano TEXT 大小比较（对象 2028e48ad8）
+== 本片产品件 SQL 时间比较 grep（修后）==
+internal/m8/terminal.go:2513:        if ((term.cols && term.rows) || attempts >= maxAttempts) {
+internal/m8/console_mux_transport.go:541:		case permits <- struct{}{}:
+== 结论逐处 ==
+1 session_delivery_archive.go 原:18 created_at<? —— 唯一阻断点，已修（共享函数纳秒判）。
+2 ListAuditByActorAction ORDER BY ts ASC —— audit_log.ts 由 WriteAudit(sqlite.go:3669) .UTC().Format(RFC3339) 写入：秒级定宽、无小数⇒字典序＝时间序；仅排序无范围谓词；CLI verifyDeliveryArchiveCutoffFromAudit 用解析后 Go time（Before/Equal）。合规，不改。
+3 m8/delivery_archive.go、inbox_lag.go、terminal.go、console_mux_transport.go —— 无 SQL 时间比较（grep 命中为 Go 通道/布尔表达式）；归档时刻经 ArchivedSessionDeliveryTimesAmong Go 解析。合规。
+4 cmd/workpulse/delivery_archive_cli.go —— cutoff Go time.Parse/Equal/Before；无 TEXT 比较。合规。
+5 sqlite.go C5 增量（git diff 5248e813..9816df8e4）—— 无新增时间比较（grep created_at/archived_at/cutoff 零命中）。
+6 openspec_confirmation_migration.go —— 迁移账本逻辑，无时间比较。
+== 全仓同类候选（不在本片修，登记候组长另派）==
+internal/store/console_auth.go:27:		JOIN console_principal p ON p.id=s.principal_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND p.active=1 AND s.expires_a
+internal/store/console_auth.go:52://   - `expires_at>?`(now)   —— **已经过期的不得被续活**(否则「过期」形同虚设)
+internal/store/console_auth.go:53://   - `expires_at<?`(新值)  —— 只延长不缩短(并发多标签下，晚到的旧值不得把已续的窗口拉回来
+internal/store/console_auth.go:59:		WHERE id=? AND revoked_at IS NULL AND expires_at>? AND expires_at<?`,
+internal/store/console_auth.go:82:		WHERE s.id=? AND s.principal_id=? AND s.revoked_at IS NULL AND s.expires_at>? AND p.active=1
+internal/store/console_auth.go:129:		WHERE c.token_hash=? AND c.agent_id=? AND c.page_id=? AND c.revoked_at IS NULL AND c.expires_at>? AND s.revoked_at IS NULL 
+internal/store/console_spec_presplit.go:120:	_, err := s.db.ExecContext(ctx, `UPDATE console_spec_presplit_request SET status='failed',failure_reason='restart',
+internal/store/failure_notice.go:210: WHERE id IN (SELECT id FROM session_delivery WHERE COALESCE(ack_protocol,0)<>2 AND state NOT IN ('processed','dead','cance
+internal/store/failure_notice.go:220:	recent, err := collectFailureRows(ctx, tx, sessionDeliverySelect+` WHERE state='dead' AND updated_at>=? AND updated_at<=? 
+internal/store/outbound_intent.go:110:	if err = tx.QueryRowContext(ctx, `SELECT count(*) FROM outbound_intent WHERE sender_id=? AND created_at>=?`, v.SenderID, 
+internal/store/outbound_intent.go:113:	if err = tx.QueryRowContext(ctx, `SELECT count(*) FROM outbound_intent WHERE created_at>=?`, cutoff).Scan(&total); err !=
+internal/store/spec_clarification_login.go:24:	if _, err = tx.ExecContext(ctx, `DELETE FROM spec_clarification_login_state WHERE expires_at<=?`, now.UTC().Forma
+internal/store/spec_clarification_login.go:49:	err = tx.QueryRowContext(ctx, `SELECT question_id FROM spec_clarification_login_state WHERE state_sha=? AND cooki
+internal/store/sqlite.go:2229:		WHERE key_id=? AND session_name=? AND NOT (COALESCE(ack_protocol,0)=2 AND state IN ('delivered','injected','admission_unknown'))
+internal/store/sqlite.go:2289:		WHERE key_id=? AND session_name=? AND state='capability_pending' AND provenance='capability_pending_ack_v1' AND (attempts>=12 OR
+internal/store/sqlite.go:2326:		WHERE state='capability_pending' AND provenance='capability_pending_ack_v1' AND (attempts>=12 OR created_at<=?)
+internal/store/sqlite.go:2366:		WHERE key_id=? AND session_name=? AND state IN ('queued','sent','delivered') AND (state<>'delivered' OR COALESCE(ack_protocol,0)
+internal/store/sqlite.go:2367:		AND NOT EXISTS (SELECT 1 FROM session_delivery active WHERE active.key_id=d.key_id AND active.session_name=d.session_name AND ac
+== 非同类 ==
+PG 侧（internal/extseat、internal/hosted）用 timestamptz/now() 类型化比较（g4_backup.created_at timestamptz，hosted/schema.go:159），非 TEXT 字典序问题。

@@ -1,0 +1,16 @@
+--- FAIL: TestDeliveryArchiveCutoffNanosecondPrecision (2.26s)
+    --- FAIL: TestDeliveryArchiveCutoffNanosecondPrecision/whole_second_cutoff_later_fractional_row (0.29s)
+        session_delivery_archive_test.go:286: C5_CUTOFF_LEXICAL_CANDIDATE whole_second_cutoff_later_fractional_row: candidates=1 want=0 ([{ID:dw-dlv_target State:delivered CreatedAt:2026-11-19 12:00:00.5 +0000 UTC}])
+    --- FAIL: TestDeliveryArchiveCutoffNanosecondPrecision/fractional_cutoff_earlier_whole_second_row (0.26s)
+        session_delivery_archive_test.go:286: C5_CUTOFF_LEXICAL_CANDIDATE fractional_cutoff_earlier_whole_second_row: candidates=0 want=1 ([])
+    --- FAIL: TestDeliveryArchiveCutoffNanosecondPrecision/trailing_zero_omission_row_1ns_later (0.27s)
+        session_delivery_archive_test.go:286: C5_CUTOFF_LEXICAL_CANDIDATE trailing_zero_omission_row_1ns_later: candidates=1 want=0 ([{ID:dw-dlv_target State:delivered CreatedAt:2026-11-19 12:00:00.100000001 +0000 UTC}])
+    --- FAIL: TestDeliveryArchiveCutoffNanosecondPrecision/trailing_zero_omission_row_1ns_earlier (0.28s)
+        session_delivery_archive_test.go:286: C5_CUTOFF_LEXICAL_CANDIDATE trailing_zero_omission_row_1ns_earlier: candidates=0 want=1 ([])
+--- FAIL: TestDeliveryArchiveCutoffTimeOrderingAndBatchLimit (0.31s)
+    session_delivery_archive_test.go:333: C5_CUTOFF_LEXICAL_CANDIDATE ordering: got=[dw-dlv_tie_a dw-dlv_tie_b dw-dlv_r3 dw-dlv_r4] want=[dw-dlv_tie_a dw-dlv_tie_b dw-dlv_r3 dw-dlv_r2 dw-dlv_r4]
+--- FAIL: TestDeliveryArchiveCutoffMalformedTimestampFailClosed (0.30s)
+    session_delivery_archive_test.go:376: C5_CUTOFF_LEXICAL_CANDIDATE malformed: candidates=[{ID:dw-dlv_bad State:delivered CreatedAt:0001-01-01 00:00:00 +0000 UTC}] err=<nil>
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	2.885s
+FAIL

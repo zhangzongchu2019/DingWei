@@ -1,0 +1,6 @@
+2026/11/20 05:30:20 newplat migrate: applied 0001_core_baseline.sql, 0100_identity_baseline.sql, 0101_group_communication.sql, 0102_device_claim.sql, 0103_agent_last_source_r31.sql, 0104_np_session_created_at.sql, 0105_extseat.sql, 0106_tempgroup.sql, 0107_mcpgw_oauth.sql, 0108_extseat_short_name.sql, 0110_extseat_expect_reply.sql, 0111_extseat_feishu_copy.sql, 0112_np_agent_display_name.sql, 0113_extseat_groups.sql, 0114_agent_feishu_summary_copy.sql, 0200_hosted_r30_baseline.sql, 0201_hosted_node_access_r31.sql, 0300_console_transport_slot.sql
+--- FAIL: TestEmptyDBHubEntryMigratesAndCreatesNoAccount (6.41s)
+    migrate_refuse_test.go:76: 账上 18 条，要 16 条（含 0001_core_baseline、0100_identity_baseline、0101_group_communication、0102_device_claim、0103_agent_last_source_r31、0104_np_session_created_at、0105_extseat、0106_tempgroup、0107_mcpgw_oauth、0108_extseat_short_name、0110_extseat_expect_reply、0111_extseat_feishu_copy、0114_agent_feishu_summary_copy、0200_hosted_r30_baseline、0201_hosted_node_access_r31、0300_console_transport_slot）
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/cmd/workpulse	6.447s
+FAIL

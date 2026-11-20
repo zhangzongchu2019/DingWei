@@ -3,9 +3,9 @@
  "branch": "qwen38mvb4/c5-archive",
  "baseline": "5248e813a11443f1f0a2948508337fd1e6ee5eec",
  "design_freeze": "0f7bea51c1944190689a4ce825f03337aa3dfb0c",
- "product_commit": "7d10f95fd6e09d630970c6dc68ae253c03d29e07",
- "test_commit": "0841ea978353023544cef1a24ce2af75d75888f4",
- "head_at_generation": "19521462a5742a8af08b6d8e1fa265c8a9a58401",
+ "product_commit": "72a9cd3f059ed4de1d5d65bfcd2ed9a7e0344ccf",
+ "test_commit": "4e55bc672c804d8109f99077a3a93e0e445972d6",
+ "head_at_generation": "a6de8e8e4b89996039f1b28e076eb0d8ad7729f2",
  "products": [
   {
    "path": "internal/store/migrations/0082_c5_delivery_archive.sql",
@@ -13,7 +13,7 @@
   },
   {
    "path": "internal/store/session_delivery_archive.go",
-   "sha256": "a50695e14294aefa3d4911e8ba465d5f7b13f18c7e360f9acc5f0436502fb6e7"
+   "sha256": "c3d13940b95287c1290dd36c94ad1c703e52c0663ed680b005f2b1c0d1691742"
   },
   {
    "path": "internal/store/sqlite.go",
@@ -41,7 +41,7 @@
   },
   {
    "path": "cmd/workpulse/delivery_archive_cli.go",
-   "sha256": "7e7ba3c52447bb733d4a388c57adbf541e557ab4bc4139e3a95d7026c3f689f9"
+   "sha256": "5419ad3fb5223bbc9a7daad1c8309d909a560ba8fd6dca45a2b5f9572f2adfc4"
   },
   {
    "path": "cmd/workpulse/main.go",
@@ -55,7 +55,7 @@
  "tests": [
   {
    "path": "internal/store/session_delivery_archive_test.go",
-   "sha256": "429d2a207db41ac77951f1690d08935b3b5eecfe10141505d405240c5907af79"
+   "sha256": "3ad8ea543002040b61ebede90ddb415fbdc45db4a6ee06effd906d38e67b5092"
   },
   {
    "path": "internal/store/migration_ledger_test.go",
@@ -67,7 +67,7 @@
   },
   {
    "path": "cmd/workpulse/delivery_archive_cli_test.go",
-   "sha256": "4b0be5845d48ff4d5b46eb08aa8affcbbc0bf2d7c47a297686d8811a96037cd7"
+   "sha256": "0b37f34f4d99994ac731202fd3a9564a7ddbdc865a5db64f9adab60efb74c316"
   },
   {
    "path": "view-service/renderer-delivery-archive-regression.js",

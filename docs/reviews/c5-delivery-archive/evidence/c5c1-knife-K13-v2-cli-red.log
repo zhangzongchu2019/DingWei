@@ -1,0 +1,5 @@
+--- FAIL: TestDeliveryArchiveDryRunReportsUnparseable (0.33s)
+    delivery_archive_cli_test.go:108: C5_CUTOFF_UNPARSEABLE_COUNT dry-run: DELIVERY_ARCHIVE_DRY_RUN seat=u_arch:seat endpoint_version=0.2.3.41 cutoff=2026-11-20T13:38:05Z source=helper_update_audit total=4 unparseable=1 token=d8aeefb18299201180cad1d855f5e63ac4ee991633d65da40e6667f4ce502d68 samples=dw-dlv_bad,dw-dlv_00000000000000000000000000000001,dw-dlv_00000000000000000000000000000002,dw-dlv_00000000000000000000000000000003
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/cmd/workpulse	0.375s
+FAIL
