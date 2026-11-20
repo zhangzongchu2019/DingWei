@@ -1,0 +1,37 @@
+{
+  "source": "444643076f5933c4657535f8b5f0e2511c16b4e4",
+  "command": "HUB_TEST_PG_STRICT=1 go test -json ./internal/m8 -run ^TestNewSessionNameNotifiesFeishuOnceAndReconnectFlappingStaySilent$ -count=30 -p 1 -timeout 60m",
+  "start_utc": "2026-11-20T04:57:05.593482+00:00",
+  "start_uptime": "2941524.70 43877908.62",
+  "rc": 1,
+  "elapsed_seconds": 20.915,
+  "end_utc": "2026-11-20T04:57:26.508851+00:00",
+  "end_uptime": "2941545.61 43878155.35",
+  "output": "/tmp/n6-m8-reruns/44464307-count30.jsonl",
+  "selected_test_events": {
+    "run": 30,
+    "output": 464,
+    "pass": 28,
+    "fail": 2
+  },
+  "failures": [
+    {
+      "test": "TestNewSessionNameNotifiesFeishuOnceAndReconnectFlappingStaySilent",
+      "output": [
+        "    hub_test.go:3741: interrupted (9)\n",
+        "--- FAIL: TestNewSessionNameNotifiesFeishuOnceAndReconnectFlappingStaySilent (0.12s)\n",
+        "    hub_test.go:3741: interrupted (9)\n",
+        "--- FAIL: TestNewSessionNameNotifiesFeishuOnceAndReconnectFlappingStaySilent (0.13s)\n"
+      ]
+    },
+    {
+      "test": "TestNewSessionNameNotifiesFeishuOnceAndReconnectFlappingStaySilent",
+      "output": [
+        "    hub_test.go:3741: interrupted (9)\n",
+        "--- FAIL: TestNewSessionNameNotifiesFeishuOnceAndReconnectFlappingStaySilent (0.12s)\n",
+        "    hub_test.go:3741: interrupted (9)\n",
+        "--- FAIL: TestNewSessionNameNotifiesFeishuOnceAndReconnectFlappingStaySilent (0.13s)\n"
+      ]
+    }
+  ]
+}

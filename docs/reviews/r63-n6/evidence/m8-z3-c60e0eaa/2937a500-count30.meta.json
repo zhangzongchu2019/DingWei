@@ -1,0 +1,17 @@
+{
+  "source": "2937a5009e00a5eb0bdcdd913c00ceac72559edc",
+  "command": "HUB_TEST_PG_STRICT=1 go test -json ./internal/m8 -run ^TestNewSessionNameNotifiesFeishuOnceAndReconnectFlappingStaySilent$ -count=30 -p 1 -timeout 60m",
+  "start_utc": "2026-11-20T04:43:08.420746+00:00",
+  "start_uptime": "2940687.53 43866268.86",
+  "rc": 1,
+  "elapsed_seconds": 21.243,
+  "end_utc": "2026-11-20T04:43:29.664311+00:00",
+  "end_uptime": "2940708.77 43866517.24",
+  "output": "/tmp/n6-m8-reruns/2937a500-count30.jsonl",
+  "selected_test_events": {
+    "run": 30,
+    "output": 464,
+    "pass": 28,
+    "fail": 2
+  }
+}

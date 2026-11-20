@@ -185,3 +185,24 @@ Each mutation below was applied in an isolated temporary c60 worktree, produced 
 ### Portable five-round m8 logs
 
 The five original serial full-package run logs are committed as gzip files under `docs/reviews/r63-n6/evidence/m8-z3-c60e0eaa/`. Verify compressed artifact bytes with the adjacent `SHA256SUMS` using `sha256sum -c SHA256SUMS` from that directory.
+
+
+## Z-3 adjudication and seven-round evidence (append-only)
+
+The leader adjudicated the round-05 interrupted event as an existing flake, not an N-6 regression. The allowed Z-3 test is `TestNewSessionNameNotifiesFeishuOnceAndReconnectFlappingStaySilent`; its failing output is the SQLite `interrupted (9)` event at `hub_test.go:3741`, and that wait path is byte-identical between c60 and the pre-N-6 merge-base. The targeted samples are evidence of the same mechanism on both sides; their sample sizes do not support a claim that the candidate improves the failure probability.
+
+| Targeted anchor | Source commit | Runs | Pass | Fail | rc | Elapsed | Failure form |
+|---|---|---:|---:|---:|---:|---:|---|
+| N-6 candidate | `c60e0eaa5364e379350b679fb1526bc70e7e35e2` | 30 | 30 | 0 | 0 | 22.604s | none |
+| Corrected baseline | `444643076f5933c4657535f8b5f0e2511c16b4e4` | 30 | 28 | 2 | 1 | 20.915s | both failures are the same test at `hub_test.go:3741: interrupted (9)` |
+| Earlier comparison anchor (valid same-mechanism evidence; not the corrected base) | `2937a5009e00a5eb0bdcdd913c00ceac72559edc` | 30 | 28 | 2 | 1 | 21.243s | same test; retained as supplemental evidence |
+
+The 2937a500 result remains valid evidence that the mechanism occurs on a tree without the final N-6 change; it is not labeled as the corrected merge-base comparison. Raw JSONL and run metadata for all three targeted samples are alongside the round logs in `docs/reviews/r63-n6/evidence/m8-z3-c60e0eaa/`, covered by `SHA256SUMS`.
+
+### Full-package rounds 1 through 7
+
+Rounds 1–4 and 6–7 passed; round 5 had the one approved interrupted-only failure. The final decision is **6 green rounds out of 7, plus the allowed interrupted-only round; m8 gate PASS**. Rounds 6 and 7 each ran serially at c60 with PG strict, `-count=1 -p 1 -timeout 90m`, and returned rc=0, 1,657 pass events, 0 fail events, and 45 skip events. Round 6 elapsed 268.740s (2026-11-20T04:44:24.028990Z–04:48:52.769091Z); round 7 elapsed 266.602s (04:49:05.766260Z–04:53:32.368775Z). All seven full-package round JSONL files are committed as `.jsonl.gz` in the same evidence directory; every entry in the updated SHA256SUMS verifies.
+
+### Host load and disk evidence
+
+The round-05 output event carries timestamp `2026-11-20T04:24:34.279105296Z` (converted from its `-08:00` offset). Uptime was not captured directly for that round. Back-projecting from round 6's recorded start (`2026-11-20T04:44:24.028990Z`, uptime `2940763.13s`) gives an approximate round-05 event uptime of `2940763.13 - 1189.75 = 2939573.38s`; this is an estimate, not a direct sample. The historical `df -h /tmp` snapshot from the round-05 window was not retained. The available current sample, taken 2026-11-20T05:27Z, is `overlay 443G total, 365G used, 60G available, 86% used` mounted at `/`; it cannot establish the exact earlier disk state.
