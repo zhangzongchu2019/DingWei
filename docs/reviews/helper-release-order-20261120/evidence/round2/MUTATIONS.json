@@ -1,0 +1,32 @@
+[
+  {
+    "name": "M1-sha-order",
+    "path": "internal/m8/console_helper_updates.go",
+    "original_sha256": "6e2bcd33e6811ac860f01d776f9131aa30fec4995e11344f630c6ca2a4e8d46a",
+    "restored_sha256": "6e2bcd33e6811ac860f01d776f9131aa30fec4995e11344f630c6ca2a4e8d46a"
+  },
+  {
+    "name": "M2-remove-disable",
+    "path": "internal/m8/console_helper_updates.js",
+    "original_sha256": "b64fd256532d64e91af1703c54c1c37ce151fa0648068fb733bec7fcc982e4a0",
+    "restored_sha256": "b64fd256532d64e91af1703c54c1c37ce151fa0648068fb733bec7fcc982e4a0"
+  },
+  {
+    "name": "M3-remove-server-guard",
+    "path": "internal/m8/helper_update.go",
+    "original_sha256": "077446f10d2a0e5f23489cb9f76df59bccf9636a25d2f5c3c13b08a8d6f5cfbb",
+    "restored_sha256": "077446f10d2a0e5f23489cb9f76df59bccf9636a25d2f5c3c13b08a8d6f5cfbb"
+  },
+  {
+    "name": "M4-fold-visible-error",
+    "path": "internal/m8/console_helper_updates.go",
+    "original_sha256": "6e2bcd33e6811ac860f01d776f9131aa30fec4995e11344f630c6ca2a4e8d46a",
+    "restored_sha256": "6e2bcd33e6811ac860f01d776f9131aa30fec4995e11344f630c6ca2a4e8d46a"
+  },
+  {
+    "name": "M5-reset-user-selection",
+    "path": "internal/m8/console_helper_updates.js",
+    "original_sha256": "b64fd256532d64e91af1703c54c1c37ce151fa0648068fb733bec7fcc982e4a0",
+    "restored_sha256": "b64fd256532d64e91af1703c54c1c37ce151fa0648068fb733bec7fcc982e4a0"
+  }
+]

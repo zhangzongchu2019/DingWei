@@ -1,0 +1,11 @@
+--- a/internal/m8/console_helper_updates.js
++++ b/internal/m8/console_helper_updates.js
+@@ -34,7 +34,7 @@
+  anchor.after(section);
+  let releases=[],agents=[],selected=new Set(),generation=0,timer=null,controller=null,busy=false,dead=false;
+  function notNew(a){const r=releases.find(r=>r.sha256===select.value);const cmp=r?compareVersions(r.version,a.version):null;return cmp!==null&&cmp<=0;}
+- function eligible(a){return a.eligible===true&&!notNew(a);}
++ function eligible(a){return a.eligible===true;}
+  function controls(){open.disabled=busy;batch.disabled=busy||!select.value||!agents.some(a=>eligible(a)&&selected.has(a.agent_id));select.disabled=busy||!select.options.length;refresh.disabled=busy;rows.querySelectorAll('input,button').forEach(b=>{b.disabled=busy||b.dataset.eligible!=='true'||(b.tagName==='BUTTON'&&!select.value);});}
+  function render(){
+   rows.replaceChildren();const valid=new Set(agents.filter(eligible).map(a=>a.agent_id));selected=new Set([...selected].filter(id=>valid.has(id)));

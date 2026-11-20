@@ -1,0 +1,9 @@
+{
+  "utc": "2026-11-20T00:26:45.662538+00:00",
+  "old_source": "6d9a333089b11413bc6d93a011ecb39888352881",
+  "new_source": "12c3a1b20ceaeb5ff6c82d7accd75b8ba26951b5",
+  "cause": "empty t.Run => #00 => literal # retained by Go TempDir; writable SQLite DSN treats as fragment; distinct literal path names alias",
+  "diagnostic": "TestReviewHROSQLiteHashFilenameAlias",
+  "fix": "test names empty/invalid; no store product change",
+  "store_diff": ""
+}

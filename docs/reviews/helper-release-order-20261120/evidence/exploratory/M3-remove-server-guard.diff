@@ -1,0 +1,11 @@
+--- a/internal/m8/helper_update.go
++++ b/internal/m8/helper_update.go
+@@ -441,7 +441,7 @@
+ 			}
+ 		}
+ 	}
+-	if cmp, known := compareHelperUpdateVersions(catalog.Version, currentVersion); known && cmp <= 0 {
++	if cmp, known := compareHelperUpdateVersions(catalog.Version, currentVersion); known && cmp < -1 {
+ 		return nil, fmt.Errorf("version_not_new")
+ 	}
+ 	// A connected legacy helper cannot safely consume this offer. It must first

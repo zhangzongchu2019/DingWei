@@ -1,0 +1,158 @@
+[
+  {
+    "file": "round2/M1-sha-order-compile.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "round2/M1-sha-order-red.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "round2/M1-sha-order-restored.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "round2/M2-remove-disable-red.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "round2/M2-remove-disable-restored.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "round2/M3-remove-server-guard-compile.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "round2/M3-remove-server-guard-red.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "round2/M3-remove-server-guard-restored.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "round2/M4-fold-visible-error-compile.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "round2/M4-fold-visible-error-red.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "round2/M4-fold-visible-error-restored.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "round2/M5-reset-user-selection-red.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "round2/M5-reset-user-selection-restored.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "round2/browser-all.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "round2/canonical.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "round2/m8.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "round2/pg-workpulse.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "round2/strict.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "exploratory/M1-sha-order-compile.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "exploratory/M1-sha-order-red.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "exploratory/M1-sha-order-restored.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "exploratory/M2-remove-disable-red.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "exploratory/M2-remove-disable-restored.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "exploratory/M3-remove-server-guard-compile.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "exploratory/M3-remove-server-guard-red.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "exploratory/M3-remove-server-guard-restored.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "exploratory/M4-fold-visible-error-compile.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "exploratory/M4-fold-visible-error-red.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "exploratory/M4-fold-visible-error-restored.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "exploratory/M5-reset-user-selection-red.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "exploratory/M5-reset-user-selection-restored.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "exploratory/browser-focused.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "exploratory/canonical.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "exploratory/existing-sqlite-path-diagnostic.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "exploratory/m8.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "exploratory/pg-workpulse.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "exploratory/targeted-final.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "exploratory/targeted-ready.log",
+    "credential_pattern_hits": 0
+  },
+  {
+    "file": "exploratory/targeted.log",
+    "credential_pattern_hits": 0
+  }
+]

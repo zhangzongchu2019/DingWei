@@ -1,0 +1,16 @@
+{
+  "source": "12c3a1b20ceaeb5ff6c82d7accd75b8ba26951b5",
+  "tree": "8d5bb197f322d7f867c09ab1ee65a885d1a5d022",
+  "base": "03b248ba2a940ab4137da3ecb035b221c92bf7a0",
+  "product": "60bd764e8c4b3ab087c5e7ef3db8a6cefcca6de9",
+  "test_commits": [
+    "6d9a333089b11413bc6d93a011ecb39888352881",
+    "12c3a1b20ceaeb5ff6c82d7accd75b8ba26951b5"
+  ],
+  "toolchain": {
+    "go": "1.22.2",
+    "python": "3.12.3",
+    "openspec": "1.16.0"
+  },
+  "source_clean_before_archive": true
+}

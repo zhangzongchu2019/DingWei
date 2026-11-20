@@ -1,0 +1,11 @@
+--- a/internal/m8/console_helper_updates.go
++++ b/internal/m8/console_helper_updates.go
+@@ -251,7 +251,7 @@
+ 			out.OK = true
+ 		} else {
+ 			out.Error = "unavailable"
+-			if err.Error() == "version_not_new" {
++			if false {
+ 				out.Error = "version_not_new"
+ 			}
+ 			if strings.Contains(err.Error(), "helper_update_manual_required") {

@@ -1,0 +1,197 @@
+[
+  {
+    "file": "round2/M1-sha-order-compile.log.gz",
+    "sha256": "ecf68f095aa3630a3c77f24763f888770b2871b76c4314d8244f4a2accb8e3ac",
+    "raw_bytes": 771
+  },
+  {
+    "file": "round2/M1-sha-order-red.log.gz",
+    "sha256": "a17026d002fdcac626636c1b23099b365daeecfcadc2d6dd20712470c8501f91",
+    "raw_bytes": 2513
+  },
+  {
+    "file": "round2/M1-sha-order-restored.log.gz",
+    "sha256": "3fcc6479a7eca17926f7aab0d40058237ac1629bef1767c7b5d2b47e82d6aa3a",
+    "raw_bytes": 2179
+  },
+  {
+    "file": "round2/M2-remove-disable-red.log.gz",
+    "sha256": "c0a78d11ba18706b684c9aefcc082ebde6424d57c6b7412cfd6a7d8edd018a42",
+    "raw_bytes": 522
+  },
+  {
+    "file": "round2/M2-remove-disable-restored.log.gz",
+    "sha256": "84b4d6498b790896fe83407adedfc9a1d7a8b35942f188de7cfa06e03dc84ea1",
+    "raw_bytes": 979
+  },
+  {
+    "file": "round2/M3-remove-server-guard-compile.log.gz",
+    "sha256": "8ef4c379937c79716444bef55c63cb9a2253f73807f735dcbd1168dc9eede153",
+    "raw_bytes": 770
+  },
+  {
+    "file": "round2/M3-remove-server-guard-red.log.gz",
+    "sha256": "d08c7e91c61172d90cfe0df89075152999cc32a80d7b4a0e6fdbf8333cbead83",
+    "raw_bytes": 18586
+  },
+  {
+    "file": "round2/M3-remove-server-guard-restored.log.gz",
+    "sha256": "f49afa05f25b2f5822b61a3176a3b34e12a00ecb7796e13656098caf8cc49aa9",
+    "raw_bytes": 14905
+  },
+  {
+    "file": "round2/M4-fold-visible-error-compile.log.gz",
+    "sha256": "e597d7210fff8df4c69845ac73bbb11867183c776762bca56a3259e75f4377ad",
+    "raw_bytes": 771
+  },
+  {
+    "file": "round2/M4-fold-visible-error-red.log.gz",
+    "sha256": "e5039e9b120ce7ae74e5e9d1b4515d95bd5e1bfb189b612aa62ce21d222b559b",
+    "raw_bytes": 15685
+  },
+  {
+    "file": "round2/M4-fold-visible-error-restored.log.gz",
+    "sha256": "e44eacd8ed3126b7048bffeca608eb0076c1d6b51731f188a36b5bb01824197a",
+    "raw_bytes": 14911
+  },
+  {
+    "file": "round2/M5-reset-user-selection-red.log.gz",
+    "sha256": "e2481802d5694152e01ec5cae13aa8cfaeed1f2cdaf60d76fed6c512a8771fad",
+    "raw_bytes": 665
+  },
+  {
+    "file": "round2/M5-reset-user-selection-restored.log.gz",
+    "sha256": "84b4d6498b790896fe83407adedfc9a1d7a8b35942f188de7cfa06e03dc84ea1",
+    "raw_bytes": 979
+  },
+  {
+    "file": "round2/browser-all.log.gz",
+    "sha256": "6cf04d8896b835504d678179df3366391089cf5409a39a9ff4873f98b9170eef",
+    "raw_bytes": 113178
+  },
+  {
+    "file": "round2/canonical.log.gz",
+    "sha256": "4dedb7fa70031ac010d27fa3f446339a9ff358adbb60d30a396b3a7b21893f65",
+    "raw_bytes": 1482878
+  },
+  {
+    "file": "round2/m8.log.gz",
+    "sha256": "871d24bc6edad176f077f8d5c5680f9c2211542522f55a651dcc138432dfd38d",
+    "raw_bytes": 3679234
+  },
+  {
+    "file": "round2/pg-workpulse.log.gz",
+    "sha256": "76c402939167e9d28ef8d789a63e389028d082d06ec0c1d0329d86cdc697ca44",
+    "raw_bytes": 365117
+  },
+  {
+    "file": "round2/strict.log.gz",
+    "sha256": "9c44372d05ed67be8ab656e684a3acbda1d06b5f0012b6c9160f965049d6b831",
+    "raw_bytes": 1704
+  },
+  {
+    "file": "exploratory/M1-sha-order-compile.log.gz",
+    "sha256": "c07a8b2426f1e92ee563b6de8cb609ce64fa4e59e1749fadcd8f6f1859e7e05f",
+    "raw_bytes": 771
+  },
+  {
+    "file": "exploratory/M1-sha-order-red.log.gz",
+    "sha256": "ba6fe8ea96a1d4edef9360e4f0d187d8838ab52e8459891c292d86b072078d76",
+    "raw_bytes": 2511
+  },
+  {
+    "file": "exploratory/M1-sha-order-restored.log.gz",
+    "sha256": "858d7679d058a2c93c250c69adec378fb22487d24a68cf63638e4bfb1efce420",
+    "raw_bytes": 2179
+  },
+  {
+    "file": "exploratory/M2-remove-disable-red.log.gz",
+    "sha256": "c0a78d11ba18706b684c9aefcc082ebde6424d57c6b7412cfd6a7d8edd018a42",
+    "raw_bytes": 522
+  },
+  {
+    "file": "exploratory/M2-remove-disable-restored.log.gz",
+    "sha256": "84b4d6498b790896fe83407adedfc9a1d7a8b35942f188de7cfa06e03dc84ea1",
+    "raw_bytes": 979
+  },
+  {
+    "file": "exploratory/M3-remove-server-guard-compile.log.gz",
+    "sha256": "2f170a2b7b623c66653ff4e8611379244b5a89608be1b1d4f5309bd3dee985d1",
+    "raw_bytes": 771
+  },
+  {
+    "file": "exploratory/M3-remove-server-guard-red.log.gz",
+    "sha256": "41ff64e2a3b286287e9c56e1f18f0d6087beeeaaf33437453238bc08f2d14350",
+    "raw_bytes": 18597
+  },
+  {
+    "file": "exploratory/M3-remove-server-guard-restored.log.gz",
+    "sha256": "b0ff28e42cc4723587debe0441d07cdb059146afdcc6f5afa5bbbd06f2560ca9",
+    "raw_bytes": 14908
+  },
+  {
+    "file": "exploratory/M4-fold-visible-error-compile.log.gz",
+    "sha256": "8d3f6bfd9e2a73ef7a0cf9bd4f43ab43bd90dcd50e91295768fa9f695e4ca171",
+    "raw_bytes": 770
+  },
+  {
+    "file": "exploratory/M4-fold-visible-error-red.log.gz",
+    "sha256": "549f3d583aa47aa44c44d48d5e73034986cd170ba4daddaf46e0d42fedbdf88b",
+    "raw_bytes": 15683
+  },
+  {
+    "file": "exploratory/M4-fold-visible-error-restored.log.gz",
+    "sha256": "45e7e87f7220e73e18ca84084bae860a187d4c01fcfd51fef13c842f44181b07",
+    "raw_bytes": 14913
+  },
+  {
+    "file": "exploratory/M5-reset-user-selection-red.log.gz",
+    "sha256": "e2481802d5694152e01ec5cae13aa8cfaeed1f2cdaf60d76fed6c512a8771fad",
+    "raw_bytes": 665
+  },
+  {
+    "file": "exploratory/M5-reset-user-selection-restored.log.gz",
+    "sha256": "84b4d6498b790896fe83407adedfc9a1d7a8b35942f188de7cfa06e03dc84ea1",
+    "raw_bytes": 979
+  },
+  {
+    "file": "exploratory/browser-focused.log.gz",
+    "sha256": "84b4d6498b790896fe83407adedfc9a1d7a8b35942f188de7cfa06e03dc84ea1",
+    "raw_bytes": 979
+  },
+  {
+    "file": "exploratory/canonical.log.gz",
+    "sha256": "0aefac497ebf928fe8fce70b6ca93f15ed31fe8ed0fb777e2e4908ec02205d9b",
+    "raw_bytes": 1111379
+  },
+  {
+    "file": "exploratory/existing-sqlite-path-diagnostic.log.gz",
+    "sha256": "fef168e420ed0b78cb0b5e560da091afe1f0a6a60a66a84083015454d3ca703b",
+    "raw_bytes": 1722
+  },
+  {
+    "file": "exploratory/m8.log.gz",
+    "sha256": "8a01c530ad1f1dd629cac30a9c80a6d1f2581f5b6ac8bb43ab5cbd9d69b40e0c",
+    "raw_bytes": 3041290
+  },
+  {
+    "file": "exploratory/pg-workpulse.log.gz",
+    "sha256": "d46b47845021c3da50fb566129df9c136b25a125d0449218afe66e396aafe587",
+    "raw_bytes": 366048
+  },
+  {
+    "file": "exploratory/targeted-final.log.gz",
+    "sha256": "02f10c6bf20d8985aa80e5f7d89ba5463d89eb2a92d1563197d46f17b002aeeb",
+    "raw_bytes": 117780
+  },
+  {
+    "file": "exploratory/targeted-ready.log.gz",
+    "sha256": "4a9467a4615ddcfceb517ff59fdfc60e9e62a175fc98c147aa2e339918284e3b",
+    "raw_bytes": 118470
+  },
+  {
+    "file": "exploratory/targeted.log.gz",
+    "sha256": "714cf65bd4b154078ef87c7ac0ce00a36f81f5ce6e2d6dc87991da9ddb4320fa",
+    "raw_bytes": 119258
+  }
+]
