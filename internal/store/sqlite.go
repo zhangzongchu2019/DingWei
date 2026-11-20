@@ -286,22 +286,42 @@ func (s *SQLite) runMigrations(ctx context.Context) error {
 		if name == "0069_changeflow_evidence.sql" || name == "0070_openspec_read_binding.sql" || name == "0071_coordinate_review.sql" || name == "0072_feishu_agent_sticky.sql" || name == "0073_task_dispatch_lock.sql" || name == "0074_pm_decision_request.sql" || name == "0075_sub_agent_registry.sql" || name == "0076_sub_agent_rollback.sql" || name == "0077_outbound_intent.sql" {
 			// Reuse the exact-DDL preflight: a retained aggregate table after
 			// ledger loss must be verified, never replayed or silently accepted.
-			if err := s.migrateOpenSpecConfirmation(ctx, name, string(body), digest); err != nil {
+			applied, err := s.migrateOpenSpecConfirmation(ctx, name, string(body), digest)
+			if err != nil {
 				return err
 			}
-			legacy = false
+			if applied {
+				legacy = false
+			}
 			continue
 		}
 
 		if name == "0068_openspec_commit_confirmation.sql" {
-			if err := s.migrateOpenSpecConfirmation(ctx, name, string(body), digest); err != nil {
+			applied, err := s.migrateOpenSpecConfirmation(ctx, name, string(body), digest)
+			if err != nil {
 				return err
 			}
-			legacy = false
+			if applied {
+				legacy = false
+			}
 			continue
 		}
 
 		if name == "0066_spec_clarification_supplement.sql" {
+			if legacy {
+				var ddl string
+				err := s.db.QueryRowContext(ctx, `SELECT sql FROM sqlite_master WHERE type='table' AND name='spec_clarification_post'`).Scan(&ddl)
+				if err != nil && err != sql.ErrNoRows {
+					return fmt.Errorf("migrate %s: legacy 核验失败: %w", name, err)
+				}
+				if err == nil && strings.Contains(ddl, "'supplement'") {
+					if err := s.recordMigration(ctx, name, digest); err != nil {
+						return err
+					}
+					backfilled++
+					continue
+				}
+			}
 			if err := s.applyForeignKeyDisabledMigration(ctx, name, string(body), digest); err != nil {
 				return err
 			}
