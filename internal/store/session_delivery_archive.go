@@ -18,8 +18,6 @@ import (
 // 终态化，不是失败转移，不触发任何通知。
 const sessionDeliveryArchiveScopePredicate = `key_id=? AND session_name=? AND state IN ('admission_unknown','injected','delivered') AND archived_at IS NULL`
 
-const sessionDeliveryArchiveSecondsPrefixLayout = "2006-01-02T15:04:05"
-
 func sessionDeliveryArchiveCreatedBeforeCutoff(createdText string, cutoff time.Time) (time.Time, bool) {
 	created, err := time.Parse(time.RFC3339Nano, createdText)
 	if err != nil {
@@ -48,13 +46,14 @@ type SessionDeliveryArchiveInfo struct {
 }
 
 // ListSessionDeliveryArchiveCandidates 逐席谓词：created_at 严格早于 cutoff
-// （等于不归档）∧ 三态 ∧ 未归档。SQL 只按定宽秒前缀取宽超集，先后由
+// （等于不归档）∧ 三态 ∧ 未归档。SQL 只按席位/状态/未归档取候选（整表
+// 取候选，不做任何 TEXT 时间比较），先后由
 // sessionDeliveryArchiveCreatedBeforeCutoff 纳秒级精确判定（RFC3339Nano
-// 省尾零，TEXT 字典序不等于时间序）。按真实 (created_at,id) 时间序稳定
-// 排序供批次令牌哈希。
+// 省尾零，TEXT 字典序不等于时间序；不依赖 created_at 文本格式不变量）。
+// 按真实 (created_at,id) 时间序稳定排序供批次令牌哈希。
 func (s *SQLite) ListSessionDeliveryArchiveCandidates(ctx context.Context, keyID, sessionName string, cutoff time.Time) ([]SessionDeliveryArchiveCandidate, error) {
-	rows, err := s.db.QueryContext(ctx, `SELECT id,state,created_at FROM session_delivery WHERE `+sessionDeliveryArchiveScopePredicate+` AND substr(created_at,1,19)<=?`,
-		keyID, sessionName, cutoff.UTC().Truncate(time.Second).Format(sessionDeliveryArchiveSecondsPrefixLayout))
+	rows, err := s.db.QueryContext(ctx, `SELECT id,state,created_at FROM session_delivery WHERE `+sessionDeliveryArchiveScopePredicate,
+		keyID, sessionName)
 	if err != nil {
 		return nil, err
 	}
@@ -100,8 +99,8 @@ func (s *SQLite) ApplySessionDeliveryArchiveBatch(ctx context.Context, keyID, se
 		id      string
 		created time.Time
 	}
-	rows, err := tx.QueryContext(ctx, `SELECT id,created_at FROM session_delivery WHERE `+sessionDeliveryArchiveScopePredicate+` AND substr(created_at,1,19)<=?`,
-		keyID, sessionName, cutoff.UTC().Truncate(time.Second).Format(sessionDeliveryArchiveSecondsPrefixLayout))
+	rows, err := tx.QueryContext(ctx, `SELECT id,created_at FROM session_delivery WHERE `+sessionDeliveryArchiveScopePredicate,
+		keyID, sessionName)
 	if err != nil {
 		return 0, err
 	}
@@ -159,6 +158,29 @@ func (s *SQLite) ApplySessionDeliveryArchiveBatch(ctx context.Context, keyID, se
 		return 0, err
 	}
 	return affected, nil
+}
+
+// CountSessionDeliveryArchiveUnparseable 统计该席范围内（三态∧未归档）
+// created_at 不可解析为 RFC3339Nano 的行数。此类行一律不归档（fail-closed），
+// 计数单列供 dry-run 输出与审计留痕（组长 C5-C1 补点 2）。
+func (s *SQLite) CountSessionDeliveryArchiveUnparseable(ctx context.Context, keyID, sessionName string) (int64, error) {
+	rows, err := s.db.QueryContext(ctx, `SELECT created_at FROM session_delivery WHERE `+sessionDeliveryArchiveScopePredicate,
+		keyID, sessionName)
+	if err != nil {
+		return 0, err
+	}
+	defer rows.Close()
+	var count int64
+	for rows.Next() {
+		var created string
+		if err := rows.Scan(&created); err != nil {
+			return 0, err
+		}
+		if _, err := time.Parse(time.RFC3339Nano, created); err != nil {
+			count++
+		}
+	}
+	return count, rows.Err()
 }
 
 // ArchivedSessionDeliveryTimesAmong 返回给定 ID 集中已归档者的归档时刻

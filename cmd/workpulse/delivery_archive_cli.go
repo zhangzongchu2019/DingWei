@@ -88,6 +88,10 @@ func runDeliveryArchive(ctx context.Context, args []string, out io.Writer) error
 	if err != nil {
 		return fmt.Errorf("delivery-archive: %w", err)
 	}
+	unparseable, err := db.CountSessionDeliveryArchiveUnparseable(ctx, keyID, sessionName)
+	if err != nil {
+		return fmt.Errorf("delivery-archive: %w", err)
+	}
 	ids := make([]string, len(candidates))
 	for index, item := range candidates {
 		ids[index] = item.ID
@@ -99,8 +103,8 @@ func runDeliveryArchive(ctx context.Context, args []string, out io.Writer) error
 		if len(samples) > 10 {
 			samples = samples[:10]
 		}
-		_, err := fmt.Fprintf(out, "DELIVERY_ARCHIVE_DRY_RUN seat=%s endpoint_version=%s cutoff=%s source=%s total=%d token=%s samples=%s\n",
-			*seat, version, cutoff.Format(time.RFC3339Nano), *source, len(candidates), token, strings.Join(samples, ","))
+		_, err := fmt.Fprintf(out, "DELIVERY_ARCHIVE_DRY_RUN seat=%s endpoint_version=%s cutoff=%s source=%s total=%d unparseable=%d token=%s samples=%s\n",
+			*seat, version, cutoff.Format(time.RFC3339Nano), *source, len(candidates), unparseable, token, strings.Join(samples, ","))
 		return err
 	}
 	if *expectedTotal != len(candidates) {
@@ -127,7 +131,7 @@ func runDeliveryArchive(ctx context.Context, args []string, out io.Writer) error
 		"seat": *seat, "key_id": keyID, "session_name": sessionName,
 		"cutoff": cutoff.Format(time.RFC3339Nano), "source": *source,
 		"endpoint_version": version, "job_id": strings.TrimSpace(*jobID),
-		"batch": batch, "archived": archived, "expected_total": *expectedTotal, "token": token,
+		"batch": batch, "archived": archived, "expected_total": *expectedTotal, "token": token, "unparseable": unparseable,
 	})
 	if err := db.WriteAudit(ctx, strings.TrimSpace(*operator), "delivery_archive_applied", string(detail)); err != nil {
 		return fmt.Errorf("delivery-archive: audit: %w", err)
