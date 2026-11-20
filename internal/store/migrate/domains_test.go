@@ -319,12 +319,12 @@ func TestMigrate_DomainScopingOnRealLedger(t *testing.T) {
 			}
 		}
 
-		if len(after) != len(before)+31 || strings.Join(before, ",") != strings.Join(filtered, ",") {
+		if len(after) != len(before)+34 || strings.Join(before, ",") != strings.Join(filtered, ",") {
 			t.Errorf("表清单动了：\n迁前 %v\n迁后 %v", before, after)
 		}
 		afterRows := ledgerRows(t, pool)
 
-		if len(afterRows) != len(beforeRows)+17 {
+		if len(afterRows) != len(beforeRows)+19 {
 			t.Errorf("账多了条目：迁前 %v、迁后 %v", keysOf(beforeRows), keysOf(afterRows))
 		}
 		for name, r := range beforeRows {
