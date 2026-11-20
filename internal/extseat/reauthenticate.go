@@ -82,19 +82,8 @@ func (s *Service) reauthenticate(ctx context.Context, p extshared.Principal, sea
 		if err := s.audit(ctx, tx, seat.OwnerLC, "extseat.reauthenticated", seatID, now); err != nil {
 			return err
 		}
-		targetID := ""
-		if seat.Group != "" {
-			var present bool
-			if err := tx.QueryRow(ctx, `SELECT to_regclass('np_temp_group') IS NOT NULL`).Scan(&present); err != nil {
-				return err
-			}
-			if present {
-				if err := tx.QueryRow(ctx, `SELECT COALESCE(target_agent_id,'') FROM np_temp_group WHERE code=$1`, string(seat.Group)).Scan(&targetID); err != nil && !errors.Is(err, sql.ErrNoRows) {
-					return err
-				}
-			}
-		}
-		return s.policyRecheck(ctx, tx, seat, targetID)
+		// 手选恢复按 LIVE-TARGETS 无目标恢复契约传空 target（r63 试合决议一）；组目标不强加于恢复。
+		return s.policyRecheck(ctx, tx, seat, "")
 	})
 	if e != nil {
 		return "", Seat{}, "", e
