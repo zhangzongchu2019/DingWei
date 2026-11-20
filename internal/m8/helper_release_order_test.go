@@ -115,7 +115,13 @@ func TestHelperReleaseOrderRejectsWithoutJobOrOffer(t *testing.T) {
 
 func TestHelperReleaseOrderUnknownKeepsOfflineBehavior(t *testing.T) {
 	for _, version := range []string{"", "unknown"} {
-		t.Run(version, func(t *testing.T) {
+		name := "invalid"
+		if version == "" {
+			name = "empty"
+		}
+		// Avoid testing's generated #00 name: writable SQLite paths currently
+		// interpret a literal # as a URI fragment rather than a filename.
+		t.Run(name, func(t *testing.T) {
 			e := newAgentEnv(t)
 			digest := strings.Repeat("1234", 16)
 			if err := e.hub.RegisterHelperUpdateCatalog(e.ctx, "ops", HelperUpdateCatalog{SHA256: digest, LockSHA256: digest, Version: "0.2.3.41", URL: "https://files.example/helper.tgz", FileServiceOrigin: "https://files.example", Platform: "linux"}); err != nil {
