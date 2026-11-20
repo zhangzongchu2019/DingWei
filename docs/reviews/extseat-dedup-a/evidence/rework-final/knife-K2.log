@@ -1,0 +1,38 @@
+=== KNIFE K2 (alpha rework) === 2026-11-20T05:23:05Z
+.note: 删代际＋1 UPDATE（甲新语义）
+--- mutation diff ---
+ docs/reviews/extseat-dedup-a/MUTATIONS.md | 23 +++++++++++++++++++
+ docs/reviews/extseat-dedup-a/REPORT.md    | 38 +++++++++++++++++++++++++++++++
+ internal/extseat/service.go               |  3 ---
+ 3 files changed, 61 insertions(+), 3 deletions(-)
+--- compile ---
+build_rc=0
+--- red test (TestDedupG1SamePrincipalSameTargetReusesSeatPG|TestDedupG12ManualRestoreAndUnpairedMultiLivePG|TestDedupG16AlphaReauthSingleValidCredentialPG|TestReviewAlphaReuseInvalidatesSixLegacyCredentials) ---
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials/paired
+    dedup_alpha_review_pg_test.go:78: new credential not usable: extshared: token revoked
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials/unpaired
+    dedup_alpha_review_pg_test.go:78: new credential not usable: extshared: token revoked
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials/manual
+    dedup_alpha_review_pg_test.go:78: new credential not usable: extshared: token revoked
+--- FAIL: TestReviewAlphaReuseInvalidatesSixLegacyCredentials (32.53s)
+    --- FAIL: TestReviewAlphaReuseInvalidatesSixLegacyCredentials/paired (10.45s)
+    --- FAIL: TestReviewAlphaReuseInvalidatesSixLegacyCredentials/unpaired (12.02s)
+    --- FAIL: TestReviewAlphaReuseInvalidatesSixLegacyCredentials/manual (10.07s)
+=== RUN   TestDedupG1SamePrincipalSameTargetReusesSeatPG
+    dedup_pg_test.go:124: G1 old bearer not revoked under alpha: <nil>
+--- FAIL: TestDedupG1SamePrincipalSameTargetReusesSeatPG (13.33s)
+=== RUN   TestDedupG12ManualRestoreAndUnpairedMultiLivePG
+    dedup_pg_test.go:349: G12 restore old bearer not revoked under alpha: <nil>
+--- FAIL: TestDedupG12ManualRestoreAndUnpairedMultiLivePG (12.36s)
+=== RUN   TestDedupG16AlphaReauthSingleValidCredentialPG
+    dedup_pg_test.go:453: G16 alpha generation=2 want 5
+--- FAIL: TestDedupG16AlphaReauthSingleValidCredentialPG (12.02s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	70.262s
+FAIL
+test_rc=1
+--- restored sha_ok=True ---
+ok  	github.com/zhangzongchu2019/dingwei/internal/extseat	77.020s
+green_rc=0
+=== END K2 2026-11-20T05:25:46Z ===

@@ -1,0 +1,28 @@
+=== KNIFE K6 (alpha rework) === 2026-11-20T04:06:09Z
+.note: 删 advisory 锁（保留，-race -count=3）
+--- mutation diff ---
+ docs/reviews/extseat-dedup-a/MUTATIONS.md  | 23 +++++++++++++++++++++++
+ docs/reviews/extseat-dedup-a/REPORT.md     | 25 +++++++++++++++++++++++++
+ internal/extseat/service.go                |  2 +-
+ openspec/changes/extseat-dedup-a/design.md |  4 ++--
+ 4 files changed, 51 insertions(+), 3 deletions(-)
+--- compile ---
+build_rc=0
+--- red test (TestDedupG10ConcurrentSingleSeatPG) ---
+=== RUN   TestDedupG10ConcurrentSingleSeatPG
+    dedup_pg_test.go:298: G10 paired concurrent: mismatched param and argument count mismatched param and argument count /
+--- FAIL: TestDedupG10ConcurrentSingleSeatPG (5.57s)
+=== RUN   TestDedupG10ConcurrentSingleSeatPG
+    dedup_pg_test.go:298: G10 paired concurrent: mismatched param and argument count mismatched param and argument count /
+--- FAIL: TestDedupG10ConcurrentSingleSeatPG (4.51s)
+=== RUN   TestDedupG10ConcurrentSingleSeatPG
+    dedup_pg_test.go:298: G10 paired concurrent: mismatched param and argument count mismatched param and argument count /
+--- FAIL: TestDedupG10ConcurrentSingleSeatPG (4.11s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	14.230s
+FAIL
+test_rc=1
+--- restored sha_ok=True ---
+ok  	github.com/zhangzongchu2019/dingwei/internal/extseat	15.101s
+green_rc=0
+=== END K6 2026-11-20T04:06:52Z ===

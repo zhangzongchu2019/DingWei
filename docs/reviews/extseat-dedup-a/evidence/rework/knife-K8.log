@@ -1,0 +1,29 @@
+=== KNIFE K8 (alpha rework) === 2026-11-20T04:45:58Z
+.note: 返回代际不同步 Seat（配对路，甲新语义）
+--- mutation diff ---
+ docs/reviews/extseat-dedup-a/MUTATIONS.md  | 23 +++++++++++++++++++++++
+ docs/reviews/extseat-dedup-a/REPORT.md     | 25 +++++++++++++++++++++++++
+ internal/extseat/service.go                |  2 +-
+ openspec/changes/extseat-dedup-a/design.md |  4 ++--
+ 4 files changed, 51 insertions(+), 3 deletions(-)
+--- compile ---
+build_rc=0
+--- red test (TestDedupG1SamePrincipalSameTargetReusesSeatPG|TestReviewAlphaReuseInvalidatesSixLegacyCredentials/paired) ---
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials/paired
+    dedup_alpha_review_pg_test.go:81: ALPHA_REAUTH_NOT_EXCLUSIVE mode=paired old_generation=1 new_generation=1 old_survivors=0 want=0
+=== RUN   TestReviewAlphaReuseInvalidatesSixLegacyCredentials/unpaired
+--- FAIL: TestReviewAlphaReuseInvalidatesSixLegacyCredentials (8.71s)
+    --- FAIL: TestReviewAlphaReuseInvalidatesSixLegacyCredentials/paired (4.03s)
+    --- PASS: TestReviewAlphaReuseInvalidatesSixLegacyCredentials/unpaired (4.68s)
+=== RUN   TestDedupG1SamePrincipalSameTargetReusesSeatPG
+    dedup_pg_test.go:121: G1 alpha generation: 1/1 want 1/2
+--- FAIL: TestDedupG1SamePrincipalSameTargetReusesSeatPG (4.14s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	12.870s
+FAIL
+test_rc=1
+--- restored sha_ok=True ---
+ok  	github.com/zhangzongchu2019/dingwei/internal/extseat	13.205s
+green_rc=0
+=== END K8 2026-11-20T04:46:36Z ===

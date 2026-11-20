@@ -1,0 +1,24 @@
+=== KNIFE K10 (alpha rework) === 2026-11-20T04:08:02Z
+.note: 删 load tr.Valid＋续期 revoked_at 守卫（靶常驻 P1 revoked）
+--- mutation diff ---
+ docs/reviews/extseat-dedup-a/MUTATIONS.md  | 23 +++++++++++++++++++++++
+ docs/reviews/extseat-dedup-a/REPORT.md     | 25 +++++++++++++++++++++++++
+ internal/extseat/service.go                |  4 ++--
+ openspec/changes/extseat-dedup-a/design.md |  4 ++--
+ 4 files changed, 52 insertions(+), 4 deletions(-)
+--- compile ---
+build_rc=0
+--- red test (TestReviewDedupFreshTokenAfterActualRowLock/revoked) ---
+=== RUN   TestReviewDedupFreshTokenAfterActualRowLock
+=== RUN   TestReviewDedupFreshTokenAfterActualRowLock/revoked
+    dedup_alpha_review_pg_test.go:282: FRESH_AFTER_LOCK_revoked got=<nil> want=extshared: token revoked
+--- FAIL: TestReviewDedupFreshTokenAfterActualRowLock (3.81s)
+    --- FAIL: TestReviewDedupFreshTokenAfterActualRowLock/revoked (3.81s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	3.828s
+FAIL
+test_rc=1
+--- restored sha_ok=True ---
+ok  	github.com/zhangzongchu2019/dingwei/internal/extseat	16.697s
+green_rc=0
+=== END K10 2026-11-20T04:08:34Z ===

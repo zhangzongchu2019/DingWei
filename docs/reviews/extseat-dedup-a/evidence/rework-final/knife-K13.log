@@ -1,0 +1,21 @@
+=== KNIFE K13 (alpha rework) === 2026-11-20T05:40:36Z
+.note: 删 load tr.Valid＋续期守卫（靶 G22，与 K10 同机制）
+--- mutation diff ---
+ docs/reviews/extseat-dedup-a/MUTATIONS.md | 23 +++++++++++++++++++
+ docs/reviews/extseat-dedup-a/REPORT.md    | 38 +++++++++++++++++++++++++++++++
+ internal/extseat/service.go               |  4 ++--
+ 3 files changed, 63 insertions(+), 2 deletions(-)
+--- compile ---
+build_rc=0
+--- red test (TestDedupG22RecheckRevocationFreshRejectsPG) ---
+=== RUN   TestDedupG22RecheckRevocationFreshRejectsPG
+    dedup_pg_test.go:740: G22 revoked-during-wait token accepted: <nil>
+--- FAIL: TestDedupG22RecheckRevocationFreshRejectsPG (9.39s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	9.402s
+FAIL
+test_rc=1
+--- restored sha_ok=True ---
+ok  	github.com/zhangzongchu2019/dingwei/internal/extseat	10.498s
+green_rc=0
+=== END K13 2026-11-20T05:41:03Z ===

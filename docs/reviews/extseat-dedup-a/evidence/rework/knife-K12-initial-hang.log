@@ -1,0 +1,200 @@
+=== KNIFE K12 (alpha rework) === 2026-11-20T04:09:19Z
+.note: 代际 UPDATE 移出复用事务独立提交（甲新语义）
+--- mutation diff ---
+ docs/reviews/extseat-dedup-a/MUTATIONS.md  | 23 +++++++++++++++++++++++
+ docs/reviews/extseat-dedup-a/REPORT.md     | 25 +++++++++++++++++++++++++
+ internal/extseat/service.go                |  2 +-
+ openspec/changes/extseat-dedup-a/design.md |  4 ++--
+ 4 files changed, 51 insertions(+), 3 deletions(-)
+--- compile ---
+build_rc=0
+--- red test (TestDedupG21TransactionFailureZeroRevocationPG|TestDedupG24PolicyFailureRollsBackGenerationPG) ---
+=== RUN   TestDedupG21TransactionFailureZeroRevocationPG
+=== RUN   TestDedupG21TransactionFailureZeroRevocationPG/paired
+panic: test timed out after 30m0s
+running tests:
+	TestDedupG21TransactionFailureZeroRevocationPG (30m0s)
+	TestDedupG21TransactionFailureZeroRevocationPG/paired (29m51s)
+
+goroutine 162 [running]:
+testing.(*M).startAlarm.func1()
+	/usr/lib/go-1.22/src/testing/testing.go:2366 +0x385
+created by time.goFunc
+	/usr/lib/go-1.22/src/time/sleep.go:177 +0x2d
+
+goroutine 1 [chan receive, 29 minutes]:
+testing.(*T).Run(0xc0001e8680, {0xb83302?, 0x0?}, 0xbbcd38)
+	/usr/lib/go-1.22/src/testing/testing.go:1750 +0x3ab
+testing.runTests.func1(0xc0001e8680)
+	/usr/lib/go-1.22/src/testing/testing.go:2161 +0x37
+testing.tRunner(0xc0001e8680, 0xc0001fdc70)
+	/usr/lib/go-1.22/src/testing/testing.go:1689 +0xfb
+testing.runTests(0xc0001a6108, {0x1101540, 0x49, 0x49}, {0x1?, 0x4e398e?, 0x11063e0?})
+	/usr/lib/go-1.22/src/testing/testing.go:2159 +0x445
+testing.(*M).Run(0xc0001a3400)
+	/usr/lib/go-1.22/src/testing/testing.go:2027 +0x68b
+main.main()
+	_testmain.go:191 +0x16c
+
+goroutine 19 [chan receive, 29 minutes]:
+testing.(*T).Run(0xc0001e8820, {0xb6cbff?, 0x20?}, 0xc0002700f0)
+	/usr/lib/go-1.22/src/testing/testing.go:1750 +0x3ab
+github.com/zhangzongchu2019/dingwei/internal/extseat.TestDedupG21TransactionFailureZeroRevocationPG(0xc0001e8820)
+	/tmp/wt-extseat-dedup-a/internal/extseat/dedup_pg_test.go:665 +0x379
+testing.tRunner(0xc0001e8820, 0xbbcd38)
+	/usr/lib/go-1.22/src/testing/testing.go:1689 +0xfb
+created by testing.(*T).Run in goroutine 1
+	/usr/lib/go-1.22/src/testing/testing.go:1742 +0x390
+
+goroutine 130 [IO wait, 29 minutes]:
+internal/poll.runtime_pollWait(0x72d3cc560a00, 0x72)
+	/usr/lib/go-1.22/src/runtime/netpoll.go:345 +0x85
+internal/poll.(*pollDesc).wait(0xc00060f0e0?, 0xc000266000?, 0x1)
+	/usr/lib/go-1.22/src/internal/poll/fd_poll_runtime.go:84 +0x27
+internal/poll.(*pollDesc).waitRead(...)
+	/usr/lib/go-1.22/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Read(0xc00060f0e0, {0xc000266000, 0x8000, 0x8000})
+	/usr/lib/go-1.22/src/internal/poll/fd_unix.go:164 +0x27a
+os.(*File).read(...)
+	/usr/lib/go-1.22/src/os/file_posix.go:29
+os.(*File).Read(0xc0005a6170, {0xc000266000?, 0x5f1?, 0xc00002e600?})
+	/usr/lib/go-1.22/src/os/file.go:118 +0x52
+io.copyBuffer({0xc71780, 0xc0001d6180}, {0xc716c0, 0xc00051e7d8}, {0x0, 0x0, 0x0})
+	/usr/lib/go-1.22/src/io/io.go:429 +0x191
+io.Copy(...)
+	/usr/lib/go-1.22/src/io/io.go:388
+os.genericWriteTo(0xc0005a6170?, {0xc71780, 0xc0001d6180})
+	/usr/lib/go-1.22/src/os/file.go:269 +0x58
+os.(*File).WriteTo(0xc0005a6170, {0xc71780, 0xc0001d6180})
+	/usr/lib/go-1.22/src/os/file.go:247 +0x9c
+io.copyBuffer({0xc71780, 0xc0001d6180}, {0xc71720, 0xc0005a6170}, {0x0, 0x0, 0x0})
+	/usr/lib/go-1.22/src/io/io.go:411 +0x9d
+io.Copy(...)
+	/usr/lib/go-1.22/src/io/io.go:388
+os/exec.(*Cmd).writerDescriptor.func1()
+	/usr/lib/go-1.22/src/os/exec/exec.go:577 +0x34
+os/exec.(*Cmd).Start.func2(0x0?)
+	/usr/lib/go-1.22/src/os/exec/exec.go:724 +0x2c
+created by os/exec.(*Cmd).Start in goroutine 19
+	/usr/lib/go-1.22/src/os/exec/exec.go:723 +0x9ab
+
+goroutine 131 [IO wait, 29 minutes]:
+internal/poll.runtime_pollWait(0x72d3cc560bf0, 0x72)
+	/usr/lib/go-1.22/src/runtime/netpoll.go:345 +0x85
+internal/poll.(*pollDesc).wait(0xc00060f020?, 0xc0002e0159?, 0x1)
+	/usr/lib/go-1.22/src/internal/poll/fd_poll_runtime.go:84 +0x27
+internal/poll.(*pollDesc).waitRead(...)
+	/usr/lib/go-1.22/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Read(0xc00060f020, {0xc0002e0159, 0xfea7, 0xfea7})
+	/usr/lib/go-1.22/src/internal/poll/fd_unix.go:164 +0x27a
+os.(*File).read(...)
+	/usr/lib/go-1.22/src/os/file_posix.go:29
+os.(*File).Read(0xc0005a6160, {0xc0002e0159?, 0x408820?, 0xc0001828c0?})
+	/usr/lib/go-1.22/src/os/file.go:118 +0x52
+bufio.(*Scanner).Scan(0xc0004abef0)
+	/usr/lib/go-1.22/src/bufio/scan.go:219 +0x81e
+github.com/zhangzongchu2019/dingwei/internal/store/pgtest.(*protocol).run(0xc0001d64e0, {0xc71720?, 0xc0005a6160?})
+	/tmp/wt-extseat-dedup-a/internal/store/pgtest/pgtest.go:370 +0x113
+created by github.com/zhangzongchu2019/dingwei/internal/store/pgtest.newProtocol in goroutine 19
+	/tmp/wt-extseat-dedup-a/internal/store/pgtest/pgtest.go:361 +0x11a
+
+goroutine 112 [select, 29 minutes]:
+database/sql.(*DB).connectionOpener(0xc000306000, {0xc778f0, 0xc0001e40f0})
+	/usr/lib/go-1.22/src/database/sql/sql.go:1246 +0x87
+created by database/sql.OpenDB in goroutine 19
+	/usr/lib/go-1.22/src/database/sql/sql.go:824 +0x14c
+
+goroutine 113 [select, 29 minutes]:
+database/sql.(*DB).connectionOpener(0xc00035e410, {0xc778f0, 0xc0001e42d0})
+	/usr/lib/go-1.22/src/database/sql/sql.go:1246 +0x87
+created by database/sql.OpenDB in goroutine 19
+	/usr/lib/go-1.22/src/database/sql/sql.go:824 +0x14c
+
+goroutine 117 [IO wait, 29 minutes]:
+internal/poll.runtime_pollWait(0x72d3cc560de0, 0x72)
+	/usr/lib/go-1.22/src/runtime/netpoll.go:345 +0x85
+internal/poll.(*pollDesc).wait(0xc0003a8100?, 0xc00014c000?, 0x0)
+	/usr/lib/go-1.22/src/internal/poll/fd_poll_runtime.go:84 +0x27
+internal/poll.(*pollDesc).waitRead(...)
+	/usr/lib/go-1.22/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Read(0xc0003a8100, {0xc00014c000, 0x2000, 0x2000})
+	/usr/lib/go-1.22/src/internal/poll/fd_unix.go:164 +0x27a
+net.(*netFD).Read(0xc0003a8100, {0xc00014c000?, 0xc000142340?, 0x0?})
+	/usr/lib/go-1.22/src/net/fd_posix.go:55 +0x25
+net.(*conn).Read(0xc00019e0b8, {0xc00014c000?, 0xc00001ac18?, 0x4a6e25?})
+	/usr/lib/go-1.22/src/net/net.go:179 +0x45
+github.com/jackc/pgx/v5/pgconn/internal/bgreader.(*BGReader).Read(0xc0003a2340, {0xc00014c000, 0x2000, 0x2000})
+	/home/is3/go/pkg/mod/github.com/jackc/pgx/v5@v5.7.1/pgconn/internal/bgreader/bgreader.go:100 +0xd7
+io.ReadAtLeast({0xc71fe0, 0xc0003a2340}, {0xc00014c000, 0x2000, 0x2000}, 0x5)
+	/usr/lib/go-1.22/src/io/io.go:335 +0x90
+github.com/jackc/pgx/v5/pgproto3.(*chunkReader).Next(0xc000260990, 0x5)
+	/home/is3/go/pkg/mod/github.com/jackc/pgx/v5@v5.7.1/pgproto3/chunkreader.go:80 +0x291
+github.com/jackc/pgx/v5/pgproto3.(*Frontend).Receive(0xc000388d88)
+	/home/is3/go/pkg/mod/github.com/jackc/pgx/v5@v5.7.1/pgproto3/frontend.go:307 +0x3c
+github.com/jackc/pgx/v5/pgconn.(*PgConn).peekMessage(0xc000388908)
+	/home/is3/go/pkg/mod/github.com/jackc/pgx/v5@v5.7.1/pgconn/pgconn.go:547 +0x14a
+github.com/jackc/pgx/v5/pgconn.(*ResultReader).readUntilRowDescription(0xc0003889a0)
+	/home/is3/go/pkg/mod/github.com/jackc/pgx/v5@v5.7.1/pgconn/pgconn.go:1635 +0x2d
+github.com/jackc/pgx/v5/pgconn.(*PgConn).execExtendedSuffix(0xc000388908, 0xc0003889a0)
+	/home/is3/go/pkg/mod/github.com/jackc/pgx/v5@v5.7.1/pgconn/pgconn.go:1220 +0x18b
+github.com/jackc/pgx/v5/pgconn.(*PgConn).ExecPrepared(0xc000388908, {0xc77810?, 0x1167260?}, {0xc0001e6940, 0x3a}, {0xc000260a80, 0x2, 0x2}, {0xc000380430, 0x2, ...}, ...)
+	/home/is3/go/pkg/mod/github.com/jackc/pgx/v5@v5.7.1/pgconn/pgconn.go:1165 +0x165
+github.com/jackc/pgx/v5.(*Conn).execPrepared(0xc0001df200, {0xc77810, 0x1167260}, 0xc0001e4d70, {0xc0003085e0?, 0xb87f11?, 0x3a?})
+	/home/is3/go/pkg/mod/github.com/jackc/pgx/v5@v5.7.1/conn.go:586 +0xf4
+github.com/jackc/pgx/v5.(*Conn).exec(0xc0001df200, {0xc77810, 0x1167260}, {0xb87f11, 0x3a}, {0xc0003085e0?, 0x72d3cc529500?, 0x20?})
+	/home/is3/go/pkg/mod/github.com/jackc/pgx/v5@v5.7.1/conn.go:523 +0x370
+github.com/jackc/pgx/v5.(*Conn).Exec(0xc0001df200, {0xc77810?, 0x1167260?}, {0xb87f11, 0x3a}, {0xc0003085e0, 0x2, 0x2})
+	/home/is3/go/pkg/mod/github.com/jackc/pgx/v5@v5.7.1/conn.go:466 +0x12f
+github.com/jackc/pgx/v5/stdlib.(*Conn).ExecContext(0xc000468160, {0xc77810, 0x1167260}, {0xb87f11, 0x3a}, {0xc0001e4d20, 0x2, 0x800000000?})
+	/home/is3/go/pkg/mod/github.com/jackc/pgx/v5@v5.7.1/stdlib/sql.go:475 +0x248
+database/sql.ctxDriverExec({0xc77810?, 0x1167260?}, {0x72d3cc4c5060?, 0xc000468160?}, {0x0?, 0x0?}, {0xb87f11?, 0xc00001b328?}, {0xc0001e4d20, 0x2, ...})
+	/usr/lib/go-1.22/src/database/sql/ctxutil.go:31 +0xd7
+database/sql.(*DB).execDC.func2()
+	/usr/lib/go-1.22/src/database/sql/sql.go:1703 +0x159
+database/sql.withLock({0xc74a88, 0xc0002403f0}, 0xc00001b4f8)
+	/usr/lib/go-1.22/src/database/sql/sql.go:3530 +0x82
+database/sql.(*DB).execDC(0xa93e01?, {0xc77810, 0x1167260}, 0xc0002403f0, 0xc00001b628?, {0xb87f11, 0x3a}, {0xc00001ba70, 0x2, 0x2})
+	/usr/lib/go-1.22/src/database/sql/sql.go:1698 +0x229
+database/sql.(*DB).exec(0xc00035e410, {0xc77810, 0x1167260}, {0xb87f11, 0x3a}, {0xc00001ba70, 0x2, 0x2}, 0x88?)
+	/usr/lib/go-1.22/src/database/sql/sql.go:1683 +0xd5
+database/sql.(*DB).ExecContext.func1(0x10?)
+	/usr/lib/go-1.22/src/database/sql/sql.go:1662 +0x4f
+database/sql.(*DB).retry(0x4108c5?, 0xc00001b6e8)
+	/usr/lib/go-1.22/src/database/sql/sql.go:1566 +0x42
+database/sql.(*DB).ExecContext(0xc00001b790?, {0xc77810?, 0x1167260?}, {0xb87f11?, 0x574426?}, {0xc00001ba70?, 0x10?, 0x72d413350a68?})
+	/usr/lib/go-1.22/src/database/sql/sql.go:1661 +0xc8
+github.com/zhangzongchu2019/dingwei/internal/repo.(*Pool).Exec(0x1?, {0xc77810?, 0x1167260?}, {{0xb6c26a, 0x4}, {0xb6e7e0, 0xa}, 0x1, 0x0, 0x0, ...}, ...)
+	/tmp/wt-extseat-dedup-a/internal/repo/pool.go:79 +0xe6
+github.com/zhangzongchu2019/dingwei/internal/extseat.(*Service).applyReuseTokenPolicy(0xc00027c000, {0xc77810, 0x1167260}, {0xc000360300, {{0xb6c26a, 0x4}, {0xb6e7e0, 0xa}, 0x1, 0x0, ...}}, ...)
+	/tmp/wt-extseat-dedup-a/internal/extseat/service.go:519 +0x165
+github.com/zhangzongchu2019/dingwei/internal/extseat.(*Service).issueToken.func1({0xc000360300, {{0xb6c26a, 0x4}, {0xb6e7e0, 0xa}, 0x1, 0x0, 0x0, {0x0, 0x0}, ...}})
+	/tmp/wt-extseat-dedup-a/internal/extseat/service.go:203 +0x1d2f
+github.com/zhangzongchu2019/dingwei/internal/repo.(*Pool).InTx(0x9c2b887666525beb?, {0xc77810?, 0x1167260?}, {{0xb6c26a, 0x4}, {0xb6e7e0, 0xa}, 0x1, 0x0, 0x0, ...}, ...)
+	/tmp/wt-extseat-dedup-a/internal/repo/pool.go:127 +0x17e
+github.com/zhangzongchu2019/dingwei/internal/extseat.(*Service).tx(0xa9d580?, {0xc77810?, 0x1167260?}, 0xc6bfc0?)
+	/tmp/wt-extseat-dedup-a/internal/extseat/service.go:64 +0xcc
+github.com/zhangzongchu2019/dingwei/internal/extseat.(*Service).issueToken(_, {_, _}, {{0xb6cbd5, 0x6}, {0xb6cbc9, 0x6}, {0xb6beaf, 0x3}, {0xb6c6ac, ...}, ...}, ...)
+	/tmp/wt-extseat-dedup-a/internal/extseat/service.go:145 +0x6b5
+github.com/zhangzongchu2019/dingwei/internal/extseat.(*Service).IssueToken(_, {_, _}, {{0xb6cbd5, 0x6}, {0xb6cbc9, 0x6}, {0xb6beaf, 0x3}, {0xb6c6ac, ...}, ...}, ...)
+	/tmp/wt-extseat-dedup-a/internal/extseat/service.go:80 +0xb3
+github.com/zhangzongchu2019/dingwei/internal/extseat.TestDedupG21TransactionFailureZeroRevocationPG.func1()
+	/tmp/wt-extseat-dedup-a/internal/extseat/dedup_pg_test.go:652 +0xfa
+github.com/zhangzongchu2019/dingwei/internal/extseat.TestDedupG21TransactionFailureZeroRevocationPG.func4(0xc00026e1a0)
+	/tmp/wt-extseat-dedup-a/internal/extseat/dedup_pg_test.go:675 +0x2dc
+testing.tRunner(0xc00026e1a0, 0xc0002700f0)
+	/usr/lib/go-1.22/src/testing/testing.go:1689 +0xfb
+created by testing.(*T).Run in goroutine 19
+	/usr/lib/go-1.22/src/testing/testing.go:1742 +0x390
+
+goroutine 32 [chan receive, 29 minutes]:
+database/sql.(*Tx).awaitDone(0xc000360300)
+	/usr/lib/go-1.22/src/database/sql/sql.go:2202 +0x2b
+created by database/sql.(*DB).beginDC in goroutine 117
+	/usr/lib/go-1.22/src/database/sql/sql.go:1915 +0x20d
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	1800.022s
+FAIL
+test_rc=1
+--- restored sha_ok=True ---
+ok  	github.com/zhangzongchu2019/dingwei/internal/extseat	26.002s
+green_rc=0
+=== END K12 2026-11-20T04:39:58Z ===

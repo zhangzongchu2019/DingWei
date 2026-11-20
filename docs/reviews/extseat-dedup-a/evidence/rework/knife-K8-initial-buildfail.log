@@ -1,0 +1,22 @@
+=== KNIFE K8 (alpha rework) === 2026-11-20T04:07:05Z
+.note: 返回代际不同步 Seat（配对路，甲新语义）
+--- mutation diff ---
+ docs/reviews/extseat-dedup-a/MUTATIONS.md  | 23 +++++++++++++++++++++++
+ docs/reviews/extseat-dedup-a/REPORT.md     | 25 +++++++++++++++++++++++++
+ internal/extseat/service.go                |  1 -
+ openspec/changes/extseat-dedup-a/design.md |  4 ++--
+ 4 files changed, 50 insertions(+), 3 deletions(-)
+# github.com/zhangzongchu2019/dingwei/internal/extseat
+internal/extseat/service.go:203:5: next declared and not used
+--- compile ---
+build_rc=1
+--- red test (TestDedupG1SamePrincipalSameTargetReusesSeatPG|TestReviewAlphaReuseInvalidatesSixLegacyCredentials/paired) ---
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat [build failed]
+FAIL
+# github.com/zhangzongchu2019/dingwei/internal/extseat [github.com/zhangzongchu2019/dingwei/internal/extseat.test]
+internal/extseat/service.go:203:5: next declared and not used
+test_rc=1
+--- restored sha_ok=True ---
+ok  	github.com/zhangzongchu2019/dingwei/internal/extseat	21.402s
+green_rc=0
+=== END K8 2026-11-20T04:07:31Z ===

@@ -1,0 +1,24 @@
+=== RUN   TestExternalReplyDefaultAndExactConfig
+--- PASS: TestExternalReplyDefaultAndExactConfig (0.00s)
+=== RUN   TestExternalSenderHeader
+--- PASS: TestExternalSenderHeader (0.00s)
+=== RUN   TestExternalDisplayNameNormalizationAndCanonicalAddressBoundary
+--- PASS: TestExternalDisplayNameNormalizationAndCanonicalAddressBoundary (0.00s)
+=== RUN   TestExternalDisplayNamesCanBeDisabledWithoutChangingStoredData
+--- PASS: TestExternalDisplayNamesCanBeDisabledWithoutChangingStoredData (0.00s)
+=== RUN   TestShortNameRules
+--- PASS: TestShortNameRules (0.00s)
+=== RUN   TestAGCodeRoundTrip
+--- PASS: TestAGCodeRoundTrip (0.00s)
+=== RUN   TestAgentNameCompose
+--- PASS: TestAgentNameCompose (0.00s)
+=== RUN   TestPrincipalKeyIgnoresDisplayName
+--- PASS: TestPrincipalKeyIgnoresDisplayName (0.00s)
+=== RUN   TestTTLConstants
+--- PASS: TestTTLConstants (0.00s)
+=== RUN   TestScopeStringMatchesPersistedText
+--- PASS: TestScopeStringMatchesPersistedText (0.00s)
+=== RUN   TestUnpairedNameIsStableExternalSyntaxOnly
+--- PASS: TestUnpairedNameIsStableExternalSyntaxOnly (0.00s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/extshared	0.007s

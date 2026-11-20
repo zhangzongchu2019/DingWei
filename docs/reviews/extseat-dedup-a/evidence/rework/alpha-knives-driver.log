@@ -1,0 +1,15 @@
+K1 OK build=0 red=1 green=0
+K2 OK build=0 red=1 green=0
+K3 OK build=0 red=1 green=0
+K4 OK build=0 red=1 green=0
+K5 OK build=0 red=1 green=0
+K6 OK build=0 red=1 green=0
+K7 OK build=0 red=1 green=0
+K8 ANOMALY build=1 red=1 green=0
+K9 OK build=0 red=1 green=0
+K10 OK build=0 red=1 green=0
+K11 OK build=0 red=1 green=0
+K12 OK build=0 red=1 green=0
+K13 OK build=0 red=1 green=0
+K14 OK build=0 red=1 green=0
+ALPHA_KNIVES_DONE 14 anomalies= 1

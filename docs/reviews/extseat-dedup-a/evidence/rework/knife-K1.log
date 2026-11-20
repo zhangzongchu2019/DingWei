@@ -1,0 +1,28 @@
+=== KNIFE K1 (alpha rework) === 2026-11-20T04:02:22Z
+.note: 删配对去重查询直走新建（保留）
+--- mutation diff ---
+ docs/reviews/extseat-dedup-a/MUTATIONS.md  | 23 +++++++++++++++++++++++
+ docs/reviews/extseat-dedup-a/REPORT.md     | 25 +++++++++++++++++++++++++
+ internal/extseat/service.go                |  1 +
+ openspec/changes/extseat-dedup-a/design.md |  4 ++--
+ 4 files changed, 51 insertions(+), 2 deletions(-)
+--- compile ---
+build_rc=0
+--- red test (TestDedupG1SamePrincipalSameTargetReusesSeatPG|TestDedupG8AutomaticTimestampShortNamesReusePG|TestDedupG9MultiCandidateDeterministicLoserUntouchedPG) ---
+=== RUN   TestDedupG1SamePrincipalSameTargetReusesSeatPG
+    dedup_pg_test.go:108: G1 reuse identity: a=ex_96a1e018b1db5b228766794e534740e6 b=ex_7383066b81fa0baa686d224b0aa73b97 ag=AG1/AG2
+--- FAIL: TestDedupG1SamePrincipalSameTargetReusesSeatPG (3.82s)
+=== RUN   TestDedupG8AutomaticTimestampShortNamesReusePG
+    dedup_pg_test.go:245: G8 timestamp short names created duplicate seat
+--- FAIL: TestDedupG8AutomaticTimestampShortNamesReusePG (4.41s)
+=== RUN   TestDedupG9MultiCandidateDeterministicLoserUntouchedPG
+    dedup_pg_test.go:270: G9 deterministic pick unstable: ex_b2dc955e1fca2341efd89785a4097c80 ex_a174283570c35cffaf4c19a57464c453 want ex_41cd912e168b47897999cb57d7e3c4d6
+--- FAIL: TestDedupG9MultiCandidateDeterministicLoserUntouchedPG (3.69s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	11.939s
+FAIL
+test_rc=1
+--- restored sha_ok=True ---
+ok  	github.com/zhangzongchu2019/dingwei/internal/extseat	12.786s
+green_rc=0
+=== END K1 2026-11-20T04:03:01Z ===
