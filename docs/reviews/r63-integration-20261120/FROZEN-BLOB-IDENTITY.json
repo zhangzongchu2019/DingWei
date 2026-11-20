@@ -1,0 +1,34 @@
+{
+  "internal/store/migrate/migrations/0115_mcpgw_dcr.sql": {
+    "source": "03b248ba",
+    "sha256": "36e6f9c3e8570ee32d59aef6192004da9bc8ec29beb683d24adc2febb0a5db03"
+  },
+  "internal/store/migrate/migrations/0116_extseat_dedup.sql": {
+    "source": "425c85b5",
+    "sha256": "88b2ae5ca16200a1e819591b9ea226cf3b0dabe77e72f71ebe293218632e0c01"
+  },
+  "internal/store/migrate/migrations/0117_live_consent_targets.sql": {
+    "source": "3b657980",
+    "sha256": "73702bd91b75cbbf23607f26620f46c3e865b490b811d6ead65a5dba15d8ab91"
+  },
+  "go.mod": {
+    "source": "d0607071",
+    "sha256": "80762a8da49d10d98d581149e171a7a537ed6c73aa943ea9181e823655bf0ebd"
+  },
+  "go.sum": {
+    "source": "d0607071",
+    "sha256": "bf70c12f906c5501f71fea73fda264e30d64d463de5b4ce04989d36698512822"
+  },
+  "third_party/modernc-sqlite/sqlite.go": {
+    "source": "d0607071",
+    "sha256": "2eb01155b95893146302ba928fb52b60cb5c61cfe769ee126448a2ed0021af6b"
+  },
+  "third_party/modernc-sqlite/func_test.go": {
+    "source": "d0607071",
+    "sha256": "3318ffd08b8e35150011b1ed1ebebf52a1f862bdacaeede251437830d88115ef"
+  },
+  "third_party/modernc-sqlite/UPSTREAM-SOURCE.md": {
+    "source": "d0607071",
+    "sha256": "c6c819858d7b113b29e98864d23d7e7fa470471b785d9b7f3f59aeee72723963"
+  }
+}
