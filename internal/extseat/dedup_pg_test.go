@@ -830,3 +830,37 @@ func TestDedupG24PolicyFailureRollsBackGenerationPG(t *testing.T) {
 		t.Fatalf("G24 recovery live=%d", n)
 	}
 }
+func TestDedupG25ManualRestoreTargetlessPolicyContractPG(t *testing.T) {
+	f := ordinaryFixture(t)
+	p := dedupPrincipal("g25")
+	raw1, a, _ := f.pairedIssue(t, p, "aa1", "helper.ho")
+	var groupTarget string
+	if e := f.queryRow(t, `SELECT COALESCE(g.target_agent_id,'') FROM np_extseat s JOIN np_temp_group g ON g.code=s.ag_code WHERE s.agent_id=$1`, a.ID).Scan(&groupTarget); e != nil || groupTarget == "" {
+		t.Fatalf("G25 fixture group target empty: %q err=%v", groupTarget, e)
+	}
+	calls := 0
+	f.s.PolicyRecheck = func(ctx context.Context, tx repo.Tx, s Seat, target string) error {
+		calls++
+		if target != "" {
+			return extshared.ErrNotPermitted
+		}
+		return nil
+	}
+	raw2, b, _, e := f.s.Reauthenticate(f.ctx, p, a.ID)
+	f.s.PolicyRecheck = nil
+	if e != nil {
+		t.Fatalf("G25 targetless restore rejected by LT-contract stub: %v", e)
+	}
+	if calls != 1 {
+		t.Fatalf("G25 policy recheck calls=%d want 1", calls)
+	}
+	if b.AuthGeneration != a.AuthGeneration+1 {
+		t.Fatalf("G25 restore generation: %d/%d", a.AuthGeneration, b.AuthGeneration)
+	}
+	if _, e := f.s.Authenticate(f.ctx, raw1); !errors.Is(e, extshared.ErrTokenRevoked) {
+		t.Fatalf("G25 old bearer not revoked under alpha: %v", e)
+	}
+	if _, e := f.s.Authenticate(f.ctx, raw2); e != nil {
+		t.Fatalf("G25 new bearer denied: %v", e)
+	}
+}
