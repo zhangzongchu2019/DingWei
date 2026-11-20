@@ -1,0 +1,13 @@
+migrate 0044: principal display_name rewritten id=owner-entry-a old="Owner" new="zzc"
+migrate 0044: principal display_name rewritten id=a old="Owner" new="team"
+migrate 0044: principal display_name rewritten id=b old="Owner" new="team-2"
+store: 纯数据迁移 0025_owner_links_page.sql 由 DINGWEI_MIGRATION_LEGACY_ACK 人工确认放行（仅补账，不执行）
+--- FAIL: TestMigrationLedger_LegacyAckBackfillsWithoutReplay (0.33s)
+    migration_ledger_test.go:172: 受控确认后仍拒: migrate 0082_c5_delivery_archive.sql: SQL logic error: duplicate column name: archived_at (1)
+--- FAIL: TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat (0.31s)
+    session_delivery_archive_test.go:139: constraint failed: CHECK constraint failed: ack_protocol IN (1,2) (275)
+2026/11/19 21:59:17 store: clarification deny audit write failed
+2026/11/19 21:59:18 store: clarification deny audit unavailable
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	190.050s
+FAIL

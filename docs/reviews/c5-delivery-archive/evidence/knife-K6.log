@@ -1,0 +1,31 @@
+=== KNIFE K6 (S-C5-ARCHIVE) === 2026-11-20T06:27:58Z
+.note: last_error 改 'delivery_expired'（入追溯 allowlist）⇒ 追溯通知入队
+--- mutation diff ---
+ cmd/workpulse/main.go                              |  5 +-
+ internal/m8/console_mux_transport.go               |  2 +
+ internal/m8/inbox_lag.go                           | 41 +++++++++++--
+ internal/m8/terminal.go                            |  3 +
+ internal/store/migration_ledger_test.go            | 71 ++++++++++++++++++++++
+ internal/store/openspec_confirmation_migration.go  | 30 +++++----
+ internal/store/sqlite.go                           | 28 +++++++--
+ openspec/changes/c5-delivery-archive/design.md     |  4 +-
+ openspec/changes/c5-delivery-archive/proposal.md   |  4 +-
+ .../specs/c5-delivery-archive/spec.md              |  4 +-
+ openspec/changes/c5-delivery-archive/tasks.md      |  7 ++-
+ tools/run-browser-regressions.py                   |  2 +
+ view-service/renderer-canary-sse.html              | 12 +++-
+ 13 files changed, 181 insertions(+), 32 deletions(-)
+--- compile ---
+build_rc=0
+--- red test (TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat) ---
+=== RUN   TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat
+    session_delivery_archive_test.go:162: sweep touched archived rows: [{SubRoute:<nil> ID:dw-dlv_legacy KeyID:u_arch SessionName:seat Envelope:{"from":"seat#u_arch"} SourceMessageID: SourceType:session_inbound Provenance: State:dead Attempts:0 NextAttemptAt:2026-11-19 11:00:00 +0000 UTC LeaseUntil:0001-01-01 00:00:00 +0000 UTC LastError:delivery_expired CreatedAt:2026-11-19 11:00:00 +0000 UTC DeliveredAt:<nil> ProcessedAt:<nil> AckProtocol:0 ProcessingMode: AckGeneration:0 InjectedAt:<nil> TurnID: TurnOutcome:} {SubRoute:<nil> ID:dw-dlv_v2 KeyID:u_arch SessionName:seat Envelope:{"from":"seat#u_arch"} SourceMessageID: SourceType:session_inbound Provenance: State:dead Attempts:0 NextAttemptAt:2026-11-19 11:00:00 +0000 UTC LeaseUntil:0001-01-01 00:00:00 +0000 UTC LastError:delivery_expired CreatedAt:2026-11-19 11:00:00 +0000 UTC DeliveredAt:<nil> ProcessedAt:<nil> AckProtocol:2 ProcessingMode:driver AckGeneration:1 InjectedAt:<nil> TurnID: TurnOutcome:}] err=<nil>
+--- FAIL: TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat (0.28s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	0.308s
+FAIL
+test_rc=1
+--- restored sha_ok=True ---
+ok  	github.com/zhangzongchu2019/dingwei/internal/store	0.328s
+green_rc=0
+=== END K6 2026-11-20T06:28:16Z ===

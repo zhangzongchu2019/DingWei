@@ -1,0 +1,31 @@
+=== KNIFE K7 (S-C5-ARCHIVE) === 2026-11-20T06:28:16Z
+.note: 删 --operator 必填校验
+--- mutation diff ---
+ cmd/workpulse/main.go                              |  5 +-
+ internal/m8/console_mux_transport.go               |  2 +
+ internal/m8/inbox_lag.go                           | 41 +++++++++++--
+ internal/m8/terminal.go                            |  3 +
+ internal/store/migration_ledger_test.go            | 71 ++++++++++++++++++++++
+ internal/store/openspec_confirmation_migration.go  | 30 +++++----
+ internal/store/sqlite.go                           | 28 +++++++--
+ openspec/changes/c5-delivery-archive/design.md     |  4 +-
+ openspec/changes/c5-delivery-archive/proposal.md   |  4 +-
+ .../specs/c5-delivery-archive/spec.md              |  4 +-
+ openspec/changes/c5-delivery-archive/tasks.md      |  7 ++-
+ tools/run-browser-regressions.py                   |  2 +
+ view-service/renderer-canary-sse.html              | 12 +++-
+ 13 files changed, 181 insertions(+), 32 deletions(-)
+--- compile ---
+build_rc=0
+--- red test (TestDeliveryArchiveRequiresOperator) ---
+=== RUN   TestDeliveryArchiveRequiresOperator
+    delivery_archive_cli_test.go:90: missing operator accepted: <nil>
+--- FAIL: TestDeliveryArchiveRequiresOperator (0.26s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/cmd/workpulse	0.303s
+FAIL
+test_rc=1
+--- restored sha_ok=True ---
+ok  	github.com/zhangzongchu2019/dingwei/cmd/workpulse	0.317s
+green_rc=0
+=== END K7 2026-11-20T06:28:30Z ===

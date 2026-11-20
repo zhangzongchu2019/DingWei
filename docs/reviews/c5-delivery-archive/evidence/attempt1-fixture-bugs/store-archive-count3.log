@@ -1,0 +1,30 @@
+=== RUN   TestDeliveryArchivePredicateMarkersAndBoundaries
+--- PASS: TestDeliveryArchivePredicateMarkersAndBoundaries (0.47s)
+=== RUN   TestDeliveryArchiveBatchLimit
+--- PASS: TestDeliveryArchiveBatchLimit (0.52s)
+=== RUN   TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat
+    session_delivery_archive_test.go:139: constraint failed: CHECK constraint failed: ack_protocol IN (1,2) (275)
+--- FAIL: TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat (0.39s)
+=== RUN   TestDeliveryArchiveMigrationLedgerAndIdempotence
+--- PASS: TestDeliveryArchiveMigrationLedgerAndIdempotence (0.33s)
+=== RUN   TestDeliveryArchivePredicateMarkersAndBoundaries
+--- PASS: TestDeliveryArchivePredicateMarkersAndBoundaries (0.30s)
+=== RUN   TestDeliveryArchiveBatchLimit
+--- PASS: TestDeliveryArchiveBatchLimit (0.39s)
+=== RUN   TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat
+    session_delivery_archive_test.go:139: constraint failed: CHECK constraint failed: ack_protocol IN (1,2) (275)
+--- FAIL: TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat (0.28s)
+=== RUN   TestDeliveryArchiveMigrationLedgerAndIdempotence
+--- PASS: TestDeliveryArchiveMigrationLedgerAndIdempotence (0.28s)
+=== RUN   TestDeliveryArchivePredicateMarkersAndBoundaries
+--- PASS: TestDeliveryArchivePredicateMarkersAndBoundaries (0.33s)
+=== RUN   TestDeliveryArchiveBatchLimit
+--- PASS: TestDeliveryArchiveBatchLimit (0.47s)
+=== RUN   TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat
+    session_delivery_archive_test.go:139: constraint failed: CHECK constraint failed: ack_protocol IN (1,2) (275)
+--- FAIL: TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat (0.29s)
+=== RUN   TestDeliveryArchiveMigrationLedgerAndIdempotence
+--- PASS: TestDeliveryArchiveMigrationLedgerAndIdempotence (0.27s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	4.351s
+FAIL

@@ -1,0 +1,403 @@
+=== two-anchor x20 (helper bytes identical: git diff 5248e813 -- tools/sessionhelper empty) === 2026-11-20T07:32:24Z
+profile=codex test=test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+--- run 1 rc=1 ---
+[driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+F
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 650, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    self.wait_for(lambda: helper.guide_store.state().get("state") == "consumed")
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError("timed out waiting for adapter boundary")
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.401s
+
+FAILED (failures=1)
+
+--- run 2 rc=1 ---
+[driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+F
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 650, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    self.wait_for(lambda: helper.guide_store.state().get("state") == "consumed")
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError("timed out waiting for adapter boundary")
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.373s
+
+FAILED (failures=1)
+
+--- run 3 rc=1 ---
+[driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+F
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 650, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    self.wait_for(lambda: helper.guide_store.state().get("state") == "consumed")
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError("timed out waiting for adapter boundary")
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.242s
+
+FAILED (failures=1)
+
+--- run 4 rc=1 ---
+[driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+F
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 650, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    self.wait_for(lambda: helper.guide_store.state().get("state") == "consumed")
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError("timed out waiting for adapter boundary")
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.337s
+
+FAILED (failures=1)
+
+--- run 5 rc=1 ---
+[driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+F
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 650, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    self.wait_for(lambda: helper.guide_store.state().get("state") == "consumed")
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError("timed out waiting for adapter boundary")
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.333s
+
+FAILED (failures=1)
+
+--- run 6 rc=1 ---
+[driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+F
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 650, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    self.wait_for(lambda: helper.guide_store.state().get("state") == "consumed")
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError("timed out waiting for adapter boundary")
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 1.877s
+
+FAILED (failures=1)
+
+--- run 7 rc=1 ---
+[driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+F
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 650, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    self.wait_for(lambda: helper.guide_store.state().get("state") == "consumed")
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError("timed out waiting for adapter boundary")
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.420s
+
+FAILED (failures=1)
+
+--- run 8 rc=1 ---
+[driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+F
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 650, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    self.wait_for(lambda: helper.guide_store.state().get("state") == "consumed")
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError("timed out waiting for adapter boundary")
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.445s
+
+FAILED (failures=1)
+
+--- run 9 rc=1 ---
+[driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+F
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 650, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    self.wait_for(lambda: helper.guide_store.state().get("state") == "consumed")
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError("timed out waiting for adapter boundary")
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.476s
+
+FAILED (failures=1)
+
+--- run 10 rc=1 ---
+[driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+F
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 650, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    self.wait_for(lambda: helper.guide_store.state().get("state") == "consumed")
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError("timed out waiting for adapter boundary")
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.345s
+
+FAILED (failures=1)
+
+--- run 11 rc=1 ---
+[driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+F
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 650, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    self.wait_for(lambda: helper.guide_store.state().get("state") == "consumed")
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError("timed out waiting for adapter boundary")
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.433s
+
+FAILED (failures=1)
+
+--- run 12 rc=1 ---
+[driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+F
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 650, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    self.wait_for(lambda: helper.guide_store.state().get("state") == "consumed")
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError("timed out waiting for adapter boundary")
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.443s
+
+FAILED (failures=1)
+
+--- run 13 rc=1 ---
+[driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+F
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 650, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    self.wait_for(lambda: helper.guide_store.state().get("state") == "consumed")
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError("timed out waiting for adapter boundary")
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.492s
+
+FAILED (failures=1)
+
+--- run 14 rc=1 ---
+[driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+F
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 650, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    self.wait_for(lambda: helper.guide_store.state().get("state") == "consumed")
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError("timed out waiting for adapter boundary")
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.378s
+
+FAILED (failures=1)
+
+--- run 15 rc=1 ---
+[driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+F
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 650, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    self.wait_for(lambda: helper.guide_store.state().get("state") == "consumed")
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError("timed out waiting for adapter boundary")
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.311s
+
+FAILED (failures=1)
+
+--- run 16 rc=1 ---
+[driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+F
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 650, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    self.wait_for(lambda: helper.guide_store.state().get("state") == "consumed")
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError("timed out waiting for adapter boundary")
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.323s
+
+FAILED (failures=1)
+
+--- run 17 rc=1 ---
+[driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+F
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 650, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    self.wait_for(lambda: helper.guide_store.state().get("state") == "consumed")
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError("timed out waiting for adapter boundary")
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.251s
+
+FAILED (failures=1)
+
+--- run 18 rc=1 ---
+[driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+F
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 650, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    self.wait_for(lambda: helper.guide_store.state().get("state") == "consumed")
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError("timed out waiting for adapter boundary")
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.336s
+
+FAILED (failures=1)
+
+--- run 19 rc=1 ---
+[driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+F
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 650, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    self.wait_for(lambda: helper.guide_store.state().get("state") == "consumed")
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError("timed out waiting for adapter boundary")
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.331s
+
+FAILED (failures=1)
+
+--- run 20 rc=1 ---
+[driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+F
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 650, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    self.wait_for(lambda: helper.guide_store.state().get("state") == "consumed")
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError("timed out waiting for adapter boundary")
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.307s
+
+FAILED (failures=1)
+
+REDS=20/20

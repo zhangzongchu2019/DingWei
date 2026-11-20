@@ -1,0 +1,31 @@
+=== KNIFE K1 (S-C5-ARCHIVE) === 2026-11-20T06:26:07Z
+.note: 删 created_at<cutoff 范围条件（恒真）⇒ 边界/截止后行被归档
+--- mutation diff ---
+ cmd/workpulse/main.go                              |  5 +-
+ internal/m8/console_mux_transport.go               |  2 +
+ internal/m8/inbox_lag.go                           | 41 +++++++++++--
+ internal/m8/terminal.go                            |  3 +
+ internal/store/migration_ledger_test.go            | 71 ++++++++++++++++++++++
+ internal/store/openspec_confirmation_migration.go  | 30 +++++----
+ internal/store/sqlite.go                           | 28 +++++++--
+ openspec/changes/c5-delivery-archive/design.md     |  4 +-
+ openspec/changes/c5-delivery-archive/proposal.md   |  4 +-
+ .../specs/c5-delivery-archive/spec.md              |  4 +-
+ openspec/changes/c5-delivery-archive/tasks.md      |  7 ++-
+ tools/run-browser-regressions.py                   |  2 +
+ view-service/renderer-canary-sse.html              | 12 +++-
+ 13 files changed, 181 insertions(+), 32 deletions(-)
+--- compile ---
+build_rc=0
+--- red test (TestDeliveryArchivePredicateMarkersAndBoundaries) ---
+=== RUN   TestDeliveryArchivePredicateMarkersAndBoundaries
+    session_delivery_archive_test.go:74: candidates=[{ID:dw-dlv_a1 State:admission_unknown CreatedAt:2026-11-19 11:00:00 +0000 UTC} {ID:dw-dlv_a2 State:injected CreatedAt:2026-11-19 11:00:00 +0000 UTC} {ID:dw-dlv_a3 State:delivered CreatedAt:2026-11-19 11:00:00 +0000 UTC} {ID:dw-dlv_eq State:admission_unknown CreatedAt:2026-11-19 12:00:00 +0000 UTC} {ID:dw-dlv_after State:injected CreatedAt:2026-11-19 13:00:00 +0000 UTC}] err=<nil>
+--- FAIL: TestDeliveryArchivePredicateMarkersAndBoundaries (0.23s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	0.254s
+FAIL
+test_rc=1
+--- restored sha_ok=True ---
+ok  	github.com/zhangzongchu2019/dingwei/internal/store	0.254s
+green_rc=0
+=== END K1 2026-11-20T06:26:24Z ===

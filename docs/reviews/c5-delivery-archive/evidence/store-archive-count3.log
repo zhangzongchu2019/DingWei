@@ -1,0 +1,26 @@
+=== RUN   TestDeliveryArchivePredicateMarkersAndBoundaries
+--- PASS: TestDeliveryArchivePredicateMarkersAndBoundaries (0.28s)
+=== RUN   TestDeliveryArchiveBatchLimit
+--- PASS: TestDeliveryArchiveBatchLimit (0.39s)
+=== RUN   TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat
+--- PASS: TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat (0.29s)
+=== RUN   TestDeliveryArchiveMigrationLedgerAndIdempotence
+--- PASS: TestDeliveryArchiveMigrationLedgerAndIdempotence (0.28s)
+=== RUN   TestDeliveryArchivePredicateMarkersAndBoundaries
+--- PASS: TestDeliveryArchivePredicateMarkersAndBoundaries (0.30s)
+=== RUN   TestDeliveryArchiveBatchLimit
+--- PASS: TestDeliveryArchiveBatchLimit (0.42s)
+=== RUN   TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat
+--- PASS: TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat (0.31s)
+=== RUN   TestDeliveryArchiveMigrationLedgerAndIdempotence
+--- PASS: TestDeliveryArchiveMigrationLedgerAndIdempotence (0.30s)
+=== RUN   TestDeliveryArchivePredicateMarkersAndBoundaries
+--- PASS: TestDeliveryArchivePredicateMarkersAndBoundaries (0.27s)
+=== RUN   TestDeliveryArchiveBatchLimit
+--- PASS: TestDeliveryArchiveBatchLimit (0.42s)
+=== RUN   TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat
+--- PASS: TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat (0.26s)
+=== RUN   TestDeliveryArchiveMigrationLedgerAndIdempotence
+--- PASS: TestDeliveryArchiveMigrationLedgerAndIdempotence (0.32s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/store	3.844s

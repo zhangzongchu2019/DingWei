@@ -1,0 +1,92 @@
+=== RUN   TestMigrationLedger_RestartDoesNotRevertAdminEdit
+--- PASS: TestMigrationLedger_RestartDoesNotRevertAdminEdit (0.22s)
+=== RUN   TestMigrationLedger_AppliedExactlyOnce
+--- PASS: TestMigrationLedger_AppliedExactlyOnce (0.20s)
+=== RUN   TestMigrationLedger_DigestMismatchRefusesStart
+--- PASS: TestMigrationLedger_DigestMismatchRefusesStart (0.21s)
+=== RUN   TestMigrationLedger_DuplicateColumnFailsInsteadOfBeingSwallowed
+    migration_ledger_test.go:133: 如期失败在 0032_session_endpoint_delivery_ack.sql：migrate 0032_session_endpoint_delivery_ack.sql: SQL logic error: duplicate column name: delivery_ack_v1 (1)
+--- PASS: TestMigrationLedger_DuplicateColumnFailsInsteadOfBeingSwallowed (0.19s)
+=== RUN   TestMigrationLedger_LegacyRefusesUnverifiableDataMigration
+--- PASS: TestMigrationLedger_LegacyRefusesUnverifiableDataMigration (0.22s)
+=== RUN   TestMigrationLedger_LegacyAckBackfillsWithoutReplay
+store: 纯数据迁移 0025_owner_links_page.sql 由 DINGWEI_MIGRATION_LEGACY_ACK 人工确认放行（仅补账，不执行）
+store: legacy 迁移补账 65 件（已核验对象存在，未重放语句）
+--- PASS: TestMigrationLedger_LegacyAckBackfillsWithoutReplay (0.25s)
+=== RUN   TestMigrationLedger_DataVerifierJudgesByStableSignature
+--- PASS: TestMigrationLedger_DataVerifierJudgesByStableSignature (0.19s)
+=== RUN   TestMigrationLedger_R14RejectsPartialOrChangedSchema
+=== RUN   TestMigrationLedger_R14RejectsPartialOrChangedSchema/missing_index
+=== RUN   TestMigrationLedger_R14RejectsPartialOrChangedSchema/changed_table
+--- PASS: TestMigrationLedger_R14RejectsPartialOrChangedSchema (0.44s)
+    --- PASS: TestMigrationLedger_R14RejectsPartialOrChangedSchema/missing_index (0.21s)
+    --- PASS: TestMigrationLedger_R14RejectsPartialOrChangedSchema/changed_table (0.23s)
+=== RUN   TestMigrationLedger_LegacyBackfillNoReplayPost0066
+store: 纯数据迁移 0025_owner_links_page.sql 由 DINGWEI_MIGRATION_LEGACY_ACK 人工确认放行（仅补账，不执行）
+store: legacy 迁移补账 65 件（已核验对象存在，未重放语句）
+--- PASS: TestMigrationLedger_LegacyBackfillNoReplayPost0066 (0.25s)
+=== RUN   TestMigrationLedger_LegacyPartial0082Refuses
+store: 纯数据迁移 0025_owner_links_page.sql 由 DINGWEI_MIGRATION_LEGACY_ACK 人工确认放行（仅补账，不执行）
+--- PASS: TestMigrationLedger_LegacyPartial0082Refuses (0.28s)
+=== RUN   TestMigrationLedger_RestartDoesNotRevertAdminEdit
+--- PASS: TestMigrationLedger_RestartDoesNotRevertAdminEdit (0.19s)
+=== RUN   TestMigrationLedger_AppliedExactlyOnce
+--- PASS: TestMigrationLedger_AppliedExactlyOnce (0.20s)
+=== RUN   TestMigrationLedger_DigestMismatchRefusesStart
+--- PASS: TestMigrationLedger_DigestMismatchRefusesStart (0.20s)
+=== RUN   TestMigrationLedger_DuplicateColumnFailsInsteadOfBeingSwallowed
+    migration_ledger_test.go:133: 如期失败在 0032_session_endpoint_delivery_ack.sql：migrate 0032_session_endpoint_delivery_ack.sql: SQL logic error: duplicate column name: delivery_ack_v1 (1)
+--- PASS: TestMigrationLedger_DuplicateColumnFailsInsteadOfBeingSwallowed (0.19s)
+=== RUN   TestMigrationLedger_LegacyRefusesUnverifiableDataMigration
+--- PASS: TestMigrationLedger_LegacyRefusesUnverifiableDataMigration (0.21s)
+=== RUN   TestMigrationLedger_LegacyAckBackfillsWithoutReplay
+store: 纯数据迁移 0025_owner_links_page.sql 由 DINGWEI_MIGRATION_LEGACY_ACK 人工确认放行（仅补账，不执行）
+store: legacy 迁移补账 65 件（已核验对象存在，未重放语句）
+--- PASS: TestMigrationLedger_LegacyAckBackfillsWithoutReplay (0.23s)
+=== RUN   TestMigrationLedger_DataVerifierJudgesByStableSignature
+--- PASS: TestMigrationLedger_DataVerifierJudgesByStableSignature (0.20s)
+=== RUN   TestMigrationLedger_R14RejectsPartialOrChangedSchema
+=== RUN   TestMigrationLedger_R14RejectsPartialOrChangedSchema/missing_index
+=== RUN   TestMigrationLedger_R14RejectsPartialOrChangedSchema/changed_table
+--- PASS: TestMigrationLedger_R14RejectsPartialOrChangedSchema (0.41s)
+    --- PASS: TestMigrationLedger_R14RejectsPartialOrChangedSchema/missing_index (0.20s)
+    --- PASS: TestMigrationLedger_R14RejectsPartialOrChangedSchema/changed_table (0.21s)
+=== RUN   TestMigrationLedger_LegacyBackfillNoReplayPost0066
+store: 纯数据迁移 0025_owner_links_page.sql 由 DINGWEI_MIGRATION_LEGACY_ACK 人工确认放行（仅补账，不执行）
+store: legacy 迁移补账 65 件（已核验对象存在，未重放语句）
+--- PASS: TestMigrationLedger_LegacyBackfillNoReplayPost0066 (0.26s)
+=== RUN   TestMigrationLedger_LegacyPartial0082Refuses
+store: 纯数据迁移 0025_owner_links_page.sql 由 DINGWEI_MIGRATION_LEGACY_ACK 人工确认放行（仅补账，不执行）
+--- PASS: TestMigrationLedger_LegacyPartial0082Refuses (0.29s)
+=== RUN   TestMigrationLedger_RestartDoesNotRevertAdminEdit
+--- PASS: TestMigrationLedger_RestartDoesNotRevertAdminEdit (0.20s)
+=== RUN   TestMigrationLedger_AppliedExactlyOnce
+--- PASS: TestMigrationLedger_AppliedExactlyOnce (0.24s)
+=== RUN   TestMigrationLedger_DigestMismatchRefusesStart
+--- PASS: TestMigrationLedger_DigestMismatchRefusesStart (0.20s)
+=== RUN   TestMigrationLedger_DuplicateColumnFailsInsteadOfBeingSwallowed
+    migration_ledger_test.go:133: 如期失败在 0032_session_endpoint_delivery_ack.sql：migrate 0032_session_endpoint_delivery_ack.sql: SQL logic error: duplicate column name: delivery_ack_v1 (1)
+--- PASS: TestMigrationLedger_DuplicateColumnFailsInsteadOfBeingSwallowed (0.18s)
+=== RUN   TestMigrationLedger_LegacyRefusesUnverifiableDataMigration
+--- PASS: TestMigrationLedger_LegacyRefusesUnverifiableDataMigration (0.22s)
+=== RUN   TestMigrationLedger_LegacyAckBackfillsWithoutReplay
+store: 纯数据迁移 0025_owner_links_page.sql 由 DINGWEI_MIGRATION_LEGACY_ACK 人工确认放行（仅补账，不执行）
+store: legacy 迁移补账 65 件（已核验对象存在，未重放语句）
+--- PASS: TestMigrationLedger_LegacyAckBackfillsWithoutReplay (0.30s)
+=== RUN   TestMigrationLedger_DataVerifierJudgesByStableSignature
+--- PASS: TestMigrationLedger_DataVerifierJudgesByStableSignature (0.20s)
+=== RUN   TestMigrationLedger_R14RejectsPartialOrChangedSchema
+=== RUN   TestMigrationLedger_R14RejectsPartialOrChangedSchema/missing_index
+=== RUN   TestMigrationLedger_R14RejectsPartialOrChangedSchema/changed_table
+--- PASS: TestMigrationLedger_R14RejectsPartialOrChangedSchema (0.46s)
+    --- PASS: TestMigrationLedger_R14RejectsPartialOrChangedSchema/missing_index (0.22s)
+    --- PASS: TestMigrationLedger_R14RejectsPartialOrChangedSchema/changed_table (0.24s)
+=== RUN   TestMigrationLedger_LegacyBackfillNoReplayPost0066
+store: 纯数据迁移 0025_owner_links_page.sql 由 DINGWEI_MIGRATION_LEGACY_ACK 人工确认放行（仅补账，不执行）
+store: legacy 迁移补账 65 件（已核验对象存在，未重放语句）
+--- PASS: TestMigrationLedger_LegacyBackfillNoReplayPost0066 (0.27s)
+=== RUN   TestMigrationLedger_LegacyPartial0082Refuses
+store: 纯数据迁移 0025_owner_links_page.sql 由 DINGWEI_MIGRATION_LEGACY_ACK 人工确认放行（仅补账，不执行）
+--- PASS: TestMigrationLedger_LegacyPartial0082Refuses (0.27s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/store	7.430s

@@ -1,0 +1,30 @@
+=== RUN   TestDeliveryArchiveRequiresOperator
+--- PASS: TestDeliveryArchiveRequiresOperator (0.27s)
+=== RUN   TestDeliveryArchiveEligibilityAndSourceVerification
+--- PASS: TestDeliveryArchiveEligibilityAndSourceVerification (0.99s)
+=== RUN   TestDeliveryArchiveDryRunApplyGuardAndIdempotence
+    delivery_archive_cli_test.go:137: dry-run output="DELIVERY_ARCHIVE_DRY_RUN seat=u_arch:seat endpoint_version=0.2.3.41 cutoff=2026-11-20T05:56:00Z source=helper_update_audit total=4 token=828d3c5a598f3daa0abba3701d67a7c06403e0620282fed18100e3da25dc8817 samples=dw-dlv_00000000000000000000000000000001,dw-dlv_00000000000000000000000000000002,dw-dlv_00000000000000000000000000000003,dw-dlv_boundary\n"
+--- FAIL: TestDeliveryArchiveDryRunApplyGuardAndIdempotence (0.33s)
+=== RUN   TestDeliveryArchiveOpsHostRecordSource
+--- PASS: TestDeliveryArchiveOpsHostRecordSource (0.29s)
+=== RUN   TestDeliveryArchiveRequiresOperator
+--- PASS: TestDeliveryArchiveRequiresOperator (0.24s)
+=== RUN   TestDeliveryArchiveEligibilityAndSourceVerification
+--- PASS: TestDeliveryArchiveEligibilityAndSourceVerification (0.91s)
+=== RUN   TestDeliveryArchiveDryRunApplyGuardAndIdempotence
+    delivery_archive_cli_test.go:137: dry-run output="DELIVERY_ARCHIVE_DRY_RUN seat=u_arch:seat endpoint_version=0.2.3.41 cutoff=2026-11-20T05:56:02Z source=helper_update_audit total=4 token=828d3c5a598f3daa0abba3701d67a7c06403e0620282fed18100e3da25dc8817 samples=dw-dlv_00000000000000000000000000000001,dw-dlv_00000000000000000000000000000002,dw-dlv_00000000000000000000000000000003,dw-dlv_boundary\n"
+--- FAIL: TestDeliveryArchiveDryRunApplyGuardAndIdempotence (0.30s)
+=== RUN   TestDeliveryArchiveOpsHostRecordSource
+--- PASS: TestDeliveryArchiveOpsHostRecordSource (0.29s)
+=== RUN   TestDeliveryArchiveRequiresOperator
+--- PASS: TestDeliveryArchiveRequiresOperator (0.49s)
+=== RUN   TestDeliveryArchiveEligibilityAndSourceVerification
+--- PASS: TestDeliveryArchiveEligibilityAndSourceVerification (1.65s)
+=== RUN   TestDeliveryArchiveDryRunApplyGuardAndIdempotence
+    delivery_archive_cli_test.go:137: dry-run output="DELIVERY_ARCHIVE_DRY_RUN seat=u_arch:seat endpoint_version=0.2.3.41 cutoff=2026-11-20T05:56:05Z source=helper_update_audit total=4 token=828d3c5a598f3daa0abba3701d67a7c06403e0620282fed18100e3da25dc8817 samples=dw-dlv_00000000000000000000000000000001,dw-dlv_00000000000000000000000000000002,dw-dlv_00000000000000000000000000000003,dw-dlv_boundary\n"
+--- FAIL: TestDeliveryArchiveDryRunApplyGuardAndIdempotence (0.54s)
+=== RUN   TestDeliveryArchiveOpsHostRecordSource
+--- PASS: TestDeliveryArchiveOpsHostRecordSource (0.48s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/cmd/workpulse	6.820s
+FAIL
