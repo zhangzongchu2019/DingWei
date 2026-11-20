@@ -125,7 +125,26 @@ type amrTurn struct {
 type amrRouteJob struct {
 	key                amrTurnKey
 	body               string
+	sourceAgentID      string
 	systemNotification bool
+}
+
+// amrRootSourceIdentity is captured from the authenticated session client at
+// event ingress and carried across the AMR worker boundary. It must never be
+// reconstructed from a session name after enqueue.
+type amrRootSourceIdentity struct {
+	agentID     string
+	keyID       string
+	sessionName string
+}
+
+type amrRootSourceIdentityContextKey struct{}
+
+func withAMRRootSourceIdentity(ctx context.Context, identity amrRootSourceIdentity) context.Context {
+	if identity.agentID == "" || identity.keyID == "" || identity.sessionName == "" {
+		return ctx
+	}
+	return context.WithValue(ctx, amrRootSourceIdentityContextKey{}, identity)
 }
 
 type amrNoticeJob struct {
@@ -329,6 +348,12 @@ func (p *amrProcessor) shouldDropLegacyAgentRoute(keyID, session string, env mod
 }
 
 func (p *amrProcessor) ingest(keyID, sessionName, raw string) {
+	p.ingestWithSourceAgentID(keyID, sessionName, "", raw)
+}
+
+// ingestWithSourceAgentID is called only by the authenticated session-event
+// ingress. The stable ID is frozen into the job before it crosses to a worker.
+func (p *amrProcessor) ingestWithSourceAgentID(keyID, sessionName, sourceAgentID, raw string) {
 	var ev amrSessionEvent
 	if err := json.Unmarshal([]byte(raw), &ev); err != nil {
 		p.transitionFailed("invalid_json")
@@ -460,7 +485,7 @@ func (p *amrProcessor) ingest(keyID, sessionName, raw string) {
 		body = amrTruncatedBody(body, p.routeBodyMax)
 	}
 	select {
-	case p.queue <- amrRouteJob{key: key, body: body, systemNotification: t.systemNotification}:
+	case p.queue <- amrRouteJob{key: key, body: body, sourceAgentID: sourceAgentID, systemNotification: t.systemNotification}:
 		p.stats.queued++
 		p.mu.Unlock()
 	default:
@@ -902,6 +927,9 @@ func (p *amrProcessor) process(job amrRouteJob) {
 	// Replies may quote an @ token but must never turn it into a new command.
 	ctx, cancel := context.WithTimeout(context.Background(), p.routeTimeout)
 	defer cancel()
+	ctx = withAMRRootSourceIdentity(ctx, amrRootSourceIdentity{
+		agentID: job.sourceAgentID, keyID: job.key.KeyID, sessionName: job.key.Session,
+	})
 	routeCtx, contextErr := p.hub.failureNoticeRouteContext(ctx, job.key)
 	if contextErr != nil {
 		p.closeJob("non_candidate")

@@ -4490,6 +4490,22 @@ func (h *Hub) routeToSession(ctx context.Context, keyID, sessionName string, env
 				}
 			}
 		}
+		if sourceAgentID == "" {
+			if captured, ok := ctx.Value(amrRootSourceIdentityContextKey{}).(amrRootSourceIdentity); ok && captured.agentID != "" {
+				if source, parseErr := parseAddress(env.From); parseErr == nil && source.Kind == addressSession {
+					sourceKey, sourceSession := source.KeyID, source.SessionName
+					if key := metaString(env.Meta, "source_key_id"); key != "" {
+						sourceKey = key
+						if session := metaString(env.Meta, "source_session_name"); session != "" {
+							sourceSession = session
+						}
+					}
+					if sourceKey == captured.keyID && sourceSession == captured.sessionName {
+						sourceAgentID = captured.agentID
+					}
+				}
+			}
+		}
 		if route != nil {
 			deliveryID = subAgentRouteDeliveryID(env.ID+"\x00"+keyID+"\x00"+sessionName, *route)
 		}
