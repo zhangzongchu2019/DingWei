@@ -1,0 +1,45 @@
+The files belonging to this database system will be owned by user "is3".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C.UTF-8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are enabled.
+
+creating directory /tmp/dingwei-pgtest-1151303450/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... America/Los_Angeles
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+Success. You can now start the database server using:
+
+    /home/is3/.embedded-postgres-go/extracted/bin/pg_ctl -D /tmp/dingwei-pgtest-1151303450/data -l logfile start
+
+waiting for server to start....2026-11-19 13:43:47.503 PST [1823039] LOG:  starting PostgreSQL 18.3 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+2026-11-19 13:43:47.504 PST [1823039] LOG:  listening on IPv4 address "127.0.0.1", port 34037
+2026-11-19 13:43:47.511 PST [1823039] LOG:  listening on Unix socket "/tmp/.s.PGSQL.34037"
+2026-11-19 13:43:47.525 PST [1823045] LOG:  database system was shut down at 2026-11-19 13:43:42 PST
+2026-11-19 13:43:47.533 PST [1823039] LOG:  database system is ready to accept connections
+ done
+server started
+2026-11-19 13:43:47.756 PST [1823039] LOG:  received SIGHUP, reloading configuration files
+2026-11-19 13:43:47.758 PST [1823039] LOG:  parameter "log_lock_waits" changed to "on"
+2026-11-19 13:43:51.412 PST [1823054] LOG:  process 1823054 detected deadlock while waiting for ShareLock on transaction 818 after 1000.072 ms
+2026-11-19 13:43:51.412 PST [1823054] DETAIL:  Process holding the lock: 1823053. Wait queue: .
+2026-11-19 13:43:51.412 PST [1823054] CONTEXT:  while locking tuple (0,2) in relation "np_agent"
+2026-11-19 13:43:51.412 PST [1823054] STATEMENT:  SELECT t.id,t.token_hash,t.expires_at,t.last_auth_at,s.last_seen_at,t.revoked_at,s.revoked_at,s.agent_id,s.auth_generation,t.auth_generation,COALESCE(s.ag_code,''),COALESCE(s.ag_generation,0),s.routing_enabled,a.name,a.owner_lc,a.state,u.short_name,u.state,p.provider,p.tenant_key,p.issuer,p.subject,p.union_id,p.display_name,t.audience,t.scopes FROM np_extseat_token t JOIN np_extseat s ON s.agent_id=t.seat_id JOIN np_agent a ON a.id=s.agent_id JOIN np_user u ON u.user_id_lc=a.owner_lc JOIN np_external_principal p ON p.id=s.principal_id WHERE t.id=$1 FOR UPDATE OF t,s,a,u
+2026-11-19 13:43:51.412 PST [1823054] ERROR:  deadlock detected
+2026-11-19 13:43:51.412 PST [1823054] DETAIL:  Process 1823054 waits for ShareLock on transaction 818; blocked by process 1823053.
+	Process 1823053 waits for ShareLock on transaction 819; blocked by process 1823054.
+	Process 1823054: SELECT t.id,t.token_hash,t.expires_at,t.last_auth_at,s.last_seen_at,t.revoked_at,s.revoked_at,s.agent_id,s.auth_generation,t.auth_generation,COALESCE(s.ag_code,''),COALESCE(s.ag_generation,0),s.routing_enabled,a.name,a.owner_lc,a.state,u.short_name,u.state,p.provider,p.tenant_key,p.issuer,p.subject,p.union_id,p.display_name,t.audience,t.scopes FROM np_extseat_token t JOIN np_extseat s ON s.agent_id=t.seat_id JOIN np_agent a ON a.id=s.agent_id JOIN np_user u ON u.user_id_lc=a.owner_lc JOIN np_external_principal p ON p.id=s.principal_id WHERE t.id=$1 FOR UPDATE OF t,s,a,u
+	Process 1823053: SELECT p.tenant_key=$2 AND s.revoked_at IS NULL FROM np_extseat s JOIN np_external_principal p ON p.id=s.principal_id WHERE s.agent_id=$1 FOR SHARE OF s,p
+2026-11-19 13:43:51.412 PST [1823054] HINT:  See server log for query details.
+2026-11-19 13:43:51.412 PST [1823054] CONTEXT:  while locking tuple (0,2) in relation "np_agent"
+2026-11-19 13:43:51.412 PST [1823054] STATEMENT:  SELECT t.id,t.token_hash,t.expires_at,t.last_auth_at,s.last_seen_at,t.revoked_at,s.revoked_at,s.agent_id,s.auth_generation,t.auth_generation,COALESCE(s.ag_code,''),COALESCE(s.ag_generation,0),s.routing_enabled,a.name,a.owner_lc,a.state,u.short_name,u.state,p.provider,p.tenant_key,p.issuer,p.subject,p.union_id,p.display_name,t.audience,t.scopes FROM np_extseat_token t JOIN np_extseat s ON s.agent_id=t.seat_id JOIN np_agent a ON a.id=s.agent_id JOIN np_user u ON u.user_id_lc=a.owner_lc JOIN np_external_principal p ON p.id=s.principal_id WHERE t.id=$1 FOR UPDATE OF t,s,a,u

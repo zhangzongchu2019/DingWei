@@ -1,0 +1,59 @@
+*** Begin Patch
+*** Update File: internal/m8/extseat_sender_e2e_test.go
+@@
+ 	"github.com/coder/websocket"
++	"github.com/jackc/pgx/v5/pgconn"
+ 	"github.com/zhangzongchu2019/dingwei/internal/extseat"
+@@
+-func TestExternalSeatSenderReplyRoundTripPGAndHub(t *testing.T) {
++func diagPgErr(err error) string {
++	var pe *pgconn.PgError
++	if errors.As(err, &pe) {
++		return fmt.Sprintf("code=%s msg=%s detail=%q hint=%q where=%q pos=%d table=%s constraint=%s src=%s:%d routine=%s", pe.Code, pe.Message, pe.Detail, pe.Hint, pe.Where, pe.Position, pe.TableName, pe.ConstraintName, pe.File, pe.Line, pe.Routine)
++	}
++	return fmt.Sprintf("%v", err)
++}
++
++func TestExternalSeatSenderReplyRoundTripPGAndHub(t *testing.T) {
+@@
+ 	access, err := repo.NewAccessCtx("extseat-sender-e2e", "temporary PG sender attribution fixture")
+ 	if err != nil {
+ 		t.Fatal(err)
+ 	}
++	if _, err = pool.Exec(ctx, access, `ALTER SYSTEM SET log_lock_waits=on`); err != nil {
++		t.Fatal(err)
++	}
++	if _, err = pool.Exec(ctx, access, `SELECT pg_reload_conf()`); err != nil {
++		t.Fatal(err)
++	}
+ 	extseatDDL, err := os.ReadFile("../store/migrate/migrations/0105_extseat.sql")
+@@
+ 				if delta > 0 {
+ 					if e != nil || len(got) != 0 {
+-						t.Fatalf("MCP_LEN_OVERSIZE_ZERO_DELIVERY %s count=%d err=%v", route, len(got), e)
++						t.Fatalf("MCP_LEN_OVERSIZE_ZERO_DELIVERY %s count=%d err=%s", route, len(got), diagPgErr(e))
+ 					}
+ 				} else {
+ 					if e != nil || len(got) != 1 || got[0].Body != body {
+-						t.Fatalf("MCP_LEN_EXACT_UTF8 %s count=%d err=%v", route, len(got), e)
++						t.Fatalf("MCP_LEN_EXACT_UTF8 %s count=%d err=%s", route, len(got), diagPgErr(e))
+ 					}
+*** Update File: internal/store/pgtest/pgtest.go
+@@
+ 	stop := func(tt *testing.T) {
+ 		once.Do(func() {
++			if dbg := os.Getenv("DW_PGLOG_KEEP"); dbg != "" {
++				_ = os.MkdirAll(dbg, 0o755)
++				if entries, e := os.ReadDir(ac.logDir); e == nil {
++					for _, en := range entries {
++						if en.IsDir() {
++							continue
++						}
++						if b, e := os.ReadFile(filepath.Join(ac.logDir, en.Name())); e == nil {
++							_ = os.WriteFile(filepath.Join(dbg, en.Name()), b, 0o644)
++						}
++					}
++				}
++			}
+ 			_ = stdin.Close()
+*** End Patch

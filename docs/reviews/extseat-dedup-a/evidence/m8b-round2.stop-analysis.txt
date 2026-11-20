@@ -1,0 +1,36 @@
+S-EXTSEAT-DEDUP-A Z-3 甲（全新串行五轮，前缀 m8b）第 2 轮停轮分析
+锚：cand HEAD eebc1ffef9cae407dacbeedd94f32e22f7869263（产品 ebea05157／测试 32fed2702＋eebc1ffef）
+基线 5248e813；env -i、HUB_TEST_PG_STRICT=1、-p 1、整包 -count=1。
+轮次时间（UTC）：r1 20:50:07–20:57:19；r2 20:57:20–21:04:36。r3–r5 未跑（分析器按令即停）。
+
+r1：rc0 全绿。top_pass=985 sub_pass=665 total_pass=1650；top_skip=27 sub_skip=18（逐名见 m8b-round1.skips.txt）。
+    loadavg 8.03→5.35；helper PID 555221、WS inode 1237490066 前后不变，0 重连。
+
+r2：rc1。top_pass=982 sub_pass=664 total_pass=1646；top_skip=27 sub_skip=18（m8b-round2.skips.txt）。
+    loadavg 5.35→5.32（低负载）；conn 快照前后 inode 1237490066 不变，0 重连。
+    4 条 FAIL（m8b-round2.log.gz 行号）：
+
+1) 🔴 名单外（真正停轮触发）：TestExternalSeatSenderReplyRoundTripPGAndHub (17.66s)
+   行 2049：extseat_sender_e2e_test.go:209: MCP_LEN_EXACT_UTF8 automatic count=0 err=ERROR: deadlock detected (SQLSTATE 40P01)
+   行 2053：--- FAIL。
+   落点＝该测试 seats.Wait(ctx, seat, 0) 的 PG 查询死锁（40P01），count=0 为死锁伴随读数。
+   与 COPY 复核期 cand1 该格红（extseat_sender_e2e_test.go:110 readEnvelope WS reader context deadline exceeded）是不同失败模式。
+   COPY 条件项（2026-11-19T09:13Z 结论信）：两锚单格 ×20 均 20/0 绿＋整包 ×2 该格均 PASS ⇒ 当时三分表「未复现、未归因」。
+   本片产品改动在 extseat（复用判定／令牌 cap／0116 部分索引）等；internal/m8 测试件相对基线仅 claim_client_integration_test.go 钉值 1 行，
+   extseat_sender_e2e_test.go 零改动。死锁与本片的关联既不能排除也未证实；整包低负载下出现，单格历史 ×20 未复现。
+   处置：按令即停、报组长，待裁（建议两锚对照定因，未自行开跑）。
+
+2) 名单内：TestNewSessionNameNotifiesFeishuOnceAndReconnectFlappingStaySilent (0.28s)
+   行 4682：hub_test.go:3746: interrupted (9)（t.Logf 标记，函数域 3707–3753）；行 4683 --- FAIL。Z-3 白名单允许形态。
+
+3) TestViewMentionRoute (2.80s) 行 8123 ＋ 4) 子格 a_peer_without_delivery_ack_v1_is_not_sent_to (0.00s)
+   行 8114：view_mention_route_test.go:420: 回执=[]
+   紧邻环境行 8113/8117/8121：session delivery lease release failed ... error="interrupted (9)"（quill/gamma/beta）。
+   两种读法并陈：
+   a. 与 coder56 DCR／AUTH-FIRST 交审信所述已知形态一致（回执空＋邻近 interrupted(9) 清理诊断），属 Z-3 名单 VM 子格；
+   b. 本席分析器要求 t.Logf 标记正则（\.go:\d+: interrupted \(9\)），该格无此标记 ⇒ 机器判「名单内但无 interrupted(9)」。
+   不自行裁定，呈组长。无论 VM 如何计，第 1 条名单外死锁已独立触发即停。
+
+证据件：m8b-round1.*／m8b-round2.*（.log.gz/.rc/.analysis/.skips.txt/.start/.end/.loadavg-start/.loadavg-end/.conn-before.json/.conn-after.json）。
+原五轮（m8-round*，2/5 绿）与乙两锚 ×20（two-anchor-x20/，base 7/20、cand 9/20，16 红全 FeishuOnce interrupted(9)）独立保留，不拼接、不择优。
+浏览器全量与 build 第三轮：未跑，待裁。

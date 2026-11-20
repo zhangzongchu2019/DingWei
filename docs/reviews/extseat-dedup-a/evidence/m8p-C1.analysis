@@ -1,0 +1,4 @@
+top_pass=984 sub_pass=664 total_pass=1648 top_skip=27 sub_skip=18 fails=2
+FAIL: TestViewMentionRoute
+FAIL: TestViewMentionRoute/a_peer_without_delivery_ack_v1_is_not_sent_to
+ROUND_WL_INTERRUPTED_OK

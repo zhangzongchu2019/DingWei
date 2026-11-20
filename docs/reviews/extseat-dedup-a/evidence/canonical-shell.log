@@ -1,0 +1,12 @@
+TEST shell deploy/test-view-service-release.sh
+PACKAGED commit=a0725ee5d1e2e7d9c31dc6da3e3e2b92ef0346b9 files=3 output=/tmp/rbt.LlmXVZ/tmp.Chmdx4pmqK/all-pkg
+PACKAGED commit=dbdef8306fd3df55fd2c3fdcfa1dc5ab2568ae67 files=3 output=/tmp/rbt.LlmXVZ/tmp.Chmdx4pmqK/fail-pkg
+PACKAGED commit=6850e50eebf353a77fbded02e1660e4af5b060f4 files=3 output=/tmp/rbt.LlmXVZ/tmp.Chmdx4pmqK/unhealthy-pkg
+PASS view-service release core
+shell1_rc=0
+TEST shell scripts/test-desktop-hub-roundtrip.sh
+--- PASS: TestBlockerAcrossRealHTTPHelperIPCMCP (2.09s)
+    --- PASS: TestBlockerAcrossRealHTTPHelperIPCMCP/missing_identity_ack_returns_to_hub (0.64s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/m8	84.429s
+shell2_rc=0

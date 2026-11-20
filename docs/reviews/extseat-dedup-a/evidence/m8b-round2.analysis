@@ -1,0 +1,9 @@
+top_pass=982 sub_pass=664 total_pass=1646 top_skip=27 sub_skip=18 fails=4
+FAIL: TestExternalSeatSenderReplyRoundTripPGAndHub
+FAIL: TestNewSessionNameNotifiesFeishuOnceAndReconnectFlappingStaySilent
+FAIL: TestViewMentionRoute
+FAIL: TestViewMentionRoute/a_peer_without_delivery_ack_v1_is_not_sent_to
+STOP
+ - outside-whitelist FAIL: TestExternalSeatSenderReplyRoundTripPGAndHub (line 2053)
+ - whitelist FAIL without interrupted(9): TestViewMentionRoute (line 8123)
+ - whitelist FAIL without interrupted(9): TestViewMentionRoute/a_peer_without_delivery_ack_v1_is_not_sent_to (line 8133)

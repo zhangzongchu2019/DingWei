@@ -1,0 +1,35 @@
+=== RUN   TestExternalSeatSenderReplyRoundTripPGAndHub
+2026/11/19 13:42:34 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/19 13:42:34 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/19 13:42:45 session handshake timing key_id=u_zzc session=kimi total=4ms register=1ms accept=0s conn_seq=0s onboard=1ms register_lock=0s
+2026/11/19 13:42:45 session delivery lease release decision=requeue key_id=u_zzc session=kimi conn_seq=1 reason=session_reconnected released=0
+2026/11/19 13:42:45 [reply-origin] lookup session=kimi delivery_id=dw-ext_268e099dcab5892c3e3284e48c345a7c cost=503.598µs err=<nil> found=true
+2026/11/19 13:42:45 [reply-origin] R1 已回程 session=kimi to=asist_ag1#u_ex0fe7ba64e7b14cd167065d6c delivery_id=dw-ext_268e099dcab5892c3e3284e48c345a7c in_reply_to=dw-ext_268e099dcab5892c3e3284e48c345a7c hop=0
+2026/11/19 13:42:45 [reply-origin] lookup session=kimi delivery_id=dw-ext_87d812aac7e83e774d14811713426437 cost=250.497µs err=<nil> found=true
+2026/11/19 13:42:45 [reply-origin] R1 已回程 session=kimi to=asist_ag1#u_ex0fe7ba64e7b14cd167065d6c delivery_id=dw-ext_87d812aac7e83e774d14811713426437 in_reply_to=dw-ext_87d812aac7e83e774d14811713426437 hop=0
+2026/11/19 13:42:46 [reply-origin] lookup session=kimi delivery_id=dw-ext_353607b76d27d4567635b84162c25f71 cost=513.547µs err=<nil> found=true
+2026/11/19 13:42:46 [reply-origin] R1 已回程 session=kimi to=asist_ag1#u_ex0fe7ba64e7b14cd167065d6c delivery_id=dw-ext_353607b76d27d4567635b84162c25f71 in_reply_to=dw-ext_353607b76d27d4567635b84162c25f71 hop=0
+2026/11/19 13:42:46 [reply-origin] lookup session=kimi delivery_id=dw-ext_b249b1acb512984a6d3e3425104047a5 cost=395.362µs err=<nil> found=true
+2026/11/19 13:42:46 [reply-origin] R1 回程未发生 session=kimi delivery_id=dw-ext_b249b1acb512984a6d3e3425104047a5 reason=自动回程投递失败:body_too_large actual_bytes=1048577 limit_bytes=1048576
+2026/11/19 13:42:46 restart window signal event=amr_failure within_restart_window=true hub_uptime_seconds=11 restart_window_seconds=60
+2026/11/19 13:42:47 [reply-origin] lookup session=kimi delivery_id=dw-ext_44e64701e3eada424654352ade3303da cost=244.516µs err=<nil> found=true
+2026/11/19 13:42:47 [reply-origin] R1 已回程 session=kimi to=asist_ag1#u_ex0fe7ba64e7b14cd167065d6c delivery_id=dw-ext_44e64701e3eada424654352ade3303da in_reply_to=dw-ext_44e64701e3eada424654352ade3303da hop=0
+2026/11/19 13:42:47 [reply-origin] lookup session=kimi delivery_id=dw-ext_0069e6993c1d590311a0aa76bacb2492 cost=246.669µs err=<nil> found=true
+2026/11/19 13:42:47 [reply-origin] R1 已回程 session=kimi to=asist_ag1#u_ex0fe7ba64e7b14cd167065d6c delivery_id=dw-ext_0069e6993c1d590311a0aa76bacb2492 in_reply_to=dw-ext_0069e6993c1d590311a0aa76bacb2492 hop=0
+2026/11/19 13:42:48 [reply-origin] lookup session=kimi delivery_id=dw-ext_92bee347bd8da01111619092e32a77cc cost=257.134µs err=<nil> found=true
+2026/11/19 13:42:48 [reply-origin] R1 回程未发生 session=kimi delivery_id=dw-ext_92bee347bd8da01111619092e32a77cc reason=自动回程投递失败:body_too_large actual_bytes=1048577 limit_bytes=1048576
+2026/11/19 13:42:48 [reply-origin] lookup session=kimi delivery_id=dw-ext_b8f4d463686db1019c59ba4c4a511a6a cost=263.066µs err=<nil> found=true
+2026/11/19 13:42:48 [reply-origin] R1 已回程 session=kimi to=asist_ag1#u_ex0fe7ba64e7b14cd167065d6c delivery_id=dw-ext_b8f4d463686db1019c59ba4c4a511a6a in_reply_to=dw-ext_b8f4d463686db1019c59ba4c4a511a6a hop=0
+2026/11/19 13:42:49 [reply-origin] lookup session=kimi delivery_id=dw-ext_bc4fe73e2250e19c2a4a96e734ce169d cost=234.565µs err=<nil> found=true
+2026/11/19 13:42:49 [reply-origin] R1 已回程 session=kimi to=asist_ag1#u_ex0fe7ba64e7b14cd167065d6c delivery_id=dw-ext_bc4fe73e2250e19c2a4a96e734ce169d in_reply_to=dw-ext_bc4fe73e2250e19c2a4a96e734ce169d hop=0
+2026/11/19 13:42:49 [reply-origin] lookup session=kimi delivery_id=dw-ext_6db4f8f4da7da86c401592e39c552505 cost=299.009µs err=<nil> found=true
+2026/11/19 13:42:49 [reply-origin] R1 回程未发生 session=kimi delivery_id=dw-ext_6db4f8f4da7da86c401592e39c552505 reason=自动回程投递失败:body_too_large actual_bytes=1048577 limit_bytes=1048576
+2026/11/19 13:42:49 [reply-origin] lookup session=kimi delivery_id=dw-ext_cfa9353b0776869e1475cbdf5b0db2a7 cost=185.753µs err=<nil> found=true
+2026/11/19 13:42:50 [reply-origin] lookup session=kimi delivery_id=dw-ext_2aeec9cb24a845de742606545bb4d0e1 cost=368.351µs err=<nil> found=true
+{"conn_seq":1,"event":"session_end","last_worker_type":"delivery_ack","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":166,"queue_peak_items":1,"reader_age_ms":122,"reader_frame_bytes":166,"reader_frame_type":"text","reason":"peer_normal","session":"kimi","utc":"2026-11-19T21:42:50.437010037Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":117,"write_budget_ms":20000,"write_bytes":662}
+2026/11/19 13:42:50 session delivery lease release decision=requeue key_id=u_zzc session=kimi conn_seq=1 reason=session_disconnected released=1
+2026/11/19 13:42:51 session delivery drain skipped decision=stale_or_offline_client key_id=u_zzc session=kimi conn_seq=1 client_present=false
+2026/11/19 13:42:52 session delivery drain skipped decision=stale_or_offline_client key_id=u_zzc session=kimi conn_seq=1 client_present=false
+--- PASS: TestExternalSeatSenderReplyRoundTripPGAndHub (19.76s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/m8	19.807s

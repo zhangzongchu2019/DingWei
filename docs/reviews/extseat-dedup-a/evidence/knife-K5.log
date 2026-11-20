@@ -1,0 +1,15 @@
+=== KNIFE K5 ===
+--- mutation diff ---
+ internal/extseat/service.go | 1 +
+ 1 file changed, 1 insertion(+)
+--- compile ---
+build_rc=0
+--- test (TestDedupG5DissolvedNoOrdinaryNewBuildPG|TestDedupG6ExpiredNoOrdinaryNewBuildPG)  ---
+--- FAIL: TestDedupG5DissolvedNoOrdinaryNewBuildPG (4.05s)
+    dedup_pg_test.go:185: G5 dissolved group revived by reuse
+--- FAIL: TestDedupG6ExpiredNoOrdinaryNewBuildPG (4.90s)
+    dedup_pg_test.go:206: G6 expired group revived by reuse
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	8.964s
+FAIL
+test_rc=1

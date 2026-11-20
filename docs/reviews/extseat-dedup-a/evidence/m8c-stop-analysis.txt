@@ -1,0 +1,28 @@
+S-EXTSEAT-DEDUP-A 甲重起（m8c）停轮分析
+门：Z-3 现行四格白名单（组长 2026-11-19T22:01:35Z 裁定），m8 整包串行 5 轮、≥3 轮整包全绿；
+ standing 令「越界 interrupt／改动文件用例 FAIL／全绿不足 3 即停」。
+
+逐轮（证据 m8c-round1..3.*，每轮 log.gz/rc/analysis/skips.txt/start/end/loadavg-start/loadavg-end/conn-before/conn-after 全）：
+- r1 22:03:53–22:11:00Z rc1：唯一 FAIL＝TestNewSessionNameNotifiesFeishuOnceAndReconnectFlappingStaySilent，hub_test.go:3746 interrupted(9) t.Logf 标记（名单内）。984 顶层／1649 含子项 PASS，27 顶层＋18 子项 SKIP。loadavg 4.27→4.59。非全绿。
+- r2 22:11:01–22:18:03Z rc1：唯一 FAIL＝TestSessionNameReconnectKeepsNameAndReleaseReuses（N4），hub_test.go:3505 interrupted(9)（名单内）。同 PASS／SKIP 计数。loadavg 4.59→6.42。非全绿。
+- r3 22:18:04–22:25:13Z rc1：唯一 FAIL＝FeishuOnce，hub_test.go:3746 interrupted(9)（名单内）。同 PASS／SKIP 计数。loadavg 6.42→6.91。非全绿。
+
+停轮判定：r3 后全绿 0／3；余 r4＋r5 即便全绿至多 2／5＜3 ⇒ 「≥3 轮全绿」数学上不可达。
+按 standing 令「全绿不足 3 即停」于 2026-11-19T22:29:11Z 即停：kill -TERM -- -1833646
+（进程组仅 bash 脚本＋go test＋m8.test 三进程，停后均 defunct；容器 PID1 不收孤儿，按增量记）。
+- r4 22:25:13Z 起跑、运行 3 分 58 秒被停：partial 日志 771 条 === RUN／740 条 PASS 行／0 条 FAIL 判定，
+  存 m8c-round4.partial.log.gz（不计读数、无 rc、不拼接）；start/conn-before/loadavg-start 保留。
+- r5 未跑。不补轮、不择优、不拼接；m8（2/5）与 m8b（r2 停）原证据独立保留不计。
+
+合规核对：名单外 FAIL 0；非 interrupted(9) FAIL 0；panic／超时 0；三次 FAIL 均为名单内两格的
+interrupted(9) t.Logf 标记（FeishuOnce ×2、N4 ×1）。停后无本轮残留存活 postgres（ps 核，22:29:1x 与 22:30:13Z 两次）。
+
+上下文（不推断因果）：
+- 乙两锚×20（同日 earlier，evidence/two-anchor-x20/）：base 5248e813 红 7/20、cand eebc1ffef 红 9/20，
+  16 次红全部为同两格 interrupted(9)；支持负载敏感继承抖定性。
+- m8c 段 loadavg 1min 4.27–6.91（16 核共享机），停时 5.06（m8c-stop.loadavg）。
+- helper PID 555221、WS inode 1238961549 逐轮前后及停时均不变（m8c-round*.conn-*.json、m8c-stop.conn.json）⇒ 段内 0 重连。
+- 本段红率 3/3 高于乙×20 的约 4 成，样本小，不推断概率变化。
+
+处置：停跑待组长裁（是否重起五轮／负载窗口／补完 r4-r5 取完整画像／其它）。
+浏览器全量 runner 与 build r3 按 22:01:35Z 令次序（m8 门之后）未跑、待裁。

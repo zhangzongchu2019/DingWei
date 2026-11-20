@@ -1,0 +1,81 @@
+{
+  "task": "S-EXTSEAT-DEDUP-A",
+  "branch": "qwen38mvb4/extseat-dedup-a",
+  "baseline": "5248e813a11443f1f0a2948508337fd1e6ee5eec",
+  "design_freeze": "09cabc5d4f9eb9fe3c1e17a1eaf85cf6d0cf4d16",
+  "product_commit": "ebea0515703590cefa4296f008086b6594df0d5d",
+  "test_commit": "32fed270264debf27ca0afcc01148b90ddc7ce08",
+  "test_stabilize_commit": "eebc1ffef9cae407dacbeedd94f32e22f7869263",
+  "products": [
+    {
+      "path": "internal/extseat/reauthenticate.go",
+      "sha256": "6407bd4f1e751c497c10e20a53ecd9ef1f382fd7ad297dcea161ec677a6e82b3"
+    },
+    {
+      "path": "internal/extseat/service.go",
+      "sha256": "ad6590f8acee5f6390dad0efe430d0d45763f525759a0f059fa53a100f390b95"
+    },
+    {
+      "path": "internal/extshared/extshared.go",
+      "sha256": "78e4e7d9f35bc85a57ff963a6ab33f2c858b5f6505f5e5aa889d54af41a6b5d5"
+    },
+    {
+      "path": "internal/extwire/issuer.go",
+      "sha256": "2c6e2c34f009a2eeaa5b885202242fa23f2bce71f0a3f08cbb380589a8cb12e8"
+    },
+    {
+      "path": "internal/feishulogin/connect.go",
+      "sha256": "5243b3defbcd9c1a71dc123c4801f35ea53932637675acf9bccadd661bb9c6bb"
+    },
+    {
+      "path": "internal/feishulogin/handler.go",
+      "sha256": "0db204f3baf692e011f8c185b873cfacc746deecafc400ed7da4a6e8a870f60b"
+    },
+    {
+      "path": "internal/feishulogin/types.go",
+      "sha256": "5004f591a7fb940462b930dc2f1a78e14893422e0e4f6837f57cc0f96f245cbd"
+    },
+    {
+      "path": "internal/mcpgw/oauth.go",
+      "sha256": "0a1003641ecb3553bd6bc2ddc4ac048811f316818fcaa81b27362947af1c570d"
+    },
+    {
+      "path": "internal/mcpgw/selection.go",
+      "sha256": "6c3a52a14c31f3d38242e36bc0288e8230e0f75d5d7ce3885df77ece674d2fa6"
+    },
+    {
+      "path": "internal/store/migrate/migrations/0116_extseat_dedup.sql",
+      "sha256": "88b2ae5ca16200a1e819591b9ea226cf3b0dabe77e72f71ebe293218632e0c01"
+    }
+  ],
+  "tests": [
+    {
+      "path": "internal/extseat/dedup_pg_test.go",
+      "sha256": "1d47cac58dd7bc3beecbc7141f3439d98c046ceb508b10c592047315a05e46c5"
+    },
+    {
+      "path": "internal/extshared/dedup_cap_test.go",
+      "sha256": "9d809861a488407d1e469ecb917a6343dba59795d2a23235e78c15948a390e18"
+    },
+    {
+      "path": "internal/m8/claim_client_integration_test.go",
+      "sha256": "58f52ef6db0bd22636d0fc0b5c8e1ad6358c8b54cf7a2a3034be9a1ecb3beac7"
+    },
+    {
+      "path": "internal/store/migrate/consent_test.go",
+      "sha256": "bc36bc093b44379f233bf1b8854b2afe08faa181992d8a0f5766584250844b02"
+    },
+    {
+      "path": "internal/store/migrate/domains_test.go",
+      "sha256": "6cb7b1f69405048c082fa17751043f3c9af5281a92b3ecac36980548386c9c81"
+    },
+    {
+      "path": "internal/store/migrate/ledger_test.go",
+      "sha256": "56d2b58ca38e7e25e3824dcb047e2dac1bd4bad7003ca44fcad4fbacc0cc51ac"
+    },
+    {
+      "path": "internal/store/migrate/migrate_test.go",
+      "sha256": "8f4e74f093c08c9e275d76c1b42839fe91e885b98fbaf7eb39841baef0a37550"
+    }
+  ]
+}

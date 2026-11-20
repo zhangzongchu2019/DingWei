@@ -1,0 +1,81 @@
+TEST python deploy/image/supervisord/test_verify_supervisor_template.py
+
+OK
+TEST python deploy/ops/hosted-image/test_start.py
+
+OK
+TEST python deploy/ops/hosted-image/test_build_definition.py
+
+OK
+TEST python deploy/ops/hosted-claude-image/test_claude_start.py
+
+OK
+TEST python deploy/test_build_entrypoints.py
+
+OK
+TEST python deploy/test_file_service_deploy.py
+
+OK
+TEST python deploy/test_generate_console_seed.py
+
+OK
+TEST python deploy/test_invariants_alert_route.py
+
+OK
+TEST python deploy/test_invariants_expected_hashes.py
+
+OK
+TEST python deploy/test_preview_console.py
+
+OK
+TEST python deploy/test_validate_console_seed.py
+
+OK
+TEST python view-service/test_check_public_view_deploy.py
+
+OK
+TEST python view-service/test_md_render_core.py
+
+OK
+TEST python view-service/test_provenance_flag_injection.py
+
+OK
+TEST python view-service/test_renderer_iter2.py
+
+OK
+TEST python view-service/test_view_page_store.py
+
+OK
+TEST python view-service/test_view_service.py
+
+OK
+TEST python view-service/test_view_error_logging.py
+
+OK
+TEST python view-service/test_health_auth.py
+
+OK
+TEST python view-service/test_agent_disk_resource.py
+
+OK
+TEST python view-service/test_inbox_lag_resource.py
+
+OK
+TEST python view-service/test_view_refresh.py
+
+OK
+TEST python view-service/test_mux_projection.py
+
+OK
+TEST python view-service/test_mux_projection_failure.py
+
+OK
+TEST python view-service/test_cost_paused.py
+
+OK
+TEST python view-service/test_mux_cost_seed.py
+
+OK
+TEST python view-service/test_view_unlock_v2_integration.py
+
+OK

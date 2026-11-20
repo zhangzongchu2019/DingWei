@@ -1,0 +1,43 @@
+=== ANCHOR base 5248e813a11443f1f0a2948508337fd1e6ee5eec ===
+base-01 rc=0 fail_lines=0 interrupted_lines=0 loadavg=6.74 6.06 5.94
+base-02 rc=0 fail_lines=0 interrupted_lines=0 loadavg=8.87 6.64 6.14
+base-03 rc=0 fail_lines=0 interrupted_lines=0 loadavg=8.88 6.68 6.15
+base-04 rc=0 fail_lines=0 interrupted_lines=0 loadavg=8.81 6.70 6.16
+base-05 rc=1 fail_lines=1 interrupted_lines=1 loadavg=8.26 6.62 6.14
+base-06 rc=1 fail_lines=1 interrupted_lines=1 loadavg=8.32 6.66 6.16
+base-07 rc=0 fail_lines=0 interrupted_lines=0 loadavg=8.13 6.65 6.16
+base-08 rc=1 fail_lines=1 interrupted_lines=1 loadavg=7.72 6.59 6.14
+base-09 rc=0 fail_lines=0 interrupted_lines=0 loadavg=7.91 6.65 6.16
+base-10 rc=0 fail_lines=0 interrupted_lines=0 loadavg=7.75 6.64 6.16
+base-11 rc=0 fail_lines=0 interrupted_lines=0 loadavg=7.29 6.56 6.14
+base-12 rc=0 fail_lines=0 interrupted_lines=0 loadavg=7.27 6.57 6.14
+base-13 rc=0 fail_lines=0 interrupted_lines=0 loadavg=7.25 6.57 6.15
+base-14 rc=0 fail_lines=0 interrupted_lines=0 loadavg=7.47 6.63 6.17
+base-15 rc=1 fail_lines=1 interrupted_lines=1 loadavg=15.04 8.21 6.68
+base-16 rc=1 fail_lines=1 interrupted_lines=1 loadavg=14.23 8.16 6.67
+base-17 rc=0 fail_lines=0 interrupted_lines=0 loadavg=14.23 8.16 6.67
+base-18 rc=0 fail_lines=0 interrupted_lines=0 loadavg=13.65 8.14 6.68
+base-19 rc=1 fail_lines=1 interrupted_lines=1 loadavg=14.32 8.37 6.76
+base-20 rc=1 fail_lines=1 interrupted_lines=1 loadavg=13.74 8.35 6.76
+=== ANCHOR cand eebc1ffef9cae407dacbeedd94f32e22f7869263 ===
+cand-01 rc=1 fail_lines=1 interrupted_lines=1 loadavg=13.20 8.33 6.76
+cand-02 rc=1 fail_lines=1 interrupted_lines=1 loadavg=12.86 8.34 6.77
+cand-03 rc=1 fail_lines=1 interrupted_lines=1 loadavg=13.27 8.50 6.83
+cand-04 rc=1 fail_lines=1 interrupted_lines=1 loadavg=12.61 8.44 6.82
+cand-05 rc=0 fail_lines=0 interrupted_lines=0 loadavg=12.32 8.45 6.84
+cand-06 rc=1 fail_lines=1 interrupted_lines=1 loadavg=11.81 8.41 6.83
+cand-07 rc=0 fail_lines=0 interrupted_lines=0 loadavg=11.35 8.37 6.83
+cand-08 rc=0 fail_lines=0 interrupted_lines=0 loadavg=11.35 8.37 6.83
+cand-09 rc=0 fail_lines=0 interrupted_lines=0 loadavg=10.76 8.30 6.81
+cand-10 rc=1 fail_lines=1 interrupted_lines=1 loadavg=10.54 8.29 6.82
+cand-11 rc=0 fail_lines=0 interrupted_lines=0 loadavg=9.85 8.19 6.79
+cand-12 rc=0 fail_lines=0 interrupted_lines=0 loadavg=9.62 8.17 6.79
+cand-13 rc=1 fail_lines=1 interrupted_lines=1 loadavg=9.25 8.11 6.78
+cand-14 rc=0 fail_lines=0 interrupted_lines=0 loadavg=8.91 8.06 6.77
+cand-15 rc=1 fail_lines=1 interrupted_lines=1 loadavg=8.76 8.04 6.77
+cand-16 rc=1 fail_lines=1 interrupted_lines=1 loadavg=9.42 8.19 6.83
+cand-17 rc=0 fail_lines=0 interrupted_lines=0 loadavg=9.23 8.17 6.83
+cand-18 rc=0 fail_lines=0 interrupted_lines=0 loadavg=8.97 8.14 6.83
+cand-19 rc=0 fail_lines=0 interrupted_lines=0 loadavg=8.89 8.13 6.83
+cand-20 rc=0 fail_lines=0 interrupted_lines=0 loadavg=8.89 8.13 6.83
+TWO-ANCHOR X20 DONE

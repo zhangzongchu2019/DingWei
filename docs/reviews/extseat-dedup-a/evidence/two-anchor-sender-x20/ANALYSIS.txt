@@ -1,0 +1,8 @@
+S-EXTSEAT-DEDUP-A a3 两锚单格×20（组长 21:16:35Z 令 a3）
+对象：TestExternalSeatSenderReplyRoundTripPGAndHub（-count=1 独立进程循环，HUB_TEST_PG_STRICT=1，-p 1，-timeout 10m，逐次 rc/40P01/WS-reader/interrupted/loadavg）。
+段：2026-11-19T21:25:19Z–21:37:45Z（base 先、cand 后，同机串行）。
+base 5248e813a11443f1f0a2948508337fd1e6ee5eec（/tmp/wt-dedup-base）：20/20 rc0，deadlock40P01=0，ws_reader_deadline=0。
+cand eebc1ffef9cae407dacbeedd94f32e22f7869263（/tmp/wt-extseat-dedup-a）：19/20 rc0；cand-15 rc1，唯一 FAIL＝该格，deadlock40P01=1（extseat_sender_e2e_test.go:209 MCP_LEN_EXACT_UTF8 automatic count=0 err=deadlock）。
+读数：base 0/20 红、cand 1/20 红。样本小，不推断概率；只候选红 ⇒ 按组长令以「本片引入」排查直到证伪。
+cand-15 未带诊断插桩（×20 按令用干净 tip），DETAIL 未捕获 ⇒ 转 a1 诊断循环（临时插桩：PgError 全字段＋log_lock_waits=on＋DW_PGLOG_KEEP 服务端日志抄存，用后还原）。
+conn：两锚段前后快照见 base-conn-*.json／cand-conn-*.json。

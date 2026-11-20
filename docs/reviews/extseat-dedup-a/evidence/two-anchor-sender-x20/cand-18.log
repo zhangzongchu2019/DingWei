@@ -1,0 +1,26 @@
+=== RUN   TestExternalSeatSenderReplyRoundTripPGAndHub
+2026/11/19 13:36:51 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/19 13:36:51 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/19 13:36:57 session handshake timing key_id=u_zzc session=kimi total=4ms register=1ms accept=0s conn_seq=0s onboard=1ms register_lock=0s
+2026/11/19 13:36:57 session delivery lease release decision=requeue key_id=u_zzc session=kimi conn_seq=1 reason=session_reconnected released=0
+2026/11/19 13:36:57 [reply-origin] lookup session=kimi delivery_id=dw-ext_05961959857deadd8cd65e50afafd14a cost=384.129µs err=<nil> found=true
+2026/11/19 13:36:57 [reply-origin] R1 已回程 session=kimi to=asist_ag1#u_ex0fe7ba64e7b14cd167065d6c delivery_id=dw-ext_05961959857deadd8cd65e50afafd14a in_reply_to=dw-ext_05961959857deadd8cd65e50afafd14a hop=0
+2026/11/19 13:36:58 [reply-origin] lookup session=kimi delivery_id=dw-ext_10885e148af20674b3fae17bdfef9ede cost=227.74µs err=<nil> found=true
+2026/11/19 13:36:58 [reply-origin] R1 已回程 session=kimi to=asist_ag1#u_ex0fe7ba64e7b14cd167065d6c delivery_id=dw-ext_10885e148af20674b3fae17bdfef9ede in_reply_to=dw-ext_10885e148af20674b3fae17bdfef9ede hop=0
+2026/11/19 13:36:58 [reply-origin] lookup session=kimi delivery_id=dw-ext_c3c13553e75c1d74fab41ad0000db040 cost=219.451µs err=<nil> found=true
+2026/11/19 13:36:59 [reply-origin] R1 已回程 session=kimi to=asist_ag1#u_ex0fe7ba64e7b14cd167065d6c delivery_id=dw-ext_c3c13553e75c1d74fab41ad0000db040 in_reply_to=dw-ext_c3c13553e75c1d74fab41ad0000db040 hop=0
+2026/11/19 13:36:59 [reply-origin] lookup session=kimi delivery_id=dw-ext_21d16487569e76ac67301bd1cc5d2d3e cost=223.256µs err=<nil> found=true
+2026/11/19 13:36:59 [reply-origin] R1 回程未发生 session=kimi delivery_id=dw-ext_21d16487569e76ac67301bd1cc5d2d3e reason=自动回程投递失败:body_too_large actual_bytes=1048577 limit_bytes=1048576
+2026/11/19 13:36:59 restart window signal event=amr_failure within_restart_window=true hub_uptime_seconds=7 restart_window_seconds=60
+2026/11/19 13:36:59 [reply-origin] lookup session=kimi delivery_id=dw-ext_8b1fc91da2aa669b1c308f2dd7a0df2f cost=242.313µs err=<nil> found=true
+2026/11/19 13:36:59 [reply-origin] R1 已回程 session=kimi to=asist_ag1#u_ex0fe7ba64e7b14cd167065d6c delivery_id=dw-ext_8b1fc91da2aa669b1c308f2dd7a0df2f in_reply_to=dw-ext_8b1fc91da2aa669b1c308f2dd7a0df2f hop=0
+2026/11/19 13:37:00 [reply-origin] lookup session=kimi delivery_id=dw-ext_f66d1711369183a725d333bbe09d1887 cost=288.544µs err=<nil> found=true
+2026/11/19 13:37:00 [reply-origin] R1 已回程 session=kimi to=asist_ag1#u_ex0fe7ba64e7b14cd167065d6c delivery_id=dw-ext_f66d1711369183a725d333bbe09d1887 in_reply_to=dw-ext_f66d1711369183a725d333bbe09d1887 hop=0
+    extseat_sender_e2e_test.go:209: MCP_LEN_EXACT_UTF8 automatic count=0 err=ERROR: deadlock detected (SQLSTATE 40P01)
+{"conn_seq":1,"event":"session_end","last_worker_type":"delivery_ack","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":166,"queue_peak_items":1,"reader_age_ms":1076,"reader_frame_bytes":166,"reader_frame_type":"text","reason":"peer_normal","session":"kimi","utc":"2026-11-19T21:37:01.357798386Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":1076,"write_budget_ms":20000,"write_bytes":754}
+2026/11/19 13:37:01 session delivery lease release decision=requeue key_id=u_zzc session=kimi conn_seq=1 reason=session_disconnected released=0
+{"conn_seq":1,"error_class":"other","event":"session_physical_write_failed","first_observed_reason":"peer_normal","last_worker_type":"delivery_ack","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":true,"physical_write_reason":"physical_write_error","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":166,"queue_peak_items":1,"reader_age_ms":1079,"reader_frame_bytes":166,"reader_frame_type":"text","reason":"physical_write_error","session":"kimi","utc":"2026-11-19T21:37:01.36071424Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":360}
+--- FAIL: TestExternalSeatSenderReplyRoundTripPGAndHub (13.30s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	13.344s
+FAIL

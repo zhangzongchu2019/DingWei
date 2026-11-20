@@ -1,0 +1,3 @@
+top_pass=984 sub_pass=665 total_pass=1649 top_skip=27 sub_skip=18 fails=1
+FAIL: TestNewSessionNameNotifiesFeishuOnceAndReconnectFlappingStaySilent
+ROUND_WL_INTERRUPTED_OK

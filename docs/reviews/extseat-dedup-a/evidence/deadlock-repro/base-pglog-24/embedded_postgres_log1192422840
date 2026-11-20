@@ -1,0 +1,45 @@
+The files belonging to this database system will be owned by user "is3".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C.UTF-8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are enabled.
+
+creating directory /tmp/dingwei-pgtest-4095656142/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... America/Los_Angeles
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+Success. You can now start the database server using:
+
+    /home/is3/.embedded-postgres-go/extracted/bin/pg_ctl -D /tmp/dingwei-pgtest-4095656142/data -l logfile start
+
+waiting for server to start....2026-11-19 13:55:09.372 PST [1832516] LOG:  starting PostgreSQL 18.3 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+2026-11-19 13:55:09.372 PST [1832516] LOG:  listening on IPv4 address "127.0.0.1", port 35561
+2026-11-19 13:55:09.387 PST [1832516] LOG:  listening on Unix socket "/tmp/.s.PGSQL.35561"
+2026-11-19 13:55:09.407 PST [1832522] LOG:  database system was shut down at 2026-11-19 13:55:02 PST
+2026-11-19 13:55:09.419 PST [1832516] LOG:  database system is ready to accept connections
+ done
+server started
+2026-11-19 13:55:09.655 PST [1832516] LOG:  received SIGHUP, reloading configuration files
+2026-11-19 13:55:09.657 PST [1832516] LOG:  parameter "log_lock_waits" changed to "on"
+2026-11-19 13:55:13.302 PST [1832532] LOG:  process 1832532 detected deadlock while waiting for ShareLock on transaction 836 after 1000.085 ms
+2026-11-19 13:55:13.302 PST [1832532] DETAIL:  Process holding the lock: 1832530. Wait queue: .
+2026-11-19 13:55:13.302 PST [1832532] CONTEXT:  while locking tuple (0,2) in relation "np_agent"
+2026-11-19 13:55:13.302 PST [1832532] STATEMENT:  SELECT a.id,a.owner_lc,a.name,a.origin,a.state,u.display_name,u.short_name FROM np_extseat s JOIN np_agent a ON a.id=s.agent_id JOIN np_user u ON u.user_id_lc=a.owner_lc JOIN np_external_principal p ON p.id=s.principal_id WHERE s.agent_id=$1 AND p.tenant_key=$2 AND s.revoked_at IS NULL AND a.origin='external' AND a.state='active' AND u.state='active' FOR UPDATE OF s,a,u
+2026-11-19 13:55:13.302 PST [1832532] ERROR:  deadlock detected
+2026-11-19 13:55:13.302 PST [1832532] DETAIL:  Process 1832532 waits for ShareLock on transaction 836; blocked by process 1832530.
+	Process 1832530 waits for ShareLock on transaction 834; blocked by process 1832532.
+	Process 1832532: SELECT a.id,a.owner_lc,a.name,a.origin,a.state,u.display_name,u.short_name FROM np_extseat s JOIN np_agent a ON a.id=s.agent_id JOIN np_user u ON u.user_id_lc=a.owner_lc JOIN np_external_principal p ON p.id=s.principal_id WHERE s.agent_id=$1 AND p.tenant_key=$2 AND s.revoked_at IS NULL AND a.origin='external' AND a.state='active' AND u.state='active' FOR UPDATE OF s,a,u
+	Process 1832530: SELECT p.tenant_key=$2 AND s.revoked_at IS NULL FROM np_extseat s JOIN np_external_principal p ON p.id=s.principal_id WHERE s.agent_id=$1 FOR SHARE OF s,p
+2026-11-19 13:55:13.302 PST [1832532] HINT:  See server log for query details.
+2026-11-19 13:55:13.302 PST [1832532] CONTEXT:  while locking tuple (0,2) in relation "np_agent"
+2026-11-19 13:55:13.302 PST [1832532] STATEMENT:  SELECT a.id,a.owner_lc,a.name,a.origin,a.state,u.display_name,u.short_name FROM np_extseat s JOIN np_agent a ON a.id=s.agent_id JOIN np_user u ON u.user_id_lc=a.owner_lc JOIN np_external_principal p ON p.id=s.principal_id WHERE s.agent_id=$1 AND p.tenant_key=$2 AND s.revoked_at IS NULL AND a.origin='external' AND a.state='active' AND u.state='active' FOR UPDATE OF s,a,u

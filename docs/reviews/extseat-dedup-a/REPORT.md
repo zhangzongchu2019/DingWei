@@ -1,0 +1,97 @@
+# S-EXTSEAT-DEDUP-A 实现交件报告（qwen38mvb4.zzc）
+
+## 〇 对象与锚
+- 仓库：工蜂 wego-ai/dingwei。分支：qwen38mvb4/extseat-dedup-a。
+- 基线：r62 集成第一段冻结 5248e813a11443f1f0a2948508337fd1e6ee5eec（含 NAME／GROUPS／COPY）。
+- 设计冻结：09cabc5d4f9eb9fe3c1e17a1eaf85cf6d0cf4d16（tree 3f1897c6；组长 2026-11-19T16:10:27Z 冻结＋实现令）。
+- 产品提交：ebea05157（Go＋0116 迁移）。测试提交：32fed2702（G1～G24＋cap 钉值＋账本钉值）。测试稳定化追加：eebc1ffef（G9 冻结时钟确定性）。
+- 裁定：PM01 甲（键不含短名）／PM02 定（ph）有条件接受（coder56 会审 b1f285db）／PM03 关闭／PM04 0116／PM05 暂裁丙（多活令牌＋cap N＝4＋最旧淘汰；业主若改甲按 design §4 单一决策点小改切换）。
+- 不做：不推 main、不部署、不动现网数据、不改 VERSION、不出发布件。0115 留 DCR、0117 留 LIVE-TARGETS。
+
+## 一 实现（产品 ebea05157）
+- 复用键：配对＝（ph，目标稳定 ID）；无配对＝ph（不含短名）；手选恢复＝既有席位 ID。三入口共用 applyReuseTokenPolicy 单一决策点。
+- 丙语义：复用不抬代际、按现 generation 插新枚；活令牌 ≥N（MaxLiveTokensPerSeat＝4，代码常量＋测试钉值，不进 env）同事务吊销最旧一枚（created_at ASC,id ASC）；签发／淘汰入审计 extseat.token_issued／token_evicted，detail 含 token_id＋client_id（仅审计，不作安全边界、不去重键、不记 bearer）。
+- 候选判定：配对 Reusable＝活配对（未解散∧未到期∧代际相符）或 routing_enabled∧hasOrdinaryTx；确定性排序 last_seen_at DESC NULLS LAST,created_at DESC,agent_id DESC，落选不动。无配对候选不混有 AG 席位（ag_code IS NULL）。
+- 复用 effects：保留原地址／已有普通组／偏好／旧件绑定；不强制未编组；新短名不写回旧地址；显式失效组不借他组授权。
+- 签发事务交点（组长 15:56:56Z）：advisory 锁后先 applyReuseTokenPolicy（复用／cap 淘汰），后 PolicyRecheck 只读策略复核钩子（LIVE-TARGETS 0117，nil 跳过；合入前用 fail-closed 桩 G24）；任一失败整体回滚（含淘汰），不发新令牌也不吊销既有令牌。
+- client_id 传参：feishulogin（IssueRequest／StartRequest／connectPageData）→extwire（clientSeatIssuer 可选接口断言，测试替身回落原签名）→extseat（IssueTokenWithClient／IssueTokenWithoutPairWithClient／ReauthenticateWithClient）。
+- 授权页文案（connect.go／selection.go 纯加性 <p>）：复用保留编组与配对期限、现有连接在线、最多 4 并发连接超出最旧替换、单收件箱「谁先取谁处理」（租约最长约 5 秒）。target_hint 与 target input 未触（AUTH-FIRST 去灰值格仍绿）。
+- 迁移 0116：仅 partial index np_extseat_paired_principal ON np_extseat(principal_id) WHERE ag_code IS NOT NULL AND revoked_at IS NULL；IF NOT EXISTS 幂等；无新列／新状态／回填。
+- 健壮性：pairedReuseCandidate／reauthenticate 加 to_regclass('np_temp_group') 守卫（base fixture 无 0106 表）；pairedReuseCandidate 先收集候选 close rows 后再判 hasOrdinaryTx（修 pgx 同事务 conn busy）。
+- 热路径零改动：Authenticate／Send／Wait 逻辑未改（仅 load() 既有复核被刀验证）；flood 判据不受影响。
+
+## 二 回归格 G1～G24（测试 32fed2702＋eebc1ffef，真 PG）
+- 全格定义见 design §9；dedup_pg_test.go G1～G24＋extshared/dedup_cap_test.go 钉值 ==4。
+- G1～G24 单遍全绿（evidence/extseat-extshared-count1.log，extseat 583s rc0）；G9 冻结时钟确定性稳定化后 -count=20 rc0（evidence/g9-stability-count20.log）。
+- 会审必补格1～5 映射：格1→G19/G3/G9/G13；格2→G10；格3→G20；格4→G21/G22；格5→G23/G7。
+
+## 三 删保护刀 K1～K14
+- 每刀编译 0／业务红／还原绿；详见 MUTATIONS.md 与 evidence/knife-K*.log。
+- 还原绿集体证据：TestDedup 全包 rc0（evidence/baseline-green-dedup.log，303.9s）。
+
+## 四 门读数
+- openspec strict：change rc0；--all 51 passed 0 failed（evidence/openspec-strict-*-impl.log）。
+- 聚焦四包真 PG strict -count=3 全绿 rc0：extseat 1305.680s（evidence/pg-extseat-count3.log）；tempgroup 493.542s／extshared 0.008s／identity 633.709s（evidence/pg-tempgroup-extshared-identity-count3.log）。extseat 需 -timeout 40m（默认 10m 会超时）。四包源码零 t.Skip 调用（rg 核）⇒ SKIP=0；FAIL=0（rc0）。
+- 迁移三遍：internal/store/migrate -count=3 rc0，772.003s（evidence/pg-migrate-count3.log）。
+- focused race：HUB_TEST_PG_STRICT=1 go test -race -p 1 ./internal/extseat/ ./internal/extshared/ -count=1 rc0；extseat 519.334s／extshared 1.033s，DATA RACE 0（evidence/focused-race.log）。
+- m8 整包串行五轮（Z-3 三格白名单）：🔴 未达「≥3 次整包全绿」，按组长 01:37Z 令即停、未补第六轮，已报组长待裁。段 2026-11-19T19:34:18Z–20:07:06Z（HUB_TEST_PG_STRICT=1，go test ./internal/m8 -count=1 -p 1 -timeout 90m -v，逐轮原日志 gz＋analysis＋skips 逐名＋conn 快照）：
+  - r1 rc0 全绿：985 顶层／1650 含子项 PASS，27 顶层＋18 子项 SKIP，0 FAIL。
+  - r2 rc1：唯一 FAIL＝TestNewSessionNameNotifiesFeishuOnceAndReconnectFlappingStaySilent，hub_test.go:3746 interrupted(9)；1649 PASS。
+  - r3 rc0 全绿（同 r1 读数）。
+  - r4 rc1：同格 hub_test.go:3746 interrupted(9)。
+  - r5 rc1：同格 hub_test.go:3741 interrupted(9)。
+  - 三次 FAIL 全部落在白名单 FeishuOnce 格（函数域 3707–3753）且均为 interrupted(9) t.Logf 标记；名单外 FAIL 0、非 interrupted FAIL 0、panic／超时 0。N4 与 ViewMentionRoute 子格五轮全绿。全绿 2／5。
+  - 上下文（不推断因果）：本片 internal/m8 仅改 claim_client_integration_test.go 账本钉值（产品零改动）；该格近两次五轮门（r60 集成、AUTH-FIRST）各 1／5，本次 3／5 偏高；16 核共享机、段末 loadavg 6.53／5.86／5.97，逐轮 loadavg 未记录（如实披露）；r1 期间在线 helper WS 重连 1 次（每轮前后 conn 快照），r2 起稳定。
+- 组长 20:12:15Z 裁定（4b09ab2626d1，20:42:26Z 重述）：甲＋乙并做、门口径不放宽。第一次五轮原日志保留不拼接。
+- 乙（两锚 ×20，先做）：FeishuOnce 单格基线 5248e813 对候选 eebc1ffef 同机串行各 ×20（-count=1 独立进程循环，逐次 rc＋interrupted 行＋loadavg；evidence/two-anchor-x20/）。基线红 7／20、候选红 9／20；16 次红全部为该格 interrupted(9)（:3741/:3746），无其它格红。比值 1.29＜2、差值 2≤3 ⇒ 未触停线，按令进甲。段内 loadavg 1min 6.7–15.0（共享机），两锚红率均高，支持负载敏感继承抖定性；只作记录、不推断因果。
+- 甲（全新五轮，20:30Z 后，前缀 m8b）：🔴 第 2 轮名单外 FAIL，按令即停、r3–r5 未跑、不补轮不拼接，已报组长待裁（信 efa8aea0514e，21:11:39Z）。段 2026-11-19T20:50:07Z 起（evidence/m8b-round*，逐轮 loadavg＋conn 快照）：
+  - r1（20:50:07–20:57:19Z）rc0 全绿：985 顶层／1650 含子项 PASS，27＋18 SKIP 逐名；loadavg 8.03→5.35；helper PID 555221、WS inode 1237490066 前后不变，0 重连。
+  - r2（20:57:20–21:04:36Z）rc1：982 顶层／1646 含子项 PASS，27＋18 SKIP；loadavg 5.35→5.32（低负载）；conn 前后不变 0 重连。4 条 FAIL（行号见 evidence/m8b-round2.stop-analysis.txt）：
+    - 🔴 名单外（停轮触发）：TestExternalSeatSenderReplyRoundTripPGAndHub（17.66s），extseat_sender_e2e_test.go:209「MCP_LEN_EXACT_UTF8 automatic count=0 err=ERROR: deadlock detected (SQLSTATE 40P01)」，落点为该格 seats.Wait 的 PG 查询死锁。与 COPY 复核期 cand1 该格红（:110 readEnvelope WS reader 超时）不同失败模式；COPY 条件项 09:13Z 结论（两锚单格 ×20 均 20/0 绿＋整包 ×2 该格 PASS ⇒ 未复现未归因）在案。该测试件相对基线零改动；本片产品改动在 extseat（复用判定／令牌 cap／0116 部分索引）等 ⇒ 关联既不能排除也未证实，不自行定因，待组长裁（建议两锚对照）。
+    - 名单内：FeishuOnce，hub_test.go:3746 interrupted(9) t.Logf 标记。
+    - TestViewMentionRoute 父格＋子格 a_peer_without_delivery_ack_v1_is_not_sent_to：view_mention_route_test.go:420 回执=[]，紧邻 3 条 lease-release interrupted(9) 环境行（日志行 8113/8117/8121）。两读法并陈呈裁：与 coder56 DCR／AUTH-FIRST 信所述已知形态一致；本席分析器要求 t.Logf 标记、该格无标记故机器判「无 interrupted(9)」。无论 VM 如何计，名单外死锁已独立触发即停。
+  - 浏览器全量与 build 第三轮未跑、待裁；原五轮（m8-round*，2/5）与乙 ×20 日志独立保留。
+- 分析器白名单规则修订（组长 21:16:35Z 裁定 b，VM 子格计名单内）：TestViewMentionRoute 父格与子格 a_peer_without_delivery_ack_v1_is_not_sent_to 的 FAIL，除原有 t.Logf「.go:行号: interrupted (9)」标记形态外，新增认「邻近形态」——块内有 view_mention_route_test.go:420「回执=[]」断言，且该断言行前后 12 行内存在环境行「session delivery lease release failed … error="interrupted (9)"」。此规则仅适用于这两个测试名，不扩到别的格；无邻近环境行的回执空仍判停（合成用例双向验证：无邻近⇒STOP、有邻近⇒WL_OK）。与既往 coder56 DCR／AUTH-FIRST 读法一致。
+- 名单外死锁定因（组长 21:16:35Z 令，按「本片引入」排查直到证伪）：a2 锁序读码见 evidence/deadlock-a2-lock-inventory.md；a3 两锚单格 ×20 见 evidence/two-anchor-sender-x20/；a1 DETAIL 抓取见 evidence/deadlock-repro/（临时诊断插桩：测试件 PgError 全字段＋log_lock_waits=on＋DW_PGLOG_KEEP 抄服务端日志，两树用后均已还原、不入产品）。
+  - a 结论＝既有（基线同样复现，证据在案）：cand 复现 2 次（×20 的 cand-15，Ack 点；诊断循环 run-13，Ack 点），base 5248e813 复现 1 次（×20 0/20 后诊断循环 base-run-24，ProjectOne 点）。合并读数 base 1/44、cand 2/33，样本小不推断因果。
+  - DETAIL 双方语句逐字（DETAIL-verbatim.txt／DETAIL-base-verbatim.txt＋pglog 服务端原文）：席先锁方＝load() FOR UPDATE OF t,s,a,u（cand 两例）或 ProjectOne 席锁 FOR UPDATE OF s,a,u（base 例，outbox.go:44）；agent 先锁方＝AuthorizeCommunicationTx 外部席主体核 FOR SHARE OF s,p（communication.go:73，三例逐字同）。环＝席先锁持席要 np_agent tuple (0,2) × agent 先锁持两端 agent 要席 SHARE；三例同 tuple。
+  - 归因：环双方语句全部基线代码（load/authTx/seen 函数体与基线逐字节同；outbox.go／group_routing.go／communication.go／inbox.go／tempgroup 零改动）；夹具不含 0116；循环内无再签发（本片新代码只在 setup 执行）；该格相对基线唯一差异＝setup 期 1 条 audit INSERT＋1 条 cap count SELECT（seat/token 值逐字节同）。⇒ 既有锁序交叉并发窗，非本片引入；本片不改其语义。修法（统一锁序或只读路径 readOnly）触冻语义，建议另立小单另裁。
+  - 按组长 c：甲已跑两轮保留不计，待回令后从头起算；浏览器全量与 build 第三轮仍待。
+- 组长 22:01:35Z 核收＋裁定：a 既有结论认可（非本片引入）；b 邻近形态规则认可。修法不进本片，另立 r63 候选 S-EXTSEAT-LOCK-ORDER（组长另派），本件 a2 锁序清单与环图作为该单输入、交件保留。Z-3 名单增第四格：TestExternalSeatSenderReplyRoundTripPGAndHub 仅限失败原文含「SQLSTATE 40P01 deadlock detected」；该格其他失败形态（超时、断言值、panic 等）仍名单外即停。现行名单四格：FeishuOnce、ViewMentionRoute/a_peer_without_delivery_ack_v1_is_not_sent_to、TestSessionNameReconnectKeepsNameAndReleaseReuses、ExtSeatSender（仅 40P01）。分析器已按此实现并合成验证（40P01⇒WL_OK；WS reader 超时⇒STOP）；r2 原日志按新名单复判为 WL_OK（唯一停轮因消除，但 r2 仍保留不计、甲从头起算）。
+- 甲重起（组长 22:01:35Z 令 c，前缀 m8c，已跑 m8/m8b 保留不计）：🔴 r3 后按「全绿不足 3 即停」即停（22:29:11Z），全绿 0／3、3／5 数学上不可达，停跑待裁。段 22:03:53Z 起（evidence/m8c-round1..3.*，逐轮 loadavg＋conn＋skips 全；停轮判定与合规核对见 evidence/m8c-stop-analysis.txt）：
+  - r1（22:03:53–22:11:00Z）rc1：唯一 FAIL＝FeishuOnce hub_test.go:3746 interrupted(9)（名单内）；984 顶层／1649 含子项 PASS，27＋18 SKIP；loadavg 4.27→4.59。
+  - r2（22:11:01–22:18:03Z）rc1：唯一 FAIL＝N4 TestSessionNameReconnectKeepsNameAndReleaseReuses hub_test.go:3505 interrupted(9)（名单内）；同计数；loadavg 4.59→6.42。
+  - r3（22:18:04–22:25:13Z）rc1：唯一 FAIL＝FeishuOnce hub_test.go:3746 interrupted(9)（名单内）；同计数；loadavg 6.42→6.91。
+  - r4 22:25:13Z 起跑、3 分 58 秒被停：partial 日志 771 RUN／740 PASS 行／0 FAIL 判定，存 m8c-round4.partial.log.gz（不计、无 rc）；r5 未跑。不补轮不拼接。kill -TERM 进程组 1833646（脚本＋go test＋m8.test，停后 defunct 按增量记）；停后无本轮残留存活 PG。
+  - 合规：名单外 FAIL 0、非 interrupted FAIL 0、panic／超时 0；三次红均名单内两格 interrupted(9) 标记。helper PID 555221／WS inode 1238961549 全程不变 ⇒ 段内 0 重连；停时 loadavg 5.06（m8c-stop.conn.json／m8c-stop.loadavg）。
+  - 上下文（不推断因果）：乙×20 base 7/20、cand 9/20 红均同两格 interrupted(9)；本段红率 3/3，样本小不推断概率变化。停报信 226c4b0e5114（22:33Z）；组长 22:37:52Z 裁定「停得对」，m8 门改同窗配对对照（见下 m8p），m8c 三轮＋r4 partial 全保留不计。
+- 甲同窗配对对照（组长 22:37:52Z 裁定，仅本片替代 ≥3／5，前缀 m8p）：
+  - 裁定依据：候选 eebc1ffef 相对基线 5248e813 在 internal/m8 只改 claim_client_integration_test.go（非测试文件 0 改动）⇒ m8 被测产品代码与基线逐字节同；三组五轮红全在名单内 interrupted(9)、两锚×20 无红率差证据；既有 modernc 迟到 interrupt 缺陷未修前，单锚 ≥3／5 在当前共享机负载下不能区分本片回归与环境抖。
+  - 方法：同一时段交替串行十轮整包，顺序 B C B C B C B C B C（B=基线 5248e813／tmp/wt-dedup-base，C=候选 eebc1ffef／tmp/wt-extseat-dedup-a，各五轮）；两锚同一 env（常规工作环境＋HUB_TEST_PG_STRICT=1，内嵌 PG）同一四格分析器（/tmp/m8_analyze.py）；逐轮记 rc／FAIL 名单与形态／loadavg-start/end／conn-before/after／HEAD／internal-m8 status／skips.txt（evidence/m8p-{B,C}{1..5}.*）。脚本 /tmp/m8-paired-10.sh，22:41:17Z 起跑。
+  - 通过条件（全部满足）：候选名单外 FAIL=0 ∧ 非 interrupted(9)（ExtSeatSender 非 40P01）FAIL=0 ∧ 候选全绿轮数 ≥ 基线全绿轮数−1；任一不满足即停报。任一轮分析器 STOP（含基线）即停整组报组长。
+  - 前提复核（条件③）：git diff --name-only 5248e813..eebc1ffef -- internal/m8 | grep -v _test.go 为空（仅 claim_client_integration_test.go）；交件时再跑一次，若 m8 非测试有改动则本裁定失效回 ≥3／5。
+  - 逐轮（B=基线 5248e813／C=候选 eebc1ffef；每轮 head 核正、internal/m8 status CLEAN、conn inode 1238961549 前后不变；evidence/m8p-{B,C}{1..5}.*）：
+    - B1 22:41:17–22:48:24 rc1：N4 hub_test.go:3505 interrupted(9)（WL）；B2 22:54:30–23:01:14 rc0 全绿；B3 23:08:09–23:14:52 rc0 全绿；B4 23:21:45–23:29:53 rc0 全绿；B5 23:36:33–23:43:09 rc1：FeishuOnce hub_test.go:3746 interrupted(9)（WL）。基线全绿 3／5。
+    - C1 22:48:25–22:54:29 rc1：VM 父＋子 a_peer_without_delivery_ack_v1_is_not_sent_to（view_mention_route_test.go:420 回执=[]，±12 行内 lease-release interrupted(9)，邻近规则 WL）；C2 23:01:15–23:08:08 rc0 全绿；C3 23:14:53–23:21:44 rc0 全绿；C4 23:29:54–23:36:32 rc0 全绿；C5 23:43:10–23:50:46 rc0 全绿。候选全绿 4／5。
+    - PASS／SKIP 计数：rc0 轮 985 顶层／1650 含子项 PASS、27 顶层＋18 子项 SKIP；rc1 轮 984／1649 PASS、27＋18 SKIP（逐轮 skips.txt 逐名）。
+  - 判定：候选名单外 FAIL=0 ∧ 非 interrupted(9)（ExtSeatSender 非 40P01）FAIL=0（候选十轮无 ExtSeatSender FAIL）∧ 候选全绿 4 ≥ 基线全绿 3−1=2 ⇒ COUNT_CONDITION_OK；十轮无分析器 STOP、无 panic／超时／build 异常。⇒ m8p 配对门 PASS（evidence/m8p-summary.txt：baseline_green=3 candidate_green=4）。
+  - 段内 loadavg 1min 4.19–6.99（16 核共享机）；helper PID 555221／WS inode 1238961549 十轮前后全程不变 ⇒ 段内 0 重连。前提复核③已跑（internal/m8 非测试 diff 空），交件时再跑一次。
+  - m8／m8b／m8c 三组读数全部保留进本报告、不删不拼（条件④）。
+- 浏览器全量 runner（m8p 后串行，env -i 白名单＋SOURCE_COMMIT=eebc1ffef）：56 套全 rc0、aggregate_rc=0（evidence/browser.receipt，generated_at 2026-11-20T00:11:22Z，commit_sha=eebc1ffef）；含 r15 两格与 console_browser 零组格本轮均绿（继承抖未显现）；renderer_flood_stress loadavg 5.38→6.37。授权页丙版文案格在套内绿。
+- build.sh --test-only（venv python，m8p／浏览器后串行）r3（evidence/build-test-only-venv-r3.log）：静态闸 repo-boundary／dependency-ratchet／tenant-isolation 全过、HELPER_INVENTORY_OK files=97；helper 闸 claude profile rc0（1290＋9＝1299/1299 全 OK）、codex profile rc1（1290 组 failures=1＋9 组 OK＝1298/1299），唯一 FAIL＝test_guide_staging.claude_stream_json_user_frame_boundary_counts_zero_one_two（timed out waiting for adapter boundary）＝组长 09:17Z 核收明定之 S-HELPER-FLAKE-2 继承抖（基锚同红、本单不修），本片零 Python/helper 改动（git diff 09cabc5d4..HEAD 非 docs 仅 17 Go/SQL 件）⇒ 非本片回归；因该继承抖 codex rc1、未达 BUILD_TESTS_OK 标记（与 r1/r2 同口径，见 §五）。canonical Python 27 件全 OK、shell 2 件 PASS 另件绿（evidence/canonical-python.log／canonical-shell.log）。r1／r2 读数见 §五披露。
+- 门环境：go1.22.2；PG/race/m8/m8p 用常规工作环境＋HUB_TEST_PG_STRICT=1（内嵌 PG）；浏览器 runner 用 env -i 白名单变量（见 §四浏览器条）；m8 每轮前后 conn 快照（evidence/m8-round*.conn-*.json、m8b-round*.conn-*.json、m8c-round*.conn-*.json、m8p-{B,C}*.conn-*.json，只读 /proc）。
+
+## 五 披露
+- helper Python 继承抖（非本片回归）：本片两提交仅 Go＋SQL，零 Python/helper/view-service/tools 改动（git diff --name-only 09cabc5d4 HEAD 核）。build.sh --test-only r1 claude failures=2（AdmissionDeadline＋project_context scope=config）／codex failures=1（AdmissionDeadline），三格单跑×3 OK；r2 claude rc0／codex failures=1＝test_guide_staging.claude_stream_json_user_frame_boundary_counts_zero_one_two（组长 09:17Z 核收明定「基锚同红、归 S-HELPER-FLAKE-2、本单不修」）；r3 claude rc0（1299/1299）／codex failures=1＝同 guide_staging 格（timed out waiting for adapter boundary，同上继承抖）。三轮红点均落 AdmissionDeadline 族与该 guide_staging 格，均组长裁定继承、非本片回归。系统 python3 缺 websockets，须用 /opt/dingwei/sessionhelper-venv/bin/python3 跑 helper 闸。
+- cmd/workpulse 账本钉值继承缺口：migrate_refuse_test.go:76（要 16）与 np_session_migration_binary_test.go（要 8）在基线 5248e813 已红（NAME/GROUPS 集成未更新其钉值，实为 18/10），非本片所致、不在本片门内，未改；本片只更新 internal/store/migrate 与 m8/claim_client 账本钉值（Hub 18→19、全账本 19→20、双轨 track-A 加 0116）。
+- K10/K13 同机制（load tr.Valid＋续期 revoked_at 守卫须同删）；G17 全席 Revoke 另受 sr.Valid/astate/代际冗余保护，K10 判别格 G16。K11 判别格 G3（G19 单主体不红）。K14 dissolved 拒绝在冻结 identity.AuthorizeCommunicationTx，刀取 routedSend 显式 choice→direct。
+- G9 冻结时钟 created_at 并列（ties）回落随机 agent_id 序致 -count>1 抖；测试侧逐次 +1s 修复（断言不改），-count=20 rc0。
+- 自动短名事实／DCR 假设 A1／存量残余（AG7/AG9 等只给方案不动现网）／回退行为／开户键语义变化不冒称 GROUPS 合同未变：见 design §10／§11。
+- 交接与发版说明明写：同席位多客户端共享收件箱、谁先取谁处理（会审条件④）。
+- 死锁定因诊断插桩（临时、已还原）：为抓 40P01 DETAIL，曾在 cand 与 base 两工作树临时改 internal/m8/extseat_sender_e2e_test.go（diagPgErr 全字段＋ALTER SYSTEM log_lock_waits=on＋pg_reload_conf，deadlock_timeout 默认未改）与 internal/store/pgtest/pgtest.go（stop 前按 DW_PGLOG_KEEP 抄服务端日志）；抓证后两树均 git checkout 还原，internal/ 相对 HEAD 零改动，插桩不入产品/测试提交。复现脚本与插桩补丁存 evidence/deadlock-repro/（diag-original.patch＋README＋两循环脚本）。
+
+## 六 复现
+- 工作树 /tmp/wt-extseat-dedup-a；HUB_TEST_PG_STRICT=1（内嵌 PG）。
+- 四包：go test -p 1 ./internal/extseat/ ./internal/tempgroup/ ./internal/extshared/ ./internal/identity/ -count=3 -timeout 40m。
+- 刀：见 MUTATIONS.md（git checkout HEAD -- . 还原）。
+- VERIFY.py＋SHA256SUMS：见同目录（产品/测试/证据 SHA 核）。

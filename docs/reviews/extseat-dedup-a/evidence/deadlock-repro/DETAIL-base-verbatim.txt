@@ -1,0 +1,21 @@
+a1 基线复现 DETAIL 原文（base 5248e813＋同诊断插桩，base-run-24，2026-11-19T21:55:13Z 本地 13:55:13 PST）
+失败点：extseat_sender_e2e_test.go:184（插桩后行号；干净基线对应 :168＝seats.ProjectOne 后的 t.Fatalf("MCP_LEN_EXACT_UTF8 project %v", e)）。
+测试耗时见 base-run-24.log；PG 18.3 内嵌，log_lock_waits=on，deadlock_timeout 默认未改。
+
+客户端 PgError：code=40P01 msg=deadlock detected
+detail="Process 1832532 waits for ShareLock on transaction 836; blocked by process 1832530.
+Process 1832530 waits for ShareLock on transaction 834; blocked by process 1832532."
+where="while locking tuple (0,2) in relation \"np_agent\""（与 cand run-13 同一 tuple）
+
+服务端日志（base-pglog-24/embedded_postgres_log1192422840）：
+[1832532] LOG: process 1832532 detected deadlock while waiting for ShareLock on transaction 836 after 1000.085 ms
+[1832532] CONTEXT: while locking tuple (0,2) in relation "np_agent"
+环双方语句（逐字）：
+  Process 1832532: SELECT a.id,a.owner_lc,a.name,a.origin,a.state,u.display_name,u.short_name FROM np_extseat s JOIN np_agent a ON a.id=s.agent_id JOIN np_user u ON u.user_id_lc=a.owner_lc JOIN np_external_principal p ON p.id=s.principal_id WHERE s.agent_id=$1 AND p.tenant_key=$2 AND s.revoked_at IS NULL AND a.origin='external' AND a.state='active' AND u.state='active' FOR UPDATE OF s,a,u
+  Process 1832530: SELECT p.tenant_key=$2 AND s.revoked_at IS NULL FROM np_extseat s JOIN np_external_principal p ON p.id=s.principal_id WHERE s.agent_id=$1 FOR SHARE OF s,p
+
+语句归属：
+- 1832532＝extseat ProjectOne 的席锁（internal/extseat/outbox.go:44，FOR UPDATE OF s,a,u，join 序 seat→agent→user）。基线文件，本片零改动。
+- 1832530＝identity.AuthorizeCommunicationTx 外部席主体核（communication.go:73-79，FOR SHARE OF s,p）——与 cand run-13 的 T2 逐字相同。
+环：T1(ProjectOne) 持席 UPDATE 要 agent (0,2)（T2 持）；T2 持两端 agent UPDATE 要席 SHARE（T1 持）。
+与 cand run-13 同族：席先锁（load 或 ProjectOne）× agent 先锁（AuthorizeCommunicationTx）的既有锁序交叉；入口不同（cand 经 Ack/load，base 经 ProjectOne），环同构。
