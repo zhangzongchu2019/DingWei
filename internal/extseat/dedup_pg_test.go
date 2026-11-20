@@ -116,11 +116,11 @@ func TestDedupG1SamePrincipalSameTargetReusesSeatPG(t *testing.T) {
 	if e := f.queryRow(t, `SELECT count(*) FROM np_agent WHERE origin='external'`).Scan(&agents); e != nil || agents != 1 {
 		t.Fatalf("G1 external agents=%d err=%v", agents, e)
 	}
-	if a.AuthGeneration != 1 || b.AuthGeneration != 1 {
-		t.Fatalf("G1 generation bumped: %d/%d", a.AuthGeneration, b.AuthGeneration)
+	if a.AuthGeneration != 1 || b.AuthGeneration != 2 {
+		t.Fatalf("G1 alpha generation: %d/%d want 1/2", a.AuthGeneration, b.AuthGeneration)
 	}
-	if _, e := f.s.Authenticate(f.ctx, raw1); e != nil {
-		t.Fatalf("G1 old bearer revoked: %v", e)
+	if _, e := f.s.Authenticate(f.ctx, raw1); !errors.Is(e, extshared.ErrTokenRevoked) {
+		t.Fatalf("G1 old bearer not revoked under alpha: %v", e)
 	}
 	if _, e := f.s.Authenticate(f.ctx, raw2); e != nil {
 		t.Fatalf("G1 new bearer denied: %v", e)
@@ -341,8 +341,11 @@ func TestDedupG12ManualRestoreAndUnpairedMultiLivePG(t *testing.T) {
 	if e != nil || a.ID != b.ID {
 		t.Fatalf("G12 restore: %v", e)
 	}
-	if _, e := f.s.Authenticate(f.ctx, raw1); e != nil {
-		t.Fatalf("G12 restore revoked old bearer: %v", e)
+	if b.AuthGeneration != a.AuthGeneration+1 {
+		t.Fatalf("G12 restore generation: %d/%d", a.AuthGeneration, b.AuthGeneration)
+	}
+	if _, e := f.s.Authenticate(f.ctx, raw1); !errors.Is(e, extshared.ErrTokenRevoked) {
+		t.Fatalf("G12 restore old bearer not revoked under alpha: %v", e)
 	}
 	if _, e := f.s.Authenticate(f.ctx, raw2); e != nil {
 		t.Fatalf("G12 restore new bearer denied: %v", e)
@@ -356,8 +359,11 @@ func TestDedupG12ManualRestoreAndUnpairedMultiLivePG(t *testing.T) {
 	if e != nil || u1.ID != u2.ID {
 		t.Fatalf("G12 unpaired reuse: %v", e)
 	}
-	if _, e := f.s.Authenticate(f.ctx, rawu1); e != nil {
-		t.Fatalf("G12 unpaired old bearer revoked: %v", e)
+	if u2.AuthGeneration != u1.AuthGeneration+1 {
+		t.Fatalf("G12 unpaired generation: %d/%d", u1.AuthGeneration, u2.AuthGeneration)
+	}
+	if _, e := f.s.Authenticate(f.ctx, rawu1); !errors.Is(e, extshared.ErrTokenRevoked) {
+		t.Fatalf("G12 unpaired old bearer not revoked under alpha: %v", e)
 	}
 	if _, e := f.s.Authenticate(f.ctx, rawu2); e != nil {
 		t.Fatalf("G12 unpaired new bearer denied: %v", e)
@@ -402,7 +408,13 @@ func TestDedupG15TwoClientsShareInboxLeasePG(t *testing.T) {
 	f := ordinaryFixture(t)
 	p := dedupPrincipal("g15")
 	raw1, a, _ := f.pairedIssue(t, p, "aa1", "helper.ho")
-	raw2, _, _ := f.pairedIssue(t, p, "aa2", "helper.ho")
+	// 甲下再授权抬代际即失效旧枚；本格专测单收件箱租约机制，以夹具直插同代际第二枚构造两客户端。
+	id2 := fmt.Sprintf("%032x", 777015)
+	raw2 := id2 + "." + strings.Repeat("b", 64)
+	now := f.clock.now()
+	if _, e := f.pool.Exec(f.ctx, f.access, `INSERT INTO np_extseat_token(id,token_hash,seat_id,auth_generation,created_at,last_auth_at,expires_at,audience,scopes) VALUES($1,$2,$3,$4,$5,$5,$6,$7,$8)`, id2, identity.HashSecret(raw2), a.ID, a.AuthGeneration, now, now.Add(extshared.TokenTTL), f.s.Resource, extshared.ScopeString()); e != nil {
+		t.Fatal(e)
+	}
 	if _, e := f.s.Authenticate(f.ctx, raw1); e != nil {
 		t.Fatal(e)
 	}
@@ -423,11 +435,8 @@ func TestDedupG15TwoClientsShareInboxLeasePG(t *testing.T) {
 	}
 }
 
-func TestDedupG16CapEvictsOldestPG(t *testing.T) {
+func TestDedupG16AlphaReauthSingleValidCredentialPG(t *testing.T) {
 	f := ordinaryFixture(t)
-	if extshared.MaxLiveTokensPerSeat != 4 {
-		t.Fatalf("G16 constant pin: MaxLiveTokensPerSeat=%d", extshared.MaxLiveTokensPerSeat)
-	}
 	p := dedupPrincipal("g16")
 	raws := []string{}
 	var seat Seat
@@ -439,26 +448,35 @@ func TestDedupG16CapEvictsOldestPG(t *testing.T) {
 		raws, seat = append(raws, raw), s
 		f.clock.add(time.Second)
 	}
-	if n := f.liveTokenCount(t, seat.ID); n != 4 {
-		t.Fatalf("G16 live tokens=%d", n)
+	if seat.AuthGeneration != 5 {
+		t.Fatalf("G16 alpha generation=%d want 5", seat.AuthGeneration)
 	}
-	if _, e := f.s.Authenticate(f.ctx, raws[0]); !errors.Is(e, extshared.ErrTokenRevoked) {
-		t.Fatalf("G16 oldest not revoked: %v", e)
-	}
-	for _, raw := range raws[1:] {
-		if _, e := f.s.Authenticate(f.ctx, raw); e != nil {
-			t.Fatalf("G16 surviving bearer denied: %v", e)
+	for _, raw := range raws[:4] {
+		if _, e := f.s.Authenticate(f.ctx, raw); !errors.Is(e, extshared.ErrTokenRevoked) {
+			t.Fatalf("G16 older bearer not revoked under alpha: %v", e)
 		}
 	}
-	evicted := f.auditDetails(t, "extseat.token_evicted", seat.ID)
-	if len(evicted) != 1 || evicted[0]["client_id"] != "client-a" || evicted[0]["token_id"] == "" {
-		t.Fatalf("G16 eviction audit=%+v", evicted)
+	if _, e := f.s.Authenticate(f.ctx, raws[4]); e != nil {
+		t.Fatalf("G16 latest bearer denied: %v", e)
+	}
+	if d := f.auditDetails(t, "extseat.token_evicted", seat.ID); len(d) != 0 {
+		t.Fatalf("G16 alpha must not evict rows: %+v", d)
 	}
 	issued := f.auditDetails(t, "extseat.token_issued", seat.ID)
 	if len(issued) != 5 {
 		t.Fatalf("G16 issued audit=%d", len(issued))
 	}
-	for _, m := range append(evicted, issued...) {
+	gens := map[string]bool{}
+	for _, m := range issued {
+		if gens[m["auth_generation"]] {
+			t.Fatalf("G16 duplicate generation audit: %+v", m)
+		}
+		gens[m["auth_generation"]] = true
+		if m["client_id"] != "client-a" || m["token_id"] == "" {
+			t.Fatalf("G16 issued audit detail: %+v", m)
+		}
+	}
+	for _, m := range issued {
 		for _, v := range m {
 			if strings.Contains(v, ".") && len(v) > 40 {
 				t.Fatalf("G16 audit leaks bearer-like value: %q", v)
@@ -489,37 +507,59 @@ func TestDedupG17RevokeAllLiveTokensPG(t *testing.T) {
 	}
 }
 
-func TestDedupG18ConcurrentCapNoDuplicateEvictionPG(t *testing.T) {
+func TestDedupG18ConcurrentAlphaGenerationsSerialPG(t *testing.T) {
 	f := ordinaryFixture(t)
 	p := dedupPrincipal("g18")
-	_, seat, _, e := f.s.IssueToken(f.ctx, p, "aa1", "helper.ho")
+	raw0, seat, _, e := f.s.IssueToken(f.ctx, p, "aa1", "helper.ho")
 	if e != nil {
 		t.Fatal(e)
 	}
+	var mu sync.Mutex
+	raws := []string{raw0}
 	var wg sync.WaitGroup
 	for i := 0; i < 6; i++ {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			if _, _, _, e := f.s.IssueToken(f.ctx, p, "aa1", "helper.ho"); e != nil {
+			raw, _, _, e := f.s.IssueToken(f.ctx, p, "aa1", "helper.ho")
+			if e != nil {
 				t.Error(e)
+				return
 			}
+			mu.Lock()
+			raws = append(raws, raw)
+			mu.Unlock()
 		}()
 	}
 	wg.Wait()
-	if n := f.liveTokenCount(t, seat.ID); n > extshared.MaxLiveTokensPerSeat {
-		t.Fatalf("G18 live tokens=%d exceeds cap", n)
+	var gen int64
+	if e := f.queryRow(t, `SELECT auth_generation FROM np_extseat WHERE agent_id=$1`, seat.ID).Scan(&gen); e != nil || gen != 7 {
+		t.Fatalf("G18 final generation=%d err=%v want 7", gen, e)
 	}
-	evicted := f.auditDetails(t, "extseat.token_evicted", seat.ID)
-	seen := map[string]bool{}
-	for _, m := range evicted {
-		if seen[m["token_id"]] {
-			t.Fatalf("G18 duplicate eviction of %s", m["token_id"])
+	valid := 0
+	for _, raw := range raws {
+		if _, e := f.s.Authenticate(f.ctx, raw); e == nil {
+			valid++
+		} else if !errors.Is(e, extshared.ErrTokenRevoked) {
+			t.Fatalf("G18 wrong rejection: %v", e)
 		}
-		seen[m["token_id"]] = true
 	}
-	if len(evicted) != 3 {
-		t.Fatalf("G18 evicted=%d want 3 (7 issued - cap 4)", len(evicted))
+	if valid != 1 {
+		t.Fatalf("G18 alpha concurrent valid=%d want 1", valid)
+	}
+	if d := f.auditDetails(t, "extseat.token_evicted", seat.ID); len(d) != 0 {
+		t.Fatalf("G18 alpha must not evict rows: %+v", d)
+	}
+	issued := f.auditDetails(t, "extseat.token_issued", seat.ID)
+	gens := map[string]bool{}
+	for _, m := range issued {
+		if gens[m["auth_generation"]] {
+			t.Fatalf("G18 duplicate generation audit: %+v", m)
+		}
+		gens[m["auth_generation"]] = true
+	}
+	if len(issued) != 7 || len(gens) != 7 {
+		t.Fatalf("G18 issued=%d unique gens=%d want 7/7", len(issued), len(gens))
 	}
 }
 
@@ -635,8 +675,17 @@ func TestDedupG21TransactionFailureZeroRevocationPG(t *testing.T) {
 					t.Fatal(e)
 				}
 			}
-			f.insertLiveToken(t, seat.ID, tc.predicted, seat.AuthGeneration)
-			if n := f.liveTokenCount(t, seat.ID); n != 4 {
+			var curGen int64
+			if e := f.queryRow(t, `SELECT auth_generation FROM np_extseat WHERE agent_id=$1`, seat.ID).Scan(&curGen); e != nil {
+				t.Fatal(e)
+			}
+			latest, _, _, e := f.s.Reauthenticate(f.ctx, seat.Principal, seat.ID)
+			if e != nil {
+				t.Fatal(e)
+			}
+			curGen++
+			f.insertLiveToken(t, seat.ID, tc.predicted, curGen)
+			if n := f.liveTokenCount(t, seat.ID); n != 5 {
 				t.Fatalf("G21 setup live=%d", n)
 			}
 			f.s.Rand = bytes.NewReader(stream)
@@ -650,11 +699,18 @@ func TestDedupG21TransactionFailureZeroRevocationPG(t *testing.T) {
 			if failErr == nil {
 				t.Fatal("G21 conflicting insert did not fail")
 			}
-			if n := f.liveTokenCount(t, seat.ID); n != 4 {
-				t.Fatalf("G21 failure revoked existing tokens: live=%d", n)
+			if n := f.liveTokenCount(t, seat.ID); n != 5 {
+				t.Fatalf("G21 failure deleted existing token rows: live=%d", n)
 			}
-			if _, e := f.s.Authenticate(f.ctx, raw1); e != nil {
-				t.Fatalf("G21 original bearer revoked by failed txn: %v", e)
+			var afterGen int64
+			if e := f.queryRow(t, `SELECT auth_generation FROM np_extseat WHERE agent_id=$1`, seat.ID).Scan(&afterGen); e != nil || afterGen != curGen {
+				t.Fatalf("G21 failed txn advanced generation: %d want %d err=%v", afterGen, curGen, e)
+			}
+			if _, e := f.s.Authenticate(f.ctx, latest); e != nil {
+				t.Fatalf("G21 latest setup bearer revoked by failed txn: %v", e)
+			}
+			if _, e := f.s.Authenticate(f.ctx, raw1); !errors.Is(e, extshared.ErrTokenRevoked) {
+				t.Fatalf("G21 original bearer should be revoked by setup alpha reauths: %v", e)
 			}
 			if _, e := f.pool.Exec(f.ctx, f.access, `DELETE FROM np_extseat_token WHERE id=$1`, tc.predicted); e != nil {
 				t.Fatal(e)
@@ -663,7 +719,7 @@ func TestDedupG21TransactionFailureZeroRevocationPG(t *testing.T) {
 	}
 }
 
-func TestDedupG22LockWaitEvictionRecheckPG(t *testing.T) {
+func TestDedupG22RecheckRevocationFreshRejectsPG(t *testing.T) {
 	f := ordinaryFixture(t)
 	p := dedupPrincipal("g22")
 	raw1, seat, _, e := f.s.IssueToken(f.ctx, p, "aa1", "helper.ho")
@@ -682,10 +738,13 @@ func TestDedupG22LockWaitEvictionRecheckPG(t *testing.T) {
 	if _, e := f.s.Authenticate(f.ctx, raw2); !errors.Is(e, extshared.ErrTokenRevoked) {
 		t.Fatalf("G22 revoked-during-wait token accepted: %v", e)
 	}
-	if _, e := f.s.Authenticate(f.ctx, raw1); e != nil {
-		t.Fatalf("G22 unrelated token disturbed: %v", e)
+	if _, e := f.s.Authenticate(f.ctx, raw1); !errors.Is(e, extshared.ErrTokenRevoked) {
+		t.Fatalf("G22 alpha old token not revoked by generation bump: %v", e)
 	}
-	_ = seat
+	var gen int64
+	if e := f.queryRow(t, `SELECT auth_generation FROM np_extseat WHERE agent_id=$1`, seat.ID).Scan(&gen); e != nil || gen != 2 {
+		t.Fatalf("G22 generation=%d err=%v want 2", gen, e)
+	}
 }
 
 func TestDedupG23NoGroupDenyAndCrossClientReusePG(t *testing.T) {
@@ -717,7 +776,7 @@ func TestDedupG23NoGroupDenyAndCrossClientReusePG(t *testing.T) {
 	_ = a
 }
 
-func TestDedupG24PolicyFailureRollsBackEvictionPG(t *testing.T) {
+func TestDedupG24PolicyFailureRollsBackGenerationPG(t *testing.T) {
 	f := ordinaryFixture(t)
 	p := dedupPrincipal("g24")
 	raws := []string{}
@@ -737,15 +796,22 @@ func TestDedupG24PolicyFailureRollsBackEvictionPG(t *testing.T) {
 		t.Fatal("G24 fail-closed policy stub accepted")
 	}
 	if n := f.liveTokenCount(t, seat.ID); n != 4 {
-		t.Fatalf("G24 policy failure left eviction: live=%d", n)
+		t.Fatalf("G24 policy failure deleted token rows: live=%d", n)
 	}
-	for _, raw := range raws {
-		if _, e := f.s.Authenticate(f.ctx, raw); e != nil {
-			t.Fatalf("G24 existing token revoked by rolled-back eviction: %v", e)
+	var gen int64
+	if e := f.queryRow(t, `SELECT auth_generation FROM np_extseat WHERE agent_id=$1`, seat.ID).Scan(&gen); e != nil || gen != 4 {
+		t.Fatalf("G24 failed policy advanced generation: %d want 4 err=%v", gen, e)
+	}
+	for _, raw := range raws[:3] {
+		if _, e := f.s.Authenticate(f.ctx, raw); !errors.Is(e, extshared.ErrTokenRevoked) {
+			t.Fatalf("G24 older bearer not revoked under alpha: %v", e)
 		}
 	}
+	if _, e := f.s.Authenticate(f.ctx, raws[3]); e != nil {
+		t.Fatalf("G24 latest bearer revoked by rolled-back policy failure: %v", e)
+	}
 	if d := f.auditDetails(t, "extseat.token_evicted", seat.ID); len(d) != 0 {
-		t.Fatalf("G24 rolled-back eviction left audit: %+v", d)
+		t.Fatalf("G24 alpha must not evict rows: %+v", d)
 	}
 	f.s.PolicyRecheck = nil
 	f.clock.add(time.Second)
@@ -753,13 +819,13 @@ func TestDedupG24PolicyFailureRollsBackEvictionPG(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	if _, e := f.s.Authenticate(f.ctx, raws[0]); !errors.Is(e, extshared.ErrTokenRevoked) {
-		t.Fatalf("G24 recovery eviction missing: %v", e)
+	if _, e := f.s.Authenticate(f.ctx, raws[3]); !errors.Is(e, extshared.ErrTokenRevoked) {
+		t.Fatalf("G24 recovery generation bump missing: %v", e)
 	}
 	if _, e := f.s.Authenticate(f.ctx, raw5); e != nil {
 		t.Fatal(e)
 	}
-	if n := f.liveTokenCount(t, seat.ID); n != 4 {
+	if n := f.liveTokenCount(t, seat.ID); n != 5 {
 		t.Fatalf("G24 recovery live=%d", n)
 	}
 }
