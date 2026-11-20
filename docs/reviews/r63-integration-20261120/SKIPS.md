@@ -837,4 +837,3 @@
   === RUN   TestSpecMCPEndToEnd
       spec_mcp_e2e_test.go:211: set DW_SPEC_E2E_PYTHON for actual helper/MCP subprocesses
   --- SKIP: TestSpecMCPEndToEnd (0.00s)
-
