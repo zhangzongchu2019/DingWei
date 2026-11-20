@@ -308,6 +308,35 @@ func (s *SQLite) runMigrations(ctx context.Context) error {
 			legacy = false
 			continue
 		}
+		if name == "0081_n6_sender_identity.sql" {
+			// This two-column migration may be encountered after an older schema
+			// ledger was lost. Verify both columns explicitly: fully present means
+			// backfill the ledger without replay, fully absent means apply, and a
+			// partial pair is an unsafe half-migration.
+			sourcePresent, err := s.columnExists(ctx, "session_delivery", "source_agent_id")
+			if err != nil {
+				return fmt.Errorf("migrate %s: inspect session_delivery: %w", name, err)
+			}
+			noticePresent, err := s.columnExists(ctx, "hub_failure_notice_outbox", "sender_agent_id")
+			if err != nil {
+				return fmt.Errorf("migrate %s: inspect hub_failure_notice_outbox: %w", name, err)
+			}
+			switch {
+			case sourcePresent && noticePresent:
+				if err := s.recordMigration(ctx, name, digest); err != nil {
+					return err
+				}
+				continue
+			case sourcePresent || noticePresent:
+				return fmt.Errorf("migrate %s: sender identity columns are partially present", name)
+			default:
+				if err := s.applyMigration(ctx, name, string(body), digest); err != nil {
+					return err
+				}
+				legacy = false
+				continue
+			}
+		}
 
 		if legacy {
 			state, err := s.migrationObjState(ctx, string(body))
