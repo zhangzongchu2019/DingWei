@@ -9,3 +9,9 @@ IssueHelperUpdate保留原鉴权与能力门，在createHelperUpdateJob之前读
 ## 回退与边界
 
 只回退本片代码，不动持久catalog/job，不新增schema。已发出的历史job不追溯取消；未知版本沿用旧行为。没有部署授权。
+
+## S-R63-HELPER-REASON-TEXT 增量
+
+依据组长 2026-11-20T02:5xZ 派单，在冻结5313b8c7之上追加 HRO-004。保留现有原因码和未知回退，仅补中文步骤与检查建议。download_failed 只说明未能完成下载，提示排查代理、DNS、文件服务，不把尚未核实的网络原因写成已确认根因。
+
+Go 测试通过 go/parser 读取 helperUpdateReasonKnown 的 case 字面量，提取 JS reasons 的键与非空中文文本，逐项要求覆盖；空串代表没有原因不渲染，Console 既有资格/API专用键允许作为超集保留。真实 Chromium 套新增 download_failed 行显示断言，沿用未知与原型键格。删下载失败映射的一刀同时要求 Go 与浏览器格业务红，恢复后转绿。无协议、持久化或发布版本改动。
