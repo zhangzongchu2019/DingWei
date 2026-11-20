@@ -1,0 +1,14 @@
+{"Time":"2026-11-19T22:22:16.068645326-08:00","Action":"start","Package":"modernc.org/sqlite"}
+{"Time":"2026-11-19T22:22:16.07096189-08:00","Action":"output","Package":"modernc.org/sqlite","Output":"test binary compiled for linux/amd64\n"}
+{"Time":"2026-11-19T22:22:16.071114385-08:00","Action":"run","Package":"modernc.org/sqlite","Test":"TestRegisteredFunctions"}
+{"Time":"2026-11-19T22:22:16.071119165-08:00","Action":"output","Package":"modernc.org/sqlite","Test":"TestRegisteredFunctions","Output":"=== RUN   TestRegisteredFunctions\n"}
+{"Time":"2026-11-19T22:22:16.071565061-08:00","Action":"run","Package":"modernc.org/sqlite","Test":"TestRegisteredFunctions/QueryContext_with_successful_interruption_should_not_leak_unclosed_Rows"}
+{"Time":"2026-11-19T22:22:16.07157774-08:00","Action":"output","Package":"modernc.org/sqlite","Test":"TestRegisteredFunctions/QueryContext_with_successful_interruption_should_not_leak_unclosed_Rows","Output":"=== RUN   TestRegisteredFunctions/QueryContext_with_successful_interruption_should_not_leak_unclosed_Rows\n"}
+{"Time":"2026-11-19T22:22:16.172166282-08:00","Action":"output","Package":"modernc.org/sqlite","Test":"TestRegisteredFunctions/QueryContext_with_successful_interruption_should_not_leak_unclosed_Rows","Output":"    func_test.go:944: interrupted (9)\n"}
+{"Time":"2026-11-19T22:22:16.172240595-08:00","Action":"output","Package":"modernc.org/sqlite","Test":"TestRegisteredFunctions/QueryContext_with_successful_interruption_should_not_leak_unclosed_Rows","Output":"--- FAIL: TestRegisteredFunctions/QueryContext_with_successful_interruption_should_not_leak_unclosed_Rows (0.10s)\n"}
+{"Time":"2026-11-19T22:22:16.172247454-08:00","Action":"fail","Package":"modernc.org/sqlite","Test":"TestRegisteredFunctions/QueryContext_with_successful_interruption_should_not_leak_unclosed_Rows","Elapsed":0.1}
+{"Time":"2026-11-19T22:22:16.172267412-08:00","Action":"output","Package":"modernc.org/sqlite","Test":"TestRegisteredFunctions","Output":"--- FAIL: TestRegisteredFunctions (0.10s)\n"}
+{"Time":"2026-11-19T22:22:16.172271161-08:00","Action":"fail","Package":"modernc.org/sqlite","Test":"TestRegisteredFunctions","Elapsed":0.1}
+{"Time":"2026-11-19T22:22:16.172296839-08:00","Action":"output","Package":"modernc.org/sqlite","Output":"FAIL\n"}
+{"Time":"2026-11-19T22:22:16.172984602-08:00","Action":"output","Package":"modernc.org/sqlite","Output":"FAIL\tmodernc.org/sqlite\t0.104s\n"}
+{"Time":"2026-11-19T22:22:16.173006689-08:00","Action":"fail","Package":"modernc.org/sqlite","Elapsed":0.104}
