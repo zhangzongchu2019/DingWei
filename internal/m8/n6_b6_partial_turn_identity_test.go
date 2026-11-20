@@ -141,88 +141,47 @@ func TestN6B6PartialTurnIdentityChangeBeforeQueueDoesNotRebind(t *testing.T) {
 			wire := readTarget(3*time.Second, func(env model.Envelope) bool {
 				return strings.Contains(env.Body, "REVIEW_AMR_PRIVATE") && metaString(env.Meta, "type") == "delivery"
 			})
-			if wire == nil {
-				// Rejecting the old partial turn on identity change is safe. Prove new principal can still originate a fresh turn.
-				p := e.hub.amr
-				p.mu.Lock()
-				oldKey := amrTurnKey{KeyID: key, Session: "kimi", DeliveryID: "review-real-seed", TurnID: "review-real-turn"}
-				rejected := p.stats.partialTurnIdentityRejected
-				oldTurnOpen := p.turns[oldKey] != nil
-				oldTurnClosed := p.completed[oldKey] != (time.Time{})
-				p.mu.Unlock()
-				if rejected != 1 || oldTurnOpen || !oldTurnClosed {
-					t.Fatalf("cross-identity turn disposition rejected=%d open=%t completed=%t", rejected, oldTurnOpen, oldTurnClosed)
-				}
-				for i, event := range []amrSessionEvent{
-					{Kind: "assistant_text", Text: "@Opus50TS.zzc REVIEW_FRESH_B_CONTROL", Cursor: "c3", DeliveryID: "fresh-b-seed", TurnID: "fresh-b-turn"},
-					{Kind: "state_change", Cursor: "c4", DeliveryID: "fresh-b-seed", TurnID: "fresh-b-turn", Data: map[string]any{"change": "turn_completed", "status": "completed"}},
-				} {
-					e.sendEnv(source, model.Envelope{ID: []string{"fresh-b-1", "fresh-b-2"}[i], From: "kimi#enrolled", To: "workpulse#enrolled", Body: amrEventJSON(t, event), Meta: map[string]any{"type": "session_event"}})
-				}
-				fresh := readTarget(3*time.Second, func(env model.Envelope) bool {
-					return strings.Contains(env.Body, "REVIEW_FRESH_B_CONTROL") && metaString(env.Meta, "type") == "delivery"
-				})
-				if fresh == nil {
-					t.Fatal("new principal control did not route; cannot count old-turn rejection as proven")
-				}
-				d, err := e.hub.Repo.(*store.SQLite).GetSessionDelivery(e.ctx, metaString(fresh.Meta, "delivery_id"))
-				if err != nil || d == nil || d.SourceAgentID != replacementID {
-					t.Fatalf("fresh B identity wrong: %+v %v", d, err)
-				}
-				page, err := history.Page(e.ctx, key, replacementID, "kimi", "", nil)
-				if err != nil {
-					t.Fatal("read replacement history:", err)
-				}
-				for _, event := range page.Events {
-					var payload map[string]any
-					if json.Unmarshal(event.Event, &payload) == nil && payload["kind"] == "error" {
-						t.Fatal("rejected old partial turn created a History event for replacement B")
-					}
-				}
-				return
+			if wire != nil {
+				t.Fatal("N6_B6_CROSS_IDENTITY_PARTIAL_ROUTED despite identity mismatch")
 			}
-			id := metaString(wire.Meta, "delivery_id")
-			db := e.hub.Repo.(*store.SQLite)
-			d, err := db.GetSessionDelivery(e.ctx, id)
-			if err != nil || d == nil {
-				t.Fatalf("REVIEW_N6_ID_NOT_CAPTURED_AT_INGRESS: source=%s delivery=%+v err=%v", old.ID, d, err)
+			// Rejecting the old partial turn on identity change is safe. Prove new principal can still originate a fresh turn.
+			p := e.hub.amr
+			p.mu.Lock()
+			oldKey := amrTurnKey{KeyID: key, Session: "kimi", DeliveryID: "review-real-seed", TurnID: "review-real-turn"}
+			rejected := p.stats.partialTurnIdentityRejected
+			oldTurnOpen := p.turns[oldKey] != nil
+			oldTurnClosed := p.completed[oldKey] != (time.Time{})
+			p.mu.Unlock()
+			if rejected != 1 || oldTurnOpen || !oldTurnClosed {
+				t.Fatalf("cross-identity turn disposition rejected=%d open=%t completed=%t", rejected, oldTurnOpen, oldTurnClosed)
 			}
-			t.Logf("B5_PARTIAL_TURN_TRACE original=%s replacement=%s captured=%s", old.ID, replacementID, d.SourceAgentID)
-			for _, phase := range []string{"queued", "failed"} {
-				meta := map[string]any{"type": "delivery_ack", "delivery_id": id, "ack_protocol": 2, "processing_mode": "driver", "ack_generation": metaInt(wire.Meta, "ack_generation"), "state": phase, "occurred_at": time.Now().UTC().Format(time.RFC3339Nano)}
-				if phase == "failed" {
-					meta["reason"], meta["retryable"] = "session_unavailable", false
-				}
-				e.sendEnv(target, model.Envelope{ID: "review-ack-" + phase, To: "workpulse#enrolled", Meta: meta})
-				ack := readTarget(3*time.Second, func(env model.Envelope) bool {
-					return metaString(env.Meta, "type") == "delivery_ack_confirm" && metaString(env.Meta, "state") == phase && metaString(env.Meta, "delivery_id") == id
-				})
-				if ack == nil {
-					t.Fatal("no durable ACK confirmation for", phase)
+			for i, event := range []amrSessionEvent{
+				{Kind: "assistant_text", Text: "@Opus50TS.zzc REVIEW_FRESH_B_CONTROL", Cursor: "c3", DeliveryID: "fresh-b-seed", TurnID: "fresh-b-turn"},
+				{Kind: "state_change", Cursor: "c4", DeliveryID: "fresh-b-seed", TurnID: "fresh-b-turn", Data: map[string]any{"change": "turn_completed", "status": "completed"}},
+			} {
+				e.sendEnv(source, model.Envelope{ID: []string{"fresh-b-1", "fresh-b-2"}[i], From: "kimi#enrolled", To: "workpulse#enrolled", Body: amrEventJSON(t, event), Meta: map[string]any{"type": "session_event"}})
+			}
+			fresh := readTarget(3*time.Second, func(env model.Envelope) bool {
+				return strings.Contains(env.Body, "REVIEW_FRESH_B_CONTROL") && metaString(env.Meta, "type") == "delivery"
+			})
+			if fresh == nil {
+				t.Fatal("new principal control did not route; cannot count old-turn rejection as proven")
+			}
+			d, err := e.hub.Repo.(*store.SQLite).GetSessionDelivery(e.ctx, metaString(fresh.Meta, "delivery_id"))
+			if err != nil || d == nil || d.SourceAgentID != replacementID {
+				t.Fatalf("fresh B identity wrong: %+v %v", d, err)
+			}
+			page, err := history.Page(e.ctx, key, replacementID, "kimi", "", nil)
+			if err != nil {
+				t.Fatal("read replacement history:", err)
+			}
+			for _, event := range page.Events {
+				var payload map[string]any
+				if json.Unmarshal(event.Event, &payload) == nil && payload["kind"] == "error" {
+					t.Fatal("rejected old partial turn created a History event for replacement B")
 				}
 			}
-			items, err := db.ClaimHubFailureNoticeViews(e.ctx, time.Now().UTC().Add(time.Second), time.Second, 1)
-			if err != nil || len(items) != 1 {
-				t.Fatalf("REVIEW_N6_NOTICE_REBOUND_AT_TERMINAL: old=%s new=%s items=%+v err=%v", old.ID, replacementID, items, err)
-			}
-			if err := e.hub.projectFailureNoticeHistoryOne(e.ctx, items[0]); err != nil {
-				t.Fatalf("N6_B_AMR_ROOT_IDENTITY_LOST: captured=%q notice_sender=%q projection=%v", d.SourceAgentID, items[0].SenderAgentID, err)
-			}
-			for _, test := range []struct {
-				id    string
-				count int
-			}{{replacementID, 0}, {old.ID, 1}} {
-				page, err := history.Page(e.ctx, key, test.id, "kimi", "", nil)
-				count := 0
-				for _, event := range page.Events {
-					if event.EventID == model.FailureNoticeDeliveryID(id) {
-						count++
-					}
-				}
-				if err != nil || count != test.count {
-					t.Fatalf("N6_B5_PREQUEUE_TURN_REBOUND_HISTORY: id=%s got=%d want=%d err=%v", test.id, count, test.count, err)
-				}
-			}
+			return
 		})
 	}
 }
