@@ -137,7 +137,7 @@
 - cmd/workpulse -run DeliveryArchive -count=3：rc0，5 顶层×3＝15 PASS／0 FAIL（含 TestDeliveryArchiveDryRunReportsUnparseable 3/3；evidence/c5c2-cli-focus-count3.log）。
 - internal/store -run TestDeliveryArchive -count=3：rc0，21 顶层＋24 子格＝45 PASS／0 FAIL（evidence/c5c2-store-focus-count3.log）。
 - 产品文件 SHA 不变：session_delivery_archive.go c3d13940b95287c1290dd36c94ad1c703e52c0663ed680b005f2b1c0d1691742／delivery_archive_cli.go 5419ad3fb5223bbc9a7daad1c8309d909a560ba8fd6dca45a2b5f9572f2adfc4（与 C5-C1 终版逐字同）；store 测试件亦未动。复核方已跑的产品长门读数按组长令保留；canonical 由复核方在新锚完整重跑，本席不冒称。
-- 全新克隆 VERIFY：C5C2_VERIFY_READING。
+- 全新克隆 VERIFY rc0：推送后从 origin 全新克隆（--single-branch，克隆目录 /tmp/verify-c5-c2-20261120T141526Z），HEAD=d76c33c7cc26e90a21d7befab017f412d54db5e4，VERIFY_OK products=11 tests=7 raw_files=118 mutations=11 scope_changed=138。本行读数由紧随的 docs 追加提交补记（仅改本行与 SHA256SUMS 内 REPORT 摘要）。
 
 ### 提交与边界
 
