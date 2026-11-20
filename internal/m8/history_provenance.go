@@ -36,6 +36,6 @@ func (h *Hub) rememberHistoryInputProvenance(key, session, delivery, message str
 	} // absent target identity is fail-closed
 	err := h.SessionHistory.RememberInputProvenance(context.Background(), owner, agent, session, delivery, store.HistoryInputProvenance{SourceMessageID: message, Kind: p.Kind, DisplayName: p.DisplayName, TrustDecision: p.TrustDecision, AttestedBy: p.AttestedBy}, h.now())
 	if err != nil {
-		log.Printf("history_provenance_unavailable reason=store_error error_type=%T", err)
+		log.Printf("history_provenance_unavailable reason=store_error category=%s", store.HistoryProvenanceFailureCategory(err))
 	}
 }

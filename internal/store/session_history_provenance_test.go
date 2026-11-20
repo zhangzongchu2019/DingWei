@@ -180,23 +180,269 @@ func TestHistoryProvenanceIdempotencyTrustAndBounds(t *testing.T) {
 	if proofCount(t, h) != 1 {
 		t.Fatal("rejected proof changed rows")
 	}
-	for _, global := range []bool{false, true} {
-		t.Run(fmt.Sprint("quota-", global), func(t *testing.T) {
-			hh := newHistoryTest(t)
-			rememberProof(t, hh, "o", "a", "s", "old", now)
-			query := `UPDATE session_history_generation SET retained_bytes=?`
-			cap := SessionHistoryAgentMaxBytes
-			if global {
-				query = `UPDATE session_history_runtime_state SET retained_bytes=?`
-				cap = SessionHistoryGlobalMaxBytes
-			}
-			if _, e := hh.db.Exec(query, cap); e != nil {
-				t.Fatal(e)
-			}
-			if e := hh.RememberInputProvenance(ctx, "o", "a", "s", "new", historyProof(), now); e == nil {
-				t.Fatal("quota allowed sidecar")
-			}
-		})
+	hh := newHistoryTest(t)
+	rememberProof(t, hh, "o", "a", "s", "old", now)
+	// Keep the ledger one byte beyond the cap even after the old sidecar is
+	// evicted, so the transaction has no eligible history left to reclaim.
+	if _, e := hh.db.Exec(`UPDATE session_history_runtime_state SET retained_bytes=?`, SessionHistoryGlobalMaxBytes+1); e != nil {
+		t.Fatal(e)
+	}
+	if e := hh.RememberInputProvenance(ctx, "o", "a", "s", "new", historyProof(), now); !errors.Is(e, ErrHistoryProvenanceGlobalCapacity) {
+		t.Fatalf("global capacity err=%v", e)
+	}
+	if proofCount(t, hh) != 1 {
+		t.Fatal("global capacity failure did not roll back new provenance")
+	}
+}
+
+func TestHistoryProvenanceAgentCapacityEvictsOldestEvent(t *testing.T) {
+	h := newHistoryTest(t)
+	ctx := context.Background()
+	now := time.Unix(100, 0)
+	if _, err := h.Append(ctx, "o", "a", "s", "old-event", "session_event", []byte(`{"kind":"assistant_text","text":"old"}`), now); err != nil {
+		t.Fatal(err)
+	}
+	// Build a representative near-capacity accounting row without allocating
+	// 64 MB of body bytes; the eviction path relies on retained_bytes metadata.
+	oldBytes := SessionHistoryAgentMaxBytes - 100
+	if _, err := h.db.Exec(`UPDATE session_history_event SET record_bytes=? WHERE event_id='old-event'`, oldBytes); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := h.db.Exec(`UPDATE session_history_generation SET retained_bytes=? WHERE owner_key='o' AND agent_key_id='a' AND session_name='s'`, oldBytes); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := h.db.Exec(`UPDATE session_history_runtime_state SET retained_bytes=? WHERE singleton=1`, oldBytes); err != nil {
+		t.Fatal(err)
+	}
+	rememberProof(t, h, "o", "a", "s", "new-proof", now.Add(time.Second))
+	var events, sidecars int
+	if err := h.db.QueryRow(`SELECT count(*) FROM session_history_event WHERE owner_key='o' AND agent_key_id='a'`).Scan(&events); err != nil {
+		t.Fatal(err)
+	}
+	if err := h.db.QueryRow(`SELECT count(*) FROM session_history_provenance WHERE owner_key='o' AND agent_key_id='a' AND delivery_id='new-proof'`).Scan(&sidecars); err != nil {
+		t.Fatal(err)
+	}
+	if events != 0 || sidecars != 1 {
+		t.Fatalf("agent-capacity eviction events=%d sidecars=%d", events, sidecars)
+	}
+	var retained, global int64
+	if err := h.db.QueryRow(`SELECT retained_bytes FROM session_history_generation WHERE owner_key='o' AND agent_key_id='a' AND session_name='s'`).Scan(&retained); err != nil {
+		t.Fatal(err)
+	}
+	if err := h.db.QueryRow(`SELECT retained_bytes FROM session_history_runtime_state WHERE singleton=1`).Scan(&global); err != nil {
+		t.Fatal(err)
+	}
+	if retained != global || retained > SessionHistoryAgentMaxBytes || global > SessionHistoryGlobalMaxBytes {
+		t.Fatalf("retained accounting agent=%d global=%d", retained, global)
+	}
+	var gaps int
+	if err := h.db.QueryRow(`SELECT count(*) FROM session_history_gap WHERE owner_key='o' AND agent_key_id='a' AND reason='agent_capacity'`).Scan(&gaps); err != nil {
+		t.Fatal(err)
+	}
+	if gaps != 1 {
+		t.Fatalf("oldest event eviction gap count=%d", gaps)
+	}
+	assertHistoryAccounting(t, h)
+}
+
+// Force a real queued echo to be the only event eviction candidate while
+// accounting remains internally consistent. This reproduces the indirect
+// sidecar deletion path without allocating a 64 MB payload.
+func queueEchoAtAgentCapacity(t *testing.T, h *SessionHistory, owner, agent, session, eventID, delivery string, now time.Time) {
+	t.Helper()
+	ctx := context.Background()
+	if _, err := h.Append(ctx, owner, agent, session, eventID, "session_event", historyEcho(delivery, delivery, "", "queued"), now); err != nil {
+		t.Fatal(err)
+	}
+	var actual int64
+	if err := h.db.QueryRow(`SELECT record_bytes FROM session_history_event WHERE event_id=?`, eventID).Scan(&actual); err != nil {
+		t.Fatal(err)
+	}
+	target := SessionHistoryAgentMaxBytes - 100
+	if _, err := h.db.Exec(`UPDATE session_history_event SET record_bytes=? WHERE event_id=?`, target, eventID); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := h.db.Exec(`UPDATE session_history_generation SET retained_bytes=retained_bytes+? WHERE owner_key=? AND agent_key_id=? AND session_name=?`, target-actual, owner, agent, session); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := h.db.Exec(`UPDATE session_history_runtime_state SET retained_bytes=retained_bytes+? WHERE singleton=1`, target-actual); err != nil {
+		t.Fatal(err)
+	}
+	assertHistoryAccounting(t, h)
+}
+
+func assertProofRow(t *testing.T, h *SessionHistory, owner, agent, session, delivery string, want int) {
+	t.Helper()
+	var got int
+	if err := h.db.QueryRow(`SELECT count(*) FROM session_history_provenance WHERE owner_key=? AND agent_key_id=? AND session_name=? AND delivery_id=?`, owner, agent, session, delivery).Scan(&got); err != nil {
+		t.Fatal(err)
+	}
+	if got != want {
+		t.Fatalf("F1_PROTECTED_PROVENANCE_ROW_COUNT agent=%s delivery=%s got=%d want=%d", agent, delivery, got, want)
+	}
+}
+
+func TestHistoryProvenanceQueuedEchoEvictionPreservesNewProofAcrossRepeatedRemember(t *testing.T) {
+	h := newHistoryTest(t)
+	ctx := context.Background()
+	now := time.Unix(100, 0)
+	queueEchoAtAgentCapacity(t, h, "o", "a", "s", "queued-d", "d", now)
+
+	// First Remember evicts the old queued echo to make room. The same
+	// delivery is then observed again; the idempotent retry must keep the
+	// retained proof until the admitted echo consumes it.
+	rememberProof(t, h, "o", "a", "s", "d", now.Add(time.Second))
+	assertProofRow(t, h, "o", "a", "s", "d", 1)
+	var queued int
+	if err := h.db.QueryRow(`SELECT count(*) FROM session_history_event WHERE event_id='queued-d'`).Scan(&queued); err != nil {
+		t.Fatal(err)
+	}
+	if queued != 0 {
+		t.Fatalf("F1_OLD_QUEUED_EVENT_NOT_EVICTED rows=%d", queued)
+	}
+	rememberProof(t, h, "o", "a", "s", "d", now.Add(2*time.Second))
+	assertProofRow(t, h, "o", "a", "s", "d", 1)
+	if _, err := h.Append(ctx, "o", "a", "s", "admitted-d", "session_event", historyEcho("d", "d", "turn-d", "admitted"), now.Add(3*time.Second)); err != nil {
+		t.Fatal(err)
+	}
+	if !hasHistoryProof(t, h, "o", "a", "s") || proofCount(t, h) != 0 {
+		t.Fatal("F1_ADMITTED_ECHO_LOST_PROTECTED_PROVENANCE")
+	}
+	assertHistoryAccounting(t, h)
+}
+
+func TestHistoryProvenanceQueuedEchoEvictionPreservesProofsForConcurrentRemember(t *testing.T) {
+	h := newHistoryTest(t)
+	ctx := context.Background()
+	now := time.Unix(200, 0)
+	for i, agent := range []string{"agent-a", "agent-b"} {
+		queueEchoAtAgentCapacity(t, h, "o", agent, "s", "queued-"+agent, "d-"+agent, now.Add(time.Duration(i)*time.Second))
+	}
+	type result struct {
+		agent string
+		err   error
+	}
+	start := make(chan struct{})
+	results := make(chan result, 2)
+	for i, agent := range []string{"agent-a", "agent-b"} {
+		i, agent := i, agent
+		go func() {
+			<-start
+			err := h.RememberInputProvenance(ctx, "o", agent, "s", "d-"+agent, historyProof(), now.Add(time.Duration(10+i)*time.Second))
+			results <- result{agent: agent, err: err}
+		}()
+	}
+	close(start)
+	for range 2 {
+		r := <-results
+		if r.err != nil {
+			t.Fatalf("concurrent Remember agent=%s: %v", r.agent, r.err)
+		}
+	}
+	for _, agent := range []string{"agent-a", "agent-b"} {
+		assertProofRow(t, h, "o", agent, "s", "d-"+agent, 1)
+		if _, err := h.Append(ctx, "o", agent, "s", "admitted-"+agent, "session_event", historyEcho("d-"+agent, "d-"+agent, "turn-"+agent, "admitted"), now.Add(time.Minute)); err != nil {
+			t.Fatal(err)
+		}
+		page, err := h.Page(ctx, "o", agent, "s", "", nil)
+		if err != nil || len(page.Events) != 1 {
+			t.Fatalf("agent=%s page events=%d err=%v", agent, len(page.Events), err)
+		}
+		var event map[string]any
+		if err := json.Unmarshal(page.Events[0].Event, &event); err != nil {
+			t.Fatal(err)
+		}
+		if _, ok := event["provenance"]; !ok {
+			t.Fatalf("F1_CONCURRENT_ADMITTED_ECHO_LOST_PROOF agent=%s", agent)
+		}
+	}
+	assertHistoryAccounting(t, h)
+}
+
+func TestHistoryProvenanceGlobalCapacityEvictsOldestEvent(t *testing.T) {
+	h := newHistoryTest(t)
+	ctx := context.Background()
+	now := time.Unix(100, 0)
+	// A single Agent is capped at 64 MB, so use 32 different Agents to model
+	// the real 2 GB global limit without violating any per-Agent limit.
+	const agents = 32
+	bytesPerAgent := SessionHistoryGlobalMaxBytes / agents
+	for i := 0; i < agents; i++ {
+		agent := fmt.Sprintf("agent-%02d", i)
+		eventID := fmt.Sprintf("old-event-%02d", i)
+		if _, err := h.Append(ctx, "o", agent, "s", eventID, "session_event", []byte(`{"kind":"assistant_text","text":"old"}`), now.Add(time.Duration(i)*time.Second)); err != nil {
+			t.Fatal(err)
+		}
+		var actual int64
+		if err := h.db.QueryRow(`SELECT record_bytes FROM session_history_event WHERE event_id=?`, eventID).Scan(&actual); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := h.db.Exec(`UPDATE session_history_event SET record_bytes=? WHERE event_id=?`, bytesPerAgent, eventID); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := h.db.Exec(`UPDATE session_history_generation SET retained_bytes=? WHERE owner_key='o' AND agent_key_id=? AND session_name='s'`, bytesPerAgent, agent); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := h.db.Exec(`UPDATE session_history_runtime_state SET retained_bytes=retained_bytes+?-? WHERE singleton=1`, bytesPerAgent, actual); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if bytesPerAgent >= SessionHistoryAgentMaxBytes {
+		t.Fatalf("fixture would exceed per-Agent cap: %d", bytesPerAgent)
+	}
+	var before int64
+	if err := h.db.QueryRow(`SELECT retained_bytes FROM session_history_runtime_state WHERE singleton=1`).Scan(&before); err != nil {
+		t.Fatal(err)
+	}
+	if before != SessionHistoryGlobalMaxBytes {
+		t.Fatalf("global fixture bytes=%d want cap=%d", before, SessionHistoryGlobalMaxBytes)
+	}
+	rememberProof(t, h, "o", "target", "s", "new-proof", now.Add(time.Hour))
+
+	var oldest, secondOldest, proof int
+	if err := h.db.QueryRow(`SELECT count(*) FROM session_history_event WHERE event_id='old-event-00'`).Scan(&oldest); err != nil {
+		t.Fatal(err)
+	}
+	if err := h.db.QueryRow(`SELECT count(*) FROM session_history_event WHERE event_id='old-event-01'`).Scan(&secondOldest); err != nil {
+		t.Fatal(err)
+	}
+	if err := h.db.QueryRow(`SELECT count(*) FROM session_history_provenance WHERE owner_key='o' AND agent_key_id='target' AND delivery_id='new-proof'`).Scan(&proof); err != nil {
+		t.Fatal(err)
+	}
+	if oldest != 0 || secondOldest != 1 || proof != 1 {
+		t.Fatalf("global oldest eviction oldest=%d second_oldest=%d new_proof=%d", oldest, secondOldest, proof)
+	}
+	var after, targetGeneration, targetProofBytes int64
+	if err := h.db.QueryRow(`SELECT retained_bytes FROM session_history_runtime_state WHERE singleton=1`).Scan(&after); err != nil {
+		t.Fatal(err)
+	}
+	if err := h.db.QueryRow(`SELECT retained_bytes FROM session_history_generation WHERE owner_key='o' AND agent_key_id='target' AND session_name='s'`).Scan(&targetGeneration); err != nil {
+		t.Fatal(err)
+	}
+	if err := h.db.QueryRow(`SELECT record_bytes FROM session_history_provenance WHERE owner_key='o' AND agent_key_id='target' AND session_name='s' AND delivery_id='new-proof'`).Scan(&targetProofBytes); err != nil {
+		t.Fatal(err)
+	}
+	if targetGeneration != targetProofBytes || after != SessionHistoryGlobalMaxBytes-bytesPerAgent+targetProofBytes {
+		t.Fatalf("global retained bytes after=%d target_generation=%d target_proof=%d", after, targetGeneration, targetProofBytes)
+	}
+	assertHistoryAccounting(t, h)
+	var gaps int
+	if err := h.db.QueryRow(`SELECT count(*) FROM session_history_gap WHERE owner_key='o' AND agent_key_id='agent-00' AND reason='global_capacity'`).Scan(&gaps); err != nil {
+		t.Fatal(err)
+	}
+	if gaps != 1 {
+		t.Fatalf("global oldest event gap count=%d", gaps)
+	}
+}
+
+func TestHistoryProvenanceFailureCategoriesAreFixed(t *testing.T) {
+	for _, tc := range []struct {
+		err  error
+		want string
+	}{{ErrSessionHistoryDisabled, "disabled"}, {ErrHistoryProvenanceInvalid, "invalid"}, {ErrHistoryProvenanceOversize, "oversize"}, {ErrHistoryProvenanceAgentCapacity, "agent_capacity"}, {ErrHistoryProvenanceGlobalCapacity, "global_capacity"}, {errors.New("secret-bearing driver error"), "sql"}} {
+		if got := HistoryProvenanceFailureCategory(tc.err); got != tc.want {
+			t.Fatalf("category(%v)=%q want %q", tc.err, got, tc.want)
+		}
 	}
 }
 

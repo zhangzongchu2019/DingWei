@@ -19,6 +19,34 @@ type HistoryInputProvenance struct {
 	AttestedBy      string `json:"attested_by"`
 }
 
+var (
+	ErrHistoryProvenanceInvalid        = errors.New("invalid history provenance")
+	ErrHistoryProvenanceOversize       = errors.New("history provenance exceeds 4KiB")
+	ErrHistoryProvenanceAgentCapacity  = errors.New("history provenance agent capacity")
+	ErrHistoryProvenanceGlobalCapacity = errors.New("history provenance global capacity")
+	errHistoryAgentCapacity            = errors.New("history agent quota counter inconsistent")
+	errHistoryGlobalCapacity           = errors.New("history global quota counter inconsistent")
+)
+
+// HistoryProvenanceFailureCategory maps an internal failure to a fixed, safe
+// log category. It never returns error text or caller-controlled values.
+func HistoryProvenanceFailureCategory(err error) string {
+	switch {
+	case errors.Is(err, ErrSessionHistoryDisabled):
+		return "disabled"
+	case errors.Is(err, ErrHistoryProvenanceInvalid):
+		return "invalid"
+	case errors.Is(err, ErrHistoryProvenanceOversize):
+		return "oversize"
+	case errors.Is(err, ErrHistoryProvenanceAgentCapacity):
+		return "agent_capacity"
+	case errors.Is(err, ErrHistoryProvenanceGlobalCapacity):
+		return "global_capacity"
+	default:
+		return "sql"
+	}
+}
+
 func (p HistoryInputProvenance) valid() bool {
 	switch p.Kind {
 	case "agent", "feishu", "human", "system":
@@ -35,11 +63,11 @@ func (h *SessionHistory) RememberInputProvenance(ctx context.Context, owner, age
 		return ErrSessionHistoryDisabled
 	}
 	if owner == "" || agent == "" || session == "" || delivery == "" || !p.valid() {
-		return errors.New("invalid history provenance")
+		return ErrHistoryProvenanceInvalid
 	}
 	n := int64(len(owner) + len(agent) + len(session) + len(delivery) + len(p.SourceMessageID) + len(p.Kind) + len(p.DisplayName) + len(p.TrustDecision) + len(p.AttestedBy) + 192)
 	if n > 4096 {
-		return errors.New("history provenance exceeds 4KiB")
+		return ErrHistoryProvenanceOversize
 	}
 	ctx, cancel := context.WithTimeout(ctx, SessionHistoryTxnLimit)
 	defer cancel()
@@ -75,21 +103,42 @@ func (h *SessionHistory) RememberInputProvenance(ctx context.Context, owner, age
 	if !errors.Is(err, sql.ErrNoRows) {
 		return err
 	}
-	var own, total int64
-	if err = tx.QueryRowContext(ctx, `SELECT COALESCE(SUM(retained_bytes),0) FROM session_history_generation WHERE owner_key=? AND agent_key_id=?`, owner, agent).Scan(&own); err != nil {
-		return err
-	}
-	if err = tx.QueryRowContext(ctx, `SELECT retained_bytes FROM session_history_runtime_state WHERE singleton=1`).Scan(&total); err != nil {
-		return err
-	}
-	if own+n > SessionHistoryAgentMaxBytes || total+n > SessionHistoryGlobalMaxBytes {
-		return errors.New("history provenance capacity")
-	}
 	_, err = tx.ExecContext(ctx, `INSERT INTO session_history_provenance(owner_key,agent_key_id,session_name,generation,delivery_id,source_message_id,source_kind,display_name,trust_decision,attested_by,observed_at_ms,expires_at_ms,record_bytes) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)`, owner, agent, session, g.value, delivery, p.SourceMessageID, p.Kind, p.DisplayName, p.TrustDecision, p.AttestedBy, now.UnixMilli(), now.Add(SessionHistoryRetain).UnixMilli(), n)
 	if err != nil {
 		return err
 	}
+	// Share the event ledger's FIFO eviction policy and accounting triggers.
+	// Protect this just-inserted row: if old history cannot make room, roll back
+	// rather than committing a successful call whose evidence was immediately lost.
+	protected := &historyRowKey{owner: owner, agent: agent, session: session, generation: g.value, delivery: delivery}
+	if err = h.enforceAgentLimitTxProtected(ctx, tx, owner, agent, protected); err != nil {
+		if errors.Is(err, errHistoryAgentCapacity) {
+			return ErrHistoryProvenanceAgentCapacity
+		}
+		return err
+	}
+	if err = h.enforceGlobalLimitTxProtected(ctx, tx, protected); err != nil {
+		if errors.Is(err, errHistoryGlobalCapacity) {
+			return ErrHistoryProvenanceGlobalCapacity
+		}
+		return err
+	}
 	return tx.Commit()
+}
+
+func excludeProtectedHistoryRow(rows []historyRowKey, protected *historyRowKey) []historyRowKey {
+	if protected == nil || protected.delivery == "" {
+		return rows
+	}
+	out := rows[:0]
+	for _, row := range rows {
+		if row.owner == protected.owner && row.agent == protected.agent && row.session == protected.session &&
+			row.generation == protected.generation && row.delivery == protected.delivery {
+			continue
+		}
+		out = append(out, row)
+	}
+	return out
 }
 
 // enrichHistoryInput runs only inside the event INSERT transaction. Returning an
