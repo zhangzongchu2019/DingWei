@@ -1228,6 +1228,9 @@ func (h *Hub) HandleInternalViewEvents(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	replay, gap := selectLegacySnapshotReplay(snap, after, hasAfter)
+	// S-C5-ARCHIVE（C5A-005）：回放出口把归档件旧 delivery_update 改写为
+	// 终态 archived 投影；实时流不改写（归档后 ACK 对 dead 一律拒收）。
+	replay = h.rewriteArchivedDeliveryReplay(r.Context(), keyID, internalSession, replay)
 
 	w.Header().Set("Content-Type", "text/event-stream")
 	w.Header().Set("Cache-Control", "no-store")

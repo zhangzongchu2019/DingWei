@@ -1,0 +1,32 @@
+=== KNIFE K10 (S-C5-ARCHIVE) === 2026-11-20T06:28:45Z
+.note: allowlist 误含 archived_pre_upgrade ⇒ N-6 不通知类钉值红
+--- mutation diff ---
+ cmd/workpulse/main.go                              |  5 +-
+ internal/m8/console_mux_transport.go               |  2 +
+ internal/m8/inbox_lag.go                           | 41 +++++++++++--
+ internal/m8/terminal.go                            |  3 +
+ internal/model/failure_notice.go                   |  2 +-
+ internal/store/migration_ledger_test.go            | 71 ++++++++++++++++++++++
+ internal/store/openspec_confirmation_migration.go  | 30 +++++----
+ internal/store/sqlite.go                           | 28 +++++++--
+ openspec/changes/c5-delivery-archive/design.md     |  4 +-
+ openspec/changes/c5-delivery-archive/proposal.md   |  4 +-
+ .../specs/c5-delivery-archive/spec.md              |  4 +-
+ openspec/changes/c5-delivery-archive/tasks.md      |  7 ++-
+ tools/run-browser-regressions.py                   |  2 +
+ view-service/renderer-canary-sse.html              | 12 +++-
+ 14 files changed, 182 insertions(+), 33 deletions(-)
+--- compile ---
+build_rc=0
+--- red test (TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat) ---
+=== RUN   TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat
+    session_delivery_archive_test.go:154: archived_pre_upgrade must stay outside the failure-notice allowlist (N-6 no-notice class)
+--- FAIL: TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat (0.31s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	0.334s
+FAIL
+test_rc=1
+--- restored sha_ok=True ---
+ok  	github.com/zhangzongchu2019/dingwei/internal/store	0.302s
+green_rc=0
+=== END K10 2026-11-20T06:29:03Z ===

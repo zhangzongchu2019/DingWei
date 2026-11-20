@@ -2249,13 +2249,14 @@
     // 优先级:canonical 受保护值永远优先,legacy 迁移值仅缺省回填,legacy source 永不带 trusted。
     // B0 §6:pty_write 与 cli_injected 是 helper_received 后的分支,pty_write(注入未确认)弱于 cli_injected;
     // 顺序必须 pty_write < cli_injected,否则后到的 pty_write 会把"已注入执行"降级成"注入未确认"
-    const C1_STAGE_ORDER = ['generated', 'hub_received', 'helper_received', 'helper_queued', 'pty_write', 'cli_injected', 'turn_processed'];
+    const C1_STAGE_ORDER = ['generated', 'hub_received', 'helper_received', 'helper_queued', 'pty_write', 'cli_injected', 'turn_processed', 'archived'];
     const C1_STAGE_TEXT = {
       generated: '已入队', queued: '已入队',
       hub_received: 'Hub 已收', helper_received: 'helper 已收', helper_queued: 'helper 已排队，未注入', turn_processed: '回合已结束',
       cli_injected: '已注入执行', turn_admitted: '已注入执行', admitted: '已注入执行',
       pty_write: '已写入终端', busy: '暂不可投递', expired: '投递过期',
       failed: '失败', cancelled: '已取消', dead: '已终止', dropped: '已丢弃',
+      archived: '历史·未送达（已归档）',
     };
     const C1_STAGE_FOOTER = {
       generated: '已入队', queued: '已入队',
@@ -2263,6 +2264,7 @@
       cli_injected: '已注入执行', turn_admitted: '已注入执行', admitted: '已注入执行',
       pty_write: '已写入终端(注入未确认)', busy: '暂不可投递(重试中)', expired: '投递过期',
       failed: '失败', cancelled: '已取消', dead: '已终止', dropped: '已丢弃',
+      archived: '历史·未送达（已归档）',
     };
     const C1_REASON_TEXT = {
       target_offline: '目标不在线', queue_full: '队列已满，请稍后重试', timeout: '投递超时',
@@ -2274,6 +2276,7 @@
       unconfirmed_retryable: '未确认（可重发）',
       legacy_injection_unknown: '旧版 helper 已收／状态无法确认',
       turn_terminal_unknown: '回合终态未知／投递队列已释放／暂停自动重投',
+      archived_pre_upgrade: '历史·未送达（已归档）',
       // A0 §7-amend-1(冻结 @ 6a33540/4fbd4d61):非法 UTF-8=ingress fail-closed 拒收,诚实态文案;code=invalid_utf8 已经理核 §7 冻结文本逐字确认
       invalid_utf8: '乱码无法识别',
     };
@@ -2449,6 +2452,7 @@
         if (norm.status === 'cancelled') norm.stage = 'cancelled';        // 终态取消归一(待提交区移出/时间线终态)
         else if (norm.status === 'failed') norm.stage = 'failed';
         else if (norm.status === 'dead' || norm.status === 'dropped') norm.stage = norm.status;  // 终态归一(dev56 分层:hub 补发 dead SSE 后走此径;兼容未来 dropped)
+        else if (norm.status === 'archived') norm.stage = 'archived';  // S-C5-ARCHIVE 终态:历史·未送达(已归档),移出 unknown 跟踪、无重试
         norm.reason = ev.reason || data.reason || '';
         if ((norm.stage === 'cli_injected' || norm.stage === 'turn_processed') && norm.ackProtocol === 1) {
           norm.stage = 'helper_received';
@@ -2526,6 +2530,7 @@
     }
 
     function stageFooterText(norm) {
+      if (norm.reason === 'archived_pre_upgrade' || norm.stage === 'archived') return C1_REASON_TEXT.archived_pre_upgrade;
       if (norm.reason === 'desktop_inbox_saved') return '已保存到桌面收件箱';
       if (norm.reason === 'model_admission_unknown') return C1_REASON_TEXT.model_admission_unknown;
       if (norm.reason === 'cancel_not_cancelable') return C1_REASON_TEXT.cancel_not_cancelable;
@@ -2813,7 +2818,7 @@
             && Number.isSafeInteger(Number(ev._hubSeq)) && Number(ev._hubSeq) > 0) {
           injectionFences.set(norm.deliveryId, { turnId: norm.turnId, ackSeq: Number(ev._hubSeq) });
         }
-        if (wEntry && (['cli_injected', 'turn_processed', 'pty_write', 'failed', 'cancelled', 'expired', 'dead', 'dropped'].includes(norm.stage) || ['legacy_injection_unknown', 'desktop_inbox_saved'].includes(norm.reason))) {
+        if (wEntry && (['cli_injected', 'turn_processed', 'pty_write', 'failed', 'cancelled', 'expired', 'dead', 'dropped', 'archived'].includes(norm.stage) || ['legacy_injection_unknown', 'desktop_inbox_saved'].includes(norm.reason))) {
           // 注入/终态(含 expired 投递过期/dead 终止/dropped 丢弃):待提交区移出,以原输入事件建时间线卡(阶段由后续 update 推进)
           wEntry.node.remove();
           waitingDeliveries.delete(norm.deliveryId);
@@ -2871,7 +2876,7 @@
             }
             if (!norm.stage || norm.stageIdx >= currentStageIdx) {
               const status = ev.delivery_status;
-              if (typeof status === 'string' && ['', 'cancelled', 'failed', 'dead', 'dropped', 'unconfirmed_retryable', 'retried'].includes(status) && (current.status || '') !== status) {
+              if (typeof status === 'string' && ['', 'cancelled', 'failed', 'dead', 'dropped', 'unconfirmed_retryable', 'retried', 'archived'].includes(status) && (current.status || '') !== status) {
                 current.status = status;
                 changed = true;
               }
@@ -3179,6 +3184,7 @@
       if (st === 'failed') return '✗';
       if (st === 'expired') return '⏰';
       if (st === 'dead' || st === 'dropped') return '■';
+      if (st === 'archived') return '🗄';  // S-C5-ARCHIVE 终态:历史·未送达(已归档)
       if (['cli_injected', 'turn_processed', 'pty_write', 'turn_admitted', 'admitted'].includes(st)) return '';
       return '⏳';
     }

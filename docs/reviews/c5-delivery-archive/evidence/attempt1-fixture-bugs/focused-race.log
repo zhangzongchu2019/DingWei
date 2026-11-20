@@ -1,0 +1,11 @@
+=== RUN   TestDeliveryArchivePredicateMarkersAndBoundaries
+--- PASS: TestDeliveryArchivePredicateMarkersAndBoundaries (5.33s)
+=== RUN   TestDeliveryArchiveBatchLimit
+--- PASS: TestDeliveryArchiveBatchLimit (6.41s)
+=== RUN   TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat
+    session_delivery_archive_test.go:139: constraint failed: CHECK constraint failed: ack_protocol IN (1,2) (275)
+--- FAIL: TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat (5.35s)
+=== RUN   TestDeliveryArchiveMigrationLedgerAndIdempotence
+--- PASS: TestDeliveryArchiveMigrationLedgerAndIdempotence (5.32s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	22.679s

@@ -1,0 +1,32 @@
+=== KNIFE K12 (S-C5-ARCHIVE) === 2026-11-20T06:29:21Z
+.note: 删 0066 legacy 签名核验（恒假）⇒ 丢账旧库重建表＋清 legacy 重放 0082
+--- mutation diff ---
+ cmd/workpulse/main.go                              |  5 +-
+ internal/m8/console_mux_transport.go               |  2 +
+ internal/m8/inbox_lag.go                           | 41 +++++++++++--
+ internal/m8/terminal.go                            |  3 +
+ internal/store/migration_ledger_test.go            | 71 ++++++++++++++++++++++
+ internal/store/openspec_confirmation_migration.go  | 30 +++++----
+ internal/store/sqlite.go                           | 28 +++++++--
+ openspec/changes/c5-delivery-archive/design.md     |  4 +-
+ openspec/changes/c5-delivery-archive/proposal.md   |  4 +-
+ .../specs/c5-delivery-archive/spec.md              |  4 +-
+ openspec/changes/c5-delivery-archive/tasks.md      |  7 ++-
+ tools/run-browser-regressions.py                   |  2 +
+ view-service/renderer-canary-sse.html              | 12 +++-
+ 13 files changed, 181 insertions(+), 32 deletions(-)
+--- compile ---
+build_rc=0
+--- red test (TestMigrationLedger_LegacyBackfillNoReplayPost0066) ---
+=== RUN   TestMigrationLedger_LegacyBackfillNoReplayPost0066
+store: 纯数据迁移 0025_owner_links_page.sql 由 DINGWEI_MIGRATION_LEGACY_ACK 人工确认放行（仅补账，不执行）
+    migration_ledger_test.go:272: legacy backfill refused: migrate 0082_c5_delivery_archive.sql: SQL logic error: duplicate column name: archived_at (1)
+--- FAIL: TestMigrationLedger_LegacyBackfillNoReplayPost0066 (0.35s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	0.360s
+FAIL
+test_rc=1
+--- restored sha_ok=True ---
+ok  	github.com/zhangzongchu2019/dingwei/internal/store	0.356s
+green_rc=0
+=== END K12 2026-11-20T06:29:39Z ===

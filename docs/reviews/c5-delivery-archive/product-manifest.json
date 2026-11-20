@@ -1,0 +1,85 @@
+{
+  "task": "S-C5-ARCHIVE",
+  "branch": "qwen38mvb4/c5-archive",
+  "baseline": "5248e813a11443f1f0a2948508337fd1e6ee5eec",
+  "design_freeze": "0f7bea51c1944190689a4ce825f03337aa3dfb0c",
+  "product_commit": "72a9cd3f059ed4de1d5d65bfcd2ed9a7e0344ccf",
+  "test_commit": "58db3c672f71b453858d13c9c44ebaa717d5351c",
+  "head_at_generation": "58db3c672f71b453858d13c9c44ebaa717d5351c",
+  "products": [
+    {
+      "path": "internal/store/migrations/0082_c5_delivery_archive.sql",
+      "sha256": "24169eaea80e5520fe11d2daa7c03401bfccf82daf261c69ab34edef88b99d17"
+    },
+    {
+      "path": "internal/store/session_delivery_archive.go",
+      "sha256": "c3d13940b95287c1290dd36c94ad1c703e52c0663ed680b005f2b1c0d1691742"
+    },
+    {
+      "path": "internal/store/sqlite.go",
+      "sha256": "364c8f4304d9cc0365c37267c7827fb4cb3757d6cea07ab27c187df71e77b0d1"
+    },
+    {
+      "path": "internal/store/openspec_confirmation_migration.go",
+      "sha256": "6704a131e5f34c751f8bfe3e2553193612d83e454e333352b81033813501c4c0"
+    },
+    {
+      "path": "internal/m8/delivery_archive.go",
+      "sha256": "56778e0c61f1b5c188e7aec1a4c67a8e542944950177f0b86ebe603988363048"
+    },
+    {
+      "path": "internal/m8/inbox_lag.go",
+      "sha256": "1ba40439e3c3b9fafc585b9013371c06dda3fb537fcee2789455e9e4bd0e64ee"
+    },
+    {
+      "path": "internal/m8/terminal.go",
+      "sha256": "a61d8032705471d2935c44404c4a87ebf9737057155c0c709420873c54ba22d0"
+    },
+    {
+      "path": "internal/m8/console_mux_transport.go",
+      "sha256": "40494f15eda46c1df75ba46100f9b767d23e9993a0d6c1fe40d205b41dba1a5d"
+    },
+    {
+      "path": "cmd/workpulse/delivery_archive_cli.go",
+      "sha256": "5419ad3fb5223bbc9a7daad1c8309d909a560ba8fd6dca45a2b5f9572f2adfc4"
+    },
+    {
+      "path": "cmd/workpulse/main.go",
+      "sha256": "54c053e0654d19e27851c691047df6b73deaf43a8ac5c434868ea6032e428403"
+    },
+    {
+      "path": "view-service/renderer-canary-sse.html",
+      "sha256": "f812e2978a57ad9de42a96b417fcad84ce3c3ba486391381e394234aacd6e37d"
+    }
+  ],
+  "tests": [
+    {
+      "path": "internal/store/session_delivery_archive_test.go",
+      "sha256": "3ad8ea543002040b61ebede90ddb415fbdc45db4a6ee06effd906d38e67b5092"
+    },
+    {
+      "path": "internal/store/migration_ledger_test.go",
+      "sha256": "f6ea79f6d9052f3f8b9b1eda3cf0cd172b6ae42eb835fce2dce480efb13316bb"
+    },
+    {
+      "path": "internal/m8/delivery_archive_test.go",
+      "sha256": "5ca9e870183547df6efe2744f3a3a25d87b17bd8c2fe2c0644998818a66a3716"
+    },
+    {
+      "path": "cmd/workpulse/delivery_archive_cli_test.go",
+      "sha256": "737f5dbd293a01bcb9a76e275b1c4d79ff9fdd64bf0c0c141495877e7e1c5201"
+    },
+    {
+      "path": "view-service/renderer-delivery-archive-regression.js",
+      "sha256": "a80bce880ca7ec9182d4a8c7f30dcd94ca4a78c1732f6d71508ed854781b86bd"
+    },
+    {
+      "path": "view-service/renderer-delivery-archive-fixture.py",
+      "sha256": "ce5653d84155a0da6287dbdf49273a9f4623fb6a675098551526ce564c954709"
+    },
+    {
+      "path": "tools/run-browser-regressions.py",
+      "sha256": "508259acc4ef6fde237800388951858569f422e4a4ef1900b434bab7a421e1b5"
+    }
+  ]
+}

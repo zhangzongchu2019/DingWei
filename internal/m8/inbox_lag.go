@@ -125,19 +125,43 @@ func (h *Hub) inboxLagForClient(ctx context.Context, c *sessionClient) map[strin
 		return result
 	}
 	h.mu.Lock()
-	defer h.mu.Unlock()
 	if h.sessionClients[c.keyID][c.sessionName] != c {
+		h.mu.Unlock()
 		return result
 	}
 	if c.inboxLag == nil {
+		h.mu.Unlock()
 		result["status"] = "unsupported"
 		return result
 	}
-	age := h.now().Sub(c.inboxLag.received)
-	if !c.inboxLag.sample.Available {
+	cache := c.inboxLag
+	if !cache.sample.Available {
+		h.mu.Unlock()
 		result["status"] = "unknown"
 		return result
 	}
+	sample := cache.sample
+	h.mu.Unlock()
+	// S-C5-ARCHIVE（C5A-003）：扣减「该席归档 ID∩上报 map 中 unknown 件」。
+	// 一次部分索引查询（≤256 ID）；查询失败保持 helper 自报现状。map 256
+	// 截断时扣减为下界（设计披露）。DB 查询不在 h.mu 内。
+	archivedUnknown := 0
+	if sample.Unknown > 0 {
+		var unknownIDs []string
+		for id, stage := range sample.Deliveries {
+			if stage == "unknown" {
+				unknownIDs = append(unknownIDs, id)
+			}
+		}
+		archivedUnknown = len(h.archivedDeliveryTimes(ctx, c.keyID, c.sessionName, unknownIDs))
+	}
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	if h.sessionClients[c.keyID][c.sessionName] != c || c.inboxLag != cache {
+		result["status"] = "unknown"
+		return result
+	}
+	age := h.now().Sub(cache.received)
 	result["observed_at_ms"] = c.inboxLag.received.UnixMilli()
 	result["connection_generation"] = c.metricsGeneration
 	result["connection_seq"] = c.connSeq
@@ -150,7 +174,11 @@ func (h *Hub) inboxLagForClient(ctx context.Context, c *sessionClient) map[strin
 	s := c.inboxLag.sample
 	result["status"] = "ok"
 	result["disk_not_admitted_count"] = s.Count
-	result["dispatch_unknown_count"] = s.Unknown
+	unknown := s.Unknown - int64(archivedUnknown)
+	if unknown < 0 {
+		unknown = 0
+	}
+	result["dispatch_unknown_count"] = unknown
 	result["clock_uncertain"] = s.ClockUncertain
 	result["remaining_fresh_ms"] = (10*time.Second - age).Milliseconds()
 	result["oldest_wait_ms"] = nil
@@ -222,6 +250,11 @@ func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id 
 			}
 		}
 		h.mu.Unlock()
+	}
+	// S-C5-ARCHIVE（C5A-003）：归档件逐件状态返回 archived 阶段，优先于
+	// helper 自报 map（map 可能仍列旧 unknown；归档是 Hub 权威终态）。
+	if h.sessionDeliveryArchiveInfo(ctx, id) != nil {
+		phase = "archived"
 	}
 	// Legacy processed is intentionally not used as model admission evidence.
 	// Sender receipts expose aggregate health, not the target's private epochs.

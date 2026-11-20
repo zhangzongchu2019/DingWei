@@ -712,6 +712,8 @@ func (h *Hub) serveMuxSources(w http.ResponseWriter, r *http.Request, f *console
 			return
 		}
 		replay, gap, err := selectMuxReplay(snap, s.Desired.After, s.Desired.After != "")
+		// S-C5-ARCHIVE（C5A-005）：console mux 回放出口同改写。
+		replay = h.rewriteArchivedDeliveryReplay(r.Context(), AgentKeyID(s.Agent.Owner), s.Agent.Session, replay)
 		// Keep only the selected replay ownership, not an additional complete
 		// snapshot reference after its cut metadata has been extracted.
 		snap.Replay = nil

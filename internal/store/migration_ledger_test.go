@@ -2,6 +2,8 @@ package store
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -244,5 +246,74 @@ func TestMigrationLedger_R14RejectsPartialOrChangedSchema(t *testing.T) {
 				t.Fatal("R14_INVALID_SCHEMA_BACKFILLED", n, err)
 			}
 		})
+	}
+}
+
+// C5：丢账旧库（含 0066 之后全部迁移）补账不得重放 —— 0066 签名核验补账、
+// 0068～0077 精确 DDL 核验补账均不清 legacy 标志，0082 走通用对象核验补账。
+// 判别：spec_clarification_post 的 rootpage 不变（0066 未重建表）＋数据行零变化。
+func TestMigrationLedger_LegacyBackfillNoReplayPost0066(t *testing.T) {
+	ctx := context.Background()
+	s := openMigrated(t, filepath.Join(t.TempDir(), "legacy-post0066.db"))
+	defer s.Close()
+	if _, err := s.db.ExecContext(ctx, `INSERT INTO session_delivery(id,key_id,session_name,envelope_json,source_type,state,attempts,next_attempt_at,created_at,updated_at)
+		VALUES('dw-dlv_ledger_marker','u_ledger','seat','{}','session_inbound','admission_unknown',0,'2026-11-19T00:00:00Z','2026-11-19T00:00:00Z','2026-11-19T00:00:00Z')`); err != nil {
+		t.Fatal(err)
+	}
+	var postRootBefore int64
+	if err := s.db.QueryRowContext(ctx, `SELECT rootpage FROM sqlite_master WHERE type='table' AND name='spec_clarification_post'`).Scan(&postRootBefore); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.db.ExecContext(ctx, `DROP TABLE schema_migrations`); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv(legacyAckEnv, "0025_owner_links_page.sql")
+	if err := s.Migrate(ctx); err != nil {
+		t.Fatalf("legacy backfill refused: %v", err)
+	}
+	body, err := migrationFS.ReadFile("migrations/0082_c5_delivery_archive.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
+	sum := sha256.Sum256(body)
+	var digest string
+	if err := s.db.QueryRowContext(ctx, `SELECT digest FROM schema_migrations WHERE version='0082_c5_delivery_archive.sql'`).Scan(&digest); err != nil {
+		t.Fatalf("0082 not backfilled: %v", err)
+	}
+	if digest != hex.EncodeToString(sum[:]) {
+		t.Fatalf("0082 digest mismatch: %s", digest)
+	}
+	var postRootAfter int64
+	if err := s.db.QueryRowContext(ctx, `SELECT rootpage FROM sqlite_master WHERE type='table' AND name='spec_clarification_post'`).Scan(&postRootAfter); err != nil {
+		t.Fatal(err)
+	}
+	if postRootAfter != postRootBefore {
+		t.Fatal("0066 was replayed on a legacy DB (table rebuilt) instead of verified backfill")
+	}
+	var state string
+	if err := s.db.QueryRowContext(ctx, `SELECT state FROM session_delivery WHERE id='dw-dlv_ledger_marker'`).Scan(&state); err != nil || state != "admission_unknown" {
+		t.Fatalf("marker row touched: %q %v", state, err)
+	}
+}
+
+// C5：0082 半迁移（五列缺一）的丢账旧库必须拒启动，不得补账、不得重放。
+func TestMigrationLedger_LegacyPartial0082Refuses(t *testing.T) {
+	ctx := context.Background()
+	s := openMigrated(t, filepath.Join(t.TempDir(), "legacy-partial0082.db"))
+	defer s.Close()
+	if _, err := s.db.ExecContext(ctx, `DROP TABLE schema_migrations`); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.db.ExecContext(ctx, `ALTER TABLE session_delivery DROP COLUMN archive_batch`); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv(legacyAckEnv, "0025_owner_links_page.sql")
+	err := s.Migrate(ctx)
+	if err == nil || !strings.Contains(err.Error(), "0082_c5_delivery_archive.sql") || !strings.Contains(err.Error(), "半迁移") {
+		t.Fatalf("partial 0082 must refuse startup: %v", err)
+	}
+	var n int
+	if err := s.db.QueryRowContext(ctx, `SELECT count(*) FROM schema_migrations WHERE version='0082_c5_delivery_archive.sql'`).Scan(&n); err != nil || n != 0 {
+		t.Fatal("partial 0082 backfilled", n, err)
 	}
 }

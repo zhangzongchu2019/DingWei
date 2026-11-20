@@ -1,0 +1,92 @@
+=== RUN   TestDeliveryArchivePredicateMarkersAndBoundaries
+--- PASS: TestDeliveryArchivePredicateMarkersAndBoundaries (0.42s)
+=== RUN   TestDeliveryArchiveBatchLimit
+--- PASS: TestDeliveryArchiveBatchLimit (0.54s)
+=== RUN   TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat
+--- PASS: TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat (0.44s)
+=== RUN   TestDeliveryArchiveMigrationLedgerAndIdempotence
+--- PASS: TestDeliveryArchiveMigrationLedgerAndIdempotence (0.28s)
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/whole_second_cutoff_later_fractional_row
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/fractional_cutoff_earlier_whole_second_row
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/trailing_zero_omission_row_1ns_later
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/trailing_zero_omission_row_1ns_earlier
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/strict_equality_whole_second
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/strict_equality_fractional
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/row_1ns_before_cutoff
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/row_1ns_after_cutoff
+--- PASS: TestDeliveryArchiveCutoffNanosecondPrecision (3.06s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/whole_second_cutoff_later_fractional_row (0.44s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/fractional_cutoff_earlier_whole_second_row (0.45s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/trailing_zero_omission_row_1ns_later (0.38s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/trailing_zero_omission_row_1ns_earlier (0.28s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/strict_equality_whole_second (0.45s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/strict_equality_fractional (0.29s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/row_1ns_before_cutoff (0.29s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/row_1ns_after_cutoff (0.48s)
+=== RUN   TestDeliveryArchiveCutoffTimeOrderingAndBatchLimit
+--- PASS: TestDeliveryArchiveCutoffTimeOrderingAndBatchLimit (0.43s)
+=== RUN   TestDeliveryArchiveCutoffMalformedTimestampFailClosed
+--- PASS: TestDeliveryArchiveCutoffMalformedTimestampFailClosed (0.33s)
+=== RUN   TestDeliveryArchivePredicateMarkersAndBoundaries
+--- PASS: TestDeliveryArchivePredicateMarkersAndBoundaries (0.29s)
+=== RUN   TestDeliveryArchiveBatchLimit
+--- PASS: TestDeliveryArchiveBatchLimit (0.71s)
+=== RUN   TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat
+--- PASS: TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat (0.46s)
+=== RUN   TestDeliveryArchiveMigrationLedgerAndIdempotence
+--- PASS: TestDeliveryArchiveMigrationLedgerAndIdempotence (0.30s)
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/whole_second_cutoff_later_fractional_row
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/fractional_cutoff_earlier_whole_second_row
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/trailing_zero_omission_row_1ns_later
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/trailing_zero_omission_row_1ns_earlier
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/strict_equality_whole_second
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/strict_equality_fractional
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/row_1ns_before_cutoff
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/row_1ns_after_cutoff
+--- PASS: TestDeliveryArchiveCutoffNanosecondPrecision (3.06s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/whole_second_cutoff_later_fractional_row (0.31s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/fractional_cutoff_earlier_whole_second_row (0.49s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/trailing_zero_omission_row_1ns_later (0.28s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/trailing_zero_omission_row_1ns_earlier (0.44s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/strict_equality_whole_second (0.30s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/strict_equality_fractional (0.47s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/row_1ns_before_cutoff (0.28s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/row_1ns_after_cutoff (0.49s)
+=== RUN   TestDeliveryArchiveCutoffTimeOrderingAndBatchLimit
+--- PASS: TestDeliveryArchiveCutoffTimeOrderingAndBatchLimit (0.46s)
+=== RUN   TestDeliveryArchiveCutoffMalformedTimestampFailClosed
+--- PASS: TestDeliveryArchiveCutoffMalformedTimestampFailClosed (0.45s)
+=== RUN   TestDeliveryArchivePredicateMarkersAndBoundaries
+--- PASS: TestDeliveryArchivePredicateMarkersAndBoundaries (0.26s)
+=== RUN   TestDeliveryArchiveBatchLimit
+--- PASS: TestDeliveryArchiveBatchLimit (0.55s)
+=== RUN   TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat
+--- PASS: TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat (0.33s)
+=== RUN   TestDeliveryArchiveMigrationLedgerAndIdempotence
+--- PASS: TestDeliveryArchiveMigrationLedgerAndIdempotence (0.29s)
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/whole_second_cutoff_later_fractional_row
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/fractional_cutoff_earlier_whole_second_row
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/trailing_zero_omission_row_1ns_later
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/trailing_zero_omission_row_1ns_earlier
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/strict_equality_whole_second
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/strict_equality_fractional
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/row_1ns_before_cutoff
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/row_1ns_after_cutoff
+--- PASS: TestDeliveryArchiveCutoffNanosecondPrecision (3.08s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/whole_second_cutoff_later_fractional_row (0.44s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/fractional_cutoff_earlier_whole_second_row (0.29s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/trailing_zero_omission_row_1ns_later (0.47s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/trailing_zero_omission_row_1ns_earlier (0.27s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/strict_equality_whole_second (0.43s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/strict_equality_fractional (0.44s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/row_1ns_before_cutoff (0.27s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/row_1ns_after_cutoff (0.46s)
+=== RUN   TestDeliveryArchiveCutoffTimeOrderingAndBatchLimit
+--- PASS: TestDeliveryArchiveCutoffTimeOrderingAndBatchLimit (0.27s)
+=== RUN   TestDeliveryArchiveCutoffMalformedTimestampFailClosed
+--- PASS: TestDeliveryArchiveCutoffMalformedTimestampFailClosed (0.28s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/store	16.320s

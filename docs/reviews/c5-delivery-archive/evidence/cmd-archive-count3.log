@@ -1,0 +1,26 @@
+=== RUN   TestDeliveryArchiveRequiresOperator
+--- PASS: TestDeliveryArchiveRequiresOperator (0.28s)
+=== RUN   TestDeliveryArchiveEligibilityAndSourceVerification
+--- PASS: TestDeliveryArchiveEligibilityAndSourceVerification (0.89s)
+=== RUN   TestDeliveryArchiveDryRunApplyGuardAndIdempotence
+--- PASS: TestDeliveryArchiveDryRunApplyGuardAndIdempotence (0.34s)
+=== RUN   TestDeliveryArchiveOpsHostRecordSource
+--- PASS: TestDeliveryArchiveOpsHostRecordSource (0.30s)
+=== RUN   TestDeliveryArchiveRequiresOperator
+--- PASS: TestDeliveryArchiveRequiresOperator (0.27s)
+=== RUN   TestDeliveryArchiveEligibilityAndSourceVerification
+--- PASS: TestDeliveryArchiveEligibilityAndSourceVerification (0.93s)
+=== RUN   TestDeliveryArchiveDryRunApplyGuardAndIdempotence
+--- PASS: TestDeliveryArchiveDryRunApplyGuardAndIdempotence (0.32s)
+=== RUN   TestDeliveryArchiveOpsHostRecordSource
+--- PASS: TestDeliveryArchiveOpsHostRecordSource (0.30s)
+=== RUN   TestDeliveryArchiveRequiresOperator
+--- PASS: TestDeliveryArchiveRequiresOperator (0.27s)
+=== RUN   TestDeliveryArchiveEligibilityAndSourceVerification
+--- PASS: TestDeliveryArchiveEligibilityAndSourceVerification (0.86s)
+=== RUN   TestDeliveryArchiveDryRunApplyGuardAndIdempotence
+--- PASS: TestDeliveryArchiveDryRunApplyGuardAndIdempotence (0.30s)
+=== RUN   TestDeliveryArchiveOpsHostRecordSource
+--- PASS: TestDeliveryArchiveOpsHostRecordSource (0.28s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/cmd/workpulse	5.398s

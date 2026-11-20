@@ -1,0 +1,14 @@
+[
+ {
+  "profile": "claude",
+  "test": "test_dispatch_lifecycle.AdmissionDeadlineRaceTest.test_admission_committed_before_deadline_wins",
+  "reds": 2,
+  "runs": 20
+ },
+ {
+  "profile": "codex",
+  "test": "test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two",
+  "reds": 20,
+  "runs": 20
+ }
+]

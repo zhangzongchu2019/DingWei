@@ -1,0 +1,232 @@
+=== two-anchor x20 (helper bytes identical: git diff 5248e813 -- tools/sessionhelper empty) === 2026-11-20T07:32:08Z
+profile=claude test=test_dispatch_lifecycle.AdmissionDeadlineRaceTest.test_admission_committed_before_deadline_wins
+--- run 1 rc=0 ---
+[driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> accepted (isReplay ack, turn=original)
+[delivery] done id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa source=fixture (isReplay ack, turn=original)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.429s
+
+OK
+
+--- run 2 rc=0 ---
+[driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> accepted (isReplay ack, turn=original)
+[delivery] done id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa source=fixture (isReplay ack, turn=original)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.426s
+
+OK
+
+--- run 3 rc=0 ---
+[driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> accepted (isReplay ack, turn=original)
+[delivery] done id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa source=fixture (isReplay ack, turn=original)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.495s
+
+OK
+
+--- run 4 rc=0 ---
+[driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> accepted (isReplay ack, turn=original)
+[delivery] done id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa source=fixture (isReplay ack, turn=original)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.474s
+
+OK
+
+--- run 5 rc=0 ---
+[driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> accepted (isReplay ack, turn=original)
+[delivery] done id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa source=fixture (isReplay ack, turn=original)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.468s
+
+OK
+
+--- run 6 rc=0 ---
+[driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> accepted (isReplay ack, turn=original)
+[delivery] done id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa source=fixture (isReplay ack, turn=original)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.522s
+
+OK
+
+--- run 7 rc=0 ---
+[driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> accepted (isReplay ack, turn=original)
+[delivery] done id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa source=fixture (isReplay ack, turn=original)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.621s
+
+OK
+
+--- run 8 rc=0 ---
+[driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> accepted (isReplay ack, turn=original)
+[delivery] done id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa source=fixture (isReplay ack, turn=original)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.529s
+
+OK
+
+--- run 9 rc=0 ---
+[driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> accepted (isReplay ack, turn=original)
+[delivery] done id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa source=fixture (isReplay ack, turn=original)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.584s
+
+OK
+
+--- run 10 rc=0 ---
+[driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> accepted (isReplay ack, turn=original)
+[delivery] done id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa source=fixture (isReplay ack, turn=original)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.507s
+
+OK
+
+--- run 11 rc=0 ---
+[driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> accepted (isReplay ack, turn=original)
+[delivery] done id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa source=fixture (isReplay ack, turn=original)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.475s
+
+OK
+
+--- run 12 rc=0 ---
+[driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> accepted (isReplay ack, turn=original)
+[delivery] done id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa source=fixture (isReplay ack, turn=original)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.514s
+
+OK
+
+--- run 13 rc=0 ---
+[driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> accepted (isReplay ack, turn=original)
+[delivery] done id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa source=fixture (isReplay ack, turn=original)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.556s
+
+OK
+
+--- run 14 rc=0 ---
+[driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> accepted (isReplay ack, turn=original)
+[delivery] done id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa source=fixture (isReplay ack, turn=original)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.665s
+
+OK
+
+--- run 15 rc=0 ---
+[driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> accepted (isReplay ack, turn=original)
+[delivery] done id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa source=fixture (isReplay ack, turn=original)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.554s
+
+OK
+
+--- run 16 rc=1 ---
+[delivery][LATE_ACCEPTED] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; accepted-only cannot reopen admission
+[driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> accepted (isReplay ack, turn=original)
+[delivery][LATE_ACCEPTED] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; accepted-only cannot reopen admission
+[delivery][LATE_ACCEPTED] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; accepted-only cannot reopen admission
+[delivery][ALERT][TIMEOUT] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa admission_timeout; admission/terminal not assumed; no automatic replay
+[delivery][RECOVERED] CLI transport replaced; prior unknown delivery is not replayed
+F
+======================================================================
+FAIL: test_admission_committed_before_deadline_wins (test_dispatch_lifecycle.AdmissionDeadlineRaceTest.test_admission_committed_before_deadline_wins)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_dispatch_lifecycle.py", line 727, in test_admission_committed_before_deadline_wins
+    def test_admission_committed_before_deadline_wins(self):self.exercise_order('early_admitted')
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_dispatch_lifecycle.py", line 710, in exercise_order
+    self.assertEqual(phases,['queued','injected','processed'],'截止前admitted不得再产生admission unknown')
+AssertionError: Lists differ: ['queued', 'admission_unknown'] != ['queued', 'injected', 'processed']
+
+First differing element 1:
+'admission_unknown'
+'injected'
+
+Second list contains 1 additional elements.
+First extra element 2:
+'processed'
+
+- ['queued', 'admission_unknown']
++ ['queued', 'injected', 'processed'] : 截止前admitted不得再产生admission unknown
+
+----------------------------------------------------------------------
+Ran 1 test in 3.293s
+
+FAILED (failures=1)
+
+--- run 17 rc=1 ---
+[delivery][LATE_ACCEPTED] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; accepted-only cannot reopen admission
+[delivery][ALERT][TIMEOUT] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa admission_timeout; admission/terminal not assumed; no automatic replay
+[delivery][RECOVERED] CLI transport replaced; prior unknown delivery is not replayed
+F
+======================================================================
+FAIL: test_admission_committed_before_deadline_wins (test_dispatch_lifecycle.AdmissionDeadlineRaceTest.test_admission_committed_before_deadline_wins)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_dispatch_lifecycle.py", line 727, in test_admission_committed_before_deadline_wins
+    def test_admission_committed_before_deadline_wins(self):self.exercise_order('early_admitted')
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/wt-c5-archive/tools/sessionhelper/tests/test_dispatch_lifecycle.py", line 710, in exercise_order
+    self.assertEqual(phases,['queued','injected','processed'],'截止前admitted不得再产生admission unknown')
+AssertionError: Lists differ: ['queued', 'admission_unknown'] != ['queued', 'injected', 'processed']
+
+First differing element 1:
+'admission_unknown'
+'injected'
+
+Second list contains 1 additional elements.
+First extra element 2:
+'processed'
+
+- ['queued', 'admission_unknown']
++ ['queued', 'injected', 'processed'] : 截止前admitted不得再产生admission unknown
+
+----------------------------------------------------------------------
+Ran 1 test in 0.340s
+
+FAILED (failures=1)
+
+--- run 18 rc=0 ---
+[driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> accepted (isReplay ack, turn=original)
+[delivery] done id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa source=fixture (isReplay ack, turn=original)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.567s
+
+OK
+
+--- run 19 rc=0 ---
+[driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> accepted (isReplay ack, turn=original)
+[delivery] done id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa source=fixture (isReplay ack, turn=original)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.682s
+
+OK
+
+--- run 20 rc=0 ---
+[driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> accepted (isReplay ack, turn=original)
+[delivery] done id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa source=fixture (isReplay ack, turn=original)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.502s
+
+OK
+
+REDS=2/20

@@ -65,6 +65,7 @@ SUITES = (
     ("renderer_t086_empty_ring_e2e", "node", ROOT / "view-service/renderer-t086-empty-ring-e2e-regression.js"),
     ("renderer_replay_seq", "node", ROOT / "view-service/renderer-replay-seq-regression.js"),
     ("renderer_offturn_fold", "node", ROOT / "view-service/renderer-offturn-fold-regression.js"),
+    ("renderer_delivery_archive", "node", ROOT / "view-service/renderer-delivery-archive-regression.js"),
     ("renderer_upload_ticket_timeout", "node", ROOT / "view-service/renderer-upload-ticket-timeout-regression.js"),
     ("renderer_flood_stress", "node", ROOT / "view-service/renderer-flood-stress-regression.js"),
     ("renderer_cli_view", "node", ROOT / "view-service/renderer-cli-view-regression.js"),
@@ -97,6 +98,7 @@ OVERRIDE_ENV_NAMES = (
     "MOBILE_SHOT_DIR",  # console_mobile: optional screenshot output dir (S-R62-MOBILE delivery evidence)
     "CLI_VIEW_SHOT_DIR",  # renderer_cli_view: optional screenshot output dir (S-R62-CLI-VIEW-B prototype evidence)
     "MUTATION",  # console_quota／console_platform_admin：env 形式的删保护刀开关（S-R62-MOBILE M2 登记）
+    "MUTATE_DELIVERY_ARCHIVE",  # renderer_delivery_archive：S-C5-ARCHIVE 渲染器删保护刀（drop-archived-stage）
     "MUTATE_HISTORY_EVENT_OBJECT",  # history_event_object: one-cut negative control
     "MUTATE_HISTORY_SSE_INPUT_BUFFER",  # history_event_object: remove initial SSE buffering for the replay regression
     "MUTATE_HISTORY_INPUT_RECEIVED_AT",  # history_event_object: remove the received_at fallback for history inputs without ts

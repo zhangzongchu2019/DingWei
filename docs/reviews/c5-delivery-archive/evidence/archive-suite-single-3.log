@@ -1,0 +1,4 @@
+  PASS G1 unknown baseline lists both deliveries
+  PASS G2 reconnect replay shows archived terminal, excludes unknown, no retry
+  PASS G3 refresh full replay is stable and does not duplicate
+  PASS G4 archived entry carries no untrack affordance in unknown details
