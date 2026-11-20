@@ -1,0 +1,101 @@
+[
+ {
+  "knife": "K1",
+  "note": "删 created_at<cutoff 范围条件（恒真）⇒ 边界/截止后行被归档",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K2",
+  "note": "删 state IN 三态范围（恒真）⇒ 范围外状态被归档",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K3",
+  "note": "删状态栏归档∩unknown 扣减",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K4",
+  "note": "删回放出口归档改写（直接返回原回放）",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K5",
+  "note": "归档改置 queued ⇒ 可被 claim",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K6",
+  "note": "last_error 改 'delivery_expired'（入追溯 allowlist）⇒ 追溯通知入队",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K7",
+  "note": "删 --operator 必填校验",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K8",
+  "note": "删升级资格门（version 校验）⇒ 未升级席被归档",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K10",
+  "note": "allowlist 误含 archived_pre_upgrade ⇒ N-6 不通知类钉值红",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K11",
+  "note": "0068 分支恢复无条件清 legacy（补账也清）⇒ 丢账旧库重放 0082 撞 duplicate column",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ },
+ {
+  "knife": "K12",
+  "note": "删 0066 legacy 签名核验（恒假）⇒ 丢账旧库重建表＋清 legacy 重放 0082",
+  "build_rc": 0,
+  "red_rc": 1,
+  "sha_ok": true,
+  "green_rc": 0,
+  "verdict": "OK"
+ }
+]
