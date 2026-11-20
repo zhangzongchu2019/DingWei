@@ -60,3 +60,11 @@ K1～K6 于完整树首跑；K7～K14 于完整树重跑（K7 的 `git rm` 曾�
 | K17 | sort.Strings(codes) 换恒假比较器 sort.Slice（＝候选优先级锁序，删固定升序锁序） | TestDedupCrossingReuseLocksAGsInCanonicalOrder | build=0／red=1／sha_ok=True／green=0 ⇒ OK（evidence/rework-f3/knife-K17.log） |
 
 披露（F3）：K16 红在 DEDUP_DISSOLVED_GROUP_REUSED_AFTER_SEAT_ROW_WAIT（业务断言）；K17 红在 DEDUP_AG_LOCK_ORDER_NOT_CANONICAL（FOR UPDATE NOWAIT 探针证较大 AG 被先持）。修前（bd83e726 原 service.go）解散格业务红、锁序格等待超时红（原代码无 AG 锁语句），分列不混计；锁序格判别力由 K17 业务红证明。两刀还原 SHA 逐字节核同、还原绿。
+
+## F4 返工刀表（2026-11-20，1 把，evidence/rework-f4/knife-K*.log）
+
+| 刀 | 变异 | 判别格 | 读数 |
+| --- | --- | --- | --- |
+| K18 | 删全部候选 AG 锁取得后的 now=s.now() 重采样（判定钟回到 AG 锁前，F2 席位锁后采样保留） | TestReviewDedupGroupExpiresWhileWaitingForFreshAGLock | build=0／red=1／sha_ok=True／green=0 ⇒ OK（evidence/rework-f4/knife-K18.log） |
+
+披露（F4）：K18 红在 DEDUP_EXPIRED_GROUP_REUSED_AFTER_FRESH_AG_LOCK_WAIT（业务断言）；修前（b5a276e2 原 service.go）同格同文案业务红。还原 SHA 逐字节核同、还原绿。232／复用分支两处采样改齐不另设刀（只影响新枚有效期起点、无复用判定变化），由聚焦 count3 全族覆盖。

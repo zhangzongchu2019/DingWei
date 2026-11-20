@@ -168,3 +168,41 @@
 - 修前锁序格红为等待超时红而非断言红（原代码无 AG 锁语句），与解散格的业务红分列，不混计。
 - F3 只改 pairedReuseCandidate 与其新 helper；unpaired／手选恢复两路不经候选 AG JOIN，不受影响（聚焦 count3 含 G1／G12／G21／G24／G25 全族复核）。
 - 39 件证据补件（885a9141）与本节分提交；.gitignore 第 44 行 *.log 挡日志，本节 evidence/rework-f3 各 .log 亦 git add -f 原样入 Git。
+
+## F4 返工（2026-11-20，coder56 CHECKPOINT-F4＋组长 08:4xZ REWORK 令；检查点 2026-11-21T06:00Z）
+
+### F4〇 依据与锚
+- 缺陷出处：review/coder56solzzc/dedup-a-review-20261120 tip 8316c4074e8df8f56d81e48da01de4d8b73c204f 之 CHECKPOINT-F4：F3 在候选席位锁后采样 now（约 496 行），其后才对全部候选 AG 加 FOR UPDATE（约 552 行）；AG 锁等待期间组到期，仍用等待前 now 判未到期而复用过期配对，违 ESD-002 未到期总契约（ESD-S022 枚举遗漏不放宽总契约）。复核真实 PG 探针 count3 三红 DEDUP_EXPIRED_GROUP_REUSED_AFTER_FRESH_AG_LOCK_WAIT；因果对照（仅挪采样到全部 AG 锁后）count3 三绿。F3 两格／K16／K17／锁序披露／FOR UPDATE 理由复核方均已认可，不继续记红。
+- 返工基：b5a276e27（F3 冻结 tip）。本节产品／测试提交只追加，旧锚不动。
+
+### F4一 修复与采样点审计（组长令逐处一行）
+- 核心修复（最小改）：pairedReuseCandidate 在全部候选 AG 锁取得（states 建全）后、重判循环前补一次 now=s.now()；锁／固定升序／新鲜 AG 值／谓词全不变。
+- 144／151：已合规——144 为事务前初样，151 在主体 advisory 锁后重采样（F2），判定钟以锁后值为准。
+- 294：已合规——load 在 FOR UPDATE OF t,s,a,u 锁等待结束后采样（既有注释钉死）。
+- 346／367：已合规——Authenticate 346 事务前初样由 load 锁后重采样覆盖；组分支经 RecheckGroup（AG FOR UPDATE）后 current() 重采样；else 分支 367 在 load 锁后，token 行已为本事务持有、UPDATE 无新锁等待。
+- 393：已合规——Recheck→authTx：load 锁后重采样，RecheckGroup AG 锁后 current() 再重采样，判定钟在最后一把锁后。
+- 400：已合规——Revoke 纯时间戳写（revoked_at），无到期判定、无复活面。
+- 583 current()：已合规——契约即锁／消费者调用后重取时钟，expiry 整点先拒绝。
+- 232 create() 属主行 FOR UPDATE：已改——锁后重采样 now 并重算 seat.ExpiresAt（新枚有效期起点原在锁前采样；方向保守只会缩短新枚有效期、无复活面，按令统一为最后一把锁后采样）。
+- 复用两分支（unpaired／paired 候选返回 found 后、applyReuseTokenPolicy 前）：已改——重采样 now，新枚 expires_at／last_auth_at 与审计用锁后钟（候选席位／AG 行锁均已取得）。
+- 496：保留 F2 席位锁后采样；F4 在其后（全部 AG 锁取得后）再加一次重采样，即核心修复。
+- 另核：hasOrdinaryTx 只读无锁；seen() 纯时间戳 UPDATE；均无判定钟问题。
+
+### F4二 常驻格与判别力（真 PG strict，-p 1）
+- TestReviewDedupGroupExpiresWhileWaitingForFreshAGLock：复核探针原样收为常驻格，断言逐字不变（仅更正其遗留 F3 注释头为 F4 文案）；真实持锁事务只 SELECT AG FOR UPDATE 不写、正常 IssueToken 进入、pg_stat_activity 实观测新 AG SELECT 的 Lock 等待、等待中测试钟跨 expiry 并断言已越过、释放后断言新席 ID≠旧且不绑原 AG。失败文案 DEDUP_EXPIRED_GROUP_REUSED_AFTER_FRESH_AG_LOCK_WAIT。
+- 修前红（b5a276e2 原 service.go 换入）：业务断言红（evidence/rework-f4/f4-cell-prefix-red.log）；修后单跑 PASS（f4-cell-fixed-single.log）；还原修复版 SHA 逐字节核同。
+- 刀 K18（删 AG 锁后重采样＝判定钟回到锁前）：build=0／red=1（token 命中）／sha_ok=True／green=0 ⇒ OK（evidence/rework-f4/knife-K18.log）。
+
+### F4三 门读数（SOURCE_COMMIT＝本节产品提交；工作树门 focused-head=b5a276e270b5cdd172e643370010f9e3f42489be＋focused-source-sha.txt／-r2 钉源；round1 2026-11-20T08:50:59Z～09:12:05Z（F2／F3 沿用）＋round2 09:25:33Z～09:39:28Z（F1 重跑）；env -i＋HUB_TEST_PG_STRICT=1，-p 1）
+- F1 extseat 聚焦 count3（TestDedup｜TestReview｜GROUPS 两冻结格，含 F4 新格）：round1 rc=1（唯一 FAIL＝常驻格第 1 轮起库阶段环境红，见 F4四 披露与 ENV-RED-round1-note.md；同格第 2／3 轮 PASS 12.36／12.90s；顶层 107 PASS／1 FAIL／0 SKIP，含子项 131 PASS／1 FAIL／0 SKIP；evidence/rework-f4/focused-extseat-count3.log 原样归档）；代码零改动＋死 socket 清理后 round2 整体重跑同口径 **rc=0**：顶层 108 PASS／0 FAIL／0 SKIP，含子项 132 PASS／0 FAIL／0 SKIP，835.768s（evidence/rework-f4/focused-extseat-count3-r2.log）。
+- F2 extshared 整包 count1 rc=0：顶层 11 PASS／0 FAIL／0 SKIP，含子项 11 PASS／0 FAIL／0 SKIP，0.009s（evidence/rework-f4/extshared-count1.log）。
+- F3 focused race（TestDedup｜TestReview，-race count1）rc=0：DATA RACE=0，顶层 34 PASS／0 FAIL／0 SKIP，242.823s（evidence/rework-f4/focused-race.log）。
+- openspec strict：change extseat-dedup-a rc0；--all 51 passed 0 failed（evidence/rework-f4/openspec-strict-change-f4.log／openspec-strict-all-f4.log）。
+- 全新克隆 VERIFY：【FRESH-VERIFY】
+- 长门归复核方在新锚一次跑（组长令），本源不冒称长门 PASS。
+
+### F4四 披露
+- 232 与复用分支两处「已改」只移动新枚有效期起点的采样时刻，不改锁、不改谓词、不改代际语义；原方向保守（锁等待只会使新枚有效期变短、无复活面），改齐后亦消除「长锁等待致新枚出生即过期」的可用性边角。
+- 探针注释头更正不涉断言；探针不覆盖跨 tenant／HTTP 角色鉴权，证实的是签发复用了过期配对身份／组（沿复核方口径）。
+- F4 只改 service.go 采样位置；F3 两格与 K16／K17 语义不受影响（聚焦 count3 全族同跑复核）。
+- F1 round1 环境红（非业务红）：pgtest 随机端口 41423 撞 stale socket——lock 件逐字指向本席 R60 复核隔离 TMPDIR r60rev1 泄漏的 pgtest postmaster 孤儿（PID 551854，start 2026-11-17T01:27:23Z），ps 核死（非僵尸）；另 42503（PID 106366，rv8，2026-11-14T08:45:07Z）亦本席死孤儿。容器 PID 1 不收孤儿 ⇒ 与旧平台 pgtest-reap 残留家族同类；本单不修 pgtest 本体，是否另单由组长裁。处置：留证 ENV-RED-round1-note.md；unlink 两组死 socket（前 2 组／后空，未动任何存活进程）；失败轮 RUNTIME／LOGDIR 核查时已被同 run 后续用例清扫（全文在 gate log）；代码零改动（service.go 等 sha 与 round1 逐字同）；F1 round2 重跑 rc=0，F2／F3 沿用 round1（同 HEAD 同源码）。

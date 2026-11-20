@@ -1,0 +1,16 @@
+knife=K18 name=resample-moved-back-before-AG-locks cell=TestReviewDedupGroupExpiresWhileWaitingForFreshAGLock expect_token=DEDUP_EXPIRED_GROUP_REUSED_AFTER_FRESH_AG_LOCK_WAIT
+baseline_sha256=4c5fe3144b7b186fddd65deed19058507deb842a6c0fd594ec5b1a6a42f61b57
+mutation_count=1
+compile_rc=0
+mutated_test_rc=1 token_hit=True
+restore_sha_ok=True
+restored_test_rc=0
+RESULT=OK
+
+=== mutated run tail ===
+=== RUN   TestReviewDedupGroupExpiresWhileWaitingForFreshAGLock
+    dedup_f4_pg_test.go:76: DEDUP_EXPIRED_GROUP_REUSED_AFTER_FRESH_AG_LOCK_WAIT
+--- FAIL: TestReviewDedupGroupExpiresWhileWaitingForFreshAGLock (11.59s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	11.601s
+FAIL

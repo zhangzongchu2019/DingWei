@@ -3,8 +3,8 @@
   "branch": "qwen38mvb4/extseat-dedup-a",
   "baseline": "5248e813a11443f1f0a2948508337fd1e6ee5eec",
   "design_freeze": "09cabc5d4f9eb9fe3c1e17a1eaf85cf6d0cf4d16",
-  "product_commit": "e59820bed7a92fa63f167d6e2057910683ca59d8",
-  "test_commit": "d5974fc89e3da21fbb13464395f9f006a36bd107",
+  "product_commit": "5e25229a752b73be66de7ef9d85bd13a5c3b5a51",
+  "test_commit": "0ea2bbce9db042694f31c3b29290669296bf3fe8",
   "test_stabilize_commit": "13bcb49ce858c338f8e02e3936e17b831a4fe747",
   "products": [
     {
@@ -13,7 +13,7 @@
     },
     {
       "path": "internal/extseat/service.go",
-      "sha256": "1efb245f827f1b91fe748758dae78f46aa7ff5905e02d5a56e53b6b0813cc801"
+      "sha256": "4c5fe3144b7b186fddd65deed19058507deb842a6c0fd594ec5b1a6a42f61b57"
     },
     {
       "path": "internal/extwire/issuer.go",
@@ -80,6 +80,10 @@
     {
       "path": "internal/extseat/dedup_f3_lockorder_pg_test.go",
       "sha256": "f7c678f21649816840502cc2bf339753ac7610c0265ce9253f0776d34e7ce90f"
+    },
+    {
+      "path": "internal/extseat/dedup_f4_pg_test.go",
+      "sha256": "d8a6cc1be0e9b1d5e8e23273da001bafea1d585415d97a2e84dae3fa991b24f4"
     }
   ],
   "bing_delivery": {
@@ -121,5 +125,19 @@
     ],
     "spec": "ESD-S024",
     "basis": "coder56 CHECKPOINT-F3 009118fe; leader 2026-11-20T07:5xZ dw-dlv_6ee45cd2 two addenda (canonical AG lock order + crossing cell; FOR UPDATE vs FOR SHARE rationale)"
+  },
+  "f4_rework": {
+    "product": "5e25229a752b73be66de7ef9d85bd13a5c3b5a51",
+    "test": "0ea2bbce9db042694f31c3b29290669296bf3fe8",
+    "openspec": "eddcf849553c1cc32588c8f7077cab249cea5496",
+    "prior_product": "e59820bed7a92fa63f167d6e2057910683ca59d8",
+    "cells": [
+      "TestReviewDedupGroupExpiresWhileWaitingForFreshAGLock"
+    ],
+    "knives": [
+      "K18"
+    ],
+    "spec": "ESD-S025",
+    "basis": "coder56 CHECKPOINT-F4 8316c407; leader 2026-11-20T08:4xZ REWORK dw-dlv_fb2a829b (post-AG-lock resample + sampling-point audit + permanent probe cell/K18 + F3-equivalent focused gates + fresh-clone VERIFY)"
   }
 }

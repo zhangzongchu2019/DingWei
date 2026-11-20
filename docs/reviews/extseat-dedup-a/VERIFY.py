@@ -91,9 +91,16 @@ def main():
         summ = json.load(sf)
     if len(summ) != 2 or any(x["verdict"] != "OK" for x in summ):
         fail("rework-f3 knife summary bad")
+    f4_knives = [rel for rel in listed if rel.startswith("evidence/rework-f4/knife-K") and rel.endswith(".log")]
+    if len(f4_knives) != 1:
+        fail("expected 1 rework-f4 knife log, found %d" % len(f4_knives))
+    with open(os.path.join(HERE, "evidence/rework-f4/f4-knives-summary.json"), encoding="utf-8") as sf:
+        summ = json.load(sf)
+    if len(summ) != 1 or any(x["verdict"] != "OK" for x in summ):
+        fail("rework-f4 knife summary bad")
     print(
-        "VERIFY_OK head=%s products=%d tests=%d raw_files=%d mutations=%d rework_mutations=%d f3_mutations=%d scope_changed=%d"
-        % (head, counts["products"], counts["tests"], len(listed), len(knives), len(rework_knives), len(f3_knives), len(changed))
+        "VERIFY_OK head=%s products=%d tests=%d raw_files=%d mutations=%d rework_mutations=%d f3_mutations=%d f4_mutations=%d scope_changed=%d"
+        % (head, counts["products"], counts["tests"], len(listed), len(knives), len(rework_knives), len(f3_knives), len(f4_knives), len(changed))
     )
 
 
