@@ -53,8 +53,8 @@ H='\*(sql\.(DB|Tx|Conn)|pgx\.(Conn|Tx)|pgxpool\.(Pool|Conn))'
 PAT_ESC_FUNC="^func (\([^)]+\) )?[A-Z][A-Za-z0-9_]*\([^)]*\)[^{]*$H"
 PAT_ESC_FIELD="^[[:space:]]+[A-Z][A-Za-z0-9_]*[[:space:]]+$H"
 
-_scan() { # _scan ROOT PATTERN  -> path:line:内容（已剥 root 前缀、已去 vendor）
-  grep -rnE "$2" --include=*.go "$1" 2>/dev/null | sed "s|^$1/||" | grep -v '^vendor/'
+_scan() { # _scan ROOT PATTERN  -> path:line:内容（已剥 root 前缀、已去 vendor 与本仓固定的上游依赖副本）
+  grep -rnE "$2" --include=*.go "$1" 2>/dev/null | sed "s|^$1/||" | grep -v '^vendor/' | grep -v '^third_party/modernc-sqlite/'
 }
 
 _drop_allowed() { # 从标准输入滤掉允许清单命中的行
@@ -244,6 +244,13 @@ selftest() {
     : > "$T/allow"; printf 'open 0\nescape 0\npending 0\nsystem 0\n' > "$T/base"
   }
   run() { check "$T/r" "$T/allow" "$T/base" 1; }
+
+  # 上游 SQLite 源码是独立模块的仓内副本；其内部 sql.Open 不属于应用包边界判据。
+  mk; mkdir -p "$T/r/third_party/modernc-sqlite"
+  printf 'package sqlite\n\nfunc Open() { _, _ = sql.Open("sqlite", "x") }\n' > "$T/r/third_party/modernc-sqlite/driver.go"
+  run; [ $? -eq 0 ] && [ "$CUR_open" -eq 0 ] \
+    && ok "排除固定上游 SQLite 模块副本，不计其内部建库调用" \
+    || bad "上游 SQLite 模块副本误计入应用边界（open=$CUR_open）"
 
   # ① 干净树两条判据都判 0 —— 闸若恒报违例，后面全部不算数
   mk; run
