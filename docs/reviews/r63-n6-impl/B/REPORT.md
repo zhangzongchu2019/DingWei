@@ -213,3 +213,8 @@ The round-05 output event carries timestamp `2026-11-20T04:24:34.279105296Z` (co
 The full browser regression runner completed against source commit `c60e0eaa5364e379350b679fb1526bc70e7e35e2`: **rc=0**, **56/56 suites passed**, **0 failed suites**, **901.640s** elapsed. The runner logs explicit assertion counters in four suites: 131 + 87 + 17 + 220 = **455 explicitly counted assertions**; all four reported zero failures. The runner does not emit one aggregate assertion count across suites that report checks in different formats, so 455 is the sum of explicit `assertions=` counters only.
 
 The raw runner log is `docs/reviews/r63-n6/evidence/m8-z3-c60e0eaa/browser-full-c60e0eaa.log`; SHA-256: `707bc1eb26c4d92f703fb6013f332ce822e9035ad34c74dfbff1b4f8b6b29548`. Its receipt is stored alongside it, and both files are included in `SHA256SUMS`.
+
+
+## N-6 temporary-directory evidence archive completion
+
+All top-level `.jsonl` files and the `.receipt` file present in `/tmp/n6-gates-c60e0eaa/` and `/tmp/n6-m8-reruns/` at archival time are now represented in `docs/reviews/r63-n6/evidence/m8-z3-c60e0eaa/` as compressed JSONL artifacts (the browser receipt remains uncompressed). This includes the store and cmd/workpulse gates, the five original rounds, rounds 6–7, the three targeted 30-run samples, focused green/red mutation logs, and the round-05 excerpt. SHA256SUMS covers all archived artifacts and verifies cleanly. Temporary worktree source files and fixture JSONL files inside old clone subdirectories are not part of the top-level N-6 run-output set.
