@@ -183,6 +183,52 @@ func (h *Hub) HelperUpdateCatalog(ctx context.Context, sha string) (*HelperUpdat
 	return nil, nil
 }
 
+// compareHelperUpdateVersions compares four decimal components without integer
+// overflow. Unknown versions remain unknown rather than becoming zero.
+func compareHelperUpdateVersions(left, right string) (int, bool) {
+	parse := func(v string) ([]string, bool) {
+		parts := strings.Split(strings.TrimSpace(v), ".")
+		if len(parts) != 4 {
+			return nil, false
+		}
+		for i, part := range parts {
+			if part == "" {
+				return nil, false
+			}
+			for _, ch := range part {
+				if ch < '0' || ch > '9' {
+					return nil, false
+				}
+			}
+			parts[i] = strings.TrimLeft(part, "0")
+			if parts[i] == "" {
+				parts[i] = "0"
+			}
+		}
+		return parts, true
+	}
+	a, aok := parse(left)
+	b, bok := parse(right)
+	if !aok || !bok {
+		return 0, false
+	}
+	for i := range a {
+		if len(a[i]) < len(b[i]) {
+			return -1, true
+		}
+		if len(a[i]) > len(b[i]) {
+			return 1, true
+		}
+		if a[i] < b[i] {
+			return -1, true
+		}
+		if a[i] > b[i] {
+			return 1, true
+		}
+	}
+	return 0, true
+}
+
 // ListHelperUpdateCatalogs exposes only valid, operator-registered releases;
 // callers never receive a route for creating arbitrary catalog URLs.
 func (h *Hub) ListHelperUpdateCatalogs(ctx context.Context) ([]HelperUpdateCatalog, error) {
@@ -378,7 +424,26 @@ func (h *Hub) IssueHelperUpdate(ctx context.Context, principalID, agentID, relea
 	keyID := AgentKeyID(ag.OwnerLC)
 	h.mu.Lock()
 	c := h.sessionClients[keyID][ag.NameLC()]
+	currentVersion := ""
+	if c != nil {
+		currentVersion = c.version
+	}
 	h.mu.Unlock()
+	if c == nil {
+		endpoints, err := h.Repo.ListSessionEndpoints(ctx)
+		if err != nil {
+			return nil, err
+		}
+		for _, endpoint := range endpoints {
+			if endpoint.KeyID == keyID && endpoint.SessionName == ag.NameLC() {
+				currentVersion = endpoint.Version
+				break
+			}
+		}
+	}
+	if cmp, known := compareHelperUpdateVersions(catalog.Version, currentVersion); known && cmp <= 0 {
+		return nil, fmt.Errorf("version_not_new")
+	}
 	// A connected legacy helper cannot safely consume this offer. It must first
 	// be bootstrapped manually; do not leave an offer for it to replay later.
 	if c != nil && !h.sessionSupportsHelperUpdate(c) {

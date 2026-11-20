@@ -1,0 +1,1 @@
+基线main03b248ba；既有helper-offer-idempotence的context/spec已读。位置：internal/m8/console_helper_updates.go排序及错误映射、helper_update.go下发、console_helper_updates.js显示；测试view-service/console-helper-update-regression.js已在浏览器总runner。派单明确要求Go／canonical／PG cmd整包及浏览器，不改变版本位。

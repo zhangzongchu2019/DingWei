@@ -1,0 +1,26 @@
+## ADDED Requirements
+
+### Requirement: HRO-001 数字目录排序
+Hub SHALL 按四段非负整数版本降序返回release目录；数值相同按SHA升序，JSON形状保持不变。
+
+#### Scenario: HRO-S001 数字与重复版本
+- **WHEN** 目录含末段9与41以及两个相同版本的不同SHA
+- **THEN** 41在9前，同版SHA升序，所有包都保留
+
+### Requirement: HRO-002 页面选择与状态
+Console MUST 默认选择最新目录项，刷新保留仍存在的所选项；所选版本不高于已知当前版本时禁用该行按钮与复选框并显示「已是该版本或更新」，选择变化立即重算。
+
+#### Scenario: HRO-S002 选择切换
+- **WHEN** 用户选择同版／旧版后再切到更新版并刷新
+- **THEN** 前者不能单选或批量下发，后者可操作，刷新保留选择
+
+### Requirement: HRO-003 服务端重复更新拒绝
+IssueHelperUpdate MUST 对已知当前版本不低于目标版本返回version_not_new，且不创建job或offered写入；未知当前版本保留旧行为。
+
+#### Scenario: HRO-S003 直接绕过页面
+- **WHEN** 已授权属主直接请求同版或旧版升级
+- **THEN** 明确拒绝且无新job、offered审计或升级控制帧
+
+#### Scenario: HRO-S004 未知版本
+- **WHEN** 当前席位版本为空或无法比较
+- **THEN** 沿用旧准入条件，不仅因未知版本新增拒绝
