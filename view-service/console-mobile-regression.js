@@ -15,12 +15,13 @@ const assert = require('assert');
 const fs = require('fs');
 const http = require('http');
 const path = require('path');
-const { chromium } = require('playwright');
+const { chromium, webkit } = require('playwright');
+const ENGINE = process.argv.includes('--webkit') ? webkit : chromium;
 const { agentRecord } = require('./fixture-agents');
 
 const ROOT = path.join(__dirname, '..');
 const MUTATION = process.argv.find((arg) => arg.startsWith('--mutate='))?.slice(9) || '';
-const allowedMutations = new Set(['', 'mobile-no-drawer', 'mobile-tabs-wrap', 'mobile-input-wide', 'mobile-no-viewport', 'mobile-session-small-targets']);
+const allowedMutations = new Set(['', 'mobile-no-drawer', 'mobile-tabs-wrap', 'mobile-input-wide', 'mobile-no-viewport', 'mobile-session-small-targets', 'mobile-drawer-width', 'mobile-drawer-close', 'mobile-drawer-mask']);
 if (!allowedMutations.has(MUTATION)) throw new Error(`unknown mutation: ${MUTATION}`);
 const SHOT_DIR = process.env.MOBILE_SHOT_DIR || '';
 
@@ -34,6 +35,9 @@ let shell = template(path.join(ROOT, 'internal/m8/console_auth.go'), 'const cons
 shell = shell.split('{{CONSOLE_VERSION}}').join('7.7.7.7-harness').split('{{CONSOLE_COMMIT}}').join('c0ffee1234567890').split('{{CONSOLE_VERSION_TEXT}}').join('7.7.7.7-harness');
 function mutate(from, to) { const next = shell.split(from).join(to); assert.notStrictEqual(next, shell, `mutation anchor missing: ${from}`); shell = next; }
 if (MUTATION === 'mobile-no-drawer') mutate("toggle.onclick=function(){setNav(!navEl.classList.contains('open'));};", 'toggle.onclick=null;');
+if (MUTATION === 'mobile-drawer-width') mutate('width:min(300px,80vw)', 'width:100vw');
+if (MUTATION === 'mobile-drawer-close') mutate("document.getElementById('navClose').onclick=function(){setNav(false);toggle.focus();};", "document.getElementById('navClose').onclick=function(){};");
+if (MUTATION === 'mobile-drawer-mask') mutate('mask.onclick=function(){setNav(false);};', 'mask.onclick=function(){};');
 if (MUTATION === 'mobile-tabs-wrap') mutate('#tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}', '#tabs{flex-wrap:wrap;overflow-x:visible}');
 if (MUTATION === 'mobile-input-wide') mutate('.group-workspace input,.group-workspace select{min-width:0;max-width:100%}', '.group-workspace input,.group-workspace select{min-width:500px}');
 if (MUTATION === 'mobile-no-viewport') mutate('<meta name=viewport content="width=device-width,initial-scale=1"><title>DingWei Agent Console</title>', '<title>DingWei Agent Console</title>');
@@ -146,7 +150,7 @@ async function scrollSession(frame) {
   const base = `http://127.0.0.1:${server.address().port}`;
   const browser = await chromium.launch(process.env.PW_CHANNEL ? { headless: true, channel: process.env.PW_CHANNEL } : { headless: true });
   try {
-    for (const vp of [{ width: 390, height: 844 }, { width: 360, height: 780 }]) {
+    for (const vp of [{ width: 393, height: 852 }, { width: 390, height: 844 }, { width: 360, height: 780 }]) {
       const tag = `${vp.width}x${vp.height}`;
       const context = await browser.newContext({ viewport: vp, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
       const page = await context.newPage();
@@ -177,6 +181,12 @@ async function scrollSession(frame) {
         assert.ok(closed.right <= 0, `抽屉默认必须收起（nav right=${closed.right}）`);
         await openDrawer(page);
         assert.ok(await page.locator('#navMask').isVisible(), '打开时遮罩必须可见');
+        const drawer = await rect(page.locator('nav'));
+        assert.ok(drawer.width <= Math.min(300, vp.width * .8) + .5, `抽屉总宽不得超过 min(80vw,300px): ${JSON.stringify(drawer)}`);
+        assert.ok(vp.width - drawer.right >= vp.width * .2 - .5, '抽屉右侧必须留可点遮罩');
+        await page.locator('#navClose').click();
+        await waitDrawerClosed(page, '点内部关闭按钮后抽屉必须收起');
+        await openDrawer(page);
         await shot(page, `workbench-drawer-${tag}`);
         await page.locator('#navMask').click({ position: { x: vp.width - 20, y: vp.height - 20 } });
         await waitDrawerClosed(page, '点遮罩空白处后抽屉必须收起——遮罩关闭接线失效');
