@@ -1208,7 +1208,7 @@
       .composer-inner{padding:4px;gap:4px;min-width:0}
       .composer .statusbar{display:none}
       #themeBtn,#clockStatus,#copyUnlockBtn{display:none!important}
-      #mobileStatus:not([hidden]){display:block;font-size:12px;line-height:1.3;color:var(--danger);margin:0 0 4px;overflow-wrap:anywhere}
+      #mobileStatus:not([hidden]){display:block;font-size:12px;line-height:1.3;color:var(--danger);margin:0 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       #inputUnavailable:not([hidden]){display:block;font-size:12px;color:var(--muted);margin:0 0 4px}
       #mobileTools{display:block;float:right}
       #mobileTools>summary{min-height:40px;min-width:40px;display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -1221,7 +1221,7 @@
       .text-btn::before,.icon-btn::before,.file-label::before{content:'';position:absolute;inset:7px 0;z-index:-1;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
       .send::before{background:var(--accent);border-color:var(--accent)}
       #humanInput:disabled,#sendBtn:disabled{opacity:.55;cursor:not-allowed}
-      textarea{padding:4px;min-width:0}
+      textarea{padding:4px;min-width:0;font-size:16px}
     }
   </style>
 </head>
@@ -5701,11 +5701,14 @@
     historyOlder?.addEventListener('click', () => { if (historyBefore && historyHasOlder) loadSessionHistory(historyBefore); });
     // The first event card is the top sentinel; no extra timeline child can disturb ordering/cap invariants.
     let historySentinel = null;
+    let historyNearTop = false;
     const requestOlderNearTop = () => {
+      if (historyObserver && !historyNearTop) return;
       if (historyHasOlder && historyBefore && !historyBootstrapPending && !historyLoading && !timelineAtBottom && timeline.scrollTop <= 160) loadSessionHistory(historyBefore);
     };
     const historyObserver = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) requestOlderNearTop();
+      historyNearTop = entries.some(entry => entry.isIntersecting);
+      if (historyNearTop) requestOlderNearTop();
     }, {root: timeline, rootMargin:'160px 0px 0px',threshold:0}) : null;
     if (!historyObserver) historyOlder.classList.add('history-fallback');
     function observeHistoryTop() {
