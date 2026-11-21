@@ -1,0 +1,21 @@
+{
+  "name": "knife-chromium-mobile-drawer-width",
+  "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9",
+  "worktree": "/tmp/wt-coder-mobile2",
+  "command": [
+    "node",
+    "/tmp/coder56-mobile2-artifacts-20261121/mutation-suite-final.js",
+    "--mutate=mobile-drawer-width"
+  ],
+  "start": "2026-11-21T09:49:33.813238+00:00",
+  "end": "2026-11-21T09:49:34.610051+00:00",
+  "rc": 1,
+  "sha256": "7fe840eec27867cffe07920a46431d707d9baa6b813a6ecf29e0a1fc5c851cdb",
+  "counts": {},
+  "failed": [],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [],
+  "failure_outputs": {},
+  "skip_outputs": {}
+}

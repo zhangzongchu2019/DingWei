@@ -1,0 +1,22 @@
+{
+  "name": "browser",
+  "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9",
+  "worktree": "/tmp/wt-coder-mobile2",
+  "command": [
+    "python3",
+    "tools/run-browser-regressions.py",
+    "--receipt",
+    "/tmp/coder56-mobile2-artifacts-20261121/browser.receipt.json"
+  ],
+  "start": "2026-11-21T09:49:33.812992+00:00",
+  "end": "2026-11-21T10:07:22.979357+00:00",
+  "rc": 0,
+  "sha256": "a49aadb68f958be1ef6b9c6f91a9c4ce929fbea2c5b09210fff1f7aa44a46405",
+  "counts": {},
+  "failed": [],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [],
+  "failure_outputs": {},
+  "skip_outputs": {}
+}

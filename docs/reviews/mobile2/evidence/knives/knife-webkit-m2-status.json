@@ -1,0 +1,23 @@
+{
+  "name": "knife-webkit-m2-status",
+  "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9",
+  "worktree": "/tmp/wt-coder-mobile2",
+  "command": [
+    "node",
+    "/tmp/coder56-mobile2-artifacts-20261121/mutation-suite-final.js",
+    "--mutate=m2-status",
+    "--webkit",
+    "--webkit-executable=/tmp/coder56-mobile2-artifacts-20261121/webkit-run.sh"
+  ],
+  "start": "2026-11-21T09:50:47.851449+00:00",
+  "end": "2026-11-21T09:50:50.834118+00:00",
+  "rc": 1,
+  "sha256": "692c054f6b8caa2c2bbfdfe7c5586b917dca8b549a0540c89419624d8b829e39",
+  "counts": {},
+  "failed": [],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [],
+  "failure_outputs": {},
+  "skip_outputs": {}
+}

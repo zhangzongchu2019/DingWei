@@ -1,0 +1,23 @@
+{
+  "name": "knife-chromium-mobile-drawer-close",
+  "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9",
+  "worktree": "/tmp/wt-coder-mobile2",
+  "command": [
+    "node",
+    "/tmp/coder56-mobile2-artifacts-20261121/mutation-suite-final.js",
+    "--mutate=mobile-drawer-close"
+  ],
+  "start": "2026-11-21T09:49:34.694740+00:00",
+  "end": "2026-11-21T09:49:38.724995+00:00",
+  "rc": 1,
+  "sha256": "41e07463eac7bd8cef2f94bad9b70f0cceee26f1271ad8f4c4872e14526bb11b",
+  "counts": {},
+  "failed": [],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [
+    "?? .esc.err"
+  ],
+  "failure_outputs": {},
+  "skip_outputs": {}
+}

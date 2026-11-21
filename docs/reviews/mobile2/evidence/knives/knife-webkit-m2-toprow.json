@@ -1,0 +1,23 @@
+{
+  "name": "knife-webkit-m2-toprow",
+  "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9",
+  "worktree": "/tmp/wt-coder-mobile2",
+  "command": [
+    "node",
+    "/tmp/coder56-mobile2-artifacts-20261121/mutation-suite-final.js",
+    "--mutate=m2-toprow",
+    "--webkit",
+    "--webkit-executable=/tmp/coder56-mobile2-artifacts-20261121/webkit-run.sh"
+  ],
+  "start": "2026-11-21T09:51:27.289807+00:00",
+  "end": "2026-11-21T09:51:30.494874+00:00",
+  "rc": 1,
+  "sha256": "19db352a88185b8604253d2f2d23a7dcac68acc2dbc77fbc08124e721493452f",
+  "counts": {},
+  "failed": [],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [],
+  "failure_outputs": {},
+  "skip_outputs": {}
+}

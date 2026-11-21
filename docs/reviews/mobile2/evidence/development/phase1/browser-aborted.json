@@ -1,0 +1,7 @@
+{
+  "source": "6880c455f25a16005c36da025e62e0cfbae62ea8",
+  "status": "aborted after known intended mobile entry moved to More; old CLI test clicked hidden control; no full green claim",
+  "last_suite": "renderer_cli_view",
+  "suites_started": 46,
+  "utc": "2026-11-21T08:42:05.794490+00:00"
+}

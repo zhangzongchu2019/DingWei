@@ -1,0 +1,22 @@
+{
+  "repository": "wego-ai/dingwei",
+  "branch": "coder56solzzc/mobile2",
+  "base": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+  "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9",
+  "source_tree": "5a9eeef75524132e7e85195978d65e1625cdbd49",
+  "drawer_first": "5b54b1427ba59039f4eb4605c6db17b4aaa30ac3",
+  "sources": {
+    "internal/m8/console_auth.go": "1901c37ec2dd288739b0952b0052a408ea12652bd35b60d1d2fabdd1d7d7087a",
+    "view-service/console-mobile-regression.js": "ee8053eb84723ae2b2dfb14a80fa2b8f6ac2195d9eb44798b0a2204de760606a",
+    "view-service/r15-session-history-browser-regression.js": "a12a83125541c7ff50d588a7ac196f1f84cd8a1d67abd4572d947dec34712b0c",
+    "view-service/r15-session-history-mutations.js": "4102b988a7d7d6e77851971d08ca4a3a307c22cbc55df5ae4fb820d3e96177d2",
+    "view-service/renderer-0206-file-render-regression.js": "1b4464bb4c5c5db92bd6bf4a8f672de3248f32c9ab1e1f42e74733100a7f3f95",
+    "view-service/renderer-canary-sse.html": "d7fbb9e0cf0d4acb9903ed1e9ac00221a01dc6adc7230994558936a0e567b336",
+    "view-service/renderer-cli-view-regression.js": "d5c35a7e4907581ea42585bc8feacbc2ffdf4cddad1939b464ca03a56fd50fbc",
+    "view-service/renderer-epoch-order-regression.js": "34520a8b5860ec3970159482d11d5244f0a23bdf30ac22f8540e6ddb5dc5f23c",
+    "view-service/renderer-in-console-iframe-regression.js": "da2bca7af241053775e4cdb29c679cc7e6dee22f46560d0df0df1bab98c97131",
+    "view-service/renderer-offturn-fold-regression.js": "d3868eddaf8f72e7832d7426254deb844ac55aa6e7c98a07d9e59407eced0440",
+    "view-service/renderer-regression-selfhost.js": "acd3591bfa90dcb341c7550cc0b1a0f8f5ed8eca02e8dc50a0532e5af7e57f1a",
+    "view-service/renderer-timeline-order-regression.js": "a003800242d9db6bafa299c82d864fe0ade209ce6364296738ee4fb58772d1c4"
+  }
+}

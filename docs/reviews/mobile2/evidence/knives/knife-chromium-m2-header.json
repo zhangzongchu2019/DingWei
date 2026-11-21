@@ -1,0 +1,21 @@
+{
+  "name": "knife-chromium-m2-header",
+  "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9",
+  "worktree": "/tmp/wt-coder-mobile2",
+  "command": [
+    "node",
+    "/tmp/coder56-mobile2-artifacts-20261121/mutation-suite-final.js",
+    "--mutate=m2-header"
+  ],
+  "start": "2026-11-21T09:50:05.998039+00:00",
+  "end": "2026-11-21T09:50:08.535469+00:00",
+  "rc": 1,
+  "sha256": "541aaa46f0985db13607356a063100b4133790d6d880a08d35aade7123e197c0",
+  "counts": {},
+  "failed": [],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [],
+  "failure_outputs": {},
+  "skip_outputs": {}
+}

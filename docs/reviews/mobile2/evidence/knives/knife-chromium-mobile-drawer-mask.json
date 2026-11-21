@@ -1,0 +1,23 @@
+{
+  "name": "knife-chromium-mobile-drawer-mask",
+  "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9",
+  "worktree": "/tmp/wt-coder-mobile2",
+  "command": [
+    "node",
+    "/tmp/coder56-mobile2-artifacts-20261121/mutation-suite-final.js",
+    "--mutate=mobile-drawer-mask"
+  ],
+  "start": "2026-11-21T09:49:38.813409+00:00",
+  "end": "2026-11-21T09:49:43.234623+00:00",
+  "rc": 1,
+  "sha256": "8529f00b5486f7de6a0bfa4d998cc9469d6d7af744afec6ce368b20f623bea88",
+  "counts": {},
+  "failed": [],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [
+    "?? .esc.err"
+  ],
+  "failure_outputs": {},
+  "skip_outputs": {}
+}

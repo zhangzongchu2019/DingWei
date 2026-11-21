@@ -1,0 +1,22 @@
+{
+  "name": "visual-final-base-dark",
+  "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9",
+  "worktree": "/tmp/wt-coder-mobile2",
+  "command": [
+    "node",
+    "/tmp/coder56-mobile2-artifacts-20261121/visual.js",
+    "--before",
+    "--dark"
+  ],
+  "start": "2026-11-21T09:49:57.659580+00:00",
+  "end": "2026-11-21T09:50:01.133937+00:00",
+  "rc": 0,
+  "sha256": "f526c52952b32229eb36eca32ec9ec55fd4bbeb4c620690ea307bffba71a98d9",
+  "counts": {},
+  "failed": [],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [],
+  "failure_outputs": {},
+  "skip_outputs": {}
+}

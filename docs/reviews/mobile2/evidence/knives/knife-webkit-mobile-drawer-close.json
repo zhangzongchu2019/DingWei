@@ -1,0 +1,23 @@
+{
+  "name": "knife-webkit-mobile-drawer-close",
+  "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9",
+  "worktree": "/tmp/wt-coder-mobile2",
+  "command": [
+    "node",
+    "/tmp/coder56-mobile2-artifacts-20261121/mutation-suite-final.js",
+    "--mutate=mobile-drawer-close",
+    "--webkit",
+    "--webkit-executable=/tmp/coder56-mobile2-artifacts-20261121/webkit-run.sh"
+  ],
+  "start": "2026-11-21T09:50:35.703419+00:00",
+  "end": "2026-11-21T09:50:39.889214+00:00",
+  "rc": 1,
+  "sha256": "7754c4aa64e287669565997a96bcf4e00ddece35b602d4938b8827a7ca9a12b1",
+  "counts": {},
+  "failed": [],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [],
+  "failure_outputs": {},
+  "skip_outputs": {}
+}
