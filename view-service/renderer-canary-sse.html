@@ -248,7 +248,7 @@
       /* S-R62-MOBILE：会话阅读页窄屏点击目标≥40px（业主：手机上难操作）。
          只抬最小高/宽，不改配色与结构；PC（>768）零变化。min-height 压过
          .statusbar .unlock-btn 的 height:24px 是 CSS 本意（最小高优先）。 */
-      .text-btn, .unlock-btn, #themeBtn, #clockStatus, #interruptBtn { min-height: 40px; }
+      .text-btn, .unlock-btn, #interruptBtn { min-height: 40px; }
       #themeBtn, #interruptBtn, .unlock-btn { min-width: 40px; }
     }
 
@@ -288,6 +288,12 @@
       box-shadow: none;
     }
     #historyOlder[hidden] { display: none; }
+    /* Accessible history entry remains keyboard/screen-reader reachable without a visible paging button. */
+    #historyOlder:not(.history-fallback) { position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%); }
+    #historyOlder:focus-visible { position:static;width:auto;height:34px;clip-path:none; }
+    #historyFeedback { font-size:12px;color:var(--muted); }
+    body.console-view header.topbar { display:none; }
+    #mobileStatus,#inputUnavailable,#mobileTools { display:none; }
     .icon-btn { width: 36px; padding: 0; }
     .icon-btn:hover, .text-btn:hover, .file-label:hover { border-color: var(--accent); }
     .file-label input { display: none; }
@@ -1189,6 +1195,34 @@
       #timeline-cli .cli-pager button { min-height: 40px; }
       #timeline-cli .cli-attach a { display: inline-block; min-height: 40px; line-height: 40px; }
     }
+
+    /* S-MOBILE-2: display-only spacing is compact; transparent control boxes retain a 40px hit area. */
+    @media (max-width:768px) {
+      html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+      body{position:fixed;top:var(--mobile-vv-top,0px);width:100%;height:var(--mobile-vv-height,100dvh)}
+      .app{height:100%;min-height:0}
+      .main{min-height:0;overflow:hidden;padding:5px}
+      .topbar{padding:6px 9px;gap:6px}
+      .timeline{gap:5px}
+      .composer{padding:5px;position:relative}
+      .composer-inner{padding:4px;gap:4px;min-width:0}
+      .composer .statusbar{display:none}
+      #themeBtn,#clockStatus,#copyUnlockBtn{display:none!important}
+      #mobileStatus:not([hidden]){display:block;font-size:12px;line-height:1.3;color:var(--danger);margin:0 0 4px;overflow-wrap:anywhere}
+      #inputUnavailable:not([hidden]){display:block;font-size:12px;color:var(--muted);margin:0 0 4px}
+      #mobileTools{display:block;float:right}
+      #mobileTools>summary{min-height:40px;min-width:40px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+      #mobileToolsPane{position:absolute;right:5px;bottom:100%;z-index:8;max-width:calc(100% - 10px);padding:5px;border:1px solid var(--line);background:var(--panel)}
+      #mobileToolsPane>*{margin:2px;max-width:100%;overflow-wrap:anywhere}
+      #mobileToolsPane #inboxUnknownDetails[hidden]{display:none!important}
+      #mobileToolsPane #inboxUnknownDetails:not([hidden]){display:block}
+      .text-btn,.icon-btn,.file-label,#mobileTools summary,#mobileToolsPane button{min-height:40px;min-width:40px;box-sizing:border-box}
+      .text-btn,.icon-btn,.file-label{position:relative;isolation:isolate;background:transparent;border-color:transparent}
+      .text-btn::before,.icon-btn::before,.file-label::before{content:'';position:absolute;inset:7px 0;z-index:-1;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+      .send::before{background:var(--accent);border-color:var(--accent)}
+      #humanInput:disabled,#sendBtn:disabled{opacity:.55;cursor:not-allowed}
+      textarea{padding:4px;min-width:0}
+    }
   </style>
 </head>
 <body data-theme="light">
@@ -1206,6 +1240,7 @@
       </section>
       <div class="task-progress" id="taskProgress" hidden aria-hidden="true"></div>
       <button class="text-btn" id="historyOlder" type="button" hidden>向上翻页</button>
+      <div id="historyFeedback" role="status" hidden></div>
       <section class="timeline" id="timeline" aria-live="polite"></section>
       <!-- S-R62-CLI-VIEW-B：终端风格第二投影容器（与 #timeline 同级、互斥显示；默认 hidden） -->
       <section class="timeline-cli" id="timeline-cli" aria-live="polite" hidden></section>
@@ -1230,6 +1265,9 @@
     <div class="toast-region integrity-notice-region" id="integrityNoticeRegion" aria-live="polite"></div>
 
     <footer class="composer">
+      <div id="mobileStatus" role="status" hidden></div>
+      <div id="inputUnavailable" role="status" hidden>暂不可输入</div>
+      <details id="mobileTools"><summary aria-label="会话工具">更多</summary><div id="mobileToolsPane"></div></details>
       <div class="statusbar" aria-label="Session status">
         <!-- 0.2.1.2 状态栏精简:保留清单由业主 2026-09-19 逐条给定。
              移除的:🔓可输入 · 已解锁8h自动回收 · 归属 · 空闲 · 负载 · 模型 · 会话 · 重连
@@ -1265,7 +1303,7 @@
            🔴 正文仍是那条 https 直链，接收侧靠扫 /f/ 分派；这里只是**附加的视觉层**，不替代正文。 -->
       <div class="draft-attachments" id="draftAttachments" hidden></div>
       <div class="composer-inner" id="composerInner">
-        <textarea id="humanInput" rows="1" placeholder="输入消息；Enter 发送，Ctrl/Cmd/Shift+Enter 换行；可粘贴/拖放任意文件"></textarea>
+        <textarea autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" id="humanInput" rows="1" placeholder="输入消息；Enter 发送，Ctrl/Cmd/Shift+Enter 换行；可粘贴/拖放任意文件"></textarea>
         <!-- 0.2.1.2:📎 已移入状态栏(业主 2026-09-19)。三个入口仍然都在:
              状态栏 📎 选择文件 · 粘贴 · 拖放 —— **粘贴路径照旧保留,截屏是新增入口不是替代品**。 -->
         <button class="icon-btn interrupt" id="interruptBtn" type="button" title="Interrupt current turn">■</button>
@@ -2029,6 +2067,9 @@
       // 这里又拼了一次 `归属 ${stats.owner}` ⇒ 页面显示「归属 归属 xxx」。
       // 将来若要恢复归属显示,**标签与值只在一处拼**。
       const consoleView = isConsoleView();
+      document.body.classList.toggle('console-view', consoleView);
+      document.getElementById('inputUnavailable').hidden = !stats.readonly;
+      sendBtn.disabled = stats.readonly;
       lockBadge.hidden = consoleView;
       if (stats.readonly) {
         if (lockBadge.className !== 'lock-badge readonly') lockBadge.className = 'lock-badge readonly';
@@ -2036,7 +2077,7 @@
         copyUnlockBtn.hidden = consoleView;
         if (copyUnlockBtn.textContent !== '复制解锁指令') copyUnlockBtn.textContent = '复制解锁指令';
         setHumanInputDisabled(true);
-        const placeholder = consoleView ? '输入授权暂不可用，请检查登录或访问权限' : '只读模式。点击头部按钮复制 #unlock 指令，发给机器人后解锁输入。';
+        const placeholder = window.matchMedia('(max-width:768px)').matches ? '暂不可输入' : (consoleView ? '输入授权暂不可用，请检查登录或访问权限' : '只读模式。点击头部按钮复制 #unlock 指令，发给机器人后解锁输入。');
         if (humanInput.placeholder !== placeholder) humanInput.placeholder = placeholder;
       } else {
         if (lockBadge.className !== 'lock-badge writable') lockBadge.className = 'lock-badge writable';
@@ -2049,16 +2090,6 @@
     }
     function setHumanInputDisabled(disabled) {
       if (humanInput.disabled === disabled) return;
-      if (disabled && document.activeElement === humanInput) {
-        if (!setHumanInputDisabled.pendingBlur) {
-          setHumanInputDisabled.pendingBlur = true;
-          humanInput.addEventListener('blur', () => {
-            setHumanInputDisabled.pendingBlur = false;
-            if (stats.readonly && !humanInput.disabled) humanInput.disabled = true;
-          }, { once: true });
-        }
-        return;
-      }
       const focused = document.activeElement === humanInput;
       const selectionStart = humanInput.selectionStart;
       const selectionEnd = humanInput.selectionEnd;
@@ -5588,8 +5619,9 @@
         let response;
         try { response = await fetch(url, { credentials: 'same-origin', cache: 'no-store', signal: controller.signal }); }
         finally { clearTimeout(timeout); }
-        if (!response.ok) return; // 503 disabled, 401/404/500: keep r49 UI; finally releases buffered live SSE events.
+        if (!response.ok) throw new Error('history HTTP ' + response.status);
         const page = await response.json();
+        document.getElementById('historyFeedback').hidden = true;
         const priorGeneration = historyGeneration;
         historyGeneration = page.generation || historyGeneration;
         if (priorGeneration && historyGeneration && priorGeneration !== historyGeneration) historyHighWater = 0;
@@ -5646,7 +5678,9 @@
         if (before && page.events?.length) historyWindowExpanded = true;
         historyBefore = page.before_seq || (page.events?.length ? page.events[0].cursor.seq : null);
       } catch (_) {
-        // A failed history request leaves the live r49 stream available.
+        // A failed history request leaves live SSE available; a fresh scroll or accessible entry retries.
+        const feedback = document.getElementById('historyFeedback');
+        feedback.hidden = false; feedback.textContent = '历史加载失败，请再向上滑动重试';
       } finally {
         historyApplying = false;
         historyLoading = false;
@@ -5664,7 +5698,27 @@
         }
       }
     }
-    historyOlder?.addEventListener('click', () => { if (historyBefore) loadSessionHistory(historyBefore); });
+    historyOlder?.addEventListener('click', () => { if (historyBefore && historyHasOlder) loadSessionHistory(historyBefore); });
+    // The first event card is the top sentinel; no extra timeline child can disturb ordering/cap invariants.
+    let historySentinel = null;
+    const requestOlderNearTop = () => {
+      if (historyHasOlder && historyBefore && !historyBootstrapPending && !historyLoading && !timelineAtBottom && timeline.scrollTop <= 160) loadSessionHistory(historyBefore);
+    };
+    const historyObserver = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) requestOlderNearTop();
+    }, {root: timeline, rootMargin:'160px 0px 0px',threshold:0}) : null;
+    if (!historyObserver) historyOlder.classList.add('history-fallback');
+    function observeHistoryTop() {
+      const first = timeline.firstElementChild;
+      if (!historyObserver || first === historySentinel) return;
+      if (historySentinel) historyObserver.unobserve(historySentinel);
+      historySentinel = first;
+      if (first) historyObserver.observe(first);
+    }
+    new MutationObserver(observeHistoryTop).observe(timeline,{childList:true});
+    timeline.addEventListener('scroll',requestOlderNearTop,{passive:true});
+    timeline.addEventListener('wheel',event=>{if(event.deltaY<0)requestOlderNearTop();},{passive:true});
+    timeline.addEventListener('touchend',requestOlderNearTop,{passive:true});
     async function startApp() {
       resetConversation();
       updateLocalTime();
@@ -6698,7 +6752,11 @@
       //    而冗余必须**各自被钉住** —— 见闸的 T7 / T8。
       try {
         const stored = readStoredTheme();
-        if (stored) applyTheme(stored);    // 🔴 加载时读:新开的 pane 要跟得上既有偏好
+        const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+        applyTheme(stored || (systemTheme.matches ? 'dark' : 'light'));
+        const followSystem = () => { if (!readStoredTheme()) applyTheme(systemTheme.matches ? 'dark' : 'light'); };
+        if (systemTheme.addEventListener) systemTheme.addEventListener('change', followSystem);
+        else if (systemTheme.addListener) systemTheme.addListener(followSystem);    // 🔴 加载时读:新开的 pane 要跟得上既有偏好
       } catch { /* 读不到就保持 markup 里的 data-theme="light" */ }
       try {
         if ('BroadcastChannel' in window && !themeChannel) {
@@ -7553,6 +7611,38 @@
       ensurePageIdentity().catch(() => setStatus('disconnected'));
     });
 
+
+    function setupMobileView() {
+      const narrow = window.matchMedia('(max-width:768px)');
+      const pane = document.getElementById('mobileToolsPane');
+      const tools = ['cliViewBtn','fileLabel','shotBtn','inboxUnknownDetails'].map(id=>document.getElementById(id));
+      const homes = tools.map(el=>{const home=document.createComment('mobile tool home');el.before(home);return home;});
+      const placeTools = () => tools.forEach((el,i)=>{if(narrow.matches)pane.appendChild(el);else homes[i].after(el);});
+      placeTools(); if(narrow.addEventListener)narrow.addEventListener('change',placeTools);else narrow.addListener(placeTools);
+      let frame = null;
+      function viewport(){frame=null;const v=window.visualViewport;if(v&&v.scale!==1)return;document.documentElement.style.setProperty('--mobile-vv-height',(v?v.height:innerHeight)+'px');document.documentElement.style.setProperty('--mobile-vv-top',(v?v.offsetTop:0)+'px');}
+      const schedule=()=>{if(frame===null)frame=requestAnimationFrame(viewport);};
+      window.addEventListener('resize',schedule);
+      if(window.visualViewport){visualViewport.addEventListener('resize',schedule);visualViewport.addEventListener('scroll',schedule);}
+      viewport();
+      function warning(){
+        const warnings=[];
+        if(streamUnavailableReason||reconnectAttempt>0||streamGapRecoveryActive())warnings.push('事件流'+(streamGapRecoveryActive()?'正在补收':'重连中'));
+        const injection=document.getElementById('inboxLagStat').textContent;
+        if(inboxLagState.state!=='fresh'||inboxLagState.record?.count>0||inboxLagState.record?.unknown>0)warnings.push(injection);
+        const fresh=document.getElementById('resourceFreshness').textContent;
+        if(/失败|不可用|过期/.test(fresh)||(resourceLastGood&&Date.now()-resourceLastGood>90000))warnings.push('资源告警或已过期');
+        const disk=agentDiskState.display(performance.now());
+        if(disk.text==='已过期')warnings.push('Agent 磁盘已过期');
+        if(stats.mem&&Number(stats.mem.total_mb)>0&&Number(stats.mem.used_mb)/Number(stats.mem.total_mb)>=.9)warnings.push('内存告警');
+        if(agentDiskState.record&&agentDiskState.record.total>0&&agentDiskState.record.used/agentDiskState.record.total>=.9)warnings.push('Agent 磁盘告警');
+        const el=document.getElementById('mobileStatus');const text=[...new Set(warnings)].join(' · ');if(el.textContent!==text)el.textContent=text;el.hidden=!text;
+      }
+      const nodes=['inboxLagStat','resourceFreshness','localTime','memStat','diskStat'];
+      const observer=new MutationObserver(warning);for(const id of nodes)observer.observe(document.getElementById(id),{childList:true,characterData:true,subtree:true});
+      warning();setInterval(warning,1000);
+    }
+    setupMobileView();
     startApp();
   </script>
 </body>
