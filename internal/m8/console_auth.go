@@ -436,6 +436,30 @@ nav button{min-height:40px}
 .group-workspace input,.group-workspace select{min-width:0;max-width:100%}
 .group-workspace{padding:12px}
 .group-workspace button{min-height:40px}
+
+/* S-MOBILE-2: transparent 40px hit boxes around inset visual controls. */
+nav{padding:5px}
+input,select,textarea{font-size:16px}
+nav label{display:block;min-height:40px}
+#agents-row,#platform h3{margin:2px 0 4px!important}
+#agents-stale{margin-bottom:2px}
+#platform-actions{gap:2px;margin:3px 0 6px}#platform-actions:empty{margin:0}
+#navToggle{margin:3px;padding:3px 6px}
+nav button,#platform-items a{margin:1.5px 0;padding:2px 3px}
+#hint{padding:5px}
+.agent-tree-group{margin:2.5px 0}.agent-tree-group-label{padding:2px 3px}.agent-tree-members{padding-left:5px}
+.group-workspace{padding:6px}.group-workspace input,.group-workspace select{padding:2.5px}.group-workspace label{min-height:40px;margin:4px 0}
+.group-toolbar{gap:6px}.group-toolbar h3{margin:4px 0}
+.group-block{padding:6px;margin:5px 0}.group-table th,.group-table td{padding:3.5px}
+.group-feedback:empty{min-height:0}
+#navToggle,nav button,#platform-items a,#tabs .tab,.group-workspace button{position:relative;isolation:isolate;box-sizing:border-box;min-height:40px;min-width:40px;background:transparent;border-color:transparent}
+#navToggle::before,nav button::before,#platform-items a::before,#tabs .tab::before,.group-workspace button::before{content:'';position:absolute;inset:7px 0;z-index:-1;background:#f7f7f7;border:1px solid #ccc;border-radius:4px}
+#tabs .tab.on{background:transparent;border-color:transparent}
+#tabs .tab.on::before{background:#fff;border-color:#4a90d9}
+#a button.agent-stale::before{border-style:dashed}
+html[data-theme="dark"] nav button,html[data-theme="dark"] #platform-items a,html[data-theme="dark"] #tabs .tab,html[data-theme="dark"] #tabs .tab.on{background:transparent;border-color:transparent}
+html[data-theme="dark"] #navToggle::before,html[data-theme="dark"] nav button::before,html[data-theme="dark"] #platform-items a::before,html[data-theme="dark"] #tabs .tab::before,html[data-theme="dark"] .group-workspace button::before{background:#1b1f24;border-color:#38414c}
+html[data-theme="dark"] #tabs .tab.on::before{background:#242a31;border-color:#6cb6ff}
 }
 </style>
 <div id=navMask hidden></div>
