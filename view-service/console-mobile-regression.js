@@ -21,7 +21,7 @@ const { agentRecord } = require('./fixture-agents');
 
 const ROOT = path.join(__dirname, '..');
 const MUTATION = process.argv.find((arg) => arg.startsWith('--mutate='))?.slice(9) || '';
-const allowedMutations = new Set(['', 'mobile-no-drawer', 'mobile-tabs-wrap', 'mobile-input-wide', 'mobile-no-viewport', 'mobile-session-small-targets', 'mobile-drawer-width', 'mobile-drawer-close', 'mobile-drawer-mask','m2-status','m2-theme','m2-disable','m2-header','m2-input-attrs','m2-spacing','m2-viewport','m2-toprow']);
+const allowedMutations = new Set(['', 'mobile-no-drawer', 'mobile-tabs-wrap', 'mobile-input-wide', 'mobile-no-viewport', 'mobile-session-small-targets', 'mobile-drawer-width', 'mobile-drawer-close', 'mobile-drawer-mask','m2-status','m2-theme','m2-disable','m2-header','m2-input-attrs','m2-spacing','m2-viewport','m2-toprow','m2-console-hit','m2-console-label']);
 if (!allowedMutations.has(MUTATION)) throw new Error(`unknown mutation: ${MUTATION}`);
 const SHOT_DIR = process.env.MOBILE_SHOT_DIR || '';
 
@@ -35,6 +35,8 @@ let shell = template(path.join(ROOT, 'internal/m8/console_auth.go'), 'const cons
 shell = shell.split('{{CONSOLE_VERSION}}').join('7.7.7.7-harness').split('{{CONSOLE_COMMIT}}').join('c0ffee1234567890').split('{{CONSOLE_VERSION_TEXT}}').join('7.7.7.7-harness');
 function mutate(from, to) { const next = shell.split(from).join(to); assert.notStrictEqual(next, shell, `mutation anchor missing: ${from}`); shell = next; }
 if (MUTATION === 'm2-theme') mutate("dwThemeShell(dwThemeRead()||(systemTheme&&systemTheme.matches?'dark':'light'));", "dwThemeShell(dwThemeRead()||'light');");
+if (MUTATION === 'm2-console-hit') mutate("content:'';position:absolute;inset:7px 0;z-index:-1;background:#f7f7f7","content:'';position:absolute;inset:0px;z-index:-1;background:#f7f7f7");
+if (MUTATION === 'm2-console-label') mutate('.group-workspace label{min-height:40px;margin:4px 0}', '.group-workspace label{min-height:20px;margin:4px 0}');
 if (MUTATION === 'm2-toprow') mutate('.console-toprow{display:flex;align-items:center;', '.console-toprow{display:block;align-items:center;');
 if (MUTATION === 'm2-viewport') mutate('height:var(--mobile-vv-height,100dvh)', 'height:1000px');
 if (MUTATION === 'mobile-no-drawer') mutate("toggle.onclick=function(){setNav(!navEl.classList.contains('open'));};", 'toggle.onclick=null;');
@@ -323,11 +325,20 @@ async function scrollSession(frame) {
         await shot(page, `tabs-workspace-${tag}`);
       });
       await grid(`click targets >=40px (${tag})`, async () => {
+        const field=page.locator('#groupJoinCode');await field.waitFor();
+        const label=page.locator('.group-workspace label').filter({has:field});const lb=await label.boundingBox();
+        assert.ok(lb.height>=40,'M2-6 Console form label must retain a transparent 40px click area');
+        await label.click({position:{x:lb.width-2,y:lb.height-2}});
+        assert.strictEqual(await page.evaluate(()=>document.activeElement.id),'groupJoinCode','M2-6 transparent label region must focus its input');
+        await field.evaluate(n=>n.blur());
         await openDrawer(page);
         const targets = await page.evaluate(() => {
           const pick = (sel) => [...document.querySelectorAll(sel)].filter((el) => { const r=el.getBoundingClientRect(); return el.offsetParent !== null && r.width>0 && r.height>0; }).map((el) => { const r = el.getBoundingClientRect(); return { sel, w: r.width, h: r.height }; });
           return [...pick('#navToggle'), ...pick('#a button'), ...pick('#platform-items a'), ...pick('#themeBtn'), ...pick('#agentNavMode'), ...pick('#logoutBtn'), ...pick('#tabs .tab'), ...pick('#tabs .tab .x')];
         });
+        const buttonVisual=await page.locator('#navToggle').evaluate(n=>({hit:n.getBoundingClientRect().height,inset:parseFloat(getComputedStyle(n,'::before').top),margin:getComputedStyle(n).marginTop}));
+        assert.ok(buttonVisual.hit>=40&&buttonVisual.inset>=7,'M2-6 Console controls need transparent 40px hit areas');
+        assert.strictEqual(buttonVisual.margin,'3px','M2-6 Console margin must halve');
         assert.ok(targets.length >= 10, `取样目标过少: ${targets.length}`);
         const small = targets.filter((r) => r.h < 40 || r.w < 40);
         assert.deepStrictEqual(small, [], `点击目标必须≥40px: ${JSON.stringify(small)}`);
