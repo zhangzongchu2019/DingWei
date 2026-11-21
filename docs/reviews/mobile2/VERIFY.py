@@ -54,6 +54,7 @@ for k in standalone['mutations']:
 j=json.loads((E/'drawer-standalone/drawer-standalone-positive.json').read_text());raw=gzip.decompress((E/'drawer-standalone/drawer-standalone-positive.log.gz').read_bytes())
 assert j['rc']==0 and sha(raw)==j['sha256'] and all(x in raw for x in [b'ENGINE=webkit VERSION=26.0',b'STANDALONE_WIDTH_PASS',b'STANDALONE_CLOSE_PASS',b'STANDALONE_MASK_PASS'])
 actions=json.loads((E/'actions/assertions.json').read_text())
+assert sha(gzip.decompress((D/actions['diff_gzip']).read_bytes()))==actions['diff_uncompressed_sha256']
 for a in actions['suites']:
  path='view-service/'+a['suite'];old=subprocess.check_output(['git','show',B+':'+path],cwd=W);new=(W/path).read_bytes();old=b'\n'.join(l for l in old.splitlines() if b'assert' in l);new=b'\n'.join(l for l in new.splitlines() if b'assert' in l);assert old==new and sha(old)==a['assertion_lines_sha256']
 public=json.loads((E/'gates/PUBLIC_ENV.json').read_text());assert public['SOURCE_COMMIT']==F and public['HUB_TEST_PG_STRICT']=='1'

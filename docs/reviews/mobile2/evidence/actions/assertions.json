@@ -32,5 +32,7 @@
       "assertion_lines": 97,
       "assertion_lines_sha256": "d87b05bddc1f5f40ecc6ca61cd48022f46d45a9ede07a4b233eff88811359a51"
     }
-  ]
+  ],
+  "diff_uncompressed_sha256": "ea60dd94058b9f3ed011cc8747aa87379bf39c314b26f7d55c28e5a6d2b2232d",
+  "diff_gzip": "evidence/actions/five-suites.diff.gz"
 }

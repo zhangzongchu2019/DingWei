@@ -107,7 +107,7 @@ python3 docs/reviews/mobile2/VERIFY.py
 
 fa635054e的ENGINE虽已声明，但launch仍用Chromium、DPR为2；其--webkit是空开关，不能作为单独件WebKit证据。本次不改写该提交，另以5b54b142的产品文件（通过git show只读取不可变提交）配最终源注册的console-mobile-regression.js，选393×852 DPR3及抽屉grid运行。既有宽度、关闭按钮、遮罩断言逐字保留，额外打印三个PASS标记，三把刀首个失败即退出。混合源边界与SHA在evidence/drawer-standalone/summary.json；正向rc0（三项标记齐），三刀各rc1，分别红于“抽屉总宽不得超过…”、“点内部关闭按钮后抽屉必须收起”、“点遮罩空白处后抽屉必须收起…”。不将该选格诊断冒充全量门。
 
-五套的所有含assert语句行按基线/最终源比较逐字相同（包括其引用声明），记录在actions/assertions.json；完整动作/注释/import差异在actions/five-suites.diff。动作原文如下：
+五套的所有含assert语句行按基线/最终源比较逐字相同（包括其引用声明），记录在evidence/actions/assertions.json；完整动作/注释/import差异在evidence/actions/five-suites.diff.gz。动作原文如下：
 
 |套件|原动作|新动作|断言删改|
 |---|---|---|---|
@@ -164,3 +164,5 @@ m8条件性SKIP明细（所有子项原文见m8.json.skip_outputs）：
 - G12_READINGS {"scenario":"toggle-storm","toggles":55,"mismatches":0,"maxNodeDelta":42,"finalMatch":true,"finalEvents":6002}
 - suite.renderer_flood_stress.loadavg_start=2.75 3.73 4.11
 - suite.renderer_flood_stress.loadavg_end=2.68 3.56 4.03
+
+原始动作diff包含标准补丁上下文空格，作为gzip原样归档，避免文档whitespace闸误把补丁上下文当尾随空白；解压SHA登记于actions/assertions.json，无原文归一化。
