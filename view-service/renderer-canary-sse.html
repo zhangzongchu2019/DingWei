@@ -1222,6 +1222,7 @@
       .text-btn::before,.icon-btn::before,.file-label::before{content:'';position:absolute;inset:7px 0;z-index:-1;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
       .send::before{background:var(--accent);border-color:var(--accent)}
       #humanInput:disabled,#sendBtn:disabled{opacity:.55;cursor:not-allowed}
+      #humanInput:disabled{background:var(--line);border-radius:4px}
       #sendBtn:disabled{color:var(--muted)}
       #sendBtn:disabled::before{background:var(--line);border-color:var(--line)}
       textarea{padding:4px;min-width:0;font-size:16px}
@@ -5720,8 +5721,16 @@
     let historyNearTop = false;
     const requestOlderNearTop = (gesture = false) => {
       if (historyRetryNeedsGesture && !gesture) return;
-      if (historyObserver && !historyNearTop) return;
-      if (historyHasOlder && historyBefore && !historyBootstrapPending && !historyLoading && !timelineAtBottom && timeline.scrollTop <= 160) {historyRetryNeedsGesture=false;loadSessionHistory(historyBefore);}
+      if (historyObserver && !historyNearTop && timeline.firstElementChild) return;
+      if (!historyHasOlder || !historyBefore || historyBootstrapPending || historyLoading || timeline.scrollTop > 160) return;
+      if (timelineAtBottom) {
+        // A folded/control-only page can fit without a scrollbar. An upward gesture
+        // still requests history, while an idle page must not drain the whole archive.
+        if (!gesture || timeline.scrollHeight > timeline.clientHeight + 1) return;
+        finishTimelineReplay(false);timelineAtBottom=false;
+        if(followScrollFrame!==null){cancelAnimationFrame(followScrollFrame);followScrollFrame=null;}
+      }
+      historyRetryNeedsGesture=false;loadSessionHistory(historyBefore);
     };
     const historyObserver = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
       historyNearTop = entries.some(entry => entry.isIntersecting);
@@ -5738,7 +5747,16 @@
     new MutationObserver(observeHistoryTop).observe(timeline,{childList:true});
     timeline.addEventListener('scroll',()=>requestOlderNearTop(),{passive:true});
     timeline.addEventListener('wheel',event=>{if(event.deltaY<0)requestOlderNearTop(true);},{passive:true});
-    timeline.addEventListener('touchend',()=>requestOlderNearTop(true),{passive:true});
+    let historyTouchStartY=null,historyTouchConsumed=false;
+    timeline.addEventListener('touchstart',event=>{
+      const y=event.touches?.[0]?.clientY;historyTouchStartY=Number.isFinite(y)?y:null;historyTouchConsumed=false;
+    },{passive:true});
+    const historyTouchUp = y => {
+      if(historyTouchConsumed || historyTouchStartY===null || !Number.isFinite(y) || y-historyTouchStartY<=8)return;
+      historyTouchConsumed=true;requestOlderNearTop(true);
+    };
+    timeline.addEventListener('touchmove',event=>historyTouchUp(event.touches?.[0]?.clientY),{passive:true});
+    timeline.addEventListener('touchend',event=>{historyTouchUp(event.changedTouches?.[0]?.clientY);historyTouchStartY=null;},{passive:true});
     async function startApp() {
       resetConversation();
       updateLocalTime();
