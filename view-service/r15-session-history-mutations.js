@@ -8,6 +8,7 @@ const path = require('path');
 const root = __dirname;
 const source = fs.readFileSync(path.join(root, 'renderer-canary-sse.html'), 'utf8');
 const cases = [
+  {name:'drop_top_sentinel_observation',from:'if (first) historyObserver.observe(first);',to:'/* mutant: omit top sentinel observation */',expected:'automatic top sentinel must request older history'},
   {
     name: 'drop_history_node_move',
     patches: [

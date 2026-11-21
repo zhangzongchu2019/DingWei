@@ -21,7 +21,7 @@ const { agentRecord } = require('./fixture-agents');
 
 const ROOT = path.join(__dirname, '..');
 const MUTATION = process.argv.find((arg) => arg.startsWith('--mutate='))?.slice(9) || '';
-const allowedMutations = new Set(['', 'mobile-no-drawer', 'mobile-tabs-wrap', 'mobile-input-wide', 'mobile-no-viewport', 'mobile-session-small-targets', 'mobile-drawer-width', 'mobile-drawer-close', 'mobile-drawer-mask']);
+const allowedMutations = new Set(['', 'mobile-no-drawer', 'mobile-tabs-wrap', 'mobile-input-wide', 'mobile-no-viewport', 'mobile-session-small-targets', 'mobile-drawer-width', 'mobile-drawer-close', 'mobile-drawer-mask','m2-status','m2-theme','m2-disable','m2-header','m2-input-attrs','m2-spacing','m2-viewport','m2-toprow']);
 if (!allowedMutations.has(MUTATION)) throw new Error(`unknown mutation: ${MUTATION}`);
 const SHOT_DIR = process.env.MOBILE_SHOT_DIR || '';
 
@@ -34,6 +34,9 @@ function template(file, start, end) {
 let shell = template(path.join(ROOT, 'internal/m8/console_auth.go'), 'const consolePageHTML = `', '`\n\nfunc (h *Hub) HandleConsoleAgents');
 shell = shell.split('{{CONSOLE_VERSION}}').join('7.7.7.7-harness').split('{{CONSOLE_COMMIT}}').join('c0ffee1234567890').split('{{CONSOLE_VERSION_TEXT}}').join('7.7.7.7-harness');
 function mutate(from, to) { const next = shell.split(from).join(to); assert.notStrictEqual(next, shell, `mutation anchor missing: ${from}`); shell = next; }
+if (MUTATION === 'm2-theme') mutate("dwThemeShell(dwThemeRead()||(systemTheme&&systemTheme.matches?'dark':'light'));", "dwThemeShell(dwThemeRead()||'light');");
+if (MUTATION === 'm2-toprow') mutate('.console-toprow{display:flex;align-items:center;', '.console-toprow{display:block;align-items:center;');
+if (MUTATION === 'm2-viewport') mutate('height:var(--mobile-vv-height,100dvh)', 'height:1000px');
 if (MUTATION === 'mobile-no-drawer') mutate("toggle.onclick=function(){setNav(!navEl.classList.contains('open'));};", 'toggle.onclick=null;');
 if (MUTATION === 'mobile-drawer-width') mutate('width:min(300px,80vw)', 'width:100vw');
 if (MUTATION === 'mobile-drawer-close') mutate("document.getElementById('navClose').onclick=function(){setNav(false);toggle.focus();};", "document.getElementById('navClose').onclick=function(){};");
@@ -46,11 +49,21 @@ const oldLogin = template(path.join(ROOT, 'internal/m8/console_login.go'), 'fmt.
 const newplatLogin = template(path.join(ROOT, 'internal/m8/console_login_newplat.go'), 'const newPlatformLoginPageHTML = `', '`\n');
 let renderer = fs.readFileSync(path.join(__dirname, 'renderer-canary-sse.html'), 'utf8');
 if (MUTATION === 'mobile-session-small-targets') {
-  const next = renderer.split('.text-btn, .unlock-btn, #themeBtn, #clockStatus, #interruptBtn { min-height: 40px; }').join('');
+  const next = renderer.replace(/min-height:\s*40px/g, 'min-height:24px');
   assert.notStrictEqual(next, renderer, 'mutation anchor missing: session target min-height');
   renderer = next;
 }
 
+const rendererKnives = {
+  'm2-status': ['.composer .statusbar{display:none}', '.composer .statusbar{display:flex}'],
+  'm2-disable': ['sendBtn.disabled = stats.readonly;', 'sendBtn.disabled = false;'],
+  'm2-header': ['body.console-view header.topbar { display:none; }', 'body.console-view header.topbar { display:flex; }'],
+  'm2-input-attrs': ['autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"', 'autocomplete="on"'],
+  'm2-spacing': ['.timeline{gap:5px}', '.timeline{gap:10px}'],
+};
+if (rendererKnives[MUTATION]) {
+  const [from,to]=rendererKnives[MUTATION];assert.strictEqual(renderer.split(from).length-1,1,'renderer knife anchor');renderer=renderer.replace(from,to);
+}
 const SESSIONS = ['owner-mobile-2642', 'owner-second-2642', 'owner-third-2642', 'owner-fourth-2642'];
 const json = (res, value) => { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(value)); };
 const html = (res, body) => { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(body); };
@@ -152,7 +165,7 @@ async function scrollSession(frame) {
   try {
     for (const vp of [{ width: 393, height: 852 }, { width: 390, height: 844 }, { width: 360, height: 780 }]) {
       const tag = `${vp.width}x${vp.height}`;
-      const context = await browser.newContext({ viewport: vp, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+      const context = await browser.newContext({ viewport: vp, isMobile: true, hasTouch: true, deviceScaleFactor: vp.width === 393 ? 3 : 2 });
       const page = await context.newPage();
       page.setDefaultTimeout(10000);
       console.log(`viewport ${tag}:`);
@@ -210,6 +223,69 @@ async function scrollSession(frame) {
           .filter((r) => r.h < 40 || r.w < 40));
         assert.deepStrictEqual(smallTargets, [], `会话阅读页可见点击目标必须≥40px: ${JSON.stringify(smallTargets)}`);
         await shot(page, `session-${tag}`);
+      });
+      await grid(`M2-1 abnormal-only status strip, no clock (${tag})`, async()=>{
+        const f=await waitSessionFrame(page,SESSIONS[0]);
+        await f.evaluate(()=>{
+          const n=performance.now();inboxLagState.apply({status:'ok',source:'helper_self_report',agent_id:'mobile-fixture',connection_seq:1,connection_generation:'a'.repeat(32),sample_instance:'b'.repeat(32),sample_seq:1,disk_not_admitted_count:0,dispatch_unknown_count:0,oldest_wait_ms:null,remaining_fresh_ms:10000},'mobile-fixture',n,n);refreshInboxLagLabel();
+        });
+        await f.waitForFunction(()=>document.getElementById('mobileStatus').hidden);
+        assert.strictEqual(await f.locator('.statusbar').isVisible(),false,'M2-1 healthy status bar must occupy no space');
+        assert.strictEqual(await f.locator('#clockStatus').isVisible(),false,'M2-1 mobile clock must be hidden');
+        for(const state of ['unknown','stale']){
+          await f.evaluate(state=>{inboxLagState.state=state;refreshInboxLagLabel();},state);
+          await f.waitForFunction(()=>!document.getElementById('mobileStatus').hidden);
+          assert.ok(await f.locator('#mobileStatus').textContent(),'M2-1 injection warning must remain visible');
+        }
+        await f.evaluate(()=>{streamUnavailableReason='event_stream_unavailable';renderConnectionState();});
+        await f.waitForFunction(()=>document.getElementById('mobileStatus').textContent.includes('重连'));
+        await f.evaluate(()=>{streamUnavailableReason='';reconnectAttempt=0;document.getElementById('resourceFreshness').textContent='资源更新失败';renderConnectionState();});
+        await f.waitForFunction(()=>document.getElementById('mobileStatus').textContent.includes('资源告警'));
+      });
+      await grid(`M2-3 permissions disable focused input and send (${tag})`, async()=>{
+        const f=await waitSessionFrame(page,SESSIONS[0]);
+        assert.strictEqual(await f.locator('#humanInput').isDisabled(),true,'M2-3 readonly textarea disabled');
+        assert.strictEqual(await f.locator('#sendBtn').isDisabled(),true,'M2-3 readonly send disabled');
+        assert.strictEqual(await f.locator('#copyUnlockBtn').isVisible(),false,'M2-3 no copy-unlock control on mobile');
+        await f.evaluate(()=>{stats.readonly=false;updateHeaderLock();humanInput.focus();stats.readonly=true;updateHeaderLock();});
+        assert.strictEqual(await f.locator('#humanInput').isDisabled(),true,'M2-3 permission loss must disable focused input immediately');
+        assert.strictEqual(await f.locator('#sendBtn').isDisabled(),true,'M2-3 send follows permission loss');
+      });
+      await grid(`M2-4 embedded header and M2-5 typing attributes (${tag})`, async()=>{
+        const f=await waitSessionFrame(page,SESSIONS[0]);
+        assert.strictEqual(await f.locator('header.topbar').isVisible(),false,'M2-4 embedded session header must be hidden');
+        for(const name of ['autocomplete','autocorrect','autocapitalize'])assert.strictEqual(await f.locator('#humanInput').getAttribute(name),'off',`M2-5 ${name}=off`);
+        assert.strictEqual(await f.locator('#humanInput').getAttribute('spellcheck'),'false','M2-5 spellcheck=false');
+      });
+      await grid(`M2-6 compact display spacing and transparent hit areas (${tag})`,async()=>{
+        const f=await waitSessionFrame(page,SESSIONS[0]);
+        const m=await f.evaluate(()=>({gap:getComputedStyle(timeline).gap,font:getComputedStyle(timeline).fontSize,padding:getComputedStyle(document.querySelector('.main')).padding,hit:sendBtn.getBoundingClientRect().height,visual:getComputedStyle(sendBtn,'::before').top}));
+        assert.strictEqual(m.gap,'5px','M2-6 timeline display gap must halve to 5px');
+        assert.strictEqual(m.font,'14px','M2-6 body text must retain its size');assert.strictEqual(m.padding,'5px','M2-6 display padding must halve');
+        assert.ok(m.hit>=40&&parseFloat(m.visual)>=7,`M2-6 transparent hit area must preserve 40px target without fattening visual: ${JSON.stringify(m)}`);
+      });
+      await grid(`M2-8 visual viewport bounds and M2-9 shared top row (${tag})`,async()=>{
+        const row=await page.evaluate(()=>{const a=document.getElementById('navToggle').getBoundingClientRect(),b=document.getElementById('tabs').getBoundingClientRect();return{a:a.toJSON(),b:b.toJSON(),height:innerHeight,scroll:document.documentElement.scrollHeight};});
+        assert.ok(Math.abs(row.a.y-row.b.y)<=12,'M2-9 menu and tabs must share one row');
+        assert.ok(row.scroll<=row.height+1,'M2-8 outer page must not scroll');
+        await page.setViewportSize({width:vp.width,height:500});
+        const f=await waitSessionFrame(page,SESSIONS[0]);
+        await page.waitForFunction(()=>Math.abs(document.body.getBoundingClientRect().height-visualViewport.height)<2);
+        await f.waitForFunction(()=>Math.abs(document.body.getBoundingClientRect().height-innerHeight)<2,null,{timeout:3000});
+        const bounds=await f.evaluate(()=>({bottom:document.querySelector('.composer').getBoundingClientRect().bottom,height:innerHeight,scroll:document.documentElement.scrollHeight}));
+        assert.ok(bounds.bottom<=bounds.height+1&&bounds.scroll<=bounds.height+1,`M2-8 keyboard-sized viewport must contain composer: ${JSON.stringify(bounds)}`);
+        await page.setViewportSize(vp);
+      });
+      await grid(`M2-2 system theme follows until explicit choice (${tag})`,async()=>{
+        await page.emulateMedia({colorScheme:'dark'});
+        await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
+        const f=await waitSessionFrame(page,SESSIONS[0]);
+        await f.waitForFunction(()=>document.body.dataset.theme==='dark');
+        assert.strictEqual(await page.locator('#themeBtn').isVisible(),false,'M2-2 mobile theme control must be hidden');
+        await page.emulateMedia({colorScheme:'light'});
+        await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');
+        await f.waitForFunction(()=>document.body.dataset.theme==='light');
+
       });
       await grid(`tabs scroll horizontally without document overflow (${tag})`, async () => {
         for (const session of SESSIONS.slice(1)) {
@@ -275,6 +351,16 @@ async function scrollSession(frame) {
       await shot(page, 'login-old-1440x900');
       await page.goto(`${base}/np-login`);
       await shot(page, 'login-newplat-1440x900');
+    });
+    await grid('M2-2 PC system default, manual choice priority, standalone header',async()=>{
+      await page.emulateMedia({colorScheme:'dark'});await page.goto(`${base}/console`);
+      assert.strictEqual(await page.evaluate(()=>document.documentElement.dataset.theme),'dark','M2-2 PC defaults to system theme');
+      await page.locator('#themeBtn').click();
+      assert.strictEqual(await page.evaluate(()=>document.documentElement.dataset.theme),'light','M2-2 explicit PC theme applies');
+      await page.emulateMedia({colorScheme:'light'});await page.emulateMedia({colorScheme:'dark'});
+      assert.strictEqual(await page.evaluate(()=>document.documentElement.dataset.theme),'light','M2-2 manual preference wins');
+      await page.goto(`${base}/view/${SESSIONS[0]}`);await page.locator('#timeline > *').first().waitFor();
+      assert.strictEqual(await page.locator('header.topbar').isVisible(),true,'M2-4 standalone session retains header');
     });
     await pc.close();
     console.log(`console mobile: passed=${passed} failed=${failed} mutation=${MUTATION || 'none'}`);

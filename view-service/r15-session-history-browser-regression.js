@@ -12,6 +12,8 @@ const seenCursors = [];
 const eventStreams = new Set();
 let forcedHistoryFailure = 0;
 let forcedHistoryGap = false;
+let failNextOlder = false;
+let olderRequestCount = 0;
 const eventRow = (seq) => {
   const paired = seq === 50 || seq === 51;
   const event = {
@@ -43,7 +45,9 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/view/r15/tasks' || url.pathname === '/view/r15/page') {
     res.writeHead(200, { 'content-type': 'application/json' }); res.end('{}'); return;
   }
+  if (url.pathname === '/view/r15/test-fail-next') {failNextOlder=true;res.writeHead(200);res.end('ok');return;}
   if (url.pathname === '/view/r15/history') {
+    if(url.searchParams.has('before')){olderRequestCount++;if(failNextOlder){failNextOlder=false;res.writeHead(500);res.end('{}');return;}}
     const failure = forcedHistoryFailure;
     if (failure) { res.writeHead(failure, { 'content-type': 'application/json' }); res.end(JSON.stringify({ code: `mock_${failure}` })); return; }
     const before = url.searchParams.get('before');
@@ -104,13 +108,25 @@ async function main() {
     // 唯一补滚来源 followScrollFrame 是 rAF,帧序上 scroll 步骤先于 rAF,抢不到
     // 释放判定之前 ⇒ 无竞态。3000ms 上界沿用原值:释放是手势后首个 scroll 事件
     // 内的同步判定,3s 远大于负载下的帧调度余量。
-    await page.mouse.wheel(0, -600);
+    await page.mouse.wheel(0, -100);
     await page.waitForFunction(() => timelineAtBottom === false, null, { timeout: 3000 });
-    const originalFirst = await timeline.evaluate((n) => n.firstElementChild.innerText.match(/R15_HISTORY_SEQ_\d+/)?.[0]);
-    const anchor = await timeline.evaluateHandle((n) => [...n.children].find(node => node.getBoundingClientRect().bottom > n.getBoundingClientRect().top));
-    const beforeTop = await anchor.evaluate((n) => n.getBoundingClientRect().top);
-    const beforeScroll = await timeline.evaluate((n) => ({ top: n.scrollTop, height: n.scrollHeight, client: n.clientHeight, overflowAnchor: getComputedStyle(n).overflowAnchor }));
-    await page.getByRole('button', { name: '向上翻页' }).click();
+    // Capture the viewport anchor in the capture phase of the real scroll that triggers paging.
+    // The original assertions below remain unchanged, including the 2px anchor bound.
+    await timeline.evaluate(n=>n.addEventListener('scroll',()=>{
+      const node=[...n.children].find(el=>el.getBoundingClientRect().bottom>n.getBoundingClientRect().top);
+      window.r15Anchor=node; window.r15BeforeTop=node.getBoundingClientRect().top;
+      window.r15OriginalFirst=n.firstElementChild.innerText.match(/R15_HISTORY_SEQ_\d+/)?.[0];
+      window.r15BeforeScroll={top:n.scrollTop,height:n.scrollHeight,client:n.clientHeight,overflowAnchor:getComputedStyle(n).overflowAnchor};
+    },{capture:true,once:true}));
+    assert.strictEqual(await page.getByRole('button',{name:'向上翻页'}).evaluate(n=>getComputedStyle(n).clipPath),'inset(50%)','paging must not require a visible button');
+    await page.mouse.wheel(0,-600);
+    await page.waitForFunction(()=>!!window.r15Anchor,null,{timeout:3000});
+    const originalFirst=await page.evaluate(()=>window.r15OriginalFirst);
+    const anchor=await page.evaluateHandle(()=>window.r15Anchor);
+    const beforeTop=await page.evaluate(()=>window.r15BeforeTop);
+    const beforeScroll=await page.evaluate(()=>window.r15BeforeScroll);
+    const requested=await page.waitForFunction(()=>document.getElementById('timeline').textContent.includes('R15_HISTORY_SEQ_001'),null,{timeout:7000}).then(()=>true,()=>false);
+    assert.ok(requested,'automatic top sentinel must request older history');
     try {
       await page.getByText('R15_HISTORY_SEQ_001').waitFor({ timeout: 7000 });
       await page.getByText('R15_HISTORY_SEQ_100').waitFor({ timeout: 7000 });
@@ -148,6 +164,35 @@ async function main() {
     await page.waitForFunction(() => timelineAtBottom && !historyWindowExpanded, null, { timeout: 3000 });
     assert.ok(await timeline.locator(':scope > *').count() <= 200, 'timeline cap did not resume after returning to live edge');
     assert.strictEqual(await page.getByRole('button', { name: '没有更早的记录' }).isDisabled(), true);
+    for(const noObserver of [false,true]){
+      const accessible=await browser.newPage({viewport:{width:393,height:852}});
+      if(noObserver)await accessible.addInitScript(()=>{window.IntersectionObserver=undefined;});
+      await accessible.goto(`http://127.0.0.1:${address.port}/view/r15`);
+      await accessible.getByText('R15_HISTORY_SEQ_200').waitFor();
+      const entry=accessible.getByRole('button',{name:'向上翻页'});
+      assert.strictEqual(await entry.getAttribute('type'),'button','history entry must be a native accessible button');
+      if(noObserver)assert.strictEqual(await entry.evaluate(n=>getComputedStyle(n).clipPath),'none','no-IO fallback must be visible');
+      await entry.focus();await accessible.keyboard.press('Enter');
+      await accessible.getByText('R15_HISTORY_SEQ_001').waitFor();
+      await accessible.close();
+    }
+    const retry=await browser.newPage({viewport:{width:393,height:852}});
+    await retry.addInitScript(()=>{window.REPLAY_QUIET_MS=60000;window.REPLAY_HARD_LIMIT_MS=60000;});
+    await retry.goto(`http://127.0.0.1:${address.port}/view/r15`);
+    await retry.getByText('R15_HISTORY_SEQ_200').waitFor();
+    await retry.waitForFunction(()=>pendingRenders.size===0&&c1MergeBuf.size===0&&followScrollFrame===null&&document.fonts.status==='loaded');
+    // Exercise the touch scroll event path separately from the genuine wheel path above.
+    const rt=retry.locator('#timeline');await rt.evaluate(n=>{n.scrollTop=300;});
+    const rb=await rt.boundingBox();await retry.mouse.move(rb.x+rb.width-2,rb.y+rb.height/2);
+    await retry.evaluate(()=>fetch('/view/r15/test-fail-next'));
+    await rt.evaluate(n=>{n.dispatchEvent(new Event('touchstart',{bubbles:true}));n.scrollTop=0;});
+    await retry.locator('#historyFeedback').waitFor({state:'visible',timeout:3000}).catch(async e=>{console.error('retry-failure-debug',await retry.evaluate(()=>({top:timeline.scrollTop,height:timeline.clientHeight,scrollHeight:timeline.scrollHeight,replayInProgress,timelineAtBottom,historyLoading,historyHasOlder,historyNearTop,feedback:document.getElementById('historyFeedback').textContent})),{failNextOlder,olderRequestCount});throw e;});
+    assert.ok((await retry.locator('#historyFeedback').textContent()).includes('再向上滑动'),'history failure must explain scroll retry');
+    const requestsBeforeRetry=olderRequestCount;
+    await rt.dispatchEvent('touchend');await retry.getByText('R15_HISTORY_SEQ_001').waitFor();
+    assert.strictEqual(olderRequestCount,requestsBeforeRetry+1,'one retry gesture must produce one request, not reenter');
+    assert.strictEqual(await retry.locator('#historyFeedback').isHidden(),true,'successful retry clears failure hint');
+    await retry.close();
     const gapPage = await browser.newPage({ viewport: { width: 1280, height: 800 } });
     await gapPage.goto(`http://127.0.0.1:${address.port}/view/r15?gap=1`, { waitUntil: 'domcontentloaded' });
     await gapPage.getByText('这段历史未保存').waitFor({ timeout: 7000 });
