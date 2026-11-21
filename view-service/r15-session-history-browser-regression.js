@@ -239,6 +239,8 @@ async function main() {
       await failedPage.getByText('R15_LIVE_SEQ_201').waitFor({ timeout: 7000 });
       if (status === 503) {
         assert.strictEqual(await failedPage.locator('#historyOlder').isHidden(), true, 'disabled feature showed history button');
+      } else {
+        assert.strictEqual(await failedPage.locator('#historyFeedback').textContent(),'历史加载失败，请刷新页面重试','initial history failure without a cursor must explain refresh, not promise scroll retry');
       }
       await failedPage.close();
     }
