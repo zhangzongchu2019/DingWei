@@ -410,12 +410,14 @@ html[data-theme="dark"] .group-block-list{background:#1b2530}html[data-theme="da
    标签页横向可滚、正文不横向溢出、点击目标≥40px。全部窄屏规则都在媒体查询内；
    新增的抽屉按钮与遮罩在 PC 上 display:none ⇒ PC 视口外观零变化（浅色声明一条未动）。 */
 #navToggle{display:none}
+#navClose{display:none}
 #navMask{display:none}
 @media(max-width:768px){
 body{grid-template-columns:1fr}
-nav{position:fixed;left:0;top:0;bottom:0;width:min(300px,85vw);z-index:40;background:#fff;
+nav{position:fixed;left:0;top:0;bottom:0;box-sizing:border-box;width:min(300px,80vw);z-index:40;background:#fff;
   transform:translateX(-105%);transition:transform .2s ease;box-shadow:2px 0 12px rgba(0,0,0,.18)}
 nav.open{transform:none}
+#navClose{display:block;align-self:flex-end;width:auto;min-width:40px;min-height:40px}
 html[data-theme="dark"] nav{background:#111316}
 #navMask{display:block;position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.35)}
 #navToggle{display:inline-flex;align-items:center;gap:6px;min-height:40px;min-width:40px;padding:6px 12px;margin:6px;font-size:15px}
@@ -431,7 +433,7 @@ nav button{min-height:40px}
 }
 </style>
 <div id=navMask hidden></div>
-<nav><section id=platform><div style="display:flex;align-items:center;justify-content:space-between"><h3 style="margin:4px 0 8px">Work platform</h3><span><button id=bindFeishuBtn type=button>绑定飞书</button><span id=feishuBoundNote hidden style="font-size:12px;color:#666">飞书已绑定</span></span></div><section id=bindFeishuForm hidden style="border:1px solid #ccd;border-radius:6px;padding:6px 8px;margin:6px 0"><label>为确认是你本人，请输入当前口令 <input id=bindFeishuPw type=password autocomplete=current-password></label> <button id=bindFeishuGo type=button>获取绑定码</button></section><section id=bindFeishuBox hidden style="border:1px solid #ccd;border-radius:6px;padding:6px 8px;margin:6px 0"><div>在飞书里向机器人发送：<code id=bindFeishuCmd></code> <button id=bindFeishuCopy type=button>复制</button><span id=bindFeishuCopyFb class=group-feedback></span></div><div id=bindFeishuExpiry style="font-size:12px;color:#666"></div><button id=bindFeishuDone type=button>完成,关闭</button></section><div id=bindFeishuStatus class=group-feedback role=status></div><div id=platform-status role=status></div><button id=retryPlatform type=button hidden>重试</button><div id=platform-items></div><div id=platform-actions></div></section><div id=agents-row style="display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px"><h3 id=agents style="margin:0">Agents</h3><span><button id=agentNavMode type=button title="切换编组树/纯 Agent 列表">列表</button><button id=themeBtn type=button title="切换黑夜/白天（整个控制台）" aria-label="切换黑夜或白天主题">◐</button></span></div><div id=agents-status role=status></div><button id=retryAgents type=button hidden>重试</button><div id=agents-stale role=status hidden></div><div id=a></div><section id=tempGroups data-enabled="{{FEATURE_TEMP_GROUPS}}" hidden><h3>与我相关的临时编组</h3><div id=tempGroupsList></div></section><div id=navFoot><button id=logoutBtn type=button>退出</button></div></nav>
+<nav aria-label="主菜单"><button id=navClose type=button aria-label="关闭菜单">关闭 ×</button><section id=platform><div style="display:flex;align-items:center;justify-content:space-between"><h3 style="margin:4px 0 8px">Work platform</h3><span><button id=bindFeishuBtn type=button>绑定飞书</button><span id=feishuBoundNote hidden style="font-size:12px;color:#666">飞书已绑定</span></span></div><section id=bindFeishuForm hidden style="border:1px solid #ccd;border-radius:6px;padding:6px 8px;margin:6px 0"><label>为确认是你本人，请输入当前口令 <input id=bindFeishuPw type=password autocomplete=current-password></label> <button id=bindFeishuGo type=button>获取绑定码</button></section><section id=bindFeishuBox hidden style="border:1px solid #ccd;border-radius:6px;padding:6px 8px;margin:6px 0"><div>在飞书里向机器人发送：<code id=bindFeishuCmd></code> <button id=bindFeishuCopy type=button>复制</button><span id=bindFeishuCopyFb class=group-feedback></span></div><div id=bindFeishuExpiry style="font-size:12px;color:#666"></div><button id=bindFeishuDone type=button>完成,关闭</button></section><div id=bindFeishuStatus class=group-feedback role=status></div><div id=platform-status role=status></div><button id=retryPlatform type=button hidden>重试</button><div id=platform-items></div><div id=platform-actions></div></section><div id=agents-row style="display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px"><h3 id=agents style="margin:0">Agents</h3><span><button id=agentNavMode type=button title="切换编组树/纯 Agent 列表">列表</button><button id=themeBtn type=button title="切换黑夜/白天（整个控制台）" aria-label="切换黑夜或白天主题">◐</button></span></div><div id=agents-status role=status></div><button id=retryAgents type=button hidden>重试</button><div id=agents-stale role=status hidden></div><div id=a></div><section id=tempGroups data-enabled="{{FEATURE_TEMP_GROUPS}}" hidden><h3>与我相关的临时编组</h3><div id=tempGroupsList></div></section><div id=navFoot><button id=logoutBtn type=button>退出</button></div></nav>
 <main><button id=navToggle type=button aria-label="打开菜单" aria-expanded=false>☰ 菜单</button><div id=tabs></div><div id=panes><div id=hint>左栏选一个 Agent</div></div></main>
 <div id=app-version data-version="{{CONSOLE_VERSION}}" data-commit="{{CONSOLE_COMMIT}}">{{CONSOLE_VERSION_TEXT}}</div>
 <script>
@@ -442,6 +444,7 @@ nav button{min-height:40px}
   function setNav(open){navEl.classList.toggle('open',open);mask.hidden=!open;toggle.setAttribute('aria-expanded',open?'true':'false');toggle.setAttribute('aria-label',open?'关闭菜单':'打开菜单');}
   toggle.onclick=function(){setNav(!navEl.classList.contains('open'));};
   mask.onclick=function(){setNav(false);};
+  document.getElementById('navClose').onclick=function(){setNav(false);toggle.focus();};
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape')setNav(false);});
   navEl.addEventListener('click',function(ev){var t=ev.target;if(t&&t.closest&&(t.closest('#platform-items a')||t.closest('#a button')||t.closest('.agent-tree-agent')))setNav(false);});
 })();
