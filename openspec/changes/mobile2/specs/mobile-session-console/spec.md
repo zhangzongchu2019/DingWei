@@ -65,6 +65,11 @@ textarea MUST 设置autocomplete/autocorrect/autocapitalize为off及spellcheck�
 - **WHEN** 向上滑到历史顶部或无IO按Enter
 - **THEN** 独占游标正确、锚点差≤2px、失败可重试、辅助入口有效
 
+#### Scenario: M2-S007b 短页和点按
+
+- **WHEN** 历史尚有更早条目但当前页不满屏，用户向上滚动或向下移动手指
+- **THEN** 可加载更早页；无位移点按不加载，同手势不重入
+
 ### Requirement: M2-008 可视高度
 
 窄屏外层 MUST 不滚动，iframe填满可视高度减顶行；Safari地址栏和键盘改变可视区后输入框 MUST 留在屏内。

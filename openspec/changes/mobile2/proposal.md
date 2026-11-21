@@ -2,7 +2,7 @@
 
 业主使用 iPhone 16 Safari 时，会话页状态栏及重复标题挤占正文，输入不可用时仍显得可操作，菜单抽屉也无法可靠关闭。本变更依照逐条裁定收紧窄屏展示，保留所有必要触控与异常反馈，同时让桌面端历史分页自动进行，降低阅读中断。
 
-需求来源：[㊿-补149及三条补充](../../../docs/rulings/S-TEAM-MIGRATE-HOSTED-20261017.md)，冻结裁定 review/opus50tc2k/rulings 77ae0151e813；组长 S-MOBILE-2 十项派单。
+需求来源：[㊿-补149及三条补充](https://git.code.tencent.com/wego-ai/dingwei/blob/77ae0151e81319098770ffb0433541f5534e1a6b/docs/rulings/S-TEAM-MIGRATE-HOSTED-20261017.md)，冻结裁定 review/opus50tc2k/rulings 77ae0151e813；组长 S-MOBILE-2 十项派单。
 
 ## What Changes
 
