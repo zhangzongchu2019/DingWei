@@ -5573,6 +5573,7 @@
     let historyBefore = null;
     let historyHasOlder = false;
     let historyLoading = false;
+    let historyRetryNeedsGesture = false;
     let historyBootstrapPending = false;
     let historyApplying = false;
     let historyWindowExpanded = false;
@@ -5622,6 +5623,7 @@
         if (!response.ok) throw new Error('history HTTP ' + response.status);
         const page = await response.json();
         document.getElementById('historyFeedback').hidden = true;
+        historyRetryNeedsGesture = false;
         const priorGeneration = historyGeneration;
         historyGeneration = page.generation || historyGeneration;
         if (priorGeneration && historyGeneration && priorGeneration !== historyGeneration) historyHighWater = 0;
@@ -5681,6 +5683,7 @@
         // A failed history request leaves live SSE available; a fresh scroll or accessible entry retries.
         const feedback = document.getElementById('historyFeedback');
         feedback.hidden = false; feedback.textContent = '历史加载失败，请再向上滑动重试';
+        if(before)historyRetryNeedsGesture=true;
       } finally {
         historyApplying = false;
         historyLoading = false;
@@ -5698,13 +5701,21 @@
         }
       }
     }
-    historyOlder?.addEventListener('click', () => { if (historyBefore && historyHasOlder) loadSessionHistory(historyBefore); });
+    historyOlder?.addEventListener('click', () => {
+      if (!historyBefore || !historyHasOlder || historyLoading) return;
+      // Keyboard/fallback readers also leave the live edge before requesting older content.
+      finishTimelineReplay(false);timelineAtBottom=false;
+      if(followScrollFrame!==null){cancelAnimationFrame(followScrollFrame);followScrollFrame=null;}
+      timeline.scrollTop=0;historyRetryNeedsGesture=false;
+      loadSessionHistory(historyBefore);
+    });
     // The first event card is the top sentinel; no extra timeline child can disturb ordering/cap invariants.
     let historySentinel = null;
     let historyNearTop = false;
-    const requestOlderNearTop = () => {
+    const requestOlderNearTop = (gesture = false) => {
+      if (historyRetryNeedsGesture && !gesture) return;
       if (historyObserver && !historyNearTop) return;
-      if (historyHasOlder && historyBefore && !historyBootstrapPending && !historyLoading && !timelineAtBottom && timeline.scrollTop <= 160) loadSessionHistory(historyBefore);
+      if (historyHasOlder && historyBefore && !historyBootstrapPending && !historyLoading && !timelineAtBottom && timeline.scrollTop <= 160) {historyRetryNeedsGesture=false;loadSessionHistory(historyBefore);}
     };
     const historyObserver = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
       historyNearTop = entries.some(entry => entry.isIntersecting);
@@ -5719,9 +5730,9 @@
       if (first) historyObserver.observe(first);
     }
     new MutationObserver(observeHistoryTop).observe(timeline,{childList:true});
-    timeline.addEventListener('scroll',requestOlderNearTop,{passive:true});
-    timeline.addEventListener('wheel',event=>{if(event.deltaY<0)requestOlderNearTop();},{passive:true});
-    timeline.addEventListener('touchend',requestOlderNearTop,{passive:true});
+    timeline.addEventListener('scroll',()=>requestOlderNearTop(),{passive:true});
+    timeline.addEventListener('wheel',event=>{if(event.deltaY<0)requestOlderNearTop(true);},{passive:true});
+    timeline.addEventListener('touchend',()=>requestOlderNearTop(true),{passive:true});
     async function startApp() {
       resetConversation();
       updateLocalTime();
