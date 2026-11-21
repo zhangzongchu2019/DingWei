@@ -137,6 +137,8 @@ async function boot(browser, baseUrl, { provFlag = true, override = null, stored
   await page.route('**/status', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
     session: 'fixture-cli-view', state: 'idle', readonly: true, can_write: false,
     owner: 'fixture', model: 'fixture-model', cost_total: 0, cost_last: 0, turns: 0 }) }));
+  // This projection-only fixture has no persistent history capability. Make that explicit instead of an accidental 404.
+  await page.route('**/history*', r=>r.fulfill({status:503,contentType:'application/json',body:'{"code":"feature_disabled"}'}));
   await page.route('**/events', r => r.fulfill({ status: 200, contentType: 'text/event-stream', body: '' }));
   await page.addInitScript(arg => {
     window.PROVENANCE_ICONS_V1 = arg.provFlag;
@@ -380,6 +382,9 @@ async function shot(page, name) {
         assert.strictEqual(cur.html, base.html, `G9 窄屏 ${vp.width} 初始关态 innerHTML 与基锚字节不同`);
         assert.strictEqual(cur.cls, base.cls, `G9 窄屏 ${vp.width} 初始关态 body class 与基锚不同`);
       });
+      // S-MOBILE-2 retains this control inside the collapsed More menu. Open it through the visible summary.
+      await pN.locator('#mobileTools > summary').click();
+      assert.ok(await pN.locator('#cliViewBtn').isVisible(),'G9 More must expose the retained CLI control');
       await pN.click('#cliViewBtn');
       await checks.check(`G9 窄屏 ${vp.width}×${vp.height}：CLI 开态横向溢出 0、按钮≥40、长命令不横滚`, async () => {
         const overflow = await pN.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

@@ -15,7 +15,7 @@ const assert = require('assert');
 const fs = require('fs');
 const http = require('http');
 const path = require('path');
-const { chromium, webkit } = require('playwright');
+const { chromium, webkit, devices } = require('playwright');
 const ENGINE = process.argv.includes('--webkit') ? webkit : chromium;
 const { agentRecord } = require('./fixture-agents');
 
@@ -161,14 +161,18 @@ async function scrollSession(frame) {
 (async () => {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${server.address().port}`;
-  const browser = await chromium.launch(process.env.PW_CHANNEL ? { headless: true, channel: process.env.PW_CHANNEL } : { headless: true });
+  const executable=process.argv.find(arg=>arg.startsWith('--webkit-executable='))?.slice(20);
+  const browser = await ENGINE.launch({headless:true,...(ENGINE===chromium&&process.env.PW_CHANNEL?{channel:process.env.PW_CHANNEL}:{}),...(ENGINE===webkit&&executable?{executablePath:executable}:{})});
+  assert.strictEqual(browser.browserType().name(),ENGINE.name(),'selected browser engine must match the actual launcher');
+  console.log('ENGINE='+browser.browserType().name()+' VERSION='+browser.version());
   try {
     for (const vp of [{ width: 393, height: 852 }, { width: 390, height: 844 }, { width: 360, height: 780 }]) {
       const tag = `${vp.width}x${vp.height}`;
-      const context = await browser.newContext({ viewport: vp, isMobile: true, hasTouch: true, deviceScaleFactor: vp.width === 393 ? 3 : 2 });
+      const context = await browser.newContext({ viewport: vp, isMobile: true, hasTouch: true, deviceScaleFactor: vp.width === 393 ? 3 : 2, ...(ENGINE===webkit?{userAgent:devices['iPhone 15 Pro'].userAgent}:{}) });
       const page = await context.newPage();
       page.setDefaultTimeout(10000);
       console.log(`viewport ${tag}:`);
+      if(vp.width===393)assert.strictEqual(await page.evaluate(()=>devicePixelRatio),3,'iPhone target must use DPR3');
       await grid(`old login readable without horizontal overflow (${tag})`, async () => {
         await page.goto(`${base}/console/login`);
         assert.ok(await page.locator('meta[name=viewport]').count() >= 1, '旧登录页必须有 viewport meta');
@@ -179,7 +183,7 @@ async function scrollSession(frame) {
       await grid(`new-platform login targets >=40px and no overflow (${tag})`, async () => {
         await page.goto(`${base}/np-login`);
         assert.strictEqual(await overflow(page), 0, '新平台登录页横向溢出必须为 0');
-        const small = await page.evaluate(() => [...document.querySelectorAll('input,button')].filter((el) => el.offsetParent !== null).map((el) => ({ id: el.id, h: el.getBoundingClientRect().height })).filter((r) => r.h < 40));
+        const small = await page.evaluate(() => [...document.querySelectorAll('input,button')].filter((el) => { const r=el.getBoundingClientRect(); return el.offsetParent !== null && r.width>0 && r.height>0; }).map((el) => ({ id: el.id, h: el.getBoundingClientRect().height })).filter((r) => r.h < 40));
         assert.deepStrictEqual(small, [], `登录页可见 input/button 高度必须≥40px: ${JSON.stringify(small)}`);
         await shot(page, `login-newplat-${tag}`);
       });
@@ -218,7 +222,7 @@ async function scrollSession(frame) {
         const scrolled = await scrollSession(frame);
         assert.ok(scrolled.found && scrolled.scrollTop > 0, `会话必须能纵向滚动阅读: ${JSON.stringify(scrolled)}`);
         const smallTargets = await frame.evaluate(() => [...document.querySelectorAll('button,input,select,a,[role=button]')]
-          .filter((el) => el.offsetParent !== null)
+          .filter((el) => { const r=el.getBoundingClientRect(); return el.offsetParent !== null && r.width>0 && r.height>0; })
           .map((el) => { const r = el.getBoundingClientRect(); return { id: el.id || String(el.className).slice(0, 20), w: Math.round(r.width), h: Math.round(r.height) }; })
           .filter((r) => r.h < 40 || r.w < 40));
         assert.deepStrictEqual(smallTargets, [], `会话阅读页可见点击目标必须≥40px: ${JSON.stringify(smallTargets)}`);
@@ -247,6 +251,10 @@ async function scrollSession(frame) {
         assert.strictEqual(await f.locator('#humanInput').isDisabled(),true,'M2-3 readonly textarea disabled');
         assert.strictEqual(await f.locator('#sendBtn').isDisabled(),true,'M2-3 readonly send disabled');
         assert.strictEqual(await f.locator('#copyUnlockBtn').isVisible(),false,'M2-3 no copy-unlock control on mobile');
+        assert.strictEqual(await f.locator('#humanInput').getAttribute('placeholder'),'','M2-3 readonly input has only the separate short hint');
+        assert.ok((await f.locator('#humanInput').boundingBox()).height<=50,'M2-6 readonly placeholder must not reserve obsolete multi-line space');
+        const gray=await f.locator('#sendBtn').evaluate(n=>getComputedStyle(n,'::before').backgroundColor.match(/\d+/g).slice(0,3).map(Number));
+        assert.ok(Math.max(...gray)-Math.min(...gray)<30,'M2-3 disabled send must use neutral gray');
         await f.evaluate(()=>{stats.readonly=false;updateHeaderLock();humanInput.focus();stats.readonly=true;updateHeaderLock();});
         assert.strictEqual(await f.locator('#humanInput').isDisabled(),true,'M2-3 permission loss must disable focused input immediately');
         assert.strictEqual(await f.locator('#sendBtn').isDisabled(),true,'M2-3 send follows permission loss');
@@ -263,16 +271,23 @@ async function scrollSession(frame) {
         assert.strictEqual(m.gap,'5px','M2-6 timeline display gap must halve to 5px');
         assert.strictEqual(m.font,'14px','M2-6 body text must retain its size');assert.strictEqual(m.padding,'5px','M2-6 display padding must halve');
         assert.ok(m.hit>=40&&parseFloat(m.visual)>=7,`M2-6 transparent hit area must preserve 40px target without fattening visual: ${JSON.stringify(m)}`);
+        await f.locator('#mobileTools > summary').click();
+        assert.ok(await f.locator('#cliViewBtn').isVisible(),'M2-6 More must expose retained CLI control');
+        const tools=await f.evaluate(()=>[...document.querySelectorAll('#mobileToolsPane button,#mobileToolsPane label,#mobileToolsPane summary')].map(n=>{const b=n.getBoundingClientRect();return{id:n.id,w:b.width,h:b.height};}).filter(b=>b.w>0&&b.h>0));
+        assert.ok(tools.length>=3&&tools.every(b=>b.w>=40&&b.h>=40),`M2-6 retained tool hit areas >=40px: ${JSON.stringify(tools)}`);
+        await f.locator('#mobileTools > summary').click();
       });
       await grid(`M2-8 visual viewport bounds and M2-9 shared top row (${tag})`,async()=>{
-        const row=await page.evaluate(()=>{const a=document.getElementById('navToggle').getBoundingClientRect(),b=document.getElementById('tabs').getBoundingClientRect();return{a:a.toJSON(),b:b.toJSON(),height:innerHeight,scroll:document.documentElement.scrollHeight};});
+        const row=await page.evaluate(()=>{const a=document.getElementById('navToggle').getBoundingClientRect(),b=document.getElementById('tabs').getBoundingClientRect();return{a:a.toJSON(),b:b.toJSON(),height:innerHeight,bodyHeight:document.body.getBoundingClientRect().height,visualHeight:visualViewport.height,scroll:document.documentElement.scrollHeight};});
         assert.ok(Math.abs(row.a.y-row.b.y)<=12,'M2-9 menu and tabs must share one row');
+        assert.ok(Math.abs(row.bodyHeight-row.visualHeight)<2,'M2-8 outer body must follow visualViewport height');
         assert.ok(row.scroll<=row.height+1,'M2-8 outer page must not scroll');
         await page.setViewportSize({width:vp.width,height:500});
         const f=await waitSessionFrame(page,SESSIONS[0]);
-        await page.waitForFunction(()=>Math.abs(document.body.getBoundingClientRect().height-visualViewport.height)<2);
+        const fits=await page.waitForFunction(()=>Math.abs(document.body.getBoundingClientRect().height-visualViewport.height)<2,null,{timeout:3000}).then(()=>true,()=>false);
+        assert.ok(fits,'M2-8 outer body must follow visualViewport height after keyboard resize');
         await f.waitForFunction(()=>Math.abs(document.body.getBoundingClientRect().height-innerHeight)<2,null,{timeout:3000});
-        const bounds=await f.evaluate(()=>({bottom:document.querySelector('.composer').getBoundingClientRect().bottom,height:innerHeight,scroll:document.documentElement.scrollHeight}));
+        const bounds=await f.evaluate(()=>({bottom:document.querySelector('.composer').getBoundingClientRect().bottom,height:innerHeight,bodyHeight:document.body.getBoundingClientRect().height,visualHeight:visualViewport.height,scroll:document.documentElement.scrollHeight}));
         assert.ok(bounds.bottom<=bounds.height+1&&bounds.scroll<=bounds.height+1,`M2-8 keyboard-sized viewport must contain composer: ${JSON.stringify(bounds)}`);
         await page.setViewportSize(vp);
       });
@@ -310,7 +325,7 @@ async function scrollSession(frame) {
       await grid(`click targets >=40px (${tag})`, async () => {
         await openDrawer(page);
         const targets = await page.evaluate(() => {
-          const pick = (sel) => [...document.querySelectorAll(sel)].filter((el) => el.offsetParent !== null).map((el) => { const r = el.getBoundingClientRect(); return { sel, w: r.width, h: r.height }; });
+          const pick = (sel) => [...document.querySelectorAll(sel)].filter((el) => { const r=el.getBoundingClientRect(); return el.offsetParent !== null && r.width>0 && r.height>0; }).map((el) => { const r = el.getBoundingClientRect(); return { sel, w: r.width, h: r.height }; });
           return [...pick('#navToggle'), ...pick('#a button'), ...pick('#platform-items a'), ...pick('#themeBtn'), ...pick('#agentNavMode'), ...pick('#logoutBtn'), ...pick('#tabs .tab'), ...pick('#tabs .tab .x')];
         });
         assert.ok(targets.length >= 10, `取样目标过少: ${targets.length}`);

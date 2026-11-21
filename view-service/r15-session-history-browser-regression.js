@@ -3,7 +3,8 @@ const assert = require('assert');
 const fs = require('fs');
 const http = require('http');
 const path = require('path');
-const { chromium } = require('playwright');
+const { chromium, webkit } = require('playwright');
+const ENGINE=process.argv.includes('--webkit')?webkit:chromium;
 
 const html = fs.readFileSync(path.join(__dirname, 'renderer-canary-sse.html'));
 const rendererOverride = process.env.RENDERER_OVERRIDE;
@@ -14,6 +15,8 @@ let forcedHistoryFailure = 0;
 let forcedHistoryGap = false;
 let failNextOlder = false;
 let olderRequestCount = 0;
+let holdOlder = false;
+const heldOlder = [];
 const eventRow = (seq) => {
   const paired = seq === 50 || seq === 51;
   const event = {
@@ -46,8 +49,11 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'content-type': 'application/json' }); res.end('{}'); return;
   }
   if (url.pathname === '/view/r15/test-fail-next') {failNextOlder=true;res.writeHead(200);res.end('ok');return;}
+  if (url.pathname === '/view/r15/test-allow-retry') {failNextOlder=false;res.writeHead(200);res.end('ok');return;}
+  if (url.pathname === '/view/r15/test-hold-older') {holdOlder=true;res.writeHead(200);res.end('ok');return;}
+  if (url.pathname === '/view/r15/test-release-older') {holdOlder=false;for(const send of heldOlder.splice(0))send();res.writeHead(200);res.end('ok');return;}
   if (url.pathname === '/view/r15/history') {
-    if(url.searchParams.has('before')){olderRequestCount++;if(failNextOlder){failNextOlder=false;res.writeHead(500);res.end('{}');return;}}
+    if(url.searchParams.has('before')){olderRequestCount++;if(failNextOlder){res.writeHead(500);res.end('{}');return;}}
     const failure = forcedHistoryFailure;
     if (failure) { res.writeHead(failure, { 'content-type': 'application/json' }); res.end(JSON.stringify({ code: `mock_${failure}` })); return; }
     const before = url.searchParams.get('before');
@@ -60,8 +66,8 @@ const server = http.createServer((req, res) => {
       gaps: forcedHistoryGap ? [{ after_seq: 100, started_at: new Date(1700000000000).toISOString(), reason: 'feature_disabled', lost_events: 1 }] : [],
       has_older: before !== '101', before_seq: before === '101' ? null : 101, gap_before: forcedHistoryGap,
     };
-    res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
-    res.end(JSON.stringify(page)); return;
+    const send=()=>{res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });res.end(JSON.stringify(page));};
+    if(before&&holdOlder){res.writeHead(200,{'content-type':'application/json','cache-control':'no-store'});res.flushHeaders();heldOlder.push(()=>res.end(JSON.stringify(page)));}else send();return;
   }
   if (url.pathname === '/view/r15/events') {
     res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', connection: 'keep-alive' });
@@ -84,7 +90,9 @@ async function main() {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const address = server.address();
   const browserOptions = process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {};
-  const browser = await chromium.launch(browserOptions);
+  const browser = await ENGINE.launch(ENGINE===chromium?browserOptions:{executablePath:process.argv.find(arg=>arg.startsWith('--webkit-executable='))?.slice(20)});
+  console.log('ENGINE='+browser.browserType().name()+' VERSION='+browser.version());
+  assert.strictEqual(browser.browserType().name(),ENGINE.name(),'history regression must use the requested engine');
   try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
     // 时序窗定因见 docs/reviews/browser-flake-windows/REPORT.md:原前置只等渲染缓冲
@@ -101,30 +109,24 @@ async function main() {
     const timeline = page.locator('#timeline');
     await page.waitForFunction(() => pendingRenders.size === 0 && c1MergeBuf.size === 0 && followScrollFrame === null && document.fonts.status === 'loaded', null, { timeout: 7000 });
     assert.strictEqual(await page.evaluate(() => replayInProgress), true, 'replay window knob must keep replay open until the release gesture');
-    await timeline.evaluate((n) => { n.style.scrollBehavior = 'auto'; n.scrollTop = 300; });
+    await timeline.evaluate(n=>{n.style.scrollBehavior='auto';});
     const box = await timeline.boundingBox();
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    // 大幅上翻真手势:即便有补滚先落底,-600 仍产生 gap>160 的离底位移;重放窗内
-    // 唯一补滚来源 followScrollFrame 是 rAF,帧序上 scroll 步骤先于 rAF,抢不到
-    // 释放判定之前 ⇒ 无竞态。3000ms 上界沿用原值:释放是手势后首个 scroll 事件
-    // 内的同步判定,3s 远大于负载下的帧调度余量。
-    await page.mouse.wheel(0, -100);
-    await page.waitForFunction(() => timelineAtBottom === false, null, { timeout: 3000 });
-    // Capture the viewport anchor in the capture phase of the real scroll that triggers paging.
-    // The original assertions below remain unchanged, including the 2px anchor bound.
-    await timeline.evaluate(n=>n.addEventListener('scroll',()=>{
-      const node=[...n.children].find(el=>el.getBoundingClientRect().bottom>n.getBoundingClientRect().top);
-      window.r15Anchor=node; window.r15BeforeTop=node.getBoundingClientRect().top;
-      window.r15OriginalFirst=n.firstElementChild.innerText.match(/R15_HISTORY_SEQ_\d+/)?.[0];
-      window.r15BeforeScroll={top:n.scrollTop,height:n.scrollHeight,client:n.clientHeight,overflowAnchor:getComputedStyle(n).overflowAnchor};
-    },{capture:true,once:true}));
+    await page.mouse.move(box.x+box.width-2,box.y+box.height/2);
+    // Real wheel events trigger IO and a request. Hold that response until WebKit's
+    // smooth wheel sequence has reached the top, so only insertion (not user motion)
+    // contributes to the unchanged strict 2px anchor assertion.
     assert.strictEqual(await page.getByRole('button',{name:'向上翻页'}).evaluate(n=>getComputedStyle(n).clipPath),'inset(50%)','paging must not require a visible button');
-    await page.mouse.wheel(0,-600);
-    await page.waitForFunction(()=>!!window.r15Anchor,null,{timeout:3000});
-    const originalFirst=await page.evaluate(()=>window.r15OriginalFirst);
-    const anchor=await page.evaluateHandle(()=>window.r15Anchor);
-    const beforeTop=await page.evaluate(()=>window.r15BeforeTop);
-    const beforeScroll=await page.evaluate(()=>window.r15BeforeScroll);
+    await page.evaluate(()=>fetch('/view/r15/test-hold-older'));
+    const distance=await timeline.evaluate(n=>n.scrollHeight);
+    await page.mouse.wheel(0,-distance);
+    const autoRequested=await page.waitForFunction(()=>historyLoading&&timeline.scrollTop===0&&timelineAtBottom===false,null,{timeout:3000}).then(()=>true,()=>false);
+    assert.ok(autoRequested,'automatic top sentinel must request older history');
+    assert.strictEqual(heldOlder.length,1,'paging must not reenter while the older request is outstanding');
+    const originalFirst = await timeline.evaluate((n) => n.firstElementChild.innerText.match(/R15_HISTORY_SEQ_\d+/)?.[0]);
+    const anchor = await timeline.evaluateHandle((n) => [...n.children].find(node => node.getBoundingClientRect().bottom > n.getBoundingClientRect().top));
+    const beforeTop = await anchor.evaluate((n) => n.getBoundingClientRect().top);
+    const beforeScroll = await timeline.evaluate((n) => ({ top: n.scrollTop, height: n.scrollHeight, client: n.clientHeight, overflowAnchor: getComputedStyle(n).overflowAnchor }));
+    await page.evaluate(()=>fetch('/view/r15/test-release-older'));
     const requested=await page.waitForFunction(()=>document.getElementById('timeline').textContent.includes('R15_HISTORY_SEQ_001'),null,{timeout:7000}).then(()=>true,()=>false);
     assert.ok(requested,'automatic top sentinel must request older history');
     try {
@@ -184,11 +186,16 @@ async function main() {
     // Exercise the touch scroll event path separately from the genuine wheel path above.
     const rt=retry.locator('#timeline');await rt.evaluate(n=>{n.scrollTop=300;});
     const rb=await rt.boundingBox();await retry.mouse.move(rb.x+rb.width-2,rb.y+rb.height/2);
+    const requestsBeforeFailure=olderRequestCount;
     await retry.evaluate(()=>fetch('/view/r15/test-fail-next'));
     await rt.evaluate(n=>{n.dispatchEvent(new Event('touchstart',{bubbles:true}));n.scrollTop=0;});
-    await retry.locator('#historyFeedback').waitFor({state:'visible',timeout:3000}).catch(async e=>{console.error('retry-failure-debug',await retry.evaluate(()=>({top:timeline.scrollTop,height:timeline.clientHeight,scrollHeight:timeline.scrollHeight,replayInProgress,timelineAtBottom,historyLoading,historyHasOlder,historyNearTop,feedback:document.getElementById('historyFeedback').textContent})),{failNextOlder,olderRequestCount});throw e;});
+    const failureVisible=await retry.locator('#historyFeedback').waitFor({state:'visible',timeout:3000}).then(()=>true,()=>false);
+    assert.ok(failureVisible,'history failure must remain visible until another gesture');
+    await retry.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    assert.strictEqual(olderRequestCount,requestsBeforeFailure+1,'history failure must not retry without another gesture');
     assert.ok((await retry.locator('#historyFeedback').textContent()).includes('再向上滑动'),'history failure must explain scroll retry');
     const requestsBeforeRetry=olderRequestCount;
+    await retry.evaluate(()=>fetch('/view/r15/test-allow-retry'));
     await rt.dispatchEvent('touchend');await retry.getByText('R15_HISTORY_SEQ_001').waitFor();
     assert.strictEqual(olderRequestCount,requestsBeforeRetry+1,'one retry gesture must produce one request, not reenter');
     assert.strictEqual(await retry.locator('#historyFeedback').isHidden(),true,'successful retry clears failure hint');
@@ -207,7 +214,7 @@ async function main() {
       }
       await failedPage.close();
     }
-    console.log(`PASS channel=${process.env.PW_CHANNEL || 'bundled-chromium'} latest=100 older=100 live=1 live_after_page=true cursor_exclusive=true anchor_delta_px=${(afterTop - beforeTop).toFixed(2)} post_live_anchor_delta_px=${postLiveAnchorDelta.toFixed(2)} history_pair_cards=1 feature_disabled_gap=true errors=503,401,404,500 live_unblocked=true`);
+    console.log(`PASS engine=${ENGINE.name()} channel=${ENGINE===webkit?'webkit':(process.env.PW_CHANNEL || 'bundled-chromium')} latest=100 older=100 live=1 live_after_page=true cursor_exclusive=true anchor_delta_px=${(afterTop - beforeTop).toFixed(2)} post_live_anchor_delta_px=${postLiveAnchorDelta.toFixed(2)} history_pair_cards=1 feature_disabled_gap=true errors=503,401,404,500 live_unblocked=true`);
   } finally {
     await browser.close();
     await new Promise((resolve) => server.close(resolve));
