@@ -1,3 +1,4 @@
+const { revealMobileTools } = require('./renderer-regression-selfhost');
 // 🔴 在【真 console 页的真 iframe 内】验截屏遮罩 —— 因为业主实际走的就是这条路。
 //
 // 为什么必须单独立这一件(组长 ts-No.4 判为**阻断项**,不是备查):
@@ -284,7 +285,7 @@ const MEASURE = () => {
               return Promise.resolve(c);
             });
           }, [800, 600]);
-          await frame.click('#shotBtn');
+          await revealMobileTools(frame); await frame.click('#shotBtn');
           await frame.waitForSelector('#shotOverlay:not([hidden])', { timeout: 20000 });
           const m = await frame.evaluate(() => {
             const box = (el) => {
@@ -369,7 +370,7 @@ const MEASURE = () => {
           });
           // 开遮罩 → 量 → 关遮罩(浅色 / 暗色各一次,**同一个文档内**对照)
           const shoot = async () => {
-            await frame.click('#shotBtn');
+            await revealMobileTools(frame); await frame.click('#shotBtn');
             await frame.waitForSelector('#shotOverlay:not([hidden])', { timeout: 20000 });
             const m = await frame.evaluate(MEASURE);
             const pt = pickScrimPoint(m);
@@ -383,18 +384,10 @@ const MEASURE = () => {
             return { m, pt, scrim };
           };
           const light = await shoot();
-          // S-R62-MOBILE：窄屏（≤768）◐ 在抽屉里且抽屉默认收起；先开抽屉再点主题。
-          // 点主题不是导航、产品不自动收抽屉 ⇒ 点完后走业主真实路径「点遮罩空白处」收起，
-          // 否则 navMask 会挡住 iframe 内的后续点击。主题传播等待与几何/对比度判据一字不改。
-          if (vp.width <= 768) {
-            await page.locator('#navToggle').click();
-            await page.waitForFunction(() => document.querySelector('nav').classList.contains('open'));
-          }
-          await page.click('#themeBtn');
-          if (vp.width <= 768) {
-            await page.locator('#navMask').click({ position: { x: vp.width - 20, y: vp.height - 20 } });
-            await page.waitForFunction(() => !document.querySelector('nav').classList.contains('open'));
-          }
+          // S-MOBILE-2: mobile follows the system and has no theme button;
+          // desktop retains its original real manual-toggle path.
+          if(vp.width<=768)await page.emulateMedia({colorScheme:'dark'});
+          else await page.click('#themeBtn');
           // 🔴 必须等它真的传到 pane:BroadcastChannel / storage 都是异步的,
           //    不等就会量到"开关点了、pane 还是浅色"的那一瞬 —— 那正是本条要抓的缺陷。
           await frame.waitForFunction(() => document.body.dataset.theme === 'dark', null, { timeout: 20000 });

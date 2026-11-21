@@ -13,6 +13,7 @@ const seenCursors = [];
 const eventStreams = new Set();
 let forcedHistoryFailure = 0;
 let forcedHistoryGap = false;
+let shortHistory = "";
 let failNextOlder = false;
 let olderRequestCount = 0;
 let holdOlder = false;
@@ -37,6 +38,7 @@ const eventRow = (seq) => {
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://127.0.0.1');
   if (url.pathname === '/view/r15') {
+    shortHistory=url.searchParams.get('short')||'';
     forcedHistoryFailure = Number(url.searchParams.get('failure')) || 0;
     forcedHistoryGap = url.searchParams.get('gap') === '1';
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); res.end(pageHTML); return;
@@ -58,9 +60,10 @@ const server = http.createServer((req, res) => {
     if (failure) { res.writeHead(failure, { 'content-type': 'application/json' }); res.end(JSON.stringify({ code: `mock_${failure}` })); return; }
     const before = url.searchParams.get('before');
     seenCursors.push(before || 'latest');
-    const events = before === '101'
+    let events = before === '101'
       ? Array.from({ length: 100 }, (_, i) => eventRow(1 + i))
       : Array.from({ length: 100 }, (_, i) => eventRow(101 + i));
+    if(shortHistory&&before!=='101')events=shortHistory==='empty'?events.map(row=>({...row,event:JSON.stringify({kind:'state_change',data:{change:'synthetic_epoch_seed'}})})):[eventRow(101)];
     const page = {
       generation: 'generation-r15', high_water: 200, events,
       gaps: forcedHistoryGap ? [{ after_seq: 100, started_at: new Date(1700000000000).toISOString(), reason: 'feature_disabled', lost_events: 1 }] : [],
@@ -73,6 +76,7 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', connection: 'keep-alive' });
     eventStreams.add(res);
     const live = { kind: 'assistant_text', text: 'R15_LIVE_SEQ_201', delivery_id: 'r15-live', turn_id: 'r15-live' };
+    if(shortHistory==='empty'){res.write(': open\n\n');req.on('close',()=>{eventStreams.delete(res);try{res.end();}catch(_){}});return;}
     if (forcedHistoryFailure !== 503) live._history = { generation: 'generation-r15', seq: 201, event_id: 'r15-live-201' };
     res.write(`data: ${JSON.stringify(live)}\n\n`);
     req.on('close', () => { eventStreams.delete(res); try { res.end(); } catch (_) {} }); return;
@@ -196,10 +200,34 @@ async function main() {
     assert.ok((await retry.locator('#historyFeedback').textContent()).includes('再向上滑动'),'history failure must explain scroll retry');
     const requestsBeforeRetry=olderRequestCount;
     await retry.evaluate(()=>fetch('/view/r15/test-allow-retry'));
-    await rt.dispatchEvent('touchend');await retry.getByText('R15_HISTORY_SEQ_001').waitFor();
+    await rt.evaluate(n=>{for(const [type,field,y] of [['touchstart','touches',10],['touchmove','touches',60],['touchend','changedTouches',60]]){const e=new Event(type,{bubbles:true});Object.defineProperty(e,field,{value:[{clientY:y}]});n.dispatchEvent(e);}});await retry.getByText('R15_HISTORY_SEQ_001').waitFor();
     assert.strictEqual(olderRequestCount,requestsBeforeRetry+1,'one retry gesture must produce one request, not reenter');
     assert.strictEqual(await retry.locator('#historyFeedback').isHidden(),true,'successful retry clears failure hint');
     await retry.close();
+    // Non-scrollable folded pages and control-only pages still accept an upward gesture.
+    for(const mode of ['wheel','touch','empty']){
+      const short=await browser.newPage({viewport:{width:393,height:852}});
+      const startRequests=seenCursors.length;
+      await short.goto(`http://127.0.0.1:${address.port}/view/r15?short=${mode}`);
+      await short.waitForFunction(()=>!historyBootstrapPending&&!historyLoading&&historyHasOlder&&historyBefore===101);
+      if(mode!=='empty')await short.getByText('R15_HISTORY_SEQ_101').waitFor();
+      const st=short.locator('#timeline');
+      assert.ok(await st.evaluate(n=>n.scrollHeight<=n.clientHeight+1),'short-history fixture must fit without a scrollbar');
+      if(mode==='empty')assert.strictEqual(await st.locator(':scope > *').count(),0,'control-only history has no visible sentinel card');
+      const beforeTap=olderRequestCount;
+      await st.evaluate(n=>{for(const [type,field] of [['touchstart','touches'],['touchend','changedTouches']]){const e=new Event(type,{bubbles:true});Object.defineProperty(e,field,{value:[{clientY:10}]});n.dispatchEvent(e);}});
+      await short.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+      assert.strictEqual(olderRequestCount,beforeTap,'tap must not request older history');
+      if(mode==='touch'){
+        await st.evaluate(n=>{for(const [type,field,y] of [['touchstart','touches',10],['touchmove','touches',60],['touchend','changedTouches',60]]){const e=new Event(type,{bubbles:true});Object.defineProperty(e,field,{value:[{clientY:y}]});n.dispatchEvent(e);}});
+      }else{
+        const box=await st.boundingBox();await short.mouse.move(box.x+box.width-2,box.y+box.height/2);await short.mouse.wheel(0,-300);
+      }
+      const loaded=await short.getByText('R15_HISTORY_SEQ_001').waitFor({timeout:7000}).then(()=>true,()=>false);
+      assert.ok(loaded,'upward gesture on a short or empty history page must load older records');
+      assert.deepStrictEqual(seenCursors.slice(startRequests),['latest','101'],'short-page paging must use one exclusive cursor request');
+      await short.close();
+    }
     const gapPage = await browser.newPage({ viewport: { width: 1280, height: 800 } });
     await gapPage.goto(`http://127.0.0.1:${address.port}/view/r15?gap=1`, { waitUntil: 'domcontentloaded' });
     await gapPage.getByText('这段历史未保存').waitFor({ timeout: 7000 });
@@ -214,7 +242,7 @@ async function main() {
       }
       await failedPage.close();
     }
-    console.log(`PASS engine=${ENGINE.name()} channel=${ENGINE===webkit?'webkit':(process.env.PW_CHANNEL || 'bundled-chromium')} latest=100 older=100 live=1 live_after_page=true cursor_exclusive=true anchor_delta_px=${(afterTop - beforeTop).toFixed(2)} post_live_anchor_delta_px=${postLiveAnchorDelta.toFixed(2)} history_pair_cards=1 feature_disabled_gap=true errors=503,401,404,500 live_unblocked=true`);
+    console.log(`PASS engine=${ENGINE.name()} channel=${ENGINE===webkit?'webkit':(process.env.PW_CHANNEL || 'bundled-chromium')} latest=100 older=100 live=1 live_after_page=true cursor_exclusive=true anchor_delta_px=${(afterTop - beforeTop).toFixed(2)} post_live_anchor_delta_px=${postLiveAnchorDelta.toFixed(2)} history_pair_cards=1 short_page_gestures=wheel,touch,empty tap_does_not_page=true feature_disabled_gap=true errors=503,401,404,500 live_unblocked=true`);
   } finally {
     await browser.close();
     await new Promise((resolve) => server.close(resolve));

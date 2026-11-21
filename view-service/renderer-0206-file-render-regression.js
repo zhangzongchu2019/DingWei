@@ -1,3 +1,4 @@
+const { revealMobileTools } = require('./renderer-regression-selfhost');
 // 0.2.0.6 A 线功能级验收：**真的用界面传，真的看正文渲染**。
 //
 // 🔴 为什么是这个形状：0.2.0.5 的六条验收里没有一条是「打开界面试一次」，
@@ -1304,7 +1305,7 @@ async function t(name, fn) {
         return Promise.resolve(c);
       });
     });
-    await page.click('#shotBtn');
+    await revealMobileTools(page); await page.click('#shotBtn');
     await page.waitForSelector('#shotOverlay:not([hidden])', { timeout: 15000 });
     assert.strictEqual(await page.evaluate(() => document.getElementById('shotCanvas').width), 200, '抓到的帧应进画布');
     // 框选右半
@@ -1317,7 +1318,7 @@ async function t(name, fn) {
     assert.strictEqual(await page.evaluate(() => document.getElementById('shotOverlay').hidden), true, '上传后遮罩必须关掉');
     // 取消路径:不得上传
     const before2 = uploadCalls.length;
-    await page.click('#shotBtn');
+    await revealMobileTools(page); await page.click('#shotBtn');
     await page.waitForSelector('#shotOverlay:not([hidden])', { timeout: 15000 });
     await page.click('#shotCancel');
     await page.waitForTimeout(500);
@@ -1357,7 +1358,7 @@ async function t(name, fn) {
       // 🔴 关键:**一行缝都不设**。这一页上 screenshotFrameSource 必须仍是 null。
       assert.strictEqual(await fpage.evaluate(() => typeof window.__dwSetScreenshotFrameSource), 'function',
         '测试缝的设置函数应存在(但本条不调用它)');
-      await fpage.click('#shotBtn');
+      await revealMobileTools(fpage); await fpage.click('#shotBtn');
       await fpage.waitForSelector('#shotOverlay:not([hidden])', { timeout: 20000 });
       const got = await fpage.evaluate(() => ({
         w: document.getElementById('shotCanvas').width,
@@ -1411,7 +1412,7 @@ async function t(name, fn) {
         });
       }, [SRC_W, SRC_H]);
 
-      await page.click('#shotBtn');
+      await revealMobileTools(page); await page.click('#shotBtn');
       await page.waitForSelector('#shotOverlay:not([hidden])', { timeout: 15000 });
       const geo = await page.evaluate(() => {
         const box = (id) => {
@@ -1596,7 +1597,7 @@ async function t(name, fn) {
       for (const vp of [{ width: 1280, height: 900 }, { width: 1280, height: 1600 }, { width: 420, height: 900 }]) {
         await page.setViewportSize(vp);
         await page.waitForTimeout(150);
-        await page.click('#shotBtn');
+        await revealMobileTools(page); await page.click('#shotBtn');
         await page.waitForSelector('#shotOverlay:not([hidden])', { timeout: 15000 });
         const m = await page.evaluate(() => {
           const box = (el) => {
@@ -1707,7 +1708,7 @@ async function t(name, fn) {
     // 一条腿:开遮罩 →(可选)真 pointer 拖 → 读产品自己的 shotRect → 上传 → 取字节
     const shoot = async (label, dragCss) => {
       bodies.length = 0;
-      await page.click('#shotBtn');
+      await revealMobileTools(page); await page.click('#shotBtn');
       await page.waitForSelector('#shotOverlay:not([hidden])', { timeout: 15000 });
       const geo = await page.evaluate(() => {
         const box = (id) => {
@@ -1833,7 +1834,7 @@ async function t(name, fn) {
         };
       });
 
-      await fpage.click('#shotBtn');   // 🔴 真手势（Playwright 的 trusted click），不是直接调产品函数
+      await revealMobileTools(fpage); await fpage.click('#shotBtn');   // 🔴 真手势（Playwright 的 trusted click），不是直接调产品函数
       await fpage.waitForSelector('#shotOverlay:not([hidden])', { timeout: 20000 });
       const calls = await fpage.evaluate(() => window.__gdmCalls);
       const frame = await fpage.evaluate(() => ({

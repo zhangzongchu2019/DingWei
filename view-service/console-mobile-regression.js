@@ -21,7 +21,7 @@ const { agentRecord } = require('./fixture-agents');
 
 const ROOT = path.join(__dirname, '..');
 const MUTATION = process.argv.find((arg) => arg.startsWith('--mutate='))?.slice(9) || '';
-const allowedMutations = new Set(['', 'mobile-no-drawer', 'mobile-tabs-wrap', 'mobile-input-wide', 'mobile-no-viewport', 'mobile-session-small-targets', 'mobile-drawer-width', 'mobile-drawer-close', 'mobile-drawer-mask','m2-status','m2-theme','m2-disable','m2-header','m2-input-attrs','m2-spacing','m2-viewport','m2-toprow','m2-console-hit','m2-console-label']);
+const allowedMutations = new Set(['', 'mobile-no-drawer', 'mobile-tabs-wrap', 'mobile-input-wide', 'mobile-no-viewport', 'mobile-session-small-targets', 'mobile-drawer-width', 'mobile-drawer-close', 'mobile-drawer-mask','m2-status','m2-theme','m2-disable','m2-header','m2-input-attrs','m2-spacing','m2-viewport','m2-toprow','m2-console-hit','m2-console-label','m2-input-gray']);
 if (!allowedMutations.has(MUTATION)) throw new Error(`unknown mutation: ${MUTATION}`);
 const SHOT_DIR = process.env.MOBILE_SHOT_DIR || '';
 
@@ -38,7 +38,10 @@ if (MUTATION === 'm2-theme') mutate("dwThemeShell(dwThemeRead()||(systemTheme&&s
 if (MUTATION === 'm2-console-hit') mutate("content:'';position:absolute;inset:7px 0;z-index:-1;background:#f7f7f7","content:'';position:absolute;inset:0px;z-index:-1;background:#f7f7f7");
 if (MUTATION === 'm2-console-label') mutate('.group-workspace label{min-height:40px;margin:4px 0}', '.group-workspace label{min-height:20px;margin:4px 0}');
 if (MUTATION === 'm2-toprow') mutate('.console-toprow{display:flex;align-items:center;', '.console-toprow{display:block;align-items:center;');
-if (MUTATION === 'm2-viewport') mutate('height:var(--mobile-vv-height,100dvh)', 'height:1000px');
+if (MUTATION === 'm2-viewport') {
+  mutate("  window.addEventListener('resize',schedule);", '  /* mutant: omit window viewport resize listener */');
+  mutate("  if(window.visualViewport){window.visualViewport.addEventListener('resize',schedule);window.visualViewport.addEventListener('scroll',schedule);}", '  /* mutant: omit visual viewport resize/scroll listeners */');
+}
 if (MUTATION === 'mobile-no-drawer') mutate("toggle.onclick=function(){setNav(!navEl.classList.contains('open'));};", 'toggle.onclick=null;');
 if (MUTATION === 'mobile-drawer-width') mutate('width:min(300px,80vw)', 'width:100vw');
 if (MUTATION === 'mobile-drawer-close') mutate("document.getElementById('navClose').onclick=function(){setNav(false);toggle.focus();};", "document.getElementById('navClose').onclick=function(){};");
@@ -58,6 +61,7 @@ if (MUTATION === 'mobile-session-small-targets') {
 
 const rendererKnives = {
   'm2-status': ['.composer .statusbar{display:none}', '.composer .statusbar{display:flex}'],
+  'm2-input-gray': ['#humanInput:disabled{background:var(--line);border-radius:4px}', '#humanInput:disabled{background:transparent;border-radius:4px}'],
   'm2-disable': ['sendBtn.disabled = stats.readonly;', 'sendBtn.disabled = false;'],
   'm2-header': ['body.console-view header.topbar { display:none; }', 'body.console-view header.topbar { display:flex; }'],
   'm2-input-attrs': ['autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"', 'autocomplete="on"'],
@@ -255,6 +259,8 @@ async function scrollSession(frame) {
         assert.strictEqual(await f.locator('#copyUnlockBtn').isVisible(),false,'M2-3 no copy-unlock control on mobile');
         assert.strictEqual(await f.locator('#humanInput').getAttribute('placeholder'),'','M2-3 readonly input has only the separate short hint');
         assert.ok((await f.locator('#humanInput').boundingBox()).height<=50,'M2-6 readonly placeholder must not reserve obsolete multi-line space');
+        const inputGray=await f.locator('#humanInput').evaluate(n=>getComputedStyle(n).backgroundColor);
+        assert.ok(inputGray!=='transparent'&&inputGray!=='rgba(0, 0, 0, 0)','M2-3 disabled textarea must have an explicit gray background');
         const gray=await f.locator('#sendBtn').evaluate(n=>getComputedStyle(n,'::before').backgroundColor.match(/\d+/g).slice(0,3).map(Number));
         assert.ok(Math.max(...gray)-Math.min(...gray)<30,'M2-3 disabled send must use neutral gray');
         await f.evaluate(()=>{stats.readonly=false;updateHeaderLock();humanInput.focus();stats.readonly=true;updateHeaderLock();});

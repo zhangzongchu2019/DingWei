@@ -1,3 +1,4 @@
+const { scrollToHistoryTop } = require('./renderer-regression-selfhost');
 // Hub-sequenced replay regression for late input admission inside an active turn.
 const assert = require('assert');
 const fs = require('fs');
@@ -156,7 +157,7 @@ async function check(page, mode, n, reload = false) {
     ? `TIMELINE_EARLY_AFTER_END_${n}` : `TIMELINE_REPLY_${modeLabel}_${n}`;
   if (mode === 'history-page') {
     await page.waitForFunction(() => !document.getElementById('historyOlder').disabled, null, { timeout: 10000 });
-    await page.locator('#historyOlder').click();
+    await scrollToHistoryTop(page);
     await page.getByText(userText, { exact: false }).waitFor({ timeout: 10000 });
   } else {
     try { await page.getByText(userText, { exact: false }).waitFor({ timeout: 10000 }); }

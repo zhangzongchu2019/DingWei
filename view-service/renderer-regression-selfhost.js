@@ -83,4 +83,19 @@ function finishRegression(err) {
   process.exitCode = 2;
 }
 
-module.exports = { finishRegression, launchChromium, regressionCollector, startRendererServer };
+// Shared mobile entry actions; every existing business assertion stays in its suite.
+async function revealMobileTools(page) {
+  const menu=page.locator('#mobileTools');
+  if(await menu.count() && await menu.isVisible() && !await menu.evaluate(n=>n.open))await page.locator('#mobileTools > summary').click();
+}
+async function scrollToHistoryTop(page) {
+  await page.waitForFunction(()=>!historyBootstrapPending&&!historyLoading&&historyHasOlder&&
+    (timeline.scrollHeight>timeline.clientHeight+1||!historyObserver||historyNearTop||!timeline.firstElementChild),null,{timeout:10000});
+  const t=page.locator('#timeline');
+  await t.evaluate(n=>{n.style.scrollBehavior='auto';});
+  const box=await t.boundingBox();
+  await page.mouse.move(box.x+box.width-2,box.y+box.height/2);
+  await page.mouse.wheel(0,-await t.evaluate(n=>Math.max(200,n.scrollHeight)));
+}
+
+module.exports = { revealMobileTools, scrollToHistoryTop, finishRegression, launchChromium, regressionCollector, startRendererServer };

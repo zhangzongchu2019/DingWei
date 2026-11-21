@@ -1,3 +1,4 @@
+const { scrollToHistoryTop } = require('./renderer-regression-selfhost');
 // S-R61-N2 端到端：Claude 席回合外输出折叠条（设计 docs/reviews/r61-n2-offturn-fold/DESIGN.md）。
 // G1 W2 折叠/默认折叠/展开全量；G2 W1 折叠＋标题逐字；G3 边界（回合/输入/别席/错误/缺口断开，隐藏卡与原位更新不断）；
 // G4 双闸（闸 A 事件形状、闸 B 会话级 Codex 标记）；G5 有序号重连不叠加；G6 旧 Hub 重连清空重建字节一致；
@@ -252,7 +253,7 @@ async function scHistory(browser, renderer) {
   return withPage(browser, 'history', {}, async page => {
     await page.waitForFunction(() => offturnGroups.size === 1 && [...offturnGroups.values()][0].events.length === 22, null, { timeout: 20000 });
     const initial = await foldRead(page);
-    await page.click('#historyOlder');
+    await scrollToHistoryTop(page);
     await page.waitForFunction(() => offturnGroups.size === 2, null, { timeout: 20000 });
     await sleep(500);
     const paged = await foldRead(page);
