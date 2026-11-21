@@ -5689,7 +5689,7 @@
       } catch (_) {
         // A failed history request leaves live SSE available; a fresh scroll or accessible entry retries.
         const feedback = document.getElementById('historyFeedback');
-        feedback.hidden = false; feedback.textContent = '历史加载失败，请再向上滑动重试';
+        feedback.hidden = false; feedback.textContent = before ? '历史加载失败，请再向上滑动重试' : '历史加载失败，请刷新页面重试';
         if(before)historyRetryNeedsGesture=true;
       } finally {
         historyApplying = false;
