@@ -1,0 +1,13 @@
+{
+  "name": "canonical",
+  "source": "93f16d879b4664b5fc680f52b20e3116dc542c2d",
+  "command": [
+    "bash",
+    "scripts/run-build-tests.sh"
+  ],
+  "start": "2026-11-22T01:03:29.661733+00:00",
+  "end": "2026-11-22T01:12:39.174440+00:00",
+  "rc": 0,
+  "sha256": "c9871b6035b37d0211b299e64cd51aed47dcb74cbb888eb3c318864174d99479",
+  "dirty_status": []
+}

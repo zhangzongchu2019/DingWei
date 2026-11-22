@@ -1,0 +1,16 @@
+{
+  "name": "webkit266-knife",
+  "source": "85474d58dbc95bbb591d8a54e8f73cd627698e90",
+  "command": [
+    "node",
+    "view-service/console-mobile-regression.js",
+    "--webkit",
+    "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+    "--mutate=m2-viewport"
+  ],
+  "start": "2026-11-22T01:13:16.051614+00:00",
+  "end": "2026-11-22T01:13:43.945187+00:00",
+  "rc": 1,
+  "sha256": "f2c6a5eeea161b1aab5c8a0f6fe20cb696c1e21358972b3ec9586fcfd11065c1",
+  "dirty_status": []
+}

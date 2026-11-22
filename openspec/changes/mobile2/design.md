@@ -19,3 +19,9 @@
 ## Risks / Trade-offs
 
 WebKit仿真不等于真实iOS软键盘；测试以视口缩小和visualViewport事件对照。图片只记尺寸和SHA，进入对话前先核两边均≥10px，细线使用DOM测量。PC默认深色及只读发送禁用的明确要求按单独对照披露。
+
+## M2-008测试判别力补充
+
+仅量body高度会被Chromium153的100dvh自动跟随掩盖监听删除，故保留所有原布局断言并在键盘resize后先核documentElement的--mobile-vv-height与visualViewport.height四舍五入到px相等，空值也失败。对应既有M2-008，不增加产品接口或行为。登录页可见控件过滤的矩形条件是修订e1552e07c统一写法所带入，实际触发是会话页闭合details内cliViewBtn零矩形而offsetParent非空，非登录产品缺陷；展开更多后的点击目标检查另保留。
+
+DPR属于已配置393/DPR3仿真的测试前提：首个带viewport meta页面goto后再读取，避免WebKit26.6空白页980宽布局缩放；仍断言精确3，不降低阈值。

@@ -166,3 +166,7 @@ m8条件性SKIP明细（所有子项原文见m8.json.skip_outputs）：
 - suite.renderer_flood_stress.loadavg_end=2.68 3.56 4.03
 
 原始动作diff包含标准补丁上下文空格，作为gzip原样归档，避免文档whitespace闸误把补丁上下文当尾随空白；解压SHA登记于actions/assertions.json，无原文归一化。
+
+## 独立复核 PASS 后的非阻断事项补件
+
+组长受审tip9f0145ec／门源4a91dba1独立复核PASS（冻结报告ea191ae4956b598302ebf9ffbb6159308b9c550b），本次追加测试93f16d879及后续DPR测试85474d58d与独立证据，产品未变。新增CSS变量精确断言后四版本正向各38/0，m2-viewport各rc1、35/3，Chromium153旧刀rc0原件保留。登录过滤实际源于会话页闭合更多中的cliViewBtn，登录无对应触发元素；三引擎登录首屏过滤前后5项相同、各44px。完整说明、canonical新门及复核入口为 docs/reviews/mobile2-followup-20261122/REPORT.md、VERIFY.py。原证据固定旧源，未改写或重新计账；旧VERIFY仍在原tip运行，新VERIFY同时复核两份证据。业主预发iPhone目视仍待执行，不部署、不推main。

@@ -1,0 +1,13 @@
+{
+  "name": "chromium141-positive",
+  "source": "93f16d879b4664b5fc680f52b20e3116dc542c2d",
+  "command": [
+    "node",
+    "view-service/console-mobile-regression.js"
+  ],
+  "start": "2026-11-22T01:03:32.151809+00:00",
+  "end": "2026-11-22T01:03:49.887032+00:00",
+  "rc": 0,
+  "sha256": "b0f94e7483fbbdf2ad8b0e827665be347a757c4e572fe734d6fdca147cb7a2c7",
+  "dirty_status": []
+}
