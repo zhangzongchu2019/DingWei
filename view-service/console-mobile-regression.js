@@ -292,6 +292,14 @@ async function scrollSession(frame) {
         assert.ok(row.scroll<=row.height+1,'M2-8 outer page must not scroll');
         await page.setViewportSize({width:vp.width,height:500});
         const f=await waitSessionFrame(page,SESSIONS[0]);
+        // 100dvh may track setViewportSize without the resize listener; check the written variable too.
+        await page.waitForFunction(()=>{
+          const value=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mobile-vv-height'));
+          return Number.isFinite(value)&&Math.round(value)===Math.round(visualViewport.height);
+        },null,{timeout:3000}).catch(()=>{});
+        const vv=await page.evaluate(()=>({css:getComputedStyle(document.documentElement).getPropertyValue('--mobile-vv-height').trim(),height:visualViewport.height,scale:visualViewport.scale}));
+        console.log('M2-8 keyboard viewport variable '+JSON.stringify({viewport:tag,...vv}));
+        assert.strictEqual(Math.round(parseFloat(vv.css)),Math.round(vv.height),`M2-8 --mobile-vv-height must equal visualViewport.height after keyboard resize: ${JSON.stringify(vv)}`);
         const fits=await page.waitForFunction(()=>Math.abs(document.body.getBoundingClientRect().height-visualViewport.height)<2,null,{timeout:3000}).then(()=>true,()=>false);
         assert.ok(fits,'M2-8 outer body must follow visualViewport height after keyboard resize');
         await f.waitForFunction(()=>Math.abs(document.body.getBoundingClientRect().height-innerHeight)<2,null,{timeout:3000});
