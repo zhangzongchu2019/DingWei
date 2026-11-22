@@ -178,9 +178,10 @@ async function scrollSession(frame) {
       const page = await context.newPage();
       page.setDefaultTimeout(10000);
       console.log(`viewport ${tag}:`);
-      if(vp.width===393)assert.strictEqual(await page.evaluate(()=>devicePixelRatio),3,'iPhone target must use DPR3');
       await grid(`old login readable without horizontal overflow (${tag})`, async () => {
         await page.goto(`${base}/console/login`);
+        // Read DPR after viewport meta is active; about:blank may use a scaled 980px layout.
+        if(vp.width===393)assert.strictEqual(await page.evaluate(()=>devicePixelRatio),3,'iPhone target must use DPR3');
         assert.ok(await page.locator('meta[name=viewport]').count() >= 1, '旧登录页必须有 viewport meta');
         assert.strictEqual(await overflow(page), 0, '旧登录页横向溢出必须为 0');
         assert.ok(await page.locator('code').isVisible(), '登录码必须可见');
