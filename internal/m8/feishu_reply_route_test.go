@@ -451,3 +451,29 @@ func TestFR1ReconciliationDoesNotInventSQLiteSubmission(t *testing.T) {
 		t.Fatal("FR1-005 maintenance invented a new submission without retained delivery")
 	}
 }
+
+func TestFR1ReconciliationWakesAmbiguousAcceptedRow(t *testing.T) {
+	r, j := fr1HubFixture(t)
+	j.failAccept = true
+	m := fr1Inbound(r, "ambiguous-accepted", "existing")
+	if e := r.repo.SQLite.EnqueueMessage(r.ctx, m); e != nil {
+		t.Fatal(e)
+	}
+	_, _, _ = r.hub.dispatchFeishuReply(r.ctx, m, "existing")
+	id := feishureply.Digest(m.ID)
+	j.mu.Lock()
+	o := j.ops[id]
+	o.State = "accepted"
+	o.DeliveryID = "fr1_" + o.ID
+	j.ops[id] = o
+	j.mu.Unlock()
+	// Accept continues to fail: reconciliation must read the committed state and
+	// wake the same retained row, without needing a second acceptance RPC.
+	if e := r.hub.reconcileFR1Pending(r.ctx); e != nil {
+		t.Fatal(e)
+	}
+	got := r.readEnvUntil(r.peers["opus50ts"], time.Second, func(e model.Envelope) bool { return e.Body == "existing" })
+	if got == nil || r.repo.count() != 1 {
+		t.Fatal("FR1-005 ambiguous accepted row was not recovered without re-submission")
+	}
+}

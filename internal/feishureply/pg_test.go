@@ -417,3 +417,40 @@ func TestFR1DomainsAndCanonicalHMAC(t *testing.T) {
 		t.Fatal("body not authenticated")
 	}
 }
+
+type maintenanceProbe struct {
+	Journal
+	calls  int
+	cancel context.CancelFunc
+}
+
+func (p *maintenanceProbe) Cleanup(context.Context, time.Time, int) error {
+	p.calls++
+	if p.calls == 10 {
+		p.cancel()
+	}
+	return nil
+}
+func TestFR1MaintenanceTicksReconcileBeforeCleanup(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	j := &maintenanceProbe{cancel: cancel}
+	n := 0
+	c := &Controller{Journal: j, Reconcile: func(work context.Context) error {
+		n++
+		if j.calls != 0 {
+			t.Fatal("FR1-005 cleanup ran before reconciliation")
+		}
+		deadline, ok := work.Deadline()
+		if !ok || time.Until(deadline) > 2*time.Second {
+			t.Fatal("FR1-008 reconciliation lost bounded context")
+		}
+		return nil
+	}}
+	ticks := make(chan time.Time, 1)
+	ticks <- time.Now()
+	c.maintainTicks(ctx, ticks)
+	if n != 1 || j.calls != 10 {
+		t.Fatalf("FR1-005 maintenance tick reconcile=%d cleanup=%d", n, j.calls)
+	}
+}

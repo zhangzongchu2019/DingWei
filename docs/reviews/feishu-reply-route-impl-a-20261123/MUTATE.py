@@ -65,6 +65,13 @@ CASES.append(('M05_reconcile_wiring','FR1-005',[
  change(H,'c.Reconcile = h.reconcileFR1Pending','// reconciliation disconnected')
 ],go('./internal/m8','TestFR1MaintenanceOwnedAndIndependentOfFlags')))
 
+CASES.append(('M05_reconcile_settled','FR1-005',[
+ change(H,'settled := o.State == "accepted" && o.DeliveryID == d.ID','settled := false')
+],go('./internal/m8','TestFR1ReconciliationWakesAmbiguousAcceptedRow')))
+CASES.append(('M05_reconcile_tick','FR1-005',[
+ change(C,'_ = c.Reconcile(work)','_ = work')
+],go('./internal/feishureply','TestFR1MaintenanceTicksReconcileBeforeCleanup')))
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--revision',default='HEAD')
