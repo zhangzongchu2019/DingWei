@@ -18,8 +18,10 @@ environment. The helper requires Python 3.10 or newer; Python 3.9 fails at impor
 (module-level PEP 604 unions) and run.sh rejects it before startup. On 3.10 the
 asyncio.timeout fallback has a known same-instant expiry-plus-external-cancel
 classification limit, backstopped by bounded repeated cancellation in the
-connection supervisor and exit-path writer-lock release (see README "Python
-version compatibility"); 3.11+ native behavior is unchanged. Start
+connection supervisor, a revoke-before-release writer generation fence, and
+exit-path writer-lock release; cleanup-phase child exceptions are retrieved and
+logged by type name (see README "Python version compatibility"); 3.11+ native
+behavior is unchanged. Start
 tools/sessionhelper/run.sh using the previous configuration.
 The console should report helper version 0.2.2.1 after reconnection. A source
 package and its hash do not by themselves prove that the local AI CLI works.
