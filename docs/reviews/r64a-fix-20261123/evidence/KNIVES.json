@@ -1,0 +1,97 @@
+[
+  {
+    "name": "knife-reply-identity",
+    "cmd": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "^TestR64AReply",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "10m"
+    ],
+    "rc": 1,
+    "seconds": 34.687,
+    "expected_red": "R64A_REPLY_SENDER_IDENTITY",
+    "assertion_matched": true
+  },
+  {
+    "name": "restore-reply",
+    "cmd": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "^TestR64AReply",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "10m"
+    ],
+    "rc": 0,
+    "seconds": 19.357,
+    "expected_red": "",
+    "assertion_matched": true
+  },
+  {
+    "name": "knife-archive-old-write-open-migrate",
+    "cmd": [
+      "go",
+      "test",
+      "./cmd/workpulse",
+      "-run",
+      "^TestR64AArchiveDryRun",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "10m"
+    ],
+    "rc": 1,
+    "seconds": 12.227,
+    "expected_red": "R64A_DRY_RUN_PHYSICAL_WRITE",
+    "assertion_matched": true
+  },
+  {
+    "name": "knife-archive-remove-readonly-shm",
+    "cmd": [
+      "go",
+      "test",
+      "./cmd/workpulse",
+      "-run",
+      "^TestR64AArchiveDryRunPhysical",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "10m"
+    ],
+    "rc": 1,
+    "seconds": 12.966,
+    "expected_red": "R64A_DRY_RUN_PHYSICAL_WRITE",
+    "assertion_matched": true
+  },
+  {
+    "name": "restore-archive",
+    "cmd": [
+      "go",
+      "test",
+      "./cmd/workpulse",
+      "-run",
+      "^TestR64AArchive",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "10m"
+    ],
+    "rc": 0,
+    "seconds": 5.141,
+    "expected_red": "",
+    "assertion_matched": true
+  }
+]
