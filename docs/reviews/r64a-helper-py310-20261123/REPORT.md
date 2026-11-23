@@ -170,3 +170,52 @@ coder56 PROBES.py 的 9 个反例逐字转为正式用例 `tests/test_asyncio_co
 - `deploy/test_build_entrypoints.py`（R3 计数 98，含全部缺项负测）及其余 26 个 python 件、2 个 shell 件全过。
 
 **基线对照**：同命令在基线 `2c16b482` 当次 rc1，止于 helper 门 codex profile 的时序敏感件 `test_dispatch_lifecycle`（'admission_unknown' != 'processed'，非 guide、非本改；evidence/rbt-base-full.log.gz）——该 flake 与 guide 竞态同源（负载敏感），空闲复跑即绿。本改在 3.12 native 零行为，不引入也不修复这些预存 flake；完整门 rc0 已在空闲宿主取得。
+
+## 九、REWORK-2（2026-11-23，回应组长裁定：保留 3.10 ＋ 后果层兜底，解除待命）
+
+组长裁定：保留方案 A（3.10 支持），但**不接受「仅日志差异」**。coder56 调用点补核（review/coder56solzzc/r64a-helper-py310-review-20261123 tip `5621ab9bd`，真 CPython 3.10.22）证明 R1-late 顺序经真实 `broker.send → OutboundRecovery.run → supervise_connection_loops` 链路造成**实际后果**：外部停止取消被转成 TimeoutError 后，writer 继续长循环、父 supervisor 的 gather 不结束、writer flock 仍占（3.12 原生正常退出释放）；async-timeout 4.0.2／4.0.3 在真 3.10 同三例同红 ⇒ 这是 3.10 缺 `Task.uncancel` 的普遍限制，回退实现无法单独根治。须在后果层兜底。本席追加原分支 `qwen38mvb4/r64a-helper-py310-20261123`（基 `16cfe9100`，不改写）。
+
+### 9.1 有界重复取消（要求 1）
+
+`supervise_connection_loops` 的 finally 由「单次 cancel ＋ 无限 gather」改为**有界重复取消**：每轮 cancel 后最多等 **2.0 秒**，未收掉再 cancel，最多 **3 轮**（N=3、wait=2.0s，源码写明）；3 轮后仍有存活循环则 `print` 明确日志并放行 supervisor（不再无限等待）。
+- **3.11+ 行为不变**：原生取消首轮即收掉全部循环，首轮 `asyncio.wait` 立即返回，与原先一致；有界重试只在「取消被吞」时激活（即 3.10 回退场景）。
+- **为什么第二轮 cancel 在 3.10 有效**：首轮 send 的 fallback 管理器已 EXITED，第二轮 cancel 是真实 CancelledError（不再被转换）→ `step` 的 `except asyncio.CancelledError: raise` → `run` 的 `while True` 只捕获 `(sqlite3.Error, OSError)`、不捕获 BaseException → `run` 退出 → finally 释放 flock。
+- **flock 退出路径保证（不依赖任务自然结束）**：`OutboundRecovery` 新增幂等 `release_writer_lock()`（check-and-null，单线程、check 与 null 之间无 await，避免重复 close 复用 fd）；`run()` 的 finally 调它，`run_forever` 的 finally 也调它 ⇒ 即使某循环在 3 轮后仍存活，flock 也在退出路径主动释放。
+- 既有 `test_supervise_connection_loops.py` 9 例（含「外部取消 supervise 本身仍向外抛 CancelledError」「等待异步兄弟清理」「裸 gather 阳性对照仍泄漏」）在 3.10／3.12 全绿，语义未变。
+
+### 9.2 捕获 Exception 的长循环（要求 2）
+
+- `sub_agent_feature_off_returns`：在 broad `except Exception` 前显式 `except asyncio.CancelledError: raise`（真实取消本就不被 `Exception` 捕获，此条为防御性明确化，杜绝后续编辑吞取消）。3.10 回退把外部取消转成 `OutboundReceiptError`（Exception 子类）的情形**无法可靠判别**（`_must_cancel` 在 `__step` 重置、外部意图丢失），按裁定靠 9.1 有界重复取消兜底。
+- 调用表其它长循环已逐处核：`outbound_recovery.step` 已有 `except CancelledError: raise`；`app.py:1800` desktop reply 的 `except BaseException` 显式重抛 `CancelledError/KeyboardInterrupt/SystemExit`。受审产品无 `except BaseException` 吞真实取消处。`sub_agent_runtime.flush_returns` 在工作线程（取消外层 `to_thread` 不等于取消独立 send task），按 coder56 补核口径不报为已实测卡住。
+
+### 9.3 真实链路正式用例（要求 3）
+
+新增 `tests/test_outbound_writer_lifecycle.py`：真实 `broker.send → OutboundRecovery.run → supervise_connection_loops` 链路，上层取消后断言 **supervisor 结束、writer 退出、flock 释放**，且原正文／原 source_id 保留、lease 清除、state=unknown、离线写 ≥1 次。
+- **确定性处理（与 coder56 墙钟探针的差异，明示）**：coder56 的 `WRITER_IMPACT.py`（9.98s 占用 60ms／9.99s 父 cancel／10s deadline）在本 96 核宿主**调度敏感**——同一脚本本机有时干净取消、有时卡住（本席实测两种结果都出现）。正式用例改为：记录真实 `broker.send` 创建的**真实 fallback 管理器**，按同一 R1-late 顺序受控触发其**真实 `_expire`**（先上层 `supervisor.cancel` 使其 wakeup 先入队，再 `_expire` 取消 writer 所等 Future，writer 尚未恢复）。**产品 deadline／send 路径／recovery／supervisor 代码均未替换**，仅控制触发时刻；3.11+ 用原生 timeout，仅上层取消。
+- **真 3.10.22 修前红**（基线 `16cfe9100` 单 cancel supervise）：主断言「supervisor must finish via bounded re-cancel」False，rc1，**3 次复现一致**；审计含 `TimeoutError` 证明 R1-late 转换确发生（非 trivial cancel）。**修后绿** rc0（约 2.4s），3 次稳定。**3.12 native 绿**（约 0.17s）零回归。
+- inventory **98→99**；`deploy/test_build_entrypoints.py` 计数 **98→99**，保留全部逐文件缺项负测（17 件 OK）。helper 门每 profile 用例数 1323→**1324**（1315＋9 supervise）。
+
+### 9.4 文档（要求 4）
+
+- `README.md`「Python version compatibility」重写：**最低 Python 3.10**（3.9 因模块级 PEP 604 union 如 `dict | None` 导入即 `TypeError`，从未真正运行 helper）；`run.sh` 闸 3.9→3.10 ＋ 明确报错；3.10 同刻到期＋外部取消归类限制及有界重复取消兜底、flock 退出路径释放；3.11+ 不变。bootstrap 检测行 `python3 >= 3.9`→3.10；runtime pins 行注明 websockets wheel 支持 3.9+ 但 helper 最低 3.10。
+- `INSTALL-DW123.txt`：补最低 3.10、3.9 导入即失败、3.10 限制与兜底说明。
+- `requirements-runtime.lock`：🔴 **本席未改其字节，报组长裁定**。lock 是哈希钉死的发布件——`deploy/ops/hosted-image/prepare_context.py:24 LOCK_SHA` 与 `deploy/ops/hosted-claude-image/context-map.json` h3（钉 commit `031c4284`／tree／lock）均钉 `5ef8d581…`；`test_source_kit_clean_checkout_without_bytecode_environment` 用当前 lock 建源码包并校 `lock_sha256==LOCK_SHA`。本席曾改注释「3.9+」→lock sha 变 `5d75f8bc…`⇒ 该 deploy 测试红（attempt2 实测）。改注释必然 cascades 到发布审批哈希常量，属「碰生产／出发版单」边界，须组长授权协同刷新 LOCK_SHA／context-map，非本修复单擅自所为。故**回退 lock 至批准哈希 `5ef8d581…`**，最低版本更正落在 README／INSTALL／run.sh／asyncio_compat docstring（均已改）；lock 注释这一子项请组长裁定是否另开授权单刷新发布哈希。
+- `run.sh`：版本闸 `(3,9)`→`(3,10)`、报错文案、两处 `install_hint` 3.9+→3.10+。
+- `sessionhelper/asyncio_compat.py` docstring：「declared Python 3.9+ runtime」→3.10+，注明 3.10 是唯一实际选择回退的解释器。
+- 板 `runbooks/ENV-COMPATIBILITY.md` 由组长另补（本单不碰）。
+
+### 9.5 完整 run-build-tests.sh（要求：rc0）
+
+本席 tip 完整 `scripts/run-build-tests.sh` **rc0**：`BUILD_TESTS_OK helper_profiles=2 python=27 shell=2`（evidence/rbt-rework2-tip-full-rc0.log.gz）。
+- 三道前置闸（repo-boundary / dependency-ratchet / tenant-isolation）通过。
+- helper 门 inventory **99** 件；**claude rc0（1324/1324）**、**codex rc0（1324/1324）**（1324＝1315＋9 supervise；较 REWORK-1 的 1323 增 1＝本单新增 writer lifecycle 用例）。
+- `deploy/test_build_entrypoints.py`（计数 **99**，含全部逐文件缺项负测，17 件 OK）及其余 26 个 python 件、2 个 shell 件全过。
+- **预存时序 flake（r64b 候选，本单不修）**：完整门在 claude／codex 双 profile 并行负载下偶发 `test_guide_staging`（2s `wait_for` adapter boundary 超时）／`test_dispatch_lifecycle.AdmissionDeadline*` 超时。本席前几次完整门分别止于这些预存件（evidence/rbt-rework2-preexisting-dispatch-flake.log.gz、rbt-rework2-preexisting-guide-flake.log.gz）；二者经 grep 确认**零引用**本改的 `supervise_connection_loops`／`release_writer_lock`／`outbound_recovery`，且单独跑即绿，属负载敏感预存 flake。空闲复跑（attempt3）取得完整 rc0。
+- **lock 哈希回归已修**：本席曾改 lock 注释致 `test_source_kit_clean_checkout_without_bytecode_environment` 红（发布哈希钉死，见 9.4）；回退 lock 至批准哈希后该件绿。
+
+### 9.6 改动清单与边界
+
+- **产品**：`sessionhelper/app.py`（supervise 有界重复取消 ＋ `run_forever` finally `release_writer_lock`）、`sessionhelper/outbound_recovery.py`（`_writer_fd` ＋ 幂等 `release_writer_lock` ＋ `run` finally）、`sessionhelper/sub_agent_connection.py`（`feature_off_returns` 显式 CancelledError raise）。
+- **测试**：`tests/test_outbound_writer_lifecycle.py`（新）；`scripts/helper-test-files.txt`（99）；`deploy/test_build_entrypoints.py`（99）。
+- **文档**：`README.md`、`INSTALL-DW123.txt`、`run.sh`、`asyncio_compat.py` docstring。`requirements-runtime.lock` 保持批准哈希不变（见 9.4，报组长）。
+- **不发版、不动任何在线 helper**。预存 guide／dispatch 时序 flake（r64b 候选）本单不修；`test_dispatch_lifecycle.py` 经 grep 确认零引用 supervise／release_writer／outbound_recovery，与本改无关。
