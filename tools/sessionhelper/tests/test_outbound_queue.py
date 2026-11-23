@@ -647,3 +647,29 @@ class ExternalSendCompatibilityTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await self.handler.status('external'),out)
         self.source='other.owner#u_other'
         self.assertEqual((await self.handler.status('external'))['reason'],'sender_identity_changed')
+
+
+    async def test_enrolled_placeholder_uses_validated_hub_owner_key(self):
+        self.source='sender.owner#enrolled'
+        cap=self.broker.prepare(self.ws)
+        from_addr='workpulse#u_owner'
+        meta={'type':'outbound_capabilities','nonce':cap['outbound_receipt_cap_nonce'],
+              'version':1,'durable_agent_queue':True}
+        self.broker.receive(self.ws,{'from':from_addr,'to':'sender.owner#u_owner','meta':meta})
+        out=await self.submit()
+        self.assertEqual(out['phase'],'unknown');self.assertEqual(len(self.frames),1)
+        self.assertEqual(self.frames[0]['from'],'sender.owner#u_owner')
+        self.assertEqual((await self.submit('ou_fixture#u_other#UnifiedRobot','bad-key'))['reason'],'permission_denied')
+        self.broker.prepare(self.ws)
+        status=await self.handler.status('external')
+        self.assertEqual((status['phase'],status['reason']),('unknown','external_identity_unavailable'))
+        self.assertNotIn('source_message_id',status)
+
+    async def test_untrusted_capability_cannot_supply_enrolled_owner(self):
+        self.source='sender.owner#enrolled';cap=self.broker.prepare(self.ws)
+        for from_addr,nonce in [('attacker#u_owner',cap['outbound_receipt_cap_nonce']),('workpulse#u_owner','bad-nonce')]:
+            self.broker.receive(self.ws,{'from':from_addr,'to':'sender.owner#u_owner','meta':
+                {'type':'outbound_capabilities','nonce':nonce,'version':1,'durable_agent_queue':True}})
+            self.assertEqual(self.broker.authenticated_key_id,'')
+            self.assertEqual((await self.submit())['reason'],'external_transport_unavailable')
+        self.assertEqual(self.frames,[]);self.assertEqual(self.counts(),(0,0))
