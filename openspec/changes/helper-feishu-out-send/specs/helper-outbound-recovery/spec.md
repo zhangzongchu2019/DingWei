@@ -29,4 +29,4 @@ helper MUST 在Agent-only恢复队列之前，仅按明确的ou_/oc_ ID#owner_ke
 
 #### Scenario: SL-S032 原业务路由标记保持
 - **WHEN** 外部兼容分支收到既有业务meta
-- **THEN** 不剥去标记改变正文路由语义，不添加helper扇出器；Hub既有AMR/渠道/跨key权限保持，不能以WS写完宣称平台确认
+- **THEN** 保留含ipc_body_amr_v1的原meta，外部正文含提及时Hub按既有AMR另行投递（与.39相同，非本单新增）；helper不新增fanout、不静态拒绝正文，外部始终unknown/不自动重发，AMR取舍变化另立单

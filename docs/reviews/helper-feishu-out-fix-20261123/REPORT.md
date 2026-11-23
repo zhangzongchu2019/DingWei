@@ -41,7 +41,7 @@ ID字符为ASCII字母数字、下划线、横线，后缀非空；owner_key／B
 
 ## AMR与reply范围
 
-按组长“恢复.39发送行为”的已授权范围，最小实现保留原业务meta（含原有ipc_body_amr_v1），**不剥标记使正文悄悄变字面、不新增helper扇出器、不改Hub原有AMR／权限规则**。曾就是否额外限缩询问组长，后已明确本席依既有恢复授权保留旧语义，并非把未回复当新授权；如需禁用既有外部正文AMR，应另给可判定范围，不能在本修里粗筛邮箱／Markdown。无自动重发也避免因未知结果反复触发原Hub解析。
+组长已明确裁定沿用旧Hub AMR语义：保留原业务meta（含ipc_body_amr_v1），不剥标记，由既有Hub解析与权限检查处理正文提及；helper不新增fanout，也不做正文静态拒绝。**发往外部地址的正文若含提及，Hub会按既有AMR另行投递，与0.2.3.39相同；这是已知行为，非本单新增。** 外部返回始终unknown，不自动重发。若要改变外部正文AMR取舍，另立单；本单没有以字面化、筛邮箱／Markdown或新增扇出实现改变这一语义。
 
 reply明确列r64b：driver的dw_reply_message本来不支持reply，desktop本来Agent-only confirmed；本分支完全未改这些路径，不宣称可回飞书。CLI／MCP对本次外部发送仍可显示unknown／非成功退出码，这表示无提交确认，不等于还在本地目录拒绝。
 
@@ -74,3 +74,7 @@ reply明确列r64b：driver的dw_reply_message本来不支持reply，desktop本�
 原始日志gzip、SHA256SUMS、VERIFY.py、命令／运行时／UTC都随报告入Git。source pin、产品与测试提交完整坐标见COMMITS.json；不抬版本、不构建发布制品。集成r64a时需保留另一helper PY310分支的错误审计／生命周期修复，合并recovery／receipt／既有测试文件时逐处核，不能覆盖其inventory或entrypoints计数。
 
 真实业主飞书发信、现场0.2.3.39／修后新版双侧收信、真实BotName→devplatform配置与平台API消息ID **SKIP：按本令不得向真实业主飞书发送，发版后由组长安排**。本地fake WS及真实本地Hub队列控制不冒充上述现场验收。代码与证据交qwen独立复核，本席不签发布或部署GO。
+
+## 范围裁定补记（2026-11-23）
+
+本段按组长S-HELPER-FEISHU-OUT-FIX范围裁定追加。代码与测试保持8f8c1d46／实际门锚a02b649e字节不变；此前保留meta的实现与本次明确裁定一致，仅把已知正文提及会另行投递的行为写清。原完整门rc0沿用，不冒称本次重新跑了整套。

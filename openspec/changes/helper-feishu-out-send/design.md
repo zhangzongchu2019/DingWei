@@ -8,4 +8,4 @@
 4. 无外部提交回执，因此返回external_delivery_unconfirmed、unknown/unknown/retryable=false；reserve失败不写WS。初次无连接或未知enrolled身份为external_transport_unavailable/retryable=true，先前fence仍可查unknown。
 5. 当前WS及有效source在commit后再核；真实owner key优先来自已校验current-WS/nonce/Hub来源的capability。enrolled未知时不能猜owner；source变化或代际变化后不写旧WS。状态查询缺身份时external_identity_unavailable/unknown，不谎报目标已拒或已收。
 6. 只支持ASCII token形式的ou_/oc_三段及旧两段；非法外部形状invalid_external_target，不支持的多段、selector、子Agent、URI/email渠道等outbound_recovery_unsupported，均retryable=false。合法Agent未出现在目录仍是原临时target_identity_unavailable，不能因此路由外部。
-7. 保留业务meta，不添加Agent-only的outbound_receipt_v1/outbound_recovery_v1，也不称Hub入队；本单按恢复.39授权保留旧Hub语义；如后续限缩须另定范围，不新增扇出器。
+7. 保留业务meta，不添加Agent-only的outbound_receipt_v1/outbound_recovery_v1，也不称Hub入队；组长已明确裁定：外部正文含提及仍由Hub按既有AMR另行投递，与.39相同，是已知行为非本单新增；helper不新增fanout、不做正文静态拒绝。外部始终unknown、不自动重发；取舍变化另立单。

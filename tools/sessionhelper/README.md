@@ -296,6 +296,6 @@ helper self-report, not external-daemon namespace attestation. See the full
 
 外部路径先保存无正文的摘要栅栏，再最多写一次当前认证 WS；没有外部提交回执时结果始终 `unknown`、`accepted_by=unknown`、`retryable=false`。写入 WS 不等于 Hub 入队、飞书接受或用户已读。相同 request_id 同摘要只返回原未知结果，改正文／目标或在 Agent 与外部间换路会拒绝；跨重启、断链、取消后均不自动补发。新意图离线／尚无可信 owner 时明确未接管，可等待就绪后重试。
 
-外部摘要在私有 outbox 的独立 `outbound_external_request` 表，既不保存正文，也不被 Agent writer claim。未知栅栏不自动淘汰，和 Agent 窗内记录共用 65536 条硬界；满额返回 `local_queue_full`，不能用删未知 ID 的方式自动重开发送。Hub 的渠道／跨 key 权限与原业务 meta／AMR 语义保留，本补丁没有新增 helper 扇出器。
+外部摘要在私有 outbox 的独立 `outbound_external_request` 表，既不保存正文，也不被 Agent writer claim。未知栅栏不自动淘汰，和 Agent 窗内记录共用 65536 条硬界；满额返回 `local_queue_full`，不能用删未知 ID 的方式自动重开发送。Hub 的渠道／跨 key 权限与原业务 meta（含 ipc_body_amr_v1）保留。发往外部地址的正文若含提及，Hub 会按既有 AMR 另行投递，与 0.2.3.39 相同；这是已知行为，非本补丁新增。helper 不新增 fanout，不做正文静态拒绝；外部结果仍为 unknown、不自动重发。若要改变外部正文 AMR 取舍，应另立单。
 
 `dw_reply_message` 范围不变：driver 不支持 reply 操作，desktop 仅支持可靠 Agent confirmed 目标；飞书 reply 支持列入 r64b，不能用本次主动 send 修复宣称已支持。
