@@ -2,6 +2,7 @@ package feishureply
 
 import (
 	"context"
+	"crypto/hmac"
 	"database/sql"
 	"errors"
 	"github.com/zhangzongchu2019/dingwei/internal/repo"
@@ -104,7 +105,7 @@ func scanIntent(r scanner) (Intent, error) {
 	return i, e
 }
 func sameIntent(a, b Intent) bool {
-	return a.SourceID == b.SourceID && a.Scope == b.Scope && a.SenderAgentID == b.SenderAgentID && a.OwnerLC == b.OwnerLC && a.SenderCredential == b.SenderCredential && a.Recipient == b.Recipient && a.RecipientUserLC == b.RecipientUserLC && a.ChatID == b.ChatID && a.HMAC == b.HMAC && a.KeyVersion == b.KeyVersion
+	return a.SourceID == b.SourceID && a.Scope == b.Scope && a.SenderAgentID == b.SenderAgentID && a.OwnerLC == b.OwnerLC && a.SenderCredential == b.SenderCredential && a.Recipient == b.Recipient && a.RecipientUserLC == b.RecipientUserLC && a.ChatID == b.ChatID && hmac.Equal([]byte(a.HMAC), []byte(b.HMAC)) && a.KeyVersion == b.KeyVersion
 }
 func (p *PG) Prepare(ctx context.Context, in Intent) (Intent, error) {
 	if !in.Scope.Valid() || in.SourceID == "" || in.SenderAgentID == "" || in.OwnerLC == "" || in.SenderCredential == "" || in.Recipient == "" || in.RecipientUserLC != in.OwnerLC || in.ChatID != in.Scope.Bot+":personal:"+in.Recipient || in.HMAC == "" || in.KeyVersion != KeyVersion {
