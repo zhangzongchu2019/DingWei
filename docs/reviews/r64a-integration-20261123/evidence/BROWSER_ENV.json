@@ -1,0 +1,15 @@
+{
+  "PATH": "/tmp/coder-0232-locked-venv/bin:/usr/local/bin:/usr/bin:/bin",
+  "HOME": "/tmp/r64a-integration-browser-home",
+  "NODE_PATH": "/tmp/coder-a3-playwright/node_modules",
+  "PLAYWRIGHT_BROWSERS_PATH": "/home/dev/.cache/ms-playwright",
+  "PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS": "1",
+  "GOCACHE": "/home/dev/.cache/go-build",
+  "GOMODCACHE": "/home/dev/go/pkg/mod",
+  "GOPATH": "/home/dev/go",
+  "GOTOOLCHAIN": "local",
+  "GOMAXPROCS": "2",
+  "HUB_TEST_PG_STRICT": "1",
+  "HUB_TEST_PG_SKIP_OK": "0",
+  "LANG": "C.UTF-8"
+}

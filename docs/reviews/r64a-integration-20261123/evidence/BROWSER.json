@@ -1,0 +1,13 @@
+{
+  "cmd": [
+    "python3",
+    "tools/run-browser-regressions.py",
+    "--receipt",
+    "/tmp/wt-coder-r64a-integration-20261123/docs/reviews/r64a-integration-20261123/evidence/browser.receipt"
+  ],
+  "start": "2026-11-23T11:36:00.433176+00:00",
+  "end": "2026-11-23T11:54:22.927193+00:00",
+  "seconds": 1102.494,
+  "rc": 0,
+  "source": "4e67bae4f6733c08d4483db20c1b1ec58f23535e"
+}

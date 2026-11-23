@@ -1,0 +1,67 @@
+[
+  {
+    "name": "canonical",
+    "cmd": [
+      "sh",
+      "scripts/run-build-tests.sh"
+    ],
+    "started": "2026-11-23T11:35:59.305292+00:00",
+    "ended": "2026-11-23T11:45:15.945573+00:00",
+    "seconds": 556.64,
+    "rc": 0
+  },
+  {
+    "name": "cmd-workpulse",
+    "cmd": [
+      "go",
+      "test",
+      "-json",
+      "./cmd/workpulse",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "90m"
+    ],
+    "started": "2026-11-23T11:45:15.945891+00:00",
+    "ended": "2026-11-23T11:49:01.037358+00:00",
+    "seconds": 225.091,
+    "rc": 0
+  },
+  {
+    "name": "internal-m8",
+    "cmd": [
+      "go",
+      "test",
+      "-json",
+      "./internal/m8",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "90m"
+    ],
+    "started": "2026-11-23T11:49:01.037616+00:00",
+    "ended": "2026-11-23T11:53:51.420334+00:00",
+    "seconds": 290.383,
+    "rc": 0
+  },
+  {
+    "name": "internal-store",
+    "cmd": [
+      "go",
+      "test",
+      "-json",
+      "./internal/store",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "90m"
+    ],
+    "started": "2026-11-23T11:53:51.420621+00:00",
+    "ended": "2026-11-23T11:55:37.289593+00:00",
+    "seconds": 105.869,
+    "rc": 0
+  }
+]

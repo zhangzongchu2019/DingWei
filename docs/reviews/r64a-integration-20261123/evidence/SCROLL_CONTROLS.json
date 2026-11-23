@@ -1,0 +1,137 @@
+[
+  {
+    "name": "scroll-eb1d47a6-1",
+    "subject": "eb1d47a6",
+    "trial": 1,
+    "cmd": [
+      "node",
+      "/tmp/wt-coder-r64a-browser-baseline-eb1/view-service/.r64a-scroll-counterfactual.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh"
+    ],
+    "rc": 0,
+    "seconds": 3.925,
+    "fail": [],
+    "script_sha256": "eed3a42ba896cbfd248e7a955b16ac572930b3fe5968b2408d91533d8f1b9290"
+  },
+  {
+    "name": "scroll-eb1d47a6-2",
+    "subject": "eb1d47a6",
+    "trial": 2,
+    "cmd": [
+      "node",
+      "/tmp/wt-coder-r64a-browser-baseline-eb1/view-service/.r64a-scroll-counterfactual.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh"
+    ],
+    "rc": 0,
+    "seconds": 2.015,
+    "fail": [],
+    "script_sha256": "eed3a42ba896cbfd248e7a955b16ac572930b3fe5968b2408d91533d8f1b9290"
+  },
+  {
+    "name": "scroll-eb1d47a6-3",
+    "subject": "eb1d47a6",
+    "trial": 3,
+    "cmd": [
+      "node",
+      "/tmp/wt-coder-r64a-browser-baseline-eb1/view-service/.r64a-scroll-counterfactual.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh"
+    ],
+    "rc": 0,
+    "seconds": 1.924,
+    "fail": [],
+    "script_sha256": "eed3a42ba896cbfd248e7a955b16ac572930b3fe5968b2408d91533d8f1b9290"
+  },
+  {
+    "name": "scroll-80ce1356-1",
+    "subject": "80ce1356",
+    "trial": 1,
+    "cmd": [
+      "node",
+      "/tmp/wt-coder-r64a-browser-mobile80/view-service/.r64a-scroll-counterfactual.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh"
+    ],
+    "rc": 0,
+    "seconds": 2.141,
+    "fail": [],
+    "script_sha256": "eed3a42ba896cbfd248e7a955b16ac572930b3fe5968b2408d91533d8f1b9290"
+  },
+  {
+    "name": "scroll-80ce1356-2",
+    "subject": "80ce1356",
+    "trial": 2,
+    "cmd": [
+      "node",
+      "/tmp/wt-coder-r64a-browser-mobile80/view-service/.r64a-scroll-counterfactual.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh"
+    ],
+    "rc": 0,
+    "seconds": 1.992,
+    "fail": [],
+    "script_sha256": "eed3a42ba896cbfd248e7a955b16ac572930b3fe5968b2408d91533d8f1b9290"
+  },
+  {
+    "name": "scroll-80ce1356-3",
+    "subject": "80ce1356",
+    "trial": 3,
+    "cmd": [
+      "node",
+      "/tmp/wt-coder-r64a-browser-mobile80/view-service/.r64a-scroll-counterfactual.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh"
+    ],
+    "rc": 0,
+    "seconds": 1.959,
+    "fail": [],
+    "script_sha256": "eed3a42ba896cbfd248e7a955b16ac572930b3fe5968b2408d91533d8f1b9290"
+  },
+  {
+    "name": "scroll-integration-1",
+    "subject": "integration",
+    "trial": 1,
+    "cmd": [
+      "node",
+      "/tmp/wt-coder-r64a-integration-20261123/view-service/.r64a-scroll-counterfactual.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh"
+    ],
+    "rc": 0,
+    "seconds": 2.113,
+    "fail": [],
+    "script_sha256": "eed3a42ba896cbfd248e7a955b16ac572930b3fe5968b2408d91533d8f1b9290"
+  },
+  {
+    "name": "scroll-integration-2",
+    "subject": "integration",
+    "trial": 2,
+    "cmd": [
+      "node",
+      "/tmp/wt-coder-r64a-integration-20261123/view-service/.r64a-scroll-counterfactual.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh"
+    ],
+    "rc": 0,
+    "seconds": 1.911,
+    "fail": [],
+    "script_sha256": "eed3a42ba896cbfd248e7a955b16ac572930b3fe5968b2408d91533d8f1b9290"
+  },
+  {
+    "name": "scroll-integration-3",
+    "subject": "integration",
+    "trial": 3,
+    "cmd": [
+      "node",
+      "/tmp/wt-coder-r64a-integration-20261123/view-service/.r64a-scroll-counterfactual.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh"
+    ],
+    "rc": 0,
+    "seconds": 2.033,
+    "fail": [],
+    "script_sha256": "eed3a42ba896cbfd248e7a955b16ac572930b3fe5968b2408d91533d8f1b9290"
+  }
+]

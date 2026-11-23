@@ -1,0 +1,2 @@
+Selected diagnostic only, never the full runner. Same complete script across eb1/80ce/integration. Keep exactly original scrollSession body and positive assertion. Filter to 393 scroll row; initialize Console page before that row. Three repetitions per tree.
+Controlled timing adds initial top=0 with auto behavior, restores CSS smooth, uses the same immediate assertion; logs 300ms later position without relaxing the assertion.

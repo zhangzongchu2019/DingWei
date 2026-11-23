@@ -1,0 +1,377 @@
+[
+  {
+    "name": "webkit-mobile-positive",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh"
+    ],
+    "rc": 1,
+    "expected": 0,
+    "seconds": 19.926,
+    "start": "2026-11-23T11:36:57.252522+00:00",
+    "engine": [
+      "ENGINE=webkit VERSION=26.6"
+    ],
+    "failures": [
+      "FAIL open an Agent session from drawer and scroll to read (393x852): \u4f1a\u8bdd\u5fc5\u987b\u80fd\u7eb5\u5411\u6eda\u52a8\u9605\u8bfb: {\"found\":true,\"scrollTop\":0,\"scrollHeight\":15263,\"clientHeight\":672}"
+    ]
+  },
+  {
+    "name": "webkit-r15-positive",
+    "cmd": [
+      "node",
+      "view-service/r15-session-history-browser-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "seconds": 6.127,
+    "start": "2026-11-23T11:37:17.178400+00:00",
+    "engine": [
+      "ENGINE=webkit VERSION=26.6"
+    ],
+    "failures": []
+  },
+  {
+    "name": "webkit-, ",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=, "
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.311,
+    "start": "2026-11-23T11:37:23.305370+00:00",
+    "engine": [],
+    "failures": []
+  },
+  {
+    "name": "webkit-, ",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=, "
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.318,
+    "start": "2026-11-23T11:37:23.617013+00:00",
+    "engine": [],
+    "failures": []
+  },
+  {
+    "name": "webkit-, ",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=, "
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.319,
+    "start": "2026-11-23T11:37:23.935340+00:00",
+    "engine": [],
+    "failures": []
+  },
+  {
+    "name": "webkit-, ",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=, "
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.3,
+    "start": "2026-11-23T11:37:24.254610+00:00",
+    "engine": [],
+    "failures": []
+  },
+  {
+    "name": "webkit-, ",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=, "
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.286,
+    "start": "2026-11-23T11:37:24.555350+00:00",
+    "engine": [],
+    "failures": []
+  },
+  {
+    "name": "webkit-, ",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=, "
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.29,
+    "start": "2026-11-23T11:37:24.842135+00:00",
+    "engine": [],
+    "failures": []
+  },
+  {
+    "name": "webkit-, ",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=, "
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.287,
+    "start": "2026-11-23T11:37:25.131873+00:00",
+    "engine": [],
+    "failures": []
+  },
+  {
+    "name": "webkit-, ",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=, "
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.306,
+    "start": "2026-11-23T11:37:25.419628+00:00",
+    "engine": [],
+    "failures": []
+  },
+  {
+    "name": "webkit-,",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=,"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.308,
+    "start": "2026-11-23T11:37:25.725795+00:00",
+    "engine": [],
+    "failures": []
+  },
+  {
+    "name": "webkit-,",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=,"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.33,
+    "start": "2026-11-23T11:37:26.035847+00:00",
+    "engine": [],
+    "failures": []
+  },
+  {
+    "name": "webkit-,",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=,"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.291,
+    "start": "2026-11-23T11:37:26.366481+00:00",
+    "engine": [],
+    "failures": []
+  },
+  {
+    "name": "webkit-,",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=,"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.303,
+    "start": "2026-11-23T11:37:26.657279+00:00",
+    "engine": [],
+    "failures": []
+  },
+  {
+    "name": "webkit-,",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=,"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.288,
+    "start": "2026-11-23T11:37:26.960332+00:00",
+    "engine": [],
+    "failures": []
+  },
+  {
+    "name": "webkit-,",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=,"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.285,
+    "start": "2026-11-23T11:37:27.248951+00:00",
+    "engine": [],
+    "failures": []
+  },
+  {
+    "name": "webkit-,",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=,"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.296,
+    "start": "2026-11-23T11:37:27.534634+00:00",
+    "engine": [],
+    "failures": []
+  },
+  {
+    "name": "webkit-,",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=,"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.288,
+    "start": "2026-11-23T11:37:27.830909+00:00",
+    "engine": [],
+    "failures": []
+  },
+  {
+    "name": "webkit-,",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=,"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.289,
+    "start": "2026-11-23T11:37:28.119044+00:00",
+    "engine": [],
+    "failures": []
+  },
+  {
+    "name": "webkit-,",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=,"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.303,
+    "start": "2026-11-23T11:37:28.408558+00:00",
+    "engine": [],
+    "failures": []
+  },
+  {
+    "name": "webkit-,",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=,"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 0.328,
+    "start": "2026-11-23T11:37:28.711541+00:00",
+    "engine": [],
+    "failures": []
+  },
+  {
+    "name": "chromium153-mobile-positive",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "seconds": 14.366,
+    "start": "2026-11-23T11:37:29.039448+00:00",
+    "engine": [
+      "ENGINE=chromium VERSION=153.0.8010.12"
+    ],
+    "failures": []
+  },
+  {
+    "name": "chromium153-m2-viewport",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js",
+      "--mutate=m2-viewport"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 22.723,
+    "start": "2026-11-23T11:37:43.405748+00:00",
+    "engine": [
+      "ENGINE=chromium VERSION=153.0.8010.12"
+    ],
+    "failures": [
+      "FAIL M2-8 visual viewport bounds and M2-9 shared top row (393x852): M2-8 --mobile-vv-height must equal visualViewport.height after keyboard resize: {\"css\":\"\",\"height\":500,\"scale\":1}",
+      "FAIL M2-8 visual viewport bounds and M2-9 shared top row (390x844): M2-8 --mobile-vv-height must equal visualViewport.height after keyboard resize: {\"css\":\"\",\"height\":500,\"scale\":1}",
+      "FAIL M2-8 visual viewport bounds and M2-9 shared top row (360x780): M2-8 --mobile-vv-height must equal visualViewport.height after keyboard resize: {\"css\":\"\",\"height\":500,\"scale\":1}"
+    ]
+  }
+]

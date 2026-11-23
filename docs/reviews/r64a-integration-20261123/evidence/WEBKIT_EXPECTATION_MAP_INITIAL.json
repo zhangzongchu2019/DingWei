@@ -1,0 +1,489 @@
+[
+  {
+    "name": "webkit-mobile-positive",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "seconds": 18.531,
+    "start": "2026-11-23T11:39:18.037834+00:00",
+    "engine": [
+      "ENGINE=webkit VERSION=26.6"
+    ],
+    "failures": []
+  },
+  {
+    "name": "webkit-r15-positive",
+    "cmd": [
+      "node",
+      "view-service/r15-session-history-browser-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "seconds": 6.486,
+    "start": "2026-11-23T11:39:36.569297+00:00",
+    "engine": [
+      "ENGINE=webkit VERSION=26.6"
+    ],
+    "failures": []
+  },
+  {
+    "name": "webkit-mobile-no-drawer",
+    "cmd": [
+      "node",
+      "/tmp/r64a-webkit-knives-0r0ts_hz/registered-suite.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=mobile-no-drawer"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "expected_assertion": "\u7a84\u5c4f\u5fc5\u987b\u663e\u793a\u62bd\u5c49\u6309\u94ae",
+    "business_red": false,
+    "seconds": 3.821,
+    "start": "2026-11-23T11:44:00.702490+00:00",
+    "engine": [
+      "ENGINE=webkit VERSION=26.6"
+    ],
+    "failures": [
+      "FAIL workbench drawer opens and closes (393x852): \u70b9 \u2630 \u540e\u62bd\u5c49\u5fc5\u987b\u5c55\u5f00\uff08nav.open \u4e14\u79fb\u5165\u89c6\u53e3\uff09\u2014\u2014\u62bd\u5c49\u6253\u5f00\u63a5\u7ebf\u5931\u6548"
+    ]
+  },
+  {
+    "name": "webkit-mobile-tabs-wrap",
+    "cmd": [
+      "node",
+      "/tmp/r64a-webkit-knives-0r0ts_hz/registered-suite.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=mobile-tabs-wrap"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "expected_assertion": "\u7a84\u5c4f\u6807\u7b7e\u6761\u5fc5\u987b\u6a2a\u5411\u53ef\u6eda",
+    "business_red": true,
+    "seconds": 5.925,
+    "start": "2026-11-23T11:44:04.523894+00:00",
+    "engine": [
+      "ENGINE=webkit VERSION=26.6"
+    ],
+    "failures": [
+      "FAIL tabs scroll horizontally without document overflow (393x852): \u7a84\u5c4f\u6807\u7b7e\u6761\u5fc5\u987b\u6a2a\u5411\u53ef\u6eda"
+    ]
+  },
+  {
+    "name": "webkit-mobile-input-wide",
+    "cmd": [
+      "node",
+      "/tmp/r64a-webkit-knives-0r0ts_hz/registered-suite.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=mobile-input-wide"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "expected_assertion": "\u4f1a\u8bdd\u9605\u8bfb\u9875\u81ea\u8eab\u6a2a\u5411\u6ea2\u51fa\u5fc5\u987b\u4e3a 0",
+    "business_red": false,
+    "seconds": 5.761,
+    "start": "2026-11-23T11:44:10.448604+00:00",
+    "engine": [
+      "ENGINE=webkit VERSION=26.6"
+    ],
+    "failures": [
+      "FAIL tabs scroll horizontally without document overflow (393x852): Agent \u7ba1\u7406\u5de5\u4f5c\u533a\u8f93\u5165\u63a7\u4ef6\u4e0d\u5f97\u5bbd\u8fc7\u89c6\u53e3"
+    ]
+  },
+  {
+    "name": "webkit-mobile-no-viewport",
+    "cmd": [
+      "node",
+      "/tmp/r64a-webkit-knives-0r0ts_hz/registered-suite.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=mobile-no-viewport"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "expected_assertion": "\u65e7\u767b\u5f55\u9875\u5fc5\u987b\u6709 viewport meta",
+    "business_red": false,
+    "seconds": 0.726,
+    "start": "2026-11-23T11:44:16.210214+00:00",
+    "engine": [
+      "ENGINE=webkit VERSION=26.6"
+    ],
+    "failures": [
+      "FAIL workbench drawer opens and closes (393x852): viewport meta \u5fc5\u987b\u751f\u6548\uff08visualViewport.scale\u22481\uff0c\u5b9e\u6d4b 0.4010204076766968\uff09"
+    ]
+  },
+  {
+    "name": "webkit-mobile-session-small-targets",
+    "cmd": [
+      "node",
+      "/tmp/r64a-webkit-knives-0r0ts_hz/registered-suite.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=mobile-session-small-targets"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "expected_assertion": "\u4f1a\u8bdd\u9605\u8bfb\u9875\u53ef\u89c1\u70b9\u51fb\u76ee\u6807\u5fc5\u987b\u226540px",
+    "business_red": true,
+    "seconds": 2.759,
+    "start": "2026-11-23T11:44:16.936089+00:00",
+    "engine": [
+      "ENGINE=webkit VERSION=26.6"
+    ],
+    "failures": [
+      "FAIL open an Agent session from drawer and scroll to read (393x852): \u4f1a\u8bdd\u9605\u8bfb\u9875\u53ef\u89c1\u70b9\u51fb\u76ee\u6807\u5fc5\u987b\u226540px: [{\"id\":\"historyOlder\",\"w\":40,\"h\":24},{\"id\":\"cliViewBtn\",\"w\":40,\"h\":34},{\"id\":\"shotBtn\",\"w\":40,\"h\":34},{\"id\":\"interruptBtn\",\"w\":40,\"h\":34},{\"id\":\"sendBtn\",\"w\":50,\"h\":34}]"
+    ]
+  },
+  {
+    "name": "webkit-mobile-drawer-width",
+    "cmd": [
+      "node",
+      "/tmp/r64a-webkit-knives-0r0ts_hz/registered-suite.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=mobile-drawer-width"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "expected_assertion": "\u62bd\u5c49\u603b\u5bbd\u4e0d\u5f97\u8d85\u8fc7",
+    "business_red": true,
+    "seconds": 1.052,
+    "start": "2026-11-23T11:44:19.695410+00:00",
+    "engine": [
+      "ENGINE=webkit VERSION=26.6"
+    ],
+    "failures": [
+      "FAIL workbench drawer opens and closes (393x852): \u62bd\u5c49\u603b\u5bbd\u4e0d\u5f97\u8d85\u8fc7 min(80vw,300px): {\"x\":0,\"y\":0,\"width\":393,\"height\":852,\"right\":393}"
+    ]
+  },
+  {
+    "name": "webkit-mobile-drawer-close",
+    "cmd": [
+      "node",
+      "/tmp/r64a-webkit-knives-0r0ts_hz/registered-suite.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=mobile-drawer-close"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "expected_assertion": "\u70b9\u5185\u90e8\u5173\u95ed\u6309\u94ae\u540e\u62bd\u5c49\u5fc5\u987b\u6536\u8d77",
+    "business_red": true,
+    "seconds": 4.052,
+    "start": "2026-11-23T11:44:20.747828+00:00",
+    "engine": [
+      "ENGINE=webkit VERSION=26.6"
+    ],
+    "failures": [
+      "FAIL workbench drawer opens and closes (393x852): \u70b9\u5185\u90e8\u5173\u95ed\u6309\u94ae\u540e\u62bd\u5c49\u5fc5\u987b\u6536\u8d77"
+    ]
+  },
+  {
+    "name": "webkit-mobile-drawer-mask",
+    "cmd": [
+      "node",
+      "/tmp/r64a-webkit-knives-0r0ts_hz/registered-suite.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=mobile-drawer-mask"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "expected_assertion": "\u70b9\u906e\u7f69\u7a7a\u767d\u5904\u540e\u62bd\u5c49\u5fc5\u987b\u6536\u8d77",
+    "business_red": true,
+    "seconds": 4.538,
+    "start": "2026-11-23T11:44:24.800119+00:00",
+    "engine": [
+      "ENGINE=webkit VERSION=26.6"
+    ],
+    "failures": [
+      "FAIL workbench drawer opens and closes (393x852): \u70b9\u906e\u7f69\u7a7a\u767d\u5904\u540e\u62bd\u5c49\u5fc5\u987b\u6536\u8d77\u2014\u2014\u906e\u7f69\u5173\u95ed\u63a5\u7ebf\u5931\u6548"
+    ]
+  },
+  {
+    "name": "webkit-m2-status",
+    "cmd": [
+      "node",
+      "/tmp/r64a-webkit-knives-0r0ts_hz/registered-suite.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=m2-status"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "expected_assertion": "M2-1 healthy status bar must occupy no space",
+    "business_red": true,
+    "seconds": 2.862,
+    "start": "2026-11-23T11:44:29.338389+00:00",
+    "engine": [
+      "ENGINE=webkit VERSION=26.6"
+    ],
+    "failures": [
+      "FAIL M2-1 abnormal-only status strip, no clock (393x852): M2-1 healthy status bar must occupy no space"
+    ]
+  },
+  {
+    "name": "webkit-m2-theme",
+    "cmd": [
+      "node",
+      "/tmp/r64a-webkit-knives-0r0ts_hz/registered-suite.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=m2-theme"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "expected_assertion": "M2-2 PC defaults to system theme",
+    "business_red": true,
+    "seconds": 17.613,
+    "start": "2026-11-23T11:44:32.200894+00:00",
+    "engine": [
+      "ENGINE=webkit VERSION=26.6"
+    ],
+    "failures": [
+      "FAIL M2-2 PC system default, manual choice priority, standalone header: M2-2 PC defaults to system theme"
+    ]
+  },
+  {
+    "name": "webkit-m2-disable",
+    "cmd": [
+      "node",
+      "/tmp/r64a-webkit-knives-0r0ts_hz/registered-suite.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=m2-disable"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "expected_assertion": "M2-3 readonly send disabled",
+    "business_red": true,
+    "seconds": 2.789,
+    "start": "2026-11-23T11:44:49.814372+00:00",
+    "engine": [
+      "ENGINE=webkit VERSION=26.6"
+    ],
+    "failures": [
+      "FAIL M2-3 permissions disable focused input and send (393x852): M2-3 readonly send disabled"
+    ]
+  },
+  {
+    "name": "webkit-m2-header",
+    "cmd": [
+      "node",
+      "/tmp/r64a-webkit-knives-0r0ts_hz/registered-suite.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=m2-header"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "expected_assertion": "M2-4 embedded session header must be hidden",
+    "business_red": true,
+    "seconds": 2.956,
+    "start": "2026-11-23T11:44:52.603932+00:00",
+    "engine": [
+      "ENGINE=webkit VERSION=26.6"
+    ],
+    "failures": [
+      "FAIL M2-4 embedded header and M2-5 typing attributes (393x852): M2-4 embedded session header must be hidden"
+    ]
+  },
+  {
+    "name": "webkit-m2-input-attrs",
+    "cmd": [
+      "node",
+      "/tmp/r64a-webkit-knives-0r0ts_hz/registered-suite.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=m2-input-attrs"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "expected_assertion": "M2-5 autocomplete=off",
+    "business_red": true,
+    "seconds": 2.855,
+    "start": "2026-11-23T11:44:55.560817+00:00",
+    "engine": [
+      "ENGINE=webkit VERSION=26.6"
+    ],
+    "failures": [
+      "FAIL M2-4 embedded header and M2-5 typing attributes (393x852): M2-5 autocomplete=off"
+    ]
+  },
+  {
+    "name": "webkit-m2-spacing",
+    "cmd": [
+      "node",
+      "/tmp/r64a-webkit-knives-0r0ts_hz/registered-suite.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=m2-spacing"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "expected_assertion": "M2-6 timeline display gap must halve",
+    "business_red": true,
+    "seconds": 2.919,
+    "start": "2026-11-23T11:44:58.416572+00:00",
+    "engine": [
+      "ENGINE=webkit VERSION=26.6"
+    ],
+    "failures": [
+      "FAIL M2-6 compact display spacing and transparent hit areas (393x852): M2-6 timeline display gap must halve to 5px"
+    ]
+  },
+  {
+    "name": "webkit-m2-viewport",
+    "cmd": [
+      "node",
+      "/tmp/r64a-webkit-knives-0r0ts_hz/registered-suite.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=m2-viewport"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "expected_assertion": "M2-8 --mobile-vv-height must equal visualViewport.height after keyboard resize",
+    "business_red": true,
+    "seconds": 5.84,
+    "start": "2026-11-23T11:45:01.336412+00:00",
+    "engine": [
+      "ENGINE=webkit VERSION=26.6"
+    ],
+    "failures": [
+      "FAIL M2-8 visual viewport bounds and M2-9 shared top row (393x852): M2-8 --mobile-vv-height must equal visualViewport.height after keyboard resize: {\"css\":\"852px\",\"height\":500,\"scale\":1}"
+    ]
+  },
+  {
+    "name": "webkit-m2-toprow",
+    "cmd": [
+      "node",
+      "/tmp/r64a-webkit-knives-0r0ts_hz/registered-suite.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=m2-toprow"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "expected_assertion": "M2-9 menu and tabs must share one row",
+    "business_red": true,
+    "seconds": 3.122,
+    "start": "2026-11-23T11:45:07.177043+00:00",
+    "engine": [
+      "ENGINE=webkit VERSION=26.6"
+    ],
+    "failures": [
+      "FAIL M2-8 visual viewport bounds and M2-9 shared top row (393x852): M2-9 menu and tabs must share one row"
+    ]
+  },
+  {
+    "name": "webkit-m2-console-hit",
+    "cmd": [
+      "node",
+      "/tmp/r64a-webkit-knives-0r0ts_hz/registered-suite.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=m2-console-hit"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "expected_assertion": "M2-6 Console controls need transparent 40px hit areas",
+    "business_red": true,
+    "seconds": 5.948,
+    "start": "2026-11-23T11:45:10.299856+00:00",
+    "engine": [
+      "ENGINE=webkit VERSION=26.6"
+    ],
+    "failures": [
+      "FAIL click targets >=40px (393x852): M2-6 Console controls need transparent 40px hit areas"
+    ]
+  },
+  {
+    "name": "webkit-m2-console-label",
+    "cmd": [
+      "node",
+      "/tmp/r64a-webkit-knives-0r0ts_hz/registered-suite.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=m2-console-label"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "expected_assertion": "M2-6 Console form label must retain a transparent 40px click area",
+    "business_red": true,
+    "seconds": 6.042,
+    "start": "2026-11-23T11:45:16.248242+00:00",
+    "engine": [
+      "ENGINE=webkit VERSION=26.6"
+    ],
+    "failures": [
+      "FAIL click targets >=40px (393x852): M2-6 Console form label must retain a transparent 40px click area"
+    ]
+  },
+  {
+    "name": "webkit-m2-input-gray",
+    "cmd": [
+      "node",
+      "/tmp/r64a-webkit-knives-0r0ts_hz/registered-suite.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=m2-input-gray"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "expected_assertion": "M2-3 disabled textarea must have an explicit gray background",
+    "business_red": true,
+    "seconds": 2.791,
+    "start": "2026-11-23T11:45:22.290363+00:00",
+    "engine": [
+      "ENGINE=webkit VERSION=26.6"
+    ],
+    "failures": [
+      "FAIL M2-3 permissions disable focused input and send (393x852): M2-3 disabled textarea must have an explicit gray background"
+    ]
+  },
+  {
+    "name": "chromium153-mobile-positive",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "seconds": 14.366,
+    "start": "2026-11-23T11:37:29.039448+00:00",
+    "engine": [
+      "ENGINE=chromium VERSION=153.0.8010.12"
+    ],
+    "failures": []
+  },
+  {
+    "name": "chromium153-m2-viewport",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js",
+      "--mutate=m2-viewport"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "seconds": 22.723,
+    "start": "2026-11-23T11:37:43.405748+00:00",
+    "engine": [
+      "ENGINE=chromium VERSION=153.0.8010.12"
+    ],
+    "failures": [
+      "FAIL M2-8 visual viewport bounds and M2-9 shared top row (393x852): M2-8 --mobile-vv-height must equal visualViewport.height after keyboard resize: {\"css\":\"\",\"height\":500,\"scale\":1}",
+      "FAIL M2-8 visual viewport bounds and M2-9 shared top row (390x844): M2-8 --mobile-vv-height must equal visualViewport.height after keyboard resize: {\"css\":\"\",\"height\":500,\"scale\":1}",
+      "FAIL M2-8 visual viewport bounds and M2-9 shared top row (360x780): M2-8 --mobile-vv-height must equal visualViewport.height after keyboard resize: {\"css\":\"\",\"height\":500,\"scale\":1}"
+    ]
+  }
+]
