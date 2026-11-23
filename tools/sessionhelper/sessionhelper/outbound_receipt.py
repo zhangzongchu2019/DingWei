@@ -28,6 +28,7 @@ class OutboundReceiptBroker:
         self.status_pending = {}
         self.connection = None
         self.cap_nonce = ""
+        self.authenticated_key_id = ""
         self.negotiated = False
         self.recovery = None
 
@@ -35,6 +36,7 @@ class OutboundReceiptBroker:
         if self.connection is not None: self.abort(self.connection)
         self.connection = ws
         self.cap_nonce = secrets.token_hex(16)
+        self.authenticated_key_id = ""
         self.negotiated = False
         self.recovery = None
         return {'outbound_receipt_v1': True, 'outbound_receipt_cap_nonce': self.cap_nonce}
@@ -92,6 +94,7 @@ class OutboundReceiptBroker:
                     meta.get('nonce') == self.cap_nonce and type(meta.get('version')) is int and
                     meta['version']==1 and meta.get('durable_agent_queue') is True):
                 self.negotiated = True
+                self.authenticated_key_id = str(env['from']).split('#')[1]
                 if (meta.get('outbound_recovery_v1') is True and isinstance(meta.get('sender_agent_id'),str) and 0<len(meta['sender_agent_id'])<=256
                         and isinstance(meta.get('targets'),list) and len(meta['targets'])<=1024):
                     self.recovery = {'sender_id':meta['sender_agent_id'], 'targets':meta['targets'], 'targets_available':meta.get('targets_available',True) is True}
@@ -167,6 +170,7 @@ class OutboundReceiptBroker:
             self.connection = None
             self.recovery = None
             self.cap_nonce = ""
+            self.authenticated_key_id = ""
             self.negotiated = False
         for connection, _, future in list(self.pending.values()):
             if connection is ws and not future.done():

@@ -51,20 +51,30 @@ class OutboundRecovery:
                 return {'phase':'rejected','accepted_by':'none','outcome':'definitive_failure','reason':'invalid_request_id','retryable':False}
             try:
                 cap=self.broker.recovery
-                return await asyncio.to_thread(self.queue.status,request_id,actor_id=cap['sender_id'] if cap else None,sender_address=self.source_address())
+                return await asyncio.to_thread(self.queue.status,request_id,actor_id=cap['sender_id'] if cap else None,sender_address=self.external_source())
             except (sqlite3.Error,OSError):
                 return {'phase':'unknown','accepted_by':'unknown','outcome':'unknown','request_id':request_id,'status_ref':request_id,'reason':'local_queue_unavailable','retryable':False}
         send.submit_request, send.status = submit, status
         return send
 
+    def external_source(self):
+        source=self.source_address().split('#')
+        if len(source)!=2 or not all(source):return None
+        # Enrolled clients deliberately configure SH_KEY_ID=enrolled. Only a
+        # nonce/current-WS validated Hub capability supplies their real owner.
+        key=getattr(self.broker,'authenticated_key_id','')
+        if not key and source[1]!='enrolled':key=source[1]
+        return source[0]+'#'+key if key else None
+
     async def send_external(self, to, body, meta, request_id):
         ws=self.broker.connection
-        source=self.source_address()
+        source=self.external_source()
+        if source is None:raise QueueRejected('external_transport_unavailable',True)
         outcome,fresh=await asyncio.to_thread(self.queue.reserve_external,request_id,to,body,meta,source,connected=ws is not None)
         if not fresh:return outcome
         # The durable fence precedes any write. It is intentionally never
         # claimed by run()/step(), including after cancellation or a restart.
-        if self.broker.connection is not ws or self.source_address()!=source:
+        if self.broker.connection is not ws or self.external_source()!=source:
             return outcome
         frame=envelope(to,body,source,dict(meta))
         frame['id']=outcome['source_message_id']

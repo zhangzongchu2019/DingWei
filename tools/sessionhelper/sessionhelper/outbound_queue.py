@@ -229,6 +229,8 @@ class OutboundQueue:
         with self.db() as db:
             external=db.execute('SELECT * FROM outbound_external_request WHERE request_id=?',(request_id,)).fetchone()
             if external:
+                if sender_address is None:
+                    return {'phase':'unknown','accepted_by':'unknown','outcome':'unknown','reason':'external_identity_unavailable','request_id':request_id,'status_ref':request_id,'retryable':False}
                 if external['sender_address']!=sender_address:
                     return {'phase':'rejected','accepted_by':'none','outcome':'definitive_failure','reason':'sender_identity_changed','request_id':request_id,'retryable':False}
                 return self.external_outcome(external)
