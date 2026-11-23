@@ -1,0 +1,13 @@
+{
+  "source": "a02b649e08b9172564f5ca74282eb896a88f1315",
+  "uid": 1001,
+  "cmd": [
+    "sh",
+    "scripts/run-build-tests.sh"
+  ],
+  "home": "/tmp/coder-feishu-fix-home-hv72wtr9",
+  "rc": 0,
+  "start": "2026-11-23T15:50:48.077942+00:00",
+  "end": "2026-11-23T15:59:48.327136+00:00",
+  "seconds": 540.2492171190679
+}

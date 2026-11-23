@@ -60,6 +60,10 @@ class OutboundQueue:
             CREATE INDEX IF NOT EXISTS outbound_event_source ON outbound_event(source_id,seq);
             CREATE TABLE IF NOT EXISTS outbound_target(alias TEXT PRIMARY KEY, agent_id TEXT NOT NULL, full_name TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS outbound_peer(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS outbound_external_request(
+              request_id TEXT PRIMARY KEY, source_id TEXT NOT NULL UNIQUE,
+              sender_address TEXT NOT NULL, digest TEXT NOT NULL, created REAL NOT NULL);
+
             ''')
 
     @contextlib.contextmanager
@@ -100,6 +104,72 @@ class OutboundQueue:
             r = db.execute("SELECT value FROM outbound_peer WHERE key='sender_id'").fetchone()
             return r[0] if r else ''
 
+    @staticmethod
+    def external_target(target):
+        """Only explicit Feishu addresses, never fallback from an Agent miss.
+
+        Supported: ou_/oc_ ID#owner_key[#BotName]. Other multi-part addresses,
+        malformed external IDs and bare open IDs are static refusals.
+        """
+        if not isinstance(target, str) or not target or len(target)>512 or any(c.isspace() for c in target):
+            raise QueueRejected('invalid_target')
+        if any(c in target for c in ('/', '\\', ':', '@')) or target.startswith('#'):
+            raise QueueRejected('outbound_recovery_unsupported')
+        parts=target.split('#')
+        if len(parts)==2 and not all(parts):raise QueueRejected('invalid_target')
+        external=parts[0].startswith(('ou_','oc_'))
+        if external:
+            if (len(parts) not in (2,3) or not re.fullmatch(r'(?:ou|oc)_[A-Za-z0-9_-]+',parts[0])
+                    or any(not re.fullmatch(r'[A-Za-z0-9_.-]{1,128}',part) for part in parts[1:])):
+                raise QueueRejected('invalid_external_target')
+            return True
+        if len(parts)>2:
+            raise QueueRejected('outbound_recovery_unsupported')
+        return False
+
+    @staticmethod
+    def external_outcome(row):
+        # A fence records only that a one-shot attempt may have happened. It is
+        # neither a retained body nor a queue entry and never licenses replay.
+        return {'request_id':row['request_id'],'source_message_id':row['source_id'],
+                'phase':'unknown','accepted_by':'unknown','outcome':'unknown',
+                'reason':'external_delivery_unconfirmed','status_ref':row['request_id'],'retryable':False}
+
+    def reserve_external(self, request_id, target, body, meta, sender_address, *, connected):
+        if not isinstance(request_id,str) or not re.fullmatch(r'[A-Za-z0-9_.:-]{1,128}',request_id):
+            raise QueueRejected('invalid_request_id')
+        if not isinstance(body,str) or not body.strip() or len(body.encode())>1<<20:
+            raise QueueRejected('invalid_body')
+        if not self.external_target(target):
+            raise QueueRejected('outbound_recovery_unsupported')
+        if not isinstance(meta,dict) or set(meta)-{'reply_to','in_reply_to','reply_policy','kind','ipc_body_amr_v1'}:
+            raise QueueRejected('invalid_metadata')
+        source=sender_address.split('#') if isinstance(sender_address,str) else []
+        if len(source)!=2 or not all(source) or target.split('#')[1]!=source[1]:
+            raise QueueRejected('permission_denied')
+        metadata=json.dumps(meta,sort_keys=True,ensure_ascii=False,separators=(',',':'),allow_nan=False)
+        digest=hashlib.sha256(json.dumps([target,body,json.loads(metadata)],ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+        with self.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            # The ID namespace is shared: an old Agent unknown can never be
+            # changed into an external send, even across process restarts.
+            if db.execute('SELECT 1 FROM outbound_request WHERE request_id=?',(request_id,)).fetchone():
+                raise QueueRejected('idempotency_conflict')
+            old=db.execute('SELECT * FROM outbound_external_request WHERE request_id=?',(request_id,)).fetchone()
+            if old:
+                if old['sender_address']!=sender_address:raise QueueRejected('sender_identity_changed')
+                if old['digest']!=digest:raise QueueRejected('idempotency_conflict')
+                db.commit();return self.external_outcome(old),False
+            if not connected:raise QueueRejected('external_transport_unavailable',True)
+            total=db.execute('SELECT count(*) FROM outbound_external_request').fetchone()[0]
+            total+=db.execute('SELECT count(*) FROM outbound_request WHERE created>=?',(self.clock()-self.retention,)).fetchone()[0]
+            if total>=self.MAX_RECORDS:raise QueueRejected('local_queue_full',True)
+            row={'request_id':request_id,'source_id':uuid.uuid4().hex,'sender_address':sender_address,'digest':digest,'created':self.clock()}
+            db.execute('INSERT INTO outbound_external_request VALUES(?,?,?,?,?)',tuple(row.values()))
+            try:db.commit()
+            except sqlite3.Error:raise QueueCommitUnknown() from None
+            return self.external_outcome(row),True
+
     def submit(self, request_id, target, body, meta, *, actor_id=None, accept_new=True):
         try:
             return self._submit(request_id,target,body,meta,actor_id=actor_id,accept_new=accept_new)
@@ -124,6 +194,8 @@ class OutboundQueue:
         now = self.clock()
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
+            if db.execute('SELECT 1 FROM outbound_external_request WHERE request_id=?',(request_id,)).fetchone():
+                raise QueueRejected('idempotency_conflict')
             sender = db.execute("SELECT value FROM outbound_peer WHERE key='sender_id'").fetchone()
             if actor_id is not None and (not sender or sender[0]!=actor_id):
                 raise QueueRejected('sender_identity_changed',True)
@@ -142,6 +214,7 @@ class OutboundQueue:
             cutoff = now - self.retention
             db.execute("DELETE FROM outbound_request WHERE request_id IN (SELECT request_id FROM outbound_request WHERE created<? AND state IN ('hub_durable_queued','rejected') ORDER BY created,request_id LIMIT 256)", (cutoff,))
             total = db.execute('SELECT count(*) FROM outbound_request WHERE created>=?',(cutoff,)).fetchone()[0]
+            total += db.execute('SELECT count(*) FROM outbound_external_request').fetchone()[0]
             if count >= self.MAX_PENDING or size + len(body.encode()) + len(metadata.encode()) > self.MAX_BYTES or total >= self.MAX_RECORDS:
                 raise QueueRejected('local_queue_full', True)
             sid = uuid.uuid4().hex
@@ -152,8 +225,15 @@ class OutboundQueue:
             except sqlite3.Error:raise QueueCommitUnknown() from None
             return self.outcome(row)
 
-    def status(self, request_id, *, actor_id=None):
+    def status(self, request_id, *, actor_id=None, sender_address=None):
         with self.db() as db:
+            external=db.execute('SELECT * FROM outbound_external_request WHERE request_id=?',(request_id,)).fetchone()
+            if external:
+                if sender_address is None:
+                    return {'phase':'unknown','accepted_by':'unknown','outcome':'unknown','reason':'external_identity_unavailable','request_id':request_id,'status_ref':request_id,'retryable':False}
+                if external['sender_address']!=sender_address:
+                    return {'phase':'rejected','accepted_by':'none','outcome':'definitive_failure','reason':'sender_identity_changed','request_id':request_id,'retryable':False}
+                return self.external_outcome(external)
             r=db.execute('SELECT * FROM outbound_request WHERE request_id=?',(request_id,)).fetchone()
             if r is None:
                 # A concurrent IPC transaction may still be committing. Absence
