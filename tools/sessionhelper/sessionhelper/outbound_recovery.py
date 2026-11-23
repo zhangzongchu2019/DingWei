@@ -9,6 +9,7 @@ import uuid
 
 from .outbound_queue import OutboundQueue, QueueRejected, QueueCommitUnknown
 from .outbound_receipt import OutboundRejected, OutboundReceiptError
+from .protocol import envelope
 
 
 class OutboundRecovery:
@@ -35,6 +36,8 @@ class OutboundRecovery:
                     'reason':'request_id_required','retryable':False}
         async def submit(to, body, meta, request_id):
             try:
+                if self.queue.external_target(to):
+                    return await self.send_external(to,body,meta,request_id)
                 cap=self.broker.recovery
                 return await asyncio.to_thread(self.queue.submit,request_id,to,body,meta,actor_id=cap['sender_id'] if cap else None,accept_new=not (self.broker.connection is not None and self._unsupported_ws is self.broker.connection and not cap))
             except (QueueCommitUnknown,sqlite3.Error,OSError):
@@ -48,11 +51,28 @@ class OutboundRecovery:
                 return {'phase':'rejected','accepted_by':'none','outcome':'definitive_failure','reason':'invalid_request_id','retryable':False}
             try:
                 cap=self.broker.recovery
-                return await asyncio.to_thread(self.queue.status,request_id,actor_id=cap['sender_id'] if cap else None)
+                return await asyncio.to_thread(self.queue.status,request_id,actor_id=cap['sender_id'] if cap else None,sender_address=self.source_address())
             except (sqlite3.Error,OSError):
                 return {'phase':'unknown','accepted_by':'unknown','outcome':'unknown','request_id':request_id,'status_ref':request_id,'reason':'local_queue_unavailable','retryable':False}
         send.submit_request, send.status = submit, status
         return send
+
+    async def send_external(self, to, body, meta, request_id):
+        ws=self.broker.connection
+        source=self.source_address()
+        outcome,fresh=await asyncio.to_thread(self.queue.reserve_external,request_id,to,body,meta,source,connected=ws is not None)
+        if not fresh:return outcome
+        # The durable fence precedes any write. It is intentionally never
+        # claimed by run()/step(), including after cancellation or a restart.
+        if self.broker.connection is not ws or self.source_address()!=source:
+            return outcome
+        frame=envelope(to,body,source,dict(meta))
+        frame['id']=outcome['source_message_id']
+        try:
+            await asyncio.wait_for(ws.send(json.dumps(frame,ensure_ascii=False)),5)
+        except Exception:
+            pass  # A failed WS write may already have committed. Never replay.
+        return outcome
 
     async def run(self):
         # The process lock complements per-row leases: no second helper can
