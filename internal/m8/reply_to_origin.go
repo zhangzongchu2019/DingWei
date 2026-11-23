@@ -55,6 +55,12 @@ func (p *amrProcessor) replyToOrigin(job amrRouteJob) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), p.routeTimeout)
 	defer cancel()
+	// The reply is authored by the current turn sender, not the original
+	// request sender. Keep the ingress-frozen identity across this worker
+	// context boundary; never resolve it through a later same-name endpoint.
+	ctx = withAMRRootSourceIdentity(ctx, amrRootSourceIdentity{
+		agentID: job.sourceAgentID, keyID: job.key.KeyID, sessionName: job.key.Session,
+	})
 
 	started := time.Now()
 	delivery, err := p.hub.Repo.GetSessionDelivery(ctx, job.key.DeliveryID)

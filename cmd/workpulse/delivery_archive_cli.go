@@ -24,7 +24,7 @@ const deliveryArchiveUsage = "workpulse delivery-archive --operator <ops-id> --s
 const deliveryArchiveEligibleVersion = "0.2.3.41"
 
 // helperUpdateJobConfigPrefix 与 internal/m8/helper_update.go:24 同值
-//（m8 包内常量不可导出；CLI 直接开应用库，照 helper-update-register 先例）。
+// （m8 包内常量不可导出；CLI 直接开应用库，照 helper-update-register 先例）。
 const helperUpdateJobConfigPrefix = "helper_update.job."
 
 // runDeliveryArchive 是运维归档执行面（PM04 裁 CLI 为主）：直接开应用库，
@@ -62,13 +62,21 @@ func runDeliveryArchive(ctx context.Context, args []string, out io.Writer) error
 		return errors.New("delivery-archive: --apply requires --expected-total")
 	}
 	bs := config.LoadBootstrap()
-	db, err := store.OpenSQLite(bs.DBPath)
+	open := store.OpenSQLiteReadOnly
+	if *apply {
+		open = store.OpenSQLite
+	}
+	db, err := open(bs.DBPath)
 	if err != nil {
 		return fmt.Errorf("delivery-archive: %w", err)
 	}
 	defer db.Close()
-	if err := db.Migrate(ctx); err != nil {
-		return fmt.Errorf("delivery-archive: %w", err)
+	// A preview must neither migrate nor create/open a writable database.
+	// Missing schema is an operator-visible error, never an implicit upgrade.
+	if *apply {
+		if err := db.Migrate(ctx); err != nil {
+			return fmt.Errorf("delivery-archive: %w", err)
+		}
 	}
 	version, err := db.GetSessionEndpointVersion(ctx, keyID, sessionName)
 	if err != nil {
