@@ -247,6 +247,55 @@ func TestFR1Journal(t *testing.T) {
 			t.Fatalf("FR1-009 B observation table introduced %v", e)
 		}
 	})
+	t.Run("FR1-006-owner-Agent-lock-order-no-deadlock", func(t *testing.T) {
+		work, cancel := context.WithTimeout(ctx, 5*time.Second)
+		defer cancel()
+		locked, proceed := make(chan struct{}), make(chan struct{})
+		writer := make(chan error, 1)
+		go func() {
+			writer <- pool.InTx(work, ac, nil, func(tx repo.Tx) error {
+				var state string
+				if e := tx.QueryRow(work, `SELECT state FROM np_user WHERE user_id_lc='owner' FOR UPDATE`).Scan(&state); e != nil {
+					return e
+				}
+				close(locked)
+				<-proceed
+				_, e := tx.Exec(work, `UPDATE np_agent SET state='suspended' WHERE id='seat-id'`)
+				return e
+			})
+		}()
+		<-locked
+		auth := make(chan error, 1)
+		go func() { auth <- p.Authorize(work, "seat-id", "owner", "credential-hash") }()
+		waiting := false
+		deadline := time.Now().Add(2 * time.Second)
+		for time.Now().Before(deadline) {
+			r, e := pool.QueryRow(work, ac, `SELECT EXISTS(SELECT 1 FROM pg_stat_activity WHERE datname=current_database() AND wait_event_type='Lock' AND query LIKE 'SELECT state FROM np_user%FOR SHARE%')`)
+			if e != nil {
+				close(proceed)
+				t.Fatal(e)
+			}
+			if e = r.Scan(&waiting); e != nil {
+				close(proceed)
+				t.Fatal(e)
+			}
+			if waiting {
+				break
+			}
+			time.Sleep(time.Millisecond)
+		}
+		close(proceed)
+		if !waiting {
+			t.Fatal("authorization did not reach held owner row")
+		}
+		if e := <-writer; e != nil {
+			t.Fatalf("FR1-006 authority transaction deadlock: %v", e)
+		}
+		if e := <-auth; !errors.Is(e, ErrDenied) {
+			t.Fatalf("FR1-006 post-revocation authorization %v", e)
+		}
+		exec(`UPDATE np_agent SET state='active' WHERE id='seat-id'`)
+	})
 	t.Run("FR1-008-clock-rollback-fails-closed", func(t *testing.T) {
 		if e := p.observeClock(ctx); e != nil {
 			t.Fatal(e)
