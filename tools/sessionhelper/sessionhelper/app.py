@@ -123,16 +123,35 @@ async def supervise_connection_loops(coros: "list") -> None:
         # writer)单次 cancel 后仍继续跑。故实行有界重复取消:每轮 cancel 后最多等 2 秒,
         # 未收掉再 cancel,最多 3 轮;仍未收掉则记明确日志并放行(锁由各循环退出路径释放,
         # 不依赖任务自然结束)。3.11+ 首轮 cancel 即收掉全部循环,行为与原先一致。
+        # r64a REWORK-3:wait 返回的 done 集、进入清理时已完成的任务、以及放行后才
+        # 完成的任务,其异常都必须取回并按既有消毒口径只记类型名,不得出现
+        # Task exception was never retrieved(旧 gather(return_exceptions=True) 的保证)。
+        def _consume_terminal_state(task):
+            if task.cancelled():
+                return
+            exc = task.exception()
+            if exc is not None:
+                print(f"supervise_connection_loops: connection loop cleanup failed ({type(exc).__name__})", flush=True)
+
         cancel_rounds, cancel_wait_seconds = 3, 2.0
-        pending = [t for t in tasks if not t.done()]
+        pending = []
+        for t in tasks:
+            if t.done():
+                _consume_terminal_state(t)
+            else:
+                pending.append(t)
         for _ in range(cancel_rounds):
             if not pending:
                 break
             for t in pending:
                 t.cancel()
-            _, pending = await asyncio.wait(pending, timeout=cancel_wait_seconds)
+            done, pending = await asyncio.wait(pending, timeout=cancel_wait_seconds)
+            for t in done:
+                _consume_terminal_state(t)
         if pending:
             print(f"supervise_connection_loops: {len(pending)} connection loop(s) still running after {cancel_rounds} bounded cancels; releasing supervisor without waiting", flush=True)
+            for t in pending:
+                t.add_done_callback(_consume_terminal_state)
 
 
 class Adapter(Protocol):
