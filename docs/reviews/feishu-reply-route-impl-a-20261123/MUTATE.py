@@ -54,6 +54,10 @@ CASES.append(('M08_cleanup_budget','FR1-008',[
  (P,lambda text:once(text,'remaining -= int(n)','remaining -= 0*int(n)',) if text.count('remaining -= int(n)')==1 else text.replace('remaining -= int(n)','remaining -= 0*int(n)'))
 ],go('./internal/feishureply','TestFR1Journal/FR1-008-total-cleanup-budget')))
 
+CASES.append(('M03_native_runtime','FR1-003',[
+ change('cmd/workpulse/feishu_reply_route.go','if !ok || app != s.App {','if !ok {')
+],go('./cmd/workpulse','TestFR1DisabledCaptureStillRequiresNativeTransportForMarkedRows/wrong-app')))
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--revision',default='HEAD')
