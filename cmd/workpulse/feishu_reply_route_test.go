@@ -148,3 +148,49 @@ func (q *fr1CaptureQueue) Enqueue(_ context.Context, m model.Message) error { q.
 func (q *fr1CaptureQueue) Dequeue(context.Context) (*model.Message, error)  { return nil, nil }
 func (q *fr1CaptureQueue) Ack(context.Context, string) error                { return nil }
 func (q *fr1CaptureQueue) Fail(context.Context, string, string) error       { return nil }
+
+type fr1NativeApp string
+
+func (a fr1NativeApp) ReplyApplication(string) (string, bool) { return string(a), true }
+func TestFR1DisabledCaptureStillRequiresNativeTransportForMarkedRows(t *testing.T) {
+	t.Setenv("DW_FEISHU_REPLY_ROUTE_ENABLED", "0")
+	t.Setenv("DW_FEISHU_REPLY_CHANNEL_DOMAINS_JSON", `{"bot":{"app_id":"app","tenant_key":"tenant","epoch":"1"}}`)
+	t.Setenv("FCS_RPC_URL", "")
+	ctx := context.Background()
+	db, e := store.OpenSQLite(filepath.Join(t.TempDir(), "app.db"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer db.Close()
+	if e = db.Migrate(ctx); e != nil {
+		t.Fatal(e)
+	}
+	if e = db.UpsertBotChannel(ctx, model.BotChannel{ID: "bot", Name: "bot", AppID: "app", Active: true, CanSend: true, CanReceive: true}); e != nil {
+		t.Fatal(e)
+	}
+	scope := feishureply.Scope{Bot: "bot", App: "app", Tenant: "tenant", Epoch: "1"}
+	for _, tc := range []struct {
+		name    string
+		gateway any
+		want    bool
+	}{{"native", fr1NativeApp("app"), true}, {"wrong-app", fr1NativeApp("other"), false}, {"proxy", struct{}{}, false}} {
+		t.Run(tc.name, func(t *testing.T) {
+			c := &feishureply.Controller{Latch: db}
+			if e := configureFeishuReplyRoute(ctx, c, db, tc.gateway, false); e != nil {
+				t.Fatal(e)
+			}
+			e := c.CheckDomain(ctx, scope)
+			if (e == nil) != tc.want {
+				t.Fatalf("FR1-003 marked transport scope e=%v want allowed=%v", e, tc.want)
+			}
+		})
+	}
+	c := &feishureply.Controller{Latch: db}
+	if e = configureFeishuReplyRoute(ctx, c, db, fr1NativeApp("app"), false); e != nil {
+		t.Fatal(e)
+	}
+	t.Setenv("FCS_RPC_URL", "http://127.0.0.1:1/not-contacted")
+	if e = c.CheckDomain(ctx, scope); e == nil {
+		t.Fatal("FR1-003 marked row fell through to FCS with capture off")
+	}
+}
