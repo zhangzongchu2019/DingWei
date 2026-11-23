@@ -72,6 +72,13 @@ CASES.append(('M05_reconcile_tick','FR1-005',[
  change(C,'_ = c.Reconcile(work)','_ = work')
 ],go('./internal/feishureply','TestFR1MaintenanceTicksReconcileBeforeCleanup')))
 
+CASES.append(('M03_provenance','FR1-003',[
+ change(H,'h.annotateSourceContext(ctx, env.Meta, msg)','_ = msg')
+],go('./internal/m8','TestFR1HubRoutingAndBoundaries/FR1-007-hit-dedup')))
+CASES.append(('M07_view_observation','FR1-007',[
+ change(H,'h.publishInputObservation(d.KeyID, d.SessionName, env, d.ID, "hub_received", "primary", true, target)','// input observation withdrawn')
+],go('./internal/m8','TestFR1HubRoutingAndBoundaries/FR1-007-hit-dedup')))
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--revision',default='HEAD')

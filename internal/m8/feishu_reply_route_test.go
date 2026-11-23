@@ -124,6 +124,14 @@ func TestFR1HubRoutingAndBoundaries(t *testing.T) {
 		if e != nil || d == nil || d.SessionName != "opus50ts" {
 			t.Fatalf("wrong original target %v %v", d, e)
 		}
+		if !strings.Contains(d.Provenance, `"kind":"feishu"`) {
+			t.Fatalf("FR1-003 Feishu provenance lost %q", d.Provenance)
+		}
+		var original model.Envelope
+		if json.Unmarshal([]byte(d.Envelope), &original) != nil || metaString(original.Meta, "source_bot_channel_id") != "devplatform" || metaString(original.Meta, "source_kind") != "feishu" {
+			t.Fatal("FR1-003 reply lost canonical source context")
+		}
+
 		got := r.readEnvUntil(r.peers["opus50ts"], time.Second, func(e model.Envelope) bool { return e.Body == "reply-content" })
 		if got == nil {
 			t.Fatal("FR1-007 no physical reply")
@@ -134,6 +142,19 @@ func TestFR1HubRoutingAndBoundaries(t *testing.T) {
 		}
 		if len(j.ops) != 1 {
 			t.Fatal("duplicate operation")
+		}
+		r.hub.mu.Lock()
+		events := append([]string(nil), r.hub.terminals[terminalKey(AgentKeyID("zzc"), "opus50ts")].eventRing...)
+		r.hub.mu.Unlock()
+		posted := 0
+		for _, raw := range events {
+			var event map[string]any
+			if json.Unmarshal([]byte(raw), &event) == nil && event["kind"] == "input_posted" && event["delivery_id"] == d.ID {
+				posted++
+			}
+		}
+		if posted != 1 {
+			t.Fatalf("FR1-007 View input observation count=%d want1", posted)
 		}
 		after := r.state()
 		if after.AgentID != before.AgentID || !after.ExpiresAt.Equal(before.ExpiresAt) {
