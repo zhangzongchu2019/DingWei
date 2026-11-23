@@ -334,6 +334,27 @@ func TestFR1Journal(t *testing.T) {
 			t.Fatalf("old inbound accepted %v", e)
 		}
 	})
+	t.Run("FR1-008-total-cleanup-budget", func(t *testing.T) {
+		exec(`INSERT INTO np_fr1_reply_operation(operation_id,bot,app,tenant,inbound_message_id,domain_epoch,principal_lc,request_hmac,decision,state,created_at,expires_at) SELECT 'budget-'||n,'bot','app','tenant','budget-in-'||n,'epoch1','owner','mac','miss','pending',$1,$2 FROM generate_series(1,250)n`, now.Add(-8*24*time.Hour), now.Add(-time.Second))
+		count := func() int {
+			r, e := pool.QueryRow(ctx, ac, `SELECT (SELECT count(*) FROM np_fr1_reply_operation)+(SELECT count(*) FROM np_fr1_outbound_intent)+(SELECT count(*) FROM np_fr1_sent_map)`)
+			if e != nil {
+				t.Fatal(e)
+			}
+			var n int
+			if e = r.Scan(&n); e != nil {
+				t.Fatal(e)
+			}
+			return n
+		}
+		before := count()
+		if e := p.Cleanup(ctx, now, 200); e != nil {
+			t.Fatal(e)
+		}
+		if delta := before - count(); delta != 200 {
+			t.Fatalf("FR1-008 cleanup total budget delta=%d want200", delta)
+		}
+	})
 	t.Run("FR1-004-N2-capacity-seam", func(t *testing.T) {
 		var count int64
 		r, e := pool.QueryRow(ctx, ac, `SELECT fence_count FROM np_fr1_guard_state WHERE id=1`)
