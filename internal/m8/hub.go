@@ -73,6 +73,7 @@ type ViewPageUnlockRequest struct {
 }
 
 type Hub struct {
+	fr1DispatchLanes     stickyLanes
 	fr1ReconcileMu       sync.Mutex
 	fr1ReconcileCursor   string
 	fr1MaintenanceOnce   sync.Once

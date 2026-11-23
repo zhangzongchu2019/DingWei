@@ -11,6 +11,7 @@ import (
 	"github.com/zhangzongchu2019/dingwei/internal/identity"
 	"github.com/zhangzongchu2019/dingwei/internal/model"
 	"github.com/zhangzongchu2019/dingwei/internal/redact"
+	"github.com/zhangzongchu2019/dingwei/internal/store"
 	"strconv"
 	"strings"
 	"time"
@@ -157,30 +158,36 @@ func (h *Hub) dispatchFeishuReply(ctx context.Context, msg model.Message, text s
 	if !ok {
 		return deny()
 	}
+	release := h.fr1DispatchLanes.acquire(store.FeishuStickyKey{UserIDLC: operation.PrincipalLC, BotChannelID: operation.ID})
+	defer release()
 	// Operation ID and envelope are stable across callback replays; no mutable
 	// lookup/name or current clock can alter a prior accepted decision.
 	deliveryID := "fr1_" + operation.ID
 	env := model.Envelope{ID: operation.InboundID, From: feishuAddress(msg.SenderOpenID, AgentKeyID(ag.OwnerLC), h.botName(msg.BotChannelID)), To: sessionAddress(ag.NameLC(), AgentKeyID(ag.OwnerLC)), Body: text, TS: created.Unix(), Meta: map[string]any{"type": "delivery", "kind": "content", "delivery_id": deliveryID, "delivery_version": 1, "ack_required": true, "source_message_id": operation.InboundID, "chat_type": "personal", "bot_channel_id": msg.BotChannelID, "fr1_operation_id": operation.ID}}
-	raw, e := json.Marshal(env)
-	if e != nil {
-		return deny()
-	}
 	stored, e := repo.GetFR1Delivery(ctx, operation.ID)
 	if e != nil {
 		return deny()
 	}
 	if stored != nil {
-		if stored.ID != deliveryID || stored.Envelope != string(raw) || stored.KeyID != target.keyID || stored.SessionName != target.sessionName {
+		var previous model.Envelope
+		if json.Unmarshal([]byte(stored.Envelope), &previous) != nil || previous.ID != env.ID || previous.Body != env.Body || previous.From != env.From || previous.To != env.To || metaString(previous.Meta, "fr1_operation_id") != operation.ID || stored.ID != deliveryID || stored.KeyID != target.keyID || stored.SessionName != target.sessionName {
 			return deny()
 		}
 	} else {
 		if operation.State == "accepted" {
 			return deny()
 		} // N-1: accepted but missing is corruption, not replay authorization.
-		d := model.SessionDelivery{ID: deliveryID, FR1OperationID: operation.ID, KeyID: target.keyID, SessionName: target.sessionName, Envelope: string(raw), SourceMessageID: operation.InboundID, SourceType: "feishu_inbound"}
+		h.annotateSourceContext(ctx, env.Meta, msg)
+		raw, marshalErr := json.Marshal(sessionClientEnvelope(env))
+		if marshalErr != nil {
+			return deny()
+		}
+		d := model.SessionDelivery{Provenance: provenanceJSON(env), ID: deliveryID, FR1OperationID: operation.ID, KeyID: target.keyID, SessionName: target.sessionName, Envelope: string(raw), SourceMessageID: operation.InboundID, SourceType: "feishu_inbound"}
 		if e = repo.EnqueueSessionDelivery(ctx, d); e != nil {
 			return fr1ReplyResult("该回复的投递尚未确认，正文未改投其他席位；请稍后查询或重试原回复。")
 		}
+		h.publishInputObservation(d.KeyID, d.SessionName, env, d.ID, "hub_received", "primary", true, target)
+		h.publishSourceCopyObservation(env, d.ID, "hub_received")
 	}
 	if e = c.Journal.Accept(ctx, operation.ID, deliveryID); e != nil {
 		return fr1ReplyResult("该回复的入队结果待确认，请勿改投；重试原回复只核对原投递。")
