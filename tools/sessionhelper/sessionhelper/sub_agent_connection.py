@@ -104,6 +104,12 @@ class SubAgentConnection:
                     await asyncio.to_thread(store.return_result,item['delivery_id'],result,'returned' if accepted else 'undeliverable',**identity)
                 except OutboundRejected:
                     await asyncio.to_thread(store.return_result,item['delivery_id'],dict(reason='hub_rejected'),'undeliverable',**identity)
+                except asyncio.CancelledError:
+                    # r64a REWORK-2: never swallow a real cancel. A 3.10 fallback
+                    # may classify an external cancel as TimeoutError (caught by
+                    # the broad except below); the supervisor's bounded re-cancel
+                    # is the backstop that ends this loop in that case.
+                    raise
                 except Exception:
                     pass  # retained uncertain; no automatic duplicate send
             await asyncio.sleep(.05)

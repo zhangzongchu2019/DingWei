@@ -117,10 +117,22 @@ async def supervise_connection_loops(coros: "list") -> None:
             if t in done:
                 t.result()
     finally:
-        for t in tasks:
-            t.cancel()
-        # 必须 await 回收,否则只是标了取消、清理不保证执行(与 hb/ipc_task 同一道理)
-        await asyncio.gather(*tasks, return_exceptions=True)
+        # 必须 await 回收,否则只是标了取消、清理不保证执行(与 hb/ipc_task 同一道理)。
+        # r64a REWORK-2:3.10 无 Task.uncancel,本层 timeout 到期与外部取消同刻相撞时,
+        # 回退可能把外部取消归类成 TimeoutError,捕获 Exception 的长循环(如 outbound
+        # writer)单次 cancel 后仍继续跑。故实行有界重复取消:每轮 cancel 后最多等 2 秒,
+        # 未收掉再 cancel,最多 3 轮;仍未收掉则记明确日志并放行(锁由各循环退出路径释放,
+        # 不依赖任务自然结束)。3.11+ 首轮 cancel 即收掉全部循环,行为与原先一致。
+        cancel_rounds, cancel_wait_seconds = 3, 2.0
+        pending = [t for t in tasks if not t.done()]
+        for _ in range(cancel_rounds):
+            if not pending:
+                break
+            for t in pending:
+                t.cancel()
+            _, pending = await asyncio.wait(pending, timeout=cancel_wait_seconds)
+        if pending:
+            print(f"supervise_connection_loops: {len(pending)} connection loop(s) still running after {cancel_rounds} bounded cancels; releasing supervisor without waiting", flush=True)
 
 
 class Adapter(Protocol):
@@ -351,6 +363,7 @@ class SessionHelper(SubAgentConnection):
             await supervise_connection_loops([self._reconnect_forever(), ipc_lifetime(), self.outbound_recovery.run()])
         finally:
             self._persistent_ipc = False
+            self.outbound_recovery.release_writer_lock()
 
     async def _reconnect_forever(self) -> None:
         try:

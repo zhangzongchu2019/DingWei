@@ -26,6 +26,7 @@ class OutboundRecovery:
         self._unsupported_ws=None
         self._last_storage_error = 0.0
         self.storage_error = False
+        self._writer_fd = None
 
     def handler(self):
         async def send(to, body, meta=None):
@@ -58,6 +59,7 @@ class OutboundRecovery:
         # The process lock complements per-row leases: no second helper can
         # operate this outbox concurrently, even for different pending rows.
         fd=os.open(self.queue.path+'.writer',os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW,0o600)
+        self._writer_fd=fd
         try:
             try: fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
             except BlockingIOError: raise RuntimeError('outbound writer already active') from None
@@ -71,6 +73,16 @@ class OutboundRecovery:
                     await asyncio.sleep(1)
                 await asyncio.sleep(0.2)
         finally:
+            self.release_writer_lock()
+
+    def release_writer_lock(self):
+        # r64a REWORK-2: idempotent exit-path release. The supervisor's bounded
+        # re-cancel normally ends run() and releases here; run_forever also calls
+        # this so the flock is freed even if a loop survives the bounded cancels.
+        # Single-threaded check-and-null avoids a double close of a reused fd.
+        fd=self._writer_fd
+        if fd is not None:
+            self._writer_fd=None
             os.close(fd)
 
     async def step(self):
