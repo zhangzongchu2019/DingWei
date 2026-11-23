@@ -73,6 +73,8 @@ type ViewPageUnlockRequest struct {
 }
 
 type Hub struct {
+	fr1ReconcileMu       sync.Mutex
+	fr1ReconcileCursor   string
 	fr1MaintenanceOnce   sync.Once
 	FeishuReplies        *feishureply.Controller
 	keepaliveJournal     func([]byte) bool

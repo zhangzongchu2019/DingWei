@@ -12,6 +12,7 @@ type Latch interface {
 	FR1GuardRequired(context.Context) (bool, error)
 }
 type Controller struct {
+	Reconcile   func(context.Context) error
 	CheckDomain func(context.Context, Scope) error
 	Journal     Journal
 	Latch       Latch
@@ -169,6 +170,11 @@ func (c *Controller) Maintain(ctx context.Context) {
 		case <-ctx.Done():
 			return
 		case now := <-timer.C:
+			if c.Reconcile != nil {
+				work, cancel := context.WithTimeout(ctx, 2*time.Second)
+				_ = c.Reconcile(work)
+				cancel()
+			}
 			for n := 0; n < 10; n++ {
 				work, cancel := context.WithTimeout(ctx, 2*time.Second)
 				e := c.Journal.Cleanup(work, now.UTC(), 200)

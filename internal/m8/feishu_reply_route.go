@@ -259,5 +259,91 @@ func (h *Hub) StartFeishuReplyMaintenance() {
 	if c == nil || c.Journal == nil {
 		return
 	}
-	h.fr1MaintenanceOnce.Do(func() { h.backgroundWork("owned", func() { c.Maintain(h.lifetime().ctx) }) })
+	h.fr1MaintenanceOnce.Do(func() {
+		c.Reconcile = h.reconcileFR1Pending
+		h.backgroundWork("owned", func() { c.Maintain(h.lifetime().ctx) })
+	})
+}
+
+// Reconcile only a delivery that already exists in SQLite. A PG decision with
+// no SQLite body remains pending: maintenance never invents a fresh submission.
+func (h *Hub) reconcileFR1Pending(ctx context.Context) error {
+	h.fr1ReconcileMu.Lock()
+	defer h.fr1ReconcileMu.Unlock()
+	c := h.FeishuReplies
+	if c == nil || c.Journal == nil {
+		return feishureply.ErrDenied
+	}
+	repo, ok := h.Repo.(interface {
+		FR1QueuedDeliveries(context.Context, string, int) ([]model.SessionDelivery, error)
+		GetFR1Message(context.Context, string) (*model.Message, error)
+	})
+	if !ok {
+		return feishureply.ErrDenied
+	}
+	rows, e := repo.FR1QueuedDeliveries(ctx, h.fr1ReconcileCursor, 200)
+	if e != nil {
+		return e
+	}
+	if len(rows) == 0 {
+		h.fr1ReconcileCursor = ""
+		return nil
+	}
+	for _, d := range rows {
+		o, e := c.Journal.GetOperation(ctx, d.FR1OperationID)
+		if e != nil {
+			if errors.Is(e, feishureply.ErrMissing) {
+				h.fr1ReconcileCursor = d.ID
+				continue
+			}
+			return e
+		}
+		if o.State != "pending" && o.State != "unconfirmed" {
+			h.fr1ReconcileCursor = d.ID
+			continue
+		}
+		m, e := repo.GetFR1Message(ctx, o.InboundID)
+		if e != nil {
+			return e
+		}
+		if e = h.fr1StoredDecision(o, d, m); e != nil {
+			h.fr1ReconcileCursor = d.ID
+			continue
+		}
+		if e = c.Journal.Accept(ctx, o.ID, d.ID); e != nil {
+			return e
+		}
+		h.fr1ReconcileCursor = d.ID
+		h.mu.Lock()
+		target := h.sessionClients[d.KeyID][d.SessionName]
+		h.mu.Unlock()
+		if target != nil && target.metricsAgentID == o.TargetAgentID {
+			h.scheduleSessionDeliveryDrain(target, time.Millisecond)
+		}
+	}
+	return nil
+}
+func (h *Hub) fr1StoredDecision(o feishureply.Operation, d model.SessionDelivery, m *model.Message) error {
+	c := h.FeishuReplies
+	if c == nil || len(c.Key) < 16 || m == nil || m.FeishuReply == nil || !m.FeishuReply.FR1Verified || !trustedViewUnlockIngress(m.IngressProvenance) || o.Decision != "hit" || !h.now().Before(o.ExpiresAt) || d.FR1OperationID != o.ID || d.ID != "fr1_"+o.ID || d.SourceMessageID != o.InboundID || m.FeishuMsgID != o.InboundID || m.BotChannelID != o.Scope.Bot || m.SenderOpenID == "" || d.KeyID != AgentKeyID(o.PrincipalLC) {
+		return feishureply.ErrDenied
+	}
+	s, ok := c.Scope(o.Scope.Bot)
+	if !ok || s != o.Scope {
+		return feishureply.ErrDenied
+	}
+	var env model.Envelope
+	if json.Unmarshal([]byte(d.Envelope), &env) != nil || metaString(env.Meta, "fr1_operation_id") != o.ID || env.To != sessionAddress(d.SessionName, d.KeyID) {
+		return feishureply.ErrConflict
+	}
+	from, e := parseAddress(env.From)
+	if e != nil || from.Kind != addressFeishu || from.OpenID != m.SenderOpenID || from.KeyID != d.KeyID {
+		return feishureply.ErrDenied
+	}
+	r := m.FeishuReply
+	mac := feishureply.Signature(c.Key, o.Scope, m.SenderOpenID, o.PrincipalLC, feishureply.Payload{Channel: m.BotChannelID, ToID: r.ParentID, ToType: "reply", Text: env.Body + "\x00" + r.ContentSHA})
+	if !hmac.Equal([]byte(mac), []byte(o.HMAC)) {
+		return feishureply.ErrConflict
+	}
+	return nil
 }

@@ -74,3 +74,25 @@ func (s *SQLite) QuarantineFR1Message(ctx context.Context, id string) error {
 	_, e := s.db.ExecContext(ctx, `UPDATE message SET status='dead',error='fr1_unknown' WHERE id=?`, id)
 	return e
 }
+
+// FR1QueuedDeliveries enumerates retained evidence, not authority or a routing
+// decision. Cursoring prevents an unconfirmed first page starving later rows.
+func (s *SQLite) FR1QueuedDeliveries(ctx context.Context, after string, limit int) ([]model.SessionDelivery, error) {
+	if limit < 1 || limit > 200 {
+		return nil, ErrFR1Conflict
+	}
+	rows, e := s.db.QueryContext(ctx, sessionDeliverySelect+` WHERE fr1_operation_id<>'' AND id>? AND state IN('queued','sent','delivered') ORDER BY id LIMIT ?`, after, limit)
+	if e != nil {
+		return nil, e
+	}
+	defer rows.Close()
+	var out []model.SessionDelivery
+	for rows.Next() {
+		d, e := scanSessionDelivery(rows)
+		if e != nil {
+			return nil, e
+		}
+		out = append(out, *d)
+	}
+	return out, rows.Err()
+}
