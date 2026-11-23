@@ -1,0 +1,27 @@
+{
+  "uid": 1001,
+  "python310": "/tmp/coder-real-py310-review-venv/bin/python",
+  "python312": "/tmp/coder-0232-locked-venv/bin/python",
+  "external310": {
+    "rc": 0,
+    "tests": 15
+  },
+  "focused312": {
+    "rc": 0,
+    "tests": 63
+  },
+  "legacy_compare_rc": 0,
+  "hub_controls_rc": 0,
+  "strict_rc": 0,
+  "strict_items": 57,
+  "old_partial_build_rc": 143,
+  "mutation_matrix": [
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0
+  ]
+}

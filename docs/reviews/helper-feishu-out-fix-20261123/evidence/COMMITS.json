@@ -1,0 +1,55 @@
+{
+  "base": "2c16b482f210a4a454032aff9353a113cf5510fc",
+  "tested_product_and_tests": "a02b649e08b9172564f5ca74282eb896a88f1315",
+  "commits": [
+    {
+      "commit": "ccb2e409efa952df1dd2b0ff50550b49b3b06ad2",
+      "tree": "d792f3ab1338c9881eeb86bf8aa151ce6ce5378c",
+      "parents": [
+        "2c16b482f210a4a454032aff9353a113cf5510fc"
+      ],
+      "subject": "fix(helper): route explicit Feishu sends once with durable no-replay fences",
+      "files": [
+        "tools/sessionhelper/sessionhelper/outbound_queue.py",
+        "tools/sessionhelper/sessionhelper/outbound_recovery.py"
+      ]
+    },
+    {
+      "commit": "64774a48027aec6d1c3ae9815b4fe99556bef13b",
+      "tree": "d99692735a2c1008649be44f7b6e9cc2315386d6",
+      "parents": [
+        "ccb2e409efa952df1dd2b0ff50550b49b3b06ad2"
+      ],
+      "subject": "test(helper): cover external one-shot sends and Agent isolation",
+      "files": [
+        "tools/sessionhelper/tests/test_outbound_queue.py"
+      ]
+    },
+    {
+      "commit": "d9ff329040ccbc2a5f05164ac9dbbfd8657ea3f1",
+      "tree": "32272e039aafe0d3095fbb7bf089c8a1d5a647f9",
+      "parents": [
+        "64774a48027aec6d1c3ae9815b4fe99556bef13b"
+      ],
+      "subject": "fix(helper): bind external owner keys to validated Hub capabilities",
+      "files": [
+        "tools/sessionhelper/sessionhelper/outbound_queue.py",
+        "tools/sessionhelper/sessionhelper/outbound_receipt.py",
+        "tools/sessionhelper/sessionhelper/outbound_recovery.py"
+      ]
+    },
+    {
+      "commit": "a02b649e08b9172564f5ca74282eb896a88f1315",
+      "tree": "5709287f514fa13e33170a8b0254e34f826c135f",
+      "parents": [
+        "d9ff329040ccbc2a5f05164ac9dbbfd8657ea3f1"
+      ],
+      "subject": "test(helper): cover enrolled owner keys and forged capabilities",
+      "files": [
+        "tools/sessionhelper/tests/test_outbound_queue.py"
+      ]
+    }
+  ],
+  "latest_main_fetch": "2c16b482f210a4a454032aff9353a113cf5510fc",
+  "versions_not_changed": true
+}

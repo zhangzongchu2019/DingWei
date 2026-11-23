@@ -1,0 +1,11 @@
+# 技术决策
+
+对应Requirement SL-009、Scenario SL-S026～SL-S032。
+
+1. 外部分流位于OutboundRecovery.handler首次提交处，仅明确地址类型命中；未命中的Agent仍按原队列绑定stable target ID。不是catch身份失败后的fallback。
+2. 在原私有outbox SQLite中新增独立outbound_external_request，只存request_id/source_id/sender_address/digest/created，无正文，无worker状态，不进入outbound_request。Agent与external共享ID冲突域；写WS前先原子提交fence，同ID同摘要只返回原unknown，崩溃窗口可保守unknown但不重发。
+3. fence不自动淘汰；external未知与Agent窗内记录合计受MAX_RECORDS=65536限制，满额local_queue_full/retryable=true，不能靠删未知ID腾空间恢复发送。无新依赖与后台外部worker。
+4. 无外部提交回执，因此返回external_delivery_unconfirmed、unknown/unknown/retryable=false；reserve失败不写WS。初次无连接或未知enrolled身份为external_transport_unavailable/retryable=true，先前fence仍可查unknown。
+5. 当前WS及有效source在commit后再核；真实owner key优先来自已校验current-WS/nonce/Hub来源的capability。enrolled未知时不能猜owner；source变化或代际变化后不写旧WS。状态查询缺身份时external_identity_unavailable/unknown，不谎报目标已拒或已收。
+6. 只支持ASCII token形式的ou_/oc_三段及旧两段；非法外部形状invalid_external_target，不支持的多段、selector、子Agent、URI/email渠道等outbound_recovery_unsupported，均retryable=false。合法Agent未出现在目录仍是原临时target_identity_unavailable，不能因此路由外部。
+7. 保留业务meta，不添加Agent-only的outbound_receipt_v1/outbound_recovery_v1，也不称Hub入队；本单按恢复.39授权保留旧Hub语义；如后续限缩须另定范围，不新增扇出器。

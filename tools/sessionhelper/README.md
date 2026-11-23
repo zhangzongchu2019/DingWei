@@ -289,3 +289,13 @@ Claude, OpenCode, direct/proxy Codex and PTY CLI retain their existing owned-pro
 binding; tmux/remote/unsupported sources remain unknown. This is authenticated
 helper self-report, not external-daemon namespace attestation. See the full
 [A6 disk contract](../../docs/reviews/coder-a6-real-disk/CONTRACT.md).
+
+### 飞书外部主动发送（兼容路径）
+
+`send_message`／`send.py` 支持显式 ASCII 地址 `ou_<id>#<owner_key>#<BotName>`、`oc_<id>#<owner_key>#<BotName>`，以及旧两段 `ou_<id>#<owner_key>`／`oc_<id>#<owner_key>`。owner 与渠道含义不同；新开户配置中的 `enrolled` 是占位，真实 owner 从已验证的 Hub capability 取得。非法外部形状、其它多段／URI／email 渠道不支持且不可重试；这不是 Agent 身份解析失败后的通用回落。
+
+外部路径先保存无正文的摘要栅栏，再最多写一次当前认证 WS；没有外部提交回执时结果始终 `unknown`、`accepted_by=unknown`、`retryable=false`。写入 WS 不等于 Hub 入队、飞书接受或用户已读。相同 request_id 同摘要只返回原未知结果，改正文／目标或在 Agent 与外部间换路会拒绝；跨重启、断链、取消后均不自动补发。新意图离线／尚无可信 owner 时明确未接管，可等待就绪后重试。
+
+外部摘要在私有 outbox 的独立 `outbound_external_request` 表，既不保存正文，也不被 Agent writer claim。未知栅栏不自动淘汰，和 Agent 窗内记录共用 65536 条硬界；满额返回 `local_queue_full`，不能用删未知 ID 的方式自动重开发送。Hub 的渠道／跨 key 权限与原业务 meta／AMR 语义保留，本补丁没有新增 helper 扇出器。
+
+`dw_reply_message` 范围不变：driver 不支持 reply 操作，desktop 仅支持可靠 Agent confirmed 目标；飞书 reply 支持列入 r64b，不能用本次主动 send 修复宣称已支持。

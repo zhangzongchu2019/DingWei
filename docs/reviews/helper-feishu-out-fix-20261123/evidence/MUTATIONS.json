@@ -1,0 +1,105 @@
+[
+  {
+    "name": "baseline-red",
+    "rc": 1,
+    "args": [
+      "/tmp/wt-coder-helper-feishu-out-fix-20261123/docs/reviews/helper-feishu-out-fix-20261123/ONE_SHOT_PROBE.py"
+    ],
+    "source_hashes": {
+      "tools/sessionhelper/sessionhelper/outbound_queue.py": "0202cc964290c617098e2e5f2e00075fd1b66b02a4451d04ca6b60cdc32e0b09",
+      "tools/sessionhelper/sessionhelper/outbound_recovery.py": "236489fa29ff64e5c36ddeb9eeb31fad6bf7c1afd3b346c790e39f875f0dfbb2",
+      "tools/sessionhelper/tests/test_outbound_queue.py": "01ed60d7b48a4f7003992c3aa82f2ed321a7fb37410809a5c81589e01f4e2042",
+      "tools/sessionhelper/sessionhelper/outbound_receipt.py": "500477a44ffbbbca0a4a0957a296c354776c9a8bc6c4d6669d7b1a7d69acfa0f"
+    }
+  },
+  {
+    "name": "fixed-green",
+    "rc": 0,
+    "args": [
+      "/tmp/wt-coder-helper-feishu-out-fix-20261123/docs/reviews/helper-feishu-out-fix-20261123/ONE_SHOT_PROBE.py"
+    ],
+    "source_hashes": {
+      "tools/sessionhelper/sessionhelper/outbound_queue.py": "8078da234be5eff9a4fe71203be36780c62062a0eb06bde059a4796eacd3bba0",
+      "tools/sessionhelper/sessionhelper/outbound_recovery.py": "248f8d73fe12566669adb88a9cfff7b5478f0f99bbf87ea987947d24868a2506",
+      "tools/sessionhelper/tests/test_outbound_queue.py": "a8554f5b45ba3074acb7506c4adb9bf75e7c86c2f2492822d4cd9a19c6738bc6",
+      "tools/sessionhelper/sessionhelper/outbound_receipt.py": "e2eb0581b72d8e256f9bfb050d81dfdfcb77108396d57fef6425d821cb3cc4d7"
+    }
+  },
+  {
+    "name": "withdraw-dispatch-red",
+    "rc": 1,
+    "args": [
+      "/tmp/wt-coder-helper-feishu-out-fix-20261123/docs/reviews/helper-feishu-out-fix-20261123/ONE_SHOT_PROBE.py"
+    ],
+    "source_hashes": {
+      "tools/sessionhelper/sessionhelper/outbound_queue.py": "8078da234be5eff9a4fe71203be36780c62062a0eb06bde059a4796eacd3bba0",
+      "tools/sessionhelper/sessionhelper/outbound_recovery.py": "3efe1bd39522f58c226fa9acc5b541b989a00b868cc61f9a7bbb9d7d52004a59",
+      "tools/sessionhelper/tests/test_outbound_queue.py": "a8554f5b45ba3074acb7506c4adb9bf75e7c86c2f2492822d4cd9a19c6738bc6",
+      "tools/sessionhelper/sessionhelper/outbound_receipt.py": "e2eb0581b72d8e256f9bfb050d81dfdfcb77108396d57fef6425d821cb3cc4d7"
+    }
+  },
+  {
+    "name": "remove-no-replay-red",
+    "rc": 1,
+    "args": [
+      "-m",
+      "unittest",
+      "-v",
+      "tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest.test_same_intent_concurrent_restart_and_background_step_never_resend"
+    ],
+    "source_hashes": {
+      "tools/sessionhelper/sessionhelper/outbound_queue.py": "8078da234be5eff9a4fe71203be36780c62062a0eb06bde059a4796eacd3bba0",
+      "tools/sessionhelper/sessionhelper/outbound_recovery.py": "0e0fc33428c3ea28152b2a717a1623e6bdd62c25b6d08c97dc1c42cf31b209f3",
+      "tools/sessionhelper/tests/test_outbound_queue.py": "a8554f5b45ba3074acb7506c4adb9bf75e7c86c2f2492822d4cd9a19c6738bc6",
+      "tools/sessionhelper/sessionhelper/outbound_receipt.py": "e2eb0581b72d8e256f9bfb050d81dfdfcb77108396d57fef6425d821cb3cc4d7"
+    }
+  },
+  {
+    "name": "remove-generation-gate-red",
+    "rc": 1,
+    "args": [
+      "-m",
+      "unittest",
+      "-v",
+      "tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest.test_generation_change_after_fence_cannot_write_on_old_ws"
+    ],
+    "source_hashes": {
+      "tools/sessionhelper/sessionhelper/outbound_queue.py": "8078da234be5eff9a4fe71203be36780c62062a0eb06bde059a4796eacd3bba0",
+      "tools/sessionhelper/sessionhelper/outbound_recovery.py": "dc89eabfc24a18e3704716690ee6688d369a042aaad36d72344d8c46ecc68ab5",
+      "tools/sessionhelper/tests/test_outbound_queue.py": "a8554f5b45ba3074acb7506c4adb9bf75e7c86c2f2492822d4cd9a19c6738bc6",
+      "tools/sessionhelper/sessionhelper/outbound_receipt.py": "e2eb0581b72d8e256f9bfb050d81dfdfcb77108396d57fef6425d821cb3cc4d7"
+    }
+  },
+  {
+    "name": "remove-owner-key-gate-red",
+    "rc": 1,
+    "args": [
+      "-m",
+      "unittest",
+      "-v",
+      "tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest.test_identity_permission_and_directory_misses_do_not_fall_back"
+    ],
+    "source_hashes": {
+      "tools/sessionhelper/sessionhelper/outbound_queue.py": "457a24ffd473dbae9f5774bbe178e0cacbb34be2f88c88cd682c8a06ab9adf82",
+      "tools/sessionhelper/sessionhelper/outbound_recovery.py": "248f8d73fe12566669adb88a9cfff7b5478f0f99bbf87ea987947d24868a2506",
+      "tools/sessionhelper/tests/test_outbound_queue.py": "a8554f5b45ba3074acb7506c4adb9bf75e7c86c2f2492822d4cd9a19c6738bc6",
+      "tools/sessionhelper/sessionhelper/outbound_receipt.py": "e2eb0581b72d8e256f9bfb050d81dfdfcb77108396d57fef6425d821cb3cc4d7"
+    }
+  },
+  {
+    "name": "restored-green",
+    "rc": 0,
+    "args": [
+      "-m",
+      "unittest",
+      "-v",
+      "tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest"
+    ],
+    "source_hashes": {
+      "tools/sessionhelper/sessionhelper/outbound_queue.py": "8078da234be5eff9a4fe71203be36780c62062a0eb06bde059a4796eacd3bba0",
+      "tools/sessionhelper/sessionhelper/outbound_recovery.py": "248f8d73fe12566669adb88a9cfff7b5478f0f99bbf87ea987947d24868a2506",
+      "tools/sessionhelper/tests/test_outbound_queue.py": "a8554f5b45ba3074acb7506c4adb9bf75e7c86c2f2492822d4cd9a19c6738bc6",
+      "tools/sessionhelper/sessionhelper/outbound_receipt.py": "e2eb0581b72d8e256f9bfb050d81dfdfcb77108396d57fef6425d821cb3cc4d7"
+    }
+  }
+]
