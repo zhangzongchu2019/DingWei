@@ -62,6 +62,16 @@ func configureFeishuReplyRoute(ctx context.Context, c *feishureply.Controller, c
 		}
 	}
 	c.CheckDomain = func(work context.Context, s feishureply.Scope) error {
+		// Old marked rows remain guarded with capture off; they must never move to
+		// an unverified FCS/proxy transport during a configuration change.
+		apps, ok := gateway.(interface{ ReplyApplication(string) (string, bool) })
+		if !ok || strings.TrimSpace(os.Getenv("FCS_RPC_URL")) != "" {
+			return feishureply.ErrDenied
+		}
+		app, ok := apps.ReplyApplication(s.Bot)
+		if !ok || app != s.App {
+			return feishureply.ErrDenied
+		}
 		rows, e := channels.ListBotChannels(work)
 		if e != nil {
 			return e
