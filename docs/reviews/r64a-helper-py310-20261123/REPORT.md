@@ -136,11 +136,11 @@ coder56 PROBES.py 的 9 个反例逐字转为正式用例 `tests/test_asyncio_co
 | 3.12.3 native 整文件 | — | **rc0，24/24 OK** |
 | 3.12.3 强制回退（timeout=fallback）3 个 timeout() 竞态例 | — | **rc0，3/3 OK** |
 
-证据：evidence/probe-red-py310-before-fix.log、probe-green-py310-after-fix.log、full-asyncio-compat-py310.log、full-asyncio-compat-py312-native.log、forced-fallback-py312.log。
+证据：evidence/probe-red-py310-before-fix.log.gz、probe-green-py310-after-fix.log.gz、full-asyncio-compat-py310.log.gz、full-asyncio-compat-py312-native.log.gz、forced-fallback-py312.log.gz。
 
 ### 8.3 R3：同步测试契约（要求 2）
 
-`deploy/test_build_entrypoints.py:206` 断言 97 → **98**（注释补 r64a asyncio compat）。**保留全部逐文件缺项负测**（missing_file / missing_entry 各 98 子测＋重复条目负测），未删任何断言。单跑 `BuildEntrypointContractTest.test_helper_inventory_rejects_each_missing_file_and_manifest_entry` **rc0**（evidence/r3-inventory-contract-98.log）。
+`deploy/test_build_entrypoints.py:206` 断言 97 → **98**（注释补 r64a asyncio compat）。**保留全部逐文件缺项负测**（missing_file / missing_entry 各 98 子测＋重复条目负测），未删任何断言。单跑 `BuildEntrypointContractTest.test_helper_inventory_rejects_each_missing_file_and_manifest_entry` **rc0**（evidence/r3-inventory-contract-98.log.gz）。
 
 ### 8.4 计数与类型更正（要求 3）
 
@@ -149,14 +149,14 @@ coder56 PROBES.py 的 9 个反例逐字转为正式用例 `tests/test_asyncio_co
 
 ### 8.5 附带：enterContext 3.10 兼容（要求 4a，小改已修）
 
-`tests/test_outbound_queue.py::CallerRetentionTest.setUp` 的 2 处 `self.enterContext(...)`（3.11 API）致 11 个用例在真 3.10 报错。改为 3.10 可用的 `patcher.start()＋self.addCleanup(patcher.stop)`（清理序与原 enterContext 逆序一致）。真 3.10.22 跑 CallerRetentionTest **rc0，11/11 OK**（evidence/caller-retention-py310-after-fix.log）。
+`tests/test_outbound_queue.py::CallerRetentionTest.setUp` 的 2 处 `self.enterContext(...)`（3.11 API）致 11 个用例在真 3.10 报错。改为 3.10 可用的 `patcher.start()＋self.addCleanup(patcher.stop)`（清理序与原 enterContext 逆序一致）。真 3.10.22 跑 CallerRetentionTest **rc0，11/11 OK**（evidence/caller-retention-py310-after-fix.log.gz）。
 
 ### 8.6 附带：guide codex 红基线再取证（要求 4b）——实为时序竞态
 
 在基线 `2c16b482` 干净 worktree 再取原始输出，结论更正：**guide codex 红不是确定性 profile 缺陷，而是负载/时序敏感的竞态**，与本改无关（3.12 native 下本改零行为）：
-- 单文件 codex profile：guide claude 用例**崩溃** `'_DeliveryStore' object has no attribute 'get_by_envelope'`（evidence/guide-base-singlefile-codex.log）。
-- 单文件 claude profile：**rc0**（guide-base-singlefile-claude.log）。
-- 单文件 codex profile **空闲连跑 6 次：6/6 rc0**（guide 经 isReplay 通过；evidence/guide-base-singlefile-codex-idle-green.log）——与 coder56 单跑绿一致；红只在负载高时命中竞态窗。
+- 单文件 codex profile：guide claude 用例**崩溃** `'_DeliveryStore' object has no attribute 'get_by_envelope'`（evidence/guide-base-singlefile-codex.log.gz）。
+- 单文件 claude profile：**rc0**（guide-base-singlefile-claude.log.gz）。
+- 单文件 codex profile **空闲连跑 6 次：6/6 rc0**（guide 经 isReplay 通过；evidence/guide-base-singlefile-codex-idle-green.log.gz）——与 coder56 单跑绿一致；红只在负载高时命中竞态窗。
 - 完整 run-build-tests 基线 codex profile：guide claude 用例**经 isReplay 路径通过**，但另一时序敏感件 `test_dispatch_lifecycle.AdmissionDeadlineTest.test_blocked_deliver_is_aborted_before_next_dispatch` 红（'admission_unknown' != 'processed'）（evidence/rbt-base-full.log.gz）。
 - 归档全量 codex（fix-review 任务）：guide 崩溃（base-full-codex-archived.log.gz）。
 
