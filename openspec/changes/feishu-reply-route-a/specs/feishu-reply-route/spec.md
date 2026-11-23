@@ -35,6 +35,10 @@ Hub MUST 按不可变 operation 冻结决定并唯一入 SQLite。PG pending 而
 - **WHEN** PG 接受决定后 SQLite 明确失败
 - **THEN** 读回原 operation，不改目标或产生第二条投递
 
+#### Scenario: FR1-005-02 SQLite 已入而 PG 检查点失败
+- **WHEN** SQLite 已有投递且 PG 接受检查点失败或其回执丢失
+- **THEN** 维护只按原证据补账并唤醒同一条投递，没有第二次正文提交
+
 ### Requirement: FR1-006 独立物理准入
 writer MUST 在实际连接写锁内重新核稳定身份、凭据、owner、域和操作，开关关闭不跳过守卫。
 

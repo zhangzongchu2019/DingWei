@@ -298,7 +298,8 @@ func (h *Hub) reconcileFR1Pending(ctx context.Context) error {
 			}
 			return e
 		}
-		if o.State != "pending" && o.State != "unconfirmed" {
+		settled := o.State == "accepted" && o.DeliveryID == d.ID
+		if !settled && o.State != "pending" && o.State != "unconfirmed" {
 			h.fr1ReconcileCursor = d.ID
 			continue
 		}
@@ -310,8 +311,10 @@ func (h *Hub) reconcileFR1Pending(ctx context.Context) error {
 			h.fr1ReconcileCursor = d.ID
 			continue
 		}
-		if e = c.Journal.Accept(ctx, o.ID, d.ID); e != nil {
-			return e
+		if !settled {
+			if e = c.Journal.Accept(ctx, o.ID, d.ID); e != nil {
+				return e
+			}
 		}
 		h.fr1ReconcileCursor = d.ID
 		h.mu.Lock()

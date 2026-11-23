@@ -165,11 +165,14 @@ func (c *Controller) Maintain(ctx context.Context) {
 	}
 	timer := time.NewTicker(time.Minute)
 	defer timer.Stop()
+	c.maintainTicks(ctx, timer.C)
+}
+func (c *Controller) maintainTicks(ctx context.Context, ticks <-chan time.Time) {
 	for {
 		select {
 		case <-ctx.Done():
 			return
-		case now := <-timer.C:
+		case now := <-ticks:
 			if c.Reconcile != nil {
 				work, cancel := context.WithTimeout(ctx, 2*time.Second)
 				_ = c.Reconcile(work)
