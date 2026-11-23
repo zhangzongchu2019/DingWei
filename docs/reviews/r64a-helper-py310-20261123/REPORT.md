@@ -282,3 +282,37 @@ coder56 PROBES.py 的 9 个反例逐字转为正式用例 `tests/test_asyncio_co
 - **文档**：README「Known 3.10 limit and backstop」段与 INSTALL-DW123 补撤权栅栏、异常取回说明。
 - **不动**：`asyncio_compat.py`（受控等价已接受）、`sub_agent_connection.py`（已接受）、`requirements-runtime.lock`（裁定保留批准哈希）、`run.sh`、inventory／entrypoints 计数。
 - **不发版、不动任何在线 helper**；预存 guide／dispatch 时序 flake（r64b 候选）本单不修。
+
+## 十一、REWORK-4（2026-11-23，回应 coder56 复核-4 中间事实 RR4-1／RR4-2）
+
+依据 coder56 复核-4（`review/coder56solzzc/r64a-helper-py310-review-20261123` tip `02d785ae`，rereview4-20261123 探针 FD_REUSE_PROBE.py／DOUBLE_CANCEL_RETRIEVAL.py）。两项各转正式用例，真 3.10.22／3.12.3 修前红、修后绿；其余已接受部分不动。产品＋测试提交 `fabd42c0b11efd9ad5729056a35008deac3e1507`。
+
+### 11.1 RR4-1 fd 复用误关（generation 守卫）
+
+- **根因**：同一 writer 实例 release 后再 run，旧／新 fd 整数自然复用（实测均 6）。旧在途回执完成后 run 的 finally 旧守卫 `if self._writer_fd == fd` 只比 fd 整数，6==6 误判仍持有 ⇒ 调 release_writer_lock 清掉新代 _writer_fd、释放 flock，而新代仍活。
+- **修法**：finally 守卫改比「本次 run 取得的 generation」——`if self._writer_generation == generation and self._writer_fd == fd`。generation 单调递增、不可复用（release 与 run 均自增），旧代 finally 见 generation 不等即跳过 release；release 只作用于调用方所属代。fd 整数比对保留为冗余防御。
+- **正式用例**：`tests/test_outbound_writer_lifecycle.py::OutboundWriterLifecycleTest::test_old_finally_does_not_close_reused_new_generation_fd`。修前红 `OLD_FINALLY_CLOSED_REUSED_NEW_GENERATION_FD`（None != 6）、修后绿；真 3.10.22／3.12.3 均验。探针读数：natural_fd_reuse=true（old_fd=new_fd=6）、old_generation=1／new_generation=3、generation_after_old_finally=3、writer_fd_after=6、replacement_lock_still_held=true、new_alive=true、writes=2。证据 rework4-FD_REUSE_PROBE.py／rework4-fd-{before,after}{310,312}.log.gz／rework4-formal-{before,after}{310,312}.log.gz。
+
+### 11.2 RR4-2 二次取消漏取（清理入口先登记终态回调）
+
+- **根因**：supervise 清理旧实现仅在三轮有界取消之后的 `if pending` 分支给放行任务注册 add_done_callback。父在清理等待中再次被 cancel 打断 `asyncio.wait`（可被取消的 await），该登记分支被跳过，尚未完成的子任务后续异常 never retrieved。
+- **修法**：进入清理时**先给全部子任务**注册 `_consume_terminal_state` 终态取回回调（在任何可被取消的 await 之前），再作有界等待；二次取消不跳过登记。加 `consumed` 集使同步取回与回调幂等、不重复记录；保留三轮有界取消与「still running after 3 bounded cancels」日志、类型名消毒口径不变。
+- **正式用例**：`test_supervise_connection_loops.py::SuperviseConnectionLoops::test_second_parent_cancel_during_cleanup_still_retrieves_child`。修前红 `SECOND_PARENT_CANCEL_DROPS_CHILD_TERMINAL_RETRIEVAL`、修后绿；真 3.10.22／3.12.3 均验。探针读数：unretrieved_events=[]、captured 仅 `FixtureCleanupError` 类型名（无 DO-NOT-LOG-BODY 正文）。证据 rework4-DOUBLE_CANCEL_RETRIEVAL.py／rework4-dc-{before,after}{310,312}.log.gz／rework4-formal-{before,after}{310,312}.log.gz。
+
+### 11.3 聚焦与完整门读数
+
+- 受影响已接受用例族回归（supervise／writer_lifecycle／outbound_queue／outbound_receipt 四模块）：真 3.12.3 rc0、真 3.10.22 rc0（rework4-regress312.log.gz／regress310.log.gz），含 RR3-1／RR3-2 既有取回与栅栏用例，无回归。
+- 完整 `scripts/run-build-tests.sh` **rc0**（attempt2，UTC 2026-11-23T17:43:09Z→17:56:39Z，source `fabd42c0`，evidence/rbt-rework4-tip-full-rc0.log.gz／RBT-REWORK4-CANONICAL.json）：
+  - `BUILD_TESTS_OK helper_profiles=2 python=27 shell=2`；三道前置闸通过；框架 SKIP=0。
+  - helper 门 inventory **99**；**claude rc0（1329/1329）**、**codex rc0（1329/1329）**（groups 1317＋12 supervise）。
+  - `deploy/test_build_entrypoints.py` 计数 **99**，17 件 OK（含全部逐文件缺项负测）；其余 26 python＋2 shell 全过；Go 全包 PASS。
+  - **预存时序 flake（r64b 候选，本单不修）**：attempt1 codex profile 止于 `test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two`（claude profile 该轮 1329 全绿）；该件零引用本改代码，空闲 attempt2 完整 rc0。与 REWORK-3 §10.3 同一预存 flake。证据 rbt-rework4-attempt1-guide-flake.log.gz／RBT-REWORK4-ATTEMPT1.json。
+- inventory **99 不变**、entrypoints **99 不变**（本轮不新增测试文件，只扩展既有两件各＋1 法；全部逐文件缺项负测保留）。helper 门每组 1329＝REWORK-3 的 1327＋本轮 2 新例（groups 1317＋12 supervise）。
+- 运行时：真 CPython 3.10.22（SHA256 `473dd9c9…9989`，同上轮）＋本席隔离 locked venv 3.12.3（websockets 15.0.1）。
+
+### 11.4 改动清单与边界
+
+- **产品**：`sessionhelper/outbound_recovery.py`（run finally generation 守卫）、`sessionhelper/app.py`（supervise 清理入口先登记全部子任务终态回调＋consumed 幂等）。
+- **测试**：`tests/test_outbound_writer_lifecycle.py`（＋1 fd 复用负测）、`test_supervise_connection_loops.py`（＋1 二次取消取回）。
+- **不动**：asyncio_compat.py／sub_agent_connection.py／requirements-runtime.lock／run.sh／inventory／entrypoints 计数；RR3-1／RR3-2 已接受实现与用例；README／INSTALL 文档（本轮无新增对外行为，3.10 限制与兜底说明仍适用）。
+- **不发版、不动任何在线 helper**；预存 guide／dispatch 时序 flake（r64b 候选）本单不修。
