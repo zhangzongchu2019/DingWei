@@ -114,6 +114,7 @@ type amrTurnKey struct {
 
 type amrTurn struct {
 	sourceAgentID      string
+	sourceCredential   string
 	text               string
 	updated            time.Time
 	started            time.Time
@@ -127,6 +128,7 @@ type amrRouteJob struct {
 	key                amrTurnKey
 	body               string
 	sourceAgentID      string
+	sourceCredential   string
 	systemNotification bool
 }
 
@@ -135,6 +137,7 @@ type amrRouteJob struct {
 // reconstructed from a session name after enqueue.
 type amrRootSourceIdentity struct {
 	agentID     string
+	credential  string
 	keyID       string
 	sessionName string
 }
@@ -356,6 +359,9 @@ func (p *amrProcessor) ingest(keyID, sessionName, raw string) {
 // ingestWithSourceAgentID is called only by the authenticated session-event
 // ingress. The stable ID is frozen into the job before it crosses to a worker.
 func (p *amrProcessor) ingestWithSourceAgentID(keyID, sessionName, sourceAgentID, raw string) {
+	p.ingestWithFR1Source(keyID, sessionName, sourceAgentID, "", raw)
+}
+func (p *amrProcessor) ingestWithFR1Source(keyID, sessionName, sourceAgentID, credential, raw string) {
 	var ev amrSessionEvent
 	if err := json.Unmarshal([]byte(raw), &ev); err != nil {
 		p.transitionFailed("invalid_json")
@@ -422,7 +428,7 @@ func (p *amrProcessor) ingestWithSourceAgentID(keyID, sessionName, sourceAgentID
 		return
 	}
 	t := p.turns[key]
-	if t != nil && t.sourceAgentID != sourceAgentID {
+	if t != nil && (t.sourceAgentID != sourceAgentID || t.sourceCredential != credential) {
 		// A delivery/turn may span multiple WS events, but its authenticated
 		// principal is fixed by the first admitted event. Do not let a same-name
 		// replacement complete or inherit another Agent's buffered text.
@@ -445,7 +451,7 @@ func (p *amrProcessor) ingestWithSourceAgentID(keyID, sessionName, sourceAgentID
 			log.Printf("amr decision=failed reason=turn_capacity")
 			return
 		}
-		t = &amrTurn{sourceAgentID: sourceAgentID, updated: now, started: now, ttl: p.turnTTLFor(keyID, sessionName)}
+		t = &amrTurn{sourceAgentID: sourceAgentID, sourceCredential: credential, updated: now, started: now, ttl: p.turnTTLFor(keyID, sessionName)}
 		p.turns[key] = t
 		p.stats.opened++
 	}
@@ -502,7 +508,7 @@ func (p *amrProcessor) ingestWithSourceAgentID(keyID, sessionName, sourceAgentID
 		body = amrTruncatedBody(body, p.routeBodyMax)
 	}
 	select {
-	case p.queue <- amrRouteJob{key: key, body: body, sourceAgentID: t.sourceAgentID, systemNotification: t.systemNotification}:
+	case p.queue <- amrRouteJob{key: key, body: body, sourceAgentID: t.sourceAgentID, sourceCredential: t.sourceCredential, systemNotification: t.systemNotification}:
 		p.stats.queued++
 		p.mu.Unlock()
 	default:
@@ -945,7 +951,7 @@ func (p *amrProcessor) process(job amrRouteJob) {
 	ctx, cancel := context.WithTimeout(context.Background(), p.routeTimeout)
 	defer cancel()
 	ctx = withAMRRootSourceIdentity(ctx, amrRootSourceIdentity{
-		agentID: job.sourceAgentID, keyID: job.key.KeyID, sessionName: job.key.Session,
+		agentID: job.sourceAgentID, credential: job.sourceCredential, keyID: job.key.KeyID, sessionName: job.key.Session,
 	})
 	routeCtx, contextErr := p.hub.failureNoticeRouteContext(ctx, job.key)
 	if contextErr != nil {

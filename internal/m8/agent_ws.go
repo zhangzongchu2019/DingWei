@@ -98,8 +98,8 @@ func (h *Hub) HandleAgentWS(w http.ResponseWriter, r *http.Request) {
 	adm := sessionAdmission{
 		keyID: keyID, ownerKey: keyID, requestedSessionName: sessionName, sessionName: sessionName,
 		fullSessionName: fullName, clientIP: "", credentialIdentity: true,
-		metricsAgentID: ag.ID,
-		tool:           strings.TrimSpace(q.Get("tool")), clientVersion: strings.TrimSpace(q.Get("version")),
+		metricsAgentID: ag.ID, fr1CredentialHash: ag.CredentialHash,
+		tool: strings.TrimSpace(q.Get("tool")), clientVersion: strings.TrimSpace(q.Get("version")),
 		osName:      strings.TrimSpace(q.Get("os")),
 		timingStart: timingStart, timingLast: time.Now(),
 	}

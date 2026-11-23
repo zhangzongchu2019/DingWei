@@ -455,7 +455,7 @@ func (g *LarkGateway) messageFromEvent(ev *larkim.P2MessageReceiveV1) (model.Mes
 	content := normalizeContent(value(m.Content))
 	var reply *model.FeishuReplyMetadata
 	if value(m.ParentId) != "" || value(m.RootId) != "" {
-		reply = &model.FeishuReplyMetadata{Authenticated: true, ContentSHA: fmt.Sprintf("%x", sha256.Sum256([]byte(content))), MessageID: msgID, ParentID: value(m.ParentId), RootID: value(m.RootId), MessageType: value(m.MessageType), ChatID: value(m.ChatId)}
+		reply = &model.FeishuReplyMetadata{Authenticated: true, FR1Verified: true, CreatedMillis: value(m.CreateTime), ContentSHA: fmt.Sprintf("%x", sha256.Sum256([]byte(content))), MessageID: msgID, ParentID: value(m.ParentId), RootID: value(m.RootId), MessageType: value(m.MessageType), ChatID: value(m.ChatId)}
 		if ev.EventV2Base != nil && ev.EventV2Base.Header != nil {
 			if ev.EventV2Base.Header.AppID != "" && ev.EventV2Base.Header.AppID != g.appID {
 				return model.Message{}, errors.New("feishu reply application mismatch")

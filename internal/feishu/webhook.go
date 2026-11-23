@@ -98,7 +98,9 @@ type webhookV2Payload struct {
 }
 
 type webhookSender struct {
-	SenderID struct {
+	SenderType string `json:"sender_type"`
+	TenantKey  string `json:"tenant_key"`
+	SenderID   struct {
 		OpenID  string `json:"open_id"`
 		UserID  string `json:"user_id"`
 		UnionID string `json:"union_id"`
@@ -106,13 +108,14 @@ type webhookSender struct {
 }
 
 type webhookMessage struct {
-	ParentID   string `json:"parent_id"`
-	RootID     string `json:"root_id"`
-	MessageID  string `json:"message_id"`
-	ChatID     string `json:"chat_id"`
-	ChatType   string `json:"chat_type"`
-	Content    string `json:"content"`
-	CreateTime string `json:"create_time"`
+	MessageType string `json:"message_type"`
+	ParentID    string `json:"parent_id"`
+	RootID      string `json:"root_id"`
+	MessageID   string `json:"message_id"`
+	ChatID      string `json:"chat_id"`
+	ChatType    string `json:"chat_type"`
+	Content     string `json:"content"`
+	CreateTime  string `json:"create_time"`
 }
 
 func v2WebhookMessage(botChannelID string, data []byte) (model.Message, bool, error) {
@@ -133,6 +136,17 @@ func v2WebhookMessage(botChannelID string, data []byte) (model.Message, bool, er
 	}
 	msgID := firstNonEmpty(p.Event.Message.MessageID, p.Header.EventID)
 	created := parseMillisTime(firstNonEmpty(p.Event.Message.CreateTime, p.Header.CreateTime))
+	reply := untrustedReplyMetadata(msgID, p.Event.Message.ParentID, p.Event.Message.RootID, p.Event.Message.Content)
+	if reply != nil {
+		reply.EventID = p.Header.EventID
+		reply.AppID = p.Header.AppID
+		reply.Tenant = p.Header.Tenant
+		reply.ChatID = p.Event.Message.ChatID
+		reply.MessageType = p.Event.Message.MessageType
+		reply.SenderType = p.Event.Sender.SenderType
+		reply.SenderTenant = p.Event.Sender.TenantKey
+		reply.CreatedMillis = p.Event.Message.CreateTime
+	}
 	return model.Message{
 		ID:           msgID,
 		ChatEntityID: entityID(botChannelID, chatType, feishuID),
@@ -143,7 +157,7 @@ func v2WebhookMessage(botChannelID string, data []byte) (model.Message, bool, er
 		SenderOpenID: sender,
 		Content:      normalizeContent(p.Event.Message.Content),
 		CreatedAt:    created,
-		FeishuReply:  untrustedReplyMetadata(msgID, p.Event.Message.ParentID, p.Event.Message.RootID, p.Event.Message.Content),
+		FeishuReply:  reply,
 	}, true, nil
 }
 

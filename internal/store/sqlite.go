@@ -2040,10 +2040,13 @@ func (s *SQLite) EnqueueMessage(ctx context.Context, m model.Message) error {
 		feishuMsgID = m.FeishuMsgID
 	}
 	_, err = tx.ExecContext(ctx,
-		`INSERT OR IGNORE INTO message(id, chat_entity_id, direction, bot_channel_id, feishu_msg_id, chat_type, sender_open_id, ingress_provenance, feishu_reply_json, content_json, status, attempts, error, created_at, processed_at)
-		 VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,NULL)`,
-		m.ID, m.ChatEntityID, string(m.Direction), m.BotChannelID, feishuMsgID, string(m.ChatType), m.SenderOpenID, string(m.IngressProvenance), messageReplyJSON(m), m.Content, m.Status, m.Attempts, m.Err, m.CreatedAt.UTC().Format(time.RFC3339))
+		`INSERT OR IGNORE INTO message(id, chat_entity_id, direction, bot_channel_id, feishu_msg_id, chat_type, sender_open_id, ingress_provenance, feishu_reply_json, content_json, status, attempts, error, created_at, processed_at, fr1_intent_id)
+		 VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,NULL,?)`,
+		m.ID, m.ChatEntityID, string(m.Direction), m.BotChannelID, feishuMsgID, string(m.ChatType), m.SenderOpenID, string(m.IngressProvenance), messageReplyJSON(m), m.Content, m.Status, m.Attempts, m.Err, m.CreatedAt.UTC().Format(time.RFC3339), m.FR1IntentID)
 	if err != nil {
+		return err
+	}
+	if err = checkFR1Message(ctx, tx, m); err != nil {
 		return err
 	}
 	return tx.Commit()
@@ -2058,8 +2061,8 @@ func (s *SQLite) BatchEnqueueMessages(ctx context.Context, messages []model.Mess
 		return err
 	}
 	defer tx.Rollback()
-	stmt, err := tx.PrepareContext(ctx, `INSERT OR IGNORE INTO message(id, chat_entity_id, direction, bot_channel_id, feishu_msg_id, chat_type, sender_open_id, ingress_provenance, feishu_reply_json, content_json, status, attempts, error, created_at, processed_at)
-		 VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,NULL)`)
+	stmt, err := tx.PrepareContext(ctx, `INSERT OR IGNORE INTO message(id, chat_entity_id, direction, bot_channel_id, feishu_msg_id, chat_type, sender_open_id, ingress_provenance, feishu_reply_json, content_json, status, attempts, error, created_at, processed_at, fr1_intent_id)
+		 VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,NULL,?)`)
 	if err != nil {
 		return err
 	}
@@ -2073,7 +2076,10 @@ func (s *SQLite) BatchEnqueueMessages(ctx context.Context, messages []model.Mess
 		if m.FeishuMsgID != "" {
 			feishuMsgID = m.FeishuMsgID
 		}
-		if _, err := stmt.ExecContext(ctx, m.ID, m.ChatEntityID, string(m.Direction), m.BotChannelID, feishuMsgID, string(m.ChatType), m.SenderOpenID, string(m.IngressProvenance), messageReplyJSON(m), m.Content, m.Status, m.Attempts, m.Err, m.CreatedAt.UTC().Format(time.RFC3339)); err != nil {
+		if _, err := stmt.ExecContext(ctx, m.ID, m.ChatEntityID, string(m.Direction), m.BotChannelID, feishuMsgID, string(m.ChatType), m.SenderOpenID, string(m.IngressProvenance), messageReplyJSON(m), m.Content, m.Status, m.Attempts, m.Err, m.CreatedAt.UTC().Format(time.RFC3339), m.FR1IntentID); err != nil {
+			return err
+		}
+		if err = checkFR1Message(ctx, tx, m); err != nil {
 			return err
 		}
 	}
@@ -2126,7 +2132,7 @@ func (s *SQLite) ClaimNextMessage(ctx context.Context, direction model.Direction
 		return nil, err
 	}
 	m, err := scanMessageRow(tx.QueryRowContext(ctx,
-		`SELECT id, chat_entity_id, direction, bot_channel_id, feishu_msg_id, chat_type, sender_open_id, ingress_provenance, feishu_reply_json, content_json, status, attempts, error, created_at, processed_at FROM message WHERE id=?`,
+		`SELECT id, chat_entity_id, direction, bot_channel_id, feishu_msg_id, chat_type, sender_open_id, ingress_provenance, feishu_reply_json, content_json, status, attempts, error, created_at, processed_at, fr1_intent_id FROM message WHERE id=?`,
 		id))
 	if err != nil {
 		return nil, err
@@ -2167,26 +2173,34 @@ func (s *SQLite) EnqueueSessionDelivery(ctx context.Context, d model.SessionDeli
 		ExecContext(context.Context, string, ...any) (sql.Result, error)
 	} = s.db
 	var tx *sql.Tx
-	if d.SubRoute != nil {
+	{ // Always compare existing FR1 reference, including an unmarked collision.
 		var err error
 		tx, err = s.db.BeginTx(ctx, nil)
 		if err != nil {
 			return err
 		}
 		defer tx.Rollback()
-		if err = checkSubAgentScope(ctx, tx, d.SubRoute.From); err != nil {
-			return err
-		}
-		if err = checkSubAgentScope(ctx, tx, d.SubRoute.To); err != nil {
-			return err
+		if d.SubRoute != nil {
+			if err = checkSubAgentScope(ctx, tx, d.SubRoute.From); err != nil {
+				return err
+			}
+			if err = checkSubAgentScope(ctx, tx, d.SubRoute.To); err != nil {
+				return err
+			}
 		}
 		executor = tx
 	}
 	_, err := executor.ExecContext(ctx, `INSERT OR IGNORE INTO session_delivery
-		(id,key_id,session_name,envelope_json,source_message_id,source_type,provenance,state,attempts,next_attempt_at,last_error,created_at,updated_at,source_agent_id)
-		VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, d.ID, d.KeyID, d.SessionName, d.Envelope, nullString(d.SourceMessageID), d.SourceType, nullString(d.Provenance), d.State, d.Attempts, d.NextAttemptAt.UTC().Format(time.RFC3339Nano), d.LastError, d.CreatedAt.UTC().Format(time.RFC3339Nano), d.CreatedAt.UTC().Format(time.RFC3339Nano), d.SourceAgentID)
+		(id,key_id,session_name,envelope_json,source_message_id,source_type,provenance,state,attempts,next_attempt_at,last_error,created_at,updated_at,source_agent_id,fr1_operation_id)
+		VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, d.ID, d.KeyID, d.SessionName, d.Envelope, nullString(d.SourceMessageID), d.SourceType, nullString(d.Provenance), d.State, d.Attempts, d.NextAttemptAt.UTC().Format(time.RFC3339Nano), d.LastError, d.CreatedAt.UTC().Format(time.RFC3339Nano), d.CreatedAt.UTC().Format(time.RFC3339Nano), d.SourceAgentID, d.FR1OperationID)
 	if err != nil || tx == nil {
 		return err
+	}
+	if err = checkFR1Delivery(ctx, tx, d); err != nil {
+		return err
+	}
+	if d.SubRoute == nil {
+		return tx.Commit()
 	}
 	raw, err := json.Marshal(d.SubRoute)
 	if err != nil {
@@ -2206,7 +2220,7 @@ func scanSessionDelivery(row rowScanner) (*model.SessionDelivery, error) {
 	var protocol, generation sql.NullInt64
 	var mode, injected, turnID, outcome sql.NullString
 	var sourceAgentID sql.NullString
-	if err := row.Scan(&d.ID, &d.KeyID, &d.SessionName, &d.Envelope, &d.SourceMessageID, &d.SourceType, &provenance, &d.State, &d.Attempts, &next, &lease, &d.LastError, &created, &delivered, &processed, &protocol, &mode, &generation, &injected, &turnID, &outcome, &sourceAgentID); err != nil {
+	if err := row.Scan(&d.ID, &d.KeyID, &d.SessionName, &d.Envelope, &d.SourceMessageID, &d.SourceType, &provenance, &d.State, &d.Attempts, &next, &lease, &d.LastError, &created, &delivered, &processed, &protocol, &mode, &generation, &injected, &turnID, &outcome, &sourceAgentID, &d.FR1OperationID); err != nil {
 		if err == sql.ErrNoRows {
 			return nil, nil
 		}
@@ -2246,7 +2260,7 @@ func scanSessionDelivery(row rowScanner) (*model.SessionDelivery, error) {
 	return &d, nil
 }
 
-const sessionDeliveryColumns = `id,key_id,session_name,envelope_json,COALESCE(source_message_id,''),source_type,provenance,state,attempts,next_attempt_at,lease_until,COALESCE(last_error,''),created_at,delivered_at,processed_at,ack_protocol,processing_mode,ack_generation,injected_at,turn_id,turn_outcome,source_agent_id`
+const sessionDeliveryColumns = `id,key_id,session_name,envelope_json,COALESCE(source_message_id,''),source_type,provenance,state,attempts,next_attempt_at,lease_until,COALESCE(last_error,''),created_at,delivered_at,processed_at,ack_protocol,processing_mode,ack_generation,injected_at,turn_id,turn_outcome,source_agent_id,fr1_operation_id`
 
 const sessionDeliverySelect = `SELECT ` + sessionDeliveryColumns + ` FROM session_delivery`
 
@@ -2609,7 +2623,7 @@ func (s *SQLite) RecentMessages(ctx context.Context, filter model.MessageFilter)
 	if limit <= 0 || limit > 100 {
 		limit = 100
 	}
-	query := `SELECT id, chat_entity_id, direction, bot_channel_id, feishu_msg_id, chat_type, sender_open_id, ingress_provenance, feishu_reply_json, content_json, status, attempts, error, created_at, processed_at FROM message WHERE 1=1`
+	query := `SELECT id, chat_entity_id, direction, bot_channel_id, feishu_msg_id, chat_type, sender_open_id, ingress_provenance, feishu_reply_json, content_json, status, attempts, error, created_at, processed_at, fr1_intent_id FROM message WHERE 1=1`
 	args := []any{}
 	if filter.BotChannelID != "" {
 		query += ` AND bot_channel_id=?`
@@ -3211,7 +3225,7 @@ func scanMessageRow(row rowScanner) (*model.Message, error) {
 	var direction, chatType, created string
 	var feishuMsgID, errText, processed sql.NullString
 	var provenance, replyJSON string
-	err := row.Scan(&m.ID, &m.ChatEntityID, &direction, &m.BotChannelID, &feishuMsgID, &chatType, &m.SenderOpenID, &provenance, &replyJSON, &m.Content, &m.Status, &m.Attempts, &errText, &created, &processed)
+	err := row.Scan(&m.ID, &m.ChatEntityID, &direction, &m.BotChannelID, &feishuMsgID, &chatType, &m.SenderOpenID, &provenance, &replyJSON, &m.Content, &m.Status, &m.Attempts, &errText, &created, &processed, &m.FR1IntentID)
 	if err != nil {
 		return nil, err
 	}
@@ -4704,9 +4718,9 @@ WHERE id=? AND status='pending'`,
 		feishuMsgID = grant.FeishuMsgID
 	}
 	if _, err := tx.ExecContext(ctx,
-		`INSERT OR IGNORE INTO message(id, chat_entity_id, direction, bot_channel_id, feishu_msg_id, chat_type, sender_open_id, ingress_provenance, feishu_reply_json, content_json, status, attempts, error, created_at, processed_at)
-		 VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,NULL)`,
-		grant.ID, grant.ChatEntityID, string(grant.Direction), grant.BotChannelID, feishuMsgID, string(grant.ChatType), grant.SenderOpenID, string(model.NormalizeIngressProvenance(grant.IngressProvenance)), messageReplyJSON(grant), grant.Content, grant.Status, grant.Attempts, grant.Err, grant.CreatedAt.UTC().Format(time.RFC3339)); err != nil {
+		`INSERT OR IGNORE INTO message(id, chat_entity_id, direction, bot_channel_id, feishu_msg_id, chat_type, sender_open_id, ingress_provenance, feishu_reply_json, content_json, status, attempts, error, created_at, processed_at, fr1_intent_id)
+		 VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,NULL,?)`,
+		grant.ID, grant.ChatEntityID, string(grant.Direction), grant.BotChannelID, feishuMsgID, string(grant.ChatType), grant.SenderOpenID, string(model.NormalizeIngressProvenance(grant.IngressProvenance)), messageReplyJSON(grant), grant.Content, grant.Status, grant.Attempts, grant.Err, grant.CreatedAt.UTC().Format(time.RFC3339), grant.FR1IntentID); err != nil {
 		return err
 	}
 	return tx.Commit()

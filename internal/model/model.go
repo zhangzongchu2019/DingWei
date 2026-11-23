@@ -82,6 +82,7 @@ type ChatEntity struct {
 
 // Message 收发统一消息（完整内容直接入库）。
 type Message struct {
+	FR1IntentID  string `json:"-"` // Hub-only durable outgoing guard reference.
 	ID           string
 	ChatEntityID string
 	Direction    Direction
@@ -108,6 +109,8 @@ type Message struct {
 }
 
 type FeishuReplyMetadata struct {
+	FR1Verified   bool   `json:"fr1_verified,omitempty"` // Set only by authenticated native adapters.
+	CreatedMillis string `json:"created_millis,omitempty"`
 	Authenticated bool   `json:"authenticated"`
 	ContentSHA    string `json:"content_sha256"`
 	EventID       string `json:"event_id"`
@@ -124,6 +127,7 @@ type FeishuReplyMetadata struct {
 
 // SessionDelivery is a durable Hub-to-session delivery record.
 type SessionDelivery struct {
+	FR1OperationID  string                  `json:"-"` // Hub-only frozen reply operation.
 	SubRoute        *subagent.DeliveryRoute // Hub-only, persisted atomically with the delivery.
 	SourceAgentID   string                  // Hub-attested stable root identity of an authenticated session sender.
 	ID              string

@@ -55,6 +55,7 @@ func (p *amrProcessor) replyToOrigin(job amrRouteJob) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), p.routeTimeout)
 	defer cancel()
+	ctx = withAMRRootSourceIdentity(ctx, amrRootSourceIdentity{agentID: job.sourceAgentID, credential: job.sourceCredential, keyID: job.key.KeyID, sessionName: job.key.Session})
 
 	started := time.Now()
 	delivery, err := p.hub.Repo.GetSessionDelivery(ctx, job.key.DeliveryID)

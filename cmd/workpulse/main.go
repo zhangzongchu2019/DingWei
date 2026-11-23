@@ -38,6 +38,7 @@ import (
 	"github.com/zhangzongchu2019/dingwei/internal/datad"
 	"github.com/zhangzongchu2019/dingwei/internal/fcs"
 	"github.com/zhangzongchu2019/dingwei/internal/feishu"
+	"github.com/zhangzongchu2019/dingwei/internal/feishureply"
 	"github.com/zhangzongchu2019/dingwei/internal/lifecycle"
 	"github.com/zhangzongchu2019/dingwei/internal/llm"
 	"github.com/zhangzongchu2019/dingwei/internal/m8"
@@ -45,6 +46,7 @@ import (
 	"github.com/zhangzongchu2019/dingwei/internal/obs"
 	"github.com/zhangzongchu2019/dingwei/internal/portal"
 	"github.com/zhangzongchu2019/dingwei/internal/reminder"
+	"github.com/zhangzongchu2019/dingwei/internal/repo"
 	"github.com/zhangzongchu2019/dingwei/internal/schedule"
 	"github.com/zhangzongchu2019/dingwei/internal/scheduler"
 	"github.com/zhangzongchu2019/dingwei/internal/secretbox"
@@ -359,6 +361,7 @@ func run(logger *slog.Logger) error {
 	mux.HandleFunc("GET /ws/service/{serviceID}", prefixHub.HandleWS)
 	mux.HandleFunc("GET /ws/session/{sessionName}", prefixHub.HandleSessionWS)
 	// 新平台（G3）：身份存储与新平台路由；其余 console／view 路由见 registerConsoleRoutes。
+	fr1 := &feishureply.Controller{Latch: st}
 	var closePlatformStore func() error
 	newplatCfg, newplatOn, newplatErr := newPlatformConfigFromEnv()
 	if newplatErr != nil {
@@ -375,6 +378,7 @@ func run(logger *slog.Logger) error {
 			}
 		}()
 		closePlatformStore = func() error { return npPool.Close() }
+		fr1.Journal = feishureply.NewPG(npPool, repo.SystemCtx())
 		if err := wireNewPlatform(ctx, mux, prefixHub, newplatCfg, npStore, npPool); err != nil {
 			return fmt.Errorf("newplat wiring refused to start: %w", err)
 		}
@@ -389,6 +393,10 @@ func run(logger *slog.Logger) error {
 	} else if _, r53On, err := r53ConfigFromEnv(false); r53On {
 		return fmt.Errorf("r53 config: %w", err)
 	}
+	if err := configureFeishuReplyRoute(ctx, fr1, st, feishuGateway, newplatOn); err != nil {
+		return err
+	}
+	prefixHub.FeishuReplies = fr1
 	// Start N-6 projection only after the final identity mode has been wired.
 	// A pending notice must not be claimed while the hub is still in its legacy
 	// key-ID namespace and then marked complete before New Platform is ready.
@@ -507,7 +515,7 @@ func run(logger *slog.Logger) error {
 	outDone, _ := consumerJobs.Enter("outbound")
 	go func() {
 		defer outDone()
-		runOutboundLoopUntil(workCtx, logger, outbound, feishuGateway, 200*time.Millisecond, &claims)
+		runOutboundLoopGuarded(workCtx, logger, outbound, feishuGateway, 200*time.Millisecond, &claims, fr1)
 	}()
 	if feishuReceiver != nil {
 		startRunTask(ctx, "receiver", func() {
@@ -1097,6 +1105,12 @@ func runOutboundLoop(ctx context.Context, logger *slog.Logger, outbound bus.Queu
 	runOutboundLoopUntil(ctx, logger, outbound, gateway, idle, nil)
 }
 func runOutboundLoopUntil(ctx context.Context, logger *slog.Logger, outbound bus.Queue, gateway feishu.Gateway, idle time.Duration, claims *lifecycle.Group) {
+	runOutboundLoopGuarded(ctx, logger, outbound, gateway, idle, claims, nil)
+}
+func runOutboundLoopGuarded(ctx context.Context, logger *slog.Logger, outbound bus.Queue, gateway feishu.Gateway, idle time.Duration, claims *lifecycle.Group, fr1 *feishureply.Controller) {
+	if fr1 != nil {
+		go fr1.Maintain(ctx)
+	}
 	if outbound == nil || gateway == nil {
 		return
 	}
@@ -1123,6 +1137,29 @@ func runOutboundLoopUntil(ctx context.Context, logger *slog.Logger, outbound bus
 					ToID:         feishuIDFromEntity(*msg),
 					ToType:       string(chatTypeFromMessage(*msg)),
 					Text:         messageText(msg.Content),
+				}
+				if fr1 != nil {
+					managed, id, guardErr := fr1.Send(ctx, msg.ID, msg.FR1IntentID, feishureply.Payload{Channel: out.BotChannelID, ToID: out.ToID, ToType: out.ToType, Text: out.Text}, func(sendCtx context.Context, _ feishureply.Payload) (string, error) {
+						return gateway.Send(sendCtx, out)
+					})
+					if managed {
+						if guardErr != nil {
+							if msg.FR1IntentID == "" {
+								logger.Warn("fr1 outbound paused")
+								return false
+							}
+							if q, ok := fr1.Latch.(interface {
+								QuarantineFR1Message(context.Context, string) error
+							}); ok {
+								_ = q.QuarantineFR1Message(context.WithoutCancel(ctx), msg.ID)
+							}
+							logger.Warn("fr1 outbound unconfirmed", "message_id", msg.ID) // no payload or transport error text
+						} else {
+							_ = outbound.Ack(ctx, msg.ID)
+							logger.Info("fr1 outbound settled", "message_id", msg.ID, "feishu_msg_id", id)
+						}
+						return true
+					}
 				}
 				msgID, err := gateway.Send(ctx, out)
 				if err != nil {
@@ -1285,6 +1322,9 @@ func handleFeishuWebhook(ctx context.Context, logger *slog.Logger, repo store.Re
 	msg.IngressProvenance = model.IngressUntrusted
 	if strings.TrimSpace(bot.VerificationToken) != "" || strings.TrimSpace(bot.EncryptKey) != "" {
 		msg.IngressProvenance = model.IngressWebhookVerified
+		if msg.FeishuReply != nil && msg.FeishuReply.AppID == bot.AppID && msg.FeishuReply.AppID != "" {
+			msg.FeishuReply.FR1Verified = true
+		}
 	}
 	if err := upsertInboundEntity(ctx, repo, msg); err != nil {
 		return false, err
