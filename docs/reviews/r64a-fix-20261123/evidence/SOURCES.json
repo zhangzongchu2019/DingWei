@@ -1,0 +1,13 @@
+{
+  "code_commit": "481f9e88189cb02535c7f47e6f81f624d851fab8",
+  "files": {
+    "internal/m8/reply_to_origin.go": "6fe3f2a8cdd17016efb64d3ad60d121ff4678ecc48ed8818693d33fa9d58bbe6",
+    "cmd/workpulse/delivery_archive_cli.go": "7e0514c8cd05179dffcb65b085db5db681a76cc4de0c33d3a344433fa2266170",
+    "internal/store/sqlite.go": "7f86ff7a9617c6ddc22edf2177c1bf5f477dded3ebb22ac38fafb221b4e78615",
+    "internal/m8/r64a_reply_identity_test.go": "ffe70cb3786f0252c9dc78f7a49025fc4464f364aaf78bbd0646f590fa15bfc3",
+    "cmd/workpulse/delivery_archive_readonly_test.go": "2369075ec4361e944c05bcb561be2382122429d6bff3c3e313aa5735a05f29cb"
+  },
+  "uid": 1001,
+  "go": "go version go1.22.2 linux/amd64",
+  "node": "v22.23.1"
+}

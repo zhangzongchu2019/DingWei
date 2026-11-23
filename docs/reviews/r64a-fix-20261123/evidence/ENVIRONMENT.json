@@ -1,0 +1,13 @@
+{
+  "uid": 1001,
+  "PATH": "/tmp/coder-0232-locked-venv/bin:/usr/local/bin:/usr/bin:/bin",
+  "HOME": "/tmp/r64a-fix-home",
+  "HUB_TEST_PG_STRICT": "1",
+  "HUB_TEST_PG_SKIP_OK": "0",
+  "GOMAXPROCS": "2",
+  "GOTOOLCHAIN": "local",
+  "OPENSPEC_TELEMETRY": "0",
+  "inherited_environment": "allowlist only; no production DSN or SH/DW/DINGWEI/WP variables",
+  "embedded_postgres_cache": "local previously installed package; tests create isolated instances",
+  "test_code_commit": "481f9e88189cb02535c7f47e6f81f624d851fab8"
+}
