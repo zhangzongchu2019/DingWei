@@ -26,6 +26,8 @@ class OutboundRecovery:
         self._unsupported_ws=None
         self._last_storage_error = 0.0
         self.storage_error = False
+        self._writer_fd = None
+        self._writer_generation = 0
 
     def handler(self):
         async def send(to, body, meta=None):
@@ -57,11 +59,20 @@ class OutboundRecovery:
     async def run(self):
         # The process lock complements per-row leases: no second helper can
         # operate this outbox concurrently, even for different pending rows.
+        # r64a REWORK-3: each run owns one generation. release_writer_lock
+        # revokes the current generation before closing the fd, so a writer
+        # that survives the supervisor's bounded cancels is fenced before any
+        # replacement can acquire the flock. Old generations stay revoked.
+        self._writer_generation += 1
+        generation = self._writer_generation
         fd=os.open(self.queue.path+'.writer',os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW,0o600)
+        self._writer_fd=fd
         try:
             try: fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
             except BlockingIOError: raise RuntimeError('outbound writer already active') from None
             while True:
+                if self._writer_generation != generation:
+                    return
                 try:
                     await self.step()
                 except (sqlite3.Error,OSError):
@@ -69,14 +80,42 @@ class OutboundRecovery:
                     self.storage_error=True
                     self._last_storage_error=now
                     await asyncio.sleep(1)
+                if self._writer_generation != generation:
+                    return
                 await asyncio.sleep(0.2)
         finally:
+            # r64a REWORK-4 RR4-1: fd integers are naturally reused after a
+            # release/re-run on the same instance (old and new both 6). Guard on
+            # the generation this run acquired, not the fd integer alone, so an
+            # old in-flight finally cannot release a newer generation's lock.
+            if self._writer_generation == generation and self._writer_fd == fd:
+                self.release_writer_lock()
+
+    def release_writer_lock(self):
+        # r64a REWORK-2: idempotent exit-path release. The supervisor's bounded
+        # re-cancel normally ends run() and releases here; run_forever also calls
+        # this so the flock is freed even if a loop survives the bounded cancels.
+        # Single-threaded check-and-null avoids a double close of a reused fd.
+        # r64a REWORK-3: revoke before release. Bump the generation first so a
+        # still-live old writer is fenced before the flock becomes acquirable;
+        # the close then frees the lock for the replacement.
+        self._writer_generation += 1
+        fd=self._writer_fd
+        if fd is not None:
+            self._writer_fd=None
             os.close(fd)
 
     async def step(self):
+        # r64a REWORK-3: fence checkpoints. Capture the generation at entry;
+        # run()'s loop check covers a release before entry (no await separates
+        # the two). Any release (generation bump) between awaits aborts before
+        # the next claim, send or metadata write.
+        generation = self._writer_generation
         broker=self.broker
         ws,cap=broker.connection,broker.recovery
         await asyncio.to_thread(self.queue.expire)
+        if self._writer_generation != generation:
+            return
         if ws is None:
             self._cap_ws=None;self._unsupported_ws=None
             return
@@ -93,6 +132,8 @@ class OutboundRecovery:
             return  # Old Hub: no body write and an explicit local result.
         self._unsupported_ws=None
         if self.refresh is not None and (self._needs_catalog_refresh or time.monotonic()-self._last_catalog_refresh>=60):
+            if self._writer_generation != generation:
+                return
             self._needs_catalog_refresh=False
             self._last_catalog_refresh=time.monotonic()
             try:
@@ -100,13 +141,22 @@ class OutboundRecovery:
                     await asyncio.wait_for(ws.send(json.dumps(self.refresh(),ensure_ascii=False)),5)
             except Exception:
                 return  # Metadata-only failure cannot turn into a body send.
+        if self._writer_generation != generation:
+            return
         if self._catalog_generation is not cap:
             await asyncio.to_thread(self.queue.update_peer,cap['sender_id'],cap['targets'] if cap.get('targets_available',True) else None)
             self._catalog_generation=cap
+        if self._writer_generation != generation:
+            return
         row=await asyncio.to_thread(self.queue.claim,self.owner,cap['sender_id'])
         if not row:return
         phase,reason,delivery='unknown','outbound_confirmation_unavailable',''
+        error_type=''
         try:
+            if self._writer_generation != generation:
+                # The claim is released as durable unknown by the finally below;
+                # no body write happens under a revoked generation.
+                return
             meta=json.loads(row['meta']);meta.setdefault('type','agent_route')
             result=await broker.send(ws,row['target']+'#enrolled',row['body'],self.source_address(),meta,
                                      source_id=row['source_id'],recovery=row,timeout=10)
@@ -122,6 +172,7 @@ class OutboundRecovery:
                 phase,reason='rejected',getattr(exc,'reason','outbound_rejected')
         except OutboundReceiptError as exc:
             reason=getattr(exc,'reason','outbound_confirmation_unavailable')
+            error_type=getattr(exc,'error_type','')
             # Same source ID is recovered on a negotiated generation only.
         except asyncio.CancelledError:
             # Keep the same durable unknown intent; cancellation is not rejection.
@@ -130,4 +181,4 @@ class OutboundRecovery:
             # Cancellation can race a committed Hub receipt. Unknown is honest;
             # the next writer recovers its existing receipt with the same ID.
             await asyncio.to_thread(self.queue.finish,row['request_id'],self.owner,
-                                    phase=phase,reason=reason,delivery_id=delivery)
+                                    phase=phase,reason=reason,delivery_id=delivery,error_type=error_type)

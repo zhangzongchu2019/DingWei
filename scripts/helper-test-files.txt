@@ -1,6 +1,7 @@
 tools/sessionhelper/test_supervise_connection_loops.py
 tools/sessionhelper/tests/test_ack_outbox.py
 tools/sessionhelper/tests/test_agent_disk_metrics.py
+tools/sessionhelper/tests/test_asyncio_compat.py
 tools/sessionhelper/tests/test_boot_origin.py
 tools/sessionhelper/tests/test_claim_enroll.py
 tools/sessionhelper/tests/test_claude_launch_contract.py
@@ -58,6 +59,7 @@ tools/sessionhelper/tests/test_mcp_shim_transport_errors.py
 tools/sessionhelper/tests/test_offline_failure_notice.py
 tools/sessionhelper/tests/test_outbound_queue.py
 tools/sessionhelper/tests/test_outbound_receipt.py
+tools/sessionhelper/tests/test_outbound_writer_lifecycle.py
 tools/sessionhelper/tests/test_pce_retention.py
 tools/sessionhelper/tests/test_pilot_question.py
 tools/sessionhelper/tests/test_pilot_template.py

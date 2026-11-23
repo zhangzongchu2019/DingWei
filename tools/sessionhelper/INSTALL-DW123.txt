@@ -14,7 +14,15 @@ version in a separate directory and switch the helper's code path. Do not delete
 the old installation or credential file, and do not enroll the Agent again.
 
 Install tools/sessionhelper/requirements.txt (the hashed runtime lock entry) into the helper's own Python
-environment. Start tools/sessionhelper/run.sh using the previous configuration.
+environment. The helper requires Python 3.10 or newer; Python 3.9 fails at import
+(module-level PEP 604 unions) and run.sh rejects it before startup. On 3.10 the
+asyncio.timeout fallback has a known same-instant expiry-plus-external-cancel
+classification limit, backstopped by bounded repeated cancellation in the
+connection supervisor, a revoke-before-release writer generation fence, and
+exit-path writer-lock release; cleanup-phase child exceptions are retrieved and
+logged by type name (see README "Python version compatibility"); 3.11+ native
+behavior is unchanged. Start
+tools/sessionhelper/run.sh using the previous configuration.
 The console should report helper version 0.2.2.1 after reconnection. A source
 package and its hash do not by themselves prove that the local AI CLI works.
 

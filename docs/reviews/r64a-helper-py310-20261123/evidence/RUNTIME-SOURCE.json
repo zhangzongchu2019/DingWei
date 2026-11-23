@@ -1,0 +1,13 @@
+{
+  "provider": "Astral python-build-standalone, uv python install 3.10",
+  "uv_version": "0.13.9",
+  "uv_install": "python3 -m pip install --target /tmp/qwen-uv-tool uv==0.13.9",
+  "download_url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20261009/cpython-3.10.22%2B20261009-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+  "executable": "/tmp/qwen-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/bin/python3.10",
+  "executable_sha256": "473dd9c9a03e0b41ba35f986afd9bb13162d7ac7aa5d44d4dfdf75a2e19c9989",
+  "executable_sha256_matches_coder56_review": true,
+  "venv": "/tmp/qwen-real-py310-venv",
+  "requirements_lock_sha256": "5ef8d5815239c3e165ae6ede14559fb545cce4f59cc144f49e20d8162453d2a0",
+  "install": "--require-hashes --only-binary=:all:; product lock unchanged; no sudo; no online venv change",
+  "runtime_versions": "CPython 3.10.22 (Clang 22.1.3); OpenSSL 3.5.9; sqlite 3.53.1; websockets 15.0.1"
+}

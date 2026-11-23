@@ -353,9 +353,9 @@ class CallerRetentionTest(unittest.TestCase):
         from unittest import mock
         from sessionhelper import send_dingwei as caller
         self.caller=caller; self.mock=mock; self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
-        self.enterContext(mock.patch.dict(os.environ,{'HOME':self.tmp.name}))
+        home_patch=mock.patch.dict(os.environ,{'HOME':self.tmp.name});home_patch.start();self.addCleanup(home_patch.stop)
         self.now=1000000
-        self.enterContext(mock.patch.object(caller.time,'time',side_effect=lambda:self.now))
+        time_patch=mock.patch.object(caller.time,'time',side_effect=lambda:self.now);time_patch.start();self.addCleanup(time_patch.stop)
         self.q=OutboundQueue(os.path.join(self.tmp.name,'outbox.db'),clock=lambda:self.now)
         self.q.update_peer('sender',TEST_RECOVERY_CAP['targets'])
         caller.register_caller_outbox(self.q.path)

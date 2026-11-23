@@ -17,6 +17,7 @@ import signal
 from types import SimpleNamespace
 
 from .desktop import DesktopAdapter
+from .asyncio_compat import timeout as asyncio_timeout
 from .app import SessionHelper
 from .enroll import write_private_file
 from .ipc_listener import serve_ipc
@@ -62,7 +63,7 @@ class Pilot:
     async def post_after_listener(self, work):
         # Only the local synthetic fixture uses this readiness barrier. It
         # never discovers or controls a native desktop/model thread.
-        async with asyncio.timeout(2):
+        async with asyncio_timeout(2):
             while not self.adapter._wait_guard.locked():
                 if work.done():
                     return

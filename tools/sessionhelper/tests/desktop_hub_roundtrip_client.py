@@ -10,6 +10,7 @@ from pathlib import Path
 import sys
 
 from sessionhelper.app import SessionHelper
+from sessionhelper.asyncio_compat import timeout as asyncio_timeout
 from sessionhelper.config import Config
 from sessionhelper.enroll import Credential
 
@@ -34,7 +35,7 @@ async def main():
     connection = asyncio.create_task(helper._run_once())
     child = None
     try:
-        async with asyncio.timeout(8):
+        async with asyncio_timeout(8):
             while not helper.ipc_bound.is_set() or not helper.outbound_receipts.negotiated:
                 if connection.done(): connection.result(); raise AssertionError('connection ended')
                 await asyncio.sleep(.01)
@@ -79,7 +80,7 @@ async def main():
                             '--desktop-stop-hook', '--binding', str(binding)]
             assert await hook_request() == {}  # Empty inbox cannot ask for a turn.
             print('BRIDGE_WAIT_READY hook-armed-no-model',flush=True)
-            async with asyncio.timeout(5):
+            async with asyncio_timeout(5):
                 while helper.adapter.request({'operation':'status'})['unread'] != 1:
                     if connection.done(): connection.result()
                     await asyncio.sleep(.01)
@@ -92,7 +93,7 @@ async def main():
             await send(10, 'dw_wait_message', {'wait_seconds':1})
         else:
             await send(10, 'dw_wait_message', {'wait_seconds':5})
-            async with asyncio.timeout(5):
+            async with asyncio_timeout(5):
                 while not helper.adapter._wait_guard.locked():
                     if child.returncode is not None: raise AssertionError('MCP exited')
                     await asyncio.sleep(.01)

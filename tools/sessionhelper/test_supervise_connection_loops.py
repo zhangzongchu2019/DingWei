@@ -9,6 +9,9 @@
 => 断的不是 Hub 看到的那条连接,而是本进程里一条早该死掉的旧循环。
 """
 import asyncio
+import contextlib
+import gc
+import io
 import sys
 import types
 import unittest
@@ -212,6 +215,170 @@ class SuperviseConnectionLoops(unittest.IsolatedAsyncioTestCase):
         await asyncio.sleep(0.1)
         self.assertGreater(ticks["n"], before,
                            "裸 gather 竟未泄漏 —— 本测试场景无法证伪,①不可信")
+
+    async def test_cleanup_exceptions_are_retrieved_and_sanitized(self):
+        """RR3-2:取消清理阶段抛出的异常必须被取回,不得漏给事件循环。
+
+        子任务在 cancel 清理的 finally 里抛异常时,它以该异常(而非取消)终态,
+        落在 asyncio.wait 返回的 done 集里。supervisor 必须取回该异常并按既有
+        消毒口径只记类型名,事件循环不得出现 Task exception was never retrieved。
+        """
+        ready = asyncio.Event()
+        events = []
+        captures = io.StringIO()
+        loop = asyncio.get_running_loop()
+        prior = loop.get_exception_handler()
+
+        class SanitizedFixtureError(Exception):
+            pass
+
+        async def cleanup_failure():
+            ready.set()
+            try:
+                await asyncio.Event().wait()
+            finally:
+                raise SanitizedFixtureError('offline-cleanup-marker')
+
+        loop.set_exception_handler(
+            lambda loop, ctx: events.append(ctx.get('message', '')))
+        try:
+            with contextlib.redirect_stdout(captures):
+                task = asyncio.create_task(supervise([cleanup_failure()]))
+                await ready.wait()
+                task.cancel()
+                await asyncio.gather(task, return_exceptions=True)
+                del task
+                gc.collect()
+                await asyncio.sleep(0)
+                gc.collect()
+            self.assertEqual(events, [],
+                             'SUPERVISOR_STOP_DROPS_CHILD_EXCEPTION_RETRIEVAL')
+            logged = captures.getvalue()
+            self.assertIn('SanitizedFixtureError', logged)
+            self.assertNotIn('offline-cleanup-marker', logged)
+        finally:
+            loop.set_exception_handler(prior)
+
+    async def test_late_child_failure_after_bounded_release_is_retrieved(self):
+        """RR3-2:三轮放行后才完成的任务,其异常同样必须被取回。
+
+        不合作子任务顶过全部三轮有界取消,supervisor 记明确日志后放行;子任务
+        稍后以异常终态时,终态钩子必须取回并按类型名记录,不得出现漏取事件。
+        """
+        ready = asyncio.Event()
+        stop = asyncio.Event()
+        events = []
+        captures = io.StringIO()
+        children = {}
+        loop = asyncio.get_running_loop()
+        prior = loop.get_exception_handler()
+
+        class SanitizedFixtureError(Exception):
+            pass
+
+        async def stubborn():
+            children['child'] = asyncio.current_task()
+            ready.set()
+            while not stop.is_set():
+                try:
+                    await stop.wait()
+                except asyncio.CancelledError:
+                    pass
+            raise SanitizedFixtureError('offline-late-marker')
+
+        loop.set_exception_handler(
+            lambda loop, ctx: events.append(ctx.get('message', '')))
+        try:
+            with contextlib.redirect_stdout(captures):
+                task = asyncio.create_task(supervise([stubborn()]))
+                await ready.wait()
+                task.cancel()
+                await asyncio.wait({task}, timeout=8.0)
+                self.assertTrue(task.done(), 'bounded release must return')
+                stop.set()
+                # wait() 不取异常:取回责任必须在 supervisor,不得由本用例代取。
+                await asyncio.wait({children['child']}, timeout=2.0)
+                child = children.pop('child')
+                del task, child
+                gc.collect()
+                await asyncio.sleep(0)
+                gc.collect()
+            self.assertEqual(events, [],
+                             'SUPERVISOR_STOP_DROPS_CHILD_EXCEPTION_RETRIEVAL')
+            logged = captures.getvalue()
+            self.assertIn('still running after 3 bounded cancels', logged)
+            self.assertIn('SanitizedFixtureError', logged)
+            self.assertNotIn('offline-late-marker', logged)
+        finally:
+            stop.set()
+            child = children.get('child')
+            if child is not None and not child.done():
+                await asyncio.wait({child}, timeout=2.0)
+            loop.set_exception_handler(prior)
+
+    async def test_second_parent_cancel_during_cleanup_still_retrieves_child(self):
+        """RR4-2:清理等待中再次父取消,不得漏取子任务终态。
+
+        首次父取消进入 supervise 清理并取消子任务,子任务停在自己的清理 finally。
+        第二次父取消打断有界 asyncio.wait,使其晚于该 await 的登记分支被跳过;
+        终态取回回调必须已在任何可被取消的 await 之前登记,子任务稍后抛出的异常
+        仍被取回并按类型名消毒。修前红(SECOND_PARENT_CANCEL_DROPS_CHILD_TERMINAL_RETRIEVAL)、
+        修后绿;真 3.10 与 3.12 均跑。
+        """
+        ready = asyncio.Event()
+        cleaning = asyncio.Event()
+        finish = asyncio.Event()
+        children = []
+        events = []
+        capture = io.StringIO()
+        loop = asyncio.get_running_loop()
+        prior = loop.get_exception_handler()
+
+        class FixtureCleanupError(Exception):
+            pass
+
+        async def child():
+            ready.set()
+            try:
+                await asyncio.Event().wait()
+            finally:
+                cleaning.set()
+                await finish.wait()
+                raise FixtureCleanupError('DO-NOT-LOG-BODY')
+
+        async def owned():
+            children.append(asyncio.current_task())
+            await child()
+
+        loop.set_exception_handler(
+            lambda loop, ctx: events.append(ctx.get('message', '')))
+        try:
+            with contextlib.redirect_stdout(capture):
+                parent = asyncio.create_task(supervise([owned()]))
+                await ready.wait()
+                parent.cancel('first-parent-stop')
+                await cleaning.wait()
+                parent.cancel('second-parent-stop')
+                await asyncio.gather(parent, return_exceptions=True)
+                finish.set()
+                await asyncio.wait(children, timeout=2.0)
+                children.clear()
+                del parent
+                gc.collect()
+                await asyncio.sleep(0)
+                gc.collect()
+            self.assertEqual(events, [],
+                             'SECOND_PARENT_CANCEL_DROPS_CHILD_TERMINAL_RETRIEVAL')
+            self.assertIn('FixtureCleanupError', capture.getvalue())
+            self.assertNotIn('DO-NOT-LOG-BODY', capture.getvalue())
+        finally:
+            finish.set()
+            for task in children:
+                if not task.done():
+                    task.cancel()
+            if children:
+                await asyncio.gather(*children, return_exceptions=True)
+            loop.set_exception_handler(prior)
 
 
 if __name__ == "__main__":

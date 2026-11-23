@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 
 from sessionhelper.app import SessionHelper
+from sessionhelper.asyncio_compat import timeout as asyncio_timeout
 from sessionhelper.claim_enroll import claim_enroll, cancel_pending_claim, PENDING
 from sessionhelper.config import Config
 from sessionhelper.enroll import CREDENTIAL_FILE, EnrollStopped, UrllibTransport
@@ -93,7 +94,7 @@ async def connect(config, credential):
     helper.enroll_credential = credential
     connection = asyncio.create_task(helper._run_once())
     try:
-        async with asyncio.timeout(8):
+        async with asyncio_timeout(8):
             while not helper.ipc_bound.is_set() or not helper.outbound_receipts.negotiated:
                 if connection.done():
                     connection.result()

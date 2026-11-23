@@ -7,6 +7,7 @@ import signal
 import sys
 
 from sessionhelper.enroll import Credential, save_credential
+from sessionhelper.asyncio_compat import timeout as asyncio_timeout
 
 
 async def main():
@@ -26,7 +27,7 @@ async def main():
                 stderr=asyncio.subprocess.DEVNULL)
     mcp = None
     try:
-        async with asyncio.timeout(8):
+        async with asyncio_timeout(8):
             while not Path(bootstrap['mcp_ipc_sock']).exists():
                 assert helper.returncode is None
                 await asyncio.sleep(.01)
@@ -62,7 +63,7 @@ async def main():
         print('BRIDGE_WAIT_READY frozen-hook-no-model',flush=True)
         # Wait only for metadata; the hook must request continuation before a
         # scripted stand-in invokes the model's message-reading tool.
-        async with asyncio.timeout(5):
+        async with asyncio_timeout(5):
             ident=100
             while (await call(ident,'dw_inbox',{'operation':'status'}))['unread'] != 1:
                 ident+=1

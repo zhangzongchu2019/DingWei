@@ -7,6 +7,7 @@ import asyncio
 import re
 import json
 import secrets
+from .asyncio_compat import timeout as asyncio_timeout
 from .protocol import envelope
 
 
@@ -68,14 +69,17 @@ class OutboundReceiptBroker:
         pending=(ws,nonce,future)
         self.pending[env['id']] = pending
         try:
-            async with asyncio.timeout(timeout):
+            async with asyncio_timeout(timeout):
                 await ws.send(json.dumps(env, ensure_ascii=False))
                 return await future
         except OutboundReceiptError as exc:
             exc.source_message_id = env['id']
             raise
-        except Exception:
-            raise OutboundReceiptError('outbound outcome uncertain', source_message_id=env['id']) from None
+        except Exception as exc:
+            error = OutboundReceiptError('outbound outcome uncertain', source_message_id=env['id'])
+            error.reason = 'internal_error'
+            error.error_type = type(exc).__name__
+            raise error from exc
         finally:
             if self.pending.get(env['id']) is pending:
                 self.pending.pop(env['id'], None)
@@ -147,7 +151,7 @@ class OutboundReceiptBroker:
             control = envelope('workpulse#enrolled', '', self.source_address,
                                {'type': 'delivery_status_query_v1', 'delivery_id': delivery_id,
                                 'nonce': nonce, 'no_mirror': True})
-            async with asyncio.timeout(timeout):
+            async with asyncio_timeout(timeout):
                 await ws.send(json.dumps(control))
                 return await future
         except Exception:
