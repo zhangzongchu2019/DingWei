@@ -488,3 +488,162 @@ class CallerRetentionTest(unittest.TestCase):
             self.assertEqual(db.execute("SELECT count(*) FROM outbound_request WHERE request_id LIKE 'old-%'").fetchone()[0],3,'outbox terminal cleanup is absent or unbounded')
             for ident in ('local_queued','unknown','boundary'):
                 self.assertIsNotNone(db.execute('SELECT 1 FROM outbound_request WHERE request_id=?',(ident,)).fetchone(),'cleanup erased pending/window outbox fence')
+
+
+class ExternalSendCompatibilityTest(unittest.IsolatedAsyncioTestCase):
+    """An explicit Feishu destination is one-shot/unknown, never an Agent retry."""
+    def setUp(self):
+        from sessionhelper.outbound_receipt import OutboundReceiptBroker
+        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
+        self.path=os.path.join(self.tmp.name,'out.db')
+        self.frames=[]
+        frames=self.frames
+        class WS:
+            async def send(self,data):frames.append(json.loads(data))
+        self.ws=WS();self.broker=OutboundReceiptBroker(['sender.owner'])
+        self.broker.prepare(self.ws);self.broker.negotiated=True
+        self.broker.recovery={'sender_id':'sender','targets':[{'agent_id':'target','full_name':'target.owner','aliases':['target']}]}
+        self.source='sender.owner#u_owner'
+        self.writer=OutboundRecovery(self.path,self.broker,lambda:self.source)
+        self.writer.queue.update_peer('sender',self.broker.recovery['targets'])
+        self.handler=self.writer.handler()
+        self.target='ou_fixture#u_owner#UnifiedRobot'
+
+    async def submit(self,target=None,request_id='external',body='fixture-body',meta=None):
+        return await self.handler.submit_request(target or self.target,body,meta or {},request_id)
+
+    def counts(self):
+        with self.writer.queue.db() as db:
+            return tuple(db.execute('SELECT count(*) FROM '+table).fetchone()[0]
+                         for table in ('outbound_request','outbound_external_request'))
+
+    async def test_explicit_personal_group_two_and_three_part_addresses_write_once(self):
+        for i,target in enumerate(('ou_fixture#u_owner#UnifiedRobot','oc_fixture#u_owner#UnifiedRobot',
+                                   'ou_fixture#u_owner','oc_fixture#u_owner')):
+            with self.subTest(target=target):
+                out=await self.submit(target,str(i))
+                self.assertEqual((out['phase'],out['accepted_by'],out['retryable']),('unknown','unknown',False))
+                self.assertEqual(self.frames[-1]['to'],target)
+                self.assertEqual(self.frames[-1]['id'],out['source_message_id'])
+                self.assertEqual(self.frames[-1]['from'],self.source)
+                self.assertNotIn('delivery_id',out)
+        self.assertEqual(len(self.frames),4);self.assertEqual(self.counts(),(0,4))
+
+    async def test_preserves_business_meta_without_agent_receipt_or_recovery_flags(self):
+        meta={'kind':'reply','in_reply_to':'fixture-parent','reply_to':'fixture-origin',
+              'reply_policy':'no_reply','ipc_body_amr_v1':True}
+        await self.submit(meta=meta)
+        self.assertEqual(self.frames[0]['meta'],meta)
+        for key in ('outbound_recovery_v1','outbound_receipt_v1','inbox_receipt_v1'):
+            self.assertNotIn(key,self.frames[0]['meta'])
+
+    async def test_same_intent_concurrent_restart_and_background_step_never_resend(self):
+        results=await asyncio.gather(*(self.submit() for _ in range(8)))
+        self.assertEqual(len({r['source_message_id'] for r in results}),1)
+        self.assertEqual(len(self.frames),1)
+        restarted=OutboundRecovery(self.path,self.broker,lambda:self.source)
+        self.assertEqual(await restarted.handler().submit_request(self.target,'fixture-body',{},'external'),results[0])
+        await restarted.step()
+        self.assertEqual(len(self.frames),1);self.assertEqual(self.counts(),(0,1))
+        self.assertEqual(await restarted.handler().status('external'),results[0])
+
+    async def test_write_error_is_unknown_and_retry_on_new_connection_does_not_send(self):
+        frames=self.frames
+        class BrokenWS:
+            async def send(self,data):frames.append(json.loads(data));raise ConnectionError('fixture-only')
+        self.broker.connection=BrokenWS()
+        first=await self.submit()
+        self.broker.connection=self.ws
+        self.assertEqual(await self.submit(),first)
+        self.assertEqual(len(self.frames),1);self.assertFalse(first['retryable'])
+
+    async def test_cancelled_send_keeps_fence_and_does_not_resend(self):
+        started=asyncio.Event()
+        class BlockingWS:
+            async def send(self,data):started.set();await asyncio.Event().wait()
+        self.broker.connection=BlockingWS()
+        task=asyncio.create_task(self.submit());await started.wait();task.cancel()
+        with self.assertRaises(asyncio.CancelledError):await task
+        self.broker.connection=self.ws
+        out=await self.submit()
+        self.assertEqual(out['phase'],'unknown');self.assertFalse(out['retryable'])
+        self.assertEqual(self.frames,[]);self.assertEqual(self.counts(),(0,1))
+
+    async def test_offline_new_intent_is_not_fenced_but_prior_unknown_stays_unknown(self):
+        self.broker.connection=None
+        out=await self.submit()
+        self.assertEqual((out['phase'],out['reason'],out['retryable']),('rejected','external_transport_unavailable',True))
+        self.assertEqual(self.counts(),(0,0))
+        self.broker.connection=self.ws
+        prior=await self.submit();self.broker.connection=None
+        self.assertEqual(await self.submit(),prior);self.assertEqual(len(self.frames),1)
+
+    async def test_generation_change_after_fence_cannot_write_on_old_ws(self):
+        from unittest import mock
+        loop=asyncio.get_running_loop();original=self.writer.queue.reserve_external
+        def change_generation(*args,**kwargs):
+            outcome=original(*args,**kwargs)
+            loop.call_soon_threadsafe(setattr,self.broker,'connection',object())
+            return outcome
+        with mock.patch.object(self.writer.queue,'reserve_external',side_effect=change_generation):
+            out=await self.submit()
+        self.assertEqual(out['phase'],'unknown');self.assertEqual(self.frames,[])
+        self.assertEqual(self.counts(),(0,1))
+
+    async def test_identity_permission_and_directory_misses_do_not_fall_back(self):
+        for i,target in enumerate(('missing.owner','target#unverified-owner')):
+            out=await self.submit(target,str(i))
+            self.assertEqual((out['reason'],out['retryable']),('target_identity_unavailable',True))
+        self.writer.queue.update_peer('sender',[])
+        out=await self.submit('target.owner','revoked')
+        self.assertEqual(out['reason'],'target_identity_unavailable')
+        self.assertEqual(self.frames,[]);self.assertEqual(self.counts(),(0,0))
+        external=await self.submit('ou_fixture#u_other#UnifiedRobot','wrong-key')
+        self.assertEqual((external['reason'],external['retryable']),('permission_denied',False))
+        self.assertEqual(self.frames,[])
+
+    async def test_agent_positive_still_uses_durable_queue_and_no_direct_write(self):
+        out=await self.submit('target.owner','agent')
+        self.assertEqual((out['phase'],out['accepted_by']),('local_queued','local_helper'))
+        self.assertEqual(self.frames,[]);self.assertEqual(self.counts(),(1,0))
+
+    async def test_static_unsupported_shapes_are_not_retryable(self):
+        for i,target in enumerate(('ou_fixture','ou_#u_owner#UnifiedRobot','ou_fixture##UnifiedRobot',
+                                   'ou_fixture#u_owner#','ou_fixture#u_owner#bot#extra',
+                                   'other#u_owner#Bot','@everyone','child.root.owner',
+                                   'ou_fixture＃u_owner＃UnifiedRobot','peer#','https://example.invalid',
+                                   'mailto:user@example.invalid','devplatform:personal:ou_fixture')):
+            with self.subTest(target=target):
+                out=await self.submit(target,str(i))
+                self.assertEqual(out['phase'],'rejected');self.assertFalse(out['retryable'])
+        self.assertEqual(self.frames,[]);self.assertEqual(self.counts(),(0,0))
+
+    async def test_external_and_agent_request_ids_share_conflict_fence(self):
+        await self.submit(request_id='external')
+        out=await self.submit('target.owner','external')
+        self.assertEqual((out['reason'],out['retryable']),('idempotency_conflict',False))
+        await self.submit('target.owner','agent')
+        out=await self.submit(request_id='agent')
+        self.assertEqual(out['reason'],'idempotency_conflict')
+        out=await self.submit(body='different-body')
+        self.assertEqual(out['reason'],'idempotency_conflict')
+        self.assertEqual(len(self.frames),1)
+
+    async def test_external_unknown_fence_not_evicted_and_quota_fails_before_write(self):
+        self.writer.queue.MAX_RECORDS=1
+        await self.submit()
+        with self.writer.queue.db() as db:db.execute('UPDATE outbound_external_request SET created=0')
+        out=await self.submit(request_id='overflow')
+        self.assertEqual((out['reason'],out['retryable']),('local_queue_full',True))
+        self.assertEqual(len(self.frames),1);self.assertEqual(self.counts(),(0,1))
+        self.assertEqual((await self.submit())['phase'],'unknown')
+        self.assertEqual(len(self.frames),1)
+
+    async def test_external_fence_stores_digest_not_body_and_status_checks_sender(self):
+        out=await self.submit(body='PRIVATE-FIXTURE-BODY')
+        with self.writer.queue.db() as db:
+            fields=dict(db.execute('SELECT * FROM outbound_external_request').fetchone())
+        self.assertNotIn('PRIVATE-FIXTURE-BODY',json.dumps(fields));self.assertNotIn('body',fields)
+        self.assertEqual(await self.handler.status('external'),out)
+        self.source='other.owner#u_other'
+        self.assertEqual((await self.handler.status('external'))['reason'],'sender_identity_changed')
