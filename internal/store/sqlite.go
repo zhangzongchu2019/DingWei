@@ -68,7 +68,17 @@ func OpenSQLiteReadOnly(path string) (*SQLite, error) {
 	return openSQLite(path, true)
 }
 
+// OpenSQLiteZeroWrite is for standalone inspection processes. It also forbids
+// WAL shared-memory writes; unavailable WAL metadata fails closed.
+func OpenSQLiteZeroWrite(path string) (*SQLite, error) {
+	return openSQLiteMode(path, true, true)
+}
+
 func openSQLite(path string, readOnly bool) (*SQLite, error) {
+	return openSQLiteMode(path, readOnly, false)
+}
+
+func openSQLiteMode(path string, readOnly, zeroWrite bool) (*SQLite, error) {
 	dsn := fmt.Sprintf("file:%s?_pragma=journal_mode(WAL)&_pragma=synchronous(NORMAL)&_pragma=busy_timeout(5000)&_pragma=foreign_keys(ON)", path)
 	if readOnly {
 		absolute, err := filepath.Abs(path)
@@ -80,7 +90,10 @@ func openSQLite(path string, readOnly bool) (*SQLite, error) {
 		// the shared-memory file. The pinned Unix VFS supports readonly_shm;
 		// keep that file read-only as well, without disabling WAL locking or
 		// pretending a live database is immutable.
-		dsn = (&url.URL{Scheme: "file", Path: absolute}).String() + "?mode=ro&readonly_shm=1&_pragma=query_only(ON)&_pragma=busy_timeout(5000)"
+		dsn = (&url.URL{Scheme: "file", Path: absolute}).String() + "?mode=ro&_pragma=query_only(ON)&_pragma=busy_timeout(5000)"
+		if zeroWrite {
+			dsn += "&readonly_shm=1"
+		}
 	}
 	db, err := sql.Open("sqlite", dsn)
 	if err != nil {

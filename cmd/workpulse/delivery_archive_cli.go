@@ -62,7 +62,7 @@ func runDeliveryArchive(ctx context.Context, args []string, out io.Writer) error
 		return errors.New("delivery-archive: --apply requires --expected-total")
 	}
 	bs := config.LoadBootstrap()
-	open := store.OpenSQLiteReadOnly
+	open := store.OpenSQLiteZeroWrite
 	if *apply {
 		open = store.OpenSQLite
 	}
