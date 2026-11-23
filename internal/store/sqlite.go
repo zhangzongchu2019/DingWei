@@ -76,7 +76,11 @@ func openSQLite(path string, readOnly bool) (*SQLite, error) {
 			return nil, err
 		}
 		// Treat the operator's path as a literal filename, never as URI options.
-		dsn = (&url.URL{Scheme: "file", Path: absolute}).String() + "?mode=ro&_pragma=query_only(ON)&_pragma=busy_timeout(5000)"
+		// mode=ro alone still permits SQLite to update WAL reader marks in
+		// the shared-memory file. The pinned Unix VFS supports readonly_shm;
+		// keep that file read-only as well, without disabling WAL locking or
+		// pretending a live database is immutable.
+		dsn = (&url.URL{Scheme: "file", Path: absolute}).String() + "?mode=ro&readonly_shm=1&_pragma=query_only(ON)&_pragma=busy_timeout(5000)"
 	}
 	db, err := sql.Open("sqlite", dsn)
 	if err != nil {
