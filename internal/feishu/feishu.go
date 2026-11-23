@@ -480,6 +480,7 @@ func (g *LarkGateway) messageFromEvent(ev *larkim.P2MessageReceiveV1) (model.Mes
 		SenderOpenID:      senderOpenID,
 		IngressProvenance: model.IngressFeishuWSAuthenticated,
 		FeishuReply:       reply,
+		FeishuAccount:     accountProofFromEvent(g.botChannelID, g.appID, ev, msgID, senderOpenID, content),
 		Content:           content,
 		CreatedAt:         parseMillisTime(value(m.CreateTime)),
 	}, nil
@@ -755,4 +756,20 @@ func (f *Fake) SentMessages() []OutMessage {
 	out := make([]OutMessage, len(f.Sent))
 	copy(out, f.Sent)
 	return out
+}
+
+func accountProofFromEvent(bot, app string, ev *larkim.P2MessageReceiveV1, id, subject, content string) *model.FeishuAccountProof {
+	if ev == nil || ev.Event == nil || ev.Event.Sender == nil || ev.EventV2Base == nil || ev.EventV2Base.Header == nil {
+		return nil
+	}
+	h := ev.EventV2Base.Header
+	s := ev.Event.Sender
+	if app == "" || h.AppID != app || h.TenantKey == "" || value(s.TenantKey) != h.TenantKey {
+		return nil
+	}
+	union := ""
+	if s.SenderId != nil {
+		union = value(s.SenderId.UnionId)
+	}
+	return &model.FeishuAccountProof{Verified: true, Bot: bot, App: app, Tenant: h.TenantKey, SenderTenant: value(s.TenantKey), Subject: subject, UnionID: union, SenderType: value(s.SenderType), MessageID: id, ContentSHA: fmt.Sprintf("%x", sha256.Sum256([]byte(content)))}
 }

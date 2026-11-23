@@ -23,6 +23,8 @@ func registerConsoleRoutes(mux httpapi.Mux, prefixHub *m8.Hub, newplat bool) {
 	mux.HandleFunc("GET /ws/view/{sessionName}", prefixHub.RequireConsoleAgent("view", prefixHub.HandleTerminalViewWS))
 	mux.HandleFunc("GET /view/{sessionName}", prefixHub.RequireConsoleAgent("view", prefixHub.HandleTerminalViewPage))
 	mux.HandleFunc("GET /tasks", prefixHub.RequireConsolePrincipal(prefixHub.HandleViewTasks))
+	mux.HandleFunc("/api/console/me/feishu-accounts", prefixHub.HandleFeishuAccounts)
+	mux.HandleFunc("GET /console/account/feishu", prefixHub.RequireConsolePrincipal(prefixHub.HandleFeishuAccountPage))
 	mux.HandleFunc("GET /console", prefixHub.RequireConsolePrincipal(prefixHub.HandleConsolePage))
 	mux.HandleFunc("GET /console/change-evidence", prefixHub.RequireConsolePrincipal(prefixHub.HandleChangeEvidencePage))
 	mux.HandleFunc("GET /api/console/change-evidence", prefixHub.RequireConsolePrincipal(prefixHub.HandleChangeEvidence))

@@ -28,8 +28,9 @@ type clientSeatIssuer interface {
 // 幂等：A 路 IssueToken 不接幂等键；重复签发由 C 路一次性 state 防住（回调重放不会再次进入这里），
 // 因此 req.AttemptID 在这里不使用。
 type Issuer struct {
-	Seats    SeatIssuer
-	Resource string // MCP 受保护资源标识，与 A 路 Service.Resource 同一配置
+	Seats          SeatIssuer
+	ObserveAccount func(context.Context, string, string, extshared.Principal)
+	Resource       string // MCP 受保护资源标识，与 A 路 Service.Resource 同一配置
 }
 
 var _ feishulogin.TokenIssuer = Issuer{}
@@ -79,6 +80,9 @@ func (a Issuer) IssueToken(ctx context.Context, req feishulogin.IssueRequest) (f
 	}
 	if (req.ExistingSeatID != "" && seat.ID != req.ExistingSeatID) || raw == "" || seat.ID == "" || (!req.WithoutPair && req.ExistingSeatID == "" && group == "") || (req.WithoutPair && group != "") {
 		return feishulogin.IssuedToken{}, errors.New("extwire: incomplete issue result from extseat")
+	}
+	if a.ObserveAccount != nil {
+		a.ObserveAccount(ctx, seat.OwnerLC, seat.AgentID, req.Principal)
 	}
 	return feishulogin.IssuedToken{
 		Token:                 raw,

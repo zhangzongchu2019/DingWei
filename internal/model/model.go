@@ -82,6 +82,9 @@ type ChatEntity struct {
 
 // Message 收发统一消息（完整内容直接入库）。
 type Message struct {
+	// Authenticated account observation proof is transient, never serialized or persisted.
+	FeishuAccount *FeishuAccountProof `json:"-"`
+
 	FR1IntentID  string `json:"-"` // Hub-only durable outgoing guard reference.
 	ID           string
 	ChatEntityID string
@@ -916,3 +919,13 @@ type NewPlatformConsoleAgent struct {
 	SessionName string // 名称小写（/ws/agent 会话名）
 	Active      bool   // np_agent.state==active（暂停 ⇒ false）
 }
+
+// FeishuAccountProof is produced by native ingress adapters only. Body/Meta and
+// decoded HTTP Message JSON cannot supply it. DBQueue retains it briefly in memory.
+type FeishuAccountProof struct {
+	Verified                                                                            bool
+	Bot, App, Tenant, SenderTenant, Subject, UnionID, SenderType, MessageID, ContentSHA string
+}
+
+func (FeishuAccountProof) String() string   { return "[feishu-account-proof]" }
+func (FeishuAccountProof) GoString() string { return "[feishu-account-proof]" }

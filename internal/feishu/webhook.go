@@ -148,16 +148,17 @@ func v2WebhookMessage(botChannelID string, data []byte) (model.Message, bool, er
 		reply.CreatedMillis = p.Event.Message.CreateTime
 	}
 	return model.Message{
-		ID:           msgID,
-		ChatEntityID: entityID(botChannelID, chatType, feishuID),
-		Direction:    model.DirectionIn,
-		BotChannelID: botChannelID,
-		FeishuMsgID:  msgID,
-		ChatType:     chatType,
-		SenderOpenID: sender,
-		Content:      normalizeContent(p.Event.Message.Content),
-		CreatedAt:    created,
-		FeishuReply:  reply,
+		ID:            msgID,
+		ChatEntityID:  entityID(botChannelID, chatType, feishuID),
+		Direction:     model.DirectionIn,
+		BotChannelID:  botChannelID,
+		FeishuMsgID:   msgID,
+		ChatType:      chatType,
+		SenderOpenID:  sender,
+		Content:       normalizeContent(p.Event.Message.Content),
+		CreatedAt:     created,
+		FeishuReply:   reply,
+		FeishuAccount: &model.FeishuAccountProof{Bot: botChannelID, App: p.Header.AppID, Tenant: p.Header.Tenant, SenderTenant: p.Event.Sender.TenantKey, Subject: sender, UnionID: p.Event.Sender.SenderID.UnionID, SenderType: p.Event.Sender.SenderType, MessageID: msgID, ContentSHA: fmt.Sprintf("%x", sha256.Sum256([]byte(normalizeContent(p.Event.Message.Content))))},
 	}, true, nil
 }
 

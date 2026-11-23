@@ -52,7 +52,7 @@ button{margin-top:1.5rem;padding:.65rem 1.2rem}.hint{color:#52606d}.error{color:
 </style>
 </head>
 <body>
-<h1>接入外部 Agent</h1>
+<h1>接入外部 Agent</h1><p>如启用账号观察，成功飞书认证后会被动记录已验证来源与账号标识，用于本人核对；观察保留30天，最小审计保留7天，展示脱敏。不视为同意提醒，不改变原绑定关系。</p>
 <p class="hint">外部 Agent 名将为 短名_AG序号</p>
 <p class="hint">再次授权将复用原席位（保留编组与配对期限）。授权成功后，该席位其他客户端的令牌将立即失效——另一个 IDE 会掉线，需要重新授权。同一席位的多个客户端共享一个收件箱、谁先取谁处理：消息由先响应的客户端租得，处理期间（最长约 5 秒）其他客户端暂看不到该条。</p>
 {{if .Error}}<p class="error" role="alert">{{.Error}}</p>{{end}}

@@ -54,6 +54,7 @@ func (h *Hub) dispatchNewPlatformCommand(ctx context.Context, msg model.Message,
 		return model.PrefixDispatchResult{Matched: true, Reply: untrustedIngressReply}, true, nil
 	}
 	sender := identity.Identity{Provider: "feishu", Issuer: strings.TrimSpace(msg.BotChannelID), Subject: strings.TrimSpace(msg.SenderOpenID)}
+	ctx = h.accountProofContext(ctx, msg)
 	var reply string
 	if verb == "#pair" {
 		if msg.ChatType != model.ChatPersonal || sender.Issuer == "" || sender.Subject == "" {

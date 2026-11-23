@@ -38,6 +38,7 @@ import (
 	"github.com/zhangzongchu2019/dingwei/internal/datad"
 	"github.com/zhangzongchu2019/dingwei/internal/fcs"
 	"github.com/zhangzongchu2019/dingwei/internal/feishu"
+	"github.com/zhangzongchu2019/dingwei/internal/feishuaccount"
 	"github.com/zhangzongchu2019/dingwei/internal/feishureply"
 	"github.com/zhangzongchu2019/dingwei/internal/lifecycle"
 	"github.com/zhangzongchu2019/dingwei/internal/llm"
@@ -379,6 +380,7 @@ func run(logger *slog.Logger) error {
 		}()
 		closePlatformStore = func() error { return npPool.Close() }
 		fr1.Journal = feishureply.NewPG(npPool, repo.SystemCtx())
+		prefixHub.FeishuAccounts = &feishuaccount.Service{Store: &feishuaccount.PG{Pool: npPool, Access: repo.SystemCtx()}}
 		if err := wireNewPlatform(ctx, mux, prefixHub, newplatCfg, npStore, npPool); err != nil {
 			return fmt.Errorf("newplat wiring refused to start: %w", err)
 		}
@@ -397,6 +399,10 @@ func run(logger *slog.Logger) error {
 		return err
 	}
 	prefixHub.FeishuReplies = fr1
+	if err := configureFeishuAccounts(prefixHub, fr1); err != nil {
+		return err
+	}
+	prefixHub.StartFeishuAccountMaintenance()
 	prefixHub.StartFeishuReplyMaintenance()
 	// Start N-6 projection only after the final identity mode has been wired.
 	// A pending notice must not be claimed while the hub is still in its legacy
@@ -1320,6 +1326,9 @@ func handleFeishuWebhook(ctx context.Context, logger *slog.Logger, repo store.Re
 	msg.IngressProvenance = model.IngressUntrusted
 	if strings.TrimSpace(bot.VerificationToken) != "" || strings.TrimSpace(bot.EncryptKey) != "" {
 		msg.IngressProvenance = model.IngressWebhookVerified
+		if p := msg.FeishuAccount; p != nil && p.App != "" && p.App == bot.AppID {
+			p.Verified = true
+		}
 		if msg.FeishuReply != nil && msg.FeishuReply.AppID == bot.AppID && msg.FeishuReply.AppID != "" {
 			msg.FeishuReply.FR1Verified = true
 		}
