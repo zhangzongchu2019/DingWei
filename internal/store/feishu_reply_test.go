@@ -93,4 +93,16 @@ func TestFR1SQLiteMarkersAndConflictChecks(t *testing.T) {
 		t.Fatal("FR1-008 generic config delete erased latch")
 	}
 
+	rows, e := db.FR1QueuedDeliveries(ctx, "", 1)
+	if e != nil || len(rows) != 1 || rows[0].FR1OperationID != "operation" {
+		t.Fatalf("FR1-005 reconciliation enumeration %v %v", rows, e)
+	}
+	rows, e = db.FR1QueuedDeliveries(ctx, "delivery", 1)
+	if e != nil || len(rows) != 0 {
+		t.Fatalf("FR1-005 reconciliation cursor repeated first row %v %v", rows, e)
+	}
+	if _, e = db.FR1QueuedDeliveries(ctx, "", 201); e == nil {
+		t.Fatal("FR1-008 reconciliation accepted unbounded batch")
+	}
+
 }

@@ -222,12 +222,27 @@ func TestFR1HubRoutingAndBoundaries(t *testing.T) {
 		r, j := fr1HubFixture(t)
 		j.failAccept = true
 		m := fr1Inbound(r, "checkpoint", "once")
+		if e := r.repo.SQLite.EnqueueMessage(r.ctx, m); e != nil {
+			t.Fatal(e)
+		}
 		res, _, _ := r.hub.dispatchFeishuReply(r.ctx, m, "once")
 		if res.Reply == "" || r.repo.count() != 1 {
 			t.Fatal("checkpoint failed evidence missing")
 		}
 		j.failAccept = false
-		_, _, _ = r.hub.dispatchFeishuReply(r.ctx, m, "once")
+		r.hub.FeishuReplies.Enabled = false // independent of capture and provider replay
+		if e := r.hub.reconcileFR1Pending(r.ctx); e != nil {
+			t.Fatal(e)
+		}
+		o, e := j.GetOperation(r.ctx, feishureply.Digest(m.ID))
+		if e != nil || o.State != "accepted" {
+			t.Fatalf("FR1-005 maintenance did not settle existing SQLite evidence: %v %v", o, e)
+		}
+		got := r.readEnvUntil(r.peers["opus50ts"], time.Second, func(e model.Envelope) bool { return e.Body == "once" })
+		if got == nil {
+			t.Fatal("FR1-005 reconciled delivery never reached physical writer")
+		}
+
 		if r.repo.count() != 1 {
 			t.Fatal("checkpoint retry duplicated SQLite")
 		}
@@ -382,6 +397,9 @@ func TestFR1MaintenanceOwnedAndIndependentOfFlags(t *testing.T) {
 	h.FeishuReplies = &feishureply.Controller{Journal: j, Latch: db, Enabled: false}
 	before := h.lifetime().background.Snapshot()["owned"]
 	h.StartFeishuReplyMaintenance()
+	if h.FeishuReplies.Reconcile == nil {
+		t.Fatal("FR1-005 maintenance reconciliation not wired")
+	}
 	h.StartFeishuReplyMaintenance()
 	if h.lifetime().background.Snapshot()["owned"] != before+1 {
 		t.Fatal("FR1-008 disabled maintenance missing or duplicated")
@@ -391,4 +409,45 @@ func TestFR1MaintenanceOwnedAndIndependentOfFlags(t *testing.T) {
 		t.Fatal("FR1-008 maintenance escaped Hub shutdown")
 	}
 	_ = ctx
+}
+
+func TestFR1ReconciliationRejectsUnboundStoredBody(t *testing.T) {
+	r, j := fr1HubFixture(t)
+	j.failAccept = true
+	m := fr1Inbound(r, "bad-reconcile", "private")
+	if e := r.repo.SQLite.EnqueueMessage(r.ctx, m); e != nil {
+		t.Fatal(e)
+	}
+	_, _, _ = r.hub.dispatchFeishuReply(r.ctx, m, "private")
+	id := feishureply.Digest(m.ID)
+	j.mu.Lock()
+	o := j.ops[id]
+	o.HMAC = "wrong-body"
+	j.ops[id] = o
+	j.mu.Unlock()
+	j.failAccept = false
+	if e := r.hub.reconcileFR1Pending(r.ctx); e != nil {
+		t.Fatal(e)
+	}
+	o, _ = j.GetOperation(r.ctx, id)
+	if o.State != "pending" || r.repo.count() != 1 {
+		t.Fatalf("FR1-005 reconciliation accepted unbound body %v", o.State)
+	}
+}
+func TestFR1ReconciliationDoesNotInventSQLiteSubmission(t *testing.T) {
+	r, j := fr1HubFixture(t)
+	r.repo.failRoute = true
+	m := fr1Inbound(r, "missing-sqlite", "private")
+	if e := r.repo.SQLite.EnqueueMessage(r.ctx, m); e != nil {
+		t.Fatal(e)
+	}
+	_, _, _ = r.hub.dispatchFeishuReply(r.ctx, m, "private")
+	r.repo.failRoute = false
+	if e := r.hub.reconcileFR1Pending(r.ctx); e != nil {
+		t.Fatal(e)
+	}
+	o, _ := j.GetOperation(r.ctx, feishureply.Digest(m.ID))
+	if o.State != "pending" || r.repo.count() != 0 {
+		t.Fatal("FR1-005 maintenance invented a new submission without retained delivery")
+	}
 }

@@ -55,23 +55,37 @@ CASES.append(('M08_cleanup_budget','FR1-008',[
 ],go('./internal/feishureply','TestFR1Journal/FR1-008-total-cleanup-budget')))
 
 CASES.append(('M03_native_runtime','FR1-003',[
- change('cmd/workpulse/feishu_reply_route.go','if !ok || app != s.App {','if !ok {')
+ change('cmd/workpulse/feishu_reply_route.go','if !ok || app != s.App {','if !ok || app != app {')
 ],go('./cmd/workpulse','TestFR1DisabledCaptureStillRequiresNativeTransportForMarkedRows/wrong-app')))
+
+CASES.append(('M05_reconcile_hmac','FR1-005',[
+ change(H,'!hmac.Equal([]byte(mac), []byte(o.HMAC))','!hmac.Equal([]byte(mac), []byte(mac))')
+],go('./internal/m8','TestFR1ReconciliationRejectsUnboundStoredBody')))
+CASES.append(('M05_reconcile_wiring','FR1-005',[
+ change(H,'c.Reconcile = h.reconcileFR1Pending','// reconciliation disconnected')
+],go('./internal/m8','TestFR1MaintenanceOwnedAndIndependentOfFlags')))
 
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--revision',default='HEAD')
+    parser.add_argument('--only',nargs='+',choices=[case[0] for case in CASES])
     parser.add_argument('--worktree',type=pathlib.Path,default=pathlib.Path('/tmp/wt-fr1-mutants-20261123'))
     parser.add_argument('--out',type=pathlib.Path,default=pathlib.Path('/tmp/fr1-gates/mutations'))
     args=parser.parse_args()
     rev=subprocess.check_output(['git','rev-parse',args.revision],cwd=ROOT,text=True).strip()
-    if args.worktree.exists(): raise SystemExit('dedicated mutation worktree must not exist')
-    subprocess.run(['git','worktree','add','--detach',str(args.worktree),rev],cwd=ROOT,check=True,stdout=subprocess.DEVNULL)
+    if args.worktree.exists():
+        if not args.only:raise SystemExit('dedicated mutation worktree must not exist')
+        assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=args.worktree,text=True).strip()==rev
+        assert subprocess.run(['git','diff','--exit-code','--quiet'],cwd=args.worktree).returncode==0
+    else:
+        subprocess.run(['git','worktree','add','--detach',str(args.worktree),rev],cwd=ROOT,check=True,stdout=subprocess.DEVNULL)
     args.out.mkdir(parents=True,exist_ok=True)
     env={k:v for k,v in os.environ.items() if not k.startswith(('SH_','DW_','DINGWEI_','DATAD_'))}
     env.update(HOME='/tmp/fr1-gates/home',TMPDIR='/tmp/f1t',GOCACHE='/home/dev/.cache/go-build',GOMODCACHE='/home/dev/go/pkg/mod',GOPATH='/home/dev/go',HUB_TEST_PG_STRICT='1',TZ='UTC')
-    rows=[]
+    rows=json.loads((args.out/'MUTATIONS.json').read_text()) if args.only else []
+    assert all(row['revision']==rev for row in rows)
     for name,fr,edits,command in CASES:
+        if args.only and name not in args.only:continue
         original={p:(args.worktree/p).read_text() for p,_ in edits}
         try:
             for path,mutator in edits: (args.worktree/path).write_text(mutator((args.worktree/path).read_text()))
@@ -84,11 +98,11 @@ def main():
             with gzip.GzipFile(filename=str(log),mode='wb',mtime=0) as f:f.write(r.stdout.encode())
             red=next((l.strip() for l in r.stdout.splitlines() if re.search(r'(\.go:\d+:|AssertionError:)',l)), '')
             row=dict(name=name,requirement=fr,revision=rev,command=command,utc=started,rc=r.returncode,effective=effective,red=red,log=log.name,sha256=hashlib.sha256(log.read_bytes()).hexdigest())
-            rows.append(row);print(json.dumps(row,ensure_ascii=False),flush=True)
+            rows=[prior for prior in rows if prior['name']!=name]+[row];print(json.dumps(row,ensure_ascii=False),flush=True)
         finally:
             for path,text in original.items():(args.worktree/path).write_text(text)
     (args.out/'MUTATIONS.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
-    if any(not r['effective'] for r in rows):return 1
+    if {r['name'] for r in rows}!={case[0] for case in CASES} or any(not r['effective'] for r in rows):return 1
     restored=subprocess.run(['go','test','./internal/feishureply','./internal/m8','./internal/store','./cmd/workpulse','-run','^TestFR1','-count=1'],cwd=args.worktree,env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=180)
     (args.out/'RESTORED.log').write_text(restored.stdout)
     print('RESTORED_RC='+str(restored.returncode),flush=True)
