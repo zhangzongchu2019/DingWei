@@ -219,3 +219,66 @@ coder56 PROBES.py 的 9 个反例逐字转为正式用例 `tests/test_asyncio_co
 - **测试**：`tests/test_outbound_writer_lifecycle.py`（新）；`scripts/helper-test-files.txt`（99）；`deploy/test_build_entrypoints.py`（99）。
 - **文档**：`README.md`、`INSTALL-DW123.txt`、`run.sh`、`asyncio_compat.py` docstring。`requirements-runtime.lock` 保持批准哈希不变（见 9.4，报组长）。
 - **不发版、不动任何在线 helper**。预存 guide／dispatch 时序 flake（r64b 候选）本单不修；`test_dispatch_lifecycle.py` 经 grep 确认零引用 supervise／release_writer／outbound_recovery，与本改无关。
+
+## 十、REWORK-3（2026-11-23，回应 coder56 复核-3 预告 RR3-1／RR3-2）
+
+复核锚：`review/coder56solzzc/r64a-helper-py310-review-20261123` tip `6ef21001d`（rereview3-20261123/REPORT.md ＋ ACTIVE_UNLOCK_PROBE.py／EXHAUSTION_PROBES.py／LOCK_EXIT_PROBE.py）。组长令：两项可并行先改；**已接受部分不动**（受控 `_expire` 等价、R2／R3、lock 注释按裁定保留、三轮有界放行保留）。
+
+### 10.1 RR3-1 撤权栅栏（generation，先撤权后释放）
+
+**设计**（`sessionhelper/outbound_recovery.py`）：
+- `_writer_generation` 单调递增整数。每次 `run()` 起始 `＋1` 并捕获本代 generation；`release_writer_lock()` **先 `＋1`（撤权）、后 close fd（释放 flock）**——顺序即组长令「先撤权、后释放」。旧代一旦被撤永不恢复（不可逆）；同实例新 `run()` 取新代，不受旧撤权影响。
+- **每个出站动作前核栅栏**：run 循环头／step 返回后；step 入口捕获 generation（run 循环头检查覆盖入口前窗口，两者之间无 await，单线程不可能插入 release）；`expire` 之后；refresh 元数据 `ws.send` 之前；`update_peer` 之前；`claim` 之前；`claim` 之后、`broker.send` 之前。任一检查点发现已撤 ⇒ 立即 return，**不再开始任何新的 claim／正文发送／元数据写**。
+- **在途边界（如实说明）**：撤权时刻至多一个已在途的 await 操作会完成（expire／update_peer／claim／finish，或已发出的 refresh／broker.send）；栅栏保证撤权后不再**开始**新出站动作。已在途的 `broker.send` 完成后其回执仍由 `finally finish` 如实记录——逐行 lease 保护该行，replacement 在 finish 或 lease 到期前不能 claim 它。这正是探针场景：旧 writer 收到原回执 ⇒ 记录 ⇒ 退出，**零续发**。
+- claim 后、send 前被撤：try 内 return ⇒ finally finish 记 `unknown`（lease 清除、同 request_id 可恢复），零正文写。
+- `run()` finally 加 fd 守卫 `if self._writer_fd == fd`：旧 run 不会关闭新代的 fd、也不会重复撤权新代（同实例重启稳健性；生产路径 run_forever 每次新建实例，每实例 run 一次）。
+- **其它同代 worker 放行后的资源与注入边界**（复核要求说明）：reconnect 循环不持 writer flock，其投递注入／ack 走自己的 ws 世代，不经 writer 队列；ipc_lifetime 的 handler submit／status 是本地 caller-outbox 库操作（跨进程设计、逐行 lease ＋ BEGIN IMMEDIATE），只入队不发送，由持锁新 writer 承接；run_forever finally 后进程经主路径退出。栅栏完整覆盖 flock 保护的出站资源。
+
+**正式用例**：`tests/test_outbound_writer_lifecycle.py::test_forced_release_fences_old_writer_before_next_send`——真实 broker／queue／SQLite，两条正文；等首条进入真实 `broker.send` 待回执 ⇒ 调用**与 run_forever finally 完全相同**的 `release_writer_lock()` 两次（证幂等）⇒ 另一 fd 立即取得独占锁 ⇒ 合成回执解析 ⇒ 断言：续发＝0（红句 `OLD_WRITER_SENDS_WITHOUT_FLOCK_AFTER_FORCED_RELEASE`）、旧 writer 自行退出、首行 `hub_durable_queued`＋delivery_id 已记录、第二行仍 `local_queued`＋lease 空。
+
+**红绿读数**（修前＝REWORK-2 tip `4b0a309dd` 产品，测试代码与最终交付一致）：
+- 修前真 3.10.22 rc1：`AssertionError: 1 != 0 : OLD_WRITER_SENDS_WITHOUT_FLOCK_AFTER_FORCED_RELEASE`（evidence/red310-fence-and-retrieval.log.gz）。
+- 修前真 3.12.3 rc1：同句（evidence/red312-fence-and-retrieval.log.gz）。
+- 修后真 3.10.22／3.12.3 均 rc0（evidence/fence-formal310.log.gz／fence-formal312.log.gz；focused310-85／focused312-85 亦含）。
+
+**coder56 原探针独立复跑**（REVIEW_SOURCE_ROOT＝本工作树）：
+- `ACTIVE_UNLOCK_PROBE.py`：真 3.10 rc0、真 3.12 rc0；`old_writer_body_writes_after_release=0, old_writer_alive=false, replacement_acquired_lock=true, release_idempotent=true`（evidence/probe-active-unlock310.log.gz／probe-active-unlock312.log.gz）。**验收红句转绿。**
+- `LOCK_EXIT_PROBE.py`：真 3.10／3.12 均 rc0——幂等释放、正常取消释放、异常释放、抢锁失败不碰他人锁全保留（evidence/probe-lock-exit310.log.gz／probe-lock-exit312.log.gz）。
+- `EXHAUSTION_PROBES.py::test_exhausted_budget_does_not_leave_resource_owner`：两版本仍红（`SURVIVING_CONNECTION_TASK_KEEPS_RESOURCE_AFTER_SUPERVISOR_RELEASE`）。**此为已裁定的接受边界，非本轮缺陷**：该探针用故障注入的**合成不合作协程持私有 flock**（非生产 writer）；组长裁定明确保留三轮有界放行，supervisor 不能强夺任意协程的私有锁（那等价于被否决的无限等待）。生产 writer 的 flock 由退出路径释放（LOCK_EXIT／lifecycle／ACTIVE_UNLOCK 三证），栅栏保证撤权后零出站。如实记录，不伪称该探针转绿。
+
+### 10.2 RR3-2 清理异常取回（恢复旧 gather 的终态消费保证）
+
+**设计**（`sessionhelper/app.py` supervise finally，嵌套 `_consume_terminal_state`，满足既有 exec 抽取约束）：cancelled 跳过；`task.exception()` 取回；非空则**只记类型名**（`connection loop cleanup failed (TypeName)`，不含消息正文——与 outbound internal_error 同一消毒口径）。三条覆盖：
+1. 进入清理时**已完成**的任务（含因前一异常先抛而未及 `result()` 的其余 done 任务）；
+2. 每轮 `asyncio.wait` 返回的 **done 集**（原代码丢弃 ⇒ 漏取根因）；
+3. 三轮放行后仍 pending 的任务 `add_done_callback`——**稍后完成**同样取回。
+旧 `gather(return_exceptions=True)` 的终态消费保证恢复；按复核所指，此回归不限 3.10，3.11+ 同受益。原异常向外传播语义不变（finally 不吞）。
+
+**正式用例**（`test_supervise_connection_loops.py` ＋2，既有 9 例不动）：
+- `test_cleanup_exceptions_are_retrieved_and_sanitized`：子任务 cancel 清理 finally 抛 SanitizedFixtureError ⇒ loop exception_handler 观察**零事件**＋日志含类型名、不含 marker 正文。
+- `test_late_child_failure_after_bounded_release_is_retrieved`：不合作子任务顶过三轮 ⇒ 放行 ⇒ 稍后异常终态 ⇒ 钩子取回；用 `asyncio.wait`（不取异常）＋释放引用＋GC 证明取回责任在 supervisor，漏取即现事件。
+
+**红绿读数**：
+- 修前真 3.10.22 rc1、真 3.12.3 rc1：两例均 `['Task exception was never retrieved'] != [] : SUPERVISOR_STOP_DROPS_CHILD_EXCEPTION_RETRIEVAL`（red310／red312 证据同上）。
+- 修后两版本 rc0；日志含 `SanitizedFixtureError` 类型名、无 `offline-cleanup-marker`／`offline-late-marker` 正文。
+- coder56 原探针 `EXHAUSTION_PROBES.py::test_cleanup_exception_is_retrieved`：修后真 3.10／3.12 均 **ok**，日志 `connection loop cleanup failed (SanitizedFixtureError)`（probe-exhaustion310／312 证据）。
+- 既有 9 例 supervise 全绿（原异常传播、取消传全部、裸 gather 阳性对照等）。
+
+### 10.3 聚焦与完整门读数
+
+- 聚焦（asyncio_compat／outbound_queue／outbound_receipt／supervise／lifecycle）：真 3.10.22 **85 例 rc0**（20.7s→21.6s）、真 3.12.3 **85 例 rc0**（evidence/focused310-85.log.gz／focused312-85.log.gz）。85＝复核聚焦 81（asyncio_compat／outbound_queue／outbound_receipt／supervise 四模块）＋本轮 supervise 新增 2＋lifecycle 2（既有 1＋新增 1）。
+- 完整 `scripts/run-build-tests.sh` **rc0**（attempt2，UTC 2026-11-23T15:19:45Z→15:36Z，evidence/rbt-rework3-tip-full-rc0.log.gz）：
+  - `BUILD_TESTS_OK helper_profiles=2 python=27 shell=2`；三道前置闸通过；框架 SKIP=0。
+  - helper 门 inventory **99**；**claude rc0（1327/1327）**、**codex rc0（1327/1327）**（groups 1316＋11 supervise；1327＝REWORK-2 的 1324＋本轮 3 新例）。
+  - `deploy/test_build_entrypoints.py` 计数 **99**，17 件 OK（含全部逐文件缺项负测）；其余 26 python＋2 shell 全过；Go 全包（含 m8 56.4s）PASS。
+  - **预存时序 flake（r64b 候选，本单不修）**：attempt1 codex profile 止于 `test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two`（2s `wait_for` adapter boundary 超时；claude profile 该轮 1327 全绿）。该件零引用本改代码（REWORK-2 已 grep 确认），单独跑即绿，属负载敏感预存 flake；空闲 attempt2 完整 rc0。证据 rbt-rework3-attempt1-guide-flake.log.gz。
+- inventory **99 不变**、entrypoints **99 不变**（本轮不新增测试文件，只扩展既有两件；全部逐文件缺项负测保留）。
+- 运行时：真 CPython 3.10.22（python-build-standalone，SHA256 `473dd9c9a03e0b41ba35f986afd9bb13162d7ac7aa5d44d4dfdf75a2e19c9989`，同上轮 RUNTIMES）＋宿主 3.12.3。
+
+### 10.4 改动清单与边界
+
+- **产品**：`sessionhelper/outbound_recovery.py`（generation 栅栏＋先撤权后释放＋run finally fd 守卫）、`sessionhelper/app.py`（supervise 终态消费三覆盖）。
+- **测试**：`tests/test_outbound_writer_lifecycle.py`（＋1 栅栏负测）、`test_supervise_connection_loops.py`（＋2 异常取回）。
+- **文档**：README「Known 3.10 limit and backstop」段与 INSTALL-DW123 补撤权栅栏、异常取回说明。
+- **不动**：`asyncio_compat.py`（受控等价已接受）、`sub_agent_connection.py`（已接受）、`requirements-runtime.lock`（裁定保留批准哈希）、`run.sh`、inventory／entrypoints 计数。
+- **不发版、不动任何在线 helper**；预存 guide／dispatch 时序 flake（r64b 候选）本单不修。
