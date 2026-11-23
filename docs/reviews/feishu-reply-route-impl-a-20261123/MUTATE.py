@@ -46,6 +46,10 @@ def reverse_locks(text):
     return text[:start]+replacement+text[end:]
 CASES.append(('M06_N4_reverse_locks','FR1-006',[(P,reverse_locks)],go('./internal/feishureply','TestFR1Journal/FR1-006-owner-Agent-lock-order')))
 
+CASES.append(('M08_latch_reset','FR1-008',[
+ ('internal/store/migrations/0083_feishu_reply_route_refs.sql',lambda text:text.split('-- app_config also has generic Console')[0])
+],go('./internal/store','TestFR1SQLiteMarkersAndConflictChecks')))
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--revision',default='HEAD')
