@@ -169,9 +169,11 @@ class OutboundQueue:
             result['audit_retention']={'maximum_events':self.MAX_AUDIT,'oldest_sequence':oldest[0],'oldest_utc_epoch':oldest[1]}
             return result
 
-    def record(self,db,row,phase,reason,delivery_id=''):
+    def record(self,db,row,phase,reason,delivery_id='',error_type=''):
         event={'source_message_id':row['source_id'],'sender_agent_id':row['sender_id'],'target_agent_id':row['target_id'],
                'attempt':row['attempts'],'phase':phase,'reason':reason,'delivery_id':delivery_id,'helper_version':__version__,'utc_epoch':self.clock()}
+        if error_type and re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]{0,63}',error_type):
+            event['error_type']=error_type
         db.execute('INSERT INTO outbound_event(source_id,ts,data) VALUES(?,?,?)',(row['source_id'],self.clock(),json.dumps(event,sort_keys=True)))
         # Diagnostic retention is bounded; business bodies and idempotency
         # fences are separate and are never evicted with these events.
@@ -214,7 +216,7 @@ class OutboundQueue:
             self.record(db,result,'unknown','outbound_confirmation_pending')
             db.commit();return result
 
-    def finish(self, request_id, owner, *, phase, reason='', delivery_id=''):
+    def finish(self, request_id, owner, *, phase, reason='', delivery_id='', error_type=''):
         if phase not in ('hub_durable_queued', 'rejected', 'unknown', 'local_queued'): raise ValueError('invalid outbound phase')
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
@@ -224,7 +226,7 @@ class OutboundQueue:
                 phase, reason = 'unknown', 'outbound_recovery_exhausted'
             delay = min(30, 2 ** min(5, row['attempts'] - 1) + secrets.randbelow(100)/100)
             db.execute("UPDATE outbound_request SET state=?,reason=?,delivery_id=?,lease_owner='',lease_until=0,next_attempt=?,body=CASE WHEN ? IN ('hub_durable_queued','rejected') THEN '' ELSE body END,meta=CASE WHEN ? IN ('hub_durable_queued','rejected') THEN '{}' ELSE meta END WHERE request_id=?", (phase, reason, delivery_id, self.clock() + delay, phase, phase, request_id))
-            self.record(db,row,phase,reason,delivery_id)
+            self.record(db,row,phase,reason,delivery_id,error_type)
             db.commit(); return True
 
     def unsupported_peer(self):

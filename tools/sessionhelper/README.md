@@ -272,6 +272,10 @@ Runtime pins: websockets15.0.1 (Python3.9+), pexpect4.9.0, ptyprocess0.7.0, cert
 
 Packaging uses `requirements-build.txt` separately after the runtime lock (the Mac build entry follows this order). PyInstaller is pinned there; its transitive build dependencies are not a full hashed build-environment lock. A native binary still requires its own reviewed build and artifact hashes. This change does not claim Mac runtime or Python3.9 execution was tested on this Linux/Python3.12 seat.
 
+### Python version compatibility
+
+The bootstrap contract stays Python 3.9+ (`run.sh` gate). `asyncio.timeout` exists only on 3.11+; helper call sites import `sessionhelper.asyncio_compat.timeout`, which re-exports `asyncio.timeout` on 3.11+ and selects a single-shot fallback (async-timeout-4.x semantics, raising `asyncio.TimeoutError`) on older interpreters. No runtime dependency was added, so existing venvs keep matching the hash lock. The outbound generic failure path preserves `reason=internal_error` plus the exception type name (`error_type`, identifier-only) into the recovery audit instead of masking it as `outbound_confirmation_unavailable`. `scripts/run-helper-simulated-py310.py` reproduces a 3.10 interpreter on newer ones by deleting `asyncio.timeout` and rebinding the helper modules to the fallback; `tests/test_asyncio_compat.py` is the regression gate (removing the compat import or the reason preservation turns it red). Separate 3.11 assumptions remain outside this contract: the dw123 immutable-root launcher verification (`update_launcher/cwd_import.py`) and the Mac desktop build entry (`deploy/macos/build-desktop-candidate.sh`); `setup.configure_mcp` still imports `tomllib` (3.11+) and is a known 3.10 setup-path gap tracked in the r64a report.
+
 
 ### Agent disk metrics: Codex daemon work directory
 

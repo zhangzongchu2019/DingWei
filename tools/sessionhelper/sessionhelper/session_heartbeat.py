@@ -14,6 +14,7 @@ import json
 import re
 import secrets
 
+from .asyncio_compat import timeout as asyncio_timeout
 from .protocol import envelope, session_addr
 
 CAPABILITY_HEADER = "X-DW-Session-Heartbeat"
@@ -114,7 +115,7 @@ class SessionHeartbeatReporter:
         frame = envelope(session_addr("workpulse", key_id), json.dumps(payload, ensure_ascii=False),
                          source_addr, {"type": REQUEST_TYPE, "nonce": nonce, "no_mirror": True})
         try:
-            async with asyncio.timeout(timeout):
+            async with asyncio_timeout(timeout):
                 await ws.send(json.dumps(frame, ensure_ascii=False))
                 return await future
         except Exception:

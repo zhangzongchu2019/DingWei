@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import sys
 from sessionhelper.app import SessionHelper
+from sessionhelper.asyncio_compat import timeout as asyncio_timeout
 from sessionhelper.config import Config
 from sessionhelper.enroll import Credential
 
@@ -27,7 +28,7 @@ async def main():
     child = None
     try:
         STEP="waiting_for_responsibility_listener"
-        async with asyncio.timeout(8):
+        async with asyncio_timeout(8):
             while not helper.ipc_bound.is_set() or not helper.outbound_receipts.recovery or not helper.outbound_receipts.recovery.get('targets_available',True) or not helper.outbound_recovery.queue.sender():
                 if connection.done(): connection.result(); raise AssertionError('connection ended')
                 await asyncio.sleep(.01)
@@ -51,7 +52,7 @@ async def main():
             rc, first = await call(*args)
             print('CLI_CALL_RESULT '+json.dumps({'rc':rc,'outcome':first.get('outcome'),'reason':first.get('reason')}),file=sys.stderr,flush=True)
             assert rc == 0 and first['request_id']=='r60-cli-stable'
-            async with asyncio.timeout(8):
+            async with asyncio_timeout(8):
                 while first['phase'] != 'hub_durable_queued':
                     await asyncio.sleep(.05)
                     rc, first = await call('--status','r60-cli-stable')
@@ -97,7 +98,7 @@ async def main():
             print('JOINT_RESULT '+json.dumps(unknown),flush=True);print('JOINT_UNKNOWN',flush=True)
             STEP='joint_status_recovery'
             assert await asyncio.to_thread(sys.stdin.readline)=='resume\n'
-            async with asyncio.timeout(18):
+            async with asyncio_timeout(18):
                 for ident in range(20,400):
                     result, recovered=await tool(ident,'dw_send_status',dict(request_id='r60-joint-stable'))
                     assert recovered['outcome']!='definitive_failure'
@@ -123,7 +124,7 @@ async def main():
             outcome=json.loads(result['result']['content'][0]['text'])
             assert outcome['outcome']=='accepted' and outcome['accepted_by'] in ('local_helper','hub')
             request_id=outcome['request_id']
-            async with asyncio.timeout(8):
+            async with asyncio_timeout(8):
                 while outcome['phase'] not in ('hub_durable_queued','rejected'):
                     await asyncio.sleep(.05)
                     query=dict(jsonrpc='2.0',id=ident+100,method='tools/call',params=dict(name='dw_send_status',arguments=dict(request_id=request_id)))

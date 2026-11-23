@@ -9,6 +9,7 @@ from types import SimpleNamespace
 import unittest
 
 from sessionhelper.desktop import DesktopAdapter
+from sessionhelper.asyncio_compat import timeout as asyncio_timeout
 from sessionhelper.app import SessionHelper
 from sessionhelper.ipc_listener import serve_ipc
 from sessionhelper import mcp_shim
@@ -39,7 +40,7 @@ class DesktopWaitTest(unittest.IsolatedAsyncioTestCase):
     def post(self,ident='fixture-message'):
         self.adapter.handle({'id':ident,'body':'synthetic question','from':'fixture-sender#LOCAL'})
     async def wait_guard(self,locked):
-        async with asyncio.timeout(2):
+        async with asyncio_timeout(2):
             while self.adapter._wait_guard.locked()!=locked:await asyncio.sleep(.01)
     async def child(self):
         env={k:v for k,v in os.environ.items() if not k.startswith(('SH_','DW_','CODEX_','CLAUDE_'))}

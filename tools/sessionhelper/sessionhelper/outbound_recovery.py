@@ -106,6 +106,7 @@ class OutboundRecovery:
         row=await asyncio.to_thread(self.queue.claim,self.owner,cap['sender_id'])
         if not row:return
         phase,reason,delivery='unknown','outbound_confirmation_unavailable',''
+        error_type=''
         try:
             meta=json.loads(row['meta']);meta.setdefault('type','agent_route')
             result=await broker.send(ws,row['target']+'#enrolled',row['body'],self.source_address(),meta,
@@ -122,6 +123,7 @@ class OutboundRecovery:
                 phase,reason='rejected',getattr(exc,'reason','outbound_rejected')
         except OutboundReceiptError as exc:
             reason=getattr(exc,'reason','outbound_confirmation_unavailable')
+            error_type=getattr(exc,'error_type','')
             # Same source ID is recovered on a negotiated generation only.
         except asyncio.CancelledError:
             # Keep the same durable unknown intent; cancellation is not rejection.
@@ -130,4 +132,4 @@ class OutboundRecovery:
             # Cancellation can race a committed Hub receipt. Unknown is honest;
             # the next writer recovers its existing receipt with the same ID.
             await asyncio.to_thread(self.queue.finish,row['request_id'],self.owner,
-                                    phase=phase,reason=reason,delivery_id=delivery)
+                                    phase=phase,reason=reason,delivery_id=delivery,error_type=error_type)
