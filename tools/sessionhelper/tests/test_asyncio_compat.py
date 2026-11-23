@@ -206,5 +206,98 @@ class RecoveryErrorTypeTest(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn('error_type', event)
 
 
+class TimeoutOwnershipProbeTest(unittest.IsolatedAsyncioTestCase):
+    """Formal cases converted from coder56 review PROBES.py (a4dc556b).
+
+    R1: an external cancellation that races our expiry must propagate as
+    CancelledError, never be swallowed into TimeoutError. R2: an outer deadline
+    whose cancellation was absorbed by an inner timeout must still surface.
+    """
+
+    async def test_deadline(self):
+        with self.assertRaises(asyncio.TimeoutError):
+            async with asyncio_compat.timeout(0.005):
+                await asyncio.sleep(2)
+
+    async def test_external_cancel_before_expiry_callback_is_not_timeout(self):
+        async def victim():
+            async with asyncio_compat.timeout(0):
+                asyncio.get_running_loop().call_soon(asyncio.current_task().cancel, 'external-owner')
+                await asyncio.sleep(2)
+        task = asyncio.create_task(victim())
+        with self.assertRaises(asyncio.CancelledError, msg='PY310_EXTERNAL_CANCEL_MUST_PROPAGATE'):
+            await task
+
+    async def test_fallback_external_cancel_race(self):
+        async def victim():
+            async with asyncio_compat.fallback_timeout(0):
+                asyncio.get_running_loop().call_soon(asyncio.current_task().cancel, 'external-owner')
+                await asyncio.sleep(2)
+        task = asyncio.create_task(victim())
+        try:
+            await task
+        except asyncio.CancelledError:
+            return
+        except asyncio.TimeoutError:
+            self.fail('PY310_FALLBACK_SWALLOWED_EXTERNAL_CANCEL')
+        self.fail('no cancellation')
+
+    async def test_nested_outer_deadline_not_swallowed(self):
+        try:
+            async with asyncio_compat.fallback_timeout(0):
+                try:
+                    async with asyncio_compat.fallback_timeout(0):
+                        await asyncio.sleep(2)
+                except asyncio.TimeoutError:
+                    pass
+        except asyncio.TimeoutError:
+            return
+        self.fail('PY310_OUTER_DEADLINE_SWALLOWED_BY_INNER')
+
+    async def test_positive_deadline_external_cancel_race(self):
+        import time
+        async def victim():
+            task = asyncio.current_task()
+            loop = asyncio.get_running_loop()
+            loop.call_later(0.01, task.cancel, 'external-owner')
+            async with asyncio_compat.timeout(0.01):
+                time.sleep(0.025)
+                await asyncio.sleep(2)
+        with self.assertRaises(asyncio.CancelledError, msg='PY310_POSITIVE_DEADLINE_EXTERNAL_CANCEL'):
+            await asyncio.create_task(victim())
+
+    async def test_early_exit_cancels_timer(self):
+        manager = asyncio_compat.fallback_timeout(0.01)
+        async with manager:
+            handle = manager._handle
+        self.assertTrue(handle.cancelled())
+        await asyncio.sleep(0.03)
+
+    async def test_exception_exit_cancels_timer(self):
+        manager = asyncio_compat.fallback_timeout(0.01)
+        with self.assertRaises(ValueError):
+            async with manager:
+                handle = manager._handle
+                raise ValueError('synthetic')
+        self.assertTrue(handle.cancelled())
+        await asyncio.sleep(0.03)
+
+    async def test_nested_inner_timeout_releases_timer(self):
+        outer = asyncio_compat.fallback_timeout(0.1)
+        inner = asyncio_compat.fallback_timeout(0.005)
+        async with outer:
+            with self.assertRaises(asyncio.TimeoutError):
+                async with inner:
+                    await asyncio.sleep(2)
+            self.assertIsNone(inner._handle)
+        self.assertIsNone(outer._handle)
+        await asyncio.sleep(0.12)
+
+    def test_runtime_selection(self):
+        if sys.version_info >= (3, 11):
+            self.assertIs(asyncio_compat.timeout, NATIVE_TIMEOUT)
+        else:
+            self.assertIs(asyncio_compat.timeout, asyncio_compat.fallback_timeout)
+
 if __name__ == '__main__':
     unittest.main()
