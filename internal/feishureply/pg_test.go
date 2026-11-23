@@ -237,14 +237,14 @@ func TestFR1Journal(t *testing.T) {
 			t.Fatalf("FR1-006 revoked outbound crossed admission %v calls=%d", e, calls)
 		}
 	})
-	t.Run("FR1-009-010-no-B-schema", func(t *testing.T) {
-		r, e := pool.QueryRow(ctx, ac, `SELECT to_regclass('np_feishu_account_observation') IS NULL`)
+	t.Run("FR1-009-010-B-schema-after-followup", func(t *testing.T) {
+		r, e := pool.QueryRow(ctx, ac, `SELECT to_regclass('np_feishu_account_observation') IS NOT NULL`)
 		if e != nil {
 			t.Fatal(e)
 		}
-		var absent bool
-		if e = r.Scan(&absent); e != nil || !absent {
-			t.Fatalf("FR1-009 B observation table introduced %v", e)
+		var present bool
+		if e = r.Scan(&present); e != nil || !present {
+			t.Fatalf("FR1-009 B observation schema missing %v", e)
 		}
 	})
 	t.Run("FR1-006-owner-Agent-lock-order-no-deadlock", func(t *testing.T) {
