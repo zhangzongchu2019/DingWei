@@ -1,7 +1,7 @@
 -- Phase 1 A: private reply routing. No identity/account observations or bodies.
 CREATE TABLE np_fr1_guard_state (
  id integer PRIMARY KEY CHECK(id=1), ever_enabled boolean NOT NULL DEFAULT false,
- fence_count bigint NOT NULL DEFAULT 0 CHECK(fence_count>=0)
+ fence_count bigint NOT NULL DEFAULT 0 CHECK(fence_count>=0), last_observed_at timestamptz
 );
 INSERT INTO np_fr1_guard_state(id) VALUES(1);
 CREATE TABLE np_fr1_send_fence (

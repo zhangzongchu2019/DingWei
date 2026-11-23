@@ -236,7 +236,7 @@ func (h *Hub) admitFeishuReply(ctx context.Context, c *sessionClient, d *model.S
 	h.mu.Lock()
 	current = h.sessionClients[c.keyID][c.sessionName] == c
 	h.mu.Unlock()
-	if !current {
+	if !current || !h.now().Before(o.ExpiresAt) {
 		return feishureply.ErrDenied
 	}
 	return nil
@@ -250,4 +250,14 @@ func rejectFR1Ingress(env model.Envelope) error {
 		}
 	}
 	return nil
+}
+
+// Maintenance belongs to the Hub lifetime, independent of capture/sticky flags
+// and joined before storage closes. Calling twice does not spawn a second loop.
+func (h *Hub) StartFeishuReplyMaintenance() {
+	c := h.FeishuReplies
+	if c == nil || c.Journal == nil {
+		return
+	}
+	h.fr1MaintenanceOnce.Do(func() { h.backgroundWork("owned", func() { c.Maintain(h.lifetime().ctx) }) })
 }

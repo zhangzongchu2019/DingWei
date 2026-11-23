@@ -397,6 +397,7 @@ func run(logger *slog.Logger) error {
 		return err
 	}
 	prefixHub.FeishuReplies = fr1
+	prefixHub.StartFeishuReplyMaintenance()
 	// Start N-6 projection only after the final identity mode has been wired.
 	// A pending notice must not be claimed while the hub is still in its legacy
 	// key-ID namespace and then marked complete before New Platform is ready.
@@ -1108,9 +1109,6 @@ func runOutboundLoopUntil(ctx context.Context, logger *slog.Logger, outbound bus
 	runOutboundLoopGuarded(ctx, logger, outbound, gateway, idle, claims, nil)
 }
 func runOutboundLoopGuarded(ctx context.Context, logger *slog.Logger, outbound bus.Queue, gateway feishu.Gateway, idle time.Duration, claims *lifecycle.Group, fr1 *feishureply.Controller) {
-	if fr1 != nil {
-		go fr1.Maintain(ctx)
-	}
 	if outbound == nil || gateway == nil {
 		return
 	}

@@ -9,3 +9,7 @@ N-4：HMAC 统一规范化最终实际载荷，准入锁排序及撤权并发属
 
 ## 状态
 outbound prepared→sending→sent／unknown，sending 不回到 prepared；同 attempt 回填 sent，未知不自动再发。reply operation pending→accepted／unconfirmed／rejected，唯一键不含可变目标与 epoch。新增状态与接口由 FR1-001、004、005、006、008 覆盖。
+
+## 实施中的安全细化
+原始凭据摘要与 stable ID 一起捕获，AMR 和 reply-to-origin 都携带；不存凭据原文。实际连接写锁内权限提交后再次核当前连接及到期时间，避免 PG 等待期间重连越过旧代栅栏。
+维护经 Hub owned 生命周期登记并在关闭库前收齐，独立于捕获／粘滞开关。PG guard_state 增加不清理的 last_observed_at：按锁取得后读时钟并前移；回拨使新准入、入站决定与清理拒绝，避免清理后因回拨重放过期事件（FR1-008）。锁序为 guard 时间观察独立提交，再 owner→Agent 短权限事务；维护从 guard→operation→intent，禁止反向持锁等待连接。

@@ -36,6 +36,25 @@ func (p *PG) CheckSchema(ctx context.Context) error {
 	}
 	return nil
 }
+
+// Clock evidence is monotonic and retained with ever_enabled, not TTL rows.
+// Read the process clock only after the row lock, avoiding concurrent-call order
+// false positives when an earlier goroutine was descheduled before taking it.
+func (p *PG) observeClockTx(ctx context.Context, tx repo.Tx) error {
+	var last sql.NullTime
+	if e := tx.QueryRow(ctx, `SELECT last_observed_at FROM np_fr1_guard_state WHERE id=1 FOR UPDATE`).Scan(&last); e != nil {
+		return e
+	}
+	now := p.now()
+	if last.Valid && now.Before(last.Time) {
+		return ErrDenied
+	}
+	_, e := tx.Exec(ctx, `UPDATE np_fr1_guard_state SET last_observed_at=$1 WHERE id=1`, now)
+	return e
+}
+func (p *PG) observeClock(ctx context.Context) error {
+	return p.pool.InTx(ctx, p.access, nil, func(tx repo.Tx) error { return p.observeClockTx(ctx, tx) })
+}
 func (p *PG) Enable(ctx context.Context) error {
 	r, e := p.pool.Exec(ctx, p.access, `UPDATE np_fr1_guard_state SET ever_enabled=true WHERE id=1`)
 	return changed(r, e)
@@ -97,6 +116,9 @@ func (p *PG) Prepare(ctx context.Context, in Intent) (Intent, error) {
 	in.ExpiresAt = in.CreatedAt.Add(24 * time.Hour)
 	e := p.pool.InTx(ctx, p.access, nil, func(tx repo.Tx) error {
 		// Serialize capacity and duplicate-source decisions, including cleanup races.
+		if e := p.observeClockTx(ctx, tx); e != nil {
+			return e
+		}
 		var ever bool
 		var count int64
 		if e := tx.QueryRow(ctx, `SELECT ever_enabled,fence_count FROM np_fr1_guard_state WHERE id=1 FOR UPDATE`).Scan(&ever, &count); e != nil {
@@ -145,6 +167,9 @@ func (p *PG) Get(ctx context.Context, id string) (Intent, error) {
 }
 func (p *PG) Begin(ctx context.Context, id, attempt string) (Intent, error) {
 	var i Intent
+	if e := p.observeClock(ctx); e != nil {
+		return i, e
+	}
 	if attempt == "" {
 		return i, ErrDenied
 	}
@@ -248,6 +273,9 @@ func (p *PG) Decide(ctx context.Context, o Operation) (Operation, error) {
 	o.State = "pending"
 	o.ExpiresAt = o.CreatedAt.Add(Retention)
 	e := p.pool.InTx(ctx, p.access, nil, func(tx repo.Tx) error {
+		if e := p.observeClockTx(ctx, tx); e != nil {
+			return e
+		}
 		_, e := tx.Exec(ctx, `INSERT INTO np_fr1_reply_operation(`+operationCols+`)VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)ON CONFLICT(bot,app,tenant,inbound_message_id)DO NOTHING`, o.ID, o.Scope.Bot, o.Scope.App, o.Scope.Tenant, o.InboundID, o.Scope.Epoch, o.IntentID, o.PrincipalLC, o.TargetAgentID, o.HMAC, o.Decision, o.State, o.DeliveryID, o.CreatedAt, o.ExpiresAt)
 		if e != nil {
 			return e
@@ -299,6 +327,9 @@ func authorizeTx(ctx context.Context, tx repo.Tx, id, owner, credential string) 
 	return nil
 }
 func (p *PG) Authorize(ctx context.Context, id, owner, credential string) error {
+	if e := p.observeClock(ctx); e != nil {
+		return e
+	}
 	return p.pool.InTx(ctx, p.access, nil, func(tx repo.Tx) error { return authorizeTx(ctx, tx, id, owner, credential) })
 }
 
@@ -309,6 +340,9 @@ func (p *PG) Cleanup(ctx context.Context, now time.Time, limit int) error {
 		return ErrDenied
 	}
 	return p.pool.InTx(ctx, p.access, nil, func(tx repo.Tx) error {
+		if e := p.observeClockTx(ctx, tx); e != nil {
+			return e
+		}
 		if _, e := tx.Exec(ctx, `DELETE FROM np_fr1_reply_operation WHERE operation_id IN(SELECT operation_id FROM np_fr1_reply_operation WHERE expires_at<=$1 ORDER BY expires_at,operation_id LIMIT $2)`, now, limit); e != nil {
 			return e
 		}

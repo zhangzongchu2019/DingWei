@@ -73,6 +73,7 @@ type ViewPageUnlockRequest struct {
 }
 
 type Hub struct {
+	fr1MaintenanceOnce   sync.Once
 	FeishuReplies        *feishureply.Controller
 	keepaliveJournal     func([]byte) bool
 	sessionJournal       func([]byte) bool
