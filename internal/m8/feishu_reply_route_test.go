@@ -350,3 +350,45 @@ func TestFR1ReplyOriginCarriesOriginalJobIdentity(t *testing.T) {
 		t.Fatalf("FR1-002 reply origin lost original job identity message=%+v captures=%d", m, len(j.prepared))
 	}
 }
+
+func TestFR1ConnectionReplacementDuringAdmission(t *testing.T) {
+	r, j := fr1HubFixture(t)
+	r.hub.mu.Lock()
+	target := r.hub.sessionClients[AgentKeyID("zzc")]["opus50ts"]
+	r.hub.mu.Unlock()
+	o := feishureply.Operation{ID: "replace-op", Scope: j.mapping.Scope, TargetAgentID: r.agID, PrincipalLC: "zzc", Decision: "hit", State: "accepted", DeliveryID: "replace-delivery", ExpiresAt: r.now.Add(time.Hour)}
+	j.ops[o.ID] = o
+	env := model.Envelope{Body: "private", Meta: map[string]any{"fr1_operation_id": o.ID}}
+	raw, _ := json.Marshal(env)
+	d := &model.SessionDelivery{ID: o.DeliveryID, FR1OperationID: o.ID, Envelope: string(raw)}
+	j.admission = func() {
+		r.hub.mu.Lock()
+		r.hub.sessionClients[target.keyID][target.sessionName] = &sessionClient{keyID: target.keyID, sessionName: target.sessionName, metricsAgentID: target.metricsAgentID}
+		r.hub.mu.Unlock()
+	}
+	e := r.hub.writeSubAgentDelivery(r.ctx, target, d, env)
+	r.hub.mu.Lock()
+	r.hub.sessionClients[target.keyID][target.sessionName] = target
+	r.hub.mu.Unlock()
+	if !errors.Is(e, feishureply.ErrDenied) {
+		t.Fatalf("FR1-006 replaced generation crossed physical boundary: %v", e)
+	}
+}
+
+func TestFR1MaintenanceOwnedAndIndependentOfFlags(t *testing.T) {
+	t.Setenv("DW_FEISHU_STICKY_ENABLED", "0")
+	h, db, ctx := newTestHub(t)
+	j := &fr1HubJournal{}
+	h.FeishuReplies = &feishureply.Controller{Journal: j, Latch: db, Enabled: false}
+	before := h.lifetime().background.Snapshot()["owned"]
+	h.StartFeishuReplyMaintenance()
+	h.StartFeishuReplyMaintenance()
+	if h.lifetime().background.Snapshot()["owned"] != before+1 {
+		t.Fatal("FR1-008 disabled maintenance missing or duplicated")
+	}
+	h.Close()
+	if h.lifetime().background.Snapshot()["owned"] != 0 {
+		t.Fatal("FR1-008 maintenance escaped Hub shutdown")
+	}
+	_ = ctx
+}

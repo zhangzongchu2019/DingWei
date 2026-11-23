@@ -247,6 +247,20 @@ func TestFR1Journal(t *testing.T) {
 			t.Fatalf("FR1-009 B observation table introduced %v", e)
 		}
 	})
+	t.Run("FR1-008-clock-rollback-fails-closed", func(t *testing.T) {
+		if e := p.observeClock(ctx); e != nil {
+			t.Fatal(e)
+		}
+		saved := now
+		now = now.Add(-time.Minute)
+		if e := p.observeClock(ctx); !errors.Is(e, ErrDenied) {
+			t.Fatalf("clock rollback admitted %v", e)
+		}
+		if _, e := p.Decide(ctx, Operation{Scope: scope, InboundID: "rollback", PrincipalLC: "owner", HMAC: "mac", Decision: "miss", CreatedAt: now}); !errors.Is(e, ErrDenied) {
+			t.Fatalf("clock rollback reply admitted %v", e)
+		}
+		now = saved
+	})
 	t.Run("FR1-008-off-cleanup-and-unmarked-source-replay", func(t *testing.T) {
 		i := prepare("source-expired")
 		c.Enabled = false
