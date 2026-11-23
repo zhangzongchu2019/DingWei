@@ -1,0 +1,9 @@
+Task status: ✓ Complete
+
+Specs to update:
+  r62-n6-failure-notice: create
+Applying changes to openspec/specs/r62-n6-failure-notice/spec.md:
+  + 5 added
+Totals: + 5, ~ 0, - 0, → 0
+Specs updated successfully.
+Change 'r62-n6-failure-notice' archived as '2026-11-23-r62-n6-failure-notice'.

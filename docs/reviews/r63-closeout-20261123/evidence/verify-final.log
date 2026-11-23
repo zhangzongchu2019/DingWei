@@ -1,0 +1,2 @@
+RECONCILE_OK changes=15 tasks=184 newly_checked=10 remaining=26 archive=4 retained=11 specs=4 exact_requirement_bodies=4
+GATES_OK canonical=0 packages=8/8 rc0 strict=56/0

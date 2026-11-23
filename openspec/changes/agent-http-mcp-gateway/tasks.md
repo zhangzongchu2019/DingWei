@@ -91,3 +91,11 @@
 - T-04：尚缺真实飞书网页登录/真实第三方 MCP SDK 对话式与自主循环互操作；由集成负责人安排真实身份与标准客户端验收。 证据边界：docs/reviews/r53-mcpgw/EVIDENCE.md @ 0fe09b9e3df85ee8b32fe08cdeec60099d2b540c。
 - T-10：尚缺真实第三方标准 MCP SDK 互操作验收；需独立 QA/业主完成后补齐交接与切换验收。现有证据明确未做此项。 证据边界：docs/reviews/r53-mcpgw/EVIDENCE.md @ 0fe09b9e3df85ee8b32fe08cdeec60099d2b540c; docs/reviews/prodops-r53-prod-closeout-20261107/RESULT.md @ 2965ace9d9d5935dae78df0a5bf58ba5222e7804。
 - T-13：缺少收件资源/subscriptions-listen 的一期取舍结论与实现；由 PM/业主定是否二期立项，若保留则另派实现及验证。 证据边界：docs/reviews/r53-mcpgw/EVIDENCE.md @ 0fe09b9e3df85ee8b32fe08cdeec60099d2b540c。
+
+
+## r63清账交接（2026-11-23）
+
+- 执行者coder56solzzc.zzc，发布源 eb1d47a6b79e6ab2f8775e26a18855d411e68fc3；当前清账commit以本分支Git为准，不自引用。
+- 完成：逐项核对本文件勾选与源对象，原已勾项保持原完成层次；本次补勾 无。证据：eb1d47a6b79e6ab2f8775e26a18855d411e68fc3:openspec/changes/agent-http-mcp-gateway/tasks.md。
+- 阻塞／未完成：T-04/T-10真实标准客户端完整互操作及外端收取/自主循环尚缺闭环；T-13 subscriptions/listen取舍待PM。后续完整身份设计不等于本任务验收。
+- 下一步：保留本change，按上述责任补证后复核，不归档。

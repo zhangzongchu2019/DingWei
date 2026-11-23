@@ -7,7 +7,7 @@
 - [x] T-05 设计 extseat PostgreSQL 的本地 dead＋本库 notice 或 bridge outbox 原子路径；按 sender inbox 所在库选择本地 notice 或跨库 receipt，不跨 PG/SQLite 声称原子提交。
 - [x] T-06 补全 reason 矩阵、通知固定文案、ACK v1/ACK v2/legacy helper/安全 notice consumer/外部 seat 兼容表、回环和回退条款；不得用 ACK v1 raw queue_full reason 绕过 N-1b 协商门。
 - [x] T-07 对本 change 执行 OpenSpec 1.16.0 `openspec validate r62-n6-failure-notice --strict`；初稿 2026-11-18 UTC 与本次补正 2026-11-19T04:42Z 均 rc=0，输出：`Change 'r62-n6-failure-notice' is valid`。
-- [ ] T-08 coder56 对设计与终态 reason 穷尽表独立复核；未获实现派单前不改产品代码。
+- [x] T-08 coder56 对设计与终态 reason 穷尽表独立复核；未获实现派单前不改产品代码。
 - [x] Review R1：区分外部→内部投影前 PG outbox dead、内部→外部 extseat inbox dead，以及投影后 Hub SQLite dead；分别定义本库 outbox、对端 idempotency receipt 与仅在 receipt 后本地确认。
 - [x] Review R2：提供仅按有效稳定 token/seat/principal 读取自身 system notice 的独立面；失效 AG 不重建，seat/token/principal 撤销时不转投同名 seat；对齐 EXTSEAT-AMEND `eb194143` 的显式绑定与无受理不发通知。
 - [x] Review R2-58：限定失效 AG 对业务授权的影响范围；保留有效普通组的新 Send，同时禁止旧显式 AG 绑定 delivery 借普通组重授权或改路由。
@@ -35,3 +35,12 @@
 - 2026-11-20 · togpt60lunazzc.zzc · REWORK 4E78 修复核对：确认 A-2/B-3/B-4 的实现已在分支提交 7105e2f5，回归覆盖提交 c111629b 与 b2a98e0f；本会话针对性运行 A-2 测试 rc=0、B-3/B-4 四测 rc=0。当前检查点记录为 b2a98e0f；全量 canonical、store count3、cmd/workpulse、m8 五轮尚待在最终冻结 tip 串行完成。下一步运行并记录全量门，门通过后冻结并报远端坐标。
 - 2026-11-20 · togpt60lunazzc.zzc · 在产品源 c60e0eaa 完成全门：canonical/store count3/cmd-workpulse 均 rc=0；m8 Z-3 五轮四轮 rc=0，第五轮唯一中断为既有允许格 `TestNewSessionNameNotifiesFeishuOnceAndReconnectFlappingStaySilent` 的 `interrupted (9)`，符合 4/5 窄例外，不做择优或单测覆盖。原始日志位于 `/tmp/n6-gates-c60e0eaa`。A-2/B-3/B-4 定向回归均 rc=0。helper PID 1/7/8 均未含 `SH_SESSION_FULL`、`SH_SUB_AGENTS_V1`。下一步提交本交接记录，报告测试源锚、日志和远端坐标；N-4 仍排在 N-6 后。
 - 2026-11-20 · togpt60lunazzc.zzc · Z-3 中断复核登记：按组长校正使用 N-6 与 main 的 merge-base `444643076f5933c4657535f8b5f0e2511c16b4e4`，不再把含 N-6 前序提交的 `2937a500` 当基线。指定用例 30 次在 c60 为 30 PASS/0 FAIL、在 merge-base 为 28 PASS/2 FAIL；两次基线红均是 `hub_test.go:3741 interrupted (9)`。原五轮第 5 轮 c60 亦仅此同一中断；全包第 6、7 轮 c60 分别 rc=0。错误是 SQLite interruption，不是等待超时或 got/want 断言。`hub_test.go` 测试与 `HandleSessionWS`、`SQLite.ListSessionEndpoints` 函数体在两锚一致；原始输出摘录已经 send.py 回传组长。保留此前 2937a500 对照为过期基线读数，不与新对照混算；最终冻结由组长裁定。
+
+
+## r63清账交接（2026-11-23）
+
+- 执行者coder56solzzc.zzc，发布源 eb1d47a6b79e6ab2f8775e26a18855d411e68fc3；当前清账commit以本分支Git为准，不自引用。
+- 完成：逐项核对本文件勾选与源对象，原已勾项保持原完成层次；本次补勾 T-08。证据：docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md @ 132e723fc53a0a0b2d5037d07552614fe6c142f1；docs/reviews/r63-n6-impl/B6/REPORT.md @ eb1d47a6b79e6ab2f8775e26a18855d411e68fc3；docs/reviews/r63-integration-20261120/REPORT.md @ 765a18bcc79caa8ee26081a86257796ccc310f3d。
+- 阻塞／未完成：本变更原任务已全勾；不把归档当作新功能独立验收。
+- 后续发现：reply_to_origin漏带稳定源身份应入r64缺陷，见本轮报告N6评估；T-08为设计独立复核本身，132e723f已完成，不把后续缺陷倒写为该复核从未发生。设计中的广义bridge/安全consumer等条目保留原完成层次，归档不声称每一设计能力全已部署。
+- 下一步：按runbook归档并同步主规格Purpose/context；组长做main/镜像后续步骤。

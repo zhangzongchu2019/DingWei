@@ -144,3 +144,11 @@ strict规划通过不代表实现/业务验收/发布完成；不archive、不�
 ### S-HLC-S011-ACCEPTANCE 交接（2026-11-08）
 - T-10：已完成并勾选。基于 `opus50tc2k/r55-integration` `7b123ca4a51fdde77a417d3ce7f03d01235d23ca` 独立执行本地隔离矩阵；停机至ready、20个假helper、SSE、普通WS及显式mux resync均满足冻结上限。mux自动格仍如实记录gap及2条缺失，按HLC-008和裁定 `3f698b77d848` 属既定设计，不作为此项的失败条件。证据：`docs/reviews/hlc-s011-acceptance/RESULT.md` 与同目录 `raw/`。
 - T-11：未完成、保持未勾。S011独立验收已完成，但本任务不包括全量交付门、预发/生产GO及业主批准；由组长安排后续结项及GO。
+
+
+## r63清账交接（2026-11-23）
+
+- 执行者coder56solzzc.zzc，发布源 eb1d47a6b79e6ab2f8775e26a18855d411e68fc3；当前清账commit以本分支Git为准，不自引用。
+- 完成：逐项核对本文件勾选与源对象，原已勾项保持原完成层次；本次补勾 无。证据：eb1d47a6b79e6ab2f8775e26a18855d411e68fc3:openspec/changes/hub-graceful-shutdown/tasks.md。
+- 阻塞／未完成：T-11剩S011独立QA验收与回写，既有上线不代替该专门证据。
+- 下一步：保留本change，按上述责任补证后复核，不归档。

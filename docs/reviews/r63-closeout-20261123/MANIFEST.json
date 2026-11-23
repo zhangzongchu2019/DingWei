@@ -1,0 +1,3093 @@
+{
+  "base": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+  "rows": [
+    {
+      "change": "agent-http-mcp-gateway",
+      "task": "T-01",
+      "baseline_line": 3,
+      "description": "T-01 复核最小基线与Hub影响清单：r51 f7f31fca；身份、名称、在线、授权、np_group/np_agent、投递及ACK；未核实处保留标记。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/agent-http-mcp-gateway/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "agent-http-mcp-gateway",
+      "task": "T-02",
+      "baseline_line": 4,
+      "description": "T-02 同步业主㊹、补1～补6裁定：扫码＋tenant_key、归属名/稳定键、AG序号、组合名、既定传输参数、Hub改造、Console、14天/3天滑动周期；原等待业主六选项已替换；补5按无状态MCP、ACK重投和可选订阅/私有WSS分期同步。PM-GW-01仅轮询不续AG已由业主确认（㊹-补6），此项已完成。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/agent-http-mcp-gateway/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "agent-http-mcp-gateway",
+      "task": "T-03",
+      "baseline_line": 5,
+      "description": "T-03 完成替代管理员预建的扫码身份、标准OAuth、自动双成员AG、持久命名/续期/吊销/解散设计；这是文档完成，不代表产品实现。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/agent-http-mcp-gateway/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "agent-http-mcp-gateway",
+      "task": "T-04",
+      "baseline_line": 6,
+      "description": "T-04 实现飞书网页扫码、本团队tenant校验、稳定主体、OAuth metadata/CIMD与2026-07-28无状态MCP：server/discover、每请求_meta/头/resultType及四工具，验证对话式/自主循环互操作，不依赖initialize/Mcp-Session-Id。 【乙；交接：尚缺真实飞书网页登录/真实第三方 MCP SDK 对话式与自主循环互操作；由集成负责人安排真实身份与标准客户端验收。2026-11-09 r56.2（0de00bc45）现网补证：业主真实飞书网页登录与授权通过，Codex 桌面版（真实第三方 MCP 客户端）发出消息、目标 ts3opus55.zzc 收到（rulings ㊿-补36 19385acb）；仍缺：外部端收取回复的实证（prodops 只读取证 75a63db34bcf 待交）与自主循环互操作。业主另令走完整身份（乙，external-agent-full-identity，㊿-补38 cabde8a5）。】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/agent-http-mcp-gateway/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "agent-http-mcp-gateway",
+      "task": "T-05",
+      "baseline_line": 7,
+      "description": "T-05 实现同权REST四操作，scope/audience、Origin和身份隔离；不增加执行/管理权限。 【甲；证据：docs/reviews/r53-mcpgw/EVIDENCE.md @ 0fe09b9e3df85ee8b32fe08cdeec60099d2b540c】",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/agent-http-mcp-gateway/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "agent-http-mcp-gateway",
+      "task": "T-06",
+      "baseline_line": 8,
+      "description": "T-06 实现持久AG sequence、external命名和全名适配、双成员事务、普通路由/AMR、session_delivery及HTTP ACK v2适配；断流新RPC请求重取未ACK、按稳定delivery去重与发送幂等，不用SSE续传；保留helper/driver回归。 【甲；证据：docs/reviews/r53-extseat/EVIDENCE.md; docs/reviews/r53-mcpgw/EVIDENCE.md @ 0fe09b9e3df85ee8b32fe08cdeec60099d2b540c】",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/agent-http-mcp-gateway/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "agent-http-mcp-gateway",
+      "task": "T-07",
+      "baseline_line": 9,
+      "description": "T-07 实现令牌14天持久滑动续期、90秒在线、AG3天生命周期、启动补扫与分批清理、两侧outbox通知/在途结算、消息24小时到期、限流/审计/吊销中断；实施前冻结节流/跨库方案。 【甲；证据：docs/reviews/r53-extseat/EVIDENCE.md; docs/reviews/r53-tempgroup/EVIDENCE.md @ 0fe09b9e3df85ee8b32fe08cdeec60099d2b540c】",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/agent-http-mcp-gateway/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "agent-http-mcp-gateway",
+      "task": "T-08",
+      "baseline_line": 10,
+      "description": "T-08 安全与功能矩阵：本租户/他租户/缺tenant，英文/拼音/同名不同主体，多目标AG并发/重启唯一号，非法短名，14天/3天/90秒/24小时边界，吊销并发、回拨、持久写失败、ACK/队列、OAuth/REST等价、仅轮询不续组（已定，㊹-补6）、原helper回归。 【甲；证据：docs/reviews/r53-extseat/EVIDENCE.md; docs/reviews/r53-mcpgw/EVIDENCE.md; docs/reviews/r53-tempgroup/EVIDENCE.md @ 0fe09b9e3df85ee8b32fe08cdeec60099d2b540c】",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/agent-http-mcp-gateway/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "agent-http-mcp-gateway",
+      "task": "T-09",
+      "baseline_line": 11,
+      "description": "T-09 逐项语义变异：删tenant/编组检查、按显示名合并、序号非持久、非法短名放行、删除续期持久写（重启提前失效）、轮询错误续组、删除吊销/Origin/ACK绑定/等待上限/过期栅栏、扩任一面权限；每刀由对应原判据杀死。 【甲；证据：docs/reviews/r53-mcpgw/EVIDENCE.md (十刀); docs/reviews/r53-extseat/EVIDENCE.md (十一刀); docs/reviews/r53-tempgroup/EVIDENCE.md (四刀) @ 0fe09b9e3df85ee8b32fe08cdeec60099d2b540c】",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/agent-http-mcp-gateway/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "agent-http-mcp-gateway",
+      "task": "T-10",
+      "baseline_line": 12,
+      "description": "T-10 后续实现跑构建/相关race/strict与标准MCP互操作，完成迁移/备份sequence/回滚方案，另行独立验收和发布；本次文档门原文见validation/。 【乙；交接：尚缺真实第三方标准 MCP SDK 互操作验收；需独立 QA/业主完成后补齐交接与切换验收。现有证据明确未做此项。】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/agent-http-mcp-gateway/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "agent-http-mcp-gateway",
+      "task": "T-11",
+      "baseline_line": 13,
+      "description": "T-11 实现Console Agents下相关AG侧栏与属性页；显示两成员、创建者归属名、创建/最后使用/预计解散，相关主人或平台管理员现核＋二次确认＋审计解散；服务端相关过滤不以创建者/管理员侧栏豁免替代。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/agent-http-mcp-gateway/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "agent-http-mcp-gateway",
+      "task": "T-12",
+      "baseline_line": 14,
+      "description": "T-12 Console两渠道浏览器回归：别人AG不出现、属性完整、双方主人/管理员可解散、无关人拒绝、取消无写、到期竞态/通知；新增套件登记统一runner，去掉只列相关过滤→别人AG出现用例必须红，删服务端解散权限亦须红。 【甲；证据：docs/reviews/r53-tempgroup-offstate/raw/browser-receipt.md; docs/reviews/r53-tempgroup-ui/EVIDENCE.md @ 0fe09b9e3df85ee8b32fe08cdeec60099d2b540c】",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/agent-http-mcp-gateway/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "agent-http-mcp-gateway",
+      "task": "T-13",
+      "baseline_line": 15,
+      "description": "T-13 评估可选本人收件资源＋subscriptions/listen通知：权限隔离、通知不充ACK、断流主动收件；无订阅客户端保留25秒轮询。二期私有WSS仅在必要时另立项，若一期通知足够可不做；开发前再核定稿/SDK状态。 【乙；交接：缺少收件资源/subscriptions-listen 的一期取舍结论与实现；由 PM/业主定是否二期立项，若保留则另派实现及验证。】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/agent-http-mcp-gateway/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "agent-http-mcp-gateway",
+      "task": "T-14",
+      "baseline_line": 17,
+      "description": "T-14 S-R53-TEMPGROUP-OFFSTATE：服务端注入只读开关，关闭态零请求/零控制台错误/无可见临时编组区块；原Console与开态回归、单刀变异及整包/全浏览器/canonical门。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/agent-http-mcp-gateway/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "c5-delivery-archive",
+      "task": "T-01",
+      "baseline_line": 3,
+      "description": "T-01 短设计：proposal／design／specs（c5-delivery-archive 能力最小基线＋context）／tasks；基线 5248e813 实读状态机、消费方审计、状态栏机制、迁移号；openspec strict rc0。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/c5-delivery-archive/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/c5-delivery-archive/REPORT.md",
+          "5092f66f5ac7ab8b7bec2fb5f4fdf5b5b1933d13"
+        ],
+        [
+          "docs/reviews/c5-7cea-review-20261120/REPORT.md",
+          "a0e7591f43ab027b498a4c1ef1eba084f5b30d85"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "c5-delivery-archive",
+      "task": "T-02",
+      "baseline_line": 4,
+      "description": "T-02 与组长对口径：PM01 认可＋N1、PM02 接受、PM03 应用库 0078 确认（辨库）、PM04 改裁 CLI 为主（15:08:40Z）；PM05 已裁甲（15:27:06Z：本轮 Hub 驱动取源一 confirmed ts 服务端复核、少数手工席源二偏差认可、观测表不做）；PM01～05 全部已裁，待组长单独冻结本片定实现期限（与 DEDUP-A 不互阻）。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/c5-delivery-archive/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/c5-delivery-archive/REPORT.md",
+          "5092f66f5ac7ab8b7bec2fb5f4fdf5b5b1933d13"
+        ],
+        [
+          "docs/reviews/c5-7cea-review-20261120/REPORT.md",
+          "a0e7591f43ab027b498a4c1ef1eba084f5b30d85"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "c5-delivery-archive",
+      "task": "T-03",
+      "baseline_line": 5,
+      "description": "T-03 应用库 0082_c5_delivery_archive.sql 迁移＋schema_migrations 账本断言（辨库：history 库 0078_history_provenance 不动）＋model 字段＋store 归档工具（dry-run／apply／归档集查询）（C5A-001／002／007）。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/c5-delivery-archive/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/c5-delivery-archive/REPORT.md",
+          "5092f66f5ac7ab8b7bec2fb5f4fdf5b5b1933d13"
+        ],
+        [
+          "docs/reviews/c5-7cea-review-20261120/REPORT.md",
+          "a0e7591f43ab027b498a4c1ef1eba084f5b30d85"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "c5-delivery-archive",
+      "task": "T-04",
+      "baseline_line": 6,
+      "description": "T-04 workpulse delivery-archive CLI 子命令（--operator／--seat／--cutoff／--source／--expected-total／--apply；分发照 main.go:87 helper-update-register 先例；config.LoadBootstrap→OpenSQLite WAL＋busy_timeout→Migrate；≤500 行分批短事务；审计 WriteAudit action=delivery_archive_applied）；Console 面板留后续片（C5A-002）。",
+      "before": false,
+      "after": true,
+      "source_path": "openspec/changes/c5-delivery-archive/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/c5-delivery-archive/REPORT.md",
+          "5092f66f5ac7ab8b7bec2fb5f4fdf5b5b1933d13"
+        ],
+        [
+          "docs/reviews/c5-7cea-review-20261120/REPORT.md",
+          "a0e7591f43ab027b498a4c1ef1eba084f5b30d85"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "c5-delivery-archive",
+      "task": "T-04a",
+      "baseline_line": 7,
+      "description": "T-04a N1：N-6 不通知类对接说明（design §2，组长转 togpt60 落分类表）＋G15／K10 钉值格（DeliveryFailureReasonAllowed 不含 archived_pre_upgrade；N-6 合入后扩其分类表／outbox，r63 集成门项）（C5A-003／S017）。",
+      "before": false,
+      "after": true,
+      "source_path": "openspec/changes/c5-delivery-archive/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/c5-delivery-archive/REPORT.md",
+          "5092f66f5ac7ab8b7bec2fb5f4fdf5b5b1933d13"
+        ],
+        [
+          "docs/reviews/c5-7cea-review-20261120/REPORT.md",
+          "a0e7591f43ab027b498a4c1ef1eba084f5b30d85"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "c5-delivery-archive",
+      "task": "T-05",
+      "baseline_line": 8,
+      "description": "T-05 inbox_lag 转发扣减＋map 过滤＋deliveryStatusForSender archived phase（C5A-003）。",
+      "before": false,
+      "after": true,
+      "source_path": "openspec/changes/c5-delivery-archive/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/c5-delivery-archive/REPORT.md",
+          "5092f66f5ac7ab8b7bec2fb5f4fdf5b5b1933d13"
+        ],
+        [
+          "docs/reviews/c5-7cea-review-20261120/REPORT.md",
+          "a0e7591f43ab027b498a4c1ef1eba084f5b30d85"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "c5-delivery-archive",
+      "task": "T-06",
+      "baseline_line": 9,
+      "description": "T-06 回放出口改写＋渲染器 archived 标签／unknown 排除／看门狗 untrack＋新浏览器套件与 runner 登记（C5A-004／005）；md-render-core 若改照 sha 回写流程。",
+      "before": false,
+      "after": true,
+      "source_path": "openspec/changes/c5-delivery-archive/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/c5-delivery-archive/REPORT.md",
+          "5092f66f5ac7ab8b7bec2fb5f4fdf5b5b1933d13"
+        ],
+        [
+          "docs/reviews/c5-7cea-review-20261120/REPORT.md",
+          "a0e7591f43ab027b498a4c1ef1eba084f5b30d85"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "c5-delivery-archive",
+      "task": "T-07",
+      "baseline_line": 10,
+      "description": "T-07 格 G1～G15（含旧 SQL 兼容格、浏览器刷新重连格、升级资格门与来源复核格、G15 N-6 不通知类钉值；G14／K9 本片不执行（PM05 裁甲、观测表不做））。",
+      "before": false,
+      "after": true,
+      "source_path": "openspec/changes/c5-delivery-archive/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/c5-delivery-archive/REPORT.md",
+          "5092f66f5ac7ab8b7bec2fb5f4fdf5b5b1933d13"
+        ],
+        [
+          "docs/reviews/c5-7cea-review-20261120/REPORT.md",
+          "a0e7591f43ab027b498a4c1ef1eba084f5b30d85"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "c5-delivery-archive",
+      "task": "T-08",
+      "baseline_line": 11,
+      "description": "T-08 刀 K1～K12（K9 不执行）：编译 0／业务红／还原绿，逐把原日志（K1 删范围条件必红为派单必核；K7 删 operator 必填、K8 删资格门、K10 allowlist 误含 archived_pre_upgrade 必红；K11／K12 钉迁移器 legacy 标志根因修复；丙若并入加 K9）。",
+      "before": false,
+      "after": true,
+      "source_path": "openspec/changes/c5-delivery-archive/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/c5-delivery-archive/REPORT.md",
+          "5092f66f5ac7ab8b7bec2fb5f4fdf5b5b1933d13"
+        ],
+        [
+          "docs/reviews/c5-7cea-review-20261120/REPORT.md",
+          "a0e7591f43ab027b498a4c1ef1eba084f5b30d85"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "c5-delivery-archive",
+      "task": "T-09",
+      "baseline_line": 12,
+      "description": "T-09 门：m8 全包 -count=1 落文件、全量浏览器 runner、run-build-tests、openspec strict、focused race、迁移账本；负载限额按组长令。",
+      "before": false,
+      "after": true,
+      "source_path": "openspec/changes/c5-delivery-archive/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/c5-delivery-archive/REPORT.md",
+          "5092f66f5ac7ab8b7bec2fb5f4fdf5b5b1933d13"
+        ],
+        [
+          "docs/reviews/c5-7cea-review-20261120/REPORT.md",
+          "a0e7591f43ab027b498a4c1ef1eba084f5b30d85"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "c5-delivery-archive",
+      "task": "T-10",
+      "baseline_line": 13,
+      "description": "T-10 REPORT＋SHA256SUMS＋VERIFY＋回退手册（含披露：helper 自报事实、256 截断下界、回退显示降级〔PM02 接受，写进手册〕、回放触点、N-6 不通知类对接、cutoff 读法与 PM05 裁定〔甲〕）；交件报分支＋tip＋门读数，组长终审。",
+      "before": false,
+      "after": true,
+      "source_path": "openspec/changes/c5-delivery-archive/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/c5-delivery-archive/REPORT.md",
+          "5092f66f5ac7ab8b7bec2fb5f4fdf5b5b1933d13"
+        ],
+        [
+          "docs/reviews/c5-7cea-review-20261120/REPORT.md",
+          "a0e7591f43ab027b498a4c1ef1eba084f5b30d85"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "c5-delivery-archive",
+      "task": "T-11",
+      "baseline_line": 14,
+      "description": "T-11 C5-C1 修订（复核 259907cb 阻断＋组长 11:5xZ 令＋13:0xZ 补两点）：整表取候选（按席范围，不做 TEXT 时间比较）＋Go time.Parse 纳秒精确判（候选/apply 同函数、事务内复判）；不可解析行 fail-closed＋计数单列 dry-run/审计；永久格 NanosecondPrecision／TimeOrderingAndBatchLimit／MalformedTimestampFailClosed＋CLI Unparseable 格＋K13 刀；本片其余 TEXT 时间比较自查、全仓同类登记候选；聚焦门＋全新克隆 VERIFY；最终长门留复核方新锚。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/c5-delivery-archive/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/c5-delivery-archive/REPORT.md",
+          "5092f66f5ac7ab8b7bec2fb5f4fdf5b5b1933d13"
+        ],
+        [
+          "docs/reviews/c5-7cea-review-20261120/REPORT.md",
+          "a0e7591f43ab027b498a4c1ef1eba084f5b30d85"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "extseat-dedup-a",
+      "task": "T-01",
+      "baseline_line": 3,
+      "description": "T-01 短设计：proposal／design／specs（extseat-dedup 能力最小基线＋context）／tasks，openspec strict rc0；基线 5248e813 实读迁移号与代码坐标。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/extseat-dedup-a/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/dedup-f4-425-review-20261120/REPORT.md",
+          "d0e91d88427a7ebe2787b8dc989dbe33d5234a28"
+        ],
+        [
+          "docs/reviews/extseat-dedup-a/REPORT.md",
+          "425c85b51e92e57c67ea8a398e23d6a008f48a35"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "extseat-dedup-a",
+      "task": "T-01a",
+      "baseline_line": 4,
+      "description": "T-01a R1 补充（初审必补）：design.md §11 多客户端场景甲／乙行为对照、丙案（多活令牌＋cap＋最旧淘汰＋审计）改动量与安全面、建议与授权页提示文案；proposal PM01／PM04 记裁定、PM03 待 R1、新增 PM05。期限 2026-11-19T20:00:00Z。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/extseat-dedup-a/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/dedup-f4-425-review-20261120/REPORT.md",
+          "d0e91d88427a7ebe2787b8dc989dbe33d5234a28"
+        ],
+        [
+          "docs/reviews/extseat-dedup-a/REPORT.md",
+          "425c85b51e92e57c67ea8a398e23d6a008f48a35"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "extseat-dedup-a",
+      "task": "T-02",
+      "baseline_line": 5,
+      "description": "T-02 组长＋coder56 复核设计：PM01 甲／PM04 0116 已裁；PM03 关闭、PM05 暂裁丙（14:49:11Z）；PM02 会审已结论有条件接受（b1f285db，组长 15:37:46Z 并入：条件＋令牌面①～④丙改写＋必补格1～5 入 design §5／§9）；组长已于 2026-11-19T16:10:27Z 冻结 09cabc5d4 并下实现令（业主若改甲按 design §4 单一决策点小改切换）。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/extseat-dedup-a/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/dedup-f4-425-review-20261120/REPORT.md",
+          "d0e91d88427a7ebe2787b8dc989dbe33d5234a28"
+        ],
+        [
+          "docs/reviews/extseat-dedup-a/REPORT.md",
+          "425c85b51e92e57c67ea8a398e23d6a008f48a35"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "extseat-dedup-a",
+      "task": "T-03",
+      "baseline_line": 6,
+      "description": "T-03 实现配对自动去重：issueToken 候选查询＋Reusable 判定＋复用行 effects＋审计 extseat.dedup_reused（ESD-001／002／007）。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/extseat-dedup-a/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/dedup-f4-425-review-20261120/REPORT.md",
+          "d0e91d88427a7ebe2787b8dc989dbe33d5234a28"
+        ],
+        [
+          "docs/reviews/extseat-dedup-a/REPORT.md",
+          "425c85b51e92e57c67ea8a398e23d6a008f48a35"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "extseat-dedup-a",
+      "task": "T-04",
+      "baseline_line": 7,
+      "description": "T-04 按 PM02 会审实现无配对键；按暂裁丙实现三路共用复用令牌策略 helper（不抬代际＋cap N＝4 常量钉值不进 env＋最旧淘汰＋签发／淘汰审计＋client_id 传参；与代际抬升同一决策点可切甲）＋授权页丙版文案含单收件箱附注「谁先取谁处理」＋会审条件（三入口同 cap＋最旧淘汰判断、事务失败零吊销、并发／锁等待 cap 不超限不重复淘汰、交接明写接管行为）（ESD-003／004）；签发事务交点：applyReuseTokenPolicy 先、LIVE-TARGETS 只读策略复核后，任一失败整体回滚（组长 15:56:56Z 约定，design §4／G24）。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/extseat-dedup-a/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/dedup-f4-425-review-20261120/REPORT.md",
+          "d0e91d88427a7ebe2787b8dc989dbe33d5234a28"
+        ],
+        [
+          "docs/reviews/extseat-dedup-a/REPORT.md",
+          "425c85b51e92e57c67ea8a398e23d6a008f48a35"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "extseat-dedup-a",
+      "task": "T-05",
+      "baseline_line": 8,
+      "description": "T-05 0116 索引迁移＋账本断言同步（domains_test／migrate_test／consent_test）（ESD-006）。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/extseat-dedup-a/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/dedup-f4-425-review-20261120/REPORT.md",
+          "d0e91d88427a7ebe2787b8dc989dbe33d5234a28"
+        ],
+        [
+          "docs/reviews/extseat-dedup-a/REPORT.md",
+          "425c85b51e92e57c67ea8a398e23d6a008f48a35"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "extseat-dedup-a",
+      "task": "T-06",
+      "baseline_line": 9,
+      "description": "T-06 回归格 G1～G24（真 PG，G1／G12 多活＋cap 断言、G16 常量钉值、G19～G23 会审必补格1～5 映射、G10 含无配对并发、G24 策略复核失败回滚淘汰〔LIVE-TARGETS 钩子合入前用模拟桩〕）＋GROUPS／COPY 冻结格复核（ESD 各 Scenario 含 S015／S016）。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/extseat-dedup-a/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/dedup-f4-425-review-20261120/REPORT.md",
+          "d0e91d88427a7ebe2787b8dc989dbe33d5234a28"
+        ],
+        [
+          "docs/reviews/extseat-dedup-a/REPORT.md",
+          "425c85b51e92e57c67ea8a398e23d6a008f48a35"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "extseat-dedup-a",
+      "task": "T-07",
+      "baseline_line": 10,
+      "description": "T-07 刀 K1～K14（含会审刀 K11～K14）：编译 0／业务红／还原绿，逐把原日志（K2 丙语义「删 cap 计数」）。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/extseat-dedup-a/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/dedup-f4-425-review-20261120/REPORT.md",
+          "d0e91d88427a7ebe2787b8dc989dbe33d5234a28"
+        ],
+        [
+          "docs/reviews/extseat-dedup-a/REPORT.md",
+          "425c85b51e92e57c67ea8a398e23d6a008f48a35"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "extseat-dedup-a",
+      "task": "T-08",
+      "baseline_line": 11,
+      "description": "T-08 门：canonical 双 profile、聚焦四包真 PG strict 三遍（extseat/tempgroup/extshared/identity，SKIP=0）、迁移三遍、focused race（DATA RACE 0）、openspec strict（change rc0／--all 51/0）、m8 门（组长 22:37:52Z 裁定改同窗配对对照 m8p：B=5248e813／C=eebc1ffef 交替×5、四格分析器、候选名单外/非 interrupted FAIL=0 且候选全绿 4≥基线全绿 3−1 ⇒ PASS；m8/m8b/m8c 三组保留不删不拼；前提③internal/m8 非测试 diff 空）、浏览器全量 runner 56/56 rc0、build.sh --test-only r3（静态闸过、helper claude rc0／codex rc1 唯一 guide_staging 继承抖 S-HELPER-FLAKE-2）；负载限额按组长令。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/extseat-dedup-a/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/dedup-f4-425-review-20261120/REPORT.md",
+          "d0e91d88427a7ebe2787b8dc989dbe33d5234a28"
+        ],
+        [
+          "docs/reviews/extseat-dedup-a/REPORT.md",
+          "425c85b51e92e57c67ea8a398e23d6a008f48a35"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "extseat-dedup-a",
+      "task": "T-09",
+      "baseline_line": 12,
+      "description": "T-09 REPORT＋SHA256SUMS＋VERIFY（含披露：自动短名事实、DCR 假设 A1、存量残余、回退行为、开户键语义变化不冒称 GROUPS 合同未变；交接与发版说明明写「同席位多客户端共享收件箱、谁先取谁处理」接管行为——会审条件④；死锁既有结论＋S-EXTSEAT-LOCK-ORDER 输入；helper 继承抖；cmd/workpulse 账本钉值基线继承缺口）。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/extseat-dedup-a/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/dedup-f4-425-review-20261120/REPORT.md",
+          "d0e91d88427a7ebe2787b8dc989dbe33d5234a28"
+        ],
+        [
+          "docs/reviews/extseat-dedup-a/REPORT.md",
+          "425c85b51e92e57c67ea8a398e23d6a008f48a35"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "extseat-dedup-a",
+      "task": "T-10",
+      "baseline_line": 13,
+      "description": "T-10 交件报分支＋tip＋门读数，组长终审（复核 coder56；S-C5-ARCHIVE 短设计已交见 T-11；PM05 业主模型只读评估另件 docs/reviews/extseat-dedup-a-pm05/）。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/extseat-dedup-a/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/dedup-f4-425-review-20261120/REPORT.md",
+          "d0e91d88427a7ebe2787b8dc989dbe33d5234a28"
+        ],
+        [
+          "docs/reviews/extseat-dedup-a/REPORT.md",
+          "425c85b51e92e57c67ea8a398e23d6a008f48a35"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "extseat-dedup-a",
+      "task": "T-11",
+      "baseline_line": 14,
+      "description": "T-11 S-C5-ARCHIVE 短设计已交：分支 qwen38mvb4/c5-archive（组长 80710466f608／14:44:07Z 确认）基 5248e813，设计 ca5a37fa＋cutoff 读法补充 5c1ee40e（design §4.1：资格门 session_endpoint.version＝0.2.3.41、源一审计 confirmed ts／源二宿主连接日志，PM05 待裁），在 2026-11-20T04:00Z 期限前；其 PM01～05 已全部已裁（PM05 甲 15:27:06Z，tip 0f7bea51c 已报 f4dfd85ac59b），待组长单独冻结。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/extseat-dedup-a/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/dedup-f4-425-review-20261120/REPORT.md",
+          "d0e91d88427a7ebe2787b8dc989dbe33d5234a28"
+        ],
+        [
+          "docs/reviews/extseat-dedup-a/REPORT.md",
+          "425c85b51e92e57c67ea8a398e23d6a008f48a35"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "extseat-dedup-a",
+      "task": "T-12",
+      "baseline_line": 16,
+      "description": "T-12 切甲 rework（2026-11-20，coder56 复核 17e71384 REWORK F1／F2＋组长切甲令）：F1 applyReuseTokenPolicy 三路代际＋1 单有效（MaxLiveTokensPerSeat 退役）；F2 主体锁／候选行锁后重采样判定钟；G1／G12／G15／G16／G18／G21／G22／G24 甲改写＋常驻评审格六枚（移植 17e71384 探针）；K2／K8／K9 换甲刀、K12 代际移出事务；ESD-003 甲版＋ESD-S022＋design §12；聚焦 extseat PG strict count3＋逐刀，长门交 coder56 终审一次跑。",
+      "before": false,
+      "after": true,
+      "source_path": "openspec/changes/extseat-dedup-a/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/dedup-f4-425-review-20261120/REPORT.md",
+          "d0e91d88427a7ebe2787b8dc989dbe33d5234a28"
+        ],
+        [
+          "docs/reviews/extseat-dedup-a/REPORT.md",
+          "425c85b51e92e57c67ea8a398e23d6a008f48a35"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "extseat-dedup-a",
+      "task": "T-13",
+      "baseline_line": 17,
+      "description": "T-13 F3 返工（2026-11-20，coder56 CHECKPOINT-F3 009118fe＋组长 07:5xZ 两点补充）：席位行锁后新语句 FOR UPDATE 重读候选 AG 重判（修 dissolved 快照陈旧复用）；候选 AG 按主键 code 升序固定锁序再按优先级重判；FOR UPDATE 选型理由留档（design §13）；常驻格 TestDedupDissolvedGroupNotReusedAfterSeatRowLockWait＋TestDedupCrossingReuseLocksAGsInCanonicalOrder（count3）；修前红／修后绿；刀 K16（陈旧快照谓词）／K17（候选优先级锁序）编译0／业务红／还原绿；ESD-002 增补＋ESD-S024；聚焦 extseat count3＋extshared count1＋focused race，长门沿 rework 口径交 coder56 终审。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/extseat-dedup-a/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/dedup-f4-425-review-20261120/REPORT.md",
+          "d0e91d88427a7ebe2787b8dc989dbe33d5234a28"
+        ],
+        [
+          "docs/reviews/extseat-dedup-a/REPORT.md",
+          "425c85b51e92e57c67ea8a398e23d6a008f48a35"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "extseat-dedup-a",
+      "task": "T-14",
+      "baseline_line": 18,
+      "description": "T-14 F4 返工（2026-11-20，coder56 CHECKPOINT-F4 8316c407＋组长 08:4xZ 令）：全部候选 AG 锁取得后重采样判定钟再重判（锁／锁序／新鲜 AG 值不变）；其余采样点逐处审计（design §14：144／151、294、346／367、393、400、583 已合规；232 create() 属主锁后与复用两分支候选返回后两处改齐）；常驻格 TestReviewDedupGroupExpiresWhileWaitingForFreshAGLock（复核探针断言逐字移植）修前红／修后绿 count3；K18 删锁后重采样编译0／业务红／还原绿；ESD-002 增补＋ESD-S025；聚焦门与 F3 同口径＋全新克隆 VERIFY rc0，长门归复核方新锚一次跑。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/extseat-dedup-a/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/dedup-f4-425-review-20261120/REPORT.md",
+          "d0e91d88427a7ebe2787b8dc989dbe33d5234a28"
+        ],
+        [
+          "docs/reviews/extseat-dedup-a/REPORT.md",
+          "425c85b51e92e57c67ea8a398e23d6a008f48a35"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "feishu-agent-sticky-default",
+      "task": "T-01",
+      "baseline_line": 7,
+      "description": "T-01 独立fetch核7d376639第⑳条与固定r46，先完成context六项勘察：显式/无前缀/歧义路径及原回文、单Agent已成立条件、本人枚举、排序/井号/AMR/飞书纯text、可用内存/SQLite与重启边界；每项附2af469dd文件:行。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/feishu-agent-sticky-default/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "feishu-agent-sticky-default",
+      "task": "T-02",
+      "baseline_line": 8,
+      "description": "T-02 完成proposal/design/9条增量需求与正反场景；单列PM01～08和待核实假设；全仓OpenSpec strict rc0、scripts/run-build-tests.sh实际rc0，只改本目录后推送核ls-remote，冻结交独立审阅。门通过不等于新产品行为已验收。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/feishu-agent-sticky-default/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "feishu-agent-sticky-default",
+      "task": "T-03",
+      "baseline_line": 12,
+      "description": "T-03 按 rulings ㉔～㉗将 PM01～08 定值及短名唯一性勘察写回 proposal/design/spec/context；明确两入口查重实现任务，原选项保留为历史。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/feishu-agent-sticky-default/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "feishu-agent-sticky-default",
+      "task": "T-04",
+      "baseline_line": 13,
+      "description": "T-04 已按r48基线补充context与实施设计，列出稳定身份、墙钟/代际、同K序列化、投递故障对账、SQLite迁移/回滚、T-10查重点及S001～023测试层/变异；不确定项明确待组长定。仅完成文档设计冻结，不实现、不迁移、不探测真实飞书；不借session_endpoint或mirror配置伪装粘滞。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/feishu-agent-sticky-default/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "feishu-agent-sticky-default",
+      "task": "T-05",
+      "baseline_line": 17,
+      "description": "T-05 实现R14-001～005/007的私聊身份、本人在线核权、显式优先、时钟、失效拒绝误投与单Agent路径，所有分支按已定PM值；异常不静默投别人。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/feishu-agent-sticky-default/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "feishu-agent-sticky-default",
+      "task": "T-06",
+      "baseline_line": 18,
+      "description": "T-06 实现R14-006/008/009的候选纯text、复制回贴/仅选择指令、持久/幂等/并发与可追溯结果，保持原命令/群聊/AMR边界。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/feishu-agent-sticky-default/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "feishu-agent-sticky-default",
+      "task": "T-10",
+      "baseline_line": 19,
+      "description": "T-10 托管 Agent 生成页与自备 Agent 审核页在提交前按当前属主对短名查重并明确提示；保留数据库唯一索引兜底。旧平台 session_endpoint 名不纳入该新增前置检查。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/feishu-agent-sticky-default/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "feishu-agent-sticky-default",
+      "task": "T-07",
+      "baseline_line": 20,
+      "description": "T-07 隔离临时DB/HOME/假飞书/固定时钟执行R14-S001～023全部场景；撤owner/channel/显式优先/时钟边界/当前核权/候选块/稳定ID/幂等保护/短名查重分别在目标断言红，恢复后绿，无效变异或未执行不记PASS。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/feishu-agent-sticky-default/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "feishu-agent-sticky-default",
+      "task": "T-08",
+      "baseline_line": 21,
+      "description": "T-08 另获授权做真实飞书桌面/移动端复制回入、Hub重启和迟到/并发读数，逐格记录实际目标、重复/缺失、TTL与候选格式；不向真实业主/Agent发送未授权探测。 【乙；交接：缺真实飞书桌面/移动端复制回入及Hub重启、迟到/并发矩阵；业主授权并提供真实客户端后由 QA/prodops 执行。】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/feishu-agent-sticky-default/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "feishu-agent-sticky-default",
+      "task": "T-09",
+      "baseline_line": 22,
+      "description": "T-09 未来实施完成后跑相关整包/race、全仓strict与构建门、独立验收，再另申请预发/生产GO；不以apply/archive、T-01/02勾选或旧测试通过代替业务验收。 【乙；交接：独立验收报告记录 F-01 安全阻断；实现负责人修复后，由 QA 在最终源锚独立复验，再申请 GO。证据：docs/reviews/togpt60-r49-r14-t09-acceptance/REPORT.md @ f0801adbdc9946a803067610d0d106b0e0e61ce2】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/feishu-agent-sticky-default/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "feishu-agent-sticky-default",
+      "task": "T-11",
+      "baseline_line": 27,
+      "description": "T-11 修S002共享Identity.Store测试竞态及0072 legacy补账；精确DDL、损坏schema、70→71旧账哈希与旧Hub副本隔离验证。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/feishu-agent-sticky-default/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "feishu-agent-sticky-default",
+      "task": "T-12",
+      "baseline_line": 28,
+      "description": "T-12 按431d53d3223c与2386dfd99fd5实现FCS RPC旁路和默认关闭开关；T-10独立，追加S024～026。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/feishu-agent-sticky-default/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "feishu-agent-sticky-default",
+      "task": "T-13",
+      "baseline_line": 29,
+      "description": "T-13 补九格及镜像r48同命令三轮、关闭态七入口三轮逐字节对照，并给产品连接发布与worker差异分析；helper CAS按6921ce22db01另单。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/feishu-agent-sticky-default/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "feishu-agent-sticky-default",
+      "task": "T-14",
+      "baseline_line": 30,
+      "description": "T-14 从完整-list生成穷尽分片，三包每例count3、隔离环境/端口，完成全门与有效变异，追加原文rc和Git精确坐标后重新交件。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/feishu-agent-sticky-default/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "helper-release-order",
+      "task": "T-01",
+      "baseline_line": 3,
+      "description": "T-01 数字版本排序与服务端拒绝，独立产品提交。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/helper-release-order/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/helper-release-order-20261120/REPORT.md",
+          "c70e6a708cb9738b59d283372065674364cb9634"
+        ],
+        [
+          "docs/reviews/helper-reason-text-20261120/REPORT.md",
+          "dbdce9a957770e2f3d669bb1cad581c3a2b21ebe"
+        ]
+      ]
+    },
+    {
+      "change": "helper-release-order",
+      "task": "T-02",
+      "baseline_line": 4,
+      "description": "T-02 Go与真实Chromium回归，独立测试提交。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/helper-release-order/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/helper-release-order-20261120/REPORT.md",
+          "c70e6a708cb9738b59d283372065674364cb9634"
+        ],
+        [
+          "docs/reviews/helper-reason-text-20261120/REPORT.md",
+          "dbdce9a957770e2f3d669bb1cad581c3a2b21ebe"
+        ]
+      ]
+    },
+    {
+      "change": "helper-release-order",
+      "task": "T-03",
+      "baseline_line": 5,
+      "description": "T-03 删除排序与禁用保护业务红，canonical／m8／cmd PGstrict／浏览器／strict门及证据。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/helper-release-order/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/helper-release-order-20261120/REPORT.md",
+          "c70e6a708cb9738b59d283372065674364cb9634"
+        ],
+        [
+          "docs/reviews/helper-reason-text-20261120/REPORT.md",
+          "dbdce9a957770e2f3d669bb1cad581c3a2b21ebe"
+        ]
+      ]
+    },
+    {
+      "change": "helper-release-order",
+      "task": "T-04",
+      "baseline_line": 15,
+      "description": "T-04 补齐闭词表中文步骤与检查建议，保留未知回退。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/helper-release-order/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/helper-release-order-20261120/REPORT.md",
+          "c70e6a708cb9738b59d283372065674364cb9634"
+        ],
+        [
+          "docs/reviews/helper-reason-text-20261120/REPORT.md",
+          "dbdce9a957770e2f3d669bb1cad581c3a2b21ebe"
+        ]
+      ]
+    },
+    {
+      "change": "helper-release-order",
+      "task": "T-05",
+      "baseline_line": 16,
+      "description": "T-05 AST 闭词表覆盖测试及浏览器 download_failed 显示格。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/helper-release-order/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/helper-release-order-20261120/REPORT.md",
+          "c70e6a708cb9738b59d283372065674364cb9634"
+        ],
+        [
+          "docs/reviews/helper-reason-text-20261120/REPORT.md",
+          "dbdce9a957770e2f3d669bb1cad581c3a2b21ebe"
+        ]
+      ]
+    },
+    {
+      "change": "helper-release-order",
+      "task": "T-06",
+      "baseline_line": 17,
+      "description": "T-06 删除 download_failed 必红刀、完整指定门与Git证据；交件后等待组长复核重冻。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/helper-release-order/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/helper-release-order-20261120/REPORT.md",
+          "c70e6a708cb9738b59d283372065674364cb9634"
+        ],
+        [
+          "docs/reviews/helper-reason-text-20261120/REPORT.md",
+          "dbdce9a957770e2f3d669bb1cad581c3a2b21ebe"
+        ]
+      ]
+    },
+    {
+      "change": "hub-graceful-shutdown",
+      "task": "T-01",
+      "baseline_line": 14,
+      "description": "T-01 读取r46固定源、2b4b624c定位/补遗和67f55bbd现场证据，参照r5/r11编写proposal/design、新能力context/增量spec及任务；单列PM点、数值矩阵与所有未确认假设。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/hub-graceful-shutdown/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "hub-graceful-shutdown",
+      "task": "T-02",
+      "baseline_line": 15,
+      "description": "T-02 使用OpenSpec1.16.0/Node≥22.12/OPENSPEC_TELEMETRY=0严格校验、运行仓库要求的构建测试门，检查仅指定目录文档改动；推工蜂并核远端tip，提交冻结交独立审阅。校验仅证明结构，不能证明场景通过。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/hub-graceful-shutdown/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "hub-graceful-shutdown",
+      "task": "T-03",
+      "baseline_line": 19,
+      "description": "T-03 负责人审阅、停止事实及HLC-PM01～04定值回写已闭合（rulings㉒）；本勾选只关规格前置，不开放实现/部署。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/hub-graceful-shutdown/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "hub-graceful-shutdown",
+      "task": "T-03.1",
+      "baseline_line": 20,
+      "description": "T-03.1 负责人已对37a414ff评审通过，4ad4ba75包含两项小改及HLC-001～009；e43100e3核预发/现网TimeoutStopSec=30s且无drop-in。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/hub-graceful-shutdown/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "hub-graceful-shutdown",
+      "task": "T-03.2",
+      "baseline_line": 21,
+      "description": "T-03.2 c90f41c2核KillMode=control-group、SendSIGKILL=yes/FinalKillSignal=SIGKILL及有效W=12秒；ed797ae6核systemd259停止期不执行看门狗，原12秒/15秒冲突解除。HLC-009保留防御性要求，S013隔离监督器格原文不变，只验Hub通知连续性；停止期最终强制兜底为30秒→SIGKILL。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/hub-graceful-shutdown/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "hub-graceful-shutdown",
+      "task": "T-03.3",
+      "baseline_line": 22,
+      "description": "T-03.3 c90f41c2核控制器systemctl stop命令期限40秒，返回后轮询上限30秒、间隔1秒，顺序40+30秒，覆盖外层30秒；不移作应用预算。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/hub-graceful-shutdown/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "hub-graceful-shutdown",
+      "task": "T-03.4",
+      "baseline_line": 23,
+      "description": "T-03.4 ed797ae6核C五次停用开销0.106086～0.106635秒、TERM约+0.010秒；保守δ≈0.11秒，δ+15+5=20.11≤30。真实连接快照8793为4、443为1、临时端口28；不冒称峰值或负载验收。r44/r45指定切换10.009208/10.011406秒、status1已记context。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/hub-graceful-shutdown/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "hub-graceful-shutdown",
+      "task": "T-03.5",
+      "baseline_line": 24,
+      "description": "T-03.5 已独立核0659d208第㉒条：HLC-PM01超时2/正常0/其它1；PM02总15秒、阶段1/8/3/1/2、外层30秒；PM03单实例有界；PM04 stop→新版ready≤20秒、helper与推送流各≤5秒。原选项保留，业主定值与此前组长事实裁定分开追溯。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/hub-graceful-shutdown/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "hub-graceful-shutdown",
+      "task": "T-04",
+      "baseline_line": 25,
+      "description": "T-04 获实现派单后补主规格最小基线/context并冻结队列/事务确认、WS注册屏障与生命周期挂点；确保与r46及其它在途变更无冲突。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/hub-graceful-shutdown/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "hub-graceful-shutdown",
+      "task": "T-05",
+      "baseline_line": 29,
+      "description": "T-05 实施HLC-001/002双端并发停止、单次协调和注册屏障，run显式调用Hub.Close；不以已有无限等待和5秒日志假定结果成功。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/hub-graceful-shutdown/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "hub-graceful-shutdown",
+      "task": "T-06",
+      "baseline_line": 30,
+      "description": "T-06 实施HLC-003/004长流取消、WS关闭、生产者/队列/存储顺序；保持持久恢复与确认语义，补事务失败证据。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/hub-graceful-shutdown/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "hub-graceful-shutdown",
+      "task": "T-07",
+      "baseline_line": 31,
+      "description": "T-07 实施HLC-005/006预算、可区分非零退出码、阶段耗时/强关/双server错误及剩余分类记录；接HLC-009独立停机喂狗至最终退出、通知轨迹及有界失败，无SuccessExitStatus掩盖。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/hub-graceful-shutdown/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "hub-graceful-shutdown",
+      "task": "T-08",
+      "baseline_line": 35,
+      "description": "T-08 执行HLC-S001空载、S002有限慢HTTP、S003不释放HTTP、S004活跃SSE、S005活跃WS/注册竞争、S006混合、S007混合超时、S008持久化失败、S010重复信号/启动失败、S012内网独立错误、S013超过12秒有界排空/看门狗连续性；按design数值/退出码逐格记录，负载格随机50轮及race，原始日志附固定坐标。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/hub-graceful-shutdown/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "hub-graceful-shutdown",
+      "task": "T-09",
+      "baseline_line": 36,
+      "description": "T-09 执行HLC-S009主动取消/WS关闭撤除及S005屏障撤除、S012错误采集撤除、S013停喂触发SIGABRT反向控制；每个变异在目标断言红、恢复后绿，无效变异保持未通过。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/hub-graceful-shutdown/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "hub-graceful-shutdown",
+      "task": "T-10",
+      "baseline_line": 37,
+      "description": "T-10 执行HLC-S011隔离stop→ready和helper/三类流恢复格，记录消息ID/游标/gap及重复/缺失数，核对HLC-PM04冻结数值。mux自动恢复格按HLC-008与裁定3f698b77d848照实记gap/缺失；显式resync后5秒内恢复是验收门。独立验收证据：`docs/reviews/hlc-s011-acceptance/RESULT.md`及同目录`raw/`。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/hub-graceful-shutdown/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "hub-graceful-shutdown",
+      "task": "T-11",
+      "baseline_line": 38,
+      "description": "T-11 未来实现完成后跑相关Go/race/构建门、全OpenSpec strict，更新代码context/逐格证据；另行申请预发及生产GO，不能以提案归档或tasks勾选代替发布。 【乙；交接（组长 2026-11-08 更正）：停机修复已随 r48 上线；本项剩独立 QA 对 S011 的验收与证据回写，不需另行实现。】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/hub-graceful-shutdown/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r1-identify-high-risk-changes",
+      "task": "T-01",
+      "baseline_line": 7,
+      "description": "T-01 核固定来源、代码最小基线/context，建立R1-001～008及逐条正反场景，明确提供方、非阻塞和R9边界。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r1-identify-high-risk-changes/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r1-identify-high-risk-changes",
+      "task": "T-02",
+      "baseline_line": 8,
+      "description": "T-02 用OpenSpec1.16.0/Node>=22.12/遥测关闭执行validate --all --strict --no-interactive；核仅OpenSpec文档，记录tip/tree与读数后冻结交审。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r1-identify-high-risk-changes/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r1-identify-high-risk-changes",
+      "task": "T-03",
+      "baseline_line": 12,
+      "description": "T-03 按已决R1-PM01 A核R1-A01～04，写回匹配语义/规则schema与合并方式、负责人/ACL、两种提供方diff/评论/合并接口与凭据管理位置；核派单后变化并strict，未知前不实施或开启评论。 【乙；交接：真实 GitHub/工蜂 ACL、审阅/评论/合并接口及凭据位置未核；由 prodops/提供方负责人补事实后更新规格。】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/r1-identify-high-risk-changes/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r1-identify-high-risk-changes",
+      "task": "T-04",
+      "baseline_line": 16,
+      "description": "T-04 实现R1-001/002纯函数与规则版本；对S01/S02的七类×三路21格正例、21格近似反例、多路并集、仅新增行、截断/未知和重放逐格验证，补漏报/误报变异，不把默认表草案冒作运行事实。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r1-identify-high-risk-changes/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r1-identify-high-risk-changes",
+      "task": "T-05",
+      "baseline_line": 17,
+      "description": "T-05 实现R1-003/004提供方和双端投递；验证各S01/S02的GitHub/工蜂、越权/撤权/缺scope、错误坐标、部分失败、查回去重、无源码/秘密外发，记录实际接口及secret位置。 【乙；交接：GitHub 与工蜂仍为 ErrUnavailable stub，真实权限及双端投递未接；由实现席按提供方事实接线并独立验证。】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/r1-identify-high-risk-changes/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r1-identify-high-risk-changes",
+      "task": "T-06",
+      "baseline_line": 18,
+      "description": "T-06 实现R1-005/006知悉、合并时刻和追加commit；按各S01/S02验证负责人冒认/ACK、时刻不混淆、合并后追加命中仍双端再提醒、无命中不提醒及同输入重试幂等；另按R1-006-S03～S05验证同commit标签/规则变化更新原提醒、修订可追溯、集合变化重置/集合未变不重置、归零保留历史、重放/迟到旧知悉/取件失败及双端部分失败。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r1-identify-high-risk-changes/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r1-identify-high-risk-changes",
+      "task": "T-07",
+      "baseline_line": 19,
+      "description": "T-07 实现R1-007/008界面与边界；按各S01/S02验证风险/未知/投递失败均不新增合并门，知悉不替PM/委员会确认，R9未就绪不假闭环。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r1-identify-high-risk-changes/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r1-identify-high-risk-changes",
+      "task": "T-08",
+      "baseline_line": 23,
+      "description": "T-08 按全部R1场景及其格逐一记PASS/FAIL/未执行/不适用和证据，重点用隔离MR实测双端而非仅mock；QA执行独立验收，获预发授权后才验证环境并另申GO。 【乙；交接：缺真实隔离 MR 双端验收与独立 QA；由 QA 用真实受控仓库完成，获得授权后再申预发GO。】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/r1-identify-high-risk-changes/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r11-freeze-legacy-console-spec",
+      "task": "T-01",
+      "baseline_line": 7,
+      "description": "T-01 依据固定来源和 a8bb5e58 代码建立最小基线/context、proposal、固定编号增量与设计；核查来源链接、代码路径和场景对应关系。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r11-freeze-legacy-console-spec/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r11-freeze-legacy-console-spec",
+      "task": "T-02",
+      "baseline_line": 8,
+      "description": "T-02 使用 OpenSpec 1.16.0、Node 22、OPENSPEC_TELEMETRY=0 完成 strict 校验并冻结 Git 坐标；以校验 rc、固定 tip/tree 和交接记录验证交付。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r11-freeze-legacy-console-spec/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r11-freeze-legacy-console-spec",
+      "task": "T-03",
+      "baseline_line": 12,
+      "description": "T-03 根据组长对 d1a7a686 的复核通过与阶段派单，写回核心冻结实现边界、配置及原子提交设计；核对源锚未变并 strict 通过。LCS-001/003/004/005 可实施，LCS-002 现已按业主批复缩减，原列表业主只读的实现和场景仍待后续派单，不作为核心任务前置。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r11-freeze-legacy-console-spec/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r11-freeze-legacy-console-spec",
+      "task": "T-04",
+      "baseline_line": 16,
+      "description": "T-04 落实 LCS-001/003/005 的统一服务端拒写，覆盖 Console、shared、Agent、草稿、后台重试和迟到结果；同步写路由/存储回归与并发冻结测试，确认无新修订/门写入且拒绝不报成功，并更新 context 中实际代码位置。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r11-freeze-legacy-console-spec/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r11-freeze-legacy-console-spec",
+      "task": "T-05",
+      "baseline_line": 17,
+      "description": "T-05 落实已批 LCS-002：原旧列表仅可信业主可见并只读，非业主无入口且读取拒绝；深链接同样核业主并只读。不新建历史查询/检索入口，不新增共享链接治理工程；同步业主/非业主浏览器、直读越权与历史标记、保留一个月且无单独授权到期不清理用例，更新列表说明。 【乙；交接：LCS-002 业主只读旧列表尚未实现；由实现负责人完成列表入口/服务端授权与浏览器格。】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/r11-freeze-legacy-console-spec/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r11-freeze-legacy-console-spec",
+      "task": "T-06",
+      "baseline_line": 18,
+      "description": "T-06 落实 LCS-004/005 的历史保留与在途任务隔离；同步 SQLite 业务对象前后快照、PG 身份接线边界说明、任务进度回归与触发器检查（实际旧规格不存 PG），确认旧正文/历史不变、无批量转换，更新依赖说明。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r11-freeze-legacy-console-spec/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r11-freeze-legacy-console-spec",
+      "task": "T-07",
+      "baseline_line": 22,
+      "description": "T-07 核心八格及包/构建验证见 EVIDENCE.md；整体仍待 T-05 的 LCS-S003/006，不提前勾选。按 LCS-S001～010 逐场景记录 PASS/FAIL/未执行/不适用与证据坐标，复跑受影响测试门和 strict，提交干净锚给独立审阅；不得用勾选或结构通过代替业务验收。 【乙；交接：尚缺LCS-002及依赖S003/006格、完整独立审阅；实现完成后由 QA 逐场景复验。】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/r11-freeze-legacy-console-spec/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r11-freeze-legacy-console-spec",
+      "task": "T-08",
+      "baseline_line": 23,
+      "description": "T-08 在另获预发授权后验证切换与查询发布集，交付生效点/回退边界/历史快照证据并交审；未获 GO 不执行环境变更。 【乙；交接：无预发授权与切换发布证据；业主授权后由 prodops 验证并交审。】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/r11-freeze-legacy-console-spec/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r5-render-openspec-readonly",
+      "task": "T-01",
+      "baseline_line": 7,
+      "description": "T-01 依据固定来源与现有代码建立最小基线/context、proposal、固定编号增量及设计；核代码路径与新旧能力差异，列齐 prodops 所需接口/权限。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r5-render-openspec-readonly/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r5-render-openspec-readonly",
+      "task": "T-02",
+      "baseline_line": 8,
+      "description": "T-02 在锁定 CLI 与关闭遥测环境运行 strict 并冻结 Git 坐标；以校验 rc、固定 tip/tree 和交接记录验证交付。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r5-render-openspec-readonly/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r5-render-openspec-readonly",
+      "task": "T-03",
+      "baseline_line": 12,
+      "description": "T-03 等 prodops 的仓库标识、主体映射/ACL、ref→commit、tree/blob、限流与凭据管理位置事实；落实已批 R5-PM01～04（首月管理员维护按提供方主体绑定，逐主体核权），写回 R5-A01～06、design/context，核对派单后规格变化并 strict 通过。接口和权限未核前不得进入 T-04。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r5-render-openspec-readonly/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r5-render-openspec-readonly",
+      "task": "T-04",
+      "baseline_line": 16,
+      "description": "T-04 按 CSR-001/003/004 实现受控仓库的固定版本只读适配、逐主体权限检查和路径/tree 类型校验；同步越权/撤权/服务中断/混淆路径/重定向/跨仓缓存测试，确认不能用服务凭据代替用户权限，并写回实际接口映射与 secret 管理位置。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r5-render-openspec-readonly/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r5-render-openspec-readonly",
+      "task": "T-05",
+      "baseline_line": 17,
+      "description": "T-05 按 CSR-002/005 实现独立安全呈现策略；同步 HTML/属性/scheme/代码围栏与图片请求浏览器用例，确认恶意片段不执行且渲染/滚动无图片网络请求；回归公共渲染器其它页面并更新文档。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r5-render-openspec-readonly/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r5-render-openspec-readonly",
+      "task": "T-06",
+      "baseline_line": 18,
+      "description": "T-06 按 CSR-001/006/007 实现可见坐标、同 commit 文档导航、原文编号与只读 tasks，以及已批 2 MiB 单文件限额和待核分页/超时失败反馈；同步 70 KB（另以 70 KiB 验证更强下界） 完整读取、末尾标记、恰好 2 MiB 完整/超出 1 字节拒绝与已批文案及来源链接、context.md 源码外链不代抓、各失败与无写请求测试，不把 archive/全勾选显示为验收或发布，并更新 context 中配置名称。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r5-render-openspec-readonly/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r5-render-openspec-readonly",
+      "task": "T-07",
+      "baseline_line": 22,
+      "description": "T-07 按 CSR-S001～015 逐场景记录 PASS/FAIL/未执行/不适用和证据位置，复跑受影响门与 strict；用真实受控仓库托管提供方测试仓/获权与失权主体验证，模拟适配器通过不能冒充真实权限继承验收。 【乙；交接：缺真实受控 Git 托管测试仓及获权/失权主体完整CSR矩阵；由 QA 与提供方负责人补真实权限验证。】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/r5-render-openspec-readonly/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r5-render-openspec-readonly",
+      "task": "T-08",
+      "baseline_line": 23,
+      "description": "T-08 获预发授权后复核浏览器网络记录、API 访问审计、凭据不出服务端和固定坐标阅读；冻结干净提交交独立审阅。未获 GO 不部署，未获真实测试权限不做线上探测。 【乙；交接：缺获授权预发的网络/审计/凭据路径验收；由业主授权后 prodops 与独立审阅者执行。】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/r5-render-openspec-readonly/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r6-coordinate-review",
+      "task": "T-01",
+      "baseline_line": 7,
+      "description": "T-01 核固定决议与月计划、读取最小基线/context；编写 proposal/design/增量，每条需求附正反场景，形成 R6 全部需求与任务映射。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r6-coordinate-review/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r6-coordinate-review",
+      "task": "T-02",
+      "baseline_line": 8,
+      "description": "T-02 OpenSpec 1.16.0 / Node >=22.12 / 关闭遥测运行 `openspec validate --all --strict --no-interactive`；核改动仅规格、R11 锚不变；记录完整 tip/tree 后冻结交审。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r6-coordinate-review/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r6-coordinate-review",
+      "task": "T-03",
+      "baseline_line": 12,
+      "description": "T-03 完成本单依赖与PM口径回写：独立核e8b14b69事实、5a9cafdd R5逐主体/固定commit实现，标Agent映射/工蜂API/渠道回执等真实前置未就绪；PM02按本次派单已定30分钟/最多3次/间隔1小时/打开即停/不升级，R7-PM01沿已批策略；原始rulings出处现已独立核916a9dff第⑯条，区分业主原话和组长私聊/至少一小时间隔解读。补R6/R9同事件去重边界与反例，严格校验后冻结；勾选不代表产品实现或全部依赖就绪。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r6-coordinate-review/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r6-coordinate-review",
+      "task": "T-04",
+      "baseline_line": 16,
+      "description": "T-04 实现 R6-001～003/008，S01/S02：合法事实与可见坐标、逐主体授权/拒绝、异常输入、缓存撤权和界面语义；同步相应正反验证，记录证据。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r6-coordinate-review/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r6-coordinate-review",
+      "task": "T-05",
+      "baseline_line": 17,
+      "description": "T-05 实现 R6-006/007，S01/S02：带版本策略比较、四类实质变化、仅勾选/交接记录/archive 内容不变三类豁免、豁免夹带任务实质修改拒绝、无关变化、强推、历史不可读、并发/迟到与未知判定；逐格验证该失效确实失效、不该失效不误失效，并记录证据。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r6-coordinate-review/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r6-coordinate-review",
+      "task": "T-06",
+      "baseline_line": 18,
+      "description": "T-06 实现 R6-004/005，全部场景：追加历史/幂等、多人结果、Console 待办持续至本人打开、30 分钟首催/一小时重复/最多三次/打开即停、不升级组长、渠道接口与飞书私聊、调度/打开竞争、失败预算、恢复去重；反向覆盖已打开仍外发/第四次/错误间隔/他人打开或 ACK 误清待办，完成/取消/替代也停止；覆盖R6-005-S05同事件与R9去重/停止语义不混淆反证；执行该提醒确实提醒、该拒确实拒且正常路径不误拒的相应场景。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r6-coordinate-review/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r6-coordinate-review",
+      "task": "T-07",
+      "baseline_line": 22,
+      "description": "T-07 按 R6 全部场景逐个记录 PASS/FAIL/未执行/不适用与证据；四格场景逐格单列。用真实受控 Git 测试仓、独立权限主体与浏览器验证，不能以模拟通过替代真实权限验收；由质量保障组独立复核，非本席自验收。 【乙；交接：缺真实受控 Git 仓/独立权限主体及 QA 全场景复核；由 QA/提供方负责人完成。】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/r6-coordinate-review/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r6-coordinate-review",
+      "task": "T-08",
+      "baseline_line": 23,
+      "description": "T-08 获授权再做预发，复核源码未通过消息/文件服务交换、完整坐标审计、实际出站信封、超时提醒和重审提示，另行申请 GO。未获授权不部署、不重启、不改线上配置。 【乙；交接：缺预发授权及实际出站信封、超时提醒/重审提示环境核验；业主授权后由 prodops执行。】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/r6-coordinate-review/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r62-live-consent-targets",
+      "task": "L3",
+      "baseline_line": 3,
+      "description": "Record current static-env behavior and compare explicit PG policy with online enumeration.",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-live-consent-targets/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/live-targets-final/REPORT.md",
+          "3b657980e140fad629a209e3458b4c64f820d61d"
+        ],
+        [
+          "docs/reviews/r63-live-targets-review/REPORT.md",
+          "26a6b9c6a947cf2695d0cea7789f1d9565c5652b"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-live-consent-targets",
+      "task": "L4",
+      "baseline_line": 4,
+      "description": "Define tenant/target identity, platform-admin authorization, audit, revision and multi-Hub consistency.",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-live-consent-targets/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/live-targets-final/REPORT.md",
+          "3b657980e140fad629a209e3458b4c64f820d61d"
+        ],
+        [
+          "docs/reviews/r63-live-targets-review/REPORT.md",
+          "26a6b9c6a947cf2695d0cea7789f1d9565c5652b"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-live-consent-targets",
+      "task": "L5",
+      "baseline_line": 5,
+      "description": "Define empty list, PG outage, seed behavior, and old-binary rollback.",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-live-consent-targets/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/live-targets-final/REPORT.md",
+          "3b657980e140fad629a209e3458b4c64f820d61d"
+        ],
+        [
+          "docs/reviews/r63-live-targets-review/REPORT.md",
+          "26a6b9c6a947cf2695d0cea7789f1d9565c5652b"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-live-consent-targets",
+      "task": "L6",
+      "baseline_line": 6,
+      "description": "Distinguish uninitialized tenants from explicitly empty policy; preserve the approved no-target GROUPS path.",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-live-consent-targets/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/live-targets-final/REPORT.md",
+          "3b657980e140fad629a209e3458b4c64f820d61d"
+        ],
+        [
+          "docs/reviews/r63-live-targets-review/REPORT.md",
+          "26a6b9c6a947cf2695d0cea7789f1d9565c5652b"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-live-consent-targets",
+      "task": "L7",
+      "baseline_line": 7,
+      "description": "Record NAME, GROUPS, COPY, and duplicate-account coordination boundaries.",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-live-consent-targets/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/live-targets-final/REPORT.md",
+          "3b657980e140fad629a209e3458b4c64f820d61d"
+        ],
+        [
+          "docs/reviews/r63-live-targets-review/REPORT.md",
+          "26a6b9c6a947cf2695d0cea7789f1d9565c5652b"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-live-consent-targets",
+      "task": "L8",
+      "baseline_line": 8,
+      "description": "Document migration-number coordination and broad effort estimate.",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-live-consent-targets/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/live-targets-final/REPORT.md",
+          "3b657980e140fad629a209e3458b4c64f820d61d"
+        ],
+        [
+          "docs/reviews/r63-live-targets-review/REPORT.md",
+          "26a6b9c6a947cf2695d0cea7789f1d9565c5652b"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-live-consent-targets",
+      "task": "L12",
+      "baseline_line": 12,
+      "description": "Incorporate qwen's 08:27 duplicate-account read-only findings relayed by the lead.",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-live-consent-targets/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/live-targets-final/REPORT.md",
+          "3b657980e140fad629a209e3458b4c64f820d61d"
+        ],
+        [
+          "docs/reviews/r63-live-targets-review/REPORT.md",
+          "26a6b9c6a947cf2695d0cea7789f1d9565c5652b"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-live-consent-targets",
+      "task": "L13",
+      "baseline_line": 13,
+      "description": "Owner chose dedup A (㊿-补139①); separate implementation, no table writes here.",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-live-consent-targets/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/live-targets-final/REPORT.md",
+          "3b657980e140fad629a209e3458b4c64f820d61d"
+        ],
+        [
+          "docs/reviews/r63-live-targets-review/REPORT.md",
+          "26a6b9c6a947cf2695d0cea7789f1d9565c5652b"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-live-consent-targets",
+      "task": "L14",
+      "baseline_line": 14,
+      "description": "Preserve the legacy uninitialized manual flow; removal is explicitly outside this assignment.",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-live-consent-targets/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/live-targets-final/REPORT.md",
+          "3b657980e140fad629a209e3458b4c64f820d61d"
+        ],
+        [
+          "docs/reviews/r63-live-targets-review/REPORT.md",
+          "26a6b9c6a947cf2695d0cea7789f1d9565c5652b"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-live-consent-targets",
+      "task": "L15",
+      "baseline_line": 15,
+      "description": "Leader assigns 0117 (0115 DCR, 0116 dedup); baseline ledger checked before implementation.",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-live-consent-targets/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/live-targets-final/REPORT.md",
+          "3b657980e140fad629a209e3458b4c64f820d61d"
+        ],
+        [
+          "docs/reviews/r63-live-targets-review/REPORT.md",
+          "26a6b9c6a947cf2695d0cea7789f1d9565c5652b"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-live-consent-targets",
+      "task": "L16",
+      "baseline_line": 16,
+      "description": "Admin hook and platform tab checked; see docs/design/LIVE-TARGETS-IMPLEMENTATION.md (implemented at f0a68772f; checkpoint-two report).",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-live-consent-targets/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/live-targets-final/REPORT.md",
+          "3b657980e140fad629a209e3458b4c64f820d61d"
+        ],
+        [
+          "docs/reviews/r63-live-targets-review/REPORT.md",
+          "26a6b9c6a947cf2695d0cea7789f1d9565c5652b"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-live-consent-targets",
+      "task": "L17",
+      "baseline_line": 17,
+      "description": "Leader freezes MaxTargets=64, no environment override.",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-live-consent-targets/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/live-targets-final/REPORT.md",
+          "3b657980e140fad629a209e3458b4c64f820d61d"
+        ],
+        [
+          "docs/reviews/r63-live-targets-review/REPORT.md",
+          "26a6b9c6a947cf2695d0cea7789f1d9565c5652b"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-live-consent-targets",
+      "task": "L18",
+      "baseline_line": 18,
+      "description": "PG contract checkpoint at 54ce66d6c: policy, revision, audit, seed, tenant isolation; evidence in docs/reviews/live-targets-checkpoint1/.",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-live-consent-targets/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/live-targets-final/REPORT.md",
+          "3b657980e140fad629a209e3458b4c64f820d61d"
+        ],
+        [
+          "docs/reviews/r63-live-targets-review/REPORT.md",
+          "26a6b9c6a947cf2695d0cea7789f1d9565c5652b"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-live-consent-targets",
+      "task": "L19",
+      "baseline_line": 19,
+      "description": "Replace startup-only source with per-open PG reads and fresh selection/issuance checks (f0a68772f:internal/feishulogin/live_targets.go; docs/reviews/live-targets-checkpoint2/).",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-live-consent-targets/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/live-targets-final/REPORT.md",
+          "3b657980e140fad629a209e3458b4c64f820d61d"
+        ],
+        [
+          "docs/reviews/r63-live-targets-review/REPORT.md",
+          "26a6b9c6a947cf2695d0cea7789f1d9565c5652b"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-live-consent-targets",
+      "task": "L20",
+      "baseline_line": 20,
+      "description": "Add admin interface and cross-Hub freshness behavior (f0a68772f:internal/extwire/live_targets_http_pg_test.go; checkpoint-two FINAL-GATES.json and VERIFY.py).",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-live-consent-targets/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/live-targets-final/REPORT.md",
+          "3b657980e140fad629a209e3458b4c64f820d61d"
+        ],
+        [
+          "docs/reviews/r63-live-targets-review/REPORT.md",
+          "26a6b9c6a947cf2695d0cea7789f1d9565c5652b"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-live-consent-targets",
+      "task": "L21",
+      "baseline_line": 21,
+      "description": "Add rollback runbook and static config synchronization procedure (569c367a1:tools/live-targets/run-old-source-rollback.py; 04c9c75b4:docs/runbooks/LIVE-TARGETS-ROLLBACK.md; docs/reviews/live-targets-final/PRE-FREEZE.md).",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-live-consent-targets/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/live-targets-final/REPORT.md",
+          "3b657980e140fad629a209e3458b4c64f820d61d"
+        ],
+        [
+          "docs/reviews/r63-live-targets-review/REPORT.md",
+          "26a6b9c6a947cf2695d0cea7789f1d9565c5652b"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-live-consent-targets",
+      "task": "L22",
+      "baseline_line": 22,
+      "description": "Run PG, browser, multi-Hub, failure, mutation, and baseline NAME/GROUPS/COPY gates (dba709f47; docs/reviews/live-targets-final/REPORT.md, evidence/FINAL-GATES.json; baseline already contains these slices).",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-live-consent-targets/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/live-targets-final/REPORT.md",
+          "3b657980e140fad629a209e3458b4c64f820d61d"
+        ],
+        [
+          "docs/reviews/r63-live-targets-review/REPORT.md",
+          "26a6b9c6a947cf2695d0cea7789f1d9565c5652b"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-live-consent-targets",
+      "task": "L23",
+      "baseline_line": 23,
+      "description": "Integration follow-up: actual dedup implementation combination (0116 reserved; no migration at fetched 09cabc5d) at r63 merged source; keep GuardTx last and read-only. Independent qwen review is required before acceptance.",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/r62-live-consent-targets/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/live-targets-final/REPORT.md",
+          "3b657980e140fad629a209e3458b4c64f820d61d"
+        ],
+        [
+          "docs/reviews/r63-live-targets-review/REPORT.md",
+          "26a6b9c6a947cf2695d0cea7789f1d9565c5652b"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "T-01",
+      "baseline_line": 3,
+      "description": "T-01 Hub SQLite dead 写点逐项对照分类表：ACK terminal (`session_unavailable`/协商 queue_full)、expiry (`delivery_expired`)、capability pending (`delivery_capability_unconfirmed_expired`/`delivery_ack_unsupported`)、retry exhaustion、explicit dead reason、sub-agent rollback (`sub_agent_ended`)；只有精确已知 terminal reason 走通知路径，裸 legacy `last_error` 不扩大资格。C5 `archived_pre_upgrade` 明列不通知；extseat PG dead 路径由 C 切片核。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "T-02",
+      "baseline_line": 4,
+      "description": "T-02 冻结 Hub/PG 本地 outbox 字段、唯一键和终态事务边界；跨库按 Hub→PG 与 PG→Hub 两方向定义对端幂等 durable receipt，不能将 SQLite 与 PG 写成同一事务。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "T-03",
+      "baseline_line": 5,
+      "description": "T-03 冻结发信方身份解析：内部 Agent、Console/View、Feishu/source seat 与外部 MCP seat 分路；extseat 的 dead 阶段与 sender inbox 所在库不同时必须经 durable bridge，无稳定身份时 fail closed。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "T-04",
+      "baseline_line": 6,
+      "description": "T-04 设计 View notice event、N-3 History Append 重试、弹层关闭与跨刷新去重，并确保原 delivery update 不被复制或覆盖。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "T-05",
+      "baseline_line": 7,
+      "description": "T-05 设计 extseat PostgreSQL 的本地 dead＋本库 notice 或 bridge outbox 原子路径；按 sender inbox 所在库选择本地 notice 或跨库 receipt，不跨 PG/SQLite 声称原子提交。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "T-06",
+      "baseline_line": 8,
+      "description": "T-06 补全 reason 矩阵、通知固定文案、ACK v1/ACK v2/legacy helper/安全 notice consumer/外部 seat 兼容表、回环和回退条款；不得用 ACK v1 raw queue_full reason 绕过 N-1b 协商门。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "T-07",
+      "baseline_line": 9,
+      "description": "T-07 对本 change 执行 OpenSpec 1.16.0 `openspec validate r62-n6-failure-notice --strict`；初稿 2026-11-18 UTC 与本次补正 2026-11-19T04:42Z 均 rc=0，输出：`Change 'r62-n6-failure-notice' is valid`。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "T-08",
+      "baseline_line": 10,
+      "description": "T-08 coder56 对设计与终态 reason 穷尽表独立复核；未获实现派单前不改产品代码。",
+      "before": false,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "L11",
+      "baseline_line": 11,
+      "description": "Review R1：区分外部→内部投影前 PG outbox dead、内部→外部 extseat inbox dead，以及投影后 Hub SQLite dead；分别定义本库 outbox、对端 idempotency receipt 与仅在 receipt 后本地确认。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "L12",
+      "baseline_line": 12,
+      "description": "Review R2：提供仅按有效稳定 token/seat/principal 读取自身 system notice 的独立面；失效 AG 不重建，seat/token/principal 撤销时不转投同名 seat；对齐 EXTSEAT-AMEND `eb194143` 的显式绑定与无受理不发通知。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "L13",
+      "baseline_line": 13,
+      "description": "Review R2-58：限定失效 AG 对业务授权的影响范围；保留有效普通组的新 Send，同时禁止旧显式 AG 绑定 delivery 借普通组重授权或改路由。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "L14",
+      "baseline_line": 14,
+      "description": "Review R3：仅显式协商 `failure_notice_v1` 的新 helper 可进入专用 consumer；旧 helper 不投普通 CLI input。外部 MCP client 的本地 LLM 行为不声称由服务端控制。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "L15",
+      "baseline_line": 15,
+      "description": "Review R3-58：内部 notices 使用普通 `session_delivery` 外的隔离 durable queue；旧 Claim/drain 不可见；增加旧 Hub/旧 helper adapter 调用 0 与前滚按同 ID 恰补收一次的回退格。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "L16",
+      "baseline_line": 16,
+      "description": "Review D1：queue_full “未提交”通知资格仍要求 N-1b 双向协商与 ACK v2 受限边界；legacy raw reason/last_error 不扩大 allowlist。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "L17",
+      "baseline_line": 17,
+      "description": "R63-C5：归档旧信 `dead/archived_pre_upgrade` 不进入 N-6 通知 allowlist；持久终态回归覆盖该 reason，加入通知 allowlist 的变异必须在业务断言处失败。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "L18",
+      "baseline_line": 18,
+      "description": "Slice A: SQLite migration 0078 adds isolated `hub_failure_notice_outbox`; exact `failed/session_unavailable` ACK writes the notice in the same transaction as `dead`, stable notice ID deduplicates, and ordinary `session_delivery` Claim/drain remains unable to read it.",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "L19",
+      "baseline_line": 19,
+      "description": "Slice A C5 guard: archived reason regression red under allowlist-inclusion mutation.",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "L20",
+      "baseline_line": 20,
+      "description": "Slice B: SQLite migration 0079 creates an isolated, restart-safe History projection state table; existing notice IDs are backfilled idempotently, and new state is inserted with each N-6 notice.",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "L21",
+      "baseline_line": 21,
+      "description": "Slice B History projection: bounded leased retries use stable-ID `AppendIdempotent`; a History gap is logged with a fixed error class, and the live event is published only after durable History append.",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "L22",
+      "baseline_line": 22,
+      "description": "Slice B View notice: fixed notice renders in the Activity dock with a closable non-modal alert; owner/session/notice-ID dismissal survives History replay and cross-tab refresh without duplicate prompts.",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "L23",
+      "baseline_line": 23,
+      "description": "Slice B regression: real SQLite + History DB covers append failure, retry, lease reclaim/crash window, fixed payload, and no duplicate row; renderer regression covers close, duplicate live event, refresh/history replay, and positive delivery-ID exclusion.",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "L24",
+      "baseline_line": 24,
+      "description": "Slice A F1: resolve a subagent sender from the persisted, validated source-delivery route; preserve its root/node/generation identity in the isolated notice route record; fail closed if the persisted binding is absent or inconsistent. Regression covers dead-to-notice, duplicate ACK, and same-name endpoint collision.",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "L25",
+      "baseline_line": 25,
+      "description": "REWORK A-2: distinguish a child source from a child target using the authenticated `From` route; a root sender routed to a child target still receives exactly one notice, while child-source binding checks remain fail-closed. Regression: `TestN6RootSenderToChildTargetStillGetsNotice` (rc=0 at b2a98e0f).",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "L26",
+      "baseline_line": 26,
+      "description": "REWORK B-3: start the History projector only after `wireNewPlatform` completes identity-mode wiring. Regression: `TestN6ProjectorStartsAfterIdentityWiring` (rc=0 at b2a98e0f).",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "L27",
+      "baseline_line": 27,
+      "description": "REWORK B-4: snapshot the authenticated stable source Agent ID on the durable delivery and carry it into the notice outbox; revoked/missing original identity stays pending and cannot bind to same-name re-enrollment. Regressions: `TestRouteToSessionPersistsAuthenticatedSenderAgentID`, `TestN6PendingRootNoticeKeepsOriginalIdentityAfterSameNameReenrollment`, and `TestN6LegacyRootNoticeWithoutStableIdentityFailsClosed` (rc=0 at b2a98e0f).",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r62-n6-failure-notice",
+      "task": "L28",
+      "baseline_line": 28,
+      "description": "Final implementation gates at product source `c60e0eaa5364e379350b679fb1526bc70e7e35e2`: canonical via `./build.sh --test-only` rc=0 (532.748s); PG strict `./internal/store -count=3` rc=0 (272.068s); PG strict `./cmd/workpulse -count=1` rc=0 (226.055s); PG strict `./internal/store/... -count=3` rc=0. Initial serial m8 Z-3 rounds rc `0/0/0/0/1`; fifth-round failure was `TestNewSessionNameNotifiesFeishuOnceAndReconnectFlappingStaySilent`, `hub_test.go:3741`, SQLite `interrupted (9)`. Follow-up: targeted `-count=30` was c60 30/0 PASS/FAIL, while corrected merge-base `444643076f5933c4657535f8b5f0e2511c16b4e4` was 28/2; both failures were the same SQLite interruption. The test file and directly exercised `HandleSessionWS` and `SQLite.ListSessionEndpoints` functions are unchanged between these anchors. Independent full-package m8 rounds 6 and 7 on c60 both rc=0 (PASS=1657, FAIL=0, SKIP=45 each; 268.740s and 266.602s). JSONL evidence and SHA-256 are in `/tmp/n6-gates-c60e0eaa` and `/tmp/n6-m8-reruns`; no standalone retry replaced a full round. This follow-up records an intermittent baseline failure and leaves final freeze disposition to the lead. `HUB_TEST_PG_STRICT=1`, Go 1.22.2, user `dev`.",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r62-n6-failure-notice/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": [
+        [
+          "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+          "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+        ],
+        [
+          "docs/reviews/r63-n6-impl/B6/REPORT.md",
+          "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+        ],
+        [
+          "docs/reviews/r63-integration-20261120/REPORT.md",
+          "765a18bcc79caa8ee26081a86257796ccc310f3d"
+        ]
+      ]
+    },
+    {
+      "change": "r7-confirm-immutable-version",
+      "task": "T-01",
+      "baseline_line": 7,
+      "description": "T-01 核固定决议与月计划、读取最小基线/context；编写 proposal/design/增量，每条需求附正反场景，形成 R7 全部需求与任务映射。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r7-confirm-immutable-version/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r7-confirm-immutable-version",
+      "task": "T-02",
+      "baseline_line": 8,
+      "description": "T-02 OpenSpec 1.16.0 / Node >=22.12 / 关闭遥测运行 `openspec validate --all --strict --no-interactive`；核改动仅规格、R11 锚不变；记录完整 tip/tree 后冻结交审。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r7-confirm-immutable-version/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r7-confirm-immutable-version",
+      "task": "T-03",
+      "baseline_line": 12,
+      "description": "T-03 等 prodops 核主体/ACL、仓库/commit/目录查询事实和凭据管理位置；按已批共用 R7-PM01 及三类豁免，补反例样本及预期、实际接口/时限/路径，复核本次派单后规格变化并 strict；未定不得实施版本有效性自动判定。 【乙；交接：实际 GitHub/工蜂主体ACL、目录查询事实及secret位置未核；prodops/提供方负责人补事实。】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/r7-confirm-immutable-version/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r7-confirm-immutable-version",
+      "task": "T-04",
+      "baseline_line": 16,
+      "description": "T-04 实现 R7-001/002/006，S01/S02：合法事实与可见坐标、逐主体授权/拒绝、异常输入、缓存撤权和界面语义；同步相应正反验证，记录证据。 【乙；交接：当前 R7 bridge 默认503、提供方/ACL接线未完成；由实现席按核实接口完成并测撤权/异常矩阵。】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/r7-confirm-immutable-version/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r7-confirm-immutable-version",
+      "task": "T-05",
+      "baseline_line": 17,
+      "description": "T-05 实现 R7-003～005，S01/S02：带版本策略比较、四类实质变化、三类豁免及混合实质修改反例、无关变化、强推、历史不可读、并发/迟到与未知判定；逐格验证该失效确实失效、不该失效不误失效，并记录证据。 【乙；交接：缺真实版本策略读取与全场景失效判定，核心实现未完成；实现席补齐。】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/r7-confirm-immutable-version/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r7-confirm-immutable-version",
+      "task": "T-06",
+      "baseline_line": 18,
+      "description": "T-06 实现 R7-007，S01/S02：追加历史/幂等及确认不生成验收发布；执行该提醒确实提醒、该拒确实拒且正常路径不误拒的相应场景。 【乙；交接：缺R7真实提醒/拒绝路径和追加历史验收；实现席完成后交独立QA。】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/r7-confirm-immutable-version/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r7-confirm-immutable-version",
+      "task": "T-07",
+      "baseline_line": 22,
+      "description": "T-07 按 R7 全部场景逐个记录 PASS/FAIL/未执行/不适用与证据；四格场景逐格单列。用真实受控 Git 测试仓、独立权限主体与浏览器验证，不能以模拟通过替代真实权限验收；由质量保障组独立复核，非本席自验收。 【乙；交接：缺真实受控Git仓、独立权限主体与全场景独立复核；由 QA 执行。】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/r7-confirm-immutable-version/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r7-confirm-immutable-version",
+      "task": "T-08",
+      "baseline_line": 23,
+      "description": "T-08 获授权再做预发，复核源码未通过消息/文件服务交换、完整坐标审计、确认失效和 MR/委员会区分，另行申请 GO。未获授权不部署、不重启、不改线上配置。 【乙；交接：缺预发授权与环境GO证据；业主授权后 prodops 验证。】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/r7-confirm-immutable-version/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r7-confirm-immutable-version",
+      "task": "T-09",
+      "baseline_line": 27,
+      "description": "T-09 按组长授权实现 R7-001/002/005/006/007 的独立核心：不可变坐标/身份/时刻/含义、SQLite 持久化与幂等、全长 commit 的安全 Console 展示、委员会/MR 分离；无真实 Git 依赖时默认拒绝并明确剩余边界。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r7-confirm-immutable-version/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r7-confirm-immutable-version",
+      "task": "T-10",
+      "baseline_line": 28,
+      "description": "T-10 按 R7-003/004 提供可替换候选 A 策略且默认关闭，默认不同 SHA 待核对；覆盖四类实质变化、强推不转移、无关提交、未知/错版本读取及默认策略不启用；已批豁免由下方 T-11 追加；跑相关包、race、浏览器和 run-build-tests，记录精确结果后冻结本次交件。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r7-confirm-immutable-version/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r7-confirm-immutable-version",
+      "task": "T-11",
+      "baseline_line": 45,
+      "description": "T-11 追加已批 A 策略三类豁免、正反场景及固定策略版本；默认关闭。核真实提供方/委员会/ACL 适配仍未装配、迁移与发布控制器未改；相关验证与证据完成后冻结新 tip 交组长。旧交接中的 PM 待批为历史状态，不代表当前阻塞。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r7-confirm-immutable-version/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r8-evidence-driven-change-lifecycle",
+      "task": "T-01",
+      "baseline_line": 7,
+      "description": "T-01 核固定决议/月计划/验收计划与真实代码，建立最小基线/context、R8-001～009、各步守卫表及正反场景。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r8-evidence-driven-change-lifecycle/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r8-evidence-driven-change-lifecycle",
+      "task": "T-02",
+      "baseline_line": 8,
+      "description": "T-02 用OpenSpec1.16.0/Node>=22.12/遥测关闭执行validate --all --strict --no-interactive；核仅OpenSpec文档，记录tip/tree与读数后冻结交审。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r8-evidence-driven-change-lifecycle/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r8-evidence-driven-change-lifecycle",
+      "task": "T-03",
+      "baseline_line": 12,
+      "description": "T-03 按已决R8-A05核R8-A01～04：GitHub/工蜂当前head/所需审阅集合/批准有效性及显式委员会标记字段、可信推进/结果/QA/发布主体、MR/PM及委员会范围按需R7完整当前事实、任务/场景集合与适用映射、发布关联、事务与幂等；补实际代码位置/接口和secret管理位置，核派单后规格并strict，依赖未知前不开放推进。 【乙；交接：真实 GitHub/工蜂有效审批、PM/委员会字段、可信主体与secret位置未核；prodops/提供方负责人补事实。】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/r8-evidence-driven-change-lifecycle/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r8-evidence-driven-change-lifecycle",
+      "task": "T-04",
+      "baseline_line": 16,
+      "description": "T-04 实现R8-001/002/007的合法边、普通MR当前head所需批准+同SHA全部PM回应、显式委员会范围附加同SHA R7、幂等和提交重核；按R8-002-S01～S06及其它S01/S02逐格验证普通无Console可过、任一正向标记均需R7、风险/作者不推断类别、旧批准/撤回/漏人/未知集合/模糊或过期PM不放行、head/类别竞争重核。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r8-evidence-driven-change-lifecycle/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r8-evidence-driven-change-lifecycle",
+      "task": "T-05",
+      "baseline_line": 17,
+      "description": "T-05 实现R8-003/004/006的完整任务/交接、Scenario四态与追加修正；按S01/S02验证全勾缺交接、集合缺页、FAIL、缺证据/理由、错编号/身份/版本不放行，带理由未执行可归档但不显示全PASS。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r8-evidence-driven-change-lifecycle/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r8-evidence-driven-change-lifecycle",
+      "task": "T-06",
+      "baseline_line": 18,
+      "description": "T-06 实现R8-005/008的发布事实与工具动作分离；按S01/S02验证release_id/环境/成功覆盖依据缺一不可，预发不冒充生产，tasks/strict/CLI archive不洗绿FAIL/未执行，也不造发布。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r8-evidence-driven-change-lifecycle/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r8-evidence-driven-change-lifecycle",
+      "task": "T-07",
+      "baseline_line": 19,
+      "description": "T-07 实现R8-009及各守卫的Console/审计/权限；按S01/S02验证全长SHA、证据/环境/阻塞可定位、撤权缓存/跨提供方不泄漏、审计失败状态不分裂，并同步context实际路径。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r8-evidence-driven-change-lifecycle/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r8-evidence-driven-change-lifecycle",
+      "task": "T-08",
+      "baseline_line": 23,
+      "description": "T-08 对R8全场景及各格记录PASS/FAIL/未执行/不适用和证据；用真实受控事实和隔离数据逐边验收，QA独立复核，不以stub通过代替R7/R9/提供方可用证明；另获预发授权再验证环境与申请GO。 【乙；交接：缺真实提供方受控事实及独立QA/预发授权；由 QA 与 owner 完成，不能以stub测试代替。】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/r8-evidence-driven-change-lifecycle/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r9-pm-decision-request",
+      "task": "T-01",
+      "baseline_line": 7,
+      "description": "T-01 读取固定来源6a2048187be7660f1c56a85d8ad79c743702d250的R9/11月第3节五条/委员会第8条；核既有私聊/旧澄清/R5只读/R8事实输入，补最小主规格/context、R9-001～009增量、design与前置/PM选项。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r9-pm-decision-request/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r9-pm-decision-request",
+      "task": "T-02",
+      "baseline_line": 8,
+      "description": "T-02 OpenSpec1.16.0/Node≥22.12/telemetry0单变更与全仓strict rc0；核仅R9文档新增、R10与产品字节不变，沿用同基线本任务已通过仓库门记录，推工蜂同分支后核tip并独立冻结交审。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r9-pm-decision-request/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r9-pm-decision-request",
+      "task": "T-03",
+      "baseline_line": 12,
+      "description": "T-03 PM01～03已定；R9-B01～03基线技术事实已核并列明文件:行。三项均仅部分具备，缺口另待实现任务解决；勾选仅代表事实核实完成，不表示R9完整就绪或授权。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r9-pm-decision-request/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r9-pm-decision-request",
+      "task": "T-03.1",
+      "baseline_line": 13,
+      "description": "T-03.1 独立核0659d208第㉒条并回写：PM01原A只在平台记录、MR后置且不新申请写权限；PM02首轮24小时后每6小时催、超时只停住；PM03每点一PM、多人拆点。原选项保留、编号直接对应。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r9-pm-decision-request/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r9-pm-decision-request",
+      "task": "T-03.2",
+      "baseline_line": 14,
+      "description": "T-03.2 已按r48基线完成R9-A01/02/04身份映射、可信私聊入站、幂等/outbox/周期设施及A03写回边界事实盘点，判定与逐项文件行号见context.md及design.md；现有能力仅部分具备，缺口须在实现前补齐。MR评论写权限/真实写回按已定PM01后置且不新申请。此勾选只表示前置核实完成，不代表R9完整就绪；T-04起实现仍另派。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r9-pm-decision-request/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r9-pm-decision-request",
+      "task": "T-04",
+      "baseline_line": 15,
+      "description": "T-04 实施R9-001/002固定点集合、双渠道同事务投递与真实状态；覆盖不完整决策点、双渠道投递和持久请求，并运行目标变异。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r9-pm-decision-request/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r9-pm-decision-request",
+      "task": "T-05",
+      "baseline_line": 16,
+      "description": "T-05 实施R9-003/004明确回应、身份/关联、最先有效CAS及关闭另一待办；覆盖Console三种意见、可信私聊、错误身份/来源/旧关联、竞争回应和非R9输入放行，并运行目标变异。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r9-pm-decision-request/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r9-pm-decision-request",
+      "task": "T-06",
+      "baseline_line": 17,
+      "description": "T-06 实施R9-005/006内容指纹/映射代际失效重发、超时/SPEC_REVIEW及周期去重；覆盖字段变化、未配置PM、映射更新、沉默/催办周期和状态恢复，并运行目标变异。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r9-pm-decision-request/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r9-pm-decision-request",
+      "task": "T-07",
+      "baseline_line": 18,
+      "description": "T-07 实施PM01裁定的平台记录与MR后置状态；不申请评论写权限、不写MR、不做真实评论。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r9-pm-decision-request/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r9-pm-decision-request",
+      "task": "T-08",
+      "baseline_line": 19,
+      "description": "T-08 实施R9-008/009持久幂等、重启/回执unknown、管理员权限与审计；覆盖重复/重启、当前ACL及迁移账本反例，并运行目标变异。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r9-pm-decision-request/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r9-pm-decision-request",
+      "task": "T-09",
+      "baseline_line": 20,
+      "description": "T-09 执行design九行正反格及目标变异，并运行构建、包测试、race分片、PG strict与OpenSpec strict；结果、跳过原因及提交坐标见S-R51-R9-IMPL交接记录。独立验收未勾；真实provider闭环未执行。",
+      "before": true,
+      "after": true,
+      "source_path": "openspec/changes/r9-pm-decision-request/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    },
+    {
+      "change": "r9-pm-decision-request",
+      "task": "T-10",
+      "baseline_line": 21,
+      "description": "T-10 验收后另申请预发/生产GO与切换就绪结论；群通知保持挂起不依赖，不新接Slack、不archive/apply、不改R10/r46冻结分支。 【乙；交接：缺验收后预发/生产GO与切换就绪结论；由独立QA出验收，业主/PM批GO，prodops记录发布事实。】",
+      "before": false,
+      "after": false,
+      "source_path": "openspec/changes/r9-pm-decision-request/tasks.md",
+      "source_commit": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+      "proofs": []
+    }
+  ],
+  "proofs": {
+    "c5-delivery-archive": [
+      [
+        "docs/reviews/c5-delivery-archive/REPORT.md",
+        "5092f66f5ac7ab8b7bec2fb5f4fdf5b5b1933d13"
+      ],
+      [
+        "docs/reviews/c5-7cea-review-20261120/REPORT.md",
+        "a0e7591f43ab027b498a4c1ef1eba084f5b30d85"
+      ],
+      [
+        "docs/reviews/r63-integration-20261120/REPORT.md",
+        "765a18bcc79caa8ee26081a86257796ccc310f3d"
+      ]
+    ],
+    "extseat-dedup-a": [
+      [
+        "docs/reviews/dedup-f4-425-review-20261120/REPORT.md",
+        "d0e91d88427a7ebe2787b8dc989dbe33d5234a28"
+      ],
+      [
+        "docs/reviews/extseat-dedup-a/REPORT.md",
+        "425c85b51e92e57c67ea8a398e23d6a008f48a35"
+      ],
+      [
+        "docs/reviews/r63-integration-20261120/REPORT.md",
+        "765a18bcc79caa8ee26081a86257796ccc310f3d"
+      ]
+    ],
+    "r62-n6-failure-notice": [
+      [
+        "docs/reviews/r62-n6-design-coder56/REPORT-3-9cae701d.md",
+        "132e723fc53a0a0b2d5037d07552614fe6c142f1"
+      ],
+      [
+        "docs/reviews/r63-n6-impl/B6/REPORT.md",
+        "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3"
+      ],
+      [
+        "docs/reviews/r63-integration-20261120/REPORT.md",
+        "765a18bcc79caa8ee26081a86257796ccc310f3d"
+      ]
+    ],
+    "helper-release-order": [
+      [
+        "docs/reviews/helper-release-order-20261120/REPORT.md",
+        "c70e6a708cb9738b59d283372065674364cb9634"
+      ],
+      [
+        "docs/reviews/helper-reason-text-20261120/REPORT.md",
+        "dbdce9a957770e2f3d669bb1cad581c3a2b21ebe"
+      ]
+    ],
+    "r62-live-consent-targets": [
+      [
+        "docs/reviews/live-targets-final/REPORT.md",
+        "3b657980e140fad629a209e3458b4c64f820d61d"
+      ],
+      [
+        "docs/reviews/r63-live-targets-review/REPORT.md",
+        "26a6b9c6a947cf2695d0cea7789f1d9565c5652b"
+      ],
+      [
+        "docs/reviews/r63-integration-20261120/REPORT.md",
+        "765a18bcc79caa8ee26081a86257796ccc310f3d"
+      ]
+    ]
+  },
+  "archive_candidates": [
+    "c5-delivery-archive",
+    "extseat-dedup-a",
+    "helper-release-order",
+    "r62-n6-failure-notice"
+  ],
+  "retained": {
+    "agent-http-mcp-gateway": "T-04/T-10真实标准客户端完整互操作及外端收取/自主循环尚缺闭环；T-13 subscriptions/listen取舍待PM。后续完整身份设计不等于本任务验收。",
+    "feishu-agent-sticky-default": "T-08真实飞书桌面/移动端回入、重启及迟到/并发矩阵缺；T-09独立验收/原F-01最终闭环未见本单可取证据。",
+    "hub-graceful-shutdown": "T-11剩S011独立QA验收与回写，既有上线不代替该专门证据。",
+    "r1-identify-high-risk-changes": "T-03真实Git托管主体/ACL/接口事实；T-05双提供方实际接线；T-08隔离MR双端独立验收待补。",
+    "r11-freeze-legacy-console-spec": "T-05原列表业主只读尚缺完整实现；T-07完整矩阵依赖该项；T-08授权预发/切换证据缺。",
+    "r5-render-openspec-readonly": "T-07真实托管仓获权/失权主体CSR矩阵、T-08授权预发网络/审计/凭据路径验收未齐。",
+    "r6-coordinate-review": "T-07真实仓库/独立权限主体及QA全场景、T-08授权预发实际出站/提醒证据未齐。",
+    "r62-live-consent-targets": "真实0116+0117甲源组合已有r63集成报告/刀；单源qwen独立PASS也已取到，但任务明定的组合后独立qwen复核未见精确报告，Integration follow-up保留未勾。由组长安排qwen补核或明确调整该任务验收责任后再归档。",
+    "r7-confirm-immutable-version": "T-03～T-08真实提供方/ACL与bridge接线、有效性/提醒/历史实现、独立矩阵及授权预发未齐。",
+    "r8-evidence-driven-change-lifecycle": "T-03真实审批/PM/委员会/主体事实和T-08真实受控事实独立验收未齐。",
+    "r9-pm-decision-request": "T-10独立验收后切换就绪与功能GO未见专属证据；版本上线不证明默认关闭功能已验收。"
+  }
+}

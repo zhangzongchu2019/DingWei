@@ -1,0 +1,332 @@
+[
+  {
+    "name": "canonical",
+    "cmd": [
+      "sh",
+      "scripts/run-build-tests.sh"
+    ],
+    "started": "2026-11-23T09:02:39.987768+00:00",
+    "ended": "2026-11-23T09:12:16.944266+00:00",
+    "seconds": 576.956,
+    "rc": 0,
+    "log": "canonical.log.gz",
+    "raw_sha256": "fcb3dd0bd6bad94c11e59c8ea16be99691dd672d5dc7883f2f80984c0a793c0e",
+    "gzip_sha256": "d4ac0863f7cb1ce491378bac2b5234192e695ec0a38cb66a42a938a4dbc7e0d5"
+  },
+  {
+    "name": "cmd-workpulse",
+    "cmd": [
+      "go",
+      "test",
+      "-json",
+      "./cmd/workpulse",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "90m"
+    ],
+    "started": "2026-11-23T09:12:16.944517+00:00",
+    "ended": "2026-11-23T09:16:10.108418+00:00",
+    "seconds": 233.164,
+    "rc": 0,
+    "log": "cmd-workpulse.log.gz",
+    "raw_sha256": "e01b08c44144234d9cd9cc2d17ee1108d736f33af736c7e8a43c06ba5cb21396",
+    "gzip_sha256": "2780adb06ff2e5e0ba5ecc055c35e976f9c6b5c1bb9ccfd0bc272a1a41ff862a",
+    "counts_all": {
+      "pass": 291,
+      "skip": 7,
+      "fail": 0
+    },
+    "counts_top": {
+      "pass": 183,
+      "skip": 7,
+      "fail": 0
+    },
+    "skip_tests": [
+      "TestDCRAdditiveMigrationOldBinaryAndForward",
+      "TestNPSessionPG8To9AndR50BinaryCompatibility",
+      "TestR31OldBinarySchemaReadCompatibility",
+      "TestHLCFaultProcessMatrix",
+      "TestHLCBindFailure",
+      "TestHLCLoadMatrix",
+      "TestHLCS007Full"
+    ]
+  },
+  {
+    "name": "internal-changeflow",
+    "cmd": [
+      "go",
+      "test",
+      "-json",
+      "./internal/changeflow",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "90m"
+    ],
+    "started": "2026-11-23T09:16:10.108733+00:00",
+    "ended": "2026-11-23T09:16:10.477923+00:00",
+    "seconds": 0.369,
+    "rc": 0,
+    "log": "internal-changeflow.log.gz",
+    "raw_sha256": "9ac186eebaba4dfb6d010cb5a5114f28ff6ddec1d913bcfd599e8d5486dfe629",
+    "gzip_sha256": "cb51cfec48483570389bd597a45b20f241c64c3a3f27b18d089b1ad3aa3b29e6",
+    "counts_all": {
+      "pass": 56,
+      "skip": 0,
+      "fail": 0
+    },
+    "counts_top": {
+      "pass": 6,
+      "skip": 0,
+      "fail": 0
+    },
+    "skip_tests": []
+  },
+  {
+    "name": "internal-coordinatereview",
+    "cmd": [
+      "go",
+      "test",
+      "-json",
+      "./internal/coordinatereview",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "90m"
+    ],
+    "started": "2026-11-23T09:16:10.478193+00:00",
+    "ended": "2026-11-23T09:16:15.064568+00:00",
+    "seconds": 4.586,
+    "rc": 0,
+    "log": "internal-coordinatereview.log.gz",
+    "raw_sha256": "c6e1badc613c46d6afb531c448145387068f8778a9095f6a4c82b0be94f35399",
+    "gzip_sha256": "871e58b49b6a241eb4da1e2e7054df35b32dec0dbe748ef7722d213d5edc70b2",
+    "counts_all": {
+      "pass": 24,
+      "skip": 0,
+      "fail": 0
+    },
+    "counts_top": {
+      "pass": 11,
+      "skip": 0,
+      "fail": 0
+    },
+    "skip_tests": []
+  },
+  {
+    "name": "internal-specconfirm",
+    "cmd": [
+      "go",
+      "test",
+      "-json",
+      "./internal/specconfirm",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "90m"
+    ],
+    "started": "2026-11-23T09:16:15.064856+00:00",
+    "ended": "2026-11-23T09:16:15.311398+00:00",
+    "seconds": 0.247,
+    "rc": 0,
+    "log": "internal-specconfirm.log.gz",
+    "raw_sha256": "7f86e3db7fc3485debc4270bb1947d23dd769e5312ec24221f2c5e38e3c60bcd",
+    "gzip_sha256": "e1231ab0237307476e0bfbd595503bd2aec8b69274bd17dd47ae38a846ee8bef",
+    "counts_all": {
+      "pass": 51,
+      "skip": 0,
+      "fail": 0
+    },
+    "counts_top": {
+      "pass": 8,
+      "skip": 0,
+      "fail": 0
+    },
+    "skip_tests": []
+  },
+  {
+    "name": "internal-specread",
+    "cmd": [
+      "go",
+      "test",
+      "-json",
+      "./internal/specread",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "90m"
+    ],
+    "started": "2026-11-23T09:16:15.311702+00:00",
+    "ended": "2026-11-23T09:16:15.895719+00:00",
+    "seconds": 0.584,
+    "rc": 0,
+    "log": "internal-specread.log.gz",
+    "raw_sha256": "b3b0ed0bf50a89c0a00bf3014de81bad5a5bfb675dd5cf7e0d91f0f0cfecd8ff",
+    "gzip_sha256": "3e16730ce59597e51b9d0db22f2322ac569d5a8f1d76deb9474d37f77fa94675",
+    "counts_all": {
+      "pass": 105,
+      "skip": 0,
+      "fail": 0
+    },
+    "counts_top": {
+      "pass": 18,
+      "skip": 0,
+      "fail": 0
+    },
+    "skip_tests": []
+  },
+  {
+    "name": "internal-taskdispatch",
+    "cmd": [
+      "go",
+      "test",
+      "-json",
+      "./internal/taskdispatch",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "90m"
+    ],
+    "started": "2026-11-23T09:16:15.896031+00:00",
+    "ended": "2026-11-23T09:16:53.699443+00:00",
+    "seconds": 37.803,
+    "rc": 0,
+    "log": "internal-taskdispatch.log.gz",
+    "raw_sha256": "d961c749f264eef6f3cae5c4f81a55827b4c3a6247b921dfabeceaa98d5de308",
+    "gzip_sha256": "4e159357bb1a4fdc6f6ffd9ede3901349abd16b9c9b1efa14c3acc05bb020316",
+    "counts_all": {
+      "pass": 54,
+      "skip": 0,
+      "fail": 0
+    },
+    "counts_top": {
+      "pass": 15,
+      "skip": 0,
+      "fail": 0
+    },
+    "skip_tests": []
+  },
+  {
+    "name": "internal-store",
+    "cmd": [
+      "go",
+      "test",
+      "-json",
+      "./internal/store",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "90m"
+    ],
+    "started": "2026-11-23T09:16:53.699782+00:00",
+    "ended": "2026-11-23T09:18:40.900169+00:00",
+    "seconds": 107.2,
+    "rc": 0,
+    "log": "internal-store.log.gz",
+    "raw_sha256": "b008611b5ece6ae6adc6e8a92002b89d46898564edd76634a5dfb8b9cfe0983c",
+    "gzip_sha256": "f6c8cd0c88219e2946a7734b7393fd301191458a6e1f88f363bed7eea3ee2594",
+    "counts_all": {
+      "pass": 705,
+      "skip": 5,
+      "fail": 0
+    },
+    "counts_top": {
+      "pass": 432,
+      "skip": 5,
+      "fail": 0
+    },
+    "skip_tests": [
+      "TestConsoleTaskLegacyDODMigrationPendingProductionCount",
+      "TestConsoleTaskStartRequiresAcceptanceLinkPendingStartGateRuling",
+      "TestFeishuStickyOldHubMigrationRollbackCompatibility",
+      "TestR10OldR48HubUpgradeAndRollbackOnIsolatedCopy",
+      "TestR10RestartChildAuthority"
+    ]
+  },
+  {
+    "name": "internal-m8",
+    "cmd": [
+      "go",
+      "test",
+      "-json",
+      "./internal/m8",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "90m"
+    ],
+    "started": "2026-11-23T09:18:40.900527+00:00",
+    "ended": "2026-11-23T09:23:34.601887+00:00",
+    "seconds": 293.701,
+    "rc": 0,
+    "log": "internal-m8.log.gz",
+    "raw_sha256": "95efc10ac1abdacff6e3d6049add32bf4977baac961366f00b7618312e48df2d",
+    "gzip_sha256": "45eaaeb5e069b5fd1901d7e66c1a57d75dc708d03e89a1430d648a7582742f8d",
+    "counts_all": {
+      "pass": 1683,
+      "skip": 45,
+      "fail": 0
+    },
+    "counts_top": {
+      "pass": 1006,
+      "skip": 27,
+      "fail": 0
+    },
+    "skip_tests": [
+      "TestDeviceClaimAcrossActualClientAndHub",
+      "TestDeviceClaimAcrossActualClientAndPostgres",
+      "TestChangeEvidenceConsoleBrowser",
+      "TestMuxProductHTTP1EightSeats",
+      "TestConsolePlatformPayloadDump",
+      "TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel",
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude",
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex",
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist",
+      "TestDeliveryACKActualCLICancelAtomicBoundary/claude",
+      "TestDeliveryACKActualCLICancelAtomicBoundary/codex",
+      "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude",
+      "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex",
+      "TestDeliveryACKActualCLILateWireTerminal",
+      "TestDesktopMCPRoundTripAcrossRealHub",
+      "TestFailureNoticeDriverTurnEndToEnd",
+      "TestGroupReplyMCP",
+      "TestHelperSelfUpdateEndToEnd/install_restart_confirm",
+      "TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory",
+      "TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason",
+      "TestHelper0232MixedVersionEndToEnd",
+      "TestHostedBodySendAcrossRealHub",
+      "TestHostedBodySendSameRequestIDAcrossCLIProcesses",
+      "TestEnvelopeReadTimeoutEnvironmentChild",
+      "TestLegacyIngressSmallControlBlockedPhysicalWrite",
+      "TestLegacyIngressBurstKeepsFIFOAndCommittedACK",
+      "TestLegacyIngressReadPauseResumesWithoutDisconnect",
+      "TestLegacyIngressSmallControlReadPause",
+      "TestLegacyIngressLimitedWirePongCompetition",
+      "TestLegacyIngressDefaultCycleLongBusinessKeepsPong",
+      "TestPilotQuestionAcrossRealHTTPHelperIPCMCP",
+      "TestPilotTemplateAcrossRealHTTPHelperIPCMCP",
+      "TestProjectContextAcrossRealHTTPHelperIPCMCP",
+      "TestR60OutboundControlBackpressureRecoversWithSendStatus",
+      "TestSessionHistoryTwentyAgentPublishP99",
+      "TestSpecMCPEndToEnd",
+      "TestBlockerAcrossRealHTTPHelperIPCMCP"
+    ]
+  }
+]

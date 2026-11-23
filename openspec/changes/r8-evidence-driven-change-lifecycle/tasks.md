@@ -38,3 +38,11 @@ OpenSpec status 的 planningComplete/isComplete 仅表示规划文件齐备，�
 ### 本次清账交接（2026-11-08）
 - T-03：真实 GitHub/工蜂有效审批、PM/委员会字段、可信主体与secret位置未核；prodops/提供方负责人补事实。 证据边界：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395。
 - T-08：缺真实提供方受控事实及独立QA/预发授权；由 QA 与 owner 完成，不能以stub测试代替。 证据边界：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395。
+
+
+## r63清账交接（2026-11-23）
+
+- 执行者coder56solzzc.zzc，发布源 eb1d47a6b79e6ab2f8775e26a18855d411e68fc3；当前清账commit以本分支Git为准，不自引用。
+- 完成：逐项核对本文件勾选与源对象，原已勾项保持原完成层次；本次补勾 无。证据：eb1d47a6b79e6ab2f8775e26a18855d411e68fc3:openspec/changes/r8-evidence-driven-change-lifecycle/tasks.md。
+- 阻塞／未完成：T-03真实审批/PM/委员会/主体事实和T-08真实受控事实独立验收未齐。
+- 下一步：保留本change，按上述责任补证后复核，不归档。

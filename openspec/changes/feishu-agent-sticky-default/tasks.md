@@ -79,3 +79,11 @@
 ### 本次清账交接（2026-11-08）
 - T-08：缺真实飞书桌面/移动端复制回入及Hub重启、迟到/并发矩阵；业主授权并提供真实客户端后由 QA/prodops 执行。 证据边界：docs/reviews/togpt60-r49-r14-t09-acceptance/REPORT.md @ f0801adbdc9946a803067610d0d106b0e0e61ce2; docs/reviews/prodops-r53-prod-closeout-20261107/RESULT.md @ 2965ace9d9d5935dae78df0a5bf58ba5222e7804。
 - T-09：F-01安全阻断未修复/未有通过复验；实现负责人修复，QA独立复验后另申GO。证据：docs/reviews/togpt60-r49-r14-t09-acceptance/REPORT.md @ f0801adbdc9946a803067610d0d106b0e0e61ce2。
+
+
+## r63清账交接（2026-11-23）
+
+- 执行者coder56solzzc.zzc，发布源 eb1d47a6b79e6ab2f8775e26a18855d411e68fc3；当前清账commit以本分支Git为准，不自引用。
+- 完成：逐项核对本文件勾选与源对象，原已勾项保持原完成层次；本次补勾 无。证据：eb1d47a6b79e6ab2f8775e26a18855d411e68fc3:openspec/changes/feishu-agent-sticky-default/tasks.md。
+- 阻塞／未完成：T-08真实飞书桌面/移动端回入、重启及迟到/并发矩阵缺；T-09独立验收/原F-01最终闭环未见本单可取证据。
+- 下一步：保留本change，按上述责任补证后复核，不归档。

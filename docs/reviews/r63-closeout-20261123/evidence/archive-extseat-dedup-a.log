@@ -1,0 +1,9 @@
+Task status: ✓ Complete
+
+Specs to update:
+  extseat-dedup: create
+Applying changes to openspec/specs/extseat-dedup/spec.md:
+  + 7 added
+Totals: + 7, ~ 0, - 0, → 0
+Specs updated successfully.
+Change 'extseat-dedup-a' archived as '2026-11-23-extseat-dedup-a'.
