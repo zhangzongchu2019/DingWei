@@ -343,14 +343,27 @@ func (p *PG) Cleanup(ctx context.Context, now time.Time, limit int) error {
 		if e := p.observeClockTx(ctx, tx); e != nil {
 			return e
 		}
-		if _, e := tx.Exec(ctx, `DELETE FROM np_fr1_reply_operation WHERE operation_id IN(SELECT operation_id FROM np_fr1_reply_operation WHERE expires_at<=$1 ORDER BY expires_at,operation_id LIMIT $2)`, now, limit); e != nil {
-			return e
-		}
-		_, e := tx.Exec(ctx, `DELETE FROM np_fr1_sent_map WHERE intent_id IN(SELECT intent_id FROM np_fr1_sent_map WHERE expires_at<=$1 ORDER BY expires_at,intent_id LIMIT $2)`, now, limit)
+
+		remaining := limit
+		result, e := tx.Exec(ctx, `DELETE FROM np_fr1_reply_operation WHERE operation_id IN(SELECT operation_id FROM np_fr1_reply_operation WHERE expires_at<=$1 ORDER BY expires_at,operation_id LIMIT $2)`, now, remaining)
 		if e != nil {
 			return e
 		}
-		_, e = tx.Exec(ctx, `DELETE FROM np_fr1_outbound_intent WHERE id IN(SELECT i.id FROM np_fr1_outbound_intent i WHERE expires_at<=$1 AND NOT EXISTS(SELECT 1 FROM np_fr1_sent_map m WHERE m.intent_id=i.id) ORDER BY expires_at,id LIMIT $2)`, now, limit)
+		n, e := result.RowsAffected()
+		if e != nil {
+			return e
+		}
+		remaining -= int(n)
+		result, e = tx.Exec(ctx, `DELETE FROM np_fr1_sent_map WHERE intent_id IN(SELECT intent_id FROM np_fr1_sent_map WHERE expires_at<=$1 ORDER BY expires_at,intent_id LIMIT $2)`, now, remaining)
+		if e != nil {
+			return e
+		}
+		n, e = result.RowsAffected()
+		if e != nil {
+			return e
+		}
+		remaining -= int(n)
+		_, e = tx.Exec(ctx, `DELETE FROM np_fr1_outbound_intent WHERE id IN(SELECT i.id FROM np_fr1_outbound_intent i WHERE expires_at<=$1 AND NOT EXISTS(SELECT 1 FROM np_fr1_sent_map m WHERE m.intent_id=i.id) ORDER BY expires_at,id LIMIT $2)`, now, remaining)
 		return e
 	})
 }
