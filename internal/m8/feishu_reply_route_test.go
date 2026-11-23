@@ -21,22 +21,30 @@ import (
 // PG transaction/CAS/fence behavior is separately tested against a real PG.
 type fr1HubJournal struct {
 	feishureply.Journal
-	mu                     sync.Mutex
-	r                      *r14Env
-	mapping                feishureply.Intent
-	ops                    map[string]feishureply.Operation
-	prepared               []feishureply.Intent
-	failAccept, failLookup bool
-	admission              func()
+	mu                       sync.Mutex
+	r                        *r14Env
+	mapping                  feishureply.Intent
+	ops                      map[string]feishureply.Operation
+	prepared                 []feishureply.Intent
+	failAccept, failLookup   bool
+	prepareErr               error
+	prepareCommitBeforeError bool
+	prepareCalls             int
+	admission                func()
 }
 
 func (j *fr1HubJournal) Enable(context.Context) error { return nil }
 func (j *fr1HubJournal) Prepare(_ context.Context, i feishureply.Intent) (feishureply.Intent, error) {
 	j.mu.Lock()
 	defer j.mu.Unlock()
+	j.prepareCalls++
+	if j.prepareErr != nil && !j.prepareCommitBeforeError {
+		return feishureply.Intent{}, j.prepareErr
+	}
 	i.ID = feishureply.ID()
 	j.prepared = append(j.prepared, i)
-	return i, nil
+	// A committed intent can accompany an error when the commit response is lost.
+	return i, j.prepareErr
 }
 func (j *fr1HubJournal) Lookup(_ context.Context, s feishureply.Scope, parent string) (feishureply.Intent, error) {
 	if j.failLookup {
@@ -499,5 +507,65 @@ func TestFR1ReconciliationWakesAmbiguousAcceptedRow(t *testing.T) {
 	got := r.readEnvUntil(r.peers["opus50ts"], time.Second, func(e model.Envelope) bool { return e.Body == "existing" })
 	if got == nil || r.repo.count() != 1 {
 		t.Fatal("FR1-005 ambiguous accepted row was not recovered without re-submission")
+	}
+}
+
+// Count calls at the production queue boundary and delegate to real SQLite, so
+// ignoring prepare errors cannot pass by merely omitting an FR1 marker.
+type fr1PrepareQueue struct {
+	*bus.DBQueue
+	enqueues int
+}
+
+func (q *fr1PrepareQueue) Enqueue(ctx context.Context, m model.Message) error {
+	q.enqueues++
+	return q.DBQueue.Enqueue(ctx, m)
+}
+
+func TestFR1PrepareFailureNoOutboundEnqueue(t *testing.T) {
+	for _, tc := range []struct {
+		name      string
+		committed bool
+	}{
+		{"PG-prepare-explicit-failure", false},
+		{"PG-prepare-commit-unknown", true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			r, j := fr1HubFixture(t)
+			ag, err := r.svc.Store.GetAgent(r.ctx, r.agID)
+			if err != nil {
+				t.Fatal(err)
+			}
+			q := &fr1PrepareQueue{DBQueue: bus.NewDBQueue(r.repo.SQLite, model.DirectionOut)}
+			r.hub.Outbound = q
+			ctx := withAMRRootSourceIdentity(r.ctx, amrRootSourceIdentity{agentID: r.agID, credential: ag.CredentialHash, keyID: AgentKeyID("zzc"), sessionName: "opus50ts"})
+			env := model.Envelope{ID: "prepare-fault", From: sessionAddress("opus50ts", string(AgentKeyID("zzc"))), To: "feishu:ou_alice", Body: "private reply"}
+			to := address{Kind: addressFeishu, OpenID: "ou_alice", BotName: "devplatform"}
+			injected := errors.New(tc.name)
+			j.prepareErr, j.prepareCommitBeforeError = injected, tc.committed
+			err = r.hub.routeToFeishu(ctx, to, env)
+			if q.enqueues != 0 {
+				t.Fatalf("FR1-R1 prepare error crossed outbound Enqueue: calls=%d", q.enqueues)
+			}
+			if !errors.Is(err, injected) {
+				t.Fatalf("FR1-R1 prepare error not propagated: got=%v want=%v", err, injected)
+			}
+			if j.prepareCalls != 1 || len(j.prepared) != map[bool]int{false: 0, true: 1}[tc.committed] {
+				t.Fatalf("fault injection not reached: calls=%d committed=%d", j.prepareCalls, len(j.prepared))
+			}
+			if m, err := q.Dequeue(r.ctx); err != nil || m != nil {
+				t.Fatalf("FR1-R1 SQLite outbound not empty: message=%+v err=%v", m, err)
+			}
+			// Clear only the fault. A healthy call through the same production
+			// route and real queue must produce exactly one marked outbound row.
+			j.prepareErr, j.prepareCommitBeforeError = nil, false
+			if err := r.hub.routeToFeishu(ctx, to, env); err != nil || q.enqueues != 1 {
+				t.Fatalf("healthy prepare control failed: err=%v calls=%d", err, q.enqueues)
+			}
+			m, err := q.Dequeue(r.ctx)
+			if err != nil || m == nil || m.FR1IntentID == "" || m.ID != env.ID {
+				t.Fatalf("healthy marked SQLite row missing: message=%+v err=%v", m, err)
+			}
+		})
 	}
 }
