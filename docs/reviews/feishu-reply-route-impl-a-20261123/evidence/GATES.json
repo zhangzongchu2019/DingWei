@@ -1,0 +1,176 @@
+{
+  "source_commit": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+  "utc": "2026-11-23T21:52:43.921351+00:00",
+  "uid": 1001,
+  "go": {
+    "rc": 1,
+    "command": "HUB_TEST_PG_STRICT=1 go test -p 1 ./cmd/workpulse ./internal/m8 ./internal/store ./internal/version ./internal/feishu ./internal/feishureply -count=1 -json",
+    "HOME": "/tmp/fr1-gates/release-home",
+    "TMPDIR": "/tmp/f1release",
+    "packages": {
+      "workpulse": {
+        "rc": 0,
+        "pass_events": 296,
+        "skip_events": 8,
+        "failed_tests": []
+      },
+      "m8": {
+        "rc": 0,
+        "pass_events": 1710,
+        "skip_events": 45,
+        "failed_tests": []
+      },
+      "store": {
+        "rc": 0,
+        "pass_events": 706,
+        "skip_events": 5,
+        "failed_tests": []
+      },
+      "version": {
+        "rc": 1,
+        "pass_events": 4,
+        "skip_events": 0,
+        "failed_tests": [
+          "TestR60ReleasePins"
+        ]
+      },
+      "feishu": {
+        "rc": 0,
+        "pass_events": 23,
+        "skip_events": 1,
+        "failed_tests": []
+      },
+      "feishureply": {
+        "rc": 0,
+        "pass_events": 18,
+        "skip_events": 0,
+        "failed_tests": []
+      }
+    }
+  },
+  "helper": {
+    "rc": 0,
+    "command": "sh scripts/run-build-tests.sh",
+    "profiles": [
+      {
+        "actual": 1299,
+        "actual_SH_DRIVER": "claude",
+        "expected": 1299,
+        "files": 97,
+        "groups": [
+          1290,
+          9
+        ],
+        "profile": "claude",
+        "rc": 0
+      },
+      {
+        "actual": 1299,
+        "actual_SH_DRIVER": "codex",
+        "expected": 1299,
+        "files": 97,
+        "groups": [
+          1290,
+          9
+        ],
+        "profile": "codex",
+        "rc": 0
+      }
+    ],
+    "complete_marker": true
+  },
+  "browser": {
+    "rc": 0,
+    "receipt_commit": "b9bc9f6b08873454bf631454ce158b8d456ceee5",
+    "suites": {
+      "console_helper_update": 0,
+      "console_live_targets": 0,
+      "history_provenance": 0,
+      "console_extseat_groups": 0,
+      "renderer_model_admission": 0,
+      "mcp_zero_consent": 0,
+      "sub_agent_tree": 0,
+      "openspec_binding_admin": 0,
+      "r14_sticky_browser": 0,
+      "coordinate_review_browser": 0,
+      "openspec_read_browser": 0,
+      "renderer_0206_file_render": 0,
+      "trusted_origins_file_flow": 0,
+      "console_browser": 0,
+      "console_mobile": 0,
+      "console_quota": 0,
+      "console_platform_admin": 0,
+      "console_task_board": 0,
+      "console_panel_pointerevents": 0,
+      "console_specs_theme": 0,
+      "console_temp_groups_offstate": 0,
+      "console_temp_groups": 0,
+      "renderer_in_console_iframe": 0,
+      "history_event_object": 0,
+      "view_input_capture_replay": 0,
+      "renderer_sse_reconnect": 0,
+      "r15_session_history_pagination": 0,
+      "renderer_timeline_order": 0,
+      "renderer_epoch_order": 0,
+      "r15_session_history_mutations": 0,
+      "r15_follow_release_after_replay": 0,
+      "renderer_failcard": 0,
+      "renderer_t054_errorboard": 0,
+      "renderer_t074_delivery_id": 0,
+      "renderer_card_status": 0,
+      "renderer_provenance_icon": 0,
+      "renderer_agent_icon_admission": 0,
+      "renderer_storage_denied": 0,
+      "terminal_storage_denied": 0,
+      "renderer_t086_empty_ring_e2e": 0,
+      "renderer_replay_seq": 0,
+      "renderer_offturn_fold": 0,
+      "renderer_delivery_archive": 0,
+      "renderer_upload_ticket_timeout": 0,
+      "renderer_flood_stress": 0,
+      "renderer_cli_view": 0,
+      "renderer_c2": 0,
+      "renderer_delivery_status": 0,
+      "renderer_retry_role": 0,
+      "console_specs_browser": 0,
+      "console_spec_workflow": 0,
+      "console_task_flow_r32": 0,
+      "pm_spec_flow": 0,
+      "md_render_core_sync": 0,
+      "md_render_core_parity": 0,
+      "renderer_markdown_image": 0,
+      "renderer_markdown_injection": 0,
+      "renderer_failure_dock_embedded": 0,
+      "renderer_failure_dock": 0
+    },
+    "engine": [
+      "Playwright 1.56.1",
+      "Chromium 141.0.7390.37"
+    ]
+  },
+  "openspec": {
+    "passed": 58,
+    "failed": 0
+  },
+  "mutations": {
+    "total": 27,
+    "business_red": 27
+  },
+  "restored": {
+    "rc": 0
+  },
+  "baseline_version": {
+    "rc": 1,
+    "commit": "2c16b482f210a4a454032aff9353a113cf5510fc",
+    "test_unchanged": true
+  },
+  "live": {
+    "status": "SKIP",
+    "cases": [
+      "FR1-LIVE-01 reply hit",
+      "FR1-LIVE-02 M0 miss no body",
+      "FR1-LIVE-03 selector before parent"
+    ],
+    "reason": "no leader authorization for real Feishu traffic"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "current_gate_source": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+  "current_gate_log": "helper-release.log.gz",
+  "historical_runs_not_used_for_current_gate": [
+    "helper-final",
+    "helper-delivery",
+    "helper-handoff"
+  ],
+  "reason": "source advanced; use new complete canonical gate"
+}
