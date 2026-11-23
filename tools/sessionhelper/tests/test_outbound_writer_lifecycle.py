@@ -166,3 +166,74 @@ class OutboundWriterLifecycleTest(unittest.IsolatedAsyncioTestCase):
                 # fallback's classification itself.
                 self.assertIn('TimeoutError',
                               [entry.get('error_type') for entry in audit])
+
+    async def test_forced_release_fences_old_writer_before_next_send(self):
+        """RR3-1: forced release must revoke the old writer before unlocking.
+
+        Reproduces coder56's ACTIVE_UNLOCK offline scenario through the real
+        product code: while the real writer awaits its first receipt inside the
+        real broker.send, call exactly run_forever's release_writer_lock
+        operation (twice, proving idempotence). A replacement fd immediately
+        acquires the flock; the original receipt then resolves. The fenced old
+        writer must record the first receipt but must not claim or send the
+        second queued body without its lock. Red before the revocation fence
+        (the old writer sends body two); green after; 3.10 and 3.12 both run.
+        """
+        with tempfile.TemporaryDirectory(prefix='r64a-writer-fence-') as temp:
+            broker = OutboundReceiptBroker(['sender.owner'])
+            writes = []
+
+            class WS:
+                async def send(self, data):
+                    writes.append(json.loads(data))
+
+            ws = WS()
+            broker.prepare(ws)
+            broker.negotiated = True
+            broker.recovery = {'sender_id': 'sender', 'targets': [
+                {'agent_id': 'target', 'full_name': 'target.owner', 'aliases': ['target']}]}
+            writer = OutboundRecovery(os.path.join(temp, 'out.db'), broker,
+                                      lambda: 'sender.owner#enrolled')
+            writer.queue.update_peer('sender', broker.recovery['targets'])
+            for request_id in ('fence-one', 'fence-two'):
+                writer.queue.submit(request_id, 'target', 'synthetic-offline-body', {})
+            task = asyncio.create_task(writer.run())
+            for _ in range(2000):
+                if writes:
+                    break
+                await asyncio.sleep(0.005)
+            self.assertEqual(len(writes), 1,
+                             'first body must be sent before the forced release')
+
+            # Exactly run_forever's finally operation, while the writer is still
+            # inside the real broker.send awaiting its receipt.
+            writer.release_writer_lock()
+            writer.release_writer_lock()
+            self.assertIsNone(writer._writer_fd)
+            replacement_fd = os.open(writer.queue.path + '.writer', os.O_RDWR)
+            try:
+                fcntl.flock(replacement_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                _, _, future = next(iter(broker.pending.values()))
+                future.set_result({'delivery_id': 'dw-dlv_' + 'a' * 32})
+                # Bounded observation: the fenced writer must exit on its own.
+                await asyncio.wait({task}, timeout=3.0)
+                writes_after_release = len(writes) - 1
+                old_writer_alive = not task.done()
+                with writer.queue.db() as db:
+                    rows = {row['request_id']: dict(row) for row in db.execute(
+                        'SELECT request_id,state,lease_owner,delivery_id '
+                        'FROM outbound_request')}
+            finally:
+                if not task.done():
+                    task.cancel('fixture-cleanup')
+                await asyncio.gather(task, return_exceptions=True)
+                os.close(replacement_fd)
+
+            self.assertEqual(writes_after_release, 0,
+                             'OLD_WRITER_SENDS_WITHOUT_FLOCK_AFTER_FORCED_RELEASE')
+            self.assertFalse(old_writer_alive,
+                             'fenced old writer must exit without a new claim')
+            self.assertEqual(rows['fence-one']['state'], 'hub_durable_queued')
+            self.assertEqual(rows['fence-one']['delivery_id'], 'dw-dlv_' + 'a' * 32)
+            self.assertEqual(rows['fence-two']['state'], 'local_queued')
+            self.assertEqual(rows['fence-two']['lease_owner'], '')
