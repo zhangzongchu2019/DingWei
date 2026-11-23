@@ -45,14 +45,14 @@ install_hint() {
   case "$(platform_name)" in
     mac)
       case "$name" in
-        python3) printf 'Install Python 3.9+ with: brew install python\n' ;;
+        python3) printf 'Install Python 3.10+ with: brew install python\n' ;;
         tmux) printf 'Install tmux with: brew install tmux\n' ;;
         *) printf 'Install and login to your AI CLI first. This launcher does not install AI CLIs.\n' ;;
       esac
       ;;
     linux)
       case "$name" in
-        python3) printf 'Install Python 3.9+ with: sudo apt-get install python3 python3-venv python3-pip\n' ;;
+        python3) printf 'Install Python 3.10+ with: sudo apt-get install python3 python3-venv python3-pip\n' ;;
         tmux) printf 'Install tmux with: sudo apt-get install tmux\n' ;;
         *) printf 'Install and login to your AI CLI first. This launcher does not install AI CLIs.\n' ;;
       esac
@@ -75,11 +75,11 @@ check_python() {
   python_bin=$1
   if ! "$python_bin" - <<'PY'
 import sys
-raise SystemExit(0 if sys.version_info >= (3, 9) else 1)
+raise SystemExit(0 if sys.version_info >= (3, 10) else 1)
 PY
   then
     install_hint python3 >&2
-    die "python3 must be version 3.9 or newer"
+    die "python3 must be version 3.10 or newer (3.9 fails at import)"
   fi
 }
 

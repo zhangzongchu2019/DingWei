@@ -1,4 +1,7 @@
-"""asyncio.timeout compatibility for the declared Python 3.9+ runtime (E-01).
+"""asyncio.timeout compatibility for the declared Python 3.10+ runtime (E-01).
+
+The helper floor is 3.10: 3.9 fails at import on module-level PEP 604 unions, so
+3.10 is the only interpreter that actually selects the fallback below.
 
 asyncio.timeout only exists on 3.11+. On older interpreters ``timeout`` is a
 single-shot backport: expiry cancels the current task and ``__aexit__`` turns
