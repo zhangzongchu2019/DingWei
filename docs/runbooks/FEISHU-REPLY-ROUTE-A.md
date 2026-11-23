@@ -16,6 +16,12 @@ DW_FEISHU_REPLY_CHANNEL_DOMAINS_JSON 是渠道 ID 到 app_id／tenant_key／epoc
 
 原生 SDK 的 oc_ chatID 仅作真实事件证明；个人实体按当前真实 SenderOpenID 规范化为 bot:personal:open_id。standard webhook 使用独立 FR1Verified 证明，不把 PM／澄清的 Authenticated 全局改真。
 
+## PG 不可达时的可用性代价
+
+newplat 下每条飞书出口发送都须先读取 PG 的 ever_enabled／fence 权威状态；PG 不可达即暂停飞书出口，**包括 FR1 未启用、甚至从未启用的普通无 marker 消息**。这是失败关闭的有意取舍：不能因无法确认既有 fence 就绕过守卫发送。默认关闭不等于 PG 故障时仍与旧版保持同等可用性。
+
+worker 记录 `fr1 outbound paused`，暂停期间不调用网关、不把暂停冒称外部已送达；关闭 FR1 开关也不能绕过此门。应先恢复 PG 连通与权威账本，再观察原队列恢复结算；不得通过删 fence／latch 或把旧 unknown 改成普通新消息来恢复吞吐。
+
 ## 保留与容量
 
 映射及 sent intent 保留七天，未结算诊断保留一天；入站 operation 至少七天且过期原始事件不能重放。维护独立于开关与粘滞，每分钟最多十批、每批二百，单批上下文二秒。技术 fence 永不自动清理，生产上限一百万；满额失败关闭，禁止为恢复吞吐直接删 fence。明细清理不移除 SQLite guard_required 与 PG ever_enabled。缺权威的旧引用继续拒绝。

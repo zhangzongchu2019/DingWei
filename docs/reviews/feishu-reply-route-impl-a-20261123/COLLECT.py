@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Collect completed gates only; refuse partial receipts and secret-bearing logs."""
+"""Historical 0aed gate collector; REWORK-1 uses rework1/COLLECT.py.
+Refuse partial receipts and secret-bearing logs. Do not overwrite old evidence
+with a later source run.
+"""
 import datetime,gzip,hashlib,json,os,pathlib,re,shutil,subprocess
 HERE=pathlib.Path(__file__).resolve().parent
 ROOT=HERE.parents[2]

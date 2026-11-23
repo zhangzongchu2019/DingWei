@@ -1,0 +1,33 @@
+{
+  "source_commit": "7f4b7966bae639f8803b12e5193242af5fd9128b",
+  "source_tree": "503578243d77827d0d27c595759a51a252f8abee",
+  "source_sha256": {
+    "cmd/workpulse/feishu_reply_route.go": "d40203200f750e06031718b11e13baba95ffa06f847bd7e7534cdf702f9aac6f",
+    "cmd/workpulse/feishu_reply_route_test.go": "25da3467c7874e4938eb8a70be0e939a9f55ff9c1fc96e5b3114514fba574e30",
+    "cmd/workpulse/main.go": "3406b216436e8c7fc4e198856daa92c6c5ec9eb4a77c6bbe8f2d8fa99d73877b",
+    "cmd/workpulse/migrate_refuse_test.go": "a389eb867da0466bf5840dce7f49771d9f7f47c511d857284df95092af0df2f0",
+    "internal/feishu/feishu.go": "914d046b7bc4554d761ecfdf83add44dfff97a6be8ec3d56ff0338d3e217003e",
+    "internal/feishu/webhook.go": "d0040396fe1eb87e936cd87381b7117d1ba397516723c1a0bf6fc551e868597a",
+    "internal/feishureply/controller.go": "c05a5ef5195d7c41bf9e0e6a561b8f8841c48bb2d9663d2131f8784593812819",
+    "internal/feishureply/pg.go": "5bca823bc7485fc605207afb9c61166425b07a9c3c1f00e56920b0fbed12f655",
+    "internal/feishureply/pg_test.go": "7ef0c3db241a0cd6e9dbaee79a33c6b592d69b52a62adafc66c8f4ada8bbbf27",
+    "internal/feishureply/types.go": "576c328bb807e77169af3de8d0d3f440a5f1c0937cd32c16d19adca87d76aa19",
+    "internal/m8/agent_ws.go": "c258e05ac3b29939c4673938b1d0a5d815f80251bf9f8f93a15395e51e8770b8",
+    "internal/m8/amr.go": "afdb69d9da619188adbbe207c0c14a612ffa98e24044027d127ed22a63c51976",
+    "internal/m8/claim_client_integration_test.go": "fbe3a75050ebd5cfaffb930c0e71f7bff58134da698b5b41a1b8eea8f2d6a8ee",
+    "internal/m8/feishu_reply_route.go": "21a84e7a1cf244f5c7cd7f6dff92019fa21f1134035c4a73041de447bf04112e",
+    "internal/m8/feishu_reply_route_test.go": "be1922dd32bdf2eef918600547186a786a760e1cb937f804802d527642bdacd6",
+    "internal/m8/hub.go": "2d3978aa8e6f0a006a97df00eef49fa4bdb5b653d54fb988248bbd923f832efc",
+    "internal/m8/reply_to_origin.go": "2bb6ad0af43c25f62c167644d71378a326701ab2af1bc7e0c6dcb7c76d78a596",
+    "internal/m8/sub_agent.go": "1bdc19a0f4c233ae45739f83441dd9a194c7ab9c9f5054875bcac587c65897e9",
+    "internal/m8/terminal.go": "35c356c6c04e2f042977271398a9c18a15db24995a8aa6e0d6ebb6fe60bfb67a",
+    "internal/model/model.go": "687993d81aec80b0a49bc3b44aab946aac00c395c8737bf4e8ebe8eb46df838a",
+    "internal/store/feishu_reply.go": "b7c1694a04846aa37ce179ffd7582a2ac9b45f463c003786e800dc95bbb400ec",
+    "internal/store/feishu_reply_test.go": "523aa1ca5e40928cd5815d168b050bf958c7a2d168883a3296f72cac3975abce",
+    "internal/store/migrate/migrations/0118_feishu_reply_route_phase1.sql": "162c9abba1577660e4e6ebcab01d3cb3743f649cbf4a6070d69326a74a0fddf1",
+    "internal/store/migrations/0083_feishu_reply_route_refs.sql": "b7147ff1f0a47bef3590d22664573845761c6ece0d0a5c0047fd49fc9c7bb71a",
+    "internal/store/r63_integrated_migration_inventory_test.go": "e58a12d29d528da7ca97af2f6d5c086120fa7f6e2604fbeed57f469f4879fcb6",
+    "internal/store/session_delivery_ack_v2_migration_test.go": "614835445865860be9841358b08aeee8ae95514a1f11d152acecbb60e9ec800c",
+    "internal/store/sqlite.go": "69eaf0eacf194fef5be75bde086d31ad4daf512eeba8325c943797345050bbfc"
+  }
+}

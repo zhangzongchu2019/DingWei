@@ -6,7 +6,7 @@
 
 - 仓库：工蜂 wego-ai/dingwei；实施分支 `coder56solzzc/feishu-reply-route-impl-a-20261123`。
 - 基线：`2c16b482f210a4a454032aff9353a113cf5510fc`。冻结设计 `6b233430e2c00de1e8309b27f38008dd01e9f312`，独立设计复核 `fe617660e644882c65bb4910d8692318aabff3e1`。
-- 产品／测试源锚：`0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf`；之后仅追加报告、证据与 OpenSpec 交接记录。交付 tip/tree 见回信，避免把报告提交自身写入自身。
+- 首轮产品／测试源锚：`0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf`；首轮交件 f5b977aa5 仅追加报告、证据与 OpenSpec 交接记录。REWORK-1 后续增量见末节。交付 tip/tree 见回信，避免把报告提交自身写入自身。
 - 仅 Phase 1 A／M0：可信私聊 parent 回复命中原席；缺映射不投正文，提示并列本人候选。显式选择符仍优先；命中不续粘滞。B、M1、群聊、helper reply 均不实现。默认不开启。
 - 未改 r64a 冻结分支、main、版本号；不出制品、不部署、不重启、不向真实飞书发信。独立验收由 qwen 做，本文仅为本席实施自测。
 
@@ -91,3 +91,7 @@ Go 合并命令 rc1，不能记为全门绿；原因仅上述版本钉值。pass
 中间开发轮曾因迁移固定清单未补、边写边跑及复用 TMPDIR 的旧 SQLite 账本而失败，均未用作最终通过证据；最终使用稳定源码和全新短 TMPDIR 重跑。首轮 helper 环境失败日志单列 first-helper-failed.log.gz，后续完整双 profile 及尾门 rc0 替代它；不能将局部通过拼成完整门通过。
 
 下一步：qwen 独立复核，重点核 HMAC 规范化、锁序、跨库恢复和逐条撤修红句；真实飞书三格须另获组长窗口。若 r64a 上线后需换基，等待组长明确令，当前不 rebase。实施分支交审后只追加，不改写。
+
+## REWORK-1 增量（首轮结论由本节更新）
+
+qwen 独立复核 b2f98bec532a84f851213aa16f16db54575d0d2a 为 REWORK，唯一阻断 R1 是出站 Prepare 失败／提交不明没有专用可红负测。本轮新增正式用例，未改已有出站错误处理逻辑；O-1 统一 hmac.Equal，O-3 补 PG 故障可用性说明。最新产品／测试锚 7f4b7966b，四包与 Q3 读数见 [rework1/REPORT.md](rework1/REPORT.md)，后续独立复核仍待 qwen。O-2 空正文 prepare／writer 规范化不一致登记后续处理，本轮不改。首轮27刀及 Go/version基线读数保留历史，不冒充本轮重跑。

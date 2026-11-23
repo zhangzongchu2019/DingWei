@@ -5,7 +5,9 @@ Does not substitute for an independent test run or production authorization.
 import hashlib,json,pathlib,subprocess,sys
 HERE=pathlib.Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
-source=json.loads((HERE/'evidence/SOURCE.json').read_text())
+# The initial source manifest stays immutable as historical evidence.
+manifest=HERE/'rework1/SOURCE.json'
+source=json.loads((manifest if manifest.exists() else HERE/'evidence/SOURCE.json').read_text())
 for path,want in source['source_sha256'].items():
     assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==want, 'source drift: '+path
 for line in (HERE/'SHA256SUMS').read_text().splitlines():
@@ -23,3 +25,6 @@ assert gates['baseline_version']['rc']==1 and gates['baseline_version']['test_un
 assert gates['restored']['rc']==0, 'withdrawal restoration did not turn green'
 subprocess.run([sys.executable,str(HERE/'SCOPE_VERIFY.py')],cwd=ROOT,check=True)
 print(f'VERIFY_OK files={len((HERE/"SHA256SUMS").read_text().splitlines())} mutants={len(mutants)}; version=KNOWN_BASELINE_RED; live=SKIP')
+
+if manifest.exists():
+    subprocess.run([sys.executable,str(HERE/'rework1/VERIFY.py')],cwd=ROOT,check=True)

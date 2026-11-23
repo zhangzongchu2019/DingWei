@@ -4,3 +4,5 @@
 ## 当前实现与环境
 产品／测试锚 0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf。装配 cmd/workpulse/feishu_reply_route.go；Hub 入站／物理准入／补账 internal/m8/feishu_reply_route.go；PG 状态机与 HMAC internal/feishureply/；SQLite 引用／latch internal/store/feishu_reply.go。PG0118、SQLite0083（账本22／82条）是加性迁移。原生飞书通道且 FCS 关闭；配置默认关闭，所需域见 docs/runbooks/FEISHU-REPLY-ROUTE-A.md，密钥仅引用 WP_SECRET_KEY 管理位置，不在规格保存值。
 自测 UID1001、Go1.22.2、Python3.12.3、Playwright1.56.1／Chromium141；报告 docs/reviews/feishu-reply-route-impl-a-20261123/REPORT.md。既有版本测试红项、逐名SKIP与三格真实飞书待授权均明列；等待独立复核，不视为发布验收。
+
+REWORK-1 源锚 7f4b7966bae639f8803b12e5193242af5fd9128b：sameIntent 使用 hmac.Equal；正式负测 TestFR1PrepareFailureNoOutboundEnqueue 覆盖出站 Prepare 明确失败与提交不明，均零 Enqueue。增量证据入口 docs/reviews/feishu-reply-route-impl-a-20261123/rework1/REPORT.md；PG 故障暂停全飞书出口的代价见 runbook。空正文规范化不一致仅登记后续，不在本轮修。
