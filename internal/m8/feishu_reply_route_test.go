@@ -144,7 +144,10 @@ func TestFR1HubRoutingAndBoundaries(t *testing.T) {
 			t.Fatal("duplicate operation")
 		}
 		r.hub.mu.Lock()
-		events := append([]string(nil), r.hub.terminals[terminalKey(AgentKeyID("zzc"), "opus50ts")].eventRing...)
+		var events []string
+		if st := r.hub.terminals[terminalKey(AgentKeyID("zzc"), "opus50ts")]; st != nil {
+			events = append(events, st.eventRing...)
+		}
 		r.hub.mu.Unlock()
 		posted := 0
 		for _, raw := range events {
