@@ -126,12 +126,24 @@ async def supervise_connection_loops(coros: "list") -> None:
         # r64a REWORK-3:wait 返回的 done 集、进入清理时已完成的任务、以及放行后才
         # 完成的任务,其异常都必须取回并按既有消毒口径只记类型名,不得出现
         # Task exception was never retrieved(旧 gather(return_exceptions=True) 的保证)。
+        # r64a REWORK-4 RR4-2:进入清理时先给**全部**子任务注册终态取回回调,再作
+        # 任何可被取消的 await。父在清理等待中再次被 cancel 会打断 asyncio.wait,
+        # 若登记晚于该 await,尚未完成的子任务后续异常将 never retrieved。回调
+        # 先登记则二次取消不跳过取回;consumed 集保证同步取回与回调不重复记录。
+        consumed = set()
+
         def _consume_terminal_state(task):
+            if task in consumed:
+                return
+            consumed.add(task)
             if task.cancelled():
                 return
             exc = task.exception()
             if exc is not None:
                 print(f"supervise_connection_loops: connection loop cleanup failed ({type(exc).__name__})", flush=True)
+
+        for t in tasks:
+            t.add_done_callback(_consume_terminal_state)
 
         cancel_rounds, cancel_wait_seconds = 3, 2.0
         pending = []
@@ -150,8 +162,6 @@ async def supervise_connection_loops(coros: "list") -> None:
                 _consume_terminal_state(t)
         if pending:
             print(f"supervise_connection_loops: {len(pending)} connection loop(s) still running after {cancel_rounds} bounded cancels; releasing supervisor without waiting", flush=True)
-            for t in pending:
-                t.add_done_callback(_consume_terminal_state)
 
 
 class Adapter(Protocol):

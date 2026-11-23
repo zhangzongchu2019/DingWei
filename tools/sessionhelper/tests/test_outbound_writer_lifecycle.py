@@ -237,3 +237,84 @@ class OutboundWriterLifecycleTest(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(rows['fence-one']['delivery_id'], 'dw-dlv_' + 'a' * 32)
             self.assertEqual(rows['fence-two']['state'], 'local_queued')
             self.assertEqual(rows['fence-two']['lease_owner'], '')
+
+    async def test_old_finally_does_not_close_reused_new_generation_fd(self):
+        """RR4-1: an old in-flight finally must not release a reused new fd.
+
+        Same writer instance: run() acquires the flock (fd 6), sends body one and
+        awaits its receipt; release_writer_lock() then a second run() naturally
+        reuses fd integer 6 under a new generation and sends body two. When the
+        old receipt resolves, the old run's finally must guard on the generation
+        it acquired, not the fd integer alone, so it cannot clear the new
+        generation's _writer_fd or drop its flock while the new writer is live.
+        Red before the generation guard (OLD_FINALLY_CLOSED_REUSED_NEW_GENERATION_FD);
+        green after; real 3.10 and 3.12 both run.
+        """
+        with tempfile.TemporaryDirectory(prefix='r64a-writer-fd-reuse-') as temp:
+            broker = OutboundReceiptBroker(['sender.owner'])
+            writes = []
+
+            class WS:
+                async def send(self, data):
+                    writes.append(json.loads(data))
+
+            ws = WS()
+            broker.prepare(ws)
+            broker.negotiated = True
+            broker.recovery = {'sender_id': 'sender', 'targets': [
+                {'agent_id': 'target', 'full_name': 'target.owner', 'aliases': ['target']}]}
+            writer = OutboundRecovery(os.path.join(temp, 'out.db'), broker,
+                                      lambda: 'sender.owner#enrolled')
+            writer.queue.update_peer('sender', broker.recovery['targets'])
+            for request_id in ('reuse-one', 'reuse-two'):
+                writer.queue.submit(request_id, 'target', 'synthetic-offline-body', {})
+            old = asyncio.create_task(writer.run())
+            new = None
+            try:
+                for _ in range(2000):
+                    if len(writes) == 1:
+                        break
+                    await asyncio.sleep(0.005)
+                self.assertEqual(len(writes), 1)
+                old_fd = writer._writer_fd
+                old_generation = writer._writer_generation
+                writer.release_writer_lock()
+                new = asyncio.create_task(writer.run())
+                for _ in range(2000):
+                    if len(writes) == 2:
+                        break
+                    await asyncio.sleep(0.005)
+                self.assertEqual(len(writes), 2,
+                                 'new run must acquire the lock and send body two')
+                new_fd = writer._writer_fd
+                new_generation = writer._writer_generation
+                self.assertEqual(old_fd, new_fd,
+                                 'fixture must exercise natural fd integer reuse')
+                self.assertNotEqual(old_generation, new_generation)
+                _, _, future = broker.pending[writes[0]['id']]
+                future.set_result({'delivery_id': 'dw-dlv_' + 'a' * 32})
+                await asyncio.wait({old}, timeout=3.0)
+                self.assertTrue(old.done())
+                self.assertFalse(new.done(), 'new writer must still be alive')
+                owned_after = writer._writer_fd
+                generation_after = writer._writer_generation
+                probe = os.open(writer.queue.path + '.writer', os.O_RDWR)
+                lock_held = False
+                try:
+                    try:
+                        fcntl.flock(probe, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    except BlockingIOError:
+                        lock_held = True
+                finally:
+                    os.close(probe)
+            finally:
+                for task in (old, new):
+                    if task is not None and not task.done():
+                        task.cancel('fixture-cleanup')
+                await asyncio.gather(*[t for t in (old, new) if t is not None],
+                                     return_exceptions=True)
+            self.assertEqual(owned_after, new_fd,
+                             'OLD_FINALLY_CLOSED_REUSED_NEW_GENERATION_FD')
+            self.assertEqual(generation_after, new_generation)
+            self.assertTrue(lock_held,
+                            'OLD_FINALLY_CLOSED_REUSED_NEW_GENERATION_FD')

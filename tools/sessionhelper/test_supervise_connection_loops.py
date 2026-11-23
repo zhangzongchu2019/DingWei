@@ -316,6 +316,70 @@ class SuperviseConnectionLoops(unittest.IsolatedAsyncioTestCase):
                 await asyncio.wait({child}, timeout=2.0)
             loop.set_exception_handler(prior)
 
+    async def test_second_parent_cancel_during_cleanup_still_retrieves_child(self):
+        """RR4-2:清理等待中再次父取消,不得漏取子任务终态。
+
+        首次父取消进入 supervise 清理并取消子任务,子任务停在自己的清理 finally。
+        第二次父取消打断有界 asyncio.wait,使其晚于该 await 的登记分支被跳过;
+        终态取回回调必须已在任何可被取消的 await 之前登记,子任务稍后抛出的异常
+        仍被取回并按类型名消毒。修前红(SECOND_PARENT_CANCEL_DROPS_CHILD_TERMINAL_RETRIEVAL)、
+        修后绿;真 3.10 与 3.12 均跑。
+        """
+        ready = asyncio.Event()
+        cleaning = asyncio.Event()
+        finish = asyncio.Event()
+        children = []
+        events = []
+        capture = io.StringIO()
+        loop = asyncio.get_running_loop()
+        prior = loop.get_exception_handler()
+
+        class FixtureCleanupError(Exception):
+            pass
+
+        async def child():
+            ready.set()
+            try:
+                await asyncio.Event().wait()
+            finally:
+                cleaning.set()
+                await finish.wait()
+                raise FixtureCleanupError('DO-NOT-LOG-BODY')
+
+        async def owned():
+            children.append(asyncio.current_task())
+            await child()
+
+        loop.set_exception_handler(
+            lambda loop, ctx: events.append(ctx.get('message', '')))
+        try:
+            with contextlib.redirect_stdout(capture):
+                parent = asyncio.create_task(supervise([owned()]))
+                await ready.wait()
+                parent.cancel('first-parent-stop')
+                await cleaning.wait()
+                parent.cancel('second-parent-stop')
+                await asyncio.gather(parent, return_exceptions=True)
+                finish.set()
+                await asyncio.wait(children, timeout=2.0)
+                children.clear()
+                del parent
+                gc.collect()
+                await asyncio.sleep(0)
+                gc.collect()
+            self.assertEqual(events, [],
+                             'SECOND_PARENT_CANCEL_DROPS_CHILD_TERMINAL_RETRIEVAL')
+            self.assertIn('FixtureCleanupError', capture.getvalue())
+            self.assertNotIn('DO-NOT-LOG-BODY', capture.getvalue())
+        finally:
+            finish.set()
+            for task in children:
+                if not task.done():
+                    task.cancel()
+            if children:
+                await asyncio.gather(*children, return_exceptions=True)
+            loop.set_exception_handler(prior)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

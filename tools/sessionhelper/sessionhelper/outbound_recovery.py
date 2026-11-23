@@ -84,7 +84,11 @@ class OutboundRecovery:
                     return
                 await asyncio.sleep(0.2)
         finally:
-            if self._writer_fd == fd:
+            # r64a REWORK-4 RR4-1: fd integers are naturally reused after a
+            # release/re-run on the same instance (old and new both 6). Guard on
+            # the generation this run acquired, not the fd integer alone, so an
+            # old in-flight finally cannot release a newer generation's lock.
+            if self._writer_generation == generation and self._writer_fd == fd:
                 self.release_writer_lock()
 
     def release_writer_lock(self):
