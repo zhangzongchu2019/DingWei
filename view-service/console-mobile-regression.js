@@ -15,12 +15,13 @@ const assert = require('assert');
 const fs = require('fs');
 const http = require('http');
 const path = require('path');
-const { chromium } = require('playwright');
+const { chromium, webkit, devices } = require('playwright');
+const ENGINE = process.argv.includes('--webkit') ? webkit : chromium;
 const { agentRecord } = require('./fixture-agents');
 
 const ROOT = path.join(__dirname, '..');
 const MUTATION = process.argv.find((arg) => arg.startsWith('--mutate='))?.slice(9) || '';
-const allowedMutations = new Set(['', 'mobile-no-drawer', 'mobile-tabs-wrap', 'mobile-input-wide', 'mobile-no-viewport', 'mobile-session-small-targets']);
+const allowedMutations = new Set(['', 'mobile-no-drawer', 'mobile-tabs-wrap', 'mobile-input-wide', 'mobile-no-viewport', 'mobile-session-small-targets', 'mobile-drawer-width', 'mobile-drawer-close', 'mobile-drawer-mask','m2-status','m2-theme','m2-disable','m2-header','m2-input-attrs','m2-spacing','m2-viewport','m2-toprow','m2-console-hit','m2-console-label','m2-input-gray']);
 if (!allowedMutations.has(MUTATION)) throw new Error(`unknown mutation: ${MUTATION}`);
 const SHOT_DIR = process.env.MOBILE_SHOT_DIR || '';
 
@@ -33,7 +34,18 @@ function template(file, start, end) {
 let shell = template(path.join(ROOT, 'internal/m8/console_auth.go'), 'const consolePageHTML = `', '`\n\nfunc (h *Hub) HandleConsoleAgents');
 shell = shell.split('{{CONSOLE_VERSION}}').join('7.7.7.7-harness').split('{{CONSOLE_COMMIT}}').join('c0ffee1234567890').split('{{CONSOLE_VERSION_TEXT}}').join('7.7.7.7-harness');
 function mutate(from, to) { const next = shell.split(from).join(to); assert.notStrictEqual(next, shell, `mutation anchor missing: ${from}`); shell = next; }
+if (MUTATION === 'm2-theme') mutate("dwThemeShell(dwThemeRead()||(systemTheme&&systemTheme.matches?'dark':'light'));", "dwThemeShell(dwThemeRead()||'light');");
+if (MUTATION === 'm2-console-hit') mutate("content:'';position:absolute;inset:7px 0;z-index:-1;background:#f7f7f7","content:'';position:absolute;inset:0px;z-index:-1;background:#f7f7f7");
+if (MUTATION === 'm2-console-label') mutate('.group-workspace label{min-height:40px;margin:4px 0}', '.group-workspace label{min-height:20px;margin:4px 0}');
+if (MUTATION === 'm2-toprow') mutate('.console-toprow{display:flex;align-items:center;', '.console-toprow{display:block;align-items:center;');
+if (MUTATION === 'm2-viewport') {
+  mutate("  window.addEventListener('resize',schedule);", '  /* mutant: omit window viewport resize listener */');
+  mutate("  if(window.visualViewport){window.visualViewport.addEventListener('resize',schedule);window.visualViewport.addEventListener('scroll',schedule);}", '  /* mutant: omit visual viewport resize/scroll listeners */');
+}
 if (MUTATION === 'mobile-no-drawer') mutate("toggle.onclick=function(){setNav(!navEl.classList.contains('open'));};", 'toggle.onclick=null;');
+if (MUTATION === 'mobile-drawer-width') mutate('width:min(300px,80vw)', 'width:100vw');
+if (MUTATION === 'mobile-drawer-close') mutate("document.getElementById('navClose').onclick=function(){setNav(false);toggle.focus();};", "document.getElementById('navClose').onclick=function(){};");
+if (MUTATION === 'mobile-drawer-mask') mutate('mask.onclick=function(){setNav(false);};', 'mask.onclick=function(){};');
 if (MUTATION === 'mobile-tabs-wrap') mutate('#tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}', '#tabs{flex-wrap:wrap;overflow-x:visible}');
 if (MUTATION === 'mobile-input-wide') mutate('.group-workspace input,.group-workspace select{min-width:0;max-width:100%}', '.group-workspace input,.group-workspace select{min-width:500px}');
 if (MUTATION === 'mobile-no-viewport') mutate('<meta name=viewport content="width=device-width,initial-scale=1"><title>DingWei Agent Console</title>', '<title>DingWei Agent Console</title>');
@@ -42,11 +54,22 @@ const oldLogin = template(path.join(ROOT, 'internal/m8/console_login.go'), 'fmt.
 const newplatLogin = template(path.join(ROOT, 'internal/m8/console_login_newplat.go'), 'const newPlatformLoginPageHTML = `', '`\n');
 let renderer = fs.readFileSync(path.join(__dirname, 'renderer-canary-sse.html'), 'utf8');
 if (MUTATION === 'mobile-session-small-targets') {
-  const next = renderer.split('.text-btn, .unlock-btn, #themeBtn, #clockStatus, #interruptBtn { min-height: 40px; }').join('');
+  const next = renderer.replace(/min-height:\s*40px/g, 'min-height:24px');
   assert.notStrictEqual(next, renderer, 'mutation anchor missing: session target min-height');
   renderer = next;
 }
 
+const rendererKnives = {
+  'm2-status': ['.composer .statusbar{display:none}', '.composer .statusbar{display:flex}'],
+  'm2-input-gray': ['#humanInput:disabled{background:var(--line);border-radius:4px}', '#humanInput:disabled{background:transparent;border-radius:4px}'],
+  'm2-disable': ['sendBtn.disabled = stats.readonly;', 'sendBtn.disabled = false;'],
+  'm2-header': ['body.console-view header.topbar { display:none; }', 'body.console-view header.topbar { display:flex; }'],
+  'm2-input-attrs': ['autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"', 'autocomplete="on"'],
+  'm2-spacing': ['.timeline{gap:5px}', '.timeline{gap:10px}'],
+};
+if (rendererKnives[MUTATION]) {
+  const [from,to]=rendererKnives[MUTATION];assert.strictEqual(renderer.split(from).length-1,1,'renderer knife anchor');renderer=renderer.replace(from,to);
+}
 const SESSIONS = ['owner-mobile-2642', 'owner-second-2642', 'owner-third-2642', 'owner-fourth-2642'];
 const json = (res, value) => { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(value)); };
 const html = (res, body) => { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(body); };
@@ -144,16 +167,21 @@ async function scrollSession(frame) {
 (async () => {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${server.address().port}`;
-  const browser = await chromium.launch(process.env.PW_CHANNEL ? { headless: true, channel: process.env.PW_CHANNEL } : { headless: true });
+  const executable=process.argv.find(arg=>arg.startsWith('--webkit-executable='))?.slice(20);
+  const browser = await ENGINE.launch({headless:true,...(ENGINE===chromium&&process.env.PW_CHANNEL?{channel:process.env.PW_CHANNEL}:{}),...(ENGINE===webkit&&executable?{executablePath:executable}:{})});
+  assert.strictEqual(browser.browserType().name(),ENGINE.name(),'selected browser engine must match the actual launcher');
+  console.log('ENGINE='+browser.browserType().name()+' VERSION='+browser.version());
   try {
-    for (const vp of [{ width: 390, height: 844 }, { width: 360, height: 780 }]) {
+    for (const vp of [{ width: 393, height: 852 }, { width: 390, height: 844 }, { width: 360, height: 780 }]) {
       const tag = `${vp.width}x${vp.height}`;
-      const context = await browser.newContext({ viewport: vp, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+      const context = await browser.newContext({ viewport: vp, isMobile: true, hasTouch: true, deviceScaleFactor: vp.width === 393 ? 3 : 2, ...(ENGINE===webkit?{userAgent:devices['iPhone 15 Pro'].userAgent}:{}) });
       const page = await context.newPage();
       page.setDefaultTimeout(10000);
       console.log(`viewport ${tag}:`);
       await grid(`old login readable without horizontal overflow (${tag})`, async () => {
         await page.goto(`${base}/console/login`);
+        // Read DPR after viewport meta is active; about:blank may use a scaled 980px layout.
+        if(vp.width===393)assert.strictEqual(await page.evaluate(()=>devicePixelRatio),3,'iPhone target must use DPR3');
         assert.ok(await page.locator('meta[name=viewport]').count() >= 1, '旧登录页必须有 viewport meta');
         assert.strictEqual(await overflow(page), 0, '旧登录页横向溢出必须为 0');
         assert.ok(await page.locator('code').isVisible(), '登录码必须可见');
@@ -162,7 +190,7 @@ async function scrollSession(frame) {
       await grid(`new-platform login targets >=40px and no overflow (${tag})`, async () => {
         await page.goto(`${base}/np-login`);
         assert.strictEqual(await overflow(page), 0, '新平台登录页横向溢出必须为 0');
-        const small = await page.evaluate(() => [...document.querySelectorAll('input,button')].filter((el) => el.offsetParent !== null).map((el) => ({ id: el.id, h: el.getBoundingClientRect().height })).filter((r) => r.h < 40));
+        const small = await page.evaluate(() => [...document.querySelectorAll('input,button')].filter((el) => { const r=el.getBoundingClientRect(); return el.offsetParent !== null && r.width>0 && r.height>0; }).map((el) => ({ id: el.id, h: el.getBoundingClientRect().height })).filter((r) => r.h < 40));
         assert.deepStrictEqual(small, [], `登录页可见 input/button 高度必须≥40px: ${JSON.stringify(small)}`);
         await shot(page, `login-newplat-${tag}`);
       });
@@ -177,6 +205,12 @@ async function scrollSession(frame) {
         assert.ok(closed.right <= 0, `抽屉默认必须收起（nav right=${closed.right}）`);
         await openDrawer(page);
         assert.ok(await page.locator('#navMask').isVisible(), '打开时遮罩必须可见');
+        const drawer = await rect(page.locator('nav'));
+        assert.ok(drawer.width <= Math.min(300, vp.width * .8) + .5, `抽屉总宽不得超过 min(80vw,300px): ${JSON.stringify(drawer)}`);
+        assert.ok(vp.width - drawer.right >= vp.width * .2 - .5, '抽屉右侧必须留可点遮罩');
+        await page.locator('#navClose').click();
+        await waitDrawerClosed(page, '点内部关闭按钮后抽屉必须收起');
+        await openDrawer(page);
         await shot(page, `workbench-drawer-${tag}`);
         await page.locator('#navMask').click({ position: { x: vp.width - 20, y: vp.height - 20 } });
         await waitDrawerClosed(page, '点遮罩空白处后抽屉必须收起——遮罩关闭接线失效');
@@ -195,11 +229,95 @@ async function scrollSession(frame) {
         const scrolled = await scrollSession(frame);
         assert.ok(scrolled.found && scrolled.scrollTop > 0, `会话必须能纵向滚动阅读: ${JSON.stringify(scrolled)}`);
         const smallTargets = await frame.evaluate(() => [...document.querySelectorAll('button,input,select,a,[role=button]')]
-          .filter((el) => el.offsetParent !== null)
+          .filter((el) => { const r=el.getBoundingClientRect(); return el.offsetParent !== null && r.width>0 && r.height>0; })
           .map((el) => { const r = el.getBoundingClientRect(); return { id: el.id || String(el.className).slice(0, 20), w: Math.round(r.width), h: Math.round(r.height) }; })
           .filter((r) => r.h < 40 || r.w < 40));
         assert.deepStrictEqual(smallTargets, [], `会话阅读页可见点击目标必须≥40px: ${JSON.stringify(smallTargets)}`);
         await shot(page, `session-${tag}`);
+      });
+      await grid(`M2-1 abnormal-only status strip, no clock (${tag})`, async()=>{
+        const f=await waitSessionFrame(page,SESSIONS[0]);
+        await f.evaluate(()=>{
+          const n=performance.now();inboxLagState.apply({status:'ok',source:'helper_self_report',agent_id:'mobile-fixture',connection_seq:1,connection_generation:'a'.repeat(32),sample_instance:'b'.repeat(32),sample_seq:1,disk_not_admitted_count:0,dispatch_unknown_count:0,oldest_wait_ms:null,remaining_fresh_ms:10000},'mobile-fixture',n,n);refreshInboxLagLabel();
+        });
+        await f.waitForFunction(()=>document.getElementById('mobileStatus').hidden);
+        assert.strictEqual(await f.locator('.statusbar').isVisible(),false,'M2-1 healthy status bar must occupy no space');
+        assert.strictEqual(await f.locator('#clockStatus').isVisible(),false,'M2-1 mobile clock must be hidden');
+        for(const state of ['unknown','stale']){
+          await f.evaluate(state=>{inboxLagState.state=state;refreshInboxLagLabel();},state);
+          await f.waitForFunction(()=>!document.getElementById('mobileStatus').hidden);
+          assert.ok(await f.locator('#mobileStatus').textContent(),'M2-1 injection warning must remain visible');
+        }
+        await f.evaluate(()=>{streamUnavailableReason='event_stream_unavailable';renderConnectionState();});
+        await f.waitForFunction(()=>document.getElementById('mobileStatus').textContent.includes('重连'));
+        await f.evaluate(()=>{streamUnavailableReason='';reconnectAttempt=0;document.getElementById('resourceFreshness').textContent='资源更新失败';renderConnectionState();});
+        await f.waitForFunction(()=>document.getElementById('mobileStatus').textContent.includes('资源告警'));
+      });
+      await grid(`M2-3 permissions disable focused input and send (${tag})`, async()=>{
+        const f=await waitSessionFrame(page,SESSIONS[0]);
+        assert.strictEqual(await f.locator('#humanInput').isDisabled(),true,'M2-3 readonly textarea disabled');
+        assert.strictEqual(await f.locator('#sendBtn').isDisabled(),true,'M2-3 readonly send disabled');
+        assert.strictEqual(await f.locator('#copyUnlockBtn').isVisible(),false,'M2-3 no copy-unlock control on mobile');
+        assert.strictEqual(await f.locator('#humanInput').getAttribute('placeholder'),'','M2-3 readonly input has only the separate short hint');
+        assert.ok((await f.locator('#humanInput').boundingBox()).height<=50,'M2-6 readonly placeholder must not reserve obsolete multi-line space');
+        const inputGray=await f.locator('#humanInput').evaluate(n=>getComputedStyle(n).backgroundColor);
+        assert.ok(inputGray!=='transparent'&&inputGray!=='rgba(0, 0, 0, 0)','M2-3 disabled textarea must have an explicit gray background');
+        const gray=await f.locator('#sendBtn').evaluate(n=>getComputedStyle(n,'::before').backgroundColor.match(/\d+/g).slice(0,3).map(Number));
+        assert.ok(Math.max(...gray)-Math.min(...gray)<30,'M2-3 disabled send must use neutral gray');
+        await f.evaluate(()=>{stats.readonly=false;updateHeaderLock();humanInput.focus();stats.readonly=true;updateHeaderLock();});
+        assert.strictEqual(await f.locator('#humanInput').isDisabled(),true,'M2-3 permission loss must disable focused input immediately');
+        assert.strictEqual(await f.locator('#sendBtn').isDisabled(),true,'M2-3 send follows permission loss');
+      });
+      await grid(`M2-4 embedded header and M2-5 typing attributes (${tag})`, async()=>{
+        const f=await waitSessionFrame(page,SESSIONS[0]);
+        assert.strictEqual(await f.locator('header.topbar').isVisible(),false,'M2-4 embedded session header must be hidden');
+        for(const name of ['autocomplete','autocorrect','autocapitalize'])assert.strictEqual(await f.locator('#humanInput').getAttribute(name),'off',`M2-5 ${name}=off`);
+        assert.strictEqual(await f.locator('#humanInput').getAttribute('spellcheck'),'false','M2-5 spellcheck=false');
+      });
+      await grid(`M2-6 compact display spacing and transparent hit areas (${tag})`,async()=>{
+        const f=await waitSessionFrame(page,SESSIONS[0]);
+        const m=await f.evaluate(()=>({gap:getComputedStyle(timeline).gap,font:getComputedStyle(timeline).fontSize,padding:getComputedStyle(document.querySelector('.main')).padding,hit:sendBtn.getBoundingClientRect().height,visual:getComputedStyle(sendBtn,'::before').top}));
+        assert.strictEqual(m.gap,'5px','M2-6 timeline display gap must halve to 5px');
+        assert.strictEqual(m.font,'14px','M2-6 body text must retain its size');assert.strictEqual(m.padding,'5px','M2-6 display padding must halve');
+        assert.ok(m.hit>=40&&parseFloat(m.visual)>=7,`M2-6 transparent hit area must preserve 40px target without fattening visual: ${JSON.stringify(m)}`);
+        await f.locator('#mobileTools > summary').click();
+        assert.ok(await f.locator('#cliViewBtn').isVisible(),'M2-6 More must expose retained CLI control');
+        const tools=await f.evaluate(()=>[...document.querySelectorAll('#mobileToolsPane button,#mobileToolsPane label,#mobileToolsPane summary')].map(n=>{const b=n.getBoundingClientRect();return{id:n.id,w:b.width,h:b.height};}).filter(b=>b.w>0&&b.h>0));
+        assert.ok(tools.length>=3&&tools.every(b=>b.w>=40&&b.h>=40),`M2-6 retained tool hit areas >=40px: ${JSON.stringify(tools)}`);
+        await f.locator('#mobileTools > summary').click();
+      });
+      await grid(`M2-8 visual viewport bounds and M2-9 shared top row (${tag})`,async()=>{
+        const row=await page.evaluate(()=>{const a=document.getElementById('navToggle').getBoundingClientRect(),b=document.getElementById('tabs').getBoundingClientRect();return{a:a.toJSON(),b:b.toJSON(),height:innerHeight,bodyHeight:document.body.getBoundingClientRect().height,visualHeight:visualViewport.height,scroll:document.documentElement.scrollHeight};});
+        assert.ok(Math.abs(row.a.y-row.b.y)<=12,'M2-9 menu and tabs must share one row');
+        assert.ok(Math.abs(row.bodyHeight-row.visualHeight)<2,'M2-8 outer body must follow visualViewport height');
+        assert.ok(row.scroll<=row.height+1,'M2-8 outer page must not scroll');
+        await page.setViewportSize({width:vp.width,height:500});
+        const f=await waitSessionFrame(page,SESSIONS[0]);
+        // 100dvh may track setViewportSize without the resize listener; check the written variable too.
+        await page.waitForFunction(()=>{
+          const value=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mobile-vv-height'));
+          return Number.isFinite(value)&&Math.round(value)===Math.round(visualViewport.height);
+        },null,{timeout:3000}).catch(()=>{});
+        const vv=await page.evaluate(()=>({css:getComputedStyle(document.documentElement).getPropertyValue('--mobile-vv-height').trim(),height:visualViewport.height,scale:visualViewport.scale}));
+        console.log('M2-8 keyboard viewport variable '+JSON.stringify({viewport:tag,...vv}));
+        assert.strictEqual(Math.round(parseFloat(vv.css)),Math.round(vv.height),`M2-8 --mobile-vv-height must equal visualViewport.height after keyboard resize: ${JSON.stringify(vv)}`);
+        const fits=await page.waitForFunction(()=>Math.abs(document.body.getBoundingClientRect().height-visualViewport.height)<2,null,{timeout:3000}).then(()=>true,()=>false);
+        assert.ok(fits,'M2-8 outer body must follow visualViewport height after keyboard resize');
+        await f.waitForFunction(()=>Math.abs(document.body.getBoundingClientRect().height-innerHeight)<2,null,{timeout:3000});
+        const bounds=await f.evaluate(()=>({bottom:document.querySelector('.composer').getBoundingClientRect().bottom,height:innerHeight,bodyHeight:document.body.getBoundingClientRect().height,visualHeight:visualViewport.height,scroll:document.documentElement.scrollHeight}));
+        assert.ok(bounds.bottom<=bounds.height+1&&bounds.scroll<=bounds.height+1,`M2-8 keyboard-sized viewport must contain composer: ${JSON.stringify(bounds)}`);
+        await page.setViewportSize(vp);
+      });
+      await grid(`M2-2 system theme follows until explicit choice (${tag})`,async()=>{
+        await page.emulateMedia({colorScheme:'dark'});
+        await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
+        const f=await waitSessionFrame(page,SESSIONS[0]);
+        await f.waitForFunction(()=>document.body.dataset.theme==='dark');
+        assert.strictEqual(await page.locator('#themeBtn').isVisible(),false,'M2-2 mobile theme control must be hidden');
+        await page.emulateMedia({colorScheme:'light'});
+        await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');
+        await f.waitForFunction(()=>document.body.dataset.theme==='light');
+
       });
       await grid(`tabs scroll horizontally without document overflow (${tag})`, async () => {
         for (const session of SESSIONS.slice(1)) {
@@ -222,11 +340,20 @@ async function scrollSession(frame) {
         await shot(page, `tabs-workspace-${tag}`);
       });
       await grid(`click targets >=40px (${tag})`, async () => {
+        const field=page.locator('#groupJoinCode');await field.waitFor();
+        const label=page.locator('.group-workspace label').filter({has:field});const lb=await label.boundingBox();
+        assert.ok(lb.height>=40,'M2-6 Console form label must retain a transparent 40px click area');
+        await label.click({position:{x:lb.width-2,y:lb.height-2}});
+        assert.strictEqual(await page.evaluate(()=>document.activeElement.id),'groupJoinCode','M2-6 transparent label region must focus its input');
+        await field.evaluate(n=>n.blur());
         await openDrawer(page);
         const targets = await page.evaluate(() => {
-          const pick = (sel) => [...document.querySelectorAll(sel)].filter((el) => el.offsetParent !== null).map((el) => { const r = el.getBoundingClientRect(); return { sel, w: r.width, h: r.height }; });
+          const pick = (sel) => [...document.querySelectorAll(sel)].filter((el) => { const r=el.getBoundingClientRect(); return el.offsetParent !== null && r.width>0 && r.height>0; }).map((el) => { const r = el.getBoundingClientRect(); return { sel, w: r.width, h: r.height }; });
           return [...pick('#navToggle'), ...pick('#a button'), ...pick('#platform-items a'), ...pick('#themeBtn'), ...pick('#agentNavMode'), ...pick('#logoutBtn'), ...pick('#tabs .tab'), ...pick('#tabs .tab .x')];
         });
+        const buttonVisual=await page.locator('#navToggle').evaluate(n=>({hit:n.getBoundingClientRect().height,inset:parseFloat(getComputedStyle(n,'::before').top),margin:getComputedStyle(n).marginTop}));
+        assert.ok(buttonVisual.hit>=40&&buttonVisual.inset>=7,'M2-6 Console controls need transparent 40px hit areas');
+        assert.strictEqual(buttonVisual.margin,'3px','M2-6 Console margin must halve');
         assert.ok(targets.length >= 10, `取样目标过少: ${targets.length}`);
         const small = targets.filter((r) => r.h < 40 || r.w < 40);
         assert.deepStrictEqual(small, [], `点击目标必须≥40px: ${JSON.stringify(small)}`);
@@ -265,6 +392,16 @@ async function scrollSession(frame) {
       await shot(page, 'login-old-1440x900');
       await page.goto(`${base}/np-login`);
       await shot(page, 'login-newplat-1440x900');
+    });
+    await grid('M2-2 PC system default, manual choice priority, standalone header',async()=>{
+      await page.emulateMedia({colorScheme:'dark'});await page.goto(`${base}/console`);
+      assert.strictEqual(await page.evaluate(()=>document.documentElement.dataset.theme),'dark','M2-2 PC defaults to system theme');
+      await page.locator('#themeBtn').click();
+      assert.strictEqual(await page.evaluate(()=>document.documentElement.dataset.theme),'light','M2-2 explicit PC theme applies');
+      await page.emulateMedia({colorScheme:'light'});await page.emulateMedia({colorScheme:'dark'});
+      assert.strictEqual(await page.evaluate(()=>document.documentElement.dataset.theme),'light','M2-2 manual preference wins');
+      await page.goto(`${base}/view/${SESSIONS[0]}`);await page.locator('#timeline > *').first().waitFor();
+      assert.strictEqual(await page.locator('header.topbar').isVisible(),true,'M2-4 standalone session retains header');
     });
     await pc.close();
     console.log(`console mobile: passed=${passed} failed=${failed} mutation=${MUTATION || 'none'}`);

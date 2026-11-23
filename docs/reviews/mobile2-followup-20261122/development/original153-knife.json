@@ -1,0 +1,14 @@
+{
+  "name": "original153-knife",
+  "source": "93f16d879b4664b5fc680f52b20e3116dc542c2d",
+  "command": [
+    "node",
+    "/tmp/coder-mobile2-followup-20261122/original-suite.js",
+    "--mutate=m2-viewport"
+  ],
+  "start": "2026-11-22T01:03:48.214894+00:00",
+  "end": "2026-11-22T01:04:03.384008+00:00",
+  "rc": 0,
+  "sha256": "7fc91f097b2f8a1a9e5a24dec5f23a09619131acf6d66bc6dbedfd7fea82ce5a",
+  "dirty_status": []
+}

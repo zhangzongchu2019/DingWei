@@ -1,0 +1,15 @@
+{
+  "name": "webkit26-positive",
+  "source": "85474d58dbc95bbb591d8a54e8f73cd627698e90",
+  "command": [
+    "node",
+    "view-service/console-mobile-regression.js",
+    "--webkit",
+    "--webkit-executable=/tmp/coder56-mobile2-artifacts-20261121/webkit-run.sh"
+  ],
+  "start": "2026-11-22T01:12:55.497122+00:00",
+  "end": "2026-11-22T01:13:18.389733+00:00",
+  "rc": 0,
+  "sha256": "2f7e301e12283f77390b7d1f9950625a3fbbf1eb19fa05e802c6b790db89e57b",
+  "dirty_status": []
+}

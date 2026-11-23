@@ -1,0 +1,16 @@
+{
+  "node": "v22.23.1",
+  "playwright": [
+    "1.56.1",
+    "1.63.0"
+  ],
+  "chromium": [
+    "141.0.7390.37",
+    "153.0.8010.12"
+  ],
+  "webkit": [
+    "26.0",
+    "26.6"
+  ],
+  "note": "Only test dependencies installed in /tmp; no release binaries or source uploaded to object storage."
+}

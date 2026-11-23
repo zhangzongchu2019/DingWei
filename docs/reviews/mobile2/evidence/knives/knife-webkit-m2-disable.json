@@ -1,0 +1,23 @@
+{
+  "name": "knife-webkit-m2-disable",
+  "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9",
+  "worktree": "/tmp/wt-coder-mobile2",
+  "command": [
+    "node",
+    "/tmp/coder56-mobile2-artifacts-20261121/mutation-suite-final.js",
+    "--mutate=m2-disable",
+    "--webkit",
+    "--webkit-executable=/tmp/coder56-mobile2-artifacts-20261121/webkit-run.sh"
+  ],
+  "start": "2026-11-21T09:51:09.130919+00:00",
+  "end": "2026-11-21T09:51:12.086957+00:00",
+  "rc": 1,
+  "sha256": "5766a6d4af88d0e932111dad477fca234ebca6883ae28f64ada480b90d2bfce3",
+  "counts": {},
+  "failed": [],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [],
+  "failure_outputs": {},
+  "skip_outputs": {}
+}

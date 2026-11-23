@@ -1,0 +1,20 @@
+{
+  "name": "canonical",
+  "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9",
+  "worktree": "/tmp/wt-coder-mobile2",
+  "command": [
+    "bash",
+    "scripts/run-build-tests.sh"
+  ],
+  "start": "2026-11-21T09:49:33.810224+00:00",
+  "end": "2026-11-21T09:58:45.233689+00:00",
+  "rc": 0,
+  "sha256": "3d67dd84c54b4a6ac993e7fbe12959e621fe39c5ff3c43e608696a81dfe53d3d",
+  "counts": {},
+  "failed": [],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [],
+  "failure_outputs": {},
+  "skip_outputs": {}
+}

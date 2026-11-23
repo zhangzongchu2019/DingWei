@@ -1,0 +1,10 @@
+{
+  "source": "f291eaf360b47dbf8cb4286b652ed355a1c3da3f",
+  "tool_session": 74940,
+  "observed_exit_code": 143,
+  "receipt_produced": false,
+  "business_result": "incomplete, not green",
+  "observed_at": "2026-11-21T09:45:49.528697+00:00",
+  "last_suite": "renderer_flood_stress",
+  "cause": "SIGTERM observed; initiator not established; launch entire unselected runner again in an independent session, no splicing"
+}

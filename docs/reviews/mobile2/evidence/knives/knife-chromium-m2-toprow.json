@@ -1,0 +1,21 @@
+{
+  "name": "knife-chromium-m2-toprow",
+  "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9",
+  "worktree": "/tmp/wt-coder-mobile2",
+  "command": [
+    "node",
+    "/tmp/coder56-mobile2-artifacts-20261121/mutation-suite-final.js",
+    "--mutate=m2-toprow"
+  ],
+  "start": "2026-11-21T09:50:19.953493+00:00",
+  "end": "2026-11-21T09:50:22.603695+00:00",
+  "rc": 1,
+  "sha256": "fc6b224ec30fb86d65a8427e1941a5ee0cbd7a1055b35cac3e9c06607747ac66",
+  "counts": {},
+  "failed": [],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [],
+  "failure_outputs": {},
+  "skip_outputs": {}
+}

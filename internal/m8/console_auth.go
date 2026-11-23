@@ -410,12 +410,20 @@ html[data-theme="dark"] .group-block-list{background:#1b2530}html[data-theme="da
    标签页横向可滚、正文不横向溢出、点击目标≥40px。全部窄屏规则都在媒体查询内；
    新增的抽屉按钮与遮罩在 PC 上 display:none ⇒ PC 视口外观零变化（浅色声明一条未动）。 */
 #navToggle{display:none}
+#navClose{display:none}
+.console-toprow{display:contents}
 #navMask{display:none}
 @media(max-width:768px){
-body{grid-template-columns:1fr}
-nav{position:fixed;left:0;top:0;bottom:0;width:min(300px,85vw);z-index:40;background:#fff;
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{grid-template-columns:1fr;position:fixed;top:var(--mobile-vv-top,0px);width:100%;height:var(--mobile-vv-height,100dvh)}
+main{min-height:0;overflow:hidden}
+.console-toprow{display:flex;align-items:center;min-width:0;flex:none;gap:2px;border-bottom:1px solid #ddd}
+.console-toprow #tabs{flex:1;min-width:0;border-bottom:0;padding:3px;min-height:0}
+#themeBtn{display:none!important}
+nav{position:fixed;left:0;top:0;bottom:0;box-sizing:border-box;width:min(300px,80vw);z-index:40;background:#fff;
   transform:translateX(-105%);transition:transform .2s ease;box-shadow:2px 0 12px rgba(0,0,0,.18)}
 nav.open{transform:none}
+#navClose{display:block;align-self:flex-end;width:auto;min-width:40px;min-height:40px}
 html[data-theme="dark"] nav{background:#111316}
 #navMask{display:block;position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.35)}
 #navToggle{display:inline-flex;align-items:center;gap:6px;min-height:40px;min-width:40px;padding:6px 12px;margin:6px;font-size:15px}
@@ -428,11 +436,35 @@ nav button{min-height:40px}
 .group-workspace input,.group-workspace select{min-width:0;max-width:100%}
 .group-workspace{padding:12px}
 .group-workspace button{min-height:40px}
+
+/* S-MOBILE-2: transparent 40px hit boxes around inset visual controls. */
+nav{padding:5px}
+input,select,textarea{font-size:16px}
+nav label{display:block;min-height:40px}
+#agents-row,#platform h3{margin:2px 0 4px!important}
+#agents-stale{margin-bottom:2px}
+#platform-actions{gap:2px;margin:3px 0 6px}#platform-actions:empty{margin:0}
+#navToggle{margin:3px;padding:3px 6px}
+nav button,#platform-items a{margin:1.5px 0;padding:2px 3px}
+#hint{padding:5px}
+.agent-tree-group{margin:2.5px 0}.agent-tree-group-label{padding:2px 3px}.agent-tree-members{padding-left:5px}
+.group-workspace{padding:6px}.group-workspace input,.group-workspace select{padding:2.5px}.group-workspace label{min-height:40px;margin:4px 0}
+.group-toolbar{gap:6px}.group-toolbar h3{margin:4px 0}
+.group-block{padding:6px;margin:5px 0}.group-table th,.group-table td{padding:3.5px}
+.group-feedback:empty{min-height:0}
+#navToggle,nav button,#platform-items a,#tabs .tab,.group-workspace button{position:relative;isolation:isolate;box-sizing:border-box;min-height:40px;min-width:40px;background:transparent;border-color:transparent}
+#navToggle::before,nav button::before,#platform-items a::before,#tabs .tab::before,.group-workspace button::before{content:'';position:absolute;inset:7px 0;z-index:-1;background:#f7f7f7;border:1px solid #ccc;border-radius:4px}
+#tabs .tab.on{background:transparent;border-color:transparent}
+#tabs .tab.on::before{background:#fff;border-color:#4a90d9}
+#a button.agent-stale::before{border-style:dashed}
+html[data-theme="dark"] nav button,html[data-theme="dark"] #platform-items a,html[data-theme="dark"] #tabs .tab,html[data-theme="dark"] #tabs .tab.on{background:transparent;border-color:transparent}
+html[data-theme="dark"] #navToggle::before,html[data-theme="dark"] nav button::before,html[data-theme="dark"] #platform-items a::before,html[data-theme="dark"] #tabs .tab::before,html[data-theme="dark"] .group-workspace button::before{background:#1b1f24;border-color:#38414c}
+html[data-theme="dark"] #tabs .tab.on::before{background:#242a31;border-color:#6cb6ff}
 }
 </style>
 <div id=navMask hidden></div>
-<nav><section id=platform><div style="display:flex;align-items:center;justify-content:space-between"><h3 style="margin:4px 0 8px">Work platform</h3><span><button id=bindFeishuBtn type=button>绑定飞书</button><span id=feishuBoundNote hidden style="font-size:12px;color:#666">飞书已绑定</span></span></div><section id=bindFeishuForm hidden style="border:1px solid #ccd;border-radius:6px;padding:6px 8px;margin:6px 0"><label>为确认是你本人，请输入当前口令 <input id=bindFeishuPw type=password autocomplete=current-password></label> <button id=bindFeishuGo type=button>获取绑定码</button></section><section id=bindFeishuBox hidden style="border:1px solid #ccd;border-radius:6px;padding:6px 8px;margin:6px 0"><div>在飞书里向机器人发送：<code id=bindFeishuCmd></code> <button id=bindFeishuCopy type=button>复制</button><span id=bindFeishuCopyFb class=group-feedback></span></div><div id=bindFeishuExpiry style="font-size:12px;color:#666"></div><button id=bindFeishuDone type=button>完成,关闭</button></section><div id=bindFeishuStatus class=group-feedback role=status></div><div id=platform-status role=status></div><button id=retryPlatform type=button hidden>重试</button><div id=platform-items></div><div id=platform-actions></div></section><div id=agents-row style="display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px"><h3 id=agents style="margin:0">Agents</h3><span><button id=agentNavMode type=button title="切换编组树/纯 Agent 列表">列表</button><button id=themeBtn type=button title="切换黑夜/白天（整个控制台）" aria-label="切换黑夜或白天主题">◐</button></span></div><div id=agents-status role=status></div><button id=retryAgents type=button hidden>重试</button><div id=agents-stale role=status hidden></div><div id=a></div><section id=tempGroups data-enabled="{{FEATURE_TEMP_GROUPS}}" hidden><h3>与我相关的临时编组</h3><div id=tempGroupsList></div></section><div id=navFoot><button id=logoutBtn type=button>退出</button></div></nav>
-<main><button id=navToggle type=button aria-label="打开菜单" aria-expanded=false>☰ 菜单</button><div id=tabs></div><div id=panes><div id=hint>左栏选一个 Agent</div></div></main>
+<nav aria-label="主菜单"><button id=navClose type=button aria-label="关闭菜单">关闭 ×</button><section id=platform><div style="display:flex;align-items:center;justify-content:space-between"><h3 style="margin:4px 0 8px">Work platform</h3><span><button id=bindFeishuBtn type=button>绑定飞书</button><span id=feishuBoundNote hidden style="font-size:12px;color:#666">飞书已绑定</span></span></div><section id=bindFeishuForm hidden style="border:1px solid #ccd;border-radius:6px;padding:6px 8px;margin:6px 0"><label>为确认是你本人，请输入当前口令 <input id=bindFeishuPw type=password autocomplete=current-password></label> <button id=bindFeishuGo type=button>获取绑定码</button></section><section id=bindFeishuBox hidden style="border:1px solid #ccd;border-radius:6px;padding:6px 8px;margin:6px 0"><div>在飞书里向机器人发送：<code id=bindFeishuCmd></code> <button id=bindFeishuCopy type=button>复制</button><span id=bindFeishuCopyFb class=group-feedback></span></div><div id=bindFeishuExpiry style="font-size:12px;color:#666"></div><button id=bindFeishuDone type=button>完成,关闭</button></section><div id=bindFeishuStatus class=group-feedback role=status></div><div id=platform-status role=status></div><button id=retryPlatform type=button hidden>重试</button><div id=platform-items></div><div id=platform-actions></div></section><div id=agents-row style="display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px"><h3 id=agents style="margin:0">Agents</h3><span><button id=agentNavMode type=button title="切换编组树/纯 Agent 列表">列表</button><button id=themeBtn type=button title="切换黑夜/白天（整个控制台）" aria-label="切换黑夜或白天主题">◐</button></span></div><div id=agents-status role=status></div><button id=retryAgents type=button hidden>重试</button><div id=agents-stale role=status hidden></div><div id=a></div><section id=tempGroups data-enabled="{{FEATURE_TEMP_GROUPS}}" hidden><h3>与我相关的临时编组</h3><div id=tempGroupsList></div></section><div id=navFoot><button id=logoutBtn type=button>退出</button></div></nav>
+<main><div class=console-toprow><button id=navToggle type=button aria-label="打开菜单" aria-expanded=false>☰ 菜单</button><div id=tabs></div></div><div id=panes><div id=hint>左栏选一个 Agent</div></div></main>
 <div id=app-version data-version="{{CONSOLE_VERSION}}" data-commit="{{CONSOLE_COMMIT}}">{{CONSOLE_VERSION_TEXT}}</div>
 <script>
 // S-R62-MOBILE：窄屏抽屉开合（按钮开、遮罩／ESC／选中菜单项关）。PC 上按钮隐藏，此段惰性。
@@ -442,11 +474,24 @@ nav button{min-height:40px}
   function setNav(open){navEl.classList.toggle('open',open);mask.hidden=!open;toggle.setAttribute('aria-expanded',open?'true':'false');toggle.setAttribute('aria-label',open?'关闭菜单':'打开菜单');}
   toggle.onclick=function(){setNav(!navEl.classList.contains('open'));};
   mask.onclick=function(){setNav(false);};
+  document.getElementById('navClose').onclick=function(){setNav(false);toggle.focus();};
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape')setNav(false);});
   navEl.addEventListener('click',function(ev){var t=ev.target;if(t&&t.closest&&(t.closest('#platform-items a')||t.closest('#a button')||t.closest('.agent-tree-agent')))setNav(false);});
 })();
 </script>
 <script>
+
+// S-MOBILE-2: visualViewport follows Safari chrome and keyboard without scrolling the outer page.
+(function(){
+  if(typeof window==='undefined'||!window.addEventListener)return;
+  var frame=null;
+  function sync(){frame=null;var v=window.visualViewport;if(v&&v.scale!==1)return;var st=document.documentElement.style;st.setProperty('--mobile-vv-height',(v?v.height:window.innerHeight)+'px');st.setProperty('--mobile-vv-top',(v?v.offsetTop:0)+'px');}
+  function schedule(){if(frame===null)frame=window.requestAnimationFrame(sync);}
+  window.addEventListener('resize',schedule);
+  if(window.visualViewport){window.visualViewport.addEventListener('resize',schedule);window.visualViewport.addEventListener('scroll',schedule);}
+  sync();
+})();
+
 // 会话守卫(新平台 N3,第一期):接口回 401 {error:unauthenticated} ⇒ 回登录页;回 403 {error:must_change_password} ⇒ 登录页的改密表单。
 // 旧平台的接口回的是纯文本、不是这种 JSON,所以对旧平台不起作用。window 不存在(测试把脚本抠出来在无 window 环境里求值)时跳过。
 (function(){
@@ -527,7 +572,12 @@ function dwThemeInit(){
   // 🔴 四段**各自** try/catch,不共用一个。理由不是风格:共用一个的话,
   //    频道建不起来(老浏览器 / 被策略禁掉)会**连带跳过**后面的 storage 退路
   //    ⇒ "一条路坏了 ⇒ 两条路都没了",而报错只会指向先坏的那条(错误消息指错方向)。
-  try{ dwThemeShell(dwThemeRead()==='dark'?'dark':'light'); }catch(_){}   // 加载时读:重载/新开 tab 都得跟得上
+  try{
+    var systemTheme=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)');
+    var applySystemTheme=function(){if(!dwThemeRead())dwThemeShell(systemTheme&&systemTheme.matches?'dark':'light');};
+    dwThemeShell(dwThemeRead()||(systemTheme&&systemTheme.matches?'dark':'light'));
+    if(systemTheme){if(systemTheme.addEventListener)systemTheme.addEventListener('change',applySystemTheme);else if(systemTheme.addListener)systemTheme.addListener(applySystemTheme);}
+  }catch(_){}   // 加载时读:重载/新开 tab 都得跟得上
   try{
     if(typeof document!=='undefined'&&document.getElementById){
       var btn=document.getElementById('themeBtn');

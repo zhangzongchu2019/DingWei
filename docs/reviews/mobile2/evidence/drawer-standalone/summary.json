@@ -1,0 +1,40 @@
+{
+  "product_commit": "5b54b1427ba59039f4eb4605c6db17b4aaa30ac3",
+  "console_blob": "fb0aac579bb4cacf752e6c8a78642d627285e7eb",
+  "test_commit": "4a91dba1a36e8b701b39160878b6b548ed0003c9",
+  "registered_test_sha256": "ee8053eb84723ae2b2dfb14a80fa2b8f6ac2195d9eb44798b0a2204de760606a",
+  "positive_rc": 0,
+  "positive_assertions": [
+    "width",
+    "close_button",
+    "mask"
+  ],
+  "engine": "webkit",
+  "browser_version": "26.0",
+  "viewport": {
+    "width": 393,
+    "height": 852,
+    "dpr": 3
+  },
+  "mutations": [
+    {
+      "name": "mobile-drawer-width",
+      "rc": 1,
+      "expected": "抽屉总宽不得超过",
+      "business_red": true
+    },
+    {
+      "name": "mobile-drawer-close",
+      "rc": 1,
+      "expected": "点内部关闭按钮后抽屉必须收起",
+      "business_red": true
+    },
+    {
+      "name": "mobile-drawer-mask",
+      "rc": 1,
+      "expected": "点遮罩空白处后抽屉必须收起",
+      "business_red": true
+    }
+  ],
+  "method": "immutable product file reads from Git first drawer commit; current registered test; only one drawer grid/393 selected, existing business assertions unchanged; extra PASS markers and mutation fail-fast"
+}

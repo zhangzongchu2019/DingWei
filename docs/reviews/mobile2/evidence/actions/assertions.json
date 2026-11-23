@@ -1,0 +1,38 @@
+{
+  "base": "eb1d47a6b79e6ab2f8775e26a18855d411e68fc3",
+  "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9",
+  "suites": [
+    {
+      "suite": "renderer-0206-file-render-regression.js",
+      "assertion_lines_identical": true,
+      "assertion_lines": 222,
+      "assertion_lines_sha256": "26bfeefdd48bc4c377ad241e9f92030bb823b082b733d4da686a082d33392016"
+    },
+    {
+      "suite": "renderer-in-console-iframe-regression.js",
+      "assertion_lines_identical": true,
+      "assertion_lines": 12,
+      "assertion_lines_sha256": "4723680e4ee965ae1beb7f2089025fcfc05eb4eb19cf80e1afb678b5a686fbf0"
+    },
+    {
+      "suite": "renderer-timeline-order-regression.js",
+      "assertion_lines_identical": true,
+      "assertion_lines": 27,
+      "assertion_lines_sha256": "800c3cba507758bb7939452a56d8813fa71298e8af33631edcb524cdd9e41667"
+    },
+    {
+      "suite": "renderer-epoch-order-regression.js",
+      "assertion_lines_identical": true,
+      "assertion_lines": 11,
+      "assertion_lines_sha256": "32b070b787c16b22b806cd46013021027fbea0281d108ba1d777b16022dbe63f"
+    },
+    {
+      "suite": "renderer-offturn-fold-regression.js",
+      "assertion_lines_identical": true,
+      "assertion_lines": 97,
+      "assertion_lines_sha256": "d87b05bddc1f5f40ecc6ca61cd48022f46d45a9ede07a4b233eff88811359a51"
+    }
+  ],
+  "diff_uncompressed_sha256": "ea60dd94058b9f3ed011cc8747aa87379bf39c314b26f7d55c28e5a6d2b2232d",
+  "diff_gzip": "evidence/actions/five-suites.diff.gz"
+}

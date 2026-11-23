@@ -1,0 +1,182 @@
+[
+  {
+    "path": "screens-final/before-chromium/console-1440.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "730e477bc5ae3c9fdc0d6cec03df9b0be98c4cf3a2890312c07606c2d2727f78"
+  },
+  {
+    "path": "screens-final/before-chromium/login-old-1440.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "59c36773782f5a261060ec0ddfd1689889b2e1bb447984cae6a50db85d56c54e"
+  },
+  {
+    "path": "screens-final/before-chromium/login-new-1440.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "5a679a41ce97eba67abfe41376b6771f0a47e15ff2fb8a4e2cef17d181e92bc4"
+  },
+  {
+    "path": "screens-final/before-chromium/embedded-1440.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "d1d369ee3b8fcf9f24a21cfa3e71f89c40f1a2465bfb8f9143e970887939dbef"
+  },
+  {
+    "path": "screens-final/after-chromium/console-1440.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "730e477bc5ae3c9fdc0d6cec03df9b0be98c4cf3a2890312c07606c2d2727f78"
+  },
+  {
+    "path": "screens-final/after-chromium/login-old-1440.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "59c36773782f5a261060ec0ddfd1689889b2e1bb447984cae6a50db85d56c54e"
+  },
+  {
+    "path": "screens-final/after-chromium/login-new-1440.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "5a679a41ce97eba67abfe41376b6771f0a47e15ff2fb8a4e2cef17d181e92bc4"
+  },
+  {
+    "path": "screens-final/after-chromium/embedded-1440.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "687cddb20b2ea3f412d53a8572bc1001a27dfcfc4b8b939386887f498982948b"
+  },
+  {
+    "path": "screens-final/after-chromium/pc-only-4.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "8ba9b8568c2dffa4e2e8db2e4dac3447181f9ee268c3849d4c7fe7228e18df16"
+  },
+  {
+    "path": "screens-final/after-chromium/pc-only-7.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "14040acb7c31f72104b1e594ef1bd24b771cc9dd968c5ff975e761c9e07199ae"
+  },
+  {
+    "path": "screens-final/after-chromium-pc-reverse-source/embedded-1440.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "d1d369ee3b8fcf9f24a21cfa3e71f89c40f1a2465bfb8f9143e970887939dbef"
+  },
+  {
+    "path": "screens-final/before-chromium-dark/console-1440.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "730e477bc5ae3c9fdc0d6cec03df9b0be98c4cf3a2890312c07606c2d2727f78"
+  },
+  {
+    "path": "screens-final/before-chromium-dark/embedded-1440.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "bf41399d0e18f5db18d84bde84896780e8538f3638b801c1773698626345ca84"
+  },
+  {
+    "path": "screens-final/after-chromium-dark/console-1440.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "9833dd8f09467dc386727e37a5d82be44357cf740c2fdbe026e39380dae9b162"
+  },
+  {
+    "path": "screens-final/after-chromium-dark/embedded-1440.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "43ac0426a73dbbfad25b1427dd12b26e1c5db07a7fb8f2fbd7907ebc87afe3a7"
+  },
+  {
+    "path": "screens-final/before-webkit/console-393.png",
+    "width": 1179,
+    "height": 2556,
+    "sha256": "3aed6c9b1d395f52c592b49c3ba8ddcf5c21c0eacff6da33b660120260adaf27"
+  },
+  {
+    "path": "screens-final/before-webkit/drawer-393.png",
+    "width": 1179,
+    "height": 2556,
+    "sha256": "53f522a7bb7d7b0c2930060b8dbe94fed96a737e865701aead8caec2ea24faae"
+  },
+  {
+    "path": "screens-final/before-webkit/workspace-393.png",
+    "width": 1179,
+    "height": 2556,
+    "sha256": "560c7b4750504dda1c2274642c7cab0a06a612d0a824ddfa46eec21c4496ea20"
+  },
+  {
+    "path": "screens-final/before-webkit/embedded-393.png",
+    "width": 1179,
+    "height": 2556,
+    "sha256": "9a20271daf36e50ae94ccbdca0cbdf690df60706619129d53ed67d06603f4146"
+  },
+  {
+    "path": "screens-final/before-webkit/standalone-393.png",
+    "width": 1179,
+    "height": 2556,
+    "sha256": "d7fef4b61ee2ba8b1ceee1f325a92b35298e81b3410724a425b88ad6767d909b"
+  },
+  {
+    "path": "screens-final/after-webkit/console-393.png",
+    "width": 1179,
+    "height": 2556,
+    "sha256": "0e75220861e545652a3f5df2686bb7e85061c7bdf6448a84a9af0b245525f065"
+  },
+  {
+    "path": "screens-final/after-webkit/drawer-393.png",
+    "width": 1179,
+    "height": 2556,
+    "sha256": "9d2fadd7fc78ed3a10a1e6c8be884684e531f8806e71a48898daec0cf26b4f93"
+  },
+  {
+    "path": "screens-final/after-webkit/workspace-393.png",
+    "width": 1179,
+    "height": 2556,
+    "sha256": "b830bfb992955f5b827635629fb8f88e707079542203533c757ff6d861ddd107"
+  },
+  {
+    "path": "screens-final/after-webkit/embedded-393.png",
+    "width": 1179,
+    "height": 2556,
+    "sha256": "15a5badaab2a8ce7b5f6823ad2e54ad9f387f9b26f63674ea3763ca84c656f1e"
+  },
+  {
+    "path": "screens-final/after-webkit/standalone-393.png",
+    "width": 1179,
+    "height": 2556,
+    "sha256": "cea1c7ac6d73eec0c3e5be8254d2dc086272cb32ed82cac8636f31de5f815f04"
+  },
+  {
+    "path": "pc-paint-disclosure/after-chromium-pc-reverse-source.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "bf41399d0e18f5db18d84bde84896780e8538f3638b801c1773698626345ca84"
+  },
+  {
+    "path": "pc-paint-disclosure/before-chromium.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "d1d369ee3b8fcf9f24a21cfa3e71f89c40f1a2465bfb8f9143e970887939dbef"
+  },
+  {
+    "path": "pc-paint-disclosure/same-base-prior.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "bf41399d0e18f5db18d84bde84896780e8538f3638b801c1773698626345ca84"
+  },
+  {
+    "path": "pc-stable-repeat/after-chromium-pc-reverse-source.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "d1d369ee3b8fcf9f24a21cfa3e71f89c40f1a2465bfb8f9143e970887939dbef"
+  },
+  {
+    "path": "pc-stable-repeat/before-chromium.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "d1d369ee3b8fcf9f24a21cfa3e71f89c40f1a2465bfb8f9143e970887939dbef"
+  }
+]

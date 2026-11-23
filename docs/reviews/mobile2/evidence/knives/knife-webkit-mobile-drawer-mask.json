@@ -1,0 +1,23 @@
+{
+  "name": "knife-webkit-mobile-drawer-mask",
+  "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9",
+  "worktree": "/tmp/wt-coder-mobile2",
+  "command": [
+    "node",
+    "/tmp/coder56-mobile2-artifacts-20261121/mutation-suite-final.js",
+    "--mutate=mobile-drawer-mask",
+    "--webkit",
+    "--webkit-executable=/tmp/coder56-mobile2-artifacts-20261121/webkit-run.sh"
+  ],
+  "start": "2026-11-21T09:50:39.948700+00:00",
+  "end": "2026-11-21T09:50:44.641973+00:00",
+  "rc": 1,
+  "sha256": "f3cd37302919f1a55fe3ad0b02f96a473eb254350d3af5056154a057ae1fbab0",
+  "counts": {},
+  "failed": [],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [],
+  "failure_outputs": {},
+  "skip_outputs": {}
+}

@@ -1,0 +1,13 @@
+{
+  "name": "chromium153-login",
+  "source": "93f16d879b4664b5fc680f52b20e3116dc542c2d",
+  "command": [
+    "node",
+    "/tmp/coder-mobile2-followup-20261122/login-probe.js"
+  ],
+  "start": "2026-11-22T01:06:46.082945+00:00",
+  "end": "2026-11-22T01:06:46.490062+00:00",
+  "rc": 0,
+  "sha256": "9c6f496c01f57808a7b0e59afe48907b4e594d0072b147a372f112a6db7ebcbe",
+  "dirty_status": []
+}

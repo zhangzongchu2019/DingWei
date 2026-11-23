@@ -1,0 +1,46 @@
+[
+  {
+    "page": "console-1440.png",
+    "before": "screens-final/before-chromium/console-1440.png",
+    "after": "screens-final/after-chromium/console-1440.png",
+    "size": [
+      1440,
+      900
+    ],
+    "changed_pixels": 0,
+    "png_identical": true
+  },
+  {
+    "page": "login-old-1440.png",
+    "before": "screens-final/before-chromium/login-old-1440.png",
+    "after": "screens-final/after-chromium/login-old-1440.png",
+    "size": [
+      1440,
+      900
+    ],
+    "changed_pixels": 0,
+    "png_identical": true
+  },
+  {
+    "page": "login-new-1440.png",
+    "before": "screens-final/before-chromium/login-new-1440.png",
+    "after": "screens-final/after-chromium/login-new-1440.png",
+    "size": [
+      1440,
+      900
+    ],
+    "changed_pixels": 0,
+    "png_identical": true
+  },
+  {
+    "page": "embedded-1440.png",
+    "before": "screens-final/before-chromium/embedded-1440.png",
+    "after": "screens-final/after-chromium-pc-reverse-source/embedded-1440.png",
+    "size": [
+      1440,
+      900
+    ],
+    "changed_pixels": 39,
+    "png_identical": false
+  }
+]

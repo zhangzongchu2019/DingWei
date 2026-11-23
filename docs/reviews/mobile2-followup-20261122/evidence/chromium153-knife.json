@@ -1,0 +1,14 @@
+{
+  "name": "chromium153-knife",
+  "source": "85474d58dbc95bbb591d8a54e8f73cd627698e90",
+  "command": [
+    "node",
+    "view-service/console-mobile-regression.js",
+    "--mutate=m2-viewport"
+  ],
+  "start": "2026-11-22T01:13:11.118263+00:00",
+  "end": "2026-11-22T01:13:35.027604+00:00",
+  "rc": 1,
+  "sha256": "2400f1b744152bf3eb5c667a217158cc8e19a2295e43746b5422bd51f7622688",
+  "dirty_status": []
+}

@@ -1,0 +1,8 @@
+{
+  "SOURCE_COMMIT": "4a91dba1a36e8b701b39160878b6b548ed0003c9",
+  "HUB_TEST_PG_STRICT": "1",
+  "DW_FAILURE_NOTICE_PYTHON": "/tmp/coder-0232-locked-venv/bin/python3",
+  "GOTOOLCHAIN": null,
+  "PLAYWRIGHT_BROWSERS_PATH": "/home/dev/.cache/ms-playwright",
+  "PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS": "1"
+}

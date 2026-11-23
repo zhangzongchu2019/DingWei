@@ -1,0 +1,23 @@
+{
+  "name": "drawer-standalone-mobile-drawer-width",
+  "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9",
+  "worktree": "/tmp/wt-coder-mobile2",
+  "command": [
+    "node",
+    "/tmp/coder56-mobile2-artifacts-20261121/drawer-standalone-suite.js",
+    "--webkit",
+    "--webkit-executable=/tmp/coder56-mobile2-artifacts-20261121/webkit-run.sh",
+    "--mutate=mobile-drawer-width"
+  ],
+  "start": "2026-11-21T09:53:26.195670+00:00",
+  "end": "2026-11-21T09:53:27.132328+00:00",
+  "rc": 1,
+  "sha256": "1467e1753887c6afde6555f191508ac49feec68d615e092f911bd0978e523f46",
+  "counts": {},
+  "failed": [],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [],
+  "failure_outputs": {},
+  "skip_outputs": {}
+}

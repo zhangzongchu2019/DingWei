@@ -1,0 +1,28 @@
+{
+  "name": "knife-webkit-m2-input-gray",
+  "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9",
+  "worktree": "/tmp/wt-coder-mobile2",
+  "command": [
+    "node",
+    "/tmp/coder56-mobile2-artifacts-20261121/mutation-suite-final.js",
+    "--mutate=m2-input-gray",
+    "--webkit",
+    "--webkit-executable=/tmp/coder56-mobile2-artifacts-20261121/webkit-run.sh"
+  ],
+  "start": "2026-11-21T09:50:44.695716+00:00",
+  "end": "2026-11-21T09:50:47.792907+00:00",
+  "rc": 1,
+  "sha256": "3ccba323706653e11cd717170854c5ba891d71ef0d2ae3bb052ce5d7731ab6e9",
+  "counts": {},
+  "failed": [],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [
+    "?? view-service/fixtures-0206/50%off.pdf",
+    "?? \"view-service/fixtures-0206/marketing v2 (1).docx\"",
+    "?? \"view-service/fixtures-0206/\\345\\255\\243\\345\\272\\246\\346\\212\\245\\345\\221\\212\\357\\274\\210\\347\\273\\210\\347\\211\\210\\357\\274\\211.pdf\"",
+    "?? \"view-service/fixtures-0206/\\360\\237\\223\\216emoji\\345\\220\\215.png\""
+  ],
+  "failure_outputs": {},
+  "skip_outputs": {}
+}

@@ -1,0 +1,23 @@
+{
+  "name": "knife-webkit-m2-input-attrs",
+  "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9",
+  "worktree": "/tmp/wt-coder-mobile2",
+  "command": [
+    "node",
+    "/tmp/coder56-mobile2-artifacts-20261121/mutation-suite-final.js",
+    "--mutate=m2-input-attrs",
+    "--webkit",
+    "--webkit-executable=/tmp/coder56-mobile2-artifacts-20261121/webkit-run.sh"
+  ],
+  "start": "2026-11-21T09:51:15.127640+00:00",
+  "end": "2026-11-21T09:51:18.131292+00:00",
+  "rc": 1,
+  "sha256": "f6564f01fac14ae98e43b10c9c8f9bd39d9b1aac7d41d5cb417478ed8065e57a",
+  "counts": {},
+  "failed": [],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [],
+  "failure_outputs": {},
+  "skip_outputs": {}
+}

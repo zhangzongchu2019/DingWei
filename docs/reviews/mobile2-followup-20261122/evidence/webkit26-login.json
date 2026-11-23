@@ -1,0 +1,14 @@
+{
+  "name": "webkit26-login",
+  "source": "85474d58dbc95bbb591d8a54e8f73cd627698e90",
+  "command": [
+    "node",
+    "/tmp/coder-mobile2-followup-20261122/login-probe.js",
+    "--webkit"
+  ],
+  "start": "2026-11-22T01:13:46.554522+00:00",
+  "end": "2026-11-22T01:13:47.187352+00:00",
+  "rc": 0,
+  "sha256": "24c3e39bf981953fbbccc79cbd6669a9a2e425d2f807b039422ba2d4d7d62c19",
+  "dirty_status": []
+}

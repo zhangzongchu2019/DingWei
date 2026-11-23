@@ -1,0 +1,16 @@
+S-MOBILE-2 test runtime, not a release build toolchain
+
+go version go1.22.2 linux/amd64
+v22.23.1
+Python 3.12.3
+playwright=1.56.1
+89b81bd72c27404ccfd701c136b7e3ace9a4ccb26d96d97e874b48829aed27a1  /usr/lib/go-1.22/bin/go
+3a361288e5983733f38df0991c39d25e9e5bb4dcd5c6a94da19472a39ff5a158  /usr/lib/go-1.22/pkg/tool/linux_amd64/compile
+fc9a81243cf0d17169c8f6d6cc074d4c2821b6f11478509461b97373b8eae7ac  /usr/lib/go-1.22/pkg/tool/linux_amd64/link
+e0d1da0ec4ccb9dd0e6ed9242ee00e16d9341c086f7bdf85499d25d135bd7dc9  /home/dev/.cache/ms-playwright/webkit-2215/minibrowser-wpe/bin/MiniBrowser
+cd3a4e1be8b7b664b7bdcf0c18e268292f5c6154aecba0e6eb060d278ac783fd  /tmp/coder56-mobile2-artifacts-20261121/webkit-run.sh
+Actual browser ENGINE and VERSION are asserted/logged in webkit.log, r15-webkit.log and visual logs.
+WebKit 2215 (26.0), pinned Playwright 1.56.1; local native libraries + software Mesa for non-root runtime. No product env variables added.
+Viewport 393x852 CSS pixels; DPR3 => 1179x2556 PNG. Generic Safari UA from catalog iPhone 15 Pro, contains no hardware model. Device target is the requested iPhone16 viewport, not native iOS hardware.
+SKIP_VALIDATE_HOST_REQUIREMENTS bypasses ldconfig-only host probing; real browser launch/render, engine assertions and tests are required.
+Official MiniBrowser binary unchanged. Wrapper sets library, EGL vendor and software renderer paths.

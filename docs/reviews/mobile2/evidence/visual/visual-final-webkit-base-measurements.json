@@ -1,0 +1,1336 @@
+[
+  {
+    "viewport": {
+      "width": 393,
+      "height": 852
+    },
+    "consoleElements": [
+      {
+        "element": "NAV",
+        "height": 852,
+        "width": 321,
+        "padding": "10px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "14px",
+        "display": "flex",
+        "visualInset": "auto"
+      },
+      {
+        "element": "A",
+        "height": 50,
+        "width": 300,
+        "padding": "4px 6px",
+        "margin": "3px 0px",
+        "gap": "normal",
+        "font": "14px",
+        "display": "flex",
+        "visualInset": "auto"
+      },
+      {
+        "element": "agents-row",
+        "height": 86,
+        "width": 300,
+        "padding": "0px",
+        "margin": "4px 0px 8px",
+        "gap": "normal",
+        "font": "14px",
+        "display": "flex",
+        "visualInset": "auto"
+      },
+      {
+        "element": "agentNavMode",
+        "height": 40,
+        "width": 48,
+        "padding": "4px 6px",
+        "margin": "3px 0px",
+        "gap": "normal",
+        "font": "16px",
+        "display": "block",
+        "visualInset": "auto"
+      },
+      {
+        "element": "BUTTON",
+        "height": 40,
+        "width": 300,
+        "padding": "4px 6px",
+        "margin": "3px 0px",
+        "gap": "normal",
+        "font": "16px",
+        "display": "block",
+        "visualInset": "auto"
+      },
+      {
+        "element": "BUTTON",
+        "height": 40,
+        "width": 300,
+        "padding": "4px 6px",
+        "margin": "3px 0px",
+        "gap": "normal",
+        "font": "16px",
+        "display": "block",
+        "visualInset": "auto"
+      },
+      {
+        "element": "BUTTON",
+        "height": 40,
+        "width": 300,
+        "padding": "4px 6px",
+        "margin": "3px 0px",
+        "gap": "normal",
+        "font": "16px",
+        "display": "block",
+        "visualInset": "auto"
+      },
+      {
+        "element": "BUTTON",
+        "height": 40,
+        "width": 300,
+        "padding": "4px 6px",
+        "margin": "3px 0px",
+        "gap": "normal",
+        "font": "16px",
+        "display": "block",
+        "visualInset": "auto"
+      },
+      {
+        "element": "navToggle",
+        "height": 40,
+        "width": 381,
+        "padding": "6px 12px",
+        "margin": "6px",
+        "gap": "6px",
+        "font": "15px",
+        "display": "flex",
+        "visualInset": "auto"
+      },
+      {
+        "element": "tabs",
+        "height": 41,
+        "width": 393,
+        "padding": "6px",
+        "margin": "0px",
+        "gap": "4px",
+        "font": "14px",
+        "display": "flex",
+        "visualInset": "auto"
+      },
+      {
+        "element": "hint",
+        "height": 38,
+        "width": 393,
+        "padding": "10px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "14px",
+        "display": "block",
+        "visualInset": "auto"
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "width": 393,
+      "height": 852
+    },
+    "drawer": {
+      "x": 0,
+      "y": 0,
+      "width": 321,
+      "height": 852
+    }
+  },
+  {
+    "viewport": {
+      "width": 393,
+      "height": 852
+    },
+    "elements": [
+      {
+        "element": "topbar",
+        "height": 46,
+        "padding": "12px 18px",
+        "margin": "0px",
+        "gap": "12px",
+        "fontSize": "14px",
+        "display": "flex"
+      },
+      {
+        "element": "main",
+        "height": 508,
+        "padding": "10px",
+        "margin": "0px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "display": "flex"
+      },
+      {
+        "element": "timeline",
+        "height": 445,
+        "padding": "0px 4px 0px 0px",
+        "margin": "0px",
+        "gap": "10px",
+        "fontSize": "14px",
+        "display": "flex"
+      },
+      {
+        "element": "composer",
+        "height": 185,
+        "padding": "10px",
+        "margin": "0px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "display": "block"
+      },
+      {
+        "element": "statusbar",
+        "height": 52,
+        "padding": "5px 10px",
+        "margin": "0px 0px 8px",
+        "gap": "10px",
+        "fontSize": "12px",
+        "display": "flex"
+      },
+      {
+        "element": "themeBtn",
+        "height": 40,
+        "padding": "0px",
+        "margin": "0px",
+        "gap": "7px",
+        "fontSize": "12px",
+        "display": "flex"
+      },
+      {
+        "element": "cliViewBtn",
+        "height": 40,
+        "padding": "0px",
+        "margin": "0px",
+        "gap": "7px",
+        "fontSize": "12px",
+        "display": "flex"
+      },
+      {
+        "element": "clockStatus",
+        "height": 40,
+        "padding": "0px 4px",
+        "margin": "0px",
+        "gap": "6px",
+        "fontSize": "12px",
+        "display": "flex"
+      },
+      {
+        "element": "fileLabel",
+        "height": 34,
+        "padding": "0px 10px",
+        "margin": "0px",
+        "gap": "7px",
+        "fontSize": "12px",
+        "display": "flex"
+      },
+      {
+        "element": "shotBtn",
+        "height": 40,
+        "padding": "0px 8px",
+        "margin": "0px",
+        "gap": "7px",
+        "fontSize": "12px",
+        "display": "flex"
+      },
+      {
+        "element": "composerInner",
+        "height": 89,
+        "padding": "8px",
+        "margin": "0px",
+        "gap": "8px",
+        "fontSize": "14px",
+        "display": "grid"
+      },
+      {
+        "element": "humanInput",
+        "height": 71,
+        "padding": "8px",
+        "margin": "0px",
+        "gap": "normal",
+        "fontSize": "16px",
+        "display": "block"
+      },
+      {
+        "element": "interruptBtn",
+        "height": 40,
+        "padding": "0px",
+        "margin": "0px",
+        "gap": "7px",
+        "fontSize": "14px",
+        "display": "flex"
+      },
+      {
+        "element": "sendBtn",
+        "height": 40,
+        "padding": "0px 10px",
+        "margin": "0px",
+        "gap": "7px",
+        "fontSize": "14px",
+        "display": "flex"
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "width": 393,
+      "height": 852
+    },
+    "workspace": [
+      {
+        "element": "group-workspace",
+        "height": 739,
+        "width": 393,
+        "padding": "12px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "14px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "group-toolbar",
+        "height": 48,
+        "width": 345,
+        "padding": "0px",
+        "margin": "0px",
+        "gap": "12px",
+        "font": "14px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "groupAddOpen",
+        "height": 40,
+        "width": 104.5,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "retryGroups",
+        "height": 40,
+        "width": 86,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "LABEL",
+        "height": 33,
+        "width": 345,
+        "padding": "0px",
+        "margin": "8px 0px",
+        "gap": "normal",
+        "font": "14px",
+        "effectiveLabelHeight": 33
+      },
+      {
+        "element": "groupJoinCode",
+        "height": 33,
+        "width": 220,
+        "padding": "5px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": 33
+      },
+      {
+        "element": "LABEL",
+        "height": 43,
+        "width": 345,
+        "padding": "0px",
+        "margin": "8px 0px",
+        "gap": "normal",
+        "font": "14px",
+        "effectiveLabelHeight": 43
+      },
+      {
+        "element": "groupCodeJoinAgent",
+        "height": 43,
+        "width": 171,
+        "padding": "5px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": 43
+      },
+      {
+        "element": "joinByCode",
+        "height": 40,
+        "width": 86,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "LABEL",
+        "height": 0,
+        "width": 0,
+        "padding": "0px",
+        "margin": "8px 0px",
+        "gap": "normal",
+        "font": "14px",
+        "effectiveLabelHeight": 0
+      },
+      {
+        "element": "groupShortName",
+        "height": 0,
+        "width": 0,
+        "padding": "5px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": 0
+      },
+      {
+        "element": "LABEL",
+        "height": 0,
+        "width": 0,
+        "padding": "0px",
+        "margin": "8px 0px",
+        "gap": "normal",
+        "font": "14px",
+        "effectiveLabelHeight": 0
+      },
+      {
+        "element": "groupLeader",
+        "height": 0,
+        "width": 0,
+        "padding": "5px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": 0
+      },
+      {
+        "element": "createGroup",
+        "height": 0,
+        "width": 0,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "copyGroupCode",
+        "height": 0,
+        "width": 0,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "groupJoinAgent",
+        "height": 0,
+        "width": 0,
+        "padding": "5px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "joinGroup",
+        "height": 0,
+        "width": 0,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "groupAdditionsToggle",
+        "height": 0,
+        "width": 0,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "groupCommunicationToggle",
+        "height": 0,
+        "width": 0,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "tempGroupDissolve",
+        "height": 0,
+        "width": 0,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "group-toolbar",
+        "height": 48,
+        "width": 345,
+        "padding": "0px",
+        "margin": "0px",
+        "gap": "12px",
+        "font": "14px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "enrollRefresh",
+        "height": 40,
+        "width": 54,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "enrollRetry",
+        "height": 40,
+        "width": 86,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "LABEL",
+        "height": 0,
+        "width": 0,
+        "padding": "0px",
+        "margin": "8px 0px",
+        "gap": "normal",
+        "font": "14px",
+        "effectiveLabelHeight": 0
+      },
+      {
+        "element": "enrollCode",
+        "height": 0,
+        "width": 0,
+        "padding": "5px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": 0
+      },
+      {
+        "element": "LABEL",
+        "height": 0,
+        "width": 0,
+        "padding": "0px",
+        "margin": "8px 0px",
+        "gap": "normal",
+        "font": "14px",
+        "effectiveLabelHeight": 0
+      },
+      {
+        "element": "enrollName",
+        "height": 0,
+        "width": 0,
+        "padding": "5px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": 0
+      },
+      {
+        "element": "LABEL",
+        "height": 0,
+        "width": 0,
+        "padding": "0px",
+        "margin": "8px 0px",
+        "gap": "normal",
+        "font": "14px",
+        "effectiveLabelHeight": 0
+      },
+      {
+        "element": "enrollGroup",
+        "height": 0,
+        "width": 0,
+        "padding": "5px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": 0
+      },
+      {
+        "element": "enrollNewGroupBox",
+        "height": 0,
+        "width": 0,
+        "padding": "0px",
+        "margin": "8px 0px",
+        "gap": "normal",
+        "font": "14px",
+        "effectiveLabelHeight": 0
+      },
+      {
+        "element": "enrollNewGroup",
+        "height": 0,
+        "width": 0,
+        "padding": "5px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": 0
+      },
+      {
+        "element": "enrollApprove",
+        "height": 0,
+        "width": 0,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "enrollReject",
+        "height": 0,
+        "width": 0,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "enrollCancel",
+        "height": 0,
+        "width": 0,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "rosterToolbar",
+        "height": 38,
+        "width": 345,
+        "padding": "0px",
+        "margin": "0px",
+        "gap": "12px",
+        "font": "14px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "roster-revoke",
+        "height": 40,
+        "width": 54,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "roster-revoke",
+        "height": 40,
+        "width": 54,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "roster-revoke",
+        "height": 40,
+        "width": 54,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "roster-revoke",
+        "height": 40,
+        "width": 54,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "consoleElements": [
+      {
+        "element": "NAV",
+        "height": 900,
+        "width": 240,
+        "padding": "10px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "14px",
+        "display": "flex",
+        "visualInset": "auto"
+      },
+      {
+        "element": "A",
+        "height": 28,
+        "width": 219,
+        "padding": "4px 6px",
+        "margin": "3px 0px",
+        "gap": "normal",
+        "font": "14px",
+        "display": "block",
+        "visualInset": "auto"
+      },
+      {
+        "element": "agents-row",
+        "height": 66,
+        "width": 219,
+        "padding": "0px",
+        "margin": "4px 0px 8px",
+        "gap": "normal",
+        "font": "14px",
+        "display": "flex",
+        "visualInset": "auto"
+      },
+      {
+        "element": "agentNavMode",
+        "height": 33,
+        "width": 48,
+        "padding": "4px 6px",
+        "margin": "3px 0px",
+        "gap": "normal",
+        "font": "16px",
+        "display": "block",
+        "visualInset": "auto"
+      },
+      {
+        "element": "BUTTON",
+        "height": 31,
+        "width": 219,
+        "padding": "4px 6px",
+        "margin": "3px 0px",
+        "gap": "normal",
+        "font": "16px",
+        "display": "block",
+        "visualInset": "auto"
+      },
+      {
+        "element": "BUTTON",
+        "height": 31,
+        "width": 219,
+        "padding": "4px 6px",
+        "margin": "3px 0px",
+        "gap": "normal",
+        "font": "16px",
+        "display": "block",
+        "visualInset": "auto"
+      },
+      {
+        "element": "BUTTON",
+        "height": 31,
+        "width": 219,
+        "padding": "4px 6px",
+        "margin": "3px 0px",
+        "gap": "normal",
+        "font": "16px",
+        "display": "block",
+        "visualInset": "auto"
+      },
+      {
+        "element": "BUTTON",
+        "height": 31,
+        "width": 219,
+        "padding": "4px 6px",
+        "margin": "3px 0px",
+        "gap": "normal",
+        "font": "16px",
+        "display": "block",
+        "visualInset": "auto"
+      },
+      {
+        "element": "navToggle",
+        "height": 0,
+        "width": 0,
+        "padding": "2px 6px 3px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "16px",
+        "display": "none",
+        "visualInset": "auto"
+      },
+      {
+        "element": "tabs",
+        "height": 41,
+        "width": 1200,
+        "padding": "6px",
+        "margin": "0px",
+        "gap": "4px",
+        "font": "14px",
+        "display": "flex",
+        "visualInset": "auto"
+      },
+      {
+        "element": "hint",
+        "height": 38,
+        "width": 1200,
+        "padding": "10px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "14px",
+        "display": "block",
+        "visualInset": "auto"
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "elements": [
+      {
+        "element": "topbar",
+        "height": 46,
+        "padding": "12px 18px",
+        "margin": "0px",
+        "gap": "12px",
+        "fontSize": "14px",
+        "display": "flex"
+      },
+      {
+        "element": "main",
+        "height": 653,
+        "padding": "16px",
+        "margin": "0px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "display": "flex"
+      },
+      {
+        "element": "timeline",
+        "height": 584,
+        "padding": "0px 4px 0px 0px",
+        "margin": "0px",
+        "gap": "10px",
+        "fontSize": "14px",
+        "display": "flex"
+      },
+      {
+        "element": "composer",
+        "height": 160,
+        "padding": "12px 16px 18px",
+        "margin": "0px",
+        "gap": "normal",
+        "fontSize": "14px",
+        "display": "block"
+      },
+      {
+        "element": "statusbar",
+        "height": 46,
+        "padding": "5px 10px",
+        "margin": "0px 0px 8px",
+        "gap": "10px",
+        "fontSize": "12px",
+        "display": "flex"
+      },
+      {
+        "element": "themeBtn",
+        "height": 24,
+        "padding": "0px",
+        "margin": "0px",
+        "gap": "7px",
+        "fontSize": "12px",
+        "display": "flex"
+      },
+      {
+        "element": "cliViewBtn",
+        "height": 24,
+        "padding": "0px",
+        "margin": "0px",
+        "gap": "7px",
+        "fontSize": "12px",
+        "display": "flex"
+      },
+      {
+        "element": "clockStatus",
+        "height": 24,
+        "padding": "0px 4px",
+        "margin": "0px",
+        "gap": "6px",
+        "fontSize": "12px",
+        "display": "flex"
+      },
+      {
+        "element": "fileLabel",
+        "height": 34,
+        "padding": "0px 10px",
+        "margin": "0px",
+        "gap": "7px",
+        "fontSize": "12px",
+        "display": "flex"
+      },
+      {
+        "element": "shotBtn",
+        "height": 24,
+        "padding": "0px 8px",
+        "margin": "0px",
+        "gap": "7px",
+        "fontSize": "12px",
+        "display": "flex"
+      },
+      {
+        "element": "composerInner",
+        "height": 60,
+        "padding": "8px",
+        "margin": "0px",
+        "gap": "8px",
+        "fontSize": "14px",
+        "display": "grid"
+      },
+      {
+        "element": "humanInput",
+        "height": 42,
+        "padding": "8px",
+        "margin": "0px",
+        "gap": "normal",
+        "fontSize": "16px",
+        "display": "block"
+      },
+      {
+        "element": "interruptBtn",
+        "height": 34,
+        "padding": "0px",
+        "margin": "0px",
+        "gap": "7px",
+        "fontSize": "14px",
+        "display": "flex"
+      },
+      {
+        "element": "sendBtn",
+        "height": 34,
+        "padding": "0px 10px",
+        "margin": "0px",
+        "gap": "7px",
+        "fontSize": "14px",
+        "display": "flex"
+      }
+    ]
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "workspace": [
+      {
+        "element": "group-workspace",
+        "height": 859,
+        "width": 1200,
+        "padding": "16px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "14px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "group-toolbar",
+        "height": 43,
+        "width": 1144,
+        "padding": "0px",
+        "margin": "0px",
+        "gap": "12px",
+        "font": "14px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "groupAddOpen",
+        "height": 35,
+        "width": 104.5,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "retryGroups",
+        "height": 35,
+        "width": 86,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "LABEL",
+        "height": 33,
+        "width": 1144,
+        "padding": "0px",
+        "margin": "8px 0px",
+        "gap": "normal",
+        "font": "14px",
+        "effectiveLabelHeight": 33
+      },
+      {
+        "element": "groupJoinCode",
+        "height": 33,
+        "width": 334,
+        "padding": "5px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": 33
+      },
+      {
+        "element": "LABEL",
+        "height": 43,
+        "width": 1144,
+        "padding": "0px",
+        "margin": "8px 0px",
+        "gap": "normal",
+        "font": "14px",
+        "effectiveLabelHeight": 43
+      },
+      {
+        "element": "groupCodeJoinAgent",
+        "height": 43,
+        "width": 320,
+        "padding": "5px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": 43
+      },
+      {
+        "element": "joinByCode",
+        "height": 35,
+        "width": 86,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "LABEL",
+        "height": 0,
+        "width": 0,
+        "padding": "0px",
+        "margin": "8px 0px",
+        "gap": "normal",
+        "font": "14px",
+        "effectiveLabelHeight": 0
+      },
+      {
+        "element": "groupShortName",
+        "height": 0,
+        "width": 0,
+        "padding": "5px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": 0
+      },
+      {
+        "element": "LABEL",
+        "height": 0,
+        "width": 0,
+        "padding": "0px",
+        "margin": "8px 0px",
+        "gap": "normal",
+        "font": "14px",
+        "effectiveLabelHeight": 0
+      },
+      {
+        "element": "groupLeader",
+        "height": 0,
+        "width": 0,
+        "padding": "5px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": 0
+      },
+      {
+        "element": "createGroup",
+        "height": 0,
+        "width": 0,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "copyGroupCode",
+        "height": 0,
+        "width": 0,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "groupJoinAgent",
+        "height": 0,
+        "width": 0,
+        "padding": "5px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "joinGroup",
+        "height": 0,
+        "width": 0,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "groupAdditionsToggle",
+        "height": 0,
+        "width": 0,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "groupCommunicationToggle",
+        "height": 0,
+        "width": 0,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "tempGroupDissolve",
+        "height": 0,
+        "width": 0,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "group-toolbar",
+        "height": 43,
+        "width": 1144,
+        "padding": "0px",
+        "margin": "0px",
+        "gap": "12px",
+        "font": "14px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "enrollRefresh",
+        "height": 35,
+        "width": 54,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "enrollRetry",
+        "height": 35,
+        "width": 86,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "LABEL",
+        "height": 0,
+        "width": 0,
+        "padding": "0px",
+        "margin": "8px 0px",
+        "gap": "normal",
+        "font": "14px",
+        "effectiveLabelHeight": 0
+      },
+      {
+        "element": "enrollCode",
+        "height": 0,
+        "width": 0,
+        "padding": "5px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": 0
+      },
+      {
+        "element": "LABEL",
+        "height": 0,
+        "width": 0,
+        "padding": "0px",
+        "margin": "8px 0px",
+        "gap": "normal",
+        "font": "14px",
+        "effectiveLabelHeight": 0
+      },
+      {
+        "element": "enrollName",
+        "height": 0,
+        "width": 0,
+        "padding": "5px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": 0
+      },
+      {
+        "element": "LABEL",
+        "height": 0,
+        "width": 0,
+        "padding": "0px",
+        "margin": "8px 0px",
+        "gap": "normal",
+        "font": "14px",
+        "effectiveLabelHeight": 0
+      },
+      {
+        "element": "enrollGroup",
+        "height": 0,
+        "width": 0,
+        "padding": "5px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": 0
+      },
+      {
+        "element": "enrollNewGroupBox",
+        "height": 0,
+        "width": 0,
+        "padding": "0px",
+        "margin": "8px 0px",
+        "gap": "normal",
+        "font": "14px",
+        "effectiveLabelHeight": 0
+      },
+      {
+        "element": "enrollNewGroup",
+        "height": 0,
+        "width": 0,
+        "padding": "5px",
+        "margin": "0px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": 0
+      },
+      {
+        "element": "enrollApprove",
+        "height": 0,
+        "width": 0,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "enrollReject",
+        "height": 0,
+        "width": 0,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "enrollCancel",
+        "height": 0,
+        "width": 0,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "rosterToolbar",
+        "height": 38,
+        "width": 1144,
+        "padding": "0px",
+        "margin": "0px",
+        "gap": "12px",
+        "font": "14px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "roster-revoke",
+        "height": 35,
+        "width": 54,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "roster-revoke",
+        "height": 35,
+        "width": 54,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "roster-revoke",
+        "height": 35,
+        "width": 54,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      },
+      {
+        "element": "roster-revoke",
+        "height": 35,
+        "width": 54,
+        "padding": "5px 9px",
+        "margin": "4px",
+        "gap": "normal",
+        "font": "16px",
+        "effectiveLabelHeight": null
+      }
+    ]
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "name": "visual-final-counterfactual",
+  "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9",
+  "worktree": "/tmp/wt-coder-mobile2",
+  "command": [
+    "node",
+    "/tmp/coder56-mobile2-artifacts-20261121/visual.js",
+    "--pc-reverse-source"
+  ],
+  "start": "2026-11-21T09:55:06.739713+00:00",
+  "end": "2026-11-21T09:55:09.997698+00:00",
+  "rc": 0,
+  "sha256": "49f55b251c77fd376507d529d4af7bc340cb45a0da859029d4e8916302c6fae7",
+  "counts": {},
+  "failed": [],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [],
+  "failure_outputs": {},
+  "skip_outputs": {}
+}

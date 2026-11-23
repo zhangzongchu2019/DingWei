@@ -1,0 +1,7 @@
+{
+  "source": "f291eaf360b47dbf8cb4286b652ed355a1c3da3f",
+  "stopped_by": "author",
+  "reason": "newly introduced initial-history error hint incorrectly promised cursor-based scroll retry; fix hint/test before final gate",
+  "receipt_produced": false,
+  "time": "2026-11-21T09:48:52.206921+00:00"
+}

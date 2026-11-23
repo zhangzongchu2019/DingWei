@@ -1,0 +1,22 @@
+{
+  "name": "webkit",
+  "source": "45f2d4241550817916a5f892abd9ffa7ae8327d0",
+  "worktree": "/tmp/wt-coder-mobile2",
+  "command": [
+    "node",
+    "view-service/console-mobile-regression.js",
+    "--webkit",
+    "--webkit-executable=/tmp/coder56-mobile2-artifacts-20261121/webkit-run.sh"
+  ],
+  "start": "2026-11-21T08:47:49.836682+00:00",
+  "end": "2026-11-21T08:48:12.136613+00:00",
+  "rc": 0,
+  "sha256": "a721cc57ea7582331d19612719c64cedd9240bae1128a048f49c835e7721fdc3",
+  "counts": {},
+  "failed": [],
+  "skipped": [],
+  "special": [],
+  "dirty_status": [],
+  "failure_outputs": {},
+  "skip_outputs": {}
+}

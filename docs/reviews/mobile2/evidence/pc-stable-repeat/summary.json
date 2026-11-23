@@ -1,0 +1,14 @@
+[
+  {
+    "group": "before-chromium",
+    "repeat_png_identical": true,
+    "previous_sha256": "d1d369ee3b8fcf9f24a21cfa3e71f89c40f1a2465bfb8f9143e970887939dbef",
+    "repeat_sha256": "d1d369ee3b8fcf9f24a21cfa3e71f89c40f1a2465bfb8f9143e970887939dbef"
+  },
+  {
+    "group": "after-chromium-pc-reverse-source",
+    "repeat_png_identical": true,
+    "previous_sha256": "d1d369ee3b8fcf9f24a21cfa3e71f89c40f1a2465bfb8f9143e970887939dbef",
+    "repeat_sha256": "d1d369ee3b8fcf9f24a21cfa3e71f89c40f1a2465bfb8f9143e970887939dbef"
+  }
+]

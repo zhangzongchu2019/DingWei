@@ -1,0 +1,242 @@
+[
+  {
+    "engine": "chromium",
+    "name": "mobile-drawer-width",
+    "rc": 1,
+    "expected": "抽屉总宽不得超过",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "chromium",
+    "name": "mobile-drawer-close",
+    "rc": 1,
+    "expected": "点内部关闭按钮后抽屉必须收起",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "chromium",
+    "name": "mobile-drawer-mask",
+    "rc": 1,
+    "expected": "点遮罩空白处后抽屉必须收起",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "chromium",
+    "name": "m2-input-gray",
+    "rc": 1,
+    "expected": "M2-3 disabled textarea must have an explicit gray background",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "chromium",
+    "name": "m2-status",
+    "rc": 1,
+    "expected": "M2-1 healthy status bar must occupy no space",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "chromium",
+    "name": "m2-theme",
+    "rc": 1,
+    "expected": "M2-2 PC defaults to system theme",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "chromium",
+    "name": "m2-disable",
+    "rc": 1,
+    "expected": "M2-3 readonly send disabled",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "chromium",
+    "name": "m2-header",
+    "rc": 1,
+    "expected": "M2-4 embedded session header must be hidden",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "chromium",
+    "name": "m2-input-attrs",
+    "rc": 1,
+    "expected": "M2-5 autocomplete=off",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "chromium",
+    "name": "m2-spacing",
+    "rc": 1,
+    "expected": "M2-6 timeline display gap must halve",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "chromium",
+    "name": "m2-viewport",
+    "rc": 1,
+    "expected": "M2-8 outer body must follow visualViewport height",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "chromium",
+    "name": "m2-toprow",
+    "rc": 1,
+    "expected": "M2-9 menu and tabs must share one row",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "chromium",
+    "name": "mobile-session-small-targets",
+    "rc": 1,
+    "expected": "会话阅读页可见点击目标必须≥40px",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "chromium",
+    "name": "m2-console-hit",
+    "rc": 1,
+    "expected": "M2-6 Console controls need transparent 40px hit areas",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "chromium",
+    "name": "m2-console-label",
+    "rc": 1,
+    "expected": "M2-6 Console form label must retain a transparent 40px click area",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "webkit",
+    "name": "mobile-drawer-width",
+    "rc": 1,
+    "expected": "抽屉总宽不得超过",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "webkit",
+    "name": "mobile-drawer-close",
+    "rc": 1,
+    "expected": "点内部关闭按钮后抽屉必须收起",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "webkit",
+    "name": "mobile-drawer-mask",
+    "rc": 1,
+    "expected": "点遮罩空白处后抽屉必须收起",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "webkit",
+    "name": "m2-input-gray",
+    "rc": 1,
+    "expected": "M2-3 disabled textarea must have an explicit gray background",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "webkit",
+    "name": "m2-status",
+    "rc": 1,
+    "expected": "M2-1 healthy status bar must occupy no space",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "webkit",
+    "name": "m2-theme",
+    "rc": 1,
+    "expected": "M2-2 PC defaults to system theme",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "webkit",
+    "name": "m2-disable",
+    "rc": 1,
+    "expected": "M2-3 readonly send disabled",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "webkit",
+    "name": "m2-header",
+    "rc": 1,
+    "expected": "M2-4 embedded session header must be hidden",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "webkit",
+    "name": "m2-input-attrs",
+    "rc": 1,
+    "expected": "M2-5 autocomplete=off",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "webkit",
+    "name": "m2-spacing",
+    "rc": 1,
+    "expected": "M2-6 timeline display gap must halve",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "webkit",
+    "name": "m2-viewport",
+    "rc": 1,
+    "expected": "M2-8 outer body must follow visualViewport height",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "webkit",
+    "name": "m2-toprow",
+    "rc": 1,
+    "expected": "M2-9 menu and tabs must share one row",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "webkit",
+    "name": "mobile-session-small-targets",
+    "rc": 1,
+    "expected": "会话阅读页可见点击目标必须≥40px",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "webkit",
+    "name": "m2-console-hit",
+    "rc": 1,
+    "expected": "M2-6 Console controls need transparent 40px hit areas",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  },
+  {
+    "engine": "webkit",
+    "name": "m2-console-label",
+    "rc": 1,
+    "expected": "M2-6 Console form label must retain a transparent 40px click area",
+    "business_red": true,
+    "source": "4a91dba1a36e8b701b39160878b6b548ed0003c9"
+  }
+]

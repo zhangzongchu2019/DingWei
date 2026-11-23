@@ -1,0 +1,15 @@
+{
+  "name": "strict",
+  "source": "93f16d879b4664b5fc680f52b20e3116dc542c2d",
+  "command": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict"
+  ],
+  "start": "2026-11-22T01:07:07.057979+00:00",
+  "end": "2026-11-22T01:07:07.585635+00:00",
+  "rc": 0,
+  "sha256": "d09476b8e67480b431a52c1454a3ef3e47b1c23a6e8e1e997160126f9656274d",
+  "dirty_status": []
+}
