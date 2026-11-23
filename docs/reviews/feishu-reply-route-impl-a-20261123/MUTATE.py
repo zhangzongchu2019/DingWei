@@ -50,6 +50,10 @@ CASES.append(('M08_latch_reset','FR1-008',[
  ('internal/store/migrations/0083_feishu_reply_route_refs.sql',lambda text:text.split('-- app_config also has generic Console')[0])
 ],go('./internal/store','TestFR1SQLiteMarkersAndConflictChecks')))
 
+CASES.append(('M08_cleanup_budget','FR1-008',[
+ (P,lambda text:once(text,'remaining -= int(n)','remaining -= 0*int(n)',) if text.count('remaining -= int(n)')==1 else text.replace('remaining -= int(n)','remaining -= 0*int(n)'))
+],go('./internal/feishureply','TestFR1Journal/FR1-008-total-cleanup-budget')))
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--revision',default='HEAD')

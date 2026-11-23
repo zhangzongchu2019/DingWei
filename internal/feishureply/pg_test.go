@@ -335,6 +335,8 @@ func TestFR1Journal(t *testing.T) {
 		}
 	})
 	t.Run("FR1-008-total-cleanup-budget", func(t *testing.T) {
+		_ = prepare("source-budget-intent")
+		now = now.Add(48 * time.Hour)
 		exec(`INSERT INTO np_fr1_reply_operation(operation_id,bot,app,tenant,inbound_message_id,domain_epoch,principal_lc,request_hmac,decision,state,created_at,expires_at) SELECT 'budget-'||n,'bot','app','tenant','budget-in-'||n,'epoch1','owner','mac','miss','pending',$1,$2 FROM generate_series(1,250)n`, now.Add(-8*24*time.Hour), now.Add(-time.Second))
 		count := func() int {
 			r, e := pool.QueryRow(ctx, ac, `SELECT (SELECT count(*) FROM np_fr1_reply_operation)+(SELECT count(*) FROM np_fr1_outbound_intent)+(SELECT count(*) FROM np_fr1_sent_map)`)
