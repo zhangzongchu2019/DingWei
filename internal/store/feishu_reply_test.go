@@ -83,4 +83,14 @@ func TestFR1SQLiteMarkersAndConflictChecks(t *testing.T) {
 	if e != nil || !required {
 		t.Fatalf("FR1-004 latch commit %v %v", required, e)
 	}
+	if e = db.UpsertAppConfig(ctx, "fr1_guard_required", "false"); e == nil {
+		t.Fatal("FR1-008 generic config upsert reset latch")
+	}
+	if _, e = db.CompareAndSwapAppConfig(ctx, "fr1_guard_required", true, "true", "false"); e == nil {
+		t.Fatal("FR1-008 generic config CAS reset latch")
+	}
+	if e = db.DeleteAppConfig(ctx, "fr1_guard_required"); e == nil {
+		t.Fatal("FR1-008 generic config delete erased latch")
+	}
+
 }
