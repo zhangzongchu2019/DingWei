@@ -228,7 +228,18 @@ func (h *Hub) admitFeishuReply(ctx context.Context, c *sessionClient, d *model.S
 			return e
 		}
 	}
-	return j.Authorize(ctx, o.TargetAgentID, o.PrincipalLC, c.fr1CredentialHash)
+	if e := j.Authorize(ctx, o.TargetAgentID, o.PrincipalLC, c.fr1CredentialHash); e != nil {
+		return e
+	}
+	// Registration/reconnect may replace the connection while PG admission waits.
+	// Fence again after commit; a later replacement is at most the admitted write.
+	h.mu.Lock()
+	current = h.sessionClients[c.keyID][c.sessionName] == c
+	h.mu.Unlock()
+	if !current {
+		return feishureply.ErrDenied
+	}
+	return nil
 }
 
 // Do not permit arbitrary helper envelopes to manufacture an internal reference.
