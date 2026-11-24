@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-23T23:36:09.814518+00:00",
+  "lsremote": "9a172c884f823cec15d200708e5b5e72d06576b5\trefs/heads/coder56solzzc/r64a-integration-20261123\n2c16b482f210a4a454032aff9353a113cf5510fc\trefs/heads/main\n",
+  "rows": [
+    {
+      "ref": "refs/heads/coder56solzzc/r64a-integration-20261123",
+      "sha": "9a172c884f823cec15d200708e5b5e72d06576b5",
+      "sqlite": "0082_c5_delivery_archive.sql",
+      "identity_max": "0117_live_consent_targets.sql",
+      "all_domain_max": "0400_fanout_baseline.sql"
+    },
+    {
+      "ref": "refs/heads/main",
+      "sha": "2c16b482f210a4a454032aff9353a113cf5510fc",
+      "sqlite": "0082_c5_delivery_archive.sql",
+      "identity_max": "0117_live_consent_targets.sql",
+      "all_domain_max": "0400_fanout_baseline.sql"
+    }
+  ],
+  "A_baseline_identity_max": "0118_feishu_reply_route_phase1.sql",
+  "selected": "0119_feishu_account_observation.sql",
+  "SQLite": "unchanged at0083 in A"
+}

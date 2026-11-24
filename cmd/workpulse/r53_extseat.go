@@ -184,7 +184,7 @@ func wireR53(ctx context.Context, cfg r53Config, checker extwire.TableChecker, g
 		}
 		defaults.Identity, defaults.Pool, defaults.Access = d.hub.Identity, d.pool, repo.SystemCtx()
 		login, err := feishulogin.NewHandler(feishulogin.Config{LiveTargets: policies, AllowReauthentication: allowReauthentication, AllowUnpaired: cfg.externalGroups, AppID: d.appID, TeamTenantKey: cfg.tenantKey, RedirectURI: redirect,
-			Defaults: defaults, OAuth: oauth, States: mcpgw.LoginStates{Store: store}, Tokens: extwire.Issuer{Seats: seats, Resource: cfg.resource}})
+			Defaults: defaults, OAuth: oauth, States: mcpgw.LoginStates{Store: store}, Tokens: extwire.Issuer{Seats: seats, Resource: cfg.resource, ObserveAccount: d.hub.ObserveFeishuOAuth}})
 		if err != nil {
 			return mcpgw.Config{}, err
 		}

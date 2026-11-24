@@ -1,0 +1,6 @@
+{
+  "baseline": "2c16b482f210a4a454032aff9353a113cf5510fc",
+  "rc": 1,
+  "source_test_unchanged_from_A": true,
+  "test": "TestR60ReleasePins"
+}

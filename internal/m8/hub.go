@@ -32,6 +32,7 @@ import (
 	"github.com/zhangzongchu2019/dingwei/internal/changeflow"
 	"github.com/zhangzongchu2019/dingwei/internal/coordinatereview"
 	"github.com/zhangzongchu2019/dingwei/internal/extseat"
+	"github.com/zhangzongchu2019/dingwei/internal/feishuaccount"
 	"github.com/zhangzongchu2019/dingwei/internal/feishureply"
 	"github.com/zhangzongchu2019/dingwei/internal/identity"
 	"github.com/zhangzongchu2019/dingwei/internal/llm"
@@ -73,23 +74,25 @@ type ViewPageUnlockRequest struct {
 }
 
 type Hub struct {
-	fr1DispatchLanes     stickyLanes
-	fr1ReconcileMu       sync.Mutex
-	fr1ReconcileCursor   string
-	fr1MaintenanceOnce   sync.Once
-	FeishuReplies        *feishureply.Controller
-	keepaliveJournal     func([]byte) bool
-	sessionJournal       func([]byte) bool
-	sessionJournalMu     sync.Mutex
-	sessionJournalWindow time.Time
-	sessionJournalCount  int
-	ingressBudgetMu      sync.Mutex
-	ingressBudgetBytes   int
-	ingressBudgetItems   int
-	ExternalSeats        ExternalSeats
-	ExternalCopyReplies  ExternalCopyReplyLookup
-	AgentFeishuCopies    extseat.AgentFeishuCopyService
-	TempGroups           *tempgroup.Service
+	fr1DispatchLanes       stickyLanes
+	fr1ReconcileMu         sync.Mutex
+	fr1ReconcileCursor     string
+	fr1MaintenanceOnce     sync.Once
+	FeishuReplies          *feishureply.Controller
+	FeishuAccounts         *feishuaccount.Service
+	accountMaintenanceOnce sync.Once
+	keepaliveJournal       func([]byte) bool
+	sessionJournal         func([]byte) bool
+	sessionJournalMu       sync.Mutex
+	sessionJournalWindow   time.Time
+	sessionJournalCount    int
+	ingressBudgetMu        sync.Mutex
+	ingressBudgetBytes     int
+	ingressBudgetItems     int
+	ExternalSeats          ExternalSeats
+	ExternalCopyReplies    ExternalCopyReplyLookup
+	AgentFeishuCopies      extseat.AgentFeishuCopyService
+	TempGroups             *tempgroup.Service
 
 	stickyLanes         stickyLanes
 	stickyCleanupMu     sync.Mutex

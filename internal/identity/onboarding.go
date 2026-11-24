@@ -59,6 +59,8 @@ type Onboarding struct {
 	// 管理用户在用户列表里可随时取回「当前有效」的码（业主反馈，板 7a138dcf）；库里照旧只存哈希。
 	// 为空 ⇒ 随机码，取不回（页面退回「重新生成」）。
 	CodeKey string
+	// Optional passive projection; only successful Feishu registration/login call it.
+	OnFeishuAuthenticated func(context.Context, string, Identity)
 
 	omu            sync.Mutex
 	touchMu        sync.Mutex
@@ -629,6 +631,9 @@ func (o *Onboarding) HandleRegister(ctx context.Context, sender Identity, code s
 	switch {
 	case err == nil:
 		o.audit(ctx, u.UserIDLC(), "user.bind", u.UserIDLC(), "provider="+sender.Provider)
+		if o.OnFeishuAuthenticated != nil {
+			o.OnFeishuAuthenticated(ctx, u.UserIDLC(), sender)
+		}
 		return fmt.Sprintf("绑定成功：此飞书身份已绑定到用户 %s，现在可以登录 console。", u.UserID)
 	case errors.Is(err, ErrIdentityTaken):
 		o.audit(ctx, "feishu", "user.bind_rejected", "", "reason=identity_taken")
@@ -693,6 +698,9 @@ func (o *Onboarding) HandleLogin(ctx context.Context, sender Identity, code stri
 	}
 	o.omu.Unlock()
 	o.audit(ctx, u.UserIDLC(), "login.ok", u.UserIDLC(), "method=feishu")
+	if o.OnFeishuAuthenticated != nil {
+		o.OnFeishuAuthenticated(ctx, u.UserIDLC(), sender)
+	}
 	return fmt.Sprintf("已确认以 %s 登录，请回到页面。%.0f 小时后需重新登录。", u.UserID, SessionTTL.Hours())
 }
 

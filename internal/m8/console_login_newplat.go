@@ -39,7 +39,7 @@ code{display:inline-block;background:#f0f1f4;padding:3px 8px;border-radius:5px;f
 @media(max-width:600px){input,button{font-size:16px}main{padding:20px}}
 </style>
 <main>
-<h1>登录 DingWei</h1><p class=sub>用户 ID 加密码，或用飞书确认。</p>
+<h1>登录 DingWei</h1><p>如启用账号观察，成功飞书认证后会被动记录已验证来源与账号标识，用于本人核对；观察保留30天，最小审计保留7天，展示脱敏。不视为同意提醒，不改变原绑定关系。</p><p class=sub>用户 ID 加密码，或用飞书确认。</p>
 
 <section id=pwSection>
 <h2>用户 ID 和密码</h2>

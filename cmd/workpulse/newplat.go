@@ -153,6 +153,7 @@ func wireNewPlatform(ctx context.Context, mux httpapi.Mux, hub *m8.Hub, cfg newP
 		log.Printf("helper update: startup recovery: %v", err)
 	}
 	hub.Onboarding = ob
+	ob.OnFeishuAuthenticated = hub.ObserveFeishuAuthentication
 	hub.AgentCredentialOnly = true
 	hub.PublicOrigin = cfg.publicOrigin
 	hub.TrustedOrigins = cfg.trustedOrigins

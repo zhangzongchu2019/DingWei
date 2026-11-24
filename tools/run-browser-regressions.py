@@ -10,6 +10,7 @@ Exit codes follow the repository release convention:
 from __future__ import annotations
 
 import argparse
+import json
 import os
 from pathlib import Path
 import re
@@ -26,6 +27,7 @@ SUITES = (
     ("renderer_history_gap", "node", ROOT / "view-service/renderer-history-gap-regression.js"),
     ("renderer_initial_history", "node", ROOT / "view-service/renderer-initial-history-regression.js"),
     ("renderer_composer_bottom", "node", ROOT / "view-service/renderer-composer-bottom-regression.js"),
+    ("feishu_account", "node", ROOT / "view-service/feishu-account-regression.js"),
     ("console_helper_update", "node", ROOT / "view-service/console-helper-update-regression.js"),
     ("console_live_targets", "node", ROOT / "view-service/console-live-targets-regression.js"),
     ("history_provenance", "node", ROOT / "view-service/history-provenance-browser-regression.js"),
@@ -92,6 +94,8 @@ SUITES = (
 # its fixtures/mock contract. Runner-generated MOCK_BASE/CERT/KEY values are not
 # overrides, but a caller-supplied value is still reported rather than hidden.
 OVERRIDE_ENV_NAMES = (
+    "PW_WEBKIT_EXECUTABLE",  # optional reviewed local WebKit wrapper; logged in receipt
+
     # history_provenance invokes the actual Go Hub with explicit offline caches.
     "PATH", "GOPATH", "GOMODCACHE", "GOCACHE",
     "FIXTURES", "MOCK_BASE", "MOCK_CERT", "MOCK_KEY", "MOCK_SESSION",
@@ -221,6 +225,16 @@ def probe_environment(env: dict[str, str]) -> None:
             detail = (probed.stdout or "").strip().splitlines()
             suffix = f": {detail[-1]}" if detail else ""
             raise EnvironmentUnavailable(f"cannot launch Playwright {label}{suffix}")
+
+
+    # Account read-only UI requires both engines; missing WebKit is environment rc3.
+    wk_launch = {"headless": True}
+    if env.get("PW_WEBKIT_EXECUTABLE"):
+        wk_launch["executablePath"] = env["PW_WEBKIT_EXECUTABLE"]
+    script = "require('playwright').webkit.launch(" + json.dumps(wk_launch) + ").then(b=>b.close()).catch(e=>{console.error(e.message);process.exit(1)})"
+    probed = run(["node", "-e", script], env=env, capture=True)
+    if probed.returncode != 0:
+        raise EnvironmentUnavailable("cannot launch Playwright webkit: " + (probed.stdout or "").strip())
 
 
 def free_port() -> int:
