@@ -1,0 +1,9 @@
+REQUEST_FAILED http://localhost:45655/api/console/write-pending net::ERR_ABORTED
+REQUEST_FAILED http://localhost:45655/api/console/write-pending net::ERR_ABORTED
+REQUEST_FAILED http://localhost:45655/api/console/write net::ERR_EMPTY_RESPONSE
+PAGE_CONSOLE Failed to load resource: net::ERR_EMPTY_RESPONSE
+REQUEST_FAILED http://localhost:45655/console/pwa/assets/icon-192-bb34012aa73c5a11.png?canary=USER_A_PRIVATE_CANARY net::ERR_ABORTED
+REQUEST_FAILED http://localhost:45655/console/logout net::ERR_ABORTED
+PAGE_CONSOLE Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+PAGE_CONSOLE Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+PASS PWA browser contract engine=chromium viewport=393x852 mutation=none assertions=35

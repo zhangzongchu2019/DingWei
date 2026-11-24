@@ -1,0 +1,3 @@
+FAIL PWA browser contract mutation=query-cache-key: Error: cache contains only exact public asset paths without query
+    at check (/data/ai-dev-data/work/pwa-impl-20261124/view-service/console-pwa-regression.js:56:58)
+    at /data/ai-dev-data/work/pwa-impl-20261124/view-service/console-pwa-regression.js:83:5

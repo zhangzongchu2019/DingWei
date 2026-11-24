@@ -1,0 +1,9 @@
+REQUEST_FAILED http://localhost:38647/api/console/write-pending net::ERR_ABORTED
+REQUEST_FAILED http://localhost:38647/api/console/write-pending net::ERR_ABORTED
+REQUEST_FAILED http://localhost:38647/api/console/write net::ERR_EMPTY_RESPONSE
+PAGE_CONSOLE Failed to load resource: net::ERR_EMPTY_RESPONSE
+REQUEST_FAILED http://localhost:38647/console/pwa/assets/icon-192-bb34012aa73c5a11.png?canary=USER_A_PRIVATE_CANARY net::ERR_ABORTED
+REQUEST_FAILED http://localhost:38647/console/logout net::ERR_ABORTED
+FAIL PWA browser contract mutation=logout-no-clear: Error: real logout from legacy /console leaves no previous-user canary or private route
+    at check (/data/ai-dev-data/work/pwa-impl-20261124/view-service/console-pwa-regression.js:56:58)
+    at /data/ai-dev-data/work/pwa-impl-20261124/view-service/console-pwa-regression.js:145:5

@@ -13,3 +13,15 @@
 ## 交接记录
 
 2026-11-24 togpt60lunazzc：PWA-001～007 实现，OpenSpec strict 61/0；Go strict 门已收结果（见交件 REPORT 与证据）。PWA Chromium canary 与 8 刀通过。完整浏览器 runner 的 Chromium 探针通过，但 WebKit 启动预检 rc3，宿主缺动态库；本地保留 WebKit 用例和具名 SKIP。组长已指定 coder56 在其环境补跑全部 PWA WebKit 格作为复核的一部分。故 T-05 WebKit 与 T-07 全浏览器门尚待该补跑，不报全门 PASS。T-08 已按具名人工 SKIP 登记；图标品牌待业主确认。未部署、不推 main。
+
+## REWORK-1 (2026-11-24)
+
+- [x] R1 exact same-origin `/console` legacy message alias; keep `/console/` worker scope.
+- [x] R2 top-level frame safety aggregation, dirty/pending-write coverage, and red/restore knife.
+- [x] R3 fixed PWA controls and six layout cases at 1280×900/393×900, both PWA-only and with temporary renderer hotfix blob `b180987e…`.
+- [x] R4 preserve `fmt.Fprintf(w, \`` fixture extraction and serve PWA routes in offstate fixture.
+- [x] R5 runner registers Chromium and WebKit PWA legs; routing selftest proves WebKit business red affects aggregate.
+- [x] Local Go strict, OpenSpec strict, and full browser runner collected; 62/64 browser suites rc=0, two WebKit PWA legs rc=3 due named host-library absence. Coder56 supplementary WebKit review remains pending.
+- [x] O1 WebKit retired-worker side-app CacheStorage loss documented as engine boundary; S006 WebKit cell directs real-device recheck.
+
+Commits: product `50526914`; tests `8438344b`; rework report and raw gate evidence are under `docs/reviews/togpt60lunazzc-pwa-impl-20261124/`.
