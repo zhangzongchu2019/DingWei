@@ -293,6 +293,8 @@
     #historyOlder:focus-visible { position:static;width:auto;height:34px;clip-path:none; }
     #historyFeedback { font-size:12px;color:var(--muted); }
     body.console-view header.topbar { display:none; }
+    /* The hidden embedded header leaves two in-flow grid items: history and composer. */
+    body.console-view .app { grid-template-rows: minmax(0, 1fr) auto; }
     #mobileStatus,#inputUnavailable,#mobileTools { display:none; }
     .icon-btn { width: 36px; padding: 0; }
     .icon-btn:hover, .text-btn:hover, .file-label:hover { border-color: var(--accent); }
