@@ -311,20 +311,21 @@ func TestMigrate_DomainScopingOnRealLedger(t *testing.T) {
 			t.Errorf("Skipped = %v，要恰好那两条（空转）", rep.Skipped)
 		}
 		after := baseTables(t, pool, schema)
-		// 0102 adds only the device-claim table, preserving every old table.
+		// Preserve every old table; explicitly allow A five tables and B two,
+		// alongside the original34 additions. The pending ledger grows19+2 entries.
 		filtered := make([]string, 0, len(after))
 		for _, table := range after {
-			if !strings.HasPrefix(table, "np_temp_group") && table != "mcpgw_oauth" && table != "np_device_claim" && table != "np_external_principal" && table != "np_extseat" && table != "np_extseat_token" && table != "np_extseat_inbox" && table != "np_extseat_outbox" && table != "np_extseat_send_key" && table != "np_extseat_feishu_copy" && table != "np_agent_feishu_copy_outbox" && table != "mcpgw_dcr_client" && table != "mcpgw_dcr_binding" && table != "mcpgw_dcr_bucket" && table != "np_consent_target_policy" && table != "np_consent_target_member" && table != "np_consent_target_audit" && table != "console_transport_slot" && !strings.HasPrefix(table, "g4_") {
+			if !strings.HasPrefix(table, "np_temp_group") && table != "mcpgw_oauth" && table != "np_device_claim" && table != "np_external_principal" && table != "np_extseat" && table != "np_extseat_token" && table != "np_extseat_inbox" && table != "np_extseat_outbox" && table != "np_extseat_send_key" && table != "np_extseat_feishu_copy" && table != "np_agent_feishu_copy_outbox" && table != "mcpgw_dcr_client" && table != "mcpgw_dcr_binding" && table != "mcpgw_dcr_bucket" && table != "np_consent_target_policy" && table != "np_consent_target_member" && table != "np_consent_target_audit" && table != "console_transport_slot" && table != "np_fr1_guard_state" && table != "np_fr1_send_fence" && table != "np_fr1_outbound_intent" && table != "np_fr1_sent_map" && table != "np_fr1_reply_operation" && table != "np_feishu_account_observation" && table != "np_feishu_account_audit" && !strings.HasPrefix(table, "g4_") {
 				filtered = append(filtered, table)
 			}
 		}
 
-		if len(after) != len(before)+34 || strings.Join(before, ",") != strings.Join(filtered, ",") {
+		if len(after) != len(before)+41 || strings.Join(before, ",") != strings.Join(filtered, ",") {
 			t.Errorf("表清单动了：\n迁前 %v\n迁后 %v", before, after)
 		}
 		afterRows := ledgerRows(t, pool)
 
-		if len(afterRows) != len(beforeRows)+19 {
+		if len(afterRows) != len(beforeRows)+21 {
 			t.Errorf("账多了条目：迁前 %v、迁后 %v", keysOf(beforeRows), keysOf(afterRows))
 		}
 		for name, r := range beforeRows {
