@@ -48,6 +48,8 @@ r63与81b的startApp都在SSE打开或2.1秒上界后主动await loadSessionHist
 
 两版与最终版一致，未发现仅因gaps数量或MOBILE-2吞掉94片段的回归。不能仅据assistant_text=94就期望94条独立对话。本修不拆散原有回合分组或强行展开offturn。现场究竟属于哪一类仍需身份形状聚合：已请求prodops给有无turn/delivery、distinct turn/delivery/item数量与正文长度，不出正文或完整ID；未把合成形状当现场定因。若后续证据显示不同回合被误并，再按证据追加处理。
 
+补证追加（组长转达prodops现场只读聚合；本席未访问现网）：k31首屏94条assistant_text的turn_id、delivery_id均非空，distinct turn＝1、distinct delivery＝1、distinct item＝1；每段1～9字节，p50＝2字节，合计250字节。由此，该现场页符合上表“94片段同turn/delivery”的形状，“同一回合流式片段合成一张卡”的解释已有现场聚合支持，首次交件中这项“仍需身份形状聚合”的边界现予闭合；不能把94个流式片段数当成94条独立对话数。该聚合不外推为整段历史完整或容量淘汰内容已恢复。本次仅追加此文档与清单，不改产品/测试、不重跑门，最终renderer仍为b180987efb7cb1d3ec747b372ff6f374e724950c335033b77949b9c4361e6e58，原正反读数继续适用。
+
 ## 5. 正向、基线与撤修
 
 evidence/final-layout：两引擎各12格（1280×900、1440×900、393×852 DPR3；一条短历史／150条长历史；生产Console模板的真实iframe／独立renderer）。r63各12/0；81b各9/3，恰为三短历史嵌入格；最终各12/0，最大额外贴底差0。撤两轨规则各rc1、9/3，同三个格红于composer input bottom must meet viewport；删首屏调用各rc1、12红于initial history MUST load actively，未以超时或环境错误充数。
