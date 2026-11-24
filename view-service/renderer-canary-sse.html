@@ -960,6 +960,11 @@
       color: var(--text);
       font-weight: 650;
     }
+    #inboxUnknownDetails, #inboxUnknownSnapshotDetails, #inboxAdmittedReconciliationDetails { display: block; white-space: normal; overflow: visible; }
+    #inboxAdmittedReconciliation, #inboxUnknownSnapshot { width: 100%; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+    #inboxAdmittedReconciliation ul, #inboxUnknownSnapshot ul { padding-inline-start: 1.4em; margin-block: .35em .8em; }
+    #inboxAdmittedReconciliation li, #inboxUnknownSnapshot li { margin-block: .35em; overflow-wrap: anywhere; }
+    #inboxAdmittedReconciliation button, #inboxUnknownSnapshot button, #inboxUnknownSnapshot select { max-width: 100%; min-height: 40px; }
     .status-dot {
       width: 8px;
       height: 8px;
@@ -1298,7 +1303,7 @@
         <span class="status-item sb-res">内存 <strong id="memStat">--</strong></span>
         <span class="status-item sb-res">Agent 磁盘 <strong id="diskStat">未知</strong></span>
         <span class="status-item" id="inboxLagStat">注入状态未知</span>
-        <details class="status-item" id="inboxUnknownDetails" hidden><summary>查看本会话条目</summary><p id="inboxUnknownAggregate" hidden></p><button id="inboxUnknownUntrackAll" type="button" hidden>全部不再跟踪</button><ul id="inboxUnknownList"></ul></details>
+        <details class="status-item" id="inboxUnknownDetails" hidden><summary>查看本会话条目</summary><p id="inboxUnknownAggregate" hidden></p><button id="inboxUnknownUntrackAll" type="button" hidden>全部不再跟踪</button><ul id="inboxUnknownList"></ul></details><details class="status-item" id="inboxUnknownSnapshotDetails"><summary id="inboxUnknownSnapshotSummary">数据库未确认条目</summary><section id="inboxUnknownSnapshot"><p>按当前席位从数据库一致读取；不受本页事件窗口和本地收起影响。</p><label>状态筛选 <select id="inboxUnknownSnapshotState"><option value="">全部三态</option><option value="admission_unknown">接收未确认</option><option value="injected">已进入会话</option><option value="delivered">已送达</option></select></label><button id="inboxUnknownSnapshotRefresh" type="button">刷新数据库快照</button><p id="inboxUnknownSnapshotCounts" role="status" aria-live="polite"></p><p id="inboxUnknownSnapshotSampled"></p><ul id="inboxUnknownSnapshotList"></ul><button id="inboxUnknownSnapshotNext" type="button" disabled>下一页</button></section></details><details class="status-item" id="inboxAdmittedReconciliationDetails"><summary>已入场未见终态对账</summary><section id="inboxAdmittedReconciliation"><h3>已入场未见终态</h3><p>只读核对入场记录、回合和缺失证据；不会重投或改写处理状态。</p><button id="inboxAdmittedReconciliationRefresh" type="button">读取对账证据</button><p id="inboxAdmittedReconciliationStatus" role="status" aria-live="polite"></p><h4>当前未结</h4><ul id="inboxAdmittedReconciliationCurrent"></ul><h4>历史</h4><ul id="inboxAdmittedReconciliationHistory"></ul></section></details>
         <span class="status-item sb-res" id="resourceFreshness" role="status">资源待更新</span>
       </div>
       <!-- 业主 2026-09-18 验收第 1 条：「选择文件上传时，没有任何提示，这个很容易认为是出问题了」
@@ -1937,6 +1942,7 @@
     const UNKNOWN_UNTRACKED_TTL_MS = 30 * 24 * 60 * 60 * 1000;
     const UNKNOWN_UNTRACKED_MAX_ENTRIES = 500;
     const UNKNOWN_RETRYABLE_TEXT = '可能已送达，但尚未确认目标是否接收';
+    const ADMITTED_LONG_TAIL_WARNING_SECONDS = 15 * 60;
     function unknownEvidenceCopy(norm){
       if(norm?.stage==='cli_injected'||norm?.stage==='turn_admitted'||norm?.reason==='turn_terminal_unknown')
         return '已进入会话，尚缺回合结束记录';
@@ -2029,6 +2035,74 @@
       });
     }
     document.getElementById('inboxUnknownUntrackAll')?.addEventListener('click',()=>{void confirmUntrackAllUnknown();});
+    function formatAdmissionAge(seconds){
+      const value=Math.max(0,Math.floor(Number(seconds)||0));
+      if(value<60)return value+' 秒';
+      if(value<3600)return Math.floor(value/60)+' 分钟';
+      return Math.floor(value/3600)+' 小时 '+Math.floor(value%3600/60)+' 分钟';
+    }
+    function renderAdmissionRows(target,items){
+      if(!target)return;
+      target.replaceChildren();
+      if(!Array.isArray(items)||items.length===0){const li=document.createElement('li');li.textContent='暂无记录';target.append(li);return;}
+      for(const item of items){
+        const li=document.createElement('li'),parts=[];
+        parts.push('delivery '+String(item.delivery_id||'未知'));
+        if(item.turn_id)parts.push('turn '+String(item.turn_id));
+        if(Number.isFinite(Number(item.admitted_age_seconds)))parts.push('已入场 '+formatAdmissionAge(item.admitted_age_seconds));
+        if(item.last_progress_at)parts.push('最后进展 '+new Date(item.last_progress_at).toISOString());
+        if(Array.isArray(item.missing_evidence)&&item.missing_evidence.length)parts.push('缺少证据：'+item.missing_evidence.join('、'));
+        if(item.state)parts.push('状态 '+String(item.state));
+        li.textContent=parts.join('；');target.append(li);
+      }
+    }
+    async function loadAdmittedReconciliation(){
+      const status=document.getElementById('inboxAdmittedReconciliationStatus'),button=document.getElementById('inboxAdmittedReconciliationRefresh');
+      if(!status||!button)return;
+      const name=String(stats.sessionName||'');
+      if(!name){status.textContent='当前页面身份不可用，无法读取。';return;}
+      button.disabled=true;status.textContent='正在读取只读证据…';
+      try{
+        const response=await fetch('/api/console/agents/'+encodeURIComponent(name)+'/admitted-reconciliation',{method:'GET',credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});
+        if(!response.ok)throw new Error('读取未获授权或服务暂不可用（HTTP '+response.status+'）');
+        const payload=await response.json(),current=payload.current_runtime?.unresolved_admitted||[],history=payload.history||[];
+        renderAdmissionRows(document.getElementById('inboxAdmittedReconciliationCurrent'),current);
+        renderAdmissionRows(document.getElementById('inboxAdmittedReconciliationHistory'),history);
+        const longTail=current.filter(item=>Number(item.admitted_age_seconds)>=ADMITTED_LONG_TAIL_WARNING_SECONDS);
+        status.textContent=longTail.length?`告警：${longTail.length} 条已入场超过 15 分钟且未见终态证据；仅供只读核对。采样时间 ${payload.sampled_at||'未知'}。`:`当前未结 ${current.length} 条；超过 15 分钟的长尾 ${longTail.length} 条。只读采样 ${payload.sampled_at||'未知'}。`;
+      }catch(error){status.textContent=String(error?.message||'只读对账读取失败。');}
+      finally{button.disabled=false;}
+    }
+    document.getElementById('inboxAdmittedReconciliationRefresh')?.addEventListener('click',()=>{void loadAdmittedReconciliation();});
+    let unknownSnapshotNextCursor='',unknownSnapshotFirstCursor='';
+    async function loadUnknownDeliverySnapshot(cursor=''){
+      const status=document.getElementById('inboxUnknownSnapshotCounts'),list=document.getElementById('inboxUnknownSnapshotList'),next=document.getElementById('inboxUnknownSnapshotNext');
+      const button=document.getElementById('inboxUnknownSnapshotRefresh'),selector=document.getElementById('inboxUnknownSnapshotState');
+      if(!status||!list||!button||!selector)return;
+      const name=String(stats.sessionName||'');if(!name){status.textContent='当前页面身份不可用，无法读取。';return;}
+      button.disabled=true;if(next)next.disabled=true;status.textContent='正在读取数据库快照…';
+      try{
+        const query=new URLSearchParams({limit:'50'}),state=selector.value;
+        if(state)query.set('state',state);if(cursor)query.set('cursor',cursor);
+        const response=await fetch('/api/console/agents/'+encodeURIComponent(name)+'/unconfirmed-deliveries?'+query.toString(),{method:'GET',credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});
+        const payload=await response.json().catch(()=>({}));
+        if(!response.ok){if(response.status===409)throw new Error('快照已过期，请刷新后从第一页读取。');throw new Error(payload.message||'读取未获授权或范围不可用（HTTP '+response.status+'）');}
+        unknownSnapshotNextCursor=payload.next_cursor||'';unknownSnapshotFirstCursor=payload.first_cursor||unknownSnapshotFirstCursor;
+        document.getElementById('inboxUnknownSnapshotSummary').textContent=`数据库未确认条目（${payload.total}）`;
+        status.textContent=`数据库总计 ${payload.total}；当前筛选 ${payload.filter_count}；接收未确认 ${payload.counts?.admission_unknown||0}、已进入会话 ${payload.counts?.injected||0}、已送达 ${payload.counts?.delivered||0}。`;
+        document.getElementById('inboxUnknownSnapshotSampled').textContent=`一致快照 ${payload.sampled_at||'未知'}；时间异常 ${payload.unparseable_time_count||0} 条（禁止处置）。`;
+        list.replaceChildren();
+        for(const row of payload.items||[]){
+          const li=document.createElement('li'),stateLabel={admission_unknown:'接收未确认',injected:'已进入会话，缺回合终态证据',delivered:'已送达，尚未确认目标接收'}[row.state]||'未知阶段';
+          li.textContent=`${stateLabel}；delivery ${row.id}；创建 ${row.time_parse_error?'时间不可解析':row.created_at}`+(row.turn_id?`；turn ${row.turn_id}`:'');list.append(li);
+        }
+        if((payload.unparseable_time_count||0)>0){const li=document.createElement('li');li.textContent='存在时间字段不可解析的异常记录；已列入总量，但不可归档或重投。';list.append(li);}
+      }catch(error){status.textContent=String(error?.message||'数据库快照读取失败。');unknownSnapshotNextCursor='';unknownSnapshotFirstCursor='';}
+      finally{button.disabled=false;if(next)next.disabled=!unknownSnapshotNextCursor;}
+    }
+    document.getElementById('inboxUnknownSnapshotRefresh')?.addEventListener('click',()=>{unknownSnapshotNextCursor='';unknownSnapshotFirstCursor='';void loadUnknownDeliverySnapshot();});
+    document.getElementById('inboxUnknownSnapshotNext')?.addEventListener('click',()=>{if(unknownSnapshotNextCursor)void loadUnknownDeliverySnapshot(unknownSnapshotNextCursor);});
+    document.getElementById('inboxUnknownSnapshotState')?.addEventListener('change',()=>{unknownSnapshotNextCursor='';void loadUnknownDeliverySnapshot(unknownSnapshotFirstCursor);});
     function refreshUnknownDeliveryViews(){
       for(const [id,entry] of waitingDeliveries){entry.node.hidden=locallyUntrackedDeliveries.has(String(id))||isUnknownDeliveryExpired(entry);}
       waitingArea.hidden=waitingDeliveries.size===0||[...waitingDeliveries.entries()].every(([id,x])=>x.node.hidden||locallyUntrackedDeliveries.has(String(id)));

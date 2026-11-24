@@ -4,7 +4,7 @@
 
 本变更把 View 本地未知条目整理扩展为按 owner 授权的持久投递处置与 admitted 只读对账，目的是让全量积压和处置结果可检查，同时避免重复执行或伪造模型终态。涉及应用 SQLite、Hub Console API、View renderer 与运维 CLI，不改变 helper 投递协议或生产存量。
 
-## Requirements
+## ADDED Requirements
 
 ### Requirement: UI-001 未确认条目全量口径与一致读取
 
