@@ -1,0 +1,1 @@
+PASS offstate: zero temp-group requests, zero console errors, no visible temporary-group UI

@@ -43,6 +43,11 @@ SUITES = (
     ("trusted_origins_file_flow", "node", ROOT / "view-service/trusted-origins-file-flow-regression.js"),
     ("console_browser", "node", ROOT / "view-service/console-browser-regression.js"),
     ("console_mobile", "node", ROOT / "view-service/console-mobile-regression.js"),
+    ("console_pwa_chromium", "node", ROOT / "view-service/console-pwa-regression.js"),
+    ("console_pwa_webkit", "node", ROOT / "view-service/console-pwa-regression.js"),
+    ("console_pwa_real_chromium", "node", ROOT / "view-service/console-pwa-real-console-regression.js"),
+    ("console_pwa_real_webkit", "node", ROOT / "view-service/console-pwa-real-console-regression.js"),
+    ("console_pwa_layout", "node", ROOT / "view-service/console-pwa-layout-regression.js"),
     ("console_quota", "node", ROOT / "view-service/console-quota-regression.js"),
     ("console_platform_admin", "node", ROOT / "view-service/console-platform-admin-regression.js"),
     ("console_task_board", "node", ROOT / "view-service/console-task-board-regression.js"),
@@ -88,6 +93,12 @@ SUITES = (
     ("renderer_failure_dock_embedded", "node", ROOT / "view-service/renderer-failure-dock-embedded-regression.js"),
     ("renderer_failure_dock", "node", ROOT / "view-service/renderer-failure-dock-regression.js"),
 )
+SUITE_ARGS = {
+    "console_pwa_chromium": ("--chromium",),
+    "console_pwa_webkit": ("--webkit",),
+    "console_pwa_real_chromium": ("--chromium",),
+    "console_pwa_real_webkit": ("--webkit",),
+}
 
 # Only names are recorded; values may contain local paths or credentials. These
 # are the caller-controlled inputs that can replace the repository artifact or
@@ -226,6 +237,10 @@ def probe_environment(env: dict[str, str]) -> None:
             suffix = f": {detail[-1]}" if detail else ""
             raise EnvironmentUnavailable(f"cannot launch Playwright {label}{suffix}")
 
+    # WebKit is an explicit PWA suite leg. Do not preflight it here: the suite
+    # itself reports rc=3 if its engine cannot launch, while all Chromium and
+    # unrelated browser legs still run and remain individually inspectable.
+
 
     # Account read-only UI requires both engines; missing WebKit is environment rc3.
     wk_launch = {"headless": True}
@@ -307,14 +322,48 @@ def receipt(timestamp: str, sha: str, overrides: tuple[str, ...], results: dict[
     return "\n".join(lines) + "\n"
 
 
+def aggregate_suite_results(results: dict[str, int]) -> int:
+    if any(code == 3 for code in results.values()):
+        return 3
+    return 0 if len(results) == len(SUITES) and all(code == 0 for code in results.values()) else 2
+
+
+def selftest_pwa_engine_routing() -> int:
+    pwa_names = {"console_pwa_chromium", "console_pwa_webkit", "console_pwa_real_chromium", "console_pwa_real_webkit"}
+    registered = {name: (path, SUITE_ARGS.get(name, ())) for name, _, path in SUITES if name in pwa_names}
+    expected_path = ROOT / "view-service/console-pwa-regression.js"
+    expected_real_path = ROOT / "view-service/console-pwa-real-console-regression.js"
+    clean_results = {name: 0 for name, _, _ in SUITES}
+    webkit_red_results = clean_results | {"console_pwa_webkit": 2}
+    webkit_unavailable_results = clean_results | {"console_pwa_webkit": 3}
+    cases = (
+        len(registered) == 4
+        and registered.get("console_pwa_chromium") == (expected_path, ("--chromium",))
+        and registered.get("console_pwa_webkit") == (expected_path, ("--webkit",))
+        and registered.get("console_pwa_real_chromium") == (expected_real_path, ("--chromium",))
+        and registered.get("console_pwa_real_webkit") == (expected_real_path, ("--webkit",))
+        and aggregate_suite_results(clean_results) == 0
+        and aggregate_suite_results(webkit_red_results) == 2
+        and aggregate_suite_results(webkit_unavailable_results) == 3
+    )
+    if not cases:
+        print("PWA engine routing selftest failed", file=sys.stderr)
+        return 2
+    print("PWA engine routing selftest passed: WebKit business red=>aggregate rc2, clean=>rc0, unavailable=>rc3")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--receipt", type=Path, help="also write the complete machine receipt to this file")
     parser.add_argument("--selftest-env-coverage", action="store_true")
+    parser.add_argument("--selftest-pwa-engine-routing", action="store_true")
     args = parser.parse_args()
 
     if args.selftest_env_coverage:
         return selftest_environment_input_registry()
+    if args.selftest_pwa_engine_routing:
+        return selftest_pwa_engine_routing()
 
     env = os.environ.copy()
     overrides = tuple(name for name in OVERRIDE_ENV_NAMES if env.get(name))
@@ -346,7 +395,7 @@ def main() -> int:
                 print(f"\n=== browser suite: {name} ===", flush=True)
                 if name == "renderer_flood_stress":
                     flood_loadavg = {"start": read_loadavg()}
-                completed = run([interpreter, str(path)], env=suite_env)
+                completed = run([interpreter, str(path), *SUITE_ARGS.get(name, ())], env=suite_env)
                 results[name] = completed.returncode
                 if name == "renderer_flood_stress" and flood_loadavg is not None:
                     flood_loadavg["end"] = read_loadavg()
@@ -354,7 +403,7 @@ def main() -> int:
                 raise EnvironmentUnavailable(
                     f"only ran {len(results)}/{len(SUITES)} browser suites; an incomplete run cannot pass"
                 )
-            aggregate = 0 if all(code == 0 for code in results.values()) else 2
+            aggregate = aggregate_suite_results(results)
     except EnvironmentUnavailable as error:
         print(f"ENVIRONMENT_UNAVAILABLE: {error}", file=sys.stderr)
         aggregate = 3

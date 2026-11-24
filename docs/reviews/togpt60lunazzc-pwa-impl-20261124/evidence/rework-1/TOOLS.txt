@@ -1,0 +1,5 @@
+node --version
+v22.23.1
+
+Go version used for Go gates:
+go version go1.22.2 linux/amd64

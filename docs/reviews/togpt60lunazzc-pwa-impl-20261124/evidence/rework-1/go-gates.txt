@@ -1,0 +1,15 @@
+# Go gate command receipts (UTC)
+
+internal/m8:
+start=2026-11-24T04:56:12Z
+command=TMPDIR=/tmp/pwa-m8.WYamEv HUB_TEST_PG_STRICT=1 go test -json ./internal/m8 -count=1 -p 1 -timeout 90m
+end=2026-11-24T05:01:02Z
+rc=0
+Test events: 1690 pass, 0 fail, 45 skip.
+
+cmd/workpulse:
+start=2026-11-24T05:02:16Z
+command=TMPDIR=/tmp/pwa-cmd.P0X1id HUB_TEST_PG_STRICT=1 go test -json ./cmd/workpulse -count=1 -p 1 -timeout 90m
+end=2026-11-24T05:05:58Z
+rc=0
+Test events: 297 pass, 0 fail, 9 skip.

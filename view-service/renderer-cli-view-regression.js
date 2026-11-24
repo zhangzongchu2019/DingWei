@@ -702,7 +702,7 @@ async function runFlood(browser, checks) {
       console.log(`G12_READINGS ${JSON.stringify({ scenario: sc.name, pushed: st.pushed, lastSeq, seconds: ((st.end - st.start) / 1000).toFixed(1), ...read, cliText: undefined, dataFull: undefined, bound })}`);
     } finally {
       await page.close().catch(() => {});
-      await new Promise(r => server.close(r));
+      await new Promise(r => { server.close(r); server.closeAllConnections?.(); });
     }
   }
   // toggle-storm：流式推入中反复开合 ≥50 次（页内驱动，避免洪流下 evaluate 饿死）
@@ -780,6 +780,6 @@ async function runFlood(browser, checks) {
     console.log(`G12_READINGS ${JSON.stringify({ scenario: 'toggle-storm', ...storm })}`);
   } finally {
     await page.close().catch(() => {});
-    await new Promise(r => server.close(r));
+    await new Promise(r => { server.close(r); server.closeAllConnections?.(); });
   }
 }

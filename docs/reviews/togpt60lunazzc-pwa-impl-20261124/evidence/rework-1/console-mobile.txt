@@ -1,0 +1,47 @@
+ENGINE=chromium VERSION=141.0.7390.37
+viewport 393x852:
+  PASS old login readable without horizontal overflow (393x852)
+  PASS new-platform login targets >=40px and no overflow (393x852)
+  PASS workbench drawer opens and closes (393x852)
+  PASS open an Agent session from drawer and scroll to read (393x852)
+  PASS M2-1 abnormal-only status strip, no clock (393x852)
+  PASS M2-3 permissions disable focused input and send (393x852)
+  PASS M2-4 embedded header and M2-5 typing attributes (393x852)
+  PASS M2-6 compact display spacing and transparent hit areas (393x852)
+M2-8 keyboard viewport variable {"viewport":"393x852","css":"500px","height":500,"scale":1}
+  PASS M2-8 visual viewport bounds and M2-9 shared top row (393x852)
+  PASS M2-2 system theme follows until explicit choice (393x852)
+  PASS tabs scroll horizontally without document overflow (393x852)
+  PASS click targets >=40px (393x852)
+viewport 390x844:
+  PASS old login readable without horizontal overflow (390x844)
+  PASS new-platform login targets >=40px and no overflow (390x844)
+  PASS workbench drawer opens and closes (390x844)
+  PASS open an Agent session from drawer and scroll to read (390x844)
+  PASS M2-1 abnormal-only status strip, no clock (390x844)
+  PASS M2-3 permissions disable focused input and send (390x844)
+  PASS M2-4 embedded header and M2-5 typing attributes (390x844)
+  PASS M2-6 compact display spacing and transparent hit areas (390x844)
+M2-8 keyboard viewport variable {"viewport":"390x844","css":"500px","height":500,"scale":1}
+  PASS M2-8 visual viewport bounds and M2-9 shared top row (390x844)
+  PASS M2-2 system theme follows until explicit choice (390x844)
+  PASS tabs scroll horizontally without document overflow (390x844)
+  PASS click targets >=40px (390x844)
+viewport 360x780:
+  PASS old login readable without horizontal overflow (360x780)
+  PASS new-platform login targets >=40px and no overflow (360x780)
+  PASS workbench drawer opens and closes (360x780)
+  PASS open an Agent session from drawer and scroll to read (360x780)
+  PASS M2-1 abnormal-only status strip, no clock (360x780)
+  PASS M2-3 permissions disable focused input and send (360x780)
+  PASS M2-4 embedded header and M2-5 typing attributes (360x780)
+  PASS M2-6 compact display spacing and transparent hit areas (360x780)
+M2-8 keyboard viewport variable {"viewport":"360x780","css":"500px","height":500,"scale":1}
+  PASS M2-8 visual viewport bounds and M2-9 shared top row (360x780)
+  PASS M2-2 system theme follows until explicit choice (360x780)
+  PASS tabs scroll horizontally without document overflow (360x780)
+  PASS click targets >=40px (360x780)
+viewport 1440x900 (PC):
+  PASS PC layout unchanged: sidebar in flow, drawer controls hidden, tabs wrap
+  PASS M2-2 PC system default, manual choice priority, standalone header
+console mobile: passed=38 failed=0 mutation=none

@@ -4,6 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DingWei Event View</title>
+  <script>
+    // Install the PWA parent monitor while this document is still parsing,
+    // before renderer code can issue a write. Unmonitored documents fail closed.
+    (function(){try{for(var p=window.parent;p&&p!==window;p=p.parent){if(typeof p.__dwPwaMonitorFrame==='function'){p.__dwPwaMonitorFrame(window);return;}if(p===p.parent)break;}}catch(_){}})();
+  </script>
   <style>
     :root {
       color-scheme: light;

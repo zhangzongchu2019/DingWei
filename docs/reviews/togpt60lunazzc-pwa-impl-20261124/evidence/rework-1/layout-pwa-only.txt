@@ -1,0 +1,6 @@
+PASS pwa-layout width=1280 case=help-history-5 viewport=900 main=900 controls=fixed bodyRows=900px
+PASS pwa-layout width=1280 case=help-history-160 viewport=900 main=900 controls=fixed bodyRows=900px
+PASS pwa-layout width=1280 case=install-update-buttons viewport=900 main=900 controls=fixed bodyRows=900px
+PASS pwa-layout width=393 case=help-history-5 viewport=900 main=900 controls=fixed bodyRows=900px
+PASS pwa-layout width=393 case=help-history-160 viewport=900 main=900 controls=fixed bodyRows=900px
+PASS pwa-layout width=393 case=install-update-buttons viewport=900 main=900 controls=fixed bodyRows=900px

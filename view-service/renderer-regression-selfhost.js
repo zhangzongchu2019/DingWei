@@ -65,6 +65,11 @@ async function startRendererServer(rendererOverride = null) {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
     res.end(renderer);
   });
+  const sockets = new Set();
+  server.on('connection', socket => {
+    sockets.add(socket);
+    socket.once('close', () => sockets.delete(socket));
+  });
   await new Promise((resolve, reject) => {
     server.once('error', reject);
     server.listen(0, '127.0.0.1', resolve);
@@ -72,7 +77,10 @@ async function startRendererServer(rendererOverride = null) {
   const port = server.address().port;
   return {
     url: `http://127.0.0.1:${port}/renderer-canary-sse.html`,
-    close: () => new Promise(resolve => server.close(resolve)),
+    close: () => new Promise(resolve => {
+      server.close(resolve);
+      for (const socket of sockets) socket.destroy();
+    }),
   };
 }
 

@@ -1,0 +1,7 @@
+Command run: npx playwright install webkit
+Verification and final timestamp: 2026-11-24T02:41:14Z (`date -u '+%Y-%m-%dT%H:%M:%SZ'`).
+npx selected playwright@1.65.1 because no project Playwright npm dependency is declared.
+WebKit 27.2 (Playwright build 2388) downloaded to /home/dev/.cache/ms-playwright/webkit-2388.
+Post-download host validation emitted a missing-system-dependencies warning. No install-deps, sudo, apt, or system package command was run.
+Direct PWA WebKit test with this package/browser pair: rc=2 at browserType.launch, before business assertions.
+Locked Playwright 1.56.1 full runner with Chromium build 1194 restored in /tmp/pwa-browser-pinned: rc=3 ENVIRONMENT_UNAVAILABLE at required WebKit preflight; exact missing libraries are in WEBKIT-ENVIRONMENT.txt.

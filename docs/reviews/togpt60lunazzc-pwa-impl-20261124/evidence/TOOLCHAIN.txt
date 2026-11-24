@@ -1,0 +1,4 @@
+go version go1.22.2 linux/amd64
+v22.23.1
+Python 3.12.3
+playwright=1.56.1 webkit=26.0 build=2215 isolated_path=/tmp/pwa-pw-browsers/webkit-2215

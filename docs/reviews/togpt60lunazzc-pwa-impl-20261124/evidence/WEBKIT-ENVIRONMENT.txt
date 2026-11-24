@@ -1,0 +1,19 @@
+PWA WebKit environment preflight
+
+Initial locked setup: Playwright 1.56.1, WebKit 26.0 build 2215 at `/tmp/pwa-pw-browsers/webkit-2215`. Direct PWA launch failed before assertions because host shared libraries were missing; exact log: `pwa-webkit-launch.log.gz`.
+
+Group-directed user-level install attempt (no root, no system dependency command):
+- Command: `npx playwright install webkit`
+- Because this checkout has no npm Playwright dependency, npx used Playwright 1.65.1.
+- Downloaded WebKit 27.2 (build 2388) to `/home/dev/.cache/ms-playwright/webkit-2388`.
+- Playwright host validation still warned that system libraries are missing. No suggested `sudo`/apt command was run.
+- Direct PWA case with Playwright 1.65.1 and WebKit 27.2 failed at browser launch (rc=2, before any business assertion). The exact missing-library warning is in `pwa-webkit-npx-launch.log.gz`.
+- The npx invocation pruned older browser revisions from the shared Playwright cache. To keep project verification independent of the newer npx version, the locked Playwright 1.56.1 Chromium build 1194 was installed in the isolated `/tmp/pwa-browser-pinned` cache; its Chromium launch probe passes.
+
+Final locked-runner confirmation: `PLAYWRIGHT_BROWSERS_PATH=/tmp/pwa-browser-pinned NODE_PATH=/tmp/r64a-browser-env/node_modules python3 tools/run-browser-regressions.py --receipt /tmp/pwa-evidence/browser-full-after-npx.receipt` returned rc=3 with `ENVIRONMENT_UNAVAILABLE: PWA WebKit launch probe failed` and the complete missing-library list below. No browser assertion ran for WebKit and this is not a product red. Full runner output and receipt are `browser-full-after-npx.log.gz` and `browser-full-after-npx.receipt`.
+
+Missing libraries reported by the locked Playwright probe:
+libgtk-4.so.1, libgraphene-1.0.so.0, libxslt.so.1, libwoff2dec.so.1.0.2, libvpx.so.9, libevent-2.1.so.7, libgstallocators-1.0.so.0, libgstapp-1.0.so.0, libgstpbutils-1.0.so.0, libgstaudio-1.0.so.0, libgsttag-1.0.so.0, libgstvideo-1.0.so.0, libgstgl-1.0.so.0, libgstcodecparsers-1.0.so.0, libgstfft-1.0.so.0, libflite.so.1, libflite_usenglish.so.1, libflite_cmu_grapheme_lang.so.1, libflite_cmu_grapheme_lex.so.1, libflite_cmu_indic_lang.so.1, libflite_cmu_indic_lex.so.1, libflite_cmulex.so.1, libflite_cmu_time_awb.so.1, libflite_cmu_us_awb.so.1, libflite_cmu_us_kal16.so.1, libflite_cmu_us_kal.so.1, libflite_cmu_us_rms.so.1, libflite_cmu_us_slt.so.1, libavif.so.16, libharfbuzz-icu.so.0, libenchant-2.so.2, libsecret-1.so.0, libhyphen.so.0, libwayland-server.so.0, libmanette-0.2.so.0, libGLESv2.so.2, libx264.so.
+
+No system packages were installed or modified.
+Group ruling: local WebKit remains a named SKIP; coder56 is assigned to run all PWA WebKit cases in their environment as part of the independent review. The group's local WebKit also failed to launch, so the earlier offer for that machine to run the supplement is withdrawn.
