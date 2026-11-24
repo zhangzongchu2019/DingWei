@@ -1,0 +1,422 @@
+[
+  {
+    "name": "M09_register",
+    "requirement": "FR1-009",
+    "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+    "command": [
+      "go",
+      "test",
+      "./internal/identity",
+      "-run",
+      "^TestFBOnlySuccessful",
+      "-count=1",
+      "-v"
+    ],
+    "utc_start": "2026-11-24T00:05:04.365568+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_account_observer_test.go:32: FR1-009 successful registration not observed",
+    "log": "M09_register.log.gz",
+    "sha256": "a8203c9acceae97650dc5fcce26a5437fbed074da2d524d68301671f18c9b48c"
+  },
+  {
+    "name": "M09_login",
+    "requirement": "FR1-009",
+    "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+    "command": [
+      "go",
+      "test",
+      "./internal/identity",
+      "-run",
+      "^TestFBOnlySuccessful",
+      "-count=1",
+      "-v"
+    ],
+    "utc_start": "2026-11-24T00:05:12.505781+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_account_observer_test.go:45: FR1-009 successful login not observed",
+    "log": "M09_login.log.gz",
+    "sha256": "1d5176b8c28575c3dbaf6edd6117c031a1378a0dc1e2db33bc8d50fba296a058"
+  },
+  {
+    "name": "M09_wiring",
+    "requirement": "FR1-009",
+    "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+    "command": [
+      "go",
+      "test",
+      "./cmd/workpulse",
+      "-run",
+      "^TestFBProductionAuthenticationWiring$",
+      "-count=1",
+      "-v"
+    ],
+    "utc_start": "2026-11-24T00:05:14.030124+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_account_test.go:104: FR1-009 production register observer missing or auth changed",
+    "log": "M09_wiring.log.gz",
+    "sha256": "073878f772e2f24720e4bc9f886077c50965b4794b14fea915b844d671b7c41f"
+  },
+  {
+    "name": "M09_verified_proof",
+    "requirement": "FR1-009",
+    "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "^TestFBTrustedAuthenticationProof$",
+      "-count=1",
+      "-v"
+    ],
+    "utc_start": "2026-11-24T00:05:23.547943+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_account_test.go:73: FR1-009 untrusted proof accepted or valid hook absent: calls=1 want0",
+    "log": "M09_verified_proof.log.gz",
+    "sha256": "5ab9a8083628360328ad1da4084bdcb7d9332d1e188a6e0f6d5fe614610c5816"
+  },
+  {
+    "name": "M09_bot_domain",
+    "requirement": "FR1-009",
+    "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+    "command": [
+      "go",
+      "test",
+      "./cmd/workpulse",
+      "-run",
+      "^TestFBConfigurationDomainProof$",
+      "-count=1",
+      "-v"
+    ],
+    "utc_start": "2026-11-24T00:05:39.439051+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_account_test.go:135: FR1-009 live bot domain mismatch reached observer",
+    "log": "M09_bot_domain.log.gz",
+    "sha256": "34cd4586fd89bd87a50ff2d1e68c6b734b9601a4d7588bc71ed1a0c96bc5dad4"
+  },
+  {
+    "name": "M09_pg_authority",
+    "requirement": "FR1-009",
+    "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+    "command": [
+      "go",
+      "test",
+      "./internal/feishuaccount",
+      "-run",
+      "^TestFBObservationPG$",
+      "-count=1",
+      "-v"
+    ],
+    "utc_start": "2026-11-24T00:05:43.380325+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "account_test.go:94: FR1-009 wrong owner/domain admitted",
+    "log": "M09_pg_authority.log.gz",
+    "sha256": "55cb36adb12d56a27f14a3138451d68f7a3df2eed8f4795829059fe0f45b39f5"
+  },
+  {
+    "name": "M09_union_conflict",
+    "requirement": "FR1-009",
+    "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+    "command": [
+      "go",
+      "test",
+      "./internal/feishuaccount",
+      "-run",
+      "^TestFBObservationPG$",
+      "-count=1",
+      "-v"
+    ],
+    "utc_start": "2026-11-24T00:05:50.102896+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "account_test.go:63: FR1-009 conflict overwritten: <nil>",
+    "log": "M09_union_conflict.log.gz",
+    "sha256": "441c87b072d67cf11a56ce6a59b68d02b7ec279a6825f376b7d21e6a3b76cde9"
+  },
+  {
+    "name": "M09_expiry",
+    "requirement": "FR1-009",
+    "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+    "command": [
+      "go",
+      "test",
+      "./internal/feishuaccount",
+      "-run",
+      "^TestFBObservationPG$",
+      "-count=1",
+      "-v"
+    ],
+    "utc_start": "2026-11-24T00:05:56.507053+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "account_test.go:203: FR1-010 expired recent observation visible",
+    "log": "M09_expiry.log.gz",
+    "sha256": "958330641b06c22465dd96772f0f144a95fb8120e33683a7234c4a64029342f2"
+  },
+  {
+    "name": "M09_cleanup_budget",
+    "requirement": "FR1-009",
+    "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+    "command": [
+      "go",
+      "test",
+      "./internal/feishuaccount",
+      "-run",
+      "^TestFBObservationPG$",
+      "-count=1",
+      "-v"
+    ],
+    "utc_start": "2026-11-24T00:06:03.091528+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "account_test.go:231: FR1-009 cleanup budget not shared across tables",
+    "log": "M09_cleanup_budget.log.gz",
+    "sha256": "dfe43e28d7f5ba19faf95f352085bab476678fd82bd77e30f6892eebe0814b59"
+  },
+  {
+    "name": "M09_log_privacy",
+    "requirement": "FR1-009",
+    "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+    "command": [
+      "go",
+      "test",
+      "./internal/feishuaccount",
+      "-run",
+      "^TestFBPrivacyFailureAndMask$",
+      "-count=1",
+      "-v"
+    ],
+    "utc_start": "2026-11-24T00:06:09.649810+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "account_test.go:272: FR1-009 unsafe or unlimited error log",
+    "log": "M09_log_privacy.log.gz",
+    "sha256": "025d69347db474a5a8440ab7bfd94302f437b29c3c4db8324dbfe00d13a0e729"
+  },
+  {
+    "name": "M09_transient",
+    "requirement": "FR1-009",
+    "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+    "command": [
+      "go",
+      "test",
+      "./internal/bus",
+      "-run",
+      "^TestFBAccountProofNotPersistedAndBounded$",
+      "-count=1",
+      "-v"
+    ],
+    "utc_start": "2026-11-24T00:06:10.143159+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_account_test.go:28: FR1-009 proof serialized",
+    "log": "M09_transient.log.gz",
+    "sha256": "9d43e8f6124d98bce97a17e5dc2185d05f8c1d0b3a1e7d8bd18b0f16d95a5056"
+  },
+  {
+    "name": "M09_token_schema",
+    "requirement": "FR1-009",
+    "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+    "command": [
+      "go",
+      "test",
+      "./internal/feishuaccount",
+      "-run",
+      "^TestFBPGDomainAndPrivacy$",
+      "-count=1",
+      "-v"
+    ],
+    "utc_start": "2026-11-24T00:06:12.525323+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "account_test.go:340: FR1-009 sensitive persistence column upstream_access_token",
+    "log": "M09_token_schema.log.gz",
+    "sha256": "d54174d5a8c0e5d68a5108d3fb1932650695e72a96de08057291202d2dfb0623"
+  },
+  {
+    "name": "M09_oauth_hook",
+    "requirement": "FR1-009",
+    "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+    "command": [
+      "go",
+      "test",
+      "./internal/extwire",
+      "-run",
+      "^TestFBObserveOnlyCompleteOAuthIssuance$",
+      "-count=1",
+      "-v"
+    ],
+    "utc_start": "2026-11-24T00:06:18.870582+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_account_test.go:37: FR1-009 complete issuance not observed or result changed",
+    "log": "M09_oauth_hook.log.gz",
+    "sha256": "2790a76989b7d594a0761423bfaebbf031a4e767f1cded922da488a881d1e598"
+  },
+  {
+    "name": "M09_cleanup_off",
+    "requirement": "FR1-009",
+    "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+    "command": [
+      "go",
+      "test",
+      "./internal/feishuaccount",
+      "-run",
+      "^TestFBMaintenanceIndependentOfCapture$",
+      "-count=1",
+      "-v"
+    ],
+    "utc_start": "2026-11-24T00:06:19.570407+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "account_test.go:312: FR1-009 disabled capture stopped observation cleanup",
+    "log": "M09_cleanup_off.log.gz",
+    "sha256": "b2a058bac2fa328fca39f71c19ba1de249211d68641e425b8483884cdc4157c8"
+  },
+  {
+    "name": "M10_sql_owner",
+    "requirement": "FR1-010",
+    "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+    "command": [
+      "go",
+      "test",
+      "./internal/feishuaccount",
+      "-run",
+      "^TestFBObservationPG$",
+      "-count=1",
+      "-v"
+    ],
+    "utc_start": "2026-11-24T00:06:20.071195+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "account_test.go:121: FR1-010 SQL owner filter missing",
+    "log": "M10_sql_owner.log.gz",
+    "sha256": "e7501dd8d56771a59a32c4ac807aa1af92e8e02ceb88c0f5a96dfbc52f67afd1"
+  },
+  {
+    "name": "M10_api_owner",
+    "requirement": "FR1-010",
+    "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "^TestFBAccountN3OnlyMaskedRead$",
+      "-count=1",
+      "-v"
+    ],
+    "utc_start": "2026-11-24T00:06:26.338705+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_account_test.go:107: FR1-010 owner override escaped current session",
+    "log": "M10_api_owner.log.gz",
+    "sha256": "ee736e52fdfebca49cc89ba7dbdb0351c982c9b98934d8d21b40b823437e827c"
+  },
+  {
+    "name": "M10_method",
+    "requirement": "FR1-010",
+    "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "^TestFBAccountN3OnlyMaskedRead$",
+      "-count=1",
+      "-v"
+    ],
+    "utc_start": "2026-11-24T00:06:39.690870+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_account_test.go:96: FR1-010 N3 status=200 want405",
+    "log": "M10_method.log.gz",
+    "sha256": "4c98c94d21eb678e1eff63e1cb42e9b4cc465851d2108f2ac7b259104944319d"
+  },
+  {
+    "name": "M10_no_store",
+    "requirement": "FR1-010",
+    "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "^TestFBAccountN3OnlyMaskedRead$",
+      "-count=1",
+      "-v"
+    ],
+    "utc_start": "2026-11-24T00:06:53.467339+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_account_test.go:99: FR1-010 cache/CORS/redirect leak",
+    "log": "M10_no_store.log.gz",
+    "sha256": "8eaebf565a05b1c8208da27f0c213e87e73750a4238311ccaa3352b304c0a4fd"
+  },
+  {
+    "name": "M10_cors",
+    "requirement": "FR1-010",
+    "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "^TestFBAccountN3OnlyMaskedRead$",
+      "-count=1",
+      "-v"
+    ],
+    "utc_start": "2026-11-24T00:07:06.383320+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_account_test.go:99: FR1-010 cache/CORS/redirect leak",
+    "log": "M10_cors.log.gz",
+    "sha256": "5f23611ddf404ccef40efc93b753c3314b912e3e04f53450d9b2a439fcb0a970"
+  },
+  {
+    "name": "M10_revoked",
+    "requirement": "FR1-010",
+    "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+    "command": [
+      "go",
+      "test",
+      "./internal/feishuaccount",
+      "-run",
+      "^TestFBObservationPG$",
+      "-count=1",
+      "-v"
+    ],
+    "utc_start": "2026-11-24T00:07:19.486184+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "account_test.go:156: FR1-010 revoked OAuth authority visible",
+    "log": "M10_revoked.log.gz",
+    "sha256": "5fddceaa1038474e961950ef5854c26130bb63f8eaef2fcadb109e22ab126af3"
+  },
+  {
+    "name": "M10_mask",
+    "requirement": "FR1-010",
+    "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "^TestFBAccountN3OnlyMaskedRead$",
+      "-count=1",
+      "-v"
+    ],
+    "utc_start": "2026-11-24T00:07:26.390985+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_account_test.go:103: FR1-010 response leaked raw canary",
+    "log": "M10_mask.log.gz",
+    "sha256": "ee80c92bd47b9e04e645b350472d8e0ead9be77a484dd156d97674d0396d4dc5"
+  }
+]

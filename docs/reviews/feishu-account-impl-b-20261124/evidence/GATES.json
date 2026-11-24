@@ -1,0 +1,275 @@
+{
+  "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+  "utc": "2026-11-24T00:27:40.582362+00:00",
+  "go": {
+    "command": [
+      "go",
+      "test",
+      "-p",
+      "1",
+      "./cmd/workpulse",
+      "./internal/m8",
+      "./internal/store",
+      "./internal/version",
+      "./internal/feishuaccount",
+      "./internal/identity",
+      "./internal/feishu",
+      "./internal/bus",
+      "./internal/extwire",
+      "./internal/feishulogin",
+      "./internal/mcpgw",
+      "./internal/store/migrate",
+      "./internal/identity/httpapi",
+      "-count=1",
+      "-json"
+    ],
+    "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+    "uid": 1001,
+    "utc_start": "2026-11-24T00:09:38.817301+00:00",
+    "HOME": "/tmp/fb-gates/go-reviewed-home",
+    "TMPDIR": "/tmp/b4g",
+    "pg_strict": "1",
+    "rc": 1,
+    "utc_end": "2026-11-24T00:25:47.456921+00:00",
+    "packages": {
+      "workpulse": {
+        "rc": 0,
+        "passed": 302,
+        "skipped": 8,
+        "failed": []
+      },
+      "m8": {
+        "rc": 0,
+        "passed": 1732,
+        "skipped": 45,
+        "failed": []
+      },
+      "store": {
+        "rc": 0,
+        "passed": 706,
+        "skipped": 5,
+        "failed": []
+      },
+      "version": {
+        "rc": 1,
+        "passed": 4,
+        "skipped": 0,
+        "failed": [
+          "TestR60ReleasePins"
+        ]
+      },
+      "feishuaccount": {
+        "rc": 0,
+        "passed": 9,
+        "skipped": 0,
+        "failed": []
+      },
+      "identity": {
+        "rc": 0,
+        "passed": 216,
+        "skipped": 0,
+        "failed": []
+      },
+      "feishu": {
+        "rc": 0,
+        "passed": 27,
+        "skipped": 1,
+        "failed": []
+      },
+      "bus": {
+        "rc": 0,
+        "passed": 15,
+        "skipped": 0,
+        "failed": []
+      },
+      "extwire": {
+        "rc": 0,
+        "passed": 16,
+        "skipped": 0,
+        "failed": []
+      },
+      "feishulogin": {
+        "rc": 0,
+        "passed": 125,
+        "skipped": 0,
+        "failed": []
+      },
+      "mcpgw": {
+        "rc": 0,
+        "passed": 384,
+        "skipped": 6,
+        "failed": []
+      },
+      "migrate": {
+        "rc": 0,
+        "passed": 46,
+        "skipped": 0,
+        "failed": []
+      },
+      "httpapi": {
+        "rc": 0,
+        "passed": 69,
+        "skipped": 0,
+        "failed": []
+      }
+    }
+  },
+  "helper": {
+    "command": [
+      "sh",
+      "scripts/run-build-tests.sh"
+    ],
+    "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+    "uid": 1001,
+    "utc_start": "2026-11-24T00:05:01.489271+00:00",
+    "HOME": "/tmp/fb-gates/helper-delivery-home",
+    "TMPDIR": "/tmp/fb-gates/helper-delivery-tmpdir",
+    "pg_strict": "1",
+    "rc": 0,
+    "utc_end": "2026-11-24T00:14:19.518212+00:00",
+    "profiles": [
+      {
+        "actual": 1299,
+        "actual_SH_DRIVER": "claude",
+        "expected": 1299,
+        "files": 97,
+        "groups": [
+          1290,
+          9
+        ],
+        "profile": "claude",
+        "rc": 0
+      },
+      {
+        "actual": 1299,
+        "actual_SH_DRIVER": "codex",
+        "expected": 1299,
+        "files": 97,
+        "groups": [
+          1290,
+          9
+        ],
+        "profile": "codex",
+        "rc": 0
+      }
+    ]
+  },
+  "browser": {
+    "command": [
+      "python3",
+      "tools/run-browser-regressions.py",
+      "--receipt",
+      "/tmp/fb-gates/browser-receipt.txt"
+    ],
+    "source": "e11fc07a8c328cde3391ad75db3b7010655c8602",
+    "uid": 1001,
+    "utc_start": "2026-11-23T23:55:50.953920+00:00",
+    "HOME": "/tmp/fb-gates/browser-home",
+    "TMPDIR": "/tmp/fb-gates/browser-tmpdir",
+    "pg_strict": "1",
+    "rc": 0,
+    "utc_end": "2026-11-24T00:13:43.133538+00:00",
+    "suites": {
+      "feishu_account": 0,
+      "console_helper_update": 0,
+      "console_live_targets": 0,
+      "history_provenance": 0,
+      "console_extseat_groups": 0,
+      "renderer_model_admission": 0,
+      "mcp_zero_consent": 0,
+      "sub_agent_tree": 0,
+      "openspec_binding_admin": 0,
+      "r14_sticky_browser": 0,
+      "coordinate_review_browser": 0,
+      "openspec_read_browser": 0,
+      "renderer_0206_file_render": 0,
+      "trusted_origins_file_flow": 0,
+      "console_browser": 0,
+      "console_mobile": 0,
+      "console_quota": 0,
+      "console_platform_admin": 0,
+      "console_task_board": 0,
+      "console_panel_pointerevents": 0,
+      "console_specs_theme": 0,
+      "console_temp_groups_offstate": 0,
+      "console_temp_groups": 0,
+      "renderer_in_console_iframe": 0,
+      "history_event_object": 0,
+      "view_input_capture_replay": 0,
+      "renderer_sse_reconnect": 0,
+      "r15_session_history_pagination": 0,
+      "renderer_timeline_order": 0,
+      "renderer_epoch_order": 0,
+      "r15_session_history_mutations": 0,
+      "r15_follow_release_after_replay": 0,
+      "renderer_failcard": 0,
+      "renderer_t054_errorboard": 0,
+      "renderer_t074_delivery_id": 0,
+      "renderer_card_status": 0,
+      "renderer_provenance_icon": 0,
+      "renderer_agent_icon_admission": 0,
+      "renderer_storage_denied": 0,
+      "terminal_storage_denied": 0,
+      "renderer_t086_empty_ring_e2e": 0,
+      "renderer_replay_seq": 0,
+      "renderer_offturn_fold": 0,
+      "renderer_delivery_archive": 0,
+      "renderer_upload_ticket_timeout": 0,
+      "renderer_flood_stress": 0,
+      "renderer_cli_view": 0,
+      "renderer_c2": 0,
+      "renderer_delivery_status": 0,
+      "renderer_retry_role": 0,
+      "console_specs_browser": 0,
+      "console_spec_workflow": 0,
+      "console_task_flow_r32": 0,
+      "pm_spec_flow": 0,
+      "md_render_core_sync": 0,
+      "md_render_core_parity": 0,
+      "renderer_markdown_image": 0,
+      "renderer_markdown_injection": 0,
+      "renderer_failure_dock_embedded": 0,
+      "renderer_failure_dock": 0
+    },
+    "engine_lines": [
+      "ENGINE=chromium reported_version=141.0.7390.37 playwright=1.56.1",
+      "ENGINE=webkit reported_version=26.0 playwright=1.56.1"
+    ]
+  },
+  "openspec": {
+    "passed": 60,
+    "failed": 0
+  },
+  "mutations": {
+    "total": 21,
+    "business_red": 21
+  },
+  "restored": {
+    "source": "6ff8ce6767839b533af68562b2b7ee2e52857d57",
+    "rc": 0,
+    "command": [
+      "go",
+      "test",
+      "./cmd/workpulse",
+      "./internal/m8",
+      "./internal/feishuaccount",
+      "./internal/bus",
+      "./internal/extwire",
+      "./internal/identity",
+      "./internal/feishu",
+      "-run",
+      "^TestFB",
+      "-count=1",
+      "-v"
+    ]
+  },
+  "live": {
+    "status": "SKIP",
+    "cases": [
+      "FB-LIVE-01 real bot register/login union",
+      "FB-LIVE-02 real MCP OAuth observation",
+      "FB-LIVE-03 owner actual N3 list"
+    ],
+    "reason": "no leader authorized real Feishu/production window"
+  }
+}
