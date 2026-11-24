@@ -42,7 +42,7 @@ const server = http.createServer((req,res) => {
         await page.goto(`http://127.0.0.1:${server.address().port}/console/`);
         await page.waitForTimeout(1700);
         await page.waitForFunction(()=>!document.getElementById('pwaInstallHelp').hidden);
-        await page.evaluate(()=>{const f=document.createElement('iframe');f.id='layout-renderer-frame';f.title='Agent view: layout.zzc';f.src='/view/layout.zzc';f.style.cssText='display:block;width:100%;height:100%;border:0';document.getElementById('panes').append(f);document.getElementById('pwaInstall').hidden=false;document.getElementById('pwaUpdate').hidden=false});
+        await page.evaluate(()=>{const f=document.createElement('iframe');f.id='layout-renderer-frame';f.title='Agent view: layout.zzc';f.src='/view/layout.zzc';f.style.cssText='display:block;width:100%;height:100%;border:0';document.getElementById('panes').append(f);document.getElementById('pwaInstall').hidden=false;document.getElementById('pwaUpdate').hidden=false;document.getElementById('pwaUpdate').textContent='等待中的更新'});
         const frame=page.frameLocator('#layout-renderer-frame');
         await frame.locator('#humanInput').waitFor({state:'visible',timeout:15000});
         const measure=async()=>page.evaluate(()=>{
@@ -56,17 +56,23 @@ const server = http.createServer((req,res) => {
             const x=fr.left+r.left+r.width/2,y=fr.top+r.top+r.height/2;
             return {selector,x,y,parentHit:document.elementFromPoint(x,y)?.id||document.elementFromPoint(x,y)?.tagName,childHit:iframe.contentDocument.elementFromPoint(r.left+r.width/2,r.top+r.height/2)?.id};
           });
-          return {main:main.height,viewport:innerHeight,controlsPosition:getComputedStyle(controls).position,controlsInToolbar:!!toolbar,targets};
+          const update=document.getElementById('pwaUpdate'),r=update.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,hit=document.elementFromPoint(x,y);
+          return {main:main.height,viewport:innerHeight,controlsPosition:getComputedStyle(controls).position,controlsInToolbar:!!toolbar,update:{left:r.left,right:r.right,centerX:x,centerY:y,hidden:update.hidden,text:update.textContent,hit:hit===update},targets};
         });
         const result=await measure();
         assert.ok(Math.abs(result.main-result.viewport)<=1,`${variant} ${width}px main ${result.main} != viewport ${result.viewport}`);
         assert.strictEqual(result.controlsPosition,'static',`${variant} ${width}px controls must remain in toolbar flow`);
         assert.ok(result.controlsInToolbar,`${variant} ${width}px controls must be inside existing toolbar`);
+        assert.strictEqual(result.update.hidden,false,`${variant} ${width}px waiting update button must be visible with help`);
+        if (width===393) {
+          assert.ok(result.update.centerX>=0&&result.update.centerX<width&&result.update.centerY>=0&&result.update.centerY<900,`${variant} 393px waiting update button center must remain inside viewport: ${JSON.stringify(result.update)}`);
+          assert.strictEqual(result.update.hit,true,`${variant} 393px waiting update button center must hit the update button: ${JSON.stringify(result.update)}`);
+        }
         for (const target of result.targets) {
           assert.strictEqual(target.parentHit,'layout-renderer-frame',`${variant} ${width}px parent hit intercepted ${target.selector} at ${target.x},${target.y}`);
           assert.strictEqual(target.childHit,target.selector.slice(1),`${variant} ${width}px child center did not hit ${target.selector}`);
         }
-        console.log(`PASS pwa-layout variant=${variant} width=${width} main=${result.main} viewport=${result.viewport} controls=${result.controlsPosition} toolbar=${result.controlsInToolbar} hits=${result.targets.map(t=>`${t.selector}:${t.parentHit}/${t.childHit}`).join(',')}`);
+        console.log(`PASS pwa-layout variant=${variant} width=${width} main=${result.main} viewport=${result.viewport} controls=${result.controlsPosition} toolbar=${result.controlsInToolbar} update=${JSON.stringify(result.update)} hits=${result.targets.map(t=>`${t.selector}:${t.parentHit}/${t.childHit}`).join(',')}`);
         await page.close();
       }
     }

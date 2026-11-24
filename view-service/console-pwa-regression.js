@@ -10,19 +10,29 @@ const assetRoot = path.join(root, 'internal/m8/pwa-assets');
 const mutate = process.argv.find(x => x.startsWith('--mutate='))?.slice(9) || '';
 const allowed = new Set(['', 'cache-authenticated-response', 'manifest-set-cookie', 'logout-no-clear', 'no-hash-check', 'query-cache-key', 'offline-http-error', 'install-skip-waiting', 'scope-widen', 'legacy-source-reject', 'ignore-child-frames', 'trust-unmonitored-frame', 'release-beacon-after-one-second']);
 assert(allowed.has(mutate), `unknown mutation ${mutate}`);
+let mutationReplacementCount = 0;
+function mutationReplace(source, from, to, label) {
+  const count = source.split(from).length - 1;
+  assert(count >= 1, `mutation ${mutate} anchor ${label} matched ${count}; expected >= 1`);
+  mutationReplacementCount += count;
+  return source.replace(from, to);
+}
 const engine = process.argv.includes('--webkit') ? webkit : chromium;
 let sw = fs.readFileSync(path.join(assetRoot, 'sw.js'), 'utf8');
 let client = fs.readFileSync(path.join(assetRoot, 'client.js'), 'utf8');
-if (mutate === 'cache-authenticated-response') sw = sw.replace("  if (request.mode === 'navigate' && url.pathname.startsWith('/console/')) {", "  if (request.method === 'GET' && url.pathname.startsWith('/api/')) { event.respondWith(fetch(request).then(async response => { const cache = await caches.open(CACHE_NAME); await cache.put(request, response.clone()); return response; })); return; }\n  if (request.mode === 'navigate' && url.pathname.startsWith('/console/')) {");
-if (mutate === 'no-hash-check') sw = sw.replace("  if (actual !== asset.sha256) throw new Error('asset_digest_invalid');", "  // mutant: digest mismatch is accepted");
-if (mutate === 'query-cache-key') { sw = sw.replace("url.origin !== self.location.origin || url.search || url.hash", "url.origin !== self.location.origin || url.hash"); sw = sw.replace("icon-192-bb34012aa73c5a11.png', sha256:", "icon-192-bb34012aa73c5a11.png?canary=USER_A_PRIVATE_CANARY', sha256:"); }
-if (mutate === 'offline-http-error') sw = sw.replace("event.respondWith(fetch(request).catch(async () => {", "event.respondWith(fetch(request).then(async response => { if (response.status >= 500) { const cache = await caches.open(CACHE_NAME); return (await cache.match(OFFLINE_URL)) || response; } return response; }).catch(async () => {");
-if (mutate === 'install-skip-waiting') sw = sw.replace("    await caches.delete(CACHE_NAME);", "    await self.skipWaiting();\n    await caches.delete(CACHE_NAME);");
-if (mutate === 'scope-widen') sw = sw.replace("    await caches.delete(CACHE_NAME);", "    await caches.delete(CACHE_NAME);"); // header mutant is applied in fixture below
-if (mutate === 'legacy-source-reject') sw = sw.replace("sourceURL.pathname === '/console' || sourceURL.pathname.startsWith('/console/')", "sourceURL.pathname.startsWith('/console/')");
-if (mutate === 'ignore-child-frames') client = client.replace('const safe = pageClean && pendingWrites === 0 && framesClean;', 'const safe = pageClean && pendingWrites === 0;');
-if (mutate === 'trust-unmonitored-frame') client = client.replace('const state = frameSafety.get(child);\n        const frameDirty', 'const state = frameSafety.get(child) || {document:child.document,pendingWrites:0,monitorReady:true};\n        const frameDirty').replace('if (!frame.isConnected || !child || seen.has(child) || !monitorFrame(frame)) return false;', 'if (!frame.isConnected || !child || seen.has(child)) return false; monitorFrame(frame);');
-if (mutate === 'release-beacon-after-one-second') client = client.replace('if (!accepted) state.pendingWrites = Math.max(0,state.pendingWrites-1);\n          // sendBeacon exposes queue acceptance only, never server completion.\n          // Keep accepted beacons pending until this document is replaced/closed.', 'if (!accepted) state.pendingWrites = Math.max(0,state.pendingWrites-1);\n          else setTimeout(() => { state.pendingWrites = Math.max(0,state.pendingWrites-1); },1000);');
+if (mutate === 'cache-authenticated-response') sw = mutationReplace(sw, "  if (request.mode === 'navigate' && url.pathname.startsWith('/console/')) {", "  if (request.method === 'GET' && url.pathname.startsWith('/api/')) { event.respondWith(fetch(request).then(async response => { const cache = await caches.open(CACHE_NAME); await cache.put(request, response.clone()); return response; })); return; }\n  if (request.mode === 'navigate' && url.pathname.startsWith('/console/')) {", 'authenticated response cache');
+if (mutate === 'no-hash-check') sw = mutationReplace(sw, "  if (actual !== asset.sha256) throw new Error('asset_digest_invalid');", "  // mutant: digest mismatch is accepted", 'asset digest check');
+if (mutate === 'query-cache-key') { sw = mutationReplace(sw, "url.origin !== self.location.origin || url.search || url.hash", "url.origin !== self.location.origin || url.hash", 'query cache key'); sw = mutationReplace(sw, "icon-192-bb34012aa73c5a11.png', sha256:", "icon-192-bb34012aa73c5a11.png?canary=USER_A_PRIVATE_CANARY', sha256:", 'private query canary'); }
+if (mutate === 'offline-http-error') sw = mutationReplace(sw, "event.respondWith(fetch(request).catch(async () => {", "event.respondWith(fetch(request).then(async response => { if (response.status >= 500) { const cache = await caches.open(CACHE_NAME); return (await cache.match(OFFLINE_URL)) || response; } return response; }).catch(async () => {", 'offline HTTP error');
+if (mutate === 'install-skip-waiting') sw = mutationReplace(sw, "    await caches.delete(CACHE_NAME);", "    await self.skipWaiting();\n    await caches.delete(CACHE_NAME);", 'activation confirmation');
+let workerAllowedScope = '/console/';
+if (mutate === 'scope-widen') workerAllowedScope = mutationReplace(workerAllowedScope, '/console/', '/', 'worker allowed scope');
+if (mutate === 'legacy-source-reject') sw = mutationReplace(sw, "sourceURL.pathname === '/console' || sourceURL.pathname.startsWith('/console/')", "sourceURL.pathname.startsWith('/console/')", 'legacy source path');
+if (mutate === 'ignore-child-frames') client = mutationReplace(client, 'const safe = pageClean && ownSafety?.monitorReady === true && ownSafety.pendingWrites === 0 && framesClean;', 'const safe = pageClean && ownSafety?.monitorReady === true && ownSafety.pendingWrites === 0;', 'ownSafety frame aggregation');
+if (mutate === 'trust-unmonitored-frame') { client = mutationReplace(client, 'const state = frameSafety.get(child);\n        const frameDirty', 'const state = frameSafety.get(child) || {document:child.document,pendingWrites:0,monitorReady:true};\n        const frameDirty', 'unmonitored frame state'); client = mutationReplace(client, 'if (!frame.isConnected || !child || seen.has(child) || !monitorFrame(frame)) return false;', 'if (!frame.isConnected || !child || seen.has(child)) return false; monitorFrame(frame);', 'unmonitored frame monitor'); }
+if (mutate === 'release-beacon-after-one-second') client = mutationReplace(client, 'if (!accepted) state.pendingWrites = Math.max(0,state.pendingWrites-1);\n          // sendBeacon exposes queue acceptance only, never server completion.\n          // Keep accepted beacons pending until this document is replaced/closed.', 'if (!accepted) state.pendingWrites = Math.max(0,state.pendingWrites-1);\n          else setTimeout(() => { state.pendingWrites = Math.max(0,state.pendingWrites-1); },1000);', 'beacon completion');
+let manifestSetCookie = '';
+if (mutate === 'manifest-set-cookie') manifestSetCookie = mutationReplace('cookie-absent', 'cookie-absent', 'session=secret; HttpOnly', 'manifest Set-Cookie');
 const manifest = {id:'/console/',name:'DingWei',short_name:'DingWei',start_url:'/console/',scope:'/console/',display:'standalone',lang:'zh-CN',theme_color:'#1d4e79',background_color:'#1d4e79',icons:[
   {src:'/console/pwa/assets/icon-192-bb34012aa73c5a11.png',sizes:'192x192',type:'image/png',purpose:'any'},
   {src:'/console/pwa/assets/icon-512-any-52facc9d108f6d34.png',sizes:'512x512',type:'image/png',purpose:'any'},
@@ -35,8 +45,8 @@ let successfulWriteCount = 0;
 const heldWriteResponses=[];
 const server = http.createServer((req,res) => {
   const url = new URL(req.url, 'http://localhost');
-  if (url.pathname === '/console/pwa/manifest.webmanifest') { res.writeHead(200, {'Content-Type':'application/manifest+json; charset=utf-8','Cache-Control':'no-store', ...(mutate === 'manifest-set-cookie' ? {'Set-Cookie':'session=secret; HttpOnly'} : {})}); return res.end(JSON.stringify(manifest)); }
-  if (url.pathname === '/console/pwa/sw.js') { res.writeHead(200, {'Content-Type':'text/javascript; charset=utf-8','Cache-Control':'no-cache','Service-Worker-Allowed':mutate === 'scope-widen' ? '/' : '/console/','X-Content-Type-Options':'nosniff'}); return res.end(sw); }
+  if (url.pathname === '/console/pwa/manifest.webmanifest') { res.writeHead(200, {'Content-Type':'application/manifest+json; charset=utf-8','Cache-Control':'no-store', ...(manifestSetCookie ? {'Set-Cookie':manifestSetCookie} : {})}); return res.end(JSON.stringify(manifest)); }
+  if (url.pathname === '/console/pwa/sw.js') { res.writeHead(200, {'Content-Type':'text/javascript; charset=utf-8','Cache-Control':'no-cache','Service-Worker-Allowed':workerAllowedScope,'X-Content-Type-Options':'nosniff'}); return res.end(sw); }
   if (url.pathname === '/console/pwa/client.js') { res.writeHead(200, {'Content-Type':'text/javascript; charset=utf-8','Cache-Control':'no-cache'}); return res.end(client); }
   if (url.pathname === '/console/renderer-frame') { res.writeHead(200, {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}); return res.end('<!doctype html><head><script>(function(){try{for(var p=parent;p&&p!==window;p=p.parent){if(typeof p.__dwPwaMonitorFrame===\'function\'){p.__dwPwaMonitorFrame(window);return}if(p===p.parent)break}}catch(_){}})();</script></head><textarea id="rendererDraft"></textarea>'); }
   if (url.pathname === '/console/nested-pre-monitor') { res.writeHead(200, {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}); return res.end('<!doctype html><script>window.__earlyWrite=fetch(\'/api/console/write-held\',{method:\'POST\',body:\'PRE_MONITOR_WRITE\'})</script>'); }
@@ -46,7 +56,8 @@ const server = http.createServer((req,res) => {
     if (failNavigationWith500) { res.writeHead(500, {'Content-Type':'text/plain'}); return res.end('NAVIGATION_HTTP_500'); }
     if (failNetwork) { req.socket.destroy(); return; }
     let page = `<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="manifest" href="/console/pwa/manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/console/pwa/assets/apple-touch-icon-832a6359cc127e8e.png"><button id="pwaInstall" hidden>Install</button><button id="pwaUpdate" hidden>Update</button><button id="logoutBtn">Logout</button><main>public app shell for authenticated user</main><script src="/console/pwa/client.js" defer></script><script>document.querySelector('#logoutBtn').onclick=async()=>{await fetch('/console/logout',{method:'POST'});await window.dwPwaPurgePrivateCache();location.href='/console/login'}</script>`;
-    if (mutate === 'logout-no-clear') page = page.replace('await window.dwPwaPurgePrivateCache();', '');
+    if (mutate === 'logout-no-clear') page = mutationReplace(page, 'await window.dwPwaPurgePrivateCache();', '', 'logout cache purge');
+    assert(!mutate || mutationReplacementCount >= 1, `mutation ${mutate} made ${mutationReplacementCount} anchor replacements; expected >= 1`);
     res.writeHead(200, {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}); return res.end(page);
   }
   if (['/api/console/private','/api/console/history','/console/login/status','/view/agent/events'].includes(url.pathname)) { res.writeHead(200,{'Content-Type':url.pathname.endsWith('/events')?'text/event-stream':'application/json','Cache-Control':'no-store'}); return res.end(JSON.stringify({canary:url.pathname.includes('status')?'USER_A_LOGIN_CODE':'USER_A_PRIVATE_CANARY'})); }
