@@ -8,7 +8,7 @@ const { chromium, webkit } = require('playwright');
 const root = path.join(__dirname, '..');
 const assetRoot = path.join(root, 'internal/m8/pwa-assets');
 const mutate = process.argv.find(x => x.startsWith('--mutate='))?.slice(9) || '';
-const allowed = new Set(['', 'cache-authenticated-response', 'manifest-set-cookie', 'logout-no-clear', 'no-hash-check', 'query-cache-key', 'offline-http-error', 'install-skip-waiting', 'scope-widen']);
+const allowed = new Set(['', 'cache-authenticated-response', 'manifest-set-cookie', 'logout-no-clear', 'no-hash-check', 'query-cache-key', 'offline-http-error', 'install-skip-waiting', 'scope-widen', 'legacy-source-reject', 'ignore-child-frames']);
 assert(allowed.has(mutate), `unknown mutation ${mutate}`);
 const engine = process.argv.includes('--webkit') ? webkit : chromium;
 let sw = fs.readFileSync(path.join(assetRoot, 'sw.js'), 'utf8');
@@ -19,7 +19,8 @@ if (mutate === 'query-cache-key') { sw = sw.replace("url.origin !== self.locatio
 if (mutate === 'offline-http-error') sw = sw.replace("event.respondWith(fetch(request).catch(async () => {", "event.respondWith(fetch(request).then(async response => { if (response.status >= 500) { const cache = await caches.open(CACHE_NAME); return (await cache.match(OFFLINE_URL)) || response; } return response; }).catch(async () => {");
 if (mutate === 'install-skip-waiting') sw = sw.replace("    await caches.delete(CACHE_NAME);", "    await self.skipWaiting();\n    await caches.delete(CACHE_NAME);");
 if (mutate === 'scope-widen') sw = sw.replace("    await caches.delete(CACHE_NAME);", "    await caches.delete(CACHE_NAME);"); // header mutant is applied in fixture below
-if (mutate === 'logout-no-clear') client = client.replace("    const registration = await navigator.serviceWorker?.getRegistration('/console/');", "    return false;\n    const registration = await navigator.serviceWorker?.getRegistration('/console/');");
+if (mutate === 'legacy-source-reject') sw = sw.replace("sourceURL.pathname === '/console' || sourceURL.pathname.startsWith('/console/')", "sourceURL.pathname.startsWith('/console/')");
+if (mutate === 'ignore-child-frames') client = client.replace('const safe = pageClean && pendingWrites === 0 && framesClean;', 'const safe = pageClean && pendingWrites === 0;');
 const manifest = {id:'/console/',name:'DingWei',short_name:'DingWei',start_url:'/console/',scope:'/console/',display:'standalone',lang:'zh-CN',theme_color:'#1d4e79',background_color:'#1d4e79',icons:[
   {src:'/console/pwa/assets/icon-192-bb34012aa73c5a11.png',sizes:'192x192',type:'image/png',purpose:'any'},
   {src:'/console/pwa/assets/icon-512-any-52facc9d108f6d34.png',sizes:'512x512',type:'image/png',purpose:'any'},
@@ -34,12 +35,14 @@ const server = http.createServer((req,res) => {
   if (url.pathname === '/console/pwa/manifest.webmanifest') { res.writeHead(200, {'Content-Type':'application/manifest+json; charset=utf-8','Cache-Control':'no-store', ...(mutate === 'manifest-set-cookie' ? {'Set-Cookie':'session=secret; HttpOnly'} : {})}); return res.end(JSON.stringify(manifest)); }
   if (url.pathname === '/console/pwa/sw.js') { res.writeHead(200, {'Content-Type':'text/javascript; charset=utf-8','Cache-Control':'no-cache','Service-Worker-Allowed':mutate === 'scope-widen' ? '/' : '/console/','X-Content-Type-Options':'nosniff'}); return res.end(sw); }
   if (url.pathname === '/console/pwa/client.js') { res.writeHead(200, {'Content-Type':'text/javascript; charset=utf-8','Cache-Control':'no-cache'}); return res.end(client); }
+  if (url.pathname === '/console/renderer-frame') { res.writeHead(200, {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}); return res.end('<!doctype html><textarea id="rendererDraft"></textarea>'); }
   const asset = path.basename(url.pathname);
   if (url.pathname.startsWith('/console/pwa/assets/') && fs.existsSync(path.join(assetRoot,asset))) { res.writeHead(200, {'Content-Type':mime(asset),'Cache-Control':'public, max-age=31536000, immutable','X-Content-Type-Options':'nosniff'}); if (mutate === 'no-hash-check' && asset.startsWith('icon-192-')) return res.end('CORRUPTED_ICON_BYTES'); return fs.createReadStream(path.join(assetRoot,asset)).pipe(res); }
-  if (url.pathname === '/console/' || url.pathname === '/console/login') {
+  if (url.pathname === '/console/' || url.pathname === '/console' || url.pathname === '/console/login') {
     if (failNavigationWith500) { res.writeHead(500, {'Content-Type':'text/plain'}); return res.end('NAVIGATION_HTTP_500'); }
     if (failNetwork) { req.socket.destroy(); return; }
-    const page = `<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="manifest" href="/console/pwa/manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/console/pwa/assets/apple-touch-icon-832a6359cc127e8e.png"><button id="pwaInstall" hidden>Install</button><button id="pwaUpdate" hidden>Update</button><button id="logoutBtn">Logout</button><main>public app shell for authenticated user</main><script src="/console/pwa/client.js" defer></script><script>document.querySelector('#logoutBtn').onclick=async()=>{await fetch('/console/logout',{method:'POST'});await window.dwPwaPurgePrivateCache();location.href='/console/login'}</script>`;
+    let page = `<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="manifest" href="/console/pwa/manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/console/pwa/assets/apple-touch-icon-832a6359cc127e8e.png"><button id="pwaInstall" hidden>Install</button><button id="pwaUpdate" hidden>Update</button><button id="logoutBtn">Logout</button><main>public app shell for authenticated user</main><script src="/console/pwa/client.js" defer></script><script>document.querySelector('#logoutBtn').onclick=async()=>{await fetch('/console/logout',{method:'POST'});await window.dwPwaPurgePrivateCache();location.href='/console/login'}</script>`;
+    if (mutate === 'logout-no-clear') page = page.replace('await window.dwPwaPurgePrivateCache();', '');
     res.writeHead(200, {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}); return res.end(page);
   }
   if (['/api/console/private','/api/console/history','/console/login/status','/view/agent/events'].includes(url.pathname)) { res.writeHead(200,{'Content-Type':url.pathname.endsWith('/events')?'text/event-stream':'application/json','Cache-Control':'no-store'}); return res.end(JSON.stringify({canary:url.pathname.includes('status')?'USER_A_LOGIN_CODE':'USER_A_PRIVATE_CANARY'})); }
@@ -49,7 +52,8 @@ const server = http.createServer((req,res) => {
   if (url.pathname === '/console/logout' && req.method === 'POST') { res.writeHead(204,{'Cache-Control':'no-store','Set-Cookie':'session=; Max-Age=0'}); return res.end(); }
   res.writeHead(404); res.end('not found');
 });
-function check(cond,msg){if(!cond)throw Error(msg)}
+let assertionCount=0;
+function check(cond,msg){assertionCount++;if(!cond)throw Error(msg)}
 (async()=>{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const base=`http://localhost:${server.address().port}`;
@@ -86,6 +90,7 @@ function check(cond,msg){if(!cond)throw Error(msg)}
     const workerVersion=await page.evaluate(()=>new Promise(resolve=>{const channel=new MessageChannel();channel.port1.onmessage=e=>resolve(e.data);navigator.serviceWorker.controller.postMessage({type:'PWA_GET_VERSION'},[channel.port2]);}));
     check(workerVersion.type==='PWA_VERSION'&&workerVersion.version.startsWith('dw-console-public-'),'active worker reports its public asset version');
     const cleanSafety=await updateSafety(); check(cleanSafety===true,`clean page is update-safe (got ${cleanSafety})`);
+    check(sw.includes("sourceURL.pathname === '/console' || sourceURL.pathname.startsWith('/console/')"),'worker accepts only the exact legacy /console alias plus /console/ paths while keeping origin validation');
     const secondPage=await context.newPage(); await secondPage.goto(base+'/console/'); await secondPage.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:10000});
     await secondPage.evaluate(()=>{const input=document.createElement('textarea');input.id='second-window-draft';input.defaultValue='';input.value='unfinished';document.body.append(input)});
     const requestActivation=async()=>page.evaluate(()=>new Promise(resolve=>{const channel=new MessageChannel();channel.port1.onmessage=e=>resolve(e.data);navigator.serviceWorker.controller.postMessage({type:'PWA_ACTIVATE_AFTER_CONFIRM'},[channel.port2]);}));
@@ -93,6 +98,21 @@ function check(cond,msg){if(!cond)throw Error(msg)}
     await secondPage.evaluate(()=>document.getElementById('second-window-draft').remove());
     check((await requestActivation()).activated===true,'all clean windows allow user-requested update');
     await secondPage.close();
+    await page.evaluate(()=>{const frame=document.createElement('iframe');frame.id='renderer-frame';frame.src='/console/renderer-frame';document.body.append(frame)});
+    await page.waitForFunction(()=>document.getElementById('renderer-frame')?.contentDocument?.readyState==='complete');
+    const frameWindow=page.frames().find(frame=>frame.url().includes('/console/renderer-frame'));
+    await frameWindow.locator('#rendererDraft').fill('unsaved renderer draft');
+    check(await updateSafety()===false,'dirty child renderer frame draft blocks update safety');
+    check((await requestActivation()).activated===false,'dirty child renderer frame blocks activation');
+    await frameWindow.locator('#rendererDraft').fill('');
+    check(await updateSafety()===true,'cleared child frame draft restores update safety');
+    check((await requestActivation()).activated===true,'clean child renderer frame allows confirmed activation');
+    await frameWindow.evaluate(()=>{window.__pwaPending=fetch('/api/console/write-pending',{method:'POST'})});
+    await new Promise(resolve=>setTimeout(resolve,30));
+    check(await updateSafety()===false,'child frame in-flight write blocks update safety');
+    await frameWindow.evaluate(async()=>await window.__pwaPending);
+    check(await updateSafety()===true,'clean child frame with no pending write permits update safety');
+    await page.evaluate(()=>document.getElementById('renderer-frame').remove());
     await page.evaluate(()=>{const input=document.createElement('input');input.id='unsaved-canary';input.defaultValue='';input.value='draft';document.body.append(input)});
     check(await updateSafety()===false,'unsaved draft blocks worker update');
     await page.evaluate(()=>document.getElementById('unsaved-canary').remove());
@@ -113,12 +133,16 @@ function check(cond,msg){if(!cond)throw Error(msg)}
     await page.goto(base+'/console/');
     check(successfulWriteCount===0,'failed write is not queued or replayed after reconnection');
     await page.evaluate(async()=>{const c=await caches.open((await caches.keys())[0]); await c.put('/api/console/private?canary=USER_A_PRIVATE_CANARY',new Response('USER_A_PRIVATE_CANARY'));});
+    await page.goto(base+'/console');
+    await page.waitForFunction(()=>typeof window.dwPwaPurgePrivateCache==='function');
     const purgeOK=await page.evaluate(()=>window.dwPwaPurgePrivateCache());
-    check(purgeOK===true,'logout purge command acknowledged');
+    const afterLegacyPurge=await page.evaluate(async()=>{const out=[];for(const n of await caches.keys()){for(const req of await(await caches.open(n)).keys())out.push([req.url,await(await(await caches.open(n)).match(req)).text()])}return out});
+    check(purgeOK===true && !JSON.stringify(afterLegacyPurge).includes('USER_A_PRIVATE_CANARY'),'legacy /console source is accepted and purges previous-user cache canary');
+    await page.evaluate(async()=>{const c=await caches.open((await caches.keys())[0]);await c.put('/api/console/private?canary=USER_B_PRIVATE_CANARY',new Response('USER_B_PRIVATE_CANARY'))});
     await page.click('#logoutBtn'); await page.waitForURL('**/console/login');
     await page.goto(base+'/console/');
     const audit=await page.evaluate(async()=>{const out=[];for(const name of await caches.keys()){const c=await caches.open(name);for(const req of await c.keys()){out.push([req.url,await (await c.match(req)).text()]);}}return out});
-    check(!JSON.stringify(audit).includes('USER_A_PRIVATE_CANARY') && audit.every(([u])=>new URL(u).pathname.startsWith('/console/pwa/assets/')),'CacheStorage contains no previous-user canary or private route');
+    check(!JSON.stringify(audit).includes('USER_A_PRIVATE_CANARY') && !JSON.stringify(audit).includes('USER_B_PRIVATE_CANARY') && audit.every(([u])=>new URL(u).pathname.startsWith('/console/pwa/assets/')),'real logout from legacy /console leaves no previous-user canary or private route');
     const apiErr=await page.evaluate(async()=>fetch('/api/console/error').then(async r=>({status:r.status,text:await r.text()})));
     check(apiErr.status===500 && apiErr.text==='SERVER_ERROR_MUST_SURVIVE','API error must remain network response');
     const errorResponse=await page.request.get(base+'/api/console/error'); check(errorResponse.status()===500,'HTTP error status preserved');
@@ -129,8 +153,11 @@ function check(cond,msg){if(!cond)throw Error(msg)}
     failNetwork=false;
     await page.goto(base+'/console/');
     check((await page.locator('main').innerText()).includes('public app shell'),'online recovery fetches current network page');
-    console.log(`PASS PWA browser contract engine=${process.argv.includes('--webkit')?'webkit':'chromium'} viewport=393x852 mutation=${mutate||'none'} assertions=25`);
+    console.log(`PASS PWA browser contract engine=${process.argv.includes('--webkit')?'webkit':'chromium'} viewport=393x852 mutation=${mutate||'none'} assertions=${assertionCount}`);
     await context.close();
-  } catch(error) { console.error(`FAIL PWA browser contract mutation=${mutate||'none'}: ${error.stack||error}`); process.exitCode=2; }
+  } catch(error) {
+    if (!browser) { console.error(`ENVIRONMENT_UNAVAILABLE PWA engine=${process.argv.includes('--webkit')?'webkit':'chromium'}: ${error.message||error}`); process.exitCode=3; }
+    else { console.error(`FAIL PWA browser contract mutation=${mutate||'none'}: ${error.stack||error}`); process.exitCode=2; }
+  }
   finally { if(browser)await browser.close(); server.close(); }
 })().catch(error=>{console.error(error);process.exit(2)});

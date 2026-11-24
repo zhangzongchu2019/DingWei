@@ -42,6 +42,21 @@ func TestConsolePWAPublicArtifactsAndHeaders(t *testing.T) {
 			t.Errorf("SW missing safety behavior %q", marker)
 		}
 	}
+	workerText := string(sw.Body.Bytes())
+	for _, marker := range []string{"sourceURL.origin !== self.location.origin", "sourceURL.pathname === '/console'", "client.frameType !== 'nested'"} {
+		if !strings.Contains(workerText, marker) {
+			t.Errorf("SW source/client boundary missing %q", marker)
+		}
+	}
+	clientText, err := consolePWAAssets.ReadFile("pwa-assets/client.js")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, marker := range []string{"allFramesSafe(document)", "child.location.origin !== location.origin", "state.pendingWrites !== 0"} {
+		if !strings.Contains(string(clientText), marker) {
+			t.Errorf("PWA client safety/layout behavior missing %q", marker)
+		}
+	}
 	retire, err := consolePWAAssets.ReadFile("pwa-assets/retire-sw.js")
 	if err != nil {
 		t.Fatal(err)
@@ -82,7 +97,7 @@ func TestConsolePWAPublicArtifactsAndHeaders(t *testing.T) {
 func TestConsolePWAMetadataDoesNotChangeLegacyPath(t *testing.T) {
 	page := `<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>x</title>`
 	got := addConsolePWAMetadata(page)
-	if !strings.HasPrefix(got, `<!doctype html>`) || !strings.Contains(got, `<link rel="manifest"`) || !strings.Contains(got, `apple-touch-icon`) || !strings.Contains(got, `/console/pwa/client.js`) || !strings.Contains(got, `iOS Safari：分享 → 添加到主屏幕`) {
+	if !strings.HasPrefix(got, `<!doctype html>`) || !strings.Contains(got, `<link rel="manifest"`) || !strings.Contains(got, `apple-touch-icon`) || !strings.Contains(got, `/console/pwa/client.js`) || !strings.Contains(got, `iOS Safari：分享 → 添加到主屏幕`) || !strings.Contains(got, `#pwaControls{position:fixed`) {
 		t.Fatalf("PWA metadata/install help missing: %s", got)
 	}
 	if strings.Contains(addConsolePWAMetadata(`<html><title>x</title></html>`), `rel="manifest"`) {

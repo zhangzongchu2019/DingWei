@@ -1,10 +1,13 @@
 // S-R53-TEMPGROUP-OFFSTATE: render the real Hub handler with TempGroups=nil.
 // A disabled endpoint must never be probed, including direct detail/action calls.
 const assert = require('assert');
+const fs = require('fs');
 const http = require('http');
 const path = require('path');
 const {execFileSync} = require('child_process');
 const {chromium} = require('playwright');
+const root = path.join(__dirname, '..');
+const pwaAssets = path.join(root, 'internal/m8/pwa-assets');
 
 const html = execFileSync('go', ['run', './view-service/console-hosted-page-fixture'], {
   cwd: path.join(__dirname, '..'), encoding: 'utf8',
@@ -17,6 +20,21 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/console') {
     res.writeHead(200, {'content-type': 'text/html; charset=utf-8'});
     res.end(html); return;
+  }
+  if (url.pathname === '/console/pwa/manifest.webmanifest') {
+    res.writeHead(200, {'content-type': 'application/manifest+json; charset=utf-8', 'cache-control': 'no-store'});
+    res.end('{"id":"/console/","name":"DingWei","short_name":"DingWei","start_url":"/console/","scope":"/console/","display":"standalone","lang":"zh-CN","theme_color":"#1d4e79","background_color":"#1d4e79","icons":[{"src":"/console/pwa/assets/icon-192-bb34012aa73c5a11.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"/console/pwa/assets/icon-512-any-52facc9d108f6d34.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"/console/pwa/assets/icon-512-maskable-0c237876150528a4.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}'); return;
+  }
+  if (url.pathname === '/console/pwa/sw.js' || url.pathname === '/console/pwa/retire-sw.js' || url.pathname === '/console/pwa/client.js') {
+    const name = url.pathname.endsWith('/sw.js') ? 'sw.js' : url.pathname.endsWith('/retire-sw.js') ? 'retire-sw.js' : 'client.js';
+    res.writeHead(200, {'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'no-cache', 'service-worker-allowed': '/console/'});
+    res.end(fs.readFileSync(path.join(pwaAssets, name))); return;
+  }
+  if (url.pathname.startsWith('/console/pwa/assets/')) {
+    const name = path.basename(url.pathname);
+    if (!fs.existsSync(path.join(pwaAssets, name))) { res.writeHead(404); res.end('not found'); return; }
+    res.writeHead(200, {'content-type': name.endsWith('.png') ? 'image/png' : 'text/html; charset=utf-8', 'cache-control': 'public, max-age=31536000, immutable'});
+    fs.createReadStream(path.join(pwaAssets, name)).pipe(res); return;
   }
   if (url.pathname === '/favicon.ico') {res.writeHead(204); res.end(); return;}
   const values = {
