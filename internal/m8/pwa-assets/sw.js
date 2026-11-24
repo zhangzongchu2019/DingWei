@@ -68,13 +68,21 @@ async function askClientIfSafe(client) {
 
 self.addEventListener('message', event => {
   const sourceURL = event.source?.url ? new URL(event.source.url) : null;
-  if (!sourceURL || sourceURL.origin !== self.location.origin || !sourceURL.pathname.startsWith('/console/')) return;
+  // Keep messages same-origin and inside the Console entry family. The exact
+  // legacy alias is accepted because login returns to /console before the
+  // existing redirect canonicalizes it to /console/; do not widen SW scope.
+  if (!sourceURL || sourceURL.origin !== self.location.origin ||
+      !(sourceURL.pathname === '/console' || sourceURL.pathname.startsWith('/console/'))) return;
   if (event.data?.type === 'PWA_GET_VERSION') {
     event.ports?.[0]?.postMessage({type:'PWA_VERSION', version:CACHE_NAME});
   }
   if (event.data?.type === 'PWA_ACTIVATE_AFTER_CONFIRM') {
     event.waitUntil((async () => {
-      const clients = await self.clients.matchAll({type:'window', includeUncontrolled:true});
+      const allWindows = await self.clients.matchAll({type:'window', includeUncontrolled:true});
+      // The Console top-level client recursively inspects every child frame.
+      // Asking nested WindowClients again would make renderer frames without
+      // this client script time out and prevent activation forever.
+      const clients = allWindows.filter(client => client.frameType !== 'nested');
       const checks = await Promise.all(clients.map(askClientIfSafe));
       const safe = checks.length > 0 && checks.every(Boolean);
       if (safe) await self.skipWaiting();

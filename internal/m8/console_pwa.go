@@ -104,7 +104,7 @@ func addConsolePWAMetadata(page string) string {
 	if i := indexAfterHeadStart(page); i >= 0 {
 		page = page[:i] + head + page[i:]
 	}
-	return page + `<aside id="pwaInstallHelp" hidden>可从浏览器菜单添加到主屏幕。iOS Safari：分享 → 添加到主屏幕</aside><button id="pwaInstall" type="button" hidden>安装应用</button><button id="pwaUpdate" type="button" hidden>更新应用</button><style>@media(display-mode:standalone){#pwaInstall,#pwaInstallHelp{display:none!important}}</style><script src="/console/pwa/client.js" defer></script>`
+	return page + `<aside id="pwaControls" aria-label="应用安装与更新"><div id="pwaInstallHelp" hidden>可从浏览器菜单添加到主屏幕。iOS Safari：分享 → 添加到主屏幕</div><button id="pwaInstall" type="button" hidden>安装应用</button><button id="pwaUpdate" type="button" hidden>更新应用</button></aside><style>#pwaControls{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483000;display:flex;align-items:center;gap:8px;max-width:min(92vw,480px);font:14px/1.4 system-ui,sans-serif}#pwaControls[hidden],#pwaControls [hidden]{display:none!important}#pwaControls button,#pwaControls #pwaInstallHelp{padding:8px 12px;border:1px solid #8aa2b8;border-radius:8px;background:#fff;color:#17324d;box-shadow:0 2px 10px #0002}#pwaControls #pwaInstallHelp{max-width:280px}@media(display-mode:standalone){#pwaInstall,#pwaInstallHelp{display:none!important}}</style><script src="/console/pwa/client.js" defer></script>`
 }
 
 func indexAfterHeadStart(page string) int {

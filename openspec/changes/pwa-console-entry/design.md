@@ -11,3 +11,9 @@ Service Worker 固定在 `/console/pwa/sw.js`，作用域 `/console/`；仅安�
 正常更新不自动 `skipWaiting` 或 `clients.claim`。页面首次加载及每 15 分钟至多一次调用 `registration.update()`；新版本显示用户提示。用户确认后，当前页与同源受控窗口通过 MessageChannel 检查未提交表单/写操作，任一不安全则拒绝更新；全部确认后才向 waiting worker 发 `SKIP_WAITING`。controllerchange 每个页面最多 reload 一次。退役包沿用固定 SW URL，以专用脚本清理自身缓存并注销；回退保持旧 Hub/Console 登录行为与无迁移语义，不能撤销已离线设备上的旧 worker，等待其联网检查。
 
 登录和 Console HTML 加 manifest/icon links 与外部脚本；仅增加同源 manifest/worker 所需 CSP directive，不扩大脚本或连接来源。新静态响应声明 no-cookie 与安全头，HTML、登录和 API 响应保持 no-store。标准 handler/认证包装器不改变其授权边界。
+## REWORK-1 review notes
+
+- Update safety is aggregated by the Console top-level document across every descendant iframe. Inaccessible, not-yet-monitored, or cross-origin frames reject activation; same-origin frame drafts and pending fetch/XHR writes are inspected.
+- PWA controls are fixed-position and out of the Console body grid flow.
+- The exact legacy `/console` document path may send same-origin cleanup/version messages. The service-worker scope remains `/console/`; other paths remain rejected.
+- WebKit's retired-worker behavior may discard another application's cache response even with no `caches.delete` call. This is an engine compatibility boundary, not a PWA-003 cache-write behavior; the WebKit PWA-S006 cell is “engine boundary, recheck at real-device acceptance.”

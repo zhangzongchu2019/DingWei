@@ -3,6 +3,8 @@
   const SW = '/console/pwa/sw.js';
   let installEvent = null;
   let pendingWrites = 0;
+  const frameSafety = new WeakMap();
+  const frameStateKey = Symbol.for('dw.pwa.frameSafety');
   const nativeFetch = window.fetch.bind(window);
   window.fetch = (input, init) => {
     const method = String(init?.method || (input instanceof Request ? input.method : 'GET')).toUpperCase();
@@ -16,6 +18,92 @@
     channel.port1.onmessage = event => { clearTimeout(timer); channel.port1.close(); resolve(event.data); };
     worker.postMessage(data, [channel.port2]);
   });
+  const hasUnsaved = doc => {
+    try {
+      return Array.from(doc.querySelectorAll('input,textarea,select,[contenteditable]:not([contenteditable="false"])')).some(el => {
+        if (el.disabled) return false;
+        if (el.matches('input[type="checkbox"],input[type="radio"]')) return el.checked !== el.defaultChecked;
+        if (el instanceof doc.defaultView.HTMLSelectElement) return Array.from(el.options).some(option => option.selected !== option.defaultSelected);
+        if (el.isContentEditable) return el.dataset.pwaInitialText !== el.textContent;
+        return el.value !== (el.defaultValue || '');
+      });
+    } catch (_) { return true; }
+  };
+  const monitorFrame = frame => {
+    try {
+      const child = frame.contentWindow;
+      if (!child || child.location.origin !== location.origin || !child.document || child.document.readyState === 'loading') return false;
+      const existing = frameSafety.get(child);
+      if (existing?.document === child.document) return true;
+      const state = {document:child.document, pendingWrites:0};
+      frameSafety.set(child,state);
+      try { Object.defineProperty(child,frameStateKey,{value:state,configurable:true}); } catch (_) { return false; }
+      const originalFetch = child.fetch.bind(child);
+      child.fetch = (input,init) => {
+        const method = String(init?.method || (input instanceof child.Request ? input.method : 'GET')).toUpperCase();
+        if (method === 'GET' || method === 'HEAD') return originalFetch(input,init);
+        state.pendingWrites++;
+        return originalFetch(input,init).finally(() => { state.pendingWrites = Math.max(0,state.pendingWrites-1); });
+      };
+      const XHR = child.XMLHttpRequest;
+      const originalSend = XHR.prototype.send;
+      XHR.prototype.send = function(...args) {
+        const method = String(this.__dwPwaMethod || 'GET').toUpperCase();
+        if (method === 'GET' || method === 'HEAD') return originalSend.apply(this,args);
+        state.pendingWrites++;
+        this.addEventListener('loadend',() => { state.pendingWrites = Math.max(0,state.pendingWrites-1); },{once:true});
+        try { return originalSend.apply(this,args); }
+        catch (error) { state.pendingWrites = Math.max(0,state.pendingWrites-1); throw error; }
+      };
+      const originalOpen = XHR.prototype.open;
+      XHR.prototype.open = function(method,...args) { this.__dwPwaMethod = method; return originalOpen.call(this,method,...args); };
+      const originalBeacon = child.navigator.sendBeacon?.bind(child.navigator);
+      if (originalBeacon) Object.defineProperty(child.navigator,'sendBeacon',{configurable:true,value:(...args)=>{
+        state.pendingWrites++;
+        let accepted = false;
+        try { accepted = originalBeacon(...args); return accepted; }
+        finally { setTimeout(() => { state.pendingWrites = Math.max(0,state.pendingWrites-1); },accepted ? 1000 : 0); }
+      }});
+      for (const editable of child.document.querySelectorAll('[contenteditable]:not([contenteditable="false"])')) {
+        if (!('pwaInitialText' in editable.dataset)) editable.dataset.pwaInitialText = editable.textContent;
+      }
+      child.document.addEventListener('focusin',event => {
+        const el = event.target;
+        if (el?.isContentEditable && !('pwaInitialText' in el.dataset)) el.dataset.pwaInitialText = el.textContent;
+      },true);
+      return true;
+    } catch (_) { return false; }
+  };
+  const allFramesSafe = (doc, seen = new Set()) => {
+    try {
+      for (const frame of doc.querySelectorAll('iframe')) {
+        const child = frame.contentWindow;
+        if (!frame.isConnected || !child || seen.has(child) || !monitorFrame(frame)) return false;
+        seen.add(child);
+        const state = frameSafety.get(child);
+        const frameDirty = hasUnsaved(child.document);
+        const nestedSafe = allFramesSafe(child.document,seen);
+        if (!state || state.document !== child.document || state.pendingWrites !== 0 || frameDirty || !nestedSafe) return false;
+      }
+      return true;
+    } catch (_) { return false; }
+  };
+  const watchFrames = doc => {
+    const attach = frame => {
+      if (frame.tagName !== 'IFRAME') return;
+      frame.addEventListener('load',() => monitorFrame(frame));
+      monitorFrame(frame);
+    };
+    doc.querySelectorAll('iframe').forEach(attach);
+    new MutationObserver(records => records.forEach(record => {
+      record.addedNodes.forEach(node => {
+        if (node.nodeType !== 1) return;
+        if (node.tagName === 'IFRAME') attach(node);
+        node.querySelectorAll?.('iframe').forEach(attach);
+      });
+    })).observe(doc.documentElement,{childList:true,subtree:true});
+  };
+  watchFrames(document);
   window.dwPwaPurgePrivateCache = async () => {
     const registration = await navigator.serviceWorker?.getRegistration('/console/');
     const worker = registration?.active || registration?.waiting || registration?.installing;
@@ -65,8 +153,9 @@
   }).catch(() => {});
   navigator.serviceWorker.addEventListener('message', event => {
     if (event.data?.type !== 'PWA_UPDATE_SAFETY_CHECK') return;
-    const hasUnsaved = Array.from(document.querySelectorAll('input,textarea,select')).some(el => !el.disabled && el.value !== (el.defaultValue || ''));
-    event.ports?.[0]?.postMessage({type:'PWA_UPDATE_SAFETY', safe:!hasUnsaved && pendingWrites === 0});
+    const pageClean = !hasUnsaved(document), framesClean = allFramesSafe(document);
+    const safe = pageClean && pendingWrites === 0 && framesClean;
+    event.ports?.[0]?.postMessage({type:'PWA_UPDATE_SAFETY', safe});
   });
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault(); installEvent = event;
