@@ -5796,10 +5796,10 @@
       await Promise.race([streamOpen, new Promise(resolve => setTimeout(resolve, 2100))]);
       initialHistoryStreamOpen = null;
       const historyStartedAt = performance.now();
-      await loadSessionHistory();
+      const initialHistoryLoaded = await loadSessionHistory();
       await refreshStatus();
       startViewRefresh();
-      void fillInitialHistory(historyStartedAt);
+      if (initialHistoryLoaded) void fillInitialHistory(historyStartedAt);
     }
 
     function clearStreamConnectTimer() {
