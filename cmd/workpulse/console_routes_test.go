@@ -105,7 +105,12 @@ var r10ConsoleRoutes = map[string]bool{
 var newPlatformOptionalExempt = map[string]string{
 	// registerNewPlatformLoginPage 只在 Hub 带有登录页实现（tosonnet50ts/g3-enroll-client 合入）时注册；
 	// 登录页本身必须不认人，否则未登录的人永远到不了登录页。
-	"GET /console/login": "登录页本身（公开页）；仅在页面件合入后注册",
+	"GET /console/login":                    "登录页本身（公开页）；仅在页面件合入后注册",
+	"GET /console/pwa/manifest.webmanifest": "固定身份的公开 PWA manifest，不含用户状态",
+	"GET /console/pwa/sw.js":                "公开 Service Worker 程序；不授予业务访问",
+	"GET /console/pwa/retire-sw.js":         "运维回退载荷；只清理自身缓存并注销",
+	"GET /console/pwa/client.js":            "公开安装与更新脚本；不含会话数据",
+	"GET /console/pwa/assets/{asset}":       "SHA 固定的公开图标与通用离线说明",
 }
 
 // 新平台全路由扫描：路由取自 wireNewPlatform 与 registerConsoleRoutes 的【真实注册】（与 run 同一份），
@@ -151,6 +156,11 @@ func TestNewPlatformRouteSweep(t *testing.T) {
 		b := make([]byte, 200)
 		n, _ := res.Body.Read(b)
 		return res.StatusCode, res.Header.Get("Location"), strings.TrimSpace(string(b[:n]))
+	}
+	for _, token := range []string{"", "tok-must"} {
+		if status, location, _ := do("GET", "/console/pwa-unknown", token, "text/html,application/xhtml+xml"); status != http.StatusNotFound || location != "" {
+			t.Errorf("unknown Console subpath token=%q: status=%d location=%q, want 404 without redirect", token, status, location)
+		}
 	}
 
 	seen := map[string]bool{}
@@ -240,6 +250,8 @@ func TestNewPlatformRouteSweep(t *testing.T) {
 			continue
 		}
 		path := p[strings.Index(p, " ")+1:]
+		path = strings.ReplaceAll(path, "{$}", "")
+		path = strings.Replace(path, "{asset}", "icon-192-bb34012aa73c5a11.png", 1)
 		if st, loc, _ := do("GET", path, "", "text/html,application/xhtml+xml"); st != 200 {
 			t.Errorf("optional public route %s: %d loc=%q, want 200 without a session", p, st, loc)
 		}
@@ -271,6 +283,7 @@ func TestNewPlatformRouteSweep(t *testing.T) {
 		if i := strings.Index(k, " "); i > 0 {
 			methods, path = []string{k[:i]}, k[i+1:]
 		}
+		path = strings.ReplaceAll(path, "{$}", "")
 		concrete := param.ReplaceAllString(path, "x")
 		for _, method := range methods {
 			for _, accept := range []string{"application/json", "text/html,application/xhtml+xml"} {

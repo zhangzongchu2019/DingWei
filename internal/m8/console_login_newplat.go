@@ -1,6 +1,7 @@
 package m8
 
 import "net/http"
+import "fmt"
 
 // 新平台（G3/N3，第一期）的 console 登录页。
 //
@@ -23,7 +24,8 @@ func (h *Hub) HandleNewPlatformLoginPage(w http.ResponseWriter, r *http.Request)
 	w.Header().Set("Cache-Control", "no-store")
 	w.Header().Set("Referrer-Policy", "no-referrer")
 	w.Header().Set("X-Frame-Options", "DENY")
-	_, _ = w.Write([]byte(newPlatformLoginPageHTML))
+	setConsolePWAHeaders(w)
+	_, _ = fmt.Fprint(w, addConsolePWAMetadata(newPlatformLoginPageHTML))
 }
 
 const newPlatformLoginPageHTML = `<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>登录 DingWei</title>
@@ -93,7 +95,7 @@ async function post(path,body){
     return {ok:r.ok,status:r.status,data:data||{},text:r.ok?'':errText(r.status,data)};
   }catch(e){return {ok:false,status:0,data:{},text:'请求失败，请检查网络后重试'};}
 }
-function enter(){var state=new URLSearchParams(location.search).get('clarification_state')||'';location.assign(/^[a-f0-9]{64}$/.test(state)?'/console/clarification-return?state='+encodeURIComponent(state):'/console');}
+async function enter(){if(window.dwPwaPurgePrivateCache)await window.dwPwaPurgePrivateCache();var state=new URLSearchParams(location.search).get('clarification_state')||'';location.assign(/^[a-f0-9]{64}$/.test(state)?'/console/clarification-return?state='+encodeURIComponent(state):'/console');}
 function showChange(prefillOld){
   $('pwSection').hidden=true;$('fsSection').hidden=true;$('changeSection').hidden=false;
   $('chOld').value=prefillOld||'';

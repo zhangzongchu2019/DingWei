@@ -38,6 +38,7 @@ SUITES = (
     ("trusted_origins_file_flow", "node", ROOT / "view-service/trusted-origins-file-flow-regression.js"),
     ("console_browser", "node", ROOT / "view-service/console-browser-regression.js"),
     ("console_mobile", "node", ROOT / "view-service/console-mobile-regression.js"),
+    ("console_pwa", "node", ROOT / "view-service/console-pwa-regression.js"),
     ("console_quota", "node", ROOT / "view-service/console-quota-regression.js"),
     ("console_platform_admin", "node", ROOT / "view-service/console-platform-admin-regression.js"),
     ("console_task_board", "node", ROOT / "view-service/console-task-board-regression.js"),
@@ -218,6 +219,30 @@ def probe_environment(env: dict[str, str]) -> None:
             detail = (probed.stdout or "").strip().splitlines()
             suffix = f": {detail[-1]}" if detail else ""
             raise EnvironmentUnavailable(f"cannot launch Playwright {label}{suffix}")
+
+    # The PWA contract explicitly requires a second engine. Probe WebKit before
+    # running any browser assertions so absent binaries or host libraries are
+    # classified as environment-unavailable (rc=3), never as a product red.
+    webkit_probe = run(
+        [
+            "node",
+            "-e",
+            "const {webkit}=require('playwright');"
+            "webkit.launch().then(b=>b.close()).then(()=>process.exit(0))"
+            ".catch(e=>{console.error(e.message);process.exit(1)})",
+        ],
+        env=env,
+        capture=True,
+    )
+    if webkit_probe.returncode != 0:
+        webkit_output = webkit_probe.stdout or ""
+        missing_libraries = re.findall(r"║\s*(lib[^\s║]+)\s*║", webkit_output)
+        if missing_libraries:
+            suffix = "; missing libraries: " + ", ".join(missing_libraries)
+        else:
+            detail = webkit_output.strip().splitlines()
+            suffix = f": {detail[-1]}" if detail else ""
+        raise EnvironmentUnavailable(f"PWA WebKit launch probe failed{suffix}")
 
 
 def free_port() -> int:

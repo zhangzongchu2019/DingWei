@@ -263,6 +263,7 @@ func (h *Hub) RequireConsoleAgent(permission string, next http.HandlerFunc) http
 func (h *Hub) HandleConsolePage(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("Cache-Control", "no-store")
+	setConsolePWAHeaders(w)
 	page := strings.NewReplacer(
 		"{{FEATURE_NEWPLAT_NAME_CHECK}}", strconv.FormatBool(h.Identity != nil),
 		"{{FEATURE_TEMP_GROUPS}}", strconv.FormatBool(h.TempGroups != nil),
@@ -277,6 +278,7 @@ func (h *Hub) HandleConsolePage(w http.ResponseWriter, r *http.Request) {
 	if h.Onboarding != nil {
 		page += "<script>" + consoleHelperUpdatesJS + "</script>"
 	}
+	page = addConsolePWAMetadata(page)
 	fmt.Fprint(w, page)
 }
 
@@ -964,7 +966,7 @@ var FEATURE_SELFHOST_REVIEW=true;    // 第一版入网批准走这块(业主实
 })();
 (function(){var b=document.getElementById('logoutBtn');if(!b)return;b.onclick=async function(){
   b.disabled=true;
-  try{var r=await fetch('/console/logout',{method:'POST'});if(r.ok||r.status===401){location.assign('/console/login');return;}}catch(_){}
+  try{var r=await fetch('/console/logout',{method:'POST'});if(r.ok||r.status===401){if(window.dwPwaPurgePrivateCache)await window.dwPwaPurgePrivateCache();location.assign('/console/login');return;}}catch(_){}
   b.disabled=false;var st=document.getElementById('platform-status');if(st)st.textContent='退出失败,请重试';
 };})();
 var FEATURE_HOSTED='{{FEATURE_HOSTED}}'==='true'; // 服务端按托管路由是否实际注册注入；源码夹具默认 false，页面不得探测 404 猜开关
