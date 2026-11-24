@@ -17,3 +17,10 @@ Service Worker 固定在 `/console/pwa/sw.js`，作用域 `/console/`；仅安�
 - PWA controls are fixed-position and out of the Console body grid flow.
 - The exact legacy `/console` document path may send same-origin cleanup/version messages. The service-worker scope remains `/console/`; other paths remain rejected.
 - WebKit's retired-worker behavior may discard another application's cache response even with no `caches.delete` call. This is an engine compatibility boundary, not a PWA-003 cache-write behavior; the WebKit PWA-S006 cell is “engine boundary, recheck at real-device acceptance.”
+
+## REWORK-2 review notes
+
+- Console PWA controls are placed in the existing `.console-toprow` toolbar and remain in normal flow; they no longer use fixed positioning over the renderer interaction area. The fixed-position fallback applies only to pages without that toolbar.
+- Renderer documents call the parent-provided frame monitor from an inline `<head>` bootstrap before renderer scripts run. A frame with no current, ready monitor makes update activation fail closed.
+- An accepted `sendBeacon` remains pending because browser acceptance does not prove server completion. It clears only when its document is replaced or closed; normal monitored fetch/XHR completion behavior is unchanged.
+- The WebKit iframe contract waits for the expected renderer-frame URL, complete document state, and draft element rather than accepting initial `about:blank` as complete. Business assertions are unchanged.

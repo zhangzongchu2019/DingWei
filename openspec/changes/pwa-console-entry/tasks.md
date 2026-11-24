@@ -25,3 +25,13 @@
 - [x] O1 WebKit retired-worker side-app CacheStorage loss documented as engine boundary; S006 WebKit cell directs real-device recheck.
 
 Commits: product `50526914`; tests `8438344b`; rework report and raw gate evidence are under `docs/reviews/togpt60lunazzc-pwa-impl-20261124/`.
+
+## REWORK-2 (2026-11-24)
+
+- [x] R2 install frame write monitoring before renderer scripts; missing/stale monitoring fails closed; accepted sendBeacon remains pending without a server completion signal. Both narrow mutants are red at their business assertions and the restored implementation passes.
+- [x] R3 move Console PWA controls into the existing toolbar; PWA-only and renderer-hotfix overlay cases pass at desktop and 393px, with main height equal to the viewport and both renderer hit targets reachable.
+- [x] R4 wait for the expected renderer-frame URL, complete document, and draft element instead of initial about:blank; business assertions remain unchanged.
+- [x] Chromium PWA contract 44 assertions, console mobile 38/38, Go strict m8/cmd-workpulse, and OpenSpec strict collected; see `docs/reviews/togpt60lunazzc-pwa-impl-20261124/REWORK-2.md` and `evidence/rework-2/`.
+- [ ] Real-WebKit supplementary contract remains with coder56 because this host lacks the recorded WebKit libraries. Full browser runner also recorded the previously adjudicated load-sensitive `renderer_flood_stress` red without rerunning to overwrite it.
+
+Commits: REWORK-2 product/test `9f56cc77`; evidence and report will follow as an additive commit.
