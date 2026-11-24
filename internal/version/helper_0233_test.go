@@ -12,7 +12,7 @@ import (
 // A coherent rollback of all three version lines must not silently turn the
 // approved release back into the prior release.
 func TestR60ReleasePins(t *testing.T) {
-	const release = "0.2.3.40"
+	const release = "0.2.3.45"
 	root, err := os.ReadFile("../../VERSION")
 	if err != nil {
 		t.Fatal(err)
@@ -23,7 +23,7 @@ func TestR60ReleasePins(t *testing.T) {
 	}
 	m := regexp.MustCompile(`__version__\s*=\s*"([0-9.]+)"`).FindSubmatch(helper)
 	if strings.TrimSpace(string(root)) != release || Version != release || len(m) != 2 || string(m[1]) != release {
-		t.Fatal("0.2.3.40 r60 integration requires root/Go/helper pins; 0.2.3.39 r59 is the prior release")
+		t.Fatal("0.2.3.45 r64b integration requires root/Go/helper pins; 0.2.3.44 r64a is the prior release")
 	}
 	lock, err := os.ReadFile("../../tools/sessionhelper/requirements-runtime.lock")
 	if err != nil {

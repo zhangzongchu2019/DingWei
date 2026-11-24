@@ -5,8 +5,8 @@ import (
 	"testing"
 )
 
-// 固定 r64a 基线清单不从待测账本反推期望；本分支另有组长分配的
-// 0084。0083 属飞书 A，尚未并入本地基线，不能挪号或虚构该迁移。
+// 固定 r64a 基线清单不从待测账本反推期望；本集成按组长分配
+// 同时保留飞书 A 的 0083 与未知投递的 0084，不挪号、不漏项。
 func TestR63IntegratedMigrationInventory(t *testing.T) {
 	entries, err := migrationFS.ReadDir("migrations")
 	if err != nil {
