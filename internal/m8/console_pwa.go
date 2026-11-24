@@ -6,6 +6,7 @@ import (
 	"encoding/hex"
 	"net/http"
 	"path"
+	"strings"
 )
 
 //go:embed pwa-assets/*
@@ -101,10 +102,17 @@ func (h *Hub) HandleConsolePWAAsset(w http.ResponseWriter, r *http.Request) {
 
 func addConsolePWAMetadata(page string) string {
 	const head = `<link rel="manifest" href="/console/pwa/manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/console/pwa/assets/apple-touch-icon-832a6359cc127e8e.png"><meta name="theme-color" content="#1d4e79">`
+	controls := `<aside id="pwaControls" aria-label="应用安装与更新"><div id="pwaInstallHelp" hidden>可从浏览器菜单添加到主屏幕。iOS Safari：分享 → 添加到主屏幕</div><button id="pwaInstall" type="button" hidden>安装应用</button><button id="pwaUpdate" type="button" hidden>更新应用</button></aside>`
+	const toolbarMarker = `<div id=tabs></div></div><div id=panes>`
+	if strings.Contains(page, toolbarMarker) {
+		page = strings.Replace(page, toolbarMarker, `<div id=tabs></div>`+strings.Replace(controls, `id="pwaControls"`, `id="pwaControls" class="pwa-toolbar-controls"`, 1)+`</div><div id=panes>`, 1)
+	} else {
+		page += controls
+	}
 	if i := indexAfterHeadStart(page); i >= 0 {
 		page = page[:i] + head + page[i:]
 	}
-	return page + `<aside id="pwaControls" aria-label="应用安装与更新"><div id="pwaInstallHelp" hidden>可从浏览器菜单添加到主屏幕。iOS Safari：分享 → 添加到主屏幕</div><button id="pwaInstall" type="button" hidden>安装应用</button><button id="pwaUpdate" type="button" hidden>更新应用</button></aside><style>#pwaControls{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483000;display:flex;align-items:center;gap:8px;max-width:min(92vw,480px);font:14px/1.4 system-ui,sans-serif}#pwaControls[hidden],#pwaControls [hidden]{display:none!important}#pwaControls button,#pwaControls #pwaInstallHelp{padding:8px 12px;border:1px solid #8aa2b8;border-radius:8px;background:#fff;color:#17324d;box-shadow:0 2px 10px #0002}#pwaControls #pwaInstallHelp{max-width:280px}@media(display-mode:standalone){#pwaInstall,#pwaInstallHelp{display:none!important}}</style><script src="/console/pwa/client.js" defer></script>`
+	return page + `<style>#pwaControls{position:static;z-index:auto;display:flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;max-width:min(48vw,480px);font:14px/1.4 system-ui,sans-serif}#pwaControls[hidden],#pwaControls [hidden]{display:none!important}#pwaControls button,#pwaControls #pwaInstallHelp{flex:0 0 auto;padding:6px 9px;border:1px solid #8aa2b8;border-radius:8px;background:#fff;color:#17324d;box-shadow:0 2px 10px #0002}#pwaControls #pwaInstallHelp{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pwaControls:not(.pwa-toolbar-controls){position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483000}@media(max-width:768px){.console-toprow #pwaControls{gap:2px;max-width:46vw}.console-toprow #pwaControls button{padding:5px 6px;font-size:12px}.console-toprow #pwaControls #pwaInstallHelp{max-width:36vw;font-size:11px}}@media(display-mode:standalone){#pwaInstall,#pwaInstallHelp{display:none!important}}</style><script src="/console/pwa/client.js" defer></script>`
 }
 
 func indexAfterHeadStart(page string) int {

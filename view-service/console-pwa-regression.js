@@ -8,7 +8,7 @@ const { chromium, webkit } = require('playwright');
 const root = path.join(__dirname, '..');
 const assetRoot = path.join(root, 'internal/m8/pwa-assets');
 const mutate = process.argv.find(x => x.startsWith('--mutate='))?.slice(9) || '';
-const allowed = new Set(['', 'cache-authenticated-response', 'manifest-set-cookie', 'logout-no-clear', 'no-hash-check', 'query-cache-key', 'offline-http-error', 'install-skip-waiting', 'scope-widen', 'legacy-source-reject', 'ignore-child-frames']);
+const allowed = new Set(['', 'cache-authenticated-response', 'manifest-set-cookie', 'logout-no-clear', 'no-hash-check', 'query-cache-key', 'offline-http-error', 'install-skip-waiting', 'scope-widen', 'legacy-source-reject', 'ignore-child-frames', 'trust-unmonitored-frame', 'release-beacon-after-one-second']);
 assert(allowed.has(mutate), `unknown mutation ${mutate}`);
 const engine = process.argv.includes('--webkit') ? webkit : chromium;
 let sw = fs.readFileSync(path.join(assetRoot, 'sw.js'), 'utf8');
@@ -21,6 +21,8 @@ if (mutate === 'install-skip-waiting') sw = sw.replace("    await caches.delete(
 if (mutate === 'scope-widen') sw = sw.replace("    await caches.delete(CACHE_NAME);", "    await caches.delete(CACHE_NAME);"); // header mutant is applied in fixture below
 if (mutate === 'legacy-source-reject') sw = sw.replace("sourceURL.pathname === '/console' || sourceURL.pathname.startsWith('/console/')", "sourceURL.pathname.startsWith('/console/')");
 if (mutate === 'ignore-child-frames') client = client.replace('const safe = pageClean && pendingWrites === 0 && framesClean;', 'const safe = pageClean && pendingWrites === 0;');
+if (mutate === 'trust-unmonitored-frame') client = client.replace('const state = frameSafety.get(child);\n        const frameDirty', 'const state = frameSafety.get(child) || {document:child.document,pendingWrites:0,monitorReady:true};\n        const frameDirty').replace('if (!frame.isConnected || !child || seen.has(child) || !monitorFrame(frame)) return false;', 'if (!frame.isConnected || !child || seen.has(child)) return false; monitorFrame(frame);');
+if (mutate === 'release-beacon-after-one-second') client = client.replace('if (!accepted) state.pendingWrites = Math.max(0,state.pendingWrites-1);\n          // sendBeacon exposes queue acceptance only, never server completion.\n          // Keep accepted beacons pending until this document is replaced/closed.', 'if (!accepted) state.pendingWrites = Math.max(0,state.pendingWrites-1);\n          else setTimeout(() => { state.pendingWrites = Math.max(0,state.pendingWrites-1); },1000);');
 const manifest = {id:'/console/',name:'DingWei',short_name:'DingWei',start_url:'/console/',scope:'/console/',display:'standalone',lang:'zh-CN',theme_color:'#1d4e79',background_color:'#1d4e79',icons:[
   {src:'/console/pwa/assets/icon-192-bb34012aa73c5a11.png',sizes:'192x192',type:'image/png',purpose:'any'},
   {src:'/console/pwa/assets/icon-512-any-52facc9d108f6d34.png',sizes:'512x512',type:'image/png',purpose:'any'},
@@ -30,12 +32,14 @@ let failNetwork = false;
 let failNavigationWith500 = false;
 let failWrites = false;
 let successfulWriteCount = 0;
+const heldWriteResponses=[];
 const server = http.createServer((req,res) => {
   const url = new URL(req.url, 'http://localhost');
   if (url.pathname === '/console/pwa/manifest.webmanifest') { res.writeHead(200, {'Content-Type':'application/manifest+json; charset=utf-8','Cache-Control':'no-store', ...(mutate === 'manifest-set-cookie' ? {'Set-Cookie':'session=secret; HttpOnly'} : {})}); return res.end(JSON.stringify(manifest)); }
   if (url.pathname === '/console/pwa/sw.js') { res.writeHead(200, {'Content-Type':'text/javascript; charset=utf-8','Cache-Control':'no-cache','Service-Worker-Allowed':mutate === 'scope-widen' ? '/' : '/console/','X-Content-Type-Options':'nosniff'}); return res.end(sw); }
   if (url.pathname === '/console/pwa/client.js') { res.writeHead(200, {'Content-Type':'text/javascript; charset=utf-8','Cache-Control':'no-cache'}); return res.end(client); }
-  if (url.pathname === '/console/renderer-frame') { res.writeHead(200, {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}); return res.end('<!doctype html><textarea id="rendererDraft"></textarea>'); }
+  if (url.pathname === '/console/renderer-frame') { res.writeHead(200, {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}); return res.end('<!doctype html><head><script>(function(){try{for(var p=parent;p&&p!==window;p=p.parent){if(typeof p.__dwPwaMonitorFrame===\'function\'){p.__dwPwaMonitorFrame(window);return}if(p===p.parent)break}}catch(_){}})();</script></head><textarea id="rendererDraft"></textarea>'); }
+  if (url.pathname === '/console/nested-pre-monitor') { res.writeHead(200, {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}); return res.end('<!doctype html><script>window.__earlyWrite=fetch(\'/api/console/write-held\',{method:\'POST\',body:\'PRE_MONITOR_WRITE\'})</script>'); }
   const asset = path.basename(url.pathname);
   if (url.pathname.startsWith('/console/pwa/assets/') && fs.existsSync(path.join(assetRoot,asset))) { res.writeHead(200, {'Content-Type':mime(asset),'Cache-Control':'public, max-age=31536000, immutable','X-Content-Type-Options':'nosniff'}); if (mutate === 'no-hash-check' && asset.startsWith('icon-192-')) return res.end('CORRUPTED_ICON_BYTES'); return fs.createReadStream(path.join(assetRoot,asset)).pipe(res); }
   if (url.pathname === '/console/' || url.pathname === '/console' || url.pathname === '/console/login') {
@@ -48,6 +52,7 @@ const server = http.createServer((req,res) => {
   if (['/api/console/private','/api/console/history','/console/login/status','/view/agent/events'].includes(url.pathname)) { res.writeHead(200,{'Content-Type':url.pathname.endsWith('/events')?'text/event-stream':'application/json','Cache-Control':'no-store'}); return res.end(JSON.stringify({canary:url.pathname.includes('status')?'USER_A_LOGIN_CODE':'USER_A_PRIVATE_CANARY'})); }
   if (url.pathname === '/api/console/error') { res.writeHead(500,{'Content-Type':'text/plain'}); return res.end('SERVER_ERROR_MUST_SURVIVE'); }
   if (url.pathname === '/api/console/write-pending' && req.method === 'POST') { req.resume(); return setTimeout(() => { res.writeHead(204,{'Cache-Control':'no-store'}); res.end(); }, 400); }
+  if ((url.pathname === '/api/console/write-held' || url.pathname === '/api/console/beacon-held') && req.method === 'POST') { req.resume(); heldWriteResponses.push(res); return; }
   if (url.pathname === '/api/console/write' && req.method === 'POST') { req.resume(); if (failWrites) return req.socket.destroy(); successfulWriteCount++; res.writeHead(204,{'Cache-Control':'no-store'}); return res.end(); }
   if (url.pathname === '/console/logout' && req.method === 'POST') { res.writeHead(204,{'Cache-Control':'no-store','Set-Cookie':'session=; Max-Age=0'}); return res.end(); }
   res.writeHead(404); res.end('not found');
@@ -59,7 +64,7 @@ function check(cond,msg){assertionCount++;if(!cond)throw Error(msg)}
   const base=`http://localhost:${server.address().port}`;
   let browser;
   try {
-    browser=await engine.launch({headless:true});
+    browser=await engine.launch({headless:true,...(process.env.PW_CHANNEL?{channel:process.env.PW_CHANNEL}:{})});
     const context=await browser.newContext({viewport:{width:393,height:852},deviceScaleFactor:3});
     const page=await context.newPage();
     page.on('console',m=>{if(m.type()==='error')console.error('PAGE_CONSOLE',m.text())});
@@ -99,8 +104,8 @@ function check(cond,msg){assertionCount++;if(!cond)throw Error(msg)}
     check((await requestActivation()).activated===true,'all clean windows allow user-requested update');
     await secondPage.close();
     await page.evaluate(()=>{const frame=document.createElement('iframe');frame.id='renderer-frame';frame.src='/console/renderer-frame';document.body.append(frame)});
-    await page.waitForFunction(()=>document.getElementById('renderer-frame')?.contentDocument?.readyState==='complete');
-    const frameWindow=page.frames().find(frame=>frame.url().includes('/console/renderer-frame'));
+    await page.waitForFunction(()=>{const f=document.getElementById('renderer-frame');try{return f?.contentDocument?.location.pathname==='/console/renderer-frame'&&f.contentDocument.readyState==='complete'&&!!f.contentDocument.querySelector('#rendererDraft')}catch(_){return false}});
+    const frameWindow=page.frames().find(frame=>new URL(frame.url()).pathname==='/console/renderer-frame');
     await frameWindow.locator('#rendererDraft').fill('unsaved renderer draft');
     check(await updateSafety()===false,'dirty child renderer frame draft blocks update safety');
     check((await requestActivation()).activated===false,'dirty child renderer frame blocks activation');
@@ -113,6 +118,25 @@ function check(cond,msg){assertionCount++;if(!cond)throw Error(msg)}
     await frameWindow.evaluate(async()=>await window.__pwaPending);
     check(await updateSafety()===true,'clean child frame with no pending write permits update safety');
     await page.evaluate(()=>document.getElementById('renderer-frame').remove());
+    const waitHeld=async(count)=>{const end=Date.now()+3000;while(heldWriteResponses.length<count&&Date.now()<end)await new Promise(r=>setTimeout(r,10));return heldWriteResponses.length>=count};
+    await page.evaluate(()=>{const frame=document.createElement('iframe');frame.id='pre-monitor-frame';frame.src='/console/nested-pre-monitor';document.body.append(frame)});
+    check(await waitHeld(1),'nested pre-monitor write reached held server');
+    check(await updateSafety()===false,'unmonitored frame with a server-held write remains unsafe');
+    check((await requestActivation()).activated===false,'unmonitored frame cannot activate while prior write may be in flight');
+    const preMonitorResponse=heldWriteResponses.shift();preMonitorResponse.writeHead(204,{'Cache-Control':'no-store'});preMonitorResponse.end();
+    await page.evaluate(()=>document.getElementById('pre-monitor-frame').remove());
+    check(await updateSafety()===true,'removing unmonitored frame clears conservative unsafe state');
+    await page.evaluate(()=>{const frame=document.createElement('iframe');frame.id='beacon-frame';frame.src='/console/renderer-frame';document.body.append(frame)});
+    await page.waitForFunction(()=>{const f=document.getElementById('beacon-frame');try{return f?.contentDocument?.location.pathname==='/console/renderer-frame'&&f.contentDocument.readyState==='complete'&&!!f.contentDocument.querySelector('#rendererDraft')}catch(_){return false}});
+    const beaconFrame=page.frames().find(frame=>new URL(frame.url()).pathname==='/console/renderer-frame');
+    check(await beaconFrame.evaluate(()=>navigator.sendBeacon('/api/console/beacon-held','held-beacon')),'held beacon accepted by browser queue');
+    check(await waitHeld(1),'beacon reached held server');
+    check(await updateSafety()===false,'accepted beacon remains pending without server completion proof');
+    await new Promise(resolve=>setTimeout(resolve,1500));
+    check(await updateSafety()===false,'held beacon remains pending beyond the former fixed timer');
+    const beaconResponse=heldWriteResponses.shift();beaconResponse.writeHead(204,{'Cache-Control':'no-store'});beaconResponse.end();
+    await page.evaluate(()=>document.getElementById('beacon-frame').remove());
+    check(await updateSafety()===true,'closing beacon document clears conservative pending state');
     await page.evaluate(()=>{const input=document.createElement('input');input.id='unsaved-canary';input.defaultValue='';input.value='draft';document.body.append(input)});
     check(await updateSafety()===false,'unsaved draft blocks worker update');
     await page.evaluate(()=>document.getElementById('unsaved-canary').remove());

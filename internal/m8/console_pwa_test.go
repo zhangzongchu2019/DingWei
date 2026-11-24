@@ -52,7 +52,7 @@ func TestConsolePWAPublicArtifactsAndHeaders(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, marker := range []string{"allFramesSafe(document)", "child.location.origin !== location.origin", "state.pendingWrites !== 0"} {
+	for _, marker := range []string{"allFramesSafe(document)", "child.location.origin !== location.origin", "state.pendingWrites !== 0", "document.readyState !== 'loading'", "accepted beacons pending until this document is replaced/closed"} {
 		if !strings.Contains(string(clientText), marker) {
 			t.Errorf("PWA client safety/layout behavior missing %q", marker)
 		}
@@ -97,8 +97,14 @@ func TestConsolePWAPublicArtifactsAndHeaders(t *testing.T) {
 func TestConsolePWAMetadataDoesNotChangeLegacyPath(t *testing.T) {
 	page := `<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>x</title>`
 	got := addConsolePWAMetadata(page)
-	if !strings.HasPrefix(got, `<!doctype html>`) || !strings.Contains(got, `<link rel="manifest"`) || !strings.Contains(got, `apple-touch-icon`) || !strings.Contains(got, `/console/pwa/client.js`) || !strings.Contains(got, `iOS Safari：分享 → 添加到主屏幕`) || !strings.Contains(got, `#pwaControls{position:fixed`) {
+	if !strings.HasPrefix(got, `<!doctype html>`) || !strings.Contains(got, `<link rel="manifest"`) || !strings.Contains(got, `apple-touch-icon`) || !strings.Contains(got, `/console/pwa/client.js`) || !strings.Contains(got, `iOS Safari：分享 → 添加到主屏幕`) || !strings.Contains(got, `#pwaControls:not(.pwa-toolbar-controls){position:fixed`) {
 		t.Fatalf("PWA metadata/install help missing: %s", got)
+	}
+	toolbarPage := `<main><div class=console-toprow><button>menu</button><div id=tabs></div></div><div id=panes></div></main>`
+	toolbar := addConsolePWAMetadata(toolbarPage)
+	controlsAt, panesAt, controlsEnd := strings.Index(toolbar, `id="pwaControls" class="pwa-toolbar-controls"`), strings.Index(toolbar, `<div id=panes>`), strings.Index(toolbar, `</div><div id=panes>`)
+	if controlsAt < 0 || panesAt < 0 || controlsEnd < controlsAt || strings.Index(toolbar, `id=tabs`) > controlsAt {
+		t.Fatalf("PWA controls must be a toolbar child before the work pane: %s", toolbar)
 	}
 	if strings.Contains(addConsolePWAMetadata(`<html><title>x</title></html>`), `rel="manifest"`) {
 		t.Fatal("metadata injected without a safe head insertion point")

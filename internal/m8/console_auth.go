@@ -413,7 +413,8 @@ html[data-theme="dark"] .group-block-list{background:#1b2530}html[data-theme="da
    新增的抽屉按钮与遮罩在 PC 上 display:none ⇒ PC 视口外观零变化（浅色声明一条未动）。 */
 #navToggle{display:none}
 #navClose{display:none}
-.console-toprow{display:contents}
+.console-toprow{display:flex;align-items:center;min-width:0;gap:4px}
+#tabs{flex:1;min-width:0}
 #navMask{display:none}
 @media(max-width:768px){
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
