@@ -141,6 +141,11 @@ func ID() string {
 	return hex.EncodeToString(b[:])
 }
 func Digest(s string) string { h := sha256.Sum256([]byte(s)); return hex.EncodeToString(h[:]) }
+
+// OperationID keeps lookup and Decide on the same immutable domain key.
+func OperationID(scope Scope, inboundID string) string {
+	return Digest(scope.Bot + "\x00" + scope.App + "\x00" + scope.Tenant + "\x00" + inboundID)
+}
 func Signature(key []byte, scope Scope, sender, owner string, p Payload) string {
 	// Fixed struct field order and JSON escaping produce a single canonical wire.
 	raw, _ := json.Marshal(struct {

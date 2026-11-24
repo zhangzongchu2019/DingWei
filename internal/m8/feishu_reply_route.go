@@ -117,6 +117,21 @@ func (h *Hub) dispatchFeishuReply(ctx context.Context, msg model.Message, text s
 	if e != nil || u == nil || u.State != identity.UserActive {
 		return deny()
 	}
+	// Render before the operation HMAC and SQLite envelope. A pre-upgrade
+	// operation freezes its old body: only its exact old signature can select
+	// the legacy representation, never a transport/meta hint from a helper.
+	originalText := text
+	text = h.feishuReturnBody(msg, AgentKeyID(u.UserIDLC()), text)
+	old, readErr := c.Journal.GetOperation(ctx, feishureply.OperationID(s, r.MessageID))
+	if readErr != nil && !errors.Is(readErr, feishureply.ErrMissing) {
+		return deny()
+	}
+	if readErr == nil {
+		legacyMAC := feishureply.Signature(c.Key, s, msg.SenderOpenID, u.UserIDLC(), feishureply.Payload{Channel: msg.BotChannelID, ToID: r.ParentID, ToType: "reply", Text: originalText + "\x00" + r.ContentSHA})
+		if hmac.Equal([]byte(old.HMAC), []byte(legacyMAC)) {
+			text = originalText
+		}
+	}
 	mac := feishureply.Signature(c.Key, s, msg.SenderOpenID, u.UserIDLC(), feishureply.Payload{Channel: msg.BotChannelID, ToID: r.ParentID, ToType: "reply", Text: text + "\x00" + r.ContentSHA})
 	operation := feishureply.Operation{Scope: s, InboundID: r.MessageID, PrincipalLC: u.UserIDLC(), HMAC: mac, CreatedAt: created, Decision: "miss"}
 	in, e := c.Journal.Lookup(ctx, s, r.ParentID)

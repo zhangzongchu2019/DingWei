@@ -385,6 +385,7 @@ func (h *Hub) dispatchFeishuSticky(ctx context.Context, msg model.Message, text 
 		keyID := AgentKeyID(k.UserIDLC)
 		env := model.Envelope{ID: op.SourceEnvelopeID, To: sessionAddress(current.NameLC(), keyID), From: feishuAddress(feishuOpenIDFromAccount(sourceAccount(msg)), keyID, h.botName(msg.BotChannelID)), Body: body, TS: h.now().Unix(), Meta: map[string]any{"chat_type": string(msg.ChatType), "raw": msg.Content, "bot_channel_id": msg.BotChannelID, "reply_prefix": fmt.Sprintf("【%s】", current.NameLC()), "r14_target_agent_id": current.ID, "r14_principal_lc": k.UserIDLC}}
 		h.annotateSourceContext(ctx, env.Meta, msg)
+		h.addFeishuReturnAddress(msg, &env)
 		if e = h.RouteEnvelope(ctx, env); e != nil {
 			return refuse("该消息投递失败，请显式选择后重试", "route_rejected")
 		}

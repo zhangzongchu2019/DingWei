@@ -1484,8 +1484,9 @@ func parseAMRCandidatesDetailed(text, sourceSession string, maxTargets int) ([]a
 			continue
 		}
 		line := lines[i]
+		scanLine := amrLiteralScanLine(line)
 		for offset := 0; offset < len(line); {
-			rel := strings.IndexAny(line[offset:], "@#")
+			rel := strings.IndexAny(scanLine[offset:], "@#")
 			if rel < 0 {
 				break
 			}
@@ -1516,7 +1517,7 @@ func amrHasUnfencedTrigger(text string) bool {
 	lines := strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n")
 	fenced := pairedMarkdownFenceLines(lines)
 	for i, line := range lines {
-		if !fenced[i] && strings.ContainsAny(line, "@#") {
+		if !fenced[i] && strings.ContainsAny(amrLiteralScanLine(line), "@#") {
 			return true
 		}
 	}
