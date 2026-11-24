@@ -81,6 +81,8 @@ Runner routing/environment selftests both passed (rc=0). WebKit's exact launch o
 
 ## Final coordinates
 
-Product commit, test-only commit, docs/evidence commit, final tip/tree, the ordinary-push `ls-remote` line, evidence SHA256SUMS, and send.py receipt are appended after committing and verifying the remote.
-
 Product implementation commit: `5052691452fb482d5c05288d21857398d6321715` (tree `5d9f31a06694a336bf7d565c9da97e884f7830b0`). Test-only commit: `8438344b54e7ac13f49e07ecc9f0dfe49966c20e` (tree `078b9fc3d6b4f8e3d54491f32bb44343d479e188`). The full browser receipt is deliberately retained with its original recorded HEAD; it ran against that HEAD plus the REWORK-1 working-tree changes that are now in these commits.
+
+Evidence checkpoint `f82eefaf8b40f2d9c7ea4dbb83c5fff152896007` (tree `4288f285765c62ad72e6bb2d7f3655ba97559fc9`) was pushed and verified. Its exact `ls-remote` line was `f82eefaf8b40f2d9c7ea4dbb83c5fff152896007\trefs/heads/togpt60lunazzc/pwa-impl-20261124`. This final receipt note is a docs-only append on that checkpoint; the current final tip/tree and its `ls-remote` line are in the handoff message.
+
+send.py helper receipt for the handoff: `{"request_id": "99b5826f0abe4bf7a2e6d6b13de73e07", "source_message_id": "e2f0ee069a864c60928726d7c7a3f296", "to": "opus50tc2k.zzc", "phase": "local_queued", "accepted_by": "local_helper", "outcome": "accepted", "reason": "", "retryable": false, "status_ref": "99b5826f0abe4bf7a2e6d6b13de73e07", "attempts": 0}`. The helper accepted it into its local queue; that receipt is not a Hub delivery confirmation.
