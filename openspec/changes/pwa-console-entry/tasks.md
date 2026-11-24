@@ -12,4 +12,4 @@
 
 ## 交接记录
 
-2026-11-24 togpt60lunazzc：PWA-001～007 实现，OpenSpec strict 61/0；Go strict 门已收结果（见交件 REPORT 与证据）。PWA Chromium canary 与 8 刀正在最终复核。完整浏览器 runner 的 Chromium 探针通过，但 WebKit 26.0 启动预检 rc3，宿主缺动态库；已报组长请求替代 runner。故 T-05 WebKit 与 T-07 全浏览器门仍未完成，不能报全门 PASS。T-08 已按具名人工 SKIP 登记；图标品牌待业主确认。未部署、不推 main。
+2026-11-24 togpt60lunazzc：PWA-001～007 实现，OpenSpec strict 61/0；Go strict 门已收结果（见交件 REPORT 与证据）。PWA Chromium canary 与 8 刀通过。完整浏览器 runner 的 Chromium 探针通过，但 WebKit 启动预检 rc3，宿主缺动态库；本地保留 WebKit 用例和具名 SKIP。组长已指定 coder56 在其环境补跑全部 PWA WebKit 格作为复核的一部分。故 T-05 WebKit 与 T-07 全浏览器门尚待该补跑，不报全门 PASS。T-08 已按具名人工 SKIP 登记；图标品牌待业主确认。未部署、不推 main。

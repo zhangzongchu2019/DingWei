@@ -70,6 +70,6 @@ Source: final strict JSONL run of `HUB_TEST_PG_STRICT=1 TMPDIR=/tmp/pwa-tmp go t
 
 | Case | Condition |
 |---|---|
-| PWA Chromium/WebKit dual-engine gate | WebKit 26.0 launch is environment-unavailable on this host due missing dynamic libraries; see `WEBKIT-ENVIRONMENT.txt`. |
+| PWA Chromium/WebKit dual-engine gate | WebKit launch is environment-unavailable on this host due missing dynamic libraries; coder56 is assigned to run all PWA WebKit cases during independent review; see `WEBKIT-ENVIRONMENT.txt`. |
 | PWA iOS Safari installation/cold start and login/logout revocation | Physical iOS device and owner acceptance pending. |
 | PWA Android Chrome installation/cold start and login/logout revocation | Physical Android device and owner acceptance pending. |
