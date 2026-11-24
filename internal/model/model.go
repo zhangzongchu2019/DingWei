@@ -126,6 +126,7 @@ type FeishuReplyMetadata struct {
 type SessionDelivery struct {
 	SubRoute        *subagent.DeliveryRoute // Hub-only, persisted atomically with the delivery.
 	SourceAgentID   string                  // Hub-attested stable root identity of an authenticated session sender.
+	TargetAgentID   string                  // Hub-resolved stable identity of the destination at durable enqueue time.
 	ID              string
 	KeyID           string
 	SessionName     string

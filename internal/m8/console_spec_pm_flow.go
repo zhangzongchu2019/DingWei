@@ -237,7 +237,9 @@ func (h *Hub) HandlePMSpecAssistAction(w http.ResponseWriter, r *http.Request) {
 				return err
 			}
 			env := model.Envelope{ID: requestID, From: sessionAddress(systemAddressName, a.KeyID), To: sessionAddress(a.SessionName, a.KeyID), TS: h.now().Unix(), Body: string(raw), Meta: map[string]any{"type": "console_spec_pm_assist_request", "spec_review_type": "console_spec_pm_assist_request", "system": true, "no_mirror": true, "request_id": requestID, "reply_policy": "no_reply"}}
-			if err = h.RouteEnvelope(context.WithValue(r.Context(), specAgentDispatchContextKey{}, true), env); err != nil {
+			routeCtx := context.WithValue(r.Context(), specAgentDispatchContextKey{}, true)
+			routeCtx = context.WithValue(routeCtx, durableTargetIdentityContextKey{}, a.ID)
+			if err = h.RouteEnvelope(routeCtx, env); err != nil {
 				_ = repo.FailPMSpecAssist(r.Context(), requestID, "dispatch failed", h.now())
 				return err
 			}

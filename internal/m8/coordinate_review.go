@@ -307,7 +307,12 @@ func (h *Hub) sendCoordinateReview(ctx context.Context, r cr.Record, current cr.
 		return cr.ErrUnavailable
 	}
 	env := model.Envelope{ID: id, From: sessionAddress(systemAddressName, key), To: route, Body: string(body), Meta: map[string]any{"system": true, "no_mirror": true, "reply_policy": "no_reply", "coordinate_review_type": "coordinate_review_request", "coordinate_review_event": event, "request_id": r.ID}}
-	return h.RouteEnvelope(context.WithValue(ctx, coordinateReviewDispatchKey{}, true), env)
+	routeCtx := context.WithValue(ctx, coordinateReviewDispatchKey{}, true)
+	// The authorization callback already resolved this stable identity. Carry it
+	// across routing so routeToSession does not re-enter the identity store while
+	// its authorization lock is held.
+	routeCtx = context.WithValue(routeCtx, durableTargetIdentityContextKey{}, r.AgentID)
+	return h.RouteEnvelope(routeCtx, env)
 }
 func (h *Hub) coordinateReviewDeliveryAllowed(ctx context.Context, c *sessionClient, env model.Envelope) bool {
 	if !h.coordinateReviewReady() {

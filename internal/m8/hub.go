@@ -4532,7 +4532,13 @@ func (h *Hub) routeToSession(ctx context.Context, keyID, sessionName string, env
 			h.unclaimEnvelope(subAgentClaimKey(env), sig)
 			return err
 		}
-		delivery := model.SessionDelivery{SubRoute: route, SourceAgentID: sourceAgentID, ID: deliveryID, KeyID: keyID, SessionName: sessionName, Envelope: string(payload), SourceMessageID: env.ID, SourceType: deliverySourceType(env), Provenance: provenanceJSON(env)}
+		targetAgentID, _ := ctx.Value(durableTargetIdentityContextKey{}).(string)
+		if targetAgentID == "" && h.Identity != nil {
+			if targetAgent, active := h.newPlatformAgentAt(ctx, keyID, sessionName); active && targetAgent.State == identity.AgentActive {
+				targetAgentID = targetAgent.ID
+			}
+		}
+		delivery := model.SessionDelivery{SubRoute: route, SourceAgentID: sourceAgentID, TargetAgentID: targetAgentID, ID: deliveryID, KeyID: keyID, SessionName: sessionName, Envelope: string(payload), SourceMessageID: env.ID, SourceType: deliverySourceType(env), Provenance: provenanceJSON(env)}
 		if capabilityPending {
 			delivery.State = capabilityPendingState
 			delivery.Provenance = capabilityPendingProvenance

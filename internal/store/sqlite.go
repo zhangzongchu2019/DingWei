@@ -2200,8 +2200,8 @@ func (s *SQLite) EnqueueSessionDelivery(ctx context.Context, d model.SessionDeli
 		executor = tx
 	}
 	_, err := executor.ExecContext(ctx, `INSERT OR IGNORE INTO session_delivery
-		(id,key_id,session_name,envelope_json,source_message_id,source_type,provenance,state,attempts,next_attempt_at,last_error,created_at,updated_at,source_agent_id)
-		VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, d.ID, d.KeyID, d.SessionName, d.Envelope, nullString(d.SourceMessageID), d.SourceType, nullString(d.Provenance), d.State, d.Attempts, d.NextAttemptAt.UTC().Format(time.RFC3339Nano), d.LastError, d.CreatedAt.UTC().Format(time.RFC3339Nano), d.CreatedAt.UTC().Format(time.RFC3339Nano), d.SourceAgentID)
+		(id,key_id,session_name,envelope_json,source_message_id,source_type,provenance,state,attempts,next_attempt_at,last_error,created_at,updated_at,source_agent_id,target_agent_id)
+		VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, d.ID, d.KeyID, d.SessionName, d.Envelope, nullString(d.SourceMessageID), d.SourceType, nullString(d.Provenance), d.State, d.Attempts, d.NextAttemptAt.UTC().Format(time.RFC3339Nano), d.LastError, d.CreatedAt.UTC().Format(time.RFC3339Nano), d.CreatedAt.UTC().Format(time.RFC3339Nano), d.SourceAgentID, nullString(d.TargetAgentID))
 	if err != nil || tx == nil {
 		return err
 	}
@@ -2222,8 +2222,8 @@ func scanSessionDelivery(row rowScanner) (*model.SessionDelivery, error) {
 	var provenance, lease, delivered, processed sql.NullString
 	var protocol, generation sql.NullInt64
 	var mode, injected, turnID, outcome sql.NullString
-	var sourceAgentID sql.NullString
-	if err := row.Scan(&d.ID, &d.KeyID, &d.SessionName, &d.Envelope, &d.SourceMessageID, &d.SourceType, &provenance, &d.State, &d.Attempts, &next, &lease, &d.LastError, &created, &delivered, &processed, &protocol, &mode, &generation, &injected, &turnID, &outcome, &sourceAgentID); err != nil {
+	var sourceAgentID, targetAgentID sql.NullString
+	if err := row.Scan(&d.ID, &d.KeyID, &d.SessionName, &d.Envelope, &d.SourceMessageID, &d.SourceType, &provenance, &d.State, &d.Attempts, &next, &lease, &d.LastError, &created, &delivered, &processed, &protocol, &mode, &generation, &injected, &turnID, &outcome, &sourceAgentID, &targetAgentID); err != nil {
 		if err == sql.ErrNoRows {
 			return nil, nil
 		}
@@ -2234,6 +2234,9 @@ func scanSessionDelivery(row rowScanner) (*model.SessionDelivery, error) {
 	}
 	if sourceAgentID.Valid {
 		d.SourceAgentID = sourceAgentID.String
+	}
+	if targetAgentID.Valid {
+		d.TargetAgentID = targetAgentID.String
 	}
 	d.NextAttemptAt, _ = time.Parse(time.RFC3339Nano, next)
 	d.CreatedAt, _ = time.Parse(time.RFC3339Nano, created)
@@ -2263,7 +2266,7 @@ func scanSessionDelivery(row rowScanner) (*model.SessionDelivery, error) {
 	return &d, nil
 }
 
-const sessionDeliveryColumns = `id,key_id,session_name,envelope_json,COALESCE(source_message_id,''),source_type,provenance,state,attempts,next_attempt_at,lease_until,COALESCE(last_error,''),created_at,delivered_at,processed_at,ack_protocol,processing_mode,ack_generation,injected_at,turn_id,turn_outcome,source_agent_id`
+const sessionDeliveryColumns = `id,key_id,session_name,envelope_json,COALESCE(source_message_id,''),source_type,provenance,state,attempts,next_attempt_at,lease_until,COALESCE(last_error,''),created_at,delivered_at,processed_at,ack_protocol,processing_mode,ack_generation,injected_at,turn_id,turn_outcome,source_agent_id,target_agent_id`
 
 const sessionDeliverySelect = `SELECT ` + sessionDeliveryColumns + ` FROM session_delivery`
 

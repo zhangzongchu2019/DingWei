@@ -20,7 +20,7 @@ Console 当前把不确定投递压成页面事件与含混文案，既无法代
 
 ## Impact
 
-影响 `internal/store`、`internal/m8`、`cmd/workpulse` 和 Console／View renderer 与浏览器回归。持久化变更仅用应用 SQLite；实际迁移编号在分配前不预占。未知与 admitted 诊断只读，不修改 helper ledger、session_delivery processed 或运行中投递。UI-007 不重做。
+影响 `internal/store`、`internal/m8`、`cmd/workpulse` 和 Console／View renderer 与浏览器回归。持久化变更仅用应用 SQLite，迁移号为组长分配的 0084；PG 仅在确需变更时使用 0120。未知与 admitted 诊断只读，不修改 helper ledger、session_delivery processed 或运行中投递。UI-007 不重做。
 
 ## 需求来源
 
@@ -36,4 +36,4 @@ Console 当前把不确定投递压成页面事件与含混文案，既无法代
 
 ## 待 PM 决策
 
-无新增产品决策。SQLite 迁移编号待组长按冻结设计统一分配；分配前不落迁移或持久写接口。归档／重投资格、三态全量口径、批次边界与文案风险遵守冻结设计原文。
+无新增产品决策。迁移编号按组长分配固定为 SQLite 0084；基线缺少已由飞书 A 占用的 0083，若连续性门拒绝跳号则记录原始读数，不改编号。归档／重投资格、三态全量口径、批次边界与文案风险遵守冻结设计原文。

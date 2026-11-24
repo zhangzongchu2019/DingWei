@@ -125,8 +125,28 @@ func (h *Hub) HandleUnknownDeliveryList(w http.ResponseWriter, r *http.Request) 
 		ActionReason    string `json:"action_reason"`
 	}
 	responseItems := make([]item, 0, len(items))
+	canAct := func(row store.SessionDeliveryUnknownReadRow) bool {
+		if !row.TimeValid || row.ProcessedAt != "" || row.TargetAgentID != "" && row.TargetAgentID != agentID {
+			return false
+		}
+		if row.LeaseUntil != "" {
+			lease, err := time.Parse(time.RFC3339Nano, row.LeaseUntil)
+			if err != nil || now.Before(lease) {
+				return false
+			}
+		}
+		return row.State == "admission_unknown" || row.State == "injected" || row.State == "delivered"
+	}
 	for _, row := range items {
-		responseItems = append(responseItems, item{ID: row.ID, SourceMessageID: row.SourceMessageID, State: row.State, CreatedAt: row.CreatedAt, UpdatedAt: row.UpdatedAt, TimeParseError: !row.TimeValid, SourceAgentID: row.SourceAgentID, AckProtocol: row.AckProtocol, ProcessingMode: row.ProcessingMode, AckGeneration: row.AckGeneration, InjectedAt: row.InjectedAt, TurnID: row.TurnID, TurnOutcome: row.TurnOutcome, ActionReason: "preview_required"})
+		eligible := canAct(row)
+		canRetry := eligible && row.State == "admission_unknown" && row.LastError == "model_admission_unknown" && row.AckProtocol == 2 && row.ProcessingMode == "driver" && row.SourceAgentID != ""
+		reason := "preview_required"
+		if !eligible {
+			reason = "identity_or_state_unproven"
+		} else if !canRetry {
+			reason = "archive_only_or_manual_review"
+		}
+		responseItems = append(responseItems, item{ID: row.ID, SourceMessageID: row.SourceMessageID, State: row.State, CreatedAt: row.CreatedAt, UpdatedAt: row.UpdatedAt, TimeParseError: !row.TimeValid, SourceAgentID: row.SourceAgentID, AckProtocol: row.AckProtocol, ProcessingMode: row.ProcessingMode, AckGeneration: row.AckGeneration, InjectedAt: row.InjectedAt, TurnID: row.TurnID, TurnOutcome: row.TurnOutcome, CanArchive: eligible, CanRetry: canRetry, ActionReason: reason})
 	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.Header().Set("Cache-Control", "no-store")

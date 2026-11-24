@@ -20,5 +20,5 @@
 
 - Go module 要求 `go 1.22`、`toolchain go1.22.2`；当前本机运行版本需在最终门记录中重新实取。
 - 浏览器回归使用临时 `NODE_PATH` 下的 Playwright，不修改仓库 package manifest；Chromium 下载到用户缓存。本机 WebKit 不能运行，按派单具名 SKIP。
-- 冻结设计要求应用 SQLite 增加持久 operation/result 与 original→retry 唯一关系，并明确迁移编号由组长分配。编号未分配时不得写 migration 或采用临时编号；归档、重投写入口依赖该决定。
+- 冻结设计要求应用 SQLite 增加持久 operation/result 与 original→retry 唯一关系。组长已分配应用 SQLite 迁移 `0084_unknown_delivery_operations.sql`；基线不含已被飞书 A 占用的 0083，若本地连续性门拒绝跳号，保留 0084 并记录原始门读数，集成时先并入飞书 A。PG 迁移仅在确有需要时用 0120，本实现目前不新增 PG migration。
 - helper 不在本变更修改范围；`scripts/run-build-tests.sh` 是最后完整门之一。

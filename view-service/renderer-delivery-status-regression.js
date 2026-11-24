@@ -4,21 +4,27 @@ const {finishRegression, launchChromium, regressionCollector, startRendererServe
 (async () => {
   const fixture = await startRendererServer();
   let browser;
-  const unknownRequests=[];
+  const unknownRequests=[],unknownOperationRequests=[],confirmPrompts=[];
   try {
     browser = await launchChromium();
     const page = await browser.newPage({viewport: {width: 1280, height: 900}});
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    await page.addInitScript(()=>{window.__unknownUxTestNow=Date.parse('2026-11-11T00:00:00Z');window.__viewUnknownUxNow=()=>window.__unknownUxTestNow;});
+    await page.addInitScript(()=>{window.__unknownUxTestNow=Date.parse('2026-11-11T00:00:00Z');window.__viewUnknownUxNow=()=>window.__unknownUxTestNow;window.confirm=m=>{window.__unknownConfirmPrompts.push(m);return true;};window.__unknownConfirmPrompts=[];});
     await page.route('**/status', r => r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({session:'local-fixture',state:'idle',readonly:false,can_write:true})}));
     await page.route('**/events', r => r.fulfill({status:200,contentType:'text/event-stream',body:''}));
     await page.route('**/admitted-reconciliation', r => r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({sampled_at:'2026-11-24T05:00:00Z',current_runtime:{connected:true,unresolved_admitted:[{delivery_id:'admitted-current',turn_id:'turn-current',admitted_age_seconds:1200,last_progress_at:'2026-11-24T04:40:00Z',missing_evidence:['terminal_turn_outcome'],state:'injected'}]},history:[{delivery_id:'admitted-history',turn_id:'turn-history',admitted_age_seconds:3000,last_progress_at:'2026-11-24T04:10:00Z',missing_evidence:[],state:'processed'}]})}));
     await page.route('**/unconfirmed-deliveries**', r => {
-      const cursor=new URL(r.request().url()).searchParams.get('cursor');
-      unknownRequests.push({cursor,state:new URL(r.request().url()).searchParams.get('state')||''});
+      const request=r.request(),url=new URL(request.url());
+      if(request.method()==='POST'){
+        const body=request.postDataJSON();unknownOperationRequests.push({path:url.pathname,body});
+        if(url.pathname.endsWith('/preview'))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({operation_id:'op-fixture',confirmation_token:'token-fixture',count:body.delivery_ids.length})});
+        return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({operation_id:'op-fixture',action:'retry',delivery_ids:body.delivery_ids||['snapshot-1'],retry_ids:['retry-fixture'],outcome:'committed'})});
+      }
+      const cursor=url.searchParams.get('cursor');
+      unknownRequests.push({cursor,state:url.searchParams.get('state')||''});
       const common={sampled_at:'2026-11-24T05:00:00Z',agent_id:'agent-fixture',total:2,counts:{admission_unknown:1,injected:1,delivered:0},filter_count:2,unparseable_time_count:0};
-      const page=cursor==='fixture-next'?{...common,items:[{id:'snapshot-2',state:'injected',created_at:'2026-11-24T04:00:00Z',updated_at:'2026-11-24T04:01:00Z',turn_id:'turn-2'}],next_cursor:''}:{...common,filter_count:new URL(r.request().url()).searchParams.get('state')==='admission_unknown'?1:2,items:[{id:'snapshot-1',state:'admission_unknown',created_at:'2026-11-24T03:00:00Z',updated_at:'2026-11-24T03:01:00Z'}],first_cursor:'fixture-first',next_cursor:cursor?'':'fixture-next'};
+      const page=cursor==='fixture-next'?{...common,items:[{id:'snapshot-2',state:'injected',created_at:'2026-11-24T04:00:00Z',updated_at:'2026-11-24T04:01:00Z',turn_id:'turn-2',can_archive:true,can_retry:false}],next_cursor:''}:{...common,filter_count:url.searchParams.get('state')==='admission_unknown'?1:2,items:[{id:'snapshot-1',state:'admission_unknown',created_at:'2026-11-24T03:00:00Z',updated_at:'2026-11-24T03:01:00Z',can_archive:true,can_retry:true}],snapshot_id:'snapshot-fixture',first_cursor:'fixture-first',next_cursor:cursor?'':'fixture-next'};
       return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(page)});
     });
     await page.goto(fixture.url + '?mock=1&unlocked=1', {waitUntil:'domcontentloaded'});
@@ -98,6 +104,38 @@ const {finishRegression, launchChromium, regressionCollector, startRendererServe
       assert.strictEqual(request.cursor,'fixture-first');
       assert.strictEqual(request.state,'admission_unknown');
       assert.ok((await page.locator('#inboxUnknownSnapshotList').innerText()).includes('snapshot-1'));
+    });
+    await checks.check('FIXED_PAGE_SELECTION_IS_NOT_GLOBAL_CLEAR',async()=>{
+      assert.ok((await page.locator('#inboxUnknownSelectionCount').innerText()).includes('仅当前页'));
+      assert.strictEqual(await page.locator('#inboxUnknownSnapshotActions button').count(),2);
+      assert.strictEqual(await page.locator('#inboxUnknownSnapshotList input[type=checkbox]').count(),1);
+    });
+    await page.locator('#inboxUnknownSnapshotList input[data-unknown-id="snapshot-1"]').check();
+    await page.locator('#inboxUnknownRetrySelected').click();
+    await page.waitForFunction(()=>document.getElementById('inboxUnknownSnapshotCounts').textContent.includes('已建立 1 条关联重投'));
+    await checks.check('RETRY_USES_TWO_CONFIRMATIONS_AND_IDEMPOTENT_OPERATION',async()=>{
+      const prompts=await page.evaluate(()=>window.__unknownConfirmPrompts);
+      assert.strictEqual(prompts.length,2);
+      assert.ok(prompts[0].includes('预演'));
+      assert.ok(prompts[1].includes('第二次确认')&&prompts[1].includes('可能已经执行'));
+      assert.strictEqual(unknownOperationRequests.length,2);
+      assert.ok(unknownOperationRequests[0].path.endsWith('/preview'));
+      assert.deepStrictEqual(unknownOperationRequests[0].body.delivery_ids,['snapshot-1']);
+      assert.ok(unknownOperationRequests[1].path.endsWith('/commit'));
+      assert.strictEqual(unknownOperationRequests[1].body.operation_id,'op-fixture');
+    });
+    await page.locator('#inboxUnknownSnapshotList input[data-unknown-id="snapshot-1"]').check();
+    await page.locator('#inboxUnknownArchiveSelected').click();
+    await page.waitForFunction(()=>document.getElementById('inboxUnknownSnapshotCounts').textContent.includes('已归档 1 条'));
+    await checks.check('ARCHIVE_IS_PERSISTENT_OPERATION_WITH_EXPLICIT_SELECTION',async()=>{
+      const prompts=await page.evaluate(()=>window.__unknownConfirmPrompts);
+      assert.strictEqual(prompts.length,3);
+      assert.ok(prompts[2].includes('保留原始记录'));
+      assert.strictEqual(unknownOperationRequests.length,4);
+      assert.ok(unknownOperationRequests[2].path.endsWith('/preview'));
+      assert.strictEqual(unknownOperationRequests[2].body.action,'archive');
+      assert.deepStrictEqual(unknownOperationRequests[2].body.delivery_ids,['snapshot-1']);
+      assert.ok(unknownOperationRequests[3].path.endsWith('/commit'));
     });
     await page.setViewportSize({width:393,height:852});
     await checks.check('ADMITTED_RECONCILIATION_FITS_393PX',async()=>{

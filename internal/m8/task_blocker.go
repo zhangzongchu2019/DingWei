@@ -319,7 +319,9 @@ func (h *Hub) dispatchBlockerWakes(ctx context.Context) {
 				meta := map[string]any{"kind": "task_blocker_ready", "task_flow_internal": true, "reply_policy": "no_reply", "conversation_terminal": true, "signal_id": item.ID, "blocker_id": item.BlockerID, "task_id": item.TaskID, "generation": item.Generation, "input_version": item.InputVersion, "assignment_version": item.AssignmentVersion, "automatic_recheck": automatic}
 				body, _ := json.Marshal(map[string]any{"task_id": item.TaskID, "blocker_id": item.BlockerID, "input_version": item.InputVersion, "notice": "有新输入，仅授权重核；不授权恢复或业务动作"})
 				env := model.Envelope{ID: item.ID, From: sessionAddress(systemAddressName, key), To: sessionAddress(name, key), TS: h.now().Unix(), Body: string(body), Meta: meta}
-				if e = h.RouteEnvelope(context.WithValue(ctx, blockerDispatchKey{}, true), env); e != nil {
+				routeCtx := context.WithValue(ctx, blockerDispatchKey{}, true)
+				routeCtx = context.WithValue(routeCtx, durableTargetIdentityContextKey{}, peer.ID)
+				if e = h.RouteEnvelope(routeCtx, env); e != nil {
 					return e
 				}
 				return repo.FinishBlockerWake(ctx, item.ID, "reliable_delivery_enqueued", h.now())

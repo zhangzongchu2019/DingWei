@@ -5,16 +5,17 @@ import (
 	"testing"
 )
 
-// 固定集成清单不从待测账本反推期望；遗漏任一末端迁移应使本格转红。
+// 固定 r64a 基线清单不从待测账本反推期望；本分支另有组长分配的
+// 0084。0083 属飞书 A，尚未并入本地基线，不能挪号或虚构该迁移。
 func TestR63IntegratedMigrationInventory(t *testing.T) {
 	entries, err := migrationFS.ReadDir("migrations")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(entries) != 81 {
-		t.Fatalf("r63 application migrations=%d want81", len(entries))
+	if len(entries) != 82 {
+		t.Fatalf("application migrations including allocated 0084=%d want82", len(entries))
 	}
-	tail := []string{"0078_hub_failure_notice_outbox.sql", "0079_hub_failure_notice_view_projection.sql", "0080_hub_failure_notice_sender_route.sql", "0081_n6_sender_identity.sql", "0082_c5_delivery_archive.sql"}
+	tail := []string{"0078_hub_failure_notice_outbox.sql", "0079_hub_failure_notice_view_projection.sql", "0080_hub_failure_notice_sender_route.sql", "0081_n6_sender_identity.sql", "0082_c5_delivery_archive.sql", "0084_unknown_delivery_operations.sql"}
 	var got []string
 	for _, e := range entries {
 		if strings.Compare(e.Name(), "0078_") >= 0 {

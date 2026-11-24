@@ -95,7 +95,7 @@ func jsonMarshalUnknownRows(data *store.SessionDeliveryUnknownRead) ([]byte, err
 	// Use the wire-shaped fields, excluding any future internal store columns.
 	rows := make([]map[string]any, 0, len(data.Rows))
 	for _, row := range data.Rows {
-		rows = append(rows, map[string]any{"id": row.ID, "source_message_id": row.SourceMessageID, "state": row.State, "created_at": row.CreatedAt, "updated_at": row.UpdatedAt, "ack_protocol": row.AckProtocol, "processing_mode": row.ProcessingMode, "ack_generation": row.AckGeneration, "injected_at": row.InjectedAt, "turn_id": row.TurnID, "turn_outcome": row.TurnOutcome, "source_agent_id": row.SourceAgentID})
+		rows = append(rows, map[string]any{"id": row.ID, "source_message_id": row.SourceMessageID, "state": row.State, "created_at": row.CreatedAt, "updated_at": row.UpdatedAt, "ack_protocol": row.AckProtocol, "processing_mode": row.ProcessingMode, "ack_generation": row.AckGeneration, "injected_at": row.InjectedAt, "turn_id": row.TurnID, "turn_outcome": row.TurnOutcome, "source_agent_id": row.SourceAgentID, "target_agent_id": row.TargetAgentID, "last_error": row.LastError, "lease_until": row.LeaseUntil, "processed_at": row.ProcessedAt})
 	}
 	return json.Marshal(rows)
 }

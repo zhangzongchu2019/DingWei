@@ -29,6 +29,7 @@ type specAgentRepository interface {
 	PendingSpecAgentSends(context.Context) ([]string, error)
 }
 type specAgentDispatchContextKey struct{}
+type durableTargetIdentityContextKey struct{}
 
 func (h *Hub) specAgentBoot() string { return h.startedAt.UTC().Format(time.RFC3339Nano) }
 func specReviewEnvelopeType(env model.Envelope) string {
@@ -231,7 +232,9 @@ func (h *Hub) sendSpecAgentRequest(ctx context.Context, q *store.SpecAgentReques
 		if e = check(); e != nil {
 			return e
 		}
-		if e = h.RouteEnvelope(context.WithValue(ctx, specAgentDispatchContextKey{}, true), env); e != nil {
+		routeCtx := context.WithValue(ctx, specAgentDispatchContextKey{}, true)
+		routeCtx = context.WithValue(routeCtx, durableTargetIdentityContextKey{}, a.ID)
+		if e = h.RouteEnvelope(routeCtx, env); e != nil {
 			return e
 		}
 		return repo.MarkSpecAgentSent(ctx, q.ID)
