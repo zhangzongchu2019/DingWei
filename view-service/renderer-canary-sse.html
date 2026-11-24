@@ -5613,7 +5613,7 @@
       if (historyEventIDs.size > 20000) historyEventIDs.delete(historyEventIDs.values().next().value);
       return false;
     }
-    async function loadSessionHistory(before = null) {
+    async function loadSessionHistory(before = null, timeoutMs = 2100) {
       if (historyLoading) return;
       historyLoading = true;
       historyOlder.disabled = true;
@@ -5622,15 +5622,16 @@
         if (historyGeneration) url.searchParams.set('generation', historyGeneration);
         if (before) url.searchParams.set('before', String(before));
         const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 2100);
-        let response;
-        try { response = await fetch(url, { credentials: 'same-origin', cache: 'no-store', signal: controller.signal }); }
-        finally { clearTimeout(timeout); }
-        if (!response.ok) {
-          if (!before && response.status===503) return; // Existing feature-disabled contract: keep the live view.
-          throw new Error('history HTTP ' + response.status);
-        }
-        const page = await response.json();
+        const timeout = setTimeout(() => controller.abort(), Math.max(1, timeoutMs));
+        let page;
+        try {
+          const response = await fetch(url, { credentials: 'same-origin', cache: 'no-store', signal: controller.signal });
+          if (!response.ok) {
+            if (!before && response.status===503) return; // Existing feature-disabled contract: keep the live view.
+            throw new Error('history HTTP ' + response.status);
+          }
+          page = await response.json();
+        } finally { clearTimeout(timeout); }
         document.getElementById('historyFeedback').hidden = true;
         historyRetryNeedsGesture = false;
         const priorGeneration = historyGeneration;
@@ -5688,6 +5689,7 @@
         recomputeOffturnFolds();
         if (before && page.events?.length) historyWindowExpanded = true;
         historyBefore = page.before_seq || (page.events?.length ? page.events[0].cursor.seq : null);
+        return true;
       } catch (_) {
         // A failed history request leaves live SSE available; a fresh scroll or accessible entry retries.
         const feedback = document.getElementById('historyFeedback');
@@ -5759,6 +5761,29 @@
     };
     timeline.addEventListener('touchmove',event=>historyTouchUp(event.touches?.[0]?.clientY),{passive:true});
     timeline.addEventListener('touchend',event=>{historyTouchUp(event.changedTouches?.[0]?.clientY);historyTouchStartY=null;},{passive:true});
+    // Raw history pages may contain only state/tool events, not readable dialogue.
+    // Bound this one-time fill independently of manual upward paging; never await it before input authorization.
+    let initialHistoryFillCancelled = false;
+    for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+      timeline.addEventListener(type, () => { initialHistoryFillCancelled = true; }, { passive: true });
+    }
+    function historyConversationCount() {
+      const nodes = cliViewOn()
+        ? document.querySelectorAll('#timeline-cli .cli-user, #timeline-cli .cli-assistant')
+        : timeline.querySelectorAll('.turn-user, .turn-assistant, .message-card.user, .message-card.assistant, .offturn-fold[open] .offturn-fold-body');
+      return [...nodes].filter(node => node.textContent.trim() && node.getClientRects().length).length;
+    }
+    async function fillInitialHistory(startedAt) {
+      const deadline = startedAt + 8000;
+      for (let pages = 1; pages < 5; pages++) {
+        if (initialHistoryFillCancelled || historyLoading || historyRetryNeedsGesture || !historyHasOlder || !historyBefore || historyConversationCount() >= 20) return;
+        const remaining = deadline - performance.now();
+        if (remaining <= 0) return;
+        const before = historyBefore;
+        const loaded = await loadSessionHistory(before, Math.min(2100, remaining));
+        if (!loaded || historyBefore === before) return;
+      }
+    }
     async function startApp() {
       resetConversation();
       updateLocalTime();
@@ -5770,9 +5795,11 @@
       connectEventStream();
       await Promise.race([streamOpen, new Promise(resolve => setTimeout(resolve, 2100))]);
       initialHistoryStreamOpen = null;
+      const historyStartedAt = performance.now();
       await loadSessionHistory();
       await refreshStatus();
       startViewRefresh();
+      void fillInitialHistory(historyStartedAt);
     }
 
     function clearStreamConnectTimer() {
