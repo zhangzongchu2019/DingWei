@@ -16,7 +16,10 @@ import (
 func TestFBObservationPG(t *testing.T) {
 	ctx := context.Background()
 	pool := pgtest.Pool(t)
-	ac := repo.SystemCtx()
+	ac, err := repo.NewAccessCtx("fb-test", "account-observation")
+	if err != nil {
+		t.Fatal(err)
+	}
 	if _, e := migrate.Migrate(ctx, pool, migrate.HubDomains()); e != nil {
 		t.Fatal(e)
 	}
@@ -313,7 +316,10 @@ func TestFBMaintenanceIndependentOfCapture(t *testing.T) {
 func TestFBPGDomainAndPrivacy(t *testing.T) {
 	ctx := context.Background()
 	pool := pgtest.Pool(t)
-	ac := repo.SystemCtx()
+	ac, err := repo.NewAccessCtx("fb-test", "account-observation")
+	if err != nil {
+		t.Fatal(err)
+	}
 	if _, e := migrate.Migrate(ctx, pool, migrate.HubDomains()); e != nil {
 		t.Fatal(e)
 	}
