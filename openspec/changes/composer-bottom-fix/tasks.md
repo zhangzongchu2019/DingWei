@@ -10,3 +10,13 @@
 ## 交接记录
 
 2026-11-24 coder56solzzc：产品965fdd5d9、浏览器测试18ed77b1e、Go/helper门4b79ff024；三者HTML/Go/helper字节一致。完成T-01～06，未选格62套rc0、双profile各1344/1344、m8/cmd整包PG strict rc0、WebKit相关格及全部业务刀符合预期、strict61/0。初轮60/62由原手动夹具被新auto预取耗尽导致；原脚本配81b绿，最终同时保留自动和真实交互手动场景，原排序/代际断言未删。详情、全部失败轮/基线/来源/PNG尺寸SHA见docs/reviews/r64a-composer-float-20261124。阻塞：作者实现无阻塞，真实现场k31身份形状尚待聚合，不把94片段当94对话；独立复核与部署未完成。下一步推送核远端后交组长/qwen；不推main、不部署、不抬版本。Hub队列待采样及补163；PWA复核排本热修交件后。
+
+- [ ] T-07 业主完成现网桌面/手机目视验收并回写；热修运维门PASS不代替该实际目视，FINAL.md仍记pending。
+
+## r64a清账交接（2026-11-24）
+
+- 执行者coder56solzzc.zzc；发布Hub源81b52f2f、热修源57c3e86700ec3faba706b4e658c12ab235a9c80f；本次清账commit以本分支Git为准，不自引用。
+- 完成：逐条核本文件任务；原已勾项保持其实现/设计/自测层次。已完成项 T-01, T-02, T-03, T-04, T-05, T-06 的证据：docs/reviews/r64a-composer-float-20261124/REPORT.md @ 57c3e86700ec3faba706b4e658c12ab235a9c80f; docs/reviews/prodops-r64a-renderer-hotfix-20261124/FINAL.md @ 54d7bba33f13f57af446cd4adf931fa175f8fba8。历史项沿用r63逐条核收坐标，不据本次上线冒称补齐真实提供方验收。
+- 本次补勾：无。
+- 阻塞／未完成：T-07 业主完成现网桌面/手机目视验收并回写；热修运维门PASS不代替该实际目视，FINAL.md仍记pending。
+- 下一步：保留本change与未勾项，待责任方补证后再复核；本次不归档。

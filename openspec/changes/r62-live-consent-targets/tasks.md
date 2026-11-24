@@ -33,3 +33,11 @@
 - 完成：逐项核对本文件勾选与源对象，原已勾项保持原完成层次；本次补勾 无。证据：docs/reviews/live-targets-final/REPORT.md @ 3b657980e140fad629a209e3458b4c64f820d61d；docs/reviews/r63-live-targets-review/REPORT.md @ 26a6b9c6a947cf2695d0cea7789f1d9565c5652b；docs/reviews/r63-integration-20261120/REPORT.md @ 765a18bcc79caa8ee26081a86257796ccc310f3d。
 - 阻塞／未完成：真实0116+0117甲源组合已有r63集成报告/刀；单源qwen独立PASS也已取到，但任务明定的组合后独立qwen复核未见精确报告，Integration follow-up保留未勾。由组长安排qwen补核或明确调整该任务验收责任后再归档。
 - 下一步：保留本change，按上述责任补证后复核，不归档。
+
+## r64a清账交接（2026-11-24）
+
+- 执行者coder56solzzc.zzc；发布Hub源81b52f2f、热修源57c3e86700ec3faba706b4e658c12ab235a9c80f；本次清账commit以本分支Git为准，不自引用。
+- 完成：逐条核本文件任务；原已勾项保持其实现/设计/自测层次。已完成项 Record current static-env behavior and compare explicit PG policy with, Define tenant/target identity, platform-admin authorization, audit, re, Define empty list, PG outage, seed behavior, and old-binary rollback., Distinguish uninitialized tenants from explicitly empty policy; preser, Record NAME, GROUPS, COPY, and duplicate-account coordination boundari, Document migration-number coordination and broad effort estimate., Incorporate qwen's 08:27 duplicate-account read-only findings relayed , Owner chose dedup A (㊿-补139①); separate implementation, no table write, Preserve the legacy uninitialized manual flow; removal is explicitly o, Leader assigns 0117 (0115 DCR, 0116 dedup); baseline ledger checked be, Admin hook and platform tab checked; see docs/design/LIVE-TARGETS-IMPL, Leader freezes MaxTargets=64, no environment override., PG contract checkpoint at 54ce66d6c: policy, revision, audit, seed, te, Replace startup-only source with per-open PG reads and fresh selection, Add admin interface and cross-Hub freshness behavior (f0a68772f:intern, Add rollback runbook and static config synchronization procedure (569c, Run PG, browser, multi-Hub, failure, mutation, and baseline NAME/GROUP 的证据：docs/reviews/r63-closeout-20261123/REPORT.md @ 2c16b482f210a4a454032aff9353a113cf5510fc。历史项沿用r63逐条核收坐标，不据本次上线冒称补齐真实提供方验收。
+- 本次补勾：无。
+- 阻塞／未完成：Integration follow-up: actual dedup implementation combination (0116 reserved; no migration at fetched 09cabc5d) at r63 merged source; keep GuardTx last and read-only. Independent qwen review is required before acceptance.
+- 下一步：保留本change与未勾项，待责任方补证后再复核；本次不归档。

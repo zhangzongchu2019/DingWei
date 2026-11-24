@@ -16,3 +16,7 @@
 
 ## r64a 修复位置
 S-R64A-FIX：internal/m8/reply_to_origin.go 传冻结身份；cmd/workpulse/delivery_archive_cli.go 使用 internal/store/sqlite.go 的 OpenSQLiteZeroWrite，独立 CLI 子进程只读 WAL/SHM，缺库或不可读元数据拒绝、不迁移。变更与验收见 openspec/changes/r64a-reply-identity-archive-readonly。
+
+## r64a结项同步（2026-11-24）
+
+当前Hub发布源81b52f2f（0.2.3.44）已含N6-006回程身份修复；internal/m8/reply_to_origin.go冻结job.sourceAgentID传给durable reply，不取原请求席或同名现查。证据docs/reviews/r64a-fix-20261123/REPORT.md，变更现归档openspec/changes/archive/2026-11-24-r64a-reply-identity-archive-readonly。旧context提及未归档路径为历史，现以此路径为准。

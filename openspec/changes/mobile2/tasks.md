@@ -18,3 +18,13 @@
 最终正式源4a91dba1：canonical双profile、m8整包、59套未选格浏览器、实际WebKit38格、六把r15刀、30次双引擎手机刀与strict57项均完成；PC四组0像素及重复稳定性核验完成。第10条独立5b54b142配当前测试的WebKit393/DPR3三阳三刀另存证。证据、失效/中断轮披露及SHA校验见docs/reviews/mobile2/REPORT.md与VERIFY.py。仅交作者件，等待组长独立复核。
 
 2026-11-22T01:14:03.035718+00:00 coder56solzzc，测试93f16d879b4664b5fc680f52b20e3116dc542c2d：完成跨版本viewport刀补件，四版本正向各38/0、刀各35/3且rc1，canonical与strict新跑；阻塞无。追加85474d58d将DPR检查移至带meta登录页，WebKit26.6亦全格验证；下一步交组长增量复核，业主预发iPhone目视未完成；不部署。报告与验证入口docs/reviews/mobile2-followup-20261122。
+
+- [ ] T-10 业主在真实iPhone/预发或现网完成手机目视验收并回写证据；当前交接明记未完成，不以WebKit替代。
+
+## r64a清账交接（2026-11-24）
+
+- 执行者coder56solzzc.zzc；发布Hub源81b52f2f、热修源57c3e86700ec3faba706b4e658c12ab235a9c80f；本次清账commit以本分支Git为准，不自引用。
+- 完成：逐条核本文件任务；原已勾项保持其实现/设计/自测层次。已完成项 T-01, T-02, T-03, T-04, T-05, T-06, T-07, T-08, T-09 的证据：docs/reviews/mobile2/REPORT.md @ 57c3e86700ec3faba706b4e658c12ab235a9c80f; docs/reviews/mobile2-followup-20261122/REPORT.md @ 57c3e86700ec3faba706b4e658c12ab235a9c80f。历史项沿用r63逐条核收坐标，不据本次上线冒称补齐真实提供方验收。
+- 本次补勾：无。
+- 阻塞／未完成：T-10 业主在真实iPhone/预发或现网完成手机目视验收并回写证据；当前交接明记未完成，不以WebKit替代。
+- 下一步：保留本change与未勾项，待责任方补证后再复核；本次不归档。

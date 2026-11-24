@@ -11,3 +11,7 @@
 Hub2e：hub.go:4303,6401–6416的envelopeIDs是内存去重，重复返回nil但不重发原queued回执；:4386生成随机deliveryID，:4423后持久入队再发回执；sqlite.go:2134只按delivery主键INSERT OR IGNORE，无普通sender/source的持久唯一提交关系。现状不允许据同source ID重送就承诺幂等。
 
 本变更只提案，以下ADDED为待审目标，未实现，不改变当前产品行为或线上协议。
+
+## r64a结项同步（2026-11-24）
+
+当前r64a 81b52f2f（0.2.3.44）已包含外部兼容send；SL-009由helper-feishu-out-send归档并入。tools/sessionhelper/sessionhelper/outbound_queue.py分流与持久fence，outbound_recovery.py保留Agent队列/生命周期，app.py接当前WS。实现/独立复核见docs/reviews/helper-feishu-out-fix-20261123/REPORT.md与工蜂7f33add5:docs/reviews/helper-feishu-out-fix-review-20261123/REVIEW.md。上文“只提案/未实现”为r60历史基线，不是当前状态。外部始终unknown、不自动重发、沿用既有Hub AMR；reply与真实飞书验收另单，未冒称现场已测。
