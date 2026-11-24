@@ -147,6 +147,15 @@ const server = http.createServer((req, res) => {
 });
 
 const assertion = 'timeline order invalid: late accepted user card must be between earlier and later same-turn output';
+async function keepManualHistoryScenario(page) {
+  // A real user interaction before the first response stops background fill.
+  // Preserve the original manual-paging assertions alongside the new default automatic path.
+  await page.route('**/view/timeline/history*', async route => {
+    await page.locator('#timeline').click({ position: { x: 8, y: 8 } });
+    await route.continue();
+  }, { times: 1 });
+}
+
 async function check(page, mode, n, reload = false) {
   if (reload) await page.reload({ waitUntil: 'domcontentloaded' });
   else await page.goto(`http://127.0.0.1:${server.address().port}/view/timeline?mode=${mode}&n=${n}`, { waitUntil: 'domcontentloaded' });
@@ -235,10 +244,14 @@ async function main() {
       const ord = await page.locator('#timeline').evaluate(t => { const c=[...t.children]; return { restart: c.findIndex(n => (n.innerText||'').includes('AFTER_HUB_RESTART')), last: c.length-1, kids: c.map(n => (n.innerText||'').replace(/\s+/g,' ').slice(0,50)) }; });
       assert.ok(ord.restart === ord.last, `epoch order invalid: post-restart event must be last; ${JSON.stringify(ord)}`);
       console.log('EPOCH_CHECK_PASS');
+      for (const manualHistory of [false, true]) {
+      if (manualHistory) await keepManualHistoryScenario(page);
       await page.goto(`http://127.0.0.1:${server.address().port}/view/timeline?mode=history-epoch&n=${i}`, { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => document.getElementById('timeline').innerText.includes('HISTORY_BEFORE_RESTART'), null, { timeout: 10000 });
+      if (manualHistory) {
       await page.waitForFunction(() => !document.getElementById('historyOlder').disabled, null, { timeout: 10000 });
       await scrollToHistoryTop(page);
+      }
       await page.waitForFunction(() => document.getElementById('timeline').innerText.includes('HISTORY_AFTER_RESTART'), null, { timeout: 10000 });
       const historyOrder = await page.locator('#timeline').evaluate(t => {
         const children = [...t.children];
@@ -247,7 +260,8 @@ async function main() {
       });
       assert.ok(historyOrder.older >= 0 && historyOrder.older < historyOrder.newer,
         `history generation order invalid: ${JSON.stringify(historyOrder)}`);
-      console.log('HISTORY_GENERATION_CHECK_PASS');
+      console.log('HISTORY_GENERATION_CHECK_PASS', manualHistory ? 'manual' : 'automatic');
+      }
       return;
       await check(page, 'history-page', i);
       await check(page, 'after-end', i);

@@ -146,7 +146,17 @@ const server = http.createServer((req, res) => {
 });
 
 const assertion = 'timeline order invalid: late accepted user card must be between earlier and later same-turn output';
-async function check(page, mode, n, reload = false) {
+async function keepManualHistoryScenario(page) {
+  // A real user interaction before the first response stops background fill.
+  // Preserve the original manual-paging assertions alongside the new default automatic path.
+  await page.route('**/view/timeline/history*', async route => {
+    await page.locator('#timeline').click({ position: { x: 8, y: 8 } });
+    await route.continue();
+  }, { times: 1 });
+}
+
+async function check(page, mode, n, reload = false, manualHistory = false) {
+  if (mode === 'history-page' && manualHistory) await keepManualHistoryScenario(page);
   if (reload) await page.reload({ waitUntil: 'domcontentloaded' });
   else await page.goto(`http://127.0.0.1:${server.address().port}/view/timeline?mode=${mode}&n=${n}`, { waitUntil: 'domcontentloaded' });
   const userText = `TIMELINE_USER_${mode}_${n}`;
@@ -156,8 +166,10 @@ async function check(page, mode, n, reload = false) {
   const replyText = mode === 'codex' ? `TIMELINE_REPLY_CODEX_${n}` : mode === 'after-end'
     ? `TIMELINE_EARLY_AFTER_END_${n}` : `TIMELINE_REPLY_${modeLabel}_${n}`;
   if (mode === 'history-page') {
-    await page.waitForFunction(() => !document.getElementById('historyOlder').disabled, null, { timeout: 10000 });
-    await scrollToHistoryTop(page);
+    if (manualHistory) {
+      await page.waitForFunction(() => !document.getElementById('historyOlder').disabled, null, { timeout: 10000 });
+      await scrollToHistoryTop(page);
+    }
     await page.getByText(userText, { exact: false }).waitFor({ timeout: 10000 });
   } else {
     try { await page.getByText(userText, { exact: false }).waitFor({ timeout: 10000 }); }
@@ -440,6 +452,7 @@ async function main() {
       }
       await check(page, 'live', i);
       await check(page, 'history-page', i);
+      await check(page, 'history-page', i, false, true);
       await check(page, 'after-end', i);
       await check(page, 'idle', i);
       const latestFirst = await checkLatestInput(page, i, false, !latestReloadOnly);
@@ -451,7 +464,7 @@ async function main() {
     const bench = await benchmarkHistoryInsert(benchPage);
     await benchPage.close();
     assert.ok(bench.unsequencedNoticeStable, 'unsequenced notice must not break sequenced node ordering');
-    console.log(`PASS rounds=${rounds} cross_stream_inputs=7 whole_timeline_monotonic=true realtime=${rounds} claude_active=${rounds * 2} codex_active=${rounds * 2} reload_replay=${rounds * 2} history_older_page=${rounds} late_after_end=${rounds} idle_order=${rounds} benchmark_2000_plus_100_ms=${bench.elapsedMs.toFixed(2)} benchmark_children=${bench.children} unsequenced_notice=stable renderer_sha=${require('crypto').createHash('sha256').update(source).digest('hex')}`);
+    console.log(`PASS rounds=${rounds} cross_stream_inputs=7 whole_timeline_monotonic=true realtime=${rounds} claude_active=${rounds * 2} codex_active=${rounds * 2} reload_replay=${rounds * 2} history_older_page=${rounds * 2} history_automatic=${rounds} history_manual=${rounds} late_after_end=${rounds} idle_order=${rounds} benchmark_2000_plus_100_ms=${bench.elapsedMs.toFixed(2)} benchmark_children=${bench.children} unsequenced_notice=stable renderer_sha=${require('crypto').createHash('sha256').update(source).digest('hex')}`);
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
