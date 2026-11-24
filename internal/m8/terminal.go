@@ -631,7 +631,7 @@ func (h *Hub) handleSessionEventEnvelopeContext(ctx context.Context, c *sessionC
 		// metricsAgentID is bound to this credential-authenticated connection.
 		// Freeze it at event ingress so the background AMR worker never has to
 		// resolve a possibly re-enrolled same-name endpoint later.
-		h.amr.ingestWithSourceAgentID(c.keyID, c.sessionName, c.metricsAgentID, sanitized)
+		h.amr.ingestWithFR1Source(c.keyID, c.sessionName, c.metricsAgentID, c.fr1CredentialHash, sanitized)
 	}
 	// R-V2-0103：view 提及转来的那一轮，回合结束时把回复只读显示到发起页（不投递、不进 AMR）。
 	h.mentionMirror.observe(c.keyID, c.sessionName, sanitized)

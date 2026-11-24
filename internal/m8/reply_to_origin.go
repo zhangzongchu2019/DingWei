@@ -59,7 +59,8 @@ func (p *amrProcessor) replyToOrigin(job amrRouteJob) {
 	// request sender. Keep the ingress-frozen identity across this worker
 	// context boundary; never resolve it through a later same-name endpoint.
 	ctx = withAMRRootSourceIdentity(ctx, amrRootSourceIdentity{
-		agentID: job.sourceAgentID, keyID: job.key.KeyID, sessionName: job.key.Session,
+		agentID: job.sourceAgentID, credential: job.sourceCredential,
+		keyID: job.key.KeyID, sessionName: job.key.Session,
 	})
 
 	started := time.Now()

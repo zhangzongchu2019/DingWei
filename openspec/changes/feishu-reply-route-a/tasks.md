@@ -1,0 +1,17 @@
+## 实施
+- [x] T-01 账本与迁移、SQLite 引用
+- [x] T-02 可信原身份与出站单次发送
+- [x] T-03 可信入站、M0 与跨库去重
+- [x] T-04 连接准入与撤权锁序
+- [x] T-05 清理、降级说明、FR1-001～010 正反测试
+- [x] T-06 完整门执行、撤修矩阵、提交交件（已知基线红项明列，非全绿验收）
+
+## 待外部验收（不归档）
+- [ ] T-07 qwen 独立复核；internal/version 旧钉值基线红项由组长裁定
+- [ ] T-08 获组长授权窗口后执行真实飞书 FR1-LIVE-01／02／03
+
+## 交接记录
+2026-11-23 coder56solzzc；基 2c16b482；完成：占号核查 PG0118／SQLite0083；阻塞：无；下一步：产品实现。
+2026-11-23 coder56solzzc；产品／测试锚 0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf；完成：T-01～06，本地撤修27/27业务红、恢复0，helper完整门0，浏览器59/0，strict58/0，Go workpulse／m8／store及飞书两包0；阻塞：internal/version原main钉值同红，真实飞书未授权，独立复核待办；下一步：提交 docs/reviews/feishu-reply-route-impl-a-20261123/REPORT.md 给组长派 qwen，不自行上线或归档。派单后冻结设计未改；实施补充与N-1～N-4写入本变更 design/spec 和 runbook，B 仍不实施。
+2026-11-23 coder56solzzc；REWORK-1 产品／测试锚 7f4b7966b（父链 f5b977aa5→e2bace850→7f4b7966b）；完成：R1 在真实 routeToFeishu→SQLite 出站边界注入 Prepare 明确失败及提交不明，两格均要求原错误透传、零 Enqueue，健康对照仍入一条带引用记录；O-1 sameIntent 改 hmac.Equal；O-3 运维明示 newplat PG 不可达暂停整个飞书出口；阻塞：四包与完整 helper 门读数待收齐，qwen 增量复核待办，O-2 空正文规范化另登记不改；下一步：Q3 撤修两格必红、恢复绿，交 rework1 证据后等待增量复核。
+2026-11-23 coder56solzzc；REWORK-1 收尾锚 7f4b7966bae639f8803b12e5193242af5fd9128b；完成：四包 PG strict 全 rc0，完整 helper rc0（1299×2＋Python27／shell2＋真实HTTP/IPC/PG尾门），Q3 两格撤门红、恢复0，strict58/0；阻塞：qwen 增量独立复核与真实飞书授权窗口待办；下一步：原分支追加 docs／证据交件，不推 main／不部署。

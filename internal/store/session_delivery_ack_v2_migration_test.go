@@ -66,6 +66,9 @@ func TestSessionDeliveryACKV2MigrationPreservesHistoricalRowsAndUnknownSemantics
 	if _, err := db.db.ExecContext(ctx, `ALTER TABLE session_delivery ADD COLUMN source_agent_id TEXT NOT NULL DEFAULT ''`); err != nil {
 		t.Fatal(err)
 	}
+	if _, err := db.db.ExecContext(ctx, `ALTER TABLE session_delivery ADD COLUMN fr1_operation_id TEXT NOT NULL DEFAULT ''`); err != nil {
+		t.Fatal(err)
+	}
 	for _, state := range states {
 		d, err := db.GetSessionDelivery(ctx, state)
 		if err != nil || d == nil {
@@ -74,7 +77,7 @@ func TestSessionDeliveryACKV2MigrationPreservesHistoricalRowsAndUnknownSemantics
 		if d.State != state || d.Envelope != `{"body":"historical text"}` || d.Attempts != 7 || d.LastError != "original-reason" || d.Provenance != "original-provenance" || d.SourceMessageID != "msg-"+state || d.DeliveredAt == nil || d.ProcessedAt == nil {
 			t.Fatalf("historical content/state changed: %+v", d)
 		}
-		if d.AckProtocol != 0 || d.ProcessingMode != "" || d.AckGeneration != 0 || d.InjectedAt != nil || d.TurnID != "" || d.TurnOutcome != "" {
+		if d.FR1OperationID != "" || d.AckProtocol != 0 || d.ProcessingMode != "" || d.AckGeneration != 0 || d.InjectedAt != nil || d.TurnID != "" || d.TurnOutcome != "" {
 			t.Fatalf("historical %s was promoted to a known admission: %+v", state, d)
 		}
 		var failed, nulls int

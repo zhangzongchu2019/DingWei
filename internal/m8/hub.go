@@ -32,6 +32,7 @@ import (
 	"github.com/zhangzongchu2019/dingwei/internal/changeflow"
 	"github.com/zhangzongchu2019/dingwei/internal/coordinatereview"
 	"github.com/zhangzongchu2019/dingwei/internal/extseat"
+	"github.com/zhangzongchu2019/dingwei/internal/feishureply"
 	"github.com/zhangzongchu2019/dingwei/internal/identity"
 	"github.com/zhangzongchu2019/dingwei/internal/llm"
 	"github.com/zhangzongchu2019/dingwei/internal/model"
@@ -72,6 +73,11 @@ type ViewPageUnlockRequest struct {
 }
 
 type Hub struct {
+	fr1DispatchLanes     stickyLanes
+	fr1ReconcileMu       sync.Mutex
+	fr1ReconcileCursor   string
+	fr1MaintenanceOnce   sync.Once
+	FeishuReplies        *feishureply.Controller
 	keepaliveJournal     func([]byte) bool
 	sessionJournal       func([]byte) bool
 	sessionJournalMu     sync.Mutex
@@ -285,6 +291,7 @@ type sessionClient struct {
 	heartbeat            *sessionHeartbeatCache // Observational self-report, bound to this authenticated connection.
 	lastHeartbeatAttempt time.Time              // Read/written under h.mu; rejected attempts do not renew the cache.
 
+	fr1CredentialHash  string
 	metricsAgentID     string // Set only by dedicated credential admission, never helper JSON.
 	metricsGeneration  string
 	diskMetrics        *agentmetrics.Cache // Access to the pointer is under h.mu.
@@ -1128,6 +1135,7 @@ type sessionAdmission struct {
 
 	// credentialIdentity 为真＝身份由专属凭据认定（HandleAgentWS）：信封里自报的 from 不是身份的来源，见 serveSession 读循环里的改写。
 	credentialIdentity bool
+	fr1CredentialHash  string
 	metricsAgentID     string
 }
 
@@ -1234,6 +1242,7 @@ func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmi
 	markTiming("conn_seq")
 	c = &sessionClient{conn: conn, keyID: keyID, ownerKey: ownerKey, sessionName: sessionName, localName: requestedSessionName, connSeq: connSeq, lastSeenAt: h.now().UTC(), targetBot: targetBot, webTerminal: webTerminal, osName: osName, tool: tool, version: clientVersion, deviceID: deviceID, deviceIDV1: deviceIDV1}
 	c.metricsAgentID = a.metricsAgentID
+	c.fr1CredentialHash = a.fr1CredentialHash
 	c.metricsGeneration = randomHex(16)
 	c.obsConn = obsConn
 	c.diag = diag
@@ -3355,6 +3364,9 @@ func rejectUnnegotiatedSubAgentEnvelope(env model.Envelope) error {
 }
 
 func (h *Hub) RouteEnvelope(ctx context.Context, env model.Envelope) error {
+	if err := rejectFR1Ingress(env); err != nil {
+		return err
+	}
 	client, _ := ctx.Value(subAgentClientKey{}).(*sessionClient)
 	if err := h.rejectSubAgentIngress(client, env); err != nil {
 		return err
@@ -4203,6 +4215,9 @@ func (h *Hub) dispatchSelector(ctx context.Context, msg model.Message, text stri
 }
 
 func (h *Hub) dispatchDefaultPersonalSession(ctx context.Context, msg model.Message, text string) (model.PrefixDispatchResult, bool, error) {
+	if result, handled, err := h.dispatchFeishuReply(ctx, msg, text); handled || err != nil {
+		return result, handled, err
+	}
 	if result, handled, err := h.dispatchFeishuSticky(ctx, msg, text, false); handled || err != nil {
 		return result, handled, err
 	}
@@ -5272,14 +5287,18 @@ func (h *Hub) routeToFeishu(ctx context.Context, to address, env model.Envelope)
 	rendered := env
 	rendered.Body = h.renderAgentFeishuBody(ctx, env)
 	content, _ := json.Marshal(map[string]string{"text": renderFeishuText(rendered, chatType)})
-	err = h.Outbound.Enqueue(ctx, model.Message{
+	outMessage := model.Message{
 		ID:           env.ID,
 		ChatEntityID: botChannelID + ":" + entityKind + ":" + to.OpenID,
 		BotChannelID: botChannelID,
 		FeishuMsgID:  env.ID,
 		ChatType:     chatType,
 		Content:      string(content),
-	})
+	}
+	if err = h.prepareFeishuReply(ctx, env, &outMessage, to.OpenID); err != nil {
+		return err
+	}
+	err = h.Outbound.Enqueue(ctx, outMessage)
 	if err != nil {
 		return err
 	}
@@ -6493,6 +6512,9 @@ func sessionConnSeqName(sessionName string, seq int) string {
 }
 
 func (c *sessionClient) write(ctx context.Context, env model.Envelope) error {
+	return c.writeAdmitted(ctx, env, nil)
+}
+func (c *sessionClient) writeAdmitted(ctx context.Context, env model.Envelope, admit func(context.Context) error) error {
 	waitCtx, waitCancel := context.WithTimeout(ctx, sessionWriteLimit)
 	defer waitCancel()
 	payload, err := json.Marshal(env)
@@ -6517,6 +6539,11 @@ func (c *sessionClient) write(ctx context.Context, env model.Envelope) error {
 	}
 	if err := ctx.Err(); err != nil {
 		return err
+	}
+	if admit != nil {
+		if err := admit(waitCtx); err != nil {
+			return err
+		}
 	}
 	limit := sessionPhysicalWriteBudget(env, len(payload))
 	writeCtx, cancel := context.WithTimeout(ctx, limit)

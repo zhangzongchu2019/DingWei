@@ -1,0 +1,59 @@
+[
+  {
+    "case": "restored-before",
+    "source": "7f4b7966bae639f8803b12e5193242af5fd9128b",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "^TestFR1PrepareFailureNoOutboundEnqueue$",
+      "-count=1",
+      "-v"
+    ],
+    "utc_start": "2026-11-23T23:10:58.219595+00:00",
+    "rc": 0,
+    "red": [],
+    "log": "restored-before.log.gz",
+    "sha256": "57f3802858af9a20ecec1844afbf4fe6a47ebeabe672b21a0f983a1c7e55f28f"
+  },
+  {
+    "case": "Q3-withdrawn",
+    "source": "7f4b7966bae639f8803b12e5193242af5fd9128b",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "^TestFR1PrepareFailureNoOutboundEnqueue$",
+      "-count=1",
+      "-v"
+    ],
+    "utc_start": "2026-11-23T23:11:18.642121+00:00",
+    "rc": 1,
+    "red": [
+      "feishu_reply_route_test.go:548: FR1-R1 prepare error crossed outbound Enqueue: calls=1",
+      "feishu_reply_route_test.go:548: FR1-R1 prepare error crossed outbound Enqueue: calls=1"
+    ],
+    "log": "Q3-withdrawn.log.gz",
+    "sha256": "99e08fe3eaa3c8477db00684d14807aa019cf5e8822198754a50f91fa17e52ed"
+  },
+  {
+    "case": "restored-after",
+    "source": "7f4b7966bae639f8803b12e5193242af5fd9128b",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "^TestFR1PrepareFailureNoOutboundEnqueue$",
+      "-count=1",
+      "-v"
+    ],
+    "utc_start": "2026-11-23T23:11:32.178652+00:00",
+    "rc": 0,
+    "red": [],
+    "log": "restored-after.log.gz",
+    "sha256": "ddf6f6a4ee34d9c7a9914e9d5482608c78021c73d97692ceef173dbbbb7c285b"
+  }
+]

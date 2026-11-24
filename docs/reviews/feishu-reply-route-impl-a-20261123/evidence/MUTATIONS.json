@@ -1,0 +1,537 @@
+[
+  {
+    "name": "M01_marker",
+    "requirement": "FR1-001",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/store",
+      "-run",
+      "TestFR1SQLiteMarkersAndConflictChecks",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:38:01.210526+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_reply_test.go:45: FR1-001 claim lost marker &{FR1IntentID: ID:source ChatEntityID:bot:personal:ou_user Direction:out BotChannelID:bot FeishuMsgID:source ChatType:personal SenderOpenID: IngressProvenance:untrusted FeishuReply:<nil> Content:{\"text\":\"hello\"} SensitiveContent: Status:processing Attempts:1 Err: CreatedAt:2026-11-23 21:38:10 +0000 UTC ProcessedAt:2026-11-23 21:38:10 +0000 UTC} <nil>",
+    "log": "M01_marker.log.gz",
+    "sha256": "662cc37c02bda5a12ef22f83956489319dc856815a1ffc5d4a0a74e8654d061d"
+  },
+  {
+    "name": "M02_original_job",
+    "requirement": "FR1-002",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "TestFR1ReplyOriginCarriesOriginalJobIdentity",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:38:10.861303+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_reply_route_test.go:389: FR1-002 reply origin lost original job identity message=&{FR1IntentID: ID:reply-origin-4f88b4cf55ad241429da96170408e272 ChatEntityID:devplatform:personal:ou_alice Direction:out BotChannelID:devplatform FeishuMsgID:reply-origin-4f88b4cf55ad241429da96170408e272 ChatType:personal SenderOpenID: IngressProvenance:untrusted FeishuReply:<nil> Content:{\"text\":\"【Agent：Opus50TS.zzc】\\nreply\\n\\n回复方式：发送 #opus50ts \\u003c内容\\u003e。\"} SensitiveContent: Status:processing Attempts:1 Err: CreatedAt:2026-11-23 21:38:25 +0000 UTC ProcessedAt:2026-11-23 21:38:25 +0000 UTC} captures=0",
+    "log": "M02_original_job.log.gz",
+    "sha256": "de00612c1df175ef4b09cfd751c06ffeb9034c5c4fa0a76f723b96f8adbbdfab"
+  },
+  {
+    "name": "M03_proof",
+    "requirement": "FR1-003",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "TestFR1HubRoutingAndBoundaries/FR1-003-unverified",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:38:25.933737+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_reply_route_test.go:208: unsafe reply accepted: {true } <nil> sends=1",
+    "log": "M03_proof.log.gz",
+    "sha256": "285411a1a075e07c8e4db931cd088a31bf4461e61154c7424a15d5b450ab8446"
+  },
+  {
+    "name": "M03_tenant",
+    "requirement": "FR1-003",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "TestFR1HubRoutingAndBoundaries/FR1-003-wrong-tenant",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:38:38.908500+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_reply_route_test.go:208: unsafe reply accepted: {true } <nil> sends=1",
+    "log": "M03_tenant.log.gz",
+    "sha256": "a1250a188c139211b3ec91173540b88b1031433497d061f684e1dcca74065bf6"
+  },
+  {
+    "name": "M04_unknown",
+    "requirement": "FR1-004",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/feishureply",
+      "-run",
+      "TestFR1Journal/FR1-004-unknown-never-resent",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:38:51.860280+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "pg_test.go:122: unknown resent 2",
+    "log": "M04_unknown.log.gz",
+    "sha256": "a62e26439ab8bcfc84538fe983fc0bb0e18b687fd39de1ddfdd693e7d2dcf8f8"
+  },
+  {
+    "name": "M04_hmac",
+    "requirement": "FR1-004",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/feishureply",
+      "-run",
+      "TestFR1Journal/FR1-004-single-send",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:38:56.106247+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "pg_test.go:99: HMAC guard: <nil> calls=1",
+    "log": "M04_hmac.log.gz",
+    "sha256": "2182de090de7d531245761ef62945266525c9ed48484da2541d21ade7b36abe3"
+  },
+  {
+    "name": "M04_capacity",
+    "requirement": "FR1-004",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/feishureply",
+      "-run",
+      "TestFR1Journal/FR1-004-N2-capacity",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:39:00.378005+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "pg_test.go:372: capacity guard <nil>",
+    "log": "M04_capacity.log.gz",
+    "sha256": "277b07d3f254a885b6a789c9229ac15d72154022ff8d4c57b4054cc78cf65725"
+  },
+  {
+    "name": "M05_ref_conflict",
+    "requirement": "FR1-005",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/store",
+      "-run",
+      "TestFR1SQLiteMarkersAndConflictChecks",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:39:05.089892+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_reply_test.go:61: FR1-005 unmarked delivery collision <nil>",
+    "log": "M05_ref_conflict.log.gz",
+    "sha256": "1c319139d56e4b7eae85c7af0e4234ac1b3a251ba2126194779ee1156378375e"
+  },
+  {
+    "name": "M05_missing_accepted",
+    "requirement": "FR1-005",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "TestFR1HubRoutingAndBoundaries/FR1-005-accepted-but-missing",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:39:08.684632+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_reply_route_test.go:289: FR1-005 accepted missing SQLite replayed",
+    "log": "M05_missing_accepted.log.gz",
+    "sha256": "95d12d8f6b032ab767726733500b6698ddea439af1b75743472a7c4b423ef151"
+  },
+  {
+    "name": "M06_outgoing_revoke",
+    "requirement": "FR1-006",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/feishureply",
+      "-run",
+      "TestFR1Journal/FR1-006-revoked-before-outgoing",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:39:22.082343+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "pg_test.go:237: FR1-006 revoked outbound crossed admission <nil> calls=1",
+    "log": "M06_outgoing_revoke.log.gz",
+    "sha256": "396f7b572ab98cb71de484aff75c9899bc96d7d331161a50916bc4390654e177"
+  },
+  {
+    "name": "M06_socket_revoke",
+    "requirement": "FR1-006",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "TestFR1GuardAfterFeatureOffAndWriteGate",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:39:26.207910+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_reply_route_test.go:357: FR1-006 revoked write returned <nil>",
+    "log": "M06_socket_revoke.log.gz",
+    "sha256": "62f9e9ad3b4cdcc20c765e889a7c61f38f3dcaf3d3151802d0725e5955455072"
+  },
+  {
+    "name": "M06_generation",
+    "requirement": "FR1-006",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "TestFR1ConnectionReplacementDuringAdmission",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:39:39.330032+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_reply_route_test.go:413: FR1-006 replaced generation crossed physical boundary: <nil>",
+    "log": "M06_generation.log.gz",
+    "sha256": "ffd499be1abc6df5fff3f99b3ef762761f25401743e0720714409902b9120835"
+  },
+  {
+    "name": "M07_miss_fallthrough",
+    "requirement": "FR1-007",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "TestFR1HubRoutingAndBoundaries/FR1-007-M0",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:39:52.508245+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_reply_route_test.go:174: M0 failed: {true } <nil> count=1",
+    "log": "M07_miss_fallthrough.log.gz",
+    "sha256": "b0707965b57b292c26e9c51536764ad25b670a39f88b94bb0abab8665c99136f"
+  },
+  {
+    "name": "M08_forget_fence",
+    "requirement": "FR1-008",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/feishureply",
+      "-run",
+      "TestFR1Journal/FR1-008-off-cleanup",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:40:05.701928+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "pg_test.go:323: unmarked replay: false <nil> 0",
+    "log": "M08_forget_fence.log.gz",
+    "sha256": "e35dbbca458ce4bb05c45b5bf475ab482d02a0d5c45a06e18a17c53459a636a9"
+  },
+  {
+    "name": "M08_clock",
+    "requirement": "FR1-008",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/feishureply",
+      "-run",
+      "TestFR1Journal/FR1-008-clock-rollback",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:40:10.041914+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "pg_test.go:306: clock rollback admitted <nil>",
+    "log": "M08_clock.log.gz",
+    "sha256": "aff730adab1755fa51e231c6f2791c48aff3134f4d956dbe3908aff0406aa973"
+  },
+  {
+    "name": "M09_B_schema",
+    "requirement": "FR1-009",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/feishureply",
+      "-run",
+      "TestFR1Journal/FR1-009-010-no-B-schema",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:40:14.003031+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "pg_test.go:247: FR1-009 B observation table introduced <nil>",
+    "log": "M09_B_schema.log.gz",
+    "sha256": "f1c5b9b93bc0adaa8dafa7cd3c53480cc50bebe8470160a8d4f350a0065e4749"
+  },
+  {
+    "name": "M10_B_API",
+    "requirement": "FR1-010",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "python3",
+      "docs/reviews/feishu-reply-route-impl-a-20261123/SCOPE_VERIFY.py"
+    ],
+    "utc": "2026-11-23T21:40:18.045567+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "AssertionError: FR1-010: B view/unbind/reminder endpoint escaped A scope",
+    "log": "M10_B_API.log.gz",
+    "sha256": "ec83161368a644d993afdd9f09799a17b7a8fa4875661e130bc7feb724fa4a1e"
+  },
+  {
+    "name": "M06_N4_reverse_locks",
+    "requirement": "FR1-006",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/feishureply",
+      "-run",
+      "TestFR1Journal/FR1-006-owner-Agent-lock-order",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:40:18.166009+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "pg_test.go:295: FR1-006 post-revocation authorization ERROR: deadlock detected (SQLSTATE 40P01)",
+    "log": "M06_N4_reverse_locks.log.gz",
+    "sha256": "85652b0e5ed54d5fd2583330807218229c8199e674b9e7ee5cb88910da0148e9"
+  },
+  {
+    "name": "M08_latch_reset",
+    "requirement": "FR1-008",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/store",
+      "-run",
+      "TestFR1SQLiteMarkersAndConflictChecks",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:40:23.227034+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_reply_test.go:87: FR1-008 generic config upsert reset latch",
+    "log": "M08_latch_reset.log.gz",
+    "sha256": "3eb193847dd52f37c412f7f3ee726fe4282b4d03de1c7eadcac9806bfc1865ae"
+  },
+  {
+    "name": "M08_cleanup_budget",
+    "requirement": "FR1-008",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/feishureply",
+      "-run",
+      "TestFR1Journal/FR1-008-total-cleanup-budget",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:40:26.623255+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "pg_test.go:357: FR1-008 cleanup total budget delta=201 want200",
+    "log": "M08_cleanup_budget.log.gz",
+    "sha256": "9289a5c656c560a8eb75e252360a414995ee0ded53eed0e0f1fab556f0ba6bde"
+  },
+  {
+    "name": "M03_native_runtime",
+    "requirement": "FR1-003",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./cmd/workpulse",
+      "-run",
+      "TestFR1DisabledCaptureStillRequiresNativeTransportForMarkedRows/wrong-app",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:40:30.523552+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_reply_route_test.go:184: FR1-003 marked transport scope e=<nil> want allowed=false",
+    "log": "M03_native_runtime.log.gz",
+    "sha256": "d0e519bdee4933881e4e3eb90839abf7759c13936ad227dd4627b9d74b8ec6af"
+  },
+  {
+    "name": "M05_reconcile_hmac",
+    "requirement": "FR1-005",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "TestFR1ReconciliationRejectsUnboundStoredBody",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:40:37.066671+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_reply_route_test.go:458: FR1-005 reconciliation accepted unbound body accepted",
+    "log": "M05_reconcile_hmac.log.gz",
+    "sha256": "518a60d1043b525fe06700efd924cb8daadb35ae1b71ed0aaaea59185e39414c"
+  },
+  {
+    "name": "M05_reconcile_wiring",
+    "requirement": "FR1-005",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "TestFR1MaintenanceOwnedAndIndependentOfFlags",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:40:49.749875+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_reply_route_test.go:425: FR1-005 maintenance reconciliation not wired",
+    "log": "M05_reconcile_wiring.log.gz",
+    "sha256": "0276c66290c3b794c0004efb5bf299b171e0b09ef679fa79a9ae93e282ab435d"
+  },
+  {
+    "name": "M05_reconcile_settled",
+    "requirement": "FR1-005",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "TestFR1ReconciliationWakesAmbiguousAcceptedRow",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:41:03.614914+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_reply_route_test.go:501: FR1-005 ambiguous accepted row was not recovered without re-submission",
+    "log": "M05_reconcile_settled.log.gz",
+    "sha256": "ec6df9b18eed59666de3361b2f1c05dca410747adf35a439bdb89fb301e5f32d"
+  },
+  {
+    "name": "M05_reconcile_tick",
+    "requirement": "FR1-005",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/feishureply",
+      "-run",
+      "TestFR1MaintenanceTicksReconcileBeforeCleanup",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:41:17.813224+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "pg_test.go:454: FR1-005 maintenance tick reconcile=0 cleanup=10",
+    "log": "M05_reconcile_tick.log.gz",
+    "sha256": "e173eadfdb4d99a483d077fbfc2ddedbf00462ef86e278352440e9508025bb9f"
+  },
+  {
+    "name": "M03_provenance",
+    "requirement": "FR1-003",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "TestFR1HubRoutingAndBoundaries/FR1-007-hit-dedup",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:41:18.426133+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_reply_route_test.go:128: FR1-003 Feishu provenance lost \"\"",
+    "log": "M03_provenance.log.gz",
+    "sha256": "9823eb5abd8712cb08074eb6533a71a031dcee52592d3dde9651805389136233"
+  },
+  {
+    "name": "M07_view_observation",
+    "requirement": "FR1-007",
+    "revision": "0aedbd05d5caed4c55cf7d19e8316ab5e1b9dfdf",
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "TestFR1HubRoutingAndBoundaries/FR1-007-hit-dedup",
+      "-count=1",
+      "-v"
+    ],
+    "utc": "2026-11-23T21:41:32.079377+00:00",
+    "rc": 1,
+    "effective": true,
+    "red": "feishu_reply_route_test.go:160: FR1-007 View input observation count=0 want1",
+    "log": "M07_view_observation.log.gz",
+    "sha256": "43966ec06827fecca2b368639f8303339af2ea027b5d3617297095f7c901f5bf"
+  }
+]

@@ -1,0 +1,156 @@
+{
+  "source": "7f4b7966bae639f8803b12e5193242af5fd9128b",
+  "utc": "2026-11-23T23:19:35.784949+00:00",
+  "go": {
+    "command": [
+      "go",
+      "test",
+      "-p",
+      "1",
+      "./internal/m8",
+      "./internal/store",
+      "./internal/feishu",
+      "./internal/feishureply",
+      "-count=1",
+      "-json"
+    ],
+    "uid": 1001,
+    "utc_start": "2026-11-23T23:09:08.967556+00:00",
+    "source": "7f4b7966bae639f8803b12e5193242af5fd9128b",
+    "HOME": "/tmp/fr1-r1/go-home",
+    "TMPDIR": "/tmp/fr1-r1/go-tmpdir",
+    "pg_strict": "1",
+    "rc": 0,
+    "utc_end": "2026-11-23T23:16:24.297575+00:00",
+    "packages": {
+      "m8": {
+        "rc": 0,
+        "passed": 1713,
+        "skipped": 45,
+        "failed": []
+      },
+      "store": {
+        "rc": 0,
+        "passed": 706,
+        "skipped": 5,
+        "failed": []
+      },
+      "feishu": {
+        "rc": 0,
+        "passed": 23,
+        "skipped": 1,
+        "failed": []
+      },
+      "feishureply": {
+        "rc": 0,
+        "passed": 18,
+        "skipped": 0,
+        "failed": []
+      }
+    }
+  },
+  "helper": {
+    "command": [
+      "sh",
+      "scripts/run-build-tests.sh"
+    ],
+    "uid": 1001,
+    "utc_start": "2026-11-23T23:10:05.320033+00:00",
+    "source": "7f4b7966bae639f8803b12e5193242af5fd9128b",
+    "HOME": "/tmp/fr1-r1/helper-locked-home",
+    "TMPDIR": "/tmp/fr1-r1/helper-locked-tmpdir",
+    "pg_strict": "1",
+    "rc": 0,
+    "utc_end": "2026-11-23T23:19:06.229758+00:00",
+    "profiles": [
+      {
+        "actual": 1299,
+        "actual_SH_DRIVER": "claude",
+        "expected": 1299,
+        "files": 97,
+        "groups": [
+          1290,
+          9
+        ],
+        "profile": "claude",
+        "rc": 0
+      },
+      {
+        "actual": 1299,
+        "actual_SH_DRIVER": "codex",
+        "expected": 1299,
+        "files": 97,
+        "groups": [
+          1290,
+          9
+        ],
+        "profile": "codex",
+        "rc": 0
+      }
+    ]
+  },
+  "q3": [
+    {
+      "case": "restored-before",
+      "source": "7f4b7966bae639f8803b12e5193242af5fd9128b",
+      "command": [
+        "go",
+        "test",
+        "./internal/m8",
+        "-run",
+        "^TestFR1PrepareFailureNoOutboundEnqueue$",
+        "-count=1",
+        "-v"
+      ],
+      "utc_start": "2026-11-23T23:10:58.219595+00:00",
+      "rc": 0,
+      "red": [],
+      "log": "restored-before.log.gz",
+      "sha256": "57f3802858af9a20ecec1844afbf4fe6a47ebeabe672b21a0f983a1c7e55f28f"
+    },
+    {
+      "case": "Q3-withdrawn",
+      "source": "7f4b7966bae639f8803b12e5193242af5fd9128b",
+      "command": [
+        "go",
+        "test",
+        "./internal/m8",
+        "-run",
+        "^TestFR1PrepareFailureNoOutboundEnqueue$",
+        "-count=1",
+        "-v"
+      ],
+      "utc_start": "2026-11-23T23:11:18.642121+00:00",
+      "rc": 1,
+      "red": [
+        "feishu_reply_route_test.go:548: FR1-R1 prepare error crossed outbound Enqueue: calls=1",
+        "feishu_reply_route_test.go:548: FR1-R1 prepare error crossed outbound Enqueue: calls=1"
+      ],
+      "log": "Q3-withdrawn.log.gz",
+      "sha256": "99e08fe3eaa3c8477db00684d14807aa019cf5e8822198754a50f91fa17e52ed"
+    },
+    {
+      "case": "restored-after",
+      "source": "7f4b7966bae639f8803b12e5193242af5fd9128b",
+      "command": [
+        "go",
+        "test",
+        "./internal/m8",
+        "-run",
+        "^TestFR1PrepareFailureNoOutboundEnqueue$",
+        "-count=1",
+        "-v"
+      ],
+      "utc_start": "2026-11-23T23:11:32.178652+00:00",
+      "rc": 0,
+      "red": [],
+      "log": "restored-after.log.gz",
+      "sha256": "ddf6f6a4ee34d9c7a9914e9d5482608c78021c73d97692ceef173dbbbb7c285b"
+    }
+  ],
+  "openspec": {
+    "passed": 58,
+    "failed": 0
+  },
+  "live": "SKIP: unchanged; no real Feishu authorization"
+}
