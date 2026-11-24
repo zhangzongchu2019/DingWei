@@ -122,7 +122,7 @@ async function rowState(page, id) {
       delivery_status: 'unconfirmed_retryable', reason: 'unconfirmed_retryable' });
     await checks.check('MATRIX_OLD_HUB_NEW_RENDERER_LEGACY_STATUS_NO_RETRY', async () => {
       assert.strictEqual((await rowState(oldNew.page, 'legacy-status')).buttons, 0);
-      assert.ok((await rowState(oldNew.page, 'legacy-status')).text.includes('Agent 忙时未能确认接收'));
+      assert.ok((await rowState(oldNew.page, 'legacy-status')).text.includes('可能已送达，但尚未确认目标是否接收'));
     });
     await emit(oldNew.page, { ...lifecycle('legacy-status', null), delivery_stage: 'cli_injected', turn_id: 'legacy-turn' });
     await checks.check('OLD_HUB_NEW_RENDERER_LEGACY_CLI_INJECTED_ADVANCES', async () => {

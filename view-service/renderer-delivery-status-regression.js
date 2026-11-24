@@ -42,10 +42,10 @@ const {finishRegression, launchChromium, regressionCollector, startRendererServe
     await checks.check('UNKNOWN_COPY_AND_NO_QUEUE_TIMER', async()=>{
       const row=page.locator('.waiting-item[data-delivery-id="unknown"]');
       const text=await row.innerText();
-      assert.ok(text.includes('已送达，Agent 忙时无法确认是否已接收'));
+      assert.ok(text.includes('可能已送达，但尚未确认目标是否接收'));
       assert.ok(!(text.includes('已排队')||text.includes('Agent 正忙：')));
       assert.strictEqual(await row.locator('.model-queued-wait').count(),0);
-      assert.ok((await page.locator('#inboxUnknownList').innerText()).includes('已送达，Agent 忙时无法确认是否已接收'));
+      assert.ok((await page.locator('#inboxUnknownList').innerText()).includes('可能已送达，但尚未确认目标是否接收'));
       assert.strictEqual(await row.locator('.waiting-retry-btn').count(),0);
     });
 
@@ -100,11 +100,19 @@ const {finishRegression, launchChromium, regressionCollector, startRendererServe
     await checks.check('RETRYABLE_BACKLOG_NO_QUEUED_TIMER', async()=>{
       for(const id of ['retryable-status','retried-status','retryable-reason-only']){
         const row=page.locator(`.waiting-item[data-delivery-id="${id}"]`),text=await row.innerText();
-        assert.ok(text.includes('Agent 忙时未能确认接收，可能未送达'),`${id} missing standard unknown copy`);
+        assert.ok(text.includes('可能已送达，但尚未确认目标是否接收'),`${id} missing evidence-classified unknown copy`);
         assert.ok(!text.includes('已排队')&&!text.includes('尚未注入会话'),`${id} has misleading timer copy`);
         assert.strictEqual(await row.locator('.model-queued-wait').count(),0,`${id} created queue timer`);
-        assert.ok((await page.locator('#inboxUnknownList').innerText()).includes('Agent 忙时未能确认接收，可能未送达'));
+        assert.ok((await page.locator('#inboxUnknownList').innerText()).includes('可能已送达，但尚未确认目标是否接收'));
       }
+    });
+
+    await input('admitted-no-terminal');
+    await emit({schema_version:'delivery.v2',kind:'delivery_update',message_id:'msg-admitted-no-terminal',observed_delivery_id:'admitted-no-terminal',delivery_stage:'cli_injected',reason:'turn_terminal_unknown',turn_id:'turn-admitted-no-terminal',cancellable:false,ack_protocol:2,processing_mode:'driver'});
+    await checks.check('ADMITTED_MISSING_TERMINAL_COPY_IS_EVIDENCE_BASED',async()=>{
+      const text=await page.locator('#timeline').innerText();
+      assert.ok(text.includes('已进入会话，尚缺回合结束记录'));
+      assert.ok(!text.includes('Agent 忙'));
     });
 
     // Keep the legacy-shaped fixture and verify it cannot acquire retry

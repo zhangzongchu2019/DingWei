@@ -1936,7 +1936,16 @@
     const UNKNOWN_UNTRACKED_STORAGE_PREFIX = 'dw-view-unknown-untracked-v1:';
     const UNKNOWN_UNTRACKED_TTL_MS = 30 * 24 * 60 * 60 * 1000;
     const UNKNOWN_UNTRACKED_MAX_ENTRIES = 500;
-    const UNKNOWN_RETRYABLE_TEXT = 'Agent 忙时未能确认接收，可能未送达';
+    const UNKNOWN_RETRYABLE_TEXT = '可能已送达，但尚未确认目标是否接收';
+    function unknownEvidenceCopy(norm){
+      if(norm?.stage==='cli_injected'||norm?.stage==='turn_admitted'||norm?.reason==='turn_terminal_unknown')
+        return '已进入会话，尚缺回合结束记录';
+      if(norm?.reason==='agent_busy'||norm?.reason==='cli_busy'||norm?.stage==='delivery_waiting_agent_idle')
+        return '排队等待目标空闲';
+      if(norm?.reason==='model_admission_unknown'||norm?.reason==='unconfirmed_retryable'||norm?.reason==='legacy_injection_unknown'||isRetryableUnknownNorm(norm))
+        return '可能已送达，但尚未确认目标是否接收';
+      return '投递阶段未知，请核对状态证据';
+    }
     const locallyUntrackedDeliveries = new Set();
     const processedDeliveries = new Set();
     let unknownListRenderSignature = null;
@@ -2051,7 +2060,7 @@
           list.replaceChildren();
           for(const row of rows){
             const li=document.createElement('li');
-            li.append(document.createTextNode((row.retryable?UNKNOWN_RETRYABLE_TEXT:(row.reason==='model_admission_unknown'?'已送达，Agent 忙时无法确认是否已接收':'未确认（可重发）'))+'：'+row.text+(row.expired?' — 已超 24 小时':'')));
+            li.append(document.createTextNode(unknownEvidenceCopy(row)+'：'+row.text+(row.expired?' — 已超 24 小时':'')));
             const untrack=document.createElement('button');untrack.type='button';untrack.className='unknown-untrack-btn';untrack.textContent='不再跟踪';untrack.addEventListener('click',()=>untrackUnknownDelivery(row.id));li.appendChild(untrack);
             list.appendChild(li);
           }
@@ -2308,11 +2317,11 @@
       session_unavailable: '会话不在线', page_unauthorized: '写权限失效',
       service_unavailable: '服务临时不可用', cancelled: '已取消',
       injection_unconfirmed: '已写入终端(注入未确认)',
-      model_admission_unknown: '已送达，Agent 忙时无法确认是否已接收',
+      model_admission_unknown: '可能已送达，但尚未确认目标是否接收',
       cancel_not_cancelable: '已交给 Agent，无法撤回',
-      unconfirmed_retryable: '未确认（可重发）',
+      unconfirmed_retryable: '可能已送达，但尚未确认目标是否接收',
       legacy_injection_unknown: '旧版 helper 已收／状态无法确认',
-      turn_terminal_unknown: '回合终态未知／投递队列已释放／暂停自动重投',
+      turn_terminal_unknown: '已进入会话，尚缺回合结束记录',
       archived_pre_upgrade: '历史·未送达（已归档）',
       // A0 §7-amend-1(冻结 @ 6a33540/4fbd4d61):非法 UTF-8=ingress fail-closed 拒收,诚实态文案;code=invalid_utf8 已经理核 §7 冻结文本逐字确认
       invalid_utf8: '乱码无法识别',
@@ -3090,7 +3099,7 @@
       const provIc = provenanceIconHtml(norm);  // display v1:provenance 图标在场时压 legacy 文字徽标(不双标)
       const badge = provIc ? '' : sourceBadgeHtml(norm);
       const cancelTag = norm.cancellable ? '<span class="cancellable-tag">可取消</span>' : '';
-      const stageText = busyWait ? '排队等待 Agent 空闲' : stageFooterText(norm);
+      const stageText = busyWait ? '排队等待目标空闲' : stageFooterText(norm);
       const visibleStageText = isRetryableUnknownNorm(norm) ? UNKNOWN_RETRYABLE_TEXT : stageText;
       if (norm.ackProtocol === 2 && norm.processingMode === 'driver' && norm.stage === 'helper_queued' && !entry.queuedClock) {
         const queuedAt = Date.parse(norm.queuedAt);
