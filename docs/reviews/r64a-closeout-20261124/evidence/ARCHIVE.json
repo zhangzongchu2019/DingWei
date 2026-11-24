@@ -1,0 +1,33 @@
+[
+  {
+    "change": "helper-feishu-out-send",
+    "cmd": [
+      "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+      "archive",
+      "helper-feishu-out-send",
+      "-y"
+    ],
+    "rc": 0
+  },
+  {
+    "change": "r64a-integration-stage1",
+    "cmd": [
+      "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+      "archive",
+      "r64a-integration-stage1",
+      "-y",
+      "--skip-specs"
+    ],
+    "rc": 0
+  },
+  {
+    "change": "r64a-reply-identity-archive-readonly",
+    "cmd": [
+      "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+      "archive",
+      "r64a-reply-identity-archive-readonly",
+      "-y"
+    ],
+    "rc": 0
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "source": "d362a6cc52323b27b84e51741d861e21c482bbfc",
+  "cmd": [
+    "go",
+    "test",
+    "-json",
+    "./cmd/workpulse",
+    "./internal/changeflow",
+    "./internal/coordinatereview",
+    "./internal/specconfirm",
+    "./internal/specread",
+    "./internal/taskdispatch",
+    "./internal/store",
+    "./internal/m8",
+    "-count=1",
+    "-p",
+    "1",
+    "-timeout",
+    "90m"
+  ],
+  "uid": 1001,
+  "rc": 0,
+  "utc_start": "2026-11-24T13:41:28.651705+00:00",
+  "utc_end": "2026-11-24T13:53:27.137048+00:00",
+  "seconds": 718.4853531168774
+}

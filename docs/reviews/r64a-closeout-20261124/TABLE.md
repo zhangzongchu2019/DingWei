@@ -1,3 +1,7 @@
+# r64a逐任务坐标汇总
+
+当前复核16个change、155条原任务；新增2条待目视跟踪。以下首段原样保留r54/r63历史清账坐标，其标题/边界属于历史，不代表本次只改14项或未归档。当前状态以末节r64a逐条表和MANIFEST为准。
+
 # OpenSpec 未勾任务清账
 
 基线：`opus50tc2k/r54-openspec-archive` `e803d95bc047d6a4ea99bb366659c123d2fa6aeb`。仅修改 14 个变更的 `tasks.md`；未改规格正文，未执行 archive。

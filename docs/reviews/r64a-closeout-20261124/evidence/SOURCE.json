@@ -1,0 +1,17 @@
+{
+  "gate_source": "d362a6cc52323b27b84e51741d861e21c482bbfc",
+  "base": "57c3e86700ec3faba706b4e658c12ab235a9c80f",
+  "protected_paths": [
+    "cmd",
+    "internal",
+    "view-service",
+    "tools",
+    "scripts",
+    "deploy",
+    "VERSION",
+    "build.sh",
+    "go.mod",
+    "go.sum"
+  ],
+  "product_test_delta": []
+}

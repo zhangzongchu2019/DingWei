@@ -1,0 +1,4 @@
+HELPER_INVENTORY_OK files=99
+HELPER_GATE_RESULT {"actual": 1344, "actual_SH_DRIVER": "claude", "expected": 1344, "files": 99, "groups": [1332, 12], "profile": "claude", "rc": 0}
+HELPER_GATE_RESULT {"actual": 1344, "actual_SH_DRIVER": "codex", "expected": 1344, "files": 99, "groups": [1332, 12], "profile": "codex", "rc": 0}
+BUILD_TESTS_OK helper_profiles=2 python=27 shell=2
