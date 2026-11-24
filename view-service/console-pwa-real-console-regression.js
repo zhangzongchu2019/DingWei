@@ -51,6 +51,7 @@ server.on('connection',s=>{sockets.add(s);s.on('close',()=>sockets.delete(s))});
  const dirty=await activation();check(dirty.activated===false,'real iframe draft blocks activation',dirty);
  await f.fill('#humanInput','');const clean=await activation();check(clean.activated===true,'clean real Console and iframe allow confirmed activation',clean);
  // Integration: the unknown-delivery filter has a declared default and still participates in draft protection.
+ await f.locator('#inboxUnknownSnapshotDetails').evaluate(el=>{el.open=true});
  const filterDefault=await f.locator('#inboxUnknownSnapshotState').evaluate(el=>({value:el.value,selected:el.options[0].selected,defaultSelected:el.options[0].defaultSelected}));
  check(filterDefault.value===''&&filterDefault.selected&&filterDefault.defaultSelected,'unknown filter initial selection is its declared default',filterDefault);
  await f.selectOption('#inboxUnknownSnapshotState','admission_unknown');const changedFilter=await activation();check(changedFilter.activated===false,'changed unknown filter still blocks update safety',changedFilter);
