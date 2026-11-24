@@ -1,0 +1,6 @@
+--- FAIL: TestReadSessionDeliveryUnknownSnapshotDoesNotCountArchivedUnknownRows (0.18s)
+    session_delivery_unknown_read_test.go:78: archived unknown row counted: snapshot=&{Total:1 ByState:map[admission_unknown:1 delivered:0 injected:0] Unparseable:0 Rows:[{ID:archived-still-unknown SourceMessageID: State:admission_unknown CreatedAt:2026-11-24T10:59:25.014971752Z UpdatedAt:2026-11-24T10:59:25.014971752Z AckProtocol:0 ProcessingMode: AckGeneration:0 InjectedAt: TurnID: TurnOutcome: SourceAgentID: TargetAgentID: LastError: LeaseUntil: ProcessedAt: RetryDerivative:false CreatedTime:2026-11-24 10:59:25.014971752 +0000 UTC TimeValid:true}]} err=<nil>
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	0.181s
+FAIL
+mutation_rc=1

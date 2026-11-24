@@ -97,7 +97,8 @@ func (h *Hub) HandleConsoleSpecInferenceAssist(w http.ResponseWriter, r *http.Re
 	dispatch := h.specInferenceDispatch
 	if dispatch == nil {
 		dispatch = func(ctx context.Context, _ model.ConsoleAgent, env model.Envelope) error {
-			return h.RouteEnvelope(ctx, env)
+			routeCtx := context.WithValue(ctx, durableTargetIdentityContextKey{}, selected.ID)
+			return h.RouteEnvelope(routeCtx, env)
 		}
 	}
 	if err := dispatch(r.Context(), *selected, env); err != nil {

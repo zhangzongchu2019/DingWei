@@ -233,7 +233,9 @@ func (h *Hub) dispatchTaskLockNotices(ctx context.Context, svc *td.Service) {
 			}
 			body := fmt.Sprintf("任务锁提醒：%s；仓库 %s:%s:%s；%s/%s；固定C=%s；ref=%s；PR head=%s；PR state=%s；比较状态=%s；策略=%s；generation=%d；%s。请通过任务锁接口重核当前资格与锁状态。", n.Type, n.Key.Provider, n.Key.Instance, n.Key.Repository, n.Key.ChangeDir, n.Key.TaskID, l.CommitSHA, l.ObservedCommitSHA, l.PRHeadSHA, l.PRRemoteState, l.ComparisonState, td.ComparisonPolicyVersion(), n.Generation, pr+recovery)
 			env := model.Envelope{ID: n.SourceEnvelopeID, From: sessionAddress(systemAddressName, key), To: sessionAddress(name, key), TS: h.now().Unix(), Body: body, Meta: map[string]any{"kind": "r10_task_notice", "r10_notice_id": n.ID, "r10_key": n.Key, "reply_policy": "no_reply", "conversation_terminal": true}}
-			e = h.RouteEnvelope(context.WithValue(ctx, taskDispatchContextKey{}, n.ID), env)
+			routeCtx := context.WithValue(ctx, taskDispatchContextKey{}, n.ID)
+			routeCtx = context.WithValue(routeCtx, durableTargetIdentityContextKey{}, a.ID)
+			e = h.RouteEnvelope(routeCtx, env)
 			state, reason := "queued", "hub_queued_not_opened"
 			// RouteEnvelope publishes the real reliable transport ID into this
 			// Hub-owned metadata map. The source envelope ID is a different key.

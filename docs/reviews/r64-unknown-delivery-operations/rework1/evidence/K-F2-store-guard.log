@@ -1,0 +1,6 @@
+--- FAIL: TestUnknownDeliveryOperationRejectsChainedRetryRoot (0.17s)
+    unknown_delivery_operation_test.go:101: A→B→C retry error=<nil>, want conflict
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	0.179s
+FAIL
+mutation_rc=1

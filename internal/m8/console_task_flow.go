@@ -427,7 +427,9 @@ func (h *Hub) dispatchTaskNotifications(ctx context.Context) {
 				continue
 			}
 			env := model.Envelope{ID: item.ID, From: sessionAddress(systemAddressName, key), To: sessionAddress(name, key), TS: h.now().Unix(), Body: item.Body, Meta: map[string]any{"kind": "task_assigned", "reply_policy": "no_reply", "conversation_terminal": true, "task_flow_internal": true}}
-			if err = h.RouteEnvelope(context.WithValue(ctx, taskNotificationContextKey{}, true), env); err != nil {
+			routeCtx := context.WithValue(ctx, taskNotificationContextKey{}, true)
+			routeCtx = context.WithValue(routeCtx, durableTargetIdentityContextKey{}, a.ID)
+			if err = h.RouteEnvelope(routeCtx, env); err != nil {
 				continue
 			}
 			_ = repo.FinishConsoleTaskNotification(ctx, item.ID, h.now())

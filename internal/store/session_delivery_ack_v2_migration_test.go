@@ -69,6 +69,9 @@ func TestSessionDeliveryACKV2MigrationPreservesHistoricalRowsAndUnknownSemantics
 	if _, err := db.db.ExecContext(ctx, `ALTER TABLE session_delivery ADD COLUMN fr1_operation_id TEXT NOT NULL DEFAULT ''`); err != nil {
 		t.Fatal(err)
 	}
+	if _, err := db.db.ExecContext(ctx, `ALTER TABLE session_delivery ADD COLUMN target_agent_id TEXT`); err != nil {
+		t.Fatal(err)
+	}
 	for _, state := range states {
 		d, err := db.GetSessionDelivery(ctx, state)
 		if err != nil || d == nil {

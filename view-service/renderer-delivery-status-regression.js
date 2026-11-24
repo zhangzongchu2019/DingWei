@@ -4,14 +4,29 @@ const {finishRegression, launchChromium, regressionCollector, startRendererServe
 (async () => {
   const fixture = await startRendererServer();
   let browser;
+  const unknownRequests=[],unknownOperationRequests=[],confirmPrompts=[];
   try {
     browser = await launchChromium();
     const page = await browser.newPage({viewport: {width: 1280, height: 900}});
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    await page.addInitScript(()=>{window.__unknownUxTestNow=Date.parse('2026-11-11T00:00:00Z');window.__viewUnknownUxNow=()=>window.__unknownUxTestNow;});
+    await page.addInitScript(()=>{window.__unknownUxTestNow=Date.parse('2026-11-11T00:00:00Z');window.__viewUnknownUxNow=()=>window.__unknownUxTestNow;window.confirm=m=>{window.__unknownConfirmPrompts.push(m);return true;};window.__unknownConfirmPrompts=[];});
     await page.route('**/status', r => r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({session:'local-fixture',state:'idle',readonly:false,can_write:true})}));
     await page.route('**/events', r => r.fulfill({status:200,contentType:'text/event-stream',body:''}));
+    await page.route('**/admitted-reconciliation', r => r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({sampled_at:'2026-11-24T05:00:00Z',current_runtime:{connected:true,unresolved_admitted:[{delivery_id:'admitted-current',turn_id:'turn-current',admitted_age_seconds:1200,last_progress_at:'2026-11-24T04:40:00Z',missing_evidence:['terminal_turn_outcome'],state:'injected'}]},history:[{delivery_id:'admitted-history',turn_id:'turn-history',admitted_age_seconds:3000,last_progress_at:'2026-11-24T04:10:00Z',missing_evidence:[],state:'processed'}]})}));
+    await page.route('**/unconfirmed-deliveries**', r => {
+      const request=r.request(),url=new URL(request.url());
+      if(request.method()==='POST'){
+        const body=request.postDataJSON();unknownOperationRequests.push({path:url.pathname,body});
+        if(url.pathname.endsWith('/preview'))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({operation_id:'op-fixture',confirmation_token:'token-fixture',count:body.delivery_ids.length})});
+        return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({operation_id:'op-fixture',action:'retry',delivery_ids:body.delivery_ids||['snapshot-1'],retry_ids:['retry-fixture'],outcome:'committed'})});
+      }
+      const cursor=url.searchParams.get('cursor');
+      unknownRequests.push({cursor,state:url.searchParams.get('state')||''});
+      const common={sampled_at:'2026-11-24T05:00:00Z',agent_id:'agent-fixture',total:2,counts:{admission_unknown:1,injected:1,delivered:0},filter_count:2,unparseable_time_count:0};
+      const page=cursor==='fixture-next'?{...common,items:[{id:'snapshot-2',state:'injected',created_at:'2026-11-24T04:00:00Z',updated_at:'2026-11-24T04:01:00Z',turn_id:'turn-2',can_archive:true,can_retry:false}],next_cursor:''}:{...common,filter_count:url.searchParams.get('state')==='admission_unknown'?1:2,items:[{id:'snapshot-1',state:'admission_unknown',created_at:'2026-11-24T03:00:00Z',updated_at:'2026-11-24T03:01:00Z',can_archive:true,can_retry:true}],snapshot_id:'snapshot-fixture',first_cursor:'fixture-first',next_cursor:cursor?'':'fixture-next'};
+      return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(page)});
+    });
     await page.goto(fixture.url + '?mock=1&unlocked=1', {waitUntil:'domcontentloaded'});
     const checks = regressionCollector();
     await page.evaluate(() => {
@@ -42,12 +57,93 @@ const {finishRegression, launchChromium, regressionCollector, startRendererServe
     await checks.check('UNKNOWN_COPY_AND_NO_QUEUE_TIMER', async()=>{
       const row=page.locator('.waiting-item[data-delivery-id="unknown"]');
       const text=await row.innerText();
-      assert.ok(text.includes('已送达，Agent 忙时无法确认是否已接收'));
-      assert.ok(!(text.includes('已排队')||text.includes('Agent 正忙：')));
+      assert.ok(text.includes('可能已送达，但尚未确认目标是否接收'));
+      assert.ok(!(text.includes('已排队')||text.includes('Agent 忙')));
       assert.strictEqual(await row.locator('.model-queued-wait').count(),0);
-      assert.ok((await page.locator('#inboxUnknownList').innerText()).includes('已送达，Agent 忙时无法确认是否已接收'));
+      assert.ok((await page.locator('#inboxUnknownList').innerText()).includes('可能已送达，但尚未确认目标是否接收'));
       assert.strictEqual(await row.locator('.waiting-retry-btn').count(),0);
     });
+    await checks.check('GENERIC_UNKNOWN_DOES_NOT_CLAIM_AGENT_BUSY',async()=>{
+      const copy=await page.evaluate(()=>({generic:unknownEvidenceCopy({reason:'future_unclassified_reason'}),busy:unknownEvidenceCopy({reason:'agent_busy'})}));
+      assert.strictEqual(copy.generic,'投递阶段未知，请核对状态证据');
+      assert.strictEqual(copy.busy,'排队等待目标空闲');
+      assert.ok(!copy.generic.includes('Agent 忙'));
+    });
+    const callsBeforeReconciliation=await page.evaluate(()=>controlCalls.length);
+    await page.locator('#inboxAdmittedReconciliationDetails summary').click();
+    await page.locator('#inboxAdmittedReconciliationRefresh').click();
+    await page.waitForFunction(()=>!document.getElementById('inboxAdmittedReconciliationStatus').textContent.includes('正在读取'));
+    await checks.check('ADMITTED_RECONCILIATION_IS_READ_ONLY_AND_SPLIT',async()=>{
+      const statusText=await page.locator('#inboxAdmittedReconciliationStatus').innerText();
+      assert.ok(statusText.includes('告警：1 条已入场超过 15 分钟'),statusText);
+      assert.ok((await page.locator('#inboxAdmittedReconciliationCurrent').innerText()).includes('admitted-current'));
+      assert.ok((await page.locator('#inboxAdmittedReconciliationHistory').innerText()).includes('admitted-history'));
+      assert.strictEqual(await page.evaluate(()=>controlCalls.length),callsBeforeReconciliation);
+      assert.strictEqual(await page.locator('#inboxAdmittedReconciliation button').count(),1);
+    });
+    await page.locator('#inboxUnknownSnapshotDetails summary').click();
+    await page.locator('#inboxUnknownSnapshotRefresh').click();
+    await page.waitForFunction(()=>!document.getElementById('inboxUnknownSnapshotCounts').textContent.includes('正在读取'));
+    await checks.check('DATABASE_UNKNOWN_COUNT_AND_FIRST_PAGE',async()=>{
+      assert.ok((await page.locator('#inboxUnknownSnapshotCounts').innerText()).includes('数据库总计 2'));
+      assert.strictEqual(await page.locator('#inboxUnknownSnapshotList > li').count(),1);
+      assert.ok((await page.locator('#inboxUnknownSnapshotList').innerText()).includes('snapshot-1'));
+    });
+    await page.locator('#inboxUnknownSnapshotNext').click();
+    await page.waitForFunction(()=>document.getElementById('inboxUnknownSnapshotList').textContent.includes('snapshot-2'));
+    await checks.check('DATABASE_UNKNOWN_CURSOR_PAGES_WITHOUT_DUPLICATE',async()=>{
+      assert.strictEqual(await page.locator('#inboxUnknownSnapshotList > li').count(),1);
+      assert.ok((await page.locator('#inboxUnknownSnapshotList').innerText()).includes('snapshot-2'));
+      assert.strictEqual(await page.locator('#inboxUnknownSnapshotNext').isDisabled(),true);
+    });
+    const filteredUnknownResponse=page.waitForResponse(response=>response.url().includes('/unconfirmed-deliveries')&&response.url().includes('state=admission_unknown'));
+    await page.locator('#inboxUnknownSnapshotState').selectOption('admission_unknown');
+    await filteredUnknownResponse;
+    await checks.check('UNKNOWN_FILTER_REUSES_SNAPSHOT_FIRST_CURSOR',async()=>{
+      const request=unknownRequests.at(-1);
+      assert.strictEqual(request.cursor,'fixture-first');
+      assert.strictEqual(request.state,'admission_unknown');
+      assert.ok((await page.locator('#inboxUnknownSnapshotList').innerText()).includes('snapshot-1'));
+    });
+    await checks.check('FIXED_PAGE_SELECTION_IS_NOT_GLOBAL_CLEAR',async()=>{
+      assert.ok((await page.locator('#inboxUnknownSelectionCount').innerText()).includes('仅当前页'));
+      assert.strictEqual(await page.locator('#inboxUnknownSnapshotActions button').count(),2);
+      assert.strictEqual(await page.locator('#inboxUnknownSnapshotList input[type=checkbox]').count(),1);
+    });
+    await page.locator('#inboxUnknownSnapshotList input[data-unknown-id="snapshot-1"]').check();
+    await page.locator('#inboxUnknownRetrySelected').click();
+    await page.waitForFunction(()=>document.getElementById('inboxUnknownSnapshotCounts').textContent.includes('已建立 1 条关联重投'));
+    await checks.check('RETRY_USES_TWO_CONFIRMATIONS_AND_IDEMPOTENT_OPERATION',async()=>{
+      const prompts=await page.evaluate(()=>window.__unknownConfirmPrompts);
+      assert.strictEqual(prompts.length,2);
+      assert.ok(prompts[0].includes('预演'));
+      assert.ok(prompts[1].includes('第二次确认')&&prompts[1].includes('可能已经执行'));
+      assert.strictEqual(unknownOperationRequests.length,2);
+      assert.ok(unknownOperationRequests[0].path.endsWith('/preview'));
+      assert.deepStrictEqual(unknownOperationRequests[0].body.delivery_ids,['snapshot-1']);
+      assert.ok(unknownOperationRequests[1].path.endsWith('/commit'));
+      assert.strictEqual(unknownOperationRequests[1].body.operation_id,'op-fixture');
+    });
+    await page.locator('#inboxUnknownSnapshotList input[data-unknown-id="snapshot-1"]').check();
+    await page.locator('#inboxUnknownArchiveSelected').click();
+    await page.waitForFunction(()=>document.getElementById('inboxUnknownSnapshotCounts').textContent.includes('已归档 1 条'));
+    await checks.check('ARCHIVE_IS_PERSISTENT_OPERATION_WITH_EXPLICIT_SELECTION',async()=>{
+      const prompts=await page.evaluate(()=>window.__unknownConfirmPrompts);
+      assert.strictEqual(prompts.length,3);
+      assert.ok(prompts[2].includes('保留原始记录'));
+      assert.strictEqual(unknownOperationRequests.length,4);
+      assert.ok(unknownOperationRequests[2].path.endsWith('/preview'));
+      assert.strictEqual(unknownOperationRequests[2].body.action,'archive');
+      assert.deepStrictEqual(unknownOperationRequests[2].body.delivery_ids,['snapshot-1']);
+      assert.ok(unknownOperationRequests[3].path.endsWith('/commit'));
+    });
+    await page.setViewportSize({width:393,height:852});
+    await checks.check('ADMITTED_RECONCILIATION_FITS_393PX',async()=>{
+      const widths=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,panel:document.querySelector('#inboxAdmittedReconciliation').getBoundingClientRect().width}));
+      assert.ok(widths.scroll<=393,JSON.stringify(widths));
+      assert.ok(widths.panel<=widths.viewport,JSON.stringify(widths));
+    });
+    await page.setViewportSize({width:1280,height:900});
 
     await input('unknown-two');
     await emit({schema_version:'delivery.v2',kind:'delivery_update',message_id:'msg-unknown-two',observed_delivery_id:'unknown-two',delivery_stage:'helper_queued',reason:'model_admission_unknown',cancellable:false,ack_protocol:2,processing_mode:'driver',occurred_at:'2026-11-11T00:00:00Z'});
@@ -100,11 +196,19 @@ const {finishRegression, launchChromium, regressionCollector, startRendererServe
     await checks.check('RETRYABLE_BACKLOG_NO_QUEUED_TIMER', async()=>{
       for(const id of ['retryable-status','retried-status','retryable-reason-only']){
         const row=page.locator(`.waiting-item[data-delivery-id="${id}"]`),text=await row.innerText();
-        assert.ok(text.includes('Agent 忙时未能确认接收，可能未送达'),`${id} missing standard unknown copy`);
+        assert.ok(text.includes('可能已送达，但尚未确认目标是否接收'),`${id} missing evidence-classified unknown copy`);
         assert.ok(!text.includes('已排队')&&!text.includes('尚未注入会话'),`${id} has misleading timer copy`);
         assert.strictEqual(await row.locator('.model-queued-wait').count(),0,`${id} created queue timer`);
-        assert.ok((await page.locator('#inboxUnknownList').innerText()).includes('Agent 忙时未能确认接收，可能未送达'));
+        assert.ok((await page.locator('#inboxUnknownList').innerText()).includes('可能已送达，但尚未确认目标是否接收'));
       }
+    });
+
+    await input('admitted-no-terminal');
+    await emit({schema_version:'delivery.v2',kind:'delivery_update',message_id:'msg-admitted-no-terminal',observed_delivery_id:'admitted-no-terminal',delivery_stage:'cli_injected',reason:'turn_terminal_unknown',turn_id:'turn-admitted-no-terminal',cancellable:false,ack_protocol:2,processing_mode:'driver'});
+    await checks.check('ADMITTED_MISSING_TERMINAL_COPY_IS_EVIDENCE_BASED',async()=>{
+      const text=await page.locator('#timeline').innerText();
+      assert.ok(text.includes('已进入会话，尚缺回合结束记录'));
+      assert.ok(!text.includes('Agent 忙'));
     });
 
     // Keep the legacy-shaped fixture and verify it cannot acquire retry
@@ -258,6 +362,6 @@ const {finishRegression, launchChromium, regressionCollector, startRendererServe
       assert.ok(!keys.includes('dw-view-unknown-untracked-v1:'+encodeURIComponent('local-fixture')+':cap-500'));
     });
     await checks.check('NO_PAGE_ERRORS', async()=>assert.deepStrictEqual(errors,[]));
-    checks.finish(); console.log('DELIVERY_STATUS_BROWSER_PASS checks=20');
+    checks.finish(); console.log(`DELIVERY_STATUS_BROWSER_PASS checks=${checks.total}`);
   } finally { if(browser) await browser.close(); await fixture.close(); }
 })().catch(finishRegression);

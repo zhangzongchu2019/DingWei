@@ -223,6 +223,7 @@ type Hub struct {
 	viewRetryMu       sync.Mutex
 	unknownDeliveryMu sync.Mutex
 	unknownDeliveries map[string]map[string]time.Time
+	unknownSnapshots  *unknownDeliverySnapshotManager
 	viewV2Nonces      map[string]time.Time
 	viewV2Requests    map[string]viewV2RequestResult
 	deliveryNotices   map[string]time.Time
@@ -455,6 +456,7 @@ func New(repo store.Repository, consoleAuthMode ConsoleAuthMode) *Hub {
 		viewV2Requests:                map[string]viewV2RequestResult{},
 		deliveryNotices:               map[string]time.Time{},
 		unknownDeliveries:             map[string]map[string]time.Time{},
+		unknownSnapshots:              newUnknownDeliverySnapshotManager(),
 		capabilityPendingAdmissions:   map[string]*capabilityPendingAdmission{},
 		startedAt:                     time.Now().UTC(),
 		restartWindow:                 envDuration("WP_RESTART_STABILITY_WINDOW", time.Minute),
@@ -4548,7 +4550,13 @@ func (h *Hub) routeToSession(ctx context.Context, keyID, sessionName string, env
 			h.unclaimEnvelope(subAgentClaimKey(env), sig)
 			return err
 		}
-		delivery := model.SessionDelivery{SubRoute: route, SourceAgentID: sourceAgentID, ID: deliveryID, KeyID: keyID, SessionName: sessionName, Envelope: string(payload), SourceMessageID: env.ID, SourceType: deliverySourceType(env), Provenance: provenanceJSON(env)}
+		targetAgentID, _ := ctx.Value(durableTargetIdentityContextKey{}).(string)
+		if targetAgentID == "" && h.Identity != nil {
+			if targetAgent, active := h.newPlatformAgentAt(ctx, keyID, sessionName); active && targetAgent.State == identity.AgentActive {
+				targetAgentID = targetAgent.ID
+			}
+		}
+		delivery := model.SessionDelivery{SubRoute: route, SourceAgentID: sourceAgentID, TargetAgentID: targetAgentID, ID: deliveryID, KeyID: keyID, SessionName: sessionName, Envelope: string(payload), SourceMessageID: env.ID, SourceType: deliverySourceType(env), Provenance: provenanceJSON(env)}
 		if capabilityPending {
 			delivery.State = capabilityPendingState
 			delivery.Provenance = capabilityPendingProvenance

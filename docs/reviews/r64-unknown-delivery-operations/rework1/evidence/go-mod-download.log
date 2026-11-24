@@ -1,0 +1,2 @@
+GOPROXY=https://proxy.golang.org go mod download
+exit=0

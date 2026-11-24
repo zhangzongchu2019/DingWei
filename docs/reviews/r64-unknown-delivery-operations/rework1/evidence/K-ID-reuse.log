@@ -1,0 +1,6 @@
+--- FAIL: TestUnknownDeliveryRetryReusesOneStableDerivedID (0.00s)
+    unknown_delivery_operations_http_test.go:20: retry ID must be stable, non-empty and distinct from original: first="source-delivery-a" second="source-delivery-a" original="source-delivery-a"
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.007s
+FAIL
+mutation_rc=1
