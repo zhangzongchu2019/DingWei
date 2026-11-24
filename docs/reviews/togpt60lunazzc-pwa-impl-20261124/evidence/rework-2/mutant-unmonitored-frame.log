@@ -1,0 +1,4 @@
+REQUEST_FAILED http://localhost:42501/api/console/write-pending net::ERR_ABORTED
+FAIL PWA browser contract mutation=trust-unmonitored-frame: Error: unmonitored frame with a server-held write remains unsafe
+    at check (/data/ai-dev-data/work/pwa-impl-20261124/view-service/console-pwa-regression.js:61:58)
+    at /data/ai-dev-data/work/pwa-impl-20261124/view-service/console-pwa-regression.js:124:5

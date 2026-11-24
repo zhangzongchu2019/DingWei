@@ -1,0 +1,4 @@
+PASS pwa-layout variant=pwa-only width=1280 main=900 viewport=900 controls=static toolbar=true hits=#humanInput:layout-renderer-frame/humanInput,#sendBtn:layout-renderer-frame/sendBtn
+PASS pwa-layout variant=pwa-only width=393 main=900 viewport=900 controls=static toolbar=true hits=#humanInput:layout-renderer-frame/humanInput,#sendBtn:layout-renderer-frame/sendBtn
+PASS pwa-layout variant=pwa-plus-renderer-b180987e width=1280 main=900 viewport=900 controls=static toolbar=true hits=#humanInput:layout-renderer-frame/humanInput,#sendBtn:layout-renderer-frame/sendBtn
+PASS pwa-layout variant=pwa-plus-renderer-b180987e width=393 main=900 viewport=900 controls=static toolbar=true hits=#humanInput:layout-renderer-frame/humanInput,#sendBtn:layout-renderer-frame/sendBtn
