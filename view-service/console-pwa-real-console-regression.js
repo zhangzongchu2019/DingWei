@@ -50,6 +50,11 @@ server.on('connection',s=>{sockets.add(s);s.on('close',()=>sockets.delete(s))});
  const activation=()=>p.evaluate(()=>Promise.race([new Promise(resolve=>{const ch=new MessageChannel();ch.port1.onmessage=e=>resolve(e.data);navigator.serviceWorker.controller.postMessage({type:'PWA_ACTIVATE_AFTER_CONFIRM'},[ch.port2])}),new Promise(r=>setTimeout(()=>r({timeout:true}),6000))]));
  const dirty=await activation();check(dirty.activated===false,'real iframe draft blocks activation',dirty);
  await f.fill('#humanInput','');const clean=await activation();check(clean.activated===true,'clean real Console and iframe allow confirmed activation',clean);
+ // Integration: the unknown-delivery filter has a declared default and still participates in draft protection.
+ const filterDefault=await f.locator('#inboxUnknownSnapshotState').evaluate(el=>({value:el.value,selected:el.options[0].selected,defaultSelected:el.options[0].defaultSelected}));
+ check(filterDefault.value===''&&filterDefault.selected&&filterDefault.defaultSelected,'unknown filter initial selection is its declared default',filterDefault);
+ await f.selectOption('#inboxUnknownSnapshotState','admission_unknown');const changedFilter=await activation();check(changedFilter.activated===false,'changed unknown filter still blocks update safety',changedFilter);
+ await f.selectOption('#inboxUnknownSnapshotState','');const resetFilter=await activation();check(resetFilter.activated===true,'restored unknown filter permits confirmed activation',resetFilter);
  await p.evaluate(()=>closeTab('review.zzc'));const afterClose=await activation();check(afterClose.activated===true,'closing iframe restores update safety',afterClose);
  await ctx.close();
  }catch(e){if(!browser){environmentUnavailable=true;console.error(`ENVIRONMENT_UNAVAILABLE PWA real Console engine=${mode}: ${e.message||e}`)}else{checks.push({name:'probe exception',ok:false,error:e.stack});console.error(e.stack)}}finally{if(browser)await browser.close();for(const s of sockets)s.destroy();server.close()}
