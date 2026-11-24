@@ -1,0 +1,42 @@
+diff --git a/view-service/r15-session-history-browser-regression.js b/view-service/r15-session-history-browser-regression.js
+index fc7a2717f..7fcf24ec2 100644
+--- a/view-service/r15-session-history-browser-regression.js
++++ b/view-service/r15-session-history-browser-regression.js
+@@ -63,11 +63,16 @@ const server = http.createServer((req, res) => {
+     let events = before === '101'
+       ? Array.from({ length: 100 }, (_, i) => eventRow(1 + i))
+       : Array.from({ length: 100 }, (_, i) => eventRow(101 + i));
+-    if(shortHistory&&before!=='101')events=shortHistory==='empty'?events.map(row=>({...row,event:JSON.stringify({kind:'state_change',data:{change:'synthetic_epoch_seed'}})})):[eventRow(101)];
++    // Exhaust the bounded five-page initial fill before testing manual short-page gestures.
++    // The sixth page remains the original 1..100 exclusive-cursor page.
++    if(shortHistory&&before!=='101'){
++      const seq=before?Number(before)-100:501;
++      events=(shortHistory==='empty'||seq>101)?Array.from({length:100},(_,i)=>({...eventRow(seq+i),event:JSON.stringify({kind:'state_change',data:{change:'synthetic_epoch_seed'}})})):[eventRow(seq)];
++    }
+     const page = {
+-      generation: 'generation-r15', high_water: 200, events,
++      generation: 'generation-r15', high_water: shortHistory?600:200, events,
+       gaps: forcedHistoryGap ? [{ after_seq: 100, started_at: new Date(1700000000000).toISOString(), reason: 'feature_disabled', lost_events: 1 }] : [],
+-      has_older: before !== '101', before_seq: before === '101' ? null : 101, gap_before: forcedHistoryGap,
++      has_older: before !== '101', before_seq: before === '101' ? null : (shortHistory?(before?Number(before)-100:501):101), gap_before: forcedHistoryGap,
+     };
+     const send=()=>{res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });res.end(JSON.stringify(page));};
+     if(before&&holdOlder){res.writeHead(200,{'content-type':'application/json','cache-control':'no-store'});res.flushHeaders();heldOlder.push(()=>res.end(JSON.stringify(page)));}else send();return;
+@@ -76,7 +81,7 @@ const server = http.createServer((req, res) => {
+     res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', connection: 'keep-alive' });
+     eventStreams.add(res);
+     const live = { kind: 'assistant_text', text: 'R15_LIVE_SEQ_201', delivery_id: 'r15-live', turn_id: 'r15-live' };
+-    if(shortHistory==='empty'){res.write(': open\n\n');req.on('close',()=>{eventStreams.delete(res);try{res.end();}catch(_){}});return;}
++    if(shortHistory){res.write(': open\n\n');req.on('close',()=>{eventStreams.delete(res);try{res.end();}catch(_){}});return;}
+     if (forcedHistoryFailure !== 503) live._history = { generation: 'generation-r15', seq: 201, event_id: 'r15-live-201' };
+     res.write(`data: ${JSON.stringify(live)}\n\n`);
+     req.on('close', () => { eventStreams.delete(res); try { res.end(); } catch (_) {} }); return;
+@@ -225,7 +230,7 @@ async function main() {
+       }
+       const loaded=await short.getByText('R15_HISTORY_SEQ_001').waitFor({timeout:7000}).then(()=>true,()=>false);
+       assert.ok(loaded,'upward gesture on a short or empty history page must load older records');
+-      assert.deepStrictEqual(seenCursors.slice(startRequests),['latest','101'],'short-page paging must use one exclusive cursor request');
++      assert.deepStrictEqual(seenCursors.slice(startRequests),['latest','501','401','301','201','101'],'bounded initial fill plus short-page gesture must use each exclusive cursor exactly once');
+       await short.close();
+     }
+     const gapPage = await browser.newPage({ viewport: { width: 1280, height: 800 } });

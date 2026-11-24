@@ -1,0 +1,36 @@
+{
+  "engine": "chromium",
+  "version": "141.0.7390.37",
+  "results": [
+    {
+      "name": "k31-offturn",
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "source": "81b52f2f",
+      "mutation": "",
+      "projection": {
+        "turns": 0,
+        "assistantSections": 0,
+        "offturnFolds": 1,
+        "visibleText": "这段历史未保存\n回合外输出（Claude）94 条 · 22:13:20",
+        "allText": "这段历史未保存回合外输出（Claude）94 条 · 22:13:20"
+      },
+      "pass": true,
+      "requests": [
+        {
+          "url": "/view/fill/history",
+          "count": 1,
+          "at": 1795489245141,
+          "status": 200,
+          "events": 100,
+          "assistant_text": 94,
+          "gaps": 100,
+          "has_older": true,
+          "before_seq": 1
+        }
+      ],
+      "statusRequests": 1,
+      "elapsedMs": 340
+    }
+  ]
+}

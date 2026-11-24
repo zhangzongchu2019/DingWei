@@ -1,0 +1,138 @@
+diff --git a/view-service/renderer-canary-sse.html b/view-service/renderer-canary-sse.html
+index c3f6b489b..5110924dd 100644
+--- a/view-service/renderer-canary-sse.html
++++ b/view-service/renderer-canary-sse.html
+@@ -293,6 +293,8 @@
+     #historyOlder:focus-visible { position:static;width:auto;height:34px;clip-path:none; }
+     #historyFeedback { font-size:12px;color:var(--muted); }
+     body.console-view header.topbar { display:none; }
++    /* The hidden embedded header leaves two in-flow grid items: history and composer. */
++    body.console-view .app { grid-template-rows: minmax(0, 1fr) auto; }
+     #mobileStatus,#inputUnavailable,#mobileTools { display:none; }
+     .icon-btn { width: 36px; padding: 0; }
+     .icon-btn:hover, .text-btn:hover, .file-label:hover { border-color: var(--accent); }
+@@ -2803,7 +2805,8 @@
+       }
+       if (ev?._history_gap) {
+         const notice = document.createElement('div');
+-        notice.className = 'event-card';
++        notice.className = 'event-card history-gap-notice';
++        notice.dataset.historyGapCount = '1';
+         notice.textContent = '这段历史未保存';
+         timeline.appendChild(notice);
+       }
+@@ -5611,7 +5614,18 @@
+       if (historyEventIDs.size > 20000) historyEventIDs.delete(historyEventIDs.values().next().value);
+       return false;
+     }
+-    async function loadSessionHistory(before = null) {
++    function mergeAdjacentHistoryGaps() {
++      let previous = null;
++      for (const node of [...timeline.children]) {
++        if (node.classList.contains('history-gap-notice') && previous?.classList.contains('history-gap-notice')) {
++          previous.dataset.historyGapCount = String((Number(previous.dataset.historyGapCount) || 1) + (Number(node.dataset.historyGapCount) || 1));
++          node.remove();
++        } else {
++          previous = node;
++        }
++      }
++    }
++    async function loadSessionHistory(before = null, timeoutMs = 2100) {
+       if (historyLoading) return;
+       historyLoading = true;
+       historyOlder.disabled = true;
+@@ -5620,15 +5634,16 @@
+         if (historyGeneration) url.searchParams.set('generation', historyGeneration);
+         if (before) url.searchParams.set('before', String(before));
+         const controller = new AbortController();
+-        const timeout = setTimeout(() => controller.abort(), 2100);
+-        let response;
+-        try { response = await fetch(url, { credentials: 'same-origin', cache: 'no-store', signal: controller.signal }); }
+-        finally { clearTimeout(timeout); }
+-        if (!response.ok) {
+-          if (!before && response.status===503) return; // Existing feature-disabled contract: keep the live view.
+-          throw new Error('history HTTP ' + response.status);
+-        }
+-        const page = await response.json();
++        const timeout = setTimeout(() => controller.abort(), Math.max(1, timeoutMs));
++        let page;
++        try {
++          const response = await fetch(url, { credentials: 'same-origin', cache: 'no-store', signal: controller.signal });
++          if (!response.ok) {
++            if (!before && response.status===503) return; // Existing feature-disabled contract: keep the live view.
++            throw new Error('history HTTP ' + response.status);
++          }
++          page = await response.json();
++        } finally { clearTimeout(timeout); }
+         document.getElementById('historyFeedback').hidden = true;
+         historyRetryNeedsGesture = false;
+         const priorGeneration = historyGeneration;
+@@ -5679,13 +5694,15 @@
+         if (anchor && Number.isFinite(anchorTop)) timeline.scrollTop += anchor.getBoundingClientRect().top - anchorTop;
+         if (page.gap_before || (priorGeneration && historyGeneration && priorGeneration !== historyGeneration) || page.gaps?.length) {
+           const notice = document.createElement('div');
+-          notice.className = 'event-card';
++          notice.className = 'event-card history-gap-notice';
++          notice.dataset.historyGapCount = String(Math.max(1, page.gaps?.length || 0));
+           notice.textContent = '这段历史未保存';
+           timeline.prepend(notice);
+         }
+         recomputeOffturnFolds();
+         if (before && page.events?.length) historyWindowExpanded = true;
+         historyBefore = page.before_seq || (page.events?.length ? page.events[0].cursor.seq : null);
++        return true;
+       } catch (_) {
+         // A failed history request leaves live SSE available; a fresh scroll or accessible entry retries.
+         const feedback = document.getElementById('historyFeedback');
+@@ -5744,7 +5761,7 @@
+       historySentinel = first;
+       if (first) historyObserver.observe(first);
+     }
+-    new MutationObserver(observeHistoryTop).observe(timeline,{childList:true});
++    new MutationObserver(() => { mergeAdjacentHistoryGaps(); observeHistoryTop(); }).observe(timeline,{childList:true});
+     timeline.addEventListener('scroll',()=>requestOlderNearTop(),{passive:true});
+     timeline.addEventListener('wheel',event=>{if(event.deltaY<0)requestOlderNearTop(true);},{passive:true});
+     let historyTouchStartY=null,historyTouchConsumed=false;
+@@ -5757,6 +5774,29 @@
+     };
+     timeline.addEventListener('touchmove',event=>historyTouchUp(event.touches?.[0]?.clientY),{passive:true});
+     timeline.addEventListener('touchend',event=>{historyTouchUp(event.changedTouches?.[0]?.clientY);historyTouchStartY=null;},{passive:true});
++    // Raw history pages may contain only state/tool events, not readable dialogue.
++    // Bound this one-time fill independently of manual upward paging; never await it before input authorization.
++    let initialHistoryFillCancelled = false;
++    for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
++      timeline.addEventListener(type, () => { initialHistoryFillCancelled = true; }, { passive: true });
++    }
++    function historyConversationCount() {
++      const nodes = cliViewOn()
++        ? document.querySelectorAll('#timeline-cli .cli-user, #timeline-cli .cli-assistant')
++        : timeline.querySelectorAll('.turn-user .event-content, .turn-assistant .event-content, .message-card.user .event-content, .message-card.assistant .event-content, .offturn-fold[open] .offturn-fold-body');
++      return [...nodes].filter(node => node.textContent.replace(/^[›•]\s*/, '').trim() && node.getClientRects().length).length;
++    }
++    async function fillInitialHistory(startedAt) {
++      const deadline = startedAt + 8000;
++      for (let pages = 1; pages < 5; pages++) {
++        if (initialHistoryFillCancelled || historyLoading || historyRetryNeedsGesture || !historyHasOlder || !historyBefore || historyConversationCount() >= 20) return;
++        const remaining = deadline - performance.now();
++        if (remaining <= 0) return;
++        const before = historyBefore;
++        const loaded = await loadSessionHistory(before, Math.min(2100, remaining));
++        if (!loaded || historyBefore === before) return;
++      }
++    }
+     async function startApp() {
+       resetConversation();
+       updateLocalTime();
+@@ -5768,9 +5808,11 @@
+       connectEventStream();
+       await Promise.race([streamOpen, new Promise(resolve => setTimeout(resolve, 2100))]);
+       initialHistoryStreamOpen = null;
+-      await loadSessionHistory();
++      const historyStartedAt = performance.now();
++      const initialHistoryLoaded = await loadSessionHistory();
+       await refreshStatus();
+       startViewRefresh();
++      if (initialHistoryLoaded) void fillInitialHistory(historyStartedAt);
+     }
+ 
+     function clearStreamConnectTimer() {

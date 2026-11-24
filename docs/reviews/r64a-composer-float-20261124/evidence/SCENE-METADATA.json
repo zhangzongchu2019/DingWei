@@ -1,0 +1,30 @@
+{
+  "source": "组长转prodops，只读聚合；本席未独立取现网",
+  "source_delivery": "dw-dlv_c081ace7da2a3d59e0fa827ce48003e0",
+  "capture_utc": "not_provided",
+  "k31": {
+    "status": 200,
+    "response_bytes": 97290,
+    "events": 100,
+    "has_older": true,
+    "gap_before": false,
+    "gaps": 100,
+    "gap_reason": "agent_capacity",
+    "assistant_text": 94,
+    "state_change": 6
+  },
+  "qwen": {
+    "status": 200,
+    "response_bytes": 87503,
+    "events": 100,
+    "has_older": true,
+    "gap_before": false,
+    "gaps": 100,
+    "gap_reason": "agent_capacity",
+    "state_change": 97,
+    "tool_call": 3,
+    "assistant_text": 0,
+    "events_since_0014Z": 9436
+  },
+  "identity_shape": "distinct turn/delivery/item counts pending; never infer from event count"
+}

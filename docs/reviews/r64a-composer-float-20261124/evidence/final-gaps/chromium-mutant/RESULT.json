@@ -1,0 +1,476 @@
+{
+  "engine": "chromium",
+  "version": "141.0.7390.37",
+  "rows": [
+    {
+      "name": "page",
+      "source": "worktree",
+      "notices": [
+        {
+          "text": "这段历史未保存",
+          "segments": 100
+        }
+      ],
+      "requests": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "live",
+      "source": "worktree",
+      "notices": [
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 1
+        }
+      ],
+      "requests": 1,
+      "expected": 1,
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: live: adjacent history gap notices MUST coalesce without crossing visible content\n\n100 !== 1\n\n    at /tmp/wt-coder-composer-float-20261124/view-service/renderer-history-gap-regression.js:30:10"
+    },
+    {
+      "name": "cross",
+      "source": "worktree",
+      "notices": [
+        {
+          "text": "这段历史未保存",
+          "segments": 100
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 100
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 100
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 100
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 100
+        }
+      ],
+      "requests": 5,
+      "expected": 1,
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: cross: adjacent history gap notices MUST coalesce without crossing visible content\n\n5 !== 1\n\n    at /tmp/wt-coder-composer-float-20261124/view-service/renderer-history-gap-regression.js:30:10"
+    },
+    {
+      "name": "separated",
+      "source": "worktree",
+      "notices": [
+        {
+          "text": "这段历史未保存",
+          "segments": 50
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 50
+        }
+      ],
+      "requests": 1,
+      "expected": 2,
+      "pass": true
+    }
+  ]
+}

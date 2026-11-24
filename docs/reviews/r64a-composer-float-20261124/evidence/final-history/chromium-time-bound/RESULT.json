@@ -1,0 +1,74 @@
+{
+  "engine": "chromium",
+  "version": "141.0.7390.37",
+  "results": [
+    {
+      "name": "budget",
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "source": "worktree",
+      "mutation": "drop-time-bound",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: history fill total time budget MUST abort the slow final response\n    at /tmp/wt-coder-composer-float-20261124/view-service/renderer-initial-history-regression.js:67:4",
+      "requests": [
+        {
+          "url": "/view/fill/history",
+          "count": 1,
+          "at": 1795489220286,
+          "status": 200,
+          "events": 100,
+          "assistant_text": 0,
+          "gaps": 100,
+          "has_older": true,
+          "before_seq": 901
+        },
+        {
+          "url": "/view/fill/history?generation=fill&before=901",
+          "count": 2,
+          "at": 1795489221817,
+          "status": 200,
+          "events": 100,
+          "assistant_text": 0,
+          "gaps": 100,
+          "has_older": true,
+          "before_seq": 801
+        },
+        {
+          "url": "/view/fill/history?generation=fill&before=801",
+          "count": 3,
+          "at": 1795489223782,
+          "status": 200,
+          "events": 100,
+          "assistant_text": 0,
+          "gaps": 100,
+          "has_older": true,
+          "before_seq": 701
+        },
+        {
+          "url": "/view/fill/history?generation=fill&before=701",
+          "count": 4,
+          "at": 1795489225745,
+          "status": 200,
+          "events": 100,
+          "assistant_text": 0,
+          "gaps": 100,
+          "has_older": true,
+          "before_seq": 601
+        },
+        {
+          "url": "/view/fill/history?generation=fill&before=601",
+          "count": 5,
+          "at": 1795489227714,
+          "status": 200,
+          "events": 100,
+          "assistant_text": 0,
+          "gaps": 100,
+          "has_older": true,
+          "before_seq": 501
+        }
+      ],
+      "statusRequests": 2,
+      "elapsedMs": 10616
+    }
+  ]
+}

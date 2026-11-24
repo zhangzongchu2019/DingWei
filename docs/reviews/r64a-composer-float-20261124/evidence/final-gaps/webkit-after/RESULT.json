@@ -1,0 +1,62 @@
+{
+  "engine": "webkit",
+  "version": "26.6",
+  "rows": [
+    {
+      "name": "page",
+      "source": "worktree",
+      "notices": [
+        {
+          "text": "这段历史未保存",
+          "segments": 100
+        }
+      ],
+      "requests": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "live",
+      "source": "worktree",
+      "notices": [
+        {
+          "text": "这段历史未保存",
+          "segments": 100
+        }
+      ],
+      "requests": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "cross",
+      "source": "worktree",
+      "notices": [
+        {
+          "text": "这段历史未保存",
+          "segments": 500
+        }
+      ],
+      "requests": 5,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "separated",
+      "source": "worktree",
+      "notices": [
+        {
+          "text": "这段历史未保存",
+          "segments": 50
+        },
+        {
+          "text": "这段历史未保存",
+          "segments": 50
+        }
+      ],
+      "requests": 1,
+      "expected": 2,
+      "pass": true
+    }
+  ]
+}

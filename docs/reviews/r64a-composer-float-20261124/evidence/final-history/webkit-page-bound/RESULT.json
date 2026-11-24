@@ -1,0 +1,85 @@
+{
+  "engine": "webkit",
+  "version": "26.6",
+  "results": [
+    {
+      "name": "limit",
+      "engine": "webkit",
+      "version": "26.6",
+      "source": "worktree",
+      "mutation": "drop-page-bound",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: initial history MUST stop after five total pages\n\n6 !== 5\n\n    at /tmp/wt-coder-composer-float-20261124/view-service/renderer-initial-history-regression.js:60:11",
+      "requests": [
+        {
+          "url": "/view/fill/history",
+          "count": 1,
+          "at": 1795489223231,
+          "status": 200,
+          "events": 100,
+          "assistant_text": 0,
+          "gaps": 100,
+          "has_older": true,
+          "before_seq": 901
+        },
+        {
+          "url": "/view/fill/history?generation=fill&before=901",
+          "count": 2,
+          "at": 1795489223287,
+          "status": 200,
+          "events": 100,
+          "assistant_text": 0,
+          "gaps": 100,
+          "has_older": true,
+          "before_seq": 801
+        },
+        {
+          "url": "/view/fill/history?generation=fill&before=801",
+          "count": 3,
+          "at": 1795489223303,
+          "status": 200,
+          "events": 100,
+          "assistant_text": 0,
+          "gaps": 100,
+          "has_older": true,
+          "before_seq": 701
+        },
+        {
+          "url": "/view/fill/history?generation=fill&before=701",
+          "count": 4,
+          "at": 1795489223317,
+          "status": 200,
+          "events": 100,
+          "assistant_text": 0,
+          "gaps": 100,
+          "has_older": true,
+          "before_seq": 601
+        },
+        {
+          "url": "/view/fill/history?generation=fill&before=601",
+          "count": 5,
+          "at": 1795489223333,
+          "status": 200,
+          "events": 100,
+          "assistant_text": 0,
+          "gaps": 100,
+          "has_older": true,
+          "before_seq": 501
+        },
+        {
+          "url": "/view/fill/history?generation=fill&before=501",
+          "count": 6,
+          "at": 1795489223353,
+          "status": 200,
+          "events": 20,
+          "assistant_text": 20,
+          "gaps": 100,
+          "has_older": true,
+          "before_seq": 481
+        }
+      ],
+      "statusRequests": 1,
+      "elapsedMs": 532
+    }
+  ]
+}

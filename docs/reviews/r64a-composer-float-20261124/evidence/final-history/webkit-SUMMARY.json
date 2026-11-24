@@ -1,0 +1,234 @@
+[
+  {
+    "name": "webkit-positive",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/webkit-positive"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "business_red": null,
+    "expected_assertion": null,
+    "utc_start": "2026-11-24T03:00:03.131827+00:00",
+    "utc_end": "2026-11-24T03:00:17.487035+00:00"
+  },
+  {
+    "name": "webkit-drop-fill",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=drop-fill",
+      "--case=sparse",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/webkit-drop-fill"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "business_red": true,
+    "expected_assertion": "sparse initial page MUST automatically",
+    "utc_start": "2026-11-24T03:00:17.487301+00:00",
+    "utc_end": "2026-11-24T03:00:22.371522+00:00"
+  },
+  {
+    "name": "webkit-page-bound",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=drop-page-bound",
+      "--case=limit",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/webkit-page-bound"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "business_red": true,
+    "expected_assertion": "initial history MUST stop after five total pages",
+    "utc_start": "2026-11-24T03:00:22.371760+00:00",
+    "utc_end": "2026-11-24T03:00:23.654855+00:00"
+  },
+  {
+    "name": "webkit-time-bound",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=drop-time-bound",
+      "--case=budget",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/webkit-time-bound"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "business_red": true,
+    "expected_assertion": "history fill total time budget MUST abort",
+    "utc_start": "2026-11-24T03:00:23.655185+00:00",
+    "utc_end": "2026-11-24T03:00:35.041732+00:00"
+  },
+  {
+    "name": "webkit-input-order",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=block-input",
+      "--case=sparse",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/webkit-input-order"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "business_red": true,
+    "expected_assertion": "input authorization MUST complete",
+    "utc_start": "2026-11-24T03:00:35.041966+00:00",
+    "utc_end": "2026-11-24T03:00:36.339410+00:00"
+  },
+  {
+    "name": "webkit-eb1d47a6-sparse",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--source-ref=eb1d47a6",
+      "--case=sparse",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/webkit-eb1d47a6-sparse"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "business_red": true,
+    "expected_assertion": "sparse initial page MUST automatically",
+    "utc_start": "2026-11-24T03:00:36.339652+00:00",
+    "utc_end": "2026-11-24T03:00:41.083666+00:00"
+  },
+  {
+    "name": "webkit-eb1d47a6-k31-same",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--source-ref=eb1d47a6",
+      "--case=k31-same",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/webkit-eb1d47a6-k31-same"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "business_red": null,
+    "expected_assertion": null,
+    "utc_start": "2026-11-24T03:00:41.083946+00:00",
+    "utc_end": "2026-11-24T03:00:42.000431+00:00"
+  },
+  {
+    "name": "webkit-eb1d47a6-k31-distinct",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--source-ref=eb1d47a6",
+      "--case=k31-distinct",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/webkit-eb1d47a6-k31-distinct"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "business_red": null,
+    "expected_assertion": null,
+    "utc_start": "2026-11-24T03:00:42.000796+00:00",
+    "utc_end": "2026-11-24T03:00:42.925602+00:00"
+  },
+  {
+    "name": "webkit-eb1d47a6-k31-offturn",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--source-ref=eb1d47a6",
+      "--case=k31-offturn",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/webkit-eb1d47a6-k31-offturn"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "business_red": null,
+    "expected_assertion": null,
+    "utc_start": "2026-11-24T03:00:42.925908+00:00",
+    "utc_end": "2026-11-24T03:00:43.900769+00:00"
+  },
+  {
+    "name": "webkit-81b52f2f-sparse",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--source-ref=81b52f2f",
+      "--case=sparse",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/webkit-81b52f2f-sparse"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "business_red": true,
+    "expected_assertion": "sparse initial page MUST automatically",
+    "utc_start": "2026-11-24T03:00:43.901099+00:00",
+    "utc_end": "2026-11-24T03:00:48.674117+00:00"
+  },
+  {
+    "name": "webkit-81b52f2f-k31-same",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--source-ref=81b52f2f",
+      "--case=k31-same",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/webkit-81b52f2f-k31-same"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "business_red": null,
+    "expected_assertion": null,
+    "utc_start": "2026-11-24T03:00:48.674652+00:00",
+    "utc_end": "2026-11-24T03:00:49.663625+00:00"
+  },
+  {
+    "name": "webkit-81b52f2f-k31-distinct",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--source-ref=81b52f2f",
+      "--case=k31-distinct",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/webkit-81b52f2f-k31-distinct"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "business_red": null,
+    "expected_assertion": null,
+    "utc_start": "2026-11-24T03:00:49.664132+00:00",
+    "utc_end": "2026-11-24T03:00:50.762088+00:00"
+  },
+  {
+    "name": "webkit-81b52f2f-k31-offturn",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--source-ref=81b52f2f",
+      "--case=k31-offturn",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/webkit-81b52f2f-k31-offturn"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "business_red": null,
+    "expected_assertion": null,
+    "utc_start": "2026-11-24T03:00:50.762472+00:00",
+    "utc_end": "2026-11-24T03:00:51.873873+00:00"
+  }
+]

@@ -1,0 +1,80 @@
+{
+  "source": "worktree",
+  "engine": "chromium",
+  "version": "141.0.7390.37",
+  "failed": 12,
+  "rows": [
+    {
+      "name": "1280-short-embedded",
+      "historyNetwork": [],
+      "error": "AssertionError [ERR_ASSERTION]: initial history MUST load actively with HTTP200 before any user gesture\n    at /tmp/wt-coder-composer-float-20261124/view-service/renderer-composer-bottom-regression.js:47:2",
+      "pass": false
+    },
+    {
+      "name": "1280-short-standalone",
+      "historyNetwork": [],
+      "error": "AssertionError [ERR_ASSERTION]: initial history MUST load actively with HTTP200 before any user gesture\n    at /tmp/wt-coder-composer-float-20261124/view-service/renderer-composer-bottom-regression.js:47:2",
+      "pass": false
+    },
+    {
+      "name": "1280-long-embedded",
+      "historyNetwork": [],
+      "error": "AssertionError [ERR_ASSERTION]: initial history MUST load actively with HTTP200 before any user gesture\n    at /tmp/wt-coder-composer-float-20261124/view-service/renderer-composer-bottom-regression.js:47:2",
+      "pass": false
+    },
+    {
+      "name": "1280-long-standalone",
+      "historyNetwork": [],
+      "error": "AssertionError [ERR_ASSERTION]: initial history MUST load actively with HTTP200 before any user gesture\n    at /tmp/wt-coder-composer-float-20261124/view-service/renderer-composer-bottom-regression.js:47:2",
+      "pass": false
+    },
+    {
+      "name": "1440-short-embedded",
+      "historyNetwork": [],
+      "error": "AssertionError [ERR_ASSERTION]: initial history MUST load actively with HTTP200 before any user gesture\n    at /tmp/wt-coder-composer-float-20261124/view-service/renderer-composer-bottom-regression.js:47:2",
+      "pass": false
+    },
+    {
+      "name": "1440-short-standalone",
+      "historyNetwork": [],
+      "error": "AssertionError [ERR_ASSERTION]: initial history MUST load actively with HTTP200 before any user gesture\n    at /tmp/wt-coder-composer-float-20261124/view-service/renderer-composer-bottom-regression.js:47:2",
+      "pass": false
+    },
+    {
+      "name": "1440-long-embedded",
+      "historyNetwork": [],
+      "error": "AssertionError [ERR_ASSERTION]: initial history MUST load actively with HTTP200 before any user gesture\n    at /tmp/wt-coder-composer-float-20261124/view-service/renderer-composer-bottom-regression.js:47:2",
+      "pass": false
+    },
+    {
+      "name": "1440-long-standalone",
+      "historyNetwork": [],
+      "error": "AssertionError [ERR_ASSERTION]: initial history MUST load actively with HTTP200 before any user gesture\n    at /tmp/wt-coder-composer-float-20261124/view-service/renderer-composer-bottom-regression.js:47:2",
+      "pass": false
+    },
+    {
+      "name": "393-short-embedded",
+      "historyNetwork": [],
+      "error": "AssertionError [ERR_ASSERTION]: initial history MUST load actively with HTTP200 before any user gesture\n    at /tmp/wt-coder-composer-float-20261124/view-service/renderer-composer-bottom-regression.js:47:2",
+      "pass": false
+    },
+    {
+      "name": "393-short-standalone",
+      "historyNetwork": [],
+      "error": "AssertionError [ERR_ASSERTION]: initial history MUST load actively with HTTP200 before any user gesture\n    at /tmp/wt-coder-composer-float-20261124/view-service/renderer-composer-bottom-regression.js:47:2",
+      "pass": false
+    },
+    {
+      "name": "393-long-embedded",
+      "historyNetwork": [],
+      "error": "AssertionError [ERR_ASSERTION]: initial history MUST load actively with HTTP200 before any user gesture\n    at /tmp/wt-coder-composer-float-20261124/view-service/renderer-composer-bottom-regression.js:47:2",
+      "pass": false
+    },
+    {
+      "name": "393-long-standalone",
+      "historyNetwork": [],
+      "error": "AssertionError [ERR_ASSERTION]: initial history MUST load actively with HTTP200 before any user gesture\n    at /tmp/wt-coder-composer-float-20261124/view-service/renderer-composer-bottom-regression.js:47:2",
+      "pass": false
+    }
+  ]
+}

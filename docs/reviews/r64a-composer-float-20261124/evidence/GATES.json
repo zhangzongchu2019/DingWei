@@ -1,0 +1,113 @@
+{
+  "go": [
+    {
+      "name": "m8",
+      "cmd": [
+        "go",
+        "test",
+        "-json",
+        "./internal/m8",
+        "-count=1",
+        "-p",
+        "1",
+        "-timeout",
+        "90m"
+      ],
+      "rc": 0,
+      "utc_start": "2026-11-24T02:59:01.342471+00:00",
+      "utc_end": "2026-11-24T03:04:22.961167+00:00",
+      "seconds": 321.6187251252122,
+      "uid": 1001
+    },
+    {
+      "name": "cmd-workpulse",
+      "cmd": [
+        "go",
+        "test",
+        "-json",
+        "./cmd/workpulse",
+        "-count=1",
+        "-p",
+        "1",
+        "-timeout",
+        "90m"
+      ],
+      "rc": 0,
+      "utc_start": "2026-11-24T03:04:22.961449+00:00",
+      "utc_end": "2026-11-24T03:08:20.277689+00:00",
+      "seconds": 237.31626073783264,
+      "uid": 1001
+    }
+  ],
+  "helper": [
+    {
+      "name": "helper",
+      "cmd": [
+        "sh",
+        "scripts/run-build-tests.sh"
+      ],
+      "rc": 0,
+      "utc_start": "2026-11-24T02:59:02.501263+00:00",
+      "utc_end": "2026-11-24T03:08:21.838250+00:00",
+      "seconds": 559.3370174416341,
+      "uid": 1001
+    }
+  ],
+  "browser_final": [
+    {
+      "name": "browser",
+      "cmd": [
+        "python3",
+        "tools/run-browser-regressions.py",
+        "--receipt",
+        "/tmp/composer-ship-gates/browser.receipt"
+      ],
+      "rc": 0,
+      "utc_start": "2026-11-24T03:23:07.643789+00:00",
+      "utc_end": "2026-11-24T03:41:03.920334+00:00",
+      "seconds": 1076.276568600908,
+      "uid": 1001
+    }
+  ],
+  "webkit": [
+    {
+      "name": "webkit-mobile",
+      "cmd": [
+        "node",
+        "view-service/console-mobile-regression.js",
+        "--webkit",
+        "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh"
+      ],
+      "rc": 0,
+      "start": "2026-11-24T03:00:04.287169+00:00",
+      "seconds": 21.03741927118972
+    },
+    {
+      "name": "webkit-r15",
+      "cmd": [
+        "node",
+        "view-service/r15-session-history-browser-regression.js",
+        "--webkit",
+        "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh"
+      ],
+      "rc": 0,
+      "start": "2026-11-24T03:00:25.324880+00:00",
+      "seconds": 7.866070962045342
+    }
+  ],
+  "source": "18ed77b1eb2604af2804b49e9d98e1fb373bb289",
+  "source_cohorts": {
+    "product_source": "965fdd5d9b94d44bc25d2ba6f7e4de64a398ad87",
+    "go_helper_source": "4b79ff024a14ffdb7bf89e71f99623abf762d721",
+    "browser_source": "18ed77b1eb2604af2804b49e9d98e1fb373bb289",
+    "difference": "only timeline/epoch browser fixture actions and assertions coverage changed; product HTML/Go/helper bytes identical"
+  },
+  "renderer_sha256": "b180987efb7cb1d3ec747b372ff6f374e724950c335033b77949b9c4361e6e58",
+  "openspec": {
+    "rc": 0,
+    "passed": 61,
+    "failed": 0,
+    "version": "1.16.0"
+  },
+  "scope": "single HTML product incl supplements2/3; unselected62suite Chromium; WebKit related suites only"
+}

@@ -1,0 +1,30 @@
+{
+  "engine": "chromium",
+  "version": "141.0.7390.37",
+  "results": [
+    {
+      "name": "sparse",
+      "engine": "chromium",
+      "version": "141.0.7390.37",
+      "source": "worktree",
+      "mutation": "drop-fill",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: sparse initial page MUST automatically fetch older readable history\n    at /tmp/wt-coder-composer-float-20261124/view-service/renderer-initial-history-regression.js:51:4",
+      "requests": [
+        {
+          "url": "/view/fill/history",
+          "count": 1,
+          "at": 1795489214874,
+          "status": 200,
+          "events": 100,
+          "assistant_text": 0,
+          "gaps": 100,
+          "has_older": true,
+          "before_seq": 901
+        }
+      ],
+      "statusRequests": 1,
+      "elapsedMs": 4139
+    }
+  ]
+}

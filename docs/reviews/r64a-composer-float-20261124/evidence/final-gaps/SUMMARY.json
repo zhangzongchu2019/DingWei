@@ -1,0 +1,120 @@
+[
+  {
+    "name": "chromium-r63",
+    "cmd": [
+      "node",
+      "view-service/renderer-history-gap-regression.js",
+      "--source-ref=eb1d47a6",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-gaps/chromium-r63"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "business_red": null,
+    "utc_start": "2026-11-24T03:00:46.977704+00:00",
+    "utc_end": "2026-11-24T03:00:48.620012+00:00"
+  },
+  {
+    "name": "chromium-before",
+    "cmd": [
+      "node",
+      "view-service/renderer-history-gap-regression.js",
+      "--source-ref=81b52f2f",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-gaps/chromium-before"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "business_red": null,
+    "utc_start": "2026-11-24T03:00:48.620080+00:00",
+    "utc_end": "2026-11-24T03:00:50.256653+00:00"
+  },
+  {
+    "name": "chromium-after",
+    "cmd": [
+      "node",
+      "view-service/renderer-history-gap-regression.js",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-gaps/chromium-after"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "business_red": null,
+    "utc_start": "2026-11-24T03:00:50.256723+00:00",
+    "utc_end": "2026-11-24T03:00:51.948428+00:00"
+  },
+  {
+    "name": "chromium-mutant",
+    "cmd": [
+      "node",
+      "view-service/renderer-history-gap-regression.js",
+      "--mutate=drop-merge",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-gaps/chromium-mutant"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "business_red": true,
+    "utc_start": "2026-11-24T03:00:51.948492+00:00",
+    "utc_end": "2026-11-24T03:00:53.486174+00:00"
+  },
+  {
+    "name": "webkit-r63",
+    "cmd": [
+      "node",
+      "view-service/renderer-history-gap-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--source-ref=eb1d47a6",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-gaps/webkit-r63"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "business_red": null,
+    "utc_start": "2026-11-24T03:00:46.977959+00:00",
+    "utc_end": "2026-11-24T03:00:49.472271+00:00"
+  },
+  {
+    "name": "webkit-before",
+    "cmd": [
+      "node",
+      "view-service/renderer-history-gap-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--source-ref=81b52f2f",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-gaps/webkit-before"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "business_red": null,
+    "utc_start": "2026-11-24T03:00:49.472320+00:00",
+    "utc_end": "2026-11-24T03:00:52.100449+00:00"
+  },
+  {
+    "name": "webkit-after",
+    "cmd": [
+      "node",
+      "view-service/renderer-history-gap-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-gaps/webkit-after"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "business_red": null,
+    "utc_start": "2026-11-24T03:00:52.100508+00:00",
+    "utc_end": "2026-11-24T03:00:54.498077+00:00"
+  },
+  {
+    "name": "webkit-mutant",
+    "cmd": [
+      "node",
+      "view-service/renderer-history-gap-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=drop-merge",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-gaps/webkit-mutant"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "business_red": true,
+    "utc_start": "2026-11-24T03:00:54.498136+00:00",
+    "utc_end": "2026-11-24T03:00:56.880276+00:00"
+  }
+]

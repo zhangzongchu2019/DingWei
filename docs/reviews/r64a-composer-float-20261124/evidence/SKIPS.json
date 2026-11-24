@@ -1,0 +1,464 @@
+{
+  "m8": {
+    "action_counts_including_subtests": {
+      "pass": 1684,
+      "skip": 45
+    },
+    "skips": [
+      {
+        "name": "TestDeviceClaimAcrossActualClientAndHub",
+        "reason_output": [
+          "=== RUN   TestDeviceClaimAcrossActualClientAndHub",
+          "claim_client_integration_test.go:33: run scripts/test-desktop-hub-roundtrip.sh for cross-runtime enrollment",
+          "--- SKIP: TestDeviceClaimAcrossActualClientAndHub (0.00s)"
+        ]
+      },
+      {
+        "name": "TestDeviceClaimAcrossActualClientAndPostgres",
+        "reason_output": [
+          "=== RUN   TestDeviceClaimAcrossActualClientAndPostgres",
+          "claim_client_integration_test.go:45: run scripts/test-desktop-hub-roundtrip.sh for cross-runtime PostgreSQL enrollment",
+          "--- SKIP: TestDeviceClaimAcrossActualClientAndPostgres (0.00s)"
+        ]
+      },
+      {
+        "name": "TestChangeEvidenceConsoleBrowser",
+        "reason_output": [
+          "=== RUN   TestChangeEvidenceConsoleBrowser",
+          "console_change_evidence_test.go:186: set CHANGEFLOW_PLAYWRIGHT to installed Playwright for Chrome integration",
+          "--- SKIP: TestChangeEvidenceConsoleBrowser (0.00s)"
+        ]
+      },
+      {
+        "name": "TestMuxProductHTTP1EightSeats",
+        "reason_output": [
+          "=== RUN   TestMuxProductHTTP1EightSeats",
+          "console_mux_product_test.go:34: set MUX_PUPPETEER to installed puppeteer-core for actual Chrome product integration",
+          "--- SKIP: TestMuxProductHTTP1EightSeats (0.00s)"
+        ]
+      },
+      {
+        "name": "TestConsolePlatformPayloadDump",
+        "reason_output": [
+          "=== RUN   TestConsolePlatformPayloadDump",
+          "console_platform_agentgroups_test.go:134: 仅在浏览器闸取真载荷时运行(设 DW_CONSOLE_PLATFORM_PAYLOAD_OUT)",
+          "--- SKIP: TestConsolePlatformPayloadDump (0.00s)"
+        ]
+      },
+      {
+        "name": "TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel",
+        "reason_output": [
+          "=== RUN   TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel",
+          "console_task_board_page_test.go:122: K13 deferred: task case record model does not exist, so started state cannot be derived mechanically",
+          "--- SKIP: TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel (0.00s)"
+        ]
+      },
+      {
+        "name": "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude",
+        "reason_output": [
+          "2026/11/24 03:00:15 amr startup mode=route_all structured_failure_min_version=0.1.3.0",
+          "2026/11/24 03:00:15 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s",
+          "delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance",
+          "--- SKIP: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude (0.26s)"
+        ]
+      },
+      {
+        "name": "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex",
+        "reason_output": [
+          "2026/11/24 03:00:15 amr startup mode=route_all structured_failure_min_version=0.1.3.0",
+          "2026/11/24 03:00:15 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s",
+          "delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance",
+          "--- SKIP: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex (0.27s)"
+        ]
+      },
+      {
+        "name": "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit",
+        "reason_output": [
+          "2026/11/24 03:00:15 amr startup mode=route_all structured_failure_min_version=0.1.3.0",
+          "2026/11/24 03:00:15 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s",
+          "delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance",
+          "--- SKIP: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit (0.26s)"
+        ]
+      },
+      {
+        "name": "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected",
+        "reason_output": [
+          "2026/11/24 03:00:15 amr startup mode=route_all structured_failure_min_version=0.1.3.0",
+          "2026/11/24 03:00:15 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s",
+          "delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance",
+          "--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected (0.26s)"
+        ]
+      },
+      {
+        "name": "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm",
+        "reason_output": [
+          "2026/11/24 03:00:16 amr startup mode=route_all structured_failure_min_version=0.1.3.0",
+          "2026/11/24 03:00:16 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s",
+          "delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance",
+          "--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm (0.26s)"
+        ]
+      },
+      {
+        "name": "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected",
+        "reason_output": [
+          "2026/11/24 03:00:16 amr startup mode=route_all structured_failure_min_version=0.1.3.0",
+          "2026/11/24 03:00:16 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s",
+          "delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance",
+          "--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected (0.26s)"
+        ]
+      },
+      {
+        "name": "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm",
+        "reason_output": [
+          "2026/11/24 03:00:16 amr startup mode=route_all structured_failure_min_version=0.1.3.0",
+          "2026/11/24 03:00:16 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s",
+          "delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance",
+          "--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm (0.28s)"
+        ]
+      },
+      {
+        "name": "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread",
+        "reason_output": [
+          "2026/11/24 03:00:16 amr startup mode=route_all structured_failure_min_version=0.1.3.0",
+          "2026/11/24 03:00:16 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s",
+          "delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance",
+          "--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread (0.26s)"
+        ]
+      },
+      {
+        "name": "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist",
+        "reason_output": [
+          "2026/11/24 03:00:17 amr startup mode=route_all structured_failure_min_version=0.1.3.0",
+          "2026/11/24 03:00:17 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s",
+          "delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance",
+          "--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist (0.26s)"
+        ]
+      },
+      {
+        "name": "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread",
+        "reason_output": [
+          "2026/11/24 03:00:17 amr startup mode=route_all structured_failure_min_version=0.1.3.0",
+          "2026/11/24 03:00:17 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s",
+          "delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance",
+          "--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread (0.26s)"
+        ]
+      },
+      {
+        "name": "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist",
+        "reason_output": [
+          "2026/11/24 03:00:17 amr startup mode=route_all structured_failure_min_version=0.1.3.0",
+          "2026/11/24 03:00:17 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s",
+          "delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance",
+          "--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist (0.25s)"
+        ]
+      },
+      {
+        "name": "TestDeliveryACKActualCLICancelAtomicBoundary/claude",
+        "reason_output": [
+          "2026/11/24 03:00:17 amr startup mode=route_all structured_failure_min_version=0.1.3.0",
+          "2026/11/24 03:00:17 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s",
+          "delivery_ack_real_cli_e2e_linux_test.go:592: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance",
+          "--- SKIP: TestDeliveryACKActualCLICancelAtomicBoundary/claude (0.24s)"
+        ]
+      },
+      {
+        "name": "TestDeliveryACKActualCLICancelAtomicBoundary/codex",
+        "reason_output": [
+          "2026/11/24 03:00:18 amr startup mode=route_all structured_failure_min_version=0.1.3.0",
+          "2026/11/24 03:00:18 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s",
+          "delivery_ack_real_cli_e2e_linux_test.go:592: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance",
+          "--- SKIP: TestDeliveryACKActualCLICancelAtomicBoundary/codex (0.24s)"
+        ]
+      },
+      {
+        "name": "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude",
+        "reason_output": [
+          "2026/11/24 03:00:18 amr startup mode=route_all structured_failure_min_version=0.1.3.0",
+          "2026/11/24 03:00:18 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s",
+          "delivery_ack_real_cli_e2e_linux_test.go:675: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance",
+          "--- SKIP: TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude (0.39s)"
+        ]
+      },
+      {
+        "name": "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex",
+        "reason_output": [
+          "2026/11/24 03:00:18 amr startup mode=route_all structured_failure_min_version=0.1.3.0",
+          "2026/11/24 03:00:18 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s",
+          "delivery_ack_real_cli_e2e_linux_test.go:675: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance",
+          "--- SKIP: TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex (0.37s)"
+        ]
+      },
+      {
+        "name": "TestDeliveryACKActualCLILateWireTerminal",
+        "reason_output": [
+          "2026/11/24 03:00:19 amr startup mode=route_all structured_failure_min_version=0.1.3.0",
+          "2026/11/24 03:00:19 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s",
+          "delivery_ack_real_cli_e2e_linux_test.go:733: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance",
+          "--- SKIP: TestDeliveryACKActualCLILateWireTerminal (0.23s)"
+        ]
+      },
+      {
+        "name": "TestDesktopMCPRoundTripAcrossRealHub",
+        "reason_output": [
+          "=== RUN   TestDesktopMCPRoundTripAcrossRealHub",
+          "desktop_mcp_roundtrip_test.go:25: run scripts/test-desktop-hub-roundtrip.sh for the cross-runtime gate",
+          "--- SKIP: TestDesktopMCPRoundTripAcrossRealHub (0.00s)"
+        ]
+      },
+      {
+        "name": "TestFailureNoticeDriverTurnEndToEnd",
+        "reason_output": [
+          "=== RUN   TestFailureNoticeDriverTurnEndToEnd",
+          "failure_notice_driver_e2e_test.go:24: set DW_FAILURE_NOTICE_PYTHON to locked helper runtime",
+          "--- SKIP: TestFailureNoticeDriverTurnEndToEnd (0.00s)"
+        ]
+      },
+      {
+        "name": "TestGroupReplyMCP",
+        "reason_output": [
+          "=== RUN   TestGroupReplyMCP",
+          "group_reply_test.go:104: requires locked helper Python; set DW_SPEC_E2E_PYTHON",
+          "--- SKIP: TestGroupReplyMCP (0.00s)"
+        ]
+      },
+      {
+        "name": "TestHelperSelfUpdateEndToEnd/install_restart_confirm",
+        "reason_output": [
+          "=== RUN   TestHelperSelfUpdateEndToEnd/install_restart_confirm",
+          "helper_update_e2e_test.go:75: set DW_HELPER_E2E_PYTHON to locked helper runtime Python",
+          "--- SKIP: TestHelperSelfUpdateEndToEnd/install_restart_confirm (0.00s)"
+        ]
+      },
+      {
+        "name": "TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory",
+        "reason_output": [
+          "=== RUN   TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory",
+          "helper_update_e2e_test.go:75: set DW_HELPER_E2E_PYTHON to locked helper runtime Python",
+          "--- SKIP: TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory (0.00s)"
+        ]
+      },
+      {
+        "name": "TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason",
+        "reason_output": [
+          "=== RUN   TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason",
+          "helper_update_e2e_test.go:75: set DW_HELPER_E2E_PYTHON to locked helper runtime Python",
+          "--- SKIP: TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason (0.00s)"
+        ]
+      },
+      {
+        "name": "TestHelper0232MixedVersionEndToEnd",
+        "reason_output": [
+          "=== RUN   TestHelper0232MixedVersionEndToEnd",
+          "helper_update_e2e_test.go:55: explicit immutable release pins required",
+          "--- SKIP: TestHelper0232MixedVersionEndToEnd (0.00s)"
+        ]
+      },
+      {
+        "name": "TestHostedBodySendAcrossRealHub",
+        "reason_output": [
+          "=== RUN   TestHostedBodySendAcrossRealHub",
+          "hosted_body_send_test.go:42: set explicit isolated integration interpreter",
+          "--- SKIP: TestHostedBodySendAcrossRealHub (0.00s)"
+        ]
+      },
+      {
+        "name": "TestHostedBodySendSameRequestIDAcrossCLIProcesses",
+        "reason_output": [
+          "=== RUN   TestHostedBodySendSameRequestIDAcrossCLIProcesses",
+          "hosted_body_send_test.go:42: set explicit isolated integration interpreter",
+          "--- SKIP: TestHostedBodySendSameRequestIDAcrossCLIProcesses (0.00s)"
+        ]
+      },
+      {
+        "name": "TestEnvelopeReadTimeoutEnvironmentChild",
+        "reason_output": [
+          "=== RUN   TestEnvelopeReadTimeoutEnvironmentChild",
+          "hub_timeout_contract_test.go:50: subprocess probe only",
+          "--- SKIP: TestEnvelopeReadTimeoutEnvironmentChild (0.00s)"
+        ]
+      },
+      {
+        "name": "TestLegacyIngressSmallControlBlockedPhysicalWrite",
+        "reason_output": [
+          "2026/11/24 03:02:05 amr startup mode=route_all structured_failure_min_version=0.1.3.0",
+          "2026/11/24 03:02:05 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s",
+          "ingress_control_backpressure_linux_test.go:70: set explicit isolated integration interpreter for real legacy helper",
+          "--- SKIP: TestLegacyIngressSmallControlBlockedPhysicalWrite (0.19s)"
+        ]
+      },
+      {
+        "name": "TestLegacyIngressBurstKeepsFIFOAndCommittedACK",
+        "reason_output": [
+          "2026/11/24 03:02:05 amr startup mode=route_all structured_failure_min_version=0.1.3.0",
+          "2026/11/24 03:02:05 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s",
+          "ingress_legacy_compat_test.go:227: set explicit isolated integration interpreter for real legacy helper",
+          "--- SKIP: TestLegacyIngressBurstKeepsFIFOAndCommittedACK (0.21s)"
+        ]
+      },
+      {
+        "name": "TestLegacyIngressReadPauseResumesWithoutDisconnect",
+        "reason_output": [
+          "2026/11/24 03:02:05 amr startup mode=route_all structured_failure_min_version=0.1.3.0",
+          "2026/11/24 03:02:05 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s",
+          "ingress_legacy_compat_test.go:337: set explicit isolated integration interpreter for real legacy helper",
+          "--- SKIP: TestLegacyIngressReadPauseResumesWithoutDisconnect (0.18s)"
+        ]
+      },
+      {
+        "name": "TestLegacyIngressSmallControlReadPause",
+        "reason_output": [
+          "2026/11/24 03:02:05 amr startup mode=route_all structured_failure_min_version=0.1.3.0",
+          "2026/11/24 03:02:05 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s",
+          "ingress_legacy_compat_test.go:380: set explicit isolated integration interpreter for real legacy helper",
+          "--- SKIP: TestLegacyIngressSmallControlReadPause (0.20s)"
+        ]
+      },
+      {
+        "name": "TestLegacyIngressLimitedWirePongCompetition",
+        "reason_output": [
+          "2026/11/24 03:02:05 amr startup mode=route_all structured_failure_min_version=0.1.3.0",
+          "2026/11/24 03:02:05 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s",
+          "ingress_legacy_compat_test.go:492: set explicit isolated integration interpreter for real legacy helper",
+          "--- SKIP: TestLegacyIngressLimitedWirePongCompetition (0.21s)"
+        ]
+      },
+      {
+        "name": "TestLegacyIngressDefaultCycleLongBusinessKeepsPong",
+        "reason_output": [
+          "2026/11/24 03:02:06 amr startup mode=route_all structured_failure_min_version=0.1.3.0",
+          "2026/11/24 03:02:06 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s",
+          "ingress_legacy_compat_test.go:567: set explicit isolated integration interpreter for real legacy helper",
+          "--- SKIP: TestLegacyIngressDefaultCycleLongBusinessKeepsPong (0.18s)"
+        ]
+      },
+      {
+        "name": "TestPilotQuestionAcrossRealHTTPHelperIPCMCP",
+        "reason_output": [
+          "=== RUN   TestPilotQuestionAcrossRealHTTPHelperIPCMCP",
+          "pilot_question_roundtrip_test.go:17: set locked helper Python; canonical runs this local integration",
+          "--- SKIP: TestPilotQuestionAcrossRealHTTPHelperIPCMCP (0.00s)"
+        ]
+      },
+      {
+        "name": "TestPilotTemplateAcrossRealHTTPHelperIPCMCP",
+        "reason_output": [
+          "=== RUN   TestPilotTemplateAcrossRealHTTPHelperIPCMCP",
+          "pilot_template_roundtrip_test.go:17: set locked helper Python; canonical runs loopback integration",
+          "--- SKIP: TestPilotTemplateAcrossRealHTTPHelperIPCMCP (0.00s)"
+        ]
+      },
+      {
+        "name": "TestProjectContextAcrossRealHTTPHelperIPCMCP",
+        "reason_output": [
+          "=== RUN   TestProjectContextAcrossRealHTTPHelperIPCMCP",
+          "project_context_roundtrip_test.go:17: set DW_DESKTOP_INTEGRATION_PYTHON to the locked helper test venv; canonical shell gate runs the cross-runtime set",
+          "--- SKIP: TestProjectContextAcrossRealHTTPHelperIPCMCP (0.00s)"
+        ]
+      },
+      {
+        "name": "TestR60OutboundControlBackpressureRecoversWithSendStatus",
+        "reason_output": [
+          "=== RUN   TestR60OutboundControlBackpressureRecoversWithSendStatus",
+          "r60_outbound_joint_test.go:25: set explicit isolated integration interpreter",
+          "--- SKIP: TestR60OutboundControlBackpressureRecoversWithSendStatus (0.00s)"
+        ]
+      },
+      {
+        "name": "TestSessionHistoryTwentyAgentPublishP99",
+        "reason_output": [
+          "=== RUN   TestSessionHistoryTwentyAgentPublishP99",
+          "session_history_test.go:520: set DW_SESSION_HISTORY_PERF=1 for isolated 20-agent latency gate",
+          "--- SKIP: TestSessionHistoryTwentyAgentPublishP99 (0.00s)"
+        ]
+      },
+      {
+        "name": "TestSpecMCPEndToEnd",
+        "reason_output": [
+          "=== RUN   TestSpecMCPEndToEnd",
+          "spec_mcp_e2e_test.go:211: set DW_SPEC_E2E_PYTHON for actual helper/MCP subprocesses",
+          "--- SKIP: TestSpecMCPEndToEnd (0.00s)"
+        ]
+      },
+      {
+        "name": "TestBlockerAcrossRealHTTPHelperIPCMCP",
+        "reason_output": [
+          "=== RUN   TestBlockerAcrossRealHTTPHelperIPCMCP",
+          "task_blocker_roundtrip_test.go:21: set locked helper Python; canonical runs this local integration",
+          "--- SKIP: TestBlockerAcrossRealHTTPHelperIPCMCP (0.00s)"
+        ]
+      }
+    ]
+  },
+  "cmd-workpulse": {
+    "action_counts_including_subtests": {
+      "pass": 297,
+      "skip": 8
+    },
+    "skips": [
+      {
+        "name": "TestR64AArchiveChild",
+        "reason_output": [
+          "=== RUN   TestR64AArchiveChild",
+          "delivery_archive_readonly_test.go:158: standalone CLI subprocess helper",
+          "--- SKIP: TestR64AArchiveChild (0.00s)"
+        ]
+      },
+      {
+        "name": "TestDCRAdditiveMigrationOldBinaryAndForward",
+        "reason_output": [
+          "=== RUN   TestDCRAdditiveMigrationOldBinaryAndForward",
+          "mcpgw_dcr_rollback_test.go:34: requires independently built frozen 4a349ee5 executable via DW_DCR_OLD_BINARY",
+          "--- SKIP: TestDCRAdditiveMigrationOldBinaryAndForward (0.00s)"
+        ]
+      },
+      {
+        "name": "TestNPSessionPG8To9AndR50BinaryCompatibility",
+        "reason_output": [
+          "=== RUN   TestNPSessionPG8To9AndR50BinaryCompatibility",
+          "np_session_migration_binary_test.go:26: set independently built current and certified R50 binary paths",
+          "--- SKIP: TestNPSessionPG8To9AndR50BinaryCompatibility (0.00s)"
+        ]
+      },
+      {
+        "name": "TestR31OldBinarySchemaReadCompatibility",
+        "reason_output": [
+          "=== RUN   TestR31OldBinarySchemaReadCompatibility",
+          "r31_rollback_compat_test.go:23: requires independently built R30 binary via R31_R30_BINARY",
+          "--- SKIP: TestR31OldBinarySchemaReadCompatibility (0.00s)"
+        ]
+      },
+      {
+        "name": "TestHLCFaultProcessMatrix",
+        "reason_output": [
+          "=== RUN   TestHLCFaultProcessMatrix",
+          "shutdown_fault_process_test.go:94: isolated fault/watchdog runner tests/hlc/fault_matrix.py",
+          "--- SKIP: TestHLCFaultProcessMatrix (0.00s)"
+        ]
+      },
+      {
+        "name": "TestHLCBindFailure",
+        "reason_output": [
+          "=== RUN   TestHLCBindFailure",
+          "shutdown_fault_process_test.go:329: isolated startup failure runner",
+          "--- SKIP: TestHLCBindFailure (0.00s)"
+        ]
+      },
+      {
+        "name": "TestHLCLoadMatrix",
+        "reason_output": [
+          "=== RUN   TestHLCLoadMatrix",
+          "shutdown_load_test.go:563: isolated actual-process matrix: tests/hlc/process_matrix.py",
+          "--- SKIP: TestHLCLoadMatrix (0.00s)"
+        ]
+      },
+      {
+        "name": "TestHLCS007Full",
+        "reason_output": [
+          "=== RUN   TestHLCS007Full",
+          "shutdown_mixed_fault_process_test.go:164: isolated full mixed fault: tests/hlc/s007_full.py",
+          "--- SKIP: TestHLCS007Full (0.00s)"
+        ]
+      }
+    ]
+  }
+}

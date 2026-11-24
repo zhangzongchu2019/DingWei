@@ -1,0 +1,6 @@
+{
+  "product_source": "965fdd5d9b94d44bc25d2ba6f7e4de64a398ad87",
+  "go_helper_source": "4b79ff024a14ffdb7bf89e71f99623abf762d721",
+  "browser_source": "18ed77b1eb2604af2804b49e9d98e1fb373bb289",
+  "difference": "only timeline/epoch browser fixture actions and assertions coverage changed; product HTML/Go/helper bytes identical"
+}

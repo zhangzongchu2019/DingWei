@@ -1,0 +1,41 @@
+{
+  "engine": "webkit",
+  "version": "26.6",
+  "results": [
+    {
+      "name": "sparse",
+      "engine": "webkit",
+      "version": "26.6",
+      "source": "worktree",
+      "mutation": "block-input",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: input authorization MUST complete before held background history fill\n    at /tmp/wt-coder-composer-float-20261124/view-service/renderer-initial-history-regression.js:52:4",
+      "requests": [
+        {
+          "url": "/view/fill/history",
+          "count": 1,
+          "at": 1795489235693,
+          "status": 200,
+          "events": 100,
+          "assistant_text": 0,
+          "gaps": 100,
+          "has_older": true,
+          "before_seq": 901
+        },
+        {
+          "url": "/view/fill/history?generation=fill&before=901",
+          "count": 2,
+          "at": 1795489235727,
+          "status": 200,
+          "events": 20,
+          "assistant_text": 20,
+          "gaps": 100,
+          "has_older": true,
+          "before_seq": 881
+        }
+      ],
+      "statusRequests": 0,
+      "elapsedMs": 688
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+基线81b52f2fb157d4f76a69bdecb5cf23532981f2b9；原MOBILE-2规格在openspec/changes/mobile2；模板internal/m8/console_auth.go的consolePageHTML，pane绝对定位填充#panes；iframe内body.console-view仅由既有isConsoleView授权上下文决定。本修不改Console Go。回归view-service/renderer-composer-bottom-regression.js，已登记tools/run-browser-regressions.py。环境沿用本机Node22/Playwright1.56.1 Chromium141与Playwright1.63 WebKit26.6临时原生库封装，无新增产品依赖。
+补充二/三另增renderer-initial-history-regression.js与renderer-history-gap-regression.js，均登记统一runner（62套）。r15短页夹具按有界补页新行为扩为五背景页再测原手动页，完整删改对照见报告。产品最终源码965fdd5d9，仅HTML单文件；测试锚4b79ff024，不改Console Go与版本。
+
+浏览器动作适配最终18ed77b1e；三套新suite共增加3个注册项，总62套。主main于交件前fetch仍2c16b482，和派单时一致；未改既有mobile2规格。Go/helper门源4b79ff024与最终浏览器源仅测试文件差异，产品源965fdd5d9 SHA见报告。

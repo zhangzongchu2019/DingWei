@@ -1,0 +1,140 @@
+[
+  {
+    "name": "chromium-r63",
+    "cmd": [
+      "node",
+      "view-service/renderer-composer-bottom-regression.js",
+      "--source-ref=eb1d47a6",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/chromium-r63"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "utc_start": "2026-11-24T02:31:24.931115+00:00",
+    "utc_end": "2026-11-24T02:31:31.258998+00:00"
+  },
+  {
+    "name": "chromium-before",
+    "cmd": [
+      "node",
+      "view-service/renderer-composer-bottom-regression.js",
+      "--source-ref=81b52f2f",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/chromium-before"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "utc_start": "2026-11-24T02:31:31.259303+00:00",
+    "utc_end": "2026-11-24T02:31:37.289664+00:00"
+  },
+  {
+    "name": "chromium-after",
+    "cmd": [
+      "node",
+      "view-service/renderer-composer-bottom-regression.js",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/chromium-after"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "utc_start": "2026-11-24T02:31:37.289939+00:00",
+    "utc_end": "2026-11-24T02:31:43.372048+00:00"
+  },
+  {
+    "name": "chromium-mutant",
+    "cmd": [
+      "node",
+      "view-service/renderer-composer-bottom-regression.js",
+      "--mutate=drop-console-grid",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/chromium-mutant"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "utc_start": "2026-11-24T02:31:43.372344+00:00",
+    "utc_end": "2026-11-24T02:31:49.393063+00:00"
+  },
+  {
+    "name": "chromium-bootstrap-mutant",
+    "cmd": [
+      "node",
+      "view-service/renderer-composer-bottom-regression.js",
+      "--mutate=drop-history-bootstrap",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/chromium-bootstrap-mutant"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "utc_start": "2026-11-24T02:31:49.393364+00:00",
+    "utc_end": "2026-11-24T02:32:51.902150+00:00"
+  },
+  {
+    "name": "webkit-r63",
+    "cmd": [
+      "node",
+      "view-service/renderer-composer-bottom-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--source-ref=eb1d47a6",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/webkit-r63"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "utc_start": "2026-11-24T02:32:51.902540+00:00",
+    "utc_end": "2026-11-24T02:33:01.453380+00:00"
+  },
+  {
+    "name": "webkit-before",
+    "cmd": [
+      "node",
+      "view-service/renderer-composer-bottom-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--source-ref=81b52f2f",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/webkit-before"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "utc_start": "2026-11-24T02:33:01.453695+00:00",
+    "utc_end": "2026-11-24T02:33:11.171872+00:00"
+  },
+  {
+    "name": "webkit-after",
+    "cmd": [
+      "node",
+      "view-service/renderer-composer-bottom-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/webkit-after"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "utc_start": "2026-11-24T02:33:11.172182+00:00",
+    "utc_end": "2026-11-24T02:33:20.927716+00:00"
+  },
+  {
+    "name": "webkit-mutant",
+    "cmd": [
+      "node",
+      "view-service/renderer-composer-bottom-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=drop-console-grid",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/webkit-mutant"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "utc_start": "2026-11-24T02:33:20.928141+00:00",
+    "utc_end": "2026-11-24T02:33:30.598479+00:00"
+  },
+  {
+    "name": "webkit-bootstrap-mutant",
+    "cmd": [
+      "node",
+      "view-service/renderer-composer-bottom-regression.js",
+      "--webkit",
+      "--webkit-executable=/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "--mutate=drop-history-bootstrap",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/webkit-bootstrap-mutant"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "utc_start": "2026-11-24T02:33:30.598816+00:00",
+    "utc_end": "2026-11-24T02:34:35.423422+00:00"
+  }
+]

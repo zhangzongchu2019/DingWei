@@ -1,0 +1,208 @@
+[
+  {
+    "name": "chromium-positive",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/chromium-positive"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "business_red": null,
+    "expected_assertion": null,
+    "utc_start": "2026-11-24T03:00:03.131565+00:00",
+    "utc_end": "2026-11-24T03:00:14.324374+00:00"
+  },
+  {
+    "name": "chromium-drop-fill",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--mutate=drop-fill",
+      "--case=sparse",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/chromium-drop-fill"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "business_red": true,
+    "expected_assertion": "sparse initial page MUST automatically",
+    "utc_start": "2026-11-24T03:00:14.324630+00:00",
+    "utc_end": "2026-11-24T03:00:18.929510+00:00"
+  },
+  {
+    "name": "chromium-page-bound",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--mutate=drop-page-bound",
+      "--case=limit",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/chromium-page-bound"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "business_red": true,
+    "expected_assertion": "initial history MUST stop after five total pages",
+    "utc_start": "2026-11-24T03:00:18.929883+00:00",
+    "utc_end": "2026-11-24T03:00:19.791554+00:00"
+  },
+  {
+    "name": "chromium-time-bound",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--mutate=drop-time-bound",
+      "--case=budget",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/chromium-time-bound"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "business_red": true,
+    "expected_assertion": "history fill total time budget MUST abort",
+    "utc_start": "2026-11-24T03:00:19.791780+00:00",
+    "utc_end": "2026-11-24T03:00:30.857390+00:00"
+  },
+  {
+    "name": "chromium-input-order",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--mutate=block-input",
+      "--case=sparse",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/chromium-input-order"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "business_red": true,
+    "expected_assertion": "input authorization MUST complete",
+    "utc_start": "2026-11-24T03:00:30.857622+00:00",
+    "utc_end": "2026-11-24T03:00:31.991470+00:00"
+  },
+  {
+    "name": "chromium-eb1d47a6-sparse",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--source-ref=eb1d47a6",
+      "--case=sparse",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/chromium-eb1d47a6-sparse"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "business_red": true,
+    "expected_assertion": "sparse initial page MUST automatically",
+    "utc_start": "2026-11-24T03:00:31.991780+00:00",
+    "utc_end": "2026-11-24T03:00:36.601791+00:00"
+  },
+  {
+    "name": "chromium-eb1d47a6-k31-same",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--source-ref=eb1d47a6",
+      "--case=k31-same",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/chromium-eb1d47a6-k31-same"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "business_red": null,
+    "expected_assertion": null,
+    "utc_start": "2026-11-24T03:00:36.602022+00:00",
+    "utc_end": "2026-11-24T03:00:37.263631+00:00"
+  },
+  {
+    "name": "chromium-eb1d47a6-k31-distinct",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--source-ref=eb1d47a6",
+      "--case=k31-distinct",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/chromium-eb1d47a6-k31-distinct"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "business_red": null,
+    "expected_assertion": null,
+    "utc_start": "2026-11-24T03:00:37.264095+00:00",
+    "utc_end": "2026-11-24T03:00:38.005604+00:00"
+  },
+  {
+    "name": "chromium-eb1d47a6-k31-offturn",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--source-ref=eb1d47a6",
+      "--case=k31-offturn",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/chromium-eb1d47a6-k31-offturn"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "business_red": null,
+    "expected_assertion": null,
+    "utc_start": "2026-11-24T03:00:38.006408+00:00",
+    "utc_end": "2026-11-24T03:00:38.756271+00:00"
+  },
+  {
+    "name": "chromium-81b52f2f-sparse",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--source-ref=81b52f2f",
+      "--case=sparse",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/chromium-81b52f2f-sparse"
+    ],
+    "rc": 1,
+    "expected": 1,
+    "business_red": true,
+    "expected_assertion": "sparse initial page MUST automatically",
+    "utc_start": "2026-11-24T03:00:38.756545+00:00",
+    "utc_end": "2026-11-24T03:00:43.276387+00:00"
+  },
+  {
+    "name": "chromium-81b52f2f-k31-same",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--source-ref=81b52f2f",
+      "--case=k31-same",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/chromium-81b52f2f-k31-same"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "business_red": null,
+    "expected_assertion": null,
+    "utc_start": "2026-11-24T03:00:43.276652+00:00",
+    "utc_end": "2026-11-24T03:00:43.921610+00:00"
+  },
+  {
+    "name": "chromium-81b52f2f-k31-distinct",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--source-ref=81b52f2f",
+      "--case=k31-distinct",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/chromium-81b52f2f-k31-distinct"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "business_red": null,
+    "expected_assertion": null,
+    "utc_start": "2026-11-24T03:00:43.921918+00:00",
+    "utc_end": "2026-11-24T03:00:44.668842+00:00"
+  },
+  {
+    "name": "chromium-81b52f2f-k31-offturn",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--source-ref=81b52f2f",
+      "--case=k31-offturn",
+      "--evidence=/tmp/wt-coder-composer-float-20261124/docs/reviews/r64a-composer-float-20261124/evidence/final-history/chromium-81b52f2f-k31-offturn"
+    ],
+    "rc": 0,
+    "expected": 0,
+    "business_red": null,
+    "expected_assertion": null,
+    "utc_start": "2026-11-24T03:00:44.669120+00:00",
+    "utc_end": "2026-11-24T03:00:45.432927+00:00"
+  }
+]

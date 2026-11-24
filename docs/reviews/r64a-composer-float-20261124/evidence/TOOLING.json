@@ -1,0 +1,13 @@
+{
+  "node": "v22.23.1",
+  "go": "go version go1.22.2 linux/amd64",
+  "python": "Python 3.12.3",
+  "chromium_playwright": "1.56.1",
+  "chromium_engine": "141.0.7390.37",
+  "webkit_playwright": "1.63.0",
+  "webkit_engine": "26.6",
+  "webkit_wrapper_sha256": "010d4f4c3dc650ffb39aceb784e3cb494366b88960eaf2cf80a7e26b5de8dfbd",
+  "source": "18ed77b1eb2604af2804b49e9d98e1fb373bb289",
+  "uid": 1001,
+  "native_libraries": "existing user temporary libraries; no install/sudo"
+}
