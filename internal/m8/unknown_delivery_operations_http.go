@@ -25,6 +25,15 @@ type unknownDeliveryOperationStore interface {
 	CreateUnknownDeliveryOperation(context.Context, store.UnknownDeliveryOperationPreview) error
 	GetUnknownDeliveryOperation(context.Context, string, string) (store.UnknownDeliveryOperationPreview, string, string, error)
 	CommitUnknownDeliveryOperation(context.Context, string, string, string, string, map[string]model.SessionDelivery, time.Time) (store.UnknownDeliveryOperationResult, error)
+	IsUnknownDeliveryRetryDerivative(context.Context, string) (bool, error)
+}
+
+func unknownDeliveryIsRetryDerivative(delivery model.SessionDelivery) bool {
+	var envelope model.Envelope
+	if err := json.Unmarshal([]byte(delivery.Envelope), &envelope); err != nil {
+		return false
+	}
+	return strings.TrimSpace(metaString(envelope.Meta, "r52_retry_of")) != ""
 }
 
 type unknownDeliveryPreviewRequest struct {
@@ -104,7 +113,8 @@ func (h *Hub) HandleUnknownDeliveryPreview(w http.ResponseWriter, r *http.Reques
 			}
 		}
 		item := store.UnknownDeliveryOperationSelection{DeliveryID: row.ID, State: row.State, UpdatedAt: row.UpdatedAt, SourceAgentID: row.SourceAgentID, TargetAgentID: row.TargetAgentID,
-			AckProtocol: row.AckProtocol, ProcessingMode: row.ProcessingMode, AckGeneration: row.AckGeneration, LastError: row.LastError, LeaseUntil: row.LeaseUntil, ProcessedAt: row.ProcessedAt}
+			AckProtocol: row.AckProtocol, ProcessingMode: row.ProcessingMode, AckGeneration: row.AckGeneration, LastError: row.LastError, LeaseUntil: row.LeaseUntil, ProcessedAt: row.ProcessedAt,
+			SnapshotCutoff: sampledAt.UTC().Format(time.RFC3339Nano)}
 		if req.Action == "retry" {
 			if row.State != "admission_unknown" || row.LastError != "model_admission_unknown" || row.AckProtocol != 2 || row.ProcessingMode != "driver" || row.TargetAgentID != agentID {
 				writeUnknownJSONError(w, http.StatusConflict, "not_retryable")
@@ -113,6 +123,15 @@ func (h *Hub) HandleUnknownDeliveryPreview(w http.ResponseWriter, r *http.Reques
 			delivery, err := h.Repo.GetSessionDelivery(r.Context(), row.ID)
 			if err != nil || delivery == nil || delivery.TargetAgentID != agentID {
 				writeUnknownJSONError(w, http.StatusConflict, "identity_unproven")
+				return
+			}
+			derivative, err := repo.IsUnknownDeliveryRetryDerivative(r.Context(), row.ID)
+			if err != nil {
+				writeUnknownJSONError(w, http.StatusServiceUnavailable, "operation_unavailable")
+				return
+			}
+			if derivative || unknownDeliveryIsRetryDerivative(*delivery) {
+				writeUnknownJSONError(w, http.StatusConflict, "not_retryable")
 				return
 			}
 			if _, err := r52RetryEnvelope(*delivery, keyID, sessionName); err != nil {
@@ -207,6 +226,15 @@ func (h *Hub) HandleUnknownDeliveryCommit(w http.ResponseWriter, r *http.Request
 			original, err := h.Repo.GetSessionDelivery(r.Context(), item.DeliveryID)
 			if err != nil || original == nil || original.TargetAgentID != agentID || item.TargetAgentID != agentID {
 				writeUnknownJSONError(w, http.StatusConflict, "identity_unproven")
+				return
+			}
+			derivative, err := repo.IsUnknownDeliveryRetryDerivative(r.Context(), item.DeliveryID)
+			if err != nil {
+				writeUnknownJSONError(w, http.StatusServiceUnavailable, "operation_unavailable")
+				return
+			}
+			if derivative || unknownDeliveryIsRetryDerivative(*original) {
+				writeUnknownJSONError(w, http.StatusConflict, "operation_conflict")
 				return
 			}
 			env, err := r52RetryEnvelope(*original, keyID, sessionName)

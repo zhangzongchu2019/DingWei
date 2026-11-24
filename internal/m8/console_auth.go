@@ -260,6 +260,34 @@ func (h *Hub) RequireConsoleAgent(permission string, next http.HandlerFunc) http
 	}
 }
 
+// RequireConsoleAgentWithSession is the Console-agent guard for operations
+// whose durable transaction also validates the projected Console session.
+// In new-platform mode the owner is established from the N3 cookie and
+// full_name route, then that same authenticated session is projected before
+// the handler runs. No owner/session value is accepted from request data.
+func (h *Hub) RequireConsoleAgentWithSession(permission string, next http.HandlerFunc) http.HandlerFunc {
+	if h.Onboarding == nil {
+		return h.RequireConsoleAgent(permission, next)
+	}
+	return func(w http.ResponseWriter, r *http.Request) {
+		if !h.newPlatformViewAuth(w, r) {
+			return
+		}
+		session, ok := h.newPlatformSessionProjection(w, r)
+		if !ok || session == nil || session.PrincipalID == "" {
+			newPlatformDeny(w, r, false)
+			return
+		}
+		if err := h.syncNewPlatformUser(r.Context(), session.PrincipalID, session); err != nil {
+			http.Error(w, "console auth unavailable", http.StatusServiceUnavailable)
+			return
+		}
+		ctx := context.WithValue(r.Context(), consolePrincipalContextKey{}, session.PrincipalID)
+		ctx = context.WithValue(ctx, consoleSessionContextKey{}, *session)
+		next(w, r.WithContext(ctx))
+	}
+}
+
 func (h *Hub) HandleConsolePage(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("Cache-Control", "no-store")

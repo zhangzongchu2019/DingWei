@@ -362,6 +362,6 @@ const {finishRegression, launchChromium, regressionCollector, startRendererServe
       assert.ok(!keys.includes('dw-view-unknown-untracked-v1:'+encodeURIComponent('local-fixture')+':cap-500'));
     });
     await checks.check('NO_PAGE_ERRORS', async()=>assert.deepStrictEqual(errors,[]));
-    checks.finish(); console.log('DELIVERY_STATUS_BROWSER_PASS checks=20');
+    checks.finish(); console.log(`DELIVERY_STATUS_BROWSER_PASS checks=${checks.total}`);
   } finally { if(browser) await browser.close(); await fixture.close(); }
 })().catch(finishRegression);

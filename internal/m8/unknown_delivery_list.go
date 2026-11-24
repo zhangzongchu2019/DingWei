@@ -139,7 +139,7 @@ func (h *Hub) HandleUnknownDeliveryList(w http.ResponseWriter, r *http.Request) 
 	}
 	for _, row := range items {
 		eligible := canAct(row)
-		canRetry := eligible && row.State == "admission_unknown" && row.LastError == "model_admission_unknown" && row.AckProtocol == 2 && row.ProcessingMode == "driver" && row.SourceAgentID != ""
+		canRetry := eligible && !row.RetryDerivative && row.TargetAgentID == agentID && row.State == "admission_unknown" && row.LastError == "model_admission_unknown" && row.AckProtocol == 2 && row.ProcessingMode == "driver" && row.SourceAgentID != ""
 		reason := "preview_required"
 		if !eligible {
 			reason = "identity_or_state_unproven"

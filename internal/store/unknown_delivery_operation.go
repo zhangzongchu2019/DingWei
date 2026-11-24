@@ -13,6 +13,34 @@ import (
 
 var ErrUnknownDeliveryOperationConflict = errors.New("unknown delivery operation conflict")
 
+// IsUnknownDeliveryRetryDerivative returns true if a delivery is recorded as
+// a retry child or carries the retry-origin marker. Both witnesses are kept:
+// relation rows survive envelope rewrites, while the marker covers historical
+// or externally-created retry deliveries without a relation row.
+func (s *SQLite) IsUnknownDeliveryRetryDerivative(ctx context.Context, deliveryID string) (bool, error) {
+	if deliveryID == "" {
+		return false, errors.New("delivery id is required")
+	}
+	var envelope string
+	var linked int
+	if err := s.db.QueryRowContext(ctx, `SELECT envelope_json,EXISTS(SELECT 1 FROM unknown_delivery_retry_link WHERE retry_delivery_id=session_delivery.id)
+		FROM session_delivery WHERE id=?`, deliveryID).Scan(&envelope, &linked); err != nil {
+		if err == sql.ErrNoRows {
+			return false, nil
+		}
+		return false, err
+	}
+	var source struct {
+		Meta map[string]json.RawMessage `json:"meta"`
+	}
+	if json.Unmarshal([]byte(envelope), &source) != nil {
+		return linked != 0, nil
+	}
+	var parent string
+	_ = json.Unmarshal(source.Meta["r52_retry_of"], &parent)
+	return linked != 0 || parent != "", nil
+}
+
 type UnknownDeliveryOperationSelection struct {
 	DeliveryID      string `json:"delivery_id"`
 	State           string `json:"state"`
@@ -25,6 +53,7 @@ type UnknownDeliveryOperationSelection struct {
 	LastError       string `json:"last_error"`
 	LeaseUntil      string `json:"lease_until"`
 	ProcessedAt     string `json:"processed_at"`
+	SnapshotCutoff  string `json:"snapshot_cutoff"`
 	RetryDeliveryID string `json:"retry_delivery_id,omitempty"`
 }
 
@@ -80,7 +109,14 @@ func (s *SQLite) CreateUnknownDeliveryOperation(ctx context.Context, p UnknownDe
 		p.RequestSHA256 == "" || p.SnapshotSHA256 == "" || p.ConfirmationTokenSHA256 == "" || p.ExpiresAt.IsZero() || p.CreatedAt.IsZero() {
 		return errors.New("invalid unknown delivery preview")
 	}
-	selection, err := json.Marshal(p.Selection)
+	selectionRows := append([]UnknownDeliveryOperationSelection(nil), p.Selection...)
+	defaultCutoff := p.CreatedAt.UTC().Format(time.RFC3339Nano)
+	for i := range selectionRows {
+		if selectionRows[i].SnapshotCutoff == "" {
+			selectionRows[i].SnapshotCutoff = defaultCutoff
+		}
+	}
+	selection, err := json.Marshal(selectionRows)
 	if err != nil {
 		return err
 	}
@@ -154,15 +190,20 @@ func (s *SQLite) CommitUnknownDeliveryOperation(ctx context.Context, operationID
 	}
 	result := UnknownDeliveryOperationResult{OperationID: operationID, Action: p.Action, Outcome: "committed"}
 	for _, item := range p.Selection {
-		var state, updated, sourceAgent, targetAgent, lastError string
+		cutoff, cutoffErr := time.Parse(time.RFC3339Nano, item.SnapshotCutoff)
+		if cutoffErr != nil || cutoff.After(p.CreatedAt) {
+			return zero, ErrUnknownDeliveryOperationConflict
+		}
+		cutoffText := cutoff.UTC().Format(time.RFC3339Nano)
+		var state, updated, sourceAgent, targetAgent, lastError, envelopeJSON string
 		var archived sql.NullString
 		var lease, processed sql.NullString
 		var ack, generation int
 		var mode string
-		err := tx.QueryRowContext(ctx, `SELECT state,updated_at,COALESCE(source_agent_id,''),COALESCE(target_agent_id,''),archived_at,lease_until,processed_at,
+		err := tx.QueryRowContext(ctx, `SELECT state,updated_at,COALESCE(source_agent_id,''),COALESCE(target_agent_id,''),archived_at,lease_until,processed_at,envelope_json,
 			COALESCE(ack_protocol,0),COALESCE(processing_mode,''),COALESCE(ack_generation,0),COALESCE(last_error,'')
 			FROM session_delivery WHERE id=? AND key_id=? AND session_name=?`, item.DeliveryID, p.KeyID, p.SessionName).
-			Scan(&state, &updated, &sourceAgent, &targetAgent, &archived, &lease, &processed, &ack, &mode, &generation, &lastError)
+			Scan(&state, &updated, &sourceAgent, &targetAgent, &archived, &lease, &processed, &envelopeJSON, &ack, &mode, &generation, &lastError)
 		leaseText, processedText := "", ""
 		if lease.Valid {
 			leaseText = lease.String
@@ -187,6 +228,21 @@ func (s *SQLite) CommitUnknownDeliveryOperation(ctx context.Context, operationID
 			}
 		}
 		if p.Action == "retry" {
+			var alreadyDerived int
+			if err := tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM unknown_delivery_retry_link WHERE retry_delivery_id=?)`, item.DeliveryID).Scan(&alreadyDerived); err != nil {
+				return zero, err
+			}
+			var sourceEnvelope struct {
+				Meta map[string]json.RawMessage `json:"meta"`
+			}
+			if json.Unmarshal([]byte(envelopeJSON), &sourceEnvelope) != nil {
+				return zero, ErrUnknownDeliveryOperationConflict
+			}
+			var retryParent string
+			_ = json.Unmarshal(sourceEnvelope.Meta["r52_retry_of"], &retryParent)
+			if alreadyDerived != 0 || retryParent != "" {
+				return zero, ErrUnknownDeliveryOperationConflict
+			}
 			row, ok := retryRows[item.DeliveryID]
 			if !ok || item.RetryDeliveryID == "" || row.ID != item.RetryDeliveryID || row.ID == item.DeliveryID ||
 				item.TargetAgentID == "" || item.TargetAgentID != p.AgentID {
@@ -214,7 +270,7 @@ func (s *SQLite) CommitUnknownDeliveryOperation(ctx context.Context, operationID
 		if _, err := tx.ExecContext(ctx, `UPDATE session_delivery SET state='dead',last_error=?,lease_until=NULL,updated_at=?,
 			archived_at=?,archived_from=state,archive_cutoff=?,archive_batch=?,archive_operator=?
 			WHERE id=? AND key_id=? AND session_name=? AND state=? AND updated_at=? AND archived_at IS NULL`,
-			map[bool]string{true: "reissued_by_user", false: "archived_by_user"}[p.Action == "retry"], nowText, nowText, nowText,
+			map[bool]string{true: "reissued_by_user", false: "archived_by_user"}[p.Action == "retry"], nowText, nowText, cutoffText,
 			operationID, actorID, item.DeliveryID, p.KeyID, p.SessionName, state, updated); err != nil {
 			return zero, err
 		}

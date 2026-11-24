@@ -3,6 +3,8 @@ package store
 import (
 	"context"
 	"errors"
+	"fmt"
+	"sync"
 	"testing"
 	"time"
 
@@ -35,7 +37,8 @@ func TestUnknownDeliveryOperationArchiveIsDurableAndIdempotent(t *testing.T) {
 		VALUES('unknown-a','owner-a','seat-a','{}','delivered',0,?,?,?,?)`, stamp, "", stamp, stamp); err != nil {
 		t.Fatal(err)
 	}
-	item := UnknownDeliveryOperationSelection{DeliveryID: "unknown-a", State: "delivered", UpdatedAt: stamp}
+	snapshotCutoff := now.Add(-30 * time.Minute).Format(time.RFC3339Nano)
+	item := UnknownDeliveryOperationSelection{DeliveryID: "unknown-a", State: "delivered", UpdatedAt: stamp, SnapshotCutoff: snapshotCutoff}
 	if err := db.CreateUnknownDeliveryOperation(ctx, UnknownDeliveryOperationPreview{
 		OperationID: "op-archive", ActorID: "principal-a", ConsoleSessionID: "session-a", KeyID: "owner-a", SessionName: "seat-a", AgentID: "agent-a",
 		Action: "archive", RequestSHA256: "request-sha", Selection: []UnknownDeliveryOperationSelection{item},
@@ -50,6 +53,10 @@ func TestUnknownDeliveryOperationArchiveIsDurableAndIdempotent(t *testing.T) {
 	state, reason, marker := archiveRowState(t, db, ctx, "unknown-a")
 	if state != "dead" || reason != "archived_by_user" || marker != "delivered|archived" {
 		t.Fatalf("archive result state=%s reason=%s marker=%s", state, reason, marker)
+	}
+	var storedCutoff string
+	if err := db.db.QueryRowContext(ctx, `SELECT archive_cutoff FROM session_delivery WHERE id='unknown-a'`).Scan(&storedCutoff); err != nil || storedCutoff != snapshotCutoff {
+		t.Fatalf("archive cutoff=%s err=%v want snapshot cutoff %s", storedCutoff, err, snapshotCutoff)
 	}
 	snapshot, err := db.ReadSessionDeliveryUnknownSnapshot(ctx, "owner-a", "seat-a", 10)
 	if err != nil || snapshot.Total != 0 {
@@ -68,6 +75,122 @@ func TestUnknownDeliveryOperationArchiveIsDurableAndIdempotent(t *testing.T) {
 	var audits int
 	if err := db.db.QueryRowContext(ctx, `SELECT COUNT(*) FROM unknown_delivery_operation_audit WHERE operation_id='op-archive'`).Scan(&audits); err != nil || audits != 1 {
 		t.Fatalf("audits=%d err=%v", audits, err)
+	}
+}
+
+func TestUnknownDeliveryOperationRejectsChainedRetryRoot(t *testing.T) {
+	db, ctx := archiveTestDB(t)
+	now := time.Now().UTC().Truncate(time.Microsecond)
+	seedUnknownOperationAuth(t, db, ctx, "principal-a", "session-a", "owner-a", "seat-a", "agent-a", now)
+	stamp := now.Add(-time.Hour).Format(time.RFC3339Nano)
+	if _, err := db.db.ExecContext(ctx, `INSERT INTO session_delivery
+		(id,key_id,session_name,envelope_json,state,attempts,next_attempt_at,last_error,created_at,updated_at,ack_protocol,processing_mode,source_agent_id,target_agent_id)
+		VALUES('derivative-b','owner-a','seat-a','{"meta":{"r52_retry_of":"original-a"}}','admission_unknown',0,?,'model_admission_unknown',?,?,2,'driver','source-a','agent-a')`, stamp, stamp, stamp); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.db.ExecContext(ctx, `INSERT INTO unknown_delivery_retry_link(original_delivery_id,retry_delivery_id,operation_id,actor_id,created_at) VALUES('original-a','derivative-b','op-prior','principal-a',?)`, stamp); err != nil {
+		t.Fatal(err)
+	}
+	item := UnknownDeliveryOperationSelection{DeliveryID: "derivative-b", State: "admission_unknown", UpdatedAt: stamp,
+		SourceAgentID: "source-a", TargetAgentID: "agent-a", AckProtocol: 2, ProcessingMode: "driver", LastError: "model_admission_unknown", RetryDeliveryID: "retry-c"}
+	if err := db.CreateUnknownDeliveryOperation(ctx, UnknownDeliveryOperationPreview{OperationID: "op-chain", ActorID: "principal-a", ConsoleSessionID: "session-a", KeyID: "owner-a", SessionName: "seat-a", AgentID: "agent-a", Action: "retry", RequestSHA256: "sha-chain", Selection: []UnknownDeliveryOperationSelection{item}, SnapshotSHA256: "snap-chain", ConfirmationTokenSHA256: "ticket-chain", ExpiresAt: now.Add(time.Minute), CreatedAt: now}); err != nil {
+		t.Fatal(err)
+	}
+	retryC := model.SessionDelivery{ID: "retry-c", KeyID: "owner-a", SessionName: "seat-a", Envelope: `{"meta":{"r52_retry_of":"derivative-b"}}`, SourceMessageID: "source-a", SourceType: "session_inbound", SourceAgentID: "source-a", TargetAgentID: "agent-a"}
+	if _, err := db.CommitUnknownDeliveryOperation(ctx, "op-chain", "principal-a", "ticket-chain", "sha-chain", map[string]model.SessionDelivery{"derivative-b": retryC}, now); !errors.Is(err, ErrUnknownDeliveryOperationConflict) {
+		t.Fatalf("A→B→C retry error=%v, want conflict", err)
+	}
+	state, reason, marker := archiveRowState(t, db, ctx, "derivative-b")
+	if state != "admission_unknown" || reason != "model_admission_unknown" || marker != "" {
+		t.Fatalf("derivative B changed after rejected chain: state=%s reason=%s marker=%s", state, reason, marker)
+	}
+	var count, links, audits int
+	if err := db.db.QueryRowContext(ctx, `SELECT count(*) FROM session_delivery WHERE id='retry-c'`).Scan(&count); err != nil || count != 0 {
+		t.Fatalf("retry C count=%d err=%v", count, err)
+	}
+	if err := db.db.QueryRowContext(ctx, `SELECT count(*) FROM unknown_delivery_retry_link WHERE original_delivery_id='derivative-b'`).Scan(&links); err != nil || links != 0 {
+		t.Fatalf("B retry links=%d err=%v", links, err)
+	}
+	if err := db.db.QueryRowContext(ctx, `SELECT count(*) FROM unknown_delivery_operation_audit WHERE operation_id='op-chain'`).Scan(&audits); err != nil || audits != 0 {
+		t.Fatalf("chain audit count=%d err=%v", audits, err)
+	}
+}
+
+func TestUnknownDeliveryOperationsConcurrentArchiveCompeteForSameBatch(t *testing.T) {
+	db, ctx := archiveTestDB(t)
+	now := time.Now().UTC().Truncate(time.Microsecond)
+	seedUnknownOperationAuth(t, db, ctx, "principal-a", "session-a", "owner-a", "seat-a", "agent-a", now)
+	stamp := now.Add(-time.Hour).Format(time.RFC3339Nano)
+	for _, id := range []string{"unknown-race-a", "unknown-race-b"} {
+		if _, err := db.db.ExecContext(ctx, `INSERT INTO session_delivery
+			(id,key_id,session_name,envelope_json,state,attempts,next_attempt_at,last_error,created_at,updated_at)
+			VALUES(?,'owner-a','seat-a','{}','delivered',0,?,'',?,?)`, id, stamp, stamp, stamp); err != nil {
+			t.Fatal(err)
+		}
+	}
+	items := []UnknownDeliveryOperationSelection{{DeliveryID: "unknown-race-a", State: "delivered", UpdatedAt: stamp}, {DeliveryID: "unknown-race-b", State: "delivered", UpdatedAt: stamp}}
+	for i := 1; i <= 2; i++ {
+		suffix := fmt.Sprint(i)
+		if err := db.CreateUnknownDeliveryOperation(ctx, UnknownDeliveryOperationPreview{OperationID: "op-race-" + suffix, ActorID: "principal-a", ConsoleSessionID: "session-a", KeyID: "owner-a", SessionName: "seat-a", AgentID: "agent-a", Action: "archive", RequestSHA256: "sha-race-" + suffix, Selection: items, SnapshotSHA256: "snap-race-" + suffix, ConfirmationTokenSHA256: "ticket-race-" + suffix, ExpiresAt: now.Add(time.Minute), CreatedAt: now}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	start := make(chan struct{})
+	ready := make(chan struct{}, 2)
+	type outcome struct {
+		id  string
+		err error
+	}
+	results := make(chan outcome, 2)
+	var wg sync.WaitGroup
+	for i := 1; i <= 2; i++ {
+		id, suffix := "op-race-"+fmt.Sprint(i), fmt.Sprint(i)
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			ready <- struct{}{}
+			<-start
+			_, err := db.CommitUnknownDeliveryOperation(ctx, id, "principal-a", "ticket-race-"+suffix, "sha-race-"+suffix, nil, now)
+			results <- outcome{id: id, err: err}
+		}()
+	}
+	<-ready
+	<-ready
+	close(start)
+	wg.Wait()
+	close(results)
+	committed, conflicted := 0, 0
+	for result := range results {
+		if result.err == nil {
+			committed++
+		} else if errors.Is(result.err, ErrUnknownDeliveryOperationConflict) {
+			conflicted++
+		} else {
+			t.Fatalf("%s returned non-domain error: %v", result.id, result.err)
+		}
+	}
+	if committed != 1 || conflicted != 1 {
+		t.Fatalf("concurrent competing commits: committed=%d conflicted=%d, want 1/1", committed, conflicted)
+	}
+	for _, id := range []string{"unknown-race-a", "unknown-race-b"} {
+		state, reason, marker := archiveRowState(t, db, ctx, id)
+		if state != "dead" || reason != "archived_by_user" || marker != "delivered|archived" {
+			t.Fatalf("row %s state=%s reason=%s marker=%s", id, state, reason, marker)
+		}
+	}
+	var audits int
+	if err := db.db.QueryRowContext(ctx, `SELECT count(*) FROM unknown_delivery_operation_audit WHERE operation_id IN ('op-race-1','op-race-2')`).Scan(&audits); err != nil || audits != 2 {
+		t.Fatalf("competing batch audit rows=%d err=%v want one per selected delivery", audits, err)
+	}
+	var committedOps, previewedOps int
+	if err := db.db.QueryRowContext(ctx, `SELECT count(*) FROM unknown_delivery_operation WHERE operation_id IN ('op-race-1','op-race-2') AND state='committed'`).Scan(&committedOps); err != nil {
+		t.Fatal(err)
+	}
+	if err := db.db.QueryRowContext(ctx, `SELECT count(*) FROM unknown_delivery_operation WHERE operation_id IN ('op-race-1','op-race-2') AND state='previewed'`).Scan(&previewedOps); err != nil {
+		t.Fatal(err)
+	}
+	if committedOps != 1 || previewedOps != 1 {
+		t.Fatalf("competing operation states committed=%d previewed=%d", committedOps, previewedOps)
 	}
 }
 

@@ -6,10 +6,13 @@ class EnvironmentUnavailable extends Error {}
 
 function regressionCollector() {
   const failures = [];
+  let passed = 0;
   return {
+    get total() { return passed + failures.length; },
     async check(name, fn) {
       try {
         await fn();
+        passed++;
         console.log(`  PASS ${name}`);
       } catch (err) {
         failures.push(`${name}: ${err.message}`);

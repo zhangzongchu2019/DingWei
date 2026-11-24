@@ -52,11 +52,15 @@ Console/View MUST 将“排队等待目标空闲”“可能已送达但尚未�
 
 ### Requirement: UI-005 重投保留原新关联并幂等
 
-同一原件最多产生一个持久关联的新 delivery；超时重试、并发提交及重复 request MUST 返回同一关联。重投 MUST 二次确认重复执行风险，并保留原件事实，不得承诺业务 exactly-once。
+同一原件最多产生一个持久关联的新 delivery；超时重试、并发提交及重复 request MUST 返回同一关联。重投 MUST 二次确认重复执行风险，并保留原件事实，不得承诺业务 exactly-once。已由该功能或既有重投产生的派生件 MUST NOT 再作为重投根，拒绝前不创建新 delivery。
 
 #### Scenario: 并发重投同一原件
 - **WHEN** 两个客户端同时确认重投同一 delivery
 - **THEN** 只有一个新 ID 被持久创建，原新 ID 双向可查，另一请求读到同一结果
+
+#### Scenario: 派生件不能继续作为重投根
+- **WHEN** A 的重投派生件 B 本身进入 admission_unknown，owner 对 B 再确认重投
+- **THEN** HTTP 预演与存储事务都拒绝，且不存在 C、B 状态不变、无新增重投关联和审计
 
 ### Requirement: UI-006 处置事务并发安全
 
@@ -65,6 +69,10 @@ Console/View MUST 将“排队等待目标空闲”“可能已送达但尚未�
 #### Scenario: 批次内一项变更
 - **WHEN** 预演后任一所选记录状态或权限改变
 - **THEN** 整批拒绝且无部分处置写入
+
+#### Scenario: 两个提交同时竞争同一批
+- **WHEN** 两个独立 operation 同时确认归档同一组原件
+- **THEN** 仅一个 operation 提交并写一组审计；另一个返回冲突，原件只终态化一次
 
 ### Requirement: UI-007 CLI 默认 dry-run 零写入既有门
 

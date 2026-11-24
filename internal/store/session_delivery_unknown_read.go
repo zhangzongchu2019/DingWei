@@ -36,6 +36,7 @@ type SessionDeliveryUnknownReadRow struct {
 	LastError       string
 	LeaseUntil      string
 	ProcessedAt     string
+	RetryDerivative bool
 	CreatedTime     time.Time
 	TimeValid       bool
 }
@@ -63,7 +64,10 @@ func (s *SQLite) ReadSessionDeliveryUnknownSnapshot(ctx context.Context, keyID, 
 	rows, err := tx.QueryContext(ctx, `SELECT id,COALESCE(source_message_id,''),state,created_at,updated_at,
 		COALESCE(ack_protocol,0),COALESCE(processing_mode,''),COALESCE(ack_generation,0),COALESCE(injected_at,''),
 		COALESCE(turn_id,''),COALESCE(turn_outcome,''),COALESCE(source_agent_id,''),COALESCE(target_agent_id,''),
-		COALESCE(last_error,''),COALESCE(lease_until,''),COALESCE(processed_at,'')
+		COALESCE(last_error,''),COALESCE(lease_until,''),COALESCE(processed_at,''),
+		(CASE WHEN EXISTS(SELECT 1 FROM unknown_delivery_retry_link l WHERE l.retry_delivery_id=session_delivery.id)
+			OR COALESCE(NULLIF(json_extract(CASE WHEN json_valid(envelope_json) THEN envelope_json ELSE '{}' END,'$.meta.r52_retry_of'),''),'')<>''
+			THEN 1 ELSE 0 END)
 		FROM session_delivery WHERE key_id=? AND session_name=? AND archived_at IS NULL
 		AND state IN ('admission_unknown','injected','delivered')`, keyID, sessionName)
 	if err != nil {
@@ -73,7 +77,8 @@ func (s *SQLite) ReadSessionDeliveryUnknownSnapshot(ctx context.Context, keyID, 
 		var item SessionDeliveryUnknownReadRow
 		if err := rows.Scan(&item.ID, &item.SourceMessageID, &item.State, &item.CreatedAt, &item.UpdatedAt,
 			&item.AckProtocol, &item.ProcessingMode, &item.AckGeneration, &item.InjectedAt,
-			&item.TurnID, &item.TurnOutcome, &item.SourceAgentID, &item.TargetAgentID, &item.LastError, &item.LeaseUntil, &item.ProcessedAt); err != nil {
+			&item.TurnID, &item.TurnOutcome, &item.SourceAgentID, &item.TargetAgentID, &item.LastError, &item.LeaseUntil, &item.ProcessedAt,
+			&item.RetryDerivative); err != nil {
 			rows.Close()
 			return nil, err
 		}
