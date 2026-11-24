@@ -60,7 +60,7 @@ const measure=()=>{const rect=s=>{const n=document.querySelector(s);return n?{..
    assert((await frame.locator('#timeline').textContent()).includes('INITIAL_SHORT_HISTORY'),'Hub first-page body visible before gesture');
    assert.strictEqual(historyNetwork.length,1,'short idle page must load exactly one initial page');
    if(ref==='eb1d47a6')await frame.locator('#historyOlder').click();
-   else if(vp.width===393)await frame.locator('#timeline').evaluate(n=>{n.dispatchEvent(new TouchEvent('touchstart',{touches:[new Touch({identifier:1,target:n,clientY:80})],bubbles:true}));n.dispatchEvent(new TouchEvent('touchmove',{touches:[new Touch({identifier:1,target:n,clientY:130})],bubbles:true}));});
+   else if(vp.width===393)await frame.locator('#timeline').evaluate(n=>{for(const [type,field,y] of [['touchstart','touches',80],['touchmove','touches',130],['touchend','changedTouches',130]]){const e=new Event(type,{bubbles:true});Object.defineProperty(e,field,{value:[{clientY:y}]});n.dispatchEvent(e);}});
    else {const box=await frame.locator('#timeline').boundingBox();await page.mouse.move(box.x+box.width/2,box.y+Math.min(40,box.height/2));await page.mouse.wheel(0,-300);}
    await frame.waitForFunction(()=>document.getElementById('timeline').textContent.includes('EARLIER_HISTORY_98'),null,{timeout:5000});
    assert(historyNetwork.some(x=>x.status===200&&x.url.includes('before=100')),'short page upward gesture must request older history with HTTP200');
