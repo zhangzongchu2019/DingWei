@@ -1,0 +1,8 @@
+375f4efafd4c1fe41405baeb4c55332eb35b2255c60b4634bd81cdfa3a5b45a6  docs/guides/CODEX-DINGWEI-MCP.md
+9ca083e09b7150e8d5e95e10049c4a5252bee37e61ffa63ba0f58e9621cc8fd5  docs/guides/DINGWEI-MCP-AUTO-RECV.md
+7d86380246d037e710b739a1e49a37bb3fca2166f5b607aba2edac28274ee1ad  docs/guides/examples/mcp-auto-recv/dingwei_mcp_check_hook.py
+bbadbdfab7a97056ce53c5f66c649cdb081a1309ff971b3e0ea6404f766d63e6  docs/guides/examples/mcp-auto-recv/claude-settings.json
+70f3ef98232c46fe1143044d1f3dab6960eedc428aaeb6a26e68a12481c87aab  docs/guides/examples/mcp-auto-recv/codex-hooks.json
+d78ff2dfd3ec376fbe41c964af6f9fdd527b889941772e61a5332c67ad43615a  docs/guides/examples/mcp-auto-recv/gemini-settings.json
+03beff7b6d054cd7ab82dc034e3f63418ec313bbe4d58d70c4e39d02901790a0  docs/guides/examples/mcp-auto-recv/opencode-dingwei-inbox.ts
+fe1645809743cd5b166ec9f546996902ae8c843ea98d2234563ecb05e503e680  docs/reviews/mcp-auto-recv-kit-20261124/VERIFY.md
