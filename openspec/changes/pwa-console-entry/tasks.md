@@ -35,3 +35,11 @@ Commits: product `50526914`; tests `8438344b`; rework report and raw gate eviden
 - [ ] Real-WebKit supplementary contract remains with coder56 because this host lacks the recorded WebKit libraries. Full browser runner also recorded the previously adjudicated load-sensitive `renderer_flood_stress` red without rerunning to overwrite it.
 
 Commits: REWORK-2 product/test `9f56cc77`; evidence and report will follow as an additive commit.
+
+## REWORK-3 (2026-11-24)
+
+- [x] R3-N responsive 393px help + waiting-update layout; update button center stays in viewport and is hit-testable; desktop and `b180987e` overlay layout remain green.
+- [x] R4-N mutation knives use current `ownSafety` anchor; all 12 PWA knives require at least one replacement and fail at a business assertion; restored contract is 44/44.
+- [x] Go strict m8 1690 PASS/45 SKIP; cmd/workpulse 297 PASS/9 SKIP; OpenSpec strict 61/61.
+- [ ] Full runner WebKit legs remain named rc=3 host-dependency skips for coder56; `scripts/run-build-tests.sh` helper test discovery failed for four listed modules. See `docs/reviews/togpt60lunazzc-pwa-impl-20261124/REWORK-3.md` and `evidence/rework-3/`.
+- [x] Additive integration note records that `b180987e` lacks PWA early bootstrap and both changes must be composed.

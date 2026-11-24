@@ -1,0 +1,3 @@
+FAIL PWA browser contract mutation=cache-authenticated-response: Error: authenticated API response must never enter CacheStorage
+    at check (/data/ai-dev-data/work/pwa-impl-20261124/view-service/console-pwa-regression.js:72:58)
+    at /data/ai-dev-data/work/pwa-impl-20261124/view-service/console-pwa-regression.js:164:5
