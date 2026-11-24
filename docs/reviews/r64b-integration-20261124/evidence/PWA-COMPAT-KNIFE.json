@@ -1,0 +1,14 @@
+[
+  {
+    "engine": "chromium",
+    "rc": 1,
+    "original_red_sentence_found": true,
+    "replacement_count": 1
+  },
+  {
+    "engine": "webkit",
+    "rc": 1,
+    "original_red_sentence_found": true,
+    "replacement_count": 1
+  }
+]

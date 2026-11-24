@@ -1,0 +1,15 @@
+{
+  "source": "1653c2e8008bf01210faef487f5b5eb4db59acc3",
+  "cmd": [
+    "python3",
+    "tools/run-browser-regressions.py",
+    "--receipt",
+    "/tmp/r64b-integration-gates/browser.receipt"
+  ],
+  "uid": 1001,
+  "rc": 2,
+  "utc_start": "2026-11-24T14:09:01.718240+00:00",
+  "utc_end": "2026-11-24T14:26:24.942258+00:00",
+  "seconds": 1043.2240159329958,
+  "qualification": "Run began at1653c2e80; after PWA suite failures source was changed during later suites. Non-final diagnostic only. Final full run is separately pinned."
+}

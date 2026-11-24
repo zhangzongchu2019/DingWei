@@ -1,0 +1,9 @@
+{
+  "go": "go version go1.22.2 linux/amd64",
+  "python": "Python 3.12.3",
+  "node": "v22.23.1",
+  "openspec": "1.16.0",
+  "uid": 1001,
+  "runtime_lock_sha256": "5ef8d5815239c3e165ae6ede14559fb545cce4f59cc144f49e20d8162453d2a0",
+  "release_build_performed": false
+}

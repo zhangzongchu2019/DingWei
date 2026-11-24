@@ -1,0 +1,30 @@
+{
+  "source": "434e151837100ff262ccfa994677940f6bafb2da",
+  "tree": "81e0b8cdb465e3420e585efa04eb2f426ebcea6e",
+  "renderer_sha256": "21233dc04fed819f0abbdb6a21e86188291704591e1ed98275501829f3fdb6de",
+  "checks": {
+    "PWA_bootstrap_present": true,
+    "hotfix_console_two_rows": true,
+    "hotfix_sparse_fill": true,
+    "hotfix_fill_bound": true,
+    "hotfix_gap_merge": true,
+    "unknown_filter_declared_default": true,
+    "PWA_dirty_guard_unchanged": true,
+    "runtime_lock_unchanged": true,
+    "version_three_pins": true,
+    "post_merge_scope": true,
+    "no_tracked_conflict_markers": true
+  },
+  "post_merge_paths": [
+    "VERSION",
+    "docs/reviews/r64b-integration-20261124/probe/migration-test/migration_test.go",
+    "docs/reviews/r64b-integration-20261124/probe/migration-tool/main.go",
+    "internal/store/r63_integrated_migration_inventory_test.go",
+    "internal/version/helper_0233_test.go",
+    "internal/version/version.go",
+    "internal/version/version_test.go",
+    "tools/sessionhelper/sessionhelper/__init__.py",
+    "view-service/console-pwa-real-console-regression.js",
+    "view-service/renderer-canary-sse.html"
+  ]
+}

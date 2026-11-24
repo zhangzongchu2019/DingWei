@@ -1,0 +1,12 @@
+{
+  "source": "1653c2e8008bf01210faef487f5b5eb4db59acc3",
+  "cmd": [
+    "sh",
+    "scripts/run-build-tests.sh"
+  ],
+  "uid": 1001,
+  "rc": 0,
+  "utc_start": "2026-11-24T14:09:00.556562+00:00",
+  "utc_end": "2026-11-24T14:18:16.441559+00:00",
+  "seconds": 555.8849981580861
+}

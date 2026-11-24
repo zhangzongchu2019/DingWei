@@ -1,0 +1,14 @@
+[REVIEW_ENGINE] requested=webkit actual=webkit browser=26.6
+PASS 1280-short-embedded gap 0 history [{"url":"/view/owner-composer-2642/history","status":200}]
+PASS 1280-short-standalone gap 0 history [{"url":"/view/owner-composer-2642/history","status":200}]
+PASS 1280-long-embedded gap 0 history [{"url":"/view/owner-composer-2642/history","status":200}]
+PASS 1280-long-standalone gap 0 history [{"url":"/view/owner-composer-2642/history","status":200}]
+PASS 1440-short-embedded gap 0 history [{"url":"/view/owner-composer-2642/history","status":200}]
+PASS 1440-short-standalone gap 0 history [{"url":"/view/owner-composer-2642/history","status":200}]
+PASS 1440-long-embedded gap 0 history [{"url":"/view/owner-composer-2642/history","status":200}]
+PASS 1440-long-standalone gap 0 history [{"url":"/view/owner-composer-2642/history","status":200}]
+PASS 393-short-embedded gap 0 history [{"url":"/view/owner-composer-2642/history","status":200}]
+PASS 393-short-standalone gap 0 history [{"url":"/view/owner-composer-2642/history","status":200}]
+PASS 393-long-embedded gap 0 history [{"url":"/view/owner-composer-2642/history","status":200}]
+PASS 393-long-standalone gap 0 history [{"url":"/view/owner-composer-2642/history","status":200}]
+composer regression: 12/12, failures=0

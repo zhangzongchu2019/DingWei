@@ -1,0 +1,89 @@
+ASSERT_FAIL clean real Console and iframe allow confirmed activation {"type":"PWA_ACTIVATION_RESULT","activated":false}
+ASSERT_FAIL unknown filter initial selection is its declared default {"value":"","selected":true,"defaultSelected":false}
+ASSERT_FAIL restored unknown filter permits confirmed activation {"type":"PWA_ACTIVATION_RESULT","activated":false}
+{
+  "mode": "chromium",
+  "checks": [
+    {
+      "name": "DPR3 after viewport meta",
+      "ok": true
+    },
+    {
+      "name": "authenticated response is network-only",
+      "ok": true,
+      "data": []
+    },
+    {
+      "name": "actual login page switched synthetic session A to B",
+      "ok": true
+    },
+    {
+      "name": "login hook purges A canary without explicit pre-purge",
+      "ok": true,
+      "data": []
+    },
+    {
+      "name": "actual Console logout hook purges B canary",
+      "ok": true
+    },
+    {
+      "name": "clean Console without iframe permits activation",
+      "ok": true,
+      "data": {
+        "type": "PWA_ACTIVATION_RESULT",
+        "activated": true
+      }
+    },
+    {
+      "name": "real iframe draft blocks activation",
+      "ok": true,
+      "data": {
+        "type": "PWA_ACTIVATION_RESULT",
+        "activated": false
+      }
+    },
+    {
+      "name": "clean real Console and iframe allow confirmed activation",
+      "ok": false,
+      "data": {
+        "type": "PWA_ACTIVATION_RESULT",
+        "activated": false
+      }
+    },
+    {
+      "name": "unknown filter initial selection is its declared default",
+      "ok": false,
+      "data": {
+        "value": "",
+        "selected": true,
+        "defaultSelected": false
+      }
+    },
+    {
+      "name": "changed unknown filter still blocks update safety",
+      "ok": true,
+      "data": {
+        "type": "PWA_ACTIVATION_RESULT",
+        "activated": false
+      }
+    },
+    {
+      "name": "restored unknown filter permits confirmed activation",
+      "ok": false,
+      "data": {
+        "type": "PWA_ACTIVATION_RESULT",
+        "activated": false
+      }
+    },
+    {
+      "name": "closing iframe restores update safety",
+      "ok": true,
+      "data": {
+        "type": "PWA_ACTIVATION_RESULT",
+        "activated": true
+      }
+    }
+  ],
+  "passed": 9,
+  "failed": 3
+}

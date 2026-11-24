@@ -1,0 +1,8 @@
+{
+  "candidate_source": "77ecd40cc515fe13649a0462f0d2076ea6411556",
+  "baseline_source": "5e7bd343d2766ea08ef5d9a6803d8dd04e6abb82",
+  "old_tracked_delta": [],
+  "same_probe_sha": "d10b139f3dad0eb1108fc1f334208688f919558e42a965ba999f579f36a57a0f",
+  "r64a_deployed_hub_source": "81b52f2fb157d4f76a69bdecb5cf23532981f2b9",
+  "baseline_checkout_engine_delta_from_deployed_source": []
+}

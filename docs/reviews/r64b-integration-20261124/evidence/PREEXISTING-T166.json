@@ -1,0 +1,6 @@
+{
+  "path": "view-service/renderer-c2-regression.js",
+  "baseline_blob": "5558cffe72396c754468e41e005fde5024fecb3d",
+  "candidate_blob": "5558cffe72396c754468e41e005fde5024fecb3d",
+  "known_defect": "T-166 legacy interrupt four cells are pre-existing blocked-on-owner cases, explicitly logged by unchanged suite rather than counted as new business passes."
+}

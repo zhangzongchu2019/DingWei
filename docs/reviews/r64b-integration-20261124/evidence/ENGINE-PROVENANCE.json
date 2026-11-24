@@ -1,0 +1,19 @@
+{
+  "modules": {
+    "chromium": "1.56.1",
+    "webkit": "1.63.0"
+  },
+  "wrappers": [
+    {
+      "path": "/tmp/pwa-review-gates/chromium/node_modules/playwright/index.js",
+      "sha256": "6807e218b6d084939e7359f6aa6daf30e115a0a65744f88fd8e839c6d87bab87",
+      "evidence": "ENGINE-MODULE.js"
+    },
+    {
+      "path": "/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+      "sha256": "010d4f4c3dc650ffb39aceb784e3cb494366b88960eaf2cf80a7e26b5de8dfbd",
+      "evidence": "WEBKIT-USER-LIBS.sh"
+    }
+  ],
+  "qualification": "NODE_PATH engine adapter only: Chromium remains original Chromium; WebKit is real Playwright 1.63 WebKit with user-space host libraries. No product or fixture body replacement. Discards Chrome-only channel/launch args for WebKit."
+}

@@ -1,0 +1,497 @@
+{
+  "source": "434e151837100ff262ccfa994677940f6bafb2da",
+  "uid": 1001,
+  "go": {
+    "packages": {
+      "github.com/zhangzongchu2019/dingwei/cmd/workpulse": {
+        "pass": 309,
+        "skip": 8
+      },
+      "github.com/zhangzongchu2019/dingwei/internal/m8": {
+        "pass": 1749,
+        "skip": 45
+      },
+      "github.com/zhangzongchu2019/dingwei/internal/store": {
+        "pass": 717,
+        "skip": 5
+      },
+      "github.com/zhangzongchu2019/dingwei/internal/version": {
+        "pass": 5
+      }
+    },
+    "total": {
+      "pass": 2780,
+      "skip": 58
+    },
+    "skips": [
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+        "test": "TestR64AArchiveChild",
+        "reason": "delivery_archive_readonly_test.go:158: standalone CLI subprocess helper"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+        "test": "TestDCRAdditiveMigrationOldBinaryAndForward",
+        "reason": "mcpgw_dcr_rollback_test.go:34: requires independently built frozen 4a349ee5 executable via DW_DCR_OLD_BINARY"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+        "test": "TestNPSessionPG8To9AndR50BinaryCompatibility",
+        "reason": "np_session_migration_binary_test.go:26: set independently built current and certified R50 binary paths"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+        "test": "TestR31OldBinarySchemaReadCompatibility",
+        "reason": "r31_rollback_compat_test.go:23: requires independently built R30 binary via R31_R30_BINARY"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+        "test": "TestHLCFaultProcessMatrix",
+        "reason": "shutdown_fault_process_test.go:94: isolated fault/watchdog runner tests/hlc/fault_matrix.py"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+        "test": "TestHLCBindFailure",
+        "reason": "shutdown_fault_process_test.go:329: isolated startup failure runner"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+        "test": "TestHLCLoadMatrix",
+        "reason": "shutdown_load_test.go:563: isolated actual-process matrix: tests/hlc/process_matrix.py"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+        "test": "TestHLCS007Full",
+        "reason": "shutdown_mixed_fault_process_test.go:164: isolated full mixed fault: tests/hlc/s007_full.py"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestDeviceClaimAcrossActualClientAndHub",
+        "reason": "claim_client_integration_test.go:33: run scripts/test-desktop-hub-roundtrip.sh for cross-runtime enrollment"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestDeviceClaimAcrossActualClientAndPostgres",
+        "reason": "claim_client_integration_test.go:45: run scripts/test-desktop-hub-roundtrip.sh for cross-runtime PostgreSQL enrollment"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestChangeEvidenceConsoleBrowser",
+        "reason": "console_change_evidence_test.go:186: set CHANGEFLOW_PLAYWRIGHT to installed Playwright for Chrome integration"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestMuxProductHTTP1EightSeats",
+        "reason": "console_mux_product_test.go:34: set MUX_PUPPETEER to installed puppeteer-core for actual Chrome product integration"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestConsolePlatformPayloadDump",
+        "reason": "console_platform_agentgroups_test.go:134: 仅在浏览器闸取真载荷时运行(设 DW_CONSOLE_PLATFORM_PAYLOAD_OUT)"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel",
+        "reason": "console_task_board_page_test.go:122: K13 deferred: task case record model does not exist, so started state cannot be derived mechanically"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude",
+        "reason": "2026/11/24 14:27:59 amr startup mode=route_all structured_failure_min_version=0.1.3.0 2026/11/24 14:27:59 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex",
+        "reason": "2026/11/24 14:27:59 amr startup mode=route_all structured_failure_min_version=0.1.3.0 2026/11/24 14:27:59 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit",
+        "reason": "2026/11/24 14:28:00 amr startup mode=route_all structured_failure_min_version=0.1.3.0 2026/11/24 14:28:00 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected",
+        "reason": "2026/11/24 14:28:00 amr startup mode=route_all structured_failure_min_version=0.1.3.0 2026/11/24 14:28:00 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm",
+        "reason": "2026/11/24 14:28:00 amr startup mode=route_all structured_failure_min_version=0.1.3.0 2026/11/24 14:28:00 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected",
+        "reason": "2026/11/24 14:28:00 amr startup mode=route_all structured_failure_min_version=0.1.3.0 2026/11/24 14:28:00 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm",
+        "reason": "2026/11/24 14:28:00 amr startup mode=route_all structured_failure_min_version=0.1.3.0 2026/11/24 14:28:00 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread",
+        "reason": "2026/11/24 14:28:00 amr startup mode=route_all structured_failure_min_version=0.1.3.0 2026/11/24 14:28:00 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist",
+        "reason": "2026/11/24 14:28:01 amr startup mode=route_all structured_failure_min_version=0.1.3.0 2026/11/24 14:28:01 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread",
+        "reason": "2026/11/24 14:28:01 amr startup mode=route_all structured_failure_min_version=0.1.3.0 2026/11/24 14:28:01 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist",
+        "reason": "2026/11/24 14:28:01 amr startup mode=route_all structured_failure_min_version=0.1.3.0 2026/11/24 14:28:01 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestDeliveryACKActualCLICancelAtomicBoundary/claude",
+        "reason": "2026/11/24 14:28:01 amr startup mode=route_all structured_failure_min_version=0.1.3.0 2026/11/24 14:28:01 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s delivery_ack_real_cli_e2e_linux_test.go:592: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestDeliveryACKActualCLICancelAtomicBoundary/codex",
+        "reason": "2026/11/24 14:28:01 amr startup mode=route_all structured_failure_min_version=0.1.3.0 2026/11/24 14:28:01 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s delivery_ack_real_cli_e2e_linux_test.go:592: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude",
+        "reason": "2026/11/24 14:28:02 amr startup mode=route_all structured_failure_min_version=0.1.3.0 2026/11/24 14:28:02 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s delivery_ack_real_cli_e2e_linux_test.go:675: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex",
+        "reason": "2026/11/24 14:28:02 amr startup mode=route_all structured_failure_min_version=0.1.3.0 2026/11/24 14:28:02 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s delivery_ack_real_cli_e2e_linux_test.go:675: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestDeliveryACKActualCLILateWireTerminal",
+        "reason": "2026/11/24 14:28:02 amr startup mode=route_all structured_failure_min_version=0.1.3.0 2026/11/24 14:28:02 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s delivery_ack_real_cli_e2e_linux_test.go:733: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestDesktopMCPRoundTripAcrossRealHub",
+        "reason": "desktop_mcp_roundtrip_test.go:25: run scripts/test-desktop-hub-roundtrip.sh for the cross-runtime gate"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestFailureNoticeDriverTurnEndToEnd",
+        "reason": "failure_notice_driver_e2e_test.go:24: set DW_FAILURE_NOTICE_PYTHON to locked helper runtime"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestGroupReplyMCP",
+        "reason": "group_reply_test.go:104: requires locked helper Python; set DW_SPEC_E2E_PYTHON"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestHelperSelfUpdateEndToEnd/install_restart_confirm",
+        "reason": "helper_update_e2e_test.go:75: set DW_HELPER_E2E_PYTHON to locked helper runtime Python"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory",
+        "reason": "helper_update_e2e_test.go:75: set DW_HELPER_E2E_PYTHON to locked helper runtime Python"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason",
+        "reason": "helper_update_e2e_test.go:75: set DW_HELPER_E2E_PYTHON to locked helper runtime Python"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestHelper0232MixedVersionEndToEnd",
+        "reason": "helper_update_e2e_test.go:55: explicit immutable release pins required"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestHostedBodySendAcrossRealHub",
+        "reason": "hosted_body_send_test.go:42: set explicit isolated integration interpreter"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestHostedBodySendSameRequestIDAcrossCLIProcesses",
+        "reason": "hosted_body_send_test.go:42: set explicit isolated integration interpreter"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestEnvelopeReadTimeoutEnvironmentChild",
+        "reason": "hub_timeout_contract_test.go:50: subprocess probe only"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestLegacyIngressSmallControlBlockedPhysicalWrite",
+        "reason": "2026/11/24 14:29:57 amr startup mode=route_all structured_failure_min_version=0.1.3.0 2026/11/24 14:29:57 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s ingress_control_backpressure_linux_test.go:70: set explicit isolated integration interpreter for real legacy helper"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestLegacyIngressBurstKeepsFIFOAndCommittedACK",
+        "reason": "2026/11/24 14:29:57 amr startup mode=route_all structured_failure_min_version=0.1.3.0 2026/11/24 14:29:57 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s ingress_legacy_compat_test.go:227: set explicit isolated integration interpreter for real legacy helper"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestLegacyIngressReadPauseResumesWithoutDisconnect",
+        "reason": "2026/11/24 14:29:57 amr startup mode=route_all structured_failure_min_version=0.1.3.0 2026/11/24 14:29:57 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s ingress_legacy_compat_test.go:337: set explicit isolated integration interpreter for real legacy helper"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestLegacyIngressSmallControlReadPause",
+        "reason": "2026/11/24 14:29:57 amr startup mode=route_all structured_failure_min_version=0.1.3.0 2026/11/24 14:29:57 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s ingress_legacy_compat_test.go:380: set explicit isolated integration interpreter for real legacy helper"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestLegacyIngressLimitedWirePongCompetition",
+        "reason": "2026/11/24 14:29:57 amr startup mode=route_all structured_failure_min_version=0.1.3.0 2026/11/24 14:29:57 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s ingress_legacy_compat_test.go:492: set explicit isolated integration interpreter for real legacy helper"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestLegacyIngressDefaultCycleLongBusinessKeepsPong",
+        "reason": "2026/11/24 14:29:58 amr startup mode=route_all structured_failure_min_version=0.1.3.0 2026/11/24 14:29:58 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s ingress_legacy_compat_test.go:567: set explicit isolated integration interpreter for real legacy helper"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestPilotQuestionAcrossRealHTTPHelperIPCMCP",
+        "reason": "pilot_question_roundtrip_test.go:17: set locked helper Python; canonical runs this local integration"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestPilotTemplateAcrossRealHTTPHelperIPCMCP",
+        "reason": "pilot_template_roundtrip_test.go:17: set locked helper Python; canonical runs loopback integration"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestProjectContextAcrossRealHTTPHelperIPCMCP",
+        "reason": "project_context_roundtrip_test.go:17: set DW_DESKTOP_INTEGRATION_PYTHON to the locked helper test venv; canonical shell gate runs the cross-runtime set"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestR60OutboundControlBackpressureRecoversWithSendStatus",
+        "reason": "r60_outbound_joint_test.go:25: set explicit isolated integration interpreter"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestSessionHistoryTwentyAgentPublishP99",
+        "reason": "session_history_test.go:520: set DW_SESSION_HISTORY_PERF=1 for isolated 20-agent latency gate"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestSpecMCPEndToEnd",
+        "reason": "spec_mcp_e2e_test.go:211: set DW_SPEC_E2E_PYTHON for actual helper/MCP subprocesses"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+        "test": "TestBlockerAcrossRealHTTPHelperIPCMCP",
+        "reason": "task_blocker_roundtrip_test.go:21: set locked helper Python; canonical runs this local integration"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/store",
+        "test": "TestConsoleTaskLegacyDODMigrationPendingProductionCount",
+        "reason": "console_task_lineage_test.go:135: K17 covers new writes only; legacy acceptance_json rows containing \"DOD\" await the production count before any 0049 migration decision"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/store",
+        "test": "TestConsoleTaskStartRequiresAcceptanceLinkPendingStartGateRuling",
+        "reason": "console_task_lineage_test.go:139: future K7: enforce at the start gate using console_spec_task_acceptance, never acceptance_json; creation remains allowed with zero links until that timing is sealed"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/store",
+        "test": "TestFeishuStickyOldHubMigrationRollbackCompatibility",
+        "reason": "feishu_sticky_compat_test.go:116: R14_OLD_HUB_BINARY not supplied; exact-r48 compatibility fixture is run by the R14 evidence gate"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/store",
+        "test": "TestR10OldR48HubUpgradeAndRollbackOnIsolatedCopy",
+        "reason": "task_dispatch_compat_test.go:196: exact-r48 binary not provided; supplied by the isolated R10 compatibility evidence gate"
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/store",
+        "test": "TestR10RestartChildAuthority",
+        "reason": "task_dispatch_restart_test.go:22: subprocess-only probe, exercised by TestR10SeparateProcessRestartPreservesAuthorityAndUnknownNotice"
+      }
+    ],
+    "rc": 0
+  },
+  "helper": {
+    "inventory": 99,
+    "profiles": [
+      {
+        "actual": 1344,
+        "actual_SH_DRIVER": "claude",
+        "expected": 1344,
+        "files": 99,
+        "groups": [
+          1332,
+          12
+        ],
+        "profile": "claude",
+        "rc": 0
+      },
+      {
+        "actual": 1344,
+        "actual_SH_DRIVER": "codex",
+        "expected": 1344,
+        "files": 99,
+        "groups": [
+          1332,
+          12
+        ],
+        "profile": "codex",
+        "rc": 0
+      }
+    ],
+    "canonical_tail": "BUILD_TESTS_OK helper_profiles=2 python=27 shell=2",
+    "rc": 0
+  },
+  "strict": {
+    "passed": 64,
+    "failed": 0,
+    "rc": 0
+  },
+  "migration": {
+    "rc": 0,
+    "fresh": "83/23",
+    "upgrade": "81/21 -> 83/23",
+    "repeat": "no new migration, old ledger and canaries unchanged"
+  },
+  "browser": {
+    "rc": 0,
+    "suite_count": 68,
+    "results": {
+      "renderer_history_gap": 0,
+      "renderer_initial_history": 0,
+      "renderer_composer_bottom": 0,
+      "feishu_account": 0,
+      "console_helper_update": 0,
+      "console_live_targets": 0,
+      "history_provenance": 0,
+      "console_extseat_groups": 0,
+      "renderer_model_admission": 0,
+      "mcp_zero_consent": 0,
+      "sub_agent_tree": 0,
+      "openspec_binding_admin": 0,
+      "r14_sticky_browser": 0,
+      "coordinate_review_browser": 0,
+      "openspec_read_browser": 0,
+      "renderer_0206_file_render": 0,
+      "trusted_origins_file_flow": 0,
+      "console_browser": 0,
+      "console_mobile": 0,
+      "console_pwa_chromium": 0,
+      "console_pwa_webkit": 0,
+      "console_pwa_real_chromium": 0,
+      "console_pwa_real_webkit": 0,
+      "console_pwa_layout": 0,
+      "console_quota": 0,
+      "console_platform_admin": 0,
+      "console_task_board": 0,
+      "console_panel_pointerevents": 0,
+      "console_specs_theme": 0,
+      "console_temp_groups_offstate": 0,
+      "console_temp_groups": 0,
+      "renderer_in_console_iframe": 0,
+      "history_event_object": 0,
+      "view_input_capture_replay": 0,
+      "renderer_sse_reconnect": 0,
+      "r15_session_history_pagination": 0,
+      "renderer_timeline_order": 0,
+      "renderer_epoch_order": 0,
+      "r15_session_history_mutations": 0,
+      "r15_follow_release_after_replay": 0,
+      "renderer_failcard": 0,
+      "renderer_t054_errorboard": 0,
+      "renderer_t074_delivery_id": 0,
+      "renderer_card_status": 0,
+      "renderer_provenance_icon": 0,
+      "renderer_agent_icon_admission": 0,
+      "renderer_storage_denied": 0,
+      "terminal_storage_denied": 0,
+      "renderer_t086_empty_ring_e2e": 0,
+      "renderer_replay_seq": 0,
+      "renderer_offturn_fold": 0,
+      "renderer_delivery_archive": 0,
+      "renderer_upload_ticket_timeout": 0,
+      "renderer_flood_stress": 0,
+      "renderer_cli_view": 0,
+      "renderer_c2": 0,
+      "renderer_delivery_status": 0,
+      "renderer_retry_role": 0,
+      "console_specs_browser": 0,
+      "console_spec_workflow": 0,
+      "console_task_flow_r32": 0,
+      "pm_spec_flow": 0,
+      "md_render_core_sync": 0,
+      "md_render_core_parity": 0,
+      "renderer_markdown_image": 0,
+      "renderer_markdown_injection": 0,
+      "renderer_failure_dock_embedded": 0,
+      "renderer_failure_dock": 0
+    },
+    "qualification": "official runner unselected, actual Chromium and registered/internal WebKit paths. Not all 68 suites individually ported to WebKit."
+  },
+  "webkit_mobile_hotfix": [
+    {
+      "script": "console-mobile-regression.js",
+      "cmd": [
+        "node",
+        "view-service/console-mobile-regression.js",
+        "--webkit"
+      ],
+      "rc": 0,
+      "seconds": 18.46149573661387,
+      "source": "434e151837100ff262ccfa994677940f6bafb2da"
+    },
+    {
+      "script": "renderer-composer-bottom-regression.js",
+      "cmd": [
+        "node",
+        "view-service/renderer-composer-bottom-regression.js",
+        "--webkit"
+      ],
+      "rc": 0,
+      "seconds": 8.37048735609278,
+      "source": "434e151837100ff262ccfa994677940f6bafb2da"
+    },
+    {
+      "script": "renderer-initial-history-regression.js",
+      "cmd": [
+        "node",
+        "view-service/renderer-initial-history-regression.js",
+        "--webkit"
+      ],
+      "rc": 0,
+      "seconds": 12.713332761079073,
+      "source": "434e151837100ff262ccfa994677940f6bafb2da"
+    },
+    {
+      "script": "renderer-history-gap-regression.js",
+      "cmd": [
+        "node",
+        "view-service/renderer-history-gap-regression.js",
+        "--webkit"
+      ],
+      "rc": 0,
+      "seconds": 2.563311647158116,
+      "source": "434e151837100ff262ccfa994677940f6bafb2da"
+    }
+  ],
+  "pwa_compat_knife": [
+    {
+      "engine": "chromium",
+      "rc": 1,
+      "original_red_sentence_found": true,
+      "replacement_count": 1
+    },
+    {
+      "engine": "webkit",
+      "rc": 1,
+      "original_red_sentence_found": true,
+      "replacement_count": 1
+    }
+  ]
+}

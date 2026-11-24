@@ -1,0 +1,6 @@
+=== RUN   TestR64BMigrationFreshAndR64AUpgrade
+    migration_test.go:71: explicit isolated checkout paths required
+--- FAIL: TestR64BMigrationFreshAndR64AUpgrade (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/docs/reviews/r64b-integration-20261124/probe/migration-test	0.003s
+FAIL

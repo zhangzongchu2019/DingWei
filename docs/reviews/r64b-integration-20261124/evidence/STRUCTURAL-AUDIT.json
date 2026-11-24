@@ -1,0 +1,43 @@
+{
+  "migrations": {
+    "internal/store/migrations": {
+      "old": 81,
+      "new": 83,
+      "added": [
+        "internal/store/migrations/0083_feishu_reply_route_refs.sql",
+        "internal/store/migrations/0084_unknown_delivery_operations.sql"
+      ]
+    },
+    "internal/store/migrate/migrations": {
+      "old": 22,
+      "new": 24,
+      "added": [
+        "internal/store/migrate/migrations/0118_feishu_reply_route_phase1.sql",
+        "internal/store/migrate/migrations/0119_feishu_account_observation.sql"
+      ]
+    }
+  },
+  "browser_suites_before": 62,
+  "browser_suites_after": 68,
+  "browser_removed": [],
+  "browser_added": [
+    "console_pwa_chromium",
+    "console_pwa_layout",
+    "console_pwa_real_chromium",
+    "console_pwa_real_webkit",
+    "console_pwa_webkit",
+    "feishu_account"
+  ],
+  "MCP_docs_only_paths": [
+    "docs/guides/CODEX-DINGWEI-MCP.md",
+    "docs/guides/DINGWEI-MCP-AUTO-RECV.md",
+    "docs/guides/examples/mcp-auto-recv/claude-settings.json",
+    "docs/guides/examples/mcp-auto-recv/codex-hooks.json",
+    "docs/guides/examples/mcp-auto-recv/dingwei_mcp_check_hook.py",
+    "docs/guides/examples/mcp-auto-recv/gemini-settings.json",
+    "docs/guides/examples/mcp-auto-recv/opencode-dingwei-inbox.ts",
+    "docs/reviews/mcp-auto-recv-kit-20261124/SHA256SUMS",
+    "docs/reviews/mcp-auto-recv-kit-20261124/VERIFY.md"
+  ],
+  "renderer_sha256": "078a2391a33342552ed3b2c5eeaed48dfa024813987d0308d739c4c2cc63f329"
+}

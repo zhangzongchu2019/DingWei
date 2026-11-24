@@ -1,0 +1,18 @@
+{
+  "internal/store/migrations/0083_feishu_reply_route_refs.sql": {
+    "sha256": "b7147ff1f0a47bef3590d22664573845761c6ece0d0a5c0047fd49fc9c7bb71a",
+    "bytes": 937
+  },
+  "internal/store/migrations/0084_unknown_delivery_operations.sql": {
+    "sha256": "4527b6f51bd0473fb8892aff242ad2dce8ddfc6356bce2505e268acac0be3696",
+    "bytes": 1850
+  },
+  "internal/store/migrate/migrations/0118_feishu_reply_route_phase1.sql": {
+    "sha256": "162c9abba1577660e4e6ebcab01d3cb3743f649cbf4a6070d69326a74a0fddf1",
+    "bytes": 2593
+  },
+  "internal/store/migrate/migrations/0119_feishu_account_observation.sql": {
+    "sha256": "e5cdb60afa0adad81e3604ddc5b744ba3af8bf4ad219ef861aad4a18bad08fdf",
+    "bytes": 1093
+  }
+}

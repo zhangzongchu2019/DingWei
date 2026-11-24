@@ -1,0 +1,33 @@
+{
+  "original_assertions": [
+    "DPR3 after viewport meta",
+    "authenticated response is network-only",
+    "actual login page switched synthetic session A to B",
+    "login hook purges A canary without explicit pre-purge",
+    "actual Console logout hook purges B canary",
+    "clean Console without iframe permits activation",
+    "real iframe draft blocks activation",
+    "clean real Console and iframe allow confirmed activation",
+    "closing iframe restores update safety"
+  ],
+  "final_assertions": [
+    "DPR3 after viewport meta",
+    "authenticated response is network-only",
+    "actual login page switched synthetic session A to B",
+    "login hook purges A canary without explicit pre-purge",
+    "actual Console logout hook purges B canary",
+    "clean Console without iframe permits activation",
+    "real iframe draft blocks activation",
+    "clean real Console and iframe allow confirmed activation",
+    "unknown filter initial selection is its declared default",
+    "changed unknown filter still blocks update safety",
+    "restored unknown filter permits confirmed activation",
+    "closing iframe restores update safety"
+  ],
+  "removed_assertions": [],
+  "added_assertions": [
+    "unknown filter initial selection is its declared default",
+    "changed unknown filter still blocks update safety",
+    "restored unknown filter permits confirmed activation"
+  ]
+}

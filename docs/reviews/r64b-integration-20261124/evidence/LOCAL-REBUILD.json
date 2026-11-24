@@ -1,0 +1,7 @@
+{
+  "unpublished_recovery_commit": "36948dd400a826ad9faaac235f624e20a68356ec",
+  "tree": "20364b2b0ac8278e6ff85e00cf383aa6807f60b7",
+  "reason": "rebuild never-pushed merges so conflict-marker intermediate is not part of delivered ancestry; final tree must match",
+  "rebuilt_tip": "e73ea677a6fb006f3c27e3b3ba27fd00ea528c84",
+  "same_tree": true
+}

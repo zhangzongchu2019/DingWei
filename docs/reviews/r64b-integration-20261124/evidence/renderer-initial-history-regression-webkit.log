@@ -1,0 +1,9 @@
+[REVIEW_ENGINE] requested=webkit actual=webkit browser=26.6
+PASS sparse {"requests":2}
+PASS limit {"requests":7}
+PASS budget {"requests":5}
+PASS enough {"requests":2}
+PASS k31-same {"requests":2,"projection":{"turns":1,"assistantSections":1,"offturnFolds":0}}
+PASS k31-distinct {"requests":1,"projection":{"turns":94,"assistantSections":94,"offturnFolds":0}}
+PASS k31-offturn {"requests":2,"projection":{"turns":0,"assistantSections":0,"offturnFolds":1}}
+initial history: 7 / 7 failures 0

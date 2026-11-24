@@ -1,0 +1,11 @@
+Auto-merging cmd/workpulse/console_routes.go
+Auto-merging internal/m8/console_auth.go
+Auto-merging internal/m8/hub.go
+Auto-merging internal/model/model.go
+Auto-merging internal/store/r63_integrated_migration_inventory_test.go
+CONFLICT (content): Merge conflict in internal/store/r63_integrated_migration_inventory_test.go
+Auto-merging internal/store/session_delivery_ack_v2_migration_test.go
+CONFLICT (content): Merge conflict in internal/store/session_delivery_ack_v2_migration_test.go
+Auto-merging internal/store/sqlite.go
+CONFLICT (content): Merge conflict in internal/store/sqlite.go
+Automatic merge failed; fix conflicts and then commit the result.

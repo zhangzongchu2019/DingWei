@@ -1,0 +1,22 @@
+{
+  "source": "12058fd893be218a984d97486ad26039b8d17eb1",
+  "cmd": [
+    "go",
+    "test",
+    "-json",
+    "./cmd/workpulse",
+    "./internal/m8",
+    "./internal/store",
+    "./internal/version",
+    "-count=1",
+    "-p",
+    "1",
+    "-timeout",
+    "90m"
+  ],
+  "uid": 1001,
+  "rc": 0,
+  "utc_start": "2026-11-24T14:22:56.490080+00:00",
+  "utc_end": "2026-11-24T14:34:07.256647+00:00",
+  "seconds": 670.7665695180185
+}

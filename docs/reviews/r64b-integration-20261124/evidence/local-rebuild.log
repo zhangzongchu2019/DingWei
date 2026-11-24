@@ -1,0 +1,266 @@
+HEAD is now at 17a646184 merge: integrate frozen Feishu account observation B
+Auto-merging cmd/workpulse/console_routes.go
+Auto-merging internal/m8/console_auth.go
+Auto-merging internal/m8/hub.go
+Auto-merging internal/model/model.go
+Auto-merging internal/store/r63_integrated_migration_inventory_test.go
+CONFLICT (content): Merge conflict in internal/store/r63_integrated_migration_inventory_test.go
+Auto-merging internal/store/session_delivery_ack_v2_migration_test.go
+CONFLICT (content): Merge conflict in internal/store/session_delivery_ack_v2_migration_test.go
+Auto-merging internal/store/sqlite.go
+CONFLICT (content): Merge conflict in internal/store/sqlite.go
+Automatic merge failed; fix conflicts and then commit the result.
+[coder56solzzc/r64b-integration-20261124 b69b7da7a] merge: integrate frozen unknown delivery management
+Auto-merging cmd/workpulse/console_routes.go
+Auto-merging internal/m8/console_auth.go
+Auto-merging internal/m8/console_login_newplat.go
+Auto-merging tools/run-browser-regressions.py
+Auto-merging view-service/renderer-canary-sse.html
+Auto-merging view-service/renderer-regression-selfhost.js
+Merge made by the 'ort' strategy.
+ cmd/workpulse/console_routes.go                    |     6 +
+ cmd/workpulse/console_routes_test.go               |    15 +-
+ .../togpt60lunazzc-pwa-impl-20261124/REPORT.md     |    58 +
+ .../togpt60lunazzc-pwa-impl-20261124/REWORK-1.md   |    88 +
+ .../togpt60lunazzc-pwa-impl-20261124/REWORK-2.md   |    42 +
+ .../togpt60lunazzc-pwa-impl-20261124/REWORK-3.md   |    72 +
+ .../togpt60lunazzc-pwa-impl-20261124/SHA256SUMS    |    34 +
+ .../evidence/GO-SKIPS.md                           |    75 +
+ .../evidence/TOOLCHAIN.txt                         |     4 +
+ .../evidence/WEBKIT-ENVIRONMENT.txt                |    19 +
+ .../evidence/browser-full-after-npx.log.gz         |   Bin 0 -> 1116 bytes
+ .../evidence/browser-full-after-npx.receipt        |    66 +
+ .../evidence/browser-full.log.gz                   |   Bin 0 -> 1108 bytes
+ .../evidence/browser-full.receipt                  |    66 +
+ .../evidence/go-final.jsonl.gz                     |   Bin 0 -> 271249 bytes
+ .../evidence/go-final.stderr                       |     0
+ .../evidence/go-version-baseline.jsonl             |    25 +
+ .../evidence/go-version-baseline.stderr            |     0
+ .../evidence/icon-generation.json                  |    38 +
+ .../evidence/npx-install-result.txt                |     7 +
+ .../evidence/npx-playwright-version.txt            |     1 +
+ .../evidence/pwa-chromium.log.gz                   |   Bin 0 -> 357 bytes
+ .../evidence/pwa-mutations-final.log.gz            |   Bin 0 -> 820 bytes
+ .../evidence/pwa-webkit-launch.log.gz              |   Bin 0 -> 573 bytes
+ .../evidence/pwa-webkit-npx-launch.log.gz          |   Bin 0 -> 518 bytes
+ .../evidence/rework-1/GO-SKIPS.md                  |    63 +
+ .../evidence/rework-1/SHA256SUMS                   |    30 +
+ .../evidence/rework-1/TOOLS.txt                    |     5 +
+ .../evidence/rework-1/browser-full.receipt         |    72 +
+ .../evidence/rework-1/browser-full.txt             |  2250 ++++
+ .../evidence/rework-1/cmd-workpulse.jsonl          |  1483 +++
+ .../evidence/rework-1/cmd-workpulse.stderr         |     0
+ .../evidence/rework-1/console-mobile.txt           |    47 +
+ .../rework-1/console-temp-groups-offstate.txt      |     1 +
+ .../evidence/rework-1/go-gates.txt                 |    15 +
+ .../knife-cache-authenticated-response.txt         |     5 +
+ .../rework-1/knife-ignore-child-frames.txt         |     3 +
+ .../rework-1/knife-install-skip-waiting.txt        |     3 +
+ .../rework-1/knife-legacy-source-reject.txt        |     3 +
+ .../evidence/rework-1/knife-logout-no-clear.txt    |     9 +
+ .../rework-1/knife-manifest-set-cookie.txt         |     3 +
+ .../evidence/rework-1/knife-no-hash-check.txt      |     3 +
+ .../evidence/rework-1/knife-offline-http-error.txt |    10 +
+ .../evidence/rework-1/knife-query-cache-key.txt    |     3 +
+ .../evidence/rework-1/knife-scope-widen.txt        |     3 +
+ .../evidence/rework-1/layout-pwa-only.txt          |     6 +
+ .../evidence/rework-1/layout-pwa-plus-hotfix.txt   |     6 +
+ .../evidence/rework-1/m8.jsonl                     | 12058 ++++++++++++++++++
+ .../evidence/rework-1/m8.stderr                    |     0
+ .../evidence/rework-1/openspec-strict.txt          |    63 +
+ .../evidence/rework-1/pwa-chromium.txt             |     9 +
+ .../evidence/rework-1/real-console-chromium.txt    |    63 +
+ .../evidence/rework-1/real-console-webkit-skip.txt |    50 +
+ .../evidence/rework-1/runner-env-selftest.txt      |     1 +
+ .../rework-1/runner-pwa-engine-selftest.txt        |     1 +
+ .../evidence/rework-1/webkit-skip.txt              |    42 +
+ .../evidence/rework-2/browser-full.log             |  2245 ++++
+ .../evidence/rework-2/browser-full.receipt         |    72 +
+ .../evidence/rework-2/cmd-workpulse.jsonl.gz       |   Bin 0 -> 30921 bytes
+ .../evidence/rework-2/cmd-workpulse.stderr         |     0
+ .../evidence/rework-2/console-mobile.log           |    47 +
+ .../evidence/rework-2/layout.log                   |     4 +
+ .../evidence/rework-2/m8.jsonl.gz                  |   Bin 0 -> 254961 bytes
+ .../evidence/rework-2/m8.stderr                    |     0
+ .../evidence/rework-2/mutant-beacon-timer.log      |     5 +
+ .../evidence/rework-2/mutant-unmonitored-frame.log |     4 +
+ .../evidence/rework-2/openspec-strict.log          |     1 +
+ .../evidence/rework-2/pwa-chromium.log             |    10 +
+ .../evidence/rework-3/SHA256SUMS                   |    21 +
+ .../evidence/rework-3/browser-full.log.gz          |   Bin 0 -> 33771 bytes
+ .../evidence/rework-3/browser-receipt.json         |    72 +
+ .../evidence/rework-3/build-tests.log              |    51 +
+ .../rework-3/knife-ignore-child-frames.log         |     3 +
+ .../evidence/rework-3/layout.log                   |     4 +
+ .../evidence/rework-3/m8.jsonl                     | 12068 +++++++++++++++++++
+ .../evidence/rework-3/openspec-strict.log          |    63 +
+ .../evidence/rework-3/pwa-contract.log             |     7 +
+ .../pwa-r4n-cache-authenticated-response.log       |     3 +
+ .../rework-3/pwa-r4n-ignore-child-frames.log       |     3 +
+ .../rework-3/pwa-r4n-install-skip-waiting.log      |     3 +
+ .../rework-3/pwa-r4n-legacy-source-reject.log      |     3 +
+ .../evidence/rework-3/pwa-r4n-logout-no-clear.log  |     7 +
+ .../rework-3/pwa-r4n-manifest-set-cookie.log       |     3 +
+ .../evidence/rework-3/pwa-r4n-no-hash-check.log    |     3 +
+ .../rework-3/pwa-r4n-offline-http-error.log        |     7 +
+ .../evidence/rework-3/pwa-r4n-query-cache-key.log  |     3 +
+ .../pwa-r4n-release-beacon-after-one-second.log    |     3 +
+ .../evidence/rework-3/pwa-r4n-scope-widen.log      |     3 +
+ .../rework-3/pwa-r4n-trust-unmonitored-frame.log   |     3 +
+ .../evidence/rework-3/workpulse.jsonl              |  1481 +++
+ internal/m8/console_auth.go                        |     7 +-
+ internal/m8/console_login.go                       |     3 +-
+ internal/m8/console_login_newplat.go               |     6 +-
+ internal/m8/console_pwa.go                         |   148 +
+ internal/m8/console_pwa_test.go                    |   135 +
+ internal/m8/generate_pwa_icons.py                  |    64 +
+ .../apple-touch-icon-832a6359cc127e8e.png          |   Bin 0 -> 594 bytes
+ internal/m8/pwa-assets/client.js                   |   188 +
+ .../m8/pwa-assets/icon-192-bb34012aa73c5a11.png    |   Bin 0 -> 655 bytes
+ .../pwa-assets/icon-512-any-52facc9d108f6d34.png   |   Bin 0 -> 3717 bytes
+ .../icon-512-maskable-0c237876150528a4.png         |   Bin 0 -> 3227 bytes
+ .../m8/pwa-assets/offline-60daa357a4ae65c6.html    |     5 +
+ internal/m8/pwa-assets/retire-sw.js                |    15 +
+ internal/m8/pwa-assets/sw.js                       |   126 +
+ openspec/changes/pwa-console-entry/context.md      |     5 +
+ openspec/changes/pwa-console-entry/design.md       |    26 +
+ openspec/changes/pwa-console-entry/proposal.md     |    32 +
+ .../pwa-console-entry/specs/console-pwa/spec.md    |    61 +
+ openspec/changes/pwa-console-entry/tasks.md        |    45 +
+ tools/run-browser-regressions.py                   |    53 +-
+ view-service/console-pwa-handler-fixture/main.go   |    34 +
+ view-service/console-pwa-layout-regression.js      |    80 +
+ .../console-pwa-real-console-regression.js         |    57 +
+ view-service/console-pwa-regression.js             |   198 +
+ .../console-temp-groups-offstate-regression.js     |    18 +
+ view-service/renderer-canary-sse.html              |     5 +
+ view-service/renderer-cli-view-regression.js       |     4 +-
+ view-service/renderer-regression-selfhost.js       |    10 +-
+ 118 files changed, 34442 insertions(+), 11 deletions(-)
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/REPORT.md
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/REWORK-1.md
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/REWORK-2.md
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/REWORK-3.md
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/SHA256SUMS
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/GO-SKIPS.md
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/TOOLCHAIN.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/WEBKIT-ENVIRONMENT.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/browser-full-after-npx.log.gz
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/browser-full-after-npx.receipt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/browser-full.log.gz
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/browser-full.receipt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/go-final.jsonl.gz
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/go-final.stderr
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/go-version-baseline.jsonl
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/go-version-baseline.stderr
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/icon-generation.json
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/npx-install-result.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/npx-playwright-version.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/pwa-chromium.log.gz
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/pwa-mutations-final.log.gz
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/pwa-webkit-launch.log.gz
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/pwa-webkit-npx-launch.log.gz
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/GO-SKIPS.md
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/SHA256SUMS
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/TOOLS.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/browser-full.receipt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/browser-full.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/cmd-workpulse.jsonl
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/cmd-workpulse.stderr
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/console-mobile.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/console-temp-groups-offstate.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/go-gates.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/knife-cache-authenticated-response.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/knife-ignore-child-frames.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/knife-install-skip-waiting.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/knife-legacy-source-reject.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/knife-logout-no-clear.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/knife-manifest-set-cookie.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/knife-no-hash-check.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/knife-offline-http-error.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/knife-query-cache-key.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/knife-scope-widen.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/layout-pwa-only.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/layout-pwa-plus-hotfix.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/m8.jsonl
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/m8.stderr
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/openspec-strict.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/pwa-chromium.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/real-console-chromium.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/real-console-webkit-skip.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/runner-env-selftest.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/runner-pwa-engine-selftest.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-1/webkit-skip.txt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-2/browser-full.log
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-2/browser-full.receipt
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-2/cmd-workpulse.jsonl.gz
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-2/cmd-workpulse.stderr
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-2/console-mobile.log
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-2/layout.log
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-2/m8.jsonl.gz
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-2/m8.stderr
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-2/mutant-beacon-timer.log
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-2/mutant-unmonitored-frame.log
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-2/openspec-strict.log
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-2/pwa-chromium.log
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-3/SHA256SUMS
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-3/browser-full.log.gz
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-3/browser-receipt.json
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-3/build-tests.log
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-3/knife-ignore-child-frames.log
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-3/layout.log
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-3/m8.jsonl
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-3/openspec-strict.log
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-3/pwa-contract.log
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-3/pwa-r4n-cache-authenticated-response.log
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-3/pwa-r4n-ignore-child-frames.log
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-3/pwa-r4n-install-skip-waiting.log
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-3/pwa-r4n-legacy-source-reject.log
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-3/pwa-r4n-logout-no-clear.log
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-3/pwa-r4n-manifest-set-cookie.log
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-3/pwa-r4n-no-hash-check.log
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-3/pwa-r4n-offline-http-error.log
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-3/pwa-r4n-query-cache-key.log
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-3/pwa-r4n-release-beacon-after-one-second.log
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-3/pwa-r4n-scope-widen.log
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-3/pwa-r4n-trust-unmonitored-frame.log
+ create mode 100644 docs/reviews/togpt60lunazzc-pwa-impl-20261124/evidence/rework-3/workpulse.jsonl
+ create mode 100644 internal/m8/console_pwa.go
+ create mode 100644 internal/m8/console_pwa_test.go
+ create mode 100644 internal/m8/generate_pwa_icons.py
+ create mode 100644 internal/m8/pwa-assets/apple-touch-icon-832a6359cc127e8e.png
+ create mode 100644 internal/m8/pwa-assets/client.js
+ create mode 100644 internal/m8/pwa-assets/icon-192-bb34012aa73c5a11.png
+ create mode 100644 internal/m8/pwa-assets/icon-512-any-52facc9d108f6d34.png
+ create mode 100644 internal/m8/pwa-assets/icon-512-maskable-0c237876150528a4.png
+ create mode 100644 internal/m8/pwa-assets/offline-60daa357a4ae65c6.html
+ create mode 100644 internal/m8/pwa-assets/retire-sw.js
+ create mode 100644 internal/m8/pwa-assets/sw.js
+ create mode 100644 openspec/changes/pwa-console-entry/context.md
+ create mode 100644 openspec/changes/pwa-console-entry/design.md
+ create mode 100644 openspec/changes/pwa-console-entry/proposal.md
+ create mode 100644 openspec/changes/pwa-console-entry/specs/console-pwa/spec.md
+ create mode 100644 openspec/changes/pwa-console-entry/tasks.md
+ create mode 100644 view-service/console-pwa-handler-fixture/main.go
+ create mode 100644 view-service/console-pwa-layout-regression.js
+ create mode 100644 view-service/console-pwa-real-console-regression.js
+ create mode 100644 view-service/console-pwa-regression.js
+Merge made by the 'ort' strategy.
+ docs/guides/CODEX-DINGWEI-MCP.md                   |   2 +
+ docs/guides/DINGWEI-MCP-AUTO-RECV.md               | 282 +++++++++++++++
+ .../examples/mcp-auto-recv/claude-settings.json    |  26 ++
+ .../guides/examples/mcp-auto-recv/codex-hooks.json |  39 ++
+ .../mcp-auto-recv/dingwei_mcp_check_hook.py        | 391 +++++++++++++++++++++
+ .../examples/mcp-auto-recv/gemini-settings.json    |  40 +++
+ .../mcp-auto-recv/opencode-dingwei-inbox.ts        | 167 +++++++++
+ docs/reviews/mcp-auto-recv-kit-20261124/SHA256SUMS |   8 +
+ docs/reviews/mcp-auto-recv-kit-20261124/VERIFY.md  |  97 +++++
+ 9 files changed, 1052 insertions(+)
+ create mode 100644 docs/guides/DINGWEI-MCP-AUTO-RECV.md
+ create mode 100644 docs/guides/examples/mcp-auto-recv/claude-settings.json
+ create mode 100644 docs/guides/examples/mcp-auto-recv/codex-hooks.json
+ create mode 100755 docs/guides/examples/mcp-auto-recv/dingwei_mcp_check_hook.py
+ create mode 100644 docs/guides/examples/mcp-auto-recv/gemini-settings.json
+ create mode 100644 docs/guides/examples/mcp-auto-recv/opencode-dingwei-inbox.ts
+ create mode 100644 docs/reviews/mcp-auto-recv-kit-20261124/SHA256SUMS
+ create mode 100644 docs/reviews/mcp-auto-recv-kit-20261124/VERIFY.md

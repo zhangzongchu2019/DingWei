@@ -1,0 +1,86 @@
+frame.selectOption: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#inboxUnknownSnapshotState')
+    - locator resolved to <select id="inboxUnknownSnapshotState">…</select>
+  - attempting select option action
+    2 × waiting for element to be visible and enabled
+      - element is not visible
+    - retrying select option action
+    - waiting 20ms
+    2 × waiting for element to be visible and enabled
+      - element is not visible
+    - retrying select option action
+      - waiting 100ms
+    60 × waiting for element to be visible and enabled
+       - element is not visible
+     - retrying select option action
+       - waiting 500ms
+
+    at /tmp/wt-coder-r64b-integration-20261124/view-service/console-pwa-real-console-regression.js:56:10
+{
+  "mode": "chromium",
+  "checks": [
+    {
+      "name": "DPR3 after viewport meta",
+      "ok": true
+    },
+    {
+      "name": "authenticated response is network-only",
+      "ok": true,
+      "data": []
+    },
+    {
+      "name": "actual login page switched synthetic session A to B",
+      "ok": true
+    },
+    {
+      "name": "login hook purges A canary without explicit pre-purge",
+      "ok": true,
+      "data": []
+    },
+    {
+      "name": "actual Console logout hook purges B canary",
+      "ok": true
+    },
+    {
+      "name": "clean Console without iframe permits activation",
+      "ok": true,
+      "data": {
+        "type": "PWA_ACTIVATION_RESULT",
+        "activated": true
+      }
+    },
+    {
+      "name": "real iframe draft blocks activation",
+      "ok": true,
+      "data": {
+        "type": "PWA_ACTIVATION_RESULT",
+        "activated": false
+      }
+    },
+    {
+      "name": "clean real Console and iframe allow confirmed activation",
+      "ok": true,
+      "data": {
+        "type": "PWA_ACTIVATION_RESULT",
+        "activated": true
+      }
+    },
+    {
+      "name": "unknown filter initial selection is its declared default",
+      "ok": true,
+      "data": {
+        "value": "",
+        "selected": true,
+        "defaultSelected": true
+      }
+    },
+    {
+      "name": "probe exception",
+      "ok": false,
+      "error": "frame.selectOption: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#inboxUnknownSnapshotState')\n    - locator resolved to <select id=\"inboxUnknownSnapshotState\">…</select>\n  - attempting select option action\n    2 × waiting for element to be visible and enabled\n      - element is not visible\n    - retrying select option action\n    - waiting 20ms\n    2 × waiting for element to be visible and enabled\n      - element is not visible\n    - retrying select option action\n      - waiting 100ms\n    60 × waiting for element to be visible and enabled\n       - element is not visible\n     - retrying select option action\n       - waiting 500ms\n\n    at /tmp/wt-coder-r64b-integration-20261124/view-service/console-pwa-real-console-regression.js:56:10"
+    }
+  ],
+  "passed": 9,
+  "failed": 1
+}

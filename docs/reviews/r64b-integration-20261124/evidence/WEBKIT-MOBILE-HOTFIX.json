@@ -1,0 +1,46 @@
+[
+  {
+    "script": "console-mobile-regression.js",
+    "cmd": [
+      "node",
+      "view-service/console-mobile-regression.js",
+      "--webkit"
+    ],
+    "rc": 0,
+    "seconds": 18.46149573661387,
+    "source": "434e151837100ff262ccfa994677940f6bafb2da"
+  },
+  {
+    "script": "renderer-composer-bottom-regression.js",
+    "cmd": [
+      "node",
+      "view-service/renderer-composer-bottom-regression.js",
+      "--webkit"
+    ],
+    "rc": 0,
+    "seconds": 8.37048735609278,
+    "source": "434e151837100ff262ccfa994677940f6bafb2da"
+  },
+  {
+    "script": "renderer-initial-history-regression.js",
+    "cmd": [
+      "node",
+      "view-service/renderer-initial-history-regression.js",
+      "--webkit"
+    ],
+    "rc": 0,
+    "seconds": 12.713332761079073,
+    "source": "434e151837100ff262ccfa994677940f6bafb2da"
+  },
+  {
+    "script": "renderer-history-gap-regression.js",
+    "cmd": [
+      "node",
+      "view-service/renderer-history-gap-regression.js",
+      "--webkit"
+    ],
+    "rc": 0,
+    "seconds": 2.563311647158116,
+    "source": "434e151837100ff262ccfa994677940f6bafb2da"
+  }
+]

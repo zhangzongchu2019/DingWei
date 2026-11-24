@@ -1,0 +1,15 @@
+=== RUN   TestR64BMigrationFreshAndR64AUpgrade
+=== RUN   TestR64BMigrationFreshAndR64AUpgrade/fresh
+    migration_test.go:76: phase fresh failed: exit status 1
+        # github.com/zhangzongchu2019/dingwei/docs/reviews/r64b-integration-20261124/probe/migration-tool
+        docs/reviews/r64b-integration-20261124/probe/migration-tool/main.go:108:7: multiple-value pool.QueryRow(ctx, ac, "SELECT value FROM r64b_probe_canary WHERE id='one'") (value of type (*sql.Row, error)) in single-value context
+=== RUN   TestR64BMigrationFreshAndR64AUpgrade/upgrade
+    migration_test.go:86: phase baseline failed: exit status 1
+        # github.com/zhangzongchu2019/dingwei/docs/reviews/r64b-integration-20261124/probe/migration-tool
+        docs/reviews/r64b-integration-20261124/probe/migration-tool/main.go:108:7: multiple-value pool.QueryRow(ctx, ac, "SELECT value FROM r64b_probe_canary WHERE id='one'") (value of type (*sql.Row, error)) in single-value context
+--- FAIL: TestR64BMigrationFreshAndR64AUpgrade (16.46s)
+    --- FAIL: TestR64BMigrationFreshAndR64AUpgrade/fresh (3.16s)
+    --- FAIL: TestR64BMigrationFreshAndR64AUpgrade/upgrade (13.31s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/docs/reviews/r64b-integration-20261124/probe/migration-test	16.467s
+FAIL

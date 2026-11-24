@@ -1,0 +1,14 @@
+{
+  "source": "434e151837100ff262ccfa994677940f6bafb2da",
+  "cmd": [
+    "python3",
+    "tools/run-browser-regressions.py",
+    "--receipt",
+    "/tmp/r64b-integration-gates/browser.receipt"
+  ],
+  "uid": 1001,
+  "rc": 2,
+  "utc_start": "2026-11-24T14:26:55.809146+00:00",
+  "utc_end": "2026-11-24T14:46:08.581063+00:00",
+  "seconds": 1152.7719205478206
+}

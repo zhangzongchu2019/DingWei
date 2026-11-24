@@ -1,0 +1,48 @@
+[
+  {
+    "step": 1,
+    "merge_base": "2c16b482f210a4a454032aff9353a113cf5510fc",
+    "code_overlap_paths": [
+      "internal/m8/reply_to_origin.go",
+      "internal/store/sqlite.go"
+    ]
+  },
+  {
+    "step": 2,
+    "merge_base": "dad976f71216e4bb88eac2a31de1149369fb395d",
+    "code_overlap_paths": [
+      "internal/m8/console_auth.go",
+      "tools/run-browser-regressions.py"
+    ]
+  },
+  {
+    "step": 3,
+    "merge_base": "57c3e86700ec3faba706b4e658c12ab235a9c80f",
+    "code_overlap_paths": [
+      "cmd/workpulse/console_routes.go",
+      "internal/m8/console_auth.go",
+      "internal/m8/hub.go",
+      "internal/model/model.go",
+      "internal/store/r63_integrated_migration_inventory_test.go",
+      "internal/store/session_delivery_ack_v2_migration_test.go",
+      "internal/store/sqlite.go"
+    ]
+  },
+  {
+    "step": 4,
+    "merge_base": "81b52f2fb157d4f76a69bdecb5cf23532981f2b9",
+    "code_overlap_paths": [
+      "cmd/workpulse/console_routes.go",
+      "internal/m8/console_auth.go",
+      "internal/m8/console_login_newplat.go",
+      "tools/run-browser-regressions.py",
+      "view-service/renderer-canary-sse.html",
+      "view-service/renderer-regression-selfhost.js"
+    ]
+  },
+  {
+    "step": 5,
+    "merge_base": "2c16b482f210a4a454032aff9353a113cf5510fc",
+    "code_overlap_paths": []
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "gate_start_source": "12058fd893be218a984d97486ad26039b8d17eb1",
+    "final_source": "434e151837100ff262ccfa994677940f6bafb2da",
+    "tracked_diff": [
+      "docs/reviews/r64b-integration-20261124/probe/migration-test/migration_test.go",
+      "docs/reviews/r64b-integration-20261124/probe/migration-tool/main.go",
+      "view-service/console-pwa-real-console-regression.js"
+    ],
+    "Go_four_packages_and_dependencies_unchanged": true,
+    "qualification": "Only migration review probe and additive PWA browser fixture changed. Product sources and Go package tests identical; helper ran after repo-API probe correction while it was untracked, bytes unchanged at probe commit."
+  },
+  {
+    "gate_start_source": "77ecd40cc515fe13649a0462f0d2076ea6411556",
+    "final_source": "434e151837100ff262ccfa994677940f6bafb2da",
+    "tracked_diff": [
+      "docs/reviews/r64b-integration-20261124/probe/migration-test/migration_test.go",
+      "docs/reviews/r64b-integration-20261124/probe/migration-tool/main.go",
+      "view-service/console-pwa-real-console-regression.js"
+    ],
+    "Go_four_packages_and_dependencies_unchanged": true,
+    "qualification": "Only migration review probe and additive PWA browser fixture changed. Product sources and Go package tests identical; helper ran after repo-API probe correction while it was untracked, bytes unchanged at probe commit."
+  }
+]

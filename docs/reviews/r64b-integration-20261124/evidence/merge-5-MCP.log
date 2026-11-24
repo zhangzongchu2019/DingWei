@@ -1,0 +1,19 @@
+Merge made by the 'ort' strategy.
+ docs/guides/CODEX-DINGWEI-MCP.md                   |   2 +
+ docs/guides/DINGWEI-MCP-AUTO-RECV.md               | 282 +++++++++++++++
+ .../examples/mcp-auto-recv/claude-settings.json    |  26 ++
+ .../guides/examples/mcp-auto-recv/codex-hooks.json |  39 ++
+ .../mcp-auto-recv/dingwei_mcp_check_hook.py        | 391 +++++++++++++++++++++
+ .../examples/mcp-auto-recv/gemini-settings.json    |  40 +++
+ .../mcp-auto-recv/opencode-dingwei-inbox.ts        | 167 +++++++++
+ docs/reviews/mcp-auto-recv-kit-20261124/SHA256SUMS |   8 +
+ docs/reviews/mcp-auto-recv-kit-20261124/VERIFY.md  |  97 +++++
+ 9 files changed, 1052 insertions(+)
+ create mode 100644 docs/guides/DINGWEI-MCP-AUTO-RECV.md
+ create mode 100644 docs/guides/examples/mcp-auto-recv/claude-settings.json
+ create mode 100644 docs/guides/examples/mcp-auto-recv/codex-hooks.json
+ create mode 100755 docs/guides/examples/mcp-auto-recv/dingwei_mcp_check_hook.py
+ create mode 100644 docs/guides/examples/mcp-auto-recv/gemini-settings.json
+ create mode 100644 docs/guides/examples/mcp-auto-recv/opencode-dingwei-inbox.ts
+ create mode 100644 docs/reviews/mcp-auto-recv-kit-20261124/SHA256SUMS
+ create mode 100644 docs/reviews/mcp-auto-recv-kit-20261124/VERIFY.md

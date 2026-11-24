@@ -1,0 +1,83 @@
+{
+  "Go": {
+    "source": "12058fd893be218a984d97486ad26039b8d17eb1",
+    "cmd": [
+      "go",
+      "test",
+      "-json",
+      "./cmd/workpulse",
+      "./internal/m8",
+      "./internal/store",
+      "./internal/version",
+      "-count=1",
+      "-p",
+      "1",
+      "-timeout",
+      "90m"
+    ],
+    "uid": 1001,
+    "rc": 0,
+    "utc_start": "2026-11-24T14:22:56.490080+00:00",
+    "utc_end": "2026-11-24T14:34:07.256647+00:00",
+    "seconds": 670.7665695180185
+  },
+  "Go_counts": {
+    "github.com/zhangzongchu2019/dingwei/cmd/workpulse": {
+      "pass": 309,
+      "skip": 8
+    },
+    "github.com/zhangzongchu2019/dingwei/internal/m8": {
+      "pass": 1749,
+      "skip": 45
+    },
+    "github.com/zhangzongchu2019/dingwei/internal/store": {
+      "pass": 717,
+      "skip": 5
+    },
+    "github.com/zhangzongchu2019/dingwei/internal/version": {
+      "pass": 5
+    }
+  },
+  "helper": {
+    "source": "77ecd40cc515fe13649a0462f0d2076ea6411556",
+    "cmd": [
+      "sh",
+      "scripts/run-build-tests.sh"
+    ],
+    "uid": 1001,
+    "rc": 0,
+    "utc_start": "2026-11-24T14:24:34.376773+00:00",
+    "utc_end": "2026-11-24T14:33:49.159101+00:00",
+    "seconds": 554.7823288757354
+  },
+  "strict": {
+    "source": "434e151837100ff262ccfa994677940f6bafb2da",
+    "cmd": [
+      "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+      "validate",
+      "--all",
+      "--strict",
+      "--no-interactive"
+    ],
+    "rc": 0,
+    "uid": 1001
+  },
+  "migration": {
+    "rc": 0,
+    "cmd": [
+      "go",
+      "test",
+      "-v",
+      "./docs/reviews/r64b-integration-20261124/probe/migration-test",
+      "-count=1",
+      "-timeout",
+      "20m"
+    ],
+    "seconds": 9.930681664962322,
+    "env_paths": {
+      "R64B_CANDIDATE_WS": "/tmp/wt-coder-r64b-integration-20261124",
+      "R64B_BASELINE_WS": "/tmp/wt-coder-r64b-migration-baseline-20261124",
+      "R64B_MIGRATION_EVIDENCE": "/tmp/r64b-integration-gates"
+    }
+  }
+}

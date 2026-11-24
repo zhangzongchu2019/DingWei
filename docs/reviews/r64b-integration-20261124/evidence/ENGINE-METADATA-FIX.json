@@ -1,0 +1,7 @@
+{
+  "utc": "2026-11-24T14:46:44.647079+00:00",
+  "reason": "feishu_account calls require(playwright/package.json) before business assertions; hybrid module initially exposed index.js only",
+  "package_metadata_source": "/data/ai-dev-data/local-run-artifacts/coder56solzzc/relocated-test-tools-20261118/coder-a3-playwright/node_modules/playwright/package.json",
+  "sha256": "388159d9169e9aa04bd24a92fb102321e7aca1af8c5ce9fc130f354af148587a",
+  "change": "symlink original Chromium Playwright package.json; engine adapter and product unchanged"
+}

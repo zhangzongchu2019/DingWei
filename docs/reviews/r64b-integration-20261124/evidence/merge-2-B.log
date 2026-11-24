@@ -1,0 +1,4 @@
+Auto-merging internal/m8/console_auth.go
+Auto-merging tools/run-browser-regressions.py
+CONFLICT (content): Merge conflict in tools/run-browser-regressions.py
+Automatic merge failed; fix conflicts and then commit the result.

@@ -1,0 +1,6 @@
+1b90a1df0845dd0c4122ad41163ea300ff7bfbe3	refs/heads/coder56solzzc/feishu-account-impl-b-20261124
+dad976f71216e4bb88eac2a31de1149369fb395d	refs/heads/coder56solzzc/feishu-reply-route-impl-a-20261123
+5e7bd343d2766ea08ef5d9a6803d8dd04e6abb82	refs/heads/main
+aafbef65155e52b7ea169b94d449fcf61bd2a971	refs/heads/review/dwgemini4/mcp-auto-recv-kit-20261124
+2bd1532c7016c516d34143446832c3a54d4bbf2f	refs/heads/togpt60lunazzc/pwa-impl-20261124
+f8e2228e014f7cfb9f17bc6f8484cd235ee9f21a	refs/heads/togpt60lunazzc/unknown-impl-20261124
