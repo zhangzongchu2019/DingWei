@@ -12,7 +12,7 @@ assert(go.includes(start)&&go.includes(end));
 const shell=go.slice(go.indexOf(start)+start.length,go.indexOf(end)).replaceAll('{{CONSOLE_VERSION}}','fixture').replaceAll('{{CONSOLE_COMMIT}}','fixture').replaceAll('{{CONSOLE_VERSION_TEXT}}','fixture');
 let renderer=read('view-service/renderer-canary-sse.html');
 if(mutate){const from='body.console-view .app { grid-template-rows: minmax(0, 1fr) auto; }';assert(renderer.includes(from),'mutation anchor');renderer=renderer.replace(from,'/* mutation: restore three rows with hidden header */');}
-if(skipBootstrap){const from='      await loadSessionHistory();';assert.strictEqual(renderer.split(from).length-1,1,'bootstrap mutation anchor');renderer=renderer.replace(from,'      /* mutation: omit initial history load */');}
+if(skipBootstrap){const from=renderer.includes('      const initialHistoryLoaded = await loadSessionHistory();')?'      const initialHistoryLoaded = await loadSessionHistory();':'      await loadSessionHistory();';assert.strictEqual(renderer.split(from).length-1,1,'bootstrap mutation anchor');renderer=renderer.replace(from,'      const initialHistoryLoaded = false; /* mutation: omit initial history load */');}
 const session='owner-composer-2642';let history='short';
 const json=(r,x)=>{r.writeHead(200,{'Content-Type':'application/json'});r.end(JSON.stringify(x));};
 const html=(r,x)=>{r.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});r.end(x);};
@@ -29,7 +29,7 @@ const server=http.createServer((q,r)=>{const u=new URL(q.url,'http://fixture');
    const seq=older?98+i:history==='short'?100:i+1;
    return {cursor:{generation:'composer',seq},event_id:`composer-${seq}`,received_at:new Date(1700000000000+seq).toISOString(),event:{kind:'assistant_text',text:older?`EARLIER_HISTORY_${seq}`:history==='short'?'INITIAL_SHORT_HISTORY 已回复：短历史布局复现':'长历史正文 '+i+' 这一段用于产生真实的会话滚动。'.repeat(5),delivery_id:`d-${seq}`,turn_id:`t-${seq}`,stage:'cli_injected',ts:1700000000000+seq}};
   });
-  return json(r,{generation:'composer',high_water:history==='short'?100:150,events,gaps:[],gap_before:!older,has_older:history==='short'&&!older,before_seq:history==='short'&&!older?100:null});
+  return json(r,{generation:'composer',high_water:history==='short'?100:150,events,gaps:[],gap_before:!older,has_older:false,before_seq:null});
  }
  if(u.pathname.endsWith('/events')){r.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-cache'});r.write(': ready\n\n');q.on('close',()=>r.end());return;}
  if(u.pathname.endsWith('/tasks')||u.pathname.endsWith('/page'))return json(r,{});
@@ -59,12 +59,8 @@ const measure=()=>{const rect=s=>{const n=document.querySelector(s);return n?{..
    assert(m.timeline.scrollHeight<=m.timeline.clientHeight+1,'short history must fit without a scrollbar');
    assert((await frame.locator('#timeline').textContent()).includes('INITIAL_SHORT_HISTORY'),'Hub first-page body visible before gesture');
    assert.strictEqual(historyNetwork.length,1,'short idle page must load exactly one initial page');
-   if(ref==='eb1d47a6')await frame.locator('#historyOlder').click();
-   else if(vp.width===393)await frame.locator('#timeline').evaluate(n=>{for(const [type,field,y] of [['touchstart','touches',80],['touchmove','touches',130],['touchend','changedTouches',130]]){const e=new Event(type,{bubbles:true});Object.defineProperty(e,field,{value:[{clientY:y}]});n.dispatchEvent(e);}});
-   else {const box=await frame.locator('#timeline').boundingBox();await page.mouse.move(box.x+box.width/2,box.y+Math.min(40,box.height/2));await page.mouse.wheel(0,-300);}
-   await frame.waitForFunction(()=>document.getElementById('timeline').textContent.includes('EARLIER_HISTORY_98'),null,{timeout:5000});
-   assert(historyNetwork.some(x=>x.status===200&&x.url.includes('before=100')),'short page upward gesture must request older history with HTTP200');
-   assert((await frame.locator('#timeline').textContent()).includes('INITIAL_SHORT_HISTORY'),'older page keeps initial history');
+   // Sparse-page automatic fill and manual continuation have their own registered suite.
+
   }
   row.pass=true;console.log('PASS',name,'gap',gap,'history',JSON.stringify(historyNetwork));}catch(e){row.pass=false;row.error=e.message;failed++;console.log('FAIL',name,e.message);}
  }catch(e){failed++;rows.push({name:`${vp.width}-${h}-${mode}`,historyNetwork,error:e.stack,pass:false});console.log('FAIL fixture',e.stack);}finally{await context.close();}
