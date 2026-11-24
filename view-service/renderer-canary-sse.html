@@ -5770,8 +5770,8 @@
     function historyConversationCount() {
       const nodes = cliViewOn()
         ? document.querySelectorAll('#timeline-cli .cli-user, #timeline-cli .cli-assistant')
-        : timeline.querySelectorAll('.turn-user, .turn-assistant, .message-card.user, .message-card.assistant, .offturn-fold[open] .offturn-fold-body');
-      return [...nodes].filter(node => node.textContent.trim() && node.getClientRects().length).length;
+        : timeline.querySelectorAll('.turn-user .event-content, .turn-assistant .event-content, .message-card.user .event-content, .message-card.assistant .event-content, .offturn-fold[open] .offturn-fold-body');
+      return [...nodes].filter(node => node.textContent.replace(/^[›•]\s*/, '').trim() && node.getClientRects().length).length;
     }
     async function fillInitialHistory(startedAt) {
       const deadline = startedAt + 8000;
