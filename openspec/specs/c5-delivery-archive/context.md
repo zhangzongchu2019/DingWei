@@ -23,4 +23,4 @@ S-R64A-FIX：internal/m8/reply_to_origin.go 传冻结身份；cmd/workpulse/deli
 
 ## r64a结项同步（2026-11-24）
 
-当前Hub发布源81b52f2f（0.2.3.44）已含严格零写dry-run修复；C5-008并入，见cmd/workpulse/delivery_archive_cli.go、internal/store/sqlite.go OpenSQLiteZeroWrite及独立CLI物理元数据测试。默认预览不迁移，--apply才走迁移/写事务。docs/reviews/r64a-fix-20261123/REPORT.md记录撤修与PG整包；prodops 270b8d80的raw/dry-run.log记录现网只读预览前后DB/WAL/SHM不变，不等于生产apply已执行。
+当前Hub发布源81b52f2f（0.2.3.44）已含严格零写dry-run修复；C5A-008并入，见cmd/workpulse/delivery_archive_cli.go、internal/store/sqlite.go OpenSQLiteZeroWrite及独立CLI物理元数据测试。默认预览不迁移，--apply才走迁移/写事务。docs/reviews/r64a-fix-20261123/REPORT.md记录撤修与PG整包；prodops 270b8d80的raw/dry-run.log记录现网只读预览前后DB/WAL/SHM不变，不等于生产apply已执行。
