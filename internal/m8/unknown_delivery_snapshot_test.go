@@ -1,6 +1,7 @@
 package m8
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 	"time"
@@ -53,5 +54,45 @@ func TestUnknownDeliverySnapshotCursorScopeFilterAndBudget(t *testing.T) {
 	manager.prune(now.Add(unknownDeliverySnapshotTTL))
 	if len(manager.snapshots) != 0 {
 		t.Fatalf("expired snapshots retained: %d", len(manager.snapshots))
+	}
+}
+
+func TestUnknownDeliverySnapshotPagesDoNotSkipOrDuplicate(t *testing.T) {
+	now := time.Now().UTC()
+	manager := newUnknownDeliverySnapshotManager()
+	data := &store.SessionDeliveryUnknownRead{Total: 23, ByState: map[string]int{"admission_unknown": 8, "injected": 8, "delivered": 7}, Rows: make([]store.SessionDeliveryUnknownReadRow, 0, 23)}
+	for i := 0; i < 23; i++ {
+		state := []string{"admission_unknown", "injected", "delivered"}[i%3]
+		id := fmt.Sprintf("row-%02d", i)
+		data.Rows = append(data.Rows, store.SessionDeliveryUnknownReadRow{ID: id, State: state, TimeValid: true, CreatedTime: now.Add(time.Duration(i) * time.Second)})
+	}
+	id, err := manager.create("owner", "agent", "key", "seat", data, now)
+	if err != nil {
+		t.Fatal(err)
+	}
+	snapshot := manager.snapshots[id]
+	seen := make(map[string]bool, 23)
+	offset := 0
+	for {
+		page, next, _, err := manager.page(id, "owner", "agent", "", offset, 5, snapshot)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, row := range page {
+			if seen[row.ID] {
+				t.Fatalf("duplicate row %s", row.ID)
+			}
+			seen[row.ID] = true
+		}
+		if next == "" {
+			break
+		}
+		_, offset, _, err = manager.parseCursor(next, "owner", "agent")
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	if len(seen) != 23 || len(seen) != data.Total {
+		t.Fatalf("read %d unique items, total=%d", len(seen), data.Total)
 	}
 }
