@@ -1,0 +1,11 @@
+SOURCE_COMMIT=48a4affa929038f4b71fc5c1cc36b9227af84340
+SOURCE_TREE=99b02a4b5dd9d3414def2eeb5b378807ed9d9bbb
+SOURCE_PATH=/tmp/wt-coder-r65-official-build-20261125
+SOURCE_METHOD=clean detached exact-commit worktree, UID1001
+GO_READLINK=/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go
+GO_VERSION=go version go1.22.2 linux/amd64
+GO_SHA256=0c400948a291e457233182eb257d63ce42d2adc1f66f2c871a4c4f4032d744f4
+BUILD_START_UTC=2026-11-25T13:37:10.065817+00:00
+BUILD_END_UTC=2026-11-25T13:47:29.805596+00:00
+BUILD_RC=0
+FULL_BUILD_LOG_SHA256=386bc29bbecb7f0ce9847d3f9afc9ccfe5a3b61b261aaea644b8da6675924c7b

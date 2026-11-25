@@ -1,0 +1,8 @@
+# r65本机官方工具链制品
+SOURCE_COMMIT=48a4affa929038f4b71fc5c1cc36b9227af84340
+970752ba3a6a5d9dd0b02fb6935de829c2f5047bee26673ce0cf1b4c6d4163a6  workpulse  bytes=44261528
+645ebcf660e67aa1d90acf9a44f1e4b0905dc26fc8e67ea3c366198f890a3011  fcs  bytes=15614104
+616e59b6611b12d1ccafe438406256fe351f5b842607ee369c9a2e044c3e69ef  file-service  bytes=9420952
+cc76af16b958b8fff2fe371e57d4912b24bb705bde66ce5f14872c032115d716  nodeagent  bytes=6099096
+4e1347862410ea6368a85816557ed59e8190ab9ff827c68b7b0598f5ad9a7913  helper-source-0.2.3.47.tar.gz  bytes=312468
+Not uploaded; no deployment or helper installation.

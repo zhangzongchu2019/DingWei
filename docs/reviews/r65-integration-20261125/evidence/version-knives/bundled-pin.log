@@ -1,0 +1,7 @@
+--- FAIL: TestR60ReleasePins (0.00s)
+    helper_0233_test.go:31: release requires approved identical root/Go/helper pins
+--- FAIL: TestHelperVersionMatchesGoVersion (0.00s)
+    version_test.go:92: helper __version__="0.2.3.47" must match approved bundled helper "0.2.3.46"
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/version	0.373s
+FAIL

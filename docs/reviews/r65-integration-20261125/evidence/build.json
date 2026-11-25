@@ -1,0 +1,50 @@
+{
+  "command": [
+    "./build.sh",
+    "/tmp/r65-official-build-20261125/bin"
+  ],
+  "cwd": "/tmp/wt-coder-r65-official-build-20261125",
+  "uid": 1001,
+  "env": {
+    "PATH": "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin:/tmp/coder-0232-locked-venv/bin:/usr/local/bin:/usr/bin:/bin",
+    "HOME": "/tmp/r65-official-build-20261125/home",
+    "TMPDIR": "/tmp",
+    "GOCACHE": "/home/dev/.cache/go-build",
+    "GOMODCACHE": "/home/dev/go/pkg/mod",
+    "GOPATH": "/home/dev/go",
+    "GOTOOLCHAIN": "local",
+    "HUB_TEST_PG_STRICT": "1",
+    "HUB_TEST_PG_SKIP_OK": "0",
+    "GOMAXPROCS": "2",
+    "OPENSPEC_TELEMETRY": "0",
+    "LANG": "C.UTF-8",
+    "NODE_PATH": "/tmp/pwa-review-gates/chromium/node_modules",
+    "PLAYWRIGHT_BROWSERS_PATH": "/home/dev/.cache/ms-playwright",
+    "TZ": "UTC",
+    "DW_DESKTOP_INTEGRATION_PYTHON": "/tmp/coder-0232-locked-venv/bin/python3",
+    "SOURCE_COMMIT": "48a4affa929038f4b71fc5c1cc36b9227af84340"
+  },
+  "rc": 0,
+  "elapsed_s": 619.7409327030182,
+  "source": "48a4affa929038f4b71fc5c1cc36b9227af84340",
+  "tree": "99b02a4b5dd9d3414def2eeb5b378807ed9d9bbb",
+  "toolchain_written_before_build": true,
+  "artifacts": {
+    "workpulse": {
+      "sha256": "970752ba3a6a5d9dd0b02fb6935de829c2f5047bee26673ce0cf1b4c6d4163a6",
+      "bytes": 44261528
+    },
+    "fcs": {
+      "sha256": "645ebcf660e67aa1d90acf9a44f1e4b0905dc26fc8e67ea3c366198f890a3011",
+      "bytes": 15614104
+    },
+    "file-service": {
+      "sha256": "616e59b6611b12d1ccafe438406256fe351f5b842607ee369c9a2e044c3e69ef",
+      "bytes": 9420952
+    },
+    "nodeagent": {
+      "sha256": "cc76af16b958b8fff2fe371e57d4912b24bb705bde66ce5f14872c032115d716",
+      "bytes": 6099096
+    }
+  }
+}

@@ -1,0 +1,3 @@
+48c4ab9595ffdb697336ac3fe949036e4351c33f
+91ec3626518aed350913d2f80318df1dae44122a
+review: S-FEISHU-ADDR-B-REVIEW PASS (independent gates, real old-helper compat, D-B02 readings)

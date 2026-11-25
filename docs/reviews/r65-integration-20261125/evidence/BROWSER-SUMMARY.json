@@ -1,0 +1,20 @@
+{
+  "first_rc": 2,
+  "first_suite_count": 68,
+  "first_red": [
+    "renderer_flood_stress"
+  ],
+  "first_flood_push_rate": 4910,
+  "final_rc": 0,
+  "final_suite_count": 68,
+  "final_flood_push_rate": 5203,
+  "final_metadata_label": "browser-idle",
+  "final_elapsed_s": 1168.1727402210236,
+  "final_source": "48a4affa929038f4b71fc5c1cc36b9227af84340",
+  "threshold_unchanged": 5000,
+  "registered_webkit_suites": [
+    "console_pwa_webkit",
+    "console_pwa_real_webkit"
+  ],
+  "suite_selection": false
+}

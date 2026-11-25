@@ -1,0 +1,65 @@
+{
+  "source": "48a4affa929038f4b71fc5c1cc36b9227af84340",
+  "uid": 1001,
+  "command": [
+    "go",
+    "test",
+    "-count=1",
+    "./internal/version",
+    "-run",
+    "TestR60ReleasePins|TestHelperVersionMatchesGoVersion|TestExternalHelperPathsAndLockRemainBounded|TestHubOnlyHelperProductBlobsUnchanged"
+  ],
+  "positive": 0,
+  "knives": [
+    {
+      "name": "helper-version",
+      "rc": 1,
+      "red": "release requires approved identical",
+      "elapsed_s": 0.3136403560638428,
+      "replacement_count": 1
+    },
+    {
+      "name": "go-version",
+      "rc": 1,
+      "red": "release requires approved identical",
+      "elapsed_s": 0.4089493751525879,
+      "replacement_count": 1
+    },
+    {
+      "name": "bundled-pin",
+      "rc": 1,
+      "red": "release requires approved identical",
+      "elapsed_s": 0.5747220516204834,
+      "replacement_count": 1
+    },
+    {
+      "name": "version-file-extra",
+      "rc": 1,
+      "red": "helper version file changed beyond approved",
+      "elapsed_s": 0.3148379325866699,
+      "replacement_count": 1
+    },
+    {
+      "name": "lock",
+      "rc": 1,
+      "red": "runtime lock changed",
+      "elapsed_s": 0.17595839500427246,
+      "replacement_count": 1
+    },
+    {
+      "name": "lifecycle",
+      "rc": 1,
+      "red": "out-of-scope helper blob changed",
+      "elapsed_s": 0.3208169937133789,
+      "replacement_count": 1
+    },
+    {
+      "name": "history-anchor",
+      "rc": 1,
+      "red": "r64c immutable helper product drift",
+      "elapsed_s": 0.5838282108306885,
+      "replacement_count": 1
+    }
+  ],
+  "restored": 0
+}

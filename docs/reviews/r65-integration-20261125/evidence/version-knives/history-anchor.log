@@ -1,0 +1,5 @@
+--- FAIL: TestHubOnlyHelperProductBlobsUnchanged (0.01s)
+    helper_0233_test.go:96: r64c immutable helper product drift tools/sessionhelper/sessionhelper/__init__.py
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/version	0.378s
+FAIL

@@ -1,0 +1,9 @@
+--- FAIL: TestR60ReleasePins (0.00s)
+    helper_0233_test.go:31: release requires approved identical root/Go/helper pins
+--- FAIL: TestExternalHelperPathsAndLockRemainBounded (0.19s)
+    helper_0233_test.go:157: helper version file changed beyond approved version literal
+--- FAIL: TestHelperVersionMatchesGoVersion (0.00s)
+    version_test.go:95: bundled helper must equal Go Version for this release
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/version	0.196s
+FAIL

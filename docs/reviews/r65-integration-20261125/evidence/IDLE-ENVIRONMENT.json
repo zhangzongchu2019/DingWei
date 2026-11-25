@@ -1,0 +1,8 @@
+{
+  "utc": "2026-11-25T14:03:45.996623+00:00",
+  "own_other_gates_completed": true,
+  "purpose": "idle full browser rerun; no threshold/suite selection changes",
+  "loadavg": "4.40 3.88 4.03 5/3693 2196565",
+  "cpu.max": "max 100000\n",
+  "cpu.stat": "usage_usec 119776113168\nuser_usec 96367661218\nsystem_usec 23408451950\nnice_usec 279000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n"
+}

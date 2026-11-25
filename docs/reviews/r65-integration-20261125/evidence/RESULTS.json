@@ -1,0 +1,19 @@
+{
+  "source": "48a4affa929038f4b71fc5c1cc36b9227af84340",
+  "source_tree": "99b02a4b5dd9d3414def2eeb5b378807ed9d9bbb",
+  "Go_full_packages": 14,
+  "Go": "3591PASS/43namedSKIP/0FAIL",
+  "build": "official build.sh rc0 including full canonical,2x1368/100+27Python313+2shell",
+  "migration": "83/2/23 ->84/2/23 only0085; olddigest/applied_at equal; repeat/fresh/rollback rc0",
+  "four_helpers": "ordinary external target .41/.44/.45/.47 all pass; archived code unchanged",
+  "guide": "selftests0 originalSUMS7/7",
+  "version_knives": "7 business red, positive/restored0",
+  "OpenSpec": "68/0",
+  "coordinates": "global377/0 integration5/0",
+  "browser_first": "68 suites all run; only flood rate4910<5000; aggregate2",
+  "browser_final": "idle full68/68 rc0; flood5203/s",
+  "no_deployment": true,
+  "no_main_push": true,
+  "no_seat_upgrade": true,
+  "EXT_independent_review": "pending separate qwen/leader decision"
+}

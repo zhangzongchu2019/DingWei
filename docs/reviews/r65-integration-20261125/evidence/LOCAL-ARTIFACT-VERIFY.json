@@ -1,0 +1,34 @@
+{
+  "utc": "2026-11-25T14:26:17.547157+00:00",
+  "uid": 1001,
+  "source": "48a4affa929038f4b71fc5c1cc36b9227af84340",
+  "artifacts": [
+    {
+      "name": "workpulse",
+      "sha256": "970752ba3a6a5d9dd0b02fb6935de829c2f5047bee26673ce0cf1b4c6d4163a6",
+      "bytes": 44261528
+    },
+    {
+      "name": "fcs",
+      "sha256": "645ebcf660e67aa1d90acf9a44f1e4b0905dc26fc8e67ea3c366198f890a3011",
+      "bytes": 15614104
+    },
+    {
+      "name": "file-service",
+      "sha256": "616e59b6611b12d1ccafe438406256fe351f5b842607ee369c9a2e044c3e69ef",
+      "bytes": 9420952
+    },
+    {
+      "name": "nodeagent",
+      "sha256": "cc76af16b958b8fff2fe371e57d4912b24bb705bde66ce5f14872c032115d716",
+      "bytes": 6099096
+    },
+    {
+      "name": "helper-source-package",
+      "sha256": "4e1347862410ea6368a85816557ed59e8190ab9ff827c68b7b0598f5ad9a7913",
+      "bytes": 312468,
+      "local_mode": "0600"
+    }
+  ],
+  "uploaded": false
+}

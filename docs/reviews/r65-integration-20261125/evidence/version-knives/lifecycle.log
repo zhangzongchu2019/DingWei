@@ -1,0 +1,5 @@
+--- FAIL: TestExternalHelperPathsAndLockRemainBounded (0.16s)
+    helper_0233_test.go:169: out-of-scope helper blob changed tools/sessionhelper/sessionhelper/asyncio_compat.py
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/version	0.169s
+FAIL

@@ -1,0 +1,23 @@
+{
+  "source": "48a4affa929038f4b71fc5c1cc36b9227af84340",
+  "tree": "99b02a4b5dd9d3414def2eeb5b378807ed9d9bbb",
+  "delta_from_EXT_outside_docs_openspec": [
+    "VERSION",
+    "internal/version/helper_0233_test.go",
+    "internal/version/version.go",
+    "internal/version/version_test.go",
+    "tests/pilot-project-context/local_context_roundtrip.py",
+    "tools/sessionhelper/sessionhelper/__init__.py",
+    "tools/sessionhelper/tests/test_sessionhelper.py",
+    "tools/sessionhelper/tests/test_setup.py"
+  ],
+  "renderer_and_all_view_files_unchanged": true,
+  "runtime_lock_unchanged": true,
+  "guide_runtime_scope": "docs only (including executable examples, tested locally)",
+  "B_ancestor": true,
+  "scope_candidates": [
+    "Feishu B",
+    "external MCP target repair",
+    "MCP guide token bridge"
+  ]
+}

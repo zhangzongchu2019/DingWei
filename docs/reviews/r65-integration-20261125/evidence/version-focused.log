@@ -1,0 +1,5 @@
+# github.com/zhangzongchu2019/dingwei/internal/version
+# [github.com/zhangzongchu2019/dingwei/internal/version]
+internal/version/version_test.go:91:26: suspect or: got != bundledHelperVersion || got != Version
+FAIL	github.com/zhangzongchu2019/dingwei/internal/version [build failed]
+FAIL

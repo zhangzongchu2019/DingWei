@@ -1,0 +1,34 @@
+{
+  "base": "adbd9451bc8104761832db27f4e775536c41cb12",
+  "source": "48a4affa929038f4b71fc5c1cc36b9227af84340",
+  "merges": [
+    {
+      "commit": "7a886cfcd86cd1b2dba745c5782de4523d452472",
+      "parents": [
+        "adbd9451bc8104761832db27f4e775536c41cb12",
+        "d6adb377bda558519828d01fac5047d16fade9af"
+      ],
+      "subject": "merge: integrate Feishu send results and authorized external targets for r65",
+      "conflicts": []
+    },
+    {
+      "commit": "5241ce6ef02c528882fe7473f26b79096bae1103",
+      "parents": [
+        "7a886cfcd86cd1b2dba745c5782de4523d452472",
+        "181d2464b227bbe502cbd2be339a4aa1b3f8a48c"
+      ],
+      "subject": "merge: integrate MCP guide token bridge for r65",
+      "conflicts": []
+    }
+  ],
+  "version_commit_files": [
+    "VERSION",
+    "internal/version/helper_0233_test.go",
+    "internal/version/version.go",
+    "internal/version/version_test.go",
+    "tests/pilot-project-context/local_context_roundtrip.py",
+    "tools/sessionhelper/sessionhelper/__init__.py",
+    "tools/sessionhelper/tests/test_sessionhelper.py",
+    "tools/sessionhelper/tests/test_setup.py"
+  ]
+}

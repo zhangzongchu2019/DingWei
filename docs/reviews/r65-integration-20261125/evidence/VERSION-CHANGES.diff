@@ -1,0 +1,168 @@
+diff --git a/VERSION b/VERSION
+index 107dce169..5e85bc6e9 100644
+--- a/VERSION
++++ b/VERSION
+@@ -1 +1 @@
+-0.2.3.46
++0.2.3.47
+diff --git a/internal/version/helper_0233_test.go b/internal/version/helper_0233_test.go
+index c85ad1176..b0b84e8cb 100644
+--- a/internal/version/helper_0233_test.go
++++ b/internal/version/helper_0233_test.go
+@@ -11,13 +11,13 @@ import (
+ 	"testing"
+ )
+ 
+-// Hub-only 版允许 helper 落后；下次带 helper 的发布恢复同号。
+-const bundledHelperVersion = "0.2.3.45"
++// 本次携带 helper 发布，root/Go/helper 恢复同号；历史 Hub-only 锚单独审计。
++const bundledHelperVersion = "0.2.3.47"
+ 
+ // A coherent rollback of all three version lines must not silently turn the
+ // approved release back into the prior release.
+ func TestR60ReleasePins(t *testing.T) {
+-	const release = "0.2.3.46"
++	const release = "0.2.3.47"
+ 	root, err := os.ReadFile("../../VERSION")
+ 	if err != nil {
+ 		t.Fatal(err)
+@@ -27,8 +27,8 @@ func TestR60ReleasePins(t *testing.T) {
+ 		t.Fatal(err)
+ 	}
+ 	m := regexp.MustCompile(`__version__\s*=\s*"([0-9.]+)"`).FindSubmatch(helper)
+-	if strings.TrimSpace(string(root)) != release || Version != release || len(m) != 2 || string(m[1]) != bundledHelperVersion {
+-		t.Fatal("Hub-only release requires approved root/Go and bundled helper pins")
++	if strings.TrimSpace(string(root)) != release || Version != release || len(m) != 2 || string(m[1]) != bundledHelperVersion || bundledHelperVersion != Version {
++		t.Fatal("release requires approved identical root/Go/helper pins")
+ 	}
+ 	lock, err := os.ReadFile("../../tools/sessionhelper/requirements-runtime.lock")
+ 	if err != nil {
+@@ -111,6 +111,7 @@ func TestExternalHelperPathsAndLockRemainBounded(t *testing.T) {
+ 	for _, p := range []string{
+ 		"sessionhelper/app.py", "sessionhelper/outbound_queue.py", "sessionhelper/outbound_recovery.py", "sessionhelper/outbound_receipt.py", "sessionhelper/send_dingwei.py", "sessionhelper/external_send.py",
+ 		"tests/test_external_send_results.py", "tests/test_outbound_queue.py", "tests/test_outbound_receipt.py",
++		"tests/test_sessionhelper.py", "tests/test_setup.py",
+ 	} {
+ 		allowed["tools/sessionhelper/"+p] = true
+ 	}
+@@ -148,6 +149,15 @@ func TestExternalHelperPathsAndLockRemainBounded(t *testing.T) {
+ 		if _, e := os.Lstat(filepath.Join("../..", p)); e != nil {
+ 			t.Fatalf("missing B helper path %s", p)
+ 		}
++		if p == "tools/sessionhelper/sessionhelper/__init__.py" {
++			// The release may change the version literal only; all other bytes remain pinned.
++			want := strings.ReplaceAll(string(git("show", baseline+":"+p)), "0.2.3.45", Version)
++			got, e := os.ReadFile(filepath.Join("../..", p))
++			if e != nil || string(got) != want {
++				t.Fatal("helper version file changed beyond approved version literal")
++			}
++			continue
++		}
+ 		if allowed[p] {
+ 			continue
+ 		}
+diff --git a/internal/version/version.go b/internal/version/version.go
+index c8f149800..1c8793b27 100644
+--- a/internal/version/version.go
++++ b/internal/version/version.go
+@@ -55,8 +55,8 @@ package version
+ // 🔴 0.2.0.4 → 0.2.0.5：H 文件上传/读取。发版锚、运行单与业主授权
+ //
+ //	必须是同一版本；根 VERSION、Go 二进制和随版 helper 也必须同号。
+-// Hub-only 版的 helper 可落后一版，以对应发布测试为准；下次带 helper 的发布恢复同号。
+-const Version = "0.2.3.46"
++// 本次携带 helper 发布，恢复三者同号；历史 Hub-only 锚仍由发布测试固定审计。
++const Version = "0.2.3.47"
+ 
+ // Commit 是构建时注入的源码提交号,用于回答「线上跑的这份是哪份源码编出来的」。
+ //
+diff --git a/internal/version/version_test.go b/internal/version/version_test.go
+index 151ca9430..a6c3426e2 100644
+--- a/internal/version/version_test.go
++++ b/internal/version/version_test.go
+@@ -42,7 +42,7 @@ func TestViewHealthVersionMatchesDeploymentVersion(t *testing.T) {
+ // 它只焊「VERSION 文件 == Go 常量」,两处一致地都不改,它防不住。
+ // 本用例把常量与【上一个已发版本】焊住,构成另一维。
+ func TestVersionIsAheadOfLastReleasedVersion(t *testing.T) {
+-	const lastReleased = "0.2.3.44" // 已发布的 helper；本次只提升兼容修复位 D。
++	const lastReleased = "0.2.3.46" // 已发布的 Hub；本次恢复携带 helper 的同号发布。
+ 	cur, prev := parseQuad(t, Version), parseQuad(t, lastReleased)
+ 	if !(cur[0] > prev[0] ||
+ 		(cur[0] == prev[0] && cur[1] > prev[1]) ||
+@@ -87,10 +87,13 @@ func TestHelperVersionMatchesGoVersion(t *testing.T) {
+ 	if m == nil {
+ 		t.Fatal("helper __init__.py 里找不到 __version__")
+ 	}
+-	// Hub-only 版允许 helper 落后；下次带 helper 的发布恢复同号。
++	// 本次携带 helper 发布，root/Go/helper 恢复同号；历史 Hub-only 锚单独审计。
+ 	if got := string(m[1]); got != bundledHelperVersion {
+ 		t.Fatalf("helper __version__=%q must match approved bundled helper %q", got, bundledHelperVersion)
+ 	}
++	if bundledHelperVersion != Version {
++		t.Fatal("bundled helper must equal Go Version for this release")
++	}
+ 	root, err := os.ReadFile("../../VERSION")
+ 	if err != nil {
+ 		t.Fatal(err)
+diff --git a/tests/pilot-project-context/local_context_roundtrip.py b/tests/pilot-project-context/local_context_roundtrip.py
+index b138da344..e6fa861a1 100644
+--- a/tests/pilot-project-context/local_context_roundtrip.py
++++ b/tests/pilot-project-context/local_context_roundtrip.py
+@@ -37,10 +37,10 @@ async def main():
+             assert p.returncode==0 and not p.stderr, 'PC_REAL_MCP_PROCESS_FAILED'
+             responses={r['id']:r for r in map(json.loads,p.stdout.splitlines()) if 'id' in r}
+             root_release_version=(Path(__file__).resolve().parents[2]/'VERSION').read_text().strip()
+-            assert root_release_version=='0.2.3.46','PC_RELEASE_VERSION_DRIFT'
+-            # Hub-only 版允许 helper 落后；下次带 helper 的发布恢复同号。
+-            bundled_helper_version='0.2.3.45'
+-            assert responses[1]['result']['serverInfo']['version']==bundled_helper_version,'PC_REAL_MCP_VERSION_DRIFT'
++            assert root_release_version=='0.2.3.47','PC_RELEASE_VERSION_DRIFT'
++            # 本次携带 helper 发布，root/Go/helper 恢复同号；历史 Hub-only 锚单独审计。
++            bundled_helper_version='0.2.3.47'
++            assert responses[1]['result']['serverInfo']['version']==bundled_helper_version==root_release_version,'PC_REAL_MCP_VERSION_DRIFT'
+             assert any(t['name']=='project_context' for t in responses[2]['result']['tools']),'PC_REAL_MCP_TOOL_UNWIRED'
+             result=responses[3]['result']
+             assert not result.get('isError'), 'PC_REAL_MCP_TOOL_ERROR'
+diff --git a/tools/sessionhelper/sessionhelper/__init__.py b/tools/sessionhelper/sessionhelper/__init__.py
+index d0540ad28..0bd867e37 100644
+--- a/tools/sessionhelper/sessionhelper/__init__.py
++++ b/tools/sessionhelper/sessionhelper/__init__.py
+@@ -1,3 +1,3 @@
+ """sessionHelper package."""
+ 
+-__version__ = "0.2.3.45"
++__version__ = "0.2.3.47"
+diff --git a/tools/sessionhelper/tests/test_sessionhelper.py b/tools/sessionhelper/tests/test_sessionhelper.py
+index ad20f1810..e6036b523 100644
+--- a/tools/sessionhelper/tests/test_sessionhelper.py
++++ b/tools/sessionhelper/tests/test_sessionhelper.py
+@@ -91,10 +91,11 @@ REPO_ROOT = ROOT.parents[1]
+ 
+ class SessionHelperTest(unittest.TestCase):
+     def test_helper_version_matches_repository_version_file(self):
+-        # Hub-only 版允许 helper 落后；下次带 helper 的发布恢复同号。
+-        bundled_helper_version = "0.2.3.45"
+-        self.assertEqual((REPO_ROOT / "VERSION").read_text().strip(), "0.2.3.46")
++        # 本次携带 helper 发布，root/Go/helper 恢复同号；历史 Hub-only 锚单独审计。
++        bundled_helper_version = "0.2.3.47"
++        self.assertEqual((REPO_ROOT / "VERSION").read_text().strip(), "0.2.3.47")
+         self.assertEqual(__version__, bundled_helper_version)
++        self.assertEqual(__version__, (REPO_ROOT / "VERSION").read_text().strip())
+         self.assertLessEqual(tuple(map(int, __version__.split("."))), tuple(map(int, (REPO_ROOT / "VERSION").read_text().strip().split("."))))
+ 
+     def test_control_route_multiline_positive_and_negative_examples(self):
+diff --git a/tools/sessionhelper/tests/test_setup.py b/tools/sessionhelper/tests/test_setup.py
+index 6951fb525..d6806c68c 100644
+--- a/tools/sessionhelper/tests/test_setup.py
++++ b/tools/sessionhelper/tests/test_setup.py
+@@ -9,8 +9,8 @@ from unittest.mock import patch
+ from sessionhelper.setup import configure_mcp, profile, write_profile, prepare_cli, start_background, profile_command, main
+ 
+ 
+-# Hub-only 版允许 helper 落后；下次带 helper 的发布恢复同号。
+-BUNDLED_HELPER_VERSION = "0.2.3.45"
++# 本次携带 helper 发布，root/Go/helper 恢复同号；历史 Hub-only 锚单独审计。
++BUNDLED_HELPER_VERSION = "0.2.3.47"
+ 
+ 
+ class SetupTest(unittest.TestCase):

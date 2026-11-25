@@ -1,0 +1,96 @@
+{
+  "commands": [
+    {
+      "label": "go-all",
+      "rc": 0,
+      "elapsed_s": 1198.0022723674774
+    },
+    {
+      "label": "go-feishureply",
+      "rc": 0,
+      "elapsed_s": 8.129136562347412
+    }
+  ],
+  "packages": [
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "action": "pass",
+      "elapsed": 251.309
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/changeflow",
+      "action": "pass",
+      "elapsed": 0.042
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/coordinatereview",
+      "action": "pass",
+      "elapsed": 4.743
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/specconfirm",
+      "action": "pass",
+      "elapsed": 0.004
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/specread",
+      "action": "pass",
+      "elapsed": 0.079
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/taskdispatch",
+      "action": "pass",
+      "elapsed": 38.088
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/store",
+      "action": "pass",
+      "elapsed": 123.635
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "action": "pass",
+      "elapsed": 434.15
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/version",
+      "action": "pass",
+      "elapsed": 2.11
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/extseat",
+      "action": "pass",
+      "elapsed": 192.767
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/identity",
+      "action": "pass",
+      "elapsed": 80.418
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/externalsend",
+      "action": "pass",
+      "elapsed": 0.002
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/feishu",
+      "action": "pass",
+      "elapsed": 0.27
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/feishureply",
+      "action": "pass",
+      "elapsed": 7.315
+    }
+  ],
+  "test_events": {
+    "pass": 3591,
+    "skip": 43
+  },
+  "top_level_test_events": {
+    "pass": 1972,
+    "skip": 25
+  },
+  "failed_tests": 0,
+  "named_skips": 43
+}

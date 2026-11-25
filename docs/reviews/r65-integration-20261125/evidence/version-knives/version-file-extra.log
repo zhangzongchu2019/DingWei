@@ -1,0 +1,5 @@
+--- FAIL: TestExternalHelperPathsAndLockRemainBounded (0.16s)
+    helper_0233_test.go:157: helper version file changed beyond approved version literal
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/version	0.172s
+FAIL

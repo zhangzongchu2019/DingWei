@@ -1,0 +1,6 @@
+{
+  "Replace": {
+    "/tmp/wt-coder-r65-integration-20261125/docs/reviews/r64b-integration-20261124/probe/migration-tool/main.go": "/tmp/wt-coder-r65-integration-20261125/docs/reviews/feishu-addr-b-20261125/probes/migration-main.go.txt",
+    "/tmp/wt-coder-r65-migration-base-20261125/docs/reviews/r64b-integration-20261124/probe/migration-tool/main.go": "/tmp/wt-coder-r65-integration-20261125/docs/reviews/feishu-addr-b-20261125/probes/migration-main.go.txt"
+  }
+}

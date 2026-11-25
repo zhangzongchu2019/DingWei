@@ -1,0 +1,7 @@
+--- FAIL: TestR60ReleasePins (0.00s)
+    helper_0233_test.go:38: runtime lock changed; r60 version bump cannot change dependencies
+--- FAIL: TestExternalHelperPathsAndLockRemainBounded (0.03s)
+    helper_0233_test.go:169: out-of-scope helper blob changed tools/sessionhelper/requirements-runtime.lock
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/version	0.033s
+FAIL
