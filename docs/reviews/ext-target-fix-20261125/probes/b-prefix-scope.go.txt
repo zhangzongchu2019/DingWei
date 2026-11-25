@@ -1,0 +1,9 @@
+
+func TestExternalTargetBPrefixScopeProbe(t *testing.T) {
+ h,_,ctx:=newTestHub(t)
+ c:=&sessionClient{externalSendRequired:true}
+ for _,name:=range []string{"ou_AG17.owner","oc_AG17.owner","ou_EX1234.owner"} {
+  env:=model.Envelope{To:name+"#enrolled",Body:"ordinary authenticated Agent recovery",Meta:map[string]any{"type":"agent_route",outboundRecoveryKey:true,ipcBodyAMRMetaKey:true}}
+  if h.handleExternalSend(ctx,c,env) {t.Fatalf("EXT_TARGET_B_PREFIX_SCOPE Agent recovery hijacked as Feishu: %s",name)}
+ }
+}
