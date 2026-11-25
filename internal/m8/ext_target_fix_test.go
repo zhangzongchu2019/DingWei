@@ -230,9 +230,12 @@ import websockets
 from sessionhelper.outbound_receipt import OutboundReceiptBroker
 from sessionhelper.outbound_recovery import OutboundRecovery
 cfg=json.load(sys.stdin)
+if cfg['version']=='0.2.3.41':
+ from sessionhelper import __version__
+ assert __version__=='0.2.3.41',__version__
 class ShortBroker(OutboundReceiptBroker):
  async def send(self,*args,**kwargs):
-  kwargs['timeout']=.1
+  kwargs['timeout']=.1 if cfg['version']=='0.2.3.41' else 3
   return await super().send(*args,**kwargs)
 async def main():
  async with websockets.connect(cfg['url'],additional_headers={'Authorization':'Bearer '+cfg['credential']}) as ws:
