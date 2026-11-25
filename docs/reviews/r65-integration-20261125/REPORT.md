@@ -90,3 +90,7 @@ helper包通过现有 `tools/sessionhelper/package_release.py --commit <SOURCE> 
 所有.log显式git add -f，完整大日志采用gzip无损保存，SHA覆盖实际文件；交件tip相对SOURCE非docs/OpenSpec零差异。B T-06、EXT T-05仍含未完成的独立/真实窗口边界，保持未勾、不归档，不把自测与SWITCH_PASS混为业务验收。
 
 本次没有对原B/EXT分支追加，没有推main、部署、重启或升级任何席位。三席helper实际升级、真实飞书与生产SLO窗口均须另令；本机K/nonce/cross-owner用例全部为临时库、合成身份和本地WS。
+
+## 推送复核
+
+首轮证据提交5c1762d7正常推送，ls-remote一致；首次SSH超时后重试成功，无force。原main/B/EXT tip未变，原行在evidence/first-push-ls-remote.txt。本追加仅任务交接及推送证据，最终SOURCE仍为48a4affa929038f4b71fc5c1cc36b9227af84340；最终交件tip/tree另在回信明确。

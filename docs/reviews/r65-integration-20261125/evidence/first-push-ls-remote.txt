@@ -1,0 +1,4 @@
+d6adb377bda558519828d01fac5047d16fade9af	refs/heads/coder56solzzc/ext-target-fix-20261125
+d8b83ee440160e0dc82e1c3c74eb6283dba8e681	refs/heads/coder56solzzc/feishu-addr-b-20261125
+5c1762d7cccdfa98ca09e1db5082467664294736	refs/heads/coder56solzzc/r65-integration-20261125
+adbd9451bc8104761832db27f4e775536c41cb12	refs/heads/main
