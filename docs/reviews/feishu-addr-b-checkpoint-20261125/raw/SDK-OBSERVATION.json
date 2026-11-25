@@ -1,0 +1,6 @@
+{
+  "module": "github.com/larksuite/oapi-sdk-go/v3 v3.9.7",
+  "file": "core/httptransport.go",
+  "sha256": "01dbb84e9e1658233303519de68102a158d76287923533d7baefbdc9b7dde03f",
+  "boundary": "本机modulecache静态勘验，未独立核原始上游归档；不是证明物理HTTP无重发。实施必须用fake HTTP计数，不将Gateway调用数冒充HTTP次数。"
+}
