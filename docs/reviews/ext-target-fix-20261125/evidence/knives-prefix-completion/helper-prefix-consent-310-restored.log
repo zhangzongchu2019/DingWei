@@ -1,0 +1,6 @@
+test_prefixed_agent_full_names_use_only_authorized_stable_directory (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.091s
+
+OK

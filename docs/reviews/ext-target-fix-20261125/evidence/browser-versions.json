@@ -1,0 +1,35 @@
+{
+  "label": "browser-versions",
+  "command": [
+    "node",
+    "-e",
+    "const p=require(\"playwright\"); (async()=>{const c=await p.chromium.launch({headless:true,args:[\"--no-sandbox\"]});const chromium=c.version();await c.close();const w=await p.webkit.launch({headless:true,executablePath:process.env.PW_WEBKIT_EXECUTABLE});const webkit=w.version();await w.close();console.log(JSON.stringify({chromium,webkit,playwright:require(\"playwright/package.json\").version}));})().catch(e=>{console.error(e.name);process.exit(1)})"
+  ],
+  "cwd": "/tmp/wt-coder-ext-target-fix-20261125",
+  "uid": 1001,
+  "start_utc": "2026-11-25T10:55:29.283722+00:00",
+  "env": {
+    "PATH": "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin:/tmp/coder-0232-locked-venv/bin:/usr/local/bin:/usr/bin:/bin",
+    "HOME": "/tmp/ext-target-fix-gates/browser-versions-home",
+    "TMPDIR": "/tmp",
+    "GOCACHE": "/home/dev/.cache/go-build",
+    "GOMODCACHE": "/home/dev/go/pkg/mod",
+    "GOPATH": "/home/dev/go",
+    "GOTOOLCHAIN": "local",
+    "HUB_TEST_PG_STRICT": "1",
+    "HUB_TEST_PG_SKIP_OK": "0",
+    "GOMAXPROCS": "2",
+    "OPENSPEC_TELEMETRY": "0",
+    "LANG": "C.UTF-8",
+    "NODE_PATH": "/tmp/pwa-review-gates/chromium/node_modules",
+    "PLAYWRIGHT_BROWSERS_PATH": "/home/dev/.cache/ms-playwright",
+    "TZ": "UTC",
+    "DW_DESKTOP_INTEGRATION_PYTHON": "/tmp/coder-0232-locked-venv/bin/python3",
+    "PW_WEBKIT_EXECUTABLE": "/tmp/coder-mobile2-followup-20261122/webkit266-run.sh"
+  },
+  "head": "5d1e86bc765057193fdab75256f5713a40b77bb6",
+  "working_tree_dirty": true,
+  "rc": 0,
+  "end_utc": "2026-11-25T10:55:30.339565+00:00",
+  "elapsed_s": 1.055877447128296
+}

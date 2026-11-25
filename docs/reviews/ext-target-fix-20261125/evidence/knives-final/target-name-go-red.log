@@ -1,0 +1,5 @@
+# github.com/zhangzongchu2019/dingwei/internal/m8 [github.com/zhangzongchu2019/dingwei/internal/m8.test]
+internal/m8/outbound_recovery.go:9:2: "strings" imported and not used
+{"Time":"2026-11-25T10:21:09.036718392Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/m8"}
+{"Time":"2026-11-25T10:21:09.036787565Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Output":"FAIL\tgithub.com/zhangzongchu2019/dingwei/internal/m8 [build failed]\n"}
+{"Time":"2026-11-25T10:21:09.036796714Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Elapsed":0}

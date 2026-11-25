@@ -1,0 +1,9 @@
+usage: run-browser-regressions.py [-h] [--receipt RECEIPT]
+                                  [--selftest-env-coverage]
+                                  [--selftest-pwa-engine-routing]
+
+options:
+  -h, --help            show this help message and exit
+  --receipt RECEIPT     also write the complete machine receipt to this file
+  --selftest-env-coverage
+  --selftest-pwa-engine-routing

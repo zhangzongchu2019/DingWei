@@ -1,0 +1,4 @@
+usage: run-browser-regressions.py [-h] [--receipt RECEIPT]
+                                  [--selftest-env-coverage]
+                                  [--selftest-pwa-engine-routing]
+run-browser-regressions.py: error: unrecognized arguments: --output /tmp/ext-target-fix-gates/browser.receipt

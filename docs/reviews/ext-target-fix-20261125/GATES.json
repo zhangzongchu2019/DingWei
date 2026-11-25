@@ -1,0 +1,177 @@
+{
+  "source": "5d1e86bc765057193fdab75256f5713a40b77bb6",
+  "go": {
+    "packages": {
+      "github.com/zhangzongchu2019/dingwei/internal/changeflow": {
+        "pass": 56,
+        "package_rc": 0
+      },
+      "github.com/zhangzongchu2019/dingwei/internal/coordinatereview": {
+        "pass": 24,
+        "package_rc": 0
+      },
+      "github.com/zhangzongchu2019/dingwei/internal/specconfirm": {
+        "pass": 51,
+        "package_rc": 0
+      },
+      "github.com/zhangzongchu2019/dingwei/internal/specread": {
+        "pass": 105,
+        "package_rc": 0
+      },
+      "github.com/zhangzongchu2019/dingwei/internal/taskdispatch": {
+        "pass": 54,
+        "package_rc": 0
+      },
+      "github.com/zhangzongchu2019/dingwei/internal/store": {
+        "pass": 731,
+        "skip": 5,
+        "package_rc": 0
+      },
+      "github.com/zhangzongchu2019/dingwei/internal/extseat": {
+        "pass": 117,
+        "package_rc": 0
+      },
+      "github.com/zhangzongchu2019/dingwei/internal/identity": {
+        "pass": 216,
+        "package_rc": 0
+      },
+      "github.com/zhangzongchu2019/dingwei/internal/extshared": {
+        "pass": 11,
+        "package_rc": 0
+      },
+      "github.com/zhangzongchu2019/dingwei/cmd/workpulse": {
+        "pass": 326,
+        "skip": 8,
+        "package_rc": 0
+      },
+      "github.com/zhangzongchu2019/dingwei/internal/version": {
+        "pass": 7,
+        "package_rc": 0
+      },
+      "github.com/zhangzongchu2019/dingwei/internal/m8": {
+        "pass": 1849,
+        "skip": 29,
+        "package_rc": 0
+      }
+    },
+    "pass": 3547,
+    "fail": 0,
+    "skip": 42,
+    "command_labels": [
+      "go-final-other",
+      "go-prefix-final"
+    ],
+    "reuse_proof": [
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/changeflow",
+        "prior_head": "c7c9881078744c3aa0f34b1806883c0d0be81ffb",
+        "final_source": "5d1e86bc765057193fdab75256f5713a40b77bb6",
+        "path": "internal/changeflow",
+        "directory_diff": ""
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/coordinatereview",
+        "prior_head": "c7c9881078744c3aa0f34b1806883c0d0be81ffb",
+        "final_source": "5d1e86bc765057193fdab75256f5713a40b77bb6",
+        "path": "internal/coordinatereview",
+        "directory_diff": ""
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/specconfirm",
+        "prior_head": "c7c9881078744c3aa0f34b1806883c0d0be81ffb",
+        "final_source": "5d1e86bc765057193fdab75256f5713a40b77bb6",
+        "path": "internal/specconfirm",
+        "directory_diff": ""
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/specread",
+        "prior_head": "c7c9881078744c3aa0f34b1806883c0d0be81ffb",
+        "final_source": "5d1e86bc765057193fdab75256f5713a40b77bb6",
+        "path": "internal/specread",
+        "directory_diff": ""
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/taskdispatch",
+        "prior_head": "c7c9881078744c3aa0f34b1806883c0d0be81ffb",
+        "final_source": "5d1e86bc765057193fdab75256f5713a40b77bb6",
+        "path": "internal/taskdispatch",
+        "directory_diff": ""
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/store",
+        "prior_head": "c7c9881078744c3aa0f34b1806883c0d0be81ffb",
+        "final_source": "5d1e86bc765057193fdab75256f5713a40b77bb6",
+        "path": "internal/store",
+        "directory_diff": ""
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/extseat",
+        "prior_head": "c7c9881078744c3aa0f34b1806883c0d0be81ffb",
+        "final_source": "5d1e86bc765057193fdab75256f5713a40b77bb6",
+        "path": "internal/extseat",
+        "directory_diff": ""
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/identity",
+        "prior_head": "c7c9881078744c3aa0f34b1806883c0d0be81ffb",
+        "final_source": "5d1e86bc765057193fdab75256f5713a40b77bb6",
+        "path": "internal/identity",
+        "directory_diff": ""
+      },
+      {
+        "package": "github.com/zhangzongchu2019/dingwei/internal/extshared",
+        "prior_head": "c7c9881078744c3aa0f34b1806883c0d0be81ffb",
+        "final_source": "5d1e86bc765057193fdab75256f5713a40b77bb6",
+        "path": "internal/extshared",
+        "directory_diff": ""
+      }
+    ]
+  },
+  "helper": [
+    {
+      "actual": 1368,
+      "actual_SH_DRIVER": "claude",
+      "expected": 1368,
+      "files": 100,
+      "groups": [
+        1356,
+        12
+      ],
+      "profile": "claude",
+      "rc": 0
+    },
+    {
+      "actual": 1368,
+      "actual_SH_DRIVER": "codex",
+      "expected": 1368,
+      "files": 100,
+      "groups": [
+        1356,
+        12
+      ],
+      "profile": "codex",
+      "rc": 0
+    }
+  ],
+  "runtime_each": 73,
+  "openspec": [
+    68,
+    0
+  ],
+  "coords": [
+    377,
+    0
+  ],
+  "browser": {
+    "label": "browser-idle",
+    "rc": 0,
+    "suites": 68,
+    "first_rc": 2,
+    "first_red": [
+      "renderer_offturn_fold",
+      "renderer_flood_stress"
+    ],
+    "flood_push_rate": 5994,
+    "first_flood_push_rate": 4575
+  }
+}

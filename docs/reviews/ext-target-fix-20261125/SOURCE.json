@@ -1,0 +1,62 @@
+{
+  "base": "d8b83ee440160e0dc82e1c3c74eb6283dba8e681",
+  "source": "5d1e86bc765057193fdab75256f5713a40b77bb6",
+  "tree": "8178b18494c0b67c1616c1ebf5fb25174809f028",
+  "files": [
+    {
+      "path": "internal/m8/ext_target_fix_test.go",
+      "blob": "6e5500aa734b078001854328d7a2b4cd9e7acecd",
+      "sha256": "f021c1b7ca80ab8580dcf2f417326f1201aeb12632226490402794c20f8afeeb"
+    },
+    {
+      "path": "internal/m8/external_send.go",
+      "blob": "c8069b30ec32c510784540ed92b6ac12ab68a6c2",
+      "sha256": "1355f993866c8838178c9f77477a0d24ef44dd87c07e30ebcb7ff317e0dbe5fe"
+    },
+    {
+      "path": "internal/m8/extseat.go",
+      "blob": "762873e75e2ad947da3ac70818ff8bf79581f7de",
+      "sha256": "8f03250ba34e67d21df909dc567ae46cf36d305c159588921f1340b25dadd3e7"
+    },
+    {
+      "path": "internal/m8/outbound_receipt.go",
+      "blob": "d98998a3004c04d273049d8b70532aeceae9b15a",
+      "sha256": "aefab03015df70e954e908dae38f0c5fc16a370e7abf11ba60bad04f7e9c093b"
+    },
+    {
+      "path": "internal/m8/outbound_recovery.go",
+      "blob": "71ab6df784584d620b7417940b156fff3800aec6",
+      "sha256": "8e785358f1f7305c3cd335dfa5adee177e4a73856f3237ff7d3aee4a5a6a8590"
+    },
+    {
+      "path": "internal/version/helper_0233_test.go",
+      "blob": "c85ad117693f0449bb7dbebf2bd48c2cc950b2b4",
+      "sha256": "d90299317b5f89d1cf2a5f73c9606830eec08439798cc375651004f961c5fab1"
+    },
+    {
+      "path": "tools/sessionhelper/sessionhelper/outbound_queue.py",
+      "blob": "15186d0dc6f94f890a50ef235843cb64620f1259",
+      "sha256": "df058a21de93ec5766e9a4b80383d86d5dc421b46a2bf5a2875cfbc24455ea0e"
+    },
+    {
+      "path": "tools/sessionhelper/sessionhelper/outbound_receipt.py",
+      "blob": "521d1bcd7bc8366084820261d2d4b6cc01670200",
+      "sha256": "6d2476722879b7ea0b82691e4f1ea31f63e038791234fc15eeaaeaf98b7c053b"
+    },
+    {
+      "path": "tools/sessionhelper/sessionhelper/send_dingwei.py",
+      "blob": "fbce761eed07f4f0a625ab05b07f11bb47bec066",
+      "sha256": "80a535885d040186c64275e655aeafd8129d15429d101661b56701333fff317b"
+    },
+    {
+      "path": "tools/sessionhelper/tests/test_outbound_queue.py",
+      "blob": "bcfd6b33d24103e581b0a1e1d8cbf59a9313530f",
+      "sha256": "b75f330bed250e05e17b53caddbda92156f2d930dc6d8f2e54bcd43273ee2e61"
+    },
+    {
+      "path": "tools/sessionhelper/tests/test_outbound_receipt.py",
+      "blob": "e8b1c41d81dfa03cb4ae857883c1f19fc36b4643",
+      "sha256": "1835bff40887e9ea010b81ed04624914d85c0a904c5360390c7e884648ac467f"
+    }
+  ]
+}

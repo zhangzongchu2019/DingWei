@@ -1,0 +1,57 @@
+test_abort_during_blocked_send_then_cancel_has_no_unhandled_future (test_outbound_receipt.ReceiptTest.test_abort_during_blocked_send_then_cancel_has_no_unhandled_future) ... ok
+test_actual_helper_send_and_receive_control_wiring (test_outbound_receipt.ReceiptTest.test_actual_helper_send_and_receive_control_wiring) ... ok
+test_cancel_cleanup_no_resend (test_outbound_receipt.ReceiptTest.test_cancel_cleanup_no_resend) ... ok
+test_canonical_session_name_is_casefolded_without_relaxing_nonce (test_outbound_receipt.ReceiptTest.test_canonical_session_name_is_casefolded_without_relaxing_nonce) ... ok
+test_disconnect_only_own_connection (test_outbound_receipt.ReceiptTest.test_disconnect_only_own_connection) ... ok
+test_external_mcp_caller_keeps_durable_confirmation_and_rejects_weak_shapes (test_outbound_receipt.ReceiptTest.test_external_mcp_caller_keeps_durable_confirmation_and_rejects_weak_shapes) ... FAIL
+test_external_mcp_query_accepts_only_exact_id_shape (test_outbound_receipt.ReceiptTest.test_external_mcp_query_accepts_only_exact_id_shape) ... ok
+test_external_mcp_receipt_is_durable_and_stops_recovery (test_outbound_receipt.ReceiptTest.test_external_mcp_receipt_is_durable_and_stops_recovery) ... ok
+test_external_mcp_receipt_keeps_connection_nonce_and_auth_guards (test_outbound_receipt.ReceiptTest.test_external_mcp_receipt_keeps_connection_nonce_and_auth_guards) ... ok
+test_old_hub_or_wrong_capability_cannot_send_body (test_outbound_receipt.ReceiptTest.test_old_hub_or_wrong_capability_cannot_send_body) ... ok
+test_positive_immediate_receipt_after_waiter_registration (test_outbound_receipt.ReceiptTest.test_positive_immediate_receipt_after_waiter_registration) ... ok
+test_raw_send_receipt_is_not_durable (test_outbound_receipt.ReceiptTest.test_raw_send_receipt_is_not_durable) ... ok
+test_rejected_not_accepted (test_outbound_receipt.ReceiptTest.test_rejected_not_accepted) ... ok
+test_unknown_control_consumed_without_inbox_or_ai (test_outbound_receipt.ReceiptTest.test_unknown_control_consumed_without_inbox_or_ai) ... ok
+test_wrong_nonce_or_other_connection_not_accepted (test_outbound_receipt.ReceiptTest.test_wrong_nonce_or_other_connection_not_accepted) ... ok
+test_wrong_source_wrong_target_and_weak_ack_not_accepted (test_outbound_receipt.ReceiptTest.test_wrong_source_wrong_target_and_weak_ack_not_accepted) ... ok
+
+======================================================================
+FAIL: test_external_mcp_caller_keeps_durable_confirmation_and_rejects_weak_shapes (test_outbound_receipt.ReceiptTest.test_external_mcp_caller_keeps_durable_confirmation_and_rejects_weak_shapes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/wt-ext-target-knives-20261125/tools/sessionhelper/tests/test_outbound_receipt.py", line 205, in test_external_mcp_caller_keeps_durable_confirmation_and_rejects_weak_shapes
+    self.assertEqual(checked_outcome(good,'caller'),good,'EXT_TARGET_CALLER_CONFIRM')
+AssertionError: {'phase': 'unknown', 'accepted_by': 'unknown', 'outc[119 chars]alse} != {'phase': 'hub_durable_queued', 'accepted_by': 'hub'[190 chars]bbb'}
+- {'accepted_by': 'unknown',
+?                   ^^^^^^
+
++ {'accepted_by': 'hub',
+?                  + ^
+
+-  'outcome': 'unknown',
+-  'phase': 'unknown',
+-  'reason': 'unconfirmed_legacy_receipt',
++  'delivery_id': 'dw-ext_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
++  'outcome': 'accepted',
++  'phase': 'hub_durable_queued',
+   'request_id': 'caller',
++  'source_message_id': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'}
+-  'retryable': False,
+-  'status_ref': 'caller'} : EXT_TARGET_CALLER_CONFIRM
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.283s
+
+FAILED (failures=1)
