@@ -152,19 +152,48 @@ func TestExternalHubNumberDecoderDoesNotRoundBusinessMetadata(t *testing.T) {
 
 func TestExternalHubSupportedConnectionCannotDowngradeToLegacySend(t *testing.T) {
 	e, w, db := externalHubFixture(t)
-	env := externalHubEnvelope(strings.Repeat("d", 32))
-	delete(env.Meta, externalSendCapability)
-	delete(env.Meta, "external_send_nonce")
-	delete(env.Meta, "external_request_digest")
-	w.send(env)
-	w.send(model.Envelope{To: "workpulse#enrolled", Meta: map[string]any{"type": "external_send_status_query_v1", "version": 1, "nonce": strings.Repeat("5", 32), "source_message_id": env.ID, "request_digest": strings.Repeat("3", 64)}})
-	result := w.typ("external_send_status_result_v1")
-	if metaString(result.Meta, "state") != externalsend.Unknown {
-		t.Fatal(result.Meta)
+	e.hub.RegisterBot("devplatform", "机器人")
+	targets := []string{"ou_alice#u_zzc#UnifiedRobot", " ou_alice#u_zzc#UnifiedRobot ", "ou_alice#u_zzc#机器人"}
+	targets = append(targets, targets...)
+	e.hub.mu.Lock()
+	current := e.hub.sessionClients[AgentKeyID("zzc")]["opus50ts"]
+	e.hub.mu.Unlock()
+	for _, legacyMeta := range []map[string]any{{}, {"kind": "reply"}, {"type": "terminal_output"}, {"type": "session_event"}, {"producer": true}} {
+		env := externalHubEnvelope(strings.Repeat("0", 32))
+		env.Meta = legacyMeta
+		if e.hub.handleExternalSend(e.ctx, current, env) {
+			t.Fatalf("B captured legacy reply/mirror/producer/control traffic: %+v", legacyMeta)
+		}
 	}
-	if m, err := db.GetExternalSendPayload(e.ctx, env.ID); err != nil || m != nil {
-		t.Fatalf("new capable connection fell through unguarded legacy queue: %+v %v", m, err)
+
+	for n, target := range targets {
+		env := externalHubEnvelope(strings.Repeat(string(rune('a'+n)), 32))
+		env.To = target
+		delete(env.Meta, externalSendCapability)
+		delete(env.Meta, "external_send_nonce")
+		delete(env.Meta, "external_request_digest")
+		if n >= 3 {
+			env.Meta = map[string]any{externalSendCapability: false}
+		} // New helper's late-negotiation fallback has no business AMR marker.
+		w.send(env)
+		w.send(model.Envelope{To: "workpulse#enrolled", Meta: map[string]any{"type": "external_send_status_query_v1", "version": 1, "nonce": strings.Repeat("5", 32), "source_message_id": env.ID, "request_digest": strings.Repeat("3", 64)}})
+		result := w.typ("external_send_status_result_v1")
+		if metaString(result.Meta, "state") != externalsend.Unknown {
+			t.Fatal(result.Meta)
+		}
+		if m, err := db.GetExternalSendPayload(e.ctx, env.ID); err != nil || m != nil {
+			t.Fatalf("new capable connection fell through unguarded legacy queue target=%q message_present=%t err=%v", target, m != nil, err)
+		}
 	}
+	legacy := externalHubEnvelope(strings.Repeat("9", 32))
+	legacy.Meta = map[string]any{}
+	w.send(legacy)
+	w.send(model.Envelope{To: "workpulse#enrolled", Meta: map[string]any{"type": "external_send_status_query_v1", "version": 1, "nonce": strings.Repeat("8", 32), "source_message_id": legacy.ID, "request_digest": strings.Repeat("3", 64)}})
+	w.typ("external_send_status_result_v1")
+	if msg, err := db.GetExternalSendPayload(e.ctx, legacy.ID); err != nil || msg == nil {
+		t.Fatalf("legacy automatic mirror lost its original outbound path: present=%t err=%v", msg != nil, err)
+	}
+
 }
 
 // A temporary directory outage may reject bodies, but cannot turn an already
@@ -337,5 +366,35 @@ func TestExternalObserversAndMaintenanceJoinHubLifetime(t *testing.T) {
 	}
 	if n := e.hub.LifecycleCounts()["background_owned"]; n != 0 {
 		t.Fatalf("Hub shutdown left %d external result tasks", n)
+	}
+}
+
+func TestExternalHubFeatureOffPreservesOldAndNewHelperOneShot(t *testing.T) {
+	e := newAgentEnv(t)
+	bindFeishuForAgentEnv(t, e, "ou_alice")
+	db := e.hub.Repo.(*store.SQLite)
+	e.hub.Outbound = bus.NewDBQueue(db, model.DirectionOut)
+	e.hub.RegisterBot("devplatform", "UnifiedRobot")
+	if err := e.hub.ConfigureExternalSend(e.ctx, externalsend.DefaultConfig(), nil); err != nil {
+		t.Fatal(err)
+	}
+	w := subWire(t, e)
+	for n, newHelper := range []bool{false, true} {
+		env := externalHubEnvelope(strings.Repeat(string(rune('5'+n)), 32))
+		delete(env.Meta, externalSendCapability)
+		delete(env.Meta, "external_send_nonce")
+		delete(env.Meta, "external_request_digest")
+		if newHelper {
+			env.Meta[externalSendCapability] = false
+		}
+		w.send(env)
+		w.send(model.Envelope{To: "workpulse#enrolled", Meta: map[string]any{"type": "external_send_status_query_v1", "version": 1, "nonce": strings.Repeat("7", 32), "source_message_id": env.ID, "request_digest": strings.Repeat("3", 64)}})
+		out := w.typ("external_send_status_result_v1")
+		if metaString(out.Meta, "state") == externalsend.Sent {
+			t.Fatal("feature-off legacy was falsely API confirmed")
+		}
+		if m, err := db.GetExternalSendPayload(e.ctx, env.ID); err != nil || m == nil {
+			t.Fatalf("feature-off broke one-shot compatibility new_helper=%t present=%t err=%v", newHelper, m != nil, err)
+		}
 	}
 }

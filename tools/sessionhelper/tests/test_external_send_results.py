@@ -109,6 +109,7 @@ class ExternalResultTest(unittest.IsolatedAsyncioTestCase):
         with self.writer.queue.db() as db:
             self.assertEqual(db.execute('SELECT count(*) FROM outbound_external_result_v1').fetchone()[0],0)
         self.assertEqual(len(old.frames),1)
+        self.assertIs(old.frames[0]['meta']['external_send_receipt_v1'],False)
         self.assertTrue(all(f['body']=='' for f in self.ws.frames))
 
     async def test_same_name_new_stable_actor_cannot_read_prior_success(self):
