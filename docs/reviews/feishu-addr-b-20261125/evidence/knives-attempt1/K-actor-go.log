@@ -1,0 +1,6 @@
+=== RUN   TestExternalSendConcurrentDurableReservationAndActorKey
+    external_send_test.go:90: cross actor source collision: &{Key:{Sender:stable-agent Owner:owner Source:00000000000000000000000000000001} JobID:4370324f8a39824a1647e1dc3fc8d2d5 RequestDigest:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa SemanticDigest:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb CredentialHash:credential-hash PayloadHMAC: Bot: App: Tenant: Epoch: Recipient: ChatType: FR1IntentID: KeyVersion:1 State:preparing Attempt: MessageID: Reason: CreatedMS:1795596411043 UpdatedMS:1795596411043 SendStartedMS:0 APIReturnedMS:0 CommittedMS:0} false <nil>
+--- FAIL: TestExternalSendConcurrentDurableReservationAndActorKey (0.25s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	0.254s
+FAIL

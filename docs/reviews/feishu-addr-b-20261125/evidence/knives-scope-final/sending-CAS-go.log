@@ -1,0 +1,6 @@
+=== RUN   TestExternalSendAtomicQueueRollbackAndOnePhysicalAttempt
+    external_send_test.go:105: sending must fence second API attempt: true <nil>
+--- FAIL: TestExternalSendAtomicQueueRollbackAndOnePhysicalAttempt (0.21s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	0.220s
+FAIL

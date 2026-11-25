@@ -1,0 +1,17 @@
+{
+  "source": "26803bd995a103a0215911236729369066aa2b95",
+  "production_replaced": false,
+  "replaced_only_test_file": "cmd/workpulse/external_send_test.go",
+  "command": [
+    "go",
+    "test",
+    "-overlay=/tmp/feishu-addr-b-implementation-gates/retry-timing/overlay.json",
+    "./cmd/workpulse",
+    "-run",
+    "^TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage$/two_FULL",
+    "-count=100",
+    "-v",
+    "-timeout=3m"
+  ],
+  "rc": 0
+}

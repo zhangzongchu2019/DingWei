@@ -1,0 +1,4 @@
+=== RUN   TestServerSemanticBindingCannotTrustClientTag
+--- PASS: TestServerSemanticBindingCannotTrustClientTag (0.00s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/externalsend	0.001s

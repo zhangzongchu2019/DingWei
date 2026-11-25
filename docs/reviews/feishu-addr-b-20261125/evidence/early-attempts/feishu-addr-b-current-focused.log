@@ -1,0 +1,5 @@
+ok  	github.com/zhangzongchu2019/dingwei/cmd/workpulse	1.598s
+ok  	github.com/zhangzongchu2019/dingwei/internal/m8	4.814s
+ok  	github.com/zhangzongchu2019/dingwei/internal/store	1.166s
+ok  	github.com/zhangzongchu2019/dingwei/internal/externalsend	0.002s
+ok  	github.com/zhangzongchu2019/dingwei/internal/version	0.336s

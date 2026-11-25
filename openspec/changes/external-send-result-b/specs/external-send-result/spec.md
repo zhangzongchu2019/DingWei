@@ -12,6 +12,10 @@ Hub/helper MUST 仅在当前WS验证external_send_receipt_v1及external_send_cap
 - **WHEN** 新helper对旧Hub且无B能力
 - **THEN** 发送最多一次并保留unknown；新Hub与旧helper仍只旧路径，不把托管ID当API确认
 
+#### Scenario: FRB-S001 scoped legacy fallback
+- **WHEN** 新helper已请求B但等待能力超时，或同一连接还执行自动回程/镜像
+- **THEN** 普通一次性回退只加false传输标记；已宣告B的Hub按legacy实际地址解析拒绝降级，关B的Hub与旧Hub保持原一次性unknown；不把自动回程/镜像/producer/控制帧纳入B结果协议
+
 ### Requirement: FRB-002 认证身份与业务绑定
 Hub MUST 以认证稳定sender＋owner域＋source_message_id为K，独立job_id连接出站；request_digest沿用旧fence作关联标签，Hub另算服务端semantic_digest并与K/scope及payload用版本化HMAC绑定，不信任标签作正文校验。查询不采信自报身份，同名新Agent、换owner、撤权、异摘要均不得获得别人的结果或改写原意图。
 

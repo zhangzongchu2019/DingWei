@@ -1,0 +1,6 @@
+=== RUN   TestExternalSendNoOpUpdateIsNotPersistenceAndExpiryIsReadOnly
+    external_send_test.go:353: no-op write reported persisted: <nil>
+--- FAIL: TestExternalSendNoOpUpdateIsNotPersistenceAndExpiryIsReadOnly (0.21s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	0.220s
+FAIL

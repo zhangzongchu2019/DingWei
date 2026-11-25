@@ -1,0 +1,587 @@
+[
+  {
+    "knife": "K-actor",
+    "runtime": "go",
+    "source_file": "internal/externalsend/types.go",
+    "target": "[]string{k.Sender, k.Owner, k.Source}",
+    "replacement": "[]string{k.Source}",
+    "replacements": 1,
+    "command": [
+      "go",
+      "test",
+      "./internal/store",
+      "-run",
+      "^TestExternalSendConcurrentDurableReservationAndActorKey$",
+      "-count=1",
+      "-v",
+      "-timeout=1m"
+    ],
+    "rc": 1,
+    "expected_red": "cross actor source collision",
+    "business_red": true,
+    "elapsed_s": 5.742001126985997,
+    "source_sha256": "c4f7216a664fbb3f1211d42241483e70df566cbe6ffaa57ed2a4d4549f7803e9"
+  },
+  {
+    "knife": "K-actor",
+    "runtime": "go",
+    "restored": true,
+    "rc": 0
+  },
+  {
+    "knife": "semantic-body",
+    "runtime": "go",
+    "source_file": "internal/externalsend/digest.go",
+    "target": "env.To, env.Body, string(canonical)",
+    "replacement": "env.To, \"ignored\", string(canonical)",
+    "replacements": 1,
+    "command": [
+      "go",
+      "test",
+      "./internal/externalsend",
+      "-run",
+      "^TestServerSemanticBindingCannotTrustClientTag$",
+      "-count=1",
+      "-v",
+      "-timeout=1m"
+    ],
+    "rc": 1,
+    "expected_red": "same client tag hid changed body",
+    "business_red": true,
+    "elapsed_s": 0.19499840820208192,
+    "source_sha256": "c96dbcbd89989c6120e086b37c27a8b4798ad75f2bfb0242a9330f4e1e4cec64"
+  },
+  {
+    "knife": "semantic-body",
+    "runtime": "go",
+    "restored": true,
+    "rc": 0
+  },
+  {
+    "knife": "prepare-error",
+    "runtime": "go",
+    "source_file": "internal/m8/hub.go",
+    "target": "if err = h.prepareFeishuReply(ctx, env, &outMessage, to.OpenID); err != nil {",
+    "replacement": "if err = h.prepareFeishuReply(ctx, env, &outMessage, to.OpenID); false {",
+    "replacements": 1,
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "^TestExternalHubPGPrepareFailureNeverAdmitsQueue$",
+      "-count=1",
+      "-v",
+      "-timeout=1m"
+    ],
+    "rc": 1,
+    "expected_red": "failed Prepare outcome",
+    "business_red": true,
+    "elapsed_s": 2.1816244912333786,
+    "source_sha256": "1229b34164f700404bf24f8f5bc89fc62ef1c466fd773751245439e4bf1c2d4d"
+  },
+  {
+    "knife": "prepare-error",
+    "runtime": "go",
+    "restored": true,
+    "rc": 0
+  },
+  {
+    "knife": "sending-CAS",
+    "runtime": "go",
+    "source_file": "internal/store/external_send.go",
+    "target": "AND state='queued' AND attempt_token=''",
+    "replacement": "AND state IN ('queued','sending','external_sent')",
+    "replacements": 1,
+    "command": [
+      "go",
+      "test",
+      "./internal/store",
+      "-run",
+      "^TestExternalSendAtomicQueueRollbackAndOnePhysicalAttempt$",
+      "-count=1",
+      "-v",
+      "-timeout=1m"
+    ],
+    "rc": 1,
+    "expected_red": "sending must fence second API attempt",
+    "business_red": true,
+    "elapsed_s": 5.202944047283381,
+    "source_sha256": "cfdace330e7c8a2e83efb67f8f153d5a1544072c80dc15d688fd6d504e7b4f8d"
+  },
+  {
+    "knife": "sending-CAS",
+    "runtime": "go",
+    "restored": true,
+    "rc": 0
+  },
+  {
+    "knife": "signed-payload",
+    "runtime": "go",
+    "source_file": "cmd/workpulse/external_send.go",
+    "target": " || !externalsend.VerifyPayload(s.Key, *r, out.Text)",
+    "replacement": "",
+    "replacements": 1,
+    "command": [
+      "go",
+      "test",
+      "./cmd/workpulse",
+      "-run",
+      "^TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI$",
+      "-count=1",
+      "-v",
+      "-timeout=1m"
+    ],
+    "rc": 1,
+    "expected_red": "unsigned body submitted",
+    "business_red": true,
+    "elapsed_s": 5.292558130808175,
+    "source_sha256": "91a11ae6e96956145b0f27276bba43a91456622fd446a7ffa50876aeb0bf175a"
+  },
+  {
+    "knife": "signed-payload",
+    "runtime": "go",
+    "restored": true,
+    "rc": 0
+  },
+  {
+    "knife": "FULL-sync",
+    "runtime": "go",
+    "source_file": "internal/store/external_send.go",
+    "target": "PRAGMA synchronous=FULL",
+    "replacement": "PRAGMA synchronous=NORMAL",
+    "replacements": 1,
+    "command": [
+      "go",
+      "test",
+      "./internal/store",
+      "-run",
+      "^TestExternalSendCapacityPreservesOldAndFULLCommit$",
+      "-count=1",
+      "-v",
+      "-timeout=1m"
+    ],
+    "rc": 1,
+    "expected_red": "wantFULL(2)",
+    "business_red": true,
+    "elapsed_s": 5.227527915034443,
+    "source_sha256": "cfdace330e7c8a2e83efb67f8f153d5a1544072c80dc15d688fd6d504e7b4f8d"
+  },
+  {
+    "knife": "FULL-sync",
+    "runtime": "go",
+    "restored": true,
+    "rc": 0
+  },
+  {
+    "knife": "result-before-confirm",
+    "runtime": "go",
+    "source_file": "internal/store/external_send.go",
+    "target": "func (s *SQLite) CompleteExternalSend(ctx context.Context, job, attempt, msgID string, apiReturnedMS int64) error {",
+    "replacement": "func (s *SQLite) CompleteExternalSend(ctx context.Context, job, attempt, msgID string, apiReturnedMS int64) error {\n if true { return nil }",
+    "replacements": 1,
+    "command": [
+      "go",
+      "test",
+      "./internal/store",
+      "-run",
+      "^TestExternalSendNoOpUpdateIsNotPersistenceAndExpiryIsReadOnly$",
+      "-count=1",
+      "-v",
+      "-timeout=1m"
+    ],
+    "rc": 1,
+    "expected_red": "no-op write reported persisted",
+    "business_red": true,
+    "elapsed_s": 5.07276922557503,
+    "source_sha256": "cfdace330e7c8a2e83efb67f8f153d5a1544072c80dc15d688fd6d504e7b4f8d"
+  },
+  {
+    "knife": "result-before-confirm",
+    "runtime": "go",
+    "restored": true,
+    "rc": 0
+  },
+  {
+    "knife": "fact-credential",
+    "runtime": "go",
+    "source_file": "internal/m8/external_send.go",
+    "target": " || old.SenderCredential != r.CredentialHash",
+    "replacement": "",
+    "replacements": 1,
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "^TestExternalPGFactRepairRequiresExactImmutableBindings$",
+      "-count=1",
+      "-v",
+      "-timeout=1m"
+    ],
+    "rc": 1,
+    "expected_red": "mismatched PG fact confirmed unrelated B result",
+    "business_red": true,
+    "elapsed_s": 2.0085509908385575,
+    "source_sha256": "b3630bc7a59a1c06f4d4242f709bd6855f806a3c22d33c74c6d3bed63fc8ab04"
+  },
+  {
+    "knife": "fact-credential",
+    "runtime": "go",
+    "restored": true,
+    "rc": 0
+  },
+  {
+    "knife": "writer-generation",
+    "runtime": "310",
+    "source_file": "tools/sessionhelper/sessionhelper/outbound_recovery.py",
+    "target": "return generation==(self._writer_generation,self._writer_fd) and (not self._require_writer or self._writer_fd is not None)",
+    "replacement": "return True",
+    "replacements": 1,
+    "command": [
+      "/tmp/coder-real-py310-review-venv/bin/python3",
+      "-m",
+      "unittest",
+      "tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_writer_revocation_after_fence_prevents_any_body_write",
+      "-v"
+    ],
+    "rc": 1,
+    "expected_red": "AssertionError",
+    "business_red": true,
+    "elapsed_s": 0.15515414997935295,
+    "source_sha256": "c5ea8f0af0d88cff7a1570d1bfd8499c7706a70a802cfe9dc5622077664159dc"
+  },
+  {
+    "knife": "writer-generation",
+    "runtime": "312",
+    "source_file": "tools/sessionhelper/sessionhelper/outbound_recovery.py",
+    "target": "return generation==(self._writer_generation,self._writer_fd) and (not self._require_writer or self._writer_fd is not None)",
+    "replacement": "return True",
+    "replacements": 1,
+    "command": [
+      "/tmp/coder-0232-locked-venv/bin/python3",
+      "-m",
+      "unittest",
+      "tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_writer_revocation_after_fence_prevents_any_body_write",
+      "-v"
+    ],
+    "rc": 1,
+    "expected_red": "AssertionError",
+    "business_red": true,
+    "elapsed_s": 0.15824373811483383,
+    "source_sha256": "c5ea8f0af0d88cff7a1570d1bfd8499c7706a70a802cfe9dc5622077664159dc"
+  },
+  {
+    "knife": "writer-generation",
+    "runtime": "310",
+    "restored": true,
+    "rc": 0
+  },
+  {
+    "knife": "writer-generation",
+    "runtime": "312",
+    "restored": true,
+    "rc": 0
+  },
+  {
+    "knife": "receipt-nonce",
+    "runtime": "310",
+    "source_file": "tools/sessionhelper/sessionhelper/external_send.py",
+    "target": "pending = self.pending.get(nonce) if isinstance(nonce, str) else None",
+    "replacement": "pending = next(iter(self.pending.values()), None)",
+    "replacements": 1,
+    "command": [
+      "/tmp/coder-real-py310-review-venv/bin/python3",
+      "-m",
+      "unittest",
+      "tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_wrong_nonce_stale_ws_or_weak_success_never_confirm",
+      "-v"
+    ],
+    "rc": 1,
+    "expected_red": "TimeoutError not raised",
+    "business_red": true,
+    "elapsed_s": 0.11133942101150751,
+    "source_sha256": "4a4f77dfe044a73c7591fd1a8053c20ebf18ae6e1a9b468486eb1c2a0fb60675"
+  },
+  {
+    "knife": "receipt-nonce",
+    "runtime": "312",
+    "source_file": "tools/sessionhelper/sessionhelper/external_send.py",
+    "target": "pending = self.pending.get(nonce) if isinstance(nonce, str) else None",
+    "replacement": "pending = next(iter(self.pending.values()), None)",
+    "replacements": 1,
+    "command": [
+      "/tmp/coder-0232-locked-venv/bin/python3",
+      "-m",
+      "unittest",
+      "tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_wrong_nonce_stale_ws_or_weak_success_never_confirm",
+      "-v"
+    ],
+    "rc": 1,
+    "expected_red": "TimeoutError not raised",
+    "business_red": true,
+    "elapsed_s": 0.1235962538048625,
+    "source_sha256": "4a4f77dfe044a73c7591fd1a8053c20ebf18ae6e1a9b468486eb1c2a0fb60675"
+  },
+  {
+    "knife": "receipt-nonce",
+    "runtime": "310",
+    "restored": true,
+    "rc": 0
+  },
+  {
+    "knife": "receipt-nonce",
+    "runtime": "312",
+    "restored": true,
+    "rc": 0
+  },
+  {
+    "knife": "query-body",
+    "runtime": "310",
+    "source_file": "tools/sessionhelper/sessionhelper/external_send.py",
+    "target": "frame = envelope('workpulse#' + self.owner.authenticated_key_id, '', from_address,",
+    "replacement": "frame = envelope('workpulse#' + self.owner.authenticated_key_id, 'replayed body', from_address,",
+    "replacements": 1,
+    "command": [
+      "/tmp/coder-real-py310-review-venv/bin/python3",
+      "-m",
+      "unittest",
+      "tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_restart_and_reauthentication_status_only_has_control_frame",
+      "-v"
+    ],
+    "rc": 1,
+    "expected_red": "AssertionError",
+    "business_red": true,
+    "elapsed_s": 0.14494119817391038,
+    "source_sha256": "4a4f77dfe044a73c7591fd1a8053c20ebf18ae6e1a9b468486eb1c2a0fb60675"
+  },
+  {
+    "knife": "query-body",
+    "runtime": "312",
+    "source_file": "tools/sessionhelper/sessionhelper/external_send.py",
+    "target": "frame = envelope('workpulse#' + self.owner.authenticated_key_id, '', from_address,",
+    "replacement": "frame = envelope('workpulse#' + self.owner.authenticated_key_id, 'replayed body', from_address,",
+    "replacements": 1,
+    "command": [
+      "/tmp/coder-0232-locked-venv/bin/python3",
+      "-m",
+      "unittest",
+      "tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_restart_and_reauthentication_status_only_has_control_frame",
+      "-v"
+    ],
+    "rc": 1,
+    "expected_red": "AssertionError",
+    "business_red": true,
+    "elapsed_s": 0.14504725812003016,
+    "source_sha256": "4a4f77dfe044a73c7591fd1a8053c20ebf18ae6e1a9b468486eb1c2a0fb60675"
+  },
+  {
+    "knife": "query-body",
+    "runtime": "310",
+    "restored": true,
+    "rc": 0
+  },
+  {
+    "knife": "query-body",
+    "runtime": "312",
+    "restored": true,
+    "rc": 0
+  },
+  {
+    "knife": "rollback-isolation",
+    "runtime": "go",
+    "source_file": "internal/store/external_send.go",
+    "target": "error='external_result_rollback_isolated' WHERE direction='out' AND status IN ('queued','processing') AND EXISTS",
+    "replacement": "error='external_result_rollback_isolated' WHERE 0 AND direction='out' AND status IN ('queued','processing') AND EXISTS",
+    "replacements": 1,
+    "command": [
+      "go",
+      "test",
+      "./internal/store",
+      "-run",
+      "^TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts$",
+      "-count=1",
+      "-v",
+      "-timeout=1m"
+    ],
+    "rc": 1,
+    "expected_red": "rollback quarantine",
+    "business_red": true,
+    "elapsed_s": 5.505410164128989,
+    "source_sha256": "cfdace330e7c8a2e83efb67f8f153d5a1544072c80dc15d688fd6d504e7b4f8d"
+  },
+  {
+    "knife": "rollback-isolation",
+    "runtime": "go",
+    "restored": true,
+    "rc": 0
+  },
+  {
+    "knife": "total-capacity",
+    "runtime": "go",
+    "source_file": "internal/store/external_send.go",
+    "target": "if n >= limits.Total {",
+    "replacement": "if false {",
+    "replacements": 1,
+    "command": [
+      "go",
+      "test",
+      "./internal/store",
+      "-run",
+      "^TestExternalSendCapacityLimitsAreIndependentlyEnforced$",
+      "-count=1",
+      "-v",
+      "-timeout=1m"
+    ],
+    "rc": 1,
+    "expected_red": "independent global capacity protection missing",
+    "business_red": true,
+    "elapsed_s": 5.728652282152325,
+    "source_sha256": "cfdace330e7c8a2e83efb67f8f153d5a1544072c80dc15d688fd6d504e7b4f8d"
+  },
+  {
+    "knife": "total-capacity",
+    "runtime": "go",
+    "restored": true,
+    "rc": 0
+  },
+  {
+    "knife": "sender-capacity",
+    "runtime": "go",
+    "source_file": "internal/store/external_send.go",
+    "target": "if n >= limits.PerSender {",
+    "replacement": "if false {",
+    "replacements": 1,
+    "command": [
+      "go",
+      "test",
+      "./internal/store",
+      "-run",
+      "^TestExternalSendCapacityLimitsAreIndependentlyEnforced$",
+      "-count=1",
+      "-v",
+      "-timeout=1m"
+    ],
+    "rc": 1,
+    "expected_red": "independent sender capacity protection missing",
+    "business_red": true,
+    "elapsed_s": 5.768699598964304,
+    "source_sha256": "cfdace330e7c8a2e83efb67f8f153d5a1544072c80dc15d688fd6d504e7b4f8d"
+  },
+  {
+    "knife": "sender-capacity",
+    "runtime": "go",
+    "restored": true,
+    "rc": 0
+  },
+  {
+    "knife": "pending-capacity",
+    "runtime": "go",
+    "source_file": "internal/store/external_send.go",
+    "target": "if n >= limits.Pending {",
+    "replacement": "if false {",
+    "replacements": 1,
+    "command": [
+      "go",
+      "test",
+      "./internal/store",
+      "-run",
+      "^TestExternalSendCapacityLimitsAreIndependentlyEnforced$",
+      "-count=1",
+      "-v",
+      "-timeout=1m"
+    ],
+    "rc": 1,
+    "expected_red": "independent pending capacity protection missing",
+    "business_red": true,
+    "elapsed_s": 6.01956967683509,
+    "source_sha256": "cfdace330e7c8a2e83efb67f8f153d5a1544072c80dc15d688fd6d504e7b4f8d"
+  },
+  {
+    "knife": "pending-capacity",
+    "runtime": "go",
+    "restored": true,
+    "rc": 0
+  },
+  {
+    "knife": "permanent-tombstone",
+    "runtime": "go",
+    "source_file": "internal/store/external_send.go",
+    "target": "INSERT INTO external_send_tombstone(key_hash,state) VALUES(?,?)",
+    "replacement": "SELECT ?,?",
+    "replacements": 1,
+    "command": [
+      "go",
+      "test",
+      "./internal/store",
+      "-run",
+      "^TestExternalSendUnknownSurvivesRestartAndPermanentTombstone$",
+      "-count=1",
+      "-v",
+      "-timeout=1m"
+    ],
+    "rc": 1,
+    "expected_red": "tombstone query",
+    "business_red": true,
+    "elapsed_s": 5.393963573034853,
+    "source_sha256": "cfdace330e7c8a2e83efb67f8f153d5a1544072c80dc15d688fd6d504e7b4f8d"
+  },
+  {
+    "knife": "permanent-tombstone",
+    "runtime": "go",
+    "restored": true,
+    "rc": 0
+  },
+  {
+    "knife": "legacy-five-columns",
+    "runtime": "310",
+    "source_file": "tools/sessionhelper/sessionhelper/outbound_queue.py",
+    "target": "sender_address TEXT NOT NULL, digest TEXT NOT NULL, created REAL NOT NULL);",
+    "replacement": "sender_address TEXT NOT NULL, digest TEXT NOT NULL, created REAL NOT NULL, extra TEXT NOT NULL DEFAULT '');",
+    "replacements": 1,
+    "command": [
+      "/tmp/coder-real-py310-review-venv/bin/python3",
+      "-m",
+      "unittest",
+      "tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_five_column_old_writer_survives_new_companion_schema",
+      "-v"
+    ],
+    "rc": 1,
+    "expected_red": "AssertionError",
+    "business_red": true,
+    "elapsed_s": 0.12437837710604072,
+    "source_sha256": "c9d4695ca76770e7b6d7ed8bb086bee381acb4054e9a112036a8f3a11caaec68"
+  },
+  {
+    "knife": "legacy-five-columns",
+    "runtime": "312",
+    "source_file": "tools/sessionhelper/sessionhelper/outbound_queue.py",
+    "target": "sender_address TEXT NOT NULL, digest TEXT NOT NULL, created REAL NOT NULL);",
+    "replacement": "sender_address TEXT NOT NULL, digest TEXT NOT NULL, created REAL NOT NULL, extra TEXT NOT NULL DEFAULT '');",
+    "replacements": 1,
+    "command": [
+      "/tmp/coder-0232-locked-venv/bin/python3",
+      "-m",
+      "unittest",
+      "tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_five_column_old_writer_survives_new_companion_schema",
+      "-v"
+    ],
+    "rc": 1,
+    "expected_red": "AssertionError",
+    "business_red": true,
+    "elapsed_s": 0.1323721157386899,
+    "source_sha256": "c9d4695ca76770e7b6d7ed8bb086bee381acb4054e9a112036a8f3a11caaec68"
+  },
+  {
+    "knife": "legacy-five-columns",
+    "runtime": "310",
+    "restored": true,
+    "rc": 0
+  },
+  {
+    "knife": "legacy-five-columns",
+    "runtime": "312",
+    "restored": true,
+    "rc": 0
+  }
+]

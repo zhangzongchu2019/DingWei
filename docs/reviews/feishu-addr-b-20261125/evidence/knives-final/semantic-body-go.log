@@ -1,0 +1,6 @@
+=== RUN   TestServerSemanticBindingCannotTrustClientTag
+    config_test.go:42: same client tag hid changed body <nil>
+--- FAIL: TestServerSemanticBindingCannotTrustClientTag (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/externalsend	0.001s
+FAIL

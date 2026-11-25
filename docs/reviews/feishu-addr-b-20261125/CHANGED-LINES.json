@@ -1,0 +1,305 @@
+{
+  "base": "5c64fdb5a602bef8fd6b9e1af605bedf5c3c43c7",
+  "source": "8ab7a68ecd9483fbe5e079b8336af096dd1f5fc1",
+  "files_with_deletions": {
+    "cmd/workpulse/main.go": {
+      "removed": [
+        "\t\trunOutboundLoopGuarded(workCtx, logger, outbound, feishuGateway, 200*time.Millisecond, &claims, fr1)",
+        "func runOutboundLoopGuarded(ctx context.Context, logger *slog.Logger, outbound bus.Queue, gateway feishu.Gateway, idle time.Duration, claims *lifecycle.Group, fr1 *feishureply.Controller) {"
+      ],
+      "added": [
+        "\tif err := configureExternalSend(ctx, prefixHub, newplatOn); err != nil {",
+        "\t\treturn err",
+        "\t}",
+        "\tprefixHub.StartExternalSendMaintenance()",
+        "\t\trunOutboundLoopGuarded(workCtx, logger, outbound, feishuGateway, 200*time.Millisecond, &claims, fr1, prefixHub.ExternalSends)",
+        "func runOutboundLoopGuarded(ctx context.Context, logger *slog.Logger, outbound bus.Queue, gateway feishu.Gateway, idle time.Duration, claims *lifecycle.Group, fr1 *feishureply.Controller, external ...*m8.ExternalSendService) {",
+        "\t\t\t\tif len(external) > 0 && runExternalSendJob(ctx, logger, outbound, gateway, fr1, external[0], msg) {",
+        "\t\t\t\t\treturn true",
+        "\t\t\t\t}"
+      ]
+    },
+    "deploy/test_build_entrypoints.py": {
+      "removed": [
+        "        self.assertEqual(len(files), 99)  # base94 + R60-III two tool suites + R60-I outbound recovery + r64a asyncio compat + r64a REWORK-2 writer lifecycle; retain all deletion checks."
+      ],
+      "added": [
+        "        self.assertEqual(len(files), 100)  # + B external-result suite; base94 + R60-III two tool suites + R60-I outbound recovery + r64a asyncio compat + r64a REWORK-2 writer lifecycle; retain all deletion checks."
+      ]
+    },
+    "internal/m8/hub.go": {
+      "removed": [
+        "\terr = h.Outbound.Enqueue(ctx, outMessage)"
+      ],
+      "added": [
+        "\tExternalSends           *ExternalSendService",
+        "\texternalMaintenanceOnce sync.Once",
+        "",
+        "\texternalSendReady    bool",
+        "\texternalSendRequired bool",
+        "\texternalWaiters      int",
+        "\texternalQuerySecond  int64",
+        "\texternalQueryCount   int",
+        "",
+        "\t\tif _, requested := env.Meta[externalSendCapability]; requested {",
+        "\t\t\tif err := decodeExternalSendNumbers(data, &env); err != nil {",
+        "\t\t\t\t_ = c.write(r.Context(), errorEnvelope(keyID, sessionName, env.ID, \"external_confirmation_invalid\"))",
+        "\t\t\t\tcontinue",
+        "\t\t\t}",
+        "\t\t}",
+        "\t\tif h.handleExternalSend(r.Context(), c, env) {",
+        "\t\t\tcontinue",
+        "\t\t}",
+        "\th.writeExternalSendCapability(c, env)",
+        "\tif handled, externalErr := h.commitExternalSend(ctx, outMessage, to.OpenID); handled {",
+        "\t\terr = externalErr",
+        "\t} else {",
+        "\t\terr = h.Outbound.Enqueue(ctx, outMessage)",
+        "\t}"
+      ]
+    },
+    "internal/store/r63_integrated_migration_inventory_test.go": {
+      "removed": [
+        "// 同时保留飞书 A 的 0083 与未知投递的 0084，不挪号、不漏项。",
+        "\tif len(entries) != 83 {",
+        "\t\tt.Fatalf(\"r63 application migrations=%d want83 (r63 81 + FR1 0083 + unknown 0084)\", len(entries))",
+        "\ttail := []string{\"0078_hub_failure_notice_outbox.sql\", \"0079_hub_failure_notice_view_projection.sql\", \"0080_hub_failure_notice_sender_route.sql\", \"0081_n6_sender_identity.sql\", \"0082_c5_delivery_archive.sql\", \"0083_feishu_reply_route_refs.sql\", \"0084_unknown_delivery_operations.sql\"}"
+      ],
+      "added": [
+        "// 保留飞书 A 的 0083、未知投递的 0084，追加 B 的 0085，不挪号、不漏项。",
+        "\tif len(entries) != 84 {",
+        "\t\tt.Fatalf(\"r63 application migrations=%d want84 (r63 81 + FR1 0083 + unknown 0084 + external result 0085)\", len(entries))",
+        "\ttail := []string{\"0078_hub_failure_notice_outbox.sql\", \"0079_hub_failure_notice_view_projection.sql\", \"0080_hub_failure_notice_sender_route.sql\", \"0081_n6_sender_identity.sql\", \"0082_c5_delivery_archive.sql\", \"0083_feishu_reply_route_refs.sql\", \"0084_unknown_delivery_operations.sql\", \"0085_external_send_result.sql\"}"
+      ]
+    },
+    "internal/version/helper_0233_test.go": {
+      "removed": [
+        "// 除经授权的两个测试文件外，helper 每个 blob 均须保持发布锚原字节。",
+        "\tfor _, p := range strings.Split(string(git(\"ls-files\", \"-z\", \"--cached\", \"--others\", \"--exclude-standard\", \"--\", \"tools/sessionhelper\")), \"\\x00\") {",
+        "\t\tif p == \"\" || exempt[p] {",
+        "\t\tactual[p] = true",
+        "\t\twant, ok := expected[p]",
+        "\t\tif !ok {",
+        "\t\t\tt.Fatalf(\"unexpected helper product path %s\", p)",
+        "\t\tif _, err := os.Lstat(filepath.Join(\"../..\", p)); err != nil {",
+        "\t\t\tt.Fatalf(\"missing helper product path %s: %v\", p, err)",
+        "\t\tgot := strings.TrimSpace(string(git(\"hash-object\", \"--no-filters\", p)))",
+        "\t\tif got != want {",
+        "\t\t\tt.Fatalf(\"helper product blob drift %s: got=%s want=%s\", p, got, want)"
+      ],
+      "added": [
+        "// r64c 的 Hub-only 承诺固定审计不可变交件锚；B 经授权改 helper，",
+        "// 不把历史冻结约束误施于新产品。当前 B 路径范围另有审计，不能环境跳过。",
+        "\tconst frozen = \"5c64fdb5a602bef8fd6b9e1af605bedf5c3c43c7\"",
+        "\tfor _, line := range strings.Split(string(git(\"ls-tree\", \"-rz\", frozen, \"--\", \"tools/sessionhelper\")), \"\\x00\") {",
+        "\t\tif line == \"\" {",
+        "\t\tparts := strings.SplitN(line, \"\\t\", 2)",
+        "\t\tif len(parts) != 2 {",
+        "\t\t\tt.Fatal(\"malformed frozen helper tree\")",
+        "\t\tp := parts[1]",
+        "\t\tif exempt[p] {",
+        "\t\t\tcontinue",
+        "\t\t}",
+        "\t\tfields := strings.Fields(parts[0])",
+        "\t\tif len(fields) != 3 || fields[1] != \"blob\" {",
+        "\t\t\tt.Fatal(\"unexpected frozen helper object\")",
+        "\t\tactual[p] = true",
+        "\t\twant, ok := expected[p]",
+        "\t\tif !ok || fields[2] != want {",
+        "\t\t\tt.Fatalf(\"r64c immutable helper product drift %s\", p)",
+        "",
+        "",
+        "// B may change only the reviewed external-result implementation and its formal",
+        "// tests. Every other helper blob (including all driver/lifecycle code outside",
+        "// these modules and requirements-runtime.lock) must remain at the r64c anchor.",
+        "func TestExternalHelperPathsAndLockRemainBounded(t *testing.T) {",
+        "\tconst baseline = \"5c64fdb5a602bef8fd6b9e1af605bedf5c3c43c7\"",
+        "\tallowed := map[string]bool{}",
+        "\tfor _, p := range []string{",
+        "\t\t\"sessionhelper/app.py\", \"sessionhelper/outbound_queue.py\", \"sessionhelper/outbound_recovery.py\", \"sessionhelper/outbound_receipt.py\", \"sessionhelper/send_dingwei.py\", \"sessionhelper/external_send.py\",",
+        "\t\t\"tests/test_external_send_results.py\", \"tests/test_outbound_queue.py\",",
+        "\t} {",
+        "\t\tallowed[\"tools/sessionhelper/\"+p] = true",
+        "\t}",
+        "\tgit := func(args ...string) []byte {",
+        "\t\tt.Helper()",
+        "\t\tc := exec.Command(\"git\", args...)",
+        "\t\tc.Dir = \"../..\"",
+        "\t\tb, e := c.CombinedOutput()",
+        "\t\tif e != nil {",
+        "\t\t\tt.Fatalf(\"helper scope git failed: %v\", e)",
+        "\t\t}",
+        "\t\treturn b",
+        "\t}",
+        "\texpected := map[string]string{}",
+        "\tfor _, line := range strings.Split(string(git(\"ls-tree\", \"-rz\", baseline, \"--\", \"tools/sessionhelper\")), \"\\x00\") {",
+        "\t\tif line == \"\" {",
+        "\t\t\tcontinue",
+        "\t\t}",
+        "\t\tparts := strings.SplitN(line, \"\\t\", 2)",
+        "\t\tif len(parts) != 2 {",
+        "\t\t\tt.Fatal(\"malformed helper baseline\")",
+        "\t\t}",
+        "\t\tfields := strings.Fields(parts[0])",
+        "\t\tif len(fields) != 3 {",
+        "\t\t\tt.Fatal(\"malformed helper blob\")",
+        "\t\t}",
+        "\t\texpected[parts[1]] = fields[2]",
+        "\t}",
+        "\tseen := map[string]bool{}",
+        "\tfor _, p := range strings.Split(string(git(\"ls-files\", \"-z\", \"--cached\", \"--others\", \"--exclude-standard\", \"--\", \"tools/sessionhelper\")), \"\\x00\") {",
+        "\t\tif p == \"\" {",
+        "\t\t\tcontinue",
+        "\t\t}",
+        "\t\tseen[p] = true",
+        "\t\tif _, e := os.Lstat(filepath.Join(\"../..\", p)); e != nil {",
+        "\t\t\tt.Fatalf(\"missing B helper path %s\", p)",
+        "\t\t}",
+        "\t\tif allowed[p] {",
+        "\t\t\tcontinue",
+        "\t\t}",
+        "\t\twant, ok := expected[p]",
+        "\t\tif !ok {",
+        "\t\t\tt.Fatalf(\"unexpected helper path %s\", p)",
+        "\t\t}",
+        "\t\tif strings.TrimSpace(string(git(\"hash-object\", \"--no-filters\", p))) != want {",
+        "\t\t\tt.Fatalf(\"out-of-scope helper blob changed %s\", p)",
+        "\t\t}",
+        "\t}",
+        "\tfor p := range expected {",
+        "\t\tif !seen[p] {",
+        "\t\t\tt.Fatalf(\"removed helper path %s\", p)",
+        "\t\t}",
+        "\t}",
+        "}"
+      ]
+    },
+    "tools/sessionhelper/sessionhelper/app.py": {
+      "removed": [
+        "            retention=self.cfg.outbound_caller_retention_seconds)"
+      ],
+      "added": [
+        "            retention=self.cfg.outbound_caller_retention_seconds,require_writer=True)"
+      ]
+    },
+    "tools/sessionhelper/sessionhelper/outbound_receipt.py": {
+      "removed": [
+        "        return {'outbound_receipt_v1': True, 'outbound_receipt_cap_nonce': self.cap_nonce}"
+      ],
+      "added": [
+        "from .external_send import ExternalSendBroker",
+        "        self.external = ExternalSendBroker(self)",
+        "        return {'outbound_receipt_v1': True, 'outbound_receipt_cap_nonce': self.cap_nonce,",
+        "                **self.external.prepare(ws, self.cap_nonce)}",
+        "        if self.external.receive(ws, env): return True",
+        "        self.external.abort(ws)"
+      ]
+    },
+    "tools/sessionhelper/sessionhelper/outbound_recovery.py": {
+      "removed": [
+        "    def __init__(self, path, broker, source_address, refresh=None, *, retention=None):",
+        "            except (sqlite3.Error,OSError):",
+        "        if self.broker.connection is not ws or self.external_source()!=source:",
+        "        frame=envelope(to,body,source,dict(meta))"
+      ],
+      "added": [
+        "    def __init__(self, path, broker, source_address, refresh=None, *, retention=None, require_writer=False):",
+        "        self._require_writer=require_writer",
+        "                external=getattr(self.broker,'external',None)",
+        "                if external is not None and external.ready(self.broker.connection):",
+        "                    fence=await asyncio.to_thread(self.queue.external_fence,request_id,self.external_source())",
+        "                    if fence is not None:return await self.query_external(request_id,fence)",
+        "            except (QueueCommitUnknown,QueueRejected,sqlite3.Error,OSError):",
+        "    def _external_generation_valid(self,generation):",
+        "        return generation==(self._writer_generation,self._writer_fd) and (not self._require_writer or self._writer_fd is not None)",
+        "",
+        "        generation=(self._writer_generation,self._writer_fd)",
+        "        if not self._external_generation_valid(generation):raise QueueRejected('external_transport_unavailable',True)",
+        "        external=getattr(self.broker,'external',None)",
+        "        if self._require_writer and external is not None:",
+        "            await external.wait_capability(ws)",
+        "            if not self._external_generation_valid(generation) or self.broker.connection is not ws:",
+        "                raise QueueRejected('external_transport_unavailable',True)",
+        "        external=getattr(self.broker,'external',None)",
+        "        if not self._external_generation_valid(generation):return outcome",
+        "        if external is not None and external.ready(ws):",
+        "            if not fresh:",
+        "                fence=await asyncio.to_thread(self.queue.external_fence,request_id,source)",
+        "                return await self.query_external(request_id,fence)",
+        "            sender=external.sender_id",
+        "            outcome=await asyncio.to_thread(self.queue.record_external_result,request_id,source,sender)",
+        "            fence=await asyncio.to_thread(self.queue.external_fence,request_id,source)",
+        "            if not self._external_generation_valid(generation) or ws is not self.broker.connection or source!=self.external_source() or sender!=external.sender_id:return outcome",
+        "            try:",
+        "                result=await external.request(ws,fence['source_id'],fence['digest'],source,to=to,body=body,meta=dict(meta or {}))",
+        "                if not self._external_generation_valid(generation) or ws is not self.broker.connection or sender!=external.sender_id or source!=self.external_source():return outcome",
+        "                return await asyncio.to_thread(self.queue.record_external_result,request_id,source,sender,result)",
+        "            except Exception:",
+        "                return outcome  # A failed confirmation cannot license another body.",
+        "        if not self._external_generation_valid(generation) or self.broker.connection is not ws or self.external_source()!=source:",
+        "        metadata=dict(meta)",
+        "        if external is not None and external.connection is ws:",
+        "            # A late capability response must not reopen a legacy send on a",
+        "            # B-capable Hub. Old Hubs ignore this false transport marker.",
+        "            metadata['external_send_receipt_v1']=False",
+        "        frame=envelope(to,body,source,metadata)",
+        "    async def query_external(self,request_id,fence):",
+        "        generation=(self._writer_generation,self._writer_fd)",
+        "        ws=self.broker.connection",
+        "        source=self.external_source()",
+        "        external=getattr(self.broker,'external',None)",
+        "        if not self._external_generation_valid(generation) or fence is None or external is None or not external.ready(ws):",
+        "            return await asyncio.to_thread(self.queue.status,request_id,sender_address=source)",
+        "        sender=external.sender_id",
+        "        cached=await asyncio.to_thread(self.queue.read_external_result,request_id,source,sender)",
+        "        outcome=cached or self.queue.external_outcome(fence)",
+        "        if outcome.get('phase') in ('external_sent','rejected'):return outcome",
+        "        try:",
+        "            if not self._external_generation_valid(generation):return outcome",
+        "            result=await external.request(ws,fence['source_id'],fence['digest'],source,timeout=2)",
+        "            if not self._external_generation_valid(generation) or ws is not self.broker.connection or sender!=external.sender_id or source!=self.external_source():return outcome",
+        "            # A query rejection is not evidence that the old business send failed.",
+        "            # An old, unbound fence may be bound only by a durable matching Hub fact.",
+        "            if result.get('state')=='rejected':return outcome",
+        "            if cached is None and result.get('durable') is not True:",
+        "                if result.get('reason') in ('external_result_expired','external_result_unavailable'):outcome['reason']=result['reason']",
+        "                return outcome",
+        "            return await asyncio.to_thread(self.queue.record_external_result,request_id,source,sender,result)",
+        "        except Exception:",
+        "            return outcome",
+        ""
+      ]
+    },
+    "tools/sessionhelper/sessionhelper/send_dingwei.py": {
+      "removed": [
+        "        valid=((out.get('phase'),out.get('accepted_by')) in (('local_queued','local_helper'),('hub_durable_queued','hub'))"
+      ],
+      "added": [
+        "def valid_external_message_id(value):",
+        "    # This file is also installed as standalone send.py: only stdlib imports.",
+        "    import unicodedata",
+        "    if not isinstance(value,str):return False",
+        "    try:size=len(value.encode('utf-8'))",
+        "    except UnicodeError:return False",
+        "    return 0<size<=256 and not any(unicodedata.category(c)=='Cc' for c in value)",
+        "",
+        "",
+        "        valid=((out.get('phase'),out.get('accepted_by')) in (('local_queued','local_helper'),('hub_durable_queued','hub'),('external_sent','feishu_api'))",
+        "        if valid and out['accepted_by']=='feishu_api':",
+        "            valid=(out.get('confirmation')=='api_accepted' and out.get('reason')=='external_api_accepted' and valid_external_message_id(out.get('external_message_id')))"
+      ]
+    },
+    "tools/sessionhelper/tests/test_outbound_queue.py": {
+      "removed": [
+        "        self.assertEqual(self.frames[0]['meta'],meta)"
+      ],
+      "added": [
+        "        # B adds only a false transport marker on unnegotiated one-shot",
+        "        # fallback. Keep the original exact business-meta assertion.",
+        "        wire_meta=dict(self.frames[0]['meta'])",
+        "        self.assertIs(wire_meta.pop('external_send_receipt_v1'),False)",
+        "        self.assertEqual(wire_meta,meta)"
+      ]
+    }
+  }
+}

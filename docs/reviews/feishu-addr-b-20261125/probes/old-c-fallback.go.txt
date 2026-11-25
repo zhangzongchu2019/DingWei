@@ -1,0 +1,14 @@
+package m8
+import("context";"strings";"testing";"time";"github.com/zhangzongchu2019/dingwei/internal/bus";"github.com/zhangzongchu2019/dingwei/internal/model";"github.com/zhangzongchu2019/dingwei/internal/store")
+func TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot(t *testing.T){
+ e:=newAgentEnv(t);bindFeishuForAgentEnv(t,e,"ou_alice");db:=e.hub.Repo.(*store.SQLite);queue:=bus.NewDBQueue(db,model.DirectionOut);e.hub.Outbound=queue;e.hub.RegisterBot("devplatform","UnifiedRobot")
+ w:=subWire(t,e);id:=strings.Repeat("a",32)
+ w.send(model.Envelope{ID:id,From:"opus50ts#enrolled",To:"ou_alice#u_zzc#UnifiedRobot",Body:"legacy-B-fallback-compatible",Meta:map[string]any{"external_send_receipt_v1":false,"ipc_body_amr_v1":true}})
+ ctx,cancel:=context.WithTimeout(context.Background(),3*time.Second);defer cancel()
+ for ctx.Err()==nil{
+  msg,err:=queue.Dequeue(ctx);if err!=nil{t.Fatal(err)}
+  if msg!=nil{if msg.ID!=id||msg.Direction!=model.DirectionOut||!strings.Contains(msg.Content,"legacy-B-fallback-compatible"){t.Fatal("frozen C changed legacy fallback intent")};t.Log("FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked");return}
+  time.Sleep(time.Millisecond)
+ }
+ t.Fatal("new false fallback marker broke frozen old C queue")
+}

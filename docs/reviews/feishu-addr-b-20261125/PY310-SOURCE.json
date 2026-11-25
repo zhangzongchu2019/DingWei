@@ -1,0 +1,14 @@
+{
+  "provider": "Astral python-build-standalone, uv python install 3.10",
+  "uv_version": "0.13.9",
+  "download_url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20261009/cpython-3.10.22%2B20261009-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+  "executable": "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/bin/python3.10",
+  "executable_sha256": "473dd9c9a03e0b41ba35f986afd9bb13162d7ac7aa5d44d4dfdf75a2e19c9989",
+  "venv": "/tmp/coder-real-py310-review-venv",
+  "requirements_lock_sha256": "5ef8d5815239c3e165ae6ede14559fb545cce4f59cc144f49e20d8162453d2a0",
+  "install": "--require-hashes --only-binary=:all:; product lock unchanged",
+  "earlier_source_attempt": "https://www.python.org/ftp/python/3.10.16/Python-3.10.16.tgz",
+  "earlier_tar_sha256": "f2e22ed965a93cfeb642378ed6e6cdbc127682664b24123679f3d013fafe9cd0",
+  "earlier_build_limit": "missing zlib/sqlite3 dev headers; no system installation or sudo; not used for outbound acceptance",
+  "historical_source_coordinate": "a19d4c2d57e8103df597ada5fbf20db3dfb70c59:docs/reviews/r64a-helper-py310-review-20261123/evidence/RUNTIME-SOURCE.json"
+}

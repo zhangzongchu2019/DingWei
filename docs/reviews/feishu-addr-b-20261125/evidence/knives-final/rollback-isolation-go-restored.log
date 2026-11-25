@@ -1,0 +1,8 @@
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.43s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.22s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.21s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/store	0.435s

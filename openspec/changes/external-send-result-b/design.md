@@ -10,3 +10,5 @@
 ## 实施入口
 
 仓储 internal/store/external_send.go、协议 internal/m8/external_send.go、物理出口 cmd/workpulse/external_send.go、helper sessionhelper/external_send.py 与 outbound_recovery.py。队列前preparing与队列内queued分开；B结果FULL同步提交后才允许API成功回执；CAS提交不明仅把本token转unknown，不能触发Send。查询可按同job/intent/actor/credential/scope及双HMAC修复精确PG既有事实，不执行任何业务Route/Enqueue/Send。运维口径见docs/runbooks/FEISHU-EXTERNAL-RESULT-B.md；独立复核与真实外发/三席升级尚待另令。
+
+普通send未协商回退时保留全部业务meta，只加external_send_receipt_v1:false传输标记，防迟到能力帧下的无栅栏降级；新Hub关B/旧C均已实跑接受该旧路径且不新确认。自动回程/镜像/producer/控制帧不被B截获。地址守卫使用legacy实际parser范围，不能因trim或Unicode别名落回旧队列。

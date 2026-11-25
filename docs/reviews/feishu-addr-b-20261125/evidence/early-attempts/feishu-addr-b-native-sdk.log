@@ -1,0 +1,24 @@
+=== RUN   TestExternalPinnedSDKRetriesOnlyKnownPreAcceptancePaths
+=== RUN   TestExternalPinnedSDKRetriesOnlyKnownPreAcceptancePaths/normal
+2026/11/25 08:03:53 [Info] [client ready]
+2026/11/25 08:03:53 [Info] [client ready]
+    external_result_sdk_test.go:78: pinned SDK mode=normal HTTP attempts=1 independent accepted=1
+=== RUN   TestExternalPinnedSDKRetriesOnlyKnownPreAcceptancePaths/token_invalid
+2026/11/25 08:03:53 [Info] [client ready]
+2026/11/25 08:03:53 [Info] [client ready]
+    external_result_sdk_test.go:78: pinned SDK mode=token_invalid HTTP attempts=2 independent accepted=1
+=== RUN   TestExternalPinnedSDKRetriesOnlyKnownPreAcceptancePaths/dial
+2026/11/25 08:03:53 [Info] [client ready]
+2026/11/25 08:03:53 [Info] [client ready]
+    external_result_sdk_test.go:78: pinned SDK mode=dial HTTP attempts=2 independent accepted=0
+=== RUN   TestExternalPinnedSDKRetriesOnlyKnownPreAcceptancePaths/response_lost
+2026/11/25 08:03:53 [Info] [client ready]
+2026/11/25 08:03:53 [Info] [client ready]
+    external_result_sdk_test.go:78: pinned SDK mode=response_lost HTTP attempts=1 independent accepted=1
+--- PASS: TestExternalPinnedSDKRetriesOnlyKnownPreAcceptancePaths (0.00s)
+    --- PASS: TestExternalPinnedSDKRetriesOnlyKnownPreAcceptancePaths/normal (0.00s)
+    --- PASS: TestExternalPinnedSDKRetriesOnlyKnownPreAcceptancePaths/token_invalid (0.00s)
+    --- PASS: TestExternalPinnedSDKRetriesOnlyKnownPreAcceptancePaths/dial (0.00s)
+    --- PASS: TestExternalPinnedSDKRetriesOnlyKnownPreAcceptancePaths/response_lost (0.00s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/feishu	0.007s

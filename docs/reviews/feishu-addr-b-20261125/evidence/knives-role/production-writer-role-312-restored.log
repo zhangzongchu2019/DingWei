@@ -1,0 +1,6 @@
+test_production_app_wires_writer_requirement_without_test_environment_switch (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_production_app_wires_writer_requirement_without_test_environment_switch) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.110s
+
+OK

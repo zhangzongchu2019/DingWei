@@ -1,0 +1,23 @@
+test_production_app_wires_writer_requirement_without_test_environment_switch (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest) ... Executing <Task pending name='Task-1' coro=<IsolatedAsyncioTestCase._asyncioLoopRunner() running at /tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/unittest/async_case.py:101> wait_for=<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/asyncio/futures.py:385, Task.task_wakeup()] created at /tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/asyncio/base_events.py:429> created at /tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/unittest/async_case.py:117> took 0.119 seconds
+FAIL
+
+======================================================================
+FAIL: test_production_app_wires_writer_requirement_without_test_environment_switch (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/unittest/async_case.py", line 64, in _callTestMethod
+    self._callMaybeAsync(method)
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/unittest/async_case.py", line 87, in _callMaybeAsync
+    return self._asyncioTestLoop.run_until_complete(fut)
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/asyncio/base_events.py", line 649, in run_until_complete
+    return future.result()
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/unittest/async_case.py", line 101, in _asyncioLoopRunner
+    ret = await awaitable
+  File "/tmp/wt-feishu-b-knives-20261125/tools/sessionhelper/tests/test_external_send_results.py", line 259, in test_production_app_wires_writer_requirement_without_test_environment_switch
+    self.assertIs(seen.get('require_writer'),True)
+AssertionError: False is not True
+
+----------------------------------------------------------------------
+Ran 1 test in 0.153s
+
+FAILED (failures=1)

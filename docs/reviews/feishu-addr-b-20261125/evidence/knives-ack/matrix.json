@@ -1,0 +1,31 @@
+[
+  {
+    "knife": "API-result-before-ACK",
+    "runtime": "go",
+    "source_file": "cmd/workpulse/external_send.go",
+    "target": "stored = completeExternalFact(s, r, id, apiMS) == nil",
+    "replacement": "ack()\n stored = completeExternalFact(s, r, id, apiMS) == nil",
+    "replacements": 1,
+    "command": [
+      "go",
+      "test",
+      "./cmd/workpulse",
+      "-run",
+      "^TestExternalWorkerPersistsActualAPIIDBeforeAckAndNeverResends$",
+      "-count=1",
+      "-v",
+      "-timeout=1m"
+    ],
+    "rc": 1,
+    "expected_red": "Ack preceded durable native API result",
+    "business_red": true,
+    "elapsed_s": 4.993505970109254,
+    "source_sha256": "91a11ae6e96956145b0f27276bba43a91456622fd446a7ffa50876aeb0bf175a"
+  },
+  {
+    "knife": "API-result-before-ACK",
+    "runtime": "go",
+    "restored": true,
+    "rc": 0
+  }
+]

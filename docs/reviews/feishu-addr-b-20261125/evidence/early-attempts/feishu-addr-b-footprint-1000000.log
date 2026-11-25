@@ -1,0 +1,10 @@
+goos: linux
+goarch: amd64
+pkg: github.com/zhangzongchu2019/dingwei/internal/store
+cpu: AMD EPYC 9754 128-Core Processor
+BenchmarkExternalTombstoneFootprint-2   	 1000000	     23033 ns/op	        57.11 bytes/tombstone
+--- BENCH: BenchmarkExternalTombstoneFootprint-2
+    external_send_footprint_test.go:98: entries=1 logical=45B table=4096B sqlite=3.46.0 method=dbstat exact table pages; no plaintext identities
+    external_send_footprint_test.go:98: entries=1000000 logical=45000000B table=57106432B sqlite=3.46.0 method=dbstat exact table pages; no plaintext identities
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/store	23.711s

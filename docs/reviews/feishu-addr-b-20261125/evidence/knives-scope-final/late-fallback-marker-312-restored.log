@@ -1,0 +1,6 @@
+test_legacy_unbound_unknown_is_not_bound_by_missing_hub_result (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_legacy_unbound_unknown_is_not_bound_by_missing_hub_result) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.045s
+
+OK

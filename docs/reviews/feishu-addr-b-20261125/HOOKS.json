@@ -1,0 +1,2297 @@
+{
+  "source": "8ab7a68ecd9483fbe5e079b8336af096dd1f5fc1",
+  "files": {
+    "cmd/workpulse/external_send.go": [
+      {
+        "line": 18,
+        "declaration": "func configureExternalSend(ctx context.Context, h *m8.Hub, newplat bool) error {"
+      },
+      {
+        "line": 38,
+        "declaration": "func completeExternalFact(s *m8.ExternalSendService, r *externalsend.Record, id string, apiMS int64) error {"
+      },
+      {
+        "line": 63,
+        "declaration": "func runExternalSendJob(ctx context.Context, logger *slog.Logger, q bus.Queue, gateway feishu.Gateway, fr1 *feishureply.Controller, s *m8.ExternalSendService, msg *model.Message) (managed bool) {"
+      }
+    ],
+    "cmd/workpulse/main.go": [
+      {
+        "line": 61,
+        "declaration": "func main() {"
+      },
+      {
+        "line": 72,
+        "declaration": "func execute(args []string, out io.Writer, logger *slog.Logger, runServer func(*slog.Logger) error) error {"
+      },
+      {
+        "line": 108,
+        "declaration": "func configureAdminFileBrowser(adm *admin.Server, logger *slog.Logger, issuerURL, publicURL, issuerToken, auditToken string) {"
+      },
+      {
+        "line": 129,
+        "declaration": "func run(logger *slog.Logger) error {"
+      },
+      {
+        "line": 751,
+        "declaration": "func sessionHistoryEnabledFromEnv(value string) bool { return value == \"1\" }"
+      },
+      {
+        "line": 753,
+        "declaration": "func openSessionHistoryForRun(dataDir string, enabled bool, logger *slog.Logger, now time.Time) (*store.SessionHistory, error) {"
+      },
+      {
+        "line": 782,
+        "declaration": "func workpulseEffectiveConfig() []config.Observed {"
+      },
+      {
+        "line": 796,
+        "declaration": "func buildFeishuGateway(ctx context.Context, logger *slog.Logger, repo store.Repository, bs config.Bootstrap) (feishu.Gateway, feishu.Receiver, error) {"
+      },
+      {
+        "line": 847,
+        "declaration": "func seedBootstrapBotChannel(ctx context.Context, logger *slog.Logger, repo store.Repository, bs config.Bootstrap) error {"
+      },
+      {
+        "line": 897,
+        "declaration": "func startSchedulerCron(ctx context.Context, logger *slog.Logger, svc *scheduler.Service) *schedulerCronManager {"
+      },
+      {
+        "line": 916,
+        "declaration": "func (m *schedulerCronManager) reload(ctx context.Context, logger *slog.Logger, svc *scheduler.Service) {"
+      },
+      {
+        "line": 989,
+        "declaration": "func schedulerCronPlan(ctx context.Context, svc *scheduler.Service) ([]schedulerCronEntry, error) {"
+      },
+      {
+        "line": 1021,
+        "declaration": "func schedulerCronKey(entries []schedulerCronEntry) string {"
+      },
+      {
+        "line": 1029,
+        "declaration": "func normalizeCronSpec(spec string) string {"
+      },
+      {
+        "line": 1037,
+        "declaration": "func cronSpecWithTZ(spec, tz string) string {"
+      },
+      {
+        "line": 1046,
+        "declaration": "func (m *schedulerCronManager) Stop() context.Context {"
+      },
+      {
+        "line": 1065,
+        "declaration": "func splitCSV(raw string) []string {"
+      },
+      {
+        "line": 1075,
+        "declaration": "func collectorOrNil(g feishu.Gateway) admin.SeenPersonCollector {"
+      },
+      {
+        "line": 1082,
+        "declaration": "func upsertInboundEntity(ctx context.Context, repo store.Repository, m model.Message) error {"
+      },
+      {
+        "line": 1115,
+        "declaration": "func runOutboundLoop(ctx context.Context, logger *slog.Logger, outbound bus.Queue, gateway feishu.Gateway, idle time.Duration) {"
+      },
+      {
+        "line": 1118,
+        "declaration": "func runOutboundLoopUntil(ctx context.Context, logger *slog.Logger, outbound bus.Queue, gateway feishu.Gateway, idle time.Duration, claims *lifecycle.Group) {"
+      },
+      {
+        "line": 1121,
+        "declaration": "func runOutboundLoopGuarded(ctx context.Context, logger *slog.Logger, outbound bus.Queue, gateway feishu.Gateway, idle time.Duration, claims *lifecycle.Group, fr1 *feishureply.Controller, external ...*m8.ExternalSendService) {"
+      },
+      {
+        "line": 1200,
+        "declaration": "func feishuIDFromEntity(m model.Message) string {"
+      },
+      {
+        "line": 1220,
+        "declaration": "func chatTypeFromMessage(m model.Message) model.ChatType {"
+      },
+      {
+        "line": 1230,
+        "declaration": "func personalOpenID(m model.Message) string {"
+      },
+      {
+        "line": 1241,
+        "declaration": "func firstNonEmpty(values ...string) string {"
+      },
+      {
+        "line": 1250,
+        "declaration": "func messageText(content string) string {"
+      },
+      {
+        "line": 1264,
+        "declaration": "func runReminderLoop(ctx context.Context, logger *slog.Logger, reminders reminderRunner, interval time.Duration) {"
+      },
+      {
+        "line": 1291,
+        "declaration": "func handleFeishuWebhook(ctx context.Context, logger *slog.Logger, repo store.Repository, inbound bus.Queue, channel string, r *http.Request, w http.ResponseWriter) (bool, error) {"
+      },
+      {
+        "line": 1349,
+        "declaration": "func resolveWebhookBotChannel(ctx context.Context, repo store.Repository, channel string) (model.BotChannel, error) {"
+      },
+      {
+        "line": 1369,
+        "declaration": "func decodeWebhookPayload(raw []byte, encryptKey string) ([]byte, error) {"
+      },
+      {
+        "line": 1385,
+        "declaration": "func decryptFeishuPayload(encrypted, encryptKey string) ([]byte, error) {"
+      },
+      {
+        "line": 1403,
+        "declaration": "func pkcs7Unpad(data []byte, blockSize int) ([]byte, error) {"
+      },
+      {
+        "line": 1420,
+        "declaration": "func verifyVersionedDelivery(data []byte) error {"
+      },
+      {
+        "line": 1451,
+        "declaration": "func verifyWebhookToken(data []byte, want string) error {"
+      },
+      {
+        "line": 1472,
+        "declaration": "func webhookChallenge(data []byte) string {"
+      },
+      {
+        "line": 1480,
+        "declaration": "func stringField(m map[string]any, key string) string {"
+      },
+      {
+        "line": 1487,
+        "declaration": "func configureSessionKeepaliveForRun(hub *m8.Hub, logger *slog.Logger) error {"
+      }
+    ],
+    "internal/externalsend/config.go": [
+      {
+        "line": 14,
+        "declaration": "func DefaultConfig() Config {"
+      },
+      {
+        "line": 20,
+        "declaration": "func ParseConfig(get func(string) string) (Config, error) {"
+      },
+      {
+        "line": 57,
+        "declaration": "func (c Config) Valid() bool {"
+      }
+    ],
+    "internal/externalsend/digest.go": [
+      {
+        "line": 19,
+        "declaration": "func hashFields(h hash.Hash, fields ...string) {"
+      },
+      {
+        "line": 30,
+        "declaration": "func SemanticDigest(env model.Envelope) (string, error) {"
+      },
+      {
+        "line": 61,
+        "declaration": "func DeriveKey(secret string) ([]byte, error) {"
+      },
+      {
+        "line": 72,
+        "declaration": "func PayloadSignature(key []byte, r Record, text string) string {"
+      },
+      {
+        "line": 77,
+        "declaration": "func VerifyPayload(key []byte, r Record, text string) bool {"
+      }
+    ],
+    "internal/externalsend/types.go": [
+      {
+        "line": 38,
+        "declaration": "func (k Key) Valid() bool {"
+      },
+      {
+        "line": 43,
+        "declaration": "func (k Key) Hash() []byte {"
+      },
+      {
+        "line": 54,
+        "declaration": "func (k Key) HashString() string { return hex.EncodeToString(k.Hash()) }"
+      },
+      {
+        "line": 55,
+        "declaration": "func ValidDigest(s string) bool  { return hex64.MatchString(s) }"
+      },
+      {
+        "line": 59,
+        "declaration": "func DefaultLimits() Limits { return Limits{65536, 4096, 256} }"
+      },
+      {
+        "line": 60,
+        "declaration": "func (l Limits) Valid() bool {"
+      }
+    ],
+    "internal/m8/external_send.go": [
+      {
+        "line": 47,
+        "declaration": "func (h *Hub) ConfigureExternalSend(ctx context.Context, cfg externalsend.Config, key []byte) error {"
+      },
+      {
+        "line": 72,
+        "declaration": "func (h *Hub) externalSendIdentity(ctx context.Context, c *sessionClient) error {"
+      },
+      {
+        "line": 98,
+        "declaration": "func (h *Hub) validateExternalSendDispatch(ctx context.Context, r *externalsend.Record) error {"
+      },
+      {
+        "line": 122,
+        "declaration": "func externalHex(s string, n int) bool {"
+      },
+      {
+        "line": 129,
+        "declaration": "func (h *Hub) writeExternalSendCapability(c *sessionClient, env model.Envelope) {"
+      },
+      {
+        "line": 161,
+        "declaration": "func (h *Hub) writeExternalSendResult(ctx context.Context, c *sessionClient, source, digest, nonce, typ, state, reason string, r *externalsend.Record) {"
+      },
+      {
+        "line": 172,
+        "declaration": "func externalSendTarget(target, owner string) bool {"
+      },
+      {
+        "line": 190,
+        "declaration": "func (h *Hub) handleExternalSend(ctx context.Context, c *sessionClient, env model.Envelope) bool {"
+      },
+      {
+        "line": 375,
+        "declaration": "func (h *Hub) commitExternalSend(ctx context.Context, m model.Message, to string) (bool, error) {"
+      },
+      {
+        "line": 411,
+        "declaration": "func decodeExternalSendNumbers(data []byte, env *model.Envelope) error {"
+      },
+      {
+        "line": 426,
+        "declaration": "func (h *Hub) restoreExternalSendFact(ctx context.Context, r *externalsend.Record) *externalsend.Record {"
+      },
+      {
+        "line": 462,
+        "declaration": "func externalSendVersionOne(v any) bool {"
+      },
+      {
+        "line": 476,
+        "declaration": "func (h *Hub) StartExternalSendMaintenance() {"
+      },
+      {
+        "line": 504,
+        "declaration": "func (h *Hub) externalCurrentClient(c *sessionClient) bool {"
+      }
+    ],
+    "internal/m8/hub.go": [
+      {
+        "line": 441,
+        "declaration": "func New(repo store.Repository, consoleAuthMode ConsoleAuthMode) *Hub {"
+      },
+      {
+        "line": 499,
+        "declaration": "func (h *Hub) applyReplayGuardSettings() {"
+      },
+      {
+        "line": 514,
+        "declaration": "func (h *Hub) StartL2Workers(ctx context.Context) {"
+      },
+      {
+        "line": 525,
+        "declaration": "func (h *Hub) effectiveL2Config() L2Config {"
+      },
+      {
+        "line": 545,
+        "declaration": "func (h *Hub) runL2Worker(ctx context.Context, workerID string, cfg L2Config) {"
+      },
+      {
+        "line": 563,
+        "declaration": "func (h *Hub) processL2Task(ctx context.Context, task model.ControlTask, cfg L2Config) {"
+      },
+      {
+        "line": 593,
+        "declaration": "func (h *Hub) buildL2TriageContext(ctx context.Context, task model.ControlTask) (model.L2TriageContext, error) {"
+      },
+      {
+        "line": 607,
+        "declaration": "func (h *Hub) l2OnlineSessions(ctx context.Context, ownerKey string) ([]model.L2OnlineSession, error) {"
+      },
+      {
+        "line": 629,
+        "declaration": "func (h *Hub) dispatchL2Triage(ctx context.Context, task model.ControlTask, input model.L2TriageContext, cfg L2Config, startedAt time.Time) error {"
+      },
+      {
+        "line": 667,
+        "declaration": "func (h *Hub) completeL2Decompose(ctx context.Context, task model.ControlTask, result model.L2TriageResult) error {"
+      },
+      {
+        "line": 717,
+        "declaration": "func (h *Hub) CompleteControlSubtask(ctx context.Context, id, result, status, errText string) error {"
+      },
+      {
+        "line": 726,
+        "declaration": "func (h *Hub) tryAggregateParent(ctx context.Context, parentID string) (*model.ControlTask, error) {"
+      },
+      {
+        "line": 745,
+        "declaration": "func (h *Hub) aggregateControlParent(ctx context.Context, parent model.ControlTask, startedAt time.Time) error {"
+      },
+      {
+        "line": 779,
+        "declaration": "func aggregateFallbackReply(children []model.ControlTask) string {"
+      },
+      {
+        "line": 795,
+        "declaration": "func parseL2TriageResult(raw string) (model.L2TriageResult, error) {"
+      },
+      {
+        "line": 808,
+        "declaration": "func (h *Hub) completeL2Dispatch(ctx context.Context, task model.ControlTask, result model.L2TriageResult, completedAt time.Time) error {"
+      },
+      {
+        "line": 829,
+        "declaration": "func (h *Hub) completeL2Clarify(ctx context.Context, task model.ControlTask, result model.L2TriageResult, completedAt time.Time) error {"
+      },
+      {
+        "line": 840,
+        "declaration": "func (h *Hub) routeL2Target(ctx context.Context, task model.ControlTask, target model.L2Target) error {"
+      },
+      {
+        "line": 859,
+        "declaration": "func (h *Hub) l2SessionKey(ctx context.Context, ownerKey, sessionName string) (string, bool, error) {"
+      },
+      {
+        "line": 873,
+        "declaration": "func (h *Hub) RegisterBot(botChannelID, botName string) {"
+      },
+      {
+        "line": 889,
+        "declaration": "func (h *Hub) UpsertService(ctx context.Context, svc model.RegisteredService) error {"
+      },
+      {
+        "line": 902,
+        "declaration": "func (h *Hub) IssueAPIKey(ctx context.Context, serviceID, label string) (secret string, meta model.ServiceAPIKey, err error) {"
+      },
+      {
+        "line": 907,
+        "declaration": "func (h *Hub) newAPIKey(serviceID, label string) (secret string, meta model.ServiceAPIKey) {"
+      },
+      {
+        "line": 920,
+        "declaration": "func HashAPIKey(plain string) string {"
+      },
+      {
+        "line": 925,
+        "declaration": "func (h *Hub) BindAccount(ctx context.Context, keyID, chatEntityID string) error {"
+      },
+      {
+        "line": 937,
+        "declaration": "func (h *Hub) AddPrefixRule(ctx context.Context, rule model.RoutingRule) error {"
+      },
+      {
+        "line": 954,
+        "declaration": "func (h *Hub) HandleWS(w http.ResponseWriter, r *http.Request) {"
+      },
+      {
+        "line": 1034,
+        "declaration": "func (h *Hub) HandleSessionWS(w http.ResponseWriter, r *http.Request) {"
+      },
+      {
+        "line": 1157,
+        "declaration": "func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmission) {"
+      },
+      {
+        "line": 1575,
+        "declaration": "func (h *Hub) handleProvisionAck(ctx context.Context, c *sessionClient, env model.Envelope) bool {"
+      },
+      {
+        "line": 1609,
+        "declaration": "func (h *Hub) handleControlSubtaskResult(ctx context.Context, c *sessionClient, env model.Envelope) bool {"
+      },
+      {
+        "line": 1628,
+        "declaration": "func sessionMirrorToFromRequest(r *http.Request) string {"
+      },
+      {
+        "line": 1632,
+        "declaration": "func (h *Hub) registerSessionEndpoint(ctx context.Context, ep model.SessionEndpoint) (string, error) {"
+      },
+      {
+        "line": 1662,
+        "declaration": "func (h *Hub) nextSessionNameForOwner(ctx context.Context, ownerKey, keyID, requested string) (string, error) {"
+      },
+      {
+        "line": 1688,
+        "declaration": "func suffixedSessionName(base string, n int) string {"
+      },
+      {
+        "line": 1692,
+        "declaration": "func deriveRegisteredSessionName(requested, keyID, ownerKey string) string {"
+      },
+      {
+        "line": 1709,
+        "declaration": "func sessionNameRequestWarning(requested, keyID, ownerKey string) string {"
+      },
+      {
+        "line": 1721,
+        "declaration": "func (h *Hub) Dispatch(ctx context.Context, msg model.Message, text string) (model.PrefixDispatchResult, error) {"
+      },
+      {
+        "line": 1818,
+        "declaration": "func (h *Hub) groupHasExplicitIntent(ctx context.Context, msg model.Message, text string) (bool, error) {"
+      },
+      {
+        "line": 1846,
+        "declaration": "func (h *Hub) dispatchL1Direct(ctx context.Context, msg model.Message, text string) (model.PrefixDispatchResult, error) {"
+      },
+      {
+        "line": 1851,
+        "declaration": "func (h *Hub) dispatchL1(ctx context.Context, msg model.Message, text string) (model.PrefixDispatchResult, string, string, error) {"
+      },
+      {
+        "line": 1896,
+        "declaration": "func (h *Hub) executeL1Rule(ctx context.Context, rule model.L1DecisionRule, msg model.Message, text string) (model.PrefixDispatchResult, string, bool, error) {"
+      },
+      {
+        "line": 1927,
+        "declaration": "func (h *Hub) dispatchL1LegacyFallback(ctx context.Context, msg model.Message, text string) (model.PrefixDispatchResult, string, bool, error) {"
+      },
+      {
+        "line": 2025,
+        "declaration": "func (h *Hub) newControlTask(ctx context.Context, msg model.Message, text string) model.ControlTask {"
+      },
+      {
+        "line": 2046,
+        "declaration": "func (h *Hub) reapExpiredControlTasks(ctx context.Context) []model.ControlTask {"
+      },
+      {
+        "line": 2057,
+        "declaration": "func (h *Hub) notifyControlTask(ctx context.Context, task model.ControlTask, reply string) error {"
+      },
+      {
+        "line": 2097,
+        "declaration": "func controlTaskExpiredReply(task model.ControlTask) string {"
+      },
+      {
+        "line": 2101,
+        "declaration": "func controlTaskFailedReply(task model.ControlTask) string {"
+      },
+      {
+        "line": 2108,
+        "declaration": "func (h *Hub) l1RuleMatches(ctx context.Context, rule model.L1DecisionRule, msg model.Message, text string) (bool, error) {"
+      },
+      {
+        "line": 2150,
+        "declaration": "func (h *Hub) dispatchOnlineRosterCommand(ctx context.Context, msg model.Message, text string) (model.PrefixDispatchResult, bool, error) {"
+      },
+      {
+        "line": 2170,
+        "declaration": "func (h *Hub) controlOwnerKey(ctx context.Context, msg model.Message) string {"
+      },
+      {
+        "line": 2194,
+        "declaration": "func controlSource(msg model.Message) string {"
+      },
+      {
+        "line": 2201,
+        "declaration": "func controlSourceAddr(msg model.Message, botName string) string {"
+      },
+      {
+        "line": 2213,
+        "declaration": "func splitRulePattern(pattern string) []string {"
+      },
+      {
+        "line": 2224,
+        "declaration": "func looksPrefixed(text string) bool {"
+      },
+      {
+        "line": 2228,
+        "declaration": "func (h *Hub) dispatchSystem(ctx context.Context, msg model.Message, text string) (model.PrefixDispatchResult, bool, error) {"
+      },
+      {
+        "line": 2251,
+        "declaration": "func (h *Hub) dispatchAggregateWeeklyReview(ctx context.Context, msg model.Message, text string) (model.PrefixDispatchResult, bool, error) {"
+      },
+      {
+        "line": 2270,
+        "declaration": "func (h *Hub) dispatchSecurityOps(ctx context.Context, msg model.Message, text string) (model.PrefixDispatchResult, bool, error) {"
+      },
+      {
+        "line": 2342,
+        "declaration": "func (h *Hub) securityOpsAuthorized(ctx context.Context, msg model.Message) (bool, error) {"
+      },
+      {
+        "line": 2397,
+        "declaration": "func (h *Hub) onlineSessionsForOwner(ctx context.Context, ownerKey string) ([]ownerSessionTarget, error) {"
+      },
+      {
+        "line": 2441,
+        "declaration": "func (h *Hub) sessionOnline(keyID, sessionName string) bool {"
+      },
+      {
+        "line": 2450,
+        "declaration": "func (h *Hub) resolveOwnerSessionByShort(ctx context.Context, ownerKey, requested, hintKey string) ownerSessionResolveResult {"
+      },
+      {
+        "line": 2516,
+        "declaration": "func ownerSessionFuzzyMatch(sessionName, requested string) bool {"
+      },
+      {
+        "line": 2536,
+        "declaration": "func ownerSessionExactMatch(ownerKey, sessionName, requested string) bool {"
+      },
+      {
+        "line": 2544,
+        "declaration": "func ownerSessionAliasMatch(ownerKey, sessionName, requested string) bool {"
+      },
+      {
+        "line": 2559,
+        "declaration": "func ambiguousSessionError(requested string, candidates []string) error {"
+      },
+      {
+        "line": 2566,
+        "declaration": "func (h *Hub) dispatchMirrorCommand(ctx context.Context, msg model.Message, text string) (model.PrefixDispatchResult, bool, error) {"
+      },
+      {
+        "line": 2633,
+        "declaration": "func (h *Hub) dispatchFeishuSyncCommand(ctx context.Context, msg model.Message, text string) (model.PrefixDispatchResult, bool, error) {"
+      },
+      {
+        "line": 2755,
+        "declaration": "func (h *Hub) registeredOwnerSessionKeys(ctx context.Context, ownerKey, sessionName string) ([]string, error) {"
+      },
+      {
+        "line": 2776,
+        "declaration": "func (h *Hub) dispatchApplyKeyCommand(ctx context.Context, msg model.Message, text string) (model.PrefixDispatchResult, bool, error) {"
+      },
+      {
+        "line": 2800,
+        "declaration": "func (h *Hub) createKeyApplication(ctx context.Context, msg model.Message, description string) (model.PrefixDispatchResult, bool, error) {"
+      },
+      {
+        "line": 2834,
+        "declaration": "func (h *Hub) approveKeyApplication(ctx context.Context, msg model.Message, id string) (model.PrefixDispatchResult, bool, error) {"
+      },
+      {
+        "line": 2898,
+        "declaration": "func (h *Hub) rejectKeyApplication(ctx context.Context, msg model.Message, id, reason string) (model.PrefixDispatchResult, bool, error) {"
+      },
+      {
+        "line": 2935,
+        "declaration": "func parseApplyKeyCommand(text string) (cmd, arg string, ok bool) {"
+      },
+      {
+        "line": 2952,
+        "declaration": "func splitApplyReviewArg(arg string) (id, reason string) {"
+      },
+      {
+        "line": 2964,
+        "declaration": "func applicantOpenID(msg model.Message) string {"
+      },
+      {
+        "line": 2968,
+        "declaration": "func (h *Hub) applyKeyApproverOpenID() string {"
+      },
+      {
+        "line": 2972,
+        "declaration": "func applyKeyServiceID(openID string) string {"
+      },
+      {
+        "line": 2976,
+        "declaration": "func (h *Hub) enqueueFeishuText(ctx context.Context, botChannelID, openID, id, text string) error {"
+      },
+      {
+        "line": 2980,
+        "declaration": "func (h *Hub) enqueueFeishuSensitiveText(ctx context.Context, botChannelID, openID, id, text, storedText string) error {"
+      },
+      {
+        "line": 3003,
+        "declaration": "func applyKeyGrantText(keyID, secret string) string {"
+      },
+      {
+        "line": 3023,
+        "declaration": "func applyKeyGrantStoredText(keyID string) string {"
+      },
+      {
+        "line": 3031,
+        "declaration": "func (h *Hub) rememberSensitiveOutbound(id, content string) {"
+      },
+      {
+        "line": 3037,
+        "declaration": "func mustTextContent(text string) string {"
+      },
+      {
+        "line": 3042,
+        "declaration": "func parseSyncCommand(text string) (action, sessionName, keyID string, ok bool) {"
+      },
+      {
+        "line": 3070,
+        "declaration": "func (h *Hub) addFeishuSyncTargetAndSnapshot(keyID, sessionName string, target feishuSyncTarget) []terminalSyncItem {"
+      },
+      {
+        "line": 3084,
+        "declaration": "func (h *Hub) removeFeishuSyncTarget(keyID, sessionName string, target feishuSyncTarget) bool {"
+      },
+      {
+        "line": 3109,
+        "declaration": "func (h *Hub) appendTerminalSyncItemLocked(keyID, sessionName, text string, ts time.Time) (terminalSyncItem, []feishuSyncTarget, bool) {"
+      },
+      {
+        "line": 3143,
+        "declaration": "func (h *Hub) closeFeishuSyncLocked(keyID, sessionName string) {"
+      },
+      {
+        "line": 3170,
+        "declaration": "func classifyTerminalSyncText(text string) (terminalSyncKind, string) {"
+      },
+      {
+        "line": 3184,
+        "declaration": "func formatTerminalToolSummary(summary terminalToolSummary) string {"
+      },
+      {
+        "line": 3197,
+        "declaration": "func (h *Hub) sendFeishuSyncItem(ctx context.Context, keyID, sessionName string, target feishuSyncTarget, item terminalSyncItem) error {"
+      },
+      {
+        "line": 3215,
+        "declaration": "func (h *Hub) queueFeishuSyncItem(keyID, sessionName string, target feishuSyncTarget, item terminalSyncItem) {"
+      },
+      {
+        "line": 3239,
+        "declaration": "func (h *Hub) hasFeishuSyncOrMirror(ctx context.Context, keyID, sessionName, origin string) bool {"
+      },
+      {
+        "line": 3273,
+        "declaration": "func (h *Hub) flushFeishuSyncBuffer(bufferKey string) {"
+      },
+      {
+        "line": 3302,
+        "declaration": "func formatTerminalSyncText(item terminalSyncItem) string {"
+      },
+      {
+        "line": 3306,
+        "declaration": "func sanitizeTerminalSyncText(text string) string {"
+      },
+      {
+        "line": 3318,
+        "declaration": "func (t feishuSyncTarget) syncKey() string {"
+      },
+      {
+        "line": 3322,
+        "declaration": "func (h *Hub) forward(ctx context.Context, serviceID string, req ForwardRequest, timeoutMs int) (string, error) {"
+      },
+      {
+        "line": 3365,
+        "declaration": "func logFeishuDispatchRejected(reason, openID, target, botChannel string) {"
+      },
+      {
+        "line": 3369,
+        "declaration": "func feishuDispatchLogSource(addr address) (openID, botChannel string) {"
+      },
+      {
+        "line": 3379,
+        "declaration": "func rejectUnnegotiatedSubAgentEnvelope(env model.Envelope) error {"
+      },
+      {
+        "line": 3391,
+        "declaration": "func (h *Hub) RouteEnvelope(ctx context.Context, env model.Envelope) error {"
+      },
+      {
+        "line": 3586,
+        "declaration": "func (h *Hub) resolveOwnerSessionKey(ctx context.Context, ownerKey, sessionName, hintKey string) (string, bool) {"
+      },
+      {
+        "line": 3609,
+        "declaration": "func (h *Hub) handleAgentNetworkSkillAck(c *sessionClient, env model.Envelope) bool {"
+      },
+      {
+        "line": 3623,
+        "declaration": "func (h *Hub) startAgentNetworkSkillPush(ctx context.Context, c *sessionClient) {"
+      },
+      {
+        "line": 3648,
+        "declaration": "func (h *Hub) pushAgentNetworkSkillResume(ctx context.Context, c *sessionClient) {"
+      },
+      {
+        "line": 3656,
+        "declaration": "func (h *Hub) agentNetworkSkillInstalled(c *sessionClient) bool {"
+      },
+      {
+        "line": 3662,
+        "declaration": "func (h *Hub) pushAgentNetworkSkill(ctx context.Context, c *sessionClient) {"
+      },
+      {
+        "line": 3687,
+        "declaration": "func (h *Hub) reserveOnboardPush(c *sessionClient, now time.Time) bool {"
+      },
+      {
+        "line": 3716,
+        "declaration": "func (h *Hub) renderAgentNetworkOnboard(ctx context.Context, sessionName, localName, keyID string) string {"
+      },
+      {
+        "line": 3755,
+        "declaration": "func renderAgentNetworkSkill(sessionName, localName, keyID string) string {"
+      },
+      {
+        "line": 3759,
+        "declaration": "func renderAgentNetworkSkillWithContext(sessionName, localName, keyID string, info onboardContext) string {"
+      },
+      {
+        "line": 3837,
+        "declaration": "func (h *Hub) routeSessionSelectorEnvelope(ctx context.Context, c *sessionClient, env model.Envelope) bool {"
+      },
+      {
+        "line": 3845,
+        "declaration": "func (h *Hub) writeDeliveryFailure(ctx context.Context, c *sessionClient, original model.Envelope, target string, routeErr error) {"
+      },
+      {
+        "line": 3898,
+        "declaration": "func deliveryFailureNoticeReason(routeErr error) string {"
+      },
+      {
+        "line": 3905,
+        "declaration": "func (h *Hub) annotateRestartWindow(env *model.Envelope, now time.Time, event string) bool {"
+      },
+      {
+        "line": 3924,
+        "declaration": "func deliveryFailureEnvelope(c *sessionClient, sourceID, target, reason string, now time.Time) model.Envelope {"
+      },
+      {
+        "line": 3928,
+        "declaration": "func deliveryFailureEnvelopeWithOriginal(c *sessionClient, sourceID, target, reason, original string, now time.Time) model.Envelope {"
+      },
+      {
+        "line": 3994,
+        "declaration": "func (h *Hub) routeSessionSelector(ctx context.Context, sourceKeyID, sourceSession string, env model.Envelope) (bool, error) {"
+      },
+      {
+        "line": 4005,
+        "declaration": "func (h *Hub) prepareSessionSelector(ctx context.Context, sourceKeyID, sourceSession string, env model.Envelope) (bool, model.Envelope, error) {"
+      },
+      {
+        "line": 4105,
+        "declaration": "func isCollectEnvelope(env model.Envelope) bool {"
+      },
+      {
+        "line": 4118,
+        "declaration": "func (h *Hub) storeCollectEnvelope(ctx context.Context, from address, env model.Envelope) error {"
+      },
+      {
+        "line": 4153,
+        "declaration": "func (h *Hub) collectOptOut(ctx context.Context, keyID string) (bool, error) {"
+      },
+      {
+        "line": 4175,
+        "declaration": "func (h *Hub) dispatchSelector(ctx context.Context, msg model.Message, text string) (model.PrefixDispatchResult, bool, error) {"
+      },
+      {
+        "line": 4243,
+        "declaration": "func (h *Hub) dispatchDefaultPersonalSession(ctx context.Context, msg model.Message, text string) (model.PrefixDispatchResult, bool, error) {"
+      },
+      {
+        "line": 4313,
+        "declaration": "func (h *Hub) dispatchMemberMention(ctx context.Context, msg model.Message, text string) (model.PrefixDispatchResult, bool, error) {"
+      },
+      {
+        "line": 4406,
+        "declaration": "func (h *Hub) routeToSession(ctx context.Context, keyID, sessionName string, env model.Envelope, ackInbound bool) (routeErr error) {"
+      },
+      {
+        "line": 4672,
+        "declaration": "func (h *Hub) enqueueInternalAgentCopy(ctx context.Context, targetKey, targetSession string, env model.Envelope) {"
+      },
+      {
+        "line": 4728,
+        "declaration": "func reliablePrimaryEnvelope(env model.Envelope) bool {"
+      },
+      {
+        "line": 4742,
+        "declaration": "func deliverySourceType(env model.Envelope) string {"
+      },
+      {
+        "line": 4755,
+        "declaration": "func (h *Hub) publishSourceCopyObservation(env model.Envelope, deliveryID, stage string) {"
+      },
+      {
+        "line": 4763,
+        "declaration": "func (h *Hub) sessionSupportsDeliveryACK(c *sessionClient) bool {"
+      },
+      {
+        "line": 4769,
+        "declaration": "func (h *Hub) handleSessionCapability(c *sessionClient, env model.Envelope) bool {"
+      },
+      {
+        "line": 4825,
+        "declaration": "func (h *Hub) sessionSupportsHelperUpdate(c *sessionClient) bool {"
+      },
+      {
+        "line": 4834,
+        "declaration": "func sessionHelperReady(c *sessionClient) bool {"
+      },
+      {
+        "line": 4843,
+        "declaration": "func sessionEnvelopeRequiresHelperReady(env model.Envelope) bool {"
+      },
+      {
+        "line": 4848,
+        "declaration": "func agentHandshakeEnforced() bool {"
+      },
+      {
+        "line": 4857,
+        "declaration": "func (h *Hub) releaseSessionDeliveryLeases(c *sessionClient, reason string) {"
+      },
+      {
+        "line": 4875,
+        "declaration": "func (h *Hub) handleSessionDeliveryAck(ctx context.Context, c *sessionClient, env model.Envelope) bool {"
+      },
+      {
+        "line": 5008,
+        "declaration": "func (h *Hub) publishDeliveryUpdateForDelivery(d model.SessionDelivery, deliveryState, stage, status, reason string) {"
+      },
+      {
+        "line": 5051,
+        "declaration": "func deliveryUpdateMetadataWithRole(metadata map[string]any, role string) map[string]any {"
+      },
+      {
+        "line": 5060,
+        "declaration": "func (h *Hub) drainSessionDeliveries(ctx context.Context, c *sessionClient) {"
+      },
+      {
+        "line": 5219,
+        "declaration": "func (h *Hub) pmSpecAssistDeliveryAuthorized(ctx context.Context, q *store.PMSpecAssistRequest, c *sessionClient) bool {"
+      },
+      {
+        "line": 5233,
+        "declaration": "func (h *Hub) scheduleSessionDeliveryDrain(c *sessionClient, delay time.Duration) {"
+      },
+      {
+        "line": 5250,
+        "declaration": "func (h *Hub) deliveryFailedRetryParams() (time.Duration, time.Duration, int) {"
+      },
+      {
+        "line": 5265,
+        "declaration": "func (h *Hub) notifyDeliveryRetryExhausted(ctx context.Context, d model.SessionDelivery, failed int, lastReason string) {"
+      },
+      {
+        "line": 5285,
+        "declaration": "func (h *Hub) notifyDeliveryQueued(ctx context.Context, d model.SessionDelivery, position int) {"
+      },
+      {
+        "line": 5295,
+        "declaration": "func (h *Hub) routeToFeishu(ctx context.Context, to address, env model.Envelope) error {"
+      },
+      {
+        "line": 5353,
+        "declaration": "func (h *Hub) resolveFeishuBotChannel(ctx context.Context, to address, env model.Envelope, chatType model.ChatType) (string, error) {"
+      },
+      {
+        "line": 5404,
+        "declaration": "func isProducerEnvelope(env model.Envelope) bool {"
+      },
+      {
+        "line": 5417,
+        "declaration": "func shouldSkipMirror(env model.Envelope) bool {"
+      },
+      {
+        "line": 5453,
+        "declaration": "func (h *Hub) annotateSourceContext(ctx context.Context, meta map[string]any, msg model.Message) {"
+      },
+      {
+        "line": 5484,
+        "declaration": "func (h *Hub) displayNameForOpenID(ctx context.Context, openID, botChannelID string) string {"
+      },
+      {
+        "line": 5511,
+        "declaration": "func replySourceAddress(meta map[string]any) (string, bool) {"
+      },
+      {
+        "line": 5525,
+        "declaration": "func ensureReplyMention(env *model.Envelope, chatType model.ChatType) {"
+      },
+      {
+        "line": 5553,
+        "declaration": "func (h *Hub) loadSeenSessions(ctx context.Context) {"
+      },
+      {
+        "line": 5573,
+        "declaration": "func (h *Hub) markSessionSeen(ownerKey, sessionName string) bool {"
+      },
+      {
+        "line": 5586,
+        "declaration": "func (h *Hub) notifyNewSession(ctx context.Context, ownerKey, sessionName string) {"
+      },
+      {
+        "line": 5615,
+        "declaration": "func (h *Hub) scheduleOnlineBroadcast(ctx context.Context, keyID string) {"
+      },
+      {
+        "line": 5646,
+        "declaration": "func (h *Hub) scheduleOnlineBroadcastForSession(ctx context.Context, keyID, sessionName string) {"
+      },
+      {
+        "line": 5653,
+        "declaration": "func (h *Hub) sessionEndpointNoDirectory(ctx context.Context, keyID, sessionName string) bool {"
+      },
+      {
+        "line": 5669,
+        "declaration": "func (h *Hub) BroadcastOnlineDirectories(ctx context.Context) error {"
+      },
+      {
+        "line": 5685,
+        "declaration": "func (h *Hub) BroadcastOnlineDirectoryForKey(ctx context.Context, keyID string) error {"
+      },
+      {
+        "line": 5693,
+        "declaration": "func (h *Hub) onlineOwners(ctx context.Context) ([]string, error) {"
+      },
+      {
+        "line": 5726,
+        "declaration": "func (h *Hub) ownerKeyForKey(ctx context.Context, keyID string) string {"
+      },
+      {
+        "line": 5743,
+        "declaration": "func (h *Hub) ownerKeyForKeyWithAccounts(ctx context.Context, keyID string, accounts []string) string {"
+      },
+      {
+        "line": 5754,
+        "declaration": "func (h *Hub) ownerKeyFromBoundAccounts(ctx context.Context, accounts []string) string {"
+      },
+      {
+        "line": 5776,
+        "declaration": "func (h *Hub) ownerKeyForKeyWithMembersAndAccounts(accounts []string, members []model.Member) string {"
+      },
+      {
+        "line": 5798,
+        "declaration": "func (h *Hub) broadcastOnlineDirectory(ctx context.Context, ownerKey string) error {"
+      },
+      {
+        "line": 5841,
+        "declaration": "func annotateBroadcastMirror(env *model.Envelope, dedupKey string, primary bool) {"
+      },
+      {
+        "line": 5849,
+        "declaration": "func broadcastDedupKey(kind, sourceID, ownerKey string) string {"
+      },
+      {
+        "line": 5858,
+        "declaration": "func (h *Hub) onlineDirectory(ctx context.Context, ownerKey string) ([]onlineSessionItem, model.Member, error) {"
+      },
+      {
+        "line": 5968,
+        "declaration": "func (h *Hub) boundOwnersByAccount(ctx context.Context) (map[string]string, error) {"
+      },
+      {
+        "line": 5988,
+        "declaration": "func ownerKeyForAccounts(accounts []string, members map[string]model.Member, boundOwners map[string]string) string {"
+      },
+      {
+        "line": 6013,
+        "declaration": "func ownerKeyFromBoundAccountsCached(accounts []string, boundOwners map[string]string) string {"
+      },
+      {
+        "line": 6037,
+        "declaration": "func (h *Hub) ownerKeyForKeyWithMembers(ctx context.Context, keyID string, members map[string]model.Member) string {"
+      },
+      {
+        "line": 6066,
+        "declaration": "func (h *Hub) issueOwnerLinkCode(ownerKey string) string {"
+      },
+      {
+        "line": 6088,
+        "declaration": "func (h *Hub) ownerLinkCodeValid(ownerKey, code string) bool {"
+      },
+      {
+        "line": 6103,
+        "declaration": "func (h *Hub) terminalPageCodes(keyID, sessionName string) []string {"
+      },
+      {
+        "line": 6120,
+        "declaration": "func (h *Hub) HandleOwnerLinksPage(w http.ResponseWriter, r *http.Request) {"
+      },
+      {
+        "line": 6142,
+        "declaration": "func ownerLinksURL(ownerKey, code string) string {"
+      },
+      {
+        "line": 6150,
+        "declaration": "func viewURL(sessionName string) string {"
+      },
+      {
+        "line": 6158,
+        "declaration": "func renderOwnerLinksText(owner model.Member, items []onlineSessionItem, code string) string {"
+      },
+      {
+        "line": 6174,
+        "declaration": "func renderOwnerLinksHTML(owner model.Member, items []onlineSessionItem, code string, h *Hub) string {"
+      },
+      {
+        "line": 6205,
+        "declaration": "func renderOnlineDirectory(owner model.Member, items []onlineSessionItem) string {"
+      },
+      {
+        "line": 6255,
+        "declaration": "func versionLabel(version string) string {"
+      },
+      {
+        "line": 6266,
+        "declaration": "func versionEnforceMode() string {"
+      },
+      {
+        "line": 6275,
+        "declaration": "func versionCompatibilityWarning(clientVersion string) string {"
+      },
+      {
+        "line": 6294,
+        "declaration": "func parseWireVersion(v string) ([4]int, bool) {"
+      },
+      {
+        "line": 6316,
+        "declaration": "func versionRejectionMessage(clientVersion, reason string) string {"
+      },
+      {
+        "line": 6324,
+        "declaration": "func sessionHelperDownloadURL() string {"
+      },
+      {
+        "line": 6328,
+        "declaration": "func shortSessionName(sessionName string) string {"
+      },
+      {
+        "line": 6340,
+        "declaration": "func sessionNameEnforceMode() string {"
+      },
+      {
+        "line": 6351,
+        "declaration": "func sessionNamePolicyWarning(sessionName, keyID, ownerKey string) string {"
+      },
+      {
+        "line": 6374,
+        "declaration": "func keyTail(keyID string) string {"
+      },
+      {
+        "line": 6382,
+        "declaration": "func unknown(value string) string {"
+      },
+      {
+        "line": 6389,
+        "declaration": "func yesNo(v bool) string {"
+      },
+      {
+        "line": 6396,
+        "declaration": "func (h *Hub) readSessionMessage(ctx context.Context, c *sessionClient) (websocket.MessageType, []byte, error) {"
+      },
+      {
+        "line": 6410,
+        "declaration": "func (h *Hub) watchSessionIdle(ctx context.Context, c *sessionClient) {"
+      },
+      {
+        "line": 6436,
+        "declaration": "func (h *Hub) idleTicker(d time.Duration) (<-chan time.Time, func()) {"
+      },
+      {
+        "line": 6454,
+        "declaration": "func keepaliveParams(interval, timeout time.Duration) (time.Duration, time.Duration, bool) {"
+      },
+      {
+        "line": 6467,
+        "declaration": "func (h *Hub) watchSessionKeepalive(ctx context.Context, c *sessionClient) {"
+      },
+      {
+        "line": 6509,
+        "declaration": "func (c *sessionClient) recordActivity(ts time.Time) {"
+      },
+      {
+        "line": 6518,
+        "declaration": "func (c *sessionClient) lastSeen() time.Time {"
+      },
+      {
+        "line": 6527,
+        "declaration": "func (h *Hub) touchSessionEndpoint(ctx context.Context, c *sessionClient) {"
+      },
+      {
+        "line": 6548,
+        "declaration": "func sessionConnSeqName(sessionName string, seq int) string {"
+      },
+      {
+        "line": 6555,
+        "declaration": "func (c *sessionClient) write(ctx context.Context, env model.Envelope) error {"
+      },
+      {
+        "line": 6558,
+        "declaration": "func (c *sessionClient) writeAdmitted(ctx context.Context, env model.Envelope, admit func(context.Context) error) error {"
+      },
+      {
+        "line": 6602,
+        "declaration": "func renderFeishuText(env model.Envelope, chatType model.ChatType) string {"
+      },
+      {
+        "line": 6629,
+        "declaration": "func metaStringSlice(meta map[string]any, key string) []string {"
+      },
+      {
+        "line": 6654,
+        "declaration": "func metaString(meta map[string]any, key string) string {"
+      },
+      {
+        "line": 6664,
+        "declaration": "func metaInt(meta map[string]any, key string) int {"
+      },
+      {
+        "line": 6681,
+        "declaration": "func metaBool(meta map[string]any, key string) bool {"
+      },
+      {
+        "line": 6697,
+        "declaration": "func (h *Hub) claimEnvelope(env model.Envelope) (bool, string, error) {"
+      },
+      {
+        "line": 6715,
+        "declaration": "func (h *Hub) unclaimEnvelope(id, sig string) {"
+      },
+      {
+        "line": 6726,
+        "declaration": "func envelopeSignature(env model.Envelope) string {"
+      },
+      {
+        "line": 6731,
+        "declaration": "func stripPrefix(expr, input string, caseSensitive bool) string {"
+      },
+      {
+        "line": 6738,
+        "declaration": "func validatePrefixRule(rule model.RoutingRule) error {"
+      },
+      {
+        "line": 6750,
+        "declaration": "func (h *Hub) ensureNoPrefixOverlap(ctx context.Context, rule model.RoutingRule) error {"
+      },
+      {
+        "line": 6784,
+        "declaration": "func (h *Hub) effectiveAccounts(ctx context.Context, rule model.RoutingRule) (map[string]bool, error) {"
+      },
+      {
+        "line": 6809,
+        "declaration": "func sameScopeEntityType(a, b string) bool {"
+      },
+      {
+        "line": 6813,
+        "declaration": "func accountScopesOverlap(a, b map[string]bool) bool {"
+      },
+      {
+        "line": 6840,
+        "declaration": "func parseAddress(raw string) (address, error) {"
+      },
+      {
+        "line": 6858,
+        "declaration": "func sessionAddress(sessionName, keyID string) string {"
+      },
+      {
+        "line": 6862,
+        "declaration": "func sessionServiceID(keyID, sessionName string) string {"
+      },
+      {
+        "line": 6866,
+        "declaration": "func sessionServiceParts(serviceID string) (keyID string, sessionName string, ok bool) {"
+      },
+      {
+        "line": 6877,
+        "declaration": "func clientIPFromRequest(r *http.Request) string {"
+      },
+      {
+        "line": 6892,
+        "declaration": "func truthyQuery(value string) bool {"
+      },
+      {
+        "line": 6901,
+        "declaration": "func envDuration(name string, fallback time.Duration) time.Duration {"
+      },
+      {
+        "line": 6913,
+        "declaration": "func hostOnly(addr string) string {"
+      },
+      {
+        "line": 6921,
+        "declaration": "func isTrustedProxy(host string) bool {"
+      },
+      {
+        "line": 6926,
+        "declaration": "func feishuAddress(openID, keyID, botName string) string {"
+      },
+      {
+        "line": 6930,
+        "declaration": "func parseSelector(text string) (sessionName, body string, ok bool) {"
+      },
+      {
+        "line": 6951,
+        "declaration": "func (h *Hub) parseSelector(botChannelID, text string) (sessionName, body string, ok bool) {"
+      },
+      {
+        "line": 6955,
+        "declaration": "func parseMemberMention(text string) (memberName, sessionName, body string, ok bool) {"
+      },
+      {
+        "line": 6986,
+        "declaration": "func (h *Hub) parseMemberMention(botChannelID, text string) (memberName, sessionName, body string, ok bool) {"
+      },
+      {
+        "line": 6990,
+        "declaration": "func stripLeadingMentions(text string) string {"
+      },
+      {
+        "line": 7002,
+        "declaration": "func (h *Hub) stripLeadingBotMentions(botChannelID, text string) string {"
+      },
+      {
+        "line": 7024,
+        "declaration": "func (h *Hub) isBotMention(botChannelID, name string) bool {"
+      },
+      {
+        "line": 7045,
+        "declaration": "func (h *Hub) resolveMemberByName(ctx context.Context, name string) (model.Member, error) {"
+      },
+      {
+        "line": 7068,
+        "declaration": "func (h *Hub) resolveMemberSession(ctx context.Context, member model.Member, requestedSession string) (string, string, bool, error) {"
+      },
+      {
+        "line": 7125,
+        "declaration": "func memberLabel(member model.Member) string {"
+      },
+      {
+        "line": 7129,
+        "declaration": "func parseMirrorCommand(text string) (action, sessionName string, ok bool) {"
+      },
+      {
+        "line": 7145,
+        "declaration": "func (h *Hub) lookupKeyIDForSession(chatEntityID, sessionName string) (string, bool) {"
+      },
+      {
+        "line": 7159,
+        "declaration": "func (h *Hub) onlineSessionsForAccount(ctx context.Context, chatEntityID string) (string, []string, error) {"
+      },
+      {
+        "line": 7197,
+        "declaration": "func (h *Hub) lookupKeyIDForMirror(ctx context.Context, chatEntityID, sessionName string) (string, bool, error) {"
+      },
+      {
+        "line": 7219,
+        "declaration": "func (h *Hub) botChannel(botName string) string {"
+      },
+      {
+        "line": 7228,
+        "declaration": "func (h *Hub) botName(botChannelID string) string {"
+      },
+      {
+        "line": 7237,
+        "declaration": "func sourceAccount(msg model.Message) string {"
+      },
+      {
+        "line": 7244,
+        "declaration": "func feishuOpenIDFromAccount(chatEntityID string) string {"
+      },
+      {
+        "line": 7252,
+        "declaration": "func accountEntityParts(chatEntityID string) (botChannelID, feishuID string, ok bool) {"
+      },
+      {
+        "line": 7260,
+        "declaration": "func accountBelongsToMember(account string, member model.Member) bool {"
+      },
+      {
+        "line": 7273,
+        "declaration": "func firstNonEmpty(values ...string) string {"
+      },
+      {
+        "line": 7282,
+        "declaration": "func stringSet(items []string) map[string]bool {"
+      },
+      {
+        "line": 7292,
+        "declaration": "func stringSetKeys(items map[string]bool) []string {"
+      },
+      {
+        "line": 7306,
+        "declaration": "func errorEnvelope(keyID, sessionName, sourceID, body string) model.Envelope {"
+      },
+      {
+        "line": 7317,
+        "declaration": "func newKeyID(label, fallback string) string {"
+      },
+      {
+        "line": 7322,
+        "declaration": "func sanitizeKeyIDPart(s string) string {"
+      },
+      {
+        "line": 7344,
+        "declaration": "func randomHex(n int) string {"
+      },
+      {
+        "line": 7350,
+        "declaration": "func randomDigits(n int) string {"
+      }
+    ],
+    "internal/store/external_send.go": [
+      {
+        "line": 20,
+        "declaration": "func scanExternalSend(row rowScanner) (*externalsend.Record, error) {"
+      },
+      {
+        "line": 32,
+        "declaration": "func (s *SQLite) externalSendTx(ctx context.Context) (*sql.Tx, func(), error) {"
+      },
+      {
+        "line": 69,
+        "declaration": "func sameExternalDigest(a, b string) bool {"
+      },
+      {
+        "line": 73,
+        "declaration": "func (s *SQLite) GetExternalSendResult(ctx context.Context, k externalsend.Key) (*externalsend.Record, error) {"
+      },
+      {
+        "line": 94,
+        "declaration": "func (s *SQLite) GetExternalSendJob(ctx context.Context, job string) (*externalsend.Record, error) {"
+      },
+      {
+        "line": 97,
+        "declaration": "func (s *SQLite) ReserveExternalSend(ctx context.Context, in externalsend.Record, limits externalsend.Limits) (*externalsend.Record, bool, error) {"
+      },
+      {
+        "line": 165,
+        "declaration": "func (s *SQLite) CommitExternalSendMessage(ctx context.Context, in externalsend.Record, m model.Message) error {"
+      },
+      {
+        "line": 204,
+        "declaration": "func (s *SQLite) BeginExternalSend(ctx context.Context, job, attempt string) (*externalsend.Record, bool, error) {"
+      },
+      {
+        "line": 231,
+        "declaration": "func validExternalMessageID(id string) bool {"
+      },
+      {
+        "line": 242,
+        "declaration": "func (s *SQLite) CompleteExternalSend(ctx context.Context, job, attempt, msgID string, apiReturnedMS int64) error {"
+      },
+      {
+        "line": 284,
+        "declaration": "func (s *SQLite) MarkExternalSendUnknown(ctx context.Context, job, attempt string) error {"
+      },
+      {
+        "line": 300,
+        "declaration": "func (s *SQLite) ExpireExternalSendResults(ctx context.Context, now time.Time) (int64, error) {"
+      },
+      {
+        "line": 347,
+        "declaration": "func (s *SQLite) RecoverExternalSendAttempts(ctx context.Context) (int64, error) {"
+      },
+      {
+        "line": 372,
+        "declaration": "func (s *SQLite) QuarantineExternalSendJob(ctx context.Context, job string) error {"
+      },
+      {
+        "line": 387,
+        "declaration": "func (s *SQLite) GetExternalSendPayload(ctx context.Context, job string) (*model.Message, error) {"
+      },
+      {
+        "line": 398,
+        "declaration": "func externalSendExpired(r *externalsend.Record, now time.Time) bool {"
+      },
+      {
+        "line": 405,
+        "declaration": "func (s *SQLite) PrepareExternalSendRollback(ctx context.Context) (int64, error) {"
+      }
+    ],
+    "tools/sessionhelper/sessionhelper/app.py": [
+      {
+        "line": 76,
+        "declaration": "def __init__(self, owner):"
+      },
+      {
+        "line": 79,
+        "declaration": "async def __aenter__(self):"
+      },
+      {
+        "line": 82,
+        "declaration": "async def __aexit__(self, *exc):"
+      },
+      {
+        "line": 170,
+        "declaration": "def handle(self, env: dict) -> str:"
+      },
+      {
+        "line": 183,
+        "declaration": "def __init__(self, cfg: Config, book: AddressBook):"
+      },
+      {
+        "line": 187,
+        "declaration": "def handle(self, env: dict) -> str:"
+      },
+      {
+        "line": 194,
+        "declaration": "def __init__(self, cfg: Config):"
+      },
+      {
+        "line": 197,
+        "declaration": "def handle(self, env: dict) -> str:"
+      },
+      {
+        "line": 276,
+        "declaration": "def __init__(self, cfg: Config):"
+      },
+      {
+        "line": 356,
+        "declaration": "def _build_adapter(self) -> Adapter:"
+      },
+      {
+        "line": 374,
+        "declaration": "async def run_forever(self) -> None:"
+      },
+      {
+        "line": 397,
+        "declaration": "async def _reconnect_forever(self) -> None:"
+      },
+      {
+        "line": 438,
+        "declaration": "def _enroll_say(message: str) -> None:"
+      },
+      {
+        "line": 441,
+        "declaration": "def _connection(self) -> \"tuple[str, dict[str, str]]\":"
+      },
+      {
+        "line": 450,
+        "declaration": "def _debug_probe(self) -> None:"
+      },
+      {
+        "line": 484,
+        "declaration": "def _make_send_handler(self, ws):"
+      },
+      {
+        "line": 526,
+        "declaration": "def _make_confirmed_send_handler(self, ws):"
+      },
+      {
+        "line": 533,
+        "declaration": "def _make_project_context_handler(self):"
+      },
+      {
+        "line": 548,
+        "declaration": "def _block_legacy_context(handler):"
+      },
+      {
+        "line": 556,
+        "declaration": "def _make_vsapi_handler(self):"
+      },
+      {
+        "line": 590,
+        "declaration": "def _make_file_handler(self, ws):"
+      },
+      {
+        "line": 653,
+        "declaration": "async def _enrich_small_text_files(self, ws, env: dict) -> dict:"
+      },
+      {
+        "line": 699,
+        "declaration": "def is_file_capability_response(self, env: dict) -> bool:"
+      },
+      {
+        "line": 702,
+        "declaration": "def handle_file_capability_response(self, env: dict) -> None:"
+      },
+      {
+        "line": 712,
+        "declaration": "def _bind_connection_agent_identity(self, response_headers):"
+      },
+      {
+        "line": 722,
+        "declaration": "def _prepare_blocker_driver_wake(self,env):"
+      },
+      {
+        "line": 734,
+        "declaration": "def _make_task_flow_handler(self):"
+      },
+      {
+        "line": 767,
+        "declaration": "def _make_spec_write_handler(self, ws):"
+      },
+      {
+        "line": 843,
+        "declaration": "def session_capabilities_envelope(self, outbound_capabilities=None) -> dict:"
+      },
+      {
+        "line": 866,
+        "declaration": "async def _run_once(self) -> None:"
+      },
+      {
+        "line": 1001,
+        "declaration": "async def recv_loop(self, ws) -> None:"
+      },
+      {
+        "line": 1107,
+        "declaration": "async def file_inbound_worker_loop(self, ws) -> None:"
+      },
+      {
+        "line": 1118,
+        "declaration": "async def handle_provision(self, ws, env: dict) -> None:"
+      },
+      {
+        "line": 1132,
+        "declaration": "def _get_self_updater(self):"
+      },
+      {
+        "line": 1142,
+        "declaration": "async def _send_update_receipt(self, ws, meta, stage, reason=\"\"):"
+      },
+      {
+        "line": 1147,
+        "declaration": "async def handle_helper_update(self, ws, env):"
+      },
+      {
+        "line": 1183,
+        "declaration": "async def handle_update_confirmation(self, ws, env):"
+      },
+      {
+        "line": 1191,
+        "declaration": "async def buffer_if_busy(self, ws, env: dict) -> bool:"
+      },
+      {
+        "line": 1221,
+        "declaration": "async def send_busy_ack(self, ws, env: dict, text: str | None = None) -> None:"
+      },
+      {
+        "line": 1230,
+        "declaration": "async def pending_drain_loop(self, ws) -> None:"
+      },
+      {
+        "line": 1248,
+        "declaration": "async def process_inbound_message(self, ws, env: dict, raise_adapter_errors: bool = False,"
+      },
+      {
+        "line": 1351,
+        "declaration": "def is_delivery(self, env: dict) -> bool:"
+      },
+      {
+        "line": 1354,
+        "declaration": "def delivery_ack(self, delivery_id: str, state: str, **extra: object) -> dict:"
+      },
+      {
+        "line": 1359,
+        "declaration": "def _queue_driver_busy_ack(self, delivery_id: str) -> bool:"
+      },
+      {
+        "line": 1370,
+        "declaration": "def is_delivery_cancel(self, env: dict) -> bool:"
+      },
+      {
+        "line": 1373,
+        "declaration": "def delivery_cancel_ack(self, message_id: str, delivery_id: str, result: str, **extra: object) -> dict:"
+      },
+      {
+        "line": 1381,
+        "declaration": "async def handle_delivery_cancel(self, ws, env: dict) -> None:"
+      },
+      {
+        "line": 1404,
+        "declaration": "async def _skip_v2_model_delivery(self, env):"
+      },
+      {
+        "line": 1412,
+        "declaration": "async def accept_delivery(self, ws, env: dict) -> None:"
+      },
+      {
+        "line": 1505,
+        "declaration": "async def delivery_worker_loop(self, ws) -> None:"
+      },
+      {
+        "line": 1641,
+        "declaration": "async def delivery_ack_outbox_loop(self, ws):"
+      },
+      {
+        "line": 1691,
+        "declaration": "def reply_body(self, env: dict, reply_body: str) -> str:"
+      },
+      {
+        "line": 1695,
+        "declaration": "def is_agent_network_skill(self, env: dict) -> bool:"
+      },
+      {
+        "line": 1698,
+        "declaration": "def is_terminal_input(self, env: dict) -> bool:"
+      },
+      {
+        "line": 1701,
+        "declaration": "def is_terminal_interrupt(self, env: dict) -> bool:"
+      },
+      {
+        "line": 1704,
+        "declaration": "async def handle_terminal_interrupt(self, ws, env: dict) -> None:"
+      },
+      {
+        "line": 1718,
+        "declaration": "async def handle_terminal_input(self, env: dict) -> None:"
+      },
+      {
+        "line": 1724,
+        "declaration": "def is_terminal_resize(self, env: dict) -> bool:"
+      },
+      {
+        "line": 1727,
+        "declaration": "async def handle_terminal_resize(self, env: dict) -> None:"
+      },
+      {
+        "line": 1738,
+        "declaration": "def is_terminal_refresh(self, env: dict) -> bool:"
+      },
+      {
+        "line": 1741,
+        "declaration": "async def handle_terminal_refresh(self, ws, env: dict) -> None:"
+      },
+      {
+        "line": 1750,
+        "declaration": "async def inject_agent_network_skill(self, env: dict) -> bool:"
+      },
+      {
+        "line": 1765,
+        "declaration": "def _is_real_business_input(self, env: dict) -> bool:"
+      },
+      {
+        "line": 1776,
+        "declaration": "async def _ipc_server(self, ws, send_handler=None):"
+      },
+      {
+        "line": 1816,
+        "declaration": "def _make_desktop_inbox_handler(self, ws=None):"
+      },
+      {
+        "line": 1861,
+        "declaration": "def install_upload_command(self) -> None:"
+      },
+      {
+        "line": 1892,
+        "declaration": "def upload_configured(self) -> bool:"
+      },
+      {
+        "line": 1895,
+        "declaration": "def upload_capable(self) -> bool:"
+      },
+      {
+        "line": 1899,
+        "declaration": "def upload_addendum_text(self) -> str:"
+      },
+      {
+        "line": 1902,
+        "declaration": "def upload_addendum_due(self) -> str:"
+      },
+      {
+        "line": 1913,
+        "declaration": "async def _request_upload_ticket(self, ws, size: int) -> dict:"
+      },
+      {
+        "line": 1928,
+        "declaration": "def _make_upload_handler(self, ws):"
+      },
+      {
+        "line": 1991,
+        "declaration": "def install_send_script(self) -> None:"
+      },
+      {
+        "line": 2008,
+        "declaration": "def online_list_path(self) -> str:"
+      },
+      {
+        "line": 2016,
+        "declaration": "def write_online_tree(self, meta):"
+      },
+      {
+        "line": 2026,
+        "declaration": "def write_online_list(self, body: str | None) -> None:"
+      },
+      {
+        "line": 2032,
+        "declaration": "def _write_online_list(self, body: str | None) -> None:"
+      },
+      {
+        "line": 2051,
+        "declaration": "async def online_list_heartbeat_loop(self) -> None:"
+      },
+      {
+        "line": 2058,
+        "declaration": "def apply_mirror_control(self, env: dict) -> None:"
+      },
+      {
+        "line": 2065,
+        "declaration": "def remember_broadcast_mirror_decision(self, env: dict) -> None:"
+      },
+      {
+        "line": 2075,
+        "declaration": "def should_skip_mirror_event(self, role: str, text: str) -> bool:"
+      },
+      {
+        "line": 2091,
+        "declaration": "def should_skip_mirror_text(self, text: str) -> bool:"
+      },
+      {
+        "line": 2094,
+        "declaration": "async def recv_control_loop(self, ws) -> None:"
+      },
+      {
+        "line": 2105,
+        "declaration": "def producer_envelope(self, body: str, role: str = \"producer\") -> dict:"
+      },
+      {
+        "line": 2118,
+        "declaration": "async def producer_stdin_loop(self, ws) -> None:"
+      },
+      {
+        "line": 2133,
+        "declaration": "async def outbox_loop(self, ws) -> None:"
+      },
+      {
+        "line": 2153,
+        "declaration": "async def mirror_loop(self, ws) -> None:"
+      },
+      {
+        "line": 2196,
+        "declaration": "async def terminal_loop(self, ws) -> None:"
+      },
+      {
+        "line": 2244,
+        "declaration": "def _make_delivery_status_handler(self, ws):"
+      },
+      {
+        "line": 2250,
+        "declaration": "def _make_heartbeat_handler(self, ws):"
+      },
+      {
+        "line": 2268,
+        "declaration": "async def inbox_progress_loop(self, ws):"
+      },
+      {
+        "line": 2291,
+        "declaration": "async def agent_disk_metrics_loop(self, ws) -> None:"
+      },
+      {
+        "line": 2309,
+        "declaration": "async def session_event_loop(self, ws) -> None:"
+      }
+    ],
+    "tools/sessionhelper/sessionhelper/external_send.py": [
+      {
+        "line": 22,
+        "declaration": "def __init__(self, owner):"
+      },
+      {
+        "line": 32,
+        "declaration": "def prepare(self, ws, cap_nonce):"
+      },
+      {
+        "line": 42,
+        "declaration": "def ready(self, ws):"
+      },
+      {
+        "line": 45,
+        "declaration": "async def wait_capability(self,ws):"
+      },
+      {
+        "line": 56,
+        "declaration": "def receive(self, ws, env):"
+      },
+      {
+        "line": 109,
+        "declaration": "async def request(self, ws, source, digest, from_address, *, to=None, body='', meta=None, timeout=3):"
+      },
+      {
+        "line": 148,
+        "declaration": "def abort(self, ws):"
+      }
+    ],
+    "tools/sessionhelper/sessionhelper/outbound_queue.py": [
+      {
+        "line": 22,
+        "declaration": "def __init__(self, reason, retryable=False):"
+      },
+      {
+        "line": 39,
+        "declaration": "def __init__(self, path, *, clock=time.time, retention=DEFAULT_CALLER_RETENTION):"
+      },
+      {
+        "line": 81,
+        "declaration": "def db(self):"
+      },
+      {
+        "line": 88,
+        "declaration": "def update_peer(self, sender_id, targets):"
+      },
+      {
+        "line": 113,
+        "declaration": "def sender(self):"
+      },
+      {
+        "line": 119,
+        "declaration": "def external_target(target):"
+      },
+      {
+        "line": 142,
+        "declaration": "def external_outcome(row):"
+      },
+      {
+        "line": 149,
+        "declaration": "def reserve_external(self, request_id, target, body, meta, sender_address, *, connected):"
+      },
+      {
+        "line": 184,
+        "declaration": "def submit(self, request_id, target, body, meta, *, actor_id=None, accept_new=True):"
+      },
+      {
+        "line": 192,
+        "declaration": "def _submit(self, request_id, target, body, meta, *, actor_id=None, accept_new=True):"
+      },
+      {
+        "line": 239,
+        "declaration": "def status(self, request_id, *, actor_id=None, sender_address=None):"
+      },
+      {
+        "line": 263,
+        "declaration": "def record(self,db,row,phase,reason,delivery_id='',error_type=''):"
+      },
+      {
+        "line": 274,
+        "declaration": "def outcome(row):"
+      },
+      {
+        "line": 284,
+        "declaration": "def expire(self):"
+      },
+      {
+        "line": 296,
+        "declaration": "def claim(self, owner, sender_id):"
+      },
+      {
+        "line": 310,
+        "declaration": "def finish(self, request_id, owner, *, phase, reason='', delivery_id='', error_type=''):"
+      },
+      {
+        "line": 323,
+        "declaration": "def unsupported_peer(self):"
+      },
+      {
+        "line": 333,
+        "declaration": "def external_fence(self, request_id, sender_address):"
+      },
+      {
+        "line": 342,
+        "declaration": "def record_external_result(self, request_id, sender_address, stable_sender, result=None):"
+      },
+      {
+        "line": 406,
+        "declaration": "def read_external_result(self,request_id,sender_address,stable_sender):"
+      }
+    ],
+    "tools/sessionhelper/sessionhelper/outbound_receipt.py": [
+      {
+        "line": 16,
+        "declaration": "def __init__(self, message, *, source_message_id=\"\"):"
+      },
+      {
+        "line": 26,
+        "declaration": "def __init__(self, session_names):"
+      },
+      {
+        "line": 38,
+        "declaration": "def prepare(self, ws):"
+      },
+      {
+        "line": 48,
+        "declaration": "def valid_hub_address(self, env):"
+      },
+      {
+        "line": 54,
+        "declaration": "async def send(self, ws, to, body, from_addr, meta=None, *, timeout=10, observational=False, source_id=None, recovery=None):"
+      },
+      {
+        "line": 96,
+        "declaration": "def receive(self, ws, env):"
+      },
+      {
+        "line": 148,
+        "declaration": "async def query_status(self, ws, delivery_id, *, timeout=2):"
+      },
+      {
+        "line": 173,
+        "declaration": "def abort(self, ws):"
+      }
+    ],
+    "tools/sessionhelper/sessionhelper/outbound_recovery.py": [
+      {
+        "line": 17,
+        "declaration": "def __init__(self, path, broker, source_address, refresh=None, *, retention=None, require_writer=False):"
+      },
+      {
+        "line": 34,
+        "declaration": "def handler(self):"
+      },
+      {
+        "line": 67,
+        "declaration": "def external_source(self):"
+      },
+      {
+        "line": 76,
+        "declaration": "def _external_generation_valid(self,generation):"
+      },
+      {
+        "line": 79,
+        "declaration": "async def send_external(self, to, body, meta, request_id):"
+      },
+      {
+        "line": 125,
+        "declaration": "async def query_external(self,request_id,fence):"
+      },
+      {
+        "line": 150,
+        "declaration": "async def run(self):"
+      },
+      {
+        "line": 185,
+        "declaration": "def release_writer_lock(self):"
+      },
+      {
+        "line": 199,
+        "declaration": "async def step(self):"
+      }
+    ],
+    "tools/sessionhelper/sessionhelper/send_dingwei.py": [
+      {
+        "line": 72,
+        "declaration": "def __init__(self, reason, request_id, retryable=False):"
+      },
+      {
+        "line": 76,
+        "declaration": "def outcome(self):"
+      }
+    ],
+    "tools/sessionhelper/tests/test_external_send_results.py": [
+      {
+        "line": 28,
+        "declaration": "def setUp(self):"
+      },
+      {
+        "line": 40,
+        "declaration": "def connect(self, stable='stable-agent', negotiate=True):"
+      },
+      {
+        "line": 67,
+        "declaration": "async def submit(self, rid='request', body='正文 canary-body', target='ou_fixture#u_fixture#UnifiedRobot'):"
+      },
+      {
+        "line": 70,
+        "declaration": "async def test_immediate_api_receipt_persisted_and_duplicate_body_never_replayed(self):"
+      },
+      {
+        "line": 86,
+        "declaration": "async def test_restart_and_reauthentication_status_only_has_control_frame(self):"
+      },
+      {
+        "line": 100,
+        "declaration": "async def test_legacy_unbound_unknown_is_not_bound_by_missing_hub_result(self):"
+      },
+      {
+        "line": 115,
+        "declaration": "async def test_same_name_new_stable_actor_cannot_read_prior_success(self):"
+      },
+      {
+        "line": 124,
+        "declaration": "async def test_semantic_conflict_cannot_reuse_fence_after_success(self):"
+      },
+      {
+        "line": 129,
+        "declaration": "async def test_five_column_old_writer_survives_new_companion_schema(self):"
+      },
+      {
+        "line": 139,
+        "declaration": "async def test_wrong_nonce_stale_ws_or_weak_success_never_confirm(self):"
+      },
+      {
+        "line": 161,
+        "declaration": "async def test_capability_independent_of_agent_directory_and_cancel_cleans_waiter(self):"
+      },
+      {
+        "line": 175,
+        "declaration": "async def test_writer_revocation_after_fence_prevents_any_body_write(self):"
+      },
+      {
+        "line": 188,
+        "declaration": "async def test_live_app_requires_writer_flock_before_external_admission(self):"
+      },
+      {
+        "line": 218,
+        "declaration": "async def test_live_sender_waits_for_capability_before_any_body(self):"
+      },
+      {
+        "line": 248,
+        "declaration": "async def test_production_app_wires_writer_requirement_without_test_environment_switch(self):"
+      },
+      {
+        "line": 262,
+        "declaration": "async def test_result_retention_drops_detail_but_never_legacy_fence(self):"
+      },
+      {
+        "line": 277,
+        "declaration": "def test_standalone_send_script_has_strict_new_success_shape(self):"
+      },
+      {
+        "line": 287,
+        "declaration": "async def test_same_source_has_at_most_one_pending_query(self):"
+      },
+      {
+        "line": 309,
+        "declaration": "async def test_local_result_commit_failure_never_confirms_or_replays(self):"
+      },
+      {
+        "line": 324,
+        "declaration": "async def test_external_cancel_propagates_and_never_resends_fenced_body(self):"
+      }
+    ],
+    "tools/sessionhelper/tests/test_outbound_queue.py": [
+      {
+        "line": 13,
+        "declaration": "def setUp(self):"
+      },
+      {
+        "line": 18,
+        "declaration": "def test_automatic_replay_window_stays_within_hub_retention_contract(self):"
+      },
+      {
+        "line": 23,
+        "declaration": "def test_offline_admission_restart_and_conflict(self):"
+      },
+      {
+        "line": 39,
+        "declaration": "def test_explicit_owner_key_is_not_silently_discarded(self):"
+      },
+      {
+        "line": 45,
+        "declaration": "def test_capacity_and_expiry_preserve_unknown(self):"
+      },
+      {
+        "line": 52,
+        "declaration": "def test_new_identity_cannot_claim_old_sender_or_target(self):"
+      },
+      {
+        "line": 63,
+        "declaration": "def test_absent_status_is_unknown_not_proof_of_non_acceptance(self):"
+      },
+      {
+        "line": 69,
+        "declaration": "def test_directory_failure_preserves_only_same_sender_cached_binding(self):"
+      },
+      {
+        "line": 79,
+        "declaration": "def test_attempt_audit_is_body_free_bounded_and_separate_from_fence(self):"
+      },
+      {
+        "line": 94,
+        "declaration": "def test_replacement_sender_cannot_recover_prior_receipt_before_catalog_tick(self):"
+      },
+      {
+        "line": 100,
+        "declaration": "def test_byte_budget_is_utf8_and_rejects_new_body_without_evicting_old(self):"
+      },
+      {
+        "line": 112,
+        "declaration": "async def test_offline_unattempted_request_expires(self):"
+      },
+      {
+        "line": 119,
+        "declaration": "async def test_missing_capability_deadline_is_explicit(self):"
+      },
+      {
+        "line": 125,
+        "declaration": "async def test_unsupported_unknown_is_not_automatically_replayed_on_upgrade(self):"
+      },
+      {
+        "line": 140,
+        "declaration": "async def test_unsupported_generation_does_not_overwrite_prior_receipt(self):"
+      },
+      {
+        "line": 154,
+        "declaration": "async def test_disconnect_then_same_id_and_lost_receipt_recovery(self):"
+      },
+      {
+        "line": 176,
+        "declaration": "async def test_current_refusal_after_lost_receipt_preserves_original_unknown(self):"
+      },
+      {
+        "line": 211,
+        "declaration": "async def test_old_or_missing_capability_never_writes(self):"
+      },
+      {
+        "line": 222,
+        "declaration": "async def test_only_one_process_writer_can_hold_outbox(self):"
+      },
+      {
+        "line": 243,
+        "declaration": "def test_caller_id_is_journaled_before_ipc_write_and_unknown_recovers_id(self):"
+      },
+      {
+        "line": 258,
+        "declaration": "def test_ipc_submission_passes_caller_id_and_queries_without_resending(self):"
+      },
+      {
+        "line": 276,
+        "declaration": "def test_cli_ipc_ok_without_responsibility_is_not_success(self):"
+      },
+      {
+        "line": 287,
+        "declaration": "def test_mcp_status_transport_error_keeps_original_query_id(self):"
+      },
+      {
+        "line": 294,
+        "declaration": "def test_mcp_caller_journal_failure_never_dispatches(self):"
+      },
+      {
+        "line": 303,
+        "declaration": "async def test_real_run_forever_accepts_during_transport_outage(self):"
+      },
+      {
+        "line": 337,
+        "declaration": "def test_accepted_requires_correlated_responsibility_identifiers(self):"
+      },
+      {
+        "line": 352,
+        "declaration": "def setUp(self):"
+      },
+      {
+        "line": 362,
+        "declaration": "def seed(self,ident,created):"
+      },
+      {
+        "line": 365,
+        "declaration": "def rows(self):"
+      },
+      {
+        "line": 367,
+        "declaration": "def test_old_schema_migration_preserves_ids_and_starts_safe_window(self):"
+      },
+      {
+        "line": 379,
+        "declaration": "def test_window_capacity_ignores_expired_and_cleanup_is_bounded(self):"
+      },
+      {
+        "line": 392,
+        "declaration": "def test_window_same_id_and_conflicting_digest_survive(self):"
+      },
+      {
+        "line": 398,
+        "declaration": "def test_pending_outbox_ids_are_never_deleted(self):"
+      },
+      {
+        "line": 407,
+        "declaration": "def test_unregistered_outbox_does_not_allow_cleanup(self):"
+      },
+      {
+        "line": 412,
+        "declaration": "def test_locked_or_missing_outbox_is_not_inferred_terminal(self):"
+      },
+      {
+        "line": 426,
+        "declaration": "def test_pending_snapshot_holds_writer_until_caller_commit(self):"
+      },
+      {
+        "line": 442,
+        "declaration": "def test_caller_full_cli_and_mcp_return_structured_retryable_rejection(self):"
+      },
+      {
+        "line": 446,
+        "declaration": "def test_caller_conflict_cli_and_mcp_do_not_become_invalid_arguments(self):"
+      },
+      {
+        "line": 450,
+        "declaration": "def assert_refused_both(self,rid,body,reason,retryable,split=False):"
+      },
+      {
+        "line": 466,
+        "declaration": "def test_helper_retention_bounds_and_configuration_reject_at_startup(self):"
+      },
+      {
+        "line": 476,
+        "declaration": "def test_outbox_history_cleanup_releases_capacity_but_preserves_pending(self):"
+      },
+      {
+        "line": 495,
+        "declaration": "def setUp(self):"
+      },
+      {
+        "line": 512,
+        "declaration": "async def submit(self,target=None,request_id='external',body='fixture-body',meta=None):"
+      },
+      {
+        "line": 515,
+        "declaration": "def counts(self):"
+      },
+      {
+        "line": 520,
+        "declaration": "async def test_explicit_personal_group_two_and_three_part_addresses_write_once(self):"
+      },
+      {
+        "line": 532,
+        "declaration": "async def test_preserves_business_meta_without_agent_receipt_or_recovery_flags(self):"
+      },
+      {
+        "line": 544,
+        "declaration": "async def test_same_intent_concurrent_restart_and_background_step_never_resend(self):"
+      },
+      {
+        "line": 554,
+        "declaration": "async def test_write_error_is_unknown_and_retry_on_new_connection_does_not_send(self):"
+      },
+      {
+        "line": 564,
+        "declaration": "async def test_cancelled_send_keeps_fence_and_does_not_resend(self):"
+      },
+      {
+        "line": 576,
+        "declaration": "async def test_offline_new_intent_is_not_fenced_but_prior_unknown_stays_unknown(self):"
+      },
+      {
+        "line": 585,
+        "declaration": "async def test_generation_change_after_fence_cannot_write_on_old_ws(self):"
+      },
+      {
+        "line": 597,
+        "declaration": "async def test_identity_permission_and_directory_misses_do_not_fall_back(self):"
+      },
+      {
+        "line": 609,
+        "declaration": "async def test_agent_positive_still_uses_durable_queue_and_no_direct_write(self):"
+      },
+      {
+        "line": 614,
+        "declaration": "async def test_static_unsupported_shapes_are_not_retryable(self):"
+      },
+      {
+        "line": 625,
+        "declaration": "async def test_external_and_agent_request_ids_share_conflict_fence(self):"
+      },
+      {
+        "line": 636,
+        "declaration": "async def test_external_unknown_fence_not_evicted_and_quota_fails_before_write(self):"
+      },
+      {
+        "line": 646,
+        "declaration": "async def test_external_fence_stores_digest_not_body_and_status_checks_sender(self):"
+      },
+      {
+        "line": 656,
+        "declaration": "async def test_enrolled_placeholder_uses_validated_hub_owner_key(self):"
+      },
+      {
+        "line": 672,
+        "declaration": "async def test_untrusted_capability_cannot_supply_enrolled_owner(self):"
+      }
+    ]
+  }
+}

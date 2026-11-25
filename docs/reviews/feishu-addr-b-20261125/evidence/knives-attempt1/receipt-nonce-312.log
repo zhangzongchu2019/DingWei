@@ -1,0 +1,26 @@
+test_wrong_nonce_stale_ws_or_weak_success_never_confirm (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_wrong_nonce_stale_ws_or_weak_success_never_confirm) ... FAIL
+
+======================================================================
+FAIL: test_wrong_nonce_stale_ws_or_weak_success_never_confirm (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_wrong_nonce_stale_ws_or_weak_success_never_confirm)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/wt-feishu-b-knives-20261125/tools/sessionhelper/tests/test_external_send_results.py", line 144, in test_wrong_nonce_stale_ws_or_weak_success_never_confirm
+    with self.assertRaises(asyncio.TimeoutError):
+AssertionError: TimeoutError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.032s
+
+FAILED (failures=1)

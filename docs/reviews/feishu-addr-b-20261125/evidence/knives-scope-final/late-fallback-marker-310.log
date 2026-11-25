@@ -1,0 +1,22 @@
+test_legacy_unbound_unknown_is_not_bound_by_missing_hub_result (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest) ... ERROR
+
+======================================================================
+ERROR: test_legacy_unbound_unknown_is_not_bound_by_missing_hub_result (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/unittest/async_case.py", line 64, in _callTestMethod
+    self._callMaybeAsync(method)
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/unittest/async_case.py", line 87, in _callMaybeAsync
+    return self._asyncioTestLoop.run_until_complete(fut)
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/asyncio/base_events.py", line 649, in run_until_complete
+    return future.result()
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/unittest/async_case.py", line 101, in _asyncioLoopRunner
+    ret = await awaitable
+  File "/tmp/wt-feishu-b-knives-20261125/tools/sessionhelper/tests/test_external_send_results.py", line 112, in test_legacy_unbound_unknown_is_not_bound_by_missing_hub_result
+    self.assertIs(old.frames[0]['meta']['external_send_receipt_v1'],False)
+KeyError: 'external_send_receipt_v1'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.056s
+
+FAILED (errors=1)

@@ -1,0 +1,13 @@
+=== RUN   TestExternalRealMCPHelperHubNativeQueryRoundTrip
+2026/11/25 09:15:21 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:15:21 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:15:21 session handshake timing key_id=u_zzc session=fixture total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":360,"queue_peak_items":1,"reader_age_ms":3012,"reader_frame_bytes":360,"reader_frame_type":"text","reason":"peer_normal","session":"fixture","utc":"2026-11-25T09:15:24.618261263Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":582,"write_budget_ms":20000,"write_bytes":321}
+2026/11/25 09:15:24 session handshake timing key_id=u_zzc session=fixture total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":2,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":394,"queue_peak_items":1,"reader_age_ms":185,"reader_frame_bytes":394,"reader_frame_type":"text","reason":"peer_normal","session":"fixture","utc":"2026-11-25T09:15:24.855687895Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":185,"write_budget_ms":20000,"write_bytes":551}
+    external_send_roundtrip_test.go:126: [ipc_listener] listening on /tmp/b-rt-b_kyai1s/mcp.sock
+        {"result": "EXTERNAL_REAL_ROUNDTRIP_PASS", "business_frames": 1, "query_frames": 1, "receipt_dropped": 1}
+         independent local API acceptances=1; no real Feishu
+--- PASS: TestExternalRealMCPHelperHubNativeQueryRoundTrip (3.74s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/cmd/workpulse	3.755s

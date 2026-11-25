@@ -1,0 +1,1402 @@
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.01s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.26s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.99s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.27s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.01s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.23s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.00s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.24s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.97s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.27s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.09s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.30s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.25s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.99s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.25s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.95s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.22s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.23s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.92s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.22s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.93s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.22s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.24s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.94s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.22s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.97s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.23s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.92s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.22s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.23s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.89s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.22s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.22s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.22s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.91s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.21s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.22s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.23s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.00s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.25s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.98s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.27s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.02s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.25s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.01s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.24s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.07s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.28s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.28s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.02s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.26s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.97s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.23s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.97s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.24s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.95s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.22s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.23s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.99s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.26s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.94s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.23s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.01s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.27s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.98s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.25s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.94s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.22s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.23s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.00s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.25s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.98s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.23s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.96s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.22s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.91s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.22s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.22s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.00s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.23s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.14s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.37s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (3.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.59s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.66s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.95s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (1.07s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.50s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.26s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.01s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.27s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.16s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.30s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.30s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.28s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.28s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.09s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.29s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.26s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.04s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.25s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.96s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.24s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.95s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.24s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.93s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.22s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.01s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.25s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.00s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.25s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.95s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.23s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.00s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.25s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.04s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.27s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.96s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.22s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.25s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.99s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.24s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.96s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.23s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.96s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.24s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.03s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.28s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.24s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.03s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.27s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.99s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.24s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.07s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.29s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.28s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.06s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.26s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.00s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.23s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.99s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.27s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.05s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.25s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.94s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.23s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.93s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.22s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.23s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.98s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.22s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.25s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.97s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.26s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.94s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.23s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.00s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.25s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.98s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.24s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.08s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.28s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.26s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.05s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.26s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.07s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.26s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.98s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.22s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.99s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.24s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.96s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.23s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.05s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.28s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.27s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.07s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.26s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.15s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.29s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.33s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.25s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.04s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.26s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.01s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.29s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.02s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.25s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.06s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.27s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.00s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.22s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.00s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.25s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.03s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.27s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.05s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.30s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.25s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.97s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.22s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.25s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.95s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.23s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.02s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.25s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.18s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.31s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.29s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.30s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.01s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.27s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.99s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.26s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.97s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.23s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.25s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.01s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.26s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.98s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.23s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.12s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.29s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.30s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.05s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.25s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.06s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.28s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.27s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.05s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.25s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.27s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.26s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (1.16s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.28s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.30s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.29s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.29s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.99s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.26s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/cmd/workpulse	102.928s

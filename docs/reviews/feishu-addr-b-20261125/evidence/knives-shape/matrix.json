@@ -1,0 +1,54 @@
+[
+  {
+    "knife": "strict-success-shape",
+    "runtime": "310",
+    "source_file": "tools/sessionhelper/sessionhelper/send_dingwei.py",
+    "target": "valid=(out.get('confirmation')=='api_accepted' and out.get('reason')=='external_api_accepted' and valid_external_message_id(out.get('external_message_id')))",
+    "replacement": "valid=True",
+    "replacements": 1,
+    "command": [
+      "/tmp/coder-real-py310-review-venv/bin/python3",
+      "-m",
+      "unittest",
+      "tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_standalone_send_script_has_strict_new_success_shape",
+      "-v"
+    ],
+    "rc": 1,
+    "expected_red": "AssertionError",
+    "business_red": true,
+    "elapsed_s": 0.12781639071181417,
+    "source_sha256": "306fd24c6ee7b027925e1bf3fc3a2e756987f670ca8abb9035d7dad1f8b69e92"
+  },
+  {
+    "knife": "strict-success-shape",
+    "runtime": "312",
+    "source_file": "tools/sessionhelper/sessionhelper/send_dingwei.py",
+    "target": "valid=(out.get('confirmation')=='api_accepted' and out.get('reason')=='external_api_accepted' and valid_external_message_id(out.get('external_message_id')))",
+    "replacement": "valid=True",
+    "replacements": 1,
+    "command": [
+      "/tmp/coder-0232-locked-venv/bin/python3",
+      "-m",
+      "unittest",
+      "tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_standalone_send_script_has_strict_new_success_shape",
+      "-v"
+    ],
+    "rc": 1,
+    "expected_red": "AssertionError",
+    "business_red": true,
+    "elapsed_s": 0.13230503303930163,
+    "source_sha256": "306fd24c6ee7b027925e1bf3fc3a2e756987f670ca8abb9035d7dad1f8b69e92"
+  },
+  {
+    "knife": "strict-success-shape",
+    "runtime": "310",
+    "restored": true,
+    "rc": 0
+  },
+  {
+    "knife": "strict-success-shape",
+    "runtime": "312",
+    "restored": true,
+    "rc": 0
+  }
+]

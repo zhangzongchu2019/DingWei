@@ -1,0 +1,4 @@
+=== RUN   TestExternalSendNoOpUpdateIsNotPersistenceAndExpiryIsReadOnly
+--- PASS: TestExternalSendNoOpUpdateIsNotPersistenceAndExpiryIsReadOnly (0.21s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/store	0.220s

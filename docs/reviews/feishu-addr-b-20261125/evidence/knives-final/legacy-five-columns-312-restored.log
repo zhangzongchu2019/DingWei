@@ -1,0 +1,6 @@
+test_five_column_old_writer_survives_new_companion_schema (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_five_column_old_writer_survives_new_companion_schema) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.054s
+
+OK

@@ -1,0 +1,10 @@
+=== RUN   TestExternalSendCapacityLimitsAreIndependentlyEnforced
+=== RUN   TestExternalSendCapacityLimitsAreIndependentlyEnforced/global
+=== RUN   TestExternalSendCapacityLimitsAreIndependentlyEnforced/sender
+=== RUN   TestExternalSendCapacityLimitsAreIndependentlyEnforced/pending
+--- PASS: TestExternalSendCapacityLimitsAreIndependentlyEnforced (0.58s)
+    --- PASS: TestExternalSendCapacityLimitsAreIndependentlyEnforced/global (0.19s)
+    --- PASS: TestExternalSendCapacityLimitsAreIndependentlyEnforced/sender (0.20s)
+    --- PASS: TestExternalSendCapacityLimitsAreIndependentlyEnforced/pending (0.19s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/store	0.582s

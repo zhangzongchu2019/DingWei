@@ -1,0 +1,6 @@
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+    external_send_test.go:296: rollback quarantine 0 <nil>
+--- FAIL: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.21s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	0.214s
+FAIL

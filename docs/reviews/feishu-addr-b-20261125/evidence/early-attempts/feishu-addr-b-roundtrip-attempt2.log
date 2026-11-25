@@ -1,0 +1,34 @@
+=== RUN   TestExternalRealMCPHelperHubNativeQueryRoundTrip
+2026/11/25 08:32:33 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 08:32:33 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+    external_send_roundtrip_test.go:112: local external result roundtrip: exit status 1
+        [ipc_listener] listening on /tmp/b-rt-u5a1th_l/mcp.sock
+        Traceback (most recent call last):
+          File "/tmp/TestExternalRealMCPHelperHubNativeQueryRoundTrip1601587079/002/roundtrip.py", line 72, in <module>
+            asyncio.run(main())
+          File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+            return runner.run(main)
+                   ^^^^^^^^^^^^^^^^
+          File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+            return self._loop.run_until_complete(task)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+            return future.result()
+                   ^^^^^^^^^^^^^^^
+          File "/tmp/TestExternalRealMCPHelperHubNativeQueryRoundTrip1601587079/002/roundtrip.py", line 46, in main
+            ws,wrapped,reader=await connect(True)
+                              ^^^^^^^^^^^^^^^^^^^
+          File "/tmp/TestExternalRealMCPHelperHubNativeQueryRoundTrip1601587079/002/roundtrip.py", line 33, in connect
+            ws=await websockets.connect(config['url'],extra_headers={'Authorization':'Bearer '+config['credential']})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          File "/tmp/coder-0232-locked-venv/lib/python3.12/site-packages/websockets/asyncio/client.py", line 541, in __await_impl__
+            self.connection = await self.create_connection()
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          File "/tmp/coder-0232-locked-venv/lib/python3.12/site-packages/websockets/asyncio/client.py", line 467, in create_connection
+            _, connection = await loop.create_connection(factory, **kwargs)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        TypeError: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers'
+--- FAIL: TestExternalRealMCPHelperHubNativeQueryRoundTrip (0.46s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/cmd/workpulse	0.472s
+FAIL

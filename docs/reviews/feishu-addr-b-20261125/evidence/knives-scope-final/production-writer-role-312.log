@@ -1,0 +1,26 @@
+test_production_app_wires_writer_requirement_without_test_environment_switch (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_production_app_wires_writer_requirement_without_test_environment_switch) ... FAIL
+
+======================================================================
+FAIL: test_production_app_wires_writer_requirement_without_test_environment_switch (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_production_app_wires_writer_requirement_without_test_environment_switch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/wt-feishu-b-knives-20261125/tools/sessionhelper/tests/test_external_send_results.py", line 260, in test_production_app_wires_writer_requirement_without_test_environment_switch
+    self.assertIs(seen.get('require_writer'),True)
+AssertionError: False is not True
+
+----------------------------------------------------------------------
+Ran 1 test in 0.132s
+
+FAILED (failures=1)

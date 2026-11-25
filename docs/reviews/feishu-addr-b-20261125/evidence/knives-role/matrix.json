@@ -1,0 +1,54 @@
+[
+  {
+    "knife": "production-writer-role",
+    "runtime": "310",
+    "source_file": "tools/sessionhelper/sessionhelper/app.py",
+    "target": "retention=self.cfg.outbound_caller_retention_seconds,require_writer=True",
+    "replacement": "retention=self.cfg.outbound_caller_retention_seconds,require_writer=False",
+    "replacements": 1,
+    "command": [
+      "/tmp/coder-real-py310-review-venv/bin/python3",
+      "-m",
+      "unittest",
+      "tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_production_app_wires_writer_requirement_without_test_environment_switch",
+      "-v"
+    ],
+    "rc": 1,
+    "expected_red": "AssertionError",
+    "business_red": true,
+    "elapsed_s": 0.23990971967577934,
+    "source_sha256": "83acbf393e8f216335df703d4db09dc75061659818c15e74e77a5a44d7ec1ce5"
+  },
+  {
+    "knife": "production-writer-role",
+    "runtime": "312",
+    "source_file": "tools/sessionhelper/sessionhelper/app.py",
+    "target": "retention=self.cfg.outbound_caller_retention_seconds,require_writer=True",
+    "replacement": "retention=self.cfg.outbound_caller_retention_seconds,require_writer=False",
+    "replacements": 1,
+    "command": [
+      "/tmp/coder-0232-locked-venv/bin/python3",
+      "-m",
+      "unittest",
+      "tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_production_app_wires_writer_requirement_without_test_environment_switch",
+      "-v"
+    ],
+    "rc": 1,
+    "expected_red": "AssertionError",
+    "business_red": true,
+    "elapsed_s": 0.24378520995378494,
+    "source_sha256": "83acbf393e8f216335df703d4db09dc75061659818c15e74e77a5a44d7ec1ce5"
+  },
+  {
+    "knife": "production-writer-role",
+    "runtime": "310",
+    "restored": true,
+    "rc": 0
+  },
+  {
+    "knife": "production-writer-role",
+    "runtime": "312",
+    "restored": true,
+    "rc": 0
+  }
+]

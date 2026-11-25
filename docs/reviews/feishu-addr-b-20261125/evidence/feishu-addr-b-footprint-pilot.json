@@ -1,0 +1,24 @@
+{
+  "columns": [
+    "key_hash",
+    "state"
+  ],
+  "default_capacity": 65536,
+  "entries": 1000,
+  "freelist_after": 0,
+  "full_application_size_claimed": false,
+  "key_sha256_bytes": 32,
+  "largest_terminal_utf8_bytes": 13,
+  "live_database": false,
+  "logical_payload_bytes": 45000,
+  "logical_payload_bytes_per_entry": 45,
+  "method": "dbstat exact table pages",
+  "migration_sha256": "3d1504cd5348fefd56f949c2b52b8d88f4a733fa5fe06bdba7fbdddf03ff9dcd",
+  "million_estimate_bytes": 57344000,
+  "page_count_after": 462,
+  "page_count_before": 449,
+  "page_size": 4096,
+  "sqlite_version": "3.46.0",
+  "table_bytes": 57344,
+  "table_bytes_per_entry": 57.344
+}

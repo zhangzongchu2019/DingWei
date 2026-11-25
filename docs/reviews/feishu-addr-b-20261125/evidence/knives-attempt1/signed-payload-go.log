@@ -1,0 +1,14 @@
+=== RUN   TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI
+=== RUN   TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI/API_accepted_but_durable_result_fails
+=== RUN   TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI/rendered_payload_changed
+2026/11/25 08:48:01 INFO external API acceptance persisted
+    external_send_test.go:164: unsigned body submitted
+=== RUN   TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI/ability_disabled_preserves_fence
+2026/11/25 08:48:02 WARN external sending paused
+--- FAIL: TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI (0.72s)
+    --- PASS: TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI/API_accepted_but_durable_result_fails (0.22s)
+    --- FAIL: TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI/rendered_payload_changed (0.25s)
+    --- PASS: TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI/ability_disabled_preserves_fence (0.25s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/cmd/workpulse	0.732s
+FAIL

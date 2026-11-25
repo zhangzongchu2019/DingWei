@@ -1,0 +1,10 @@
+goos: linux
+goarch: amd64
+pkg: github.com/zhangzongchu2019/dingwei/cmd/workpulse
+cpu: AMD EPYC 9754 128-Core Processor
+BenchmarkExternalRandomCrashWindow-2   	   10000	   9582065 ns/op
+--- BENCH: BenchmarkExternalRandomCrashWindow-2
+    external_send_random_crash_test.go:273: fixed seed API success K=9 response-lost U=0 post-return U=0 duplicates=0 SIGKILL=1; deliberately injected faults, not normal SLO
+    external_send_random_crash_test.go:273: fixed seed API success K=10042 response-lost U=207 post-return U=91 duplicates=0 SIGKILL=402; deliberately injected faults, not normal SLO
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/cmd/workpulse	98.225s

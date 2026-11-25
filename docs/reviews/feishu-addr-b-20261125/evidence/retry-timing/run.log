@@ -1,0 +1,602 @@
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:06 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32349119
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:06 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32226891
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:06 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32604954
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:06 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32407604
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:06 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32424192
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:07 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32346920
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:07 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32610184
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.24s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.24s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:07 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32280516
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:07 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32258548
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:08 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32077346
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:08 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32309973
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:08 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32207283
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:08 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32523572
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.23s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:08 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32136700
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.23s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.23s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:09 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32101573
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:09 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=33356811
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.23s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.23s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:09 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32266078
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.24s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.24s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:09 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32425452
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.24s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.24s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:10 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=31957907
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.24s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.24s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:10 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32230201
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:10 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32637002
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:10 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=33298356
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.24s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.24s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:11 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32364758
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.25s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.25s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:11 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=33322915
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.24s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.24s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:11 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=33634683
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.24s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.24s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:11 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32657859
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.24s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.24s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:12 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32619653
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.24s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.24s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:12 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32235420
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.24s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.24s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:12 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=31976156
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.23s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.23s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:12 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32244779
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:12 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32353739
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:13 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32434451
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:13 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32476057
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:13 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32877667
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:13 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32460309
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:14 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32650560
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.24s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.24s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:14 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32077976
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:14 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32747761
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:14 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=33132193
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:14 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32947161
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:15 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32539341
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:15 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=31986915
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:15 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32572127
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:15 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32193304
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:15 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32401325
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:16 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32305874
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:16 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32084745
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:16 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32744680
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:16 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32063377
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:16 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32608204
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:17 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32932872
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:17 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32708245
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:17 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32482676
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:17 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32497015
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:18 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32747271
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:18 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32283275
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:18 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32466648
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:18 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32344909
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:18 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32880167
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:19 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32509274
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:19 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32253158
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:19 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32306284
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:19 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32249639
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:20 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32649980
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:20 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32423092
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:20 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32416403
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:20 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32516073
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.23s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.23s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:20 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32198054
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:21 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32726633
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:21 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32374657
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:21 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32053018
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:21 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32138260
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:21 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32554159
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:22 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32375637
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:22 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32430572
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:22 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32520393
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:22 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32198714
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:23 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32486686
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:23 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32755300
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:23 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32822282
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:23 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32760259
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:23 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=33085227
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.23s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.23s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:24 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32400835
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:24 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32368087
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:24 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32317682
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.23s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.23s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:24 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32415972
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:25 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32751230
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.24s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.24s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:25 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32852370
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.24s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.24s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:25 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32171697
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.29s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.29s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:25 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32134620
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:26 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32446009
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:26 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=33553871
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:26 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32375717
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.23s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.23s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:26 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32421382
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:26 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32435571
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:27 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32225531
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.23s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.23s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:27 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=31962037
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:27 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32290585
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:27 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32591675
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 09:08:28 INFO external API acceptance persisted
+    external_send_test.go:223: B_RETRY_WINDOW api_calls=1 result_calls=3 forced_write_failures=2 window_ns=32273617
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/cmd/workpulse	22.099s

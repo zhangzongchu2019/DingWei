@@ -1,0 +1,182 @@
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:38 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:38 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:38 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=1ms register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"hub_shutdown","session":"opus50ts","utc":"2026-11-25T09:26:38.599127273Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.22s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:38 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:38 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:38 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:38.811715471Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.21s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:38 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:38 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:39 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:39.023192808Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.21s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:39 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:39 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:39 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:39.231977129Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.21s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:39 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:39 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:39 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:39.432740833Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.20s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:39 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:39 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:39 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:39.648771655Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.22s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:39 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:39 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:39 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:39.863623632Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.21s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:40 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:40 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:40 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:40.069782129Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.21s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:40 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:40 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:40 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:40.274142522Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.20s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:40 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:40 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:40 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:40.517933712Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.24s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:40 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:40 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:40 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:40.725344167Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.21s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:40 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:40 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:40 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:40.948839339Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.22s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:41 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:41 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:41 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:41.170057985Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.22s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:41 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:41 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:41 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:41.384612052Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.21s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:41 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:41 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:41 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:41.608164649Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.22s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:41 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:41 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:41 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:41.826689338Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.22s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:42 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:42 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:42 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:42.040715976Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.21s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:42 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:42 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:42 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:42.260632399Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.22s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:42 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:42 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:42 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:42.476781869Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.22s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:42 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:42 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:42 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:42.689464169Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.21s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:42 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:42 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:42 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:42.903061699Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.21s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:43 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:43 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:43 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"hub_shutdown","session":"opus50ts","utc":"2026-11-25T09:26:43.110013618Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.21s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:43 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:43 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:43 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:43.320240468Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.21s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:43 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:43 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:43 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:43.538086763Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.22s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:43 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:43 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:43 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:43.758643723Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.22s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:43 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:43 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:43 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:43.971480107Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.21s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:44 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:44 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:44 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:44.181254171Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.21s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:44 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:44 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:44 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:44.40089627Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.22s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:44 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:44 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:44 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:44.621908806Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.22s)
+=== RUN   TestExternalHubSupportedConnectionCannotDowngradeToLegacySend
+2026/11/25 09:26:44 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:26:44 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:26:44 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":655,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":305,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:26:44.855873446Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":458}
+--- PASS: TestExternalHubSupportedConnectionCannotDowngradeToLegacySend (0.23s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/m8	6.483s
