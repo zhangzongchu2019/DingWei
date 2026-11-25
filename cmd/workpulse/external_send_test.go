@@ -173,3 +173,52 @@ func TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI(t *testing.T
 		}
 	})
 }
+
+type externalAmbiguousBeginRepo struct{ m8.ExternalSendRepository }
+
+func (r externalAmbiguousBeginRepo) BeginExternalSend(ctx context.Context, job, attempt string) (*externalsend.Record, bool, error) {
+	row, fresh, e := r.ExternalSendRepository.BeginExternalSend(ctx, job, attempt)
+	if e == nil && fresh {
+		return nil, false, externalsend.ErrUnavailable
+	}
+	return row, fresh, e
+}
+
+type externalTransientFactRepo struct {
+	m8.ExternalSendRepository
+	Failures, Calls int
+}
+
+func (r *externalTransientFactRepo) CompleteExternalSend(ctx context.Context, job, attempt, id string, ms int64) error {
+	r.Calls++
+	if r.Calls <= r.Failures {
+		return externalsend.ErrUnavailable
+	}
+	return r.ExternalSendRepository.CompleteExternalSend(ctx, job, attempt, id, ms)
+}
+func TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage(t *testing.T) {
+	t.Run("sending commit response lost", func(t *testing.T) {
+		st, svc, msg, q, fr1 := nativeExternalFixture(t)
+		svc.Repo = externalAmbiguousBeginRepo{st}
+		g := &externalNativeGateway{}
+		runExternalSendJob(context.Background(), slog.Default(), q, g, fr1, svc, msg)
+		r, e := st.GetExternalSendJob(context.Background(), msg.ID)
+		if e != nil || g.Calls != 0 || r.State != externalsend.Unknown {
+			t.Fatalf("ambiguous sending CAS licensed API or remained pending: calls=%d state=%v err=%v", g.Calls, r, e)
+		}
+		if m, e := q.Dequeue(context.Background()); e != nil || m != nil {
+			t.Fatalf("ambiguous CAS left replayable queue: %+v %v", m, e)
+		}
+	})
+	t.Run("two FULL writes fail before success", func(t *testing.T) {
+		st, svc, msg, q, fr1 := nativeExternalFixture(t)
+		repo := &externalTransientFactRepo{ExternalSendRepository: st, Failures: 2}
+		svc.Repo = repo
+		g := &externalNativeGateway{}
+		runExternalSendJob(context.Background(), slog.Default(), q, g, fr1, svc, msg)
+		r, e := st.GetExternalSendJob(context.Background(), msg.ID)
+		if e != nil || g.Calls != 1 || repo.Calls != 3 || r.State != externalsend.Sent {
+			t.Fatalf("fact retry repeated API or lost confirmed fact: calls=%d writes=%d state=%v err=%v", g.Calls, repo.Calls, r, e)
+		}
+	})
+}

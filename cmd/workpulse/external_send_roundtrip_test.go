@@ -181,6 +181,16 @@ async def main():
    second,result=await mcp('dw_send_status',{'request_id':args['request_id']})
    assert not second.get('isError') and result['phase']=='external_sent' and result['confirmation']=='api_accepted','REAUTH_QUERY_LOST_API_FACT'
    assert result['source_message_id']==source and result['external_message_id'].startswith('om_'),'CORRELATION_ID_DRIFT'
+   from sessionhelper import send_dingwei
+   cli_env=dict(os.environ);cli_env['SH_MCP_IPC_SOCK']=cfg.mcp_ipc_sock
+   async def cli(arguments):
+    return await asyncio.to_thread(subprocess.run,[sys.executable,'-B',send_dingwei.__file__,*arguments],env=cli_env,cwd=root,text=True,capture_output=True,timeout=10)
+   confirmed=await cli(['--status',args['request_id']])
+   assert confirmed.returncode==0 and not confirmed.stderr and json.loads(confirmed.stdout)['phase']=='external_sent','CLI_STATUS_TRUE_API_RC0_LOST'
+   missing=await cli(['--status','missing-external-request'])
+   assert missing.returncode==2 and json.loads(missing.stdout)['phase']=='unknown','CLI_UNKNOWN_RC2_LOST'
+   conflict=await cli([args['to'],'--request-id',args['request_id'],'changed synthetic body'])
+   assert conflict.returncode==1 and json.loads(conflict.stdout)['reason']=='idempotency_conflict','CLI_REJECTED_RC1_LOST'
    third,again=await mcp('send_message',args)
    assert not third.get('isError') and again['phase']=='external_sent','DUPLICATE_CALLER_NOT_SETTLED'
    business=[e for e in writes if e.get('body')]
