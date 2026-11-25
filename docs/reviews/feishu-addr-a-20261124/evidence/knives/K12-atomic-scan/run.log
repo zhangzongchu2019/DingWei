@@ -1,0 +1,47 @@
+=== RUN   TestFeishuReturnAMRLiterals
+=== RUN   TestFeishuReturnAMRLiterals/raw
+    feishu_return_address_test.go:115: FRA-004/005 looked=true want=false
+=== RUN   TestFeishuReturnAMRLiterals/inline
+    feishu_return_address_test.go:115: FRA-004/005 looked=true want=false
+=== RUN   TestFeishuReturnAMRLiterals/fenced
+=== RUN   TestFeishuReturnAMRLiterals/after
+    feishu_return_address_test.go:122: FRA-004 real mention lost []m8.amrCandidate(nil)
+=== RUN   TestFeishuReturnAMRLiterals/adjacent
+    feishu_return_address_test.go:122: FRA-004 real mention lost []m8.amrCandidate(nil)
+=== RUN   TestFeishuReturnAMRLiterals/select-after
+    feishu_return_address_test.go:122: FRA-004 real mention lost []m8.amrCandidate(nil)
+=== RUN   TestFeishuReturnAMRLiterals/before
+=== RUN   TestFeishuReturnAMRLiterals/group-literal
+    feishu_return_address_test.go:122: FRA-004 real mention lost []m8.amrCandidate(nil)
+=== RUN   TestFeishuReturnAMRLiterals/markdown
+=== RUN   TestFeishuReturnAMRLiterals/four-parts
+=== RUN   TestFeishuReturnAMRLiterals/embedded-name
+=== RUN   TestFeishuReturnAMRLiterals/email-embedded
+2026/11/24 23:45:52 amr decision=token_skipped reason=unsupported_name tokens=[ou_alice#u_owner#UnifiedRobot] source=source
+=== RUN   TestFeishuReturnAMRLiterals/missing-part
+=== RUN   TestFeishuReturnAMRLiterals/fullwidth
+=== RUN   TestFeishuReturnAMRLiterals/selector
+=== RUN   TestFeishuReturnAMRLiterals/markdown-link
+    feishu_return_address_test.go:122: FRA-004 real mention lost []m8.amrCandidate(nil)
+=== NAME  TestFeishuReturnAMRLiterals
+    feishu_return_address_test.go:132: FRA-004 delivered body changed
+--- FAIL: TestFeishuReturnAMRLiterals (0.00s)
+    --- FAIL: TestFeishuReturnAMRLiterals/raw (0.00s)
+    --- FAIL: TestFeishuReturnAMRLiterals/inline (0.00s)
+    --- PASS: TestFeishuReturnAMRLiterals/fenced (0.00s)
+    --- FAIL: TestFeishuReturnAMRLiterals/after (0.00s)
+    --- FAIL: TestFeishuReturnAMRLiterals/adjacent (0.00s)
+    --- FAIL: TestFeishuReturnAMRLiterals/select-after (0.00s)
+    --- PASS: TestFeishuReturnAMRLiterals/before (0.00s)
+    --- FAIL: TestFeishuReturnAMRLiterals/group-literal (0.00s)
+    --- PASS: TestFeishuReturnAMRLiterals/markdown (0.00s)
+    --- PASS: TestFeishuReturnAMRLiterals/four-parts (0.00s)
+    --- PASS: TestFeishuReturnAMRLiterals/embedded-name (0.00s)
+    --- PASS: TestFeishuReturnAMRLiterals/email-embedded (0.00s)
+    --- PASS: TestFeishuReturnAMRLiterals/missing-part (0.00s)
+    --- PASS: TestFeishuReturnAMRLiterals/fullwidth (0.00s)
+    --- PASS: TestFeishuReturnAMRLiterals/selector (0.00s)
+    --- FAIL: TestFeishuReturnAMRLiterals/markdown-link (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.009s
+FAIL

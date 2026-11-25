@@ -1,0 +1,37 @@
+{
+  "source": "16622d1cf2263b7df9cab225e8f05b2224fc4cc7",
+  "pass": 2837,
+  "skip": 58,
+  "fail": 0,
+  "counts_include_subtests": true,
+  "packages": [
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "pass": 309,
+      "skip": 8,
+      "fail": 0,
+      "status": "pass"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "pass": 1793,
+      "skip": 45,
+      "fail": 0,
+      "status": "pass"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/store",
+      "pass": 717,
+      "skip": 5,
+      "fail": 0,
+      "status": "pass"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/feishureply",
+      "pass": 18,
+      "skip": 0,
+      "fail": 0,
+      "status": "pass"
+    }
+  ]
+}

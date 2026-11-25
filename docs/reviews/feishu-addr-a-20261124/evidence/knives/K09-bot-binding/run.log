@@ -1,0 +1,8 @@
+=== RUN   TestFeishuReturnAddressTrustedBody
+=== RUN   TestFeishuReturnAddressTrustedBody/spoofed-bot
+    feishu_return_address_test.go:68: FRA-002 untrusted header spoofed-bot
+--- FAIL: TestFeishuReturnAddressTrustedBody (0.00s)
+    --- FAIL: TestFeishuReturnAddressTrustedBody/spoofed-bot (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.009s
+FAIL

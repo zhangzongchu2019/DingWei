@@ -1,0 +1,18 @@
+{
+  "cmd": [
+    "go",
+    "test",
+    "./internal/m8",
+    "./internal/feishureply",
+    "-run",
+    "TestFR1|TestR14|TestNewPlatformFeishu|TestFeishuSticky",
+    "-count=1",
+    "-timeout=300s",
+    "-json"
+  ],
+  "cwd": "/tmp/wt-coder-feishu-addr-a-20261124",
+  "uid": "1001",
+  "started_utc": "2026-11-24T23:39:46.824147+00:00",
+  "elapsed": 65.45161700248718,
+  "rc": 1
+}

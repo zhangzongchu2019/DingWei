@@ -1,0 +1,11 @@
+{
+  "id": "K13-feedback-literal",
+  "source_file": "internal/m8/amr.go",
+  "replacement_count": 1,
+  "rc": 1,
+  "test": "TestFeishuReturnAMRLiterals/raw",
+  "red_marker": "FRA-004 literal produced spurious notice",
+  "business_red": true,
+  "seconds": 21.37744379043579,
+  "mutated_sha256": "dc2c01ce66bed616ebcd2dbe49ad1064435de095fa2a74091c05278e3e3c59ec"
+}

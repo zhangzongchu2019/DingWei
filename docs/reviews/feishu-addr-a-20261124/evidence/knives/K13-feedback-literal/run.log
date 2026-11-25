@@ -1,0 +1,8 @@
+=== RUN   TestFeishuReturnAMRLiterals
+=== RUN   TestFeishuReturnAMRLiterals/raw
+    feishu_return_address_test.go:125: FRA-004 literal produced spurious notice
+--- FAIL: TestFeishuReturnAMRLiterals (0.00s)
+    --- FAIL: TestFeishuReturnAMRLiterals/raw (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.008s
+FAIL

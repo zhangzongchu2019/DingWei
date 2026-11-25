@@ -1,0 +1,11 @@
+{
+  "id": "K12-atomic-scan",
+  "source_file": "internal/m8/amr.go",
+  "replacement_count": 1,
+  "rc": 1,
+  "test": "TestFeishuReturnAMRLiterals",
+  "red_marker": "FRA-004",
+  "business_red": true,
+  "seconds": 21.131961822509766,
+  "mutated_sha256": "b70977b7069accc2ad154366de20400dc2c214dcff6c23831ff8daaf0e937d73"
+}

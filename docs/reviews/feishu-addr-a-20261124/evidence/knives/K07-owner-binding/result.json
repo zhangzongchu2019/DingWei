@@ -1,0 +1,11 @@
+{
+  "id": "K07-owner-binding",
+  "source_file": "internal/m8/feishu_return_address.go",
+  "replacement_count": 1,
+  "rc": 1,
+  "test": "TestFeishuReturnAddressTrustedBody/owner-mismatch",
+  "red_marker": "FRA-002",
+  "business_red": true,
+  "seconds": 21.44440531730652,
+  "mutated_sha256": "f28733e9db641f2bdc144c157ff301983bdc1cb3505c08c0b05d1f1fccf390f0"
+}

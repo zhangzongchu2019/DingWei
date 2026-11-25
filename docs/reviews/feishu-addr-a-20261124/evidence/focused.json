@@ -1,0 +1,15 @@
+{
+  "cmd": [
+    "go",
+    "test",
+    "./internal/m8",
+    "./internal/feishureply",
+    "-run",
+    "TestFeishuReturn",
+    "-count=1",
+    "-timeout=180s",
+    "-v"
+  ],
+  "rc": 1,
+  "elapsed": 33.42700242996216
+}

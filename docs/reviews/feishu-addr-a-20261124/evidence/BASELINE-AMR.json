@@ -1,0 +1,7 @@
+{
+  "source_commit": "434e151837100ff262ccfa994677940f6bafb2da",
+  "path": "internal/m8/amr.go",
+  "blob": "63763385a09fb79ff802e8846faa79fadd2ec3ab",
+  "sha256": "afdb69d9da619188adbbe207c0c14a612ffa98e24044027d127ed22a63c51976",
+  "mode": "overlay of existing product path; ambiguity tests only"
+}

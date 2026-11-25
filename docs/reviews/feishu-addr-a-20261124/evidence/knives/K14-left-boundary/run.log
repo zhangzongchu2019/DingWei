@@ -1,0 +1,6 @@
+=== RUN   TestFeishuReturnAMRAmbiguityUnchanged
+    feishu_return_address_test.go:244: FRA-005 ambiguous syntax masked: "xou_alice#u_owner#UnifiedRobot"
+--- FAIL: TestFeishuReturnAMRAmbiguityUnchanged (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.009s
+FAIL

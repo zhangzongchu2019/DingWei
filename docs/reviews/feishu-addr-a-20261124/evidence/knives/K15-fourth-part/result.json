@@ -1,0 +1,11 @@
+{
+  "id": "K15-fourth-part",
+  "source_file": "internal/m8/feishu_return_address.go",
+  "replacement_count": 1,
+  "rc": 1,
+  "test": "TestFeishuReturnAMRAmbiguityUnchanged",
+  "red_marker": "FRA-005",
+  "business_red": true,
+  "seconds": 21.453789710998535,
+  "mutated_sha256": "18628750e08468a8f08865758d52a8ec6891bc42b7f308e088236bbd46fc1124"
+}

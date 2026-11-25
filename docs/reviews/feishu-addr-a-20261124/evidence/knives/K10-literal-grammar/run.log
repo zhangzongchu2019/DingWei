@@ -1,0 +1,6 @@
+=== RUN   TestFeishuReturnLiteralSyntax
+    feishu_return_address_test.go:274: FRA-002 ambiguous address accepted "ou_x#owner#Bot#extra"
+--- FAIL: TestFeishuReturnLiteralSyntax (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.008s
+FAIL

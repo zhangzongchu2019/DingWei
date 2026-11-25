@@ -1,0 +1,11 @@
+{
+  "id": "K19-fr1-read-unknown",
+  "source_file": "internal/m8/feishu_reply_route.go",
+  "replacement_count": 1,
+  "rc": 1,
+  "test": "TestFeishuReturnFR1ReadFailure",
+  "red_marker": "FRA-003 uncertain operation read",
+  "business_red": true,
+  "seconds": 21.8382887840271,
+  "mutated_sha256": "e57c7fe7155853820441b0248cf458750f2fb39efab9d199d8033ce5b2eb8229"
+}

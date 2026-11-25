@@ -1,0 +1,11 @@
+{
+  "id": "K03-native-only",
+  "source_file": "internal/m8/feishu_return_address.go",
+  "replacement_count": 1,
+  "rc": 1,
+  "test": "TestFeishuReturnAddressTrustedBody/FCS-relay",
+  "red_marker": "FRA-002",
+  "business_red": true,
+  "seconds": 21.079766035079956,
+  "mutated_sha256": "44971e738942049b337057c970d62cb8c98c5b8d9db5f4d76770b5013c3abfa5"
+}

@@ -1,0 +1,17 @@
+{
+  "cmd": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "TestR10DisabledLegacyCompatibility",
+    "-count=1",
+    "-timeout=120s",
+    "-v"
+  ],
+  "cwd": "/tmp/wt-coder-feishu-addr-a-20261124",
+  "uid": "1001",
+  "started_utc": "2026-11-24T23:52:40.089449+00:00",
+  "elapsed": 21.72591996192932,
+  "rc": 0
+}

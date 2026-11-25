@@ -1,0 +1,15 @@
+{
+  "source": "16622d1cf2263b7df9cab225e8f05b2224fc4cc7",
+  "cmd": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict",
+    "--no-interactive"
+  ],
+  "cwd": "/tmp/wt-coder-feishu-addr-a-20261124",
+  "uid": "1001",
+  "started_utc": "2026-11-25T00:05:10.794803+00:00",
+  "elapsed": 0.4443831443786621,
+  "rc": 0
+}

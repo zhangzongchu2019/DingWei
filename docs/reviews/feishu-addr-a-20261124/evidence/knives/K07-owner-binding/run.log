@@ -1,0 +1,8 @@
+=== RUN   TestFeishuReturnAddressTrustedBody
+=== RUN   TestFeishuReturnAddressTrustedBody/owner-mismatch
+    feishu_return_address_test.go:68: FRA-002 untrusted header owner-mismatch
+--- FAIL: TestFeishuReturnAddressTrustedBody (0.00s)
+    --- FAIL: TestFeishuReturnAddressTrustedBody/owner-mismatch (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.010s
+FAIL

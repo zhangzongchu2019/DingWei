@@ -1,0 +1,8 @@
+=== RUN   TestFeishuReturnAddressTrustedBody
+=== RUN   TestFeishuReturnAddressTrustedBody/FCS-relay
+    feishu_return_address_test.go:77: FRA-002 relay asserted private identity
+--- FAIL: TestFeishuReturnAddressTrustedBody (0.00s)
+    --- FAIL: TestFeishuReturnAddressTrustedBody/FCS-relay (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.009s
+FAIL

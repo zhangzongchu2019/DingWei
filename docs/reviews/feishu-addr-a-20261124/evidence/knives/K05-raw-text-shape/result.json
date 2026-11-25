@@ -1,0 +1,11 @@
+{
+  "id": "K05-raw-text-shape",
+  "source_file": "internal/m8/feishu_return_address.go",
+  "replacement_count": 1,
+  "rc": 1,
+  "test": "TestFeishuReturnAddressTrustedBody/extra-forward-fields",
+  "red_marker": "FRA-002",
+  "business_red": true,
+  "seconds": 21.314379930496216,
+  "mutated_sha256": "5ccf327fc3fc3ecbd0dc82d5d6e87f09d7c7b0399da44284573073b7c66ec940"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "K02-authenticated-ingress",
+  "source_file": "internal/m8/feishu_return_address.go",
+  "replacement_count": 1,
+  "rc": 1,
+  "test": "TestFeishuReturnAddressTrustedBody/untrusted",
+  "red_marker": "FRA-002",
+  "business_red": true,
+  "seconds": 21.15808367729187,
+  "mutated_sha256": "0c8b8226cfe54cf1cc46a2c6df9857ff74aa7f42b7c1884154df45a1fe3e9bd4"
+}

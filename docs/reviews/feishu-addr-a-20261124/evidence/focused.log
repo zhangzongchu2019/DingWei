@@ -1,0 +1,127 @@
+=== RUN   TestFeishuReturnAddressTrustedBody
+=== RUN   TestFeishuReturnAddressTrustedBody/group
+=== RUN   TestFeishuReturnAddressTrustedBody/untrusted
+=== RUN   TestFeishuReturnAddressTrustedBody/missing-sender
+=== RUN   TestFeishuReturnAddressTrustedBody/different-chat
+=== RUN   TestFeishuReturnAddressTrustedBody/different-bot-domain
+=== RUN   TestFeishuReturnAddressTrustedBody/missing-owner
+=== RUN   TestFeishuReturnAddressTrustedBody/owner-mismatch
+=== RUN   TestFeishuReturnAddressTrustedBody/spoofed-from
+=== RUN   TestFeishuReturnAddressTrustedBody/spoofed-bot
+=== RUN   TestFeishuReturnAddressTrustedBody/nontext-forward
+=== RUN   TestFeishuReturnAddressTrustedBody/forward-metadata
+=== RUN   TestFeishuReturnAddressTrustedBody/body-address-not-proof
+=== RUN   TestFeishuReturnAddressTrustedBody/system
+=== RUN   TestFeishuReturnAddressTrustedBody/FCS-relay
+=== RUN   TestFeishuReturnAddressTrustedBody/oversize-preserves-content
+--- PASS: TestFeishuReturnAddressTrustedBody (0.00s)
+    --- PASS: TestFeishuReturnAddressTrustedBody/group (0.00s)
+    --- PASS: TestFeishuReturnAddressTrustedBody/untrusted (0.00s)
+    --- PASS: TestFeishuReturnAddressTrustedBody/missing-sender (0.00s)
+    --- PASS: TestFeishuReturnAddressTrustedBody/different-chat (0.00s)
+    --- PASS: TestFeishuReturnAddressTrustedBody/different-bot-domain (0.00s)
+    --- PASS: TestFeishuReturnAddressTrustedBody/missing-owner (0.00s)
+    --- PASS: TestFeishuReturnAddressTrustedBody/owner-mismatch (0.00s)
+    --- PASS: TestFeishuReturnAddressTrustedBody/spoofed-from (0.00s)
+    --- PASS: TestFeishuReturnAddressTrustedBody/spoofed-bot (0.00s)
+    --- PASS: TestFeishuReturnAddressTrustedBody/nontext-forward (0.00s)
+    --- PASS: TestFeishuReturnAddressTrustedBody/forward-metadata (0.00s)
+    --- PASS: TestFeishuReturnAddressTrustedBody/body-address-not-proof (0.00s)
+    --- PASS: TestFeishuReturnAddressTrustedBody/system (0.00s)
+    --- PASS: TestFeishuReturnAddressTrustedBody/FCS-relay (0.00s)
+    --- PASS: TestFeishuReturnAddressTrustedBody/oversize-preserves-content (0.00s)
+=== RUN   TestFeishuReturnAMRLiterals
+=== RUN   TestFeishuReturnAMRLiterals/raw
+=== RUN   TestFeishuReturnAMRLiterals/inline
+=== RUN   TestFeishuReturnAMRLiterals/fenced
+=== RUN   TestFeishuReturnAMRLiterals/after
+=== RUN   TestFeishuReturnAMRLiterals/adjacent
+=== RUN   TestFeishuReturnAMRLiterals/select-after
+=== RUN   TestFeishuReturnAMRLiterals/before
+=== RUN   TestFeishuReturnAMRLiterals/group-literal
+=== RUN   TestFeishuReturnAMRLiterals/markdown
+=== RUN   TestFeishuReturnAMRLiterals/email
+    feishu_return_address_test.go:116: FRA-005 unexpected routing []m8.amrCandidate{m8.amrCandidate{channel:"", channelAddr:"", selector:"#example.com", body:"执行", replyPolicy:"expect_reply"}, m8.amrCandidate{channel:"", channelAddr:"", selector:"#alpha", body:"执行", replyPolicy:"expect_reply"}}
+=== RUN   TestFeishuReturnAMRLiterals/four-parts
+=== RUN   TestFeishuReturnAMRLiterals/embedded-name
+=== RUN   TestFeishuReturnAMRLiterals/email-embedded
+2026/11/24 23:39:02 amr decision=token_skipped reason=unsupported_name tokens=[ou_alice#u_owner#UnifiedRobot] source=source
+    feishu_return_address_test.go:116: FRA-005 unexpected routing []m8.amrCandidate{m8.amrCandidate{channel:"", channelAddr:"", selector:"#alpha", body:"执行", replyPolicy:"expect_reply"}}
+=== RUN   TestFeishuReturnAMRLiterals/missing-part
+    feishu_return_address_test.go:116: FRA-005 unexpected routing []m8.amrCandidate{m8.amrCandidate{channel:"", channelAddr:"", selector:"#UnifiedRobot", body:"@alpha 执行", replyPolicy:"no_reply"}}
+=== RUN   TestFeishuReturnAMRLiterals/fullwidth
+=== RUN   TestFeishuReturnAMRLiterals/selector
+=== RUN   TestFeishuReturnAMRLiterals/markdown-link
+--- FAIL: TestFeishuReturnAMRLiterals (0.00s)
+    --- PASS: TestFeishuReturnAMRLiterals/raw (0.00s)
+    --- PASS: TestFeishuReturnAMRLiterals/inline (0.00s)
+    --- PASS: TestFeishuReturnAMRLiterals/fenced (0.00s)
+    --- PASS: TestFeishuReturnAMRLiterals/after (0.00s)
+    --- PASS: TestFeishuReturnAMRLiterals/adjacent (0.00s)
+    --- PASS: TestFeishuReturnAMRLiterals/select-after (0.00s)
+    --- PASS: TestFeishuReturnAMRLiterals/before (0.00s)
+    --- PASS: TestFeishuReturnAMRLiterals/group-literal (0.00s)
+    --- PASS: TestFeishuReturnAMRLiterals/markdown (0.00s)
+    --- FAIL: TestFeishuReturnAMRLiterals/email (0.00s)
+    --- PASS: TestFeishuReturnAMRLiterals/four-parts (0.00s)
+    --- PASS: TestFeishuReturnAMRLiterals/embedded-name (0.00s)
+    --- FAIL: TestFeishuReturnAMRLiterals/email-embedded (0.00s)
+    --- FAIL: TestFeishuReturnAMRLiterals/missing-part (0.00s)
+    --- PASS: TestFeishuReturnAMRLiterals/fullwidth (0.00s)
+    --- PASS: TestFeishuReturnAMRLiterals/selector (0.00s)
+    --- PASS: TestFeishuReturnAMRLiterals/markdown-link (0.00s)
+=== RUN   TestFeishuReturnFR1CanonicalAndLegacy
+=== RUN   TestFeishuReturnFR1CanonicalAndLegacy/new
+2026/11/24 23:39:02 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/24 23:39:02 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/24 23:39:02 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/24 23:39:02 session handshake timing key_id=u_zzc session=beta total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"unknown","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":0,"queue_peak_items":0,"reader_age_ms":"unknown","reader_frame_bytes":0,"reader_frame_type":"unknown","reason":"reader_error","session":"beta","utc":"2026-11-02T12:00:00Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":5000,"write_bytes":4281}
+{"conn_seq":1,"event":"session_end","last_worker_type":"unknown","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":0,"queue_peak_items":0,"reader_age_ms":"unknown","reader_frame_bytes":0,"reader_frame_type":"unknown","reason":"hub_shutdown","session":"opus50ts","utc":"2026-11-02T12:00:00Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":5000,"write_bytes":4293}
+2026/11/24 23:39:02 session delivery lease release decision=requeue key_id=u_zzc session=beta conn_seq=1 reason=session_disconnected released=0
+2026/11/24 23:39:02 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=0
+=== RUN   TestFeishuReturnFR1CanonicalAndLegacy/legacy
+2026/11/24 23:39:02 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/24 23:39:02 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/24 23:39:02 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/24 23:39:02 session handshake timing key_id=u_zzc session=beta total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"unknown","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":0,"queue_peak_items":0,"reader_age_ms":"unknown","reader_frame_bytes":0,"reader_frame_type":"unknown","reason":"reader_error","session":"beta","utc":"2026-11-02T12:00:00Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":5000,"write_bytes":4281}
+{"conn_seq":1,"event":"session_end","last_worker_type":"unknown","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":0,"queue_peak_items":0,"reader_age_ms":"unknown","reader_frame_bytes":0,"reader_frame_type":"unknown","reason":"hub_shutdown","session":"opus50ts","utc":"2026-11-02T12:00:00Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":5000,"write_bytes":4293}
+2026/11/24 23:39:02 session delivery lease release decision=requeue key_id=u_zzc session=beta conn_seq=1 reason=session_disconnected released=0
+2026/11/24 23:39:02 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=0
+--- PASS: TestFeishuReturnFR1CanonicalAndLegacy (0.46s)
+    --- PASS: TestFeishuReturnFR1CanonicalAndLegacy/new (0.24s)
+    --- PASS: TestFeishuReturnFR1CanonicalAndLegacy/legacy (0.22s)
+=== RUN   TestFeishuReturnDispatchPaths
+=== RUN   TestFeishuReturnDispatchPaths/selector
+2026/11/24 23:39:03 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/24 23:39:03 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/24 23:39:03 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/24 23:39:03 session route decision=durable_queued key_id=u_zzc session=opus50ts client_present=true conn_seq=1 delivery_id=dw-dlv_487c322bbc4fc0c1d1acccdcda0224a0 source_message_id=address-selector
+{"conn_seq":1,"event":"session_end","last_worker_type":"unknown","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":0,"queue_peak_items":0,"reader_age_ms":"unknown","reader_frame_bytes":0,"reader_frame_type":"unknown","reason":"reader_eof","session":"opus50ts","utc":"2026-11-02T12:00:00Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":839}
+2026/11/24 23:39:03 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=1
+=== RUN   TestFeishuReturnDispatchPaths/default
+2026/11/24 23:39:03 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/24 23:39:03 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/24 23:39:03 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/24 23:39:03 session route decision=durable_queued key_id=u_zzc session=opus50ts client_present=true conn_seq=1 delivery_id=dw-dlv_c3421192d5953c5dff56feaaa0b26154 source_message_id=address-default
+{"conn_seq":1,"event":"session_end","last_worker_type":"unknown","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":0,"queue_peak_items":0,"reader_age_ms":"unknown","reader_frame_bytes":0,"reader_frame_type":"unknown","reason":"reader_eof","session":"opus50ts","utc":"2026-11-02T12:00:00Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":869}
+2026/11/24 23:39:03 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=1
+=== RUN   TestFeishuReturnDispatchPaths/sticky
+2026/11/24 23:39:03 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/24 23:39:03 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/24 23:39:03 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/24 23:39:03 session route decision=durable_queued key_id=u_zzc session=opus50ts client_present=true conn_seq=1 delivery_id=dw-dlv_654ba46dce426270049a8e136bd7755f source_message_id=address-sticky
+2026/11/24 23:39:03 r14 source_message_id=address-sticky user_id_lc=zzc bot_channel_id=devplatform operation_seq=1 base_generation=0 target_agent_id=ag_e131091298e7e6801bdfb48ad960a179 decision=unique status=accepted commit_ok=true
+{"conn_seq":1,"event":"session_end","last_worker_type":"unknown","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":0,"queue_peak_items":0,"reader_age_ms":"unknown","reader_frame_bytes":0,"reader_frame_type":"unknown","reason":"reader_eof","session":"opus50ts","utc":"2026-11-02T12:00:00Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":952}
+2026/11/24 23:39:03 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=1
+--- PASS: TestFeishuReturnDispatchPaths (0.60s)
+    --- PASS: TestFeishuReturnDispatchPaths/selector (0.21s)
+    --- PASS: TestFeishuReturnDispatchPaths/default (0.20s)
+    --- PASS: TestFeishuReturnDispatchPaths/sticky (0.20s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	1.075s
+testing: warning: no tests to run
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/feishureply	0.006s [no tests to run]
+FAIL
