@@ -521,7 +521,7 @@ class ExternalSendCompatibilityTest(unittest.IsolatedAsyncioTestCase):
         for i,target in enumerate(('ou_fixture#u_owner#UnifiedRobot','oc_fixture#u_owner#UnifiedRobot')):
             with self.subTest(target=target):
                 out=await self.submit(target,str(i))
-                self.assertEqual((out['phase'],out['accepted_by'],out['retryable']),('unknown','unknown',False))
+                self.assertEqual((out['phase'],out['accepted_by'],out['retryable']),('unknown','unknown',False),'EXT_TARGET_FEISHU_THREE_ROUTES')
                 self.assertEqual(self.frames[-1]['to'],target)
                 self.assertEqual(self.frames[-1]['id'],out['source_message_id'])
                 self.assertEqual(self.frames[-1]['from'],self.source)
