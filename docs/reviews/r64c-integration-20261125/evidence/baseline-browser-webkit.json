@@ -1,0 +1,13 @@
+{
+  "cmd": [
+    "python3",
+    "tools/run-browser-regressions.py",
+    "--receipt",
+    "/tmp/r64c-integration-gates/baseline-browser-webkit.receipt"
+  ],
+  "source": "434e151837100ff262ccfa994677940f6bafb2da",
+  "uid": 1001,
+  "utc_start": "2026-11-25T05:30:38.956520+00:00",
+  "rc": 2,
+  "seconds": 1001.8451187610626
+}

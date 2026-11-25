@@ -1,0 +1,14 @@
+{
+  "cmd": [
+    "sh",
+    "build.sh",
+    "/tmp/r64c-integration-gates/artifacts"
+  ],
+  "source": "6eba0c0bdc54f2be28690131a8e39108a72a8f62",
+  "resolved_go": "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go",
+  "uid": 1001,
+  "utc_start": "2026-11-25T05:29:11.994122+00:00",
+  "rc": 1,
+  "seconds": 564.5089673995972,
+  "artifacts": {}
+}

@@ -1,0 +1,19 @@
+{"Time":"2026-11-25T05:29:54.200262141Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/version"}
+{"Time":"2026-11-25T05:29:54.20140014Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestR60ReleasePins"}
+{"Time":"2026-11-25T05:29:54.201410928Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestR60ReleasePins","Output":"=== RUN   TestR60ReleasePins\n"}
+{"Time":"2026-11-25T05:29:54.201461574Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestR60ReleasePins","Output":"    helper_0233_test.go:31: Hub-only release requires approved root/Go and bundled helper pins\n"}
+{"Time":"2026-11-25T05:29:54.201477032Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestR60ReleasePins","Output":"--- FAIL: TestR60ReleasePins (0.00s)\n"}
+{"Time":"2026-11-25T05:29:54.201480962Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestR60ReleasePins","Elapsed":0}
+{"Time":"2026-11-25T05:29:54.201487631Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHubOnlyHelperProductBlobsUnchanged"}
+{"Time":"2026-11-25T05:29:54.201489501Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHubOnlyHelperProductBlobsUnchanged","Output":"=== RUN   TestHubOnlyHelperProductBlobsUnchanged\n"}
+{"Time":"2026-11-25T05:29:54.370919236Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHubOnlyHelperProductBlobsUnchanged","Output":"    helper_0233_test.go:89: helper product blob drift tools/sessionhelper/sessionhelper/__init__.py: got=d2d5bd5e7e33fd3939c29ba057ae8dfb1b13bb41 want=d0540ad28c5627b50816eeed451dccfc284d01a4\n"}
+{"Time":"2026-11-25T05:29:54.370953803Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHubOnlyHelperProductBlobsUnchanged","Output":"--- FAIL: TestHubOnlyHelperProductBlobsUnchanged (0.17s)\n"}
+{"Time":"2026-11-25T05:29:54.370957642Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHubOnlyHelperProductBlobsUnchanged","Elapsed":0.17}
+{"Time":"2026-11-25T05:29:54.370968672Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHelperVersionMatchesGoVersion"}
+{"Time":"2026-11-25T05:29:54.370972901Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHelperVersionMatchesGoVersion","Output":"=== RUN   TestHelperVersionMatchesGoVersion\n"}
+{"Time":"2026-11-25T05:29:54.37098675Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHelperVersionMatchesGoVersion","Output":"    version_test.go:92: helper __version__=\"0.2.3.46\" must match approved bundled helper \"0.2.3.45\"\n"}
+{"Time":"2026-11-25T05:29:54.370991819Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHelperVersionMatchesGoVersion","Output":"--- FAIL: TestHelperVersionMatchesGoVersion (0.00s)\n"}
+{"Time":"2026-11-25T05:29:54.370994479Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHelperVersionMatchesGoVersion","Elapsed":0}
+{"Time":"2026-11-25T05:29:54.370998378Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Output":"FAIL\n"}
+{"Time":"2026-11-25T05:29:54.371447845Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Output":"FAIL\tgithub.com/zhangzongchu2019/dingwei/internal/version\t0.171s\n"}
+{"Time":"2026-11-25T05:29:54.371460664Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Elapsed":0.171}

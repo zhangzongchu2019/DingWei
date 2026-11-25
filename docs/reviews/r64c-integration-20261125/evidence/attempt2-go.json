@@ -1,0 +1,28 @@
+{
+  "cmd": [
+    "go",
+    "test",
+    "-json",
+    "./cmd/workpulse",
+    "./internal/changeflow",
+    "./internal/coordinatereview",
+    "./internal/specconfirm",
+    "./internal/specread",
+    "./internal/taskdispatch",
+    "./internal/store",
+    "./internal/m8",
+    "./internal/version",
+    "-count=1",
+    "-p",
+    "1",
+    "-timeout",
+    "90m"
+  ],
+  "source": "6eba0c0bdc54f2be28690131a8e39108a72a8f62",
+  "uid": 1001,
+  "utc_start": "2026-11-25T05:28:46.887393+00:00",
+  "env_file": "/tmp/r64c-integration-gates/go-ENV.json",
+  "rc": 0,
+  "seconds": 774.3269860744476,
+  "utc_end": "2026-11-25T05:41:41.214577+00:00"
+}

@@ -1,0 +1,9 @@
+{
+  "rc": 0,
+  "cmd": [
+    "node",
+    "-e",
+    "(async()=>{const p=require('playwright');for(const n of ['chromium','webkit']){const b=await p[n].launch({headless:true});console.log(JSON.stringify({engine:n,version:b.version()}));await b.close();}})().catch(e=>{console.error(e.message);process.exit(1)})"
+  ],
+  "node_path": "/tmp/pwa-review-gates/chromium/node_modules"
+}

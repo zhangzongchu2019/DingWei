@@ -1,0 +1,7 @@
+{
+  "Replace": {
+    "/tmp/wt-coder-r64c-integration-20261125/docs/reviews/r64b-integration-20261124/probe/migration-test/migration_test.go": "/tmp/r64c-integration-gates/migration-test.go",
+    "/tmp/wt-coder-r64c-integration-20261125/docs/reviews/r64b-integration-20261124/probe/migration-tool/main.go": "/tmp/r64c-integration-gates/migration-main.go",
+    "/tmp/wt-coder-r64b-closeout-build434-20261125/docs/reviews/r64b-integration-20261124/probe/migration-tool/main.go": "/tmp/r64c-integration-gates/migration-main.go"
+  }
+}

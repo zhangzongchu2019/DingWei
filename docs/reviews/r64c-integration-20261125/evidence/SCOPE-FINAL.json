@@ -1,0 +1,71 @@
+{
+  "source": "21952da1ea9401c0ff8697dda4a2870953170fe9",
+  "base": "642815479a346a41c48d9b68da08e689ed675cbc",
+  "frozen_A": "291896a0c9c15dd4684b1c4722ed99f98ac26412",
+  "merge": "b601d4eeeea6ca1ef30edfaf2abd86eee4ccad97",
+  "merge_parents": [
+    "642815479a346a41c48d9b68da08e689ed675cbc",
+    "291896a0c9c15dd4684b1c4722ed99f98ac26412"
+  ],
+  "version_commit": "7bfa763dabea5ea7c15f1a125aa832dd8092681f",
+  "test_exception_commit": "6eba0c0bdc54f2be28690131a8e39108a72a8f62",
+  "conflicts": [],
+  "frozen_A_product_and_test_paths": [
+    "internal/feishureply/pg.go",
+    "internal/feishureply/types.go",
+    "internal/m8/amr.go",
+    "internal/m8/feishu_reply_route.go",
+    "internal/m8/feishu_reply_route_test.go",
+    "internal/m8/feishu_return_address.go",
+    "internal/m8/feishu_return_address_test.go",
+    "internal/m8/feishu_sticky.go",
+    "internal/m8/feishu_sticky_lane_test.go",
+    "internal/m8/feishu_sticky_test.go",
+    "internal/m8/hub.go",
+    "internal/m8/newplat_feishu_inbound_test.go",
+    "internal/m8/r10_disabled_compatibility_test.go",
+    "internal/m8/r14_disabled_compatibility_test.go"
+  ],
+  "allowed_release_paths": [
+    "VERSION",
+    "internal/version/version.go",
+    "internal/version/helper_0233_test.go",
+    "internal/version/version_test.go",
+    "tools/sessionhelper/tests/test_sessionhelper.py",
+    "tools/sessionhelper/tests/test_setup.py",
+    "tests/pilot-project-context/local_context_roundtrip.py"
+  ],
+  "actual_non_docs_openspec": [
+    "VERSION",
+    "internal/feishureply/pg.go",
+    "internal/feishureply/types.go",
+    "internal/m8/amr.go",
+    "internal/m8/feishu_reply_route.go",
+    "internal/m8/feishu_reply_route_test.go",
+    "internal/m8/feishu_return_address.go",
+    "internal/m8/feishu_return_address_test.go",
+    "internal/m8/feishu_sticky.go",
+    "internal/m8/feishu_sticky_lane_test.go",
+    "internal/m8/feishu_sticky_test.go",
+    "internal/m8/hub.go",
+    "internal/m8/newplat_feishu_inbound_test.go",
+    "internal/m8/r10_disabled_compatibility_test.go",
+    "internal/m8/r14_disabled_compatibility_test.go",
+    "internal/version/helper_0233_test.go",
+    "internal/version/version.go",
+    "internal/version/version_test.go",
+    "tests/pilot-project-context/local_context_roundtrip.py",
+    "tools/sessionhelper/tests/test_sessionhelper.py",
+    "tools/sessionhelper/tests/test_setup.py"
+  ],
+  "frozen_A_paths_modified": [],
+  "helper_only_two_test_files": [
+    "tools/sessionhelper/tests/test_sessionhelper.py",
+    "tools/sessionhelper/tests/test_setup.py"
+  ],
+  "zero_deltas": {
+    "migrations": [],
+    "browser": []
+  },
+  "mcp_test_exception_commit": "21952da1ea9401c0ff8697dda4a2870953170fe9"
+}

@@ -1,0 +1,13 @@
+{
+  "cmd": [
+    "python3",
+    "docs/reviews/r64b-closeout-20261125/CHECK_COORDS.py"
+  ],
+  "source": "21952da1ea9401c0ff8697dda4a2870953170fe9",
+  "uid": 1001,
+  "utc_start": "2026-11-25T05:54:51.769032+00:00",
+  "env_file": "/tmp/r64c-integration-gates/coords-ENV.json",
+  "rc": 0,
+  "seconds": 0.8504602909088135,
+  "utc_end": "2026-11-25T05:54:52.619660+00:00"
+}

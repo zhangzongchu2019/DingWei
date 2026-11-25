@@ -1,0 +1,17 @@
+{"Time":"2026-11-25T05:29:55.569109885Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/version"}
+{"Time":"2026-11-25T05:29:55.570335015Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestR60ReleasePins"}
+{"Time":"2026-11-25T05:29:55.570345044Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestR60ReleasePins","Output":"=== RUN   TestR60ReleasePins\n"}
+{"Time":"2026-11-25T05:29:55.570428116Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestR60ReleasePins","Output":"--- PASS: TestR60ReleasePins (0.00s)\n"}
+{"Time":"2026-11-25T05:29:55.570432846Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestR60ReleasePins","Elapsed":0}
+{"Time":"2026-11-25T05:29:55.570439095Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHubOnlyHelperProductBlobsUnchanged"}
+{"Time":"2026-11-25T05:29:55.570444264Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHubOnlyHelperProductBlobsUnchanged","Output":"=== RUN   TestHubOnlyHelperProductBlobsUnchanged\n"}
+{"Time":"2026-11-25T05:29:55.764675827Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHubOnlyHelperProductBlobsUnchanged","Output":"    helper_0233_test.go:89: helper product blob drift tools/sessionhelper/sessionhelper/outbound_recovery.py: got=b379f41e2e96be2426046b1db2d6d1e8ffed0929 want=1215c091fcf958f9f865d547ed8c0a7dc5130433\n"}
+{"Time":"2026-11-25T05:29:55.764711503Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHubOnlyHelperProductBlobsUnchanged","Output":"--- FAIL: TestHubOnlyHelperProductBlobsUnchanged (0.19s)\n"}
+{"Time":"2026-11-25T05:29:55.764715383Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHubOnlyHelperProductBlobsUnchanged","Elapsed":0.19}
+{"Time":"2026-11-25T05:29:55.764728052Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHelperVersionMatchesGoVersion"}
+{"Time":"2026-11-25T05:29:55.764730941Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHelperVersionMatchesGoVersion","Output":"=== RUN   TestHelperVersionMatchesGoVersion\n"}
+{"Time":"2026-11-25T05:29:55.764791606Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHelperVersionMatchesGoVersion","Output":"--- PASS: TestHelperVersionMatchesGoVersion (0.00s)\n"}
+{"Time":"2026-11-25T05:29:55.764794725Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHelperVersionMatchesGoVersion","Elapsed":0}
+{"Time":"2026-11-25T05:29:55.764799395Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Output":"FAIL\n"}
+{"Time":"2026-11-25T05:29:55.765303516Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Output":"FAIL\tgithub.com/zhangzongchu2019/dingwei/internal/version\t0.196s\n"}
+{"Time":"2026-11-25T05:29:55.765315384Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Elapsed":0.196}

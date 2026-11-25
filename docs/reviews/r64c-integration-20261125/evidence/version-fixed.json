@@ -1,0 +1,11 @@
+{
+  "cmd": [
+    "go",
+    "test",
+    "-json",
+    "./internal/version",
+    "-count=1"
+  ],
+  "rc": 0,
+  "seconds": 2.158735752105713
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "name": "helper-version",
+    "path": "tools/sessionhelper/sessionhelper/__init__.py",
+    "replacements": 1,
+    "bytes_changed": null,
+    "mutant_sha256": "8c9eb8b8b9a70b4c8f0d3eed77b5db0c0e0f7fbef7fc6e7933431c761547d1e8",
+    "cmd": [
+      "go",
+      "test",
+      "-json",
+      "./internal/version",
+      "-run",
+      "Test(R60ReleasePins|HelperVersionMatchesGoVersion|HubOnlyHelperProductBlobsUnchanged)$",
+      "-count=1"
+    ],
+    "rc": 1,
+    "business_red": true,
+    "expected_red": "TestR60ReleasePins",
+    "failed_tests": [
+      "TestR60ReleasePins",
+      "TestHubOnlyHelperProductBlobsUnchanged",
+      "TestHelperVersionMatchesGoVersion"
+    ],
+    "seconds": 0.35835719108581543
+  },
+  {
+    "name": "go-version",
+    "path": "internal/version/version.go",
+    "replacements": 1,
+    "bytes_changed": null,
+    "mutant_sha256": "5cf15feb374ff66b3673daa37a3cd377767b0c0b8befe373396d8c889892e587",
+    "cmd": [
+      "go",
+      "test",
+      "-json",
+      "./internal/version",
+      "-run",
+      "Test(R60ReleasePins|HelperVersionMatchesGoVersion|HubOnlyHelperProductBlobsUnchanged)$",
+      "-count=1"
+    ],
+    "rc": 1,
+    "business_red": true,
+    "expected_red": "TestR60ReleasePins",
+    "failed_tests": [
+      "TestR60ReleasePins",
+      "TestHelperVersionMatchesGoVersion"
+    ],
+    "seconds": 0.5182461738586426
+  },
+  {
+    "name": "bundled-constant",
+    "path": "internal/version/helper_0233_test.go",
+    "replacements": 1,
+    "bytes_changed": null,
+    "mutant_sha256": "a8741c1bb6139d8c1779ad40d1f4036344b2f9349272f4193f879c50a0ebc625",
+    "cmd": [
+      "go",
+      "test",
+      "-json",
+      "./internal/version",
+      "-run",
+      "Test(R60ReleasePins|HelperVersionMatchesGoVersion|HubOnlyHelperProductBlobsUnchanged)$",
+      "-count=1"
+    ],
+    "rc": 1,
+    "business_red": true,
+    "expected_red": "TestHelperVersionMatchesGoVersion",
+    "failed_tests": [
+      "TestR60ReleasePins",
+      "TestHelperVersionMatchesGoVersion"
+    ],
+    "seconds": 0.5296726226806641
+  },
+  {
+    "name": "one-byte-product",
+    "path": "tools/sessionhelper/sessionhelper/outbound_recovery.py",
+    "replacements": 1,
+    "bytes_changed": 1,
+    "mutant_sha256": "ac89dde1d527fb5c1351b9602ea8dd1408da46b4fdf07946ef108f5435dfeb81",
+    "cmd": [
+      "go",
+      "test",
+      "-json",
+      "./internal/version",
+      "-run",
+      "Test(R60ReleasePins|HelperVersionMatchesGoVersion|HubOnlyHelperProductBlobsUnchanged)$",
+      "-count=1"
+    ],
+    "rc": 1,
+    "business_red": true,
+    "expected_red": "TestHubOnlyHelperProductBlobsUnchanged",
+    "failed_tests": [
+      "TestHubOnlyHelperProductBlobsUnchanged"
+    ],
+    "seconds": 0.3446688652038574
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "cmd": [
+    "python3",
+    "docs/reviews/r64c-integration-20261125/CHECK_COORDS.py"
+  ],
+  "source": "21952da1ea9401c0ff8697dda4a2870953170fe9",
+  "rc": 0,
+  "integration": {
+    "checked": 5,
+    "missing": 0
+  },
+  "inherited": {
+    "checked": 192,
+    "missing": 0
+  },
+  "task_sources": {
+    "checked": 191,
+    "missing": 0
+  },
+  "exact_ruling_172": true,
+  "note": "executed repository CHECK_COORDS.py with TABLE source21952; raw output retained"
+}

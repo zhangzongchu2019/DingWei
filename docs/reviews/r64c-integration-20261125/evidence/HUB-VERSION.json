@@ -1,0 +1,12 @@
+{
+  "cmd": [
+    "/tmp/r64c-integration-gates/artifacts/workpulse",
+    "version"
+  ],
+  "uid": 1001,
+  "user": "dev",
+  "rc": 0,
+  "stdout": "0.2.3.46 21952da1ea9401c0ff8697dda4a2870953170fe9\n",
+  "stderr": "",
+  "scope": "local ordinary service/test user only; version subcommand exits before server/config/enrollment; no production or network access"
+}

@@ -1,0 +1,13 @@
+{
+  "cmd": [
+    "sh",
+    "scripts/run-build-tests.sh"
+  ],
+  "source": "21952da1ea9401c0ff8697dda4a2870953170fe9",
+  "uid": 1001,
+  "utc_start": "2026-11-25T05:42:30.774149+00:00",
+  "env_file": "/tmp/r64c-integration-gates/helper-ENV.json",
+  "rc": 0,
+  "seconds": 565.3428993225098,
+  "utc_end": "2026-11-25T05:51:56.117243+00:00"
+}

@@ -1,0 +1,15 @@
+{
+  "cmd": [
+    "go",
+    "test",
+    "-json",
+    "./internal/m8",
+    "-run",
+    "^TestProjectContextAcrossRealHTTPHelperIPCMCP$",
+    "-count=1"
+  ],
+  "source": "6eba0c0bdc54f2be28690131a8e39108a72a8f62",
+  "locked_python": "/tmp/coder-0232-locked-venv/bin/python3",
+  "rc": 1,
+  "seconds": 2.297166109085083
+}

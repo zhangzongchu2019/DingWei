@@ -1,0 +1,47 @@
+[
+  {
+    "mode": "positive",
+    "rc": 0,
+    "cmd": [
+      "go",
+      "test",
+      "-json",
+      "./internal/m8",
+      "-run",
+      "^TestProjectContextAcrossRealHTTPHelperIPCMCP$",
+      "-count=1"
+    ],
+    "probe_source": "21952da1ea9401c0ff8697dda4a2870953170fe9",
+    "isolated_checkout_source": "6eba0c0bdc54f2be28690131a8e39108a72a8f62"
+  },
+  {
+    "mode": "wrong-helper-version",
+    "rc": 1,
+    "cmd": [
+      "go",
+      "test",
+      "-json",
+      "./internal/m8",
+      "-run",
+      "^TestProjectContextAcrossRealHTTPHelperIPCMCP$",
+      "-count=1"
+    ],
+    "probe_source": "21952da1ea9401c0ff8697dda4a2870953170fe9",
+    "isolated_checkout_source": "6eba0c0bdc54f2be28690131a8e39108a72a8f62"
+  },
+  {
+    "mode": "restore",
+    "rc": 0,
+    "cmd": [
+      "go",
+      "test",
+      "-json",
+      "./internal/m8",
+      "-run",
+      "^TestProjectContextAcrossRealHTTPHelperIPCMCP$",
+      "-count=1"
+    ],
+    "probe_source": "21952da1ea9401c0ff8697dda4a2870953170fe9",
+    "isolated_checkout_source": "6eba0c0bdc54f2be28690131a8e39108a72a8f62"
+  }
+]

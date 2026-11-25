@@ -1,0 +1,3 @@
+ tools/sessionhelper/tests/test_sessionhelper.py | 6 +++++-
+ tools/sessionhelper/tests/test_setup.py         | 8 ++++++--
+ 2 files changed, 11 insertions(+), 3 deletions(-)

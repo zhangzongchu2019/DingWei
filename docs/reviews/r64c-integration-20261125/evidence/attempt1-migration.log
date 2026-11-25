@@ -1,0 +1,8 @@
+=== RUN   TestR64CUpgradeFromR64B
+    migration_test.go:5: phase baseline: exit status 1
+        # github.com/zhangzongchu2019/dingwei/docs/reviews/r64b-integration-20261124/probe/migration-tool
+        ../r64c-integration-gates/migration-main.go:37:59: syntax error: unexpected : in argument list; possibly missing comma or )
+--- FAIL: TestR64CUpgradeFromR64B (3.26s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/docs/reviews/r64b-integration-20261124/probe/migration-test	3.266s
+FAIL

@@ -1,0 +1,57 @@
+{
+  "files": [
+    {
+      "file": "tools/sessionhelper/tests/test_sessionhelper.py",
+      "removed_functions": [],
+      "added_functions": [],
+      "original_assertion_or_fail_calls": 384,
+      "new_assertion_or_fail_calls": 386,
+      "note": "changed expectation semantics explicitly authorized; count is deletion audit, not independent behavioral proof"
+    },
+    {
+      "file": "tools/sessionhelper/tests/test_setup.py",
+      "removed_functions": [],
+      "added_functions": [],
+      "original_assertion_or_fail_calls": 103,
+      "new_assertion_or_fail_calls": 103,
+      "note": "changed expectation semantics explicitly authorized; count is deletion audit, not independent behavioral proof"
+    },
+    {
+      "file": "internal/version/helper_0233_test.go",
+      "removed_functions": [],
+      "added_functions": [
+        "TestHubOnlyHelperProductBlobsUnchanged"
+      ],
+      "original_assertion_or_fail_calls": 5,
+      "new_assertion_or_fail_calls": 12,
+      "note": "changed expectation semantics explicitly authorized; count is deletion audit, not independent behavioral proof"
+    },
+    {
+      "file": "internal/version/version_test.go",
+      "removed_functions": [],
+      "added_functions": [],
+      "original_assertion_or_fail_calls": 9,
+      "new_assertion_or_fail_calls": 12,
+      "note": "changed expectation semantics explicitly authorized; count is deletion audit, not independent behavioral proof"
+    },
+    {
+      "file": "tests/pilot-project-context/local_context_roundtrip.py",
+      "removed_functions": [],
+      "added_functions": [],
+      "original_assertion_or_fail_calls": 6,
+      "new_assertion_or_fail_calls": 7,
+      "note": "changed expectation semantics explicitly authorized; count is deletion audit, not independent behavioral proof"
+    }
+  ],
+  "mcp_preserved_error_labels": [
+    "PC_REAL_HTTP_IPC_MCP_PROJECTION_LOST",
+    "PC_REAL_HUB_SCHEMA_LOST",
+    "PC_REAL_MCP_PROCESS_FAILED",
+    "PC_REAL_MCP_TOOL_ERROR",
+    "PC_REAL_MCP_TOOL_UNWIRED",
+    "PC_REAL_MCP_VERSION_DRIFT",
+    "PC_SOCK"
+  ],
+  "inventory_entrypoints_unchanged": true,
+  "runtime_lock_sha256": "5ef8d5815239c3e165ae6ede14559fb545cce4f59cc144f49e20d8162453d2a0"
+}

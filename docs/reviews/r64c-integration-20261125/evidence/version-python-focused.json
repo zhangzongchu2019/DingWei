@@ -1,0 +1,13 @@
+{
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_sessionhelper.SessionHelperTest.test_helper_version_matches_repository_version_file",
+    "test_setup.SetupTest.test_legacy_direct_mcp_script_reports_current_version",
+    "test_setup.SetupTest.test_version_entry_has_no_enrollment_or_environment_read"
+  ],
+  "rc": 0,
+  "seconds": 0.23740911483764648
+}

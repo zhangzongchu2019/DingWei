@@ -1,0 +1,16 @@
+{
+  "cmd": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict",
+    "--no-interactive"
+  ],
+  "source": "21952da1ea9401c0ff8697dda4a2870953170fe9",
+  "uid": 1001,
+  "utc_start": "2026-11-25T06:00:34.006375+00:00",
+  "env_file": "/tmp/r64c-integration-gates/strict-ENV.json",
+  "rc": 0,
+  "seconds": 0.33086252212524414,
+  "utc_end": "2026-11-25T06:00:34.337412+00:00"
+}

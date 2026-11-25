@@ -1,0 +1,22 @@
+{
+  "cmd": [
+    "go",
+    "test",
+    "-v",
+    "./docs/reviews/r64b-integration-20261124/probe/migration-test",
+    "-count=1",
+    "-timeout=15m"
+  ],
+  "env_overrides": {
+    "GOFLAGS": "-overlay=/tmp/r64c-integration-gates/migration-overlay.json",
+    "R64C_CANDIDATE_WS": "/tmp/wt-coder-r64c-integration-20261125",
+    "R64C_BASELINE_WS": "/tmp/wt-coder-r64b-closeout-build434-20261125",
+    "R64C_MIGRATION_EVIDENCE": "/tmp/r64c-integration-gates/migration"
+  },
+  "source": "6eba0c0bdc54f2be28690131a8e39108a72a8f62",
+  "baseline": "434e151837100ff262ccfa994677940f6bafb2da",
+  "uid": 1001,
+  "utc_start": "2026-11-25T05:32:45.521001+00:00",
+  "rc": 0,
+  "seconds": 4.879355430603027
+}

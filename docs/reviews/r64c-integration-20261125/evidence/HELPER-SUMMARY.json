@@ -1,0 +1,147 @@
+{
+  "script_rc": 0,
+  "profiles": [
+    {
+      "actual": 1344,
+      "actual_SH_DRIVER": "claude",
+      "expected": 1344,
+      "files": 99,
+      "groups": [
+        1332,
+        12
+      ],
+      "profile": "claude",
+      "rc": 0
+    },
+    {
+      "actual": 1344,
+      "actual_SH_DRIVER": "codex",
+      "expected": 1344,
+      "files": 99,
+      "groups": [
+        1332,
+        12
+      ],
+      "profile": "codex",
+      "rc": 0
+    }
+  ],
+  "python_modules": [
+    {
+      "file": "deploy/image/supervisord/test_verify_supervisor_template.py",
+      "tests": 15
+    },
+    {
+      "file": "deploy/ops/hosted-image/test_start.py",
+      "tests": 20
+    },
+    {
+      "file": "deploy/ops/hosted-image/test_build_definition.py",
+      "tests": 18
+    },
+    {
+      "file": "deploy/ops/hosted-claude-image/test_claude_start.py",
+      "tests": 34
+    },
+    {
+      "file": "deploy/test_build_entrypoints.py",
+      "tests": 17
+    },
+    {
+      "file": "deploy/test_file_service_deploy.py",
+      "tests": 10
+    },
+    {
+      "file": "deploy/test_generate_console_seed.py",
+      "tests": 14
+    },
+    {
+      "file": "deploy/test_invariants_alert_route.py",
+      "tests": 1
+    },
+    {
+      "file": "deploy/test_invariants_expected_hashes.py",
+      "tests": 6
+    },
+    {
+      "file": "deploy/test_preview_console.py",
+      "tests": 9
+    },
+    {
+      "file": "deploy/test_validate_console_seed.py",
+      "tests": 11
+    },
+    {
+      "file": "view-service/test_check_public_view_deploy.py",
+      "tests": 3
+    },
+    {
+      "file": "view-service/test_md_render_core.py",
+      "tests": 12
+    },
+    {
+      "file": "view-service/test_provenance_flag_injection.py",
+      "tests": 11
+    },
+    {
+      "file": "view-service/test_renderer_iter2.py",
+      "tests": 7
+    },
+    {
+      "file": "view-service/test_view_page_store.py",
+      "tests": 13
+    },
+    {
+      "file": "view-service/test_view_service.py",
+      "tests": 44
+    },
+    {
+      "file": "view-service/test_view_error_logging.py",
+      "tests": 2
+    },
+    {
+      "file": "view-service/test_health_auth.py",
+      "tests": 16
+    },
+    {
+      "file": "view-service/test_agent_disk_resource.py",
+      "tests": 9
+    },
+    {
+      "file": "view-service/test_inbox_lag_resource.py",
+      "tests": 8
+    },
+    {
+      "file": "view-service/test_view_refresh.py",
+      "tests": 5
+    },
+    {
+      "file": "view-service/test_mux_projection.py",
+      "tests": 6
+    },
+    {
+      "file": "view-service/test_mux_projection_failure.py",
+      "tests": 3
+    },
+    {
+      "file": "view-service/test_cost_paused.py",
+      "tests": 9
+    },
+    {
+      "file": "view-service/test_mux_cost_seed.py",
+      "tests": 9
+    },
+    {
+      "file": "view-service/test_view_unlock_v2_integration.py",
+      "tests": 1
+    }
+  ],
+  "python_module_count": 27,
+  "python_case_count": 313,
+  "shell_scripts": [
+    "deploy/test-view-service-release.sh",
+    "scripts/test-desktop-hub-roundtrip.sh"
+  ],
+  "complete": true,
+  "no_unittest_skips": true
+}

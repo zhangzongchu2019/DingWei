@@ -1,0 +1,31 @@
+{
+  "cmd": [
+    "sh",
+    "build.sh",
+    "/tmp/r64c-integration-gates/artifacts"
+  ],
+  "source": "21952da1ea9401c0ff8697dda4a2870953170fe9",
+  "resolved_go": "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go",
+  "uid": 1001,
+  "utc_start": "2026-11-25T05:43:58.205353+00:00",
+  "rc": 0,
+  "seconds": 604.6480491161346,
+  "artifacts": {
+    "workpulse": {
+      "sha256": "3a0188c136428bb2428154d18852b773cd2659d1141a96efad41862cf62c585c",
+      "bytes": 44146840
+    },
+    "fcs": {
+      "sha256": "0bb35737a49fe2ead68170077ad0c66a2cf0ed3a65a76472dbbd9e40f3a4a144",
+      "bytes": 15610008
+    },
+    "file-service": {
+      "sha256": "ad146f51861d9294e3c16b6c36d7e44019871882cde48d03e092b47dc8b9e5b5",
+      "bytes": 9420952
+    },
+    "nodeagent": {
+      "sha256": "7149bee6c522316c087235545a879e6d1d989a78c1d96e347dae711864dd49d0",
+      "bytes": 6099096
+    }
+  }
+}

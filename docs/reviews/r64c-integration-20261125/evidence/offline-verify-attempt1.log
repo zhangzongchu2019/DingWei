@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/wt-coder-r64c-integration-20261125/docs/reviews/r64c-integration-20261125/VERIFY.py", line 39, in <module>
+    for x in states:assert (x['sqlite_count'],x['history_count'],x['pg_count'])==(83,2,23)and x['sqlite_canary']==x['pg_canary']==x['history_canary']=='old-row'
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
