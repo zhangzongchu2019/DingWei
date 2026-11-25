@@ -149,4 +149,62 @@ class ReceiptTest(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(self.broker.receive(object(),{'meta':{'type':'delivery'}}))
 
 
+    async def test_external_mcp_receipt_is_durable_and_stops_recovery(self):
+        import os
+        import tempfile
+        from sessionhelper.outbound_recovery import OutboundRecovery
+        delivery_id='dw-ext_'+'a'*64
+        ws=self.ws(lambda conn,env:self.broker.receive(conn,self.response(env,delivery_id=delivery_id)))
+        self.broker.recovery={'sender_id':'sender','targets':[{'agent_id':'external','full_name':'bot_AG17.other','aliases':[]}], 'targets_available':True}
+        with tempfile.TemporaryDirectory() as home:
+            writer=OutboundRecovery(os.path.join(home,'outbound.db'),self.broker,lambda:'desktop#enrolled')
+            await writer.step()
+            result=await writer.handler().submit_request('bot_AG17.other','synthetic reply',{},'external-caller')
+            self.assertEqual(result['phase'],'local_queued')
+            await writer.step()
+            result=writer.queue.status('external-caller',actor_id='sender')
+            self.assertEqual(result['phase'],'hub_durable_queued','EXT_TARGET_RECEIPT_CONFIRMATION')
+            self.assertEqual(result['delivery_id'],delivery_id)
+            await writer.step()
+            self.assertEqual(len(ws.frames),1,'confirmed external request retried')
+            self.assertEqual(self.broker.pending,{})
+
+    async def test_external_mcp_query_accepts_only_exact_id_shape(self):
+        delivery_id='dw-ext_'+'b'*64
+        def respond(ws,env):
+            self.broker.receive(ws,{'from':'workpulse#u_fixture','to':'desktop.zzc#u_fixture','meta':{
+                'type':'delivery_status_result_v1','nonce':env['meta']['nonce'],'delivery_id':delivery_id,
+                'result':{'ok':False,'status':'denied'}}})
+        ws=self.ws(respond)
+        result=await self.broker.query_status(ws,delivery_id,timeout=.1)
+        self.assertEqual(len(ws.frames),1,'EXT_TARGET_QUERY_ID')
+        self.assertEqual(result,{'ok':False,'status':'denied'})
+        self.assertEqual(self.broker.status_pending,{})
+        for invalid in ['dw-ext_'+'b'*32,'dw-ext_'+'b'*63,'dw-ext_'+'b'*65,'dw-ext_'+'B'*64,'dw-ext_'+'b'*64+'\n','dw-ext_fixture']:
+            result=await self.broker.query_status(ws,invalid)
+            self.assertEqual(result,{'ok':False,'status':'unknown'})
+        self.assertEqual(len(ws.frames),1)
+
+    async def test_external_mcp_receipt_keeps_connection_nonce_and_auth_guards(self):
+        def reject(ws,env):
+            for invalid in ['dw-ext_'+'a'*32,'dw-ext_'+'A'*64,'dw-ext_fixture']:
+                self.broker.receive(ws,self.response(env,delivery_id=invalid))
+            self.broker.receive(object(),self.response(env,delivery_id='dw-ext_'+'a'*64))
+            self.broker.receive(ws,self.response(env,delivery_id='dw-ext_'+'a'*64,nonce='wrong'))
+            self.broker.receive(ws,self.response(env,delivery_id='dw-ext_'+'a'*64,durable=False))
+        ws=self.ws(reject)
+        with self.assertRaises(OutboundReceiptError):
+            await self.broker.send(ws,'bot_AG17.other#enrolled','synthetic','desktop#enrolled',timeout=.02)
+        self.assertEqual(len(ws.frames),1)
+        self.assertEqual(self.broker.pending,{})
+
+
+    async def test_external_mcp_caller_keeps_durable_confirmation_and_rejects_weak_shapes(self):
+        from sessionhelper.send_dingwei import checked_outcome
+        good={'phase':'hub_durable_queued','accepted_by':'hub','outcome':'accepted','request_id':'caller','source_message_id':'a'*32,'delivery_id':'dw-ext_'+'b'*64}
+        self.assertEqual(checked_outcome(good,'caller'),good,'EXT_TARGET_CALLER_CONFIRM')
+        for delta in [{'delivery_id':'dw-ext_'+'b'*32},{'delivery_id':'dw-ext_'+'B'*64},{'request_id':'other'},{'source_message_id':'bad'}]:
+            self.assertEqual(checked_outcome(dict(good,**delta),'caller')['phase'],'unknown')
+
+
 if __name__=='__main__':unittest.main()

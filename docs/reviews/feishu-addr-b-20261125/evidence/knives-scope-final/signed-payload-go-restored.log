@@ -1,0 +1,12 @@
+=== RUN   TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI
+=== RUN   TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI/API_accepted_but_durable_result_fails
+=== RUN   TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI/rendered_payload_changed
+2026/11/25 09:34:12 WARN external dispatch guard denied
+=== RUN   TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI/ability_disabled_preserves_fence
+2026/11/25 09:34:12 WARN external sending paused
+--- PASS: TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI (0.61s)
+    --- PASS: TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI/API_accepted_but_durable_result_fails (0.22s)
+    --- PASS: TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI/rendered_payload_changed (0.20s)
+    --- PASS: TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI/ability_disabled_preserves_fence (0.19s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/cmd/workpulse	0.627s

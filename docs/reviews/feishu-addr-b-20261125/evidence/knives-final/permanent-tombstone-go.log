@@ -1,0 +1,6 @@
+=== RUN   TestExternalSendUnknownSurvivesRestartAndPermanentTombstone
+    external_send_test.go:192: tombstone query <nil>
+--- FAIL: TestExternalSendUnknownSurvivesRestartAndPermanentTombstone (0.20s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	0.209s
+FAIL

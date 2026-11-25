@@ -39,9 +39,11 @@ func TestR60ReleasePins(t *testing.T) {
 	}
 }
 
-// 除经授权的两个测试文件外，helper 每个 blob 均须保持发布锚原字节。
+// r64c 的 Hub-only 承诺固定审计不可变交件锚；B 经授权改 helper，
+// 不把历史冻结约束误施于新产品。当前 B 路径范围另有审计，不能环境跳过。
 func TestHubOnlyHelperProductBlobsUnchanged(t *testing.T) {
 	const baseline = "434e151837100ff262ccfa994677940f6bafb2da"
+	const frozen = "5c64fdb5a602bef8fd6b9e1af605bedf5c3c43c7"
 	exempt := map[string]bool{"tools/sessionhelper/tests/test_sessionhelper.py": true, "tools/sessionhelper/tests/test_setup.py": true}
 	git := func(args ...string) []byte {
 		t.Helper()
@@ -72,24 +74,94 @@ func TestHubOnlyHelperProductBlobsUnchanged(t *testing.T) {
 		expected[parts[1]] = fields[2]
 	}
 	actual := map[string]bool{}
-	for _, p := range strings.Split(string(git("ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "tools/sessionhelper")), "\x00") {
-		if p == "" || exempt[p] {
+	for _, line := range strings.Split(string(git("ls-tree", "-rz", frozen, "--", "tools/sessionhelper")), "\x00") {
+		if line == "" {
 			continue
+		}
+		parts := strings.SplitN(line, "\t", 2)
+		if len(parts) != 2 {
+			t.Fatal("malformed frozen helper tree")
+		}
+		p := parts[1]
+		if exempt[p] {
+			continue
+		}
+		fields := strings.Fields(parts[0])
+		if len(fields) != 3 || fields[1] != "blob" {
+			t.Fatal("unexpected frozen helper object")
 		}
 		actual[p] = true
 		want, ok := expected[p]
-		if !ok {
-			t.Fatalf("unexpected helper product path %s", p)
-		}
-		if _, err := os.Lstat(filepath.Join("../..", p)); err != nil {
-			t.Fatalf("missing helper product path %s: %v", p, err)
-		}
-		got := strings.TrimSpace(string(git("hash-object", "--no-filters", p)))
-		if got != want {
-			t.Fatalf("helper product blob drift %s: got=%s want=%s", p, got, want)
+		if !ok || fields[2] != want {
+			t.Fatalf("r64c immutable helper product drift %s", p)
 		}
 	}
+
 	if len(expected) == 0 || len(actual) != len(expected) {
 		t.Fatalf("helper product path set drift: actual=%d expected=%d", len(actual), len(expected))
+	}
+}
+
+// B may change only the reviewed external-result implementation and its formal
+// tests. Every other helper blob (including all driver/lifecycle code outside
+// these modules and requirements-runtime.lock) must remain at the r64c anchor.
+func TestExternalHelperPathsAndLockRemainBounded(t *testing.T) {
+	const baseline = "5c64fdb5a602bef8fd6b9e1af605bedf5c3c43c7"
+	allowed := map[string]bool{}
+	for _, p := range []string{
+		"sessionhelper/app.py", "sessionhelper/outbound_queue.py", "sessionhelper/outbound_recovery.py", "sessionhelper/outbound_receipt.py", "sessionhelper/send_dingwei.py", "sessionhelper/external_send.py",
+		"tests/test_external_send_results.py", "tests/test_outbound_queue.py", "tests/test_outbound_receipt.py",
+	} {
+		allowed["tools/sessionhelper/"+p] = true
+	}
+	git := func(args ...string) []byte {
+		t.Helper()
+		c := exec.Command("git", args...)
+		c.Dir = "../.."
+		b, e := c.CombinedOutput()
+		if e != nil {
+			t.Fatalf("helper scope git failed: %v", e)
+		}
+		return b
+	}
+	expected := map[string]string{}
+	for _, line := range strings.Split(string(git("ls-tree", "-rz", baseline, "--", "tools/sessionhelper")), "\x00") {
+		if line == "" {
+			continue
+		}
+		parts := strings.SplitN(line, "\t", 2)
+		if len(parts) != 2 {
+			t.Fatal("malformed helper baseline")
+		}
+		fields := strings.Fields(parts[0])
+		if len(fields) != 3 {
+			t.Fatal("malformed helper blob")
+		}
+		expected[parts[1]] = fields[2]
+	}
+	seen := map[string]bool{}
+	for _, p := range strings.Split(string(git("ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "tools/sessionhelper")), "\x00") {
+		if p == "" {
+			continue
+		}
+		seen[p] = true
+		if _, e := os.Lstat(filepath.Join("../..", p)); e != nil {
+			t.Fatalf("missing B helper path %s", p)
+		}
+		if allowed[p] {
+			continue
+		}
+		want, ok := expected[p]
+		if !ok {
+			t.Fatalf("unexpected helper path %s", p)
+		}
+		if strings.TrimSpace(string(git("hash-object", "--no-filters", p))) != want {
+			t.Fatalf("out-of-scope helper blob changed %s", p)
+		}
+	}
+	for p := range expected {
+		if !seen[p] {
+			t.Fatalf("removed helper path %s", p)
+		}
 	}
 }

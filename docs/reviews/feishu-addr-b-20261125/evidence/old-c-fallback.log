@@ -1,0 +1,5 @@
+# github.com/zhangzongchu2019/dingwei/internal/m8
+# [github.com/zhangzongchu2019/dingwei/internal/m8]
+vet: open internal/m8/b_false_fallback_probe_test.go: no such file or directory
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8 [build failed]
+FAIL

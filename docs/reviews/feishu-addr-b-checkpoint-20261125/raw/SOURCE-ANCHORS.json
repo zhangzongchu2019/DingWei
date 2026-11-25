@@ -1,0 +1,76 @@
+{
+  "base": "5c64fdb5a602bef8fd6b9e1af605bedf5c3c43c7",
+  "utc": "2026-11-25T06:39:51.110830+00:00",
+  "files": {
+    "queue-fence": {
+      "path": "tools/sessionhelper/sessionhelper/outbound_queue.py",
+      "blob": "15fdf967f53514b9ec320ef69ca9944cbd20c93a",
+      "sha256": "ae12cfcfb86f802bdafdeee54e737dfdfa820e7f29b7a4079dea191259300072"
+    },
+    "helper-send": {
+      "path": "tools/sessionhelper/sessionhelper/outbound_recovery.py",
+      "blob": "1215c091fcf958f9f865d547ed8c0a7dc5130433",
+      "sha256": "869d94b11fecfdf8fc020ebf7ac342c7230d3187fece1ac8f660ae9d70b124e7"
+    },
+    "helper-receipt": {
+      "path": "tools/sessionhelper/sessionhelper/outbound_receipt.py",
+      "blob": "39f7f13864414ed3e530efff3726f4af5d0a4a66",
+      "sha256": "e1feb12afa7a2d50c50d4c3120e045c36f97a7dc123cb1f3abffb4eea160bf66"
+    },
+    "helper-cli": {
+      "path": "tools/sessionhelper/sessionhelper/send_dingwei.py",
+      "blob": "5152e4501700f4af7a6ec53acd4da2f3fa787e9e",
+      "sha256": "81941e8bd168fc297632d47393c6730ec49504d461abd3c064e383ccfbb31bd4"
+    },
+    "helper-app": {
+      "path": "tools/sessionhelper/sessionhelper/app.py",
+      "blob": "1e656a0dee56b609fdde3125566e7a2c53103f21",
+      "sha256": "ac52264175b66e7b9b53de7ac4fe645eb17d4144087b862de0b272488af72297"
+    },
+    "hub": {
+      "path": "internal/m8/hub.go",
+      "blob": "018329da1d8a7bd63338c4dc4e2a43f6c768c4a2",
+      "sha256": "e5a44f185e2269a0cd38ee5968283890db036c135d969b4906b3a9189ffd33d0"
+    },
+    "hub-cap": {
+      "path": "internal/m8/outbound_receipt.go",
+      "blob": "699f4a73eaddbe51e642ef196694eed3cae15408",
+      "sha256": "1624bcf02a0e03a396c731b13ded7d6a57c9ec63527e014c9ee9b8aff0007c52"
+    },
+    "hub-fr1": {
+      "path": "internal/m8/feishu_reply_route.go",
+      "blob": "bef7198fd844bac76eefa2038eed04b4f28b7bcb",
+      "sha256": "4b01d49737251feac6419566c745db860295dbf0c33a69716d7e4ecf78e2f957"
+    },
+    "writer": {
+      "path": "cmd/workpulse/main.go",
+      "blob": "53eac19608de8b513d010e6330678449872e5a08",
+      "sha256": "24f03379ca4f86f837d9909498e8dc2a3ac21e0c277c049dac6bc7fa4850178e"
+    },
+    "store": {
+      "path": "internal/store/sqlite.go",
+      "blob": "900e52a176706dca2585670bae8a21f0b24e90a5",
+      "sha256": "5d61aa81af2cb93f72755c332807d1b9f45050e00b355d69279e274fcb12b7d0"
+    },
+    "fr1": {
+      "path": "internal/feishureply/controller.go",
+      "blob": "c76b25e2960063b3d44e4b3f5d1c28b006c42078",
+      "sha256": "c05a5ef5195d7c41bf9e0e6a561b8f8841c48bb2d9663d2131f8784593812819"
+    },
+    "gateway": {
+      "path": "internal/feishu/feishu.go",
+      "blob": "87f5e2c3a9af3918c5d824c0fdf58ec2fc62e61c",
+      "sha256": "0d5bfd943b46813448627459e9830cfcbd76e5500c9b8a15c3e12e6b10e25020"
+    },
+    "proxy": {
+      "path": "internal/feishu/proxygateway.go",
+      "blob": "2b61c80b061ad325747948e19ea3f633a00d0b0d",
+      "sha256": "16d29c14d2e2ab138e0c353c078845500a6954a3c29dcba972464c4fb59f50b9"
+    },
+    "guard": {
+      "path": "internal/version/helper_0233_test.go",
+      "blob": "b42044a455d0ae75686755a4aabbc971068bb5d2",
+      "sha256": "fb42d1c6d7ccd991583157907c8477fd67adf308e82b5e63f4cb8d4c2433a5af"
+    }
+  }
+}

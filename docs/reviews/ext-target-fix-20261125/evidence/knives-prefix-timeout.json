@@ -1,0 +1,12 @@
+{
+  "source": "5d1e86bc765057193fdab75256f5713a40b77bb6",
+  "knife": "feishu-three-route",
+  "runtime": "312",
+  "attempt": "broad discovery of test_outbound_queue.py",
+  "outcome": "subprocess.TimeoutExpired",
+  "budget_seconds": 300,
+  "business_red_counted": false,
+  "cause": "cut prevents WS write; unrelated cancellation test waits for write-entered event",
+  "restored_by": "finally before mutator exited; disposable worktree git status clean",
+  "resolution": "rerun exact unchanged formal positive test only, plus restored positive; separate knives-prefix-completion evidence"
+}

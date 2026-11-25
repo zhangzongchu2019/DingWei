@@ -14,7 +14,8 @@ from .protocol import envelope
 
 class OutboundRecovery:
     CAPABILITY_WAIT = 10.0
-    def __init__(self, path, broker, source_address, refresh=None, *, retention=None):
+    def __init__(self, path, broker, source_address, refresh=None, *, retention=None, require_writer=False):
+        self._require_writer=require_writer
         self.queue = OutboundQueue(path, **({'retention':retention} if retention is not None else {}))
         self.broker, self.source_address = broker, source_address
         self.refresh=refresh
@@ -53,8 +54,12 @@ class OutboundRecovery:
                 return {'phase':'rejected','accepted_by':'none','outcome':'definitive_failure','reason':'invalid_request_id','retryable':False}
             try:
                 cap=self.broker.recovery
+                external=getattr(self.broker,'external',None)
+                if external is not None and external.ready(self.broker.connection):
+                    fence=await asyncio.to_thread(self.queue.external_fence,request_id,self.external_source())
+                    if fence is not None:return await self.query_external(request_id,fence)
                 return await asyncio.to_thread(self.queue.status,request_id,actor_id=cap['sender_id'] if cap else None,sender_address=self.external_source())
-            except (sqlite3.Error,OSError):
+            except (QueueCommitUnknown,QueueRejected,sqlite3.Error,OSError):
                 return {'phase':'unknown','accepted_by':'unknown','outcome':'unknown','request_id':request_id,'status_ref':request_id,'reason':'local_queue_unavailable','retryable':False}
         send.submit_request, send.status = submit, status
         return send
@@ -68,23 +73,79 @@ class OutboundRecovery:
         if not key and source[1]!='enrolled':key=source[1]
         return source[0]+'#'+key if key else None
 
+    def _external_generation_valid(self,generation):
+        return generation==(self._writer_generation,self._writer_fd) and (not self._require_writer or self._writer_fd is not None)
+
     async def send_external(self, to, body, meta, request_id):
+        generation=(self._writer_generation,self._writer_fd)
+        if not self._external_generation_valid(generation):raise QueueRejected('external_transport_unavailable',True)
         ws=self.broker.connection
+        external=getattr(self.broker,'external',None)
+        if self._require_writer and external is not None:
+            await external.wait_capability(ws)
+            if not self._external_generation_valid(generation) or self.broker.connection is not ws:
+                raise QueueRejected('external_transport_unavailable',True)
         source=self.external_source()
         if source is None:raise QueueRejected('external_transport_unavailable',True)
         outcome,fresh=await asyncio.to_thread(self.queue.reserve_external,request_id,to,body,meta,source,connected=ws is not None)
+        external=getattr(self.broker,'external',None)
+        if not self._external_generation_valid(generation):return outcome
+        if external is not None and external.ready(ws):
+            if not fresh:
+                fence=await asyncio.to_thread(self.queue.external_fence,request_id,source)
+                return await self.query_external(request_id,fence)
+            sender=external.sender_id
+            outcome=await asyncio.to_thread(self.queue.record_external_result,request_id,source,sender)
+            fence=await asyncio.to_thread(self.queue.external_fence,request_id,source)
+            if not self._external_generation_valid(generation) or ws is not self.broker.connection or source!=self.external_source() or sender!=external.sender_id:return outcome
+            try:
+                result=await external.request(ws,fence['source_id'],fence['digest'],source,to=to,body=body,meta=dict(meta or {}))
+                if not self._external_generation_valid(generation) or ws is not self.broker.connection or sender!=external.sender_id or source!=self.external_source():return outcome
+                return await asyncio.to_thread(self.queue.record_external_result,request_id,source,sender,result)
+            except Exception:
+                return outcome  # A failed confirmation cannot license another body.
         if not fresh:return outcome
         # The durable fence precedes any write. It is intentionally never
         # claimed by run()/step(), including after cancellation or a restart.
-        if self.broker.connection is not ws or self.external_source()!=source:
+        if not self._external_generation_valid(generation) or self.broker.connection is not ws or self.external_source()!=source:
             return outcome
-        frame=envelope(to,body,source,dict(meta))
+        metadata=dict(meta)
+        if external is not None and external.connection is ws:
+            # A late capability response must not reopen a legacy send on a
+            # B-capable Hub. Old Hubs ignore this false transport marker.
+            metadata['external_send_receipt_v1']=False
+        frame=envelope(to,body,source,metadata)
         frame['id']=outcome['source_message_id']
         try:
             await asyncio.wait_for(ws.send(json.dumps(frame,ensure_ascii=False)),5)
         except Exception:
             pass  # A failed WS write may already have committed. Never replay.
         return outcome
+
+    async def query_external(self,request_id,fence):
+        generation=(self._writer_generation,self._writer_fd)
+        ws=self.broker.connection
+        source=self.external_source()
+        external=getattr(self.broker,'external',None)
+        if not self._external_generation_valid(generation) or fence is None or external is None or not external.ready(ws):
+            return await asyncio.to_thread(self.queue.status,request_id,sender_address=source)
+        sender=external.sender_id
+        cached=await asyncio.to_thread(self.queue.read_external_result,request_id,source,sender)
+        outcome=cached or self.queue.external_outcome(fence)
+        if outcome.get('phase') in ('external_sent','rejected'):return outcome
+        try:
+            if not self._external_generation_valid(generation):return outcome
+            result=await external.request(ws,fence['source_id'],fence['digest'],source,timeout=2)
+            if not self._external_generation_valid(generation) or ws is not self.broker.connection or sender!=external.sender_id or source!=self.external_source():return outcome
+            # A query rejection is not evidence that the old business send failed.
+            # An old, unbound fence may be bound only by a durable matching Hub fact.
+            if result.get('state')=='rejected':return outcome
+            if cached is None and result.get('durable') is not True:
+                if result.get('reason') in ('external_result_expired','external_result_unavailable'):outcome['reason']=result['reason']
+                return outcome
+            return await asyncio.to_thread(self.queue.record_external_result,request_id,source,sender,result)
+        except Exception:
+            return outcome
 
     async def run(self):
         # The process lock complements per-row leases: no second helper can

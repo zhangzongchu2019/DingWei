@@ -1,0 +1,353 @@
+{
+  "source": "c7c9881078744c3aa0f34b1806883c0d0be81ffb",
+  "missing_target_selfcheck": true,
+  "rows": [
+    {
+      "knife": "target-name",
+      "runtime": "go",
+      "target_count": 1,
+      "expected_red": "EXT_TARGET_STABLE_NAME",
+      "red": {
+        "rc": 1,
+        "start_utc": "2026-11-25T10:22:30.175495+00:00",
+        "command": [
+          "go",
+          "test",
+          "-json",
+          "-count=1",
+          "./internal/m8",
+          "-run",
+          "^TestExternalTargetOldAndNewHelperPG$"
+        ],
+        "log": "target-name-go-red.log"
+      },
+      "restored": {
+        "rc": 0,
+        "start_utc": "2026-11-25T10:23:00.300873+00:00",
+        "command": [
+          "go",
+          "test",
+          "-json",
+          "-count=1",
+          "./internal/m8",
+          "-run",
+          "^TestExternalTargetOldAndNewHelperPG$"
+        ],
+        "log": "target-name-go-restored.log"
+      },
+      "red_sentence_present": true
+    },
+    {
+      "knife": "receipt",
+      "runtime": "312",
+      "target_count": 1,
+      "expected_red": "EXT_TARGET_RECEIPT_CONFIRMATION",
+      "red": {
+        "rc": 1,
+        "start_utc": "2026-11-25T10:23:11.009415+00:00",
+        "command": [
+          "/tmp/coder-0232-locked-venv/bin/python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tools/sessionhelper/tests",
+          "-p",
+          "test_outbound_receipt.py",
+          "-v"
+        ],
+        "log": "receipt-312-red.log"
+      },
+      "restored": {
+        "rc": 0,
+        "start_utc": "2026-11-25T10:23:21.644179+00:00",
+        "command": [
+          "/tmp/coder-0232-locked-venv/bin/python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tools/sessionhelper/tests",
+          "-p",
+          "test_outbound_receipt.py",
+          "-v"
+        ],
+        "log": "receipt-312-restored.log"
+      },
+      "red_sentence_present": true
+    },
+    {
+      "knife": "receipt",
+      "runtime": "310",
+      "target_count": 1,
+      "expected_red": "EXT_TARGET_RECEIPT_CONFIRMATION",
+      "red": {
+        "rc": 1,
+        "start_utc": "2026-11-25T10:23:22.111147+00:00",
+        "command": [
+          "/tmp/coder-real-py310-review-venv/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tools/sessionhelper/tests",
+          "-p",
+          "test_outbound_receipt.py",
+          "-v"
+        ],
+        "log": "receipt-310-red.log"
+      },
+      "restored": {
+        "rc": 0,
+        "start_utc": "2026-11-25T10:23:33.098824+00:00",
+        "command": [
+          "/tmp/coder-real-py310-review-venv/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tools/sessionhelper/tests",
+          "-p",
+          "test_outbound_receipt.py",
+          "-v"
+        ],
+        "log": "receipt-310-restored.log"
+      },
+      "red_sentence_present": true
+    },
+    {
+      "knife": "query",
+      "runtime": "312",
+      "target_count": 1,
+      "expected_red": "EXT_TARGET_QUERY_ID",
+      "red": {
+        "rc": 1,
+        "start_utc": "2026-11-25T10:23:33.666087+00:00",
+        "command": [
+          "/tmp/coder-0232-locked-venv/bin/python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tools/sessionhelper/tests",
+          "-p",
+          "test_outbound_receipt.py",
+          "-v"
+        ],
+        "log": "query-312-red.log"
+      },
+      "restored": {
+        "rc": 0,
+        "start_utc": "2026-11-25T10:23:34.081637+00:00",
+        "command": [
+          "/tmp/coder-0232-locked-venv/bin/python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tools/sessionhelper/tests",
+          "-p",
+          "test_outbound_receipt.py",
+          "-v"
+        ],
+        "log": "query-312-restored.log"
+      },
+      "red_sentence_present": true
+    },
+    {
+      "knife": "query",
+      "runtime": "310",
+      "target_count": 1,
+      "expected_red": "EXT_TARGET_QUERY_ID",
+      "red": {
+        "rc": 1,
+        "start_utc": "2026-11-25T10:23:34.498384+00:00",
+        "command": [
+          "/tmp/coder-real-py310-review-venv/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tools/sessionhelper/tests",
+          "-p",
+          "test_outbound_receipt.py",
+          "-v"
+        ],
+        "log": "query-310-red.log"
+      },
+      "restored": {
+        "rc": 0,
+        "start_utc": "2026-11-25T10:23:35.013372+00:00",
+        "command": [
+          "/tmp/coder-real-py310-review-venv/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tools/sessionhelper/tests",
+          "-p",
+          "test_outbound_receipt.py",
+          "-v"
+        ],
+        "log": "query-310-restored.log"
+      },
+      "red_sentence_present": true
+    },
+    {
+      "knife": "caller",
+      "runtime": "312",
+      "target_count": 1,
+      "expected_red": "EXT_TARGET_CALLER_CONFIRM",
+      "red": {
+        "rc": 1,
+        "start_utc": "2026-11-25T10:23:35.583668+00:00",
+        "command": [
+          "/tmp/coder-0232-locked-venv/bin/python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tools/sessionhelper/tests",
+          "-p",
+          "test_outbound_receipt.py",
+          "-v"
+        ],
+        "log": "caller-312-red.log"
+      },
+      "restored": {
+        "rc": 0,
+        "start_utc": "2026-11-25T10:23:36.049423+00:00",
+        "command": [
+          "/tmp/coder-0232-locked-venv/bin/python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tools/sessionhelper/tests",
+          "-p",
+          "test_outbound_receipt.py",
+          "-v"
+        ],
+        "log": "caller-312-restored.log"
+      },
+      "red_sentence_present": true
+    },
+    {
+      "knife": "caller",
+      "runtime": "310",
+      "target_count": 1,
+      "expected_red": "EXT_TARGET_CALLER_CONFIRM",
+      "red": {
+        "rc": 1,
+        "start_utc": "2026-11-25T10:23:36.718253+00:00",
+        "command": [
+          "/tmp/coder-real-py310-review-venv/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tools/sessionhelper/tests",
+          "-p",
+          "test_outbound_receipt.py",
+          "-v"
+        ],
+        "log": "caller-310-red.log"
+      },
+      "restored": {
+        "rc": 0,
+        "start_utc": "2026-11-25T10:23:37.333533+00:00",
+        "command": [
+          "/tmp/coder-real-py310-review-venv/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tools/sessionhelper/tests",
+          "-p",
+          "test_outbound_receipt.py",
+          "-v"
+        ],
+        "log": "caller-310-restored.log"
+      },
+      "red_sentence_present": true
+    },
+    {
+      "knife": "strict-id",
+      "runtime": "312",
+      "target_count": 1,
+      "expected_red": "OutboundReceiptError not raised",
+      "red": {
+        "rc": 1,
+        "start_utc": "2026-11-25T10:23:37.950628+00:00",
+        "command": [
+          "/tmp/coder-0232-locked-venv/bin/python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tools/sessionhelper/tests",
+          "-p",
+          "test_outbound_receipt.py",
+          "-v"
+        ],
+        "log": "strict-id-312-red.log"
+      },
+      "restored": {
+        "rc": 0,
+        "start_utc": "2026-11-25T10:23:38.467536+00:00",
+        "command": [
+          "/tmp/coder-0232-locked-venv/bin/python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tools/sessionhelper/tests",
+          "-p",
+          "test_outbound_receipt.py",
+          "-v"
+        ],
+        "log": "strict-id-312-restored.log"
+      },
+      "red_sentence_present": true
+    },
+    {
+      "knife": "strict-id",
+      "runtime": "310",
+      "target_count": 1,
+      "expected_red": "OutboundReceiptError not raised",
+      "red": {
+        "rc": 1,
+        "start_utc": "2026-11-25T10:23:38.984549+00:00",
+        "command": [
+          "/tmp/coder-real-py310-review-venv/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tools/sessionhelper/tests",
+          "-p",
+          "test_outbound_receipt.py",
+          "-v"
+        ],
+        "log": "strict-id-310-red.log"
+      },
+      "restored": {
+        "rc": 0,
+        "start_utc": "2026-11-25T10:23:39.703477+00:00",
+        "command": [
+          "/tmp/coder-real-py310-review-venv/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tools/sessionhelper/tests",
+          "-p",
+          "test_outbound_receipt.py",
+          "-v"
+        ],
+        "log": "strict-id-310-restored.log"
+      },
+      "red_sentence_present": true
+    }
+  ]
+}

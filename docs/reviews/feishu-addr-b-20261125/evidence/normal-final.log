@@ -1,0 +1,10 @@
+goos: linux
+goarch: amd64
+pkg: github.com/zhangzongchu2019/dingwei/cmd/workpulse
+cpu: AMD EPYC 9754 128-Core Processor
+BenchmarkExternalSendConcurrent50PressureWindow-2   	   10000	   8946398 ns/op	         0 post-return-unknown	 578199866 window-p99-ns
+--- BENCH: BenchmarkExternalSendConcurrent50PressureWindow-2
+    external_send_window_test.go:276: API success K=1 U_response_lost=0 U_post_return=0 duplicate=0 upper95=0.95; local fake HTTP, no real Feishu
+    external_send_window_test.go:276: API success K=10000 U_response_lost=0 U_post_return=0 duplicate=0 upper95=0.00029952835977664627; local fake HTTP, no real Feishu
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/cmd/workpulse	89.943s

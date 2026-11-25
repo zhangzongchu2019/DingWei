@@ -115,7 +115,7 @@ func (h *Hub) handleRecoverableOutbound(ctx context.Context, c *sessionClient, e
 		reply("unknown", "identity_unavailable", "")
 		return true
 	}
-	if target.State != identity.AgentActive || user.State != identity.UserActive || target.Origin == identity.OriginExternal || !strings.EqualFold(addr.SessionName, target.NameLC()+"."+user.ShortNameLC()) {
+	if target.State != identity.AgentActive || user.State != identity.UserActive || !strings.EqualFold(addr.SessionName, target.NameLC()+"."+user.ShortNameLC()) {
 		reply("rejected", "target_identity_changed", "")
 		return true
 	}
@@ -151,9 +151,16 @@ func (h *Hub) handleRecoverableOutbound(ctx context.Context, c *sessionClient, e
 		return true
 	}
 	intent := &model.OutboundIntent{SenderID: sid, SourceMessageID: env.ID, TargetID: targetID, Digest: digest}
-	env.To = sessionAddress(target.NameLC(), AgentKeyID(target.OwnerLC))
 	ctx = context.WithValue(ctx, outboundRecoveryContext{}, intent)
-	if e = h.RouteEnvelope(ctx, env); e != nil {
+	// External inboxes are keyed by stable Agent ID. Do not turn this pinned
+	// target back into an owner-local name (or resolve a reused name again).
+	if target.Origin == identity.OriginExternal {
+		_, e = h.routeExternalSeatTarget(ctx, AgentKeyID(target.OwnerLC), target.NameLC(), target, env)
+	} else {
+		env.To = sessionAddress(target.NameLC(), AgentKeyID(target.OwnerLC))
+		e = h.RouteEnvelope(ctx, env)
+	}
+	if e != nil {
 		if errors.Is(e, store.ErrOutboundCapacity) {
 			reply("rejected", "hub_outbound_capacity", "")
 		} else if errors.Is(e, errOutboundTargetUnsupported) {

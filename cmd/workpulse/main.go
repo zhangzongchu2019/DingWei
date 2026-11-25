@@ -399,9 +399,13 @@ func run(logger *slog.Logger) error {
 		return err
 	}
 	prefixHub.FeishuReplies = fr1
+	if err := configureExternalSend(ctx, prefixHub, newplatOn); err != nil {
+		return err
+	}
 	if err := configureFeishuAccounts(prefixHub, fr1); err != nil {
 		return err
 	}
+	prefixHub.StartExternalSendMaintenance()
 	prefixHub.StartFeishuAccountMaintenance()
 	prefixHub.StartFeishuReplyMaintenance()
 	// Start N-6 projection only after the final identity mode has been wired.
@@ -522,7 +526,7 @@ func run(logger *slog.Logger) error {
 	outDone, _ := consumerJobs.Enter("outbound")
 	go func() {
 		defer outDone()
-		runOutboundLoopGuarded(workCtx, logger, outbound, feishuGateway, 200*time.Millisecond, &claims, fr1)
+		runOutboundLoopGuarded(workCtx, logger, outbound, feishuGateway, 200*time.Millisecond, &claims, fr1, prefixHub.ExternalSends)
 	}()
 	if feishuReceiver != nil {
 		startRunTask(ctx, "receiver", func() {
@@ -1114,7 +1118,7 @@ func runOutboundLoop(ctx context.Context, logger *slog.Logger, outbound bus.Queu
 func runOutboundLoopUntil(ctx context.Context, logger *slog.Logger, outbound bus.Queue, gateway feishu.Gateway, idle time.Duration, claims *lifecycle.Group) {
 	runOutboundLoopGuarded(ctx, logger, outbound, gateway, idle, claims, nil)
 }
-func runOutboundLoopGuarded(ctx context.Context, logger *slog.Logger, outbound bus.Queue, gateway feishu.Gateway, idle time.Duration, claims *lifecycle.Group, fr1 *feishureply.Controller) {
+func runOutboundLoopGuarded(ctx context.Context, logger *slog.Logger, outbound bus.Queue, gateway feishu.Gateway, idle time.Duration, claims *lifecycle.Group, fr1 *feishureply.Controller, external ...*m8.ExternalSendService) {
 	if outbound == nil || gateway == nil {
 		return
 	}
@@ -1136,6 +1140,9 @@ func runOutboundLoopGuarded(ctx context.Context, logger *slog.Logger, outbound b
 				logger.Warn("outbound dequeue failed", "error", err)
 			}
 			if msg != nil {
+				if len(external) > 0 && runExternalSendJob(ctx, logger, outbound, gateway, fr1, external[0], msg) {
+					return true
+				}
 				out := feishu.OutMessage{
 					BotChannelID: msg.BotChannelID,
 					ToID:         feishuIDFromEntity(*msg),

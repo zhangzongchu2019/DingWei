@@ -1,0 +1,59 @@
+{
+  "source": "5d1e86bc765057193fdab75256f5713a40b77bb6",
+  "hooks": {
+    "internal/m8/outbound_receipt.go": [
+      {
+        "line": 86,
+        "text": "func (h *Hub) writeOutboundCapabilities(c *sessionClient, env model.Envelope) {"
+      }
+    ],
+    "internal/m8/outbound_recovery.go": [
+      {
+        "line": 60,
+        "text": "func (h *Hub) handleRecoverableOutbound(ctx context.Context, c *sessionClient, env model.Envelope) bool {"
+      },
+      {
+        "line": 157,
+        "text": "if target.Origin == identity.OriginExternal {"
+      }
+    ],
+    "internal/m8/extseat.go": [
+      {
+        "line": 43,
+        "text": "func (h *Hub) routeExternalSeatTarget(ctx context.Context, keyID, name string, target *identity.Agent, env model.Envelope) (bool, error) {"
+      }
+    ],
+    "internal/m8/external_send.go": [
+      {
+        "line": 205,
+        "text": "if _, agentRecovery := env.Meta[outboundRecoveryKey]; agentRecovery && !requested {"
+      }
+    ],
+    "tools/sessionhelper/sessionhelper/outbound_queue.py": [
+      {
+        "line": 119,
+        "text": "def external_target(target):"
+      }
+    ],
+    "tools/sessionhelper/sessionhelper/outbound_receipt.py": [
+      {
+        "line": 133,
+        "text": "isinstance(meta.get('delivery_id'), str) and re.fullmatch(r'dw-(?:dlv_[0-9a-f]{32}|ext_[0-9a-f]{64})',meta['delivery_id'])):"
+      },
+      {
+        "line": 150,
+        "text": "or not isinstance(delivery_id, str) or not re.fullmatch(r'dw-(?:dlv_[0-9a-f]{32}|ext_[0-9a-f]{64})', delivery_id)"
+      }
+    ],
+    "tools/sessionhelper/sessionhelper/send_dingwei.py": [
+      {
+        "line": 224,
+        "text": "def checked_outcome(out, request_id):"
+      },
+      {
+        "line": 235,
+        "text": "valid=isinstance(out.get('delivery_id'),str) and re.fullmatch(r'dw-(?:dlv_[0-9a-f]{32}|ext_[0-9a-f]{64})',out['delivery_id']) is not None"
+      }
+    ]
+  }
+}

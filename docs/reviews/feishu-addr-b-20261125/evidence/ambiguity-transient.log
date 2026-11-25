@@ -1,0 +1,242 @@
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:40 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:40 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.42s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.19s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.23s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:40 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:40 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.44s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.20s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.24s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:41 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:41 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.44s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.23s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:41 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:41 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.43s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.20s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.23s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:42 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:42 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.44s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:42 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:42 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.41s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.19s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:42 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:43 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.43s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.20s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.23s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:43 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:43 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.42s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.20s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.23s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:43 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:43 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.42s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.20s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:44 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:44 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.41s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.19s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:44 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:44 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.43s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.20s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:44 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:45 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.40s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.18s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:45 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:45 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.46s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.22s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.24s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:45 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:46 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.42s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.19s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.23s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:46 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:46 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.42s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.19s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.23s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:46 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:46 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.42s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.19s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:47 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:47 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.43s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.20s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.23s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:47 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:47 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.44s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:47 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:48 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.44s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.23s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:48 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:48 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.42s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.19s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.23s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:48 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:49 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.42s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.19s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.23s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:49 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:49 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.44s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.20s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.23s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:49 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:49 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.41s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.19s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.21s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:50 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:50 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.41s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.19s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:50 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:50 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.40s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.19s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:50 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:51 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.41s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.19s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:51 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:51 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.40s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.19s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:51 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:51 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.42s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.18s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.23s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:52 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:52 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.40s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.18s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.22s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/25 08:54:52 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/25 08:54:52 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.41s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.18s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.23s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/cmd/workpulse	12.683s

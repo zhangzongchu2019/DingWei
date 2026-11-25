@@ -1,0 +1,4 @@
+=== RUN   TestExternalWorkerPersistsActualAPIIDBeforeAckAndNeverResends
+--- PASS: TestExternalWorkerPersistsActualAPIIDBeforeAckAndNeverResends (0.21s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/cmd/workpulse	0.221s

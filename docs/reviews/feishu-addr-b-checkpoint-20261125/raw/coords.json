@@ -1,0 +1,9 @@
+{
+  "cmd": [
+    "python3",
+    "docs/reviews/feishu-addr-b-checkpoint-20261125/CHECK_COORDS.py"
+  ],
+  "utc_start": "2026-11-25T06:51:03.206922+00:00",
+  "rc": 0,
+  "seconds": 0.07461360981687903
+}

@@ -212,16 +212,27 @@ def ipc_send(to: str, body: str, request_id=None, *, status=False) -> dict:
     finally:sock.close()
 
 
+def valid_external_message_id(value):
+    # This file is also installed as standalone send.py: only stdlib imports.
+    import unicodedata
+    if not isinstance(value,str):return False
+    try:size=len(value.encode('utf-8'))
+    except UnicodeError:return False
+    return 0<size<=256 and not any(unicodedata.category(c)=='Cc' for c in value)
+
+
 def checked_outcome(out, request_id):
     """Accept only the responsibility protocol, never an IPC or sent boolean."""
     import re
     valid=isinstance(out,dict)
     if valid and out.get('outcome')=='accepted':
-        valid=((out.get('phase'),out.get('accepted_by')) in (('local_queued','local_helper'),('hub_durable_queued','hub'))
+        valid=((out.get('phase'),out.get('accepted_by')) in (('local_queued','local_helper'),('hub_durable_queued','hub'),('external_sent','feishu_api'))
                and isinstance(out.get('request_id'),str) and out['request_id']==request_id
                and isinstance(out.get('source_message_id'),str) and re.fullmatch(r'[0-9a-f]{32}',out['source_message_id']) is not None)
+        if valid and out['accepted_by']=='feishu_api':
+            valid=(out.get('confirmation')=='api_accepted' and out.get('reason')=='external_api_accepted' and valid_external_message_id(out.get('external_message_id')))
         if valid and out['accepted_by']=='hub':
-            valid=isinstance(out.get('delivery_id'),str) and re.fullmatch(r'dw-dlv_[0-9a-f]{32}',out['delivery_id']) is not None
+            valid=isinstance(out.get('delivery_id'),str) and re.fullmatch(r'dw-(?:dlv_[0-9a-f]{32}|ext_[0-9a-f]{64})',out['delivery_id']) is not None
     elif valid:
         valid=((out.get('outcome'),out.get('phase'),out.get('accepted_by')) in (('unknown','unknown','unknown'),('definitive_failure','rejected','none')))
     if valid:return out

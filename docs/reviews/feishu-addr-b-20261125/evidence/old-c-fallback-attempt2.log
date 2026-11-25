@@ -1,0 +1,212 @@
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:46 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:46 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:46 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:46.980261633Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.21s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:47 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:47 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:47 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:47.207084821Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.23s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:47 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:47 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:47 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:47.43901044Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.23s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:47 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:47 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:47 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:47.653111431Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.21s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:47 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:47 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:47 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:47.88371402Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.23s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:48 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:48 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:48 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:48.106686404Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":21,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.22s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:48 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:48 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:48 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:48.323925208Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":21,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.22s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:48 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:48 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:48 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:48.550696851Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.22s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:48 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:48 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:48 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:48.767126545Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.22s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:48 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:48 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:48 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:48.987428999Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.22s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:49 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:49 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:49 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_error","session":"opus50ts","utc":"2026-11-25T09:37:49.2224135Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.23s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:49 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:49 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:49 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:49.447450642Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.22s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:49 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:49 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:49 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:49.668461808Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.22s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:49 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:49 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:49 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:49.912996145Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.24s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:50 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:50 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:50 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:50.131883088Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.22s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:50 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:50 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:50 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:50.361975077Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.23s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:50 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:50 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:50 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":2,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:50.574407561Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.21s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:50 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:50 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:50 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:50.783586283Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.21s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:50 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:50 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:50 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:51.011407003Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.23s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:51 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:51 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:51 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:51.237096872Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.23s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:51 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:51 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:51 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:51.467930218Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.23s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:51 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:51 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:51 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:51.733174441Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.26s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:51 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:51 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:51 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:51.966937681Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.23s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:52 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:52 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:52 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:52.205368705Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.24s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:52 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:52 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:52 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:52.425327243Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.22s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:52 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:52 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:52 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:52.64427731Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.21s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:52 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:52 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:52 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:52.870605856Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.23s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:53 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:53 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:53 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:53.111956605Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.24s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:53 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:53 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:53 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:53.327334781Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.21s)
+=== RUN   TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot
+2026/11/25 09:37:53 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/25 09:37:53 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/25 09:37:53 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+    agent_ws_test.go:424: FROZEN_C_FALSE_FALLBACK_PASS: actual authenticated WS and original queue, no B control protocol and no API invoked
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":214,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":214,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-25T09:37:53.559278348Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22,"write_budget_ms":5000,"write_bytes":4293}
+--- PASS: TestFrozenCOldHubAcceptsNewFalseFallbackAsLegacyOneShot (0.24s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/m8	6.801s

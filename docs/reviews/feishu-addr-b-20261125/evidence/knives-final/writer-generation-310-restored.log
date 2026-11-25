@@ -1,0 +1,6 @@
+test_writer_revocation_after_fence_prevents_any_body_write (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.035s
+
+OK

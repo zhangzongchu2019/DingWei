@@ -1,0 +1,4 @@
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.20s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/store	0.209s

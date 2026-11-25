@@ -1,0 +1,6 @@
+test_explicit_personal_group_three_part_addresses_write_once (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest.test_explicit_personal_group_three_part_addresses_write_once) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.178s
+
+OK

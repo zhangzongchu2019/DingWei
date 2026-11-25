@@ -1,0 +1,6 @@
+=== RUN   TestExternalSendCapacityPreservesOldAndFULLCommit
+    external_send_test.go:237: B result transaction synchronous=1 wantFULL(2)
+--- FAIL: TestExternalSendCapacityPreservesOldAndFULLCommit (0.18s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	0.183s
+FAIL

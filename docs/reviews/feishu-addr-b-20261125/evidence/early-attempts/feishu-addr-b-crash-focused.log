@@ -1,0 +1,16 @@
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.83s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.22s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.21s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.20s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.20s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/cmd/workpulse	0.844s

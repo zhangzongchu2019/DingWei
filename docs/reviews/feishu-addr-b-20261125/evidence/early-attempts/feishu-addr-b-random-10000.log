@@ -1,0 +1,6 @@
+--- FAIL: BenchmarkExternalRandomCrashWindow
+    external_send_random_crash_test.go:264: random coverage accepted=9 U_response=0 U_post_return=0 duplicate=0 kills=1
+FAIL
+exit status 1
+FAIL	github.com/zhangzongchu2019/dingwei/cmd/workpulse	0.302s
+FAIL

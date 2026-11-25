@@ -1,0 +1,6 @@
+OK docs 5c64fdb5a602bef8fd6b9e1af605bedf5c3c43c7:docs/reviews/r64c-integration-20261125/REPORT.md
+OK docs fd6a09c83bd5814338f5ee3b97e0309d552f6670:docs/reviews/feishu-addr-fix-20261124/COMBINED-PLAN.md
+OK docs fd6a09c83bd5814338f5ee3b97e0309d552f6670:docs/reviews/feishu-addr-fix-20261124/B-FIELD-EVIDENCE.md
+OK ruling ㊿ @ 83aaaa587c64b39ffc099bd98ba2a3e7b1661dee: 83aaaa587c64b39ffc099bd98ba2a3e7b1661dee:docs/rulings/S-TEAM-MIGRATE-HOSTED-20261017.md:㊿ 组长决定（2026-11-07T05:23:07Z，第 108 条授权内；依业主 ㊾-补1「r53 优先」）：r53＝0.2.3.28（opus50tc2k/r53-integration 0fe09b9e）关态上现网，只换 Hub，PG 9→12（0105／0106／0107），r53 开关全部缺席。依据：集成终门全绿、预发 GO-R53-STAGING-P1 完成（含回退演练）、准备件 review/prodops/r53-prod-prep-20261107 51318c7e（控制器 3080b05b，组长复核＋补格变异红）、制品逐字节复现。GO-R53-PROD-20261107T0522Z 9628af9c104a（本信即开场令；巡检起候选改为「候选只差 SHA 一行且判据 SHA 一致即起、不候令」）。开启 r53 另待业主飞书后台与预发飞书凭据，经预发第二期后再定。
+SUMMARY checked=4 missing=0
+EXACT_RULING_AND_SOURCE checked=15 missing=0

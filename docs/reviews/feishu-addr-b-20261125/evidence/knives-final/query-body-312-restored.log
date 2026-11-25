@@ -1,0 +1,6 @@
+test_restart_and_reauthentication_status_only_has_control_frame (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_restart_and_reauthentication_status_only_has_control_frame) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.053s
+
+OK

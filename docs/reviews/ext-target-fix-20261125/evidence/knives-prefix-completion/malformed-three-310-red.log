@@ -1,0 +1,62 @@
+test_static_unsupported_shapes_are_not_retryable (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest) ... FAIL
+
+======================================================================
+FAIL: test_static_unsupported_shapes_are_not_retryable (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest) (target='ou_AG17.owner#u_owner#UnifiedRobot')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-ext-target-knives-20261125/tools/sessionhelper/tests/test_outbound_queue.py", line 662, in test_static_unsupported_shapes_are_not_retryable
+    self.assertEqual(out['phase'],'rejected','EXT_TARGET_MALFORMED_THREE');self.assertFalse(out['retryable'])
+AssertionError: 'unknown' != 'rejected'
+- unknown
++ rejected
+ : EXT_TARGET_MALFORMED_THREE
+
+======================================================================
+FAIL: test_static_unsupported_shapes_are_not_retryable (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest) (target='oc_AG17.owner#u_owner#UnifiedRobot')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-ext-target-knives-20261125/tools/sessionhelper/tests/test_outbound_queue.py", line 662, in test_static_unsupported_shapes_are_not_retryable
+    self.assertEqual(out['phase'],'rejected','EXT_TARGET_MALFORMED_THREE');self.assertFalse(out['retryable'])
+AssertionError: 'unknown' != 'rejected'
+- unknown
++ rejected
+ : EXT_TARGET_MALFORMED_THREE
+
+======================================================================
+FAIL: test_static_unsupported_shapes_are_not_retryable (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/unittest/async_case.py", line 64, in _callTestMethod
+    self._callMaybeAsync(method)
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/unittest/async_case.py", line 87, in _callMaybeAsync
+    return self._asyncioTestLoop.run_until_complete(fut)
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/asyncio/base_events.py", line 649, in run_until_complete
+    return future.result()
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/unittest/async_case.py", line 101, in _asyncioLoopRunner
+    ret = await awaitable
+  File "/tmp/wt-ext-target-knives-20261125/tools/sessionhelper/tests/test_outbound_queue.py", line 663, in test_static_unsupported_shapes_are_not_retryable
+    self.assertEqual(self.frames,[]);self.assertEqual(self.counts(),(0,0))
+AssertionError: Lists differ: [{'id': 'a3e207b8f4ce45159ef13ee53cd0629c'[367 chars]se}}] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+{'id': 'a3e207b8f4ce45159ef13ee53cd0629c', 'to': 'ou_AG17.owner#u_owner#UnifiedRobot', 'from': 'sender.owner#u_owner', 'body': 'fixture-body', 'ts': 1795604226, 'meta': {'external_send_receipt_v1': False}}
+
++ []
+- [{'body': 'fixture-body',
+-   'from': 'sender.owner#u_owner',
+-   'id': 'a3e207b8f4ce45159ef13ee53cd0629c',
+-   'meta': {'external_send_receipt_v1': False},
+-   'to': 'ou_AG17.owner#u_owner#UnifiedRobot',
+-   'ts': 1795604226},
+-  {'body': 'fixture-body',
+-   'from': 'sender.owner#u_owner',
+-   'id': '9020f01e43fc444998d5c6cba79b9901',
+-   'meta': {'external_send_receipt_v1': False},
+-   'to': 'oc_AG17.owner#u_owner#UnifiedRobot',
+-   'ts': 1795604226}]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.061s
+
+FAILED (failures=3)

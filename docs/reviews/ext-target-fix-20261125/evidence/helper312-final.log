@@ -1,0 +1,21 @@
+test_abort_during_blocked_send_then_cancel_has_no_unhandled_future (test_outbound_receipt.ReceiptTest.test_abort_during_blocked_send_then_cancel_has_no_unhandled_future) ... ok
+test_actual_helper_send_and_receive_control_wiring (test_outbound_receipt.ReceiptTest.test_actual_helper_send_and_receive_control_wiring) ... ok
+test_cancel_cleanup_no_resend (test_outbound_receipt.ReceiptTest.test_cancel_cleanup_no_resend) ... ok
+test_canonical_session_name_is_casefolded_without_relaxing_nonce (test_outbound_receipt.ReceiptTest.test_canonical_session_name_is_casefolded_without_relaxing_nonce) ... ok
+test_disconnect_only_own_connection (test_outbound_receipt.ReceiptTest.test_disconnect_only_own_connection) ... ok
+test_external_mcp_caller_keeps_durable_confirmation_and_rejects_weak_shapes (test_outbound_receipt.ReceiptTest.test_external_mcp_caller_keeps_durable_confirmation_and_rejects_weak_shapes) ... ok
+test_external_mcp_query_accepts_only_exact_id_shape (test_outbound_receipt.ReceiptTest.test_external_mcp_query_accepts_only_exact_id_shape) ... ok
+test_external_mcp_receipt_is_durable_and_stops_recovery (test_outbound_receipt.ReceiptTest.test_external_mcp_receipt_is_durable_and_stops_recovery) ... ok
+test_external_mcp_receipt_keeps_connection_nonce_and_auth_guards (test_outbound_receipt.ReceiptTest.test_external_mcp_receipt_keeps_connection_nonce_and_auth_guards) ... ok
+test_old_hub_or_wrong_capability_cannot_send_body (test_outbound_receipt.ReceiptTest.test_old_hub_or_wrong_capability_cannot_send_body) ... ok
+test_positive_immediate_receipt_after_waiter_registration (test_outbound_receipt.ReceiptTest.test_positive_immediate_receipt_after_waiter_registration) ... ok
+test_raw_send_receipt_is_not_durable (test_outbound_receipt.ReceiptTest.test_raw_send_receipt_is_not_durable) ... ok
+test_rejected_not_accepted (test_outbound_receipt.ReceiptTest.test_rejected_not_accepted) ... ok
+test_unknown_control_consumed_without_inbox_or_ai (test_outbound_receipt.ReceiptTest.test_unknown_control_consumed_without_inbox_or_ai) ... ok
+test_wrong_nonce_or_other_connection_not_accepted (test_outbound_receipt.ReceiptTest.test_wrong_nonce_or_other_connection_not_accepted) ... ok
+test_wrong_source_wrong_target_and_weak_ack_not_accepted (test_outbound_receipt.ReceiptTest.test_wrong_source_wrong_target_and_weak_ack_not_accepted) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.233s
+
+OK

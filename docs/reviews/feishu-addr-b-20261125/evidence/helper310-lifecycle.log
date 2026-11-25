@@ -1,0 +1,57 @@
+test_external_send_results (unittest.loader._FailedTest) ... ERROR
+test_outbound_queue (unittest.loader._FailedTest) ... ERROR
+test_outbound_receipt (unittest.loader._FailedTest) ... ERROR
+test_outbound_writer_lifecycle (unittest.loader._FailedTest) ... ERROR
+
+======================================================================
+ERROR: test_external_send_results (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_external_send_results
+Traceback (most recent call last):
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+  File "/tmp/wt-coder-feishu-addr-b-20261125/tools/sessionhelper/tests/test_external_send_results.py", line 11, in <module>
+    from sessionhelper.outbound_receipt import OutboundReceiptBroker
+ModuleNotFoundError: No module named 'sessionhelper'
+
+
+======================================================================
+ERROR: test_outbound_queue (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_outbound_queue
+Traceback (most recent call last):
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+  File "/tmp/wt-coder-feishu-addr-b-20261125/tools/sessionhelper/tests/test_outbound_queue.py", line 7, in <module>
+    from sessionhelper.outbound_queue import OutboundQueue, QueueRejected
+ModuleNotFoundError: No module named 'sessionhelper'
+
+
+======================================================================
+ERROR: test_outbound_receipt (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_outbound_receipt
+Traceback (most recent call last):
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+  File "/tmp/wt-coder-feishu-addr-b-20261125/tools/sessionhelper/tests/test_outbound_receipt.py", line 4, in <module>
+    from sessionhelper.outbound_receipt import OutboundReceiptBroker, OutboundReceiptError
+ModuleNotFoundError: No module named 'sessionhelper'
+
+
+======================================================================
+ERROR: test_outbound_writer_lifecycle (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_outbound_writer_lifecycle
+Traceback (most recent call last):
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+  File "/tmp/wt-coder-feishu-addr-b-20261125/tools/sessionhelper/tests/test_outbound_writer_lifecycle.py", line 36, in <module>
+    from sessionhelper import outbound_receipt as outbound_receipt_module
+ModuleNotFoundError: No module named 'sessionhelper'
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+FAILED (errors=4)

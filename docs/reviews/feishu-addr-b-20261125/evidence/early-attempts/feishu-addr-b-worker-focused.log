@@ -1,0 +1,16 @@
+=== RUN   TestExternalWorkerPersistsActualAPIIDBeforeAckAndNeverResends
+--- PASS: TestExternalWorkerPersistsActualAPIIDBeforeAckAndNeverResends (0.19s)
+=== RUN   TestExternalWorkerRealLoopUnknownCannotUseLegacyFailRetries
+--- PASS: TestExternalWorkerRealLoopUnknownCannotUseLegacyFailRetries (0.26s)
+=== RUN   TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI
+=== RUN   TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI/API_accepted_but_durable_result_fails
+=== RUN   TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI/rendered_payload_changed
+2026/11/25 07:29:01 WARN external dispatch guard denied
+=== RUN   TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI/ability_disabled_preserves_fence
+2026/11/25 07:29:01 WARN external sending paused
+--- PASS: TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI (0.57s)
+    --- PASS: TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI/API_accepted_but_durable_result_fails (0.19s)
+    --- PASS: TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI/rendered_payload_changed (0.20s)
+    --- PASS: TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI/ability_disabled_preserves_fence (0.18s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/cmd/workpulse	1.034s

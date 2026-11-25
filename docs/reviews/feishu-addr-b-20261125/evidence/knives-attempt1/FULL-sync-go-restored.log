@@ -1,0 +1,4 @@
+=== RUN   TestExternalSendCapacityPreservesOldAndFULLCommit
+--- PASS: TestExternalSendCapacityPreservesOldAndFULLCommit (0.19s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/store	0.200s

@@ -1,0 +1,6 @@
+test_standalone_send_script_has_strict_new_success_shape (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_standalone_send_script_has_strict_new_success_shape) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.030s
+
+OK

@@ -1,0 +1,5 @@
+# github.com/zhangzongchu2019/dingwei/cmd/workpulse [github.com/zhangzongchu2019/dingwei/cmd/workpulse.test]
+cmd/workpulse/external_send_roundtrip_test.go:21:2: "github.com/zhangzongchu2019/dingwei/internal/m8" imported and not used
+cmd/workpulse/external_send_roundtrip_test.go:93:90: cannot use h.Outbound (variable of type m8.MessageQueue) as bus.Queue value in argument to runOutboundLoopGuarded: m8.MessageQueue does not implement bus.Queue (missing method Ack)
+FAIL	github.com/zhangzongchu2019/dingwei/cmd/workpulse [build failed]
+FAIL

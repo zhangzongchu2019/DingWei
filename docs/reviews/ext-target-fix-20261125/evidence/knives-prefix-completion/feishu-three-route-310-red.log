@@ -1,0 +1,52 @@
+test_explicit_personal_group_three_part_addresses_write_once (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest) ... FAIL
+
+======================================================================
+FAIL: test_explicit_personal_group_three_part_addresses_write_once (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest) (target='ou_fixture#u_owner#UnifiedRobot')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-ext-target-knives-20261125/tools/sessionhelper/tests/test_outbound_queue.py", line 524, in test_explicit_personal_group_three_part_addresses_write_once
+    self.assertEqual((out['phase'],out['accepted_by'],out['retryable']),('unknown','unknown',False),'EXT_TARGET_FEISHU_THREE_ROUTES')
+AssertionError: Tuples differ: ('rejected', 'none', True) != ('unknown', 'unknown', False)
+
+First differing element 0:
+'rejected'
+'unknown'
+
+- ('rejected', 'none', True)
++ ('unknown', 'unknown', False) : EXT_TARGET_FEISHU_THREE_ROUTES
+
+======================================================================
+FAIL: test_explicit_personal_group_three_part_addresses_write_once (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest) (target='oc_fixture#u_owner#UnifiedRobot')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-ext-target-knives-20261125/tools/sessionhelper/tests/test_outbound_queue.py", line 524, in test_explicit_personal_group_three_part_addresses_write_once
+    self.assertEqual((out['phase'],out['accepted_by'],out['retryable']),('unknown','unknown',False),'EXT_TARGET_FEISHU_THREE_ROUTES')
+AssertionError: Tuples differ: ('rejected', 'none', True) != ('unknown', 'unknown', False)
+
+First differing element 0:
+'rejected'
+'unknown'
+
+- ('rejected', 'none', True)
++ ('unknown', 'unknown', False) : EXT_TARGET_FEISHU_THREE_ROUTES
+
+======================================================================
+FAIL: test_explicit_personal_group_three_part_addresses_write_once (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/unittest/async_case.py", line 64, in _callTestMethod
+    self._callMaybeAsync(method)
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/unittest/async_case.py", line 87, in _callMaybeAsync
+    return self._asyncioTestLoop.run_until_complete(fut)
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/asyncio/base_events.py", line 649, in run_until_complete
+    return future.result()
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/unittest/async_case.py", line 101, in _asyncioLoopRunner
+    ret = await awaitable
+  File "/tmp/wt-ext-target-knives-20261125/tools/sessionhelper/tests/test_outbound_queue.py", line 529, in test_explicit_personal_group_three_part_addresses_write_once
+    self.assertEqual(len(self.frames),2);self.assertEqual(self.counts(),(0,2))
+AssertionError: 0 != 2
+
+----------------------------------------------------------------------
+Ran 1 test in 0.047s
+
+FAILED (failures=3)

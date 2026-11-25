@@ -9,6 +9,7 @@ import json
 import secrets
 from .asyncio_compat import timeout as asyncio_timeout
 from .protocol import envelope
+from .external_send import ExternalSendBroker
 
 
 class OutboundReceiptError(Exception):
@@ -32,6 +33,7 @@ class OutboundReceiptBroker:
         self.authenticated_key_id = ""
         self.negotiated = False
         self.recovery = None
+        self.external = ExternalSendBroker(self)
 
     def prepare(self, ws):
         if self.connection is not None: self.abort(self.connection)
@@ -40,7 +42,8 @@ class OutboundReceiptBroker:
         self.authenticated_key_id = ""
         self.negotiated = False
         self.recovery = None
-        return {'outbound_receipt_v1': True, 'outbound_receipt_cap_nonce': self.cap_nonce}
+        return {'outbound_receipt_v1': True, 'outbound_receipt_cap_nonce': self.cap_nonce,
+                **self.external.prepare(ws, self.cap_nonce)}
 
     def valid_hub_address(self, env):
         source = str(env.get('from') or '').split('#')
@@ -91,6 +94,7 @@ class OutboundReceiptBroker:
                 future.exception()  # consume an abort error if cancellation won during send
 
     def receive(self, ws, env):
+        if self.external.receive(ws, env): return True
         meta = env.get('meta') or {}
         if not isinstance(meta, dict): return False
         if meta.get('type') == 'outbound_capabilities':
@@ -126,7 +130,7 @@ class OutboundReceiptBroker:
                 type(meta.get('version')) is not int or meta['version']!=1):
             return True
         if (meta.get('state')=='queued' and meta.get('durable') is True and
-                isinstance(meta.get('delivery_id'), str) and re.fullmatch(r'dw-dlv_[0-9a-f]{32}',meta['delivery_id'])):
+                isinstance(meta.get('delivery_id'), str) and re.fullmatch(r'dw-(?:dlv_[0-9a-f]{32}|ext_[0-9a-f]{64})',meta['delivery_id'])):
             future.set_result({'ok': True, 'stage': 'hub_durable_queued',
                                'source_message_id':meta['source_message_id'], 'delivery_id':meta['delivery_id']})
         elif meta.get('state')=='unknown' and meta.get('durable') is False:
@@ -143,7 +147,7 @@ class OutboundReceiptBroker:
 
     async def query_status(self, ws, delivery_id, *, timeout=2):
         if (self.connection is not ws or not self.negotiated
-                or not isinstance(delivery_id, str) or not re.fullmatch(r'dw-dlv_[0-9a-f]{32}', delivery_id)
+                or not isinstance(delivery_id, str) or not re.fullmatch(r'dw-(?:dlv_[0-9a-f]{32}|ext_[0-9a-f]{64})', delivery_id)
                 or len(self.status_pending) >= 32):
             return {'ok': False, 'status': 'unknown'}
         nonce = secrets.token_hex(16)
@@ -167,6 +171,7 @@ class OutboundReceiptBroker:
             elif not future.cancelled(): future.exception()
 
     def abort(self, ws):
+        self.external.abort(ws)
         for connection, _, future in list(self.status_pending.values()):
             if connection is ws and not future.done():
                 future.set_exception(OutboundReceiptError("connection closed"))

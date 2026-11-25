@@ -1,0 +1,23 @@
+test_prefixed_agent_full_names_use_only_authorized_stable_directory (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest) ... FAIL
+
+======================================================================
+FAIL: test_prefixed_agent_full_names_use_only_authorized_stable_directory (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/unittest/async_case.py", line 64, in _callTestMethod
+    self._callMaybeAsync(method)
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/unittest/async_case.py", line 87, in _callMaybeAsync
+    return self._asyncioTestLoop.run_until_complete(fut)
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/asyncio/base_events.py", line 649, in run_until_complete
+    return future.result()
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/unittest/async_case.py", line 101, in _asyncioLoopRunner
+    ret = await awaitable
+  File "/tmp/wt-ext-target-knives-20261125/tools/sessionhelper/tests/test_outbound_queue.py", line 549, in test_prefixed_agent_full_names_use_only_authorized_stable_directory
+    self.assertEqual(missing['reason'],'target_identity_unavailable','EXT_TARGET_PREFIX_UNAUTHORIZED_DIRECTORY')
+AssertionError: '' != 'target_identity_unavailable'
++ target_identity_unavailable : EXT_TARGET_PREFIX_UNAUTHORIZED_DIRECTORY
+
+----------------------------------------------------------------------
+Ran 1 test in 0.069s
+
+FAILED (failures=1)

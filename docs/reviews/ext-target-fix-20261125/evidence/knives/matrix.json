@@ -1,0 +1,111 @@
+{
+  "source": "ed613b2298e0a11e62509ee2676c95ddc01deef2",
+  "missing_target_selfcheck": true,
+  "rows": [
+    {
+      "knife": "directory",
+      "runtime": "go",
+      "target_count": 1,
+      "expected_red": "EXT_TARGET_DIRECTORY",
+      "red": {
+        "rc": 1,
+        "start_utc": "2026-11-25T10:13:27.577691+00:00",
+        "command": [
+          "go",
+          "test",
+          "-json",
+          "-count=1",
+          "./internal/m8",
+          "-run",
+          "^TestExternalTargetOldAndNewHelperPG$"
+        ],
+        "log": "directory-go-red.log"
+      },
+      "restored": {
+        "rc": 0,
+        "start_utc": "2026-11-25T10:14:11.126287+00:00",
+        "command": [
+          "go",
+          "test",
+          "-json",
+          "-count=1",
+          "./internal/m8",
+          "-run",
+          "^TestExternalTargetOldAndNewHelperPG$"
+        ],
+        "log": "directory-go-restored.log"
+      },
+      "red_sentence_present": true
+    },
+    {
+      "knife": "recovery-target",
+      "runtime": "go",
+      "target_count": 1,
+      "expected_red": "EXT_TARGET_OLD_HONEST_UNKNOWN",
+      "red": {
+        "rc": 1,
+        "start_utc": "2026-11-25T10:14:39.444761+00:00",
+        "command": [
+          "go",
+          "test",
+          "-json",
+          "-count=1",
+          "./internal/m8",
+          "-run",
+          "^TestExternalTargetOldAndNewHelperPG$"
+        ],
+        "log": "recovery-target-go-red.log"
+      },
+      "restored": {
+        "rc": 0,
+        "start_utc": "2026-11-25T10:15:06.008829+00:00",
+        "command": [
+          "go",
+          "test",
+          "-json",
+          "-count=1",
+          "./internal/m8",
+          "-run",
+          "^TestExternalTargetOldAndNewHelperPG$"
+        ],
+        "log": "recovery-target-go-restored.log"
+      },
+      "red_sentence_present": true
+    },
+    {
+      "knife": "stable-route",
+      "runtime": "go",
+      "target_count": 1,
+      "expected_red": "EXT_TARGET_CHECK_ONE",
+      "red": {
+        "rc": 1,
+        "start_utc": "2026-11-25T10:15:12.637227+00:00",
+        "command": [
+          "go",
+          "test",
+          "-json",
+          "-count=1",
+          "./internal/m8",
+          "-run",
+          "^TestExternalTargetOldAndNewHelperPG$"
+        ],
+        "log": "stable-route-go-red.log"
+      },
+      "restored": {
+        "rc": 0,
+        "start_utc": "2026-11-25T10:15:40.355102+00:00",
+        "command": [
+          "go",
+          "test",
+          "-json",
+          "-count=1",
+          "./internal/m8",
+          "-run",
+          "^TestExternalTargetOldAndNewHelperPG$"
+        ],
+        "log": "stable-route-go-restored.log"
+      },
+      "red_sentence_present": true
+    }
+  ]
+}

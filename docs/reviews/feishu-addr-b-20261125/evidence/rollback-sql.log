@@ -1,0 +1,182 @@
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.44s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.23s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.21s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.45s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.23s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.23s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.45s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.23s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.23s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.45s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.23s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.22s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.48s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.25s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.23s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.46s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.23s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.23s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.48s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.23s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.24s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.45s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.22s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.23s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.44s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.22s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.22s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.47s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.24s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.23s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.47s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.23s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.24s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.46s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.22s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.24s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.48s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.25s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.23s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.49s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.24s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.26s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.48s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.23s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.25s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.49s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.25s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.24s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.47s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.23s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.24s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.48s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.22s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.25s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.52s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.26s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.26s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.49s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.26s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.24s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.51s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.25s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.26s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.50s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.26s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.24s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.45s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.22s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.23s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.48s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.23s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.24s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.52s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.28s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.24s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.48s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.24s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.23s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.48s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.24s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.24s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.46s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.23s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.23s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.48s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.24s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.25s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.53s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.24s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.29s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/store	14.325s

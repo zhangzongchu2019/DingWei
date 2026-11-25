@@ -1,0 +1,6 @@
+test_wrong_nonce_stale_ws_or_weak_success_never_confirm (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_wrong_nonce_stale_ws_or_weak_success_never_confirm) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.047s
+
+OK

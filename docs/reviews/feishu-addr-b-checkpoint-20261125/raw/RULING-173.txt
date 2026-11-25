@@ -1,0 +1,8 @@
+㊿-补172（2026-11-25T05:09:44Z 收，本席会话对话，delivery 未取得）业主原话：「A可以先上， B后上。」
+⇒ r64c 只含飞书地址快修 A（coder56solzzc/feishu-addr-a-20261124 tip 291896a0，togpt60 PASS c773a5fa），自新 main 642815479 集成，组长占号 0.2.3.46（本席核近 60 个远端 ref 无占用），Hub-only、不升 helper；走预发→现网（第 108 条授权）。B（持久查询版）后上，开工前待业主答方案稿 fd6a09c8 决策 1、3。
+
+㊿-补173（2026-11-25T05:10:41Z 收，本席会话对话，delivery 未取得）业主答飞书 B 方案稿 fd6a09c8 两问：
+- 决策 1「Hub 先上、旧 helper 共存、三席等正式件稳定后一次升级」：业主原话「sure」⇒ 同意。
+- 决策 3「API 成功但落结果前崩溃仍 unknown、不自动重发；API 接受≠真人已读」：业主原话「This should be an ultra-low probability event, and 1/1000 is acceptable」⇒ 接受，可接受上限：该类 unknown 不高于千分之一；实现须把崩溃窗口压到最小（先持久关联、API 返回后立即落结果再回执），并在报告中给出窗口大小与测试中的 unknown 比例。
+- 决策 2（窄 AMR）已随 A 实现并复核 PASS。
+⇒ B（持久结果查询版）开工：派 coder56，排在 r64c 集成之后；基 r64c 集成 tip；B 涉 helper，按 ㊿-补163／167 三席一次升级，不全量推。

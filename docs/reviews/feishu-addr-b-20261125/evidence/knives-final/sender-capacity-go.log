@@ -1,0 +1,12 @@
+=== RUN   TestExternalSendCapacityLimitsAreIndependentlyEnforced
+=== RUN   TestExternalSendCapacityLimitsAreIndependentlyEnforced/global
+=== RUN   TestExternalSendCapacityLimitsAreIndependentlyEnforced/sender
+    external_send_test.go:417: independent sender capacity protection missing: <nil>
+=== RUN   TestExternalSendCapacityLimitsAreIndependentlyEnforced/pending
+--- FAIL: TestExternalSendCapacityLimitsAreIndependentlyEnforced (0.55s)
+    --- PASS: TestExternalSendCapacityLimitsAreIndependentlyEnforced/global (0.19s)
+    --- FAIL: TestExternalSendCapacityLimitsAreIndependentlyEnforced/sender (0.19s)
+    --- PASS: TestExternalSendCapacityLimitsAreIndependentlyEnforced/pending (0.17s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	0.552s
+FAIL

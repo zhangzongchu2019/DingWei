@@ -1,0 +1,131 @@
+{
+  "base": "5c64fdb5a602bef8fd6b9e1af605bedf5c3c43c7",
+  "source": "8ab7a68ecd9483fbe5e079b8336af096dd1f5fc1",
+  "source_tree": "a2dd1ffbd63c4754246248e5e622ac366d55edf4",
+  "files": {
+    "cmd/workpulse/external_send.go": {
+      "git_blob": "e786c988e079103c6217588169151718f88c41fc",
+      "sha256": "91a11ae6e96956145b0f27276bba43a91456622fd446a7ffa50876aeb0bf175a"
+    },
+    "cmd/workpulse/external_send_crash_test.go": {
+      "git_blob": "62bab840f8de0a06b432999bad247d625a1418d9",
+      "sha256": "09919060a65b8706fa2bb8dc54c2d92751f599ca0ea992369318c04d5287d5e7"
+    },
+    "cmd/workpulse/external_send_random_crash_test.go": {
+      "git_blob": "81026cbaef98dc74700275b797c0d9fa945be56e",
+      "sha256": "62e580c6b7c4fd64e91891faf83f4b9db824b53a2209195692aec7e44ffca698"
+    },
+    "cmd/workpulse/external_send_roundtrip_test.go": {
+      "git_blob": "5c7f8aafb0f444042845cba4d080ba66ec3a83ef",
+      "sha256": "fc8587d73b0695802f2566f66267e9329ae076eb2e22635030545c97ddacce7a"
+    },
+    "cmd/workpulse/external_send_test.go": {
+      "git_blob": "e16e732b0a4f56ddc490a75f71b5e0ef0c17d53f",
+      "sha256": "d55a1ec359627b60a57d5c389a6ff51f825c4593558dbf8acf465d335d4bb2c1"
+    },
+    "cmd/workpulse/external_send_window_test.go": {
+      "git_blob": "a998ccaa3000a8d41c513bdc1803bc2aa5f86a53",
+      "sha256": "efe48976db4f56937770db6ba6ff0affad0d96c7048ba4e89fdbb0562b843469"
+    },
+    "cmd/workpulse/main.go": {
+      "git_blob": "ef4b5d104f3363cb03731f55cead3897067b13b9",
+      "sha256": "3f23f0119832c80a227fb05cbfc9243c25b3ee746dbcb2816d5d253acb11319e"
+    },
+    "deploy/test_build_entrypoints.py": {
+      "git_blob": "a9ea44508773fc3c985bf5d8d4e817bd3cc9ee9b",
+      "sha256": "76c733c746bc52aecbeb0ef02a4b94cde69595029a95da5b120d2aa652d64814"
+    },
+    "internal/externalsend/config.go": {
+      "git_blob": "37e3eca99c649c02ad97a595b0d4f92d2604d239",
+      "sha256": "d7f6147363ba311dab7f442e9a82263228119ca5cf45dd65ed97d939e85c8ebe"
+    },
+    "internal/externalsend/config_test.go": {
+      "git_blob": "c458744a394faa16cb338df1a3f3468b68b98a3e",
+      "sha256": "706063fbeffd4cb4c142b63cb9b84f34cba5a4db252a4ad3d3a6b9b993d6908f"
+    },
+    "internal/externalsend/digest.go": {
+      "git_blob": "f56b86421bf46ccfbfcaf57ea65b510bf099f624",
+      "sha256": "c96dbcbd89989c6120e086b37c27a8b4798ad75f2bfb0242a9330f4e1e4cec64"
+    },
+    "internal/externalsend/types.go": {
+      "git_blob": "f20d27a41ae5c86034de4655ce54b02c5adce4b9",
+      "sha256": "c4f7216a664fbb3f1211d42241483e70df566cbe6ffaa57ed2a4d4549f7803e9"
+    },
+    "internal/feishu/external_result_sdk_test.go": {
+      "git_blob": "01f6d0237440b0f71fec27885f9f816b4f4649fa",
+      "sha256": "943b571f769b563be8c94b08f89347595f92fa5e45694dcb2e73758cc5a89a4b"
+    },
+    "internal/m8/external_send.go": {
+      "git_blob": "5d7914e1b06f295e25e6e2bc58adc0ddb7367674",
+      "sha256": "0d16c2df8aa64144df2722f80adebf07dbc7e0efb826be98bf443a656fffdd36"
+    },
+    "internal/m8/external_send_test.go": {
+      "git_blob": "e43dd0b585ace4c1c19505d4681874741e5087d6",
+      "sha256": "4006979d591482652601d26c5169525875067af123c4216a001ea2cb72b67094"
+    },
+    "internal/m8/hub.go": {
+      "git_blob": "60920767afede41929e0cd208b1799d9584be29b",
+      "sha256": "1229b34164f700404bf24f8f5bc89fc62ef1c466fd773751245439e4bf1c2d4d"
+    },
+    "internal/store/external_send.go": {
+      "git_blob": "3cef48d995b0a0db5e2d18acfdcb10c5d2add815",
+      "sha256": "cfdace330e7c8a2e83efb67f8f153d5a1544072c80dc15d688fd6d504e7b4f8d"
+    },
+    "internal/store/external_send_footprint_test.go": {
+      "git_blob": "f0548a942f92ac0e956e8fd7aac443a499058dd7",
+      "sha256": "9d8466f97f837e98c6026d65e19402c8bbbb1eaaf01a514717a10941dbadd938"
+    },
+    "internal/store/external_send_test.go": {
+      "git_blob": "b67eea05c5a3e07b7330ac8fc7b3922f9b5a04af",
+      "sha256": "a1fe2a8870d308161a08c82c0c6e0c9d1132487fdf7e268fec2829c3235fbb72"
+    },
+    "internal/store/migrations/0085_external_send_result.sql": {
+      "git_blob": "8395a6a8cc0b67cbf39102ef2ab846ed85c23e8b",
+      "sha256": "3d1504cd5348fefd56f949c2b52b8d88f4a733fa5fe06bdba7fbdddf03ff9dcd"
+    },
+    "internal/store/r63_integrated_migration_inventory_test.go": {
+      "git_blob": "5c3a3856b0aa15400526a4bc6260ce8b244ff4e9",
+      "sha256": "1fe6249f0caeb81e0bcc7fd0f5e413c92250735ba366f72846d5127b60a8213f"
+    },
+    "internal/version/helper_0233_test.go": {
+      "git_blob": "6deaaf78e6fa1ffaf35d22f48fb1bd32b68803e3",
+      "sha256": "f2cd2779fd4dc9ad34deb4bcaa9a3d367ddce1e7d4ca56d6f490aad99d9d5613"
+    },
+    "scripts/helper-test-files.txt": {
+      "git_blob": "8fb43263051464d968c270972d48301e6829b45c",
+      "sha256": "cbf7a17bd8aff9d674efa9c3962fe14545c5e83434356ab3a2f48c2f28e0dd3b"
+    },
+    "tools/sessionhelper/sessionhelper/app.py": {
+      "git_blob": "f0ddd232d887f6156a3195d685e008b4978d852e",
+      "sha256": "83acbf393e8f216335df703d4db09dc75061659818c15e74e77a5a44d7ec1ce5"
+    },
+    "tools/sessionhelper/sessionhelper/external_send.py": {
+      "git_blob": "dd426b934909cddb81bd29f154f692cca21191dc",
+      "sha256": "4a4f77dfe044a73c7591fd1a8053c20ebf18ae6e1a9b468486eb1c2a0fb60675"
+    },
+    "tools/sessionhelper/sessionhelper/outbound_queue.py": {
+      "git_blob": "79d3dafd9707724655d5a0fdfec99b07bc726ef6",
+      "sha256": "c9d4695ca76770e7b6d7ed8bb086bee381acb4054e9a112036a8f3a11caaec68"
+    },
+    "tools/sessionhelper/sessionhelper/outbound_receipt.py": {
+      "git_blob": "46d327eae8c89ef8bbc97148fc4d0dc1e6026c21",
+      "sha256": "57eefb096287789cb95caac4ae0c3e40871285ae15c973ae67da27fbda570b4d"
+    },
+    "tools/sessionhelper/sessionhelper/outbound_recovery.py": {
+      "git_blob": "835c1276acb2171f1a8f4e95279e23f51ca17a4b",
+      "sha256": "9ba4440b73cf0ae8d52685ed5e94fe9a6bddcef6f242acaad97b4221f8afca68"
+    },
+    "tools/sessionhelper/sessionhelper/send_dingwei.py": {
+      "git_blob": "9c6d7ee03cd05bc34c3c96e3a04478300e124c7c",
+      "sha256": "306fd24c6ee7b027925e1bf3fc3a2e756987f670ca8abb9035d7dad1f8b69e92"
+    },
+    "tools/sessionhelper/tests/test_external_send_results.py": {
+      "git_blob": "98540409396bf58744115e0a050408bcf8ce1e01",
+      "sha256": "30fa7ccb5f408565ec72e9e0a5f19b814f81a020065359b469d91689c1cff05e"
+    },
+    "tools/sessionhelper/tests/test_outbound_queue.py": {
+      "git_blob": "ad4686195001948056294cb2f9bf9835c20ac5f8",
+      "sha256": "d1818c9a933325d260df7841eb908352a9db07aac28caf8407a91bf3fdcff7b1"
+    }
+  }
+}

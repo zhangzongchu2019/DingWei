@@ -1,0 +1,9 @@
+=== RUN   TestBRealMigrationFreshUpgradeRepeatAndFrozenCRollback
+    migration_test.go:111: phase=baseline app=83 history=2 PG=23 appliedPG=23
+    migration_test.go:112: phase=upgrade app=84 history=2 PG=23 appliedPG=0
+    migration_test.go:127: phase=repeat app=84 history=2 PG=23 appliedPG=0
+    migration_test.go:132: phase=rollback-old-engine app=84 history=2 PG=23 appliedPG=0
+    migration_test.go:136: phase=fresh app=84 history=2 PG=23 appliedPG=23
+--- PASS: TestBRealMigrationFreshUpgradeRepeatAndFrozenCRollback (9.60s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/docs/reviews/feishu-addr-b-20261125/probes/migration-test	9.606s

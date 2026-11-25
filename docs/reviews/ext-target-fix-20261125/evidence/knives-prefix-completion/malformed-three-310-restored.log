@@ -1,0 +1,6 @@
+test_static_unsupported_shapes_are_not_retryable (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.048s
+
+OK

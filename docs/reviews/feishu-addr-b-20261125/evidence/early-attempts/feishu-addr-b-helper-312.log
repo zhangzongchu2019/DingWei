@@ -1,0 +1,20 @@
+test_capability_independent_of_agent_directory_and_cancel_cleans_waiter (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_capability_independent_of_agent_directory_and_cancel_cleans_waiter) ... ok
+test_five_column_old_writer_survives_new_companion_schema (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_five_column_old_writer_survives_new_companion_schema) ... ok
+test_immediate_api_receipt_persisted_and_duplicate_body_never_replayed (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_immediate_api_receipt_persisted_and_duplicate_body_never_replayed) ... ok
+test_legacy_unbound_unknown_is_not_bound_by_missing_hub_result (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_legacy_unbound_unknown_is_not_bound_by_missing_hub_result) ... ok
+test_live_app_requires_writer_flock_before_external_admission (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_live_app_requires_writer_flock_before_external_admission) ... ok
+test_live_sender_waits_for_capability_before_any_body (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_live_sender_waits_for_capability_before_any_body) ... ok
+test_production_app_wires_writer_requirement_without_test_environment_switch (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_production_app_wires_writer_requirement_without_test_environment_switch) ... ok
+test_restart_and_reauthentication_status_only_has_control_frame (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_restart_and_reauthentication_status_only_has_control_frame) ... ok
+test_result_retention_drops_detail_but_never_legacy_fence (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_result_retention_drops_detail_but_never_legacy_fence) ... ok
+test_same_name_new_stable_actor_cannot_read_prior_success (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_same_name_new_stable_actor_cannot_read_prior_success) ... ok
+test_same_source_has_at_most_one_pending_query (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_same_source_has_at_most_one_pending_query) ... ok
+test_semantic_conflict_cannot_reuse_fence_after_success (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_semantic_conflict_cannot_reuse_fence_after_success) ... ok
+test_standalone_send_script_has_strict_new_success_shape (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_standalone_send_script_has_strict_new_success_shape) ... ok
+test_writer_revocation_after_fence_prevents_any_body_write (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_writer_revocation_after_fence_prevents_any_body_write) ... ok
+test_wrong_nonce_stale_ws_or_weak_success_never_confirm (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_wrong_nonce_stale_ws_or_weak_success_never_confirm) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.661s
+
+OK

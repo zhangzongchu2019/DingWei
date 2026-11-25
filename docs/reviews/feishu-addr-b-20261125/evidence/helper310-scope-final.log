@@ -1,0 +1,118 @@
+test_capability_independent_of_agent_directory_and_cancel_cleans_waiter (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest) ... ok
+test_external_cancel_propagates_and_never_resends_fenced_body (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest) ... ok
+test_five_column_old_writer_survives_new_companion_schema (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest) ... ok
+test_immediate_api_receipt_persisted_and_duplicate_body_never_replayed (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest) ... ok
+test_legacy_unbound_unknown_is_not_bound_by_missing_hub_result (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest) ... ok
+test_live_app_requires_writer_flock_before_external_admission (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest) ... ok
+test_live_sender_waits_for_capability_before_any_body (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest) ... ok
+test_local_result_commit_failure_never_confirms_or_replays (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest) ... ok
+test_production_app_wires_writer_requirement_without_test_environment_switch (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest) ... ok
+test_restart_and_reauthentication_status_only_has_control_frame (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest) ... ok
+test_result_retention_drops_detail_but_never_legacy_fence (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest) ... ok
+test_same_name_new_stable_actor_cannot_read_prior_success (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest) ... ok
+test_same_source_has_at_most_one_pending_query (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest) ... ok
+test_semantic_conflict_cannot_reuse_fence_after_success (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest) ... ok
+test_standalone_send_script_has_strict_new_success_shape (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest) ... ok
+test_writer_revocation_after_fence_prevents_any_body_write (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest) ... ok
+test_wrong_nonce_stale_ws_or_weak_success_never_confirm (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest) ... ok
+test_caller_id_is_journaled_before_ipc_write_and_unknown_recovers_id (tools.sessionhelper.tests.test_outbound_queue.CallerReceiptTest) ... ok
+test_cli_ipc_ok_without_responsibility_is_not_success (tools.sessionhelper.tests.test_outbound_queue.CallerReceiptTest) ... ok
+test_ipc_submission_passes_caller_id_and_queries_without_resending (tools.sessionhelper.tests.test_outbound_queue.CallerReceiptTest) ... ok
+test_mcp_caller_journal_failure_never_dispatches (tools.sessionhelper.tests.test_outbound_queue.CallerReceiptTest) ... ok
+test_mcp_status_transport_error_keeps_original_query_id (tools.sessionhelper.tests.test_outbound_queue.CallerReceiptTest) ... ok
+test_caller_conflict_cli_and_mcp_do_not_become_invalid_arguments (tools.sessionhelper.tests.test_outbound_queue.CallerRetentionTest) ... ok
+test_caller_full_cli_and_mcp_return_structured_retryable_rejection (tools.sessionhelper.tests.test_outbound_queue.CallerRetentionTest) ... ok
+test_helper_retention_bounds_and_configuration_reject_at_startup (tools.sessionhelper.tests.test_outbound_queue.CallerRetentionTest) ... ok
+test_locked_or_missing_outbox_is_not_inferred_terminal (tools.sessionhelper.tests.test_outbound_queue.CallerRetentionTest) ... ok
+test_old_schema_migration_preserves_ids_and_starts_safe_window (tools.sessionhelper.tests.test_outbound_queue.CallerRetentionTest) ... ok
+test_outbox_history_cleanup_releases_capacity_but_preserves_pending (tools.sessionhelper.tests.test_outbound_queue.CallerRetentionTest) ... ok
+test_pending_outbox_ids_are_never_deleted (tools.sessionhelper.tests.test_outbound_queue.CallerRetentionTest) ... ok
+test_pending_snapshot_holds_writer_until_caller_commit (tools.sessionhelper.tests.test_outbound_queue.CallerRetentionTest) ... ok
+test_unregistered_outbox_does_not_allow_cleanup (tools.sessionhelper.tests.test_outbound_queue.CallerRetentionTest) ... ok
+test_window_capacity_ignores_expired_and_cleanup_is_bounded (tools.sessionhelper.tests.test_outbound_queue.CallerRetentionTest) ... ok
+test_window_same_id_and_conflicting_digest_survive (tools.sessionhelper.tests.test_outbound_queue.CallerRetentionTest) ... ok
+test_absent_status_is_unknown_not_proof_of_non_acceptance (tools.sessionhelper.tests.test_outbound_queue.DurableQueueTest) ... ok
+test_attempt_audit_is_body_free_bounded_and_separate_from_fence (tools.sessionhelper.tests.test_outbound_queue.DurableQueueTest) ... ok
+test_automatic_replay_window_stays_within_hub_retention_contract (tools.sessionhelper.tests.test_outbound_queue.DurableQueueTest) ... ok
+test_byte_budget_is_utf8_and_rejects_new_body_without_evicting_old (tools.sessionhelper.tests.test_outbound_queue.DurableQueueTest) ... ok
+test_capacity_and_expiry_preserve_unknown (tools.sessionhelper.tests.test_outbound_queue.DurableQueueTest) ... ok
+test_directory_failure_preserves_only_same_sender_cached_binding (tools.sessionhelper.tests.test_outbound_queue.DurableQueueTest) ... ok
+test_explicit_owner_key_is_not_silently_discarded (tools.sessionhelper.tests.test_outbound_queue.DurableQueueTest) ... ok
+test_new_identity_cannot_claim_old_sender_or_target (tools.sessionhelper.tests.test_outbound_queue.DurableQueueTest) ... ok
+test_offline_admission_restart_and_conflict (tools.sessionhelper.tests.test_outbound_queue.DurableQueueTest) ... ok
+test_replacement_sender_cannot_recover_prior_receipt_before_catalog_tick (tools.sessionhelper.tests.test_outbound_queue.DurableQueueTest) ... ok
+test_agent_positive_still_uses_durable_queue_and_no_direct_write (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest) ... ok
+test_cancelled_send_keeps_fence_and_does_not_resend (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest) ... ok
+test_enrolled_placeholder_uses_validated_hub_owner_key (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest) ... ok
+test_explicit_personal_group_two_and_three_part_addresses_write_once (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest) ... ok
+test_external_and_agent_request_ids_share_conflict_fence (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest) ... ok
+test_external_fence_stores_digest_not_body_and_status_checks_sender (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest) ... ok
+test_external_unknown_fence_not_evicted_and_quota_fails_before_write (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest) ... ok
+test_generation_change_after_fence_cannot_write_on_old_ws (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest) ... ok
+test_identity_permission_and_directory_misses_do_not_fall_back (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest) ... ok
+test_offline_new_intent_is_not_fenced_but_prior_unknown_stays_unknown (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest) ... ok
+test_preserves_business_meta_without_agent_receipt_or_recovery_flags (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest) ... FAIL
+test_same_intent_concurrent_restart_and_background_step_never_resend (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest) ... ok
+test_static_unsupported_shapes_are_not_retryable (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest) ... ok
+test_untrusted_capability_cannot_supply_enrolled_owner (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest) ... ok
+test_write_error_is_unknown_and_retry_on_new_connection_does_not_send (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest) ... ok
+test_real_run_forever_accepts_during_transport_outage (tools.sessionhelper.tests.test_outbound_queue.OfflineListenerLifetimeTest) ... [ipc_listener] listening on /tmp/ipc-9equkxdh/s
+ok
+test_accepted_requires_correlated_responsibility_identifiers (tools.sessionhelper.tests.test_outbound_queue.ReceiptSchemaTest) ... ok
+test_current_refusal_after_lost_receipt_preserves_original_unknown (tools.sessionhelper.tests.test_outbound_queue.RecoveryWorkerTest) ... ok
+test_disconnect_then_same_id_and_lost_receipt_recovery (tools.sessionhelper.tests.test_outbound_queue.RecoveryWorkerTest) ... ok
+test_missing_capability_deadline_is_explicit (tools.sessionhelper.tests.test_outbound_queue.RecoveryWorkerTest) ... ok
+test_offline_unattempted_request_expires (tools.sessionhelper.tests.test_outbound_queue.RecoveryWorkerTest) ... ok
+test_old_or_missing_capability_never_writes (tools.sessionhelper.tests.test_outbound_queue.RecoveryWorkerTest) ... ok
+test_only_one_process_writer_can_hold_outbox (tools.sessionhelper.tests.test_outbound_queue.RecoveryWorkerTest) ... ok
+test_unsupported_generation_does_not_overwrite_prior_receipt (tools.sessionhelper.tests.test_outbound_queue.RecoveryWorkerTest) ... ok
+test_unsupported_unknown_is_not_automatically_replayed_on_upgrade (tools.sessionhelper.tests.test_outbound_queue.RecoveryWorkerTest) ... ok
+test_abort_during_blocked_send_then_cancel_has_no_unhandled_future (tools.sessionhelper.tests.test_outbound_receipt.ReceiptTest) ... ok
+test_actual_helper_send_and_receive_control_wiring (tools.sessionhelper.tests.test_outbound_receipt.ReceiptTest) ... ok
+test_cancel_cleanup_no_resend (tools.sessionhelper.tests.test_outbound_receipt.ReceiptTest) ... ok
+test_canonical_session_name_is_casefolded_without_relaxing_nonce (tools.sessionhelper.tests.test_outbound_receipt.ReceiptTest) ... ok
+test_disconnect_only_own_connection (tools.sessionhelper.tests.test_outbound_receipt.ReceiptTest) ... ok
+test_old_hub_or_wrong_capability_cannot_send_body (tools.sessionhelper.tests.test_outbound_receipt.ReceiptTest) ... ok
+test_positive_immediate_receipt_after_waiter_registration (tools.sessionhelper.tests.test_outbound_receipt.ReceiptTest) ... ok
+test_raw_send_receipt_is_not_durable (tools.sessionhelper.tests.test_outbound_receipt.ReceiptTest) ... ok
+test_rejected_not_accepted (tools.sessionhelper.tests.test_outbound_receipt.ReceiptTest) ... ok
+test_unknown_control_consumed_without_inbox_or_ai (tools.sessionhelper.tests.test_outbound_receipt.ReceiptTest) ... ok
+test_wrong_nonce_or_other_connection_not_accepted (tools.sessionhelper.tests.test_outbound_receipt.ReceiptTest) ... ok
+test_wrong_source_wrong_target_and_weak_ack_not_accepted (tools.sessionhelper.tests.test_outbound_receipt.ReceiptTest) ... ok
+test_forced_release_fences_old_writer_before_next_send (tools.sessionhelper.tests.test_outbound_writer_lifecycle.OutboundWriterLifecycleTest)
+RR3-1: forced release must revoke the old writer before unlocking. ... ok
+test_old_finally_does_not_close_reused_new_generation_fd (tools.sessionhelper.tests.test_outbound_writer_lifecycle.OutboundWriterLifecycleTest)
+RR4-1: an old in-flight finally must not release a reused new fd. ... ok
+test_upper_cancel_releases_writer_and_flock (tools.sessionhelper.tests.test_outbound_writer_lifecycle.OutboundWriterLifecycleTest) ... ok
+
+======================================================================
+FAIL: test_preserves_business_meta_without_agent_receipt_or_recovery_flags (tools.sessionhelper.tests.test_outbound_queue.ExternalSendCompatibilityTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/unittest/async_case.py", line 64, in _callTestMethod
+    self._callMaybeAsync(method)
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/unittest/async_case.py", line 87, in _callMaybeAsync
+    return self._asyncioTestLoop.run_until_complete(fut)
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/asyncio/base_events.py", line 649, in run_until_complete
+    return future.result()
+  File "/tmp/coder-uv-python-runtime/cpython-3.10.22-linux-x86_64-gnu/lib/python3.10/unittest/async_case.py", line 101, in _asyncioLoopRunner
+    ret = await awaitable
+  File "/tmp/wt-coder-feishu-addr-b-20261125/tools/sessionhelper/tests/test_outbound_queue.py", line 536, in test_preserves_business_meta_without_agent_receipt_or_recovery_flags
+    self.assertEqual(self.frames[0]['meta'],meta)
+AssertionError: {'kin[100 chars]y', 'ipc_body_amr_v1': True, 'external_send_receipt_v1': False} != {'kin[100 chars]y', 'ipc_body_amr_v1': True}
+- {'external_send_receipt_v1': False,
+-  'in_reply_to': 'fixture-parent',
+? ^
+
++ {'in_reply_to': 'fixture-parent',
+? ^
+
+   'ipc_body_amr_v1': True,
+   'kind': 'reply',
+   'reply_policy': 'no_reply',
+   'reply_to': 'fixture-origin'}
+
+----------------------------------------------------------------------
+Ran 83 tests in 7.883s
+
+FAILED (failures=1)

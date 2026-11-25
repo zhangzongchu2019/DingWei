@@ -1,0 +1,12 @@
+{
+  "cmd": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict",
+    "--no-interactive"
+  ],
+  "cwd": "/tmp/feishu-addr-b-draft-validation",
+  "utc_start": "2026-11-25T06:51:03.282711+00:00",
+  "rc": 0
+}

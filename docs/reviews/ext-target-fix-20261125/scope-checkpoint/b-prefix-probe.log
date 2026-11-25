@@ -1,0 +1,11 @@
+{"Time":"2026-11-25T10:32:05.172659361Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/m8"}
+{"Time":"2026-11-25T10:32:05.180444081Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestExternalTargetBPrefixScopeProbe"}
+{"Time":"2026-11-25T10:32:05.180475268Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestExternalTargetBPrefixScopeProbe","Output":"=== RUN   TestExternalTargetBPrefixScopeProbe\n"}
+{"Time":"2026-11-25T10:32:05.361954706Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestExternalTargetBPrefixScopeProbe","Output":"2026/11/25 10:32:05 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n"}
+{"Time":"2026-11-25T10:32:05.361990033Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestExternalTargetBPrefixScopeProbe","Output":"2026/11/25 10:32:05 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n"}
+{"Time":"2026-11-25T10:32:05.362460956Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestExternalTargetBPrefixScopeProbe","Output":"    ext_target_fix_test.go:306: EXT_TARGET_B_PREFIX_SCOPE Agent recovery hijacked as Feishu: ou_AG17.owner\n"}
+{"Time":"2026-11-25T10:32:05.374648686Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestExternalTargetBPrefixScopeProbe","Output":"--- FAIL: TestExternalTargetBPrefixScopeProbe (0.19s)\n"}
+{"Time":"2026-11-25T10:32:05.374682753Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestExternalTargetBPrefixScopeProbe","Elapsed":0.19}
+{"Time":"2026-11-25T10:32:05.374753246Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Output":"FAIL\n"}
+{"Time":"2026-11-25T10:32:05.376415543Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Output":"FAIL\tgithub.com/zhangzongchu2019/dingwei/internal/m8\t0.204s\n"}
+{"Time":"2026-11-25T10:32:05.376437581Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Elapsed":0.204}

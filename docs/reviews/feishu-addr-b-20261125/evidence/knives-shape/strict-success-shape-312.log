@@ -1,0 +1,23 @@
+test_standalone_send_script_has_strict_new_success_shape (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_standalone_send_script_has_strict_new_success_shape) ... FAIL
+
+======================================================================
+FAIL: test_standalone_send_script_has_strict_new_success_shape (tools.sessionhelper.tests.test_external_send_results.ExternalResultTest.test_standalone_send_script_has_strict_new_success_shape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 117, in _callMaybeAsync
+    return self._asyncioTestContext.run(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/wt-feishu-b-knives-20261125/tools/sessionhelper/tests/test_external_send_results.py", line 284, in test_standalone_send_script_has_strict_new_success_shape
+    self.assertEqual(validate(bad,'request')['outcome'],'unknown')
+AssertionError: 'accepted' != 'unknown'
+- accepted
++ unknown
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.032s
+
+FAILED (failures=1)

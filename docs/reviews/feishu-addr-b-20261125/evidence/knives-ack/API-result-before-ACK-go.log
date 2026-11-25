@@ -1,0 +1,6 @@
+=== RUN   TestExternalWorkerPersistsActualAPIIDBeforeAckAndNeverResends
+    external_send_test.go:105: Ack preceded durable native API result: state=&{{stable owner 11111111111111111111111111111111} d92fff5db6cc77c7f3dc0d924ec319b8 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb credential 4dfb90b5cf19c5a382c41e85b6b7ff95105291839cd772a9a454139c5495e8a3 bot app tenant epoch ou_target personal  1 sending 33965896c4d7aacc5fcfd1c4e44d6e2b   1795598114390 1795598114398 1795598114398 0 0} err=<nil>
+--- FAIL: TestExternalWorkerPersistsActualAPIIDBeforeAckAndNeverResends (0.22s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/cmd/workpulse	0.234s
+FAIL

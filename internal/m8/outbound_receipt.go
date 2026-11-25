@@ -110,9 +110,6 @@ func (h *Hub) writeOutboundCapabilities(c *sessionClient, env model.Envelope) {
 				if e == nil {
 					targets := []map[string]any{{"agent_id": source.ID, "full_name": source.NameLC() + "." + user.ShortNameLC(), "aliases": []string{c.sessionName, sessionAddress(source.NameLC(), AgentKeyID(source.OwnerLC))}}}
 					for _, candidate := range candidates {
-						if string(candidate.Agent.Origin) == "external" {
-							continue
-						}
 						if len(targets) >= 1024 {
 							break
 						}
