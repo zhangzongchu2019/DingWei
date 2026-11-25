@@ -130,7 +130,7 @@ class OutboundReceiptBroker:
                 type(meta.get('version')) is not int or meta['version']!=1):
             return True
         if (meta.get('state')=='queued' and meta.get('durable') is True and
-                isinstance(meta.get('delivery_id'), str) and re.fullmatch(r'dw-dlv_[0-9a-f]{32}',meta['delivery_id'])):
+                isinstance(meta.get('delivery_id'), str) and re.fullmatch(r'dw-(?:dlv_[0-9a-f]{32}|ext_[0-9a-f]{64})',meta['delivery_id'])):
             future.set_result({'ok': True, 'stage': 'hub_durable_queued',
                                'source_message_id':meta['source_message_id'], 'delivery_id':meta['delivery_id']})
         elif meta.get('state')=='unknown' and meta.get('durable') is False:
@@ -147,7 +147,7 @@ class OutboundReceiptBroker:
 
     async def query_status(self, ws, delivery_id, *, timeout=2):
         if (self.connection is not ws or not self.negotiated
-                or not isinstance(delivery_id, str) or not re.fullmatch(r'dw-dlv_[0-9a-f]{32}', delivery_id)
+                or not isinstance(delivery_id, str) or not re.fullmatch(r'dw-(?:dlv_[0-9a-f]{32}|ext_[0-9a-f]{64})', delivery_id)
                 or len(self.status_pending) >= 32):
             return {'ok': False, 'status': 'unknown'}
         nonce = secrets.token_hex(16)

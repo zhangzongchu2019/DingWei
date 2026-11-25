@@ -35,6 +35,12 @@ func (h *Hub) routeExternalSeat(ctx context.Context, keyID, name string, env mod
 	if !ok || target.Origin != identity.OriginExternal {
 		return false, nil
 	}
+	return h.routeExternalSeatTarget(ctx, keyID, name, target, env)
+}
+
+// The caller has resolved/authenticated this stable identity; the PG adapter
+// rechecks current consent and identity in its enqueue transaction.
+func (h *Hub) routeExternalSeatTarget(ctx context.Context, keyID, name string, target *identity.Agent, env model.Envelope) (bool, error) {
 	if h.ExternalSeats == nil {
 		return true, extshared.ErrNotPermitted
 	}
