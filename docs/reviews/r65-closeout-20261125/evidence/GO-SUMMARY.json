@@ -1,0 +1,56 @@
+{
+  "packages": [
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "action": "pass",
+      "elapsed": 254.472
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/changeflow",
+      "action": "pass",
+      "elapsed": 0.047
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/coordinatereview",
+      "action": "pass",
+      "elapsed": 4.78
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/specconfirm",
+      "action": "pass",
+      "elapsed": 0.004
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/specread",
+      "action": "pass",
+      "elapsed": 0.08
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/taskdispatch",
+      "action": "pass",
+      "elapsed": 36.272
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/store",
+      "action": "pass",
+      "elapsed": 120.863
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "action": "pass",
+      "elapsed": 427.088
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/version",
+      "action": "pass",
+      "elapsed": 2.059
+    }
+  ],
+  "passed_tests": 3203,
+  "skipped_tests": 42,
+  "failed_tests": 0,
+  "top_level": {
+    "pass": 1784,
+    "skip": 24
+  }
+}

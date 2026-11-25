@@ -26,3 +26,10 @@
 - 下一步：完成集成完整门/官方构建/证据提交后交另一席独立复核；不据集成自测自动归档或发布。
 
 - r65本机最终门：十四包3591 PASS／43具名SKIP／0 FAIL，官方SOURCE48a4 build.sh0（含完整1368/profile/100、Python27/313、shell2），严格校验68/0；浏览器首轮flood4910/s红已保留，闲时完整68/68 rc0、flood5203/s。四代helper普通目标/迁移/七刀/本地验包完成。未给真实飞书或席位升级授权，原复合验收任务仍未勾；整体独立复核另派。
+
+## S-R65-CLOSEOUT 交接（2026-11-25，coder56solzzc）
+
+- 已核：逐条原任务与Git坐标见本次docs/reviews/r65-closeout-20261125/TABLE.md；原证据 docs/reviews/feishu-addr-b-20261125/REPORT.md @ d8b83ee440160e0dc82e1c3c74eb6283dba8e681。不改原实现/设计/自测勾选层次。
+- 完成：r65源码48a4affa的运维结项证据已只读核验；本变更不因通用发布而自动取得专项业务验收。
+- 阻塞／下一步：T-06中规范门及qwen独立复核已完成；生产B开关未开、真实飞书FB-B-LIVE三格/三席helper升级/生产unknown SLO未执行，须组长另排授权窗口。
+- 集成全门可取：docs/reviews/r65-integration-20261125/REPORT.md @ 5439ddb112c65e38668d389c7df8f00d6193797f；末项拆分事实仅写交接，不提前把含真实窗口的整项勾上。

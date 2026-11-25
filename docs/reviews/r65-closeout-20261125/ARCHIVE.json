@@ -1,0 +1,25 @@
+{
+  "archived": [],
+  "unarchived": [
+    "agent-http-mcp-gateway",
+    "composer-bottom-fix",
+    "external-mcp-target-reply",
+    "external-send-result-b",
+    "feishu-account-observation-b",
+    "feishu-agent-sticky-default",
+    "feishu-reply-route-a",
+    "feishu-visible-return-address-a",
+    "hub-graceful-shutdown",
+    "mobile2",
+    "pwa-console-entry",
+    "r1-identify-high-risk-changes",
+    "r11-freeze-legacy-console-spec",
+    "r5-render-openspec-readonly",
+    "r6-coordinate-review",
+    "r62-live-consent-targets",
+    "r7-confirm-immutable-version",
+    "r8-evidence-driven-change-lifecycle",
+    "r9-pm-decision-request"
+  ],
+  "reason": "19项均仍含未完成任务；无全部已勾项，不调用archive，不生成新主spec/Purpose/context。"
+}

@@ -1,0 +1,14 @@
+{
+  "uid": 1001,
+  "go_readlink": "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go",
+  "go_version": "go version go1.22.2 linux/amd64",
+  "go_sha256": "0c400948a291e457233182eb257d63ce42d2adc1f66f2c871a4c4f4032d744f4",
+  "node_readlink": "/usr/local/bin/node",
+  "node_version": "v22.23.1",
+  "python_executable": "/tmp/coder-0232-locked-venv/bin/python3",
+  "python_version": "Python 3.12.3",
+  "openspec_entry": "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+  "openspec_version": "1.16.0",
+  "release_build_executed": false,
+  "note": "本次只跑结项门；A核现有官方SOURCE48a制品，不新出发布制品"
+}

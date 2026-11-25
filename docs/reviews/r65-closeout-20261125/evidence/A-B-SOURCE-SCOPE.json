@@ -1,0 +1,8 @@
+{
+  "A_tip": "9356e7a3569e57650fab4426af0a37f5305fc183",
+  "B_base": "5439ddb112c65e38668d389c7df8f00d6193797f",
+  "source": "48a4affa929038f4b71fc5c1cc36b9227af84340",
+  "A_vs_B_base_non_docs_openspec_diff_bytes": 0,
+  "canonical_gate_location": "B closeout worktree, same product/test/helper bytes; no second concurrent duplicate canonical gate",
+  "B_current_non_docs_openspec_diff_bytes": 0
+}

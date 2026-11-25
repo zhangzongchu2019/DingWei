@@ -36,3 +36,9 @@
 - 完成：逐条复核7项；原已勾保持原层次，本次不新增完成勾选。可取证据：docs/reviews/r64b-closeout-20261125/TABLE.md @ 642815479a346a41c48d9b68da08e689ed675cbc。
 - 未完成/边界：T-07业主桌面/手机目视仍pending；运维硬门和WebKit不替代业主目视。
 - 下一步：保留change与未勾项，由所列责任方补证再复核；本次不归档，不新增真实环境/部署授权。
+
+## S-R65-CLOSEOUT 交接（2026-11-25，coder56solzzc）
+
+- 已核：逐条原任务与Git坐标见本次docs/reviews/r65-closeout-20261125/TABLE.md；原证据 docs/reviews/r64c-closeout-20261125/TABLE.md @ adbd9451bc8104761832db27f4e775536c41cb12。不改原实现/设计/自测勾选层次。
+- 完成：r65源码48a4affa的运维结项证据已只读核验；本变更不因通用发布而自动取得专项业务验收。
+- 阻塞／下一步：T-07业主桌面/手机目视仍pending；运维硬门和WebKit不替代业主目视。
