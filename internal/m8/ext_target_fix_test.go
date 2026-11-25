@@ -260,6 +260,24 @@ async def main():
     assert result['phase']=='hub_durable_queued',('EXT_TARGET_NEW_CONFIRM',result)
     assert result['delivery_id'].startswith('dw-ext_') and len(result['delivery_id'])==71,result
     await worker.step()
+    from sessionhelper.ipc_listener import serve_ipc
+    sock=os.path.join(cfg['home'],'ipc.sock')
+    bound=asyncio.Event()
+    server=asyncio.create_task(serve_ipc(sock,handler,bound=bound,allowed_socket_dir=cfg['home']))
+    try:
+     await asyncio.wait_for(bound.wait(),2)
+     child=await asyncio.create_subprocess_exec(sys.executable,'-m','sessionhelper.send_dingwei','--status','synthetic-current',env=dict(os.environ,SH_MCP_IPC_SOCK=sock),stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.PIPE)
+     stdout,stderr=await child.communicate()
+     assert child.returncode==0 and not stderr,('EXT_TARGET_CLI_CONFIRM',child.returncode,stdout,stderr)
+     assert json.loads(stdout)['phase']=='hub_durable_queued',('EXT_TARGET_CLI_CONFIRM',stdout)
+     os.environ['SH_MCP_IPC_SOCK']=sock
+     from sessionhelper import mcp_shim
+     status=await asyncio.to_thread(mcp_shim._send_status,{'request_id':'synthetic-current'})
+     assert status['phase']=='hub_durable_queued',('EXT_TARGET_MCP_CONFIRM',status)
+    finally:
+     server.cancel()
+     try:await server
+     except asyncio.CancelledError:pass
    else:
     assert result['phase']=='unknown',('EXT_TARGET_OLD_HONEST_UNKNOWN',result)
     # Force only the existing bounded recovery scheduler's due time. Source ID,

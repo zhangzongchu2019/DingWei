@@ -199,4 +199,12 @@ class ReceiptTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.broker.pending,{})
 
 
+    async def test_external_mcp_caller_keeps_durable_confirmation_and_rejects_weak_shapes(self):
+        from sessionhelper.send_dingwei import checked_outcome
+        good={'phase':'hub_durable_queued','accepted_by':'hub','outcome':'accepted','request_id':'caller','source_message_id':'a'*32,'delivery_id':'dw-ext_'+'b'*64}
+        self.assertEqual(checked_outcome(good,'caller'),good,'EXT_TARGET_CALLER_CONFIRM')
+        for delta in [{'delivery_id':'dw-ext_'+'b'*32},{'delivery_id':'dw-ext_'+'B'*64},{'request_id':'other'},{'source_message_id':'bad'}]:
+            self.assertEqual(checked_outcome(dict(good,**delta),'caller')['phase'],'unknown')
+
+
 if __name__=='__main__':unittest.main()
