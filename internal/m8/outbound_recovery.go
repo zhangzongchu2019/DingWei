@@ -151,13 +151,13 @@ func (h *Hub) handleRecoverableOutbound(ctx context.Context, c *sessionClient, e
 		return true
 	}
 	intent := &model.OutboundIntent{SenderID: sid, SourceMessageID: env.ID, TargetID: targetID, Digest: digest}
-	env.To = sessionAddress(target.NameLC(), AgentKeyID(target.OwnerLC))
 	ctx = context.WithValue(ctx, outboundRecoveryContext{}, intent)
 	// External inboxes are keyed by stable Agent ID. Do not turn this pinned
 	// target back into an owner-local name (or resolve a reused name again).
 	if target.Origin == identity.OriginExternal {
 		_, e = h.routeExternalSeatTarget(ctx, AgentKeyID(target.OwnerLC), target.NameLC(), target, env)
 	} else {
+		env.To = sessionAddress(target.NameLC(), AgentKeyID(target.OwnerLC))
 		e = h.RouteEnvelope(ctx, env)
 	}
 	if e != nil {
