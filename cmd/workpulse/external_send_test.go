@@ -92,8 +92,23 @@ func nativeExternalFixtureAt(t *testing.T, path string) (*store.SQLite, *m8.Exte
 	svc := &m8.ExternalSendService{Config: cfg, Key: key, Repo: st, Validate: func(context.Context, *externalsend.Record) error { return nil }}
 	return st, svc, &msg, bus.NewDBQueue(st, model.DirectionOut), &feishureply.Controller{Latch: st}
 }
+
+type externalAckAfterFact struct {
+	bus.Queue
+	Repo m8.ExternalSendRepository
+	Test *testing.T
+}
+
+func (q externalAckAfterFact) Ack(ctx context.Context, id string) error {
+	r, e := q.Repo.GetExternalSendJob(ctx, id)
+	if e != nil || r == nil || r.State != externalsend.Sent || r.MessageID == "" {
+		q.Test.Errorf("Ack preceded durable native API result: state=%v err=%v", r, e)
+	}
+	return q.Queue.Ack(ctx, id)
+}
 func TestExternalWorkerPersistsActualAPIIDBeforeAckAndNeverResends(t *testing.T) {
 	st, svc, msg, q, fr1 := nativeExternalFixture(t)
+	q = externalAckAfterFact{Queue: q, Repo: st, Test: t}
 	g := &externalNativeGateway{}
 	var log bytes.Buffer
 	logger := slog.New(slog.NewTextHandler(&log, nil))
