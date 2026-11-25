@@ -100,6 +100,19 @@ func runExternalSendJob(ctx context.Context, logger *slog.Logger, q bus.Queue, g
 	attempt := feishureply.ID()
 	r, fresh, e := s.Repo.BeginExternalSend(ctx, msg.ID, attempt)
 	if e != nil || !fresh || r == nil {
+		if e != nil {
+			// A CAS commit response can be lost after SQLite persisted our
+			// token. Resolve only this attempt to unknown; never retry Send
+			// and never quarantine a different writer's successful token.
+			finish, cancel := context.WithTimeout(context.WithoutCancel(ctx), 3*time.Second)
+			if s.Repo.MarkExternalSendUnknown(finish, msg.ID, attempt) == nil {
+				current, readErr := s.Repo.GetExternalSendJob(finish, msg.ID)
+				if readErr == nil && current != nil && current.State == externalsend.Unknown && current.Attempt == attempt {
+					_ = s.Repo.QuarantineExternalSendJob(finish, msg.ID)
+				}
+			}
+			cancel()
+		}
 		logger.Warn("external sending fence unavailable")
 		return true
 	}
