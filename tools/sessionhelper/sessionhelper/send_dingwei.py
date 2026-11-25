@@ -232,7 +232,7 @@ def checked_outcome(out, request_id):
         if valid and out['accepted_by']=='feishu_api':
             valid=(out.get('confirmation')=='api_accepted' and out.get('reason')=='external_api_accepted' and valid_external_message_id(out.get('external_message_id')))
         if valid and out['accepted_by']=='hub':
-            valid=isinstance(out.get('delivery_id'),str) and re.fullmatch(r'dw-dlv_[0-9a-f]{32}',out['delivery_id']) is not None
+            valid=isinstance(out.get('delivery_id'),str) and re.fullmatch(r'dw-(?:dlv_[0-9a-f]{32}|ext_[0-9a-f]{64})',out['delivery_id']) is not None
     elif valid:
         valid=((out.get('outcome'),out.get('phase'),out.get('accepted_by')) in (('unknown','unknown','unknown'),('definitive_failure','rejected','none')))
     if valid:return out
