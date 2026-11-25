@@ -1,0 +1,25 @@
+{
+  "cmd": [
+    "go",
+    "test",
+    "-json",
+    "./cmd/workpulse",
+    "./internal/changeflow",
+    "./internal/coordinatereview",
+    "./internal/specconfirm",
+    "./internal/specread",
+    "./internal/taskdispatch",
+    "./internal/store",
+    "./internal/m8",
+    "-count=1",
+    "-p",
+    "1",
+    "-timeout",
+    "90m"
+  ],
+  "source": "e08034639f5dbb63dbc7bcf27a47c750d23371c2",
+  "uid": 1001,
+  "utc": "2026-11-25T03:54:36.031085+00:00",
+  "seconds": 777.3181509971619,
+  "rc": 0
+}

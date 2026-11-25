@@ -1,0 +1,11 @@
+{
+  "cmd": [
+    "python3",
+    "docs/reviews/r64b-closeout-20261125/CHECK_COORDS.py"
+  ],
+  "source": "e08034639f5dbb63dbc7bcf27a47c750d23371c2",
+  "uid": 1001,
+  "utc": "2026-11-25T03:56:57.465708+00:00",
+  "seconds": 0.8162643909454346,
+  "rc": 0
+}

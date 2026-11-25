@@ -1,0 +1,14 @@
+{
+  "cmd": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict",
+    "--no-interactive"
+  ],
+  "source": "e08034639f5dbb63dbc7bcf27a47c750d23371c2",
+  "uid": 1001,
+  "utc": "2026-11-25T03:54:38.349116+00:00",
+  "seconds": 0.3145148754119873,
+  "rc": 0
+}

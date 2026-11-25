@@ -1,6 +1,6 @@
 # S-R64B-CLOSEOUT B：方案甲第1～3步
 
-状态：清账/归档完成，门运行前快照；最终门读数随同目录证据追加。基62a75ebc2a4f386448c6e25a438686dcebbbfae1，发布源434e151837100ff262ccfa994677940f6bafb2da。A独立复核PASS，官方复打四件全等，详review/coder56solzzc/r64b-closeout-review-20261125（坐标随交件给出）。仅docs/OpenSpec变更，无产品/测试/迁移/版本/helper改动，不推main、不部署、不触现网。
+状态：PASS；清账、归档与全部第1～3步门完成。基62a75ebc2a4f386448c6e25a438686dcebbbfae1，发布源434e151837100ff262ccfa994677940f6bafb2da。A独立复核PASS，官方复打四件全等，详review/coder56solzzc/r64b-closeout-review-20261125，tip 53f9cdd74b73ff13d8628ece58fb887823cd57aa、tree a7cbf78d9fd2b0559043ec746fa65185e7aa19b5。仅docs/OpenSpec变更，无产品/测试/迁移/版本/helper改动，不推main、不部署、不触现网。
 
 ## 逐条清账
 
@@ -44,3 +44,16 @@ CLI提示该既有冻结变更含超过10条增量（10 ADD＋2 MODIFY），非�
 ## 门与交付
 
 必须执行规范环境完整run-build-tests、cmd/workpulse、internal/changeflow/coordinatereview/specconfirm/specread/taskdispatch/store、internal/m8八包PG strict、OpenSpec strict；原始输出落文件并git add -f，具名SKIP单列。第4～7步由组长执行，未推main、未同步镜像、未变更现网。
+
+
+## 最终实跑门（普通 UID1001）
+
+白名单环境剥离继承 SH_/DINGWEI_ 等变量，隔离 HOME、lock venv、TMPDIR=/tmp、TZ=UTC、PG strict=1/skip_ok=0；工具链使用官方 golang.org/toolchain Go1.22.2，与A复打同来源。门输入 e08034639f5dbb63dbc7bcf27a47c750d23371c2；之后只追加本报告、回放脚本与证据，产品/测试/迁移/helper零差异，见B-SCOPE.json。
+
+- 八包整包 go test -json -count=1 -p1 -timeout=90m：rc0，777.318秒；8/8包PASS，3065 pass／58具名skip／0 fail（含子用例，不等于顶层用例数）。cmd/workpulse、changeflow、coordinatereview、specconfirm、specread、taskdispatch、store、m8全部完成；SKIP逐名/原因为evidence/SKIPS.md，不能算执行通过。
+- 完整 scripts/run-build-tests.sh：rc0，574.325秒；claude与codex各1344/1344，inventory99，Python27、shell2，BUILD_TESTS_OK。不是只跑Go包。
+- OpenSpec1.16.0 validate --all --strict --no-interactive：rc0，64/0。
+- 原check_coords.py实际调用：192 checked／0 missing；任务来源核191／0 missing。首次TABLE标点格式造成1缺，修正后0，首次失败及修复日志并存；不是缺Git对象而跳过。
+- A独立复核：PASS；新克隆三份清单54/54；官方readlink来源后build.sh rc0，四产物与现网记录一致。真实现场信息仅来自固定prodops证据，本席未触现网。
+
+完整JSON原始Go流原样gzip，未截断；其余.log显式强制入Git，SHA覆盖实际文件。VERIFY.py可离线核包、范围、任务、门与SHA；需先按EVIDENCE-REFS.json fetch独立报告/rulings对象，见REPRODUCE.md。仅归档1项、保留16项/31条未完成；第4～7步仍由组长执行。

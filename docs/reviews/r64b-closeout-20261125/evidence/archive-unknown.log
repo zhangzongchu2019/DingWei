@@ -1,0 +1,15 @@
+
+Proposal warnings in proposal.md (non-blocking):
+  ⚠ Consider splitting changes with more than 10 deltas
+Task status: ✓ Complete
+
+Specs to update:
+  unconfirmed-delivery-operations: create
+  view-unknown-ux: update
+Applying changes to openspec/specs/unconfirmed-delivery-operations/spec.md:
+  + 10 added
+Applying changes to openspec/specs/view-unknown-ux/spec.md:
+  ~ 2 modified
+Totals: + 10, ~ 2, - 0, → 0
+Specs updated successfully.
+Change 'r64-unknown-delivery-operations' archived as '2026-11-24-r64-unknown-delivery-operations'.

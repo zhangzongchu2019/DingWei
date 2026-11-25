@@ -1,0 +1,25 @@
+{
+  "repo": "git@git.code.tencent.com:wego-ai/dingwei.git",
+  "refs": [
+    {
+      "ref": "refs/heads/review/qwen38mvb4/feishu-reply-route-impl-a-review-20261123",
+      "commit": "b23f13c0770d52b34bcee59964ccaaecb821a37f"
+    },
+    {
+      "ref": "refs/heads/review/qwen38mvb4/feishu-account-impl-b-review-20261124",
+      "commit": "878ca2f13cd8b9dee269df68a0f371b9bde585f2"
+    },
+    {
+      "ref": "refs/heads/review/coder56solzzc/pwa-impl-review-20261124",
+      "commit": "38f96448a5256a284743d46dc4a11f656718ee7e"
+    },
+    {
+      "ref": "refs/heads/review/qwen38mvb4/unknown-impl-rereview1-20261124",
+      "commit": "776ab3a78d88f5bb20e0c9d95404619792f4555d"
+    },
+    {
+      "ref": "refs/heads/review/opus50tc2k/rulings",
+      "commit": "402d6378b477ba9e57c798aa5703bc28d7cc10a8"
+    }
+  ]
+}
