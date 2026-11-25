@@ -9,8 +9,8 @@ from unittest.mock import patch
 from sessionhelper.setup import configure_mcp, profile, write_profile, prepare_cli, start_background, profile_command, main
 
 
-# Hub-only 版允许 helper 落后；下次带 helper 的发布恢复同号。
-BUNDLED_HELPER_VERSION = "0.2.3.45"
+# 本次携带 helper 发布，root/Go/helper 恢复同号；历史 Hub-only 锚单独审计。
+BUNDLED_HELPER_VERSION = "0.2.3.47"
 
 
 class SetupTest(unittest.TestCase):

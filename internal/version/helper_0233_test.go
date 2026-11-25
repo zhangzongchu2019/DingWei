@@ -11,13 +11,13 @@ import (
 	"testing"
 )
 
-// Hub-only 版允许 helper 落后；下次带 helper 的发布恢复同号。
-const bundledHelperVersion = "0.2.3.45"
+// 本次携带 helper 发布，root/Go/helper 恢复同号；历史 Hub-only 锚单独审计。
+const bundledHelperVersion = "0.2.3.47"
 
 // A coherent rollback of all three version lines must not silently turn the
 // approved release back into the prior release.
 func TestR60ReleasePins(t *testing.T) {
-	const release = "0.2.3.46"
+	const release = "0.2.3.47"
 	root, err := os.ReadFile("../../VERSION")
 	if err != nil {
 		t.Fatal(err)
@@ -27,8 +27,8 @@ func TestR60ReleasePins(t *testing.T) {
 		t.Fatal(err)
 	}
 	m := regexp.MustCompile(`__version__\s*=\s*"([0-9.]+)"`).FindSubmatch(helper)
-	if strings.TrimSpace(string(root)) != release || Version != release || len(m) != 2 || string(m[1]) != bundledHelperVersion {
-		t.Fatal("Hub-only release requires approved root/Go and bundled helper pins")
+	if strings.TrimSpace(string(root)) != release || Version != release || len(m) != 2 || string(m[1]) != bundledHelperVersion || bundledHelperVersion != Version {
+		t.Fatal("release requires approved identical root/Go/helper pins")
 	}
 	lock, err := os.ReadFile("../../tools/sessionhelper/requirements-runtime.lock")
 	if err != nil {
@@ -111,6 +111,7 @@ func TestExternalHelperPathsAndLockRemainBounded(t *testing.T) {
 	for _, p := range []string{
 		"sessionhelper/app.py", "sessionhelper/outbound_queue.py", "sessionhelper/outbound_recovery.py", "sessionhelper/outbound_receipt.py", "sessionhelper/send_dingwei.py", "sessionhelper/external_send.py",
 		"tests/test_external_send_results.py", "tests/test_outbound_queue.py", "tests/test_outbound_receipt.py",
+		"tests/test_sessionhelper.py", "tests/test_setup.py",
 	} {
 		allowed["tools/sessionhelper/"+p] = true
 	}
@@ -147,6 +148,15 @@ func TestExternalHelperPathsAndLockRemainBounded(t *testing.T) {
 		seen[p] = true
 		if _, e := os.Lstat(filepath.Join("../..", p)); e != nil {
 			t.Fatalf("missing B helper path %s", p)
+		}
+		if p == "tools/sessionhelper/sessionhelper/__init__.py" {
+			// The release may change the version literal only; all other bytes remain pinned.
+			want := strings.ReplaceAll(string(git("show", baseline+":"+p)), "0.2.3.45", Version)
+			got, e := os.ReadFile(filepath.Join("../..", p))
+			if e != nil || string(got) != want {
+				t.Fatal("helper version file changed beyond approved version literal")
+			}
+			continue
 		}
 		if allowed[p] {
 			continue

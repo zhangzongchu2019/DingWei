@@ -91,10 +91,11 @@ REPO_ROOT = ROOT.parents[1]
 
 class SessionHelperTest(unittest.TestCase):
     def test_helper_version_matches_repository_version_file(self):
-        # Hub-only 版允许 helper 落后；下次带 helper 的发布恢复同号。
-        bundled_helper_version = "0.2.3.45"
-        self.assertEqual((REPO_ROOT / "VERSION").read_text().strip(), "0.2.3.46")
+        # 本次携带 helper 发布，root/Go/helper 恢复同号；历史 Hub-only 锚单独审计。
+        bundled_helper_version = "0.2.3.47"
+        self.assertEqual((REPO_ROOT / "VERSION").read_text().strip(), "0.2.3.47")
         self.assertEqual(__version__, bundled_helper_version)
+        self.assertEqual(__version__, (REPO_ROOT / "VERSION").read_text().strip())
         self.assertLessEqual(tuple(map(int, __version__.split("."))), tuple(map(int, (REPO_ROOT / "VERSION").read_text().strip().split("."))))
 
     def test_control_route_multiline_positive_and_negative_examples(self):

@@ -42,7 +42,7 @@ func TestViewHealthVersionMatchesDeploymentVersion(t *testing.T) {
 // 它只焊「VERSION 文件 == Go 常量」,两处一致地都不改,它防不住。
 // 本用例把常量与【上一个已发版本】焊住,构成另一维。
 func TestVersionIsAheadOfLastReleasedVersion(t *testing.T) {
-	const lastReleased = "0.2.3.44" // 已发布的 helper；本次只提升兼容修复位 D。
+	const lastReleased = "0.2.3.46" // 已发布的 Hub；本次恢复携带 helper 的同号发布。
 	cur, prev := parseQuad(t, Version), parseQuad(t, lastReleased)
 	if !(cur[0] > prev[0] ||
 		(cur[0] == prev[0] && cur[1] > prev[1]) ||
@@ -87,9 +87,12 @@ func TestHelperVersionMatchesGoVersion(t *testing.T) {
 	if m == nil {
 		t.Fatal("helper __init__.py 里找不到 __version__")
 	}
-	// Hub-only 版允许 helper 落后；下次带 helper 的发布恢复同号。
+	// 本次携带 helper 发布，root/Go/helper 恢复同号；历史 Hub-only 锚单独审计。
 	if got := string(m[1]); got != bundledHelperVersion {
 		t.Fatalf("helper __version__=%q must match approved bundled helper %q", got, bundledHelperVersion)
+	}
+	if bundledHelperVersion != Version {
+		t.Fatal("bundled helper must equal Go Version for this release")
 	}
 	root, err := os.ReadFile("../../VERSION")
 	if err != nil {

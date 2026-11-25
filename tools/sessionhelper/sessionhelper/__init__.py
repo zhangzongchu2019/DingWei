@@ -1,3 +1,3 @@
 """sessionHelper package."""
 
-__version__ = "0.2.3.45"
+__version__ = "0.2.3.47"
