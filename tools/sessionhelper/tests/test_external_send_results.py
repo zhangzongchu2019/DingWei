@@ -304,3 +304,40 @@ class ExternalResultTest(unittest.IsolatedAsyncioTestCase):
             task.cancel()
             with self.assertRaises(asyncio.CancelledError):await task
         self.assertEqual(external.pending,{})
+
+    async def test_local_result_commit_failure_never_confirms_or_replays(self):
+        from sessionhelper.outbound_queue import QueueCommitUnknown
+        original=self.writer.queue.record_external_result
+        def fail_after_receipt(*args,**kwargs):
+            if len(args)>3 and args[3] is not None:raise QueueCommitUnknown()
+            return original(*args,**kwargs)
+        with mock.patch.object(self.writer.queue,'record_external_result',side_effect=fail_after_receipt):
+            result=await self.submit()
+        self.assertEqual(result['phase'],'unknown')
+        self.assertNotIn('external_message_id',result)
+        self.assertEqual(len([f for f in self.ws.frames if f.get('body')]),1)
+        recovered=await self.handler.status('request')
+        self.assertEqual(recovered['phase'],'external_sent')
+        self.assertEqual(len([f for f in self.ws.frames if f.get('body')]),1)
+
+    async def test_external_cancel_propagates_and_never_resends_fenced_body(self):
+        entered=asyncio.Event()
+        class WS:
+            def __init__(ws):ws.frames=[]
+            async def send(ws,raw):
+                ws.frames.append(json.loads(raw));entered.set()
+                await asyncio.Future()
+        ws=WS();caps=self.broker.prepare(ws)
+        self.broker.receive(ws,{'from':'workpulse#u_fixture','to':'sender#u_fixture','meta':{
+            'type':'outbound_capabilities','version':1,'external_send_receipt_v1':True,
+            'external_send_cap_nonce':caps['external_send_cap_nonce'],'external_sender_agent_id':'stable-agent'}})
+        task=asyncio.create_task(self.submit())
+        await entered.wait();task.cancel()
+        with self.assertRaises(asyncio.CancelledError):await task
+        self.assertEqual(self.broker.external.pending,{})
+        self.assertEqual(len(ws.frames),1)
+        self.broker.abort(ws)
+        self.mode='missing';self.ws=self.connect()
+        result=await self.submit()
+        self.assertEqual(result['phase'],'unknown')
+        self.assertTrue(all(not frame.get('body') for frame in self.ws.frames))

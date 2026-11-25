@@ -85,3 +85,27 @@ func TestPayloadHMACBindsActorScopeCredentialAndRenderedText(t *testing.T) {
 		t.Fatal("missing key accepted")
 	}
 }
+
+func TestSemanticV1JSONBoundaryVectorsAndLengthPrefixes(t *testing.T) {
+	seen := map[string]bool{}
+	for _, number := range []string{"-0", "0", "1e3", "1000", "9007199254740993", "9007199254740992"} {
+		env := model.Envelope{To: "ou_synthetic#owner#bot", Body: "<>&\u2028📨", Meta: map[string]any{"kind": json.Number(number), "reply_policy": map[string]any{"z": []any{nil, true, "📨"}, "a": map[string]any{}}}}
+		digest, e := SemanticDigest(env)
+		if e != nil || seen[digest] {
+			t.Fatalf("v1 JSON lexical/Unicode/nested boundary conflated: number=%s err=%v", number, e)
+		}
+		seen[digest] = true
+		env.Meta["reply_policy"] = map[string]any{"a": map[string]any{}, "z": []any{nil, true, "📨"}}
+		again, e := SemanticDigest(env)
+		if e != nil || again != digest {
+			t.Fatalf("map insertion order changed canonical v1 digest: %v", e)
+		}
+	}
+	a := Key{Sender: "ab", Owner: "c", Source: strings.Repeat("1", 32)}
+	b := a
+	b.Sender = "a"
+	b.Owner = "bc"
+	if a.HashString() == b.HashString() {
+		t.Fatal("composite key length boundaries collapsed")
+	}
+}

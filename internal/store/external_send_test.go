@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"os"
 	"path/filepath"
 	"strings"
 	"sync"
@@ -273,52 +274,70 @@ func TestExternalSendStartupQuarantinesCrashAndExactFactMayRecover(t *testing.T)
 }
 
 func TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts(t *testing.T) {
-	s := openMigrated(t, filepath.Join(t.TempDir(), "app.db"))
-	defer s.Close()
-	ctx := context.Background()
-	queued := queueExternalFixture(t, s, 1)
-	sending := queueExternalFixture(t, s, 2)
-	sent := queueExternalFixture(t, s, 3)
-	if _, ok, e := s.BeginExternalSend(ctx, sending.JobID, "inflight"); e != nil || !ok {
-		t.Fatal(e)
-	}
-	if _, ok, e := s.BeginExternalSend(ctx, sent.JobID, "accepted"); e != nil || !ok {
-		t.Fatal(e)
-	}
-	if e := s.CompleteExternalSend(ctx, sent.JobID, "accepted", "om_retained", time.Now().UnixMilli()); e != nil {
-		t.Fatal(e)
-	}
-	if e := s.EnqueueMessage(ctx, model.Message{ID: "legacy-canary", Direction: model.DirectionOut, Content: `{"text":"legacy"}`}); e != nil {
-		t.Fatal(e)
-	}
-	n, e := s.PrepareExternalSendRollback(ctx)
-	if e != nil || n != 3 {
-		t.Fatalf("rollback quarantine %d %v", n, e)
-	}
-	if _, e = s.RecoverProcessing(ctx); e != nil {
-		t.Fatal(e)
-	}
-	m, e := s.ClaimNextMessage(ctx, model.DirectionOut)
-	if e != nil || m == nil || m.ID != "legacy-canary" {
-		t.Fatalf("B job resurrected into old queue: %+v %v", m, e)
-	}
-	if e = s.AckMessage(ctx, m.ID); e != nil {
-		t.Fatal(e)
-	}
-	if m, e = s.ClaimNextMessage(ctx, model.DirectionOut); e != nil || m != nil {
-		t.Fatalf("rollback leftover job %+v %v", m, e)
-	}
-	for _, r := range []*externalsend.Record{queued, sending} {
-		got, e := s.GetExternalSendResult(ctx, r.Key)
-		if e != nil || got.State != externalsend.Unknown {
-			t.Fatalf("rollback reopened nonterminal %+v %v", got, e)
-		}
-	}
-	got, e := s.GetExternalSendResult(ctx, sent.Key)
-	if e != nil || got.State != externalsend.Sent || got.MessageID != "om_retained" {
-		t.Fatalf("rollback erased API fact %+v %v", got, e)
+	for _, mode := range []string{"method", "offline-SQL"} {
+		t.Run(mode, func(t *testing.T) {
+			s := openMigrated(t, filepath.Join(t.TempDir(), "app.db"))
+			defer s.Close()
+			ctx := context.Background()
+			queued := queueExternalFixture(t, s, 1)
+			sending := queueExternalFixture(t, s, 2)
+			sent := queueExternalFixture(t, s, 3)
+			if _, ok, e := s.BeginExternalSend(ctx, sending.JobID, "inflight"); e != nil || !ok {
+				t.Fatal(e)
+			}
+			if _, ok, e := s.BeginExternalSend(ctx, sent.JobID, "accepted"); e != nil || !ok {
+				t.Fatal(e)
+			}
+			if e := s.CompleteExternalSend(ctx, sent.JobID, "accepted", "om_retained", time.Now().UnixMilli()); e != nil {
+				t.Fatal(e)
+			}
+			if e := s.EnqueueMessage(ctx, model.Message{ID: "legacy-canary", Direction: model.DirectionOut, Content: `{"text":"legacy"}`}); e != nil {
+				t.Fatal(e)
+			}
+			var n int64
+			var e error
+			if mode == "method" {
+				n, e = s.PrepareExternalSendRollback(ctx)
+			} else {
+				script, readErr := os.ReadFile("../../docs/runbooks/sql/feishu-external-result-b-offline-rollback.sql")
+				if readErr != nil {
+					t.Fatal(readErr)
+				}
+				_, e = s.db.ExecContext(ctx, string(script))
+				if e == nil {
+					e = s.db.QueryRowContext(ctx, "SELECT count(*) FROM message WHERE error='external_result_rollback_isolated'").Scan(&n)
+				}
+			}
+			if e != nil || n != 3 {
+				t.Fatalf("rollback quarantine %d %v", n, e)
+			}
+			if _, e = s.RecoverProcessing(ctx); e != nil {
+				t.Fatal(e)
+			}
+			m, e := s.ClaimNextMessage(ctx, model.DirectionOut)
+			if e != nil || m == nil || m.ID != "legacy-canary" {
+				t.Fatalf("B job resurrected into old queue: %+v %v", m, e)
+			}
+			if e = s.AckMessage(ctx, m.ID); e != nil {
+				t.Fatal(e)
+			}
+			if m, e = s.ClaimNextMessage(ctx, model.DirectionOut); e != nil || m != nil {
+				t.Fatalf("rollback leftover job %+v %v", m, e)
+			}
+			for _, r := range []*externalsend.Record{queued, sending} {
+				got, e := s.GetExternalSendResult(ctx, r.Key)
+				if e != nil || got.State != externalsend.Unknown {
+					t.Fatalf("rollback reopened nonterminal %+v %v", got, e)
+				}
+			}
+			got, e := s.GetExternalSendResult(ctx, sent.Key)
+			if e != nil || got.State != externalsend.Sent || got.MessageID != "om_retained" {
+				t.Fatalf("rollback erased API fact %+v %v", got, e)
+			}
+		})
 	}
 }
+
 func TestExternalSendNoOpUpdateIsNotPersistenceAndExpiryIsReadOnly(t *testing.T) {
 	s := openMigrated(t, filepath.Join(t.TempDir(), "app.db"))
 	defer s.Close()
@@ -351,5 +370,52 @@ func TestExternalSendNoOpUpdateIsNotPersistenceAndExpiryIsReadOnly(t *testing.T)
 	}
 	if _, _, e := s.ReserveExternalSend(ctx, externalFixture(1), externalsend.DefaultLimits()); !errors.Is(e, externalsend.ErrExpired) {
 		t.Fatalf("expiry reopened source: %v", e)
+	}
+}
+
+func TestExternalSendCapacityLimitsAreIndependentlyEnforced(t *testing.T) {
+	for _, kind := range []string{"global", "sender", "pending"} {
+		t.Run(kind, func(t *testing.T) {
+			s := openMigrated(t, filepath.Join(t.TempDir(), "app.db"))
+			defer s.Close()
+			ctx := context.Background()
+			limits := externalsend.Limits{Total: 3, PerSender: 3, Pending: 1}
+			if kind == "global" {
+				limits = externalsend.Limits{Total: 1, PerSender: 1, Pending: 1}
+			}
+			if kind == "sender" {
+				limits.PerSender = 1
+			}
+			r, _, e := s.ReserveExternalSend(ctx, externalFixture(1), limits)
+			if e != nil {
+				t.Fatal(e)
+			}
+			if kind == "sender" {
+				in := *r
+				in.PayloadHMAC = strings.Repeat("c", 64)
+				in.Bot = "bot"
+				in.App = "app"
+				in.Tenant = "tenant"
+				in.Epoch = "epoch"
+				in.Recipient = "ou_fixture"
+				in.ChatType = "personal"
+				if e = s.CommitExternalSendMessage(ctx, in, model.Message{ID: r.JobID, Direction: model.DirectionOut, Content: `{"text":"synthetic"}`}); e != nil {
+					t.Fatal(e)
+				}
+				if _, fresh, e := s.BeginExternalSend(ctx, r.JobID, "attempt"); e != nil || !fresh {
+					t.Fatal(e)
+				}
+				if e = s.CompleteExternalSend(ctx, r.JobID, "attempt", "om_synthetic", time.Now().UnixMilli()); e != nil {
+					t.Fatal(e)
+				}
+			}
+			next := externalFixture(2)
+			if kind == "global" {
+				next.Key.Sender = "another-stable-actor"
+			}
+			if _, _, e = s.ReserveExternalSend(ctx, next, limits); !errors.Is(e, externalsend.ErrCapacity) {
+				t.Fatalf("independent %s capacity protection missing: %v", kind, e)
+			}
+		})
 	}
 }
