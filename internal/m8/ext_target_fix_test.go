@@ -113,7 +113,8 @@ func TestExternalTargetOldAndNewHelperPG(t *testing.T) {
 			var result struct {
 				SourceID string `json:"source_id"`
 			}
-			if err = json.Unmarshal(output, &result); err != nil || len(result.SourceID) != 32 {
+			lines := strings.Split(strings.TrimSpace(string(output)), "\n")
+			if err = json.Unmarshal([]byte(lines[len(lines)-1]), &result); err != nil || len(result.SourceID) != 32 {
 				t.Fatalf("invalid synthetic helper source %v %s", err, output)
 			}
 			sourceIDs = append(sourceIDs, result.SourceID)
@@ -274,6 +275,7 @@ async def main():
      assert child.returncode==0 and not stderr,('EXT_TARGET_CLI_CONFIRM',child.returncode,stdout,stderr)
      assert json.loads(stdout)['phase']=='hub_durable_queued',('EXT_TARGET_CLI_CONFIRM',stdout)
      os.environ['SH_MCP_IPC_SOCK']=sock
+     os.environ['DINGWEI_MCP_IPC_SOCK']=sock
      from sessionhelper import mcp_shim
      status=await asyncio.to_thread(mcp_shim._send_status,{'request_id':'synthetic-current'})
      assert status['phase']=='hub_durable_queued',('EXT_TARGET_MCP_CONFIRM',status)
