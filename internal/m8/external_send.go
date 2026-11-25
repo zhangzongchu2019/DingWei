@@ -199,6 +199,12 @@ func (h *Hub) handleExternalSend(ctx context.Context, c *sessionClient, env mode
 	fallback, markedFallback := env.Meta[externalSendCapability].(bool)
 	explicitFallback := typ == "" && markedFallback && !fallback
 	if (!requested || explicitFallback) && !strings.HasPrefix(typ, "external_send_") {
+		// Agent recovery is consumed by handleRecoverableOutbound even when
+		// malformed; it cannot fall through into a legacy Feishu send. A valid
+		// Agent named ou_*/oc_* must retain its identity/consent routing path.
+		if _, agentRecovery := env.Meta[outboundRecoveryKey]; agentRecovery && !requested {
+			return false
+		}
 		c.stateMu.Lock()
 		required := c.externalSendRequired
 		c.stateMu.Unlock()

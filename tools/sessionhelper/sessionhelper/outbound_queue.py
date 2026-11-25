@@ -119,7 +119,7 @@ class OutboundQueue:
     def external_target(target):
         """Only explicit Feishu addresses, never fallback from an Agent miss.
 
-        Supported: ou_/oc_ ID#owner_key[#BotName]. Other multi-part addresses,
+        Supported: ou_/oc_ ID#owner_key#BotName. Other multi-part addresses,
         malformed external IDs and bare open IDs are static refusals.
         """
         if not isinstance(target, str) or not target or len(target)>512 or any(c.isspace() for c in target):
@@ -128,9 +128,14 @@ class OutboundQueue:
             raise QueueRejected('outbound_recovery_unsupported')
         parts=target.split('#')
         if len(parts)==2 and not all(parts):raise QueueRejected('invalid_target')
+        # A dotted Agent full name is a directory lookup, even when its short
+        # name starts with ou_/oc_. This is classification, never a fallback
+        # from a failed identity or permission check.
+        if len(parts)<=2 and re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_-]{0,127}\.[A-Za-z0-9_][A-Za-z0-9_-]{0,127}',parts[0]):
+            return False
         external=parts[0].startswith(('ou_','oc_'))
         if external:
-            if (len(parts) not in (2,3) or not re.fullmatch(r'(?:ou|oc)_[A-Za-z0-9_-]+',parts[0])
+            if (len(parts)!=3 or not re.fullmatch(r'(?:ou|oc)_[A-Za-z0-9_-]+',parts[0])
                     or any(not re.fullmatch(r'[A-Za-z0-9_.-]{1,128}',part) for part in parts[1:])):
                 raise QueueRejected('invalid_external_target')
             return True
