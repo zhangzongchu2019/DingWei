@@ -109,7 +109,12 @@ class OutboundRecovery:
         # claimed by run()/step(), including after cancellation or a restart.
         if not self._external_generation_valid(generation) or self.broker.connection is not ws or self.external_source()!=source:
             return outcome
-        frame=envelope(to,body,source,dict(meta))
+        metadata=dict(meta)
+        if external is not None and external.connection is ws:
+            # A late capability response must not reopen a legacy send on a
+            # B-capable Hub. Old Hubs ignore this false transport marker.
+            metadata['external_send_receipt_v1']=False
+        frame=envelope(to,body,source,metadata)
         frame['id']=outcome['source_message_id']
         try:
             await asyncio.wait_for(ws.send(json.dumps(frame,ensure_ascii=False)),5)

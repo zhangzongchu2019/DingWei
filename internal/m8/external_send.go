@@ -194,12 +194,21 @@ func (h *Hub) handleExternalSend(ctx context.Context, c *sessionClient, env mode
 	connectionCtx := ctx
 	ctx, cancelRequest := context.WithTimeout(ctx, 3*time.Second)
 	defer cancelRequest()
-	if !requested && !strings.HasPrefix(typ, "external_send_") {
+	// Only ordinary-send transport is B-owned. Automatic replies, mirrors,
+	// producer and terminal/event frames keep their existing legacy path.
+	fallback, markedFallback := env.Meta[externalSendCapability].(bool)
+	explicitFallback := typ == "" && markedFallback && !fallback
+	if (!requested || explicitFallback) && !strings.HasPrefix(typ, "external_send_") {
 		c.stateMu.Lock()
 		required := c.externalSendRequired
 		c.stateMu.Unlock()
-		if required && externalSendTarget(env.To, c.keyID) {
-			return true
+		if required && (explicitFallback || metaBool(env.Meta, ipcBodyAMRMetaKey)) {
+			// Match the legacy router's parser, not only B's narrower valid
+			// address grammar: trim/Unicode aliases must not reopen its queue.
+			target, err := parseAddress(env.To)
+			if err == nil && (target.Kind == addressFeishu || isAddressableFeishuID(target.SessionName)) {
+				return true
+			}
 		} // Never fall back after this connection requested the supported protocol.
 		return false
 	}
