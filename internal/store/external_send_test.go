@@ -1,0 +1,273 @@
+package store
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"path/filepath"
+	"strings"
+	"sync"
+	"testing"
+	"time"
+
+	"github.com/zhangzongchu2019/dingwei/internal/externalsend"
+	"github.com/zhangzongchu2019/dingwei/internal/model"
+)
+
+func externalFixture(n int) externalsend.Record {
+	return externalsend.Record{Key: externalsend.Key{Sender: "stable-agent", Owner: "owner", Source: fmt.Sprintf("%032x", n)}, RequestDigest: strings.Repeat("a", 64), SemanticDigest: strings.Repeat("b", 64), CredentialHash: "credential-hash", KeyVersion: 1}
+}
+func queueExternalFixture(t *testing.T, s *SQLite, n int) *externalsend.Record {
+	t.Helper()
+	r, f, e := s.ReserveExternalSend(context.Background(), externalFixture(n), externalsend.DefaultLimits())
+	if e != nil || !f {
+		t.Fatalf("reserve: %+v %v %v", r, f, e)
+	}
+	in := *r
+	in.PayloadHMAC = strings.Repeat("c", 64)
+	in.Bot = "bot"
+	in.App = "app"
+	in.Tenant = "tenant"
+	in.Epoch = "epoch"
+	in.Recipient = "ou_fixture"
+	in.ChatType = "personal"
+	e = s.CommitExternalSendMessage(context.Background(), in, model.Message{ID: r.JobID, Direction: model.DirectionOut, ChatEntityID: "bot:personal:ou_fixture", BotChannelID: "bot", ChatType: model.ChatPersonal, Content: `{"text":"fixture"}`})
+	if e != nil {
+		t.Fatal(e)
+	}
+	return r
+}
+func TestExternalSendConcurrentDurableReservationAndActorKey(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "app.db")
+	a := openMigrated(t, path)
+	defer a.Close()
+	b, e := OpenSQLite(path)
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer b.Close()
+	var wg sync.WaitGroup
+	var mu sync.Mutex
+	fresh := 0
+	var job string
+	for i := 0; i < 12; i++ {
+		wg.Add(1)
+		go func(i int) {
+			defer wg.Done()
+			s := a
+			if i%2 == 1 {
+				s = b
+			}
+			r, f, e := s.ReserveExternalSend(context.Background(), externalFixture(1), externalsend.DefaultLimits())
+			if e != nil {
+				t.Error(e)
+				return
+			}
+			mu.Lock()
+			defer mu.Unlock()
+			if f {
+				fresh++
+			}
+			if job != "" && job != r.JobID {
+				t.Error("same K changed physical job")
+			}
+			job = r.JobID
+		}(i)
+	}
+	wg.Wait()
+	if fresh != 1 {
+		t.Fatalf("atomic reservation fresh=%d want1", fresh)
+	}
+	in := externalFixture(1)
+	in.SemanticDigest = strings.Repeat("d", 64)
+	if _, _, e = a.ReserveExternalSend(context.Background(), in, externalsend.DefaultLimits()); !errors.Is(e, externalsend.ErrConflict) {
+		t.Fatalf("client digest cannot hide changed semantic body: %v", e)
+	}
+	in = externalFixture(1)
+	in.Key.Sender = "other-stable-agent"
+	other, f, e := a.ReserveExternalSend(context.Background(), in, externalsend.DefaultLimits())
+	if e != nil || !f || other.JobID == job {
+		t.Fatalf("cross actor source collision: %+v %v %v", other, f, e)
+	}
+}
+func TestExternalSendAtomicQueueRollbackAndOnePhysicalAttempt(t *testing.T) {
+	s := openMigrated(t, filepath.Join(t.TempDir(), "app.db"))
+	defer s.Close()
+	ctx := context.Background()
+	r := queueExternalFixture(t, s, 1)
+	r1, first, e := s.BeginExternalSend(ctx, r.JobID, "attempt-a")
+	if e != nil || !first || r1.State != externalsend.Sending {
+		t.Fatalf("first attempt %+v %v %v", r1, first, e)
+	}
+	_, again, e := s.BeginExternalSend(ctx, r.JobID, "attempt-b")
+	if e != nil || again {
+		t.Fatalf("sending must fence second API attempt: %v %v", again, e)
+	}
+	if e = s.CompleteExternalSend(ctx, r.JobID, "attempt-b", "om_wrong", time.Now().UnixMilli()); !errors.Is(e, externalsend.ErrState) {
+		t.Fatal("wrong attempt settled", e)
+	}
+	if e = s.CompleteExternalSend(ctx, r.JobID, "attempt-a", "", time.Now().UnixMilli()); !errors.Is(e, externalsend.ErrState) {
+		t.Fatal("empty API ID confirmed", e)
+	}
+	if e = s.CompleteExternalSend(ctx, r.JobID, "attempt-a", "om_api_accepted", time.Now().UnixMilli()); e != nil {
+		t.Fatal(e)
+	}
+	// A failed queue ACK, FailMessage or startup recovery is not another license.
+	if e = s.FailMessage(ctx, r.JobID, "fixture"); e != nil {
+		t.Fatal(e)
+	}
+	if _, e = s.RecoverProcessing(ctx); e != nil {
+		t.Fatal(e)
+	}
+	_, again, e = s.BeginExternalSend(ctx, r.JobID, "attempt-after-recovery")
+	if e != nil || again {
+		t.Fatalf("queue retry bypassed durable fence: %v %v", again, e)
+	}
+	if e = s.MarkExternalSendUnknown(ctx, r.JobID, "attempt-a"); e != nil {
+		t.Fatal(e)
+	}
+	got, e := s.GetExternalSendResult(ctx, r.Key)
+	if e != nil || got.State != externalsend.Sent || got.MessageID != "om_api_accepted" {
+		t.Fatalf("terminal fact demoted %+v %v", got, e)
+	}
+	if e = s.CompleteExternalSend(ctx, r.JobID, "attempt-a", "om_changed", time.Now().UnixMilli()); !errors.Is(e, externalsend.ErrConflict) {
+		t.Fatal("settled ID changed", e)
+	}
+}
+func TestExternalSendQueueAdmissionFailureLeavesNoQueuedResult(t *testing.T) {
+	s := openMigrated(t, filepath.Join(t.TempDir(), "app.db"))
+	defer s.Close()
+	ctx := context.Background()
+	r, _, e := s.ReserveExternalSend(ctx, externalFixture(1), externalsend.DefaultLimits())
+	if e != nil {
+		t.Fatal(e)
+	}
+	// Existing global message ID simulates a queue-side constraint failure.
+	if e = s.EnqueueMessage(ctx, model.Message{ID: r.JobID, Direction: model.DirectionOut, Content: `{"text":"old"}`}); e != nil {
+		t.Fatal(e)
+	}
+	in := *r
+	in.PayloadHMAC = strings.Repeat("c", 64)
+	in.Bot = "bot"
+	in.App = "app"
+	in.Tenant = "tenant"
+	in.Epoch = "epoch"
+	in.Recipient = "ou_fixture"
+	e = s.CommitExternalSendMessage(ctx, in, model.Message{ID: r.JobID, Direction: model.DirectionOut, Content: `{"text":"new"}`})
+	if e == nil {
+		t.Fatal("queue conflict silently accepted")
+	}
+	got, e := s.GetExternalSendResult(ctx, r.Key)
+	if e != nil || got.State != externalsend.Preparing {
+		t.Fatalf("non-atomic queued result %+v %v", got, e)
+	}
+}
+func TestExternalSendUnknownSurvivesRestartAndPermanentTombstone(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "app.db")
+	s := openMigrated(t, path)
+	ctx := context.Background()
+	r := queueExternalFixture(t, s, 1)
+	if _, ok, e := s.BeginExternalSend(ctx, r.JobID, "attempt"); e != nil || !ok {
+		t.Fatal(e)
+	}
+	if e := s.MarkExternalSendUnknown(ctx, r.JobID, "attempt"); e != nil {
+		t.Fatal(e)
+	}
+	// Once quarantined, a 30-day sweep may remove detail but never anti-replay.
+	if _, e := s.db.ExecContext(ctx, "UPDATE message SET status='dead' WHERE id=?", r.JobID); e != nil {
+		t.Fatal(e)
+	}
+	n, e := s.ExpireExternalSendResults(ctx, time.Now().Add(31*24*time.Hour))
+	if e != nil || n != 1 {
+		t.Fatalf("expire %d %v", n, e)
+	}
+	s.Close()
+	s, e = OpenSQLite(path)
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer s.Close()
+	if _, e = s.GetExternalSendResult(ctx, r.Key); !errors.Is(e, externalsend.ErrExpired) {
+		t.Fatalf("tombstone query %v", e)
+	}
+	if _, _, e = s.ReserveExternalSend(ctx, externalFixture(1), externalsend.DefaultLimits()); !errors.Is(e, externalsend.ErrExpired) {
+		t.Fatalf("expired source can replay: %v", e)
+	}
+	var columns int
+	rows, e := s.db.Query("PRAGMA table_info(external_send_tombstone)")
+	if e != nil {
+		t.Fatal(e)
+	}
+	for rows.Next() {
+		columns++
+	}
+	rows.Close()
+	if columns != 2 {
+		t.Fatalf("tombstone retains more than digest/state: columns=%d", columns)
+	}
+}
+func TestExternalSendCapacityPreservesOldAndFULLCommit(t *testing.T) {
+	s := openMigrated(t, filepath.Join(t.TempDir(), "app.db"))
+	defer s.Close()
+	ctx := context.Background()
+	limits := externalsend.Limits{Total: 1, PerSender: 1, Pending: 1}
+	old, f, e := s.ReserveExternalSend(ctx, externalFixture(1), limits)
+	if e != nil || !f {
+		t.Fatal(e)
+	}
+	if _, _, e = s.ReserveExternalSend(ctx, externalFixture(2), limits); !errors.Is(e, externalsend.ErrCapacity) {
+		t.Fatalf("capacity %v", e)
+	}
+	r, f, e := s.ReserveExternalSend(ctx, externalFixture(1), limits)
+	if e != nil || f || r.JobID != old.JobID {
+		t.Fatal("capacity hid prior intent", e)
+	}
+	tx, closeConn, e := s.externalSendTx(ctx)
+	if e != nil {
+		t.Fatal(e)
+	}
+	var mode int
+	if e = tx.QueryRowContext(ctx, "PRAGMA synchronous").Scan(&mode); e != nil {
+		t.Fatal(e)
+	}
+	tx.Rollback()
+	closeConn()
+	if mode != 2 {
+		t.Fatalf("B result transaction synchronous=%d wantFULL(2)", mode)
+	}
+}
+func TestExternalSendStartupQuarantinesCrashAndExactFactMayRecover(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "app.db")
+	s := openMigrated(t, path)
+	ctx := context.Background()
+	r := queueExternalFixture(t, s, 1)
+	if _, ok, e := s.BeginExternalSend(ctx, r.JobID, "attempt"); e != nil || !ok {
+		t.Fatal(e)
+	}
+	s.Close()
+	s, e := OpenSQLite(path)
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer s.Close()
+	n, e := s.RecoverExternalSendAttempts(ctx)
+	if e != nil || n != 1 {
+		t.Fatalf("recover %d %v", n, e)
+	}
+	var state string
+	if e = s.db.QueryRow("SELECT status FROM message WHERE id=?", r.JobID).Scan(&state); e != nil || state != "dead" {
+		t.Fatalf("crashed job not quarantined: %s %v", state, e)
+	}
+	if _, ok, e := s.BeginExternalSend(ctx, r.JobID, "new"); e != nil || ok {
+		t.Fatal("restart licensed replay", e)
+	}
+	// Only a matching, already retained API fact may promote unknown. This method
+	// never invokes a gateway and will be called behind FR1 exact scope checks.
+	if e = s.CompleteExternalSend(ctx, r.JobID, "attempt", "om_retained_pg_fact", time.Now().UnixMilli()); e != nil {
+		t.Fatal(e)
+	}
+	got, e := s.GetExternalSendResult(ctx, r.Key)
+	if e != nil || got.State != externalsend.Sent {
+		t.Fatalf("exact fact recovery %+v %v", got, e)
+	}
+}
