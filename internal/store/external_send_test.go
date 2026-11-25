@@ -271,3 +271,85 @@ func TestExternalSendStartupQuarantinesCrashAndExactFactMayRecover(t *testing.T)
 		t.Fatalf("exact fact recovery %+v %v", got, e)
 	}
 }
+
+func TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts(t *testing.T) {
+	s := openMigrated(t, filepath.Join(t.TempDir(), "app.db"))
+	defer s.Close()
+	ctx := context.Background()
+	queued := queueExternalFixture(t, s, 1)
+	sending := queueExternalFixture(t, s, 2)
+	sent := queueExternalFixture(t, s, 3)
+	if _, ok, e := s.BeginExternalSend(ctx, sending.JobID, "inflight"); e != nil || !ok {
+		t.Fatal(e)
+	}
+	if _, ok, e := s.BeginExternalSend(ctx, sent.JobID, "accepted"); e != nil || !ok {
+		t.Fatal(e)
+	}
+	if e := s.CompleteExternalSend(ctx, sent.JobID, "accepted", "om_retained", time.Now().UnixMilli()); e != nil {
+		t.Fatal(e)
+	}
+	if e := s.EnqueueMessage(ctx, model.Message{ID: "legacy-canary", Direction: model.DirectionOut, Content: `{"text":"legacy"}`}); e != nil {
+		t.Fatal(e)
+	}
+	n, e := s.PrepareExternalSendRollback(ctx)
+	if e != nil || n != 3 {
+		t.Fatalf("rollback quarantine %d %v", n, e)
+	}
+	if _, e = s.RecoverProcessing(ctx); e != nil {
+		t.Fatal(e)
+	}
+	m, e := s.ClaimNextMessage(ctx, model.DirectionOut)
+	if e != nil || m == nil || m.ID != "legacy-canary" {
+		t.Fatalf("B job resurrected into old queue: %+v %v", m, e)
+	}
+	if e = s.AckMessage(ctx, m.ID); e != nil {
+		t.Fatal(e)
+	}
+	if m, e = s.ClaimNextMessage(ctx, model.DirectionOut); e != nil || m != nil {
+		t.Fatalf("rollback leftover job %+v %v", m, e)
+	}
+	for _, r := range []*externalsend.Record{queued, sending} {
+		got, e := s.GetExternalSendResult(ctx, r.Key)
+		if e != nil || got.State != externalsend.Unknown {
+			t.Fatalf("rollback reopened nonterminal %+v %v", got, e)
+		}
+	}
+	got, e := s.GetExternalSendResult(ctx, sent.Key)
+	if e != nil || got.State != externalsend.Sent || got.MessageID != "om_retained" {
+		t.Fatalf("rollback erased API fact %+v %v", got, e)
+	}
+}
+func TestExternalSendNoOpUpdateIsNotPersistenceAndExpiryIsReadOnly(t *testing.T) {
+	s := openMigrated(t, filepath.Join(t.TempDir(), "app.db"))
+	defer s.Close()
+	ctx := context.Background()
+	r := queueExternalFixture(t, s, 1)
+	if _, ok, e := s.BeginExternalSend(ctx, r.JobID, "attempt"); e != nil || !ok {
+		t.Fatal(e)
+	}
+	if _, e := s.db.ExecContext(ctx, `CREATE TRIGGER injected_no_result BEFORE UPDATE OF external_message_id ON external_send_result BEGIN SELECT RAISE(IGNORE); END`); e != nil {
+		t.Fatal(e)
+	}
+	if e := s.CompleteExternalSend(ctx, r.JobID, "attempt", "om_unstored", time.Now().UnixMilli()); !errors.Is(e, externalsend.ErrState) {
+		t.Fatalf("no-op write reported persisted: %v", e)
+	}
+	if _, e := s.db.ExecContext(ctx, `DROP TRIGGER injected_no_result`); e != nil {
+		t.Fatal(e)
+	}
+	if e := s.CompleteExternalSend(ctx, r.JobID, "attempt", "om_stored", time.Now().UnixMilli()); e != nil {
+		t.Fatal(e)
+	}
+	if _, e := s.db.ExecContext(ctx, `UPDATE external_send_result SET updated_ms=0 WHERE job_id=?`, r.JobID); e != nil {
+		t.Fatal(e)
+	}
+	if _, e := s.GetExternalSendResult(ctx, r.Key); !errors.Is(e, externalsend.ErrExpired) {
+		t.Fatalf("expired detail disclosed: %v", e)
+	}
+	var count int
+	if e := s.db.QueryRow(`SELECT count(*) FROM external_send_result WHERE job_id=?`, r.JobID).Scan(&count); e != nil || count != 1 {
+		t.Fatal("query performed expiry write", e)
+	}
+	if _, _, e := s.ReserveExternalSend(ctx, externalFixture(1), externalsend.DefaultLimits()); !errors.Is(e, externalsend.ErrExpired) {
+		t.Fatalf("expiry reopened source: %v", e)
+	}
+}
