@@ -13,6 +13,17 @@ from sessionhelper.outbound_recovery import OutboundRecovery
 from sessionhelper.send_dingwei import checked_outcome
 
 
+try:
+    from _home_isolation import HomeIsolation
+except ImportError:
+    from tests._home_isolation import HomeIsolation
+_HOME = HomeIsolation()
+def setUpModule():
+    _HOME.start()
+def tearDownModule():
+    _HOME.finish()
+
+
 class ExternalResultTest(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
