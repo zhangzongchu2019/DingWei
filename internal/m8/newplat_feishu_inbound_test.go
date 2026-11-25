@@ -47,7 +47,7 @@ func TestNewPlatformFeishuInboundSelectorAndDefaultUseIdentityBucket(t *testing.
 		if err != nil || res.Reply != "" {
 			t.Fatalf("dispatch %q: reply=%q err=%v", tc.text, res.Reply, err)
 		}
-		got := e.readEnvUntil(conn, 2*time.Second, func(env model.Envelope) bool { return env.Body == tc.want })
+		got := e.readEnvUntil(conn, 2*time.Second, func(env model.Envelope) bool { return env.Body == expectedFeishuReturnBody(env.From, tc.want) })
 		if got == nil {
 			t.Fatalf("%q was not delivered", tc.want)
 		}
@@ -173,10 +173,10 @@ func TestNewPlatformFeishuDefaultCountsOnlySenderOwnedSessions(t *testing.T) {
 	if err != nil || res.Reply != "" {
 		t.Fatalf("default with foreign online Agent: %+v err=%v", res, err)
 	}
-	if got := e.readEnvUntil(own, envelopeReadTimeout, func(env model.Envelope) bool { return env.Body == "owned-only" }); got == nil {
+	if got := e.readEnvUntil(own, envelopeReadTimeout, func(env model.Envelope) bool { return env.Body == expectedFeishuReturnBody(env.From, "owned-only") }); got == nil {
 		t.Fatal("sender's unique Agent did not receive default message")
 	}
-	if leaked := e.readEnvUntil(other, 250*time.Millisecond, func(env model.Envelope) bool { return env.Body == "owned-only" }); leaked != nil {
+	if leaked := e.readEnvUntil(other, 250*time.Millisecond, func(env model.Envelope) bool { return env.Body == expectedFeishuReturnBody(env.From, "owned-only") }); leaked != nil {
 		t.Fatalf("default message leaked across owner: %+v", leaked)
 	}
 }
@@ -261,7 +261,7 @@ func TestNewPlatformFeishuMemberMentionDeliversWithinGroup(t *testing.T) {
 		if err != nil || res.Reply != "" {
 			t.Fatalf("same-group member dispatch %q: %+v err=%v", tc.selector, res, err)
 		}
-		got := e.readEnvUntil(targetConn, envelopeReadTimeout, func(env model.Envelope) bool { return env.Body == tc.body })
+		got := e.readEnvUntil(targetConn, envelopeReadTimeout, func(env model.Envelope) bool { return env.Body == expectedFeishuReturnBody(env.From, tc.body) })
 		if got == nil || got.To != sessionAddress("kimi", AgentKeyID("lbl")) {
 			t.Fatalf("same-group member delivery %q: %+v", tc.selector, got)
 		}

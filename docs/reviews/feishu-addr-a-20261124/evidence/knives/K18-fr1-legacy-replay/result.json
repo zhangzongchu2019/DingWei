@@ -1,0 +1,11 @@
+{
+  "id": "K18-fr1-legacy-replay",
+  "source_file": "internal/m8/feishu_reply_route.go",
+  "replacement_count": 1,
+  "rc": 1,
+  "test": "TestFeishuReturnFR1CanonicalAndLegacy/legacy",
+  "red_marker": "FRA-003 initial",
+  "business_red": true,
+  "seconds": 21.459853649139404,
+  "mutated_sha256": "60d43140d8243cbe3105340a158cbbf7490e9330d7488a27c777adca4dfa13b1"
+}

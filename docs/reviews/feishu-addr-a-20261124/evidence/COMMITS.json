@@ -1,0 +1,30 @@
+[
+  {
+    "commit": "5645585e586875befc2485f395b4b87d4143065f",
+    "parents": [
+      "434e151837100ff262ccfa994677940f6bafb2da"
+    ],
+    "subject": "spec: define Hub-visible Feishu return address and AMR literal boundaries"
+  },
+  {
+    "commit": "948a7d50c129599048c36207b510f599d986d3c0",
+    "parents": [
+      "5645585e586875befc2485f395b4b87d4143065f"
+    ],
+    "subject": "fix(hub): expose trusted Feishu return address and preserve literal mentions"
+  },
+  {
+    "commit": "819c902d45bce148988b65f66003d2c0424ffa31",
+    "parents": [
+      "948a7d50c129599048c36207b510f599d986d3c0"
+    ],
+    "subject": "test(hub): cover visible Feishu addresses and frozen FR1 replay bodies"
+  },
+  {
+    "commit": "16622d1cf2263b7df9cab225e8f05b2224fc4cc7",
+    "parents": [
+      "819c902d45bce148988b65f66003d2c0424ffa31"
+    ],
+    "subject": "test(hub): preserve R10 compatibility assertions with visible private addresses"
+  }
+]

@@ -66,7 +66,11 @@ func TestR10DisabledLegacyCompatibility(t *testing.T) {
 			row := reading{Case: tc.name, Result: res}
 			if (res.Matched && res.Reply == "") || tc.name == "command" {
 				env := e.readEnvUntil(conn, 2*time.Second, func(env model.Envelope) bool {
-					return env.Body == tc.want || metaString(env.Meta, "type") == "mirror_control"
+					want := tc.want
+					if !tc.group && tc.want != "" {
+						want = expectedFeishuReturnBody(env.From, tc.want)
+					}
+					return env.Body == want || metaString(env.Meta, "type") == "mirror_control"
 				})
 				if env == nil {
 					t.Fatal("OFF_EXPECTED_LEGACY_DELIVERY_MISSING", tc.name, res)

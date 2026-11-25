@@ -1,0 +1,114 @@
+{
+  "base": "434e151837100ff262ccfa994677940f6bafb2da",
+  "tested_source": "16622d1cf2263b7df9cab225e8f05b2224fc4cc7",
+  "uid": "1001",
+  "files": [
+    {
+      "path": "internal/feishureply/pg.go",
+      "sha256": "701492df435ea8103c73256f22025107d825be2511821ff9b4e1206b4c035b15",
+      "blob": "d5dff36088395186e9efecd149f93f056778a75d"
+    },
+    {
+      "path": "internal/feishureply/types.go",
+      "sha256": "f6f0c843477371ae5da642df5874cb49f2689f4219d28fcd75475a79db01973e",
+      "blob": "44559348496d7615167a58856cdcea24d464e3eb"
+    },
+    {
+      "path": "internal/m8/amr.go",
+      "sha256": "6e5c706d1b0a6ae3c9a12a8ba51578cbc339228cdd04711aa54c32e71d0694c8",
+      "blob": "75d451c8510b188b4992d03f349939992ab9e5aa"
+    },
+    {
+      "path": "internal/m8/feishu_reply_route.go",
+      "sha256": "4b01d49737251feac6419566c745db860295dbf0c33a69716d7e4ecf78e2f957",
+      "blob": "bef7198fd844bac76eefa2038eed04b4f28b7bcb"
+    },
+    {
+      "path": "internal/m8/feishu_reply_route_test.go",
+      "sha256": "d29594a27f3e501f0b4d3af0d0a46e076a2d8028f396268143b4373cf516f0e6",
+      "blob": "1aee65a950adf53b5b7c8481a1b72a8eb8ad89c7"
+    },
+    {
+      "path": "internal/m8/feishu_return_address.go",
+      "sha256": "38a944a3eec6e75b1e022ec8ea612b96959a93fbeda55cbafc738e0890be8ba5",
+      "blob": "bac2eaa1c6c69c4d9b239c8bd5cd8a564bd40222"
+    },
+    {
+      "path": "internal/m8/feishu_return_address_test.go",
+      "sha256": "af6e2439be2ff0305b1fe71fa64e47dc2de511217c89c3d2e79aabf8323affe3",
+      "blob": "81b022cba52e863a546fc9ea4267ab9936dda560"
+    },
+    {
+      "path": "internal/m8/feishu_sticky.go",
+      "sha256": "690c9c0925d1aeb2d424a37f011fc0a870eea1896a6b60ae0b82a094a97f8111",
+      "blob": "b5a3b42facfd7c612e1a59f455ac5c6928d62c0d"
+    },
+    {
+      "path": "internal/m8/feishu_sticky_lane_test.go",
+      "sha256": "6f8235d8835b0c440582c33b84105048564b4dc9abd96febc9af4ece07ac727e",
+      "blob": "8af219157a9af2ffa578eb7a4bb58b03cff4746f"
+    },
+    {
+      "path": "internal/m8/feishu_sticky_test.go",
+      "sha256": "394ea68b718eada1f1ad1d090e503d0d480a8e86f6c69cd7f385c98f88a7e3d6",
+      "blob": "3fc5283a6bc46f2a26fb1f82fb870637d63cae7e"
+    },
+    {
+      "path": "internal/m8/hub.go",
+      "sha256": "e5a44f185e2269a0cd38ee5968283890db036c135d969b4906b3a9189ffd33d0",
+      "blob": "018329da1d8a7bd63338c4dc4e2a43f6c768c4a2"
+    },
+    {
+      "path": "internal/m8/newplat_feishu_inbound_test.go",
+      "sha256": "8885f70d27a236317795fc1d17b4ce8a9650f800e50dfad9171487aa4784f48e",
+      "blob": "e3065c8bd941dff1a9f2e3ea9d6a55a6a11d1bd8"
+    },
+    {
+      "path": "internal/m8/r10_disabled_compatibility_test.go",
+      "sha256": "07a44e4b930ae7d85521af9f780451d4ebb23e62b4bf5499d937ea4ace7d12b2",
+      "blob": "a259823bb4cb175b85b7a6d553c9468ebd70cb56"
+    },
+    {
+      "path": "internal/m8/r14_disabled_compatibility_test.go",
+      "sha256": "98cd18cbfa71039e22bcaa71f48f8dd408212022e7da468702dd80d7f2441906",
+      "blob": "e4b577292c4ce41b6a8ee1577e96f529e9dfd5b2"
+    },
+    {
+      "path": "openspec/changes/feishu-visible-return-address-a/context.md",
+      "sha256": "c54dbaab2f7ff66a471164f3ed1e03e63934eb349574744da8b3aa87f820644e",
+      "blob": "55c63244e7a689fc364e279b171f308a5cdb2f21"
+    },
+    {
+      "path": "openspec/changes/feishu-visible-return-address-a/design.md",
+      "sha256": "e48571a7b3c01055c82dc66476af3fcae4ed56ea8886597c956ecc7d9ac170dd",
+      "blob": "d7d43c85c5f7f783394bb555b8dc0fde602cf7c1"
+    },
+    {
+      "path": "openspec/changes/feishu-visible-return-address-a/proposal.md",
+      "sha256": "f23972af549e45d48d16f8c261f75893738d5b0d50d272833e3867d0eb48177a",
+      "blob": "7c010495b0330caeab3e6231683e9da3e574b31e"
+    },
+    {
+      "path": "openspec/changes/feishu-visible-return-address-a/specs/feishu-return-address/spec.md",
+      "sha256": "05957f402e28a02bf30c0d2a414a3570a786cccaf4c334c14c5f5a688c0f0b6b",
+      "blob": "2e6049ef1d961a1bc5ff8ff64d00adff28d85695"
+    },
+    {
+      "path": "openspec/changes/feishu-visible-return-address-a/tasks.md",
+      "sha256": "dd3b9acb60b59694f383fb9440e451b9c0a2e76ab68fac719077c50ce9ac802a",
+      "blob": "d84c1f699431d84a01ce68c7e69b66d697e5be84"
+    },
+    {
+      "path": "openspec/specs/feishu-return-address/context.md",
+      "sha256": "0ee24a6895d4570c79ea05f62a389e1b4745907836281aa5876d37faa0255396",
+      "blob": "83017d5fc108526aaa79b6afb8943b76b6ded735"
+    },
+    {
+      "path": "openspec/specs/feishu-return-address/spec.md",
+      "sha256": "59a9a857ca8fc2a1ca78a8577160fbb7fd3a5b2ca688e958fd990fc12b8994da",
+      "blob": "f011c6063c277258beeb09c893387cb93b778f22"
+    }
+  ],
+  "helper_delta": [],
+  "version_delta": []
+}

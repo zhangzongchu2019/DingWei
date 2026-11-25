@@ -1,0 +1,11 @@
+{
+  "id": "K01-visible-hook",
+  "source_file": "internal/m8/feishu_return_address.go",
+  "replacement_count": 1,
+  "rc": 1,
+  "test": "TestFeishuReturnDispatchPaths",
+  "red_marker": "FRA-001",
+  "business_red": true,
+  "seconds": 21.732683181762695,
+  "mutated_sha256": "283fa85fccf4f02550e711766a73c67c40bded13799e04818cb21d24af9b781b"
+}

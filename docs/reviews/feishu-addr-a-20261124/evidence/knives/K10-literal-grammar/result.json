@@ -1,0 +1,11 @@
+{
+  "id": "K10-literal-grammar",
+  "source_file": "internal/m8/feishu_return_address.go",
+  "replacement_count": 1,
+  "rc": 1,
+  "test": "TestFeishuReturnLiteralSyntax",
+  "red_marker": "FRA-002",
+  "business_red": true,
+  "seconds": 21.726971864700317,
+  "mutated_sha256": "d301103f783b8cac9e1261ab6d5e2bd06964c126e70ad3dc76ef15a2eedd7bb1"
+}

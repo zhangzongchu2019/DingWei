@@ -1,0 +1,11 @@
+{
+  "id": "K11-header-once",
+  "source_file": "internal/m8/feishu_return_address.go",
+  "replacement_count": 1,
+  "rc": 1,
+  "test": "TestFeishuReturnAddressTrustedBody",
+  "red_marker": "FRA-001 address header duplicated",
+  "business_red": true,
+  "seconds": 21.642905712127686,
+  "mutated_sha256": "339d1bc8763c1e6af4dd60baf8b3665a753a134343057c6874c1b3e73fc6cf2e"
+}

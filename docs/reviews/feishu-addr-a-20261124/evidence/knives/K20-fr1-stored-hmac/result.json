@@ -1,0 +1,11 @@
+{
+  "id": "K20-fr1-stored-hmac",
+  "source_file": "internal/m8/feishu_reply_route.go",
+  "replacement_count": 1,
+  "rc": 1,
+  "test": "TestFeishuReturnFR1CanonicalAndLegacy",
+  "red_marker": "FRA-003 tampered HMAC accepted",
+  "business_red": true,
+  "seconds": 22.38800358772278,
+  "mutated_sha256": "fcdcacb05175d6d3bd0435b96a6d114e43eac0c22c657241c7f82766e7a0890b"
+}

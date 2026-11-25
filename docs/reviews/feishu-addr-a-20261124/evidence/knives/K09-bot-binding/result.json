@@ -1,0 +1,11 @@
+{
+  "id": "K09-bot-binding",
+  "source_file": "internal/m8/feishu_return_address.go",
+  "replacement_count": 1,
+  "rc": 1,
+  "test": "TestFeishuReturnAddressTrustedBody/spoofed-bot",
+  "red_marker": "FRA-002",
+  "business_red": true,
+  "seconds": 21.815120697021484,
+  "mutated_sha256": "eeddef46c756d52cc1a0f55bb5287fb114dc4cd7baae18a765c89d9d387534f2"
+}

@@ -1,0 +1,9 @@
+command=['id']
+uid=1001(dev) gid=1001(dev) groups=1001(dev)
+command=['go', 'version']
+go version go1.22.2 linux/amd64
+command=['python3', '--version']
+Python 3.12.3
+command=['sh', '-c', 'command -v go; command -v python3']
+/usr/bin/go
+/tmp/coder-0232-locked-venv/bin/python3

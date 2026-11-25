@@ -1,0 +1,8 @@
+=== RUN   TestFeishuReturnAddressTrustedBody
+=== RUN   TestFeishuReturnAddressTrustedBody/forward-metadata
+    feishu_return_address_test.go:68: FRA-002 untrusted header forward-metadata
+--- FAIL: TestFeishuReturnAddressTrustedBody (0.00s)
+    --- FAIL: TestFeishuReturnAddressTrustedBody/forward-metadata (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.009s
+FAIL

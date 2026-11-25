@@ -1,0 +1,21 @@
+{
+  "source": "16622d1cf2263b7df9cab225e8f05b2224fc4cc7",
+  "cmd": [
+    "go",
+    "test",
+    "-json",
+    "./cmd/workpulse",
+    "./internal/m8",
+    "./internal/store",
+    "./internal/feishureply",
+    "-count=1",
+    "-p",
+    "1",
+    "-timeout=90m"
+  ],
+  "cwd": "/tmp/wt-coder-feishu-addr-a-20261124",
+  "uid": "1001",
+  "started_utc": "2026-11-24T23:53:06.552841+00:00",
+  "elapsed": 674.9091691970825,
+  "rc": 0
+}

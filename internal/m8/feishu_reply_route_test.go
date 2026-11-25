@@ -58,7 +58,7 @@ func (j *fr1HubJournal) Lookup(_ context.Context, s feishureply.Scope, parent st
 func (j *fr1HubJournal) Decide(_ context.Context, o feishureply.Operation) (feishureply.Operation, error) {
 	j.mu.Lock()
 	defer j.mu.Unlock()
-	o.ID = feishureply.Digest(o.InboundID)
+	o.ID = feishureply.OperationID(o.Scope, o.InboundID)
 	if old, ok := j.ops[o.ID]; ok {
 		if !old.EqualRequest(o) {
 			return old, feishureply.ErrConflict
@@ -127,7 +127,7 @@ func TestFR1HubRoutingAndBoundaries(t *testing.T) {
 		if e != nil || !handled || res.Reply != "" {
 			t.Fatalf("hit %v %v %v", res, handled, e)
 		}
-		o, _ := j.GetOperation(r.ctx, feishureply.Digest(m.ID))
+		o, _ := j.GetOperation(r.ctx, feishureply.OperationID(j.mapping.Scope, m.ID))
 		d, e := r.repo.GetFR1Delivery(r.ctx, o.ID)
 		if e != nil || d == nil || d.SessionName != "opus50ts" {
 			t.Fatalf("wrong original target %v %v", d, e)
@@ -140,7 +140,7 @@ func TestFR1HubRoutingAndBoundaries(t *testing.T) {
 			t.Fatal("FR1-003 reply lost canonical source context")
 		}
 
-		got := r.readEnvUntil(r.peers["opus50ts"], time.Second, func(e model.Envelope) bool { return e.Body == "reply-content" })
+		got := r.readEnvUntil(r.peers["opus50ts"], time.Second, func(e model.Envelope) bool { return e.Body == expectedFeishuReturnBody(e.From, "reply-content") })
 		if got == nil {
 			t.Fatal("FR1-007 no physical reply")
 		}
@@ -187,7 +187,7 @@ func TestFR1HubRoutingAndBoundaries(t *testing.T) {
 		m := fr1Inbound(r, "selector", "#Beta explicit")
 		m.FeishuReply.ParentID = "missing"
 		res, handled, e := r.hub.dispatchSelector(r.ctx, m, "#Beta explicit")
-		if e != nil || !handled || res.Reply != "" || r.repo.count() != 1 || r.repo.last().Body != "explicit" {
+		if e != nil || !handled || res.Reply != "" || r.repo.count() != 1 || r.repo.last().Body != expectedFeishuReturnBody(r.repo.last().From, "explicit") {
 			t.Fatalf("selector lost: %v %v count=%d", res, e, r.repo.count())
 		}
 	})
@@ -238,7 +238,7 @@ func TestFR1HubRoutingAndBoundaries(t *testing.T) {
 		r.repo.failRoute = true
 		m := fr1Inbound(r, "sqlfail", "once")
 		res, _, _ := r.hub.dispatchFeishuReply(r.ctx, m, "once")
-		o, _ := j.GetOperation(r.ctx, feishureply.Digest(m.ID))
+		o, _ := j.GetOperation(r.ctx, feishureply.OperationID(j.mapping.Scope, m.ID))
 		if res.Reply == "" || o.State != "pending" || r.repo.count() != 0 {
 			t.Fatal("N1 clear SQLite failure incorrectly accepted")
 		}
@@ -266,11 +266,11 @@ func TestFR1HubRoutingAndBoundaries(t *testing.T) {
 		if e := r.hub.reconcileFR1Pending(r.ctx); e != nil {
 			t.Fatal(e)
 		}
-		o, e := j.GetOperation(r.ctx, feishureply.Digest(m.ID))
+		o, e := j.GetOperation(r.ctx, feishureply.OperationID(j.mapping.Scope, m.ID))
 		if e != nil || o.State != "accepted" {
 			t.Fatalf("FR1-005 maintenance did not settle existing SQLite evidence: %v %v", o, e)
 		}
-		got := r.readEnvUntil(r.peers["opus50ts"], time.Second, func(e model.Envelope) bool { return e.Body == "once" })
+		got := r.readEnvUntil(r.peers["opus50ts"], time.Second, func(e model.Envelope) bool { return e.Body == expectedFeishuReturnBody(e.From, "once") })
 		if got == nil {
 			t.Fatal("FR1-005 reconciled delivery never reached physical writer")
 		}
@@ -283,7 +283,7 @@ func TestFR1HubRoutingAndBoundaries(t *testing.T) {
 		r, j := fr1HubFixture(t)
 		m := fr1Inbound(r, "accepted-missing", "once")
 		_, _, _ = r.hub.dispatchFeishuReply(r.ctx, m, "once")
-		id := feishureply.Digest(m.ID)
+		id := feishureply.OperationID(j.mapping.Scope, m.ID)
 		j.mu.Lock()
 		o := j.ops[id]
 		j.mu.Unlock()
@@ -451,7 +451,7 @@ func TestFR1ReconciliationRejectsUnboundStoredBody(t *testing.T) {
 		t.Fatal(e)
 	}
 	_, _, _ = r.hub.dispatchFeishuReply(r.ctx, m, "private")
-	id := feishureply.Digest(m.ID)
+	id := feishureply.OperationID(j.mapping.Scope, m.ID)
 	j.mu.Lock()
 	o := j.ops[id]
 	o.HMAC = "wrong-body"
@@ -478,7 +478,7 @@ func TestFR1ReconciliationDoesNotInventSQLiteSubmission(t *testing.T) {
 	if e := r.hub.reconcileFR1Pending(r.ctx); e != nil {
 		t.Fatal(e)
 	}
-	o, _ := j.GetOperation(r.ctx, feishureply.Digest(m.ID))
+	o, _ := j.GetOperation(r.ctx, feishureply.OperationID(j.mapping.Scope, m.ID))
 	if o.State != "pending" || r.repo.count() != 0 {
 		t.Fatal("FR1-005 maintenance invented a new submission without retained delivery")
 	}
@@ -492,7 +492,7 @@ func TestFR1ReconciliationWakesAmbiguousAcceptedRow(t *testing.T) {
 		t.Fatal(e)
 	}
 	_, _, _ = r.hub.dispatchFeishuReply(r.ctx, m, "existing")
-	id := feishureply.Digest(m.ID)
+	id := feishureply.OperationID(j.mapping.Scope, m.ID)
 	j.mu.Lock()
 	o := j.ops[id]
 	o.State = "accepted"
@@ -504,7 +504,7 @@ func TestFR1ReconciliationWakesAmbiguousAcceptedRow(t *testing.T) {
 	if e := r.hub.reconcileFR1Pending(r.ctx); e != nil {
 		t.Fatal(e)
 	}
-	got := r.readEnvUntil(r.peers["opus50ts"], time.Second, func(e model.Envelope) bool { return e.Body == "existing" })
+	got := r.readEnvUntil(r.peers["opus50ts"], time.Second, func(e model.Envelope) bool { return e.Body == expectedFeishuReturnBody(e.From, "existing") })
 	if got == nil || r.repo.count() != 1 {
 		t.Fatal("FR1-005 ambiguous accepted row was not recovered without re-submission")
 	}

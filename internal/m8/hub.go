@@ -1968,6 +1968,7 @@ func (h *Hub) dispatchL1LegacyFallback(ctx context.Context, msg model.Message, t
 				},
 			}
 			h.annotateSourceContext(ctx, env.Meta, msg)
+			h.addFeishuReturnAddress(msg, &env)
 			if msg.ChatType == model.ChatGroup {
 				env.Meta["group_chat_id"] = feishuOpenIDFromAccount(msg.ChatEntityID)
 				env.Meta["sender_open_id"] = msg.SenderOpenID
@@ -2307,6 +2308,7 @@ func (h *Hub) dispatchSecurityOps(ctx context.Context, msg model.Message, text s
 			},
 		}
 		h.annotateSourceContext(ctx, env.Meta, msg)
+		h.addFeishuReturnAddress(msg, &env)
 		annotateBroadcastMirror(&env, broadcastKey, i == 0)
 		if msg.ChatType == model.ChatGroup {
 			env.Meta["group_chat_id"] = feishuOpenIDFromAccount(msg.ChatEntityID)
@@ -4204,6 +4206,7 @@ func (h *Hub) dispatchSelector(ctx context.Context, msg model.Message, text stri
 		},
 	}
 	h.annotateSourceContext(ctx, env.Meta, msg)
+	h.addFeishuReturnAddress(msg, &env)
 	if msg.ChatType == model.ChatGroup {
 		env.Meta["group_chat_id"] = feishuOpenIDFromAccount(msg.ChatEntityID)
 		env.Meta["sender_open_id"] = msg.SenderOpenID
@@ -4243,6 +4246,7 @@ func (h *Hub) dispatchDefaultPersonalSession(ctx context.Context, msg model.Mess
 		case 1:
 			env := model.Envelope{ID: firstNonEmpty(msg.ID, msg.FeishuMsgID, randomHex(16)), To: sessionAddress(sessions[0], keyID), From: feishuAddress(feishuOpenIDFromAccount(source), keyID, h.botName(msg.BotChannelID)), Body: text, TS: time.Now().Unix(), Meta: map[string]any{"chat_type": string(msg.ChatType), "raw": msg.Content, "bot_channel_id": msg.BotChannelID, "reply_prefix": fmt.Sprintf("【%s】", sessions[0])}}
 			h.annotateSourceContext(ctx, env.Meta, msg)
+			h.addFeishuReturnAddress(msg, &env)
 			if err := h.RouteEnvelope(ctx, env); err != nil {
 				logFeishuDispatchRejected("route_error", msg.SenderOpenID, sessions[0], msg.BotChannelID)
 				return model.PrefixDispatchResult{Matched: true, Reply: "该消息投递失败：" + text}, true, nil
@@ -4277,6 +4281,7 @@ func (h *Hub) dispatchDefaultPersonalSession(ctx context.Context, msg model.Mess
 			},
 		}
 		h.annotateSourceContext(ctx, env.Meta, msg)
+		h.addFeishuReturnAddress(msg, &env)
 		if err := h.RouteEnvelope(ctx, env); err != nil {
 			logFeishuDispatchRejected("route_error", feishuOpenIDFromAccount(source), sessions[0], msg.BotChannelID)
 			return model.PrefixDispatchResult{Matched: true, Reply: "该消息投递失败：" + text}, true, nil
@@ -4321,6 +4326,7 @@ func (h *Hub) dispatchMemberMention(ctx context.Context, msg model.Message, text
 		source := sourceAccount(msg)
 		env := model.Envelope{ID: firstNonEmpty(msg.ID, msg.FeishuMsgID, randomHex(16)), To: sessionAddress(resolved.sessionName, resolved.keyID), From: feishuAddress(feishuOpenIDFromAccount(source), resolved.keyID, h.botName(msg.BotChannelID)), Body: body, TS: time.Now().Unix(), Meta: map[string]any{"chat_type": string(msg.ChatType), "raw": msg.Content, "bot_channel_id": msg.BotChannelID, "cross_member": targetUser.UserIDLC(), "cross_member_name": targetUser.ShortName, "cross_session_name": resolved.sessionName, "reply_prefix": fmt.Sprintf("【%s·%s】", targetUser.ShortName, resolved.sessionName), "source_chat_entity": msg.ChatEntityID, "source_sender_openid": msg.SenderOpenID}}
 		h.annotateSourceContext(ctx, env.Meta, msg)
+		h.addFeishuReturnAddress(msg, &env)
 		if err := h.RouteEnvelope(ctx, env); err != nil {
 			logFeishuDispatchRejected("route_error", msg.SenderOpenID, resolved.sessionName, msg.BotChannelID)
 			return model.PrefixDispatchResult{Matched: true, Reply: "该成员会话投递失败：" + err.Error()}, true, nil
@@ -4364,6 +4370,7 @@ func (h *Hub) dispatchMemberMention(ctx context.Context, msg model.Message, text
 		},
 	}
 	h.annotateSourceContext(ctx, env.Meta, msg)
+	h.addFeishuReturnAddress(msg, &env)
 	if msg.ChatType == model.ChatGroup {
 		env.Meta["group_chat_id"] = feishuOpenIDFromAccount(msg.ChatEntityID)
 		env.Meta["sender_open_id"] = msg.SenderOpenID

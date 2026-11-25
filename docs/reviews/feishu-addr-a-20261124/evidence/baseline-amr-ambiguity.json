@@ -1,0 +1,20 @@
+{
+  "source": "16622d1cf2263b7df9cab225e8f05b2224fc4cc7",
+  "cmd": [
+    "go",
+    "test",
+    "-overlay",
+    "/tmp/feishu-addr-a-gates/baseline-amr-overlay.json",
+    "./internal/m8",
+    "-run",
+    "TestFeishuReturnAMRAmbiguityUnchanged",
+    "-count=1",
+    "-timeout=120s",
+    "-v"
+  ],
+  "cwd": "/tmp/wt-coder-feishu-addr-a-20261124",
+  "uid": "1001",
+  "started_utc": "2026-11-24T23:55:58.146779+00:00",
+  "elapsed": 20.337005138397217,
+  "rc": 0
+}

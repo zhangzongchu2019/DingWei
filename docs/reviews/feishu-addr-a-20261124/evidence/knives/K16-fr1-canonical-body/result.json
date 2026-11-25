@@ -1,0 +1,11 @@
+{
+  "id": "K16-fr1-canonical-body",
+  "source_file": "internal/m8/feishu_reply_route.go",
+  "replacement_count": 1,
+  "rc": 1,
+  "test": "TestFeishuReturnFR1CanonicalAndLegacy/new",
+  "red_marker": "FRA-003 body representation",
+  "business_red": true,
+  "seconds": 21.51574182510376,
+  "mutated_sha256": "b0095e21a10b78f90cb06b434eaf08af5fb57bda03ec37f31b6bec602cfbe60d"
+}

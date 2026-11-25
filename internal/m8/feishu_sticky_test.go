@@ -445,7 +445,7 @@ func TestR14S022SelectorPositionAndSelectOnly(t *testing.T) {
 	r14Assert(t, r.state().AgentID == r.agents["beta"], "S022_UNIQUE_PREFIX_NOT_SELECTED")
 	r.choose("Opus50TS.zzc")
 	r.dispatch("body #Beta")
-	r14Assert(t, r.repo.count() == 1 && r.repo.last().Body == "body #Beta" && r.state().AgentID == r.agID, "S022_MIDDLE_SELECTOR_SWITCHED")
+	r14Assert(t, r.repo.count() == 1 && r.repo.last().Body == expectedFeishuReturnBody(r.repo.last().From, "body #Beta") && r.state().AgentID == r.agID, "S022_MIDDLE_SELECTOR_SWITCHED")
 	msg := feishuInboundMessage("missing-provider-id", "plain")
 	msg.FeishuMsgID = ""
 	before := r.repo.count()
@@ -502,7 +502,7 @@ func TestR14S022CrossOwnerFullNameUsesExistingAuthorization(t *testing.T) {
 		t.Fatal(err)
 	}
 	res = r.dispatch("#Foreign.lb permitted")
-	got := r.readEnvUntil(conn, time.Second, func(e model.Envelope) bool { return e.Body == "permitted" })
+	got := r.readEnvUntil(conn, time.Second, func(e model.Envelope) bool { return e.Body == expectedFeishuReturnBody(e.From, "permitted") })
 	r14Assert(t, res.Reply == "" && got != nil && r.state().AgentID == before.AgentID && r.state().Generation == before.Generation, "S022_CROSS_OWNER_NOT_EXPLICIT_OR_CHANGED_DEFAULT", res, got)
 }
 
@@ -629,7 +629,7 @@ func TestR14S019DirectUnknownNeverBlindlyReplays(t *testing.T) {
 	client.stateMu.Unlock()
 	r.repo.failCommit = true
 	res := r.dispatch("#Beta direct-once")
-	got := r.readEnvUntil(r.peers["beta"], time.Second, func(e model.Envelope) bool { return e.Body == "direct-once" })
+	got := r.readEnvUntil(r.peers["beta"], time.Second, func(e model.Envelope) bool { return e.Body == expectedFeishuReturnBody(e.From, "direct-once") })
 	r14Assert(t, got != nil && res.Reply == stickyUnconfirmed, "S019_DIRECT_FAILURE_HIDDEN", got, res)
 	r.repo.failCommit = false
 	res = r.dispatch("no-prefix")

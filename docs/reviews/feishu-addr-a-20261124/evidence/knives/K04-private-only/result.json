@@ -1,0 +1,11 @@
+{
+  "id": "K04-private-only",
+  "source_file": "internal/m8/feishu_return_address.go",
+  "replacement_count": 1,
+  "rc": 1,
+  "test": "TestFeishuReturnAddressTrustedBody/group",
+  "red_marker": "FRA-002",
+  "business_red": true,
+  "seconds": 21.4288067817688,
+  "mutated_sha256": "5f33b5dde961ef298c1f7295690b80b87cf43dbe82eb666083a37f56abd26d71"
+}

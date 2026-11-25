@@ -1,0 +1,11 @@
+{
+  "id": "K08-sender-binding",
+  "source_file": "internal/m8/feishu_return_address.go",
+  "replacement_count": 1,
+  "rc": 1,
+  "test": "TestFeishuReturnAddressTrustedBody/spoofed-from",
+  "red_marker": "FRA-002",
+  "business_red": true,
+  "seconds": 21.79791283607483,
+  "mutated_sha256": "5ba8938dfa47fbfa4afd54ae9e35932f7bea947af2afcaa0bffd961973a35ae2"
+}

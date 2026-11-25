@@ -1,0 +1,170 @@
+[
+  {
+    "file": "internal/m8/feishu_reply_route_test.go",
+    "old_test_functions": [
+      "TestFR1HubRoutingAndBoundaries",
+      "TestFR1OriginalIdentityCapture",
+      "TestFR1GuardAfterFeatureOffAndWriteGate",
+      "TestFR1ReplyOriginCarriesOriginalJobIdentity",
+      "TestFR1ConnectionReplacementDuringAdmission",
+      "TestFR1MaintenanceOwnedAndIndependentOfFlags",
+      "TestFR1ReconciliationRejectsUnboundStoredBody",
+      "TestFR1ReconciliationDoesNotInventSQLiteSubmission",
+      "TestFR1ReconciliationWakesAmbiguousAcceptedRow",
+      "TestFR1PrepareFailureNoOutboundEnqueue"
+    ],
+    "new_test_functions": [
+      "TestFR1HubRoutingAndBoundaries",
+      "TestFR1OriginalIdentityCapture",
+      "TestFR1GuardAfterFeatureOffAndWriteGate",
+      "TestFR1ReplyOriginCarriesOriginalJobIdentity",
+      "TestFR1ConnectionReplacementDuringAdmission",
+      "TestFR1MaintenanceOwnedAndIndependentOfFlags",
+      "TestFR1ReconciliationRejectsUnboundStoredBody",
+      "TestFR1ReconciliationDoesNotInventSQLiteSubmission",
+      "TestFR1ReconciliationWakesAmbiguousAcceptedRow",
+      "TestFR1PrepareFailureNoOutboundEnqueue"
+    ],
+    "old_failure_assertions": 57,
+    "new_failure_assertions": 57
+  },
+  {
+    "file": "internal/m8/feishu_sticky_lane_test.go",
+    "old_test_functions": [
+      "TestR14S016ConcurrentExplicitAndPlainHaveDurableOrder"
+    ],
+    "new_test_functions": [
+      "TestR14S016ConcurrentExplicitAndPlainHaveDurableOrder"
+    ],
+    "old_failure_assertions": 2,
+    "new_failure_assertions": 2
+  },
+  {
+    "file": "internal/m8/feishu_sticky_test.go",
+    "old_test_functions": [
+      "TestR14S001KeyIsolation",
+      "TestR14S002IdentityFailure",
+      "TestR14S003OtherOwnerExcluded",
+      "TestR14S004CurrentStateAndOffline",
+      "TestR14S005ExplicitSwitchAndRouteFailure",
+      "TestR14S006ExplicitInvalidNoFallback",
+      "TestR14S007TTLAndClockRollback",
+      "TestR14S008ReplayAndAgentReplyCannotOverwrite",
+      "TestR14S009UnavailableDoesNotPickSoleOther",
+      "TestR14S010StateReadFailsClosed",
+      "TestR14S011CandidateOrdering",
+      "TestR14S012CandidatePasteNoRoute",
+      "TestR14S013SingleAgentConvenience",
+      "TestR14S014RegisteredOfflineDoesNotCount",
+      "TestR14S015RestartPreservesExpiry",
+      "TestR14S016ConcurrentSameSourceOneDelivery",
+      "TestR14S017CommandsAndGroupBypass",
+      "TestR14S018TextCandidateIsolation",
+      "TestR14S019CommitFailureVisibleAndBlocked",
+      "TestR14S020SameNameNewStableID",
+      "TestR14S021ExactBeforePrefix",
+      "TestR14S022SelectorPositionAndSelectOnly",
+      "TestR14S020QueuedTargetIDCannotBeReused",
+      "TestR14S022CrossOwnerFullNameUsesExistingAuthorization",
+      "TestR14S002IdentityLookupError",
+      "TestR14CleanupRevocationAndBoundedCursor",
+      "TestR14PendingMaintenanceJoinsLifetime",
+      "TestR14EnqueueBeforeCheckpointHasReconciliationEvidence",
+      "TestR14S019DirectUnknownNeverBlindlyReplays",
+      "TestR14LateReconciliationPreservesNewerBinding",
+      "TestR14S008ActualAgentLateReplyDoesNotRenew"
+    ],
+    "new_test_functions": [
+      "TestR14S001KeyIsolation",
+      "TestR14S002IdentityFailure",
+      "TestR14S003OtherOwnerExcluded",
+      "TestR14S004CurrentStateAndOffline",
+      "TestR14S005ExplicitSwitchAndRouteFailure",
+      "TestR14S006ExplicitInvalidNoFallback",
+      "TestR14S007TTLAndClockRollback",
+      "TestR14S008ReplayAndAgentReplyCannotOverwrite",
+      "TestR14S009UnavailableDoesNotPickSoleOther",
+      "TestR14S010StateReadFailsClosed",
+      "TestR14S011CandidateOrdering",
+      "TestR14S012CandidatePasteNoRoute",
+      "TestR14S013SingleAgentConvenience",
+      "TestR14S014RegisteredOfflineDoesNotCount",
+      "TestR14S015RestartPreservesExpiry",
+      "TestR14S016ConcurrentSameSourceOneDelivery",
+      "TestR14S017CommandsAndGroupBypass",
+      "TestR14S018TextCandidateIsolation",
+      "TestR14S019CommitFailureVisibleAndBlocked",
+      "TestR14S020SameNameNewStableID",
+      "TestR14S021ExactBeforePrefix",
+      "TestR14S022SelectorPositionAndSelectOnly",
+      "TestR14S020QueuedTargetIDCannotBeReused",
+      "TestR14S022CrossOwnerFullNameUsesExistingAuthorization",
+      "TestR14S002IdentityLookupError",
+      "TestR14CleanupRevocationAndBoundedCursor",
+      "TestR14PendingMaintenanceJoinsLifetime",
+      "TestR14EnqueueBeforeCheckpointHasReconciliationEvidence",
+      "TestR14S019DirectUnknownNeverBlindlyReplays",
+      "TestR14LateReconciliationPreservesNewerBinding",
+      "TestR14S008ActualAgentLateReplyDoesNotRenew"
+    ],
+    "old_failure_assertions": 35,
+    "new_failure_assertions": 35
+  },
+  {
+    "file": "internal/m8/newplat_feishu_inbound_test.go",
+    "old_test_functions": [
+      "TestNewPlatformFeishuInboundSelectorAndDefaultUseIdentityBucket",
+      "TestNewPlatformFeishuInboundIsolationAndRevocation",
+      "TestNewPlatformFullNameRejectsSuspendedAgentWithStaleSocket",
+      "TestNewPlatformFeishuFullNameOwnerMismatchLooksMissing",
+      "TestNewPlatformFeishuInboundMultipleSessionsRequireSelector",
+      "TestNewPlatformFeishuDefaultCountsOnlySenderOwnedSessions",
+      "TestNewPlatformFeishuDefaultRejectsUnboundSender",
+      "TestNewPlatformFeishuMemberMentionRejectsCrossGroup",
+      "TestNewPlatformFeishuMemberMentionDeliversWithinGroup",
+      "TestNewPlatformFeishuDisabledUserCannotUseStaleLegacyMapping",
+      "TestH17NewPlatformFeishuRosterAndSyncUseIdentityOwner",
+      "TestNewPlatformFeishuGroupIntentAndUnboundGate",
+      "TestNewPlatformFeishuLiveAgentRevocationStopsInbound"
+    ],
+    "new_test_functions": [
+      "TestNewPlatformFeishuInboundSelectorAndDefaultUseIdentityBucket",
+      "TestNewPlatformFeishuInboundIsolationAndRevocation",
+      "TestNewPlatformFullNameRejectsSuspendedAgentWithStaleSocket",
+      "TestNewPlatformFeishuFullNameOwnerMismatchLooksMissing",
+      "TestNewPlatformFeishuInboundMultipleSessionsRequireSelector",
+      "TestNewPlatformFeishuDefaultCountsOnlySenderOwnedSessions",
+      "TestNewPlatformFeishuDefaultRejectsUnboundSender",
+      "TestNewPlatformFeishuMemberMentionRejectsCrossGroup",
+      "TestNewPlatformFeishuMemberMentionDeliversWithinGroup",
+      "TestNewPlatformFeishuDisabledUserCannotUseStaleLegacyMapping",
+      "TestH17NewPlatformFeishuRosterAndSyncUseIdentityOwner",
+      "TestNewPlatformFeishuGroupIntentAndUnboundGate",
+      "TestNewPlatformFeishuLiveAgentRevocationStopsInbound"
+    ],
+    "old_failure_assertions": 61,
+    "new_failure_assertions": 61
+  },
+  {
+    "file": "internal/m8/r10_disabled_compatibility_test.go",
+    "old_test_functions": [
+      "TestR10DisabledLegacyCompatibility"
+    ],
+    "new_test_functions": [
+      "TestR10DisabledLegacyCompatibility"
+    ],
+    "old_failure_assertions": 5,
+    "new_failure_assertions": 5
+  },
+  {
+    "file": "internal/m8/r14_disabled_compatibility_test.go",
+    "old_test_functions": [
+      "TestR14DisabledLegacyCompatibility"
+    ],
+    "new_test_functions": [
+      "TestR14DisabledLegacyCompatibility"
+    ],
+    "old_failure_assertions": 5,
+    "new_failure_assertions": 5
+  }
+]

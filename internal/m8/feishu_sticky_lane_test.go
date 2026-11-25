@@ -50,7 +50,7 @@ func TestR14S016ConcurrentExplicitAndPlainHaveDurableOrder(t *testing.T) {
 			t.Fatal(err)
 		}
 		expected := r.agents["beta"]
-		if env.Body == "concurrent-plain-body" {
+		if env.Body == expectedFeishuReturnBody(env.From, "concurrent-plain-body") {
 			expected = expectedPlain
 		}
 		r14Assert(t, metaString(env.Meta, "r14_target_agent_id") == expected, "S016_CONCURRENT_ORDER", env)

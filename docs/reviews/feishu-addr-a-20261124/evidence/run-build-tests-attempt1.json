@@ -1,0 +1,11 @@
+{
+  "cmd": [
+    "sh",
+    "scripts/run-build-tests.sh"
+  ],
+  "cwd": "/tmp/wt-coder-feishu-addr-a-20261124",
+  "uid": "1001",
+  "started_utc": "2026-11-24T23:42:51.518679+00:00",
+  "elapsed": 552.966587305069,
+  "rc": 0
+}

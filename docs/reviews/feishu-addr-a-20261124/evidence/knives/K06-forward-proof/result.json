@@ -1,0 +1,11 @@
+{
+  "id": "K06-forward-proof",
+  "source_file": "internal/m8/feishu_return_address.go",
+  "replacement_count": 1,
+  "rc": 1,
+  "test": "TestFeishuReturnAddressTrustedBody/forward-metadata",
+  "red_marker": "FRA-002",
+  "business_red": true,
+  "seconds": 21.294538974761963,
+  "mutated_sha256": "9533c8306b2c1c3a5e04f6bf3c559de9e799b596d786f042b9ccfd879e7a5ef5"
+}

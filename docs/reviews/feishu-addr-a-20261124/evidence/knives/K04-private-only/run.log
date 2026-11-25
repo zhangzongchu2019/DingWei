@@ -1,0 +1,8 @@
+=== RUN   TestFeishuReturnAddressTrustedBody
+=== RUN   TestFeishuReturnAddressTrustedBody/group
+    feishu_return_address_test.go:68: FRA-002 untrusted header group
+--- FAIL: TestFeishuReturnAddressTrustedBody (0.00s)
+    --- FAIL: TestFeishuReturnAddressTrustedBody/group (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.010s
+FAIL

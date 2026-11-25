@@ -1,0 +1,6 @@
+=== RUN   TestFeishuReturnAddressTrustedBody
+    feishu_return_address_test.go:32: FRA-001 address header duplicated
+--- FAIL: TestFeishuReturnAddressTrustedBody (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.010s
+FAIL

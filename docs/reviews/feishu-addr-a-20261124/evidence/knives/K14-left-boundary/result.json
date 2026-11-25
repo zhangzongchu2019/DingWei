@@ -1,0 +1,11 @@
+{
+  "id": "K14-left-boundary",
+  "source_file": "internal/m8/feishu_return_address.go",
+  "replacement_count": 1,
+  "rc": 1,
+  "test": "TestFeishuReturnAMRAmbiguityUnchanged",
+  "red_marker": "FRA-005",
+  "business_red": true,
+  "seconds": 21.1321120262146,
+  "mutated_sha256": "c54ffca3a72d3ef711827bba6a23b842afa379618bf278bc6c46e49723ad794d"
+}

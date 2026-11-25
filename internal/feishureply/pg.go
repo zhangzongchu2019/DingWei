@@ -270,7 +270,7 @@ func (p *PG) Decide(ctx context.Context, o Operation) (Operation, error) {
 	if o.Decision != "hit" && o.Decision != "miss" && o.Decision != "deny" {
 		return o, ErrDenied
 	}
-	o.ID = Digest(o.Scope.Bot + "\x00" + o.Scope.App + "\x00" + o.Scope.Tenant + "\x00" + o.InboundID)
+	o.ID = OperationID(o.Scope, o.InboundID)
 	o.State = "pending"
 	o.ExpiresAt = o.CreatedAt.Add(Retention)
 	e := p.pool.InTx(ctx, p.access, nil, func(tx repo.Tx) error {

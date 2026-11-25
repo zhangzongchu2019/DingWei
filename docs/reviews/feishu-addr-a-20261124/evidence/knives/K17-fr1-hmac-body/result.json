@@ -1,0 +1,11 @@
+{
+  "id": "K17-fr1-hmac-body",
+  "source_file": "internal/m8/feishu_reply_route.go",
+  "replacement_count": 1,
+  "rc": 1,
+  "test": "TestFeishuReturnFR1CanonicalAndLegacy/new",
+  "red_marker": "FRA-003 HMAC omits visible body",
+  "business_red": true,
+  "seconds": 21.35875177383423,
+  "mutated_sha256": "1402ea39881055b1cc872123367ddcf9fe90c41a193d51d222615883c18a1463"
+}
