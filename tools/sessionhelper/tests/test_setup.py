@@ -9,6 +9,10 @@ from unittest.mock import patch
 from sessionhelper.setup import configure_mcp, profile, write_profile, prepare_cli, start_background, profile_command, main
 
 
+# Hub-only 版允许 helper 落后；下次带 helper 的发布恢复同号。
+BUNDLED_HELPER_VERSION = "0.2.3.45"
+
+
 class SetupTest(unittest.TestCase):
     def make(self, root, mode="desktop", tool="codex"):
         return profile(mode, tool, "https://dw123.cmjrt.com", "alice", "al", "pmagent", root)
@@ -19,14 +23,14 @@ class SetupTest(unittest.TestCase):
         output = StringIO()
         with patch("sys.argv", ["sessionhelper", "--version"]), patch("sys.stdout", output), patch("sessionhelper.launch.env_get", side_effect=AssertionError("version must not inspect credentials")):
             launch()
-        self.assertEqual(output.getvalue(), "sessionHelper " + (Path(__file__).resolve().parents[3] / "VERSION").read_text().strip() + "\n")
+        self.assertEqual(output.getvalue(), "sessionHelper " + BUNDLED_HELPER_VERSION + "\n")
 
     def test_legacy_direct_mcp_script_reports_current_version(self):
         from sessionhelper import mcp_shim
         import subprocess, sys
         request = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize"}) + "\n"
         result = subprocess.run([sys.executable, mcp_shim.__file__], input=request, text=True, capture_output=True, timeout=10, check=True)
-        self.assertEqual(json.loads(result.stdout)["result"]["serverInfo"]["version"], (Path(__file__).resolve().parents[3] / "VERSION").read_text().strip())
+        self.assertEqual(json.loads(result.stdout)["result"]["serverInfo"]["version"], BUNDLED_HELPER_VERSION)
 
     def test_modes_and_reply_events(self):
         with tempfile.TemporaryDirectory() as root:

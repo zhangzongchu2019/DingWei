@@ -87,7 +87,25 @@ func TestHelperVersionMatchesGoVersion(t *testing.T) {
 	if m == nil {
 		t.Fatal("helper __init__.py 里找不到 __version__")
 	}
-	if got := string(m[1]); got != Version {
-		t.Fatalf("helper __version__=%q 与 Go const Version=%q 不一致 —— 装上去会自报错误版本", got, Version)
+	// Hub-only 版允许 helper 落后；下次带 helper 的发布恢复同号。
+	if got := string(m[1]); got != bundledHelperVersion {
+		t.Fatalf("helper __version__=%q must match approved bundled helper %q", got, bundledHelperVersion)
 	}
+	root, err := os.ReadFile("../../VERSION")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.TrimSpace(string(root)) != Version {
+		t.Fatal("root VERSION must equal Go Version")
+	}
+	helper, hub := parseQuad(t, bundledHelperVersion), parseQuad(t, Version)
+	for i := range helper {
+		if helper[i] < hub[i] {
+			return
+		}
+		if helper[i] > hub[i] {
+			t.Fatal("bundled helper must not be newer than Hub")
+		}
+	}
+
 }
