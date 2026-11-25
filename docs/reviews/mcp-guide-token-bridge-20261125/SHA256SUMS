@@ -1,0 +1,7 @@
+70cd7d535c4ec7fee6fadf4ddd9c4da0bcb5892bc344034c84626eb6cc9326f5  docs/guides/CODEX-DINGWEI-MCP.md
+1563b83281552bda58f342520279f259acbe1e122ce8213b9c5db1000a36fb1c  docs/guides/DINGWEI-MCP-AUTO-RECV.md
+d59482c9cf426bffe79a224761a8bd86d7dd9dbed3104681caae031d2335b6f8  docs/guides/examples/mcp-auto-recv/bridge_codex_file_backend.py
+1bfddf6189af7d6cd16b52f221314e6f1740aa3b60e70c7eda5459a7678937e0  docs/guides/examples/mcp-auto-recv/test_bridge_codex_file_backend.py
+877dddf6c8dec4aa84133e648c8bafdd3515d15b96cad8d390528aef0f044ff7  docs/reviews/mcp-guide-token-bridge-20261125/bridge-from-e64e5786.diff
+74aab485fd3a8a28cd5a7ce01bdec6390c6c355a454a105d6b89877f644fa7a5  docs/reviews/mcp-guide-token-bridge-20261125/self-test-bridge.log
+4b82eabd5d4a270136b36fd1da94110206a989cd7913a0ffdd0b2812a87be8d9  docs/reviews/mcp-guide-token-bridge-20261125/THIRD-PARTY-URLS.md

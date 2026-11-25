@@ -1,0 +1,137 @@
+--- a/e64e5786:docs/reviews/mcp-auto-recv-smoke-20261125/bridge_codex_file_backend.py
++++ b/docs/guides/examples/mcp-auto-recv/bridge_codex_file_backend.py
+@@ -1,8 +1,10 @@
+ #!/usr/bin/env python3
++# 改编自 e64e5786647b8ce5875ba62e80bfb3c6d6ee0fa1，差异：服务地址改环境变量 DW_MCP_SERVER_URL
+ """Copy only the exact DingWei Codex MCP access token into the hook file.
+ 
+ This script is intentionally silent unless it succeeds. Never add debugging or
+-credential dumps. The target URL and the two destination paths are fixed.
++credential dumps. The target URL is read from DW_MCP_SERVER_URL (HTTPS required;
++no default domain) and the two destination paths are fixed.
+ """
+ from __future__ import annotations
+ 
+@@ -12,9 +14,33 @@
+ import pathlib
+ import stat
+ import tempfile
++import urllib.parse
+ 
+-SERVER_URL = "https://dw123.cmjrt.com/mcp"
++SERVER_URL_ENV = "DW_MCP_SERVER_URL"
+ MAX_CREDENTIALS_BYTES = 2 * 1024 * 1024
++
++
++def _normalize_https_url(value: object) -> str:
++    if not isinstance(value, str) or not value or value != value.strip():
++        raise ValueError
++    if any(ord(ch) < 32 or ord(ch) == 127 or ch.isspace() for ch in value):
++        raise ValueError
++    parsed = urllib.parse.urlsplit(value)
++    if parsed.scheme != "https" or not parsed.netloc or not parsed.hostname:
++        raise ValueError
++    if parsed.username is not None or parsed.password is not None:
++        raise ValueError
++    if parsed.query or parsed.fragment:
++        raise ValueError
++    normalized = value.rstrip("/")
++    if not normalized or normalized == "https:":
++        raise ValueError
++    return normalized
++
++
++def _target_server_url() -> str:
++    raw = os.environ.get(SERVER_URL_ENV)
++    return _normalize_https_url(raw)
+ 
+ 
+ def _read_codex_credentials() -> object:
+@@ -40,14 +66,16 @@
+     return json.loads(raw.decode("utf-8"))
+ 
+ 
+-def _matching_record(document: object) -> tuple[str, int]:
++def _matching_record(document: object, target_url: str) -> tuple[str, int]:
+     if not isinstance(document, dict):
+         raise ValueError
+-    matches = [
+-        value
+-        for value in document.values()
+-        if isinstance(value, dict) and value.get("server_url") == SERVER_URL
+-    ]
++    matches = []
++    for value in document.values():
++        if not isinstance(value, dict):
++            continue
++        candidate_url = value.get("server_url")
++        if isinstance(candidate_url, str) and candidate_url.rstrip("/") == target_url:
++            matches.append(value)
+     if len(matches) != 1:
+         raise ValueError
+     record = matches[0]
+@@ -118,8 +146,9 @@
+ 
+ def main() -> int:
+     try:
++        target_url = _target_server_url()
+         document = _read_codex_credentials()
+-        token, expires_at_ms = _matching_record(document)
++        token, expires_at_ms = _matching_record(document, target_url)
+         _write_hook_token(token)
+         expires_at = dt.datetime.fromtimestamp(
+             expires_at_ms / 1000, tz=dt.timezone.utc
+--- a/e64e5786:docs/reviews/mcp-auto-recv-smoke-20261125/test_bridge_codex_file_backend.py
++++ b/docs/guides/examples/mcp-auto-recv/test_bridge_codex_file_backend.py
+@@ -1,5 +1,6 @@
+ #!/usr/bin/env python3
+-"""Three fake-credential checks for bridge_codex_file_backend.py only."""
++# 改编自 e64e5786647b8ce5875ba62e80bfb3c6d6ee0fa1，差异：服务地址改环境变量 DW_MCP_SERVER_URL 与虚构夹具地址，新增未设与非法环境变量用例
++"""Fake-credential checks for bridge_codex_file_backend.py only."""
+ from __future__ import annotations
+ 
+ import json
+@@ -11,13 +12,18 @@
+ import tempfile
+ 
+ SCRIPT = pathlib.Path(__file__).with_name("bridge_codex_file_backend.py")
+-URL = "https://dw123.cmjrt.com/mcp"
++URL = "https://mcp.example.invalid/mcp"
+ FAKE = "FAKE_ONLY_NOT_A_REAL_BEARER_20261125"
+ EXPIRES = 1_800_000_000_000
+ EXPECTED = "written expires_at_utc=2027-01-15T08:00:00Z\n"
+ 
+ 
+-def run_case(name: str, entries: dict[str, dict], want_success: bool) -> str:
++def run_case(
++    name: str,
++    entries: dict[str, dict],
++    want_success: bool,
++    server_url_env: str | None = URL,
++) -> str:
+     with tempfile.TemporaryDirectory(prefix="codex-bridge-fake-") as root:
+         base = pathlib.Path(root)
+         codex_home = base / "fake-codex-home"
+@@ -31,6 +37,10 @@
+         env["CODEX_HOME"] = str(codex_home)
+         env["HOME"] = str(target_home)
+         env.pop("CODEX_INTERNAL_ORIGINATOR_OVERRIDE", None)
++        if server_url_env is None:
++            env.pop("DW_MCP_SERVER_URL", None)
++        else:
++            env["DW_MCP_SERVER_URL"] = server_url_env
+         result = subprocess.run(
+             [sys.executable, str(SCRIPT)],
+             env=env,
+@@ -67,8 +77,10 @@
+ 
+ def main() -> int:
+     print(run_case("one_match", {"one": entry()}, True))
+-    print(run_case("zero_match", {"other": entry("https://example.invalid/mcp")}, False))
++    print(run_case("zero_match", {"other": entry("https://other.example.invalid/mcp")}, False))
+     print(run_case("two_matches", {"one": entry(), "two": entry()}, False))
++    print(run_case("missing_env", {"one": entry()}, False, server_url_env=None))
++    print(run_case("invalid_env_http", {"one": entry("http://mcp.example.invalid/mcp")}, False, server_url_env="http://mcp.example.invalid/mcp"))
+     return 0
+ 
+ 

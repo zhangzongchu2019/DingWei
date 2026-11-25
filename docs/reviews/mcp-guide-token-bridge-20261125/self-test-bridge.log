@@ -1,0 +1,8 @@
+# UTC: 2026-11-25T11:40:27Z
+# CMD: python3 docs/guides/examples/mcp-auto-recv/test_bridge_codex_file_backend.py
+one_match: rc=0 stdout=written expires_at_utc=2027-01-15T08:00:00Z stderr_bytes=0 token_leak=no mode=0600 dir_mode=0700
+zero_match: rc=1 stdout_bytes=0 stderr_bytes=0 token_file=absent
+two_matches: rc=1 stdout_bytes=0 stderr_bytes=0 token_file=absent
+missing_env: rc=1 stdout_bytes=0 stderr_bytes=0 token_file=absent
+invalid_env_http: rc=1 stdout_bytes=0 stderr_bytes=0 token_file=absent
+# RC: 0
