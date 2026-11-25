@@ -111,7 +111,7 @@ func TestExternalTargetOldAndNewHelperPG(t *testing.T) {
 			if version == "0.2.3.41" {
 				root = exportExternalTargetOldHelper(t, home)
 			}
-			cfg := map[string]string{"url": v.wsURL("tool=codex&version=0.2.3.41"), "credential": v.cred, "target": seat.FullName, "home": home, "version": version}
+			cfg := map[string]string{"url": v.wsURL("tool=codex"), "credential": v.cred, "target": seat.FullName, "home": home, "version": version}
 			raw, _ := json.Marshal(cfg)
 			cmd := exec.CommandContext(ctx, "python3", "-c", externalTargetHelperProbe)
 			cmd.Stdin = bytes.NewReader(raw)
@@ -242,15 +242,15 @@ import websockets
 from sessionhelper.outbound_receipt import OutboundReceiptBroker
 from sessionhelper.outbound_recovery import OutboundRecovery
 cfg=json.load(sys.stdin)
+from sessionhelper import __version__
 if cfg['version']=='0.2.3.41':
- from sessionhelper import __version__
  assert __version__=='0.2.3.41',__version__
 class ShortBroker(OutboundReceiptBroker):
  async def send(self,*args,**kwargs):
   kwargs['timeout']=.1 if cfg['version']=='0.2.3.41' else 3
   return await super().send(*args,**kwargs)
 async def main():
- async with websockets.connect(cfg['url'],additional_headers={'Authorization':'Bearer '+cfg['credential']}) as ws:
+ async with websockets.connect(cfg['url']+'&version='+__version__,additional_headers={'Authorization':'Bearer '+cfg['credential']}) as ws:
   broker=ShortBroker(['opus50ts','opus50ts.zzc'])
   cap=broker.prepare(ws)
   await ws.send(json.dumps({'id':'probe-cap','from':'opus50ts#enrolled','to':'workpulse#enrolled','body':'','meta':dict(cap,type='session_capabilities',delivery_ack_v1=True)}))
