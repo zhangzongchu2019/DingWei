@@ -1,0 +1,5 @@
+70cd7d535c4ec7fee6fadf4ddd9c4da0bcb5892bc344034c84626eb6cc9326f5  docs/guides/CODEX-DINGWEI-MCP.md
+d85aa64732bf51e0ed1ffd5aa9d96c007c85989612678413a300fe5c993e91a2  docs/guides/DINGWEI-MCP-AUTO-RECV.md
+03797c31d9508c847f15a49afc6a84168b4e2de5a957030441f947bdd6d2fbcd  docs/guides/examples/mcp-auto-recv/bridge_codex_file_backend.py
+c382b6dee53d47f317a4df8e378406526f66af5db4c588efaab29eac721d7287  docs/guides/examples/mcp-auto-recv/test_bridge_codex_file_backend.py
+5b41be8f8edbf908a12a3e82a2534cad7a3f1f76bbb236e85fc9b85c1bcfd46c  docs/reviews/mcp-guide-token-bridge-20261125/self-test-bridge.log
