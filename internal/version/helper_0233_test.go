@@ -110,7 +110,7 @@ func TestExternalHelperPathsAndLockRemainBounded(t *testing.T) {
 	allowed := map[string]bool{}
 	for _, p := range []string{
 		"sessionhelper/app.py", "sessionhelper/outbound_queue.py", "sessionhelper/outbound_recovery.py", "sessionhelper/outbound_receipt.py", "sessionhelper/send_dingwei.py", "sessionhelper/external_send.py",
-		"tests/test_external_send_results.py",
+		"tests/test_external_send_results.py", "tests/test_outbound_queue.py",
 	} {
 		allowed["tools/sessionhelper/"+p] = true
 	}

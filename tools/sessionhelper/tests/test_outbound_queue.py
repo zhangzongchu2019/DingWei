@@ -533,7 +533,11 @@ class ExternalSendCompatibilityTest(unittest.IsolatedAsyncioTestCase):
         meta={'kind':'reply','in_reply_to':'fixture-parent','reply_to':'fixture-origin',
               'reply_policy':'no_reply','ipc_body_amr_v1':True}
         await self.submit(meta=meta)
-        self.assertEqual(self.frames[0]['meta'],meta)
+        # B adds only a false transport marker on unnegotiated one-shot
+        # fallback. Keep the original exact business-meta assertion.
+        wire_meta=dict(self.frames[0]['meta'])
+        self.assertIs(wire_meta.pop('external_send_receipt_v1'),False)
+        self.assertEqual(wire_meta,meta)
         for key in ('outbound_recovery_v1','outbound_receipt_v1','inbox_receipt_v1'):
             self.assertNotIn(key,self.frames[0]['meta'])
 
