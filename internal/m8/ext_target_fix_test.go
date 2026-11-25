@@ -3,6 +3,7 @@ package m8
 import (
 	"archive/tar"
 	"bytes"
+	"context"
 	"encoding/json"
 	"io"
 	"os"
@@ -12,8 +13,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/zhangzongchu2019/dingwei/internal/externalsend"
 	"github.com/zhangzongchu2019/dingwei/internal/extseat"
 	"github.com/zhangzongchu2019/dingwei/internal/extshared"
+	"github.com/zhangzongchu2019/dingwei/internal/feishureply"
 	"github.com/zhangzongchu2019/dingwei/internal/identity"
 	"github.com/zhangzongchu2019/dingwei/internal/model"
 	"github.com/zhangzongchu2019/dingwei/internal/repo"
@@ -76,12 +79,20 @@ func TestExternalTargetOldAndNewHelperPG(t *testing.T) {
 	seats := &extseat.Service{Pool: pool, Access: access, Identity: pgIdentity, Groups: groups, TenantKey: "tenant-e2e", Resource: "https://fixture.invalid/mcp", Now: func() time.Time { return now }}
 	principal := extshared.Principal{Provider: "feishu", TenantKey: "tenant-e2e", Issuer: "fixture-app", Subject: "mcp-asist", DisplayName: "MCP 授权人"}
 	targetFullName := v.svc.FullName(ctx, target)
-	_, seat, seatGroup, err := seats.IssueToken(ctx, principal, "asist", targetFullName)
+	_, seat, seatGroup, err := seats.IssueToken(ctx, principal, "ou", targetFullName)
 	if err != nil {
 		t.Fatalf("issue external seat: %v", err)
 	}
 	v.hub.Identity = pgIdentity
 	v.hub.ExternalSeats = seats
+	// Advertise the real optional B capability on the very same WS as Agent
+	// recovery. No Feishu API is invoked by this target test.
+	v.hub.FeishuReplies = &feishureply.Controller{Domains: map[string]feishureply.Domain{"fixture-bot": {AppID: "fixture-app", Tenant: "fixture-tenant", Epoch: "epoch1"}}, CheckDomain: func(context.Context, feishureply.Scope) error { return nil }}
+	cfgB := externalsend.DefaultConfig()
+	cfgB.Enabled = true
+	if err = v.hub.ConfigureExternalSend(ctx, cfgB, []byte(strings.Repeat("k", 32))); err != nil {
+		t.Fatal(err)
+	}
 
 	// Every user/Agent/capability here is synthetic in an isolated PG schema.
 	// External owner is independently minted by IssueToken, not source zzc.
@@ -161,7 +172,7 @@ func TestExternalTargetOldAndNewHelperPG(t *testing.T) {
 	if _, err = pool.Exec(ctx, access, `UPDATE np_temp_group SET dissolved_at=$2,dissolve_reason='test revoke' WHERE code=$1`, seatGroup, now); err != nil {
 		t.Fatal(err)
 	}
-	w.send(model.Envelope{ID: "ext-denied-caps", Meta: map[string]any{"type": "session_capabilities", outboundReceiptRequestKey: true, "outbound_receipt_cap_nonce": strings.Repeat("a", 32)}})
+	w.send(model.Envelope{ID: "ext-denied-caps", Meta: map[string]any{"type": "session_capabilities", outboundReceiptRequestKey: true, "outbound_receipt_cap_nonce": strings.Repeat("a", 32), externalSendCapability: true, "external_send_cap_nonce": strings.Repeat("f", 32)}})
 	cap := w.typ("outbound_capabilities")
 	targets, _ := cap.Meta["targets"].([]any)
 	for _, row := range targets {
@@ -169,7 +180,7 @@ func TestExternalTargetOldAndNewHelperPG(t *testing.T) {
 			t.Fatal("EXT_TARGET_UNAUTHORIZED_DIRECTORY")
 		}
 	}
-	env := model.Envelope{ID: strings.Repeat("e", 32), To: seat.FullName + "#enrolled", Body: "must not enter external inbox", Meta: map[string]any{"type": "agent_route", outboundRecoveryKey: true, outboundReceiptRequestKey: true, outboundReceiptNonceKey: strings.Repeat("b", 32), "outbound_sender_id": target.ID, "outbound_target_id": seat.AgentID}}
+	env := model.Envelope{ID: strings.Repeat("e", 32), To: seat.FullName + "#enrolled", Body: "must not enter external inbox", Meta: map[string]any{"type": "agent_route", outboundRecoveryKey: true, ipcBodyAMRMetaKey: true, outboundReceiptRequestKey: true, outboundReceiptNonceKey: strings.Repeat("b", 32), "outbound_sender_id": target.ID, "outbound_target_id": seat.AgentID}}
 	w.send(env)
 	denied := w.typ("outbound_receipt")
 	if metaString(denied.Meta, "state") != "rejected" || metaString(denied.Meta, "reason") != "permission_denied" {
@@ -248,15 +259,16 @@ async def main():
   reader=asyncio.create_task(receive())
   try:
    for _ in range(200):
-    if broker.recovery:break
+    if broker.recovery and (cfg['version']=='0.2.3.41' or broker.external.ready(ws)):break
     await asyncio.sleep(.01)
    assert broker.recovery, 'EXT_TARGET_CAPABILITY'
+   if cfg['version']=='current':assert broker.external.ready(ws),'EXT_TARGET_B_CAPABILITY'
    rows=broker.recovery['targets']
    assert any(r['full_name'].lower()==cfg['target'].lower() for r in rows),'EXT_TARGET_DIRECTORY'
    worker=OutboundRecovery(os.path.join(cfg['home'],'outbound.db'),broker,lambda:'opus50ts#enrolled')
    await worker.step()
    handler=worker.handler()
-   result=await handler.submit_request(cfg['target'],'synthetic external MCP reply',{},'synthetic-'+cfg['version'])
+   result=await handler.submit_request(cfg['target'],'synthetic external MCP reply',{'ipc_body_amr_v1':True},'synthetic-'+cfg['version'])
    assert result['phase']=='local_queued',('EXT_TARGET_LOCAL_ADMISSION',result)
    await worker.step()
    result=worker.queue.status('synthetic-'+cfg['version'],actor_id=broker.recovery['sender_id'])
@@ -297,3 +309,30 @@ async def main():
    except asyncio.CancelledError:pass
 asyncio.run(main())
 `
+
+func TestExternalTargetBPrefixScopeProbe(t *testing.T) {
+	h, _, ctx := newTestHub(t)
+	c := &sessionClient{externalSendRequired: true}
+	for _, name := range []string{"ou_AG17.owner", "oc_AG17.owner", "ou_EX1234.owner"} {
+		env := model.Envelope{To: name + "#enrolled", Body: "ordinary authenticated Agent recovery", Meta: map[string]any{"type": "agent_route", outboundRecoveryKey: true, ipcBodyAMRMetaKey: true}}
+		if h.handleExternalSend(ctx, c, env) {
+			t.Fatalf("EXT_TARGET_B_PREFIX_SCOPE Agent recovery hijacked as Feishu: %s", name)
+		}
+	}
+}
+
+func TestExternalTargetRecoveryCannotDowngradeToFeishu(t *testing.T) {
+	e, w, db := externalHubFixture(t)
+	for n, flag := range []any{true, false, "malformed"} {
+		id := strings.Repeat(string(rune('a'+n)), 32)
+		env := model.Envelope{ID: id, To: "ou_alice#u_zzc#UnifiedRobot", Body: "must not become legacy Feishu send", Meta: map[string]any{"type": "agent_route", outboundRecoveryKey: flag, outboundReceiptRequestKey: true, outboundReceiptNonceKey: strings.Repeat("b", 32), "outbound_sender_id": e.agID, "outbound_target_id": e.agID, ipcBodyAMRMetaKey: true}}
+		w.send(env)
+		receipt := w.typ("outbound_receipt")
+		if metaString(receipt.Meta, "state") != "rejected" || metaString(receipt.Meta, "reason") != "outbound_recovery_unsupported" {
+			t.Fatalf("EXT_TARGET_NO_FAILURE_FALLBACK %#v", receipt.Meta)
+		}
+		if message, err := db.GetExternalSendPayload(e.ctx, id); err != nil || message != nil {
+			t.Fatalf("EXT_TARGET_NO_FAILURE_FALLBACK queued=%t err=%v", message != nil, err)
+		}
+	}
+}

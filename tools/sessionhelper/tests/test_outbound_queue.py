@@ -517,9 +517,8 @@ class ExternalSendCompatibilityTest(unittest.IsolatedAsyncioTestCase):
             return tuple(db.execute('SELECT count(*) FROM '+table).fetchone()[0]
                          for table in ('outbound_request','outbound_external_request'))
 
-    async def test_explicit_personal_group_two_and_three_part_addresses_write_once(self):
-        for i,target in enumerate(('ou_fixture#u_owner#UnifiedRobot','oc_fixture#u_owner#UnifiedRobot',
-                                   'ou_fixture#u_owner','oc_fixture#u_owner')):
+    async def test_explicit_personal_group_three_part_addresses_write_once(self):
+        for i,target in enumerate(('ou_fixture#u_owner#UnifiedRobot','oc_fixture#u_owner#UnifiedRobot')):
             with self.subTest(target=target):
                 out=await self.submit(target,str(i))
                 self.assertEqual((out['phase'],out['accepted_by'],out['retryable']),('unknown','unknown',False))
@@ -527,7 +526,48 @@ class ExternalSendCompatibilityTest(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(self.frames[-1]['id'],out['source_message_id'])
                 self.assertEqual(self.frames[-1]['from'],self.source)
                 self.assertNotIn('delivery_id',out)
-        self.assertEqual(len(self.frames),4);self.assertEqual(self.counts(),(0,4))
+        self.assertEqual(len(self.frames),2);self.assertEqual(self.counts(),(0,2))
+
+    async def test_two_part_feishu_is_static_refusal_without_frame_or_fence(self):
+        for i,target in enumerate(('ou_fixture#u_owner','oc_fixture#u_owner')):
+            result=await self.submit(target,'two-part-'+str(i))
+            self.assertEqual(result['reason'],'invalid_external_target','EXT_TARGET_THREE_PART_ONLY')
+            self.assertEqual(result['phase'],'rejected')
+            self.assertIs(result['retryable'],False)
+        self.assertEqual(self.frames,[])
+        self.assertEqual(self.counts(),(0,0))
+
+    async def test_prefixed_agent_full_names_use_only_authorized_stable_directory(self):
+        for i,name in enumerate(('ou_AG17.owner','oc_AG17.owner','ou_EX1234.owner')):
+            self.writer.queue.update_peer('sender',[{'agent_id':'external-'+str(i),'full_name':name,'aliases':[]}])
+            result=await self.submit(name,'prefixed-'+str(i))
+            self.assertEqual(result['phase'],'local_queued','EXT_TARGET_HELPER_PREFIX_SCOPE')
+            with self.writer.queue.db() as db:
+                row=db.execute('SELECT target_id FROM outbound_request WHERE request_id=?',('prefixed-'+str(i),)).fetchone()
+                self.assertEqual(row[0],'external-'+str(i))
+            missing=await self.submit('ou_unknown.owner','ungranted-'+str(i))
+            self.assertEqual(missing['reason'],'target_identity_unavailable','EXT_TARGET_PREFIX_UNAUTHORIZED_DIRECTORY')
+            self.assertEqual(missing['phase'],'rejected')
+        self.assertEqual(self.frames,[])
+        self.assertEqual(self.counts(),(3,0))
+
+    async def test_legacy_two_part_unknown_fence_remains_queryable_without_replay(self):
+        import hashlib
+        target='ou_fixture#u_owner'
+        metadata={}
+        digest=hashlib.sha256(json.dumps([target,'fixture-body',metadata],ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+        with self.writer.queue.db() as db:
+            db.execute('INSERT INTO outbound_external_request VALUES(?,?,?,?,?)',('legacy-two','a'*32,self.source,digest,time.time()))
+        result=await self.handler.status('legacy-two')
+        self.assertEqual(result['phase'],'unknown')
+        self.assertEqual(result['source_message_id'],'a'*32)
+        retry=await self.submit(target,'legacy-two')
+        self.assertEqual(retry['reason'],'invalid_external_target')
+        result=await self.handler.status('legacy-two')
+        self.assertEqual(result['phase'],'unknown')
+        self.assertEqual(result['source_message_id'],'a'*32)
+        self.assertEqual(self.frames,[])
+        self.assertEqual(self.counts(),(0,1))
 
     async def test_preserves_business_meta_without_agent_receipt_or_recovery_flags(self):
         meta={'kind':'reply','in_reply_to':'fixture-parent','reply_to':'fixture-origin',
@@ -612,14 +652,14 @@ class ExternalSendCompatibilityTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.frames,[]);self.assertEqual(self.counts(),(1,0))
 
     async def test_static_unsupported_shapes_are_not_retryable(self):
-        for i,target in enumerate(('ou_fixture','ou_#u_owner#UnifiedRobot','ou_fixture##UnifiedRobot',
+        for i,target in enumerate(('ou_AG17.owner#u_owner#UnifiedRobot','oc_AG17.owner#u_owner#UnifiedRobot','ou_fixture','ou_#u_owner#UnifiedRobot','ou_fixture##UnifiedRobot',
                                    'ou_fixture#u_owner#','ou_fixture#u_owner#bot#extra',
                                    'other#u_owner#Bot','@everyone','child.root.owner',
                                    'ou_fixture＃u_owner＃UnifiedRobot','peer#','https://example.invalid',
                                    'mailto:user@example.invalid','devplatform:personal:ou_fixture')):
             with self.subTest(target=target):
                 out=await self.submit(target,str(i))
-                self.assertEqual(out['phase'],'rejected');self.assertFalse(out['retryable'])
+                self.assertEqual(out['phase'],'rejected','EXT_TARGET_MALFORMED_THREE');self.assertFalse(out['retryable'])
         self.assertEqual(self.frames,[]);self.assertEqual(self.counts(),(0,0))
 
     async def test_external_and_agent_request_ids_share_conflict_fence(self):
