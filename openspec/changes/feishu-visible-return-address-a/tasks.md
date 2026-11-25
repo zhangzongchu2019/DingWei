@@ -5,6 +5,7 @@
 - [x] T-04 新保护逐条撤修刀红与恢复绿。
 - [x] T-05 完整helper门＋cmd/workpulse等相关Go整包PG strict，原始日志与用例数。
 - [x] T-06 报告/推送/核远端，待独立复核。
+- [ ] T-07 获组长/业主授权后完成真实飞书私聊可见地址头验收及具名群聊/相邻提及实样格并回写；当前仅自动化/运维门完成，真实格仍未执行。
 
 ## 交接记录
 2026-11-24 coder56solzzc，基434e1518；完成授权与挂点读取；正在实现；不改helper/B/版本/迁移，不部署。
@@ -17,3 +18,14 @@
 
 
 2026-11-25 coder56solzzc，r64c自main642815479仅合冻结A291896a0（独立PASS c773a5fa），无冲突、A产品/测试原字节。源码21952da1e，版本独立7bfa763da使root/Go为.46、helper仍.45；按组长最终5测试例外完成版本断言/逐blob守卫与真实MCP探针调整，helper仅两测试例外，其余blob含lock均等434e1518。4刀业务红/恢复0，MCP探针改前红改后绿及错helper版本0/1/0。九包PG strict0（3146/42具名skip/0fail，显式lockPython执行真实跨运行时）、完整canonical0（双1344/99、Python27文件313用例、shell2）、官方Go1.22.2 build.sh0（SOURCE21952、Hub实际version .46/21952），三库83/2/23升级无变化。idle原生全量68套全部rc0（5328/s、正式双引擎注册腿均绿）；不发helper包、不推main、不部署。R64C-O1：本树禁止打helper包，待下次带helper发布恢复同号解除；真实飞书及现网仍待组长窗口。
+
+
+## r64c清账交接（2026-11-25）
+
+- 执行者coder56solzzc.zzc；发布源21952da1ea9401c0ff8697dda4a2870953170fe9，清账基5c64fdb5a602bef8fd6b9e1af605bedf5c3c43c7。
+- 完成：逐条复核7项；原已勾保持原层次，本次不新增完成勾选。可取证据：docs/reviews/r64c-integration-20261125/REPORT.md @ 5c64fdb5a602bef8fd6b9e1af605bedf5c3c43c7。
+- 独立复核：docs/reviews/feishu-addr-a-review-20261125/REVIEW.md @ c773a5facc422fa3d475e5601cebf9a90692d317。
+- r64c上线及未执行格：docs/reviews/prodops-r64c-prod-execution-20261125/RESULT.md @ cf88d37d1dcdd97bfcce2c8938cee6fd2fb39a8b；ruling ㊿ @ 526fa5d1976446dfbbac4a188457af0d29648a3b。
+
+- 未完成/边界：技术实现/独立复核/集成/现网运维已完成；业主可信飞书私聊头实测及授权群聊/相邻提及实样未执行，补列T-07，不以补180非阻断SWITCH_PASS冒充业务验收。
+- 下一步：保留change与未勾项，由所列责任方补证再复核；本次不归档，不新增真实环境/部署授权。

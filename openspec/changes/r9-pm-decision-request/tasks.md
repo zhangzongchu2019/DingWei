@@ -77,3 +77,11 @@ S-R10-R9-PROPOSALS第二阶段R9；S-R51-R9-IMPL执行者togpt60lunazzc.zzc。R1
 - 可取证据：docs/reviews/r64a-closeout-20261124/TABLE.md @ 5e7bd343d2766ea08ef5d9a6803d8dd04e6abb82。
 - 未完成/边界：T-10验收后独立预发/生产GO与切换就绪证据仍缺；通用r64b发布不冒认R9功能验收。
 - 下一步：保留此change与未勾项，由上述责任方补证后复核；本次不归档。
+
+
+## r64c清账交接（2026-11-25）
+
+- 执行者coder56solzzc.zzc；发布源21952da1ea9401c0ff8697dda4a2870953170fe9，清账基5c64fdb5a602bef8fd6b9e1af605bedf5c3c43c7。
+- 完成：逐条复核12项；原已勾保持原层次，本次不新增完成勾选。可取证据：docs/reviews/r64b-closeout-20261125/TABLE.md @ 642815479a346a41c48d9b68da08e689ed675cbc。
+- 未完成/边界：T-10独立验收后预发/生产GO及切换就绪未齐；通用r64c发布不冒认R9专项验收。
+- 下一步：保留change与未勾项，由所列责任方补证再复核；本次不归档，不新增真实环境/部署授权。

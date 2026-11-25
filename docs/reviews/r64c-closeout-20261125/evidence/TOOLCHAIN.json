@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-25T11:33:08.247715+00:00",
+  "uid": 1001,
+  "go_readlink": "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go",
+  "go_binary_sha256": "0c400948a291e457233182eb257d63ce42d2adc1f66f2c871a4c4f4032d744f4",
+  "go_version": "go version go1.22.2 linux/amd64",
+  "lock_python": "Python 3.12.3",
+  "openspec_version": "1.16.0",
+  "node_version": "v22.23.1"
+}

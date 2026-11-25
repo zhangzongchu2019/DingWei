@@ -53,3 +53,11 @@ Commits: REWORK-2 product/test `9f56cc77`; evidence and report will follow as an
 - 可取证据：docs/reviews/pwa-impl-review-20261124/rereview3/REREVIEW-3.md @ 38f96448a5256a284743d46dc4a11f656718ee7e。
 - 未完成/边界：自动化/WebKit/门及交审已补齐；iOS/Android物理安装、冷启动与登录/退出撤销仍SKIP，新增明确T-10待业主/授权真机执行；不把记录SKIP勾选当执行通过。
 - 下一步：保留此change与未勾项，由上述责任方补证后复核；本次不归档。
+
+
+## r64c清账交接（2026-11-25）
+
+- 执行者coder56solzzc.zzc；发布源21952da1ea9401c0ff8697dda4a2870953170fe9，清账基5c64fdb5a602bef8fd6b9e1af605bedf5c3c43c7。
+- 完成：逐条复核27项；原已勾保持原层次，本次不新增完成勾选。可取证据：docs/reviews/r64b-closeout-20261125/TABLE.md @ 642815479a346a41c48d9b68da08e689ed675cbc。
+- 未完成/边界：T-10 iOS/Android物理安装、冷启动、登录/退出撤销未执行；自动化已完成但不替代真机。
+- 下一步：保留change与未勾项，由所列责任方补证再复核；本次不归档，不新增真实环境/部署授权。

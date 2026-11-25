@@ -1,0 +1,32 @@
+{
+  "profiles": [
+    {
+      "actual": 1344,
+      "actual_SH_DRIVER": "claude",
+      "expected": 1344,
+      "files": 99,
+      "groups": [
+        1332,
+        12
+      ],
+      "profile": "claude",
+      "rc": 0
+    },
+    {
+      "actual": 1344,
+      "actual_SH_DRIVER": "codex",
+      "expected": 1344,
+      "files": 99,
+      "groups": [
+        1332,
+        12
+      ],
+      "profile": "codex",
+      "rc": 0
+    }
+  ],
+  "python_file_count": 27,
+  "shell_file_count": 2,
+  "build_tests_ok": true,
+  "named_skips": []
+}

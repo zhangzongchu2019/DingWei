@@ -1,0 +1,72 @@
+{
+  "object": "cf88d37d1dcdd97bfcce2c8938cee6fd2fb39a8b",
+  "U1_other_four_dependencies_unchanged": [
+    {
+      "file": "hub-ws-identity-probe.py",
+      "byte_identical": true,
+      "sha256": "ee8c21c8d293cf393c1c3199f922596374110867e4ef99d9c0d76f55469244aa"
+    },
+    {
+      "file": "r39-1-a-switch-20261026.py",
+      "byte_identical": true,
+      "sha256": "ab6b533fdac8236a132c7018b852120ca642cf364d7ca6c3b1a829e5726a970e"
+    },
+    {
+      "file": "r50-state-snapshot.py",
+      "byte_identical": true,
+      "sha256": "1e8ad33c9c3b529d2606d250b00c3b16a97e633091cfe2a9be2bc8e7b2826c2c"
+    },
+    {
+      "file": "stderr_tail.py",
+      "byte_identical": true,
+      "sha256": "40f436404f5b4178b9f56316b9bd2e210f864cdb00eca3f1cd44846c8b69a773"
+    }
+  ],
+  "receipt_stage_counts": {
+    "migration_mode": 1,
+    "dependency_preflight_pass": 1,
+    "r53_reference_snapshot_match": 1,
+    "state_snapshot_match": 1,
+    "opening_effective_paths": 1,
+    "history_storage_preflight": 1,
+    "new_optional_unit_env_absent": 1,
+    "toolchain_gate_pass": 1,
+    "service_user_chdir_exec_pass": 1,
+    "view_old_response_baseline": 1,
+    "r53_open_routes": 23,
+    "pg_outbox_preflight": 1,
+    "pg_r53_schema_gate": 24,
+    "pg_r62_schema_gate": 24,
+    "pg_r63_schema_gate": 24,
+    "pg_r64b_schema_gate": 24,
+    "pg_old_migration_baseline": 1,
+    "fr1_default_off_preflight": 1,
+    "preflight_pass": 1,
+    "old_hub_stop_result": 1,
+    "stop_poll": 1,
+    "stopped_old_hub": 1,
+    "history_env_unchanged": 1,
+    "switched_hub_link": 1,
+    "started_new_hub": 1,
+    "history_db_readonly": 22,
+    "pg_migration_verified": 23,
+    "referrer_policy_same_origin": 4,
+    "new_hub_ready": 1,
+    "recovery_hub_timing": 1,
+    "recovery_timing": 2,
+    "RECOVERY_TIMING_WARNING": 1,
+    "view_verified": 22,
+    "authenticated_ws_identity_pass": 1,
+    "five_minute_session_reconnect": 1,
+    "z3_journal_counts": 1,
+    "five_minute_pass": 1,
+    "history_journal_clean": 1,
+    "feishu_ws_single": 1,
+    "fr1_default_off_post_switch": 1,
+    "external_probe_summary": 1,
+    "SWITCH_PASS": 1
+  },
+  "failure_or_rollback_stages": [],
+  "terminal_only": "SWITCH_PASS",
+  "prod_access": false
+}

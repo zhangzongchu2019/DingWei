@@ -23,3 +23,11 @@
 - 可取证据：docs/reviews/feishu-reply-route-impl-a-review-20261123/rereview1/REREVIEW.md @ b23f13c0770d52b34bcee59964ccaaecb821a37f。
 - 未完成/边界：FR1-LIVE-01/02/03真实灰度未执行；prodops封存flags表明开关未启用。
 - 下一步：保留此change与未勾项，由上述责任方补证后复核；本次不归档。
+
+
+## r64c清账交接（2026-11-25）
+
+- 执行者coder56solzzc.zzc；发布源21952da1ea9401c0ff8697dda4a2870953170fe9，清账基5c64fdb5a602bef8fd6b9e1af605bedf5c3c43c7。
+- 完成：逐条复核8项；原已勾保持原层次，本次不新增完成勾选。可取证据：docs/reviews/r64b-closeout-20261125/TABLE.md @ 642815479a346a41c48d9b68da08e689ed675cbc。
+- 未完成/边界：T-08 FR1-LIVE-01/02/03真实灰度未执行，FR1仍默认关/operation0；由组长另排。
+- 下一步：保留change与未勾项，由所列责任方补证再复核；本次不归档，不新增真实环境/部署授权。
