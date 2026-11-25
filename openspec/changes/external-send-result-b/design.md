@@ -1,0 +1,12 @@
+# 技术决策
+
+完整协议与数据面见../../../docs/reviews/feishu-addr-b-checkpoint-20261125/DESIGN.md；迁移见SCHEMA-DRAFT.md；测量见SLO-FAULT-PLAN.md。
+
+所有新接口/状态/错误对应FRB-001～010：cap、DW_EXTERNAL_SEND_RECEIPT_V1_ENABLED及协商001；认证K/HMAC/可信domain配置及epoch、idempotency_conflict与permission_denied 002；preparing/queued与external_admission_unavailable 003；sending/unknown、external_result_unknown 004；external_sent、external_api_accepted 005；代际与external_confirmation_invalid 006；查询控制帧、external_result_unavailable/expired及CLI形状007；旁表与external_result_capacity 008；unsupported transport/回退隔离009；unknown比例与窗口010。所有reason仅固定枚举，不拼异常正文。准入前可证明未接管的仓储失败retryable=true；已有fence或可能提交的所有unknown retryable=false；权限/冲突/静态不支持拒绝retryable=false。caller重试不得换source掩盖原unknown。
+
+2026-11-25组长已核定D-B01～03。现已实施SQLite 0085（应用账本83→84，history2/PG23不变）及helper旁表，原五列表不ALTER；历史C审计固定5c64fdb5，新B路径与lock另有负测，不允许环境跳过。实现不抬号；冻结时由组长占号并恢复root/Go/helper同号，当前不打helper包。临时库新建/升级/重复及真实冻结C引擎回退证据见本件实施报告。
+
+
+## 实施入口
+
+仓储 internal/store/external_send.go、协议 internal/m8/external_send.go、物理出口 cmd/workpulse/external_send.go、helper sessionhelper/external_send.py 与 outbound_recovery.py。队列前preparing与队列内queued分开；B结果FULL同步提交后才允许API成功回执；CAS提交不明仅把本token转unknown，不能触发Send。查询可按同job/intent/actor/credential/scope及双HMAC修复精确PG既有事实，不执行任何业务Route/Enqueue/Send。运维口径见docs/runbooks/FEISHU-EXTERNAL-RESULT-B.md；独立复核与真实外发/三席升级尚待另令。
