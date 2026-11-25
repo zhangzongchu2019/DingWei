@@ -87,17 +87,18 @@ chmod 0600 ~/.config/dingwei-mcp/token
    codex mcp list
    ```
    不能确认 CLI 实际读取了刚修改的配置时应停止，不运行桥接脚本。
-3. 使用仓内随附的限定读取桥接脚本 [bridge_codex_file_backend.py](examples/mcp-auto-recv/bridge_codex_file_backend.py)（配套三格伪造夹具自测 [test_bridge_codex_file_backend.py](examples/mcp-auto-recv/test_bridge_codex_file_backend.py)）：
+3. 使用仓内随附的限定读取桥接脚本 [bridge_codex_file_backend.py](examples/mcp-auto-recv/bridge_codex_file_backend.py)（配套伪造夹具自测 [test_bridge_codex_file_backend.py](examples/mcp-auto-recv/test_bridge_codex_file_backend.py)）。运行桥接前必须显式设置环境变量 `DW_MCP_SERVER_URL`（仅接受 `https://` 地址，无缺省域名）：
    ```sh
    # 先用伪造夹具自测（不触碰真实 $CODEX_HOME 与真实 token）
    python3 docs/guides/examples/mcp-auto-recv/test_bridge_codex_file_backend.py
 
-   # 确认三格通过后再执行实际桥接
+   # 确认自测通过后，设置目标 MCP 服务地址并执行实际桥接（请替换为您的实际公开源环境变量）
+   export DW_MCP_SERVER_URL="${DW_PUBLIC_ORIGIN}/mcp"
    python3 docs/guides/examples/mcp-auto-recv/bridge_codex_file_backend.py
    ```
+   - 脚本从环境变量 `DW_MCP_SERVER_URL` 读取目标地址（要求 `https://`，去尾斜杠后精确比较）；未设置或不合法时以退出码 `1` 静默退出、不写文件。
    - 脚本仅打开 `$CODEX_HOME/.credentials.json`（拒绝软链接与超长文件），只接受 `server_url` 唯一精确匹配的记录；零匹配、多匹配、字段异常或目标为软链接时均非零退出且 stdout/stderr 为空，不打印任何凭据字段。
    - 成功后以 `0700` 目录、`0600` 临时文件原子替换写入 `~/.config/dingwei-mcp/token`，终端仅输出 `written expires_at_utc=...Z`。严禁使用 `cat`、`jq`、调试日志或编辑器查看 `.credentials.json`。
-   - 注：随附桥接脚本为原样搬运版本，其内部 `SERVER_URL` 常量固定为目标服务地址；若部署在自定义 `$DW_PUBLIC_ORIGIN` 环境，请先核对脚本内目标地址再执行。
 4. **桌面版与 CLI 共享状态（未核实）**：[OpenAI Help](https://help.openai.com/en/articles/20001607-using-daybreak-in-codex-cli) 仅确认 CLI 默认读取 `~/.codex/config.toml` 且 Desktop 可通过设置菜单打开 `config.toml`，但未保证桌面进程与独立 CLI 必然共用同一 `CODEX_HOME` 或同一 OAuth credentials store（均标为**未核实**）。无法确认二者指向同一目录时不做桥接。
 5. **恢复原存储后端**：仍在 `file` 后端生效时先运行 `codex mcp logout dingwei` 清理该服务的本地 OAuth 凭据（勿删整个 `.credentials.json`，以免误删其他 MCP 凭据）；将 `mcp_oauth_credentials_store` 改回原值（原未设置则删去该行回到 `auto`），重启 Codex 后再执行 `codex mcp login dingwei` 于原后端重新登录。
 

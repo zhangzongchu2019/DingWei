@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-# Source commit: e64e5786647b8ce5875ba62e80bfb3c6d6ee0fa1
+# 改编自 e64e5786647b8ce5875ba62e80bfb3c6d6ee0fa1，差异：服务地址改环境变量 DW_MCP_SERVER_URL
 """Copy only the exact DingWei Codex MCP access token into the hook file.
 
 This script is intentionally silent unless it succeeds. Never add debugging or
-credential dumps. The target URL and the two destination paths are fixed.
+credential dumps. The target URL is read from DW_MCP_SERVER_URL (HTTPS required;
+no default domain) and the two destination paths are fixed.
 """
 from __future__ import annotations
 
@@ -13,9 +14,33 @@ import os
 import pathlib
 import stat
 import tempfile
+import urllib.parse
 
-SERVER_URL = "https://dw123.cmjrt.com/mcp"
+SERVER_URL_ENV = "DW_MCP_SERVER_URL"
 MAX_CREDENTIALS_BYTES = 2 * 1024 * 1024
+
+
+def _normalize_https_url(value: object) -> str:
+    if not isinstance(value, str) or not value or value != value.strip():
+        raise ValueError
+    if any(ord(ch) < 32 or ord(ch) == 127 or ch.isspace() for ch in value):
+        raise ValueError
+    parsed = urllib.parse.urlsplit(value)
+    if parsed.scheme != "https" or not parsed.netloc or not parsed.hostname:
+        raise ValueError
+    if parsed.username is not None or parsed.password is not None:
+        raise ValueError
+    if parsed.query or parsed.fragment:
+        raise ValueError
+    normalized = value.rstrip("/")
+    if not normalized or normalized == "https:":
+        raise ValueError
+    return normalized
+
+
+def _target_server_url() -> str:
+    raw = os.environ.get(SERVER_URL_ENV)
+    return _normalize_https_url(raw)
 
 
 def _read_codex_credentials() -> object:
@@ -41,14 +66,16 @@ def _read_codex_credentials() -> object:
     return json.loads(raw.decode("utf-8"))
 
 
-def _matching_record(document: object) -> tuple[str, int]:
+def _matching_record(document: object, target_url: str) -> tuple[str, int]:
     if not isinstance(document, dict):
         raise ValueError
-    matches = [
-        value
-        for value in document.values()
-        if isinstance(value, dict) and value.get("server_url") == SERVER_URL
-    ]
+    matches = []
+    for value in document.values():
+        if not isinstance(value, dict):
+            continue
+        candidate_url = value.get("server_url")
+        if isinstance(candidate_url, str) and candidate_url.rstrip("/") == target_url:
+            matches.append(value)
     if len(matches) != 1:
         raise ValueError
     record = matches[0]
@@ -119,8 +146,9 @@ def _write_hook_token(token: str) -> None:
 
 def main() -> int:
     try:
+        target_url = _target_server_url()
         document = _read_codex_credentials()
-        token, expires_at_ms = _matching_record(document)
+        token, expires_at_ms = _matching_record(document, target_url)
         _write_hook_token(token)
         expires_at = dt.datetime.fromtimestamp(
             expires_at_ms / 1000, tz=dt.timezone.utc

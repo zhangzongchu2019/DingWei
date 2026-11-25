@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# Source commit: e64e5786647b8ce5875ba62e80bfb3c6d6ee0fa1
-"""Three fake-credential checks for bridge_codex_file_backend.py only."""
+# 改编自 e64e5786647b8ce5875ba62e80bfb3c6d6ee0fa1，差异：服务地址改环境变量 DW_MCP_SERVER_URL 与虚构夹具地址，新增未设与非法环境变量用例
+"""Fake-credential checks for bridge_codex_file_backend.py only."""
 from __future__ import annotations
 
 import json
@@ -12,13 +12,18 @@ import sys
 import tempfile
 
 SCRIPT = pathlib.Path(__file__).with_name("bridge_codex_file_backend.py")
-URL = "https://dw123.cmjrt.com/mcp"
+URL = "https://mcp.example.invalid/mcp"
 FAKE = "FAKE_ONLY_NOT_A_REAL_BEARER_20261125"
 EXPIRES = 1_800_000_000_000
 EXPECTED = "written expires_at_utc=2027-01-15T08:00:00Z\n"
 
 
-def run_case(name: str, entries: dict[str, dict], want_success: bool) -> str:
+def run_case(
+    name: str,
+    entries: dict[str, dict],
+    want_success: bool,
+    server_url_env: str | None = URL,
+) -> str:
     with tempfile.TemporaryDirectory(prefix="codex-bridge-fake-") as root:
         base = pathlib.Path(root)
         codex_home = base / "fake-codex-home"
@@ -32,6 +37,10 @@ def run_case(name: str, entries: dict[str, dict], want_success: bool) -> str:
         env["CODEX_HOME"] = str(codex_home)
         env["HOME"] = str(target_home)
         env.pop("CODEX_INTERNAL_ORIGINATOR_OVERRIDE", None)
+        if server_url_env is None:
+            env.pop("DW_MCP_SERVER_URL", None)
+        else:
+            env["DW_MCP_SERVER_URL"] = server_url_env
         result = subprocess.run(
             [sys.executable, str(SCRIPT)],
             env=env,
@@ -68,8 +77,10 @@ def entry(url: str = URL) -> dict:
 
 def main() -> int:
     print(run_case("one_match", {"one": entry()}, True))
-    print(run_case("zero_match", {"other": entry("https://example.invalid/mcp")}, False))
+    print(run_case("zero_match", {"other": entry("https://other.example.invalid/mcp")}, False))
     print(run_case("two_matches", {"one": entry(), "two": entry()}, False))
+    print(run_case("missing_env", {"one": entry()}, False, server_url_env=None))
+    print(run_case("invalid_env_http", {"one": entry("http://mcp.example.invalid/mcp")}, False, server_url_env="http://mcp.example.invalid/mcp"))
     return 0
 
 
