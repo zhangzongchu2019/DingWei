@@ -48,8 +48,12 @@ func ParseConfig(get func(string) string) (Config, error) {
 		}
 		*f.value = n
 	}
-	if !c.Limits.Valid() {
+	if !c.Valid() {
 		return c, errors.New("external_send_limit_invalid")
 	}
 	return c, nil
+}
+
+func (c Config) Valid() bool {
+	return c.Limits.Valid() && c.QueryPerSecond >= 1 && c.QueryPerSecond <= 100 && c.MaxPending >= 1 && c.MaxPending <= 128
 }

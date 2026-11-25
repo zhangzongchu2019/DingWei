@@ -76,6 +76,9 @@ func (s *SQLite) GetExternalSendResult(ctx context.Context, k externalsend.Key) 
 	}
 	r, e := scanExternalSend(s.db.QueryRowContext(ctx, `SELECT `+externalSendColumns+` FROM external_send_result WHERE key_hash=?`, k.Hash()))
 	if e != nil || r != nil {
+		if e == nil && externalSendExpired(r, s.now()) {
+			return nil, externalsend.ErrExpired
+		}
 		return r, e
 	}
 	var state string
@@ -106,6 +109,9 @@ func (s *SQLite) ReserveExternalSend(ctx context.Context, in externalsend.Record
 		return nil, false, e
 	}
 	if old != nil {
+		if externalSendExpired(old, s.now()) {
+			return nil, false, externalsend.ErrExpired
+		}
 		if !sameExternalDigest(old.RequestDigest, in.RequestDigest) || !sameExternalDigest(old.SemanticDigest, in.SemanticDigest) {
 			return nil, false, externalsend.ErrConflict
 		}
@@ -260,9 +266,16 @@ func (s *SQLite) CompleteExternalSend(ctx context.Context, job, attempt, msgID s
 		return externalsend.ErrState
 	}
 	now := s.now().UnixMilli()
-	_, e = tx.ExecContext(ctx, `UPDATE external_send_result SET state='external_sent',external_message_id=?,reason='external_api_accepted',api_returned_ms=?,result_committed_ms=?,updated_ms=? WHERE job_id=? AND state IN ('sending','unknown') AND attempt_token=?`, msgID, apiReturnedMS, now, now, job, attempt)
+	result, e := tx.ExecContext(ctx, `UPDATE external_send_result SET state='external_sent',external_message_id=?,reason='external_api_accepted',api_returned_ms=?,result_committed_ms=?,updated_ms=? WHERE job_id=? AND state IN ('sending','unknown') AND attempt_token=?`, msgID, apiReturnedMS, now, now, job, attempt)
 	if e != nil {
 		return e
+	}
+	n, e := result.RowsAffected()
+	if e != nil {
+		return e
+	}
+	if n != 1 {
+		return externalsend.ErrState
 	}
 	return tx.Commit()
 }
@@ -380,4 +393,35 @@ func (s *SQLite) GetExternalSendPayload(ctx context.Context, job string) (*model
 		return nil, e
 	}
 	return m, nil
+}
+
+func externalSendExpired(r *externalsend.Record, now time.Time) bool {
+	return (r.State == externalsend.Sent || r.State == externalsend.Rejected || r.State == externalsend.Unknown) && r.UpdatedMS < now.Add(-externalsend.Retention).UnixMilli()
+}
+
+// PrepareExternalSendRollback is an offline, exclusive-owner operation. Callers
+// must stop new Hub/worker admission first, preserve snapshots and independently
+// authorize the rollback. It does not drop additive schema or anti-replay rows.
+func (s *SQLite) PrepareExternalSendRollback(ctx context.Context) (int64, error) {
+	tx, closeConn, e := s.externalSendTx(ctx)
+	if e != nil {
+		return 0, e
+	}
+	defer closeConn()
+	defer tx.Rollback()
+	if _, e = tx.ExecContext(ctx, `UPDATE external_send_result SET state='unknown',reason='external_result_unknown',updated_ms=? WHERE state IN ('preparing','queued','sending')`, s.now().UnixMilli()); e != nil {
+		return 0, e
+	}
+	result, e := tx.ExecContext(ctx, `UPDATE message SET status=CASE WHEN (SELECT state FROM external_send_result WHERE job_id=message.id)='external_sent' THEN 'done' ELSE 'dead' END,error='external_result_rollback_isolated' WHERE direction='out' AND status IN ('queued','processing') AND EXISTS(SELECT 1 FROM external_send_result WHERE job_id=message.id)`)
+	if e != nil {
+		return 0, e
+	}
+	n, e := result.RowsAffected()
+	if e != nil {
+		return 0, e
+	}
+	if e = tx.Commit(); e != nil {
+		return 0, e
+	}
+	return n, nil
 }

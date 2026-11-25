@@ -94,6 +94,9 @@ type Hub struct {
 	AgentFeishuCopies      extseat.AgentFeishuCopyService
 	TempGroups             *tempgroup.Service
 
+	ExternalSends           *ExternalSendService
+	externalMaintenanceOnce sync.Once
+
 	stickyLanes         stickyLanes
 	stickyCleanupMu     sync.Mutex
 	stickyCleanupCursor store.FeishuStickyKey
@@ -294,6 +297,12 @@ type sessionClient struct {
 
 	heartbeat            *sessionHeartbeatCache // Observational self-report, bound to this authenticated connection.
 	lastHeartbeatAttempt time.Time              // Read/written under h.mu; rejected attempts do not renew the cache.
+
+	externalSendReady    bool
+	externalSendRequired bool
+	externalWaiters      int
+	externalQuerySecond  int64
+	externalQueryCount   int
 
 	fr1CredentialHash  string
 	metricsAgentID     string // Set only by dedicated credential admission, never helper JSON.
@@ -1405,6 +1414,12 @@ func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmi
 			_ = c.write(r.Context(), errorEnvelope(keyID, sessionName, "", "信封解析失败："+err.Error()))
 			continue
 		}
+		if _, requested := env.Meta[externalSendCapability]; requested {
+			if err := decodeExternalSendNumbers(data, &env); err != nil {
+				_ = c.write(r.Context(), errorEnvelope(keyID, sessionName, env.ID, "external_confirmation_invalid"))
+				continue
+			}
+		}
 		diag.worker(metaString(env.Meta, "type"))
 		if h.handleSessionCapability(c, env) || h.handleSubAgentControl(r.Context(), c, env) {
 			continue
@@ -1501,6 +1516,9 @@ func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmi
 		delete(env.Meta, "source_session_name")
 		delete(env.Meta, hubIngressMetaKey)
 		env.Meta[hubIngressMetaKey] = hubIngressAgent
+		if h.handleExternalSend(r.Context(), c, env) {
+			continue
+		}
 		if h.handleRecoverableOutbound(r.Context(), c, env) {
 			continue
 		}
@@ -4770,6 +4788,7 @@ func (h *Hub) handleSessionCapability(c *sessionClient, env model.Envelope) bool
 	c.stateMu.Unlock()
 	h.writeSubAgentCapability(c, env)
 	h.writeOutboundCapabilities(c, env)
+	h.writeExternalSendCapability(c, env)
 	if metaBool(env.Meta, "file_upload_v1") {
 		// 只作统计（组长裁定 C）：上传说明由 helper 自行附加，Hub 不据此下发任何内容。
 		log.Printf("session capability file_upload_v1=true key_id=%s session=%s conn_seq=%d", c.keyID, c.sessionName, c.connSeq)
@@ -5316,7 +5335,11 @@ func (h *Hub) routeToFeishu(ctx context.Context, to address, env model.Envelope)
 	if err = h.prepareFeishuReply(ctx, env, &outMessage, to.OpenID); err != nil {
 		return err
 	}
-	err = h.Outbound.Enqueue(ctx, outMessage)
+	if handled, externalErr := h.commitExternalSend(ctx, outMessage, to.OpenID); handled {
+		err = externalErr
+	} else {
+		err = h.Outbound.Enqueue(ctx, outMessage)
+	}
 	if err != nil {
 		return err
 	}

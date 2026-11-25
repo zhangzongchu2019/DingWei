@@ -6,6 +6,7 @@ capacity rejects new admissions rather than silently reopening request IDs.
 from __future__ import annotations
 import contextlib
 import hashlib
+import hmac
 import json
 import os
 import re
@@ -63,6 +64,16 @@ class OutboundQueue:
             CREATE TABLE IF NOT EXISTS outbound_external_request(
               request_id TEXT PRIMARY KEY, source_id TEXT NOT NULL UNIQUE,
               sender_address TEXT NOT NULL, digest TEXT NOT NULL, created REAL NOT NULL);
+            CREATE TABLE IF NOT EXISTS outbound_external_result_v1(
+              request_id TEXT PRIMARY KEY, source_id TEXT NOT NULL UNIQUE,
+              authenticated_sender_id TEXT NOT NULL, owner_domain TEXT NOT NULL,
+              request_digest TEXT NOT NULL,
+              state TEXT NOT NULL CHECK(state IN ('unknown','external_sent','rejected')),
+              external_message_id TEXT NOT NULL DEFAULT '', reason TEXT NOT NULL DEFAULT '',
+              observed_at REAL NOT NULL,
+              result_version INTEGER NOT NULL DEFAULT 1 CHECK(result_version=1),
+              CHECK(state<>'external_sent' OR length(external_message_id)>0));
+
 
             ''')
 
@@ -318,3 +329,95 @@ class OutboundQueue:
                 db.execute("UPDATE outbound_request SET body=CASE WHEN ever_attempted=0 THEN '' ELSE body END,meta=CASE WHEN ever_attempted=0 THEN '{}' ELSE meta END,state=?,reason='outbound_recovery_unsupported' WHERE request_id=?",(phase,row['request_id']))
                 self.record(db,row,phase,'outbound_recovery_unsupported')
             db.commit()
+
+    def external_fence(self, request_id, sender_address):
+        with self.db() as db:
+            row = db.execute('SELECT * FROM outbound_external_request WHERE request_id=?', (request_id,)).fetchone()
+            if row is None:
+                return None
+            if not sender_address or row['sender_address'] != sender_address:
+                raise QueueRejected('sender_identity_changed')
+            return dict(row)
+
+    def record_external_result(self, request_id, sender_address, stable_sender, result=None):
+        """Bind/settle a companion row; the legacy five-column fence is immutable.
+
+        The caller must first verify WS/nonce/generation. Recheck the durable
+        fence and stable actor here, before exposing any received success.
+        """
+        from .external_send import valid_message_id
+        if (not isinstance(stable_sender, str) or not 0 < len(stable_sender) <= 256
+                or not isinstance(sender_address, str) or len(sender_address.split('#')) != 2):
+            raise QueueRejected('external_identity_unavailable')
+        owner = sender_address.split('#')[1]
+        with self.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            db.execute('DELETE FROM outbound_external_result_v1 WHERE observed_at<?',(self.clock()-30*86400,))
+            fence = db.execute('SELECT * FROM outbound_external_request WHERE request_id=?', (request_id,)).fetchone()
+            if fence is None or fence['sender_address'] != sender_address:
+                raise QueueRejected('sender_identity_changed')
+            prior = db.execute('SELECT * FROM outbound_external_result_v1 WHERE request_id=?', (request_id,)).fetchone()
+            if prior and (prior['authenticated_sender_id'] != stable_sender or prior['owner_domain'] != owner
+                          or prior['source_id'] != fence['source_id'] or not hmac.compare_digest(prior['request_digest'], fence['digest'])):
+                raise QueueRejected('sender_identity_changed')
+            if prior is None:
+                db.execute('INSERT INTO outbound_external_result_v1(request_id,source_id,authenticated_sender_id,owner_domain,request_digest,state,observed_at) VALUES(?,?,?,?,?,?,?)',
+                           (request_id,fence['source_id'],stable_sender,owner,fence['digest'],'unknown',self.clock()))
+            if result is not None:
+                if not isinstance(result, dict):
+                    raise QueueRejected('external_confirmation_invalid')
+                state, reason, message_id = result.get('state'), result.get('reason', ''), ''
+                if state not in ('preparing', 'queued', 'sending', 'unknown', 'rejected', 'external_sent'):
+                    raise QueueRejected('external_confirmation_invalid')
+                if state == 'external_sent':
+                    message_id = result.get('external_message_id')
+                    if result.get('durable') is not True or not valid_message_id(message_id):
+                        raise QueueRejected('external_confirmation_invalid')
+                    reason = 'external_api_accepted'
+                elif state in ('preparing', 'queued', 'sending'):
+                    state, reason = 'unknown', 'external_delivery_pending'
+                if not isinstance(reason, str) or (reason and re.fullmatch(r'[a-z_]{1,64}', reason) is None):
+                    reason = 'external_result_unknown'
+                if prior is not None and prior['state'] == 'external_sent':
+                    if state == 'external_sent' and prior['external_message_id'] != message_id:
+                        raise QueueRejected('idempotency_conflict')
+                    # A timeout/miss/rejection cannot undo an already stored fact.
+                elif prior is None or prior['state'] != 'rejected':
+                    db.execute('UPDATE outbound_external_result_v1 SET observed_at=CASE WHEN state<>? OR external_message_id<>? THEN ? ELSE observed_at END,state=?,external_message_id=?,reason=? WHERE request_id=?',
+                               (state,message_id,self.clock(),state,message_id,reason,request_id))
+            current = db.execute('SELECT * FROM outbound_external_result_v1 WHERE request_id=?', (request_id,)).fetchone()
+            try:
+                db.commit()
+            except sqlite3.Error:
+                raise QueueCommitUnknown() from None
+            outcome = self.external_outcome(fence)
+            if current['state'] == 'external_sent':
+                outcome.update(phase='external_sent',accepted_by='feishu_api',outcome='accepted',
+                               reason='external_api_accepted',external_message_id=current['external_message_id'],confirmation='api_accepted',confirmation_text='飞书平台 API 已接受；不代表真人已读。')
+            elif current['state'] == 'rejected':
+                outcome.update(phase='rejected',accepted_by='none',outcome='definitive_failure',reason=current['reason'])
+            elif current['reason']:
+                outcome['reason'] = current['reason']
+            if outcome['outcome']=='unknown':
+                outcome['next_action']='query_status_only'
+                outcome['confirmation_text']=('Hub已持久接管，飞书结果待查询。' if outcome['reason']=='external_delivery_pending' else '结果未知，可用原请求号查询；请勿自动重发。')
+            return outcome
+
+    def read_external_result(self,request_id,sender_address,stable_sender):
+        with self.db() as db:
+            db.execute('DELETE FROM outbound_external_result_v1 WHERE observed_at<?',(self.clock()-30*86400,))
+            fence=db.execute('SELECT * FROM outbound_external_request WHERE request_id=?',(request_id,)).fetchone()
+            prior=db.execute('SELECT * FROM outbound_external_result_v1 WHERE request_id=?',(request_id,)).fetchone()
+            if fence is None or prior is None:return None
+            if (fence['sender_address']!=sender_address or prior['authenticated_sender_id']!=stable_sender
+                    or prior['owner_domain']!=sender_address.split('#')[-1]
+                    or prior['source_id']!=fence['source_id'] or not hmac.compare_digest(prior['request_digest'],fence['digest'])):
+                raise QueueRejected('sender_identity_changed')
+            outcome=self.external_outcome(fence)
+            if prior['state']=='external_sent':
+                outcome.update(phase='external_sent',accepted_by='feishu_api',outcome='accepted',reason='external_api_accepted',
+                               external_message_id=prior['external_message_id'],confirmation='api_accepted',confirmation_text='飞书平台 API 已接受；不代表真人已读。')
+            elif prior['state']=='rejected':
+                outcome.update(phase='rejected',accepted_by='none',outcome='definitive_failure',reason=prior['reason'])
+            elif prior['reason']:outcome['reason']=prior['reason']
+            return outcome
