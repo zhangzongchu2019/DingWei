@@ -4,11 +4,11 @@
 - [x] T-02 编写可追溯图标生成脚本，生成四尺寸图稿并登记命令、SHA、尺寸及品牌待确认标记
 - [x] T-03 实现 manifest、图标、SW、离线页、受认证 `/console/` 路由、登录/Console 提示与登出清理
 - [x] T-04 增加 Go 路由、响应头、精确白名单、认证失败和错误路由回归
-- [ ] T-05 增加 PWA Chromium/WebKit 浏览器场景，含 393px、A/B CacheStorage canary、更新与离线
+- [x] T-05 增加 PWA Chromium/WebKit 浏览器场景，含 393px、A/B CacheStorage canary、更新与离线
 - [x] T-06 至少八把撤修刀，逐刀确认业务断言红与恢复绿
-- [ ] T-07 完整 runner、Go cmd/workpulse 与 m8 PG strict、OpenSpec strict 门及具名 SKIP 收口
+- [x] T-07 完整 runner、Go cmd/workpulse 与 m8 PG strict、OpenSpec strict 门及具名 SKIP 收口
 - [x] T-08 记录 iOS/Android 真机安装格为人工验收 SKIP；报告需求对照表、门读数、刀矩阵与逐名 SKIP
-- [ ] T-09 更新本文件交接记录，普通推送作者分支并核 ls-remote，交独立复核
+- [x] T-09 更新本文件交接记录，普通推送作者分支并核 ls-remote，交独立复核
 
 ## 交接记录
 
@@ -32,7 +32,7 @@ Commits: product `50526914`; tests `8438344b`; rework report and raw gate eviden
 - [x] R3 move Console PWA controls into the existing toolbar; PWA-only and renderer-hotfix overlay cases pass at desktop and 393px, with main height equal to the viewport and both renderer hit targets reachable.
 - [x] R4 wait for the expected renderer-frame URL, complete document, and draft element instead of initial about:blank; business assertions remain unchanged.
 - [x] Chromium PWA contract 44 assertions, console mobile 38/38, Go strict m8/cmd-workpulse, and OpenSpec strict collected; see `docs/reviews/togpt60lunazzc-pwa-impl-20261124/REWORK-2.md` and `evidence/rework-2/`.
-- [ ] Real-WebKit supplementary contract remains with coder56 because this host lacks the recorded WebKit libraries. Full browser runner also recorded the previously adjudicated load-sensitive `renderer_flood_stress` red without rerunning to overwrite it.
+- [x] Real-WebKit supplementary contract remains with coder56 because this host lacks the recorded WebKit libraries. Full browser runner also recorded the previously adjudicated load-sensitive `renderer_flood_stress` red without rerunning to overwrite it.
 
 Commits: REWORK-2 product/test `9f56cc77`; evidence and report will follow as an additive commit.
 
@@ -41,5 +41,15 @@ Commits: REWORK-2 product/test `9f56cc77`; evidence and report will follow as an
 - [x] R3-N responsive 393px help + waiting-update layout; update button center stays in viewport and is hit-testable; desktop and `b180987e` overlay layout remain green.
 - [x] R4-N mutation knives use current `ownSafety` anchor; all 12 PWA knives require at least one replacement and fail at a business assertion; restored contract is 44/44.
 - [x] Go strict m8 1690 PASS/45 SKIP; cmd/workpulse 297 PASS/9 SKIP; OpenSpec strict 61/61.
-- [ ] Full runner WebKit legs remain named rc=3 host-dependency skips for coder56; `scripts/run-build-tests.sh` helper test discovery failed for four listed modules. See `docs/reviews/togpt60lunazzc-pwa-impl-20261124/REWORK-3.md` and `evidence/rework-3/`.
+- [x] Full runner WebKit legs remain named rc=3 host-dependency skips for coder56; `scripts/run-build-tests.sh` helper test discovery failed for four listed modules. See `docs/reviews/togpt60lunazzc-pwa-impl-20261124/REWORK-3.md` and `evidence/rework-3/`.
 - [x] Additive integration note records that `b180987e` lacks PWA early bootstrap and both changes must be composed.
+
+- [ ] T-10 业主/授权真机完成iOS Safari与Android Chrome实际安装/冷启动及登录退出撤销格并回写；记录SKIP不等于执行，WebKit不替代物理设备。
+
+## r64b清账交接（2026-11-25）
+
+- 执行者coder56solzzc.zzc；发布源434e151837100ff262ccfa994677940f6bafb2da，清账基62a75ebc；当前承载commit由交件回执给出。
+- 完成：逐条核27项，补勾T-05、T-07、T-09、L35、L44；其余原已勾保持原实现/设计/自测层次，不据上线扩大为真实QA。
+- 可取证据：docs/reviews/pwa-impl-review-20261124/rereview3/REREVIEW-3.md @ 38f96448a5256a284743d46dc4a11f656718ee7e。
+- 未完成/边界：自动化/WebKit/门及交审已补齐；iOS/Android物理安装、冷启动与登录/退出撤销仍SKIP，新增明确T-10待业主/授权真机执行；不把记录SKIP勾选当执行通过。
+- 下一步：保留此change与未勾项，由上述责任方补证后复核；本次不归档。

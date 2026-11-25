@@ -1,0 +1,7 @@
+# 实现上下文与证据
+
+r64b发布源434e151837100ff262ccfa994677940f6bafb2da，交件62a75ebc；冻结未知投递件f8e2228e，qwen独立PASS776ab3a7。Console全量读取使用internal/store/session_delivery_unknown_read.go与internal/m8/unknown_delivery_list.go；只读快照/cursor在unknown_delivery_snapshot.go，预演/确认/结果在unknown_delivery_operations_http.go，持久操作事务在internal/store/unknown_delivery_operation.go。应用迁移0084_unknown_delivery_operations.sql；不新增PG迁移。
+
+身份边界是当前Console principal→稳定Agent与owner域，非请求传入key/session可自证；newplat缺投影与派生件链式重投已在REWORK-1修复。renderer按生命周期证据显示三类未知措辞，不改helper协议或伪造终态。存量处置须先dry-run/预演，不能把归档等同模型执行、不能自动重发旧unknown。
+
+证据：docs/reviews/r64-unknown-delivery-operations/rework1/、docs/reviews/unknown-impl-rereview1-20261124/REVIEW.md@776ab3a7、docs/reviews/r64b-integration-20261124/REPORT.md@62a75ebc。r64b现网结项㊿-补169核收；业主Console未知预览为可选而非阻断。归档仅记录任务完成，不代替独立复核/发布事实；openspec方案甲仅做1～3步，main/镜像由组长完成。

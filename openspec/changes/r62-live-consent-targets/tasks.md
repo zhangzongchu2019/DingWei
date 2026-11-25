@@ -41,3 +41,11 @@
 - 本次补勾：无。
 - 阻塞／未完成：Integration follow-up: actual dedup implementation combination (0116 reserved; no migration at fetched 09cabc5d) at r63 merged source; keep GuardTx last and read-only. Independent qwen review is required before acceptance.
 - 下一步：保留本change与未勾项，待责任方补证后再复核；本次不归档。
+
+## r64b清账交接（2026-11-25）
+
+- 执行者coder56solzzc.zzc；发布源434e151837100ff262ccfa994677940f6bafb2da，清账基62a75ebc；当前承载commit由交件回执给出。
+- 完成：逐条核18项，补勾无；其余原已勾保持原实现/设计/自测层次，不据上线扩大为真实QA。
+- 可取证据：docs/reviews/r64a-closeout-20261124/TABLE.md @ 5e7bd343d2766ea08ef5d9a6803d8dd04e6abb82。
+- 未完成/边界：原指定0116/0117组合后独立qwen专项复核坐标仍缺；保留GuardTx只读与最后核验边界，未据集成全绿替代指定验收。
+- 下一步：保留此change与未勾项，由上述责任方补证后复核；本次不归档。

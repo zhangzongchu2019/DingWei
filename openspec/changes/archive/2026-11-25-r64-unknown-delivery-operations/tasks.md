@@ -17,3 +17,11 @@
 - 2026-11-24，togpt60lunazzc：写侧与需求格完成；SQLite 使用 0084（不新增 PG 迁移），11 把撤修刀均在业务断言层失败且恢复后目标格通过。Go strict：m8 1011 顶层 PASS／45 SKIP，store/... 826 PASS／5 SKIP，cmd/workpulse 296 PASS／9 SKIP；helper 两 profile、Python 与 shell 子门通过；全量浏览器 runner 62 套件 aggregate rc0，未知投递浏览器 20/20；OpenSpec strict 通过。WebKit 因本机未安装 `pw_run.sh` 记具名 SKIP，见 `docs/reviews/r64-unknown-delivery-operations/SKIPS.md`。证据与原始日志摘要见同目录，待 qwen 独立复核。
 - 2026-11-24，togpt60lunazzc：qwen 复核 b46f9a47 提出 F1 newplat 投影会话缺失、F2 派生件链式重投两项阻断；另按 O-1 对齐快照 cutoff，O-3 加真实竞争提交格，O-4 使用实际 collector 计数并校正浏览器套件数，O-5 统一空 target 重投资格。当前改动尚未交付；下一步补两种模式 HTTP 格与撤修刀，跑目标门，再跑完整作者门并追加交件报告/原始证据。
 - 2026-11-24，togpt60lunazzc：REWORK-1 完成。newplat N3 身份投影、派生件拒绝、快照 cutoff、同批竞争与空 target 一致性均已加实现和回归。F1/F2 及四把点名刀的业务红记录在 rework1/evidence；Go strict 为 m8 1695/45 SKIP、store/... 830/5 SKIP、cmd/workpulse 296/9 SKIP，均 rc0；helper canonical 与 OpenSpec strict rc0；修正 Go module cache 路径后的 Chromium 全量 62/62 rc0，unknown-delivery collector 31 checks。完整读数与 SHA256SUMS 见 `docs/reviews/r64-unknown-delivery-operations/rework1/`，待复核。
+
+## r64b清账交接（2026-11-25）
+
+- 执行者coder56solzzc.zzc；发布源434e151837100ff262ccfa994677940f6bafb2da，清账基62a75ebc；当前承载commit由交件回执给出。
+- 完成：逐条核7项，补勾无；其余原已勾保持原实现/设计/自测层次，不据上线扩大为真实QA。
+- 可取证据：docs/reviews/unknown-impl-rereview1-20261124/REVIEW.md @ 776ab3a78d88f5bb20e0c9d95404619792f4555d。
+- 未完成/边界：作者七任务均完成，独立qwen PASS，集成门及正式发布证据齐；业主Console未知预览已在㊿-补169明示可选、不阻断结项。
+- 下一步：全部任务已勾，执行openspec archive -y；不把归档当业务自验收。
