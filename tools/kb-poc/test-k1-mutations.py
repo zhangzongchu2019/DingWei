@@ -3,6 +3,8 @@
 import argparse,json,pathlib,subprocess,tempfile
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 CASES=[
+ ('chunk-allocation','metadata.go',[('if len(chunks) >= DefaultBudget().MaxChunks {','if false {')],'TestChunkAndSerializationAllocationBounds','chunk allocation exceeded ceiling'),
+ ('serialization-bound','generation.go',[('limit: int(limit)','limit: 1 << 30')],'TestChunkAndSerializationAllocationBounds','serialized store bound ignored'),
  ('docs-runbooks-domain','policy.go',[('(ref == RefMain || ref == RefPreprod)','(true)')],'TestCanonicalGitPath','docs/runbooks expanded to unapproved ref'),
  ('reader-before-body','local_git.go', [('if ok, _ := CheckPath(s.Ref, entry.Path, entry.Mode); !ok {','if false {')], 'TestReaderRejectsBeforeBody','excluded path caused a blob read'),
  ('reader-size-before-body','local_git.go',[('entry.Size > max {','false {')],'TestReaderObjectBindingAndBounds','pre-read size limit was bypassed'),

@@ -637,3 +637,22 @@ func TestExternalAnchorAndLongHeading(t *testing.T) {
 		t.Fatal("unbounded heading metadata admitted")
 	}
 }
+
+func TestChunkAndSerializationAllocationBounds(t *testing.T) {
+	f := makeFixture(t)
+	if _, e := makeChunks("fixture-enterprise", f.snapshot, "docs/README.md", strings.Repeat("abcd", 20001), 4); e == nil {
+		t.Fatal("chunk allocation exceeded ceiling")
+	}
+	gen := Generation{Enterprise: "fixture-enterprise", Snapshot: f.snapshot, IndexedAt: f.snapshot.UpdatedAt, Documents: []Document{{Path: "docs/a.md", Chunks: []Chunk{{Text: strings.Repeat("<", 100)}}}}}
+	raw, e := marshalGeneration(gen, 4096)
+	if e != nil {
+		t.Fatal(e)
+	}
+	var decoded Generation
+	if json.Unmarshal(raw, &decoded) != nil || decoded.Documents[0].Chunks[0].Text != gen.Documents[0].Chunks[0].Text {
+		t.Fatal("bounded serialization lost content")
+	}
+	if _, e = marshalGeneration(gen, 100); e == nil {
+		t.Fatal("serialized store bound ignored")
+	}
+}
