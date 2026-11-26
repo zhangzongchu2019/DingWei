@@ -1,0 +1,18 @@
+[
+  {
+    "label": "knife-server-heartbeat",
+    "rc": 1
+  },
+  {
+    "label": "knife-view-projection",
+    "rc": 1
+  },
+  {
+    "label": "restore-view-projection",
+    "rc": 0
+  },
+  {
+    "label": "restore-server-heartbeat",
+    "rc": 0
+  }
+]

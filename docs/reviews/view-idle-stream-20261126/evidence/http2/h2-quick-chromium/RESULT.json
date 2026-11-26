@@ -1,0 +1,146 @@
+{
+  "engine": "chromium",
+  "browserVersion": "141.0.7390.37",
+  "baseline": false,
+  "mutation": "",
+  "replacements": 0,
+  "quick": true,
+  "http2": true,
+  "results": [
+    {
+      "name": "half-open",
+      "pass": true,
+      "elapsed_ms": 491,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795689644333
+        },
+        {
+          "n": 2,
+          "after": "ab12-1",
+          "at": 1795689644685
+        }
+      ],
+      "h2_requests": [
+        {
+          "method": "GET",
+          "path": "/renderer",
+          "inbox_lag_only": false,
+          "at": 1795689644252,
+          "http_version": "2.0",
+          "stream_id": 1,
+          "session_id": 1,
+          "status": 200,
+          "closed_at": 1795689644269
+        },
+        {
+          "method": "GET",
+          "path": "/events",
+          "inbox_lag_only": false,
+          "at": 1795689644331,
+          "http_version": "2.0",
+          "stream_id": 3,
+          "session_id": 1,
+          "status": 200,
+          "closed_at": 1795689644665
+        },
+        {
+          "method": "GET",
+          "path": "/history",
+          "inbox_lag_only": false,
+          "at": 1795689644339,
+          "http_version": "2.0",
+          "stream_id": 5,
+          "session_id": 1,
+          "status": 503,
+          "closed_at": 1795689644342
+        },
+        {
+          "method": "GET",
+          "path": "/status",
+          "inbox_lag_only": false,
+          "at": 1795689644344,
+          "http_version": "2.0",
+          "stream_id": 7,
+          "session_id": 1,
+          "status": 200,
+          "closed_at": 1795689644347
+        },
+        {
+          "method": "GET",
+          "path": "/api/console/agents/idle.zzc/unconfirmed-deliveries",
+          "inbox_lag_only": false,
+          "at": 1795689644355,
+          "http_version": "2.0",
+          "stream_id": 9,
+          "session_id": 1,
+          "status": 200,
+          "closed_at": 1795689644362
+        },
+        {
+          "method": "GET",
+          "path": "/api/console/agents/idle.zzc/admitted-reconciliation",
+          "inbox_lag_only": false,
+          "at": 1795689644356,
+          "http_version": "2.0",
+          "stream_id": 11,
+          "session_id": 1,
+          "status": 200,
+          "closed_at": 1795689644362
+        },
+        {
+          "method": "POST",
+          "path": "/input",
+          "inbox_lag_only": false,
+          "at": 1795689644454,
+          "http_version": "2.0",
+          "stream_id": 13,
+          "session_id": 1,
+          "status": 200,
+          "closed_at": 1795689644456
+        },
+        {
+          "method": "GET",
+          "path": "/status",
+          "inbox_lag_only": true,
+          "at": 1795689644666,
+          "http_version": "2.0",
+          "stream_id": 15,
+          "session_id": 1,
+          "status": 200,
+          "closed_at": 1795689644669
+        },
+        {
+          "method": "GET",
+          "path": "/status",
+          "inbox_lag_only": false,
+          "at": 1795689644671,
+          "http_version": "2.0",
+          "stream_id": 17,
+          "session_id": 1,
+          "status": 200,
+          "closed_at": 1795689644672
+        },
+        {
+          "method": "GET",
+          "path": "/events",
+          "inbox_lag_only": false,
+          "at": 1795689644684,
+          "http_version": "2.0",
+          "stream_id": 19,
+          "session_id": 1,
+          "status": 200,
+          "closed_at": 1795689644709
+        }
+      ],
+      "posts": 1,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 2
+      }
+    }
+  ]
+}

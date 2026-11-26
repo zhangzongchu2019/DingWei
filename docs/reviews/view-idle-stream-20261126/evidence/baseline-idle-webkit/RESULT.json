@@ -1,0 +1,28 @@
+{
+  "engine": "webkit",
+  "browserVersion": "26.6",
+  "baseline": true,
+  "mutation": "",
+  "replacements": 0,
+  "quick": false,
+  "results": [
+    {
+      "name": "natural-idle",
+      "pass": true,
+      "elapsed_ms": 181934,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685444015
+        }
+      ],
+      "posts": 1,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 1
+      }
+    }
+  ]
+}

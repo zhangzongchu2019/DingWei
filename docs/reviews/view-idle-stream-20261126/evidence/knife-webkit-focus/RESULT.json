@@ -1,0 +1,23 @@
+{
+  "engine": "webkit",
+  "browserVersion": "26.6",
+  "baseline": false,
+  "mutation": "focus",
+  "replacements": 1,
+  "quick": true,
+  "results": [
+    {
+      "name": "focus",
+      "pass": false,
+      "error": "focus stale stream must reconnect",
+      "elapsed_ms": 9893,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685492637
+        }
+      ]
+    }
+  ]
+}

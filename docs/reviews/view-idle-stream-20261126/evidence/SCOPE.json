@@ -1,0 +1,9 @@
+{
+  "base": "22887ead7f0a0ebe3721e6e5204291bb8bf94a6e",
+  "product": "eeeb1a4ac0a7002f016e3be789769dfda512f575",
+  "test_source": "6885d03f29dc617dc9e5f16867d171028798c3c8",
+  "tree": "b0376609883cbf986808947177aef3dfee4d25f4",
+  "version_unchanged": "0.2.3.48",
+  "helper_version_migration_diff": [],
+  "new_migrations": 0
+}

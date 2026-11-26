@@ -1,0 +1,23 @@
+{
+  "engine": "chromium",
+  "browserVersion": "141.0.7390.37",
+  "baseline": false,
+  "mutation": "focus",
+  "replacements": 1,
+  "quick": true,
+  "results": [
+    {
+      "name": "focus",
+      "pass": false,
+      "error": "focus stale stream must reconnect",
+      "elapsed_ms": 8169,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685443757
+        }
+      ]
+    }
+  ]
+}

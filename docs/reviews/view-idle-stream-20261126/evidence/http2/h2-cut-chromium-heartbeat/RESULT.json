@@ -1,0 +1,94 @@
+{
+  "engine": "chromium",
+  "browserVersion": "141.0.7390.37",
+  "baseline": false,
+  "mutation": "heartbeat",
+  "replacements": 1,
+  "quick": true,
+  "http2": true,
+  "results": [
+    {
+      "name": "heartbeat",
+      "pass": false,
+      "error": "named heartbeat refreshes transport age",
+      "environment_unavailable": false,
+      "elapsed_ms": 411,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795690346160,
+          "backend_http_version": "1.1"
+        }
+      ],
+      "h2_requests": [
+        {
+          "method": "GET",
+          "path": "/renderer",
+          "inbox_lag_only": false,
+          "at": 1795690346081,
+          "http_version": "2.0",
+          "stream_id": 1,
+          "session_id": 1,
+          "status": 200,
+          "closed_at": 1795690346100
+        },
+        {
+          "method": "GET",
+          "path": "/events",
+          "inbox_lag_only": false,
+          "at": 1795690346158,
+          "http_version": "2.0",
+          "stream_id": 3,
+          "session_id": 1,
+          "status": 200,
+          "closed_at": 1795690346471
+        },
+        {
+          "method": "GET",
+          "path": "/history",
+          "inbox_lag_only": false,
+          "at": 1795690346167,
+          "http_version": "2.0",
+          "stream_id": 5,
+          "session_id": 1,
+          "status": 503,
+          "closed_at": 1795690346169
+        },
+        {
+          "method": "GET",
+          "path": "/status",
+          "inbox_lag_only": false,
+          "at": 1795690346180,
+          "http_version": "2.0",
+          "stream_id": 7,
+          "session_id": 1,
+          "status": 200,
+          "closed_at": 1795690346184
+        },
+        {
+          "method": "GET",
+          "path": "/api/console/agents/idle.zzc/unconfirmed-deliveries",
+          "inbox_lag_only": false,
+          "at": 1795690346188,
+          "http_version": "2.0",
+          "stream_id": 9,
+          "session_id": 1,
+          "status": 200,
+          "closed_at": 1795690346192
+        },
+        {
+          "method": "GET",
+          "path": "/api/console/agents/idle.zzc/admitted-reconciliation",
+          "inbox_lag_only": false,
+          "at": 1795690346189,
+          "http_version": "2.0",
+          "stream_id": 11,
+          "session_id": 1,
+          "status": 200,
+          "closed_at": 1795690346192
+        }
+      ]
+    }
+  ]
+}

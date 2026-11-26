@@ -1,0 +1,12 @@
+{
+  "os": "Linux Ubuntu 24.04.4 user-space WPE",
+  "package": "glib-networking_2.80.0-1build1_amd64.deb",
+  "source": "archive.ubuntu.com (HTTPS; cached Ubuntu metadata hash matched)",
+  "sha256": "25b32675dd3f8bc258cd204e9010876ed03422ab627dd7e39a5a52226e2ada98",
+  "install": "dpkg-deb extract to /tmp/coder-view-idle-h2-tls/root; only libgiognutls.so copied to private GIO dir; gio-querymodules; no system install, sudo, or shared wrapper changes",
+  "gio_module_dir": "/tmp/coder-view-idle-h2-tls/gio",
+  "node_module_dir": "/tmp/coder-view-idle-h2-tls/node_modules",
+  "old_wrapper_limitation": "shared Playwright module pins old executable; private shim honors executablePath/PW_WEBKIT_EXECUTABLE",
+  "private_keys_in_evidence": false,
+  "runtime_tls_certs": "ephemeral loopback-only fixture; removed with tempdir; never copied to evidence"
+}

@@ -6195,6 +6195,7 @@
     }
     // 断了 ⇒ 计次、显示、并按 1s→2s→5s→10s→30s 封顶排下一次。
     function scheduleReconnect(beforeConnect) {
+      if (managedMux || streamPageSuspended) return;
       clearReconnectTimer();
       const delay = RECONNECT_BACKOFF_MS[Math.min(reconnectAttempt, RECONNECT_BACKOFF_MS.length - 1)];
       reconnectAttempt += 1;
@@ -6202,7 +6203,41 @@
       reconnectTimerForGap = typeof beforeConnect === 'function';
       reconnectTimer = setTimeout(() => { reconnectTimer = null; reconnectTimerForGap = false; if (beforeConnect && beforeConnect() === false) return; connectEventStream(); }, delay);
     }
+    // Transport evidence only: never reset business retries, cursors or integrity notices here.
+    const STREAM_IDLE_TIMEOUT_MS = 90000;
+    let streamLastActivityAt = 0, streamIdleTimer = null, streamPageSuspended = false;
+    function noteStreamActivity() { streamLastActivityAt = Date.now(); }
+    function checkStreamLiveness() {
+      if (managedMux || streamPageSuspended || !eventSource || reconnectTimer ||
+          Date.now() - streamLastActivityAt < STREAM_IDLE_TIMEOUT_MS) return false;
+      closeEventStream();
+      setStatus('disconnected');
+      finishTimelineReplay(true);
+      scheduleReconnect();
+      return true;
+    }
+    function armStreamIdleCheck(generation) {
+      clearTimeout(streamIdleTimer);
+      streamIdleTimer = setTimeout(() => {
+        streamIdleTimer = null;
+        if (generation !== eventSourceGeneration || streamPageSuspended) return;
+        if (!checkStreamLiveness() && eventSource) armStreamIdleCheck(generation);
+      }, Math.max(1000, STREAM_IDLE_TIMEOUT_MS - (Date.now() - streamLastActivityAt)));
+    }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) checkStreamLiveness(); });
+    window.addEventListener('focus', () => { checkStreamLiveness(); });
+    window.addEventListener('pagehide', () => {
+      streamPageSuspended = true;
+      clearReconnectTimer();
+      closeEventStream();
+    });
+    window.addEventListener('pageshow', event => {
+      if (!event.persisted || managedMux) return;
+      streamPageSuspended = false;
+      connectEventStream();
+    });
     function closeEventStream() {
+      clearTimeout(streamIdleTimer); streamIdleTimer = null;
       streamTransportOpen = false; cancelPendingReconnectClear();
       eventSourceGeneration += 1;
       clearStreamConnectTimer();
@@ -6392,7 +6427,7 @@
     }
 
     function connectEventStream() {
-      if (managedMux) return;
+      if (managedMux || streamPageSuspended) return;
       closeEventStream();
       const generation = eventSourceGeneration;
       let opened = false;
@@ -6400,8 +6435,15 @@
       beginTimelineReplay();
       setStatus('idle');
       eventSource = new EventSource(eventsStreamUrl());
+      noteStreamActivity();
+      armStreamIdleCheck(generation);
+      eventSource.addEventListener('heartbeat', () => {
+        if (generation !== eventSourceGeneration) return;
+        noteStreamActivity();
+      });
       eventSource.addEventListener('stream_unavailable', msg => {
         if (generation !== eventSourceGeneration) return;
+        noteStreamActivity();
         let reason = 'upstream_events_unavailable';
         try {
           const parsed = JSON.parse(msg.data);
@@ -6413,10 +6455,12 @@
       });
       eventSource.addEventListener('replay_gap', msg => {
         if (generation !== eventSourceGeneration) return;
+        noteStreamActivity();
         handleReplayGap(msg);
       });
       eventSource.onopen = () => {
         if (generation !== eventSourceGeneration) return;
+        noteStreamActivity();
         if (initialHistoryStreamOpen) {
           initialHistoryStreamOpen();
           initialHistoryStreamOpen = null;
@@ -6442,6 +6486,7 @@
       };
       eventSource.onmessage = (msg) => {
         if (generation !== eventSourceGeneration) return;
+        noteStreamActivity();
         receivedFirstEvent = true;
         clearStreamConnectTimer();
         hideStreamAlert();
@@ -6866,6 +6911,8 @@
     }
 
     async function submitInput(text) {
+      checkStreamLiveness();
+      try {
       // R-V2-0102-VIEW-MENTION-ROUTE:只带候选浮层选中、且正文里仍保留「@insert」的目标;没有就不带这个键(请求体与之前同形)。
       const mentions = mentionTargetsFor(text);
       const withMentions = (o) => (mentions.length ? { ...o, mentions } : o);
@@ -6884,6 +6931,7 @@
       const body = await res.json().catch(() => ({}));
       if (!body.ok) throw new Error('input returned ok=false');
       return body;
+      } finally { checkStreamLiveness(); }
     }
 
     async function interruptTurn() {

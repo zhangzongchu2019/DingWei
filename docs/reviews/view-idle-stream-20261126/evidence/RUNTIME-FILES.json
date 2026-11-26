@@ -1,0 +1,20 @@
+[
+  {
+    "path": "internal/m8/terminal.go",
+    "bytes": 94340,
+    "sha256": "fb0232fb1bbc7b480f9537d37606e000146cfe5037fcd144a37f2d07e212ba47",
+    "base_sha256": "35c356c6c04e2f042977271398a9c18a15db24995a8aa6e0d6ebb6fe60bfb67a"
+  },
+  {
+    "path": "view-service/view_service.py",
+    "bytes": 80220,
+    "sha256": "26bf9a98cfe6922e2c55891c1c72f56c983c2c0f14dbe46ecb4111ce605ff630",
+    "base_sha256": "2c777673e79514a30b25962bea8c06e7864bd3c6f0a54bd94c4047962256366c"
+  },
+  {
+    "path": "view-service/renderer-canary-sse.html",
+    "bytes": 453089,
+    "sha256": "429304025fad7178189eceb0f3f0257c05f52a560c005787ffe4319107af3b38",
+    "base_sha256": "02ae8a59f99df1733772d6784c640a62f4ccd962582f18306bb31a52eefe2e79"
+  }
+]

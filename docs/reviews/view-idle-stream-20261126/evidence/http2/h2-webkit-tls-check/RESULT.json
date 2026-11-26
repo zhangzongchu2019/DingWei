@@ -1,0 +1,19 @@
+{
+  "engine": "webkit",
+  "browserVersion": "26.6",
+  "baseline": false,
+  "mutation": "",
+  "replacements": 0,
+  "quick": true,
+  "http2": true,
+  "results": [
+    {
+      "name": "half-open",
+      "pass": false,
+      "error": "page.goto: TLS support is not available\nCall log:\n  - navigating to \"https://127.0.0.1:46675/renderer\", waiting until \"domcontentloaded\"\n",
+      "elapsed_ms": 16,
+      "requests": [],
+      "h2_requests": []
+    }
+  ]
+}

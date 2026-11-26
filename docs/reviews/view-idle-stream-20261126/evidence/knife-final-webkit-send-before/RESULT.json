@@ -1,0 +1,23 @@
+{
+  "engine": "webkit",
+  "browserVersion": "26.6",
+  "baseline": false,
+  "mutation": "send-before",
+  "replacements": 1,
+  "quick": true,
+  "results": [
+    {
+      "name": "send-before",
+      "pass": false,
+      "error": "pre-send stale stream must close before HTTP input",
+      "elapsed_ms": 2007,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795687505446
+        }
+      ]
+    }
+  ]
+}

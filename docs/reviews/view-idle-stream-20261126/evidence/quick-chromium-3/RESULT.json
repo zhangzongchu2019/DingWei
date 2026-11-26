@@ -1,0 +1,33 @@
+{
+  "engine": "chromium",
+  "browserVersion": "141.0.7390.37",
+  "baseline": false,
+  "mutation": "",
+  "replacements": 0,
+  "quick": true,
+  "results": [
+    {
+      "name": "half-open",
+      "pass": true,
+      "elapsed_ms": 463,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685209124
+        },
+        {
+          "n": 2,
+          "after": "ab12-1",
+          "at": 1795685209476
+        }
+      ],
+      "posts": 1,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 2
+      }
+    }
+  ]
+}

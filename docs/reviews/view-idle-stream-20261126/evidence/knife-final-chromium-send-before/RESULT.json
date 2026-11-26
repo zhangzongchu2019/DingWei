@@ -1,0 +1,23 @@
+{
+  "engine": "chromium",
+  "browserVersion": "141.0.7390.37",
+  "baseline": false,
+  "mutation": "send-before",
+  "replacements": 1,
+  "quick": true,
+  "results": [
+    {
+      "name": "send-before",
+      "pass": false,
+      "error": "pre-send stale stream must close before HTTP input",
+      "elapsed_ms": 242,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795687453786
+        }
+      ]
+    }
+  ]
+}

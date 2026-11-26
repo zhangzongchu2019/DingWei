@@ -1,0 +1,23 @@
+{
+  "engine": "webkit",
+  "browserVersion": "26.6",
+  "baseline": false,
+  "mutation": "send-after",
+  "replacements": 1,
+  "quick": true,
+  "results": [
+    {
+      "name": "send-after",
+      "pass": false,
+      "error": "post-send stale stream must close even after successful POST",
+      "elapsed_ms": 10127,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685517694
+        }
+      ]
+    }
+  ]
+}

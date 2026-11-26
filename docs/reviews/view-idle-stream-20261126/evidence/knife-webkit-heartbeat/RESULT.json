@@ -1,0 +1,23 @@
+{
+  "engine": "webkit",
+  "browserVersion": "26.6",
+  "baseline": false,
+  "mutation": "heartbeat",
+  "replacements": 1,
+  "quick": true,
+  "results": [
+    {
+      "name": "heartbeat",
+      "pass": false,
+      "error": "named heartbeat refreshes transport age",
+      "elapsed_ms": 2299,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685482961
+        }
+      ]
+    }
+  ]
+}

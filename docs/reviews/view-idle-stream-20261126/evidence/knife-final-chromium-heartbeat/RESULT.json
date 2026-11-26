@@ -1,0 +1,23 @@
+{
+  "engine": "chromium",
+  "browserVersion": "141.0.7390.37",
+  "baseline": false,
+  "mutation": "heartbeat",
+  "replacements": 1,
+  "quick": true,
+  "results": [
+    {
+      "name": "heartbeat",
+      "pass": false,
+      "error": "named heartbeat refreshes transport age",
+      "elapsed_ms": 393,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795687431292
+        }
+      ]
+    }
+  ]
+}

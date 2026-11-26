@@ -1,0 +1,12 @@
+[
+  {
+    "label": "prior-view-control",
+    "view_source": "1fdd0adad53870c6674872dd740705d964b18a51",
+    "test_source": "6885d03f29dc617dc9e5f16867d171028798c3c8",
+    "rc": 1
+  },
+  {
+    "label": "restore-view-control-final",
+    "rc": 0
+  }
+]

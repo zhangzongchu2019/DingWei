@@ -1,0 +1,28 @@
+{
+  "engine": "webkit",
+  "browserVersion": "26.6",
+  "baseline": false,
+  "mutation": "generation",
+  "replacements": 1,
+  "quick": true,
+  "results": [
+    {
+      "name": "generation",
+      "pass": false,
+      "error": "old-generation heartbeat cannot freshen replacement",
+      "elapsed_ms": 1930,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685528777
+        },
+        {
+          "n": 2,
+          "after": "ab12-1",
+          "at": 1795685530581
+        }
+      ]
+    }
+  ]
+}
