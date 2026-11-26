@@ -5,11 +5,10 @@ package pgfixture
 import (
 	"context"
 	"crypto/rand"
-	"database/sql"
 	"encoding/hex"
 	"encoding/json"
-	_ "github.com/jackc/pgx/v5/stdlib"
 	"github.com/zhangzongchu2019/dingwei/internal/datad"
+	"github.com/zhangzongchu2019/dingwei/internal/repo"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -43,13 +42,20 @@ func TestSetupDedicatedDatad(t *testing.T) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
-	db, e := sql.Open("pgx", in.DSN)
+	// This trusted test preparer owns only the explicitly named fixture cluster.
+	// A fixture org/actor is explicit; this does not authorize any real user query.
+	access, e := repo.NewAccessCtx("kb-poc-fixture", "kb-k1-preparer")
+	if e != nil {
+		t.Fatal("fixture identity")
+	}
+	db, e := repo.OpenPG(ctx, in.DSN)
 	if e != nil {
 		t.Fatal("admin connection failed")
 	}
 	defer db.Close()
 	var name string
-	if db.QueryRowContext(ctx, "SELECT current_database()").Scan(&name) != nil || name != "dingwei_test_kb_k1" {
+	row, e := db.QueryRow(ctx, access, "SELECT current_database()")
+	if e != nil || row.Scan(&name) != nil || name != "dingwei_test_kb_k1" {
 		t.Fatal("wrong database")
 	}
 	dsns := map[string]string{}
@@ -59,29 +65,29 @@ func TestSetupDedicatedDatad(t *testing.T) {
 			t.Fatal("random failed")
 		}
 		pw := hex.EncodeToString(b)
-		if _, e = db.ExecContext(ctx, "CREATE ROLE "+role+" LOGIN PASSWORD '"+pw+"'"); e != nil {
+		if _, e = db.Exec(ctx, access, "CREATE ROLE "+role+" LOGIN PASSWORD '"+pw+"'"); e != nil {
 			t.Fatal("role preparation failed")
 		}
 		copyURL := *u
 		copyURL.User = url.UserPassword(role, pw)
 		dsns[role] = copyURL.String()
 	}
-	if _, e = db.ExecContext(ctx, "ALTER DATABASE dingwei_test_kb_k1 OWNER TO datad_user; GRANT ALL ON SCHEMA public TO datad_user"); e != nil {
+	if _, e = db.Exec(ctx, access, "ALTER DATABASE dingwei_test_kb_k1 OWNER TO datad_user; GRANT ALL ON SCHEMA public TO datad_user"); e != nil {
 		t.Fatal("schema ownership failed")
 	}
-	app, e := sql.Open("pgx", dsns["datad_user"])
+	app, e := repo.OpenPG(ctx, dsns["datad_user"])
 	if e != nil {
 		t.Fatal("application connection failed")
 	}
 	defer app.Close()
-	if _, e = app.ExecContext(ctx, datad.SchemaDDL); e != nil {
+	if _, e = app.Exec(ctx, access, datad.SchemaDDL); e != nil {
 		t.Fatal("application schema migration failed")
 	}
 	grants, e := os.ReadFile("../../../deploy/datad-grants.sql")
 	if e != nil {
 		t.Fatal("grant source missing")
 	}
-	if _, e = db.ExecContext(ctx, string(grants)); e != nil {
+	if _, e = db.Exec(ctx, access, string(grants)); e != nil {
 		t.Fatal("grant application failed")
 	}
 	dsns["setup"] = in.DSN
