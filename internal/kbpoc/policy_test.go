@@ -80,9 +80,15 @@ func TestCanonicalGitPath(t *testing.T) {
 			t.Fatalf("noncanonical Git path admitted: %q", p)
 		}
 	}
-	// Deliberately keep the frozen scope: docs/runbooks is a pending alignment item.
-	if ok, _ := CheckPath(RefMain, "docs/runbooks/RELEASE.md", ModeFile); ok {
-		t.Fatal("unapproved docs/runbooks alias admitted")
+	for _, ref := range []string{RefMain, RefPreprod} {
+		if ok, _ := CheckPath(ref, "docs/runbooks/RELEASE.md", ModeFile); !ok {
+			t.Fatal("approved docs/runbooks denied")
+		}
+	}
+	for _, ref := range []string{RefTasks, RefRulings} {
+		if ok, _ := CheckPath(ref, "docs/runbooks/RELEASE.md", ModeFile); ok {
+			t.Fatal("docs/runbooks expanded to unapproved ref")
+		}
 	}
 }
 func TestRejectionHasOnlyClosedLabels(t *testing.T) {
