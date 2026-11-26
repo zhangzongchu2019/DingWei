@@ -8,13 +8,14 @@ import (
 )
 
 const (
-	PolicyVersion         = "kb-poc-path-v1"
+	PolicyVersion         = "kb-poc-path-v2"
 	RefMain               = "main"
 	RefPreprod            = "preprod"
 	RefRulings            = "review/opus50tc2k/rulings"
 	RefTasks              = "tasks/v0.1-B"
 	PathOpenSpec          = "openspec/"
 	PathRunbooks          = "runbooks/"
+	PathDocsRunbooks      = "docs/runbooks/"
 	PathEvidence          = "docs/reviews/"
 	PathRulings           = "docs/rulings/"
 	EvidenceReport        = "REPORT.md"
@@ -76,7 +77,8 @@ func CheckPath(ref, p, mode string) (bool, Rejection) {
 	if !strings.HasSuffix(base, ".md") {
 		return denied("KBK_FORMAT", "format")
 	}
-	if strings.HasPrefix(p, PathOpenSpec) || strings.HasPrefix(p, PathRunbooks) ||
+	if ((ref == RefMain || ref == RefPreprod) && strings.HasPrefix(p, PathDocsRunbooks)) ||
+		strings.HasPrefix(p, PathOpenSpec) || strings.HasPrefix(p, PathRunbooks) ||
 		(len(parts) == 2 && parts[0] == "docs") ||
 		(len(parts) >= 3 && parts[0] == "docs" && strings.HasPrefix(parts[1], "design")) ||
 		(ref == RefRulings && strings.HasPrefix(p, PathRulings)) {
@@ -96,7 +98,7 @@ func approvedEvidenceName(name string) bool {
 	return name == EvidenceReport || name == EvidenceREADME || name == EvidenceManifest
 }
 func canonicalGitPath(p string) bool {
-	return p != "" && utf8.ValidString(p) && !strings.HasPrefix(p, "/") &&
+	return p != "" && len(p) <= 4096 && utf8.ValidString(p) && !strings.HasPrefix(p, "/") &&
 		!strings.Contains(p, "\\") && strings.TrimSpace(p) == p && path.Clean(p) == p && p != "." &&
 		!strings.HasPrefix(p, "../") && !strings.ContainsFunc(p, unicode.IsControl)
 }

@@ -1,6 +1,9 @@
 package kbpoc
 
-import "context"
+import (
+	"context"
+	"time"
+)
 
 // Snapshot always pins one locally resolved full commit; a moving ref alone is
 // never an index key. Implementations must reject unknown refs and invalid IDs.
@@ -9,6 +12,8 @@ type Snapshot struct {
 	Ref           string
 	Commit        string
 	PolicyVersion string
+	TreeID        string
+	UpdatedAt     time.Time
 }
 
 type TreeEntry struct {
@@ -18,7 +23,7 @@ type TreeEntry struct {
 	Size   int64
 }
 
-// LocalGitReader is a draft. A later implementation may only read an explicitly
+// LocalGitReader may only read an explicitly
 // supplied, isolated local bare clone. No fetch, checkout, hooks or URL methods.
 // ListTree must be bounded and CheckPath must precede ReadBlob. ReadBlob must
 // independently enforce mode, blob identity/size and the positive byte limit.
@@ -35,9 +40,11 @@ type ContentGate interface {
 	Check(context.Context, Snapshot, TreeEntry, []byte) (Rejection, error)
 }
 
-// GenerationBuilder is the future all-or-nothing boundary: fully rebuild one
+// GenerationBuilder is the all-or-nothing boundary: fully rebuild one
 // ref on any tip change; never blend commits. Failure keeps the old generation
-// and marks it suspect. No implementation or caller is supplied in the kickoff.
+// and marks it suspect before publication. A post-rename fsync error can report
+// uncertainty with a complete new generation already visible; readers never see
+// a partial generation. See the K1 report for the power-loss boundary.
 type GenerationBuilder interface {
 	RebuildLocal(context.Context, Snapshot, LocalGitReader, ContentGate) error
 }
