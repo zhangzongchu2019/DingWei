@@ -1,0 +1,38 @@
+[
+  {
+    "path": "internal/m8/console_login.go",
+    "bytes": 11585,
+    "sha256": "9a6f640957388762fa24fa0f3fbb23259a05fde39b9b691a8ea0dae86aaa6b02",
+    "deployment": "编入Hub，不能仅替换View生效"
+  },
+  {
+    "path": "internal/m8/console_login_newplat.go",
+    "bytes": 9445,
+    "sha256": "12db6f1da5f76832c9e1550d09d534f484652a3a28f87917c79ea9d23477173b",
+    "deployment": "编入Hub，不能仅替换View生效"
+  },
+  {
+    "path": "internal/m8/console_pwa.go",
+    "bytes": 7940,
+    "sha256": "0577b4e992296baadd44e08a8db380d256c1f30c2ab2f2c0e49617750405abd7",
+    "deployment": "编入Hub，不能仅替换View生效"
+  },
+  {
+    "path": "internal/m8/pwa-assets/client.js",
+    "bytes": 12958,
+    "sha256": "b6fed0d8d4dd421a990e0905870247d19b4ae4fdaa75bd21a704660ef72c2898",
+    "deployment": "编入Hub，不能仅替换View生效"
+  },
+  {
+    "path": "view-service/renderer-canary-sse.html",
+    "bytes": 450970,
+    "sha256": "02ae8a59f99df1733772d6784c640a62f4ccd962582f18306bb31a52eefe2e79",
+    "deployment": "View单件"
+  },
+  {
+    "path": "VERSION",
+    "bytes": 9,
+    "sha256": "9e49e75ff2e7da9cec92d4b650a6350b4106a8c3130c15f660f0451add7a7676",
+    "deployment": "版本元数据"
+  }
+]

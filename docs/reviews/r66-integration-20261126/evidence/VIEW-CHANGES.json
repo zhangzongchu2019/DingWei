@@ -1,0 +1,25 @@
+{
+  "changed_under_view_service": [
+    "view-service/console-hosted-page-fixture/main.go",
+    "view-service/console-mobile-regression.js",
+    "view-service/console-pwa-layout-regression.js",
+    "view-service/console-safari-ux-regression.js",
+    "view-service/renderer-canary-sse.html"
+  ],
+  "runtime_replace": [
+    {
+      "path": "view-service/renderer-canary-sse.html",
+      "bytes": 450970,
+      "sha256": "02ae8a59f99df1733772d6784c640a62f4ccd962582f18306bb31a52eefe2e79",
+      "previous_sha256": "21233dc04fed819f0abbdb6a21e86188291704591e1ed98275501829f3fdb6de",
+      "source": "22887ead7f0a0ebe3721e6e5204291bb8bf94a6e"
+    }
+  ],
+  "test_only": [
+    "view-service/console-hosted-page-fixture/main.go",
+    "view-service/console-mobile-regression.js",
+    "view-service/console-pwa-layout-regression.js",
+    "view-service/console-safari-ux-regression.js"
+  ],
+  "root_version_metadata": "VERSION=0.2.3.48；View现有部署版本下发机制不变，页面源码无版本字面量新增"
+}

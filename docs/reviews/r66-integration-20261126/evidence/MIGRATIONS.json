@@ -1,0 +1,9 @@
+{
+  "base": "4eda905871962a5fc0c8de277d08dbfe884ab9b8",
+  "source": "22887ead7f0a0ebe3721e6e5204291bb8bf94a6e",
+  "new_migrations": 0,
+  "sql_files_compared": 115,
+  "differences": [],
+  "all_sql_diff": "",
+  "method": "Git tree/blob全量静态核验；不是现网SQL或数据库回滚演练。m8/workpulse全包另实跑PG strict。"
+}

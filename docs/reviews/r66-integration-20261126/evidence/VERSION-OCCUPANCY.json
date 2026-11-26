@@ -1,0 +1,4763 @@
+{
+  "utc": "2026-11-26T03:38:23.494344+00:00",
+  "target": "0.2.3.48",
+  "remote_ref_names": 2061,
+  "unique_heads": 2030,
+  "available_head_trees_scanned": 870,
+  "recent_release_refs": 99,
+  "recent_unique_heads": 98,
+  "recent_coverage_complete": true,
+  "unfetched_historical_heads": 1160,
+  "hits": [],
+  "scope_note": "全部远端ref名称及可取树；20261123起/发布相关99引用均已取全。未声称抓取所有历史分支树。",
+  "values": {
+    "856ddd262f21704b3709224f609931d2ddd6c005": {
+      "VERSION": "0.2.1.94",
+      "internal/version/version.go": "0.2.1.94",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.94"
+    },
+    "f7f31fca1d1f1468285138578c3f6fafacfb5537": {
+      "VERSION": "0.2.3.26",
+      "internal/version/version.go": "0.2.3.26",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.26"
+    },
+    "3c9f2722fd5b2e05b52188a8ccb664427f5debdd": {
+      "VERSION": "0.2.3.38",
+      "internal/version/version.go": "0.2.3.38",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.38"
+    },
+    "b6a31192409194f34519be4b67795b47e2ed0b25": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "1e6a294e8d8797e57776711476e7240d6a04ddcc": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "b9d55bee139928c5b6bb079701a18641b455cf04": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "c944fc0e32abdc5cb84bf48f667ce23dc39b74bc": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "f36bb5a82e60905edb986efd6c75c85bfedc5305": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.0"
+    },
+    "b23f13c0770d52b34bcee59964ccaaecb821a37f": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "c6851ed97bf0c5154f2beafbb090802942c62ad0": {
+      "VERSION": "0.2.3.10",
+      "internal/version/version.go": "0.2.3.10",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.10"
+    },
+    "27e2a801f659056aa373d856f3fe6eebde3978f4": {
+      "VERSION": "0.2.1.69",
+      "internal/version/version.go": "0.2.1.69",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.69"
+    },
+    "8843dda2c0c73299af9621c8cce006c0cfc342c1": {
+      "VERSION": "0.2.3.9",
+      "internal/version/version.go": "0.2.3.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.9"
+    },
+    "fd6a09c83bd5814338f5ee3b97e0309d552f6670": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "3b6157859f5a329026bfcf43bf95de81909919f8": {
+      "VERSION": "0.2.3.36",
+      "internal/version/version.go": "0.2.3.36",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.36"
+    },
+    "842263d7ae03e46b55cb0d5f6e94d9f2460c1d8b": {
+      "VERSION": "0.2.3.42",
+      "internal/version/version.go": "0.2.3.42",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.42"
+    },
+    "784b983b6356309ad47660fb3e52fb681e5eaa59": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "32dbdfb4d9464da2daa90cab906f1048a3ea7142": {
+      "VERSION": "0.2.3.39",
+      "internal/version/version.go": "0.2.3.39",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.39"
+    },
+    "ae607ee45fe6929696515de2cb9356b4d14ada40": {
+      "VERSION": "0.2.3.10",
+      "internal/version/version.go": "0.2.3.10",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.10"
+    },
+    "c76d945d0cbceaf0971845cc576b555624b35e7c": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "bf75be537d91b47843a421a2704e64de4f4e03f0": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "87282f2f53cd9afb46092aac9ab12a1981901b5b": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "0facd096eb9e7c21069028e335f49a26a1ab7862": {
+      "VERSION": "0.2.3.10",
+      "internal/version/version.go": "0.2.3.10",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.10"
+    },
+    "28e87deb464d693eb06a6c3aa49efcbe0afaa110": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "c773a5facc422fa3d475e5601cebf9a90692d317": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "92be585f7b75026457baaaea5cd22715130732b6": {
+      "VERSION": "0.2.3.25",
+      "internal/version/version.go": "0.2.3.25",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.25"
+    },
+    "62919c4823fe52dfbddbb5044b86982fac793b18": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "e500973cb60abc97abfad3af6cb8787147a38ae2": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "fd9e0122c81386c0ce9066be7ded6b90a325ee8a": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "993fb8f80fc6f63b3efeeecaeeb219eb9c9907ad": {
+      "VERSION": "0.2.1.100",
+      "internal/version/version.go": "0.2.1.100",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.100"
+    },
+    "efb5f9632d52fe4c43a2e3f68bb40134132836a5": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "02293aa9d877402d83933616ea344c2d4c113420": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "3500a8d2a973a80c1d52b8086f286b7d22e860dd": {
+      "VERSION": "0.2.1.74",
+      "internal/version/version.go": "0.2.1.74",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.74"
+    },
+    "98d3626638a525ba029046cd61cd8815fbed5edc": {
+      "VERSION": "0.2.3.31",
+      "internal/version/version.go": "0.2.3.31",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.31"
+    },
+    "c67e80ad70ceb4def68a7daa01889b0fdacde92b": {
+      "VERSION": "0.2.3.37",
+      "internal/version/version.go": "0.2.3.37",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.37"
+    },
+    "518a55b9d95c8abffee9cd99e1a5500d0161f7c4": {
+      "VERSION": "0.2.3.7",
+      "internal/version/version.go": "0.2.3.7",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.7"
+    },
+    "2af469dd6919d8eb6064aa7da0e646f0851becf8": {
+      "VERSION": "0.2.3.21",
+      "internal/version/version.go": "0.2.3.21",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.21"
+    },
+    "875235e4456695a796d641613c0f9a9c133df511": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "a626be871a5f40b5ac880c7c45e1921f816c60d2": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "e4f296f123e70a7b8de653c9fef12db2edc660ac": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "c334fb10f9ce1a6a40d78b34c4c5208276639d82": {
+      "VERSION": "0.2.3.30",
+      "internal/version/version.go": "0.2.3.30",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.30"
+    },
+    "d1a1e36c2985c5e5a654f25fb4e95c3ffc698e29": {
+      "VERSION": "0.2.1.7",
+      "internal/version/version.go": "0.2.1.7",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.7"
+    },
+    "fa07ddce2ab239307ccaf5d5ab14fc957dcf4b11": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "641ccb418826b8c6d64b248e205643cf57557d3d": {
+      "VERSION": "0.2.3.24",
+      "internal/version/version.go": "0.2.3.24",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.24"
+    },
+    "20cdb2e5095c4a5217fb724e3b971a484ba5fb41": {
+      "VERSION": "0.2.3.11",
+      "internal/version/version.go": "0.2.3.11",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.11"
+    },
+    "160ab322223d57228c36772ed6fabf891bc0b08b": {
+      "VERSION": "0.2.3.37",
+      "internal/version/version.go": "0.2.3.37",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.37"
+    },
+    "ddad3cff1dfbaeee03083e3091d070dbd9dc57c8": {
+      "VERSION": "0.2.3.7",
+      "internal/version/version.go": "0.2.3.7",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.7"
+    },
+    "37c9931a58310b1c53e659031f5395edc4bb6bef": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "559c8fcc9e98e6562a99eda5d072f5c9774de35d": {
+      "VERSION": "0.2.3.16",
+      "internal/version/version.go": "0.2.3.16",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.16"
+    },
+    "526ccf8f0d6f58d1e6f2105a3112efed72915189": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "0de00bc45d2716cb7ba22b5642dca6f9e73f229f": {
+      "VERSION": "0.2.3.33",
+      "internal/version/version.go": "0.2.3.33",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.33"
+    },
+    "c1db31cb8c59c652c9956172e8af28944fb7e27c": {
+      "VERSION": "0.2.0.5",
+      "internal/version/version.go": "0.2.0.5",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.5"
+    },
+    "b447c1b8a4a94c485101de9ff5cf3f962b163e59": {
+      "VERSION": "0.2.3.42",
+      "internal/version/version.go": "0.2.3.42",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.42"
+    },
+    "c490168d1fefe828d74f9b9f09c114ca19245c20": {
+      "VERSION": "0.2.1.102",
+      "internal/version/version.go": "0.2.1.102",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.102"
+    },
+    "5e51a56881d571b8dcf4253dae8902b4cb24f8ba": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "9cae701dbf8c6799c04ab604e3cb4c93a07f3029": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "75d452c4fe373aec579a546563a292c878d4b0c5": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "fc7de19d52c3c099fd16dfbd4a9f838877904667": {
+      "VERSION": "0.2.3.23",
+      "internal/version/version.go": "0.2.3.23",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.23"
+    },
+    "00d5d6bc4ec4887604db0d1325f66dec87d8096d": {
+      "VERSION": "0.2.1.56",
+      "internal/version/version.go": "0.2.1.56",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.56"
+    },
+    "09a92ac903d09815a6937a2225e1060797b83ba2": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "001bcac1b32fc3a77a9d1260a530fdd236fc6c3c": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "146c080c1895d080ae6590e777112febd7c41dea": {
+      "VERSION": "0.2.3.16",
+      "internal/version/version.go": "0.2.3.16",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.16"
+    },
+    "934eddcc00d045399f25f57f15c12ab62135fff3": {
+      "VERSION": "0.2.0.6",
+      "internal/version/version.go": "0.2.0.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.6"
+    },
+    "b44ff7cb9fba9897bc9ae905968da530df7b41c6": {
+      "VERSION": "0.2.3.41",
+      "internal/version/version.go": "0.2.3.41",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.41"
+    },
+    "ce3b5b9f099cd53094e677422ebf9ba02ea8d89d": {
+      "VERSION": "0.2.3.16",
+      "internal/version/version.go": "0.2.3.16",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.16"
+    },
+    "6ac608ab30cc8649f5881f84dcea08d4ad2a79d6": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "38b6fdaa19e192298d4aa5e29131884210fe8f15": {
+      "VERSION": "0.2.3.15",
+      "internal/version/version.go": "0.2.3.15",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.15"
+    },
+    "12dfa89424f67673810181f49f84641b6724cad8": {
+      "VERSION": "0.1.2.7",
+      "internal/version/version.go": "0.1.2.7",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.7"
+    },
+    "3a522724032a1e3cf7c9ecaab845d4c0920b2d2b": {
+      "VERSION": "0.2.3.41",
+      "internal/version/version.go": "0.2.3.41",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.41"
+    },
+    "4e41ae6452f8f684fc48a533a1390f17ddb6145e": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "4fbcf26ecd09dbf97d349e540c7c7a32a2d0c440": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "5ddcced3e6756eee7958123991ee6af0d0580243": {
+      "VERSION": "0.2.1.84",
+      "internal/version/version.go": "0.2.1.84",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.84"
+    },
+    "a3a9de11da41b39d5a1de87ad087035c8234116b": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "74467380a64b0c9cd1bc7872d846665bfa5ad554": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "75c77dd6127a39d3d955d36fc93368afacde2f5f": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "35fd85eb489e73dafe18de10e4b84951b7c41568": {
+      "VERSION": "0.2.3.21",
+      "internal/version/version.go": "0.2.3.21",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.21"
+    },
+    "1200c407e49c21a4119247c3812ef8c14ec433d5": {
+      "VERSION": "0.2.1.100",
+      "internal/version/version.go": "0.2.1.100",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.100"
+    },
+    "00d501c2764d53dbb25d2e331af43939ac5f169b": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "652bba1f2c622bcc5428faf431ed70de6995a44f": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "b738728445b5f4ae620437a650602794ab6b9f96": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "fb883b373c4c64a551d574f338aa7fd709f270c5": {
+      "VERSION": "0.2.3.37",
+      "internal/version/version.go": "0.2.3.37",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.37"
+    },
+    "751c633da39777127bec4b53ff1e7b9a19cdd1c6": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "e9de0adea548efe0b5d5e4046f1294fe8e68eb5b": {
+      "VERSION": "0.2.3.32",
+      "internal/version/version.go": "0.2.3.32",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.32"
+    },
+    "425c85b51e92e57c67ea8a398e23d6a008f48a35": {
+      "VERSION": "0.2.3.41",
+      "internal/version/version.go": "0.2.3.41",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.41"
+    },
+    "6df82db457f8ad7ba24738ba6e27efeb56227412": {
+      "VERSION": "0.2.0.5",
+      "internal/version/version.go": "0.2.0.5",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.5"
+    },
+    "8565b7d9ab01feea22a2d0daf8e9958092df9c76": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "17a492bba1999e225c09c81c0f8e717074f9b747": {
+      "VERSION": "0.2.3.39",
+      "internal/version/version.go": "0.2.3.39",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.39"
+    },
+    "cff4286054291805af545d1726abe7c5a72e45f1": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "30614ad7bd084ced34186d49b40c1c304177bd0d": {
+      "VERSION": "0.2.3.26",
+      "internal/version/version.go": "0.2.3.26",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.26"
+    },
+    "1b90a1df0845dd0c4122ad41163ea300ff7bfbe3": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "222836938ec11dfc1f9a5ac413dada79e6a007d3": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "7241bae28be41deda379d83083123a6ee0f380f1": {
+      "VERSION": "0.2.1.94",
+      "internal/version/version.go": "0.2.1.94",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.94"
+    },
+    "5b9c182990ff66c2c81a83b704c8bb92a729d487": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "74311126a776759078d2200668d6aa2580f9c5f8": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "89a8c15fc85569a332d9d0305f35f09fa4963d6c": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "afd35d986f1602186ce6ddcf7772f55cfbc2b766": {
+      "VERSION": "0.2.1.51",
+      "internal/version/version.go": "0.2.1.51",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.51"
+    },
+    "5378fe2383b5482ff4300a065adebed878721355": {
+      "VERSION": "0.2.0.3",
+      "internal/version/version.go": "0.2.0.3",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.0"
+    },
+    "29bd792776072e18fa3b33b44ce60b3b337a3e13": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "68c178a5a9ce7c4cc4df61036c713da380e137e7": {
+      "VERSION": "0.2.3.18",
+      "internal/version/version.go": "0.2.3.18",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.18"
+    },
+    "92313a91b658c2addb969b229aada902e11a5b60": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "5bbe0fd3e120c91f4e871b6b9c3b7b2fa9dd4cdd": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "62a75ebc2a4f386448c6e25a438686dcebbbfae1": {
+      "VERSION": "0.2.3.45",
+      "internal/version/version.go": "0.2.3.45",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.45"
+    },
+    "d9be4ac20eee181f0293ab99717c7fc4b000e95a": {
+      "VERSION": "0.2.3.10",
+      "internal/version/version.go": "0.2.3.10",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.10"
+    },
+    "bfaec0ba27060299fc87b0ad592db9fb5dc75b63": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "7b7a0709098f202056adb4e2c54a9f15ac1b83bb": {
+      "VERSION": "0.2.3.41",
+      "internal/version/version.go": "0.2.3.41",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.41"
+    },
+    "c83a1703f6d0fd64994a5db622cb5df60e14f419": {
+      "VERSION": "0.2.1.71",
+      "internal/version/version.go": "0.2.1.71",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.71"
+    },
+    "28ecdf3e183287725d40aa574a7300cd2b0fbabc": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "8e9ba26b77cf0b1ec246b37025ce76b061aba92a": {
+      "VERSION": "0.2.1.66",
+      "internal/version/version.go": "0.2.1.66",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.66"
+    },
+    "ebbb10110482a9c32a7bc821f6206b2bcae73434": {
+      "VERSION": "0.2.3.20",
+      "internal/version/version.go": "0.2.3.20",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.20"
+    },
+    "8ae6b083dc3c3875bc3ddf8cc6ae53fd593ab298": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "27abfcf032db271a414eeea9ed08685c81b16a12": {
+      "VERSION": "0.2.0.5",
+      "internal/version/version.go": "0.2.0.5",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.5"
+    },
+    "5ff1d4377c2b14af28fb40854e8c879c0325f610": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "bf3ac8a347a780ae0126ef50b21e208888d85db1": {
+      "VERSION": "0.2.3.21",
+      "internal/version/version.go": "0.2.3.21",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.21"
+    },
+    "91f1b3adcc3ed60ce25ff24fcb8f7c727b909d86": {
+      "VERSION": "0.2.3.37",
+      "internal/version/version.go": "0.2.3.37",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.37"
+    },
+    "d0ebea059b65cfb59e6b475fc17fed89fc0f5e26": {
+      "VERSION": "0.2.3.33",
+      "internal/version/version.go": "0.2.3.33",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.33"
+    },
+    "21199feb578f70ff168e12de1adc5cbeda43d175": {
+      "VERSION": "0.2.1.71",
+      "internal/version/version.go": "0.2.1.71",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.71"
+    },
+    "89106d025e7be4a2be590cfc64be115d1259c76a": {
+      "VERSION": "0.1.2.7",
+      "internal/version/version.go": "0.1.2.7",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.7"
+    },
+    "8944a7c12198129af74fbe9c7ad6d646ad5c5d24": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "d3429932a3c9a6b62e619ce02c5f5b806a58d3bb": {
+      "VERSION": "0.2.3.42",
+      "internal/version/version.go": "0.2.3.42",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.42"
+    },
+    "b38aef125937d147b49638a2ea5e9bf7d6ff775a": {
+      "VERSION": "0.2.3.21",
+      "internal/version/version.go": "0.2.3.21",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.21"
+    },
+    "101841c182dfb16fd64684efb7d3063492b17a21": {
+      "VERSION": "0.2.3.16",
+      "internal/version/version.go": "0.2.3.16",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.16"
+    },
+    "b0eac9278b04ac405332268a5a589e075fe74098": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "65713e6483672cdf75739537bd69e78fcd9fedcc": {
+      "VERSION": "0.2.3.39",
+      "internal/version/version.go": "0.2.3.39",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.39"
+    },
+    "4e421abea6399c1de78040e14e4a736d97340671": {
+      "VERSION": "0.2.3.39",
+      "internal/version/version.go": "0.2.3.39",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.39"
+    },
+    "ae758a7dbc271efcc888036d6ca9f7d02bf7885e": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "45a8cb56e39d8f494e52f97c9099582b1fd21134": {
+      "VERSION": "0.2.1.82",
+      "internal/version/version.go": "0.2.1.82",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.82"
+    },
+    "73cfe6e6295e6697e11a716df0c13d1e4867788f": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "d8b83ee440160e0dc82e1c3c74eb6283dba8e681": {
+      "VERSION": "0.2.3.46",
+      "internal/version/version.go": "0.2.3.46",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.45"
+    },
+    "269a20929cdf1d19b6c216472852c245771b4704": {
+      "VERSION": "0.2.3.16",
+      "internal/version/version.go": "0.2.3.16",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.16"
+    },
+    "5c2636ed9f04727b2e2b3de8ec4d80d11dd3c6de": {
+      "VERSION": "0.2.3.3",
+      "internal/version/version.go": "0.2.3.3",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.3"
+    },
+    "1563f49edfdddbdd667ffb9110bf6e46eac75fa6": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "9a0253c5acdcb3f5e8954ec68806121ddca57669": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "b443beaff38c5e28b0425ecfc427748597deff10": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "7a5cf80d98efc88f2b26449642e262d4cf88078f": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "f3d6d25b4f50446aba0fa72982dcf9fd5e0cfcf4": {
+      "VERSION": "0.2.3.23",
+      "internal/version/version.go": "0.2.3.23",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.23"
+    },
+    "fa79afe1f86ba916b0fac7984bfc83ddcbe6afa4": {
+      "VERSION": "0.2.0.5",
+      "internal/version/version.go": "0.2.0.5",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.5"
+    },
+    "5c64fdb5a602bef8fd6b9e1af605bedf5c3c43c7": {
+      "VERSION": "0.2.3.46",
+      "internal/version/version.go": "0.2.3.46",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.45"
+    },
+    "745de481eee1ba8b77fea6c78a2f9d1840b060a4": {
+      "VERSION": "0.2.3.30",
+      "internal/version/version.go": "0.2.3.30",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.30"
+    },
+    "d6e8fdd0416c6730667b36bfc85e7ee90f07812c": {
+      "VERSION": "0.2.3.29",
+      "internal/version/version.go": "0.2.3.29",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.29"
+    },
+    "425f6452e757d4474c0ac46b18d68197d878936c": {
+      "VERSION": "0.2.3.26",
+      "internal/version/version.go": "0.2.3.26",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.26"
+    },
+    "87b2c68eca6d8e9b7562f39b290fd73ba32faab9": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "0fe09b9e3df85ee8b32fe08cdeec60099d2b540c": {
+      "VERSION": "0.2.3.28",
+      "internal/version/version.go": "0.2.3.28",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.28"
+    },
+    "6782e33e78e94e2713812b402ff9ddcc600dd356": {
+      "VERSION": "0.2.3.13",
+      "internal/version/version.go": "0.2.3.13",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.13"
+    },
+    "a3df6264be6395180f7bc3316f4a75b3a65f61de": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "92303230335f392695b792bfdfe6a1fe4e7a025f": {
+      "VERSION": "0.2.3.29",
+      "internal/version/version.go": "0.2.3.29",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.29"
+    },
+    "40e5274c4fe79f052b187aeb3cb194e8224c0d92": {
+      "VERSION": "0.2.3.46",
+      "internal/version/version.go": "0.2.3.46",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.45"
+    },
+    "46551db3fff80216ef20832810e346a4a0f5b956": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "b627f436abb3ed2a12a13e2dcd3c4b7e1c892ec2": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "76c72fbeedc72ffb7c1ad1d2838c213829d0602c": {
+      "VERSION": "0.2.3.25",
+      "internal/version/version.go": "0.2.3.25",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.25"
+    },
+    "620780598217a6f044ec19416d814b3c41a79045": {
+      "VERSION": "0.2.3.42",
+      "internal/version/version.go": "0.2.3.42",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.42"
+    },
+    "4fc1de28517e4c84c5b7e52684ba39aa636b2e4c": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "8744059ec8b6889e99bcaa4706f70a5f8649a493": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "43ec0a67f0ef7862139d4831b69c2a511a90b4ee": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "bbda974bb53a7a30e3bdfe47405fa594fdb91834": {
+      "VERSION": "0.2.3.16",
+      "internal/version/version.go": "0.2.3.16",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.16"
+    },
+    "2f576a4d0651e6c06a16a8c849fe0bc0621d81d4": {
+      "VERSION": "0.2.1.100",
+      "internal/version/version.go": "0.2.1.100",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.100"
+    },
+    "08aacca0f81e4e05a57ea22d87ec289355f7a875": {
+      "VERSION": "0.2.3.16",
+      "internal/version/version.go": "0.2.3.16",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.16"
+    },
+    "cffbdf8144dbb66c441ac5a7d301269e1cbd0964": {
+      "VERSION": "0.2.1.6",
+      "internal/version/version.go": "0.2.1.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.6"
+    },
+    "d82417745faa16a7ece28d45602ef69cabf4c634": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "8f987d10d01efcccf2c532649eef8dfcfdc808b7": {
+      "VERSION": "0.2.0.2",
+      "internal/version/version.go": "0.2.0.2",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.0"
+    },
+    "3ea7ce36c660b102f77c2443c80131530c3aece6": {
+      "VERSION": "0.2.3.46",
+      "internal/version/version.go": "0.2.3.46",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.45"
+    },
+    "b53d11252773fdacb47f85b6ba0fca4bc2d3aa6b": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "35123efa7d76ba08788243fb18f4868cd031fbc0": {
+      "VERSION": "0.2.3.29",
+      "internal/version/version.go": "0.2.3.29",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.29"
+    },
+    "bdd63e27d2ad719c12dbdc32f1113bf33c746828": {
+      "VERSION": "0.2.1.100",
+      "internal/version/version.go": "0.2.1.100",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.100"
+    },
+    "c8990739bd295a88e693c6c87c1b48d111b73da4": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "c1c651dbb62c98900678737d03a62fb458f38872": {
+      "VERSION": "0.2.1.62",
+      "internal/version/version.go": "0.2.1.62",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.62"
+    },
+    "f5b1ebba03c4a5e31c6ecfa8d4de8cd6631baa90": {
+      "VERSION": "0.2.1.102",
+      "internal/version/version.go": "0.2.1.102",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.102"
+    },
+    "7345827bdffe9d2ae71dbe7931ce75af682a1cc7": {
+      "VERSION": "0.2.1.100",
+      "internal/version/version.go": "0.2.1.100",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.100"
+    },
+    "09be4a2921b3130cda20364fad59e1f02ee9a5a5": {
+      "VERSION": "0.2.3.7",
+      "internal/version/version.go": "0.2.3.7",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.7"
+    },
+    "18d91ae9eebddbde0d82e8c05846ac270a946807": {
+      "VERSION": "0.2.1.83",
+      "internal/version/version.go": "0.2.1.83",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.83"
+    },
+    "7f6d554512938ed5949bf0dfc41a154866a349d2": {
+      "VERSION": "0.2.3.47",
+      "internal/version/version.go": "0.2.3.47",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.47"
+    },
+    "d890a9c1c406ac8aa9bb6f08af559a54c7b3ed37": {
+      "VERSION": "0.2.3.42",
+      "internal/version/version.go": "0.2.3.42",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.42"
+    },
+    "2965ace9d9d5935dae78df0a5bf58ba5222e7804": {
+      "VERSION": "0.2.3.16",
+      "internal/version/version.go": "0.2.3.16",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.16"
+    },
+    "92949a79c555a46906065ad461c318265a3d9e0a": {
+      "VERSION": "0.2.3.25",
+      "internal/version/version.go": "0.2.3.25",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.25"
+    },
+    "4d7a00f0cb3b5fc250984a12430dba3adeb9d51c": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "7d53f3e4207f9aafff769f338458e19d8144132b": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "fc604d8b42f5f2dfcfbeb9686c399750289fc4d0": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "f762993ce5e795140317443b69e04ba1c5e8dfad": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "bf437422c70e9cd08d0f1492b923f65a14f5079b": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "14494d4a1b19977fdfac89470e4cd8bed981a4cb": {
+      "VERSION": "0.2.3.42",
+      "internal/version/version.go": "0.2.3.42",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.42"
+    },
+    "d25fcf3314e930be562b378a9456369720bf9d3b": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "af57d263e9de892d89e02590850f0e2a406bbcdc": {
+      "VERSION": "0.2.3.14",
+      "internal/version/version.go": "0.2.3.14",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.14"
+    },
+    "e993aeefb5d78482a61da88e05f16e9a3aead1d8": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "4fd154f8f3ff4da61165027cf1ac4dd14e737b93": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "0b19c8522f1e694c8fa309ebd9d36e050dbc1059": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "3c5d4af27592a30e17f95e58d3114c9ce95e322b": {
+      "VERSION": "0.2.1.100",
+      "internal/version/version.go": "0.2.1.100",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.100"
+    },
+    "454938c8cfca47a2437e7b30a23037beaaaecc28": {
+      "VERSION": "0.2.1.64",
+      "internal/version/version.go": "0.2.1.64",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.64"
+    },
+    "d6422111212a6ff540ee3bd8edd4771c4e9806bc": {
+      "VERSION": "0.1.2.7",
+      "internal/version/version.go": "0.1.2.7",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.7"
+    },
+    "c317ea8ebe978bb164d28d59fd7673445bfa8a12": {
+      "VERSION": "0.1.2.7",
+      "internal/version/version.go": "0.1.2.7",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.7"
+    },
+    "34c55f46157ae4c7b0ce01baac10076c48062f1f": {
+      "VERSION": "0.1.2.7",
+      "internal/version/version.go": "0.1.2.7",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.7"
+    },
+    "67e948321c038a399ba09aac4c78555c5b46cf48": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "927149a49dba14da5b68def438353f72352e46ac": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "0b39f127130823b7131c0b071b6ef4a67da754a9": {
+      "VERSION": "0.2.3.28",
+      "internal/version/version.go": "0.2.3.28",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.28"
+    },
+    "2853f2b0a75f768cc70009158c03d76718500228": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "5d2715646f06862e4eefffd9f0d17b39094a1222": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "8106a83b9e495420b1edc912abfde41bc80f10d7": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "fba033a5066fe3bdd550805e52ea61fe5466cd67": {
+      "VERSION": "0.2.3.26",
+      "internal/version/version.go": "0.2.3.26",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.26"
+    },
+    "cb8d369f3375627459650d9fd3f7ec3a81ef41b2": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "ec40752d6f059aa46b998b2a58965ad4bfc0607c": {
+      "VERSION": "0.2.3.13",
+      "internal/version/version.go": "0.2.3.13",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.13"
+    },
+    "3fd26ba67ebc90db4f35449e6968c4f22f89666b": {
+      "VERSION": "0.2.3.20",
+      "internal/version/version.go": "0.2.3.20",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.20"
+    },
+    "30af3ab098ada71fbe3e744c0e0e464143e7d273": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "c6eb3c4413620b97ff5db163d663b177bddaeb9e": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "397fafb1c307f624742e4bf477c0ad68d40a2395": {
+      "VERSION": "0.2.3.19",
+      "internal/version/version.go": "0.2.3.19",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.19"
+    },
+    "1bcc2bc51ca0582b82e35b86243f85ed4108d687": {
+      "VERSION": "0.2.1.76",
+      "internal/version/version.go": "0.2.1.76",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.76"
+    },
+    "e9c4846f10c4badfc112fcdb938d8374c137ece9": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "41b1225f1219f0b8b18ba4682a173548f52d2f64": {
+      "VERSION": "0.2.3.8",
+      "internal/version/version.go": "0.2.3.8",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.8"
+    },
+    "3c64e7fb2d9c7440ab965a7ecfbb451b262388a9": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "cf6134a6f0299eb10dffc582f7ea14f018148ec2": {
+      "VERSION": "0.2.3.23",
+      "internal/version/version.go": "0.2.3.23",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.23"
+    },
+    "0384cbf56bf31fa4e2fa76ac02b58f12b06dc570": {
+      "VERSION": "0.2.1.77",
+      "internal/version/version.go": "0.2.1.77",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.77"
+    },
+    "81a887308688a545cc0edef39559c2e7120e2340": {
+      "VERSION": "0.2.3.39",
+      "internal/version/version.go": "0.2.3.39",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.39"
+    },
+    "ee532411bb88a6fce4314d634f5db27e4a4c8b51": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "2eca95c87b900519d25da884bbf9ec631d57e0e8": {
+      "VERSION": "0.2.0.5",
+      "internal/version/version.go": "0.2.0.5",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.5"
+    },
+    "039a6db9520704e1227961efc3c39256ed0912be": {
+      "VERSION": "0.2.1.87",
+      "internal/version/version.go": "0.2.1.87",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.87"
+    },
+    "b45895cb5910cf534a65c0bbccc0e1681bd87dde": {
+      "VERSION": "0.2.1.88",
+      "internal/version/version.go": "0.2.1.88",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.88"
+    },
+    "7590285b31d1276c8907f15c3780bbdcbee7747f": {
+      "VERSION": "0.2.3.39",
+      "internal/version/version.go": "0.2.3.39",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.39"
+    },
+    "cf32ad1968a52a2e1bcfc7422df8e461638a4baf": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "530327ebf6b16735a26b4b632d3d7485e4b82fe2": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "af0da67f8a2a1e9d4ae014b83a11a38d72333942": {
+      "VERSION": "0.2.1.72",
+      "internal/version/version.go": "0.2.1.72",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.72"
+    },
+    "b4b5e8adbd8c0482035d81ef8fb0a96ebab3e206": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "d63bf9d1eb6c3af3a07145cc1b406e3d7d984527": {
+      "VERSION": "0.2.3.37",
+      "internal/version/version.go": "0.2.3.37",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.37"
+    },
+    "181d7ee4267e88718097891f71adefa61cea3639": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "fce2ede85150747cfa7ccdf728f060d1e498304a": {
+      "VERSION": "0.2.3.32",
+      "internal/version/version.go": "0.2.3.32",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.32"
+    },
+    "d6d3a2db53a173079651fbf1af79ba99b246db34": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "8a93fa46152143334d33b3151580f1f0fb3f4277": {
+      "VERSION": "0.2.3.24",
+      "internal/version/version.go": "0.2.3.24",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.24"
+    },
+    "5288587fbc4a95eea114f1275d64c34f6e70a11a": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "d0e91d88427a7ebe2787b8dc989dbe33d5234a28": {
+      "VERSION": "0.2.3.42",
+      "internal/version/version.go": "0.2.3.42",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.42"
+    },
+    "004a33ca8008c2815a6c0da6bb4667c2fcab8b38": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "fdcf455a6ebf2a0139f98ad9386e67dbd86adb93": {
+      "VERSION": "0.2.3.24",
+      "internal/version/version.go": "0.2.3.24",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.24"
+    },
+    "8883e3273ce03c81679facdd46fcefe0efab1aae": {
+      "VERSION": "0.2.3.42",
+      "internal/version/version.go": "0.2.3.42",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.42"
+    },
+    "899f4328bc418edff80e06fa49ab3a5471f8a9ef": {
+      "VERSION": "0.2.3.39",
+      "internal/version/version.go": "0.2.3.39",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.39"
+    },
+    "2e92e26671372922b3813fabfba7a219b481ffb4": {
+      "VERSION": "0.2.1.68",
+      "internal/version/version.go": "0.2.1.68",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.68"
+    },
+    "608d4b24bd15d48381637c0a57c65fa2205a9a89": {
+      "VERSION": "0.2.1.93",
+      "internal/version/version.go": "0.2.1.93",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.93"
+    },
+    "d2cc47c7e699eb45efb3a07ee197aa8c20a9f07e": {
+      "VERSION": "0.2.3.39",
+      "internal/version/version.go": "0.2.3.39",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.39"
+    },
+    "8ff62244660870b327009ae828dbab9c9daf1ea6": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "0bc90cecfab3a3acc6ed35c2b4b8f5235c49f1e4": {
+      "VERSION": "0.2.3.41",
+      "internal/version/version.go": "0.2.3.41",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.41"
+    },
+    "7b9538a862e158b44891136a0876dec3e541650d": {
+      "VERSION": "0.2.1.73",
+      "internal/version/version.go": "0.2.1.73",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.73"
+    },
+    "ee49da4006c6ac4b904a7bae98f8ca47ba6a3653": {
+      "VERSION": "0.2.1.75",
+      "internal/version/version.go": "0.2.1.75",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.75"
+    },
+    "c704eb53d58e70912f1b1b6aa0e1902d0f5f9f91": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "1353184d4cf35a6f886480c789503e94d8e42533": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "420d7985046195c3515ad1feed695ea493bd666d": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "63eafed1254b5ba49003699e216a9f6a35a3023d": {
+      "VERSION": "0.2.3.42",
+      "internal/version/version.go": "0.2.3.42",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.42"
+    },
+    "cc716f75c029396ff0934614593861d0457a9d92": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "e95028e9a738e6dfb80fc038a998e60bbfe2ed06": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "c351ab21039fbcd5413884d3aa97484392cddbcf": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "8ab3d8a45779a8f4307ace9cd1cb82fd5e8d2ab2": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "9e9bdaf00ea17410dba62e5a49a4b3dec86a8414": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "66d8483656fbb1ef217a287ea54b9a90dc74f4ed": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "0f1bea9692003531df76543f7299031516695be0": {
+      "VERSION": "0.2.1.66",
+      "internal/version/version.go": "0.2.1.66",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.66"
+    },
+    "3219576ac6bd1ced11c3a1cd6b33418e409dc87c": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "f95fa0b3a4a6e693d21c8de4b052e3d3a7424293": {
+      "VERSION": "0.2.3.26",
+      "internal/version/version.go": "0.2.3.26",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.26"
+    },
+    "7ad5ae913e75a999127ac771813e9ff701e4eb1c": {
+      "VERSION": "0.2.3.30",
+      "internal/version/version.go": "0.2.3.30",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.30"
+    },
+    "7cf9ae4eef899055cd6b7457107134c2f3b82ac9": {
+      "VERSION": "0.2.3.42",
+      "internal/version/version.go": "0.2.3.42",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.42"
+    },
+    "8107bc5aabf04e4781550ed559426ef54178c766": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "aaecc083f9dbc8b7aa133cf0c0f244edac443005": {
+      "VERSION": "0.2.1.0",
+      "internal/version/version.go": "0.2.1.0",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.0"
+    },
+    "b0577521aa1879c5b2a5ff8fb0ff9f76594c4294": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "88dc78b9531c8c6cf686b1821d6abcc521fbc0cf": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "31fc6239efcf46992f0f8fdb69552f976a2a3646": {
+      "VERSION": "0.2.3.29",
+      "internal/version/version.go": "0.2.3.29",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.29"
+    },
+    "74783bda949b32e26ed96abdafd99bd378fbaae1": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "db0908c04eac24ad60e60fda30ce470344f80da9": {
+      "VERSION": "0.2.3.12",
+      "internal/version/version.go": "0.2.3.12",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.12"
+    },
+    "fcd3a3ddfe4addac3f53b5fbf8ebb09a608f33f4": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "defb424fe2dde6c193dad770526e465f52ad0708": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "669b1fa55b86d517ada8d54ba42d030f36c99164": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "18ebdb11a76e1d595baf95bccfffa30d53eed51f": {
+      "VERSION": "0.1.2.7",
+      "internal/version/version.go": "0.1.2.7",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.7"
+    },
+    "04523a782c1a0d1ecc953771b16667c953999f19": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "4ab9aaed40d75e8d32d30dd509f62c25a0a17081": {
+      "VERSION": "0.1.2.7",
+      "internal/version/version.go": "0.1.2.7",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.7"
+    },
+    "9a172c884f823cec15d200708e5b5e72d06576b5": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "04f7deb0d128a19ff45fb2bceb5f76d9ca40c399": {
+      "VERSION": "0.2.3.22",
+      "internal/version/version.go": "0.2.3.22",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.22"
+    },
+    "cf7157bd3123506730e9298b3356c3cfdedd13e0": {
+      "VERSION": "0.2.3.11",
+      "internal/version/version.go": "0.2.3.11",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.11"
+    },
+    "d478ae4bdd8ef39165851dd7fe8f9507a8d2c712": {
+      "VERSION": "0.2.1.54",
+      "internal/version/version.go": "0.2.1.54",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.54"
+    },
+    "e32e63f15f4f8eb6cb69fb4929de5686d520cd7d": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "007d84cfb9798584c6baa30cb6867e4d85c0bbde": {
+      "VERSION": "0.2.1.66",
+      "internal/version/version.go": "0.2.1.66",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.66"
+    },
+    "a9870d143b0372ebb951667507b04339e5505493": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "95892dc0cdf4625b99fb813e71257cbb9efaf91d": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "841d2837541fa638554d1c9f4aa73be85f00a1e6": {
+      "VERSION": "0.2.1.89",
+      "internal/version/version.go": "0.2.1.89",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.89"
+    },
+    "786fdaf23071919032df10aabbec6930d3f51fbe": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "919feb1dbc634d59d06171db710be182578b9606": {
+      "VERSION": "0.2.3.30",
+      "internal/version/version.go": "0.2.3.30",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.30"
+    },
+    "1a3c735a30ebe6fc5badc9768cbf0937f90fd286": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "5a9cafddf29e38ea617d13f2092f3730c93a88a5": {
+      "VERSION": "0.2.3.20",
+      "internal/version/version.go": "0.2.3.20",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.20"
+    },
+    "c0fecb12ed86003ff2d29a1c0902cfb16bc3f8c7": {
+      "VERSION": "0.2.3.38",
+      "internal/version/version.go": "0.2.3.38",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.38"
+    },
+    "1499473ab79fc5ac39f1746539618967590db9c1": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "3b657980e140fad629a209e3458b4c64f820d61d": {
+      "VERSION": "0.2.3.41",
+      "internal/version/version.go": "0.2.3.41",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.41"
+    },
+    "84517fab0762b365f1519e4669581abbe63a636b": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "52a871f84cb32b24c21a41bda215711dbde6d93c": {
+      "VERSION": "0.2.1.68",
+      "internal/version/version.go": "0.2.1.68",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.68"
+    },
+    "0e63df29596d9fb4ba7f094c7706f410796d7bba": {
+      "VERSION": "0.2.1.78",
+      "internal/version/version.go": "0.2.1.78",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.78"
+    },
+    "bc173af966d5729e884b363e3c58404f95c725d6": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "27c386f29d8e106037714a9e653a0fe647dd732f": {
+      "VERSION": "0.2.3.37",
+      "internal/version/version.go": "0.2.3.37",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.37"
+    },
+    "8437bcf89a61e04698970acda6ecf357e8159c6c": {
+      "VERSION": "0.2.1.55",
+      "internal/version/version.go": "0.2.1.55",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.55"
+    },
+    "940a89501dd9644dc2b85a0d094345552993b9f9": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "970791fad18ea75e8552966ecb2b1047f1eba1d3": {
+      "VERSION": "0.2.3.9",
+      "internal/version/version.go": "0.2.3.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.9"
+    },
+    "cd3e392e19b8a0a80e94a433ee8509344494f28f": {
+      "VERSION": "0.2.3.16",
+      "internal/version/version.go": "0.2.3.16",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.16"
+    },
+    "ffd39b87ec6478c7b06874fbebc7245b6f5a7e90": {
+      "VERSION": "0.2.3.14",
+      "internal/version/version.go": "0.2.3.14",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.14"
+    },
+    "b0a1ce06f7902dd38521df17a409279f9f8f6677": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "4453caa23137bf55d6c775f47ac3805265d6a348": {
+      "VERSION": "0.2.1.50",
+      "internal/version/version.go": "0.2.1.50",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.50"
+    },
+    "40e9038773b2c01cedd704c4a511a51f1a34c2fe": {
+      "VERSION": "0.2.1.101",
+      "internal/version/version.go": "0.2.1.101",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.101"
+    },
+    "2e7f893328782f4882ae9947d09c541079be1ece": {
+      "VERSION": "0.1.2.7",
+      "internal/version/version.go": "0.1.2.7",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.7"
+    },
+    "ef5ebf2de7141b13ae5e7d7dc5180cc867b2edde": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "b81737d0897c7edfea171371dba8ead6c1ef8f28": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "760b4434077f225eac477e8d8f8e74c4f1237c7e": {
+      "VERSION": "0.2.1.66",
+      "internal/version/version.go": "0.2.1.66",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.66"
+    },
+    "aaa3f893626004e0140ef7a67316b692a8506b18": {
+      "VERSION": "0.2.3.39",
+      "internal/version/version.go": "0.2.3.39",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.39"
+    },
+    "445cc3bc68c923a707437419c66b0866c093f41e": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "424827a747522011ce36f15812c7b8d5a7e289b2": {
+      "VERSION": "0.2.3.2",
+      "internal/version/version.go": "0.2.3.2",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.2"
+    },
+    "9697bbac86d1010346f1cc238e53c65a2e283817": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "d7a6f212537c46487ded4cb4b9f9128cbb8ebf5c": {
+      "VERSION": "0.2.3.29",
+      "internal/version/version.go": "0.2.3.29",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.29"
+    },
+    "206d41b26dab646c0e50a111eed5a45ccf7c72f6": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "8518403634d7af41548296c85c38ea3ea90c62d3": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "d58f7c253af707291fef476adb4ea3564dcc347d": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "75ee1dc07f5cc59ccbea6d0038b6d0e5873a5738": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "1a50ada75046b55c03da94f26a9f6eeb6e8de047": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "db471c91ebfb5ce1bc6289ec7651951900288860": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "e18fe2cb74731c7ef9e248bb609709c923d8d9d5": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "5e7bd343d2766ea08ef5d9a6803d8dd04e6abb82": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "e76f9fb1e1f1c64e122ce4b6720ea9aef1042c71": {
+      "VERSION": "0.2.1.64",
+      "internal/version/version.go": "0.2.1.64",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.64"
+    },
+    "9386cb2d353ae1cecdf3794f7f3fd73c10a7fef6": {
+      "VERSION": "0.2.3.29",
+      "internal/version/version.go": "0.2.3.29",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.29"
+    },
+    "b05410ee040bd614356fdd51bd2c1476617beeea": {
+      "VERSION": "0.2.1.74",
+      "internal/version/version.go": "0.2.1.74",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.74"
+    },
+    "3d99db2bf2dcff81f8060bf427f48a0790f0f775": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "ff065df0dd40c78b56e228fd9c5c24a56f1b6f18": {
+      "VERSION": "0.2.3.18",
+      "internal/version/version.go": "0.2.3.18",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.18"
+    },
+    "4eda905871962a5fc0c8de277d08dbfe884ab9b8": {
+      "VERSION": "0.2.3.47",
+      "internal/version/version.go": "0.2.3.47",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.47"
+    },
+    "9df8cc5b3df04e37c9b48f321eebb1bee4117e3d": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "f8d69917269f45483084610f24713f2010661477": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "03c27b5e3c6e84951ca83b470cac074077574043": {
+      "VERSION": "0.2.1.66",
+      "internal/version/version.go": "0.2.1.66",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.66"
+    },
+    "1a0a5a16df189716dc96e29ec60fcc51febe360e": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "6449902001f192d8f7b7fa4c33cae71c02753465": {
+      "VERSION": "0.2.1.102",
+      "internal/version/version.go": "0.2.1.102",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.102"
+    },
+    "77fd501de1b2956c74228682ddcf15133cae7b67": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "c0dfcd996ef93d53ea678a287ef68334de1b2747": {
+      "VERSION": "0.2.0.7",
+      "internal/version/version.go": "0.2.0.7",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.5"
+    },
+    "e29d27cb5ec073d090a6fc210d4c6c04d4aff4eb": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "924786716e7a1185afa0d7999f24a6369aac3e8e": {
+      "VERSION": "0.2.3.29",
+      "internal/version/version.go": "0.2.3.29",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.29"
+    },
+    "25600978367e5638c0db5b0248b2d3e0dbeafcde": {
+      "VERSION": "0.2.1.100",
+      "internal/version/version.go": "0.2.1.100",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.100"
+    },
+    "a738d47f303441c410bf09fb0adcb7fe1119f862": {
+      "VERSION": "0.2.3.14",
+      "internal/version/version.go": "0.2.3.14",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.14"
+    },
+    "2982afa9a654e9d8bf42c29a0f51e6c241e44d9d": {
+      "VERSION": "0.2.1.100",
+      "internal/version/version.go": "0.2.1.100",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.100"
+    },
+    "3f433a8b09a1ea42b35488263b85979cf7ef383d": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "4546d26300fc6dd9e66a4e2fd3feccc74430a9f8": {
+      "VERSION": "0.2.3.12",
+      "internal/version/version.go": "0.2.3.12",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.12"
+    },
+    "310864952d006bb80a9ebff0e84f4b7054e0ae86": {
+      "VERSION": "0.2.3.14",
+      "internal/version/version.go": "0.2.3.14",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.14"
+    },
+    "b82dfbcd8da9dd7eebd67328f65a3cd03140f411": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "7aa111f1497203fbcc6c8696d72dc8fc2f4a1c25": {
+      "VERSION": "0.2.1.103",
+      "internal/version/version.go": "0.2.1.103",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.103"
+    },
+    "c7cf8976c24db501e50526d43e53818d76d27dca": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "ec769c5448b81fb9fc8d846bea0ddaebed8a4517": {
+      "VERSION": "0.2.3.42",
+      "internal/version/version.go": "0.2.3.42",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.42"
+    },
+    "8748ff3141f7b7406d81b7433d953b0f91ea4719": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "332449770873d4b19d023bd25f89e2aab110a593": {
+      "VERSION": "0.2.1.77",
+      "internal/version/version.go": "0.2.1.77",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.77"
+    },
+    "798849176fbc187f30e3e11022b20c69a3f2b144": {
+      "VERSION": "0.2.3.9",
+      "internal/version/version.go": "0.2.3.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.9"
+    },
+    "8bbdeb35063b91d5df00baf2ee8d3172d03b13d2": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "afcee7c256e4f01d70c52ed35dd24c286f321ebe": {
+      "VERSION": "0.2.3.22",
+      "internal/version/version.go": "0.2.3.22",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.22"
+    },
+    "3b000aa0021f15b9f60b193b703f203d6dc2f813": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "abb37a3a239657c461cbc9e83b2694d0f92720f4": {
+      "VERSION": "0.2.1.100",
+      "internal/version/version.go": "0.2.1.100",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.100"
+    },
+    "642815479a346a41c48d9b68da08e689ed675cbc": {
+      "VERSION": "0.2.3.45",
+      "internal/version/version.go": "0.2.3.45",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.45"
+    },
+    "a8773e643617b7393324bd3e1d9930c0f5b76043": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "6ff2671d500844b5c3f51c7330aa989eee7d8db0": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "dbb7cf0ec99d52607b333861e1bb10ee0d4d5489": {
+      "VERSION": "0.2.3.9",
+      "internal/version/version.go": "0.2.3.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.9"
+    },
+    "90a6b8652ef1897002870ad96cc3c8d303e38418": {
+      "VERSION": "0.2.3.42",
+      "internal/version/version.go": "0.2.3.42",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.42"
+    },
+    "9ccd5c434b7f922fbe235a15682f049ae5fd9571": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "34dc1281a955ecebd2243c83c81df22ba1bcf41a": {
+      "VERSION": "0.2.3.39",
+      "internal/version/version.go": "0.2.3.39",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.39"
+    },
+    "aae24654a64825cb051daa2f0a1510971d93fe38": {
+      "VERSION": "0.2.1.103",
+      "internal/version/version.go": "0.2.1.103",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.103"
+    },
+    "9a17c269afaf4789712445b0d28a8b7df697466b": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "f7bc984efe98104e9bf3bc0a8a3b07bbcab4d4f8": {
+      "VERSION": "0.2.3.41",
+      "internal/version/version.go": "0.2.3.41",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.41"
+    },
+    "252f05dccddee1e867126e852b02ebc9c7e2cb5e": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "01621cdc70ca8001001fba23da6b2c9f86ae036a": {
+      "VERSION": "0.2.1.66",
+      "internal/version/version.go": "0.2.1.66",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.66"
+    },
+    "4222bb34adf08d2956c8c0b55538342c0c407cbe": {
+      "VERSION": "0.2.3.16",
+      "internal/version/version.go": "0.2.3.16",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.16"
+    },
+    "490f056cf435bced9828ab039e331c56f0f97a0b": {
+      "VERSION": "0.1.2.7",
+      "internal/version/version.go": "0.1.2.7",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.7"
+    },
+    "ceab869cfc3b1ad3644c9996624521874c0358b2": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "270b8d80807fb49d31274d4d98dd8e1a0674d8b2": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "2aeff195e1b0bd0bfe465594723563b9ae8db774": {
+      "VERSION": "0.2.3.7",
+      "internal/version/version.go": "0.2.3.7",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.7"
+    },
+    "6bfc0bb838dbdb90089ac8f02777f6fae4b148aa": {
+      "VERSION": "0.2.1.72",
+      "internal/version/version.go": "0.2.1.72",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.72"
+    },
+    "7f63b3805e5e741db073120dd648fd8be541ebc5": {
+      "VERSION": "0.2.3.21",
+      "internal/version/version.go": "0.2.3.21",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.21"
+    },
+    "cf1bf56db6ad3480c3f7427e6e29e4abbe20d433": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "4a6521b3455e4fb71f0dd06cd5f0706737ff8564": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "4bfcca6b899665ec24b6b84033692c83742b4850": {
+      "VERSION": "0.2.3.16",
+      "internal/version/version.go": "0.2.3.16",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.16"
+    },
+    "dead252348b135b66500cf29754d7661365788bd": {
+      "VERSION": "0.2.1.82",
+      "internal/version/version.go": "0.2.1.82",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.82"
+    },
+    "468ca0ec1c68cb334ef91cca7fa8957005e3982d": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "53606043c4af63ad06691cb820d0402105e84672": {
+      "VERSION": "0.2.3.32",
+      "internal/version/version.go": "0.2.3.32",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.32"
+    },
+    "3d5e3a0816a0ed6fd5b70344bd3fbaaa67ebc15a": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "878ca2f13cd8b9dee269df68a0f371b9bde585f2": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "e80bd67cf674cfd55d51339d6c482c2a4c916a7c": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "e9d668422e611d45582c76beb55e216141919ae3": {
+      "VERSION": "0.2.0.7",
+      "internal/version/version.go": "0.2.0.7",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.5"
+    },
+    "b032e80eb67a3d2d42ea3fd1a49b96efe649f375": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "8a0274f48639d2aeda59b4427d0f75ced1809ebc": {
+      "VERSION": "0.2.3.34",
+      "internal/version/version.go": "0.2.3.34",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.34"
+    },
+    "ef439b82b1550e9ca5c179edf61be78666c5fff0": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "1727206bcc298e3885a3013ed8a9b514e6bac857": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "68d8a53ce74a523153325975426d082cdb785a3d": {
+      "VERSION": "0.2.3.42",
+      "internal/version/version.go": "0.2.3.42",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.42"
+    },
+    "29e63f9963dedcc32010ca89265d78ba12664bf2": {
+      "VERSION": "0.2.3.10",
+      "internal/version/version.go": "0.2.3.10",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.10"
+    },
+    "2bd1532c7016c516d34143446832c3a54d4bbf2f": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "b4812876625baaa7cbbeea8fc11fde1544d616c8": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "c9990c056622ecb5a5f6118be3371b929fc26bb8": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "26a6b9c6a947cf2695d0cea7789f1d9565c5652b": {
+      "VERSION": "0.2.3.41",
+      "internal/version/version.go": "0.2.3.41",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.41"
+    },
+    "f2a5db5fa80cec664403a11b4a31d56fa7bd0e4a": {
+      "VERSION": "0.2.3.30",
+      "internal/version/version.go": "0.2.3.30",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.30"
+    },
+    "ce614f66a4ac70d865e9063da8ab919b41553134": {
+      "VERSION": "0.2.3.47",
+      "internal/version/version.go": "0.2.3.47",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.47"
+    },
+    "0d8e2539bba8bdaf26db81d66871ca558ffca74d": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "b93931f26579f2d1c3e8f2582bc96d13044eb0e1": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "cd71197d679ad4a86b853d5d4408babf2aa9fbdb": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "9345841e8a68e113b3b96c7ed8e473a8e0afbbc5": {
+      "VERSION": "0.2.3.39",
+      "internal/version/version.go": "0.2.3.39",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.39"
+    },
+    "cf88d37d1dcdd97bfcce2c8938cee6fd2fb39a8b": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "c91a5d5d2c392aa231b32deb142312f1e89b0b9f": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "7aabf2820225154a107658ce4b404e9bd918a93c": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "8ef376aa1dc0ddf07e12433a5e12403f0cf57d7d": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "cfca8cd43c57df8c232142c15bf5c5ee70e5e886": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "0b47a5857cc331ee5dc8012a002fd561ae2279f0": {
+      "VERSION": "0.2.3.30",
+      "internal/version/version.go": "0.2.3.30",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.30"
+    },
+    "0eb7b91ea805ab4bfdf4beccca4ca7d5b5812788": {
+      "VERSION": "0.2.1.58",
+      "internal/version/version.go": "0.2.1.58",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.58"
+    },
+    "1b4bb70822b69628152f325a9c4afc1b3d046491": {
+      "VERSION": "0.2.1.78",
+      "internal/version/version.go": "0.2.1.78",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.78"
+    },
+    "3cd4f80c4113f753194e0f96ed0051c49ebceed1": {
+      "VERSION": "0.2.3.15",
+      "internal/version/version.go": "0.2.3.15",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.15"
+    },
+    "a5aa7e31cd3f1b8ece4bf7396334576104f94e91": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "ac9bf02c1281f110177101b9748453892bf0815e": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "5711475e04b6baff677dbfb196434e3fcdb364ed": {
+      "VERSION": "0.2.3.46",
+      "internal/version/version.go": "0.2.3.46",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.45"
+    },
+    "0626c0e84a42ba0ee1cc03a86ea493940ec17d7a": {
+      "VERSION": "0.2.3.46",
+      "internal/version/version.go": "0.2.3.46",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.45"
+    },
+    "bf844d5413427c6cf097f571bc1e8a7ab767d23b": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "91d5ee55a4a8c226805c529167ce2aa784a5600a": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "7b421cf4012560c10b0da0487134154da1da50b2": {
+      "VERSION": "0.2.3.36",
+      "internal/version/version.go": "0.2.3.36",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.36"
+    },
+    "0dac72052a370975355fa28dd0be6d8c429d3923": {
+      "VERSION": "0.2.3.39",
+      "internal/version/version.go": "0.2.3.39",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.39"
+    },
+    "8e8e34e1d31af864263b4478c1a181e9036d3710": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "d64250c61b33b9842f2714a3d44f3cdc66554e18": {
+      "VERSION": "0.2.3.45",
+      "internal/version/version.go": "0.2.3.45",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.45"
+    },
+    "f6590f21bc1d6f0c172a90367871707e8016bcc8": {
+      "VERSION": "0.2.1.5",
+      "internal/version/version.go": "0.2.1.5",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.5"
+    },
+    "9a340b8bb88ff960330386459bb049043353cca9": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "77e59aa64ba5f6d96a58a0185ae860b7be5b3c93": {
+      "VERSION": "0.2.3.16",
+      "internal/version/version.go": "0.2.3.16",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.16"
+    },
+    "8d95f63ae14aa803fb2f2b1d5373db2c101e867a": {
+      "VERSION": "0.2.0.5",
+      "internal/version/version.go": "0.2.0.5",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.5"
+    },
+    "dfc95fd8b6b2a063edd77f22bd38ecc63b729213": {
+      "VERSION": "0.2.3.19",
+      "internal/version/version.go": "0.2.3.19",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.19"
+    },
+    "adbd9451bc8104761832db27f4e775536c41cb12": {
+      "VERSION": "0.2.3.46",
+      "internal/version/version.go": "0.2.3.46",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.45"
+    },
+    "e94844cb694f8ca08b443fca5f25949e2fc50481": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "38f96448a5256a284743d46dc4a11f656718ee7e": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "4e2e923b76f69b8af16e3e5807d37af3bec5a289": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.0"
+    },
+    "e0576622998cfd33d6d4f37b116192a3449ec4c5": {
+      "VERSION": "0.2.3.47",
+      "internal/version/version.go": "0.2.3.47",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.47"
+    },
+    "9d67fd065da1e8beca1c76ec612cd02ddeddb5de": {
+      "VERSION": "0.2.3.19",
+      "internal/version/version.go": "0.2.3.19",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.19"
+    },
+    "dc7f49247782d8f23da1140ef71fa7c2b35f3fe0": {
+      "VERSION": "0.2.3.6",
+      "internal/version/version.go": "0.2.3.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.6"
+    },
+    "dbdce9a957770e2f3d669bb1cad581c3a2b21ebe": {
+      "VERSION": "0.2.3.42",
+      "internal/version/version.go": "0.2.3.42",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.42"
+    },
+    "3b197158d3bc880656dcddae4edfd766de0d237a": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "aecccbe303f3840b6852a44022e220de92d428ce": {
+      "VERSION": "0.2.1.94",
+      "internal/version/version.go": "0.2.1.94",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.94"
+    },
+    "523786b2dd6f84b51b2649b678779fd97ff4076d": {
+      "VERSION": "0.2.3.14",
+      "internal/version/version.go": "0.2.3.14",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.14"
+    },
+    "776ab3a78d88f5bb20e0c9d95404619792f4555d": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "64509ac9b062c0c7c58fc91cc0ac998c0099295d": {
+      "VERSION": "0.2.3.26",
+      "internal/version/version.go": "0.2.3.26",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.26"
+    },
+    "edd0575900f658d39af983d385cce406f075a8b9": {
+      "VERSION": "0.2.1.52",
+      "internal/version/version.go": "0.2.1.52",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.52"
+    },
+    "7317abbd9f15f6e233755c5b7ea6e985cf76e04a": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "c0769614cf46eb3021ed2844ba7cf1456e56ef28": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "66ac40cbca61d666e8a874c40cabbc6cfa3ba3aa": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "03b248ba2a940ab4137da3ecb035b221c92bf7a0": {
+      "VERSION": "0.2.3.42",
+      "internal/version/version.go": "0.2.3.42",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.42"
+    },
+    "4cc6dbda5b7cdef79e5f17b42042c92d3cb944ec": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "8fc3e22d8981483192d0d963632618e1c862470f": {
+      "VERSION": "0.2.3.23",
+      "internal/version/version.go": "0.2.3.23",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.23"
+    },
+    "2566de216f1e658fd7710a1416d9868cc50034b9": {
+      "VERSION": "0.2.3.10",
+      "internal/version/version.go": "0.2.3.10",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.10"
+    },
+    "759fa8233169834162987fd9e3754ffe3a1d91cc": {
+      "VERSION": "0.2.3.34",
+      "internal/version/version.go": "0.2.3.34",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.34"
+    },
+    "76ec27282848c288f1e52f76c40fc434b6679036": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "c78c66c2fe1ccf2ce25ecca40de3819ef7d22800": {
+      "VERSION": "0.2.3.9",
+      "internal/version/version.go": "0.2.3.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.9"
+    },
+    "72d6d1a7949c2f1092d1d64d8f6185367a574564": {
+      "VERSION": "0.2.3.37",
+      "internal/version/version.go": "0.2.3.37",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.37"
+    },
+    "bccdbed2c3ac37aea77723b7ff7a73785687f8a4": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "ce8d237f3e6f7e6a722f5a1af96becfe2bf4a55e": {
+      "VERSION": "0.2.3.8",
+      "internal/version/version.go": "0.2.3.8",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.8"
+    },
+    "2668ebff6ad9baf592a0a9960eb44d86ed8626b2": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "f4207e1d6038973cb76441767f656cc0fee45d81": {
+      "VERSION": "0.2.3.14",
+      "internal/version/version.go": "0.2.3.14",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.14"
+    },
+    "39713310216cbbd4dee96667d5d4d7718f1be6ac": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "77e5974982881d78b9a766bb1bf713b76fdf9680": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "11aada3735904f5b938ac9bf15230dc2b0d6409c": {
+      "VERSION": "0.2.1.59",
+      "internal/version/version.go": "0.2.1.59",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.59"
+    },
+    "56007d0c35c59cbb7534637cd99b2fcce9f4f2f9": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "153bac4dfe6794a8f2d9438eb4ac4e76d6aa400d": {
+      "VERSION": "0.2.3.37",
+      "internal/version/version.go": "0.2.3.37",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.37"
+    },
+    "415b9bf5199e711b5323e21a0a147082a2108498": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "788852fa84e1ab0a6ed1a4ffed24d2edc739625f": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "7c0d5df183036dc6ca1d72c98f70f5286e520152": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "644870cbd6ab27ded5dcba9bbc6509aa8bc6499e": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "316727a6c9aabdcbb9587162384bda233da7cba7": {
+      "VERSION": "0.2.1.54",
+      "internal/version/version.go": "0.2.1.54",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.54"
+    },
+    "9818b979e9e20f0bcfeffa6b78045dda71b1bd79": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "6c577d95855b10bf7960e369981c1e84eb679c63": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "6dabc4175fe34151a729d790527ec1809d1d868a": {
+      "VERSION": "0.2.0.7",
+      "internal/version/version.go": "0.2.0.7",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.5"
+    },
+    "5aeca935ee5da6c1fa42bcb29e1c1fe542363da6": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "e0de23713606d3e89f1bf578d268550e70d4786d": {
+      "VERSION": "0.2.3.37",
+      "internal/version/version.go": "0.2.3.37",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.37"
+    },
+    "5d3e3ffb49c7a28dea6d59ecd61b91cfe60d15a3": {
+      "VERSION": "0.2.3.47",
+      "internal/version/version.go": "0.2.3.47",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.47"
+    },
+    "190f4c549d98915c839c2320557d51734111d01b": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "79be8af5d8ddf9e947bb3feefc1ec291afa74228": {
+      "VERSION": "0.2.1.100",
+      "internal/version/version.go": "0.2.1.100",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.100"
+    },
+    "d9a43e6ae038dfe0bd3ff7ace93aa0d9cd99c0f5": {
+      "VERSION": "0.2.3.29",
+      "internal/version/version.go": "0.2.3.29",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.29"
+    },
+    "5daebaf0db350ed2a9ba8251cfb1adf74a3ff71e": {
+      "VERSION": "0.2.1.68",
+      "internal/version/version.go": "0.2.1.68",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.68"
+    },
+    "9239443cad763a936c09c5c99ce9dceaea777601": {
+      "VERSION": "0.2.0.4",
+      "internal/version/version.go": "0.2.0.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.0"
+    },
+    "aeac89c71c27c81b33204c8281d694fdf5aef7cb": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "eb46989a53ba8de07adf21b8a25c0831bbab2c28": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "69418d74114166a0e986d8f02f17eb541bbb12c4": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.0"
+    },
+    "dd3694118ef6d8d790d8c560469d42e1ebc49ed4": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "1eadf7d267f3329e352c944d29cbcb2f18bddd4b": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "7df44e8c61a2b0da2f1f45eb9a86e73f35a5bb2c": {
+      "VERSION": "0.2.3.16",
+      "internal/version/version.go": "0.2.3.16",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.16"
+    },
+    "fc22c26df908ad4f7e3be9dd8da710d79d64c53a": {
+      "VERSION": "0.2.1.100",
+      "internal/version/version.go": "0.2.1.100",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.100"
+    },
+    "2a145cfef4cacadbd67991d049305a747a1b4e77": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "09472cf82c1e16dee5efad22e992f43aebd9def7": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "3abf2bfd3c3a32730f26d767c62848f0c2a87707": {
+      "VERSION": "0.2.1.100",
+      "internal/version/version.go": "0.2.1.100",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.100"
+    },
+    "53e4a2aed1569eef91e4048e7da2a1cd32db3ec2": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "4f2d409608d60abf5b2527495f0001e4cb4c7286": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "987b50c46b0fee225fc9ca0c5d24730a94e40c7c": {
+      "VERSION": "0.2.3.26",
+      "internal/version/version.go": "0.2.3.26",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.26"
+    },
+    "a0e7591f43ab027b498a4c1ef1eba084f5b30d85": {
+      "VERSION": "0.2.3.42",
+      "internal/version/version.go": "0.2.3.42",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.42"
+    },
+    "f209edc0f0ab664541c2340bc7644b90c661d069": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "2e1e4c9db3c42cf7c987a548fa9214aad67a9f0c": {
+      "VERSION": "0.2.3.39",
+      "internal/version/version.go": "0.2.3.39",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.39"
+    },
+    "f1d26de8d2d05effc9da7a68e46542046a066e22": {
+      "VERSION": "0.2.3.18",
+      "internal/version/version.go": "0.2.3.18",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.18"
+    },
+    "1c6e3ebd8aef96c7d6c6e53ad747890c89f32431": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "6a4fff6fb5222ec75dad5de115be7cbb5f13cd3c": {
+      "VERSION": "0.2.1.73",
+      "internal/version/version.go": "0.2.1.73",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.73"
+    },
+    "04c0313e0bb0f72147ddd1280aa101f474658224": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "913b0f00e51b4f48438a14cf3ab852ca179821cb": {
+      "VERSION": "0.2.1.101",
+      "internal/version/version.go": "0.2.1.101",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.101"
+    },
+    "5737f089a1e2ccafa4c978e9e90ce10fa9f2921b": {
+      "VERSION": "0.2.3.34",
+      "internal/version/version.go": "0.2.3.34",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.34"
+    },
+    "f37a8884f689c8b2cc88a3a804e12312ae4b25a8": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "9931ada1514522dc8bb4bcf46709a7698400a508": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "d428b71875e409fb80b4526268a0f042d18fa9f6": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "de19cd31ad0218379fc43eb7ec9ddfc7f89cfd26": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "5439ddb112c65e38668d389c7df8f00d6193797f": {
+      "VERSION": "0.2.3.47",
+      "internal/version/version.go": "0.2.3.47",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.47"
+    },
+    "a203360708fb13965fab882b0930eeb11a6727cd": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "b4273ddaca63012971d42e04209aa2eb65dd6a71": {
+      "VERSION": "0.2.3.35",
+      "internal/version/version.go": "0.2.3.35",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.35"
+    },
+    "813cf538c782d0c62c021a891cfb68950c06d4cb": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "1362f08f4f8dbb1c621319215ab414f6791b8778": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "63c6c8ea8540ebac2caff2d93ea3808a4fe169ac": {
+      "VERSION": "0.2.1.75",
+      "internal/version/version.go": "0.2.1.75",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.75"
+    },
+    "7afbfebcd2708e4d87108d5d778903fe326cf279": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "aff2c716dad22beb80d8a371d7f9fa33ac1f51a6": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "a868c2143c4d333e57f512f2926abbf1a6d87843": {
+      "VERSION": "0.2.1.74",
+      "internal/version/version.go": "0.2.1.74",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.74"
+    },
+    "c1017ae42973f7d722091130fabf0307ba4d0cf1": {
+      "VERSION": "0.2.1.72",
+      "internal/version/version.go": "0.2.1.72",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.72"
+    },
+    "d038b0b0292b75283a944bff20a66f02cd54ea5c": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "eaf8f01cb3eadfadc40180bdca9a500b6d6a4a2a": {
+      "VERSION": "0.2.3.25",
+      "internal/version/version.go": "0.2.3.25",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.25"
+    },
+    "6ed4d1e86795569e33cf9de2ba03988699c2a830": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "a75be743764821357d184168a85503dc8683ffc2": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "6e76b68a07acc41c4ef7fe7a0430bcce134d356d": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "f55a78e8835487ee2da835aef540851110d4f877": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "b1484ec8ca776b257d02c6357bccc4cbc372cb58": {
+      "VERSION": "0.2.1.2",
+      "internal/version/version.go": "0.2.1.2",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.2"
+    },
+    "97b5f60ffabd6e53b0fb41f109854f791851feb0": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "a414b53dc19225f2dfedcdf3aaad5f28a6138aec": {
+      "VERSION": "0.2.3.20",
+      "internal/version/version.go": "0.2.3.20",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.20"
+    },
+    "f8e2228e014f7cfb9f17bc6f8484cd235ee9f21a": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "137ef903ebdd649adec1ae215c86d6f140606152": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "1893f136230727af08a902c1973a8e1feb4cde86": {
+      "VERSION": "0.2.1.63",
+      "internal/version/version.go": "0.2.1.63",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.63"
+    },
+    "c8ce0049ff6a0094ed2b87251ff43223c9b401fe": {
+      "VERSION": "0.2.3.18",
+      "internal/version/version.go": "0.2.3.18",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.18"
+    },
+    "e64b2d755d76a2c7f65e5245f56baf358fbe95f0": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "444643076f5933c4657535f8b5f0e2511c16b4e4": {
+      "VERSION": "0.2.3.41",
+      "internal/version/version.go": "0.2.3.41",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.41"
+    },
+    "b417097992b60ce73d69b797675c48fb9d8487f9": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "61a811e626bac1fcc948f8769bd792fe361ef8b0": {
+      "VERSION": "0.2.3.26",
+      "internal/version/version.go": "0.2.3.26",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.26"
+    },
+    "f20346a8e50b51fbfc342e8a3dbef58718c8a906": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "ace4273a3f0b5dff29ff3c9c7fda52afdde36c25": {
+      "VERSION": "0.2.1.100",
+      "internal/version/version.go": "0.2.1.100",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.100"
+    },
+    "c9efd14e2698637aa85796608f0525ede1f70c0d": {
+      "VERSION": "0.2.3.29",
+      "internal/version/version.go": "0.2.3.29",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.29"
+    },
+    "f1da849a220d6ba574f75ae3ad3206a3eb1895f9": {
+      "VERSION": "0.2.3.38",
+      "internal/version/version.go": "0.2.3.38",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.38"
+    },
+    "5ef8f90d73684142e9a5e23f1cc992d8b5340d21": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "9b32685721c0aa0370d13ffc320635826031305b": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "1c214d38d071586715c9cbc64f0ad4ef4e96372d": {
+      "VERSION": "0.2.1.92",
+      "internal/version/version.go": "0.2.1.92",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.92"
+    },
+    "924d65f660bc557cd943bb0632d44bd01a200bdf": {
+      "VERSION": "0.2.3.46",
+      "internal/version/version.go": "0.2.3.46",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.45"
+    },
+    "83a8feca0c2e56037070871375872f9e617c14e7": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "a210f923fb5cb0ecd9a899d482748f5c249e89a9": {
+      "VERSION": "0.2.1.100",
+      "internal/version/version.go": "0.2.1.100",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.100"
+    },
+    "a0b5ec7248d256c63c47326983c1ac67a8696b96": {
+      "VERSION": "0.2.3.33",
+      "internal/version/version.go": "0.2.3.33",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.33"
+    },
+    "caa5ed01f47a7181e3a76a284452ae6c6a4f38ea": {
+      "VERSION": "0.2.1.94",
+      "internal/version/version.go": "0.2.1.94",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.94"
+    },
+    "082e047bf2d607ece360821d1affc9130ac2beb2": {
+      "VERSION": "0.2.3.27",
+      "internal/version/version.go": "0.2.3.27",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.27"
+    },
+    "60e9a80c179432bce15695522d0b6767064927c9": {
+      "VERSION": "0.2.3.37",
+      "internal/version/version.go": "0.2.3.37",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.37"
+    },
+    "124d24ee3818762f977920d5a015e4dfdca80663": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "16028ac41ad7aab2779bba0c6395dd37494cac96": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "38750fe51b1d084eff4baff317c7672f192be096": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "ee6b0998fac3022300bd25c316f64bd0ce939879": {
+      "VERSION": "0.2.3.34",
+      "internal/version/version.go": "0.2.3.34",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.34"
+    },
+    "638cb32477af230bedd2aba0bc547dee82b162ef": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "60d13b1835fe0b699440365c4bb9b672c382ed14": {
+      "VERSION": "0.2.1.100",
+      "internal/version/version.go": "0.2.1.100",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.100"
+    },
+    "29fdb47b8faa412e8e3e7d3bd7cecbec54c79766": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "1a2a4160208c839c97e1b35039c7eafc6e7216e1": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "585d2f15a7a725e90164341d782491eb9ac2dadb": {
+      "VERSION": "0.2.1.103",
+      "internal/version/version.go": "0.2.1.103",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.103"
+    },
+    "c5081e63c2ad5c7013e717bc6e78e2d971e8d1c9": {
+      "VERSION": "0.2.3.23",
+      "internal/version/version.go": "0.2.3.23",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.23"
+    },
+    "4f07d09031789338b7118e0f9c9546ef0c72c63a": {
+      "VERSION": "0.2.3.29",
+      "internal/version/version.go": "0.2.3.29",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.29"
+    },
+    "007285e7c94db5809bd17b4fff8374ccf8d7cebb": {
+      "VERSION": "0.2.1.102",
+      "internal/version/version.go": "0.2.1.102",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.102"
+    },
+    "ec233efc6b9c536f8041e4968f072fcc99b25ce6": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "031c4284cab5c0401ae09d0180eeede1a32c7833": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "069a8ffdf013fb6b2530f3bde53e12bb47883801": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "539137d42bdb0d9f9d6ab6d467630ec60506924a": {
+      "VERSION": "0.2.1.66",
+      "internal/version/version.go": "0.2.1.66",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.66"
+    },
+    "507e7dc3715b24de8ad02e282550525accd7d083": {
+      "VERSION": "0.2.3.41",
+      "internal/version/version.go": "0.2.3.41",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.41"
+    },
+    "ca0c95d37eb3eb77653de5957bbd013da091c91b": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "28846e805cb9f0ab679d4c3de9537024610d80d9": {
+      "VERSION": "0.2.3.2",
+      "internal/version/version.go": "0.2.3.2",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.2"
+    },
+    "fb169d40e39ae3d4c317559fb4657edd35195afa": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "872e1401864bb15dc38c4659f6ee3bdf34228bc8": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "6195b239934f4a26725be8a40212de5588f3e1ed": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "c55ff6273d53645f44a93b71c644939efd1cb036": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "5c11e747c5b543e7014ec05f41c2accc263b3fb3": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "61729b424ec11ce3fe3fe380e8e3f60a3e76d8e4": {
+      "VERSION": "0.2.1.6",
+      "internal/version/version.go": "0.2.1.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.6"
+    },
+    "ccdef4623d304d37386994df91a41a18b281195b": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "d8e35b7753ffb3cd92264670815e93b73ed42583": {
+      "VERSION": "0.2.3.21",
+      "internal/version/version.go": "0.2.3.21",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.21"
+    },
+    "9eeea527e4fd9372e911ac6f935a23adc7f2659f": {
+      "VERSION": "0.2.3.39",
+      "internal/version/version.go": "0.2.3.39",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.39"
+    },
+    "b340406ca47a52b3726d53be086e67862b273c68": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "057f561c3a095a2f477d39ee0564b711f23cabc4": {
+      "VERSION": "0.2.1.100",
+      "internal/version/version.go": "0.2.1.100",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.100"
+    },
+    "ef6088d5e652ff8c6b205f8750d0973bc29fd33a": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "d1a39a83a6c0975507ef921ff13f1bb888640d09": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "e817c5cbfa15848963ab910242ece17b2f27b4da": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "dad976f71216e4bb88eac2a31de1149369fb395d": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "716fb7244914f9b9317dd90eede7f0d3bc06cfa1": {
+      "VERSION": "0.2.1.100",
+      "internal/version/version.go": "0.2.1.100",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.100"
+    },
+    "84eb1f10f93a8e563339d0ab6d1fec608b57ed09": {
+      "VERSION": "0.2.1.6",
+      "internal/version/version.go": "0.2.1.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.6"
+    },
+    "e229c671b318b6468c94dd4a97258ccb4757e798": {
+      "VERSION": "0.2.3.23",
+      "internal/version/version.go": "0.2.3.23",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.23"
+    },
+    "35472da8356d416d1fe0865adb376fcb119f6e6d": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "14731aa3c0432a5aa22e79baa3450ace2d7eb79d": {
+      "VERSION": "0.2.3.16",
+      "internal/version/version.go": "0.2.3.16",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.16"
+    },
+    "61cec88f5ed6226638ff3f64a5da6b0debecfdbb": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "9c79f269b2ff8f4c3fef1e38bc2c59b14b07f04b": {
+      "VERSION": "0.2.3.5",
+      "internal/version/version.go": "0.2.3.5",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.5"
+    },
+    "330a67d1dd47e6891741828f9ed8ab2597a83c20": {
+      "VERSION": "0.2.3.19",
+      "internal/version/version.go": "0.2.3.19",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.19"
+    },
+    "fc3f3c5349c8dfbbabc1b311f6a07cbdad10968b": {
+      "VERSION": "0.2.0.0",
+      "internal/version/version.go": "0.2.0.0",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.0"
+    },
+    "00de99e9d4bfbb316bd986ca403d2a4acb011bc4": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "50f2d1397f21dbc9203ca02f741666898c762866": {
+      "VERSION": "0.2.3.23",
+      "internal/version/version.go": "0.2.3.23",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.23"
+    },
+    "4b923f933ec0b6e800032114b38b677d5b2fb638": {
+      "VERSION": "0.2.3.7",
+      "internal/version/version.go": "0.2.3.7",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.7"
+    },
+    "57784f114f5ef18e8920255333bc87a8def2c733": {
+      "VERSION": "0.2.3.8",
+      "internal/version/version.go": "0.2.3.8",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.8"
+    },
+    "a9b255d10b0560b2892e951de6d1d825f3311fdf": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "3c2ee477f5116676f6cc49ba1583901b43416974": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "bfad2c78b4992e00018437847c846e16c81bc8c2": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "06a570886dfb378e4e560b27732f3815b9b41b7b": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "a505fca7ff895430f3f611da8402e24621512765": {
+      "VERSION": "0.1.2.7",
+      "internal/version/version.go": "0.1.2.7",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.7"
+    },
+    "547e65ec891dcd4af11b952175f8751e9ec97894": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "9479cea2d4f58dbd164f1946d775e880b522b84c": {
+      "VERSION": "0.2.3.45",
+      "internal/version/version.go": "0.2.3.45",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.45"
+    },
+    "4459980364e0660c571ae730f4709b202a6109ed": {
+      "VERSION": "0.2.1.81",
+      "internal/version/version.go": "0.2.1.81",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.81"
+    },
+    "3a1c09fd4451cce6e7ef8e9b3e051e43eea0c169": {
+      "VERSION": "0.2.3.35",
+      "internal/version/version.go": "0.2.3.35",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.35"
+    },
+    "781a11470537ae1c6d8f727afebae3c664d45530": {
+      "VERSION": "0.2.1.101",
+      "internal/version/version.go": "0.2.1.101",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.101"
+    },
+    "153e366eb233f2078027d54516ff72b0ae0bef05": {
+      "VERSION": "0.2.3.14",
+      "internal/version/version.go": "0.2.3.14",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.14"
+    },
+    "89314543226c7cba6b3b4d34d27ea2c69ded5b45": {
+      "VERSION": "0.2.3.3",
+      "internal/version/version.go": "0.2.3.3",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.3"
+    },
+    "d5336761ebf989f1b448263c69a5a9ee5597910a": {
+      "VERSION": "0.2.3.26",
+      "internal/version/version.go": "0.2.3.26",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.26"
+    },
+    "9cad5d3822b92881ce9a7022551f0e81c5cab7eb": {
+      "VERSION": "0.2.1.79",
+      "internal/version/version.go": "0.2.1.79",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.79"
+    },
+    "14abc385a5d05dfe7bd3cd1fa0c63daa9d485e15": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "3fee4fdd16ab3caf5426c7ab565e1b07874c581e": {
+      "VERSION": "0.2.1.57",
+      "internal/version/version.go": "0.2.1.57",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.57"
+    },
+    "4aced23f2ce245ac608bbd6d57cfc8cfc5f4b41c": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "69b5d7090a6fb0db817b8b8531e4f145da5ad7d8": {
+      "VERSION": "0.2.0.4",
+      "internal/version/version.go": "0.2.0.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.0"
+    },
+    "ebee600aee5f0e2372ed62875e01d68427650737": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "fcac77c6c65cd442094ac2f6e07e697e120f8ad0": {
+      "VERSION": "0.2.0.5",
+      "internal/version/version.go": "0.2.0.5",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.5"
+    },
+    "f3944d3f853c9cf020e976a7bfc8510062978d65": {
+      "VERSION": "0.2.1.100",
+      "internal/version/version.go": "0.2.1.100",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.100"
+    },
+    "63208e4256b9285f3fe8fe3a909559e48e3fd933": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "c651f1b585eb1241b1927123de1b8c619361dcc7": {
+      "VERSION": "0.2.1.0",
+      "internal/version/version.go": "0.2.1.0",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.0"
+    },
+    "ba7670db87be53d11d636ef68848b0c8feaf33fb": {
+      "VERSION": "0.2.3.36",
+      "internal/version/version.go": "0.2.3.36",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.36"
+    },
+    "372740f1db5c99ca1d93ded3464e46153d5673a7": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "073b7f7201f661541aabb37e0ae16cca34b2bc60": {
+      "VERSION": "0.2.1.72",
+      "internal/version/version.go": "0.2.1.72",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.72"
+    },
+    "3d0919332986af05ca2261a19720cb4c6983a7e3": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "0d3499eff4f4c84c1a590a71e3c277af11958dcf": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "a2b39818f7477cb18d385c135328c9e9c2f30aad": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "a32e9002e0fecd0cfa882c79feeda699a735a279": {
+      "VERSION": "0.2.1.6",
+      "internal/version/version.go": "0.2.1.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.6"
+    },
+    "424d4d60b572318acb3fc56e7f3dab03534ad498": {
+      "VERSION": "0.2.3.28",
+      "internal/version/version.go": "0.2.3.28",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.28"
+    },
+    "479bf2b96d1f67af39d5450f9f34c118618d3256": {
+      "VERSION": "0.2.1.100",
+      "internal/version/version.go": "0.2.1.100",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.100"
+    },
+    "ab0f214496e6a5df1c71826cc978f40528923b8f": {
+      "VERSION": "0.2.3.7",
+      "internal/version/version.go": "0.2.3.7",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.7"
+    },
+    "f7c6443f7dc97440ca15ee0f817524ff1a55cc4c": {
+      "VERSION": "0.2.1.50",
+      "internal/version/version.go": "0.2.1.50",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.50"
+    },
+    "fb8bd30f8226cebb601c08fa1a73cdfe19dffb4e": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "276694b17398ac8ad538ff25558dca53b105ec58": {
+      "VERSION": "0.2.1.66",
+      "internal/version/version.go": "0.2.1.66",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.66"
+    },
+    "f8ac0a50ddce41197850b445a37dbc006c7aaa08": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "cbd603e84f0993e0688fe825c0a187c263c651d7": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "2bb3ee5110b016f8009da464222e3f1fda4a2b1c": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "67813fbbd1f7570001c283cc329142bcdb286cda": {
+      "VERSION": "0.2.3.32",
+      "internal/version/version.go": "0.2.3.32",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.32"
+    },
+    "17834990309f05ffa6c9307a7ba954e5bd133ecc": {
+      "VERSION": "0.2.3.37",
+      "internal/version/version.go": "0.2.3.37",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.37"
+    },
+    "022515022cc5a71f02b48946e1a51aa3b70e5b9a": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "9fcea810aacc4d482d940960262f9e5cfc378fc8": {
+      "VERSION": "0.2.3.28",
+      "internal/version/version.go": "0.2.3.28",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.28"
+    },
+    "531f84cbc3c3c86e8486738d296097a9df7ad8c8": {
+      "VERSION": "0.2.0.5",
+      "internal/version/version.go": "0.2.0.5",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.5"
+    },
+    "9da2ef21c831557e130ad9b0d9e6dfbb7d2d78a3": {
+      "VERSION": "0.2.3.41",
+      "internal/version/version.go": "0.2.3.41",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.41"
+    },
+    "d35b68cbc715f55a7500ebe6081b40fe5fea5dfb": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "d6a443061182a755ce7d32e2c409d3a405b13552": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "6e230d3e6b7874d90a67befb564da52a57320860": {
+      "VERSION": "0.2.3.9",
+      "internal/version/version.go": "0.2.3.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.9"
+    },
+    "6e2c836491f8ba506833d6f849fbe73530e13f92": {
+      "VERSION": "0.2.3.29",
+      "internal/version/version.go": "0.2.3.29",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.29"
+    },
+    "754cb6563ba5608a2274c933ff93b5502175f20f": {
+      "VERSION": "0.2.3.42",
+      "internal/version/version.go": "0.2.3.42",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.42"
+    },
+    "a8ecf4b80543c55123cfc19e0fa3835f18643d6a": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "110e2c1f63b1530d1ca05b92cd723312ef16c0f8": {
+      "VERSION": "0.2.3.39",
+      "internal/version/version.go": "0.2.3.39",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.39"
+    },
+    "1f41a50d45a4851f4e1fc7fb96e40ed35971674d": {
+      "VERSION": "0.2.3.25",
+      "internal/version/version.go": "0.2.3.25",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.25"
+    },
+    "714541e41f63e31cb17869063ea9e371cbf007a6": {
+      "VERSION": "0.2.1.80",
+      "internal/version/version.go": "0.2.1.80",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.80"
+    },
+    "2c0a65b5f4e132725a461d46e9cb57b50f0bc061": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "762f0c78b28750af77dc36514e335f10d2e413db": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "dc9684ad954383d94dcb483ad0f2e94f51783974": {
+      "VERSION": "0.2.3.26",
+      "internal/version/version.go": "0.2.3.26",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.26"
+    },
+    "318088179fb38cec30589bff326f781b5e6bd28d": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "d6ea81c5f8331d26e3d18d938aa6de8fb08ce961": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "f1a445dae2b8c015d1b73d1b19209bf07f5482ab": {
+      "VERSION": "0.2.3.36",
+      "internal/version/version.go": "0.2.3.36",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.36"
+    },
+    "54d7bba33f13f57af446cd4adf931fa175f8fba8": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "43b4d20d1268e6974dde6edc2508ed9a9d8edce5": {
+      "VERSION": "0.2.3.24",
+      "internal/version/version.go": "0.2.3.24",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.24"
+    },
+    "49c1257dc0b5109b9d60452bee3c9336c83f7b93": {
+      "VERSION": "0.2.1.103",
+      "internal/version/version.go": "0.2.1.103",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.103"
+    },
+    "d7abd255bf959c575eb12abe2b897d9c7f9f7fa0": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "8f489531281c6876d67864e5bb0fdc97d051292e": {
+      "VERSION": "0.2.3.14",
+      "internal/version/version.go": "0.2.3.14",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.14"
+    },
+    "805552d6de8d181cc0369d03f857df3e2452fce2": {
+      "VERSION": "0.2.1.7",
+      "internal/version/version.go": "0.2.1.7",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.7"
+    },
+    "e662ee71be0e3705c906db6fda432dfd262dee78": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "6c4046116c3efcf104e30cf44ed0cfb874dda2bb": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "c0d9c8dd0d484a7cffac959c8072bb7314a679f6": {
+      "VERSION": "0.2.3.14",
+      "internal/version/version.go": "0.2.3.14",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.14"
+    },
+    "c22bb63fb190ca62fe121bb88856e13a84b1e270": {
+      "VERSION": "0.2.3.39",
+      "internal/version/version.go": "0.2.3.39",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.39"
+    },
+    "95dd53f7fe5f7ba9dac9b4f4b6dbfb1ab13b00af": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "04d252cf856c9ebc063d760d3217c12b23afaa72": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "cdc8270d4b2d51373f99820ec588b84231aee203": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "84eedfe112dc0a9e0c3ea118a1650b802cf10d19": {
+      "VERSION": "0.2.1.86",
+      "internal/version/version.go": "0.2.1.86",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.86"
+    },
+    "c54b79d22fc3509f40606d1ebb1cec5f276b8bcd": {
+      "VERSION": "0.2.3.24",
+      "internal/version/version.go": "0.2.3.24",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.24"
+    },
+    "18837cd7d1d808468d508917d7666e17d4a9740a": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "4a4583dff3eddc6cf7778ff1ed067cc2fd7c8010": {
+      "VERSION": "0.2.3.47",
+      "internal/version/version.go": "0.2.3.47",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.47"
+    },
+    "0f92e900a783f0ca30bc2df603d0b02ceef08281": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "0a4f99da47052cedd9ba4b073919dd8980fe5a97": {
+      "VERSION": "0.2.0.5",
+      "internal/version/version.go": "0.2.0.5",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.5"
+    },
+    "53a62369dfad09368c5d41223046da0f8f4637e9": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "7d66e88f5b7639c479a08f2230081a1a47224229": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "7deddd67f51e5e0d2605a477271fa4a26c9aa239": {
+      "VERSION": "0.2.1.100",
+      "internal/version/version.go": "0.2.1.100",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.100"
+    },
+    "9fc06f8b155f24c8188833975530f4d40bd53311": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "fe617660e644882c65bb4910d8692318aabff3e1": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "840741456534edb3b4f6457847aa670bba93d2d2": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "dd29a3054401ade9a3df74d15a25aab1436bd9ef": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "3c0dc5a80403739e890f43609dee43f7af51678b": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "8213f12937aba18080a384bcabd2ae483d246098": {
+      "VERSION": "0.2.3.42",
+      "internal/version/version.go": "0.2.3.42",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.42"
+    },
+    "e8c7920da808644727d840912b864e3c8be084ce": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "eae9eca1ac67bf580f4b0f8dccca5f92d7e62a88": {
+      "VERSION": "0.2.3.30",
+      "internal/version/version.go": "0.2.3.30",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.30"
+    },
+    "427e0cc412eab589c90c586c9804dd487218618e": {
+      "VERSION": "0.2.1.4",
+      "internal/version/version.go": "0.2.1.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.4"
+    },
+    "aafbef65155e52b7ea169b94d449fcf61bd2a971": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "43d503bff8a3f8553bc64ef7ee577ddc074e4e84": {
+      "VERSION": "0.2.1.103",
+      "internal/version/version.go": "0.2.1.103",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.103"
+    },
+    "67e22a9e17d11e2c0f24d6b32a66e4b0a613d486": {
+      "VERSION": "0.2.3.22",
+      "internal/version/version.go": "0.2.3.22",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.22"
+    },
+    "a8bb5e5847884b62ba01f6f48fbce3772e2d8b04": {
+      "VERSION": "0.2.3.18",
+      "internal/version/version.go": "0.2.3.18",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.18"
+    },
+    "b5faf73c8fe4d5c71720daf4eed5b133b8d45dbd": {
+      "VERSION": "0.2.3.2",
+      "internal/version/version.go": "0.2.3.2",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.2"
+    },
+    "41811b1e837d68d8062826faf3e5a5be9009d7c8": {
+      "VERSION": "0.2.3.16",
+      "internal/version/version.go": "0.2.3.16",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.16"
+    },
+    "81849a388d28bec732848227b548be9a894addc3": {
+      "VERSION": "0.2.3.22",
+      "internal/version/version.go": "0.2.3.22",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.22"
+    },
+    "9ca8114fec76c206656d8a1fb71e3c8e50505465": {
+      "VERSION": "0.2.1.94",
+      "internal/version/version.go": "0.2.1.94",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.94"
+    },
+    "5092f66f5ac7ab8b7bec2fb5f4fdf5b5b1933d13": {
+      "VERSION": "0.2.3.41",
+      "internal/version/version.go": "0.2.3.41",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.41"
+    },
+    "135c77bbc7b3a0f7adf30a96772db98ea1dd8546": {
+      "VERSION": "0.2.1.66",
+      "internal/version/version.go": "0.2.1.66",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.66"
+    },
+    "e47800695655f32883a277c12a48a3f7452a8a82": {
+      "VERSION": "0.2.1.68",
+      "internal/version/version.go": "0.2.1.68",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.68"
+    },
+    "93afaee73c3424787a51fc2d8da76bd662978395": {
+      "VERSION": "0.2.3.26",
+      "internal/version/version.go": "0.2.3.26",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.26"
+    },
+    "b312ab080c8805de3ca4e027af909ddfb6793c3e": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "b09b300f7d32f269ce1fb790fcaac699b14bc5c7": {
+      "VERSION": "0.2.1.66",
+      "internal/version/version.go": "0.2.1.66",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.66"
+    },
+    "dbc16efea3d1001b12857e272b82c1bbaef77e99": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "7f4ff5ce83d2860eb57bfbc67bc759d88cf3846a": {
+      "VERSION": "0.2.1.78",
+      "internal/version/version.go": "0.2.1.78",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.78"
+    },
+    "5f2a9176f9a04ec73386f162bc9a2c0a23550ea4": {
+      "VERSION": "0.2.1.103",
+      "internal/version/version.go": "0.2.1.103",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.103"
+    },
+    "3639406c2b3f500f40e4c2c0638ad8c7567b8b60": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "39ed06da8be514285a5ce49ff1d8808cd35ce49f": {
+      "VERSION": "0.2.1.94",
+      "internal/version/version.go": "0.2.1.94",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.94"
+    },
+    "24e9e95ba9ceab02d74e402dd260bda472666f71": {
+      "VERSION": "0.2.3.36",
+      "internal/version/version.go": "0.2.3.36",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.36"
+    },
+    "4c3b43ff402f0e64910449062f5b04d9fda8fcb9": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "46b79ab0022b0686a23455f328c9316d7f87281f": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "30463142e6b0696763934b3f3d9377194e55922c": {
+      "VERSION": "0.2.3.11",
+      "internal/version/version.go": "0.2.3.11",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.11"
+    },
+    "a3a918c4d4c91c0ff631b74c3e838a377da8a1f1": {
+      "VERSION": "0.2.1.83",
+      "internal/version/version.go": "0.2.1.83",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.83"
+    },
+    "adcb1d649e8f709f030f9e2c603f99a6427a4785": {
+      "VERSION": "0.2.3.39",
+      "internal/version/version.go": "0.2.3.39",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.39"
+    },
+    "bef01c57c465cd0fca9eabd6e94b16ae919040e1": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "6c29f1e91249109195f49d6f69e64fc8a21bbeea": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "8a3daeafddaf0fa2548127889b255be7528b6226": {
+      "VERSION": "0.2.3.3",
+      "internal/version/version.go": "0.2.3.3",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.3"
+    },
+    "8d34a01753ba55097dfffd4c67c2f2098ed81acb": {
+      "VERSION": "0.2.1.76",
+      "internal/version/version.go": "0.2.1.76",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.76"
+    },
+    "d2cc9882da4f535f4bb9e8ad69ce7fcd78c3d23a": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "a90d4613a80611f1f0d0d15ff1443ec8e201b4a7": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "bbc4c48b4fc5fd5c222daceb03cc6f5d7c0a7634": {
+      "VERSION": "0.2.1.100",
+      "internal/version/version.go": "0.2.1.100",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.100"
+    },
+    "e26d7ee0046ef008cfa850a240d453869b56daa5": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "bd8d238b4390539df099e11389c4d5b64deb2673": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "1b5980c3bfa0a3f43bea6959a4f78990e0de5c84": {
+      "VERSION": "0.2.3.19",
+      "internal/version/version.go": "0.2.3.19",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.19"
+    },
+    "5e77b843f88042350e3705c603f61688798b239c": {
+      "VERSION": "0.2.1.94",
+      "internal/version/version.go": "0.2.1.94",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.94"
+    },
+    "7f02e92d58e67ebf0fee6bfd2f1f3740d6cdffb6": {
+      "VERSION": "0.2.0.7",
+      "internal/version/version.go": "0.2.0.7",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.5"
+    },
+    "181d2464b227bbe502cbd2be339a4aa1b3f8a48c": {
+      "VERSION": "0.2.3.45",
+      "internal/version/version.go": "0.2.3.45",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.45"
+    },
+    "621c95b81fe8024824460c0a50bb82d1e1910c3b": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "9e73ff1ff5769c2bf6f0098f5a843d90c232a39c": {
+      "VERSION": "0.2.3.9",
+      "internal/version/version.go": "0.2.3.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.9"
+    },
+    "ebd3e20bc82509eb6ea0504374aa336d6728e2a6": {
+      "VERSION": "0.2.0.5",
+      "internal/version/version.go": "0.2.0.5",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.5"
+    },
+    "c61866cd60ac196cc45f0d3c004e0c5e436a2f9d": {
+      "VERSION": "0.2.3.8",
+      "internal/version/version.go": "0.2.3.8",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.8"
+    },
+    "711d90edb9970b526ead253f2c12bbaad31282c8": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "ff6890dbc883219a819b87f1f912ca7e4d4a3757": {
+      "VERSION": "0.2.1.100",
+      "internal/version/version.go": "0.2.1.100",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.100"
+    },
+    "970aaafe56bd42b86f6ee43e83b0db28a21a31cd": {
+      "VERSION": "0.2.3.41",
+      "internal/version/version.go": "0.2.3.41",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.41"
+    },
+    "4b43e0de7de9d11a39cb76980cc7ceea49082d66": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "9356e7a3569e57650fab4426af0a37f5305fc183": {
+      "VERSION": "0.2.3.47",
+      "internal/version/version.go": "0.2.3.47",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.47"
+    },
+    "80ce1356261ae038eaffb3d90e96bb816a5e26c6": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "2a8be0ab65af5a6593c69c5d98928349f6934b29": {
+      "VERSION": "0.2.3.22",
+      "internal/version/version.go": "0.2.3.22",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.22"
+    },
+    "3140c331a73263c4fb6f7d1f920fc5ec59dd6aa8": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "dd92fa73d954faf0dd3d4cfc2f1e8e8b33a12ad9": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "8ef3f578375f202478665f5930663ccedefa311b": {
+      "VERSION": "0.2.3.39",
+      "internal/version/version.go": "0.2.3.39",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.39"
+    },
+    "015c5faa0d1931fd95f8a80456677384d164543a": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "6427bdd60eeae2fd34eedc8aef38d3c31733b608": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "28387555b0172c1affb56aabbaea487c063c2ba1": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "8276870cf10ed51a7cead8d0fcf1c71b0b0ac013": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "e07ad81ebea94ba41316b011df751ab400091cc1": {
+      "VERSION": "0.2.3.41",
+      "internal/version/version.go": "0.2.3.41",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.41"
+    },
+    "af752f641d5e90e864e22f7a9c526940a9114614": {
+      "VERSION": "0.2.3.35",
+      "internal/version/version.go": "0.2.3.35",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.35"
+    },
+    "3b842068f73ef19669152766a08140f136d37d05": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "f4471db8dd7d635c6ca75c362255d7ee9b3a3717": {
+      "VERSION": "0.2.3.30",
+      "internal/version/version.go": "0.2.3.30",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.30"
+    },
+    "54fcd50c1fad9445314c372414ce724dab1aa930": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "36afa6215f00bc39a992441ab0ff8fe81442aa3e": {
+      "VERSION": "0.2.3.6",
+      "internal/version/version.go": "0.2.3.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.6"
+    },
+    "4c9dcc2d98809817d8eeec6eed8f061d08a5b413": {
+      "VERSION": "0.2.3.16",
+      "internal/version/version.go": "0.2.3.16",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.16"
+    },
+    "652ecef4ffc5ce654cc73a6fadf8dcacac62ba57": {
+      "VERSION": "0.2.1.75",
+      "internal/version/version.go": "0.2.1.75",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.75"
+    },
+    "132e723fc53a0a0b2d5037d07552614fe6c142f1": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "91ceaa8cd1900d332c1b96518a623cd2e9d86057": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "b66bceb708169240ec7d12c8abfd82d4bbd9cfef": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "f3c2af804f786ed18253ddec4f0921e848a0d63c": {
+      "VERSION": "0.2.1.31",
+      "internal/version/version.go": "0.2.1.31",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.31"
+    },
+    "39f372d51cbed580a4d3000aa3f127eef21a3933": {
+      "VERSION": "0.2.3.3",
+      "internal/version/version.go": "0.2.3.3",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.3"
+    },
+    "99b08d6aa6db93b5480462e5929d6f73b46713e9": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "cac15bc9d938ee1c2e17525073fa843edf4e5abf": {
+      "VERSION": "0.2.3.17",
+      "internal/version/version.go": "0.2.3.17",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.17"
+    },
+    "2ab75fc234183516e006e42fc7a4b950328ac326": {
+      "VERSION": "0.2.3.9",
+      "internal/version/version.go": "0.2.3.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.9"
+    },
+    "4220195b311ca9b9b734706ce80d8b3fcc1abfae": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "20bd1d8b74565745e3f45c97c74a88ef3536fb5f": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "f11b5b7086bd0f549dd5f7dcc55ff514594fb5b2": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "34a1c3099c215c7256499474dd101d27e9e68084": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "665b5f7d0a41aba06c46523cb30c01ca7cadfa11": {
+      "VERSION": "0.2.0.5",
+      "internal/version/version.go": "0.2.0.5",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.5"
+    },
+    "726df036f34c69bbb9839abc8dcb60b1b0ebb270": {
+      "VERSION": "0.1.2.7",
+      "internal/version/version.go": "0.1.2.7",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.7"
+    },
+    "81f3b702d4274a1fb150fb567e50f8061368c9a0": {
+      "VERSION": "0.2.1.71",
+      "internal/version/version.go": "0.2.1.71",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.71"
+    },
+    "1e17255f28ced042784337903914ca8c126ef4cf": {
+      "VERSION": "0.2.3.23",
+      "internal/version/version.go": "0.2.3.23",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.23"
+    },
+    "4bedc04bfd75e953033940def826de5f11feae82": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "c248506cf120c3af2a06eeaeeae3038f596537b1": {
+      "VERSION": "0.2.3.22",
+      "internal/version/version.go": "0.2.3.22",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.22"
+    },
+    "45f9b1a666315dabe81821f4d12d396c5a8945ec": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "4a3b8bfc218131e310886b61a0aead7ae23b25da": {
+      "VERSION": "0.2.1.73",
+      "internal/version/version.go": "0.2.1.73",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.73"
+    },
+    "d6adb377bda558519828d01fac5047d16fade9af": {
+      "VERSION": "0.2.3.46",
+      "internal/version/version.go": "0.2.3.46",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.45"
+    },
+    "ea22f2030d5056be808d3217091a68d4e6a8a76c": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "94d19aad41f505b6e3e56c4d66c50b57e36da810": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "429cf1dd9c0cb59cb82191d5c7cfb0014f2420e0": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "fca15c48803b22ea1aec5eea5c812221a10ffb77": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "24b4b644f6288a620058fe11023bb397153a7dfa": {
+      "VERSION": "0.2.3.30",
+      "internal/version/version.go": "0.2.3.30",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.30"
+    },
+    "e5e4ba12dc87b08007604f80bb2287977dd917eb": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "1ea4fcf19dc0582c01872ccf6a5ec2bdc9998b01": {
+      "VERSION": "0.2.1.6",
+      "internal/version/version.go": "0.2.1.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.6"
+    },
+    "b33f9ae6108e1e86778aee5e4040d3847f06dce8": {
+      "VERSION": "0.2.3.29",
+      "internal/version/version.go": "0.2.3.29",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.29"
+    },
+    "c1116468ff8226bba6675abe3c9501e9409afc92": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "7b34284f4c97576134c5a2e4fd0cc63bc9f946fc": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "cdee3043d74daaf0fb027c5b54e46864ccd43e1b": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "e195e10816972e15670f88e1f2889fe0081bd48f": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "f7b32525cd1b99d5188fbc3c8133018b6a8a8a82": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "97671b3a887901724c34056388ef687515c431b2": {
+      "VERSION": "0.2.3.26",
+      "internal/version/version.go": "0.2.3.26",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.26"
+    },
+    "53f9cdd74b73ff13d8628ece58fb887823cd57aa": {
+      "VERSION": "0.2.3.45",
+      "internal/version/version.go": "0.2.3.45",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.45"
+    },
+    "657ce5e2ff0be3392973b2833ebd855ec8d9eb01": {
+      "VERSION": "0.2.3.16",
+      "internal/version/version.go": "0.2.3.16",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.16"
+    },
+    "6b233430e2c00de1e8309b27f38008dd01e9f312": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "3ffb4f5b98ef9b95ec705044f99c67bd51668fe2": {
+      "VERSION": "0.2.3.16",
+      "internal/version/version.go": "0.2.3.16",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.16"
+    },
+    "d67e294d41c88d7b079a81839d7ef3aeb04441bb": {
+      "VERSION": "0.2.3.10",
+      "internal/version/version.go": "0.2.3.10",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.10"
+    },
+    "53b296bea5cc8f29a3915f193392e233c256f833": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "2233220166802367dd49b08f1e3b091b5a61667b": {
+      "VERSION": "0.2.0.0",
+      "internal/version/version.go": "0.2.0.0",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "1ab18c485865d1ced41199081d762e6884716a09": {
+      "VERSION": "0.2.3.10",
+      "internal/version/version.go": "0.2.3.10",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.10"
+    },
+    "a19d4c2d57e8103df597ada5fbf20db3dfb70c59": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "54353310a9c8fb331089326895518277537fc099": {
+      "VERSION": "0.2.3.33",
+      "internal/version/version.go": "0.2.3.33",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.33"
+    },
+    "a0e280494b2b086c1fac3f765b0d31eb38ec5c09": {
+      "VERSION": "0.2.3.39",
+      "internal/version/version.go": "0.2.3.39",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.39"
+    },
+    "f547f025407f4e1fea7943a19826a6093e750d52": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "ea9cc7e85781ac49ffadf12edbacb0c6f085258e": {
+      "VERSION": "0.2.3.31",
+      "internal/version/version.go": "0.2.3.31",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.31"
+    },
+    "639eb0dc494adbcdb1ecd8155ae43c11f447f9fe": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "cd238d715ad33e51f001f874a9963aaa96aa85f3": {
+      "VERSION": "0.2.3.21",
+      "internal/version/version.go": "0.2.3.21",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.21"
+    },
+    "2b6c9e8fd71217da2c774a6f6187e0cc60af1628": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "5dd5e0df82885812a9d7b38eb85693bec1fb7f1e": {
+      "VERSION": "0.2.3.3",
+      "internal/version/version.go": "0.2.3.3",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.3"
+    },
+    "a0550d2b9332f493c02c0f0df0a807a67799ef6b": {
+      "VERSION": "0.2.3.2",
+      "internal/version/version.go": "0.2.3.2",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.2"
+    },
+    "741b42328d65bc1f3d0e3d7983164f05d2995b0d": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "a3fdbf8968e15b7d643bafe845f3bb3fc80a7f38": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "02c26990b1be8b3a0140789e3e2e3f04b375d659": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "3a73c794f2b2b321079a109e84adfd281088ab2d": {
+      "VERSION": "0.2.3.21",
+      "internal/version/version.go": "0.2.3.21",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.21"
+    },
+    "dbd43e37389b06aeb87e6e2de74c70856b6a46cd": {
+      "VERSION": "0.2.3.33",
+      "internal/version/version.go": "0.2.3.33",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.33"
+    },
+    "f9f949065b8529e6c46c17617cebeaaa4a00e359": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "2a2f942d1a46c741891d0f20a93755dbced8622f": {
+      "VERSION": "0.2.1.61",
+      "internal/version/version.go": "0.2.1.61",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.61"
+    },
+    "70f9987bec3044a61068734193d01f4ebf83a47a": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "ecfcb17765f9905fb7b426b2bd6c912eb8936542": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "800f24d88a835b504204f4053561366468a9ee33": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "a4c796eebd31415c86bd229cc7f7fb535f838683": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "f34dbd2003b4c81b4a218e234aec1a21a7621703": {
+      "VERSION": "0.2.3.23",
+      "internal/version/version.go": "0.2.3.23",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.23"
+    },
+    "f7f7fd5c788844dd6fe39ea18f124e3f18b8c89f": {
+      "VERSION": "0.2.3.29",
+      "internal/version/version.go": "0.2.3.29",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.29"
+    },
+    "aea20f866a3d2542a4530e223d3b118ce5531726": {
+      "VERSION": "0.2.1.94",
+      "internal/version/version.go": "0.2.1.94",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.94"
+    },
+    "1666d2d6d3076315c1e8c50a982a52ea5c7861eb": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "1bebd12bbaae13cab3cb6357d01c735eb3f1d1f4": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "7e492ecd2707ce576a721f1fd575b21b18e84cf7": {
+      "VERSION": "0.2.1.74",
+      "internal/version/version.go": "0.2.1.74",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.74"
+    },
+    "c116424367c7f383a9dbf63c3ce0320169c808d7": {
+      "VERSION": "0.2.3.33",
+      "internal/version/version.go": "0.2.3.33",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.33"
+    },
+    "6d2b7774908f615a9171f2bca507146f4a6a1d35": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "f1aabc6cbe3edbe887760f65e53a76a7b4062252": {
+      "VERSION": "0.2.3.11",
+      "internal/version/version.go": "0.2.3.11",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.11"
+    },
+    "aed9cf68293bcb98ae5304f81d92eeb986c97572": {
+      "VERSION": "0.2.3.36",
+      "internal/version/version.go": "0.2.3.36",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.36"
+    },
+    "113ac4befcbfafe9f392ab679d7c3eab137f9129": {
+      "VERSION": "0.2.3.25",
+      "internal/version/version.go": "0.2.3.25",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.25"
+    },
+    "69acbeea75303018cfeb88d2798c43af17fe08c4": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "c0ead5f66cf6de89d9efd688c1b37905398b2631": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "329eb9f9c45d2d785a0429b01eaa0fa5264fe15d": {
+      "VERSION": "0.2.3.37",
+      "internal/version/version.go": "0.2.3.37",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.37"
+    },
+    "291896a0c9c15dd4684b1c4722ed99f98ac26412": {
+      "VERSION": "0.2.3.45",
+      "internal/version/version.go": "0.2.3.45",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.45"
+    },
+    "50245fc1b4974decac34d6c3cc016d463e9b84e9": {
+      "VERSION": "0.2.1.85",
+      "internal/version/version.go": "0.2.1.85",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.85"
+    },
+    "ff406824715ea93ca3f3c9e6a0627b89acdc09d5": {
+      "VERSION": "0.2.3.29",
+      "internal/version/version.go": "0.2.3.29",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.29"
+    },
+    "6e45a25ce1a3df5e5179a30624f1288d53410a04": {
+      "VERSION": "0.2.3.35",
+      "internal/version/version.go": "0.2.3.35",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.35"
+    },
+    "afff254facbe205509d8ac9c389282a674d8e120": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "349dceda1092ac187e04e2ec15d536ae99d99461": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "584eb119dd86f60549b8871d51a1811fe6f1019f": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "01b06944da8d54391c4f608c72ce9c77e47cecb4": {
+      "VERSION": "0.2.3.4",
+      "internal/version/version.go": "0.2.3.4",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.4"
+    },
+    "716ee4c832632e2a02a0c85f43ca2346ca1468da": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "be3623acd68c89db50a04f20c6cffde25f03c19f": {
+      "VERSION": "0.2.3.21",
+      "internal/version/version.go": "0.2.3.21",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.21"
+    },
+    "ccc7170858bee38eeec6226a20737b8cf7e06a6a": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "c63e7120d10416dccc4fd5e5711b95845c1d781e": {
+      "VERSION": "0.2.3.37",
+      "internal/version/version.go": "0.2.3.37",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.37"
+    },
+    "2b45df60e2c9d60da24b351d5d07681564fa0d48": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "91e1dacd298ed8f9d5cd48d56094e9806314411e": {
+      "VERSION": "0.2.1.78",
+      "internal/version/version.go": "0.2.1.78",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.78"
+    },
+    "dd3d84e33ce53314ade2d0eb1b817cb89a5863ad": {
+      "VERSION": "0.2.3.10",
+      "internal/version/version.go": "0.2.3.10",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.10"
+    },
+    "d40ec51357ddf35f197d93d6f2c3511d2ce8f5a2": {
+      "VERSION": "0.2.3.3",
+      "internal/version/version.go": "0.2.3.3",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.3"
+    },
+    "fe0ac4b995eb2fffd4663fdae486e3be03af4d3c": {
+      "VERSION": "0.2.3.16",
+      "internal/version/version.go": "0.2.3.16",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.16"
+    },
+    "2fa1a722516b2adb65f612ec67e5bb3fd95b2693": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "0a59dd318f1cae263d092bb6f628e89d4028333f": {
+      "VERSION": "0.2.1.100",
+      "internal/version/version.go": "0.2.1.100",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.100"
+    },
+    "3504c2ef6ac29ceac6fd035900ddd8b10bdb8332": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "4aad8d9d9cc43f81188179e3742a89faa676bd52": {
+      "VERSION": "0.2.3.23",
+      "internal/version/version.go": "0.2.3.23",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.23"
+    },
+    "2a739b579f4f31b7f47209f37fd630efb5d088ff": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "06654d86279feb9d81f41b8cca93ce8596b10515": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "2c16b482f210a4a454032aff9353a113cf5510fc": {
+      "VERSION": "0.2.3.43",
+      "internal/version/version.go": "0.2.3.43",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.43"
+    },
+    "1adbcd849522e98de539fe96c7c6a7044f2b853a": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "852ae658dcb6bc1a7ddfbc3b9a5cba61e89f823b": {
+      "VERSION": "0.2.3.23",
+      "internal/version/version.go": "0.2.3.23",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.23"
+    },
+    "dd69f88ab9a3dd1e16ac45657ec25a7bd6755123": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "d060707159ea1eb7be6a5ab0a9558b17a68358d0": {
+      "VERSION": "0.2.3.42",
+      "internal/version/version.go": "0.2.3.42",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.42"
+    },
+    "06780e2000fd1aaa7e9f9253f5a5d8af2484b120": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "e8ddf8ca741e03d8417460ce9eb3922a244aaf2a": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "96b0b33cd1a6a833381a1fa42dfdb9a8c23475ee": {
+      "VERSION": "0.2.1.76",
+      "internal/version/version.go": "0.2.1.76",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.76"
+    },
+    "b1f285dba421c62149326fe44d3fe26f16056863": {
+      "VERSION": "0.2.3.41",
+      "internal/version/version.go": "0.2.3.41",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.41"
+    },
+    "e64e5786647b8ce5875ba62e80bfb3c6d6ee0fa1": {
+      "VERSION": "0.2.3.45",
+      "internal/version/version.go": "0.2.3.45",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.45"
+    },
+    "f0801adbdc9946a803067610d0d106b0e0e61ce2": {
+      "VERSION": "0.2.3.23",
+      "internal/version/version.go": "0.2.3.23",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.23"
+    },
+    "f2989d7663021c93a54dca5409b840ad61be2849": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "4b5216ea769797ec4ff4f6c0e341c172f1104375": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "e0066935b7ba628a5262c7d2ebcde84877eebaf9": {
+      "VERSION": "0.2.0.0",
+      "internal/version/version.go": "0.2.0.0",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.0.0"
+    },
+    "5a4d610fa9bfed7fcb4e8722b9108d6827726865": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "00328a0b7a9bac9fdffff0810a164726e9df81aa": {
+      "VERSION": "0.2.3.44",
+      "internal/version/version.go": "0.2.3.44",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.44"
+    },
+    "7c9c15dbcafb3790e14b1c591aa06b3d285024a0": {
+      "VERSION": "0.2.1.95",
+      "internal/version/version.go": "0.2.1.95",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.95"
+    },
+    "48a9dbd1bed1efda430c84453de6314970e57070": {
+      "VERSION": "0.2.3.14",
+      "internal/version/version.go": "0.2.3.14",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.14"
+    },
+    "b26b131420a236e068ff75067513d07e963e5778": {
+      "VERSION": "0.2.1.80",
+      "internal/version/version.go": "0.2.1.80",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.80"
+    },
+    "b49b88b7d9cb982178291f00c2b999a4118460ac": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "ce327ff69b505dfe17d544ed7a8a5c446998b868": {
+      "VERSION": "0.2.3.11",
+      "internal/version/version.go": "0.2.3.11",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.11"
+    },
+    "dd1b6a1e85da658f9db408b6a28da24f7a4081ee": {
+      "VERSION": null,
+      "internal/version/version.go": null,
+      "tools/sessionhelper/sessionhelper/__init__.py": null
+    },
+    "8c833dd67f4a2ec0452cc5f569b51bf662d84e18": {
+      "VERSION": "0.2.3.26",
+      "internal/version/version.go": "0.2.3.26",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.26"
+    },
+    "e6b097f54a63a950a9cf5a97cbb5bc3b01158556": {
+      "VERSION": "0.2.3.9",
+      "internal/version/version.go": "0.2.3.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.9"
+    },
+    "1055ec0518bb00074a9217ae09b4033df3204122": {
+      "VERSION": "0.2.3.40",
+      "internal/version/version.go": "0.2.3.40",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.40"
+    },
+    "3b16caeb215ee864446a515004d10db7f1183fb7": {
+      "VERSION": "0.2.3.20",
+      "internal/version/version.go": "0.2.3.20",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.20"
+    },
+    "bf1a48a2d826f70b335c6836e5e89c056c6fcd88": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "e0471e08d3a6001e60284f011402e407288f4dca": {
+      "VERSION": "0.2.1.100",
+      "internal/version/version.go": "0.2.1.100",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.100"
+    },
+    "13c92eea1d68d9d4a62e2286ee0767d277445e7c": {
+      "VERSION": "0.2.3.14",
+      "internal/version/version.go": "0.2.3.14",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.14"
+    },
+    "16ff70ac66ffb4216dda49b982b4f93207034e04": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "c01c2f40c02e55c8f37b860ae78753a915c1d725": {
+      "VERSION": "0.2.3.37",
+      "internal/version/version.go": "0.2.3.37",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.37"
+    },
+    "3dc5cd77f683bd21653955c76f97647ce78034f3": {
+      "VERSION": "0.2.3.29",
+      "internal/version/version.go": "0.2.3.29",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.29"
+    },
+    "64f2062e7f83e9c7fa1f6627c1c9f77b59248598": {
+      "VERSION": "0.2.1.7",
+      "internal/version/version.go": "0.2.1.7",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.7"
+    },
+    "c7ac0c3a191167ab7652fbddb712578dbe579a12": {
+      "VERSION": "0.1.2.9",
+      "internal/version/version.go": "0.1.2.9",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.9"
+    },
+    "1d5904c9ec2ad9b62a1c7cbaff61309dcd75c456": {
+      "VERSION": "0.1.2.6",
+      "internal/version/version.go": "0.1.2.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.1.2.6"
+    },
+    "20873d610f1a04f5abdb241b29c77b2d9e93afc6": {
+      "VERSION": "0.2.3.30",
+      "internal/version/version.go": "0.2.3.30",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.30"
+    },
+    "22ffadc93d08ebc888dff02791e14e5a6b737fcb": {
+      "VERSION": "0.2.3.29",
+      "internal/version/version.go": "0.2.3.29",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.29"
+    },
+    "698b719eccceba626b11eaf4d9884a3e89d4abd5": {
+      "VERSION": "0.2.3.26",
+      "internal/version/version.go": "0.2.3.26",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.26"
+    },
+    "d063e9e0a9d0b95e764b84f38cfcc0ce4b573242": {
+      "VERSION": "0.2.3.30",
+      "internal/version/version.go": "0.2.3.30",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.3.30"
+    },
+    "41046617922636f5e7f559dd78a1ce7ffcb43f19": {
+      "VERSION": "0.2.1.6",
+      "internal/version/version.go": "0.2.1.6",
+      "tools/sessionhelper/sessionhelper/__init__.py": "0.2.1.6"
+    }
+  },
+  "recent_refs": [
+    [
+      "ce614f66a4ac70d865e9063da8ab919b41553134",
+      "refs/heads/coder56solzzc/console-safari-ux-20261126"
+    ],
+    [
+      "4a4583dff3eddc6cf7778ff1ed067cc2fd7c8010",
+      "refs/heads/coder56solzzc/ext-mcp-design-20261126"
+    ],
+    [
+      "d6adb377bda558519828d01fac5047d16fade9af",
+      "refs/heads/coder56solzzc/ext-target-fix-20261125"
+    ],
+    [
+      "1b90a1df0845dd0c4122ad41163ea300ff7bfbe3",
+      "refs/heads/coder56solzzc/feishu-account-impl-b-20261124"
+    ],
+    [
+      "291896a0c9c15dd4684b1c4722ed99f98ac26412",
+      "refs/heads/coder56solzzc/feishu-addr-a-20261124"
+    ],
+    [
+      "d8b83ee440160e0dc82e1c3c74eb6283dba8e681",
+      "refs/heads/coder56solzzc/feishu-addr-b-20261125"
+    ],
+    [
+      "fd6a09c83bd5814338f5ee3b97e0309d552f6670",
+      "refs/heads/coder56solzzc/feishu-addr-fix-20261124"
+    ],
+    [
+      "dad976f71216e4bb88eac2a31de1149369fb395d",
+      "refs/heads/coder56solzzc/feishu-reply-route-impl-a-20261123"
+    ],
+    [
+      "02293aa9d877402d83933616ea344c2d4c113420",
+      "refs/heads/coder56solzzc/helper-feishu-out-fix-20261123"
+    ],
+    [
+      "2c16b482f210a4a454032aff9353a113cf5510fc",
+      "refs/heads/coder56solzzc/r63-closeout-20261123"
+    ],
+    [
+      "5e7bd343d2766ea08ef5d9a6803d8dd04e6abb82",
+      "refs/heads/coder56solzzc/r64a-closeout-20261124"
+    ],
+    [
+      "e29d27cb5ec073d090a6fc210d4c6c04d4aff4eb",
+      "refs/heads/coder56solzzc/r64a-composer-float-20261124"
+    ],
+    [
+      "74311126a776759078d2200668d6aa2580f9c5f8",
+      "refs/heads/coder56solzzc/r64a-fix-20261123"
+    ],
+    [
+      "9a172c884f823cec15d200708e5b5e72d06576b5",
+      "refs/heads/coder56solzzc/r64a-integration-20261123"
+    ],
+    [
+      "642815479a346a41c48d9b68da08e689ed675cbc",
+      "refs/heads/coder56solzzc/r64b-closeout-20261125"
+    ],
+    [
+      "62a75ebc2a4f386448c6e25a438686dcebbbfae1",
+      "refs/heads/coder56solzzc/r64b-integration-20261124"
+    ],
+    [
+      "adbd9451bc8104761832db27f4e775536c41cb12",
+      "refs/heads/coder56solzzc/r64c-closeout-20261125"
+    ],
+    [
+      "5c64fdb5a602bef8fd6b9e1af605bedf5c3c43c7",
+      "refs/heads/coder56solzzc/r64c-integration-20261125"
+    ],
+    [
+      "4eda905871962a5fc0c8de277d08dbfe884ab9b8",
+      "refs/heads/coder56solzzc/r65-closeout-20261125"
+    ],
+    [
+      "5439ddb112c65e38668d389c7df8f00d6193797f",
+      "refs/heads/coder56solzzc/r65-integration-20261125"
+    ],
+    [
+      "181d2464b227bbe502cbd2be339a4aa1b3f8a48c",
+      "refs/heads/dwgemini4/mcp-guide-token-bridge-20261125"
+    ],
+    [
+      "4eda905871962a5fc0c8de277d08dbfe884ab9b8",
+      "refs/heads/main"
+    ],
+    [
+      "7b34284f4c97576134c5a2e4fd0cc63bc9f946fc",
+      "refs/heads/ops/prodops-feishu-route-diag-20261123"
+    ],
+    [
+      "cf1bf56db6ad3480c3f7427e6e29e4abbe20d433",
+      "refs/heads/ops/prodops-hub-receipt-ro-20261123"
+    ],
+    [
+      "90a6b8652ef1897002870ad96cc3c8d303e38418",
+      "refs/heads/ops/prodops-opus50tc2k-helper-up-20261123"
+    ],
+    [
+      "9e9bdaf00ea17410dba62e5a49a4b3dec86a8414",
+      "refs/heads/ops/prodops-patrol-expiry-20261123"
+    ],
+    [
+      "620780598217a6f044ec19416d814b3c41a79045",
+      "refs/heads/ops/prodops-patrol-systemd-20261123"
+    ],
+    [
+      "68d8a53ce74a523153325975426d082cdb785a3d",
+      "refs/heads/ops/prodops-r63-g2-ro-20261123"
+    ],
+    [
+      "2fa1a722516b2adb65f612ec67e5bb3fd95b2693",
+      "refs/heads/ops/prodops-r64a-staging-a-20261123"
+    ],
+    [
+      "cfca8cd43c57df8c232142c15bf5c5ee70e5e886",
+      "refs/heads/ops/prodops-r64a-staging-b2-20261124"
+    ],
+    [
+      "aae24654a64825cb051daa2f0a1510971d93fe38",
+      "refs/heads/ops/prodops-r65-prod-20261125"
+    ],
+    [
+      "6c29f1e91249109195f49d6f69e64fc8a21bbeea",
+      "refs/heads/qwen38mvb4/r64a-helper-py310-20261123"
+    ],
+    [
+      "e0576622998cfd33d6d4f37b116192a3449ec4c5",
+      "refs/heads/review/coder56solzzc/b-enable-prep-20261125"
+    ],
+    [
+      "924d65f660bc557cd943bb0632d44bd01a200bdf",
+      "refs/heads/review/coder56solzzc/feishu-addr-b-checkpoint-20261125"
+    ],
+    [
+      "8748ff3141f7b7406d81b7433d953b0f91ea4719",
+      "refs/heads/review/coder56solzzc/feishu-reply-route-design-review-20261123"
+    ],
+    [
+      "6b233430e2c00de1e8309b27f38008dd01e9f312",
+      "refs/heads/review/coder56solzzc/feishu-reply-route-design-v2-20261123"
+    ],
+    [
+      "9fc06f8b155f24c8188833975530f4d40bd53311",
+      "refs/heads/review/coder56solzzc/helper-feishu-out-diag-20261123"
+    ],
+    [
+      "2a145cfef4cacadbd67991d049305a747a1b4e77",
+      "refs/heads/review/coder56solzzc/hub-queue-design-20261124"
+    ],
+    [
+      "00328a0b7a9bac9fdffff0810a164726e9df81aa",
+      "refs/heads/review/coder56solzzc/inbound-stuck-ro-20261124"
+    ],
+    [
+      "38f96448a5256a284743d46dc4a11f656718ee7e",
+      "refs/heads/review/coder56solzzc/pwa-impl-review-20261124"
+    ],
+    [
+      "73cfe6e6295e6697e11a716df0c13d1e4867788f",
+      "refs/heads/review/coder56solzzc/r64-design-20261123"
+    ],
+    [
+      "547e65ec891dcd4af11b952175f8751e9ec97894",
+      "refs/heads/review/coder56solzzc/r64a-closeout-review-20261124"
+    ],
+    [
+      "a19d4c2d57e8103df597ada5fbf20db3dfb70c59",
+      "refs/heads/review/coder56solzzc/r64a-helper-py310-review-20261123"
+    ],
+    [
+      "53f9cdd74b73ff13d8628ece58fb887823cd57aa",
+      "refs/heads/review/coder56solzzc/r64b-closeout-review-20261125"
+    ],
+    [
+      "3140c331a73263c4fb6f7d1f920fc5ec59dd6aa8",
+      "refs/heads/review/coder56solzzc/r64c-closeout-review-20261125"
+    ],
+    [
+      "9356e7a3569e57650fab4426af0a37f5305fc183",
+      "refs/heads/review/coder56solzzc/r65-closeout-review-20261125"
+    ],
+    [
+      "91d5ee55a4a8c226805c529167ce2aa784a5600a",
+      "refs/heads/review/dwgemini4/mcp-auto-recv-20261124"
+    ],
+    [
+      "aafbef65155e52b7ea169b94d449fcf61bd2a971",
+      "refs/heads/review/dwgemini4/mcp-auto-recv-kit-20261124"
+    ],
+    [
+      "3ea7ce36c660b102f77c2443c80131530c3aece6",
+      "refs/heads/review/opus50tc2k/r64c-browser-supplement-20261125"
+    ],
+    [
+      "bf844d5413427c6cf097f571bc1e8a7ab767d23b",
+      "refs/heads/review/prodops/feishu-out-seats-ts3-ro-20261124"
+    ],
+    [
+      "0d3499eff4f4c84c1a590a71e3c277af11958dcf",
+      "refs/heads/review/prodops/hub-queue-sample-20261124"
+    ],
+    [
+      "3504c2ef6ac29ceac6fd035900ddd8b10bdb8332",
+      "refs/heads/review/prodops/r64a-build-repro-20261123"
+    ],
+    [
+      "8ef376aa1dc0ddf07e12433a5e12403f0cf57d7d",
+      "refs/heads/review/prodops/r64a-prep-20261123"
+    ],
+    [
+      "270b8d80807fb49d31274d4d98dd8e1a0674d8b2",
+      "refs/heads/review/prodops/r64a-prod-closeout-20261124"
+    ],
+    [
+      "54d7bba33f13f57af446cd4adf931fa175f8fba8",
+      "refs/heads/review/prodops/r64a-renderer-hotfix-20261124"
+    ],
+    [
+      "1563f49edfdddbdd667ffb9110bf6e46eac75fa6",
+      "refs/heads/review/prodops/r64b-prep-20261124"
+    ],
+    [
+      "a9b255d10b0560b2892e951de6d1d825f3311fdf",
+      "refs/heads/review/prodops/r64b-prod-manifest-20261125"
+    ],
+    [
+      "fb169d40e39ae3d4c317559fb4657edd35195afa",
+      "refs/heads/review/prodops/r64b-prod-opening-ro-20261125"
+    ],
+    [
+      "f2989d7663021c93a54dca5409b840ad61be2849",
+      "refs/heads/review/prodops/r64b-staging-a-phase1-20261124"
+    ],
+    [
+      "b312ab080c8805de3ca4e027af909ddfb6793c3e",
+      "refs/heads/review/prodops/r64b-staging-a-phase2-20261124"
+    ],
+    [
+      "6195b239934f4a26725be8a40212de5588f3e1ed",
+      "refs/heads/review/prodops/r64b-staging-a-phase3-20261125"
+    ],
+    [
+      "f20346a8e50b51fbfc342e8a3dbef58718c8a906",
+      "refs/heads/review/prodops/r64b-staging-opening-ro-20261124"
+    ],
+    [
+      "cf88d37d1dcdd97bfcce2c8938cee6fd2fb39a8b",
+      "refs/heads/review/prodops/r64c-prod-execution-20261125"
+    ],
+    [
+      "62919c4823fe52dfbddbb5044b86982fac793b18",
+      "refs/heads/review/prodops/r64c-prod-prep-20261125"
+    ],
+    [
+      "06654d86279feb9d81f41b8cca93ce8596b10515",
+      "refs/heads/review/prodops/r64c-prod-prep-u1-20261125"
+    ],
+    [
+      "3b197158d3bc880656dcddae4edfd766de0d237a",
+      "refs/heads/review/prodops/r64c-staging-a-20261125"
+    ],
+    [
+      "c0769614cf46eb3021ed2844ba7cf1456e56ef28",
+      "refs/heads/review/prodops/r64c-staging-prep-20261125"
+    ],
+    [
+      "43d503bff8a3f8553bc64ef7ee577ddc074e4e84",
+      "refs/heads/review/prodops/r65-prod-prep-20261125"
+    ],
+    [
+      "585d2f15a7a725e90164341d782491eb9ac2dadb",
+      "refs/heads/review/prodops/r65-staging-a-20261125"
+    ],
+    [
+      "5f2a9176f9a04ec73386f162bc9a2c0a23550ea4",
+      "refs/heads/review/prodops/r65-staging-prep-20261125"
+    ],
+    [
+      "dd92fa73d954faf0dd3d4cfc2f1e8e8b33a12ad9",
+      "refs/heads/review/prodops/sumcue9b-manual-upgrade-20261124"
+    ],
+    [
+      "7f6d554512938ed5949bf0dfc41a154866a349d2",
+      "refs/heads/review/qwen38mvb4/console-safari-ux-review-20261126"
+    ],
+    [
+      "5711475e04b6baff677dbfb196434e3fcdb364ed",
+      "refs/heads/review/qwen38mvb4/ext-target-ro-20261125"
+    ],
+    [
+      "878ca2f13cd8b9dee269df68a0f371b9bde585f2",
+      "refs/heads/review/qwen38mvb4/feishu-account-impl-b-review-20261124"
+    ],
+    [
+      "40e5274c4fe79f052b187aeb3cb194e8224c0d92",
+      "refs/heads/review/qwen38mvb4/feishu-addr-b-review-20261125"
+    ],
+    [
+      "9a0253c5acdcb3f5e8954ec68806121ddca57669",
+      "refs/heads/review/qwen38mvb4/feishu-reply-route-design-20261123"
+    ],
+    [
+      "fe617660e644882c65bb4910d8692318aabff3e1",
+      "refs/heads/review/qwen38mvb4/feishu-reply-route-design-v2-review-20261123"
+    ],
+    [
+      "b23f13c0770d52b34bcee59964ccaaecb821a37f",
+      "refs/heads/review/qwen38mvb4/feishu-reply-route-impl-a-review-20261123"
+    ],
+    [
+      "d1a39a83a6c0975507ef921ff13f1bb888640d09",
+      "refs/heads/review/qwen38mvb4/helper-feishu-out-fix-review-20261123"
+    ],
+    [
+      "e32e63f15f4f8eb6cb69fb4929de5686d520cd7d",
+      "refs/heads/review/qwen38mvb4/hub-queue-design-review-20261124"
+    ],
+    [
+      "91ceaa8cd1900d332c1b96518a623cd2e9d86057",
+      "refs/heads/review/qwen38mvb4/mcp-auto-recv-kit-review-20261124"
+    ],
+    [
+      "9697bbac86d1010346f1cc238e53c65a2e283817",
+      "refs/heads/review/qwen38mvb4/mcp-auto-recv-review-20261124"
+    ],
+    [
+      "b032e80eb67a3d2d42ea3fd1a49b96efe649f375",
+      "refs/heads/review/qwen38mvb4/r64-design-review-20261123"
+    ],
+    [
+      "87b2c68eca6d8e9b7562f39b290fd73ba32faab9",
+      "refs/heads/review/qwen38mvb4/r64a-composer-float-review-20261124"
+    ],
+    [
+      "66d8483656fbb1ef217a287ea54b9a90dc74f4ed",
+      "refs/heads/review/qwen38mvb4/r64a-fix-review-20261123"
+    ],
+    [
+      "9479cea2d4f58dbd164f1946d775e880b522b84c",
+      "refs/heads/review/qwen38mvb4/r64b-integration-review-20261124"
+    ],
+    [
+      "5d3e3ffb49c7a28dea6d59ecd61b91cfe60d15a3",
+      "refs/heads/review/qwen38mvb4/r65-review-20261125"
+    ],
+    [
+      "776ab3a78d88f5bb20e0c9d95404619792f4555d",
+      "refs/heads/review/qwen38mvb4/unknown-impl-rereview1-20261124"
+    ],
+    [
+      "e80bd67cf674cfd55d51339d6c482c2a4c916a7c",
+      "refs/heads/review/qwen38mvb4/unknown-impl-review-20261124"
+    ],
+    [
+      "c773a5facc422fa3d475e5601cebf9a90692d317",
+      "refs/heads/review/togpt60lunazzc/feishu-addr-a-review-20261125"
+    ],
+    [
+      "e64e5786647b8ce5875ba62e80bfb3c6d6ee0fa1",
+      "refs/heads/review/togpt60lunazzc/mcp-auto-recv-smoke-20261125"
+    ],
+    [
+      "445cc3bc68c923a707437419c66b0866c093f41e",
+      "refs/heads/review/togpt60lunazzc/r64a-integration-review-20261123"
+    ],
+    [
+      "e9c4846f10c4badfc112fcdb938d8374c137ece9",
+      "refs/heads/review/togpt60lunazzc/r64a-prep-review-20261123"
+    ],
+    [
+      "7d53f3e4207f9aafff769f338458e19d8144132b",
+      "refs/heads/review/togpt60lunazzc/r64b-prep-review-20261124"
+    ],
+    [
+      "fca15c48803b22ea1aec5eea5c812221a10ffb77",
+      "refs/heads/review/togpt60lunazzc/r64b-staging-review-20261125"
+    ],
+    [
+      "0626c0e84a42ba0ee1cc03a86ea493940ec17d7a",
+      "refs/heads/review/togpt60lunazzc/r64c-review-20261125"
+    ],
+    [
+      "d64250c61b33b9842f2714a3d44f3cdc66554e18",
+      "refs/heads/togpt60lunazzc/oss-publish-20261125"
+    ],
+    [
+      "2bd1532c7016c516d34143446832c3a54d4bbf2f",
+      "refs/heads/togpt60lunazzc/pwa-impl-20261124"
+    ],
+    [
+      "f8e2228e014f7cfb9f17bc6f8484cd235ee9f21a",
+      "refs/heads/togpt60lunazzc/unknown-impl-20261124"
+    ]
+  ]
+}

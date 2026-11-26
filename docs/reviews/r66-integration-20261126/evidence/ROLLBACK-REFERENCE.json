@@ -1,0 +1,45 @@
+{
+  "runtime_source": "48a4affa929038f4b71fc5c1cc36b9227af84340",
+  "main_closeout": "4eda905871962a5fc0c8de277d08dbfe884ab9b8",
+  "official_r65_artifacts": [
+    {
+      "name": "workpulse",
+      "source": "48a4affa929038f4b71fc5c1cc36b9227af84340",
+      "expected_sha256": "970752ba3a6a5d9dd0b02fb6935de829c2f5047bee26673ce0cf1b4c6d4163a6",
+      "local_path": "/tmp/r65-official-build-20261125/bin/workpulse",
+      "exists": true,
+      "actual_sha256": "970752ba3a6a5d9dd0b02fb6935de829c2f5047bee26673ce0cf1b4c6d4163a6",
+      "bytes": 44261528
+    },
+    {
+      "name": "fcs",
+      "source": "48a4affa929038f4b71fc5c1cc36b9227af84340",
+      "expected_sha256": "645ebcf660e67aa1d90acf9a44f1e4b0905dc26fc8e67ea3c366198f890a3011",
+      "local_path": "/tmp/r65-official-build-20261125/bin/fcs",
+      "exists": true,
+      "actual_sha256": "645ebcf660e67aa1d90acf9a44f1e4b0905dc26fc8e67ea3c366198f890a3011",
+      "bytes": 15614104
+    },
+    {
+      "name": "file-service",
+      "source": "48a4affa929038f4b71fc5c1cc36b9227af84340",
+      "expected_sha256": "616e59b6611b12d1ccafe438406256fe351f5b842607ee369c9a2e044c3e69ef",
+      "local_path": "/tmp/r65-official-build-20261125/bin/file-service",
+      "exists": true,
+      "actual_sha256": "616e59b6611b12d1ccafe438406256fe351f5b842607ee369c9a2e044c3e69ef",
+      "bytes": 9420952
+    },
+    {
+      "name": "nodeagent",
+      "source": "48a4affa929038f4b71fc5c1cc36b9227af84340",
+      "expected_sha256": "cc76af16b958b8fff2fe371e57d4912b24bb705bde66ce5f14872c032115d716",
+      "local_path": "/tmp/r65-official-build-20261125/bin/nodeagent",
+      "exists": true,
+      "actual_sha256": "cc76af16b958b8fff2fe371e57d4912b24bb705bde66ce5f14872c032115d716",
+      "bytes": 6099096
+    }
+  ],
+  "renderer_local_path": "/tmp/r66-local-artifacts-20261126/rollback-renderer-r65.html",
+  "renderer_sha256": "21233dc04fed819f0abbdb6a21e86188291704591e1ed98275501829f3fdb6de",
+  "note": "本地已核旧件/源码参考，不是现网切前备份；未触现网，未上传任何制品。"
+}

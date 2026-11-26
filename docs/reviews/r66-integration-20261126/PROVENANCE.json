@@ -1,0 +1,12 @@
+{
+  "task": "S-R66-INTEGRATION",
+  "base": "4eda905871962a5fc0c8de277d08dbfe884ab9b8",
+  "frozen_safari": "ce614f66a4ac70d865e9063da8ab919b41553134",
+  "independent_review": "7f6d554512938ed5949bf0dfc41a154866a349d2",
+  "merge_mode": "fast-forward",
+  "source": "22887ead7f0a0ebe3721e6e5204291bb8bf94a6e",
+  "source_tree": "c503a24b4fb9cbd49cb61dd91d7685c3d019031d",
+  "version": "0.2.3.48",
+  "integration_scope": "仅冻结Safari件＋独立版本/随版断言提交；不处理O-1/O-3、不并其它候选。",
+  "mac_boundary": "第3项仍待macOS Safari现场实测，不因集成门通过判PASS。"
+}

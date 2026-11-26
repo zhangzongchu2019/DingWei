@@ -1,0 +1,8 @@
+{
+  "suite": "renderer_cli_view",
+  "observed": "G1～G13已通过，进程等待未取消的Promise.race超时定时器；是否自然退出以最终rc为准；未中止、未改测试。",
+  "source": "view-service/renderer-cli-view-regression.js:625",
+  "timer_seconds": 180,
+  "reason": "drain 与 sleep(DEADLINE_S*1000) 竞速，sleep胜负后均不显式clearTimeout；既有测试代码，与冻结件/版本提交无改动",
+  "final_result": "进程未干预而自然退出，runner继续并最终70/70 rc0"
+}
