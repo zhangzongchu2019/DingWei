@@ -151,7 +151,7 @@ async function waitSessionFrame(page, session) {
   return frame;
 }
 async function scrollSession(frame) {
-  return frame.evaluate(() => {
+  return frame.evaluate(async () => {
     let el = document.getElementById('timeline');
     while (el && el !== document.body) {
       const style = getComputedStyle(el);
@@ -160,6 +160,9 @@ async function scrollSession(frame) {
     }
     if (!el || el === document.body) return { found: false };
     el.scrollTop = el.scrollHeight;
+    // WebKit applies smooth scrolling asynchronously; retain the same positive-scroll assertion with a bounded wait.
+    const deadline = performance.now() + 3000;
+    while (el.scrollTop === 0 && performance.now() < deadline) await new Promise(resolve => setTimeout(resolve, 16));
     return { found: true, scrollTop: el.scrollTop, scrollHeight: el.scrollHeight, clientHeight: el.clientHeight };
   });
 }
