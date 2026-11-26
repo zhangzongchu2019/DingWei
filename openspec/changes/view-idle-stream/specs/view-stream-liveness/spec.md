@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: VSL-001 可监听传输心跳
-Hub MUST 每30秒发送不含业务id的命名heartbeat并flush，View MUST 原样透传，控制帧不参与成本投影。
+Hub MUST 每30秒发送不含业务id的命名heartbeat并flush，View MUST 原样透传heartbeat及replay_gap，控制帧不参与成本投影，并按SSE最后一个event字段分类，业务帧不得因较早控制名跳过投影。
 #### Scenario: 空闲连接
 - **WHEN** 连接空闲且授权仍有效
 - **THEN** 浏览器能收到heartbeat，业务序号和正文不改变。
