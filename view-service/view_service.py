@@ -1323,6 +1323,11 @@ class _Handler(BaseHTTPRequestHandler):
             self.end_headers()
             # 转发 hub 的内网 SSE(C2),逐行透传(含 id:／event: 行),并记成本
             for frame in _bounded_sse_frames(resp):
+                # Named transport heartbeats have no business cursor or cost payload.
+                if b"event: heartbeat" in frame.splitlines():
+                    self.wfile.write(frame)
+                    self.wfile.flush()
+                    continue
                 event_id = ""
                 for line in frame.splitlines():
                     if line.startswith(b"id: "):
