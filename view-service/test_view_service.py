@@ -177,6 +177,29 @@ class ProductionRendererTest(unittest.TestCase):
         projection.assert_not_called()
         legacy.assert_not_called()
 
+    def test_events_replay_gap_skips_unsequenced_cost_projection(self):
+        lines = (b"event: replay_gap\n", b'data: {"reason":"overflow","epoch":"ab12"}\n', b"\n")
+        subject = {"agent_id": "synthetic", "full_name": "zzc-tester-2642"}
+        with mock.patch.object(vs, "COST_ACCOUNTING_MODE", "active"), \
+             mock.patch.object(vs._Handler, "_mux_subject", return_value=subject), \
+             mock.patch.object(vs, "_cost_projection") as projection:
+            projection.return_value.apply.side_effect = ValueError("unsequenced projection")
+            _, written = self._events_call("/events", lines=lines)
+        self.assertEqual(written, b"".join(lines), "replay_gap must reach browser before projection rejects missing business id")
+        projection.assert_not_called()
+
+    def test_events_last_event_field_controls_cost_classification(self):
+        lines = (b"event: heartbeat\n", b"event: message\n", b"id: ab12-2\n",
+                 b'data: {"kind":"state_change","data":{"change":"turn_completed"}}\n', b"\n")
+        subject = {"agent_id": "synthetic", "full_name": "zzc-tester-2642"}
+        with mock.patch.object(vs, "COST_ACCOUNTING_MODE", "active"), \
+             mock.patch.object(vs._Handler, "_mux_subject", return_value=subject), \
+             mock.patch.object(vs, "_cost_projection") as projection:
+            _, written = self._events_call("/events", lines=lines)
+        self.assertEqual(written, b"".join(lines))
+        projection.return_value.apply.assert_called_once()
+        self.assertEqual(projection.return_value.apply.call_args.args[2], "ab12-2")
+
     def test_events_relays_id_and_event_lines_verbatim(self):
         lines = (b"id: ab12-1\n", b'data: {"kind":"assistant_text","text":"a"}\n', b"\n",
                  b"event: replay_gap\n", b'data: {"reason":"overflow","epoch":"ab12"}\n', b"\n")
