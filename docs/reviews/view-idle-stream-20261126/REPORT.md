@@ -113,3 +113,6 @@ HTTP/2新增6刀：每引擎 watchdog／heartbeat／after 各一，均 rc1；红
 准备期的失败单列，不当业务刀：原WPE26.6缺GIO TLS模块，H2访问报 `TLS support is not available`；规范入口对此返回rc3，负格h2-tls-missing-final实得rc3。用户目录解包官方Ubuntu glib-networking（SHA见H2-TLS-ENVIRONMENT.json）并生成私有模块缓存，无sudo/系统安装；另用私有Node包装层让启动器实际收到该TLS配置，不改共享Playwright模块。旧的包装层固定启动器导致最初配置未生效。`h2-quick-webkit`开发命令漏--webkit，实际为Chromium，**不算WebKit证据**；后续actual/fixed与正式runner的引擎、版本均独立记录。
 
 另一次夹具误把H2状态请求与SSE共用TCP设成硬要求，在WebKit的正常分池下误红，已改为上述协议＋轮询判据并重新跑完整门。两次未完runner因环境/夹具修正由本席终止（rc=-15），原文保留、不计绿；只有h2-browser-complete的完整74套作为本次门。未修改产品三文件、不部署、不改r66、不新增现场根因定论；实际 macOS15.7.7/Safari26.5.2与本机Linux WebKit26.6的差异仍待原机验收。
+
+
+增量文档门：在文档源 `88fc2092f` 上 OpenSpec strict **70/0 rc0**，check_coords **377/0 rc0**，原文与环境元数据已入 evidence/http2。T-04 仍未勾，不将候选自测视作独立复核或原机验收。
