@@ -56,7 +56,7 @@ package version
 //
 //	必须是同一版本；根 VERSION、Go 二进制和随版 helper 也必须同号。
 // 本次携带 helper 发布，恢复三者同号；历史 Hub-only 锚仍由发布测试固定审计。
-const Version = "0.2.3.47"
+const Version = "0.2.3.48"
 
 // Commit 是构建时注入的源码提交号,用于回答「线上跑的这份是哪份源码编出来的」。
 //
