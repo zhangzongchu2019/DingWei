@@ -1,0 +1,154 @@
+{
+  "engine": "chromium",
+  "browserVersion": "141.0.7390.37",
+  "mutation": "",
+  "replacements": 0,
+  "results": [
+    {
+      "name": "SU1 desktop Safari must not show mobile installation help",
+      "pass": true
+    },
+    {
+      "name": "SU1 mobile help closes and remembers across reload",
+      "pass": true
+    },
+    {
+      "name": "SU1 mobile help install and update remain hittable together",
+      "pass": true
+    },
+    {
+      "name": "SU1 denied storage does not break close",
+      "pass": true
+    },
+    {
+      "name": "SU2 waiting activated hides stale update button",
+      "pass": true
+    },
+    {
+      "name": "SU2 waiting redundant hides stale update button",
+      "pass": true
+    },
+    {
+      "name": "SU2 controllerchange hides stale update button",
+      "pass": true
+    },
+    {
+      "name": "SU2 missing waiting prompts and refreshes only on consent",
+      "pass": true
+    },
+    {
+      "name": "SU2 missing waiting cancel retains draft without refresh",
+      "pass": true
+    },
+    {
+      "name": "SU2 blocked safety gives visible reason and retains draft",
+      "pass": true
+    },
+    {
+      "name": "SU4 legacy login gives correct bot destination",
+      "pass": true
+    },
+    {
+      "name": "SU4 newplat login gives correct bot destination",
+      "pass": true
+    },
+    {
+      "name": "SU3 themed input is usable 1440 light",
+      "pass": true
+    },
+    {
+      "name": "SU3 themed input is usable 1440 dark",
+      "pass": true
+    },
+    {
+      "name": "SU3 themed input is usable 393 light",
+      "pass": true
+    },
+    {
+      "name": "SU3 themed input is usable 393 dark",
+      "pass": true
+    }
+  ],
+  "shots": [
+    {
+      "file": "chromium-1440-light.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "17a95089cb872af13a1f1c6f250d79c48e5e3010050b4ae79acf2a43f7924ec9",
+      "metrics": {
+        "height": 42,
+        "width": 1040,
+        "clientHeight": 42,
+        "clientWidth": 1040,
+        "scrollWidth": 1040,
+        "paddingTop": 8,
+        "paddingBottom": 8,
+        "lineHeight": 21.7,
+        "fontFamily": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+        "bodyFont": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+        "appearance": "none",
+        "overflowX": "hidden"
+      }
+    },
+    {
+      "file": "chromium-1440-dark.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "e1d1a788c931f9d5722a021a8be98d2ef9427472ac2f39ce15f6688b9a0d2b94",
+      "metrics": {
+        "height": 42,
+        "width": 1040,
+        "clientHeight": 42,
+        "clientWidth": 1040,
+        "scrollWidth": 1040,
+        "paddingTop": 8,
+        "paddingBottom": 8,
+        "lineHeight": 21.7,
+        "fontFamily": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+        "bodyFont": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+        "appearance": "none",
+        "overflowX": "hidden"
+      }
+    },
+    {
+      "file": "chromium-393-light.png",
+      "width": 1179,
+      "height": 2700,
+      "sha256": "715c50639f3bfd156e686dbe078e05a1b6f94ff95b56b04ea5c488485d72ee89",
+      "metrics": {
+        "height": 42,
+        "width": 235,
+        "clientHeight": 42,
+        "clientWidth": 235,
+        "scrollWidth": 235,
+        "paddingTop": 4,
+        "paddingBottom": 4,
+        "lineHeight": 24.8,
+        "fontFamily": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+        "bodyFont": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+        "appearance": "none",
+        "overflowX": "hidden"
+      }
+    },
+    {
+      "file": "chromium-393-dark.png",
+      "width": 1179,
+      "height": 2700,
+      "sha256": "325919022f3546722397a84c18b26cb499c06c4050eac5f82ae9b21621488cfb",
+      "metrics": {
+        "height": 42,
+        "width": 235,
+        "clientHeight": 42,
+        "clientWidth": 235,
+        "scrollWidth": 235,
+        "paddingTop": 4,
+        "paddingBottom": 4,
+        "lineHeight": 24.8,
+        "fontFamily": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+        "bodyFont": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+        "appearance": "none",
+        "overflowX": "hidden"
+      }
+    }
+  ]
+}

@@ -1,0 +1,479 @@
+[
+  {
+    "label": "helper-all",
+    "rc": 0,
+    "expected_rc": 0,
+    "head": "45ccfdd0f080b2fda88634ff458dbe44dbf11e99",
+    "role": "positive_or_measurement",
+    "log": "helper-all.log.gz",
+    "metadata": "helper-all.json"
+  },
+  {
+    "label": "helper-final",
+    "rc": 0,
+    "expected_rc": 0,
+    "head": "56427be65ce74d67dbee89eb7a90386c7e2a298c",
+    "role": "positive_or_measurement",
+    "log": "helper-final.log.gz",
+    "metadata": "helper-final.json"
+  },
+  {
+    "label": "m8-all",
+    "rc": 0,
+    "expected_rc": 0,
+    "head": "45ccfdd0f080b2fda88634ff458dbe44dbf11e99",
+    "role": "positive_or_measurement",
+    "log": "m8-all.log.gz",
+    "metadata": "m8-all.json"
+  },
+  {
+    "label": "m8-final",
+    "rc": 0,
+    "expected_rc": 0,
+    "head": "9ff6deed0f9f597ea3cea70dc490f8b978882797",
+    "role": "positive_or_measurement",
+    "log": "m8-final.log.gz",
+    "metadata": "m8-final.json"
+  },
+  {
+    "label": "strict-final",
+    "rc": 0,
+    "expected_rc": 0,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "positive_or_measurement",
+    "log": "strict-final.log.gz",
+    "metadata": "strict-final.json"
+  },
+  {
+    "label": "md-sync",
+    "rc": 0,
+    "expected_rc": 0,
+    "head": "45ccfdd0f080b2fda88634ff458dbe44dbf11e99",
+    "role": "positive_or_measurement",
+    "log": "md-sync.log.gz",
+    "metadata": "md-sync.json"
+  },
+  {
+    "label": "md-parity",
+    "rc": 0,
+    "expected_rc": 0,
+    "head": "45ccfdd0f080b2fda88634ff458dbe44dbf11e99",
+    "role": "positive_or_measurement",
+    "log": "md-parity.log.gz",
+    "metadata": "md-parity.json"
+  },
+  {
+    "label": "runner-selftest-final",
+    "rc": 0,
+    "expected_rc": 0,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "positive_or_measurement",
+    "log": "runner-selftest-final.log.gz",
+    "metadata": "runner-selftest-final.json"
+  },
+  {
+    "label": "runner-env-selftest",
+    "rc": 0,
+    "expected_rc": 0,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "positive_or_measurement",
+    "log": "runner-env-selftest.log.gz",
+    "metadata": "runner-env-selftest.json"
+  },
+  {
+    "label": "browser-ux-postknife-chromium",
+    "rc": 0,
+    "expected_rc": 0,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "positive_or_measurement",
+    "log": "browser-ux-postknife-chromium.log.gz",
+    "metadata": "browser-ux-postknife-chromium.json"
+  },
+  {
+    "label": "browser-ux-postknife-webkit",
+    "rc": 0,
+    "expected_rc": 0,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "positive_or_measurement",
+    "log": "browser-ux-postknife-webkit.log.gz",
+    "metadata": "browser-ux-postknife-webkit.json"
+  },
+  {
+    "label": "browser-mobile-chromium-final",
+    "rc": 0,
+    "expected_rc": 0,
+    "head": "56427be65ce74d67dbee89eb7a90386c7e2a298c",
+    "role": "positive_or_measurement",
+    "log": "browser-mobile-chromium-final.log.gz",
+    "metadata": "browser-mobile-chromium-final.json"
+  },
+  {
+    "label": "browser-mobile-webkit-final",
+    "rc": 0,
+    "expected_rc": 0,
+    "head": "56427be65ce74d67dbee89eb7a90386c7e2a298c",
+    "role": "positive_or_measurement",
+    "log": "browser-mobile-webkit-final.log.gz",
+    "metadata": "browser-mobile-webkit-final.json"
+  },
+  {
+    "label": "browser-pwa-layout-final",
+    "rc": 0,
+    "expected_rc": 0,
+    "head": "9ff6deed0f9f597ea3cea70dc490f8b978882797",
+    "role": "positive_or_measurement",
+    "log": "browser-pwa-layout-final.log.gz",
+    "metadata": "browser-pwa-layout-final.json"
+  },
+  {
+    "label": "browser-related-pwa-chromium",
+    "rc": 0,
+    "expected_rc": 0,
+    "head": "4252741d626c27bf661900c07347493b403e210b",
+    "role": "positive_or_measurement",
+    "log": "browser-related-pwa-chromium.log.gz",
+    "metadata": "browser-related-pwa-chromium.json"
+  },
+  {
+    "label": "browser-related-pwa-webkit",
+    "rc": 0,
+    "expected_rc": 0,
+    "head": "4252741d626c27bf661900c07347493b403e210b",
+    "role": "positive_or_measurement",
+    "log": "browser-related-pwa-webkit.log.gz",
+    "metadata": "browser-related-pwa-webkit.json"
+  },
+  {
+    "label": "browser-related-pwa-real-chromium",
+    "rc": 0,
+    "expected_rc": 0,
+    "head": "4252741d626c27bf661900c07347493b403e210b",
+    "role": "positive_or_measurement",
+    "log": "browser-related-pwa-real-chromium.log.gz",
+    "metadata": "browser-related-pwa-real-chromium.json"
+  },
+  {
+    "label": "browser-related-pwa-real-webkit",
+    "rc": 0,
+    "expected_rc": 0,
+    "head": "4252741d626c27bf661900c07347493b403e210b",
+    "role": "positive_or_measurement",
+    "log": "browser-related-pwa-real-webkit.log.gz",
+    "metadata": "browser-related-pwa-real-webkit.json"
+  },
+  {
+    "label": "browser-related-composer-chromium",
+    "rc": 0,
+    "expected_rc": 0,
+    "head": "4252741d626c27bf661900c07347493b403e210b",
+    "role": "positive_or_measurement",
+    "log": "browser-related-composer-chromium.log.gz",
+    "metadata": "browser-related-composer-chromium.json"
+  },
+  {
+    "label": "browser-related-composer-webkit",
+    "rc": 0,
+    "expected_rc": 0,
+    "head": "4252741d626c27bf661900c07347493b403e210b",
+    "role": "positive_or_measurement",
+    "log": "browser-related-composer-webkit.log.gz",
+    "metadata": "browser-related-composer-webkit.json"
+  },
+  {
+    "label": "baseline-webkit",
+    "rc": 0,
+    "expected_rc": 0,
+    "head": "4eda905871962a5fc0c8de277d08dbfe884ab9b8",
+    "role": "positive_or_measurement",
+    "log": "baseline-webkit.log.gz",
+    "metadata": "baseline-webkit.json"
+  },
+  {
+    "label": "baseline-active-webkit",
+    "rc": 0,
+    "expected_rc": 0,
+    "head": "4eda905871962a5fc0c8de277d08dbfe884ab9b8",
+    "role": "positive_or_measurement",
+    "log": "baseline-active-webkit.log.gz",
+    "metadata": "baseline-active-webkit.json"
+  },
+  {
+    "label": "browser-mobile-webkit-bounded-probe-fixed",
+    "rc": 0,
+    "expected_rc": 0,
+    "head": "9ff6deed0f9f597ea3cea70dc490f8b978882797",
+    "role": "positive_or_measurement",
+    "log": "browser-mobile-webkit-bounded-probe-fixed.log.gz",
+    "metadata": "browser-mobile-webkit-bounded-probe-fixed.json"
+  },
+  {
+    "label": "browser-baseline-actual-chromium",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4eda905871962a5fc0c8de277d08dbfe884ab9b8",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-baseline-actual-chromium.log.gz",
+    "metadata": "browser-baseline-actual-chromium.json"
+  },
+  {
+    "label": "browser-baseline-actual-webkit",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4eda905871962a5fc0c8de277d08dbfe884ab9b8",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-baseline-actual-webkit.log.gz",
+    "metadata": "browser-baseline-actual-webkit.json"
+  },
+  {
+    "label": "browser-mobile-webkit-baseline",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4eda905871962a5fc0c8de277d08dbfe884ab9b8",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-mobile-webkit-baseline.log.gz",
+    "metadata": "browser-mobile-webkit-baseline.json"
+  },
+  {
+    "label": "browser-related-mobile-webkit",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4252741d626c27bf661900c07347493b403e210b",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-related-mobile-webkit.log.gz",
+    "metadata": "browser-related-mobile-webkit.json"
+  },
+  {
+    "label": "browser-mobile-webkit-retry",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "9ff6deed0f9f597ea3cea70dc490f8b978882797",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-mobile-webkit-retry.log.gz",
+    "metadata": "browser-mobile-webkit-retry.json"
+  },
+  {
+    "label": "browser-related-pwa-layout",
+    "rc": 2,
+    "expected_rc": 2,
+    "head": "4252741d626c27bf661900c07347493b403e210b",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-related-pwa-layout.log.gz",
+    "metadata": "browser-related-pwa-layout.json"
+  },
+  {
+    "label": "browser-ux-chromium",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4eda905871962a5fc0c8de277d08dbfe884ab9b8",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-ux-chromium.log.gz",
+    "metadata": "browser-ux-chromium.json"
+  },
+  {
+    "label": "browser-ux-webkit",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4eda905871962a5fc0c8de277d08dbfe884ab9b8",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-ux-webkit.log.gz",
+    "metadata": "browser-ux-webkit.json"
+  },
+  {
+    "label": "browser-finalknife-chromium-install-desktop",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-finalknife-chromium-install-desktop.log.gz",
+    "metadata": "browser-finalknife-chromium-install-desktop.json"
+  },
+  {
+    "label": "browser-finalknife-chromium-install-dismiss",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-finalknife-chromium-install-dismiss.log.gz",
+    "metadata": "browser-finalknife-chromium-install-dismiss.json"
+  },
+  {
+    "label": "browser-finalknife-chromium-install-close",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-finalknife-chromium-install-close.log.gz",
+    "metadata": "browser-finalknife-chromium-install-close.json"
+  },
+  {
+    "label": "browser-finalknife-chromium-install-controls-nowrap",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-finalknife-chromium-install-controls-nowrap.log.gz",
+    "metadata": "browser-finalknife-chromium-install-controls-nowrap.json"
+  },
+  {
+    "label": "browser-finalknife-chromium-update-state",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-finalknife-chromium-update-state.log.gz",
+    "metadata": "browser-finalknife-chromium-update-state.json"
+  },
+  {
+    "label": "browser-finalknife-chromium-update-controller",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-finalknife-chromium-update-controller.log.gz",
+    "metadata": "browser-finalknife-chromium-update-controller.json"
+  },
+  {
+    "label": "browser-finalknife-chromium-update-missing",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-finalknife-chromium-update-missing.log.gz",
+    "metadata": "browser-finalknife-chromium-update-missing.json"
+  },
+  {
+    "label": "browser-finalknife-chromium-update-blocked",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-finalknife-chromium-update-blocked.log.gz",
+    "metadata": "browser-finalknife-chromium-update-blocked.json"
+  },
+  {
+    "label": "browser-finalknife-chromium-input-native",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-finalknife-chromium-input-native.log.gz",
+    "metadata": "browser-finalknife-chromium-input-native.json"
+  },
+  {
+    "label": "browser-finalknife-chromium-login-legacy",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-finalknife-chromium-login-legacy.log.gz",
+    "metadata": "browser-finalknife-chromium-login-legacy.json"
+  },
+  {
+    "label": "browser-finalknife-chromium-login-newplat",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-finalknife-chromium-login-newplat.log.gz",
+    "metadata": "browser-finalknife-chromium-login-newplat.json"
+  },
+  {
+    "label": "browser-finalknife-webkit-install-desktop",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-finalknife-webkit-install-desktop.log.gz",
+    "metadata": "browser-finalknife-webkit-install-desktop.json"
+  },
+  {
+    "label": "browser-finalknife-webkit-install-dismiss",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-finalknife-webkit-install-dismiss.log.gz",
+    "metadata": "browser-finalknife-webkit-install-dismiss.json"
+  },
+  {
+    "label": "browser-finalknife-webkit-install-close",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-finalknife-webkit-install-close.log.gz",
+    "metadata": "browser-finalknife-webkit-install-close.json"
+  },
+  {
+    "label": "browser-finalknife-webkit-install-controls-nowrap",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-finalknife-webkit-install-controls-nowrap.log.gz",
+    "metadata": "browser-finalknife-webkit-install-controls-nowrap.json"
+  },
+  {
+    "label": "browser-finalknife-webkit-update-state",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-finalknife-webkit-update-state.log.gz",
+    "metadata": "browser-finalknife-webkit-update-state.json"
+  },
+  {
+    "label": "browser-finalknife-webkit-update-controller",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-finalknife-webkit-update-controller.log.gz",
+    "metadata": "browser-finalknife-webkit-update-controller.json"
+  },
+  {
+    "label": "browser-finalknife-webkit-update-missing",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-finalknife-webkit-update-missing.log.gz",
+    "metadata": "browser-finalknife-webkit-update-missing.json"
+  },
+  {
+    "label": "browser-finalknife-webkit-update-blocked",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-finalknife-webkit-update-blocked.log.gz",
+    "metadata": "browser-finalknife-webkit-update-blocked.json"
+  },
+  {
+    "label": "browser-finalknife-webkit-input-native",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-finalknife-webkit-input-native.log.gz",
+    "metadata": "browser-finalknife-webkit-input-native.json"
+  },
+  {
+    "label": "browser-finalknife-webkit-login-legacy",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-finalknife-webkit-login-legacy.log.gz",
+    "metadata": "browser-finalknife-webkit-login-legacy.json"
+  },
+  {
+    "label": "browser-finalknife-webkit-login-newplat",
+    "rc": 1,
+    "expected_rc": 1,
+    "head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+    "role": "expected_mutation_or_baseline_or_initial_failure",
+    "log": "browser-finalknife-webkit-login-newplat.log.gz",
+    "metadata": "browser-finalknife-webkit-login-newplat.json"
+  }
+]

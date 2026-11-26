@@ -1,0 +1,16 @@
+{
+  "uid": 1001,
+  "go_path": "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go",
+  "go_version": "go version go1.22.2 linux/amd64",
+  "node": "v22.23.1",
+  "playwright": "1.56.1",
+  "webkit_wrapper": "/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+  "webkit_wrapper_sha256": "010d4f4c3dc650ffb39aceb784e3cb494366b88960eaf2cf80a7e26b5de8dfbd",
+  "webkit_binary_path": "/home/dev/.cache/ms-playwright/webkit-2359/minibrowser-wpe/bin/MiniBrowser",
+  "webkit_binary_sha256": "7c71efed38fb0d916f5edb7db9a98cdf218642dd8dce02375730eb9ad5510751",
+  "browser_versions": {
+    "chromium": "141.0.7390.37",
+    "webkit": "26.6"
+  },
+  "actual_engine_receipts": "browser-ux-postknife-*.log.gz"
+}

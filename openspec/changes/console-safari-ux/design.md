@@ -1,0 +1,9 @@
+# 设计与边界
+
+安装指引关闭仅存本origin无敏感localStorage标记；访问受限时本页仍能关闭。桌面默认无帮助，beforeinstallprompt按钮保持原能力；iOS/iPadOS非standalone可显示帮助。
+
+PWA按钮监听installing/waiting的statechange与controllerchange；每次点击重新取waiting，缺失时隐藏并提示用户先保存后刷新。保留原确认、版本握手与全窗口安全准入，拒绝、超时和异常显式反馈，不引入自动skipWaiting、不缓存登录态。临时状态提示采用role=status；激活重载保持每session版本一次。
+
+输入兼容只规范CSS：font继承、明确行高、appearance:none、min-width:0与overflow-x:hidden，保留42px最小和140px最大、垂直滚动与MOBILE-2字体/权限。WPE未见现场白条则报告具名边界，不伪称重现。
+
+登录文案改两个真实handler输出；fixture增两种登录输出模式，测试不复制页面。既有PWA布局套件显式构造帮助与更新共存场景，保留全部业务断言；新套件注册Chromium/WebKit两腿。

@@ -1,0 +1,48 @@
+{
+  "base": "4eda905871962a5fc0c8de277d08dbfe884ab9b8",
+  "tested_head": "4dc9db7bca6f6d74eb1eeb14c3d8669fb40badf3",
+  "files": {
+    "internal/m8/console_login.go": {
+      "sha256": "9a6f640957388762fa24fa0f3fbb23259a05fde39b9b691a8ea0dae86aaa6b02",
+      "blob": "f4de1e54c671757a046d57194c92fe2aec253090"
+    },
+    "internal/m8/console_login_newplat.go": {
+      "sha256": "12db6f1da5f76832c9e1550d09d534f484652a3a28f87917c79ea9d23477173b",
+      "blob": "b895e44ef8e9dbc3075b70c56dc962fa7643f595"
+    },
+    "internal/m8/console_pwa.go": {
+      "sha256": "0577b4e992296baadd44e08a8db380d256c1f30c2ab2f2c0e49617750405abd7",
+      "blob": "267bb5d87a0995018b581d8d70b2393d8457fcd9"
+    },
+    "internal/m8/pwa-assets/client.js": {
+      "sha256": "b6fed0d8d4dd421a990e0905870247d19b4ae4fdaa75bd21a704660ef72c2898",
+      "blob": "11ba091cad2ecc35b9377d5775e76ae0221bf18f"
+    },
+    "tools/run-browser-regressions.py": {
+      "sha256": "f1bc2b5bf0b4c8b04b23be4cd9bc0acf44a3dca1fbb4499a758e00a8e97a6374",
+      "blob": "3d2e728ac940e91755151cbc86c2320e1cb3cadc"
+    },
+    "view-service/console-hosted-page-fixture/main.go": {
+      "sha256": "cd422d8e7109a0d79a34ac5cc2576b7cfca11b135bc607f6ecd799bc80f8c984",
+      "blob": "60b7b5a09b71d073cc04508ebd230293be0ea331"
+    },
+    "view-service/console-mobile-regression.js": {
+      "sha256": "c18ae1cbbe11d40089260b04cda9812ede3a8e3b732f9094497bcad51b77f61a",
+      "blob": "89bcfb9209158b5738d81768b81d42ece7fcf96a"
+    },
+    "view-service/console-pwa-layout-regression.js": {
+      "sha256": "6df1824c4353d8cff43634226154506fdc9104ae70e734f2850e8c11d639c8d5",
+      "blob": "97b369e3ff9d0785e380482c38e6f19f5190f36b"
+    },
+    "view-service/console-safari-ux-regression.js": {
+      "sha256": "45baecfb5ea05ca156d8128c08db0f1241966f0e21446554fe907e78e4d6ae5d",
+      "blob": "717d9ed10db03190153af46a079e614efc39caf2"
+    },
+    "view-service/renderer-canary-sse.html": {
+      "sha256": "02ae8a59f99df1733772d6784c640a62f4ccd962582f18306bb31a52eefe2e79",
+      "blob": "ae4a3add802fd9f2166106e70ab3b34cdd471e6f"
+    }
+  },
+  "helper_version_runtime_unchanged": true,
+  "md_render_source_unchanged": true
+}

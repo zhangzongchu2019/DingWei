@@ -1,0 +1,234 @@
+[
+  {
+    "engine": "chromium",
+    "knife": "install-desktop",
+    "rc": 1,
+    "red": [
+      "FAIL SU1 desktop Safari must not show mobile installation help desktop install help must stay hidden without beforeinstallprompt"
+    ],
+    "effective": true,
+    "log": "browser-finalknife-chromium-install-desktop.log"
+  },
+  {
+    "engine": "chromium",
+    "knife": "install-dismiss",
+    "rc": 1,
+    "red": [
+      "FAIL SU1 mobile help closes and remembers across reload dismissed help must stay hidden after reload"
+    ],
+    "effective": true,
+    "log": "browser-finalknife-chromium-install-dismiss.log"
+  },
+  {
+    "engine": "chromium",
+    "knife": "install-close",
+    "rc": 1,
+    "red": [
+      "FAIL SU1 mobile help closes and remembers across reload close must hide installation help immediately",
+      "FAIL SU1 mobile help install and update remain hittable together coexisting update must not block close",
+      "FAIL SU1 denied storage does not break close denied storage still closes help"
+    ],
+    "effective": true,
+    "log": "browser-finalknife-chromium-install-close.log"
+  },
+  {
+    "engine": "chromium",
+    "knife": "install-controls-nowrap",
+    "rc": 1,
+    "red": [
+      "FAIL SU1 mobile help install and update remain hittable together mobile help/install/update center must remain inside viewport: {\"id\":\"pwaUpdate\",\"x\":397.234375,\"y\":27,\"inside\":false,\"hit\":false}"
+    ],
+    "effective": true,
+    "log": "browser-finalknife-chromium-install-controls-nowrap.log"
+  },
+  {
+    "engine": "chromium",
+    "knife": "update-state",
+    "rc": 1,
+    "red": [
+      "FAIL SU2 waiting activated hides stale update button waiting disappearing via activated must hide update button",
+      "FAIL SU2 waiting redundant hides stale update button waiting disappearing via redundant must hide update button"
+    ],
+    "effective": true,
+    "log": "browser-finalknife-chromium-update-state.log"
+  },
+  {
+    "engine": "chromium",
+    "knife": "update-controller",
+    "rc": 1,
+    "red": [
+      "FAIL SU2 controllerchange hides stale update button controllerchange must hide update button"
+    ],
+    "effective": true,
+    "log": "browser-finalknife-chromium-update-controller.log"
+  },
+  {
+    "engine": "chromium",
+    "knife": "update-missing",
+    "rc": 1,
+    "red": [
+      "FAIL SU2 missing waiting prompts and refreshes only on consent missing waiting must prompt instead of silently returning"
+    ],
+    "effective": true,
+    "log": "browser-finalknife-chromium-update-missing.log"
+  },
+  {
+    "engine": "chromium",
+    "knife": "update-blocked",
+    "rc": 1,
+    "red": [
+      "FAIL SU2 blocked safety gives visible reason and retains draft safety rejection must state a reason"
+    ],
+    "effective": true,
+    "log": "browser-finalknife-chromium-update-blocked.log"
+  },
+  {
+    "engine": "chromium",
+    "knife": "input-native",
+    "rc": 1,
+    "red": [
+      "FAIL SU3 themed input is usable 1440 light textarea must inherit themed font rather than platform native font",
+      "FAIL SU3 themed input is usable 1440 dark textarea must inherit themed font rather than platform native font",
+      "FAIL SU3 themed input is usable 393 light textarea must inherit themed font rather than platform native font",
+      "FAIL SU3 themed input is usable 393 dark textarea must inherit themed font rather than platform native font"
+    ],
+    "effective": true,
+    "log": "browser-finalknife-chromium-input-native.log"
+  },
+  {
+    "engine": "chromium",
+    "knife": "login-legacy",
+    "rc": 1,
+    "red": [
+      "FAIL SU4 legacy login gives correct bot destination login must say UnifiedRobot and never Agent conversation"
+    ],
+    "effective": true,
+    "log": "browser-finalknife-chromium-login-legacy.log"
+  },
+  {
+    "engine": "chromium",
+    "knife": "login-newplat",
+    "rc": 1,
+    "red": [
+      "FAIL SU4 newplat login gives correct bot destination login must say UnifiedRobot and never Agent conversation"
+    ],
+    "effective": true,
+    "log": "browser-finalknife-chromium-login-newplat.log"
+  },
+  {
+    "engine": "webkit",
+    "knife": "install-desktop",
+    "rc": 1,
+    "red": [
+      "FAIL SU1 desktop Safari must not show mobile installation help desktop install help must stay hidden without beforeinstallprompt"
+    ],
+    "effective": true,
+    "log": "browser-finalknife-webkit-install-desktop.log"
+  },
+  {
+    "engine": "webkit",
+    "knife": "install-dismiss",
+    "rc": 1,
+    "red": [
+      "FAIL SU1 mobile help closes and remembers across reload dismissed help must stay hidden after reload"
+    ],
+    "effective": true,
+    "log": "browser-finalknife-webkit-install-dismiss.log"
+  },
+  {
+    "engine": "webkit",
+    "knife": "install-close",
+    "rc": 1,
+    "red": [
+      "FAIL SU1 mobile help closes and remembers across reload close must hide installation help immediately",
+      "FAIL SU1 mobile help install and update remain hittable together coexisting update must not block close",
+      "FAIL SU1 denied storage does not break close denied storage still closes help"
+    ],
+    "effective": true,
+    "log": "browser-finalknife-webkit-install-close.log"
+  },
+  {
+    "engine": "webkit",
+    "knife": "install-controls-nowrap",
+    "rc": 1,
+    "red": [
+      "FAIL SU1 mobile help install and update remain hittable together mobile help/install/update center must remain inside viewport: {\"id\":\"pwaUpdate\",\"x\":397.234375,\"y\":27,\"inside\":false,\"hit\":false}"
+    ],
+    "effective": true,
+    "log": "browser-finalknife-webkit-install-controls-nowrap.log"
+  },
+  {
+    "engine": "webkit",
+    "knife": "update-state",
+    "rc": 1,
+    "red": [
+      "FAIL SU2 waiting activated hides stale update button waiting disappearing via activated must hide update button",
+      "FAIL SU2 waiting redundant hides stale update button waiting disappearing via redundant must hide update button"
+    ],
+    "effective": true,
+    "log": "browser-finalknife-webkit-update-state.log"
+  },
+  {
+    "engine": "webkit",
+    "knife": "update-controller",
+    "rc": 1,
+    "red": [
+      "FAIL SU2 controllerchange hides stale update button controllerchange must hide update button"
+    ],
+    "effective": true,
+    "log": "browser-finalknife-webkit-update-controller.log"
+  },
+  {
+    "engine": "webkit",
+    "knife": "update-missing",
+    "rc": 1,
+    "red": [
+      "FAIL SU2 missing waiting prompts and refreshes only on consent missing waiting must prompt instead of silently returning"
+    ],
+    "effective": true,
+    "log": "browser-finalknife-webkit-update-missing.log"
+  },
+  {
+    "engine": "webkit",
+    "knife": "update-blocked",
+    "rc": 1,
+    "red": [
+      "FAIL SU2 blocked safety gives visible reason and retains draft safety rejection must state a reason"
+    ],
+    "effective": true,
+    "log": "browser-finalknife-webkit-update-blocked.log"
+  },
+  {
+    "engine": "webkit",
+    "knife": "input-native",
+    "rc": 1,
+    "red": [
+      "FAIL SU3 themed input is usable 1440 light textarea must inherit themed font rather than platform native font",
+      "FAIL SU3 themed input is usable 1440 dark textarea must inherit themed font rather than platform native font",
+      "FAIL SU3 themed input is usable 393 light textarea must inherit themed font rather than platform native font",
+      "FAIL SU3 themed input is usable 393 dark textarea must inherit themed font rather than platform native font"
+    ],
+    "effective": true,
+    "log": "browser-finalknife-webkit-input-native.log"
+  },
+  {
+    "engine": "webkit",
+    "knife": "login-legacy",
+    "rc": 1,
+    "red": [
+      "FAIL SU4 legacy login gives correct bot destination login must say UnifiedRobot and never Agent conversation"
+    ],
+    "effective": true,
+    "log": "browser-finalknife-webkit-login-legacy.log"
+  },
+  {
+    "engine": "webkit",
+    "knife": "login-newplat",
+    "rc": 1,
+    "red": [
+      "FAIL SU4 newplat login gives correct bot destination login must say UnifiedRobot and never Agent conversation"
+    ],
+    "effective": true,
+    "log": "browser-finalknife-webkit-login-newplat.log"
+  }
+]

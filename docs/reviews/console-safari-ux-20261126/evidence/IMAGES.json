@@ -1,0 +1,73 @@
+{
+  "owner_screenshot_metadata_only": {
+    "filename": "owner-safari.jpg",
+    "width": 1822,
+    "height": 1079,
+    "bytes": 425448,
+    "sha256": "bea60338f70ab06d0bd97bcb5f0b21f40a0520dc6cbed3021c08b4a06a10cfaf",
+    "stored_in_git": false,
+    "reason": "现网聊天与登录码只保留私有原件"
+  },
+  "synthetic_viewport_pngs": [
+    {
+      "file": "screenshots/before-readonly-1440-short-embedded.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "a2667dcb2141cea26d23502b8d542a644c2e2d5a515bdb1ff9904d8d6f32c6c1"
+    },
+    {
+      "file": "screenshots/before-active-1440-short-embedded.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "596b6df7c31d2a6d574c9d7e75b42c021f628e9df785d2dbf44bbb5606933f5f"
+    },
+    {
+      "file": "screenshots/after-chromium-chromium-1440-dark.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "e1d1a788c931f9d5722a021a8be98d2ef9427472ac2f39ce15f6688b9a0d2b94"
+    },
+    {
+      "file": "screenshots/after-chromium-chromium-1440-light.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "17a95089cb872af13a1f1c6f250d79c48e5e3010050b4ae79acf2a43f7924ec9"
+    },
+    {
+      "file": "screenshots/after-chromium-chromium-393-dark.png",
+      "width": 1179,
+      "height": 2700,
+      "sha256": "325919022f3546722397a84c18b26cb499c06c4050eac5f82ae9b21621488cfb"
+    },
+    {
+      "file": "screenshots/after-chromium-chromium-393-light.png",
+      "width": 1179,
+      "height": 2700,
+      "sha256": "715c50639f3bfd156e686dbe078e05a1b6f94ff95b56b04ea5c488485d72ee89"
+    },
+    {
+      "file": "screenshots/after-webkit-webkit-1440-dark.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "4c4fa4d8e35bc92fd5c41fc0538841b2a21188f742ed67adcd182052c288bbe9"
+    },
+    {
+      "file": "screenshots/after-webkit-webkit-1440-light.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "ae59edf0abee2eebc9bd63b82666f1f4dcea35fedc3feb3c88ff8e8cf0d45113"
+    },
+    {
+      "file": "screenshots/after-webkit-webkit-393-dark.png",
+      "width": 1179,
+      "height": 2700,
+      "sha256": "93dadcfd9dc32590cf831224eb9b94dbe607f219b558f43ccb3cc13eb4442405"
+    },
+    {
+      "file": "screenshots/after-webkit-webkit-393-light.png",
+      "width": 1179,
+      "height": 2700,
+      "sha256": "adc3634af171006873b6e285502d7455932d1f93e0e403a78be2309aa5a207ad"
+    }
+  ]
+}

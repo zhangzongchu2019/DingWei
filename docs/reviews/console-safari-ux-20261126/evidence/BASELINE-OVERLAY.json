@@ -1,0 +1,12 @@
+{
+  "base": "4eda905871962a5fc0c8de277d08dbfe884ab9b8",
+  "only_test_overlays": [
+    " M view-service/console-hosted-page-fixture/main.go",
+    "?? view-service/console-safari-ux-regression.js"
+  ],
+  "product_diff": [],
+  "test_overlay_hashes": {
+    "view-service/console-hosted-page-fixture/main.go": "cd422d8e7109a0d79a34ac5cc2576b7cfca11b135bc607f6ecd799bc80f8c984",
+    "view-service/console-safari-ux-regression.js": "58067a688e177bc92a24f07038343470cccfb7e30198e4ad9854a79cd3dbd6a5"
+  }
+}

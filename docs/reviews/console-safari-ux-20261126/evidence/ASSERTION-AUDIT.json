@@ -1,0 +1,14 @@
+[
+  {
+    "file": "view-service/console-mobile-regression.js",
+    "assert_lines_before": 79,
+    "assert_lines_after": 79,
+    "assert_lines_byte_identical": true
+  },
+  {
+    "file": "view-service/console-pwa-layout-regression.js",
+    "assert_lines_before": 8,
+    "assert_lines_after": 8,
+    "assert_lines_byte_identical": true
+  }
+]
