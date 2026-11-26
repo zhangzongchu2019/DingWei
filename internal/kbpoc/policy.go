@@ -102,7 +102,7 @@ func canonicalGitPath(p string) bool {
 }
 func forbiddenSegment(s string) bool {
 	s = strings.ToLower(s)
-	if strings.HasPrefix(s, ".env") || strings.EqualFold(s, ForbiddenRecoveryFile) {
+	if strings.HasPrefix(s, ".") || strings.EqualFold(s, ForbiddenRecoveryFile) {
 		return true
 	}
 	switch s {
