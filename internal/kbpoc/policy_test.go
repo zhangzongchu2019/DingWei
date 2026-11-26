@@ -68,7 +68,7 @@ func TestGitModes(t *testing.T) {
 	}
 }
 func TestSensitivePathsBeforeEvidence(t *testing.T) {
-	for _, p := range []string{"docs/.env.secret.md", "docs/reviews/secrets/REPORT.md", "openspec/.git/config.md", "docs/reviews/credentials/MANIFEST.json", "docs/reviews/.dingwei/README.md", "docs/SESSION_RECOVERY_CURRENT.md", "docs/token.md", "openspec/cache/spec.md"} {
+	for _, p := range []string{"docs/.env.secret.md", "openspec/.aws/README.md", "openspec/.kube/README.md", "openspec/.config/README.md", "docs/design/.claude/README.md", "docs/design/.codex/README.md", "docs/reviews/secrets/REPORT.md", "openspec/.git/config.md", "docs/reviews/credentials/MANIFEST.json", "docs/reviews/.dingwei/README.md", "docs/SESSION_RECOVERY_CURRENT.md", "docs/token.md", "openspec/cache/spec.md"} {
 		if ok, _ := CheckPath(RefMain, p, ModeFile); ok {
 			t.Fatalf("sensitive path admitted: %s", p)
 		}
