@@ -7,8 +7,8 @@
 ## What Changes
 
 - 新增开工对齐文档与 K1～K4 人日/验收/变异/依赖清单。
-- 新增 internal/kbpoc 纯路径候选准入、四ref与排除常量、接口草案，不改现有 datad、Console、helper 或版本。
-- 新增路径正式负测和七把 Go overlay 撤修刀；完整 K1 reader/内容gate/代际仍保持待做，K2～K4不在本次骨架实现范围。
+- 新增 internal/kbpoc 路径候选准入、四ref与排除常量、固定源reader、强Meta/锚/内容与完整代际，不改现有 datad、Console、helper 或版本。
+- 新增路径正式负测和七把 Go overlay 撤修刀；续做完整 K1 reader/内容gate/代际；独立复核仍待组长另派，K2～K4不在本次骨架实现范围。
 
 ## Capabilities
 
@@ -26,7 +26,7 @@
 
 ## Impact
 
-只新增代码/测试/工具/文档，不修改既有文件、包或 go.mod，不启用服务，不安装外部依赖。完整K1未来只在临时目录/本机Git克隆运行，生产与helper接入另授权。r67集成令到立即暂停本单。
+只新增代码/测试/工具/文档，不修改既有文件、包或 go.mod，不启用服务，不安装外部依赖。完整K1只在临时目录/本机Git克隆运行，生产与helper接入另授权。r67集成令到立即暂停本单。
 
 ## 待确认假设
 
@@ -35,4 +35,4 @@
 
 ## 待 PM 决策
 
-D-K1-01：是否增加 main/preprod 的 docs/runbooks Markdown路径。建议组长明确后加入，当前只按冻结根 runbooks 范围；不扩大 tasks ref。其余原 PM-KB-01～05 沿用冻结设计，不提前启用生产配置。
+D-K1-01已裁定：main/preprod增加docs/runbooks Markdown；tasks仍只根runbooks，rulings不扩。其余原 PM-KB-01～05 沿用冻结设计，不提前启用生产配置。

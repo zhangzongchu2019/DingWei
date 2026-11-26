@@ -1,6 +1,6 @@
 ## Purpose
 
-本变更把知识库隔离原型从旧主线的设计假设改为已对齐的新主线里程碑与可编译路径骨架，目的是在不改既有包、不接生产和不引新依赖的前提下固定采集候选边界。涉及新的 kbpoc 包、测试与设计记录，不影响 datad、Console、helper、外部网关和文件服务。
+本变更把知识库隔离原型从旧主线的设计假设改为已对齐的新主线里程碑与完整K1沙箱采集，目的是在不改既有包、不接生产和不引新依赖的前提下固定采集候选边界。涉及新的 kbpoc 包、测试与设计记录，不影响 datad、Console、helper、外部网关和文件服务。
 
 ## ADDED Requirements
 
@@ -22,14 +22,14 @@ gate MUST 在正文读取前拒任意深度raw、凭据/登录态/禁读恢复�
 - **WHEN** REPORT位于raw/secrets/登录态目录，或mode为symlink/gitlink，或路径穿越/非规范
 - **THEN** 路径在无I/O的gate即拒；分别撤raw/敏感路径/mode/规范化守卫，对应正式负测红，恢复绿
 
-### Requirement: KBK-003 新包与隔离接口草案
+### Requirement: KBK-003 新包与隔离读取实现
 
-本次骨架 MUST 仅新增，不改既有包、依赖或版本。只提供Snapshot/TreeEntry、LocalGitReader/ContentGate/GenerationBuilder草案；MUST NOT 注册HTTP、helper、Console或datad采集。后续reader MUST 只读显式隔离克隆、固定完整commit与有界blob，禁止网络/checkout/hooks/真实HOME/在线IPC。
+本次骨架 MUST 仅新增，不改既有包、依赖或版本。通过Snapshot/TreeEntry、LocalGitReader/ContentGate/GenerationBuilder实现隔离读取与发布；MUST NOT 注册HTTP、helper、Console或datad采集。后续reader MUST 只读显式隔离克隆、固定完整commit与有界blob，禁止网络/checkout/hooks/真实HOME/在线IPC。
 
 #### Scenario: 检查接线与已有文件
 
 - **WHEN** 对基线检查diff和新包依赖
-- **THEN** 既有文件修改删除为0，只有新包和文档/测试/工具，没有服务注册、索引实现或外部组件
+- **THEN** 既有文件修改删除为0，只有新包和文档/测试/工具，没有服务注册或外部组件，索引只在私有沙箱
 
 ### Requirement: KBK-004 对齐里程碑与r67优先
 
@@ -40,11 +40,22 @@ gate MUST 在正文读取前拒任意深度raw、凭据/登录态/禁读恢复�
 - **WHEN** 审阅开工交付或发生r67抢占
 - **THEN** 骨架已做与完整K1未做清晰分列，r67先行，未部署未触现网，不冒称整期完成
 
-### Requirement: KBK-005 后续完整K1的原子代际与内容门
+### Requirement: KBK-005 完整K1的原子代际与内容门
 
-完整K1 MUST 对每ref在tip或policy变化后重建完整新代；Meta/锚/内容/限额缺失或失败 MUST 阻止发布，旧代保留suspect，不混commit或空覆盖。内存/时间/文件/块与总量 MUST 有界，超限不静默截断。本要求尚未实现，本次任务保持未勾。
+完整K1 MUST 对每ref在tip或policy变化后重建完整新代；Meta/锚/内容/限额缺失或失败 MUST 阻止发布，旧代保留suspect，不混commit或空覆盖。内存/时间/文件/块与总量 MUST 有界，超限不静默截断。独立复核MUST单列，不得用自测代替。发布后目录fsync报错MUST对账CURRENT，不冒称一定未提交；进程kill不等于断电证明。
 
 #### Scenario: 新代失败或准入被撤
 
-- **WHEN** 未来K1注入内容秘密、缺Meta、deploy锚、重建失败或超限
+- **WHEN** K1注入内容秘密、缺Meta、deploy锚、重建失败或超限
 - **THEN** 新代不可见、原代和引用可复算；分别撤内容/Meta/deploy/原子发布保护必红，恢复绿后方可判完整K1
+
+
+#### Scenario: 批准的runbooks别名与可信Meta
+
+- **WHEN** main/preprod读取docs/runbooks，或tasks/rulings试图沿用该别名，或真实文档缺可信owner/Meta
+- **THEN** 仅前两获准ref为路径候选；其它ref拒别名，缺Meta在正文读取前拒且不伪造public/owner
+
+#### Scenario: 资源限额与真实崩溃
+
+- **WHEN** 分块/序列化达到预算，或子进程在发布前被SIGKILL
+- **THEN** 有界终止、不静默截断、不暴露半代；原代suspect且重启可恢复；保存实际子进程PID与终止读数

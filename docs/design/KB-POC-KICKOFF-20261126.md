@@ -103,3 +103,12 @@ internal/kbpoc/
 ## 7. 本次交付与后续边界
 
 本次已交的是§2对齐、§5里程碑与§4现有6文件（代码3、测试2、README1）的骨架；现有guard测试/七刀只证明路径准入，不证明内容gate、授权、审计、代际或Git沙箱已实现。验收读数与证据入口见 `docs/reviews/kb-poc-kickoff-20261126/REPORT.md`，未实现任务在新OpenSpec change保持未勾。零依赖、旧包零差异、无版本改动；不对现网知识库能力作成功声明。
+
+
+## 8. K1 续做状态（2026-11-26，覆盖此前开工时态）
+
+组长已核收 fc567f50 并授权 T-06～08；D-K1-01 已明确批准 main/preprod 的 docs/runbooks Markdown，tasks 仅根 runbooks，rulings 不扩。上文“未实现/待定”仅描述开工历史，不再作为当前实现状态。
+
+本次实现本地固定源 reader、强 Meta/锚/内容门、UTF-8 分块、完整代际及原子发布；详细实现契约和复跑入口见 tools/kb-poc/README.md，证据见 docs/reviews/kb-poc-k1-complete-20261126/REPORT.md。K1 用合成可信映射演示完整链路；真实四ref只读清单没有真实 owner 授权，不据此生成索引。K2 查询/授权/审计、K3 UI/召回、K4 整包及生产接线均未做。独立复核单列未勾，不能以自测代替。
+
+预算落实为文件/正文/块/树/存储/命令截止限额；512MiB 为索引存储上限，非进程 RSS 硬限制。正常路径测时/RSS单列，不宣称覆盖极限负载。失败保留suspect针对发布前失败；CURRENT rename 后fsync错误可能已有完整新代可见，需读指针对账，未证明真实断电持久性。
