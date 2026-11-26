@@ -1,0 +1,88 @@
+{
+  "packages": [
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/changeflow",
+      "action": "pass",
+      "elapsed": 0.04
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/coordinatereview",
+      "action": "pass",
+      "elapsed": 4.499
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/specconfirm",
+      "action": "pass",
+      "elapsed": 0.004
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/specread",
+      "action": "pass",
+      "elapsed": 0.1
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/taskdispatch",
+      "action": "pass",
+      "elapsed": 37.792
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/store",
+      "action": "pass",
+      "elapsed": 120.419
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "action": "pass",
+      "elapsed": 252.403
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/version",
+      "action": "pass",
+      "elapsed": 2.067
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "action": "pass",
+      "elapsed": 429.473
+    }
+  ],
+  "passed_tests": 3203,
+  "skipped_tests": 42,
+  "failed_tests": 0,
+  "top_level": {
+    "pass": 1784,
+    "skip": 24
+  },
+  "per_package": {
+    "github.com/zhangzongchu2019/dingwei/internal/changeflow": {
+      "pass": 56
+    },
+    "github.com/zhangzongchu2019/dingwei/internal/coordinatereview": {
+      "pass": 24
+    },
+    "github.com/zhangzongchu2019/dingwei/internal/specconfirm": {
+      "pass": 51
+    },
+    "github.com/zhangzongchu2019/dingwei/internal/specread": {
+      "pass": 105
+    },
+    "github.com/zhangzongchu2019/dingwei/internal/taskdispatch": {
+      "pass": 54
+    },
+    "github.com/zhangzongchu2019/dingwei/internal/store": {
+      "pass": 731,
+      "skip": 5
+    },
+    "github.com/zhangzongchu2019/dingwei/cmd/workpulse": {
+      "pass": 326,
+      "skip": 8
+    },
+    "github.com/zhangzongchu2019/dingwei/internal/version": {
+      "pass": 7
+    },
+    "github.com/zhangzongchu2019/dingwei/internal/m8": {
+      "pass": 1849,
+      "skip": 29
+    }
+  }
+}

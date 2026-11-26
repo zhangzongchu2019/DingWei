@@ -1,0 +1,33 @@
+{
+  "profiles": [
+    {
+      "actual": 1368,
+      "actual_SH_DRIVER": "claude",
+      "expected": 1368,
+      "files": 100,
+      "groups": [
+        1356,
+        12
+      ],
+      "profile": "claude",
+      "rc": 0
+    },
+    {
+      "actual": 1368,
+      "actual_SH_DRIVER": "codex",
+      "expected": 1368,
+      "files": 100,
+      "groups": [
+        1356,
+        12
+      ],
+      "profile": "codex",
+      "rc": 0
+    }
+  ],
+  "python_cases": 313,
+  "python_files": 27,
+  "shell_files": 2,
+  "inventory100": true,
+  "build_tests_ok": true
+}

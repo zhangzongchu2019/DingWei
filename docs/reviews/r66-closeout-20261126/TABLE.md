@@ -1,6 +1,6 @@
 # r66逐条清账
 
-A结项复核：docs/reviews/r66-closeout-review-20261126/REPORT.md @ 37908bed4504c49f5932633ea3629fe3e4d0d4f4；只读PASS不代替业务验收。
+A结项复核：docs/reviews/r66-closeout-review-20261126/REPORT.md @ 37908bed4504c49f5932633ea3629fe3e4d0d4f4 ；只读PASS不代替业务验收。
 
 171条已勾仅保持原实现/设计/自测层次；逐条原文、状态与可取证据在TASK-AUDIT.json。旧19项与r65主干任务原文逐条比较；本轮源码范围仅Safari修复，没有提供其余真实窗口/提供方缺口的新证据。混合任务仍有未完成部分时整体不勾。
 
