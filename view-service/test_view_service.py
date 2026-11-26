@@ -165,6 +165,18 @@ class ProductionRendererTest(unittest.TestCase):
         call, _ = self._events_call("/events", {"Last-Event-ID": "ab12cd-9\r\nX: y"})
         self.assertEqual(call.kwargs.get("headers"), {})
 
+    def test_events_named_heartbeat_skips_active_cost_projection(self):
+        lines = (b": ping\n", b"event: heartbeat\n", b"data: {}\n", b"\n")
+        subject = {"agent_id": "synthetic", "full_name": "zzc-tester-2642"}
+        with mock.patch.object(vs, "COST_ACCOUNTING_MODE", "active"), \
+             mock.patch.object(vs._Handler, "_mux_subject", return_value=subject), \
+             mock.patch.object(vs, "_cost_projection") as projection, \
+             mock.patch.object(vs._Handler, "_track_cost") as legacy:
+            _, written = self._events_call("/events", lines=lines)
+        self.assertEqual(written, b"".join(lines), "heartbeat must pass View before unsequenced cost guard")
+        projection.assert_not_called()
+        legacy.assert_not_called()
+
     def test_events_relays_id_and_event_lines_verbatim(self):
         lines = (b"id: ab12-1\n", b'data: {"kind":"assistant_text","text":"a"}\n', b"\n",
                  b"event: replay_gap\n", b'data: {"reason":"overflow","epoch":"ab12"}\n', b"\n")
