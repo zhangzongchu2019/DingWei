@@ -1,0 +1,28 @@
+{
+  "engine": "chromium",
+  "browserVersion": "141.0.7390.37",
+  "baseline": false,
+  "mutation": "after",
+  "replacements": 1,
+  "quick": true,
+  "results": [
+    {
+      "name": "half-open",
+      "pass": false,
+      "error": "replacement must carry contiguous after cursor",
+      "elapsed_ms": 447,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685440844
+        },
+        {
+          "n": 2,
+          "after": null,
+          "at": 1795685441184
+        }
+      ]
+    }
+  ]
+}

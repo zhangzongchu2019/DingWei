@@ -1,0 +1,28 @@
+{
+  "engine": "chromium",
+  "browserVersion": "141.0.7390.37",
+  "baseline": true,
+  "mutation": "",
+  "replacements": 0,
+  "quick": false,
+  "results": [
+    {
+      "name": "half-open",
+      "pass": false,
+      "error": "half-open missing output must recover without onerror",
+      "elapsed_ms": 100451,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685386093
+        },
+        {
+          "n": 2,
+          "after": null,
+          "at": 1795685486452
+        }
+      ]
+    }
+  ]
+}

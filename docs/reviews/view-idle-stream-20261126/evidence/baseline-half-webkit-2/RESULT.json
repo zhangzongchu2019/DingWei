@@ -1,0 +1,28 @@
+{
+  "engine": "webkit",
+  "browserVersion": "26.6",
+  "baseline": true,
+  "mutation": "",
+  "replacements": 0,
+  "quick": false,
+  "results": [
+    {
+      "name": "half-open",
+      "pass": false,
+      "error": "half-open missing output must recover without onerror",
+      "elapsed_ms": 102375,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685387257
+        },
+        {
+          "n": 2,
+          "after": null,
+          "at": 1795685489468
+        }
+      ]
+    }
+  ]
+}

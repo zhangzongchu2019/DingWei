@@ -1,10 +1,12 @@
 # Tasks
 
 - [x] T-01 核r66源锚、Hub心跳/View转发/nginx仓库配置与renderer恢复链路。
-- [ ] T-02 实现命名心跳与客户端活性核，保持after/去重/告警边界。
-- [ ] T-03 双引擎实闲置、半开、生命周期/发送守卫与撤修；完整build-tests与m8整包。
+- [x] T-02 实现命名心跳与客户端活性核，保持after/去重/告警边界。
+- [x] T-03 双引擎实闲置、半开、生命周期/发送守卫与撤修；完整build-tests与m8整包。
 - [ ] T-04 Git交件、独立复核与macOS现场确认；部署另授权。
 
 ## 交接记录
 
 2026-11-26 coder56solzzc，基22887ead7f0a0ebe3721e6e5204291bb8bf94a6e：源码确认30秒注释ping不进JS、客户端无活性守卫；正在实现和做合成网络复现。未触现网，不并r66。
+
+2026-11-26T10:33:48.163481+00:00 coder56solzzc：产品a93fefa9c＋控制帧补门eeeb1a4ac，测试源6885d03f29dc617dc9e5f16867d171028798c3c8；完整helper、m8 PG strict与不选格72套浏览器完成，双引擎墙钟及撤修原文见docs/reviews/view-idle-stream-20261126/REPORT.md。T-04仍待独立复核及原macOS现场；nginx本机无二进制只静态核验。不部署、不并r66、不归档。

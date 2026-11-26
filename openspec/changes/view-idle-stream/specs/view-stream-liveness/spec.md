@@ -9,8 +9,12 @@ Hub MUST 每30秒发送不含业务id的命名heartbeat并flush，View MUST 原�
 ### Requirement: VSL-002 半开恢复
 renderer MUST 在90秒无任何可监听帧后主动关闭旧连接，以既有退避及after游标补收，保留去重和replay_gap边界。
 #### Scenario: 代理丢帧但不断TCP
-- **WHEN** 后续业务已到Hub但旧流不再转发任何帧
+- **WHEN** 后续业务已到Hub且仍在可补收范围内，但旧流不再转发任何帧
 - **THEN** 无需onerror即可建立新流并显示遗漏正文一次，已有正文保留。
+
+#### Scenario: 超出保留范围
+- **WHEN** 服务端回报overflow或epoch_changed
+- **THEN** 保留既有完整性提示，不宣称ring外历史全部恢复，不重投输入。
 
 ### Requirement: VSL-003 触发点与生命周期
 renderer MUST 在可见、focus及发送前后复核活性，关闭清理定时器并隔离旧代回调；managed mux不得建立旁路EventSource。

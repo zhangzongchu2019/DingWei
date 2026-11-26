@@ -1,0 +1,232 @@
+{
+  "engine": "chromium",
+  "browserVersion": "141.0.7390.37",
+  "baseline": false,
+  "mutation": "",
+  "replacements": 0,
+  "quick": false,
+  "results": [
+    {
+      "name": "natural-idle",
+      "pass": true,
+      "elapsed_ms": 180232,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685383731
+        }
+      ],
+      "posts": 1,
+      "wire": {
+        "errors": 0,
+        "hb": 6,
+        "open": 1
+      }
+    },
+    {
+      "name": "half-open",
+      "pass": true,
+      "elapsed_ms": 92077,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685564075
+        },
+        {
+          "n": 2,
+          "after": "ab12-1",
+          "at": 1795685656069
+        }
+      ],
+      "posts": 1,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 2
+      }
+    },
+    {
+      "name": "heartbeat",
+      "pass": true,
+      "elapsed_ms": 356,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685656262
+        }
+      ],
+      "posts": 0,
+      "wire": {
+        "errors": 0,
+        "hb": 1,
+        "open": 1
+      }
+    },
+    {
+      "name": "focus",
+      "pass": true,
+      "elapsed_ms": 1106,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685656715
+        },
+        {
+          "n": 2,
+          "after": "ab12-1",
+          "at": 1795685657765
+        }
+      ],
+      "posts": 0,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 2
+      }
+    },
+    {
+      "name": "visibility",
+      "pass": true,
+      "elapsed_ms": 1107,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685657936
+        },
+        {
+          "n": 2,
+          "after": "ab12-1",
+          "at": 1795685658981
+        }
+      ],
+      "posts": 0,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 2
+      }
+    },
+    {
+      "name": "send-before",
+      "pass": true,
+      "elapsed_ms": 205,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685659155
+        }
+      ],
+      "posts": 1,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 1
+      }
+    },
+    {
+      "name": "send-after",
+      "pass": true,
+      "elapsed_ms": 207,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685659473
+        }
+      ],
+      "posts": 1,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 1
+      }
+    },
+    {
+      "name": "generation",
+      "pass": true,
+      "elapsed_ms": 104,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685659807
+        },
+        {
+          "n": 2,
+          "after": "ab12-1",
+          "at": 1795685659848
+        }
+      ],
+      "posts": 0,
+      "wire": {
+        "errors": 0,
+        "hb": 1,
+        "open": 1
+      }
+    },
+    {
+      "name": "dedup",
+      "pass": true,
+      "elapsed_ms": 435,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685660014
+        },
+        {
+          "n": 2,
+          "after": "ab12-1",
+          "at": 1795685660052
+        }
+      ],
+      "posts": 0,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 2
+      }
+    },
+    {
+      "name": "managed",
+      "pass": true,
+      "elapsed_ms": 158,
+      "requests": [],
+      "posts": 0,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 0
+      }
+    },
+    {
+      "name": "lifecycle",
+      "pass": true,
+      "elapsed_ms": 132,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685660814
+        },
+        {
+          "n": 2,
+          "after": "ab12-1",
+          "at": 1795685660854
+        }
+      ],
+      "posts": 0,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 2
+      }
+    }
+  ]
+}

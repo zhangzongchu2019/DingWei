@@ -1,0 +1,23 @@
+{
+  "engine": "chromium",
+  "browserVersion": "141.0.7390.37",
+  "baseline": false,
+  "mutation": "visibility",
+  "replacements": 1,
+  "quick": true,
+  "results": [
+    {
+      "name": "visibility",
+      "pass": false,
+      "error": "visibility stale stream must reconnect",
+      "elapsed_ms": 8167,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795687444627
+        }
+      ]
+    }
+  ]
+}
