@@ -12,3 +12,5 @@
 2026-11-26T10:33:48.163481+00:00 coder56solzzc：产品a93fefa9c＋控制帧补门eeeb1a4ac，测试源6885d03f29dc617dc9e5f16867d171028798c3c8；完整helper、m8 PG strict与不选格72套浏览器完成，双引擎墙钟及撤修原文见docs/reviews/view-idle-stream-20261126/REPORT.md。T-04仍待独立复核及原macOS现场；nginx本机无二进制只静态核验。不部署、不并r66、不归档。
 
 2026-11-26 coder56solzzc：按组长补充，只追加原机macOS/Safari精确版本及与本机WebKit差异到报告/context；未改产品或测试，不新增实跑或现场PASS，T-04继续未勾。
+
+- [x] T-05 按prodops转交事实补H2前端/H1上游、状态轮询存活与双引擎墙钟/撤修；74套全量与helper门完成（测试源1a490d3ee9a400eb491d9bcdcab26cfc3a9c589f）。产品仍为6885原字节，现场Mac与nginx运行时不代验。

@@ -7,3 +7,5 @@
 本机Linux Chromium141/WebKit26.6，非macOS15.7.7现场；本机无nginx运行态，仓库配置和X-Accel-Buffering:no静态核验不等于线上配置核验。普通闲置基线未复现，而可控半开基线能复现并通过重载恢复。报告区分这两类结论，部署和macOS现场验证另授权。
 
 2026-11-26 现场版本补记：组长转龙光星（sumcue9b.lgx）实机为macOS 15.7.7（24G720）、Safari 26.5.2（20624.2.5.18.7）；本机Linux Playwright WebKit 26.6与之接近但不是同一构建/系统。用于本单及r66输入框半格后续对照，不新增现场PASS或实跑读数。
+
+2026-11-26 HTTP2增量：组长转prodops只读nginx/H2事实与日志边界已写REPORT末节。仅测试与文档追加；产品不变。WebKit TLS依赖通过用户目录解包Ubuntu glib-networking 2.80.0并注册私有GIO模块补齐；私有NODE_PATH包装器允许PW_WEBKIT_EXECUTABLE选择该启动器，不更改共享安装，脚本与包SHA见evidence/http2。H2前端模拟而非nginx实跑，现场Safari与生产断点仍待复测；全量74套/双引擎和helper门见1a490d3ee9a400eb491d9bcdcab26cfc3a9c589f对应证据。

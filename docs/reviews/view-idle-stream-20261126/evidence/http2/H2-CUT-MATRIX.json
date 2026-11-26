@@ -1,0 +1,74 @@
+[
+  {
+    "engine": "chromium",
+    "mutation": "watchdog",
+    "case": "half-open",
+    "rc": 1,
+    "head": "1a490d3ee9a400eb491d9bcdcab26cfc3a9c589f",
+    "browser_version": "141.0.7390.37",
+    "replacements": 1,
+    "red": [
+      "half-open missing output must recover without onerror"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "mutation": "heartbeat",
+    "case": "heartbeat",
+    "rc": 1,
+    "head": "1a490d3ee9a400eb491d9bcdcab26cfc3a9c589f",
+    "browser_version": "141.0.7390.37",
+    "replacements": 1,
+    "red": [
+      "named heartbeat refreshes transport age"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "mutation": "after",
+    "case": "half-open",
+    "rc": 1,
+    "head": "1a490d3ee9a400eb491d9bcdcab26cfc3a9c589f",
+    "browser_version": "141.0.7390.37",
+    "replacements": 1,
+    "red": [
+      "replacement must carry contiguous after cursor"
+    ]
+  },
+  {
+    "engine": "webkit",
+    "mutation": "watchdog",
+    "case": "half-open",
+    "rc": 1,
+    "head": "1a490d3ee9a400eb491d9bcdcab26cfc3a9c589f",
+    "browser_version": "26.6",
+    "replacements": 1,
+    "red": [
+      "half-open missing output must recover without onerror"
+    ]
+  },
+  {
+    "engine": "webkit",
+    "mutation": "heartbeat",
+    "case": "heartbeat",
+    "rc": 1,
+    "head": "1a490d3ee9a400eb491d9bcdcab26cfc3a9c589f",
+    "browser_version": "26.6",
+    "replacements": 1,
+    "red": [
+      "named heartbeat refreshes transport age"
+    ]
+  },
+  {
+    "engine": "webkit",
+    "mutation": "after",
+    "case": "half-open",
+    "rc": 1,
+    "head": "1a490d3ee9a400eb491d9bcdcab26cfc3a9c589f",
+    "browser_version": "26.6",
+    "replacements": 1,
+    "red": [
+      "replacement must carry contiguous after cursor"
+    ]
+  }
+]

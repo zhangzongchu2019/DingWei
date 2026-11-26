@@ -1,0 +1,91 @@
+{
+  "engine": "webkit",
+  "browserVersion": "26.6",
+  "baseline": false,
+  "mutation": "",
+  "replacements": 0,
+  "quick": true,
+  "http2": true,
+  "results": [
+    {
+      "name": "half-open",
+      "pass": false,
+      "error": "page.goto: TLS support is not available\nCall log:\n  - navigating to \"https://127.0.0.1:40775/renderer\", waiting until \"domcontentloaded\"\n",
+      "elapsed_ms": 21,
+      "requests": [],
+      "h2_requests": []
+    },
+    {
+      "name": "heartbeat",
+      "pass": false,
+      "error": "page.goto: TLS support is not available\nCall log:\n  - navigating to \"https://127.0.0.1:38561/renderer\", waiting until \"domcontentloaded\"\n",
+      "elapsed_ms": 12,
+      "requests": [],
+      "h2_requests": []
+    },
+    {
+      "name": "focus",
+      "pass": false,
+      "error": "page.goto: TLS support is not available\nCall log:\n  - navigating to \"https://127.0.0.1:39449/renderer\", waiting until \"domcontentloaded\"\n",
+      "elapsed_ms": 12,
+      "requests": [],
+      "h2_requests": []
+    },
+    {
+      "name": "visibility",
+      "pass": false,
+      "error": "page.goto: TLS support is not available\nCall log:\n  - navigating to \"https://127.0.0.1:38611/renderer\", waiting until \"domcontentloaded\"\n",
+      "elapsed_ms": 10,
+      "requests": [],
+      "h2_requests": []
+    },
+    {
+      "name": "send-before",
+      "pass": false,
+      "error": "page.goto: TLS support is not available\nCall log:\n  - navigating to \"https://127.0.0.1:43883/renderer\", waiting until \"domcontentloaded\"\n",
+      "elapsed_ms": 12,
+      "requests": [],
+      "h2_requests": []
+    },
+    {
+      "name": "send-after",
+      "pass": false,
+      "error": "page.goto: TLS support is not available\nCall log:\n  - navigating to \"https://127.0.0.1:38599/renderer\", waiting until \"domcontentloaded\"\n",
+      "elapsed_ms": 10,
+      "requests": [],
+      "h2_requests": []
+    },
+    {
+      "name": "generation",
+      "pass": false,
+      "error": "page.goto: TLS support is not available\nCall log:\n  - navigating to \"https://127.0.0.1:44295/renderer\", waiting until \"domcontentloaded\"\n",
+      "elapsed_ms": 9,
+      "requests": [],
+      "h2_requests": []
+    },
+    {
+      "name": "dedup",
+      "pass": false,
+      "error": "page.goto: TLS support is not available\nCall log:\n  - navigating to \"https://127.0.0.1:44863/renderer\", waiting until \"domcontentloaded\"\n",
+      "elapsed_ms": 10,
+      "requests": [],
+      "h2_requests": []
+    },
+    {
+      "name": "managed",
+      "pass": false,
+      "error": "page.goto: TLS support is not available\nCall log:\n  - navigating to \"https://127.0.0.1:46555/renderer?console_mux=1&iframe_instance=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", waiting until \"domcontentloaded\"\n",
+      "elapsed_ms": 11,
+      "requests": [],
+      "h2_requests": []
+    },
+    {
+      "name": "lifecycle",
+      "pass": false,
+      "error": "page.goto: TLS support is not available\nCall log:\n  - navigating to \"https://127.0.0.1:36419/renderer\", waiting until \"domcontentloaded\"\n",
+      "elapsed_ms": 10,
+      "requests": [],
+      "h2_requests": []
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "label": "h2-quick-webkit",
+  "command": [
+    "node",
+    "view-service/renderer-idle-stream-regression.js",
+    "--http2",
+    "--quick",
+    "--evidence=/tmp/view-idle-gates/h2-quick-webkit"
+  ],
+  "cwd": "/tmp/wt-coder-view-idle-stream-20261126",
+  "uid": 1001,
+  "start_utc": "2026-11-26T10:41:26.505877+00:00",
+  "env": {
+    "PATH": "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin:/tmp/coder-0232-locked-venv/bin:/usr/local/bin:/usr/bin:/bin",
+    "HOME": "/tmp/view-idle-gates/h2-quick-webkit-home",
+    "TMPDIR": "/tmp",
+    "GOCACHE": "/home/dev/.cache/go-build",
+    "GOMODCACHE": "/home/dev/go/pkg/mod",
+    "GOPATH": "/home/dev/go",
+    "GOTOOLCHAIN": "local",
+    "HUB_TEST_PG_STRICT": "1",
+    "HUB_TEST_PG_SKIP_OK": "0",
+    "GOMAXPROCS": "2",
+    "OPENSPEC_TELEMETRY": "0",
+    "LANG": "C.UTF-8",
+    "NODE_PATH": "/tmp/pwa-review-gates/chromium/node_modules",
+    "PLAYWRIGHT_BROWSERS_PATH": "/home/dev/.cache/ms-playwright",
+    "TZ": "UTC",
+    "DW_DESKTOP_INTEGRATION_PYTHON": "/tmp/coder-0232-locked-venv/bin/python3",
+    "PYTHONPATH": "/tmp/wt-coder-view-idle-stream-20261126/tools/sessionhelper",
+    "PW_WEBKIT_EXECUTABLE": "/tmp/coder-mobile2-followup-20261122/webkit266-run.sh"
+  },
+  "head": "44c83190897dcba9334b219f4f326625e17297ad",
+  "rc": 0,
+  "end_utc": "2026-11-26T10:41:34.676189+00:00",
+  "elapsed_s": 8.170356035232544
+}
