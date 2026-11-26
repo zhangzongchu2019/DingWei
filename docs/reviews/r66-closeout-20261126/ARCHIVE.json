@@ -1,0 +1,7 @@
+{
+  "eligible": [],
+  "executed": [],
+  "archive_cli_calls": [],
+  "reason": "20变更均至少一条未勾；按runbook不调用archive、不生成新的主spec/Purpose占位。",
+  "base": "71f8a18d6995c379d067ac8d7468a7eb901ecd4c"
+}

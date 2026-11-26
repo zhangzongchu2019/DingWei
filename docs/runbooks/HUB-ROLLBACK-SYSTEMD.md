@@ -8,3 +8,6 @@
 4. 再按执行单启动精确旧件并读回进程/exe/version、active/ready、两入口路由、账本及B隔离、会话/巡检；reset成功不等于旧件启动/业务恢复。异常即按获批边界STOP/上报，保留完整失败与重试链。
 
 此次结项只改文档，不执行上述任何系统命令，不触现网。
+
+
+回退/恢复旧release导致MainPID变化后，下一轮切换仍须按 [发布单S1进程钉值规则](HUB-RELEASE-ORDER.template.md) 重取所有进程基准，核OPENING_HUB_PID、manifest与配对预检，并附相对冻结候选完整diff。reset-failed只清systemd失败态，不恢复旧PID、不自动授权下一轮切换，不得用停前PID或放宽守卫顶替读回。r66的422876→738946（仍旧r65）与切后747123（新r66）是三个不同基准。

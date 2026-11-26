@@ -12,3 +12,8 @@
 2026-11-26 coder56solzzc：产品末提交9ff6deed0、测试末提交4dc9db7bc；完整构建门与m8整包PG strict rc0，双引擎22把有效撤修均业务红，新增16格/原MOBILE-2 38格正向全绿，PWA真实SW/贴底/布局通过。完成门与文档写回，待组长独立复核及原macOS白条复测，不部署、不归档。
 
 2026-11-26 coder56solzzc，S-R66-INTEGRATION：冻结件 ce614f66a4ac70d865e9063da8ab919b41553134 已快进并入；独立版本提交 22887ead7f0a0ebe3721e6e5204291bb8bf94a6e 恢复 root／Go／随版 helper 同号 0.2.3.48，未处理复核 O-1／O-3。官方 Go 1.22.2 build.sh（含完整 run-build-tests）及 m8、cmd/workpulse、version 整包通过；迁移文件零差异。门原文与制品摘要见 docs/reviews/r66-integration-20261126/REPORT.md。T-04 保持未勾：组长已核候选复核 PASS，但 macOS Safari 第3项仍待现场复测，预发／现网另授权。下一步交独立集成复核，不部署、不归档。
+
+
+## S-R66-CLOSEOUT 交接
+
+2026-11-26 coder56solzzc；发布SOURCE 22887ead7f0a0ebe3721e6e5204291bb8bf94a6e、结项基 71f8a18d6995c379d067ac8d7468a7eb901ecd4c。完成：本变更原已勾任务逐条核对并保持原完成层次，可取证据见 docs/reviews/r66-closeout-20261126/TABLE.md；本次A运维复核 37908bed4504c49f5932633ea3629fe3e4d0d4f4 通过。阻塞/未完成：T-04交审/独立复核及r66运维切换已完成；macOS Safari安装提示、更新按钮、输入框三项现场实测未做，不能以WPE或SWITCH_PASS替代。 下一步：组长/业主/独立QA按原缺口另排，未获新增业务验收不改勾、不归档；不执行方案甲第4～7步。

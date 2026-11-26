@@ -21,3 +21,21 @@
 正式执行单须包含 [Hub回退systemd检查](HUB-ROLLBACK-SYSTEMD.md)。r65预发已暴露启动限频使旧件恢复被拒的问题；在授权回退范围内先保留失败现场、核旧件/配置/业务隔离，再对精确Hub unit执行 `systemctl reset-failed <已批准的Hub unit>` 并读回，最后按获批回退单启动旧件。不执行全局reset，不改限频策略，不把清状态当恢复成功。
 
 工具链O-1独立依据：docs/reviews/r65-review-20261125/REVIEW.md @ 5d3e3ffb49c7a28dea6d59ecd61b91cfe60d15a3；官方linux/amd64 go1.22.2二进制SHA256＝`0c400948a291e457233182eb257d63ce42d2adc1f66f2c871a4c4f4032d744f4`。跨平台须另取获批官方发布及对应哈希，不把此平台哈希硬套其它架构。
+
+
+## 预发开场：先只读核拟用 Console 入口（R66-O1）
+
+在停服务、切件、重置一次性密码或浏览器登录之前，先只读核**获批浏览器实际将使用的通道**：域名/Host/SNI、端口、TLS校验结果、`/console/login` HTTP状态及登录页标识；按计划核静态client资源状态与源SHA。记录UTC、通道和响应认证类型，不记密码、OTP、Cookie或Authorization值。`/console`及受保护API未登录返回401是正常授权边界，不得一律改为200。
+
+若计划要求免登录入口200，却被nginx Basic层挡成401，开场门即STOP；不得以直连Hub200冒充拟用nginx浏览器通道已通，也不得自动改BasicAuth/来源白名单、重置密码、扩大GO或静默跳过浏览器格。另获批准的访问方案或具名waiver必须进入执行单。r66 U1即使临时变更/reload返回0，回环HTTPS `/console/login` 仍401；证据不区分继承配置与reload时序，R66-O1根因仍未定。U2直连资源200和WAIVED-TO-PROD不等于原访问故障已修复。只读先核可避免切完才发现该前置不满足。
+
+证据：工蜂 `0806dc83218609301faf48f8a91a5c1d1ed3b891:docs/reviews/prodops-r66-staging-a-20261126/u1/RESULT-U1.md`，同提交 `u2/RESULT-U2.md`；本段不授予访问策略、密码或现网变更权限。
+
+## S1恢复旧 Hub 后：重取全部进程钉值并交完整运行件diff
+
+- 在获批S1停旧件/一致备份/重启**旧release**后，重新只读取该unit实际MainPID、NRestarts、exe/version/current以及UTC；重新核仍应不变的View PID和依赖进程。不得沿用停前PID，也不得把旧Hub重启后的PID误填为尚未启动的新release PID。
+- 逐项核控制器 `OPENING_HUB_PID` 等所有进程钉值、manifest.old_hub_pid与相关读取基准；只在获准范围内同步常量，配对preflight的CONTROLLER_SHA一并更新。保持旧件身份、门限、锁和回执保护，不删除进程守卫或清除旧STOP现场来迁就失配。若需新base或重新GO按获批规则走。
+- **交运行件时附相对冻结候选的完整逐行diff**（不能只给上轮运行件到本轮的增量），两侧完整SHA、实际运行件SHA、配对预检SHA和命令/rc；逐项解释LOCK_REQUEST_ID/GO绑定、进程常量和其余变化。门控仍由独立复核放行，不能仅凭“只填常量”自判。
+- 核运行件、预检与manifest三者同一版本，再采/刷新fresh snapshot和manifest；时效按实际captured_utc计算，不能用文件名或旧预检日志顶替。本步骤与正式二键opening输入、完整manifest严格区分，不混传。
+
+r66实证：旧r65 PID422876 经S1变为738946，候选若仍钉422876即不自洽；获准运行件只改LOCK_REQUEST_ID及OPENING_HUB_PID两行，preflight只同步CONTROLLER_SHA，切后新r66 PID才是747123。完整diff在同一冻结提交 `docs/reviews/prodops-r66-prod-20261126/raw/controller-full.diff`、`raw/preflight-full.diff`，详见 `HOLD-DIFF.md`。本段只补发布单检查，不执行重启或修改运行件。
