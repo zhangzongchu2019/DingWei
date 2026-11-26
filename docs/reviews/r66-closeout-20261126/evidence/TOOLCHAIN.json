@@ -1,0 +1,8 @@
+{
+  "go_readlink": "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go",
+  "go_sha256": "0c400948a291e457233182eb257d63ce42d2adc1f66f2c871a4c4f4032d744f4",
+  "go_version": "go version go1.22.2 linux/amd64",
+  "gate_source": "d92a34378caf82762073586d1455027e5d94d1ef",
+  "uid": 1001,
+  "norm": "isolated HOME, stripped inherited SH_/DINGWEI_, lock venv, short TMPDIR, TZ=UTC, PG strict1/skip_ok0"
+}

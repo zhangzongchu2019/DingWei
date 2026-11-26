@@ -25,7 +25,7 @@
 
 ## 预发开场：先只读核拟用 Console 入口（R66-O1）
 
-在停服务、切件、重置一次性密码或浏览器登录之前，先只读核**获批浏览器实际将使用的通道**：域名/Host/SNI、端口、TLS校验结果、`/console/login` HTTP状态及登录页标识；按计划核静态client资源状态与源SHA。记录UTC、通道和响应认证类型，不记密码、OTP、Cookie或Authorization值。`/console`及受保护API未登录返回401是正常授权边界，不得一律改为200。
+在停服务、切件、重置一次性密码或浏览器登录之前，先只读核**获批浏览器实际将使用的通道**：域名/Host/SNI、端口、TLS校验结果、`/console/login` HTTP状态及登录页标识；开场按当前旧release核静态client状态/源SHA，候选文件则离线核新源SHA；切后再核新资源，不能在旧件仍运行时要求HTTP正文已等于新件。记录UTC、通道和响应认证类型，不记密码、OTP、Cookie或Authorization值。`/console`及受保护API未登录返回401是正常授权边界，不得一律改为200。
 
 若计划要求免登录入口200，却被nginx Basic层挡成401，开场门即STOP；不得以直连Hub200冒充拟用nginx浏览器通道已通，也不得自动改BasicAuth/来源白名单、重置密码、扩大GO或静默跳过浏览器格。另获批准的访问方案或具名waiver必须进入执行单。r66 U1即使临时变更/reload返回0，回环HTTPS `/console/login` 仍401；证据不区分继承配置与reload时序，R66-O1根因仍未定。U2直连资源200和WAIVED-TO-PROD不等于原访问故障已修复。只读先核可避免切完才发现该前置不满足。
 
