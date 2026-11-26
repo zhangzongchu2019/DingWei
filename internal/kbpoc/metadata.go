@@ -268,9 +268,12 @@ func makeChunks(enterprise string, s Snapshot, p, text string, max int) ([]Chunk
 	headings := []string{}
 	buf := ""
 	fenced := false
-	flush := func() {
+	flush := func() error {
 		if buf == "" {
-			return
+			return nil
+		}
+		if len(chunks) >= DefaultBudget().MaxChunks {
+			return ErrLimit
 		}
 		sum := sha256.Sum256([]byte(buf))
 		digest := hex.EncodeToString(sum[:])
@@ -279,6 +282,7 @@ func makeChunks(enterprise string, s Snapshot, p, text string, max int) ([]Chunk
 		id := sha256.Sum256(key)
 		chunks = append(chunks, Chunk{ID: hex.EncodeToString(id[:]), Ordinal: ordinal, Headings: append([]string(nil), headings...), Text: buf, SHA256: digest})
 		buf = ""
+		return nil
 	}
 	for _, line := range strings.SplitAfter(text, "\n") {
 		trim := strings.TrimSpace(line)
@@ -291,7 +295,9 @@ func makeChunks(enterprise string, s Snapshot, p, text string, max int) ([]Chunk
 				n++
 			}
 			if n <= 6 && n < len(line) && line[n] == ' ' {
-				flush()
+				if err := flush(); err != nil {
+					return nil, err
+				}
 				if n <= len(headings) {
 					headings = headings[:n-1]
 				}
@@ -305,7 +311,9 @@ func makeChunks(enterprise string, s Snapshot, p, text string, max int) ([]Chunk
 		for len(line) > 0 {
 			space := max - len(buf)
 			if space == 0 {
-				flush()
+				if err := flush(); err != nil {
+					return nil, err
+				}
 				space = max
 			}
 			n := len(line)
@@ -316,17 +324,23 @@ func makeChunks(enterprise string, s Snapshot, p, text string, max int) ([]Chunk
 				}
 			}
 			if n == 0 {
-				flush()
+				if err := flush(); err != nil {
+					return nil, err
+				}
 				continue
 			}
 			buf += line[:n]
 			line = line[n:]
 			if len(buf) == max {
-				flush()
+				if err := flush(); err != nil {
+					return nil, err
+				}
 			}
 		}
 	}
-	flush()
+	if err := flush(); err != nil {
+		return nil, err
+	}
 	if len(chunks) == 0 {
 		return nil, ErrAdmission
 	}

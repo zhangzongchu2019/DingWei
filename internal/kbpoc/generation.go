@@ -280,7 +280,7 @@ func (b *Builder) RebuildLocal(parent context.Context, s Snapshot, reader LocalG
 	if e != nil || again != s {
 		return ErrSource
 	}
-	raw, e := json.Marshal(gen)
+	raw, e := marshalGeneration(gen, b.budget.MaxStoreBytes)
 	if e != nil || int64(len(raw)) > b.budget.MaxStoreBytes {
 		return ErrLimit
 	}
@@ -412,4 +412,43 @@ func (b *Builder) LoadCurrent(ref string) (Generation, string, error) {
 		}
 	}
 	return gen, current.State, nil
+}
+
+// Marshal one bounded document at a time, never allocate the complete escaped
+// JSON before enforcing the store limit. A source file is at most 2 MiB and
+// makeChunks enforces a 20,000-chunk ceiling during construction.
+func marshalGeneration(gen Generation, limit int64) ([]byte, error) {
+	out := &cappedBuffer{limit: int(limit)}
+	head, err := json.Marshal(struct {
+		Enterprise string    `json:"enterprise"`
+		Snapshot   Snapshot  `json:"snapshot"`
+		IndexedAt  time.Time `json:"indexed_at"`
+	}{gen.Enterprise, gen.Snapshot, gen.IndexedAt})
+	if err != nil {
+		return nil, ErrSource
+	}
+	write := func(p []byte) error { _, err := out.Write(p); return err }
+	if write(head[:len(head)-1]) != nil || write([]byte(`,"documents":[`)) != nil {
+		return nil, ErrLimit
+	}
+	for i, doc := range gen.Documents {
+		if i > 0 && write([]byte(",")) != nil {
+			return nil, ErrLimit
+		}
+		raw, err := json.Marshal(doc)
+		if err != nil {
+			return nil, ErrSource
+		}
+		if write(raw) != nil {
+			return nil, ErrLimit
+		}
+	}
+	stats, err := json.Marshal(gen.Stats)
+	if err != nil {
+		return nil, ErrSource
+	}
+	if write([]byte(`],"stats":`)) != nil || write(stats) != nil || write([]byte("}")) != nil {
+		return nil, ErrLimit
+	}
+	return out.Bytes(), nil
 }
