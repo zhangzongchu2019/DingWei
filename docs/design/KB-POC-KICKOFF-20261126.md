@@ -40,7 +40,7 @@
 三件降档精确为 **REPORT.md / README.md / MANIFEST.json**；其它大小写、后缀（REVIEW.md、DESIGN.md、REPORT.txt、压缩 MANIFEST）、同名目录不等价。MANIFEST 以后只抽获准结构摘要，不追读 raw 引用、不抓外链正文。
 
 - 在任何 blob 正文读取前检查完整 ref、规范相对 Git path 与普通文件 mode（100644/100755）；120000 symlink、160000 gitlink、目录均拒，拒绝路径穿越、反斜线、控制字节和非规范路径，不能 clean 后再按放宽后的路径准入。
-- raw 在任意深度拒（v1 对大小写也保守拒）。`.env*`、`.git`、`.ssh`、`.dingwei`、secrets/credentials/tokens/cookies/login-state/session-context、禁读恢复文件、缓存/构建目录、明确凭据文件名拒；其它日志、图片、压缩、二进制等因获准格式白名单拒绝。这是纯排除的保守初值，不声称各初值已另获业主逐条确认；任何放宽先报组长。
+- raw 在任意深度拒（v1 对大小写也保守拒）。所有隐藏路径段（含 `.env*`、`.git`、`.ssh`、`.dingwei`、`.aws`、`.kube`、`.config`、`.claude`、`.codex`）、secrets/credentials/tokens/cookies/login-state/session-context、禁读恢复文件、缓存/构建目录、明确凭据文件名拒；其它日志、图片、压缩、二进制等因获准格式白名单拒绝。这是纯排除的保守初值，不声称各初值已另获业主逐条确认；任何放宽先报组长。
 - JSON/YAML/其它文本文档不因“不是二进制”自动放行；只有降档 MANIFEST.json 是当前非 Markdown 例外。内容/元数据/链接/密级审查还没实现，因此 `CheckPath=true` **只代表候选可有界读**，绝不代表可入索引或可返回用户。
 - 路径拒收只携 `rule_id/category/policy_version` 三个闭集字段；不回显正文、原路径、命中串 hash、偏移或长度。今后的机判不能确定也拒收，不把本函数当“无秘密”的证明。
 - `FullRefRebuildPolicy=full-ref-on-tip-change` 是接口契约草案，**当前没有 watcher/rebuilder**。后续任一 tip 或策略版本变化都完整重建一个 ref，旧代保留 suspect，新代完整校验后原子发布；失败不空覆盖，不混 commit。
