@@ -1,0 +1,77 @@
+{
+  "utc": "2026-11-26T13:45:56.539612+00:00",
+  "base": "bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+  "base_tree": "c8b4f2a0fe58518409bf6fa5a328daf046e09509",
+  "design": "2e8f6561bd3c2950f9b60b98a488de970a4fc421",
+  "prestudy": "c37a01d9a9a8ac1203925b26d9b404873d64b284",
+  "datad_diff_from_old_design": "",
+  "specread_diff_from_old_design": "",
+  "refs": {
+    "main": {
+      "commit": "bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+      "tree": "c8b4f2a0fe58518409bf6fa5a328daf046e09509",
+      "tree_path_count": 29574,
+      "root_runbooks_paths": 128,
+      "docs_runbooks_paths": 23,
+      "review_basenames": {
+        "RESULT.json": 198,
+        "REPORT.md": 176,
+        "S006-load.json": 150,
+        "S006-process.log": 149,
+        "S006-shutdown.json": 149,
+        "SHA256SUMS": 105,
+        "RESOURCES.txt": 96,
+        "RESULTS.json": 94,
+        "VERIFY.py": 72,
+        "MANIFEST.json": 68,
+        "canonical.json": 61,
+        "canonical.log": 45,
+        "result.json": 41,
+        "SOURCE.json": 39,
+        "vet.json": 37
+      }
+    },
+    "preprod": {
+      "commit": "49c1257dc0b5109b9d60452bee3c9336c83f7b93",
+      "tree": "5e31e4b1574be95ebeb0e003c1e9ff6e70210bd1",
+      "tree_path_count": 1204,
+      "root_runbooks_paths": 56,
+      "docs_runbooks_paths": 0,
+      "review_basenames": {}
+    },
+    "review/opus50tc2k/rulings": {
+      "commit": "785b38ba2eeefbfe804af967324017e52bb86ba8",
+      "tree": "6ad0ed4270610da864a03cc533a6c8472da08435",
+      "tree_path_count": 2368,
+      "root_runbooks_paths": 128,
+      "docs_runbooks_paths": 5,
+      "review_basenames": {
+        "MANIFEST.json": 27,
+        "REPORT.md": 19,
+        "RESULTS.json": 11,
+        "WITHDRAWAL.json": 11,
+        "PROVENANCE.json": 8,
+        "REVIEW.md": 7,
+        "helper-root.log": 7,
+        "SOURCE-PINS.json": 6,
+        "helper-cwd.log": 6,
+        "canonical.log": 6,
+        ".gitattributes": 6,
+        "a5-gap.log": 5,
+        "RESULT.json": 4,
+        "withdrawals.json": 4,
+        "combined.log": 4
+      }
+    },
+    "tasks/v0.1-B": {
+      "commit": "fb20373efbdc5fcd6659f42204975a9e9dadc65d",
+      "tree": "e005797aec8f991509b0870df701057e16f90171",
+      "tree_path_count": 8437,
+      "root_runbooks_paths": 7606,
+      "docs_runbooks_paths": 0,
+      "review_basenames": {}
+    }
+  },
+  "note": "Git tree/path metadata only; no raw/secret/forbidden blob bodies read; path counts are not approved-document or body-byte counts",
+  "tree_parser": "git ls-tree -r -z --name-only; NUL-separated raw path bytes, no quoting ambiguity"
+}
