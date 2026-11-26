@@ -24,6 +24,8 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 SUITES = (
+    ("console_safari_ux_chromium", "node", ROOT / "view-service/console-safari-ux-regression.js"),
+    ("console_safari_ux_webkit", "node", ROOT / "view-service/console-safari-ux-regression.js"),
     ("renderer_history_gap", "node", ROOT / "view-service/renderer-history-gap-regression.js"),
     ("renderer_initial_history", "node", ROOT / "view-service/renderer-initial-history-regression.js"),
     ("renderer_composer_bottom", "node", ROOT / "view-service/renderer-composer-bottom-regression.js"),
@@ -94,6 +96,7 @@ SUITES = (
     ("renderer_failure_dock", "node", ROOT / "view-service/renderer-failure-dock-regression.js"),
 )
 SUITE_ARGS = {
+    "console_safari_ux_webkit": ("--webkit",),
     "console_pwa_chromium": ("--chromium",),
     "console_pwa_webkit": ("--webkit",),
     "console_pwa_real_chromium": ("--chromium",),

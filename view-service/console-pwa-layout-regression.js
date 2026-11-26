@@ -41,7 +41,8 @@ const server = http.createServer((req,res) => {
         page.on('pageerror',error=>console.error(`PAGE_ERROR ${variant} ${error.message}`));
         await page.goto(`http://127.0.0.1:${server.address().port}/console/`);
         await page.waitForTimeout(1700);
-        await page.waitForFunction(()=>!document.getElementById('pwaInstallHelp').hidden);
+        // Force the help/update coexistence fixture; desktop help is now intentionally hidden by default.
+        await page.evaluate(()=>document.getElementById('pwaInstallHelp').hidden=false);
         await page.evaluate(()=>{const f=document.createElement('iframe');f.id='layout-renderer-frame';f.title='Agent view: layout.zzc';f.src='/view/layout.zzc';f.style.cssText='display:block;width:100%;height:100%;border:0';document.getElementById('panes').append(f);document.getElementById('pwaInstall').hidden=false;document.getElementById('pwaUpdate').hidden=false;document.getElementById('pwaUpdate').textContent='等待中的更新'});
         const frame=page.frameLocator('#layout-renderer-frame');
         await frame.locator('#humanInput').waitFor({state:'visible',timeout:15000});

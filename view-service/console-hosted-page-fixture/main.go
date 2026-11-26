@@ -26,7 +26,14 @@ func main() {
 	hub.SetConsoleHostedAccessCheck(func(*http.Request) bool { return os.Getenv("DW_CONSOLE_HOSTED_ACCESS_FIXTURE") != "0" })
 	hub.SetConsoleHostedPageEnabled(os.Getenv("DW_CONSOLE_HOSTED_FIXTURE") != "0")
 	rr := httptest.NewRecorder()
-	hub.HandleConsolePage(rr, httptest.NewRequest(http.MethodGet, "/console", nil))
+	switch os.Getenv("DW_CONSOLE_LOGIN_FIXTURE") {
+	case "legacy":
+		hub.HandleConsoleLoginPage(rr, httptest.NewRequest(http.MethodGet, "/console/login", nil))
+	case "newplat":
+		hub.HandleNewPlatformLoginPage(rr, httptest.NewRequest(http.MethodGet, "/console/login", nil))
+	default:
+		hub.HandleConsolePage(rr, httptest.NewRequest(http.MethodGet, "/console", nil))
+	}
 	if rr.Code != http.StatusOK {
 		panic(fmt.Sprintf("console status %d", rr.Code))
 	}
