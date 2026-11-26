@@ -1,0 +1,27 @@
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-r67-integration-20261126/view-service/view-state.json", "request_path": ""}
+.............ENTRYPOINT_BOUNDARY {"entry": "unsafe", "actual_rc": 1, "costdir_unchanged": false, "module_cache_in_costdir": true}
+ENTRYPOINT_BOUNDARY {"entry": "flag", "actual_rc": 0, "costdir_unchanged": true, "module_cache_in_costdir": false}
+ENTRYPOINT_BOUNDARY {"entry": "environment", "actual_rc": 0, "costdir_unchanged": true, "module_cache_in_costdir": false}
+ENTRYPOINT_BOUNDARY {"entry": "outside", "actual_rc": 0, "costdir_unchanged": true, "module_cache_in_costdir": false}
+...{"event": "view_error", "exception": "HTTPServerError", "target_path": "", "request_path": "/", "status": 503}
+...........{"event": "view_error", "exception": "HTTPServerError", "target_path": "", "request_path": "/internal/health/auth", "status": 503}
+{"event": "view_error", "exception": "HTTPServerError", "target_path": "", "request_path": "/internal/health/auth", "status": 503}
+{"event": "view_error", "exception": "HTTPServerError", "target_path": "", "request_path": "/internal/health/auth", "status": 503}
+{"event": "view_error", "exception": "HTTPServerError", "target_path": "", "request_path": "/internal/health/auth", "status": 503}
+{"event": "view_error", "exception": "HTTPServerError", "target_path": "", "request_path": "/internal/health/auth", "status": 503}
+{"event": "view_error", "exception": "HTTPServerError", "target_path": "", "request_path": "/internal/health/auth", "status": 503}
+..............................................{"event": "view_error", "exception": "HTTPServerError", "target_path": "", "request_path": "/status", "status": 503}
+..{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-r67-integration-20261126/view-service/view-state.json", "request_path": ""}
+..{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-r67-integration-20261126/view-service/view-state.json", "request_path": ""}
+.{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-r67-integration-20261126/view-service/view-state.json", "request_path": ""}
+.{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-r67-integration-20261126/view-service/view-state.json", "request_path": ""}
+.{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-r67-integration-20261126/view-service/view-state.json", "request_path": ""}
+.{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-r67-integration-20261126/view-service/view-state.json", "request_path": ""}
+.{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-r67-integration-20261126/view-service/view-state.json", "request_path": ""}
+.{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/tmpmlau9mpv/view-state.json", "request_path": ""}
+......................................................................{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/nonexistent/tasks-xyz.json", "request_path": ""}
+........
+----------------------------------------------------------------------
+Ran 161 tests in 22.816s
+
+OK

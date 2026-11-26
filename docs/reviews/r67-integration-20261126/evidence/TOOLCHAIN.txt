@@ -1,0 +1,16 @@
+SOURCE_COMMIT=147a1cfcde249bba2208d41a3f565f0ab95621ae
+GO_READLINK=/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go
+GO_SHA256=0c400948a291e457233182eb257d63ce42d2adc1f66f2c871a4c4f4032d744f4
+GO_VERSION=go version go1.22.2 linux/amd64
+UID=1001
+BUILD_START_UTC=2026-11-26T14:35:17.305422+00:00
+BUILD_END_UTC=2026-11-26T14:45:09.913675+00:00
+BUILD_RC=0
+FULL_BUILD_LOG_SHA256=cb22964cb676195cc426bbe1b0e7d5f80485b3630cd02814cc46e9ecd58ea703
+GOROOT=/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64
+COMPILE_READLINK=/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/pkg/tool/linux_amd64/compile
+COMPILE_SHA256=48f0072fa1bf6fbbaa3072c4410d0107d14390f363f02751e451ec93808a4bc7
+LINK_READLINK=/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/pkg/tool/linux_amd64/link
+LINK_SHA256=5d445249e53ad4c38e4be13caac6c700397312fc5213dbd0c36bc245c9f5143d
+ASM_READLINK=/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/pkg/tool/linux_amd64/asm
+ASM_SHA256=0461a131fc8c8cd3534d963fc95ff98185e58552802ec00a267832e038a0cf62

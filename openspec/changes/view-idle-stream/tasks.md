@@ -14,3 +14,7 @@
 2026-11-26 coder56solzzc：按组长补充，只追加原机macOS/Safari精确版本及与本机WebKit差异到报告/context；未改产品或测试，不新增实跑或现场PASS，T-04继续未勾。
 
 - [x] T-05 按prodops转交事实补H2前端/H1上游、状态轮询存活与双引擎墙钟/撤修；74套全量与helper门完成（测试源1a490d3ee9a400eb491d9bcdcab26cfc3a9c589f）。产品仍为6885原字节，现场Mac与nginx运行时不代验。
+
+- [x] T-06 r67只集成本件、版本独立同抬并完成官方构建/PG strict/双引擎全量墙钟门（源 147a1cfcde249bba2208d41a3f565f0ab95621ae；证据 docs/reviews/r67-integration-20261126）。
+
+2026-11-26T15:20:13.506494+00:00 coder56solzzc：r67基bce1e1ee无冲突no-ff合a571e5c9，SOURCE 147a1cfcde249bba2208d41a3f565f0ab95621ae。View服务本体＋renderer必须先于或同窗Hub，回退反序；四组合实测已入报告。T-04的macOS现场仍未验，继续未勾、不归档；未部署、推main或升级席位。

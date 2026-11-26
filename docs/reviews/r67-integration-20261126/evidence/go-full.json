@@ -1,0 +1,39 @@
+{
+  "label": "go-full",
+  "command": [
+    "go",
+    "test",
+    "-json",
+    "-count=1",
+    "./internal/m8",
+    "./cmd/workpulse",
+    "./internal/version"
+  ],
+  "cwd": "/tmp/wt-coder-r67-integration-20261126",
+  "uid": 1001,
+  "start_utc": "2026-11-26T14:48:46.058474+00:00",
+  "env": {
+    "PATH": "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin:/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin:/tmp/coder-0232-locked-venv/bin:/usr/local/bin:/usr/bin:/bin",
+    "HOME": "/tmp/r67-integration-gates/go-full-home",
+    "TMPDIR": "/tmp",
+    "GOCACHE": "/home/dev/.cache/go-build",
+    "GOMODCACHE": "/home/dev/go/pkg/mod",
+    "GOPATH": "/home/dev/go",
+    "GOTOOLCHAIN": "local",
+    "HUB_TEST_PG_STRICT": "1",
+    "HUB_TEST_PG_SKIP_OK": "0",
+    "GOMAXPROCS": "2",
+    "OPENSPEC_TELEMETRY": "0",
+    "LANG": "C.UTF-8",
+    "NODE_PATH": "/tmp/pwa-review-gates/chromium/node_modules",
+    "PLAYWRIGHT_BROWSERS_PATH": "/home/dev/.cache/ms-playwright",
+    "TZ": "UTC",
+    "DW_DESKTOP_INTEGRATION_PYTHON": "/tmp/coder-0232-locked-venv/bin/python3",
+    "PYTHONPATH": "/tmp/wt-coder-r67-integration-20261126/tools/sessionhelper"
+  },
+  "head": "147a1cfcde249bba2208d41a3f565f0ab95621ae",
+  "dirty": false,
+  "rc": 0,
+  "end_utc": "2026-11-26T14:56:36.726842+00:00",
+  "elapsed_s": 470.66989398002625
+}

@@ -1,0 +1,19 @@
+{
+  "head": "147a1cfcde249bba2208d41a3f565f0ab95621ae",
+  "source_gates_clean": true,
+  "docs_gates_working_tree_dirty_expected": true,
+  "tracked_pending_paths": [
+    "openspec/changes/view-idle-stream/context.md",
+    "openspec/changes/view-idle-stream/tasks.md"
+  ],
+  "untracked_report_prefix": "docs/reviews/r67-integration-20261126/",
+  "post_docs_strict": {
+    "pass": 70,
+    "fail": 0
+  },
+  "post_docs_coords": {
+    "checked": 377,
+    "missing": 0
+  },
+  "note": "handoff-only docs/OpenSpec staged after all source gates; no rebuild or product edit"
+}

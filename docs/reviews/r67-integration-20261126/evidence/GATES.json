@@ -1,0 +1,64 @@
+{
+  "source": "147a1cfcde249bba2208d41a3f565f0ab95621ae",
+  "build_rc": 0,
+  "build_elapsed_s": 592.6098306179047,
+  "canonical_profiles": [
+    {
+      "actual": 1368,
+      "actual_SH_DRIVER": "claude",
+      "expected": 1368,
+      "files": 100,
+      "groups": [
+        1356,
+        12
+      ],
+      "profile": "claude",
+      "rc": 0
+    },
+    {
+      "actual": 1368,
+      "actual_SH_DRIVER": "codex",
+      "expected": 1368,
+      "files": 100,
+      "groups": [
+        1356,
+        12
+      ],
+      "profile": "codex",
+      "rc": 0
+    }
+  ],
+  "go": {
+    "pass": 2183,
+    "fail": 0,
+    "skip": 37
+  },
+  "browser_suites": 74,
+  "browser_rc": 0,
+  "idle_wall_legs": 4,
+  "view_unit": 161,
+  "openspec_pass": 70,
+  "openspec_fail": 0,
+  "coords_checked": 377,
+  "coords_missing": 0,
+  "new_migrations": 0,
+  "post_docs": {
+    "head": "147a1cfcde249bba2208d41a3f565f0ab95621ae",
+    "source_gates_clean": true,
+    "docs_gates_working_tree_dirty_expected": true,
+    "tracked_pending_paths": [
+      "openspec/changes/view-idle-stream/context.md",
+      "openspec/changes/view-idle-stream/tasks.md"
+    ],
+    "untracked_report_prefix": "docs/reviews/r67-integration-20261126/",
+    "post_docs_strict": {
+      "pass": 70,
+      "fail": 0
+    },
+    "post_docs_coords": {
+      "checked": 377,
+      "missing": 0
+    },
+    "note": "handoff-only docs/OpenSpec staged after all source gates; no rebuild or product edit"
+  }
+}

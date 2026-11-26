@@ -1,0 +1,10 @@
+{
+  "uid": 1001,
+  "command": [
+    "/tmp/r67-local-artifacts-20261126/bin/workpulse",
+    "version"
+  ],
+  "rc": 0,
+  "stdout": "0.2.3.49 147a1cfcde249bba2208d41a3f565f0ab95621ae\n",
+  "source": "147a1cfcde249bba2208d41a3f565f0ab95621ae"
+}

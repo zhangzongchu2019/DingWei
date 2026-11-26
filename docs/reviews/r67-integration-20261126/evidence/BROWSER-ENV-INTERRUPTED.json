@@ -1,0 +1,15 @@
+{
+  "utc": "2026-11-26T14:41:18.954519+00:00",
+  "reason": "reviewer chose older WebKit wrapper without private TLS module; stop own browser process group before final environment rerun",
+  "pid": 2678042,
+  "process_group": [
+    2678042,
+    2678116,
+    2678753,
+    2689543,
+    2689637
+  ],
+  "signal": "SIGINT",
+  "counts_as_pass": false,
+  "remaining_pids": []
+}

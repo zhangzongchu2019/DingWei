@@ -9,3 +9,5 @@
 2026-11-26 现场版本补记：组长转龙光星（sumcue9b.lgx）实机为macOS 15.7.7（24G720）、Safari 26.5.2（20624.2.5.18.7）；本机Linux Playwright WebKit 26.6与之接近但不是同一构建/系统。用于本单及r66输入框半格后续对照，不新增现场PASS或实跑读数。
 
 2026-11-26 HTTP2增量：组长转prodops只读nginx/H2事实与日志边界已写REPORT末节。仅测试与文档追加；产品不变。WebKit TLS依赖通过用户目录解包Ubuntu glib-networking 2.80.0并注册私有GIO模块补齐；私有NODE_PATH包装器允许PW_WEBKIT_EXECUTABLE选择该启动器，不更改共享安装，脚本与包SHA见evidence/http2。H2前端模拟而非nginx实跑，现场Safari与生产断点仍待复测；全量74套/双引擎和helper门见1a490d3ee9a400eb491d9bcdcab26cfc3a9c589f对应证据。
+
+2026-11-26T15:20:13.506494+00:00 r67集成：SOURCE 147a1cfcde249bba2208d41a3f565f0ab95621ae，root/Go/helper同为0.2.3.49（版本只在元数据/正式测试，页面不写号）。本版同时包含Hub命名心跳、View服务转发和renderer活性检测，需重启View；旧View遇新heartbeat在active mux成本投影处关流，因此View先Hub后，回退反序/同窗。基线仍为r66 SOURCE22887ead；额外HTTP2四个测试提交由本轮集成独立复核方补审。Mac现场和真实nginx根因不作本机PASS。
