@@ -1,0 +1,5 @@
+--- FAIL: TestCanonicalGitPath (0.00s)
+    policy_test.go:90: docs/runbooks expanded to unapproved ref
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.001s
+FAIL

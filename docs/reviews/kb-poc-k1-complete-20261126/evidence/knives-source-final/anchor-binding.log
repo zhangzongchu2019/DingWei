@@ -1,0 +1,6 @@
+--- FAIL: TestContentAndMetadataFailClosed (0.05s)
+    --- FAIL: TestContentAndMetadataFailClosed/anchor-ref (0.00s)
+        pipeline_test.go:222: invalid metadata admitted: anchor-ref
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.055s
+FAIL

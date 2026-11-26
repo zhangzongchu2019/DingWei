@@ -1,0 +1,5 @@
+=== RUN   TestSetupDedicatedDatad
+    setup_test.go:101: DEDICATED_DATAD_SCHEMA_AND_ACL_PREPARED; credential values not logged
+--- PASS: TestSetupDedicatedDatad (0.05s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/tools/kb-poc/pgfixture	0.056s

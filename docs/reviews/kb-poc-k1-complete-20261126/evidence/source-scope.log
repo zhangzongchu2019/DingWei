@@ -1,0 +1,73 @@
+{
+  "base": "bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+  "source": "e05deaae6279983864fb644591d354652b1291c2",
+  "all_added": true,
+  "files": 67
+}
+A	docs/design/KB-POC-KICKOFF-20261126.md
+A	docs/reviews/kb-poc-kickoff-20261126/GATES.json
+A	docs/reviews/kb-poc-kickoff-20261126/REPLAY.md
+A	docs/reviews/kb-poc-kickoff-20261126/REPORT.md
+A	docs/reviews/kb-poc-kickoff-20261126/SHA256SUMS
+A	docs/reviews/kb-poc-kickoff-20261126/VERIFY.py
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/ENVIRONMENT.json
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/authority-A2.txt
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/canonical-final.json
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/canonical-final.log.gz
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/canonical.json
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/canonical.log.gz
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/focused-final.json
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/focused-final.log
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/focused.json
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/focused.log
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/go-final-verified.json
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/go-final-verified.log
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/go-final.json
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/go-final.log
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/go-source.json
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/go-source.log
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/hidden-before.json
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/hidden-before.log
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/hidden-rollback-final.json
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/hidden-rollback-final.log
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/mutations-final.json
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/mutations-final.log
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/mutations-source.json
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/mutations-source.log
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/mutations.json
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/mutations.log
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/name-status.txt
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/openspec.json
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/openspec.log
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/scope.json
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/source-audit.json
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/strict-final.json
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/strict-final.log
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/strict-source.json
+A	docs/reviews/kb-poc-kickoff-20261126/evidence/strict-source.log
+A	docs/reviews/kb-poc-kickoff-20261126/probe/hidden-rollback.py
+A	docs/reviews/kb-poc-kickoff-20261126/probe/run-gate.py
+A	internal/kbpoc/crash_test.go
+A	internal/kbpoc/doc.go
+A	internal/kbpoc/generation.go
+A	internal/kbpoc/interfaces.go
+A	internal/kbpoc/local_git.go
+A	internal/kbpoc/metadata.go
+A	internal/kbpoc/pipeline_test.go
+A	internal/kbpoc/policy.go
+A	internal/kbpoc/policy_test.go
+A	openspec/changes/kb-poc-k1/context.md
+A	openspec/changes/kb-poc-k1/design.md
+A	openspec/changes/kb-poc-k1/proposal.md
+A	openspec/changes/kb-poc-k1/specs/knowledge-base-poc/spec.md
+A	openspec/changes/kb-poc-k1/tasks.md
+A	openspec/specs/knowledge-base-poc/context.md
+A	openspec/specs/knowledge-base-poc/spec.md
+A	tools/kb-poc/README.md
+A	tools/kb-poc/cmd/main.go
+A	tools/kb-poc/inventory-local.py
+A	tools/kb-poc/pgfixture/setup_test.go
+A	tools/kb-poc/run-datad-pg.py
+A	tools/kb-poc/run-sandbox.py
+A	tools/kb-poc/test-k1-mutations.py
+A	tools/kb-poc/test-policy-mutations.py

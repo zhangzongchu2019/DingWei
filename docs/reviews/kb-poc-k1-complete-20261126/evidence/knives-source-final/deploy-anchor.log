@@ -1,0 +1,6 @@
+--- FAIL: TestContentAndMetadataFailClosed (0.05s)
+    --- FAIL: TestContentAndMetadataFailClosed/deploy (0.00s)
+        pipeline_test.go:222: invalid metadata admitted: deploy
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.047s
+FAIL

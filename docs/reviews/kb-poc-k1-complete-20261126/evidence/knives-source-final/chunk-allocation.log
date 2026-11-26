@@ -1,0 +1,5 @@
+--- FAIL: TestChunkAndSerializationAllocationBounds (0.09s)
+    pipeline_test.go:644: chunk allocation exceeded ceiling
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.088s
+FAIL
