@@ -130,42 +130,85 @@
     return result?.type === 'PWA_PURGE_COMPLETE';
   };
   const help = document.getElementById('pwaInstallHelp');
-  if (help && !matchMedia('(display-mode: standalone)').matches) {
-    if (/iPhone|iPad|iPod/.test(navigator.userAgent)) help.hidden = false;
-    else setTimeout(() => { if (!installEvent) help.hidden = false; }, 1500);
-  }
+  const helpDismissedKey = 'dw-pwa-install-help-dismissed';
+  let helpDismissed = false;
+  try { helpDismissed = localStorage.getItem(helpDismissedKey) === '1'; } catch (_) { /* Private storage may be unavailable. */ }
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  // Desktop browsers do not need a permanent mobile installation banner.
+  const mobileSafari = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (help && !standalone && mobileSafari && !helpDismissed) help.hidden = false;
+  document.getElementById('pwaInstallHelpClose')?.addEventListener('click', () => {
+    if (help) help.hidden = true;
+    helpDismissed = true;
+    try { localStorage.setItem(helpDismissedKey, '1'); } catch (_) { /* Dismiss for this page even when storage is denied. */ }
+  });
+  const updateNotice = text => {
+    let notice = document.getElementById('pwaUpdateStatus');
+    if (!notice) {
+      notice = document.createElement('div'); notice.id = 'pwaUpdateStatus'; notice.setAttribute('role', 'status');
+      (document.getElementById('pwaControls') || document.body).append(notice);
+    }
+    notice.textContent = text; notice.hidden = !text;
+  };
   if (!('serviceWorker' in navigator) || location.protocol !== 'https:' && location.hostname !== 'localhost') return;
   navigator.serviceWorker.register(SW, {scope:'/console/', updateViaCache:'none'}).then(registration => {
     let lastUpdateCheck = Date.now();
     const check = () => { if (Date.now() - lastUpdateCheck < 15 * 60 * 1000) return; lastUpdateCheck = Date.now(); registration.update().catch(() => {}); };
     const update = document.getElementById('pwaUpdate');
-    const showUpdate = () => { if (registration.waiting && update) update.hidden = false; };
-    registration.addEventListener('updatefound', () => registration.installing?.addEventListener('statechange', showUpdate));
+    const watchedWorkers = new WeakSet();
+    const showUpdate = () => {
+      const waiting = registration.waiting;
+      if (update) update.hidden = !waiting || waiting.state === 'activated' || waiting.state === 'redundant';
+      for (const worker of [registration.installing, waiting]) {
+        if (!worker || watchedWorkers.has(worker)) continue;
+        watchedWorkers.add(worker);
+        worker.addEventListener('statechange', showUpdate);
+      }
+    };
+    registration.addEventListener('updatefound', showUpdate);
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (update) update.hidden = true; });
     showUpdate();
     setInterval(check, 15 * 60 * 1000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
     if (update) update.addEventListener('click', async () => {
-      if (!registration.waiting || !window.confirm('更新前请先保存未提交内容；仅当所有窗口都安全时才会刷新，继续吗？')) return;
-      update.disabled = true;
       const waiting = registration.waiting;
-      const versionReply = await ask(waiting, {type:'PWA_GET_VERSION'});
-      if (versionReply?.type !== 'PWA_VERSION' || typeof versionReply.version !== 'string') { update.disabled = false; return; }
+      if (!waiting || waiting.state === 'activated' || waiting.state === 'redundant') {
+        update.hidden = true;
+        updateNotice('当前没有等待中的更新；可能已在其他窗口更新。');
+        if (window.confirm('当前没有等待中的更新。请先保存未提交内容，刷新页面检查当前版本？')) location.reload();
+        return;
+      }
+      if (!window.confirm('更新前请先保存未提交内容；仅当所有窗口都安全时才会刷新，继续吗？')) return;
+      update.disabled = true;
+      updateNotice('正在检查所有窗口是否可以安全更新…');
       let controllerChangeHandler;
-      const controllerChanged = new Promise(resolve => {
-        controllerChangeHandler = resolve;
-        navigator.serviceWorker.addEventListener('controllerchange', controllerChangeHandler, {once:true});
-      });
-      const result = await ask(waiting, {type:'PWA_ACTIVATE_AFTER_CONFIRM'});
-      update.disabled = false;
-      if (result?.activated) {
-        const key = 'dw-pwa-reloaded-' + versionReply.version;
-        if (sessionStorage.getItem(key) !== '1') {
-          sessionStorage.setItem(key, '1');
-          await Promise.race([controllerChanged, new Promise(resolve => setTimeout(resolve, 5000))]);
-          location.reload();
+      try {
+        const versionReply = await ask(waiting, {type:'PWA_GET_VERSION'});
+        if (versionReply?.type !== 'PWA_VERSION' || typeof versionReply.version !== 'string') {
+          updateNotice('更新版本信息未响应，请稍后重试；尚未刷新。'); return;
         }
-      } else {
-        navigator.serviceWorker.removeEventListener('controllerchange', controllerChangeHandler);
+        const controllerChanged = new Promise(resolve => {
+          controllerChangeHandler = resolve;
+          navigator.serviceWorker.addEventListener('controllerchange', controllerChangeHandler, {once:true});
+        });
+        const result = await ask(waiting, {type:'PWA_ACTIVATE_AFTER_CONFIRM'});
+        if (result?.activated) {
+          const key = 'dw-pwa-reloaded-' + versionReply.version;
+          if (sessionStorage.getItem(key) !== '1') {
+            sessionStorage.setItem(key, '1');
+            await Promise.race([controllerChanged, new Promise(resolve => setTimeout(resolve, 5000))]);
+            location.reload();
+          } else updateNotice('该更新已处理；请保存内容后手动刷新页面。');
+        } else {
+          updateNotice(result ? '暂不能更新：有窗口存在未保存内容、进行中的写入或未能确认安全的页面。请保存内容、等待发送结束或关闭其他窗口后重试。'
+            : '更新安全检查未响应，请稍后重试；尚未刷新。');
+        }
+      } catch (_) {
+        updateNotice('更新检查失败，请稍后重试；尚未刷新。');
+      } finally {
+        if (controllerChangeHandler) navigator.serviceWorker.removeEventListener('controllerchange', controllerChangeHandler);
+        update.disabled = false;
+        showUpdate();
       }
     });
   }).catch(() => {});

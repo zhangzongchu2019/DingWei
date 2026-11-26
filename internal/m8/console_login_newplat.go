@@ -63,7 +63,7 @@ code{display:inline-block;background:#f0f1f4;padding:3px 8px;border-radius:5px;f
 <label>用户 ID <input id=fsUser autocomplete=username spellcheck=false></label>
 <button id=fsGo type=button>获取登录码</button><div id=fsErr class=err role=alert></div>
 <div id=fsBox hidden>
-<p>请在飞书里向机器人发送：</p><p><code id=fsCmd></code></p>
+<p>请在飞书里发给 UnifiedRobot 机器人，不要发进 Agent 对话：</p><p><code id=fsCmd></code></p>
 <p class=hint id=fsStatus role=status></p>
 <button id=fsRetry type=button hidden>重新获取登录码</button>
 </div>
