@@ -1,0 +1,8 @@
+[QWEN_ENGINE] requested=webkit actual=webkit browser=26.6
+PASS HD1 initial left menu lists valid-group externals and plain externals
+PASS HD2 dissolved group external leaves menu on refresh; valid-group external stays; history stays
+FAIL HD3 open dissolved session tab shows 已解散 hint, not blank and not plain offline page.waitForFunction: Timeout 8000ms exceeded.
+PASS HD4 plain offline agent keeps original offline wording
+PASS HD5 expires_at passed without dissolved_at still hides and hints (no worker wait)
+PASS HD6 no page errors across the whole flow
+RESULT fail=1
