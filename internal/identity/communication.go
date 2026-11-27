@@ -87,8 +87,9 @@ func AuthorizeCommunicationTx(ctx context.Context, tx repo.Tx, sourceID, targetI
 		if err != nil {
 			return out, err
 		}
+		// S-GROUP-COMM-ANY-ALLOW：leader_only 只约束经由该组的通信。direct 选第一个允许组作 Ref；
+		// group 指定 Ref 时只看该组（指定 leader_only 组且双方非组长 ⇒ 该组被跳过 ⇒ 拒）。
 		selected := ""
-		blocked := false
 		for rows.Next() {
 			var ref, leader string
 			var leaderOnly bool
@@ -96,7 +97,7 @@ func AuthorizeCommunicationTx(ctx context.Context, tx repo.Tx, sourceID, targetI
 				break
 			}
 			if leaderOnly && sourceID != leader && targetID != leader {
-				blocked = true
+				continue
 			}
 			if selected == "" && (choice.Mode == "direct" || choice.Ref == ref) {
 				selected = ref
@@ -108,9 +109,6 @@ func AuthorizeCommunicationTx(ctx context.Context, tx repo.Tx, sourceID, targetI
 		rows.Close()
 		if err != nil {
 			return out, err
-		}
-		if blocked {
-			return out, deny
 		}
 		if selected != "" && (choice.Mode == "direct" || choice.Kind == "ordinary") {
 			out.Kind, out.Ref, out.Generation = "ordinary", selected, 1
@@ -133,6 +131,8 @@ func AuthorizeCommunicationTx(ctx context.Context, tx repo.Tx, sourceID, targetI
 }
 
 // RecheckCommunicationTx 不进行 direct 路由重新选择，丢组即拒绝。
+// S-GROUP-COMM-ANY-ALLOW：重核钉死 previous.Ref 那一组（Mode=group）。该组若变为 leader_only
+// 且双方非组长，则本次重核拒（不回退到其它允许组）——在途消息的路由归属不随语义放宽而漂移。
 func RecheckCommunicationTx(ctx context.Context, tx repo.Tx, previous CommunicationGrant, tenantKey string, at time.Time, readOnly ...bool) (CommunicationGrant, error) {
 	grant, err := AuthorizeCommunicationTx(ctx, tx, previous.Source.ID, previous.Target.ID, extshared.Routing{Mode: "group", Kind: previous.Kind, Ref: previous.Ref}, tenantKey, at, readOnly...)
 	if err == nil && grant.Generation != previous.Generation {

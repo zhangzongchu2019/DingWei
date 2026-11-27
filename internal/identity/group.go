@@ -389,8 +389,10 @@ func (s *Service) SetGroupLeaderOnly(ctx context.Context, actorLC, code string, 
 }
 
 // AgentsCanCommunicate is also the visibility policy for online Agent directories.
-// Shared leader-only groups deny member-to-member communication even if another shared group allows it.
-// Ungrouped Agents have no implicit owner-wide group.
+// S-GROUP-COMM-ANY-ALLOW: per-group semantics — a shared leader-only group only blocks
+// communication via that group; if any other shared group allows direct contact (open, or
+// leader-only with one side being its leader) the pair may communicate. Denied only when no
+// shared group allows it. Ungrouped Agents have no implicit owner-wide group.
 func (s *Service) AgentsCanCommunicate(ctx context.Context, source, target *Agent) (bool, error) {
 	if source == nil || target == nil || source.State != AgentActive || target.State != AgentActive {
 		return false, nil
@@ -429,7 +431,7 @@ func (s *Service) AgentsCanCommunicate(ctx context.Context, source, target *Agen
 			return false, err
 		}
 		if g.LeaderOnly && source.ID != g.LeaderAgentID && target.ID != g.LeaderAgentID {
-			return false, nil
+			continue
 		}
 		allowed = true
 	}
