@@ -432,6 +432,32 @@ func TestExternalGroupsLegacyAndDirectShareLeaderOnlyGuardPG(t *testing.T) {
 	if _, e := f.pool.Exec(f.ctx, f.access, `UPDATE np_group SET leader_only=true,leader_agent_id='third' WHERE code='restricted'`); e != nil {
 		t.Fatal(e)
 	}
+	// S-GROUP-COMM-ANY-ALLOW：leader_only 只约束经由 restricted 的通信；AG 配对仍有效，
+	// 旧协议、direct、helper 入站都经 AG 放行，路由归属是 AG 而不是 restricted。
+	for _, route := range []struct {
+		ctx context.Context
+		key string
+	}{{f.ctx, "any-allow-legacy"}, {directContext(), "any-allow-direct"}} {
+		if _, e := f.s.Send(route.ctx, a, "helper.ho", "via ag", route.key); e != nil {
+			t.Fatalf("leader-only ordinary group suppressed valid AG path: %v", e)
+		}
+	}
+	var kind, ref string
+	row, _ := f.pool.QueryRow(f.ctx, f.access, `SELECT route_kind,route_ref FROM np_extseat_send_key WHERE seat_id=$1 AND client_message_id='any-allow-direct'`, a.AgentID)
+	if e := row.Scan(&kind, &ref); e != nil || kind != "temporary" || ref != string(a.Group) {
+		t.Fatalf("any-allow direct route did not attribute to AG: kind=%q ref=%q err=%v", kind, ref, e)
+	}
+	if _, e := f.s.EnqueueFromHelper(f.ctx, "helper", a.AgentID, "incoming-any-allow", "via ag"); e != nil {
+		t.Fatalf("helper route suppressed by unrelated leader-only group: %v", e)
+	}
+	blockedRef := extshared.WithRouting(f.ctx, extshared.Routing{Mode: "group", Kind: "ordinary", Ref: "restricted"})
+	if _, e := f.s.Send(blockedRef, a, "helper.ho", "via restricted", "restricted-ref"); !errors.Is(e, extshared.ErrNotPermitted) {
+		t.Fatalf("explicit leader-only Ref borrowed another grant: %v", e)
+	}
+	// AG 解散后唯一共同组是 leader_only 的 restricted（双方均非组长）⇒ 无允许组，各路径回到硬拒。
+	if _, e := f.pool.Exec(f.ctx, f.access, `UPDATE np_temp_group SET dissolved_at=$1,dissolve_reason='fixture-dissolve' WHERE code=$2`, f.clock.now(), string(a.Group)); e != nil {
+		t.Fatal(e)
+	}
 	for _, ctx := range []context.Context{f.ctx, directContext()} {
 		if _, e := f.s.Send(ctx, a, "helper.ho", "bypass", "blocked"); !errors.Is(e, extshared.ErrNotPermitted) {
 			t.Fatalf("legacy/direct policy disagreed: %v", e)
@@ -443,5 +469,84 @@ func TestExternalGroupsLegacyAndDirectShareLeaderOnlyGuardPG(t *testing.T) {
 	p := &recordingProjector{}
 	if did, e := f.s.ProjectOne(f.ctx, p); e != nil || !did || len(p.ids) != 0 {
 		t.Fatalf("projection bypassed common guard: %v %v %v", did, e, p.ids)
+	}
+}
+
+// S-GROUP-COMM-ANY-ALLOW：外部路径按组生效——任一共同组允许直连即放行并以该组为 Ref；
+// 指定 leader_only 组且双方非组长仍拒；重核钉死原 Ref，不随语义放宽漂移。
+func TestExternalGroupsAnyAllowPerGroupPG(t *testing.T) {
+	f := ordinaryFixture(t)
+	_, a := f.issue(t)
+	raw, peer, _, e := f.s.IssueTokenWithoutPair(f.ctx, extshared.Principal{Provider: "feishu", TenantKey: "tenant", Issuer: "app", Subject: "any-allow-peer", DisplayName: "peer"}, "peer")
+	if e != nil {
+		t.Fatal(e)
+	}
+	_ = raw
+	pg := f.s.Identity.Store.(*identity.PGStore)
+	visible := func(want bool) {
+		t.Helper()
+		got, err := pg.ExternalAgentsCanCommunicate(f.ctx, a.AgentID, peer.AgentID, "tenant", f.clock.now())
+		if err != nil || got != want {
+			t.Fatalf("external visibility=%v err=%v want %v", got, err, want)
+		}
+	}
+	f.ordinary(t, "aa-restricted", a.AgentID, peer.AgentID)
+	if _, e = f.pool.Exec(f.ctx, f.access, `UPDATE np_group SET leader_only=true WHERE code='aa-restricted'`); e != nil {
+		t.Fatal(e)
+	}
+	// 只同在 leader_only 组（组长 helper，双方均非组长）⇒ 拒。
+	if _, e = f.s.Send(directContext(), a, peer.FullName, "only leader-only", "aa-deny"); !errors.Is(e, extshared.ErrNotPermitted) {
+		t.Fatalf("only leader-only shared group allowed: %v", e)
+	}
+	visible(false)
+	// 加入开放组 ⇒ 任一允许组即放行，direct 的 Ref＝开放组。
+	f.ordinary(t, "aa-open", a.AgentID, peer.AgentID)
+	r, e := f.s.Send(directContext(), a, peer.FullName, "any allow", "aa-direct")
+	if e != nil {
+		t.Fatalf("any-allow direct send refused: %v", e)
+	}
+	var kind, ref string
+	row, _ := f.pool.QueryRow(f.ctx, f.access, `SELECT route_kind,route_ref FROM np_extseat_send_key WHERE delivery_id=$1`, r.DeliveryID)
+	if e = row.Scan(&kind, &ref); e != nil || kind != "ordinary" || ref != "aa-open" {
+		t.Fatalf("any-allow Ref=%q kind=%q err=%v want aa-open/ordinary", ref, kind, e)
+	}
+	ds, e := f.s.Wait(directContext(), peer, 0)
+	if e != nil || len(ds) != 1 || ds[0].ID != r.DeliveryID || ds[0].Body != "any allow" {
+		t.Fatalf("peer receive=%+v err=%v", ds, e)
+	}
+	visible(true)
+	// 指定 Ref＝开放组 ⇒ 放行；指定 Ref＝leader_only 组 ⇒ 仍拒（不借另一组的授权）。
+	openRef := extshared.WithRouting(f.ctx, extshared.Routing{Mode: "group", Kind: "ordinary", Ref: "aa-open"})
+	if _, e = f.s.Send(openRef, a, peer.FullName, "explicit open", "aa-open-ref"); e != nil {
+		t.Fatalf("explicit allowing Ref refused: %v", e)
+	}
+	restrictedRef := extshared.WithRouting(f.ctx, extshared.Routing{Mode: "group", Kind: "ordinary", Ref: "aa-restricted"})
+	if _, e = f.s.Send(restrictedRef, a, peer.FullName, "explicit restricted", "aa-restricted-ref"); !errors.Is(e, extshared.ErrNotPermitted) {
+		t.Fatalf("explicit leader-only Ref borrowed another grant: %v", e)
+	}
+	// 一方为组长 ⇒ leader_only 组也允许：aa-open 转 leader_only（组长 helper），
+	// aa-restricted 组长改 peer ⇒ direct 选 aa-restricted。
+	if _, e = f.pool.Exec(f.ctx, f.access, `UPDATE np_group SET leader_only=true WHERE code='aa-open'`); e != nil {
+		t.Fatal(e)
+	}
+	if _, e = f.pool.Exec(f.ctx, f.access, `UPDATE np_group SET leader_agent_id=$1 WHERE code='aa-restricted'`, peer.AgentID); e != nil {
+		t.Fatal(e)
+	}
+	r, e = f.s.Send(directContext(), a, peer.FullName, "leader allow", "aa-leader")
+	if e != nil {
+		t.Fatalf("leader-side leader-only group refused: %v", e)
+	}
+	row, _ = f.pool.QueryRow(f.ctx, f.access, `SELECT route_ref FROM np_extseat_send_key WHERE delivery_id=$1`, r.DeliveryID)
+	if e = row.Scan(&ref); e != nil || ref != "aa-restricted" {
+		t.Fatalf("leader-allow Ref=%q err=%v want aa-restricted", ref, e)
+	}
+	if _, e = f.s.Send(directContext(), peer, a.FullName, "reverse leader allow", "aa-reverse"); e != nil {
+		t.Fatalf("reverse direction of leader-allow refused: %v", e)
+	}
+	visible(true)
+	// 重核钉死原 Ref：aa-direct 原授权 Ref＝aa-open（现已 leader_only 且双方非组长），
+	// 同 ID 重放不得改选 aa-restricted，必须拒。
+	if _, e = f.s.Send(directContext(), a, peer.FullName, "any allow", "aa-direct"); !errors.Is(e, extshared.ErrNotPermitted) {
+		t.Fatalf("replay drifted from pinned leader-only Ref: %v", e)
 	}
 }

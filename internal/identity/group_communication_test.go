@@ -43,15 +43,22 @@ func TestGroupLeaderOnlyCommunicationAndBypass(t *testing.T) {
 	if err := f.svc.JoinGroup(bg, "lbl", bypass.Code, b.ID); err != nil {
 		t.Fatal(err)
 	}
-	check(a, b, false)
+	// S-GROUP-COMM-ANY-ALLOW：bypass 是开放组，任一共同组允许直连即放行；
+	// leader_only 的 g 只约束经由 g 的通信，可见性（mention 目录）与授权同步放宽。
+	check(a, b, true)
+	check(b, a, true)
 	cs, err := f.svc.MentionCandidates(bg, a.ID)
 	if err != nil {
 		t.Fatal(err)
 	}
+	found := false
 	for _, c := range cs {
 		if c.Agent.ID == b.ID {
-			t.Fatal("restricted peer leaked in mentions")
+			found = true
 		}
+	}
+	if !found {
+		t.Fatal("allowing-group peer missing from mentions")
 	}
 	if err := f.svc.SetGroupLeaderOnly(bg, "zzc", g.Code, false); err != nil {
 		t.Fatal(err)
