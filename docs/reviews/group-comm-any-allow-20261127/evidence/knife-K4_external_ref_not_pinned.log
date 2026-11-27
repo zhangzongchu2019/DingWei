@@ -1,0 +1,5 @@
+--- FAIL: TestExternalGroupsAnyAllowPerGroupPG (18.76s)
+    group_routing_pg_test.go:525: explicit leader-only Ref borrowed another grant: <nil>
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	18.773s
+FAIL

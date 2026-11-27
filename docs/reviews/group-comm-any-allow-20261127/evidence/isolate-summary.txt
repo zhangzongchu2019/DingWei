@@ -1,0 +1,6 @@
+codex	test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two	run1	rc=1	dt=2.5s
+codex	test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two	run2	rc=1	dt=2.5s
+codex	test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two	run3	rc=1	dt=2.5s
+claude	test_update_release_core.GuardTests.test_actual_hung_candidate_deadline_is_independent	run1	rc=0	dt=0.4s
+claude	test_update_release_core.GuardTests.test_actual_hung_candidate_deadline_is_independent	run2	rc=1	dt=0.5s
+claude	test_update_release_core.GuardTests.test_actual_hung_candidate_deadline_is_independent	run3	rc=0	dt=0.4s

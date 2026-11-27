@@ -1,0 +1,98 @@
+=== RUN   TestPGStoreContract
+=== RUN   TestPGStoreContract/N3_user_id_and_short_name_conflict_by_lowercase
+=== RUN   TestPGStoreContract/N3_first_admin_only_when_no_management_user
+=== RUN   TestPGStoreContract/N3_first_admin_refused_when_only_manager
+=== RUN   TestPGStoreContract/G_group_create_leader_name_code
+=== RUN   TestPGStoreContract/G_group_join_leave_close
+=== RUN   TestPGStoreContract/G_group_communication_creator_only_persisted
+=== RUN   TestPGStoreContract/G_group_communication_any_allow_per_group
+=== RUN   TestPGStoreContract/G_group_delete_creator_only_cascades
+=== RUN   TestPGStoreContract/G_group_member_rows_survive_revoke
+=== RUN   TestPGStoreContract/G_approve_group_choice_atomic
+=== RUN   TestPGStoreContract/G_hosted_group_choice_atomic
+=== RUN   TestPGStoreContract/N3_disable_revokes_sessions
+=== RUN   TestPGStoreContract/A11_set_user_type
+=== RUN   TestPGStoreContract/N3_get_user_by_short_name_case_insensitive
+=== RUN   TestPGStoreContract/N3_list_users_sorted_by_lowercase_id
+=== RUN   TestPGStoreContract/N3_session_expiry_and_inactive_user
+=== RUN   TestPGStoreContract/N3_logout_revokes_only_current_session
+=== RUN   TestPGStoreContract/N3_registration_code_one_shot_binds_identity
+=== RUN   TestPGStoreContract/N3_registration_code_expired_or_unknown_changes_nothing
+=== RUN   TestPGStoreContract/N3_identity_already_bound_rejected
+=== RUN   TestPGStoreContract/N3_new_registration_code_voids_old
+=== RUN   TestPGStoreContract/N3_list_active_registration_codes
+=== RUN   TestPGStoreContract/N3_bind_code_binds_active_user_without_changing_state
+=== RUN   TestPGStoreContract/V1_A6_pending_list_scoped_to_owner
+=== RUN   TestPGStoreContract/V1_A7_application_expires_by_clock
+=== RUN   TestPGStoreContract/V1_pending_order_is_deterministic
+=== RUN   TestPGStoreContract/V1_A3_A11_name_taken_case_insensitive
+=== RUN   TestPGStoreContract/V1_A10_same_device_superseded_on_approve
+=== RUN   TestPGStoreContract/V1_A2_pairing_failures_reject_at_max
+=== RUN   TestPGStoreContract/V1_A4_A8_credential_taken_once
+=== RUN   TestPGStoreContract/V2_A4_A12_revoke_frees_name_old_credential_stays_revoked
+=== RUN   TestPGStoreContract/V2_A6_revoke_other_owner_forbidden
+=== RUN   TestPGStoreContract/V2_A10_revoke_idempotent
+=== RUN   TestPGStoreContract/V2_V8_hosted_not_revocable_in_console_but_retirable
+=== RUN   TestPGStoreContract/V6_hosted_create_and_take
+=== RUN   TestPGStoreContract/V8_hosted_reissue_rotates_credential
+=== RUN   TestPGStoreContract/V6_hosted_token_expires
+=== RUN   TestPGStoreContract/V2_A5_find_agent_by_name_prefers_active_then_latest_revoked
+=== RUN   TestPGStoreContract/V8_hosted_suspend_resume_keeps_credential_and_name
+=== RUN   TestPGStoreContract/V8_suspend_records_who_and_when_resume_clears
+=== RUN   TestPGStoreContract/V2_A5_find_agent_by_name_tie_breaks_by_id
+=== RUN   TestPGStoreContract/G_no_group_choice_joins_nothing
+=== RUN   TestPGStoreContract/G_approve_only_into_own_or_member_group
+=== RUN   TestPGStoreContract/N3_reset_password_revokes_only_that_users_sessions
+=== RUN   TestPGStoreContract/R6_promote_to_platform_admin_atomic_with_audit
+=== RUN   TestPGStoreContract/V2_revoked_before_pickup_no_credential
+=== RUN   TestPGStoreContract/V2_list_agents_scoped_to_owner_case_insensitive
+--- PASS: TestPGStoreContract (47.07s)
+    --- PASS: TestPGStoreContract/N3_user_id_and_short_name_conflict_by_lowercase (0.19s)
+    --- PASS: TestPGStoreContract/N3_first_admin_only_when_no_management_user (0.16s)
+    --- PASS: TestPGStoreContract/N3_first_admin_refused_when_only_manager (0.22s)
+    --- PASS: TestPGStoreContract/G_group_create_leader_name_code (0.24s)
+    --- PASS: TestPGStoreContract/G_group_join_leave_close (0.27s)
+    --- PASS: TestPGStoreContract/G_group_communication_creator_only_persisted (0.24s)
+    --- PASS: TestPGStoreContract/G_group_communication_any_allow_per_group (0.36s)
+    --- PASS: TestPGStoreContract/G_group_delete_creator_only_cascades (0.31s)
+    --- PASS: TestPGStoreContract/G_group_member_rows_survive_revoke (0.24s)
+    --- PASS: TestPGStoreContract/G_approve_group_choice_atomic (0.26s)
+    --- PASS: TestPGStoreContract/G_hosted_group_choice_atomic (0.29s)
+    --- PASS: TestPGStoreContract/N3_disable_revokes_sessions (0.24s)
+    --- PASS: TestPGStoreContract/A11_set_user_type (0.21s)
+    --- PASS: TestPGStoreContract/N3_get_user_by_short_name_case_insensitive (0.21s)
+    --- PASS: TestPGStoreContract/N3_list_users_sorted_by_lowercase_id (0.28s)
+    --- PASS: TestPGStoreContract/N3_session_expiry_and_inactive_user (0.26s)
+    --- PASS: TestPGStoreContract/N3_logout_revokes_only_current_session (0.19s)
+    --- PASS: TestPGStoreContract/N3_registration_code_one_shot_binds_identity (0.21s)
+    --- PASS: TestPGStoreContract/N3_registration_code_expired_or_unknown_changes_nothing (0.18s)
+    --- PASS: TestPGStoreContract/N3_identity_already_bound_rejected (0.27s)
+    --- PASS: TestPGStoreContract/N3_new_registration_code_voids_old (0.22s)
+    --- PASS: TestPGStoreContract/N3_list_active_registration_codes (0.25s)
+    --- PASS: TestPGStoreContract/N3_bind_code_binds_active_user_without_changing_state (0.29s)
+    --- PASS: TestPGStoreContract/V1_A6_pending_list_scoped_to_owner (0.24s)
+    --- PASS: TestPGStoreContract/V1_A7_application_expires_by_clock (0.21s)
+    --- PASS: TestPGStoreContract/V1_pending_order_is_deterministic (0.21s)
+    --- PASS: TestPGStoreContract/V1_A3_A11_name_taken_case_insensitive (0.25s)
+    --- PASS: TestPGStoreContract/V1_A10_same_device_superseded_on_approve (0.22s)
+    --- PASS: TestPGStoreContract/V1_A2_pairing_failures_reject_at_max (0.27s)
+    --- PASS: TestPGStoreContract/V1_A4_A8_credential_taken_once (0.26s)
+    --- PASS: TestPGStoreContract/V2_A4_A12_revoke_frees_name_old_credential_stays_revoked (0.24s)
+    --- PASS: TestPGStoreContract/V2_A6_revoke_other_owner_forbidden (0.23s)
+    --- PASS: TestPGStoreContract/V2_A10_revoke_idempotent (0.23s)
+    --- PASS: TestPGStoreContract/V2_V8_hosted_not_revocable_in_console_but_retirable (0.19s)
+    --- PASS: TestPGStoreContract/V6_hosted_create_and_take (0.22s)
+    --- PASS: TestPGStoreContract/V8_hosted_reissue_rotates_credential (0.23s)
+    --- PASS: TestPGStoreContract/V6_hosted_token_expires (0.22s)
+    --- PASS: TestPGStoreContract/V2_A5_find_agent_by_name_prefers_active_then_latest_revoked (0.22s)
+    --- PASS: TestPGStoreContract/V8_hosted_suspend_resume_keeps_credential_and_name (0.20s)
+    --- PASS: TestPGStoreContract/V8_suspend_records_who_and_when_resume_clears (0.19s)
+    --- PASS: TestPGStoreContract/V2_A5_find_agent_by_name_tie_breaks_by_id (0.21s)
+    --- PASS: TestPGStoreContract/G_no_group_choice_joins_nothing (0.18s)
+    --- PASS: TestPGStoreContract/G_approve_only_into_own_or_member_group (0.22s)
+    --- PASS: TestPGStoreContract/N3_reset_password_revokes_only_that_users_sessions (0.21s)
+    --- PASS: TestPGStoreContract/R6_promote_to_platform_admin_atomic_with_audit (0.19s)
+    --- PASS: TestPGStoreContract/V2_revoked_before_pickup_no_credential (0.19s)
+    --- PASS: TestPGStoreContract/V2_list_agents_scoped_to_owner_case_insensitive (0.21s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/identity	47.081s

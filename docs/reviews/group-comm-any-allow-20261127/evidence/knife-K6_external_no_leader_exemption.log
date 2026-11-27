@@ -1,0 +1,5 @@
+--- FAIL: TestExternalGroupsAnyAllowPerGroupPG (13.04s)
+    group_routing_pg_test.go:537: leader-side leader-only group refused: extshared: capability not permitted for external seat
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	13.047s
+FAIL

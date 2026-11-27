@@ -1,0 +1,100 @@
+=== RUN   TestGroupLeaderOnlyCommunicationAndBypass
+--- PASS: TestGroupLeaderOnlyCommunicationAndBypass (0.00s)
+=== RUN   TestMemStoreContract
+=== RUN   TestMemStoreContract/N3_user_id_and_short_name_conflict_by_lowercase
+=== RUN   TestMemStoreContract/N3_first_admin_only_when_no_management_user
+=== RUN   TestMemStoreContract/N3_first_admin_refused_when_only_manager
+=== RUN   TestMemStoreContract/G_group_create_leader_name_code
+=== RUN   TestMemStoreContract/G_group_join_leave_close
+=== RUN   TestMemStoreContract/G_group_communication_creator_only_persisted
+=== RUN   TestMemStoreContract/G_group_communication_any_allow_per_group
+=== RUN   TestMemStoreContract/G_group_delete_creator_only_cascades
+=== RUN   TestMemStoreContract/G_group_member_rows_survive_revoke
+=== RUN   TestMemStoreContract/G_approve_group_choice_atomic
+=== RUN   TestMemStoreContract/G_hosted_group_choice_atomic
+=== RUN   TestMemStoreContract/N3_disable_revokes_sessions
+=== RUN   TestMemStoreContract/A11_set_user_type
+=== RUN   TestMemStoreContract/N3_get_user_by_short_name_case_insensitive
+=== RUN   TestMemStoreContract/N3_list_users_sorted_by_lowercase_id
+=== RUN   TestMemStoreContract/N3_session_expiry_and_inactive_user
+=== RUN   TestMemStoreContract/N3_logout_revokes_only_current_session
+=== RUN   TestMemStoreContract/N3_registration_code_one_shot_binds_identity
+=== RUN   TestMemStoreContract/N3_registration_code_expired_or_unknown_changes_nothing
+=== RUN   TestMemStoreContract/N3_identity_already_bound_rejected
+=== RUN   TestMemStoreContract/N3_new_registration_code_voids_old
+=== RUN   TestMemStoreContract/N3_list_active_registration_codes
+=== RUN   TestMemStoreContract/N3_bind_code_binds_active_user_without_changing_state
+=== RUN   TestMemStoreContract/V1_A6_pending_list_scoped_to_owner
+=== RUN   TestMemStoreContract/V1_A7_application_expires_by_clock
+=== RUN   TestMemStoreContract/V1_pending_order_is_deterministic
+=== RUN   TestMemStoreContract/V1_A3_A11_name_taken_case_insensitive
+=== RUN   TestMemStoreContract/V1_A10_same_device_superseded_on_approve
+=== RUN   TestMemStoreContract/V1_A2_pairing_failures_reject_at_max
+=== RUN   TestMemStoreContract/V1_A4_A8_credential_taken_once
+=== RUN   TestMemStoreContract/V2_A4_A12_revoke_frees_name_old_credential_stays_revoked
+=== RUN   TestMemStoreContract/V2_A6_revoke_other_owner_forbidden
+=== RUN   TestMemStoreContract/V2_A10_revoke_idempotent
+=== RUN   TestMemStoreContract/V2_V8_hosted_not_revocable_in_console_but_retirable
+=== RUN   TestMemStoreContract/V6_hosted_create_and_take
+=== RUN   TestMemStoreContract/V8_hosted_reissue_rotates_credential
+=== RUN   TestMemStoreContract/V6_hosted_token_expires
+=== RUN   TestMemStoreContract/V2_A5_find_agent_by_name_prefers_active_then_latest_revoked
+=== RUN   TestMemStoreContract/V8_hosted_suspend_resume_keeps_credential_and_name
+=== RUN   TestMemStoreContract/V8_suspend_records_who_and_when_resume_clears
+=== RUN   TestMemStoreContract/V2_A5_find_agent_by_name_tie_breaks_by_id
+=== RUN   TestMemStoreContract/G_no_group_choice_joins_nothing
+=== RUN   TestMemStoreContract/G_approve_only_into_own_or_member_group
+=== RUN   TestMemStoreContract/N3_reset_password_revokes_only_that_users_sessions
+=== RUN   TestMemStoreContract/R6_promote_to_platform_admin_atomic_with_audit
+=== RUN   TestMemStoreContract/V2_revoked_before_pickup_no_credential
+=== RUN   TestMemStoreContract/V2_list_agents_scoped_to_owner_case_insensitive
+--- PASS: TestMemStoreContract (0.00s)
+    --- PASS: TestMemStoreContract/N3_user_id_and_short_name_conflict_by_lowercase (0.00s)
+    --- PASS: TestMemStoreContract/N3_first_admin_only_when_no_management_user (0.00s)
+    --- PASS: TestMemStoreContract/N3_first_admin_refused_when_only_manager (0.00s)
+    --- PASS: TestMemStoreContract/G_group_create_leader_name_code (0.00s)
+    --- PASS: TestMemStoreContract/G_group_join_leave_close (0.00s)
+    --- PASS: TestMemStoreContract/G_group_communication_creator_only_persisted (0.00s)
+    --- PASS: TestMemStoreContract/G_group_communication_any_allow_per_group (0.00s)
+    --- PASS: TestMemStoreContract/G_group_delete_creator_only_cascades (0.00s)
+    --- PASS: TestMemStoreContract/G_group_member_rows_survive_revoke (0.00s)
+    --- PASS: TestMemStoreContract/G_approve_group_choice_atomic (0.00s)
+    --- PASS: TestMemStoreContract/G_hosted_group_choice_atomic (0.00s)
+    --- PASS: TestMemStoreContract/N3_disable_revokes_sessions (0.00s)
+    --- PASS: TestMemStoreContract/A11_set_user_type (0.00s)
+    --- PASS: TestMemStoreContract/N3_get_user_by_short_name_case_insensitive (0.00s)
+    --- PASS: TestMemStoreContract/N3_list_users_sorted_by_lowercase_id (0.00s)
+    --- PASS: TestMemStoreContract/N3_session_expiry_and_inactive_user (0.00s)
+    --- PASS: TestMemStoreContract/N3_logout_revokes_only_current_session (0.00s)
+    --- PASS: TestMemStoreContract/N3_registration_code_one_shot_binds_identity (0.00s)
+    --- PASS: TestMemStoreContract/N3_registration_code_expired_or_unknown_changes_nothing (0.00s)
+    --- PASS: TestMemStoreContract/N3_identity_already_bound_rejected (0.00s)
+    --- PASS: TestMemStoreContract/N3_new_registration_code_voids_old (0.00s)
+    --- PASS: TestMemStoreContract/N3_list_active_registration_codes (0.00s)
+    --- PASS: TestMemStoreContract/N3_bind_code_binds_active_user_without_changing_state (0.00s)
+    --- PASS: TestMemStoreContract/V1_A6_pending_list_scoped_to_owner (0.00s)
+    --- PASS: TestMemStoreContract/V1_A7_application_expires_by_clock (0.00s)
+    --- PASS: TestMemStoreContract/V1_pending_order_is_deterministic (0.00s)
+    --- PASS: TestMemStoreContract/V1_A3_A11_name_taken_case_insensitive (0.00s)
+    --- PASS: TestMemStoreContract/V1_A10_same_device_superseded_on_approve (0.00s)
+    --- PASS: TestMemStoreContract/V1_A2_pairing_failures_reject_at_max (0.00s)
+    --- PASS: TestMemStoreContract/V1_A4_A8_credential_taken_once (0.00s)
+    --- PASS: TestMemStoreContract/V2_A4_A12_revoke_frees_name_old_credential_stays_revoked (0.00s)
+    --- PASS: TestMemStoreContract/V2_A6_revoke_other_owner_forbidden (0.00s)
+    --- PASS: TestMemStoreContract/V2_A10_revoke_idempotent (0.00s)
+    --- PASS: TestMemStoreContract/V2_V8_hosted_not_revocable_in_console_but_retirable (0.00s)
+    --- PASS: TestMemStoreContract/V6_hosted_create_and_take (0.00s)
+    --- PASS: TestMemStoreContract/V8_hosted_reissue_rotates_credential (0.00s)
+    --- PASS: TestMemStoreContract/V6_hosted_token_expires (0.00s)
+    --- PASS: TestMemStoreContract/V2_A5_find_agent_by_name_prefers_active_then_latest_revoked (0.00s)
+    --- PASS: TestMemStoreContract/V8_hosted_suspend_resume_keeps_credential_and_name (0.00s)
+    --- PASS: TestMemStoreContract/V8_suspend_records_who_and_when_resume_clears (0.00s)
+    --- PASS: TestMemStoreContract/V2_A5_find_agent_by_name_tie_breaks_by_id (0.00s)
+    --- PASS: TestMemStoreContract/G_no_group_choice_joins_nothing (0.00s)
+    --- PASS: TestMemStoreContract/G_approve_only_into_own_or_member_group (0.00s)
+    --- PASS: TestMemStoreContract/N3_reset_password_revokes_only_that_users_sessions (0.00s)
+    --- PASS: TestMemStoreContract/R6_promote_to_platform_admin_atomic_with_audit (0.00s)
+    --- PASS: TestMemStoreContract/V2_revoked_before_pickup_no_credential (0.00s)
+    --- PASS: TestMemStoreContract/V2_list_agents_scoped_to_owner_case_insensitive (0.00s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/identity	0.018s

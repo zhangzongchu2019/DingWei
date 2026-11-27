@@ -1,0 +1,8 @@
+--- FAIL: TestGroupLeaderOnlyCommunicationAndBypass (0.00s)
+    group_communication_test.go:35: Lead -> Alpha: false <nil> want true
+--- FAIL: TestMemStoreContract (0.00s)
+    --- FAIL: TestMemStoreContract/G_group_communication_any_allow_per_group (0.00s)
+        contract.go:1438: ag-z -> ag-l: false <nil> want true
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/identity	0.017s
+FAIL
