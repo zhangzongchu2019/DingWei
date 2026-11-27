@@ -18,3 +18,8 @@
 - [x] T-06 r67只集成本件、版本独立同抬并完成官方构建/PG strict/双引擎全量墙钟门（源 147a1cfcde249bba2208d41a3f565f0ab95621ae；证据 docs/reviews/r67-integration-20261126）。
 
 2026-11-26T15:20:13.506494+00:00 coder56solzzc：r67基bce1e1ee无冲突no-ff合a571e5c9，SOURCE 147a1cfcde249bba2208d41a3f565f0ab95621ae。View服务本体＋renderer必须先于或同窗Hub，回退反序；四组合实测已入报告。T-04的macOS现场仍未验，继续未勾、不归档；未部署、推main或升级席位。
+
+
+## S-R67-CLOSEOUT 交接
+
+2026-11-27 qwen38mvb4；发布SOURCE 147a1cfcde249bba2208d41a3f565f0ab95621ae、结项基 09952ed533324cf8ae290921dfb2151a3a465298。完成：T-01/02/03/05/06原已勾保持；独立复核PASS（review/qwen38mvb4/view-idle-stream-review-20261126 @ 1d5c31611a071ea634500a1c06242e23c5b57172）、r67集成与现网切换完成（SafetyHold后组长裁定五MANUAL_ACCEPT，㊿-补195 @ 14f803377ac4fa9f91f53997a2bf0a39356868b4；A结项复核 138ced6f77997cd122cb4836915435352f4b51d9 PASS）。阻塞/未完成：T-04的macOS Safari原机现场确认（空闲后发信实时输出）未做，nginx运行时未现场核验；运维收口不替代业主现场业务验收。下一步：组长安排龙光星macOS现场实测，完成后勾T-04并于下一版结项归档；不执行方案甲第4～7步。

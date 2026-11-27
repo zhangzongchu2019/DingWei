@@ -11,3 +11,7 @@
 
 
 回退/恢复旧release导致MainPID变化后，下一轮切换仍须按 [发布单S1进程钉值规则](HUB-RELEASE-ORDER.template.md) 重取所有进程基准，核OPENING_HUB_PID、manifest与配对预检，并附相对冻结候选完整diff。reset-failed只清systemd失败态，不恢复旧PID、不自动授权下一轮切换，不得用停前PID或放宽守卫顶替读回。r66的422876→738946（仍旧r65）与切后747123（新r66）是三个不同基准。
+
+## 回退安全门：按切点区分切前存量与切后新增（R67-O2）
+
+自动回退前的非终态安全门须按ID集与切点分组：切前历史存量（含发往长回合席位、delivered/injected等待对方回合的正常在途件）是基线，不得计为切后回归；切后新增admission_unknown、新增非终态或状态退化才是回退阻断项。r67现口径把切前历史非终态42/43条全部计入门内，使自动回退必拒（restore_failed:rollback_outbound_intent_nonterminal），只能SafetyHold交人工裁定；「同一N条」字面口径不严谨，应按ID集比较（切前集合保持＋切后新增集合为空），不按计数。放宽口径时不得把正常在途计入回归，也不得忽略切后新增unknown。r67实证与裁定五：㊿-补195 @ 14f803377ac4fa9f91f53997a2bf0a39356868b4；只读对账docs/reviews/prodops-r67-prod-20261126/RULING3-READONLY.md（BACKUP_COUNT 43、切前仅1条正常推进、切后admission_unknown 0）。本段只补清单检查，不授予回退或现网权限。

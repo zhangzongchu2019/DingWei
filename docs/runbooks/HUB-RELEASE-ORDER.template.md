@@ -39,3 +39,11 @@
 - 核运行件、预检与manifest三者同一版本，再采/刷新fresh snapshot和manifest；时效按实际captured_utc计算，不能用文件名或旧预检日志顶替。本步骤与正式二键opening输入、完整manifest严格区分，不混传。
 
 r66实证：旧r65 PID422876 经S1变为738946，候选若仍钉422876即不自洽；获准运行件只改LOCK_REQUEST_ID及OPENING_HUB_PID两行，preflight只同步CONTROLLER_SHA，切后新r66 PID才是747123。完整diff在同一冻结提交 `docs/reviews/prodops-r66-prod-20261126/raw/controller-full.diff`、`raw/preflight-full.diff`，详见 `HOLD-DIFF.md`。本段只补发布单检查，不执行重启或修改运行件。
+
+## 切后heartbeat门：等terminal就绪再判（R67-O1）
+
+切新Hub后的具名heartbeat探针门须等探测席terminal就绪后再判：新Hub刚起时探测席可能尚无terminal，View journal出现409 event_stream_unavailable属启动窗口现象，不是产品缺陷。门应做有界等待/复测（逐轮记UTC与读数），terminal就绪后仍无heartbeat才判红；不得仅凭启动窗口409触发SafetyHold/回退，也不得放宽门到忽略真实心跳缺失。r67实证：00:39:59Z named_heartbeat_45s_gate_red（新View journal三行409，新Hub刚起、探测席暂无terminal），00:45:33Z复测PASS；裁定与开放项见㊿-补195 @ 14f803377ac4fa9f91f53997a2bf0a39356868b4，只读对账见docs/reviews/prodops-r67-prod-20261126/RULING3-READONLY.md。本段只补发布单检查，不授予现网权限。
+
+## 控制器级逻辑改动：独立逐行复核＋真实收据路径模拟（R67 B-1教训）
+
+运行控制器相对冻结候选除常量（锁owner/request、进程PID、SHA钉值）外有任何逻辑改动时，必须独立逐行复核，且模拟必须调用真实判定/收据函数（如check_view_unchanged、pass_result）而非桩；配合ast属性审计（READ_BUT_NEVER_ASSIGNED）与覆盖成功/失败/超时/回退路径的场景矩阵，成功路径须唯一SWITCH_PASS且rc0。「只填常量」自判不能替代独立复核。r67 B-1实证：候选在收据路径读未赋值属性，成功必回退（REWORK a9b791c1），返工e8e8ebd7把模拟改为执行真实check_view_unchanged后7/7、S0/S1唯一SWITCH_PASS rc0才暴露并闭合；见docs/reviews/qwen38mvb4-r67-controller-rereview-20261126 @ d4eab763695908ce61d99661ec86b57e8020194d。本段只补发布单检查，不执行重启或修改运行件。
