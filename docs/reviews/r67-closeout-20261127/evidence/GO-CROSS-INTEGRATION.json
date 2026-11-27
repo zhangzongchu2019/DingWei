@@ -1,0 +1,34 @@
+{
+ "cross": {
+  "github.com/zhangzongchu2019/dingwei/cmd/workpulse": {
+   "author": {
+    "pass": 326,
+    "fail": 0,
+    "skip": 8
+   },
+   "mine": {
+    "pass": 326,
+    "fail": 0,
+    "skip": 8
+   },
+   "match": true
+  },
+  "github.com/zhangzongchu2019/dingwei/internal/m8": {
+   "author": {
+    "pass": 1850,
+    "fail": 0,
+    "skip": 29
+   },
+   "mine": {
+    "pass": 1850,
+    "fail": 0,
+    "skip": 29
+   },
+   "match": true
+  },
+  "github.com/zhangzongchu2019/dingwei/internal/version": {
+   "note": "not in B gate list (internal/version)"
+  }
+ },
+ "all_match": true
+}

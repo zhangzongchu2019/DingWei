@@ -1,0 +1,33 @@
+{
+ "label": "helper-attempt2",
+ "rc": 1,
+ "start_utc": "2026-11-27T02:32:54Z",
+ "end_utc": "2026-11-27T02:44:27Z",
+ "profiles": [
+  {
+   "actual": 1368,
+   "actual_SH_DRIVER": "claude",
+   "expected": 1368,
+   "files": 100,
+   "groups": [
+    1356,
+    12
+   ],
+   "profile": "claude",
+   "rc": 1
+  },
+  {
+   "actual": 1368,
+   "actual_SH_DRIVER": "codex",
+   "expected": 1368,
+   "files": 100,
+   "groups": [
+    1356,
+    12
+   ],
+   "profile": "codex",
+   "rc": 0
+  }
+ ],
+ "classification": "environment/load-timing flake family registered as r64b O-2 (guide_staging boundary / dispatch_lifecycle AdmissionDeadline); B helper source zero diff; isolated reruns green"
+}

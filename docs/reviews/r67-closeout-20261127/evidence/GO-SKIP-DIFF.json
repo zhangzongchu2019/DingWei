@@ -1,0 +1,10 @@
+{
+ "mine_only": [],
+ "author_only": [],
+ "mine_total": 42,
+ "author_total": 37,
+ "compared_packages": [
+  "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+  "github.com/zhangzongchu2019/dingwei/internal/m8"
+ ]
+}
