@@ -1,0 +1,17 @@
+# K2 受权检索设计
+
+KBK2-001～008覆盖本件新增接口与状态。保持冻结datad.KBProvider；Query返回KBHit，其中Source是服务端HMAC不透明引用。QueryPage另返Meta与SourceAnchor（repository/ref/commit/path/chunk/原锚/indexed_at/generation），Fetch逐次重新授权并验证引用；未注册HTTP/工具。
+
+K1整代是单个JSON文件，不能在冷Query中调用LoadCurrent后声称无权正文未读。因此NewProvider及可信内部RefreshVerifiedLocal先从已验证整代加载私有只读catalog，正文和Meta分开存；这是内部初始化/构建，不是用户查询。用户Query只读CURRENT元数据核对当前generation，先按可信主体/企业/owner-domain-visibility精确三元组形成CandidateSet，engine只能枚举该IDs且Read先核集合。索引代际前进后Query拒绝，必须内部刷新，不自动冷读全库。spy计数的是用户查询阶段的body访问；不谎称内部初始化从未读取整代。
+
+SandboxPolicy是明确合成身份的可信harness注册表，Bind产生本实例专属不透明context绑定；任何HTTP/模型自报字符串不是Bind依据。逐次Resolve校enterprise/principal/policy/revision与显式grants，不默认public或owner。真实授权桥接另单。策略变化改变revision及权限fingerprint，撤销成员清nonce；同名他部署不能借context。授权在审计前后重核。
+
+cursor HMAC绑定主体授权fingerprint（含企业/策略/revision/grants）、query hash、repository+ref scope、generation和排序位置。不透明fetch引用另绑定同一授权/scope/generation及Source ID。每页和fetch重新授权，无缓存授权回退。provider重启更换随机key使旧引用保守失效。参数无效、无权、不存在、零匹配、旧代、审计故障均为单例NOT_FOUND_OR_HIDDEN，失败返回空结构；不返回全局数目。
+
+内部catalog校验Source ID/commit/Meta/块摘要与ordinal，engine只返回Source ID/score，wrapper再关联本代可信Meta/锚并拒绝未授权/重复/未知ID和非法score。引擎不提供任意path/owner/public默认字段。每个结果和锚切片返回拷贝，不让调用者修改catalog。
+
+每次query/page/fetch/拒绝尝试AppendKnowledgeAudit；允许正文返回前可靠写入成功，失败关闭。字段含query_id、已核principal、企业、scope/ref/generation、只基于受权阶段的候选/命中数、allow/deny、闭集理由、时刻和稳定Source IDs；不记原查询/正文/私有路径或过滤前全库数。DatadAudit仅用返回error的AppendAudit，不复用旧void audit。拒绝的审计也失败时仍拒读，不宣称记录已写成功。
+
+Ingest(KBDoc)永远拒绝；BuildVerifiedLocal只保留K1已验证的具体GitReader/AdmissionGate内部构建通路，构建后显式刷新catalog，无UI/工具接线。旧FSGrep不参与本provider，不将全索引目录挂给旧HTTP；旧HTTP即便误配本provider也无可信绑定，query失败且coordinator不能绕Ingest。旧FSGrep原实现未修，正式接线前仍须关闭/改造旧旁路，本单不宣称生产已修。
+
+并发：provider锁保护catalog、K1 builder锁与跨进程writer flock保证请求期间generation一致。策略注册表独立锁，审计前后重核覆盖撤权交错；不承诺跨真实授权数据库与响应网络事务的原子性。多provider读写竞争可能保守拒绝。无网络UI，不作跨代实时授权或远程时序不可区分的生产保证；本轮验证候选/读体/计分和返回内容隔离，不用耗时读数宣称消除了所有物理侧信道。
