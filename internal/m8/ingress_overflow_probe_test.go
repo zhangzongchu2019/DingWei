@@ -3,11 +3,12 @@
 package m8
 
 import (
+	"bufio"
 	"context"
-	"database/sql"
 	"encoding/json"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"sort"
 	"strings"
@@ -276,18 +277,27 @@ func TestIngressPathMeasurements(t *testing.T) {
 		overflowProbeStats(t, stage, ds)
 	}
 	// 仅本地故障注入：SQLite 读事务升级可能立即 BUSY，而不是等满 busy_timeout。
-	db, err := sql.Open("sqlite", "file:"+history.Path()+"?_pragma=busy_timeout(2000)")
+	// 外部故障客户端持锁；Hub包不新增数据库句柄，遵守仓储边界。
+	lock := exec.Command("python3", "-u", "-c", `import sqlite3,sys
+c=sqlite3.connect(sys.argv[1]); c.execute('BEGIN IMMEDIATE')
+print('LOCKED',flush=True); sys.stdin.readline(); c.rollback(); c.close()
+`, history.Path())
+	lock.Env = []string{"PATH=" + os.Getenv("PATH"), "HOME=" + os.Getenv("HOME")}
+	out, err := lock.StdoutPipe()
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer db.Close()
-	lock, err := db.Conn(ctx)
+	in, err := lock.StdinPipe()
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer lock.Close()
-	if _, err = lock.ExecContext(ctx, "BEGIN IMMEDIATE"); err != nil {
+	if err = lock.Start(); err != nil {
 		t.Fatal(err)
+	}
+	defer func() { _ = in.Close(); _ = lock.Process.Kill() }()
+	scan := bufio.NewScanner(out)
+	if !scan.Scan() || scan.Text() != "LOCKED" {
+		t.Fatal("external lock fixture not ready")
 	}
 	done := make(chan error, 1)
 	start := time.Now()
@@ -305,8 +315,11 @@ func TestIngressPathMeasurements(t *testing.T) {
 		t.Fatal("Append committed through external write lock")
 	}
 	appendDuration := time.Since(start)
-	if _, err = lock.ExecContext(ctx, "ROLLBACK"); err != nil {
+	if _, err = in.Write([]byte("release\n")); err != nil {
 		t.Fatal(err)
+	}
+	if err = lock.Wait(); err != nil {
+		t.Fatal("external lock fixture did not exit cleanly")
 	}
 	if _, err := history.Append(ctx, c.ownerKey, c.metricsAgentID, c.sessionName, "db-unlocked-probe", "session_event", []byte(body), time.Now()); err != nil {
 		t.Fatal("Append did not recover after unlock", err)
