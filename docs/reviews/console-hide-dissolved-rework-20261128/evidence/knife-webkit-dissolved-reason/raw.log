@@ -1,0 +1,20 @@
+[REVIEW_ENGINE] requested=webkit actual=webkit browser=26.6
+PASS HD1 initial left menu lists valid-group externals and plain externals
+HD7_STALE_TAB {"agentStillOnline":true,"stateText":"已解散","stateHidden":false,"reasonHidden":false,"reasonVisible":true,"reasonText":"该 Agent 已离线，暂不可交互","disabled":"true","offlineClass":true,"panePointerEvents":"none","samePane":true,"sameSrc":true}
+FAIL HD7 dissolved snapshot overrides stale online agent without list refresh HD7 dissolved banner wording
++ actual - expected
+
++ '该 Agent 已离线，暂不可交互'
+- '该临时编组已解散，会话不可再交互'
+
+PASS HD2 dissolved group external leaves menu on refresh; valid-group external stays; history stays
+FAIL HD3 open dissolved session tab shows 已解散 hint, not blank and not plain offline dissolved reason banner wording
++ actual - expected
+
++ '该 Agent 已离线，暂不可交互'
+- '该临时编组已解散，会话不可再交互'
+
+PASS HD4 plain offline agent keeps original offline wording
+PASS HD5 expires_at passed without dissolved_at still hides and hints (no worker wait)
+PASS HD6 no page errors across the whole flow
+RESULT fail=2

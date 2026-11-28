@@ -1,0 +1,90 @@
+[
+  {
+    "engine": "chromium",
+    "knife": "dissolved-hint",
+    "rc": 2,
+    "business_failures": [
+      "FAIL HD7 dissolved snapshot overrides stale online agent without list refresh HD7 dissolved must override stale online state",
+      "FAIL HD3 open dissolved session tab shows \u5df2\u89e3\u6563 hint, not blank and not plain offline page.waitForFunction: Timeout 8000ms exceeded.",
+      "FAIL HD5 expires_at passed without dissolved_at still hides and hints (no worker wait) page.waitForFunction: Timeout 8000ms exceeded."
+    ]
+  },
+  {
+    "engine": "chromium",
+    "knife": "dissolved-reason",
+    "rc": 2,
+    "business_failures": [
+      "FAIL HD7 dissolved snapshot overrides stale online agent without list refresh HD7 dissolved banner wording",
+      "FAIL HD3 open dissolved session tab shows \u5df2\u89e3\u6563 hint, not blank and not plain offline dissolved reason banner wording"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "knife": "expiry-criterion",
+    "rc": 2,
+    "business_failures": [
+      "FAIL HD5 expires_at passed without dissolved_at still hides and hints (no worker wait) page.waitForFunction: Timeout 8000ms exceeded."
+    ]
+  },
+  {
+    "engine": "chromium",
+    "knife": "temp-refresh-apply",
+    "rc": 2,
+    "business_failures": [
+      "FAIL HD7 dissolved snapshot overrides stale online agent without list refresh page.evaluate: TypeError: Cannot read properties of null (reading 'textContent')",
+      "FAIL HD3 open dissolved session tab shows \u5df2\u89e3\u6563 hint, not blank and not plain offline page.waitForFunction: Timeout 8000ms exceeded."
+    ]
+  },
+  {
+    "engine": "chromium",
+    "knife": "dissolved-priority",
+    "rc": 2,
+    "business_failures": [
+      "FAIL HD7 dissolved snapshot overrides stale online agent without list refresh HD7 dissolved must override stale online state"
+    ]
+  },
+  {
+    "engine": "webkit",
+    "knife": "dissolved-hint",
+    "rc": 2,
+    "business_failures": [
+      "FAIL HD7 dissolved snapshot overrides stale online agent without list refresh HD7 dissolved must override stale online state",
+      "FAIL HD3 open dissolved session tab shows \u5df2\u89e3\u6563 hint, not blank and not plain offline page.waitForFunction: Timeout 8000ms exceeded.",
+      "FAIL HD5 expires_at passed without dissolved_at still hides and hints (no worker wait) page.waitForFunction: Timeout 8000ms exceeded."
+    ]
+  },
+  {
+    "engine": "webkit",
+    "knife": "dissolved-reason",
+    "rc": 2,
+    "business_failures": [
+      "FAIL HD7 dissolved snapshot overrides stale online agent without list refresh HD7 dissolved banner wording",
+      "FAIL HD3 open dissolved session tab shows \u5df2\u89e3\u6563 hint, not blank and not plain offline dissolved reason banner wording"
+    ]
+  },
+  {
+    "engine": "webkit",
+    "knife": "expiry-criterion",
+    "rc": 2,
+    "business_failures": [
+      "FAIL HD5 expires_at passed without dissolved_at still hides and hints (no worker wait) page.waitForFunction: Timeout 8000ms exceeded."
+    ]
+  },
+  {
+    "engine": "webkit",
+    "knife": "temp-refresh-apply",
+    "rc": 2,
+    "business_failures": [
+      "FAIL HD7 dissolved snapshot overrides stale online agent without list refresh page.evaluate: TypeError: null is not an object (evaluating 'state.textContent')",
+      "FAIL HD3 open dissolved session tab shows \u5df2\u89e3\u6563 hint, not blank and not plain offline page.waitForFunction: Timeout 8000ms exceeded."
+    ]
+  },
+  {
+    "engine": "webkit",
+    "knife": "dissolved-priority",
+    "rc": 2,
+    "business_failures": [
+      "FAIL HD7 dissolved snapshot overrides stale online agent without list refresh HD7 dissolved must override stale online state"
+    ]
+  }
+]

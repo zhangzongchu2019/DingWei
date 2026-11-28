@@ -1,0 +1,12 @@
+{"Time":"2026-11-28T18:14:10.464896616Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/identity"}
+{"Time":"2026-11-28T18:14:10.467661846Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/identity","Test":"TestDissolvedTempGroupOnlyAgentIDsPG"}
+{"Time":"2026-11-28T18:14:10.467679774Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/identity","Test":"TestDissolvedTempGroupOnlyAgentIDsPG","Output":"=== RUN   TestDissolvedTempGroupOnlyAgentIDsPG\n"}
+{"Time":"2026-11-28T18:14:12.928567429Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/identity","Test":"TestDissolvedTempGroupOnlyAgentIDsPG","Output":"--- PASS: TestDissolvedTempGroupOnlyAgentIDsPG (2.46s)\n"}
+{"Time":"2026-11-28T18:14:12.929161931Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/identity","Test":"TestDissolvedTempGroupOnlyAgentIDsPG","Elapsed":2.46}
+{"Time":"2026-11-28T18:14:12.929185788Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/identity","Test":"TestConsoleAgentsEndpointHidesDissolvedPG"}
+{"Time":"2026-11-28T18:14:12.929191758Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/identity","Test":"TestConsoleAgentsEndpointHidesDissolvedPG","Output":"=== RUN   TestConsoleAgentsEndpointHidesDissolvedPG\n"}
+{"Time":"2026-11-28T18:14:16.930209961Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/identity","Test":"TestConsoleAgentsEndpointHidesDissolvedPG","Output":"--- PASS: TestConsoleAgentsEndpointHidesDissolvedPG (4.00s)\n"}
+{"Time":"2026-11-28T18:14:16.930241778Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/identity","Test":"TestConsoleAgentsEndpointHidesDissolvedPG","Elapsed":4}
+{"Time":"2026-11-28T18:14:16.931317193Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/identity","Output":"PASS\n"}
+{"Time":"2026-11-28T18:14:16.932175579Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/identity","Output":"ok  \tgithub.com/zhangzongchu2019/dingwei/internal/identity\t6.467s\n"}
+{"Time":"2026-11-28T18:14:16.932224294Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/identity","Elapsed":6.467}
