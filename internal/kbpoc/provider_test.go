@@ -419,7 +419,7 @@ func TestK2AuditFieldsNoBodyOrRawQuery(t *testing.T) {
 		if a.QueryID == "" || a.Principal != "alpha" || a.Enterprise != "fixture-enterprise" || a.Scope == "" || a.Ref != RefMain || a.Generation == "" || a.Outcome != "allowed" || a.At.IsZero() || a.Hits != 2 {
 			t.Fatal("incomplete reliable audit")
 		}
-		if strings.Contains(string(raw), "public answer") || strings.Contains(string(raw), "private.md") || strings.Contains(string(raw), "needle") {
+		if strings.Contains(string(raw), "public answer") || strings.Contains(string(raw), "private.md") || strings.Contains(string(raw), "needle") || strings.Contains(string(raw), "\\u0000") {
 			t.Fatal("audit leaked raw query/body/private path")
 		}
 	}

@@ -3,10 +3,10 @@
 import argparse,json,os,pathlib,re,subprocess,tempfile
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 CUTS=[
- ('KBK2-002-selector','provider.go','if permitted(a, entry.meta) {','if true {',1,'TestK2AuthorizedBeforeBodyAndScoring','unauthorized source reached engine enumeration'),
+ ('KBK2-002-selector','provider.go','if permitted(a, entry.meta) {','if permitted(a, entry.meta) || !permitted(a, entry.meta) {',1,'TestK2AuthorizedBeforeBodyAndScoring','unauthorized source reached engine enumeration'),
  ('KBK2-003-meta','provider.go','!stableKey.MatchString(m.OwnerKey) || ','',1,'TestK2CatalogRejectsMissingOrCrossGenerationMeta','nonuniform hidden/notfound error'),
  ('KBK2-004-binding','provider.go','return s.Kind == kind && s.Binding == accessFingerprint(a) && s.Generation == p.catalog.generation && s.Scope == p.scope()','return s.Kind == kind',1,'TestK2CursorBindsQueryPrincipalScopePolicy','nonuniform hidden/notfound error'),
- ('KBK2-004-generation','provider.go','if p.catalog.generation != id {','if false {',2,'TestK2GenerationChangeRejectsOldCatalogAndReferences','nonuniform hidden/notfound error'),
+ ('KBK2-004-generation','provider.go','if p.catalog.generation != id {','if p.catalog.generation != id && false {',2,'TestK2GenerationChangeRejectsOldCatalogAndReferences','nonuniform hidden/notfound error'),
  ('KBK2-005-audit','provider.go','if event.QueryID == "" || event.At.IsZero() || p.audit.AppendKnowledgeAudit(ctx, event) != nil {\n\t\treturn ErrHidden\n\t}','if event.QueryID == "" || event.At.IsZero() || p.audit.AppendKnowledgeAudit(ctx, event) != nil {\n\t\treturn nil\n\t}',1,'TestK2AuditFailureClosedAndPolicyRace','nonuniform hidden/notfound error'),
  ('KBK2-005-denied-audit','provider.go','if queryID == "" {','if true {',1,'TestK2UniformDenialAndNoDefaultPrincipal','denied request missing audit'),
  ('KBK2-006-uniform','provider.go','errors.New("NOT_FOUND_OR_HIDDEN")','errors.New("private_backend_detail")',1,'TestK2UniformDenialAndNoDefaultPrincipal','nonuniform hidden/notfound error'),

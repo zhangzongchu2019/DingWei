@@ -356,7 +356,10 @@ func (p *Provider) unseal(token string) (sealed, error) {
 	}
 	return s, nil
 }
-func (p *Provider) scope() string { return p.builder.repository + "\x00" + p.ref }
+func (p *Provider) scope() string {
+	raw, _ := json.Marshal([]string{p.builder.repository, p.ref})
+	return string(raw)
+}
 func (p *Provider) validate(s sealed, a Access, kind string) bool {
 	return s.Kind == kind && s.Binding == accessFingerprint(a) && s.Generation == p.catalog.generation && s.Scope == p.scope()
 }
