@@ -14,9 +14,9 @@
 
 ## 可重放门
 
-`python3 tools/mcp-auto-recv/test_recv.py`：28项独立用例通过。含真实安装runtime子进程＋本地HTTP假网关＋假摘要可执行程序，100次空check与recv空的模型调用0，保存后ACK，重投/新gen仅一次摘要，ACK响应丢失、旧租约409重领、磁盘失败、容量、模型未知/重启、401/429/限额、配置CAS/owned卸载、JSONC注释、自定义hook、OAuth PKCE与回调、版本/身份/重定向/凭据权限。
+`python3 tools/mcp-auto-recv/test_recv.py`：29项独立用例通过。含真实安装runtime子进程＋本地HTTP假网关＋假摘要可执行程序，100次空check与recv空的模型调用0，保存后ACK，重投/新gen仅一次摘要，ACK响应丢失、旧租约409重领、磁盘失败、容量、模型未知/重启、401/429/限额、配置CAS/owned卸载、JSONC注释、自定义hook、OAuth PKCE与回调、版本/身份/重定向/凭据权限。
 
-`python3 tools/mcp-auto-recv/mutations.py`：10刀，每刀基线0、撤修1（正式断言红）、恢复0。对应版本限定、凭据权限、trust状态、空检门、同ID去重、保存优先ACK、unknown栅栏、每小时预算、owned节点保护、Gemini超时毫秒。AR-S10刀只证明配置单位，不替代真实矩阵。
+`python3 tools/mcp-auto-recv/mutations.py`：11刀，每刀基线0、撤修1（正式断言红）、恢复0。对应版本限定、凭据权限、trust状态、空检门、同ID去重、保存优先ACK、unknown栅栏、每小时预算、owned节点保护、Gemini超时毫秒。AR-S11刀只证明配置单位，不替代真实矩阵。
 
 完整 `scripts/run-build-tests.sh` 与 OpenSpec strict 为本仓规定门；完整输出由交件者保存并报最终退出码，不能把上述新增包测试替代仓库门。OpenSpec保持原规格不新增/改写，本单范围限定tools与docs/guides，实施进度仅在本新建文档回写。
 
@@ -42,4 +42,6 @@ Python 3.10+标准库，缺解释器不自动装包；服务端self缺失时只�
 
 交接记录：本轮实现与隔离门完成后按Git坐标交审；下一步等独立复核和首台本人实测，不把本轮门当生产发布GO。原文档设计分支不改写，网关/helper/版本/既有配置无改动。
 
-最终门：完整canonical rc0，helper两profile各1368/1368（100文件），Python27文件与shell2门齐；strict70/0，最终三项静态门全0。canonical期间既有受测源码与基线逐字等同；新目录由28项隔离测试与10刀单独覆盖。机器可读结果见results.json，原始日志在交件席本地私有测试目录保存，独立复核可按仓内命令重放。
+最终门：完整canonical rc0，helper两profile各1368/1368（100文件），Python27文件与shell2门齐；strict70/0，最终三项静态门全0。canonical期间既有受测源码与基线逐字等同；新目录由29项隔离测试与11刀单独覆盖。机器可读结果见results.json，原始日志在交件席本地私有测试目录保存，独立复核可按仓内命令重放。
+
+UTF-8补充：曾复现8条有效长度ID与emoji摘录编码为36509字节，超过32000门；现按JSON/UTF-8预算逐条缩小摘录，保留全批ID和各条真实摘录，JSON完整。新增正式负测及独立UTF-8撤修刀，不用字符数冒充字节预算。

@@ -360,6 +360,14 @@ class Cases(unittest.TestCase):
         self.assertIn(b'OnUnitActiveSec=60', list(install.templates(self.profile, 'systemd').values())[1])
         self.assertIn(b'* * * * * ', next(iter(install.templates(self.profile, 'cron').values())))
 
+    def test_worker_input_byte_budget_preserves_all_unicode_deliveries(self):
+        rows = [{'id':'"'*255+str(i),'body':'😀'*1000} for i in range(8)]
+        text = runner.prompt_for(rows)
+        self.assertLessEqual(len(text.encode()), 32000)
+        data = json.loads(text.split('\n',1)[1])
+        self.assertEqual(len(data), 8)
+        self.assertTrue(all(row['excerpt'] for row in data))
+
     def test_optional_claude_worker_no_tools_flags_no_session(self):
         result = subprocess.CompletedProcess([], 0, stdout='2.1.215 (Claude Code)', stderr='')
         with patch('summary_claude.subprocess.run', return_value=result):

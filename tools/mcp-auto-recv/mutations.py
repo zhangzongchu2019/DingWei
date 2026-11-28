@@ -8,6 +8,7 @@ import sys
 import tempfile
 
 CUTS = [
+ ('AR-S05-utf8', 'runner.py', 'max_excerpt_json_bytes = budget // max(1, len(items))', 'max_excerpt_json_bytes = 1000000', 'test_worker_input_byte_budget_preserves_all_unicode_deliveries'),
  ('AR-S01', 'install.py', "p['state'] = 'planned' if p['version'] in VERSIONS[p['client']] else 'unsupported_profile'", "p['state'] = 'planned'", 'test_S01_unknown_version_no_config_write'),
  ('AR-S02', 'secure.py', 'if private and stat.S_IMODE(st.st_mode) & 0o077:', 'if False:', 'test_S02_credential_permissions_symlink_origin_binding'),
  ('AR-S03', 'recv.py', "if not profile.get('trusted'):", 'if False:', 'test_S03_pending_trust_not_active'),
