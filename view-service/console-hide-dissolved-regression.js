@@ -27,6 +27,9 @@ const replace = (text, from, to) => {
 };
 switch (mutation) {
   case '': break;
+  case 'dissolved-priority':
+    html = replace(html, 'var online=agentSnapshot.get(session)===true&&!dissolved;', 'var online=agentSnapshot.get(session)===true;');
+    break;
   case 'dissolved-hint':
     html = replace(html, "state.textContent=online?'':(dissolved?'已解散':'离线，暂不可交互');", "state.textContent=online?'':'离线，暂不可交互';");
     break;
@@ -113,6 +116,41 @@ const server = http.createServer((req, res) => {
         assert(titles.includes(expected), `left menu missing ${expected}: ${titles}`);
       }
     });
+
+    await check('HD7 dissolved snapshot overrides stale online agent without list refresh', async () => {
+      await page.evaluate(() => {
+        openTab('bob_AG8.owner');
+        window.hd7OriginalPane = tabs.get('bob_AG8.owner').pane;
+        window.hd7OriginalSrc = window.hd7OriginalPane.src;
+      });
+      tempGroups = [group('AG7', 7, 'alice_AG7.owner'),
+        group('AG8', 8, 'bob_AG8.owner', {dissolved_at: '2026-11-27T04:00:00Z', dissolve_reason: 'owner', can_dissolve: false})];
+      // Deliberately retain the online agents response: only the temp-group snapshot changes.
+      await page.evaluate(() => refreshTempGroups());
+      const state = await page.evaluate(() => {
+        const entry = tabs.get('bob_AG8.owner'), state = entry.tab.querySelector('.tab-state');
+        return {agentStillOnline: agentSnapshot.get('bob_AG8.owner'), stateText: state.textContent,
+          stateHidden: state.hidden, reasonHidden: entry.offlineReason.hidden,
+          reasonVisible: getComputedStyle(entry.offlineReason).display !== 'none',
+          reasonText: entry.offlineReason.textContent, disabled: entry.tab.getAttribute('aria-disabled'),
+          offlineClass: entry.tab.classList.contains('offline'), panePointerEvents: getComputedStyle(entry.pane).pointerEvents,
+          samePane: entry.pane === window.hd7OriginalPane, sameSrc: entry.pane.src === window.hd7OriginalSrc};
+      });
+      console.log('HD7_STALE_TAB ' + JSON.stringify(state));
+      assert.strictEqual(state.agentStillOnline, true, 'HD7 precondition: stale Agent snapshot stays online');
+      assert.strictEqual(state.stateText, '已解散', 'HD7 dissolved must override stale online state');
+      assert.strictEqual(state.stateHidden, false, 'HD7 dissolved state must be visible');
+      assert.strictEqual(state.reasonHidden, false, 'HD7 dissolved banner must not be hidden');
+      assert.strictEqual(state.reasonVisible, true, 'HD7 active dissolved banner must be visible');
+      assert.strictEqual(state.reasonText, '该临时编组已解散，会话不可再交互', 'HD7 dissolved banner wording');
+      assert.strictEqual(state.disabled, 'true', 'HD7 dissolved tab must be disabled');
+      assert.strictEqual(state.offlineClass, true, 'HD7 dissolved tab must carry disabled styling');
+      assert.strictEqual(state.panePointerEvents, 'none', 'HD7 dissolved iframe must reject pointer interaction');
+      assert(state.samePane && state.sameSrc, 'HD7 refresh must preserve iframe identity and source');
+    });
+    // Restore the initial fixture so HD1–HD6 retain their original independent flow.
+    tempGroups = [group('AG7', 7, 'alice_AG7.owner'), group('AG8', 8, 'bob_AG8.owner')];
+    await page.evaluate(() => refreshTempGroups());
 
     await check('HD2 dissolved group external leaves menu on refresh; valid-group external stays; history stays', async () => {
       await page.evaluate(() => { openTab('bob_AG8.owner'); openTab('alice_AG7.owner'); openTab('carol_EX.owner'); activate('alice_AG7.owner'); });

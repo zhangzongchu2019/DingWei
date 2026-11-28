@@ -746,8 +746,9 @@ function applyAgentSnapshot(agents){
   var dissolvedSessions=dissolvedTempGroupSessions();
   tabs.forEach(function(e,session){
     if(String(session).startsWith('__')) return; // Specs/编组是平台 tab,不是 Agent session
-    var online=agentSnapshot.get(session)===true;
     var dissolved=dissolvedSessions.has(String(session).toLowerCase());
+    // 临时组解散快照先于 Agent 在线列表刷新；已解散始终不可交互。
+    var online=agentSnapshot.get(session)===true&&!dissolved;
     e.tab.classList.toggle('offline', !online);
     e.tab.setAttribute('aria-disabled', online?'false':'true');
     var state=e.tab.querySelector('.tab-state');if(!state){state=document.createElement('span');state.className='tab-state';e.tab.insertBefore(state,e.tab.querySelector('.x'));}
