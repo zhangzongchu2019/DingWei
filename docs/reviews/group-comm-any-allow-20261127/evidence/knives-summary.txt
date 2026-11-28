@@ -1,0 +1,7 @@
+K1_internal_revert_continue	rc=1	dt=3.3s	group_communication_test.go:48: Alpha -> Beta: false <nil> want true
+K2_external_revert_continue	rc=1	dt=24.7s	group_routing_pg_test.go:442: leader-only ordinary group suppressed valid AG path: extshared: capability not permitted for external seat
+K3_external_no_leader_only_constraint	rc=1	dt=39.9s	group_routing_pg_test.go:295: leader-only restriction bypassed: <nil>
+K4_external_ref_not_pinned	rc=1	dt=22.1s	group_routing_pg_test.go:525: explicit leader-only Ref borrowed another grant: <nil>
+K5_internal_no_leader_exemption	rc=1	dt=3.2s	group_communication_test.go:35: Lead -> Alpha: false <nil> want true
+K6_external_no_leader_exemption	rc=1	dt=16.2s	group_routing_pg_test.go:537: leader-side leader-only group refused: extshared: capability not permitted for external seat
+K7_recheck_drifts_to_direct	rc=1	dt=15.0s	group_routing_pg_test.go:550: replay drifted from pinned leader-only Ref: <nil>

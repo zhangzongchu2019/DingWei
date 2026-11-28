@@ -1,0 +1,7 @@
+codex test_guide_staging run1 rc=1 dt=2.5s
+codex test_guide_staging run2 rc=1 dt=2.5s
+codex test_guide_staging run3 rc=1 dt=2.5s
+claude test_update_release_core run1 rc=0 dt=0.4s
+claude test_update_release_core run2 rc=1 dt=0.5s
+claude test_update_release_core run3 rc=0 dt=0.4s
+ISOLATE_DONE

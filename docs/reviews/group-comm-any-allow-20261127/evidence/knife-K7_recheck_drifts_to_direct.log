@@ -1,0 +1,5 @@
+--- FAIL: TestExternalGroupsAnyAllowPerGroupPG (11.82s)
+    group_routing_pg_test.go:550: replay drifted from pinned leader-only Ref: <nil>
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	11.831s
+FAIL

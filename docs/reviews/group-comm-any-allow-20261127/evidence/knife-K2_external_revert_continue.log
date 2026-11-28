@@ -1,0 +1,7 @@
+--- FAIL: TestExternalGroupsLegacyAndDirectShareLeaderOnlyGuardPG (9.45s)
+    group_routing_pg_test.go:442: leader-only ordinary group suppressed valid AG path: extshared: capability not permitted for external seat
+--- FAIL: TestExternalGroupsAnyAllowPerGroupPG (12.12s)
+    group_routing_pg_test.go:506: any-allow direct send refused: extshared: capability not permitted for external seat
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	21.592s
+FAIL

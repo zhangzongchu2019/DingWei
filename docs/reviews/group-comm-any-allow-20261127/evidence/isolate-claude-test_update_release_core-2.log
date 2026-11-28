@@ -1,0 +1,15 @@
+test_actual_hung_candidate_deadline_is_independent (test_update_release_core.GuardTests.test_actual_hung_candidate_deadline_is_independent) ... FAIL
+
+======================================================================
+FAIL: test_actual_hung_candidate_deadline_is_independent (test_update_release_core.GuardTests.test_actual_hung_candidate_deadline_is_independent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/is3/dw-gcaa/tools/sessionhelper/tests/test_update_release_core.py", line 174, in test_actual_hung_candidate_deadline_is_independent
+    self.assertEqual(rc, 75, output)
+AssertionError: 0 != 75 : SYNTHETIC_FACTORY
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.398s
+
+FAILED (failures=1)

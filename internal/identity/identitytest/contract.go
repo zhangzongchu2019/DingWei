@@ -35,6 +35,7 @@ func Run(t *testing.T, newStore Factory) {
 		{"G_group_create_leader_name_code", groupCreateRules},
 		{"G_group_join_leave_close", groupJoinLeaveClose},
 		{"G_group_communication_creator_only_persisted", groupCommunicationPolicy},
+		{"G_group_communication_any_allow_per_group", groupCommunicationAnyAllow},
 		{"G_group_delete_creator_only_cascades", groupDeleteRules},
 		{"G_group_member_rows_survive_revoke", groupMemberAfterRevoke},
 		{"G_approve_group_choice_atomic", approveGroupChoice},
@@ -1379,4 +1380,77 @@ func groupCommunicationPolicy(t *testing.T, s identity.Store) {
 	if err != nil || g.LeaderOnly {
 		t.Fatalf("restore ordinary: %+v %v", g, err)
 	}
+}
+
+// S-GROUP-COMM-ANY-ALLOW：leader_only 按组生效——任一共同组允许直连即放行；
+// 无允许组才拒；一方为该组组长时该组也允许；mention 目录与授权同步。
+func groupCommunicationAnyAllow(t *testing.T, s identity.Store) {
+	groupFixture(t, s)
+	svc := identity.NewService(s, func() time.Time { return t0 }, nil)
+	agent := func(id string) *identity.Agent {
+		t.Helper()
+		a, err := s.GetAgent(ctx, id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return a
+	}
+	can := func(x, y string, want bool) {
+		t.Helper()
+		got, err := svc.AgentsCanCommunicate(ctx, agent(x), agent(y))
+		if err != nil || got != want {
+			t.Fatalf("%s -> %s: %v %v want %v", x, y, got, err, want)
+		}
+	}
+	join := func(code, id, owner string) {
+		t.Helper()
+		if err := s.JoinGroup(ctx, code, id, owner, t0); err != nil {
+			t.Fatal(err)
+		}
+	}
+	mentionsInclude := func(self, peer string, want bool) {
+		t.Helper()
+		cs, err := svc.MentionCandidates(ctx, self)
+		if err != nil {
+			t.Fatal(err)
+		}
+		found := false
+		for _, c := range cs {
+			if c.Agent.ID == peer {
+				found = true
+			}
+		}
+		if found != want {
+			t.Fatalf("mention directory %s includes %s=%v want %v", self, peer, found, want)
+		}
+	}
+	if err := s.CreateGroup(ctx, mkGroup("aa-restricted", "AA Restricted", "zzc", "ag-z", t0)); err != nil {
+		t.Fatal(err)
+	}
+	join("aa-restricted", "ag-z2", "zzc")
+	join("aa-restricted", "ag-l", "lbl")
+	if err := s.SetGroupLeaderOnly(ctx, "aa-restricted", "zzc", true, t0); err != nil {
+		t.Fatal(err)
+	}
+	can("ag-z2", "ag-l", false)
+	can("ag-l", "ag-z2", false)
+	mentionsInclude("ag-z2", "ag-l", false)
+	can("ag-z", "ag-l", true)
+	can("ag-l", "ag-z", true)
+	if err := s.CreateGroup(ctx, mkGroup("aa-open", "AA Open", "zzc", "ag-z", t0)); err != nil {
+		t.Fatal(err)
+	}
+	join("aa-open", "ag-z2", "zzc")
+	join("aa-open", "ag-l", "lbl")
+	can("ag-z2", "ag-l", true)
+	can("ag-l", "ag-z2", true)
+	mentionsInclude("ag-z2", "ag-l", true)
+	if err := s.SetGroupLeaderOnly(ctx, "aa-open", "zzc", true, t0); err != nil {
+		t.Fatal(err)
+	}
+	can("ag-z2", "ag-l", false)
+	can("ag-l", "ag-z2", false)
+	mentionsInclude("ag-z2", "ag-l", false)
+	can("ag-z", "ag-l", true)
+	can("ag-l", "ag-z", true)
 }

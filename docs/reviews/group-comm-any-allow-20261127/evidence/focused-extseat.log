@@ -1,0 +1,8 @@
+=== RUN   TestExternalGroupsTenantAndLeaderOnlyRemainHardBoundariesPG
+--- PASS: TestExternalGroupsTenantAndLeaderOnlyRemainHardBoundariesPG (17.34s)
+=== RUN   TestExternalGroupsLegacyAndDirectShareLeaderOnlyGuardPG
+--- PASS: TestExternalGroupsLegacyAndDirectShareLeaderOnlyGuardPG (17.10s)
+=== RUN   TestExternalGroupsAnyAllowPerGroupPG
+--- PASS: TestExternalGroupsAnyAllowPerGroupPG (13.81s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/extseat	48.269s

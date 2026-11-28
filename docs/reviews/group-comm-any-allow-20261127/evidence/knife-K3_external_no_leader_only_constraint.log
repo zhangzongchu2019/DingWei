@@ -1,0 +1,7 @@
+--- FAIL: TestExternalGroupsTenantAndLeaderOnlyRemainHardBoundariesPG (15.98s)
+    group_routing_pg_test.go:295: leader-only restriction bypassed: <nil>
+--- FAIL: TestExternalGroupsAnyAllowPerGroupPG (20.44s)
+    group_routing_pg_test.go:499: only leader-only shared group allowed: <nil>
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/extseat	36.430s
+FAIL
