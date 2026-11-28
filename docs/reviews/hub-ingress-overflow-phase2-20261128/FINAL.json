@@ -1,0 +1,23 @@
+{
+  "source": "dcce6c08283b686e62e5e41e828e8f93f95dd57a",
+  "base": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
+  "phase1": "eeaffb4140c82c441e87f82bbe5d47888d9da65c",
+  "branch": "coder56solzzc/hub-ingress-overflow-20261128",
+  "required_gates": {
+    "canonical": "canonical-final",
+    "m8": "m8-count3-required",
+    "cmd": "cmd-pg-required",
+    "strict": "strict-final",
+    "store": "store-final",
+    "race": "race-final",
+    "burst20": "burst20-required-all",
+    "measure5": "measure5-final"
+  },
+  "concurrent_with_burst20": [
+    "canonical",
+    "m8",
+    "cmd"
+  ],
+  "created_utc": "2026-11-28T08:02:04.434684+00:00",
+  "final_tip": "以该交件的Git HEAD及组长回执中的ls-remote原行为准，避免证据提交自引用"
+}

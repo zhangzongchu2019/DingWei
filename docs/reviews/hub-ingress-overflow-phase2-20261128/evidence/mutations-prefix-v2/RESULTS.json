@@ -1,0 +1,270 @@
+[
+  {
+    "name": "no_lanes",
+    "source": "db9df18e505f22b697eee66f872b0de6303f9776",
+    "file": "internal/m8/session_ingress.go",
+    "original_sha256": "3227accc339c0ffcdc7fffbb4f5a6df29eccf22904ff8acdee3c403ee35f7b14",
+    "mutant_sha256": "9c9690e090c246f63e9a7fcbf5af258c5dc6d334cdfb81fb92d0d70a85891911",
+    "criterion": "TestHIOBusinessContinuesWhileCanonicalCommitBlocked",
+    "required_assertion": "HIO separated business lane stalled behind canonical history commit",
+    "runs": [
+      {
+        "stage": "baseline",
+        "command": [
+          "go",
+          "test",
+          "./internal/m8",
+          "-run",
+          "^TestHIOBusinessContinuesWhileCanonicalCommitBlocked$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:23:48.945063+00:00",
+        "rc": 0,
+        "end": "2026-11-28T07:23:50.736058+00:00",
+        "log": "no_lanes-baseline.log",
+        "sha256": "fb73ec37e4b9ab33d48e27c969e6f405145a2caa7c4530540a9957ef6e2814a7"
+      },
+      {
+        "stage": "mutant",
+        "command": [
+          "go",
+          "test",
+          "-overlay=/tmp/hiom.7wvkcegu/no_lanes.json",
+          "./internal/m8",
+          "-run",
+          "^TestHIOBusinessContinuesWhileCanonicalCommitBlocked$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:23:50.736239+00:00",
+        "rc": 1,
+        "end": "2026-11-28T07:24:05.196637+00:00",
+        "log": "no_lanes-mutant.log",
+        "sha256": "0a61ab183713e793d7d1c48de72724efc9894b822f4c61ca28bbf798550f9627"
+      },
+      {
+        "stage": "restore",
+        "command": [
+          "go",
+          "test",
+          "./internal/m8",
+          "-run",
+          "^TestHIOBusinessContinuesWhileCanonicalCommitBlocked$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:24:05.196775+00:00",
+        "rc": 0,
+        "end": "2026-11-28T07:24:07.164305+00:00",
+        "log": "no_lanes-restore.log",
+        "sha256": "f5c8a835a1c20901fcf65054d41c50566a9f2c9dc28200ceed7e33e25b58c67d"
+      }
+    ],
+    "assertion_red": true
+  },
+  {
+    "name": "no_group_commit",
+    "source": "db9df18e505f22b697eee66f872b0de6303f9776",
+    "file": "internal/m8/session_event_batch.go",
+    "original_sha256": "c64b9da486c7576001a519dc1b397c662b6e2821829fe51257095a083a595fe6",
+    "mutant_sha256": "0afac04c17dfddf01a1a0a7b043604b697b5a2bc8b6584f1ae5462f9b1a7e9f8",
+    "criterion": "TestHIO4096Paced5000EventsBusinessAndACKStayConnected",
+    "required_assertion": "HIO-S001:",
+    "runs": [
+      {
+        "stage": "baseline",
+        "command": [
+          "go",
+          "test",
+          "./internal/m8",
+          "-run",
+          "^TestHIO4096Paced5000EventsBusinessAndACKStayConnected$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:24:07.165419+00:00",
+        "rc": 0,
+        "end": "2026-11-28T07:24:09.920042+00:00",
+        "log": "no_group_commit-baseline.log",
+        "sha256": "5728a845fbbe3d0ddc6f74ee57426368ef221c877e6c00289f681584e5b221fd"
+      },
+      {
+        "stage": "mutant",
+        "command": [
+          "go",
+          "test",
+          "-overlay=/tmp/hiom.7wvkcegu/no_group_commit.json",
+          "./internal/m8",
+          "-run",
+          "^TestHIO4096Paced5000EventsBusinessAndACKStayConnected$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:24:09.920157+00:00",
+        "rc": 1,
+        "end": "2026-11-28T07:24:24.840177+00:00",
+        "log": "no_group_commit-mutant.log",
+        "sha256": "229c6469725bd267f78afba0372f47b298a4f1fd99de8c3baa8e1511be0aecf4"
+      },
+      {
+        "stage": "restore",
+        "command": [
+          "go",
+          "test",
+          "./internal/m8",
+          "-run",
+          "^TestHIO4096Paced5000EventsBusinessAndACKStayConnected$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:24:24.840306+00:00",
+        "rc": 0,
+        "end": "2026-11-28T07:24:27.370395+00:00",
+        "log": "no_group_commit-restore.log",
+        "sha256": "005190f29d46ea26994767e7d9c5518ff6152ca6cf938296d78f0dada25775ce"
+      }
+    ],
+    "assertion_red": true
+  },
+  {
+    "name": "ack_crosses_prefix",
+    "source": "db9df18e505f22b697eee66f872b0de6303f9776",
+    "file": "internal/m8/session_ingress.go",
+    "original_sha256": "3227accc339c0ffcdc7fffbb4f5a6df29eccf22904ff8acdee3c403ee35f7b14",
+    "mutant_sha256": "0acc25c0b8d4721e576253f5e1b674b187d7c7343dd0f992b3991ddee83713b3",
+    "criterion": "TestHIOACKWaitsForCanonicalAndLedgerCommit",
+    "required_assertion": "HIO ACK crossed uncommitted event barrier",
+    "runs": [
+      {
+        "stage": "baseline",
+        "command": [
+          "go",
+          "test",
+          "./internal/m8",
+          "-run",
+          "^TestHIOACKWaitsForCanonicalAndLedgerCommit$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:24:27.371075+00:00",
+        "rc": 0,
+        "end": "2026-11-28T07:24:29.180801+00:00",
+        "log": "ack_crosses_prefix-baseline.log",
+        "sha256": "5ae175bc3a8f4f5700568c05b9a45a450b63330c1f0f5e322d9b5684555b244f"
+      },
+      {
+        "stage": "mutant",
+        "command": [
+          "go",
+          "test",
+          "-overlay=/tmp/hiom.7wvkcegu/ack_crosses_prefix.json",
+          "./internal/m8",
+          "-run",
+          "^TestHIOACKWaitsForCanonicalAndLedgerCommit$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:24:29.180917+00:00",
+        "rc": 1,
+        "end": "2026-11-28T07:24:42.976689+00:00",
+        "log": "ack_crosses_prefix-mutant.log",
+        "sha256": "02bd21fdd97b00eb9f1f91d46ce67432f6dfc6ca92af3870532c6f62a192f7da"
+      },
+      {
+        "stage": "restore",
+        "command": [
+          "go",
+          "test",
+          "./internal/m8",
+          "-run",
+          "^TestHIOACKWaitsForCanonicalAndLedgerCommit$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:24:42.976826+00:00",
+        "rc": 0,
+        "end": "2026-11-28T07:24:44.789975+00:00",
+        "log": "ack_crosses_prefix-restore.log",
+        "sha256": "5bf1f4bf2828632bb49072fcc0fb4a2f5fd3712836b20951fdaca06b53a088dd"
+      }
+    ],
+    "assertion_red": true
+  },
+  {
+    "name": "diagnostic_body",
+    "source": "db9df18e505f22b697eee66f872b0de6303f9776",
+    "file": "internal/m8/session_diag.go",
+    "original_sha256": "a380585283a5c8749d2e8106a0fbff635364cb531bd42abf8a573945f271c51e",
+    "mutant_sha256": "388d9a836a2df2bbb833605c001fd954935c4e46380b67b179f1ac3a1b26504d",
+    "criterion": "TestHIODiagnosticsPrivacySourceAndAccounting",
+    "required_assertion": "HIO diagnostic leaked body/identity data",
+    "runs": [
+      {
+        "stage": "baseline",
+        "command": [
+          "go",
+          "test",
+          "./internal/m8",
+          "-run",
+          "^TestHIODiagnosticsPrivacySourceAndAccounting$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:24:44.790923+00:00",
+        "rc": 0,
+        "end": "2026-11-28T07:24:46.413834+00:00",
+        "log": "diagnostic_body-baseline.log",
+        "sha256": "0ae2839dd3667344c2748fe1bdb403ce087a0810210cf0ade6014bb0d95b6735"
+      },
+      {
+        "stage": "mutant",
+        "command": [
+          "go",
+          "test",
+          "-overlay=/tmp/hiom.7wvkcegu/diagnostic_body.json",
+          "./internal/m8",
+          "-run",
+          "^TestHIODiagnosticsPrivacySourceAndAccounting$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:24:46.413962+00:00",
+        "rc": 1,
+        "end": "2026-11-28T07:25:00.112754+00:00",
+        "log": "diagnostic_body-mutant.log",
+        "sha256": "1eea01e578a78a7c7585d3300f1edacecab6ed141597cacca4ba9719898d7109"
+      },
+      {
+        "stage": "restore",
+        "command": [
+          "go",
+          "test",
+          "./internal/m8",
+          "-run",
+          "^TestHIODiagnosticsPrivacySourceAndAccounting$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:25:00.112875+00:00",
+        "rc": 0,
+        "end": "2026-11-28T07:25:01.822524+00:00",
+        "log": "diagnostic_body-restore.log",
+        "sha256": "7a29bccad7180bd7d6ff135df3be16738f2a2a313e4ad40229d33cf27928c080"
+      }
+    ],
+    "assertion_red": true
+  }
+]

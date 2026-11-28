@@ -1,0 +1,270 @@
+[
+  {
+    "name": "no_lanes",
+    "source": "dcce6c08283b686e62e5e41e828e8f93f95dd57a",
+    "file": "internal/m8/session_ingress.go",
+    "original_sha256": "3227accc339c0ffcdc7fffbb4f5a6df29eccf22904ff8acdee3c403ee35f7b14",
+    "mutant_sha256": "9c9690e090c246f63e9a7fcbf5af258c5dc6d334cdfb81fb92d0d70a85891911",
+    "criterion": "TestHIOBusinessContinuesWhileCanonicalCommitBlocked",
+    "required_assertion": "HIO separated business lane stalled behind canonical history commit",
+    "runs": [
+      {
+        "stage": "baseline",
+        "command": [
+          "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go",
+          "test",
+          "./internal/m8",
+          "-run",
+          "^TestHIOBusinessContinuesWhileCanonicalCommitBlocked$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:32:40.839076+00:00",
+        "rc": 0,
+        "end": "2026-11-28T07:32:42.620711+00:00",
+        "log": "no_lanes-baseline.log",
+        "sha256": "bad2aef8ce174271680c2efe3b3aab86d1642257948b72306d56c77427e6fabb"
+      },
+      {
+        "stage": "mutant",
+        "command": [
+          "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go",
+          "test",
+          "-overlay=/tmp/hiom.1v4oyu4d/no_lanes.json",
+          "./internal/m8",
+          "-run",
+          "^TestHIOBusinessContinuesWhileCanonicalCommitBlocked$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:32:42.620876+00:00",
+        "rc": 1,
+        "end": "2026-11-28T07:32:58.551040+00:00",
+        "log": "no_lanes-mutant.log",
+        "sha256": "c0264fbe1290aeda41255826e4e1019e3e685ed25126b91ba7a938d3ee48cec8"
+      },
+      {
+        "stage": "restore",
+        "command": [
+          "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go",
+          "test",
+          "./internal/m8",
+          "-run",
+          "^TestHIOBusinessContinuesWhileCanonicalCommitBlocked$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:32:58.551191+00:00",
+        "rc": 0,
+        "end": "2026-11-28T07:33:00.434877+00:00",
+        "log": "no_lanes-restore.log",
+        "sha256": "2bb5bf49f3ba41816a2ddee702f06ae23e78799dcd748bfe304df35fefe6ba8f"
+      }
+    ],
+    "assertion_red": true
+  },
+  {
+    "name": "no_group_commit",
+    "source": "dcce6c08283b686e62e5e41e828e8f93f95dd57a",
+    "file": "internal/m8/session_event_batch.go",
+    "original_sha256": "c64b9da486c7576001a519dc1b397c662b6e2821829fe51257095a083a595fe6",
+    "mutant_sha256": "0afac04c17dfddf01a1a0a7b043604b697b5a2bc8b6584f1ae5462f9b1a7e9f8",
+    "criterion": "TestHIO4096EventsBusinessAndACKStayConnected",
+    "required_assertion": "HIO-S001:",
+    "runs": [
+      {
+        "stage": "baseline",
+        "command": [
+          "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go",
+          "test",
+          "./internal/m8",
+          "-run",
+          "^TestHIO4096EventsBusinessAndACKStayConnected$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:33:00.435564+00:00",
+        "rc": 0,
+        "end": "2026-11-28T07:33:02.999949+00:00",
+        "log": "no_group_commit-baseline.log",
+        "sha256": "17e940750dfa8559acc92ef601f64b9f7fc531f1334578932dc8ea5dc1c4f5dc"
+      },
+      {
+        "stage": "mutant",
+        "command": [
+          "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go",
+          "test",
+          "-overlay=/tmp/hiom.1v4oyu4d/no_group_commit.json",
+          "./internal/m8",
+          "-run",
+          "^TestHIO4096EventsBusinessAndACKStayConnected$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:33:03.000074+00:00",
+        "rc": 1,
+        "end": "2026-11-28T07:33:18.173835+00:00",
+        "log": "no_group_commit-mutant.log",
+        "sha256": "ba0c8bb6e18d94f9ba2b01d14584d55673f935432a3375188b892a4bd4a4e818"
+      },
+      {
+        "stage": "restore",
+        "command": [
+          "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go",
+          "test",
+          "./internal/m8",
+          "-run",
+          "^TestHIO4096EventsBusinessAndACKStayConnected$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:33:18.173980+00:00",
+        "rc": 0,
+        "end": "2026-11-28T07:33:20.608536+00:00",
+        "log": "no_group_commit-restore.log",
+        "sha256": "77c07e576a32fca42b0e3ce412744e9cc1db4edf0ab8f55025376ea54c3bb2ef"
+      }
+    ],
+    "assertion_red": true
+  },
+  {
+    "name": "ack_crosses_prefix",
+    "source": "dcce6c08283b686e62e5e41e828e8f93f95dd57a",
+    "file": "internal/m8/session_ingress.go",
+    "original_sha256": "3227accc339c0ffcdc7fffbb4f5a6df29eccf22904ff8acdee3c403ee35f7b14",
+    "mutant_sha256": "0acc25c0b8d4721e576253f5e1b674b187d7c7343dd0f992b3991ddee83713b3",
+    "criterion": "TestHIOACKWaitsForCanonicalAndLedgerCommit",
+    "required_assertion": "HIO ACK crossed uncommitted event barrier",
+    "runs": [
+      {
+        "stage": "baseline",
+        "command": [
+          "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go",
+          "test",
+          "./internal/m8",
+          "-run",
+          "^TestHIOACKWaitsForCanonicalAndLedgerCommit$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:33:20.609910+00:00",
+        "rc": 0,
+        "end": "2026-11-28T07:33:22.548890+00:00",
+        "log": "ack_crosses_prefix-baseline.log",
+        "sha256": "e24f4054ff69c6dc8c2fe1064def30acd2c9c61fedfbc7f8e844aa327b66c1c6"
+      },
+      {
+        "stage": "mutant",
+        "command": [
+          "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go",
+          "test",
+          "-overlay=/tmp/hiom.1v4oyu4d/ack_crosses_prefix.json",
+          "./internal/m8",
+          "-run",
+          "^TestHIOACKWaitsForCanonicalAndLedgerCommit$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:33:22.549025+00:00",
+        "rc": 1,
+        "end": "2026-11-28T07:33:37.368421+00:00",
+        "log": "ack_crosses_prefix-mutant.log",
+        "sha256": "0413665605cf8c6cd107489a6be450737a998695083bf466924b6cc11809f978"
+      },
+      {
+        "stage": "restore",
+        "command": [
+          "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go",
+          "test",
+          "./internal/m8",
+          "-run",
+          "^TestHIOACKWaitsForCanonicalAndLedgerCommit$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:33:37.368539+00:00",
+        "rc": 0,
+        "end": "2026-11-28T07:33:39.279833+00:00",
+        "log": "ack_crosses_prefix-restore.log",
+        "sha256": "44085bb8a802de6964ca91bf8c001beb5b32e7da92660785098dfef413fa7f70"
+      }
+    ],
+    "assertion_red": true
+  },
+  {
+    "name": "diagnostic_body",
+    "source": "dcce6c08283b686e62e5e41e828e8f93f95dd57a",
+    "file": "internal/m8/session_diag.go",
+    "original_sha256": "a380585283a5c8749d2e8106a0fbff635364cb531bd42abf8a573945f271c51e",
+    "mutant_sha256": "388d9a836a2df2bbb833605c001fd954935c4e46380b67b179f1ac3a1b26504d",
+    "criterion": "TestHIODiagnosticsPrivacySourceAndAccounting",
+    "required_assertion": "HIO diagnostic leaked body/identity data",
+    "runs": [
+      {
+        "stage": "baseline",
+        "command": [
+          "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go",
+          "test",
+          "./internal/m8",
+          "-run",
+          "^TestHIODiagnosticsPrivacySourceAndAccounting$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:33:39.280616+00:00",
+        "rc": 0,
+        "end": "2026-11-28T07:33:41.087501+00:00",
+        "log": "diagnostic_body-baseline.log",
+        "sha256": "6ff4c44fdc50172967bb95608ed9572cd3a5e53ecfc722e765e48eb91a27da0a"
+      },
+      {
+        "stage": "mutant",
+        "command": [
+          "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go",
+          "test",
+          "-overlay=/tmp/hiom.1v4oyu4d/diagnostic_body.json",
+          "./internal/m8",
+          "-run",
+          "^TestHIODiagnosticsPrivacySourceAndAccounting$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:33:41.087640+00:00",
+        "rc": 1,
+        "end": "2026-11-28T07:33:55.864109+00:00",
+        "log": "diagnostic_body-mutant.log",
+        "sha256": "f4bf00d95550a3ed88b2ba3012f622add58483deacc33836b12815198dbb7828"
+      },
+      {
+        "stage": "restore",
+        "command": [
+          "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go",
+          "test",
+          "./internal/m8",
+          "-run",
+          "^TestHIODiagnosticsPrivacySourceAndAccounting$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:33:55.864411+00:00",
+        "rc": 0,
+        "end": "2026-11-28T07:33:57.640635+00:00",
+        "log": "diagnostic_body-restore.log",
+        "sha256": "5d3f96adfc17b51012ea0113c5d7e5683d960d715a0ce67852ff87acdc11f8e5"
+      }
+    ],
+    "assertion_red": true
+  }
+]

@@ -1,0 +1,4 @@
+# github.com/zhangzongchu2019/dingwei/internal/m8 [github.com/zhangzongchu2019/dingwei/internal/m8.test]
+internal/m8/session_ingress_replay_test.go:200:44: cannot use ended (variable of type <-chan "github.com/coder/websocket".StatusCode) as <-chan struct{} value in argument to hioObserve
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8 [build failed]
+FAIL

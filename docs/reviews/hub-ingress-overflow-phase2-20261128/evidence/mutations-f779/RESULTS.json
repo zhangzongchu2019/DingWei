@@ -1,0 +1,69 @@
+[
+  {
+    "name": "no_lanes",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "file": "internal/m8/session_ingress.go",
+    "original_sha256": "8ef98a3fc642517111041b81affc1cf20966d062ddb3510941a74c45172b2d07",
+    "mutant_sha256": "8013c75be5b39fc93cc683f6134a01787cc023563e1efedc765b2d04775f2cb0",
+    "criterion": "TestHIO4096EventsBusinessAndACKStayConnected",
+    "required_assertion": "HIO-S001:",
+    "runs": [
+      {
+        "stage": "baseline",
+        "command": [
+          "go",
+          "test",
+          "./internal/m8",
+          "-run",
+          "^TestHIO4096EventsBusinessAndACKStayConnected$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:07:57.368981+00:00",
+        "rc": 1,
+        "end": "2026-11-28T07:07:59.398410+00:00",
+        "log": "no_lanes-baseline.log",
+        "sha256": "5439481a14163e8485df3e7dfb65f0a0095e4ba42192678d4070d68486a1a6cf"
+      },
+      {
+        "stage": "mutant",
+        "command": [
+          "go",
+          "test",
+          "-overlay=/tmp/hiom.vug9a1uc/no_lanes.json",
+          "./internal/m8",
+          "-run",
+          "^TestHIO4096EventsBusinessAndACKStayConnected$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:07:59.398533+00:00",
+        "rc": 1,
+        "end": "2026-11-28T07:08:13.560319+00:00",
+        "log": "no_lanes-mutant.log",
+        "sha256": "a1a15293b47518af9f6aefddc303592bf576f8ba3c6cdd8fc3f44d51cca5840e"
+      },
+      {
+        "stage": "restore",
+        "command": [
+          "go",
+          "test",
+          "./internal/m8",
+          "-run",
+          "^TestHIO4096EventsBusinessAndACKStayConnected$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:08:13.560449+00:00",
+        "rc": 1,
+        "end": "2026-11-28T07:08:15.454541+00:00",
+        "log": "no_lanes-restore.log",
+        "sha256": "2a0bd255c9d2083d21c185fd76a69b00043d65c3795ff84a45e2f6da74a47e45"
+      }
+    ],
+    "assertion_red": false
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "required_final": {
+    "python": [
+      "DW_DESKTOP_INTEGRATION_PYTHON",
+      "DW_HELPER_TEST_PYTHON"
+    ],
+    "not_enabled": [
+      "DW_SPEC_E2E_PYTHON",
+      "DW_ACK_V2_E2E_PYTHON",
+      "DW_FAILURE_NOTICE_PYTHON"
+    ],
+    "HUB_TEST_PG_STRICT": "1",
+    "HUB_TEST_PG_SKIP_OK": "0",
+    "environment_policy": "allowlist, temporary HOME/short TMPDIR/WP_DB_PATH/loopback listeners; no inherited SH_/DINGWEI_/credentials"
+  },
+  "earlier_extra_diagnostics": "RUN-INVENTORY names group-reply*,optional-native*,real-ledger-db9 and m8-count3-final record deliberately enabled optional suites; failed baseline controls retained. canonical-final/cmd-pg-final initially used the additional SPEC/FAILURE Python paths. No production credentials or live helper config used."
+}

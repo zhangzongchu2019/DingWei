@@ -1,0 +1,19 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./cmd/workpulse",
+    "-count=1",
+    "-v",
+    "-timeout=45m"
+  ],
+  "uid": 1001,
+  "start": "2026-11-28T07:40:57.299493+00:00",
+  "source": "dcce6c08283b686e62e5e41e828e8f93f95dd57a",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME; no inherited SH/DINGWEI/DW or production credentials; explicit synthetic DW Python test paths",
+  "short_tmpdir": "/tmp/hi2.7_u8f7za",
+  "rc": 0,
+  "end": "2026-11-28T07:45:54.736435+00:00"
+}

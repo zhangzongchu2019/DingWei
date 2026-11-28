@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict"
+  ],
+  "uid": 1001,
+  "start": "2026-11-28T07:32:53.602139+00:00",
+  "source": "dcce6c08283b686e62e5e41e828e8f93f95dd57a",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME; no inherited SH/DINGWEI/DW or production credentials; explicit synthetic DW Python test paths",
+  "short_tmpdir": "/tmp/hi2.cl9xk2uj",
+  "rc": 0,
+  "end": "2026-11-28T07:32:54.272692+00:00"
+}

@@ -1,0 +1,11 @@
+# github.com/zhangzongchu2019/dingwei/internal/store
+internal/store/session_history.go:637:59: syntax error: unexpected if, expected {
+internal/store/session_history.go:638:54: syntax error: unexpected ) at end of statement
+internal/store/session_history.go:643:6: syntax error: unexpected r at end of statement
+internal/store/session_history.go:645:2: syntax error: non-declaration statement outside function body
+internal/store/session_history.go:659:39: method has multiple receivers
+internal/store/session_history.go:659:44: syntax error: unexpected {, expected (
+internal/store/session_history.go:660:3: syntax error: unexpected if, expected )
+internal/store/session_history.go:665:2: syntax error: non-declaration statement outside function body
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8 [build failed]
+FAIL

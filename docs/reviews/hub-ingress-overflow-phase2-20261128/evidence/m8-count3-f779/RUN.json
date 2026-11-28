@@ -1,0 +1,19 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-count=3",
+    "-v",
+    "-timeout=45m"
+  ],
+  "uid": 1001,
+  "start": "2026-11-28T07:06:07.099113+00:00",
+  "source": "f779b2fcde1f72562326255f93f382034da218a7",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME; no SH/DINGWEI/DW or production credentials",
+  "short_tmpdir": "/tmp/hi2.xb7l5whl",
+  "rc": 1,
+  "end": "2026-11-28T07:25:58.831133+00:00"
+}

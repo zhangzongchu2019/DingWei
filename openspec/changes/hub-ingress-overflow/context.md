@@ -1,3 +1,7 @@
+## 第二段固定源与证据入口
+
+固定产品及测试源dcce6c08283b686e62e5e41e828e8f93f95dd57a；交件的后续提交只追加文档/证据。新测量在internal/m8/session_ingress_replay_test.go；可复跑撤修在tools/hub-ingress-overflow-mutate.py。报告/原日志/SHA/Git对象核验见docs/reviews/hub-ingress-overflow-phase2-20261128/REPORT.md及VERIFY.py。20轮按8000/s全绿；无节流和重连为测量，4000稳定ID积压在假helper模型下五轮均连续三次过载，本段不修第三段方向。两个旧候选分支保持冻结。
+
 ## 2026-11-28T07:19:24Z 组长补充口径（当前覆盖）
 
 经DingWei原信dw-dlv_2417cebaa1750ba03fb372fd5cf7dac3核实：8000事件/秒×4096，夹业务和至少一个真实ACK，在并发整门负载下20/20全绿，同档3ee基线须红，逐轮落文件；无节流5轮只测量，不要求绿；新增重连离线积压N=1000/2000/4000全速补发夹业务，记录是否反复溢出断线。模拟选择同稳定事件ID、断线未确认则重放整个离线积压，最多3次；这是假helper测试模型，不宣称现网helper确如此实现。若出现循环，只提第三段方向供组长核定。本段仍不做Reader背压、不丢canonical、不调2048、不改helper/协议/VERSION，不部署。下方待确认速率文字为更早历史，已由本条解决。
@@ -14,7 +18,7 @@
 
 ACK/控制记录接收边界的前置事件计数；事件记录前置业务屏障ordinal。ACK等前置事件提交与回调都完成，后续事件等该业务屏障完成，两个lane内部各FIFO，普通纯发信可独立。取消有独立事件ctx，不提前关闭WS影响4401/replaced原关闭码；事务跟随参与者取消、冻结owner/agent/凭据，换代后不发布旧回调。
 
-诊断固定11类型桶，列accepted/handled/abandoned/validation_rejected/bytes，rejected是handled子集，不二次扣减。queued+active+reading=items；accepted-handled-abandoned=已接完整帧未结责任，reading尚未完整接收单列。来源按当前认证连接只需top1，未建任意来源全局map；出站发起实体记Hub，与helper入站分开，不从转发的From猜业务发起方。饱和置标记，超过4096字节优先舍细项且detail_truncated=true、保留总数及原字段；原200条/秒与非阻塞sink/drop保留。
+诊断固定11类型桶，列accepted/handled/abandoned/validation_rejected/bytes，rejected是独立验证结果维度，可与handled或取消后的abandoned重叠，不参与守恒扣减。queued+active+reading=items；accepted-handled-abandoned=已接完整帧未结责任，reading尚未完整接收单列。来源按当前认证连接只需top1，未建任意来源全局map；出站发起实体记Hub，与helper入站分开，不从转发的From猜业务发起方。饱和置标记，超过4096字节优先舍细项且detail_truncated=true、保留总数及原字段；原200条/秒与非阻塞sink/drop保留。
 
 测试：session_ingress_lanes/callbacks/load_test.go、store/session_history_batch_test.go；第一段带标签回归保留供红绿比较，历史基线观察测试只适用于第一段固定SHA。所有门用普通uid、允许列表环境、显式HOME/WP与短TMPDIR；PG仅新建临时专用实例，缓存工具从当前未改pgtest源码重编译，禁止共享旧运行目录清理。阶段二原日志/tmp/hio-phase2；最终坐标和读数后续写回，不拿WIP作为独立PASS。
 

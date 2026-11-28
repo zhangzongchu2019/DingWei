@@ -1,0 +1,22 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestHIO4096Paced5000EventsBusinessAndACKStayConnected$",
+    "-count=1",
+    "-v",
+    "-timeout=2m"
+  ],
+  "uid": 1001,
+  "start": "2026-11-28T07:25:25.307671+00:00",
+  "source": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
+  "dirty": true,
+  "extra_test_sha256": "6447b7cbb4cab060df464a7b3adc577646ca4930b38e222c9ed0b63348e523db",
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME; no inherited SH/DINGWEI/DW or production credentials; explicit synthetic DW Python test paths",
+  "short_tmpdir": "/tmp/hi2.u34mhbd7",
+  "rc": 1,
+  "end": "2026-11-28T07:25:49.307228+00:00"
+}

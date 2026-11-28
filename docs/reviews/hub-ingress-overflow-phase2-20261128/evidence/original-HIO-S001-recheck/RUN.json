@@ -1,0 +1,22 @@
+{
+  "command": [
+    "go",
+    "test",
+    "-tags=ingress_overflow_probe",
+    "./internal/m8",
+    "-run",
+    "^TestIngressEventBurstPreservesBusiness$",
+    "-count=5",
+    "-v",
+    "-timeout=2m"
+  ],
+  "uid": 1001,
+  "start": "2026-11-28T07:23:26.563311+00:00",
+  "source": "f779b2fcde1f72562326255f93f382034da218a7",
+  "dirty": true,
+  "input_diff_sha256": "fe7e9369901a8cf98f8cf65b488f01d2d5751c7faa37c4cd1a85138daf3f81c4",
+  "environment": "allowlist; explicit WP/HOME; no inherited SH/DINGWEI/DW or production credentials; explicit synthetic DW Python test paths",
+  "short_tmpdir": "/tmp/hi2.zkv2qjqm",
+  "rc": 0,
+  "end": "2026-11-28T07:23:56.903193+00:00"
+}

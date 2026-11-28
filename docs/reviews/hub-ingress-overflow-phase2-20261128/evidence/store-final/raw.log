@@ -1,0 +1,1529 @@
+=== RUN   TestAgentGroupCodeMembershipAndSingleLeader
+--- PASS: TestAgentGroupCodeMembershipAndSingleLeader (0.21s)
+=== RUN   TestCompareAndSwapAppConfig
+--- PASS: TestCompareAndSwapAppConfig (0.25s)
+=== RUN   TestBotChannelDisplayNameMigrationPreservesChannelID
+--- PASS: TestBotChannelDisplayNameMigrationPreservesChannelID (0.21s)
+=== RUN   TestR1_003_S01
+=== RUN   TestR1_003_S01/github
+=== RUN   TestR1_003_S01/gongfeng
+--- PASS: TestR1_003_S01 (0.54s)
+    --- PASS: TestR1_003_S01/github (0.28s)
+    --- PASS: TestR1_003_S01/gongfeng (0.26s)
+=== RUN   TestR1_003_S02
+=== RUN   TestR1_003_S02/service-only
+=== RUN   TestR1_003_S02/revoked
+=== RUN   TestR1_003_S02/no-comment
+=== RUN   TestR1_003_S02/wrong-commit
+=== RUN   TestR1_003_S02/wrong-instance
+=== RUN   TestR1_003_S02/wrong-repo
+--- PASS: TestR1_003_S02 (1.29s)
+    --- PASS: TestR1_003_S02/service-only (0.21s)
+    --- PASS: TestR1_003_S02/revoked (0.22s)
+    --- PASS: TestR1_003_S02/no-comment (0.22s)
+    --- PASS: TestR1_003_S02/wrong-commit (0.22s)
+    --- PASS: TestR1_003_S02/wrong-instance (0.21s)
+    --- PASS: TestR1_003_S02/wrong-repo (0.21s)
+=== RUN   TestR1_004_S01
+--- PASS: TestR1_004_S01 (0.21s)
+=== RUN   TestR1_004_S02
+=== RUN   TestR1_004_S02/failed
+=== RUN   TestR1_004_S02/unknown
+=== RUN   TestR1_004_S02/audit-failure
+--- PASS: TestR1_004_S02 (0.97s)
+    --- PASS: TestR1_004_S02/failed (0.24s)
+    --- PASS: TestR1_004_S02/unknown (0.24s)
+    --- PASS: TestR1_004_S02/audit-failure (0.48s)
+=== RUN   TestR1_005_S01
+--- PASS: TestR1_005_S01 (0.55s)
+=== RUN   TestR1_005_S02
+--- PASS: TestR1_005_S02 (0.42s)
+=== RUN   TestR1_006_S01
+--- PASS: TestR1_006_S01 (0.38s)
+=== RUN   TestR1_006_S02
+--- PASS: TestR1_006_S02 (0.36s)
+=== RUN   TestR1_006_S03
+=== RUN   TestR1_006_S03/labels/increase
+=== RUN   TestR1_006_S03/labels/decrease
+=== RUN   TestR1_006_S03/labels/zero
+=== RUN   TestR1_006_S03/rules/increase
+=== RUN   TestR1_006_S03/rules/decrease
+=== RUN   TestR1_006_S03/rules/zero
+--- PASS: TestR1_006_S03 (2.09s)
+    --- PASS: TestR1_006_S03/labels/increase (0.36s)
+    --- PASS: TestR1_006_S03/labels/decrease (0.58s)
+    --- PASS: TestR1_006_S03/labels/zero (0.32s)
+    --- PASS: TestR1_006_S03/rules/increase (0.27s)
+    --- PASS: TestR1_006_S03/rules/decrease (0.26s)
+    --- PASS: TestR1_006_S03/rules/zero (0.29s)
+=== RUN   TestR1_006_S04
+=== RUN   TestR1_006_S04/labels
+=== RUN   TestR1_006_S04/rules
+--- PASS: TestR1_006_S04 (0.54s)
+    --- PASS: TestR1_006_S04/labels (0.27s)
+    --- PASS: TestR1_006_S04/rules (0.26s)
+=== RUN   TestR1_006_S05
+--- PASS: TestR1_006_S05 (0.22s)
+=== RUN   TestR1_007_S01
+--- PASS: TestR1_007_S01 (0.27s)
+=== RUN   TestR1_007_S02
+--- PASS: TestR1_007_S02 (0.26s)
+=== RUN   TestR1_008_S01
+--- PASS: TestR1_008_S01 (0.25s)
+=== RUN   TestR1_008_S02
+--- PASS: TestR1_008_S02 (0.24s)
+=== RUN   TestR8_001_S01
+--- PASS: TestR8_001_S01 (0.24s)
+=== RUN   TestR8_001_S02
+=== RUN   TestR8_001_S02/skip
+=== RUN   TestR8_001_S02/invalid-state
+=== RUN   TestR8_001_S02/wrong-before
+=== RUN   TestR8_001_S02/short-sha
+=== RUN   TestR8_001_S02/branch
+=== RUN   TestR8_001_S02/cross-repo
+--- PASS: TestR8_001_S02 (1.34s)
+    --- PASS: TestR8_001_S02/skip (0.22s)
+    --- PASS: TestR8_001_S02/invalid-state (0.25s)
+    --- PASS: TestR8_001_S02/wrong-before (0.21s)
+    --- PASS: TestR8_001_S02/short-sha (0.23s)
+    --- PASS: TestR8_001_S02/branch (0.21s)
+    --- PASS: TestR8_001_S02/cross-repo (0.22s)
+=== RUN   TestR8_002_S01
+=== RUN   TestR8_002_S01/agree
+=== RUN   TestR8_002_S01/disagree
+=== RUN   TestR8_002_S01/modify
+=== RUN   TestR8_002_S01/zero-points
+--- PASS: TestR8_002_S01 (0.83s)
+    --- PASS: TestR8_002_S01/agree (0.21s)
+    --- PASS: TestR8_002_S01/disagree (0.21s)
+    --- PASS: TestR8_002_S01/modify (0.20s)
+    --- PASS: TestR8_002_S01/zero-points (0.21s)
+=== RUN   TestR8_002_S02
+=== RUN   TestR8_002_S02/head-moved
+=== RUN   TestR8_002_S02/old-approval
+=== RUN   TestR8_002_S02/revoked
+=== RUN   TestR8_002_S02/missing-reviewer
+=== RUN   TestR8_002_S02/missing-pm
+=== RUN   TestR8_002_S02/ambiguous-pm
+=== RUN   TestR8_002_S02/expired-pm
+=== RUN   TestR8_002_S02/old-pm
+=== RUN   TestR8_002_S02/unknown-pm
+=== RUN   TestR8_002_S02/unknown-reviewers
+--- PASS: TestR8_002_S02 (2.07s)
+    --- PASS: TestR8_002_S02/head-moved (0.21s)
+    --- PASS: TestR8_002_S02/old-approval (0.19s)
+    --- PASS: TestR8_002_S02/revoked (0.22s)
+    --- PASS: TestR8_002_S02/missing-reviewer (0.24s)
+    --- PASS: TestR8_002_S02/missing-pm (0.21s)
+    --- PASS: TestR8_002_S02/ambiguous-pm (0.20s)
+    --- PASS: TestR8_002_S02/expired-pm (0.21s)
+    --- PASS: TestR8_002_S02/old-pm (0.20s)
+    --- PASS: TestR8_002_S02/unknown-pm (0.20s)
+    --- PASS: TestR8_002_S02/unknown-reviewers (0.20s)
+=== RUN   TestR8_002_S03
+=== RUN   TestR8_002_S03/label
+=== RUN   TestR8_002_S03/proposal
+=== RUN   TestR8_002_S03/both
+--- PASS: TestR8_002_S03 (0.65s)
+    --- PASS: TestR8_002_S03/label (0.22s)
+    --- PASS: TestR8_002_S03/proposal (0.23s)
+    --- PASS: TestR8_002_S03/both (0.19s)
+=== RUN   TestR8_002_S04
+=== RUN   TestR8_002_S04/missing
+=== RUN   TestR8_002_S04/old
+=== RUN   TestR8_002_S04/unverified-authority
+=== RUN   TestR8_002_S04/unchanged-only
+--- PASS: TestR8_002_S04 (0.93s)
+    --- PASS: TestR8_002_S04/missing (0.22s)
+    --- PASS: TestR8_002_S04/old (0.22s)
+    --- PASS: TestR8_002_S04/unverified-authority (0.22s)
+    --- PASS: TestR8_002_S04/unchanged-only (0.28s)
+=== RUN   TestR8_002_S05
+=== RUN   TestR8_002_S05/risk-label
+=== RUN   TestR8_002_S05/committee-author
+=== RUN   TestR8_002_S05/near-label
+--- PASS: TestR8_002_S05 (0.72s)
+    --- PASS: TestR8_002_S05/risk-label (0.25s)
+    --- PASS: TestR8_002_S05/committee-author (0.22s)
+    --- PASS: TestR8_002_S05/near-label (0.25s)
+=== RUN   TestR8_002_S06
+=== RUN   TestR8_002_S06/head
+=== RUN   TestR8_002_S06/label
+=== RUN   TestR8_002_S06/proposal
+=== RUN   TestR8_002_S06/unknown-labels
+=== RUN   TestR8_002_S06/unknown-reviewers
+--- PASS: TestR8_002_S06 (1.22s)
+    --- PASS: TestR8_002_S06/head (0.23s)
+    --- PASS: TestR8_002_S06/label (0.29s)
+    --- PASS: TestR8_002_S06/proposal (0.21s)
+    --- PASS: TestR8_002_S06/unknown-labels (0.26s)
+    --- PASS: TestR8_002_S06/unknown-reviewers (0.23s)
+=== RUN   TestR8_003_S01
+--- PASS: TestR8_003_S01 (0.25s)
+=== RUN   TestR8_003_S02
+=== RUN   TestR8_003_S02/no-handoff
+=== RUN   TestR8_003_S02/incomplete
+=== RUN   TestR8_003_S02/unknown-set
+=== RUN   TestR8_003_S02/old-task
+=== RUN   TestR8_003_S02/empty-set
+=== RUN   TestR8_003_S02/no-evidence
+=== RUN   TestR8_003_S02/duplicate
+--- PASS: TestR8_003_S02 (1.94s)
+    --- PASS: TestR8_003_S02/no-handoff (0.36s)
+    --- PASS: TestR8_003_S02/incomplete (0.26s)
+    --- PASS: TestR8_003_S02/unknown-set (0.26s)
+    --- PASS: TestR8_003_S02/old-task (0.24s)
+    --- PASS: TestR8_003_S02/empty-set (0.23s)
+    --- PASS: TestR8_003_S02/no-evidence (0.25s)
+    --- PASS: TestR8_003_S02/duplicate (0.33s)
+=== RUN   TestR8_004_S01
+=== RUN   TestR8_004_S01/PASS
+=== RUN   TestR8_004_S01/NOT_RUN
+=== RUN   TestR8_004_S01/NOT_APPLICABLE
+--- PASS: TestR8_004_S01 (0.74s)
+    --- PASS: TestR8_004_S01/PASS (0.23s)
+    --- PASS: TestR8_004_S01/NOT_RUN (0.25s)
+    --- PASS: TestR8_004_S01/NOT_APPLICABLE (0.26s)
+=== RUN   TestR8_004_S02
+=== RUN   TestR8_004_S02/fail
+=== RUN   TestR8_004_S02/missing-scenario
+=== RUN   TestR8_004_S02/no-evidence
+=== RUN   TestR8_004_S02/no-reason
+=== RUN   TestR8_004_S02/unknown-set
+--- PASS: TestR8_004_S02 (1.22s)
+    --- PASS: TestR8_004_S02/fail (0.26s)
+    --- PASS: TestR8_004_S02/missing-scenario (0.27s)
+    --- PASS: TestR8_004_S02/no-evidence (0.22s)
+    --- PASS: TestR8_004_S02/no-reason (0.22s)
+    --- PASS: TestR8_004_S02/unknown-set (0.25s)
+=== RUN   TestR8_005_S01
+--- PASS: TestR8_005_S01 (0.26s)
+=== RUN   TestR8_005_S02
+=== RUN   TestR8_005_S02/archive-only
+=== RUN   TestR8_005_S02/no-environment
+=== RUN   TestR8_005_S02/failed
+=== RUN   TestR8_005_S02/other-change
+=== RUN   TestR8_005_S02/old-commit
+=== RUN   TestR8_005_S02/staging-as-production
+--- PASS: TestR8_005_S02 (1.44s)
+    --- PASS: TestR8_005_S02/archive-only (0.25s)
+    --- PASS: TestR8_005_S02/no-environment (0.25s)
+    --- PASS: TestR8_005_S02/failed (0.25s)
+    --- PASS: TestR8_005_S02/other-change (0.24s)
+    --- PASS: TestR8_005_S02/old-commit (0.21s)
+    --- PASS: TestR8_005_S02/staging-as-production (0.23s)
+=== RUN   TestR8_006_S01
+--- PASS: TestR8_006_S01 (0.23s)
+=== RUN   TestR8_006_S02
+=== RUN   TestR8_006_S02/test-name
+=== RUN   TestR8_006_S02/empty-evidence
+=== RUN   TestR8_006_S02/bad-state
+=== RUN   TestR8_006_S02/unknown-id
+=== RUN   TestR8_006_S02/no-reason
+=== RUN   TestR8_006_S02/forbidden
+=== RUN   TestR8_006_S02/old-tested-commit
+=== RUN   TestR8_006_S02/bad-correction
+--- PASS: TestR8_006_S02 (1.80s)
+    --- PASS: TestR8_006_S02/test-name (0.24s)
+    --- PASS: TestR8_006_S02/empty-evidence (0.22s)
+    --- PASS: TestR8_006_S02/bad-state (0.21s)
+    --- PASS: TestR8_006_S02/unknown-id (0.24s)
+    --- PASS: TestR8_006_S02/no-reason (0.20s)
+    --- PASS: TestR8_006_S02/forbidden (0.21s)
+    --- PASS: TestR8_006_S02/old-tested-commit (0.23s)
+    --- PASS: TestR8_006_S02/bad-correction (0.25s)
+=== RUN   TestR8_007_S01
+--- PASS: TestR8_007_S01 (0.23s)
+=== RUN   TestR8_007_S02
+=== RUN   TestR8_007_S02/head
+=== RUN   TestR8_007_S02/revoked
+=== RUN   TestR8_007_S02/committee
+=== RUN   TestR8_007_S02/pm
+=== RUN   TestR8_007_S02/scenarios
+=== RUN   TestR8_007_S02/dependency
+=== RUN   TestR8_007_S02/new-local-FAIL
+--- PASS: TestR8_007_S02 (1.58s)
+    --- PASS: TestR8_007_S02/head (0.23s)
+    --- PASS: TestR8_007_S02/revoked (0.21s)
+    --- PASS: TestR8_007_S02/committee (0.25s)
+    --- PASS: TestR8_007_S02/pm (0.26s)
+    --- PASS: TestR8_007_S02/scenarios (0.20s)
+    --- PASS: TestR8_007_S02/dependency (0.21s)
+    --- PASS: TestR8_007_S02/new-local-FAIL (0.23s)
+=== RUN   TestR8_008_S01
+--- PASS: TestR8_008_S01 (0.23s)
+=== RUN   TestR8_008_S02
+=== RUN   TestR8_008_S02/FAIL
+=== RUN   TestR8_008_S02/NOT_RUN
+--- PASS: TestR8_008_S02 (0.48s)
+    --- PASS: TestR8_008_S02/FAIL (0.24s)
+    --- PASS: TestR8_008_S02/NOT_RUN (0.24s)
+=== RUN   TestR8_009_S01
+--- PASS: TestR8_009_S01 (0.23s)
+=== RUN   TestR8_009_S02
+=== RUN   TestR8_009_S02/revoked-or-provider-rebound
+=== RUN   TestR8_009_S02/unknown
+=== RUN   TestR8_009_S02/audit-commit-failure
+--- PASS: TestR8_009_S02 (0.70s)
+    --- PASS: TestR8_009_S02/revoked-or-provider-rebound (0.22s)
+    --- PASS: TestR8_009_S02/unknown (0.25s)
+    --- PASS: TestR8_009_S02/audit-commit-failure (0.23s)
+=== RUN   TestChangeflowMigrationRestartAndHistoryFence
+--- PASS: TestChangeflowMigrationRestartAndHistoryFence (0.24s)
+=== RUN   TestChangeflowSQLiteReopen
+--- PASS: TestChangeflowSQLiteReopen (0.21s)
+=== RUN   TestR8_004_S01_ExecutedFactsIndependentOfRelease
+--- PASS: TestR8_004_S01_ExecutedFactsIndependentOfRelease (0.25s)
+=== RUN   TestR1_007_S02_UnknownRiskDoesNotAddLifecycleGate
+--- PASS: TestR1_007_S02_UnknownRiskDoesNotAddLifecycleGate (0.23s)
+=== RUN   TestChangeflowMigrationLedgerRecoveryAndMismatch
+=== RUN   TestChangeflowMigrationLedgerRecoveryAndMismatch/exact-retained-data
+=== RUN   TestChangeflowMigrationLedgerRecoveryAndMismatch/mismatched-table
+=== RUN   TestChangeflowMigrationLedgerRecoveryAndMismatch/view-instead-of-table
+--- PASS: TestChangeflowMigrationLedgerRecoveryAndMismatch (0.65s)
+    --- PASS: TestChangeflowMigrationLedgerRecoveryAndMismatch/exact-retained-data (0.21s)
+    --- PASS: TestChangeflowMigrationLedgerRecoveryAndMismatch/mismatched-table (0.21s)
+    --- PASS: TestChangeflowMigrationLedgerRecoveryAndMismatch/view-instead-of-table (0.23s)
+=== RUN   TestConsolePrincipalDisplayNameConflictIsExplicit
+--- PASS: TestConsolePrincipalDisplayNameConflictIsExplicit (0.19s)
+=== RUN   TestConsoleACLSeparatesPrincipalsDespiteSharedKey
+--- PASS: TestConsoleACLSeparatesPrincipalsDespiteSharedKey (0.21s)
+=== RUN   TestConsolePlatformItemLifecycleAndPendingVisibility
+--- PASS: TestConsolePlatformItemLifecycleAndPendingVisibility (0.22s)
+=== RUN   TestConsoleCapabilityRotationAndFourGates
+--- PASS: TestConsoleCapabilityRotationAndFourGates (0.21s)
+=== RUN   TestConsolePrincipalIssuerIsPartOfIdentity
+--- PASS: TestConsolePrincipalIssuerIsPartOfIdentity (0.21s)
+=== RUN   TestConsoleOwnerRoleIsExplicitAndScopeIsUnambiguous
+--- PASS: TestConsoleOwnerRoleIsExplicitAndScopeIsUnambiguous (0.22s)
+=== RUN   TestConsolePlatformRoleIsIndependentFromAgentGrants
+--- PASS: TestConsolePlatformRoleIsIndependentFromAgentGrants (0.22s)
+=== RUN   TestTouchConsoleSessionGuards
+=== RUN   TestTouchConsoleSessionGuards/正例:向后延
+=== RUN   TestTouchConsoleSessionGuards/阴性:已过期的不得被续活
+=== RUN   TestTouchConsoleSessionGuards/阴性:已吊销的不得被续活
+=== RUN   TestTouchConsoleSessionGuards/阴性:只延不缩(并发下晚到的旧值不得把窗口拉回来)
+=== RUN   TestTouchConsoleSessionGuards/阴性:新值不晚于_now_直接拒
+=== RUN   TestTouchConsoleSessionGuards/ResolveConsoleSession_必须带回_CreatedAt(绝对上限起算点)
+--- PASS: TestTouchConsoleSessionGuards (1.29s)
+    --- PASS: TestTouchConsoleSessionGuards/正例:向后延 (0.21s)
+    --- PASS: TestTouchConsoleSessionGuards/阴性:已过期的不得被续活 (0.21s)
+    --- PASS: TestTouchConsoleSessionGuards/阴性:已吊销的不得被续活 (0.20s)
+    --- PASS: TestTouchConsoleSessionGuards/阴性:只延不缩(并发下晚到的旧值不得把窗口拉回来) (0.21s)
+    --- PASS: TestTouchConsoleSessionGuards/阴性:新值不晚于_now_直接拒 (0.24s)
+    --- PASS: TestTouchConsoleSessionGuards/ResolveConsoleSession_必须带回_CreatedAt(绝对上限起算点) (0.21s)
+=== RUN   TestConsoleSpecRevisionWriteKeepsCurrentEditorAtAtomicWritePoint
+--- PASS: TestConsoleSpecRevisionWriteKeepsCurrentEditorAtAtomicWritePoint (0.00s)
+=== RUN   TestConsoleSpecActorMigrationMarksUnattributedRowsUnknown
+--- PASS: TestConsoleSpecActorMigrationMarksUnattributedRowsUnknown (0.10s)
+=== RUN   TestR8DeterministicTransferReplyCommitOrders
+=== RUN   TestR8DeterministicTransferReplyCommitOrders/review/cancel_first
+    console_spec_agent_race_test.go:123: kind=review order=cancel_first sqlite_wait_count=0->1 transfer=<nil> reply=spec agent request conflict status=cancelled gate_present=false
+=== RUN   TestR8DeterministicTransferReplyCommitOrders/review/reply_first
+    console_spec_agent_race_test.go:123: kind=review order=reply_first sqlite_wait_count=0->1 transfer=spec agent request conflict reply=<nil> status=completed gate_present=true
+=== RUN   TestR8DeterministicTransferReplyCommitOrders/criteria/cancel_first
+    console_spec_agent_race_test.go:123: kind=criteria order=cancel_first sqlite_wait_count=0->1 transfer=<nil> reply=spec agent request conflict status=cancelled gate_present=false
+=== RUN   TestR8DeterministicTransferReplyCommitOrders/criteria/reply_first
+    console_spec_agent_race_test.go:123: kind=criteria order=reply_first sqlite_wait_count=0->1 transfer=<nil> reply=<nil> status=cancelled gate_present=false
+--- PASS: TestR8DeterministicTransferReplyCommitOrders (0.98s)
+    --- PASS: TestR8DeterministicTransferReplyCommitOrders/review/cancel_first (0.22s)
+    --- PASS: TestR8DeterministicTransferReplyCommitOrders/review/reply_first (0.27s)
+    --- PASS: TestR8DeterministicTransferReplyCommitOrders/criteria/cancel_first (0.25s)
+    --- PASS: TestR8DeterministicTransferReplyCommitOrders/criteria/reply_first (0.24s)
+=== RUN   TestLegacyR8StartIsDeniedForPMSpecReviewerRecipient
+--- PASS: TestLegacyR8StartIsDeniedForPMSpecReviewerRecipient (0.23s)
+=== RUN   TestLegacyR8CriteriaConfirmationIsDeniedForPMSpecFlow
+--- PASS: TestLegacyR8CriteriaConfirmationIsDeniedForPMSpecFlow (0.23s)
+=== RUN   TestLegacyR8CancelTransferIsDeniedForPMSpecFlow
+--- PASS: TestLegacyR8CancelTransferIsDeniedForPMSpecFlow (0.24s)
+=== RUN   TestR8PendingLockCoversAllStoreWrites
+--- PASS: TestR8PendingLockCoversAllStoreWrites (0.23s)
+=== RUN   TestR8ActualReviewerPendingHumanGateAndReplay
+--- PASS: TestR8ActualReviewerPendingHumanGateAndReplay (0.24s)
+=== RUN   TestR8CriteriaConfirmationFreshRevisionAndOldGateHistory
+=== RUN   TestR8CriteriaConfirmationFreshRevisionAndOldGateHistory/editing
+=== RUN   TestR8CriteriaConfirmationFreshRevisionAndOldGateHistory/review
+--- PASS: TestR8CriteriaConfirmationFreshRevisionAndOldGateHistory (1.42s)
+    --- PASS: TestR8CriteriaConfirmationFreshRevisionAndOldGateHistory/editing (0.25s)
+    --- PASS: TestR8CriteriaConfirmationFreshRevisionAndOldGateHistory/review (1.17s)
+=== RUN   TestR8CriteriaRejectsQuotesAndSpoofedConfirmation
+=== RUN   TestR8CriteriaRejectsQuotesAndSpoofedConfirmation/quote
+=== RUN   TestR8CriteriaRejectsQuotesAndSpoofedConfirmation/checked_by
+=== RUN   TestR8CriteriaRejectsQuotesAndSpoofedConfirmation/mixed
+=== RUN   TestR8CriteriaRejectsQuotesAndSpoofedConfirmation/revision
+=== RUN   TestR8CriteriaRejectsQuotesAndSpoofedConfirmation/sha
+--- PASS: TestR8CriteriaRejectsQuotesAndSpoofedConfirmation (3.10s)
+    --- PASS: TestR8CriteriaRejectsQuotesAndSpoofedConfirmation/quote (2.04s)
+    --- PASS: TestR8CriteriaRejectsQuotesAndSpoofedConfirmation/checked_by (0.26s)
+    --- PASS: TestR8CriteriaRejectsQuotesAndSpoofedConfirmation/mixed (0.27s)
+    --- PASS: TestR8CriteriaRejectsQuotesAndSpoofedConfirmation/revision (0.27s)
+    --- PASS: TestR8CriteriaRejectsQuotesAndSpoofedConfirmation/sha (0.26s)
+=== RUN   TestR8CancelTransferIsAtomicAndRejectsLateReply
+=== RUN   TestR8CancelTransferIsAtomicAndRejectsLateReply/pending
+=== RUN   TestR8CancelTransferIsAtomicAndRejectsLateReply/awaiting_confirmation
+--- PASS: TestR8CancelTransferIsAtomicAndRejectsLateReply (0.60s)
+    --- PASS: TestR8CancelTransferIsAtomicAndRejectsLateReply/pending (0.28s)
+    --- PASS: TestR8CancelTransferIsAtomicAndRejectsLateReply/awaiting_confirmation (0.32s)
+=== RUN   TestR8DeadlineRestartAndIdentityPrecommitFailClosed
+=== RUN   TestR8DeadlineRestartAndIdentityPrecommitFailClosed/timeout
+=== RUN   TestR8DeadlineRestartAndIdentityPrecommitFailClosed/restart
+=== RUN   TestR8DeadlineRestartAndIdentityPrecommitFailClosed/precommit
+--- PASS: TestR8DeadlineRestartAndIdentityPrecommitFailClosed (0.65s)
+    --- PASS: TestR8DeadlineRestartAndIdentityPrecommitFailClosed/timeout (0.22s)
+    --- PASS: TestR8DeadlineRestartAndIdentityPrecommitFailClosed/restart (0.21s)
+    --- PASS: TestR8DeadlineRestartAndIdentityPrecommitFailClosed/precommit (0.22s)
+=== RUN   TestR8TransferReplyConcurrency
+=== RUN   TestR8TransferReplyConcurrency/review
+=== RUN   TestR8TransferReplyConcurrency/criteria
+--- PASS: TestR8TransferReplyConcurrency (0.47s)
+    --- PASS: TestR8TransferReplyConcurrency/review (0.22s)
+    --- PASS: TestR8TransferReplyConcurrency/criteria (0.25s)
+=== RUN   TestR8EmptyIssueListStillRequiresHuman
+--- PASS: TestR8EmptyIssueListStillRequiresHuman (0.24s)
+=== RUN   TestR8CancelledSameEditorLateReply
+--- PASS: TestR8CancelledSameEditorLateReply (0.22s)
+=== RUN   TestR8CriteriaCandidateRequiresConfirmationStatus
+--- PASS: TestR8CriteriaCandidateRequiresConfirmationStatus (0.19s)
+=== RUN   TestR8FreshReviewRequirementFollowsHumanRevision
+--- PASS: TestR8FreshReviewRequirementFollowsHumanRevision (0.20s)
+=== RUN   TestR8HumanHistoryCannotHideActiveRequestBehindOldPage
+--- PASS: TestR8HumanHistoryCannotHideActiveRequestBehindOldPage (0.24s)
+=== RUN   TestAgentDirectRevisionOneOwnershipAndAudit
+--- PASS: TestAgentDirectRevisionOneOwnershipAndAudit (0.22s)
+=== RUN   TestSpecArchiveBatchAllOrNothingPermissionAndRestore
+--- PASS: TestSpecArchiveBatchAllOrNothingPermissionAndRestore (0.21s)
+=== RUN   TestConsoleSpecGateRejectsEmptyIssueListButAcceptsAnsweredOne
+=== RUN   TestConsoleSpecGateRejectsEmptyIssueListButAcceptsAnsweredOne/阴性_空数组
+=== RUN   TestConsoleSpecGateRejectsEmptyIssueListButAcceptsAnsweredOne/阴性_null
+=== RUN   TestConsoleSpecGateRejectsEmptyIssueListButAcceptsAnsweredOne/阳性_逐条回复完整
+--- PASS: TestConsoleSpecGateRejectsEmptyIssueListButAcceptsAnsweredOne (0.66s)
+    --- PASS: TestConsoleSpecGateRejectsEmptyIssueListButAcceptsAnsweredOne/阴性_空数组 (0.22s)
+    --- PASS: TestConsoleSpecGateRejectsEmptyIssueListButAcceptsAnsweredOne/阴性_null (0.21s)
+    --- PASS: TestConsoleSpecGateRejectsEmptyIssueListButAcceptsAnsweredOne/阳性_逐条回复完整 (0.23s)
+=== RUN   TestSpecGateErrorNamesMissingField
+--- PASS: TestSpecGateErrorNamesMissingField (0.00s)
+=== RUN   TestSpecGateErrorTruncatesLongCheckerList
+--- PASS: TestSpecGateErrorTruncatesLongCheckerList (0.00s)
+=== RUN   TestSpecGateErrorKeepsSentinelAndLegacyText
+--- PASS: TestSpecGateErrorKeepsSentinelAndLegacyText (0.00s)
+=== RUN   TestFinalizeReportsMissingGateReview
+    console_spec_gate_error_detail_test.go:77: finalize reason: 审结未通过：此 spec 须先有一份已完成并经您确认的 Agent 预审；最新一次预审进行中，请等它返回后逐条回复（console spec generation gate incomplete）
+--- PASS: TestFinalizeReportsMissingGateReview (0.20s)
+=== RUN   TestFinalizeReportsAllProblemsForLiveShape
+    console_spec_gate_error_detail_test.go:101: live-shape reason: 审结未通过：验收标准缺「核对者」：A1；请逐条填写核对者后保存；另外，此 spec 须先有一份已完成并经您确认的 Agent 预审；最新一次预审超时未返回，请重新发起预审（console spec generation gate incomplete）
+--- PASS: TestFinalizeReportsAllProblemsForLiveShape (0.22s)
+=== RUN   TestSpecGateNonStringIDKeepsParentVerdict
+--- PASS: TestSpecGateNonStringIDKeepsParentVerdict (0.00s)
+=== RUN   TestSpecGateReasonLengthBounded
+--- PASS: TestSpecGateReasonLengthBounded (0.04s)
+=== RUN   TestConsoleSpecFinalVerificationRequiresAllThreePartsAndAtLeastOneCase
+--- PASS: TestConsoleSpecFinalVerificationRequiresAllThreePartsAndAtLeastOneCase (0.00s)
+=== RUN   TestConsoleSpecGateReviewRequiresAtLeastOneIssue
+--- PASS: TestConsoleSpecGateReviewRequiresAtLeastOneIssue (0.00s)
+=== RUN   TestConsoleSpecReviewAgentLookupFailureIsNotReportedAsInvalidAgent
+--- PASS: TestConsoleSpecReviewAgentLookupFailureIsNotReportedAsInvalidAgent (0.25s)
+=== RUN   TestConsoleSpecFinalIsTheExclusiveRevisionRejectionReason
+--- PASS: TestConsoleSpecFinalIsTheExclusiveRevisionRejectionReason (0.22s)
+=== RUN   TestMigration0044PreservesPopulatedSpecForeignKeyGraph
+migrate 0044: principal display_name rewritten id=owner-entry-a old="Owner" new="zzc"
+--- PASS: TestMigration0044PreservesPopulatedSpecForeignKeyGraph (0.02s)
+=== RUN   TestMigration0044RejectsDanglingChildAndRestoresForeignKeys
+--- PASS: TestMigration0044RejectsDanglingChildAndRestoresForeignKeys (0.02s)
+=== RUN   TestPMSpecPresplitGateIsOptInAndRequiresFinalReviewedRevision
+--- PASS: TestPMSpecPresplitGateIsOptInAndRequiresFinalReviewedRevision (0.21s)
+=== RUN   TestPMSpecPresplitRejectsUnregisteredLegacyFinalSpecOnlyWhenEnabled
+--- PASS: TestPMSpecPresplitRejectsUnregisteredLegacyFinalSpecOnlyWhenEnabled (0.23s)
+=== RUN   TestPMSpecCandidateConfirmRejectsUnregisteredLegacyFinalSpecOnlyWhenEnabled
+--- PASS: TestPMSpecCandidateConfirmRejectsUnregisteredLegacyFinalSpecOnlyWhenEnabled (0.21s)
+=== RUN   TestPMSpecSplitGateWithoutMigrationTableKeepsLegacyBehavior
+--- PASS: TestPMSpecSplitGateWithoutMigrationTableKeepsLegacyBehavior (0.25s)
+=== RUN   TestPMSpecCandidateConfirmUsesSameOptInFinalizationGate
+--- PASS: TestPMSpecCandidateConfirmUsesSameOptInFinalizationGate (0.21s)
+=== RUN   TestPMSpecFinalizeRejectsTransferredFlowBeforeReviewCompletion
+--- PASS: TestPMSpecFinalizeRejectsTransferredFlowBeforeReviewCompletion (0.21s)
+=== RUN   TestPMSpecWorkingDraftCASPreservesBothConflictPayloadsAndCreatesNoRevision
+--- PASS: TestPMSpecWorkingDraftCASPreservesBothConflictPayloadsAndCreatesNoRevision (0.24s)
+=== RUN   TestPMSpecTransferFreezesDraftAtomicallyAndBlocksLegacyWritesAndFinalize
+--- PASS: TestPMSpecTransferFreezesDraftAtomicallyAndBlocksLegacyWritesAndFinalize (0.25s)
+=== RUN   TestPMSpecFreezeOnlyAllowsThreeExplicitActions
+--- PASS: TestPMSpecFreezeOnlyAllowsThreeExplicitActions (0.23s)
+=== RUN   TestPMSpecReviewCompletionRequiresFreshAssistAndEveryDecisionThenExistingFinalGateRemains
+--- PASS: TestPMSpecReviewCompletionRequiresFreshAssistAndEveryDecisionThenExistingFinalGateRemains (0.27s)
+=== RUN   TestPMSpecAssistRejectsMalformedStructuredSuggestionPayloads
+=== RUN   TestPMSpecAssistRejectsMalformedStructuredSuggestionPayloads/acceptance_missing_text
+=== RUN   TestPMSpecAssistRejectsMalformedStructuredSuggestionPayloads/source_missing_uri
+=== RUN   TestPMSpecAssistRejectsMalformedStructuredSuggestionPayloads/source_relative_uri
+=== RUN   TestPMSpecAssistRejectsMalformedStructuredSuggestionPayloads/norm_missing_section
+=== RUN   TestPMSpecAssistRejectsMalformedStructuredSuggestionPayloads/payload_not_object
+--- PASS: TestPMSpecAssistRejectsMalformedStructuredSuggestionPayloads (0.00s)
+    --- PASS: TestPMSpecAssistRejectsMalformedStructuredSuggestionPayloads/acceptance_missing_text (0.00s)
+    --- PASS: TestPMSpecAssistRejectsMalformedStructuredSuggestionPayloads/source_missing_uri (0.00s)
+    --- PASS: TestPMSpecAssistRejectsMalformedStructuredSuggestionPayloads/source_relative_uri (0.00s)
+    --- PASS: TestPMSpecAssistRejectsMalformedStructuredSuggestionPayloads/norm_missing_section (0.00s)
+    --- PASS: TestPMSpecAssistRejectsMalformedStructuredSuggestionPayloads/payload_not_object (0.00s)
+=== RUN   TestPMSpecAcceptSuggestionsAppliesSelectedStructureAndFreezesOnce
+--- PASS: TestPMSpecAcceptSuggestionsAppliesSelectedStructureAndFreezesOnce (0.22s)
+=== RUN   TestPMSpecAssistResultStalesAfterWorkingDraftEdit
+--- PASS: TestPMSpecAssistResultStalesAfterWorkingDraftEdit (0.25s)
+=== RUN   TestPMSpecReviewCompletionBlocksIncompleteAcceptanceBeforeFreeze
+--- PASS: TestPMSpecReviewCompletionBlocksIncompleteAcceptanceBeforeFreeze (0.22s)
+=== RUN   TestConsoleSpecTransferKeepsCreatedOrderPosition
+--- PASS: TestConsoleSpecTransferKeepsCreatedOrderPosition (0.23s)
+=== RUN   TestMigration0044PreservesEveryLegacyStateAndDropsClaimedBy
+--- PASS: TestMigration0044PreservesEveryLegacyStateAndDropsClaimedBy (0.02s)
+=== RUN   TestMigration0044RewritesOnlyLegacyOwnerDefaultsDeterministically
+migrate 0044: principal display_name rewritten id=a old="Owner" new="team"
+migrate 0044: principal display_name rewritten id=b old="Owner" new="team-2"
+--- PASS: TestMigration0044RewritesOnlyLegacyOwnerDefaultsDeterministically (0.02s)
+=== RUN   TestMigration0044NonDefaultDuplicateRollsBackOwnerRewrite
+--- PASS: TestMigration0044NonDefaultDuplicateRollsBackOwnerRewrite (0.02s)
+=== RUN   TestMigration0044RejectsAndListsDuplicateOrEmptyShortNames
+--- PASS: TestMigration0044RejectsAndListsDuplicateOrEmptyShortNames (0.03s)
+=== RUN   TestConsoleSpecTwelveStepFlowSingleEditorFinalAndOwnerOnlyTasks
+--- PASS: TestConsoleSpecTwelveStepFlowSingleEditorFinalAndOwnerOnlyTasks (0.26s)
+=== RUN   TestConsoleSpecEditorsAndTransfersRequireActiveOwnerRole
+--- PASS: TestConsoleSpecEditorsAndTransfersRequireActiveOwnerRole (0.22s)
+=== RUN   TestConsoleSpecsSupportMultipleIndependentSpecsWithPublicReadAndControlledWrite
+--- PASS: TestConsoleSpecsSupportMultipleIndependentSpecsWithPublicReadAndControlledWrite (0.23s)
+=== RUN   TestConsoleTaskPlanningRejectsSelfMissingAndCycles
+--- PASS: TestConsoleTaskPlanningRejectsSelfMissingAndCycles (0.24s)
+=== RUN   TestConsoleTaskSplitCreatesAndLocksCurrentRevision
+--- PASS: TestConsoleTaskSplitCreatesAndLocksCurrentRevision (0.22s)
+=== RUN   TestConsoleTaskMayStartWithNoAcceptanceLinks
+--- PASS: TestConsoleTaskMayStartWithNoAcceptanceLinks (0.23s)
+=== RUN   TestConsoleSpecTaskAssigneesPersistNullableAgentReferences
+--- PASS: TestConsoleSpecTaskAssigneesPersistNullableAgentReferences (0.22s)
+=== RUN   TestConsoleTaskCaseTwoStageRolesDenominatorFallbackAndCascade
+--- PASS: TestConsoleTaskCaseTwoStageRolesDenominatorFallbackAndCascade (0.23s)
+=== RUN   TestConsoleTaskCaseAcceptanceIDIsApplicationValidatedBecauseCriteriaLiveInJSON
+--- PASS: TestConsoleTaskCaseAcceptanceIDIsApplicationValidatedBecauseCriteriaLiveInJSON (0.27s)
+=== RUN   TestConsoleTaskAssignmentsMustBePairedAndDifferent
+--- PASS: TestConsoleTaskAssignmentsMustBePairedAndDifferent (0.21s)
+=== RUN   TestConsoleTaskDriverStartGreenReviewAndDeploySequence
+--- PASS: TestConsoleTaskDriverStartGreenReviewAndDeploySequence (0.23s)
+=== RUN   TestConsoleTaskDriverStartRequiresEveryOneOfSevenParts
+=== RUN   TestConsoleTaskDriverStartRequiresEveryOneOfSevenParts/spec
+=== RUN   TestConsoleTaskDriverStartRequiresEveryOneOfSevenParts/revision
+=== RUN   TestConsoleTaskDriverStartRequiresEveryOneOfSevenParts/content_sha
+=== RUN   TestConsoleTaskDriverStartRequiresEveryOneOfSevenParts/repository
+=== RUN   TestConsoleTaskDriverStartRequiresEveryOneOfSevenParts/branch
+=== RUN   TestConsoleTaskDriverStartRequiresEveryOneOfSevenParts/schedule
+=== RUN   TestConsoleTaskDriverStartRequiresEveryOneOfSevenParts/task_endpoint
+=== RUN   TestConsoleTaskDriverStartRequiresEveryOneOfSevenParts/token_instructions
+=== RUN   TestConsoleTaskDriverStartRequiresEveryOneOfSevenParts/announcer
+--- PASS: TestConsoleTaskDriverStartRequiresEveryOneOfSevenParts (0.23s)
+    --- PASS: TestConsoleTaskDriverStartRequiresEveryOneOfSevenParts/spec (0.00s)
+    --- PASS: TestConsoleTaskDriverStartRequiresEveryOneOfSevenParts/revision (0.00s)
+    --- PASS: TestConsoleTaskDriverStartRequiresEveryOneOfSevenParts/content_sha (0.00s)
+    --- PASS: TestConsoleTaskDriverStartRequiresEveryOneOfSevenParts/repository (0.00s)
+    --- PASS: TestConsoleTaskDriverStartRequiresEveryOneOfSevenParts/branch (0.00s)
+    --- PASS: TestConsoleTaskDriverStartRequiresEveryOneOfSevenParts/schedule (0.00s)
+    --- PASS: TestConsoleTaskDriverStartRequiresEveryOneOfSevenParts/task_endpoint (0.00s)
+    --- PASS: TestConsoleTaskDriverStartRequiresEveryOneOfSevenParts/token_instructions (0.00s)
+    --- PASS: TestConsoleTaskDriverStartRequiresEveryOneOfSevenParts/announcer (0.00s)
+=== RUN   TestConsoleTaskDriverZeroTasksIsNotGreen
+--- PASS: TestConsoleTaskDriverZeroTasksIsNotGreen (0.23s)
+=== RUN   TestConsoleTaskDriverUnassignedTaskAppearsForNoAgent
+--- PASS: TestConsoleTaskDriverUnassignedTaskAppearsForNoAgent (0.23s)
+=== RUN   TestConsoleTaskDriverAgentListCarriesOptionalMetadata
+--- PASS: TestConsoleTaskDriverAgentListCarriesOptionalMetadata (0.28s)
+=== RUN   TestR32TaskStateCasesAndIndependentAgentSameOwner
+--- PASS: TestR32TaskStateCasesAndIndependentAgentSameOwner (0.23s)
+=== RUN   TestR32TaskDependencyAndIllegalTransitions
+--- PASS: TestR32TaskDependencyAndIllegalTransitions (0.22s)
+=== RUN   TestR32TaskAtomicAuditRecheckAndIdempotency
+--- PASS: TestR32TaskAtomicAuditRecheckAndIdempotency (0.25s)
+=== RUN   TestR32ReassignmentClearsCasesAndNotifiesBoth
+--- PASS: TestR32ReassignmentClearsCasesAndNotifiesBoth (0.26s)
+=== RUN   TestR32OutboxFailureRollsBackAssignment
+--- PASS: TestR32OutboxFailureRollsBackAssignment (0.27s)
+=== RUN   TestR32CandidateStageRechecksPGBeforeCommit
+--- PASS: TestR32CandidateStageRechecksPGBeforeCommit (0.23s)
+=== RUN   TestR32OwnerExplicitlyReopensCompletedInvalidAssignment
+--- PASS: TestR32OwnerExplicitlyReopensCompletedInvalidAssignment (0.22s)
+=== RUN   TestR32TaskOutboxStablePagesPreserveWaitingRows
+--- PASS: TestR32TaskOutboxStablePagesPreserveWaitingRows (0.25s)
+=== RUN   TestR32TaskListReassignmentBetweenSelectionAndProjection
+--- PASS: TestR32TaskListReassignmentBetweenSelectionAndProjection (0.33s)
+=== RUN   TestR32TaskListStateReadFailurePropagates
+--- PASS: TestR32TaskListStateReadFailurePropagates (0.85s)
+=== RUN   TestConsoleTaskAcceptanceLinksCoverManyToManyAndUnlinkedQuery
+--- PASS: TestConsoleTaskAcceptanceLinksCoverManyToManyAndUnlinkedQuery (0.25s)
+=== RUN   TestConsoleTaskDefinitionOfDoneIsSeparateOnAllThreeWritePaths
+--- PASS: TestConsoleTaskDefinitionOfDoneIsSeparateOnAllThreeWritePaths (0.28s)
+=== RUN   TestConsoleTaskAcceptanceLinksCascadeOnTaskDelete
+--- PASS: TestConsoleTaskAcceptanceLinksCascadeOnTaskDelete (0.26s)
+=== RUN   TestConsoleTaskLegacyDODMigrationPendingProductionCount
+    console_task_lineage_test.go:135: K17 covers new writes only; legacy acceptance_json rows containing "DOD" await the production count before any 0049 migration decision
+--- SKIP: TestConsoleTaskLegacyDODMigrationPendingProductionCount (0.00s)
+=== RUN   TestConsoleTaskStartRequiresAcceptanceLinkPendingStartGateRuling
+    console_task_lineage_test.go:139: future K7: enforce at the start gate using console_spec_task_acceptance, never acceptance_json; creation remains allowed with zero links until that timing is sealed
+--- SKIP: TestConsoleTaskStartRequiresAcceptanceLinkPendingStartGateRuling (0.00s)
+=== RUN   TestConsoleTaskProposalRejectsDefinitionOfDoneWithoutPartialWrite
+--- PASS: TestConsoleTaskProposalRejectsDefinitionOfDoneWithoutPartialWrite (0.27s)
+=== RUN   TestR6MigrationLedgerAndBindingIsolation
+--- PASS: TestR6MigrationLedgerAndBindingIsolation (0.29s)
+=== RUN   TestR6EventOwnerImmutableAndDifferentEvents
+--- PASS: TestR6EventOwnerImmutableAndDifferentEvents (0.22s)
+=== RUN   TestExternalSendConcurrentDurableReservationAndActorKey
+--- PASS: TestExternalSendConcurrentDurableReservationAndActorKey (0.25s)
+=== RUN   TestExternalSendAtomicQueueRollbackAndOnePhysicalAttempt
+--- PASS: TestExternalSendAtomicQueueRollbackAndOnePhysicalAttempt (0.29s)
+=== RUN   TestExternalSendQueueAdmissionFailureLeavesNoQueuedResult
+--- PASS: TestExternalSendQueueAdmissionFailureLeavesNoQueuedResult (0.25s)
+=== RUN   TestExternalSendUnknownSurvivesRestartAndPermanentTombstone
+--- PASS: TestExternalSendUnknownSurvivesRestartAndPermanentTombstone (0.26s)
+=== RUN   TestExternalSendCapacityPreservesOldAndFULLCommit
+--- PASS: TestExternalSendCapacityPreservesOldAndFULLCommit (0.30s)
+=== RUN   TestExternalSendStartupQuarantinesCrashAndExactFactMayRecover
+--- PASS: TestExternalSendStartupQuarantinesCrashAndExactFactMayRecover (0.25s)
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method
+=== RUN   TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL
+--- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts (0.51s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/method (0.24s)
+    --- PASS: TestExternalSendRollbackIsolatesAllBJobsWithoutErasingFacts/offline-SQL (0.27s)
+=== RUN   TestExternalSendNoOpUpdateIsNotPersistenceAndExpiryIsReadOnly
+--- PASS: TestExternalSendNoOpUpdateIsNotPersistenceAndExpiryIsReadOnly (0.25s)
+=== RUN   TestExternalSendCapacityLimitsAreIndependentlyEnforced
+=== RUN   TestExternalSendCapacityLimitsAreIndependentlyEnforced/global
+=== RUN   TestExternalSendCapacityLimitsAreIndependentlyEnforced/sender
+=== RUN   TestExternalSendCapacityLimitsAreIndependentlyEnforced/pending
+--- PASS: TestExternalSendCapacityLimitsAreIndependentlyEnforced (0.77s)
+    --- PASS: TestExternalSendCapacityLimitsAreIndependentlyEnforced/global (0.24s)
+    --- PASS: TestExternalSendCapacityLimitsAreIndependentlyEnforced/sender (0.24s)
+    --- PASS: TestExternalSendCapacityLimitsAreIndependentlyEnforced/pending (0.30s)
+=== RUN   TestFailureNoticeAtomicRollbackAndSameIDRetry
+--- PASS: TestFailureNoticeAtomicRollbackAndSameIDRetry (0.20s)
+=== RUN   TestFailureNoticeGlobalSweepEveryNonterminalState
+--- PASS: TestFailureNoticeGlobalSweepEveryNonterminalState (0.20s)
+=== RUN   TestFailureNoticeRecentDeadBackfillAndConcurrentSweep
+--- PASS: TestFailureNoticeRecentDeadBackfillAndConcurrentSweep (0.20s)
+=== RUN   TestFailureNoticeRetryExhaustionIsAtomic
+--- PASS: TestFailureNoticeRetryExhaustionIsAtomic (0.20s)
+=== RUN   TestFailureNoticeOnlyKnownACKSessionSource
+=== RUN   TestFailureNoticeOnlyKnownACKSessionSource/unknown
+=== RUN   TestFailureNoticeOnlyKnownACKSessionSource/no-ack
+=== RUN   TestFailureNoticeOnlyKnownACKSessionSource/feishu
+=== RUN   TestFailureNoticeOnlyKnownACKSessionSource/notice
+--- PASS: TestFailureNoticeOnlyKnownACKSessionSource (0.80s)
+    --- PASS: TestFailureNoticeOnlyKnownACKSessionSource/unknown (0.18s)
+    --- PASS: TestFailureNoticeOnlyKnownACKSessionSource/no-ack (0.21s)
+    --- PASS: TestFailureNoticeOnlyKnownACKSessionSource/feishu (0.20s)
+    --- PASS: TestFailureNoticeOnlyKnownACKSessionSource/notice (0.21s)
+=== RUN   TestFailureNoticeDistinctTargetsSharingOriginalMessageID
+--- PASS: TestFailureNoticeDistinctTargetsSharingOriginalMessageID (0.21s)
+=== RUN   TestFailureNoticeSafeTargetAndChineseReason
+=== RUN   TestFailureNoticeSafeTargetAndChineseReason/retry_exhausted
+=== RUN   TestFailureNoticeSafeTargetAndChineseReason/delivery_ack_unsupported
+=== RUN   TestFailureNoticeSafeTargetAndChineseReason/delivery_capability_unconfirmed_expired
+=== RUN   TestFailureNoticeSafeTargetAndChineseReason/delivery_expired
+--- PASS: TestFailureNoticeSafeTargetAndChineseReason (0.91s)
+    --- PASS: TestFailureNoticeSafeTargetAndChineseReason/retry_exhausted (0.22s)
+    --- PASS: TestFailureNoticeSafeTargetAndChineseReason/delivery_ack_unsupported (0.26s)
+    --- PASS: TestFailureNoticeSafeTargetAndChineseReason/delivery_capability_unconfirmed_expired (0.22s)
+    --- PASS: TestFailureNoticeSafeTargetAndChineseReason/delivery_expired (0.21s)
+=== RUN   TestN6FailureNoticeEventPreservesSanitizedTargetLabel
+--- PASS: TestN6FailureNoticeEventPreservesSanitizedTargetLabel (0.00s)
+=== RUN   TestN6FailureNoticeOutboxTargetLabelSurvivesEventJSON
+--- PASS: TestN6FailureNoticeOutboxTargetLabelSurvivesEventJSON (0.23s)
+=== RUN   TestN6ArchivedPreUpgradeReasonNeverCreatesNotice
+--- PASS: TestN6ArchivedPreUpgradeReasonNeverCreatesNotice (0.22s)
+=== RUN   TestFR1SQLiteMarkersAndConflictChecks
+--- PASS: TestFR1SQLiteMarkersAndConflictChecks (0.25s)
+=== RUN   TestSingleTenantStorePersistsObservedTenantAndSender
+--- PASS: TestSingleTenantStorePersistsObservedTenantAndSender (0.26s)
+=== RUN   TestSingleTenantStoreKeepsOtherBindingFieldsAndTenantProofStrict
+=== RUN   TestSingleTenantStoreKeepsOtherBindingFieldsAndTenantProofStrict/issuer
+=== RUN   TestSingleTenantStoreKeepsOtherBindingFieldsAndTenantProofStrict/subject
+=== RUN   TestSingleTenantStoreKeepsOtherBindingFieldsAndTenantProofStrict/app
+=== RUN   TestSingleTenantStoreKeepsOtherBindingFieldsAndTenantProofStrict/binding-sha
+=== RUN   TestSingleTenantStoreKeepsOtherBindingFieldsAndTenantProofStrict/sender-empty
+=== RUN   TestSingleTenantStoreKeepsOtherBindingFieldsAndTenantProofStrict/sender-mismatch
+=== RUN   TestSingleTenantStoreKeepsOtherBindingFieldsAndTenantProofStrict/tenant-binding
+--- PASS: TestSingleTenantStoreKeepsOtherBindingFieldsAndTenantProofStrict (1.64s)
+    --- PASS: TestSingleTenantStoreKeepsOtherBindingFieldsAndTenantProofStrict/issuer (0.22s)
+    --- PASS: TestSingleTenantStoreKeepsOtherBindingFieldsAndTenantProofStrict/subject (0.24s)
+    --- PASS: TestSingleTenantStoreKeepsOtherBindingFieldsAndTenantProofStrict/app (0.22s)
+    --- PASS: TestSingleTenantStoreKeepsOtherBindingFieldsAndTenantProofStrict/binding-sha (0.27s)
+    --- PASS: TestSingleTenantStoreKeepsOtherBindingFieldsAndTenantProofStrict/sender-empty (0.24s)
+    --- PASS: TestSingleTenantStoreKeepsOtherBindingFieldsAndTenantProofStrict/sender-mismatch (0.23s)
+    --- PASS: TestSingleTenantStoreKeepsOtherBindingFieldsAndTenantProofStrict/tenant-binding (0.21s)
+=== RUN   TestSingleTenantAmbiguousParentFailsClosed
+--- PASS: TestSingleTenantAmbiguousParentFailsClosed (0.22s)
+=== RUN   TestFeishuStickyOldHubMigrationRollbackCompatibility
+    feishu_sticky_compat_test.go:116: R14_OLD_HUB_BINARY not supplied; exact-r48 compatibility fixture is run by the R14 evidence gate
+--- SKIP: TestFeishuStickyOldHubMigrationRollbackCompatibility (0.00s)
+=== RUN   TestFeishuStickyIsolationCASExpiryRestartAndDedup
+--- PASS: TestFeishuStickyIsolationCASExpiryRestartAndDedup (0.20s)
+=== RUN   TestFeishuStickyRejectedPendingUnknownRetentionAndBatch
+--- PASS: TestFeishuStickyRejectedPendingUnknownRetentionAndBatch (0.22s)
+=== RUN   TestFeishuStickyGenerationSurvivesStateDeletion
+--- PASS: TestFeishuStickyGenerationSurvivesStateDeletion (0.21s)
+=== RUN   TestFeishuStickyPendingSweepIsBounded
+--- PASS: TestFeishuStickyPendingSweepIsBounded (0.20s)
+=== RUN   TestFeishuStickyCorruptClockFailsClosed
+--- PASS: TestFeishuStickyCorruptClockFailsClosed (0.19s)
+=== RUN   TestValidConsoleAgentGroupNameMatchesSharedTable
+--- PASS: TestValidConsoleAgentGroupNameMatchesSharedTable (0.00s)
+=== RUN   TestR11FreezeStoreRefusalsPreserveHistory
+=== RUN   TestR11FreezeStoreRefusalsPreserveHistory/LCS-S005_shared
+=== RUN   TestR11FreezeStoreRefusalsPreserveHistory/LCS-S004_submit
+=== RUN   TestR11FreezeStoreRefusalsPreserveHistory/archive
+=== RUN   TestR11FreezeStoreRefusalsPreserveHistory/close
+=== RUN   TestR11FreezeStoreRefusalsPreserveHistory/LCS-S001_append
+--- PASS: TestR11FreezeStoreRefusalsPreserveHistory (0.22s)
+    --- PASS: TestR11FreezeStoreRefusalsPreserveHistory/LCS-S005_shared (0.00s)
+    --- PASS: TestR11FreezeStoreRefusalsPreserveHistory/LCS-S004_submit (0.00s)
+    --- PASS: TestR11FreezeStoreRefusalsPreserveHistory/archive (0.00s)
+    --- PASS: TestR11FreezeStoreRefusalsPreserveHistory/close (0.00s)
+    --- PASS: TestR11FreezeStoreRefusalsPreserveHistory/LCS-S001_append (0.00s)
+=== RUN   TestR11LateResultsAndTaskProgress
+=== RUN   TestR11LateResultsAndTaskProgress/LCS-S005_late_review
+=== RUN   TestR11LateResultsAndTaskProgress/LCS-S010_inflight
+--- PASS: TestR11LateResultsAndTaskProgress (0.44s)
+    --- PASS: TestR11LateResultsAndTaskProgress/LCS-S005_late_review (0.22s)
+    --- PASS: TestR11LateResultsAndTaskProgress/LCS-S010_inflight (0.22s)
+=== RUN   TestR11FreezeProcessLease
+--- PASS: TestR11FreezeProcessLease (0.30s)
+=== RUN   TestR11FreezeLeaseCancellation
+--- PASS: TestR11FreezeLeaseCancellation (0.26s)
+=== RUN   TestR11FreezeProtectedTableInventory
+--- PASS: TestR11FreezeProtectedTableInventory (0.23s)
+=== RUN   TestR11FreezeSQLTransactionAtomicity
+--- PASS: TestR11FreezeSQLTransactionAtomicity (0.27s)
+=== RUN   TestMigrationLedger_RestartDoesNotRevertAdminEdit
+--- PASS: TestMigrationLedger_RestartDoesNotRevertAdminEdit (0.20s)
+=== RUN   TestMigrationLedger_AppliedExactlyOnce
+--- PASS: TestMigrationLedger_AppliedExactlyOnce (0.19s)
+=== RUN   TestMigrationLedger_DigestMismatchRefusesStart
+--- PASS: TestMigrationLedger_DigestMismatchRefusesStart (0.18s)
+=== RUN   TestMigrationLedger_DuplicateColumnFailsInsteadOfBeingSwallowed
+    migration_ledger_test.go:133: 如期失败在 0032_session_endpoint_delivery_ack.sql：migrate 0032_session_endpoint_delivery_ack.sql: SQL logic error: duplicate column name: delivery_ack_v1 (1)
+--- PASS: TestMigrationLedger_DuplicateColumnFailsInsteadOfBeingSwallowed (0.21s)
+=== RUN   TestMigrationLedger_LegacyRefusesUnverifiableDataMigration
+--- PASS: TestMigrationLedger_LegacyRefusesUnverifiableDataMigration (0.22s)
+=== RUN   TestMigrationLedger_LegacyAckBackfillsWithoutReplay
+store: 纯数据迁移 0025_owner_links_page.sql 由 DINGWEI_MIGRATION_LEGACY_ACK 人工确认放行（仅补账，不执行）
+store: legacy 迁移补账 71 件（已核验对象存在，未重放语句）
+--- PASS: TestMigrationLedger_LegacyAckBackfillsWithoutReplay (0.24s)
+=== RUN   TestMigrationLedger_DataVerifierJudgesByStableSignature
+--- PASS: TestMigrationLedger_DataVerifierJudgesByStableSignature (0.19s)
+=== RUN   TestMigrationLedger_R14RejectsPartialOrChangedSchema
+=== RUN   TestMigrationLedger_R14RejectsPartialOrChangedSchema/missing_index
+=== RUN   TestMigrationLedger_R14RejectsPartialOrChangedSchema/changed_table
+--- PASS: TestMigrationLedger_R14RejectsPartialOrChangedSchema (0.44s)
+    --- PASS: TestMigrationLedger_R14RejectsPartialOrChangedSchema/missing_index (0.23s)
+    --- PASS: TestMigrationLedger_R14RejectsPartialOrChangedSchema/changed_table (0.21s)
+=== RUN   TestMigrationLedger_LegacyBackfillNoReplayPost0066
+store: 纯数据迁移 0025_owner_links_page.sql 由 DINGWEI_MIGRATION_LEGACY_ACK 人工确认放行（仅补账，不执行）
+store: legacy 迁移补账 71 件（已核验对象存在，未重放语句）
+--- PASS: TestMigrationLedger_LegacyBackfillNoReplayPost0066 (0.26s)
+=== RUN   TestMigrationLedger_LegacyPartial0082Refuses
+store: 纯数据迁移 0025_owner_links_page.sql 由 DINGWEI_MIGRATION_LEGACY_ACK 人工确认放行（仅补账，不执行）
+--- PASS: TestMigrationLedger_LegacyPartial0082Refuses (0.25s)
+=== RUN   TestN6RootSenderToChildTargetStillGetsNotice
+=== RUN   TestN6RootSenderToChildTargetStillGetsNotice/source_child=false/target_child=false
+=== RUN   TestN6RootSenderToChildTargetStillGetsNotice/source_child=false/target_child=true
+=== RUN   TestN6RootSenderToChildTargetStillGetsNotice/source_child=true/target_child=false
+=== RUN   TestN6RootSenderToChildTargetStillGetsNotice/source_child=true/target_child=true
+--- PASS: TestN6RootSenderToChildTargetStillGetsNotice (0.84s)
+    --- PASS: TestN6RootSenderToChildTargetStillGetsNotice/source_child=false/target_child=false (0.22s)
+    --- PASS: TestN6RootSenderToChildTargetStillGetsNotice/source_child=false/target_child=true (0.20s)
+    --- PASS: TestN6RootSenderToChildTargetStillGetsNotice/source_child=true/target_child=false (0.20s)
+    --- PASS: TestN6RootSenderToChildTargetStillGetsNotice/source_child=true/target_child=true (0.22s)
+=== RUN   TestNewPlatformProjectionIsAtomic
+--- PASS: TestNewPlatformProjectionIsAtomic (0.19s)
+=== RUN   TestNewPlatformProjectionRefusesLegacyPrincipalID
+--- PASS: TestNewPlatformProjectionRefusesLegacyPrincipalID (0.19s)
+=== RUN   TestR7SpecConfirmationPersistenceImmutableAndRetry
+--- PASS: TestR7SpecConfirmationPersistenceImmutableAndRetry (0.20s)
+=== RUN   TestR7SpecConfirmationRejectsInvalidAndKeepsNewHistory
+--- PASS: TestR7SpecConfirmationRejectsInvalidAndKeepsNewHistory (0.19s)
+=== RUN   TestR7SpecConfirmationConcurrentWritersAreIdempotent
+--- PASS: TestR7SpecConfirmationConcurrentWritersAreIdempotent (0.19s)
+=== RUN   TestR7SpecConfirmationMigrationRejectsPartialOrAlteredProtection
+=== RUN   TestR7SpecConfirmationMigrationRejectsPartialOrAlteredProtection/DROP_TRIGGER_openspec_commit_confirmation_no_update
+=== RUN   TestR7SpecConfirmationMigrationRejectsPartialOrAlteredProtection/DROP_INDEX_idx_openspec_commit_confirmation_change
+=== RUN   TestR7SpecConfirmationMigrationRejectsPartialOrAlteredProtection/DROP_TRIGGER_openspec_commit_confirmation_no_delete;_CREATE_TRIGGER_openspec_commit_confirmation_no_delete_BEFORE_DELETE_ON_openspec_commit_confirmation_BEGIN_SELECT_1;_END;
+--- PASS: TestR7SpecConfirmationMigrationRejectsPartialOrAlteredProtection (0.57s)
+    --- PASS: TestR7SpecConfirmationMigrationRejectsPartialOrAlteredProtection/DROP_TRIGGER_openspec_commit_confirmation_no_update (0.18s)
+    --- PASS: TestR7SpecConfirmationMigrationRejectsPartialOrAlteredProtection/DROP_INDEX_idx_openspec_commit_confirmation_change (0.20s)
+    --- PASS: TestR7SpecConfirmationMigrationRejectsPartialOrAlteredProtection/DROP_TRIGGER_openspec_commit_confirmation_no_delete;_CREATE_TRIGGER_openspec_commit_confirmation_no_delete_BEFORE_DELETE_ON_openspec_commit_confirmation_BEGIN_SELECT_1;_END; (0.19s)
+=== RUN   TestR5BindingPersistenceIsolationAuditAndRevocation
+--- PASS: TestR5BindingPersistenceIsolationAuditAndRevocation (0.22s)
+=== RUN   TestR5BindingMigrationLedgerLossAndDrift
+--- PASS: TestR5BindingMigrationLedgerLossAndDrift (0.19s)
+=== RUN   TestOutboundIntentAtomicConcurrentRestartAndRetention
+--- PASS: TestOutboundIntentAtomicConcurrentRestartAndRetention (0.24s)
+=== RUN   TestOutboundIntentRecipientFailureRollsBackAcceptance
+--- PASS: TestOutboundIntentRecipientFailureRollsBackAcceptance (0.21s)
+=== RUN   TestOutboundIntentMigrationRejectsPartialOrChangedSchema
+=== RUN   TestOutboundIntentMigrationRejectsPartialOrChangedSchema/DROP_INDEX_outbound_intent_sender
+=== RUN   TestOutboundIntentMigrationRejectsPartialOrChangedSchema/DROP_INDEX_outbound_intent_created
+=== RUN   TestOutboundIntentMigrationRejectsPartialOrChangedSchema/ALTER_TABLE_outbound_intent_ADD_COLUMN_unexpected_TEXT
+--- PASS: TestOutboundIntentMigrationRejectsPartialOrChangedSchema (0.61s)
+    --- PASS: TestOutboundIntentMigrationRejectsPartialOrChangedSchema/DROP_INDEX_outbound_intent_sender (0.21s)
+    --- PASS: TestOutboundIntentMigrationRejectsPartialOrChangedSchema/DROP_INDEX_outbound_intent_created (0.20s)
+    --- PASS: TestOutboundIntentMigrationRejectsPartialOrChangedSchema/ALTER_TABLE_outbound_intent_ADD_COLUMN_unexpected_TEXT (0.20s)
+=== RUN   TestOutboundIntentCapacityPreservesOldReceiptAndRejectsNewAtomically
+--- PASS: TestOutboundIntentCapacityPreservesOldReceiptAndRejectsNewAtomically (1.15s)
+=== RUN   TestOutboundIntentRetentionReleasesExpiredCapacityBoundedly
+--- PASS: TestOutboundIntentRetentionReleasesExpiredCapacityBoundedly (1.64s)
+=== RUN   TestOutboundIntentRetentionPreservesWindowAndBoundary
+--- PASS: TestOutboundIntentRetentionPreservesWindowAndBoundary (0.21s)
+=== RUN   TestOutboundIntentRetentionPreservesPendingPhysicalBindings
+--- PASS: TestOutboundIntentRetentionPreservesPendingPhysicalBindings (0.21s)
+=== RUN   TestOutboundIntentRetentionUsesServerAcceptanceClock
+--- PASS: TestOutboundIntentRetentionUsesServerAcceptanceClock (0.22s)
+=== RUN   TestOutboundIntentRetentionConfiguration
+--- PASS: TestOutboundIntentRetentionConfiguration (0.22s)
+=== RUN   TestOutboundIntentRetentionConfiguredWindowControlsGC
+--- PASS: TestOutboundIntentRetentionConfiguredWindowControlsGC (0.21s)
+=== RUN   TestOutboundIntentRetentionCleanupRollsBackWithQueueFailure
+--- PASS: TestOutboundIntentRetentionCleanupRollsBackWithQueueFailure (0.22s)
+=== RUN   TestPilotQuestionDisabledReasonDoesNotResetUnknown
+--- PASS: TestPilotQuestionDisabledReasonDoesNotResetUnknown (0.20s)
+=== RUN   TestPilotQuestionAnswerAtomicAndUsesOnlyD2Wake
+--- PASS: TestPilotQuestionAnswerAtomicAndUsesOnlyD2Wake (0.20s)
+=== RUN   TestPilotQuestionNoPartialCommitAndAgentNotPM
+--- PASS: TestPilotQuestionNoPartialCommitAndAgentNotPM (0.21s)
+=== RUN   TestPilotQuestionReminderExactlySixtyMinutesAndOncePerGeneration
+--- PASS: TestPilotQuestionReminderExactlySixtyMinutesAndOncePerGeneration (0.23s)
+=== RUN   TestPilotQuestionReplyFirstCancelsNoticeAndUnknownNeverRetries
+=== RUN   TestPilotQuestionReplyFirstCancelsNoticeAndUnknownNeverRetries/unknown
+=== RUN   TestPilotQuestionReplyFirstCancelsNoticeAndUnknownNeverRetries/reply_first
+--- PASS: TestPilotQuestionReplyFirstCancelsNoticeAndUnknownNeverRetries (0.48s)
+    --- PASS: TestPilotQuestionReplyFirstCancelsNoticeAndUnknownNeverRetries/unknown (0.24s)
+    --- PASS: TestPilotQuestionReplyFirstCancelsNoticeAndUnknownNeverRetries/reply_first (0.24s)
+=== RUN   TestPilotQuestionUnconfiguredNeverClaimsSent
+--- PASS: TestPilotQuestionUnconfiguredNeverClaimsSent (0.21s)
+=== RUN   TestPilotQuestionDistinctTypedRepliesAppendAndCurrentPolicyRevokes
+--- PASS: TestPilotQuestionDistinctTypedRepliesAppendAndCurrentPolicyRevokes (0.24s)
+=== RUN   TestPilotQuestionBusinessChangeBlocksAllOldScopeAndNeedsHumanDecision
+--- PASS: TestPilotQuestionBusinessChangeBlocksAllOldScopeAndNeedsHumanDecision (0.23s)
+=== RUN   TestPilotQuestionReadGrantIsOnlyQuestionAndHistoryBounded
+--- PASS: TestPilotQuestionReadGrantIsOnlyQuestionAndHistoryBounded (0.26s)
+=== RUN   TestPilotQuestionReassignRevokesSharedD2WaiterGrant
+--- PASS: TestPilotQuestionReassignRevokesSharedD2WaiterGrant (0.21s)
+=== RUN   TestPilotQuestionMigrationRollbackAndReapply
+--- PASS: TestPilotQuestionMigrationRollbackAndReapply (0.23s)
+=== RUN   TestPilotQuestionCASAndClockRollbackFailClosed
+--- PASS: TestPilotQuestionCASAndClockRollbackFailClosed (0.20s)
+=== RUN   TestPilotQuestionProductionFullAndAckDoesNotStopSLA
+--- PASS: TestPilotQuestionProductionFullAndAckDoesNotStopSLA (0.21s)
+=== RUN   TestPilotQuestionSpecOnlyAndCompletedTaskNeverWake
+=== RUN   TestPilotQuestionSpecOnlyAndCompletedTaskNeverWake/false
+=== RUN   TestPilotQuestionSpecOnlyAndCompletedTaskNeverWake/true
+--- PASS: TestPilotQuestionSpecOnlyAndCompletedTaskNeverWake (0.46s)
+    --- PASS: TestPilotQuestionSpecOnlyAndCompletedTaskNeverWake/false (0.23s)
+    --- PASS: TestPilotQuestionSpecOnlyAndCompletedTaskNeverWake/true (0.23s)
+=== RUN   TestPilotQuestionPMDelegationLimitedToExistingQuestionReaders
+--- PASS: TestPilotQuestionPMDelegationLimitedToExistingQuestionReaders (0.22s)
+=== RUN   TestPilotQuestionSentReminderReassignmentNeverCreatesSecondReminder
+--- PASS: TestPilotQuestionSentReminderReassignmentNeverCreatesSecondReminder (0.23s)
+=== RUN   TestPilotQuestionSpecOnlyChangeCanLinkActualNewRevision
+--- PASS: TestPilotQuestionSpecOnlyChangeCanLinkActualNewRevision (0.25s)
+=== RUN   TestPilotQuestionCancelPreservesPendingBusinessProposal
+--- PASS: TestPilotQuestionCancelPreservesPendingBusinessProposal (0.22s)
+=== RUN   TestPilotQuestionRecipientCaseCanonicalBeforeHash
+--- PASS: TestPilotQuestionRecipientCaseCanonicalBeforeHash (0.24s)
+=== RUN   TestPilotQuestionOldDispatchCannotResetToUnsent
+--- PASS: TestPilotQuestionOldDispatchCannotResetToUnsent (0.23s)
+=== RUN   TestPilotTemplateActualResponsibilityAndR8Finalization
+--- PASS: TestPilotTemplateActualResponsibilityAndR8Finalization (0.25s)
+=== RUN   TestPilotTemplateMissingSixFieldsAndIdentity
+=== RUN   TestPilotTemplateMissingSixFieldsAndIdentity/acceptance
+=== RUN   TestPilotTemplateMissingSixFieldsAndIdentity/method
+=== RUN   TestPilotTemplateMissingSixFieldsAndIdentity/deliverable
+=== RUN   TestPilotTemplateMissingSixFieldsAndIdentity/environment
+=== RUN   TestPilotTemplateMissingSixFieldsAndIdentity/executor
+=== RUN   TestPilotTemplateMissingSixFieldsAndIdentity/signoff
+--- PASS: TestPilotTemplateMissingSixFieldsAndIdentity (1.32s)
+    --- PASS: TestPilotTemplateMissingSixFieldsAndIdentity/acceptance (0.23s)
+    --- PASS: TestPilotTemplateMissingSixFieldsAndIdentity/method (0.21s)
+    --- PASS: TestPilotTemplateMissingSixFieldsAndIdentity/deliverable (0.22s)
+    --- PASS: TestPilotTemplateMissingSixFieldsAndIdentity/environment (0.22s)
+    --- PASS: TestPilotTemplateMissingSixFieldsAndIdentity/executor (0.22s)
+    --- PASS: TestPilotTemplateMissingSixFieldsAndIdentity/signoff (0.22s)
+=== RUN   TestPilotTemplateReceiptCannotProxyAndWithdrawal
+--- PASS: TestPilotTemplateReceiptCannotProxyAndWithdrawal (0.23s)
+=== RUN   TestPilotTemplateCheckFailureRollsBack
+--- PASS: TestPilotTemplateCheckFailureRollsBack (0.21s)
+=== RUN   TestPilotTemplateSourceProvenanceDedupeAndSSRF
+--- PASS: TestPilotTemplateSourceProvenanceDedupeAndSSRF (0.20s)
+=== RUN   TestPilotTemplateRevisionInvalidatesReceiptsAndKeepsOldBody
+--- PASS: TestPilotTemplateRevisionInvalidatesReceiptsAndKeepsOldBody (0.21s)
+=== RUN   TestPilotTemplateRiskUpgradeUnknownAndStockBudget
+--- PASS: TestPilotTemplateRiskUpgradeUnknownAndStockBudget (0.22s)
+=== RUN   TestPilotTemplateRealFinalSuccessorAndStickyEnrollment
+--- PASS: TestPilotTemplateRealFinalSuccessorAndStickyEnrollment (0.25s)
+=== RUN   TestPilotTemplateImmutableArtifactsNotExecution
+--- PASS: TestPilotTemplateImmutableArtifactsNotExecution (0.21s)
+=== RUN   TestPilotTemplateD3ConfirmsActualDerivedSuccessor
+=== RUN   TestPilotTemplateD3ConfirmsActualDerivedSuccessor/unrelated
+=== RUN   TestPilotTemplateD3ConfirmsActualDerivedSuccessor/foreign
+=== RUN   TestPilotTemplateD3ConfirmsActualDerivedSuccessor/archived
+--- PASS: TestPilotTemplateD3ConfirmsActualDerivedSuccessor (0.24s)
+    --- PASS: TestPilotTemplateD3ConfirmsActualDerivedSuccessor/unrelated (0.00s)
+    --- PASS: TestPilotTemplateD3ConfirmsActualDerivedSuccessor/foreign (0.00s)
+    --- PASS: TestPilotTemplateD3ConfirmsActualDerivedSuccessor/archived (0.00s)
+=== RUN   TestPilotTemplateTaskAssignmentAndImpactGuard
+--- PASS: TestPilotTemplateTaskAssignmentAndImpactGuard (0.21s)
+=== RUN   TestPilotTemplateParentMustBeFinalAndCurrent
+--- PASS: TestPilotTemplateParentMustBeFinalAndCurrent (0.20s)
+=== RUN   TestPilotTemplateConsentCannotAttachIncompleteContract
+--- PASS: TestPilotTemplateConsentCannotAttachIncompleteContract (0.18s)
+=== RUN   TestPilotTemplateMissingReviewOrAgentSignoffRejected
+--- PASS: TestPilotTemplateMissingReviewOrAgentSignoffRejected (0.22s)
+=== RUN   TestPilotTemplateConfirmRollbackAndIdempotence
+--- PASS: TestPilotTemplateConfirmRollbackAndIdempotence (0.21s)
+=== RUN   TestPilotTemplateLegacyTaskPathsCannotSkipCurrentContract
+--- PASS: TestPilotTemplateLegacyTaskPathsCannotSkipCurrentContract (0.20s)
+=== RUN   TestPilotTemplateMigrationAtomicRollbackAndReapply
+--- PASS: TestPilotTemplateMigrationAtomicRollbackAndReapply (0.25s)
+=== RUN   TestPilotTemplateFullRequiresScopedHumanReceipt
+--- PASS: TestPilotTemplateFullRequiresScopedHumanReceipt (0.20s)
+=== RUN   TestPilotTemplateActualExecutorCannotPerformIndependentReview
+--- PASS: TestPilotTemplateActualExecutorCannotPerformIndependentReview (0.22s)
+=== RUN   TestPilotTemplateUnenrolledLegacyProposalStillStarts
+--- PASS: TestPilotTemplateUnenrolledLegacyProposalStillStarts (0.19s)
+=== RUN   TestPilotTemplatePendingFullCannotSilentlyDowngrade
+--- PASS: TestPilotTemplatePendingFullCannotSilentlyDowngrade (0.20s)
+=== RUN   TestPilotTemplateSingleHumanMayUseDifferentCaseReviewAgents
+--- PASS: TestPilotTemplateSingleHumanMayUseDifferentCaseReviewAgents (0.22s)
+=== RUN   TestPilotTemplateFullAuthorizationExpiryRechecked
+=== RUN   TestPilotTemplateFullAuthorizationExpiryRechecked/finalize
+=== RUN   TestPilotTemplateFullAuthorizationExpiryRechecked/start
+=== RUN   TestPilotTemplateFullAuthorizationExpiryRechecked/caller_clocks
+--- PASS: TestPilotTemplateFullAuthorizationExpiryRechecked (0.65s)
+    --- PASS: TestPilotTemplateFullAuthorizationExpiryRechecked/finalize (0.20s)
+    --- PASS: TestPilotTemplateFullAuthorizationExpiryRechecked/start (0.22s)
+    --- PASS: TestPilotTemplateFullAuthorizationExpiryRechecked/caller_clocks (0.22s)
+=== RUN   TestPilotTemplateHumanExecutorCannotReuseCompletedPreReviewAgent
+=== RUN   TestPilotTemplateHumanExecutorCannotReuseCompletedPreReviewAgent/single
+=== RUN   TestPilotTemplateHumanExecutorCannotReuseCompletedPreReviewAgent/multi
+--- PASS: TestPilotTemplateHumanExecutorCannotReuseCompletedPreReviewAgent (0.46s)
+    --- PASS: TestPilotTemplateHumanExecutorCannotReuseCompletedPreReviewAgent/single (0.23s)
+    --- PASS: TestPilotTemplateHumanExecutorCannotReuseCompletedPreReviewAgent/multi (0.23s)
+=== RUN   TestProjectContextSQLiteProjectionReadOnlyAndExactRevision
+--- PASS: TestProjectContextSQLiteProjectionReadOnlyAndExactRevision (0.20s)
+=== RUN   TestProjectContextSQLiteCandidateMetadataAndRoleRace
+--- PASS: TestProjectContextSQLiteCandidateMetadataAndRoleRace (0.19s)
+=== RUN   TestProjectContextSQLiteReadSnapshotKeepsOneAssignment
+--- PASS: TestProjectContextSQLiteReadSnapshotKeepsOneAssignment (0.24s)
+=== RUN   TestR14P1_Migration0008_TablesExist
+    r14_p1_acceptance_test.go:44: ✅ 表 project 存在
+    r14_p1_acceptance_test.go:44: ✅ 表 schedule_doc 存在
+    r14_p1_acceptance_test.go:44: ✅ 表 project_member 存在
+    r14_p1_acceptance_test.go:44: ✅ 表 seen_person_group 存在
+--- PASS: TestR14P1_Migration0008_TablesExist (0.20s)
+=== RUN   TestR14P1_Migration0008_DefaultProjectBackfill
+    r14_p1_acceptance_test.go:60: ✅ proj:default 已创建: name="Default Project" notify_chat="" notify_bot="unifiedrobot"
+    r14_p1_acceptance_test.go:66: ✅ proj:default name = 'Default Project'
+--- PASS: TestR14P1_Migration0008_DefaultProjectBackfill (0.20s)
+=== RUN   TestR14P1_Migration0008_NoDefaultBusinessMembers
+    r14_p1_acceptance_test.go:80: ✅ proj:default 未 seed 业务成员
+--- PASS: TestR14P1_Migration0008_NoDefaultBusinessMembers (0.21s)
+=== RUN   TestR14P1_Migration0008_NoDefaultScheduleDocImport
+    r14_p1_acceptance_test.go:100: ✅ 空库不再导入任何业务排期文档
+--- PASS: TestR14P1_Migration0008_NoDefaultScheduleDocImport (0.21s)
+=== RUN   TestR14P1_LatestScheduleDoc_ReturnsMaxVersion
+    r14_p1_acceptance_test.go:128: ✅ LatestScheduleDoc returns version 3
+    r14_p1_acceptance_test.go:133: ✅ LatestScheduleDoc content 是最新版
+    r14_p1_acceptance_test.go:147: ✅ ListScheduleDocVersions 降序正确
+--- PASS: TestR14P1_LatestScheduleDoc_ReturnsMaxVersion (0.75s)
+=== RUN   TestR14P1_PersonalNL_AppendScheduleDoc
+    r14_p1_acceptance_test.go:180: ✅ 旧 schedule 行保留: 2 条
+    r14_p1_acceptance_test.go:191: ✅ personal doc v1 appended (NL)
+    r14_p1_acceptance_test.go:202: ✅ personal doc v2 appended (第二次 NL)
+    r14_p1_acceptance_test.go:209: ✅ 旧 schedule 行保留: 2 条
+    r14_p1_acceptance_test.go:217: ✅ LatestScheduleDoc personal v2
+    r14_p1_acceptance_test.go:222: ✅ 最新版包含新任务C
+    r14_p1_acceptance_test.go:230: ✅ 版本历史 2 条，旧版本可追溯
+--- PASS: TestR14P1_PersonalNL_AppendScheduleDoc (0.21s)
+=== RUN   TestR31PrivateSessionSourceClearsHistoricalIPAndPreservesLegacy
+--- PASS: TestR31PrivateSessionSourceClearsHistoricalIPAndPreservesLegacy (0.21s)
+=== RUN   TestR63C5ArchiveNeverEnqueuesN6Notice
+--- PASS: TestR63C5ArchiveNeverEnqueuesN6Notice (0.19s)
+=== RUN   TestR63IntegratedMigrationInventory
+--- PASS: TestR63IntegratedMigrationInventory (0.00s)
+=== RUN   TestR9PMMigrationBackfillsExactSchemaAndRefusesPartial
+=== RUN   TestR9PMMigrationBackfillsExactSchemaAndRefusesPartial/complete_objects_backfill_ledger
+=== RUN   TestR9PMMigrationBackfillsExactSchemaAndRefusesPartial/partial_objects_refuse
+--- PASS: TestR9PMMigrationBackfillsExactSchemaAndRefusesPartial (0.39s)
+    --- PASS: TestR9PMMigrationBackfillsExactSchemaAndRefusesPartial/complete_objects_backfill_ledger (0.20s)
+    --- PASS: TestR9PMMigrationBackfillsExactSchemaAndRefusesPartial/partial_objects_refuse (0.19s)
+=== RUN   TestR9PMResponsibilityEmptySetDeleteGenerationAndAudit
+--- PASS: TestR9PMResponsibilityEmptySetDeleteGenerationAndAudit (0.22s)
+=== RUN   TestR9PMRequestCreatesBothDeliveriesAndCASCloses
+--- PASS: TestR9PMRequestCreatesBothDeliveriesAndCASCloses (0.22s)
+=== RUN   TestR9PMSchedulerPersistsOneDuePeriodAndSkipsBacklog
+--- PASS: TestR9PMSchedulerPersistsOneDuePeriodAndSkipsBacklog (0.21s)
+=== RUN   TestR9PMRequestResponseAndClosurePersistAcrossRestart
+--- PASS: TestR9PMRequestResponseAndClosurePersistAcrossRestart (0.25s)
+=== RUN   TestR9PMConcurrentFirstResponseCAS50Rounds
+--- PASS: TestR9PMConcurrentFirstResponseCAS50Rounds (0.33s)
+=== RUN   TestR9PMNewContentSupersedesOldGenerationAndLeavesLateEvidence
+--- PASS: TestR9PMNewContentSupersedesOldGenerationAndLeavesLateEvidence (0.22s)
+=== RUN   TestR9PMUnknownReceiptIsNotBlindlyRetriedOrCalledSent
+--- PASS: TestR9PMUnknownReceiptIsNotBlindlyRetriedOrCalledSent (0.23s)
+=== RUN   TestDeliveryACKV2BindingSurvivesConnectionAndRetryChanges
+--- PASS: TestDeliveryACKV2BindingSurvivesConnectionAndRetryChanges (0.25s)
+=== RUN   TestDeliveryACKV2QueueFullAtomicallyDeadLettersAndCreatesFixedNotice
+--- PASS: TestDeliveryACKV2QueueFullAtomicallyDeadLettersAndCreatesFixedNotice (0.21s)
+=== RUN   TestDeliveryACKV2QueueFullCannotOverrideDurableQueuedReceipt
+--- PASS: TestDeliveryACKV2QueueFullCannotOverrideDurableQueuedReceipt (0.20s)
+=== RUN   TestDeliveryACKV2SessionUnavailableWritesIsolatedNoticeAtomically
+--- PASS: TestDeliveryACKV2SessionUnavailableWritesIsolatedNoticeAtomically (0.22s)
+=== RUN   TestDeliveryACKV2SubAgentSenderNoticeRetainsVerifiedRoute
+--- PASS: TestDeliveryACKV2SubAgentSenderNoticeRetainsVerifiedRoute (0.22s)
+=== RUN   TestDeliveryACKV2SubAgentNoticeFailsClosedWhenStoredRouteHasNoFrom
+--- PASS: TestDeliveryACKV2SubAgentNoticeFailsClosedWhenStoredRouteHasNoFrom (0.21s)
+=== RUN   TestLegacyQueueFullTerminalDoesNotCreateNegotiatedNotice
+--- PASS: TestLegacyQueueFullTerminalDoesNotCreateNegotiatedNotice (0.21s)
+=== RUN   TestDeliveryACKV2QueueFullNoticeInsertFailureRollsBackTerminal
+--- PASS: TestDeliveryACKV2QueueFullNoticeInsertFailureRollsBackTerminal (0.21s)
+=== RUN   TestDeliveryACKV2QueueFullFeishuNoticeUsesDurableOutboundQueue
+--- PASS: TestDeliveryACKV2QueueFullFeishuNoticeUsesDurableOutboundQueue (0.20s)
+=== RUN   TestDeliveryACKV2PreviouslyAttemptedUntaggedRowStaysLegacy
+--- PASS: TestDeliveryACKV2PreviouslyAttemptedUntaggedRowStaysLegacy (0.23s)
+=== RUN   TestDeliveryACKV2OrderedReplayPreservesOriginalTimesAndTurn
+--- PASS: TestDeliveryACKV2OrderedReplayPreservesOriginalTimesAndTurn (0.23s)
+=== RUN   TestDeliveryACKV2RejectsMissingPredecessorAndMismatchedIdentity
+--- PASS: TestDeliveryACKV2RejectsMissingPredecessorAndMismatchedIdentity (0.23s)
+=== RUN   TestDeliveryACKV2QueuedDoesNotExpireRequeueOrBlockNextDelivery
+--- PASS: TestDeliveryACKV2QueuedDoesNotExpireRequeueOrBlockNextDelivery (0.20s)
+=== RUN   TestDeliveryACKV2AdmissionUnknownIsIsolatedAndNotProcessed
+--- PASS: TestDeliveryACKV2AdmissionUnknownIsIsolatedAndNotProcessed (0.21s)
+=== RUN   TestDeliveryACKV2RejectsTurnOrOutcomeReplacementAndLateCancel
+--- PASS: TestDeliveryACKV2RejectsTurnOrOutcomeReplacementAndLateCancel (0.23s)
+=== RUN   TestDeliveryACKV2RejectedDispatchIsNotAModelTerminal
+--- PASS: TestDeliveryACKV2RejectedDispatchIsNotAModelTerminal (0.22s)
+=== RUN   TestDeliveryACKV2UnreceivedStillUsesTransportExpiry
+=== RUN   TestDeliveryACKV2UnreceivedStillUsesTransportExpiry/released=false
+=== RUN   TestDeliveryACKV2UnreceivedStillUsesTransportExpiry/released=true
+--- PASS: TestDeliveryACKV2UnreceivedStillUsesTransportExpiry (0.45s)
+    --- PASS: TestDeliveryACKV2UnreceivedStillUsesTransportExpiry/released=false (0.23s)
+    --- PASS: TestDeliveryACKV2UnreceivedStillUsesTransportExpiry/released=true (0.22s)
+=== RUN   TestDeliveryACKV2TransportUnknownKeepsAdmissionAndAcceptsLateTerminal
+--- PASS: TestDeliveryACKV2TransportUnknownKeepsAdmissionAndAcceptsLateTerminal (0.22s)
+=== RUN   TestSessionDeliveryACKV2MigrationPreservesHistoricalRowsAndUnknownSemantics
+--- PASS: TestSessionDeliveryACKV2MigrationPreservesHistoricalRowsAndUnknownSemantics (0.03s)
+=== RUN   TestSessionDeliveryACKV2MetadataRoundTripsWithoutRewritingReceiptTimes
+--- PASS: TestSessionDeliveryACKV2MetadataRoundTripsWithoutRewritingReceiptTimes (0.21s)
+=== RUN   TestSessionDeliveryACKV2EnqueueDoesNotInferProtocolFromNewHub
+--- PASS: TestSessionDeliveryACKV2EnqueueDoesNotInferProtocolFromNewHub (0.22s)
+=== RUN   TestSessionDeliveryACKV2MigrationRollsBackAllColumnsOnFailure
+--- PASS: TestSessionDeliveryACKV2MigrationRollsBackAllColumnsOnFailure (0.03s)
+=== RUN   TestSessionDeliveryACKV2SchemaRejectsInvalidProtocolGenerationAndOutcome
+--- PASS: TestSessionDeliveryACKV2SchemaRejectsInvalidProtocolGenerationAndOutcome (0.22s)
+=== RUN   TestSessionDeliveryACKV2InvalidAdmissionTimestampFailsClosed
+--- PASS: TestSessionDeliveryACKV2InvalidAdmissionTimestampFailsClosed (0.21s)
+=== RUN   TestDeliveryArchivePredicateMarkersAndBoundaries
+--- PASS: TestDeliveryArchivePredicateMarkersAndBoundaries (0.21s)
+=== RUN   TestDeliveryArchiveBatchLimit
+--- PASS: TestDeliveryArchiveBatchLimit (0.26s)
+=== RUN   TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat
+--- PASS: TestDeliveryArchiveZeroNoticeZeroClaimAndLegacySQLCompat (0.18s)
+=== RUN   TestDeliveryArchiveMigrationLedgerAndIdempotence
+--- PASS: TestDeliveryArchiveMigrationLedgerAndIdempotence (0.19s)
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/whole_second_cutoff_later_fractional_row
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/fractional_cutoff_earlier_whole_second_row
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/trailing_zero_omission_row_1ns_later
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/trailing_zero_omission_row_1ns_earlier
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/strict_equality_whole_second
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/strict_equality_fractional
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/row_1ns_before_cutoff
+=== RUN   TestDeliveryArchiveCutoffNanosecondPrecision/row_1ns_after_cutoff
+--- PASS: TestDeliveryArchiveCutoffNanosecondPrecision (1.60s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/whole_second_cutoff_later_fractional_row (0.22s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/fractional_cutoff_earlier_whole_second_row (0.19s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/trailing_zero_omission_row_1ns_later (0.20s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/trailing_zero_omission_row_1ns_earlier (0.20s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/strict_equality_whole_second (0.21s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/strict_equality_fractional (0.20s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/row_1ns_before_cutoff (0.19s)
+    --- PASS: TestDeliveryArchiveCutoffNanosecondPrecision/row_1ns_after_cutoff (0.20s)
+=== RUN   TestDeliveryArchiveCutoffTimeOrderingAndBatchLimit
+--- PASS: TestDeliveryArchiveCutoffTimeOrderingAndBatchLimit (0.20s)
+=== RUN   TestDeliveryArchiveCutoffMalformedTimestampFailClosed
+--- PASS: TestDeliveryArchiveCutoffMalformedTimestampFailClosed (0.20s)
+=== RUN   TestFailSessionDeliveryRetryableBackoffSequenceAndCap
+--- PASS: TestFailSessionDeliveryRetryableBackoffSequenceAndCap (0.20s)
+=== RUN   TestFailSessionDeliveryRetryableTurnsDeadAtMax
+--- PASS: TestFailSessionDeliveryRetryableTurnsDeadAtMax (0.20s)
+=== RUN   TestFailSessionDeliveryRetryableCountResetsOnSuccess
+--- PASS: TestFailSessionDeliveryRetryableCountResetsOnSuccess (0.21s)
+=== RUN   TestFailSessionDeliveryRetryableCountSurvivesReconnect
+--- PASS: TestFailSessionDeliveryRetryableCountSurvivesReconnect (0.21s)
+=== RUN   TestSessionDeliveryReconciliationReadModelIsSeatScopedAndBodyFree
+--- PASS: TestSessionDeliveryReconciliationReadModelIsSeatScopedAndBodyFree (0.20s)
+=== RUN   TestReadSessionDeliveryUnknownSnapshotExactSeatScopeAndArchiveFilter
+--- PASS: TestReadSessionDeliveryUnknownSnapshotExactSeatScopeAndArchiveFilter (0.19s)
+=== RUN   TestReadSessionDeliveryUnknownSnapshotMarksRetryDerivatives
+--- PASS: TestReadSessionDeliveryUnknownSnapshotMarksRetryDerivatives (0.21s)
+=== RUN   TestReadSessionDeliveryUnknownSnapshotDoesNotCountArchivedUnknownRows
+--- PASS: TestReadSessionDeliveryUnknownSnapshotDoesNotCountArchivedUnknownRows (0.20s)
+=== RUN   TestSessionHistoryExplicitBatchCommitsTogetherInOrder
+--- PASS: TestSessionHistoryExplicitBatchCommitsTogetherInOrder (0.03s)
+=== RUN   TestSessionHistoryExplicitBatchIsolatesDuplicateAndRetainsGap
+--- PASS: TestSessionHistoryExplicitBatchIsolatesDuplicateAndRetainsGap (0.03s)
+=== RUN   TestSessionHistoryExplicitBatchCancellationDoesNotCommit
+--- PASS: TestSessionHistoryExplicitBatchCancellationDoesNotCommit (0.04s)
+=== RUN   TestHistoryProvenanceExactAssociationAndFailClosed
+=== RUN   TestHistoryProvenanceExactAssociationAndFailClosed/match
+=== RUN   TestHistoryProvenanceExactAssociationAndFailClosed/owner
+=== RUN   TestHistoryProvenanceExactAssociationAndFailClosed/agent
+=== RUN   TestHistoryProvenanceExactAssociationAndFailClosed/session
+=== RUN   TestHistoryProvenanceExactAssociationAndFailClosed/generation
+=== RUN   TestHistoryProvenanceExactAssociationAndFailClosed/delivery
+=== RUN   TestHistoryProvenanceExactAssociationAndFailClosed/origin
+=== RUN   TestHistoryProvenanceExactAssociationAndFailClosed/queued
+=== RUN   TestHistoryProvenanceExactAssociationAndFailClosed/turn
+=== RUN   TestHistoryProvenanceExactAssociationAndFailClosed/conflict
+=== RUN   TestHistoryProvenanceExactAssociationAndFailClosed/expired
+=== RUN   TestHistoryProvenanceExactAssociationAndFailClosed/missing
+=== RUN   TestHistoryProvenanceExactAssociationAndFailClosed/client_claim
+=== RUN   TestHistoryProvenanceExactAssociationAndFailClosed/kind
+=== RUN   TestHistoryProvenanceExactAssociationAndFailClosed/stored_trust
+=== RUN   TestHistoryProvenanceExactAssociationAndFailClosed/stored_attestation
+=== RUN   TestHistoryProvenanceExactAssociationAndFailClosed/other_delivery
+--- PASS: TestHistoryProvenanceExactAssociationAndFailClosed (0.49s)
+    --- PASS: TestHistoryProvenanceExactAssociationAndFailClosed/match (0.02s)
+    --- PASS: TestHistoryProvenanceExactAssociationAndFailClosed/owner (0.03s)
+    --- PASS: TestHistoryProvenanceExactAssociationAndFailClosed/agent (0.02s)
+    --- PASS: TestHistoryProvenanceExactAssociationAndFailClosed/session (0.02s)
+    --- PASS: TestHistoryProvenanceExactAssociationAndFailClosed/generation (0.03s)
+    --- PASS: TestHistoryProvenanceExactAssociationAndFailClosed/delivery (0.03s)
+    --- PASS: TestHistoryProvenanceExactAssociationAndFailClosed/origin (0.03s)
+    --- PASS: TestHistoryProvenanceExactAssociationAndFailClosed/queued (0.03s)
+    --- PASS: TestHistoryProvenanceExactAssociationAndFailClosed/turn (0.03s)
+    --- PASS: TestHistoryProvenanceExactAssociationAndFailClosed/conflict (0.03s)
+    --- PASS: TestHistoryProvenanceExactAssociationAndFailClosed/expired (0.04s)
+    --- PASS: TestHistoryProvenanceExactAssociationAndFailClosed/missing (0.04s)
+    --- PASS: TestHistoryProvenanceExactAssociationAndFailClosed/client_claim (0.03s)
+    --- PASS: TestHistoryProvenanceExactAssociationAndFailClosed/kind (0.03s)
+    --- PASS: TestHistoryProvenanceExactAssociationAndFailClosed/stored_trust (0.03s)
+    --- PASS: TestHistoryProvenanceExactAssociationAndFailClosed/stored_attestation (0.03s)
+    --- PASS: TestHistoryProvenanceExactAssociationAndFailClosed/other_delivery (0.03s)
+=== RUN   TestHistoryProvenanceIdempotencyTrustAndBounds
+=== RUN   TestHistoryProvenanceIdempotencyTrustAndBounds/trust
+=== RUN   TestHistoryProvenanceIdempotencyTrustAndBounds/attested
+=== RUN   TestHistoryProvenanceIdempotencyTrustAndBounds/kind
+=== RUN   TestHistoryProvenanceIdempotencyTrustAndBounds/display
+=== RUN   TestHistoryProvenanceIdempotencyTrustAndBounds/source
+=== RUN   TestHistoryProvenanceIdempotencyTrustAndBounds/size
+--- PASS: TestHistoryProvenanceIdempotencyTrustAndBounds (0.06s)
+    --- PASS: TestHistoryProvenanceIdempotencyTrustAndBounds/trust (0.00s)
+    --- PASS: TestHistoryProvenanceIdempotencyTrustAndBounds/attested (0.00s)
+    --- PASS: TestHistoryProvenanceIdempotencyTrustAndBounds/kind (0.00s)
+    --- PASS: TestHistoryProvenanceIdempotencyTrustAndBounds/display (0.00s)
+    --- PASS: TestHistoryProvenanceIdempotencyTrustAndBounds/source (0.00s)
+    --- PASS: TestHistoryProvenanceIdempotencyTrustAndBounds/size (0.00s)
+=== RUN   TestHistoryProvenanceAgentCapacityEvictsOldestEvent
+--- PASS: TestHistoryProvenanceAgentCapacityEvictsOldestEvent (0.03s)
+=== RUN   TestHistoryProvenanceQueuedEchoEvictionPreservesNewProofAcrossRepeatedRemember
+--- PASS: TestHistoryProvenanceQueuedEchoEvictionPreservesNewProofAcrossRepeatedRemember (0.03s)
+=== RUN   TestHistoryProvenanceQueuedEchoEvictionPreservesProofsForConcurrentRemember
+--- PASS: TestHistoryProvenanceQueuedEchoEvictionPreservesProofsForConcurrentRemember (0.03s)
+=== RUN   TestHistoryProvenanceGlobalCapacityEvictsOldestEvent
+--- PASS: TestHistoryProvenanceGlobalCapacityEvictsOldestEvent (0.12s)
+=== RUN   TestHistoryProvenanceFailureCategoriesAreFixed
+--- PASS: TestHistoryProvenanceFailureCategoriesAreFixed (0.00s)
+=== RUN   TestHistoryProvenanceAppendRollbackAndOversize
+=== RUN   TestHistoryProvenanceAppendRollbackAndOversize/insert_failure
+=== RUN   TestHistoryProvenanceAppendRollbackAndOversize/oversize
+--- PASS: TestHistoryProvenanceAppendRollbackAndOversize (0.09s)
+    --- PASS: TestHistoryProvenanceAppendRollbackAndOversize/insert_failure (0.04s)
+    --- PASS: TestHistoryProvenanceAppendRollbackAndOversize/oversize (0.06s)
+=== RUN   TestHistoryProvenanceLifecycleAndEviction
+=== RUN   TestHistoryProvenanceLifecycleAndEviction/ttl
+=== RUN   TestHistoryProvenanceLifecycleAndEviction/disable
+=== RUN   TestHistoryProvenanceLifecycleAndEviction/delete
+=== RUN   TestHistoryProvenanceLifecycleAndEviction/generation
+=== RUN   TestHistoryProvenanceLifecycleAndEviction/agent_capacity
+=== RUN   TestHistoryProvenanceLifecycleAndEviction/global_capacity
+--- PASS: TestHistoryProvenanceLifecycleAndEviction (0.15s)
+    --- PASS: TestHistoryProvenanceLifecycleAndEviction/ttl (0.02s)
+    --- PASS: TestHistoryProvenanceLifecycleAndEviction/disable (0.02s)
+    --- PASS: TestHistoryProvenanceLifecycleAndEviction/delete (0.03s)
+    --- PASS: TestHistoryProvenanceLifecycleAndEviction/generation (0.03s)
+    --- PASS: TestHistoryProvenanceLifecycleAndEviction/agent_capacity (0.02s)
+    --- PASS: TestHistoryProvenanceLifecycleAndEviction/global_capacity (0.03s)
+=== RUN   TestHistoryProvenanceMigrationDigestAndNonconsecutiveNumber
+--- PASS: TestHistoryProvenanceMigrationDigestAndNonconsecutiveNumber (0.03s)
+=== RUN   TestHistoryProvenanceLegacyUpgradeAndUnmatchedBytes
+--- PASS: TestHistoryProvenanceLegacyUpgradeAndUnmatchedBytes (0.03s)
+=== RUN   TestHistoryProvenanceEventEvictionAlsoCleansQueuedEvidence
+--- PASS: TestHistoryProvenanceEventEvictionAlsoCleansQueuedEvidence (0.02s)
+=== RUN   TestHistoryProvenanceCleanupAndEvictionWorkIsBounded
+=== RUN   TestHistoryProvenanceCleanupAndEvictionWorkIsBounded/ttl
+=== RUN   TestHistoryProvenanceCleanupAndEvictionWorkIsBounded/identity
+--- PASS: TestHistoryProvenanceCleanupAndEvictionWorkIsBounded (0.50s)
+    --- PASS: TestHistoryProvenanceCleanupAndEvictionWorkIsBounded/ttl (0.26s)
+    --- PASS: TestHistoryProvenanceCleanupAndEvictionWorkIsBounded/identity (0.25s)
+=== RUN   TestSessionHistoryConcurrentAppendGroupCommitAssignsCursors
+--- PASS: TestSessionHistoryConcurrentAppendGroupCommitAssignsCursors (0.03s)
+=== RUN   TestSessionHistoryGroupCommitFallbackIsolatesDuplicateEvent
+--- PASS: TestSessionHistoryGroupCommitFallbackIsolatesDuplicateEvent (0.02s)
+=== RUN   TestSessionHistoryPersistsStableCursorAndOwnerScopedPage
+--- PASS: TestSessionHistoryPersistsStableCursorAndOwnerScopedPage (0.03s)
+=== RUN   TestSessionHistoryMigrationLedgerIsSeparateFromPrimaryStore
+--- PASS: TestSessionHistoryMigrationLedgerIsSeparateFromPrimaryStore (0.23s)
+=== RUN   TestSessionHistoryDisabledDoesNotWriteAndReturnsSentinel
+--- PASS: TestSessionHistoryDisabledDoesNotWriteAndReturnsSentinel (0.03s)
+=== RUN   TestSessionHistoryOversizeRecordsGapWithoutTruncating
+--- PASS: TestSessionHistoryOversizeRecordsGapWithoutTruncating (0.07s)
+=== RUN   TestSessionHistoryExactRecordByteBoundary
+--- PASS: TestSessionHistoryExactRecordByteBoundary (0.05s)
+=== RUN   TestSessionHistoryAgentQuotaEvictsOldestBeforeNewRow
+--- PASS: TestSessionHistoryAgentQuotaEvictsOldestBeforeNewRow (0.03s)
+=== RUN   TestSessionHistoryGlobalQuotaEvictsOldestAcrossAgents
+--- PASS: TestSessionHistoryGlobalQuotaEvictsOldestAcrossAgents (0.12s)
+=== RUN   TestSessionHistoryRetentionBoundaryUsesVirtualTime
+--- PASS: TestSessionHistoryRetentionBoundaryUsesVirtualTime (0.03s)
+=== RUN   TestSessionHistoryDisabledPausesTTLCleanupUntilReenabled
+--- PASS: TestSessionHistoryDisabledPausesTTLCleanupUntilReenabled (0.04s)
+=== RUN   TestSessionHistoryOffIntervalBecomesGapOnReenable
+--- PASS: TestSessionHistoryOffIntervalBecomesGapOnReenable (0.03s)
+=== RUN   TestSessionHistoryStartupDoesNotInferGapWhenDisableWriteFailed
+--- PASS: TestSessionHistoryStartupDoesNotInferGapWhenDisableWriteFailed (0.03s)
+=== RUN   TestSessionHistoryConsecutiveEnabledStartupDoesNotCreateGap
+--- PASS: TestSessionHistoryConsecutiveEnabledStartupDoesNotCreateGap (0.05s)
+=== RUN   TestSessionHistoryStartupOpenOffOnCreatesExactlyOneGap
+--- PASS: TestSessionHistoryStartupOpenOffOnCreatesExactlyOneGap (0.06s)
+=== RUN   TestSessionHistoryDeletionQueuePurgesAndRetries
+--- PASS: TestSessionHistoryDeletionQueuePurgesAndRetries (0.03s)
+=== RUN   TestSessionHistoryPaginationUsesExclusiveCursorWithoutDuplicates
+--- PASS: TestSessionHistoryPaginationUsesExclusiveCursorWithoutDuplicates (0.57s)
+=== RUN   TestSessionHistoryPageStopsAtFourMiBAndKeepsCursorExclusive
+--- PASS: TestSessionHistoryPageStopsAtFourMiBAndKeepsCursorExclusive (0.50s)
+=== RUN   TestSessionHistoryCancellationBoundsWriterResultWait
+--- PASS: TestSessionHistoryCancellationBoundsWriterResultWait (0.02s)
+=== RUN   TestClarificationNoticeFinishIsAtomicWithProviderParent
+--- PASS: TestClarificationNoticeFinishIsAtomicWithProviderParent (0.22s)
+=== RUN   TestClarificationInboundPostRollbackAndUncertainReceiptNoRetry
+--- PASS: TestClarificationInboundPostRollbackAndUncertainReceiptNoRetry (0.23s)
+=== RUN   TestClarificationFreshGenerationPinsCurrentDeputyPolicy
+--- PASS: TestClarificationFreshGenerationPinsCurrentDeputyPolicy (0.22s)
+=== RUN   TestClarificationReminderDoesNotAcquireReplyAnchor
+--- PASS: TestClarificationReminderDoesNotAcquireReplyAnchor (0.21s)
+=== RUN   TestClarificationFeishuOriginRequiresPMAtAppendBoundary
+=== RUN   TestClarificationFeishuOriginRequiresPMAtAppendBoundary/deputy
+=== RUN   TestClarificationFeishuOriginRequiresPMAtAppendBoundary/technical_reader
+=== RUN   TestClarificationFeishuOriginRequiresPMAtAppendBoundary/pm
+--- PASS: TestClarificationFeishuOriginRequiresPMAtAppendBoundary (0.64s)
+    --- PASS: TestClarificationFeishuOriginRequiresPMAtAppendBoundary/deputy (0.21s)
+    --- PASS: TestClarificationFeishuOriginRequiresPMAtAppendBoundary/technical_reader (0.20s)
+    --- PASS: TestClarificationFeishuOriginRequiresPMAtAppendBoundary/pm (0.23s)
+=== RUN   TestClarificationDirectInboundGuardFields
+=== RUN   TestClarificationDirectInboundGuardFields/parent
+=== RUN   TestClarificationDirectInboundGuardFields/binding
+=== RUN   TestClarificationDirectInboundGuardFields/generation
+=== RUN   TestClarificationDirectInboundGuardFields/policy
+=== RUN   TestClarificationDirectInboundGuardFields/expiry
+=== RUN   TestClarificationDirectInboundGuardFields/disabled
+--- PASS: TestClarificationDirectInboundGuardFields (1.38s)
+    --- PASS: TestClarificationDirectInboundGuardFields/parent (0.22s)
+    --- PASS: TestClarificationDirectInboundGuardFields/binding (0.23s)
+    --- PASS: TestClarificationDirectInboundGuardFields/generation (0.23s)
+    --- PASS: TestClarificationDirectInboundGuardFields/policy (0.23s)
+    --- PASS: TestClarificationDirectInboundGuardFields/expiry (0.23s)
+    --- PASS: TestClarificationDirectInboundGuardFields/disabled (0.23s)
+=== RUN   TestClarificationDurableInboundDoubleIDConflict
+=== RUN   TestClarificationDurableInboundDoubleIDConflict/message
+=== RUN   TestClarificationDurableInboundDoubleIDConflict/event
+--- PASS: TestClarificationDurableInboundDoubleIDConflict (0.40s)
+    --- PASS: TestClarificationDurableInboundDoubleIDConflict/message (0.21s)
+    --- PASS: TestClarificationDurableInboundDoubleIDConflict/event (0.19s)
+=== RUN   TestClarificationPublicRevisionDoesNotInheritOldThread
+--- PASS: TestClarificationPublicRevisionDoesNotInheritOldThread (0.20s)
+=== RUN   TestClarificationCorrectionNotifiesCurrentReadersWithoutReopening
+--- PASS: TestClarificationCorrectionNotifiesCurrentReadersWithoutReopening (0.20s)
+=== RUN   TestClarificationPrivateImageActorQuestionAndImmutableLink
+--- PASS: TestClarificationPrivateImageActorQuestionAndImmutableLink (0.20s)
+=== RUN   TestClarificationLoginContinuationCookieExpiryAndSingleUse
+--- PASS: TestClarificationLoginContinuationCookieExpiryAndSingleUse (0.21s)
+=== RUN   TestClarificationContextProjectionChangesCursorWithoutReopeningTask
+--- PASS: TestClarificationContextProjectionChangesCursorWithoutReopeningTask (0.25s)
+=== RUN   TestClarificationSupplementKindKeepsExistingAuthorityBoundary
+--- PASS: TestClarificationSupplementKindKeepsExistingAuthorityBoundary (0.23s)
+=== RUN   TestClarificationSupplementMigrationPreservesFloorsRequestsImagesAndGuards
+--- PASS: TestClarificationSupplementMigrationPreservesFloorsRequestsImagesAndGuards (0.29s)
+=== RUN   TestClarificationSupplementMigrationFailureRollsBackAndRestoresFK
+--- PASS: TestClarificationSupplementMigrationFailureRollsBackAndRestoresFK (0.24s)
+=== RUN   TestClarificationAppendReplayAndEqualTextSupplement
+--- PASS: TestClarificationAppendReplayAndEqualTextSupplement (0.21s)
+=== RUN   TestClarificationAuthorityCurrentPolicyAndDeputy
+--- PASS: TestClarificationAuthorityCurrentPolicyAndDeputy (0.24s)
+=== RUN   TestClarificationTechnicalDoesNotBecomeAuthorityOrCompleteTask
+--- PASS: TestClarificationTechnicalDoesNotBecomeAuthorityOrCompleteTask (0.21s)
+=== RUN   TestClarificationFinalCheckAndAuditFailuresRollBackAll
+=== RUN   TestClarificationFinalCheckAndAuditFailuresRollBackAll/identity
+=== RUN   TestClarificationFinalCheckAndAuditFailuresRollBackAll/audit
+=== RUN   TestClarificationFinalCheckAndAuditFailuresRollBackAll/blocker
+--- PASS: TestClarificationFinalCheckAndAuditFailuresRollBackAll (0.62s)
+    --- PASS: TestClarificationFinalCheckAndAuditFailuresRollBackAll/identity (0.21s)
+    --- PASS: TestClarificationFinalCheckAndAuditFailuresRollBackAll/audit (0.21s)
+    --- PASS: TestClarificationFinalCheckAndAuditFailuresRollBackAll/blocker (0.20s)
+=== RUN   TestClarificationAnchorCorrectionScopeAndWriteFreeze
+--- PASS: TestClarificationAnchorCorrectionScopeAndWriteFreeze (0.20s)
+=== RUN   TestClarificationReplyBudgetAndReplayOrder
+--- PASS: TestClarificationReplyBudgetAndReplayOrder (0.23s)
+=== RUN   TestClarificationLegacySnapshotAnchorsAndHistory
+--- PASS: TestClarificationLegacySnapshotAnchorsAndHistory (0.24s)
+=== RUN   TestClarificationLegacyAnswerPathsCannotBypassEnrollment
+--- PASS: TestClarificationLegacyAnswerPathsCannotBypassEnrollment (0.21s)
+=== RUN   TestClarificationContinuedResolvedDiscussionDoesNotReopen
+--- PASS: TestClarificationContinuedResolvedDiscussionDoesNotReopen (0.19s)
+=== RUN   TestClarificationReadPaginationCurrentGrantAndPrivateHistory
+--- PASS: TestClarificationReadPaginationCurrentGrantAndPrivateHistory (0.22s)
+=== RUN   TestClarificationPolicyFailureAndConcurrentRevocation
+--- PASS: TestClarificationPolicyFailureAndConcurrentRevocation (0.21s)
+=== RUN   TestClarificationReplyEvidencePersistsQueueRestart
+=== RUN   TestClarificationReplyEvidencePersistsQueueRestart/single
+=== RUN   TestClarificationReplyEvidencePersistsQueueRestart/batch
+--- PASS: TestClarificationReplyEvidencePersistsQueueRestart (0.44s)
+    --- PASS: TestClarificationReplyEvidencePersistsQueueRestart/single (0.22s)
+    --- PASS: TestClarificationReplyEvidencePersistsQueueRestart/batch (0.22s)
+=== RUN   TestOpenSQLiteUsesWALAndNormalSynchronous
+--- PASS: TestOpenSQLiteUsesWALAndNormalSynchronous (0.01s)
+=== RUN   TestSessionEndpointDeliveryACKPersistsAcrossOfflineState
+--- PASS: TestSessionEndpointDeliveryACKPersistsAcrossOfflineState (0.20s)
+=== RUN   TestSessionDeliveryClaimBypassesExpiredDeliveredAndIsMonotonic
+--- PASS: TestSessionDeliveryClaimBypassesExpiredDeliveredAndIsMonotonic (0.19s)
+=== RUN   TestExpireSessionDeliveriesReturnsOnlyNewTerminalRows
+--- PASS: TestExpireSessionDeliveriesReturnsOnlyNewTerminalRows (0.20s)
+=== RUN   TestCapabilityPendingDeliveryResolvesOnceAndOldClaimFilterIgnoresIt
+--- PASS: TestCapabilityPendingDeliveryResolvesOnceAndOldClaimFilterIgnoresIt (0.19s)
+=== RUN   TestCapabilityPendingDeliveryRejectsAndExpiresWithoutReconnect
+--- PASS: TestCapabilityPendingDeliveryRejectsAndExpiresWithoutReconnect (0.19s)
+=== RUN   TestCapabilityPendingConcurrentCapabilityReconnectAndExpirySettleOnce
+--- PASS: TestCapabilityPendingConcurrentCapabilityReconnectAndExpirySettleOnce (0.19s)
+=== RUN   TestSessionDeliveryProvenancePersistsAndHistoricalRowsStayUnknown
+--- PASS: TestSessionDeliveryProvenancePersistsAndHistoricalRowsStayUnknown (0.19s)
+=== RUN   TestSessionDeliveryBusyUpdateDoesNotConsumeAttempts
+--- PASS: TestSessionDeliveryBusyUpdateDoesNotConsumeAttempts (0.19s)
+=== RUN   TestReleaseSessionDeliveryLeasesOnlyRequeuesTargetInflightRows
+--- PASS: TestReleaseSessionDeliveryLeasesOnlyRequeuesTargetInflightRows (0.20s)
+=== RUN   TestCancelPendingSessionDeliveryIsAddressedAndInjectionSafe
+--- PASS: TestCancelPendingSessionDeliveryIsAddressedAndInjectionSafe (0.20s)
+=== RUN   TestMigrateUpgradesExistingDBWithSeenPersonAndBotSecret
+--- PASS: TestMigrateUpgradesExistingDBWithSeenPersonAndBotSecret (0.21s)
+=== RUN   TestSessionEndpointConnSeqAndTouch
+--- PASS: TestSessionEndpointConnSeqAndTouch (0.18s)
+=== RUN   TestUpsertSessionEndpointPreservesMirrorToWhenReconnectOmitsIt
+--- PASS: TestUpsertSessionEndpointPreservesMirrorToWhenReconnectOmitsIt (0.19s)
+=== RUN   TestUpsertSessionEndpointPreservesOwnerAndFullNameWhenReconnectOmitsThem
+--- PASS: TestUpsertSessionEndpointPreservesOwnerAndFullNameWhenReconnectOmitsThem (0.18s)
+=== RUN   TestSessionNoDirectoryCombinesReportedAndAdmin
+--- PASS: TestSessionNoDirectoryCombinesReportedAndAdmin (0.18s)
+=== RUN   TestDefaultPersonalImportDisabled
+--- PASS: TestDefaultPersonalImportDisabled (0.19s)
+=== RUN   TestProjectAggregateSourcesCRUD
+--- PASS: TestProjectAggregateSourcesCRUD (0.20s)
+=== RUN   TestScheduleRepositoryRoundTripAndDelete
+--- PASS: TestScheduleRepositoryRoundTripAndDelete (0.21s)
+=== RUN   TestPendingRepositoryReplacesExistingPending
+--- PASS: TestPendingRepositoryReplacesExistingPending (0.18s)
+=== RUN   TestPendingRepositoryExpiresPastPending
+--- PASS: TestPendingRepositoryExpiresPastPending (0.19s)
+=== RUN   TestMessageQueueIdempotentClaimAckAndFail
+--- PASS: TestMessageQueueIdempotentClaimAckAndFail (0.21s)
+=== RUN   TestMessageIngressProvenanceDefaultsUntrustedAndSurvivesRetry
+--- PASS: TestMessageIngressProvenanceDefaultsUntrustedAndSurvivesRetry (0.19s)
+=== RUN   TestLegacyMessageRowDefaultsUntrusted
+--- PASS: TestLegacyMessageRowDefaultsUntrusted (0.19s)
+=== RUN   TestMessageIngressProvenanceRejectsUnknownValue
+--- PASS: TestMessageIngressProvenanceRejectsUnknownValue (0.19s)
+=== RUN   TestSeenPersonUpsertAndMemberFlag
+--- PASS: TestSeenPersonUpsertAndMemberFlag (0.18s)
+=== RUN   TestMessageQueueFailRetriesThenDead
+--- PASS: TestMessageQueueFailRetriesThenDead (0.19s)
+=== RUN   TestEnqueueMessageRedactsContentBeforeStorage
+--- PASS: TestEnqueueMessageRedactsContentBeforeStorage (0.20s)
+=== RUN   TestApproveKeyApplicationWithGrantCommitsCredentialAndGrantAtomically
+--- PASS: TestApproveKeyApplicationWithGrantCommitsCredentialAndGrantAtomically (0.20s)
+=== RUN   TestUpsertChatEntityAutoBindsOwnerAndPreservesBinding
+--- PASS: TestUpsertChatEntityAutoBindsOwnerAndPreservesBinding (0.19s)
+=== RUN   TestListAPIKeyAccountsForKeys
+--- PASS: TestListAPIKeyAccountsForKeys (0.18s)
+=== RUN   TestControlPlaneP1QueueRulesRetryReaperAndStats
+--- PASS: TestControlPlaneP1QueueRulesRetryReaperAndStats (0.20s)
+=== RUN   TestMessageQueueSurvivesReopen
+--- PASS: TestMessageQueueSurvivesReopen (0.21s)
+=== RUN   TestRecoverProcessingAfterReopen
+--- PASS: TestRecoverProcessingAfterReopen (0.23s)
+=== RUN   TestMemberProgressAndRiskRepository
+--- PASS: TestMemberProgressAndRiskRepository (0.19s)
+=== RUN   TestCleanupBefore_DryRunAndConfirm
+--- PASS: TestCleanupBefore_DryRunAndConfirm (0.20s)
+=== RUN   TestSubAgentRollbackCheckAllRoots
+--- PASS: TestSubAgentRollbackCheckAllRoots (0.20s)
+=== RUN   TestSubAgentRollbackCheckSourceOnlyAndInvalidRoute
+--- PASS: TestSubAgentRollbackCheckSourceOnlyAndInvalidRoute (0.17s)
+=== RUN   TestSubAgentRollbackReadOnlyOpen
+--- PASS: TestSubAgentRollbackReadOnlyOpen (0.20s)
+=== RUN   TestSubAgentRollbackReadOnlyIncludesCommittedWAL
+--- PASS: TestSubAgentRollbackReadOnlyIncludesCommittedWAL (0.19s)
+=== RUN   TestSubAgentOfflineRollbackLegacyClaimer
+    sub_agent_rollback_test.go:87: AA010_OFFLINE_ROLLBACK returned=2 unknown=1 terminal=1 legacy_claimer_child_rows=0; ACK and tombstones retained
+--- PASS: TestSubAgentOfflineRollbackLegacyClaimer (0.19s)
+=== RUN   TestSubAgentSnapshotRecoveryAndTombstone
+--- PASS: TestSubAgentSnapshotRecoveryAndTombstone (0.20s)
+=== RUN   TestSubAgentDeliverySidecarAtomicAndRestart
+--- PASS: TestSubAgentDeliverySidecarAtomicAndRestart (0.19s)
+=== RUN   TestSubAgentMigrationPreservesOldData
+--- PASS: TestSubAgentMigrationPreservesOldData (0.20s)
+=== RUN   TestSubAgentFailureNoticeRetainsSourceNode
+--- PASS: TestSubAgentFailureNoticeRetainsSourceNode (0.20s)
+=== RUN   TestSubAgentPersistedSourceSurvivesReconnect
+--- PASS: TestSubAgentPersistedSourceSurvivesReconnect (0.20s)
+=== RUN   TestBlockerLifecycleNoImplicitResumeAndNoRepeatedWake
+--- PASS: TestBlockerLifecycleNoImplicitResumeAndNoRepeatedWake (0.22s)
+=== RUN   TestBlockerMultipleCardsLegacyGateAndPreservation
+--- PASS: TestBlockerMultipleCardsLegacyGateAndPreservation (0.21s)
+=== RUN   TestBlockerRequestReplayAndRollbackAreAtomic
+--- PASS: TestBlockerRequestReplayAndRollbackAreAtomic (0.20s)
+=== RUN   TestBlockerWaiterRightsAndFullMode
+--- PASS: TestBlockerWaiterRightsAndFullMode (0.21s)
+=== RUN   TestBlockerNewInputDuringRecheckAndAssignmentInvalidate
+--- PASS: TestBlockerNewInputDuringRecheckAndAssignmentInvalidate (0.21s)
+=== RUN   TestBlockerDependencyConditionTransitionCreatesOneInput
+--- PASS: TestBlockerDependencyConditionTransitionCreatesOneInput (0.20s)
+=== RUN   TestBlockerRecheckRequiresCurrentDeveloperVersionAndLease
+--- PASS: TestBlockerRecheckRequiresCurrentDeveloperVersionAndLease (0.22s)
+=== RUN   TestBlockerOutboxReconciliationRepairsMissingSignalWithoutNewInput
+--- PASS: TestBlockerOutboxReconciliationRepairsMissingSignalWithoutNewInput (0.20s)
+=== RUN   TestBlockerOwnerCannotImpersonateResumeAfterResolution
+--- PASS: TestBlockerOwnerCannotImpersonateResumeAfterResolution (0.24s)
+=== RUN   TestBlockerReadOnlySnapshotAndBoundedInputHistory
+--- PASS: TestBlockerReadOnlySnapshotAndBoundedInputHistory (0.32s)
+=== RUN   TestBlockerLegacyDriverStartCannotBypassUnresolvedCards
+--- PASS: TestBlockerLegacyDriverStartCannotBypassUnresolvedCards (0.23s)
+=== RUN   TestBlockerMigrationFailureRollsBackDDLAndLedger
+--- PASS: TestBlockerMigrationFailureRollsBackDDLAndLedger (0.25s)
+=== RUN   TestBlockerCachedReplyUsesCurrentReadingRights
+--- PASS: TestBlockerCachedReplyUsesCurrentReadingRights (0.21s)
+=== RUN   TestBlockerAdoptPersistsCurrentRevisionTuple
+--- PASS: TestBlockerAdoptPersistsCurrentRevisionTuple (0.23s)
+=== RUN   TestBlockerWaiterChangeKeepsCurrentCardFingerprint
+--- PASS: TestBlockerWaiterChangeKeepsCurrentCardFingerprint (0.23s)
+=== RUN   TestBlockerReplyBudgetAndIdempotentReplay
+--- PASS: TestBlockerReplyBudgetAndIdempotentReplay (0.50s)
+=== RUN   TestBlockerAddressedWaiterGetsOnlyNeededContext
+--- PASS: TestBlockerAddressedWaiterGetsOnlyNeededContext (0.26s)
+=== RUN   TestR10OldR48HubUpgradeAndRollbackOnIsolatedCopy
+    task_dispatch_compat_test.go:196: exact-r48 binary not provided; supplied by the isolated R10 compatibility evidence gate
+--- SKIP: TestR10OldR48HubUpgradeAndRollbackOnIsolatedCopy (0.00s)
+=== RUN   TestR10LockConcurrent50RoundsRestartAndExpiry
+--- PASS: TestR10LockConcurrent50RoundsRestartAndExpiry (2.21s)
+=== RUN   TestR10LockAtomicDecisionReplayAndFailure
+--- PASS: TestR10LockAtomicDecisionReplayAndFailure (0.19s)
+=== RUN   TestR10LockRenewPRUnknownSyncHandoffAndBinding
+--- PASS: TestR10LockRenewPRUnknownSyncHandoffAndBinding (0.21s)
+=== RUN   TestR10ReplayAfterHandoffCannotIssueOldPermission
+--- PASS: TestR10ReplayAfterHandoffCannotIssueOldPermission (0.21s)
+=== RUN   TestR10CorruptPersistedCoordinatesFailClosed
+=== RUN   TestR10CorruptPersistedCoordinatesFailClosed/commit_sha
+=== RUN   TestR10CorruptPersistedCoordinatesFailClosed/lease_token
+=== RUN   TestR10CorruptPersistedCoordinatesFailClosed/monitor_ref
+--- PASS: TestR10CorruptPersistedCoordinatesFailClosed (0.60s)
+    --- PASS: TestR10CorruptPersistedCoordinatesFailClosed/commit_sha (0.19s)
+    --- PASS: TestR10CorruptPersistedCoordinatesFailClosed/lease_token (0.21s)
+    --- PASS: TestR10CorruptPersistedCoordinatesFailClosed/monitor_ref (0.21s)
+=== RUN   TestR10NoticeCursorDoesNotStarveLaterPendingEntries
+--- PASS: TestR10NoticeCursorDoesNotStarveLaterPendingEntries (0.23s)
+=== RUN   TestR10HandoffEventFailureCannotPartiallyTransfer
+--- PASS: TestR10HandoffEventFailureCannotPartiallyTransfer (0.20s)
+=== RUN   TestR10ExactExpiryAndWrongTokenCannotRenew
+=== RUN   TestR10ExactExpiryAndWrongTokenCannotRenew/exact_expiry
+=== RUN   TestR10ExactExpiryAndWrongTokenCannotRenew/exact_expiry/renew
+=== RUN   TestR10ExactExpiryAndWrongTokenCannotRenew/exact_expiry/release
+=== RUN   TestR10ExactExpiryAndWrongTokenCannotRenew/exact_expiry/continue
+=== RUN   TestR10ExactExpiryAndWrongTokenCannotRenew/after_expiry
+=== RUN   TestR10ExactExpiryAndWrongTokenCannotRenew/after_expiry/renew
+=== RUN   TestR10ExactExpiryAndWrongTokenCannotRenew/after_expiry/release
+=== RUN   TestR10ExactExpiryAndWrongTokenCannotRenew/after_expiry/continue
+=== RUN   TestR10ExactExpiryAndWrongTokenCannotRenew/wrong_token
+=== RUN   TestR10ExactExpiryAndWrongTokenCannotRenew/wrong_token/renew
+=== RUN   TestR10ExactExpiryAndWrongTokenCannotRenew/wrong_token/release
+=== RUN   TestR10ExactExpiryAndWrongTokenCannotRenew/wrong_token/continue
+=== RUN   TestR10ExactExpiryAndWrongTokenCannotRenew/wrong_generation
+=== RUN   TestR10ExactExpiryAndWrongTokenCannotRenew/wrong_generation/renew
+=== RUN   TestR10ExactExpiryAndWrongTokenCannotRenew/wrong_generation/release
+=== RUN   TestR10ExactExpiryAndWrongTokenCannotRenew/wrong_generation/continue
+--- PASS: TestR10ExactExpiryAndWrongTokenCannotRenew (2.36s)
+    --- PASS: TestR10ExactExpiryAndWrongTokenCannotRenew/exact_expiry (0.59s)
+        --- PASS: TestR10ExactExpiryAndWrongTokenCannotRenew/exact_expiry/renew (0.19s)
+        --- PASS: TestR10ExactExpiryAndWrongTokenCannotRenew/exact_expiry/release (0.19s)
+        --- PASS: TestR10ExactExpiryAndWrongTokenCannotRenew/exact_expiry/continue (0.21s)
+    --- PASS: TestR10ExactExpiryAndWrongTokenCannotRenew/after_expiry (0.58s)
+        --- PASS: TestR10ExactExpiryAndWrongTokenCannotRenew/after_expiry/renew (0.19s)
+        --- PASS: TestR10ExactExpiryAndWrongTokenCannotRenew/after_expiry/release (0.19s)
+        --- PASS: TestR10ExactExpiryAndWrongTokenCannotRenew/after_expiry/continue (0.20s)
+    --- PASS: TestR10ExactExpiryAndWrongTokenCannotRenew/wrong_token (0.61s)
+        --- PASS: TestR10ExactExpiryAndWrongTokenCannotRenew/wrong_token/renew (0.20s)
+        --- PASS: TestR10ExactExpiryAndWrongTokenCannotRenew/wrong_token/release (0.20s)
+        --- PASS: TestR10ExactExpiryAndWrongTokenCannotRenew/wrong_token/continue (0.21s)
+    --- PASS: TestR10ExactExpiryAndWrongTokenCannotRenew/wrong_generation (0.59s)
+        --- PASS: TestR10ExactExpiryAndWrongTokenCannotRenew/wrong_generation/renew (0.18s)
+        --- PASS: TestR10ExactExpiryAndWrongTokenCannotRenew/wrong_generation/release (0.20s)
+        --- PASS: TestR10ExactExpiryAndWrongTokenCannotRenew/wrong_generation/continue (0.20s)
+=== RUN   TestR10MigrationCreatesSeparateTablesAndEmptyReaders
+--- PASS: TestR10MigrationCreatesSeparateTablesAndEmptyReaders (0.19s)
+=== RUN   TestR10MigrationBackfillRejectsDamagedSchema
+=== RUN   TestR10MigrationBackfillRejectsDamagedSchema/missing_unique_index
+=== RUN   TestR10MigrationBackfillRejectsDamagedSchema/changed_table
+--- PASS: TestR10MigrationBackfillRejectsDamagedSchema (0.39s)
+    --- PASS: TestR10MigrationBackfillRejectsDamagedSchema/missing_unique_index (0.19s)
+    --- PASS: TestR10MigrationBackfillRejectsDamagedSchema/changed_table (0.20s)
+=== RUN   TestR10PGFenceSQLiteFailureDoesNotGrant
+--- PASS: TestR10PGFenceSQLiteFailureDoesNotGrant (4.67s)
+=== RUN   TestR10RestartChildAuthority
+    task_dispatch_restart_test.go:22: subprocess-only probe, exercised by TestR10SeparateProcessRestartPreservesAuthorityAndUnknownNotice
+--- SKIP: TestR10RestartChildAuthority (0.00s)
+=== RUN   TestR10SeparateProcessRestartPreservesAuthorityAndUnknownNotice
+    task_dispatch_restart_test.go:95: === RUN   TestR10RestartChildAuthority
+            task_dispatch_restart_test.go:49: R10_PROCESS_RESTART generation=1 effective=true grant_utc=2026-11-02T10:00:00Z expiry_utc=2026-11-02T11:00:00Z token_hash_match=true
+        --- PASS: TestR10RestartChildAuthority (0.00s)
+        PASS
+    task_dispatch_restart_test.go:95: === RUN   TestR10RestartChildAuthority
+            task_dispatch_restart_test.go:49: R10_PROCESS_RESTART generation=1 effective=false grant_utc=2026-11-02T10:00:00Z expiry_utc=2026-11-02T11:00:00Z token_hash_match=true
+        --- PASS: TestR10RestartChildAuthority (0.00s)
+        PASS
+--- PASS: TestR10SeparateProcessRestartPreservesAuthorityAndUnknownNotice (0.22s)
+=== RUN   TestStageDenyBeforeResourceSQL
+--- PASS: TestStageDenyBeforeResourceSQL (0.19s)
+=== RUN   TestStageDenyNotSuccessfulEmptyResult
+--- PASS: TestStageDenyNotSuccessfulEmptyResult (0.20s)
+=== RUN   TestStageDenyExistingMissingSameResponseAndAudit
+--- PASS: TestStageDenyExistingMissingSameResponseAndAudit (0.22s)
+=== RUN   TestStageDenyMinimalAudit
+--- PASS: TestStageDenyMinimalAudit (0.21s)
+=== RUN   TestStageDenyAuditFailureStillRejects
+2026/11/28 07:35:15 store: clarification deny audit write failed
+--- PASS: TestStageDenyAuditFailureStillRejects (0.20s)
+=== RUN   TestStageDenyMetadataInvalidPreservesError
+--- PASS: TestStageDenyMetadataInvalidPreservesError (0.21s)
+=== RUN   TestStageDenyUnavailableAuditStillRejects
+2026/11/28 07:35:15 store: clarification deny audit unavailable
+--- PASS: TestStageDenyUnavailableAuditStillRejects (0.00s)
+=== RUN   TestUnknownDeliveryOperationArchiveIsDurableAndIdempotent
+--- PASS: TestUnknownDeliveryOperationArchiveIsDurableAndIdempotent (0.20s)
+=== RUN   TestUnknownDeliveryOperationRejectsChainedRetryRoot
+--- PASS: TestUnknownDeliveryOperationRejectsChainedRetryRoot (0.23s)
+=== RUN   TestUnknownDeliveryOperationsConcurrentArchiveCompeteForSameBatch
+--- PASS: TestUnknownDeliveryOperationsConcurrentArchiveCompeteForSameBatch (0.21s)
+=== RUN   TestUnknownDeliveryOperationRetryCommitsOriginalLinkAndDurableRowAtomically
+--- PASS: TestUnknownDeliveryOperationRetryCommitsOriginalLinkAndDurableRowAtomically (0.23s)
+=== RUN   TestUnknownDeliveryOperationLinksExistingR52RetryWithoutCreatingAnother
+--- PASS: TestUnknownDeliveryOperationLinksExistingR52RetryWithoutCreatingAnother (0.23s)
+=== RUN   TestUnknownDeliveryOperationRejectsChangedBatchWithoutPartialArchive
+--- PASS: TestUnknownDeliveryOperationRejectsChangedBatchWithoutPartialArchive (0.21s)
+=== RUN   TestUnknownDeliveryRetryRejectsTargetIdentityChange
+--- PASS: TestUnknownDeliveryRetryRejectsTargetIdentityChange (0.23s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/store	143.475s

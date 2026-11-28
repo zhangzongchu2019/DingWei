@@ -1,0 +1,37 @@
+=== RUN   TestIngressEventBurstPreservesBusiness
+2026/11/28 07:23:40 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/28 07:23:40 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/28 07:23:40 session handshake timing key_id=u_zzc session=probesink total=2ms register=0s accept=0s conn_seq=0s onboard=1ms register_lock=0s
+2026/11/28 07:23:40 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    ingress_overflow_probe_test.go:211: OVERFLOW_RESULT {"events_sent":4096,"wire_bytes":1756217,"burst_ms":96.246,"business_written":true,"business_delivered":true,"overflow":false,"connection_ended":false,"session_end":null,"overflow_row":null}
+--- PASS: TestIngressEventBurstPreservesBusiness (3.33s)
+=== RUN   TestIngressEventBurstPreservesBusiness
+2026/11/28 07:23:43 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/28 07:23:43 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/28 07:23:43 session handshake timing key_id=u_zzc session=probesink total=2ms register=0s accept=0s conn_seq=0s onboard=1ms register_lock=0s
+2026/11/28 07:23:43 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+    ingress_overflow_probe_test.go:211: OVERFLOW_RESULT {"events_sent":4096,"wire_bytes":1756217,"burst_ms":108.166,"business_written":true,"business_delivered":true,"overflow":false,"connection_ended":false,"session_end":null,"overflow_row":null}
+--- PASS: TestIngressEventBurstPreservesBusiness (3.33s)
+=== RUN   TestIngressEventBurstPreservesBusiness
+2026/11/28 07:23:46 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/28 07:23:46 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/28 07:23:46 session handshake timing key_id=u_zzc session=probesink total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/28 07:23:46 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    ingress_overflow_probe_test.go:211: OVERFLOW_RESULT {"events_sent":4096,"wire_bytes":1756217,"burst_ms":99.243,"business_written":true,"business_delivered":true,"overflow":false,"connection_ended":false,"session_end":null,"overflow_row":null}
+--- PASS: TestIngressEventBurstPreservesBusiness (3.35s)
+=== RUN   TestIngressEventBurstPreservesBusiness
+2026/11/28 07:23:50 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/28 07:23:50 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/28 07:23:50 session handshake timing key_id=u_zzc session=probesink total=3ms register=2ms accept=0s conn_seq=0s onboard=1ms register_lock=0s
+2026/11/28 07:23:50 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    ingress_overflow_probe_test.go:211: OVERFLOW_RESULT {"events_sent":4096,"wire_bytes":1756217,"burst_ms":112.057,"business_written":true,"business_delivered":true,"overflow":false,"connection_ended":false,"session_end":null,"overflow_row":null}
+--- PASS: TestIngressEventBurstPreservesBusiness (3.42s)
+=== RUN   TestIngressEventBurstPreservesBusiness
+2026/11/28 07:23:53 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/28 07:23:53 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/28 07:23:53 session handshake timing key_id=u_zzc session=probesink total=2ms register=0s accept=0s conn_seq=0s onboard=1ms register_lock=0s
+2026/11/28 07:23:53 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    ingress_overflow_probe_test.go:211: OVERFLOW_RESULT {"events_sent":4096,"wire_bytes":1756217,"burst_ms":97.628,"business_written":true,"business_delivered":true,"overflow":false,"connection_ended":false,"session_end":null,"overflow_row":null}
+--- PASS: TestIngressEventBurstPreservesBusiness (3.33s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/m8	16.773s

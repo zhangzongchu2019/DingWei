@@ -1,0 +1,22 @@
+{
+  "command": [
+    "go",
+    "test",
+    "-overlay=/tmp/hio-group-reply-overlay.json",
+    "./internal/m8",
+    "-run",
+    "^TestGroupReplyMCP$",
+    "-count=1",
+    "-v",
+    "-timeout=3m"
+  ],
+  "uid": 1001,
+  "start": "2026-11-28T07:37:02.753780+00:00",
+  "source": "dcce6c08283b686e62e5e41e828e8f93f95dd57a",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME; no inherited SH/DINGWEI/DW or production credentials; explicit synthetic DW Python test paths",
+  "short_tmpdir": "/tmp/hi2._dzp0k37",
+  "rc": 1,
+  "end": "2026-11-28T07:37:18.579093+00:00"
+}

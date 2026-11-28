@@ -1,0 +1,22 @@
+{
+  "command": [
+    "go",
+    "test",
+    "-race",
+    "./internal/m8",
+    "-run",
+    "^TestHIO(Completion|ACK|Batch|Diagnostics|Replacement|Forged|Journal|EventBatch|BusinessContinues)",
+    "-count=1",
+    "-v",
+    "-timeout=6m"
+  ],
+  "uid": 1001,
+  "start": "2026-11-28T07:32:19.183106+00:00",
+  "source": "dcce6c08283b686e62e5e41e828e8f93f95dd57a",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME; no inherited SH/DINGWEI/DW or production credentials; explicit synthetic DW Python test paths",
+  "short_tmpdir": "/tmp/hi2.nkyc6r1f",
+  "rc": 0,
+  "end": "2026-11-28T07:34:09.342554+00:00"
+}

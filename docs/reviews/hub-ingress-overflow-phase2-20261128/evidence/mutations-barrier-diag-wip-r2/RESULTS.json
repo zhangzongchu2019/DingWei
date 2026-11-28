@@ -1,0 +1,69 @@
+[
+  {
+    "name": "ack_crosses_prefix",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "file": "internal/m8/session_ingress.go",
+    "original_sha256": "3227accc339c0ffcdc7fffbb4f5a6df29eccf22904ff8acdee3c403ee35f7b14",
+    "mutant_sha256": "0acc25c0b8d4721e576253f5e1b674b187d7c7343dd0f992b3991ddee83713b3",
+    "criterion": "TestHIOACKWaitsForCanonicalAndLedgerCommit",
+    "required_assertion": "HIO ACK crossed uncommitted event barrier",
+    "runs": [
+      {
+        "stage": "baseline",
+        "command": [
+          "go",
+          "test",
+          "./internal/m8",
+          "-run",
+          "^TestHIOACKWaitsForCanonicalAndLedgerCommit$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:20:50.042922+00:00",
+        "rc": 0,
+        "end": "2026-11-28T07:21:03.854152+00:00",
+        "log": "ack_crosses_prefix-baseline.log",
+        "sha256": "f82f90a235ad5e995dc00d9ad5e86f83a2066146be6a1749df58df30639f3f92"
+      },
+      {
+        "stage": "mutant",
+        "command": [
+          "go",
+          "test",
+          "-overlay=/tmp/hiom.3n31mc62/ack_crosses_prefix.json",
+          "./internal/m8",
+          "-run",
+          "^TestHIOACKWaitsForCanonicalAndLedgerCommit$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:21:03.854312+00:00",
+        "rc": 1,
+        "end": "2026-11-28T07:21:04.110535+00:00",
+        "log": "ack_crosses_prefix-mutant.log",
+        "sha256": "c39783db92b65f5828e9d7713401cff18143e7976fdde7ef36ae3e66f3337178"
+      },
+      {
+        "stage": "restore",
+        "command": [
+          "go",
+          "test",
+          "./internal/m8",
+          "-run",
+          "^TestHIOACKWaitsForCanonicalAndLedgerCommit$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:21:04.110664+00:00",
+        "rc": 1,
+        "end": "2026-11-28T07:21:04.355918+00:00",
+        "log": "ack_crosses_prefix-restore.log",
+        "sha256": "c39783db92b65f5828e9d7713401cff18143e7976fdde7ef36ae3e66f3337178"
+      }
+    ],
+    "assertion_red": false
+  }
+]

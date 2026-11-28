@@ -1,0 +1,21 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-run",
+    "TestSessionHistory",
+    "-count=1",
+    "-v",
+    "-timeout=120s"
+  ],
+  "uid": 1001,
+  "start": "2026-11-28T07:00:18.184667+00:00",
+  "source": "eeaffb4140c82c441e87f82bbe5d47888d9da65c",
+  "dirty": true,
+  "input_diff_sha256": "6c478acb0f70399fe2a0dad8f3fc46c03e33ad0e9e5958f30b7b0e56a5a8abdf",
+  "environment": "allowlist; explicit WP/HOME; no SH/DINGWEI/DW or production credentials",
+  "short_tmpdir": "/tmp/hi2.1pttgsvv",
+  "rc": 0,
+  "end": "2026-11-28T07:00:23.211223+00:00"
+}

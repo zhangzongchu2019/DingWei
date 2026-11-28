@@ -1,0 +1,21 @@
+{
+  "source": "dcce6c08283b686e62e5e41e828e8f93f95dd57a",
+  "recorded_utc": "2026-11-28T07:40:59.604259+00:00",
+  "concurrent_sessions": {
+    "canonical": 54944,
+    "m8_count3": 52063,
+    "cmd_pg_strict": 46691,
+    "burst20": 18793,
+    "measure5": 91221,
+    "baseline8000": 69845,
+    "race": 76764
+  },
+  "overlap_proof": "RUN start/end intervals for burst20 must be contained in the concurrent whole-gate intervals; source remains frozen. No runtime or test edits during these gates.",
+  "required_profile_note": "Final required profile keeps explicit Desktop/Helper Python; optional SPEC/ACK/FAILURE opt-in suites were diagnostic only and retain baseline failures.",
+  "preferred_burst": "burst20-required-all",
+  "preferred_whole_gates": [
+    "canonical-final",
+    "m8-count3-required",
+    "cmd-pg-required"
+  ]
+}

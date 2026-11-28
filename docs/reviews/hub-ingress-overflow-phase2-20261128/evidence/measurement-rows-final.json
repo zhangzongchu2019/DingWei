@@ -1,0 +1,4395 @@
+{
+  "unpaced": [
+    {
+      "ACK_confirmed": 0,
+      "ACK_written": true,
+      "business_observed": 1,
+      "business_written": 3,
+      "drained": false,
+      "elapsed_ms": 65.736,
+      "forced_close_after_observation": false,
+      "measured_write_rate": 52710.80568626221,
+      "mode": "unpaced_4096_with_ACK",
+      "self_disconnected": true,
+      "sent_events": 3465,
+      "session_end": {
+        "conn_seq": 1,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 256,
+          "bytes": 869248,
+          "items": 2047,
+          "queued": 1791,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            3062,
+            1014,
+            1,
+            0,
+            1299010
+          ],
+          "types": {
+            "capabilities": [
+              1,
+              1,
+              0,
+              0,
+              216
+            ],
+            "delivery_ack": [
+              1,
+              0,
+              0,
+              0,
+              286
+            ],
+            "outbound": [
+              3,
+              1,
+              0,
+              0,
+              393
+            ],
+            "session_event": [
+              3057,
+              1012,
+              1,
+              0,
+              1298115
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 256,
+          "bytes": 869673,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            3062,
+            1014,
+            0,
+            0,
+            1299010
+          ],
+          "types": {
+            "capabilities": [
+              1,
+              1,
+              0,
+              0,
+              216
+            ],
+            "delivery_ack": [
+              1,
+              0,
+              0,
+              0,
+              286
+            ],
+            "outbound": [
+              3,
+              1,
+              0,
+              0,
+              393
+            ],
+            "session_event": [
+              3057,
+              1012,
+              0,
+              0,
+              1298115
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 3062
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 2,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            2,
+            2,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 869248,
+        "queue_items": 2047,
+        "queue_peak_bytes": 869673,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 0,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:23.279973778Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 67,
+        "write_budget_ms": 20000,
+        "write_bytes": 244
+      },
+      "write_failed": true
+    },
+    {
+      "ACK_confirmed": 0,
+      "ACK_written": true,
+      "business_observed": 1,
+      "business_written": 3,
+      "drained": false,
+      "elapsed_ms": 66.233,
+      "forced_close_after_observation": false,
+      "measured_write_rate": 45641.667644774294,
+      "mode": "unpaced_4096_with_ACK",
+      "self_disconnected": true,
+      "sent_events": 3023,
+      "session_end": {
+        "conn_seq": 1,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 256,
+          "bytes": 760681,
+          "items": 1791,
+          "queued": 1535,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2733,
+            685,
+            257,
+            0,
+            1159479
+          ],
+          "types": {
+            "capabilities": [
+              1,
+              1,
+              0,
+              0,
+              216
+            ],
+            "delivery_ack": [
+              1,
+              0,
+              0,
+              0,
+              286
+            ],
+            "outbound": [
+              2,
+              1,
+              0,
+              0,
+              262
+            ],
+            "session_event": [
+              2729,
+              683,
+              257,
+              0,
+              1158715
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 512,
+          "bytes": 869650,
+          "items": 2048,
+          "queued": 1536,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2733,
+            685,
+            0,
+            0,
+            1159479
+          ],
+          "types": {
+            "capabilities": [
+              1,
+              1,
+              0,
+              0,
+              216
+            ],
+            "delivery_ack": [
+              1,
+              0,
+              0,
+              0,
+              286
+            ],
+            "outbound": [
+              2,
+              1,
+              0,
+              0,
+              262
+            ],
+            "session_event": [
+              2729,
+              683,
+              0,
+              0,
+              1158715
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 2733
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 2,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            2,
+            2,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 760681,
+        "queue_items": 1791,
+        "queue_peak_bytes": 869650,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 0,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:26.86046089Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 67,
+        "write_budget_ms": 20000,
+        "write_bytes": 244
+      },
+      "write_failed": true
+    },
+    {
+      "ACK_confirmed": 0,
+      "ACK_written": true,
+      "business_observed": 1,
+      "business_written": 2,
+      "drained": false,
+      "elapsed_ms": 68.369,
+      "forced_close_after_observation": false,
+      "measured_write_rate": 38555.22062698453,
+      "mode": "unpaced_4096_with_ACK",
+      "self_disconnected": true,
+      "sent_events": 2636,
+      "session_end": {
+        "conn_seq": 1,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 256,
+          "bytes": 760571,
+          "items": 1791,
+          "queued": 1535,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2623,
+            575,
+            257,
+            0,
+            1112729
+          ],
+          "types": {
+            "capabilities": [
+              1,
+              1,
+              0,
+              0,
+              216
+            ],
+            "delivery_ack": [
+              1,
+              0,
+              0,
+              0,
+              286
+            ],
+            "outbound": [
+              2,
+              1,
+              0,
+              0,
+              262
+            ],
+            "session_event": [
+              2619,
+              573,
+              257,
+              0,
+              1111965
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 512,
+          "bytes": 869540,
+          "items": 2048,
+          "queued": 1536,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2623,
+            575,
+            0,
+            0,
+            1112729
+          ],
+          "types": {
+            "capabilities": [
+              1,
+              1,
+              0,
+              0,
+              216
+            ],
+            "delivery_ack": [
+              1,
+              0,
+              0,
+              0,
+              286
+            ],
+            "outbound": [
+              2,
+              1,
+              0,
+              0,
+              262
+            ],
+            "session_event": [
+              2619,
+              573,
+              0,
+              0,
+              1111965
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 2623
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 2,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            2,
+            2,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 760571,
+        "queue_items": 1791,
+        "queue_peak_bytes": 869540,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 0,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:30.795322997Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 71,
+        "write_budget_ms": 20000,
+        "write_bytes": 244
+      },
+      "write_failed": true
+    },
+    {
+      "ACK_confirmed": 0,
+      "ACK_written": true,
+      "business_observed": 1,
+      "business_written": 3,
+      "drained": false,
+      "elapsed_ms": 68.457,
+      "forced_close_after_observation": false,
+      "measured_write_rate": 50527.77200046242,
+      "mode": "unpaced_4096_with_ACK",
+      "self_disconnected": true,
+      "sent_events": 3459,
+      "session_end": {
+        "conn_seq": 1,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 256,
+          "bytes": 869248,
+          "items": 2047,
+          "queued": 1791,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            3076,
+            1028,
+            1,
+            0,
+            1304960
+          ],
+          "types": {
+            "capabilities": [
+              1,
+              1,
+              0,
+              0,
+              216
+            ],
+            "delivery_ack": [
+              1,
+              0,
+              0,
+              0,
+              286
+            ],
+            "outbound": [
+              3,
+              1,
+              0,
+              0,
+              393
+            ],
+            "session_event": [
+              3071,
+              1026,
+              1,
+              0,
+              1304065
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 256,
+          "bytes": 869673,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            3076,
+            1028,
+            0,
+            0,
+            1304960
+          ],
+          "types": {
+            "capabilities": [
+              1,
+              1,
+              0,
+              0,
+              216
+            ],
+            "delivery_ack": [
+              1,
+              0,
+              0,
+              0,
+              286
+            ],
+            "outbound": [
+              3,
+              1,
+              0,
+              0,
+              393
+            ],
+            "session_event": [
+              3071,
+              1026,
+              0,
+              0,
+              1304065
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 3076
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 2,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            2,
+            2,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 869248,
+        "queue_items": 2047,
+        "queue_peak_bytes": 869673,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 0,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:34.371423848Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 69,
+        "write_budget_ms": 20000,
+        "write_bytes": 244
+      },
+      "write_failed": true
+    },
+    {
+      "ACK_confirmed": 1,
+      "ACK_written": true,
+      "business_observed": 3,
+      "business_written": 3,
+      "drained": false,
+      "elapsed_ms": 106.875,
+      "forced_close_after_observation": false,
+      "measured_write_rate": 35677.13055790957,
+      "mode": "unpaced_4096_with_ACK",
+      "self_disconnected": true,
+      "sent_events": 3813,
+      "session_end": {
+        "conn_seq": 1,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 256,
+          "bytes": 761600,
+          "items": 1792,
+          "queued": 1536,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            3810,
+            1762,
+            256,
+            0,
+            1616910
+          ],
+          "types": {
+            "capabilities": [
+              1,
+              1,
+              0,
+              0,
+              216
+            ],
+            "delivery_ack": [
+              1,
+              1,
+              0,
+              0,
+              286
+            ],
+            "outbound": [
+              3,
+              3,
+              0,
+              0,
+              393
+            ],
+            "session_event": [
+              3805,
+              1757,
+              256,
+              0,
+              1616015
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 512,
+          "bytes": 870400,
+          "items": 2048,
+          "queued": 1536,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            3810,
+            1762,
+            0,
+            0,
+            1616910
+          ],
+          "types": {
+            "capabilities": [
+              1,
+              1,
+              0,
+              0,
+              216
+            ],
+            "delivery_ack": [
+              1,
+              1,
+              0,
+              0,
+              286
+            ],
+            "outbound": [
+              3,
+              3,
+              0,
+              0,
+              393
+            ],
+            "session_event": [
+              3805,
+              1757,
+              0,
+              0,
+              1616015
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 3810
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 3,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            2,
+            2,
+            0
+          ],
+          "receipt": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 761600,
+        "queue_items": 1792,
+        "queue_peak_bytes": 870400,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 0,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:37.771764142Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 27,
+        "write_budget_ms": 5000,
+        "write_bytes": 258
+      },
+      "write_failed": true
+    }
+  ],
+  "reconnect": [
+    {
+      "attempt": 1,
+      "backlog": 1000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 0,
+      "drained": true,
+      "elapsed_ms": 21.114,
+      "forced_close_after_observation": true,
+      "measured_write_rate": 47360.75783274709,
+      "self_disconnected": false,
+      "sent_events": 1000,
+      "session_end": {
+        "conn_seq": 2,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 0,
+          "bytes": 0,
+          "items": 0,
+          "queued": 0,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            1001,
+            1001,
+            0,
+            0,
+            424012
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              1000,
+              1000,
+              0,
+              0,
+              423890
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 1001
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "none",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 0,
+        "queue_items": 0,
+        "queue_peak_bytes": 371424,
+        "queue_peak_items": 876,
+        "reader_age_ms": 100,
+        "reader_frame_bytes": 424,
+        "reader_frame_type": "text",
+        "reason": "reader_eof",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:23.676471668Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 132,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": false
+    },
+    {
+      "attempt": 1,
+      "backlog": 2000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 0,
+      "drained": true,
+      "elapsed_ms": 45.172,
+      "forced_close_after_observation": true,
+      "measured_write_rate": 44274.42475014724,
+      "self_disconnected": false,
+      "sent_events": 2000,
+      "session_end": {
+        "conn_seq": 2,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 0,
+          "bytes": 0,
+          "items": 0,
+          "queued": 0,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2001,
+            2001,
+            0,
+            0,
+            849012
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2000,
+              2000,
+              0,
+              0,
+              848890
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 2001
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "none",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 0,
+        "queue_items": 0,
+        "queue_peak_bytes": 591208,
+        "queue_peak_items": 1392,
+        "reader_age_ms": 100,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "reader_eof",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:24.176636358Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 154,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": false
+    },
+    {
+      "attempt": 1,
+      "backlog": 4000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 1,
+      "drained": false,
+      "elapsed_ms": 68.562,
+      "forced_close_after_observation": false,
+      "measured_write_rate": 42953.79086602879,
+      "self_disconnected": true,
+      "sent_events": 2945,
+      "session_end": {
+        "conn_seq": 2,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 256,
+          "bytes": 761600,
+          "items": 1792,
+          "queued": 1536,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2938,
+            890,
+            256,
+            0,
+            1247237
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2937,
+              889,
+              256,
+              0,
+              1247115
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 512,
+          "bytes": 870289,
+          "items": 2048,
+          "queued": 1536,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2938,
+            890,
+            0,
+            0,
+            1247237
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2937,
+              889,
+              0,
+              0,
+              1247115
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 2938
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 761600,
+        "queue_items": 1792,
+        "queue_peak_bytes": 870289,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 0,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:24.568020547Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 78,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": true
+    },
+    {
+      "attempt": 2,
+      "backlog": 4000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 2,
+      "drained": false,
+      "elapsed_ms": 44.13,
+      "forced_close_after_observation": false,
+      "measured_write_rate": 62586.804634994754,
+      "self_disconnected": true,
+      "sent_events": 2762,
+      "session_end": {
+        "conn_seq": 3,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 256,
+          "bytes": 869432,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2115,
+            67,
+            0,
+            0,
+            897462
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2114,
+              66,
+              0,
+              0,
+              897340
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 256,
+          "bytes": 869432,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2115,
+            67,
+            0,
+            0,
+            897462
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2114,
+              66,
+              0,
+              0,
+              897340
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 2115
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 869432,
+        "queue_items": 2048,
+        "queue_peak_bytes": 869432,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 0,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:24.623775559Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 54,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": true
+    },
+    {
+      "attempt": 3,
+      "backlog": 4000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 3,
+      "drained": false,
+      "elapsed_ms": 38.012,
+      "forced_close_after_observation": false,
+      "measured_write_rate": 74080.6878644416,
+      "self_disconnected": true,
+      "sent_events": 2816,
+      "session_end": {
+        "conn_seq": 4,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 256,
+          "bytes": 869478,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2138,
+            90,
+            0,
+            0,
+            907237
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2137,
+              89,
+              0,
+              0,
+              907115
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 256,
+          "bytes": 869478,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2138,
+            90,
+            0,
+            0,
+            907237
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2137,
+              89,
+              0,
+              0,
+              907115
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 2138
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 869478,
+        "queue_items": 2048,
+        "queue_peak_bytes": 869478,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 0,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:24.674686025Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 48,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": true
+    },
+    {
+      "attempt": 1,
+      "backlog": 1000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 0,
+      "drained": true,
+      "elapsed_ms": 9.721,
+      "forced_close_after_observation": true,
+      "measured_write_rate": 102863.62032626283,
+      "self_disconnected": false,
+      "sent_events": 1000,
+      "session_end": {
+        "conn_seq": 2,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 0,
+          "bytes": 0,
+          "items": 0,
+          "queued": 0,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            1001,
+            1001,
+            0,
+            0,
+            424012
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              1000,
+              1000,
+              0,
+              0,
+              423890
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 1001
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "none",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 0,
+        "queue_items": 0,
+        "queue_peak_bytes": 386154,
+        "queue_peak_items": 911,
+        "reader_age_ms": 92,
+        "reader_frame_bytes": 424,
+        "reader_frame_type": "text",
+        "reason": "reader_eof",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:27.343671087Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 120,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": false
+    },
+    {
+      "attempt": 1,
+      "backlog": 2000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 0,
+      "drained": true,
+      "elapsed_ms": 31.526,
+      "forced_close_after_observation": true,
+      "measured_write_rate": 63438.99828045423,
+      "self_disconnected": false,
+      "sent_events": 2000,
+      "session_end": {
+        "conn_seq": 2,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 0,
+          "bytes": 0,
+          "items": 0,
+          "queued": 0,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2001,
+            2001,
+            0,
+            0,
+            849012
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2000,
+              2000,
+              0,
+              0,
+              848890
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 2001
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "none",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 0,
+        "queue_items": 0,
+        "queue_peak_bytes": 711624,
+        "queue_peak_items": 1676,
+        "reader_age_ms": 102,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "reader_eof",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:27.915538132Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 149,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": false
+    },
+    {
+      "attempt": 1,
+      "backlog": 4000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 1,
+      "drained": false,
+      "elapsed_ms": 68.402,
+      "forced_close_after_observation": false,
+      "measured_write_rate": 42790.70417490934,
+      "self_disconnected": true,
+      "sent_events": 2927,
+      "session_end": {
+        "conn_seq": 2,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 256,
+          "bytes": 870264,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2913,
+            865,
+            0,
+            0,
+            1236612
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2912,
+              864,
+              0,
+              0,
+              1236490
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 256,
+          "bytes": 870264,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2913,
+            865,
+            0,
+            0,
+            1236612
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2912,
+              864,
+              0,
+              0,
+              1236490
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 2913
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 870264,
+        "queue_items": 2048,
+        "queue_peak_bytes": 870264,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 0,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:28.327988313Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 68,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": true
+    },
+    {
+      "attempt": 2,
+      "backlog": 4000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 2,
+      "drained": false,
+      "elapsed_ms": 37.767,
+      "forced_close_after_observation": false,
+      "measured_write_rate": 89759.00105380775,
+      "self_disconnected": true,
+      "sent_events": 3390,
+      "session_end": {
+        "conn_seq": 3,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 256,
+          "bytes": 869464,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2131,
+            83,
+            0,
+            0,
+            904262
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2130,
+              82,
+              0,
+              0,
+              904140
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 256,
+          "bytes": 869464,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2131,
+            83,
+            0,
+            0,
+            904262
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2130,
+              82,
+              0,
+              0,
+              904140
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 2131
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 869464,
+        "queue_items": 2048,
+        "queue_peak_bytes": 869464,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 0,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:28.388567494Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 47,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": true
+    },
+    {
+      "attempt": 3,
+      "backlog": 4000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 3,
+      "drained": false,
+      "elapsed_ms": 32.572,
+      "forced_close_after_observation": false,
+      "measured_write_rate": 122804.68210043163,
+      "self_disconnected": true,
+      "sent_events": 4000,
+      "session_end": {
+        "conn_seq": 4,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 256,
+          "bytes": 869446,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2122,
+            74,
+            0,
+            0,
+            900437
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2121,
+              73,
+              0,
+              0,
+              900315
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 256,
+          "bytes": 869446,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2122,
+            74,
+            0,
+            0,
+            900437
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2121,
+              73,
+              0,
+              0,
+              900315
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 2122
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 869446,
+        "queue_items": 2048,
+        "queue_peak_bytes": 869446,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 0,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:28.436176572Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 44,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": false
+    },
+    {
+      "attempt": 1,
+      "backlog": 1000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 0,
+      "drained": true,
+      "elapsed_ms": 52.121,
+      "forced_close_after_observation": true,
+      "measured_write_rate": 19185.882751194957,
+      "self_disconnected": false,
+      "sent_events": 1000,
+      "session_end": {
+        "conn_seq": 2,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 0,
+          "bytes": 0,
+          "items": 0,
+          "queued": 0,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            1001,
+            1001,
+            0,
+            0,
+            424012
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              1000,
+              1000,
+              0,
+              0,
+              423890
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 1001
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "none",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 0,
+        "queue_items": 0,
+        "queue_peak_bytes": 366034,
+        "queue_peak_items": 864,
+        "reader_age_ms": 100,
+        "reader_frame_bytes": 424,
+        "reader_frame_type": "text",
+        "reason": "reader_eof",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:31.298283895Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 152,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": false
+    },
+    {
+      "attempt": 1,
+      "backlog": 2000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 0,
+      "drained": true,
+      "elapsed_ms": 20.801,
+      "forced_close_after_observation": true,
+      "measured_write_rate": 96148.90927715828,
+      "self_disconnected": false,
+      "sent_events": 2000,
+      "session_end": {
+        "conn_seq": 2,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 0,
+          "bytes": 0,
+          "items": 0,
+          "queued": 0,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2001,
+            2001,
+            0,
+            0,
+            849012
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2000,
+              2000,
+              0,
+              0,
+              848890
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 2001
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "none",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 0,
+        "queue_items": 0,
+        "queue_peak_bytes": 709080,
+        "queue_peak_items": 1670,
+        "reader_age_ms": 86,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "reader_eof",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:31.773688784Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 131,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": false
+    },
+    {
+      "attempt": 1,
+      "backlog": 4000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 1,
+      "drained": false,
+      "elapsed_ms": 51.06,
+      "forced_close_after_observation": false,
+      "measured_write_rate": 51664.61610889021,
+      "self_disconnected": true,
+      "sent_events": 2638,
+      "session_end": {
+        "conn_seq": 2,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 0,
+          "bytes": 752957,
+          "items": 1772,
+          "queued": 1772,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2630,
+            583,
+            275,
+            0,
+            1116337
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2629,
+              582,
+              275,
+              0,
+              1116215
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 257,
+          "bytes": 869679,
+          "items": 2048,
+          "queued": 1791,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2630,
+            582,
+            0,
+            0,
+            1116337
+          ],
+          "types": {
+            "outbound": [
+              1,
+              0,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2629,
+              582,
+              0,
+              0,
+              1116215
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 2630
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 752957,
+        "queue_items": 1772,
+        "queue_peak_bytes": 869679,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 1,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:32.202973131Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 62,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": true
+    },
+    {
+      "attempt": 2,
+      "backlog": 4000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 2,
+      "drained": false,
+      "elapsed_ms": 45.391,
+      "forced_close_after_observation": false,
+      "measured_write_rate": 46946.873631221046,
+      "self_disconnected": true,
+      "sent_events": 2131,
+      "session_end": {
+        "conn_seq": 3,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 256,
+          "bytes": 869442,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2120,
+            72,
+            0,
+            0,
+            899587
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2119,
+              71,
+              0,
+              0,
+              899465
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 256,
+          "bytes": 869442,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2120,
+            72,
+            0,
+            0,
+            899587
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2119,
+              71,
+              0,
+              0,
+              899465
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 2120
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 869442,
+        "queue_items": 2048,
+        "queue_peak_bytes": 869442,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 0,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:32.260135705Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 55,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": true
+    },
+    {
+      "attempt": 3,
+      "backlog": 4000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 3,
+      "drained": false,
+      "elapsed_ms": 47.074,
+      "forced_close_after_observation": false,
+      "measured_write_rate": 45906.24038087947,
+      "self_disconnected": true,
+      "sent_events": 2161,
+      "session_end": {
+        "conn_seq": 4,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 256,
+          "bytes": 869502,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2151,
+            103,
+            0,
+            0,
+            912762
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2150,
+              102,
+              0,
+              0,
+              912640
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 256,
+          "bytes": 869502,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2151,
+            103,
+            0,
+            0,
+            912762
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2150,
+              102,
+              0,
+              0,
+              912640
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 2151
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 869502,
+        "queue_items": 2048,
+        "queue_peak_bytes": 869502,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 0,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:32.320582619Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 57,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": true
+    },
+    {
+      "attempt": 1,
+      "backlog": 1000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 0,
+      "drained": true,
+      "elapsed_ms": 23.132,
+      "forced_close_after_observation": true,
+      "measured_write_rate": 43228.94264167745,
+      "self_disconnected": false,
+      "sent_events": 1000,
+      "session_end": {
+        "conn_seq": 2,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 0,
+          "bytes": 0,
+          "items": 0,
+          "queued": 0,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            1001,
+            1001,
+            0,
+            0,
+            424012
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              1000,
+              1000,
+              0,
+              0,
+              423890
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 1001
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "none",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 0,
+        "queue_items": 0,
+        "queue_peak_bytes": 376512,
+        "queue_peak_items": 888,
+        "reader_age_ms": 100,
+        "reader_frame_bytes": 424,
+        "reader_frame_type": "text",
+        "reason": "reader_eof",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:34.794628668Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 133,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": false
+    },
+    {
+      "attempt": 1,
+      "backlog": 2000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 0,
+      "drained": true,
+      "elapsed_ms": 48.14,
+      "forced_close_after_observation": true,
+      "measured_write_rate": 41545.486272987044,
+      "self_disconnected": false,
+      "sent_events": 2000,
+      "session_end": {
+        "conn_seq": 2,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 0,
+          "bytes": 0,
+          "items": 0,
+          "queued": 0,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2001,
+            2001,
+            0,
+            0,
+            849012
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2000,
+              2000,
+              0,
+              0,
+              848890
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 2001
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "none",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 0,
+        "queue_items": 0,
+        "queue_peak_bytes": 523609,
+        "queue_peak_items": 1233,
+        "reader_age_ms": 100,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "reader_eof",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:35.242226855Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 158,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": false
+    },
+    {
+      "attempt": 1,
+      "backlog": 4000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 1,
+      "drained": false,
+      "elapsed_ms": 55.878,
+      "forced_close_after_observation": false,
+      "measured_write_rate": 71584.2800205232,
+      "self_disconnected": true,
+      "sent_events": 4000,
+      "session_end": {
+        "conn_seq": 2,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 0,
+          "bytes": 761054,
+          "items": 1791,
+          "queued": 1791,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2671,
+            624,
+            256,
+            0,
+            1133762
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2670,
+              623,
+              256,
+              0,
+              1133640
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 257,
+          "bytes": 869720,
+          "items": 2048,
+          "queued": 1791,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2671,
+            623,
+            0,
+            0,
+            1133762
+          ],
+          "types": {
+            "outbound": [
+              1,
+              0,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2670,
+              623,
+              0,
+              0,
+              1133640
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 2671
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 761054,
+        "queue_items": 1791,
+        "queue_peak_bytes": 869720,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 2,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:35.598129031Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 71,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": false
+    },
+    {
+      "attempt": 2,
+      "backlog": 4000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 2,
+      "drained": false,
+      "elapsed_ms": 46.561,
+      "forced_close_after_observation": false,
+      "measured_write_rate": 46712.2520975412,
+      "self_disconnected": true,
+      "sent_events": 2175,
+      "session_end": {
+        "conn_seq": 3,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 256,
+          "bytes": 869513,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2162,
+            114,
+            0,
+            0,
+            917437
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2161,
+              113,
+              0,
+              0,
+              917315
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 256,
+          "bytes": 869513,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2162,
+            114,
+            0,
+            0,
+            917437
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2161,
+              113,
+              0,
+              0,
+              917315
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 2162
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 869513,
+        "queue_items": 2048,
+        "queue_peak_bytes": 869513,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 0,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:35.66537956Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 56,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": true
+    },
+    {
+      "attempt": 3,
+      "backlog": 4000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 3,
+      "drained": false,
+      "elapsed_ms": 49.139,
+      "forced_close_after_observation": false,
+      "measured_write_rate": 46398.91602363976,
+      "self_disconnected": true,
+      "sent_events": 2280,
+      "session_end": {
+        "conn_seq": 4,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 256,
+          "bytes": 869446,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2122,
+            74,
+            0,
+            0,
+            900437
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2121,
+              73,
+              0,
+              0,
+              900315
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 256,
+          "bytes": 869446,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2122,
+            74,
+            0,
+            0,
+            900437
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2121,
+              73,
+              0,
+              0,
+              900315
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 2122
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 869446,
+        "queue_items": 2048,
+        "queue_peak_bytes": 869446,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 0,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:35.73701903Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 59,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": true
+    },
+    {
+      "attempt": 1,
+      "backlog": 1000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 0,
+      "drained": true,
+      "elapsed_ms": 18.462,
+      "forced_close_after_observation": true,
+      "measured_write_rate": 54164.47345686227,
+      "self_disconnected": false,
+      "sent_events": 1000,
+      "session_end": {
+        "conn_seq": 2,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 0,
+          "bytes": 0,
+          "items": 0,
+          "queued": 0,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            1001,
+            1001,
+            0,
+            0,
+            424012
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              1000,
+              1000,
+              0,
+              0,
+              423890
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 1001
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "none",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 0,
+        "queue_items": 0,
+        "queue_peak_bytes": 358704,
+        "queue_peak_items": 846,
+        "reader_age_ms": 101,
+        "reader_frame_bytes": 424,
+        "reader_frame_type": "text",
+        "reason": "reader_eof",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:38.22333706Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 129,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": false
+    },
+    {
+      "attempt": 1,
+      "backlog": 2000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 0,
+      "drained": true,
+      "elapsed_ms": 39.18,
+      "forced_close_after_observation": true,
+      "measured_write_rate": 51045.47253202287,
+      "self_disconnected": false,
+      "sent_events": 2000,
+      "session_end": {
+        "conn_seq": 2,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 0,
+          "bytes": 0,
+          "items": 0,
+          "queued": 0,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2001,
+            2001,
+            0,
+            0,
+            849012
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2000,
+              2000,
+              0,
+              0,
+              848890
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 2001
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "none",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 0,
+        "queue_items": 0,
+        "queue_peak_bytes": 604553,
+        "queue_peak_items": 1424,
+        "reader_age_ms": 100,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "reader_eof",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:38.620013042Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 149,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": false
+    },
+    {
+      "attempt": 1,
+      "backlog": 4000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 1,
+      "drained": false,
+      "elapsed_ms": 63.142,
+      "forced_close_after_observation": false,
+      "measured_write_rate": 50314.66063418644,
+      "self_disconnected": true,
+      "sent_events": 3177,
+      "session_end": {
+        "conn_seq": 2,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 512,
+          "bytes": 870400,
+          "items": 2048,
+          "queued": 1536,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            3171,
+            1123,
+            0,
+            0,
+            1346262
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              3170,
+              1122,
+              0,
+              0,
+              1346140
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 512,
+          "bytes": 870400,
+          "items": 2048,
+          "queued": 1536,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            3171,
+            1123,
+            0,
+            0,
+            1346262
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              3170,
+              1122,
+              0,
+              0,
+              1346140
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 3171
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 870400,
+        "queue_items": 2048,
+        "queue_peak_bytes": 870400,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 0,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:38.975084229Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 72,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": true
+    },
+    {
+      "attempt": 2,
+      "backlog": 4000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 2,
+      "drained": false,
+      "elapsed_ms": 44.26,
+      "forced_close_after_observation": false,
+      "measured_write_rate": 48711.13631919947,
+      "self_disconnected": true,
+      "sent_events": 2156,
+      "session_end": {
+        "conn_seq": 3,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 256,
+          "bytes": 869501,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2150,
+            102,
+            0,
+            0,
+            912337
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2149,
+              101,
+              0,
+              0,
+              912215
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 256,
+          "bytes": 869501,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2150,
+            102,
+            0,
+            0,
+            912337
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2149,
+              101,
+              0,
+              0,
+              912215
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 2150
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 869501,
+        "queue_items": 2048,
+        "queue_peak_bytes": 869501,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 0,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:39.041052553Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 54,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": true
+    },
+    {
+      "attempt": 3,
+      "backlog": 4000,
+      "business_observed_this_attempt": 1,
+      "business_written": true,
+      "consecutive_self_disconnects": 3,
+      "drained": false,
+      "elapsed_ms": 39.544,
+      "forced_close_after_observation": false,
+      "measured_write_rate": 56164.92063980165,
+      "self_disconnected": true,
+      "sent_events": 2221,
+      "session_end": {
+        "conn_seq": 4,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 256,
+          "bytes": 869553,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2202,
+            154,
+            0,
+            0,
+            934437
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2201,
+              153,
+              0,
+              0,
+              934315
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 256,
+          "bytes": 869553,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2202,
+            154,
+            0,
+            0,
+            934437
+          ],
+          "types": {
+            "outbound": [
+              1,
+              1,
+              0,
+              0,
+              122
+            ],
+            "session_event": [
+              2201,
+              153,
+              0,
+              0,
+              934315
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 2202
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 869553,
+        "queue_items": 2048,
+        "queue_peak_bytes": 869553,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 0,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:39.093398979Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 49,
+        "write_budget_ms": 5000,
+        "write_bytes": 275
+      },
+      "write_failed": true
+    }
+  ],
+  "sustained": [
+    {
+      "sent_events": 4321,
+      "measured_write_rate": 35291.4,
+      "elapsed": "122.437697ms",
+      "threshold": 2048,
+      "session_end": {
+        "conn_seq": 1,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 512,
+          "bytes": 870400,
+          "items": 2048,
+          "queued": 1536,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            4311,
+            2263,
+            0,
+            0,
+            1831065
+          ],
+          "types": {
+            "session_event": [
+              4311,
+              2263,
+              0,
+              0,
+              1831065
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 512,
+          "bytes": 870400,
+          "items": 2048,
+          "queued": 1536,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            4311,
+            2263,
+            0,
+            0,
+            1831065
+          ],
+          "types": {
+            "session_event": [
+              4311,
+              2263,
+              0,
+              0,
+              1831065
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 4311
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 870400,
+        "queue_items": 2048,
+        "queue_peak_bytes": 870400,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 0,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:22.913679258Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 141,
+        "write_budget_ms": 5000,
+        "write_bytes": 4293
+      }
+    },
+    {
+      "sent_events": 3281,
+      "measured_write_rate": 28600.3,
+      "elapsed": "114.718881ms",
+      "threshold": 2048,
+      "session_end": {
+        "conn_seq": 1,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 256,
+          "bytes": 870228,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2876,
+            828,
+            0,
+            0,
+            1221190
+          ],
+          "types": {
+            "session_event": [
+              2876,
+              828,
+              0,
+              0,
+              1221190
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 256,
+          "bytes": 870228,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            2876,
+            828,
+            0,
+            0,
+            1221190
+          ],
+          "types": {
+            "session_event": [
+              2876,
+              828,
+              0,
+              0,
+              1221190
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 2876
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 870228,
+        "queue_items": 2048,
+        "queue_peak_bytes": 870228,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 0,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:26.42528482Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 115,
+        "write_budget_ms": 5000,
+        "write_bytes": 4293
+      }
+    },
+    {
+      "sent_events": 3047,
+      "measured_write_rate": 18559.3,
+      "elapsed": "164.176219ms",
+      "threshold": 2048,
+      "session_end": {
+        "conn_seq": 1,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 256,
+          "bytes": 761600,
+          "items": 1792,
+          "queued": 1536,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            3037,
+            989,
+            256,
+            0,
+            1289615
+          ],
+          "types": {
+            "session_event": [
+              3037,
+              989,
+              256,
+              0,
+              1289615
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 512,
+          "bytes": 870389,
+          "items": 2048,
+          "queued": 1536,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            3037,
+            989,
+            0,
+            0,
+            1289615
+          ],
+          "types": {
+            "session_event": [
+              3037,
+              989,
+              0,
+              0,
+              1289615
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 3037
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 761600,
+        "queue_items": 1792,
+        "queue_peak_bytes": 870389,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 0,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:30.377686683Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 183,
+        "write_budget_ms": 5000,
+        "write_bytes": 4293
+      }
+    },
+    {
+      "sent_events": 3349,
+      "measured_write_rate": 39313.8,
+      "elapsed": "85.186307ms",
+      "threshold": 2048,
+      "session_end": {
+        "conn_seq": 1,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 512,
+          "bytes": 870400,
+          "items": 2048,
+          "queued": 1536,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            3340,
+            1292,
+            0,
+            0,
+            1418390
+          ],
+          "types": {
+            "session_event": [
+              3340,
+              1292,
+              0,
+              0,
+              1418390
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 512,
+          "bytes": 870400,
+          "items": 2048,
+          "queued": 1536,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            3340,
+            1292,
+            0,
+            0,
+            1418390
+          ],
+          "types": {
+            "session_event": [
+              3340,
+              1292,
+              0,
+              0,
+              1418390
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 3340
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 870400,
+        "queue_items": 2048,
+        "queue_peak_bytes": 870400,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 0,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:34.016561321Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 105,
+        "write_budget_ms": 5000,
+        "write_bytes": 4293
+      }
+    },
+    {
+      "sent_events": 4114,
+      "measured_write_rate": 37586.9,
+      "elapsed": "109.452926ms",
+      "threshold": 2048,
+      "session_end": {
+        "conn_seq": 1,
+        "count_columns": [
+          "accepted",
+          "handled",
+          "abandoned",
+          "validation_rejected",
+          "bytes"
+        ],
+        "event": "session_end",
+        "ingress_counts": {
+          "active": 256,
+          "bytes": 870400,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            4103,
+            2055,
+            0,
+            0,
+            1742665
+          ],
+          "types": {
+            "session_event": [
+              4103,
+              2055,
+              0,
+              0,
+              1742665
+            ]
+          }
+        },
+        "ingress_overflow_snapshot": {
+          "active": 256,
+          "bytes": 870400,
+          "items": 2048,
+          "queued": 1792,
+          "reading": 0,
+          "saturated": false,
+          "totals": [
+            4103,
+            2055,
+            0,
+            0,
+            1742665
+          ],
+          "types": {
+            "session_event": [
+              4103,
+              2055,
+              0,
+              0,
+              1742665
+            ]
+          }
+        },
+        "ingress_sources": [
+          {
+            "authenticated_session": "opus50ts",
+            "items": 4103
+          }
+        ],
+        "last_worker_type": "session_event",
+        "limit": "connection_items",
+        "outbound_columns": [
+          "attempt",
+          "written",
+          "failed"
+        ],
+        "outbound_sources": [
+          {
+            "attempts": 1,
+            "authenticated_source": "hub"
+          }
+        ],
+        "outbound_types": {
+          "other": [
+            1,
+            1,
+            0
+          ]
+        },
+        "peer_close_code": "unknown",
+        "phase": "online",
+        "physical_write_active": false,
+        "physical_write_reason": "none",
+        "pong_age_ms": "unknown",
+        "queue_bytes": 870400,
+        "queue_items": 2048,
+        "queue_peak_bytes": 870400,
+        "queue_peak_items": 2048,
+        "reader_age_ms": 0,
+        "reader_frame_bytes": 425,
+        "reader_frame_type": "text",
+        "reason": "business_queue_overflow",
+        "session": "opus50ts",
+        "utc": "2026-11-28T07:32:37.39033638Z",
+        "waiting_writers": 0,
+        "worker_age_ms": "unknown",
+        "write_age_ms": 129,
+        "write_budget_ms": 5000,
+        "write_bytes": 4293
+      }
+    }
+  ],
+  "low_sustained": [
+    "session_ingress_load_test.go:73: offered=1000/s sent=1000 measured_write_rate=1000.8/s elapsed=999.208021ms no_disconnect",
+    "session_ingress_load_test.go:73: offered=1000/s sent=1000 measured_write_rate=1000.6/s elapsed=999.436908ms no_disconnect",
+    "session_ingress_load_test.go:73: offered=1000/s sent=1000 measured_write_rate=1000.5/s elapsed=999.51583ms no_disconnect",
+    "session_ingress_load_test.go:73: offered=1000/s sent=1000 measured_write_rate=1000.6/s elapsed=999.399502ms no_disconnect",
+    "session_ingress_load_test.go:73: offered=1000/s sent=1000 measured_write_rate=1000.6/s elapsed=999.41908ms no_disconnect"
+  ]
+}
