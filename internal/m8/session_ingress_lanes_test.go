@@ -74,11 +74,9 @@ func laneHistoryCount(t *testing.T, h *store.SessionHistory, c *sessionClient, w
 	}
 }
 
-func TestHIO4096EventsBusinessAndACKStayConnected(t *testing.T) { laneBurst(t, 0) }
-
-// This explicit-rate characterization supplements the original unpaced gate.
-// It does not replace that gate or change its pass/fail criterion.
-func TestHIO4096Paced5000EventsBusinessAndACKStayConnected(t *testing.T) { laneBurst(t, 5000) }
+// 2026-11-28T07:19:24Z leader clarification: fixed 8000/s acceptance;
+// unpaced overload and reconnect replay are separate measurements.
+func TestHIO4096EventsBusinessAndACKStayConnected(t *testing.T) { laneBurst(t, 8000) }
 
 func laneBurst(t *testing.T, offered int) {
 	t.Helper()
@@ -145,6 +143,7 @@ func laneBurst(t *testing.T, offered int) {
 			send(f.ack("queued", "", "", f.stamp))
 		}
 	}
+	sendElapsed := time.Since(start)
 	for i := 0; i < want; i++ {
 		select {
 		case id := <-delivered:
@@ -177,7 +176,7 @@ func laneBurst(t *testing.T, offered int) {
 	if row := f.record(); row.State != "delivered" {
 		t.Fatal("ACK confirmation ahead of real ledger", row.State)
 	}
-	t.Logf("HIO-S001 events=4096 business=%d ACK_generation=1 canonical_unique_ordered=4096 queue_limit=%d offered_rate=%d elapsed=%s", want, sessionIngressItems, offered, time.Since(start))
+	t.Logf("HIO-S001 events=4096 business=%d ACK_generation=1 canonical_unique_ordered=4096 queue_limit=%d offered_rate=%d measured_write_rate=%.1f send_elapsed=%s elapsed=%s", want, sessionIngressItems, offered, 4096/sendElapsed.Seconds(), sendElapsed, time.Since(start))
 }
 
 type laneACKRepo struct {

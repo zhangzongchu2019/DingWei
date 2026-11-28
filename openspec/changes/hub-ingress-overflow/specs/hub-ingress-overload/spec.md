@@ -21,7 +21,7 @@
 - **THEN** 各段样本数/耗时/条件可复跑，结论不将独立采样拼成精确生产时耗或丢弃授权
 
 ### Requirement: HIO-003 无损候选的顺序与硬界
-第二段实现A SHALL 保留唯一Reader、固定worker、有界lane和总预算；真实批量提交后按原事件顺序发布和业务收口。store.AppendBatch/SessionHistoryAppend/Result MUST 仅接受最多128条/256KiB整组，经同一有界writer一次入队并在提交后返回游标；大行与子scope保留原有序通路。跨lane只能重排已证明无因果依赖的工作，ACK确认仍须提交后，取消和换代不得泄漏预算或旧身份副作用。
+第二段实现A SHALL 保留唯一Reader、固定worker、有界lane和总预算；真实批量提交后按原事件顺序发布和业务收口。store.AppendBatch/SessionHistoryAppend/Result MUST 仅接受最多256条/256KiB整组，经同一有界writer一次入队并在提交后返回游标；大行与子scope保留原有序通路。跨lane只能重排已证明无因果依赖的工作，ACK确认仍须提交后，取消和换代不得泄漏预算或旧身份副作用。
 
 #### Scenario: HIO-S003 慢历史与可靠ACK
 - **WHEN** 未来实现对历史批提交施加阻塞/失败并在事件间穿插ACK与发信
@@ -49,15 +49,15 @@ S-HUB-OVERFLOW-DIAG SHALL 在session_end按固定类型与认证来源记录有�
 - **THEN** 只按认证来源或unknown/other归桶，active/queued/reading守恒，细项有界且脱敏，Reader不等待日志，drop可观测
 
 ### Requirement: HIO-007 批突发、持续过载和真实账本
-实现 MUST 在同源4096事件突发夹业务和ACK时保持连接、全业务送达、canonical零丢且FIFO。ACK SHALL 按真实ledger代际及事务提交后确认，重发同逻辑出站身份不得生成第二投递。持续超消费能力时允许原硬界过载，但必须给出所测负载、速率区间及session_end计数，不承诺无限吞吐。
+依据组长2026-11-28T07:19:24Z补充口径，实现 MUST 在并发整门负载下以8000事件/秒发4096条、夹业务与真实ACK，20轮全绿：连接保持、业务全达、canonical唯一有序且零丢；3ee同档须红。无节流5轮与重连补发1000/2000/4000条 SHALL 只作测量，不强制绿，不做Reader背压/丢事件/抬2048。ACK SHALL 按真实ledger代际及事务提交后确认，重发同逻辑出站身份不得生成第二投递。持续超消费能力时允许原硬界过载，但必须给出所测负载、速率区间及session_end计数，不承诺无限吞吐。
 
 #### Scenario: HIO-S007 4096突发与ACK
-- **WHEN** 假helper高速发送4096条事件，在中间夹普通业务和真实ACK
-- **THEN** 全部业务和ACK完成、连接保持，历史逐页核4096个唯一ID和顺序，ACK未越过前置提交和回调
+- **WHEN** 假helper按8000事件/秒发送4096条事件，在中间夹普通业务和真实ACK，在并发整门负载下连续20轮
+- **THEN** 20轮各自全部业务和ACK完成、连接保持，历史逐页核4096个唯一ID和顺序，ACK未越过前置提交和回调；同档3ee红，逐轮读数落文件
 
 #### Scenario: HIO-S008 持续过载
 - **WHEN** 同一测试环境分别施加低于和高于可持续消费能力的负载
-- **THEN** 低档保持，高档在原2048项或原字节界明确过载，实测速率、条件及固定计数原日志可核
+- **THEN** 低档保持，高档在原2048项或原字节界明确过载，无节流5轮记录速率/断开/session_end；重连离线积压1000/2000/4000各档全速补发夹业务，记录是否形成循环并只建议后续段，原日志可核
 
 ### Requirement: HIO-008 组提交保全回调、gap及代际
 实现 MUST 对组提交后的AMR、mention、unknown按原顺序处理且分别不缺不重；共享解析对象只读，不扩大身份权限。真实存储失败 SHALL 保留既有history gap且不伪造cursor、不关闭可靠业务。撤权/换代取消旧事件事务和回调责任，保持既有WS关闭码；所有阶段有固定worker、有界通道、取消与join。
