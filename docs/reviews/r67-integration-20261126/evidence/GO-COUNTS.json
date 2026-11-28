@@ -1,0 +1,26 @@
+{
+  "pass": 2183,
+  "fail": 0,
+  "skip": 37,
+  "packages": {
+    "github.com/zhangzongchu2019/dingwei/cmd/workpulse": {
+      "pass": 326,
+      "fail": 0,
+      "skip": 8,
+      "top_level_pass": 199
+    },
+    "github.com/zhangzongchu2019/dingwei/internal/m8": {
+      "pass": 1850,
+      "fail": 0,
+      "skip": 29,
+      "top_level_pass": 1068
+    },
+    "github.com/zhangzongchu2019/dingwei/internal/version": {
+      "pass": 7,
+      "fail": 0,
+      "skip": 0,
+      "top_level_pass": 7
+    }
+  },
+  "counting": "Go test JSON terminal events with Test, includes subtests"
+}

@@ -1,0 +1,8 @@
+{
+  "base": "bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+  "source": "147a1cfcde249bba2208d41a3f565f0ab95621ae",
+  "new_migrations": 0,
+  "sql_files_compared": 123,
+  "differences": [],
+  "method": "all tracked SQL tree/blob equality, not production SQL or a live rollback drill"
+}

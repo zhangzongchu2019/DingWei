@@ -1,0 +1,61 @@
+[
+  {
+    "knife": "root-lag",
+    "rc": 1,
+    "failed_tests": [
+      "TestR60ReleasePins",
+      "TestVersionMatchesRepositoryVersionFile",
+      "TestHelperVersionMatchesGoVersion"
+    ]
+  },
+  {
+    "knife": "go-lag",
+    "rc": 1,
+    "failed_tests": [
+      "TestR60ReleasePins",
+      "TestExternalHelperPathsAndLockRemainBounded",
+      "TestVersionMatchesRepositoryVersionFile",
+      "TestVersionIsAheadOfLastReleasedVersion",
+      "TestHelperVersionMatchesGoVersion"
+    ]
+  },
+  {
+    "knife": "helper-lag",
+    "rc": 1,
+    "failed_tests": [
+      "TestR60ReleasePins",
+      "TestExternalHelperPathsAndLockRemainBounded",
+      "TestHelperVersionMatchesGoVersion"
+    ]
+  },
+  {
+    "knife": "bundled-lag",
+    "rc": 1,
+    "failed_tests": [
+      "TestR60ReleasePins",
+      "TestHelperVersionMatchesGoVersion"
+    ]
+  },
+  {
+    "knife": "coherent-all-lag",
+    "rc": 1,
+    "failed_tests": [
+      "TestR60ReleasePins",
+      "TestVersionIsAheadOfLastReleasedVersion",
+      "TestHelperVersionMatchesGoVersion"
+    ]
+  },
+  {
+    "knife": "lock-drift",
+    "rc": 1,
+    "failed_tests": [
+      "TestR60ReleasePins",
+      "TestExternalHelperPathsAndLockRemainBounded"
+    ]
+  },
+  {
+    "knife": "restore",
+    "rc": 0,
+    "failed_tests": []
+  }
+]

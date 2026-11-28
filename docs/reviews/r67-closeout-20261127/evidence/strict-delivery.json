@@ -1,0 +1,26 @@
+{
+ "label": "strict-delivery",
+ "command": [
+  "/home/is3/.npm/_npx/2e6f94dbd680ce26/node_modules/.bin/openspec",
+  "validate",
+  "--all",
+  "--strict",
+  "--no-interactive"
+ ],
+ "cwd": "/home/is3/dw-r67-closeout",
+ "uid": 1000,
+ "env": {
+  "PATH": "/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin:/tmp/qwen-fout-venv/bin:/usr/local/bin:/usr/bin:/bin",
+  "HOME": "/tmp/r67co-go-home",
+  "TMPDIR": "/tmp",
+  "TZ": "UTC",
+  "LANG": "C.UTF-8",
+  "OPENSPEC_TELEMETRY": "0"
+ },
+ "head": "006d795c4e12249f3e3dc16ff3acbb9465a7e89a",
+ "dirty": true,
+ "rc": 0,
+ "start_utc": "2026-11-27T01:46:58Z",
+ "end_utc": "2026-11-27T01:46:59Z",
+ "note": "timestamps/rc parsed from runner log /tmp/r67co-gates2.log (env -i isolated HOME, stripped inherited env)"
+}

@@ -1,0 +1,28 @@
+{
+  "engine": "chromium",
+  "browserVersion": "141.0.7390.37",
+  "baseline": false,
+  "mutation": "dedup",
+  "replacements": 1,
+  "quick": true,
+  "results": [
+    {
+      "name": "dedup",
+      "pass": false,
+      "error": "recovery must not render seen event twice",
+      "elapsed_ms": 490,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795687434056
+        },
+        {
+          "n": 2,
+          "after": "ab12-1",
+          "at": 1795687434117
+        }
+      ]
+    }
+  ]
+}

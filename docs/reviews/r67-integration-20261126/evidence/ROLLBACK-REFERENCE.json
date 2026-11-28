@@ -1,0 +1,28 @@
+{
+  "base": "bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+  "r66_official_source": "22887ead7f0a0ebe3721e6e5204291bb8bf94a6e",
+  "r66_official_workpulse": {
+    "local_path": "/tmp/r66-local-artifacts-20261126/bin/workpulse",
+    "bytes": 44265624,
+    "sha256": "88fb4da9ee3c7dd8e96bd13429108edf7163c0739bfc1ba2dcdd923db8d765f4"
+  },
+  "view": [
+    {
+      "path": "view-service/view_service.py",
+      "current_local": "/tmp/r67-local-artifacts-20261126/view_service.py",
+      "current_sha256": "26bf9a98cfe6922e2c55891c1c72f56c983c2c0f14dbe46ecb4111ce605ff630",
+      "rollback_local": "/tmp/r67-local-artifacts-20261126/rollback-r66-view_service.py",
+      "rollback_sha256": "2c777673e79514a30b25962bea8c06e7864bd3c6f0a54bd94c4047962256366c"
+    },
+    {
+      "path": "view-service/renderer-canary-sse.html",
+      "current_local": "/tmp/r67-local-artifacts-20261126/renderer-canary-sse.html",
+      "current_sha256": "429304025fad7178189eceb0f3f0257c05f52a560c005787ffe4319107af3b38",
+      "rollback_local": "/tmp/r67-local-artifacts-20261126/rollback-r66-renderer-canary-sse.html",
+      "rollback_sha256": "02ae8a59f99df1733772d6784c640a62f4ccd962582f18306bb31a52eefe2e79"
+    }
+  ],
+  "uploaded": false,
+  "production_backups": false,
+  "note": "local immutable source/artifact reference only; ops must preserve actual pre-switch backup separately"
+}

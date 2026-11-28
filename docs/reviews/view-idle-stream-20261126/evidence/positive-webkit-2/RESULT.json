@@ -1,0 +1,232 @@
+{
+  "engine": "webkit",
+  "browserVersion": "26.6",
+  "baseline": false,
+  "mutation": "",
+  "replacements": 0,
+  "quick": false,
+  "results": [
+    {
+      "name": "natural-idle",
+      "pass": true,
+      "elapsed_ms": 182131,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685384929
+        }
+      ],
+      "posts": 1,
+      "wire": {
+        "errors": 0,
+        "hb": 6,
+        "open": 1
+      }
+    },
+    {
+      "name": "half-open",
+      "pass": true,
+      "elapsed_ms": 92122,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685567297
+        },
+        {
+          "n": 2,
+          "after": "ab12-1",
+          "at": 1795685659293
+        }
+      ],
+      "posts": 1,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 2
+      }
+    },
+    {
+      "name": "heartbeat",
+      "pass": true,
+      "elapsed_ms": 468,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685659657
+        }
+      ],
+      "posts": 0,
+      "wire": {
+        "errors": 0,
+        "hb": 1,
+        "open": 1
+      }
+    },
+    {
+      "name": "focus",
+      "pass": true,
+      "elapsed_ms": 1207,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685660366
+        },
+        {
+          "n": 2,
+          "after": "ab12-1",
+          "at": 1795685661449
+        }
+      ],
+      "posts": 0,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 2
+      }
+    },
+    {
+      "name": "visibility",
+      "pass": true,
+      "elapsed_ms": 1262,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685661804
+        },
+        {
+          "n": 2,
+          "after": "ab12-1",
+          "at": 1795685662935
+        }
+      ],
+      "posts": 0,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 2
+      }
+    },
+    {
+      "name": "send-before",
+      "pass": true,
+      "elapsed_ms": 312,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685663306
+        }
+      ],
+      "posts": 1,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 1
+      }
+    },
+    {
+      "name": "send-after",
+      "pass": true,
+      "elapsed_ms": 310,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685663856
+        }
+      ],
+      "posts": 1,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 1
+      }
+    },
+    {
+      "name": "generation",
+      "pass": true,
+      "elapsed_ms": 195,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685664419
+        },
+        {
+          "n": 2,
+          "after": "ab12-1",
+          "at": 1795685664504
+        }
+      ],
+      "posts": 0,
+      "wire": {
+        "errors": 0,
+        "hb": 1,
+        "open": 1
+      }
+    },
+    {
+      "name": "dedup",
+      "pass": true,
+      "elapsed_ms": 549,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685664869
+        },
+        {
+          "n": 2,
+          "after": "ab12-1",
+          "at": 1795685664956
+        }
+      ],
+      "posts": 0,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 2
+      }
+    },
+    {
+      "name": "managed",
+      "pass": true,
+      "elapsed_ms": 223,
+      "requests": [],
+      "posts": 0,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 0
+      }
+    },
+    {
+      "name": "lifecycle",
+      "pass": true,
+      "elapsed_ms": 250,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685666132
+        },
+        {
+          "n": 2,
+          "after": "ab12-1",
+          "at": 1795685666219
+        }
+      ],
+      "posts": 0,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 2
+      }
+    }
+  ]
+}

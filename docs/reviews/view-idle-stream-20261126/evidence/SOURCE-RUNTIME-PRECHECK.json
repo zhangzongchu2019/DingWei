@@ -1,0 +1,21 @@
+{
+  "source": "6885d03f29dc617dc9e5f16867d171028798c3c8",
+  "files": [
+    {
+      "path": "internal/m8/terminal.go",
+      "sha256": "fb0232fb1bbc7b480f9537d37606e000146cfe5037fcd144a37f2d07e212ba47",
+      "bytes": 94340
+    },
+    {
+      "path": "view-service/view_service.py",
+      "sha256": "26bf9a98cfe6922e2c55891c1c72f56c983c2c0f14dbe46ecb4111ce605ff630",
+      "bytes": 80220
+    },
+    {
+      "path": "view-service/renderer-canary-sse.html",
+      "sha256": "429304025fad7178189eceb0f3f0257c05f52a560c005787ffe4319107af3b38",
+      "bytes": 453089
+    }
+  ],
+  "git_status": ""
+}

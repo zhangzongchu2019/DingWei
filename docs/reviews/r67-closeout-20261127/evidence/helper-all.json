@@ -1,0 +1,40 @@
+{
+ "label": "helper-all",
+ "command": [
+  "scripts/run-build-tests.sh"
+ ],
+ "cwd": "/home/is3/dw-r67-closeout",
+ "uid": 1000,
+ "env": {
+  "PATH": "/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin:/tmp/qwen-fout-venv/bin:/usr/local/bin:/usr/bin:/bin",
+  "HOME": "/tmp/r67co-go-home",
+  "TMPDIR": "/tmp",
+  "TZ": "UTC",
+  "LANG": "C.UTF-8",
+  "GOROOT": "/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64",
+  "GOCACHE": "/home/is3/.cache/go-build",
+  "GOMODCACHE": "/home/is3/go/pkg/mod",
+  "GOPATH": "/home/is3/go",
+  "GOPROXY": "https://goproxy.cn,direct",
+  "GOSUMDB": "off",
+  "GOFLAGS": "-mod=readonly",
+  "GOTOOLCHAIN": "local",
+  "GOMAXPROCS": "2",
+  "HUB_TEST_PG_STRICT": "1",
+  "HUB_TEST_PG_SKIP_OK": "0",
+  "DW_DESKTOP_INTEGRATION_PYTHON": "/tmp/qwen-fout-venv/bin/python3",
+  "USER": "is3",
+  "LOGNAME": "is3",
+  "SHELL": "/bin/bash",
+  "NODE_PATH": "/tmp/r64b-gates/node_modules",
+  "PLAYWRIGHT_BROWSERS_PATH": "/home/is3/.cache/ms-playwright",
+  "PW_WEBKIT_EXECUTABLE": "/home/is3/wk-libs/webkit-wrapper.sh",
+  "OPENSPEC_TELEMETRY": "0"
+ },
+ "head": "006d795c4e12249f3e3dc16ff3acbb9465a7e89a",
+ "dirty": true,
+ "rc": 1,
+ "start_utc": "2026-11-27T03:20:06Z",
+ "end_utc": "2026-11-27T03:20:06Z",
+ "note": "timestamps/rc parsed from runner log /tmp/r67co-gates2.log (env -i isolated HOME, stripped inherited env)"
+}

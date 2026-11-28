@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/tmp/wt-coder-r67-integration-20261126/tools/sessionhelper/package_release.py", line 169, in <module>
+    main()
+  File "/tmp/wt-coder-r67-integration-20261126/tools/sessionhelper/package_release.py", line 163, in main
+    print(json.dumps(build(args.repo, args.commit, args.output), sort_keys=True))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/wt-coder-r67-integration-20261126/tools/sessionhelper/package_release.py", line 100, in build
+    with output.open('xb') as dest:
+         ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/r67-local-artifacts-20261126/sessionhelper-source-0.2.3.49.tar.gz'

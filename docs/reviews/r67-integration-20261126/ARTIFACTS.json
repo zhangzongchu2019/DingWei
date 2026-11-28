@@ -1,0 +1,38 @@
+{
+  "source": "147a1cfcde249bba2208d41a3f565f0ab95621ae",
+  "tree": "b3170ed68ddc3e60f1f0f8933f7fcbc02f220abc",
+  "artifacts": {
+    "workpulse": {
+      "local_path": "/tmp/r67-local-artifacts-20261126/bin/workpulse",
+      "bytes": 44265624,
+      "sha256": "5f6ad357ab0642eefb1c30f8cdb9c7a1b59ddaa79122f3b9dde18c7fabcbe393"
+    },
+    "fcs": {
+      "local_path": "/tmp/r67-local-artifacts-20261126/bin/fcs",
+      "bytes": 15614104,
+      "sha256": "b869988f60b26f2784b8a3b4126a7b90ee6c21290e94453f7d4180aa96d14089"
+    },
+    "file-service": {
+      "local_path": "/tmp/r67-local-artifacts-20261126/bin/file-service",
+      "bytes": 9420952,
+      "sha256": "4b03716ea29db6dff68584b7d8414cac3c7db1815c5962ebcde30b8d0a9e6deb"
+    },
+    "nodeagent": {
+      "local_path": "/tmp/r67-local-artifacts-20261126/bin/nodeagent",
+      "bytes": 6099096,
+      "sha256": "569ce5baa72d30cfa99baf7dc3fb1532d8272926e7e5268710b20fd741d6e390"
+    },
+    "helper-source": {
+      "bytes": 312465,
+      "commit": "147a1cfcde249bba2208d41a3f565f0ab95621ae",
+      "lock_sha256": "5ef8d5815239c3e165ae6ede14559fb545cce4f59cc144f49e20d8162453d2a0",
+      "sha256": "f5d0656f949c68e40c9dbfd685105a062ac2edd782434b7bfed1d4a8b47e5fd1",
+      "tree": "b3170ed68ddc3e60f1f0f8933f7fcbc02f220abc",
+      "version": "0.2.3.49",
+      "local_path": "/tmp/r67-local-artifacts-20261126/sessionhelper-source-0.2.3.49.tar.gz",
+      "verified_members": 72
+    }
+  },
+  "uploaded": false,
+  "helper_installed": false
+}

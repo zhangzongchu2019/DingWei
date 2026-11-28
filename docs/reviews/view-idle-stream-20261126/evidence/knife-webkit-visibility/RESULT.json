@@ -1,0 +1,23 @@
+{
+  "engine": "webkit",
+  "browserVersion": "26.6",
+  "baseline": false,
+  "mutation": "visibility",
+  "replacements": 1,
+  "quick": true,
+  "results": [
+    {
+      "name": "visibility",
+      "pass": false,
+      "error": "visibility stale stream must reconnect",
+      "elapsed_ms": 10023,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685503496
+        }
+      ]
+    }
+  ]
+}

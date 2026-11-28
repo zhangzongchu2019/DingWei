@@ -1,0 +1,21 @@
+{
+  "source": "6885d03f29dc617dc9e5f16867d171028798c3c8",
+  "engines": {
+    "chromium": {
+      "idle_wall_ms": 180104,
+      "half_open": {
+        "old": 1,
+        "wall_ms": 91708,
+        "quick": false
+      }
+    },
+    "webkit": {
+      "idle_wall_ms": 180082,
+      "half_open": {
+        "old": 1,
+        "wall_ms": 91660,
+        "quick": false
+      }
+    }
+  }
+}

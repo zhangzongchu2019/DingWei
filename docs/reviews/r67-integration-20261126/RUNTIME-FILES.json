@@ -1,0 +1,40 @@
+{
+  "source": "147a1cfcde249bba2208d41a3f565f0ab95621ae",
+  "view_replace_files": [
+    "view-service/view_service.py",
+    "view-service/renderer-canary-sse.html"
+  ],
+  "view_restart_required": true,
+  "entries": [
+    {
+      "path": "internal/m8/terminal.go",
+      "bytes": 94340,
+      "sha256": "fb0232fb1bbc7b480f9537d37606e000146cfe5037fcd144a37f2d07e212ba47",
+      "deployment": "compiled into Hub; install official workpulse artifact"
+    },
+    {
+      "path": "view-service/view_service.py",
+      "bytes": 80220,
+      "sha256": "26bf9a98cfe6922e2c55891c1c72f56c983c2c0f14dbe46ecb4111ce605ff630",
+      "deployment": "replace View service source and restart View process; html-only replacement is insufficient"
+    },
+    {
+      "path": "view-service/renderer-canary-sse.html",
+      "bytes": 453089,
+      "sha256": "429304025fad7178189eceb0f3f0257c05f52a560c005787ffe4319107af3b38",
+      "deployment": "replace renderer alongside new View service; keep approved owner/mode"
+    },
+    {
+      "path": "VERSION",
+      "bytes": 9,
+      "sha256": "4dd1e778ded17786316fb2bd34ebc53b793406bea6336c8e8b354fd81dcb5fa1",
+      "deployment": "deployment version metadata; View health must report deployment version, no page literal"
+    }
+  ],
+  "forward_order": "View service + renderer first, verify new View active, then Hub; alternatively coordinated window",
+  "rollback_order": "Hub first, verify old Hub active, then View service + renderer; alternatively coordinated window",
+  "compatibility_evidence": "ROLLING-ORDER.json; actual old/new _serve_events bodies, real cost projection; mock upstream boundary; no production execution",
+  "old_hub_new_view_boundary": "old comment pings pass; new renderer has no named JS heartbeat until Hub updated, so may reconnect after 90 seconds; after cursor retained; avoid prolonged mixed window",
+  "qwen_O1": "new Hub + old View with active mux cost projection closes at first named heartbeat (Hub period30s); not safe forward order",
+  "coordinated_window_definition": "同一受控窗口内也不得让活动旧View继续消费新Hub心跳；须先隔离/停止旧View SSE消费，匹配版本两端生效后再开放流。时间接近本身不是安全保证。"
+}

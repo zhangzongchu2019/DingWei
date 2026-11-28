@@ -1,0 +1,28 @@
+{
+  "engine": "webkit",
+  "browserVersion": "26.6",
+  "baseline": false,
+  "mutation": "after",
+  "replacements": 1,
+  "quick": true,
+  "results": [
+    {
+      "name": "half-open",
+      "pass": false,
+      "error": "replacement must carry contiguous after cursor",
+      "elapsed_ms": 2347,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685486221
+        },
+        {
+          "n": 2,
+          "after": null,
+          "at": 1795685488423
+        }
+      ]
+    }
+  ]
+}

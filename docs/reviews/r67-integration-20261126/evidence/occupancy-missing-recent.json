@@ -1,0 +1,26 @@
+[
+  [
+    "8823610f0668397692674e4e82486b3e5c48eed5",
+    "refs/heads/newplat/main"
+  ],
+  [
+    "3f5d312f9996c00994398d29399b2434cc55b7d7",
+    "refs/heads/review/prodops/r66-staging-prep-20261126"
+  ],
+  [
+    "ee73a00bceb41d0112f5d51dee08eb7bceedd04b",
+    "refs/heads/review/prodops/r67-staging-prep-20261126"
+  ],
+  [
+    "f8fb44993e130d36a3cfbf88ec6ed5f5090b52d0",
+    "refs/heads/review/qwen38mvb4/r66-review-20261126"
+  ],
+  [
+    "1d5c31611a071ea634500a1c06242e23c5b57172",
+    "refs/heads/review/qwen38mvb4/view-idle-stream-review-20261126"
+  ],
+  [
+    "aa6037047caabc2589b64d02b9fa815d02550fdc",
+    "refs/heads/togpt60lunazzc/oss-publish-20261125"
+  ]
+]

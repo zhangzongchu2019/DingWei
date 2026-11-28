@@ -1,0 +1,32 @@
+{"Time":"2026-11-26T14:38:14.857700312Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/version"}
+{"Time":"2026-11-26T14:38:14.858804034Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestR60ReleasePins"}
+{"Time":"2026-11-26T14:38:14.858852839Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestR60ReleasePins","Output":"=== RUN   TestR60ReleasePins\n"}
+{"Time":"2026-11-26T14:38:14.858934951Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestR60ReleasePins","Output":"--- PASS: TestR60ReleasePins (0.00s)\n"}
+{"Time":"2026-11-26T14:38:14.858939791Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestR60ReleasePins","Elapsed":0}
+{"Time":"2026-11-26T14:38:14.8589446Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHubOnlyHelperProductBlobsUnchanged"}
+{"Time":"2026-11-26T14:38:14.85894728Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHubOnlyHelperProductBlobsUnchanged","Output":"=== RUN   TestHubOnlyHelperProductBlobsUnchanged\n"}
+{"Time":"2026-11-26T14:38:14.863220652Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHubOnlyHelperProductBlobsUnchanged","Output":"--- PASS: TestHubOnlyHelperProductBlobsUnchanged (0.00s)\n"}
+{"Time":"2026-11-26T14:38:14.863250239Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHubOnlyHelperProductBlobsUnchanged","Elapsed":0}
+{"Time":"2026-11-26T14:38:14.863260278Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestExternalHelperPathsAndLockRemainBounded"}
+{"Time":"2026-11-26T14:38:14.863263868Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestExternalHelperPathsAndLockRemainBounded","Output":"=== RUN   TestExternalHelperPathsAndLockRemainBounded\n"}
+{"Time":"2026-11-26T14:38:15.238117522Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestExternalHelperPathsAndLockRemainBounded","Output":"--- PASS: TestExternalHelperPathsAndLockRemainBounded (0.37s)\n"}
+{"Time":"2026-11-26T14:38:15.238149529Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestExternalHelperPathsAndLockRemainBounded","Elapsed":0.37}
+{"Time":"2026-11-26T14:38:15.238168148Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestVersionMatchesRepositoryVersionFile"}
+{"Time":"2026-11-26T14:38:15.238171217Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestVersionMatchesRepositoryVersionFile","Output":"=== RUN   TestVersionMatchesRepositoryVersionFile\n"}
+{"Time":"2026-11-26T14:38:15.238175567Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestVersionMatchesRepositoryVersionFile","Output":"--- PASS: TestVersionMatchesRepositoryVersionFile (0.00s)\n"}
+{"Time":"2026-11-26T14:38:15.238178547Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestVersionMatchesRepositoryVersionFile","Elapsed":0}
+{"Time":"2026-11-26T14:38:15.238182016Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestViewHealthVersionMatchesDeploymentVersion"}
+{"Time":"2026-11-26T14:38:15.238184596Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestViewHealthVersionMatchesDeploymentVersion","Output":"=== RUN   TestViewHealthVersionMatchesDeploymentVersion\n"}
+{"Time":"2026-11-26T14:38:16.872384733Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestViewHealthVersionMatchesDeploymentVersion","Output":"--- PASS: TestViewHealthVersionMatchesDeploymentVersion (1.63s)\n"}
+{"Time":"2026-11-26T14:38:16.87241568Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestViewHealthVersionMatchesDeploymentVersion","Elapsed":1.63}
+{"Time":"2026-11-26T14:38:16.872428059Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestVersionIsAheadOfLastReleasedVersion"}
+{"Time":"2026-11-26T14:38:16.872431379Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestVersionIsAheadOfLastReleasedVersion","Output":"=== RUN   TestVersionIsAheadOfLastReleasedVersion\n"}
+{"Time":"2026-11-26T14:38:16.872438368Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestVersionIsAheadOfLastReleasedVersion","Output":"--- PASS: TestVersionIsAheadOfLastReleasedVersion (0.00s)\n"}
+{"Time":"2026-11-26T14:38:16.872441228Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestVersionIsAheadOfLastReleasedVersion","Elapsed":0}
+{"Time":"2026-11-26T14:38:16.872444088Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHelperVersionMatchesGoVersion"}
+{"Time":"2026-11-26T14:38:16.872446447Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHelperVersionMatchesGoVersion","Output":"=== RUN   TestHelperVersionMatchesGoVersion\n"}
+{"Time":"2026-11-26T14:38:16.872488153Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHelperVersionMatchesGoVersion","Output":"--- PASS: TestHelperVersionMatchesGoVersion (0.00s)\n"}
+{"Time":"2026-11-26T14:38:16.872491273Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestHelperVersionMatchesGoVersion","Elapsed":0}
+{"Time":"2026-11-26T14:38:16.872494672Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Output":"PASS\n"}
+{"Time":"2026-11-26T14:38:16.873093414Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Output":"ok  \tgithub.com/zhangzongchu2019/dingwei/internal/version\t2.015s\n"}
+{"Time":"2026-11-26T14:38:16.873116422Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Elapsed":2.015}

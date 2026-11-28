@@ -1,0 +1,55 @@
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-r67-integration-20261126/view-service/view-state.json", "request_path": ""}
+{
+  "utc": "2026-11-26T14:52:52.887900+00:00",
+  "source": "147a1cfcde249bba2208d41a3f565f0ab95621ae",
+  "baseline": "bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+  "method": "actual old/new method bodies; mocked HTTP upstream boundary; real private SQLite CostProjection; no production connection; no 30s sleep",
+  "rows": [
+    {
+      "hub": "r66",
+      "view": "r66",
+      "closed": false,
+      "business_forwarded": true,
+      "bytes": 82,
+      "actual_projection_calls": 1,
+      "projection_errors": [],
+      "expected_compatibility": true
+    },
+    {
+      "hub": "r66",
+      "view": "r67",
+      "closed": false,
+      "business_forwarded": true,
+      "bytes": 82,
+      "actual_projection_calls": 1,
+      "projection_errors": [],
+      "expected_compatibility": true
+    },
+    {
+      "hub": "r67",
+      "view": "r66",
+      "closed": true,
+      "business_forwarded": false,
+      "bytes": 0,
+      "actual_projection_calls": 1,
+      "projection_errors": [
+        {
+          "type": "ValueError",
+          "reason": "unsequenced projection"
+        }
+      ],
+      "expected_compatibility": false
+    },
+    {
+      "hub": "r67",
+      "view": "r67",
+      "closed": false,
+      "business_forwarded": true,
+      "bytes": 108,
+      "actual_projection_calls": 1,
+      "projection_errors": [],
+      "expected_compatibility": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,214 @@
+{
+  "engine": "chromium",
+  "browserVersion": "141.0.7390.37",
+  "baseline": false,
+  "mutation": "",
+  "replacements": 0,
+  "quick": true,
+  "results": [
+    {
+      "name": "half-open",
+      "pass": true,
+      "elapsed_ms": 436,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685350755
+        },
+        {
+          "n": 2,
+          "after": "ab12-1",
+          "at": 1795685351087
+        }
+      ],
+      "posts": 1,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 2
+      }
+    },
+    {
+      "name": "heartbeat",
+      "pass": true,
+      "elapsed_ms": 362,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685351283
+        }
+      ],
+      "posts": 0,
+      "wire": {
+        "errors": 0,
+        "hb": 1,
+        "open": 1
+      }
+    },
+    {
+      "name": "focus",
+      "pass": true,
+      "elapsed_ms": 1150,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685351743
+        },
+        {
+          "n": 2,
+          "after": "ab12-1",
+          "at": 1795685352797
+        }
+      ],
+      "posts": 0,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 2
+      }
+    },
+    {
+      "name": "visibility",
+      "pass": true,
+      "elapsed_ms": 1145,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685352992
+        },
+        {
+          "n": 2,
+          "after": "ab12-1",
+          "at": 1795685354042
+        }
+      ],
+      "posts": 0,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 2
+      }
+    },
+    {
+      "name": "send-before",
+      "pass": true,
+      "elapsed_ms": 206,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685354244
+        }
+      ],
+      "posts": 1,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 1
+      }
+    },
+    {
+      "name": "send-after",
+      "pass": true,
+      "elapsed_ms": 201,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685354565
+        }
+      ],
+      "posts": 1,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 1
+      }
+    },
+    {
+      "name": "generation",
+      "pass": true,
+      "elapsed_ms": 106,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685354866
+        },
+        {
+          "n": 2,
+          "after": "ab12-1",
+          "at": 1795685354909
+        }
+      ],
+      "posts": 0,
+      "wire": {
+        "errors": 0,
+        "hb": 1,
+        "open": 2
+      }
+    },
+    {
+      "name": "dedup",
+      "pass": true,
+      "elapsed_ms": 442,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685355087
+        },
+        {
+          "n": 2,
+          "after": "ab12-1",
+          "at": 1795685355124
+        }
+      ],
+      "posts": 0,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 2
+      }
+    },
+    {
+      "name": "managed",
+      "pass": true,
+      "elapsed_ms": 174,
+      "requests": [],
+      "posts": 0,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 0
+      }
+    },
+    {
+      "name": "lifecycle",
+      "pass": true,
+      "elapsed_ms": 148,
+      "requests": [
+        {
+          "n": 1,
+          "after": null,
+          "at": 1795685355923
+        },
+        {
+          "n": 2,
+          "after": "ab12-1",
+          "at": 1795685355964
+        }
+      ],
+      "posts": 0,
+      "wire": {
+        "errors": 0,
+        "hb": 0,
+        "open": 2
+      }
+    }
+  ]
+}

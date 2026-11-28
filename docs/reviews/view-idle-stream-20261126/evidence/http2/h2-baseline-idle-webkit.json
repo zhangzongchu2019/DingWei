@@ -1,0 +1,39 @@
+{
+  "label": "h2-baseline-idle-webkit",
+  "command": [
+    "node",
+    "view-service/renderer-idle-stream-regression.js",
+    "--http2",
+    "--baseline",
+    "--webkit",
+    "--case=natural-idle",
+    "--evidence=/tmp/view-idle-gates/h2-baseline-idle-webkit"
+  ],
+  "cwd": "/tmp/wt-coder-view-idle-stream-20261126",
+  "uid": 1001,
+  "start_utc": "2026-11-26T10:42:37.171257+00:00",
+  "env": {
+    "PATH": "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin:/tmp/coder-0232-locked-venv/bin:/usr/local/bin:/usr/bin:/bin",
+    "HOME": "/tmp/view-idle-gates/h2-baseline-idle-webkit-home",
+    "TMPDIR": "/tmp",
+    "GOCACHE": "/home/dev/.cache/go-build",
+    "GOMODCACHE": "/home/dev/go/pkg/mod",
+    "GOPATH": "/home/dev/go",
+    "GOTOOLCHAIN": "local",
+    "HUB_TEST_PG_STRICT": "1",
+    "HUB_TEST_PG_SKIP_OK": "0",
+    "GOMAXPROCS": "2",
+    "OPENSPEC_TELEMETRY": "0",
+    "LANG": "C.UTF-8",
+    "NODE_PATH": "/tmp/pwa-review-gates/chromium/node_modules",
+    "PLAYWRIGHT_BROWSERS_PATH": "/home/dev/.cache/ms-playwright",
+    "TZ": "UTC",
+    "DW_DESKTOP_INTEGRATION_PYTHON": "/tmp/coder-0232-locked-venv/bin/python3",
+    "PYTHONPATH": "/tmp/wt-coder-view-idle-stream-20261126/tools/sessionhelper",
+    "PW_WEBKIT_EXECUTABLE": "/tmp/coder-mobile2-followup-20261122/webkit266-run.sh"
+  },
+  "head": "fc1e9e509671c1aebdbd1d110c621ceef31e528e",
+  "rc": 1,
+  "end_utc": "2026-11-26T10:42:38.561440+00:00",
+  "elapsed_s": 1.3902182579040527
+}

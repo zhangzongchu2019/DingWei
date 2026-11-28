@@ -1286,7 +1286,7 @@ func (h *Hub) HandleInternalViewEvents(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 		case <-ping.C:
-			if _, err := fmt.Fprintf(w, ": ping\n\n"); err != nil {
+			if _, err := fmt.Fprintf(w, ": ping\nevent: heartbeat\ndata: {}\n\n"); err != nil {
 				return
 			}
 			flusher.Flush()

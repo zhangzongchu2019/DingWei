@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-26T14:41:48.350748+00:00",
+  "files": [
+    {
+      "path": "/tmp/coder-view-idle-h2-tls/webkit266-tls-run.sh",
+      "readlink": "/tmp/coder-view-idle-h2-tls/webkit266-tls-run.sh",
+      "bytes": 239,
+      "sha256": "010abea49788b0bcf15027f61a0c8d0d6566b6492ac9bd2333c593ed95fa1920"
+    },
+    {
+      "path": "/tmp/coder-view-idle-h2-tls/node_modules/playwright/index.js",
+      "readlink": "/tmp/coder-view-idle-h2-tls/node_modules/playwright/index.js",
+      "bytes": 764,
+      "sha256": "3cec2a4de3bac2505d4714ec825f31a100c9042928098530c81a7dd51265f011"
+    },
+    {
+      "path": "/tmp/coder-view-idle-h2-tls/gio/giomodule.cache",
+      "readlink": "/tmp/coder-view-idle-h2-tls/gio/giomodule.cache",
+      "bytes": 33,
+      "sha256": "f55eb31c9bdc12900e0e13c96ee1c8d96345e33da4c850cd0ff71202ae9ef2e3"
+    },
+    {
+      "path": "/tmp/coder-view-idle-h2-tls/gio/libgiognutls.so",
+      "readlink": "/tmp/coder-view-idle-h2-tls/gio/libgiognutls.so",
+      "bytes": 129312,
+      "sha256": "2a2cad94bafb46045f048fa2be25d64d1c7719079b7f6a60071e3399ec6d77c3"
+    }
+  ],
+  "version": "WebKit26.6, original field Safari26.5.2 is not this engine/system",
+  "shared_installation_modified": false
+}
