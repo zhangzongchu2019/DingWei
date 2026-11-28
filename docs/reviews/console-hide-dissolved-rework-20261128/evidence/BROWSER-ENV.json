@@ -1,0 +1,23 @@
+{
+  "/tmp/coder-view-idle-h2-tls/webkit266-tls-run.sh": {
+    "sha256": "010abea49788b0bcf15027f61a0c8d0d6566b6492ac9bd2333c593ed95fa1920",
+    "size": 239
+  },
+  "/tmp/coder-mobile2-followup-20261122/webkit266-run.sh": {
+    "sha256": "010d4f4c3dc650ffb39aceb784e3cb494366b88960eaf2cf80a7e26b5de8dfbd",
+    "size": 644
+  },
+  "/tmp/coder-view-idle-h2-tls/gio/libgiognutls.so": {
+    "sha256": "2a2cad94bafb46045f048fa2be25d64d1c7719079b7f6a60071e3399ec6d77c3",
+    "size": 129312
+  },
+  "/tmp/coder56-webkit-libs/root/usr/lib/x86_64-linux-gnu/libxslt.so.1.1.39": {
+    "sha256": "a4215f8406b17cad8aade7c5cccb65b62328e49879f4b1c735a69ae4a133a0fe",
+    "size": 260536
+  },
+  "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go": {
+    "sha256": "0c400948a291e457233182eb257d63ce42d2adc1f66f2c871a4c4f4032d744f4",
+    "size": 12684603
+  },
+  "system_packages_installed": false
+}

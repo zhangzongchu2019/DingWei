@@ -1,0 +1,13 @@
+{"Time":"2026-11-28T18:13:18.777297536Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/identity"}
+{"Time":"2026-11-28T18:13:18.78042545Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/identity","Test":"TestDissolvedTempGroupOnlyAgentIDsPG"}
+{"Time":"2026-11-28T18:13:18.780446168Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/identity","Test":"TestDissolvedTempGroupOnlyAgentIDsPG","Output":"=== RUN   TestDissolvedTempGroupOnlyAgentIDsPG\n"}
+{"Time":"2026-11-28T18:13:22.51527446Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/identity","Test":"TestDissolvedTempGroupOnlyAgentIDsPG","Output":"--- PASS: TestDissolvedTempGroupOnlyAgentIDsPG (3.73s)\n"}
+{"Time":"2026-11-28T18:13:22.515720077Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/identity","Test":"TestDissolvedTempGroupOnlyAgentIDsPG","Elapsed":3.73}
+{"Time":"2026-11-28T18:13:22.515732856Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/identity","Test":"TestConsoleAgentsEndpointHidesDissolvedPG"}
+{"Time":"2026-11-28T18:13:22.515736135Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/identity","Test":"TestConsoleAgentsEndpointHidesDissolvedPG","Output":"=== RUN   TestConsoleAgentsEndpointHidesDissolvedPG\n"}
+{"Time":"2026-11-28T18:13:25.307284152Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/identity","Test":"TestConsoleAgentsEndpointHidesDissolvedPG","Output":"    console_visibility_pg_test.go:163: ex_dissolved must be hidden from console agents: map[ex_dissolved:true ex_expired:true ex_plain:true ex_regular:true ex_valid:true ha:true]\n"}
+{"Time":"2026-11-28T18:13:26.357185349Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/identity","Test":"TestConsoleAgentsEndpointHidesDissolvedPG","Output":"--- FAIL: TestConsoleAgentsEndpointHidesDissolvedPG (3.84s)\n"}
+{"Time":"2026-11-28T18:13:26.357323866Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/identity","Test":"TestConsoleAgentsEndpointHidesDissolvedPG","Elapsed":3.84}
+{"Time":"2026-11-28T18:13:26.358154195Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/identity","Output":"FAIL\n"}
+{"Time":"2026-11-28T18:13:26.359171826Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/identity","Output":"FAIL\tgithub.com/zhangzongchu2019/dingwei/internal/identity\t7.582s\n"}
+{"Time":"2026-11-28T18:13:26.359264057Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/identity","Elapsed":7.582}

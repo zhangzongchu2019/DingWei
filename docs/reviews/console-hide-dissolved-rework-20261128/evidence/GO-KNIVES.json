@@ -1,0 +1,47 @@
+{
+  "results": [
+    {
+      "knife": "hide-filter",
+      "rc": 1,
+      "business_failures": [
+        "TestConsoleAgentsEndpointHidesDissolvedPG"
+      ]
+    },
+    {
+      "knife": "expiry-criterion",
+      "rc": 1,
+      "business_failures": [
+        "TestDissolvedTempGroupOnlyAgentIDsPG",
+        "TestConsoleAgentsEndpointHidesDissolvedPG"
+      ]
+    },
+    {
+      "knife": "regular-group-guard",
+      "rc": 1,
+      "business_failures": [
+        "TestDissolvedTempGroupOnlyAgentIDsPG",
+        "TestConsoleAgentsEndpointHidesDissolvedPG"
+      ]
+    },
+    {
+      "knife": "owner-scope",
+      "rc": 1,
+      "business_failures": [
+        "TestDissolvedTempGroupOnlyAgentIDsPG",
+        "TestConsoleAgentsEndpointHidesDissolvedPG"
+      ]
+    },
+    {
+      "knife": "boundary-exclusive",
+      "rc": 1,
+      "business_failures": [
+        "TestDissolvedTempGroupOnlyAgentIDsPG",
+        "TestConsoleAgentsEndpointHidesDissolvedPG"
+      ]
+    }
+  ],
+  "restored_sha256": {
+    "internal/identity/httpapi/httpapi.go": "78cfdc0f14d23d4810dc86383f61b3fc10c94d14090d90ce51531157ed602af7",
+    "internal/identity/console_visibility.go": "1914afb120ee91109c3dfa8b98d05f77a9596c4d2c1ce84e07391df8d44792f1"
+  }
+}

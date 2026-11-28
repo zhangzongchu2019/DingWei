@@ -1,0 +1,21 @@
+{
+  "utc": "2026-11-27T05:35:07.034693+00:00",
+  "issue": "attempt1 renderer_idle_stream_http2_webkit rc3 ENVIRONMENT_UNAVAILABLE 'TLS support is not available' (11 cases); all other 75 suites rc0",
+  "root_cause": "system lacks glib-networking GIO TLS backend; playwright shim hardcodes webkit executablePath to wk-libs wrapper so PW_WEBKIT_EXECUTABLE override is ineffective; fix via GIO_EXTRA_MODULES env (same as r67-browser-supp §2.1)",
+  "fix": "export GIO_EXTRA_MODULES=/tmp/r67supp-h2-tls/gio (reused r67supp private module, shared_installation_modified=false)",
+  "module": {
+    "path": "/tmp/r67supp-h2-tls/gio/libgiognutls.so",
+    "sha256": "2a2cad94bafb46045f048fa2be25d64d1c7719079b7f6a60071e3399ec6d77c3",
+    "bytes": 129312,
+    "matches_r67supp_record": true
+  },
+  "giomodule_cache": "libgiognutls.so: gio-tls-backend",
+  "probe": {
+    "cmd": "node view-service/renderer-idle-stream-regression.js --http2 --webkit --quick",
+    "rc": 0,
+    "passed": 10,
+    "failed": 0,
+    "environment_unavailable": 0
+  },
+  "shared_installation_modified": false
+}

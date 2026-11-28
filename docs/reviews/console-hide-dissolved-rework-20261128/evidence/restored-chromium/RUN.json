@@ -1,0 +1,17 @@
+{
+  "command": [
+    "node",
+    "view-service/console-hide-dissolved-regression.js"
+  ],
+  "phase": "rework",
+  "label": "restored-chromium",
+  "uid": 1001,
+  "start": "2026-11-28T18:13:10.307302+00:00",
+  "source": "fec4f5a31d9fadb40739e119dd2d6c1e920c82e3",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; PG strict; existing userspace WebKit26.6+GIO wrapper, no system install",
+  "short_tmpdir": "/tmp/r68.g589jecr",
+  "rc": 0,
+  "end": "2026-11-28T18:13:12.347122+00:00"
+}

@@ -1,0 +1,32 @@
+{
+  "all_test_events": {
+    "pass": 5
+  },
+  "top_level": {
+    "pass": 5
+  },
+  "per_package": {
+    "github.com/zhangzongchu2019/dingwei/internal/identity": {
+      "pass": 2
+    },
+    "github.com/zhangzongchu2019/dingwei/internal/identity/httpapi": {
+      "pass": 3
+    }
+  },
+  "package_outcomes": [
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/identity",
+      "action": "pass"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/identity/httpapi",
+      "action": "pass"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/identity/identitytest",
+      "action": "skip"
+    }
+  ],
+  "skip": [],
+  "failures": []
+}

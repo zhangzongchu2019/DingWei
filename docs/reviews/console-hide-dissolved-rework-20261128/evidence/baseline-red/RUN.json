@@ -1,0 +1,17 @@
+{
+  "command": [
+    "node",
+    "view-service/console-hide-dissolved-regression.js"
+  ],
+  "phase": "rework",
+  "label": "baseline-red",
+  "uid": 1001,
+  "start": "2026-11-28T18:10:38.872348+00:00",
+  "source": "7a9293d84d4cf329ecabdbb2a1f218872a7dffa5",
+  "dirty": true,
+  "input_diff_sha256": "69df149c9727bfcc33dd9e8d3cb1fffe15ea2feb98f0d29fd78e71ec2d49fc63",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; PG strict; existing userspace WebKit26.6+GIO wrapper, no system install",
+  "short_tmpdir": "/tmp/r68.obq4cem0",
+  "rc": 2,
+  "end": "2026-11-28T18:11:00.539935+00:00"
+}

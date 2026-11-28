@@ -1,0 +1,7 @@
+--- FAIL: TestDissolvedTempGroupOnlyAgentIDsPG (11.95s)
+    console_visibility_pg_test.go:96: hidden set = map[ex_dissolved:true ex_expired:true ex_regular:true], want map[ex_dissolved:true ex_expired:true]
+--- FAIL: TestConsoleAgentsEndpointHidesDissolvedPG (12.01s)
+    console_visibility_pg_test.go:168: ex_regular must stay visible: map[ex_plain:true ex_valid:true ha:true]
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/identity	23.971s
+FAIL

@@ -1,0 +1,25 @@
+{
+  "command": [
+    "go",
+    "test",
+    "-json",
+    "-count=1",
+    "-p",
+    "1",
+    "-timeout=15m",
+    "./internal/identity/",
+    "-run",
+    "TestDissolvedTempGroupOnlyAgentIDsPG|TestConsoleAgentsEndpointHidesDissolvedPG"
+  ],
+  "phase": "knives",
+  "label": "go-expiry-criterion",
+  "uid": 1001,
+  "start": "2026-11-28T18:13:26.435400+00:00",
+  "source": "fec4f5a31d9fadb40739e119dd2d6c1e920c82e3",
+  "dirty": true,
+  "input_diff_sha256": "98a27e5c30d2f13455c92639553f9c5a0ebb1f522f614e8abf32b011a6bf2b8b",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; PG strict; existing userspace WebKit26.6+GIO wrapper, no system install",
+  "short_tmpdir": "/tmp/r68.0tb6sg7h",
+  "rc": 1,
+  "end": "2026-11-28T18:13:37.078726+00:00"
+}

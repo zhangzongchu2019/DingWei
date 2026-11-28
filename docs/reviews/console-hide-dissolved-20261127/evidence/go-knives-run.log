@@ -1,0 +1,11 @@
+== knife go-hide-filter
+rc=1
+== knife go-expiry-criterion
+rc=1
+== knife go-regular-group-guard
+rc=1
+== knife go-owner-scope
+rc=1
+== restored green
+rc=0
+httpapi rc=0

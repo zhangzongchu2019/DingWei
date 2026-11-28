@@ -330,6 +330,14 @@ func (a *API) listAgents(w http.ResponseWriter, r *http.Request, actor string) {
 		mapErr(w, err)
 		return
 	}
+	hidden := map[string]bool{}
+	if visibility, ok := a.Svc.Store.(identity.ConsoleDissolvedTempGroupAgents); ok {
+		hidden, err = visibility.DissolvedTempGroupOnlyAgentIDs(r.Context(), actor, a.Svc.Now())
+		if err != nil {
+			mapErr(w, err)
+			return
+		}
+	}
 	u, err := a.Svc.Store.GetUser(r.Context(), actor)
 	short := ""
 	if err == nil {
@@ -337,6 +345,9 @@ func (a *API) listAgents(w http.ResponseWriter, r *http.Request, actor string) {
 	}
 	out := make([]map[string]any, 0, len(agents))
 	for _, ag := range agents {
+		if hidden[ag.ID] {
+			continue
+		}
 		online := false
 		if a.Online != nil {
 			online = a.Online(ag.ID)

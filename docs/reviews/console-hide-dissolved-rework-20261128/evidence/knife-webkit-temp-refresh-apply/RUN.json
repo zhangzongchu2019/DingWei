@@ -1,0 +1,19 @@
+{
+  "command": [
+    "node",
+    "view-service/console-hide-dissolved-regression.js",
+    "--webkit",
+    "--mutate=temp-refresh-apply"
+  ],
+  "phase": "rework",
+  "label": "knife-webkit-temp-refresh-apply",
+  "uid": 1001,
+  "start": "2026-11-28T18:13:42.436172+00:00",
+  "source": "fec4f5a31d9fadb40739e119dd2d6c1e920c82e3",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; PG strict; existing userspace WebKit26.6+GIO wrapper, no system install",
+  "short_tmpdir": "/tmp/r68.a92vfvxf",
+  "rc": 2,
+  "end": "2026-11-28T18:13:59.185081+00:00"
+}

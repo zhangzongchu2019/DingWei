@@ -743,14 +743,18 @@ function applyAgentSnapshot(agents){
   agentSnapshot = new Map(agents.map(function(a){return [a.full_name, !!a.online]}));
   subAgentTrees.forEach(function(t){var rootOnline=agents.some(function(a){return a.full_name.toLowerCase()===t.full_name.toLowerCase()&&a.online===true});t.nodes.forEach(function(n){agentSnapshot.set(n.full_name,n.online===true&&rootOnline)})});   // 页签与成员一律按 full_name(名称.业主简称)
   // 🔴 只更新既有 tab 的可用状态。tab/pane 对象与 iframe src 均不得在列表刷新时改变。
+  var dissolvedSessions=dissolvedTempGroupSessions();
   tabs.forEach(function(e,session){
     if(String(session).startsWith('__')) return; // Specs/编组是平台 tab,不是 Agent session
-    var online=agentSnapshot.get(session)===true;
+    var dissolved=dissolvedSessions.has(String(session).toLowerCase());
+    // 临时组解散快照先于 Agent 在线列表刷新；已解散始终不可交互。
+    var online=agentSnapshot.get(session)===true&&!dissolved;
     e.tab.classList.toggle('offline', !online);
     e.tab.setAttribute('aria-disabled', online?'false':'true');
     var state=e.tab.querySelector('.tab-state');if(!state){state=document.createElement('span');state.className='tab-state';e.tab.insertBefore(state,e.tab.querySelector('.x'));}
-    state.textContent=online?'':'离线，暂不可交互';state.hidden=online;
-    e.tab.title=online?session:(session+' · Agent 离线，暂不可交互');
+    state.textContent=online?'':(dissolved?'已解散':'离线，暂不可交互');state.hidden=online;
+    e.tab.title=online?session:(session+' · '+(dissolved?'临时编组已解散':'Agent 离线，暂不可交互'));
+    e.offlineReason.textContent=dissolved?'该临时编组已解散，会话不可再交互':'该 Agent 已离线，暂不可交互';
     e.offlineReason.hidden=online;e.offlineReason.style.display=online||!e.tab.classList.contains('on')?'none':'flex';
     e.pane.style.pointerEvents=online?'':'none';
   });
@@ -849,6 +853,17 @@ function tempGroupStatus(group){
  if(group.dissolved_at)return '已解散'+(group.dissolve_reason?'（'+group.dissolve_reason+'）':'');
  var expires=Date.parse(group.expires_at||'');if(Number.isFinite(expires)&&expires<=Date.now())return '已到期';return '有效';
 }
+// S-CONSOLE-HIDE-DISSOLVED：已解散／已到期的临时编组外部会话集合（full_name 小写）。
+// 与服务端左栏过滤同判据：dissolved_at 非空或 expires_at<=now；到期不等 worker 落 dissolved_at。
+function dissolvedTempGroupSessions(){
+  var out=new Set();
+  (tempGroupSnapshot||[]).forEach(function(group){
+    var full=group.external_full_name||'';if(!full)return;
+    var expires=Date.parse(group.expires_at||'');
+    if(group.dissolved_at||(Number.isFinite(expires)&&expires<=Date.now()))out.add(String(full).toLowerCase());
+  });
+  return out;
+}
 function tempGroupRemaining(group){
  if(group.dissolved_at)return '—';var expires=Date.parse(group.expires_at||'');if(!Number.isFinite(expires))return '未知';
  var seconds=Math.max(0,Math.floor((expires-Date.now())/1000));if(seconds<=0)return '0 分钟';
@@ -882,7 +897,7 @@ async function refreshTempGroups(){
  var generation=++tempGroupRequestGeneration,controller=new AbortController(),timer=setTimeout(function(){controller.abort()},consoleFetchTimeoutMs);
  try{var response=await fetch('/api/console/temp-groups',{cache:'no-store',signal:controller.signal});if(!response.ok)throw new Error('HTTP '+response.status+': '+(await response.text()).trim());
   var data=await response.json();if(!data||!Array.isArray(data.temp_groups))throw new Error('响应格式无效');if(generation!==tempGroupRequestGeneration)return null;
-  tempGroupSnapshot=data.temp_groups;renderTempGroups();return data;
+  tempGroupSnapshot=data.temp_groups;renderTempGroups();applyAgentSnapshot(agentListSnapshot);return data;
  }catch(error){groupFeedback('tempGroupFeedback','临时编组加载失败: '+String(error&&error.name==='AbortError'?'请求超时':error&&error.message||error));return null;
  }finally{clearTimeout(timer);}
 }
