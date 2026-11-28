@@ -5,6 +5,8 @@ HERE=pathlib.Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
 for line in (HERE/'SHA256SUMS').read_text().splitlines():
  expected,path=line.split('  ',1);assert hashlib.sha256((HERE/path).read_bytes()).hexdigest()==expected,path
+ data=subprocess.check_output(['git','show','HEAD:'+str((HERE/path).relative_to(ROOT))],cwd=ROOT)
+ assert hashlib.sha256(data).hexdigest()==expected,'Git evidence unavailable or changed: '+path
 g=json.loads((HERE/'GATES.json').read_text());assert g['canonical']['rc']==0 and g['strict']=={'pass':73,'fail':0}
 assert g['pg']['counts']=={'pass':126,'fail':0,'skip':0} and g['pg']['private_root_removed'] and not g['pg']['remaining_owned_postgres_pids']
 assert g['race']['counts']=={'pass':18,'fail':0,'skip':1} and g['race']['data_races']==0

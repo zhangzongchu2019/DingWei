@@ -1,0 +1,6 @@
+=== RUN   TestK2AuditDedicatedPostgres
+    provider_pg_test.go:22: refuse non-dedicated PostgreSQL
+--- FAIL: TestK2AuditDedicatedPostgres (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.003s
+FAIL

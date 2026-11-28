@@ -1,0 +1,4 @@
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc [build failed]
+FAIL
+# github.com/zhangzongchu2019/dingwei/internal/kbpoc [github.com/zhangzongchu2019/dingwei/internal/kbpoc.test]
+../k2-cut-zjmh9pdg/provider.go:297:10: entry declared and not used
