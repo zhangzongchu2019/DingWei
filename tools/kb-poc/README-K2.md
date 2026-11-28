@@ -6,7 +6,7 @@
 
 SandboxPolicy.Bind只可由可信harness基于预先批准的合成主体调用，不能拿请求中的姓名、owner、enterprise字段调用。真实NP/SP3/HTTP身份映射未实现。无绑定/错部署/缺owner-domain-visibility显式grant就NOT_FOUND_OR_HIDDEN。即使文档visibility=public，也不自动授权。
 
-Query实现冻结datad.KBProvider并返回KBHit；其Source是不透明服务端引用。QueryPage返回命中、Meta、结构化SourceAnchor和不透明页cursor；Fetch逐次核权和引用绑定。scope固定为该provider构造时已核repository+ref；topK默认5、最大20，query最多256字节，片段最多400Unicode字符，fetch最多K1块预算16KiB。候选/索引限额沿K1，不使用FSGrep全目录检索。零匹配也统一拒绝，不借空数组代替授权判断。
+Query实现冻结datad.KBProvider并返回KBHit；其Source是不透明服务端引用。QueryPage返回命中、Meta、结构化SourceAnchor和不透明页cursor；Fetch逐次核权和引用绑定。scope固定为该provider构造时已核repository+ref；topK默认5、最大20，query最多256字节，片段围绕实际命中、最多400Unicode字符，fetch最多K1块预算16KiB。候选/索引限额沿K1，不使用FSGrep全目录检索。零匹配也统一拒绝，不借空数组代替授权判断。
 
 默认子串engine只拿先授权CandidateSet；IDs是副本，Read校集合，wrapper再用Source ID关联同代强Meta、锚及块摘要。引擎不能提供任意owner/public/path。cursor绑定主体/企业/查询/scope/策略/权限revision/代际/排序位置；fetch引用绑定Source ID及相同权限域。策略变化、撤权、主体/代际变化都拒绝旧引用；进程重启随机HMAC key更新亦使旧引用失效，不回退猜测。
 

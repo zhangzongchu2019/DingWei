@@ -3,6 +3,7 @@
 import argparse,json,os,pathlib,re,subprocess,tempfile
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 CUTS=[
+ ('KBK2-003-snippet','provider.go','start := utf8.RuneCountInString(lower[:at]) - 100','start := 0',1,'TestK2SnippetKeepsLateUnicodeMatch','bounded snippet lost late Unicode query match'),
  ('KBK2-002-selector','provider.go','if permitted(a, entry.meta) {','if permitted(a, entry.meta) || !permitted(a, entry.meta) {',1,'TestK2AuthorizedBeforeBodyAndScoring','unauthorized source reached engine enumeration'),
  ('KBK2-003-meta','provider.go','!stableKey.MatchString(m.OwnerKey) || ','',1,'TestK2CatalogRejectsMissingOrCrossGenerationMeta','nonuniform hidden/notfound error'),
  ('KBK2-004-binding','provider.go','return s.Kind == kind && s.Binding == accessFingerprint(a) && s.Generation == p.catalog.generation && s.Scope == p.scope()','return s.Kind == kind',1,'TestK2CursorBindsQueryPrincipalScopePolicy','nonuniform hidden/notfound error'),

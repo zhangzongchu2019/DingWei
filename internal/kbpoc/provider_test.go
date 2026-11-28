@@ -52,9 +52,15 @@ type k2Fixture struct {
 	alpha, beta, empty context.Context
 }
 
-func k2Setup(t *testing.T) *k2Fixture {
+func k2Setup(t *testing.T, extra ...map[string]string) *k2Fixture {
 	t.Helper()
-	f := makeFixture(t, map[string]string{"docs/README.md": "# Intro\nneedle public answer.\n", "docs/second.md": "# Second\nneedle second answer.\n", "docs/private.md": "# Private\n" + strings.Repeat("needle ", 1000)})
+	files := map[string]string{"docs/README.md": "# Intro\nneedle public answer.\n", "docs/second.md": "# Second\nneedle second answer.\n", "docs/private.md": "# Private\n" + strings.Repeat("needle ", 1000)}
+	for _, values := range extra {
+		for path, text := range values {
+			files[path] = text
+		}
+	}
+	f := makeFixture(t, files)
 	f.trust.Owners["private-owner"] = "fixture-enterprise"
 	f.trust.OwnerDomains["private-owner"] = "D2"
 	key := MetadataKey(f.snapshot, "docs/private.md")
@@ -422,5 +428,13 @@ func TestK2AuditFieldsNoBodyOrRawQuery(t *testing.T) {
 		if strings.Contains(string(raw), "public answer") || strings.Contains(string(raw), "private.md") || strings.Contains(string(raw), "needle") || strings.Contains(string(raw), "\\u0000") {
 			t.Fatal("audit leaked raw query/body/private path")
 		}
+	}
+}
+
+func TestK2SnippetKeepsLateUnicodeMatch(t *testing.T) {
+	f := k2Setup(t, map[string]string{"docs/README.md": "# Intro\n" + strings.Repeat("before ", 1000) + "late针 query answer.\n"})
+	hits, e := f.p.Query(f.alpha, "late针", 5)
+	if e != nil || len(hits) != 1 || !strings.Contains(hits[0].Chunk, "late针") || len([]rune(hits[0].Chunk)) > 400 {
+		t.Fatal("bounded snippet lost late Unicode query match")
 	}
 }

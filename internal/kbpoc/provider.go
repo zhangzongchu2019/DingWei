@@ -479,9 +479,20 @@ func (p *Provider) QueryPage(ctx context.Context, q string, topK int, cursor str
 			return empty, ErrHidden
 		}
 		excerpt := []rune(text)
-		if len(excerpt) > 400 {
-			excerpt = excerpt[:400]
+		lower := strings.ToLower(text)
+		at := strings.Index(lower, strings.ToLower(q))
+		if at < 0 {
+			return empty, ErrHidden
 		}
+		start := utf8.RuneCountInString(lower[:at]) - 100
+		if start < 0 {
+			start = 0
+		}
+		end := start + 400
+		if end > len(excerpt) {
+			end = len(excerpt)
+		}
+		excerpt = excerpt[start:end]
 		ref := p.seal(sealed{Kind: "source", Binding: accessFingerprint(a), Generation: id, Scope: p.scope(), Source: h.SourceID})
 		page.Hits = append(page.Hits, SearchHit{ref, string(excerpt), h.Score, cloneMeta(entry.meta), cloneAnchor(entry.anchor)})
 		ids = append(ids, h.SourceID)
