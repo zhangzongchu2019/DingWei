@@ -1,3 +1,19 @@
+# 第二段实施覆盖（2026-11-28，组长明确派单）
+
+第一段eeaffb4140c82c441e87f82bbe5d47888d9da65c已核收；同分支追加方案A＋诊断，期限2026-12-01T12:00Z。不做B、不调大2048、不改helper/协议/VERSION；独立复核另派，无部署授权。下方第一段边界仅作历史。
+
+实现位置：session_ingress.go唯一Reader、双lane和跨lane前缀计数；session_event_batch.go独立事件鉴权分派/有界存储与回调流水线；session_frame_counts.go和session_diag.go闭集计数；terminal/amr/view_mention_reply复用一次已解析事件而保持原回调顺序；agent_ws在撤权时先取消事件责任再沿原关闭码结束WS。store/session_history.go新增受限AppendBatch，只给现有writer一个有界整组，仍由同一事务路径生成cursor、保留provenance/容量/gap及坏行隔离。
+
+每连接仍2048项/32MiB、全Hub65536项/256MiB原始字节，包括Reader、业务active、事件验证、待提交/回调；这些不是RSS上限。解析后信封与正文副本同样有界，但会增加相对原始字节的内存系数。原三类通道均有静态容量且共享同一预算，不把各通道容量相加当新增配额。事件存储/回调之间只有一个待处理批次；固定worker数量，无每事件goroutine。
+
+批上限实测选128条/256KiB/2ms：32条原型仍不足以通过夹ACK的4096突发；不改变2048入站界。普通单条Append的原writer32条窗口保持，整组API独立受限128条，存储队列仍32槽；一个槽可装受限整组，已入队不等于持久确认。大单事件和子Agent保留单条有序路径，跨lane未知控制保守设屏障。已认证的事件dispatcher与普通业务handler独立；Reader解析结果复用，不反复解码大正文。事件Meta只允许已知显示/子scope字段走快lane，带其它控制元数据的帧仍走原完整业务路径。
+
+ACK/控制记录接收边界的前置事件计数；事件记录前置业务屏障ordinal。ACK等前置事件提交与回调都完成，后续事件等该业务屏障完成，两个lane内部各FIFO，普通纯发信可独立。取消有独立事件ctx，不提前关闭WS影响4401/replaced原关闭码；事务跟随参与者取消、冻结owner/agent/凭据，换代后不发布旧回调。
+
+诊断固定11类型桶，列accepted/handled/abandoned/validation_rejected/bytes，rejected是handled子集，不二次扣减。queued+active+reading=items；accepted-handled-abandoned=已接完整帧未结责任，reading尚未完整接收单列。来源按当前认证连接只需top1，未建任意来源全局map；出站发起实体记Hub，与helper入站分开，不从转发的From猜业务发起方。饱和置标记，超过4096字节优先舍细项且detail_truncated=true、保留总数及原字段；原200条/秒与非阻塞sink/drop保留。
+
+测试：session_ingress_lanes/callbacks/load_test.go、store/session_history_batch_test.go；第一段带标签回归保留供红绿比较，历史基线观察测试只适用于第一段固定SHA。所有门用普通uid、允许列表环境、显式HOME/WP与短TMPDIR；PG仅新建临时专用实例，缓存工具从当前未改pgtest源码重编译，禁止共享旧运行目录清理。阶段二原日志/tmp/hio-phase2；最终坐标和读数后续写回，不拿WIP作为独立PASS。
+
 # S-HUB-INGRESS-OVERFLOW-20261128 第一段上下文
 
 基线 main `3ee430cfc95f11b1543e060eb227d0e4793241aa`；交分支 `coder56solzzc/hub-ingress-overflow-20261128`。本段只新增带标签的本地测试、工具、方案与证据，不修改运行时代码，不部署。自动收信/K2 两分支冻结，K3 不开工。

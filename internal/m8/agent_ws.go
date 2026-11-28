@@ -172,6 +172,9 @@ func (h *Hub) disconnectAgentSession(keyID, sessionName, reason string) {
 	if c == nil || c.conn == nil {
 		return
 	}
+	if c.ingress != nil && c.ingress.eventCancel != nil {
+		c.ingress.eventCancel()
+	}
 	done := make(chan struct{})
 	h.backgroundWork("owned", func() {
 		func() {

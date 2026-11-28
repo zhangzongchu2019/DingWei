@@ -85,6 +85,12 @@ func (m *mentionMirror) observe(keyID, sessionName, raw string) {
 	if json.Unmarshal([]byte(raw), &ev) != nil || ev.DeliveryID == "" || ev.TurnID == "" || amrEventReplay(ev.Data) {
 		return
 	}
+	m.observeEvent(keyID, sessionName, ev)
+}
+func (m *mentionMirror) observeEvent(keyID, sessionName string, ev amrSessionEvent) {
+	if m == nil || m.hub == nil || m.hub.Identity == nil || ev.DeliveryID == "" || ev.TurnID == "" || amrEventReplay(ev.Data) {
+		return
+	}
 	src, ok := m.lookup(keyID, sessionName, ev.DeliveryID)
 	if !ok || !src.ok {
 		return

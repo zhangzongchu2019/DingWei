@@ -625,17 +625,24 @@ func (h *Hub) handleSessionEventEnvelopeContext(ctx context.Context, c *sessionC
 			sanitized = addHistoryCursor(sanitized, cursor, eventID)
 		}
 	}
-	h.publishSessionEvent(c.keyID, c.sessionName, sanitized)
-	h.convergeAdmissionUnknownAfterTurn(c.keyID, c.sessionName, sanitized)
-	if h.amr != nil {
-		// metricsAgentID is bound to this credential-authenticated connection.
-		// Freeze it at event ingress so the background AMR worker never has to
-		// resolve a possibly re-enrolled same-name endpoint later.
-		h.amr.ingestWithFR1Source(c.keyID, c.sessionName, c.metricsAgentID, c.fr1CredentialHash, sanitized)
-	}
-	// R-V2-0103：view 提及转来的那一轮，回合结束时把回复只读显示到发起页（不投递、不进 AMR）。
-	h.mentionMirror.observe(c.keyID, c.sessionName, sanitized)
+	h.finishCanonicalSessionEvent(c, sanitized)
 	return true
+}
+
+func (h *Hub) finishCanonicalSessionEvent(c *sessionClient, sanitized string) {
+	h.publishSessionEvent(c.keyID, c.sessionName, sanitized)
+	var event amrSessionEvent
+	if json.Unmarshal([]byte(sanitized), &event) != nil {
+		if h.amr != nil {
+			h.amr.ingestWithFR1Source(c.keyID, c.sessionName, c.metricsAgentID, c.fr1CredentialHash, sanitized)
+		}
+		return
+	}
+	h.convergeAdmissionUnknownAfterEvent(c.keyID, c.sessionName, event)
+	if h.amr != nil {
+		h.amr.ingestParsedWithFR1Source(c.keyID, c.sessionName, c.metricsAgentID, c.fr1CredentialHash, event)
+	}
+	h.mentionMirror.observeEvent(c.keyID, c.sessionName, event)
 }
 
 // A terminal event linked to the original delivery resolves the waiting period
@@ -646,6 +653,12 @@ func (h *Hub) convergeAdmissionUnknownAfterTurn(keyID, sessionName, raw string) 
 	}
 	var ev amrSessionEvent
 	if json.Unmarshal([]byte(raw), &ev) != nil || !amrTerminalEvent(ev) {
+		return
+	}
+	h.convergeAdmissionUnknownAfterEvent(keyID, sessionName, ev)
+}
+func (h *Hub) convergeAdmissionUnknownAfterEvent(keyID, sessionName string, ev amrSessionEvent) {
+	if h.Repo == nil || !amrTerminalEvent(ev) {
 		return
 	}
 	key := terminalKey(keyID, sessionName)

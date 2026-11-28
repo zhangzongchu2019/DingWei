@@ -367,6 +367,9 @@ func (p *amrProcessor) ingestWithFR1Source(keyID, sessionName, sourceAgentID, cr
 		p.transitionFailed("invalid_json")
 		return
 	}
+	p.ingestParsedWithFR1Source(keyID, sessionName, sourceAgentID, credential, ev)
+}
+func (p *amrProcessor) ingestParsedWithFR1Source(keyID, sessionName, sourceAgentID, credential string, ev amrSessionEvent) {
 	p.mu.Lock()
 	p.stats.eventsObserved++
 	if metaBool(ev.Data, "backfill") {

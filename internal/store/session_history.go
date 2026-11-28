@@ -50,6 +50,7 @@ type SessionHistory struct {
 
 const (
 	historyAppendBatchMax    = 32
+	historyAppendGroupMax    = 128
 	historyAppendBatchWindow = 2 * time.Millisecond
 )
 
@@ -61,6 +62,7 @@ type historyAppendRequest struct {
 	now                time.Time
 	recordBytes        int64
 	idempotent         bool
+	group              []*historyAppendRequest
 	result             chan historyAppendResult
 }
 
@@ -122,7 +124,7 @@ func OpenSessionHistory(path string) (*SessionHistory, error) {
 		_ = db.Close()
 		return nil, err
 	}
-	h := &SessionHistory{db: db, path: abs, pending: map[historyKey]pendingHistoryGap{}, pendingDeletes: map[historyDeleteKey]int64{}, appendQueue: make(chan *historyAppendRequest, historyAppendBatchMax), appendDone: make(chan struct{})}
+	h := &SessionHistory{db: db, path: abs, pending: map[historyKey]pendingHistoryGap{}, pendingDeletes: map[historyDeleteKey]int64{}, appendQueue: make(chan *historyAppendRequest, 32), appendDone: make(chan struct{})}
 	if err = h.migrate(context.Background()); err != nil {
 		_ = db.Close()
 		return nil, err
@@ -340,10 +342,139 @@ func (h *SessionHistory) append(ctx context.Context, owner, agent, session, even
 	}
 }
 
+// SessionHistoryAppend carries one already-authenticated history record. No DB
+// handle escapes the repository; callers retain per-connection identity/order.
+type SessionHistoryAppend struct {
+	Owner, Agent, Session, EventID, EventType string
+	Payload                                   []byte
+	Now                                       time.Time
+}
+type SessionHistoryAppendResult struct {
+	Cursor SessionHistoryCursor
+	Err    error
+}
+
+// AppendBatch enqueues the whole bounded group before awaiting results. This
+// lets one connection fill the existing ordered group-commit writer, instead of
+// paying its collection window once per event. Enqueue is not a durable ACK.
+func (h *SessionHistory) AppendBatch(ctx context.Context, rows []SessionHistoryAppend) []SessionHistoryAppendResult {
+	results := make([]SessionHistoryAppendResult, len(rows))
+	if len(rows) == 0 {
+		return results
+	}
+	total := 0
+	for _, r := range rows {
+		total += len(r.Payload)
+	}
+	if len(rows) > historyAppendGroupMax || total > 256<<10 {
+		for i := range results {
+			results[i].Err = errors.New("history batch bound exceeded")
+		}
+		return results
+	}
+	ctx, cancel := context.WithTimeout(ctx, SessionHistoryTxnLimit)
+	defer cancel()
+	requests := make([]*historyAppendRequest, len(rows))
+	for i, row := range rows {
+		if h == nil {
+			results[i].Err = errors.New("history store unavailable")
+			continue
+		}
+		if !h.enabled.Load() {
+			results[i].Err = ErrSessionHistoryDisabled
+			continue
+		}
+		if row.Owner == "" || row.Agent == "" || row.Session == "" {
+			results[i].Err = errors.New("history identity unavailable")
+			continue
+		}
+		key := historyKey{row.Owner, row.Agent, row.Session}
+		if !json.Valid(row.Payload) {
+			h.rememberGap(key, "persist_error", row.Now.UnixMilli())
+			results[i].Err = errors.New("history payload is not JSON")
+			continue
+		}
+		id := row.EventID
+		if id == "" {
+			id = randomHistoryID()
+		}
+		typ := row.EventType
+		if typ == "" {
+			typ = "unknown"
+		}
+		size := int64(len(row.Payload) + len(row.Owner) + len(row.Agent) + len(row.Session) + len(id) + len(typ) + 96)
+		if size > SessionHistoryEventMaxBytes {
+			h.rememberGap(key, "oversize", row.Now.UnixMilli())
+			results[i].Err = ErrSessionHistoryOversize
+			continue
+		}
+		requests[i] = &historyAppendRequest{ctx: ctx, key: key, eventID: id, eventType: typ, payload: append([]byte(nil), row.Payload...), now: row.Now.UTC(), recordBytes: size, result: make(chan historyAppendResult, 1)}
+	}
+	if h == nil {
+		return results
+	}
+	group := make([]*historyAppendRequest, 0, len(requests))
+	for _, request := range requests {
+		if request != nil {
+			group = append(group, request)
+		}
+	}
+	if len(group) > 0 {
+		h.appendMu.RLock()
+		var enqueueErr error
+		if h.appendClosed {
+			enqueueErr = errors.New("history store closed")
+		} else {
+			select {
+			case h.appendQueue <- &historyAppendRequest{group: group}:
+			case <-ctx.Done():
+				enqueueErr = ctx.Err()
+			}
+		}
+		h.appendMu.RUnlock()
+		if enqueueErr != nil {
+			for i, request := range requests {
+				if request != nil {
+					results[i].Err = enqueueErr
+					requests[i] = nil
+				}
+			}
+		}
+	}
+
+	for i, request := range requests {
+		if request == nil {
+			continue
+		}
+		select {
+		case r := <-request.result:
+			results[i] = SessionHistoryAppendResult{Cursor: r.cursor, Err: r.err}
+		case <-ctx.Done():
+			results[i].Err = ctx.Err()
+		}
+	}
+	return results
+}
+
 func (h *SessionHistory) runAppendWriter() {
 	defer close(h.appendDone)
-	for first := range h.appendQueue {
+	var pending *historyAppendRequest
+	for {
+		first := pending
+		pending = nil
+		if first == nil {
+			var ok bool
+			first, ok = <-h.appendQueue
+			if !ok {
+				return
+			}
+		}
+		if len(first.group) > 0 {
+			h.commitAppendBatch(first.group)
+			continue
+		}
 		batch := []*historyAppendRequest{first}
+		batchBytes := len(first.payload)
 		timer := time.NewTimer(historyAppendBatchWindow)
 	collect:
 		for len(batch) < historyAppendBatchMax {
@@ -352,7 +483,16 @@ func (h *SessionHistory) runAppendWriter() {
 				if !ok {
 					break collect
 				}
+				if len(request.group) > 0 {
+					pending = request
+					break collect
+				}
+				if batchBytes+len(request.payload) > 256<<10 {
+					pending = request
+					break collect
+				}
 				batch = append(batch, request)
+				batchBytes += len(request.payload)
 			case <-timer.C:
 				break collect
 			}
@@ -414,6 +554,17 @@ func (h *SessionHistory) appendBatchTx(batch []*historyAppendRequest) ([]Session
 	}
 	ctx, cancel := context.WithDeadline(context.Background(), deadline)
 	defer cancel()
+	// Deadline alone does not stop a replaced connection. Cancellation of a
+	// participant rolls this transaction back; fallback isolates live callers.
+	stops := make([]func() bool, 0, len(batch))
+	for _, request := range batch {
+		stops = append(stops, context.AfterFunc(request.ctx, cancel))
+	}
+	defer func() {
+		for _, stop := range stops {
+			stop()
+		}
+	}()
 	tx, err := h.db.BeginTx(ctx, nil)
 	if err != nil {
 		return nil, err
@@ -431,12 +582,15 @@ func (h *SessionHistory) appendBatchTx(batch []*historyAppendRequest) ([]Session
 		firstSeq   int64
 		bytes      int64
 		flushed    pendingHistoryGap
+		gapClosed  bool
 	}
 	states := make(map[historyKey]*keyState)
 	keys := make([]historyKey, 0)
 	cursors := make([]SessionHistoryCursor, len(batch))
 	agents := make(map[historyDeleteKey]struct{})
 	var totalBytes int64
+	var insertArgs []any
+	var insertValues []string
 	for i, request := range batch {
 		key := request.key
 		if request.idempotent {
@@ -470,17 +624,24 @@ func (h *SessionHistory) appendBatchTx(batch []*historyAppendRequest) ([]Session
 			return nil, enrichErr
 		}
 		seq := state.generation.next
-		if _, err = tx.ExecContext(ctx, `UPDATE session_history_gap SET before_seq=?,ended_at_ms=? WHERE owner_key=? AND agent_key_id=? AND session_name=? AND generation=? AND before_seq IS NULL AND after_seq<?`, seq, request.now.UnixMilli(), key.owner, key.agent, key.session, state.generation.value, seq); err != nil {
-			return nil, err
+		if !state.gapClosed {
+			if _, err = tx.ExecContext(ctx, `UPDATE session_history_gap SET before_seq=?,ended_at_ms=? WHERE owner_key=? AND agent_key_id=? AND session_name=? AND generation=? AND before_seq IS NULL AND after_seq<?`, seq, request.now.UnixMilli(), key.owner, key.agent, key.session, state.generation.value, seq); err != nil {
+				return nil, err
+			}
+			state.gapClosed = true
 		}
-		if _, err = tx.ExecContext(ctx, `INSERT INTO session_history_event(owner_key,agent_key_id,session_name,generation,seq,event_id,received_at_ms,event_type,payload_json,record_bytes) VALUES(?,?,?,?,?,?,?,?,?,?)`, key.owner, key.agent, key.session, state.generation.value, seq, request.eventID, request.now.UnixMilli(), request.eventType, payload, recordBytes); err != nil {
-			return nil, err
-		}
+		insertValues = append(insertValues, "(?,?,?,?,?,?,?,?,?,?)")
+		insertArgs = append(insertArgs, key.owner, key.agent, key.session, state.generation.value, seq, request.eventID, request.now.UnixMilli(), request.eventType, payload, recordBytes)
 		state.generation.next++
 		state.bytes += recordBytes
 		totalBytes += recordBytes
 		cursors[i] = SessionHistoryCursor{Generation: state.generation.value, Seq: seq}
 		agents[historyDeleteKey{key.owner, key.agent}] = struct{}{}
+	}
+	if len(insertValues) > 0 {
+		if _, err = tx.ExecContext(ctx, `INSERT INTO session_history_event(owner_key,agent_key_id,session_name,generation,seq,event_id,received_at_ms,event_type,payload_json,record_bytes) VALUES `+strings.Join(insertValues, ","), insertArgs...); err != nil {
+			return nil, err
+		}
 	}
 	for _, key := range keys {
 		state := states[key]

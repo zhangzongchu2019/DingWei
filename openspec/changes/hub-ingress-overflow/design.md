@@ -1,3 +1,15 @@
+# 第二段已定实现（覆盖下方候选值）
+
+组长已核eeaffb41并定A＋诊断。实际拓扑、128条/256KiB/2ms整组界与双向前缀屏障见context。store.AppendBatch、SessionHistoryAppend/Result对应HIO-003/007；不增加对外协议。大行/子scope回退原路径；不做B合并或丢最旧。
+
+第一段A候选32条经过实测仍会在夹ACK突发中断线；最终有效组128条，存储queue原32槽及入站2048不变。存储writer原普通Append批仍32条；显式组一次入队，不等待逐行进队凑批。事务以单次多VALUES参数化INSERT减少重复解析，同key待闭合gap只在该批首个新序号闭合，尾部配额/retained accounting与provenance仍在同事务。坏组沿原逐条隔离且尊重总取消预算。
+
+事件鉴权dispatcher独立于业务handler，保留From改写/子scope/握手及reserved元数据界。未知元数据保守原业务屏障；普通纯业务允许越过不依赖的显示等待。ACK等所有前置事件提交和回调，未来事件等该控制业务完成，防止前后穿透。回调次序仍publish→unknown→AMR→mention，共享解析对象仅只读传入；不改路由/去重语义。
+
+撤权/换代取消事件子ctx，保留原WS关闭流程；事务附加参与者取消，回调前查原连接，旧owner/agent/credential不从同名新席重查。队列责任到回调结束才归还，join等待Reader/dispatcher/存储/回调并归还全部预算。
+
+诊断不存payload/From/ID，snapshot在固定枚举桶上计算；首次overflow快照不可变，session_end另取结束时刻快照，cleanup归零不回写旧快照。字段极端饱和时逐级舍细项并明确标记，保留总数/原日志字段，非阻塞/限速沿原实现。来源单连接top1已覆盖真实入站，出站源Hub单列。
+
 # 第一段设计与定位
 
 ## 问题边界

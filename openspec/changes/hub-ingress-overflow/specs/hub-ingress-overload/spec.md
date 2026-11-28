@@ -21,18 +21,18 @@
 - **THEN** 各段样本数/耗时/条件可复跑，结论不将独立采样拼成精确生产时耗或丢弃授权
 
 ### Requirement: HIO-003 无损候选的顺序与硬界
-候选A SHALL 保留唯一Reader、固定worker、有界lane和总预算；真实批量提交后按原事件顺序发布和业务收口。跨lane只能重排已证明无因果依赖的工作，ACK确认仍须提交后，取消和换代不得泄漏预算或旧身份副作用。
+第二段实现A SHALL 保留唯一Reader、固定worker、有界lane和总预算；真实批量提交后按原事件顺序发布和业务收口。store.AppendBatch/SessionHistoryAppend/Result MUST 仅接受最多128条/256KiB整组，经同一有界writer一次入队并在提交后返回游标；大行与子scope保留原有序通路。跨lane只能重排已证明无因果依赖的工作，ACK确认仍须提交后，取消和换代不得泄漏预算或旧身份副作用。
 
 #### Scenario: HIO-S003 慢历史与可靠ACK
 - **WHEN** 未来实现对历史批提交施加阻塞/失败并在事件间穿插ACK与发信
 - **THEN** 业务有独立处理机会，ACK不提前确认，事件按序提交或明确gap，预算归还且无法接管的可靠责任明确过载
 
 ### Requirement: HIO-004 有损显示候选必须先保全语义
-候选B MUST 在关键事件可靠保全后才合并/丢弃显示副本；未知语义不得默认可丢，显示过载不应关闭可靠lane。持久前缺失 SHALL 有真实有界gap，现有cursor可补回与永久丢失必须区分；采用前须核准规格与View兼容。
+第二段 MUST 不实施方案B，不对canonical事件合并或丢最旧；超预算仍明确过载，不靠调大2048规避。任何未来有损显示 SHALL 另行核准规格和View兼容，并保全业务语义及可见gap，不从本段授权推定。
 
 #### Scenario: HIO-S004 显示缺口可见且业务完整
-- **WHEN** 未来批准B且显示lane满并夹有AMR文本/终态
-- **THEN** 可靠语义无缺失/重复，View补回已持久部分并明确不能补回的计数/区间或未知，不显示为完整历史
+- **WHEN** 本段方案A遇到显示突发并夹有AMR文本/终态
+- **THEN** 容量内可靠事件不缺不重，存储失败仍明确原history gap，超硬界明确过载而不静默丢弃
 
 ### Requirement: HIO-005 方案、实现和发布授权分段
 第一段 MUST 仅交测试/测量/方案/提案任务，保留T-05/T-06未完成；组长核过方案另派第二段前不得写修复实现。canonical rc0与strict SHALL 如实报告源码版本和已知红的性质，独立复核不由作者替代。
@@ -47,3 +47,28 @@ S-HUB-OVERFLOW-DIAG SHALL 在session_end按固定类型与认证来源记录有�
 #### Scenario: HIO-S006 伪造来源与满sink
 - **WHEN** 未来诊断收到伪造From、多来源/未知类型、计数饱和、sink阻塞或重连风暴
 - **THEN** 只按认证来源或unknown/other归桶，active/queued/reading守恒，细项有界且脱敏，Reader不等待日志，drop可观测
+
+### Requirement: HIO-007 批突发、持续过载和真实账本
+实现 MUST 在同源4096事件突发夹业务和ACK时保持连接、全业务送达、canonical零丢且FIFO。ACK SHALL 按真实ledger代际及事务提交后确认，重发同逻辑出站身份不得生成第二投递。持续超消费能力时允许原硬界过载，但必须给出所测负载、速率区间及session_end计数，不承诺无限吞吐。
+
+#### Scenario: HIO-S007 4096突发与ACK
+- **WHEN** 假helper高速发送4096条事件，在中间夹普通业务和真实ACK
+- **THEN** 全部业务和ACK完成、连接保持，历史逐页核4096个唯一ID和顺序，ACK未越过前置提交和回调
+
+#### Scenario: HIO-S008 持续过载
+- **WHEN** 同一测试环境分别施加低于和高于可持续消费能力的负载
+- **THEN** 低档保持，高档在原2048项或原字节界明确过载，实测速率、条件及固定计数原日志可核
+
+### Requirement: HIO-008 组提交保全回调、gap及代际
+实现 MUST 对组提交后的AMR、mention、unknown按原顺序处理且分别不缺不重；共享解析对象只读，不扩大身份权限。真实存储失败 SHALL 保留既有history gap且不伪造cursor、不关闭可靠业务。撤权/换代取消旧事件事务和回调责任，保持既有WS关闭码；所有阶段有固定worker、有界通道、取消与join。
+
+#### Scenario: HIO-S009 回调与失败
+- **WHEN** 分别注入完整/重复终态、历史批失败、旧连接取消或换代
+- **THEN** AMR和mention各只产生一份完整结果，unknown只收口一次且不改成账本成功；失败显gap，旧代不产生新副作用
+
+### Requirement: HIO-009 同源门与撤修证据
+交件 MUST 保留不少于四把有效撤修，分别去lane隔离、去组提交、越过ACK屏障、诊断泄露正文；baseline/restore过而mutant红在对应业务断言，编译失败不计有效。跑门前df，完整canonical、m8整包-count=3 -v、cmd/workpulse整包PGstrict且短TMPDIR、OpenSpec strict SHALL 留完整输出、UTC、源坐标、失败/跳过名。
+
+#### Scenario: HIO-S010 作者交审
+- **WHEN** 实现固定到待交commit
+- **THEN** 上述门与撤修逐项有真实读数和原始日志，保留首轮失败、不改门规则、不拿独立复核或部署当已完成
