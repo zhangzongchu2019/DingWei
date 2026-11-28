@@ -5,7 +5,9 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
+	"runtime"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/coder/websocket"
@@ -44,6 +46,8 @@ type sessionIngress struct {
 	eventDone           chan struct{}
 	eventNotify         chan struct{}
 	submitted, finished uint64
+	flushThrough        atomic.Uint64
+	flushNotify         chan struct{}
 	pendingBusiness     *sessionFrame
 	activeFrame         sessionFrame
 	eventActive         int
@@ -75,7 +79,7 @@ type sessionIngress struct {
 // a database, viewer, outbound write, or a logging sink. Limits include the
 // current business item, not just buffered channel entries.
 func (h *Hub) startSessionIngress(ctx context.Context, cancel context.CancelFunc, c *sessionClient) *sessionIngress {
-	q := &sessionIngress{h: h, c: c, frames: make(chan sessionFrame, sessionIngressItems), done: make(chan struct{}), cancel: cancel, events: make(chan sessionFrame, sessionIngressItems), eventJobs: make(chan sessionEventJob, sessionIngressItems), eventDone: make(chan struct{}), eventNotify: make(chan struct{}, 1), ready: make(chan struct{}), dispatchDone: make(chan struct{}), businessNotify: make(chan struct{}, 1)}
+	q := &sessionIngress{h: h, c: c, frames: make(chan sessionFrame, sessionIngressItems), done: make(chan struct{}), cancel: cancel, events: make(chan sessionFrame, sessionIngressItems), eventJobs: make(chan sessionEventJob, sessionIngressItems), eventDone: make(chan struct{}), eventNotify: make(chan struct{}, 1), flushNotify: make(chan struct{}, 1), ready: make(chan struct{}), dispatchDone: make(chan struct{}), businessNotify: make(chan struct{}, 1)}
 	eventCtx, eventCancel := context.WithCancel(ctx)
 	q.eventCancel = eventCancel
 	c.ingress = q // Publish once before the Reader can emit diagnostics.
@@ -182,6 +186,12 @@ func (h *Hub) startSessionIngress(ctx context.Context, cancel context.CancelFunc
 			}
 			select {
 			case lane <- f:
+				// A bounded protocol-read quantum gives runnable commit and
+				// callback workers a scheduling opportunity. No DB/business
+				// wait, sleep, extra queue allowance or payload loss.
+				if ordinal%32 == 0 {
+					runtime.Gosched()
+				}
 			default:
 				q.finishFrame(f, true)
 				q.overflow()
@@ -273,6 +283,11 @@ func (q *sessionIngress) chooseFrame(ctx context.Context) (sessionFrame, error) 
 	}
 	f := *q.pendingBusiness
 	if f.barrier {
+		q.flushThrough.Store(f.eventPrefix)
+		select {
+		case q.flushNotify <- struct{}{}:
+		default:
+		}
 		if err := q.waitUntil(ctx, f.eventPrefix); err != nil {
 			return sessionFrame{}, err
 		}

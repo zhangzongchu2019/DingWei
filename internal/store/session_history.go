@@ -50,7 +50,7 @@ type SessionHistory struct {
 
 const (
 	historyAppendBatchMax    = 32
-	historyAppendGroupMax    = 128
+	historyAppendGroupMax    = 256
 	historyAppendBatchWindow = 2 * time.Millisecond
 )
 
@@ -589,8 +589,7 @@ func (h *SessionHistory) appendBatchTx(batch []*historyAppendRequest) ([]Session
 	cursors := make([]SessionHistoryCursor, len(batch))
 	agents := make(map[historyDeleteKey]struct{})
 	var totalBytes int64
-	var insertArgs []any
-	var insertValues []string
+	var insertRows [][]any
 	for i, request := range batch {
 		key := request.key
 		if request.idempotent {
@@ -630,16 +629,28 @@ func (h *SessionHistory) appendBatchTx(batch []*historyAppendRequest) ([]Session
 			}
 			state.gapClosed = true
 		}
-		insertValues = append(insertValues, "(?,?,?,?,?,?,?,?,?,?)")
-		insertArgs = append(insertArgs, key.owner, key.agent, key.session, state.generation.value, seq, request.eventID, request.now.UnixMilli(), request.eventType, payload, recordBytes)
+		insertRows = append(insertRows, []any{key.owner, key.agent, key.session, state.generation.value, seq, request.eventID, request.now.UnixMilli(), request.eventType, payload, recordBytes})
 		state.generation.next++
 		state.bytes += recordBytes
 		totalBytes += recordBytes
 		cursors[i] = SessionHistoryCursor{Generation: state.generation.value, Seq: seq}
 		agents[historyDeleteKey{key.owner, key.agent}] = struct{}{}
 	}
-	if len(insertValues) > 0 {
-		if _, err = tx.ExecContext(ctx, `INSERT INTO session_history_event(owner_key,agent_key_id,session_name,generation,seq,event_id,received_at_ms,event_type,payload_json,record_bytes) VALUES `+strings.Join(insertValues, ","), insertArgs...); err != nil {
+	// Bound SQL parameter binding work independently of the transaction size.
+	// modernc scans all arguments for each placeholder; small INSERT statements
+	// avoid quadratic work while every chunk still shares this one transaction.
+	for start := 0; start < len(insertRows); start += 16 {
+		end := start + 16
+		if end > len(insertRows) {
+			end = len(insertRows)
+		}
+		args := make([]any, 0, (end-start)*10)
+		values := make([]string, 0, end-start)
+		for _, row := range insertRows[start:end] {
+			args = append(args, row...)
+			values = append(values, "(?,?,?,?,?,?,?,?,?,?)")
+		}
+		if _, err = tx.ExecContext(ctx, `INSERT INTO session_history_event(owner_key,agent_key_id,session_name,generation,seq,event_id,received_at_ms,event_type,payload_json,record_bytes) VALUES `+strings.Join(values, ","), args...); err != nil {
 			return nil, err
 		}
 	}

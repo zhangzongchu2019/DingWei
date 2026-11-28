@@ -613,7 +613,10 @@ func (h *Hub) handleSessionEventEnvelopeContext(ctx context.Context, c *sessionC
 		if eventID == "" {
 			eventID = randomHex(16)
 		}
-		cursor, err := h.SessionHistory.Append(context.Background(), owner, agent, c.sessionName, eventID, metaString(env.Meta, "type"), []byte(sanitized), h.now())
+		if h.sessionEventBeforeStore != nil {
+			h.sessionEventBeforeStore(ctx)
+		}
+		cursor, err := h.SessionHistory.Append(ctx, owner, agent, c.sessionName, eventID, metaString(env.Meta, "type"), []byte(sanitized), h.now())
 		if err != nil {
 			reason := "persist_error"
 			if errors.Is(err, store.ErrSessionHistoryOversize) {
@@ -625,7 +628,9 @@ func (h *Hub) handleSessionEventEnvelopeContext(ctx context.Context, c *sessionC
 			sanitized = addHistoryCursor(sanitized, cursor, eventID)
 		}
 	}
-	h.finishCanonicalSessionEvent(c, sanitized)
+	if ctx.Err() == nil {
+		h.finishCanonicalSessionEvent(c, sanitized)
+	}
 	return true
 }
 

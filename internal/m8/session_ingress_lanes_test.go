@@ -74,7 +74,14 @@ func laneHistoryCount(t *testing.T, h *store.SessionHistory, c *sessionClient, w
 	}
 }
 
-func TestHIO4096EventsBusinessAndACKStayConnected(t *testing.T) {
+func TestHIO4096EventsBusinessAndACKStayConnected(t *testing.T) { laneBurst(t, 0) }
+
+// This explicit-rate characterization supplements the original unpaced gate.
+// It does not replace that gate or change its pass/fail criterion.
+func TestHIO4096Paced5000EventsBusinessAndACKStayConnected(t *testing.T) { laneBurst(t, 5000) }
+
+func laneBurst(t *testing.T, offered int) {
+	t.Helper()
 	var history *store.SessionHistory
 	f := newACKV2FixtureWithKindHook(t, true, "", false, func(e *agentEnv) { history = laneHistory(t, e) })
 	codes, _ := f.svc.Store.ListAgentGroups(f.ctx, f.agID)
@@ -124,6 +131,11 @@ func TestHIO4096EventsBusinessAndACKStayConnected(t *testing.T) {
 	start := time.Now()
 	want := 0
 	for i := 0; i < 4096; i++ {
+		if offered > 0 {
+			if delay := time.Until(start.Add(time.Duration(i) * time.Second / time.Duration(offered))); delay > 0 {
+				time.Sleep(delay)
+			}
+		}
 		send(laneEvent(i))
 		if i == 1000 || i == 2000 || i == 3000 {
 			send(model.Envelope{ID: fmt.Sprintf("hio-business-%d", want), From: "opus50ts#enrolled", To: sessionAddress("lanesink", AgentKeyID("zzc")), Body: "synthetic business"})
@@ -165,7 +177,7 @@ func TestHIO4096EventsBusinessAndACKStayConnected(t *testing.T) {
 	if row := f.record(); row.State != "delivered" {
 		t.Fatal("ACK confirmation ahead of real ledger", row.State)
 	}
-	t.Logf("HIO-S001 events=4096 business=%d ACK_generation=1 canonical_unique_ordered=4096 queue_limit=%d elapsed=%s", want, sessionIngressItems, time.Since(start))
+	t.Logf("HIO-S001 events=4096 business=%d ACK_generation=1 canonical_unique_ordered=4096 queue_limit=%d offered_rate=%d elapsed=%s", want, sessionIngressItems, offered, time.Since(start))
 }
 
 type laneACKRepo struct {
@@ -337,4 +349,89 @@ func TestHIOEventBatchFailureKeepsBusinessAndGap(t *testing.T) {
 	if row := f.record(); row.State != "delivered" {
 		t.Fatal("failed history disabled reliable business ledger")
 	}
+}
+
+func TestHIOCompletionBroadcastWakesAllCausalWaiters(t *testing.T) {
+	q := &sessionIngress{eventNotify: make(chan struct{}, 1)}
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+	defer cancel()
+	ready := make(chan struct{}, 16)
+	done := make(chan error, 16)
+	for i := 0; i < 16; i++ {
+		go func() { ready <- struct{}{}; done <- q.waitUntil(ctx, 1) }()
+	}
+	for i := 0; i < 16; i++ {
+		<-ready
+	}
+	time.Sleep(10 * time.Millisecond)
+	q.eventFinished(1)
+	for i := 0; i < 16; i++ {
+		select {
+		case err := <-done:
+			if err != nil {
+				t.Fatal("causal waiter remained blocked after committed prefix", err)
+			}
+		case <-time.After(500 * time.Millisecond):
+			t.Fatal("ACK and event waiters did not all observe completion")
+		}
+	}
+}
+
+// The history gate is on the same pre-append boundary in both scalar and
+// grouped handlers, so removing lane separation exercises the same slow sink.
+func TestHIOBusinessContinuesWhileCanonicalCommitBlocked(t *testing.T) {
+	entered, release := make(chan struct{}), make(chan struct{})
+	var releaseOnce, enterOnce sync.Once
+	defer releaseOnce.Do(func() { close(release) })
+	f := newACKV2FixtureWithKindHook(t, true, "", false, func(e *agentEnv) {
+		laneHistory(t, e)
+		e.hub.sessionEventBeforeStore = func(ctx context.Context) {
+			enterOnce.Do(func() { close(entered) })
+			select {
+			case <-release:
+			case <-ctx.Done():
+			}
+		}
+	})
+	groups, _ := f.svc.Store.ListAgentGroups(f.ctx, f.agID)
+	sinkCred := f.enrollInGroup("hio-stall-target", "StallSink", groups[0])
+	sink, _, _ := f.dial(sinkCred, "")
+	if sink == nil {
+		t.Fatal("sink absent")
+	}
+	defer sink.CloseNow()
+	delivered := make(chan struct{}, 1)
+	go func() {
+		for {
+			_, raw, err := sink.Read(f.ctx)
+			if err != nil {
+				return
+			}
+			var env model.Envelope
+			if json.Unmarshal(raw, &env) == nil && env.ID == "business-during-history-stall" {
+				delivered <- struct{}{}
+				return
+			}
+		}
+	}()
+	raw, _ := json.Marshal(laneEvent(0))
+	if err := f.conn.Write(f.ctx, websocket.MessageText, raw); err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case <-entered:
+	case <-time.After(time.Second):
+		t.Fatal("history gate not entered")
+	}
+	raw, _ = json.Marshal(model.Envelope{ID: "business-during-history-stall", From: "opus50ts#enrolled", To: sessionAddress("stallsink", AgentKeyID("zzc")), Body: "synthetic business"})
+	if err := f.conn.Write(f.ctx, websocket.MessageText, raw); err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case <-delivered:
+	case <-time.After(300 * time.Millisecond):
+		t.Fatal("HIO separated business lane stalled behind canonical history commit")
+	}
+	releaseOnce.Do(func() { close(release) })
+	laneWaitEmpty(t, f.client)
 }

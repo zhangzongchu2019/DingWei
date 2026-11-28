@@ -10,7 +10,7 @@ import (
 	"github.com/zhangzongchu2019/dingwei/internal/store"
 )
 
-const sessionEventBatchItems = 128
+const sessionEventBatchItems = 256
 const sessionEventBatchBytes = 256 << 10
 const sessionEventBatchWindow = 2 * time.Millisecond
 
@@ -113,16 +113,17 @@ func (q *sessionIngress) eventFinished(number uint64) {
 	if number > q.finished {
 		q.finished = number
 	}
-	q.mu.Unlock()
-	select {
-	case q.eventNotify <- struct{}{}:
-	default:
+	if q.eventNotify != nil {
+		close(q.eventNotify)
 	}
+	q.eventNotify = make(chan struct{})
+	q.mu.Unlock()
 }
 func (q *sessionIngress) waitUntil(ctx context.Context, target uint64) error {
 	for {
 		q.mu.Lock()
 		done := q.finished >= target
+		notify := q.eventNotify
 		q.mu.Unlock()
 		if ctx.Err() != nil {
 			return q.readError(ctx.Err())
@@ -133,7 +134,7 @@ func (q *sessionIngress) waitUntil(ctx context.Context, target uint64) error {
 		select {
 		case <-ctx.Done():
 			return q.readError(ctx.Err())
-		case <-q.eventNotify:
+		case <-notify:
 		}
 	}
 }
@@ -152,7 +153,9 @@ func (q *sessionIngress) runEvents(ctx context.Context) {
 			for _, job := range prepared.jobs {
 				q.eventStopped()
 				q.finishFrame(job.frame, !current || ctx.Err() != nil)
-				q.eventFinished(job.number)
+			}
+			if len(prepared.jobs) > 0 {
+				q.eventFinished(prepared.jobs[len(prepared.jobs)-1].number)
 			}
 		}
 	}) {
@@ -183,6 +186,11 @@ func (q *sessionIngress) runEvents(ctx context.Context) {
 		timer := time.NewTimer(sessionEventBatchWindow)
 	collect:
 		for len(batch) < sessionEventBatchItems && size < sessionEventBatchBytes {
+			// An ACK/control fence needs this prefix now. Its last partial
+			// group must not wait for future events that depend on the fence.
+			if batch[len(batch)-1].number == q.flushThrough.Load() {
+				break collect
+			}
 			select {
 			case <-ctx.Done():
 				break collect
@@ -197,6 +205,8 @@ func (q *sessionIngress) runEvents(ctx context.Context) {
 				}
 				batch = append(batch, job)
 				size += len(job.env.Body)
+			case <-q.flushNotify:
+				continue collect
 			case <-timer.C:
 				break collect
 			}

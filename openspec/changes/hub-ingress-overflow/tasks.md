@@ -23,3 +23,5 @@
 2026-11-28 coder56solzzc.zzc；固定测试源894053a7deaed4d29c3a49927cefc6193334927c，报告承载commit由交件回执给出。完成：T-04，canonical06:19:19Z～06:28:59Z rc0，helper双profile各1368/1368、Python27＋shell2；最终strict71/0。原日志、失败历史、SHA256SUMS、Git对象/新增范围核验入口见docs/reviews/hub-ingress-overflow-20261128；HIO-S001仍是预期业务红，未计修复通过。阻塞：无第一段技术阻塞；方案待组长核定，第二段没有实现授权。下一步：交精确tip/tree/ls-remote，等待方案结论；不动两条冻结分支、不开K3、不部署。
 
 2026-11-28 coder56solzzc.zzc；第二段明确授权，续在eeaffb41后追加，不改写第一段。完成：方案A运行时原型，4096夹3业务/ACK及完整历史已绿；真实ledger屏障、失败gap、AMR/mention/unknown初格通过，探索失败如实保留/tmp/hio-phase2。阻塞：整跑/撤修/持续过载及最终证据未齐，不宣称交件。下一步：完成T-07～12，禁止helper/协议/VERSION/生产动作；两个旧候选分支继续冻结。
+
+2026-11-28T07:22Z coder56solzzc.zzc；本地f779后WIP。完成：非突发HIO定向count3与并发race（旧WIP源）rc0；修复多等待者广播、控制前缀flush、分块SQL。阻塞：无节流4096测试重复轮仍失败；canonical首轮rc0但源码中途变化，不计最终同源门；cmd整门缺显式Python而红，待最终源补配重跑；m8整跑保留突发失败。撤修首轮受源码实验交叠编译失败，为无效刀，不计数。下一步：冻结产品源、完成至少四刀和同源整门；保留失败，不交不实绿单。

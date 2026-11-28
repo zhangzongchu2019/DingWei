@@ -37,7 +37,7 @@ func BenchmarkHistoryBatchIngress(b *testing.B) {
 func TestSessionHistoryExplicitBatchCommitsTogetherInOrder(t *testing.T) {
 	h := newHistoryTest(t)
 	ctx := context.Background()
-	rows := make([]SessionHistoryAppend, 128)
+	rows := make([]SessionHistoryAppend, historyAppendGroupMax)
 	for i := range rows {
 		rows[i] = SessionHistoryAppend{Owner: "owner", Agent: "agent", Session: "seat", EventID: fmt.Sprintf("group-%d", i), EventType: "session_event", Payload: []byte(`{"kind":"assistant_text","text":"original"}`), Now: time.Now()}
 	}
@@ -53,7 +53,7 @@ func TestSessionHistoryExplicitBatchCommitsTogetherInOrder(t *testing.T) {
 	}
 	rows[0].Payload[0] = 'x'
 	page, err := h.Page(ctx, "owner", "agent", "seat", "", nil)
-	if err != nil || page.HighWater != 128 || len(page.Gaps) != 0 {
+	if err != nil || page.HighWater != int64(historyAppendGroupMax) || len(page.Gaps) != 0 {
 		t.Fatal("batch lost durable prefix", err, page.HighWater)
 	}
 	assertHistoryAccounting(t, h)
