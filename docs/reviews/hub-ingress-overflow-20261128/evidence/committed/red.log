@@ -1,0 +1,11 @@
+=== RUN   TestIngressEventBurstPreservesBusiness
+2026/11/28 06:18:27 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/28 06:18:27 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/28 06:18:27 session handshake timing key_id=u_zzc session=probesink total=2ms register=0s accept=0s conn_seq=1ms onboard=1ms register_lock=0s
+2026/11/28 06:18:27 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    ingress_overflow_probe_test.go:210: OVERFLOW_RESULT {"events_sent":2075,"wire_bytes":889208,"burst_ms":56.274,"business_written":true,"business_delivered":false,"overflow":true,"connection_ended":true,"session_end":{"conn_seq":1,"event":"session_end","last_worker_type":"session_event","limit":"connection_items","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":876821,"queue_items":2047,"queue_peak_bytes":877248,"queue_peak_items":2048,"reader_age_ms":2,"reader_frame_bytes":429,"reader_frame_type":"text","reason":"business_queue_overflow","session":"opus50ts","utc":"2026-11-28T06:18:27.46317329Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":79,"write_budget_ms":5000,"write_bytes":4293},"overflow_row":{"conn_seq":1,"event":"session_ingress_overflow","last_worker_type":"session_event","limit":"connection_items","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":877248,"queue_items":2048,"queue_peak_bytes":877248,"queue_peak_items":2048,"reader_age_ms":0,"reader_frame_bytes":429,"reader_frame_type":"text","reason":"business_queue_overflow","session":"opus50ts","utc":"2026-11-28T06:18:27.460482803Z","waiting_writers":0,"worker_age_ms":0,"write_age_ms":76,"write_budget_ms":5000,"write_bytes":4293}}
+    ingress_overflow_probe_test.go:215: HIO-S001: session_event burst disconnected business channel or prevented delivery (delivered=false overflow=true ended=true)
+--- FAIL: TestIngressEventBurstPreservesBusiness (0.34s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.352s
+FAIL

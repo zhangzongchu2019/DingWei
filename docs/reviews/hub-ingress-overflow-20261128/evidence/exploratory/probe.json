@@ -1,0 +1,25 @@
+{
+  "cmd": [
+    "go",
+    "test",
+    "-tags=ingress_overflow_probe",
+    "./internal/m8",
+    "-run",
+    "^TestIngress(OverflowBaseline|PathMeasurements)$",
+    "-count=1",
+    "-v",
+    "-timeout=90s"
+  ],
+  "cwd": "/tmp/wt-coder-hub-ingress-overflow-20261128",
+  "uid": 1001,
+  "start": "2026-11-28T06:14:13.392108+00:00",
+  "isolation": {
+    "HOME": "/tmp/hio-run-zzquu_l7",
+    "WP_DB_PATH": "/tmp/hio-run-zzquu_l7/main.db",
+    "WP_ADDR": "127.0.0.1:0",
+    "WP_INTERNAL_ADDR": "127.0.0.1:0"
+  },
+  "inherited_SH_DINGWEI": false,
+  "rc": 1,
+  "end": "2026-11-28T06:14:21.620943+00:00"
+}

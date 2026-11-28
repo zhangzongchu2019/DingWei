@@ -1,0 +1,21 @@
+=== RUN   TestIngressOverflowBaseline
+2026/11/28 06:15:13 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/28 06:15:13 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/28 06:15:13 session handshake timing key_id=u_zzc session=probesink total=2ms register=0s accept=0s conn_seq=0s onboard=1ms register_lock=0s
+2026/11/28 06:15:13 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+    ingress_overflow_probe_test.go:171: OVERFLOW_RESULT {"events_sent":2073,"wire_bytes":888353,"burst_ms":45.019,"business_written":true,"business_delivered":false,"overflow":true,"connection_ended":true,"session_end":null,"overflow_row":{"conn_seq":1,"event":"session_ingress_overflow","last_worker_type":"session_event","limit":"connection_items","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":877245,"queue_items":2048,"queue_peak_bytes":877245,"queue_peak_items":2048,"reader_age_ms":0,"reader_frame_bytes":429,"reader_frame_type":"text","reason":"business_queue_overflow","session":"opus50ts","utc":"2026-11-28T06:15:13.920833372Z","waiting_writers":0,"worker_age_ms":0,"write_age_ms":64,"write_budget_ms":5000,"write_bytes":4293}}
+--- PASS: TestIngressOverflowBaseline (0.28s)
+=== RUN   TestIngressPathMeasurements
+2026/11/28 06:15:14 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/28 06:15:14 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+    ingress_overflow_probe_test.go:218: PATH_MEASURE name=full_handler_history_false n=256 total_ms=1.980 mean_us=7.736 p50_us=6.939 p95_us=10.190 max_us=30.157 events_per_second=129264.0
+    ingress_overflow_probe_test.go:218: PATH_MEASURE name=full_handler_history_true n=256 total_ms=657.727 mean_us=2569.248 p50_us=2467.549 p95_us=2608.105 max_us=12552.184 events_per_second=389.2
+    ingress_overflow_probe_test.go:248: PATH_MEASURE name=sanitize n=256 total_ms=0.725 mean_us=2.835 p50_us=2.340 p95_us=4.000 max_us=27.687 events_per_second=352704.0
+    ingress_overflow_probe_test.go:248: PATH_MEASURE name=history_append n=256 total_ms=645.902 mean_us=2523.055 p50_us=2423.974 p95_us=2548.061 max_us=10158.747 events_per_second=396.3
+    ingress_overflow_probe_test.go:248: PATH_MEASURE name=publish_no_subscribers n=256 total_ms=0.066 mean_us=0.258 p50_us=0.210 p95_us=0.309 max_us=4.319 events_per_second=3873857.5
+    ingress_overflow_probe_test.go:248: PATH_MEASURE name=publish_full_subscriber n=256 total_ms=0.100 mean_us=0.393 p50_us=0.300 p95_us=0.431 max_us=8.820 events_per_second=2543694.9
+    ingress_overflow_probe_test.go:273: Append bypassed controlled DB lock database is locked (5) (SQLITE_BUSY)
+--- FAIL: TestIngressPathMeasurements (1.63s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	1.921s
+FAIL

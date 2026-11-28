@@ -1,0 +1,4 @@
+# github.com/zhangzongchu2019/dingwei/internal/m8 [github.com/zhangzongchu2019/dingwei/internal/m8.test]
+internal/m8/ingress_overflow_probe_test.go:76:65: codes[0].Code undefined (type string has no field or method Code)
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8 [build failed]
+FAIL

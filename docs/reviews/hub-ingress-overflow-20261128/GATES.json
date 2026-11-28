@@ -1,0 +1,135 @@
+{
+  "canonical": {
+    "mode": "canonical",
+    "command": [
+      "sh",
+      "scripts/run-build-tests.sh"
+    ],
+    "cwd": "/tmp/wt-coder-hub-ingress-overflow-20261128",
+    "uid": 1001,
+    "start": "2026-11-28T06:19:19.394710+00:00",
+    "source": "894053a7deaed4d29c3a49927cefc6193334927c",
+    "dirty": false,
+    "isolation": {
+      "HOME": "/tmp/hio-home-pee3b5fx",
+      "WP_DB_PATH": "/tmp/hio-home-pee3b5fx/main.db",
+      "WP_ADDR": "127.0.0.1:0",
+      "WP_INTERNAL_ADDR": "127.0.0.1:0"
+    },
+    "environment_policy": "allowlist; no SH_/DINGWEI_/DW_/production credentials",
+    "probe_sha256": "d56ec0ad40aee10099f2e66f073417cefa556867aea4f3be8dddb37c2b70b9c9",
+    "rc": 0,
+    "end": "2026-11-28T06:28:59.686999+00:00"
+  },
+  "measure": {
+    "mode": "measure",
+    "command": [
+      "go",
+      "test",
+      "-tags=ingress_overflow_probe",
+      "./internal/m8",
+      "-count=1",
+      "-v",
+      "-timeout=90s",
+      "-run",
+      "^TestIngress(OverflowBaseline|PathMeasurements)$"
+    ],
+    "cwd": "/tmp/wt-coder-hub-ingress-overflow-20261128",
+    "uid": 1001,
+    "start": "2026-11-28T06:19:20.553379+00:00",
+    "source": "894053a7deaed4d29c3a49927cefc6193334927c",
+    "dirty": true,
+    "isolation": {
+      "HOME": "/tmp/hio-home-4w8zhi1z",
+      "WP_DB_PATH": "/tmp/hio-home-4w8zhi1z/main.db",
+      "WP_ADDR": "127.0.0.1:0",
+      "WP_INTERNAL_ADDR": "127.0.0.1:0"
+    },
+    "environment_policy": "allowlist; no SH_/DINGWEI_/DW_/production credentials",
+    "probe_sha256": "d56ec0ad40aee10099f2e66f073417cefa556867aea4f3be8dddb37c2b70b9c9",
+    "rc": 0,
+    "end": "2026-11-28T06:19:36.334403+00:00"
+  },
+  "red": {
+    "mode": "red",
+    "command": [
+      "go",
+      "test",
+      "-tags=ingress_overflow_probe",
+      "./internal/m8",
+      "-count=1",
+      "-v",
+      "-timeout=90s",
+      "-run",
+      "^TestIngressEventBurstPreservesBusiness$"
+    ],
+    "cwd": "/tmp/wt-coder-hub-ingress-overflow-20261128",
+    "uid": 1001,
+    "start": "2026-11-28T06:19:46.060011+00:00",
+    "source": "894053a7deaed4d29c3a49927cefc6193334927c",
+    "dirty": false,
+    "isolation": {
+      "HOME": "/tmp/hio-home-sewe8lzq",
+      "WP_DB_PATH": "/tmp/hio-home-sewe8lzq/main.db",
+      "WP_ADDR": "127.0.0.1:0",
+      "WP_INTERNAL_ADDR": "127.0.0.1:0"
+    },
+    "environment_policy": "allowlist; no SH_/DINGWEI_/DW_/production credentials",
+    "probe_sha256": "d56ec0ad40aee10099f2e66f073417cefa556867aea4f3be8dddb37c2b70b9c9",
+    "rc": 1,
+    "end": "2026-11-28T06:19:47.903057+00:00"
+  },
+  "controls": {
+    "mode": "controls",
+    "command": [
+      "go",
+      "test",
+      "-tags=ingress_overflow_probe",
+      "./internal/m8",
+      "-count=1",
+      "-v",
+      "-timeout=90s",
+      "-run",
+      "^TestSessionIngress(QueueBudgetAndRelease|OverflowClosesWithoutBlockingOrAck)$"
+    ],
+    "cwd": "/tmp/wt-coder-hub-ingress-overflow-20261128",
+    "uid": 1001,
+    "start": "2026-11-28T06:19:46.060011+00:00",
+    "source": "894053a7deaed4d29c3a49927cefc6193334927c",
+    "dirty": false,
+    "isolation": {
+      "HOME": "/tmp/hio-home-8_0yw0kh",
+      "WP_DB_PATH": "/tmp/hio-home-8_0yw0kh/main.db",
+      "WP_ADDR": "127.0.0.1:0",
+      "WP_INTERNAL_ADDR": "127.0.0.1:0"
+    },
+    "environment_policy": "allowlist; no SH_/DINGWEI_/DW_/production credentials",
+    "probe_sha256": "d56ec0ad40aee10099f2e66f073417cefa556867aea4f3be8dddb37c2b70b9c9",
+    "rc": 0,
+    "end": "2026-11-28T06:19:48.048368+00:00"
+  },
+  "strict": {
+    "mode": "strict",
+    "command": [
+      "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+      "validate",
+      "--all",
+      "--strict"
+    ],
+    "cwd": "/tmp/wt-coder-hub-ingress-overflow-20261128",
+    "uid": 1001,
+    "start": "2026-11-28T06:28:47.200985+00:00",
+    "source": "894053a7deaed4d29c3a49927cefc6193334927c",
+    "dirty": true,
+    "isolation": {
+      "HOME": "/tmp/hio-home-dks09mxp",
+      "WP_DB_PATH": "/tmp/hio-home-dks09mxp/main.db",
+      "WP_ADDR": "127.0.0.1:0",
+      "WP_INTERNAL_ADDR": "127.0.0.1:0"
+    },
+    "environment_policy": "allowlist; no SH_/DINGWEI_/DW_/production credentials",
+    "probe_sha256": "d56ec0ad40aee10099f2e66f073417cefa556867aea4f3be8dddb37c2b70b9c9",
+    "rc": 0,
+    "end": "2026-11-28T06:28:47.724532+00:00"
+  }
+}
