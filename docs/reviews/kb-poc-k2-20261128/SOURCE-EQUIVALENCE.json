@@ -1,0 +1,13 @@
+{
+  "canonical_start_source": "2af3278a4445e3d63a8e36dec07a12fdb1b5d81d",
+  "final_product_source": "f75a215c2a880f12c625f4656f4ecf85fcb598aa",
+  "changed_paths": [
+    "internal/kbpoc/provider.go",
+    "internal/kbpoc/provider_test.go",
+    "tools/kb-poc/README-K2.md",
+    "tools/kb-poc/test-k2-mutations.py"
+  ],
+  "canonical_existing_code_equal": true,
+  "verification": "git diff canonical_start final_product仅列出新增K2实现/测试与PoC工具，不在canonical执行闭包；最终三静态门另核新源",
+  "utc": "2026-11-28T05:55:00.813456+00:00"
+}

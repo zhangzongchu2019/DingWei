@@ -1,0 +1,50 @@
+{
+  "commit": "f75a215c2a880f12c625f4656f4ecf85fcb598aa",
+  "files": [
+    {
+      "path": "internal/kbpoc/provider.go",
+      "sha256": "c263c6376fd4637849d752fc60339b705554265da72ff70708629ac031d57092",
+      "blob": "4ab95372f6a6412002a4ee6c7630a5853407d6c5"
+    },
+    {
+      "path": "internal/kbpoc/audit_datad.go",
+      "sha256": "e15ade83d9955e5e367086677e12338b7ba76c4efd825df00a4ecccfbf16aaa3",
+      "blob": "2dcca49b3e006516afe7ec04601f00e0ea62f4cc"
+    },
+    {
+      "path": "internal/kbpoc/sandbox_policy.go",
+      "sha256": "432bf53ece899298f8507495ccde5195b6d0bb32cbf6e4012e00e2ab2a12c185",
+      "blob": "90fff4b74b4efd011132737ecdc9eeb5add77f5b"
+    },
+    {
+      "path": "internal/kbpoc/provider_test.go",
+      "sha256": "174145574d7b7019a2016b265702facd011c5db45fa784884610986de73eaeb8",
+      "blob": "fb99c510c32741d2b6d75254bf3647c31451b950"
+    },
+    {
+      "path": "internal/kbpoc/provider_pg_test.go",
+      "sha256": "16bec53f22480261937facaada8340427e69be05ed69e8d1c4c467b2f8ab25b8",
+      "blob": "b3154f65856815560277414b0f880ed909e5702e"
+    },
+    {
+      "path": "tools/kb-poc/run-k2-pg.py",
+      "sha256": "71385c262d6bf9c94178825fa529b9e1a97f71f70fe201d7cc292e2e8d2353d2",
+      "blob": "fdef77b6c6f9ff926b9c4c69a1b081dd731436c8"
+    },
+    {
+      "path": "tools/kb-poc/k2pgfixture/setup_test.go",
+      "sha256": "1ee56fcbbdc170b74615758bb5d040e59d19e4245aabdb646544f2a4e790994f",
+      "blob": "8ab89fbedb7e03be94cad74b345551007b230add"
+    },
+    {
+      "path": "tools/kb-poc/test-k2-mutations.py",
+      "sha256": "aec6a96aee7a9449cce4de13dd3deb04fb45eeedc4f21ba147aa8d265a187b09",
+      "blob": "1c6ea0369f8e3d2a01f296559fe1c299dd076aac"
+    },
+    {
+      "path": "tools/kb-poc/README-K2.md",
+      "sha256": "30c8781ff87b27b8088fe186ac65b6e97661391dcf104f500e2ee5813798de23",
+      "blob": "e0822d78f72486a60c3beebac58bdf858fcc36d5"
+    }
+  ]
+}
