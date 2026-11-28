@@ -1,0 +1,6 @@
+{
+  "utc": "2026-11-28T19:13:29.365924+00:00",
+  "uid": 1001,
+  "repository": "ssh://git@git.code.tencent.com/wego-ai/dingwei.git",
+  "operation": "ls-remote readonly, both frozen input tips match"
+}

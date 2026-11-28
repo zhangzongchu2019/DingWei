@@ -1,0 +1,13 @@
+{
+  "first_aggregate_rc": 2,
+  "failed_suite": "renderer_in_console_iframe",
+  "failed_grid": "iframe-②",
+  "failure": "没找到 /view/<session> 那个 iframe 的 frame 对象",
+  "other_suite_count_passed": 75,
+  "source": "a9b8023dfa06253d43dac7400aa3bfadcb8810ed",
+  "first_dirty": true,
+  "tracked_diff": "empty",
+  "root_cause": "未证实；独立main/候选同套各3/3绿不构成根因证明",
+  "action": "Separate clean worktree, complete76 suite repeat; preserve first raw/receipt and focused controls, no product/assertion/timing change.",
+  "main_repeat_diagnostic": "10 additional rounds x3 grids, allrc0; no reproduction; root cause unproven"
+}

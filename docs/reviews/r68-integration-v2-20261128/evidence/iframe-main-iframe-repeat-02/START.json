@@ -1,0 +1,16 @@
+{
+  "command": [
+    "node",
+    "view-service/renderer-in-console-iframe-regression.js"
+  ],
+  "phase": "base",
+  "label": "iframe-repeat-02",
+  "uid": 1001,
+  "start": "2026-11-28T19:17:30.180181+00:00",
+  "source": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; PG strict; existing userspace WebKit26.6+GIO wrapper, no system install",
+  "short_tmpdir": "/tmp/r68.lxdg2az0",
+  "status_before": ""
+}

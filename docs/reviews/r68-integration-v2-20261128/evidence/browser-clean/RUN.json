@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python3",
+    "tools/run-browser-regressions.py",
+    "--receipt",
+    "/tmp/r68v2-gates/browser-clean/browser-full.receipt"
+  ],
+  "phase": "browser-clean",
+  "label": "browser-full",
+  "uid": 1001,
+  "start": "2026-11-28T19:04:36.518796+00:00",
+  "source": "a9b8023dfa06253d43dac7400aa3bfadcb8810ed",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; PG strict; existing userspace WebKit26.6+GIO wrapper, no system install",
+  "short_tmpdir": "/tmp/r68.4i_tf0hl",
+  "status_before": "",
+  "status_after": "",
+  "rc": 0,
+  "end": "2026-11-28T19:43:33.906956+00:00"
+}

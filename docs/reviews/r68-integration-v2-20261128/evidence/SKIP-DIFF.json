@@ -1,0 +1,19 @@
+{
+  "candidate_vs_main": {
+    "candidate_only": [],
+    "main_only": []
+  },
+  "candidate_vs_old_r68": {
+    "candidate_only": [],
+    "old_r68_only": []
+  },
+  "candidate_skip_count": 37,
+  "main_skip_count": 37,
+  "old_r68_skip_count": 37,
+  "old_evidence": {
+    "tip": "daf8a6d1d1be7e830104587e9accccb48c1b5532",
+    "path": "docs/reviews/r68-integration-20261127/evidence/go-full-clean.jsonl.gz",
+    "sha256": "576b3f194ed35a2574f690fb3874e7e50ec0a3b4c60a7f9449acf8cbabe36cd2",
+    "blob": "64e4e8bfe19143c6902a2171df812644a6cfcc24"
+  }
+}

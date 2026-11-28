@@ -1,0 +1,427 @@
+{
+  "ARTIFACTS.json": {
+    "original_sha256": "b3275abcd87f9120e77d59c681bfbeee9891196cc5602a51819b9662f1c2d16e",
+    "original_bytes": 826,
+    "compression": "none"
+  },
+  "INPUT-REMOTE.json": {
+    "original_sha256": "9f156ed48bbd5ca09282e03faca22b35dc440858681e01be63268dc07e91452b",
+    "original_bytes": 200,
+    "compression": "none"
+  },
+  "RUNNER-VERSIONS.json": {
+    "original_sha256": "8c0dbfcbe8eba8258fe9fa26cf8a78aa22d0933a620fb485b8a0555d84721d2a",
+    "original_bytes": 981,
+    "compression": "none"
+  },
+  "RUNTIME-FILES.md": {
+    "original_sha256": "e19164d4ffd5caf184ebfbf5de133150b3b3ee03cbe31aa9447b4e7c0da87af5",
+    "original_bytes": 742,
+    "compression": "none"
+  },
+  "browser-full.receipt": {
+    "original_sha256": "10097054253a512ecff471a3c5d82e6479d7d9fbdf5a8d2335ee4a6e4a3fb9fe",
+    "original_bytes": 2988,
+    "compression": "none"
+  },
+  "PLAYWRIGHT-FILES.json": {
+    "original_sha256": "64decb76e2c7aefe56973e1b8dcd822ca2144220cefd335240c1d33585f96e3e",
+    "original_bytes": 2760,
+    "compression": "none"
+  },
+  "FIRST-BROWSER-FAILURE.json": {
+    "original_sha256": "5fa33cc09f5a7209fc118a10867a7f54cd4df0abe0f0e4f840f095352c6cca33",
+    "original_bytes": 664,
+    "compression": "none"
+  },
+  "PACKAGE-VERIFIED.json": {
+    "original_sha256": "0d626c99464e469d107389ed289d0a36656bfff0733e4eb248762e32c8545a40",
+    "original_bytes": 12350,
+    "compression": "none"
+  },
+  "INPUT-REMOTE.txt": {
+    "original_sha256": "bb220bb905830f53a1bd69b73af884503c61f0d1c8a85aa2cca0a328f3738a62",
+    "original_bytes": 198,
+    "compression": "none"
+  },
+  "STRUCTURE.json": {
+    "original_sha256": "eb82594497d2b4177f6c9468d3d20f34ec15e5beadc58fc86701cf233ee0ddd2",
+    "original_bytes": 11465,
+    "compression": "none"
+  },
+  "SKIP-DIFF.json": {
+    "original_sha256": "4e632cecb2036b21200474ee5517021ec88f494a564a8719b5c7dbe55428c889",
+    "original_bytes": 546,
+    "compression": "none"
+  },
+  "go-full/raw.log.gz": {
+    "original_sha256": "2319c3fc4470fde279131ff818a538566d769c913bc727be1346e171e9a43cda",
+    "original_bytes": 4909774,
+    "compression": "gzip"
+  },
+  "go-full/PARSED.json": {
+    "original_sha256": "b6863ccd08aeb37a31b9972281e0c62edad42ef0fce8bfd7c7eff846fb4fd115",
+    "original_bytes": 21216,
+    "compression": "none"
+  },
+  "go-full/RUN.json": {
+    "original_sha256": "970aa8952a914e8e7229ee9e94e80c2663862b06ca87adaf2e2394ac7a4eb00b",
+    "original_bytes": 829,
+    "compression": "none"
+  },
+  "coords-final/START.json": {
+    "original_sha256": "db2287af5fff0f3a7b28702bd4160dacc181cfc9b5c6d7aebf744ad4ada24de3",
+    "original_bytes": 696,
+    "compression": "none"
+  },
+  "coords-final/RUN.json": {
+    "original_sha256": "cf5077c300a272b98e5155301c6d73a7e4b46db648ed7832a248cfca5c90c3cb",
+    "original_bytes": 815,
+    "compression": "none"
+  },
+  "strict-source/RUN.json": {
+    "original_sha256": "d63fc9453f541b3a6b2c7518d13c9159b660f35b4f47c5df9ea30edf51bf74bf",
+    "original_bytes": 728,
+    "compression": "none"
+  },
+  "strict-final/START.json": {
+    "original_sha256": "a485d74d93f1d2400d98fec5400924dccadccb560be64323d3122bdf777ca767",
+    "original_bytes": 734,
+    "compression": "none"
+  },
+  "strict-final/RUN.json": {
+    "original_sha256": "49921470674e2243e975635b4bfc44f90f35b074955c0601384541a1e9234a0c",
+    "original_bytes": 853,
+    "compression": "none"
+  },
+  "browser-full/RUN.json": {
+    "original_sha256": "9005e5443beeca6e9c9195aa01b513988aa34f26b13b47ce938d2927ee25edc3",
+    "original_bytes": 741,
+    "compression": "none"
+  },
+  "build/raw.log.gz": {
+    "original_sha256": "e063a898fc360aac454aa6c4126c90b2c733c658dc41c4f690d44f7f1e7ea2fa",
+    "original_bytes": 967367,
+    "compression": "gzip"
+  },
+  "build/RUN.json": {
+    "original_sha256": "68c6eb2f4c5d6b93473b6d9312d0248fdfd759cd900721f302fa426d07b95b9b",
+    "original_bytes": 652,
+    "compression": "none"
+  },
+  "toolchain/RUN.json": {
+    "original_sha256": "7dfa3d5dbd157b2b0de832cb3efb0de4c8617224deb3a9ce82ac78cc0e608656",
+    "original_bytes": 656,
+    "compression": "none"
+  },
+  "coords/RUN.json": {
+    "original_sha256": "f379402496f8ccafd82d2b715a823bdc00abfe547163aa96bc60a6ed347d7087",
+    "original_bytes": 683,
+    "compression": "none"
+  },
+  "package/RUN.json": {
+    "original_sha256": "02555cf471b0e8ec82448278a6620eb86bc8d40928bc6d71664cf1f900e2b16b",
+    "original_bytes": 781,
+    "compression": "none"
+  },
+  "strict-draft/START.json": {
+    "original_sha256": "8c4656a74a2ce7f1aec3944219c074d39bcb2460834d0e9e7d6e14088405e47d",
+    "original_bytes": 734,
+    "compression": "none"
+  },
+  "strict-draft/RUN.json": {
+    "original_sha256": "2e21008a294889a951f622311d12007d6c31f15ac231786c5dd762bfcc0c2252",
+    "original_bytes": 853,
+    "compression": "none"
+  },
+  "base-go-full/raw.log.gz": {
+    "original_sha256": "f524606302dc30c3b9cc6e3e25c6ff776320d0da89ced7294c3fed7ee09a44cb",
+    "original_bytes": 4900448,
+    "compression": "gzip"
+  },
+  "base-go-full/PARSED.json": {
+    "original_sha256": "f1cb25eb357924f4a96c4e4f116acca1ba490480c8f90b1ce43451d9af243dfc",
+    "original_bytes": 21216,
+    "compression": "none"
+  },
+  "base-go-full/RUN.json": {
+    "original_sha256": "186343c479af12196a29d5f62031c99fcff8b42bc2e8d98c7c502e843eea3b22",
+    "original_bytes": 823,
+    "compression": "none"
+  },
+  "go-clean/raw.log.gz": {
+    "original_sha256": "37c36795c7cc99e6454167aa7ec971fd6e4e1460f5b37d4966f3fba0e6b9ffbe",
+    "original_bytes": 4908085,
+    "compression": "gzip"
+  },
+  "go-clean/PARSED.json": {
+    "original_sha256": "e2e77a74a42046f0586340c42e4424b38e1932e2f32a8257e79af4bc05a9b7cc",
+    "original_bytes": 21216,
+    "compression": "none"
+  },
+  "go-clean/START.json": {
+    "original_sha256": "b20d52a06aece11479ed4efd65458514be1735c418560ec570e903c9469b6bd0",
+    "original_bytes": 791,
+    "compression": "none"
+  },
+  "go-clean/RUN.json": {
+    "original_sha256": "74d328cf5fbee15408a3423f950ad502417ca1c21b890cf22807b19ea1d912c9",
+    "original_bytes": 869,
+    "compression": "none"
+  },
+  "browser-clean/START.json": {
+    "original_sha256": "43bc2dbf3ea27ca9a63a85475501b662b0d83ad1ffc666e9989f2dc6b150cf4a",
+    "original_bytes": 713,
+    "compression": "none"
+  },
+  "browser-clean/RUN.json": {
+    "original_sha256": "742e5a64e0d561065f9e898728267b7e82ab11bc87603b48c0b48706a588c668",
+    "original_bytes": 791,
+    "compression": "none"
+  },
+  "browser-clean.receipt": {
+    "original_sha256": "e96bf7abd02599a493477d71a6ff94dc293355d6124fd888e845c273257e7de2",
+    "original_bytes": 2988,
+    "compression": "none"
+  },
+  "iframe-control-main/START.json": {
+    "original_sha256": "8627b1ebef8950b455ccd59b7d051e6223f7c009f2490b93511d5f34932ced9b",
+    "original_bytes": 648,
+    "compression": "none"
+  },
+  "iframe-control-main/RUN.json": {
+    "original_sha256": "99e0d6cc00d1fa2dd04e61ca2da3834ec06690a316d9a856a0cd30096cf6492f",
+    "original_bytes": 726,
+    "compression": "none"
+  },
+  "iframe-control-candidate/START.json": {
+    "original_sha256": "4fc43115009d11da72831cd95af37d46642dccd296921c69f13e6548bc8a0cea",
+    "original_bytes": 657,
+    "compression": "none"
+  },
+  "iframe-control-candidate/RUN.json": {
+    "original_sha256": "0e94f82944ea118e40bc871592fff1776576bf9d23f70df756ecba9eec3e7892",
+    "original_bytes": 735,
+    "compression": "none"
+  },
+  "iframe-main-iframe-repeat-01/START.json": {
+    "original_sha256": "73d2dce98bff1ea779dd6e7dd13425b4d05a8461bdd2aa5850b616323e5333e2",
+    "original_bytes": 650,
+    "compression": "none"
+  },
+  "iframe-main-iframe-repeat-01/RUN.json": {
+    "original_sha256": "41e4709d189f4f846801d0bf5f3a998b350c9f03fefdf1b127cb624b04446f72",
+    "original_bytes": 728,
+    "compression": "none"
+  },
+  "iframe-main-iframe-repeat-02/START.json": {
+    "original_sha256": "dccd024769ec000c627fdf8ef2b72b3102efa3f98e2dee5f4e71425cbc94f3f2",
+    "original_bytes": 650,
+    "compression": "none"
+  },
+  "iframe-main-iframe-repeat-02/RUN.json": {
+    "original_sha256": "3f7c0de328890351b4033e4d542fdc2a5e50d20490069a7c4c656bb516c61a3e",
+    "original_bytes": 728,
+    "compression": "none"
+  },
+  "iframe-main-iframe-repeat-03/START.json": {
+    "original_sha256": "911a66a2850827e06ce9e7a97e6277945fdd75cef8bc122181432d2356e7aa1e",
+    "original_bytes": 650,
+    "compression": "none"
+  },
+  "iframe-main-iframe-repeat-03/RUN.json": {
+    "original_sha256": "a6a2362e7c873b3edfce9f5293d024232718cc4dab3c15fa4422d3985fe59234",
+    "original_bytes": 728,
+    "compression": "none"
+  },
+  "iframe-main-iframe-repeat-04/START.json": {
+    "original_sha256": "555ab4337c5a040ece2ad2fb92a3c43d55654af4baec7e35b1d3e8c35590797b",
+    "original_bytes": 650,
+    "compression": "none"
+  },
+  "iframe-main-iframe-repeat-04/RUN.json": {
+    "original_sha256": "9a6fda8057b7457110b90351c150ea24df9f37476d9abb9868217c894c1a9830",
+    "original_bytes": 728,
+    "compression": "none"
+  },
+  "iframe-main-iframe-repeat-05/START.json": {
+    "original_sha256": "7c372c4e203d0e9ce41b59bd4f79a31e9b2b8f5edf254a711df7ac4d6e787730",
+    "original_bytes": 650,
+    "compression": "none"
+  },
+  "iframe-main-iframe-repeat-05/RUN.json": {
+    "original_sha256": "a0769856e836637d55b3fa4f977279da28db3abbef4d923f70af6a391d91fb62",
+    "original_bytes": 728,
+    "compression": "none"
+  },
+  "iframe-main-iframe-repeat-06/START.json": {
+    "original_sha256": "0fe0b06f7f9c0d622d49eb07c2dc40997952ce83df9fd323cbb9d75c19e96fa4",
+    "original_bytes": 650,
+    "compression": "none"
+  },
+  "iframe-main-iframe-repeat-06/RUN.json": {
+    "original_sha256": "66001784368c743d4f35a1571541cef105ea7362460d788ccb05b6f36baca5fc",
+    "original_bytes": 728,
+    "compression": "none"
+  },
+  "iframe-main-iframe-repeat-07/START.json": {
+    "original_sha256": "e0788f89e2fcbe2a60f3398b9f774b55d7b9ee246c10e0042f84bb6a0d4a240e",
+    "original_bytes": 650,
+    "compression": "none"
+  },
+  "iframe-main-iframe-repeat-07/RUN.json": {
+    "original_sha256": "2168adafda6a4d81525b906e2a58b014ee516cd76412f0d7f6e76372aaec229a",
+    "original_bytes": 728,
+    "compression": "none"
+  },
+  "iframe-main-iframe-repeat-08/START.json": {
+    "original_sha256": "126c273564956862ea7b91bf2fdb66a72ee38f05a9c4e546af50d4d2e4522e1e",
+    "original_bytes": 650,
+    "compression": "none"
+  },
+  "iframe-main-iframe-repeat-08/RUN.json": {
+    "original_sha256": "8d4e5abfe63f5aaf296d28059ec5259563492e8619c41a1f011639e34a48d38d",
+    "original_bytes": 728,
+    "compression": "none"
+  },
+  "iframe-main-iframe-repeat-09/START.json": {
+    "original_sha256": "691bb3d9e46f74431a64046de59e2a54dd9d2299a99d6e0e23cc600673f1c3ea",
+    "original_bytes": 650,
+    "compression": "none"
+  },
+  "iframe-main-iframe-repeat-09/RUN.json": {
+    "original_sha256": "dd60c9b744edc98078a2b20a4eee082d4df2bc196ce8de82aff5087839ef5530",
+    "original_bytes": 728,
+    "compression": "none"
+  },
+  "iframe-main-iframe-repeat-10/START.json": {
+    "original_sha256": "e31eb2284591cc23dee3b2c92dc98af06ff989842c63ad48a7bd5f653d199c98",
+    "original_bytes": 650,
+    "compression": "none"
+  },
+  "iframe-main-iframe-repeat-10/RUN.json": {
+    "original_sha256": "34ee3d66a82d11cf81657733d13e33c1eebc910ab0321d0c6c6c00cc6acae5af",
+    "original_bytes": 728,
+    "compression": "none"
+  },
+  "IFRAME-REPEATS.json": {
+    "original_sha256": "c2da4d47e7e78fe72f697dae80dadc66de8429b2db33b9ed80feebb94ee43111",
+    "original_bytes": 584,
+    "compression": "none"
+  },
+  "ARTIFACT-BUILDINFO.log.gz": {
+    "original_sha256": "a09b85552540649fadfe3dfe8c559e5ebcd6113a33910dcc6fa0b436ec0dce58",
+    "original_bytes": 5484,
+    "compression": "gzip"
+  },
+  "df-before.log.gz": {
+    "original_sha256": "bf26b13e6f20c8c5f66f61616e26c8bb017889d831f9e89b9da5f7542fd74aa5",
+    "original_bytes": 145,
+    "compression": "gzip"
+  },
+  "iframe-main-iframe-repeat-04/raw.log.gz": {
+    "original_sha256": "ebaf5a046f9f9655f752bd1e8115c6cf6a5202363a05b588b7bf1367a1f316b5",
+    "original_bytes": 4668,
+    "compression": "gzip"
+  },
+  "iframe-main-iframe-repeat-03/raw.log.gz": {
+    "original_sha256": "ebaf5a046f9f9655f752bd1e8115c6cf6a5202363a05b588b7bf1367a1f316b5",
+    "original_bytes": 4668,
+    "compression": "gzip"
+  },
+  "coords-final/raw.log.gz": {
+    "original_sha256": "200395266748c6db36bc3650363c8ccde8d6f6e0e7c73028e25269b07a7d3571",
+    "original_bytes": 37575,
+    "compression": "gzip"
+  },
+  "iframe-main-iframe-repeat-09/raw.log.gz": {
+    "original_sha256": "ebaf5a046f9f9655f752bd1e8115c6cf6a5202363a05b588b7bf1367a1f316b5",
+    "original_bytes": 4668,
+    "compression": "gzip"
+  },
+  "strict-source/raw.log.gz": {
+    "original_sha256": "5429e255c7f617b47d67322853caf833a6284c6edae2ca76048acf0f8002b77a",
+    "original_bytes": 2308,
+    "compression": "gzip"
+  },
+  "strict-final/raw.log.gz": {
+    "original_sha256": "0369a37eb088c223a851bffdaead9d525e1131dd958cd8c86d3572dd01f5a490",
+    "original_bytes": 2338,
+    "compression": "gzip"
+  },
+  "browser-full/raw.log.gz": {
+    "original_sha256": "3d8941955835e7d8cbb17cf64a8f0759dfe99139b8429019ee9c00b93cbfdc5a",
+    "original_bytes": 206870,
+    "compression": "gzip"
+  },
+  "iframe-main-iframe-repeat-06/raw.log.gz": {
+    "original_sha256": "ebaf5a046f9f9655f752bd1e8115c6cf6a5202363a05b588b7bf1367a1f316b5",
+    "original_bytes": 4668,
+    "compression": "gzip"
+  },
+  "iframe-control-candidate/raw.log.gz": {
+    "original_sha256": "fd8a9c19ab9de5e09103547949dedbe9ca6eebb24d602b33d368001516ea9299",
+    "original_bytes": 4677,
+    "compression": "gzip"
+  },
+  "toolchain/raw.log.gz": {
+    "original_sha256": "bf73d6ed3fbd98df5778efe256336f2f2f6b24b8678ce7a6e804280d396456ec",
+    "original_bytes": 566,
+    "compression": "gzip"
+  },
+  "coords/raw.log.gz": {
+    "original_sha256": "200395266748c6db36bc3650363c8ccde8d6f6e0e7c73028e25269b07a7d3571",
+    "original_bytes": 37575,
+    "compression": "gzip"
+  },
+  "iframe-main-iframe-repeat-07/raw.log.gz": {
+    "original_sha256": "ebaf5a046f9f9655f752bd1e8115c6cf6a5202363a05b588b7bf1367a1f316b5",
+    "original_bytes": 4668,
+    "compression": "gzip"
+  },
+  "iframe-main-iframe-repeat-05/raw.log.gz": {
+    "original_sha256": "ebaf5a046f9f9655f752bd1e8115c6cf6a5202363a05b588b7bf1367a1f316b5",
+    "original_bytes": 4668,
+    "compression": "gzip"
+  },
+  "iframe-main-iframe-repeat-10/raw.log.gz": {
+    "original_sha256": "ebaf5a046f9f9655f752bd1e8115c6cf6a5202363a05b588b7bf1367a1f316b5",
+    "original_bytes": 4668,
+    "compression": "gzip"
+  },
+  "iframe-control-main/raw.log.gz": {
+    "original_sha256": "ebaf5a046f9f9655f752bd1e8115c6cf6a5202363a05b588b7bf1367a1f316b5",
+    "original_bytes": 4668,
+    "compression": "gzip"
+  },
+  "package/raw.log.gz": {
+    "original_sha256": "06d9ce00c59a5ada9b4c96f44c44d485440511e2c2271e9d27b759232b899167",
+    "original_bytes": 308,
+    "compression": "gzip"
+  },
+  "iframe-main-iframe-repeat-02/raw.log.gz": {
+    "original_sha256": "ebaf5a046f9f9655f752bd1e8115c6cf6a5202363a05b588b7bf1367a1f316b5",
+    "original_bytes": 4668,
+    "compression": "gzip"
+  },
+  "strict-draft/raw.log.gz": {
+    "original_sha256": "0369a37eb088c223a851bffdaead9d525e1131dd958cd8c86d3572dd01f5a490",
+    "original_bytes": 2338,
+    "compression": "gzip"
+  },
+  "iframe-main-iframe-repeat-08/raw.log.gz": {
+    "original_sha256": "ebaf5a046f9f9655f752bd1e8115c6cf6a5202363a05b588b7bf1367a1f316b5",
+    "original_bytes": 4668,
+    "compression": "gzip"
+  },
+  "iframe-main-iframe-repeat-01/raw.log.gz": {
+    "original_sha256": "ebaf5a046f9f9655f752bd1e8115c6cf6a5202363a05b588b7bf1367a1f316b5",
+    "original_bytes": 4668,
+    "compression": "gzip"
+  },
+  "browser-clean/raw.log.gz": {
+    "original_sha256": "0e355a19806af9219cc29be5c27d404c679cdebe5a0acec6d6a263b9a123b18f",
+    "original_bytes": 207841,
+    "compression": "gzip"
+  }
+}

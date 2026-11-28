@@ -1,0 +1,26 @@
+{
+  "workpulse": {
+    "sha256": "5c21ddeed0629ee083a73d382b2d4f15790305dffa92e9bfe34e39479bc56cbd",
+    "bytes": 44273816,
+    "source": "a9b8023dfa06253d43dac7400aa3bfadcb8810ed",
+    "uploaded": false
+  },
+  "fcs": {
+    "sha256": "400c69e796001bd400496a49cc1af2563e9693e2864441de4faccbbbd6f3071b",
+    "bytes": 15614104,
+    "source": "a9b8023dfa06253d43dac7400aa3bfadcb8810ed",
+    "uploaded": false
+  },
+  "file-service": {
+    "sha256": "25bf8dbb524889208413645a8c47078fdbb80126220caaac906deae8ab155e9b",
+    "bytes": 9420952,
+    "source": "a9b8023dfa06253d43dac7400aa3bfadcb8810ed",
+    "uploaded": false
+  },
+  "nodeagent": {
+    "sha256": "3b05eea0056a3918f0ec08600640f34c9fb3f4f4da8892c539679ed23b43ef90",
+    "bytes": 6099096,
+    "source": "a9b8023dfa06253d43dac7400aa3bfadcb8810ed",
+    "uploaded": false
+  }
+}

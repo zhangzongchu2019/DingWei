@@ -1,0 +1,14 @@
+{
+  "original_runner": {
+    "commit": "2600569b6b82ee9753b15494076b014556be95ac",
+    "path": "docs/reviews/console-hide-dissolved-rework-20261128/evidence/r68v2-run.py",
+    "sha256": "b02cc46baa1819e12abb4b620a141d0bb52d5a13826ea7be4bd27c17459e0f56"
+  },
+  "current_runner": {
+    "path": "r68v2-run.py",
+    "sha256": "34ad2f0c9fb2e36f04bd6cfc14389266e752238638454dd40b37ef9966138ded"
+  },
+  "changes": "2026-11-28T18:47Z added clean worktree mapping plus START.json/status_before/status_after for provenance. Command/env/Go flags/test selection unchanged. Earlier RUN files intentionally have no START/status path fields; do not reconstruct missing historical data. 19:04Z added separate browser-clean worktree mapping; unchanged environment/flags.",
+  "per_run_runner_hash_recorded": false,
+  "note": "Archived/current scripts document reproduction and metadata format evolution; missing historical per-run runner hashes or status paths are not reconstructed or asserted."
+}

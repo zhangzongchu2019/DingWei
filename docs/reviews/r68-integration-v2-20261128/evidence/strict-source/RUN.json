@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict"
+  ],
+  "phase": "integration",
+  "label": "strict-source",
+  "uid": 1001,
+  "start": "2026-11-28T18:26:41.222386+00:00",
+  "source": "a9b8023dfa06253d43dac7400aa3bfadcb8810ed",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; PG strict; existing userspace WebKit26.6+GIO wrapper, no system install",
+  "short_tmpdir": "/tmp/r68.2e8zqhlt",
+  "rc": 0,
+  "end": "2026-11-28T18:26:41.781928+00:00"
+}
