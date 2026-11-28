@@ -127,7 +127,11 @@ class Document:
         if i:
             prev = n.children[i-1]
             gap = self.text[prev.end:a]
-            comma = gap.find(',')
-            if comma >= 0:
-                return self.text[:prev.end+comma] + gap[comma+1:] + self.text[b:]
+            saved = self.i
+            self.i = prev.end
+            self.skip()
+            comma = self.i
+            self.i = saved
+            if self.text[comma:comma+1] == ',':
+                return self.text[:comma] + self.text[comma+1:a] + self.text[b:]
         return self.text[:a] + self.text[b:]

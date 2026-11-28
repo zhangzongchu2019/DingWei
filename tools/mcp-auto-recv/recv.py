@@ -44,6 +44,9 @@ def state(profile):
         bound(profile, token)
     except (Refused, OSError):
         return 'installed_pending_auth'
+    selected = detect(profile['home'], profile['client'], profile['executable'])
+    if selected.get('state') != 'planned' or selected.get('version') != profile['version']:
+        return 'unsupported_profile'
     if not profile.get('trusted'):
         return 'installed_pending_trust'
     return 'installed_active'

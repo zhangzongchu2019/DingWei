@@ -203,6 +203,16 @@ class Cases(unittest.TestCase):
         self.profile['trusted'] = False
         self.assertEqual(recv.state(self.profile), 'installed_pending_trust')
 
+    def test_cli_upgrade_no_longer_reports_active(self):
+        self.exe.write_text('#!/bin/sh\necho 99.0.0\n')
+        self.assertEqual(recv.state(self.profile), 'unsupported_profile')
+
+    def test_jsonc_uninstall_comma_inside_comment_preserved(self):
+        text = '{"hooks":{"Stop":[{"user":1}/* note, punctuation */, {"owned":2}]}}'
+        result = Document(text).remove(['hooks','Stop'], {'owned':2})
+        self.assertEqual(Document(result).root.value['hooks']['Stop'], [{'user':1}])
+        self.assertIn('/* note, punctuation */', result)
+
     def test_S04_empty_100_and_recv_empty_zero_model(self):
         for i in range(100):
             self.assertEqual(self.cycle(Fake(), now=10000+i)['model_calls'], 0)

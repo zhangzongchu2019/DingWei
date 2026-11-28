@@ -14,7 +14,7 @@
 
 ## 可重放门
 
-`python3 tools/mcp-auto-recv/test_recv.py`：26项独立用例通过。含真实安装runtime子进程＋本地HTTP假网关＋假摘要可执行程序，100次空check与recv空的模型调用0，保存后ACK，重投/新gen仅一次摘要，ACK响应丢失、旧租约409重领、磁盘失败、容量、模型未知/重启、401/429/限额、配置CAS/owned卸载、JSONC注释、自定义hook、OAuth PKCE与回调、版本/身份/重定向/凭据权限。
+`python3 tools/mcp-auto-recv/test_recv.py`：28项独立用例通过。含真实安装runtime子进程＋本地HTTP假网关＋假摘要可执行程序，100次空check与recv空的模型调用0，保存后ACK，重投/新gen仅一次摘要，ACK响应丢失、旧租约409重领、磁盘失败、容量、模型未知/重启、401/429/限额、配置CAS/owned卸载、JSONC注释、自定义hook、OAuth PKCE与回调、版本/身份/重定向/凭据权限。
 
 `python3 tools/mcp-auto-recv/mutations.py`：10刀，每刀基线0、撤修1（正式断言红）、恢复0。对应版本限定、凭据权限、trust状态、空检门、同ID去重、保存优先ACK、unknown栅栏、每小时预算、owned节点保护、Gemini超时毫秒。AR-S10刀只证明配置单位，不替代真实矩阵。
 
