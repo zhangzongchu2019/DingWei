@@ -1,5 +1,5 @@
 {
-  "source_commit": "a100eb9abf03e4067e835d18a5ed5697ad83ccf5",
+  "source_commit": "b6f2a763d4e8adaca2b43302ce19e51124791aa5",
   "canonical": {
     "start": "2026-11-28T05:19:13.391464+00:00",
     "end": "2026-11-28T05:30:34.031106+00:00",
@@ -33,12 +33,20 @@
     }
   ],
   "new_tests": {
-    "count": 28,
+    "count": 29,
     "failures": 0,
     "skips": 0,
     "command": "python3 tools/mcp-auto-recv/test_recv.py"
   },
   "mutations": [
+    {
+      "id": "AR-S05-utf8",
+      "test": "test_worker_input_byte_budget_preserves_all_unicode_deliveries",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true
+    },
     {
       "id": "AR-S01",
       "test": "test_S01_unknown_version_no_config_write",
@@ -142,6 +150,15 @@
     "findings": 0,
     "exceptions_used": false
   },
-  "canonical_scope": "既有canonical受测文件与基线字节相同；新增文件独立测试与最终三项静态门覆盖",
-  "real_client_model_calls": 0
+  "canonical_scope": "复用同字节既有canonical源码门；UTF-8追加只改原新增目录，29项及11刀覆盖新源，最终静态/扫描门复核",
+  "real_client_model_calls": 0,
+  "previous_candidate": "f4a05a2d4623cf038047ddc7e683aa2717e54b0d",
+  "utf8_regression": {
+    "before_bytes": 36509,
+    "after_bytes": 20509,
+    "limit_bytes": 32000,
+    "delivery_ids_retained": 8,
+    "valid_json": true,
+    "all_excerpts_nonempty": true
+  }
 }
