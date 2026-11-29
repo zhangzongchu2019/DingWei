@@ -1,0 +1,26 @@
+{
+  "command": [
+    "go",
+    "test",
+    "-json",
+    "-count=1",
+    "-p",
+    "1",
+    "-timeout=120m",
+    "./internal/m8",
+    "./cmd/workpulse"
+  ],
+  "phase": "base",
+  "label": "pg-full",
+  "uid": 1001,
+  "start": "2026-11-29T01:58:21.732646+00:00",
+  "source": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; PG strict; existing userspace WebKit26.6+GIO wrapper, no system install",
+  "short_tmpdir": "/tmp/r68.04asisvz",
+  "status_before": "",
+  "status_after": "",
+  "rc": 0,
+  "end": "2026-11-29T02:12:31.164253+00:00"
+}

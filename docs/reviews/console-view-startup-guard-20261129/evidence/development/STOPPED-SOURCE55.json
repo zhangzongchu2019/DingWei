@@ -1,0 +1,155 @@
+{
+  "utc": "2026-11-29T02:11:22.377617+00:00",
+  "reason": "目视发现新遮罩var(--bg)未定义导致暗色不可读，停止旧SOURCE55整门，保留日志，不作为最终通过。基线PG不受影响继续。",
+  "roots": {
+    "build-full": 392944,
+    "browser-full": 392945,
+    "pg-full": 392946
+  },
+  "process_actions": [
+    {
+      "label": "build-full",
+      "pid": 413531,
+      "command_category": "python3",
+      "signal": "TERM"
+    },
+    {
+      "label": "build-full",
+      "pid": 408419,
+      "command_category": "bash",
+      "signal": "TERM"
+    },
+    {
+      "label": "build-full",
+      "pid": 393165,
+      "command_category": "bash",
+      "signal": "TERM"
+    },
+    {
+      "label": "browser-full",
+      "pid": 406694,
+      "command_category": "/home/dev/.cache/ms-playwright/webkit-2359/minibrowser-wpe/bin/WPEWebProcess",
+      "signal": "TERM"
+    },
+    {
+      "label": "browser-full",
+      "pid": 406692,
+      "command_category": "/home/dev/.cache/ms-playwright/webkit-2359/minibrowser-wpe/bin/WPENetworkProcess",
+      "signal": "TERM"
+    },
+    {
+      "label": "browser-full",
+      "pid": 406681,
+      "command_category": "python3",
+      "signal": "TERM"
+    },
+    {
+      "label": "browser-full",
+      "pid": 400641,
+      "command_category": "/home/dev/.cache/ms-playwright/webkit-2359/minibrowser-wpe/bin/MiniBrowser",
+      "signal": "TERM"
+    },
+    {
+      "label": "browser-full",
+      "pid": 400625,
+      "command_category": "node",
+      "signal": "TERM"
+    },
+    {
+      "label": "browser-full",
+      "pid": 393382,
+      "command_category": "python3",
+      "signal": "TERM"
+    },
+    {
+      "label": "browser-full",
+      "pid": 393164,
+      "command_category": "python3",
+      "signal": "TERM"
+    },
+    {
+      "label": "pg-full",
+      "pid": 413554,
+      "command_category": "postgres:",
+      "signal": "TERM"
+    },
+    {
+      "label": "pg-full",
+      "pid": 413549,
+      "command_category": "postgres:",
+      "signal": "TERM"
+    },
+    {
+      "label": "pg-full",
+      "pid": 413540,
+      "command_category": "postgres:",
+      "signal": "TERM"
+    },
+    {
+      "label": "pg-full",
+      "pid": 413539,
+      "command_category": "postgres:",
+      "signal": "TERM"
+    },
+    {
+      "label": "pg-full",
+      "pid": 413538,
+      "command_category": "postgres:",
+      "signal": "TERM"
+    },
+    {
+      "label": "pg-full",
+      "pid": 413536,
+      "command_category": "postgres:",
+      "signal": "TERM"
+    },
+    {
+      "label": "pg-full",
+      "pid": 413535,
+      "command_category": "postgres:",
+      "signal": "TERM"
+    },
+    {
+      "label": "pg-full",
+      "pid": 413534,
+      "command_category": "postgres:",
+      "signal": "TERM"
+    },
+    {
+      "label": "pg-full",
+      "pid": 413533,
+      "command_category": "postgres:",
+      "signal": "TERM"
+    },
+    {
+      "label": "pg-full",
+      "pid": 413532,
+      "command_category": "postgres:",
+      "signal": "TERM"
+    },
+    {
+      "label": "pg-full",
+      "pid": 413530,
+      "command_category": "/home/dev/.embedded-postgres-go/extracted/bin/postgres",
+      "signal": "TERM"
+    },
+    {
+      "label": "pg-full",
+      "pid": 413475,
+      "command_category": "/tmp/hio-pgtest-real",
+      "signal": "TERM"
+    },
+    {
+      "label": "pg-full",
+      "pid": 413470,
+      "command_category": "/tmp/r68.p2z3u253/go-build3814649051/b413/workpulse.test",
+      "signal": "TERM"
+    },
+    {
+      "label": "pg-full",
+      "pid": 393169,
+      "command_category": "go",
+      "signal": "TERM"
+    }
+  ]
+}

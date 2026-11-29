@@ -1,0 +1,21 @@
+{
+  "command": [
+    "node",
+    "-r",
+    "/tmp/view-demo-survey/delay-navigation.cjs",
+    "view-service/renderer-in-console-iframe-regression.js"
+  ],
+  "phase": "candidate",
+  "label": "iframe-delay-after",
+  "uid": 1001,
+  "start": "2026-11-29T02:01:36.418096+00:00",
+  "source": "f237bee24057e852c3af862956985dad533d08ec",
+  "dirty": true,
+  "input_diff_sha256": "24839870cb882edf084615691ce457b5fbdeb60c79464675b22462623d42fd71",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; PG strict; existing userspace WebKit26.6+GIO wrapper, no system install",
+  "short_tmpdir": "/tmp/r68.3k68o5dm",
+  "status_before": " M view-service/renderer-in-console-iframe-regression.js\n",
+  "status_after": " M view-service/renderer-in-console-iframe-regression.js\n",
+  "rc": 0,
+  "end": "2026-11-29T02:01:48.737312+00:00"
+}

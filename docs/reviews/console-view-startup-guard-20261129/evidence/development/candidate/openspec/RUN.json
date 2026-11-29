@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict"
+  ],
+  "phase": "candidate",
+  "label": "openspec",
+  "uid": 1001,
+  "start": "2026-11-29T02:01:15.372080+00:00",
+  "source": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
+  "dirty": true,
+  "input_diff_sha256": "629c4032b720627926eb5f686e873d2f89cbaf1b9128491e2117a3710fb8af33",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; PG strict; existing userspace WebKit26.6+GIO wrapper, no system install",
+  "short_tmpdir": "/tmp/r68.dz5b68lg",
+  "status_before": " M internal/m8/console_auth.go\n M tools/run-browser-regressions.py\n?? openspec/changes/console-view-startup-guard/\n?? view-service/console-view-startup-regression.js\n",
+  "status_after": " M internal/m8/console_auth.go\n M tools/run-browser-regressions.py\n?? openspec/changes/console-view-startup-guard/\n?? view-service/console-view-startup-regression.js\n",
+  "rc": 0,
+  "end": "2026-11-29T02:01:15.938445+00:00"
+}
