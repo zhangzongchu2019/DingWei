@@ -33,3 +33,11 @@
 - [MCP 2025-06-18 lifecycle](https://modelcontextprotocol.io/specification/2025-06-18/basic/lifecycle)：initialize结果允许instructions；这不证明客户端一定交给模型，也不替代每请求认证。
 
 Codex文档按openai-docs技能读取当前官方manual（本地临时缓存，不入仓）后补窄范围官方页核对。本单没有启动真实CLI、访问生产或修改全局指令。
+
+## 本次设计验证与证据
+
+2026-11-29T03:28:15Z：固定设计checkpoint `814bf5fcd25d4554fb18c69a53ea8ebb43bbc515` 首尾clean完成 `bash scripts/run-build-tests.sh` rc0：helper claude/codex各1368，Python27文件，shell2；运行前df余量约200GiB，隔离HOME/WP_DB_PATH/WP_ADDR/WP_INTERNAL_ADDR，剥继承SH_/DINGWEI_。固定官方Go1.22.2、锁定Python3.12.3，普通用户。原始命令/UTC/退出码与gzip日志在evidence/build-final。严格验证71/0 rc0原件在evidence/strict-final；该首轮与canonical同时运行，记录到边界闸的瞬时.esc.err，原件不改。
+
+随后只补设计中seq十进制编码、Codex原developer配置保留、mcp-cacheable-result既有private/正TTL边界和观测降级字段说明，以及本次证据/任务记录；产品、测试、依赖、VERSION与3ee逐文件一致。末轮strict在evidence/strict-delivery，最终SHA清单覆盖本change（不含自身）。V-01～09全部NOT_RUN：本单未实现接口，也没启动CLI或部署；canonical只核现有仓库基线，不证明设计功能完成。
+
+提交前独立ls-remote复核main3ee、裁定61e29245、规则e1cfed88均未移动，原行在evidence/UPSTREAM-RECHECK.json。另读取mcp-cacheable-result/context/spec，确认2026 tools/list为private/正TTL，2025不带其字段。CLI支持矩阵、D1～D7仍待实现前验证/PM定案。

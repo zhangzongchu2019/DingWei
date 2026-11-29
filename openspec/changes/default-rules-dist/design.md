@@ -16,7 +16,7 @@ MCP复用现有逐请求认证、工具定义、codec装配与serverInfo元数�
 
 manifest固定字段：`schema=default-rules/v1`、`version`（如rules-20261129.1，只是格式示例）、`source_commit`（40位hex）、`files`（两个固定文件名，各`bytes`与`sha256`）、`manifest_sha256`。摘要算法固定为SHA256；manifest hash对去掉自身hash字段后的紧凑JSON计算：键按ASCII字典序排序、UTF-8、无额外空白/尾换行、仅ASCII字符串与非负整数/数组/对象、无浮点数；files按文件名排序。正文hash独立按原字节计算。算法版本包含在schema，附跨Go/Python测试向量后才实现。
 
-`version`不可复用为不同内容。`activation_seq`是每发布作用域单调增加的64位非负整数，与内容version分开；激活事务要求调用者提供预期旧seq（CAS），冲突返回`publish_conflict`，不能覆盖别人刚发布的指针。回退也是新seq指向以前获批、未撤销release，需新的批准记录；不回退seq，不冒充“内容版本必须一直升”。撤销记录不可删除，读解析器拒绝已撤销release。
+`version`不可复用为不同内容。`activation_seq`是每发布作用域单调增加的64位非负整数（线上JSON用规范十进制字符串编码，禁止前导零；避免Console的Number精度损失），与内容version分开；激活事务要求调用者提供预期旧seq（CAS），冲突返回`publish_conflict`，不能覆盖别人刚发布的指针。回退也是新seq指向以前获批、未撤销release，需新的批准记录；不回退seq，不冒充“内容版本必须一直升”。撤销记录不可删除，读解析器拒绝已撤销release。
 
 登记前校验两文档来自同一commit、审批记录明确覆盖其摘要、schema/大小/编码通过。完整文档和摘要的内容一致性由正文评审负责，hash只能证明原样；不生成另一份自动摘要。e1cfed88仅作样本，未获正式发布批准，不能在本设计交件后自动激活。
 
@@ -65,7 +65,7 @@ helper首选已有认证WS，避免复制key/secret或另造登录。Hub在认�
 | CLI / 模式 | 推荐加载入口 | 必须保留与验证 |
 |---|---|---|
 | Claude Code driver/交互CLI | 对已验证版本，用argv数组传 `--append-system-prompt-file <不可变effective-defaults.md>`，不替换内置system prompt。已有append值与新文件需组合成同一派生输入，或使用该版本支持的双append；不靠shell展开读取 | 私有CLAUDE.md、rules、项目文件与原argv不变。某些版本resume会沿用旧prompt snapshot；须验证可用的snapshot刷新选项，或新上下文经操作者选择后加载，未解决前blocked/unknown，不能自动新建丢现场。旧版本可经验证转用已有append文本入口，超argv体积则停 |
-| Codex driver / app-server | 读本地快照，在既有context_provider组合器内保留原子Agent/席位上下文后，把默认规则与层级说明加入thread/start的developerInstructions；针对原绑定thread，验证支持的resume上下文入口及实际接线 | 绝不直接覆盖已有provider；thread/read成功不代表规则加载。不存在验证过的resume更新路径时保持旧pin、阻止新业务接入并报告update_pending/adapter_unsupported，不自动替换绑定thread |
+| Codex driver / app-server | 读本地快照，在既有context_provider组合器内同时保留原有效developer指令、子Agent/席位上下文后，把默认规则与层级说明加入thread/start的developerInstructions；针对原绑定thread，验证支持的resume上下文入口及实际接线 | 绝不直接覆盖已有provider；thread/read成功不代表规则加载。不存在验证过的resume更新路径时保持旧pin、阻止新业务接入并报告update_pending/adapter_unsupported，不自动替换绑定thread |
 | Codex交互CLI | 若精确版本支持，启动配置override `developer_instructions` 的值为“原有效developer指令＋本快照的默认规则”，用argv/TOML序列化器；不修改全局config | 必须先从可信配置解析层取得含profile/命令行的原有效值并保留；无法无损组合就停。不得用model_instructions_file替换内置指令；不得新建AGENTS.override.md遮住私有AGENTS.md。AGENTS原生自动发现继续工作 |
 | Gemini CLI | 建议在席位独占配置根的自有 `extensions/dingwei-default-rules/` 安装纯context扩展（manifest的contextFileName指向该次固定规则文件/导入），按官方本地扩展加载入口启动；只含manifest和规则文件 | 不改私有GEMINI.md、CLAUDE.md、AGENTS.md、不设置GEMINI_SYSTEM_MD。不附MCP服务器/命令/脚本/工具权限。必须测实际版本启用与memory上下文、已有extension选择是否保留；同名非自有目录拒覆盖。共享HOME、他席CLI或存活会话会被全局改动影响时不启用，先隔离席位配置/验证逐启动入口 |
 | 其他兼容Claude wrapper / OpenCode等 | 只能复用该精确CLI验证过的增量context入口；否则adapter_unsupported | 不因二进制名相似推断能力；不通过业务消息或自动模型回合回退注入 |
@@ -78,6 +78,8 @@ resume、自动respawn、tmux attach、同HOME多席位单列验收；不能只�
 
 2025-06-18：每请求认证通过后，initialize.instructions给出启动摘要正文、version/hash/seq及取完整版的 `get_default_rules` 工具说明；不只是返回一个需猜权限的外链。2026-07-28：保持server/discover现有形状，在其命名空间 `_meta["dingwei/defaultRules"]` 中给descriptor与摘要；tools/list中规则工具的description同样给摘要及取全文顺序，覆盖客户端忽略discover扩展meta的情形。不发不存在的2026 initialize，不改变 `_meta.io.modelcontextprotocol/serverInfo`。
 
+沿用mcp-cacheable-result：2026 tools/list仍须为private及正整数ttlMs；旧descriptor可在TTL内存在，精确get校验与版本拒绝负责处理过期/撤销，不设非法ttlMs=0，不给2025增加这些字段。
+
 两个codec提供同名同schema的 `get_default_rules`（只读）与 `report_rules_loaded`（幂等自报，非只读）；旧协议不突然引入2026 serverInfo元数据。get显式version/hash时取得同一不可变版本，期间有新发布仍不能把A摘要拼上B全文。返回file hash和manifest供客户端校验；每次调用都重新鉴权，不能靠上次初始化缓存权限。工具的只读/副作用注解要区分。
 
 `report_rules_loaded` 参数为descriptor、client_instance（有界随机标识，不是鉴权身份）、阶段与加载证据等级；身份由当前认证seat获得。重复同版本同阶段不制造历史/业务回合；未知版本或已撤销返回version_unknown/revoked，不记录已加载。HTTP网关不凭此创建新授权session，Console把它作为该认证席位/客户端实例的自报观测，认证撤销后清除有效态。
@@ -88,7 +90,7 @@ helper托管CLI同时使用MCP时，helper pin作为本客户端取规则请求�
 
 ## 7. 观测与心跳（DRD-006/009）
 
-helper能力位协商后每60秒发送 `rules_report_v1`（启动状态变化可立即发，同一连接最多每秒1次），Hub回 `rules_report_result_v1`。body固定≤4096字节：nonce、helper_boot随机标识、cli_generation、version/manifest_hash/activation_seq、overlay摘要、状态、confidence、pending_seq、固定reason。peer身份不取自body/From；不含规则正文、本地路径、私有文件内容/摘要、URL、headers、令牌或业务消息标识。最长字符串/范围严格验证。
+helper能力位协商后每60秒发送 `rules_report_v1`（启动状态变化可立即发，同一连接最多每秒1次），Hub回 `rules_report_result_v1`。body固定≤4096字节：nonce、helper_boot随机标识、cli_generation、version/manifest_hash/activation_seq、overlay摘要、状态、confidence、pending_seq、using_cache与cache_age_sec、固定reason。状态只用第4节闭集，confidence只用none/adapter_configured/loader_confirmed/client_reported；verified在UI显示为已校验下载，using_cache保留降级事实，不因进入configured而消失。cache_age_sec非负且按D1上限校验；seq均为规范十进制字符串。peer身份不取自body/From；不含规则正文、本地路径、私有文件内容/摘要、URL、headers、令牌或业务消息标识。最长字符串/范围严格验证。
 
 Hub在认证连接/代际下保存最新样本，断开即失效；MCP自报也带服务端接收时间，超过180秒未续报标stale（不提供周期能力的客户端标last_report而非假定在线）。Console在现有可见席位权限内显示“平台可用版本、已下载、已配置、加载器确认/客户端自报、待下次启动、降级、blocked、unknown/stale”、来源与最后接收时刻。普通用户不能借状态接口跨组看别席私有信息。周期报告复用相同规则解析检查，不能改发布物或业务状态。
 
