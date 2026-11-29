@@ -1,0 +1,35 @@
+# 来源、基线与依赖
+
+## 已读取的固定输入
+
+- 产品基线 `3ee430cfc95f11b1543e060eb227d0e4793241aa`（main/r67源）；所有代码行号均指此提交。
+- 裁定 `61e292452c3d7a8ec50b1d0aa160de3d2509469b`，`docs/rulings/S-TEAM-MIGRATE-HOSTED-20261017.md` 末尾211～213；共同修订规则 `e1cfed88cc089a0fbcb477fa7c6946de48be8279`，ref `rules/collab-shared`。不把后者当正式发布。
+- `docs/rules/TEAM_COLLABORATION.md`：5127字节，SHA256 `0c841208b0390140b3b80a46ffc7be6f17a114fec1b0167414b5181da22c39d8`。
+- `docs/rules/DINGWEI-COLLABORATION-RULES.md`：29094字节，SHA256 `118e52f4cea7d6dfbc4c4b1f169ae4e3e728dd264de0e3b009f5c1c89dedf172`。两份正文只读，未复制为另一份正文。
+- 按 config 读取 mcp-serverinfo 与 mcp-serverinfo-version 的 context/spec 及相应归档变更。新能力的最小基线见 specs/default-rules-distribution/context.md。main 无独立平台能力时间线入口，按 main `git log` 的 r57 serverInfo、r60 heartbeat、r67结项记录与裁定对账；不虚构时间线文件。
+
+## 既有代码锚点与复用边界
+
+| 基线位置 | 事实 | 复用/不足 |
+|---|---|---|
+| tools/sessionhelper/sessionhelper/guide_state.py:34–192 | stage/claim/consume，版本缺省时按去时间戳语义hash；临时文件、fsync、replace | 复用原子落盘与版本去重思想；当前是单份guide消费状态，不是双文档发布物，也不证明CLI启动前已加载；新增snapshot存储，不能复用consumed语义冒充加载 |
+| app.py:1268–1303、1750–1765 | 从meta读取guide_version或guide_hash，首条真业务输入合并后在admitted才consume | 仍保留操作指南语义与admission账；平台默认规则改走启动加载，不再把默认规则重复附业务正文 |
+| internal/m8/hub.go:1285–1295、3610–3685 | 先推onboard再发布连接；ack停止重推，2分钟重试；本路径meta未提供guide_version/hash | 复用已认证连接/受信系统源与去重；不可把skillInstalled/旧ack当规则版本证明，也不能依赖guide正文的动态时间戳 |
+| app.py:866–976、2160、2202；cli.py:199–260、715–745；driver_adapter.py:204–217 | WS认证后多个loop可调用adapter.start；PTY、自动respawn、driver也会拉进程 | 新启动屏障必须覆盖全部入口；不能仅在terminal_loop加一次等待 |
+| codexDriver.py:1806–1811、1828–1855；sub_agent_runtime.py:61、112、208 | 新thread可从context_provider传developerInstructions；绑定旧thread走read/resume；provider已有子Agent用途 | 复用组合provider，不覆盖既有provider/动态工具；resume不能靠新thread路径证明生效；本单不创建子Agent |
+| claudeDriver.py:108–112、295–310 | 已有argv归一和Popen，支持既有append参数值保留 | 未来扩充已验证文件参数/续接规则；不改私有CLAUDE.md，不丢用户原argv |
+| session_heartbeat.py:17–48；internal/m8/session_heartbeat.go:24–70 | v1心跳固定字段且拒未知键，来源绑定认证连接 | 复用身份、nonce、TTL/只读展示习惯；新规则周期报告另协商控制子类型，不能直接塞字段破坏旧v1 |
+| app.py:2051–2058 | online_list_heartbeat_loop只是每60秒刷新本地清单mtime | 不误称它已向Hub上报规则；新增无模型周期报告 |
+| internal/mcpgw/gateway.go:24–42、283–350；codec2025.go:125–145 | 每请求认证；2026 server/discover，2025 initialize；serverInfo.version来自发行常量 | 复用鉴权/codec/工具定义与元数据装配；规则version另列，不替换发行VERSION，不向2026硬塞2025 initialize形状 |
+
+未来拟新增的模块名称仅是设计位置：Hub/repo规则发布解析器、helper规则snapshot/startup adapter、MCP规则工具、Console规则状态读取。无本地配置、凭据、安装状态或线上推行事实进入设计。
+
+## CLI与协议资料（2026-11-29检索）
+
+- [Claude CLI reference](https://code.claude.com/docs/en/cli-reference)：增量append入口与resume prompt snapshot行为。`--append-system-prompt-file`追加而非替换；某些续接会复用旧系统提示，不能仅凭重新启动命令认定生效。只选择矩阵验证过的版本/模式；不抹掉已有append设置。
+- [Claude memory](https://code.claude.com/docs/en/memory)：用户rules与项目指令均可能参与，文件顺序不等于冲突可确定覆盖。本设计不靠改全局私有CLAUDE文件制造优先级。
+- [Codex配置参考](https://learn.chatgpt.com/docs/config-file/config-reference)：developer_instructions为额外开发者指令；[AGENTS发现](https://learn.chatgpt.com/docs/agent-configuration/agents-md)说明全局只选override或AGENTS其中之一以及层级/体积限制。因此不新建override来遮住私有AGENTS，也不把fallback filename误称追加导入。
+- [Gemini extension reference](https://geminicli.com/docs/extensions/reference/)：扩展目录、manifest、contextFileName提供独立上下文入口；[GEMINI.md](https://geminicli.com/docs/cli/gemini-md/)有全局/项目上下文与文件import。[system override](https://geminicli.com/docs/cli/system-prompt/)是替换而非追加，故不选GEMINI_SYSTEM_MD。扩展适配只是建议，未逐席实测。
+- [MCP 2025-06-18 lifecycle](https://modelcontextprotocol.io/specification/2025-06-18/basic/lifecycle)：initialize结果允许instructions；这不证明客户端一定交给模型，也不替代每请求认证。
+
+Codex文档按openai-docs技能读取当前官方manual（本地临时缓存，不入仓）后补窄范围官方页核对。本单没有启动真实CLI、访问生产或修改全局指令。
