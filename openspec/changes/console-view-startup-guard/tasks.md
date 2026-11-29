@@ -13,3 +13,5 @@
 2026-11-29T02:01Z：T-01实现完成，四档Chromium/WebKit各4/4、Go Console既有定向绿；开发夹具两次时序失败保留，不冒充产品红。T-02撤修/正式整跑仍在收证；下一步独立探针提交再钉SOURCE跑整门。
 
 2026-11-29T02:02Z：守卫实现f237bee24；原探针单独等待真实View路径、DOM完成后重取Frame，原几何/配色/授权断言未改。1.2秒原夹具延迟对照修前0/3 rc1、修后3/3 rc0，原日志均保留。下一步固定SOURCE整跑及撤修。
+
+2026-11-29T02:13Z：目视发现新提示误用Console未定义--bg，暗色文字不可读。旧SOURCE55的candidate build/PG/browser主动停止，不作最终门；基线PG完成rc0并保留。现显式明暗配色，增加不透明/对比度及延迟期间不闪错断言，Chromium/WebKit partial+delay各2/2绿；追加修正提交后固定新SOURCE，重跑candidate全部门。

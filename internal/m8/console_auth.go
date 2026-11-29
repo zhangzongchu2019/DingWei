@@ -401,7 +401,7 @@ main{display:flex;flex-direction:column;min-width:0}
 #tabs .tab .tab-state{color:#9d1b1b;font-size:11px;font-weight:400}
 #panes{flex:1;position:relative;min-height:0}
 #panes iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.view-startup-notice{position:absolute;inset:0;z-index:3;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:24px;background:var(--bg);text-align:center}.view-startup-notice[hidden]{display:none}.view-startup-notice button{min-height:40px;padding:6px 16px}
+.view-startup-notice{position:absolute;inset:0;z-index:3;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:24px;background:#fff;color:#222;text-align:center}.view-startup-notice[hidden]{display:none}.view-startup-notice button{min-height:40px;padding:6px 16px}
 .agent-offline-reason{position:absolute;inset:0;z-index:2;align-items:center;justify-content:center;background:var(--bg);color:#9d1b1b;font-weight:600}
 .group-workspace{position:absolute;inset:0;overflow:auto;padding:16px;background:inherit}
 .group-workspace label{display:block;margin:8px 0}.group-workspace input,.group-workspace select{min-width:320px;padding:5px}
@@ -424,6 +424,7 @@ html[data-theme="dark"] #app-version{color:#7c8896}
       色值取自 renderer 的 [data-theme=dark] 变量集(renderer-canary-sse.html:26-42),两处观感一致。 */
 html[data-theme="dark"]{color-scheme:dark;--row-alt:#242a31}
 html[data-theme="dark"] body{background:#111316;color:#eef2f6}
+html[data-theme="dark"] .view-startup-notice{background:#111316;color:#eef2f6}
 html[data-theme="dark"] nav{border-right-color:#38414c}
 html[data-theme="dark"] #navFoot{background:#111316;border-top-color:#38414c}
 html[data-theme="dark"] nav button{background:#1b1f24;color:#eef2f6;border:1px solid #38414c}

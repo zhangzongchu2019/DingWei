@@ -8,7 +8,7 @@
 
 ### Requirement: CSG-001 就绪期限
 
-Console MUST 为每个View页签设置30秒就绪期限，只接受同origin、当前iframe source和当前instance的既有ready；期限内未收到就绪 SHALL 显示可见失败及重新加载，不依赖网络或load事件。
+Console MUST 为每个View页签设置30秒就绪期限，只接受同origin、当前iframe source和当前instance的既有ready；期限内未收到就绪 SHALL 显示明暗主题均不透明、文字对比度至少4.5的可见失败及重新加载，不依赖网络或load事件。
 
 #### Scenario: CSG-S001 验收
 

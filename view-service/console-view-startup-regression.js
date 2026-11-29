@@ -8,6 +8,7 @@ let html=execFileSync('go',['run','./view-service/console-hosted-page-fixture'],
 const mutate=(a,b)=>{assert(html.includes(a),'knife anchor missing: '+a);html=html.replace(a,b)};
 if(knife==='remove-guard')mutate('function armViewStartup(session,e){','function armViewStartup(session,e){return;');
 if(knife==='remove-origin')mutate('ev.origin!==location.origin||','');
+if(knife==='transparent-notice')mutate('background:#fff;color:#222;text-align:center','background:transparent;color:#222;text-align:center');
 if(knife==='remove-source')mutate('ev.source!==v.pane.contentWindow||','');
 if(knife==='remove-instance')mutate('||d.instance!==v.pane.dataset.viewRefreshInstance','');
 if(knife==='no-navigation')mutate('pane=createViewPane(session);', 'pane=old;');
@@ -44,13 +45,20 @@ async function ready(n){await p.frameLocator(`iframe[title="Agent view: ${n}"]`)
 const peers=[];for(const n of names.slice(1)){const f=await ready(n);await p.evaluate(n=>activate(n),n);await f.locator('#humanInput').fill('NEIGHBOR_UNSENT');peers.push({n,origin:await f.evaluate(()=>performance.timeOrigin)});}
 if(scenario==='never'){let intercepted=false;await p.route('**/view/csg-target.zzc?*',async route=>{if(!intercepted){intercepted=true;return;}await route.continue();});}
 await p.evaluate(n=>openTab(n),names[0]);await p.waitForFunction(()=>document.querySelector('iframe[title="Agent view: csg-target.zzc"]'));const old=await p.evaluate(n=>({instance:tabs.get(n).pane.dataset.viewRefreshInstance,src:tabs.get(n).pane.src}),names[0]);
+await p.evaluate(n=>{window.csgStartupFailureSeen=false;const el=tabs.get(n).startupNotice;if(el)new MutationObserver(()=>{if(!el.hidden&&getComputedStyle(el).display!=='none')window.csgStartupFailureSeen=true;}).observe(el,{attributes:true,attributeFilter:['hidden','style']});},names[0]);
 if(scenario==='delay'){
- await ready(names[0]);if(html.includes('const VIEW_STARTUP_TIMEOUT_MS'))await p.waitForFunction(n=>tabs.get(n).startupReady===true,names[0],{timeout:15000});assert(!(await p.locator('.view-startup-notice:visible').count()),'within-deadline navigation must not show failure');
+ await ready(names[0]);if(html.includes('const VIEW_STARTUP_TIMEOUT_MS'))await p.waitForFunction(n=>tabs.get(n).startupReady===true,names[0],{timeout:15000});assert(!(await p.locator('.view-startup-notice:visible').count()),'within-deadline navigation must not show failure');assert.equal(await p.evaluate(()=>window.csgStartupFailureSeen),false,'within-deadline navigation must never flash a failure');
 }else{
  // Same-instance wrong source; then same-source wrong instance/origin. None is readiness.
  await p.evaluate(n=>{const e=tabs.get(n),d={protocol:'dw-view-refresh/v1',type:'ready',instance:e.pane.dataset.viewRefreshInstance};dispatchEvent(new MessageEvent('message',{origin:location.origin,source:window,data:d}));dispatchEvent(new MessageEvent('message',{origin:'https://foreign.invalid',source:e.pane.contentWindow,data:d}));dispatchEvent(new MessageEvent('message',{origin:location.origin,source:e.pane.contentWindow,data:{...d,instance:'0'.repeat(32)}}));},names[0]);
  await p.waitForFunction(key=>{const n=tabs.get(key)?.startupNotice;return n&&!n.hidden&&getComputedStyle(n).display!=='none'},names[0],{timeout:34000}).catch(()=>{throw Error(scenario+': no visible startup failure after deadline')});
  const elapsed=Date.now()-start;assert(elapsed>=29000,'must exercise real deadline');
+ for(const theme of ['light','dark']){
+  await p.evaluate(t=>{document.documentElement.dataset.theme=t},theme);
+  const contrast=await p.locator('.view-startup-notice:visible').evaluate(el=>{const st=getComputedStyle(el),parse=s=>s.match(/[0-9.]+/g).map(Number),bg=parse(st.backgroundColor),fg=parse(st.color),l=c=>c.slice(0,3).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0),a=l(bg),b=l(fg);return {opaque:bg.length===3||bg[3]===1,ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};});
+  assert(contrast.opaque,'failure notice must be opaque in '+theme);assert(contrast.ratio>=4.5,'failure notice must remain readable in '+theme);
+ }
+ await p.evaluate(()=>{document.documentElement.dataset.theme='light'});
  const beforeReload=await p.evaluate(n=>tabs.get(n).pane.src,names[0]);assert.equal(beforeReload,old.src,'timeout must not navigate automatically');
  if(scenario==='csp'){
   const f=await frame(names[0]);await f.evaluate(()=>{document.getElementById('humanInput').disabled=false;document.getElementById('humanInput').value='TARGET_UNSENT'});
@@ -63,7 +71,7 @@ if(scenario==='delay'){
 }
 for(const peer of peers){const f=await frame(peer.n);assert.equal(await f.evaluate(()=>performance.timeOrigin),peer.origin,'neighbor document retained');assert.equal(await f.locator('#humanInput').inputValue(),'NEIGHBOR_UNSENT','neighbor draft retained');}
 assert(!requests.slice(startRequest).some(r=>r.method!=='GET'&&r.method!=='HEAD'),'guard must not send business POST');assert(requests.slice(startRequest).every(r=>r.http==='2.0'),'must use HTTP2');assert.deepEqual(errors,[],'no page exception');
-await p.evaluate(n=>closeTab(n),names[0]);assert.equal(await p.locator('.view-startup-notice').count(),5,'close removes target guard');
+await p.evaluate(n=>closeTab(n),names[0]);assert.equal(await p.locator('.view-startup-notice').count(),html.includes('const VIEW_STARTUP_TIMEOUT_MS')?5:0,'close removes target guard');
 result.push({scenario,pass:true,elapsed_ms:Date.now()-start});console.log('CSG_PASS',JSON.stringify(result.at(-1)));
 }catch(e){if(p){console.error('CSG_DEBUG',JSON.stringify(await p.evaluate(()=>({frames:[...document.querySelectorAll('#panes iframe')].map(x=>({src:x.src,html:x.contentDocument?.body?.innerText.slice(0,150)})),guard:[...tabs].map(([k,v])=>({k,ready:v.startupReady,failed:v.startupFailed}))})).catch(()=>({}))));console.error('CSG_REQUESTS',JSON.stringify(requests.slice(-20)));}result.push({scenario,pass:false,error:e.stack,elapsed_ms:Date.now()-start});console.error('CSG_FAIL',JSON.stringify(result.at(-1)));}finally{if(ctx)await ctx.close();}}
 }finally{if(browser)await browser.close();for(const r of pending)r.destroy();for(const s of sessions)s.destroy();server?.close();fs.rmSync(temp,{recursive:true,force:true});}
