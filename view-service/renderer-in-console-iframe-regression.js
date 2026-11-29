@@ -232,7 +232,17 @@ const MEASURE = () => {
     }
     await page.click(`nav button[title="${SESSION}"]`);
     await page.locator(`#panes iframe[title="Agent view: ${SESSION}"]`).waitFor({ state: 'attached', timeout: 20000 });
-    const frame = page.frames().find((f) => f.url().includes(`/view/${encodeURIComponent(SESSION)}`));
+    // Element attachment precedes document navigation. Wait for the actual View
+    // document, then resolve its current Frame (the initial about:blank can be replaced).
+    await page.waitForFunction((session) => {
+      const pane = document.querySelector('#panes iframe[title="Agent view: ' + session + '"]');
+      try {
+        const doc = pane?.contentDocument;
+        return pane?.contentWindow?.location.pathname === '/view/' + encodeURIComponent(session)
+          && doc?.readyState !== 'loading' && !!doc?.getElementById('shotOverlay');
+      } catch (_) { return false; }
+    }, SESSION, { timeout: 30000 });
+    const frame = await (await page.locator('#panes iframe[title="Agent view: ' + SESSION + '"]').elementHandle()).contentFrame();
     assert.ok(frame, '没找到 /view/<session> 那个 iframe 的 frame 对象');
     await frame.waitForFunction(() => typeof stats !== 'undefined' && stats.readonly === false, null, { timeout: 30000 });
     return { context, page, frame };
