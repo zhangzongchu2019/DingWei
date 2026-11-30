@@ -11,16 +11,18 @@ if(cut==='classification')replace("if (reason === 'agent_capacity') return '更�
 if(cut==='dedup')replace('const previous = key ? historyGapSeen.get(key) : null;','const previous = null;');
 if(cut==='kind-barrier')replace("const sameKind = previous && reason === (previous.dataset.historyGapReason || 'live_unstored');","const sameKind = !!previous;");
 if(cut==='range-barrier')replace('return [af, al, bf, bl].every(Number.isSafeInteger) && af <= bl + 1 && bf <= al + 1;','return true;');
+if(cut==='known-boundary')replace('if (lo < points.length && points[lo] < Math.max(al, bl)) return false;', '/* mutation: ignore known failure points */');
 if(cut==='manual-gesture'){
  replace('if (historyObserver && !historyNearTop && timeline.firstElementChild && !gesture) return;','if (historyObserver && !historyNearTop && timeline.firstElementChild) return;');
  replace('if (!gesture) return;','if (!gesture || timeline.scrollHeight > timeline.clientHeight + 1) return;');
 }
 if(cut==='bounded')replace("historyGapSeen.get(oldest)?._historyGapKeys?.delete(oldest);", "/* mutation: reverse key remains */");
-assert(['','classification','dedup','kind-barrier','range-barrier','bounded','manual-gesture'].includes(cut),'unknown mutation');
+assert(['','classification','dedup','kind-barrier','range-barrier','bounded','manual-gesture','known-boundary'].includes(cut),'unknown mutation');
 const engine=args.includes('--webkit')?webkit:chromium;
 const gap=(id,reason,after,before)=>({gap_id:id,reason,after_seq:after,before_seq:before,lost_events:1,started_at:new Date(1700000000000+after).toISOString()});
 let mode='classification',postCount=0,historyRequests=0;
 const mixed=[gap('cap-a','agent_capacity',0,2),gap('cap-b','agent_capacity',1,3),gap('write-error','persist_error',2,4),gap('cap-c','agent_capacity',3,5),gap('oversize','oversize',4,6)];
+const knownBoundary=[gap('cap-a','agent_capacity',0,2),gap('cap-b','agent_capacity',1,3),gap('cap-c','agent_capacity',2,4),gap('write-error','persist_error',2,undefined),gap('oversize','oversize',4,undefined)].map(x=>({...x,started_at:'2026-11-30T11:00:00.000Z'}));
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://fixture');if(req.method!=='GET')postCount++;
  const json=data=>{res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(data));};
@@ -36,7 +38,7 @@ const server=http.createServer((req,res)=>{
     gaps:Array.from({length:100},(_,i)=>gap('actual-failure-'+i,'persist_error',i+1,undefined))});
   }
 
-  let gaps=session==='n0'?(mode==='nonadjacent'?[gap('near','agent_capacity',0,2),gap('far','agent_capacity',10,12)]:mixed):[];
+  let gaps=session==='n0'?(mode==='nonadjacent'?[gap('near','agent_capacity',0,2),gap('far','agent_capacity',10,12)]:mode==='known-boundary'?knownBoundary:mixed):[];
   if(mode==='grow')gaps=[gap('cap-a','agent_capacity',0,u.searchParams.has('before')?3:2)];
   const seq=u.searchParams.has('before')?10:20;
   return json({generation:'fixture-'+session,high_water:20,events:[{cursor:{generation:'fixture-'+session,seq},event_id:session+'-e-'+seq,received_at:'2026-11-30T10:00:00Z',event:{kind:'assistant_text',text:'VISIBLE_'+session+'_'+seq,turn_id:session+'-turn-'+seq}}],gaps,gap_before:false,has_older:false,before_seq:seq});
@@ -51,7 +53,7 @@ const notices=frame=>frame.evaluate(()=>[...document.querySelectorAll('#timeline
  const opts={headless:true};if(engine===webkit&&process.env.PW_WEBKIT_EXECUTABLE)opts.executablePath=process.env.PW_WEBKIT_EXECUTABLE;
  const browser=await engine.launch(opts);let passed=0;
  try{
-  for(const name of ['classification','dedup','kind-barrier','nonadjacent','grow','bounded','paging-failures','neighbors']){
+  for(const name of ['classification','dedup','kind-barrier','nonadjacent','grow','bounded','paging-failures','known-boundary','neighbors']){
    if(only&&only!==name)continue;mode=name==='kind-barrier'?'classification':name;historyRequests=0;const context=await browser.newContext();const page=await context.newPage();
    try{
     await page.goto(origin+(name==='neighbors'?'/parent':'/view/n0'));
@@ -59,10 +61,21 @@ const notices=frame=>frame.evaluate(()=>[...document.querySelectorAll('#timeline
     if(name==='neighbors'){assert(frame,'target iframe exists');}
     await frame.waitForFunction(()=>typeof historyLoading!=='undefined'&&!historyLoading&&document.querySelector('#timeline .history-gap-notice'));
     await frame.waitForTimeout(80);
-    if(name==='classification'||name==='kind-barrier'){
+    if(name==='classification'||name==='kind-barrier'||name==='known-boundary'){
      const rows=await notices(frame);assert.equal(rows.filter(r=>r.text==='更早的历史因容量上限已清理').length,2,'HCG_CAPACITY_CLASSIFICATION_AND_FAILURE_BARRIER');
      assert.equal(rows.filter(r=>r.text==='这段历史未保存（写入失败）').length,1,'HCG_PERSIST_ERROR_SEPARATE');
      assert.equal(rows.filter(r=>r.text==='这段历史未保存（事件过大）').length,1,'HCG_OVERSIZE_SEPARATE');
+    }
+    if(name==='kind-barrier'){
+     await frame.evaluate(()=>{
+      const stored=historyGapNotice({gap_id:'separate-write',reason:'persist_error',after_seq:30,started_at:'2026-11-30T11:00:00Z'},historyGeneration);
+      timeline.append(stored);
+      handleIncomingEvent({kind:'state_change',data:{change:'resource_tick'},_history_gap:{reason:'persist_error',lost_events:1}});
+      mergeAdjacentHistoryGaps();
+     });
+     const rows=await notices(frame);
+     assert.equal(rows.filter(n=>n.reason==='live_unstored').length,1,'HCG_LIVE_AND_STORED_FAILURE_TYPES_SEPARATE');
+     assert.equal(rows.filter(n=>n.reason==='persist_error').length,2,'HCG_STORED_FAILURES_NOT_SWALLOWED');
     }
     if(name==='dedup'){
      for(const b of [15,12])await frame.evaluate(b=>loadSessionHistory(b),b);

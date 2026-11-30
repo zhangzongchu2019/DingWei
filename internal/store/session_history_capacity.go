@@ -126,3 +126,25 @@ func mergeCapacityHistoryGapTx(ctx context.Context, tx *sql.Tx, k historyKey, ge
 	}
 	return nil
 }
+
+// Failed appends do not consume a sequence number. Split a newly evicted batch
+// at their after_seq points, not only at joins to previously stored capacity rows.
+func capacityHistoryBatchBreaksTx(ctx context.Context, tx *sql.Tx, k historyKey, generation string, first, last int64) (map[int64]bool, error) {
+	if first >= last {
+		return nil, nil
+	}
+	rows, e := tx.QueryContext(ctx, `SELECT after_seq FROM session_history_gap WHERE owner_key=? AND agent_key_id=? AND session_name=? AND generation=? AND after_seq>=? AND after_seq<? AND reason<>'agent_capacity'`, k.owner, k.agent, k.session, generation, first, last)
+	if e != nil {
+		return nil, e
+	}
+	defer rows.Close()
+	result := map[int64]bool{}
+	for rows.Next() {
+		var after int64
+		if e = rows.Scan(&after); e != nil {
+			return nil, e
+		}
+		result[after] = true
+	}
+	return result, rows.Err()
+}

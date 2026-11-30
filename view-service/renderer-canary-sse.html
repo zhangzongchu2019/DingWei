@@ -5765,6 +5765,7 @@
       return '这段历史未保存';
     }
     function historyGapRange(node, gap) {
+      if (Number.isSafeInteger(gap?.after_seq) && gap.after_seq >= 0) node.dataset.historyGapAfter = String(gap.after_seq);
       if (!Number.isSafeInteger(gap?.after_seq) || !Number.isSafeInteger(gap?.before_seq) ||
           gap.after_seq < 0 || gap.before_seq <= gap.after_seq + 1) return;
       const first = gap.after_seq + 1, last = gap.before_seq - 1;
@@ -5798,19 +5799,33 @@
       }
       return notice;
     }
-    function capacityHistoryNodesJoin(a, b) {
+    function capacityHistoryNodesJoin(a, b, failureBoundaries) {
       if (a.dataset.historyGapGeneration !== b.dataset.historyGapGeneration) return false;
       const af = Number(a.dataset.historyGapFirst), al = Number(a.dataset.historyGapLast);
       const bf = Number(b.dataset.historyGapFirst), bl = Number(b.dataset.historyGapLast);
+      const points = failureBoundaries.get(a.dataset.historyGapGeneration) || [];
+      let lo = 0, hi = points.length;
+      const first = Math.min(af, bf);
+      while (lo < hi) { const mid = (lo + hi) >>> 1; if (points[mid] < first) lo = mid + 1; else hi = mid; }
+      if (lo < points.length && points[lo] < Math.max(al, bl)) return false;
       return [af, al, bf, bl].every(Number.isSafeInteger) && af <= bl + 1 && bf <= al + 1;
     }
     function mergeAdjacentHistoryGaps() {
+      const children = [...timeline.children], failureBoundaries = new Map();
+      for (const node of children) {
+        if (!node.classList.contains('history-gap-notice') || node.dataset.historyGapReason === 'agent_capacity') continue;
+        const after = Number(node.dataset.historyGapAfter), generation = node.dataset.historyGapGeneration;
+        if (!generation || !Number.isSafeInteger(after) || after < 0) continue;
+        if (!failureBoundaries.has(generation)) failureBoundaries.set(generation, []);
+        failureBoundaries.get(generation).push(after);
+      }
+      for (const points of failureBoundaries.values()) points.sort((a, b) => a - b);
       let previous = null;
-      for (const node of [...timeline.children]) {
+      for (const node of children) {
         const reason = node.dataset.historyGapReason || 'live_unstored';
         const sameKind = previous && reason === (previous.dataset.historyGapReason || 'live_unstored');
         const mergeable = sameKind && (reason === 'live_unstored' ||
-          reason === 'agent_capacity' && capacityHistoryNodesJoin(previous, node));
+          reason === 'agent_capacity' && capacityHistoryNodesJoin(previous, node, failureBoundaries));
         if (node.classList.contains('history-gap-notice') && previous?.classList.contains('history-gap-notice') && mergeable) {
           previous.dataset.historyGapCount = String((Number(previous.dataset.historyGapCount) || 1) + (Number(node.dataset.historyGapCount) || 1));
           if (reason === 'agent_capacity') {

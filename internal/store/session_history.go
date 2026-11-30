@@ -708,8 +708,19 @@ func deleteHistoryRowsProtected(ctx context.Context, tx *sql.Tx, rows []historyR
 				j++
 			}
 			if reason == "agent_capacity" {
-				if e := mergeCapacityHistoryGapTx(ctx, tx, k, g[i].generation, g[i].seq, g[j-1].seq, g[i].at, g[j-1].at, int64(j-i)); e != nil {
+				breaks, e := capacityHistoryBatchBreaksTx(ctx, tx, k, g[i].generation, g[i].seq, g[j-1].seq)
+				if e != nil {
 					return e
+				}
+				for first := i; first < j; {
+					last := first + 1
+					for last < j && !breaks[g[last-1].seq] {
+						last++
+					}
+					if e = mergeCapacityHistoryGapTx(ctx, tx, k, g[first].generation, g[first].seq, g[last-1].seq, g[first].at, g[last-1].at, int64(last-first)); e != nil {
+						return e
+					}
+					first = last
 				}
 			} else if _, e := tx.ExecContext(ctx, `INSERT INTO session_history_gap(gap_id,owner_key,agent_key_id,session_name,generation,after_seq,before_seq,started_at_ms,ended_at_ms,reason,lost_event_count) VALUES(?,?,?,?,?,?,?, ?,?,?,?)`, randomHistoryID(), k.owner, k.agent, k.session, g[i].generation, g[i].seq-1, g[j-1].seq+1, g[i].at, g[j-1].at, reason, int64(j-i)); e != nil {
 				return e
