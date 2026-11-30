@@ -4,6 +4,12 @@
 
 | 变更 | 任务号 | 判定 | 证据坐标 / 交接 |
 |---|---|---|
+| `r68-integration-v2` | T-01 | 甲 | docs/reviews/r68-integration-v2-20261128/REPORT.md @ a1c2a44f931c714cfb3e7b5d3e274613b596eff8 |
+| `r68-integration-v2` | T-02 | 甲 | docs/reviews/r68-integration-v2-20261128/REPORT.md @ a1c2a44f931c714cfb3e7b5d3e274613b596eff8 |
+| `r68-integration-v2` | T-03 | 甲 | docs/reviews/r68-integration-v2-20261128/REPORT.md @ a1c2a44f931c714cfb3e7b5d3e274613b596eff8 |
+| `r68-integration-v2` | T-04 | 甲 | docs/reviews/r68-integration-v2-20261128/REPORT.md @ a1c2a44f931c714cfb3e7b5d3e274613b596eff8 |
+| `r68-integration-v2` | T-05 | 甲 | docs/reviews/r68-integration-v2-20261128/REPORT.md @ a1c2a44f931c714cfb3e7b5d3e274613b596eff8 |
+| `console-hide-dissolved-rework` | T-05 | 乙 | 交接依据：本次结项指令所引业主验收㊿-补217；返工原始范围与 HD7 证据：docs/reviews/console-hide-dissolved-rework-20261128/REPORT.md @ 2600569b6b82ee9753b15494076b014556be95ac; 当前不归档，待实现修复与业主重验。 |
 | `agent-http-mcp-gateway` | T-04 | 乙 | 尚缺真实飞书网页登录/真实第三方 MCP SDK 对话式与自主循环互操作；由集成负责人安排真实身份与标准客户端验收。 证据/核对：docs/reviews/r53-mcpgw/EVIDENCE.md @ 0fe09b9e3df85ee8b32fe08cdeec60099d2b540c |
 | `agent-http-mcp-gateway` | T-05 | 甲 | docs/reviews/r53-mcpgw/EVIDENCE.md @ 0fe09b9e3df85ee8b32fe08cdeec60099d2b540c |
 | `agent-http-mcp-gateway` | T-06 | 甲 | docs/reviews/r53-extseat/EVIDENCE.md; docs/reviews/r53-mcpgw/EVIDENCE.md @ 0fe09b9e3df85ee8b32fe08cdeec60099d2b540c |

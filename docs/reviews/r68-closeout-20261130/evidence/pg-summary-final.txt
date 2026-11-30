@@ -1,0 +1,6 @@
+test_events {'pass': 3312, 'skip': 42}
+top_level_tests {'pass': 1825, 'skip': 24}
+package_events {'pass': 10}
+go_test_rc 0
+start_utc 2026-11-30T10:08:33Z
+end_utc 2026-11-30T10:21:49Z
