@@ -33,6 +33,8 @@ SUITES = (
     ("console_hide_dissolved_chromium", "node", ROOT / "view-service/console-hide-dissolved-regression.js"),
     ("console_hide_dissolved_webkit", "node", ROOT / "view-service/console-hide-dissolved-regression.js"),
     ("renderer_history_gap", "node", ROOT / "view-service/renderer-history-gap-regression.js"),
+    ("renderer_history_live_order_chromium", "node", ROOT / "view-service/renderer-history-live-order-regression.js"),
+    ("renderer_history_live_order_webkit", "node", ROOT / "view-service/renderer-history-live-order-regression.js"),
     ("renderer_initial_history", "node", ROOT / "view-service/renderer-initial-history-regression.js"),
     ("renderer_composer_bottom", "node", ROOT / "view-service/renderer-composer-bottom-regression.js"),
     ("feishu_account", "node", ROOT / "view-service/feishu-account-regression.js"),
@@ -104,6 +106,7 @@ SUITES = (
 SUITE_ARGS = {
     "renderer_idle_stream_http2_chromium": ("--http2",),
     "renderer_idle_stream_http2_webkit": ("--http2", "--webkit"),
+    "renderer_history_live_order_webkit": ("--webkit",),
     "renderer_idle_stream_webkit": ("--webkit",),
     "console_safari_ux_webkit": ("--webkit",),
     "console_hide_dissolved_webkit": ("--webkit",),

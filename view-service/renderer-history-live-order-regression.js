@@ -2,17 +2,20 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
-const { chromium } = require('playwright');
+const { chromium, webkit } = require('playwright');
+const args = process.argv.slice(2);
+const arg = key => args.find(value => value.startsWith(`${key}=`))?.slice(key.length + 1);
 
 const renderer = fs.readFileSync(process.env.RENDERER_OVERRIDE || path.join(__dirname, 'renderer-canary-sse.html'));
-const generation = 'history-order-test';
+const generation = 'current-generation';
+const oldGeneration = 'prior-generation';
 const baseTime = 1795740000000;
 const historyRows = [
-  [400, 'OLD_FIRST', baseTime],
+  [400, 'OLD_FIRST', null],
   [410, 'OLD_WITHOUT_TIMESTAMP', null],
-  [434, 'OLD_LAST', baseTime + 100000],
+  [434, 'OLD_LAST', null],
 ].map(([seq, text, ts]) => ({
-  cursor: { generation, seq }, event_id: `history-order-${seq}`,
+  cursor: { generation: oldGeneration, seq }, event_id: `history-order-${seq}`,
   received_at: new Date(baseTime + seq).toISOString(),
   event: { kind: 'assistant_text', text, delivery_id: `old-${seq}`,
     turn_id: `old-turn-${seq}`, ...(ts === null ? {} : { ts }) },
@@ -53,7 +56,7 @@ const server = http.createServer((req, res) => {
         data: { lifecycle: 'queued' },
         _history: { generation, seq: 435, event_id: 'new-input' } }), 100);
       setTimeout(() => emit({ kind: 'assistant_text', text: 'NEW_REPLY', delivery_id,
-        origin_delivery_id: delivery_id, turn_id: 'new-turn', ts: Date.now(),
+        origin_delivery_id: delivery_id, turn_id: 'new-turn',
         _history: { generation, seq: 436, event_id: 'new-reply' } }), 150);
       setTimeout(() => emit({ kind: 'delivery_update', schema_version: 'delivery.v2',
         observed_delivery_id: delivery_id, delivery: { role: 'primary' },
@@ -64,6 +67,9 @@ const server = http.createServer((req, res) => {
         cursor: 'queue:00000000000000000023:queued',
         data: { lifecycle: 'admitted' },
         _history: { generation, seq: 437, event_id: 'new-input-admitted' } }), 350);
+      setTimeout(() => emit({ kind: 'assistant_text', text: 'NO_TS_LIVE_REPLY', delivery_id: 'no-ts-live',
+        turn_id: 'no-ts-live-turn',
+        _history: { generation, seq: 438, event_id: 'no-ts-live-reply' } }), 450);
     });
     return;
   }
@@ -81,7 +87,12 @@ const server = http.createServer((req, res) => {
 
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  const engine = args.includes('--webkit') ? webkit : chromium;
+  const browser = await engine.launch({ headless: true,
+    ...(engine === chromium && process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}),
+    ...(engine === chromium ? { args: ['--no-sandbox'] } : {}),
+    ...(engine === webkit && (arg('--webkit-executable') || process.env.PW_WEBKIT_EXECUTABLE)
+      ? { executablePath: arg('--webkit-executable') || process.env.PW_WEBKIT_EXECUTABLE } : {}) });
   try {
     const page = await browser.newPage({ viewport: { width: 1100, height: 700 } });
     const errors = [];
@@ -91,22 +102,27 @@ const server = http.createServer((req, res) => {
     await page.locator('#humanInput').fill('NEW_INPUT');
     await page.locator('#sendBtn').click();
     await page.waitForFunction(() => document.querySelector('#timeline')?.innerText.includes('NEW_REPLY'));
+    await page.waitForFunction(() => document.querySelector('#timeline')?.innerText.includes('NO_TS_LIVE_REPLY'));
     await page.waitForTimeout(500);
     const state = await page.evaluate(() => {
       const nodes = [...timeline.children];
       return { inputIndex: nodes.findIndex(node => node.innerText.includes('NEW_INPUT')),
         replyIndex: nodes.findIndex(node => node.innerText.includes('NEW_REPLY')),
+        noTsReplyIndex: nodes.findIndex(node => node.innerText.includes('NO_TS_LIVE_REPLY')),
+        oldLastIndex: nodes.findIndex(node => node.innerText.includes('OLD_LAST')),
         count: nodes.length, texts: nodes.map(node => node.innerText), lastText: nodes.at(-1)?.innerText || '',
         gap: timeline.scrollHeight - timeline.scrollTop - timeline.clientHeight };
     });
     assert.deepEqual(errors, [], `browser errors: ${errors.join('; ')}`);
-    assert.equal(state.inputIndex, state.count - 1, JSON.stringify(state));
-    assert.equal(state.replyIndex, state.count - 1, JSON.stringify(state));
+    assert(state.inputIndex >= 0 && state.replyIndex >= state.inputIndex, JSON.stringify(state));
+    assert(state.oldLastIndex >= 0 && state.oldLastIndex < state.noTsReplyIndex, JSON.stringify(state));
+    assert.equal(state.noTsReplyIndex, state.count - 1, JSON.stringify(state));
     assert(state.gap <= 50, JSON.stringify(state));
     console.log('HISTORY_LIVE_ORDER_OK');
   } finally {
     await browser.close();
     for (const client of clients) client.end();
+    server.closeAllConnections();
     await new Promise(resolve => server.close(resolve));
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });
