@@ -1,0 +1,22 @@
+{
+ "gate": "run-build-tests.sh (full)",
+ "command": "mkdir -p /tmp/r69-rbt-home; sh scripts/run-build-tests.sh; echo GATE_RC=$?",
+ "cwd": "/home/is3/dw-r69-integration",
+ "source": "4ac0ec0cd2404ae450f8047502baea2c486fee2a",
+ "uid": 1006,
+ "env": {
+  "PATH_prefix": "/tmp/qwen-staleack-venv/bin",
+  "HOME": "/tmp/r69-rbt-home",
+  "GOPATH": "/home/is3/go",
+  "GOMODCACHE": "/home/is3/go/pkg/mod",
+  "GOPROXY": "https://goproxy.cn,direct"
+ },
+ "start_utc_approx": "2026-11-30T11:30:55Z",
+ "start_note": "由 ps etime 反推（11:33:54Z 时 etime 02:59），非逐秒埋点",
+ "end_utc": "2026-11-30T11:44:37Z",
+ "rc": 0,
+ "result": "BUILD_TESTS_OK helper_profiles=2 python=27 shell=2; HELPER_GATE_RESULT claude 1369/1369 rc0, codex 1369/1369 rc0; inventory files=100",
+ "dirty": true,
+ "dirty_note": "仅未跟踪 docs/reviews/r69-integration-20261130/（本件证据目录）；tracked diff 为空",
+ "end_note": "日志最后写入时刻（mtime）"
+}

@@ -1,0 +1,4 @@
+single-test isolation 2026-11-30T12:5xZ
+fix fc22a00f (worktree /home/is3/dw-review-staleack): FAIL helper_0233_test.go:169 out-of-scope helper blob changed tools/sessionhelper/tests/test_ack_outbox.py
+main 80c6e75d (worktree /tmp/wt-r69-main): ok internal/version 1.456s
+command: go test -count=1 -run TestExternalHelperPathsAndLockRemainBounded ./internal/version

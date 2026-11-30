@@ -1,0 +1,244 @@
+{
+  "main": "80c6e75d778382561274acf9a673c3fdf9ee0bf4",
+  "candidate_base": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
+  "integration_head": "4ac0ec0cd2404ae450f8047502baea2c486fee2a",
+  "criterion": "candidate own non-docs patch (base->tip) identical to (main->head) patch, index lines excluded; plus blob equality where main did not evolve the file",
+  "items": [
+    {
+      "name": "item1-console-view-startup-guard",
+      "tip": "5e8f698ebe32ce7db3c00c7fb149d2945e2deb3c",
+      "nondocs_files": 4,
+      "all_patches_preserved": true,
+      "files": [
+        {
+          "file": "internal/m8/console_auth.go",
+          "patch_preserved": true,
+          "blob_tip_equals_head": false,
+          "main_evolved_file": true
+        },
+        {
+          "file": "tools/run-browser-regressions.py",
+          "patch_preserved": true,
+          "blob_tip_equals_head": false,
+          "main_evolved_file": true
+        },
+        {
+          "file": "view-service/console-view-startup-regression.js",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "view-service/renderer-in-console-iframe-regression.js",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        }
+      ]
+    },
+    {
+      "name": "item2-hub-ingress-overflow",
+      "tip": "3016715017ba75e3167968d682f5796eb1178a97",
+      "nondocs_files": 18,
+      "all_patches_preserved": true,
+      "files": [
+        {
+          "file": "internal/m8/agent_ws.go",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "internal/m8/amr.go",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "internal/m8/hub.go",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "internal/m8/ingress_overflow_probe_test.go",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "internal/m8/session_diag.go",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "internal/m8/session_event_batch.go",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "internal/m8/session_frame_counts.go",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "internal/m8/session_ingress.go",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "internal/m8/session_ingress_callbacks_test.go",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "internal/m8/session_ingress_lanes_test.go",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "internal/m8/session_ingress_load_test.go",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "internal/m8/session_ingress_replay_test.go",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "internal/m8/terminal.go",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "internal/m8/view_mention_reply.go",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "internal/store/session_history.go",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "internal/store/session_history_batch_test.go",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "tools/hub-ingress-overflow-mutate.py",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "tools/hub-ingress-overflow/run-probes.py",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        }
+      ]
+    },
+    {
+      "name": "item3-mcp-auto-recv-frozen",
+      "tip": "8eb023bbc9cbb5e68fd4ba1fd1e6abdb985991b2",
+      "nondocs_files": 9,
+      "all_patches_preserved": true,
+      "files": [
+        {
+          "file": "tools/mcp-auto-recv/auth.py",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "tools/mcp-auto-recv/install.py",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "tools/mcp-auto-recv/jsonc.py",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "tools/mcp-auto-recv/mutations.py",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "tools/mcp-auto-recv/recv.py",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "tools/mcp-auto-recv/runner.py",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "tools/mcp-auto-recv/secure.py",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "tools/mcp-auto-recv/summary_claude.py",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "tools/mcp-auto-recv/test_recv.py",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        }
+      ]
+    },
+    {
+      "name": "item4-helper-stale-ack",
+      "tip": "fc22a00f2e0a019c312cc31ae679471c41f8067f",
+      "nondocs_files": 3,
+      "all_patches_preserved": true,
+      "files": [
+        {
+          "file": "tools/sessionhelper/sessionhelper/app.py",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "tools/sessionhelper/tests/test_ack_outbox.py",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        },
+        {
+          "file": "tools/sessionhelper/tests/test_connection_claim_cancellation.py",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        }
+      ]
+    }
+  ]
+}
