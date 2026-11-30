@@ -87,7 +87,9 @@ const notices=frame=>frame.evaluate(()=>[...document.querySelectorAll('#timeline
       return {cards:timeline.querySelectorAll('.history-gap-notice').length,scrollable:timeline.scrollHeight>timeline.clientHeight+1};
      });
      assert.deepEqual(geometry,{cards:100,scrollable:true},'HCG_REAL_FAILURE_LAYOUT_PRECONDITION');
-     await frame.evaluate(()=>{timelineAtBottom=true;historyNearTop=false;timeline.scrollTop=0;timeline.dispatchEvent(new WheelEvent('wheel',{deltaY:-300,bubbles:true}));});
+     await frame.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+     await frame.waitForFunction(()=>timeline.scrollTop===0&&followScrollFrame===null&&!historyLoading);
+     await frame.evaluate(()=>{timelineAtBottom=true;historyNearTop=false;timeline.dispatchEvent(new WheelEvent('wheel',{deltaY:-300,bubbles:true}));});
      const loaded=await frame.getByText('HCG_OLDER_AFTER_FAILURES').waitFor({timeout:4000}).then(()=>true,()=>false);
      assert(loaded,'HCG_REAL_FAILURE_CARDS_DO_NOT_BLOCK_MANUAL_PAGING');
      assert.equal(historyRequests,6,'HCG_MANUAL_GESTURE_ONE_MORE_PAGE');
