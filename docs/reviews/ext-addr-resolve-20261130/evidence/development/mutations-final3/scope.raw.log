@@ -1,0 +1,6 @@
+=== RUN   TestSendTargetFourFormsAndUnauthorizedNames
+    send_target_test.go:48: SAR_AUTH_SCOPE hidden={Status:unique Target:0xc0001c80e0 Candidates:[] Total:0} err=<nil>
+--- FAIL: TestSendTargetFourFormsAndUnauthorizedNames (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/identity	0.003s
+FAIL

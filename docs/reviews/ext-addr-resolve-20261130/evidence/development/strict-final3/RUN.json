@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "ext-addr-resolve",
+    "--strict"
+  ],
+  "phase": "target",
+  "label": "strict-final3",
+  "uid": 1001,
+  "start": "2026-11-30T16:29:54.165603+00:00",
+  "source": "c217d0cf7f83e1c16511313d092eec095678c976",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; external address resolver implementation gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.qypcw6ce",
+  "untracked_hashes": {},
+  "status_before": "",
+  "status_after": "",
+  "rc": 0,
+  "end": "2026-11-30T16:29:54.852678+00:00"
+}

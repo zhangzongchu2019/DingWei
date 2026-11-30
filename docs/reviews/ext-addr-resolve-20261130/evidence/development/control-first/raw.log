@@ -1,0 +1,10 @@
+=== RUN   TestSendTargetControlConnectionAndLimits
+2026/11/30 16:15:19 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:15:19 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:15:19 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=1ms register_lock=0s
+    target_resolve_test.go:160: SAR_CAP_NONCE_SOURCE map[cap_nonce:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa no_mirror:true nonce:cccccccccccccccccccccccccccccccc result:map[status:invalid_target] sender_agent_id:ag_7a7b7c13b7f55c83f6785cafce339185 system:true type:target_resolve_result_v1 version:1]
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":827,"queue_peak_items":3,"reader_age_ms":0,"reader_frame_bytes":308,"reader_frame_type":"text","reason":"hub_shutdown","session":"opus50ts","utc":"2026-11-30T16:15:19.751996409Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":383}
+--- FAIL: TestSendTargetControlConnectionAndLimits (0.21s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.218s
+FAIL

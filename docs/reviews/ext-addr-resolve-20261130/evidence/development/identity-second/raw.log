@@ -1,0 +1,8 @@
+=== RUN   TestSendTargetFourFormsAndUnauthorizedNames
+--- PASS: TestSendTargetFourFormsAndUnauthorizedNames (0.00s)
+=== RUN   TestSendTargetAmbiguityDedupAndInvalidFull
+--- PASS: TestSendTargetAmbiguityDedupAndInvalidFull (0.00s)
+=== RUN   TestSendTargetRevocationAndStoreFailure
+--- PASS: TestSendTargetRevocationAndStoreFailure (0.00s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/identity	0.003s

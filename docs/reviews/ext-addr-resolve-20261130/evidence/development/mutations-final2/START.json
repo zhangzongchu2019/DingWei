@@ -1,0 +1,18 @@
+{
+  "command": [
+    "python3",
+    "docs/reviews/ext-addr-resolve-20261130/run_mutations.py",
+    "/tmp/ext-addr-resolve-gates-20261130/mutations-final2"
+  ],
+  "phase": "target",
+  "label": "mutations-final2",
+  "uid": 1001,
+  "start": "2026-11-30T16:28:12.842527+00:00",
+  "source": "6e69a262b0650e2c7499a788166a7c617812e33a",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; external address resolver implementation gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.pv5_rtj9",
+  "untracked_hashes": {},
+  "status_before": ""
+}

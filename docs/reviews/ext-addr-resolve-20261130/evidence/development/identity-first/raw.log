@@ -1,0 +1,4 @@
+# github.com/zhangzongchu2019/dingwei/internal/identity [github.com/zhangzongchu2019/dingwei/internal/identity.test]
+internal/identity/send_target_pg.go:25:10: multiple-value s.queryRow(ctx, `SELECT to_regclass('np_temp_group') IS NOT NULL`) (value of type (*sql.Row, error)) in single-value context
+FAIL	github.com/zhangzongchu2019/dingwei/internal/identity [build failed]
+FAIL

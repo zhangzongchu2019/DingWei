@@ -1,0 +1,22 @@
+{
+  "command": [
+    "go",
+    "test",
+    "-count=1",
+    "-v",
+    "-run",
+    "^TestSendTargetMatrixPG$",
+    "./internal/m8"
+  ],
+  "phase": "target",
+  "label": "ack-business",
+  "uid": 1001,
+  "start": "2026-11-30T16:27:19.540599+00:00",
+  "source": "2110472ec33b928e8337ed7c5e85567f0602c628",
+  "dirty": true,
+  "input_diff_sha256": "45aebcc7b4ecacc60ea2a9f92049e0884e1a685e8f075aa580794114cf959175",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; external address resolver implementation gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.zl7rvp6y",
+  "untracked_hashes": {},
+  "status_before": " M internal/m8/target_resolve_test.go\n"
+}

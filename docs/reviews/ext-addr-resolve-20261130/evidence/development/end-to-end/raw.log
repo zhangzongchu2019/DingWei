@@ -1,0 +1,96 @@
+=== RUN   TestExternalTargetOldAndNewHelperPG
+2026/11/30 16:22:10 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:22:10 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+    ext_target_fix_test.go:102: synthetic cross-owner source=zzc external=ex0fe7ba64e7b14cd167065d6c
+=== RUN   TestExternalTargetOldAndNewHelperPG/0.2.3.41
+2026/11/30 16:22:13 session handshake timing key_id=u_zzc session=opus50ts total=2ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 16:22:13 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_reconnected released=0
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":472,"queue_peak_items":1,"reader_age_ms":105,"reader_frame_bytes":472,"reader_frame_type":"text","reason":"peer_normal","session":"opus50ts","utc":"2026-11-30T16:22:13.714008888Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":99,"write_budget_ms":5000,"write_bytes":410}
+2026/11/30 16:22:13 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=0
+    ext_target_fix_test.go:125: EXT_TARGET_HELPER_ROUNDTRIP 0.2.3.41 {"version": "0.2.3.41", "phase": "unknown", "delivery_id": null, "source_id": "3bbd7453a9f044d39496630c3c69d814"}
+=== RUN   TestExternalTargetOldAndNewHelperPG/0.2.3.47
+2026/11/30 16:22:13 session handshake timing key_id=u_zzc session=opus50ts total=2ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 16:22:13 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=2 reason=session_reconnected released=0
+{"conn_seq":2,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":472,"queue_peak_items":1,"reader_age_ms":19,"reader_frame_bytes":472,"reader_frame_type":"text","reason":"peer_normal","session":"opus50ts","utc":"2026-11-30T16:22:14.005703767Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":8,"write_budget_ms":5000,"write_bytes":410}
+2026/11/30 16:22:14 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=2 reason=session_disconnected released=0
+    ext_target_fix_test.go:125: EXT_TARGET_HELPER_ROUNDTRIP 0.2.3.47 {"version": "0.2.3.47", "phase": "hub_durable_queued", "delivery_id": "dw-ext_3627a0b2236df193a4c3998828433bc719f45605d43517a38bf0319e4a226a7f", "source_id": "653b875e8f074f1ab6c3ef7e57c53671"}
+=== RUN   TestExternalTargetOldAndNewHelperPG/current
+2026/11/30 16:22:14 session handshake timing key_id=u_zzc session=opus50ts total=2ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 16:22:14 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=3 reason=session_reconnected released=0
+{"conn_seq":3,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":472,"queue_peak_items":1,"reader_age_ms":58,"reader_frame_bytes":472,"reader_frame_type":"text","reason":"peer_normal","session":"opus50ts","utc":"2026-11-30T16:22:14.296211502Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":51,"write_budget_ms":5000,"write_bytes":410}
+2026/11/30 16:22:14 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=3 reason=session_disconnected released=0
+    ext_target_fix_test.go:125: EXT_TARGET_HELPER_ROUNDTRIP current [ipc_listener] listening on /tmp/drd.hdaoe1q7/TestExternalTargetOldAndNewHelperPGcurrent3693507745/001/ipc.sock
+        {"version": "current", "phase": "hub_durable_queued", "delivery_id": "dw-ext_1639a0a708017a7ae9d880689e27f9229893d966d8701c2fee54d01d98acc934", "source_id": "0820a1e69d3b4016b8ee306f9921c65a"}
+=== RUN   TestExternalTargetOldAndNewHelperPG/resolve-full
+2026/11/30 16:22:14 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 16:22:14 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=4 reason=session_reconnected released=0
+{"conn_seq":4,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":472,"queue_peak_items":1,"reader_age_ms":17,"reader_frame_bytes":472,"reader_frame_type":"text","reason":"peer_normal","session":"opus50ts","utc":"2026-11-30T16:22:14.52294002Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":9,"write_budget_ms":5000,"write_bytes":410}
+2026/11/30 16:22:14 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=4 reason=session_disconnected released=0
+    ext_target_fix_test.go:125: EXT_TARGET_HELPER_ROUNDTRIP resolve-full {"version": "resolve-full", "phase": "hub_durable_queued", "delivery_id": "dw-ext_10bc03f91fbd9bc0e032a4d82bed7a0ff121020279a17cb7d1ebf831c1d3bc50", "source_id": "df2b9bee89574f509b68063fe8548ea4"}
+=== RUN   TestExternalTargetOldAndNewHelperPG/resolve-short
+2026/11/30 16:22:14 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 16:22:14 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=5 reason=session_reconnected released=0
+{"conn_seq":5,"event":"session_end","last_worker_type":"session_capabilities","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":374,"queue_peak_items":1,"reader_age_ms":73,"reader_frame_bytes":374,"reader_frame_type":"text","reason":"peer_normal","session":"opus50ts","utc":"2026-11-30T16:22:14.726455265Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":71,"write_budget_ms":20000,"write_bytes":355}
+2026/11/30 16:22:14 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=5 reason=session_disconnected released=0
+    ext_target_fix_test.go:123: EXT_TARGET_HELPER_ROUNDTRIP resolve-short exit status 1 Traceback (most recent call last):
+          File "<string>", line 74, in <module>
+          File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+            return runner.run(main)
+                   ^^^^^^^^^^^^^^^^
+          File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+            return self._loop.run_until_complete(task)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+            return future.result()
+                   ^^^^^^^^^^^^^^^
+          File "<string>", line 34, in main
+        AssertionError: ('EXT_TARGET_LOCAL_ADMISSION', {'phase': 'rejected', 'accepted_by': 'none', 'outcome': 'definitive_failure', 'reason': 'invalid_external_target', 'retryable': False, 'request_id': 'synthetic-resolve-short'})
+=== RUN   TestExternalTargetOldAndNewHelperPG/resolve-ag
+2026/11/30 16:22:14 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 16:22:14 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=6 reason=session_reconnected released=0
+{"conn_seq":6,"event":"session_end","last_worker_type":"session_capabilities","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":374,"queue_peak_items":1,"reader_age_ms":64,"reader_frame_bytes":374,"reader_frame_type":"text","reason":"peer_normal","session":"opus50ts","utc":"2026-11-30T16:22:14.908877171Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":60,"write_budget_ms":20000,"write_bytes":355}
+2026/11/30 16:22:14 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=6 reason=session_disconnected released=0
+    ext_target_fix_test.go:123: EXT_TARGET_HELPER_ROUNDTRIP resolve-ag exit status 1 Traceback (most recent call last):
+          File "<string>", line 74, in <module>
+          File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+            return runner.run(main)
+                   ^^^^^^^^^^^^^^^^
+          File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+            return self._loop.run_until_complete(task)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+            return future.result()
+                   ^^^^^^^^^^^^^^^
+          File "<string>", line 34, in main
+        AssertionError: ('EXT_TARGET_LOCAL_ADMISSION', {'phase': 'rejected', 'accepted_by': 'none', 'outcome': 'definitive_failure', 'reason': 'target_identity_unavailable', 'retryable': True, 'request_id': 'synthetic-resolve-ag'})
+=== RUN   TestExternalTargetOldAndNewHelperPG/resolve-display
+2026/11/30 16:22:15 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 16:22:15 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=7 reason=session_reconnected released=0
+{"conn_seq":7,"event":"session_end","last_worker_type":"session_capabilities","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":374,"queue_peak_items":1,"reader_age_ms":75,"reader_frame_bytes":374,"reader_frame_type":"text","reason":"peer_normal","session":"opus50ts","utc":"2026-11-30T16:22:15.096640645Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":71,"write_budget_ms":20000,"write_bytes":355}
+2026/11/30 16:22:15 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=7 reason=session_disconnected released=0
+    ext_target_fix_test.go:123: EXT_TARGET_HELPER_ROUNDTRIP resolve-display exit status 1 Traceback (most recent call last):
+          File "<string>", line 74, in <module>
+          File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+            return runner.run(main)
+                   ^^^^^^^^^^^^^^^^
+          File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+            return self._loop.run_until_complete(task)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+            return future.result()
+                   ^^^^^^^^^^^^^^^
+          File "<string>", line 34, in main
+        AssertionError: ('EXT_TARGET_LOCAL_ADMISSION', {'phase': 'rejected', 'accepted_by': 'none', 'outcome': 'definitive_failure', 'reason': 'target_identity_unavailable', 'retryable': True, 'request_id': 'synthetic-resolve-display'})
+2026/11/30 16:22:15 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":8,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":707,"queue_peak_items":2,"reader_age_ms":2,"reader_frame_bytes":424,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-30T16:22:15.158993233Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":5000,"write_bytes":375}
+--- FAIL: TestExternalTargetOldAndNewHelperPG (5.30s)
+    --- PASS: TestExternalTargetOldAndNewHelperPG/0.2.3.41 (0.59s)
+    --- PASS: TestExternalTargetOldAndNewHelperPG/0.2.3.47 (0.29s)
+    --- PASS: TestExternalTargetOldAndNewHelperPG/current (0.28s)
+    --- PASS: TestExternalTargetOldAndNewHelperPG/resolve-full (0.23s)
+    --- FAIL: TestExternalTargetOldAndNewHelperPG/resolve-short (0.19s)
+    --- FAIL: TestExternalTargetOldAndNewHelperPG/resolve-ag (0.18s)
+    --- FAIL: TestExternalTargetOldAndNewHelperPG/resolve-display (0.19s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	5.305s
+FAIL

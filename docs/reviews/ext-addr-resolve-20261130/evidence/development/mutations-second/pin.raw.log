@@ -1,0 +1,32 @@
+F
+======================================================================
+FAIL: test_resolve_before_admission_and_reconnect_does_not_retarget (test_target_resolver.TargetResolverTest.test_resolve_before_admission_and_reconnect_does_not_retarget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/wt-coder-ext-addr-resolve-20261130/tools/sessionhelper/tests/test_target_resolver.py", line 52, in test_resolve_before_admission_and_reconnect_does_not_retarget
+    self.assertEqual(tuple(row),('original-id','receiver.owner'),'SAR_PIN_STABLE_ID')
+AssertionError: Tuples differ: ('replacement', 'receiver.newowner') != ('original-id', 'receiver.owner')
+
+First differing element 0:
+'replacement'
+'original-id'
+
+- ('replacement', 'receiver.newowner')
++ ('original-id', 'receiver.owner') : SAR_PIN_STABLE_ID
+
+----------------------------------------------------------------------
+Ran 1 test in 0.084s
+
+FAILED (failures=1)

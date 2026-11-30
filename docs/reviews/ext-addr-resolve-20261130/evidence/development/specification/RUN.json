@@ -1,0 +1,35 @@
+{
+  "command": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "ext-addr-resolve",
+    "--strict"
+  ],
+  "phase": "target",
+  "label": "specification",
+  "uid": 1001,
+  "start": "2026-11-30T16:16:48.404060+00:00",
+  "source": "edb83a8345e4599caf938b65c36b38e453fdd9fd",
+  "dirty": true,
+  "input_diff_sha256": "7764299639b7b27c06722814b8d1221371ee42d07beb67ef5e0cd6babf074b20",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; default rules implementation gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.b2yntg3q",
+  "untracked_hashes": {
+    "internal/identity/send_target.go": "adac20bd9ecb748bef6142803d69283c266c05e62ec9f2f6b1f4edd0f43eaf26",
+    "internal/identity/send_target_pg.go": "7c72741cc492a42bb903a4d978ec8c9c270c63585ef8edb50c4a2ab2e6e54ff0",
+    "internal/identity/send_target_test.go": "f5cd6cc50d42d37a01510cab5bef60135cff9d83d02072fc57962b6c7d2eb01b",
+    "internal/m8/target_resolve.go": "d468fc3d63981097b7f8df316ab4aa3b0c49049660fa68fc07c898748f6606fd",
+    "internal/m8/target_resolve_test.go": "c4185dcb56d0a46a4b7b898b884239c03b7d95cf73a522bbc31a699351053c7f",
+    "openspec/changes/ext-addr-resolve/context.md": "dda538cbf83bdd8ebd2d238b647028c231230738599019dbe952e0b853ffa3fc",
+    "openspec/changes/ext-addr-resolve/design.md": "151a9c7ff7672113b8df6a13452283e317bca8f5aeb2cfd9b7a175baf61a93f3",
+    "openspec/changes/ext-addr-resolve/proposal.md": "0c80335832e91e611b5f19569e6547f74546a6abc1efde5e1571581bd644f2d1",
+    "openspec/changes/ext-addr-resolve/specs/send-target-resolution/spec.md": "1c5d4985c3b5a51a292abe81a34cc7c0cf9f372e69c21f9eec4acc15333c4f74",
+    "openspec/changes/ext-addr-resolve/tasks.md": "201a74d989a75e69f0a629ba6a9e2d237f7e65aaf911b1dec19f30eeb074ac4a",
+    "tools/sessionhelper/sessionhelper/target_resolver.py": "4df14041705b42fcbf8151cf093e1d62f8e10cacb96d2fc1e895021e2b217e56",
+    "tools/sessionhelper/tests/test_target_resolver.py": "6b6c6262d3d1e9a3e047a104dfbe36805109de6750e2c36bb6b818c6d31d4731"
+  },
+  "status_before": " M deploy/test_build_entrypoints.py\n M internal/m8/ext_target_fix_test.go\n M internal/m8/hub.go\n M internal/m8/outbound_receipt.go\n M internal/m8/outbound_recovery.go\n M scripts/helper-test-files.txt\n M tools/sessionhelper/sessionhelper/app.py\n M tools/sessionhelper/sessionhelper/config.py\n M tools/sessionhelper/sessionhelper/outbound_queue.py\n M tools/sessionhelper/sessionhelper/outbound_receipt.py\n M tools/sessionhelper/sessionhelper/outbound_recovery.py\n?? internal/identity/send_target.go\n?? internal/identity/send_target_pg.go\n?? internal/identity/send_target_test.go\n?? internal/m8/target_resolve.go\n?? internal/m8/target_resolve_test.go\n?? openspec/changes/ext-addr-resolve/\n?? tools/sessionhelper/sessionhelper/target_resolver.py\n?? tools/sessionhelper/tests/test_target_resolver.py\n",
+  "status_after": " M deploy/test_build_entrypoints.py\n M internal/m8/ext_target_fix_test.go\n M internal/m8/hub.go\n M internal/m8/outbound_receipt.go\n M internal/m8/outbound_recovery.go\n M scripts/helper-test-files.txt\n M tools/sessionhelper/sessionhelper/app.py\n M tools/sessionhelper/sessionhelper/config.py\n M tools/sessionhelper/sessionhelper/outbound_queue.py\n M tools/sessionhelper/sessionhelper/outbound_receipt.py\n M tools/sessionhelper/sessionhelper/outbound_recovery.py\n?? internal/identity/send_target.go\n?? internal/identity/send_target_pg.go\n?? internal/identity/send_target_test.go\n?? internal/m8/target_resolve.go\n?? internal/m8/target_resolve_test.go\n?? openspec/changes/ext-addr-resolve/\n?? tools/sessionhelper/sessionhelper/target_resolver.py\n?? tools/sessionhelper/tests/test_target_resolver.py\n",
+  "rc": 0,
+  "end": "2026-11-30T16:16:48.880768+00:00"
+}
