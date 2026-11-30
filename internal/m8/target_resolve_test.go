@@ -204,7 +204,7 @@ func TestSendTargetMatrixPG(t *testing.T) {
 		if conn == nil {
 			t.Fatal(status, b)
 		}
-		v.sendEnv(conn, model.Envelope{ID: randomHex(16), To: "workpulse#enrolled", Meta: map[string]any{"type": "session_capabilities", "delivery_ack_v1": true}})
+		v.sendEnv(conn, model.Envelope{ID: randomHex(16), To: "workpulse#enrolled", Meta: map[string]any{"type": "session_capabilities", "delivery_ack_v1": true, "delivery_ack_v2": true, "processing_mode": "driver"}})
 		waitFor(t, time.Second, "internal queue capability", func() bool {
 			supported, found, e := v.hub.Repo.SessionEndpointDeliveryACK(ctx, "u_inside", "ag13")
 			return e == nil && found && supported
@@ -222,6 +222,12 @@ func TestSendTargetMatrixPG(t *testing.T) {
 			t.Fatal("SAR_INTERNAL_DELIVERY", id, delivered)
 		}
 		v.sendEnv(iw.conn, model.Envelope{ID: randomHex(16), To: "workpulse#enrolled", Meta: map[string]any{"type": "delivery_ack", "delivery_id": metaString(delivered.Meta, "delivery_id"), "state": "queued", "ack_protocol": metaInt(delivered.Meta, "delivery_ack_protocol"), "ack_generation": metaInt(delivered.Meta, "ack_generation"), "processing_mode": metaString(delivered.Meta, "processing_mode"), "occurred_at": time.Now().UTC().Format(time.RFC3339Nano)}})
+		deliveryID := metaString(delivered.Meta, "delivery_id")
+		waitFor(t, time.Second, "SAR_INTERNAL_ACK_COMMITTED", func() bool {
+			row, e := v.hub.Repo.GetSessionDelivery(ctx, deliveryID)
+			return e == nil && row != nil && row.AckProtocol == 2 && row.State == "delivered" && row.DeliveredAt != nil
+		})
+		t.Log("SAR_INTERNAL_ACK_COMMITTED", id)
 	}
 	for _, online := range []bool{false, true} {
 		if online {
