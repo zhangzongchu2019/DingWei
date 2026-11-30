@@ -32,3 +32,5 @@ resolveAgentAlias只从请求上下文的subAgentClientKey取得认证sessionCli
 同一独立测试文件在edb83a83与候选执行15格：默认关/旧.47/显式false/撤回/重连旧.47×外部裸短名/AG/显示名。真实WS能力协商、RouteEnvelope连接上下文、真实WS失败回包、PG外部队列均核；错误/失败body/队列数逐行比较。各模式精确full旧路径仍入队；候选另验协商后普通四形态及WS真入队，并拒无上下文借cap。基线不具新capability，候选启用正例单列，不能冒称它们在旧版也支持。
 
 收到本令时18:58:29，已推的版本位5449和报告3d不改写。本修复追加其后，保留0.2.3.51，修复提交作为新SOURCE完整重跑三门；旧SOURCE绿单不代表本阻断已解决。
+
+首轮b086整包两条旧测试失败，原因已由edb差异核实：原候选将未协商的跨属主短名改期望成功，并把禁用属主的旧失败文案改成新错误码。恢复agent_from_rewrite_test.go为edb83a83原始字节，不删旧断言；另加target_optin_enabled_test.go真实WS协商后内部cross-owner selector/普通短名成功，以及退组后的拒绝/不泄漏。产品guard与b086一致，修正测试后提交新SOURCE，三门重新整跑；首轮失败与各门真实SOURCE保留，不当通过。

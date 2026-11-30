@@ -194,7 +194,7 @@ func TestNewPlatformAgentOwnerResolutionSelectorIsolationAndRoster(t *testing.T)
 		t.Fatalf("new-platform roster=%v", names)
 	}
 	// Both exact-address and full-name selectors may cross owners after the
-	// existing group policy approves; authorized unique short selectors also resolve.
+	// existing group policy approves; short selectors remain owner-scoped.
 	e.sendEnv(a, model.Envelope{From: "opus50ts#" + placeholderFromKey, To: "Outsider.lb#" + placeholderFromKey, Body: "group-approved-full-address"})
 	if got := e.readEnvUntil(other, envelopeReadTimeout, func(env model.Envelope) bool { return env.Body == "group-approved-full-address" }); got == nil || got.To != sessionAddress("outsider", AgentKeyID("lbl")) {
 		t.Fatalf("group-approved cross-owner full_name address was not delivered: %+v", got)
@@ -205,15 +205,8 @@ func TestNewPlatformAgentOwnerResolutionSelectorIsolationAndRoster(t *testing.T)
 		t.Fatalf("group-approved cross-owner full_name selector was not delivered with its real sender: %+v", got)
 	}
 
-	// S-EXT-ADDR-RESOLVE: unique aliases may cross owners ONLY inside the
-	// sender's authorized set. Removing actual membership restores rejection.
-	e.sendEnv(a, model.Envelope{From: "opus50ts#" + placeholderFromKey, To: "#outsider", Body: "authorized-unique-short"})
-	if got := e.readEnvUntil(other, envelopeReadTimeout, func(env model.Envelope) bool { return env.Body == "authorized-unique-short" }); got == nil || got.To != sessionAddress("outsider", AgentKeyID("lbl")) || got.From != sessionAddress("opus50ts", AgentKeyID("zzc")) {
-		t.Fatalf("SAR_AUTHORIZED_CROSS_OWNER_SHORT %+v", got)
-	}
-	if err := e.svc.LeaveGroup(e.ctx, "lbl", codes[0], outsider.ID); err != nil {
-		t.Fatal(err)
-	}
+	// A name that exists only under another owner must be rejected, not globally
+	// resolved to that owner's Agent.
 	e.sendEnv(a, model.Envelope{From: "opus50ts#" + placeholderFromKey, To: "#outsider", Body: "must-not-cross-owner"})
 	rejected := e.readEnvUntil(a, envelopeReadTimeout, func(env model.Envelope) bool {
 		return strings.Contains(env.Body, "目标会话无法补全为在线 canonical 地址")
@@ -270,7 +263,7 @@ func TestDisabledNewPlatformOwnerAgentShortSelectorIsRejected(t *testing.T) {
 	}
 	e.sendEnv(a, model.Envelope{From: "opus50ts#" + placeholderFromKey, To: "#kimi", Body: "disabled-owner-must-not-route"})
 	rejected := e.readEnvUntil(a, envelopeReadTimeout, func(env model.Envelope) bool {
-		return strings.Contains(env.Body, "target_directory_unavailable")
+		return strings.Contains(env.Body, "目标会话无法补全为在线 canonical 地址")
 	})
 	if rejected == nil {
 		t.Fatal("disabled owner's short selector was not rejected")
