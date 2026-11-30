@@ -1,0 +1,163 @@
+[
+  {
+    "engine": "chromium",
+    "kind": "baseline",
+    "mutation": "",
+    "command": [
+      "node",
+      "view-service/console-temp-group-menu-regression.js"
+    ],
+    "start": "2026-11-30T07:43:31.127247+00:00",
+    "end": "2026-11-30T07:43:33.676340+00:00",
+    "rc": 0,
+    "business_red": false,
+    "assertion_failure": false,
+    "raw_sha256": "f41a1548ce54e9f1a3258e8b92430de584482a0edf1b4dd1a7ead9d41167bbeb"
+  },
+  {
+    "engine": "chromium",
+    "kind": "mutant-dissolved",
+    "mutation": "dissolved",
+    "command": [
+      "node",
+      "view-service/console-temp-group-menu-regression.js",
+      "--mutate=dissolved"
+    ],
+    "start": "2026-11-30T07:43:33.676591+00:00",
+    "end": "2026-11-30T07:43:35.784655+00:00",
+    "rc": 1,
+    "business_red": true,
+    "assertion_failure": true,
+    "raw_sha256": "022036b03a94ea4eb2803dee45e815c690fed3562a12ee33ca5e93b876c1a2a8"
+  },
+  {
+    "engine": "chromium",
+    "kind": "mutant-expired",
+    "mutation": "expired",
+    "command": [
+      "node",
+      "view-service/console-temp-group-menu-regression.js",
+      "--mutate=expired"
+    ],
+    "start": "2026-11-30T07:43:35.784849+00:00",
+    "end": "2026-11-30T07:43:37.673617+00:00",
+    "rc": 1,
+    "business_red": true,
+    "assertion_failure": true,
+    "raw_sha256": "319610ce557c8ba1fa133b8843714e90f8ea7c7ead5e7d704686ca9f7f5e5e34"
+  },
+  {
+    "engine": "chromium",
+    "kind": "mutant-filter",
+    "mutation": "filter",
+    "command": [
+      "node",
+      "view-service/console-temp-group-menu-regression.js",
+      "--mutate=filter"
+    ],
+    "start": "2026-11-30T07:43:37.682528+00:00",
+    "end": "2026-11-30T07:43:40.074806+00:00",
+    "rc": 1,
+    "business_red": true,
+    "assertion_failure": true,
+    "raw_sha256": "f8fc7aa8d15d5f5b0cb59f5afeb245a72720720ca9105df00fb5c95a2e4f7d8d"
+  },
+  {
+    "engine": "chromium",
+    "kind": "restored",
+    "mutation": "",
+    "command": [
+      "node",
+      "view-service/console-temp-group-menu-regression.js"
+    ],
+    "start": "2026-11-30T07:43:40.078026+00:00",
+    "end": "2026-11-30T07:43:42.025146+00:00",
+    "rc": 0,
+    "business_red": false,
+    "assertion_failure": false,
+    "raw_sha256": "f41a1548ce54e9f1a3258e8b92430de584482a0edf1b4dd1a7ead9d41167bbeb"
+  },
+  {
+    "engine": "webkit",
+    "kind": "baseline",
+    "mutation": "",
+    "command": [
+      "node",
+      "view-service/console-temp-group-menu-regression.js",
+      "--webkit"
+    ],
+    "start": "2026-11-30T07:43:42.025405+00:00",
+    "end": "2026-11-30T07:43:44.367672+00:00",
+    "rc": 0,
+    "business_red": false,
+    "assertion_failure": false,
+    "raw_sha256": "a7df89159891efa92a49348fcf4e0b86bcbb9eda0a182fc8f289342c8b22cf0a"
+  },
+  {
+    "engine": "webkit",
+    "kind": "mutant-dissolved",
+    "mutation": "dissolved",
+    "command": [
+      "node",
+      "view-service/console-temp-group-menu-regression.js",
+      "--webkit",
+      "--mutate=dissolved"
+    ],
+    "start": "2026-11-30T07:43:44.367915+00:00",
+    "end": "2026-11-30T07:43:46.172024+00:00",
+    "rc": 1,
+    "business_red": true,
+    "assertion_failure": true,
+    "raw_sha256": "764613c48d62364b5191b8f82e3d474edaee4d768c3a7358948a44816ec7fdbb"
+  },
+  {
+    "engine": "webkit",
+    "kind": "mutant-expired",
+    "mutation": "expired",
+    "command": [
+      "node",
+      "view-service/console-temp-group-menu-regression.js",
+      "--webkit",
+      "--mutate=expired"
+    ],
+    "start": "2026-11-30T07:43:46.172311+00:00",
+    "end": "2026-11-30T07:43:48.053448+00:00",
+    "rc": 1,
+    "business_red": true,
+    "assertion_failure": true,
+    "raw_sha256": "6fffcc4912168feac85feeb6ef28266a684187c5b70d04c3159a9eacfacd0069"
+  },
+  {
+    "engine": "webkit",
+    "kind": "mutant-filter",
+    "mutation": "filter",
+    "command": [
+      "node",
+      "view-service/console-temp-group-menu-regression.js",
+      "--webkit",
+      "--mutate=filter"
+    ],
+    "start": "2026-11-30T07:43:48.053754+00:00",
+    "end": "2026-11-30T07:43:49.934504+00:00",
+    "rc": 1,
+    "business_red": true,
+    "assertion_failure": true,
+    "raw_sha256": "766a61113a8e86cdde9f406037304fe10d5d9200e5748cd4b538be4ef35b3d13"
+  },
+  {
+    "engine": "webkit",
+    "kind": "restored",
+    "mutation": "",
+    "command": [
+      "node",
+      "view-service/console-temp-group-menu-regression.js",
+      "--webkit"
+    ],
+    "start": "2026-11-30T07:43:49.934857+00:00",
+    "end": "2026-11-30T07:43:51.907587+00:00",
+    "rc": 0,
+    "business_red": false,
+    "assertion_failure": false,
+    "raw_sha256": "a7df89159891efa92a49348fcf4e0b86bcbb9eda0a182fc8f289342c8b22cf0a"
+  }
+]

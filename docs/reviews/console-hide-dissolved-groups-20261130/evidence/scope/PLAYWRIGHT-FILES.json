@@ -1,0 +1,70 @@
+{
+  "utc": "2026-11-30T07:47:10.602253+00:00",
+  "files": {
+    "/tmp/coder-view-idle-h2-tls/node_modules/playwright/package.json": {
+      "sha256": "388159d9169e9aa04bd24a92fb102321e7aca1af8c5ce9fc130f354af148587a",
+      "bytes": 2238,
+      "same_as_prior_verified_setup": true,
+      "package_version": "1.56.1"
+    },
+    "/tmp/coder-view-idle-h2-tls/node_modules/playwright/index.js": {
+      "sha256": "3cec2a4de3bac2505d4714ec825f31a100c9042928098530c81a7dd51265f011",
+      "bytes": 764,
+      "same_as_prior_verified_setup": true
+    },
+    "/tmp/coder-a3-playwright/node_modules/playwright/package.json": {
+      "sha256": "388159d9169e9aa04bd24a92fb102321e7aca1af8c5ce9fc130f354af148587a",
+      "bytes": 2238,
+      "same_as_prior_verified_setup": true,
+      "package_version": "1.56.1"
+    },
+    "/tmp/coder-a3-playwright/node_modules/playwright/index.js": {
+      "sha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+      "bytes": 648,
+      "same_as_prior_verified_setup": true
+    },
+    "/tmp/coder-a3-playwright/node_modules/playwright-core/package.json": {
+      "sha256": "428ba2490bb4eec3a9bf62838207d35318ecfb6677801ae770445bfa52007c27",
+      "bytes": 1454,
+      "same_as_prior_verified_setup": true,
+      "package_version": "1.56.1"
+    },
+    "/tmp/coder-a3-playwright/node_modules/playwright-core/lib/server/browserType.js": {
+      "sha256": "79a831a557bf2a96d2d5315e8a0acb1ae206dc3b59d7ff45157514adfc00329d",
+      "bytes": 15152,
+      "same_as_prior_verified_setup": true
+    },
+    "/tmp/coder-a3-playwright/node_modules/playwright-core/lib/server/webkit/wkBrowser.js": {
+      "sha256": "db5d06820f78df6011f2ad4b3a4f074ebdb11720fa3f483f984b33764c2ab5d2",
+      "bytes": 14239,
+      "same_as_prior_verified_setup": true
+    },
+    "/tmp/coder-a3-playwright/node_modules/playwright-core/lib/server/chromium/crBrowser.js": {
+      "sha256": "d048a5d592e4991547bbc276726bcc735f7c1dfbec5f7287f568d9e5893746fc",
+      "bytes": 19825,
+      "same_as_prior_verified_setup": true
+    },
+    "/tmp/coder-mobile2-pw163/node_modules/playwright/package.json": {
+      "sha256": "8bc2ddebe8d9b051b9ecb87d62c6c63877e59d08617f32c3215681ca8bb70998",
+      "bytes": 1359,
+      "same_as_prior_verified_setup": true,
+      "package_version": "1.63.0"
+    },
+    "/tmp/coder-mobile2-pw163/node_modules/playwright/index.js": {
+      "sha256": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+      "bytes": 648,
+      "same_as_prior_verified_setup": true
+    },
+    "/tmp/coder-mobile2-pw163/node_modules/playwright-core/package.json": {
+      "sha256": "f061c58427e47e843e26d201f0a57076c734e57c734ecbbd87d4a23b7a20db9b",
+      "bytes": 876,
+      "same_as_prior_verified_setup": true,
+      "package_version": "1.63.0"
+    }
+  },
+  "observed_browsers": {
+    "chromium": "141.0.7390.37",
+    "webkit": "26.6"
+  },
+  "note": "Chromium API1.56.1；既有adapter为WebKit转用1.63.0与浏览器26.6；无工具改写/系统包安装"
+}

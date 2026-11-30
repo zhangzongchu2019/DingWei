@@ -1,0 +1,29 @@
+{
+  "command": [
+    "node",
+    "view-service/console-temp-group-menu-regression.js"
+  ],
+  "phase": "candidate",
+  "label": "old-chromium",
+  "uid": 1001,
+  "start": "2026-11-30T07:40:16.663357+00:00",
+  "source": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
+  "dirty": true,
+  "input_diff_sha256": "568d88c00fdde8f500b1ee105bdd10def7c83a561674dbbc47d28249579301dc",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; PG strict; nested build shell uses isolated local PG if needed; no whole PG/browser package claim",
+  "short_tmpdir": "/tmp/menu.sj96b0y7",
+  "untracked_hashes": {
+    "openspec/changes/console-hide-dissolved-groups/context.md": "0d9419039d8c857efd496e0f92558975b99f55fdedecbfaa4859d318d8bb6456",
+    "openspec/changes/console-hide-dissolved-groups/design.md": "d8cb479d3a406e2dc9e91c6f3f502c878bdc9b344e556071a6ce3afa487e331d",
+    "openspec/changes/console-hide-dissolved-groups/proposal.md": "028f53f0e145e8839a0f8f8ade1af83dafab4db2017d0a99ccfb0192bca7f38e",
+    "openspec/changes/console-hide-dissolved-groups/specs/console-temp-group-menu/spec.md": "abf286a8b36a57b109b0bf2ea2be9e1e50ccfe58ff6294525c73b5d3a08796e9",
+    "openspec/changes/console-hide-dissolved-groups/tasks.md": "c1791c2953043f16d5d6120504026a5fa1f11b673cc9723e38ab658eaedaac97",
+    "openspec/specs/console-temp-group-menu/context.md": "7c209240e03bf93c37f6e5749f85c2f2ea79f9a42a14406b8abde5947a256e47",
+    "openspec/specs/console-temp-group-menu/spec.md": "9b07150813df34d31458ecd13253dbeafbeb1f8a81582d753c6393edad615b01",
+    "view-service/console-temp-group-menu-regression.js": "bac5b6b310b4c0c526c9200514aadfc3ad10435418e4a609e1e49144e39b18c3"
+  },
+  "status_before": " M tools/run-browser-regressions.py\n?? openspec/changes/console-hide-dissolved-groups/\n?? openspec/specs/console-temp-group-menu/\n?? view-service/console-temp-group-menu-regression.js\n",
+  "status_after": " M tools/run-browser-regressions.py\n?? openspec/changes/console-hide-dissolved-groups/\n?? openspec/specs/console-temp-group-menu/\n?? view-service/console-temp-group-menu-regression.js\n",
+  "rc": 1,
+  "end": "2026-11-30T07:40:42.301184+00:00"
+}
