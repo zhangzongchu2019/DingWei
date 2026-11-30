@@ -1,0 +1,8 @@
+HD2 裁定甲孤立 test-only 提交 300553d1a 验证（2026-11-30T20:5xZ，本席环境）。
+提交只动 view-service/console-hide-dissolved-regression.js HD2 断言块（+5/-2）：
+history-stays 改指管理表 tempGroupItems（先 openGroupWorkspace 建懒加载 pane；AG7+AG8 仍在、已解散仍在），
+并断言左栏 tempGroupsList 菜单码恰为 [AG7]（已解散 AG8 不出现、有效 AG7 保留）。
+依据 ㊿-补217 + item6 复核 PASS a5b6f0d8；组长 19:30Z 裁定甲（dw-dlv_af2fb757）。不改产品代码、不改 item6。
+验证：node view-service/console-hide-dissolved-regression.js（chromium）与 --webkit（webkit）baseline 各全 HD1-HD7 PASS，
+RESULT all-pass，CHROMIUM_RC=0 / WEBKIT_RC=0（含修复后 HD2）。环境同 r69 浏览器门（官方 go1.22.2、PW_WEBKIT_EXECUTABLE、GIO_EXTRA_MODULES）。
+最终全门（第七件 r68.1 并入、版本位 0.2.3.52、重定 SOURCE 后）将再含两引擎 HD2 绿。
