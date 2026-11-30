@@ -1,0 +1,23 @@
+{
+  "command": [
+    "go",
+    "test",
+    "-json",
+    "-count=1",
+    "./internal/m8"
+  ],
+  "phase": "candidate",
+  "label": "m8-pg-strict",
+  "uid": 1001,
+  "start": "2026-11-30T07:43:32.036214+00:00",
+  "source": "7c8858fa23721467e6b97fb2afac7948f8c647c8",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; PG strict; nested build shell uses isolated local PG if needed; no whole PG/browser package claim",
+  "short_tmpdir": "/tmp/menu.ouh93pv9",
+  "untracked_hashes": {},
+  "status_before": "",
+  "status_after": "",
+  "rc": 0,
+  "end": "2026-11-30T07:52:07.192424+00:00"
+}

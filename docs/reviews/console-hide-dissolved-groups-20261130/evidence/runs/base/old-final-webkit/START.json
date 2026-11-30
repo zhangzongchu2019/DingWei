@@ -1,0 +1,20 @@
+{
+  "command": [
+    "node",
+    "view-service/console-temp-group-menu-regression.js",
+    "--webkit"
+  ],
+  "phase": "base",
+  "label": "old-final-webkit",
+  "uid": 1001,
+  "start": "2026-11-30T07:42:08.057631+00:00",
+  "source": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
+  "dirty": true,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; PG strict; nested build shell uses isolated local PG if needed; no whole PG/browser package claim",
+  "short_tmpdir": "/tmp/menu.515lb06u",
+  "untracked_hashes": {
+    "view-service/console-temp-group-menu-regression.js": "ebfc4bd95140be1b643e99bad97e238c78bab1b2b6dc081fbe675734d96eefef"
+  },
+  "status_before": "?? view-service/console-temp-group-menu-regression.js\n"
+}

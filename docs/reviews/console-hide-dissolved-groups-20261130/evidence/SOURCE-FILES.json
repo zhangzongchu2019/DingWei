@@ -1,0 +1,30 @@
+{
+  "source": "7c8858fa23721467e6b97fb2afac7948f8c647c8",
+  "runtime_and_tests_unchanged": true,
+  "files": {
+    "internal/m8/console_auth.go": {
+      "sha256": "153404fb7f2fe66dd3e00e2733037a77a9ff4ee72262e01afd65abda991f6d01",
+      "blob": "511726f5a37245eef1a3abf8b23bea49ebf6e5b5"
+    },
+    "view-service/console-temp-group-menu-regression.js": {
+      "sha256": "ebfc4bd95140be1b643e99bad97e238c78bab1b2b6dc081fbe675734d96eefef",
+      "blob": "396c08c45f369a3dc11fa8d20ae984edf5f77291"
+    },
+    "tools/run-browser-regressions.py": {
+      "sha256": "5a6222b2892b4771a5b406a6efa56b9c1fa2a3ab452bdc29aaaa3d6366d9dbd7",
+      "blob": "acb3ae78b0ff2679ca975b3a60c1987625880e78"
+    },
+    "VERSION": {
+      "sha256": "4dd1e778ded17786316fb2bd34ebc53b793406bea6336c8e8b354fd81dcb5fa1",
+      "blob": "0c795860bb1522e39eb026b5c85e956ba47a745c"
+    },
+    "go.mod": {
+      "sha256": "80762a8da49d10d98d581149e171a7a537ed6c73aa943ea9181e823655bf0ebd",
+      "blob": "a25c91a292e6c9f30a5452b49b403daff316b06d"
+    },
+    "go.sum": {
+      "sha256": "bf70c12f906c5501f71fea73fda264e30d64d463de5b4ce04989d36698512822",
+      "blob": "871e6a788732f19d19a470cc34dfdb8e366b364f"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "utc": "2026-11-30T07:45:16.060983+00:00",
+  "source": "7c8858fa23721467e6b97fb2afac7948f8c647c8",
+  "base": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
+  "state": "",
+  "diff": "M\tinternal/m8/console_auth.go\nA\topenspec/changes/console-hide-dissolved-groups/context.md\nA\topenspec/changes/console-hide-dissolved-groups/design.md\nA\topenspec/changes/console-hide-dissolved-groups/proposal.md\nA\topenspec/changes/console-hide-dissolved-groups/specs/console-temp-group-menu/spec.md\nA\topenspec/changes/console-hide-dissolved-groups/tasks.md\nA\topenspec/specs/console-temp-group-menu/context.md\nA\topenspec/specs/console-temp-group-menu/spec.md\nM\ttools/run-browser-regressions.py\nA\tview-service/console-temp-group-menu-regression.js\n",
+  "note": "merge-tree仅写临时Git对象；未移动冻结分支、未合入候选；不代替r69集成门"
+}

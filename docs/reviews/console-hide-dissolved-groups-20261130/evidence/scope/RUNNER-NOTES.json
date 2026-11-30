@@ -1,0 +1,9 @@
+{
+  "utc": "2026-11-30T07:51:24.574109+00:00",
+  "runner_path": "/tmp/menu-groups-run.py",
+  "current_sha256": "199e27ead89a7f269c4dd32f4f009182c938845ed76ce90504a8ee53c5868203",
+  "per_run_runner_sha_recorded": false,
+  "evolution": "初轮root按base/candidate选择，正式门前追加browser/build映射以隔离工作树；命令及allowlist工具环境未改变。旧START/RUN不重写。",
+  "legacy_description": "环境描述沿用前一原型复核脚本，残留no whole PG/browser package claim一句；本单实际覆盖以各RUN.command、整包Go JSON与完整78套browser receipt为准，该句不是测试选择或执行开关。",
+  "version_probe": "candidate/knives实际命令node --version仅为环境探针，不计撤修；有效矩阵在candidate/knives-matrix与knives-inner/RESULTS.json。"
+}
