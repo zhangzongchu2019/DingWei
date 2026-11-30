@@ -203,7 +203,7 @@ exit 1
         gate = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(gate)
         files = gate.inventory(ROOT)
-        self.assertEqual(len(files), 100)  # + B external-result suite; base94 + R60-III two tool suites + R60-I outbound recovery + r64a asyncio compat + r64a REWORK-2 writer lifecycle; retain all deletion checks.
+        self.assertEqual(len(files), 103)  # + three default-rules suites; + B external-result suite; base94 + R60-III two tool suites + R60-I outbound recovery + r64a asyncio compat + r64a REWORK-2 writer lifecycle; retain all deletion checks.
         with tempfile.TemporaryDirectory() as directory:
             root = pathlib.Path(directory)
             (root / "scripts").mkdir()
