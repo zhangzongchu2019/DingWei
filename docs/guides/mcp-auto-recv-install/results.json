@@ -1,0 +1,164 @@
+{
+  "source_commit": "b6f2a763d4e8adaca2b43302ce19e51124791aa5",
+  "canonical": {
+    "start": "2026-11-28T05:19:13.391464+00:00",
+    "end": "2026-11-28T05:30:34.031106+00:00",
+    "rc": 0,
+    "command": "bash scripts/run-build-tests.sh"
+  },
+  "helper_profiles": [
+    {
+      "actual": 1368,
+      "actual_SH_DRIVER": "claude",
+      "expected": 1368,
+      "files": 100,
+      "groups": [
+        1356,
+        12
+      ],
+      "profile": "claude",
+      "rc": 0
+    },
+    {
+      "actual": 1368,
+      "actual_SH_DRIVER": "codex",
+      "expected": 1368,
+      "files": 100,
+      "groups": [
+        1356,
+        12
+      ],
+      "profile": "codex",
+      "rc": 0
+    }
+  ],
+  "new_tests": {
+    "count": 29,
+    "failures": 0,
+    "skips": 0,
+    "command": "python3 tools/mcp-auto-recv/test_recv.py"
+  },
+  "mutations": [
+    {
+      "id": "AR-S05-utf8",
+      "test": "test_worker_input_byte_budget_preserves_all_unicode_deliveries",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true
+    },
+    {
+      "id": "AR-S01",
+      "test": "test_S01_unknown_version_no_config_write",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true
+    },
+    {
+      "id": "AR-S02",
+      "test": "test_S02_credential_permissions_symlink_origin_binding",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true
+    },
+    {
+      "id": "AR-S03",
+      "test": "test_S03_pending_trust_not_active",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true
+    },
+    {
+      "id": "AR-S04",
+      "test": "test_S04_empty_100_and_recv_empty_zero_model",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true
+    },
+    {
+      "id": "AR-S05",
+      "test": "test_S05_save_ack_then_one_model_replay_new_generation",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true
+    },
+    {
+      "id": "AR-S06",
+      "test": "test_S06_disk_failure_no_ack_no_model",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true
+    },
+    {
+      "id": "AR-S07",
+      "test": "test_S07_unknown_never_rerun",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true
+    },
+    {
+      "id": "AR-S08",
+      "test": "test_S08_model_hourly_budget",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true
+    },
+    {
+      "id": "AR-S09",
+      "test": "test_S09_changed_owned_hook_refuse_uninstall",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true
+    },
+    {
+      "id": "AR-S10-config",
+      "test": "test_S10_client_shapes_templates_explicit_support",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true
+    }
+  ],
+  "strict": {
+    "passed": 70,
+    "failed": 0
+  },
+  "static": [
+    {
+      "gate": "repo-boundary-gate",
+      "rc": 0
+    },
+    {
+      "gate": "dependency-ratchet",
+      "rc": 0
+    },
+    {
+      "gate": "tenant-isolation-gate",
+      "rc": 0
+    }
+  ],
+  "public_scan": {
+    "findings": 0,
+    "exceptions_used": false
+  },
+  "canonical_scope": "复用同字节既有canonical源码门；UTF-8追加只改原新增目录，29项及11刀覆盖新源，最终静态/扫描门复核",
+  "real_client_model_calls": 0,
+  "previous_candidate": "f4a05a2d4623cf038047ddc7e683aa2717e54b0d",
+  "utf8_regression": {
+    "before_bytes": 36509,
+    "after_bytes": 20509,
+    "limit_bytes": 32000,
+    "delivery_ids_retained": 8,
+    "valid_json": true,
+    "all_excerpts_nonempty": true
+  }
+}
