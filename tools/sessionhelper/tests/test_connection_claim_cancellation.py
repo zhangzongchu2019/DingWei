@@ -11,6 +11,9 @@ import unittest
 APP = Path(__file__).resolve().parents[1] / "sessionhelper" / "app.py"
 namespace = {"asyncio": asyncio, "json": json}
 tree = ast.parse(APP.read_text())
+grace = next(n for n in tree.body if isinstance(n, ast.Assign) and any(
+    isinstance(t, ast.Name) and t.id == 'DELIVERY_ACK_RECOVERY_GRACE_SECONDS' for t in n.targets))
+exec(compile(ast.fix_missing_locations(ast.Module(body=[copy.deepcopy(grace)], type_ignores=[])), str(APP), "exec"), namespace)
 for name in ("supervise_connection_loops", "claim_delivery_for_connection"):
     node = next(n for n in tree.body if isinstance(n, ast.AsyncFunctionDef) and n.name == name)
     exec(compile(ast.fix_missing_locations(ast.Module(body=[copy.deepcopy(node)], type_ignores=[])), str(APP), "exec"), namespace)
