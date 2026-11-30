@@ -11,7 +11,8 @@ if(cut==='classification')replace("if (reason === 'agent_capacity') return 'æ›´æ
 if(cut==='dedup')replace('const previous = key ? historyGapSeen.get(key) : null;','const previous = null;');
 if(cut==='kind-barrier')replace("const sameKind = previous && reason === (previous.dataset.historyGapReason || 'live_unstored');","const sameKind = !!previous;");
 if(cut==='range-barrier')replace('return [af, al, bf, bl].every(Number.isSafeInteger) && af <= bl + 1 && bf <= al + 1;','return true;');
-assert(['','classification','dedup','kind-barrier','range-barrier'].includes(cut),'unknown mutation');
+if(cut==='bounded')replace("historyGapSeen.get(oldest)?._historyGapKeys?.delete(oldest);", "/* mutation: reverse key remains */");
+assert(['','classification','dedup','kind-barrier','range-barrier','bounded'].includes(cut),'unknown mutation');
 const engine=args.includes('--webkit')?webkit:chromium;
 const gap=(id,reason,after,before)=>({gap_id:id,reason,after_seq:after,before_seq:before,lost_events:1,started_at:new Date(1700000000000+after).toISOString()});
 let mode='classification',postCount=0;
@@ -39,7 +40,7 @@ const notices=frame=>frame.evaluate(()=>[...document.querySelectorAll('#timeline
  const opts={headless:true};if(engine===webkit&&process.env.PW_WEBKIT_EXECUTABLE)opts.executablePath=process.env.PW_WEBKIT_EXECUTABLE;
  const browser=await engine.launch(opts);let passed=0;
  try{
-  for(const name of ['classification','dedup','kind-barrier','nonadjacent','grow','neighbors']){
+  for(const name of ['classification','dedup','kind-barrier','nonadjacent','grow','bounded','neighbors']){
    if(only&&only!==name)continue;mode=name==='kind-barrier'?'classification':name;const context=await browser.newContext();const page=await context.newPage();
    try{
     await page.goto(origin+(name==='neighbors'?'/parent':'/view/n0'));
@@ -62,6 +63,18 @@ const notices=frame=>frame.evaluate(()=>[...document.querySelectorAll('#timeline
      // First page includes the existing cap-a ID; the next page expands it.
      await frame.evaluate(()=>loadSessionHistory(15));const rows=await notices(frame);
      assert.equal(rows.filter(r=>r.reason==='agent_capacity').length,1,'HCG_RANGE_UPDATE_NO_NEW_CARD');assert(rows.some(r=>r.reason==='agent_capacity'&&r.first==='1'&&r.last==='2'),'HCG_RANGE_UPDATE_PRESENT');
+    }
+    if(name==='bounded'){
+     const result=await frame.evaluate(()=>{
+      document.getElementById('timeline').replaceChildren();historyGapSeen.clear();
+      for(let i=0;i<20010;i++){
+       const n=historyGapNotice({gap_id:'bounded-'+i,reason:'agent_capacity',after_seq:i,before_seq:i+2},'bounded-generation');
+       if(n)timeline.append(n);mergeAdjacentHistoryGaps();
+      }
+      const n=timeline.querySelector('.history-gap-notice');
+      return {map:historyGapSeen.size,reverse:n?._historyGapKeys?.size,cards:timeline.querySelectorAll('.history-gap-notice').length};
+     });
+     assert.deepEqual(result,{map:20000,reverse:20000,cards:1},'HCG_MERGED_ID_MEMORY_BOUNDED');
     }
     if(name==='neighbors'){
      const siblings=[];for(let i=1;i<=5;i++){

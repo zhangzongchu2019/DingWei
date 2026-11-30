@@ -5790,7 +5790,11 @@
       notice._historyGapKeys = new Set(key ? [key] : []);
       if (key) {
         historyGapSeen.set(key, notice);
-        if (historyGapSeen.size > 20000) historyGapSeen.delete(historyGapSeen.keys().next().value);
+        if (historyGapSeen.size > 20000) {
+          const oldest = historyGapSeen.keys().next().value;
+          historyGapSeen.get(oldest)?._historyGapKeys?.delete(oldest);
+          historyGapSeen.delete(oldest);
+        }
       }
       return notice;
     }
