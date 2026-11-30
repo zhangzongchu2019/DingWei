@@ -1,6 +1,6 @@
-# r69 集成（中间件：items 1～4）
+# r69 集成（中间件：items 1～4＋6，共 5／6；item5 候快进 main）
 
-依据组长 S-R69-INTEGRATION-20261130（2026-11-30T11:10:02Z）。只 merge、不 rebase、不改写候选、不部署、不推 main、不升级席位。本件为中间交付：items 1～4 已并入，报冲突与门初读；item5（现网 View 热修，候组长快进进 main）与 item6（菜单隐藏已解散编组，候 togpt60 复核 PASS）到位后再并、再跑全门。VERSION 抬 0.2.3.51 与 SOURCE 提交定在全部六件并完之后，本中间件不动版本位（仍 0.2.3.50）。
+依据组长 S-R69-INTEGRATION-20261130（2026-11-30T11:10:02Z）。只 merge、不 rebase、不改写候选、不部署、不推 main、不升级席位。本件为中间交付：items 1～4 已并入并报门初读；item6（菜单隐藏已解散编组）经 togpt60 复核 PASS（a5b6f0d8）、组长 11:50:51Z 授权后于 14:4xZ 并入（merge 4f602d7a7）。现 5／6 件已并，仅余 item5（现网 View 热修，候组长快进进 main，togpt60 期限 12-01T06:00Z）。item4 范围审计阻断候组长裁定（甲／乙，见下节）；SOURCE 与全门定在六件并完＋审计处置后。VERSION 抬 0.2.3.51 与 SOURCE 提交定在全部六件并完之后，本中间件不动版本位（仍 0.2.3.50）。
 
 ## 输入与合并
 
@@ -11,8 +11,10 @@
   2. fe7e9d10e：item2 coder56solzzc/hub-ingress-overflow-20261128 tip 3016715017ba75e3167968d682f5796eb1178a97（复核 togpt60 PASS-WITH-CHANGES 38782b11）。
   3. 671993e82：item3 coder56solzzc/mcp-auto-recv-impl-20261127 冻结坐标 8eb023bbc9cbb5e68fd4ba1fd1e6abdb985991b2（复核 qwen PASS 0c4a0d7c）。注意：该分支远端头已前进至 3e93eaf49fff6cc00daa71205bcc9527552f5b9a，实核为 8eb023bb 之上仅 docs 增量（祖先关系成立）；按派单冻结坐标并入，docs 增量未并入，见 merge 提交说明与 evidence/ANCHORS.md。
   4. 4ac0ec0cd：item4 fix/helper-stale-ack-block-20261130 tip fc22a00f2e0a019c312cc31ae679471c41f8067f（复核 qwen PASS 4f48b700）。
-- 冲突：四件合并全部 clean，零冲突，无逐处解决记录需要（evidence/MERGE-LOG.md）。
-- 中间合并 tip：4ac0ec0cd2404ae450f8047502baea2c486fee2a。
+  5. （证据提交 1519ce636：中间报告与门初读。）
+  6. 4f602d7a7：item6 coder56solzzc/console-hide-dissolved-groups-20261130 tip 8a2742b6aa57b06d2280e6be5fa016e5ae983a75（复核 togpt60 PASS a5b6f0d8；复核分支头续进 9e8aef15 仅 docs，候选冻结 tip 并入；候选 SOURCE 7c8858fa2）。
+- 冲突：五件合并（1/2/3/4/6）全部 clean，零冲突，无逐处解决记录需要（evidence/MERGE-LOG.md）。
+- 中间合并 tip：4ac0ec0cd（items 1～4）→ 4f602d7a7（＋item6）；证据提交 1519ce636。当前分支头见交件信 ls-remote。
 
 ## 逐件非 docs 一致性
 
@@ -23,7 +25,9 @@
 - item3（冻结 8eb023bb）：9 个非 docs 文件，blob 级全同。
 - item4：3 个非 docs 文件（app.py、test_ack_outbox.py、test_connection_claim_cancellation.py），blob 级全同。
 
-并集核验：集成头相对 main 的非 docs 文件集 == 四件非 docs 文件并集，extra=0、missing=0（evidence/ITEMS-UNION.json）。
+- item6：3 个非 docs 文件（internal/m8/console_auth.go、tools/run-browser-regressions.py、view-service/console-temp-group-menu-regression.js）。前两件与 item1 共享：简单 base→tip==main→head 判据对共享文件不适用（含两件叠加），改按实际合并顺序三方重构（item1 并入 main、再 item6 叠加，共同基 3ee430cf）逐字节等于 head，两步均 rc0、reconstructed_equals_head=true，两件新增行全在 head（evidence/SHARED-FILES-VERIFY.json）⇒ 叠加无丢失。第三件 blob 级同。
+
+并集核验：集成头相对 main 的非 docs 文件集 == 五件（1/2/3/4/6）非 docs 文件并集（35），extra=0、missing=0（evidence/ITEMS-UNION.json）。
 
 ## 门初读（中间 tip 4ac0ec0cd）
 
@@ -51,6 +55,6 @@ internal/version TestExternalHelperPathsAndLockRemainBounded 的 allowlist 不�
 ## 待办与边界
 
 - item5：togpt60lunazzc/view-hotfix-merge-20261130 开工实查尚未建分支；候组长把它快进进 main 后，fetch 新 main 并入本分支。
-- item6：coder56solzzc/console-hide-dissolved-groups-20261130 tip 8a2742b6aa57b06d2280e6be5fa016e5ae983a75，候 togpt60 复核 PASS（期限 12-01T18:00Z）后并入。
+- item6：已并入（4f602d7a7，togpt60 PASS a5b6f0d8，组长 11:50:51Z 授权）。
 - 全部六件并完后：SOURCE 版本提交（8 件版本文件 0.2.3.50→0.2.3.51，按 r68 批准清单），随后全门。
 - 本件无生产操作、无部署、无席位升级、无制品上传。

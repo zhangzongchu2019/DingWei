@@ -8,6 +8,7 @@ ITEMS = [
     ("item2-hub-ingress-overflow", "3016715017ba75e3167968d682f5796eb1178a97"),
     ("item3-mcp-auto-recv-frozen", "8eb023bbc9cbb5e68fd4ba1fd1e6abdb985991b2"),
     ("item4-helper-stale-ack", "fc22a00f2e0a019c312cc31ae679471c41f8067f"),
+    ("item6-console-hide-dissolved-groups", "8a2742b6aa57b06d2280e6be5fa016e5ae983a75"),
 ]
 
 def git(*args):

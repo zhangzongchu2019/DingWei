@@ -14,3 +14,10 @@ d0dcdcbcd 80c6e75d7 5e8f698eb merge: r69 item1 console-view-startup-guard-202611
 判据：候选自身非 docs patch（base→tip）与（main→head）patch 逐字一致（剔除 index/@@ 行号）。
 item1 两件 blob 与候选 tip 不同系 main（r68 v2）同文件演进＋候选改动叠加：console_auth.go 补丁逐字同；run-browser-regressions.py 新增三行同、行号因 main 插入位移。其余各件 blob 级一致。
 并集：head 相对 main 的非 docs 文件集 == 四件非 docs 文件并集（extra/missing 均 0，见 ITEMS-VERIFY 第一版 union 字段）。
+
+## item6（2026-11-30T14:4xZ，组长 11:50:51Z 授权）
+4f602d7a7 1519ce636 8a2742b6a merge: r69 item6 console-hide-dissolved-groups-20261130 8a2742b6 (review togpt60 PASS a5b6f0d8)
+冲突：clean，零冲突。
+复核锚：review/togpt60lunazzc/console-hide-dissolved-groups-review-20261130 组长锚 a5b6f0d8；开工实查远端头已前进至 9e8aef159950afc134bc8ae666f386dfc9e649bc，实核 a5b6f0d8 为其祖先、增量仅一提交「Record menu review conclusion」（docs），按冻结候选 tip 8a2742b6 并入。候选 SOURCE 7c8858fa2（fix 提交）＋8a2742b6a（docs 证据）。
+共享文件：item6 与 item1 同改 internal/m8/console_auth.go 与 tools/run-browser-regressions.py。简单 base→tip==main→head 判据对共享文件不适用（含两件叠加）；改按实际合并顺序三方重构（item1 并入 main，再 item6 叠加，共同基 3ee430cf）逐字节等于 head，两件均 rc0、reconstructed_equals_head=true（SHARED-FILES-VERIFY.json），且两件新增行全在 head。叠加无丢失、无冲突。
+并集：五件（1/2/3/4/6）非 docs 并集 35 == head 相对 main 非 docs 集 35，extra/missing 0（ITEMS-UNION.json）。

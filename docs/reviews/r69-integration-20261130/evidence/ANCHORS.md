@@ -9,3 +9,8 @@ fc22a00f2e0a019c312cc31ae679471c41f8067f	refs/heads/fix/helper-stale-ack-block-2
 80c6e75d778382561274acf9a673c3fdf9ee0bf4	refs/heads/main
 
 注：view-hotfix-merge-20261130 开工时尚未建（togpt60 在做，期限 12-01T06:00Z）；mcp-auto-recv-impl 分支头已前进至 3e93eaf4（仅 docs 增量），按派单冻结坐标 8eb023bb 并入。
+
+## item6 锚（2026-11-30T14:4xZ 实读）
+8a2742b6aa57b06d2280e6be5fa016e5ae983a75	refs/heads/coder56solzzc/console-hide-dissolved-groups-20261130
+9e8aef159950afc134bc8ae666f386dfc9e649bc	refs/heads/review/togpt60lunazzc/console-hide-dissolved-groups-review-20261130
+注：组长复核 PASS 锚 a5b6f0d8（ls-remote 组长已核）；复核分支头续进至 9e8aef15（a5b6f0d8 祖先，仅 docs 增量「Record menu review conclusion」）。候选冻结 tip 8a2742b6 并入。

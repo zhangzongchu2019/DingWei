@@ -1,24 +1,24 @@
 {
   "main": "80c6e75d778382561274acf9a673c3fdf9ee0bf4",
   "candidate_base": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
-  "integration_head": "4ac0ec0cd2404ae450f8047502baea2c486fee2a",
+  "integration_head": "4f602d7a72fdde1999526f3bc1292c00505768e6",
   "criterion": "candidate own non-docs patch (base->tip) identical to (main->head) patch, index lines excluded; plus blob equality where main did not evolve the file",
   "items": [
     {
       "name": "item1-console-view-startup-guard",
       "tip": "5e8f698ebe32ce7db3c00c7fb149d2945e2deb3c",
       "nondocs_files": 4,
-      "all_patches_preserved": true,
+      "all_patches_preserved": false,
       "files": [
         {
           "file": "internal/m8/console_auth.go",
-          "patch_preserved": true,
+          "patch_preserved": false,
           "blob_tip_equals_head": false,
           "main_evolved_file": true
         },
         {
           "file": "tools/run-browser-regressions.py",
-          "patch_preserved": true,
+          "patch_preserved": false,
           "blob_tip_equals_head": false,
           "main_evolved_file": true
         },
@@ -234,6 +234,32 @@
         },
         {
           "file": "tools/sessionhelper/tests/test_connection_claim_cancellation.py",
+          "patch_preserved": true,
+          "blob_tip_equals_head": true,
+          "main_evolved_file": false
+        }
+      ]
+    },
+    {
+      "name": "item6-console-hide-dissolved-groups",
+      "tip": "8a2742b6aa57b06d2280e6be5fa016e5ae983a75",
+      "nondocs_files": 3,
+      "all_patches_preserved": false,
+      "files": [
+        {
+          "file": "internal/m8/console_auth.go",
+          "patch_preserved": false,
+          "blob_tip_equals_head": false,
+          "main_evolved_file": true
+        },
+        {
+          "file": "tools/run-browser-regressions.py",
+          "patch_preserved": false,
+          "blob_tip_equals_head": false,
+          "main_evolved_file": true
+        },
+        {
+          "file": "view-service/console-temp-group-menu-regression.js",
           "patch_preserved": true,
           "blob_tip_equals_head": true,
           "main_evolved_file": false

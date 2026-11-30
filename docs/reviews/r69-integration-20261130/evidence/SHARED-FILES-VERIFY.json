@@ -1,0 +1,24 @@
+{
+ "internal/m8/console_auth.go": {
+  "merge_rc": 0,
+  "three_way_equals_head": false,
+  "item1_patch_in_head": null,
+  "item6_patch_in_head": null,
+  "item1_added_all_in_head": true,
+  "item6_added_all_in_head": true,
+  "step1_rc": 0,
+  "step2_rc": 0,
+  "reconstructed_equals_head": true
+ },
+ "tools/run-browser-regressions.py": {
+  "merge_rc": 0,
+  "three_way_equals_head": false,
+  "item1_patch_in_head": null,
+  "item6_patch_in_head": null,
+  "item1_added_all_in_head": true,
+  "item6_added_all_in_head": true,
+  "step1_rc": 0,
+  "step2_rc": 0,
+  "reconstructed_equals_head": true
+ }
+}

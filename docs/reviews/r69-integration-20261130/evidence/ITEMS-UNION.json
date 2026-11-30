@@ -1,167 +1,59 @@
 {
-  "main": "80c6e75d778382561274acf9a673c3fdf9ee0bf4",
-  "candidate_base": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
-  "integration_head": "4ac0ec0cd2404ae450f8047502baea2c486fee2a",
-  "items": [
-    {
-      "name": "item1-console-view-startup-guard",
-      "tip": "5e8f698ebe32ce7db3c00c7fb149d2945e2deb3c",
-      "changed_total": 166,
-      "changed_nondocs": 4,
-      "nondocs_files": [
-        "internal/m8/console_auth.go",
-        "tools/run-browser-regressions.py",
-        "view-service/console-view-startup-regression.js",
-        "view-service/renderer-in-console-iframe-regression.js"
-      ],
-      "blob_mismatches": [
-        {
-          "file": "internal/m8/console_auth.go",
-          "tip_blob": "723adbd0da957f6dfecdcfbefaf3e3aaf79490b0\n",
-          "head_blob": "a34fd626066afccf9a42faa072d8cce63e8c4462\n"
-        },
-        {
-          "file": "tools/run-browser-regressions.py",
-          "tip_blob": "03c7f9e07448c92c4cf73457818aa2d32b9a787e\n",
-          "head_blob": "af68c1dcb6c1b27433439ac7140e355129436c60\n"
-        }
-      ],
-      "diff_tip_head_nondocs_empty": false
-    },
-    {
-      "name": "item2-hub-ingress-overflow",
-      "tip": "3016715017ba75e3167968d682f5796eb1178a97",
-      "changed_total": 230,
-      "changed_nondocs": 18,
-      "nondocs_files": [
-        "internal/m8/agent_ws.go",
-        "internal/m8/amr.go",
-        "internal/m8/hub.go",
-        "internal/m8/ingress_overflow_probe_test.go",
-        "internal/m8/session_diag.go",
-        "internal/m8/session_event_batch.go",
-        "internal/m8/session_frame_counts.go",
-        "internal/m8/session_ingress.go",
-        "internal/m8/session_ingress_callbacks_test.go",
-        "internal/m8/session_ingress_lanes_test.go",
-        "internal/m8/session_ingress_load_test.go",
-        "internal/m8/session_ingress_replay_test.go",
-        "internal/m8/terminal.go",
-        "internal/m8/view_mention_reply.go",
-        "internal/store/session_history.go",
-        "internal/store/session_history_batch_test.go",
-        "tools/hub-ingress-overflow-mutate.py",
-        "tools/hub-ingress-overflow/run-probes.py"
-      ],
-      "blob_mismatches": [],
-      "diff_tip_head_nondocs_empty": true
-    },
-    {
-      "name": "item3-mcp-auto-recv-frozen",
-      "tip": "8eb023bbc9cbb5e68fd4ba1fd1e6abdb985991b2",
-      "changed_total": 13,
-      "changed_nondocs": 9,
-      "nondocs_files": [
-        "tools/mcp-auto-recv/auth.py",
-        "tools/mcp-auto-recv/install.py",
-        "tools/mcp-auto-recv/jsonc.py",
-        "tools/mcp-auto-recv/mutations.py",
-        "tools/mcp-auto-recv/recv.py",
-        "tools/mcp-auto-recv/runner.py",
-        "tools/mcp-auto-recv/secure.py",
-        "tools/mcp-auto-recv/summary_claude.py",
-        "tools/mcp-auto-recv/test_recv.py"
-      ],
-      "blob_mismatches": [],
-      "diff_tip_head_nondocs_empty": true
-    },
-    {
-      "name": "item4-helper-stale-ack",
-      "tip": "fc22a00f2e0a019c312cc31ae679471c41f8067f",
-      "changed_total": 3,
-      "changed_nondocs": 3,
-      "nondocs_files": [
-        "tools/sessionhelper/sessionhelper/app.py",
-        "tools/sessionhelper/tests/test_ack_outbox.py",
-        "tools/sessionhelper/tests/test_connection_claim_cancellation.py"
-      ],
-      "blob_mismatches": [],
-      "diff_tip_head_nondocs_empty": true
-    }
+ "main": "80c6e75d778382561274acf9a673c3fdf9ee0bf4",
+ "candidate_base": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
+ "integration_head": "4f602d7a72fdde1999526f3bc1292c00505768e6",
+ "items": {
+  "item1-console-view-startup-guard": [
+   "internal/m8/console_auth.go",
+   "tools/run-browser-regressions.py",
+   "view-service/console-view-startup-regression.js",
+   "view-service/renderer-in-console-iframe-regression.js"
   ],
-  "union_nondocs": [
-    "internal/m8/agent_ws.go",
-    "internal/m8/amr.go",
-    "internal/m8/console_auth.go",
-    "internal/m8/hub.go",
-    "internal/m8/ingress_overflow_probe_test.go",
-    "internal/m8/session_diag.go",
-    "internal/m8/session_event_batch.go",
-    "internal/m8/session_frame_counts.go",
-    "internal/m8/session_ingress.go",
-    "internal/m8/session_ingress_callbacks_test.go",
-    "internal/m8/session_ingress_lanes_test.go",
-    "internal/m8/session_ingress_load_test.go",
-    "internal/m8/session_ingress_replay_test.go",
-    "internal/m8/terminal.go",
-    "internal/m8/view_mention_reply.go",
-    "internal/store/session_history.go",
-    "internal/store/session_history_batch_test.go",
-    "tools/hub-ingress-overflow-mutate.py",
-    "tools/hub-ingress-overflow/run-probes.py",
-    "tools/mcp-auto-recv/auth.py",
-    "tools/mcp-auto-recv/install.py",
-    "tools/mcp-auto-recv/jsonc.py",
-    "tools/mcp-auto-recv/mutations.py",
-    "tools/mcp-auto-recv/recv.py",
-    "tools/mcp-auto-recv/runner.py",
-    "tools/mcp-auto-recv/secure.py",
-    "tools/mcp-auto-recv/summary_claude.py",
-    "tools/mcp-auto-recv/test_recv.py",
-    "tools/run-browser-regressions.py",
-    "tools/sessionhelper/sessionhelper/app.py",
-    "tools/sessionhelper/tests/test_ack_outbox.py",
-    "tools/sessionhelper/tests/test_connection_claim_cancellation.py",
-    "view-service/console-view-startup-regression.js",
-    "view-service/renderer-in-console-iframe-regression.js"
+  "item2-hub-ingress-overflow": [
+   "internal/m8/agent_ws.go",
+   "internal/m8/amr.go",
+   "internal/m8/hub.go",
+   "internal/m8/ingress_overflow_probe_test.go",
+   "internal/m8/session_diag.go",
+   "internal/m8/session_event_batch.go",
+   "internal/m8/session_frame_counts.go",
+   "internal/m8/session_ingress.go",
+   "internal/m8/session_ingress_callbacks_test.go",
+   "internal/m8/session_ingress_lanes_test.go",
+   "internal/m8/session_ingress_load_test.go",
+   "internal/m8/session_ingress_replay_test.go",
+   "internal/m8/terminal.go",
+   "internal/m8/view_mention_reply.go",
+   "internal/store/session_history.go",
+   "internal/store/session_history_batch_test.go",
+   "tools/hub-ingress-overflow-mutate.py",
+   "tools/hub-ingress-overflow/run-probes.py"
   ],
-  "head_nondocs_vs_main": [
-    "internal/m8/agent_ws.go",
-    "internal/m8/amr.go",
-    "internal/m8/console_auth.go",
-    "internal/m8/hub.go",
-    "internal/m8/ingress_overflow_probe_test.go",
-    "internal/m8/session_diag.go",
-    "internal/m8/session_event_batch.go",
-    "internal/m8/session_frame_counts.go",
-    "internal/m8/session_ingress.go",
-    "internal/m8/session_ingress_callbacks_test.go",
-    "internal/m8/session_ingress_lanes_test.go",
-    "internal/m8/session_ingress_load_test.go",
-    "internal/m8/session_ingress_replay_test.go",
-    "internal/m8/terminal.go",
-    "internal/m8/view_mention_reply.go",
-    "internal/store/session_history.go",
-    "internal/store/session_history_batch_test.go",
-    "tools/hub-ingress-overflow-mutate.py",
-    "tools/hub-ingress-overflow/run-probes.py",
-    "tools/mcp-auto-recv/auth.py",
-    "tools/mcp-auto-recv/install.py",
-    "tools/mcp-auto-recv/jsonc.py",
-    "tools/mcp-auto-recv/mutations.py",
-    "tools/mcp-auto-recv/recv.py",
-    "tools/mcp-auto-recv/runner.py",
-    "tools/mcp-auto-recv/secure.py",
-    "tools/mcp-auto-recv/summary_claude.py",
-    "tools/mcp-auto-recv/test_recv.py",
-    "tools/run-browser-regressions.py",
-    "tools/sessionhelper/sessionhelper/app.py",
-    "tools/sessionhelper/tests/test_ack_outbox.py",
-    "tools/sessionhelper/tests/test_connection_claim_cancellation.py",
-    "view-service/console-view-startup-regression.js",
-    "view-service/renderer-in-console-iframe-regression.js"
+  "item3-mcp-auto-recv-frozen": [
+   "tools/mcp-auto-recv/auth.py",
+   "tools/mcp-auto-recv/install.py",
+   "tools/mcp-auto-recv/jsonc.py",
+   "tools/mcp-auto-recv/mutations.py",
+   "tools/mcp-auto-recv/recv.py",
+   "tools/mcp-auto-recv/runner.py",
+   "tools/mcp-auto-recv/secure.py",
+   "tools/mcp-auto-recv/summary_claude.py",
+   "tools/mcp-auto-recv/test_recv.py"
   ],
-  "union_equals_head": true,
-  "extra_in_head": [],
-  "missing_in_head": []
+  "item4-helper-stale-ack": [
+   "tools/sessionhelper/sessionhelper/app.py",
+   "tools/sessionhelper/tests/test_ack_outbox.py",
+   "tools/sessionhelper/tests/test_connection_claim_cancellation.py"
+  ],
+  "item6-console-hide-dissolved-groups": [
+   "internal/m8/console_auth.go",
+   "tools/run-browser-regressions.py",
+   "view-service/console-temp-group-menu-regression.js"
+  ]
+ },
+ "union_count": 35,
+ "head_nondocs_count": 35,
+ "extra_in_head_not_in_union": [],
+ "missing_from_head": [],
+ "note": "item5 (view-hotfix via new main) pending; shared files console_auth.go/run-browser-regressions.py carry item1+item6, verified byte-identical via sequential 3-way reconstruction (SHARED-FILES-VERIFY.json)"
 }
