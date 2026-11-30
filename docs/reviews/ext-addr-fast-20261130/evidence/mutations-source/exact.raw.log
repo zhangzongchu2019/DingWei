@@ -1,0 +1,22 @@
+FE
+======================================================================
+ERROR: test_missing_display_is_not_found_and_no_prefix_or_substring (test_external_target_fast.ExternalFastResolveTest.test_missing_display_is_not_found_and_no_prefix_or_substring)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder-ext-addr-fast-20261130/tools/sessionhelper/tests/test_external_target_fast.py", line 50, in test_missing_display_is_not_found_and_no_prefix_or_substring
+    self.assertEqual(cm.exception.reason,'target_not_found')
+                     ^^^^^^^^^^^^
+AttributeError: '_AssertRaisesContext' object has no attribute 'exception'
+
+======================================================================
+FAIL: test_missing_display_is_not_found_and_no_prefix_or_substring (test_external_target_fast.ExternalFastResolveTest.test_missing_display_is_not_found_and_no_prefix_or_substring) (value='lbla')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder-ext-addr-fast-20261130/tools/sessionhelper/tests/test_external_target_fast.py", line 48, in test_missing_display_is_not_found_and_no_prefix_or_substring
+    with self.subTest(value=value),self.assertRaises(QueueRejected,msg='FAST_NO_FUZZY_OR_MISSING_DISPLAY') as cm:
+AssertionError: QueueRejected not raised : FAST_NO_FUZZY_OR_MISSING_DISPLAY
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1, errors=1)

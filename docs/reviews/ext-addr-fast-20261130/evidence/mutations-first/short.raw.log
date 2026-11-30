@@ -1,0 +1,25 @@
+F
+======================================================================
+FAIL: test_four_forms_unique (test_external_target_fast.ExternalFastResolveTest.test_four_forms_unique) (form='LBLA_ag13')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder-ext-addr-fast-20261130/tools/sessionhelper/tests/test_external_target_fast.py", line 20, in test_four_forms_unique
+    try: result=resolve_external_target(value,[dict(TARGET),dict(TARGET)])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/drd.ldfz_k46/fast-cut.w63ab480/sessionhelper/external_target_fast.py", line 51, in resolve_external_target
+    if not choices: raise QueueRejected('target_not_found')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sessionhelper.outbound_queue.QueueRejected: target_not_found
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/wt-coder-ext-addr-fast-20261130/tools/sessionhelper/tests/test_external_target_fast.py", line 21, in test_four_forms_unique
+    except QueueRejected as error:self.fail('FAST_FOUR_'+value+' '+error.reason)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: FAST_FOUR_LBLA_ag13 target_not_found
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

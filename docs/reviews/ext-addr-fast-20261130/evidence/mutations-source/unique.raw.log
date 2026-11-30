@@ -1,0 +1,22 @@
+FE
+======================================================================
+ERROR: test_same_short_and_same_display_ambiguous (test_external_target_fast.ExternalFastResolveTest.test_same_short_and_same_display_ambiguous)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder-ext-addr-fast-20261130/tools/sessionhelper/tests/test_external_target_fast.py", line 29, in test_same_short_and_same_display_ambiguous
+    self.assertEqual(cm.exception.reason,'target_ambiguous','FAST_AMBIGUOUS_REASON')
+                     ^^^^^^^^^^^^
+AttributeError: '_AssertRaisesContext' object has no attribute 'exception'
+
+======================================================================
+FAIL: test_same_short_and_same_display_ambiguous (test_external_target_fast.ExternalFastResolveTest.test_same_short_and_same_display_ambiguous) (value='lbla_AG13')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder-ext-addr-fast-20261130/tools/sessionhelper/tests/test_external_target_fast.py", line 27, in test_same_short_and_same_display_ambiguous
+    with self.subTest(value=value),self.assertRaises(QueueRejected,msg='FAST_AMBIGUOUS') as cm:
+AssertionError: QueueRejected not raised : FAST_AMBIGUOUS
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1, errors=1)

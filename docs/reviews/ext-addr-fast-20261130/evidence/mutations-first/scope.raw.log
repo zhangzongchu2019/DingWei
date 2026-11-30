@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_outside_directory_never_matches (test_external_target_fast.ExternalFastResolveTest.test_outside_directory_never_matches)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder-ext-addr-fast-20261130/tools/sessionhelper/tests/test_external_target_fast.py", line 36, in test_outside_directory_never_matches
+    with self.assertRaises(QueueRejected,msg='FAST_SCOPE_OUTSIDE') as cm:
+AssertionError: QueueRejected not raised : FAST_SCOPE_OUTSIDE
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

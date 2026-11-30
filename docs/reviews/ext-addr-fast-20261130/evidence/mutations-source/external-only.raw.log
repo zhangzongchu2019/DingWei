@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_internal_directory_entry_is_not_external_candidate (test_external_target_fast.ExternalFastResolveTest.test_internal_directory_entry_is_not_external_candidate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder-ext-addr-fast-20261130/tools/sessionhelper/tests/test_external_target_fast.py", line 42, in test_internal_directory_entry_is_not_external_candidate
+    with self.assertRaises(QueueRejected,msg='FAST_EXTERNAL_ONLY'):
+AssertionError: QueueRejected not raised : FAST_EXTERNAL_ONLY
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
