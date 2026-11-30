@@ -1,7 +1,8 @@
 {
- "main": "80c6e75d778382561274acf9a673c3fdf9ee0bf4",
+ "old_main": "80c6e75d778382561274acf9a673c3fdf9ee0bf4",
+ "new_main": "edb83a8345e4599caf938b65c36b38e453fdd9fd",
  "candidate_base": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
- "integration_head": "4f602d7a72fdde1999526f3bc1292c00505768e6",
+ "integration_head": "80c7b915f592cbb4a3408f7a4ddce03ed7c2b553",
  "items": {
   "item1-console-view-startup-guard": [
    "internal/m8/console_auth.go",
@@ -49,11 +50,23 @@
    "internal/m8/console_auth.go",
    "tools/run-browser-regressions.py",
    "view-service/console-temp-group-menu-regression.js"
+  ],
+  "item5-view-hotfix-via-main": [
+   "tools/run-browser-regressions.py",
+   "view-service/renderer-canary-sse.html",
+   "view-service/renderer-history-live-order-regression.js"
   ]
  },
- "union_count": 35,
- "head_nondocs_count": 35,
- "extra_in_head_not_in_union": [],
+ "union_count": 37,
+ "head_nondocs_count_vs_old_main": 38,
+ "extra_in_head_not_in_union": [
+  "internal/version/helper_0233_test.go"
+ ],
  "missing_from_head": [],
- "note": "item5 (view-hotfix via new main) pending; shared files console_auth.go/run-browser-regressions.py carry item1+item6, verified byte-identical via sequential 3-way reconstruction (SHARED-FILES-VERIFY.json)"
+ "criterion": "head vs OLD main non-docs == union(items 1/2/3/4/6 base->tip) + item5(OLD main->NEW main); shared files verified byte-identical via sequential 3-way reconstruction (SHARED-FILES-VERIFY.json)",
+ "note": "all six items merged; item5 via new main edb83a83; audit-scope commit f75a36641 (test-only) also in head",
+ "extra_explanation": {
+  "internal/version/helper_0233_test.go": "audit-scope commit f75a36641 (ruling 甲, test-only allowlist +2 lines); authorized, not a candidate change"
+ },
+ "extra_all_authorized": true
 }

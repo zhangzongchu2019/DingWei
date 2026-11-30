@@ -20,5 +20,12 @@
   "step1_rc": 0,
   "step2_rc": 0,
   "reconstructed_equals_head": true
+ },
+ "item5_tools/run-browser-regressions.py": {
+  "file": "tools/run-browser-regressions.py",
+  "merge_rc": 0,
+  "reconstructed_equals_head": true,
+  "item5_added_all_in_head": true,
+  "item5_added_count": 3
  }
 }

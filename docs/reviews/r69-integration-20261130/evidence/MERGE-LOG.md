@@ -25,3 +25,11 @@ item1 两件 blob 与候选 tip 不同系 main（r68 v2）同文件演进＋候�
 ## 审计范围提交（组长裁定甲，2026-11-30T12:50:05Z 授权；14:5xZ 落地）
 f75a36641 test(version): allow stale-ack helper test files in B-scope audit (r69 ruling 甲)
 仅 internal/version/helper_0233_test.go，2 行增（一行注释引复核 PASS 4f48b700＋tests/test_ack_outbox.py、tests/test_connection_claim_cancellation.py 两路径）。锚点 5c64fdb5 未动、产品运行码未动、与 VERSION 提交分开。单跑 internal/version 三测 ok。解 item4 范围审计红。
+
+## item5（2026-11-30T15:0xZ，组长 13:22:14Z 快进 main 信号）
+80c7b915f 2757485a1 edb83a834 merge: r69 item5 new main edb83a83 (View hotfix into main)
+main 80c6e75d→edb83a8345e4599caf938b65c36b38e453fdd9fd（快进无 force，80c6e75d 为 edb83a83 祖先实核）。新增三提交：2370ec66f Fix live view messages sorting before older history／6d4d9f373 test cross-generation view event ordering／edb83a834 Document View hotfix merge verification。
+冲突：clean，零冲突（含共享 tools/run-browser-regressions.py 自动合并）。
+item5 非 docs 三件：tools/run-browser-regressions.py（与 item1/item6 共享，按实际合并顺序三方重构 cur=2757485a1/base=80c6e75d/other=edb83a83 逐字节等于 head，rc0、item5 三新增行全在 head）、view-service/renderer-canary-sse.html（new==head，blob 9655cc77）、view-service/renderer-history-live-order-regression.js（new==head，blob 5f111a88）。
+并集：六件非 docs 并集 37；head 相对旧 main 80c6e75d 非 docs 集 38；唯一 extra=internal/version/helper_0233_test.go（审计范围提交 f75a36641，已授权 test-only），missing 0（ITEMS-UNION.json）。
+六件至此全部并入。
