@@ -92,6 +92,7 @@ tools/sessionhelper/tests/test_sqlite_connection_lifetime.py
 tools/sessionhelper/tests/test_sub_agent_helper.py
 tools/sessionhelper/tests/test_suite_isolation.py
 tools/sessionhelper/tests/test_t094_idle_stall.py
+tools/sessionhelper/tests/test_target_resolver.py
 tools/sessionhelper/tests/test_task_blocker.py
 tools/sessionhelper/tests/test_task_flow_r32.py
 tools/sessionhelper/tests/test_terminal_start_observation.py

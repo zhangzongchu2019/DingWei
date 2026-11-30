@@ -101,15 +101,15 @@ func TestExternalTargetOldAndNewHelperPG(t *testing.T) {
 	}
 	t.Logf("synthetic cross-owner source=%s external=%s", target.OwnerLC, seat.OwnerLC)
 	var sourceIDs []string
-	for _, version := range []string{"0.2.3.41", "current"} {
+	for _, version := range []string{"0.2.3.41", "0.2.3.47", "current"} {
 		t.Run(version, func(t *testing.T) {
 			home := t.TempDir()
 			root, err := filepath.Abs("../../tools/sessionhelper")
 			if err != nil {
 				t.Fatal(err)
 			}
-			if version == "0.2.3.41" {
-				root = exportExternalTargetOldHelper(t, home)
+			if version != "current" {
+				root = exportExternalTargetVersionHelper(t, home, version)
 			}
 			cfg := map[string]string{"url": v.wsURL("tool=codex"), "credential": v.cred, "target": seat.FullName, "home": home, "version": version}
 			raw, _ := json.Marshal(cfg)
@@ -197,9 +197,15 @@ func TestExternalTargetOldAndNewHelperPG(t *testing.T) {
 }
 
 func exportExternalTargetOldHelper(t *testing.T, home string) string {
+	return exportExternalTargetVersionHelper(t, home, "0.2.3.41")
+}
+func exportExternalTargetVersionHelper(t *testing.T, home, version string) string {
 	t.Helper()
 	// Immutable r61 .41 source from Git, never an installed online helper.
-	const ref = "4a349ee59a1d8d7b8b9c562c462bded2f8b0f192"
+	ref := "4a349ee59a1d8d7b8b9c562c462bded2f8b0f192"
+	if version == "0.2.3.47" {
+		ref = "48a4affa929038f4b71fc5c1cc36b9227af84340"
+	}
 	cmd := exec.Command("git", "archive", ref, "tools/sessionhelper/sessionhelper")
 	cmd.Dir = "../.."
 	data, err := cmd.Output()
@@ -243,11 +249,11 @@ from sessionhelper.outbound_receipt import OutboundReceiptBroker
 from sessionhelper.outbound_recovery import OutboundRecovery
 cfg=json.load(sys.stdin)
 from sessionhelper import __version__
-if cfg['version']=='0.2.3.41':
- assert __version__=='0.2.3.41',__version__
+if cfg['version']!='current':
+ assert __version__==cfg['version'],__version__
 class ShortBroker(OutboundReceiptBroker):
  async def send(self,*args,**kwargs):
-  kwargs['timeout']=.1 if cfg['version']=='0.2.3.41' else 3
+  kwargs['timeout']=.1 if cfg['version']!='current' else 3
   return await super().send(*args,**kwargs)
 async def main():
  async with websockets.connect(cfg['url']+'&version='+__version__,additional_headers={'Authorization':'Bearer '+cfg['credential']}) as ws:
@@ -259,7 +265,7 @@ async def main():
   reader=asyncio.create_task(receive())
   try:
    for _ in range(200):
-    if broker.recovery and (cfg['version']=='0.2.3.41' or broker.external.ready(ws)):break
+    if broker.recovery and (cfg['version']!='current' or broker.external.ready(ws)):break
     await asyncio.sleep(.01)
    assert broker.recovery, 'EXT_TARGET_CAPABILITY'
    if cfg['version']=='current':assert broker.external.ready(ws),'EXT_TARGET_B_CAPABILITY'
@@ -295,6 +301,8 @@ async def main():
      server.cancel()
      try:await server
      except asyncio.CancelledError:pass
+   elif cfg['version']=='0.2.3.47':
+    assert result['phase']=='hub_durable_queued',('SAR_OLD47_FULL_COMPAT',result)
    else:
     assert result['phase']=='unknown',('EXT_TARGET_OLD_HONEST_UNKNOWN',result)
     # Force only the existing bounded recovery scheduler's due time. Source ID,

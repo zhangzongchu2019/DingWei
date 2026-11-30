@@ -23,7 +23,7 @@ class OutboundRejected(OutboundReceiptError):
 
 
 class OutboundReceiptBroker:
-    def __init__(self, session_names):
+    def __init__(self, session_names, *, resolve_targets=False):
         self.session_names = frozenset(name.casefold() for name in session_names if name)
         self.source_address = next((name for name in session_names if name), "") + "#enrolled"
         self.pending = {}
@@ -34,6 +34,8 @@ class OutboundReceiptBroker:
         self.negotiated = False
         self.recovery = None
         self.external = ExternalSendBroker(self)
+        from .target_resolver import TargetResolver
+        self.resolver = TargetResolver(self, resolve_targets)
 
     def prepare(self, ws):
         if self.connection is not None: self.abort(self.connection)
@@ -42,7 +44,7 @@ class OutboundReceiptBroker:
         self.authenticated_key_id = ""
         self.negotiated = False
         self.recovery = None
-        return {'outbound_receipt_v1': True, 'outbound_receipt_cap_nonce': self.cap_nonce,
+        return {**({'target_resolve_v1': True} if self.resolver.enabled else {}), 'outbound_receipt_v1': True, 'outbound_receipt_cap_nonce': self.cap_nonce,
                 **self.external.prepare(ws, self.cap_nonce)}
 
     def valid_hub_address(self, env):
@@ -94,6 +96,7 @@ class OutboundReceiptBroker:
                 future.exception()  # consume an abort error if cancellation won during send
 
     def receive(self, ws, env):
+        if self.resolver.receive(ws, env): return True
         if self.external.receive(ws, env): return True
         meta = env.get('meta') or {}
         if not isinstance(meta, dict): return False
@@ -171,6 +174,7 @@ class OutboundReceiptBroker:
             elif not future.cancelled(): future.exception()
 
     def abort(self, ws):
+        self.resolver.abort(ws)
         self.external.abort(ws)
         for connection, _, future in list(self.status_pending.values()):
             if connection is ws and not future.done():

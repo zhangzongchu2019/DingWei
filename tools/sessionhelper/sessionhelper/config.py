@@ -74,6 +74,7 @@ class Config:
     busy_admission_max_seconds: float = 1800.0
     turn_terminal_timeout_seconds: float = 1800.0
     inbox_db: str = ""
+    target_resolve_enabled: bool = False
     outbound_caller_retention_seconds: int = 7 * 24 * 3600
     busy_reply_text: str = "消息已收到，但此时忙，稍后处理你的请求"
     provision_allowed_hosts: tuple[str, ...] = ("dingwei.wegoab.com",)
@@ -197,6 +198,7 @@ def load_config(env: dict[str, str] | None = None) -> Config:
         key_id=key_id,
         secret=required_env("SH_SECRET", env),
         owner=owner,
+        target_resolve_enabled=env.get("SH_TARGET_RESOLVE_V1", "").strip().lower() in ("1", "true", "yes", "on"),
         device_id_v1=env.get("SH_DEVICE_ID_V1", "").strip().lower() in ("1", "true", "yes", "on"),
         device_id=load_device_id(short_session_name, key_id, env) if env.get("SH_DEVICE_ID_V1", "").strip().lower() in ("1", "true", "yes", "on") else "",
         ws_base=env.get("SH_WS_BASE", "ws://127.0.0.1:8791"),

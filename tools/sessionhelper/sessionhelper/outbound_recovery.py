@@ -39,16 +39,28 @@ class OutboundRecovery:
                     'reason':'request_id_required','retryable':False}
         async def submit(to, body, meta, request_id):
             try:
-                if self.queue.external_target(to):
+                # A trusted display name may contain spaces. Explicit Feishu
+                # addresses remain in their existing, separate namespace.
+                display_input = isinstance(to, str) and ' ' in to and '#' not in to
+                if not display_input and self.queue.external_target(to):
                     return await self.send_external(to,body,meta,request_id)
                 cap=self.broker.recovery
-                return await asyncio.to_thread(self.queue.submit,request_id,to,body,meta,actor_id=cap['sender_id'] if cap else None,accept_new=not (self.broker.connection is not None and self._unsupported_ws is self.broker.connection and not cap))
+                binding=None
+                resolver=getattr(self.broker,'resolver',None)
+                old=await asyncio.to_thread(self.queue.has_request,request_id)
+                if not old and resolver is not None and resolver.negotiated:
+                    binding,sender=await resolver.resolve(to)
+                    if not self.broker.recovery or self.broker.recovery['sender_id']!=sender:
+                        raise QueueRejected('sender_identity_changed',True)
+                    cap=self.broker.recovery
+                return await asyncio.to_thread(self.queue.submit,request_id,to,body,meta,actor_id=cap['sender_id'] if cap else None,resolved_binding=binding,accept_new=not (self.broker.connection is not None and self._unsupported_ws is self.broker.connection and not cap))
             except (QueueCommitUnknown,sqlite3.Error,OSError):
                 return {'phase':'unknown','accepted_by':'unknown','outcome':'unknown','reason':'local_queue_unavailable','request_id':request_id,'status_ref':request_id,'retryable':False}
             except QueueRejected as exc:
                 if exc.reason=='target_identity_unavailable':self._needs_catalog_refresh=True
                 return {'phase':'rejected','accepted_by':'none','outcome':'definitive_failure',
-                        'reason':exc.reason,'retryable':exc.retryable,'request_id':request_id}
+                        'reason':exc.reason,'retryable':exc.retryable,'request_id':request_id,
+                        **({'candidates':exc.candidates} if getattr(exc,'candidates',None) else {})}
         async def status(request_id):
             if not isinstance(request_id,str) or not 0<len(request_id)<=128:
                 return {'phase':'rejected','accepted_by':'none','outcome':'definitive_failure','reason':'invalid_request_id','retryable':False}

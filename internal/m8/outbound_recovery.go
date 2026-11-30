@@ -157,7 +157,9 @@ func (h *Hub) handleRecoverableOutbound(ctx context.Context, c *sessionClient, e
 	if target.Origin == identity.OriginExternal {
 		_, e = h.routeExternalSeatTarget(ctx, AgentKeyID(target.OwnerLC), target.NameLC(), target, env)
 	} else {
-		env.To = sessionAddress(target.NameLC(), AgentKeyID(target.OwnerLC))
+		// Keep the canonical full name across RouteEnvelope: an owner-local
+		// short name would lose the already pinned cross-owner identity.
+		env.To = sessionAddress(target.NameLC()+"."+user.ShortNameLC(), c.keyID)
 		e = h.RouteEnvelope(ctx, env)
 	}
 	if e != nil {
