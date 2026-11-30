@@ -77,8 +77,17 @@ const notices=frame=>frame.evaluate(()=>[...document.querySelectorAll('#timeline
     }
     if(name==='paging-failures'){
      await frame.waitForFunction(()=>!historyLoading&&historyBefore===500);
-     await frame.locator('#timeline').evaluate(n=>{n.style.scrollBehavior='auto';n.scrollTop=0;});
-     const b=await frame.locator('#timeline').boundingBox();await frame.mouse.move(b.x+b.width/2,b.y+5);await frame.mouse.wheel(0,-300);
+     await frame.waitForFunction(()=>document.fonts.status==='loaded'&&pendingRenders.size===0);
+     await frame.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+     const geometry=await frame.evaluate(()=>{
+      finishTimelineReplay(false);
+      if(followScrollFrame!==null){cancelAnimationFrame(followScrollFrame);followScrollFrame=null;}
+      // Fault fixture: a formerly short page grew before cached flags caught up.
+      timelineAtBottom=true;historyNearTop=false;timeline.style.scrollBehavior='auto';timeline.scrollTop=0;
+      return {cards:timeline.querySelectorAll('.history-gap-notice').length,scrollable:timeline.scrollHeight>timeline.clientHeight+1};
+     });
+     assert.deepEqual(geometry,{cards:100,scrollable:true},'HCG_REAL_FAILURE_LAYOUT_PRECONDITION');
+     await frame.evaluate(()=>{timelineAtBottom=true;historyNearTop=false;timeline.scrollTop=0;timeline.dispatchEvent(new WheelEvent('wheel',{deltaY:-300,bubbles:true}));});
      const loaded=await frame.getByText('HCG_OLDER_AFTER_FAILURES').waitFor({timeout:4000}).then(()=>true,()=>false);
      assert(loaded,'HCG_REAL_FAILURE_CARDS_DO_NOT_BLOCK_MANUAL_PAGING');
      assert.equal(historyRequests,6,'HCG_MANUAL_GESTURE_ONE_MORE_PAGE');

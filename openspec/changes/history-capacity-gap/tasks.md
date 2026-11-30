@@ -15,3 +15,5 @@
 2026-11-30，coder56solzzc，原SOURCE3db3963e3。完成：store整包738通过/5既有SKIP/0失败；原strict71/0。复查发现合并节点反向键集合未随去重映射淘汰，补上同步有界收口及20,010身份压力断言，原全量浏览器主动中断，非PASS；隔离build仍固定旧源码不受改动。下一步：以新SOURCE重跑canonical/全量browser/strict；store源码字节不变，738读数明确绑定原SOURCE，不伪称在新提交跑过。
 
 2026-11-30，coder56solzzc，0f6993786之后追加。全量browser发现renderer_initial_history的limit格红；不是可忽略夹具问题，独立换真实persist_error开放边界也红，确认为分开显示失败卡造成页高变化、旧贴底/观察器状态挡明确上翻。新增双引擎100独立失败卡分页回归；手势仅在既有顶部/游标/互斥约束下覆盖滞后标志，未合并或隐藏失败。原初始历史fixture保持不变，r15撤修锚点随源码更新；原失败整门继续跑完并留存，不计PASS。下一步新SOURCE重跑完整门。
+
+2026-11-30，coder56solzzc，4e4516414后测试稳定化：新失败卡分页mouse夹具首轮WebKit有一次失败，后续整格/撤修绿仍不抹去；查到强制scrollTop=0与未结算follow rAF可竞态。故障格现在先等字体/渲染、结束replay并取消待执行follow，再明确注入旧贴底/观察器状态，DOM WheelEvent同步触发真实监听/HTTP分页，业务断言不减；原renderer_initial_history七格真实mouse回归保持。v3部分构建/全浏览器主动停，保留日志；新SOURCE再次整跑，不宣称中断门通过。
