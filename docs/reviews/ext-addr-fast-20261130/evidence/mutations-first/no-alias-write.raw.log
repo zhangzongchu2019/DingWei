@@ -1,0 +1,35 @@
+F
+======================================================================
+FAIL: test_four_forms_pin_and_echo_without_alias_table_writes (test_external_target_fast.ExternalFastQueueTest.test_four_forms_pin_and_echo_without_alias_table_writes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/wt-coder-ext-addr-fast-20261130/tools/sessionhelper/tests/test_external_target_fast.py", line 86, in test_four_forms_pin_and_echo_without_alias_table_writes
+    self.assertEqual(self.table(),before,'FAST_ALIAS_TABLE_UNCHANGED')
+AssertionError: Lists differ: [('ag13', 'external-one', 'lbla_AG13.ex1823f[325 chars]48')] != [('inside', 'internal', 'inside.zzc'), ('ins[153 chars]48')]
+
+First differing element 0:
+('ag13', 'external-one', 'lbla_AG13.ex1823fae7c81648')
+('inside', 'internal', 'inside.zzc')
+
+First list contains 3 additional elements.
+First extra element 4:
+('lbla_ag13', 'external-one', 'lbla_AG13.ex1823fae7c81648')
+
+Diff is 691 characters long. Set self.maxDiff to None to see it. : FAST_ALIAS_TABLE_UNCHANGED
+
+----------------------------------------------------------------------
+Ran 1 test in 0.107s
+
+FAILED (failures=1)

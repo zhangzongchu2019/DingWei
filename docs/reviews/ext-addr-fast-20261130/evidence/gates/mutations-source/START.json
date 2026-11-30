@@ -1,0 +1,18 @@
+{
+  "command": [
+    "python3",
+    "docs/reviews/ext-addr-fast-20261130/run_mutations.py",
+    "/tmp/ext-addr-fast-gates-20261130/mutations-source"
+  ],
+  "phase": "fast",
+  "label": "mutations-source",
+  "uid": 1001,
+  "start": "2026-11-30T17:24:58.219545+00:00",
+  "source": "3aaea08e2b7042a08c5c4ff715c08808fe3249fb",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; external address fast slice gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.e1uq729y",
+  "untracked_hashes": {},
+  "status_before": ""
+}

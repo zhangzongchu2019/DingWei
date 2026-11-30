@@ -186,20 +186,20 @@ class OutboundQueue:
             except sqlite3.Error:raise QueueCommitUnknown() from None
             return self.external_outcome(row),True
 
-    def submit(self, request_id, target, body, meta, *, actor_id=None, accept_new=True):
+    def submit(self, request_id, target, body, meta, *, actor_id=None, accept_new=True, resolved_binding=None):
         try:
-            return self._submit(request_id,target,body,meta,actor_id=actor_id,accept_new=accept_new)
+            return self._submit(request_id,target,body,meta,actor_id=actor_id,accept_new=accept_new,resolved_binding=resolved_binding)
         except (sqlite3.Error,OSError):
             # _submit promotes a failed COMMIT to QueueCommitUnknown. Earlier
             # failures are rolled back by closing the private transaction.
             raise QueueRejected('local_queue_unavailable',True) from None
 
-    def _submit(self, request_id, target, body, meta, *, actor_id=None, accept_new=True):
+    def _submit(self, request_id, target, body, meta, *, actor_id=None, accept_new=True, resolved_binding=None):
         if not isinstance(request_id, str) or not re.fullmatch(r'[A-Za-z0-9_.:-]{1,128}', request_id):
             raise QueueRejected('invalid_request_id')
         if not isinstance(body, str) or not body.strip() or len(body.encode()) > (1 << 20):
             raise QueueRejected('invalid_body')
-        if not isinstance(target, str) or not target or len(target) > 512 or any(c.isspace() for c in target):
+        if not isinstance(target, str) or not target or len(target) > 512:
             raise QueueRejected('invalid_target')
         if target.startswith(('#','@')) or len(target.split('#',1)[0].split('.'))>2:
             raise QueueRejected('outbound_recovery_unsupported')
@@ -221,10 +221,12 @@ class OutboundQueue:
                 if old['digest'] != digest: raise QueueRejected('idempotency_conflict')
                 return self.outcome(old)
             if not accept_new: raise QueueRejected('outbound_recovery_unsupported')
+            if resolved_binding is None and any(c.isspace() for c in target):
+                raise QueueRejected('invalid_target')
             # Names are only lookup inputs. The stable ID is pinned before any
             # body write, including an admission made while the WS is offline.
             alias = target.lower()
-            binding = db.execute('SELECT * FROM outbound_target WHERE alias=?', (alias,)).fetchone()
+            binding = resolved_binding if resolved_binding is not None else db.execute('SELECT * FROM outbound_target WHERE alias=?', (alias,)).fetchone()
             if not sender or not binding: raise QueueRejected('target_identity_unavailable', True)
             count, size = db.execute("SELECT count(*),COALESCE(sum(length(CAST(body AS BLOB))+length(CAST(meta AS BLOB))),0) FROM outbound_request WHERE state IN ('local_queued','unknown')").fetchone()
             cutoff = now - self.retention

@@ -1,0 +1,56 @@
+..................................F..F......[ipc_listener] listening on /tmp/ipc-ldf673ib/s
+.............................
+======================================================================
+FAIL: test_identity_permission_and_directory_misses_do_not_fall_back (test_outbound_queue.ExternalSendCompatibilityTest.test_identity_permission_and_directory_misses_do_not_fall_back)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/wt-coder-ext-addr-fast-20261130/tools/sessionhelper/tests/test_outbound_queue.py", line 640, in test_identity_permission_and_directory_misses_do_not_fall_back
+    self.assertEqual((out['reason'],out['retryable']),('target_identity_unavailable',True))
+AssertionError: Tuples differ: ('target_not_found', False) != ('target_identity_unavailable', True)
+
+First differing element 0:
+'target_not_found'
+'target_identity_unavailable'
+
+- ('target_not_found', False)
++ ('target_identity_unavailable', True)
+
+======================================================================
+FAIL: test_prefixed_agent_full_names_use_only_authorized_stable_directory (test_outbound_queue.ExternalSendCompatibilityTest.test_prefixed_agent_full_names_use_only_authorized_stable_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/wt-coder-ext-addr-fast-20261130/tools/sessionhelper/tests/test_outbound_queue.py", line 549, in test_prefixed_agent_full_names_use_only_authorized_stable_directory
+    self.assertEqual(missing['reason'],'target_identity_unavailable','EXT_TARGET_PREFIX_UNAUTHORIZED_DIRECTORY')
+AssertionError: 'target_not_found' != 'target_identity_unavailable'
+- target_not_found
++ target_identity_unavailable
+ : EXT_TARGET_PREFIX_UNAUTHORIZED_DIRECTORY
+
+----------------------------------------------------------------------
+Ran 73 tests in 5.997s
+
+FAILED (failures=2)

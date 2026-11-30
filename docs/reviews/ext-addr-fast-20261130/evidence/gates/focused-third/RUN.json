@@ -1,0 +1,35 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/sessionhelper/tests",
+    "-p",
+    "test_external_target_fast.py"
+  ],
+  "phase": "fast",
+  "label": "focused-third",
+  "uid": 1001,
+  "start": "2026-11-30T17:24:33.948027+00:00",
+  "source": "edb83a8345e4599caf938b65c36b38e453fdd9fd",
+  "dirty": true,
+  "input_diff_sha256": "f00e981ed3a438d71d53d5de52a3c7a1f35d140069342b4d98a4e821982b6f65",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; external address fast slice gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.k1902liz",
+  "untracked_hashes": {
+    "docs/reviews/ext-addr-fast-20261130/run_mutations.py": "91cfe6f970a8f87cc8a001e0ad7f0be6820a67adb737d5e116f0865f95e77beb",
+    "openspec/changes/ext-addr-fast/context.md": "e0dae5701c6af337394233a6e7829470f053758905fecc0f39700d939ff07c24",
+    "openspec/changes/ext-addr-fast/design.md": "7cbf5796b474905d153acf025410a0f1c0eabb08b7f0e672d32b54b17738734b",
+    "openspec/changes/ext-addr-fast/proposal.md": "29eefbd14693fbfa9cdfb1e1f3b6fba9838047edbd4c0582920bfad5d3a1f816",
+    "openspec/changes/ext-addr-fast/specs/external-target-fast/spec.md": "ddb16fd3842c0ffab8503ae524f4a3844806b48a9dc7910ae585d0c3431f23dd",
+    "openspec/changes/ext-addr-fast/tasks.md": "9899e0993845513babb2dcbb8c0a0d43e95c678e17d0bc2538366a37120bba3e",
+    "tools/sessionhelper/sessionhelper/external_target_fast.py": "ee65e5af8c3c18a0bf691507c2988be3c6ee88e4f3ee2fbe3f81f196de1966c2",
+    "tools/sessionhelper/tests/test_external_target_fast.py": "16fb30506f63859a590cb00ad699d0203ddcda37ba047089cc940535a0209261"
+  },
+  "status_before": " M deploy/test_build_entrypoints.py\n M scripts/helper-test-files.txt\n M tools/sessionhelper/sessionhelper/outbound_queue.py\n M tools/sessionhelper/sessionhelper/outbound_recovery.py\n?? docs/reviews/ext-addr-fast-20261130/\n?? openspec/changes/ext-addr-fast/\n?? tools/sessionhelper/sessionhelper/external_target_fast.py\n?? tools/sessionhelper/tests/test_external_target_fast.py\n",
+  "status_after": " M deploy/test_build_entrypoints.py\n M scripts/helper-test-files.txt\n M tools/sessionhelper/sessionhelper/outbound_queue.py\n M tools/sessionhelper/sessionhelper/outbound_recovery.py\n?? docs/reviews/ext-addr-fast-20261130/\n?? openspec/changes/ext-addr-fast/\n?? tools/sessionhelper/sessionhelper/external_target_fast.py\n?? tools/sessionhelper/tests/test_external_target_fast.py\n",
+  "rc": 0,
+  "end": "2026-11-30T17:24:34.716434+00:00"
+}

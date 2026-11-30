@@ -1,0 +1,26 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/sessionhelper/tests",
+    "-p",
+    "test_external_target_fast.py"
+  ],
+  "phase": "fast",
+  "label": "focused-second",
+  "uid": 1001,
+  "start": "2026-11-30T17:20:49.522710+00:00",
+  "source": "edb83a8345e4599caf938b65c36b38e453fdd9fd",
+  "dirty": true,
+  "input_diff_sha256": "c4545ea95ceebabfe1480ba417748ad0ee140135bf0c7316efac1628e10a55ac",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; external address fast slice gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.fm3wjmbu",
+  "untracked_hashes": {
+    "tools/sessionhelper/sessionhelper/external_target_fast.py": "ee65e5af8c3c18a0bf691507c2988be3c6ee88e4f3ee2fbe3f81f196de1966c2",
+    "tools/sessionhelper/tests/test_external_target_fast.py": "80c090cd78bd50f5611785c89f9fdef58c74ddaa6976d51cf216d2443c36ce4a"
+  },
+  "status_before": " M deploy/test_build_entrypoints.py\n M scripts/helper-test-files.txt\n M tools/sessionhelper/sessionhelper/outbound_queue.py\n M tools/sessionhelper/sessionhelper/outbound_recovery.py\n?? tools/sessionhelper/sessionhelper/external_target_fast.py\n?? tools/sessionhelper/tests/test_external_target_fast.py\n"
+}

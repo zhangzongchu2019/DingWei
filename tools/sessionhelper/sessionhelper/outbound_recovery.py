@@ -3,6 +3,7 @@ import asyncio
 import fcntl
 import json
 import os
+import re
 import sqlite3
 import time
 import uuid
@@ -10,6 +11,7 @@ import uuid
 from .outbound_queue import OutboundQueue, QueueRejected, QueueCommitUnknown
 from .outbound_receipt import OutboundRejected, OutboundReceiptError
 from .protocol import envelope
+from .external_target_fast import resolve_external_target, bypass_external_classifier
 
 
 class OutboundRecovery:
@@ -39,16 +41,29 @@ class OutboundRecovery:
                     'reason':'request_id_required','retryable':False}
         async def submit(to, body, meta, request_id):
             try:
-                if self.queue.external_target(to):
-                    return await self.send_external(to,body,meta,request_id)
                 cap=self.broker.recovery
-                return await asyncio.to_thread(self.queue.submit,request_id,to,body,meta,actor_id=cap['sender_id'] if cap else None,accept_new=not (self.broker.connection is not None and self._unsupported_ws is self.broker.connection and not cap))
+                targets=cap.get('targets',[]) if cap and cap.get('targets_available',True) else []
+                if not bypass_external_classifier(to,targets) and self.queue.external_target(to):
+                    return await self.send_external(to,body,meta,request_id)
+                accept_new=not (self.broker.connection is not None and self._unsupported_ws is self.broker.connection and not cap)
+                try:
+                    # Preserve exact full/internal/cache/replay behavior first.
+                    return await asyncio.to_thread(self.queue.submit,request_id,to,body,meta,actor_id=cap['sender_id'] if cap else None,accept_new=accept_new)
+                except QueueRejected as error:
+                    if error.reason not in ('target_identity_unavailable','invalid_target') or not isinstance(to,str) or '#' in to or to.startswith('@') or re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_-]{0,127}\.[A-Za-z0-9_][A-Za-z0-9_-]{0,127}',to):
+                        raise
+                    # No directory lookup, alias insertion, or retry of a body.
+                    binding=resolve_external_target(to,targets)
+                    if self.broker.recovery is not cap:
+                        raise QueueRejected('target_identity_unavailable',True)
+                    return await asyncio.to_thread(self.queue.submit,request_id,to,body,meta,actor_id=cap['sender_id'] if cap else None,accept_new=accept_new,resolved_binding=binding)
             except (QueueCommitUnknown,sqlite3.Error,OSError):
                 return {'phase':'unknown','accepted_by':'unknown','outcome':'unknown','reason':'local_queue_unavailable','request_id':request_id,'status_ref':request_id,'retryable':False}
             except QueueRejected as exc:
                 if exc.reason=='target_identity_unavailable':self._needs_catalog_refresh=True
                 return {'phase':'rejected','accepted_by':'none','outcome':'definitive_failure',
-                        'reason':exc.reason,'retryable':exc.retryable,'request_id':request_id}
+                        'reason':exc.reason,'retryable':exc.retryable,'request_id':request_id,
+                        **({'candidates':exc.candidates,'candidate_total':exc.candidate_total,'candidates_truncated':exc.candidate_total>len(exc.candidates)} if hasattr(exc,'candidates') else {})}
         async def status(request_id):
             if not isinstance(request_id,str) or not 0<len(request_id)<=128:
                 return {'phase':'rejected','accepted_by':'none','outcome':'definitive_failure','reason':'invalid_request_id','retryable':False}

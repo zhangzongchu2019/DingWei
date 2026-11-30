@@ -1,0 +1,11 @@
+{"name": "full", "rc": 1, "valid_business_red": true, "test": "ExternalFastResolveTest.test_four_forms_unique", "marker": "FAST_FOUR_"}
+{"name": "short", "rc": 1, "valid_business_red": true, "test": "ExternalFastResolveTest.test_four_forms_unique", "marker": "FAST_FOUR_"}
+{"name": "ag", "rc": 1, "valid_business_red": true, "test": "ExternalFastResolveTest.test_four_forms_unique", "marker": "FAST_FOUR_"}
+{"name": "display", "rc": 1, "valid_business_red": true, "test": "ExternalFastResolveTest.test_four_forms_unique", "marker": "FAST_FOUR_"}
+{"name": "unique", "rc": 1, "valid_business_red": true, "test": "ExternalFastResolveTest.test_same_short_and_same_display_ambiguous", "marker": "FAST_AMBIGUOUS"}
+{"name": "scope", "rc": 1, "valid_business_red": true, "test": "ExternalFastResolveTest.test_outside_directory_never_matches", "marker": "FAST_SCOPE_OUTSIDE"}
+{"name": "external-only", "rc": 1, "valid_business_red": true, "test": "ExternalFastResolveTest.test_internal_directory_entry_is_not_external_candidate", "marker": "FAST_EXTERNAL_ONLY"}
+{"name": "exact", "rc": 1, "valid_business_red": true, "test": "ExternalFastResolveTest.test_missing_display_is_not_found_and_no_prefix_or_substring", "marker": "FAST_NO_FUZZY_OR_MISSING_DISPLAY"}
+{"name": "old-full", "rc": 1, "valid_business_red": true, "test": "ExternalFastQueueTest.test_full_offline_and_internal_old_paths_unchanged", "marker": "FAST_LEGACY_PATH"}
+{"name": "internal", "rc": 1, "valid_business_red": true, "test": "ExternalFastQueueTest.test_known_internal_alias_wins_without_new_internal_matching", "marker": "FAST_INTERNAL_UNCHANGED"}
+{"name": "no-alias-write", "rc": 1, "valid_business_red": true, "test": "ExternalFastQueueTest.test_four_forms_pin_and_echo_without_alias_table_writes", "marker": "FAST_ALIAS_TABLE_UNCHANGED"}
