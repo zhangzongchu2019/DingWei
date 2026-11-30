@@ -163,10 +163,13 @@ const server = http.createServer((req, res) => {
       for (const expected of ['Helper.owner', 'alice_AG7.owner', 'carol_EX.owner']) {
         assert(titles.includes(expected), `left menu must keep ${expected}: ${titles}`);
       }
-      await page.waitForFunction(() => document.getElementById('tempGroupsList').innerText.includes('已解散'));
-      const history = await page.locator('#tempGroupsList').innerText();
+      await page.evaluate(() => openGroupWorkspace());
+      await page.waitForFunction(() => document.getElementById('tempGroupItems').innerText.includes('已解散'));
+      const history = await page.locator('#tempGroupItems').innerText();
       assert(history.includes('AG7') && history.includes('AG8'), `management history must keep AG7+AG8: ${history}`);
       assert(history.includes('已解散'), `dissolved AG8 must show 已解散 in history: ${history}`);
+      const menuCodes = await page.locator('#tempGroupsList .temp-group-item').evaluateAll(nodes => nodes.map(node => node.dataset.agCode));
+      assert.deepStrictEqual(menuCodes, ['AG7'], `left menu must hide dissolved AG8 and keep valid AG7: ${menuCodes}`);
     });
 
     await check('HD3 open dissolved session tab shows 已解散 hint, not blank and not plain offline', async () => {
