@@ -79,6 +79,24 @@ func (h *Hub) handleTargetResolve(ctx context.Context, c *sessionClient, env mod
 // Shared by selectors and ordinary Agent routing. Legacy internal prefixes are
 // attempted by the caller only after the scoped exact set has no match.
 func (h *Hub) resolveAgentAlias(ctx context.Context, from address, env model.Envelope, input string) (string, error) {
+	// A lookup capability belongs to this authenticated connection, never to
+	// the address text or a different live connection with the same name.
+	client, _ := ctx.Value(subAgentClientKey{}).(*sessionClient)
+	if client == nil || from.Kind != addressSession || client.keyID != from.KeyID || client.sessionName != from.SessionName {
+		return "", nil
+	}
+	h.mu.Lock()
+	current := h.sessionClients[client.keyID][client.sessionName] == client
+	h.mu.Unlock()
+	if !current {
+		return "", nil
+	}
+	client.stateMu.Lock()
+	negotiated := client.targetResolveNonce != ""
+	client.stateMu.Unlock()
+	if !negotiated {
+		return "", nil
+	}
 	if h.Identity == nil || recoveryIntent(ctx) != nil || strings.ContainsAny(input, ".#@") {
 		return "", nil
 	}

@@ -7,3 +7,5 @@
 ## 最终候选状态（2026-11-30）
 
 SOURCE 75856790，19个产品文件冻结。全部要求的本机门已完成；m8三轮在默认10分钟包级watchdog后，同源只增总时限45m复跑rc0，所有1082个根名各执行三次。报告在 docs/reviews/ext-addr-resolve-20261130/REPORT.md；证据含真实失败、无效刀、五类有效刀及SHA256，全部私有Git交付。EXT-OUT-1按补223定因为缺地址补全，并入本单，未另修Hub缓存。其它冻结分支及部署均未涉及。阻塞无；下一步组长派独立复核，承办不自验收。
+
+普通路由协商阻断返工：产品仅internal/m8/target_resolve.go前置连接协商守卫；新真回归internal/m8/target_optin_compat_test.go。edb基线工作树/tmp/wt-coder-target-optin-baseline-20261130只注入同一测试文件（dirty test-only哈希明确），不改基线产品。接令18:58:29，已告19时限不能完成三整门，继续按实际SOURCE跑门。无部署/环境开关变更。

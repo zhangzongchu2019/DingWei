@@ -26,6 +26,14 @@ Hub/helper SHALL 仅在协商后交换只读解析请求，绑定真实source、
 - **WHEN** 旧连接或伪Hub返回解析结果
 - **THEN** 拒绝结果且不提交业务，旧Hub未协商不收新帧
 
+#### Scenario: SAR-003-S02 未协商普通路由保持基线
+- **WHEN** 当前认证连接未请求、显式关闭、撤回target_resolve_v1，或重连使用旧helper
+- **THEN** 服务端普通addressSession/selector不得启用四形态新解析，走edb83a83原路径；裸短名/AG/显示名的路由错误、真实WS失败文案和入队数逐格与同一基线测试一致，精确全名旧路径保留
+
+#### Scenario: SAR-003-S03 连接绑定与启用正例
+- **WHEN** 当前认证连接已完成协商，或调用没有该连接上下文
+- **THEN** 前者在既有授权内支持四形态，后者不得借同名席位的已协商连接开启解析；撤去协商判定必须红在旧路径业务断言
+
 ### Requirement: SAR-004 稳定接管
 helper MUST 在持久接管前固定唯一stable ID；已接管请求重连/重试 MUST 保留原ID、目标和digest，不重新猜收件人。
 

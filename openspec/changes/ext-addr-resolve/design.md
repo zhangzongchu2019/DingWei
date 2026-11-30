@@ -25,3 +25,10 @@ Hub先行，helper协商后按席位启用；完整full兼容旧.47。EXT-OUT-1�
 已有 outbox 以请求摘要优先重放；新 composite 候选表迁移旧唯一行，原表仅写唯一项供旧读取兼容，不删除业务件/unknown围栏。解析失败不回退旧别名。离线只能使用已有可信绑定。内部已绑定跨属主发送保留 canonical full 再路由，避免缩短地址丢失属主。
 
 真实 helper 联跑另钉住：Agent解析协商不被另一份飞书能力回包撤销；已协商的无#输入只走Agent解析，ou_/oc_前缀不回退飞书API；已接管件重放优先查原记录，断线后同样不重新分类换目标。
+
+## 2026-11-30 普通路由协商阻断返工（SAR-003）
+resolveAgentAlias只从请求上下文的subAgentClientKey取得认证sessionClient，核from与连接key/session一致、该对象仍是当前已发布连接，并在stateMu下读取非空targetResolveNonce。任一不满足即返回空canonical/no-error，让调用处逐字继续旧路由，不查新目录、不从env.From反查并借用另一连接capability。该入口同时覆盖普通addressSession与selector。恢复请求已固定stableID时仍走原接管保护；完整名旧路径不变。
+
+同一独立测试文件在edb83a83与候选执行15格：默认关/旧.47/显式false/撤回/重连旧.47×外部裸短名/AG/显示名。真实WS能力协商、RouteEnvelope连接上下文、真实WS失败回包、PG外部队列均核；错误/失败body/队列数逐行比较。各模式精确full旧路径仍入队；候选另验协商后普通四形态及WS真入队，并拒无上下文借cap。基线不具新capability，候选启用正例单列，不能冒称它们在旧版也支持。
+
+收到本令时18:58:29，已推的版本位5449和报告3d不改写。本修复追加其后，保留0.2.3.51，修复提交作为新SOURCE完整重跑三门；旧SOURCE绿单不代表本阻断已解决。
