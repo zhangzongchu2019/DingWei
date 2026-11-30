@@ -46,11 +46,15 @@
 
 浏览器全量（Chromium＋WebKit 不选格）、官方 build.sh 四制品、helper 0.2.3.51 包坐标与 SHA 属最终门，待六件并完、SOURCE 定稿后在干净树执行；本中间件不冒称已跑。本席浏览器环境已预核在位（r67 补件配方：Chromium Playwright 1.56.1＋WebKit 1.63.0 经本席 Node shim、webkit-2359 用户态包装器、GIO TLS 模块；node v22.23.1、官方 go1.22.2）。
 
-## 阻断发现：item4 撞 helper B 范围锁审计（候组长裁定）
+## 阻断发现与处置：item4 撞 helper B 范围锁审计（组长裁定甲，已解）
 
 internal/version TestExternalHelperPathsAndLockRemainBounded 的 allowlist 不含 tests/test_ack_outbox.py 与 tests/test_connection_claim_cancellation.py，而 item4 恰改这两件（＋29／＋3 行）。单测隔离：fix fc22a00f 单跑即红、main 80c6e75d 同测绿；allowlist 在 fix 基线与 main 逐字相同 ⇒ 候选自身携带，非合并引入。stale-ack 复核派单门范围（run-build-tests＋helper python 整包）不含 internal/version Go 包，故当时未暴露；本件如实报为新门范围内的新增发现。
 
-已发组长预告信（request_id bb3984e9d48543f3b4424f96ae119922）请裁定：甲＝授权集成分支追加审计范围提交（allowlist 增列两测试路径，引复核 PASS 4f48b700 为据，不改候选不改产品运行码）；乙＝退 item4 作者返工。裁定前本席不动 helper_0233_test.go 的 allowlist。分因与隔离证据：evidence/GO-ATTEMPT1-ANALYSIS.md、evidence/AUDIT-ISOLATION.txt。
+组长 2026-11-30T12:50:05Z 裁定甲：授权集成分支单独追加一个审计范围提交，只在 TestExternalHelperPathsAndLockRemainBounded 允许清单加 tests/test_ack_outbox.py 与 tests/test_connection_claim_cancellation.py 两测试路径，清单旁一行注释引 S-HELPER-STALE-ACK 复核 PASS（review/qwen38mvb4/helper-stale-ack-review-20261130 4f48b700），只放行测试文件；不改候选、不改产品运行码、不动锚点 5c64fdb5、与 VERSION 提交分开。
+
+已落地：审计范围提交 f75a36641（仅 internal/version/helper_0233_test.go，2 行增：一行注释＋两测试路径）。单跑 TestExternalHelperPathsAndLockRemainBounded／TestR60ReleasePins／TestHubOnlyHelperProductBlobsUnchanged 均 ok（internal/version 1.469s）。锚点 5c64fdb5 未动、产品运行码未动。此提交孤立，供集成复核方单独核。
+
+计数推论：修正环境 attempt2 全量唯一红即本审计测试（2614 PASS／37 SKIP／1 FAIL）；本提交使其转绿 ⇒ 当前树逻辑读数 2615 PASS／37 SKIP／0 FAIL。权威全量以六件＋SOURCE 定稿后的干净树整跑为准（item5 并入后 main 再前进，须重跑）。分因与隔离证据：evidence/GO-ATTEMPT1-ANALYSIS.md、evidence/AUDIT-ISOLATION.txt。
 
 ## 待办与边界
 

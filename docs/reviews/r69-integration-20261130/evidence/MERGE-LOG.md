@@ -21,3 +21,7 @@ item1 两件 blob 与候选 tip 不同系 main（r68 v2）同文件演进＋候�
 复核锚：review/togpt60lunazzc/console-hide-dissolved-groups-review-20261130 组长锚 a5b6f0d8；开工实查远端头已前进至 9e8aef159950afc134bc8ae666f386dfc9e649bc，实核 a5b6f0d8 为其祖先、增量仅一提交「Record menu review conclusion」（docs），按冻结候选 tip 8a2742b6 并入。候选 SOURCE 7c8858fa2（fix 提交）＋8a2742b6a（docs 证据）。
 共享文件：item6 与 item1 同改 internal/m8/console_auth.go 与 tools/run-browser-regressions.py。简单 base→tip==main→head 判据对共享文件不适用（含两件叠加）；改按实际合并顺序三方重构（item1 并入 main，再 item6 叠加，共同基 3ee430cf）逐字节等于 head，两件均 rc0、reconstructed_equals_head=true（SHARED-FILES-VERIFY.json），且两件新增行全在 head。叠加无丢失、无冲突。
 并集：五件（1/2/3/4/6）非 docs 并集 35 == head 相对 main 非 docs 集 35，extra/missing 0（ITEMS-UNION.json）。
+
+## 审计范围提交（组长裁定甲，2026-11-30T12:50:05Z 授权；14:5xZ 落地）
+f75a36641 test(version): allow stale-ack helper test files in B-scope audit (r69 ruling 甲)
+仅 internal/version/helper_0233_test.go，2 行增（一行注释引复核 PASS 4f48b700＋tests/test_ack_outbox.py、tests/test_connection_claim_cancellation.py 两路径）。锚点 5c64fdb5 未动、产品运行码未动、与 VERSION 提交分开。单跑 internal/version 三测 ok。解 item4 范围审计红。
