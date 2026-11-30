@@ -78,11 +78,17 @@ class OutboundQueue:
 
             ''')
 
-            if not db.execute("SELECT 1 FROM outbound_peer WHERE key='candidate_index_v1'").fetchone():
-                db.execute('BEGIN IMMEDIATE')
+            # A legacy helper can change sender_id while it knows only the old
+            # unique-alias table. Re-upgrade must not use another sender's index.
+            db.execute('BEGIN IMMEDIATE')
+            sender=db.execute("SELECT value FROM outbound_peer WHERE key='sender_id'").fetchone()
+            current_sender=sender[0] if sender else ''
+            indexed=db.execute("SELECT value FROM outbound_peer WHERE key='candidate_sender_id'").fetchone()
+            if indexed is None or indexed[0]!=current_sender:
+                db.execute('DELETE FROM outbound_target_candidate')
                 db.execute('INSERT OR IGNORE INTO outbound_target_candidate SELECT alias,agent_id,full_name FROM outbound_target')
-                db.execute("INSERT OR REPLACE INTO outbound_peer VALUES('candidate_index_v1','1')")
-                db.commit()
+                db.execute("INSERT OR REPLACE INTO outbound_peer VALUES('candidate_sender_id',?)",(current_sender,))
+            db.commit()
 
     @contextlib.contextmanager
     def db(self):
@@ -99,6 +105,7 @@ class OutboundQueue:
             db.execute('BEGIN IMMEDIATE')
             old=db.execute("SELECT value FROM outbound_peer WHERE key='sender_id'").fetchone()
             db.execute("INSERT OR REPLACE INTO outbound_peer VALUES('sender_id',?)", (sender_id,))
+            db.execute("INSERT OR REPLACE INTO outbound_peer VALUES('candidate_sender_id',?)", (sender_id,))
             if old and old[0]!=sender_id:
                 db.execute("UPDATE outbound_request SET state=CASE WHEN ever_attempted=1 THEN 'unknown' ELSE 'rejected' END,reason='sender_identity_changed',body=CASE WHEN ever_attempted=0 THEN '' ELSE body END,meta=CASE WHEN ever_attempted=0 THEN '{}' ELSE meta END WHERE sender_id!=? AND state IN ('local_queued','unknown')",(sender_id,))
             if targets is None and old and old[0]==sender_id:

@@ -121,3 +121,24 @@ class TargetResolverTest(unittest.IsolatedAsyncioTestCase):
         self.broker.abort(self.ws)
         result=await self.worker.handler().submit_request('ou_AG13','body',{},'agent-prefix')
         self.assertEqual(result['phase'],'local_queued','SAR_OFFLINE_PREFIX_REPLAY')
+
+    async def test_legacy_downgrade_sender_change_upgrade_never_reuses_old_index(self):
+        q=self.worker.queue
+        q.update_peer('sender-id',[dict(self.binding,aliases=['old-alias'])])
+        first=q.submit('old-request','old-alias','body',{})
+        # Precisely the old helper's unique table and peer writes; it does not
+        # know the new composite index or its source-binding marker.
+        with q.db() as db:
+            db.execute('BEGIN IMMEDIATE')
+            db.execute('DELETE FROM outbound_target')
+            db.execute("INSERT INTO outbound_target VALUES('new-alias','new-target','new.owner')")
+            db.execute("INSERT OR REPLACE INTO outbound_peer VALUES('sender_id','new-sender')")
+            db.commit()
+        upgraded=OutboundQueue(q.path)
+        with self.assertRaises(QueueRejected, msg='SAR_LEGACY_CACHE_SOURCE_BINDING'):
+            upgraded.submit('must-not-admit','old-alias','body',{},actor_id='new-sender')
+        result=upgraded.submit('new-request','new-alias','body',{},actor_id='new-sender')
+        self.assertEqual(result['to'],'new.owner')
+        with upgraded.db() as db:
+            old=db.execute("SELECT source_id,target_id FROM outbound_request WHERE request_id='old-request'").fetchone()
+        self.assertEqual(tuple(old),(first['source_message_id'],'original-id'))
