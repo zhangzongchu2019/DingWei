@@ -2,9 +2,11 @@
 import asyncio
 import json
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 from sessionhelper.inbox import DeliveryInbox
 from sessionhelper.app import SessionHelper
@@ -152,6 +154,33 @@ class ACKOutboxTest(unittest.TestCase):
                 return frames()
         asyncio.run(helper.recv_loop(WS()))
         self.assertEqual(self.inbox.pending_delivery_acks(),[])
+
+    def test_stale_ack_does_not_block_unrelated_inbox_forever(self):
+        claimed = threading.Event()
+
+        class StaleInbox:
+            def pending_delivery_acks(self):
+                return [{'payload': {'ack_protocol': 2}}]
+
+            def claim_next(self):
+                claimed.set()
+                return None
+
+        helper = object.__new__(SessionHelper)
+        helper.cfg = SimpleNamespace(mode='driver')
+        helper.delivery_inbox = StaleInbox()
+
+        async def probe():
+            task = asyncio.create_task(helper.delivery_worker_loop(None))
+            try:
+                return await asyncio.wait_for(asyncio.to_thread(claimed.wait, 1), 1.2)
+            finally:
+                task.cancel()
+                with self.assertRaises(asyncio.CancelledError):
+                    await task
+
+        with patch('sessionhelper.app.DELIVERY_ACK_RECOVERY_GRACE_SECONDS', 0.03):
+            self.assertTrue(asyncio.run(probe()))
 
 
 

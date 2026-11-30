@@ -65,6 +65,8 @@ from .provision import Provisioner, is_provision_envelope
 from .self_update import (SelfUpdater, UpdateRejected, receipt as update_receipt,
                           status_loop as update_status_loop)
 
+DELIVERY_ACK_RECOVERY_GRACE_SECONDS = 3.0
+
 
 
 class _ForgetConnectionIdentity:
@@ -1505,9 +1507,16 @@ class SessionHelper(SubAgentConnection):
     async def delivery_worker_loop(self, ws) -> None:
         if self.cfg.mode == 'driver':
             # Reconnect recovery sends/settles prior durable stages before
-            # claiming new inbox work. v1 has no confirmation handshake.
+            # claiming new inbox work. A stale Hub confirmation must not block
+            # unrelated deliveries forever; the ACK outbox keeps retrying in
+            # its own loop and preserves each delivery's phase order.
+            deadline = asyncio.get_running_loop().time() + DELIVERY_ACK_RECOVERY_GRACE_SECONDS
             while any(item['payload'].get('ack_protocol') == 2 for item in await asyncio.to_thread(self.delivery_inbox.pending_delivery_acks)):
-                await asyncio.sleep(0.05)
+                remaining = deadline - asyncio.get_running_loop().time()
+                if remaining <= 0:
+                    print('[delivery-worker] prior ACK confirmation still pending; continuing inbox dispatch', flush=True)
+                    break
+                await asyncio.sleep(min(0.05, remaining))
         while True:
             item = await claim_delivery_for_connection(self.delivery_inbox)
             if item is None:
