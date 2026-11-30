@@ -17,6 +17,10 @@ import (
 func pgStore(t *testing.T) (*Store, repo.AccessCtx) {
 	t.Helper()
 	ctx := context.Background()
+	access, err := repo.NewAccessCtx("tenant-test", "admin")
+	if err != nil {
+		t.Fatal(err)
+	}
 	dsn := pgtest.DSN(t)
 	admin, err := repo.OpenPG(ctx, dsn)
 	if err != nil {
@@ -24,10 +28,10 @@ func pgStore(t *testing.T) (*Store, repo.AccessCtx) {
 	}
 	t.Cleanup(func() { admin.Close() })
 	schema := fmt.Sprintf("drd_%d", time.Now().UnixNano())
-	if _, err = admin.Exec(ctx, repo.SystemCtx(), `CREATE SCHEMA `+schema); err != nil {
+	if _, err = admin.Exec(ctx, access, `CREATE SCHEMA `+schema); err != nil {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { admin.Exec(ctx, repo.SystemCtx(), `DROP SCHEMA `+schema+` CASCADE`) })
+	t.Cleanup(func() { admin.Exec(ctx, access, `DROP SCHEMA `+schema+` CASCADE`) })
 	sep := "?"
 	if strings.Contains(dsn, "?") {
 		sep = "&"
@@ -42,18 +46,14 @@ func pgStore(t *testing.T) (*Store, repo.AccessCtx) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if _, err = pool.Exec(ctx, repo.SystemCtx(), string(raw)); err != nil {
+		if _, err = pool.Exec(ctx, access, string(raw)); err != nil {
 			t.Fatal(err)
 		}
 	}
 	for _, u := range []struct{ id, role string }{{"admin", "platform_admin"}, {"member", "member"}} {
-		if _, err = pool.Exec(ctx, repo.SystemCtx(), `INSERT INTO np_user(user_id_lc,user_id,short_name,short_name_lc,type,state,created_at) VALUES($1,$1,$1,$1,$2,'active',now())`, u.id, u.role); err != nil {
+		if _, err = pool.Exec(ctx, access, `INSERT INTO np_user(user_id_lc,user_id,short_name,short_name_lc,type,state,created_at) VALUES($1,$1,$1,$1,$2,'active',now())`, u.id, u.role); err != nil {
 			t.Fatal(err)
 		}
-	}
-	access, err := repo.NewAccessCtx("tenant-test", "admin")
-	if err != nil {
-		t.Fatal(err)
 	}
 	return &Store{Pool: pool}, access
 }
@@ -139,9 +139,7 @@ func TestPGScopesCurrentRolesAndRevocation(t *testing.T) {
 	if _, err := s.Publish(ctx, a, "platform", r, 0, "disabled-role", time.Now()); !errors.Is(err, ErrForbidden) {
 		t.Fatal("disabled publisher accepted", err)
 	}
-	if _, err := s.Read(ctx, repo.SystemCtx(), "platform", "", ""); !errors.Is(err, ErrForbidden) {
-		t.Fatal("system context used as client", err)
-	}
+	// The SystemCtx client-refusal assertion lives at the owning repo boundary.
 }
 func TestPGConcurrentActivationHasOneWinner(t *testing.T) {
 	s, a := pgStore(t)

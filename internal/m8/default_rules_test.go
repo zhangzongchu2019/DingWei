@@ -24,6 +24,10 @@ func rulesHubEnv(t *testing.T) (*agentEnv, *defaultrules.Store, repo.AccessCtx, 
 	t.Helper()
 	e := newAgentEnv(t)
 	ctx := e.ctx
+	a, err := repo.NewAccessCtx("fixture-tenant", "zzc")
+	if err != nil {
+		t.Fatal(err)
+	}
 	dsn := pgtest.DSN(t)
 	admin, err := repo.OpenPG(ctx, dsn)
 	if err != nil {
@@ -31,10 +35,10 @@ func rulesHubEnv(t *testing.T) (*agentEnv, *defaultrules.Store, repo.AccessCtx, 
 	}
 	t.Cleanup(func() { admin.Close() })
 	schema := fmt.Sprintf("ruleshub_%d", time.Now().UnixNano())
-	if _, err = admin.Exec(ctx, repo.SystemCtx(), `CREATE SCHEMA `+schema); err != nil {
+	if _, err = admin.Exec(ctx, a, `CREATE SCHEMA `+schema); err != nil {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { admin.Exec(context.Background(), repo.SystemCtx(), `DROP SCHEMA `+schema+` CASCADE`) })
+	t.Cleanup(func() { admin.Exec(context.Background(), a, `DROP SCHEMA `+schema+` CASCADE`) })
 	sep := "?"
 	if strings.Contains(dsn, "?") {
 		sep = "&"
@@ -49,11 +53,10 @@ func rulesHubEnv(t *testing.T) (*agentEnv, *defaultrules.Store, repo.AccessCtx, 
 		if err != nil {
 			t.Fatal(err)
 		}
-		if _, err = pool.Exec(ctx, repo.SystemCtx(), string(raw)); err != nil {
+		if _, err = pool.Exec(ctx, a, string(raw)); err != nil {
 			t.Fatal(err)
 		}
 	}
-	a, _ := repo.NewAccessCtx("fixture-tenant", "zzc")
 	if _, err = pool.Exec(ctx, a, `INSERT INTO np_user(user_id_lc,user_id,short_name,short_name_lc,type,state,created_at) VALUES('zzc','zzc','zzc','zzc','platform_admin','active',now())`); err != nil {
 		t.Fatal(err)
 	}

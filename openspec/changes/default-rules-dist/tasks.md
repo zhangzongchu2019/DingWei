@@ -26,3 +26,5 @@
 
 
 2026-11-30，coder56solzzc，基95307fcc的未提交实现恢复。完成：拒绝持久化和代际token竞争、首轮不可达缓存启动/拒绝后不反复重启、状态快照锁/失效报告不带pin、D7真实transport旧thread拒绝及输入前校验、Report限速释放与异步后容量重核；五个原缺陷均先业务红后绿，36例和三个PG例通过。真实Claude/Codex在隔离HOME+loopback模拟provider证明私有/内置保留；不是模型服从或生产加载证据。阻塞：无机制实现授权阻塞，正式正文仍待组长指定。下一步：固定SOURCE前补撤修矩阵/整包与canonical/全browser/strict，不将WIP读数冒充最终门，不自发布。
+
+2026-11-30，coder56solzzc，SOURCEa012882f首轮canonical在repo-boundary-gate红：新增PG夹具及一个拒绝SystemCtx的负例使内部调用点17→25。未改基线/允许清单：夹具使用明确测试租户管理员AccessCtx，系统上下文拒绝负例移至其类型归属的repo外部测试，仍保留同一ErrForbidden断言。产品和浏览器输入字节不变；原全browser继续固定a012根工作区，修复源在隔离gate-repair工作树，后续精确列同源码门/有限字节等价边界，旧失败原件保留。
