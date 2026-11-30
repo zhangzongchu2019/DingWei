@@ -1,0 +1,21 @@
+{
+  "command": [
+    "node",
+    "view-service/console-view-startup-regression.js",
+    "--source",
+    "/tmp/wt-coder-view-demo-r67-control-20261129"
+  ],
+  "phase": "candidate",
+  "label": "baseline-four-final",
+  "uid": 1001,
+  "start": "2026-11-29T02:14:30.292388+00:00",
+  "source": "b5a3816d3e4b50e44e5eb3d62408b9a1e04e1950",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; PG strict; existing userspace WebKit26.6+GIO wrapper, no system install",
+  "short_tmpdir": "/tmp/r68.k_41icy_",
+  "status_before": "",
+  "status_after": "",
+  "rc": 1,
+  "end": "2026-11-29T02:16:18.096780+00:00"
+}

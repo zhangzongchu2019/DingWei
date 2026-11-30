@@ -100,6 +100,8 @@ SUITES = (
     ("renderer_markdown_injection", "node", ROOT / "view-service/renderer-markdown-injection-regression.js"),
     ("renderer_failure_dock_embedded", "node", ROOT / "view-service/renderer-failure-dock-embedded-regression.js"),
     ("renderer_failure_dock", "node", ROOT / "view-service/renderer-failure-dock-regression.js"),
+    ("console_view_startup_chromium", "node", ROOT / "view-service/console-view-startup-regression.js"),
+    ("console_view_startup_webkit", "node", ROOT / "view-service/console-view-startup-regression.js"),
 )
 SUITE_ARGS = {
     "renderer_idle_stream_http2_chromium": ("--http2",),
@@ -111,6 +113,7 @@ SUITE_ARGS = {
     "console_pwa_webkit": ("--webkit",),
     "console_pwa_real_chromium": ("--chromium",),
     "console_pwa_real_webkit": ("--webkit",),
+    "console_view_startup_webkit": ("--webkit",),
 }
 
 # Only names are recorded; values may contain local paths or credentials. These

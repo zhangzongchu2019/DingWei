@@ -1,0 +1,295 @@
+{
+  "build-final": {
+    "rc": 0,
+    "source": "b5a3816d3e4b50e44e5eb3d62408b9a1e04e1950",
+    "start": "2026-11-29T02:14:02.796730+00:00",
+    "end": "2026-11-29T02:24:03.192542+00:00"
+  },
+  "pg-final": {
+    "rc": 0,
+    "source": "b5a3816d3e4b50e44e5eb3d62408b9a1e04e1950",
+    "start": "2026-11-29T02:14:02.795347+00:00",
+    "end": "2026-11-29T02:27:29.302698+00:00"
+  },
+  "browser-final": {
+    "rc": 0,
+    "source": "b5a3816d3e4b50e44e5eb3d62408b9a1e04e1950",
+    "start": "2026-11-29T02:14:02.795230+00:00",
+    "end": "2026-11-29T02:55:53.580459+00:00",
+    "browser_cases": {
+      "engine": "webkit",
+      "knife": "",
+      "result": [
+        {
+          "scenario": "partial",
+          "pass": true,
+          "elapsed_ms": 30977
+        },
+        {
+          "scenario": "csp",
+          "pass": true,
+          "elapsed_ms": 31100
+        },
+        {
+          "scenario": "never",
+          "pass": true,
+          "elapsed_ms": 31008
+        },
+        {
+          "scenario": "delay",
+          "pass": true,
+          "elapsed_ms": 2112
+        }
+      ]
+    }
+  },
+  "strict-final": {
+    "rc": 0,
+    "source": "b5a3816d3e4b50e44e5eb3d62408b9a1e04e1950",
+    "start": "2026-11-29T02:14:29.544486+00:00",
+    "end": "2026-11-29T02:14:30.195592+00:00"
+  },
+  "positive-final-chromium": {
+    "rc": 0,
+    "source": "b5a3816d3e4b50e44e5eb3d62408b9a1e04e1950",
+    "start": "2026-11-29T02:19:24.397277+00:00",
+    "end": "2026-11-29T02:21:00.504464+00:00",
+    "browser_cases": {
+      "engine": "chromium",
+      "knife": "",
+      "result": [
+        {
+          "scenario": "partial",
+          "pass": true,
+          "elapsed_ms": 30795
+        },
+        {
+          "scenario": "csp",
+          "pass": true,
+          "elapsed_ms": 30717
+        },
+        {
+          "scenario": "never",
+          "pass": true,
+          "elapsed_ms": 30650
+        },
+        {
+          "scenario": "delay",
+          "pass": true,
+          "elapsed_ms": 1765
+        }
+      ]
+    }
+  },
+  "positive-final-webkit": {
+    "rc": 0,
+    "source": "b5a3816d3e4b50e44e5eb3d62408b9a1e04e1950",
+    "start": "2026-11-29T02:19:24.373283+00:00",
+    "end": "2026-11-29T02:21:01.769291+00:00",
+    "browser_cases": {
+      "engine": "webkit",
+      "knife": "",
+      "result": [
+        {
+          "scenario": "partial",
+          "pass": true,
+          "elapsed_ms": 31167
+        },
+        {
+          "scenario": "csp",
+          "pass": true,
+          "elapsed_ms": 31169
+        },
+        {
+          "scenario": "never",
+          "pass": true,
+          "elapsed_ms": 31005
+        },
+        {
+          "scenario": "delay",
+          "pass": true,
+          "elapsed_ms": 2124
+        }
+      ]
+    }
+  },
+  "guard-three-final": {
+    "rc": 1,
+    "source": "b5a3816d3e4b50e44e5eb3d62408b9a1e04e1950",
+    "start": "2026-11-29T02:14:30.265936+00:00",
+    "end": "2026-11-29T02:16:16.139654+00:00",
+    "browser_cases": {
+      "engine": "chromium",
+      "knife": "remove-guard",
+      "result": [
+        {
+          "scenario": "partial",
+          "pass": false,
+          "error": "Error: partial: no visible startup failure after deadline\n    at /tmp/wt-coder-console-view-startup-guard-20261129/view-service/console-view-startup-regression.js:54:171\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)\n    at async /tmp/wt-coder-console-view-startup-guard-20261129/view-service/console-view-startup-regression.js:54:2",
+          "elapsed_ms": 34571
+        },
+        {
+          "scenario": "csp",
+          "pass": false,
+          "error": "Error: csp: no visible startup failure after deadline\n    at /tmp/wt-coder-console-view-startup-guard-20261129/view-service/console-view-startup-regression.js:54:171\n    at async /tmp/wt-coder-console-view-startup-guard-20261129/view-service/console-view-startup-regression.js:54:2",
+          "elapsed_ms": 34512
+        },
+        {
+          "scenario": "never",
+          "pass": false,
+          "error": "Error: never: no visible startup failure after deadline\n    at /tmp/wt-coder-console-view-startup-guard-20261129/view-service/console-view-startup-regression.js:54:171\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)\n    at async /tmp/wt-coder-console-view-startup-guard-20261129/view-service/console-view-startup-regression.js:54:2",
+          "elapsed_ms": 34464
+        }
+      ]
+    }
+  },
+  "baseline-four-final": {
+    "rc": 1,
+    "source": "b5a3816d3e4b50e44e5eb3d62408b9a1e04e1950",
+    "start": "2026-11-29T02:14:30.292388+00:00",
+    "end": "2026-11-29T02:16:18.096780+00:00",
+    "browser_cases": {
+      "engine": "chromium",
+      "knife": "",
+      "result": [
+        {
+          "scenario": "partial",
+          "pass": false,
+          "error": "Error: partial: no visible startup failure after deadline\n    at /tmp/wt-coder-console-view-startup-guard-20261129/view-service/console-view-startup-regression.js:54:171\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)\n    at async /tmp/wt-coder-console-view-startup-guard-20261129/view-service/console-view-startup-regression.js:54:2",
+          "elapsed_ms": 34586
+        },
+        {
+          "scenario": "csp",
+          "pass": false,
+          "error": "Error: csp: no visible startup failure after deadline\n    at /tmp/wt-coder-console-view-startup-guard-20261129/view-service/console-view-startup-regression.js:54:171\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)\n    at async /tmp/wt-coder-console-view-startup-guard-20261129/view-service/console-view-startup-regression.js:54:2",
+          "elapsed_ms": 34501
+        },
+        {
+          "scenario": "never",
+          "pass": false,
+          "error": "Error: never: no visible startup failure after deadline\n    at /tmp/wt-coder-console-view-startup-guard-20261129/view-service/console-view-startup-regression.js:54:171\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)\n    at async /tmp/wt-coder-console-view-startup-guard-20261129/view-service/console-view-startup-regression.js:54:2",
+          "elapsed_ms": 34467
+        },
+        {
+          "scenario": "delay",
+          "pass": true,
+          "elapsed_ms": 1867
+        }
+      ]
+    }
+  },
+  "knife-source-final": {
+    "rc": 1,
+    "source": "b5a3816d3e4b50e44e5eb3d62408b9a1e04e1950",
+    "start": "2026-11-29T02:17:44.130992+00:00",
+    "end": "2026-11-29T02:18:20.893498+00:00",
+    "browser_cases": {
+      "engine": "chromium",
+      "knife": "remove-source",
+      "result": [
+        {
+          "scenario": "partial",
+          "pass": false,
+          "error": "Error: partial: no visible startup failure after deadline\n    at /tmp/wt-coder-console-view-startup-guard-20261129/view-service/console-view-startup-regression.js:54:171\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)\n    at async /tmp/wt-coder-console-view-startup-guard-20261129/view-service/console-view-startup-regression.js:54:2",
+          "elapsed_ms": 34650
+        }
+      ]
+    }
+  },
+  "knife-origin-final": {
+    "rc": 1,
+    "source": "b5a3816d3e4b50e44e5eb3d62408b9a1e04e1950",
+    "start": "2026-11-29T02:17:44.183903+00:00",
+    "end": "2026-11-29T02:18:21.115479+00:00",
+    "browser_cases": {
+      "engine": "chromium",
+      "knife": "remove-origin",
+      "result": [
+        {
+          "scenario": "partial",
+          "pass": false,
+          "error": "Error: partial: no visible startup failure after deadline\n    at /tmp/wt-coder-console-view-startup-guard-20261129/view-service/console-view-startup-regression.js:54:171\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)\n    at async /tmp/wt-coder-console-view-startup-guard-20261129/view-service/console-view-startup-regression.js:54:2",
+          "elapsed_ms": 34642
+        }
+      ]
+    }
+  },
+  "knife-instance-final": {
+    "rc": 1,
+    "source": "b5a3816d3e4b50e44e5eb3d62408b9a1e04e1950",
+    "start": "2026-11-29T02:17:44.150736+00:00",
+    "end": "2026-11-29T02:18:21.030763+00:00",
+    "browser_cases": {
+      "engine": "chromium",
+      "knife": "remove-instance",
+      "result": [
+        {
+          "scenario": "partial",
+          "pass": false,
+          "error": "Error: partial: no visible startup failure after deadline\n    at /tmp/wt-coder-console-view-startup-guard-20261129/view-service/console-view-startup-regression.js:54:171\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)\n    at async /tmp/wt-coder-console-view-startup-guard-20261129/view-service/console-view-startup-regression.js:54:2",
+          "elapsed_ms": 34653
+        }
+      ]
+    }
+  },
+  "knife-draft-final": {
+    "rc": 1,
+    "source": "b5a3816d3e4b50e44e5eb3d62408b9a1e04e1950",
+    "start": "2026-11-29T02:17:44.167814+00:00",
+    "end": "2026-11-29T02:18:17.196074+00:00",
+    "browser_cases": {
+      "engine": "chromium",
+      "knife": "discard-draft",
+      "result": [
+        {
+          "scenario": "csp",
+          "pass": false,
+          "error": "AssertionError [ERR_ASSERTION]: draft must prevent destructive reload\n    at /tmp/wt-coder-console-view-startup-guard-20261129/view-service/console-view-startup-regression.js:65:73",
+          "elapsed_ms": 30705
+        }
+      ]
+    }
+  },
+  "knife-navigation-final": {
+    "rc": 1,
+    "source": "b5a3816d3e4b50e44e5eb3d62408b9a1e04e1950",
+    "start": "2026-11-29T02:19:24.373222+00:00",
+    "end": "2026-11-29T02:20:12.510333+00:00",
+    "browser_cases": {
+      "engine": "chromium",
+      "knife": "no-navigation",
+      "result": [
+        {
+          "scenario": "partial",
+          "pass": false,
+          "error": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('iframe[title=\"Agent view: csg-target.zzc\"]').contentFrame().locator('#headerSessionName').filter({ hasText: 'csg-target.zzc' })\n\n    at ready (/tmp/wt-coder-console-view-startup-guard-20261129/view-service/console-view-startup-regression.js:44:132)\n    at /tmp/wt-coder-console-view-startup-guard-20261129/view-service/console-view-startup-regression.js:68:71",
+          "elapsed_ms": 45654
+        }
+      ]
+    }
+  },
+  "knife-colors-final": {
+    "rc": 1,
+    "source": "b5a3816d3e4b50e44e5eb3d62408b9a1e04e1950",
+    "start": "2026-11-29T02:14:30.267705+00:00",
+    "end": "2026-11-29T02:15:03.000108+00:00",
+    "browser_cases": {
+      "engine": "chromium",
+      "knife": "transparent-notice",
+      "result": [
+        {
+          "scenario": "partial",
+          "pass": false,
+          "error": "AssertionError [ERR_ASSERTION]: failure notice must be opaque in light\n    at /tmp/wt-coder-console-view-startup-guard-20261129/view-service/console-view-startup-regression.js:59:3\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)",
+          "elapsed_ms": 30600
+        }
+      ]
+    }
+  },
+  "iframe-delay-final": {
+    "rc": 0,
+    "source": "b5a3816d3e4b50e44e5eb3d62408b9a1e04e1950",
+    "start": "2026-11-29T02:18:10.767906+00:00",
+    "end": "2026-11-29T02:18:23.153839+00:00"
+  }
+}

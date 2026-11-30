@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict"
+  ],
+  "phase": "candidate",
+  "label": "strict-delivery",
+  "uid": 1001,
+  "start": "2026-11-29T02:56:20.251076+00:00",
+  "source": "b5a3816d3e4b50e44e5eb3d62408b9a1e04e1950",
+  "dirty": true,
+  "input_diff_sha256": "48c7e5718ce850b2bfe4ae1d8c9f7d9da66087c0d4a76ecf5627da3937fb28b4",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; PG strict; existing userspace WebKit26.6+GIO wrapper, no system install",
+  "short_tmpdir": "/tmp/r68.o8rki9_7",
+  "status_before": " M openspec/changes/console-view-startup-guard/tasks.md\n?? docs/reviews/console-view-startup-guard-20261129/\n"
+}

@@ -401,6 +401,7 @@ main{display:flex;flex-direction:column;min-width:0}
 #tabs .tab .tab-state{color:#9d1b1b;font-size:11px;font-weight:400}
 #panes{flex:1;position:relative;min-height:0}
 #panes iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.view-startup-notice{position:absolute;inset:0;z-index:3;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:24px;background:#fff;color:#222;text-align:center}.view-startup-notice[hidden]{display:none}.view-startup-notice button{min-height:40px;padding:6px 16px}
 .agent-offline-reason{position:absolute;inset:0;z-index:2;align-items:center;justify-content:center;background:var(--bg);color:#9d1b1b;font-weight:600}
 .group-workspace{position:absolute;inset:0;overflow:auto;padding:16px;background:inherit}
 .group-workspace label{display:block;margin:8px 0}.group-workspace input,.group-workspace select{min-width:320px;padding:5px}
@@ -423,6 +424,7 @@ html[data-theme="dark"] #app-version{color:#7c8896}
       色值取自 renderer 的 [data-theme=dark] 变量集(renderer-canary-sse.html:26-42),两处观感一致。 */
 html[data-theme="dark"]{color-scheme:dark;--row-alt:#242a31}
 html[data-theme="dark"] body{background:#111316;color:#eef2f6}
+html[data-theme="dark"] .view-startup-notice{background:#111316;color:#eef2f6}
 html[data-theme="dark"] nav{border-right-color:#38414c}
 html[data-theme="dark"] #navFoot{background:#111316;border-top-color:#38414c}
 html[data-theme="dark"] nav button{background:#1b1f24;color:#eef2f6;border:1px solid #38414c}
@@ -680,16 +682,18 @@ function notifyViewRefresh(kind,resource){
 }
 window.addEventListener('message',function(ev){
   var d=ev.data;if(ev.origin!==location.origin||!d||d.protocol!=='dw-view-refresh/v1'||d.type!=='ready')return;
-  tabs.forEach(function(v,key){if(ev.source!==v.pane.contentWindow||!v.pane.dataset.viewRefreshInstance||d.instance!==v.pane.dataset.viewRefreshInstance)return;try{ev.source.postMessage({protocol:'dw-view-refresh/v1',instance:d.instance,generation:++dwViewRefreshGeneration,kind:'visibility',active:key===dwViewRefreshActive&&!document.hidden,resource:false},location.origin);}catch(_){}});
+  tabs.forEach(function(v,key){if(ev.source!==v.pane.contentWindow||!v.pane.dataset.viewRefreshInstance||d.instance!==v.pane.dataset.viewRefreshInstance)return;completeViewStartup(key,v);try{ev.source.postMessage({protocol:'dw-view-refresh/v1',instance:d.instance,generation:++dwViewRefreshGeneration,kind:'visibility',active:key===dwViewRefreshActive&&!document.hidden,resource:false},location.origin);}catch(_){}});
 });
 setInterval(function(){if(!document.hidden){dwViewRefreshLastTick=Date.now();notifyViewRefresh('tick',true);}},300000);
 document.addEventListener('visibilitychange',function(){var due=!document.hidden&&Date.now()-dwViewRefreshLastTick>=300000;if(due)dwViewRefreshLastTick=Date.now();notifyViewRefresh('visibility',due);});
-window.addEventListener('pagehide',function(){notifyViewRefresh('invalidate',false);});
+window.addEventListener('pagehide',function(){tabs.forEach(function(e){clearTimeout(e.startupTimer);});notifyViewRefresh('invalidate',false);});
+window.addEventListener('pageshow',function(ev){if(ev.persisted)tabs.forEach(function(e,key){if(e.startupNotice&&!e.startupReady&&!e.startupFailed)armViewStartup(key,e);});});
 function activate(session){
   dwTaskBoardActive=session;
   tabs.forEach(function(v,k){
     v.tab.classList.toggle('on', k===session);
     v.pane.style.display = (k===session) ? 'block' : 'none';
+    if(v.startupNotice){v.startupNotice.hidden=!v.startupFailed;v.startupNotice.style.display=v.startupFailed&&k===session?'flex':'none';}
     if(v.offlineReason)v.offlineReason.style.display=(k===session&&!v.offlineReason.hidden)?'flex':'none';
   });
   dwViewRefreshActive=session;notifyViewRefresh('visibility',false);
@@ -700,6 +704,7 @@ function closeTab(session){
   var e=tabs.get(session); if(!e) return;
   function cleanup(label,fn){try{fn();}catch(err){console.warn('Console tab cleanup failed: '+label,err);}}
   if(session==='__platform-admin')cleanup('admin',function(){clearAllAgentView();clearConsentTargetsView();});
+  cleanup('view startup',function(){clearTimeout(e.startupTimer);if(e.startupNotice)e.startupNotice.remove();});
   cleanup('view refresh',function(){if(e.pane.dataset.viewRefreshInstance)e.pane.contentWindow.postMessage({protocol:'dw-view-refresh/v1',instance:e.pane.dataset.viewRefreshInstance,generation:++dwViewRefreshGeneration,kind:'invalidate',active:false,resource:false},location.origin);});
   cleanup('mux unsubscribe',function(){if(CONSOLE_MUX_ENABLED&&window.DWConsoleMux)window.DWConsoleMux.remove(session,true);});
   // Independent idempotent release also covers a failed unsubscribe/reset step.
@@ -712,6 +717,77 @@ function closeTab(session){
   var last=Array.from(tabs.keys()).pop();
   if(last) cleanup('activate remaining tab',function(){activate(last);});
   else { var h=document.getElementById('hint'); if(h) h.style.display='block'; }
+}
+// Startup completion uses the existing source/origin/instance checked ready message.
+const VIEW_STARTUP_TIMEOUT_MS = 30000;
+function renderViewStartup(session,e){
+  if(!e.startupNotice)return;
+  e.startupNotice.hidden=!e.startupFailed;
+  e.startupNotice.style.display=e.startupFailed&&dwViewRefreshActive===session?'flex':'none';
+}
+function armViewStartup(session,e){
+  clearTimeout(e.startupTimer);e.startupReady=false;e.startupFailed=false;
+  e.startupDetail.textContent='';renderViewStartup(session,e);
+  var instance=e.pane.dataset.viewRefreshInstance;
+  e.startupTimer=setTimeout(function(){
+    if(tabs.get(session)!==e||e.pane.dataset.viewRefreshInstance!==instance||e.startupReady)return;
+    e.startupTimer=null;e.startupFailed=true;renderViewStartup(session,e);
+  },VIEW_STARTUP_TIMEOUT_MS);
+}
+function completeViewStartup(session,e){
+  if(!e.startupNotice)return;
+  clearTimeout(e.startupTimer);e.startupTimer=null;e.startupReady=true;e.startupFailed=false;
+  renderViewStartup(session,e);
+}
+function startupReloadBlocked(pane){
+  try{
+    var child=pane.contentWindow,doc=child.document;
+    var state=child[Symbol.for('dw.pwa.frameSafety')];
+    if(state&&state.document===doc&&state.pendingWrites>0)return true;
+    if(doc.querySelector('#draftAttachments')?.childElementCount)return true;
+    return Array.from(doc.querySelectorAll('input,textarea,select,[contenteditable]:not([contenteditable="false"])')).some(function(el){
+      if(el.matches('input[type=file]'))return el.files&&el.files.length>0;
+      if(el.id==='humanInput'&&el.value)return true;
+      if(el.disabled)return false;
+      if(el.matches('input[type=checkbox],input[type=radio]'))return el.checked!==el.defaultChecked;
+      if(el.tagName==='SELECT')return Array.from(el.options).some(function(o){return o.selected!==o.defaultSelected;});
+      if(el.isContentEditable)return !('pwaInitialText' in el.dataset)||el.textContent!==el.dataset.pwaInitialText;
+      return el.value!==(el.defaultValue||'');
+    });
+  }catch(_){return true;}
+}
+function createViewPane(session){
+  var pane=document.createElement('iframe');
+  pane.title='Agent view: '+session;
+  var muxInstance=CONSOLE_MUX_ENABLED&&window.DWConsoleMux?window.DWConsoleMux.register(session,pane):'';
+  var refreshInstance=Array.from(crypto.getRandomValues(new Uint8Array(16)),function(x){return x.toString(16).padStart(2,'0');}).join('');
+  pane.dataset.viewRefreshInstance=refreshInstance;
+  pane.src='/view/'+encodeURIComponent(session)+'?view_refresh_instance='+refreshInstance+(muxInstance?'&console_mux=1&iframe_instance='+muxInstance:'');
+  pane.style.display='none';
+  return pane;
+}
+function retryViewStartup(session,e){
+  if(tabs.get(session)!==e||!e.startupFailed||e.startupReady)return;
+  if(startupReloadBlocked(e.pane)){e.startupDetail.textContent='请先保存此页未发送的内容，或等待未确认操作结束，再重新加载。';return;}
+  var old=e.pane,pane;
+  try{
+    // Release only this target's old subscription, before registering its replacement.
+    old.contentWindow.postMessage({protocol:'dw-view-refresh/v1',instance:old.dataset.viewRefreshInstance,generation:++dwViewRefreshGeneration,kind:'invalidate',active:false,resource:false},location.origin);
+    if(CONSOLE_MUX_ENABLED&&window.DWConsoleMux){try{window.DWConsoleMux.remove(session,true);}catch(_){}try{window.DWConsoleMux.release(session);}catch(_){}}
+    pane=createViewPane(session);
+  }catch(_){e.startupDetail.textContent='重新加载未完成，请重试。';return;}
+  pane.style.display=old.style.display;pane.style.pointerEvents=old.style.pointerEvents;
+  old.replaceWith(pane);e.pane=pane;
+  old.src='about:blank';armViewStartup(session,e);notifyViewRefresh('visibility',false);
+}
+function setupViewStartup(session,e){
+  var notice=document.createElement('div');notice.className='view-startup-notice';notice.hidden=true;notice.setAttribute('role','alert');
+  var text=document.createElement('p');text.textContent='页面未完成加载。请重新加载。';
+  var reload=document.createElement('button');reload.type='button';reload.textContent='重新加载';
+  var detail=document.createElement('p');detail.setAttribute('role','status');
+  notice.append(text,reload,detail);e.startupNotice=notice;e.startupDetail=detail;
+  reload.onclick=function(){retryViewStartup(session,e);};
+  document.getElementById('panes').append(notice);armViewStartup(session,e);
 }
 function openTab(session){
   if(tabs.has(session)){ activate(session); return; }      // 已开过 ⇒ 切过去,不重建
@@ -726,17 +802,12 @@ function openTab(session){
   var x=document.createElement('span'); x.className='x'; x.textContent='×'; x.title='关闭';
   tab.append(label,x);
   tab.onclick=function(ev){ if(ev.target===x){ ev.stopPropagation(); closeTab(session); } else activate(session); };
-  var pane=document.createElement('iframe');
-  pane.title='Agent view: '+session;
-  var muxInstance=CONSOLE_MUX_ENABLED&&window.DWConsoleMux?window.DWConsoleMux.register(session,pane):'';
-  var refreshInstance=Array.from(crypto.getRandomValues(new Uint8Array(16)),function(x){return x.toString(16).padStart(2,'0');}).join('');
-  pane.dataset.viewRefreshInstance=refreshInstance;
-  pane.src='/view/'+encodeURIComponent(session)+'?view_refresh_instance='+refreshInstance+(muxInstance?'&console_mux=1&iframe_instance='+muxInstance:'');
-  pane.style.display='none';
+  var pane=createViewPane(session);
   var offlineReason=document.createElement('div');offlineReason.className='agent-offline-reason';offlineReason.hidden=true;offlineReason.textContent='该 Agent 已离线，暂不可交互';
   document.getElementById('tabs').append(tab);
   document.getElementById('panes').append(pane,offlineReason);
-  tabs.set(session,{tab:tab,pane:pane,offlineReason:offlineReason});
+  var entry={tab:tab,pane:pane,offlineReason:offlineReason};tabs.set(session,entry);
+  setupViewStartup(session,entry);
   activate(session);
 }
 function applyAgentSnapshot(agents){

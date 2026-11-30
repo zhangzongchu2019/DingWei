@@ -1,0 +1,12 @@
+{
+  "verified_utc": "2026-11-29T02:56:46.767186+00:00",
+  "fixed_source": "b5a3816d3e4b50e44e5eb3d62408b9a1e04e1950",
+  "fixed_tree": "db458efebff6d18dae4075455fedf3e53d647167",
+  "tracked_changes_after_gates": [
+    "openspec/changes/console-view-startup-guard/tasks.md"
+  ],
+  "runtime_test_runner_dependencies_version_byte_identical": true,
+  "frozen_local_refs_unchanged": true,
+  "delivery_scope": "docs/reviews/console-view-startup-guard-20261129 plus OpenSpec tasks only",
+  "accepted_source_gates_start_end_clean": true
+}

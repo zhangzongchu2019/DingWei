@@ -1,0 +1,41 @@
+{
+  "source": "b5a3816d3e4b50e44e5eb3d62408b9a1e04e1950",
+  "tree": "db458efebff6d18dae4075455fedf3e53d647167",
+  "files": {
+    "internal/m8/console_auth.go": {
+      "blob": "723adbd0da957f6dfecdcfbefaf3e3aaf79490b0",
+      "sha256": "b3cbcde757334148bab57a973bc238caf5320e07e845ea30073180a2fbbbc9d2",
+      "bytes": 198739
+    },
+    "view-service/console-view-startup-regression.js": {
+      "blob": "25b4bf14c7871b257d63a3873fbc293e36d3ccd0",
+      "sha256": "a1b8a79115cf6b76b775ad32fc3e440386683c574ea5421e23f3938810d2e14e",
+      "bytes": 11501
+    },
+    "view-service/renderer-in-console-iframe-regression.js": {
+      "blob": "a2785dc8c59382780c9105b70fb36a4dc6db4bcc",
+      "sha256": "ecacf1bb4e2214806c099910c5d850cb0840b8e7b352e3d55f69d83627b515c6",
+      "bytes": 31795
+    },
+    "tools/run-browser-regressions.py": {
+      "blob": "03c7f9e07448c92c4cf73457818aa2d32b9a787e",
+      "sha256": "8cba2ca24ef968462d7ac611fdd927738c22014cad257e5405457bcdde8279e3",
+      "bytes": 23749
+    },
+    "go.mod": {
+      "blob": "a25c91a292e6c9f30a5452b49b403daff316b06d",
+      "sha256": "80762a8da49d10d98d581149e171a7a537ed6c73aa943ea9181e823655bf0ebd",
+      "bytes": 1732
+    },
+    "go.sum": {
+      "blob": "871e6a788732f19d19a470cc34dfdb8e366b364f",
+      "sha256": "bf70c12f906c5501f71fea73fda264e30d64d463de5b4ce04989d36698512822",
+      "bytes": 11210
+    },
+    "VERSION": {
+      "blob": "0c795860bb1522e39eb026b5c85e956ba47a745c",
+      "sha256": "4dd1e778ded17786316fb2bd34ebc53b793406bea6336c8e8b354fd81dcb5fa1",
+      "bytes": 9
+    }
+  }
+}

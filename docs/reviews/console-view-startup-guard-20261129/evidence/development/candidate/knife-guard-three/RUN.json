@@ -1,0 +1,23 @@
+{
+  "command": [
+    "node",
+    "view-service/console-view-startup-regression.js",
+    "--knife",
+    "remove-guard",
+    "--case",
+    "partial,csp,never"
+  ],
+  "phase": "candidate",
+  "label": "knife-guard-three",
+  "uid": 1001,
+  "start": "2026-11-29T02:03:14.541553+00:00",
+  "source": "55ff3b79158ef624c620c7c4b8f5f0694c811fdc",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; PG strict; existing userspace WebKit26.6+GIO wrapper, no system install",
+  "short_tmpdir": "/tmp/r68.4s4r3r5m",
+  "status_before": "",
+  "status_after": "",
+  "rc": 1,
+  "end": "2026-11-29T02:05:00.427613+00:00"
+}

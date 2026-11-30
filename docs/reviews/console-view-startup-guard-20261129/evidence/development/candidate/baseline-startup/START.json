@@ -1,0 +1,18 @@
+{
+  "command": [
+    "node",
+    "view-service/console-view-startup-regression.js",
+    "--source",
+    "/tmp/wt-coder-view-demo-r67-control-20261129"
+  ],
+  "phase": "candidate",
+  "label": "baseline-startup",
+  "uid": 1001,
+  "start": "2026-11-29T02:00:24.557658+00:00",
+  "source": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
+  "dirty": true,
+  "input_diff_sha256": "c7670528a940e854cdda4c7a7054fe2bcaf513c593471b61998e8698c08b25e9",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; PG strict; existing userspace WebKit26.6+GIO wrapper, no system install",
+  "short_tmpdir": "/tmp/r68.10ksndhz",
+  "status_before": " M internal/m8/console_auth.go\n M tools/run-browser-regressions.py\n?? openspec/changes/console-view-startup-guard/\n?? view-service/console-view-startup-regression.js\n"
+}

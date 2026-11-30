@@ -1,0 +1,18 @@
+{
+  "command": [
+    "node",
+    "view-service/console-view-startup-regression.js",
+    "--case",
+    "delay"
+  ],
+  "phase": "candidate",
+  "label": "delay-debug",
+  "uid": 1001,
+  "start": "2026-11-29T01:57:35.223809+00:00",
+  "source": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
+  "dirty": true,
+  "input_diff_sha256": "3cb8256f878effc418b99833652655eb474f432185b2b934ffccff67e2558323",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; PG strict; existing userspace WebKit26.6+GIO wrapper, no system install",
+  "short_tmpdir": "/tmp/r68.r4d1fo6p",
+  "status_before": " M internal/m8/console_auth.go\n M tools/run-browser-regressions.py\n?? openspec/changes/console-view-startup-guard/\n?? view-service/console-view-startup-regression.js\n"
+}

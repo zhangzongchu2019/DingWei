@@ -1,0 +1,20 @@
+{
+  "command": [
+    "node",
+    "-r",
+    "/tmp/csg-screenshot-hook2.cjs",
+    "view-service/console-view-startup-regression.js",
+    "--case",
+    "partial"
+  ],
+  "phase": "candidate",
+  "label": "screenshot-final-chromium",
+  "uid": 1001,
+  "start": "2026-11-29T02:15:43.509106+00:00",
+  "source": "b5a3816d3e4b50e44e5eb3d62408b9a1e04e1950",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; PG strict; existing userspace WebKit26.6+GIO wrapper, no system install",
+  "short_tmpdir": "/tmp/r68.dc4yb9ef",
+  "status_before": ""
+}

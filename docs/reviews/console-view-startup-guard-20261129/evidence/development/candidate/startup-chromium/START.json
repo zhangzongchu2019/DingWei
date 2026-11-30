@@ -1,0 +1,16 @@
+{
+  "command": [
+    "node",
+    "view-service/console-view-startup-regression.js"
+  ],
+  "phase": "candidate",
+  "label": "startup-chromium",
+  "uid": 1001,
+  "start": "2026-11-29T01:50:45.651097+00:00",
+  "source": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
+  "dirty": true,
+  "input_diff_sha256": "a0263925558cf4933a66fa5d085663c445f26a77a4e3a000aac64050303bf6b6",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; PG strict; existing userspace WebKit26.6+GIO wrapper, no system install",
+  "short_tmpdir": "/tmp/r68.nmid2cel",
+  "status_before": " M internal/m8/console_auth.go\n?? openspec/changes/console-view-startup-guard/\n?? view-service/console-view-startup-regression.js\n"
+}
