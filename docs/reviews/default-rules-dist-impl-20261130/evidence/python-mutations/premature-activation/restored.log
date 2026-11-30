@@ -1,0 +1,4 @@
+PASS DRD_ATOMIC_CACHE crash-second-file
+PASS DRD_ATOMIC_CACHE second-file-fsync
+PASS DRD_ATOMIC_CACHE bundle-rename
+PASS DRD_ATOMIC_CACHE pointer-replace

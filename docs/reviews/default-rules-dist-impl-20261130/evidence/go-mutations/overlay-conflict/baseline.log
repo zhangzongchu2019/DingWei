@@ -1,0 +1,4 @@
+=== RUN   TestResolverOverlayConflictExplicitProjectAndExactComposite
+--- PASS: TestResolverOverlayConflictExplicitProjectAndExactComposite (3.81s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/defaultrules	3.812s

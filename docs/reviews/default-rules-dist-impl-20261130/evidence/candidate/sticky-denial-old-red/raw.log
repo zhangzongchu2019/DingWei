@@ -1,0 +1,59 @@
+test_known_denial_cannot_be_downgraded_to_offline_cache (test_default_rules_client.DefaultRulesClientTests.test_known_denial_cannot_be_downgraded_to_offline_cache) ... FAIL
+test_denial_during_validated_install_blocks_activation (test_default_rules_client.DefaultRulesClientTests.test_denial_during_validated_install_blocks_activation) ... FAIL
+test_codex_new_transport_with_old_thread_is_not_an_implicit_resume (test_default_rules_native.DefaultRulesNativeTests.test_codex_new_transport_with_old_thread_is_not_an_implicit_resume) ... FAIL
+
+======================================================================
+FAIL: test_known_denial_cannot_be_downgraded_to_offline_cache (test_default_rules_client.DefaultRulesClientTests.test_known_denial_cannot_be_downgraded_to_offline_cache)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/wt-coder-default-rules-dist-impl-20261130/tools/sessionhelper/tests/test_default_rules_client.py", line 109, in test_known_denial_cannot_be_downgraded_to_offline_cache
+    else:self.fail('DRD_DENIAL_STICKY: known revoked rules must not become an offline success')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: DRD_DENIAL_STICKY: known revoked rules must not become an offline success
+
+======================================================================
+FAIL: test_denial_during_validated_install_blocks_activation (test_default_rules_client.DefaultRulesClientTests.test_denial_during_validated_install_blocks_activation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/wt-coder-default-rules-dist-impl-20261130/tools/sessionhelper/tests/test_default_rules_client.py", line 128, in test_denial_during_validated_install_blocks_activation
+    else:self.fail('DRD_DENIAL_RACE: a newer authentication denial must block the older verified install')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: DRD_DENIAL_RACE: a newer authentication denial must block the older verified install
+
+======================================================================
+FAIL: test_codex_new_transport_with_old_thread_is_not_an_implicit_resume (test_default_rules_native.DefaultRulesNativeTests.test_codex_new_transport_with_old_thread_is_not_an_implicit_resume)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder-default-rules-dist-impl-20261130/tools/sessionhelper/tests/test_default_rules_native.py", line 104, in test_codex_new_transport_with_old_thread_is_not_an_implicit_resume
+    else:self.fail('DRD_D7_RESTART: a new native transport must not silently resume an old rule pin')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: DRD_D7_RESTART: a new native transport must not silently resume an old rule pin
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.184s
+
+FAILED (failures=3)

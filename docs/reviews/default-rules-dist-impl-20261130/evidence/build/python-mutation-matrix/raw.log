@@ -1,0 +1,10 @@
+document-sha 0/1/0 business assertion
+premature-activation 0/1/0 business assertion
+deny-token-generation 0/1/0 business assertion
+persisted-denial 0/1/0 business assertion
+codex-restart-boundary 0/1/0 business assertion
+private-claude-append 0/1/0 business assertion
+private-codex-developer 0/1/0 business assertion
+runtime-hot-pin 0/1/0 business assertion
+layer-authority-boundary 0/1/0 business assertion
+TOTAL 9 Python/native mutation cases

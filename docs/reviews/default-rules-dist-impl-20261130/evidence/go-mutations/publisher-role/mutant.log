@@ -1,0 +1,6 @@
+=== RUN   TestPGScopesCurrentRolesAndRevocation
+    store_test.go:112: member published <nil>
+--- FAIL: TestPGScopesCurrentRolesAndRevocation (4.30s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/defaultrules	4.307s
+FAIL

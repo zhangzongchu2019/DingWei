@@ -1,0 +1,6 @@
+test_claude_real_start_has_barrier_before_process_and_keeps_original_for_respawn (test_default_rules_native.DefaultRulesNativeTests.test_claude_real_start_has_barrier_before_process_and_keeps_original_for_respawn) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.025s
+
+OK

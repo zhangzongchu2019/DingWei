@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/default-rules-verification-probes.py", line 53, in <module>
+    except RulesError:raise AssertionError('DRD_ATOMIC_CACHE: partial activation displaced the old complete snapshot') from None
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: DRD_ATOMIC_CACHE: partial activation displaced the old complete snapshot

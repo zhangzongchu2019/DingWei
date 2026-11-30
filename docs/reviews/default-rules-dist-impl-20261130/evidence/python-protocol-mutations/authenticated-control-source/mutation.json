@@ -1,0 +1,13 @@
+{
+  "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+  "file": "tools/sessionhelper/sessionhelper/default_rules_client.py",
+  "old": "if env.get(\"from\")!=self.source or env.get(\"to\")!=self.self_addr:",
+  "new": "if False and (env.get(\"from\")!=self.source or env.get(\"to\")!=self.self_addr):",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "test_default_rules_client.DefaultRulesClientTests.test_nonce_source_connection_and_duplicate_keys_are_bound",
+    "-v"
+  ]
+}

@@ -1,0 +1,6 @@
+=== RUN   TestReviewCurrentGroupAuthority
+    review_probe_test.go:8: DRD_CURRENT_SCOPE: removed member could read an existing published group snapshot
+--- FAIL: TestReviewCurrentGroupAuthority (4.54s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/defaultrules	4.540s
+FAIL

@@ -1,0 +1,6 @@
+test_known_denial_cannot_be_downgraded_to_offline_cache (test_default_rules_client.DefaultRulesClientTests.test_known_denial_cannot_be_downgraded_to_offline_cache) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.223s
+
+OK

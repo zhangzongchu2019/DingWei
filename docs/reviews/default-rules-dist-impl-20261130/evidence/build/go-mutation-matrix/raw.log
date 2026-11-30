@@ -1,0 +1,14 @@
+publisher-role 0/1/0 business assertion
+activation-cas 0/1/0 business assertion
+immutable-release 0/1/0 business assertion
+current-group-authority 0/1/0 business assertion
+overlay-conflict 0/1/0 business assertion
+exact-mcp-pin 0/1/0 business assertion
+mcp-evidence-tier 0/1/0 business assertion
+post-validation-capacity 0/1/0 business assertion
+fixed-private-error 0/1/0 business assertion
+Traceback (most recent call last):
+  File "/tmp/default-rules-go-mutations.py", line 43, in <module>
+    assert (r.returncode==1 and row['marker_seen'] and row['fail_names'] and not row['compile_error']) if phase=='mutant' else r.returncode==0,row
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'name': 'strict-unknown-fields', 'requirement': 'DRD-009', 'phase': 'mutant', 'source': '1da8217f4b0e6c08fa55234a0f5dea25210c9700', 'rc': 0, 'marker': 'DRD_MCP_STRICT_ARGUMENTS', 'marker_seen': False, 'fail_names': [], 'compile_error': False, 'start': '2026-11-30T14:12:05.056182+00:00', 'end': '2026-11-30T14:12:06.742868+00:00', 'raw_sha256': 'a0fdd6ad15597b1428a7c4bcf14039ec4b6141997a0955c9e5f908fb82ee3bdd'}

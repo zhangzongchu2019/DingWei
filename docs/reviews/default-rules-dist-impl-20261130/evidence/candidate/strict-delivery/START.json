@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict"
+  ],
+  "phase": "candidate",
+  "label": "strict-delivery",
+  "uid": 1001,
+  "start": "2026-11-29T03:28:23.987439+00:00",
+  "source": "814bf5fcd25d4554fb18c69a53ea8ebb43bbc515",
+  "dirty": true,
+  "input_diff_sha256": "d08fd4b55a8023a173a783f0e5f245b78a9940ca8bf786d031cfe89b67e34b4e",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; PG strict; existing userspace WebKit26.6+GIO wrapper, no system install",
+  "short_tmpdir": "/tmp/r68.djaif9pu",
+  "status_before": " M openspec/changes/default-rules-dist/context.md\n M openspec/changes/default-rules-dist/design.md\n M openspec/changes/default-rules-dist/tasks.md\n?? openspec/changes/default-rules-dist/evidence/\n"
+}

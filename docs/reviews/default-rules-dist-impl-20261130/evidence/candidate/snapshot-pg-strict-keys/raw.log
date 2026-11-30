@@ -1,0 +1,42 @@
+=== RUN   TestManifestPythonCanonicalVector
+--- PASS: TestManifestPythonCanonicalVector (0.00s)
+=== RUN   TestSnapshotTamperedBodyAndManifestRejected
+=== RUN   TestSnapshotTamperedBodyAndManifestRejected/body
+=== RUN   TestSnapshotTamperedBodyAndManifestRejected/hash
+=== RUN   TestSnapshotTamperedBodyAndManifestRejected/length
+=== RUN   TestSnapshotTamperedBodyAndManifestRejected/source
+=== RUN   TestSnapshotTamperedBodyAndManifestRejected/order
+=== RUN   TestSnapshotTamperedBodyAndManifestRejected/schema
+--- PASS: TestSnapshotTamperedBodyAndManifestRejected (0.00s)
+    --- PASS: TestSnapshotTamperedBodyAndManifestRejected/body (0.00s)
+    --- PASS: TestSnapshotTamperedBodyAndManifestRejected/hash (0.00s)
+    --- PASS: TestSnapshotTamperedBodyAndManifestRejected/length (0.00s)
+    --- PASS: TestSnapshotTamperedBodyAndManifestRejected/source (0.00s)
+    --- PASS: TestSnapshotTamperedBodyAndManifestRejected/order (0.00s)
+    --- PASS: TestSnapshotTamperedBodyAndManifestRejected/schema (0.00s)
+=== RUN   TestSnapshotFixedPathsUTF8AndLimits
+=== RUN   TestSnapshotFixedPathsUTF8AndLimits/extra
+=== RUN   TestSnapshotFixedPathsUTF8AndLimits/missing
+=== RUN   TestSnapshotFixedPathsUTF8AndLimits/path
+=== RUN   TestSnapshotFixedPathsUTF8AndLimits/utf8
+=== RUN   TestSnapshotFixedPathsUTF8AndLimits/oversize
+=== RUN   TestSnapshotFixedPathsUTF8AndLimits/empty
+--- PASS: TestSnapshotFixedPathsUTF8AndLimits (0.00s)
+    --- PASS: TestSnapshotFixedPathsUTF8AndLimits/extra (0.00s)
+    --- PASS: TestSnapshotFixedPathsUTF8AndLimits/missing (0.00s)
+    --- PASS: TestSnapshotFixedPathsUTF8AndLimits/path (0.00s)
+    --- PASS: TestSnapshotFixedPathsUTF8AndLimits/utf8 (0.00s)
+    --- PASS: TestSnapshotFixedPathsUTF8AndLimits/oversize (0.00s)
+    --- PASS: TestSnapshotFixedPathsUTF8AndLimits/empty (0.00s)
+=== RUN   TestStrictJSONDuplicateNestedUnknownAndTrailingRejected
+--- PASS: TestStrictJSONDuplicateNestedUnknownAndTrailingRejected (0.00s)
+=== RUN   TestNamesAndDocumentsDoNotAliasCaller
+--- PASS: TestNamesAndDocumentsDoNotAliasCaller (0.00s)
+=== RUN   TestPGImmutableActivationCASRollbackAndPinnedRead
+--- PASS: TestPGImmutableActivationCASRollbackAndPinnedRead (3.48s)
+=== RUN   TestPGScopesCurrentRolesAndRevocation
+--- PASS: TestPGScopesCurrentRolesAndRevocation (3.80s)
+=== RUN   TestPGConcurrentActivationHasOneWinner
+--- PASS: TestPGConcurrentActivationHasOneWinner (3.49s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/defaultrules	10.771s

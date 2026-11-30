@@ -1,0 +1,25 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/defaultrules",
+    "./internal/m8",
+    "./cmd/workpulse",
+    "./internal/mcpgw",
+    "./internal/store/migrate",
+    "./internal/repo",
+    "-count=1",
+    "-v"
+  ],
+  "phase": "final",
+  "label": "go-pg-full-final",
+  "uid": 1001,
+  "start": "2026-11-30T14:15:20.049703+00:00",
+  "source": "bbf6a36f60aea0c62cb31503d9a1573fa3bedfdc",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; default rules implementation gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.z3wz_c4v",
+  "untracked_hashes": {},
+  "status_before": ""
+}

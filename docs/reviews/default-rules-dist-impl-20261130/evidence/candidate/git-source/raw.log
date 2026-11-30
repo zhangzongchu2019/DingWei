@@ -1,0 +1,6 @@
+=== RUN   TestGitSourceUsesCommitBytesNotModifiedWorkingFiles
+--- PASS: TestGitSourceUsesCommitBytesNotModifiedWorkingFiles (0.03s)
+=== RUN   TestGitSourceRejectsSymlinkDocument
+--- PASS: TestGitSourceRejectsSymlinkDocument (0.02s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/defaultrules	0.053s

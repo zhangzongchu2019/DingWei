@@ -1,0 +1,5 @@
+AssertionError [ERR_ASSERTION]: DRD_UI_DOWNLOAD_NOT_LOADED
+    at /tmp/wt-coder-default-rules-dist-build-20261130/view-service/default-rules-browser-regression.js:26:109
+    at runNextTicks (node:internal/process/task_queues:64:5)
+    at process.processImmediate (node:internal/timers:452:9)
+    at process.callbackTrampoline (node:internal/async_hooks:130:17)

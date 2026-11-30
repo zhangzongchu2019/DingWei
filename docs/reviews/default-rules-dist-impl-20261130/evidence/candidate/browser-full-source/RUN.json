@@ -1,0 +1,22 @@
+{
+  "command": [
+    "python3",
+    "tools/run-browser-regressions.py",
+    "--receipt",
+    "/tmp/default-rules-dist-gates/browser-full-source-receipt.txt"
+  ],
+  "phase": "candidate",
+  "label": "browser-full-source",
+  "uid": 1001,
+  "start": "2026-11-30T14:00:49.788078+00:00",
+  "source": "a012882f0d26e3be9f00bb19fd91549eceed83dc",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; default rules implementation gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.864g8lt4",
+  "untracked_hashes": {},
+  "status_before": "",
+  "status_after": "",
+  "rc": 0,
+  "end": "2026-11-30T14:39:52.863925+00:00"
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/default-rules-verification-probes.py", line 21, in <module>
+    assert guard in assembled,'DRD_LAYER_BOUNDARY: missing authoritative hierarchy/conflict instruction'
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: DRD_LAYER_BOUNDARY: missing authoritative hierarchy/conflict instruction

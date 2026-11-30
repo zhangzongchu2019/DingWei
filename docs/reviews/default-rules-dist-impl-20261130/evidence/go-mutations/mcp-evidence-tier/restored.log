@@ -1,0 +1,4 @@
+=== RUN   TestReportPinIsObservationNotNewestOrTransportProof
+--- PASS: TestReportPinIsObservationNotNewestOrTransportProof (3.99s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/defaultrules	3.993s

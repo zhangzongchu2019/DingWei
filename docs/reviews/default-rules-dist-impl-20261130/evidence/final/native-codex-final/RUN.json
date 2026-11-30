@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python3",
+    "/tmp/default-rules-native-loader-proof.py",
+    "codex"
+  ],
+  "phase": "final",
+  "label": "native-codex-final",
+  "uid": 1001,
+  "start": "2026-11-30T14:15:21.937381+00:00",
+  "source": "bbf6a36f60aea0c62cb31503d9a1573fa3bedfdc",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; default rules implementation gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.0ilsvmau",
+  "untracked_hashes": {},
+  "status_before": "",
+  "status_after": "",
+  "rc": 0,
+  "end": "2026-11-30T14:15:23.434412+00:00"
+}

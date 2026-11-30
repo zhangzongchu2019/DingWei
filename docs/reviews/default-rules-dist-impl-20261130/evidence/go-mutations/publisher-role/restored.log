@@ -1,0 +1,4 @@
+=== RUN   TestPGScopesCurrentRolesAndRevocation
+--- PASS: TestPGScopesCurrentRolesAndRevocation (4.31s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/defaultrules	4.312s

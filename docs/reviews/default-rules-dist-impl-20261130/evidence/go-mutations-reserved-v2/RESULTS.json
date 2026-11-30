@@ -1,0 +1,46 @@
+[
+  {
+    "name": "reserved-controls-off",
+    "requirement": "DRD-002/008",
+    "phase": "baseline",
+    "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+    "rc": 0,
+    "marker": "DRD_RESERVED_OFF",
+    "marker_seen": false,
+    "fail_names": [],
+    "compile_error": false,
+    "start": "2026-11-30T14:17:58.291683+00:00",
+    "end": "2026-11-30T14:18:00.383577+00:00",
+    "raw_sha256": "d147bb34df41e193557a428c87d597b59fe640162cf6f988877650c2e2787ff4"
+  },
+  {
+    "name": "reserved-controls-off",
+    "requirement": "DRD-002/008",
+    "phase": "mutant",
+    "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+    "rc": 1,
+    "marker": "DRD_RESERVED_OFF",
+    "marker_seen": true,
+    "fail_names": [
+      "TestDefaultRulesHandshakeOffUnknownAndSharedKeyStayReserved"
+    ],
+    "compile_error": false,
+    "start": "2026-11-30T14:18:00.383803+00:00",
+    "end": "2026-11-30T14:18:02.573500+00:00",
+    "raw_sha256": "4c49b35e0c5a34d8b9e40b954d7ab29e3d6ffe3d2365508d9b91f0905f27d008"
+  },
+  {
+    "name": "reserved-controls-off",
+    "requirement": "DRD-002/008",
+    "phase": "restored",
+    "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+    "rc": 0,
+    "marker": "DRD_RESERVED_OFF",
+    "marker_seen": false,
+    "fail_names": [],
+    "compile_error": false,
+    "start": "2026-11-30T14:18:02.573744+00:00",
+    "end": "2026-11-30T14:18:04.825230+00:00",
+    "raw_sha256": "a1275c339d2e01f7233d6127a7c222d8b00b0cdf940439f545bf6f7dd0c1511b"
+  }
+]

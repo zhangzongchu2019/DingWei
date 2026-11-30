@@ -1,0 +1,24 @@
+{
+  "source": "a012882f0d26e3be9f00bb19fd91549eceed83dc",
+  "final_source": "1e1bd7ada33db3d0dc1ad6ef4f419bf4173dceda",
+  "changed_paths": [
+    "cmd/workpulse/migrate_refuse_test.go",
+    "deploy/test_build_entrypoints.py",
+    "internal/defaultrules/store_test.go",
+    "internal/m8/claim_client_integration_test.go",
+    "internal/m8/default_rules_test.go",
+    "internal/repo/default_rules_boundary_test.go",
+    "openspec/changes/default-rules-dist/tasks.md"
+  ],
+  "equal_tree_or_blob_ids": {
+    "view-service": "5da64f882d9873c488ba814bcf85a3a54bce8d5c",
+    "tools/run-browser-regressions.py": "17d0c4155761c4333e7abdf4f4b598166444c8b7",
+    "tools/sessionhelper/sessionhelper": "e91e25dfe7377f2effe6704f3f6c0ddf2f367151",
+    "internal/mcpgw": "f50717c6de4706cbb66fce183e5c38dacb865283",
+    "scripts": "f2e76badca55e9200ac95d32cf29163c09b0e800",
+    "cmd/workpulse/default_rules.go": "0533dda62ea682c1b4ef4c26a7e60a9b067feb1b",
+    "internal/m8/default_rules.go": "8e2e4fe7c8415c5298ef3df8c7e6d2dcff15789c",
+    "internal/m8/default_rules_console.js": "a1709b65827d019bdbc7a59b345ee836935c46b3"
+  },
+  "boundary": "Limited byte equivalence only, not a claim that original gates ran on final source. All changed paths listed. See exact RUN.json source for each gate."
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/default-rules-native-loader-proof.py", line 120, in <module>
+    for key in required:assert candidate.get('markers',{}).get(key),'native candidate omitted marker category: '+key
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: native candidate omitted marker category: private_append

@@ -1,0 +1,252 @@
+{
+  "boundary": "First six-package run rc1 only cmd temporary PG connection refused; five packages PASS. Full cmd package recheck rc0 on Go-identical final source. Original failure retained. No single all-six rc0 claim.",
+  "all_runs": [
+    {
+      "run": "final/go-pg-full-final",
+      "package": "github.com/zhangzongchu2019/dingwei/internal/defaultrules",
+      "counts_including_subtests": {
+        "PASS": 29
+      },
+      "skip_names": [],
+      "fail_names": [],
+      "result": "ok  \tgithub.com/zhangzongchu2019/dingwei/internal/defaultrules\t33.487s"
+    },
+    {
+      "run": "final/go-pg-full-final",
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "counts_including_subtests": {
+        "PASS": 1854,
+        "SKIP": 29
+      },
+      "skip_names": [
+        "TestChangeEvidenceConsoleBrowser",
+        "TestMuxProductHTTP1EightSeats",
+        "TestConsolePlatformPayloadDump",
+        "TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel",
+        "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude",
+        "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex",
+        "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit",
+        "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected",
+        "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm",
+        "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected",
+        "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm",
+        "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread",
+        "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist",
+        "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread",
+        "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist",
+        "TestDeliveryACKActualCLICancelAtomicBoundary/claude",
+        "TestDeliveryACKActualCLICancelAtomicBoundary/codex",
+        "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude",
+        "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex",
+        "TestDeliveryACKActualCLILateWireTerminal",
+        "TestFailureNoticeDriverTurnEndToEnd",
+        "TestGroupReplyMCP",
+        "TestHelperSelfUpdateEndToEnd/install_restart_confirm",
+        "TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory",
+        "TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason",
+        "TestHelper0232MixedVersionEndToEnd",
+        "TestEnvelopeReadTimeoutEnvironmentChild",
+        "TestSessionHistoryTwentyAgentPublishP99",
+        "TestSpecMCPEndToEnd"
+      ],
+      "fail_names": [],
+      "result": "ok  \tgithub.com/zhangzongchu2019/dingwei/internal/m8\t530.031s"
+    },
+    {
+      "run": "final/go-pg-full-final",
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "counts_including_subtests": {
+        "PASS": 325,
+        "SKIP": 8,
+        "FAIL": 1
+      },
+      "skip_names": [
+        "TestR64AArchiveChild",
+        "TestDCRAdditiveMigrationOldBinaryAndForward",
+        "TestNPSessionPG8To9AndR50BinaryCompatibility",
+        "TestR31OldBinarySchemaReadCompatibility",
+        "TestHLCFaultProcessMatrix",
+        "TestHLCBindFailure",
+        "TestHLCLoadMatrix",
+        "TestHLCS007Full"
+      ],
+      "fail_names": [
+        "TestMigrateFailureRefusesHubEntryAndBootstrap"
+      ],
+      "result": "FAIL\tgithub.com/zhangzongchu2019/dingwei/cmd/workpulse\t348.746s"
+    },
+    {
+      "run": "final/go-pg-full-final",
+      "package": "github.com/zhangzongchu2019/dingwei/internal/mcpgw",
+      "counts_including_subtests": {
+        "PASS": 385,
+        "SKIP": 6
+      },
+      "skip_names": [
+        "TestBrowserAuthorizeChainReachesLoopback",
+        "TestBrowserCallbackExplainsMissingTarget",
+        "TestBrowserClaudeCodeLocalhostConsentChains/immediate-302",
+        "TestBrowserClaudeCodeLocalhostConsentChains/consent-page",
+        "TestBrowserCodexIPLoopbackConsentChains/immediate-302",
+        "TestBrowserCodexIPLoopbackConsentChains/consent-page"
+      ],
+      "fail_names": [],
+      "result": "ok  \tgithub.com/zhangzongchu2019/dingwei/internal/mcpgw\t166.630s"
+    },
+    {
+      "run": "final/go-pg-full-final",
+      "package": "github.com/zhangzongchu2019/dingwei/internal/store/migrate",
+      "counts_including_subtests": {
+        "PASS": 46
+      },
+      "skip_names": [],
+      "fail_names": [],
+      "result": "ok  \tgithub.com/zhangzongchu2019/dingwei/internal/store/migrate\t74.163s"
+    },
+    {
+      "run": "final/go-pg-full-final",
+      "package": "github.com/zhangzongchu2019/dingwei/internal/repo",
+      "counts_including_subtests": {
+        "PASS": 15
+      },
+      "skip_names": [],
+      "fail_names": [],
+      "result": "ok  \tgithub.com/zhangzongchu2019/dingwei/internal/repo\t4.909s"
+    },
+    {
+      "run": "canonical-fix/go-cmd-pg-recheck",
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "counts_including_subtests": {
+        "PASS": 326,
+        "SKIP": 8
+      },
+      "skip_names": [
+        "TestR64AArchiveChild",
+        "TestDCRAdditiveMigrationOldBinaryAndForward",
+        "TestNPSessionPG8To9AndR50BinaryCompatibility",
+        "TestR31OldBinarySchemaReadCompatibility",
+        "TestHLCFaultProcessMatrix",
+        "TestHLCBindFailure",
+        "TestHLCLoadMatrix",
+        "TestHLCS007Full"
+      ],
+      "fail_names": [],
+      "result": "ok  \tgithub.com/zhangzongchu2019/dingwei/cmd/workpulse\t297.495s"
+    }
+  ],
+  "accepted_package_results": [
+    {
+      "run": "final/go-pg-full-final",
+      "package": "github.com/zhangzongchu2019/dingwei/internal/defaultrules",
+      "counts_including_subtests": {
+        "PASS": 29
+      },
+      "skip_names": [],
+      "fail_names": [],
+      "result": "ok  \tgithub.com/zhangzongchu2019/dingwei/internal/defaultrules\t33.487s"
+    },
+    {
+      "run": "final/go-pg-full-final",
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "counts_including_subtests": {
+        "PASS": 1854,
+        "SKIP": 29
+      },
+      "skip_names": [
+        "TestChangeEvidenceConsoleBrowser",
+        "TestMuxProductHTTP1EightSeats",
+        "TestConsolePlatformPayloadDump",
+        "TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel",
+        "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude",
+        "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex",
+        "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit",
+        "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected",
+        "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm",
+        "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected",
+        "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm",
+        "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread",
+        "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist",
+        "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread",
+        "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist",
+        "TestDeliveryACKActualCLICancelAtomicBoundary/claude",
+        "TestDeliveryACKActualCLICancelAtomicBoundary/codex",
+        "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude",
+        "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex",
+        "TestDeliveryACKActualCLILateWireTerminal",
+        "TestFailureNoticeDriverTurnEndToEnd",
+        "TestGroupReplyMCP",
+        "TestHelperSelfUpdateEndToEnd/install_restart_confirm",
+        "TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory",
+        "TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason",
+        "TestHelper0232MixedVersionEndToEnd",
+        "TestEnvelopeReadTimeoutEnvironmentChild",
+        "TestSessionHistoryTwentyAgentPublishP99",
+        "TestSpecMCPEndToEnd"
+      ],
+      "fail_names": [],
+      "result": "ok  \tgithub.com/zhangzongchu2019/dingwei/internal/m8\t530.031s"
+    },
+    {
+      "run": "final/go-pg-full-final",
+      "package": "github.com/zhangzongchu2019/dingwei/internal/mcpgw",
+      "counts_including_subtests": {
+        "PASS": 385,
+        "SKIP": 6
+      },
+      "skip_names": [
+        "TestBrowserAuthorizeChainReachesLoopback",
+        "TestBrowserCallbackExplainsMissingTarget",
+        "TestBrowserClaudeCodeLocalhostConsentChains/immediate-302",
+        "TestBrowserClaudeCodeLocalhostConsentChains/consent-page",
+        "TestBrowserCodexIPLoopbackConsentChains/immediate-302",
+        "TestBrowserCodexIPLoopbackConsentChains/consent-page"
+      ],
+      "fail_names": [],
+      "result": "ok  \tgithub.com/zhangzongchu2019/dingwei/internal/mcpgw\t166.630s"
+    },
+    {
+      "run": "final/go-pg-full-final",
+      "package": "github.com/zhangzongchu2019/dingwei/internal/store/migrate",
+      "counts_including_subtests": {
+        "PASS": 46
+      },
+      "skip_names": [],
+      "fail_names": [],
+      "result": "ok  \tgithub.com/zhangzongchu2019/dingwei/internal/store/migrate\t74.163s"
+    },
+    {
+      "run": "final/go-pg-full-final",
+      "package": "github.com/zhangzongchu2019/dingwei/internal/repo",
+      "counts_including_subtests": {
+        "PASS": 15
+      },
+      "skip_names": [],
+      "fail_names": [],
+      "result": "ok  \tgithub.com/zhangzongchu2019/dingwei/internal/repo\t4.909s"
+    },
+    {
+      "run": "canonical-fix/go-cmd-pg-recheck",
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "counts_including_subtests": {
+        "PASS": 326,
+        "SKIP": 8
+      },
+      "skip_names": [
+        "TestR64AArchiveChild",
+        "TestDCRAdditiveMigrationOldBinaryAndForward",
+        "TestNPSessionPG8To9AndR50BinaryCompatibility",
+        "TestR31OldBinarySchemaReadCompatibility",
+        "TestHLCFaultProcessMatrix",
+        "TestHLCBindFailure",
+        "TestHLCLoadMatrix",
+        "TestHLCS007Full"
+      ],
+      "fail_names": [],
+      "result": "ok  \tgithub.com/zhangzongchu2019/dingwei/cmd/workpulse\t297.495s"
+    }
+  ],
+  "accepted_counts_including_subtests": {
+    "PASS": 2655,
+    "SKIP": 43
+  }
+}

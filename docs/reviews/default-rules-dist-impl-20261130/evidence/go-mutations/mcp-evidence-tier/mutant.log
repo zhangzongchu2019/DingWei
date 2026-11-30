@@ -1,0 +1,6 @@
+=== RUN   TestReportPinIsObservationNotNewestOrTransportProof
+    report_test.go:34: MCP self report became server load proof {{cccccccccccccccc bbbbbbbbbbbbbbbb 1  rules-test.1 92fecd48d1dbe64b42cfbd695b6fcc2603c5fbd11fa1f6cff6ec3ffcddda7633 1 4a95a7ced7d5217aaa1d028f8931537e459347ca2100523e6d099e5e462521ba <nil> loader_confirmed loader_confirmed  false 0 } mcp 2026-11-30 14:11:43.880955519 +0000 UTC current} <nil>
+--- FAIL: TestReportPinIsObservationNotNewestOrTransportProof (3.92s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/defaultrules	3.928s
+FAIL

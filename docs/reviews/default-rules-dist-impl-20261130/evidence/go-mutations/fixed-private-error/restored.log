@@ -1,0 +1,4 @@
+=== RUN   TestReviewUnknownErrorDoesNotPublishPrivateDetail
+--- PASS: TestReviewUnknownErrorDoesNotPublishPrivateDetail (0.00s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/defaultrules	0.003s

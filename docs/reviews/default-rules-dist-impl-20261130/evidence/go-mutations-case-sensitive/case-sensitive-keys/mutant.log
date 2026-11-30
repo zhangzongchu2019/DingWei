@@ -1,0 +1,7 @@
+=== RUN   TestRulesBothCodecsKeepAuthPinMetadataAndBusinessBoundaries
+    default_rules_test.go:95: DRD_MCP_STRICT_ARGUMENTS 200 {"id":"fresh-rpc","jsonrpc":"2.0","result":{"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"dingwei-external","version":"0.2.3.49"}},"content":[{"text":"{\"manifest\":{\"schema\":\"\",\"version\":\"fixture-A\",\"source_commit\":\"\",\"files\":null,\"manifest_sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},\"files\":{\"TEAM_COLLABORATION.md\":\"5ZCI5oiQ5ZCv5Yqo5pGY6KaBIEE=\"},\"activation_seq\":\"9007199254740993\",\"cache_scope\":\"\",\"valid_until\":\"\"}","type":"text"}],"isError":false,"resultType":"complete","structuredContent":{"manifest":{"schema":"","version":"fixture-A","source_commit":"","files":null,"manifest_sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"files":{"TEAM_COLLABORATION.md":"5ZCI5oiQ5ZCv5Yqo5pGY6KaBIEE="},"activation_seq":"9007199254740993","cache_scope":"","valid_until":""}}}
+        
+--- FAIL: TestRulesBothCodecsKeepAuthPinMetadataAndBusinessBoundaries (0.05s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/mcpgw	0.056s
+FAIL

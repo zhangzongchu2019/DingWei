@@ -1,0 +1,43 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/defaultrules",
+    "-count=1",
+    "-v"
+  ],
+  "phase": "candidate",
+  "label": "core-management-report",
+  "uid": 1001,
+  "start": "2026-11-30T10:14:07.868163+00:00",
+  "source": "95307fcc001da26327ce4096796d95604636da91",
+  "dirty": true,
+  "input_diff_sha256": "2451aaf887a62d6ee9ae756f7ef1991b0af1db5b2fb4d8c793970d08ec06c1f5",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; default rules implementation gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.3rzqtnic",
+  "untracked_hashes": {
+    "cmd/workpulse/default_rules.go": "8ef5bfbc3c2c9fe6bc02cc6349614df63d17730db9b3a8a56cc8652975e476f0",
+    "internal/defaultrules/git_source.go": "82ccb23eeead875213fd5cfe2514f682eeeaa105332f95b0864d4d04e0926bd9",
+    "internal/defaultrules/git_source_test.go": "fc92e9f30e07e348175dca183cab097821de2b12dfe61e66c78fbfd4fe0b496c",
+    "internal/defaultrules/management.go": "cdaad011336d2dbe58f4ef724c423c9bdb13c638d85d8eaa3ca22eca767ada52",
+    "internal/defaultrules/report.go": "137214f0609d19302ec4f4b5cacf7dc8225771cf46d9b7ee423c0c271681599e",
+    "internal/defaultrules/report_test.go": "4b288f46f44d78ef7d02f47730409c9be8b063531a8c4c008861f3c3c082872b",
+    "internal/defaultrules/resolver.go": "610bdeaba5d53b814adc3bebb74fc380032d5797bc843aaca3e118faba3523c8",
+    "internal/defaultrules/resolver_test.go": "44823335eff5475c169603ea20f42ec87e78634a7577285f842ab5d392a35123",
+    "internal/defaultrules/snapshot.go": "151cdb08cec4c577ce57b9d3f81cd5977dddd451e1ca8b2b79027605a63bb28d",
+    "internal/defaultrules/snapshot_test.go": "8a3bc0f91d74c3e856399e73b8c56fe8174777e446e4b4bc29bf0ae0d1e79f14",
+    "internal/defaultrules/store.go": "d7ef40f16dc4f4d23a69f3f933ebfcdbf09b8672b7394ef1cc1c07fa25531198",
+    "internal/defaultrules/store_test.go": "80eb938b8c04db7dd918d26454c34243a7770d1fdd6b83d7c24159a719a96257",
+    "internal/m8/default_rules.go": "54d0518b3b59538460b033ea38dbe12b3e0738e43df6f9366b07b791b6bbb7b9",
+    "internal/m8/default_rules_management.go": "9aa8e484e35c0ff22e772fffa810290a4c6b357fe016b7163f9d1b79d76a05f0",
+    "internal/mcpgw/default_rules.go": "30bbe91307a9042720c8f80bb242ace11b074d4c55226ba2b87cf1d7c4da4f37",
+    "internal/mcpgw/default_rules_test.go": "d29e29baba25a17b942eeb13e109e6767a42b904c51e87096f796b39ae3c0a9d",
+    "internal/store/migrate/migrations/0120_default_rules_distribution.sql": "0025f4d134ce14a94474034403d6742bccaccba49501beac1bbcd61b78b8cdfb",
+    "tools/sessionhelper/sessionhelper/default_rules.py": "66ea7b8cc56decd558aa1ab9f6748bed88cbc78287e7f5ba7584595c1c51fb2d",
+    "tools/sessionhelper/sessionhelper/default_rules_client.py": "4bad385957563d83e0fc9164bb8ec12c30152648370b055af1b63dbf3a376f7f",
+    "tools/sessionhelper/sessionhelper/default_rules_native.py": "9376d14766e8263ee2ff8c6b8f97b21aacec60b5927d28e54235a3ec943fe73b",
+    "tools/sessionhelper/tests/test_default_rules.py": "9db6a614c32b27501a94be81bcd1b3c108b03468b9051f72e582b87d5f24a7c7",
+    "tools/sessionhelper/tests/test_default_rules_client.py": "d8a0f9cbbcf73b0b25c7b9142e67eea4a832a23a4b3fb637179ba5455b3fab75"
+  },
+  "status_before": " M cmd/workpulse/console_routes.go\n M cmd/workpulse/newplat.go\n M cmd/workpulse/r53_extseat.go\n M internal/m8/hub.go\n M internal/mcpgw/codec2025.go\n M internal/mcpgw/gateway.go\n M internal/mcpgw/tools.go\n M internal/store/migrate/consent_test.go\n M internal/store/migrate/domains_test.go\n M internal/store/migrate/ledger_test.go\n M internal/store/migrate/migrate_test.go\n M openspec/changes/default-rules-dist/design.md\n M openspec/changes/default-rules-dist/specs/default-rules-distribution/spec.md\n M openspec/changes/default-rules-dist/tasks.md\n M tools/sessionhelper/sessionhelper/app.py\n M tools/sessionhelper/sessionhelper/claudeDriver.py\n M tools/sessionhelper/sessionhelper/cli.py\n M tools/sessionhelper/sessionhelper/codexDriver.py\n M tools/sessionhelper/sessionhelper/config.py\n?? cmd/workpulse/default_rules.go\n?? internal/defaultrules/\n?? internal/m8/default_rules.go\n?? internal/m8/default_rules_management.go\n?? internal/mcpgw/default_rules.go\n?? internal/mcpgw/default_rules_test.go\n?? internal/store/migrate/migrations/0120_default_rules_distribution.sql\n?? tools/sessionhelper/sessionhelper/default_rules.py\n?? tools/sessionhelper/sessionhelper/default_rules_client.py\n?? tools/sessionhelper/sessionhelper/default_rules_native.py\n?? tools/sessionhelper/tests/test_default_rules.py\n?? tools/sessionhelper/tests/test_default_rules_client.py\n"
+}

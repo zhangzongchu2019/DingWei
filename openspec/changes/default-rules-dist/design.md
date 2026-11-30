@@ -135,7 +135,7 @@ Hub在认证连接/代际下保存最新样本，断开即失效；MCP自报也�
 - 精确原生适配初始矩阵：Claude Code 2.1.215使用追加文本，保留原append值及原argv；限制64KiB，不截断。Codex 0.172.0的新driver thread使用当前app-server `config/read`的有效developer_instructions加原context_provider，与新规则组合后传thread/start，保留provider/动态工具；只在真实创建返回之后报告configured。没有模型回合/服从证明，不报告loader_confirmed。首次进程、PTY重启、driver重建和新thread均有屏障；私有端点遗留binding、未知resume、tmux、交互Codex、Gemini及子运行时在未验证矩阵中拒绝启动，保留旧现场。不得把schema/--help通过当真实模型加载证明。
 - 状态报告与业务心跳v1分离，60秒周期/180秒TTL，cache_age_sec固定为启动降级采用时的年龄。MCP双codec的介绍/全文/自报同源；2026保留private和正ttl，2025不增其元数据。MCP自报降为client_reported，Console读取时通过现有extseat.Recheck再核当前授权；报告不生成任何新业务授权。Console仅列本用户当前active席位，无跨组任意查询；新独立页 `/console/default-rules` 区分下载、配置、自报、过期、待下次启动与缓存事实，刷新失败清旧状态。
 
-正式规则正文commit尚待组长定稿；当前所有发布及CLI协议测试仅用合成文档。没有部署、没有拉起真实helper或调用真实模型，没有修改私有指令文件。各项门和撤修验证尚在进行，以最终交件固定源码和原始日志为准。
+正式规则正文commit尚待组长定稿；当前所有发布及CLI协议测试仅用合成文档。没有部署、没有启动现网席位helper或调用真实模型；本地门中的helper客户端只接隔离夹具，没有修改私有指令文件。各项门和撤修验证尚在进行，以最终交件固定源码和原始日志为准。
 
 
 ## 实现补充：启动与拒绝持久化（DRD-003、004、006、008、009）

@@ -1,0 +1,11 @@
+{
+  "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+  "file": "tools/sessionhelper/sessionhelper/default_rules.py",
+  "old": "with self._locked() as binding:\n                denied = self._denial(binding)\n                token = denied[\"token\"] if denied else None",
+  "new": "with self._locked() as binding:\n                self._write(binding, \".premature-pointer\", canonical(pointer))\n                os.replace(\".premature-pointer\", \"last-good.json\", src_dir_fd=binding, dst_dir_fd=binding)\n                denied = self._denial(binding)\n                token = denied[\"token\"] if denied else None",
+  "command": [
+    "python3",
+    "/tmp/default-rules-verification-probes.py",
+    "atomic"
+  ]
+}

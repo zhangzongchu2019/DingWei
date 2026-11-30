@@ -1,0 +1,11 @@
+{
+  "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+  "file": "tools/sessionhelper/sessionhelper/default_rules.py",
+  "old": "result = [prefix, \"Platform version=\"",
+  "new": "result = [\"\", \"Platform version=\"",
+  "command": [
+    "python3",
+    "/tmp/default-rules-verification-probes.py",
+    "layers"
+  ]
+}

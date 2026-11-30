@@ -1,0 +1,8 @@
+=== RUN   TestReportForgetReleasesTransportAdmissionBudget
+--- PASS: TestReportForgetReleasesTransportAdmissionBudget (0.00s)
+=== RUN   TestReportValidationCannotOverrunObservationCapacity
+--- PASS: TestReportValidationCannotOverrunObservationCapacity (3.41s)
+=== RUN   TestReportPinIsObservationNotNewestOrTransportProof
+--- PASS: TestReportPinIsObservationNotNewestOrTransportProof (3.27s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/defaultrules	6.687s

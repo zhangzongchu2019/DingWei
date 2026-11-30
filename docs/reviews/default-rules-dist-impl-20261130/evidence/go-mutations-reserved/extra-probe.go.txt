@@ -1,0 +1,12 @@
+package defaultrules
+import("context";"errors";"testing";"time")
+func TestReviewCurrentGroupAuthority(t *testing.T){
+ s,a:=pgStore(t);peer:=seedPeer(t,s,a);ctx:=context.Background();now:=time.Now();v:=sample(t)
+ for _,scope:=range []string{"platform","group:alpha"}{if _,e:=s.Publish(ctx,a,scope,v,0,"synthetic-approval",now);e!=nil{t.Fatal(e)}}
+ if _,e:=s.Pool.Exec(ctx,a,`DELETE FROM np_group_member WHERE code='alpha' AND agent_id='ag-peer'`);e!=nil{t.Fatal(e)}
+ r,e:=NewResolver(s,"https://fixture.invalid",a.Org(),nil);if e!=nil{t.Fatal(e)}
+ if _,e=r.Get(ctx,peer,Selection{ProjectRef:"group:alpha"});!errors.Is(e,ErrScope){t.Fatal("DRD_CURRENT_SCOPE: removed member could read an existing published group snapshot")}
+}
+func TestReviewUnknownErrorDoesNotPublishPrivateDetail(t *testing.T){
+ if FixedCode(errors.New("SYNTHETIC_PRIVATE_BODY_PATH_CREDENTIAL_MARKER"))!="unavailable"{t.Fatal("DRD_PRIVATE_DIAGNOSTIC: unknown error text escaped fixed error codes")}
+}

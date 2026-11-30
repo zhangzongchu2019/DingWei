@@ -1,0 +1,80 @@
+[
+  {
+    "engine": "chromium",
+    "name": "download-is-not-loaded",
+    "requirement": "DRD-006",
+    "phase": "baseline",
+    "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+    "rc": 0,
+    "marker_seen": false,
+    "assertion": false,
+    "start": "2026-11-30T14:11:48.991330+00:00",
+    "end": "2026-11-30T14:11:50.165434+00:00",
+    "raw_sha256": "20acbe4331b97b634d2953d66841fe1c5c2b8fb6d5d572fd4a57ee1e94592da9"
+  },
+  {
+    "engine": "chromium",
+    "name": "download-is-not-loaded",
+    "requirement": "DRD-006",
+    "phase": "mutant",
+    "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+    "rc": 1,
+    "marker_seen": true,
+    "assertion": true,
+    "start": "2026-11-30T14:11:50.165614+00:00",
+    "end": "2026-11-30T14:11:50.823534+00:00",
+    "raw_sha256": "41f543714fad57829a76f9d1f71105b2335c6b5e623789ef53cb4522e4e79c2a"
+  },
+  {
+    "engine": "chromium",
+    "name": "download-is-not-loaded",
+    "requirement": "DRD-006",
+    "phase": "restored",
+    "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+    "rc": 0,
+    "marker_seen": false,
+    "assertion": false,
+    "start": "2026-11-30T14:11:50.823691+00:00",
+    "end": "2026-11-30T14:11:51.781073+00:00",
+    "raw_sha256": "20acbe4331b97b634d2953d66841fe1c5c2b8fb6d5d572fd4a57ee1e94592da9"
+  },
+  {
+    "engine": "webkit",
+    "name": "download-is-not-loaded",
+    "requirement": "DRD-006",
+    "phase": "baseline",
+    "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+    "rc": 0,
+    "marker_seen": false,
+    "assertion": false,
+    "start": "2026-11-30T14:11:51.781692+00:00",
+    "end": "2026-11-30T14:11:53.141431+00:00",
+    "raw_sha256": "1b40658e331db306414262059c49ae67b02bccf0fd6d66850222b8be78fdbd5d"
+  },
+  {
+    "engine": "webkit",
+    "name": "download-is-not-loaded",
+    "requirement": "DRD-006",
+    "phase": "mutant",
+    "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+    "rc": 1,
+    "marker_seen": true,
+    "assertion": true,
+    "start": "2026-11-30T14:11:53.141799+00:00",
+    "end": "2026-11-30T14:11:53.984257+00:00",
+    "raw_sha256": "d3393d91e1b804e28739932805a6a29f2a3295781b548aeda7562641f0cd529c"
+  },
+  {
+    "engine": "webkit",
+    "name": "download-is-not-loaded",
+    "requirement": "DRD-006",
+    "phase": "restored",
+    "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+    "rc": 0,
+    "marker_seen": false,
+    "assertion": false,
+    "start": "2026-11-30T14:11:53.984451+00:00",
+    "end": "2026-11-30T14:11:55.014568+00:00",
+    "raw_sha256": "1b40658e331db306414262059c49ae67b02bccf0fd6d66850222b8be78fdbd5d"
+  }
+]

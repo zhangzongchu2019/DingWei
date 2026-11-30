@@ -1,0 +1,24 @@
+{
+  "utc": "2026-11-30T14:15:24.276365+00:00",
+  "browser_source": "a012882f0d26e3be9f00bb19fd91549eceed83dc",
+  "final_source": "bbf6a36f60aea0c62cb31503d9a1573fa3bedfdc",
+  "changed_paths": [
+    "cmd/workpulse/migrate_refuse_test.go",
+    "internal/defaultrules/store_test.go",
+    "internal/m8/claim_client_integration_test.go",
+    "internal/m8/default_rules_test.go",
+    "internal/repo/default_rules_boundary_test.go",
+    "openspec/changes/default-rules-dist/tasks.md"
+  ],
+  "unchanged_tree_and_blob_ids": {
+    "view-service": "5da64f882d9873c488ba814bcf85a3a54bce8d5c",
+    "tools/run-browser-regressions.py": "17d0c4155761c4333e7abdf4f4b598166444c8b7",
+    "internal/m8/console_auth.go": "b8cea592b3649f11f6a8013a2da13a9523edbfc1",
+    "internal/m8/default_rules_console.html": "07def0b4adb939dcb88c83ad28a630a98f277816",
+    "internal/m8/default_rules_console.js": "a1709b65827d019bdbc7a59b345ee836935c46b3",
+    "tools/sessionhelper/sessionhelper": "e91e25dfe7377f2effe6704f3f6c0ddf2f367151",
+    "scripts": "f2e76badca55e9200ac95d32cf29163c09b0e800",
+    "cmd/workpulse/default_rules.go": "0533dda62ea682c1b4ef4c26a7e60a9b067feb1b"
+  },
+  "boundary": "Only five Go test files and OpenSpec task notes differ; all runtime/browser/helper sources, browser runner and scripts are identical. Complete browser remains on fixed original a012 worktree; not claiming it ran on bbf."
+}
