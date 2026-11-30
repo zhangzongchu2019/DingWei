@@ -114,6 +114,8 @@ func TestExternalHelperPathsAndLockRemainBounded(t *testing.T) {
 		"tests/test_sessionhelper.py", "tests/test_setup.py",
 		// S-HELPER-STALE-ACK review PASS (review/qwen38mvb4/helper-stale-ack-review-20261130 4f48b700): test files only.
 		"tests/test_ack_outbox.py", "tests/test_connection_claim_cancellation.py",
+		// S-EXT-ADDR-FAST review PASS (fc7209cb): reviewed external-target-fast implementation and its formal test.
+		"sessionhelper/external_target_fast.py", "tests/test_external_target_fast.py",
 	} {
 		allowed["tools/sessionhelper/"+p] = true
 	}
