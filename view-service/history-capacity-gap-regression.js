@@ -11,11 +11,15 @@ if(cut==='classification')replace("if (reason === 'agent_capacity') return 'æ›´æ
 if(cut==='dedup')replace('const previous = key ? historyGapSeen.get(key) : null;','const previous = null;');
 if(cut==='kind-barrier')replace("const sameKind = previous && reason === (previous.dataset.historyGapReason || 'live_unstored');","const sameKind = !!previous;");
 if(cut==='range-barrier')replace('return [af, al, bf, bl].every(Number.isSafeInteger) && af <= bl + 1 && bf <= al + 1;','return true;');
+if(cut==='manual-gesture'){
+ replace('if (historyObserver && !historyNearTop && timeline.firstElementChild && !gesture) return;','if (historyObserver && !historyNearTop && timeline.firstElementChild) return;');
+ replace('if (!gesture) return;','if (!gesture || timeline.scrollHeight > timeline.clientHeight + 1) return;');
+}
 if(cut==='bounded')replace("historyGapSeen.get(oldest)?._historyGapKeys?.delete(oldest);", "/* mutation: reverse key remains */");
-assert(['','classification','dedup','kind-barrier','range-barrier','bounded'].includes(cut),'unknown mutation');
+assert(['','classification','dedup','kind-barrier','range-barrier','bounded','manual-gesture'].includes(cut),'unknown mutation');
 const engine=args.includes('--webkit')?webkit:chromium;
 const gap=(id,reason,after,before)=>({gap_id:id,reason,after_seq:after,before_seq:before,lost_events:1,started_at:new Date(1700000000000+after).toISOString()});
-let mode='classification',postCount=0;
+let mode='classification',postCount=0,historyRequests=0;
 const mixed=[gap('cap-a','agent_capacity',0,2),gap('cap-b','agent_capacity',1,3),gap('write-error','persist_error',2,4),gap('cap-c','agent_capacity',3,5),gap('oversize','oversize',4,6)];
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://fixture');if(req.method!=='GET')postCount++;
@@ -25,6 +29,13 @@ const server=http.createServer((req,res)=>{
  if(u.pathname.endsWith('/status'))return json({session:u.pathname.split('/')[2],state:'running',readonly:true,can_write:false,auth_mode:'legacy',owner:'fixture'});
  if(u.pathname.endsWith('/history')){
   const session=u.pathname.split('/')[2];
+  if(mode==='paging-failures'&&session==='n0'){
+   const n=++historyRequests,seq=1001-n*100;
+   return json({generation:'fixture-n0',high_water:1000,before_seq:seq-1,has_older:n<6,gap_before:false,
+    events:[{cursor:{generation:'fixture-n0',seq},event_id:'failure-page-'+n,received_at:'2026-11-30T10:00:00Z',event:n>=6?{kind:'assistant_text',text:'HCG_OLDER_AFTER_FAILURES',turn_id:'older-real'}:{kind:'state_change',data:{change:'resource_tick'}}}],
+    gaps:Array.from({length:100},(_,i)=>gap('actual-failure-'+i,'persist_error',i+1,undefined))});
+  }
+
   let gaps=session==='n0'?(mode==='nonadjacent'?[gap('near','agent_capacity',0,2),gap('far','agent_capacity',10,12)]:mixed):[];
   if(mode==='grow')gaps=[gap('cap-a','agent_capacity',0,u.searchParams.has('before')?3:2)];
   const seq=u.searchParams.has('before')?10:20;
@@ -40,8 +51,8 @@ const notices=frame=>frame.evaluate(()=>[...document.querySelectorAll('#timeline
  const opts={headless:true};if(engine===webkit&&process.env.PW_WEBKIT_EXECUTABLE)opts.executablePath=process.env.PW_WEBKIT_EXECUTABLE;
  const browser=await engine.launch(opts);let passed=0;
  try{
-  for(const name of ['classification','dedup','kind-barrier','nonadjacent','grow','bounded','neighbors']){
-   if(only&&only!==name)continue;mode=name==='kind-barrier'?'classification':name;const context=await browser.newContext();const page=await context.newPage();
+  for(const name of ['classification','dedup','kind-barrier','nonadjacent','grow','bounded','paging-failures','neighbors']){
+   if(only&&only!==name)continue;mode=name==='kind-barrier'?'classification':name;historyRequests=0;const context=await browser.newContext();const page=await context.newPage();
    try{
     await page.goto(origin+(name==='neighbors'?'/parent':'/view/n0'));
     const frame=name==='neighbors'?page.frame({name:'n0'}):page;
@@ -63,6 +74,15 @@ const notices=frame=>frame.evaluate(()=>[...document.querySelectorAll('#timeline
      // First page includes the existing cap-a ID; the next page expands it.
      await frame.evaluate(()=>loadSessionHistory(15));const rows=await notices(frame);
      assert.equal(rows.filter(r=>r.reason==='agent_capacity').length,1,'HCG_RANGE_UPDATE_NO_NEW_CARD');assert(rows.some(r=>r.reason==='agent_capacity'&&r.first==='1'&&r.last==='2'),'HCG_RANGE_UPDATE_PRESENT');
+    }
+    if(name==='paging-failures'){
+     await frame.waitForFunction(()=>!historyLoading&&historyBefore===500);
+     await frame.locator('#timeline').evaluate(n=>{n.style.scrollBehavior='auto';n.scrollTop=0;});
+     const b=await frame.locator('#timeline').boundingBox();await frame.mouse.move(b.x+b.width/2,b.y+5);await frame.mouse.wheel(0,-300);
+     const loaded=await frame.getByText('HCG_OLDER_AFTER_FAILURES').waitFor({timeout:4000}).then(()=>true,()=>false);
+     assert(loaded,'HCG_REAL_FAILURE_CARDS_DO_NOT_BLOCK_MANUAL_PAGING');
+     assert.equal(historyRequests,6,'HCG_MANUAL_GESTURE_ONE_MORE_PAGE');
+     assert.equal((await notices(frame)).filter(n=>n.reason==='persist_error').length,100,'HCG_DISTINCT_FAILURES_NOT_SWALLOWED');
     }
     if(name==='bounded'){
      const result=await frame.evaluate(()=>{

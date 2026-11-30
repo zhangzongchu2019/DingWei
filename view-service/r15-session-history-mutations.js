@@ -8,7 +8,7 @@ const path = require('path');
 const root = __dirname;
 const source = fs.readFileSync(path.join(root, 'renderer-canary-sse.html'), 'utf8');
 const cases = [
-  {name:'drop_short_page_gesture_escape',from:'if (!gesture || timeline.scrollHeight > timeline.clientHeight + 1) return;',to:'return; /* mutant: no escape for a short page */',expected:'upward gesture on a short or empty history page must load older records'},
+  {name:'drop_short_page_gesture_escape',from:'if (!gesture) return;',to:'return; /* mutant: no escape for a short page */',expected:'upward gesture on a short or empty history page must load older records'},
   {name:'drop_retry_gesture_latch',from:'if(before)historyRetryNeedsGesture=true;',to:'/* mutant: remove gesture latch */',expected:'history failure must not retry without another gesture'},
   {name:'drop_top_sentinel_observation',from:'if (first) historyObserver.observe(first);',to:'/* mutant: omit top sentinel observation */',expected:'automatic top sentinel must request older history'},
   {

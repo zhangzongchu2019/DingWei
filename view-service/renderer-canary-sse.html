@@ -5949,12 +5949,13 @@
     let historyNearTop = false;
     const requestOlderNearTop = (gesture = false) => {
       if (historyRetryNeedsGesture && !gesture) return;
-      if (historyObserver && !historyNearTop && timeline.firstElementChild) return;
+      if (historyObserver && !historyNearTop && timeline.firstElementChild && !gesture) return;
       if (!historyHasOlder || !historyBefore || historyBootstrapPending || historyLoading || timeline.scrollTop > 160) return;
       if (timelineAtBottom) {
-        // A folded/control-only page can fit without a scrollbar. An upward gesture
-        // still requests history, while an idle page must not drain the whole archive.
-        if (!gesture || timeline.scrollHeight > timeline.clientHeight + 1) return;
+        // Explicit upward input at the checked top boundary also works after gap
+        // cards grow a formerly short page; cached follow/observer state can lag.
+        // An idle page still cannot drain the archive.
+        if (!gesture) return;
         finishTimelineReplay(false);timelineAtBottom=false;
         if(followScrollFrame!==null){cancelAnimationFrame(followScrollFrame);followScrollFrame=null;}
       }
