@@ -1,0 +1,21 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestHIO",
+    "-count=1",
+    "-v",
+    "-timeout=90s"
+  ],
+  "uid": 1001,
+  "start": "2026-11-28T06:51:12.403554+00:00",
+  "source": "eeaffb4140c82c441e87f82bbe5d47888d9da65c",
+  "dirty": true,
+  "input_diff_sha256": "49ec85a3edc7a498ca7b2730f1d5dd7faa1c0c223602bb0fb5ae1f04de90ceb3",
+  "environment": "allowlist; explicit WP/HOME; no SH/DINGWEI/DW or production credentials",
+  "short_tmpdir": "/tmp/hi2.f5onjh6n",
+  "rc": 1,
+  "end": "2026-11-28T06:51:28.058063+00:00"
+}

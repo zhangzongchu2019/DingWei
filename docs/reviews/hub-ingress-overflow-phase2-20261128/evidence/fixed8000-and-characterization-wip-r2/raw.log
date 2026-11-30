@@ -1,0 +1,50 @@
+=== RUN   TestHIO4096EventsBusinessAndACKStayConnected
+2026/11/28 07:30:16 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/28 07:30:16 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/28 07:30:16 session handshake timing key_id=u_zzc session=opus50ts total=2ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/28 07:30:16 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_reconnected released=0
+2026/11/28 07:30:16 session handshake timing key_id=u_zzc session=lanesink total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    session_ingress_lanes_test.go:79: HIO-S001 events=4096 business=3 ACK_generation=1 canonical_unique_ordered=4096 queue_limit=2048 offered_rate=8000 measured_write_rate=7997.5 send_elapsed=512.159028ms elapsed=570.491399ms
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[0,0,0,0,0],"types":{}},"ingress_sources":[{"authenticated_session":"lanesink","items":0}],"last_worker_type":"unknown","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":4,"authenticated_source":"hub"}],"outbound_types":{"other":[1,1,0],"outbound":[3,3,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":0,"queue_peak_items":0,"reader_age_ms":"unknown","reader_frame_bytes":0,"reader_frame_type":"unknown","reason":"reader_eof","session":"lanesink","utc":"2026-11-28T07:30:17.195617696Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":194,"write_budget_ms":20000,"write_bytes":198}
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[4101,4101,0,0,1740513],"types":{"capabilities":[1,1,0,0,216],"delivery_ack":[1,1,0,0,286],"outbound":[3,3,0,0,321],"session_event":[4096,4096,0,0,1739690]}},"ingress_sources":[{"authenticated_session":"opus50ts","items":4101}],"last_worker_type":"session_event","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":3,"authenticated_source":"hub"}],"outbound_types":{"other":[2,2,0],"receipt":[1,1,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":82025,"queue_peak_items":193,"reader_age_ms":58,"reader_frame_bytes":425,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-28T07:30:17.195673841Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":381,"write_budget_ms":5000,"write_bytes":258}
+2026/11/28 07:30:17 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=0
+--- PASS: TestHIO4096EventsBusinessAndACKStayConnected (0.80s)
+=== RUN   TestHIOUnpaced4096Characterization
+2026/11/28 07:30:17 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/28 07:30:17 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/28 07:30:17 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/28 07:30:17 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_reconnected released=0
+2026/11/28 07:30:17 session handshake timing key_id=u_zzc session=unpacedsink total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/28 07:30:17 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=0
+    session_ingress_replay_test.go:124: HIO_UNPACED {"ACK_confirmed":1,"ACK_written":true,"business_observed":3,"business_written":3,"drained":false,"elapsed_ms":94.707,"forced_close_after_observation":false,"measured_write_rate":43037.68967599948,"mode":"unpaced_4096_with_ACK","self_disconnected":true,"sent_events":4076,"session_end":{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":263,"bytes":764575,"items":1799,"queued":1536,"reading":0,"saturated":false,"totals":[4066,2018,249,0,1725710],"types":{"capabilities":[1,1,0,0,216],"delivery_ack":[1,1,0,0,286],"outbound":[3,3,0,0,393],"session_event":[4061,2013,249,0,1724815]}},"ingress_overflow_snapshot":{"active":512,"bytes":870400,"items":2048,"queued":1536,"reading":0,"saturated":false,"totals":[4066,2018,0,0,1725710],"types":{"capabilities":[1,1,0,0,216],"delivery_ack":[1,1,0,0,286],"outbound":[3,3,0,0,393],"session_event":[4061,2013,0,0,1724815]}},"ingress_sources":[{"authenticated_session":"opus50ts","items":4066}],"last_worker_type":"session_event","limit":"connection_items","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":3,"authenticated_source":"hub"}],"outbound_types":{"other":[2,2,0],"receipt":[1,1,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":764575,"queue_items":1799,"queue_peak_bytes":870400,"queue_peak_items":2048,"reader_age_ms":0,"reader_frame_bytes":425,"reader_frame_type":"text","reason":"business_queue_overflow","session":"opus50ts","utc":"2026-11-28T07:30:17.522851363Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":32,"write_budget_ms":5000,"write_bytes":258},"write_failed":true}
+--- PASS: TestHIOUnpaced4096Characterization (0.34s)
+=== RUN   TestHIOReconnectBacklogCharacterization
+=== RUN   TestHIOReconnectBacklogCharacterization/backlog_1000
+2026/11/28 07:30:17 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/28 07:30:17 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/28 07:30:17 session handshake timing key_id=u_zzc session=replaysink total=2ms register=0s accept=0s conn_seq=0s onboard=1ms register_lock=0s
+2026/11/28 07:30:17 session handshake timing key_id=u_zzc session=opus50ts total=2ms register=0s accept=0s conn_seq=0s onboard=1ms register_lock=0s
+2026/11/28 07:30:17 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+--- FAIL: TestHIOReconnectBacklogCharacterization (0.23s)
+    --- FAIL: TestHIOReconnectBacklogCharacterization/backlog_1000 (0.23s)
+panic: runtime error: invalid memory address or nil pointer dereference [recovered]
+	panic: runtime error: invalid memory address or nil pointer dereference
+[signal SIGSEGV: segmentation violation code=0x1 addr=0x0 pc=0x122976d]
+
+goroutine 3227 [running]:
+testing.tRunner.func1.2({0x17bfee0, 0x28a52e0})
+	/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/testing/testing.go:1631 +0x24a
+testing.tRunner.func1()
+	/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/testing/testing.go:1634 +0x377
+panic({0x17bfee0?, 0x28a52e0?})
+	/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/runtime/panic.go:770 +0x132
+github.com/zhangzongchu2019/dingwei/internal/m8.hioObserve(0x0, 0xc00078e540, 0xb2d05e00)
+	/tmp/wt-coder-hub-ingress-overflow-20261128/internal/m8/session_ingress_replay_test.go:37 +0x8d
+github.com/zhangzongchu2019/dingwei/internal/m8.TestHIOReconnectBacklogCharacterization.func1(0xc00017f040)
+	/tmp/wt-coder-hub-ingress-overflow-20261128/internal/m8/session_ingress_replay_test.go:202 +0x767
+testing.tRunner(0xc00017f040, 0xc000faaaa0)
+	/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/testing/testing.go:1689 +0xfb
+created by testing.(*T).Run in goroutine 3226
+	/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/testing/testing.go:1742 +0x390
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	1.387s
+FAIL

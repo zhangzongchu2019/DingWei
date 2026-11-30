@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict"
+  ],
+  "uid": 1001,
+  "start": "2026-11-28T07:02:55.507780+00:00",
+  "source": "eeaffb4140c82c441e87f82bbe5d47888d9da65c",
+  "dirty": true,
+  "input_diff_sha256": "c00058bbf95c64d1f12df9cbdd99a68abbb12d2c3e600f53628ed24911c9fd92",
+  "environment": "allowlist; explicit WP/HOME; no SH/DINGWEI/DW or production credentials",
+  "short_tmpdir": "/tmp/hi2.nigim0c_",
+  "rc": 0,
+  "end": "2026-11-28T07:02:56.070988+00:00"
+}

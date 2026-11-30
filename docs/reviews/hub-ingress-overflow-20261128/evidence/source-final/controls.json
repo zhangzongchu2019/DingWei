@@ -1,0 +1,29 @@
+{
+  "mode": "controls",
+  "command": [
+    "go",
+    "test",
+    "-tags=ingress_overflow_probe",
+    "./internal/m8",
+    "-count=1",
+    "-v",
+    "-timeout=90s",
+    "-run",
+    "^TestSessionIngress(QueueBudgetAndRelease|OverflowClosesWithoutBlockingOrAck)$"
+  ],
+  "cwd": "/tmp/wt-coder-hub-ingress-overflow-20261128",
+  "uid": 1001,
+  "start": "2026-11-28T06:19:46.060011+00:00",
+  "source": "894053a7deaed4d29c3a49927cefc6193334927c",
+  "dirty": false,
+  "isolation": {
+    "HOME": "/tmp/hio-home-8_0yw0kh",
+    "WP_DB_PATH": "/tmp/hio-home-8_0yw0kh/main.db",
+    "WP_ADDR": "127.0.0.1:0",
+    "WP_INTERNAL_ADDR": "127.0.0.1:0"
+  },
+  "environment_policy": "allowlist; no SH_/DINGWEI_/DW_/production credentials",
+  "probe_sha256": "d56ec0ad40aee10099f2e66f073417cefa556867aea4f3be8dddb37c2b70b9c9",
+  "rc": 0,
+  "end": "2026-11-28T06:19:48.048368+00:00"
+}

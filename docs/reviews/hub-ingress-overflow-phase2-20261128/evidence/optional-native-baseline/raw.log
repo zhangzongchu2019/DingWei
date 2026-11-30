@@ -1,0 +1,80 @@
+=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect
+=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected
+2026/11/28 07:30:40 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/28 07:30:40 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/28 07:30:40 session handshake timing key_id=u_zzc session=opus50ts total=2ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/28 07:30:40 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_reconnected released=0
+{"conn_seq":1,"event":"session_end","last_worker_type":"session_event","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":997,"queue_peak_items":1,"reader_age_ms":297,"reader_frame_bytes":708,"reader_frame_type":"text","reason":"peer_normal","session":"opus50ts","utc":"2026-11-28T07:30:41.266394248Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":464,"write_budget_ms":5000,"write_bytes":263}
+2026/11/28 07:30:41 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=0
+2026/11/28 07:30:41 session handshake timing key_id=u_zzc session=opus50ts total=2ms register=2ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/28 07:30:41 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=2 reason=session_reconnected released=0
+2026/11/28 07:30:41 [reply-origin] lookup session=opus50ts delivery_id=dw-dlv-r40-R1 cost=48.965µs err=<nil> found=true
+    delivery_ack_real_cli_e2e_linux_test.go:499: 判据7真实CLI断连确认边界通过 claude drop_injected
+{"conn_seq":2,"event":"session_end","last_worker_type":"delivery_ack","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":997,"queue_peak_items":2,"reader_age_ms":1,"reader_frame_bytes":427,"reader_frame_type":"text","reason":"peer_normal","session":"opus50ts","utc":"2026-11-28T07:30:41.45345826Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":1,"write_budget_ms":5000,"write_bytes":266}
+2026/11/28 07:30:41 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=2 reason=session_disconnected released=0
+2026/11/28 07:30:41 session delivery drain skipped decision=stale_or_offline_client key_id=u_zzc session=opus50ts conn_seq=1 client_present=false
+=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm
+2026/11/28 07:30:42 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/28 07:30:42 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/28 07:30:42 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/28 07:30:42 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_reconnected released=0
+{"conn_seq":1,"event":"session_end","last_worker_type":"delivery_ack","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":997,"queue_peak_items":1,"reader_age_ms":8,"reader_frame_bytes":397,"reader_frame_type":"text","reason":"peer_normal","session":"opus50ts","utc":"2026-11-28T07:30:43.023790308Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":7,"write_budget_ms":5000,"write_bytes":265}
+2026/11/28 07:30:43 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=0
+2026/11/28 07:30:43 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/28 07:30:43 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=2 reason=session_reconnected released=0
+2026/11/28 07:30:43 amr decision=incomplete reason=empty
+2026/11/28 07:30:43 restart window signal event=amr_failure within_restart_window=true hub_uptime_seconds=0 restart_window_seconds=60
+    delivery_ack_real_cli_e2e_linux_test.go:499: 判据7真实CLI断连确认边界通过 claude drop_injected_confirm
+{"conn_seq":2,"event":"session_end","last_worker_type":"delivery_ack","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":997,"queue_peak_items":2,"reader_age_ms":2,"reader_frame_bytes":427,"reader_frame_type":"text","reason":"peer_normal","session":"opus50ts","utc":"2026-11-28T07:30:43.200633829Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":2,"write_budget_ms":5000,"write_bytes":266}
+2026/11/28 07:30:43 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=2 reason=session_disconnected released=0
+2026/11/28 07:30:43 session delivery drain skipped decision=stale_or_offline_client key_id=u_zzc session=opus50ts conn_seq=1 client_present=false
+=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected
+2026/11/28 07:30:43 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/28 07:30:43 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/28 07:30:44 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/28 07:30:44 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_reconnected released=0
+{"conn_seq":1,"event":"session_end","last_worker_type":"session_event","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":997,"queue_peak_items":1,"reader_age_ms":10,"reader_frame_bytes":698,"reader_frame_type":"text","reason":"peer_normal","session":"opus50ts","utc":"2026-11-28T07:30:44.397243492Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":183,"write_budget_ms":5000,"write_bytes":263}
+2026/11/28 07:30:44 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=0
+2026/11/28 07:30:45 session delivery drain skipped decision=stale_or_offline_client key_id=u_zzc session=opus50ts conn_seq=1 client_present=false
+    delivery_ack_real_cli_e2e_linux_test.go:487: condition not met before timeout (25s): 判据7：断线期间真实回合终态落本地
+=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm
+2026/11/28 07:31:10 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/28 07:31:10 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/28 07:31:10 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/28 07:31:10 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_reconnected released=0
+{"conn_seq":1,"event":"session_end","last_worker_type":"delivery_ack","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":1095,"queue_peak_items":2,"reader_age_ms":9,"reader_frame_bytes":401,"reader_frame_type":"text","reason":"peer_normal","session":"opus50ts","utc":"2026-11-28T07:31:10.624605501Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":9,"write_budget_ms":5000,"write_bytes":265}
+2026/11/28 07:31:10 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=0
+2026/11/28 07:31:11 session delivery drain skipped decision=stale_or_offline_client key_id=u_zzc session=opus50ts conn_seq=1 client_present=false
+    delivery_ack_real_cli_e2e_linux_test.go:487: condition not met before timeout (25s): 判据7：断线期间真实回合终态落本地
+--- FAIL: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect (55.87s)
+    --- PASS: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected (1.65s)
+    --- PASS: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm (1.74s)
+    --- FAIL: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected (26.29s)
+    --- FAIL: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm (26.18s)
+=== RUN   TestDeliveryACKActualCLICancelAtomicBoundary
+=== RUN   TestDeliveryACKActualCLICancelAtomicBoundary/claude
+2026/11/28 07:31:36 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/28 07:31:36 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/28 07:31:36 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/28 07:31:36 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_reconnected released=0
+2026/11/28 07:31:37 [reply-origin] R1 跳过 reason=system_notification session=opus50ts delivery_id=dw-dlv-r40-DISPATCH
+    delivery_ack_real_cli_e2e_linux_test.go:633: 判据10两向原子边界真实Hub/helper/CLI通过 claude
+{"conn_seq":1,"event":"session_end","last_worker_type":"delivery_ack","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":997,"queue_peak_items":1,"reader_age_ms":2,"reader_frame_bytes":433,"reader_frame_type":"text","reason":"peer_normal","session":"opus50ts","utc":"2026-11-28T07:31:37.296222593Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":1,"write_budget_ms":5000,"write_bytes":272}
+2026/11/28 07:31:37 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=0
+2026/11/28 07:31:37 session delivery drain skipped decision=stale_or_offline_client key_id=u_zzc session=opus50ts conn_seq=1 client_present=false
+2026/11/28 07:31:37 session delivery drain skipped decision=stale_or_offline_client key_id=u_zzc session=opus50ts conn_seq=1 client_present=false
+=== RUN   TestDeliveryACKActualCLICancelAtomicBoundary/codex
+2026/11/28 07:31:37 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/28 07:31:37 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/28 07:31:38 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/28 07:31:38 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_reconnected released=0
+2026/11/28 07:31:38 [reply-origin] R1 跳过 reason=system_notification session=opus50ts delivery_id=dw-dlv-r40-DISPATCH
+    delivery_ack_real_cli_e2e_linux_test.go:629: condition not met before timeout (25s): 判据10：原回合完成且未回退queued/cancelled
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":1224,"queue_peak_items":1,"reader_age_ms":4334,"reader_frame_bytes":444,"reader_frame_type":"text","reason":"peer_normal","session":"opus50ts","utc":"2026-11-28T07:32:03.619118457Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":22859,"write_budget_ms":20000,"write_bytes":322}
+2026/11/28 07:32:03 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=0
+--- FAIL: TestDeliveryACKActualCLICancelAtomicBoundary (27.98s)
+    --- PASS: TestDeliveryACKActualCLICancelAtomicBoundary/claude (1.63s)
+    --- FAIL: TestDeliveryACKActualCLICancelAtomicBoundary/codex (26.35s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	83.860s
+FAIL

@@ -1,0 +1,3 @@
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         1.3T  992G  230G  82% /
+/dev/vdb        1.3T  992G  230G  82% /data/ai-dev-data

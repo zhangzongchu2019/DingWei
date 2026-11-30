@@ -1,0 +1,21 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestHIO(4096Events|Unpaced4096|ReconnectBacklog)",
+    "-count=1",
+    "-v",
+    "-timeout=3m"
+  ],
+  "uid": 1001,
+  "start": "2026-11-28T07:30:02.991077+00:00",
+  "source": "db9df18e505f22b697eee66f872b0de6303f9776",
+  "dirty": true,
+  "input_diff_sha256": "51ea745569a8a8b4743f5b668b875f0313f711a0b165118a68c272387c10e4e3",
+  "environment": "allowlist; explicit WP/HOME; no inherited SH/DINGWEI/DW or production credentials; explicit synthetic DW Python test paths",
+  "short_tmpdir": "/tmp/hi2.2bsho1d7",
+  "rc": 1,
+  "end": "2026-11-28T07:30:17.828812+00:00"
+}

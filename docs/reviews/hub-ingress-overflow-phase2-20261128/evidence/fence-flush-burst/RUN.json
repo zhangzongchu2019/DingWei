@@ -1,0 +1,21 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestHIO4096",
+    "-count=10",
+    "-v",
+    "-timeout=2m"
+  ],
+  "uid": 1001,
+  "start": "2026-11-28T07:17:59.818001+00:00",
+  "source": "f779b2fcde1f72562326255f93f382034da218a7",
+  "dirty": true,
+  "input_diff_sha256": "e7c2a3509af8cf9f5095168f1c6b7297926b1842d0f53a8ece4fe86082f37d3b",
+  "environment": "allowlist; explicit WP/HOME; no inherited SH/DINGWEI/DW or production credentials; explicit synthetic DW Python test paths",
+  "short_tmpdir": "/tmp/hi2.gtc8su8f",
+  "rc": 1,
+  "end": "2026-11-28T07:18:16.626226+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestHIO4096",
+    "-count=5",
+    "-v",
+    "-timeout=2m",
+    "-cpuprofile=/tmp/hio-burst-cpu.pprof"
+  ],
+  "uid": 1001,
+  "start": "2026-11-28T07:17:19.320962+00:00",
+  "source": "f779b2fcde1f72562326255f93f382034da218a7",
+  "dirty": true,
+  "input_diff_sha256": "831e94021a2c347eb46079069ade580618e8657371452c893bdf9b656d9309bf",
+  "environment": "allowlist; explicit WP/HOME; no inherited SH/DINGWEI/DW or production credentials; explicit synthetic DW Python test paths",
+  "short_tmpdir": "/tmp/hi2.0vx9r6vx",
+  "rc": 1,
+  "end": "2026-11-28T07:17:37.108525+00:00"
+}

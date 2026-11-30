@@ -1,0 +1,24 @@
+{
+  "mode": "strict",
+  "command": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict"
+  ],
+  "cwd": "/tmp/wt-coder-hub-ingress-overflow-20261128",
+  "uid": 1001,
+  "start": "2026-11-28T06:18:25.457780+00:00",
+  "source": "883fa85f38045a6f2fcf0c2c23f8ffec8bb69505",
+  "dirty": true,
+  "isolation": {
+    "HOME": "/tmp/hio-home-cbaemqpx",
+    "WP_DB_PATH": "/tmp/hio-home-cbaemqpx/main.db",
+    "WP_ADDR": "127.0.0.1:0",
+    "WP_INTERNAL_ADDR": "127.0.0.1:0"
+  },
+  "environment_policy": "allowlist; no SH_/DINGWEI_/DW_/production credentials",
+  "probe_sha256": "72959d33711b858165fa7c78a9bdf85d6919b18aea75361864b9beb9d1b8a503",
+  "rc": 0,
+  "end": "2026-11-28T06:18:26.165733+00:00"
+}

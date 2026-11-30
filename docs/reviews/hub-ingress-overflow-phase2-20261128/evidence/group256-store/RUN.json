@@ -1,0 +1,21 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-run",
+    "^TestSessionHistory",
+    "-count=1",
+    "-v",
+    "-timeout=3m"
+  ],
+  "uid": 1001,
+  "start": "2026-11-28T07:20:01.357707+00:00",
+  "source": "f779b2fcde1f72562326255f93f382034da218a7",
+  "dirty": true,
+  "input_diff_sha256": "72f97edd1fde1d2517711b35b7b5915dcb5a2b907303532076816cb24823674a",
+  "environment": "allowlist; explicit WP/HOME; no inherited SH/DINGWEI/DW or production credentials; explicit synthetic DW Python test paths",
+  "short_tmpdir": "/tmp/hi2.mped3sgt",
+  "rc": 0,
+  "end": "2026-11-28T07:20:07.050211+00:00"
+}

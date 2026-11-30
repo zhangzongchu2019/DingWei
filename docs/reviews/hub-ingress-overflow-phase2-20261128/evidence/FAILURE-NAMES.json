@@ -1,0 +1,398 @@
+[
+  {
+    "run": "baseline8000-final",
+    "source": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.52s)"
+  },
+  {
+    "run": "burst-fairness",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.32s)"
+  },
+  {
+    "run": "burst-fairness",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.32s)"
+  },
+  {
+    "run": "canonical-db9",
+    "source": "db9df18e505f22b697eee66f872b0de6303f9776",
+    "rc": 1,
+    "name_or_failure": "ERROR: test_real_blocked_stdin_killed_before_buffered_close_and_next_dispatch (test_dispatch_lifecycle.AdmissionDeadlineTest.test_real_blocked_stdin_killed_before_buffered_close_and_next_dispatch)"
+  },
+  {
+    "run": "chunk16-burst",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.33s)"
+  },
+  {
+    "run": "cmd-pg-f779",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestExternalRealMCPHelperHubNativeQueryRoundTrip (0.00s)"
+  },
+  {
+    "run": "fence-flush-burst",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.33s)"
+  },
+  {
+    "run": "fence-flush-burst",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.34s)"
+  },
+  {
+    "run": "fence-flush-burst",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.33s)"
+  },
+  {
+    "run": "fence-flush-burst",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.34s)"
+  },
+  {
+    "run": "fence-flush-burst",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.33s)"
+  },
+  {
+    "run": "fence-flush-burst",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.32s)"
+  },
+  {
+    "run": "fence-flush-burst",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.36s)"
+  },
+  {
+    "run": "fence-flush-burst",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.34s)"
+  },
+  {
+    "run": "fixed8000-and-characterization-wip",
+    "source": "db9df18e505f22b697eee66f872b0de6303f9776",
+    "rc": 1,
+    "name_or_failure": "FAIL\tgithub.com/zhangzongchu2019/dingwei/internal/m8 [build failed]"
+  },
+  {
+    "run": "fixed8000-and-characterization-wip-r2",
+    "source": "db9df18e505f22b697eee66f872b0de6303f9776",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIOReconnectBacklogCharacterization (0.23s)"
+  },
+  {
+    "run": "fixed8000-and-characterization-wip-r2",
+    "source": "db9df18e505f22b697eee66f872b0de6303f9776",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIOReconnectBacklogCharacterization/backlog_1000 (0.23s)"
+  },
+  {
+    "run": "focused-512",
+    "source": "eeaffb4140c82c441e87f82bbe5d47888d9da65c",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.32s)"
+  },
+  {
+    "run": "focused-atomic",
+    "source": "eeaffb4140c82c441e87f82bbe5d47888d9da65c",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.31s)"
+  },
+  {
+    "run": "focused-callbacks",
+    "source": "eeaffb4140c82c441e87f82bbe5d47888d9da65c",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIOReplacementCancelsOldHistoryAndCallbacks (0.22s)"
+  },
+  {
+    "run": "focused-first",
+    "source": "eeaffb4140c82c441e87f82bbe5d47888d9da65c",
+    "rc": 1,
+    "name_or_failure": "FAIL\tgithub.com/zhangzongchu2019/dingwei/internal/m8 [build failed]"
+  },
+  {
+    "run": "focused-independent",
+    "source": "eeaffb4140c82c441e87f82bbe5d47888d9da65c",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.29s)"
+  },
+  {
+    "run": "focused-load",
+    "source": "eeaffb4140c82c441e87f82bbe5d47888d9da65c",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIOForgedFromNeverBecomesDiagnosticSource (1.21s)"
+  },
+  {
+    "run": "focused-prepared",
+    "source": "eeaffb4140c82c441e87f82bbe5d47888d9da65c",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.34s)"
+  },
+  {
+    "run": "focused-repeat",
+    "source": "eeaffb4140c82c441e87f82bbe5d47888d9da65c",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.35s)"
+  },
+  {
+    "run": "focused-reuse",
+    "source": "eeaffb4140c82c441e87f82bbe5d47888d9da65c",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.34s)"
+  },
+  {
+    "run": "focused-second",
+    "source": "eeaffb4140c82c441e87f82bbe5d47888d9da65c",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.32s)"
+  },
+  {
+    "run": "focused-second",
+    "source": "eeaffb4140c82c441e87f82bbe5d47888d9da65c",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIOACKWaitsForCanonicalAndLedgerCommit (0.36s)"
+  },
+  {
+    "run": "focused-second",
+    "source": "eeaffb4140c82c441e87f82bbe5d47888d9da65c",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIOEventBatchFailureKeepsBusinessAndGap (0.23s)"
+  },
+  {
+    "run": "group-reply-baseline-diagnostic",
+    "source": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestGroupReplyMCP (0.75s)"
+  },
+  {
+    "run": "group-reply-diagnostic",
+    "source": "dcce6c08283b686e62e5e41e828e8f93f95dd57a",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestGroupReplyMCP (0.68s)"
+  },
+  {
+    "run": "group256-burst",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.29s)"
+  },
+  {
+    "run": "group256-burst",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.33s)"
+  },
+  {
+    "run": "group256-burst",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.35s)"
+  },
+  {
+    "run": "group256-burst",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.33s)"
+  },
+  {
+    "run": "json-group-burst",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.30s)"
+  },
+  {
+    "run": "json-group-burst",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.32s)"
+  },
+  {
+    "run": "json-group-burst",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.31s)"
+  },
+  {
+    "run": "json-group-burst",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.29s)"
+  },
+  {
+    "run": "json-group-burst",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.31s)"
+  },
+  {
+    "run": "jsonb-burst",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "FAIL\tgithub.com/zhangzongchu2019/dingwei/internal/m8 [build failed]"
+  },
+  {
+    "run": "jsonb-burst-r2",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.30s)"
+  },
+  {
+    "run": "m8-count3-f779",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.36s)"
+  },
+  {
+    "run": "m8-count3-f779",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.34s)"
+  },
+  {
+    "run": "m8-count3-f779",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096EventsBusinessAndACKStayConnected (0.37s)"
+  },
+  {
+    "run": "m8-count3-final",
+    "source": "dcce6c08283b686e62e5e41e828e8f93f95dd57a",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestGroupReplyMCP (0.63s)"
+  },
+  {
+    "run": "m8-count3-final",
+    "source": "dcce6c08283b686e62e5e41e828e8f93f95dd57a",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestGroupReplyMCP (0.66s)"
+  },
+  {
+    "run": "m8-count3-final",
+    "source": "dcce6c08283b686e62e5e41e828e8f93f95dd57a",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestGroupReplyMCP (0.62s)"
+  },
+  {
+    "run": "optional-native-baseline",
+    "source": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect (55.87s)"
+  },
+  {
+    "run": "optional-native-baseline",
+    "source": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected (26.29s)"
+  },
+  {
+    "run": "optional-native-baseline",
+    "source": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm (26.18s)"
+  },
+  {
+    "run": "optional-native-baseline",
+    "source": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestDeliveryACKActualCLICancelAtomicBoundary (27.98s)"
+  },
+  {
+    "run": "optional-native-baseline",
+    "source": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestDeliveryACKActualCLICancelAtomicBoundary/codex (26.35s)"
+  },
+  {
+    "run": "original-baseline-paced5000",
+    "source": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestHIO4096Paced5000EventsBusinessAndACKStayConnected (1.74s)"
+  },
+  {
+    "run": "real-ledger-db9",
+    "source": "db9df18e505f22b697eee66f872b0de6303f9776",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal (47.94s)"
+  },
+  {
+    "run": "real-ledger-db9",
+    "source": "db9df18e505f22b697eee66f872b0de6303f9776",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude (16.11s)"
+  },
+  {
+    "run": "real-ledger-db9",
+    "source": "db9df18e505f22b697eee66f872b0de6303f9776",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex (15.93s)"
+  },
+  {
+    "run": "real-ledger-db9",
+    "source": "db9df18e505f22b697eee66f872b0de6303f9776",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit (15.90s)"
+  },
+  {
+    "run": "real-ledger-db9",
+    "source": "db9df18e505f22b697eee66f872b0de6303f9776",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect (30.32s)"
+  },
+  {
+    "run": "real-ledger-db9",
+    "source": "db9df18e505f22b697eee66f872b0de6303f9776",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm (26.10s)"
+  },
+  {
+    "run": "real-ledger-db9",
+    "source": "db9df18e505f22b697eee66f872b0de6303f9776",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestDeliveryACKActualCLICancelAtomicBoundary (27.38s)"
+  },
+  {
+    "run": "real-ledger-db9",
+    "source": "db9df18e505f22b697eee66f872b0de6303f9776",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestDeliveryACKActualCLICancelAtomicBoundary/codex (25.91s)"
+  },
+  {
+    "run": "real-ledger-db9",
+    "source": "db9df18e505f22b697eee66f872b0de6303f9776",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance (32.21s)"
+  },
+  {
+    "run": "real-ledger-db9",
+    "source": "db9df18e505f22b697eee66f872b0de6303f9776",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude (16.10s)"
+  },
+  {
+    "run": "real-ledger-db9",
+    "source": "db9df18e505f22b697eee66f872b0de6303f9776",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex (16.11s)"
+  },
+  {
+    "run": "real-ledger-db9",
+    "source": "db9df18e505f22b697eee66f872b0de6303f9776",
+    "rc": 1,
+    "name_or_failure": "--- FAIL: TestDeliveryACKActualCLILateWireTerminal (15.94s)"
+  }
+]

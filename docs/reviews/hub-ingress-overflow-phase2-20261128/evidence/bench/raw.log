@@ -1,0 +1,7 @@
+goos: linux
+goarch: amd64
+pkg: github.com/zhangzongchu2019/dingwei/internal/store
+cpu: AMD EPYC 9754 128-Core Processor
+BenchmarkHistoryBatchIngress-16    	    1659	   1427985 ns/op
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/store	2.717s

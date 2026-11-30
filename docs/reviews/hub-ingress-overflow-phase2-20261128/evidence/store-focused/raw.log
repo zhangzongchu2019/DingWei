@@ -1,0 +1,46 @@
+=== RUN   TestSessionHistoryExplicitBatchCommitsTogetherInOrder
+--- PASS: TestSessionHistoryExplicitBatchCommitsTogetherInOrder (0.03s)
+=== RUN   TestSessionHistoryExplicitBatchIsolatesDuplicateAndRetainsGap
+--- PASS: TestSessionHistoryExplicitBatchIsolatesDuplicateAndRetainsGap (0.02s)
+=== RUN   TestSessionHistoryExplicitBatchCancellationDoesNotCommit
+--- PASS: TestSessionHistoryExplicitBatchCancellationDoesNotCommit (0.03s)
+=== RUN   TestSessionHistoryConcurrentAppendGroupCommitAssignsCursors
+--- PASS: TestSessionHistoryConcurrentAppendGroupCommitAssignsCursors (0.02s)
+=== RUN   TestSessionHistoryGroupCommitFallbackIsolatesDuplicateEvent
+--- PASS: TestSessionHistoryGroupCommitFallbackIsolatesDuplicateEvent (0.02s)
+=== RUN   TestSessionHistoryPersistsStableCursorAndOwnerScopedPage
+--- PASS: TestSessionHistoryPersistsStableCursorAndOwnerScopedPage (0.02s)
+=== RUN   TestSessionHistoryMigrationLedgerIsSeparateFromPrimaryStore
+--- PASS: TestSessionHistoryMigrationLedgerIsSeparateFromPrimaryStore (0.19s)
+=== RUN   TestSessionHistoryDisabledDoesNotWriteAndReturnsSentinel
+--- PASS: TestSessionHistoryDisabledDoesNotWriteAndReturnsSentinel (0.02s)
+=== RUN   TestSessionHistoryOversizeRecordsGapWithoutTruncating
+--- PASS: TestSessionHistoryOversizeRecordsGapWithoutTruncating (0.05s)
+=== RUN   TestSessionHistoryExactRecordByteBoundary
+--- PASS: TestSessionHistoryExactRecordByteBoundary (0.03s)
+=== RUN   TestSessionHistoryAgentQuotaEvictsOldestBeforeNewRow
+--- PASS: TestSessionHistoryAgentQuotaEvictsOldestBeforeNewRow (0.02s)
+=== RUN   TestSessionHistoryGlobalQuotaEvictsOldestAcrossAgents
+--- PASS: TestSessionHistoryGlobalQuotaEvictsOldestAcrossAgents (0.11s)
+=== RUN   TestSessionHistoryRetentionBoundaryUsesVirtualTime
+--- PASS: TestSessionHistoryRetentionBoundaryUsesVirtualTime (0.02s)
+=== RUN   TestSessionHistoryDisabledPausesTTLCleanupUntilReenabled
+--- PASS: TestSessionHistoryDisabledPausesTTLCleanupUntilReenabled (0.02s)
+=== RUN   TestSessionHistoryOffIntervalBecomesGapOnReenable
+--- PASS: TestSessionHistoryOffIntervalBecomesGapOnReenable (0.02s)
+=== RUN   TestSessionHistoryStartupDoesNotInferGapWhenDisableWriteFailed
+--- PASS: TestSessionHistoryStartupDoesNotInferGapWhenDisableWriteFailed (0.02s)
+=== RUN   TestSessionHistoryConsecutiveEnabledStartupDoesNotCreateGap
+--- PASS: TestSessionHistoryConsecutiveEnabledStartupDoesNotCreateGap (0.03s)
+=== RUN   TestSessionHistoryStartupOpenOffOnCreatesExactlyOneGap
+--- PASS: TestSessionHistoryStartupOpenOffOnCreatesExactlyOneGap (0.04s)
+=== RUN   TestSessionHistoryDeletionQueuePurgesAndRetries
+--- PASS: TestSessionHistoryDeletionQueuePurgesAndRetries (0.02s)
+=== RUN   TestSessionHistoryPaginationUsesExclusiveCursorWithoutDuplicates
+--- PASS: TestSessionHistoryPaginationUsesExclusiveCursorWithoutDuplicates (0.53s)
+=== RUN   TestSessionHistoryPageStopsAtFourMiBAndKeepsCursorExclusive
+--- PASS: TestSessionHistoryPageStopsAtFourMiBAndKeepsCursorExclusive (0.47s)
+=== RUN   TestSessionHistoryCancellationBoundsWriterResultWait
+--- PASS: TestSessionHistoryCancellationBoundsWriterResultWait (0.02s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/store	1.771s

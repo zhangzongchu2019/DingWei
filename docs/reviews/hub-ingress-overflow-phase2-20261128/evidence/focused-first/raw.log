@@ -1,0 +1,4 @@
+# github.com/zhangzongchu2019/dingwei/internal/m8 [github.com/zhangzongchu2019/dingwei/internal/m8.test]
+internal/m8/session_ingress_lanes_test.go:14:2: "github.com/coder/websocket" imported and not used
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8 [build failed]
+FAIL

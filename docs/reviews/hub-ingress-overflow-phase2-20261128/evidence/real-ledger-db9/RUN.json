@@ -1,0 +1,21 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^Test(DeliveryACKV2RealWSCommitsBeforeConfirmAndKeepsTruthfulMaximumStage|DeliveryACKV2WrongGenerationCannotProduceAdmission|DeliveryACKActualCLI|HIOACKWaitsForCanonicalAndLedgerCommit|HIOBatchPrefixOutboundReplay)",
+    "-count=1",
+    "-v",
+    "-timeout=10m"
+  ],
+  "uid": 1001,
+  "start": "2026-11-28T07:26:07.920801+00:00",
+  "source": "db9df18e505f22b697eee66f872b0de6303f9776",
+  "dirty": true,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME; no inherited SH/DINGWEI/DW or production credentials; explicit synthetic DW Python test paths",
+  "short_tmpdir": "/tmp/hi2.1xf4dg_u",
+  "rc": 1,
+  "end": "2026-11-28T07:28:59.210220+00:00"
+}

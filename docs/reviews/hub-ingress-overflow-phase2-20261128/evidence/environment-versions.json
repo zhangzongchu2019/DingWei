@@ -1,0 +1,49 @@
+{
+  "recorded_utc": "2026-11-28T07:50:35.095944+00:00",
+  "uid": 1001,
+  "logical_cpu_count": 16,
+  "cpu_max": "max 100000",
+  "versions": [
+    {
+      "command": [
+        "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go",
+        "version"
+      ],
+      "rc": 0,
+      "output": "go version go1.22.2 linux/amd64"
+    },
+    {
+      "command": [
+        "python3",
+        "--version"
+      ],
+      "rc": 0,
+      "output": "Python 3.12.3"
+    },
+    {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "rc": 0,
+      "output": "v22.23.1"
+    },
+    {
+      "command": [
+        "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+        "--version"
+      ],
+      "rc": 0,
+      "output": "1.16.0"
+    },
+    {
+      "command": [
+        "/tmp/coder-0232-locked-venv/bin/python3",
+        "-c",
+        "import sys,websockets; print(sys.version.split()[0]); print(\"websockets\",websockets.__version__)"
+      ],
+      "rc": 0,
+      "output": "3.12.3\nwebsockets 15.0.1"
+    }
+  ]
+}

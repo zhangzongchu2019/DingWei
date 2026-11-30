@@ -1,0 +1,136 @@
+[
+  {
+    "name": "ack_crosses_prefix",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "file": "internal/m8/session_ingress.go",
+    "original_sha256": "3227accc339c0ffcdc7fffbb4f5a6df29eccf22904ff8acdee3c403ee35f7b14",
+    "mutant_sha256": "0acc25c0b8d4721e576253f5e1b674b187d7c7343dd0f992b3991ddee83713b3",
+    "criterion": "TestHIOACKWaitsForCanonicalAndLedgerCommit",
+    "required_assertion": "HIO ACK crossed uncommitted event barrier",
+    "runs": [
+      {
+        "stage": "baseline",
+        "command": [
+          "go",
+          "test",
+          "./internal/m8",
+          "-run",
+          "^TestHIOACKWaitsForCanonicalAndLedgerCommit$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:21:40.592361+00:00",
+        "rc": 0,
+        "end": "2026-11-28T07:21:42.342492+00:00",
+        "log": "ack_crosses_prefix-baseline.log",
+        "sha256": "37abbfc5a8ba076365d0e89ffd123936af3015f928af99b5465481391a41b37f"
+      },
+      {
+        "stage": "mutant",
+        "command": [
+          "go",
+          "test",
+          "-overlay=/tmp/hiom.rw15jbt7/ack_crosses_prefix.json",
+          "./internal/m8",
+          "-run",
+          "^TestHIOACKWaitsForCanonicalAndLedgerCommit$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:21:42.342625+00:00",
+        "rc": 1,
+        "end": "2026-11-28T07:21:55.696486+00:00",
+        "log": "ack_crosses_prefix-mutant.log",
+        "sha256": "96b09e969cc36cb9245ead78765e8e16bb346616699fdbe6551850d66bd35c57"
+      },
+      {
+        "stage": "restore",
+        "command": [
+          "go",
+          "test",
+          "./internal/m8",
+          "-run",
+          "^TestHIOACKWaitsForCanonicalAndLedgerCommit$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:21:55.696611+00:00",
+        "rc": 0,
+        "end": "2026-11-28T07:21:57.415841+00:00",
+        "log": "ack_crosses_prefix-restore.log",
+        "sha256": "213384bd589293a410cd35c04a0bab94065aadb54b4208c4d0783a9eb820e8c8"
+      }
+    ],
+    "assertion_red": true
+  },
+  {
+    "name": "diagnostic_body",
+    "source": "f779b2fcde1f72562326255f93f382034da218a7",
+    "file": "internal/m8/session_diag.go",
+    "original_sha256": "a380585283a5c8749d2e8106a0fbff635364cb531bd42abf8a573945f271c51e",
+    "mutant_sha256": "388d9a836a2df2bbb833605c001fd954935c4e46380b67b179f1ac3a1b26504d",
+    "criterion": "TestHIODiagnosticsPrivacySourceAndAccounting",
+    "required_assertion": "HIO diagnostic leaked body/identity data",
+    "runs": [
+      {
+        "stage": "baseline",
+        "command": [
+          "go",
+          "test",
+          "./internal/m8",
+          "-run",
+          "^TestHIODiagnosticsPrivacySourceAndAccounting$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:21:57.416472+00:00",
+        "rc": 0,
+        "end": "2026-11-28T07:21:59.029712+00:00",
+        "log": "diagnostic_body-baseline.log",
+        "sha256": "1562c5e996c31fb8bf995d5659913fb97a4f54307b9579e94de7e9535d7c78c3"
+      },
+      {
+        "stage": "mutant",
+        "command": [
+          "go",
+          "test",
+          "-overlay=/tmp/hiom.rw15jbt7/diagnostic_body.json",
+          "./internal/m8",
+          "-run",
+          "^TestHIODiagnosticsPrivacySourceAndAccounting$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:21:59.029837+00:00",
+        "rc": 1,
+        "end": "2026-11-28T07:22:12.526528+00:00",
+        "log": "diagnostic_body-mutant.log",
+        "sha256": "3bde2596ec97dc609753fd112ce82748054b8ef351610e4facb2386ea722cc36"
+      },
+      {
+        "stage": "restore",
+        "command": [
+          "go",
+          "test",
+          "./internal/m8",
+          "-run",
+          "^TestHIODiagnosticsPrivacySourceAndAccounting$",
+          "-count=1",
+          "-v",
+          "-timeout=60s"
+        ],
+        "start": "2026-11-28T07:22:12.526644+00:00",
+        "rc": 0,
+        "end": "2026-11-28T07:22:14.112662+00:00",
+        "log": "diagnostic_body-restore.log",
+        "sha256": "535007857a5f9cb153592bb30a0c4cb058cf426ebc3122b3c50a130b2d0fba3f"
+      }
+    ],
+    "assertion_red": true
+  }
+]

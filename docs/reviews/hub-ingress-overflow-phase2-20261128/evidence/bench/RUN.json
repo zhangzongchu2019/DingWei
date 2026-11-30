@@ -1,0 +1,22 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-run",
+    "^$",
+    "-bench",
+    "^BenchmarkHistoryBatchIngress$",
+    "-benchtime=2s",
+    "-cpuprofile=/tmp/hio-store-cpu.pprof"
+  ],
+  "uid": 1001,
+  "start": "2026-11-28T06:40:42.507685+00:00",
+  "source": "eeaffb4140c82c441e87f82bbe5d47888d9da65c",
+  "dirty": true,
+  "input_diff_sha256": "f6ee4c10c92c295a1dbc09c81612d29c1d90456ae5193e6277e63065346621fa",
+  "environment": "allowlist; explicit WP/HOME; no SH/DINGWEI/DW or production credentials",
+  "short_tmpdir": "/tmp/hi2.jd6v8ik9",
+  "rc": 0,
+  "end": "2026-11-28T06:40:48.615248+00:00"
+}

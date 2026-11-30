@@ -1,0 +1,150 @@
+{
+  "collected_utc": "2026-11-28T06:29:37.844098+00:00",
+  "policy": "Original files copied byte-for-byte. Earlier failures are historical, not valid business-red or final gate evidence. No source or raw log source SHA inferred from mtime. Runtime source unchanged; canonical ran on fixed committed test source.",
+  "files": [
+    {
+      "original_path": "/tmp/hub-ingress-overflow-gates/committed/canonical.json",
+      "file": "evidence/committed/canonical.json",
+      "bytes": 684,
+      "sha256": "d1c962131f3855daa48b4928ca797a33b7ca4139cd2ebbb9fd1394aff8dc3cfd"
+    },
+    {
+      "original_path": "/tmp/hub-ingress-overflow-gates/committed/canonical.log",
+      "file": "evidence/committed/canonical.log",
+      "bytes": 2013,
+      "sha256": "a2697232c8f785b56d62b3483d4ac5fd38199648437005078ae1a770cb4a5833"
+    },
+    {
+      "original_path": "/tmp/hub-ingress-overflow-gates/committed/controls.json",
+      "file": "evidence/committed/controls.json",
+      "bytes": 862,
+      "sha256": "d0ccfbb67fe32800b7460e1f5bb47729e374646d9526ed27401fece448c530bd"
+    },
+    {
+      "original_path": "/tmp/hub-ingress-overflow-gates/committed/controls.log",
+      "file": "evidence/committed/controls.log",
+      "bytes": 869,
+      "sha256": "9609037143074539ef07db0a4bc8bd7fa1531e7ec0e157c382ab555bf36ce05b"
+    },
+    {
+      "original_path": "/tmp/hub-ingress-overflow-gates/committed/measure.json",
+      "file": "evidence/committed/measure.json",
+      "bytes": 830,
+      "sha256": "d9a11f3a5e631b2c81cdc1fa7b0ee3f35672ac9f68cf0ce227f29ea9e904c1cc"
+    },
+    {
+      "original_path": "/tmp/hub-ingress-overflow-gates/committed/measure.log",
+      "file": "evidence/committed/measure.log",
+      "bytes": 3852,
+      "sha256": "cce7ddb3c407de5a23351b2c1095d2d17c23e39044ccbdbdfe36e897844fa9b1"
+    },
+    {
+      "original_path": "/tmp/hub-ingress-overflow-gates/committed/red.json",
+      "file": "evidence/committed/red.json",
+      "bytes": 818,
+      "sha256": "79f7e1396a51cfbf3cbdf932488aad038b4cacd3b79a9ba91976dbcb9ee7592d"
+    },
+    {
+      "original_path": "/tmp/hub-ingress-overflow-gates/committed/red.log",
+      "file": "evidence/committed/red.log",
+      "bytes": 2338,
+      "sha256": "ac7bc7ed52f176e08273dd58a6499c607482285ec205d49a7816f98d6d59c318"
+    },
+    {
+      "original_path": "/tmp/hub-ingress-overflow-gates/committed/strict.json",
+      "file": "evidence/committed/strict.json",
+      "bytes": 750,
+      "sha256": "d862139e17a7d833bd4e74d3e6457082ea4ee8c843a692a7037253844e7e867b"
+    },
+    {
+      "original_path": "/tmp/hub-ingress-overflow-gates/committed/strict.log",
+      "file": "evidence/committed/strict.log",
+      "bytes": 2299,
+      "sha256": "e706081d2ff672355e455face556a234737817902b364ba154bb54758994d0c9"
+    },
+    {
+      "original_path": "/tmp/hub-ingress-overflow-gates/source-final/canonical.json",
+      "file": "evidence/source-final/canonical.json",
+      "bytes": 684,
+      "sha256": "b02bbb88cfbdde5092ae33202979fce0ea88f9db154ee11d355b436dd805ced2"
+    },
+    {
+      "original_path": "/tmp/hub-ingress-overflow-gates/source-final/canonical.log",
+      "file": "evidence/source-final/canonical.log",
+      "bytes": 1272034,
+      "sha256": "4efe824d97cf8f1da1775f00ddd3fd7901e0850d91c21c6bf0fd870928b19a51"
+    },
+    {
+      "original_path": "/tmp/hub-ingress-overflow-gates/source-final/controls.json",
+      "file": "evidence/source-final/controls.json",
+      "bytes": 862,
+      "sha256": "b3077740d4408c431096685e856e3449ad6a8cc446453807a66c03b1f88c19cb"
+    },
+    {
+      "original_path": "/tmp/hub-ingress-overflow-gates/source-final/controls.log",
+      "file": "evidence/source-final/controls.log",
+      "bytes": 869,
+      "sha256": "4080978f986e723fafe30fcbb9dbbac7c76c651a55f4e15eca8f56cee8a5d393"
+    },
+    {
+      "original_path": "/tmp/hub-ingress-overflow-gates/source-final/measure.json",
+      "file": "evidence/source-final/measure.json",
+      "bytes": 830,
+      "sha256": "50a9fb6df06f6539fd37890e6c1c86e48cfc292f6b31130c062a01da1d5a48e6"
+    },
+    {
+      "original_path": "/tmp/hub-ingress-overflow-gates/source-final/measure.log",
+      "file": "evidence/source-final/measure.log",
+      "bytes": 3855,
+      "sha256": "5a7b81349edb4cd0aaabdf148bea84c10d033084ac285427b51189b99a7f61ad"
+    },
+    {
+      "original_path": "/tmp/hub-ingress-overflow-gates/source-final/red.json",
+      "file": "evidence/source-final/red.json",
+      "bytes": 819,
+      "sha256": "8e2257087f10b4f81bbe20f95be05a898363e61d8f4e43832486890a4a5b596d"
+    },
+    {
+      "original_path": "/tmp/hub-ingress-overflow-gates/source-final/red.log",
+      "file": "evidence/source-final/red.log",
+      "bytes": 2338,
+      "sha256": "4f18e7aa22cd19c1e621e3e800b4363986bba2c63c377b4cb3497505149d4481"
+    },
+    {
+      "original_path": "/tmp/hub-ingress-overflow-gates/source-final/strict.json",
+      "file": "evidence/source-final/strict.json",
+      "bytes": 750,
+      "sha256": "befcd1eff94be50e8e010f8e83c01244e9e61a96d519d086c61172cb91fb9944"
+    },
+    {
+      "original_path": "/tmp/hub-ingress-overflow-gates/source-final/strict.log",
+      "file": "evidence/source-final/strict.log",
+      "bytes": 2299,
+      "sha256": "e706081d2ff672355e455face556a234737817902b364ba154bb54758994d0c9"
+    },
+    {
+      "original_path": "/tmp/hub-ingress-overflow-gates/exploratory-measure.json",
+      "file": "evidence/exploratory/exploratory-measure.json",
+      "bytes": 830,
+      "sha256": "f9f71e4213e4a03e76d1207d0c41634adb8cb958f96876657d5b250537e0ee8e"
+    },
+    {
+      "original_path": "/tmp/hub-ingress-overflow-gates/exploratory-measure.log",
+      "file": "evidence/exploratory/exploratory-measure.log",
+      "bytes": 3151,
+      "sha256": "978dc00524af4f1ae75436265adaf6fd45e6fad9b82ec820891421e0dc913e87"
+    },
+    {
+      "original_path": "/tmp/hub-ingress-overflow-gates/probe.json",
+      "file": "evidence/exploratory/probe.json",
+      "bytes": 596,
+      "sha256": "fcdbfaf82e832ae32b21a356d4241e54506158f9bd52c470b382a3c7843ccb95"
+    },
+    {
+      "original_path": "/tmp/hub-ingress-overflow-gates/probe.log",
+      "file": "evidence/exploratory/probe.log",
+      "bytes": 294,
+      "sha256": "733150c38b8c73b3bccf11a271c37c0f293040d93398b01ca455057112a42510"
+    }
+  ]
+}

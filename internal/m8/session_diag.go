@@ -33,6 +33,7 @@ type sessionDiagnostics struct {
 	endOnce         sync.Once
 	overflowOnce    sync.Once
 	writeOnce       sync.Once
+	outbound        [sessionFrameKindCount][3]uint64
 }
 
 func newSessionDiagnostics(h *Hub, name string) *sessionDiagnostics {
@@ -154,6 +155,18 @@ func (d *sessionDiagnostics) snapshot(event string) map[string]any {
 	data["reader_frame_type"] = d.lastFrameType
 	data["reader_frame_bytes"] = d.lastFrameBytes
 	data["last_worker_type"] = d.lastWorkerType
+	out := make(map[string][3]uint64)
+	for i, c := range d.outbound {
+		if c[0] != 0 {
+			out[sessionFrameNames[i]] = c
+		}
+	}
+	data["outbound_types"] = out
+	var attempts uint64
+	for _, c := range d.outbound {
+		saturatingAdd(&attempts, c[0])
+	}
+	data["outbound_sources"] = []map[string]any{{"authenticated_source": "hub", "attempts": attempts}}
 	d.mu.Unlock()
 	if c := d.client; c != nil {
 		c.stateMu.Lock()
@@ -162,6 +175,19 @@ func (d *sessionDiagnostics) snapshot(event string) map[string]any {
 		c.stateMu.Unlock()
 		if q := c.ingress; q != nil {
 			q.mu.Lock()
+			data["ingress_counts"] = q.ingressSnapshotLocked()
+			if q.overflowSnapshot != nil {
+				data["ingress_overflow_snapshot"] = q.overflowSnapshot
+			}
+			source := "unknown"
+			if c.ownerKey != "" && c.sessionName != "" {
+				source = d.session
+			}
+			// This queue has exactly one credential-bound root connection.
+			// Child JSON is not accepted as another authenticated principal.
+			data["ingress_sources"] = []map[string]any{{"authenticated_session": source, "items": q.countsTotalLocked()}}
+			data["count_columns"] = []string{"accepted", "handled", "abandoned", "validation_rejected", "bytes"}
+			data["outbound_columns"] = []string{"attempt", "written", "failed"}
 			data["queue_items"] = q.items
 			data["queue_bytes"] = q.bytes
 			data["queue_peak_items"] = q.peakItems
@@ -206,6 +232,29 @@ func (d *sessionDiagnostics) emit(data map[string]any) {
 	raw, err := json.Marshal(data)
 	if err != nil {
 		return
+	}
+	if len(raw)+1 > 4096 {
+		data["detail_truncated"] = true
+		delete(data, "outbound_types")
+		for _, field := range []string{"ingress_overflow_snapshot", "ingress_counts"} {
+			raw, _ = json.Marshal(data)
+			if len(raw)+1 <= 4096 {
+				break
+			}
+			if prior, ok := data[field].(map[string]any); ok {
+				copy := make(map[string]any, len(prior))
+				for k, v := range prior {
+					copy[k] = v
+				}
+				delete(copy, "types")
+				data[field] = copy
+			}
+		}
+		raw, err = json.Marshal(data)
+		if err != nil {
+			d.dropped()
+			return
+		}
 	}
 	raw = append(raw, '\n')
 	write := writeKeepaliveJournal
@@ -293,5 +342,21 @@ func (d *sessionDiagnostics) worker(kind string) {
 	}
 	d.mu.Lock()
 	d.lastWorkerType = kind
+	d.mu.Unlock()
+}
+
+func (q *sessionIngress) countsTotalLocked() uint64 {
+	var total uint64
+	for _, c := range q.counts {
+		saturatingAdd(&total, c.Accepted)
+	}
+	return total
+}
+func (d *sessionDiagnostics) writeCount(kind sessionFrameKind, stage int) {
+	if d == nil {
+		return
+	}
+	d.mu.Lock()
+	saturatingAdd(&d.outbound[kind][stage], 1)
 	d.mu.Unlock()
 }

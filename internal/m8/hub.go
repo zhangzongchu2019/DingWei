@@ -74,25 +74,26 @@ type ViewPageUnlockRequest struct {
 }
 
 type Hub struct {
-	fr1DispatchLanes       stickyLanes
-	fr1ReconcileMu         sync.Mutex
-	fr1ReconcileCursor     string
-	fr1MaintenanceOnce     sync.Once
-	FeishuReplies          *feishureply.Controller
-	FeishuAccounts         *feishuaccount.Service
-	accountMaintenanceOnce sync.Once
-	keepaliveJournal       func([]byte) bool
-	sessionJournal         func([]byte) bool
-	sessionJournalMu       sync.Mutex
-	sessionJournalWindow   time.Time
-	sessionJournalCount    int
-	ingressBudgetMu        sync.Mutex
-	ingressBudgetBytes     int
-	ingressBudgetItems     int
-	ExternalSeats          ExternalSeats
-	ExternalCopyReplies    ExternalCopyReplyLookup
-	AgentFeishuCopies      extseat.AgentFeishuCopyService
-	TempGroups             *tempgroup.Service
+	fr1DispatchLanes        stickyLanes
+	fr1ReconcileMu          sync.Mutex
+	fr1ReconcileCursor      string
+	fr1MaintenanceOnce      sync.Once
+	FeishuReplies           *feishureply.Controller
+	FeishuAccounts          *feishuaccount.Service
+	accountMaintenanceOnce  sync.Once
+	keepaliveJournal        func([]byte) bool
+	sessionJournal          func([]byte) bool
+	sessionJournalMu        sync.Mutex
+	sessionJournalWindow    time.Time
+	sessionJournalCount     int
+	ingressBudgetMu         sync.Mutex
+	sessionEventBeforeStore func(context.Context) // instance-only deterministic fault injection
+	ingressBudgetBytes      int
+	ingressBudgetItems      int
+	ExternalSeats           ExternalSeats
+	ExternalCopyReplies     ExternalCopyReplyLookup
+	AgentFeishuCopies       extseat.AgentFeishuCopyService
+	TempGroups              *tempgroup.Service
 
 	ExternalSends           *ExternalSendService
 	externalMaintenanceOnce sync.Once
@@ -281,19 +282,20 @@ type client struct {
 }
 
 type sessionClient struct {
-	ingress          *sessionIngress
-	writeGate        chan struct{}
-	writeGateOnce    sync.Once
-	touchNotify      chan struct{}
-	lastPongAt       time.Time
-	lastReadAt       time.Time
-	subAgentMu       sync.Mutex // serializes scoped writes with reports/closure
-	subAgentsV1      bool       // stateMu; only current credential connection can negotiate
-	subTreeReady     bool
-	subTreeRevision  int64
-	inboxLag         *inboxLagCache // Observational, bound to this authenticated connection.
-	lastInboxAttempt time.Time
-	lastInboxQuery   time.Time
+	ingress            *sessionIngress
+	credentialIdentity bool
+	writeGate          chan struct{}
+	writeGateOnce      sync.Once
+	touchNotify        chan struct{}
+	lastPongAt         time.Time
+	lastReadAt         time.Time
+	subAgentMu         sync.Mutex // serializes scoped writes with reports/closure
+	subAgentsV1        bool       // stateMu; only current credential connection can negotiate
+	subTreeReady       bool
+	subTreeRevision    int64
+	inboxLag           *inboxLagCache // Observational, bound to this authenticated connection.
+	lastInboxAttempt   time.Time
+	lastInboxQuery     time.Time
 
 	heartbeat            *sessionHeartbeatCache // Observational self-report, bound to this authenticated connection.
 	lastHeartbeatAttempt time.Time              // Read/written under h.mu; rejected attempts do not renew the cache.
@@ -1255,6 +1257,7 @@ func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmi
 	}
 	markTiming("conn_seq")
 	c = &sessionClient{conn: conn, keyID: keyID, ownerKey: ownerKey, sessionName: sessionName, localName: requestedSessionName, connSeq: connSeq, lastSeenAt: h.now().UTC(), targetBot: targetBot, webTerminal: webTerminal, osName: osName, tool: tool, version: clientVersion, deviceID: deviceID, deviceIDV1: deviceIDV1}
+	c.credentialIdentity = credentialIdentity
 	c.metricsAgentID = a.metricsAgentID
 	c.fr1CredentialHash = a.fr1CredentialHash
 	c.metricsGeneration = randomHex(16)
@@ -1306,6 +1309,9 @@ func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmi
 			if c.deviceIDV1 && old.deviceIDV1 && old.deviceID != c.deviceID {
 				rejectDevice = true
 			} else {
+				if old.ingress != nil && old.ingress.eventCancel != nil {
+					old.ingress.eventCancel()
+				}
 				oldConn = old.conn
 				oldObs = old.obsConn
 				oldDiag = old.diag
@@ -1401,6 +1407,9 @@ func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmi
 	diag.online()
 	defer diag.end() // Capture before network/DB teardown; early exits use the outer fallback.
 	r = r.WithContext(context.WithValue(r.Context(), subAgentClientKey{}, c))
+	if c.ingress != nil {
+		close(c.ingress.ready)
+	}
 	for {
 		_, data, err := h.readSessionMessage(r.Context(), c)
 		if err != nil {
@@ -1410,12 +1419,20 @@ func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmi
 		}
 		c.scheduleTouch()
 		var env model.Envelope
-		if err := json.Unmarshal(data, &env); err != nil {
+		if c.ingress != nil && c.ingress.activeFrame.envelope != nil {
+			env = *c.ingress.activeFrame.envelope
+		} else if err := json.Unmarshal(data, &env); err != nil {
+			if c.ingress != nil {
+				c.ingress.rejectActive()
+			}
 			_ = c.write(r.Context(), errorEnvelope(keyID, sessionName, "", "信封解析失败："+err.Error()))
 			continue
 		}
 		if _, requested := env.Meta[externalSendCapability]; requested {
 			if err := decodeExternalSendNumbers(data, &env); err != nil {
+				if c.ingress != nil {
+					c.ingress.rejectActive()
+				}
 				_ = c.write(r.Context(), errorEnvelope(keyID, sessionName, env.ID, "external_confirmation_invalid"))
 				continue
 			}
@@ -1425,10 +1442,16 @@ func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmi
 			continue
 		}
 		if err := h.rejectSubAgentIngress(c, env); err != nil {
+			if c.ingress != nil {
+				c.ingress.rejectActive()
+			}
 			_ = c.write(r.Context(), errorEnvelope(keyID, sessionName, env.ID, err.Error()))
 			continue
 		}
 		if coordinateReviewEnvelope(env) || specReviewType(specReviewEnvelopeType(env)) || metaString(env.Meta, "kind") == "task_assigned" || metaString(env.Meta, "kind") == "task_blocker_ready" || metaBool(env.Meta, "task_flow_internal") {
+			if c.ingress != nil {
+				c.ingress.rejectActive()
+			}
 			_ = c.write(r.Context(), errorEnvelope(keyID, sessionName, env.ID, "task notification is Hub-only"))
 			continue
 		}
@@ -1472,6 +1495,9 @@ func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmi
 			}
 		}
 		if env.From != sessionAddress(sessionName, keyID) {
+			if c.ingress != nil {
+				c.ingress.rejectActive()
+			}
 			_ = c.write(r.Context(), errorEnvelope(keyID, sessionName, env.ID, "from 地址必须等于当前会话地址"))
 			continue
 		}
@@ -1483,6 +1509,9 @@ func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmi
 			// holding the shared API secret can imitate session_capabilities.
 			// Strong helper identity requires a separately provisioned device key.
 			log.Printf("session content rejected reason=helper_capabilities_required key_id=%s session=%s conn_seq=%d", c.keyID, c.sessionName, c.connSeq)
+			if c.ingress != nil {
+				c.ingress.rejectActive()
+			}
 			_ = c.write(r.Context(), errorEnvelope(keyID, sessionName, env.ID, "当前连接尚未完成 sessionHelper capabilities 握手"))
 			continue
 		}
@@ -6555,7 +6584,16 @@ func sessionConnSeqName(sessionName string, seq int) string {
 func (c *sessionClient) write(ctx context.Context, env model.Envelope) error {
 	return c.writeAdmitted(ctx, env, nil)
 }
-func (c *sessionClient) writeAdmitted(ctx context.Context, env model.Envelope, admit func(context.Context) error) error {
+func (c *sessionClient) writeAdmitted(ctx context.Context, env model.Envelope, admit func(context.Context) error) (resultErr error) {
+	kind := sessionFrameClass(metaString(env.Meta, "type"))
+	c.diag.writeCount(kind, 0)
+	defer func() {
+		stage := 1
+		if resultErr != nil {
+			stage = 2
+		}
+		c.diag.writeCount(kind, stage)
+	}()
 	waitCtx, waitCancel := context.WithTimeout(ctx, sessionWriteLimit)
 	defer waitCancel()
 	payload, err := json.Marshal(env)
