@@ -88,6 +88,7 @@ type SessionHistoryEvent struct {
 	Event      json.RawMessage      `json:"event"`
 }
 type SessionHistoryGap struct {
+	ID         string     `json:"gap_id,omitempty"`
 	AfterSeq   int64      `json:"after_seq"`
 	BeforeSeq  *int64     `json:"before_seq,omitempty"`
 	StartedAt  time.Time  `json:"started_at"`
@@ -695,13 +696,22 @@ func deleteHistoryRowsProtected(ctx context.Context, tx *sql.Tx, rows []historyR
 		groups[k] = append(groups[k], r)
 	}
 	for k, g := range groups {
-		sort.Slice(g, func(i, j int) bool { return g[i].seq < g[j].seq })
+		sort.Slice(g, func(i, j int) bool {
+			if g[i].generation != g[j].generation {
+				return g[i].generation < g[j].generation
+			}
+			return g[i].seq < g[j].seq
+		})
 		for i := 0; i < len(g); {
 			j := i + 1
 			for j < len(g) && g[j].generation == g[i].generation && g[j].seq == g[j-1].seq+1 {
 				j++
 			}
-			if _, e := tx.ExecContext(ctx, `INSERT INTO session_history_gap(gap_id,owner_key,agent_key_id,session_name,generation,after_seq,before_seq,started_at_ms,ended_at_ms,reason,lost_event_count) VALUES(?,?,?,?,?,?,?, ?,?,?,?)`, randomHistoryID(), k.owner, k.agent, k.session, g[i].generation, g[i].seq-1, g[j-1].seq+1, g[i].at, g[j-1].at, reason, int64(j-i)); e != nil {
+			if reason == "agent_capacity" {
+				if e := mergeCapacityHistoryGapTx(ctx, tx, k, g[i].generation, g[i].seq, g[j-1].seq, g[i].at, g[j-1].at, int64(j-i)); e != nil {
+					return e
+				}
+			} else if _, e := tx.ExecContext(ctx, `INSERT INTO session_history_gap(gap_id,owner_key,agent_key_id,session_name,generation,after_seq,before_seq,started_at_ms,ended_at_ms,reason,lost_event_count) VALUES(?,?,?,?,?,?,?, ?,?,?,?)`, randomHistoryID(), k.owner, k.agent, k.session, g[i].generation, g[i].seq-1, g[j-1].seq+1, g[i].at, g[j-1].at, reason, int64(j-i)); e != nil {
 				return e
 			}
 			i = j
@@ -867,7 +877,11 @@ func (h *SessionHistory) Page(ctx context.Context, owner, agent, session, genera
 	if len(page.Events) > 0 {
 		maxSeq = page.Events[len(page.Events)-1].Cursor.Seq
 	}
-	gapRows, e := h.db.QueryContext(ctx, `SELECT after_seq,before_seq,started_at_ms,ended_at_ms,reason,lost_event_count FROM session_history_gap WHERE owner_key=? AND agent_key_id=? AND session_name=? AND generation=? AND (before_seq IS NULL OR before_seq<=?) ORDER BY started_at_ms DESC LIMIT 100`, owner, agent, session, g.value, maxSeq)
+	minSeq := int64(0)
+	if len(page.Events) > 0 {
+		minSeq = page.Events[0].Cursor.Seq
+	}
+	gapRows, e := h.db.QueryContext(ctx, `SELECT gap_id,after_seq,before_seq,started_at_ms,ended_at_ms,reason,lost_event_count FROM session_history_gap WHERE owner_key=? AND agent_key_id=? AND session_name=? AND generation=? AND (before_seq IS NULL OR before_seq<=?) AND (reason<>'agent_capacity' OR before_seq>=?) ORDER BY started_at_ms DESC LIMIT 100`, owner, agent, session, g.value, maxSeq, minSeq)
 	if e != nil {
 		return SessionHistoryPage{}, e
 	}
@@ -875,7 +889,7 @@ func (h *SessionHistory) Page(ctx context.Context, owner, agent, session, genera
 		var gap SessionHistoryGap
 		var bs, ended sql.NullInt64
 		var start int64
-		if e = gapRows.Scan(&gap.AfterSeq, &bs, &start, &ended, &gap.Reason, &gap.LostEvents); e != nil {
+		if e = gapRows.Scan(&gap.ID, &gap.AfterSeq, &bs, &start, &ended, &gap.Reason, &gap.LostEvents); e != nil {
 			gapRows.Close()
 			return SessionHistoryPage{}, e
 		}
@@ -905,6 +919,16 @@ func (h *SessionHistory) Page(ctx context.Context, owner, agent, session, genera
 		v := removedSeq + 1 // exclusive cursor that includes the removed row on the next page
 		page.BeforeSeq = &v
 		page.HasOlder = true
+	}
+	if len(page.Events) > 0 {
+		first := page.Events[0].Cursor.Seq
+		gaps := page.Gaps[:0]
+		for _, gap := range page.Gaps {
+			if gap.Reason != "agent_capacity" || gap.BeforeSeq != nil && *gap.BeforeSeq >= first {
+				gaps = append(gaps, gap)
+			}
+		}
+		page.Gaps = gaps
 	}
 	if e = ctx.Err(); e != nil {
 		return SessionHistoryPage{}, e

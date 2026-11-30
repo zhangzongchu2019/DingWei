@@ -2933,6 +2933,8 @@
       if (ev?._history_gap) {
         const notice = document.createElement('div');
         notice.className = 'event-card history-gap-notice';
+        // A live append failure is not evidence of capacity retention cleanup.
+        notice.dataset.historyGapReason = 'live_unstored';
         notice.dataset.historyGapCount = '1';
         notice.textContent = '这段历史未保存';
         timeline.appendChild(notice);
@@ -5716,6 +5718,7 @@
     const historyLivePending = [];
     const historyEventIDs = new Set();
     const historyInputReplayKeys = new Set();
+    const historyGapSeen = new Map();
     // The first sequenced SSE replay can race the initial history fetch. Cache
     // semantic user-input identities so the history copy wins without creating
     // a second, differently-ranked turn group.
@@ -5741,11 +5744,80 @@
       if (historyEventIDs.size > 20000) historyEventIDs.delete(historyEventIDs.values().next().value);
       return false;
     }
+    function historyGapKey(gap, generation) {
+      const reason = typeof gap?.reason === 'string' ? gap.reason : 'unknown';
+      if (typeof gap?.gap_id === 'string' && gap.gap_id.length > 0 && gap.gap_id.length <= 128) {
+        return JSON.stringify([generation, reason, gap.gap_id]);
+      }
+      // Older Hubs have no gap_id. Only a concrete range/time can identify a
+      // repeated marker; an unknown boundary must not hide a different failure.
+      if (Number.isSafeInteger(gap?.after_seq) && gap.after_seq >= 0 &&
+          (gap.before_seq == null || Number.isSafeInteger(gap.before_seq)) &&
+          typeof gap.started_at === 'string' && Number.isFinite(Date.parse(gap.started_at))) {
+        return JSON.stringify([generation, reason, gap.after_seq, gap.before_seq ?? null, gap.started_at]);
+      }
+      return '';
+    }
+    function historyGapText(reason) {
+      if (reason === 'agent_capacity') return '更早的历史因容量上限已清理';
+      if (reason === 'persist_error') return '这段历史未保存（写入失败）';
+      if (reason === 'oversize') return '这段历史未保存（事件过大）';
+      return '这段历史未保存';
+    }
+    function historyGapRange(node, gap) {
+      if (!Number.isSafeInteger(gap?.after_seq) || !Number.isSafeInteger(gap?.before_seq) ||
+          gap.after_seq < 0 || gap.before_seq <= gap.after_seq + 1) return;
+      const first = gap.after_seq + 1, last = gap.before_seq - 1;
+      const priorFirst = Number(node.dataset.historyGapFirst), priorLast = Number(node.dataset.historyGapLast);
+      node.dataset.historyGapFirst = String(Number.isFinite(priorFirst) ? Math.min(first, priorFirst) : first);
+      node.dataset.historyGapLast = String(Number.isFinite(priorLast) ? Math.max(last, priorLast) : last);
+    }
+    function historyGapNotice(gap, generation, identity = '') {
+      const key = identity || historyGapKey(gap, generation);
+      const previous = key ? historyGapSeen.get(key) : null;
+      if (previous) {
+        historyGapRange(previous, gap);
+        return null;
+      }
+      const reason = typeof gap?.reason === 'string' ? gap.reason : 'unknown';
+      const notice = document.createElement('div');
+      notice.className = 'event-card history-gap-notice';
+      notice.dataset.historyGapReason = reason;
+      notice.dataset.historyGapGeneration = generation;
+      notice.dataset.historyGapCount = '1';
+      notice.textContent = historyGapText(reason);
+      historyGapRange(notice, gap);
+      notice._historyGapKeys = new Set(key ? [key] : []);
+      if (key) {
+        historyGapSeen.set(key, notice);
+        if (historyGapSeen.size > 20000) historyGapSeen.delete(historyGapSeen.keys().next().value);
+      }
+      return notice;
+    }
+    function capacityHistoryNodesJoin(a, b) {
+      if (a.dataset.historyGapGeneration !== b.dataset.historyGapGeneration) return false;
+      const af = Number(a.dataset.historyGapFirst), al = Number(a.dataset.historyGapLast);
+      const bf = Number(b.dataset.historyGapFirst), bl = Number(b.dataset.historyGapLast);
+      return [af, al, bf, bl].every(Number.isSafeInteger) && af <= bl + 1 && bf <= al + 1;
+    }
     function mergeAdjacentHistoryGaps() {
       let previous = null;
       for (const node of [...timeline.children]) {
-        if (node.classList.contains('history-gap-notice') && previous?.classList.contains('history-gap-notice')) {
+        const reason = node.dataset.historyGapReason || 'live_unstored';
+        const sameKind = previous && reason === (previous.dataset.historyGapReason || 'live_unstored');
+        const mergeable = sameKind && (reason === 'live_unstored' ||
+          reason === 'agent_capacity' && capacityHistoryNodesJoin(previous, node));
+        if (node.classList.contains('history-gap-notice') && previous?.classList.contains('history-gap-notice') && mergeable) {
           previous.dataset.historyGapCount = String((Number(previous.dataset.historyGapCount) || 1) + (Number(node.dataset.historyGapCount) || 1));
+          if (reason === 'agent_capacity') {
+            previous.dataset.historyGapFirst = String(Math.min(Number(previous.dataset.historyGapFirst), Number(node.dataset.historyGapFirst)));
+            previous.dataset.historyGapLast = String(Math.max(Number(previous.dataset.historyGapLast), Number(node.dataset.historyGapLast)));
+          }
+          if (!previous._historyGapKeys) previous._historyGapKeys = new Set();
+          for (const key of node._historyGapKeys || []) {
+            previous._historyGapKeys.add(key);
+            if (historyGapSeen.has(key)) historyGapSeen.set(key, previous);
+          }
           node.remove();
         } else {
           previous = node;
@@ -5818,14 +5890,22 @@
         // Each rendered history node already uses placeTimelineNode; reposition the
         // newly-created set in timestamp order to preserve the same rule for old pages.
         for (const node of added) placeTimelineNode(node);
-        if (anchor && Number.isFinite(anchorTop)) timeline.scrollTop += anchor.getBoundingClientRect().top - anchorTop;
-        if (page.gap_before || (priorGeneration && historyGeneration && priorGeneration !== historyGeneration) || page.gaps?.length) {
-          const notice = document.createElement('div');
-          notice.className = 'event-card history-gap-notice';
-          notice.dataset.historyGapCount = String(Math.max(1, page.gaps?.length || 0));
-          notice.textContent = '这段历史未保存';
-          timeline.prepend(notice);
+        const gapFragment = document.createDocumentFragment();
+        const gaps = Array.isArray(page.gaps) ? page.gaps : [];
+        for (const gap of gaps) {
+          if (!gap || typeof gap !== 'object' || Array.isArray(gap)) continue;
+          const notice = historyGapNotice(gap, historyGeneration);
+          if (notice) gapFragment.append(notice);
         }
+        const changedGeneration = priorGeneration && historyGeneration && priorGeneration !== historyGeneration;
+        if (changedGeneration || page.gap_before && !gaps.length) {
+          const boundaryKey = JSON.stringify([historyGeneration, 'boundary', changedGeneration ? priorGeneration : before || 'initial']);
+          const notice = historyGapNotice({ reason: 'unknown' }, historyGeneration, boundaryKey);
+          if (notice) gapFragment.append(notice);
+        }
+        timeline.prepend(gapFragment);
+        mergeAdjacentHistoryGaps();
+        if (anchor && Number.isFinite(anchorTop)) timeline.scrollTop += anchor.getBoundingClientRect().top - anchorTop;
         recomputeOffturnFolds();
         if (before && page.events?.length) historyWindowExpanded = true;
         historyBefore = page.before_seq || (page.events?.length ? page.events[0].cursor.seq : null);
