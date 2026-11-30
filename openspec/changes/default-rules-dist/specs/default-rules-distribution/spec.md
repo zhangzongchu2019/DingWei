@@ -39,6 +39,10 @@ helper MUST 在所有新CLI进程启动及业务注入前取得完整、校验�
 - WHEN SHA不符但有旧缓存，或写第二文件时崩溃、磁盘满、并发提交失败
 - THEN 新启动不放行且不伪造已加载；旧last-good保持完整，无半新半旧文件组合；先知道拒绝再重启断网仍拒，校验后落盘途中出现新拒绝也不放行
 
+#### Scenario: DRD-S019 握手限流不降级
+- WHEN WS握手收到HTTP 429且存在24小时内的有效缓存
+- THEN MUST 报rate_limited并阻止缓存启动，按既有指数退避重连；后续认证成功并在线校验完成后方可启动，不把限流当规则撤销或修改运行pin
+
 ### Requirement: DRD-004 增量CLI适配与私有指令保留
 各CLI适配器 MUST 通过精确版本验证的增量加载入口把本地快照加入新上下文，保留原argv/provider、内置指令及私有CLAUDE.md/AGENTS.md/GEMINI.md；不能以覆盖文件、替换内置prompt或独立业务回合兜底。fresh、resume、自动respawn、tmux/绑定旧thread分别验证；配置成功不等于加载器确认，不支持或无法证明隔离时adapter_unsupported，不自动替换旧会话。
 

@@ -455,7 +455,7 @@ class SessionHelper(SubAgentConnection):
                     rules=getattr(self,"default_rules",None)
                     if rules is not None:
                         status=exc.response.status_code
-                        rules.transport_failure("auth_failed" if status in (401,403) else "unavailable" if status in (429,502,503,504) else "adapter_unsupported")
+                        rules.transport_failure("rate_limited" if status == 429 else "auth_failed" if status in (401,403) else "unavailable" if status in (502,503,504) else "adapter_unsupported")
                     if self.enroll_credential is not None:
                         # raises for revoked / invalid / already_connected: those must end the loop, not retry
                         enroll.on_handshake_failure(self.enroll_state_dir, exc.response.status_code, exc.response.body, self._enroll_say)

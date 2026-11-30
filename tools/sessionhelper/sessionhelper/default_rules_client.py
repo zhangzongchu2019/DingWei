@@ -40,7 +40,7 @@ class RulesClient:
         self.pin=None;self.path="";self.state="fetching";self.reason="";self.using_cache=False
         self.confidence="none";self.generation=0;self.pending_seq="";self.cache_age_sec=0
         self._launch_lock=threading.Lock();self._last_report=0.0
-        self._state_lock=threading.RLock();self._denied_reason=""
+        self._state_lock=threading.RLock();self._denied_reason="";self._transport_error="unavailable"
         self._wire_lock=asyncio.Lock();self._last_send=0.0
         self._startup_event=None;self._startup_revision=0;self._startup_outcome=""
 
@@ -69,6 +69,7 @@ class RulesClient:
         self._signal_startup("online")
 
     def disconnect(self,code="unavailable"):
+        self._transport_error=code
         self.ws=None
         if code in DENIAL_REASONS:self.block(code)
         for _,future,_,_ in self.pending.values():
@@ -76,7 +77,7 @@ class RulesClient:
         self.pending.clear();self.ws=None
 
     def block(self,code):
-        if code not in DENIAL_REASONS:code="unavailable"
+        if code not in DENIAL_REASONS and code!="rate_limited":code="unavailable"
         with self._state_lock:
             self.state="blocked";self.reason=code;self.confidence="none"
             if code in DENIAL_REASONS:self._denied_reason=code
@@ -111,7 +112,7 @@ class RulesClient:
 
     async def _request(self,kind,payload,timeout):
         ws=self.ws
-        if ws is None:raise RulesError(self._denied_reason or "unavailable")
+        if ws is None:raise RulesError(self._denied_reason or self._transport_error)
         headers=getattr(getattr(ws,"response",None),"headers",{}) or {}
         if headers.get(HEADER)!=SCHEMA or not self.source:raise RulesError("adapter_unsupported")
         nonce=secrets.token_hex(16);future=asyncio.get_running_loop().create_future()

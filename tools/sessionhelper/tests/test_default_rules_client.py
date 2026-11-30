@@ -197,3 +197,66 @@ class DefaultRulesClientTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.client.pin,current,'DRD_RUNTIME_PIN: availability must not replace active native pin')
         self.assertEqual(calls,['rules_report_v1','rules_get_v1'],'only control requests, never native business turns')
         self.assertEqual(self.client.report()['state'],'update_pending');self.assertEqual(self.client.report()['pending_seq'],'2')
+
+    async def test_429_handshake_never_uses_cache_and_retries_online(self):
+        from sessionhelper.app import SessionHelper as App
+        from websockets.exceptions import InvalidStatus
+        from websockets.http11 import Response
+        from websockets.datastructures import Headers
+        await asyncio.to_thread(self.cache.install,offer(),boot_id='fixture-boot')
+        self.client.bind_loop();app=App.__new__(App);app.default_rules=self.client
+        app.cfg=types.SimpleNamespace(reconnect_min=2.0,reconnect_max=8.0,producer=False)
+        app.enroll_credential=None;app.sub_agents=None
+        loop=asyncio.get_running_loop();settled=asyncio.Event();online_started=asyncio.Event()
+        sleeping=asyncio.Event();retry=asyncio.Event();park=asyncio.Event()
+        spawns=[];attempts=[];backoffs=[]
+        def native():
+            try:
+                self.client.acquire_sync();self.client.configured();spawns.append('native')
+                loop.call_soon_threadsafe(online_started.set)
+            finally:loop.call_soon_threadsafe(settled.set)
+        app.adapter=types.SimpleNamespace(start=native)
+        async def once():
+            attempts.append(1)
+            if len(attempts)==1:raise InvalidStatus(Response(429,'Too Many Requests',Headers(),b''))
+            self.connect();await park.wait()
+        async def backoff(delay):
+            backoffs.append(delay);sleeping.set();await retry.wait()
+        app._run_once=once
+        with mock.patch('sessionhelper.app.asyncio.sleep',side_effect=backoff), mock.patch.object(self.cache,'load',wraps=self.cache.load) as load:
+            startup=asyncio.create_task(app.rules_native_startup_loop())
+            transport=asyncio.create_task(app._reconnect_forever())
+            try:
+                await asyncio.wait_for(sleeping.wait(),2);await asyncio.wait_for(settled.wait(),2)
+                self.assertFalse(spawns,'DRD_429_NO_CACHE: explicit 429 cannot spawn from valid cache')
+                load.assert_not_called()
+                self.assertEqual(self.client.report()['reason'],'rate_limited','DRD_429_REASON')
+                self.assertEqual(backoffs,[2.0],'DRD_429_BACKOFF')
+                self.assertFalse(transport.done(),'rate limiting must retain retry supervision')
+                self.assertFalse(startup.done(),'rate limiting must retain startup supervision')
+                retry.set();await asyncio.wait_for(online_started.wait(),3)
+                self.assertEqual(spawns,['native']);self.assertEqual(len(attempts),2)
+                self.assertFalse(self.client.report()['using_cache'],'DRD_429_ONLINE_REVALIDATE')
+            finally:
+                startup.cancel();transport.cancel();await asyncio.gather(startup,transport,return_exceptions=True)
+
+    async def test_429_repeated_backoff_with_rules_disabled_is_unchanged(self):
+        from sessionhelper.app import SessionHelper as App
+        from websockets.exceptions import InvalidStatus
+        from websockets.http11 import Response
+        from websockets.datastructures import Headers
+        app=App.__new__(App);app.default_rules=None;app.enroll_credential=None;app.sub_agents=None
+        app.cfg=types.SimpleNamespace(reconnect_min=2.0,reconnect_max=8.0,producer=False)
+        backoffs=[];done=asyncio.Event();park=asyncio.Event()
+        async def once():raise InvalidStatus(Response(429,'Too Many Requests',Headers(),b''))
+        async def backoff(delay):
+            backoffs.append(delay)
+            if len(backoffs)==2:done.set();await park.wait()
+        app._run_once=once
+        with mock.patch('sessionhelper.app.asyncio.sleep',side_effect=backoff):
+            task=asyncio.create_task(app._reconnect_forever())
+            try:
+                await asyncio.wait_for(done.wait(),2)
+                self.assertEqual(backoffs,[2.0,4.0],'DRD_429_EXPONENTIAL_BACKOFF')
+                self.assertFalse(task.done())
+            finally:task.cancel();await asyncio.gather(task,return_exceptions=True)

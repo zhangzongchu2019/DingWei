@@ -53,3 +53,5 @@ Codex文档按openai-docs技能读取当前官方manual（本地临时缓存，�
 
 
 2026-11-30实现恢复补充：M7返工复核5eb6fdd8与历史容量候选6a87ec5f已依序交件；③期限已顺延12-08T12Z，目标r70。当前新增只读原生装配探针/tmp/default-rules-native-loader-proof.py将随报告入Git，只输出合成标记布尔值/hash。首轮Codex探针错误地找HTTP instructions字段而失败；原生把系统指令放在input中system/developer role消息，改探针后私有与内置保留均证实，产品未为此修改。Claude首轮同样验证通过。当前全功能36例与Report三个定向PG例通过，仍不是最终SOURCE完整门。
+
+2026-11-30 16:45Z返工输入：review/togpt60lunazzc/default-rules-dist-impl-review-20261130 tip2b117371。只追加原分支。app.py的WS429分类与default_rules_client.py的transport错误保存/启动拒绝；internal/defaultrules/report.go固定reason增加rate_limited。回归test_default_rules_client.py真实重连监督/缓存/在线恢复，report_test.go闭集状态验证。0120只说明，无SQL/迁移变更。原始候选与证据保留，正式正文仍未指定、不发布。

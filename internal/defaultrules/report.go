@@ -106,7 +106,7 @@ func (r Report) validate() error {
 		return ErrIntegrity
 	}
 	switch r.Reason {
-	case "", "unavailable", "integrity_failed", "auth_failed", "scope_changed", "version_unknown", "revoked", "local_write_failed", "cache_expired", "clock_uncertain", "adapter_unsupported", "awaiting_rules", "loader_unconfirmed", "no_cache":
+	case "", "unavailable", "rate_limited", "integrity_failed", "auth_failed", "scope_changed", "version_unknown", "revoked", "local_write_failed", "cache_expired", "clock_uncertain", "adapter_unsupported", "awaiting_rules", "loader_unconfirmed", "no_cache":
 	default:
 		return ErrIntegrity
 	}

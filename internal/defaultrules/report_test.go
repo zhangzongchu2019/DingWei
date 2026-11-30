@@ -88,3 +88,14 @@ func TestReportRejectsUnboundedPrivateFieldsAndImpossibleEvidence(t *testing.T) 
 		}
 	}
 }
+
+func TestReportRateLimitedIsBlockedNotCached(t *testing.T) {
+	r := Report{ClientInstance: strings.Repeat("c", 16), HelperBoot: strings.Repeat("b", 16), CLIGeneration: "1", State: "blocked", Confidence: "none", Reason: "rate_limited"}
+	if err := r.validate(); err != nil {
+		t.Fatal("DRD_429_REPORT: bounded rate-limit refusal must be observable", err)
+	}
+	r.UsingCache = true
+	if err := r.validate(); err == nil {
+		t.Fatal("DRD_429_REPORT_CACHE: refusal cannot claim cache admission")
+	}
+}

@@ -153,3 +153,8 @@ Service仅在验证前检查4096容量不够，验证后第二次持锁写入前
 Linux/POSIX矩阵实际验证Claude Code2.1.215文本append、Codex0.172.0 app-server config/read加新thread/start。隔离HOME及原生私有文件，用本机HTTP模拟provider执行两次明确合成装配请求；只存标记存在布尔值/长度/hash，不存请求正文、headers或URL。Claude保留私有全局/项目CLAUDE.md与原append，Codex保留全局/项目AGENTS.md、原有效developer配置及原context provider；内置系统块hash与不加平台默认的原生基线逐字相同。模拟服务明确拒绝推理，没有真实模型调用；这证明该精确入口装配，不证明模型服从，也不将所有运行自动标loader_confirmed。实际运行仅上报adapter_configured。
 
 Gemini未安装，未知CLI、tmux、未证明的旧thread、共享HOME和子运行时仍不启用；跨OS不冒认同矩阵。缓存离线时钟目前仅验证Linux同boot单调时钟，不能证明的系统/重启按clock_uncertain拒降级。当前共享ref83478d206只有体积读取，不是指定首版发布commit；平台开关缺省关闭，不自发布。
+
+## 2026-11-30 复核返工：429与0120（DRD-003/006/008）
+来源：组长16:45Z返工单，复核2b117371。HTTP429是明确限流响应，映射固定临时transport原因rate_limited，不属于unavailable；RulesClient断连保存本次transport原因，启动获取无WS时原样拒绝，cache.load不执行。状态可报告blocked/rate_limited（Go固定词表增加一项），保留原2倍、有上限的重连退避；认证成功后的控制请求完整校验成功才启动。限流不是规则撤销，不写持久denial、不破坏last-good，也不热换已有CLI pin。无规则特性时旧连接退避不变。401/403及其他原分类不变。
+
+0120由通用迁移账在规则开关之前执行：技术上接受加性schema随新二进制启动，但“默认关闭”只表示功能关闭，不表示数据库零写。新增六表、append-only函数/触发器和迁移账；只引用已有np_group外键，未改既有业务表/行。迁移事务可能获取DDL锁，故仍须纳入发布备份/维护与迁移门。回退应用/配置时保留0120 schema及账，不DROP、不删账、不虚构down；未独立实测完整旧二进制读写兼容，不能以加性分析代替该证据。此说明不授权部署或现网DDL。
