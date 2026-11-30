@@ -34,7 +34,7 @@
 |新增专项|开发态末轮rc0；同源码由固定SOURCE整门复验|13根测试，含真实Unix IPC|
 |原outbound专项|开发态修后rc0；同源码由固定SOURCE整门复验|73例|
 
-构建结束 BUILD_TESTS_OK，固定SOURCE门前后工作区均为空，df原文在同目录。部分完整套件有设计性测试skip，见原始输出；未以跳过代替本单四形态/授权/撤修验收。主分支不改Hub，按本切片要求无需额外Hub整包门。
+构建结束 BUILD_TESTS_OK，固定SOURCE门前后工作区均为空，df原文在同目录。原始输出未出现 unittest 跳过汇总或 Go 的 --- SKIP；bridge resubscribe skipped 是事件去重计数，不是测试跳过。本单四形态/授权/撤修验收均执行。主分支不改Hub，按本切片要求无需额外Hub整包门。
 
 所有门用环境白名单，显式隔离 HOME、WP_DB_PATH、WP_ADDR、WP_INTERNAL_ADDR、短 TMPDIR，剥继承 SH_/DINGWEI_；本机临时 PG/SQLite/IPC，无生产访问、无真实 LLM。每门 START/RUN 元数据记录 SOURCE、起止、dirty、rc，开门前 df 原文留存。SHA256SUMS 覆盖 evidence 全部文件；没有凭据或环境值转储。
 
