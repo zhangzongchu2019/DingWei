@@ -1,4 +1,6 @@
-# 默认规则分发设计（未批准、未实现）
+# 默认规则分发设计（D1～D7已批，实现中）
+
+2026-11-30更新：㊿-补215已按建议批准D1～D7；S-DEFAULT-RULES-DIST-IMPL授权实现，原文中的“未来/建议”用于溯源，策略按已批选择执行。尚未发布正文或推行。
 
 ## 1. 选择与可复用部分
 
@@ -56,7 +58,7 @@ helper首选已有认证WS，避免复制key/secret或另造登录。Hub在认�
 | `local_write_failed` | blocked，旧快照保留；不能标已加载新版本 | DRD-003 |
 | `adapter_unsupported` | blocked或推行未启用，明确unknown，不伪造loaded | DRD-004/008 |
 
-24h降级确实有离线期间新撤销不可知的风险；不缓存/恢复认证权限，仅保留规则文字。D1若选全停，只收紧unavailable分支，不改其余完整性和作用域边界。
+24h降级确实有离线期间新撤销不可知的风险；不缓存/恢复认证权限，仅保留规则文字。D1已按24h建议批准，不扩大其他失败的缓存回退。
 
 ## 5. 每种CLI的加载方式（DRD-004/007）
 
@@ -123,3 +125,31 @@ Hub在认证连接/代际下保存最新样本，断开即失效；MCP自报也�
 | V-09 | 更新中长回合不重载、无模型独立回合、无业务重发，下一次受控新上下文生效；回退新seq、混合版本逐席unknown可见 | DRD-008 |
 
 以上均为未来实现/复核的必测设计，不报绿。当前仅OpenSpec文档与仓库canonical门可实跑。所有新接口状态/错误对应：发布事务与publish_conflict→001；get/result及auth_failed/scope_changed→002；启动状态和写盘/缓存错误→003；adapter_unsupported/CLI接线→004；MCP双工具与version_unknown/revoked→005；report/result、Console/confidence/TTL→006；层级/overlay/scope→007；update_pending/能力位/rollback→008；格式限额/不记正文→009。
+
+## 2026-11-30 实现补充（DRD-001～009；候选仍在验证）
+
+- 发布侧实现 `internal/defaultrules`，PG0120 的六张表与不可变触发器；角色/精确scope授权、激活CAS和撤销在同一事务。仅平台管理员可委托发布和绑定现有项目编组；委托不递归、不生成成员身份。受既有Console会话和Origin守卫保护的 `POST /api/console/default-rules` 从服务端配置的Git对象仓读取两个固定原文，客户端不能指定仓路径、URL、actor或任意正文。新平台启动开关 `DW_DEFAULT_RULES=1`，另须配置 `DW_DEFAULT_RULES_GIT_DIR`、既有公开origin和租户；不开关保持原有工具集。不自动发布共享分支。
+- helper/Hub 通过 `X-DW-Default-Rules: default-rules/v1` 双向协商；受信来源由认证握手的 `X-DW-Default-Rules-Source` 固定。规则子类型在通用业务分派之前消费，包括未知/拒绝类型。读取总预算10秒、最多两次，控制发送间隔至少1.05秒；重复键/字段大小写/未知字段均拒绝，不将原文写入普通日志。
+- 双文档及可选overlay构成不可变bundle。overlay的精确固定使用 `overlay_version/overlay_hash`；项目映射只绑定已有授权编组，按当前PG身份/成员/临时编组期限解析。多个有效编组overlay且未明确绑定项目时拒绝选择；不会任选一组。报告校验已运行旧pin，不因后来新增overlay或发布新版本就把旧CLI改标为新版。
+- 缓存只写席位自有目录，700/600、O_NOFOLLOW与fd相对操作；完整文件集和derived context同步后才切last-good。derived格式 `effective-defaults/v1` 进入bundle摘要以隔离生成器版本。每次启动重新核原文及派生上下文；并发启动返回各自pin而非全局最新指针。离线只接受24小时内同身份缓存，并核墙钟、单调钟和同一次OS启动；`no_cache/cache_expired/clock_uncertain`均阻止启动。规则缓存仅对POSIX Python>=3.11的安全fd操作启用；Linux boot标识已接，其他系统未验证降级时拒绝使用旧缓存。
+- 精确原生适配初始矩阵：Claude Code 2.1.215使用追加文本，保留原append值及原argv；限制64KiB，不截断。Codex 0.172.0的新driver thread使用当前app-server `config/read`的有效developer_instructions加原context_provider，与新规则组合后传thread/start，保留provider/动态工具；只在真实创建返回之后报告configured。没有模型回合/服从证明，不报告loader_confirmed。首次进程、PTY重启、driver重建和新thread均有屏障；私有端点遗留binding、未知resume、tmux、交互Codex、Gemini及子运行时在未验证矩阵中拒绝启动，保留旧现场。不得把schema/--help通过当真实模型加载证明。
+- 状态报告与业务心跳v1分离，60秒周期/180秒TTL，cache_age_sec固定为启动降级采用时的年龄。MCP双codec的介绍/全文/自报同源；2026保留private和正ttl，2025不增其元数据。MCP自报降为client_reported，Console读取时通过现有extseat.Recheck再核当前授权；报告不生成任何新业务授权。Console仅列本用户当前active席位，无跨组任意查询；新独立页 `/console/default-rules` 区分下载、配置、自报、过期、待下次启动与缓存事实，刷新失败清旧状态。
+
+正式规则正文commit尚待组长定稿；当前所有发布及CLI协议测试仅用合成文档。没有部署、没有拉起真实helper或调用真实模型，没有修改私有指令文件。各项门和撤修验证尚在进行，以最终交件固定源码和原始日志为准。
+
+
+## 实现补充：启动与拒绝持久化（DRD-003、004、006、008、009）
+
+首个认证连接结果由既有重连循环分类；单个长驻启动监督器在首结果前不拉CLI。认证成功走完整Get，纯不可达才尝试24小时/同boot/同scope校验缓存。成功或blocked后监督器保持存活，不能正常返回取消WS；terminal/mirror不再重复启动，拒绝后不在0.2秒循环重试，下次认证连接或操作者重启才重试。
+
+已知拒绝另写700目录/600文件denied.json，仅固定schema/reason/随机token，不破坏旧不可变快照。每次完整在线校验前捕获token；缓存锁内只允许同token激活并清拒绝。验证与落盘之间收到新的拒绝，token变化或连接代际变化使旧安装失败；不能重启后断网绕过已知撤销。坏拒绝记录安全失败。新CLI所用pin/阶段/confidence以短RLock提交/读取，不持该锁await网络；启动锁只由工作线程持有。blocked报告不带失效pin，旧字节仅本地留存，不冒称已加载。
+
+已运行上下文仍固定pin，不因available变化热换；明确失效会阻止下一次输入，检查位于native实际提交记录/写入前以及PTY各输入入口，不自动重发、伪造ACK或停止既有回合。Codex新transport遇已有thread按已批D7拒绝；同进程已知上下文只在当前pin一致时继续，未知或旧pin续接拒绝。已知thread表上限64，淘汰后保守拒续接，不猜已加载版本。
+
+Service仅在验证前检查4096容量不够，验证后第二次持锁写入前重核；已有身份可刷新，断开释放同transport限速键与报告。观测TTL/来源仍不是实际服从证明。
+
+## 精确CLI证据与推行边界（DRD-004、006）
+
+Linux/POSIX矩阵实际验证Claude Code2.1.215文本append、Codex0.172.0 app-server config/read加新thread/start。隔离HOME及原生私有文件，用本机HTTP模拟provider执行两次明确合成装配请求；只存标记存在布尔值/长度/hash，不存请求正文、headers或URL。Claude保留私有全局/项目CLAUDE.md与原append，Codex保留全局/项目AGENTS.md、原有效developer配置及原context provider；内置系统块hash与不加平台默认的原生基线逐字相同。模拟服务明确拒绝推理，没有真实模型调用；这证明该精确入口装配，不证明模型服从，也不将所有运行自动标loader_confirmed。实际运行仅上报adapter_configured。
+
+Gemini未安装，未知CLI、tmux、未证明的旧thread、共享HOME和子运行时仍不启用；跨OS不冒认同矩阵。缓存离线时钟目前仅验证Linux同boot单调时钟，不能证明的系统/重启按clock_uncertain拒降级。当前共享ref83478d206只有体积读取，不是指定首版发布commit；平台开关缺省关闭，不自发布。

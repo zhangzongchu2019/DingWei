@@ -244,6 +244,8 @@ class CLIAdapter:
             if self.ready.is_set() or self.child.isalive():
                 return
             self.child = None
+        guard=getattr(self,"before_native_start",None)
+        if callable(guard):guard()
         self.started_at = time.time()
         if not self.stopping.is_set():
             self.closed.clear()
@@ -261,6 +263,8 @@ class CLIAdapter:
             timeout=0.2,
             dimensions=(self.win_rows, self.win_cols),
         )
+        confirmed=getattr(self,"after_native_start",None)
+        if callable(confirmed):confirmed()
         self.reader = threading.Thread(target=self._read_loop, name="sessionhelper-cli-reader", daemon=True)
         self.reader.start()
         deadline = time.time() + self.cfg.cli_ready_timeout
@@ -294,6 +298,8 @@ class CLIAdapter:
     def start_tmux(self) -> None:
         if self.ready.is_set():
             return
+        guard=getattr(self,"before_native_start",None)
+        if callable(guard):guard()
         self.started_at = time.time()
         self.last_output_at = 0.0
         subprocess.run(["tmux", "kill-session", "-t", self.tmux_session], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5)
@@ -470,6 +476,8 @@ class CLIAdapter:
 
     def inject_text(self, text: str) -> None:
         self.wait_for_web_idle()
+        rules_check=getattr(self,"before_business_input",None)
+        if callable(rules_check):rules_check()
         with self.write_lock:
             if self.launch_mode == "tmux":
                 self.send_tmux_text(text)
@@ -484,6 +492,8 @@ class CLIAdapter:
             self.submit_enter()
 
     def submit_enter(self) -> None:
+        rules_check=getattr(self,"before_business_input",None)
+        if callable(rules_check):rules_check()
         if self.launch_mode == "tmux":
             subprocess.run(["tmux", "send-keys", "-t", self.tmux_session, "Enter"], check=False, timeout=5)
             return
@@ -495,6 +505,8 @@ class CLIAdapter:
             return
         if not self.start():
             return
+        rules_check=getattr(self,"before_business_input",None)
+        if callable(rules_check):rules_check()
         self.web_typing_until = time.time() + 0.8
         with self.write_lock:
             if self.launch_mode == "tmux":
@@ -527,6 +539,8 @@ class CLIAdapter:
         return ""
 
     def send_tmux_text(self, text: str) -> None:
+        rules_check=getattr(self,"before_business_input",None)
+        if callable(rules_check):rules_check()
         # send-keys -l treats the text literally, so punctuation and spaces are
         # not interpreted as tmux key names.
         prepared = self.prepare_input_text(text)
@@ -731,6 +745,8 @@ class CLIAdapter:
         self.last_output_at = 0.0
         self.started_at = time.time()
         try:
+            guard=getattr(self,"before_native_start",None)
+            if callable(guard):guard()
             self.child = pexpect.spawn(
                 self.command[0],
                 self.command[1:],
@@ -741,6 +757,8 @@ class CLIAdapter:
                 timeout=0.2,
                 dimensions=(self.win_rows, self.win_cols),
             )
+            confirmed=getattr(self,"after_native_start",None)
+            if callable(confirmed):confirmed()
         except Exception as exc:  # noqa: BLE001
             self.output_q.put(f"\r\n[sessionHelper] CLI 重启失败: {exc}\r\n")
             return False

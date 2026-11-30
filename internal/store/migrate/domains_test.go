@@ -115,7 +115,7 @@ func TestLedgerInDomains_PartitionsRealLedger(t *testing.T) {
 	// 🔴 名单写死：本格钉的是【真账本里现在有哪几条、各属哪个域】，引 Ledger() 去比就是自己比自己。
 	hub := names(mustLedgerIn(t, HubDomains()))
 
-	if strings.Join(hub, ",") != coreEntry+","+frozenIdentityEntry+",0101_group_communication.sql,0102_device_claim.sql,0103_agent_last_source_r31.sql,0104_np_session_created_at.sql,0105_extseat.sql,0106_tempgroup.sql,0107_mcpgw_oauth.sql,0108_extseat_short_name.sql,0110_extseat_expect_reply.sql,0111_extseat_feishu_copy.sql,0112_np_agent_display_name.sql,0113_extseat_groups.sql,0114_agent_feishu_summary_copy.sql,0115_mcpgw_dcr.sql,0116_extseat_dedup.sql,0117_live_consent_targets.sql,0118_feishu_reply_route_phase1.sql,0119_feishu_account_observation.sql,0200_hosted_r30_baseline.sql,0201_hosted_node_access_r31.sql,0300_console_transport_slot.sql" {
+	if strings.Join(hub, ",") != coreEntry+","+frozenIdentityEntry+",0101_group_communication.sql,0102_device_claim.sql,0103_agent_last_source_r31.sql,0104_np_session_created_at.sql,0105_extseat.sql,0106_tempgroup.sql,0107_mcpgw_oauth.sql,0108_extseat_short_name.sql,0110_extseat_expect_reply.sql,0111_extseat_feishu_copy.sql,0112_np_agent_display_name.sql,0113_extseat_groups.sql,0114_agent_feishu_summary_copy.sql,0115_mcpgw_dcr.sql,0116_extseat_dedup.sql,0117_live_consent_targets.sql,0118_feishu_reply_route_phase1.sql,0119_feishu_account_observation.sql,0120_default_rules_distribution.sql,0200_hosted_r30_baseline.sql,0201_hosted_node_access_r31.sql,0300_console_transport_slot.sql" {
 		t.Errorf("HubDomains 取到 %v，要 %s（core＋identity，🔴 不含 fanout 的 %s）",
 			hub, coreEntry+","+frozenIdentityEntry, frozenFanoutEntry)
 	}
@@ -221,7 +221,7 @@ func TestMigrate_DomainScopingOnRealLedger(t *testing.T) {
 			t.Fatalf("Migrate(HubDomains): %v", err)
 		}
 
-		if strings.Join(rep.Applied, ",") != coreEntry+","+frozenIdentityEntry+",0101_group_communication.sql,0102_device_claim.sql,0103_agent_last_source_r31.sql,0104_np_session_created_at.sql,0105_extseat.sql,0106_tempgroup.sql,0107_mcpgw_oauth.sql,0108_extseat_short_name.sql,0110_extseat_expect_reply.sql,0111_extseat_feishu_copy.sql,0112_np_agent_display_name.sql,0113_extseat_groups.sql,0114_agent_feishu_summary_copy.sql,0115_mcpgw_dcr.sql,0116_extseat_dedup.sql,0117_live_consent_targets.sql,0118_feishu_reply_route_phase1.sql,0119_feishu_account_observation.sql,0200_hosted_r30_baseline.sql,0201_hosted_node_access_r31.sql,0300_console_transport_slot.sql" {
+		if strings.Join(rep.Applied, ",") != coreEntry+","+frozenIdentityEntry+",0101_group_communication.sql,0102_device_claim.sql,0103_agent_last_source_r31.sql,0104_np_session_created_at.sql,0105_extseat.sql,0106_tempgroup.sql,0107_mcpgw_oauth.sql,0108_extseat_short_name.sql,0110_extseat_expect_reply.sql,0111_extseat_feishu_copy.sql,0112_np_agent_display_name.sql,0113_extseat_groups.sql,0114_agent_feishu_summary_copy.sql,0115_mcpgw_dcr.sql,0116_extseat_dedup.sql,0117_live_consent_targets.sql,0118_feishu_reply_route_phase1.sql,0119_feishu_account_observation.sql,0120_default_rules_distribution.sql,0200_hosted_r30_baseline.sql,0201_hosted_node_access_r31.sql,0300_console_transport_slot.sql" {
 			t.Errorf("Applied = %v，要 Hub 域迁移按字典序全部应用", rep.Applied)
 		}
 		for _, tbl := range append(hubTables, r31HostedTableNames()...) {
@@ -236,8 +236,8 @@ func TestMigrate_DomainScopingOnRealLedger(t *testing.T) {
 		}
 		rows := ledgerRows(t, pool)
 
-		if len(rows) != 23 || rows["0103_agent_last_source_r31.sql"].digest == "" || rows["0200_hosted_r30_baseline.sql"].digest == "" || rows["0201_hosted_node_access_r31.sql"].digest == "" || rows["0102_device_claim.sql"].digest == "" || rows[coreEntry].digest == "" || rows[frozenIdentityEntry].digest == "" || rows["0101_group_communication.sql"].digest == "" || rows["0112_np_agent_display_name.sql"].digest == "" || rows["0113_extseat_groups.sql"].digest == "" || rows["0116_extseat_dedup.sql"].digest == "" {
-			t.Errorf("账上读到 %v，要 Hub 域二十三条（含 %s 与 %s）", keysOf(rows), coreEntry, frozenIdentityEntry)
+		if len(rows) != 24 || rows["0103_agent_last_source_r31.sql"].digest == "" || rows["0200_hosted_r30_baseline.sql"].digest == "" || rows["0201_hosted_node_access_r31.sql"].digest == "" || rows["0102_device_claim.sql"].digest == "" || rows[coreEntry].digest == "" || rows[frozenIdentityEntry].digest == "" || rows["0101_group_communication.sql"].digest == "" || rows["0112_np_agent_display_name.sql"].digest == "" || rows["0113_extseat_groups.sql"].digest == "" || rows["0116_extseat_dedup.sql"].digest == "" || rows["0120_default_rules_distribution.sql"].digest == "" {
+			t.Errorf("账上读到 %v，要 Hub 域二十四条（含 %s 与 %s）", keysOf(rows), coreEntry, frozenIdentityEntry)
 		}
 
 		if _, ok := rows[frozenFanoutEntry]; ok {
@@ -303,7 +303,7 @@ func TestMigrate_DomainScopingOnRealLedger(t *testing.T) {
 			t.Fatalf("在生产 Hub 现状上跑 Hub 侧 Migrate 竟然报错（部署会起不来）: %v", err)
 		}
 
-		if strings.Join(rep.Applied, ",") != "0101_group_communication.sql,0102_device_claim.sql,0103_agent_last_source_r31.sql,0104_np_session_created_at.sql,0105_extseat.sql,0106_tempgroup.sql,0107_mcpgw_oauth.sql,0108_extseat_short_name.sql,0110_extseat_expect_reply.sql,0111_extseat_feishu_copy.sql,0112_np_agent_display_name.sql,0113_extseat_groups.sql,0114_agent_feishu_summary_copy.sql,0115_mcpgw_dcr.sql,0116_extseat_dedup.sql,0117_live_consent_targets.sql,0118_feishu_reply_route_phase1.sql,0119_feishu_account_observation.sql,0200_hosted_r30_baseline.sql,0201_hosted_node_access_r31.sql,0300_console_transport_slot.sql" {
+		if strings.Join(rep.Applied, ",") != "0101_group_communication.sql,0102_device_claim.sql,0103_agent_last_source_r31.sql,0104_np_session_created_at.sql,0105_extseat.sql,0106_tempgroup.sql,0107_mcpgw_oauth.sql,0108_extseat_short_name.sql,0110_extseat_expect_reply.sql,0111_extseat_feishu_copy.sql,0112_np_agent_display_name.sql,0113_extseat_groups.sql,0114_agent_feishu_summary_copy.sql,0115_mcpgw_dcr.sql,0116_extseat_dedup.sql,0117_live_consent_targets.sql,0118_feishu_reply_route_phase1.sql,0119_feishu_account_observation.sql,0120_default_rules_distribution.sql,0200_hosted_r30_baseline.sql,0201_hosted_node_access_r31.sql,0300_console_transport_slot.sql" {
 			t.Errorf("Applied=%v, want all pending Hub migrations including session creation time", rep.Applied)
 		}
 
@@ -312,20 +312,20 @@ func TestMigrate_DomainScopingOnRealLedger(t *testing.T) {
 		}
 		after := baseTables(t, pool, schema)
 		// Preserve every old table; explicitly allow A five tables and B two,
-		// alongside the original34 additions. The pending ledger grows19+2 entries.
+		// alongside the original34 additions. The new rules change adds exactly six tables and one ledger entry.
 		filtered := make([]string, 0, len(after))
 		for _, table := range after {
-			if !strings.HasPrefix(table, "np_temp_group") && table != "mcpgw_oauth" && table != "np_device_claim" && table != "np_external_principal" && table != "np_extseat" && table != "np_extseat_token" && table != "np_extseat_inbox" && table != "np_extseat_outbox" && table != "np_extseat_send_key" && table != "np_extseat_feishu_copy" && table != "np_agent_feishu_copy_outbox" && table != "mcpgw_dcr_client" && table != "mcpgw_dcr_binding" && table != "mcpgw_dcr_bucket" && table != "np_consent_target_policy" && table != "np_consent_target_member" && table != "np_consent_target_audit" && table != "console_transport_slot" && table != "np_fr1_guard_state" && table != "np_fr1_send_fence" && table != "np_fr1_outbound_intent" && table != "np_fr1_sent_map" && table != "np_fr1_reply_operation" && table != "np_feishu_account_observation" && table != "np_feishu_account_audit" && !strings.HasPrefix(table, "g4_") {
+			if !strings.HasPrefix(table, "np_temp_group") && table != "mcpgw_oauth" && table != "np_device_claim" && table != "np_external_principal" && table != "np_extseat" && table != "np_extseat_token" && table != "np_extseat_inbox" && table != "np_extseat_outbox" && table != "np_extseat_send_key" && table != "np_extseat_feishu_copy" && table != "np_agent_feishu_copy_outbox" && table != "mcpgw_dcr_client" && table != "mcpgw_dcr_binding" && table != "mcpgw_dcr_bucket" && table != "np_consent_target_policy" && table != "np_consent_target_member" && table != "np_consent_target_audit" && table != "console_transport_slot" && table != "np_fr1_guard_state" && table != "np_fr1_send_fence" && table != "np_fr1_outbound_intent" && table != "np_fr1_sent_map" && table != "np_fr1_reply_operation" && table != "np_feishu_account_observation" && table != "np_feishu_account_audit" && table != "np_rules_release" && table != "np_rules_activation" && table != "np_rules_current" && table != "np_rules_revocation" && table != "np_rules_publisher" && table != "np_rules_project_binding" && !strings.HasPrefix(table, "g4_") {
 				filtered = append(filtered, table)
 			}
 		}
 
-		if len(after) != len(before)+41 || strings.Join(before, ",") != strings.Join(filtered, ",") {
+		if len(after) != len(before)+47 || strings.Join(before, ",") != strings.Join(filtered, ",") {
 			t.Errorf("表清单动了：\n迁前 %v\n迁后 %v", before, after)
 		}
 		afterRows := ledgerRows(t, pool)
 
-		if len(afterRows) != len(beforeRows)+21 {
+		if len(afterRows) != len(beforeRows)+22 {
 			t.Errorf("账多了条目：迁前 %v、迁后 %v", keysOf(beforeRows), keysOf(afterRows))
 		}
 		for name, r := range beforeRows {

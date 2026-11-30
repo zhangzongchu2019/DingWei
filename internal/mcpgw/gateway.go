@@ -6,6 +6,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"github.com/zhangzongchu2019/dingwei/internal/defaultrules"
 	"io"
 	"log/slog"
 	"mime"
@@ -73,6 +74,7 @@ type Config struct {
 	DCR          *DCR
 	SendReplyMax time.Duration
 	Now          func() time.Time
+	Rules        RulesProvider
 }
 type Gateway struct{ cfg Config }
 
@@ -207,6 +209,13 @@ var errorRules = []struct {
 	{extshared.ErrQueueFull, 429, 1029, "queue_full"},
 	{errParams, 400, -32602, "invalid_params"},
 	{errMethod, 404, -32601, "method_not_found"},
+	{defaultrules.ErrIntegrity, 400, 1014, "integrity_failed"},
+	{defaultrules.ErrForbidden, 403, 1003, "auth_failed"},
+	{defaultrules.ErrScope, 403, 1003, "scope_changed"},
+	{defaultrules.ErrUnknown, 404, 1004, "version_unknown"},
+	{defaultrules.ErrRevoked, 403, 1003, "revoked"},
+	{defaultrules.ErrUnavailable, 503, 1053, "unavailable"},
+	{defaultrules.ErrConflict, 429, 1029, "report_rate_limited"},
 	{context.Canceled, 408, 1008, "request_cancelled"},
 	{context.DeadlineExceeded, 408, 1008, "request_timeout"},
 }
@@ -348,8 +357,11 @@ func (g *Gateway) mcpAuthorized(w http.ResponseWriter, r *http.Request, seat ext
 	switch q.Method {
 	case "server/discover":
 		result = map[string]any{"resultType": "complete", "supportedVersions": []string{ProtocolVersion}, "capabilities": map[string]any{"tools": map[string]any{}}, "_meta": serverInfoMeta()}
+		if g.cfg.Rules != nil {
+			result.(map[string]any)["_meta"].(map[string]any)["dingwei/defaultRules"] = g.rulesIntroduction(r.Context(), seat)
+		}
 	case "tools/list":
-		result = map[string]any{"resultType": "complete", "tools": toolDefinitions(g.cfg.SendReplyMax), "ttlMs": toolsListTTLMS, "cacheScope": toolsListCacheScope, "_meta": serverInfoMeta()}
+		result = map[string]any{"resultType": "complete", "tools": g.defaultRulesTools(r.Context(), seat), "ttlMs": toolsListTTLMS, "cacheScope": toolsListCacheScope, "_meta": serverInfoMeta()}
 	case "tools/call":
 		var data any
 		data, e = g.call(r.Context(), seat, q.Params.Name, q.Params.Arguments)

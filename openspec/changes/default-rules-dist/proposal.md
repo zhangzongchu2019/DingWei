@@ -4,7 +4,7 @@
 
 默认协作规则目前混在旧版启动资料、Hub 动态 onboarding guide 与各席位本地文件中。guide 暂存后拼入首条业务输入，不能保证 CLI 启动前取得最新正式规则；其已接收、已暂存和已送入模型也没有统一的版本证据。共同修订中的规则还不能自动作为正式发布。因此需要设计一个可授权发布、按字节校验、失败可判、客户端实际加载状态可观测的同源分发机制，同时保留私有指令与现有通信边界。
 
-来源：[业主裁定 ㊿-补211～213](https://git.code.tencent.com/wego-ai/dingwei/blob/61e292452c3d7a8ec50b1d0aa160de3d2509469b/docs/rulings/S-TEAM-MIGRATE-HOSTED-20261017.md)，以及 S-DEFAULT-RULES-DIST-20261129（2026-11-29T03:06:54Z）。212 要求 helper 启动时先下载规则再启动 CLI；213 要求 MCP 认证后提供同源规则介绍。本单只设计，不实现、改规则正文、启用发布或部署。
+来源：[业主裁定 ㊿-补211～213](https://git.code.tencent.com/wego-ai/dingwei/blob/61e292452c3d7a8ec50b1d0aa160de3d2509469b/docs/rulings/S-TEAM-MIGRATE-HOSTED-20261017.md)，以及 S-DEFAULT-RULES-DIST-20261129（2026-11-29T03:06:54Z）。212 要求 helper 启动时先下载规则再启动 CLI；213 要求 MCP 认证后提供同源规则介绍。原单仅设计；业主㊿-补215于2026-11-30批准D1～D7，并派S-DEFAULT-RULES-DIST-IMPL实现T-06～10，目标r70。插队复核及容量单交件后现恢复实现，期限2026-12-08T12:00:00Z。真实首版正文commit仍待组长指定，本实现仅用合成fixture，不发布、不部署。
 
 ## What Changes
 
@@ -12,11 +12,11 @@
 - helper 复用已认证 WS，在所有 CLI 启动路径之前取得快照、校验并原子落盘；CLI 适配器把快照加入原有上下文，不覆盖私有文件。
 - MCP 两种 codec 复用同一发布解析器；旧协议使用 initialize.instructions，新协议使用已有发现/工具面与独立规则工具。
 - 发布、下载、配置给 CLI、客户端自报加载分别可见；运行中的规则默认固定，只提示更新可用。
-- 新增一个能力、9 条需求。所有 SHALL/MUST 都是待批准的目标契约，不表示当前实现已具备。
+- 新增一个能力、9 条需求。D1～D7已批准，当前SHALL/MUST为本实现的验收契约；自测证据与待独立复核结果区分。
 
 ## Impact / 非目标
 
-未来涉及 Hub、现有 PG repo 装配、helper guide/driver/CLI 适配层、MCP gateway 和 Console 只读观测。当前提交仅新增本 change；不更改 docs/rules 两份正文、不替换 /opt 文件、不改 VERSION、不动现网、r68 或其他候选分支。不把规则分发当成模型强制执行器，也不新增业务授权。
+本实现涉及Hub、现有PG repo装配、helper/driver/CLI适配层、MCP gateway和Console只读观测；不更改 docs/rules 两份正文、不替换 /opt 文件、不改 VERSION、不动现网、r68 或其他候选分支。不把规则分发当成模型强制执行器，也不新增业务授权。
 
 ## 待确认假设
 
@@ -27,7 +27,7 @@
 
 ## 待 PM 决策
 
-下表均未批准；建议只用于本设计的验收示例。业主已批准的是设计方向，不是以下具体策略。
+下表D1～D7均已按建议批准（业主㊿-补215，组长11-30派单）。保留原选项便于追溯，不再等待重复确认；首版正文commit、独立复核与逐席启用仍为外部步骤。
 
 | 编号 | 选项 | 建议及代价 |
 |---|---|---|
@@ -41,4 +41,4 @@
 
 ## 交付与当前状态
 
-交付 proposal、design、context、规格增量与 tasks；OpenSpec strict 及仓库强制 canonical 门原始记录在本 change 的 evidence。当前无实现任务授权。组长核收后交业主过目，再定上述选项、实现版本和任务。
+交付 proposal、design、context、规格增量与 tasks；OpenSpec strict 及仓库强制 canonical 门原始记录在本 change 的 evidence。实现授权已具备；交件以机制和合成fixture为限。正式规则正文、独立复核、上线及逐席启用另由组长安排，本分支不自行发布。

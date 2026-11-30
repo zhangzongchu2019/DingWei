@@ -928,6 +928,8 @@ class CodexProtocolDriver(Driver):
             # start() as complete.
             if self._rpc is not None and self._rpc.healthy() and self._initialized:
                 return
+            guard=getattr(self,"before_native_start",None)
+            if callable(guard):guard()
             if self._rpc is not None and hasattr(self._rpc, 'broker') and not self._rpc.closed:
                 # Reuse this seat's broker on reconnect. A lane never creates
                 # or independently tears down the shared physical transport.
@@ -1281,6 +1283,8 @@ class CodexProtocolDriver(Driver):
                     return DeliveryReceipt(id=envelope_id, state="queued", source="local_queue", detail=idle_error)
                 if not self._busy_admission.before_submit(envelope_id):
                     return DeliveryReceipt(id=envelope_id, state="unknown", source="local_queue", detail="busy wait cancelled; no submission")
+                rules_check=getattr(self,"before_business_input",None)
+                if callable(rules_check):rules_check()
                 params = {
                     "threadId": self._thread_id,
                     "input": [{"type": "text", "text": body}],
@@ -1805,12 +1809,16 @@ class CodexProtocolDriver(Driver):
             params["modelProvider"] = self._model_provider
         if getattr(self,'dynamic_tools',None):params['dynamicTools']=self.dynamic_tools
         if callable(getattr(self,'context_provider',None)):params['developerInstructions']=self.context_provider(instructions=True)
+        rules_context=getattr(self,"default_rules_context",None)
+        if callable(rules_context):rules_context(params)
         if replacing_thread_id and hasattr(self._rpc, 'replace_root_thread'):
             result = self._rpc.replace_root_thread(replacing_thread_id, params)
         else:
             result = self._request("thread/start", params)
         thread = result.get("thread", {})
         self._thread_id = thread["id"]
+        confirmed=getattr(self,"default_rules_context_confirmed",None)
+        if callable(confirmed):confirmed()
         self.native_tools_bound=bool(getattr(self,"dynamic_tools",None))
         self._session_id = self._thread_id
         if hasattr(self._rpc,'bind_thread'):self._rpc.bind_thread(self._thread_id)
@@ -1834,6 +1842,8 @@ class CodexProtocolDriver(Driver):
         return (self._rpc, self._connection_generation, self._thread_id,getattr(self._rpc,"generation",0))
 
     def _validate_bound_thread(self) -> None:
+        rules_check=getattr(self,"default_rules_thread_check",None)
+        if callable(rules_check):rules_check()
         if self._verified_binding == self._binding_key():
             return
         try:

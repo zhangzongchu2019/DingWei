@@ -41,3 +41,15 @@ Codex文档按openai-docs技能读取当前官方manual（本地临时缓存，�
 随后只补设计中seq十进制编码、Codex原developer配置保留、mcp-cacheable-result既有private/正TTL边界和观测降级字段说明，以及本次证据/任务记录；产品、测试、依赖、VERSION与3ee逐文件一致。末轮strict在evidence/strict-delivery，最终SHA清单覆盖本change（不含自身）。V-01～09全部NOT_RUN：本单未实现接口，也没启动CLI或部署；canonical只核现有仓库基线，不证明设计功能完成。
 
 提交前独立ls-remote复核main3ee、裁定61e29245、规则e1cfed88均未移动，原行在evidence/UPSTREAM-RECHECK.json。另读取mcp-cacheable-result/context/spec，确认2026 tools/list为private/正TTL，2025不带其字段。CLI支持矩阵、D1～D7仍待实现前验证/PM定案。
+
+
+## 2026-11-30 实现中的位置与环境
+
+基设计95307fcc，依据㊿-补215及三项有序派单；前两项交件后开工。产品入口新增internal/defaultrules、PG0120、m8/default_rules*、mcpgw/default_rules、cmd/workpulse/default_rules、helper/default_rules{,_client,_native}；继承现有repo.Pool、Console会话/Origin、专属Agent WS和MCP逐请求认证，不新增认证后门。启动屏障接在实际native process/thread创建处，非仅外层terminal loop。新增三份helper测试登记进scripts/helper-test-files.txt；双引擎UI脚本登记tools/run-browser-regressions.py。
+
+已在临时HOME中只读检查本机Codex0.172.0的CLI帮助及app-server生成schema，config/read包含cwd/includeLayers，thread/start与thread/resume存在developerInstructions参数；这些只证明接口形状。Claude Code本机2.1.215的--help公开append-system-prompt；未公开文件追加参数，因此首档选择文本入口。Gemini本机未安装，暂不启用；旧会话/子运行时未知矩阵拒绝，未假称已验证。官方资料仍见上节；实现不基于未核实的第三方解读。
+
+隔离测试使用Go1.22.2、锁定Python3.12.3、OpenSpec1.16.0和本地PG18.3；HOME、数据库路径与地址显式设置，剥继承SH_/DINGWEI_和生产凭据。证据当前在席位本地/tmp/default-rules-dist-gates，原失败保留，最终交件另归档SHA256SUMS。设计阶段的旧证据仅描述旧设计，不是新功能整门读数。
+
+
+2026-11-30实现恢复补充：M7返工复核5eb6fdd8与历史容量候选6a87ec5f已依序交件；③期限已顺延12-08T12Z，目标r70。当前新增只读原生装配探针/tmp/default-rules-native-loader-proof.py将随报告入Git，只输出合成标记布尔值/hash。首轮Codex探针错误地找HTTP instructions字段而失败；原生把系统指令放在input中system/developer role消息，改探针后私有与内置保留均证实，产品未为此修改。Claude首轮同样验证通过。当前全功能36例与Report三个定向PG例通过，仍不是最终SOURCE完整门。

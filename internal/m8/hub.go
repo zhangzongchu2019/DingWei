@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/zhangzongchu2019/dingwei/internal/defaultrules"
 	"github.com/zhangzongchu2019/dingwei/internal/extshared"
 	"github.com/zhangzongchu2019/dingwei/internal/tempgroup"
 	"html"
@@ -139,7 +140,9 @@ type Hub struct {
 	consoleLoginOnce  sync.Once
 
 	// Identity 新平台 G3：/ws/agent 按专属凭据认人（为空＝不启用该入口）。
-	Identity *identity.Service
+	Identity           *identity.Service
+	DefaultRules       *defaultrules.Service
+	DefaultRulesGitDir string // configured local Git object store; never a client path
 	// OnHostedAgentOnline 托管 Agent 以专属凭据连入、会话登记成功后异步回调（G4 接 orch.MarkOnline：starting → online，板 ac33b1cb）。
 	// 自备 Agent 不回调。为空＝不回调。
 	OnHostedAgentOnline func(ctx context.Context, agentID string)
@@ -281,6 +284,8 @@ type client struct {
 }
 
 type sessionClient struct {
+	defaultRulesV1   bool
+	lastRulesAttempt time.Time
 	ingress          *sessionIngress
 	writeGate        chan struct{}
 	writeGateOnce    sync.Once
@@ -1211,6 +1216,7 @@ func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmi
 	}
 	markTiming("register")
 	w.Header().Set(deliveryACKQueueFullHeader, deliveryACKQueueFullProtocol)
+	defaultRulesV1 := h.configureDefaultRulesHandshake(w, r, a)
 	var c *sessionClient
 	conn, err := websocket.Accept(w, r, &websocket.AcceptOptions{
 		InsecureSkipVerify: true,
@@ -1258,6 +1264,7 @@ func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmi
 	c.metricsAgentID = a.metricsAgentID
 	c.fr1CredentialHash = a.fr1CredentialHash
 	c.metricsGeneration = randomHex(16)
+	c.defaultRulesV1 = defaultRulesV1
 	c.obsConn = obsConn
 	c.diag = diag
 	diag.client = c
@@ -1412,6 +1419,9 @@ func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmi
 		var env model.Envelope
 		if err := json.Unmarshal(data, &env); err != nil {
 			_ = c.write(r.Context(), errorEnvelope(keyID, sessionName, "", "信封解析失败："+err.Error()))
+			continue
+		}
+		if h.handleDefaultRules(r.Context(), c, env, data) {
 			continue
 		}
 		if _, requested := env.Meta[externalSendCapability]; requested {

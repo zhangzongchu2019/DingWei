@@ -29,7 +29,7 @@
 - THEN auth_failed/scope_changed或拒收响应；缺能力位不发送未知帧，不能标已加载
 
 ### Requirement: DRD-003 启动屏障、原子写入与失败语义
-helper MUST 在所有新CLI进程启动及业务注入前取得完整、校验后的本地快照；双文件与last-good原子激活，损坏或写失败不覆盖旧快照。按待批D1建议，纯unavailable可使用同scope且最后平台校验≤24h的有效缓存并标degraded_cache；integrity_failed、no_cache、auth_failed、scope_changed、revoked、过期/时钟不可判或local_write_failed均blocked，不能空规则启动。
+helper MUST 在所有新CLI进程启动及业务注入前取得完整、校验后的本地快照；双文件与last-good原子激活，损坏或写失败不覆盖旧快照。按已批D1，纯unavailable可使用同scope且最后平台校验≤24h的有效缓存并标degraded_cache；integrity_failed、no_cache、auth_failed、scope_changed、revoked、过期/时钟不可判或local_write_failed均blocked，不能空规则启动。已知拒绝MUST持久阻止离线复用，新的完整在线校验才清除；较旧的并发安装不得清掉后来拒绝。首个连接判定前不得抢先缓存启动，blocked不得触发重连风暴。
 
 #### Scenario: DRD-S005 正常启动与断网降级
 - WHEN 两文档校验写入完成，或纯网络不可达但存在符合D1的同scope完整缓存
@@ -37,7 +37,7 @@ helper MUST 在所有新CLI进程启动及业务注入前取得完整、校验�
 
 #### Scenario: DRD-S006 完整性或原子写失败
 - WHEN SHA不符但有旧缓存，或写第二文件时崩溃、磁盘满、并发提交失败
-- THEN 新启动不放行且不伪造已加载；旧last-good保持完整，无半新半旧文件组合
+- THEN 新启动不放行且不伪造已加载；旧last-good保持完整，无半新半旧文件组合；先知道拒绝再重启断网仍拒，校验后落盘途中出现新拒绝也不放行
 
 ### Requirement: DRD-004 增量CLI适配与私有指令保留
 各CLI适配器 MUST 通过精确版本验证的增量加载入口把本地快照加入新上下文，保留原argv/provider、内置指令及私有CLAUDE.md/AGENTS.md/GEMINI.md；不能以覆盖文件、替换内置prompt或独立业务回合兜底。fresh、resume、自动respawn、tmux/绑定旧thread分别验证；配置成功不等于加载器确认，不支持或无法证明隔离时adapter_unsupported，不自动替换旧会话。
@@ -51,7 +51,7 @@ helper MUST 在所有新CLI进程启动及业务注入前取得完整、校验�
 - THEN 不报新version已加载，阻止新业务接入并保留旧现场，报告待更新/不支持
 
 ### Requirement: DRD-005 MCP认证后同源介绍与精确版本工具
-MCP MUST 每请求鉴权，2025 initialize.instructions提供摘要与descriptor，2026 discover命名空间meta及规则工具description提供摘要；两个codec提供get_default_rules和幂等report_rules_loaded。介绍与全文使用同一解析器和精确version/hash，未指定时取当前有效发布；serverInfo发行版本/旧codec边界保持。未知、撤销或不可用返回明确错误。按待批D4不额外阻断既有业务工具；提供规则不等于证明客户端服从。
+MCP MUST 每请求鉴权，2025 initialize.instructions提供摘要与descriptor，2026 discover命名空间meta及规则工具description提供摘要；两个codec提供get_default_rules和幂等report_rules_loaded。介绍与全文使用同一解析器和精确version/hash，未指定时取当前有效发布；serverInfo发行版本/旧codec边界保持。未知、撤销或不可用返回明确错误。按已批D4不额外阻断既有业务工具；提供规则不等于证明客户端服从。
 
 #### Scenario: DRD-S009 介绍后并发发布
 - WHEN 客户端先得到A介绍，发布者激活B，客户端按A的version/hash取全文
@@ -62,7 +62,7 @@ MCP MUST 每请求鉴权，2025 initialize.instructions提供摘要与descriptor
 - THEN 前者认证拒绝且不泄露规则；后者仅offered/unknown，不记已加载或自动通过
 
 ### Requirement: DRD-006 已加载规则的分级观测
-helper SHALL 经协商的rules_report_v1/result周期报告version/hash/seq、CLI代际、阶段、confidence、pending及固定reason，MCP通过同语义工具自报。Console在现有席位可见权限内展示available/downloaded/configured/loader_confirmed/client_reported、降级/blocked/unknown/stale与接收时刻；下载、ACK、进程存活不得推断loaded。状态按认证来源和代际绑定，断开/过期失效，不改旧心跳v1字段。
+helper SHALL 经协商的rules_report_v1/result周期报告version/hash/seq、CLI代际、阶段、confidence、pending及固定reason，MCP通过同语义工具自报。Console在现有席位可见权限内展示available/downloaded/configured/loader_confirmed/client_reported、降级/blocked/unknown/stale与接收时刻；下载、ACK、进程存活不得推断loaded。状态按认证来源和代际绑定，断开/过期失效，不改旧心跳v1字段。观测/限速均受4096上限约束，异步校验后写入须重核，解绑释放对应限速键；blocked报告不得把失效pin重标有效。
 
 #### Scenario: DRD-S011 实际证据等级可见
 - WHEN helper只写好缓存，之后适配器配置，再获得加载器证据；MCP另有客户端自报

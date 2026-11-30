@@ -141,6 +141,10 @@ func (g *Gateway) mcp2025(w http.ResponseWriter, r *http.Request, seat extseat.S
 		}
 		if e == nil {
 			result = map[string]any{"protocolVersion": CompatProtocolVersion, "capabilities": map[string]any{"tools": map[string]bool{"listChanged": false}}, "serverInfo": map[string]string{"name": serverInfoName, "version": serverInfoVersion}}
+			if g.cfg.Rules != nil {
+				intro, _ := json.Marshal(g.rulesIntroduction(r.Context(), seat))
+				result.(map[string]any)["instructions"] = string(intro)
+			}
 		}
 	case "notifications/initialized":
 		var p params2025
@@ -163,7 +167,7 @@ func (g *Gateway) mcp2025(w http.ResponseWriter, r *http.Request, seat extseat.S
 			e = errParams
 			break
 		}
-		result = map[string]any{"tools": toolDefinitions(g.cfg.SendReplyMax)}
+		result = map[string]any{"tools": g.defaultRulesTools(r.Context(), seat)}
 	case "tools/call":
 		var p call2025
 		if decodeParams2025(q.Params, &p) != nil || p.Name == "" {
