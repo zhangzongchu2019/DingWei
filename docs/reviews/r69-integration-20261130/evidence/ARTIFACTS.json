@@ -1,0 +1,21 @@
+{
+ "source_commit": "ea72111ad47337c7fb90c47b84951ca3ce726fac",
+ "artifacts": {
+  "fcs": {
+   "sha256": "ff7abeb0773c90d5fb9a3c0b50b8111b3ed82203747ff99595b007002079b4e7",
+   "bytes": 15618200
+  },
+  "file-service": {
+   "sha256": "6f6ac7baf2a8c0358bec4cfafc6fc8f0fd88e3eefc4c86ec7d5e1c82f94e6e30",
+   "bytes": 9420952
+  },
+  "nodeagent": {
+   "sha256": "8bd21d59a80cde79c3f73653001591dd4b3529e2474dae0f77da9ad341fb3163",
+   "bytes": 6099096
+  },
+  "workpulse": {
+   "sha256": "b3931fc8b7643b000e4a0f6381220d25fbf3e4a19056b1840d737eeb66ce1584",
+   "bytes": 44343448
+  }
+ }
+}

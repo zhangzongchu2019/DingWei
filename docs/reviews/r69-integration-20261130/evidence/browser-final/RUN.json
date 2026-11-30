@@ -1,0 +1,19 @@
+{
+ "command": [
+  "python3",
+  "tools/run-browser-regressions.py",
+  "--receipt",
+  "browser-full.receipt"
+ ],
+ "label": "browser-full-no-selection-chromium-webkit",
+ "uid": 1006,
+ "source": "ea72111ad47337c7fb90c47b84951ca3ce726fac",
+ "start": "BROWSER_FULL_START_UTC=2026-11-30T17:56:59Z LOAD=8.87 10.07 10.69 5/17375 206449",
+ "end": "BROWSER_FULL_RC=2 UTC=2026-11-30T18:40:26Z",
+ "rc": 2,
+ "status_before": " M docs/reviews/r69-integration-20261130/evidence/ANCHORS.md\n?? docs/reviews/r69-integration-20261130/evidence/ARTIFACTS.json\n?? docs/reviews/r69-integration-20261130/evidence/SKIP-DIFF-FINAL.json\n?? docs/reviews/r69-integration-20261130/evidence/WEBKIT-PROBE.json\n?? docs/reviews/r69-integration-20261130/evidence/browser-final/\n?? docs/reviews/r69-integration-20261130/evidence/build-attempt1/\n?? docs/reviews/r69-integration-20261130/evidence/coords-final/\n?? docs/reviews/r69-integration-20261130/evidence/go-final/\n?? docs/reviews/r69-integration-20261130/evidence/go-main-edb-attempt1/\n?? docs/reviews/r69-integration-20261130/evidence/go-main-edb/\n?? docs/reviews/r69-integration-20261130/evidence/openspec-final/\n?? docs/reviews/r69-integration-20261130/evidence/package/\n",
+ "status_after": " M docs/reviews/r69-integration-20261130/evidence/ANCHORS.md\n?? docs/reviews/r69-integration-20261130/evidence/ARTIFACTS.json\n?? docs/reviews/r69-integration-20261130/evidence/SKIP-DIFF-FINAL.json\n?? docs/reviews/r69-integration-20261130/evidence/WEBKIT-PROBE.json\n?? docs/reviews/r69-integration-20261130/evidence/browser-final/\n?? docs/reviews/r69-integration-20261130/evidence/build-attempt1/\n?? docs/reviews/r69-integration-20261130/evidence/coords-final/\n?? docs/reviews/r69-integration-20261130/evidence/go-final/\n?? docs/reviews/r69-integration-20261130/evidence/go-main-edb-attempt1/\n?? docs/reviews/r69-integration-20261130/evidence/go-main-edb/\n?? docs/reviews/r69-integration-20261130/evidence/openspec-final/\n?? docs/reviews/r69-integration-20261130/evidence/package/\n",
+ "dirty": true,
+ "environment": "PATH official go1.22.2 toolchain + venv py3.12.3 + /usr/local/bin node v22.23.1; NODE_PATH=/tmp/r64b-gates/node_modules (Playwright shim Chromium 1.56.1 + WebKit 1.63.0); PW_WEBKIT_EXECUTABLE=/home/is3/wk-libs/webkit-wrapper.sh (webkit-2359 userspace wrapper, browser 26.6); GIO_EXTRA_MODULES=/tmp/r67supp-h2-tls/gio; PLAYWRIGHT_BROWSERS_PATH=/home/is3/.cache/ms-playwright; HOME=/tmp/r67supp-browser-home; GOMAXPROCS=2; PG strict=1 skip_ok=0",
+ "result": "82 suites; 80 rc0; console_hide_dissolved_chromium/webkit rc2 (HD2 spec conflict, see HD2-CONFLICT-FINDING.md); console_pwa_webkit rc0, console_pwa_real_webkit rc0; aggregate_rc=2"
+}

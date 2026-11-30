@@ -1,0 +1,27 @@
+{
+ "command": [
+  "go",
+  "test",
+  "-json",
+  "-count=1",
+  "-p",
+  "1",
+  "-timeout=120m",
+  "./internal/identity/...",
+  "./internal/extseat/...",
+  "./internal/m8",
+  "./cmd/workpulse",
+  "./internal/version"
+ ],
+ "label": "go-pg-strict-integration-SOURCE-ea72111ad",
+ "uid": 1006,
+ "source": "ea72111ad47337c7fb90c47b84951ca3ce726fac",
+ "start": "2026-11-30T15:23:14.927593341Z",
+ "end": "2026-11-30T16:15:43.125046957Z",
+ "rc": 0,
+ "short_tmpdir": "/tmp/r69.SCdD8w",
+ "status_before": "?? docs/reviews/r69-integration-20261130/evidence/ARTIFACTS.json\n?? docs/reviews/r69-integration-20261130/evidence/build-attempt1/\n?? docs/reviews/r69-integration-20261130/evidence/coords-final/\n?? docs/reviews/r69-integration-20261130/evidence/go-final/\n?? docs/reviews/r69-integration-20261130/evidence/openspec-final/\n",
+ "status_after": "?? docs/reviews/r69-integration-20261130/evidence/ARTIFACTS.json\n?? docs/reviews/r69-integration-20261130/evidence/WEBKIT-PROBE.json\n?? docs/reviews/r69-integration-20261130/evidence/build-attempt1/\n?? docs/reviews/r69-integration-20261130/evidence/coords-final/\n?? docs/reviews/r69-integration-20261130/evidence/go-final/\n?? docs/reviews/r69-integration-20261130/evidence/openspec-final/\n?? docs/reviews/r69-integration-20261130/evidence/package/\n",
+ "dirty": true,
+ "environment": "env -i allowlist; PATH venv-first (qwen-staleack-venv py3.12.3, websockets 15.0.1); HOME=/tmp/r69-go-home (symlinked .cache/.embedded-postgres-go); GOMODCACHE/GOCACHE shared local; GOPROXY=goproxy.cn; DW_DESKTOP_INTEGRATION_PYTHON=venv python; PG strict=1 skip_ok=0; short TMPDIR; no inherited SH/DINGWEI or production credentials"
+}

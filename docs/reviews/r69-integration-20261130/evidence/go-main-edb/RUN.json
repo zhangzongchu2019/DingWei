@@ -1,0 +1,27 @@
+{
+ "command": [
+  "go",
+  "test",
+  "-json",
+  "-count=1",
+  "-p",
+  "1",
+  "-timeout=120m",
+  "./internal/identity/...",
+  "./internal/extseat/...",
+  "./internal/m8",
+  "./cmd/workpulse",
+  "./internal/version"
+ ],
+ "label": "go-pg-strict-main-edb83a83-attempt2",
+ "uid": 1006,
+ "source": "edb83a8345e4599caf938b65c36b38e453fdd9fd",
+ "start": "2026-11-30T17:07:14.911145015Z",
+ "end": "2026-11-30T17:55:05.884211465Z",
+ "rc": 0,
+ "short_tmpdir": "/tmp/r69.VZcqf7",
+ "status_before": "",
+ "status_after": "",
+ "dirty": false,
+ "environment": "env -i allowlist; PATH venv-first (qwen-staleack-venv py3.12.3, websockets 15.0.1); HOME=/tmp/r69-go-home (symlinked .cache/.embedded-postgres-go); GOMODCACHE/GOCACHE shared local; GOPROXY=goproxy.cn; DW_DESKTOP_INTEGRATION_PYTHON=venv python; PG strict=1 skip_ok=0; short TMPDIR; no inherited SH/DINGWEI or production credentials"
+}

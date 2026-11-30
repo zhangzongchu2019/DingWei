@@ -3,5 +3,14 @@
  "go-main/raw.jsonl": "dda70e163224c4c3bb784e3d6cba3e222dfede9a8f3abac89605aafce5b97481",
  "go-intermediate-attempt1/raw.jsonl": "d23676a4fc15502d88c9345430e9420d791c9a762c93fd1390df4ea347664bb3",
  "go-main-attempt1/raw.jsonl": "b59eeea26e19736d92c996321ce04a5d3e5676ea53355b56d79a0b2e604992de",
- "rbt-intermediate.log": "0c3c8aeda49d95a0c5c0bbd3263b5dad2b1c278a246349a17ed50f2ec15fd4e0"
+ "rbt-intermediate.log": "0c3c8aeda49d95a0c5c0bbd3263b5dad2b1c278a246349a17ed50f2ec15fd4e0",
+ "go-final/raw.jsonl": "130a437ae8501b5708f6dce0af153dd8885a428a1bfa3c278b38fa246cc854e7",
+ "go-main-edb/raw.jsonl": "f9d21f970243e1ec2aa9d80620c0868babfa4fb0e3d338f68cf76a31fbca3e6d",
+ "go-main-edb-attempt1/raw.jsonl": "51fc1b895750b027e222c3ae72be0669badb09084cad745134a9a21dc3f3ae2f",
+ "build/raw.log": "788e9c279726d3135245a335d712b3f75f7aa6a5f0d8e356aa75563759f0cf27",
+ "build-attempt1/raw.log": "ee4a87846529a91b711a5489b7665d25e6162e43b01a2e87ec40cf6c6d04b8ca",
+ "package/raw.log": "480f0294b357ec43c436c6c515d7693f7cafda6fca369200f9e1693e9c8e3337",
+ "openspec-final/raw.log": "b4559f053e1a137787e178a5c82d0a218edb780db75409e595db9139276d34ca",
+ "coords-final/raw.log": "6c433f5c82f011727129dbe727948255eda9257b2f61217414f37c9f94056ac0",
+ "browser-final/browser-full.log": "e20a2dfdac8b331c44459633a01392257d056ba20528a1bfe5c2180bd504adb8"
 }

@@ -1,0 +1,4 @@
+main edb83a83 基线 attempt1：GO_RC=1，2593 PASS/37 SKIP/1 FAIL。唯一红 m8 TestExternalSeatSenderReplyRoundTripPGAndHub —— extseat_sender_e2e_test.go:169 MCP_LEN_EXACT_UTF8 project ERROR: deadlock detected (SQLSTATE 40P01)。
+定因：PostgreSQL 死锁（40P01），共享机高负载（load 11+）诱发的瞬态并发死锁，非产品逻辑缺陷。同测在集成树 SOURCE final 整跑绿（2615/37/0）。
+处置：保留本原日志；完整重跑 main 基线 attempt2 取干净 rc0。SKIP 差集已以本套 37 跳过名算得 0（SKIP-DIFF-FINAL.json），与 attempt2 一致预期。
+attempt2 实证（2026-11-30T17:5xZ）：GO_RC=0，2594 PASS/37 SKIP/0 FAIL（顶层 1480/19/0），死锁未复现；与 r68 main 基线计数口径一致。SKIP 双向差集对 attempt2 重算仍 0（SKIP-DIFF-FINAL.json 已以 attempt2 覆写，attempt1 差集亦 0）。

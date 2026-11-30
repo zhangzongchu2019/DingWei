@@ -1,0 +1,25 @@
+{
+ "command": [
+  "python3",
+  "tools/sessionhelper/package_release.py",
+  "--commit",
+  "ea72111ad47337c7fb90c47b84951ca3ce726fac",
+  "--output",
+  "/tmp/r69-helper-release-0.2.3.51.tar.gz"
+ ],
+ "label": "helper-package-build-verify",
+ "uid": 1006,
+ "source": "ea72111ad47337c7fb90c47b84951ca3ce726fac",
+ "rc": 0,
+ "verify_rc": 0,
+ "version": "0.2.3.51",
+ "tree": "93f4643cc6f430238fe61fda78df223a22ce6838",
+ "sha256": "0a916b2c9943704864b7d6b304c21bf51df1e9b8ddcd7af3b74fdde64e50a247",
+ "bytes": 312652,
+ "lock_sha256": "5ef8d5815239c3e165ae6ede14559fb545cce4f59cc144f49e20d8162453d2a0",
+ "members": 72,
+ "uploaded": false,
+ "seat_push": false,
+ "artifact_path": "/tmp/r69-helper-release-0.2.3.51.tar.gz",
+ "note": "allowlisted source export from immutable Git objects; verify(manifest pins + lock hash) passed; archive not in Git, not uploaded"
+}

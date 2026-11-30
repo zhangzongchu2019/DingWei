@@ -14,3 +14,8 @@ fc22a00f2e0a019c312cc31ae679471c41f8067f	refs/heads/fix/helper-stale-ack-block-2
 8a2742b6aa57b06d2280e6be5fa016e5ae983a75	refs/heads/coder56solzzc/console-hide-dissolved-groups-20261130
 9e8aef159950afc134bc8ae666f386dfc9e649bc	refs/heads/review/togpt60lunazzc/console-hide-dissolved-groups-review-20261130
 注：组长复核 PASS 锚 a5b6f0d8（ls-remote 组长已核）；复核分支头续进至 9e8aef15（a5b6f0d8 祖先，仅 docs 增量「Record menu review conclusion」）。候选冻结 tip 8a2742b6 并入。
+
+## item5 锚（2026-11-30T17:2xZ 实读，SOURCE 定稿后复核）
+edb83a8345e4599caf938b65c36b38e453fdd9fd	refs/heads/main
+2757485a1edc6bee2d3ba99454ac9a631bae5863	refs/heads/qwen38mvb4/r69-integration-20261130
+注：main 已由组长无 force 快进 80c6e75d→edb83a83（13:22:14Z 信号，14:53:56Z 正式信号件内容相同、先到先用）；本地集成头已前进至 SOURCE ea72111ad47337c7fb90c47b84951ca3ce726fac（含 item5 合并 80c7b915f、docs b63000a6d、SOURCE ea72111ad），全门过后推送，推送后 ls-remote 原行补记于交件信与本报告。
