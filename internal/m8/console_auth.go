@@ -857,10 +857,14 @@ function tempGroupRemaining(group){
 }
 function tempGroupTime(value){if(!value)return '—';var date=new Date(value);return Number.isFinite(date.getTime())?date.toLocaleString():String(value);}
 function tempGroupSetTime(id,value){var element=document.getElementById(id);if(!element)return;element.dateTime=value||'';element.textContent=tempGroupTime(value);}
+function tempGroupMenuActive(group){
+ if(group.dissolved_at)return false;
+ var expires=Date.parse(group.expires_at||'');return !Number.isFinite(expires)||expires>Date.now();
+}
 function renderTempGroups(){
  if(!tempGroupsEnabled())return;
  var section=document.getElementById('tempGroups'),list=document.getElementById('tempGroupsList');if(!section||!list)return;
- var groups=tempGroupSnapshot;section.hidden=groups.length===0;list.replaceChildren();
+ var groups=tempGroupSnapshot.filter(tempGroupMenuActive);section.hidden=groups.length===0;list.replaceChildren();
  groups.forEach(function(group){var item=document.createElement('button');item.type='button';item.className='temp-group-item';item.dataset.agCode=group.code;
   var name=document.createElement('span');name.textContent=group.code+' · '+(group.external_display_label||group.external_full_name||group.external_short_name||'');
   var meta=document.createElement('span');meta.className='temp-group-meta';meta.textContent=tempGroupRemaining(group)+' · '+tempGroupStatus(group);

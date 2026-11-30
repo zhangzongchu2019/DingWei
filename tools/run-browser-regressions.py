@@ -61,6 +61,8 @@ SUITES = (
     ("console_specs_theme", "node", ROOT / "view-service/console-specs-theme-regression.js"),
     ("console_temp_groups_offstate", "node", ROOT / "view-service/console-temp-groups-offstate-regression.js"),
     ("console_temp_groups", "node", ROOT / "view-service/console-temp-groups-regression.js"),
+    ("console_temp_group_menu_chromium", "node", ROOT / "view-service/console-temp-group-menu-regression.js"),
+    ("console_temp_group_menu_webkit", "node", ROOT / "view-service/console-temp-group-menu-regression.js"),
     ("renderer_in_console_iframe", "node", ROOT / "view-service/renderer-in-console-iframe-regression.js"),
     ("history_event_object", "node", ROOT / "view-service/history-event-object-regression.js"),
     ("view_input_capture_replay", "node", ROOT / "view-service/capture-input-replay-regression.js"),
@@ -100,6 +102,7 @@ SUITES = (
     ("renderer_failure_dock", "node", ROOT / "view-service/renderer-failure-dock-regression.js"),
 )
 SUITE_ARGS = {
+    "console_temp_group_menu_webkit": ("--webkit",),
     "renderer_idle_stream_http2_chromium": ("--http2",),
     "renderer_idle_stream_http2_webkit": ("--http2", "--webkit"),
     "renderer_idle_stream_webkit": ("--webkit",),
