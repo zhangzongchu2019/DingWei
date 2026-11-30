@@ -112,6 +112,8 @@ func TestExternalHelperPathsAndLockRemainBounded(t *testing.T) {
 		"sessionhelper/app.py", "sessionhelper/outbound_queue.py", "sessionhelper/outbound_recovery.py", "sessionhelper/outbound_receipt.py", "sessionhelper/send_dingwei.py", "sessionhelper/external_send.py",
 		"tests/test_external_send_results.py", "tests/test_outbound_queue.py", "tests/test_outbound_receipt.py",
 		"tests/test_sessionhelper.py", "tests/test_setup.py",
+		// S-HELPER-STALE-ACK review PASS (review/qwen38mvb4/helper-stale-ack-review-20261130 4f48b700): test files only.
+		"tests/test_ack_outbox.py", "tests/test_connection_claim_cancellation.py",
 	} {
 		allowed["tools/sessionhelper/"+p] = true
 	}
