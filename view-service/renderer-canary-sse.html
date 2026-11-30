@@ -2388,7 +2388,7 @@
       if (offturnRecomputeTimer !== null) { clearTimeout(offturnRecomputeTimer); offturnRecomputeTimer = null; }
       timelineSequencedNodes.length = 0;
       timelineEpochRanks.clear();
-      nextTimelineEpochRank = 1;
+      timelineEpochCounters.fill(0);
       stats.turns = 0;
       stats.cost = 0;
       stats.turnCost = 0;
@@ -4068,14 +4068,19 @@
     }
 
     // Epoch identifiers are opaque and random, so their lexical value cannot
-    // express chronology. Assign each newly observed epoch a stable rank; a
-    // later Hub epoch therefore sorts after every node from an earlier epoch.
+    // express chronology. History loads after the live stream opens, but its
+    // events are older. Keep the history and Hub sequence domains in separate
+    // ordered buckets so timestamp-less history nodes cannot place a new live
+    // input or reply above the existing conversation.
     const timelineEpochRanks = new Map();
-    let nextTimelineEpochRank = 1;
+    const timelineEpochCounters = [0, 0, 0];
     const timelineSequencedNodes = [];
     function timelineEpochRank(epoch) {
       if (!epoch) return 0;
-      if (!timelineEpochRanks.has(epoch)) timelineEpochRanks.set(epoch, nextTimelineEpochRank++);
+      if (!timelineEpochRanks.has(epoch)) {
+        const bucket = epoch.startsWith('history:') ? 0 : epoch.startsWith('hub:') ? 1 : 2;
+        timelineEpochRanks.set(epoch, bucket * 1000000 + ++timelineEpochCounters[bucket]);
+      }
       return timelineEpochRanks.get(epoch);
     }
     function setTimelineEventEpoch(ev, epoch) {
