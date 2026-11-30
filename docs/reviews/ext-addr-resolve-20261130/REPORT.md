@@ -90,3 +90,22 @@ Go条目包含根与子例，根执行另列；count=3的重复也显式计数�
 SHA256SUMS覆盖evidence下除清单自身外全部交件文件，原日志按原字节保存，包含首版失败、受控停止、默认10分钟超时及五刀撤修源码；无效刀未计入有效五刀。源码只经私有Git，分支末尾为文档/证据追加。独立复核和上线由组长安排。
 
 最终OpenSpec文档状态另复检全仓strict74/0，见 evidence/document-checks/strict-delivery-final（明确记录dirty文档状态，不替代冻结SOURCE上的完整门）。
+
+## r68.1 / 0.2.3.51 版本位追加（2026-11-30）
+
+来源：组长r68.1版本令，18:45Z期限，收到时实际18:44:14Z。已立即回执、形成版本SOURCE并启动三门；18:45Z进度信明确整门运行中，SOURCE先推供准备构建，不冒充门已通过；本节为实际结束读数。未改其他功能，未用原758门替代新SOURCE门。FAST已作废，不再推进。
+
+新SOURCE `5449fac34a0b50d66b11c8966347dbd2ee9c0e01`，tree `677929bcb4bcab529513fb343b10f13ab562208b`；父bd893653含ENABLE文档。本SOURCE只改7个文件的.50→.51字面值：VERSION、Go常量、Go钉值测试、helper __init__、两个helper测试、pilot-context钉值。逐路径前后SHA及仅字面替换证明在 evidence/r681-version/VERSION-ONLY.json。页面源码没有写入版本号，没有SQL/迁移路径变化。原功能候选为f2ed4478，本节不再宣称所有产品文件与原758全字节相同；差别明确限于这次获批版本位。
+
+|门|实际结果|读数|
+|---|---|---|
+|build-source|rc0，2026-11-30T18:44:41.094473+00:00～2026-11-30T18:54:29.198148+00:00|helper两profile各1376、101文件；Python配置执行合计3068、27入口、shell2|
+|m8-whole|rc0，2026-11-30T18:44:41.093503+00:00～2026-11-30T18:53:28.961393+00:00|{'PASS': 1858, 'SKIP': 29, 'FAIL': 0, 'root_pass': 1071}（含子用例终态，根执行单列）；-count=1 -timeout=45m|
+|cmd-pg-strict|rc0，2026-11-30T18:44:41.093438+00:00～2026-11-30T18:49:58.091689+00:00|{'PASS': 326, 'SKIP': 8, 'FAIL': 0, 'root_pass': 199}（含子用例终态，根执行单列）；PG strict|
+|version-pins|rc0，2026-11-30T18:46:13.879494+00:00～2026-11-30T18:46:15.983314+00:00|5个版本钉值专项通过（明确选格，不是version整包）|
+
+SOURCE所有门开跑/结束均干净，环境白名单剥继承SH_/DINGWEI_，显式隔离HOME/WP_DB_PATH/WP监听/短TMPDIR，每门先df。PG只走本机临时实例，不是现网。SKIP逐名及前置原因在evidence/r681-version/SKIPS.json，未把缺冻结旧二进制或专门子进程入口算执行绿，也未因缺PG绕过strict。原日志按原字节压缩保存。
+
+ENABLE.md已明确lgx升级0.2.3.51 helper之后，在该helper自己的启动环境设置SH_TARGET_RESOLVE_V1=1并受控重启，逐条验证四形态/实际全名及目标取信；关回为置0并受控重启。按组长已核本单无迁移，平台回退由prodops换回r68 exe；旧Hub未协商新能力时helper不发新解析控制请求，完整名旧路径保留。本文不增加删库、清outbox或重发业务的步骤。本席没有部署、换exe、升级席位或启用生产开关；上线与独立复核仍由组长安排。
+
+最终本节/ENABLE/证据追加为docs-only，实际构建SOURCE固定上面完整commit；交件同时报SOURCE tree与分支文档tip，避免把最后报告提交误当已测试源码。
