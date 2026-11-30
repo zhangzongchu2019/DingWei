@@ -39,15 +39,18 @@ class OutboundRecovery:
                     'reason':'request_id_required','retryable':False}
         async def submit(to, body, meta, request_id):
             try:
-                # A trusted display name may contain spaces. Explicit Feishu
-                # addresses remain in their existing, separate namespace.
-                display_input = isinstance(to, str) and ' ' in to and '#' not in to
-                if not display_input and self.queue.external_target(to):
+                old=await asyncio.to_thread(self.queue.has_request,request_id)
+                resolver=getattr(self.broker,'resolver',None)
+                # Explicit Feishu addresses retain their separate namespace.
+                # A negotiated bare input is an Agent lookup only; a miss never
+                # falls back to an external API send, even for an ou_/oc_ prefix.
+                agent_input=(resolver is not None and resolver.negotiated
+                             and isinstance(to,str) and '#' not in to)
+                display_input=isinstance(to,str) and ' ' in to and '#' not in to
+                if not old and not agent_input and not display_input and self.queue.external_target(to):
                     return await self.send_external(to,body,meta,request_id)
                 cap=self.broker.recovery
                 binding=None
-                resolver=getattr(self.broker,'resolver',None)
-                old=await asyncio.to_thread(self.queue.has_request,request_id)
                 if not old and resolver is not None and resolver.negotiated:
                     binding,sender=await resolver.resolve(to)
                     if not self.broker.recovery or self.broker.recovery['sender_id']!=sender:

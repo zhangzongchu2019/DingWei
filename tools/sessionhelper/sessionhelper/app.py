@@ -304,7 +304,7 @@ class SessionHelper(SubAgentConnection):
         # consumed here and never reach the inbox, CLI, LLM, or logs.
         self.file_ticket_waiters: dict[str, asyncio.Future] = {}
         from .outbound_receipt import OutboundReceiptBroker
-        self.outbound_receipts = OutboundReceiptBroker((cfg.session_name, cfg.session_full_name, cfg.registered_session_name), resolve_targets=cfg.target_resolve_enabled)
+        self.outbound_receipts = OutboundReceiptBroker((cfg.session_name, cfg.session_full_name, cfg.registered_session_name), resolve_targets=getattr(cfg,"target_resolve_enabled",False))
         # R60-③ heartbeat_report: same control-plane discipline, own nonce map.
         from .session_heartbeat import SessionHeartbeatReporter
         self.session_heartbeat = SessionHeartbeatReporter((cfg.session_name, cfg.session_full_name, cfg.registered_session_name))

@@ -109,3 +109,15 @@ class TargetResolverTest(unittest.IsolatedAsyncioTestCase):
         result=await self.worker.handler().submit_request('same','body',{},'revoked')
         self.assertEqual(result['reason'],'target_not_found')
         self.assertFalse(self.worker.queue.has_request('revoked'))
+
+    async def test_b_capability_response_cannot_disable_agent_resolution(self):
+        self.assertTrue(self.broker.resolver.negotiated)
+        self.broker.receive(self.ws,{'from':'workpulse#u_fixture','to':'sender.zzc#u_fixture','meta':{
+            'type':'outbound_capabilities','version':1,'nonce':self.broker.cap_nonce,
+            'external_send_receipt_v1':True}})
+        self.assertTrue(self.broker.resolver.negotiated,'SAR_CAPABILITIES_COEXIST')
+        result=await self.worker.handler().submit_request('ou_AG13','body',{},'agent-prefix')
+        self.assertEqual(result['phase'],'local_queued',result)
+        self.broker.abort(self.ws)
+        result=await self.worker.handler().submit_request('ou_AG13','body',{},'agent-prefix')
+        self.assertEqual(result['phase'],'local_queued','SAR_OFFLINE_PREFIX_REPLAY')

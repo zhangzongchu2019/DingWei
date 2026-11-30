@@ -32,7 +32,7 @@ func (s *PGStore) SendTargetAGCodes(ctx context.Context, id string, at time.Time
 	if !present {
 		return nil, nil
 	}
-	rows, e := s.pool.Query(ctx, s.t, `SELECT g.code FROM np_temp_group g JOIN np_temp_group_member m ON m.code=g.code AND m.agent_id=$1 JOIN np_extseat s ON s.agent_id=g.external_agent_id WHERE g.dissolved_at IS NULL AND g.expires_at>$2 AND s.revoked_at IS NULL AND s.ag_code=g.code AND s.ag_generation=g.generation AND $1=g.external_agent_id AND (SELECT count(*) FROM np_temp_group_member x WHERE x.code=g.code)=2 ORDER BY g.code`, id, at)
+	rows, e := s.pool.Query(ctx, s.t, `SELECT g.code FROM np_temp_group g JOIN np_temp_group_member m ON m.code=g.code AND m.agent_id=$1 JOIN np_extseat s ON s.agent_id=g.external_agent_id WHERE g.dissolved_at IS NULL AND g.expires_at>$2 AND s.revoked_at IS NULL AND s.ag_code=g.code AND s.ag_generation=g.generation AND $1=g.external_agent_id AND m.role='external' AND EXISTS(SELECT 1 FROM np_temp_group_member internal_member WHERE internal_member.code=g.code AND internal_member.agent_id=g.target_agent_id AND internal_member.role='internal') AND (SELECT count(*) FROM np_temp_group_member x WHERE x.code=g.code)=2 ORDER BY g.code`, id, at)
 	if e != nil {
 		return nil, e
 	}

@@ -43,7 +43,9 @@ func (h *Hub) handleTargetResolve(ctx context.Context, c *sessionClient, env mod
 	if limited {
 		result.Status = "target_rate_limited"
 	} else if env.Body == "" && h.Identity != nil && c.metricsAgentID != "" && env.To == sessionAddress(systemAddressName, c.keyID) && metaString(env.Meta, "sender_agent_id") == c.metricsAgentID {
-		source, e := h.Identity.Store.GetAgent(ctx, c.metricsAgentID)
+		queryCtx, cancel := context.WithTimeout(ctx, 2*time.Second)
+		defer cancel()
+		source, e := h.Identity.Store.GetAgent(queryCtx, c.metricsAgentID)
 		if e == nil && source.State == identity.AgentActive && source.Origin != identity.OriginExternal {
 			choice := extshared.Routing{Mode: "direct"}
 			// Explicit group selection is never inferred from an alias.
@@ -60,7 +62,7 @@ func (h *Hub) handleTargetResolve(ctx context.Context, c *sessionClient, env mod
 			}
 			if choice.Valid() {
 				var err error
-				result, err = h.resolveSendTarget(ctx, c.metricsAgentID, metaString(env.Meta, "input"), choice)
+				result, err = h.resolveSendTarget(queryCtx, c.metricsAgentID, metaString(env.Meta, "input"), choice)
 				if err != nil {
 					result = identity.SendTargetResult{Status: err.Error()}
 				}

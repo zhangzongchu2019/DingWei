@@ -101,17 +101,26 @@ func TestExternalTargetOldAndNewHelperPG(t *testing.T) {
 	}
 	t.Logf("synthetic cross-owner source=%s external=%s", target.OwnerLC, seat.OwnerLC)
 	var sourceIDs []string
-	for _, version := range []string{"0.2.3.41", "0.2.3.47", "current"} {
+	for _, version := range []string{"0.2.3.41", "0.2.3.47", "current", "resolve-full", "resolve-short", "resolve-ag", "resolve-display"} {
 		t.Run(version, func(t *testing.T) {
 			home := t.TempDir()
 			root, err := filepath.Abs("../../tools/sessionhelper")
 			if err != nil {
 				t.Fatal(err)
 			}
-			if version != "current" {
+			if strings.HasPrefix(version, "0.2.") {
 				root = exportExternalTargetVersionHelper(t, home, version)
 			}
 			cfg := map[string]string{"url": v.wsURL("tool=codex"), "credential": v.cred, "target": seat.FullName, "home": home, "version": version}
+			cfg["canonical"] = seat.FullName
+			switch version {
+			case "resolve-short":
+				cfg["target"] = seat.Name
+			case "resolve-ag":
+				cfg["target"] = seatGroup
+			case "resolve-display":
+				cfg["target"] = principal.DisplayName
+			}
 			raw, _ := json.Marshal(cfg)
 			cmd := exec.CommandContext(ctx, "python3", "-c", externalTargetHelperProbe)
 			cmd.Stdin = bytes.NewReader(raw)
@@ -249,15 +258,15 @@ from sessionhelper.outbound_receipt import OutboundReceiptBroker
 from sessionhelper.outbound_recovery import OutboundRecovery
 cfg=json.load(sys.stdin)
 from sessionhelper import __version__
-if cfg['version']!='current':
+if cfg['version'].startswith('0.2.'):
  assert __version__==cfg['version'],__version__
 class ShortBroker(OutboundReceiptBroker):
  async def send(self,*args,**kwargs):
-  kwargs['timeout']=.1 if cfg['version']!='current' else 3
+  kwargs['timeout']=.1 if cfg['version']=='0.2.3.41' else 3
   return await super().send(*args,**kwargs)
 async def main():
  async with websockets.connect(cfg['url']+'&version='+__version__,additional_headers={'Authorization':'Bearer '+cfg['credential']}) as ws:
-  broker=ShortBroker(['opus50ts','opus50ts.zzc'])
+  broker=ShortBroker(['opus50ts','opus50ts.zzc'],**({'resolve_targets':True} if cfg['version'].startswith('resolve-') else {}))
   cap=broker.prepare(ws)
   await ws.send(json.dumps({'id':'probe-cap','from':'opus50ts#enrolled','to':'workpulse#enrolled','body':'','meta':dict(cap,type='session_capabilities',delivery_ack_v1=True)}))
   async def receive():
@@ -268,9 +277,10 @@ async def main():
     if broker.recovery and (cfg['version']!='current' or broker.external.ready(ws)):break
     await asyncio.sleep(.01)
    assert broker.recovery, 'EXT_TARGET_CAPABILITY'
+   if cfg['version'].startswith('resolve-'):assert broker.resolver.negotiated,'SAR_REAL_NEGOTIATION'
    if cfg['version']=='current':assert broker.external.ready(ws),'EXT_TARGET_B_CAPABILITY'
    rows=broker.recovery['targets']
-   assert any(r['full_name'].lower()==cfg['target'].lower() for r in rows),'EXT_TARGET_DIRECTORY'
+   assert any(r['full_name'].lower()==cfg['canonical'].lower() for r in rows),'EXT_TARGET_DIRECTORY'
    worker=OutboundRecovery(os.path.join(cfg['home'],'outbound.db'),broker,lambda:'opus50ts#enrolled')
    await worker.step()
    handler=worker.handler()
@@ -301,8 +311,8 @@ async def main():
      server.cancel()
      try:await server
      except asyncio.CancelledError:pass
-   elif cfg['version']=='0.2.3.47':
-    assert result['phase']=='hub_durable_queued',('SAR_OLD47_FULL_COMPAT',result)
+   elif cfg['version']=='0.2.3.47' or cfg['version'].startswith('resolve-'):
+    assert result['phase']=='hub_durable_queued',('SAR_OLD47_OR_RESOLVED_FULL_COMPAT',result)
    else:
     assert result['phase']=='unknown',('EXT_TARGET_OLD_HONEST_UNKNOWN',result)
     # Force only the existing bounded recovery scheduler's due time. Source ID,

@@ -84,6 +84,24 @@ func TestSendTargetMatrixPG(t *testing.T) {
 	}
 	v.hub.Identity = pgIdentity
 	v.hub.ExternalSeats = seats
+	// Same trusted display name in a different tenant must not enter the set.
+	otherSeats := *seats
+	otherSeats.TenantKey = "other-tenant"
+	otherPrincipal := principal
+	otherPrincipal.TenantKey = "other-tenant"
+	otherPrincipal.Subject = "other-subject"
+	_, hidden, _, e := otherSeats.IssueToken(ctx, otherPrincipal, "lbla", targetFullName)
+	if e != nil {
+		t.Fatal(e)
+	}
+	scoped, e := pgIdentity.ResolveSendTarget(ctx, target.ID, "李炳隆", extshared.Routing{Mode: "direct"})
+	if e != nil || scoped.Status != "unique" || scoped.Target.AgentID != seat.AgentID {
+		t.Fatal("SAR_TENANT_SAME_NAME", scoped, e)
+	}
+	hiddenResult, e := pgIdentity.ResolveSendTarget(ctx, target.ID, hidden.FullName, extshared.Routing{Mode: "direct"})
+	if e != nil || hiddenResult.Status != "target_not_found" || len(hiddenResult.Candidates) != 0 {
+		t.Fatal("SAR_TENANT_NO_DISCLOSURE", hiddenResult, e)
+	}
 	w := subWire(t, v.agentEnv)
 	capNonce := strings.Repeat("c", 32)
 	w.send(model.Envelope{ID: "sar-cap", Meta: map[string]any{"type": "session_capabilities", outboundReceiptRequestKey: true, "outbound_receipt_cap_nonce": capNonce, "target_resolve_v1": true}})

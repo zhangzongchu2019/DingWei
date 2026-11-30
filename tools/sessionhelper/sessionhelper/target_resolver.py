@@ -27,9 +27,13 @@ class TargetResolver:
                  and type(meta.get('version')) is int and meta['version'] == 1
                  and (not self.owner.authenticated_key_id or env['from'].split('#')[1] == self.owner.authenticated_key_id))
         if meta.get('type') == 'outbound_capabilities':
-            self.negotiated = bool(self.enabled and valid and meta.get('target_resolve_v1') is True)
+            # B receipts use the same frame type with their own capability fields.
+            # Only the Agent capability response may update this negotiation.
+            if valid and meta.get('durable_agent_queue') is True:
+                self.negotiated = bool(self.enabled and meta.get('target_resolve_v1') is True)
             return False
-        if meta.get('type') not in ('target_resolve_request_v1', 'target_resolve_result_v1'): return False
+        kind=meta.get('type')
+        if not isinstance(kind,str) or not kind.startswith('target_resolve_'): return False
         nonce = meta.get('nonce')
         pending = self.pending.get(nonce) if isinstance(nonce, str) else None
         cap = self.owner.recovery
