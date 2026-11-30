@@ -3510,6 +3510,15 @@ func (h *Hub) RouteEnvelope(ctx context.Context, env model.Envelope) error {
 			if !full.found {
 				return errors.New("target_directory_unavailable")
 			}
+			// Alias resolution is not permission to cross the existing
+			// connection-publication barrier. Known offline endpoints remain
+			// queueable; a still-unpublished admission retains the old error.
+			h.mu.Lock()
+			unpublished := h.capabilityPendingAdmissions[terminalKey(full.keyID, full.sessionName)] != nil && h.sessionClients[full.keyID][full.sessionName] == nil
+			h.mu.Unlock()
+			if unpublished {
+				return errGroupAgentNotFound
+			}
 			if handled, routeErr := h.routeExternalSeat(ctx, full.keyID, full.sessionName, env); handled {
 				return routeErr
 			}
