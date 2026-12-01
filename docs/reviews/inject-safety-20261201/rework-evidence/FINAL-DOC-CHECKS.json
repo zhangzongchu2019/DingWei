@@ -1,0 +1,23 @@
+[
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "rc": 0,
+    "output": "",
+    "utc": "2026-12-01T10:43:14.469856+00:00"
+  },
+  {
+    "command": [
+      "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+      "validate",
+      "--all",
+      "--strict"
+    ],
+    "rc": 0,
+    "output": "\u2713 spec/agent-addressing\n\u2713 change/agent-http-mcp-gateway\n\u2713 spec/agent-icon-provenance\n\u2713 spec/c5-delivery-archive\n\u2713 spec/change-lifecycle-evidence\n\u2713 spec/change-risk-reminders\n\u2713 change/composer-bottom-fix\n\u2713 spec/console-coordinate-review\n\u2713 change/console-hide-dissolved-rework\n\u2713 change/console-safari-ux\n\u2713 spec/console-session-history\n\u2713 spec/console-spec-reading\n\u2713 spec/console-timeline-order\n\u2713 spec/console-version-confirmation\n\u2713 spec/external-agent-parity\n\u2713 change/external-mcp-target-reply\n\u2713 change/external-send-result-b\n\u2713 spec/extseat-dedup\n\u2713 spec/extseat-group-routing\n\u2713 spec/extseat-lifetime\n\u2713 spec/extseat-sender-attribution\n\u2713 spec/feishu-account\n\u2713 change/feishu-account-observation-b\n\u2713 change/feishu-agent-sticky-default\n\u2713 spec/feishu-reply-route\n\u2713 change/feishu-reply-route-a\n\u2713 spec/feishu-return-address\n\u2713 change/feishu-visible-return-address-a\n\u2713 spec/helper-delivery-evidence\n\u2713 spec/helper-offer-idempotence\n\u2713 spec/helper-outbound-recovery\n\u2713 spec/helper-presubmit-wait\n\u2713 spec/helper-release-order\n\u2713 change/hub-graceful-shutdown\n\u2713 spec/hub-lifecycle\n\u2713 spec/hub-session-keepalive\n\u2713 change/inject-safety\n\u2713 spec/legacy-console-spec\n\u2713 spec/mcp-auth-diagnostics\n\u2713 spec/mcp-auth-first\n\u2713 spec/mcp-cacheable-result\n\u2713 spec/mcp-claude-code-compat\n\u2713 spec/mcp-dynamic-client-registration\n\u2713 spec/mcp-lookup-outcome\n\u2713 spec/mcp-message-length\n\u2713 spec/mcp-serverinfo\n\u2713 spec/mcp-serverinfo-version\n\u2713 spec/mcpgw-codex-compat\n\u2713 change/mobile2\n\u2713 spec/pm-decision-request\n\u2713 change/pwa-console-entry\n\u2713 change/r1-identify-high-risk-changes\n\u2713 change/r11-freeze-legacy-console-spec\n\u2713 change/r5-render-openspec-readonly\n\u2713 change/r6-coordinate-review\n\u2713 spec/r60-release-integration\n\u2713 spec/r61-n1-busy-wait\n\u2713 spec/r61-n1b-queue-full\n\u2713 spec/r61-release-integration\n\u2713 change/r62-live-consent-targets\n\u2713 spec/r62-n6-failure-notice\n\u2713 spec/r68-integration-v2\n\u2713 change/r7-confirm-immutable-version\n\u2713 change/r8-evidence-driven-change-lifecycle\n\u2713 change/r9-pm-decision-request\n\u2713 spec/release-quality-gates\n\u2713 spec/session-heartbeat\n\u2713 spec/task-dispatch-lock\n\u2713 spec/trusted-origin-policy\n\u2713 spec/unconfirmed-delivery-operations\n\u2713 spec/view-history-provenance\n\u2713 change/view-idle-stream\n\u2713 change/view-live-history-order-hotfix\n\u2713 spec/view-unknown-ux\nTotals: 74 passed, 0 failed (74 items)\n",
+    "utc": "2026-12-01T10:43:15.004511+00:00"
+  }
+]

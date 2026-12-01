@@ -1,0 +1,1 @@
+最终源码2a3c门为gates/isclosed，完整receipt为closed-full-browser。isdeliver为中间2fe，isfinal为中间e6，isrework为开发诊断。所有raw.log.gz无损gzip且mtime0。额外真实CLI两轮rc1不能算PASS；中间源码曾5/5与当前失败画面分别保留；原guide超时也保留。RUN-INDEX记录所有完成轮次。SHA256SUMS不含自身。

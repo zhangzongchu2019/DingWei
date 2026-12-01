@@ -1,0 +1,180 @@
+{
+  "canonical-build": {
+    "command": [
+      "bash",
+      "scripts/run-build-tests.sh"
+    ],
+    "phase": "isclosed",
+    "label": "canonical-build",
+    "uid": 1001,
+    "start": "2026-12-01T10:02:32.870572+00:00",
+    "source": "2a3c16502cd9af8ec51236f890cbea0a1931b561",
+    "dirty": false,
+    "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+    "short_tmpdir": "/tmp/drd.glmd20xf",
+    "untracked_hashes": {},
+    "status_before": "",
+    "status_after": "",
+    "rc": 0,
+    "end": "2026-12-01T10:12:56.429939+00:00"
+  },
+  "full-browser": {
+    "command": [
+      "python3",
+      "tools/run-browser-regressions.py",
+      "--receipt",
+      "/tmp/inject-safety-rework-closed-full-browser-20261201.receipt.txt"
+    ],
+    "phase": "isclosed",
+    "label": "full-browser",
+    "uid": 1001,
+    "start": "2026-12-01T10:02:32.758778+00:00",
+    "source": "2a3c16502cd9af8ec51236f890cbea0a1931b561",
+    "dirty": false,
+    "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+    "short_tmpdir": "/tmp/drd.0i9ngd89",
+    "untracked_hashes": {},
+    "status_before": "",
+    "status_after": "",
+    "rc": 0,
+    "end": "2026-12-01T10:42:14.652854+00:00"
+  },
+  "focused": {
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "test_inject_safety",
+      "-v"
+    ],
+    "phase": "isclosed",
+    "label": "focused",
+    "uid": 1001,
+    "start": "2026-12-01T10:02:32.839621+00:00",
+    "source": "2a3c16502cd9af8ec51236f890cbea0a1931b561",
+    "dirty": false,
+    "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+    "short_tmpdir": "/tmp/drd.f2gzij2z",
+    "untracked_hashes": {},
+    "status_before": "",
+    "status_after": "?? .esc.err\n",
+    "rc": 0,
+    "end": "2026-12-01T10:02:43.949452+00:00"
+  },
+  "hub": {
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "^TestInjectionSafety",
+      "-count=1",
+      "-v",
+      "-timeout=5m"
+    ],
+    "phase": "isclosed",
+    "label": "hub",
+    "uid": 1001,
+    "start": "2026-12-01T10:02:32.758845+00:00",
+    "source": "2a3c16502cd9af8ec51236f890cbea0a1931b561",
+    "dirty": false,
+    "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+    "short_tmpdir": "/tmp/drd.c8bhd7qm",
+    "untracked_hashes": {},
+    "status_before": "",
+    "status_after": "",
+    "rc": 0,
+    "end": "2026-12-01T10:03:21.628977+00:00"
+  },
+  "mutations": {
+    "command": [
+      "python3",
+      "-B",
+      "tools/verify-inject-safety-mutations.py",
+      "/tmp/inject-safety-rework-closed-mutations-20261201"
+    ],
+    "phase": "isclosed",
+    "label": "mutations",
+    "uid": 1001,
+    "start": "2026-12-01T10:02:32.885775+00:00",
+    "source": "2a3c16502cd9af8ec51236f890cbea0a1931b561",
+    "dirty": false,
+    "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+    "short_tmpdir": "/tmp/drd.gswaimlx",
+    "untracked_hashes": {},
+    "status_before": "",
+    "status_after": "",
+    "rc": 0,
+    "end": "2026-12-01T10:04:29.317805+00:00"
+  },
+  "latency": {
+    "command": [
+      "python3",
+      "-B",
+      "tools/verify-inject-safety-latency.py",
+      "/tmp/inject-safety-rework-closed-latency-20261201"
+    ],
+    "phase": "isclosed",
+    "label": "latency",
+    "uid": 1001,
+    "start": "2026-12-01T10:02:32.740442+00:00",
+    "source": "2a3c16502cd9af8ec51236f890cbea0a1931b561",
+    "dirty": false,
+    "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+    "short_tmpdir": "/tmp/drd.sordx42i",
+    "untracked_hashes": {},
+    "status_before": "",
+    "status_after": "",
+    "rc": 0,
+    "end": "2026-12-01T10:03:18.279879+00:00"
+  },
+  "strict": {
+    "command": [
+      "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+      "validate",
+      "--all",
+      "--strict"
+    ],
+    "phase": "isclosed",
+    "label": "strict",
+    "uid": 1001,
+    "start": "2026-12-01T10:02:32.802234+00:00",
+    "source": "2a3c16502cd9af8ec51236f890cbea0a1931b561",
+    "dirty": false,
+    "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+    "short_tmpdir": "/tmp/drd.tj5qq_37",
+    "untracked_hashes": {},
+    "status_before": "",
+    "status_after": "?? .esc.err\n",
+    "rc": 0,
+    "end": "2026-12-01T10:02:35.605081+00:00"
+  },
+  "activity-reclaim-cut": {
+    "command": [
+      "python3",
+      "/tmp/inject-activity-reclaim-cut.py"
+    ],
+    "phase": "isclosed",
+    "label": "activity-reclaim-cut",
+    "uid": 1001,
+    "start": "2026-12-01T10:16:41.033102+00:00",
+    "source": "2a3c16502cd9af8ec51236f890cbea0a1931b561",
+    "dirty": false,
+    "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+    "short_tmpdir": "/tmp/drd.rn1rnn4w",
+    "untracked_hashes": {},
+    "status_before": "",
+    "status_after": "",
+    "rc": 0,
+    "end": "2026-12-01T10:17:19.843668+00:00"
+  }
+}

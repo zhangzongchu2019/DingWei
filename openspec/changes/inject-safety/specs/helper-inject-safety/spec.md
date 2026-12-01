@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: IS-001 View草稿保真事务
-View与helper MUST 在投递前协调准备，精确保留未提交字符串、选择范围/光标及方向；清空显示后才允许注入。注入成功 SHALL 显示1秒「已插入来自 X 的消息」后恢复；失败/断线 SHALL 恢复而不谎报成功。草稿正文不得写日志或经Hub持久化。
+存在未提交View草稿时，View与helper MUST 在投递前协调准备，精确保留未提交字符串、选择范围/光标及方向；清空显示后才允许注入。注入成功 SHALL 显示1秒「已插入来自 X 的消息」后恢复；失败/断线 SHALL 恢复而不谎报成功。草稿正文不得写日志或经Hub持久化。
 
 #### Scenario: IS-S001 Unicode多行与光标
 - **WHEN** 含Unicode/换行/空格的草稿在中间光标时收到投递
