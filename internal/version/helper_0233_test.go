@@ -120,6 +120,29 @@ func TestExternalHelperPathsAndLockRemainBounded(t *testing.T) {
 		// (review/togpt60lunazzc/selfhost-send-sock-review-20261201); exact five new scope entries.
 		"sessionhelper/cli.py", "sessionhelper/ipc_discovery.py", "sessionhelper/ipc_listener.py",
 		"tests/test_env_read_single_entry.py", "tests/test_selfhost_send_sock.py",
+		// R70 reviewed SOURCE 5bfbe6bc, independent PASS c48ab354; exact paths only.
+		"sessionhelper/claudeDriver.py",
+		"sessionhelper/codexDriver.py",
+		"sessionhelper/config.py",
+		"sessionhelper/default_rules.py",
+		"sessionhelper/default_rules_client.py",
+		"sessionhelper/default_rules_native.py",
+		"tests/test_default_rules.py",
+		"tests/test_default_rules_client.py",
+		"tests/test_default_rules_native.py",
+		// R70 reviewed SOURCE 8c7f2607, independent PASS dc926a04; exact paths only.
+		"sessionhelper/driver_adapter.py",
+		"sessionhelper/helper_control.py",
+		"tests/test_helper_control_commands.py",
+		// R70 reviewed SOURCE b7ab38a0, independent PASS 46e66d5c; exact paths only.
+		"sessionhelper/inbox.py",
+		"sessionhelper/injection_safety.py",
+		"tests/test_inject_safety.py",
+		// R70 reviewed SOURCE 4b4f44bc, independent PASS a348eb1f; exact paths only.
+		"sessionhelper/target_resolver.py",
+		"tests/test_target_resolver.py",
+		// R70 reviewed SOURCE 201afc5d, independent PASS 033fece5; exact paths only.
+		"tests/test_claude_reader_frames.py",
 	} {
 		allowed["tools/sessionhelper/"+p] = true
 	}
