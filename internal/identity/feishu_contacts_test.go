@@ -270,3 +270,64 @@ func TestFPMThrottleAndSuspendedRevokePG(t *testing.T) {
 		t.Fatal("FPM_OWNER_CANNOT_REVOKE_PAUSED", e)
 	}
 }
+
+// An authorized auditor follows the persisted grant link, not a plaintext
+// OpenID audit column or a guess from a digest. Two PMs catch cross-linking.
+func TestFPMAuditGrantOpenIDTraceabilityPG(t *testing.T) {
+	s, p, a, now := contactPG(t)
+	ctx := context.Background()
+	want := map[string]identity.ContactPrincipal{}
+	for _, openID := range []string{"ou_trace_pm_one", "ou_trace_pm_two"} {
+		invite := contactInvite(now)
+		invite.Digest = identity.ContactDigest("synthetic-code-" + openID)
+		principal := contactHuman(invite)
+		principal.OpenID = openID
+		if err := s.CreateContactInvite(ctx, invite, now); err != nil {
+			t.Fatal(err)
+		}
+		grant, err := s.RedeemContactInvite(ctx, invite.Digest, principal, now)
+		if err != nil {
+			t.Fatal(err)
+		}
+		want[grant.ID] = principal
+	}
+	rows, err := p.Query(ctx, a, `SELECT audit.target_id,audit.actor_hash,
+		g.body->'Principal'->>'OpenID'
+		FROM np_feishu_contact_audit audit
+		JOIN np_feishu_contact_grant g ON g.id=audit.target_id
+		WHERE audit.action='code_used' ORDER BY audit.id`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer rows.Close()
+	seen := map[string]bool{}
+	for rows.Next() {
+		var grantID, actorHash, recoveredOpenID string
+		if err := rows.Scan(&grantID, &actorHash, &recoveredOpenID); err != nil {
+			t.Fatal(err)
+		}
+		principal, ok := want[grantID]
+		if !ok || seen[grantID] || recoveredOpenID != principal.OpenID {
+			t.Fatal("FPM_AUDIT_GRANT_TRACE: audit must identify its original PM through the grant")
+		}
+		if actorHash != identity.ContactDigest(principal.ID()) || actorHash == recoveredOpenID {
+			t.Fatal("FPM_AUDIT_ACTOR_TRACE: persisted digest must match the linked authenticated principal")
+		}
+		seen[grantID] = true
+	}
+	if rows.Err() != nil {
+		t.Fatal(rows.Err())
+	}
+	if len(seen) != len(want) {
+		t.Fatal("FPM_AUDIT_GRANT_TRACE: every binding audit must retain a resolvable grant link")
+	}
+	var plaintextRows int
+	row, err := p.QueryRow(ctx, a, `SELECT count(*) FROM np_feishu_contact_audit
+		WHERE actor_hash LIKE '%ou_trace_pm_%' OR target_id LIKE '%ou_trace_pm_%'`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := row.Scan(&plaintextRows); err != nil || plaintextRows != 0 {
+		t.Fatal("FPM_AUDIT_PRIVACY: OpenID must not be plaintext in audit fields", err)
+	}
+}

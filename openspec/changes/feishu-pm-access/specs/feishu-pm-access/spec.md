@@ -50,6 +50,10 @@ Agent MUST 只能向owner、原合法组内对象或有效联系人发送；最�
 - **WHEN** 绑定命令以JSON Unicode转义或全角井号表达，或普通文本引用了确认码
 - **THEN** 持久内容中的码仍被脱敏，仅完整绑定命令可恢复一次临时消费副本，普通引用不恢复原码
 
+#### Scenario: FPM-006-S3
+- **WHEN** 有权审计者读取绑定使用审计行，按 target_id 关联授权记录
+- **THEN** 能查回原已验证主体的 Principal.OpenID 且可重算 actor_hash，两个 PM 不串号，审计列不存 open_id 明文
+
 ### Requirement: FPM-007 开放和兼容
 功能 SHALL 默认开启并提供全局应急开关；旧owner与合法组内规则不变；关闭后受管主体不落回宽路径。
 

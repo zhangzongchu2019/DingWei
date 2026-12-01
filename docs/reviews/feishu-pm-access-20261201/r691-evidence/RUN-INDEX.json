@@ -1,0 +1,72 @@
+[
+  {
+    "label": "canonical-build",
+    "source": "acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+    "dirty": false,
+    "rc": 0,
+    "start": "2026-12-01T10:48:35.173671+00:00",
+    "end": "2026-12-01T10:58:39.688608+00:00",
+    "status_before": "",
+    "status_after": ""
+  },
+  {
+    "label": "contacts-browser",
+    "source": "acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+    "dirty": false,
+    "rc": 0,
+    "start": "2026-12-01T10:48:35.206708+00:00",
+    "end": "2026-12-01T10:48:40.218654+00:00",
+    "status_before": "",
+    "status_after": "?? .esc.err\n"
+  },
+  {
+    "label": "m8-pg-strict",
+    "source": "acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+    "dirty": false,
+    "rc": 0,
+    "start": "2026-12-01T10:48:35.228111+00:00",
+    "end": "2026-12-01T10:58:55.531167+00:00",
+    "status_before": "?? .esc.err\n",
+    "status_after": ""
+  },
+  {
+    "label": "mutations",
+    "source": "acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+    "dirty": false,
+    "rc": 0,
+    "start": "2026-12-01T10:48:35.114569+00:00",
+    "end": "2026-12-01T10:54:46.119899+00:00",
+    "status_before": "",
+    "status_after": ""
+  },
+  {
+    "label": "related-browser",
+    "source": "acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+    "dirty": false,
+    "rc": 0,
+    "start": "2026-12-01T10:48:35.114431+00:00",
+    "end": "2026-12-01T10:49:22.372932+00:00",
+    "status_before": "?? .esc.err\n",
+    "status_after": ""
+  },
+  {
+    "label": "strict",
+    "source": "acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+    "dirty": false,
+    "rc": 0,
+    "start": "2026-12-01T10:48:35.119634+00:00",
+    "end": "2026-12-01T10:48:37.964220+00:00",
+    "status_before": "",
+    "status_after": "?? .esc.err\n"
+  },
+  {
+    "label": "workpulse-pg-strict",
+    "source": "acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+    "dirty": false,
+    "rc": 0,
+    "start": "2026-12-01T10:48:35.175222+00:00",
+    "end": "2026-12-01T10:54:51.717353+00:00",
+    "status_before": "",
+    "status_after": ""
+  }
+]
