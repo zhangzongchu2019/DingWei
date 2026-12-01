@@ -135,10 +135,28 @@ class HelperControlTest(unittest.TestCase):
         self.assertIn('兜底',item['body'])
         self.assertIn('非账户额度',item['body'])
         totals=self.adapter.driver.usage_summary()
-        self.assertEqual(totals['result_frames'],1)
+        self.assertEqual(totals['result_frames'],2)  # ordinary + unavailable /usage native terminal
         self.assertEqual(totals['tokens']['input_tokens'],7)
         self.assertEqual(totals['tokens']['output_tokens'],3)
         self.assertGreater(totals['since_epoch'],0)
+
+    def test_native_control_usage_counts_across_clear_and_ordinary_turns(self):
+        self.submit(self.env('/clear', 'clear-usage'))
+        totals = self.adapter.driver.usage_summary()
+        self.assertEqual(totals['result_frames'], 1, 'native control result must count')
+        self.assertEqual(totals['tokens'], {'input_tokens': 7, 'output_tokens': 3})
+        self.submit(self.env('ordinary', 'ordinary-usage'))
+        self.submit(self.env('/cost', 'cost-usage'))
+        totals = self.adapter.driver.usage_summary()
+        self.assertEqual(totals['result_frames'], 3)
+        self.assertEqual(totals['tokens'], {'input_tokens': 21, 'output_tokens': 9})
+        self.assertIn('ordinary and control', totals['scope'])
+        item = self.submit(self.env('/usage', 'unavailable-usage'))
+        totals = self.adapter.driver.usage_summary()
+        self.assertEqual(totals['result_frames'], 4, 'error result without usage still counts as a frame')
+        self.assertEqual(totals['tokens'], {'input_tokens': 21, 'output_tokens': 9}, 'missing usage is not inferred')
+        self.assertIn('"result_frames": 4', item['body'])
+        self.assertIn('非账户额度', item['body'])
 
     def test_internal_and_external_agent_rejected(self):
         for i, sender in enumerate(('internal#FB-fixture-2642','wwz.ex123#external')):

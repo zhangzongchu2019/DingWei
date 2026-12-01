@@ -501,7 +501,7 @@ class DriverAdapter:
                 native = self.driver.control_result(command.delivery_id) or {}
                 text = native.get('result', '')
                 if name == '/usage' and (native.get('is_error') or not text or text.lower().lstrip().startswith(('unknown command', 'unknown slash command', 'not supported'))):
-                    result_text = name + ' 用量兜底（当前 helper 管道驱动实例创建以来原生 result 帧；非账户额度）：' + json.dumps(self.driver.usage_summary(), ensure_ascii=False)
+                    result_text = name + ' 用量兜底（当前 helper 管道驱动实例创建以来普通回合及控制命令的原生 result 帧；非账户额度）：' + json.dumps(self.driver.usage_summary(), ensure_ascii=False)
                 elif native.get('is_error'):
                     result_text = name + ' 失败：' + (text or '原生 result/' + native.get('subtype', 'unknown') + '。')
                 elif command.state != 'completed':

@@ -386,7 +386,7 @@ class ClaudeProtocolDriver(Driver):
     def usage_summary(self):
         with self._active_lock:
             return {"since_epoch": self._usage_started_at, "result_frames": self._usage_results,
-                    "tokens": dict(self._usage_totals), "scope": "current helper pipe-driver instance native result frames; not account quota"}
+                    "tokens": dict(self._usage_totals), "scope": "current helper pipe-driver instance ordinary and control native result frames, including error terminals; missing usage is not inferred; not account quota"}
 
     def deliver(self, envelope_id: str, body: str, *, _control=False) -> DeliveryReceipt:
         if not self.health():
@@ -698,6 +698,12 @@ class ClaudeProtocolDriver(Driver):
 
         if t == "result":
             if active is not None:
+                # Driver-instance totals include ordinary and control terminals alike.
+                with self._active_lock:
+                    self._usage_results += 1
+                    for key, value in (d.get("usage") or {}).items():
+                        if isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0:
+                            self._usage_totals[key] = self._usage_totals.get(key, 0) + value
                 if active.control_command:
                     # This is an observed terminal, not a fabricated replay ACK.
                     active.admitted_at = time.time()
@@ -708,12 +714,6 @@ class ClaudeProtocolDriver(Driver):
                         "compact_boundary": active.compact_boundary,
                         "conversation_reset": active.conversation_reset,
                     }
-                else:
-                    with self._active_lock:
-                        self._usage_results += 1
-                        for key, value in (d.get("usage") or {}).items():
-                            if isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0:
-                                self._usage_totals[key] = self._usage_totals.get(key, 0) + value
             # 终结事件：这一轮结束。subtype=error_during_execution ⇒ 被打断。
             interrupted = d.get("subtype") == "error_during_execution" or (
                 d.get("is_error") and "interrupt" in json.dumps(d).lower()
