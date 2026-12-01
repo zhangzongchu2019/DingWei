@@ -4,7 +4,7 @@
 - [x] T-03 helper/Hub/View准备确认及草稿恢复，保留写权和代际。
 - [x] T-04 真CLI隔离tmux/PTY、浏览器双引擎、业务撤修。
 - [x] T-05 固定SOURCE完整run-build-tests双profile、专用双引擎、strict及已结束原始证据。
-- [ ] T-05a 补充最终锚m8整包和全量浏览器运行结束后，另补完整证据；当前RUNNING不计绿。
+- [x] T-05a 原主体0b9c17cd的m8整包和全量浏览器已结束rc0，完整证据追加在startup-evidence；与新renderer锚明确区分。
 - [x] T-06 源码0b9c17cd2普通推送、核ls-remote；报告/证据追加交件，独立复核另派；之后开始P2。
 
 ## 交接记录
@@ -12,4 +12,4 @@
 
 ## 自查启动边界补修（独立followup，不改已交原分支）
 - [x] T-07 首屏初始未注册先红，补启动/租约/bfcache就绪保护，双引擎专用回归绿；不绕过已有授权。
-- [ ] T-08 固定补修SOURCE跑完整run-build-tests与8刀、strict，保存全部原始失败并交新坐标。
+- [x] T-08 固定最终补修SOURCE ac761a4b，完整run-build-tests rc0、9刀业务红、专用双引擎与strict绿；全部原始失败和新坐标交独立followup。
