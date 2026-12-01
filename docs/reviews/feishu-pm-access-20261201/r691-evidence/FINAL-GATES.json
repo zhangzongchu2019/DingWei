@@ -1,0 +1,157 @@
+{
+  "canonical-build": {
+    "command": [
+      "bash",
+      "scripts/run-build-tests.sh"
+    ],
+    "phase": "pmr691",
+    "label": "canonical-build",
+    "uid": 1001,
+    "start": "2026-12-01T10:48:35.173671+00:00",
+    "source": "acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+    "dirty": false,
+    "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+    "short_tmpdir": "/tmp/drd.5v2_t76b",
+    "untracked_hashes": {},
+    "status_before": "",
+    "status_after": "",
+    "rc": 0,
+    "end": "2026-12-01T10:58:39.688608+00:00"
+  },
+  "m8-pg-strict": {
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-count=1",
+      "-v",
+      "-timeout=45m"
+    ],
+    "phase": "pmr691",
+    "label": "m8-pg-strict",
+    "uid": 1001,
+    "start": "2026-12-01T10:48:35.228111+00:00",
+    "source": "acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+    "dirty": false,
+    "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+    "short_tmpdir": "/tmp/drd.0tm9ikgc",
+    "untracked_hashes": {},
+    "status_before": "?? .esc.err\n",
+    "status_after": "",
+    "rc": 0,
+    "end": "2026-12-01T10:58:55.531167+00:00"
+  },
+  "workpulse-pg-strict": {
+    "command": [
+      "go",
+      "test",
+      "./cmd/workpulse",
+      "-count=1",
+      "-v",
+      "-timeout=45m"
+    ],
+    "phase": "pmr691",
+    "label": "workpulse-pg-strict",
+    "uid": 1001,
+    "start": "2026-12-01T10:48:35.175222+00:00",
+    "source": "acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+    "dirty": false,
+    "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+    "short_tmpdir": "/tmp/drd._yqzrfsp",
+    "untracked_hashes": {},
+    "status_before": "",
+    "status_after": "",
+    "rc": 0,
+    "end": "2026-12-01T10:54:51.717353+00:00"
+  },
+  "contacts-browser": {
+    "command": [
+      "node",
+      "view-service/feishu-contact-regression.js"
+    ],
+    "phase": "pmr691",
+    "label": "contacts-browser",
+    "uid": 1001,
+    "start": "2026-12-01T10:48:35.206708+00:00",
+    "source": "acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+    "dirty": false,
+    "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+    "short_tmpdir": "/tmp/drd.yw2aczp9",
+    "untracked_hashes": {},
+    "status_before": "",
+    "status_after": "?? .esc.err\n",
+    "rc": 0,
+    "end": "2026-12-01T10:48:40.218654+00:00"
+  },
+  "related-browser": {
+    "command": [
+      "python3",
+      "/tmp/feishu-pm-related-browser.py"
+    ],
+    "phase": "pmr691",
+    "label": "related-browser",
+    "uid": 1001,
+    "start": "2026-12-01T10:48:35.114431+00:00",
+    "source": "acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+    "dirty": false,
+    "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+    "short_tmpdir": "/tmp/drd.fv3e73wx",
+    "untracked_hashes": {},
+    "status_before": "?? .esc.err\n",
+    "status_after": "",
+    "rc": 0,
+    "end": "2026-12-01T10:49:22.372932+00:00"
+  },
+  "mutations": {
+    "command": [
+      "python3",
+      "-B",
+      "tools/test-feishu-pm-access-mutations.py",
+      "--source",
+      "acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+      "--out",
+      "/tmp/feishu-pm-r691-mutations-20261201"
+    ],
+    "phase": "pmr691",
+    "label": "mutations",
+    "uid": 1001,
+    "start": "2026-12-01T10:48:35.114569+00:00",
+    "source": "acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+    "dirty": false,
+    "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+    "short_tmpdir": "/tmp/drd.20r7jno7",
+    "untracked_hashes": {},
+    "status_before": "",
+    "status_after": "",
+    "rc": 0,
+    "end": "2026-12-01T10:54:46.119899+00:00"
+  },
+  "strict": {
+    "command": [
+      "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+      "validate",
+      "--all",
+      "--strict"
+    ],
+    "phase": "pmr691",
+    "label": "strict",
+    "uid": 1001,
+    "start": "2026-12-01T10:48:35.119634+00:00",
+    "source": "acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+    "dirty": false,
+    "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+    "short_tmpdir": "/tmp/drd.vts1fd7x",
+    "untracked_hashes": {},
+    "status_before": "",
+    "status_after": "?? .esc.err\n",
+    "rc": 0,
+    "end": "2026-12-01T10:48:37.964220+00:00"
+  }
+}
