@@ -267,6 +267,7 @@ class ClaudeProtocolDriver(Driver):
         self._consumers: list[queue.Queue] = []
         self._consumers_lock = threading.Lock()
         self._event_seq = 0
+        self._frame_errors = 0
         self._history: list[SessionEvent] = []    # 供 events(since=) 重放（同进程内）
         self._history_lock = threading.Lock()
 
@@ -588,9 +589,15 @@ class ClaudeProtocolDriver(Driver):
                 continue
             try:
                 d = json.loads(line)
-            except Exception:
+                self._handle_frame(d)
+            except Exception as exc:
+                # Isolate protocol frames, not the reader lifetime. Never log
+                # payloads or exception text (both may contain private content).
+                self._frame_errors += 1
+                if self._frame_errors == 1 or self._frame_errors % 100 == 0:
+                    log.warning("Claude frame rejected count=%d error_type=%s",
+                                self._frame_errors, type(exc).__name__)
                 continue
-            self._handle_frame(d)
         # stdout 结束 ⇒ 进程退出。唤醒消费者。
         with self._consumers_lock:
             for q in self._consumers:
@@ -599,7 +606,22 @@ class ClaudeProtocolDriver(Driver):
                 except Exception:
                     pass
 
+    @staticmethod
+    def _content_blocks(message):
+        """Normalize native text/block variants; ignore unknown list members."""
+        if not isinstance(message, dict):
+            return []
+        content = message.get("content", [])
+        if isinstance(content, (str, dict)):
+            content = [content]
+        if not isinstance(content, list):
+            return []
+        return [({"type": "text", "text": item} if isinstance(item, str) else item)
+                for item in content if isinstance(item, (str, dict))]
+
     def _handle_frame(self, d: dict) -> None:
+        if not isinstance(d, dict):
+            return
         t = d.get("type")
         with self._active_lock:
             active = self._active
@@ -620,10 +642,10 @@ class ClaudeProtocolDriver(Driver):
         if t == "user":
             # Claude stream-json sends tool results back as non-replay user frames.
             # A tool is in-flight from tool_use until its matching tool_result.
-            for c in d.get("message", {}).get("content", []):
+            for c in self._content_blocks(d.get("message")):
                 if c.get("type") == "tool_result" and active is not None:
                     tool_use_id = c.get("tool_use_id", "")
-                    if tool_use_id:
+                    if isinstance(tool_use_id, str) and tool_use_id:
                         active.pending_tool_ids.discard(tool_use_id)
                     active.last_event_at = time.monotonic()
                     active.stalled_logged = False
@@ -638,8 +660,8 @@ class ClaudeProtocolDriver(Driver):
             return
 
         if t == "assistant":
-            for c in d.get("message", {}).get("content", []):
-                if c.get("type") == "text" and c.get("text", "").strip():
+            for c in self._content_blocks(d.get("message")):
+                if c.get("type") == "text" and isinstance(c.get("text"), str) and c["text"].strip():
                     if active is not None:
                         active.last_event_at = time.monotonic()
                         active.stalled_logged = False
@@ -652,7 +674,7 @@ class ClaudeProtocolDriver(Driver):
                         active.last_event_at = time.monotonic()
                         active.stalled_logged = False
                         tool_use_id = c.get("id", "")
-                        if tool_use_id:
+                        if isinstance(tool_use_id, str) and tool_use_id:
                             active.pending_tool_ids.add(tool_use_id)
                     self._emit(SessionEvent(
                         kind="tool_call", text="", data={"name": c.get("name"), "input": c.get("input")},
