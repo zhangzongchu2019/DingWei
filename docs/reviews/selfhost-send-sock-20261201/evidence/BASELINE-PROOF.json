@@ -1,0 +1,18 @@
+{
+  "source": "5a832439e38e3bae67ae87be87e4a68777e1fa42",
+  "baseline": "edb83a8345e4599caf938b65c36b38e453fdd9fd",
+  "baseline_test_only_injection": true,
+  "same_test_sha256": "acbf636d92581a98f27566ac43d1d1e2c7420025a4cf614904707ef376d43c1f",
+  "test_path": "tools/sessionhelper/tests/test_selfhost_send_sock.py",
+  "baseline_business_failures": 2,
+  "official_51_source": "06572d796840e4bc7cf674fe419bbbfa4bc90fd4",
+  "official_51_six_files_equal_edb": {
+    "tools/sessionhelper/sessionhelper/app.py": "83acbf393e8f216335df703d4db09dc75061659818c15e74e77a5a44d7ec1ce5",
+    "tools/sessionhelper/sessionhelper/send_dingwei.py": "80a535885d040186c64275e655aeafd8129d15429d101661b56701333fff317b",
+    "tools/sessionhelper/sessionhelper/config.py": "4528dbad04848b9b6c07afd23bf372de86d002e551a7fe736370efa85ce4f66d",
+    "tools/sessionhelper/sessionhelper/cli.py": "aa15b2c6f09ad8480ef94d6c42b3d362836d4c1b7b51097ff49aacd86449da6c",
+    "tools/sessionhelper/sessionhelper/dingwei_file.py": "19e5f636a32794b5bc0d89112e6a786eceef602ecdef30bcd0bd2661fba52f92",
+    "tools/sessionhelper/sessionhelper/mcp_shim.py": "51af9198a75008773df02d8a7fe28b740456b66e01dd443f723323f0bbbf06bd"
+  },
+  "test_network_barrier": "before connect, allow only fixture Unix socket; prevents baseline legacy /run default from touching live helper"
+}
