@@ -16,7 +16,7 @@ cases=[
  ('active-target',I,'agentState != "active" || ','',go('./internal/identity','^TestFPMCodePG/inactive-agent$'),'FPM_CODE_REJECT'),
  ('owner-scope',I,'actual != owner || ','',go('./internal/identity','^TestFPMCodePG/wrong-owner$'),'FPM_OWNER_SCOPE'),
  ('revoke-authority',I,'if g.Revoked {','if false && g.Revoked {',go('./internal/identity','^TestFPMOutboxRevokeAndRegrantPG$'),'FPM_REVOKED_INBOUND'),
- ('audit-atomic',I,'return e\n}\nfunc contactJSON','_ = e\n return nil\n}\nfunc contactJSON',go('./internal/identity','^TestFPMAuditAtomicPG$'),'FPM_AUDIT_FAIL_CLOSED'),
+ ('audit-atomic',I,'_, e := tx.Exec(ctx, `INSERT INTO np_feishu_contact_audit(action,actor_hash,target_id,at) VALUES($1,$2,$3,$4)`, action, ContactDigest(actor), target, now)\n\treturn e','return nil',go('./internal/identity','^TestFPMAuditAtomicPG$'),'FPM_AUDIT_FAIL_CLOSED'),
  ('physical-fence',I,"WHERE state='queued' ORDER BY created_at,id LIMIT 1 FOR UPDATE","WHERE state IN ('queued','admitted','unknown') ORDER BY created_at,id LIMIT 1 FOR UPDATE",go('./internal/identity','^TestFPMOutboxPhysicalFencePG$'),'FPM_NO_RETRY_AFTER_CRASH'),
  ('source-attestation',H,'if _, known := h.newPlatformAgentAt(ctx, from.KeyID, from.SessionName); known {','if _, known := h.newPlatformAgentAt(ctx, from.KeyID, from.SessionName); false && known {',go('./internal/m8','^TestFPMSourceContextAndAddressOverridePG$'),'FPM_MISSING_SOURCE_ATTESTATION'),
  ('final-recipient',S,'if replyTo, ok := replySourceAddress(env.Meta); ok {\n\t\tto.OpenID = replyTo\n\t}','',go('./internal/m8','^TestFPMSourceContextAndAddressOverridePG$'),'FPM_FINAL_RECIPIENT_OVERRIDE_BYPASS'),
