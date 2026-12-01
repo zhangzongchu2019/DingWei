@@ -112,6 +112,8 @@ func TestExternalHelperPathsAndLockRemainBounded(t *testing.T) {
 		"sessionhelper/app.py", "sessionhelper/outbound_queue.py", "sessionhelper/outbound_recovery.py", "sessionhelper/outbound_receipt.py", "sessionhelper/send_dingwei.py", "sessionhelper/external_send.py",
 		"tests/test_external_send_results.py", "tests/test_outbound_queue.py", "tests/test_outbound_receipt.py",
 		"tests/test_sessionhelper.py", "tests/test_setup.py",
+		// S-INJECT-SAFETY: explicit owner-authorized input arbitration scope.
+		"sessionhelper/cli.py", "sessionhelper/inbox.py", "sessionhelper/injection_safety.py", "tests/test_inject_safety.py",
 	} {
 		allowed["tools/sessionhelper/"+p] = true
 	}
