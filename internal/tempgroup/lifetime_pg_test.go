@@ -67,7 +67,7 @@ func (p *lifetimeProjection) Project(_ context.Context, d extseat.Delivery, _ id
 	return nil
 }
 
-func TestR62SevenDayGroupBoundaryPG(t *testing.T) {
+func TestR69FifteenDayGroupBoundaryPG(t *testing.T) {
 	for _, c := range []struct {
 		name  string
 		delta time.Duration
@@ -77,16 +77,20 @@ func TestR62SevenDayGroupBoundaryPG(t *testing.T) {
 			f := newFixture(t)
 			_, a := lifetimeIssue(t, f)
 			start := f.now
-			expiry := start.Add(7 * 24 * time.Hour)
-			lifetimeWant(t, lifetimeGroup(t, f, a), expiry, "new seven-day AG")
-			lifetimeWant(t, a.ExpiresAt, start.Add(14*24*time.Hour), "unchanged fourteen-day token")
+			expiry := start.Add(15 * 24 * time.Hour)
+			lifetimeWant(t, lifetimeGroup(t, f, a), expiry, "new fifteen-day AG")
+			lifetimeWant(t, a.ExpiresAt, start.Add(15*24*time.Hour), "new fifteen-day token")
+			// Isolate the group boundary from the now equal token TTL.
+			if _, err := f.p.Exec(f.ctx, f.s.Access, `UPDATE np_extseat_token SET expires_at=$1 WHERE id=$2`, start.Add(30*24*time.Hour), a.TokenID); err != nil {
+				t.Fatal(err)
+			}
 			f.now = expiry.Add(c.delta)
 			_, err := f.seats.Check(f.ctx, a)
 			if c.valid && err != nil {
-				t.Fatalf("AG expired before seven days: %v", err)
+				t.Fatalf("AG expired before fifteen days: %v", err)
 			}
 			if !c.valid && !errors.Is(err, extshared.ErrGroupDissolved) {
-				t.Fatalf("AG usable at/after seven days: %v", err)
+				t.Fatalf("AG usable at/after fifteen days: %v", err)
 			}
 			lifetimeWant(t, lifetimeGroup(t, f, a), expiry, "poll must not extend AG")
 			if err = f.s.Expire(f.ctx); err != nil {
@@ -94,7 +98,7 @@ func TestR62SevenDayGroupBoundaryPG(t *testing.T) {
 			}
 			dissolved := f.scalar(`SELECT count(*) FROM np_temp_group WHERE code=$1 AND dissolved_at IS NOT NULL`, string(a.Group))
 			if (dissolved == 0) != c.valid {
-				t.Fatalf("seven-day scanner boundary: dissolved=%d valid=%t", dissolved, c.valid)
+				t.Fatalf("fifteen-day scanner boundary: dissolved=%d valid=%t", dissolved, c.valid)
 			}
 		})
 	}
@@ -121,8 +125,8 @@ func TestR62SevenDayMessageBoundaryIndependentOfRenewalsPG(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			lifetimeWant(t, fresh.ExpiresAt, f.now.Add(14*24*time.Hour), "renewed token")
-			lifetimeWant(t, lifetimeGroup(t, f, a), f.now.Add(7*24*time.Hour), "renewed AG")
+			lifetimeWant(t, fresh.ExpiresAt, f.now.Add(15*24*time.Hour), "renewed token")
+			lifetimeWant(t, lifetimeGroup(t, f, a), f.now.Add(15*24*time.Hour), "renewed AG")
 			for _, q := range []struct{ sql, id string }{{`SELECT expires_at FROM np_extseat_inbox WHERE id=$1`, incoming.DeliveryID}, {`SELECT expires_at FROM np_extseat_outbox WHERE delivery_id=$1`, outgoing.DeliveryID}, {`SELECT expires_at FROM np_extseat_send_key WHERE delivery_id=$1`, outgoing.DeliveryID}} {
 				lifetimeWant(t, lifetimeTime(t, f, q.sql, q.id), expiry, "renewal must not extend old message/send key")
 			}
@@ -167,7 +171,7 @@ func TestR62SevenDayMessageBoundaryIndependentOfRenewalsPG(t *testing.T) {
 	}
 }
 
-func TestR62PollingAndIdempotentEventsDoNotRenewGroupPG(t *testing.T) {
+func TestR69AuthenticationRenewalAndIdempotentEventsPG(t *testing.T) {
 	f := newFixture(t)
 	raw, a := lifetimeIssue(t, f)
 	start := f.now
@@ -177,7 +181,8 @@ func TestR62PollingAndIdempotentEventsDoNotRenewGroupPG(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	lifetimeWant(t, lifetimeGroup(t, f, a), expiry, "token authentication must not renew AG")
+	expiry = f.now.Add(15 * 24 * time.Hour)
+	lifetimeWant(t, lifetimeGroup(t, f, a), expiry, "successful authentication renews AG")
 	for i := 0; i < 3; i++ {
 		f.now = f.now.Add(time.Minute)
 		if _, err = f.seats.Check(f.ctx, fresh); err != nil {
@@ -200,7 +205,7 @@ func TestR62PollingAndIdempotentEventsDoNotRenewGroupPG(t *testing.T) {
 	if err = f.seats.Ack(f.ctx, fresh, incoming.DeliveryID, int(messages[0].Generation)); err != nil {
 		t.Fatal(err)
 	}
-	ackExpiry := f.now.Add(7 * 24 * time.Hour)
+	ackExpiry := f.now.Add(15 * 24 * time.Hour)
 	lifetimeWant(t, lifetimeGroup(t, f, a), ackExpiry, "first received ACK must renew")
 	f.now = f.now.Add(time.Hour)
 	if err = f.seats.Ack(f.ctx, fresh, incoming.DeliveryID, int(messages[0].Generation)); err != nil {
@@ -209,7 +214,7 @@ func TestR62PollingAndIdempotentEventsDoNotRenewGroupPG(t *testing.T) {
 	lifetimeWant(t, lifetimeGroup(t, f, a), ackExpiry, "duplicate received ACK must not renew")
 	f.now = f.now.Add(time.Hour)
 	sent := lifetimeSend(t, f, a, "send-once")
-	sendExpiry := f.now.Add(7 * 24 * time.Hour)
+	sendExpiry := f.now.Add(15 * 24 * time.Hour)
 	lifetimeWant(t, lifetimeGroup(t, f, a), sendExpiry, "accepted send must renew")
 	f.now = f.now.Add(time.Hour)
 	retry := lifetimeSend(t, f, a, "send-once")
@@ -220,7 +225,7 @@ func TestR62PollingAndIdempotentEventsDoNotRenewGroupPG(t *testing.T) {
 	lifetimeWant(t, lifetimeGroup(t, f, a), sendExpiry, "same client ID must not renew AG")
 }
 
-func TestR62FourteenDayTokenBoundaryPG(t *testing.T) {
+func TestR69FifteenDayTokenBoundaryPG(t *testing.T) {
 	for _, c := range []struct {
 		name  string
 		delta time.Duration
@@ -230,8 +235,8 @@ func TestR62FourteenDayTokenBoundaryPG(t *testing.T) {
 			f := newFixture(t)
 			raw, a := lifetimeIssue(t, f)
 			start := f.now
-			expiry := start.Add(14 * 24 * time.Hour)
-			lifetimeWant(t, a.ExpiresAt, expiry, "token fourteen days unchanged")
+			expiry := start.Add(15 * 24 * time.Hour)
+			lifetimeWant(t, a.ExpiresAt, expiry, "token fifteen days")
 			// Keep AG live via accepted sends without authenticating/renewing the token.
 			f.now = start.Add(6 * 24 * time.Hour)
 			lifetimeSend(t, f, a, "keep-group-6")
@@ -242,13 +247,16 @@ func TestR62FourteenDayTokenBoundaryPG(t *testing.T) {
 			fresh, err := f.seats.Authenticate(f.ctx, raw)
 			if c.valid {
 				if err != nil {
-					t.Fatalf("token expired before fourteen days: %v", err)
+					t.Fatalf("token expired before fifteen days: %v", err)
 				}
-				lifetimeWant(t, fresh.ExpiresAt, f.now.Add(14*24*time.Hour), "token sliding renewal remains fourteen days")
+				lifetimeWant(t, fresh.ExpiresAt, f.now.Add(15*24*time.Hour), "token sliding renewal is fifteen days")
 			} else if !errors.Is(err, extshared.ErrTokenExpired) {
-				t.Fatalf("token usable at/after fourteen days: %v", err)
+				t.Fatalf("token usable at/after fifteen days: %v", err)
 			}
-			lifetimeWant(t, lifetimeGroup(t, f, a), groupExpiry, "token auth must not renew group")
+			if c.valid {
+				groupExpiry = f.now.Add(15 * 24 * time.Hour)
+			}
+			lifetimeWant(t, lifetimeGroup(t, f, a), groupExpiry, "only successful auth renews valid group")
 		})
 	}
 }
@@ -276,9 +284,6 @@ func TestR62PersistedLegacyExpiryNotRewrittenPG(t *testing.T) {
 	restarted := *f.seats
 	f.seats = &restarted
 	f.now = start.Add(12 * time.Hour)
-	if _, err := f.seats.Authenticate(f.ctx, raw); err != nil {
-		t.Fatal(err)
-	}
 	if _, err := f.seats.Check(f.ctx, a); err != nil {
 		t.Fatal(err)
 	}
@@ -286,12 +291,16 @@ func TestR62PersistedLegacyExpiryNotRewrittenPG(t *testing.T) {
 		t.Fatal(err)
 	}
 	lifetimeWant(t, lifetimeGroup(t, f, a), start.Add(3*24*time.Hour), "no retroactive legacy group rewrite")
+	if _, err := f.seats.Authenticate(f.ctx, raw); err != nil {
+		t.Fatal(err)
+	}
+	lifetimeWant(t, lifetimeGroup(t, f, a), f.now.Add(15*24*time.Hour), "successful auth upgrades still-valid legacy AG")
 	for _, q := range []struct{ sql, id string }{{`SELECT expires_at FROM np_extseat_inbox WHERE id=$1`, incoming.DeliveryID}, {`SELECT expires_at FROM np_extseat_outbox WHERE delivery_id=$1`, outgoing.DeliveryID}, {`SELECT expires_at FROM np_extseat_send_key WHERE delivery_id=$1`, outgoing.DeliveryID}} {
 		lifetimeWant(t, lifetimeTime(t, f, q.sql, q.id), start.Add(24*time.Hour), "no retroactive legacy message rewrite")
 	}
 	current := lifetimeSend(t, f, a, "new-policy-message")
 	lifetimeWant(t, current.ExpiresAt, f.now.Add(7*24*time.Hour), "new message after upgrade")
-	lifetimeWant(t, lifetimeGroup(t, f, a), f.now.Add(7*24*time.Hour), "normal new event may renew old group")
+	lifetimeWant(t, lifetimeGroup(t, f, a), f.now.Add(15*24*time.Hour), "normal new event may renew old group")
 	f.now = start.Add(24 * time.Hour)
 	messages, err := f.seats.Wait(f.ctx, a, 0)
 	if err != nil || len(messages) != 0 {

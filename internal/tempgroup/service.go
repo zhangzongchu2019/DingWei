@@ -158,7 +158,32 @@ func (s *Service) TouchGroup(ctx context.Context, tx repo.Tx, g extseat.Group, k
 	if err != nil {
 		return err
 	}
-	_, err = tx.Exec(ctx, `UPDATE np_temp_group SET last_used_at=GREATEST(last_used_at,$2),expires_at=GREATEST(expires_at,$3) WHERE code=$1`, string(g.Code), at, at.Add(extshared.GroupTTL))
+	return renewLiveGroup(ctx, tx, g.Code, expires, at)
+}
+
+// RenewGroup never reopens expired/dissolved groups and does not allocate per-poll use keys.
+func (s *Service) RenewGroup(ctx context.Context, tx repo.Tx, g extseat.Group, at time.Time) error {
+	var generation int64
+	var expires time.Time
+	var dissolved sql.NullTime
+	err := tx.QueryRow(ctx, `SELECT generation,expires_at,dissolved_at FROM np_temp_group WHERE code=$1 FOR UPDATE`, string(g.Code)).Scan(&generation, &expires, &dissolved)
+	if errors.Is(err, sql.ErrNoRows) {
+		return extshared.ErrGroupDissolved
+	}
+	if err != nil {
+		return err
+	}
+	if dissolved.Valid || generation != g.Generation || !at.Before(expires) {
+		return extshared.ErrGroupDissolved
+	}
+	return renewLiveGroup(ctx, tx, g.Code, expires, at)
+}
+
+func renewLiveGroup(ctx context.Context, tx repo.Tx, code extshared.AGCode, expires, at time.Time) error {
+	if expires.After(at.Add(extshared.GroupTTL - extshared.RenewalWriteInterval)) {
+		return nil
+	}
+	_, err := tx.Exec(ctx, `UPDATE np_temp_group SET last_used_at=GREATEST(last_used_at,$2),expires_at=GREATEST(expires_at,$3) WHERE code=$1`, string(code), at, at.Add(extshared.GroupTTL))
 	return err
 }
 func audit(ctx context.Context, tx repo.Tx, actor, action string, code extshared.AGCode, at time.Time) error {

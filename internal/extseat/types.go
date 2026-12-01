@@ -48,10 +48,12 @@ type CreateGroupRequest struct {
 // Groups 由 D 路实现。实现者只使用传入 tx，不另开事务或提交。
 // RecheckGroup 在同一事务中锁定有效组并检查成员/代际，与解散互斥。
 // TouchGroup 只接受已受理发送/首次 received；事件键持久幂等。
+// RenewGroup 在已授权、未到期的组上按共享节流窗口续期，不创建事件键或重开授权。
 type Groups interface {
 	CreateTempGroup(context.Context, repo.Tx, CreateGroupRequest) (Group, error)
 	RecheckGroup(context.Context, repo.Tx, Seat, time.Time) (Group, error)
 	TouchGroup(context.Context, repo.Tx, Group, string, extshared.GroupUseKind, time.Time) error
+	RenewGroup(context.Context, repo.Tx, Group, time.Time) error
 }
 
 type Delivery struct {

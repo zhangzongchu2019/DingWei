@@ -76,5 +76,5 @@ func TestR62ExpiredGroupCannotDeliverUnexpiredQueuedMessagesPG(t *testing.T) {
 	lifetimeWant(t, lifetimeGroup(t, f, a), groupExpiry, "no polling renewal")
 	lifetimeWant(t, lifetimeTime(t, f, `SELECT expires_at FROM np_extseat_inbox WHERE id=$1`, incoming.DeliveryID), messageExpiry, "inbox expiry not rewritten")
 	lifetimeWant(t, lifetimeTime(t, f, `SELECT expires_at FROM np_extseat_outbox WHERE delivery_id=$1`, outgoing.DeliveryID), messageExpiry, "outbox expiry not rewritten")
-	lifetimeWant(t, lifetimeTime(t, f, `SELECT expires_at FROM np_extseat_token WHERE id=$1`, a.TokenID), start.Add(14*24*time.Hour), "denied authentication did not renew token")
+	lifetimeWant(t, lifetimeTime(t, f, `SELECT expires_at FROM np_extseat_token WHERE id=$1`, a.TokenID), start.Add(15*24*time.Hour), "denied authentication did not renew token")
 }

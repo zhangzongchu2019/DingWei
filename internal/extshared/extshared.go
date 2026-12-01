@@ -58,12 +58,14 @@ func ExternalDisplayNamesEnabled() bool {
 	return v != "0" && v != "false" && v != "off"
 }
 
-// 存活期与时限（㊹-补4、㊹-补6、提案 GW-005／GW-006；R62 第1片将组/消息改为7天，令牌仍沿用14天）。
+// 存活期与时限（㊿-补228：令牌/有效临时组15天，消息仍7天）。
 const (
-	// TokenTTL 令牌滑动存活期：每次成功鉴权交互续到 now＋TokenTTL。
-	TokenTTL = 14 * 24 * time.Hour
-	// GroupTTL 临时编组滑动存活期：只由受理成功的发送与首次有效 received 确认续期，轮询不续。
-	GroupTTL = 7 * 24 * time.Hour
+	// TokenTTL 令牌滑动存活期：成功鉴权按 RenewalWriteInterval 节流续期。
+	TokenTTL = 15 * 24 * time.Hour
+	// GroupTTL 有效临时编组：成功鉴权、受理发送及首次有效 received 续期；已到期不重开。
+	GroupTTL = 15 * 24 * time.Hour
+	// RenewalWriteInterval 同一令牌/组的滑动续期最多每小时写一次；短于新窗口的有效存量立即升级。
+	RenewalWriteInterval = time.Hour
 	// MessageTTL 外部席位双向消息自受理入队起的存活期；续令牌、续编组都不延长它。
 	MessageTTL = 7 * 24 * time.Hour
 	// PresenceTimeout 超过这么久没有成功请求即视为离线。
