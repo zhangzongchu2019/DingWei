@@ -10,7 +10,7 @@ subprocess.run(['git','worktree','add','--detach',str(wt),source],cwd=root,check
 python=[sys.executable,'-m','unittest']
 mutations=[
  ('modal','tools/sessionhelper/sessionhelper/injection_safety.py',"    text = plain(screen)\n    folded", "    return ''\n    text = plain(screen)\n    folded",python+['test_inject_safety.InputSafetyTest.test_permission_modal_after_start_sends_zero_bytes','-v'],'SAFETY_RUNTIME_MODAL'),
- ('tmux-draft','tools/sessionhelper/sessionhelper/injection_safety.py','    if not content:\n',"    return ''\n    if not content:\n",python+['test_inject_safety.TmuxDraftSafetyTest','-v'],'InjectionHeld not raised'),
+ ('tmux-draft','tools/sessionhelper/sessionhelper/injection_safety.py','def tmux_input_reason(screen, cli_name, cursor=None, startup=False, configured=()):\n',"def tmux_input_reason(screen, cli_name, cursor=None, startup=False, configured=()):\n    return ''\n",python+['test_inject_safety.TmuxDraftSafetyTest','-v'],'InjectionHeld not raised'),
  ('connection','tools/sessionhelper/sessionhelper/injection_safety.py','            return tx is None and not self.bound or bool(', '            return True or bool(',python+['test_inject_safety.InputSafetyTest.test_transaction_only_current_grant_and_disconnect_hold','-v'],'SAFETY_CONNECTION_CAS'),
  ('queue','view-service/renderer-canary-sse.html','      humanInput.value=queued.value;','      humanInput.value=tx.original.value;',['node','view-service/renderer-inject-safety-regression.js'],'IS_UI_NATIVE_QUEUE_NOT_INTERLEAVED'),
  ('clear','view-service/renderer-canary-sse.html',"humanInput.readOnly=true;humanInput.value='';",'humanInput.readOnly=true;',['node','view-service/renderer-inject-safety-regression.js'],'IS_UI_CLEAR_BEFORE_PREPARED'),

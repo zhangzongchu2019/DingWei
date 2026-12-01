@@ -12,6 +12,14 @@ from sessionhelper.injection_safety import (InjectionCoordinator, InjectionHeld,
 from sessionhelper.cli import CLIAdapter, CLIInjectionNotReceived
 from sessionhelper.config import Config
 
+try:
+    from _home_isolation import HomeIsolation
+except ImportError:
+    from tests._home_isolation import HomeIsolation
+_HOME = HomeIsolation()
+def setUpModule(): _HOME.start()
+def tearDownModule(): _HOME.finish()
+
 
 class InputSafetyTest(unittest.TestCase):
     def test_modal_priority_both_cli_and_quote_negative(self):
@@ -124,7 +132,12 @@ class TmuxDraftSafetyTest(unittest.TestCase):
                 try:
                     self.assertTrue(a.start());subprocess.run(['tmux','send-keys','-t',a.tmux_session,'-l','HUMAN DRAFT'],check=True)
                     time.sleep(.9)
+                    before_status=subprocess.check_output(['tmux','show-options','-v','-t',a.tmux_session,'status-right'],text=True)
+                    a.safety_pending=2
                     with self.assertRaises(InjectionHeld):a.inject_text('DELIVERY')
+                    self.assertIn('2',subprocess.check_output(['tmux','show-options','-v','-t',a.tmux_session,'status-right'],text=True),'IS_TMUX_PENDING_COUNT')
+                    a.set_safety_pending(0)
+                    self.assertEqual(subprocess.check_output(['tmux','show-options','-v','-t',a.tmux_session,'status-right'],text=True),before_status,'IS_TMUX_RESTORE_INHERITED_STATUS')
                     self.assertFalse(log.exists(),'IS_TMUX_NO_JOINED_SUBMISSION')
                     subprocess.run(['tmux','send-keys','-t',a.tmux_session,'Enter'],check=True)
                     end=time.time()+2

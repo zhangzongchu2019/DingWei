@@ -843,7 +843,7 @@ class SessionHelper(SubAgentConnection):
     def session_capabilities_envelope(self, outbound_capabilities=None) -> dict:
         return envelope(
             session_addr("workpulse", self.book.key_id), "", self.book.self_addr,
-            {"type": "session_capabilities", "inject_safety_v1": self.cfg.mode == "cli" and hasattr(self.adapter, "injection_safety"), "delivery_ack_v1": True,
+            {"type": "session_capabilities", "inject_safety_v1": self.cfg.mode == "cli" and hasattr(getattr(self,"adapter",None), "injection_safety"), "delivery_ack_v1": True,
              "delivery_ack_v2": self.cfg.mode == "driver",
              "delivery_ack_queue_full_v1": self.cfg.mode == "driver",
              "processing_mode": "driver" if self.cfg.mode == "driver" else "desktop" if self.cfg.mode == "desktop" else "legacy",
@@ -909,7 +909,7 @@ class SessionHelper(SubAgentConnection):
                 response_headers.get("X-DW-Queue-Full-ACK") == "queue-full/v1"
             )
             self._bind_connection_agent_identity(response_headers)
-            safety = getattr(self.adapter, "injection_safety", None)
+            safety = getattr(getattr(self,"adapter",None), "injection_safety", None)
             if safety is not None and response_headers.get("X-DW-Inject-Safety") == "inject-safety/v1":
                 safety.connect()
             if getattr(self, "enroll_credential", None) is None:
@@ -966,7 +966,7 @@ class SessionHelper(SubAgentConnection):
                         self.file_inbound_worker_loop(ws),
                         self.terminal_loop(ws),
                         self.session_event_loop(ws),
-                        self.injection_safety_loop(ws),
+                        *([self.injection_safety_loop(ws)] if safety is not None and safety.connected else []),
                         self.agent_disk_metrics_loop(ws),
                         self.inbox_progress_loop(ws),
                         update_status_loop(self, ws),
@@ -1031,7 +1031,7 @@ class SessionHelper(SubAgentConnection):
                 # Stale control-plane replies must never reach a model turn.
                 continue
             if (env.get("meta") or {}).get("type") == "injection_safety_control":
-                safety = getattr(self.adapter, "injection_safety", None)
+                safety = getattr(getattr(self,"adapter",None), "injection_safety", None)
                 if safety is not None and env.get("from") == self._connection_delivery_ack_source:
                     safety.receive(env["meta"])
                 continue
@@ -1521,7 +1521,7 @@ class SessionHelper(SubAgentConnection):
             while any(item['payload'].get('ack_protocol') == 2 for item in await asyncio.to_thread(self.delivery_inbox.pending_delivery_acks)):
                 await asyncio.sleep(0.05)
         while True:
-            if hasattr(self.adapter,"set_safety_pending"):
+            if self.cfg.mode == "cli" and hasattr(getattr(self,"adapter",None),"set_safety_pending"):
                 await asyncio.to_thread(self.adapter.set_safety_pending, await asyncio.to_thread(self.delivery_inbox.pending_count))
             item = await claim_delivery_for_connection(self.delivery_inbox)
             if item is None:
@@ -2322,7 +2322,7 @@ class SessionHelper(SubAgentConnection):
             await asyncio.sleep(30)
 
     async def injection_safety_loop(self, ws) -> None:
-        safety = getattr(self.adapter, "injection_safety", None)
+        safety = getattr(getattr(self,"adapter",None), "injection_safety", None)
         if safety is None or not safety.connected:
             await asyncio.Future()
         last_available = 0.0

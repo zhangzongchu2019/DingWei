@@ -498,6 +498,7 @@ class CLIAdapter:
                     text=True, stderr=subprocess.DEVNULL, timeout=5)
                 pos = subprocess.check_output(["tmux", "display-message", "-p", "-t", self.tmux_session,
                     "#{cursor_x}:#{cursor_y}"], text=True, stderr=subprocess.DEVNULL, timeout=5)
+                if not isinstance(screen,str) or not isinstance(pos,str):return "input_unknown"
                 cursor = tuple(map(int, pos.strip().split(":")))
                 if len(cursor) != 2:return "input_unknown"
                 reason = tmux_input_reason(screen, self.cli_name, cursor, configured=self.block_patterns)
@@ -535,7 +536,8 @@ class CLIAdapter:
                 self._safety_status_saved={}
                 for name in ("status","status-right"):
                     old=subprocess.run(["tmux","show-options","-v","-t",self.tmux_session,name],capture_output=True,text=True,timeout=5,check=False)
-                    self._safety_status_saved[name]=old.stdout.rstrip("\n") if old.returncode==0 else None
+                    local=subprocess.run(["tmux","show-options","-t",self.tmux_session,name],capture_output=True,text=True,timeout=5,check=False)
+                    self._safety_status_saved[name]=old.stdout.rstrip("\n") if old.returncode==0 and local.returncode==0 and local.stdout else None
             subprocess.run(["tmux", "set-option", "-t", self.tmux_session, "status", "on"],
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5, check=False)
             subprocess.run(["tmux", "set-option", "-t", self.tmux_session, "status-right", status],
