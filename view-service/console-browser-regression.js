@@ -63,7 +63,7 @@ function consoleHTMLFromProductionSource() {
     mutate("status.textContent=agents.length?'':'没有自己的 Agent';retry.hidden=true;", "status.textContent=agents.length?'':'没有自己的 Agent';retry.hidden=false;");
   }
   if (MUTATION === 'show-retry-on-empty') {
-    mutate("status.textContent=document.getElementById('platform-items').childElementCount?'':'没有可用工作台入口';retry.hidden=true;", "status.textContent=document.getElementById('platform-items').childElementCount?'':'没有可用工作台入口';retry.hidden=document.getElementById('platform-items').childElementCount>0;");
+    mutate("status.textContent=document.getElementById('platform-items').childElementCount?'':'没有可用工作台入口';retry.hidden=true;", "status.textContent=document.getElementById('platform-items').childElementCount?'':'没有可用工作台入口';retry.hidden=Array.isArray(data.items)&&data.items.length>0;");
     mutate("status.textContent=agents.length?'':'没有自己的 Agent';retry.hidden=true;", "status.textContent=agents.length?'':'没有自己的 Agent';retry.hidden=agents.length>0;");
   }
   // S-BROWSER-MUTANT-REVIVE：unhandled-group-action 复活。旧锚（status.textContent='编组操作失败: …'）
@@ -430,7 +430,9 @@ async function main() {
       failPlatformLoad = '500';
       failAgentsLoad = '500';
       await stalePage.evaluate(() => Promise.all([refreshPlatform(), refreshAgents()]));
-      assert.strictEqual(await stalePage.locator('#platform-items a').count(), 0, 'failed refresh must clear stale platform entries');
+      assert.strictEqual(await stalePage.locator('#platform-items a[data-item-id]').count(), 0, 'failed refresh must clear stale server-provided platform entries');
+      assert.strictEqual(await stalePage.locator('#platform-items a').count(), 1, 'only the fixed contacts entry remains when platform loading fails');
+      assert.strictEqual(await stalePage.locator('#feishuContactsEntry').count(), 1, 'fixed contacts entry is independent of the failed platform snapshot');
       assert.strictEqual(await stalePage.locator('#retryPlatform').isVisible(), true);
       assert.strictEqual(await stalePage.locator('#retryAgents').isVisible(), true);
       // R-V2-0105-P1-LIST-UPLOAD：已有成功快照 ⇒ 失败不清空，列表顶部标过期，在线点本身带过期样式，原失败提示与重试保留
@@ -514,7 +516,11 @@ async function main() {
       failAgentsLoad = 'empty';
       await failedPage.locator('#retryPlatform').click();
       await failedPage.locator('#retryAgents').click();
-      await failedPage.locator('#platform-status').filter({ hasText: '没有可用工作台入口' }).waitFor({ state: 'visible' });
+      // Empty server items still leave the fixed, functional contacts entry.
+      await failedPage.waitForFunction(() => document.getElementById('platform-status').textContent === '');
+      assert.strictEqual(await failedPage.locator('#platform-items a[data-item-id]').count(), 0);
+      assert.strictEqual(await failedPage.locator('#platform-items a').count(), 1);
+      assert.strictEqual(await failedPage.locator('#feishuContactsEntry').count(), 1);
       await failedPage.locator('#agents-status').filter({ hasText: '没有自己的 Agent' }).waitFor({ state: 'visible' });
       assert.notStrictEqual(await failedPage.locator('#agents-status').textContent(), 'Agent 列表加载失败: 请求超时');
       assert.strictEqual(await failedPage.locator('#retryPlatform').isHidden(), true);
@@ -557,8 +563,9 @@ async function main() {
     await test('renders no platform entry without an observable action', async () => {
       const agentsItem = page.locator('#platform-items a[data-item-id="agents"]');
       assert.strictEqual(await agentsItem.count(), 0, 'the inert Agents platform entry must not be rendered');
-      // S-R62-CONSOLE-SLIM：普通角色菜单恰为一项 agent-groups；被摘项不得出现在菜单中。
-      assert.strictEqual(await page.locator('#platform-items a').count(), 1, 'owner menu must be exactly one entry');
+      // S-R62-CONSOLE-SLIM：原服务端菜单仍只有 agent-groups；另加本次固定联系人入口，被摘项继续禁止。
+      assert.strictEqual(await page.locator('#platform-items a').count(), 2, 'owner menu must contain Agent management and the contacts entry only');
+      assert.strictEqual(await page.locator('#feishuContactsEntry').count(), 1);
       assert.strictEqual(await page.locator('#platform-items a[data-item-id="agent-groups"]').count(), 1);
       for (const gone of ['specs', 'task-board', 'pilot-questions', 'coordinate-reviews', 'openspec-confirmations', 'platform-admin']) {
         assert.strictEqual(await page.locator(`#platform-items a[data-item-id="${gone}"]`).count(), 0, `slimmed entry ${gone} must not be in the owner menu`);
@@ -575,11 +582,12 @@ async function main() {
       assert.strictEqual(await page.locator('html').getAttribute('data-platform-role'), 'management');
     });
 
-    // S-R62-CONSOLE-SLIM：管理角色菜单恰为两项（Agent 管理＋平台管理）。
+    // S-R62-CONSOLE-SLIM：原管理菜单两项不变，另加本次固定联系人入口。
     // 删保护：--mutate=restore-slimmed-entries（夹具把被摘项发回来）⇒ 本格红。
-    await test('slim menu is exactly two entries for management', async () => {
+    await test('slim management menu adds only the contacts entry', async () => {
       await page.evaluate(() => refreshPlatform());
-      assert.strictEqual(await page.locator('#platform-items a').count(), 2, 'management menu must be exactly two entries');
+      assert.strictEqual(await page.locator('#platform-items a').count(), 3, 'management menu must contain Agent management, platform management and contacts only');
+      assert.strictEqual(await page.locator('#feishuContactsEntry').count(), 1);
       assert.strictEqual(await page.locator('#platform-items a[data-item-id="agent-groups"]').count(), 1);
       assert.strictEqual(await page.locator('#platform-items a[data-item-id="platform-admin"]').count(), 1);
       for (const gone of ['specs', 'task-board', 'pilot-questions', 'coordinate-reviews', 'openspec-confirmations']) {
