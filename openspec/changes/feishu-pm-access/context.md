@@ -5,3 +5,5 @@
 再提速改令的新基为r69.1 SOURCE34e85549，产品验证锚acc84f98（原分支追加merge，不改写），新报告R691-REBASE.md，证据r691-evidence。m8/cmd PG strict、run-build-tests、涉及Console浏览器先跑，全量浏览器复核补；不部署/main。原850为历史源，不用旧门替代新门。
 
 acc84f98新锚所选门已结束，r691-evidence含新START/RUN/df/raw、SKIP、17刀及MERGE-PROOF，附SHA256SUMS。新基报告R691-REBASE.md为当前入口，旧REPORT中的850为历史，不替代新门；全量浏览器由复核补。
+
+r70非阻断跟进独立分支coder56solzzc/feishu-pm-audit-trace-20261201：TestFPMAuditGrantOpenIDTraceabilityPG以双PM真PG验证审计→grant→OpenID及摘要一致性；不改生产实现、DDL或冻结原候选。

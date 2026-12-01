@@ -22,7 +22,7 @@ PG加性迁移 `0122_feishu_contacts.sql` 新增六张联系人表：邀请、�
 
 回退先关闭联系人准入并按常规排空/停止worker，再换旧二进制；保留六张表、专用队列与准入/unknown墓碑，不drop或重发。旧普通writer不消费专用PG队列；旧版本不能提供联系人功能。无helper代码或既有握手/VERSION改动；投递Meta新增Hub使用的fpm_grant状态绑定标识，helper沿用现有透传，不把它视为授权凭据。
 
-审计仅存动作、操作者/主体不可逆摘要、内部grant/invite ID、方向和准入/结果时刻，不存码、正文或完整open_id；使用记录可通过内部grant关联已验证的PM主体。Console自己的授权管理可查看精确发送地址；这不授予全站目录、Console/View/MCP账号或其他Agent权限。
+审计仅存动作、操作者/主体不可逆摘要、内部grant/invite ID、方向和准入/结果时刻，不存码、正文或完整open_id；审计以摘要加 grant 关联可追溯 open_id，不以明文列存放。Console自己的授权管理可查看精确发送地址；这不授予全站目录、Console/View/MCP账号或其他Agent权限。
 
 ## 验证
 

@@ -10,3 +10,6 @@
 - 审计独立事务内插入，存内部许可ID/不可逆主体摘要、方向、结果，无码/正文/完整open_id；owner授权管理页面可查看已核联系人摘要。
 ## Rollback
 加性迁移不改旧表。应急关闭停止新绑定/联系人交付/出站准入；专用outbox保持隔离，unknown不重试。回旧二进制前停联系人worker，保留表和栅栏，不删除权限墓碑。旧owner路径不借新表授权。
+
+## r70 非阻断审计追溯补充
+按 opus50tc2k.zzc 对 FPM-AUDIT-OPENID-01 的裁定，FPM-006-S3 用双PM真实PG常驻用例证明：绑定使用审计行的 target_id 关联原 grant，grant.Principal.OpenID 可由有权审计者查回，actor_hash 可以从该主体重算。审计以摘要加 grant 关联可追溯 open_id，不以明文列存放。本跟进不增加字段、迁移、授权或运行行为；冻结PM候选保持原样，跟进独立分支交r70。
