@@ -2877,11 +2877,12 @@
       if(!inputSafety.enabled||stats.readonly||inputSafety.tx)return false;
       if(inputSafety.registering)return inputSafety.registering;
       const epoch=inputSafety.epoch;
+      const began=performance.now();
       inputSafety.registering=(async()=>{
         const result=await sendInputSafety('register');
         if(inputSafety.epoch!==epoch)return false;
         if(result.supported===false){inputSafety.enabled=false;inputSafety.required=false;inputSafety.leaseUntil=0;syncInputSafetyReadiness();return false;}
-        inputSafety.leaseUntil=result.state==='registered'?Date.now()+Math.min(10000,result.lease_ms||0):0;
+        inputSafety.leaseUntil=result.state==='registered'?Date.now()+Math.max(0,Math.min(10000,result.lease_ms||0)-(performance.now()-began)):0;
         syncInputSafetyReadiness();
         return inputSafety.leaseUntil>Date.now();
       })();

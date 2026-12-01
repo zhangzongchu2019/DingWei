@@ -3,13 +3,13 @@ const fs=require('node:fs');const http=require('node:http');const path=require('
 const {chromium,webkit}=require('playwright');
 const engine=process.argv.includes('--webkit')?webkit:chromium;
 const html=fs.readFileSync(path.join(__dirname,'renderer-canary-sse.html'),'utf8').replace('/* VS_INJECT_SAFETY */ false','true');
-let registrationsAllowed=false;
+let registrationsAllowed=false,registrationDelay=0;
 const streams=new Set(),posts=[];const epoch='a'.repeat(32);
 const server=http.createServer((req,res)=>{
  const url=new URL(req.url,'http://127.0.0.1');
  const json=o=>{res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(o));};
  if(url.pathname.endsWith('/events')){res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-store'});res.write(': heartbeat\n\n');streams.add(res);req.on('close',()=>streams.delete(res));return;}
- if(url.pathname.endsWith('/input')){let raw='';req.on('data',x=>raw+=x);req.on('end',()=>{const body=JSON.parse(raw);posts.push(body);if(body.input_safety?.action==='register'&&!registrationsAllowed){res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:false}));return;}json(body.input_safety?{ok:true,input_safety:{supported:true,state:'registered',lease_ms:10000}}:{ok:true});});return;}
+ if(url.pathname.endsWith('/input')){let raw='';req.on('data',x=>raw+=x);req.on('end',()=>{const body=JSON.parse(raw);posts.push(body);if(body.input_safety?.action==='register'&&!registrationsAllowed){res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:false}));return;}const answer=()=>json(body.input_safety?{ok:true,input_safety:{supported:true,state:'registered',lease_ms:10000}}:{ok:true});if(body.input_safety?.action==='register'&&registrationDelay)setTimeout(answer,registrationDelay);else answer();});return;}
  if(url.pathname.endsWith('/status'))return json({session:'safe.zzc',state:'idle',readonly:false,can_write:true,datetime_epoch_ms:Date.now()});
  if(url.pathname.endsWith('/history'))return json({items:[],gaps:[],has_older:false});
  if(url.pathname.endsWith('/page'))return json({page_id:'p1',page_token:'synthetic-page-token'});
@@ -63,6 +63,12 @@ async function control(page,stage,transaction='b'.repeat(32),extra={}){await pag
  assert.equal(held.readonly,true,'IS_UI_EXPIRED_LEASE_NOT_READY');
  assert.equal(held.value,draft,'IS_UI_UNREADY_KEEPS_DRAFT');
  await page.evaluate(()=>registerInputSafety());assert.equal(await page.locator('#humanInput').evaluate(e=>e.readOnly),false,'IS_UI_REGISTERED_READY');
+ await page.evaluate(async()=>{inputSafety.enabled=false;if(inputSafety.registering)await inputSafety.registering;});
+ registrationDelay=11000;
+ const stale=await page.evaluate(async()=>{inputSafety.enabled=true;inputSafety.leaseUntil=0;syncInputSafetyReadiness();const registered=await registerInputSafety();return {registered,readonly:humanInput.readOnly,value:humanInput.value};});
+ registrationDelay=0;
+ assert.equal(stale.registered,false,'IS_UI_LATE_REGISTRATION_NOT_READY');assert.equal(stale.readonly,true,'IS_UI_LATE_REGISTRATION_LOCKED');assert.equal(stale.value,draft,'IS_UI_LATE_REGISTRATION_KEEPS_DRAFT');
+ await page.evaluate(()=>registerInputSafety());
  const leaving=await page.evaluate(()=>{window.dispatchEvent(new PageTransitionEvent('pagehide'));return humanInput.readOnly;});
  assert.equal(leaving,true,'IS_UI_PAGEHIDE_NOT_READY');
  const resumed=await page.evaluate(()=>{window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));return {enabled:inputSafety.enabled,readonly:humanInput.readOnly,authReadonly:stats.readonly};});
