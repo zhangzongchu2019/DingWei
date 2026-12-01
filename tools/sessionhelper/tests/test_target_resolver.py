@@ -52,6 +52,22 @@ class TargetResolverTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(tuple(row),('original-id','receiver.owner'),'SAR_PIN_STABLE_ID')
         self.assertEqual(len(self.ws.frames),1)
 
+    async def test_r70_capability_arrives_during_resolve_is_current_at_commit(self):
+        resolver = self.broker.resolver
+        original = resolver.resolve
+        saved = self.broker.recovery
+        self.broker.recovery = None
+        self.worker._unsupported_ws = self.broker.connection
+        async def resolve(target):
+            self.broker.recovery = saved
+            return await original(target)
+        resolver.resolve = resolve
+        result = await self.worker.handler().submit_request('receiver', 'body', {}, 'r70-late-cap')
+        self.assertEqual(result['phase'], 'local_queued', result)
+        with self.worker.queue.db() as db:
+            row = db.execute('SELECT target_id,target FROM outbound_request').fetchone()
+        self.assertEqual(tuple(row), ('original-id', 'receiver.owner'))
+
     async def test_ambiguity_returns_candidates_without_body_admission(self):
         def response(frame):
             result=self.response(frame);result['meta']['result']={'status':'target_ambiguous','candidates':[

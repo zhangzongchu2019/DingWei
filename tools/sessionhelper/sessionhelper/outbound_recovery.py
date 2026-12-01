@@ -49,9 +49,9 @@ class OutboundRecovery:
                 # A negotiated Agent miss never downgrades to legacy lookup or external_send.
                 agent_input=negotiated and isinstance(to,str) and '#' not in to
                 display_input=isinstance(to,str) and ' ' in to and '#' not in to
-                if not old and self.queue.external_target(to):
-                    legacy_agent=not negotiated and bypass_external_classifier(to,targets)
-                    if not agent_input and not display_input and not legacy_agent:
+                legacy_agent=not negotiated and bypass_external_classifier(to,targets)
+                if not old and not agent_input and not display_input and not legacy_agent:
+                    if self.queue.external_target(to):
                         return await self.send_external(to,body,meta,request_id)
                 accept_new=not (self.broker.connection is not None and self._unsupported_ws is self.broker.connection and not cap)
                 if not old and negotiated:
@@ -59,6 +59,7 @@ class OutboundRecovery:
                     if not self.broker.recovery or self.broker.recovery['sender_id']!=sender:
                         raise QueueRejected('sender_identity_changed',True)
                     cap=self.broker.recovery
+                    accept_new=not (self.broker.connection is not None and self._unsupported_ws is self.broker.connection and not cap)
                     return await asyncio.to_thread(self.queue.submit,request_id,to,body,meta,actor_id=cap['sender_id'],resolved_binding=binding,accept_new=accept_new)
                 try:
                     return await asyncio.to_thread(self.queue.submit,request_id,to,body,meta,actor_id=cap['sender_id'] if cap else None,accept_new=accept_new)

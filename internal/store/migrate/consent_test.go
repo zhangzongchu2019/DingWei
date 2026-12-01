@@ -189,3 +189,47 @@ func TestConsentMigrationLedgerPG(t *testing.T) {
 		t.Fatalf("ZC_LEDGER_REPLAY %v %+v", e, rep)
 	}
 }
+
+// R70: default rules 0120 may arrive after the deployed 0122 ledger entry.
+func TestR70LateDefaultRulesAfterContactsKeepsExistingLedger(t *testing.T) {
+	ctx := context.Background()
+	p := testSchema(t, pgtest.DSN(t))
+	entries, err := LedgerInDomains(HubDomains())
+	if err != nil {
+		t.Fatal(err)
+	}
+	var deployed []Entry
+	for _, e := range entries {
+		if e.Name != "0120_default_rules_distribution.sql" {
+			deployed = append(deployed, e)
+		}
+	}
+	if len(deployed) != 24 {
+		t.Fatalf("R70_DEPLOYED_PG24 got=%d", len(deployed))
+	}
+	if _, err = MigrateEntries(ctx, p, deployed, nil); err != nil {
+		t.Fatal(err)
+	}
+	before := ledgerRows(t, p)
+	if len(before) != 24 || before["0122_feishu_contacts.sql"].digest == "" {
+		t.Fatal("R70_CONTACTS_BASELINE", keysOf(before))
+	}
+	report, err := Migrate(ctx, p, HubDomains())
+	if err != nil || strings.Join(report.Applied, ",") != "0120_default_rules_distribution.sql" || len(report.Skipped) != 24 {
+		t.Fatalf("R70_LATE_0120_APPLY report=%+v err=%v", report, err)
+	}
+	after := ledgerRows(t, p)
+	if len(after) != 25 || after["0120_default_rules_distribution.sql"].digest == "" {
+		t.Fatal("R70_PG25_LEDGER", keysOf(after))
+	}
+	for name, old := range before {
+		got := after[name]
+		if got.digest != old.digest || !got.appliedAt.Equal(old.appliedAt) {
+			t.Fatalf("R70_OLD_LEDGER_CHANGED %s", name)
+		}
+	}
+	report, err = Migrate(ctx, p, HubDomains())
+	if err != nil || len(report.Applied) != 0 || len(report.Skipped) != 25 {
+		t.Fatalf("R70_RESTART_NOT_IDLE report=%+v err=%v", report, err)
+	}
+}

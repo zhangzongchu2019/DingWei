@@ -39,6 +39,9 @@ for line in sys.stdin:
   print(json.dumps({'type':'user','isReplay':True}),flush=True)
   while not (root/'release').exists():time.sleep(.01)
  elif body=='/compact':
+  if (root/'bad-before-control').exists():
+   print(json.dumps({'type':'stream_event','event':7}),flush=True)
+   print(json.dumps({'type':'assistant','message':{'content':['native integrated text',None,{'type':'text','text':'block'}]}}),flush=True)
   print(json.dumps({'type':'system','subtype':'compact_boundary'}),flush=True)
   print(json.dumps({'type':'user','message':{'content':'native compact summary'}}),flush=True)
  elif body=='/clear':
@@ -115,6 +118,33 @@ class HelperControlTest(unittest.TestCase):
         self.assertIn('压缩边界',item['body'])
         self.assertEqual(self.inputs(),['/compact'])
         self.assertTrue(self.adapter.driver.health())
+
+    def test_r70_malformed_frame_then_native_result_and_next_ordinary(self):
+        (self.root/'bad-before-control').touch()
+        item = self.submit(self.env('/compact', 'r70-control'))
+        self.assertIn('成功', item['body'], 'malformed frame must not hide control native result')
+        self.assertIn('压缩边界', item['body'])
+        self.assertEqual(self.adapter.driver._frame_errors, 1)
+        self.assertIsNone(self.submit(self.env('ordinary after control', 'r70-next')))
+        self.assertEqual(self.inputs(), ['/compact', 'ordinary after control'])
+        with self.adapter.driver._store._connect() as db:
+            states = [row[0] for row in db.execute('SELECT state FROM deliveries')]
+        self.assertEqual(states, ['done', 'done'],
+                         'control and following ordinary message must both complete')
+        self.assertTrue(self.adapter.driver._reader_thread.is_alive())
+        self.assertEqual(self.adapter.driver.usage_summary()['result_frames'], 2)
+        self.assertEqual(self.adapter.driver.usage_summary()['tokens']['input_tokens'], 14)
+
+    def test_r70_control_replay_does_not_ack_before_native_result(self):
+        from sessionhelper.claudeDriver import ClaudeProtocolDriver, _TurnState
+        driver = ClaudeProtocolDriver(store_path=str(self.root/'r70-replay.db'))
+        active = _TurnState('control', 'turn', threading.Event(), threading.Event(),
+                            control_command='/compact')
+        driver._active = active
+        driver._handle_frame({'type':'user', 'isReplay':True,
+                              'message':{'content':'native control replay'}})
+        self.assertFalse(active.accepted.is_set(), 'control requires native result, not replay ACK')
+        self.assertFalse(active.terminal_seen.is_set())
 
     def test_clear_native_reset(self):
         self.assertIn('会话重置',self.submit(self.env('/clear'))['body'])

@@ -44,7 +44,7 @@ try:
       if f.get('type')=='result':break
      return seen
     try:
-     
+
      for index in range(a.warmup_turns):
       send('LOCAL_BASELINE_SEED_'+str(index));warm=drain(25);assert any(f.get('type')=='result' for f in warm),'native warmup result missing'
      offset=len(frames);send(command);observed=drain(25)
