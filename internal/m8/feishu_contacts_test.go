@@ -283,6 +283,10 @@ func TestFPMProductionAsyncProofAndCodePrivacyPG(t *testing.T) {
 	}
 	text := "#联系绑定 " + code
 	m := r.msg("async-bind", text)
+	// Native JSON may escape the command prefix while retaining valid text.
+	m.Content = `{"text":"\u0023\u8054\u7cfb\u7ed1\u5b9a ` + code + `"}`
+	digest := sha256.Sum256([]byte(m.Content))
+	m.FeishuAccount.ContentSHA = hex.EncodeToString(digest[:])
 	feishu.PrepareContactProof(&m)
 	if e := q.Enqueue(ctx, m); e != nil {
 		t.Fatal(e)

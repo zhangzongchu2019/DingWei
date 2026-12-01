@@ -21,7 +21,7 @@ cases=[
  ('source-attestation',H,'if _, known := h.newPlatformAgentAt(ctx, from.KeyID, from.SessionName); known {','if _, known := h.newPlatformAgentAt(ctx, from.KeyID, from.SessionName); false && known {',go('./internal/m8','^TestFPMSourceContextAndAddressOverridePG$'),'FPM_MISSING_SOURCE_ATTESTATION'),
  ('final-recipient',S,'if replyTo, ok := replySourceAddress(env.Meta); ok {\n\t\tto.OpenID = replyTo\n\t}','',go('./internal/m8','^TestFPMSourceContextAndAddressOverridePG$'),'FPM_FINAL_RECIPIENT_OVERRIDE_BYPASS'),
  ('proof-content',H,'if digest != expected {','if digest != expected && false {',go('./internal/m8','^TestFPMProductionAsyncProofAndCodePrivacyPG$'),'FPM_PROOF_CONTENT_SUBSTITUTION'),
- ('code-storage-privacy','internal/redact/redact.go','out := contactCodePattern.ReplaceAllString(s, `${1}***`)','out := s',go('./internal/m8','^TestFPMProductionAsyncProofAndCodePrivacyPG$'),'FPM_CODE_DURABLE_PRIVACY'),
+ ('code-storage-privacy','internal/redact/redact.go','out, _ := redactContactCodes(s)','out := s',go('./internal/m8','^TestFPMProductionAsyncProofAndCodePrivacyPG$'),'FPM_CODE_DURABLE_PRIVACY'),
  ('dedicated-outbox',H,'return true, s.EnqueueContactJob(ctx, j, h.now())','_ = j\n return false,nil',go('./internal/m8','^TestFPMHubBidirectionalRealWSPG$'),'FPM_AGENT_TO_PM_NOT_QUEUED'),
  ('inbound-freeze',I,'if oldGrant != grant || oldDigest != digest {','if false && (oldGrant != grant || oldDigest != digest) {',go('./internal/m8','^TestFPMSelectionAndFrozenInboundPG$'),'FPM_REPLAY_TARGET_CHANGED'),
  ('frozen-return-authority',H,'if frozen != \"\" {','if false && frozen != \"\" {',go('./internal/m8','^TestFPMFrozenGrantCannotBorrowLaterGroupPermissionPG$'),'FPM_FROZEN_RETURN_BORROWED_GROUP'),
