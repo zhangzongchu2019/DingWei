@@ -77,7 +77,10 @@ try:
  a.start();time.sleep(2)
  empty=a.input_safety_reason()
  assert empty=='','IS_REAL_CODEX_EMPTY_PLACEHOLDER'
- subprocess.run(['tmux','send-keys','-t',a.tmux_session,'-l','HUMAN_DRAFT_ONLY'],check=True);time.sleep(.3)
+ subprocess.run(['tmux','send-keys','-t',a.tmux_session,'-l','HUMAN_DRAFT_ONLY'],check=True)
+ end=time.monotonic()+5
+ while time.monotonic()<end and a.input_safety_reason()!='draft':time.sleep(.1)
+ (output/'codex-live-draft-before.txt').write_text(a.capture_tmux())
  assert a.input_safety_reason()=='draft','IS_REAL_CODEX_DRAFT_CLASSIFICATION'
  try:a.inject_text('DELIVERY_MUST_NOT_SEND')
  except InjectionHeld:pass

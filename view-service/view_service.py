@@ -1518,7 +1518,6 @@ class _Handler(BaseHTTPRequestHandler):
         mentions = _sanitize_mentions(incoming.get("mentions"))
         receipts = None
         safety = incoming.get("input_safety") if isinstance(incoming, dict) else None
-        safety_result = None
         if safety is not None and (not isinstance(safety, dict) or text != "" or safety.get("action") not in ("register","prepared","nack","release")):
             return self._json_response(400, {"ok":False})
         if isinstance(text, str):
@@ -1538,7 +1537,7 @@ class _Handler(BaseHTTPRequestHandler):
                     ok = code == 200
                     if ok and isinstance(hub_body, dict) and isinstance(hub_body.get("mentions"), list):
                         receipts = hub_body["mentions"]
-                    if ok and not console_verified:
+                    if ok and not console_verified and safety is None:
                         store.record_successful_write(page_id, page_token)
             else:
                 st = _ensure_ready(session)
