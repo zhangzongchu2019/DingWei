@@ -5,6 +5,7 @@ const http = require('http');
 const path = require('path');
 const { chromium, webkit } = require('playwright');
 const ENGINE=process.argv.includes('--webkit')?webkit:chromium;
+const AUTOMATIC_SENTINEL_ONLY=process.argv.includes('--automatic-sentinel-only');
 
 const html = fs.readFileSync(path.join(__dirname, 'renderer-canary-sse.html'));
 const rendererOverride = process.env.RENDERER_OVERRIDE;
@@ -119,6 +120,29 @@ async function main() {
     await page.waitForFunction(() => pendingRenders.size === 0 && c1MergeBuf.size === 0 && followScrollFrame === null && document.fonts.status === 'loaded', null, { timeout: 7000 });
     assert.strictEqual(await page.evaluate(() => replayInProgress), true, 'replay window knob must keep replay open until the release gesture');
     await timeline.evaluate(n=>{n.style.scrollBehavior='auto';});
+    if (AUTOMATIC_SENTINEL_ONLY) {
+      // Isolate automatic IO admission from the explicit wheel escape path.
+      // The normal complete run below retains the real wheel/anchor checks.
+      await page.evaluate(()=>{
+        finishTimelineReplay(false);timelineAtBottom=false;
+        if(followScrollFrame!==null){cancelAnimationFrame(followScrollFrame);followScrollFrame=null;}
+        timeline.scrollTop=timeline.scrollHeight;
+      });
+      await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+      const geometry=await timeline.evaluate(n=>({height:n.scrollHeight,client:n.clientHeight,top:n.scrollTop}));
+      assert(geometry.height>geometry.client+180&&geometry.top>160,'automatic sentinel fixture must start away from the top');
+      await page.waitForFunction(()=>!historyNearTop&&!historyLoading);
+      await page.evaluate(()=>fetch('/view/r15/test-hold-older'));
+      await timeline.evaluate(n=>{timelineAtBottom=false;n.scrollTop=0;});
+      const requested=await page.waitForFunction(()=>historyLoading,null,{timeout:3000}).then(()=>true,()=>false);
+      assert.ok(requested,'automatic top sentinel must request older history');
+      assert.strictEqual(heldOlder.length,1,'automatic top sentinel must not reenter');
+      await page.evaluate(()=>fetch('/view/r15/test-release-older'));
+      await page.getByText('R15_HISTORY_SEQ_001').waitFor({timeout:7000});
+      assert.deepStrictEqual(seenCursors,['latest','101'],'automatic sentinel uses one exclusive cursor');
+      console.log('PASS automatic_top_sentinel no_explicit_gesture=true');
+      return;
+    }
     const box = await timeline.boundingBox();
     await page.mouse.move(box.x+box.width-2,box.y+box.height/2);
     // Real wheel events trigger IO and a request. Hold that response until WebKit's

@@ -27,6 +27,8 @@ SUITES = (
     ("feishu_contacts", "node", ROOT / "view-service/feishu-contact-regression.js"),
     ("renderer_inject_safety_chromium", "node", ROOT / "view-service/renderer-inject-safety-regression.js"),
     ("renderer_inject_safety_webkit", "node", ROOT / "view-service/renderer-inject-safety-regression.js"),
+    ("history_capacity_chromium", "node", ROOT / "view-service/history-capacity-gap-regression.js"),
+    ("history_capacity_webkit", "node", ROOT / "view-service/history-capacity-gap-regression.js"),
     ("renderer_idle_stream_http2_chromium", "node", ROOT / "view-service/renderer-idle-stream-regression.js"),
     ("renderer_idle_stream_http2_webkit", "node", ROOT / "view-service/renderer-idle-stream-regression.js"),
     ("renderer_idle_stream_chromium", "node", ROOT / "view-service/renderer-idle-stream-regression.js"),
@@ -113,6 +115,7 @@ SUITES = (
 SUITE_ARGS = {
     "console_temp_group_menu_webkit": ("--webkit",),
     "renderer_inject_safety_webkit": ("--webkit",),
+    "history_capacity_webkit": ("--webkit",),
     "renderer_idle_stream_http2_chromium": ("--http2",),
     "renderer_idle_stream_http2_webkit": ("--http2", "--webkit"),
     "renderer_history_live_order_webkit": ("--webkit",),
