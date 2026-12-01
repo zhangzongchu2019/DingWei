@@ -203,7 +203,7 @@ exit 1
         gate = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(gate)
         files = gate.inventory(ROOT)
-        self.assertEqual(len(files), 102)  # r69 external-target-fast + reviewed selfhost send socket; preserve every inventory deletion check.
+        self.assertEqual(len(files), 103)  # r70 merged inventory; retain per-file missing/undeclared guards.
         with tempfile.TemporaryDirectory() as directory:
             root = pathlib.Path(directory)
             (root / "scripts").mkdir()

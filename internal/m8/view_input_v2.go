@@ -29,11 +29,12 @@ var viewV2NoncePattern = regexp.MustCompile(`^[0-9a-f]{32}$`)
 var viewV2RequestIDPattern = regexp.MustCompile(`^(?:[0-9a-f]{32}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$`)
 
 type viewV2InputRequest struct {
-	Session     string `json:"session"`
-	PageID      string `json:"page_id"`
-	RequestID   string `json:"request_id"`
-	Text        string `json:"text"`
-	PrincipalID string `json:"principal_id,omitempty"`
+	InputSafety *viewInjectionSafetyRequest `json:"input_safety,omitempty"`
+	Session     string                      `json:"session"`
+	PageID      string                      `json:"page_id"`
+	RequestID   string                      `json:"request_id"`
+	Text        string                      `json:"text"`
+	PrincipalID string                      `json:"principal_id,omitempty"`
 	// Mentions 页面候选浮层选中的目标 full_name（R-V2-0102-VIEW-MENTION-ROUTE）；空 ⇒ 行为与之前逐字节相同。
 	Mentions []string `json:"mentions,omitempty"`
 }
@@ -84,7 +85,7 @@ func (h *Hub) HandleInternalViewV2Input(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	var req viewV2InputRequest
-	if err := json.Unmarshal(body, &req); err != nil || req.Session != session || strings.TrimSpace(req.PageID) == "" || !viewV2RequestIDPattern.MatchString(req.RequestID) || strings.TrimSpace(req.Text) == "" {
+	if err := json.Unmarshal(body, &req); err != nil || req.Session != session || strings.TrimSpace(req.PageID) == "" || !viewV2RequestIDPattern.MatchString(req.RequestID) || (strings.TrimSpace(req.Text) == "" && req.InputSafety == nil) {
 		http.Error(w, "invalid request", http.StatusBadRequest)
 		return
 	}
@@ -96,6 +97,25 @@ func (h *Hub) HandleInternalViewV2Input(w http.ResponseWriter, r *http.Request) 
 		}
 		w.WriteHeader(status)
 		_, _ = w.Write([]byte(`{"ok":true,"duplicate":true}`))
+		return
+	}
+	if req.InputSafety != nil {
+		if req.Text != "" {
+			http.Error(w, "invalid input safety body", http.StatusBadRequest)
+			return
+		}
+		result, err := h.routeInjectionSafetyControl(r.Context(), session, req.PageID, req.InputSafety)
+		status := http.StatusOK
+		if err != nil {
+			status = http.StatusConflict
+		}
+		h.completeViewV2Request(targetName, req.RequestID, bodyHash, status, now)
+		if err != nil {
+			http.Error(w, "input safety unavailable", status)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		writeInjectionSafetyResponse(w, result)
 		return
 	}
 	status := http.StatusOK

@@ -1,0 +1,23 @@
+{
+  "reviewed_original": "f0701a0c65dd5e759407c920da5a21c0d5eadcdc",
+  "startup_followup": "d636d38a0a06cdec56900772894d31c5b50fc505",
+  "source": "2a3c16502cd9af8ec51236f890cbea0a1931b561",
+  "source_tree": "6bfd97fc4afe59c2c0d9d8be1cb61f82e9f5d7e4",
+  "original_is_ancestor": true,
+  "startup_to_source": [
+    "M\tinternal/m8/injection_safety.go",
+    "M\tinternal/m8/injection_safety_test.go",
+    "M\topenspec/changes/inject-safety/context.md",
+    "M\topenspec/changes/inject-safety/design.md",
+    "M\topenspec/changes/inject-safety/specs/helper-inject-safety/spec.md",
+    "M\topenspec/changes/inject-safety/tasks.md",
+    "M\ttools/sessionhelper/sessionhelper/cli.py",
+    "M\ttools/sessionhelper/sessionhelper/injection_safety.py",
+    "M\ttools/sessionhelper/tests/test_inject_safety.py",
+    "A\ttools/verify-inject-safety-latency.py",
+    "M\ttools/verify-inject-safety-mutations.py",
+    "M\tview-service/renderer-canary-sse.html",
+    "M\tview-service/renderer-inject-safety-regression.js"
+  ],
+  "source_to_final_note": "Only report/evidence and OpenSpec documentation after2a; verify independently."
+}

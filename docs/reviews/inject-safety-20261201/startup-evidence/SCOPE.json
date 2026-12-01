@@ -1,0 +1,20 @@
+{
+  "ancestor": "0b9c17cd243a11a673462430e9d14059ea57b833",
+  "followup_source": "ac761a4bfb15f30e159202167eb580e03e0c1733",
+  "same_helper_tree": {
+    "0b9c17cd2": "59ce684280e747c71ba6b75c871712b3bed5dcb8",
+    "ac761a4bf": "59ce684280e747c71ba6b75c871712b3bed5dcb8"
+  },
+  "same_hub_tree": {
+    "0b9c17cd2": "fe6fbe3f18656d879d5299154cd6e3bf33dbc672",
+    "ac761a4bf": "fe6fbe3f18656d879d5299154cd6e3bf33dbc672"
+  },
+  "changed_after_first_delivery": [
+    "openspec/changes/inject-safety/specs/helper-inject-safety/spec.md",
+    "openspec/changes/inject-safety/tasks.md",
+    "tools/verify-inject-safety-mutations.py",
+    "view-service/renderer-canary-sse.html",
+    "view-service/renderer-inject-safety-regression.js"
+  ],
+  "scope_note": "Hub/helper bytes equal does not claim ancestor whole-browser run verifies changed renderer. New renderer has dedicated dual-engine and fullbuild on ac761a4b."
+}

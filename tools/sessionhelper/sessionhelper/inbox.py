@@ -40,6 +40,10 @@ class DeliveryInbox(DeliveryLifecycle):
         from .inbox_progress import InboxProgress
         self.progress = InboxProgress(self.path, self.session_name)
 
+    def pending_count(self) -> int:
+        with self._lock, self._connect() as db:
+            return db.execute("SELECT COUNT(*) FROM delivery_inbox WHERE session_name=? AND state IN ('received','processing')", (self.session_name,)).fetchone()[0]
+
     def _connect(self) -> AbstractContextManager[sqlite3.Connection]:
         return sqlite_connection(self.path, timeout=5, row_factory=sqlite3.Row)
 

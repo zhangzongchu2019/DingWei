@@ -845,7 +845,7 @@ class SessionHelper(SubAgentConnection):
     def session_capabilities_envelope(self, outbound_capabilities=None) -> dict:
         return envelope(
             session_addr("workpulse", self.book.key_id), "", self.book.self_addr,
-            {"type": "session_capabilities", "delivery_ack_v1": True,
+            {"type": "session_capabilities", "inject_safety_v1": self.cfg.mode == "cli" and hasattr(getattr(self,"adapter",None), "injection_safety"), "delivery_ack_v1": True,
              "delivery_ack_v2": self.cfg.mode == "driver",
              "delivery_ack_queue_full_v1": self.cfg.mode == "driver",
              "processing_mode": "driver" if self.cfg.mode == "driver" else "desktop" if self.cfg.mode == "desktop" else "legacy",
@@ -911,6 +911,9 @@ class SessionHelper(SubAgentConnection):
                 response_headers.get("X-DW-Queue-Full-ACK") == "queue-full/v1"
             )
             self._bind_connection_agent_identity(response_headers)
+            safety = getattr(getattr(self,"adapter",None), "injection_safety", None)
+            if safety is not None and response_headers.get("X-DW-Inject-Safety") == "inject-safety/v1":
+                safety.connect()
             if getattr(self, "enroll_credential", None) is None:
                 self._connection_delivery_ack_source = session_addr('workpulse', self.book.key_id)
             else:
@@ -965,6 +968,7 @@ class SessionHelper(SubAgentConnection):
                         self.file_inbound_worker_loop(ws),
                         self.terminal_loop(ws),
                         self.session_event_loop(ws),
+                        *([self.injection_safety_loop(ws)] if safety is not None and safety.connected else []),
                         self.agent_disk_metrics_loop(ws),
                         self.inbox_progress_loop(ws),
                         update_status_loop(self, ws),
@@ -974,6 +978,7 @@ class SessionHelper(SubAgentConnection):
                 finally:
                     self._connection_agent_id = ""
                     self._connection_delivery_ack_source = ""
+                    if safety is not None:safety.disconnect()
                     self.outbound_receipts.abort(ws)
                     self.session_heartbeat.abort(ws)
                     hb.cancel()
@@ -1026,6 +1031,11 @@ class SessionHelper(SubAgentConnection):
                 continue
             if is_spec_grant_response_envelope(env):
                 # Stale control-plane replies must never reach a model turn.
+                continue
+            if (env.get("meta") or {}).get("type") == "injection_safety_control":
+                safety = getattr(getattr(self,"adapter",None), "injection_safety", None)
+                if safety is not None and env.get("from") == self._connection_delivery_ack_source:
+                    safety.receive(env["meta"])
                 continue
             if self.is_terminal_interrupt(env):
                 await self.handle_terminal_interrupt(ws, env)
@@ -1502,6 +1512,8 @@ class SessionHelper(SubAgentConnection):
         except Exception as exc:
             print(f"[delivery] inbox unavailable: {exc}", flush=True)
             ack = self.delivery_ack(delivery_id, "failed", reason="inbox_unavailable", retryable=True)
+        if hasattr(self.adapter, "safety_pending"):
+            self.adapter.safety_pending = await asyncio.to_thread(self.delivery_inbox.pending_count)
         await ws.send(json.dumps(ack, ensure_ascii=False))
 
     async def delivery_worker_loop(self, ws) -> None:
@@ -1518,6 +1530,8 @@ class SessionHelper(SubAgentConnection):
                     break
                 await asyncio.sleep(min(0.05, remaining))
         while True:
+            if self.cfg.mode == "cli" and hasattr(getattr(self,"adapter",None),"set_safety_pending"):
+                await asyncio.to_thread(self.adapter.set_safety_pending, await asyncio.to_thread(self.delivery_inbox.pending_count))
             item = await claim_delivery_for_connection(self.delivery_inbox)
             if item is None:
                 await asyncio.sleep(0.2)
@@ -1614,8 +1628,9 @@ class SessionHelper(SubAgentConnection):
                         await asyncio.to_thread(self.delivery_inbox.reject_unstarted, delivery_id)
                     await asyncio.sleep(0.2)
                     continue
-                busy = False
-                if self.cfg.mode == "cli" and hasattr(self.adapter, "is_idle"):
+                from .injection_safety import InjectionHeld
+                busy = isinstance(exc, InjectionHeld)
+                if not busy and getattr(exc, "retryable", True) and self.cfg.mode == "cli" and hasattr(self.adapter, "is_idle"):
                     try:
                         # 同步读:捕获失败发生时刻的 idle 态。await/to_thread 会让出事件循环,
                         # 期间并发的 idle→True 翻转(CLI 刚恢复)会把"注入时 CLI 忙"的瞬时失败
@@ -2326,6 +2341,24 @@ class SessionHelper(SubAgentConnection):
                     session_addr("workpulse", self.cfg.key_id), payload, self.book.self_addr, meta
                 ), ensure_ascii=False))
             await asyncio.sleep(30)
+
+    async def injection_safety_loop(self, ws) -> None:
+        safety = getattr(getattr(self,"adapter",None), "injection_safety", None)
+        if safety is None or not safety.connected:
+            await asyncio.Future()
+        last_available = 0.0
+        while True:
+            try:
+                item = await asyncio.to_thread(safety.events.get, True, 0.2)
+            except __import__('queue').Empty:
+                item = None
+            if item is None and time.monotonic() - last_available > 3:
+                item = {"kind":"injection_safety", "data":{"stage":"available", "epoch":safety.epoch}}
+                last_available = time.monotonic()
+            if item is not None:
+                await ws.send(json.dumps(envelope(session_addr("workpulse", self.cfg.key_id),
+                    json.dumps(item,ensure_ascii=False),self.book.self_addr,
+                    {"type":"session_event","no_mirror":True}),ensure_ascii=False))
 
     async def session_event_loop(self, ws) -> None:
         if env_get("SH_EMIT_SESSION_EVENT") != "1":

@@ -595,6 +595,9 @@ func (h *Hub) handleSessionEventEnvelopeContext(ctx context.Context, c *sessionC
 	if metaString(env.Meta, "type") != terminalSessionEventType {
 		return false
 	}
+	if h.handleInjectionSafetyEvent(ctx, c, env.Body) {
+		return true
+	}
 	if h.subViewEvent(ctx, c, env) {
 		return true
 	}
@@ -1449,6 +1452,20 @@ func (h *Hub) proxyToViewService(w http.ResponseWriter, r *http.Request, session
 	// renderer configuration.
 	prepared.Header.Del("X-DW-Public-Origin")
 	prepared.Header.Set("X-DW-Public-Origin", h.PublicOrigin)
+	// Derived from the authenticated live connection, never a browser claim.
+	prepared.Header.Del("X-DW-Inject-Safety-Verified")
+	if key, name, ok := h.viewInternalSession(r.Context(), header); ok {
+		h.mu.Lock()
+		client := h.sessionClients[key][name]
+		h.mu.Unlock()
+		if client != nil {
+			client.stateMu.Lock()
+			if client.inputSafetyV1 {
+				prepared.Header.Set("X-DW-Inject-Safety-Verified", "1")
+			}
+			client.stateMu.Unlock()
+		}
+	}
 	p := strings.TrimPrefix(prepared.URL.Path, prefix)
 	if p == "" {
 		p = "/"
@@ -1566,9 +1583,10 @@ type viewAuthorizeResponse struct {
 }
 
 type viewInputRequest struct {
-	ViewerID string `json:"viewer_id"`
-	Token    string `json:"token"`
-	Text     string `json:"text"`
+	InputSafety *viewInjectionSafetyRequest `json:"input_safety,omitempty"`
+	ViewerID    string                      `json:"viewer_id"`
+	Token       string                      `json:"token"`
+	Text        string                      `json:"text"`
 	// Mentions 同 viewV2InputRequest.Mentions（旧口径入口，共用 routeViewMentions）。
 	Mentions []string `json:"mentions,omitempty"`
 }
@@ -1691,7 +1709,7 @@ func (h *Hub) HandleInternalViewInput(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	req.Text = normalizeViewInput(req.Text)
-	if strings.TrimSpace(req.Text) == "" {
+	if strings.TrimSpace(req.Text) == "" && req.InputSafety == nil {
 		http.Error(w, "empty input", http.StatusBadRequest)
 		return
 	}
@@ -1706,6 +1724,23 @@ func (h *Hub) HandleInternalViewInput(w http.ResponseWriter, r *http.Request) {
 	h.mu.Unlock()
 	if !found || st == nil {
 		http.Error(w, "session offline or ambiguous", http.StatusNotFound)
+		return
+	}
+	if req.InputSafety != nil {
+		h.mu.Lock()
+		authorized := st.writerPage == req.ViewerID && st.writerToken != "" && st.writerToken == req.Token && time.Now().Before(st.writerUntil)
+		h.mu.Unlock()
+		if !authorized || req.Text != "" {
+			http.Error(w, "input safety unauthorized", http.StatusForbidden)
+			return
+		}
+		result, err := h.routeInjectionSafetyControl(r.Context(), sessionName, req.ViewerID, req.InputSafety)
+		if err != nil {
+			http.Error(w, "input safety unavailable", http.StatusConflict)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		writeInjectionSafetyResponse(w, result)
 		return
 	}
 	if err := h.routeTerminalInput(r.Context(), keyID, internalSession, req.ViewerID, req.Token, req.Text); err != nil {

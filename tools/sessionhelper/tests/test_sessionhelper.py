@@ -652,6 +652,12 @@ class SessionHelperTest(unittest.TestCase):
 
         def fake_run(args, check=False, **kwargs):
             calls.append(args)
+            # Supply the empty editor and cursor to the real input guard; retain
+            # all bracketed-paste and single-Enter assertions below.
+            if args[:2] == ["tmux", "capture-pane"]:
+                return subprocess.CompletedProcess(args, 0, stdout="> \n", stderr="")
+            if args[:2] == ["tmux", "display-message"]:
+                return subprocess.CompletedProcess(args, 0, stdout="2:0\n", stderr="")
             return subprocess.CompletedProcess(args, 0)
 
         with mock.patch("sessionhelper.cli.subprocess.run", side_effect=fake_run), mock.patch("sessionhelper.cli.time.sleep", return_value=None):

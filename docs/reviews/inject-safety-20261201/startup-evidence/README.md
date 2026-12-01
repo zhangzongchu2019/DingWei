@@ -1,0 +1,1 @@
+本目录追加补修和完成后的整跑原始证据；原evidence目录及其SHA不改写。gzip为原字节mtime=0。各门源锚以START/RUN为准。receipt虽然原文件扩展名json，内容实际为DW_BROWSER_RECEIPT文本，原样保存。迟到响应与首屏是业务红；早期超时及无效/缓存撤修不得计入通过数。

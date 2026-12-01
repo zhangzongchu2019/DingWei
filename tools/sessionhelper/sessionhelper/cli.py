@@ -22,6 +22,7 @@ import pexpect
 
 from .sqlite_utils import connection as sqlite_connection
 from .config import Config, env_get
+from .injection_safety import InjectionCoordinator, InjectionHeld, modal_reason, tmux_input_reason, VisibleScreen
 
 
 ANSI_RE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
@@ -158,6 +159,7 @@ class CLIAdapter:
         self.cwd = cfg.cli_cwd or os.getcwd()
         self.launch_mode = cfg.cli_launch or self.profile.launch
         self.tmux_session = tmux_session_name(cfg.session_name, cfg.key_id)
+        self._tmux_started = False
         self.child: pexpect.spawn | None = None
         self.ready = threading.Event()
         self.closed = threading.Event()
@@ -165,6 +167,7 @@ class CLIAdapter:
         self.respawn_count = 0
         self.win_rows = 40
         self.win_cols = 140
+        self.visible_screen = VisibleScreen(self.win_rows,self.win_cols)
         self._start_lock = threading.Lock()
         self.output_q: queue.Queue[str] = queue.Queue()
         self.terminal_q: queue.Queue[str] = queue.Queue()
@@ -172,6 +175,13 @@ class CLIAdapter:
         self.reader: threading.Thread | None = None
         self.write_lock = threading.Lock()
         self.web_typing_until = 0.0
+        self.injection_safety = InjectionCoordinator()
+        self.injection_source = ""
+        self.safety_pending = 0
+        self.safety_wait_started = 0.0
+        self.safety_status_at = 0.0
+        self.safety_alert_at = 0.0
+        self._safety_status_saved = None
         self.started_at = time.time()
         self.last_output_at = 0.0
         self.transcript: TranscriptTailer | None = None
@@ -237,7 +247,7 @@ class CLIAdapter:
                 self.last_launch_error = ""
                 self.exit_streak = 0
                 return True
-            return self.launch_mode != "tmux" and self.child is not None and self.child.isalive()
+            return (self.launch_mode == "tmux" and self._tmux_started) or (self.child is not None and self.child.isalive())
 
     def start_pty(self) -> None:
         if self.child is not None:
@@ -251,6 +261,7 @@ class CLIAdapter:
         self.blocked_by = ""
         self.startup_done = False
         self.screen = ""
+        self.visible_screen = VisibleScreen(self.win_rows,self.win_cols)
         self.child = pexpect.spawn(
             self.command[0],
             self.command[1:],
@@ -296,13 +307,15 @@ class CLIAdapter:
             return
         self.started_at = time.time()
         self.last_output_at = 0.0
-        subprocess.run(["tmux", "kill-session", "-t", self.tmux_session], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5)
-        # Existing tmux servers do not inherit arbitrary new client variables.
-        ipc_env = [name + "=" + str(env_get(name, "") or "") for name in
-                   ("SH_MCP_IPC_SOCK", "DINGWEI_MCP_IPC_SOCK", "DINGWEI_MCP_IPC_DISCOVERY", "DINGWEI_MCP_IPC_IDENTITY")]
-        command = ["env", *ipc_env, *self.command]
-        cmd = ["tmux", "new-session", "-d", "-s", self.tmux_session, "-c", self.cwd, shlex.join(command)]
-        subprocess.run(cmd, check=True, timeout=30)
+        if not self._tmux_started:
+            subprocess.run(["tmux", "kill-session", "-t", self.tmux_session], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5)
+            # Existing tmux servers do not inherit arbitrary new client variables.
+            ipc_env = [name + "=" + str(env_get(name, "") or "") for name in
+                       ("SH_MCP_IPC_SOCK", "DINGWEI_MCP_IPC_SOCK", "DINGWEI_MCP_IPC_DISCOVERY", "DINGWEI_MCP_IPC_IDENTITY")]
+            command = ["env", *ipc_env, *self.command]
+            cmd = ["tmux", "new-session", "-d", "-s", self.tmux_session, "-c", self.cwd, shlex.join(command)]
+            subprocess.run(cmd, check=True, timeout=30)
+            self._tmux_started = True
         deadline = time.time() + self.cfg.cli_ready_timeout
         last_pane = ""
         last_change = time.time()
@@ -317,7 +330,12 @@ class CLIAdapter:
             has_prompt = any(pat.lower() in cleaned.lower() for pat in self.ready_patterns)
             has_transcript = self.profile.output_source == "transcript" and has_fresh_transcript(self.cli_name, self.cwd, self.started_at, self.cfg.cli_transcript)
             idle = time.time() - last_change >= self.cfg.cli_settle_seconds
-            if (has_prompt and idle) or has_transcript:
+            blocker = modal_reason(pane, startup=True, configured=self.block_patterns)
+            self.blocked_by = blocker
+            if blocker:
+                self.ready.clear()
+                return
+            if not blocker and ((has_prompt and idle) or has_transcript):
                 self.ready.set()
                 return
             time.sleep(0.25)
@@ -328,6 +346,10 @@ class CLIAdapter:
         if self._child_gone():
             return True
         if self.last_output_at <= 0:
+            return False
+        reason = self.input_safety_reason()
+        if reason:
+            if self.safety_pending:self.note_safety_wait(reason)
             return False
         return time.time() - self.last_output_at >= self.cfg.cli_settle_seconds
 
@@ -367,6 +389,7 @@ class CLIAdapter:
         else:
             raise self._delivery_failed(CLIUnavailable, self.not_ready_message())
         body = str(env.get("body") or "")
+        self.injection_source = str(env.get("from") or "系统")[:96]
         if not self.ready.wait(0.1) or self._child_gone():
             if self._child_gone():
                 self._note_exit()
@@ -472,24 +495,103 @@ class CLIAdapter:
         self.ready.clear()
         print(f"[cli] exited {self.last_exit}", flush=True)
 
+    def input_safety_reason(self) -> str:
+        if self.launch_mode == "tmux":
+            try:
+                deadline = time.monotonic() + 0.18
+                screen = subprocess.check_output(["tmux", "capture-pane", "-p", "-e", "-t", self.tmux_session],
+                    text=True, stderr=subprocess.DEVNULL, timeout=max(0.001, deadline-time.monotonic()))
+                if time.monotonic() >= deadline:return "input_unknown"
+                pos = subprocess.check_output(["tmux", "display-message", "-p", "-t", self.tmux_session,
+                    "#{cursor_x}:#{cursor_y}"], text=True, stderr=subprocess.DEVNULL, timeout=max(0.001, deadline-time.monotonic()))
+                if not isinstance(screen,str) or not isinstance(pos,str):return "input_unknown"
+                cursor = tuple(map(int, pos.strip().split(":")))
+                if len(cursor) != 2:return "input_unknown"
+                reason = tmux_input_reason(screen, self.cli_name, cursor, configured=self.block_patterns)
+                if reason == "modal":
+                    self.ready.clear()
+                    self.blocked_by = "modal"
+                return reason
+            except (OSError, ValueError, subprocess.SubprocessError):
+                return "input_unknown"
+        return modal_reason(str(self.visible_screen).strip() or self.screen, startup=not self.startup_done, configured=self.block_patterns)
+
+    def set_safety_pending(self, count: int) -> None:
+        self.safety_pending = max(0,int(count))
+        if self.safety_pending:return
+        self.safety_wait_started = 0.0
+        saved = self._safety_status_saved
+        if saved is not None:
+            for name,value in saved.items():
+                cmd=["tmux","set-option","-t",self.tmux_session]
+                cmd += ["-u",name] if value is None else [name,value]
+                subprocess.run(cmd,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=5,check=False)
+            self._safety_status_saved=None
+
+    def note_safety_wait(self, reason: str) -> None:
+        now = time.monotonic()
+        if not self.safety_wait_started:self.safety_wait_started = now
+        if now - self.safety_status_at < 5:return
+        self.safety_status_at = now
+        expired = now - self.safety_wait_started >= 60
+        # Count only; never put source, text, addresses or IDs in a tmux format.
+        count = max(1, self.safety_pending)
+        status = f"DW 待投递 {count} 条" + (" · 等待超时，请结束草稿/关闭对话框" if expired else " · 等待输入空闲")
+        if self.launch_mode == "tmux":
+            if self._safety_status_saved is None:
+                self._safety_status_saved={}
+                for name in ("status","status-right"):
+                    old=subprocess.run(["tmux","show-options","-v","-t",self.tmux_session,name],capture_output=True,text=True,timeout=5,check=False)
+                    local=subprocess.run(["tmux","show-options","-t",self.tmux_session,name],capture_output=True,text=True,timeout=5,check=False)
+                    self._safety_status_saved[name]=old.stdout.rstrip("\n") if old.returncode==0 and local.returncode==0 and local.stdout else None
+            subprocess.run(["tmux", "set-option", "-t", self.tmux_session, "status", "on"],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5, check=False)
+            subprocess.run(["tmux", "set-option", "-t", self.tmux_session, "status-right", status],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5, check=False)
+        if expired and now-self.safety_alert_at>=60:
+            self.safety_alert_at=now
+            print(f"[input-safety] waiting_timeout pending={count} category={reason}", flush=True)
+
     def inject_text(self, text: str) -> None:
         self.wait_for_web_idle()
-        with self.write_lock:
-            if self.launch_mode == "tmux":
-                self.send_tmux_text(text)
+        try:
+            tx = self.injection_safety.begin(self.injection_source)
+        except InjectionHeld:
+            self.note_safety_wait("view_prepare")
+            raise
+        submitted = False
+        write_started = False
+        try:
+            with self.write_lock:
+                if not self.injection_safety.authorized(tx):
+                    raise InjectionHeld("input safety connection changed before write")
+                reason = self.input_safety_reason()
+                if reason:
+                    self.note_safety_wait(reason)
+                    raise InjectionHeld("CLI input is busy; delivery retained")
+                self.injection_safety.claim(tx)
+                write_started = True
+                if self.launch_mode == "tmux":
+                    self.send_tmux_text(text)
+                else:
+                    assert self.child is not None
+                    self.child.send(self.prepare_input_text(text))
                 time.sleep(0.15)
                 self.submit_enter()
-                return
-            assert self.child is not None
-            # Full-screen TUIs can miss sendline during redraw. Submit in two steps:
-            # write text, wait for the input widget to settle, then send CR alone.
-            self.child.send(self.prepare_input_text(text))
-            time.sleep(0.15)
-            self.submit_enter()
+                submitted = True
+                self.safety_wait_started = 0.0
+        except InjectionHeld:
+            raise
+        except Exception as exc:
+            if write_started:
+                raise CLIInjectionNotReceived("CLI submission state unknown; no transparent reinjection") from exc
+            raise
+        finally:
+            self.injection_safety.finish(tx, submitted)
 
     def submit_enter(self) -> None:
         if self.launch_mode == "tmux":
-            subprocess.run(["tmux", "send-keys", "-t", self.tmux_session, "Enter"], check=False, timeout=5)
+            subprocess.run(["tmux", "send-keys", "-t", self.tmux_session, "Enter"], check=True, timeout=5)
             return
         if self.child is not None:
             self.child.send("\r")
@@ -732,6 +834,7 @@ class CLIAdapter:
         self.ready.clear()
         self.startup_done = False
         self.screen = ""  # 拦路状态随之在新子进程第一块输出时按当前屏幕重算
+        self.visible_screen = VisibleScreen(self.win_rows,self.win_cols)
         self.last_output_at = 0.0
         self.started_at = time.time()
         try:
@@ -777,6 +880,7 @@ class CLIAdapter:
             if not self.startup_done and self.ready.is_set() and self.is_idle():
                 self.startup_done = True
             if raw:
+                self.visible_screen.feed(raw)
                 self.terminal_q.put(raw)
             if raw:
                 clears = list(_SCREEN_CLEAR_RE.finditer(raw))
@@ -797,7 +901,14 @@ class CLIAdapter:
             # 所以不按单块输出判）；整屏重画后拦路标记不在了（如有人在终端里按回车离开信任页）⇒ 解除拦路，有提示符即就绪。
             # 启动期过后不再看拦路标记——那时屏上是模型回答，里面出现这些字样不说明 CLI 卡住。
             # 「子进程还活着」由 start_pty（等静默期间退出即报）与 _note_exit（清就绪）保证。
-            if not self.startup_done:
+            live_modal = modal_reason(str(self.visible_screen), startup=not self.startup_done, configured=self.block_patterns)
+            if live_modal:
+                label = next((pat for pat in self.block_patterns if _squash(pat) in _squash(self.screen)), live_modal)
+                if self.blocked_by != label:
+                    print(f"[cli] blocked at screen: {label!r}", flush=True)
+                self.blocked_by = label
+                self.ready.clear()
+            elif not self.startup_done:
                 squashed = _squash(self.screen)
                 blocker = next((pat for pat in self.block_patterns if _squash(pat) in squashed), "")
                 if blocker:

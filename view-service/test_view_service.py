@@ -54,6 +54,17 @@ class ViewStatePersistenceTest(unittest.TestCase):
 
 
 class ProductionRendererTest(unittest.TestCase):
+    def test_input_safety_bootstrap_uses_router_header(self):
+        for enabled in (False,True):
+            handler=object.__new__(vs._Handler)
+            handler.headers={"X-DW-Session":"safe.zzc"}
+            if enabled:handler.headers["X-DW-Inject-Safety-Verified"]="1"
+            handler.wfile=io.BytesIO()
+            handler.send_response=mock.Mock();handler.send_header=mock.Mock();handler.end_headers=mock.Mock()
+            handler._serve_file()
+            raw=handler.wfile.getvalue().decode()
+            self.assertIn("const inputSafety = { enabled:"+str(enabled).lower()+",",raw,"IS_BOOTSTRAP_RENDER")
+
     def test_all_sessions_use_single_production_renderer(self):
         with tempfile.TemporaryDirectory() as tmp:
             renderer = os.path.join(tmp, "production-renderer.html")
@@ -582,3 +593,35 @@ class TasksSnapshotTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class InjectionSafetyAuthorizationTest(unittest.TestCase):
+    def call(self, authorized, safety=True, mixed=False):
+        payload={"page_id":"page","page_token":"synthetic-page-token","request_id":"a"*32,"text":"" if safety else "human submission"}
+        if safety:payload["input_safety"]={"action":"register"}
+        if mixed:payload["text"]="must not become a business message"
+        raw=json.dumps(payload).encode()
+        handler=object.__new__(vs._Handler);handler.path="/input"
+        handler.headers={"X-DW-Session":"safe.zzc","Content-Length":str(len(raw))}
+        handler.rfile=io.BytesIO(raw);handler._json_response=mock.Mock()
+        store=mock.MagicMock();store.authorize_page.return_value=authorized
+        with mock.patch.object(vs,"VIEW_UNLOCK_V2",True),mock.patch.object(vs,"_get_page_store",return_value=store),mock.patch.object(vs,"_hub_v2_input",return_value=(200,{"ok":True,"input_safety":{"state":"registered"}})) as forward:
+            handler.do_POST()
+        return handler,store,forward
+
+    def test_control_keeps_existing_page_expiry_and_authorization(self):
+        handler,store,forward=self.call(True)
+        self.assertEqual(handler._json_response.call_args.args[0],200)
+        self.assertEqual(forward.call_args.kwargs["input_safety"],{"action":"register"})
+        store.record_successful_write.assert_not_called() # IS_CONTROL_NOT_USER_ACTIVITY
+        handler,store,forward=self.call(False)
+        self.assertEqual(handler._json_response.call_args.args[0],403)
+        forward.assert_not_called()
+        handler,store,forward=self.call(True,mixed=True)
+        self.assertEqual(handler._json_response.call_args.args[0],400)
+        forward.assert_not_called()
+
+    def test_human_submission_still_records_user_activity(self):
+        handler,store,forward=self.call(True,safety=False)
+        self.assertEqual(handler._json_response.call_args.args[0],200)
+        store.record_successful_write.assert_called_once_with("page","synthetic-page-token")
