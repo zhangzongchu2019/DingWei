@@ -3,13 +3,13 @@ const fs=require('node:fs');const http=require('node:http');const path=require('
 const {chromium,webkit}=require('playwright');
 const engine=process.argv.includes('--webkit')?webkit:chromium;
 const html=fs.readFileSync(path.join(__dirname,'renderer-canary-sse.html'),'utf8').replace('/* VS_INJECT_SAFETY */ false','true');
-let registrationsAllowed=false,registrationDelay=0;
+let registrationsAllowed=false,registrationDelay=0,holdActivity=false,delayedActivity=null;
 const streams=new Set(),posts=[];const epoch='a'.repeat(32);
 const server=http.createServer((req,res)=>{
  const url=new URL(req.url,'http://127.0.0.1');
  const json=o=>{res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(o));};
  if(url.pathname.endsWith('/events')){res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-store'});res.write(': heartbeat\n\n');streams.add(res);req.on('close',()=>streams.delete(res));return;}
- if(url.pathname.endsWith('/input')){let raw='';req.on('data',x=>raw+=x);req.on('end',()=>{const body=JSON.parse(raw);posts.push(body);if(body.input_safety?.action==='register'&&!registrationsAllowed){res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:false}));return;}const answer=()=>json(body.input_safety?{ok:true,input_safety:{supported:true,state:'registered',lease_ms:10000}}:{ok:true});if(body.input_safety?.action==='register'&&registrationDelay)setTimeout(answer,registrationDelay);else answer();});return;}
+ if(url.pathname.endsWith('/input')){let raw='';req.on('data',x=>raw+=x);req.on('end',()=>{const body=JSON.parse(raw);posts.push(body);if(body.input_safety?.action==='register'&&!registrationsAllowed){res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:false}));return;}const answer=()=>json(body.input_safety?{ok:true,input_safety:{supported:true,state:'registered',lease_ms:10000}}:{ok:true});if(body.input_safety?.action==='register'&&body.input_safety.active&&holdActivity){delayedActivity={body,answer};return;}if(body.input_safety?.action==='register'&&registrationDelay)setTimeout(answer,registrationDelay);else answer();});return;}
  if(url.pathname.endsWith('/status'))return json({session:'safe.zzc',state:'idle',readonly:false,can_write:true,datetime_epoch_ms:Date.now()});
  if(url.pathname.endsWith('/history'))return json({items:[],gaps:[],has_older:false});
  if(url.pathname.endsWith('/page'))return json({page_id:'p1',page_token:'synthetic-page-token'});
@@ -86,6 +86,36 @@ async function control(page,stage,transaction='b'.repeat(32),extra={}){await pag
  registrationsAllowed=true;await control(page,'available');await page.waitForFunction(()=>inputSafety.leaseUntil>Date.now()&&!humanInput.readOnly);
  assert.equal(posts.filter(x=>!x.input_safety).length,0,'IS_UI_RESUME_NO_AUTOMATIC_POST');
  console.log('PASS startup/lease expiry/page lifecycle readiness');
+ // Do not wait for activity registration before beginning a delivery: this is
+ // the ordering missed by the original test. The real Python coordinator is
+ // used, not a JavaScript reimplementation of its authorization logic.
+ const {spawn}=require('node:child_process');const readline=require('node:readline');
+ const cleanEnv=Object.fromEntries(Object.entries(process.env).filter(([k])=>!k.startsWith('SH_')&&!k.startsWith('DINGWEI_')));
+ const bridge=spawn(process.env.DW_HELPER_TEST_PYTHON||'python3',['-u','-B',path.join(__dirname,'../tools/verify-inject-safety-activity-bridge.py')],{env:cleanEnv,stdio:['pipe','pipe','pipe']});
+ const pending=[];let bridgeError='';bridge.stderr.on('data',b=>bridgeError+=b);
+ const lines=readline.createInterface({input:bridge.stdout});lines.on('line',line=>{const waiter=pending.shift();if(waiter)waiter.resolve(JSON.parse(line));});
+ bridge.on('exit',code=>{while(pending.length)pending.shift().reject(new Error('activity fixture exit '+code+' '+bridgeError));});
+ const rpc=action=>new Promise((resolve,reject)=>{pending.push({resolve,reject});bridge.stdin.write(JSON.stringify(action)+'\n');});
+ try{
+  await page.locator('#humanInput').fill('');await page.waitForFunction(()=>inputSafety.registering===null);
+  holdActivity=true;await page.locator('#humanInput').fill('DELAYED_ACTIVITY_DRAFT');
+  const until=Date.now()+3000;while(!delayedActivity&&Date.now()<until)await sleep(10);
+  assert(delayedActivity,'IS_UI_ACTIVITY_FIXTURE_HELD');
+  assert.equal(await page.evaluate(()=>inputSafety.registering!==null),true,'IS_UI_ACTIVITY_NOT_PREWAITED');
+  assert.equal((await rpc({action:'begin'})).authorized,true,'IS_UI_IDLE_BEFORE_DELAYED_HINT');
+  const late=await rpc({action:'activity',active:delayedActivity.body.input_safety.active,version:1});
+  assert(late.received,'IS_UI_ACTIVITY_HINT_RECEIVED');
+  assert.equal(late.authorized,false,'IS_UI_LATE_ACTIVITY_FAST_REVOKED');
+  assert.equal((await rpc({action:'claim'})).held,true,'IS_UI_LATE_ACTIVITY_NO_CLI_WRITE');
+  holdActivity=false;delayedActivity.answer();delayedActivity=null;
+  await page.waitForFunction(()=>inputSafety.registering===null);
+  assert.equal(await page.locator('#humanInput').inputValue(),'DELAYED_ACTIVITY_DRAFT','IS_UI_DELAYED_DRAFT_PRESERVED');
+  assert.equal(posts.filter(x=>!x.input_safety).length,0,'IS_UI_DELAYED_NO_AUTOMATIC_POST');
+  console.log('PASS delayed View activity / real helper fast revocation / zero write claim');
+ }finally{
+  holdActivity=false;if(delayedActivity){delayedActivity.answer();delayedActivity=null;}
+  bridge.stdin.end();await new Promise(resolve=>bridge.exitCode!==null?resolve():bridge.once('exit',resolve));lines.close();
+ }
  await page.evaluate(()=>{stats.readonly=true;});await control(page,'prepare','2'.repeat(32));assert.equal(await page.locator('[data-input-safety-buffer]').count(),0,'IS_UI_READONLY_NO_PREPARE');
  console.log('PASS old epoch/neighbor/readonly');await context.close();
  }finally{await browser.close();for(const s of streams)s.destroy();server.close();}

@@ -14,3 +14,9 @@ IS-004：View已准备但未注入时异常发abort恢复；发送可能已开�
 tmux capture与cursor共用180ms总预算，异常/耗尽判input_unknown而延期，不把未知当空。保留原150msCLI提交等待；性能比较从edb83a83提取原inject_text，用同一隔离PTY/tmux合成CLI交替配对，单列旧等待与新增开销。不把本机测量外推现网分位数。
 
 发送成功程序清空输入时同样派发input更新活动，IME结束也刷新；pagehide在本地禁用前尝试keepalive的已授权release。release丢失时仍以原writer租约和available周期清理，不依赖页面成功发业务POST；恢复草稿原本已有input派发，继续复用。
+
+## 2026-12-01 复核9b834bae：迟到活动与首字节提交线性化
+
+只修 IS-005 时序：helper 在同一 condition 锁下收到当前 epoch、更高 version 的 active=true 时，撤销尚为 granted 的 fast 操作。撤销不可由后续 idle 或重放 grant 复活；finish(false) 清理后重试走已有完整 View 准备。正常慢路径 grant 不受后台活动提示撤销。
+
+CLI 的 bounded 探针可能在原授权检查之后才结束，所以探针后、首字节前再以同锁 claim 将 granted CAS 为 writing。活动先到则 claim 拒绝且零字节；claim 先完成则属于已经开始的物理提交，不因迟到活动改成可透明重投的失败。draft 在提示传输期间仍在 View 本地，快路径不读写它；不宣称 helper 能知道尚未收到的网络通知。这个补修让已到达的新活动即时废掉在途快授权，同时在首字节提交点保留唯一顺序，不给无View/空View增加网络等待。

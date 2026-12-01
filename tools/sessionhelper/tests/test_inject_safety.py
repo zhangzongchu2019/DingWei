@@ -114,6 +114,69 @@ class InputSafetyTest(unittest.TestCase):
         c=InjectionCoordinator();c.connect();tx=c.begin();c.disconnect()
         self.assertFalse(c.authorized(tx),'IS_FAST_CONNECTION_CAS')
 
+    def test_delayed_view_activity_revokes_fast_grant_per_review_probe(self):
+        c=InjectionCoordinator();c.connect()
+        tx=c.begin(timeout=.01)
+        self.assertTrue(c.authorized(tx))
+        self.assertTrue(c.receive({'stage':'view_state','epoch':c.epoch,'active':True,'version':1}))
+        self.assertFalse(c.authorized(tx),'IS_ACTIVE_VIEW_DRAFT_MUST_NOT_BYPASS_BARRIER')
+        # Neither a newer idle hint nor a replayed grant may resurrect the op.
+        self.assertTrue(c.receive({'stage':'view_state','epoch':c.epoch,'active':False,'version':2}))
+        self.assertFalse(c.receive({'stage':'grant','epoch':c.epoch,'transaction':tx}))
+        self.assertFalse(c.authorized(tx),'IS_REVOKED_FAST_GRANT_NOT_REVIVED')
+        with self.assertRaises(InjectionHeld):c.claim(tx)
+        c.finish(tx,False)
+        self.assertIsNone(c.current)
+
+    def test_activity_during_cli_probe_sends_zero_bytes(self):
+        a=self.adapter();c=a.injection_safety;c.connect();probing=threading.Event();resume=threading.Event();result=[]
+        def probe():
+            probing.set()
+            if not resume.wait(2):raise RuntimeError('fixture probe wait expired')
+            return ''
+        def inject():
+            try:a.inject_text('RETAINED_DELIVERY')
+            except InjectionHeld:result.append('held')
+            except Exception as exc:result.append(type(exc).__name__)
+        with patch.object(a,'input_safety_reason',side_effect=probe):
+            worker=threading.Thread(target=inject);worker.start()
+            try:
+                self.assertTrue(probing.wait(2))
+                c.receive({'stage':'view_state','epoch':c.epoch,'active':True,'version':1})
+            finally:resume.set();worker.join(2)
+        self.assertFalse(worker.is_alive())
+        self.assertEqual(result,['held'],'IS_LATE_ACTIVITY_FINAL_CLAIM')
+        self.assertFalse(a.child.send.called,'IS_LATE_ACTIVITY_ZERO_BYTES')
+        self.assertIsNone(c.current)
+
+    def test_claim_and_activity_have_one_submission_order(self):
+        # Force both lock orders repeatedly, rather than relying on scheduler luck.
+        for activity_first in (True,False):
+            for _ in range(20):
+                c=InjectionCoordinator();c.connect();tx=c.begin();ready=threading.Event();result=[]
+                def update():
+                    ready.wait(1)
+                    c.receive({'stage':'view_state','epoch':c.epoch,'active':True,'version':1})
+                worker=threading.Thread(target=update);worker.start()
+                if activity_first:
+                    ready.set();worker.join(1)
+                    with self.assertRaises(InjectionHeld,msg='IS_ACTIVITY_BEFORE_CLAIM_HELD'):c.claim(tx)
+                    c.finish(tx,False)
+                else:
+                    c.claim(tx);ready.set();worker.join(1)
+                    self.assertEqual(c.current['state'],'writing','IS_CLAIMED_WRITE_NOT_RETRIED')
+                    c.finish(tx,True)
+                self.assertFalse(worker.is_alive())
+                self.assertIsNone(c.current)
+
+    def test_stale_activity_cannot_revoke_current_fast_grant(self):
+        c=InjectionCoordinator();c.connect()
+        c.receive({'stage':'view_state','epoch':c.epoch,'active':False,'version':2});tx=c.begin()
+        for epoch,version in (('0'*32,3),(c.epoch,1),(c.epoch,2)):
+            self.assertFalse(c.receive({'stage':'view_state','epoch':epoch,'active':True,'version':version}))
+            self.assertTrue(c.authorized(tx),'IS_STALE_ACTIVITY_NO_EFFECT')
+        c.claim(tx);c.finish(tx,True)
+
     def test_three_state_delivery_latency(self):
         for active in (None,False,True):
             a=self.adapter();c=a.injection_safety;c.connect()

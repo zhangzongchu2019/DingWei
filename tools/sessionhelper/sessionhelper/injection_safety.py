@@ -135,6 +135,13 @@ class InjectionCoordinator:
                         or type(meta.get('version')) is not int or meta['version'] <= self.view_version):return False
                 self.view_version = meta['version']
                 self.view_active = meta['active']
+                # A background hint can arrive after begin chose the idle path.
+                # Revoke only an unclaimed fast grant; never undo physical I/O
+                # or a grant obtained through the full View preparation barrier.
+                if (self.view_active and self.current and self.current.get('fast')
+                        and self.current['state'] == 'granted'):
+                    self.current['state'] = 'aborted'
+                    self.condition.notify_all()
                 return True
             op = self.current
             if (not self.connected or not op or meta.get('epoch') != self.epoch or
@@ -179,6 +186,19 @@ class InjectionCoordinator:
     def authorized(self, tx):
         with self.condition:
             return tx is None and not self.bound or bool(self.connected and self.current and self.current['id']==tx and self.current['state']=='granted')
+
+    def claim(self, tx):
+        """Linearize first-byte submission against activity/disconnect updates.
+
+        Called after the bounded CLI probe, immediately before physical I/O.
+        Once claimed, an I/O failure remains unknown; it must not turn into a
+        transparent retry just because a later activity hint arrived.
+        """
+        with self.condition:
+            if not self.authorized(tx):
+                raise InjectionHeld('input safety authorization changed before write')
+            if tx is not None:
+                self.current['state'] = 'writing'
 
     def finish(self, tx, submitted):
         if tx is None:return

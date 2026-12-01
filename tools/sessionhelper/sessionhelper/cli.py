@@ -565,6 +565,7 @@ class CLIAdapter:
                 if reason:
                     self.note_safety_wait(reason)
                     raise InjectionHeld("CLI input is busy; delivery retained")
+                self.injection_safety.claim(tx)
                 write_started = True
                 if self.launch_mode == "tmux":
                     self.send_tmux_text(text)

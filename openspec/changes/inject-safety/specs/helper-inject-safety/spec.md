@@ -49,3 +49,11 @@ helper MUST 在无View或无View输入活动时跳过prepare/grant握手；有Vi
 #### Scenario: IS-S008 三态延迟
 - **WHEN** 无View、空View、有草稿三态分别收到投递
 - **THEN** 前两态无新增prepare/commit事件、不等grant，第三态必须等prepared；报告基线配对p50/p95，tmux超时不注入
+
+#### Scenario: IS-S013 迟到活动撤销尚未提交的快路径
+- **WHEN** helper在空闲提示上建立fast操作，随后收到同连接当前epoch且递增版本的active=true，并尚未claim首字节提交
+- **THEN** helper MUST 撤销该操作，后续idle提示或重放grant不得复活，实际CLI写入前claim拒绝且发送零字节，保留原投递供完整准备后重试。
+
+#### Scenario: IS-S014 CLI探针期间活动更新
+- **WHEN** CLI探针在初次授权检查后执行，活动更新与首字节claim并发
+- **THEN** helper MUST 以同锁建立唯一顺序：活动先到则零字节延期；claim先到则按已开始提交的既有不透明重投规则完成，不重复注入。
