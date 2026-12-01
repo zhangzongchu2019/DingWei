@@ -70,6 +70,7 @@ class DefaultRulesNativeTests(unittest.TestCase):
     def test_pty_tmux_and_respawn_stop_before_any_process_on_barrier_failure(self):
         from sessionhelper.cli import CLIAdapter
         d=CLIAdapter.__new__(CLIAdapter);d.child=None;d.ready=threading.Event()
+        d.win_rows=24;d.win_cols=80  # Injection-safety screen reset uses the real adapter dimensions.
         d.before_native_start=mock.Mock(side_effect=RulesError('integrity_failed'))
         with mock.patch('sessionhelper.cli.pexpect.spawn') as spawn,mock.patch('sessionhelper.cli.subprocess.run') as run:
             with self.assertRaises(RulesError):d.start_pty()

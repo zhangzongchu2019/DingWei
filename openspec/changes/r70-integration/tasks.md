@@ -9,3 +9,5 @@
 
 ## 交接记录
 2026-12-01 coder56solzzc：输入合并至cc04d532d，融合定向门已运行并保留初始红；完成晚到0120临时PG验证，下一步冻结SOURCE并跑整门。不部署、不快进main。
+
+2026-12-01 coder56solzzc：SOURCE6b7493558完整门两profile各1485例，均只在default_rules_native重生夹具缺win_rows时报错；补真实适配器尺寸24×80，不减屏障三次调用与零spawn断言，随后在新SOURCE重跑整门。旧rc1保留。
