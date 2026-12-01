@@ -25,6 +25,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 SUITES = (
     ("feishu_contacts", "node", ROOT / "view-service/feishu-contact-regression.js"),
+    ("console_feishu_contacts_panel", "node", ROOT / "view-service/console-feishu-contacts-panel-regression.js"),
     ("renderer_idle_stream_http2_chromium", "node", ROOT / "view-service/renderer-idle-stream-regression.js"),
     ("renderer_idle_stream_http2_webkit", "node", ROOT / "view-service/renderer-idle-stream-regression.js"),
     ("renderer_idle_stream_chromium", "node", ROOT / "view-service/renderer-idle-stream-regression.js"),
