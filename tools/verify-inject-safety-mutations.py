@@ -7,7 +7,7 @@ out=Path(sys.argv[1]).resolve();out.mkdir(parents=True,exist_ok=True)
 source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
 wt=Path(tempfile.mkdtemp(prefix='is-cuts-'))/'work'
 subprocess.run(['git','worktree','add','--detach',str(wt),source],cwd=root,check=True,stdout=subprocess.DEVNULL)
-python=[sys.executable,'-m','unittest']
+python=[sys.executable,'-B','-m','unittest']
 mutations=[
  ('readiness','view-service/renderer-canary-sse.html','      humanInput.readOnly=blocked;','      humanInput.readOnly=false;',['node','view-service/renderer-inject-safety-regression.js'],'IS_UI_STARTUP_NOT_READY'),
  ('modal','tools/sessionhelper/sessionhelper/injection_safety.py',"    text = plain(screen)\n    folded", "    return ''\n    text = plain(screen)\n    folded",python+['test_inject_safety.InputSafetyTest.test_permission_modal_after_start_sends_zero_bytes','-v'],'SAFETY_RUNTIME_MODAL'),
@@ -22,7 +22,7 @@ results=[]
 try:
  for name,rel,before,after,cmd,assertion in mutations:
   p=wt/rel;original=p.read_text();assert original.count(before)==1,(name,original.count(before));p.write_text(original.replace(before,after,1))
-  env=dict(os.environ);env['PYTHONPATH']=str(wt/'tools/sessionhelper')+':'+str(wt/'tools/sessionhelper/tests')+':'+str(wt/'view-service')
+  env=dict(os.environ);env['PYTHONDONTWRITEBYTECODE']='1';env['PYTHONPATH']=str(wt/'tools/sessionhelper')+':'+str(wt/'tools/sessionhelper/tests')+':'+str(wt/'view-service')
   run=subprocess.run(cmd,cwd=wt,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=180)
   (out/(name+'.log')).write_text(run.stdout)
   valid=run.returncode!=0 and assertion in run.stdout and ('AssertionError' in run.stdout or 'IS_EPOCH_BINDING' in run.stdout)
