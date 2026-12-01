@@ -158,4 +158,13 @@ func TestInjectionSafetyBackgroundActivityHints(t *testing.T) {
 	hraw, _ := json.Marshal(map[string]any{"kind": "injection_safety", "data": map[string]string{"stage": "available", "epoch": epoch}})
 	e.hub.handleInjectionSafetyEvent(e.ctx, c, string(hraw))
 	check(false)
+	route("fresh", false)
+	check(false)
+	c.stateMu.Lock()
+	_, orphan := c.inputSafety.activity["legacy"]
+	c.stateMu.Unlock()
+	if orphan {
+		t.Fatal("IS_EXPIRED_ACTIVITY_RECLAIMED")
+	}
+
 }

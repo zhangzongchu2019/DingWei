@@ -110,6 +110,7 @@ func (h *Hub) handleInjectionSafetyEvent(ctx context.Context, c *sessionClient, 
 				op.waiting[page] = true
 			} else {
 				delete(st.writers, page)
+				delete(st.activity, page)
 			}
 		}
 		op.granted = len(op.waiting) == 0
@@ -164,6 +165,7 @@ func (h *Hub) routeInjectionSafetyControl(ctx context.Context, session, page str
 		for id, until := range st.writers {
 			if !time.Now().Before(until) {
 				delete(st.writers, id)
+				delete(st.activity, id)
 			}
 		}
 		// A new writer may not become ready halfway through an injection.
