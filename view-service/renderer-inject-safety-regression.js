@@ -91,7 +91,7 @@ async function control(page,stage,transaction='b'.repeat(32),extra={}){await pag
  // used, not a JavaScript reimplementation of its authorization logic.
  const {spawn}=require('node:child_process');const readline=require('node:readline');
  const cleanEnv=Object.fromEntries(Object.entries(process.env).filter(([k])=>!k.startsWith('SH_')&&!k.startsWith('DINGWEI_')));
- const bridge=spawn(process.env.DW_HELPER_TEST_PYTHON||'python3',['-u','-B',path.join(__dirname,'../tools/verify-inject-safety-activity-bridge.py')],{env:cleanEnv,stdio:['pipe','pipe','pipe']});
+ const bridge=spawn('python3',['-u','-B',path.join(__dirname,'../tools/verify-inject-safety-activity-bridge.py')],{env:cleanEnv,stdio:['pipe','pipe','pipe']});
  const pending=[];let bridgeError='';bridge.stderr.on('data',b=>bridgeError+=b);
  const lines=readline.createInterface({input:bridge.stdout});lines.on('line',line=>{const waiter=pending.shift();if(waiter)waiter.resolve(JSON.parse(line));});
  bridge.on('exit',code=>{while(pending.length)pending.shift().reject(new Error('activity fixture exit '+code+' '+bridgeError));});
