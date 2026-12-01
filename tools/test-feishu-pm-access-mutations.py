@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Run business-assertion mutations only in an owned detached worktree."""
-import argparse,datetime,json,subprocess,tempfile
+import argparse,datetime,json,subprocess,tempfile,hashlib,os
 from pathlib import Path
-p=argparse.ArgumentParser();p.add_argument('--out',required=True);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--out',required=True);p.add_argument('--source',default='HEAD');a=p.parse_args()
 root=Path(__file__).resolve().parents[1];out=Path(a.out).resolve();out.mkdir(parents=True,exist_ok=True)
-source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
+driver_source=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
+source=subprocess.check_output(['git','rev-parse','--verify',a.source+'^{commit}'],cwd=root,text=True).strip()
+driver_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+child_env={k:v for k,v in os.environ.items() if not k.startswith(('SH_','DINGWEI_'))};child_env.update(SOURCE=source,SOURCE_COMMIT=source)
 work=Path(tempfile.mkdtemp(prefix='fpm-mutations-'))
 subprocess.run(['git','worktree','add','--detach',str(work),source],cwd=root,check=True,stdout=subprocess.DEVNULL)
 I='internal/identity/feishu_contacts.go';H='internal/m8/feishu_contacts.go';S='internal/m8/hub.go'
@@ -31,20 +34,20 @@ cases=[
 results=[];clean=False
 try:
  baseline=out/'positive.log'
- with baseline.open('w') as f:r=subprocess.run(['go','test','./internal/identity','./internal/m8','-run','^TestFPM','-count=1','-v','-timeout=5m'],cwd=work,stdout=f,stderr=subprocess.STDOUT)
+ with baseline.open('w') as f:r=subprocess.run(['go','test','./internal/identity','./internal/m8','-run','^TestFPM','-count=1','-v','-timeout=5m'],cwd=work,env=child_env,stdout=f,stderr=subprocess.STDOUT)
  if r.returncode:raise RuntimeError('positive identity/Hub controls failed; not a valid mutation run')
- with (out/'positive-browser.log').open('w') as f:r=subprocess.run(['node','view-service/feishu-contact-regression.js'],cwd=work,stdout=f,stderr=subprocess.STDOUT)
+ with (out/'positive-browser.log').open('w') as f:r=subprocess.run(['node','view-service/feishu-contact-regression.js'],cwd=work,env=child_env,stdout=f,stderr=subprocess.STDOUT)
  if r.returncode:raise RuntimeError('positive browser control failed; not a valid mutation run')
  for name,file,before,after,cmd,marker in cases:
   target=work/file;original=target.read_text()
   if before not in original:raise RuntimeError('mutation anchor missing: '+name)
-  target.write_text(original.replace(before,after,1));start=datetime.datetime.now(datetime.timezone.utc).isoformat()
+  target.write_text(original.replace(before,after,-1 if name=='dedicated-outbox' else 1));start=datetime.datetime.now(datetime.timezone.utc).isoformat()
   try:
-   with (out/(name+'.log')).open('w') as f:r=subprocess.run(cmd,cwd=work,stdout=f,stderr=subprocess.STDOUT)
+   with (out/(name+'.log')).open('w') as f:r=subprocess.run(cmd,cwd=work,env=child_env,stdout=f,stderr=subprocess.STDOUT)
   finally:target.write_text(original)
   log=(out/(name+'.log')).read_text(errors='replace')
   valid=r.returncode!=0 and marker in log and '[build failed]' not in log and 'undefined:' not in log and 'SyntaxError:' not in log
-  results.append(dict(name=name,source=source,file=file,command=cmd,start=start,end=datetime.datetime.now(datetime.timezone.utc).isoformat(),rc=r.returncode,assertion=marker,business_red=valid))
+  results.append(dict(name=name,source=source,driver_source=driver_source,driver_sha256=driver_sha256,file=file,command=cmd,start=start,end=datetime.datetime.now(datetime.timezone.utc).isoformat(),rc=r.returncode,assertion=marker,business_red=valid))
   print(json.dumps(results[-1]),flush=True)
   (out/'MATRIX.json').write_text(json.dumps(results,indent=2)+'\n')
   if not valid:raise RuntimeError('not a business assertion failure: '+name)
