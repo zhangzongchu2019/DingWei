@@ -180,6 +180,7 @@ class SelfhostSendSocket(unittest.TestCase):
 
     def test_no_unscoped_run_fallback_and_explicit_priority(self):
         with tempfile.TemporaryDirectory(dir='/tmp') as tmp:
+            with self.assertRaises(discovery.EndpointUnavailable,msg='SOCK_PUBLISH_IDENTITY'):discovery.publish(tmp,'','/unused','owner')
             with self.assertRaisesRegex(discovery.EndpointUnavailable,'SH_MCP_IPC_SOCK'):discovery.resolve({'HOME':tmp})
             self.assertEqual(discovery.resolve({'SH_MCP_IPC_SOCK':'/explicit/a','DINGWEI_MCP_IPC_SOCK':'/explicit/b'}),'/explicit/a')
             self.assertEqual(discovery.resolve({'DINGWEI_MCP_IPC_SOCK':'/explicit/b'}),'/explicit/b')

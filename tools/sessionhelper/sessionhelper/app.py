@@ -1798,7 +1798,7 @@ class SessionHelper(SubAgentConnection):
         def publish_endpoint():
             from .ipc_discovery import publish
             try:
-                publish(os.path.expanduser("~"), self.cfg.session_name, self.cfg.mcp_ipc_sock, self.cfg.key_id)
+                publish(os.path.expanduser("~"), getattr(self.cfg, "session_name", ""), self.cfg.mcp_ipc_sock, getattr(self.cfg, "key_id", ""))
             except OSError as exc:
                 print(f"[send] endpoint discovery unavailable: {type(exc).__name__}", flush=True)
         try:

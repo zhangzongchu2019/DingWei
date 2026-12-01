@@ -15,3 +15,5 @@
 2026-12-01，coder56solzzc，SOURCE1ca7818a：双布局真实进程、同测试基线2业务红、8刀业务红与还原11绿、完整两profile/strict绿；报告证据齐。T05本地准备完成，实际push/lsremote/send.py状态记私有交接，不伪造独立验收。下一步docs-only普通push并交件，不部署。
 
 2026-12-01，coder56solzzc，基3e0e4d4d：收到同UID错席阻断，已补身份/path/inode与真实双helper回归，开发专项13绿。首次专项命令误写环境检查模块名而ImportError，未计业务红，日志保留。下一步固定SOURCE与完整门。
+
+2026-12-01，coder56solzzc，18767e37首轮完整门rc1：两profile同为心跳持久IPC精简配置缺session_name导致发布回调异常。修为缺席位时只禁用发现发布（明确OSError），不阻断既有IPC启动；不改心跳测试断言。原失败保留，下一步新SOURCE重跑全部门。

@@ -46,6 +46,8 @@ def record_path(home,seat,socket_path):
 
 
 def publish(home,seat,socket_path,key_id):
+    if not seat or not key_id:
+        raise EndpointUnavailable('missing helper seat identity')
     base=Path(home)/'.dingwei'
     base.mkdir(parents=True,exist_ok=True,mode=0o700);private_directory(base)
     directory=base/'ipc-endpoints'
