@@ -10,7 +10,7 @@ from sessionhelper.setup import configure_mcp, profile, write_profile, prepare_c
 
 
 # 本次携带 helper 发布，root/Go/helper 恢复同号；历史 Hub-only 锚单独审计。
-BUNDLED_HELPER_VERSION = "0.2.3.52"
+BUNDLED_HELPER_VERSION = "0.2.3.53"
 
 
 class SetupTest(unittest.TestCase):

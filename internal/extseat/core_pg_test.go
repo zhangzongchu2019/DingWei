@@ -110,6 +110,22 @@ func (testGroups) TouchGroup(ctx context.Context, tx repo.Tx, g Group, key strin
 	return nil
 }
 
+func (testGroups) RenewGroup(ctx context.Context, tx repo.Tx, g Group, at time.Time) error {
+	var expires time.Time
+	var active bool
+	if e := tx.QueryRow(ctx, `SELECT expires_at,active FROM test_groups WHERE code=$1 AND generation=$2 FOR UPDATE`, string(g.Code), g.Generation).Scan(&expires, &active); e != nil {
+		return e
+	}
+	if !active || !at.Before(expires) {
+		return extshared.ErrGroupDissolved
+	}
+	if expires.After(at.Add(extshared.GroupTTL - extshared.RenewalWriteInterval)) {
+		return nil
+	}
+	_, e := tx.Exec(ctx, `UPDATE test_groups SET expires_at=GREATEST(expires_at,$2) WHERE code=$1`, string(g.Code), at.Add(extshared.GroupTTL))
+	return e
+}
+
 type testClock struct {
 	mu sync.Mutex
 	t  time.Time
@@ -599,6 +615,10 @@ func TestOutboxAndIsolationPG(t *testing.T) {
 		}
 
 		if _, e := f.s.EnqueueFromHelper(f.ctx, "other", a.ID, "outside", "body"); !errors.Is(e, extshared.ErrTargetNotInAG) {
+			t.Fatal(e)
+		}
+		// Token and AG now share a TTL; keep only the token live to isolate the AG boundary.
+		if _, e := f.pool.Exec(f.ctx, f.access, `UPDATE np_extseat_token SET expires_at=$1 WHERE id=$2`, f.clock.now().Add(30*24*time.Hour), a.TokenID); e != nil {
 			t.Fatal(e)
 		}
 		f.clock.add(extshared.GroupTTL)

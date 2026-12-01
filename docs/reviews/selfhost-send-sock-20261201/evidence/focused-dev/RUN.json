@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/tmp/coder-0232-locked-venv/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_selfhost_send_sock",
+    "test_env_read_single_entry"
+  ],
+  "phase": "fast",
+  "label": "focused-dev",
+  "uid": 1001,
+  "start": "2026-12-01T00:50:01.235039+00:00",
+  "source": "edb83a8345e4599caf938b65c36b38e453fdd9fd",
+  "dirty": true,
+  "input_diff_sha256": "ea8a995839d9bc0839cd94b91ce75db4bc602756ba5a9e9799829d5127baf583",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; external address fast slice gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.xjncv3i_",
+  "untracked_hashes": {
+    "tools/sessionhelper/sessionhelper/ipc_discovery.py": "711d965e7ea485cb00107109ace8c7af814696ad9870c2af1dc9a703bfba2219",
+    "tools/sessionhelper/tests/test_selfhost_send_sock.py": "3d2e0a0c7ae8b88f0ce14ed9158d74108b92e48a74617b5c37cdc1e944f8aa8d"
+  },
+  "status_before": " M scripts/helper-test-files.txt\n M tools/sessionhelper/sessionhelper/app.py\n M tools/sessionhelper/sessionhelper/cli.py\n M tools/sessionhelper/sessionhelper/send_dingwei.py\n M tools/sessionhelper/tests/test_env_read_single_entry.py\n?? tools/sessionhelper/sessionhelper/ipc_discovery.py\n?? tools/sessionhelper/tests/test_selfhost_send_sock.py\n",
+  "status_after": " M scripts/helper-test-files.txt\n M tools/sessionhelper/sessionhelper/app.py\n M tools/sessionhelper/sessionhelper/cli.py\n M tools/sessionhelper/sessionhelper/send_dingwei.py\n M tools/sessionhelper/tests/test_env_read_single_entry.py\n?? tools/sessionhelper/sessionhelper/ipc_discovery.py\n?? tools/sessionhelper/tests/test_selfhost_send_sock.py\n",
+  "rc": 0,
+  "end": "2026-12-01T00:50:04.954429+00:00"
+}

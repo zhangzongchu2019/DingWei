@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/tmp/coder-0232-locked-venv/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_selfhost_send_sock.SelfhostSendSocket.test_send_missing_socket_prints_help_and_keeps_unknown"
+  ],
+  "phase": "fast",
+  "label": "cut-help",
+  "uid": 1001,
+  "start": "2026-12-01T00:56:23.141121+00:00",
+  "source": "5a832439e38e3bae67ae87be87e4a68777e1fa42",
+  "dirty": true,
+  "input_diff_sha256": "8b49caabdbb03fb89157e469bc0b523d6d0570f6c26497bbb19bba5df5a29b1e",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; external address fast slice gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.qp28bv01",
+  "untracked_hashes": {},
+  "status_before": " M tools/sessionhelper/sessionhelper/send_dingwei.py\n"
+}

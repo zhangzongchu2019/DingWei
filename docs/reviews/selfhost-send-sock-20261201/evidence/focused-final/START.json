@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/tmp/coder-0232-locked-venv/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_selfhost_send_sock",
+    "test_env_read_single_entry"
+  ],
+  "phase": "fast",
+  "label": "focused-final",
+  "uid": 1001,
+  "start": "2026-12-01T01:05:36.388966+00:00",
+  "source": "ec2a0d7050dcdd38399c7ad4d1857b116a6899b7",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; external address fast slice gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.h6k44m1p",
+  "untracked_hashes": {},
+  "status_before": ""
+}

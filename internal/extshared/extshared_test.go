@@ -115,9 +115,9 @@ func TestPrincipalKeyIgnoresDisplayName(t *testing.T) {
 }
 
 func TestTTLConstants(t *testing.T) {
-	if TokenTTL.Hours() != 336 || GroupTTL.Hours() != 168 || MessageTTL.Hours() != 168 ||
+	if TokenTTL.Hours() != 360 || GroupTTL.Hours() != 360 || MessageTTL.Hours() != 168 ||
 		PresenceTimeout.Seconds() != 90 || WaitMax.Seconds() != 25 {
-		t.Fatal("TTL constants drifted from approved R62 seven-day group/message and fourteen-day token policy")
+		t.Fatal("TTL constants drifted from approved fifteen-day token/group and seven-day message policy")
 	}
 }
 

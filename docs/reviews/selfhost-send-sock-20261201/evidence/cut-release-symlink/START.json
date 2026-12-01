@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/tmp/coder-0232-locked-venv/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_selfhost_send_sock.SelfhostSendSocket.test_ambiguous_and_symlink_records_do_not_pick_a_seat"
+  ],
+  "phase": "fast",
+  "label": "cut-release-symlink",
+  "uid": 1001,
+  "start": "2026-12-01T01:17:39.303353+00:00",
+  "source": "1ca7818afda0f34f448fb5e534a8890b750dca96",
+  "dirty": true,
+  "input_diff_sha256": "fbc8b2c4d0201408cc402a080902c73010828d16dba607fa040b4e98ef19b9e7",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; external address fast slice gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.sylrkzus",
+  "untracked_hashes": {},
+  "status_before": " M tools/sessionhelper/sessionhelper/ipc_discovery.py\n"
+}

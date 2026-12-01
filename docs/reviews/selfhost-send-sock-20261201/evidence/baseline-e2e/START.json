@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/tmp/coder-0232-locked-venv/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_selfhost_send_sock.SelfhostSendSocket.test_selfhost_real_helper_cli_send",
+    "test_selfhost_send_sock.SelfhostSendSocket.test_container_real_helper_cli_send"
+  ],
+  "phase": "fast",
+  "label": "baseline-e2e",
+  "uid": 1001,
+  "start": "2026-12-01T00:55:15.358069+00:00",
+  "source": "edb83a8345e4599caf938b65c36b38e453fdd9fd",
+  "dirty": true,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; external address fast slice gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.7ursl6nw",
+  "untracked_hashes": {
+    "tools/sessionhelper/tests/test_selfhost_send_sock.py": "acbf636d92581a98f27566ac43d1d1e2c7420025a4cf614904707ef376d43c1f"
+  },
+  "status_before": "?? tools/sessionhelper/tests/test_selfhost_send_sock.py\n"
+}

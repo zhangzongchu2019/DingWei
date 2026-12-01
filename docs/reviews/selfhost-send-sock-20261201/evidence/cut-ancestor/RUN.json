@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/tmp/coder-0232-locked-venv/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_selfhost_send_sock.SelfhostSendSocket.test_discovery_private_record_and_stale_or_other_process_rejected"
+  ],
+  "phase": "fast",
+  "label": "cut-ancestor",
+  "uid": 1001,
+  "start": "2026-12-01T00:56:20.299997+00:00",
+  "source": "5a832439e38e3bae67ae87be87e4a68777e1fa42",
+  "dirty": true,
+  "input_diff_sha256": "977b6df7064f7cbcaf00ec88eda3d5a8d8910b7131cdfea1147685de342e008f",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; external address fast slice gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.id871gk2",
+  "untracked_hashes": {},
+  "status_before": " M tools/sessionhelper/sessionhelper/ipc_discovery.py\n",
+  "status_after": " M tools/sessionhelper/sessionhelper/ipc_discovery.py\n",
+  "rc": 1,
+  "end": "2026-12-01T00:56:20.720709+00:00"
+}
