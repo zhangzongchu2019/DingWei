@@ -714,15 +714,16 @@ class SessionHelper(SubAgentConnection):
 
     def _bind_connection_agent_identity(self, response_headers):
         self._connection_agent_id = ""
-        if hasattr(self.adapter, "control_agent_id"):
-            self.adapter.control_agent_id = ""
+        adapter = getattr(self, "adapter", None)
+        if hasattr(adapter, "control_agent_id"):
+            adapter.control_agent_id = ""
         if getattr(self, "enroll_credential", None) is None:
             return
         agent_id = response_headers.get("X-DW-Agent-ID", "")
         if isinstance(agent_id, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}", agent_id):
             self._connection_agent_id = agent_id
-            if hasattr(self.adapter, "control_agent_id"):
-                self.adapter.control_agent_id = agent_id
+            if hasattr(adapter, "control_agent_id"):
+                adapter.control_agent_id = agent_id
         else:
             print("[blocker-wake] current_agent_identity_unavailable; notice-only downgrade", flush=True)
 
@@ -971,7 +972,7 @@ class SessionHelper(SubAgentConnection):
                         self.file_inbound_worker_loop(ws),
                         self.terminal_loop(ws),
                         self.session_event_loop(ws),
-                        self.control_result_loop(ws),
+                        self.control_result_loop(ws) if hasattr(getattr(self, "adapter", None), "next_control_result") else asyncio.Event().wait(),
                         self.agent_disk_metrics_loop(ws),
                         self.inbox_progress_loop(ws),
                         update_status_loop(self, ws),

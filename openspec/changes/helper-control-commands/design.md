@@ -9,4 +9,4 @@ Codex 只允许 compact，调用现有 thread/compact/start，回报“已受理
 
 专用凭据连接以认证握手 X-DW-Agent-ID 绑定目标，而不是本地 enrolled 占位 key。helper_control_v1 能力协商缺失时 Hub 明确拒绝，不向旧 helper 发送控制。控制信封使用 helper_control 类型，不复用普通模型 admission ACK；结果独立回报，helper SQLite 意图日志保证进程重启后未知控制不自动重放。
 
-真实压缩暴露原解析器故障：原生 user.message.content 为字符串的压缩摘要触发 AttributeError；现跳过非列表的工具结果扫描，不影响普通帧。compact 会重放保留的历史消息，这些 isReplay 不是本次命令 ACK，不采信。
+真实压缩暴露原解析器故障：原生 user.message.content 为字符串的压缩摘要触发 AttributeError；现跳过非列表的工具结果扫描，不影响普通帧。compact 的 isReplay 帧是 local-command-stdout Compacted，不是 /compact 输入原文回显，不作为必需 ACK。

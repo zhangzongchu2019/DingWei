@@ -16,6 +16,18 @@ from sessionhelper.helper_control import COMMANDS, ControlJournal, authorize, co
 from sessionhelper.app import SessionHelper
 from sessionhelper.protocol import AddressBook
 
+try:
+    from _home_isolation import HomeIsolation
+except ImportError:
+    from tests._home_isolation import HomeIsolation
+_HOME = HomeIsolation()
+
+def setUpModule():
+    _HOME.start()
+
+def tearDownModule():
+    _HOME.finish()
+
 CLI = r'''
 import json,sys,time
 from pathlib import Path
