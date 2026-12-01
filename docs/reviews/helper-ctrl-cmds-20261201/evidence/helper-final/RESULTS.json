@@ -1,0 +1,207 @@
+[
+  {
+    "command": "/compact",
+    "settled": true,
+    "elapsed_seconds": 0.1426703929901123,
+    "control_reply": "/compact \u6210\u529f\uff1a\u5df2\u89c2\u5bdf\u538b\u7f29\u8fb9\u754c\u3002",
+    "end_frames": [
+      {
+        "type": "result",
+        "subtype": "success",
+        "is_error": false,
+        "duration_ms": 13,
+        "duration_api_ms": 0,
+        "num_turns": 0,
+        "result": "",
+        "stop_reason": null,
+        "session_id": "b3976183-fd40-40b8-9047-10481b7319c1",
+        "total_cost_usd": 0.0018000000000000004,
+        "usage": {
+          "input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 0,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "modelUsage": {
+          "fixture-model": {
+            "inputTokens": 180,
+            "outputTokens": 36,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.0018000000000000004,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000
+          }
+        },
+        "permission_denials": [],
+        "fast_mode_state": "off",
+        "uuid": "2887435b-5991-434b-9f11-1fa4bca045d5"
+      }
+    ],
+    "isReplay": true
+  },
+  {
+    "command": "/clear",
+    "settled": true,
+    "elapsed_seconds": 0.1427013874053955,
+    "control_reply": "/clear \u6210\u529f\uff1a\u5df2\u89c2\u5bdf\u4f1a\u8bdd\u91cd\u7f6e\u3002",
+    "end_frames": [
+      {
+        "type": "result",
+        "subtype": "success",
+        "is_error": false,
+        "duration_ms": 9,
+        "duration_api_ms": 0,
+        "num_turns": 0,
+        "result": "",
+        "stop_reason": null,
+        "session_id": "1a7f4106-e7d9-410c-b561-39eab8e8f5d7",
+        "total_cost_usd": 0,
+        "usage": {
+          "input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 0,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "modelUsage": {},
+        "permission_denials": [],
+        "fast_mode_state": "off",
+        "uuid": "dc38d4a1-d6a4-4e01-a7b2-8b1b0cd5a130"
+      }
+    ],
+    "isReplay": false
+  },
+  {
+    "command": "/usage",
+    "settled": true,
+    "elapsed_seconds": 0.14270305633544922,
+    "control_reply": "/usage \u6210\u529f\uff1aTotal cost:            $0.0016 (costs may be inaccurate due to usage of unknown models)\nTotal duration (API):  0s\nTotal duration (wall): 1s\nTotal code changes:    0 lines added, 0 lines removed\nUsage by model:\n       fixture-model:  160 input, 32 output, 0 cache read, 0 cache write ($0.0016)",
+    "end_frames": [
+      {
+        "type": "result",
+        "subtype": "success",
+        "is_error": false,
+        "duration_ms": 7,
+        "duration_api_ms": 0,
+        "num_turns": 0,
+        "result": "Total cost:            $0.0016 (costs may be inaccurate due to usage of unknown models)\nTotal duration (API):  0s\nTotal duration (wall): 1s\nTotal code changes:    0 lines added, 0 lines removed\nUsage by model:\n       fixture-model:  160 input, 32 output, 0 cache read, 0 cache write ($0.0016)",
+        "stop_reason": null,
+        "session_id": "4e0191a6-8852-4563-8c58-cd70842a6814",
+        "total_cost_usd": 0.0016000000000000003,
+        "usage": {
+          "input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 0,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "modelUsage": {
+          "fixture-model": {
+            "inputTokens": 160,
+            "outputTokens": 32,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.0016000000000000003,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000
+          }
+        },
+        "permission_denials": [],
+        "fast_mode_state": "off",
+        "uuid": "19515248-18ac-450e-9a53-17b3bf0093a2"
+      }
+    ],
+    "isReplay": false
+  },
+  {
+    "command": "/cost",
+    "settled": true,
+    "elapsed_seconds": 0.1648881435394287,
+    "control_reply": "/cost \u6210\u529f\uff1aTotal cost:            $0.0016 (costs may be inaccurate due to usage of unknown models)\nTotal duration (API):  0s\nTotal duration (wall): 1s\nTotal code changes:    0 lines added, 0 lines removed\nUsage by model:\n       fixture-model:  160 input, 32 output, 0 cache read, 0 cache write ($0.0016)",
+    "end_frames": [
+      {
+        "type": "result",
+        "subtype": "success",
+        "is_error": false,
+        "duration_ms": 6,
+        "duration_api_ms": 0,
+        "num_turns": 0,
+        "result": "Total cost:            $0.0016 (costs may be inaccurate due to usage of unknown models)\nTotal duration (API):  0s\nTotal duration (wall): 1s\nTotal code changes:    0 lines added, 0 lines removed\nUsage by model:\n       fixture-model:  160 input, 32 output, 0 cache read, 0 cache write ($0.0016)",
+        "stop_reason": null,
+        "session_id": "d1fab688-ddd7-4d77-bb99-92dda35f70a2",
+        "total_cost_usd": 0.0016000000000000003,
+        "usage": {
+          "input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 0,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "modelUsage": {
+          "fixture-model": {
+            "inputTokens": 160,
+            "outputTokens": 32,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.0016000000000000003,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000
+          }
+        },
+        "permission_denials": [],
+        "fast_mode_state": "off",
+        "uuid": "217ea14f-7f47-432d-8327-47a07f46bf54"
+      }
+    ],
+    "isReplay": false
+  }
+]

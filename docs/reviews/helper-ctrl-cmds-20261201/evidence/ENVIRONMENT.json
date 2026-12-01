@@ -1,0 +1,8 @@
+{
+  "uid": "1001",
+  "go": "go version go1.22.2 linux/amd64",
+  "python": "Python 3.12.3",
+  "claude": "2.1.215 (Claude Code)",
+  "pg_strict": true,
+  "source": "23c8998c4f683b1c3addf654daf8bb8cb830908a"
+}

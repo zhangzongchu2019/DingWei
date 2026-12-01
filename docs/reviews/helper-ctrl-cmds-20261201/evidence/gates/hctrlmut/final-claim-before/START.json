@@ -1,0 +1,22 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestHelperControlFeishuOwnerRealDispatchRawBody$",
+    "-count=1",
+    "-v"
+  ],
+  "phase": "hctrlmut",
+  "label": "final-claim-before",
+  "uid": 1001,
+  "start": "2026-12-01T11:49:44.980181+00:00",
+  "source": "2631b838346ed87d4aaf53a69bbcb7ab518a1088",
+  "dirty": true,
+  "input_diff_sha256": "bee4002182efd31e8da6273bd24fe53800fab8cb3bb53bb08bc11fa6237ceadd",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.oz6si_xc",
+  "untracked_hashes": {},
+  "status_before": " M internal/m8/helper_control_test.go\n M tools/sessionhelper/tests/test_helper_control_commands.py\n"
+}

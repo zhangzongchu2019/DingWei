@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "tools.sessionhelper.tests.test_helper_control_commands",
+    "deploy.test_build_entrypoints"
+  ],
+  "phase": "hctrl",
+  "label": "closing-focused",
+  "uid": 1001,
+  "start": "2026-12-01T11:50:15.485586+00:00",
+  "source": "2631b838346ed87d4aaf53a69bbcb7ab518a1088",
+  "dirty": true,
+  "input_diff_sha256": "fac191baa5ec4e02c01520be8ad0680083c866bb0bedd00620ddbf0041425da4",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.t2u4ommc",
+  "untracked_hashes": {},
+  "status_before": " M deploy/test_build_entrypoints.py\n M internal/m8/helper_control_test.go\n M internal/m8/hub.go\n M tools/sessionhelper/sessionhelper/app.py\n M tools/sessionhelper/sessionhelper/claudeDriver.py\n M tools/sessionhelper/sessionhelper/driver_adapter.py\n M tools/sessionhelper/tests/test_helper_control_commands.py\n"
+}

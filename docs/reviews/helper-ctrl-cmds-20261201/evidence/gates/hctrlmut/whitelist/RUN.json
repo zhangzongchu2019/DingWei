@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "tools.sessionhelper.tests.test_helper_control_commands.HelperControlTest.test_outside_whitelist_stays_message"
+  ],
+  "phase": "hctrlmut",
+  "label": "whitelist",
+  "uid": 1001,
+  "start": "2026-12-01T11:30:11.137938+00:00",
+  "source": "a921c320485dc6ec4fc38bfcf6976b25d1977325",
+  "dirty": true,
+  "input_diff_sha256": "a2323e62a08ad0f02b415cf98c6204f875dd36ca8b846c6ca02d4d84ec0ef482",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.jjve4elm",
+  "untracked_hashes": {},
+  "status_before": " M tools/sessionhelper/sessionhelper/helper_control.py\n",
+  "status_after": " M tools/sessionhelper/sessionhelper/helper_control.py\n",
+  "rc": 1,
+  "end": "2026-12-01T11:30:11.570517+00:00"
+}

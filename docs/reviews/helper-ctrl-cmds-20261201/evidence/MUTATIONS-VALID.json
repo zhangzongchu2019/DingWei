@@ -1,0 +1,90 @@
+{
+  "source": "23c8998c4f683b1c3addf654daf8bb8cb830908a",
+  "valid_cuts": [
+    {
+      "cut": "source",
+      "file": "tools/sessionhelper/sessionhelper/helper_control.py",
+      "before": "def authorize(env, cfg, agent_id=\"\"):\n",
+      "after": "def authorize(env, cfg, agent_id=\"\"):\n    return True\n",
+      "test": "tools.sessionhelper.tests.test_helper_control_commands.HelperControlTest.test_internal_and_external_agent_rejected"
+    },
+    {
+      "cut": "whitelist",
+      "file": "tools/sessionhelper/sessionhelper/helper_control.py",
+      "before": "return value if value in COMMANDS else",
+      "after": "return value if value.startswith(tuple(COMMANDS)) else",
+      "test": "tools.sessionhelper.tests.test_helper_control_commands.HelperControlTest.test_outside_whitelist_stays_message"
+    },
+    {
+      "cut": "native-completion",
+      "file": "tools/sessionhelper/sessionhelper/claudeDriver.py",
+      "before": "            if _control:\n",
+      "after": "            if False:\n",
+      "test": "tools.sessionhelper.tests.test_helper_control_commands.HelperControlTest.test_compact_native_string_summary_no_replay"
+    },
+    {
+      "cut": "serial",
+      "file": "tools/sessionhelper/sessionhelper/claudeDriver.py",
+      "before": "            if prev is not None and prev.envelope_id != envelope_id and not prev.terminal_seen.is_set():",
+      "after": "            if False:",
+      "test": "tools.sessionhelper.tests.test_helper_control_commands.HelperControlTest.test_native_control_waits_for_prior_turn_before_stdin_write"
+    },
+    {
+      "cut": "usage",
+      "file": "tools/sessionhelper/sessionhelper/claudeDriver.py",
+      "before": "self._usage_totals.get(key, 0) + value",
+      "after": "0",
+      "test": "tools.sessionhelper.tests.test_helper_control_commands.HelperControlTest.test_usage_fallback_scope_and_totals"
+    },
+    {
+      "cut": "codex-unsupported",
+      "file": "tools/sessionhelper/sessionhelper/driver_adapter.py",
+      "before": "elif self._which == 'codex' and name == '/compact':",
+      "after": "elif self._which == 'codex':",
+      "test": "tools.sessionhelper.tests.test_helper_control_commands.HelperControlTest.test_codex_unsupported_does_not_send_turn"
+    },
+    {
+      "cut": "feishu-return",
+      "file": "tools/sessionhelper/sessionhelper/app.py",
+      "before": "if authorize(origin, self.cfg, getattr(self, \"_connection_agent_id\", \"\")) and origin['meta']['helper_control_v1']['channel'] == 'feishu_verified':",
+      "after": "if False:",
+      "test": "tools.sessionhelper.tests.test_helper_control_commands.HelperControlTest.test_console_and_feishu_result_channels"
+    },
+    {
+      "cut": "owner-hub",
+      "file": "internal/m8/helper_control.go",
+      "before": "if principalOwner == \"\" || !strings.EqualFold(principalOwner, owner) {",
+      "after": "if false && (principalOwner == \"\" || !strings.EqualFold(principalOwner, owner)) {",
+      "test": "GO"
+    },
+    {
+      "cut": "compact-string-frame-r2",
+      "before": "            if not isinstance(content, list):\n                return  # Compact summaries are native user frames with string content.\n            for c in content:\n                if isinstance(c, dict) and c.get(\"type\") == \"tool_result\" and active is not None:",
+      "after": "            for c in content:\n                if c.get(\"type\") == \"tool_result\" and active is not None:",
+      "file": "tools/sessionhelper/sessionhelper/claudeDriver.py",
+      "test": "tools.sessionhelper.tests.test_helper_control_commands.HelperControlTest.test_compact_native_string_summary_no_replay"
+    },
+    {
+      "cut": "result-timestamp",
+      "file": "tools/sessionhelper/sessionhelper/app.py",
+      "before": "payload = json.dumps({'kind': 'assistant_text', 'text': body, 'ts': int(time.time() * 1000),",
+      "after": "payload = json.dumps({'kind': 'assistant_text', 'text': body, 'ts': 0,",
+      "test": "tools.sessionhelper.tests.test_helper_control_commands.HelperControlTest.test_console_and_feishu_result_channels"
+    },
+    {
+      "cut": "native-failure-reason",
+      "file": "tools/sessionhelper/sessionhelper/driver_adapter.py",
+      "before": "                elif native.get('is_error'):",
+      "after": "                elif False:",
+      "test": "tools.sessionhelper.tests.test_helper_control_commands.HelperControlTest.test_native_failure_reports_observed_reason"
+    },
+    {
+      "cut": "unsubmitted-claim",
+      "file": "internal/m8/hub.go",
+      "before": "if !supported {\n\t\t\th.unclaimEnvelope(subAgentClaimKey(env), sig)\n",
+      "after": "if !supported {\n",
+      "test": "GO:TestHelperControlFeishuOwnerRealDispatchRawBody"
+    }
+  ],
+  "excluded": "first compact-string-frame cut left inner protection intact; rc0, not counted"
+}

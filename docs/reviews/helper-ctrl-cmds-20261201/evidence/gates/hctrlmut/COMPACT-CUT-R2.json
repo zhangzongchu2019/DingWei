@@ -1,0 +1,7 @@
+{
+  "cut": "compact-string-frame-r2",
+  "before": "            if not isinstance(content, list):\n                return  # Compact summaries are native user frames with string content.\n            for c in content:\n                if isinstance(c, dict) and c.get(\"type\") == \"tool_result\" and active is not None:",
+  "after": "            for c in content:\n                if c.get(\"type\") == \"tool_result\" and active is not None:",
+  "rc": 1,
+  "business_red": true
+}

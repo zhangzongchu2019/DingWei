@@ -1,0 +1,20 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "tools.sessionhelper.tests.test_helper_control_commands.HelperControlTest.test_compact_native_string_summary_no_replay"
+  ],
+  "phase": "hctrlmut",
+  "label": "compact-string-frame-r2",
+  "uid": 1001,
+  "start": "2026-12-01T11:30:47.549850+00:00",
+  "source": "a921c320485dc6ec4fc38bfcf6976b25d1977325",
+  "dirty": true,
+  "input_diff_sha256": "63f7dc13c2e1ee711980947a92ecd13a8c3705f515340803f05c318631791588",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.ghmih886",
+  "untracked_hashes": {},
+  "status_before": " M internal/m8/helper_control.go\n M tools/sessionhelper/sessionhelper/claudeDriver.py\n"
+}

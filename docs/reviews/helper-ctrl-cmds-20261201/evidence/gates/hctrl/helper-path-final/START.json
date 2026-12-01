@@ -1,0 +1,20 @@
+{
+  "command": [
+    "python3",
+    "tools/probe-helper-control-path.py",
+    "--attested",
+    "--out",
+    "/tmp/helper-ctrl-path-final-20261201"
+  ],
+  "phase": "hctrl",
+  "label": "helper-path-final",
+  "uid": 1001,
+  "start": "2026-12-01T11:51:14.493101+00:00",
+  "source": "23c8998c4f683b1c3addf654daf8bb8cb830908a",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.ip351ee3",
+  "untracked_hashes": {},
+  "status_before": ""
+}

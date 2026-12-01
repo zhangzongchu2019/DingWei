@@ -1,0 +1,279 @@
+[
+  {
+    "command": "/compact",
+    "native_version": "2.1.215 (Claude Code)",
+    "isReplay": false,
+    "end_frames": [
+      {
+        "type": "result",
+        "subtype": "success",
+        "is_error": false,
+        "duration_ms": 3,
+        "duration_api_ms": 0,
+        "num_turns": 0,
+        "result": "Not enough messages to compact.",
+        "stop_reason": null,
+        "session_id": "722b7f17-78b1-4d41-ab2a-a2771274e24c",
+        "total_cost_usd": 0.00019999999999999998,
+        "usage": {
+          "input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 0,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "modelUsage": {
+          "fixture-model": {
+            "inputTokens": 20,
+            "outputTokens": 4,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.00019999999999999998,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000
+          }
+        },
+        "permission_denials": [],
+        "fast_mode_state": "off",
+        "uuid": "4b79d063-0d6d-4706-a90b-d80c74be9cd3"
+      }
+    ],
+    "compact_boundaries": [],
+    "types": [
+      [
+        "system",
+        "status"
+      ],
+      [
+        "system",
+        "status"
+      ],
+      [
+        "system",
+        "init"
+      ],
+      [
+        "assistant",
+        null
+      ],
+      [
+        "result",
+        "success"
+      ]
+    ],
+    "provider": "loopback synthetic response; actual CLI native protocol only",
+    "command_frame_offset": 11
+  },
+  {
+    "command": "/clear",
+    "native_version": "2.1.215 (Claude Code)",
+    "isReplay": false,
+    "end_frames": [
+      {
+        "type": "result",
+        "subtype": "success",
+        "is_error": false,
+        "duration_ms": 8,
+        "duration_api_ms": 0,
+        "num_turns": 0,
+        "result": "",
+        "stop_reason": null,
+        "session_id": "aec20d8e-3482-4785-9c3b-8c6b1ac2373f",
+        "total_cost_usd": 0,
+        "usage": {
+          "input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 0,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "modelUsage": {},
+        "permission_denials": [],
+        "fast_mode_state": "off",
+        "uuid": "60935ca4-31d7-47f5-a4d1-502e1ae17c8d"
+      }
+    ],
+    "compact_boundaries": [],
+    "types": [
+      [
+        "conversation_reset",
+        null
+      ],
+      [
+        "system",
+        "init"
+      ],
+      [
+        "assistant",
+        null
+      ],
+      [
+        "result",
+        "success"
+      ]
+    ],
+    "provider": "loopback synthetic response; actual CLI native protocol only",
+    "command_frame_offset": 11
+  },
+  {
+    "command": "/usage",
+    "native_version": "2.1.215 (Claude Code)",
+    "isReplay": false,
+    "end_frames": [
+      {
+        "type": "result",
+        "subtype": "success",
+        "is_error": false,
+        "duration_ms": 4,
+        "duration_api_ms": 0,
+        "num_turns": 0,
+        "result": "Total cost:            $0.0002 (costs may be inaccurate due to usage of unknown models)\nTotal duration (API):  0s\nTotal duration (wall): 0s\nTotal code changes:    0 lines added, 0 lines removed\nUsage by model:\n       fixture-model:  20 input, 4 output, 0 cache read, 0 cache write ($0.0002)",
+        "stop_reason": null,
+        "session_id": "6c232415-1c3d-434a-8f12-5d883d8707d2",
+        "total_cost_usd": 0.00019999999999999998,
+        "usage": {
+          "input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 0,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "modelUsage": {
+          "fixture-model": {
+            "inputTokens": 20,
+            "outputTokens": 4,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.00019999999999999998,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000
+          }
+        },
+        "permission_denials": [],
+        "fast_mode_state": "off",
+        "uuid": "f1732d32-8c7c-4708-81b1-8d94c0c64d89"
+      }
+    ],
+    "compact_boundaries": [],
+    "types": [
+      [
+        "system",
+        "init"
+      ],
+      [
+        "assistant",
+        null
+      ],
+      [
+        "result",
+        "success"
+      ]
+    ],
+    "provider": "loopback synthetic response; actual CLI native protocol only",
+    "command_frame_offset": 11
+  },
+  {
+    "command": "/cost",
+    "native_version": "2.1.215 (Claude Code)",
+    "isReplay": false,
+    "end_frames": [
+      {
+        "type": "result",
+        "subtype": "success",
+        "is_error": false,
+        "duration_ms": 5,
+        "duration_api_ms": 0,
+        "num_turns": 0,
+        "result": "Total cost:            $0.0002 (costs may be inaccurate due to usage of unknown models)\nTotal duration (API):  0s\nTotal duration (wall): 0s\nTotal code changes:    0 lines added, 0 lines removed\nUsage by model:\n       fixture-model:  20 input, 4 output, 0 cache read, 0 cache write ($0.0002)",
+        "stop_reason": null,
+        "session_id": "f619ada8-c153-4c3e-8455-ae2f65293d0e",
+        "total_cost_usd": 0.00019999999999999998,
+        "usage": {
+          "input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 0,
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 0,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "",
+          "iterations": [],
+          "speed": "standard"
+        },
+        "modelUsage": {
+          "fixture-model": {
+            "inputTokens": 20,
+            "outputTokens": 4,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.00019999999999999998,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000
+          }
+        },
+        "permission_denials": [],
+        "fast_mode_state": "off",
+        "uuid": "7efa8002-508f-4ee0-b3c5-a4cadea56df7"
+      }
+    ],
+    "compact_boundaries": [],
+    "types": [
+      [
+        "system",
+        "init"
+      ],
+      [
+        "assistant",
+        null
+      ],
+      [
+        "result",
+        "success"
+      ]
+    ],
+    "provider": "loopback synthetic response; actual CLI native protocol only",
+    "command_frame_offset": 11
+  }
+]

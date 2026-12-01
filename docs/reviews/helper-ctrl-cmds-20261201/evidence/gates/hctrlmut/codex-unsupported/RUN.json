@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "tools.sessionhelper.tests.test_helper_control_commands.HelperControlTest.test_codex_unsupported_does_not_send_turn"
+  ],
+  "phase": "hctrlmut",
+  "label": "codex-unsupported",
+  "uid": 1001,
+  "start": "2026-12-01T11:30:14.363484+00:00",
+  "source": "a921c320485dc6ec4fc38bfcf6976b25d1977325",
+  "dirty": true,
+  "input_diff_sha256": "0c5aec5e07c3f1ddfaccf2a29e69d27769ca031cbf94804ebabfa73816f1fdbd",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.phb7z_la",
+  "untracked_hashes": {},
+  "status_before": " M tools/sessionhelper/sessionhelper/driver_adapter.py\n",
+  "status_after": " M tools/sessionhelper/sessionhelper/driver_adapter.py\n",
+  "rc": 1,
+  "end": "2026-12-01T11:30:14.935315+00:00"
+}
