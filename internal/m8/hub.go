@@ -334,6 +334,7 @@ type sessionClient struct {
 	blockerWakeV1          bool
 	specReviewV1           bool
 	coordinateReviewV1     bool
+	helperControlV1        bool
 	pmSpecFlowV1           bool
 	helperUpdateV1         bool // authenticated helper explicitly supports update_self v1
 	desktopInboxV1         bool
@@ -4404,6 +4405,9 @@ func (h *Hub) dispatchMemberMention(ctx context.Context, msg model.Message, text
 }
 
 func (h *Hub) routeToSession(ctx context.Context, keyID, sessionName string, env model.Envelope, ackInbound bool) (routeErr error) {
+	if err := h.attestHelperControl(ctx, keyID, sessionName, &env); err != nil {
+		return err
+	}
 	if handled, err := h.routeExternalSeat(ctx, keyID, sessionName, env); handled {
 		return err
 	}
@@ -4433,6 +4437,17 @@ func (h *Hub) routeToSession(ctx context.Context, keyID, sessionName string, env
 		}
 		capabilityAdmission = h.capabilityPendingAdmissions[terminalKey(keyID, sessionName)]
 	}()
+	if env.Meta[helperControlMetaKey] != nil {
+		if c == nil {
+			return errors.New("helper_control_session_offline")
+		}
+		c.stateMu.Lock()
+		supported := c.helperControlV1
+		c.stateMu.Unlock()
+		if !supported {
+			return errors.New("helper_control_not_supported: upgrade this helper before using session controls")
+		}
+	}
 	if !h.stickyDeliveryAllowed(ctx, c, env) {
 		h.unclaimEnvelope(subAgentClaimKey(env), sig)
 		return errors.New("R14 target identity unavailable")
@@ -4774,6 +4789,7 @@ func (h *Hub) handleSessionCapability(c *sessionClient, env model.Envelope) bool
 	wasDeliveryACKV1 := c.deliveryACKV1
 	c.helperReady = true
 	c.deliveryACKV1 = metaBool(env.Meta, "delivery_ack_v1")
+	c.helperControlV1 = metaBool(env.Meta, "helper_control_v1")
 	c.taskFlowV1 = metaBool(env.Meta, "task_flow_v1")
 	c.blockerNoticeV1 = metaBool(env.Meta, "blocker_notice_v1")
 	c.blockerWakeV1 = metaBool(env.Meta, "blocker_wake_v1")

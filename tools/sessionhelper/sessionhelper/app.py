@@ -81,6 +81,9 @@ class _ForgetConnectionIdentity:
 
     async def __aexit__(self, *exc):
         self.owner._connection_agent_id = ""
+        adapter = getattr(self.owner, "adapter", None)
+        if hasattr(adapter, "control_agent_id"):
+            adapter.control_agent_id = ""
         self.owner._connection_delivery_ack_source = ""
         self.owner._connection_queue_full_ack = False
         runtime = getattr(self.owner, "sub_agents", None)
@@ -711,11 +714,15 @@ class SessionHelper(SubAgentConnection):
 
     def _bind_connection_agent_identity(self, response_headers):
         self._connection_agent_id = ""
+        if hasattr(self.adapter, "control_agent_id"):
+            self.adapter.control_agent_id = ""
         if getattr(self, "enroll_credential", None) is None:
             return
         agent_id = response_headers.get("X-DW-Agent-ID", "")
         if isinstance(agent_id, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,255}", agent_id):
             self._connection_agent_id = agent_id
+            if hasattr(self.adapter, "control_agent_id"):
+                self.adapter.control_agent_id = agent_id
         else:
             print("[blocker-wake] current_agent_identity_unavailable; notice-only downgrade", flush=True)
 
@@ -852,6 +859,7 @@ class SessionHelper(SubAgentConnection):
              "pilot_question_v1": bool(getattr(self,"enroll_credential",None) and not getattr(self.cfg,"ipc_upload_only",False) and not getattr(self.cfg,"ipc_send_body_only",False)),
              "persistent_inbox_v1": True, "blocker_notice_v1": bool(getattr(self,"enroll_credential",None)) and not getattr(self.cfg,"ipc_upload_only",False) and not getattr(self.cfg,"ipc_send_body_only",False), "blocker_wake_v1": self.cfg.mode=="driver" and bool(getattr(self,"enroll_credential",None)) and not getattr(self.cfg,"ipc_upload_only",False) and not getattr(self.cfg,"ipc_send_body_only",False), "project_context_v1": bool(getattr(self,"enroll_credential",None)) and not getattr(self.cfg,"ipc_upload_only",False) and not getattr(self.cfg,"ipc_send_body_only",False), "coordinate_review_v1": bool(getattr(self,"enroll_credential",None)) and not getattr(self.cfg,"ipc_upload_only",False) and not getattr(self.cfg,"ipc_send_body_only",False), "spec_review_v1": bool(getattr(self, "enroll_credential", None)) and not getattr(self.cfg,"ipc_upload_only",False) and not getattr(self.cfg,"ipc_send_body_only",False), "pm_spec_flow_v1": bool(getattr(self, "enroll_credential", None)) and not getattr(self.cfg,"ipc_upload_only",False) and not getattr(self.cfg,"ipc_send_body_only",False), "task_flow_v1": bool(getattr(self, "enroll_credential", None)) and not getattr(self.cfg,"ipc_upload_only",False) and not getattr(self.cfg,"ipc_send_body_only",False), "agent_route_v2": True,
              "unified_queue_v1": self.cfg.mode == "driver",
+             "helper_control_v1": self.cfg.mode == "driver",
              "device_id_v1": self.cfg.device_id_v1 and bool(self.cfg.device_id),
              "desktop_inbox_v1": self.cfg.mode == "desktop",
              "processed_semantics": "saved_to_desktop_inbox" if self.cfg.mode == "desktop" else "accepted_to_cli",
@@ -963,6 +971,7 @@ class SessionHelper(SubAgentConnection):
                         self.file_inbound_worker_loop(ws),
                         self.terminal_loop(ws),
                         self.session_event_loop(ws),
+                        self.control_result_loop(ws),
                         self.agent_disk_metrics_loop(ws),
                         self.inbox_progress_loop(ws),
                         update_status_loop(self, ws),
@@ -1248,6 +1257,7 @@ class SessionHelper(SubAgentConnection):
     async def process_inbound_message(self, ws, env: dict, raise_adapter_errors: bool = False,
                                       on_injected=None, enrich_files: bool = True) -> None:
         from .spec_review import is_spec_review, analysis_envelope
+        from .helper_control import command_name
         if is_spec_review(env):
             system_sender = getattr(self, "_connection_delivery_ack_source", "")
             if not system_sender and getattr(self, "enroll_credential", None) is None:
@@ -1271,7 +1281,7 @@ class SessionHelper(SubAgentConnection):
             async with self.adapter_handle_lock:
                 business_env = env
                 addendum = ""
-                if guide_store is not None and self._is_real_business_input(env) and (env.get("meta") or {}).get("kind")!="task_blocker_ready":
+                if guide_store is not None and self._is_real_business_input(env) and (env.get("meta") or {}).get("kind")!="task_blocker_ready" and not command_name(env.get("body")):
                     guide_claim = await asyncio.to_thread(guide_store.claim)
                     addendum = await asyncio.to_thread(self.upload_addendum_due)
                     if guide_claim is not None or addendum:
@@ -2305,6 +2315,35 @@ class SessionHelper(SubAgentConnection):
                     session_addr("workpulse", self.cfg.key_id), payload, self.book.self_addr, meta
                 ), ensure_ascii=False))
             await asyncio.sleep(30)
+
+    async def control_result_loop(self, ws) -> None:
+        if not hasattr(self.adapter, 'next_control_result'):
+            await asyncio.Future()
+        while True:
+            item = getattr(self, '_pending_control_result', None)
+            if item is None:
+                item = await asyncio.to_thread(self.adapter.next_control_result, .5)
+            if item is None:
+                continue
+            self._pending_control_result = item
+            await self.send_control_result(ws, item)
+            self._pending_control_result = None
+
+    async def send_control_result(self, ws, item):
+        origin, body = item['envelope'], item['body']
+        # Console results are display events, never new model input or POSTs.
+        payload = json.dumps({'kind': 'assistant_text', 'text': body,
+                              'data': {'control_command_result': True},
+                              'session_id': '', 'turn_id': '',
+                              'delivery_id': (origin.get('meta') or {}).get('delivery_id', origin.get('id', ''))}, ensure_ascii=False)
+        await ws.send(json.dumps(envelope(session_addr('workpulse', self.cfg.key_id), payload,
+                                           self.book.self_addr, {'type': 'session_event', 'session': self.cfg.session_name,
+                                           'key_id': self.cfg.key_id, 'no_mirror': True}), ensure_ascii=False))
+        from .helper_control import authorize
+        if authorize(origin, self.cfg, getattr(self, "_connection_agent_id", "")) and origin['meta']['helper_control_v1']['channel'] == 'feishu_verified':
+            target, meta = reply_target(origin, self.book)
+            meta.update(kind='reply', reply_policy='no_reply', conversation_terminal=True)
+            await ws.send(json.dumps(envelope(target, body, self.book.self_addr, meta), ensure_ascii=False))
 
     async def session_event_loop(self, ws) -> None:
         if env_get("SH_EMIT_SESSION_EVENT") != "1":

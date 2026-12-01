@@ -236,6 +236,9 @@ class _TurnState:
     last_event_at: float = 0.0
     pending_tool_ids: set[str] = field(default_factory=set)
     stalled_logged: bool = False
+    control_command: str = ""
+    compact_boundary: bool = False
+    conversation_reset: bool = False
 
 
 class ClaudeProtocolDriver(Driver):
@@ -277,6 +280,10 @@ class ClaudeProtocolDriver(Driver):
         self._write_started = None
         self._active: Optional[_TurnState] = None
         self._active_lock = threading.Lock()
+        self._control_results = {}
+        self._usage_started_at = time.time()
+        self._usage_totals = {}
+        self._usage_results = 0
 
     # ---------------------------------------------------------------- 能力（如实填）
 
@@ -367,7 +374,21 @@ class ClaudeProtocolDriver(Driver):
 
     # ---------------------------------------------------------------- 投递
 
-    def deliver(self, envelope_id: str, body: str) -> DeliveryReceipt:
+    def deliver_control(self, envelope_id: str, body: str) -> DeliveryReceipt:
+        from .helper_control import command_name
+        if not command_name(body):
+            raise ValueError("unsupported control command")
+        return self.deliver(envelope_id, body.strip(), _control=True)
+
+    def control_result(self, envelope_id):
+        return self._control_results.get(envelope_id)
+
+    def usage_summary(self):
+        with self._active_lock:
+            return {"since_epoch": self._usage_started_at, "result_frames": self._usage_results,
+                    "tokens": dict(self._usage_totals), "scope": "current helper pipe-driver instance native result frames; not account quota"}
+
+    def deliver(self, envelope_id: str, body: str, *, _control=False) -> DeliveryReceipt:
         if not self.health():
             self.start()
 
@@ -403,6 +424,7 @@ class ClaudeProtocolDriver(Driver):
             ts = _TurnState(
                 envelope_id=envelope_id, turn_id=turn_id,
                 accepted=threading.Event(), terminal_seen=threading.Event(),
+                control_command=body if _control else "",
             )
             ts.submitted_at = time.monotonic()
             with self._active_lock:
@@ -426,6 +448,11 @@ class ClaudeProtocolDriver(Driver):
             except Exception as exc:
                 self._store.update_state(envelope_id, "failed", f"stdin write failed: {exc}")
                 return DeliveryReceipt(id=envelope_id, state="failed", source="pipe", detail=str(exc))
+
+            if _control:
+                # Writing is not admission. Only the subsequent native result
+                # establishes completion; ordinary message ACK rules stay intact.
+                return self.poll_receipt(envelope_id)
 
             # 等 isReplay ACK（协议级送达确认）
             accept_deadline = time.monotonic() + TURN_ACCEPT_TIMEOUT
@@ -606,13 +633,19 @@ class ClaudeProtocolDriver(Driver):
         turn_id = active.turn_id if active else ""
         delivery_id = active.envelope_id if active else ""
 
+        if active is not None and active.control_command:
+            if t == "system" and d.get("subtype") == "compact_boundary":
+                active.compact_boundary = True
+            if t == "conversation_reset":
+                active.conversation_reset = True
+
         if t == "system" and d.get("subtype") == "init":
             self._session_id = d.get("session_id", self._session_id)
             return
 
         if t == "user" and d.get("isReplay"):
             # 送达 ACK：claude 回吐了我们的 user 帧
-            if active is not None and not active.accepted.is_set():
+            if active is not None and not active.control_command and not active.accepted.is_set():
                 active.admitted_at = time.time()
                 active.accepted.set()
             return
@@ -620,8 +653,11 @@ class ClaudeProtocolDriver(Driver):
         if t == "user":
             # Claude stream-json sends tool results back as non-replay user frames.
             # A tool is in-flight from tool_use until its matching tool_result.
-            for c in d.get("message", {}).get("content", []):
-                if c.get("type") == "tool_result" and active is not None:
+            content = d.get("message", {}).get("content", [])
+            if not isinstance(content, list):
+                return  # Compact summaries are native user frames with string content.
+            for c in content:
+                if isinstance(c, dict) and c.get("type") == "tool_result" and active is not None:
                     tool_use_id = c.get("tool_use_id", "")
                     if tool_use_id:
                         active.pending_tool_ids.discard(tool_use_id)
@@ -661,6 +697,22 @@ class ClaudeProtocolDriver(Driver):
             return
 
         if t == "result":
+            if active is not None:
+                if active.control_command:
+                    # This is an observed terminal, not a fabricated replay ACK.
+                    active.admitted_at = time.time()
+                    self._control_results[active.envelope_id] = {
+                        "command": active.control_command, "result": str(d.get("result") or ""),
+                        "is_error": bool(d.get("is_error")) or str(d.get("subtype", "")).startswith("error_"),
+                        "compact_boundary": active.compact_boundary,
+                        "conversation_reset": active.conversation_reset,
+                    }
+                else:
+                    with self._active_lock:
+                        self._usage_results += 1
+                        for key, value in (d.get("usage") or {}).items():
+                            if isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0:
+                                self._usage_totals[key] = self._usage_totals.get(key, 0) + value
             # 终结事件：这一轮结束。subtype=error_during_execution ⇒ 被打断。
             interrupted = d.get("subtype") == "error_during_execution" or (
                 d.get("is_error") and "interrupt" in json.dumps(d).lower()

@@ -1,0 +1,40 @@
+## ADDED Requirements
+
+### Requirement: HCC-001 精确命令与认证来源
+Hub 和 helper MUST 仅对 trim 后恰等于四条白名单的正文执行控制，且必须核验目标 owner 从 Console 或可信飞书入口发出；所有 Agent 来源拒绝并回报原因，不信 From 或可伪造元数据。
+
+#### Scenario: 精确白名单的 owner 命令
+- **WHEN** 活跃 owner 从认证入口发送四条中的一条
+- **THEN** Hub 为当前目标生成绑定证明且 helper 受理。
+
+#### Scenario: Agent 伪造或正文含上下文
+- **WHEN** Agent 发送精确命令或伪造来源证明
+- **THEN** 控制不执行且明确拒绝。
+- **WHEN** 正文包含额外文字或参数
+- **THEN** 仍按普通消息投递。
+
+### Requirement: HCC-002 串行原生命令与能力边界
+Claude MUST 发送无包装的原始命令帧并依据原生 result 完成，不等待 isReplay；控制 MUST 与已有 turn FIFO 串行；Codex 仅接 compact，其他能力不支持时明确回复。
+
+#### Scenario: 轮次进行中
+- **WHEN** 当前模型 turn 尚未结束时收到控制
+- **THEN** 命令排队且不向 CLI 插话，前一 turn 结束后才写命令。
+
+#### Scenario: 无 isReplay 的原生完成
+- **WHEN** Claude 命令只返回原生 result
+- **THEN** helper 按该结果结束控制，不误等 ACK；消息不足不声明压缩完成。
+
+### Requirement: HCC-003 用量兜底与回执
+helper MUST 将成功、失败或未知加原因回报原渠道；Claude usage 不可用时仅汇总当前 helper 进程以来原生 result 的用量，并说明统计起点及非账户额度口径。
+
+#### Scenario: 用量不可用
+- **WHEN** 原生命令报告 usage 不支持
+- **THEN** 返回实际 result 用量汇总与统计起点，不推测账户额度。
+
+#### Scenario: 原渠道
+- **WHEN** 控制执行结束或能力不支持
+- **THEN** Console 显示结果，飞书回复原发送渠道，且不创建额外模型轮次。
+
+#### Scenario: 旧 helper 与专用凭据
+- **WHEN** helper 未协商控制能力，或专用凭据连接目标 Agent ID 不匹配
+- **THEN** Hub 或 helper 明确拒绝，不回落普通消息执行。

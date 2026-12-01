@@ -38,6 +38,8 @@ class DriverAdapter:
         self._lane_stop=threading.Event()
         self._lane_closing=threading.Event()
         self.driver = driver if driver is not None else self._build_driver(which)
+        self.control_agent_id = ""
+        self._control_result_q = queue.Queue(maxsize=max(1, cfg.busy_buffer_max))
         self._term_q: queue.Queue[str] = queue.Queue(maxsize=4000)
         self._event_q: queue.Queue[str] = queue.Queue(maxsize=4000)  # C5:结构化 session_event(JSON)
         self._started = False
@@ -413,6 +415,9 @@ class DriverAdapter:
             if result.state=='queued':self._publish_queue_event(result.event)
 
     def _deliver_command(self, command: QueuedCommand) -> None:
+        from .helper_control import command_name
+        if command_name(command.text):
+            return self._deliver_control_command(command)
         if (command.envelope.get('meta') or {}).get('kind')!='task_blocker_ready':
             return self._deliver_regular_command(command)
         def finish(outcome):
@@ -459,6 +464,92 @@ class DriverAdapter:
                 except Exception:pass
             finish('failed')
             self._publish_terminal_failure(command,'blocker_wake_outcome_unknown','Inspect receipt; do not retry the execution')
+
+    def next_control_result(self, timeout=0.5):
+        try:
+            return self._control_result_q.get(timeout=timeout)
+        except queue.Empty:
+            return None
+
+    def _deliver_control_command(self, command):
+        from .helper_control import authorize, command_name
+        name = command_name(command.text)
+        result_text = ""
+        journal = None
+        try:
+            if not authorize(command.envelope, self.cfg, self.control_agent_id):
+                result_text = name + " 失败：仅受理本席 owner 经 Console 或飞书发送的命令（来源证明缺失或不匹配）。"
+                self._fail_admission(command.delivery_id)
+                ledger = self.delivery_lifecycle
+                if ledger is not None and ledger.lifecycle(command.delivery_id) is not None:
+                    ledger.reject_unstarted(command.delivery_id)
+                self._commands.finish(command.delivery_id, 'failed')
+            else:
+                from .helper_control import ControlJournal
+                journal = ControlJournal(os.path.join(self.cfg.state_dir or os.path.dirname(self.cfg.inbox_db), 'helper-control.sqlite3'))
+                fresh, prior = journal.reserve(command.delivery_id)
+                if not fresh:
+                    result_text = prior or name + ' 结果未知：已有控制提交意图，不自动重放。'
+                    self._commands.finish(command.delivery_id, 'completed' if prior else 'failed')
+                    return
+            if result_text:
+                return
+            if self._which == 'claude':
+                self._deliver_regular_command(command)
+                if command.state in ('queued', 'admitting', 'admitted'):
+                    return
+                native = self.driver.control_result(command.delivery_id) or {}
+                text = native.get('result', '')
+                if name == '/usage' and (native.get('is_error') or not text or text.lower().lstrip().startswith(('unknown command', 'unknown slash command', 'not supported'))):
+                    result_text = name + ' 用量兜底（当前 helper 管道驱动实例创建以来原生 result 帧；非账户额度）：' + json.dumps(self.driver.usage_summary(), ensure_ascii=False)
+                elif native.get('is_error') or command.state != 'completed':
+                    result_text = name + ' 失败或结果未知：' + (text or '未取得匹配的原生完成帧；不要自动重发。')
+                elif name == '/compact' and not native.get('compact_boundary'):
+                    result_text = name + ' 未发生压缩：' + (text or '原生结果没有压缩边界。')
+                else:
+                    result_text = name + ' 成功：' + (text or ('已观察压缩边界。' if name == '/compact' else '已观察会话重置。' if native.get('conversation_reset') else '原生 result/success。'))
+            elif self._which == 'codex' and name == '/compact':
+                ledger = self.delivery_lifecycle
+                if ledger is not None and ledger.lifecycle(command.delivery_id) is not None:
+                    if not ledger.begin_dispatch(command.delivery_id):
+                        result_text = name + ' 结果未知：已有提交意图，禁止自动重发。'
+                        self._commands.finish(command.delivery_id, 'failed')
+                        return
+                if not self.driver.health():
+                    self.driver.start()
+                # The adapter FIFO has drained the previous turn. Retain the
+                # native driver's submission lock for direct local callers too.
+                with self.driver._delivery_lock:
+                    self.driver._validate_bound_thread()
+                    self.driver.compact()
+                result_text = '/compact 已受理：thread/compact/start 返回；此回执不声明压缩已经完成。'
+                self._commands.finish(command.delivery_id, 'completed')
+            else:
+                result_text = name + ' 不支持：当前驱动 ' + self._which + ' 没有本轮可用的对应控制能力。'
+                self._fail_admission(command.delivery_id)
+                ledger = self.delivery_lifecycle
+                if ledger is not None and ledger.lifecycle(command.delivery_id) is not None:
+                    ledger.reject_unstarted(command.delivery_id)
+                self._commands.finish(command.delivery_id, 'failed')
+        except Exception as exc:
+            result_text = name + ' 失败或结果未知：' + type(exc).__name__ + '；不要自动重发。'
+            self._fail_admission(command.delivery_id)
+            self._commands.finish(command.delivery_id, 'failed')
+        finally:
+            if result_text:
+                if journal is not None:
+                    try:
+                        journal.finish(command.delivery_id, result_text)
+                    except Exception:
+                        result_text += "（本地结果留存失败；不要重发。）"
+                # Backpressure preserves the result instead of silently dropping
+                # it; the independent websocket loop drains this bounded queue.
+                while not self._lane_stop.is_set():
+                    try:
+                        self._control_result_q.put({'envelope': command.envelope, 'body': result_text}, timeout=.2)
+                        break
+                    except queue.Full:
+                        continue
 
     def _deliver_regular_command(self, command: QueuedCommand) -> None:
         if self._transport_recovery is not None:
@@ -611,7 +702,11 @@ class DriverAdapter:
         result = []
         def run():
             try:
-                result.append(old_driver.deliver(command.delivery_id, command.text))
+                from .helper_control import command_name, authorize
+                if command_name(command.text) and authorize(command.envelope, self.cfg, self.control_agent_id):
+                    result.append(old_driver.deliver_control(command.delivery_id, command.text.strip()))
+                else:
+                    result.append(old_driver.deliver(command.delivery_id, command.text))
             except Exception as exc:
                 result.append(exc)
             finally:
