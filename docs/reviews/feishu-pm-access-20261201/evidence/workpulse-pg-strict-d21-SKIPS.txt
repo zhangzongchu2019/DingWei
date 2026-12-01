@@ -29,4 +29,3 @@
 === RUN   TestHLCS007Full
     shutdown_mixed_fault_process_test.go:164: isolated full mixed fault: tests/hlc/s007_full.py
 --- SKIP: TestHLCS007Full (0.00s)
-

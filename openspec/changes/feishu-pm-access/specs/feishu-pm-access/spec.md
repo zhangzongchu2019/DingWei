@@ -63,4 +63,3 @@ Console MUST 在本人Agent入口显示确认码说明、已授权联系人与�
 #### Scenario: FPM-008-S1
 - **WHEN** 其他owner或跨源请求生成/撤销
 - **THEN** 拒绝且原授权不变
-

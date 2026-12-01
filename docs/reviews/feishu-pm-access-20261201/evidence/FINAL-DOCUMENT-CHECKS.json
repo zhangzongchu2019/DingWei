@@ -19,5 +19,16 @@
     "rc": 0,
     "output": "Change 'feishu-pm-access' is valid\n",
     "utc": "2026-12-01T09:17:28.268036+00:00"
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check",
+      "03884457bd78c862f9bb0d32c87cee37f43338bf"
+    ],
+    "rc": 0,
+    "output": "",
+    "utc": "2026-12-01T09:17:58.237825+00:00"
   }
 ]
