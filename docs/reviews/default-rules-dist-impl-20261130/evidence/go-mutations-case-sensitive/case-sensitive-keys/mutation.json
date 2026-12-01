@@ -1,0 +1,16 @@
+{
+  "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+  "file": "internal/defaultrules/snapshot.go",
+  "old": "json.Unmarshal(raw, &value) != nil || checkFields(value, reflect.TypeOf(dst)) != nil",
+  "new": "json.Unmarshal(raw, &value) != nil",
+  "command": [
+    "go",
+    "test",
+    "./internal/mcpgw",
+    "-count=1",
+    "-v",
+    "-run",
+    "^TestRulesBothCodecsKeepAuthPinMetadataAndBusinessBoundaries$"
+  ],
+  "extra_probe_sha256": "be02a7887fb37dc1915698b05bf0a4c37285a0a482ba96b61e0ae4c716940aa8"
+}

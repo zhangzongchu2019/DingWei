@@ -1,0 +1,140 @@
+test_atomic_success_bytes_modes_and_private_files (test_default_rules.DefaultRulesCacheTests.test_atomic_success_bytes_modes_and_private_files) ... ok
+test_body_symlink_and_hardlink_reject_without_private_rewrite (test_default_rules.DefaultRulesCacheTests.test_body_symlink_and_hardlink_reject_without_private_rewrite) ... ok
+test_cache_isolated_by_local_identity (test_default_rules.DefaultRulesCacheTests.test_cache_isolated_by_local_identity) ... ok
+test_clock_and_exact_24_hour_boundary (test_default_rules.DefaultRulesCacheTests.test_clock_and_exact_24_hour_boundary) ... ok
+test_concurrent_install_keeps_each_returned_pin_and_one_complete_pointer (test_default_rules.DefaultRulesCacheTests.test_concurrent_install_keeps_each_returned_pin_and_one_complete_pointer) ... ok
+test_every_cache_use_rehashes_bodies_and_derived_context (test_default_rules.DefaultRulesCacheTests.test_every_cache_use_rehashes_bodies_and_derived_context) ... ok
+test_integrity_failure_does_not_change_last_good (test_default_rules.DefaultRulesCacheTests.test_integrity_failure_does_not_change_last_good) ... ok
+test_root_symlink_cannot_write_private_directory (test_default_rules.DefaultRulesCacheTests.test_root_symlink_cannot_write_private_directory) ... ok
+test_second_file_write_failure_preserves_whole_old_snapshot (test_default_rules.DefaultRulesCacheTests.test_second_file_write_failure_preserves_whole_old_snapshot) ... ok
+test_cross_language_canonical_vector (test_default_rules.DefaultRulesSnapshotTests.test_cross_language_canonical_vector) ... ok
+test_duplicate_unknown_bad_encoding_and_size_reject (test_default_rules.DefaultRulesSnapshotTests.test_duplicate_unknown_bad_encoding_and_size_reject) ... ok
+test_cached_integrity_and_local_write_failure_do_not_fall_back (test_default_rules_client.DefaultRulesClientTests.test_cached_integrity_and_local_write_failure_do_not_fall_back) ... ERROR
+test_no_cache_and_unsupported_peer_block (test_default_rules_client.DefaultRulesClientTests.test_no_cache_and_unsupported_peer_block) ... ok
+test_nonce_source_connection_and_duplicate_keys_are_bound (test_default_rules_client.DefaultRulesClientTests.test_nonce_source_connection_and_duplicate_keys_are_bound) ... ok
+test_only_unavailable_uses_cache_integrity_auth_scope_revoke_do_not (test_default_rules_client.DefaultRulesClientTests.test_only_unavailable_uses_cache_integrity_auth_scope_revoke_do_not) ... ERROR
+test_pinned_context_survives_concurrent_last_good_change (test_default_rules_client.DefaultRulesClientTests.test_pinned_context_survives_concurrent_last_good_change) ... ERROR
+test_sync_barrier_rejects_event_loop_deadlock (test_default_rules_client.DefaultRulesClientTests.test_sync_barrier_rejects_event_loop_deadlock) ... ok
+test_verified_before_spawn_and_native_report_only_configured (test_default_rules_client.DefaultRulesClientTests.test_verified_before_spawn_and_native_report_only_configured) ... ERROR
+
+======================================================================
+ERROR: test_cached_integrity_and_local_write_failure_do_not_fall_back (test_default_rules_client.DefaultRulesClientTests.test_cached_integrity_and_local_write_failure_do_not_fall_back)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/wt-coder-default-rules-dist-impl-20261130/tools/sessionhelper/tests/test_default_rules_client.py", line 86, in test_cached_integrity_and_local_write_failure_do_not_fall_back
+    await asyncio.to_thread(self.cache.install,offer(),boot_id='fixture-boot');self.connect()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/wt-coder-default-rules-dist-impl-20261130/tools/sessionhelper/sessionhelper/default_rules.py", line 263, in install
+    raise RulesError("clock_uncertain")
+sessionhelper.default_rules.RulesError: clock_uncertain
+
+======================================================================
+ERROR: test_only_unavailable_uses_cache_integrity_auth_scope_revoke_do_not (test_default_rules_client.DefaultRulesClientTests.test_only_unavailable_uses_cache_integrity_auth_scope_revoke_do_not)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/wt-coder-default-rules-dist-impl-20261130/tools/sessionhelper/tests/test_default_rules_client.py", line 46, in test_only_unavailable_uses_cache_integrity_auth_scope_revoke_do_not
+    await asyncio.to_thread(self.cache.install,offer(),boot_id='fixture-boot')
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/wt-coder-default-rules-dist-impl-20261130/tools/sessionhelper/sessionhelper/default_rules.py", line 263, in install
+    raise RulesError("clock_uncertain")
+sessionhelper.default_rules.RulesError: clock_uncertain
+
+======================================================================
+ERROR: test_pinned_context_survives_concurrent_last_good_change (test_default_rules_client.DefaultRulesClientTests.test_pinned_context_survives_concurrent_last_good_change)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/wt-coder-default-rules-dist-impl-20261130/tools/sessionhelper/tests/test_default_rules_client.py", line 91, in test_pinned_context_survives_concurrent_last_good_change
+    first,path=await asyncio.to_thread(self.cache.install,offer(),boot_id='fixture-boot')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/wt-coder-default-rules-dist-impl-20261130/tools/sessionhelper/sessionhelper/default_rules.py", line 263, in install
+    raise RulesError("clock_uncertain")
+sessionhelper.default_rules.RulesError: clock_uncertain
+
+======================================================================
+ERROR: test_verified_before_spawn_and_native_report_only_configured (test_default_rules_client.DefaultRulesClientTests.test_verified_before_spawn_and_native_report_only_configured)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/wt-coder-default-rules-dist-impl-20261130/tools/sessionhelper/tests/test_default_rules_client.py", line 39, in test_verified_before_spawn_and_native_report_only_configured
+    await asyncio.to_thread(native)
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/wt-coder-default-rules-dist-impl-20261130/tools/sessionhelper/tests/test_default_rules_client.py", line 36, in native
+    text=self.client.acquire_sync();events.append('verified')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/wt-coder-default-rules-dist-impl-20261130/tools/sessionhelper/sessionhelper/default_rules_client.py", line 130, in acquire_sync
+    raise RulesError(self.reason) from None
+sessionhelper.default_rules.RulesError: clock_uncertain
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.427s
+
+FAILED (errors=4)

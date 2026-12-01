@@ -1,0 +1,30 @@
+[
+  {
+    "name": "reserved-controls-off",
+    "requirement": "DRD-002/008",
+    "phase": "baseline",
+    "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+    "rc": 0,
+    "marker": "DRD_RESERVED_OFF",
+    "marker_seen": false,
+    "fail_names": [],
+    "compile_error": false,
+    "start": "2026-11-30T14:15:59.974878+00:00",
+    "end": "2026-11-30T14:16:25.176746+00:00",
+    "raw_sha256": "fd647071e1642e51965a0373a5820db072903e3c2bdd93926e499a6a4ac9a8bf"
+  },
+  {
+    "name": "reserved-controls-off",
+    "requirement": "DRD-002/008",
+    "phase": "mutant",
+    "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+    "rc": 0,
+    "marker": "DRD_RESERVED_OFF",
+    "marker_seen": false,
+    "fail_names": [],
+    "compile_error": false,
+    "start": "2026-11-30T14:16:25.177938+00:00",
+    "end": "2026-11-30T14:16:46.920510+00:00",
+    "raw_sha256": "f4ab021d570c0144e1f04c15fa7292607dc7debf63fd3b98a3e3d734a5b686f2"
+  }
+]

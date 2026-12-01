@@ -1,0 +1,13 @@
+{
+  "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+  "file": "tools/sessionhelper/sessionhelper/default_rules.py",
+  "old": "if denied:\n                        raise RulesError(denied[\"reason\"])",
+  "new": "if False and denied:\n                        raise RulesError(denied[\"reason\"])",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "test_default_rules_client.DefaultRulesClientTests.test_known_denial_cannot_be_downgraded_to_offline_cache",
+    "-v"
+  ]
+}

@@ -1,0 +1,6 @@
+test_no_cache_and_unsupported_peer_block (test_default_rules_client.DefaultRulesClientTests.test_no_cache_and_unsupported_peer_block) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.092s
+
+OK

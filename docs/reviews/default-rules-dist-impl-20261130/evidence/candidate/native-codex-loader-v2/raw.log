@@ -1,0 +1,6 @@
+{"native_structural_readings": {"baseline": {"body_bytes": 40849, "builtin_hashes": [], "instruction_chunks": [], "instruction_kind": "list", "markers": {"platform": false, "private_append": false, "private_developer": true, "private_global": true, "private_project": true, "provider_context": false}, "phase": "baseline", "request_keys": ["client_metadata", "include", "input", "model", "parallel_tool_calls", "prompt_cache_key", "reasoning", "store", "stream", "tool_choice", "tools"]}, "candidate": {"body_bytes": 40998, "builtin_hashes": [], "instruction_chunks": [], "instruction_kind": "list", "markers": {"platform": true, "private_append": false, "private_developer": true, "private_global": true, "private_project": true, "provider_context": true}, "phase": "candidate", "request_keys": ["client_metadata", "include", "input", "model", "parallel_tool_calls", "prompt_cache_key", "reasoning", "store", "stream", "tool_choice", "tools"]}}}
+Traceback (most recent call last):
+  File "/tmp/default-rules-native-loader-proof.py", line 116, in <module>
+    assert baseline.get('builtin_hashes'),'native baseline must contain built-in system instructions'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: native baseline must contain built-in system instructions

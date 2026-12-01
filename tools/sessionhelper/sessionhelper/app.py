@@ -82,6 +82,10 @@ class _ForgetConnectionIdentity:
         return self
 
     async def __aexit__(self, *exc):
+        rules=getattr(self.owner,"default_rules",None)
+        if rules is not None:
+            code=getattr(getattr(exc[1],"rcvd",None),"code",None) if len(exc)>1 else None
+            rules.disconnect("auth_failed" if code in (1008,4001,4401,4403) else "unavailable")
         self.owner._connection_agent_id = ""
         adapter = getattr(self.owner, "adapter", None)
         if hasattr(adapter, "control_agent_id"):
@@ -327,6 +331,17 @@ class SessionHelper(SubAgentConnection):
         if not env_get("SH_UPDATE_LAUNCHER", ""):
             self.provisioner.rollback_stale_update_if_needed(cfg.provision_rollback_timeout)
         self.adapter = self._build_adapter()
+        self.default_rules=None
+        if getattr(cfg,"default_rules_enabled",False):
+            from urllib.parse import urlsplit
+            from .default_rules import RulesCache,canonical
+            from .default_rules_client import RulesClient
+            from .default_rules_native import NativeRulesGuard
+            origin=urlsplit(cfg.ws_base)
+            identity=canonical(dict(origin=origin.scheme+"://"+origin.netloc,seat=guide_identity,project=cfg.default_rules_project)).decode("ascii")
+            self.default_rules=RulesClient(RulesCache(os.path.join(cfg.state_dir,"default-rules"),identity),cfg.default_rules_project)
+            self.default_rules_guard=NativeRulesGuard(self.default_rules,cfg)
+            self.default_rules_guard.attach_adapter(self.adapter)
         if self.cfg.mode == 'driver' and hasattr(self.adapter, 'on_busy_wait'):
             self.adapter.on_busy_wait = self._queue_driver_busy_ack
         self.sub_agents = None
@@ -377,7 +392,11 @@ class SessionHelper(SubAgentConnection):
         return EchoAdapter(self.cfg, self.book)
 
     async def run_forever(self) -> None:
+        rules=getattr(self,"default_rules",None)
+        if rules is not None:rules.bind_loop()
         if self.cfg.producer or not self.cfg.mcp_ipc_sock:
+            if rules is not None:
+                return await supervise_connection_loops([self._reconnect_forever(),self.rules_native_startup_loop()])
             return await self._reconnect_forever()
         from .outbound_recovery import OutboundRecovery
         self.outbound_recovery = await asyncio.to_thread(
@@ -394,10 +413,29 @@ class SessionHelper(SubAgentConnection):
             # transport reconnect or changing the old upload startup contract.
             await asyncio.Event().wait()
         try:
-            await supervise_connection_loops([self._reconnect_forever(), ipc_lifetime(), self.outbound_recovery.run()])
+            loops=[self._reconnect_forever(), ipc_lifetime(), self.outbound_recovery.run()]
+            if rules is not None:loops.append(self.rules_native_startup_loop())
+            await supervise_connection_loops(loops)
         finally:
             self._persistent_ipc = False
             self.outbound_recovery.release_writer_lock()
+
+    async def rules_native_startup_loop(self) -> None:
+        # One owner for the optional startup attempt. This loop must remain
+        # alive after success or refusal; returning would cancel the transport.
+        from .default_rules import RulesError
+        rules=self.default_rules;revision=0;attempted=False;started=False
+        while True:
+            revision,outcome=await rules.wait_transport(revision)
+            if started or (attempted and outcome!="online"):continue
+            if attempted and rules.reason=="adapter_unsupported":continue
+            attempted=True
+            try:
+                result=await asyncio.to_thread(self.adapter.start)
+                if result is False:raise RulesError(rules.reason or "adapter_unsupported")
+                started=True
+            except RulesError as exc:rules.block(exc.code)
+            except Exception:rules.block("adapter_unsupported")
 
     async def _reconnect_forever(self) -> None:
         try:
@@ -419,17 +457,26 @@ class SessionHelper(SubAgentConnection):
                     if self.cfg.producer:
                         return
                 except websockets.InvalidStatus as exc:
+                    rules=getattr(self,"default_rules",None)
+                    if rules is not None:
+                        status=exc.response.status_code
+                        rules.transport_failure("rate_limited" if status == 429 else "auth_failed" if status in (401,403) else "unavailable" if status in (502,503,504) else "adapter_unsupported")
                     if self.enroll_credential is not None:
                         # raises for revoked / invalid / already_connected: those must end the loop, not retry
                         enroll.on_handshake_failure(self.enroll_state_dir, exc.response.status_code, exc.response.body, self._enroll_say)
                     print(f"[sessionHelper] error: {exc}; reconnect in {delay:.1f}s", flush=True)
                 except websockets.ConnectionClosedError as exc:
+                    rules=getattr(self,"default_rules",None)
+                    if rules is not None:
+                        rules.transport_failure("auth_failed" if exc.rcvd is not None and exc.rcvd.code in (1008,4001,4401,4403) else "unavailable")
                     if self.enroll_credential is not None and exc.rcvd is not None:
                         enroll.on_ws_closed(self.enroll_state_dir, exc.rcvd.code, exc.rcvd.reason, self._enroll_say)
                     if "replaced" in str(exc).lower():
                         delay = max(delay, 10.0)
                     print(f"[sessionHelper] ws closed: {exc}; reconnect in {delay:.1f}s", flush=True)
                 except Exception as exc:
+                    rules=getattr(self,"default_rules",None)
+                    if rules is not None:rules.transport_failure("unavailable" if isinstance(exc,(OSError,TimeoutError)) else "adapter_unsupported")
                     print(f"[sessionHelper] error: {exc}; reconnect in {delay:.1f}s", flush=True)
                 await asyncio.sleep(delay)
                 delay = min(self.cfg.reconnect_max, max(self.cfg.reconnect_min, delay * 2))
@@ -881,6 +928,9 @@ class SessionHelper(SubAgentConnection):
         self._connection_delivery_ack_source = ""
         self._connection_queue_full_ack = False
         ws_url, headers = self._connection()
+        if getattr(self,"default_rules",None) is not None:
+            from .default_rules_client import HEADER,SCHEMA
+            headers[HEADER]=SCHEMA
         print(f"[sessionHelper] connect {ws_url} mode={self.cfg.mode}", flush=True)
         # 代理(SH_PROXY):off/none/direct=强制直连(另清掉HTTPS_PROXY等环境变量);URL=用该代理;空=也直连——以 proxy=None 传给 websockets.connect,15.0 起 None 即不用代理、不读 HTTPS_PROXY(proxy 参数 15.0 才有,故依赖须 websockets>=15)
         import os as _os
@@ -938,6 +988,13 @@ class SessionHelper(SubAgentConnection):
                 if re.fullmatch(r"workpulse#[A-Za-z0-9_.-]{1,128}", update_source):
                     self.provisioner.trusted_update_source = update_source
             self._connection_started_at = time.monotonic()
+            if getattr(self,"default_rules",None) is not None:
+                rules_source=response_headers.get("X-DW-Default-Rules-Source","")
+                actual_addr=self.book.self_addr
+                if re.fullmatch(r"workpulse#[A-Za-z0-9_.-]{1,128}",rules_source):
+                    actual_addr=self.book.session_name+"#"+rules_source.split("#",1)[1]
+                else:rules_source=""
+                self.default_rules.connect(ws,rules_source,actual_addr)
             if not env_get("SH_UPDATE_LAUNCHER", ""):
                 self.provisioner.confirm_update_connected()
             # M2 protocol admission. This raises the bar above one-shot clients
@@ -981,6 +1038,7 @@ class SessionHelper(SubAgentConnection):
                         self.control_result_loop(ws) if hasattr(getattr(self, "adapter", None), "next_control_result") else asyncio.Event().wait(),
                         self.agent_disk_metrics_loop(ws),
                         self.inbox_progress_loop(ws),
+                        self.default_rules.monitor() if getattr(self,"default_rules",None) is not None else asyncio.Event().wait(),
                         update_status_loop(self, ws),
                         self.outbox_loop(ws),
                         self.mirror_loop(ws),
@@ -1021,6 +1079,11 @@ class SessionHelper(SubAgentConnection):
             try:
                 env = json.loads(raw)
             except Exception:
+                continue
+            meta=env.get("meta") if isinstance(env,dict) else None
+            kind=meta.get("type","") if isinstance(meta,dict) else ""
+            if isinstance(kind,str) and kind.startswith("rules_"):
+                if getattr(self,"default_rules",None) is not None:self.default_rules.receive(ws,env,raw)
                 continue
             if (env.get('meta') or {}).get('type') in ('sub_agent_capabilities', 'sub_agent_tree_ack'):
                 if getattr(self, 'sub_agents', None) is not None:
@@ -2203,7 +2266,7 @@ class SessionHelper(SubAgentConnection):
             if not self.cfg.collect and (not self.mirror.enabled or not self.mirror.to):
                 continue
             event = None
-            if hasattr(self.adapter, "start"):
+            if hasattr(self.adapter, "start") and getattr(self,"default_rules",None) is None:
                 await asyncio.to_thread(self.adapter.start)
             if hasattr(self.adapter, "next_mirror_event"):
                 event = await asyncio.to_thread(self.adapter.next_mirror_event, 0.5)
@@ -2244,7 +2307,7 @@ class SessionHelper(SubAgentConnection):
         if self.cfg.mode not in ("cli", "driver") or not hasattr(self.adapter, "next_terminal_chunk"):
             await asyncio.Future()
         start_task = None
-        if hasattr(self.adapter, "start"):
+        if hasattr(self.adapter, "start") and getattr(self,"default_rules",None) is None:
             # Keep startup output visible while observing this connection's task.
             start_task = asyncio.create_task(asyncio.to_thread(self.adapter.start))
         try:

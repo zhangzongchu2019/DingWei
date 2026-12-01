@@ -1,0 +1,4 @@
+=== RUN   TestReportValidationCannotOverrunObservationCapacity
+--- PASS: TestReportValidationCannotOverrunObservationCapacity (3.95s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/defaultrules	3.958s

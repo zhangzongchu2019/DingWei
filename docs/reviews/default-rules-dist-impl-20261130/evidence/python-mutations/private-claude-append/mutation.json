@@ -1,0 +1,11 @@
+{
+  "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+  "file": "tools/sessionhelper/sessionhelper/default_rules_native.py",
+  "old": "combined=defaults+(\"\\n\\n\u5e2d\u4f4d\u539f\u6709\u8ffd\u52a0\u6307\u4ee4\uff08\u4fdd\u7559\uff09\uff1a\\n\"+private[0] if private else \"\")",
+  "new": "combined=defaults",
+  "command": [
+    "python3",
+    "/tmp/default-rules-native-loader-proof.py",
+    "claude"
+  ]
+}

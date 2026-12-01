@@ -1,0 +1,6 @@
+=== RUN   TestPGImmutableActivationCASRollbackAndPinnedRead
+    store_test.go:100: immutable release was rewritten
+--- FAIL: TestPGImmutableActivationCASRollbackAndPinnedRead (4.57s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/defaultrules	4.576s
+FAIL

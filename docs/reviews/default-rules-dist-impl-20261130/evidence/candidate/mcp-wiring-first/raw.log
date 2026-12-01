@@ -1,0 +1,22 @@
+2026/11/30 10:02:35 WARN MCP Feishu authorization callback failed reason_code=authorization_expired_or_used attempt_prefix=7V0fOF3t target_category=unverified utc=2026-11-06T09:00:00Z
+2026/11/30 10:02:35 WARN MCP Feishu authorization callback failed reason_code=authorization_expired_or_used attempt_prefix=0WIb-hjs target_category=unverified utc=2026-11-06T09:00:00Z
+2026/11/30 10:02:35 WARN MCP Feishu authorization callback failed reason_code=other attempt_prefix=VejE0uD9 target_category=unverified utc=2026-11-06T09:00:00Z
+2026/11/30 10:02:35 WARN MCP Feishu authorization callback failed reason_code=other attempt_prefix=9nXi4KdV target_category=unverified utc=2026-11-06T09:00:00Z
+2026/11/30 10:02:35 WARN MCP Feishu authorization callback failed reason_code=authorization_expired_or_used attempt_prefix=unknown target_category=unverified utc=2026-11-06T09:10:00Z
+2026/11/30 10:02:36 WARN MCP Feishu authorization callback failed reason_code=authorization_expired_or_used attempt_prefix=unknown target_category=unverified utc=2026-11-06T09:00:00Z
+2026/11/30 10:02:36 WARN MCP Feishu authorization callback failed reason_code=other attempt_prefix=unknown target_category=unverified utc=2026-11-06T09:00:00Z
+2026/11/30 10:02:36 WARN MCP Feishu authorization callback failed reason_code=authorization_expired_or_used attempt_prefix=unknown target_category=unverified utc=2026-11-06T09:00:00Z
+2026/11/30 10:02:36 WARN MCP Feishu authorization callback failed reason_code=authorization_expired_or_used attempt_prefix=unknown target_category=unverified utc=2026-11-06T09:00:00Z
+2026/11/30 10:02:36 WARN MCP Feishu authorization callback failed reason_code=authorization_expired_or_used attempt_prefix=unknown target_category=unverified utc=2026-11-06T09:00:00Z
+2026/11/30 10:02:36 WARN MCP Feishu authorization callback failed reason_code=authorization_expired_or_used attempt_prefix=unknown target_category=unverified utc=2026-11-06T09:00:00Z
+2026/11/30 10:02:36 WARN MCP Feishu authorization callback failed reason_code=authorization_expired_or_used attempt_prefix=unknown target_category=unverified utc=2026-11-06T09:00:00Z
+2026/11/30 10:02:36 WARN MCP Feishu authorization callback failed reason_code=authorization_expired_or_used attempt_prefix=unknown target_category=unverified utc=2026-11-06T09:00:00Z
+--- FAIL: TestApplicationErrorsAvoidMCPReservedRange (0.00s)
+    gateway_test.go:595: application error uses reserved MCP code -32602
+2026/11/30 10:03:23 WARN MCP Feishu authorization callback failed reason_code=other attempt_prefix=KZyqsnvT target_category=unverified utc=2026-11-06T09:00:00Z
+2026/11/30 10:03:24 WARN MCP Feishu authorization callback failed reason_code=authorization_expired_or_used attempt_prefix=unknown target_category=unverified utc=2026-11-06T09:00:00Z
+2026/11/30 10:03:24 WARN MCP Feishu authorization callback failed reason_code=other attempt_prefix=unknown target_category=unverified utc=2026-11-06T09:00:00Z
+2026/11/30 10:03:24 WARN MCP Feishu authorization callback failed reason_code=authorization_expired_or_used attempt_prefix=unknown target_category=unverified utc=2026-11-06T09:00:00Z
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/mcpgw	161.783s
+FAIL

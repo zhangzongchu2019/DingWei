@@ -1,0 +1,13 @@
+{
+  "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+  "file": "tools/sessionhelper/sessionhelper/default_rules_client.py",
+  "old": "if headers.get(HEADER)!=SCHEMA or not self.source:raise RulesError(\"adapter_unsupported\")",
+  "new": "if False and (headers.get(HEADER)!=SCHEMA or not self.source):raise RulesError(\"adapter_unsupported\")",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "test_default_rules_client.DefaultRulesClientTests.test_no_cache_and_unsupported_peer_block",
+    "-v"
+  ]
+}

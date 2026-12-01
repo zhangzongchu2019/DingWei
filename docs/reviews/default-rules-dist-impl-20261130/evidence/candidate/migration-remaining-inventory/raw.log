@@ -1,0 +1,16 @@
+=== RUN   TestMigrate_DomainScopingOnRealLedger
+=== RUN   TestMigrate_DomainScopingOnRealLedger/Hub_侧只施加_Hub_域
+=== RUN   TestMigrate_DomainScopingOnRealLedger/fanout_侧只施加_fanout_域
+=== RUN   TestMigrate_DomainScopingOnRealLedger/既有_Hub_升级应用全部后续_Hub_迁移
+=== RUN   TestMigrate_DomainScopingOnRealLedger/fanout_库上跑_Hub_侧_Migrate_⇒_拒绝且不动库
+=== RUN   TestMigrate_DomainScopingOnRealLedger/Hub_库上跑_fanout_侧_Migrate_⇒_拒绝且不动库
+--- PASS: TestMigrate_DomainScopingOnRealLedger (4.53s)
+    --- PASS: TestMigrate_DomainScopingOnRealLedger/Hub_侧只施加_Hub_域 (0.16s)
+    --- PASS: TestMigrate_DomainScopingOnRealLedger/fanout_侧只施加_fanout_域 (0.02s)
+    --- PASS: TestMigrate_DomainScopingOnRealLedger/既有_Hub_升级应用全部后续_Hub_迁移 (0.16s)
+    --- PASS: TestMigrate_DomainScopingOnRealLedger/fanout_库上跑_Hub_侧_Migrate_⇒_拒绝且不动库 (0.02s)
+    --- PASS: TestMigrate_DomainScopingOnRealLedger/Hub_库上跑_fanout_侧_Migrate_⇒_拒绝且不动库 (0.24s)
+=== RUN   TestMigrate_ConcurrentRunnersAllSucceed
+--- PASS: TestMigrate_ConcurrentRunnersAllSucceed (3.66s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/store/migrate	8.189s

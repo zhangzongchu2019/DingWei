@@ -1,0 +1,16 @@
+{
+  "command": [
+    "bash",
+    "scripts/run-build-tests.sh"
+  ],
+  "phase": "candidate",
+  "label": "build-final",
+  "uid": 1001,
+  "start": "2026-11-29T03:17:48.222626+00:00",
+  "source": "814bf5fcd25d4554fb18c69a53ea8ebb43bbc515",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; PG strict; existing userspace WebKit26.6+GIO wrapper, no system install",
+  "short_tmpdir": "/tmp/r68.x_rgbomb",
+  "status_before": ""
+}

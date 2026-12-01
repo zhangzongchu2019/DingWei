@@ -1,0 +1,6 @@
+=== RUN   TestResolverOverlayConflictExplicitProjectAndExactComposite
+    resolver_test.go:96: multiple overlays arbitrarily selected <nil>
+--- FAIL: TestResolverOverlayConflictExplicitProjectAndExactComposite (4.23s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/defaultrules	4.232s
+FAIL

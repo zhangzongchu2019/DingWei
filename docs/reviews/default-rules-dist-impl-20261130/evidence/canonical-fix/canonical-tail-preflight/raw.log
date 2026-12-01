@@ -1,0 +1,426 @@
+TAIL_TEST deploy/image/supervisord/test_verify_supervisor_template.py
+----------------------------------------------------------------------
+Ran 15 tests in 0.900s
+
+OK
+TAIL_TEST deploy/ops/hosted-image/test_start.py
+----------------------------------------------------------------------
+Ran 20 tests in 1.229s
+
+OK
+TAIL_TEST deploy/ops/hosted-image/test_build_definition.py
+hosted-start: invalid or missing HELPER_UPDATE_STATE
+hosted-start: invalid or missing HELPER_UPDATE_STATE
+hosted-start: invalid or missing HELPER_UPDATE_STATE
+hosted-start: invalid or missing HELPER_UPDATE_STATE
+hosted-start: invalid or missing HELPER_UPDATE_STATE
+hosted-start: invalid or missing HELPER_UPDATE_STATE
+hosted-start: invalid or missing HELPER_UPDATE_STATE
+hosted-start: invalid or missing HELPER_UPDATE_STATE
+hosted-start: invalid or missing HELPER_UPDATE_STATE
+hosted-start: invalid or missing HELPER_UPDATE_STATE
+----------------------------------------------------------------------
+Ran 18 tests in 0.363s
+
+OK
+TAIL_TEST deploy/ops/hosted-claude-image/test_claude_start.py
+hosted-claude-start: invalid or missing SH_CRED_FILE
+hosted-claude-start: invalid or missing SH_CLI
+hosted-start: invalid or missing HELPER_UPDATE_STATE
+----------------------------------------------------------------------
+Ran 34 tests in 9.456s
+
+OK
+TAIL_TEST deploy/test_build_entrypoints.py
+----------------------------------------------------------------------
+Ran 17 tests in 1.120s
+
+OK
+TAIL_TEST deploy/test_file_service_deploy.py
+----------------------------------------------------------------------
+Ran 10 tests in 0.003s
+
+OK
+TAIL_TEST deploy/test_generate_console_seed.py
+/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/deploy/test_generate_console_seed.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/drd.hkeuzgan/tmpr_15suoe/seed.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(self.out))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/deploy/test_generate_console_seed.py:116: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/drd.hkeuzgan/tmpfbkqk2zj/seed.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(self.out))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/deploy/test_generate_console_seed.py:64: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/drd.hkeuzgan/tmpv2_bbgnj/seed.json' mode='r' encoding='UTF-8'>
+  data = json.load(open(self.out))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/deploy/test_generate_console_seed.py:72: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/drd.hkeuzgan/tmpylzixrbk/seed.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(self.out))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/deploy/test_generate_console_seed.py:64: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/drd.hkeuzgan/tmpylzixrbk/seed.json' mode='r' encoding='UTF-8'>
+  data = json.load(open(self.out))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/deploy/test_generate_console_seed.py:100: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/drd.hkeuzgan/tmp9e6l3v44/seed.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(self.out))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/deploy/test_generate_console_seed.py:161: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/drd.hkeuzgan/tmpj5e9opx2/seed.json' mode='r' encoding='UTF-8'>
+  d = json.load(open(self.out))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+----------------------------------------------------------------------
+Ran 14 tests in 0.737s
+
+OK
+TAIL_TEST deploy/test_invariants_alert_route.py
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+TAIL_TEST deploy/test_invariants_expected_hashes.py
+----------------------------------------------------------------------
+Ran 6 tests in 0.027s
+
+OK
+TAIL_TEST deploy/test_preview_console.py
+/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/deploy/test_preview_console.py:78: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/internal/store/console_auth.go' mode='r' encoding='utf-8'>
+  go = open(PROD_GO, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/deploy/test_preview_console.py:83: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/deploy/preview_console_for_principal.py' mode='r' encoding='utf-8'>
+  tool = open(TOOL, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+----------------------------------------------------------------------
+Ran 9 tests in 0.476s
+
+OK
+TAIL_TEST deploy/test_validate_console_seed.py
+----------------------------------------------------------------------
+Ran 11 tests in 0.325s
+
+OK
+TAIL_TEST view-service/test_check_public_view_deploy.py
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+TAIL_TEST view-service/test_md_render_core.py
+----------------------------------------------------------------------
+Ran 12 tests in 0.386s
+
+OK
+TAIL_TEST view-service/test_provenance_flag_injection.py
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/view-service/view-state.json", "request_path": ""}
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/view-service/view-state.json", "request_path": ""}
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/view-service/view-state.json", "request_path": ""}
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/view-service/view-state.json", "request_path": ""}
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/view-service/view-state.json", "request_path": ""}
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/view-service/view-state.json", "request_path": ""}
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/view-service/view-state.json", "request_path": ""}
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/view-service/view-state.json", "request_path": ""}
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/drd.hkeuzgan/tmpoyqhukgz/view-state.json", "request_path": ""}
+----------------------------------------------------------------------
+Ran 11 tests in 0.594s
+
+OK
+TAIL_TEST view-service/test_renderer_iter2.py
+----------------------------------------------------------------------
+Ran 7 tests in 0.018s
+
+OK
+TAIL_TEST view-service/test_view_page_store.py
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/view-service/view-state.json", "request_path": ""}
+----------------------------------------------------------------------
+Ran 13 tests in 2.066s
+
+OK
+TAIL_TEST view-service/test_view_service.py
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/view-service/view-state.json", "request_path": ""}
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/nonexistent/tasks-xyz.json", "request_path": ""}
+----------------------------------------------------------------------
+Ran 47 tests in 0.047s
+
+OK
+TAIL_TEST view-service/test_view_error_logging.py
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/view-service/view-state.json", "request_path": ""}
+----------------------------------------------------------------------
+Ran 2 tests in 0.503s
+
+OK
+TAIL_TEST view-service/test_health_auth.py
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/view-service/view-state.json", "request_path": ""}
+{"event": "view_error", "exception": "HTTPServerError", "target_path": "", "request_path": "/internal/health/auth", "status": 503}
+{"event": "view_error", "exception": "HTTPServerError", "target_path": "", "request_path": "/internal/health/auth", "status": 503}
+{"event": "view_error", "exception": "HTTPServerError", "target_path": "", "request_path": "/internal/health/auth", "status": 503}
+{"event": "view_error", "exception": "HTTPServerError", "target_path": "", "request_path": "/internal/health/auth", "status": 503}
+{"event": "view_error", "exception": "HTTPServerError", "target_path": "", "request_path": "/internal/health/auth", "status": 503}
+{"event": "view_error", "exception": "HTTPServerError", "target_path": "", "request_path": "/internal/health/auth", "status": 503}
+----------------------------------------------------------------------
+Ran 16 tests in 8.066s
+
+OK
+TAIL_TEST view-service/test_agent_disk_resource.py
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/view-service/view-state.json", "request_path": ""}
+----------------------------------------------------------------------
+Ran 9 tests in 0.529s
+
+OK
+TAIL_TEST view-service/test_inbox_lag_resource.py
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/view-service/view-state.json", "request_path": ""}
+----------------------------------------------------------------------
+Ran 8 tests in 0.443s
+
+OK
+TAIL_TEST view-service/test_view_refresh.py
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/view-service/view-state.json", "request_path": ""}
+----------------------------------------------------------------------
+Ran 5 tests in 0.310s
+
+OK
+TAIL_TEST view-service/test_mux_projection.py
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/view-service/view-state.json", "request_path": ""}
+----------------------------------------------------------------------
+Ran 6 tests in 0.409s
+
+OK
+TAIL_TEST view-service/test_mux_projection_failure.py
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/view-service/view-state.json", "request_path": ""}
+{"event": "view_error", "exception": "HTTPServerError", "target_path": "", "request_path": "/status", "status": 503}
+----------------------------------------------------------------------
+Ran 3 tests in 1.652s
+
+OK
+TAIL_TEST view-service/test_cost_paused.py
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/view-service/view-state.json", "request_path": ""}
+ENTRYPOINT_BOUNDARY {"entry": "unsafe", "actual_rc": 1, "costdir_unchanged": false, "module_cache_in_costdir": true}
+ENTRYPOINT_BOUNDARY {"entry": "flag", "actual_rc": 0, "costdir_unchanged": true, "module_cache_in_costdir": false}
+ENTRYPOINT_BOUNDARY {"entry": "environment", "actual_rc": 0, "costdir_unchanged": true, "module_cache_in_costdir": false}
+ENTRYPOINT_BOUNDARY {"entry": "outside", "actual_rc": 0, "costdir_unchanged": true, "module_cache_in_costdir": false}
+{"event": "view_error", "exception": "HTTPServerError", "target_path": "", "request_path": "/", "status": 503}
+----------------------------------------------------------------------
+Ran 9 tests in 7.179s
+
+OK
+TAIL_TEST view-service/test_mux_cost_seed.py
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/view-service/view-state.json", "request_path": ""}
+----------------------------------------------------------------------
+Ran 9 tests in 0.691s
+
+OK
+TAIL_TEST view-service/test_view_unlock_v2_integration.py
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/wt-coder-default-rules-dist-canonical-fix-20261130/view-service/view-state.json", "request_path": ""}
+----------------------------------------------------------------------
+Ran 1 test in 1.106s
+
+OK
+TAIL_TEST deploy/test-view-service-release.sh
+PACKAGED commit=7de5bdf3fa9f0619f0cef4c59bd6e41e04a1292c files=3 output=/tmp/drd.hkeuzgan/tmp.E7uFeOZdd9/pkg
+VERIFIED files=3 expected_commit=7de5bdf3fa9f0619f0cef4c59bd6e41e04a1292c
+PACKAGED commit=3f294924fddaf34d3db962623f6d66137a6f3e12 files=3 output=/tmp/drd.hkeuzgan/tmp.E7uFeOZdd9/old
+PACKAGED commit=7de5bdf3fa9f0619f0cef4c59bd6e41e04a1292c files=3 output=/tmp/drd.hkeuzgan/tmp.E7uFeOZdd9/install-pkg
+PACKAGED commit=33050a4538756187937b0c085dea165e3837ff51 files=3 output=/tmp/drd.hkeuzgan/tmp.E7uFeOZdd9/static-pkg
+PACKAGED commit=5ec16227724c6e4bab5baf43e4b84a3247d84a87 files=3 output=/tmp/drd.hkeuzgan/tmp.E7uFeOZdd9/two-pkg
+PACKAGED commit=6f2292dfcd997432315ed3bb0114fff03dc5b37c files=3 output=/tmp/drd.hkeuzgan/tmp.E7uFeOZdd9/all-pkg
+PACKAGED commit=bff5056c3388ba373d180d690d687228ed140d8a files=3 output=/tmp/drd.hkeuzgan/tmp.E7uFeOZdd9/fail-pkg
+PACKAGED commit=71a8efefaa44d86e624775c4d57e56ced9592875 files=3 output=/tmp/drd.hkeuzgan/tmp.E7uFeOZdd9/unhealthy-pkg
+PASS view-service release core
+TAIL_TEST scripts/test-desktop-hub-roundtrip.sh
+=== RUN   TestDeviceClaimAcrossActualClientAndHub
+=== RUN   TestDeviceClaimAcrossActualClientAndHub/new
+2026/11/30 14:22:49 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 14:22:49 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 14:22:49 session handshake timing key_id=u_newperson session=desktop total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 14:22:49 session capability file_upload_v1=true key_id=u_newperson session=desktop conn_seq=1
+2026/11/30 14:22:49 session delivery lease release decision=requeue key_id=u_newperson session=desktop conn_seq=1 reason=session_reconnected released=0
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":990,"queue_peak_items":1,"reader_age_ms":1,"reader_frame_bytes":468,"reader_frame_type":"text","reason":"peer_normal","session":"desktop","utc":"2026-11-30T14:22:49.575554732Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":10,"write_budget_ms":20000,"write_bytes":519}
+2026/11/30 14:22:49 session delivery lease release decision=requeue key_id=u_newperson session=desktop conn_seq=1 reason=session_disconnected released=0
+    claim_client_integration_test.go:343: actual claim HTTP/client + trusted synthetic ingress + private save/ACK + dedicated helper WS: PASS; backend=memory, no real Feishu
+=== RUN   TestDeviceClaimAcrossActualClientAndHub/reuse
+2026/11/30 14:22:49 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 14:22:49 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 14:22:50 session handshake timing key_id=u_existing session=desktop total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 14:22:50 session capability file_upload_v1=true key_id=u_existing session=desktop conn_seq=1
+2026/11/30 14:22:50 session delivery lease release decision=requeue key_id=u_existing session=desktop conn_seq=1 reason=session_reconnected released=0
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":990,"queue_peak_items":1,"reader_age_ms":8,"reader_frame_bytes":468,"reader_frame_type":"text","reason":"peer_normal","session":"desktop","utc":"2026-11-30T14:22:50.036777798Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":11,"write_budget_ms":20000,"write_bytes":516}
+2026/11/30 14:22:50 session delivery lease release decision=requeue key_id=u_existing session=desktop conn_seq=1 reason=session_disconnected released=0
+    claim_client_integration_test.go:343: actual claim HTTP/client + trusted synthetic ingress + private save/ACK + dedicated helper WS: PASS; backend=memory, no real Feishu
+=== RUN   TestDeviceClaimAcrossActualClientAndHub/lost_ack
+2026/11/30 14:22:50 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 14:22:50 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 14:22:50 session handshake timing key_id=u_newperson session=desktop total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 14:22:50 session capability file_upload_v1=true key_id=u_newperson session=desktop conn_seq=1
+2026/11/30 14:22:50 session delivery lease release decision=requeue key_id=u_newperson session=desktop conn_seq=1 reason=session_reconnected released=0
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":990,"queue_peak_items":1,"reader_age_ms":8,"reader_frame_bytes":468,"reader_frame_type":"text","reason":"peer_normal","session":"desktop","utc":"2026-11-30T14:22:50.618737177Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":10,"write_budget_ms":20000,"write_bytes":519}
+2026/11/30 14:22:50 session delivery lease release decision=requeue key_id=u_newperson session=desktop conn_seq=1 reason=session_disconnected released=0
+    claim_client_integration_test.go:343: actual claim HTTP/client + trusted synthetic ingress + private save/ACK + dedicated helper WS: PASS; backend=memory, no real Feishu
+=== RUN   TestDeviceClaimAcrossActualClientAndHub/takeover
+2026/11/30 14:22:50 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 14:22:50 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+    claim_client_integration_test.go:343: actual claim HTTP/client + trusted synthetic ingress + private save/ACK + dedicated helper WS: PASS; backend=memory, no real Feishu
+=== RUN   TestDeviceClaimAcrossActualClientAndHub/cancel_then_new
+2026/11/30 14:22:51 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 14:22:51 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 14:22:51 session handshake timing key_id=u_newperson session=desktop total=2ms register=1ms accept=0s conn_seq=1ms onboard=0s register_lock=0s
+2026/11/30 14:22:51 session capability file_upload_v1=true key_id=u_newperson session=desktop conn_seq=1
+2026/11/30 14:22:51 session delivery lease release decision=requeue key_id=u_newperson session=desktop conn_seq=1 reason=session_reconnected released=0
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":990,"queue_peak_items":1,"reader_age_ms":7,"reader_frame_bytes":468,"reader_frame_type":"text","reason":"peer_normal","session":"desktop","utc":"2026-11-30T14:22:51.436843772Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":9,"write_budget_ms":20000,"write_bytes":519}
+2026/11/30 14:22:51 session delivery lease release decision=requeue key_id=u_newperson session=desktop conn_seq=1 reason=session_disconnected released=0
+    claim_client_integration_test.go:343: actual claim HTTP/client + trusted synthetic ingress + private save/ACK + dedicated helper WS: PASS; backend=memory, no real Feishu
+--- PASS: TestDeviceClaimAcrossActualClientAndHub (2.39s)
+    --- PASS: TestDeviceClaimAcrossActualClientAndHub/new (0.53s)
+    --- PASS: TestDeviceClaimAcrossActualClientAndHub/reuse (0.46s)
+    --- PASS: TestDeviceClaimAcrossActualClientAndHub/lost_ack (0.58s)
+    --- PASS: TestDeviceClaimAcrossActualClientAndHub/takeover (0.35s)
+    --- PASS: TestDeviceClaimAcrossActualClientAndHub/cancel_then_new (0.47s)
+=== RUN   TestDeviceClaimAcrossActualClientAndPostgres
+=== RUN   TestDeviceClaimAcrossActualClientAndPostgres/new
+2026/11/30 14:22:51 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 14:22:51 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+    claim_client_integration_test.go:72: isolated PostgreSQL server_version_num=180003
+2026/11/30 14:22:55 session handshake timing key_id=u_newperson session=desktop total=2ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 14:22:55 session capability file_upload_v1=true key_id=u_newperson session=desktop conn_seq=1
+2026/11/30 14:22:55 session delivery lease release decision=requeue key_id=u_newperson session=desktop conn_seq=1 reason=session_reconnected released=0
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":1458,"queue_peak_items":2,"reader_age_ms":10,"reader_frame_bytes":468,"reader_frame_type":"text","reason":"peer_normal","session":"desktop","utc":"2026-11-30T14:22:55.095928944Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":5,"write_budget_ms":20000,"write_bytes":519}
+2026/11/30 14:22:55 session delivery lease release decision=requeue key_id=u_newperson session=desktop conn_seq=1 reason=session_disconnected released=0
+    claim_client_integration_test.go:343: actual claim HTTP/client + trusted synthetic ingress + private save/ACK + dedicated helper WS: PASS; backend=postgres, no real Feishu
+=== RUN   TestDeviceClaimAcrossActualClientAndPostgres/reuse
+2026/11/30 14:22:56 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 14:22:56 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+    claim_client_integration_test.go:72: isolated PostgreSQL server_version_num=180003
+2026/11/30 14:22:59 session handshake timing key_id=u_existing session=desktop total=2ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 14:22:59 session capability file_upload_v1=true key_id=u_existing session=desktop conn_seq=1
+2026/11/30 14:22:59 session delivery lease release decision=requeue key_id=u_existing session=desktop conn_seq=1 reason=session_reconnected released=0
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":1458,"queue_peak_items":2,"reader_age_ms":9,"reader_frame_bytes":468,"reader_frame_type":"text","reason":"peer_normal","session":"desktop","utc":"2026-11-30T14:22:59.795887426Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":4,"write_budget_ms":20000,"write_bytes":516}
+2026/11/30 14:22:59 session delivery lease release decision=requeue key_id=u_existing session=desktop conn_seq=1 reason=session_disconnected released=0
+    claim_client_integration_test.go:343: actual claim HTTP/client + trusted synthetic ingress + private save/ACK + dedicated helper WS: PASS; backend=postgres, no real Feishu
+=== RUN   TestDeviceClaimAcrossActualClientAndPostgres/lost_ack
+2026/11/30 14:23:01 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 14:23:01 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+    claim_client_integration_test.go:72: isolated PostgreSQL server_version_num=180003
+2026/11/30 14:23:04 session handshake timing key_id=u_newperson session=desktop total=2ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 14:23:04 session capability file_upload_v1=true key_id=u_newperson session=desktop conn_seq=1
+2026/11/30 14:23:04 session delivery lease release decision=requeue key_id=u_newperson session=desktop conn_seq=1 reason=session_reconnected released=0
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":1458,"queue_peak_items":2,"reader_age_ms":8,"reader_frame_bytes":468,"reader_frame_type":"text","reason":"peer_normal","session":"desktop","utc":"2026-11-30T14:23:04.035622105Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":4,"write_budget_ms":20000,"write_bytes":519}
+2026/11/30 14:23:04 session delivery lease release decision=requeue key_id=u_newperson session=desktop conn_seq=1 reason=session_disconnected released=0
+    claim_client_integration_test.go:343: actual claim HTTP/client + trusted synthetic ingress + private save/ACK + dedicated helper WS: PASS; backend=postgres, no real Feishu
+=== RUN   TestDeviceClaimAcrossActualClientAndPostgres/takeover
+2026/11/30 14:23:05 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 14:23:05 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+    claim_client_integration_test.go:72: isolated PostgreSQL server_version_num=180003
+    claim_client_integration_test.go:343: actual claim HTTP/client + trusted synthetic ingress + private save/ACK + dedicated helper WS: PASS; backend=postgres, no real Feishu
+=== RUN   TestDeviceClaimAcrossActualClientAndPostgres/cancel_then_new
+2026/11/30 14:23:09 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 14:23:09 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+    claim_client_integration_test.go:72: isolated PostgreSQL server_version_num=180003
+2026/11/30 14:23:12 session handshake timing key_id=u_newperson session=desktop total=2ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 14:23:12 session capability file_upload_v1=true key_id=u_newperson session=desktop conn_seq=1
+2026/11/30 14:23:12 session delivery lease release decision=requeue key_id=u_newperson session=desktop conn_seq=1 reason=session_reconnected released=0
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":1458,"queue_peak_items":2,"reader_age_ms":8,"reader_frame_bytes":468,"reader_frame_type":"text","reason":"peer_normal","session":"desktop","utc":"2026-11-30T14:23:12.460997309Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":4,"write_budget_ms":20000,"write_bytes":519}
+2026/11/30 14:23:12 session delivery lease release decision=requeue key_id=u_newperson session=desktop conn_seq=1 reason=session_disconnected released=0
+    claim_client_integration_test.go:343: actual claim HTTP/client + trusted synthetic ingress + private save/ACK + dedicated helper WS: PASS; backend=postgres, no real Feishu
+--- PASS: TestDeviceClaimAcrossActualClientAndPostgres (22.91s)
+    --- PASS: TestDeviceClaimAcrossActualClientAndPostgres/new (4.91s)
+    --- PASS: TestDeviceClaimAcrossActualClientAndPostgres/reuse (4.72s)
+    --- PASS: TestDeviceClaimAcrossActualClientAndPostgres/lost_ack (4.01s)
+    --- PASS: TestDeviceClaimAcrossActualClientAndPostgres/takeover (4.38s)
+    --- PASS: TestDeviceClaimAcrossActualClientAndPostgres/cancel_then_new (4.90s)
+=== RUN   TestDesktopMCPRoundTripAcrossRealHub
+=== RUN   TestDesktopMCPRoundTripAcrossRealHub/legacy
+2026/11/30 14:23:15 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 14:23:15 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 14:23:15 session name warning key_id=FB-synthetic-only-20261130-444de043 owner= session=peer: 无法确认该 key 绑定成员 owner_key
+2026/11/30 14:23:15 session version warning key_id=FB-synthetic-only-20261130-444de043 owner= session=peer version="" required=0.2.3.49: 未上报版本,要求 0.2.3.49
+2026/11/30 14:23:15 session handshake timing key_id=FB-synthetic-only-20261130-444de043 session=peer total=1ms auth=0s accounts=0s owner=0s register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 14:23:15 session delivery lease release decision=requeue key_id=FB-synthetic-only-20261130-444de043 session=peer conn_seq=1 reason=session_reconnected released=0
+2026/11/30 14:23:15 session name warning key_id=FB-synthetic-only-20261130-444de043 owner= session=desktop: 无法确认该 key 绑定成员 owner_key
+2026/11/30 14:23:15 session handshake timing key_id=FB-synthetic-only-20261130-444de043 session=desktop total=1ms auth=0s accounts=0s owner=0s register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 14:23:15 session capability file_upload_v1=true key_id=FB-synthetic-only-20261130-444de043 session=desktop conn_seq=1
+2026/11/30 14:23:15 session delivery lease release decision=requeue key_id=FB-synthetic-only-20261130-444de043 session=desktop conn_seq=1 reason=session_reconnected released=0
+2026/11/30 14:23:15 session route decision=durable_queued key_id=FB-synthetic-only-20261130-444de043 session=desktop client_present=true conn_seq=1 delivery_id=dw-dlv_725cdae7651e1e936242dd520d05bf55 source_message_id=desktop-question
+2026/11/30 14:23:15 session route decision=durable_queued key_id=FB-synthetic-only-20261130-444de043 session=peer client_present=true conn_seq=1 delivery_id=dw-dlv_9ae3d4ec4e8f3ff139b4f805a15d2bfe source_message_id=c5cd2e841da643db84fd1f174adee97e
+{"conn_seq":1,"event":"session_end","last_worker_type":"delivery_ack","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":251,"queue_peak_items":1,"reader_age_ms":100,"reader_frame_bytes":251,"reader_frame_type":"text","reason":"reader_eof","session":"peer","utc":"2026-11-30T14:23:16.02900584Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":107,"write_budget_ms":20000,"write_bytes":646}
+2026/11/30 14:23:16 session delivery lease release decision=requeue key_id=FB-synthetic-only-20261130-444de043 session=peer conn_seq=1 reason=session_disconnected released=0
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":1069,"queue_peak_items":1,"reader_age_ms":116,"reader_frame_bytes":408,"reader_frame_type":"text","reason":"peer_normal","session":"desktop","utc":"2026-11-30T14:23:16.037302839Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":116,"write_budget_ms":5000,"write_bytes":437}
+2026/11/30 14:23:16 session delivery lease release decision=requeue key_id=FB-synthetic-only-20261130-444de043 session=desktop conn_seq=1 reason=session_disconnected released=0
+    desktop_mcp_roundtrip_test.go:246: real Hub/SQLite + actual helper receive worker + MCP stdio wait/reply: PASS; synthetic identities, no model or desktop UI
+=== RUN   TestDesktopMCPRoundTripAcrossRealHub/enrolled_leader_only
+2026/11/30 14:23:16 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 14:23:16 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 14:23:16 session handshake timing key_id=u_zzc session=peer total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 14:23:16 session delivery lease release decision=requeue key_id=u_zzc session=peer conn_seq=1 reason=session_reconnected released=0
+2026/11/30 14:23:16 session handshake timing key_id=u_zzc session=desktop total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 14:23:16 session capability file_upload_v1=true key_id=u_zzc session=desktop conn_seq=1
+2026/11/30 14:23:16 session delivery lease release decision=requeue key_id=u_zzc session=desktop conn_seq=1 reason=session_reconnected released=0
+2026/11/30 14:23:16 session route decision=durable_queued key_id=u_zzc session=desktop client_present=true conn_seq=1 delivery_id=dw-dlv_f0b6948ef3ca8b8d3747cf8d4452c523 source_message_id=desktop-question
+2026/11/30 14:23:16 session route decision=durable_queued key_id=u_zzc session=peer client_present=true conn_seq=1 delivery_id=dw-dlv_fa5ae400944c733faa0791c2f4eefbdb source_message_id=59ef275f7550451480ca61e974bbc5bd
+{"conn_seq":1,"event":"session_end","last_worker_type":"delivery_ack","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":191,"queue_peak_items":1,"reader_age_ms":100,"reader_frame_bytes":191,"reader_frame_type":"text","reason":"reader_eof","session":"peer","utc":"2026-11-30T14:23:16.759957361Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":106,"write_budget_ms":20000,"write_bytes":556}
+2026/11/30 14:23:16 session delivery lease release decision=requeue key_id=u_zzc session=peer conn_seq=1 reason=session_disconnected released=0
+{"conn_seq":1,"event":"session_end","last_worker_type":"delivery_ack","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":1000,"queue_peak_items":2,"reader_age_ms":116,"reader_frame_bytes":288,"reader_frame_type":"text","reason":"peer_normal","session":"desktop","utc":"2026-11-30T14:23:16.769435945Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":116,"write_budget_ms":5000,"write_bytes":377}
+2026/11/30 14:23:16 session delivery lease release decision=requeue key_id=u_zzc session=desktop conn_seq=1 reason=session_disconnected released=0
+    desktop_mcp_roundtrip_test.go:246: real Hub/SQLite + actual helper receive worker + MCP stdio wait/reply: PASS; synthetic identities, no model or desktop UI
+=== RUN   TestDesktopMCPRoundTripAcrossRealHub/enrolled_group_removed
+2026/11/30 14:23:16 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 14:23:16 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 14:23:16 session handshake timing key_id=u_zzc session=peer total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 14:23:16 session delivery lease release decision=requeue key_id=u_zzc session=peer conn_seq=1 reason=session_reconnected released=0
+2026/11/30 14:23:17 session handshake timing key_id=u_zzc session=desktop total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 14:23:17 session capability file_upload_v1=true key_id=u_zzc session=desktop conn_seq=1
+2026/11/30 14:23:17 session delivery lease release decision=requeue key_id=u_zzc session=desktop conn_seq=1 reason=session_reconnected released=0
+2026/11/30 14:23:17 session route decision=durable_queued key_id=u_zzc session=desktop client_present=true conn_seq=1 delivery_id=dw-dlv_2815e9944b6118c73ef875cdae2f5d2b source_message_id=desktop-question
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":160,"queue_peak_items":1,"reader_age_ms":278,"reader_frame_bytes":160,"reader_frame_type":"text","reason":"reader_eof","session":"peer","utc":"2026-11-30T14:23:17.478179066Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":500,"write_budget_ms":5000,"write_bytes":4281}
+2026/11/30 14:23:17 session delivery lease release decision=requeue key_id=u_zzc session=peer conn_seq=1 reason=session_disconnected released=0
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":1000,"queue_peak_items":2,"reader_age_ms":114,"reader_frame_bytes":348,"reader_frame_type":"text","reason":"peer_normal","session":"desktop","utc":"2026-11-30T14:23:17.486408302Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":114,"write_budget_ms":5000,"write_bytes":324}
+2026/11/30 14:23:17 session delivery lease release decision=requeue key_id=u_zzc session=desktop conn_seq=1 reason=session_disconnected released=0
+    desktop_mcp_roundtrip_test.go:194: actual enrolled group removal rejects MCP reply, retains unread, refuses resend: PASS
+=== RUN   TestDesktopMCPRoundTripAcrossRealHub/enrolled_stop_hook
+2026/11/30 14:23:17 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 14:23:17 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 14:23:17 session handshake timing key_id=u_zzc session=peer total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 14:23:17 session delivery lease release decision=requeue key_id=u_zzc session=peer conn_seq=1 reason=session_reconnected released=0
+2026/11/30 14:23:17 session handshake timing key_id=u_zzc session=desktop total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 14:23:17 session capability file_upload_v1=true key_id=u_zzc session=desktop conn_seq=1
+2026/11/30 14:23:17 session delivery lease release decision=requeue key_id=u_zzc session=desktop conn_seq=1 reason=session_reconnected released=0
+2026/11/30 14:23:17 session route decision=durable_queued key_id=u_zzc session=desktop client_present=true conn_seq=1 delivery_id=dw-dlv_120b3d623e94a76baa15171d2d472429 source_message_id=desktop-question
+2026/11/30 14:23:18 session route decision=durable_queued key_id=u_zzc session=peer client_present=true conn_seq=1 delivery_id=dw-dlv_c56b6bc06b7dd2b8ea9be30c82531a81 source_message_id=55fb36f9f87b4e35b4d1f4303ff045ac
+{"conn_seq":1,"event":"session_end","last_worker_type":"delivery_ack","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":191,"queue_peak_items":1,"reader_age_ms":100,"reader_frame_bytes":191,"reader_frame_type":"text","reason":"reader_eof","session":"peer","utc":"2026-11-30T14:23:18.382517036Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":163,"write_budget_ms":20000,"write_bytes":556}
+2026/11/30 14:23:18 session delivery lease release decision=requeue key_id=u_zzc session=peer conn_seq=1 reason=session_disconnected released=0
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":1000,"queue_peak_items":1,"reader_age_ms":173,"reader_frame_bytes":348,"reader_frame_type":"text","reason":"peer_normal","session":"desktop","utc":"2026-11-30T14:23:18.391635015Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":173,"write_budget_ms":5000,"write_bytes":377}
+2026/11/30 14:23:18 session delivery lease release decision=requeue key_id=u_zzc session=desktop conn_seq=1 reason=session_disconnected released=0
+    desktop_mcp_roundtrip_test.go:246: real Hub/SQLite + actual helper receive worker + MCP stdio wait/reply: PASS; synthetic identities, no model or desktop UI
+--- PASS: TestDesktopMCPRoundTripAcrossRealHub (4.05s)
+    --- PASS: TestDesktopMCPRoundTripAcrossRealHub/legacy (1.65s)
+    --- PASS: TestDesktopMCPRoundTripAcrossRealHub/enrolled_leader_only (0.73s)
+    --- PASS: TestDesktopMCPRoundTripAcrossRealHub/enrolled_group_removed (0.72s)
+    --- PASS: TestDesktopMCPRoundTripAcrossRealHub/enrolled_stop_hook (0.92s)
+=== RUN   TestHostedBodySendAcrossRealHub
+2026/11/30 14:23:18 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 14:23:18 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 14:23:18 session handshake timing key_id=u_zzc session=peer total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 14:23:18 session delivery lease release decision=requeue key_id=u_zzc session=peer conn_seq=1 reason=session_reconnected released=0
+2026/11/30 14:23:18 session handshake timing key_id=u_zzc session=desktop total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 14:23:18 session capability file_upload_v1=true key_id=u_zzc session=desktop conn_seq=1
+2026/11/30 14:23:18 session delivery lease release decision=requeue key_id=u_zzc session=desktop conn_seq=1 reason=session_reconnected released=0
+2026/11/30 14:23:19 session route decision=durable_queued key_id=u_zzc session=peer client_present=true conn_seq=1 delivery_id=dw-dlv_1adf1940372aa3ff4eb66913d037a314 source_message_id=c207ad4d96fa4bc9adbceac7dac4f887
+{"conn_seq":1,"event":"session_end","last_worker_type":"session_capabilities","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":149,"queue_peak_items":1,"reader_age_ms":1132,"reader_frame_bytes":149,"reader_frame_type":"text","reason":"reader_eof","session":"peer","utc":"2026-11-30T14:23:19.7446152Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":524,"write_budget_ms":20000,"write_bytes":481}
+2026/11/30 14:23:19 session delivery lease release decision=requeue key_id=u_zzc session=peer conn_seq=1 reason=session_disconnected released=1
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":1002,"queue_peak_items":1,"reader_age_ms":322,"reader_frame_bytes":449,"reader_frame_type":"text","reason":"peer_normal","session":"desktop","utc":"2026-11-30T14:23:19.754253838Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":322,"write_budget_ms":5000,"write_bytes":374}
+2026/11/30 14:23:19 session delivery lease release decision=requeue key_id=u_zzc session=desktop conn_seq=1 reason=session_disconnected released=0
+    hosted_body_send_test.go:199: restricted MCP body uses actual enrolled Hub routing; group removal blocks delivery; durable acceptance and explicit group rejection are distinct; local responsibility is not delivery proof
+--- PASS: TestHostedBodySendAcrossRealHub (1.35s)
+=== RUN   TestProjectContextAcrossRealHTTPHelperIPCMCP
+2026/11/30 14:23:19 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 14:23:19 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+    project_context_roundtrip_test.go:40: real local Go Hub HTTP, SessionHelper constructor/IPC, actual shim stdio, dedicated credential and bounded projection: PASS; no live Hub or AI
+--- PASS: TestProjectContextAcrossRealHTTPHelperIPCMCP (0.51s)
+=== RUN   TestBlockerAcrossRealHTTPHelperIPCMCP
+2026/11/30 14:23:20 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 14:23:20 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+    task_blocker_roundtrip_test.go:51: five actual MCP calls through helper/HTTP; current task remains planned; no live Hub, CLI, AI or business execution
+=== RUN   TestBlockerAcrossRealHTTPHelperIPCMCP/missing_identity_ack_returns_to_hub
+2026/11/30 14:23:21 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 14:23:21 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 14:23:21 session handshake timing key_id=u_zzc session=kimi total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 14:23:21 session delivery lease release decision=requeue key_id=u_zzc session=kimi conn_seq=1 reason=session_reconnected released=0
+2026/11/30 14:23:21 session route decision=durable_queued key_id=u_zzc session=kimi client_present=true conn_seq=1 delivery_id=dw-dlv_07635ad5b853a8206fcc82f0361d0da276db6817c93e2c1e28a089b1f807f315 source_message_id=blocker:a2e552ee012a5754c39ca8deb73835c2496c9c357637785885f01235f5600509
+{"conn_seq":1,"event":"session_end","last_worker_type":"delivery_ack","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":399,"queue_peak_items":1,"reader_age_ms":0,"reader_frame_bytes":332,"reader_frame_type":"text","reason":"peer_normal","session":"kimi","utc":"2026-11-30T14:23:21.600652833Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":40,"write_budget_ms":20000,"write_bytes":1145}
+2026/11/30 14:23:21 session delivery lease release decision=requeue key_id=u_zzc session=kimi conn_seq=1 reason=session_disconnected released=0
+    task_blocker_roundtrip_test.go:120: actual helper -> WS -> Hub: reason arrives, legacy receipt only, no model timestamps or extra delivery
+--- PASS: TestBlockerAcrossRealHTTPHelperIPCMCP (1.36s)
+    --- PASS: TestBlockerAcrossRealHTTPHelperIPCMCP/missing_identity_ack_returns_to_hub (0.40s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/m8	32.578s
+TAIL_ALL_OK python=27 shell=2

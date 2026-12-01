@@ -17,6 +17,9 @@ tools/sessionhelper/tests/test_connection_receive_quiescence.py
 tools/sessionhelper/tests/test_connection_reconnect_backoff.py
 tools/sessionhelper/tests/test_cwd_import.py
 tools/sessionhelper/tests/test_daemon_identity.py
+tools/sessionhelper/tests/test_default_rules.py
+tools/sessionhelper/tests/test_default_rules_client.py
+tools/sessionhelper/tests/test_default_rules_native.py
 tools/sessionhelper/tests/test_delivery_status.py
 tools/sessionhelper/tests/test_desktop.py
 tools/sessionhelper/tests/test_desktop_dispatch.py

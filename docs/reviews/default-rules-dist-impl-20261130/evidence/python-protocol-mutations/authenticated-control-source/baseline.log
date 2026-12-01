@@ -1,0 +1,6 @@
+test_nonce_source_connection_and_duplicate_keys_are_bound (test_default_rules_client.DefaultRulesClientTests.test_nonce_source_connection_and_duplicate_keys_are_bound) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK

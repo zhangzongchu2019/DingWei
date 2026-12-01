@@ -1,0 +1,9 @@
+=== RUN   TestReportForgetReleasesTransportAdmissionBudget
+    report_lifetime_test.go:22: DRD_FORGET_BUDGET: disconnected binding retained admission or observation state
+--- FAIL: TestReportForgetReleasesTransportAdmissionBudget (0.00s)
+=== RUN   TestReportValidationCannotOverrunObservationCapacity
+    report_lifetime_test.go:42: DRD_REPORT_CAPACITY: validation raced with bounded observations: count=4097 error=<nil>
+--- FAIL: TestReportValidationCannotOverrunObservationCapacity (2.84s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/defaultrules	2.847s
+FAIL

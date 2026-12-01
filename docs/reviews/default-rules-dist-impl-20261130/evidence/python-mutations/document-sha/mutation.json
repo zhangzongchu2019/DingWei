@@ -1,0 +1,11 @@
+{
+  "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+  "file": "tools/sessionhelper/sessionhelper/default_rules.py",
+  "old": "if len(raw) != entry[\"bytes\"] or digest(raw) != entry[\"sha256\"]:",
+  "new": "if len(raw) != entry[\"bytes\"]:",
+  "command": [
+    "python3",
+    "/tmp/default-rules-verification-probes.py",
+    "integrity"
+  ]
+}

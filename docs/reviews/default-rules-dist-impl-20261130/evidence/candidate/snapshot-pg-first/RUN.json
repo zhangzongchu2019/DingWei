@@ -1,0 +1,29 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/defaultrules",
+    "-v",
+    "-count=1"
+  ],
+  "phase": "candidate",
+  "label": "snapshot-pg-first",
+  "uid": 1001,
+  "start": "2026-11-30T09:21:30.625448+00:00",
+  "source": "95307fcc001da26327ce4096796d95604636da91",
+  "dirty": true,
+  "input_diff_sha256": "320e33eea3248e9f12786e4d7122503f8fa90e2313c9a98a3c5a8487a0dc248b",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; default rules implementation gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.nfucpo7b",
+  "untracked_hashes": {
+    "internal/defaultrules/snapshot.go": "8c9fe875e26ceddfa4ae7d58d841f91296547d8c3407f8132395bf3260cae5e1",
+    "internal/defaultrules/snapshot_test.go": "02258f2ab080dd6c4e51896621e0e6aedce99be4a685d221b75fa026914876de",
+    "internal/defaultrules/store.go": "f374c1875b4e91b821e30ce0848324961fedebc0e7917474302057bba6a2b919",
+    "internal/defaultrules/store_test.go": "d1150e2b9f23fcd847c322774a588aecaca1dd0a4172da56b723b36f6e2df393",
+    "internal/store/migrate/migrations/0120_default_rules_distribution.sql": "10338088c1b415e05e83d5215b10962a63326cdec0f61e5ba0cf47dad8b6453c"
+  },
+  "status_before": " M openspec/changes/default-rules-dist/design.md\n M openspec/changes/default-rules-dist/specs/default-rules-distribution/spec.md\n M openspec/changes/default-rules-dist/tasks.md\n?? internal/defaultrules/\n?? internal/store/migrate/migrations/0120_default_rules_distribution.sql\n",
+  "status_after": " M openspec/changes/default-rules-dist/design.md\n M openspec/changes/default-rules-dist/specs/default-rules-distribution/spec.md\n M openspec/changes/default-rules-dist/tasks.md\n?? internal/defaultrules/\n?? internal/store/migrate/migrations/0120_default_rules_distribution.sql\n",
+  "rc": 0,
+  "end": "2026-11-30T09:21:48.769418+00:00"
+}

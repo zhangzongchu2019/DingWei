@@ -299,6 +299,9 @@ func (h *Hub) HandleConsolePage(w http.ResponseWriter, r *http.Request) {
 	if h.Identity != nil && h.Onboarding != nil {
 		page = strings.Replace(page, "<div id=navFoot>", "<div id=navFoot><a id=feishuAccountLink href=/console/account/feishu style=\"display:block;min-height:44px;line-height:44px\">飞书账号资料</a>", 1)
 	}
+	if h.DefaultRules != nil {
+		page = strings.Replace(page, "<div id=navFoot>", "<div id=navFoot><a id=defaultRulesLink href=/console/default-rules target=_blank rel=noopener style=\"display:block;min-height:44px;line-height:44px\">默认规则版本</a>", 1)
+	}
 	if h.consoleMux != nil {
 		page = strings.Replace(page, "const CONSOLE_MUX_ENABLED = false;", "const CONSOLE_MUX_ENABLED = true;", 1)
 		if subAgentFeatureEnabled() {

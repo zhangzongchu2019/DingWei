@@ -1,0 +1,4 @@
+=== RUN   TestPGImmutableActivationCASRollbackAndPinnedRead
+--- PASS: TestPGImmutableActivationCASRollbackAndPinnedRead (3.73s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/defaultrules	3.733s

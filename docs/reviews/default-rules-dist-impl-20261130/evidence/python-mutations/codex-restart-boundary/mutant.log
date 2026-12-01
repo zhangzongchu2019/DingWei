@@ -1,0 +1,15 @@
+test_codex_new_transport_with_old_thread_is_not_an_implicit_resume (test_default_rules_native.DefaultRulesNativeTests.test_codex_new_transport_with_old_thread_is_not_an_implicit_resume) ... FAIL
+
+======================================================================
+FAIL: test_codex_new_transport_with_old_thread_is_not_an_implicit_resume (test_default_rules_native.DefaultRulesNativeTests.test_codex_new_transport_with_old_thread_is_not_an_implicit_resume)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder-drd-python-mutations-20261130/tools/sessionhelper/tests/test_default_rules_native.py", line 104, in test_codex_new_transport_with_old_thread_is_not_an_implicit_resume
+    else:self.fail('DRD_D7_RESTART: a new native transport must not silently resume an old rule pin')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: DRD_D7_RESTART: a new native transport must not silently resume an old rule pin
+
+----------------------------------------------------------------------
+Ran 1 test in 0.057s
+
+FAILED (failures=1)

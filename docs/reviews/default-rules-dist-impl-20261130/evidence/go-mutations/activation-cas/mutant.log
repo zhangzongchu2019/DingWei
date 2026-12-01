@@ -1,0 +1,6 @@
+=== RUN   TestPGImmutableActivationCASRollbackAndPinnedRead
+    store_test.go:74: stale CAS accepted <nil>
+--- FAIL: TestPGImmutableActivationCASRollbackAndPinnedRead (4.24s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/defaultrules	4.248s
+FAIL

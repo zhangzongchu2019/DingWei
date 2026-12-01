@@ -1,0 +1,3 @@
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         1.3T 1023G  200G  84% /
+overlay         1.3T 1023G  200G  84% /

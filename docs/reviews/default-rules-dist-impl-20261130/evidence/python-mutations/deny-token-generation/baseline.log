@@ -1,0 +1,6 @@
+test_denial_persists_and_only_fresh_validated_install_can_recover (test_default_rules.DefaultRulesCacheTests.test_denial_persists_and_only_fresh_validated_install_can_recover) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.057s
+
+OK

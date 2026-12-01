@@ -1,0 +1,16 @@
+{
+  "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+  "file": "internal/defaultrules/report.go",
+  "old": "if _, exists := s.reports[key]; !exists && len(s.reports) >= 4096 {",
+  "new": "if _, exists := s.reports[key]; false && !exists && len(s.reports) >= 4096 {",
+  "command": [
+    "go",
+    "test",
+    "./internal/defaultrules",
+    "-count=1",
+    "-v",
+    "-run",
+    "^TestReportValidationCannotOverrunObservationCapacity$"
+  ],
+  "extra_probe_sha256": "be02a7887fb37dc1915698b05bf0a4c37285a0a482ba96b61e0ae4c716940aa8"
+}

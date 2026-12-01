@@ -1,0 +1,30 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/store/migrate",
+    "-v",
+    "-count=1"
+  ],
+  "phase": "candidate",
+  "label": "migration-complete",
+  "uid": 1001,
+  "start": "2026-11-30T09:39:00.402822+00:00",
+  "source": "95307fcc001da26327ce4096796d95604636da91",
+  "dirty": true,
+  "input_diff_sha256": "cb9ec230c8d877b8ce307ff645c7d2115bf908fdca0e3357ff938b583968e333",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; default rules implementation gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.txd9f2nj",
+  "untracked_hashes": {
+    "internal/defaultrules/git_source.go": "82ccb23eeead875213fd5cfe2514f682eeeaa105332f95b0864d4d04e0926bd9",
+    "internal/defaultrules/git_source_test.go": "fc92e9f30e07e348175dca183cab097821de2b12dfe61e66c78fbfd4fe0b496c",
+    "internal/defaultrules/resolver.go": "610bdeaba5d53b814adc3bebb74fc380032d5797bc843aaca3e118faba3523c8",
+    "internal/defaultrules/resolver_test.go": "44823335eff5475c169603ea20f42ec87e78634a7577285f842ab5d392a35123",
+    "internal/defaultrules/snapshot.go": "151cdb08cec4c577ce57b9d3f81cd5977dddd451e1ca8b2b79027605a63bb28d",
+    "internal/defaultrules/snapshot_test.go": "8a3bc0f91d74c3e856399e73b8c56fe8174777e446e4b4bc29bf0ae0d1e79f14",
+    "internal/defaultrules/store.go": "d7ef40f16dc4f4d23a69f3f933ebfcdbf09b8672b7394ef1cc1c07fa25531198",
+    "internal/defaultrules/store_test.go": "80eb938b8c04db7dd918d26454c34243a7770d1fdd6b83d7c24159a719a96257",
+    "internal/store/migrate/migrations/0120_default_rules_distribution.sql": "0025f4d134ce14a94474034403d6742bccaccba49501beac1bbcd61b78b8cdfb"
+  },
+  "status_before": " M internal/store/migrate/consent_test.go\n M internal/store/migrate/domains_test.go\n M internal/store/migrate/ledger_test.go\n M internal/store/migrate/migrate_test.go\n M openspec/changes/default-rules-dist/design.md\n M openspec/changes/default-rules-dist/specs/default-rules-distribution/spec.md\n M openspec/changes/default-rules-dist/tasks.md\n?? internal/defaultrules/\n?? internal/store/migrate/migrations/0120_default_rules_distribution.sql\n"
+}

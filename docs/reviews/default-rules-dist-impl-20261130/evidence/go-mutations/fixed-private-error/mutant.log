@@ -1,0 +1,6 @@
+=== RUN   TestReviewUnknownErrorDoesNotPublishPrivateDetail
+    review_probe_test.go:11: DRD_PRIVATE_DIAGNOSTIC: unknown error text escaped fixed error codes
+--- FAIL: TestReviewUnknownErrorDoesNotPublishPrivateDetail (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/defaultrules	0.003s
+FAIL

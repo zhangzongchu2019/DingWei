@@ -1,0 +1,13 @@
+{
+  "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+  "file": "tools/sessionhelper/sessionhelper/default_rules_native.py",
+  "old": "text=self.client.acquire_sync()",
+  "new": "text=\"UNVERIFIED_SYNTHETIC_DEFAULTS\"",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "test_default_rules_native.DefaultRulesNativeTests.test_claude_real_start_has_barrier_before_process_and_keeps_original_for_respawn",
+    "-v"
+  ]
+}

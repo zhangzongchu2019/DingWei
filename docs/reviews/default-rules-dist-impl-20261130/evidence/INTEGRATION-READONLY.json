@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-30T14:44:32.563578+00:00",
+  "source": "1e1bd7ada33db3d0dc1ad6ef4f419bf4173dceda",
+  "trials": [
+    {
+      "other": "edb83a8345e4599caf938b65c36b38e453fdd9fd",
+      "command": [
+        "git",
+        "merge-tree",
+        "--write-tree",
+        "1e1bd7ada33db3d0dc1ad6ef4f419bf4173dceda",
+        "edb83a8345e4599caf938b65c36b38e453fdd9fd"
+      ],
+      "rc": 0,
+      "raw": "425f1d2de2d57d56a616832761e48a0fae56b4a9\n"
+    },
+    {
+      "other": "6a87ec5f7e3db6ec42e91c5410c2a6aa9c1a4380",
+      "command": [
+        "git",
+        "merge-tree",
+        "--write-tree",
+        "1e1bd7ada33db3d0dc1ad6ef4f419bf4173dceda",
+        "6a87ec5f7e3db6ec42e91c5410c2a6aa9c1a4380"
+      ],
+      "rc": 1,
+      "raw": "5d71757504688d572dbc3b45c6d13556fdb4d103\n100755 6b64a3d7d441baaf505532c7d79ad69ab6000386 1\ttools/run-browser-regressions.py\n100755 17d0c4155761c4333e7abdf4f4b598166444c8b7 2\ttools/run-browser-regressions.py\n100755 96df4d6f935b6efe79d1e77ad042dc68a19e79dd 3\ttools/run-browser-regressions.py\n\nAuto-merging tools/run-browser-regressions.py\nCONFLICT (content): Merge conflict in tools/run-browser-regressions.py\n"
+    }
+  ],
+  "boundary": "Read-only merge-tree trials. No frozen branch edited, no merged-tree gates, no deployment."
+}

@@ -1,0 +1,5 @@
+# 来源与证据
+
+产品/runtime/browser源码首次固定a012882f0d26e3be9f00bb19fd91549eceed83dc。1da8217f仅修repo归属及PG夹具SystemCtx测试；bbf6a36f仅补两份迁移测试清单；1e1bd7ad仅补deploy独立测试清单及任务说明。所有差异逐路径列在evidence/*INPUT-EQUIVALENCE-FINAL.json。各门以其RUN.json实际source为准，原失败不删除。交件最后提交仅报告、证据、T06～09状态及规格中现网/隔离helper证据边界澄清，不变更产品。
+
+全部原始日志未删字、未gzip改字节。SHA256SUMS覆盖本目录除自身的全部文件，probe源码只通过本Git分支交换。数据库与私有状态不归档。native输出仅合成标记/长度/hash，无请求正文/headers/凭据；没有真实模型或生产连接。

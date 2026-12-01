@@ -1,0 +1,13 @@
+{
+  "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+  "file": "tools/sessionhelper/sessionhelper/default_rules_client.py",
+  "old": "self.pending_seq=newest[\"activation_seq\"]",
+  "new": "self.pending_seq=newest[\"activation_seq\"];self.pin=copy.deepcopy(newest)",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "test_default_rules_client.DefaultRulesClientTests.test_monitor_update_only_reports_pending_without_native_or_cache_install",
+    "-v"
+  ]
+}

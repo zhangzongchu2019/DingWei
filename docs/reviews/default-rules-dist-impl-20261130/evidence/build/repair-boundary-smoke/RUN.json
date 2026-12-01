@@ -1,0 +1,29 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/defaultrules",
+    "./internal/m8",
+    "./internal/repo",
+    "-run",
+    "TestPGScopesCurrentRolesAndRevocation|TestDefaultRulesNegotiatedCredentialControlsAreNotBusiness|TestDefaultRulesRejectsSystemContextBeforeDatabaseAccess",
+    "-count=1",
+    "-v"
+  ],
+  "phase": "build",
+  "label": "repair-boundary-smoke",
+  "uid": 1001,
+  "start": "2026-11-30T14:07:28.097642+00:00",
+  "source": "a012882f0d26e3be9f00bb19fd91549eceed83dc",
+  "dirty": true,
+  "input_diff_sha256": "d6ed52fcebfe4d1d1a468f332aba116993eef082f9329e520c16b34f2ca63b8a",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; default rules implementation gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.rcks_o12",
+  "untracked_hashes": {
+    "internal/repo/default_rules_boundary_test.go": "4e835e5937d1f774db6b0720ad9a77813b4f9fed24c8606e6e952328186609d2"
+  },
+  "status_before": " M internal/defaultrules/store_test.go\n M internal/m8/default_rules_test.go\n M openspec/changes/default-rules-dist/tasks.md\n?? internal/repo/default_rules_boundary_test.go\n",
+  "status_after": " M internal/defaultrules/store_test.go\n M internal/m8/default_rules_test.go\n M openspec/changes/default-rules-dist/tasks.md\n?? internal/repo/default_rules_boundary_test.go\n",
+  "rc": 0,
+  "end": "2026-11-30T14:08:05.470174+00:00"
+}

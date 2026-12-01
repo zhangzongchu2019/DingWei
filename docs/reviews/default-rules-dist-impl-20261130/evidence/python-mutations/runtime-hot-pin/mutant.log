@@ -1,0 +1,28 @@
+test_monitor_update_only_reports_pending_without_native_or_cache_install (test_default_rules_client.DefaultRulesClientTests.test_monitor_update_only_reports_pending_without_native_or_cache_install) ... [default-rules] update available; next controlled CLI startup
+FAIL
+
+======================================================================
+FAIL: test_monitor_update_only_reports_pending_without_native_or_cache_install (test_default_rules_client.DefaultRulesClientTests.test_monitor_update_only_reports_pending_without_native_or_cache_install)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/wt-coder-drd-python-mutations-20261130/tools/sessionhelper/tests/test_default_rules_client.py", line 197, in test_monitor_update_only_reports_pending_without_native_or_cache_install
+    self.assertEqual(self.client.pin,current,'DRD_RUNTIME_PIN: availability must not replace active native pin')
+AssertionError: {'activation_seq': '2', 'cache_scope': 'aaaaaaaaaaaaaaaaaaaaa[683 chars]96Z'} != {'activation_seq': '1', 'cache_scope': 'aaaaaaaaaaaaaaaaaaaaa[682 chars]59Z'}
+Diff is 2229 characters long. Set self.maxDiff to None to see it. : DRD_RUNTIME_PIN: availability must not replace active native pin
+
+----------------------------------------------------------------------
+Ran 1 test in 1.097s
+
+FAILED (failures=1)

@@ -1,0 +1,4 @@
+=== RUN   TestReviewCurrentGroupAuthority
+--- PASS: TestReviewCurrentGroupAuthority (3.82s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/defaultrules	3.825s

@@ -1,0 +1,36 @@
+test_claude_real_start_has_barrier_before_process_and_keeps_original_for_respawn (test_default_rules_native.DefaultRulesNativeTests.test_claude_real_start_has_barrier_before_process_and_keeps_original_for_respawn) ... FAIL
+
+======================================================================
+FAIL: test_claude_real_start_has_barrier_before_process_and_keeps_original_for_respawn (test_default_rules_native.DefaultRulesNativeTests.test_claude_real_start_has_barrier_before_process_and_keeps_original_for_respawn)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder-drd-python-mutations-20261130/tools/sessionhelper/tests/test_default_rules_native.py", line 67, in test_claude_real_start_has_barrier_before_process_and_keeps_original_for_respawn
+    d.start();d._proc=None;d.start()
+    ^^^^^^^^^
+  File "/tmp/wt-coder-drd-python-mutations-20261130/tools/sessionhelper/sessionhelper/claudeDriver.py", line 305, in start
+    self._proc = subprocess.Popen(
+                 ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1199, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/wt-coder-drd-python-mutations-20261130/tools/sessionhelper/tests/test_default_rules_native.py", line 64, in popen
+    self.assertEqual(guard.client.calls[-1:],[ 'verified'])
+AssertionError: Lists differ: [] != ['verified']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'verified'
+
+- []
++ ['verified']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.025s
+
+FAILED (failures=1)

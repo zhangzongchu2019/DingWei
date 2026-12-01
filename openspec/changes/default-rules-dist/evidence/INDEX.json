@@ -1,0 +1,90 @@
+{
+  "source": "814bf5fcd25d4554fb18c69a53ea8ebb43bbc515",
+  "files": [
+    {
+      "path": "build-final/START.json",
+      "original_bytes": 623,
+      "original_sha256": "7d659dc19ced65eaab98e15ef9ce099052b8541249af5e267c884016f6e61179",
+      "stored_sha256": "7d659dc19ced65eaab98e15ef9ce099052b8541249af5e267c884016f6e61179",
+      "gzip": false
+    },
+    {
+      "path": "build-final/RUN.json",
+      "original_bytes": 701,
+      "original_sha256": "8590ba78179d32ac4fbfb86901d678deb2149641df9a597868af4fbc8682031c",
+      "stored_sha256": "8590ba78179d32ac4fbfb86901d678deb2149641df9a597868af4fbc8682031c",
+      "gzip": false
+    },
+    {
+      "path": "build-final/df-before.txt",
+      "original_bytes": 129,
+      "original_sha256": "cd151af333cf9812939e940d047ae3a541501aaf3f1847d09db17791d7c43108",
+      "stored_sha256": "cd151af333cf9812939e940d047ae3a541501aaf3f1847d09db17791d7c43108",
+      "gzip": false
+    },
+    {
+      "path": "build-final/raw.log.gz",
+      "original_bytes": 1059977,
+      "original_sha256": "7eecfc246588e82510f99f675d95a7f0f1fa15084388588926d8cdd72fd5b793",
+      "stored_sha256": "cf10a503a55d4f154a04fcfa827eb5feca22460b45feb09b9c668cad88de9ab3",
+      "gzip": true
+    },
+    {
+      "path": "strict-final/START.json",
+      "original_bytes": 692,
+      "original_sha256": "11c1ab2ddce9559d2b9932617f939d08fd10092636534b675a8f62297bcfb4eb",
+      "stored_sha256": "11c1ab2ddce9559d2b9932617f939d08fd10092636534b675a8f62297bcfb4eb",
+      "gzip": false
+    },
+    {
+      "path": "strict-final/RUN.json",
+      "original_bytes": 783,
+      "original_sha256": "194a813b2af7d0d6b6d446e357974928880507c1020e644ff39d81f2963b498d",
+      "stored_sha256": "194a813b2af7d0d6b6d446e357974928880507c1020e644ff39d81f2963b498d",
+      "gzip": false
+    },
+    {
+      "path": "strict-final/df-before.txt",
+      "original_bytes": 129,
+      "original_sha256": "cd151af333cf9812939e940d047ae3a541501aaf3f1847d09db17791d7c43108",
+      "stored_sha256": "cd151af333cf9812939e940d047ae3a541501aaf3f1847d09db17791d7c43108",
+      "gzip": false
+    },
+    {
+      "path": "strict-final/raw.log.gz",
+      "original_bytes": 2297,
+      "original_sha256": "ea21c878b197e0964aa051bd6ee5b403f3c8900b837d916c13bdb3f807c790b4",
+      "stored_sha256": "20b0510d02f59056d908674e621b70239f7d450dda62ce826ded98fb7b863ad5",
+      "gzip": true
+    },
+    {
+      "path": "strict-delivery/START.json",
+      "original_bytes": 894,
+      "original_sha256": "123679e5f8b21d6bb5628bb6e9b3f983e354674df65a867f3e8a49b0d8a0036f",
+      "stored_sha256": "123679e5f8b21d6bb5628bb6e9b3f983e354674df65a867f3e8a49b0d8a0036f",
+      "gzip": false
+    },
+    {
+      "path": "strict-delivery/RUN.json",
+      "original_bytes": 1172,
+      "original_sha256": "2176d061c6a565b933bf5519158dba3827fb386b50954417c5207182e14f7b85",
+      "stored_sha256": "2176d061c6a565b933bf5519158dba3827fb386b50954417c5207182e14f7b85",
+      "gzip": false
+    },
+    {
+      "path": "strict-delivery/df-before.txt",
+      "original_bytes": 129,
+      "original_sha256": "279291e5de09b86a2bdd700535d74db241a1fe73bc3c84074f9235e684001f97",
+      "stored_sha256": "279291e5de09b86a2bdd700535d74db241a1fe73bc3c84074f9235e684001f97",
+      "gzip": false
+    },
+    {
+      "path": "strict-delivery/raw.log.gz",
+      "original_bytes": 2297,
+      "original_sha256": "ea21c878b197e0964aa051bd6ee5b403f3c8900b837d916c13bdb3f807c790b4",
+      "stored_sha256": "20b0510d02f59056d908674e621b70239f7d450dda62ce826ded98fb7b863ad5",
+      "gzip": true
+    }
+  ],
+  "note": "raw stdout/stderr完整字节gzip；首轮strict与canonical并行，strict结束时看见repo-boundary-gate生成的瞬时.esc.err（脚本134-140行生成并删除），不是源码改动或strict失败；canonical首尾clean。末轮strict见strict-delivery。"
+}

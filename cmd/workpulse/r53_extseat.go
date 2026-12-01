@@ -192,7 +192,11 @@ func wireR53(ctx context.Context, cfg r53Config, checker extwire.TableChecker, g
 		if clients == nil {
 			clients = mcpgw.MetadataClients{}
 		}
-		return mcpgw.Config{PublicOrigin: cfg.publicOrigin, Resource: cfg.resource, Seats: seats, Login: login, Clients: clients,
+		var rules mcpgw.RulesProvider
+		if d.hub.DefaultRules != nil {
+			rules = d.hub.DefaultRules
+		}
+		return mcpgw.Config{PublicOrigin: cfg.publicOrigin, Resource: cfg.resource, Seats: seats, Login: login, Clients: clients, Rules: rules,
 			Origins: r53TrustedOrigins{publicOrigin: cfg.publicOrigin, trusted: d.trustedOrigins}}, nil
 	})
 	if enabled {

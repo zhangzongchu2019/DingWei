@@ -105,7 +105,7 @@ def claude_command(command=None):
     # Preserve option values even when their literal text resembles a protocol
     # flag (e.g. a system prompt containing exactly '--verbose').
     value_options = {"--model", "--settings", "--setting-sources", "--mcp-config",
-                     "--system-prompt", "--append-system-prompt", "--agent", "--agents",
+                     "--system-prompt", "--append-system-prompt", "--append-system-prompt-file", "--system-prompt-file", "--agent", "--agents",
                      "--permission-mode", "--max-budget-usd", "--session-id", "--tools",
                      "--allowedTools", "--allowed-tools", "--disallowedTools", "--disallowed-tools",
                      "--output-schema", "--json-schema", "--fallback-model", "--debug-file"}
@@ -304,6 +304,8 @@ class ClaudeProtocolDriver(Driver):
     def start(self) -> None:
         if self._proc is not None and self._proc.poll() is None:
             return
+        guard=getattr(self,"before_native_start",None)
+        if callable(guard):guard()
         env = dict(os.environ)
         env.setdefault("IS_SANDBOX", "1")  # claude 以 root 跑 --dangerously-skip-permissions 需要,否则拒启动=僵尸
         if self._env:
@@ -318,6 +320,8 @@ class ClaudeProtocolDriver(Driver):
             text=True,
             bufsize=1,
         )
+        confirmed=getattr(self,"after_native_start",None)
+        if callable(confirmed):confirmed()
         self._stop.clear()
         # 常驻后台读线程：一直读 stdout、更新状态、扇出。不依赖有人消费 events()。
         self._reader_thread = threading.Thread(target=self._read_loop, daemon=True)
@@ -420,6 +424,9 @@ class ClaudeProtocolDriver(Driver):
 
             if not self._busy_admission.before_submit(envelope_id):
                 return DeliveryReceipt(id=envelope_id, state="unknown", source="pipe", detail="busy wait cancelled; no submission")
+
+            rules_check=getattr(self,"before_business_input",None)
+            if callable(rules_check):rules_check()
 
             turn_id = uuid.uuid4().hex
             ts = _TurnState(

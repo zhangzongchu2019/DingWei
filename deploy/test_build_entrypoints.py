@@ -203,7 +203,7 @@ exit 1
         gate = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(gate)
         files = gate.inventory(ROOT)
-        self.assertEqual(len(files), 106)  # r70 union; 103 is the CTRL/STRFRAME edb-only subunion.
+        self.assertEqual(len(files), 109)  # Complete r70 union: acc102 + four mandatory suites + three default-rules suites.
         with tempfile.TemporaryDirectory() as directory:
             root = pathlib.Path(directory)
             (root / "scripts").mkdir()

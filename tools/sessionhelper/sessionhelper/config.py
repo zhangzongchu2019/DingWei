@@ -91,6 +91,8 @@ class Config:
     state_dir: str = ""
     codex_home: str = ""
     sub_agents_v1: bool = False
+    default_rules_enabled: bool = False
+    default_rules_project: str = ""
     codex_endpoint_mode: str = "legacy"
     codex_bound_thread_id: str = ""
     cred_file: str = ""
@@ -200,6 +202,8 @@ def load_config(env: dict[str, str] | None = None) -> Config:
         owner=owner,
         target_resolve_enabled=env.get("SH_TARGET_RESOLVE_V1", "").strip().lower() in ("1", "true", "yes", "on"),
         device_id_v1=env.get("SH_DEVICE_ID_V1", "").strip().lower() in ("1", "true", "yes", "on"),
+        default_rules_enabled=env.get("SH_DEFAULT_RULES", "").strip()=="1",
+        default_rules_project=env.get("SH_DEFAULT_RULES_PROJECT", "").strip(),
         device_id=load_device_id(short_session_name, key_id, env) if env.get("SH_DEVICE_ID_V1", "").strip().lower() in ("1", "true", "yes", "on") else "",
         ws_base=env.get("SH_WS_BASE", "ws://127.0.0.1:8791"),
         bot_name=env.get("SH_BOT_NAME", "UnifiedRobot"),

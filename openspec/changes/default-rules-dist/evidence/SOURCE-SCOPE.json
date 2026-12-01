@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-29T03:29:09.107026+00:00",
+  "base": "3ee430cfc95f11b1543e060eb227d0e4793241aa",
+  "canonical_source": "814bf5fcd25d4554fb18c69a53ea8ebb43bbc515",
+  "canonical_source_clean_start_end": true,
+  "scope": "only openspec/changes/default-rules-dist; no implementation, rules text or version changes",
+  "product_test_dependencies_outside_openspec_diff": [],
+  "followup_design_only": [
+    "sequence string encoding",
+    "preserve original Codex developer config",
+    "retain MCP private positive TTL",
+    "report cached degradation flag",
+    "evidence and tasks"
+  ],
+  "functional_scenarios": "V-01 through V-09 NOT_RUN: design only",
+  "frozen_local_refs": {
+    "coder56solzzc/mcp-auto-recv-impl-20261127": "3e93eaf49fff6cc00daa71205bcc9527552f5b9a",
+    "coder56solzzc/kb-poc-k1-20261126": "ed4e516b403b2a5c1ba1edbbd0850916e2870a94",
+    "coder56solzzc/hub-ingress-overflow-20261128": "3016715017ba75e3167968d682f5796eb1178a97",
+    "coder56solzzc/r68-integration-v2-20261128": "a1c2a44f931c714cfb3e7b5d3e274613b596eff8",
+    "coder56solzzc/console-view-startup-guard-20261129": "5e8f698ebe32ce7db3c00c7fb149d2945e2deb3c"
+  }
+}

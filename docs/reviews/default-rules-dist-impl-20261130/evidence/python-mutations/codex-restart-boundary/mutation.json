@@ -1,0 +1,13 @@
+{
+  "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+  "file": "tools/sessionhelper/sessionhelper/default_rules_native.py",
+  "old": "# start, not a healthy transport's ongoing input.\n                        self.blocked()",
+  "new": "# start, not a healthy transport's ongoing input.\n                        check_thread()\n                        return",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "test_default_rules_native.DefaultRulesNativeTests.test_codex_new_transport_with_old_thread_is_not_an_implicit_resume",
+    "-v"
+  ]
+}

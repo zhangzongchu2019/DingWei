@@ -1,0 +1,6 @@
+=== RUN   TestReportValidationCannotOverrunObservationCapacity
+    report_lifetime_test.go:61: DRD_REPORT_CAPACITY: validation raced with bounded observations: count=4097 error=<nil>
+--- FAIL: TestReportValidationCannotOverrunObservationCapacity (4.18s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/defaultrules	4.184s
+FAIL

@@ -1,0 +1,16 @@
+{
+  "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+  "file": "internal/m8/default_rules.go",
+  "old": "if h.DefaultRules == nil || c == nil || !c.defaultRulesV1 {\n\t\treturn true",
+  "new": "if h.DefaultRules == nil || c == nil || !c.defaultRulesV1 {\n\t\treturn false",
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-count=1",
+    "-v",
+    "-run",
+    "^TestDefaultRulesHandshakeOffUnknownAndSharedKeyStayReserved$"
+  ],
+  "extra_probe_sha256": "be02a7887fb37dc1915698b05bf0a4c37285a0a482ba96b61e0ae4c716940aa8"
+}

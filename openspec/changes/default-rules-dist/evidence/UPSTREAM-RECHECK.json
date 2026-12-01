@@ -1,0 +1,15 @@
+{
+  "utc": "2026-11-29T03:21:43.205882+00:00",
+  "command": [
+    "git",
+    "ls-remote",
+    "ssh://git@git.code.tencent.com/wego-ai/dingwei.git",
+    "refs/heads/review/opus50tc2k/rulings",
+    "refs/heads/rules/collab-shared",
+    "refs/heads/main"
+  ],
+  "rc": 0,
+  "raw": "3ee430cfc95f11b1543e060eb227d0e4793241aa\trefs/heads/main\n61e292452c3d7a8ec50b1d0aa160de3d2509469b\trefs/heads/review/opus50tc2k/rulings\ne1cfed88cc089a0fbcb477fa7c6946de48be8279\trefs/heads/rules/collab-shared\n",
+  "scope_decision": "all three unchanged from task pins; no new specification/decision update found",
+  "same_raw_reconfirmed_utc": "2026-11-29T03:29:09.034245+00:00"
+}

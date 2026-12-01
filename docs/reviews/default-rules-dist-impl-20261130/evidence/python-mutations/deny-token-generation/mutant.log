@@ -1,0 +1,14 @@
+test_denial_persists_and_only_fresh_validated_install_can_recover (test_default_rules.DefaultRulesCacheTests.test_denial_persists_and_only_fresh_validated_install_can_recover) ... FAIL
+
+======================================================================
+FAIL: test_denial_persists_and_only_fresh_validated_install_can_recover (test_default_rules.DefaultRulesCacheTests.test_denial_persists_and_only_fresh_validated_install_can_recover)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder-drd-python-mutations-20261130/tools/sessionhelper/tests/test_default_rules.py", line 154, in test_denial_persists_and_only_fresh_validated_install_can_recover
+    with self.assertRaisesRegex(RulesError,'revoked'):
+AssertionError: RulesError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.053s
+
+FAILED (failures=1)

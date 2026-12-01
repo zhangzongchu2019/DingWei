@@ -1,0 +1,94 @@
+=== RUN   TestConsent0108AppliesAfter0110And0111OnlyOnce
+--- PASS: TestConsent0108AppliesAfter0110And0111OnlyOnce (4.25s)
+=== RUN   TestExternalDisplayNameMigrationBackfillsWithoutChangingAddress
+--- PASS: TestExternalDisplayNameMigrationBackfillsWithoutChangingAddress (4.41s)
+=== RUN   TestConsentMigrationLedgerPG
+--- PASS: TestConsentMigrationLedgerPG (4.15s)
+=== RUN   TestDomainOf_NumberRangeMapping
+--- PASS: TestDomainOf_NumberRangeMapping (0.00s)
+=== RUN   TestLedgerInDomains_PartitionsRealLedger
+--- PASS: TestLedgerInDomains_PartitionsRealLedger (0.00s)
+=== RUN   TestMigrate_RejectsBadDomainSetBeforeTouchingDB
+--- PASS: TestMigrate_RejectsBadDomainSetBeforeTouchingDB (0.00s)
+=== RUN   TestMigrate_DomainScopingOnRealLedger
+=== RUN   TestMigrate_DomainScopingOnRealLedger/Hub_侧只施加_Hub_域
+=== RUN   TestMigrate_DomainScopingOnRealLedger/fanout_侧只施加_fanout_域
+=== RUN   TestMigrate_DomainScopingOnRealLedger/既有_Hub_升级应用全部后续_Hub_迁移
+=== RUN   TestMigrate_DomainScopingOnRealLedger/fanout_库上跑_Hub_侧_Migrate_⇒_拒绝且不动库
+=== RUN   TestMigrate_DomainScopingOnRealLedger/Hub_库上跑_fanout_侧_Migrate_⇒_拒绝且不动库
+--- PASS: TestMigrate_DomainScopingOnRealLedger (4.93s)
+    --- PASS: TestMigrate_DomainScopingOnRealLedger/Hub_侧只施加_Hub_域 (0.20s)
+    --- PASS: TestMigrate_DomainScopingOnRealLedger/fanout_侧只施加_fanout_域 (0.03s)
+    --- PASS: TestMigrate_DomainScopingOnRealLedger/既有_Hub_升级应用全部后续_Hub_迁移 (0.22s)
+    --- PASS: TestMigrate_DomainScopingOnRealLedger/fanout_库上跑_Hub_侧_Migrate_⇒_拒绝且不动库 (0.03s)
+    --- PASS: TestMigrate_DomainScopingOnRealLedger/Hub_库上跑_fanout_侧_Migrate_⇒_拒绝且不动库 (0.28s)
+=== RUN   TestExternalGroupMigration0113AddsOptionalPairAndStableRoute
+--- PASS: TestExternalGroupMigration0113AddsOptionalPairAndStableRoute (3.39s)
+=== RUN   TestGroupCommunicationMigrationKeepsOldCatalogCompatible
+--- PASS: TestGroupCommunicationMigrationKeepsOldCatalogCompatible (3.94s)
+=== RUN   TestMigrate_RealLedgerSatisfiesIdentityCheckSchema
+--- PASS: TestMigrate_RealLedgerSatisfiesIdentityCheckSchema (3.06s)
+=== RUN   TestMigrate_AuditLogAcceptsIdentityWrites
+--- PASS: TestMigrate_AuditLogAcceptsIdentityWrites (3.49s)
+=== RUN   TestLedgerShapeMatchesDomainDDL
+--- PASS: TestLedgerShapeMatchesDomainDDL (4.21s)
+=== RUN   TestFrozenBodyMatchesSelfReportedSHA
+=== RUN   TestFrozenBodyMatchesSelfReportedSHA/0100_identity_baseline.sql
+=== RUN   TestFrozenBodyMatchesSelfReportedSHA/0400_fanout_baseline.sql
+--- PASS: TestFrozenBodyMatchesSelfReportedSHA (0.00s)
+    --- PASS: TestFrozenBodyMatchesSelfReportedSHA/0100_identity_baseline.sql (0.00s)
+    --- PASS: TestFrozenBodyMatchesSelfReportedSHA/0400_fanout_baseline.sql (0.00s)
+=== RUN   TestAppliedEntriesAreImmutable
+--- PASS: TestAppliedEntriesAreImmutable (4.02s)
+=== RUN   TestLedger_EmbeddedEntries
+--- PASS: TestLedger_EmbeddedEntries (0.00s)
+=== RUN   TestRegister_DuplicatePanics
+--- PASS: TestRegister_DuplicatePanics (0.00s)
+=== RUN   TestRegister_EmptyNameOrBodyPanics
+=== RUN   TestRegister_EmptyNameOrBodyPanics/缺名字
+=== RUN   TestRegister_EmptyNameOrBodyPanics/正文只有空白
+--- PASS: TestRegister_EmptyNameOrBodyPanics (0.00s)
+    --- PASS: TestRegister_EmptyNameOrBodyPanics/缺名字 (0.00s)
+    --- PASS: TestRegister_EmptyNameOrBodyPanics/正文只有空白 (0.00s)
+=== RUN   TestLedger_RegisterCollidingWithEmbeddedIsError
+--- PASS: TestLedger_RegisterCollidingWithEmbeddedIsError (0.00s)
+=== RUN   TestLedger_RegisteredEntriesSortWithEmbedded
+--- PASS: TestLedger_RegisteredEntriesSortWithEmbedded (0.00s)
+=== RUN   TestMigrateEntries_AppliesSortedOnceAndRecordsClock
+--- PASS: TestMigrateEntries_AppliesSortedOnceAndRecordsClock (2.75s)
+=== RUN   TestMigrateEntries_RefusesChangedEntry
+--- PASS: TestMigrateEntries_RefusesChangedEntry (2.67s)
+=== RUN   TestMigrateEntries_FailedEntryLeavesNoTrace
+--- PASS: TestMigrateEntries_FailedEntryLeavesNoTrace (3.02s)
+=== RUN   TestMigrateEntries_RejectsBadInputBeforeTouchingDB
+=== RUN   TestMigrateEntries_RejectsBadInputBeforeTouchingDB/缺名字
+=== RUN   TestMigrateEntries_RejectsBadInputBeforeTouchingDB/名字不带_.sql
+=== RUN   TestMigrateEntries_RejectsBadInputBeforeTouchingDB/正文为空
+=== RUN   TestMigrateEntries_RejectsBadInputBeforeTouchingDB/同批撞名
+--- PASS: TestMigrateEntries_RejectsBadInputBeforeTouchingDB (2.93s)
+    --- PASS: TestMigrateEntries_RejectsBadInputBeforeTouchingDB/缺名字 (0.00s)
+    --- PASS: TestMigrateEntries_RejectsBadInputBeforeTouchingDB/名字不带_.sql (0.00s)
+    --- PASS: TestMigrateEntries_RejectsBadInputBeforeTouchingDB/正文为空 (0.00s)
+    --- PASS: TestMigrateEntries_RejectsBadInputBeforeTouchingDB/同批撞名 (0.00s)
+=== RUN   TestMigrateEntries_RejectsZeroClock
+--- PASS: TestMigrateEntries_RejectsZeroClock (3.24s)
+=== RUN   TestMigrateEntries_NilClockUsesReal
+--- PASS: TestMigrateEntries_NilClockUsesReal (3.03s)
+=== RUN   TestMigrateEntries_NilPoolIsError
+--- PASS: TestMigrateEntries_NilPoolIsError (0.00s)
+=== RUN   TestMigrateEntries_LedgerInsertFailureRollsBackDDL
+--- PASS: TestMigrateEntries_LedgerInsertFailureRollsBackDDL (3.24s)
+=== RUN   TestMigrate_ConcurrentRunnersAllSucceed
+--- PASS: TestMigrate_ConcurrentRunnersAllSucceed (3.74s)
+=== RUN   TestR31HostedBaselineCatalogue
+--- PASS: TestR31HostedBaselineCatalogue (3.35s)
+=== RUN   TestR31HostedEmptyAndR30Adoption
+=== RUN   TestR31HostedEmptyAndR30Adoption/empty
+=== RUN   TestR31HostedEmptyAndR30Adoption/r30-direct-with-data
+--- PASS: TestR31HostedEmptyAndR30Adoption (4.39s)
+    --- PASS: TestR31HostedEmptyAndR30Adoption/empty (0.18s)
+    --- PASS: TestR31HostedEmptyAndR30Adoption/r30-direct-with-data (0.18s)
+=== RUN   TestR31HostedPartialShapeRefusesAdoption
+--- PASS: TestR31HostedPartialShapeRefusesAdoption (2.99s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/store/migrate	75.210s

@@ -1,0 +1,107 @@
+=== RUN   TestConsent0108AppliesAfter0110And0111OnlyOnce
+--- PASS: TestConsent0108AppliesAfter0110And0111OnlyOnce (3.57s)
+=== RUN   TestExternalDisplayNameMigrationBackfillsWithoutChangingAddress
+--- PASS: TestExternalDisplayNameMigrationBackfillsWithoutChangingAddress (3.31s)
+=== RUN   TestConsentMigrationLedgerPG
+--- PASS: TestConsentMigrationLedgerPG (3.37s)
+=== RUN   TestDomainOf_NumberRangeMapping
+--- PASS: TestDomainOf_NumberRangeMapping (0.00s)
+=== RUN   TestLedgerInDomains_PartitionsRealLedger
+    domains_test.go:119: HubDomains 取到 [0001_core_baseline.sql 0100_identity_baseline.sql 0101_group_communication.sql 0102_device_claim.sql 0103_agent_last_source_r31.sql 0104_np_session_created_at.sql 0105_extseat.sql 0106_tempgroup.sql 0107_mcpgw_oauth.sql 0108_extseat_short_name.sql 0110_extseat_expect_reply.sql 0111_extseat_feishu_copy.sql 0112_np_agent_display_name.sql 0113_extseat_groups.sql 0114_agent_feishu_summary_copy.sql 0115_mcpgw_dcr.sql 0116_extseat_dedup.sql 0117_live_consent_targets.sql 0118_feishu_reply_route_phase1.sql 0119_feishu_account_observation.sql 0120_default_rules_distribution.sql 0200_hosted_r30_baseline.sql 0201_hosted_node_access_r31.sql 0300_console_transport_slot.sql]，要 0001_core_baseline.sql,0100_identity_baseline.sql（core＋identity，🔴 不含 fanout 的 0400_fanout_baseline.sql）
+--- FAIL: TestLedgerInDomains_PartitionsRealLedger (0.00s)
+=== RUN   TestMigrate_RejectsBadDomainSetBeforeTouchingDB
+--- PASS: TestMigrate_RejectsBadDomainSetBeforeTouchingDB (0.00s)
+=== RUN   TestMigrate_DomainScopingOnRealLedger
+=== RUN   TestMigrate_DomainScopingOnRealLedger/Hub_侧只施加_Hub_域
+    domains_test.go:225: Applied = [0001_core_baseline.sql 0100_identity_baseline.sql 0101_group_communication.sql 0102_device_claim.sql 0103_agent_last_source_r31.sql 0104_np_session_created_at.sql 0105_extseat.sql 0106_tempgroup.sql 0107_mcpgw_oauth.sql 0108_extseat_short_name.sql 0110_extseat_expect_reply.sql 0111_extseat_feishu_copy.sql 0112_np_agent_display_name.sql 0113_extseat_groups.sql 0114_agent_feishu_summary_copy.sql 0115_mcpgw_dcr.sql 0116_extseat_dedup.sql 0117_live_consent_targets.sql 0118_feishu_reply_route_phase1.sql 0119_feishu_account_observation.sql 0120_default_rules_distribution.sql 0200_hosted_r30_baseline.sql 0201_hosted_node_access_r31.sql 0300_console_transport_slot.sql]，要 Hub 域迁移按字典序全部应用
+=== RUN   TestMigrate_DomainScopingOnRealLedger/fanout_侧只施加_fanout_域
+=== RUN   TestMigrate_DomainScopingOnRealLedger/既有_Hub_升级应用全部后续_Hub_迁移
+    domains_test.go:307: Applied=[0101_group_communication.sql 0102_device_claim.sql 0103_agent_last_source_r31.sql 0104_np_session_created_at.sql 0105_extseat.sql 0106_tempgroup.sql 0107_mcpgw_oauth.sql 0108_extseat_short_name.sql 0110_extseat_expect_reply.sql 0111_extseat_feishu_copy.sql 0112_np_agent_display_name.sql 0113_extseat_groups.sql 0114_agent_feishu_summary_copy.sql 0115_mcpgw_dcr.sql 0116_extseat_dedup.sql 0117_live_consent_targets.sql 0118_feishu_reply_route_phase1.sql 0119_feishu_account_observation.sql 0120_default_rules_distribution.sql 0200_hosted_r30_baseline.sql 0201_hosted_node_access_r31.sql 0300_console_transport_slot.sql], want all pending Hub migrations including session creation time
+    domains_test.go:324: 表清单动了：
+        迁前 [audit_log np_agent np_enroll_application np_group np_group_member np_identity np_registration_code np_session np_user schema_migrations]
+        迁后 [audit_log console_transport_slot g4_account_grant g4_account_login g4_account_pool g4_audit g4_backup g4_hosted_seat g4_lifecycle_job g4_node g4_node_access_grant g4_node_credential g4_quota g4_quota_notice g4_seat_event g4_team_key mcpgw_dcr_binding mcpgw_dcr_bucket mcpgw_dcr_client mcpgw_oauth np_agent np_agent_feishu_copy_outbox np_consent_target_audit np_consent_target_member np_consent_target_policy np_device_claim np_enroll_application np_external_principal np_extseat np_extseat_feishu_copy np_extseat_inbox np_extseat_outbox np_extseat_send_key np_extseat_token np_feishu_account_audit np_feishu_account_observation np_fr1_guard_state np_fr1_outbound_intent np_fr1_reply_operation np_fr1_send_fence np_fr1_sent_map np_group np_group_member np_identity np_registration_code np_rules_activation np_rules_current np_rules_publisher np_rules_release np_rules_revocation np_session np_temp_group np_temp_group_member np_temp_group_use np_user schema_migrations]
+    domains_test.go:329: 账多了条目：迁前 [0001_core_baseline.sql 0100_identity_baseline.sql]、迁后 [0001_core_baseline.sql 0100_identity_baseline.sql 0101_group_communication.sql 0102_device_claim.sql 0103_agent_last_source_r31.sql 0104_np_session_created_at.sql 0105_extseat.sql 0106_tempgroup.sql 0107_mcpgw_oauth.sql 0108_extseat_short_name.sql 0110_extseat_expect_reply.sql 0111_extseat_feishu_copy.sql 0112_np_agent_display_name.sql 0113_extseat_groups.sql 0114_agent_feishu_summary_copy.sql 0115_mcpgw_dcr.sql 0116_extseat_dedup.sql 0117_live_consent_targets.sql 0118_feishu_reply_route_phase1.sql 0119_feishu_account_observation.sql 0120_default_rules_distribution.sql 0200_hosted_r30_baseline.sql 0201_hosted_node_access_r31.sql 0300_console_transport_slot.sql]
+=== RUN   TestMigrate_DomainScopingOnRealLedger/fanout_库上跑_Hub_侧_Migrate_⇒_拒绝且不动库
+=== RUN   TestMigrate_DomainScopingOnRealLedger/Hub_库上跑_fanout_侧_Migrate_⇒_拒绝且不动库
+--- FAIL: TestMigrate_DomainScopingOnRealLedger (5.34s)
+    --- FAIL: TestMigrate_DomainScopingOnRealLedger/Hub_侧只施加_Hub_域 (0.25s)
+    --- PASS: TestMigrate_DomainScopingOnRealLedger/fanout_侧只施加_fanout_域 (0.03s)
+    --- FAIL: TestMigrate_DomainScopingOnRealLedger/既有_Hub_升级应用全部后续_Hub_迁移 (0.25s)
+    --- PASS: TestMigrate_DomainScopingOnRealLedger/fanout_库上跑_Hub_侧_Migrate_⇒_拒绝且不动库 (0.03s)
+    --- PASS: TestMigrate_DomainScopingOnRealLedger/Hub_库上跑_fanout_侧_Migrate_⇒_拒绝且不动库 (0.26s)
+=== RUN   TestExternalGroupMigration0113AddsOptionalPairAndStableRoute
+--- PASS: TestExternalGroupMigration0113AddsOptionalPairAndStableRoute (3.44s)
+=== RUN   TestGroupCommunicationMigrationKeepsOldCatalogCompatible
+--- PASS: TestGroupCommunicationMigrationKeepsOldCatalogCompatible (3.20s)
+=== RUN   TestMigrate_RealLedgerSatisfiesIdentityCheckSchema
+    ledger_test.go:57: Applied = [0001_core_baseline.sql 0100_identity_baseline.sql 0101_group_communication.sql 0102_device_claim.sql 0103_agent_last_source_r31.sql 0104_np_session_created_at.sql 0105_extseat.sql 0106_tempgroup.sql 0107_mcpgw_oauth.sql 0108_extseat_short_name.sql 0110_extseat_expect_reply.sql 0111_extseat_feishu_copy.sql 0112_np_agent_display_name.sql 0113_extseat_groups.sql 0114_agent_feishu_summary_copy.sql 0115_mcpgw_dcr.sql 0116_extseat_dedup.sql 0117_live_consent_targets.sql 0118_feishu_reply_route_phase1.sql 0119_feishu_account_observation.sql 0120_default_rules_distribution.sql 0200_hosted_r30_baseline.sql 0201_hosted_node_access_r31.sql 0300_console_transport_slot.sql]，要 Hub 域二十四条按字典序（0400 属 fanout 域，不得进 Hub 库）
+--- FAIL: TestMigrate_RealLedgerSatisfiesIdentityCheckSchema (6.25s)
+=== RUN   TestMigrate_AuditLogAcceptsIdentityWrites
+--- PASS: TestMigrate_AuditLogAcceptsIdentityWrites (3.96s)
+=== RUN   TestLedgerShapeMatchesDomainDDL
+    ledger_test.go:256: 轨 B 的表集合 = [audit_log console_transport_slot g4_account_grant g4_account_login g4_account_pool g4_audit g4_backup g4_hosted_seat g4_lifecycle_job g4_node g4_node_access_grant g4_node_credential g4_quota g4_quota_notice g4_seat_event g4_team_key inbound_msg inbound_sink mcpgw_dcr_binding mcpgw_dcr_bucket mcpgw_dcr_client mcpgw_oauth np_agent np_agent_feishu_copy_outbox np_consent_target_audit np_consent_target_member np_consent_target_policy np_device_claim np_enroll_application np_external_principal np_extseat np_extseat_feishu_copy np_extseat_inbox np_extseat_outbox np_extseat_send_key np_extseat_token np_feishu_account_audit np_feishu_account_observation np_fr1_guard_state np_fr1_outbound_intent np_fr1_reply_operation np_fr1_send_fence np_fr1_sent_map np_group np_group_member np_identity np_registration_code np_rules_activation np_rules_current np_rules_publisher np_rules_release np_rules_revocation np_session np_temp_group np_temp_group_member np_temp_group_use np_user outbound schema_migrations selfcheck waive_audit]，要 [audit_log console_transport_slot g4_account_grant g4_account_login g4_account_pool g4_audit g4_backup g4_hosted_seat g4_lifecycle_job g4_node g4_node_access_grant g4_node_credential g4_quota g4_quota_notice g4_seat_event g4_team_key inbound_msg inbound_sink mcpgw_dcr_binding mcpgw_dcr_bucket mcpgw_dcr_client mcpgw_oauth np_agent np_agent_feishu_copy_outbox np_consent_target_audit np_consent_target_member np_consent_target_policy np_device_claim np_enroll_application np_external_principal np_extseat np_extseat_feishu_copy np_extseat_inbox np_extseat_outbox np_extseat_send_key np_extseat_token np_feishu_account_audit np_feishu_account_observation np_fr1_guard_state np_fr1_outbound_intent np_fr1_reply_operation np_fr1_send_fence np_fr1_sent_map np_group np_group_member np_identity np_registration_code np_session np_temp_group np_temp_group_member np_temp_group_use np_user outbound schema_migrations selfcheck waive_audit]
+--- FAIL: TestLedgerShapeMatchesDomainDDL (4.00s)
+=== RUN   TestFrozenBodyMatchesSelfReportedSHA
+=== RUN   TestFrozenBodyMatchesSelfReportedSHA/0100_identity_baseline.sql
+=== RUN   TestFrozenBodyMatchesSelfReportedSHA/0400_fanout_baseline.sql
+--- PASS: TestFrozenBodyMatchesSelfReportedSHA (0.00s)
+    --- PASS: TestFrozenBodyMatchesSelfReportedSHA/0100_identity_baseline.sql (0.00s)
+    --- PASS: TestFrozenBodyMatchesSelfReportedSHA/0400_fanout_baseline.sql (0.00s)
+=== RUN   TestAppliedEntriesAreImmutable
+--- PASS: TestAppliedEntriesAreImmutable (3.58s)
+=== RUN   TestLedger_EmbeddedEntries
+    migrate_test.go:155: 账本条数 = 25（[0001_core_baseline.sql 0100_identity_baseline.sql 0101_group_communication.sql 0102_device_claim.sql 0103_agent_last_source_r31.sql 0104_np_session_created_at.sql 0105_extseat.sql 0106_tempgroup.sql 0107_mcpgw_oauth.sql 0108_extseat_short_name.sql 0110_extseat_expect_reply.sql 0111_extseat_feishu_copy.sql 0112_np_agent_display_name.sql 0113_extseat_groups.sql 0114_agent_feishu_summary_copy.sql 0115_mcpgw_dcr.sql 0116_extseat_dedup.sql 0117_live_consent_targets.sql 0118_feishu_reply_route_phase1.sql 0119_feishu_account_observation.sql 0120_default_rules_distribution.sql 0200_hosted_r30_baseline.sql 0201_hosted_node_access_r31.sql 0300_console_transport_slot.sql 0400_fanout_baseline.sql]），要 24
+--- FAIL: TestLedger_EmbeddedEntries (0.00s)
+=== RUN   TestRegister_DuplicatePanics
+--- PASS: TestRegister_DuplicatePanics (0.00s)
+=== RUN   TestRegister_EmptyNameOrBodyPanics
+=== RUN   TestRegister_EmptyNameOrBodyPanics/缺名字
+=== RUN   TestRegister_EmptyNameOrBodyPanics/正文只有空白
+--- PASS: TestRegister_EmptyNameOrBodyPanics (0.00s)
+    --- PASS: TestRegister_EmptyNameOrBodyPanics/缺名字 (0.00s)
+    --- PASS: TestRegister_EmptyNameOrBodyPanics/正文只有空白 (0.00s)
+=== RUN   TestLedger_RegisterCollidingWithEmbeddedIsError
+--- PASS: TestLedger_RegisterCollidingWithEmbeddedIsError (0.00s)
+=== RUN   TestLedger_RegisteredEntriesSortWithEmbedded
+    migrate_test.go:253: 账本顺序 = [0001_core_baseline.sql 0050_core_test.sql 0100_identity_baseline.sql 0101_group_communication.sql 0102_device_claim.sql 0103_agent_last_source_r31.sql 0104_np_session_created_at.sql 0105_extseat.sql 0106_tempgroup.sql 0107_mcpgw_oauth.sql 0108_extseat_short_name.sql 0110_extseat_expect_reply.sql 0111_extseat_feishu_copy.sql 0112_np_agent_display_name.sql 0113_extseat_groups.sql 0114_agent_feishu_summary_copy.sql 0115_mcpgw_dcr.sql 0116_extseat_dedup.sql 0117_live_consent_targets.sql 0118_feishu_reply_route_phase1.sql 0119_feishu_account_observation.sql 0120_default_rules_distribution.sql 0200_hosted_r30_baseline.sql 0200_hosted_test.sql 0201_hosted_node_access_r31.sql 0300_console_transport_slot.sql 0400_fanout_baseline.sql 0900_cross_test.sql]，要 [0001_core_baseline.sql 0050_core_test.sql 0100_identity_baseline.sql 0101_group_communication.sql 0102_device_claim.sql 0103_agent_last_source_r31.sql 0104_np_session_created_at.sql 0105_extseat.sql 0106_tempgroup.sql 0107_mcpgw_oauth.sql 0108_extseat_short_name.sql 0110_extseat_expect_reply.sql 0111_extseat_feishu_copy.sql 0112_np_agent_display_name.sql 0113_extseat_groups.sql 0114_agent_feishu_summary_copy.sql 0115_mcpgw_dcr.sql 0116_extseat_dedup.sql 0117_live_consent_targets.sql 0118_feishu_reply_route_phase1.sql 0119_feishu_account_observation.sql 0200_hosted_r30_baseline.sql 0200_hosted_test.sql 0201_hosted_node_access_r31.sql 0300_console_transport_slot.sql 0400_fanout_baseline.sql 0900_cross_test.sql]（字典序，与来源无关）
+--- FAIL: TestLedger_RegisteredEntriesSortWithEmbedded (0.00s)
+=== RUN   TestMigrateEntries_AppliesSortedOnceAndRecordsClock
+--- PASS: TestMigrateEntries_AppliesSortedOnceAndRecordsClock (3.19s)
+=== RUN   TestMigrateEntries_RefusesChangedEntry
+--- PASS: TestMigrateEntries_RefusesChangedEntry (3.84s)
+=== RUN   TestMigrateEntries_FailedEntryLeavesNoTrace
+--- PASS: TestMigrateEntries_FailedEntryLeavesNoTrace (3.01s)
+=== RUN   TestMigrateEntries_RejectsBadInputBeforeTouchingDB
+=== RUN   TestMigrateEntries_RejectsBadInputBeforeTouchingDB/缺名字
+=== RUN   TestMigrateEntries_RejectsBadInputBeforeTouchingDB/名字不带_.sql
+=== RUN   TestMigrateEntries_RejectsBadInputBeforeTouchingDB/正文为空
+=== RUN   TestMigrateEntries_RejectsBadInputBeforeTouchingDB/同批撞名
+--- PASS: TestMigrateEntries_RejectsBadInputBeforeTouchingDB (2.66s)
+    --- PASS: TestMigrateEntries_RejectsBadInputBeforeTouchingDB/缺名字 (0.00s)
+    --- PASS: TestMigrateEntries_RejectsBadInputBeforeTouchingDB/名字不带_.sql (0.00s)
+    --- PASS: TestMigrateEntries_RejectsBadInputBeforeTouchingDB/正文为空 (0.00s)
+    --- PASS: TestMigrateEntries_RejectsBadInputBeforeTouchingDB/同批撞名 (0.00s)
+=== RUN   TestMigrateEntries_RejectsZeroClock
+--- PASS: TestMigrateEntries_RejectsZeroClock (2.93s)
+=== RUN   TestMigrateEntries_NilClockUsesReal
+--- PASS: TestMigrateEntries_NilClockUsesReal (3.37s)
+=== RUN   TestMigrateEntries_NilPoolIsError
+--- PASS: TestMigrateEntries_NilPoolIsError (0.00s)
+=== RUN   TestMigrateEntries_LedgerInsertFailureRollsBackDDL
+--- PASS: TestMigrateEntries_LedgerInsertFailureRollsBackDDL (3.29s)
+=== RUN   TestMigrate_ConcurrentRunnersAllSucceed
+    migrate_test.go:636: 账本 25 条（[0001_core_baseline.sql 0100_identity_baseline.sql 0101_group_communication.sql 0102_device_claim.sql 0103_agent_last_source_r31.sql 0104_np_session_created_at.sql 0105_extseat.sql 0106_tempgroup.sql 0107_mcpgw_oauth.sql 0108_extseat_short_name.sql 0110_extseat_expect_reply.sql 0111_extseat_feishu_copy.sql 0112_np_agent_display_name.sql 0113_extseat_groups.sql 0114_agent_feishu_summary_copy.sql 0115_mcpgw_dcr.sql 0116_extseat_dedup.sql 0117_live_consent_targets.sql 0118_feishu_reply_route_phase1.sql 0119_feishu_account_observation.sql 0120_default_rules_distribution.sql 0200_hosted_r30_baseline.sql 0201_hosted_node_access_r31.sql 0300_console_transport_slot.sql 0400_fanout_baseline.sql]），本格按 24 条（原22＋A的0118＋B的0119）写断言（变了就改本格，别改断言数字糊过去）
+--- FAIL: TestMigrate_ConcurrentRunnersAllSucceed (2.89s)
+=== RUN   TestR31HostedBaselineCatalogue
+--- PASS: TestR31HostedBaselineCatalogue (2.83s)
+=== RUN   TestR31HostedEmptyAndR30Adoption
+=== RUN   TestR31HostedEmptyAndR30Adoption/empty
+=== RUN   TestR31HostedEmptyAndR30Adoption/r30-direct-with-data
+--- PASS: TestR31HostedEmptyAndR30Adoption (3.94s)
+    --- PASS: TestR31HostedEmptyAndR30Adoption/empty (0.15s)
+    --- PASS: TestR31HostedEmptyAndR30Adoption/r30-direct-with-data (0.19s)
+=== RUN   TestR31HostedPartialShapeRefusesAdoption
+--- PASS: TestR31HostedPartialShapeRefusesAdoption (4.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store/migrate	75.986s
+FAIL

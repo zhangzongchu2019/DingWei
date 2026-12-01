@@ -1,0 +1,16 @@
+{
+  "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+  "file": "internal/store/migrate/migrations/0120_default_rules_distribution.sql",
+  "old": "CREATE TRIGGER np_rules_release_immutable BEFORE UPDATE OR DELETE",
+  "new": "CREATE TRIGGER np_rules_release_immutable BEFORE DELETE",
+  "command": [
+    "go",
+    "test",
+    "./internal/defaultrules",
+    "-count=1",
+    "-v",
+    "-run",
+    "^TestPGImmutableActivationCASRollbackAndPinnedRead$"
+  ],
+  "extra_probe_sha256": "be02a7887fb37dc1915698b05bf0a4c37285a0a482ba96b61e0ae4c716940aa8"
+}

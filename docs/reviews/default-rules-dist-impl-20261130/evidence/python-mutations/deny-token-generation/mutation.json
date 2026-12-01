@@ -1,0 +1,13 @@
+{
+  "source": "1da8217f4b0e6c08fa55234a0f5dea25210c9700",
+  "file": "tools/sessionhelper/sessionhelper/default_rules.py",
+  "old": "if expected_denial is not _UNSPECIFIED_DENIAL and token != expected_denial:",
+  "new": "if False and expected_denial is not _UNSPECIFIED_DENIAL and token != expected_denial:",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "test_default_rules.DefaultRulesCacheTests.test_denial_persists_and_only_fresh_validated_install_can_recover",
+    "-v"
+  ]
+}

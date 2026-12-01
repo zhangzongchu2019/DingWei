@@ -54,6 +54,9 @@ func parseArgs(raw json.RawMessage, v any) error {
 	return nil
 }
 func (g *Gateway) call(ctx context.Context, seat extseat.Seat, name string, raw json.RawMessage) (any, error) {
+	if g.cfg.Rules != nil && rulesTool(name) {
+		return g.rulesCall(ctx, seat, name, raw)
+	}
 	if !knownTool(name) {
 		return nil, errMethod
 	}

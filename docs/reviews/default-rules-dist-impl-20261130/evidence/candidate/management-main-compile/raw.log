@@ -1,0 +1,4 @@
+# github.com/zhangzongchu2019/dingwei/cmd/workpulse [github.com/zhangzongchu2019/dingwei/cmd/workpulse.test]
+cmd/workpulse/default_rules.go:36:6: multiple-value pool.QueryRow(ctx, repo.SystemCtx(), `SELECT to_regclass('np_rules_release') IS NOT NULL AND to_regclass('np_rules_activation') IS NOT NULL AND to_regclass('np_rules_current') IS NOT NULL AND to_regclass('np_rules_revocation') IS NOT NULL AND to_regclass('np_rules_project_binding') IS NOT NULL AND to_regclass('np_rules_publisher') IS NOT NULL`) (value of type (*sql.Row, error)) in single-value context
+FAIL	github.com/zhangzongchu2019/dingwei/cmd/workpulse [build failed]
+FAIL
