@@ -24,14 +24,17 @@ cases=[
  ('code-storage-privacy','internal/redact/redact.go','out := contactCodePattern.ReplaceAllString(s, `${1}***`)','out := s',go('./internal/m8','^TestFPMProductionAsyncProofAndCodePrivacyPG$'),'FPM_CODE_DURABLE_PRIVACY'),
  ('dedicated-outbox',H,'return true, s.EnqueueContactJob(ctx, j, h.now())','_ = j\n return false,nil',go('./internal/m8','^TestFPMHubBidirectionalRealWSPG$'),'FPM_AGENT_TO_PM_NOT_QUEUED'),
  ('inbound-freeze',I,'if oldGrant != grant || oldDigest != digest {','if false && (oldGrant != grant || oldDigest != digest) {',go('./internal/m8','^TestFPMSelectionAndFrozenInboundPG$'),'FPM_REPLAY_TARGET_CHANGED'),
+ ('frozen-return-authority',H,'if frozen != \"\" {','if false && frozen != \"\" {',go('./internal/m8','^TestFPMFrozenGrantCannotBorrowLaterGroupPermissionPG$'),'FPM_FROZEN_RETURN_BORROWED_GROUP'),
  ('binding-throttle',I,'if count >= 20 {\n\t\t\treturn ErrContactDenied\n\t\t}\n\t\treturn contactAudit(ctx, tx, \"binding_attempt\"','if false && count >= 20 {\n\t\t\treturn ErrContactDenied\n\t\t}\n\t\treturn contactAudit(ctx, tx, \"binding_attempt\"',go('./internal/identity','^TestFPMThrottleAndSuspendedRevokePG$'),'FPM_BINDING_RATE_LIMIT'),
  ('console-instructions','internal/m8/console_feishu_contacts.go',"$('contactCode').textContent=d.command+","$('contactCode').textContent='wrong-command'+",['node','view-service/feishu-contact-regression.js'],'FPM_BROWSER_CODE_INSTRUCTIONS'),
 ]
 results=[];clean=False
 try:
  baseline=out/'positive.log'
- with baseline.open('w') as f:r=subprocess.run(go('./internal/identity','^TestFPM'),cwd=work,stdout=f,stderr=subprocess.STDOUT)
- if r.returncode:raise RuntimeError('positive identity control failed; not a valid mutation run')
+ with baseline.open('w') as f:r=subprocess.run(['go','test','./internal/identity','./internal/m8','-run','^TestFPM','-count=1','-v','-timeout=5m'],cwd=work,stdout=f,stderr=subprocess.STDOUT)
+ if r.returncode:raise RuntimeError('positive identity/Hub controls failed; not a valid mutation run')
+ with (out/'positive-browser.log').open('w') as f:r=subprocess.run(['node','view-service/feishu-contact-regression.js'],cwd=work,stdout=f,stderr=subprocess.STDOUT)
+ if r.returncode:raise RuntimeError('positive browser control failed; not a valid mutation run')
  for name,file,before,after,cmd,marker in cases:
   target=work/file;original=target.read_text()
   if before not in original:raise RuntimeError('mutation anchor missing: '+name)

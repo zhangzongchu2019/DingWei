@@ -521,3 +521,45 @@ func TestFPMOldOwnerAndCrossMemberPathsPG(t *testing.T) {
 		t.Fatal("FPM_OWNER_STOP_REGRESSION", e)
 	}
 }
+
+func TestFPMFrozenGrantCannotBorrowLaterGroupPermissionPG(t *testing.T) {
+	r := fpmFixture(t)
+	ctx := r.e.ctx
+	g := r.grant(t)
+	if _, e := r.pool.Exec(ctx, r.access, `INSERT INTO np_identity(provider,issuer,subject,user_id_lc)VALUES('feishu','devplatform','ou_pm','other')`); e != nil {
+		t.Fatal(e)
+	}
+	if _, e := r.pool.Exec(ctx, r.access, `INSERT INTO np_agent(id,owner_lc,name,name_lc,origin,state,credential_hash,created_at)VALUES('peer','other','peer','peer','selfhost','active','peer-cred',$1)`, r.now); e != nil {
+		t.Fatal(e)
+	}
+	if _, e := r.pool.Exec(ctx, r.access, `INSERT INTO np_group(code,short_name,creator_lc,leader_agent_id,created_at,updated_at)VALUES('G1','frozen-test','zzc',$1,$2,$2)`, r.ag.ID, r.now); e != nil {
+		t.Fatal(e)
+	}
+	if _, e := r.pool.Exec(ctx, r.access, `INSERT INTO np_group_member(code,agent_id,created_at)VALUES('G1',$1,$2),('G1','peer',$2)`, r.ag.ID, r.now); e != nil {
+		t.Fatal(e)
+	}
+	sourceID := identity.ContactDigest("feishu-contact-inbound-v1\x00" + r.principal().ID() + "\x00" + "frozen-in")
+	if e := r.s.ReserveContactInbound(ctx, sourceID, g.ID, identity.ContactDigest("old-body"), true, r.now); e != nil {
+		t.Fatal(e)
+	}
+	if e := r.s.RevokeContact(ctx, "zzc", g.ID, r.now); e != nil {
+		t.Fatal(e)
+	}
+	late := model.Envelope{ID: "late-frozen-return", From: sessionAddress(identity.Lower(r.ag.Name), "u_zzc"), To: "ou_pm#u_zzc#UnifiedRobot", Body: "old contact return", Meta: map[string]any{"fpm_grant": g.ID}}
+	if e := r.e.hub.RouteEnvelope(r.sender(), late); e == nil {
+		t.Fatal("FPM_FROZEN_RETURN_BORROWED_GROUP")
+	}
+	if e := r.s.SelectContact(ctx, r.principal().ID(), "", r.now); e != nil {
+		t.Fatal(e)
+	}
+	_, handled, e := r.e.hub.dispatchFeishuContact(ctx, r.msg("frozen-in", "old-body"), "old-body")
+	if e != nil || !handled {
+		t.Fatal("FPM_FROZEN_INGRESS_MODE_FALLTHROUGH", handled, e)
+	}
+	// A genuinely new operation can still use the unchanged independent group permission.
+	late.ID = "new-independent-group-send"
+	late.Meta = nil
+	if e := r.e.hub.RouteEnvelope(r.sender(), late); e != nil {
+		t.Fatal("FPM_NEW_GROUP_SOURCE_CHANGED", e)
+	}
+}

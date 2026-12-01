@@ -157,7 +157,12 @@ func (h *Hub) dispatchFeishuContact(ctx context.Context, msg model.Message, text
 			body = parts[1]
 		}
 	}
-	if explicit == "" && selected == "" {
+	inboundID := identity.ContactDigest("feishu-contact-inbound-v1\x00" + p.ID() + "\x00" + msg.ID)
+	priorGrant, e := s.ContactInboundGrant(ctx, inboundID)
+	if e != nil {
+		return model.PrefixDispatchResult{}, true, e
+	}
+	if priorGrant == "" && explicit == "" && selected == "" {
 		if u, ok := h.newPlatformFeishuUser(ctx, msg); ok && u.State == identity.UserActive {
 			agents, e := h.Identity.Store.ListAgents(ctx, u.UserIDLC())
 			if e != nil {
@@ -167,11 +172,6 @@ func (h *Hub) dispatchFeishuContact(ctx context.Context, msg model.Message, text
 				return model.PrefixDispatchResult{}, false, nil
 			}
 		}
-	}
-	inboundID := identity.ContactDigest("feishu-contact-inbound-v1\x00" + p.ID() + "\x00" + msg.ID)
-	priorGrant, e := s.ContactInboundGrant(ctx, inboundID)
-	if e != nil {
-		return model.PrefixDispatchResult{}, true, e
 	}
 	var candidates []identity.ContactGrant
 	var names []string
@@ -293,6 +293,24 @@ func (h *Hub) routeFeishuContact(ctx context.Context, env model.Envelope, bot, t
 	}
 	if a == nil {
 		return false, nil
+	}
+	// A persisted contact return never borrows a different permission source,
+	// even if this PM later becomes the owner or a legitimate group peer.
+	frozen := metaString(env.Meta, "fpm_grant")
+	if frozen != "" {
+		if !feishuContactsEnabled() || h.FeishuReplies == nil {
+			return true, identity.ErrContactDenied
+		}
+		g, e := s.CheckContactGrant(ctx, frozen)
+		if e != nil {
+			return true, e
+		}
+		scope, ok := h.FeishuReplies.Scope(bot)
+		if !ok || g.AgentID != a.ID || g.Principal.Bot != bot || g.Principal.OpenID != to || g.Principal.App != scope.App || g.Principal.Tenant != scope.Tenant || g.Principal.Epoch != scope.Epoch {
+			return true, identity.ErrContactDenied
+		}
+		j := identity.ContactJob{ID: env.ID, GrantID: g.ID, AgentID: a.ID, Credential: cred, Bot: bot, Recipient: to, Text: text, Digest: identity.ContactDigest(bot + "\x00" + to + "\x00" + text)}
+		return true, s.EnqueueContactJob(ctx, j, h.now())
 	}
 	recipient, e := h.Identity.Store.ResolveIdentity(ctx, identity.Identity{Provider: "feishu", Issuer: bot, Subject: to})
 	if e == nil && recipient.State == identity.UserActive {
