@@ -360,17 +360,38 @@ func (s *Service) Authenticate(ctx context.Context, bearer string) (Seat, error)
 		if e != nil {
 			return e
 		}
-		if a.Group != "" && !upgraded && !a.routingIdentity {
+		var renewalGroup Group
+		if a.Group != "" {
 			g, err := s.Groups.RecheckGroup(ctx, tx, a, a.checkedAt)
 			if err != nil {
-				return err
+				// An upgraded identity may still use ordinary grants after its old AG expires.
+				// Preserve that identity boundary; never renew the invalid AG.
+				if (!upgraded && !a.routingIdentity) || (!errors.Is(err, extshared.ErrGroupDissolved) && !errors.Is(err, extshared.ErrTargetNotInAG) && !errors.Is(err, extshared.ErrNotPermitted)) {
+					return err
+				}
+			} else {
+				if _, err = s.current(a, g); err != nil {
+					return err
+				}
+				renewalGroup = g
 			}
-			now, err = s.current(a, g)
-			if err != nil {
-				return err
+		}
+		now = s.now() // Re-sample after every possible lock wait, including throttled requests.
+		if now.Before(a.checkedAt) {
+			return extshared.ErrNotPermitted
+		}
+		if !now.Before(a.ExpiresAt) {
+			return extshared.ErrTokenExpired
+		}
+		if renewalGroup.Code != "" {
+			if e = s.Groups.RenewGroup(ctx, tx, renewalGroup, now); e != nil {
+				return e
 			}
-		} else {
-			now = s.now()
+		}
+		// A row lock above serializes concurrent polls; no renewal UPDATE in this window (existing row locks remain).
+		// Comparing the stored horizon also upgrades still-live 14-day legacy tokens immediately.
+		if a.ExpiresAt.After(now.Add(extshared.TokenTTL - extshared.RenewalWriteInterval)) {
+			return nil
 		}
 
 		expiry := now.Add(extshared.TokenTTL)

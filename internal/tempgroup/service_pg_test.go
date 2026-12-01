@@ -204,6 +204,10 @@ func TestRealGroupsPG(t *testing.T) {
 		if e = touch("poll", extshared.GroupUseKind("poll")); !errors.Is(e, extshared.ErrNotPermitted) {
 			t.Fatal("poll renewed")
 		}
+		// Keep the equal-TTL token live so this remains an exact group-boundary test.
+		if _, err := f.p.Exec(f.ctx, f.s.Access, `UPDATE np_extseat_token SET expires_at=$1 WHERE id=$2`, expiry.Add(time.Hour), a.TokenID); err != nil {
+			t.Fatal(err)
+		}
 		f.now = expiry
 		if e = f.seats.Recheck(f.ctx, a); !errors.Is(e, extshared.ErrGroupDissolved) {
 			t.Fatal("exact expiry accepted", e)
