@@ -41,18 +41,31 @@ class OutboundRecovery:
                     'reason':'request_id_required','retryable':False}
         async def submit(to, body, meta, request_id):
             try:
+                old=await asyncio.to_thread(self.queue.has_request,request_id)
+                resolver=getattr(self.broker,'resolver',None)
                 cap=self.broker.recovery
                 targets=cap.get('targets',[]) if cap and cap.get('targets_available',True) else []
-                if not bypass_external_classifier(to,targets) and self.queue.external_target(to):
-                    return await self.send_external(to,body,meta,request_id)
+                negotiated=resolver is not None and resolver.negotiated
+                # A negotiated Agent miss never downgrades to legacy lookup or external_send.
+                agent_input=negotiated and isinstance(to,str) and '#' not in to
+                display_input=isinstance(to,str) and ' ' in to and '#' not in to
+                if not old and self.queue.external_target(to):
+                    legacy_agent=not negotiated and bypass_external_classifier(to,targets)
+                    if not agent_input and not display_input and not legacy_agent:
+                        return await self.send_external(to,body,meta,request_id)
                 accept_new=not (self.broker.connection is not None and self._unsupported_ws is self.broker.connection and not cap)
+                if not old and negotiated:
+                    binding,sender=await resolver.resolve(to)
+                    if not self.broker.recovery or self.broker.recovery['sender_id']!=sender:
+                        raise QueueRejected('sender_identity_changed',True)
+                    cap=self.broker.recovery
+                    return await asyncio.to_thread(self.queue.submit,request_id,to,body,meta,actor_id=cap['sender_id'],resolved_binding=binding,accept_new=accept_new)
                 try:
-                    # Preserve exact full/internal/cache/replay behavior first.
                     return await asyncio.to_thread(self.queue.submit,request_id,to,body,meta,actor_id=cap['sender_id'] if cap else None,accept_new=accept_new)
                 except QueueRejected as error:
-                    if error.reason not in ('target_identity_unavailable','invalid_target') or not isinstance(to,str) or '#' in to or to.startswith('@') or re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_-]{0,127}\.[A-Za-z0-9_][A-Za-z0-9_-]{0,127}',to):
+                    if old or error.reason not in ('target_identity_unavailable','invalid_target') or not isinstance(to,str) or '#' in to or to.startswith('@') or re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_-]{0,127}\.[A-Za-z0-9_][A-Za-z0-9_-]{0,127}',to):
                         raise
-                    # No directory lookup, alias insertion, or retry of a body.
+                    # Retain the r691b helper-only path on old, unnegotiated Hubs.
                     binding=resolve_external_target(to,targets)
                     if self.broker.recovery is not cap:
                         raise QueueRejected('target_identity_unavailable',True)
@@ -60,10 +73,11 @@ class OutboundRecovery:
             except (QueueCommitUnknown,sqlite3.Error,OSError):
                 return {'phase':'unknown','accepted_by':'unknown','outcome':'unknown','reason':'local_queue_unavailable','request_id':request_id,'status_ref':request_id,'retryable':False}
             except QueueRejected as exc:
-                if exc.reason=='target_identity_unavailable':self._needs_catalog_refresh=True
+                candidates=getattr(exc,'candidates',None)
+                total=getattr(exc,'candidate_total',len(candidates) if candidates is not None else 0)
                 return {'phase':'rejected','accepted_by':'none','outcome':'definitive_failure',
                         'reason':exc.reason,'retryable':exc.retryable,'request_id':request_id,
-                        **({'candidates':exc.candidates,'candidate_total':exc.candidate_total,'candidates_truncated':exc.candidate_total>len(exc.candidates)} if hasattr(exc,'candidates') else {})}
+                        **({'candidates':candidates,'candidate_total':total,'candidates_truncated':total>len(candidates)} if candidates is not None else {})}
         async def status(request_id):
             if not isinstance(request_id,str) or not 0<len(request_id)<=128:
                 return {'phase':'rejected','accepted_by':'none','outcome':'definitive_failure','reason':'invalid_request_id','retryable':False}

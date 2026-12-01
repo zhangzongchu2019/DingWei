@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/sessionhelper/tests",
+    "-p",
+    "test_target_resolver.py"
+  ],
+  "phase": "target",
+  "label": "legacy-source-regression",
+  "uid": 1001,
+  "start": "2026-11-30T16:29:30.974440+00:00",
+  "source": "6e69a262b0650e2c7499a788166a7c617812e33a",
+  "dirty": true,
+  "input_diff_sha256": "bbc4f0c6559561997498cab2e5ee90efa71242520c6868a60f86cc91ef03b01f",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; external address resolver implementation gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.jc2p3xmg",
+  "untracked_hashes": {},
+  "status_before": " M tools/sessionhelper/sessionhelper/outbound_queue.py\n M tools/sessionhelper/tests/test_target_resolver.py\n"
+}

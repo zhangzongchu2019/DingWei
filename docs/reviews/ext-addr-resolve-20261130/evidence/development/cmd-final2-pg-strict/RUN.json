@@ -1,0 +1,23 @@
+{
+  "command": [
+    "go",
+    "test",
+    "-count=1",
+    "-v",
+    "./cmd/workpulse"
+  ],
+  "phase": "target",
+  "label": "cmd-final2-pg-strict",
+  "uid": 1001,
+  "start": "2026-11-30T16:28:12.842529+00:00",
+  "source": "6e69a262b0650e2c7499a788166a7c617812e33a",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; external address resolver implementation gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.9m8ih4hs",
+  "untracked_hashes": {},
+  "status_before": "",
+  "status_after": "",
+  "rc": -15,
+  "end": "2026-11-30T16:29:30.984402+00:00"
+}

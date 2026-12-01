@@ -1,0 +1,25 @@
+{
+  "command": [
+    "go",
+    "test",
+    "-count=1",
+    "-v",
+    "-run",
+    "^TestExternalTargetOldAndNewHelperPG$",
+    "./internal/m8"
+  ],
+  "phase": "target",
+  "label": "end-to-end",
+  "uid": 1001,
+  "start": "2026-11-30T16:21:50.487262+00:00",
+  "source": "6b9335d40989eea8f0e70b80664bd24cb3434e78",
+  "dirty": true,
+  "input_diff_sha256": "f584b2c6aad9bcc061a17fc90349c42aced9d65fb39d5cee9c187489b3d35e19",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; external address resolver implementation gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.hdaoe1q7",
+  "untracked_hashes": {},
+  "status_before": " M docs/reviews/ext-addr-resolve-20261130/run_mutations.py\n M internal/m8/agent_from_rewrite_test.go\n M internal/m8/ext_target_fix_test.go\n",
+  "status_after": " M docs/reviews/ext-addr-resolve-20261130/run_mutations.py\n M internal/m8/agent_from_rewrite_test.go\n M internal/m8/ext_target_fix_test.go\n",
+  "rc": 1,
+  "end": "2026-11-30T16:22:16.191287+00:00"
+}

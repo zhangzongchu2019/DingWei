@@ -1,0 +1,7 @@
+# github.com/zhangzongchu2019/dingwei/internal/m8 [github.com/zhangzongchu2019/dingwei/internal/m8.test]
+internal/m8/target_resolve_test.go:3:2: "context" imported and not used
+internal/m8/target_resolve_test.go:110:11: assignment mismatch: 2 variables but groups.Dissolve returns 1 value
+internal/m8/target_resolve_test.go:110:49: cannot use target.OwnerLC (variable of type string) as extshared.AGCode value in argument to groups.Dissolve
+internal/m8/target_resolve_test.go:110:64: cannot use "SAR revoke between resolution and enqueue" (untyped string constant) as time.Time value in argument to groups.Dissolve
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8 [build failed]
+FAIL

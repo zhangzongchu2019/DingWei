@@ -1,0 +1,43 @@
+=== RUN   TestSendTargetMatrixPG
+2026/11/30 16:24:06 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:24:06 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:24:09 session handshake timing key_id=u_zzc session=opus50ts total=2ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+    target_resolve_test.go:172: SAR_MATRIX external offline form=0 durable=1 pull=1 ack=1
+    target_resolve_test.go:172: SAR_MATRIX external offline form=1 durable=1 pull=1 ack=1
+    target_resolve_test.go:172: SAR_MATRIX external offline form=2 durable=1 pull=1 ack=1
+    target_resolve_test.go:172: SAR_MATRIX external offline form=3 durable=1 pull=1 ack=1
+    target_resolve_test.go:172: SAR_MATRIX external online form=0 durable=1 pull=1 ack=1
+    target_resolve_test.go:172: SAR_MATRIX external online form=1 durable=1 pull=1 ack=1
+    target_resolve_test.go:172: SAR_MATRIX external online form=2 durable=1 pull=1 ack=1
+    target_resolve_test.go:172: SAR_MATRIX external online form=3 durable=1 pull=1 ack=1
+2026/11/30 16:24:09 session handshake timing key_id=u_inside session=ag13 total=3ms register=1ms accept=0s conn_seq=1ms onboard=0s register_lock=0s
+2026/11/30 16:24:09 session delivery lease release decision=requeue key_id=u_inside session=ag13 conn_seq=1 reason=session_reconnected released=0
+{"conn_seq":1,"event":"session_end","last_worker_type":"session_capabilities","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":156,"queue_peak_items":1,"reader_age_ms":10,"reader_frame_bytes":156,"reader_frame_type":"text","reason":"reader_error","session":"ag13","utc":"2026-11-30T16:24:09.388789266Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":10,"write_budget_ms":5000,"write_bytes":4293}
+2026/11/30 16:24:09 session delivery lease release decision=requeue key_id=u_inside session=ag13 conn_seq=1 reason=session_disconnected released=0
+2026/11/30 16:24:09 session route decision=durable_queued key_id=u_inside session=ag13 client_present=false conn_seq=0 delivery_id=dw-dlv_ef737647524ba5a43bff06b3227f6cbe source_message_id=823191a1ff8653d518f752289ab06c56
+    target_resolve_test.go:250: SAR_MATRIX internal online=false form=0 durable=1
+    target_resolve_test.go:250: SAR_MATRIX internal online=false form=1 durable=1
+2026/11/30 16:24:09 session route decision=durable_queued key_id=u_inside session=ag13 client_present=false conn_seq=0 delivery_id=dw-dlv_4f4a6f96530dab97270fa1dbd32045e0 source_message_id=287a9ccd7d723c5c8e47fd8a25ac2c95
+    target_resolve_test.go:250: SAR_MATRIX internal online=false form=2 durable=1
+2026/11/30 16:24:09 session route decision=durable_queued key_id=u_inside session=ag13 client_present=false conn_seq=0 delivery_id=dw-dlv_b0a94c831a2eb9b1366d10bec1c45993 source_message_id=26a0d0c27420c412111691569dc0459d
+    target_resolve_test.go:250: SAR_MATRIX internal online=false form=3 durable=1
+2026/11/30 16:24:09 session route decision=durable_queued key_id=u_inside session=ag13 client_present=false conn_seq=0 delivery_id=dw-dlv_8711c250c46adad583132b6d9d576759 source_message_id=cfe0d717897b188aaa15a87e0f5a7a44
+2026/11/30 16:24:09 session handshake timing key_id=u_inside session=ag13 total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 16:24:09 session delivery lease release decision=requeue key_id=u_inside session=ag13 conn_seq=2 reason=session_reconnected released=0
+2026/11/30 16:24:12 session route decision=durable_queued key_id=u_inside session=ag13 client_present=true conn_seq=2 delivery_id=dw-dlv_482e0a8c204f33e416886b02810a831b source_message_id=4fb4354f1cbab975f9cc5b3e257eebf2
+    target_resolve_test.go:250: SAR_MATRIX internal online=true form=0 durable=1
+2026/11/30 16:24:13 session route decision=durable_queued key_id=u_inside session=ag13 client_present=true conn_seq=2 delivery_id=dw-dlv_f7e3d3758ef99e0eac241d122920c7cf source_message_id=d0edaa77421874fe9ec300d7168f5c32
+    target_resolve_test.go:250: SAR_MATRIX internal online=true form=1 durable=1
+2026/11/30 16:24:14 session route decision=durable_queued key_id=u_inside session=ag13 client_present=true conn_seq=2 delivery_id=dw-dlv_4b2b76cf86becc6a6f2768ab9877ea49 source_message_id=76d2c9bffbb85c36a38a184c94471cf0
+    target_resolve_test.go:250: SAR_MATRIX internal online=true form=2 durable=1
+2026/11/30 16:24:15 session route decision=durable_queued key_id=u_inside session=ag13 client_present=true conn_seq=2 delivery_id=dw-dlv_2b6f37f9210048f980f7eb413390e307 source_message_id=54b3d5f2290076c201e2260d5dac44fb
+    target_resolve_test.go:250: SAR_MATRIX internal online=true form=3 durable=1
+    target_resolve_test.go:273: SAR_TRANSACTION_REAUTHORIZE revoked target admitted
+{"conn_seq":2,"event":"session_end","last_worker_type":"delivery_ack","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":308,"queue_peak_items":1,"reader_age_ms":12,"reader_frame_bytes":308,"reader_frame_type":"text","reason":"reader_eof","session":"ag13","utc":"2026-11-30T16:24:16.444170037Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":12,"write_budget_ms":20000,"write_bytes":464}
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":392,"queue_peak_items":1,"reader_age_ms":922,"reader_frame_bytes":382,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-11-30T16:24:16.444325692Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":920,"write_budget_ms":5000,"write_bytes":378}
+2026/11/30 16:24:16 session delivery lease release decision=requeue key_id=u_inside session=ag13 conn_seq=2 reason=session_disconnected released=8
+2026/11/30 16:24:17 session delivery drain skipped decision=stale_or_offline_client key_id=u_inside session=ag13 conn_seq=2 client_present=false
+--- FAIL: TestSendTargetMatrixPG (10.97s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	10.977s
+FAIL

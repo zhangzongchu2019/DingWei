@@ -1,0 +1,9 @@
+{
+  "checked": [
+    "private_key",
+    "bearer_header",
+    "secret_env_assignment"
+  ],
+  "hits": [],
+  "scope": "synthetic local test evidence only; no production env/credential files collected"
+}

@@ -1,0 +1,6 @@
+=== RUN   TestSendTargetAmbiguityDedupAndInvalidFull
+    send_target_test.go:57: SAR_UNIQUENESS got={Status:unique Target:0xc00011b520 Candidates:[] Total:0} err=<nil>
+--- FAIL: TestSendTargetAmbiguityDedupAndInvalidFull (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/identity	0.003s
+FAIL

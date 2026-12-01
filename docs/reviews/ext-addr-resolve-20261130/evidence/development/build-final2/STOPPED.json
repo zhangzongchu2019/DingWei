@@ -1,0 +1,1 @@
+{"utc": "2026-11-30T16:29:30.891101+00:00", "reason": "Self-review found legacy-helper downgrade/change-sender/upgrade cache scoping gap; bind candidate index to authenticated sender and add regression before final gates", "pids": [1069282, 1069726, 1070485, 1070490, 1070491, 1071510, 1071512]}

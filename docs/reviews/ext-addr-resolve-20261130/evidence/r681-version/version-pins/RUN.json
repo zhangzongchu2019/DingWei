@@ -1,0 +1,25 @@
+{
+  "command": [
+    "go",
+    "test",
+    "-count=1",
+    "-v",
+    "-run",
+    "^(TestVersionMatchesRepositoryVersionFile|TestViewHealthVersionMatchesDeploymentVersion|TestVersionIsAheadOfLastReleasedVersion|TestHelperVersionMatchesGoVersion|TestR60ReleasePins)$",
+    "./internal/version"
+  ],
+  "phase": "r681",
+  "label": "version-pins",
+  "uid": 1001,
+  "start": "2026-11-30T18:46:13.879494+00:00",
+  "source": "5449fac34a0b50d66b11c8966347dbd2ee9c0e01",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; r68.1 version-only .51 gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.pfuzxpo5",
+  "untracked_hashes": {},
+  "status_before": "",
+  "status_after": "",
+  "rc": 0,
+  "end": "2026-11-30T18:46:15.983314+00:00"
+}

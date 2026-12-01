@@ -282,22 +282,25 @@ type client struct {
 }
 
 type sessionClient struct {
-	inputSafetyV1      bool
-	inputSafety        *injectionSafetyState
-	ingress            *sessionIngress
-	credentialIdentity bool
-	writeGate          chan struct{}
-	writeGateOnce      sync.Once
-	touchNotify        chan struct{}
-	lastPongAt         time.Time
-	lastReadAt         time.Time
-	subAgentMu         sync.Mutex // serializes scoped writes with reports/closure
-	subAgentsV1        bool       // stateMu; only current credential connection can negotiate
-	subTreeReady       bool
-	subTreeRevision    int64
-	inboxLag           *inboxLagCache // Observational, bound to this authenticated connection.
-	lastInboxAttempt   time.Time
-	lastInboxQuery     time.Time
+	targetResolveNonce  string // stateMu; current authenticated WS only
+	targetResolveWindow time.Time
+	targetResolveCount  int
+	inputSafetyV1       bool
+	inputSafety         *injectionSafetyState
+	ingress             *sessionIngress
+	credentialIdentity  bool
+	writeGate           chan struct{}
+	writeGateOnce       sync.Once
+	touchNotify         chan struct{}
+	lastPongAt          time.Time
+	lastReadAt          time.Time
+	subAgentMu          sync.Mutex // serializes scoped writes with reports/closure
+	subAgentsV1         bool       // stateMu; only current credential connection can negotiate
+	subTreeReady        bool
+	subTreeRevision     int64
+	inboxLag            *inboxLagCache // Observational, bound to this authenticated connection.
+	lastInboxAttempt    time.Time
+	lastInboxQuery      time.Time
 
 	heartbeat            *sessionHeartbeatCache // Observational self-report, bound to this authenticated connection.
 	lastHeartbeatAttempt time.Time              // Read/written under h.mu; rejected attempts do not renew the cache.
@@ -1548,6 +1551,9 @@ func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmi
 		delete(env.Meta, "source_session_name")
 		delete(env.Meta, hubIngressMetaKey)
 		env.Meta[hubIngressMetaKey] = hubIngressAgent
+		if h.handleTargetResolve(r.Context(), c, env) {
+			continue
+		}
 		if h.handleExternalSend(r.Context(), c, env) {
 			continue
 		}
@@ -3532,6 +3538,31 @@ func (h *Hub) RouteEnvelope(ctx context.Context, env model.Envelope) error {
 				systemAddressName, metaString(env.Meta, "type"), env.From, env.ID)
 			return nil
 		}
+		if canonical, resolveErr := h.resolveAgentAlias(ctx, from, env, to.SessionName); resolveErr != nil {
+			return resolveErr
+		} else if canonical != "" {
+			full := h.resolveNewPlatformVisibleSession(ctx, canonical)
+			if !full.found {
+				return errors.New("target_directory_unavailable")
+			}
+			// Alias resolution is not permission to cross the existing
+			// connection-publication barrier. Known offline endpoints remain
+			// queueable; a still-unpublished admission retains the old error.
+			h.mu.Lock()
+			unpublished := h.capabilityPendingAdmissions[terminalKey(full.keyID, full.sessionName)] != nil && h.sessionClients[full.keyID][full.sessionName] == nil
+			h.mu.Unlock()
+			if unpublished {
+				return errGroupAgentNotFound
+			}
+			if handled, routeErr := h.routeExternalSeat(ctx, full.keyID, full.sessionName, env); handled {
+				return routeErr
+			}
+			if err := h.enforceAgentGrouping(ctx, from, env, full.keyID, full.sessionName); err != nil {
+				return err
+			}
+			env.To = sessionAddress(full.sessionName, full.keyID)
+			return h.routeToSession(ctx, full.keyID, full.sessionName, env, from.Kind == addressFeishu)
+		}
 		// 常规同 key 且在线 → 快路径直投
 		if to.KeyID == from.KeyID && h.sessionOnline(to.KeyID, to.SessionName) {
 			if err := h.enforceAgentGrouping(ctx, from, env, to.KeyID, to.SessionName); err != nil {
@@ -4056,6 +4087,15 @@ func (h *Hub) prepareSessionSelector(ctx context.Context, sourceKeyID, sourceSes
 		// to/from key match and performs Feishu delivery.
 		if isAddressableFeishuID(sessionName) {
 			env.To = feishuAddress(sessionName, sourceKeyID, h.defaultBotName())
+			env.From = sessionAddress(sourceSession, sourceKeyID)
+			env.Body = body
+			return true, env, nil
+		}
+		from := address{Kind: addressSession, KeyID: sourceKeyID, SessionName: sourceSession}
+		if canonical, e := h.resolveAgentAlias(ctx, from, env, sessionName); e != nil {
+			return true, env, e
+		} else if canonical != "" {
+			env.To = sessionAddress(canonical, sourceKeyID)
 			env.From = sessionAddress(sourceSession, sourceKeyID)
 			env.Body = body
 			return true, env, nil

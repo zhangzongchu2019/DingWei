@@ -60,6 +60,7 @@ class OutboundQueue:
             CREATE TABLE IF NOT EXISTS outbound_event(seq INTEGER PRIMARY KEY AUTOINCREMENT,source_id TEXT NOT NULL,ts REAL NOT NULL,data TEXT NOT NULL);
             CREATE INDEX IF NOT EXISTS outbound_event_source ON outbound_event(source_id,seq);
             CREATE TABLE IF NOT EXISTS outbound_target(alias TEXT PRIMARY KEY, agent_id TEXT NOT NULL, full_name TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS outbound_target_candidate(alias TEXT NOT NULL, agent_id TEXT NOT NULL, full_name TEXT NOT NULL, PRIMARY KEY(alias,agent_id));
             CREATE TABLE IF NOT EXISTS outbound_peer(key TEXT PRIMARY KEY,value TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS outbound_external_request(
               request_id TEXT PRIMARY KEY, source_id TEXT NOT NULL UNIQUE,
@@ -77,6 +78,18 @@ class OutboundQueue:
 
             ''')
 
+            # A legacy helper can change sender_id while it knows only the old
+            # unique-alias table. Re-upgrade must not use another sender's index.
+            db.execute('BEGIN IMMEDIATE')
+            sender=db.execute("SELECT value FROM outbound_peer WHERE key='sender_id'").fetchone()
+            current_sender=sender[0] if sender else ''
+            indexed=db.execute("SELECT value FROM outbound_peer WHERE key='candidate_sender_id'").fetchone()
+            if indexed is None or indexed[0]!=current_sender:
+                db.execute('DELETE FROM outbound_target_candidate')
+                db.execute('INSERT OR IGNORE INTO outbound_target_candidate SELECT alias,agent_id,full_name FROM outbound_target')
+                db.execute("INSERT OR REPLACE INTO outbound_peer VALUES('candidate_sender_id',?)",(current_sender,))
+            db.commit()
+
     @contextlib.contextmanager
     def db(self):
         db = sqlite3.connect(self.path, timeout=2, isolation_level=None)
@@ -92,11 +105,13 @@ class OutboundQueue:
             db.execute('BEGIN IMMEDIATE')
             old=db.execute("SELECT value FROM outbound_peer WHERE key='sender_id'").fetchone()
             db.execute("INSERT OR REPLACE INTO outbound_peer VALUES('sender_id',?)", (sender_id,))
+            db.execute("INSERT OR REPLACE INTO outbound_peer VALUES('candidate_sender_id',?)", (sender_id,))
             if old and old[0]!=sender_id:
                 db.execute("UPDATE outbound_request SET state=CASE WHEN ever_attempted=1 THEN 'unknown' ELSE 'rejected' END,reason='sender_identity_changed',body=CASE WHEN ever_attempted=0 THEN '' ELSE body END,meta=CASE WHEN ever_attempted=0 THEN '{}' ELSE meta END WHERE sender_id!=? AND state IN ('local_queued','unknown')",(sender_id,))
             if targets is None and old and old[0]==sender_id:
                 db.commit();return
             db.execute('DELETE FROM outbound_target')
+            db.execute('DELETE FROM outbound_target_candidate')
             if targets is None:
                 db.commit();return
             for target in targets[:1024]:
@@ -107,8 +122,13 @@ class OutboundQueue:
                 if not isinstance(aliases, list): continue
                 for alias in [full, *aliases[:2]]:
                     if isinstance(alias, str) and 0 < len(alias) <= 256:
-                        db.execute('INSERT OR REPLACE INTO outbound_target VALUES(?,?,?)', (alias.lower(), aid, full))
+                        db.execute('INSERT OR REPLACE INTO outbound_target_candidate VALUES(?,?,?)', (alias.lower(), aid, full))
+            db.execute('INSERT INTO outbound_target SELECT alias,min(agent_id),min(full_name) FROM outbound_target_candidate GROUP BY alias HAVING count(*)=1')
             db.commit()
+
+    def has_request(self, request_id):
+        with self.db() as db:
+            return bool(db.execute('SELECT 1 FROM outbound_request WHERE request_id=?',(request_id,)).fetchone())
 
     def sender(self):
         with self.db() as db:
@@ -199,7 +219,7 @@ class OutboundQueue:
             raise QueueRejected('invalid_request_id')
         if not isinstance(body, str) or not body.strip() or len(body.encode()) > (1 << 20):
             raise QueueRejected('invalid_body')
-        if not isinstance(target, str) or not target or len(target) > 512:
+        if not isinstance(target, str) or not target or len(target.encode('utf-8')) > 512 or any(ord(c)<32 or ord(c)==127 for c in target):
             raise QueueRejected('invalid_target')
         if target.startswith(('#','@')) or len(target.split('#',1)[0].split('.'))>2:
             raise QueueRejected('outbound_recovery_unsupported')
@@ -226,7 +246,12 @@ class OutboundQueue:
             # Names are only lookup inputs. The stable ID is pinned before any
             # body write, including an admission made while the WS is offline.
             alias = target.lower()
-            binding = resolved_binding if resolved_binding is not None else db.execute('SELECT * FROM outbound_target WHERE alias=?', (alias,)).fetchone()
+            bindings = db.execute('SELECT * FROM outbound_target_candidate WHERE alias=?', (alias,)).fetchall()
+            if resolved_binding is None and len(bindings)>1:
+                error=QueueRejected('target_ambiguous')
+                error.candidates=[{'full_name':r['full_name']} for r in bindings[:32]]
+                raise error
+            binding = resolved_binding if resolved_binding is not None else (bindings[0] if bindings else None)
             if not sender or not binding: raise QueueRejected('target_identity_unavailable', True)
             count, size = db.execute("SELECT count(*),COALESCE(sum(length(CAST(body AS BLOB))+length(CAST(meta AS BLOB))),0) FROM outbound_request WHERE state IN ('local_queued','unknown')").fetchone()
             cutoff = now - self.retention

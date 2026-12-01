@@ -1,0 +1,114 @@
+[
+  {
+    "test": "TestR64AArchiveChild",
+    "context": [
+      "=== RUN   TestR64AArchiveDryRunMissingAndOldSchemaNeverCreatesOrMigrates",
+      "=== RUN   TestR64AArchiveDryRunMissingAndOldSchemaNeverCreatesOrMigrates/missing",
+      "=== RUN   TestR64AArchiveDryRunMissingAndOldSchemaNeverCreatesOrMigrates/old_schema",
+      "--- PASS: TestR64AArchiveDryRunMissingAndOldSchemaNeverCreatesOrMigrates (0.03s)",
+      "    --- PASS: TestR64AArchiveDryRunMissingAndOldSchemaNeverCreatesOrMigrates/missing (0.01s)",
+      "    --- PASS: TestR64AArchiveDryRunMissingAndOldSchemaNeverCreatesOrMigrates/old_schema (0.01s)",
+      "=== RUN   TestR64AArchiveChild",
+      "    delivery_archive_readonly_test.go:158: standalone CLI subprocess helper",
+      "--- SKIP: TestR64AArchiveChild (0.00s)"
+    ]
+  },
+  {
+    "test": "TestDCRAdditiveMigrationOldBinaryAndForward",
+    "context": [
+      "=== RUN   TestSchedulerCronPlanR16NotificationTiers",
+      "--- PASS: TestSchedulerCronPlanR16NotificationTiers (0.19s)",
+      "=== RUN   TestRunWiresConsoleAdminDoor",
+      "--- PASS: TestRunWiresConsoleAdminDoor (0.00s)",
+      "=== RUN   TestRunSetsAdminNewPlatformBeforeMount",
+      "--- PASS: TestRunSetsAdminNewPlatformBeforeMount (0.00s)",
+      "=== RUN   TestDCRAdditiveMigrationOldBinaryAndForward",
+      "    mcpgw_dcr_rollback_test.go:34: requires independently built frozen 4a349ee5 executable via DW_DCR_OLD_BINARY",
+      "--- SKIP: TestDCRAdditiveMigrationOldBinaryAndForward (0.00s)"
+    ]
+  },
+  {
+    "test": "TestNPSessionPG8To9AndR50BinaryCompatibility",
+    "context": [
+      "2026/11/30 16:38:46 session delivery lease release decision=requeue key_id=u_zzc session=seat1 conn_seq=2 reason=session_disconnected released=0",
+      "2026/11/30 16:38:46 session handshake timing key_id=u_zzc session=seat1 total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s",
+      "2026/11/30 16:38:46 session capability file_upload_v1=true key_id=u_zzc session=seat1 conn_seq=3",
+      "2026/11/30 16:38:46 session delivery lease release decision=requeue key_id=u_zzc session=seat1 conn_seq=3 reason=session_reconnected released=0",
+      "{\"conn_seq\":3,\"event\":\"session_end\",\"last_worker_type\":\"other\",\"limit\":\"none\",\"peer_close_code\":\"unknown\",\"phase\":\"online\",\"physical_write_active\":false,\"physical_write_reason\":\"none\",\"pong_age_ms\":\"unknown\",\"queue_bytes\":0,\"queue_items\":0,\"queue_peak_bytes\":997,\"queue_peak_items\":1,\"reader_age_ms\":27,\"reader_frame_bytes\":263,\"reader_frame_type\":\"text\",\"reason\":\"reader_eof\",\"session\":\"seat1\",\"utc\":\"2026-11-30T16:38:46.887582149Z\",\"waiting_writers\":0,\"worker_age_ms\":\"unknown\",\"write_age_ms\":31,\"write_budget_ms\":20000,\"write_bytes\":494}",
+      "--- PASS: TestUpgradeRotationKeepsNewCredentialOnSharedWork (1.63s)",
+      "=== RUN   TestNPSessionPG8To9AndR50BinaryCompatibility",
+      "    np_session_migration_binary_test.go:26: set independently built current and certified R50 binary paths",
+      "--- SKIP: TestNPSessionPG8To9AndR50BinaryCompatibility (0.00s)"
+    ]
+  },
+  {
+    "test": "TestR31OldBinarySchemaReadCompatibility",
+    "context": [
+      "2026/11/30 16:39:17 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true",
+      "2026/11/30 16:39:17 delivery expiry sweep failed: sql: database is closed",
+      "2026/11/30 16:39:17 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true",
+      "2026/11/30 16:39:18 delivery expiry sweep failed: sql: database is closed",
+      "2026/11/30 16:39:18 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true",
+      "--- PASS: TestR31AdminNodeAPIAndOneTimeCredential (3.78s)",
+      "=== RUN   TestR31OldBinarySchemaReadCompatibility",
+      "    r31_rollback_compat_test.go:23: requires independently built R30 binary via R31_R30_BINARY",
+      "--- SKIP: TestR31OldBinarySchemaReadCompatibility (0.00s)"
+    ]
+  },
+  {
+    "test": "TestHLCFaultProcessMatrix",
+    "context": [
+      "2026/11/30 16:39:28 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s",
+      "--- PASS: TestSessionHistoryDisabledStateWriteFailureWarnsOnceAndHubRemainsAvailable (0.03s)",
+      "=== RUN   TestSessionHistoryOffThenOnStartupPersistsDisabledGap",
+      "--- PASS: TestSessionHistoryOffThenOnStartupPersistsDisabledGap (0.04s)",
+      "=== RUN   TestSessionKeepaliveStartupReadsEnvironmentAndRejectsInvalid",
+      "--- PASS: TestSessionKeepaliveStartupReadsEnvironmentAndRejectsInvalid (0.00s)",
+      "=== RUN   TestHLCFaultProcessMatrix",
+      "    shutdown_fault_process_test.go:94: isolated fault/watchdog runner tests/hlc/fault_matrix.py",
+      "--- SKIP: TestHLCFaultProcessMatrix (0.00s)"
+    ]
+  },
+  {
+    "test": "TestHLCBindFailure",
+    "context": [
+      "--- PASS: TestSessionHistoryOffThenOnStartupPersistsDisabledGap (0.04s)",
+      "=== RUN   TestSessionKeepaliveStartupReadsEnvironmentAndRejectsInvalid",
+      "--- PASS: TestSessionKeepaliveStartupReadsEnvironmentAndRejectsInvalid (0.00s)",
+      "=== RUN   TestHLCFaultProcessMatrix",
+      "    shutdown_fault_process_test.go:94: isolated fault/watchdog runner tests/hlc/fault_matrix.py",
+      "--- SKIP: TestHLCFaultProcessMatrix (0.00s)",
+      "=== RUN   TestHLCBindFailure",
+      "    shutdown_fault_process_test.go:329: isolated startup failure runner",
+      "--- SKIP: TestHLCBindFailure (0.00s)"
+    ]
+  },
+  {
+    "test": "TestHLCLoadMatrix",
+    "context": [
+      "=== RUN   TestShutdownFeishuRemoteReceiverUsesExistingRootGate",
+      "--- PASS: TestShutdownFeishuRemoteReceiverUsesExistingRootGate (0.00s)",
+      "=== RUN   TestShutdownFeishuAdmittedCallbackKeepsWorkBudget",
+      "--- PASS: TestShutdownFeishuAdmittedCallbackKeepsWorkBudget (0.00s)",
+      "=== RUN   TestHLCLoadProcessChild",
+      "--- PASS: TestHLCLoadProcessChild (0.00s)",
+      "=== RUN   TestHLCLoadMatrix",
+      "    shutdown_load_test.go:563: isolated actual-process matrix: tests/hlc/process_matrix.py",
+      "--- SKIP: TestHLCLoadMatrix (0.00s)"
+    ]
+  },
+  {
+    "test": "TestHLCS007Full",
+    "context": [
+      "--- PASS: TestShutdownFeishuAdmittedCallbackKeepsWorkBudget (0.00s)",
+      "=== RUN   TestHLCLoadProcessChild",
+      "--- PASS: TestHLCLoadProcessChild (0.00s)",
+      "=== RUN   TestHLCLoadMatrix",
+      "    shutdown_load_test.go:563: isolated actual-process matrix: tests/hlc/process_matrix.py",
+      "--- SKIP: TestHLCLoadMatrix (0.00s)",
+      "=== RUN   TestHLCS007Full",
+      "    shutdown_mixed_fault_process_test.go:164: isolated full mixed fault: tests/hlc/s007_full.py",
+      "--- SKIP: TestHLCS007Full (0.00s)"
+    ]
+  }
+]

@@ -203,7 +203,7 @@ exit 1
         gate = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(gate)
         files = gate.inventory(ROOT)
-        self.assertEqual(len(files), 103)  # r70 merged inventory; retain per-file missing/undeclared guards.
+        self.assertEqual(len(files), 104)  # r70 inventory union, including deployed fast/socket tests.
         with tempfile.TemporaryDirectory() as directory:
             root = pathlib.Path(directory)
             (root / "scripts").mkdir()

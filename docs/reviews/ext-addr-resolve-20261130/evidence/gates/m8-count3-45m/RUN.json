@@ -1,0 +1,24 @@
+{
+  "command": [
+    "go",
+    "test",
+    "-timeout=45m",
+    "-count=3",
+    "-v",
+    "./internal/m8"
+  ],
+  "phase": "frozen",
+  "label": "m8-count3-45m",
+  "uid": 1001,
+  "start": "2026-11-30T16:45:36.617643+00:00",
+  "source": "758567906f074ccae4a41e98e47e49420db6224d",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; external address resolver implementation gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.8x325kft",
+  "untracked_hashes": {},
+  "status_before": "",
+  "status_after": "",
+  "rc": 0,
+  "end": "2026-11-30T17:09:16.746132+00:00"
+}

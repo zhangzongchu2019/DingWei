@@ -1,0 +1,759 @@
+=== RUN   TestBackupRealNodeAgentToRealHub
+--- PASS: TestBackupRealNodeAgentToRealHub (3.90s)
+=== RUN   TestBootstrapAdminEndToEnd
+2026/11/30 16:30:03 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:30:03 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+--- PASS: TestBootstrapAdminEndToEnd (4.73s)
+=== RUN   TestBootstrapAdminRefusesBadInvocation
+2026/11/30 16:30:07 newplat migrate: applied 0001_core_baseline.sql, 0100_identity_baseline.sql, 0101_group_communication.sql, 0102_device_claim.sql, 0103_agent_last_source_r31.sql, 0104_np_session_created_at.sql, 0105_extseat.sql, 0106_tempgroup.sql, 0107_mcpgw_oauth.sql, 0108_extseat_short_name.sql, 0110_extseat_expect_reply.sql, 0111_extseat_feishu_copy.sql, 0112_np_agent_display_name.sql, 0113_extseat_groups.sql, 0114_agent_feishu_summary_copy.sql, 0115_mcpgw_dcr.sql, 0116_extseat_dedup.sql, 0117_live_consent_targets.sql, 0118_feishu_reply_route_phase1.sql, 0119_feishu_account_observation.sql, 0200_hosted_r30_baseline.sql, 0201_hosted_node_access_r31.sql, 0300_console_transport_slot.sql
+--- PASS: TestBootstrapAdminRefusesBadInvocation (8.17s)
+=== RUN   TestResetPasswordEndToEnd
+--- PASS: TestResetPasswordEndToEnd (3.98s)
+=== RUN   TestConsoleHostedFeatureHasSingleProductionWiringSource
+--- PASS: TestConsoleHostedFeatureHasSingleProductionWiringSource (0.01s)
+=== RUN   TestConsoleHostedFeatureFollowsRealAssembly
+=== RUN   TestConsoleHostedFeatureFollowsRealAssembly/registered_routes_render_true
+2026/11/30 16:30:17 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:30:17 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:30:19 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+2026/11/30 16:30:19 hosted quota: owner/ops destination configuration incomplete; missing routes stay pending, owner release requires explicit identity configuration
+=== RUN   TestConsoleHostedFeatureFollowsRealAssembly/configured_but_not_assembled_renders_false
+2026/11/30 16:30:21 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:30:21 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:30:21 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+=== RUN   TestConsoleHostedFeatureFollowsRealAssembly/old_platform_renders_false
+2026/11/30 16:30:21 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:30:21 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+=== RUN   TestConsoleHostedFeatureFollowsRealAssembly/failed_assembly_never_renders_true
+2026/11/30 16:30:21 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:30:21 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:30:24 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+--- PASS: TestConsoleHostedFeatureFollowsRealAssembly (8.92s)
+    --- PASS: TestConsoleHostedFeatureFollowsRealAssembly/registered_routes_render_true (3.96s)
+    --- PASS: TestConsoleHostedFeatureFollowsRealAssembly/configured_but_not_assembled_renders_false (0.19s)
+    --- PASS: TestConsoleHostedFeatureFollowsRealAssembly/old_platform_renders_false (0.19s)
+    --- PASS: TestConsoleHostedFeatureFollowsRealAssembly/failed_assembly_never_renders_true (4.58s)
+=== RUN   TestMonitorSnapshotOnlyActivePlatformAdmin
+2026/11/30 16:30:25 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:30:25 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:30:25 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+--- PASS: TestMonitorSnapshotOnlyActivePlatformAdmin (0.22s)
+=== RUN   TestMonitorGuardFailsClosedOnItsOwnLookup
+2026/11/30 16:30:26 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:30:26 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:30:26 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+2026/11/30 16:30:26 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:30:26 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:30:26 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+--- PASS: TestMonitorGuardFailsClosedOnItsOwnLookup (0.44s)
+=== RUN   TestMonitorSnapshotIsGetOnly
+2026/11/30 16:30:26 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:30:26 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:30:26 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+--- PASS: TestMonitorSnapshotIsGetOnly (0.21s)
+=== RUN   TestMonitorRouteLabelsAreRegisteredPatternsOnly
+2026/11/30 16:30:26 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:30:26 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:30:26 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+--- PASS: TestMonitorRouteLabelsAreRegisteredPatternsOnly (0.19s)
+=== RUN   TestMonitorPageSameGuardAsSnapshot
+2026/11/30 16:30:27 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:30:27 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:30:27 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+--- PASS: TestMonitorPageSameGuardAsSnapshot (0.20s)
+=== RUN   TestConsolePlatformRoutesAreAssembledWithServerGuards
+--- PASS: TestConsolePlatformRoutesAreAssembledWithServerGuards (0.00s)
+=== RUN   TestEveryAgentCapabilityRoutePageIsAcceptedBySigningRegistry
+--- PASS: TestEveryAgentCapabilityRoutePageIsAcceptedBySigningRegistry (0.00s)
+=== RUN   TestAgentTaskDriverRouteRequiresAgentCapability
+--- PASS: TestAgentTaskDriverRouteRequiresAgentCapability (0.00s)
+=== RUN   TestSpecDirectRoutesAndRetiredApprovals
+--- PASS: TestSpecDirectRoutesAndRetiredApprovals (0.00s)
+=== RUN   TestNewPlatformRouteSweep
+2026/11/30 16:30:27 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:30:27 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:30:27 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+2026/11/30 16:30:27 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:30:27 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+    console_routes_test.go:317: routes recorded=216 exempt=16 requests checked=660
+--- PASS: TestNewPlatformRouteSweep (0.53s)
+=== RUN   TestConsoleTasksCompatibilityRoute
+2026/11/30 16:30:27 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:30:27 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:30:27 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+--- PASS: TestConsoleTasksCompatibilityRoute (0.22s)
+=== RUN   TestValidateConsoleSeedCommandNeverStartsServer
+--- PASS: TestValidateConsoleSeedCommandNeverStartsServer (0.00s)
+=== RUN   TestValidateConsoleSeedCommandRejectsProductionTypeErrorWithoutStartingServer
+--- PASS: TestValidateConsoleSeedCommandRejectsProductionTypeErrorWithoutStartingServer (0.00s)
+=== RUN   TestConsoleSeedIsExplicitAndSeparatesSharedKey
+--- PASS: TestConsoleSeedIsExplicitAndSeparatesSharedKey (0.19s)
+=== RUN   TestConsoleSeedRejectsDuplicateShortNamesBeforeAnyWrite
+--- PASS: TestConsoleSeedRejectsDuplicateShortNamesBeforeAnyWrite (0.00s)
+=== RUN   TestConsoleSeedRequiresExplicitActive
+--- PASS: TestConsoleSeedRequiresExplicitActive (0.20s)
+=== RUN   TestConsoleSeedFailsClosedWithoutGrant
+--- PASS: TestConsoleSeedFailsClosedWithoutGrant (0.20s)
+=== RUN   TestTwoOwnerIdentitiesEachSeeTheCompleteGrantSet
+--- PASS: TestTwoOwnerIdentitiesEachSeeTheCompleteGrantSet (0.41s)
+=== RUN   TestDeliveryArchiveDryRunReportsUnparseable
+--- PASS: TestDeliveryArchiveDryRunReportsUnparseable (0.22s)
+=== RUN   TestDeliveryArchiveRequiresOperator
+--- PASS: TestDeliveryArchiveRequiresOperator (0.20s)
+=== RUN   TestDeliveryArchiveEligibilityAndSourceVerification
+--- PASS: TestDeliveryArchiveEligibilityAndSourceVerification (0.61s)
+=== RUN   TestDeliveryArchiveDryRunApplyGuardAndIdempotence
+--- PASS: TestDeliveryArchiveDryRunApplyGuardAndIdempotence (0.21s)
+=== RUN   TestDeliveryArchiveOpsHostRecordSource
+--- PASS: TestDeliveryArchiveOpsHostRecordSource (0.21s)
+=== RUN   TestR64AArchiveDryRunPhysicalAndLogicalZeroWrite
+=== RUN   TestR64AArchiveDryRunPhysicalAndLogicalZeroWrite/helper_update_audit
+=== RUN   TestR64AArchiveDryRunPhysicalAndLogicalZeroWrite/ops_host_record
+--- PASS: TestR64AArchiveDryRunPhysicalAndLogicalZeroWrite (0.49s)
+    --- PASS: TestR64AArchiveDryRunPhysicalAndLogicalZeroWrite/helper_update_audit (0.26s)
+    --- PASS: TestR64AArchiveDryRunPhysicalAndLogicalZeroWrite/ops_host_record (0.24s)
+=== RUN   TestR64AArchiveDryRunMissingAndOldSchemaNeverCreatesOrMigrates
+=== RUN   TestR64AArchiveDryRunMissingAndOldSchemaNeverCreatesOrMigrates/missing
+=== RUN   TestR64AArchiveDryRunMissingAndOldSchemaNeverCreatesOrMigrates/old_schema
+--- PASS: TestR64AArchiveDryRunMissingAndOldSchemaNeverCreatesOrMigrates (0.03s)
+    --- PASS: TestR64AArchiveDryRunMissingAndOldSchemaNeverCreatesOrMigrates/missing (0.02s)
+    --- PASS: TestR64AArchiveDryRunMissingAndOldSchemaNeverCreatesOrMigrates/old_schema (0.01s)
+=== RUN   TestR64AArchiveChild
+    delivery_archive_readonly_test.go:158: standalone CLI subprocess helper
+--- SKIP: TestR64AArchiveChild (0.00s)
+=== RUN   TestE2E_MainPath_AddConfirmQuery
+--- PASS: TestE2E_MainPath_AddConfirmQuery (0.19s)
+=== RUN   TestE2E_Permission_CollaboratorCannotModify
+--- PASS: TestE2E_Permission_CollaboratorCannotModify (0.20s)
+=== RUN   TestE2E_PendingConcurrency_SinglePendingPerOwner
+--- PASS: TestE2E_PendingConcurrency_SinglePendingPerOwner (0.20s)
+=== RUN   TestE2E_Cleanup_DryRunAndConfirmStore
+--- PASS: TestE2E_Cleanup_DryRunAndConfirmStore (0.21s)
+=== RUN   TestE2E_AdminCleanup_RejectsRecentCutoff
+--- PASS: TestE2E_AdminCleanup_RejectsRecentCutoff (0.00s)
+=== RUN   TestE2E_Redaction_BeforeStorage
+--- PASS: TestE2E_Redaction_BeforeStorage (0.22s)
+=== RUN   TestE2E_PrefixWildcardOverlap
+--- PASS: TestE2E_PrefixWildcardOverlap (0.20s)
+=== RUN   TestE2E_DualLLM_Failover
+--- PASS: TestE2E_DualLLM_Failover (0.00s)
+=== RUN   TestE2E_Evidence_OptOut
+--- PASS: TestE2E_Evidence_OptOut (0.21s)
+=== RUN   TestWorkpulseEffectiveConfigVersionEnforceSources
+=== RUN   TestWorkpulseEffectiveConfigVersionEnforceSources/default_warn_is_visibly_risky
+=== RUN   TestWorkpulseEffectiveConfigVersionEnforceSources/explicit_enforce
+=== RUN   TestWorkpulseEffectiveConfigVersionEnforceSources/explicit_warn_differs_from_default
+--- PASS: TestWorkpulseEffectiveConfigVersionEnforceSources (0.00s)
+    --- PASS: TestWorkpulseEffectiveConfigVersionEnforceSources/default_warn_is_visibly_risky (0.00s)
+    --- PASS: TestWorkpulseEffectiveConfigVersionEnforceSources/explicit_enforce (0.00s)
+    --- PASS: TestWorkpulseEffectiveConfigVersionEnforceSources/explicit_warn_differs_from_default (0.00s)
+=== RUN   TestExternalCrashChild
+--- PASS: TestExternalCrashChild (0.00s)
+=== RUN   TestExternalActualProcessCrashBoundaries
+=== RUN   TestExternalActualProcessCrashBoundaries/after_sending_before_api
+    external_send_crash_test.go:183: condition=after_sending_before_api independent_api_success_K=0 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/api_response_lost
+    external_send_crash_test.go:183: condition=api_response_lost independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_api_before_result
+    external_send_crash_test.go:183: condition=after_api_before_result independent_api_success_K=1 unknown_intents=1 recovered=unknown duplicate_API=0; conditional denominator, never mixed into normal SLO
+=== RUN   TestExternalActualProcessCrashBoundaries/after_result_before_ack
+    external_send_crash_test.go:183: condition=after_result_before_ack independent_api_success_K=1 unknown_intents=0 recovered=external_sent duplicate_API=0; conditional denominator, never mixed into normal SLO
+--- PASS: TestExternalActualProcessCrashBoundaries (0.97s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_sending_before_api (0.26s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/api_response_lost (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_api_before_result (0.24s)
+    --- PASS: TestExternalActualProcessCrashBoundaries/after_result_before_ack (0.23s)
+=== RUN   TestExternalRandomCrashChild
+--- PASS: TestExternalRandomCrashChild (0.00s)
+=== RUN   TestExternalRealMCPHelperHubNativeQueryRoundTrip
+2026/11/30 16:30:33 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:30:33 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:30:33 session handshake timing key_id=u_zzc session=fixture total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":360,"queue_peak_items":1,"reader_age_ms":3011,"reader_frame_bytes":360,"reader_frame_type":"text","reason":"peer_normal","session":"fixture","utc":"2026-11-30T16:30:36.693041507Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":603,"write_budget_ms":20000,"write_bytes":321}
+2026/11/30 16:30:36 session handshake timing key_id=u_zzc session=fixture total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":2,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":394,"queue_peak_items":1,"reader_age_ms":179,"reader_frame_bytes":394,"reader_frame_type":"text","reason":"peer_normal","session":"fixture","utc":"2026-11-30T16:30:36.922211036Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":179,"write_budget_ms":20000,"write_bytes":551}
+    external_send_roundtrip_test.go:126: [ipc_listener] listening on /tmp/b-rt-vta41bav/mcp.sock
+        {"result": "EXTERNAL_REAL_ROUNDTRIP_PASS", "business_frames": 1, "query_frames": 1, "receipt_dropped": 1}
+         independent local API acceptances=1; no real Feishu
+--- PASS: TestExternalRealMCPHelperHubNativeQueryRoundTrip (3.75s)
+=== RUN   TestExternalWorkerPersistsActualAPIIDBeforeAckAndNeverResends
+--- PASS: TestExternalWorkerPersistsActualAPIIDBeforeAckAndNeverResends (0.19s)
+=== RUN   TestExternalWorkerRealLoopUnknownCannotUseLegacyFailRetries
+--- PASS: TestExternalWorkerRealLoopUnknownCannotUseLegacyFailRetries (0.19s)
+=== RUN   TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI
+=== RUN   TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI/API_accepted_but_durable_result_fails
+=== RUN   TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI/rendered_payload_changed
+2026/11/30 16:30:37 WARN external dispatch guard denied
+=== RUN   TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI/ability_disabled_preserves_fence
+2026/11/30 16:30:37 WARN external sending paused
+--- PASS: TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI (0.61s)
+    --- PASS: TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI/API_accepted_but_durable_result_fails (0.20s)
+    --- PASS: TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI/rendered_payload_changed (0.21s)
+    --- PASS: TestExternalWorkerResultFailureUnknownAndScopeTamperingZeroAPI/ability_disabled_preserves_fence (0.20s)
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost
+2026/11/30 16:30:38 WARN external sending fence unavailable
+=== RUN   TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success
+2026/11/30 16:30:38 INFO external API acceptance persisted
+--- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage (0.46s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/sending_commit_response_lost (0.21s)
+    --- PASS: TestExternalWorkerAmbiguousCASNeverCallsAPIAndTransientFactRetriesOnlyStorage/two_FULL_writes_fail_before_success (0.25s)
+=== RUN   TestFBStandardWebhookDoesNotSelfAttestAccount
+=== RUN   TestFBStandardWebhookDoesNotSelfAttestAccount/verified
+=== RUN   TestFBStandardWebhookDoesNotSelfAttestAccount/unsigned
+=== RUN   TestFBStandardWebhookDoesNotSelfAttestAccount/wrong-app
+--- PASS: TestFBStandardWebhookDoesNotSelfAttestAccount (0.60s)
+    --- PASS: TestFBStandardWebhookDoesNotSelfAttestAccount/verified (0.21s)
+    --- PASS: TestFBStandardWebhookDoesNotSelfAttestAccount/unsigned (0.20s)
+    --- PASS: TestFBStandardWebhookDoesNotSelfAttestAccount/wrong-app (0.20s)
+=== RUN   TestFBProductionAuthenticationWiring
+2026/11/30 16:30:39 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:30:39 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:30:39 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+--- PASS: TestFBProductionAuthenticationWiring (0.24s)
+=== RUN   TestFBConfigurationDomainProof
+2026/11/30 16:30:39 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:30:39 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+--- PASS: TestFBConfigurationDomainProof (0.21s)
+=== RUN   TestFR1ProductionOutboundLoopAckLoss
+--- PASS: TestFR1ProductionOutboundLoopAckLoss (0.21s)
+=== RUN   TestFR1StandardWebhookSeparateAuthority
+--- PASS: TestFR1StandardWebhookSeparateAuthority (0.21s)
+=== RUN   TestFR1DisabledCaptureStillRequiresNativeTransportForMarkedRows
+=== RUN   TestFR1DisabledCaptureStillRequiresNativeTransportForMarkedRows/native
+=== RUN   TestFR1DisabledCaptureStillRequiresNativeTransportForMarkedRows/wrong-app
+=== RUN   TestFR1DisabledCaptureStillRequiresNativeTransportForMarkedRows/proxy
+--- PASS: TestFR1DisabledCaptureStillRequiresNativeTransportForMarkedRows (0.19s)
+    --- PASS: TestFR1DisabledCaptureStillRequiresNativeTransportForMarkedRows/native (0.00s)
+    --- PASS: TestFR1DisabledCaptureStillRequiresNativeTransportForMarkedRows/wrong-app (0.00s)
+    --- PASS: TestFR1DisabledCaptureStillRequiresNativeTransportForMarkedRows/proxy (0.00s)
+=== RUN   TestLivezChecksLockDBAndAcceptHeartbeats
+2026/11/30 16:30:40 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:30:40 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+--- PASS: TestLivezChecksLockDBAndAcceptHeartbeats (0.02s)
+=== RUN   TestSDNotifyWritesUnixDatagram
+--- PASS: TestSDNotifyWritesUnixDatagram (0.00s)
+=== RUN   TestWatchdogInterval
+--- PASS: TestWatchdogInterval (0.00s)
+=== RUN   TestWatchdogFastConfirmRecoversOnAnySuccessfulProbe
+--- PASS: TestWatchdogFastConfirmRecoversOnAnySuccessfulProbe (0.00s)
+=== RUN   TestWatchdogFastConfirmRequiresAllConfiguredFailures
+--- PASS: TestWatchdogFastConfirmRequiresAllConfiguredFailures (0.00s)
+=== RUN   TestHelperUpdateRegisterIsOperatorOnlyCLI
+2026/11/30 16:30:40 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:30:40 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:30:40 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:30:40 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+--- PASS: TestHelperUpdateRegisterIsOperatorOnlyCLI (0.23s)
+=== RUN   TestHostedAccessConfiguration
+--- PASS: TestHostedAccessConfiguration (0.00s)
+=== RUN   TestHostedAccessEveryHumanRouteRejectsBeforeBusiness
+--- PASS: TestHostedAccessEveryHumanRouteRejectsBeforeBusiness (0.01s)
+=== RUN   TestHostedAccessAllowedRealSessionReachesEveryBusinessRoute
+--- PASS: TestHostedAccessAllowedRealSessionReachesEveryBusinessRoute (3.73s)
+=== RUN   TestHostedAccessFreshIdentityAndStartupSnapshot
+--- PASS: TestHostedAccessFreshIdentityAndStartupSnapshot (0.00s)
+=== RUN   TestHostedAccessEmptyListPreservesOnlyRegisteredOpsBearer
+--- PASS: TestHostedAccessEmptyListPreservesOnlyRegisteredOpsBearer (4.35s)
+=== RUN   TestHostedAccessRegistrationCannotActivateHostedAccess
+--- PASS: TestHostedAccessRegistrationCannotActivateHostedAccess (0.00s)
+=== RUN   TestHostedAccessMustChangeExpiredAndMissingIdentity
+--- PASS: TestHostedAccessMustChangeExpiredAndMissingIdentity (0.00s)
+=== RUN   TestHostedAccessRealAssemblyUnsetEmptyAndNamed
+=== RUN   TestHostedAccessRealAssemblyUnsetEmptyAndNamed/<unset>
+2026/11/30 16:30:48 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:30:48 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:30:50 hosted quota: owner/ops destination configuration incomplete; missing routes stay pending, owner release requires explicit identity configuration
+=== RUN   TestHostedAccessRealAssemblyUnsetEmptyAndNamed/explicit-empty
+2026/11/30 16:30:52 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:30:52 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:30:54 hosted quota: owner/ops destination configuration incomplete; missing routes stay pending, owner release requires explicit identity configuration
+=== RUN   TestHostedAccessRealAssemblyUnsetEmptyAndNamed/owner
+2026/11/30 16:30:56 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:30:56 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:30:58 hosted quota: owner/ops destination configuration incomplete; missing routes stay pending, owner release requires explicit identity configuration
+--- PASS: TestHostedAccessRealAssemblyUnsetEmptyAndNamed (11.33s)
+    --- PASS: TestHostedAccessRealAssemblyUnsetEmptyAndNamed/<unset> (3.53s)
+    --- PASS: TestHostedAccessRealAssemblyUnsetEmptyAndNamed/explicit-empty (4.00s)
+    --- PASS: TestHostedAccessRealAssemblyUnsetEmptyAndNamed/owner (3.80s)
+=== RUN   TestAccountRegisterNoEchoAndEncrypted
+--- PASS: TestAccountRegisterNoEchoAndEncrypted (3.78s)
+=== RUN   TestAccountCrossUserMatrix
+2026/11/30 16:31:03 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:31:03 delivery expiry sweep failed: sql: database is closed
+--- PASS: TestAccountCrossUserMatrix (3.33s)
+=== RUN   TestAccountNameAndLimitOverHTTP
+--- PASS: TestAccountNameAndLimitOverHTTP (3.79s)
+=== RUN   TestHostedWriteRoutesRequireOrigin
+--- PASS: TestHostedWriteRoutesRequireOrigin (4.45s)
+=== RUN   TestAccountRegisterValidationOverHTTP
+2026/11/30 16:31:17 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:31:17 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+--- PASS: TestAccountRegisterValidationOverHTTP (4.32s)
+=== RUN   TestAdminAccountRoutes
+2026/11/30 16:31:21 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:31:21 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:31:21 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:31:21 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:31:21 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:31:21 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+--- PASS: TestAdminAccountRoutes (3.39s)
+=== RUN   TestRefreshCredRoute
+2026/11/30 16:31:25 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:31:25 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:31:26 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:31:26 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:31:26 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:31:26 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:31:26 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:31:26 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:31:26 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:31:26 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:31:27 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:31:27 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:31:27 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:31:27 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+--- PASS: TestRefreshCredRoute (4.52s)
+=== RUN   TestHostedAdminQuotaRegistrationCLIToNormalize
+2026/11/30 16:31:27 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:31:27 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:31:27 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:31:27 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:31:29 newplat migrate: applied 0001_core_baseline.sql, 0100_identity_baseline.sql, 0101_group_communication.sql, 0102_device_claim.sql, 0103_agent_last_source_r31.sql, 0104_np_session_created_at.sql, 0105_extseat.sql, 0106_tempgroup.sql, 0107_mcpgw_oauth.sql, 0108_extseat_short_name.sql, 0110_extseat_expect_reply.sql, 0111_extseat_feishu_copy.sql, 0112_np_agent_display_name.sql, 0113_extseat_groups.sql, 0114_agent_feishu_summary_copy.sql, 0115_mcpgw_dcr.sql, 0116_extseat_dedup.sql, 0117_live_consent_targets.sql, 0118_feishu_reply_route_phase1.sql, 0119_feishu_account_observation.sql, 0200_hosted_r30_baseline.sql, 0201_hosted_node_access_r31.sql, 0300_console_transport_slot.sql
+=== RUN   TestHostedAdminQuotaRegistrationCLIToNormalize/default-hard
+=== RUN   TestHostedAdminQuotaRegistrationCLIToNormalize/unknown-mode
+=== RUN   TestHostedAdminQuotaRegistrationCLIToNormalize/missing-revision
+=== RUN   TestHostedAdminQuotaRegistrationCLIToNormalize/invalid-revision
+=== RUN   TestHostedAdminQuotaRegistrationCLIToNormalize/uppercase-revision
+=== RUN   TestHostedAdminQuotaRegistrationCLIToNormalize/labels-cannot-enable-soft
+--- PASS: TestHostedAdminQuotaRegistrationCLIToNormalize (3.64s)
+    --- PASS: TestHostedAdminQuotaRegistrationCLIToNormalize/default-hard (0.02s)
+    --- PASS: TestHostedAdminQuotaRegistrationCLIToNormalize/unknown-mode (0.02s)
+    --- PASS: TestHostedAdminQuotaRegistrationCLIToNormalize/missing-revision (0.02s)
+    --- PASS: TestHostedAdminQuotaRegistrationCLIToNormalize/invalid-revision (0.02s)
+    --- PASS: TestHostedAdminQuotaRegistrationCLIToNormalize/uppercase-revision (0.02s)
+    --- PASS: TestHostedAdminQuotaRegistrationCLIToNormalize/labels-cannot-enable-soft (0.02s)
+=== RUN   TestHostedAdminScenarios
+2026/11/30 16:31:33 newplat migrate: applied 0001_core_baseline.sql, 0100_identity_baseline.sql, 0101_group_communication.sql, 0102_device_claim.sql, 0103_agent_last_source_r31.sql, 0104_np_session_created_at.sql, 0105_extseat.sql, 0106_tempgroup.sql, 0107_mcpgw_oauth.sql, 0108_extseat_short_name.sql, 0110_extseat_expect_reply.sql, 0111_extseat_feishu_copy.sql, 0112_np_agent_display_name.sql, 0113_extseat_groups.sql, 0114_agent_feishu_summary_copy.sql, 0115_mcpgw_dcr.sql, 0116_extseat_dedup.sql, 0117_live_consent_targets.sql, 0118_feishu_reply_route_phase1.sql, 0119_feishu_account_observation.sql, 0200_hosted_r30_baseline.sql, 0201_hosted_node_access_r31.sql, 0300_console_transport_slot.sql
+--- PASS: TestHostedAdminScenarios (4.03s)
+=== RUN   TestHostedAdminVersionFlagsAndDefaults
+2026/11/30 16:31:37 newplat migrate: applied 0001_core_baseline.sql, 0100_identity_baseline.sql, 0101_group_communication.sql, 0102_device_claim.sql, 0103_agent_last_source_r31.sql, 0104_np_session_created_at.sql, 0105_extseat.sql, 0106_tempgroup.sql, 0107_mcpgw_oauth.sql, 0108_extseat_short_name.sql, 0110_extseat_expect_reply.sql, 0111_extseat_feishu_copy.sql, 0112_np_agent_display_name.sql, 0113_extseat_groups.sql, 0114_agent_feishu_summary_copy.sql, 0115_mcpgw_dcr.sql, 0116_extseat_dedup.sql, 0117_live_consent_targets.sql, 0118_feishu_reply_route_phase1.sql, 0119_feishu_account_observation.sql, 0200_hosted_r30_baseline.sql, 0201_hosted_node_access_r31.sql, 0300_console_transport_slot.sql
+--- PASS: TestHostedAdminVersionFlagsAndDefaults (3.12s)
+=== RUN   TestHostedCapacityReasonsActualHTTP
+2026/11/30 16:31:39 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:31:39 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:31:39 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:31:39 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:31:40 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+=== RUN   TestHostedCapacityReasonsActualHTTP/cpu
+=== RUN   TestHostedCapacityReasonsActualHTTP/memory
+=== RUN   TestHostedCapacityReasonsActualHTTP/disk
+=== RUN   TestHostedCapacityReasonsActualHTTP/load_unknown
+=== RUN   TestHostedCapacityReasonsActualHTTP/stale
+--- PASS: TestHostedCapacityReasonsActualHTTP (3.90s)
+    --- PASS: TestHostedCapacityReasonsActualHTTP/cpu (0.01s)
+    --- PASS: TestHostedCapacityReasonsActualHTTP/memory (0.01s)
+    --- PASS: TestHostedCapacityReasonsActualHTTP/disk (0.01s)
+    --- PASS: TestHostedCapacityReasonsActualHTTP/load_unknown (0.01s)
+    --- PASS: TestHostedCapacityReasonsActualHTTP/stale (0.01s)
+=== RUN   TestHostedFinalNodeGateJobHTTP
+--- PASS: TestHostedFinalNodeGateJobHTTP (3.76s)
+=== RUN   TestHostedClaudeModelActualHTTP
+2026/11/30 16:31:48 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:31:48 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+--- PASS: TestHostedClaudeModelActualHTTP (3.64s)
+=== RUN   TestB1StagesRealAndAgentListed
+2026/11/30 16:31:52 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:31:52 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+--- PASS: TestB1StagesRealAndAgentListed (3.61s)
+=== RUN   TestB2AllNodeActionsFromHub
+2026/11/30 16:31:56 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:31:56 delivery expiry sweep failed: sql: database is closed
+--- PASS: TestB2AllNodeActionsFromHub (4.65s)
+=== RUN   TestB3PullFailureCleanup
+--- PASS: TestB3PullFailureCleanup (3.82s)
+=== RUN   TestB4B5ComboAndPlanGuards
+2026/11/30 16:32:03 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:32:03 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+--- PASS: TestB4B5ComboAndPlanGuards (4.09s)
+=== RUN   TestB9AutoNodeCapacity
+--- PASS: TestB9AutoNodeCapacity (3.74s)
+=== RUN   TestB7CredentialExposureSurface
+--- PASS: TestB7CredentialExposureSurface (4.70s)
+=== RUN   TestB8DecryptAuditExactlyOnce
+2026/11/30 16:32:17 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:32:17 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+--- PASS: TestB8DecryptAuditExactlyOnce (3.91s)
+=== RUN   TestB11NoLoginCommandInChain
+2026/11/30 16:32:21 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:32:21 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:32:21 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:32:21 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:32:21 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:32:21 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+--- PASS: TestB11NoLoginCommandInChain (4.55s)
+=== RUN   TestB6NameInvalidRejected
+2026/11/30 16:32:25 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:32:25 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:32:26 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:32:26 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:32:26 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:32:26 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:32:26 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:32:26 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:32:26 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:32:26 delivery expiry sweep failed: sql: database is closed
+--- PASS: TestB6NameInvalidRejected (4.56s)
+=== RUN   TestB7PlaintextExactlyOnceInCreateSeat
+2026/11/30 16:32:27 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:32:27 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:32:27 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:32:27 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:32:27 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:32:27 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:32:27 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:32:27 delivery expiry sweep failed: sql: database is closed
+--- PASS: TestB7PlaintextExactlyOnceInCreateSeat (4.09s)
+=== RUN   TestHostedAuthCodes
+--- PASS: TestHostedAuthCodes (3.84s)
+=== RUN   TestHostedJobOwnerBySeat
+--- PASS: TestHostedJobOwnerBySeat (3.47s)
+=== RUN   TestHostedErrorsAreMachineCodes
+2026/11/30 16:32:38 hosted: internal error: pq: connection refused at 10.0.0.1
+--- PASS: TestHostedErrorsAreMachineCodes (0.00s)
+=== RUN   TestHostedCreateNameInvalidCode
+2026/11/30 16:32:39 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:32:39 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:32:39 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:32:39 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:32:40 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+--- PASS: TestHostedCreateNameInvalidCode (3.83s)
+=== RUN   TestHostedDestroyBackupFailed
+--- PASS: TestHostedDestroyBackupFailed (3.88s)
+=== RUN   TestHostedAdminQuotasShape
+2026/11/30 16:32:48 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:32:48 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+--- PASS: TestHostedAdminQuotasShape (3.71s)
+=== RUN   TestHostedQuotaCodesOverHTTP
+2026/11/30 16:32:52 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:32:52 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:32:56 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:32:56 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+--- PASS: TestHostedQuotaCodesOverHTTP (7.55s)
+=== RUN   TestHostedLifecycleNodeDown
+--- PASS: TestHostedLifecycleNodeDown (4.09s)
+=== RUN   TestLoginHTTPFlow
+2026/11/30 16:33:03 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:33:03 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+--- PASS: TestLoginHTTPFlow (3.81s)
+=== RUN   TestLoginHTTPGuards
+--- PASS: TestLoginHTTPGuards (3.54s)
+=== RUN   TestAdminListCarriesNoKeyTail
+--- PASS: TestAdminListCarriesNoKeyTail (3.86s)
+=== RUN   TestHostedMinimumPlanHTTPOptionsCreateAndQuota
+--- PASS: TestHostedMinimumPlanHTTPOptionsCreateAndQuota (4.13s)
+=== RUN   TestHostedCreateWithNewGroup
+2026/11/30 16:33:17 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:33:17 delivery expiry sweep failed: sql: database is closed
+=== RUN   TestHostedCreateWithNewGroup/new_group_is_created_with_the_new_seat_as_leader
+=== RUN   TestHostedCreateWithNewGroup/both_group_id_and_new_group_name_is_ambiguous
+=== RUN   TestHostedCreateWithNewGroup/invalid_new_group_names_are_refused_with_group_name_invalid
+=== RUN   TestHostedCreateWithNewGroup/taken_group_name_is_409_and_leaves_the_agent_name_free
+=== RUN   TestHostedCreateWithNewGroup/hosted_new_group_name_is_normalized_before_validation_and_storage
+=== RUN   TestHostedCreateWithNewGroup/seat_insert_failure_leaves_no_new_group
+2026/11/30 16:33:19 hosted: internal error: ERROR: injected seat insert failure (SQLSTATE P0001)
+=== RUN   TestHostedCreateWithNewGroup/seat_insert_failure_with_an_existing_group_keeps_that_group
+2026/11/30 16:33:19 hosted: internal error: ERROR: injected seat insert failure (SQLSTATE P0001)
+=== RUN   TestHostedCreateWithNewGroup/async_create_failure_also_reclaims_the_new_group
+--- PASS: TestHostedCreateWithNewGroup (3.93s)
+    --- PASS: TestHostedCreateWithNewGroup/new_group_is_created_with_the_new_seat_as_leader (0.03s)
+    --- PASS: TestHostedCreateWithNewGroup/both_group_id_and_new_group_name_is_ambiguous (0.00s)
+    --- PASS: TestHostedCreateWithNewGroup/invalid_new_group_names_are_refused_with_group_name_invalid (0.01s)
+    --- PASS: TestHostedCreateWithNewGroup/taken_group_name_is_409_and_leaves_the_agent_name_free (0.03s)
+    --- PASS: TestHostedCreateWithNewGroup/hosted_new_group_name_is_normalized_before_validation_and_storage (0.03s)
+    --- PASS: TestHostedCreateWithNewGroup/seat_insert_failure_leaves_no_new_group (0.04s)
+    --- PASS: TestHostedCreateWithNewGroup/seat_insert_failure_with_an_existing_group_keeps_that_group (0.01s)
+    --- PASS: TestHostedCreateWithNewGroup/async_create_failure_also_reclaims_the_new_group (0.03s)
+=== RUN   TestHostedQuotaRealIdentityOwnerOnlyAndOpsReadOnly
+2026/11/30 16:33:21 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:33:21 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:33:21 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:33:21 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:33:21 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:33:21 delivery expiry sweep failed: sql: database is closed
+--- PASS: TestHostedQuotaRealIdentityOwnerOnlyAndOpsReadOnly (3.53s)
+=== RUN   TestHostedRoutesContractCodes
+2026/11/30 16:33:25 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:33:25 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:33:26 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:33:26 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:33:26 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:33:26 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:33:26 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:33:26 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:33:26 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:33:26 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:33:27 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:33:27 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:33:27 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:33:27 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:33:27 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:33:27 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:33:27 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:33:27 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+--- PASS: TestHostedRoutesContractCodes (3.84s)
+=== RUN   TestInternalNotify
+=== RUN   TestInternalNotify/入队成功返回_202_且正文落到队列
+=== RUN   TestInternalNotify/未配置目标_⇒_404_而非静默成功
+=== RUN   TestInternalNotify/队列为_nil_⇒_404_而非_panic_或静默成功
+=== RUN   TestInternalNotify/入队失败_⇒_503,不得回_202
+=== RUN   TestInternalNotify/空正文与未知字段一律拒
+--- PASS: TestInternalNotify (0.00s)
+    --- PASS: TestInternalNotify/入队成功返回_202_且正文落到队列 (0.00s)
+    --- PASS: TestInternalNotify/未配置目标_⇒_404_而非静默成功 (0.00s)
+    --- PASS: TestInternalNotify/队列为_nil_⇒_404_而非_panic_或静默成功 (0.00s)
+    --- PASS: TestInternalNotify/入队失败_⇒_503,不得回_202 (0.00s)
+    --- PASS: TestInternalNotify/空正文与未知字段一律拒 (0.00s)
+=== RUN   TestNotifyMustNotBeOnTCPMux
+--- PASS: TestNotifyMustNotBeOnTCPMux (0.00s)
+=== RUN   TestNotifySocketPermissions
+--- PASS: TestNotifySocketPermissions (0.00s)
+=== RUN   TestNotifySocketChmodENOENTExplainsLateUnlink
+--- PASS: TestNotifySocketChmodENOENTExplainsLateUnlink (0.00s)
+=== RUN   TestNotifySocketStopCannotDeleteNewListenerAtSamePath
+--- PASS: TestNotifySocketStopCannotDeleteNewListenerAtSamePath (0.00s)
+=== RUN   TestNotifySocketFirstStopPreservesNewListenerAtReboundPath
+--- PASS: TestNotifySocketFirstStopPreservesNewListenerAtReboundPath (0.00s)
+=== RUN   TestR11FreezeStartupConfig
+=== RUN   TestR11FreezeStartupConfig/unset
+=== RUN   TestR11FreezeStartupConfig/0
+=== RUN   TestR11FreezeStartupConfig/false
+=== RUN   TestR11FreezeStartupConfig/1
+=== RUN   TestR11FreezeStartupConfig/true
+=== RUN   TestR11FreezeStartupConfig/garbage
+--- PASS: TestR11FreezeStartupConfig (1.23s)
+    --- PASS: TestR11FreezeStartupConfig/unset (0.20s)
+    --- PASS: TestR11FreezeStartupConfig/0 (0.20s)
+    --- PASS: TestR11FreezeStartupConfig/false (0.19s)
+    --- PASS: TestR11FreezeStartupConfig/1 (0.19s)
+    --- PASS: TestR11FreezeStartupConfig/true (0.22s)
+    --- PASS: TestR11FreezeStartupConfig/garbage (0.22s)
+=== RUN   TestLiveTargetsProductionWiringPG
+2026/11/30 16:33:32 newplat migrate: applied 0001_core_baseline.sql, 0100_identity_baseline.sql, 0101_group_communication.sql, 0102_device_claim.sql, 0103_agent_last_source_r31.sql, 0104_np_session_created_at.sql, 0105_extseat.sql, 0106_tempgroup.sql, 0107_mcpgw_oauth.sql, 0108_extseat_short_name.sql, 0110_extseat_expect_reply.sql, 0111_extseat_feishu_copy.sql, 0112_np_agent_display_name.sql, 0113_extseat_groups.sql, 0114_agent_feishu_summary_copy.sql, 0115_mcpgw_dcr.sql, 0116_extseat_dedup.sql, 0117_live_consent_targets.sql, 0118_feishu_reply_route_phase1.sql, 0119_feishu_account_observation.sql, 0200_hosted_r30_baseline.sql, 0201_hosted_node_access_r31.sql, 0300_console_transport_slot.sql
+2026/11/30 16:33:32 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:33:32 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:33:32 newplat hosted: DW_G4_MASTER_KEY_FILE 未设置——托管面不注册（账号池无法解密，半挂比缺席更糟）
+--- PASS: TestLiveTargetsProductionWiringPG (4.04s)
+=== RUN   TestVersionCommandReportsBuildProvenance
+--- PASS: TestVersionCommandReportsBuildProvenance (0.00s)
+=== RUN   TestRunWiresAdminFileBrowserConfiguration
+--- PASS: TestRunWiresAdminFileBrowserConfiguration (0.00s)
+=== RUN   TestConfigureAdminFileBrowserWarnsForEachMissingSetting
+=== RUN   TestConfigureAdminFileBrowserWarnsForEachMissingSetting/WP_FILE_ISSUER_URL
+=== RUN   TestConfigureAdminFileBrowserWarnsForEachMissingSetting/WP_FILE_PUBLIC_URL
+=== RUN   TestConfigureAdminFileBrowserWarnsForEachMissingSetting/WP_FILE_ISSUER_TOKEN
+=== RUN   TestConfigureAdminFileBrowserWarnsForEachMissingSetting/WP_FILE_AUDIT_TOKEN
+--- PASS: TestConfigureAdminFileBrowserWarnsForEachMissingSetting (0.00s)
+    --- PASS: TestConfigureAdminFileBrowserWarnsForEachMissingSetting/WP_FILE_ISSUER_URL (0.00s)
+    --- PASS: TestConfigureAdminFileBrowserWarnsForEachMissingSetting/WP_FILE_PUBLIC_URL (0.00s)
+    --- PASS: TestConfigureAdminFileBrowserWarnsForEachMissingSetting/WP_FILE_ISSUER_TOKEN (0.00s)
+    --- PASS: TestConfigureAdminFileBrowserWarnsForEachMissingSetting/WP_FILE_AUDIT_TOKEN (0.00s)
+=== RUN   TestHandleFeishuWebhookURLVerification
+--- PASS: TestHandleFeishuWebhookURLVerification (0.19s)
+=== RUN   TestProvisionDownloadRetiredEvenWhenArtifactExists
+--- PASS: TestProvisionDownloadRetiredEvenWhenArtifactExists (0.00s)
+=== RUN   TestHandleFeishuWebhookEnqueuesInboundMessage
+--- PASS: TestHandleFeishuWebhookEnqueuesInboundMessage (0.21s)
+=== RUN   TestHandleFeishuWebhookEnqueuesCCConnectorInboundMessage
+--- PASS: TestHandleFeishuWebhookEnqueuesCCConnectorInboundMessage (0.19s)
+=== RUN   TestHandleFeishuWebhookVerifiesTokenWhenConfigured
+--- PASS: TestHandleFeishuWebhookVerifiesTokenWhenConfigured (0.18s)
+=== RUN   TestHandleFeishuWebhookPlaintextWithoutTokenWarnsOnce
+--- PASS: TestHandleFeishuWebhookPlaintextWithoutTokenWarnsOnce (0.23s)
+=== RUN   TestHandleFeishuWebhookRejectsMissingEntity
+--- PASS: TestHandleFeishuWebhookRejectsMissingEntity (0.20s)
+=== RUN   TestRunOutboundLoopSendsAndAcks
+--- PASS: TestRunOutboundLoopSendsAndAcks (0.20s)
+=== RUN   TestBuildFeishuGatewaySeedsEncryptedBootstrapBot
+2026/11/30 16:33:34 [Info] [client ready]
+--- PASS: TestBuildFeishuGatewaySeedsEncryptedBootstrapBot (0.20s)
+=== RUN   TestBuildFeishuGatewayConfiguresMultipleBotChannels
+2026/11/30 16:33:35 [Info] [client ready]
+2026/11/30 16:33:35 [Info] [client ready]
+--- PASS: TestBuildFeishuGatewayConfiguresMultipleBotChannels (0.21s)
+=== RUN   TestSeedBootstrapBotChannelBackfillsMissingSecretOnly
+--- PASS: TestSeedBootstrapBotChannelBackfillsMissingSecretOnly (0.21s)
+=== RUN   TestSeedBootstrapBotChannelWithoutSecretKeyLeavesSecretUnset
+--- PASS: TestSeedBootstrapBotChannelWithoutSecretKeyLeavesSecretUnset (0.20s)
+=== RUN   TestSchedulerCronPlanR16NotificationTiers
+--- PASS: TestSchedulerCronPlanR16NotificationTiers (0.21s)
+=== RUN   TestRunWiresConsoleAdminDoor
+--- PASS: TestRunWiresConsoleAdminDoor (0.00s)
+=== RUN   TestRunSetsAdminNewPlatformBeforeMount
+--- PASS: TestRunSetsAdminNewPlatformBeforeMount (0.00s)
+=== RUN   TestDCRAdditiveMigrationOldBinaryAndForward
+    mcpgw_dcr_rollback_test.go:34: requires independently built frozen 4a349ee5 executable via DW_DCR_OLD_BINARY
+--- SKIP: TestDCRAdditiveMigrationOldBinaryAndForward (0.00s)
+=== RUN   TestDCRConfigurationBoundLifetimeAndOptionalIsolation
+--- PASS: TestDCRConfigurationBoundLifetimeAndOptionalIsolation (0.00s)
+=== RUN   TestDCRGCUsesShutdownLifecycle
+--- PASS: TestDCRGCUsesShutdownLifecycle (0.00s)
+=== RUN   TestDCRExactHTTPSConfigurationDoesNotSplitURICommas
+--- PASS: TestDCRExactHTTPSConfigurationDoesNotSplitURICommas (0.00s)
+=== RUN   TestMCPGatewayRegistrationFailsClosed
+--- PASS: TestMCPGatewayRegistrationFailsClosed (0.00s)
+=== RUN   TestOptionalMCPGatewayBadKeyDisablesOnlyItsRoutes
+=== RUN   TestOptionalMCPGatewayBadKeyDisablesOnlyItsRoutes/missing
+=== RUN   TestOptionalMCPGatewayBadKeyDisablesOnlyItsRoutes/short
+=== RUN   TestOptionalMCPGatewayBadKeyDisablesOnlyItsRoutes/wide
+--- PASS: TestOptionalMCPGatewayBadKeyDisablesOnlyItsRoutes (0.00s)
+    --- PASS: TestOptionalMCPGatewayBadKeyDisablesOnlyItsRoutes/missing (0.00s)
+    --- PASS: TestOptionalMCPGatewayBadKeyDisablesOnlyItsRoutes/short (0.00s)
+    --- PASS: TestOptionalMCPGatewayBadKeyDisablesOnlyItsRoutes/wide (0.00s)
+=== RUN   TestEmptyDBHubEntryMigratesAndCreatesNoAccount
+2026/11/30 16:33:38 newplat migrate: applied 0001_core_baseline.sql, 0100_identity_baseline.sql, 0101_group_communication.sql, 0102_device_claim.sql, 0103_agent_last_source_r31.sql, 0104_np_session_created_at.sql, 0105_extseat.sql, 0106_tempgroup.sql, 0107_mcpgw_oauth.sql, 0108_extseat_short_name.sql, 0110_extseat_expect_reply.sql, 0111_extseat_feishu_copy.sql, 0112_np_agent_display_name.sql, 0113_extseat_groups.sql, 0114_agent_feishu_summary_copy.sql, 0115_mcpgw_dcr.sql, 0116_extseat_dedup.sql, 0117_live_consent_targets.sql, 0118_feishu_reply_route_phase1.sql, 0119_feishu_account_observation.sql, 0200_hosted_r30_baseline.sql, 0201_hosted_node_access_r31.sql, 0300_console_transport_slot.sql
+2026/11/30 16:33:39 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:33:39 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+--- PASS: TestEmptyDBHubEntryMigratesAndCreatesNoAccount (3.54s)
+=== RUN   TestMigrateFailureRefusesHubEntryAndBootstrap
+2026/11/30 16:33:39 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:33:39 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:33:40 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:33:41 newplat migrate: applied 0001_core_baseline.sql, 0100_identity_baseline.sql, 0101_group_communication.sql, 0102_device_claim.sql, 0103_agent_last_source_r31.sql, 0104_np_session_created_at.sql, 0105_extseat.sql, 0106_tempgroup.sql, 0107_mcpgw_oauth.sql, 0108_extseat_short_name.sql, 0110_extseat_expect_reply.sql, 0111_extseat_feishu_copy.sql, 0112_np_agent_display_name.sql, 0113_extseat_groups.sql, 0114_agent_feishu_summary_copy.sql, 0115_mcpgw_dcr.sql, 0116_extseat_dedup.sql, 0117_live_consent_targets.sql, 0118_feishu_reply_route_phase1.sql, 0119_feishu_account_observation.sql, 0200_hosted_r30_baseline.sql, 0201_hosted_node_access_r31.sql, 0300_console_transport_slot.sql
+--- PASS: TestMigrateFailureRefusesHubEntryAndBootstrap (3.57s)
+=== RUN   TestBrokenLedgerTableRefuses
+--- PASS: TestBrokenLedgerTableRefuses (3.21s)
+=== RUN   TestHostedIdentityIssue
+--- PASS: TestHostedIdentityIssue (0.00s)
+=== RUN   TestHostedIdentityListByOwner
+--- PASS: TestHostedIdentityListByOwner (0.00s)
+=== RUN   TestHostedIdentityLifecycle
+--- PASS: TestHostedIdentityLifecycle (0.00s)
+=== RUN   TestWireHostedOnlineHookAndSweeper
+2026/11/30 16:33:48 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:33:48 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:33:48 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:33:48 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:33:48 hosted quota: owner/ops destination configuration incomplete; missing routes stay pending, owner release requires explicit identity configuration
+--- PASS: TestWireHostedOnlineHookAndSweeper (3.79s)
+=== RUN   TestWireNewPlatformHostedOverlay
+2026/11/30 16:33:50 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:33:50 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:33:50 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+--- PASS: TestWireNewPlatformHostedOverlay (0.21s)
+=== RUN   TestNewPlatformRegistrationCodeKeyWired
+2026/11/30 16:33:50 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:33:50 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:33:50 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+--- PASS: TestNewPlatformRegistrationCodeKeyWired (0.22s)
+=== RUN   TestNewPlatformConfigFromEnv
+--- PASS: TestNewPlatformConfigFromEnv (0.00s)
+=== RUN   TestWireNewPlatformCreatesNoUser
+2026/11/30 16:33:50 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:33:50 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:33:50 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+--- PASS: TestWireNewPlatformCreatesNoUser (0.21s)
+=== RUN   TestWireNewPlatformRoutes
+2026/11/30 16:33:50 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:33:50 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:33:50 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+--- PASS: TestWireNewPlatformRoutes (0.21s)
+=== RUN   TestRegisterNewPlatformLoginPage
+2026/11/30 16:33:50 newplat login page not built into this binary: GET /console/login not registered
+--- PASS: TestRegisterNewPlatformLoginPage (0.00s)
+=== RUN   TestUpgradeRotationKeepsNewCredentialOnSharedWork
+2026/11/30 16:33:50 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:33:50 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:33:50 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+2026/11/30 16:33:51 session handshake timing key_id=u_zzc session=seat1 total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 16:33:51 session capability file_upload_v1=true key_id=u_zzc session=seat1 conn_seq=1
+2026/11/30 16:33:51 session delivery lease release decision=requeue key_id=u_zzc session=seat1 conn_seq=1 reason=session_reconnected released=0
+{"conn_seq":1,"event":"session_end","last_worker_type":"session_capabilities","limit":"none","peer_close_code":4401,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":997,"queue_peak_items":1,"reader_age_ms":774,"reader_frame_bytes":997,"reader_frame_type":"text","reason":"revoked","session":"seat1","utc":"2026-11-30T16:33:51.985349512Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":774,"write_budget_ms":20000,"write_bytes":494}
+2026/11/30 16:33:51 session delivery lease release decision=requeue key_id=u_zzc session=seat1 conn_seq=1 reason=session_disconnected released=0
+2026/11/30 16:33:51 session handshake timing key_id=u_zzc session=seat1 total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 16:33:51 session capability file_upload_v1=true key_id=u_zzc session=seat1 conn_seq=2
+2026/11/30 16:33:51 session delivery lease release decision=requeue key_id=u_zzc session=seat1 conn_seq=2 reason=session_reconnected released=0
+{"conn_seq":2,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":997,"queue_peak_items":1,"reader_age_ms":86,"reader_frame_bytes":263,"reader_frame_type":"text","reason":"reader_eof","session":"seat1","utc":"2026-11-30T16:33:52.087857226Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":89,"write_budget_ms":20000,"write_bytes":494}
+2026/11/30 16:33:52 session delivery lease release decision=requeue key_id=u_zzc session=seat1 conn_seq=2 reason=session_disconnected released=0
+2026/11/30 16:33:52 delivery expiry sweep failed: sql: database is closed
+2026/11/30 16:33:52 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:33:52 session handshake timing key_id=u_zzc session=seat1 total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/11/30 16:33:52 session capability file_upload_v1=true key_id=u_zzc session=seat1 conn_seq=3
+2026/11/30 16:33:52 session delivery lease release decision=requeue key_id=u_zzc session=seat1 conn_seq=3 reason=session_reconnected released=0
+{"conn_seq":3,"event":"session_end","last_worker_type":"other","limit":"none","peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":997,"queue_peak_items":1,"reader_age_ms":96,"reader_frame_bytes":263,"reader_frame_type":"text","reason":"reader_eof","session":"seat1","utc":"2026-11-30T16:33:52.488964445Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":99,"write_budget_ms":20000,"write_bytes":494}
+2026/11/30 16:33:52 session delivery lease release failed key_id=u_zzc session=seat1 conn_seq=3 reason=session_disconnected error="sql: database is closed"
+--- PASS: TestUpgradeRotationKeepsNewCredentialOnSharedWork (1.76s)
+=== RUN   TestNPSessionPG8To9AndR50BinaryCompatibility
+    np_session_migration_binary_test.go:26: set independently built current and certified R50 binary paths
+--- SKIP: TestNPSessionPG8To9AndR50BinaryCompatibility (0.00s)
+=== RUN   TestR5BindingPageProductionRouteAuthorization
+2026/11/30 16:33:52 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:33:52 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+=== RUN   TestR5BindingPageProductionRouteAuthorization/administrator
+=== RUN   TestR5BindingPageProductionRouteAuthorization/manager_direct_url
+=== RUN   TestR5BindingPageProductionRouteAuthorization/member_direct_url
+=== RUN   TestR5BindingPageProductionRouteAuthorization/unauthenticated
+--- PASS: TestR5BindingPageProductionRouteAuthorization (0.19s)
+    --- PASS: TestR5BindingPageProductionRouteAuthorization/administrator (0.00s)
+    --- PASS: TestR5BindingPageProductionRouteAuthorization/manager_direct_url (0.00s)
+    --- PASS: TestR5BindingPageProductionRouteAuthorization/member_direct_url (0.00s)
+    --- PASS: TestR5BindingPageProductionRouteAuthorization/unauthenticated (0.00s)
+=== RUN   TestOutboundIntentRetentionStartupUsesEnvironment
+=== RUN   TestOutboundIntentRetentionStartupUsesEnvironment/#00
+=== RUN   TestOutboundIntentRetentionStartupUsesEnvironment/168h
+=== RUN   TestOutboundIntentRetentionStartupUsesEnvironment/48h
+=== RUN   TestOutboundIntentRetentionStartupUsesEnvironment/720h
+=== RUN   TestOutboundIntentRetentionStartupUsesEnvironment/720h1ns
+=== RUN   TestOutboundIntentRetentionStartupUsesEnvironment/721h
+=== RUN   TestOutboundIntentRetentionStartupUsesEnvironment/26h1ns
+=== RUN   TestOutboundIntentRetentionStartupUsesEnvironment/24h
+=== RUN   TestOutboundIntentRetentionStartupUsesEnvironment/26h
+=== RUN   TestOutboundIntentRetentionStartupUsesEnvironment/-1h
+=== RUN   TestOutboundIntentRetentionStartupUsesEnvironment/invalid
+--- PASS: TestOutboundIntentRetentionStartupUsesEnvironment (0.09s)
+    --- PASS: TestOutboundIntentRetentionStartupUsesEnvironment/#00 (0.01s)
+    --- PASS: TestOutboundIntentRetentionStartupUsesEnvironment/168h (0.01s)
+    --- PASS: TestOutboundIntentRetentionStartupUsesEnvironment/48h (0.01s)
+    --- PASS: TestOutboundIntentRetentionStartupUsesEnvironment/720h (0.01s)
+    --- PASS: TestOutboundIntentRetentionStartupUsesEnvironment/720h1ns (0.01s)
+    --- PASS: TestOutboundIntentRetentionStartupUsesEnvironment/721h (0.01s)
+    --- PASS: TestOutboundIntentRetentionStartupUsesEnvironment/26h1ns (0.01s)
+    --- PASS: TestOutboundIntentRetentionStartupUsesEnvironment/24h (0.01s)
+    --- PASS: TestOutboundIntentRetentionStartupUsesEnvironment/26h (0.01s)
+    --- PASS: TestOutboundIntentRetentionStartupUsesEnvironment/-1h (0.01s)
+    --- PASS: TestOutboundIntentRetentionStartupUsesEnvironment/invalid (0.01s)
+=== RUN   TestPilotQuestionFeishuStartupSwitch
+=== RUN   TestPilotQuestionFeishuStartupSwitch/value=
+=== RUN   TestPilotQuestionFeishuStartupSwitch/value=0
+=== RUN   TestPilotQuestionFeishuStartupSwitch/value=false
+=== RUN   TestPilotQuestionFeishuStartupSwitch/value=true
+=== RUN   TestPilotQuestionFeishuStartupSwitch/value=garbage
+=== RUN   TestPilotQuestionFeishuStartupSwitch/value=1
+=== RUN   TestPilotQuestionFeishuStartupSwitch/value=_1_
+--- PASS: TestPilotQuestionFeishuStartupSwitch (0.00s)
+    --- PASS: TestPilotQuestionFeishuStartupSwitch/value= (0.00s)
+    --- PASS: TestPilotQuestionFeishuStartupSwitch/value=0 (0.00s)
+    --- PASS: TestPilotQuestionFeishuStartupSwitch/value=false (0.00s)
+    --- PASS: TestPilotQuestionFeishuStartupSwitch/value=true (0.00s)
+    --- PASS: TestPilotQuestionFeishuStartupSwitch/value=garbage (0.00s)
+    --- PASS: TestPilotQuestionFeishuStartupSwitch/value=1 (0.00s)
+    --- PASS: TestPilotQuestionFeishuStartupSwitch/value=_1_ (0.00s)
+=== RUN   TestPilotQuestionFeishuFakeStubRemainUnwired
+--- PASS: TestPilotQuestionFeishuFakeStubRemainUnwired (0.00s)
+=== RUN   TestPilotQuestionFeishuInboundOutboundFlagsIndependent
+--- PASS: TestPilotQuestionFeishuInboundOutboundFlagsIndependent (0.00s)
+=== RUN   TestPromoteAdminEndToEnd
+2026/11/30 16:33:56 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:33:56 delivery expiry sweep failed: sql: database is closed
+--- PASS: TestPromoteAdminEndToEnd (3.71s)
+=== RUN   TestR31AdminAgentNodeWithoutMasterKeyProductionWiring
+=== RUN   TestR31AdminAgentNodeWithoutMasterKeyProductionWiring/existing
+2026/11/30 16:33:59 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:33:59 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:33:59 newplat hosted: DW_G4_MASTER_KEY_FILE 未设置——托管面不注册（账号池无法解密，半挂比缺席更糟）
+=== RUN   TestR31AdminAgentNodeWithoutMasterKeyProductionWiring/no-hosted-tables
+2026/11/30 16:34:03 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/11/30 16:34:03 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/11/30 16:34:03 newplat hosted: DW_G4_MASTER_KEY_FILE 未设置——托管面不注册（账号池无法解密，半挂比缺席更糟）
+2026/11/30 16:34:03 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/11/30 16:34:03 delivery expiry sweep failed: sql: database is closed

@@ -1,0 +1,19 @@
+{
+  "command": [
+    "gofmt",
+    "-w",
+    "internal/m8/ext_target_fix_test.go",
+    "internal/m8/target_resolve_test.go"
+  ],
+  "phase": "target",
+  "label": "format-third",
+  "uid": 1001,
+  "start": "2026-11-30T16:22:31.201714+00:00",
+  "source": "6b9335d40989eea8f0e70b80664bd24cb3434e78",
+  "dirty": true,
+  "input_diff_sha256": "c914e36dd7078b8e3c83bb233292b0d1fcfa431f98b4be04868a8cd4353dbf2a",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; external address resolver implementation gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.lg4b6xx0",
+  "untracked_hashes": {},
+  "status_before": " M docs/reviews/ext-addr-resolve-20261130/run_mutations.py\n M internal/m8/agent_from_rewrite_test.go\n M internal/m8/ext_target_fix_test.go\n M internal/m8/target_resolve_test.go\n"
+}

@@ -122,5 +122,14 @@ func (h *Hub) writeOutboundCapabilities(c *sessionClient, env model.Envelope) {
 		}
 	}
 
+	c.stateMu.Lock()
+	c.targetResolveNonce = ""
+	c.stateMu.Unlock()
+	if requested, _ := env.Meta["target_resolve_v1"].(bool); requested && metadata[outboundRecoveryKey] == true {
+		c.stateMu.Lock()
+		c.targetResolveNonce = nonce
+		c.stateMu.Unlock()
+		metadata["target_resolve_v1"] = true
+	}
 	_ = c.write(ctx, model.Envelope{ID: randomHex(16), From: sessionAddress(systemAddressName, c.keyID), To: sessionAddress(c.sessionName, c.keyID), TS: time.Now().Unix(), Meta: metadata})
 }
