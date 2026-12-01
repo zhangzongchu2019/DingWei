@@ -1,0 +1,27 @@
+{
+  "tested_source": "260c64e2a8437ff1454e3063c272b7d897e77cf2",
+  "candidate_source": "d21cdbe409fcbaf531ede6f773d99638f6d46eea",
+  "changed_paths": [
+    "cmd/workpulse/migrate_refuse_test.go"
+  ],
+  "matrix_browser_scope_paths": [
+    "internal/identity",
+    "internal/m8",
+    "internal/model",
+    "internal/bus",
+    "internal/feishu",
+    "internal/redact",
+    "internal/store",
+    "view-service",
+    "tools/test-feishu-pm-access-mutations.py",
+    "tools/run-browser-regressions.py",
+    "openspec",
+    "go.mod",
+    "go.sum"
+  ],
+  "scoped_diff": [],
+  "tree_manifest_lines": 1558,
+  "tested_scope_sha256": "abfccd6d13957f06efddd68f459713e6d9584ee876fda0fe00199cdd701e806e",
+  "candidate_scope_sha256": "abfccd6d13957f06efddd68f459713e6d9584ee876fda0fe00199cdd701e806e",
+  "claim": "Only cmd empty-DB migration expected-list changes; relevant products, FPM tests, mutation tool and browser sources are byte-identical. Mandatory canonical/m8/workpulse gates run anew on candidate source; no false claim old tools ran at candidate hash."
+}

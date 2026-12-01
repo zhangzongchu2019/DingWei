@@ -1,0 +1,1 @@
+最终产品门为pmverified，最终17刀为final850-mutations；pmtools只是另版驱动调用850源码，运行前只有本单证据未跟踪文件，不能把driver HEAD说成产品门SOURCE。其他目录均为历史诊断/失败/早期成功，不代替最终门。raw.log.gz无损压缩，RUN-INDEX完整列出已完成轮次，START/RUN保留原dirty和源码信息。历史source-equivalence只证明260至d21，不能外推850。SHA256SUMS不包含自身。

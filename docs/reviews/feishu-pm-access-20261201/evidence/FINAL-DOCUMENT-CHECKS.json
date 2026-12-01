@@ -1,0 +1,23 @@
+[
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "rc": 0,
+    "output": "",
+    "utc": "2026-12-01T09:17:27.779810+00:00"
+  },
+  {
+    "command": [
+      "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+      "validate",
+      "feishu-pm-access",
+      "--strict"
+    ],
+    "rc": 0,
+    "output": "Change 'feishu-pm-access' is valid\n",
+    "utc": "2026-12-01T09:17:28.268036+00:00"
+  }
+]
