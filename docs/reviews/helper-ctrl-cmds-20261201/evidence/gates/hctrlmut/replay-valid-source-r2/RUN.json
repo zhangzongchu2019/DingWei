@@ -1,0 +1,26 @@
+{
+  "command": [
+    "python3",
+    "/tmp/hctrl-delivery-stage/replay-mutations.py",
+    "--root",
+    "/tmp/wt-coder-hctrl-mutations-20261201",
+    "--matrix",
+    "/tmp/hctrl-delivery-stage/MUTATIONS-VALID.json",
+    "--out",
+    "/tmp/hctrl-valid-mutations-source-r2-20261201"
+  ],
+  "phase": "hctrlmut",
+  "label": "replay-valid-source-r2",
+  "uid": 1001,
+  "start": "2026-12-01T11:40:32.600123+00:00",
+  "source": "2631b838346ed87d4aaf53a69bbcb7ab518a1088",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.cdq1vxxr",
+  "untracked_hashes": {},
+  "status_before": "",
+  "status_after": "",
+  "rc": 0,
+  "end": "2026-12-01T11:40:39.534876+00:00"
+}

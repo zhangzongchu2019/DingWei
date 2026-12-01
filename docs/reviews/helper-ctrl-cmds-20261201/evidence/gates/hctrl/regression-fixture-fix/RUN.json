@@ -1,0 +1,26 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "tools.sessionhelper.tests.test_helper_control_commands",
+    "tools.sessionhelper.tests.test_ipc_socket_path_isolation",
+    "tools.sessionhelper.tests.test_spec_review_enrolled_r43",
+    "tools.sessionhelper.tests.test_home_isolation_wiring"
+  ],
+  "phase": "hctrl",
+  "label": "regression-fixture-fix",
+  "uid": 1001,
+  "start": "2026-12-01T11:39:12.519003+00:00",
+  "source": "a921c320485dc6ec4fc38bfcf6976b25d1977325",
+  "dirty": true,
+  "input_diff_sha256": "ba1b3a62f74d5abace9f2835fa961c8497b0cadcdab7b74f43849ead976a4e86",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.8ug2ijjk",
+  "untracked_hashes": {},
+  "status_before": " M tools/sessionhelper/sessionhelper/app.py\n M tools/sessionhelper/tests/test_helper_control_commands.py\n",
+  "status_after": " M tools/sessionhelper/sessionhelper/app.py\n M tools/sessionhelper/tests/test_helper_control_commands.py\n",
+  "rc": 1,
+  "end": "2026-12-01T11:39:18.580173+00:00"
+}

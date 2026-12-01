@@ -1,0 +1,6 @@
+{
+  "before": "real-ipc /run/sessionhelper/dingwei-mcp.sock: inode=51269799 mtime_ns=1795820176618271941",
+  "after": "real-ipc /run/sessionhelper/dingwei-mcp.sock: inode=51269799 mtime_ns=1795820176618271941",
+  "equal": true,
+  "scope": "real SessionHelper + real Claude; synthetic websocket sink and loopback provider; no Hub or live IPC connection"
+}

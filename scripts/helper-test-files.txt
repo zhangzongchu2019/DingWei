@@ -40,6 +40,7 @@ tools/sessionhelper/tests/test_file_handler.py
 tools/sessionhelper/tests/test_file_ipc.py
 tools/sessionhelper/tests/test_file_upload.py
 tools/sessionhelper/tests/test_guide_staging.py
+tools/sessionhelper/tests/test_helper_control_commands.py
 tools/sessionhelper/tests/test_home_isolation_wiring.py
 tools/sessionhelper/tests/test_hosted_mcp_send.py
 tools/sessionhelper/tests/test_hub_notice_no_inject.py

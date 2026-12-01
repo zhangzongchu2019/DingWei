@@ -51,6 +51,9 @@ func (h *Hub) feishuReturnBody(msg model.Message, keyID, body string) string {
 // Call only after the route's authorization/selector resolution, before the
 // envelope is claimed or persisted. FR1 calls the same renderer before HMAC.
 func (h *Hub) addFeishuReturnAddress(msg model.Message, env *model.Envelope) {
+	if helperControlCommand(env.Body) != "" && metaString(env.Meta, hubIngressMetaKey) == hubIngressFeishu {
+		return // Native owner controls must reach the final authorization boundary unwrapped.
+	}
 	if metaBool(env.Meta, "system") || metaString(env.Meta, "system_route") != "" {
 		return
 	}

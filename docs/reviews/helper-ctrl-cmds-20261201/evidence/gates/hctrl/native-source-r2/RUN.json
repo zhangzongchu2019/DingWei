@@ -1,0 +1,24 @@
+{
+  "command": [
+    "python3",
+    "tools/probe-helper-control-native.py",
+    "--warmup-turns",
+    "8",
+    "--out",
+    "/tmp/helper-ctrl-native-source-r2-20261201"
+  ],
+  "phase": "hctrl",
+  "label": "native-source-r2",
+  "uid": 1001,
+  "start": "2026-12-01T11:42:22.188707+00:00",
+  "source": "2631b838346ed87d4aaf53a69bbcb7ab518a1088",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.aic6wepj",
+  "untracked_hashes": {},
+  "status_before": "",
+  "status_after": "",
+  "rc": 0,
+  "end": "2026-12-01T11:42:26.009913+00:00"
+}

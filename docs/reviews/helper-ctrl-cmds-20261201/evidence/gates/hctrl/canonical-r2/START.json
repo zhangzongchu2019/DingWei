@@ -1,0 +1,17 @@
+{
+  "command": [
+    "bash",
+    "scripts/run-build-tests.sh"
+  ],
+  "phase": "hctrl",
+  "label": "canonical-r2",
+  "uid": 1001,
+  "start": "2026-12-01T11:40:16.133225+00:00",
+  "source": "2631b838346ed87d4aaf53a69bbcb7ab518a1088",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.v50z0jpj",
+  "untracked_hashes": {},
+  "status_before": ""
+}

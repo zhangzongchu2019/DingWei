@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "tools.sessionhelper.tests.test_helper_control_commands",
+    "tools.sessionhelper.tests.test_ipc_socket_path_isolation",
+    "tools.sessionhelper.tests.test_spec_review_enrolled_r43",
+    "tools.sessionhelper.tests.test_home_isolation_wiring"
+  ],
+  "phase": "hctrl",
+  "label": "regression-fixture-fix-r2",
+  "uid": 1001,
+  "start": "2026-12-01T11:39:47.096534+00:00",
+  "source": "a921c320485dc6ec4fc38bfcf6976b25d1977325",
+  "dirty": true,
+  "input_diff_sha256": "7516e9d027c70d4eaacfdce9e2fc0e703bbb49c283431b8696386d8ce9bac237",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.l6qymxua",
+  "untracked_hashes": {},
+  "status_before": " M openspec/changes/helper-control-commands/design.md\n M tools/sessionhelper/sessionhelper/app.py\n M tools/sessionhelper/tests/test_helper_control_commands.py\n"
+}

@@ -1,0 +1,24 @@
+{
+  "command": [
+    "python3",
+    "tools/probe-helper-control-native.py",
+    "--out",
+    "/tmp/helper-ctrl-native-before-20261201"
+  ],
+  "phase": "hctrl",
+  "label": "native-commands-before",
+  "uid": 1001,
+  "start": "2026-12-01T11:09:17.572193+00:00",
+  "source": "edb83a8345e4599caf938b65c36b38e453fdd9fd",
+  "dirty": true,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.9e5jc180",
+  "untracked_hashes": {
+    "tools/probe-helper-control-native.py": "1eeed718eb453130a0c012a5647a7cf77226fe7b67d117b13d19c51ef864b05a"
+  },
+  "status_before": "?? tools/probe-helper-control-native.py\n",
+  "status_after": "?? tools/probe-helper-control-native.py\n",
+  "rc": 0,
+  "end": "2026-12-01T11:09:21.714823+00:00"
+}

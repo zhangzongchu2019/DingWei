@@ -1,0 +1,33 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "tools/sessionhelper/tests/test_helper_control_commands.py"
+  ],
+  "phase": "hctrl",
+  "label": "helper-focused-final",
+  "uid": 1001,
+  "start": "2026-12-01T11:28:32.043799+00:00",
+  "source": "edb83a8345e4599caf938b65c36b38e453fdd9fd",
+  "dirty": true,
+  "input_diff_sha256": "edca311baff348653ddd94b51cda63baef6c73b2452c61de08956e29988fd0f1",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.jjimfn5l",
+  "untracked_hashes": {
+    "internal/m8/helper_control.go": "aa9eeaf2755e78be5956453315ea11be689c17d00428521cd537f58a387df6e9",
+    "internal/m8/helper_control_test.go": "04f357be2f204cd623f3181ab1564c4ef53fba334bbdf803b2cc3b8e7105d208",
+    "openspec/changes/helper-control-commands/context.md": "1206dcc3a335b903c40dd168bff62fead1bb98dbe0a7c8cdeff8ec0bf858fe19",
+    "openspec/changes/helper-control-commands/design.md": "918c6dca7dd81ceb0746e05cd5a3eaecf9d2cf831302538b2df5d1d336f9755a",
+    "openspec/changes/helper-control-commands/proposal.md": "29d5712ce57d14f7c4702cae9f7e56c3a2ce1827c10567a8735a053a8b45b38f",
+    "openspec/changes/helper-control-commands/specs/helper-control-commands/spec.md": "4bd922f968f26625a675ee0ba36518010d7dcd4fdf55428ee961cf8143f054f4",
+    "openspec/changes/helper-control-commands/tasks.md": "42f85b57f4aaeca83e212061d7a75458e544496cf727c5fa3b2cc8a5f08c833a",
+    "tools/helper_control_probe_provider.py": "a3304ed37beb479b478f2d841aaf6ac646adef6b247c50e36e34ae4f7c6fcdef",
+    "tools/probe-helper-control-native.py": "10c7ad3a14bde24bac0e5f922cd8808940a4d14130fb12bf021d3a061862e309",
+    "tools/probe-helper-control-path.py": "d91fb08a8f68f5c30d7efab357f606ad4057746254a5830824b01b28c284c313",
+    "tools/sessionhelper/sessionhelper/helper_control.py": "98166164fe4b42d3039b0aea533c8fc07bf24e55e9694342a958a30bb505ab81",
+    "tools/sessionhelper/tests/test_helper_control_commands.py": "d34dd8f1d783afe25d83135e1920363e0e35c16fd9be4d44ddfa961865a6502f"
+  },
+  "status_before": " M internal/m8/feishu_return_address.go\n M internal/m8/hub.go\n M scripts/helper-test-files.txt\n M tools/sessionhelper/sessionhelper/app.py\n M tools/sessionhelper/sessionhelper/claudeDriver.py\n M tools/sessionhelper/sessionhelper/driver_adapter.py\n?? internal/m8/helper_control.go\n?? internal/m8/helper_control_test.go\n?? openspec/changes/helper-control-commands/\n?? tools/helper_control_probe_provider.py\n?? tools/probe-helper-control-native.py\n?? tools/probe-helper-control-path.py\n?? tools/sessionhelper/sessionhelper/helper_control.py\n?? tools/sessionhelper/tests/test_helper_control_commands.py\n"
+}

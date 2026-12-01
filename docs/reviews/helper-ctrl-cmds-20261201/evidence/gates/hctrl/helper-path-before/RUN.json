@@ -1,0 +1,26 @@
+{
+  "command": [
+    "python3",
+    "tools/probe-helper-control-path.py",
+    "--out",
+    "/tmp/helper-ctrl-path-before-20261201"
+  ],
+  "phase": "hctrl",
+  "label": "helper-path-before",
+  "uid": 1001,
+  "start": "2026-12-01T11:13:42.588831+00:00",
+  "source": "edb83a8345e4599caf938b65c36b38e453fdd9fd",
+  "dirty": true,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; inject safety isolated tests; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.068hg934",
+  "untracked_hashes": {
+    "tools/helper_control_probe_provider.py": "a3304ed37beb479b478f2d841aaf6ac646adef6b247c50e36e34ae4f7c6fcdef",
+    "tools/probe-helper-control-native.py": "10c7ad3a14bde24bac0e5f922cd8808940a4d14130fb12bf021d3a061862e309",
+    "tools/probe-helper-control-path.py": "ef03203f4845569529f8bab99589d9067e577768cabecb91bf281db398b8d30c"
+  },
+  "status_before": "?? tools/helper_control_probe_provider.py\n?? tools/probe-helper-control-native.py\n?? tools/probe-helper-control-path.py\n",
+  "status_after": "?? tools/helper_control_probe_provider.py\n?? tools/probe-helper-control-native.py\n?? tools/probe-helper-control-path.py\n",
+  "rc": 1,
+  "end": "2026-12-01T11:13:43.448253+00:00"
+}

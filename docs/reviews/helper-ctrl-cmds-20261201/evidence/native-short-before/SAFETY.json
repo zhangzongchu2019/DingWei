@@ -1,0 +1,7 @@
+{
+  "before": "real-ipc /run/sessionhelper/dingwei-mcp.sock: inode=51269799 mtime_ns=1795820176618271941",
+  "after": "real-ipc /run/sessionhelper/dingwei-mcp.sock: inode=51269799 mtime_ns=1795820176618271941",
+  "equal": true,
+  "environment": "allowlist then smoke mechanical guard, temporaryHOME/IPC/DB/listen/cwd, no inherited auth/provider env; fake loopback key only",
+  "source": "edb83a8345e4599caf938b65c36b38e453fdd9fd"
+}
