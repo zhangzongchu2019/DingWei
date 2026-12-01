@@ -26,6 +26,12 @@ func TestFBAccountNativeProofWithoutParent(t *testing.T) {
 			if (m.FeishuAccount != nil) != tc.want {
 				t.Fatal("FR1-009 native account domain proof mismatch")
 			}
+			if tc.want && (m.FeishuContact == nil || !m.FeishuContact.Verified || m.FeishuContact.Subject != m.SenderOpenID) {
+				t.Fatal("FPM_NATIVE_CONTACT_PROOF_MISSING")
+			}
+			if !tc.want && m.FeishuContact != nil {
+				t.Fatal("FPM_INVALID_DOMAIN_CONTACT_PROOF")
+			}
 			if tc.want && (m.FeishuAccount.UnionID != "on_union_123456789" || !m.FeishuAccount.Verified || m.FeishuReply != nil) {
 				t.Fatal("FR1-009 account proof missing on ordinary auth message")
 			}

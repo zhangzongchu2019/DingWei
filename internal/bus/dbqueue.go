@@ -27,6 +27,7 @@ func (q *DBQueue) Enqueue(ctx context.Context, m model.Message) error {
 	if m.Status == "" {
 		m.Status = "queued"
 	}
+	m = protectContactCode(m)
 	q.rememberSensitive(m)
 	q.rememberAccount(m)
 	return q.Repo.EnqueueMessage(ctx, m)
@@ -82,6 +83,7 @@ func (q *DBQueue) applySensitive(m *model.Message) {
 	}
 	if content := q.sensitive[m.ID]; content != "" {
 		m.Content = content
+		m.SensitiveContent = content
 	}
 }
 

@@ -104,6 +104,7 @@ func (q *AsyncDBQueue) Enqueue(ctx context.Context, m model.Message) error {
 	if m.Status == "" {
 		m.Status = "queued"
 	}
+	m = protectContactCode(m)
 	q.rememberSensitive(m)
 	q.pending.Add(1)
 	select {
@@ -163,6 +164,7 @@ func (q *AsyncDBQueue) applySensitive(m *model.Message) {
 	}
 	if content := q.sensitive[m.ID]; content != "" {
 		m.Content = content
+		m.SensitiveContent = content
 	}
 }
 

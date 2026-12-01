@@ -177,6 +177,9 @@ func (p *amrProcessor) replyToOrigin(job amrRouteJob) {
 			metaKeyReplyOriginReturn: true,
 		},
 	}
+	if id := metaString(inbound.Meta, "fpm_grant"); id != "" {
+		env.Meta["fpm_grant"] = id
+	}
 	// Preserve the source conversation context used by routeToFeishu to choose
 	// group vs personal delivery and to mention the original group sender.
 	for _, key := range []string{"source_chat_type", "source_chat_id", "source_sender_openid", "source_open_id", "source_bot_channel_id"} {

@@ -1,0 +1,1 @@
+基线 r69 SOURCE 03884457bd78c862f9bb0d32c87cee37f43338bf。读取既有feishu-reply-route、身份与Console上下文后实施。普通消息已有FeishuAccountProof；必须核原生来源、机器人域、主体及内容摘要。旧FR1 owner-only记录不改造成PM身份。

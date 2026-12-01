@@ -1748,6 +1748,9 @@ func sessionNameRequestWarning(requested, keyID, ownerKey string) string {
 }
 
 func (h *Hub) Dispatch(ctx context.Context, msg model.Message, text string) (model.PrefixDispatchResult, error) {
+	if result, handled, err := h.dispatchFeishuContact(ctx, msg, text); handled {
+		return result, err
+	}
 	if h.ExternalCopyReplies != nil && msg.FeishuReply != nil && msg.FeishuReply.Authenticated && msg.FeishuReply.ParentID != "" {
 		isCopy, err := h.ExternalCopyReplies.IsCopyReply(ctx, msg.BotChannelID, msg.FeishuReply.ParentID)
 		if err != nil {
@@ -4539,6 +4542,10 @@ func (h *Hub) routeToSession(ctx context.Context, keyID, sessionName string, env
 		}
 		// A crash after enqueue but before marking the blocker outbox must reuse
 		// the durable ID, even after the in-memory envelope claim map is lost.
+		if grant := metaString(env.Meta, "fpm_grant"); grant != "" {
+			sum := sha256.Sum256([]byte("fpm-delivery-v1\x00" + grant + "\x00" + env.ID))
+			deliveryID = deliveryIDPrefix + hex.EncodeToString(sum[:])
+		}
 		if coordinateReviewEnvelope(env) {
 			sum := sha256.Sum256([]byte("coordinate-review-v1\x00" + keyID + "\x00" + sessionName + "\x00" + env.ID))
 			deliveryID = deliveryIDPrefix + hex.EncodeToString(sum[:])
@@ -5333,9 +5340,6 @@ func (h *Hub) routeToFeishu(ctx context.Context, to address, env model.Envelope)
 		}
 		return nil
 	}
-	if h.Outbound == nil {
-		return errors.New("outbound queue not configured")
-	}
 	if replyTo, ok := replySourceAddress(env.Meta); ok {
 		to.OpenID = replyTo
 	}
@@ -5352,6 +5356,12 @@ func (h *Hub) routeToFeishu(ctx context.Context, to address, env model.Envelope)
 	}
 	rendered := env
 	rendered.Body = h.renderAgentFeishuBody(ctx, env)
+	if handled, contactErr := h.routeFeishuContact(ctx, env, botChannelID, to.OpenID, renderFeishuText(rendered, chatType)); handled {
+		return contactErr
+	}
+	if h.Outbound == nil {
+		return errors.New("outbound queue not configured")
+	}
 	content, _ := json.Marshal(map[string]string{"text": renderFeishuText(rendered, chatType)})
 	outMessage := model.Message{
 		ID:           env.ID,

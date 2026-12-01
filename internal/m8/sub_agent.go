@@ -459,6 +459,9 @@ func (h *Hub) writeSubAgentDelivery(ctx context.Context, c *sessionClient, d *mo
 	if err := h.checkOutboundDelivery(ctx, c, d); err != nil {
 		return err
 	}
+	if metaString(env.Meta, "fpm_grant") != "" {
+		return h.admitContactDelivery(ctx, c, d, env, func() error { return c.write(ctx, env) })
+	}
 	repo, ok := h.Repo.(subAgentRepository)
 	if !ok {
 		if scopedSubAgentDelivery(d) {

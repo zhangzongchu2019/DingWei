@@ -274,6 +274,7 @@ func (h *Hub) handleExternalSend(ctx context.Context, c *sessionClient, env mode
 			reply(externalsend.Rejected, "idempotency_conflict", nil)
 			return true
 		}
+		r = h.projectContactExternalResult(ctx, r)
 		if restored := h.restoreExternalSendFact(ctx, r); restored != nil {
 			r = restored
 		}
@@ -358,6 +359,7 @@ func (h *Hub) handleExternalSend(ctx context.Context, c *sessionClient, env mode
 			if found, err := service.Repo.GetExternalSendResult(observe, k); err == nil && found != nil {
 				latest = found
 			}
+			latest = h.projectContactExternalResult(observe, latest)
 			if latest.State == externalsend.Sent || latest.State == externalsend.Unknown || latest.State == externalsend.Rejected {
 				break
 			}

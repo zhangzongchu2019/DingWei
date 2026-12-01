@@ -528,6 +528,10 @@ func run(logger *slog.Logger) error {
 		defer outDone()
 		runOutboundLoopGuarded(workCtx, logger, outbound, feishuGateway, 200*time.Millisecond, &claims, fr1, prefixHub.ExternalSends)
 	}()
+	if newplatOn {
+		contactDone, _ := consumerJobs.Enter("feishu_contacts")
+		go func() { defer contactDone(); runFeishuContactLoop(workCtx, prefixHub, feishuGateway, &claims) }()
+	}
 	if feishuReceiver != nil {
 		startRunTask(ctx, "receiver", func() {
 			err := feishuReceiver.Start(ctx, func(ctx context.Context, m model.Message) error {
@@ -1340,6 +1344,7 @@ func handleFeishuWebhook(ctx context.Context, logger *slog.Logger, repo store.Re
 			msg.FeishuReply.FR1Verified = true
 		}
 	}
+	feishu.PrepareContactProof(&msg)
 	if err := upsertInboundEntity(ctx, repo, msg); err != nil {
 		return false, err
 	}

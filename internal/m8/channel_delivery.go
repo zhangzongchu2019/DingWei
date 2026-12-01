@@ -208,6 +208,7 @@ func (p *amrProcessor) deliverChannelCandidate(job amrRouteJob, candidate amrCan
 	ctx, cancel := context.WithTimeout(context.Background(), p.routeTimeout)
 	defer cancel()
 
+	ctx = withAMRRootSourceIdentity(ctx, amrRootSourceIdentity{agentID: job.sourceAgentID, credential: job.sourceCredential, keyID: job.key.KeyID, sessionName: job.key.Session})
 	resolution, err := h.channelDeliveryTarget(ctx, job.key.KeyID, candidate.channelAddr)
 	if err != nil {
 		p.notifySource(job.key, "", "渠道投递失败：飞书名字寻址不可用，本条未发出", true)

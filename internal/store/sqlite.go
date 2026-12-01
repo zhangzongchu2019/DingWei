@@ -3257,7 +3257,17 @@ func scanMessageRow(row rowScanner) (*model.Message, error) {
 		if err := json.Unmarshal([]byte(replyJSON), &metadata); err != nil {
 			return nil, err
 		}
-		m.FeishuReply = &metadata
+		var contact struct {
+			Proof       *model.FeishuContactProof `json:"fpm_proof"`
+			ContactOnly bool                      `json:"fpm_contact_only"`
+		}
+		if err := json.Unmarshal([]byte(replyJSON), &contact); err != nil {
+			return nil, err
+		}
+		m.FeishuContact = contact.Proof
+		if !contact.ContactOnly {
+			m.FeishuReply = &metadata
+		}
 	}
 	if feishuMsgID.Valid {
 		m.FeishuMsgID = feishuMsgID.String
@@ -5012,9 +5022,21 @@ func scanStrings(rows *sql.Rows) ([]string, error) {
 
 // Reply evidence is internal transport metadata, never part of normal client JSON.
 func messageReplyJSON(m model.Message) string {
-	if m.FeishuReply == nil {
+	if m.FeishuReply == nil && m.FeishuContact == nil {
 		return ""
 	}
-	raw, _ := json.Marshal(m.FeishuReply)
+	if m.FeishuContact == nil {
+		raw, _ := json.Marshal(m.FeishuReply)
+		return string(raw)
+	}
+	body := map[string]any{}
+	if m.FeishuReply != nil {
+		raw, _ := json.Marshal(m.FeishuReply)
+		_ = json.Unmarshal(raw, &body)
+	} else {
+		body["fpm_contact_only"] = true
+	}
+	body["fpm_proof"] = m.FeishuContact
+	raw, _ := json.Marshal(body)
 	return string(raw)
 }

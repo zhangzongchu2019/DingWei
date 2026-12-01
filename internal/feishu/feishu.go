@@ -25,6 +25,7 @@ import (
 	larktask "github.com/larksuite/oapi-sdk-go/v3/service/task/v1"
 	larkws "github.com/larksuite/oapi-sdk-go/v3/ws"
 	"github.com/zhangzongchu2019/dingwei/internal/model"
+	"github.com/zhangzongchu2019/dingwei/internal/redact"
 )
 
 // OutMessage 出站发送请求（目标可按 id 或名称，见规范 §4.5）。
@@ -480,6 +481,7 @@ func (g *LarkGateway) messageFromEvent(ev *larkim.P2MessageReceiveV1) (model.Mes
 		SenderOpenID:      senderOpenID,
 		IngressProvenance: model.IngressFeishuWSAuthenticated,
 		FeishuReply:       reply,
+		FeishuContact:     contactProofFromAccount(accountProofFromEvent(g.botChannelID, g.appID, ev, msgID, senderOpenID, content), content),
 		FeishuAccount:     accountProofFromEvent(g.botChannelID, g.appID, ev, msgID, senderOpenID, content),
 		Content:           content,
 		CreatedAt:         parseMillisTime(value(m.CreateTime)),
@@ -772,4 +774,19 @@ func accountProofFromEvent(bot, app string, ev *larkim.P2MessageReceiveV1, id, s
 		union = value(s.SenderId.UnionId)
 	}
 	return &model.FeishuAccountProof{Verified: true, Bot: bot, App: app, Tenant: h.TenantKey, SenderTenant: value(s.TenantKey), Subject: subject, UnionID: union, SenderType: value(s.SenderType), MessageID: id, ContentSHA: fmt.Sprintf("%x", sha256.Sum256([]byte(content)))}
+}
+
+func contactProofFromAccount(p *model.FeishuAccountProof, content string) *model.FeishuContactProof {
+	if p == nil {
+		return nil
+	}
+	return &model.FeishuContactProof{Verified: p.Verified, Bot: p.Bot, App: p.App, Tenant: p.Tenant, SenderTenant: p.SenderTenant, Subject: p.Subject, SenderType: p.SenderType, MessageID: p.MessageID, ContentSHA: p.ContentSHA, StoredContentSHA: fmt.Sprintf("%x", sha256.Sum256([]byte(redact.Content(content))))}
+}
+
+// PrepareContactProof is called by the webhook adapter only after app/token
+// verification; body-supplied provenance never reaches this constructor.
+func PrepareContactProof(m *model.Message) {
+	if m.FeishuAccount != nil && m.FeishuAccount.Verified {
+		m.FeishuContact = contactProofFromAccount(m.FeishuAccount, m.Content)
+	}
 }

@@ -84,6 +84,8 @@ type ChatEntity struct {
 type Message struct {
 	// Authenticated account observation proof is transient, never serialized or persisted.
 	FeishuAccount *FeishuAccountProof `json:"-"`
+	// Native contact proof is persisted in internal transport metadata, never client JSON.
+	FeishuContact *FeishuContactProof `json:"-"`
 
 	FR1IntentID  string `json:"-"` // Hub-only durable outgoing guard reference.
 	ID           string
@@ -103,7 +105,7 @@ type Message struct {
 	FeishuReply *FeishuReplyMetadata `json:"-"`
 	Content     string               // content_json
 	// SensitiveContent is an in-memory-only delivery override. It is never stored.
-	SensitiveContent string
+	SensitiveContent string `json:"-"`
 	Status           string
 	Attempts         int
 	Err              string
@@ -930,3 +932,13 @@ type FeishuAccountProof struct {
 
 func (FeishuAccountProof) String() string   { return "[feishu-account-proof]" }
 func (FeishuAccountProof) GoString() string { return "[feishu-account-proof]" }
+
+// FeishuContactProof intentionally omits union_id and reusable credentials.
+// It binds native identity to both original and redacted durable content.
+type FeishuContactProof struct {
+	Verified                                                                                     bool
+	Bot, App, Tenant, SenderTenant, Subject, SenderType, MessageID, ContentSHA, StoredContentSHA string
+}
+
+func (FeishuContactProof) String() string   { return "[feishu-contact-proof]" }
+func (FeishuContactProof) GoString() string { return "[feishu-contact-proof]" }
