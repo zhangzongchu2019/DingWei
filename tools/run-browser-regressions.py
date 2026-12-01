@@ -31,6 +31,7 @@ SUITES = (
     ("history_capacity_webkit", "node", ROOT / "view-service/history-capacity-gap-regression.js"),
     ("console_ext_mention_chromium", "node", ROOT / "view-service/console-ext-mention-regression.js"),
     ("console_ext_mention_webkit", "node", ROOT / "view-service/console-ext-mention-regression.js"),
+    ("console_feishu_contacts_panel", "node", ROOT / "view-service/console-feishu-contacts-panel-regression.js"),
     ("renderer_idle_stream_http2_chromium", "node", ROOT / "view-service/renderer-idle-stream-regression.js"),
     ("renderer_idle_stream_http2_webkit", "node", ROOT / "view-service/renderer-idle-stream-regression.js"),
     ("renderer_idle_stream_chromium", "node", ROOT / "view-service/renderer-idle-stream-regression.js"),

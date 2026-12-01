@@ -36,7 +36,8 @@ const sockets=new Set(),server=http.createServer((req,res)=>{const u=new URL(req
  if(u.pathname==='/console/login/status')return send('application/json','{}',202);
  if(u.pathname==='/view/safari.zzc')return send('text/html; charset=utf-8',renderer);
  if(u.pathname.endsWith('/history'))return json({generation:'safari',events:[{cursor:{generation:'safari',seq:1},event_id:'one',event:{kind:'assistant_text',text:'合成短历史。',delivery_id:'d',turn_id:'t',ts:1700000000000}}],gaps:[],has_older:false,high_water:1});
- if(u.pathname.endsWith('/status'))return json({session:'safari.zzc',readonly:true,auth_mode:'legacy',state:'running'});
+ // SU3 tests writable input styling; delayed status replies must agree with that fixture state.
+ if(u.pathname.endsWith('/status'))return json({session:'safari.zzc',readonly:false,auth_mode:'legacy',state:'running'});
  if(u.pathname.endsWith('/events')){res.writeHead(200,{'content-type':'text/event-stream'});res.write(': ready\n\n');return;}
  if(u.pathname.startsWith('/view/'))return json({});
  send('text/plain','not found',404);

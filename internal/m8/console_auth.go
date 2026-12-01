@@ -309,6 +309,8 @@ func (h *Hub) HandleConsolePage(w http.ResponseWriter, r *http.Request) {
 	if h.Onboarding != nil {
 		page += "<script>" + consoleHelperUpdatesJS + "</script>"
 	}
+	// Both entry points mount the same owner-scoped contact form; no iframe permission change.
+	page += "<template id=feishuContactsTemplate>" + feishuContactsFormHTML + "</template><script>" + feishuContactsJS + "</script>"
 	page = addConsolePWAMetadata(page)
 	fmt.Fprint(w, page)
 }
@@ -404,6 +406,7 @@ main{display:flex;flex-direction:column;min-width:0}
 .view-startup-notice{position:absolute;inset:0;z-index:3;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:24px;background:#fff;color:#222;text-align:center}.view-startup-notice[hidden]{display:none}.view-startup-notice button{min-height:40px;padding:6px 16px}
 .agent-offline-reason{position:absolute;inset:0;z-index:2;align-items:center;justify-content:center;background:var(--bg);color:#9d1b1b;font-weight:600}
 .group-workspace{position:absolute;inset:0;overflow:auto;padding:16px;background:inherit}
+.feishu-contact-workspace article,.feishu-contact-workspace pre{padding:12px;border:1px solid #8893a0;border-radius:4px;overflow-wrap:anywhere;white-space:pre-wrap}
 .group-workspace label{display:block;margin:8px 0}.group-workspace input,.group-workspace select{min-width:320px;padding:5px}
 .group-workspace select{max-width:100%}.group-workspace input[type=checkbox]{min-width:0}.group-workspace [role=status]{overflow-wrap:anywhere}.group-workspace button{margin:4px;padding:5px 9px}.enroll-editor{border:1px solid #ccd;border-radius:6px;padding:10px;margin:8px 0}#hostedMask{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:50}#hostedMask[hidden]{display:none}.hosted-mask-box{background:#fff;color:#222;border-radius:8px;padding:18px 24px;min-width:300px}html[data-theme="dark"] .hosted-mask-box{background:#222;color:#eee}.hosted-stage{margin:6px 0}.hosted-stage[data-state="done"]{color:#1a7f37}.hosted-stage[data-state="current"]{font-weight:bold}.hosted-stage[data-state="failed"]{color:#9d1b1b;font-weight:bold}.hosted-stage[data-state="todo"]{opacity:.55}html[data-theme="dark"] .enroll-editor{border-color:#445}.agent-group{border:1px solid #ddd;border-radius:6px;padding:10px;margin:8px 0}
 .group-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.group-toolbar h3{margin:8px 0}.group-toolbar button{white-space:nowrap}.console-table-scroll{max-width:100%;overflow-x:auto}.group-table{width:auto;table-layout:auto;border-collapse:collapse}#adminUsersTable{table-layout:auto}#quotaTable{table-layout:auto}#quotaTable td{vertical-align:top}.quota-limit{width:5.5em}.quota-note{font-size:12px;opacity:.85}#adminUsersTable th:nth-child(n+4),#adminUsersTable td:nth-child(n+4){white-space:nowrap}.group-table th,.group-table td{padding:7px;border-bottom:1px solid #ddd;text-align:left}.group-table tbody tr:nth-child(even){background:var(--row-alt)}.group-table th{white-space:nowrap}.group-table td:last-child{white-space:nowrap;min-width:7em}.group-table button{white-space:nowrap}.group-table .table-name{max-width:clamp(12rem,25vw,24rem);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.group-table .table-short{white-space:nowrap}.group-row{cursor:pointer}.group-member-row{display:flex;align-items:center;gap:18px;max-width:520px;min-height:34px}.group-member-remove{visibility:hidden}.group-member-row:hover .group-member-remove,.group-member-row:focus-within .group-member-remove{visibility:visible}
@@ -499,7 +502,7 @@ html[data-theme="dark"] #tabs .tab.on::before{background:#242a31;border-color:#6
 }
 </style>
 <div id=navMask hidden></div>
-<nav aria-label="主菜单"><button id=navClose type=button aria-label="关闭菜单">关闭 ×</button><a href="/console/feishu-contacts">Agent 飞书联系人</a><section id=platform><div style="display:flex;align-items:center;justify-content:space-between"><h3 style="margin:4px 0 8px">Work platform</h3><span><button id=bindFeishuBtn type=button>绑定飞书</button><span id=feishuBoundNote hidden style="font-size:12px;color:#666">飞书已绑定</span></span></div><section id=bindFeishuForm hidden style="border:1px solid #ccd;border-radius:6px;padding:6px 8px;margin:6px 0"><label>为确认是你本人，请输入当前口令 <input id=bindFeishuPw type=password autocomplete=current-password></label> <button id=bindFeishuGo type=button>获取绑定码</button></section><section id=bindFeishuBox hidden style="border:1px solid #ccd;border-radius:6px;padding:6px 8px;margin:6px 0"><div>在飞书里向机器人发送：<code id=bindFeishuCmd></code> <button id=bindFeishuCopy type=button>复制</button><span id=bindFeishuCopyFb class=group-feedback></span></div><div id=bindFeishuExpiry style="font-size:12px;color:#666"></div><button id=bindFeishuDone type=button>完成,关闭</button></section><div id=bindFeishuStatus class=group-feedback role=status></div><div id=platform-status role=status></div><button id=retryPlatform type=button hidden>重试</button><div id=platform-items></div><div id=platform-actions></div></section><div id=agents-row style="display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px"><h3 id=agents style="margin:0">Agents</h3><span><button id=agentNavMode type=button title="切换编组树/纯 Agent 列表">列表</button><button id=themeBtn type=button title="切换黑夜/白天（整个控制台）" aria-label="切换黑夜或白天主题">◐</button></span></div><div id=agents-status role=status></div><button id=retryAgents type=button hidden>重试</button><div id=agents-stale role=status hidden></div><div id=a></div><section id=tempGroups data-enabled="{{FEATURE_TEMP_GROUPS}}" hidden><h3>与我相关的临时编组</h3><div id=tempGroupsList></div></section><div id=navFoot><button id=logoutBtn type=button>退出</button></div></nav>
+<nav aria-label="主菜单"><button id=navClose type=button aria-label="关闭菜单">关闭 ×</button><section id=platform><div style="display:flex;align-items:center;justify-content:space-between"><h3 style="margin:4px 0 8px">Work platform</h3><span><button id=bindFeishuBtn type=button>绑定飞书</button><span id=feishuBoundNote hidden style="font-size:12px;color:#666">飞书已绑定</span></span></div><section id=bindFeishuForm hidden style="border:1px solid #ccd;border-radius:6px;padding:6px 8px;margin:6px 0"><label>为确认是你本人，请输入当前口令 <input id=bindFeishuPw type=password autocomplete=current-password></label> <button id=bindFeishuGo type=button>获取绑定码</button></section><section id=bindFeishuBox hidden style="border:1px solid #ccd;border-radius:6px;padding:6px 8px;margin:6px 0"><div>在飞书里向机器人发送：<code id=bindFeishuCmd></code> <button id=bindFeishuCopy type=button>复制</button><span id=bindFeishuCopyFb class=group-feedback></span></div><div id=bindFeishuExpiry style="font-size:12px;color:#666"></div><button id=bindFeishuDone type=button>完成,关闭</button></section><div id=bindFeishuStatus class=group-feedback role=status></div><div id=platform-status role=status></div><button id=retryPlatform type=button hidden>重试</button><div id=platform-items></div><div id=platform-actions></div></section><div id=agents-row style="display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px"><h3 id=agents style="margin:0">Agents</h3><span><button id=agentNavMode type=button title="切换编组树/纯 Agent 列表">列表</button><button id=themeBtn type=button title="切换黑夜/白天（整个控制台）" aria-label="切换黑夜或白天主题">◐</button></span></div><div id=agents-status role=status></div><button id=retryAgents type=button hidden>重试</button><div id=agents-stale role=status hidden></div><div id=a></div><section id=tempGroups data-enabled="{{FEATURE_TEMP_GROUPS}}" hidden><h3>与我相关的临时编组</h3><div id=tempGroupsList></div></section><div id=navFoot><button id=logoutBtn type=button>退出</button></div></nav>
 <main><div class=console-toprow><button id=navToggle type=button aria-label="打开菜单" aria-expanded=false>☰ 菜单</button><div id=tabs></div></div><div id=panes><div id=hint>左栏选一个 Agent</div></div></main>
 <div id=app-version data-version="{{CONSOLE_VERSION}}" data-commit="{{CONSOLE_COMMIT}}">{{CONSOLE_VERSION_TEXT}}</div>
 <script>
@@ -657,6 +660,8 @@ function renderPlatform(platform){
     if(item.status==='pending') a.dataset.status='pending';
     items.append(a);
   });
+  var contacts=document.createElement('a');contacts.id='feishuContactsEntry';contacts.href='#feishu-contacts';contacts.textContent='Agent 飞书联系人';
+  contacts.onclick=function(ev){ev.preventDefault();openFeishuContactsWorkspace();};items.append(contacts);
   var actions=document.getElementById('platform-actions'); actions.replaceChildren(); // B1:未接线五按钮退场;服务端权限动词不动
   document.documentElement.dataset.platformRole=platform.role||'';
 }
@@ -1953,6 +1958,18 @@ function adminShowCapability(pane,id){
   if(inv)inv.hidden=id!=='invite';if(q)q.hidden=id!=='quota';var n=pane.querySelector('#adminNodes');if(n)n.hidden=id!=='nodes';if(id!=='nodes')clearNodeCredential();var consent=pane.querySelector('#adminConsentTargets');if(consent)consent.hidden=id!=='consent-targets';var all=pane.querySelector('#adminAllAgents');if(all)all.hidden=id!=='all-agents';if(id!=='all-agents')clearAllAgentView();
   pane.querySelectorAll('#adminMenu button').forEach(function(b){if(b.dataset.capability===id)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
   if(id==='quota')refreshAdminQuotas();if(id==='nodes')refreshHostedNodes();if(id==='all-agents')refreshAllAgents('');if(id==='consent-targets')refreshConsentTargets();
+}
+function openFeishuContactsWorkspace(){
+  if(tabs.has('__feishu-contacts')){activate('__feishu-contacts');return;}
+  var template=document.getElementById('feishuContactsTemplate');
+  if(!template||typeof mountFeishuContacts!=='function')return;
+  var tab=document.createElement('span');tab.className='tab';tab.title='Agent 飞书联系人';
+  var label=document.createElement('span'),x=document.createElement('span');label.textContent='Agent 飞书联系人';x.className='x';x.textContent='×';x.title='关闭';tab.append(label,x);
+  var pane=document.createElement('section');pane.className='group-workspace feishu-contact-workspace';
+  pane.append(template.content.cloneNode(true));
+  tab.onclick=function(ev){if(ev.target===x){ev.stopPropagation();closeTab('__feishu-contacts');}else activate('__feishu-contacts');};
+  document.getElementById('tabs').append(tab);document.getElementById('panes').append(pane);tabs.set('__feishu-contacts',{tab:tab,pane:pane});
+  activate('__feishu-contacts');mountFeishuContacts(pane);
 }
 function openPlatformAdminWorkspace(){
   if(tabs.has('__platform-admin')){activate('__platform-admin');return;}
