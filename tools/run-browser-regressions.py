@@ -24,6 +24,8 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 SUITES = (
+    ("renderer_inject_safety_chromium", "node", ROOT / "view-service/renderer-inject-safety-regression.js"),
+    ("renderer_inject_safety_webkit", "node", ROOT / "view-service/renderer-inject-safety-regression.js"),
     ("renderer_idle_stream_http2_chromium", "node", ROOT / "view-service/renderer-idle-stream-regression.js"),
     ("renderer_idle_stream_http2_webkit", "node", ROOT / "view-service/renderer-idle-stream-regression.js"),
     ("renderer_idle_stream_chromium", "node", ROOT / "view-service/renderer-idle-stream-regression.js"),
@@ -104,6 +106,7 @@ SUITES = (
     ("renderer_failure_dock", "node", ROOT / "view-service/renderer-failure-dock-regression.js"),
 )
 SUITE_ARGS = {
+    "renderer_inject_safety_webkit": ("--webkit",),
     "renderer_idle_stream_http2_chromium": ("--http2",),
     "renderer_idle_stream_http2_webkit": ("--http2", "--webkit"),
     "renderer_history_live_order_webkit": ("--webkit",),

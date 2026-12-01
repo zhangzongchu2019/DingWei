@@ -1,0 +1,2 @@
+# Context
+main edb83a8345e4599caf938b65c36b38e453fdd9fd。cli.py inject_text/write_terminal_input/start_tmux/_read_loop；app.py持久FIFO/terminal/session_event；Hub terminal.go/view_input_v2.go；View view_service.py及renderer-canary-sse.html。当前防抖0.8秒、启动block_patterns仅PTY生效，tmux人工草稿串行提交已被qwen09699d6a实证。复用原有View写授权及WS，不修改凭据和权限，不部署。测试临时HOME/WP与独立TMUX_TMPDIR，真CLI只接隔离loopback模型替身或停在模态，不使用生产账号/会话。

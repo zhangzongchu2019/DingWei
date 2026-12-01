@@ -281,6 +281,8 @@ type client struct {
 }
 
 type sessionClient struct {
+	inputSafetyV1    bool
+	inputSafety      *injectionSafetyState
 	ingress          *sessionIngress
 	writeGate        chan struct{}
 	writeGateOnce    sync.Once
@@ -1211,6 +1213,7 @@ func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmi
 	}
 	markTiming("register")
 	w.Header().Set(deliveryACKQueueFullHeader, deliveryACKQueueFullProtocol)
+	w.Header().Set("X-DW-Inject-Safety", "inject-safety/v1")
 	var c *sessionClient
 	conn, err := websocket.Accept(w, r, &websocket.AcceptOptions{
 		InsecureSkipVerify: true,
@@ -4773,6 +4776,7 @@ func (h *Hub) handleSessionCapability(c *sessionClient, env model.Envelope) bool
 	c.stateMu.Lock()
 	wasDeliveryACKV1 := c.deliveryACKV1
 	c.helperReady = true
+	c.inputSafetyV1 = metaBool(env.Meta, "inject_safety_v1")
 	c.deliveryACKV1 = metaBool(env.Meta, "delivery_ack_v1")
 	c.taskFlowV1 = metaBool(env.Meta, "task_flow_v1")
 	c.blockerNoticeV1 = metaBool(env.Meta, "blocker_notice_v1")

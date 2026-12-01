@@ -1,0 +1,169 @@
+import json
+from pathlib import Path
+import queue
+import tempfile
+import threading
+import time
+import unittest
+from unittest.mock import Mock, patch
+
+from sessionhelper.injection_safety import (InjectionCoordinator, InjectionHeld,
+    VisibleScreen, modal_reason, tmux_input_reason)
+from sessionhelper.cli import CLIAdapter, CLIInjectionNotReceived
+from sessionhelper.config import Config
+
+
+class InputSafetyTest(unittest.TestCase):
+    def test_modal_priority_both_cli_and_quote_negative(self):
+        for screen in [
+            'Would you like to run this command?\n› 1. Yes, proceed\n  2. No\nPress enter to confirm, esc to cancel\n›',
+            "Let's get started.\nChoose the text style\n ❯ 2. Dark mode\n 3. Light mode",
+            'Sign in with ChatGPT\n› 1. Sign in\n 2. Provide your own API key',
+            'Use daemon?\n› 1. Run without daemon this time\n 2. Enable daemon',
+        ]:
+            self.assertEqual(modal_reason(screen,True),'modal','SAFETY_MODAL_PRIORITY')
+        self.assertEqual(modal_reason('The response mentions Do you trust and Sign in with ChatGPT.'),'')
+
+    def test_draft_cursor_and_dim_placeholder_not_user_text(self):
+        self.assertEqual(tmux_input_reason('› HUMAN草稿\n','codex',(8,0)),'draft','SAFETY_DRAFT')
+        self.assertEqual(tmux_input_reason('❯ \n','claude',(2,0)),'')
+        self.assertEqual(tmux_input_reason('› Ask Codex to do anything\n','codex',(2,0)),'draft')
+        self.assertEqual(tmux_input_reason('› \x1b[2mAsk Codex to do anything\x1b[0m\n','codex',(2,0)),'')
+        self.assertEqual(tmux_input_reason('› \n  SECOND LINE\n','codex',(2,0)),'draft')
+        self.assertEqual(tmux_input_reason('› \x1b[2mAsk Codex to do anything\x1b[0m\n\n  fixture-model default · ~/w\n  ← for agents · ? for shortcuts · warning\n','codex',(2,0)),'','SAFETY_REAL_CODEX_EMPTY')
+        self.assertEqual(tmux_input_reason('unknown screen','codex',(2,0)),'input_unknown')
+
+    def test_visible_screen_partial_redraw_removes_old_modal(self):
+        s=VisibleScreen(6,100)
+        s.feed('Would you like to run this command?\r\n› 1. Yes\r\nPress enter to confirm, esc to cancel')
+        self.assertEqual(modal_reason(str(s)),'modal')
+        s.feed('\x1b[');s.feed('2J\x1b[H❯ ')
+        self.assertEqual(modal_reason(str(s)),'','SAFETY_CURRENT_SCREEN')
+        self.assertIn('❯',str(s))
+
+    def test_transaction_only_current_grant_and_disconnect_hold(self):
+        c=InjectionCoordinator();c.connect();result=[]
+        def work():result.append(c.begin('peer.zzc',timeout=1))
+        t=threading.Thread(target=work);t.start();event=c.events.get(timeout=1)['data']
+        self.assertFalse(c.receive(dict(event,stage='grant',epoch='0'*32)))
+        self.assertTrue(c.receive(dict(event,stage='grant')));t.join(1)
+        self.assertEqual(result,[event['transaction']]);self.assertTrue(c.authorized(result[0]))
+        c.disconnect();self.assertFalse(c.authorized(result[0]),'SAFETY_CONNECTION_CAS')
+        with self.assertRaises(InjectionHeld):c.begin(timeout=.01)
+
+    def test_commit_notification_full_never_retries_physical_submission(self):
+        c=InjectionCoordinator();c.connect();tx='a'*32
+        c.current={'id':tx,'state':'granted'}
+        while not c.events.full():c.events.put_nowait({})
+        with patch('builtins.print'):
+            c.finish(tx,True)
+        self.assertEqual(c.current['state'],'notification_failed','IS_COMMIT_UNKNOWN_NO_REPLAY')
+        with self.assertRaises(InjectionHeld):c.begin(timeout=.01)
+        c.connect();self.assertIsNone(c.current)
+
+    def test_reconnect_during_prepare_retains_delivery(self):
+        c=InjectionCoordinator();c.connect();out=[]
+        def work():
+            try:c.begin(timeout=1)
+            except InjectionHeld:out.append('held')
+        t=threading.Thread(target=work);t.start();c.events.get(timeout=1)
+        c.connect();t.join(1)
+        self.assertEqual(out,['held'],'IS_RECONNECT_NO_STALE_GRANT')
+
+    def test_no_grant_no_injection_and_abort_visible(self):
+        c=InjectionCoordinator();c.connect()
+        with self.assertRaises(InjectionHeld):c.begin(timeout=.01)
+        self.assertEqual(c.events.get()['data']['stage'],'prepare')
+        self.assertEqual(c.events.get()['data']['stage'],'abort')
+
+    def adapter(self):
+        a=CLIAdapter(Config(session_name='unit-safety',key_id='synthetic-safety',secret='fixture',cli_name='claude',cli_launch='pty'))
+        a.child=Mock();a.child.isalive.return_value=True;a.ready.set();a.last_output_at=time.time()-10
+        return a
+
+    def test_final_locked_guard_sends_zero_bytes_and_enter(self):
+        a=self.adapter()
+        with patch.object(a,'input_safety_reason',return_value='draft'):
+            with self.assertRaises(InjectionHeld):a.inject_text('INJECTED')
+        self.assertEqual(a.child.send.call_count,0,'SAFETY_NO_KEYS_WHEN_BUSY')
+
+    def test_permission_modal_after_start_sends_zero_bytes(self):
+        a=self.adapter();a.startup_done=True
+        a.visible_screen.feed('Permission required\r\n❯ 1. Allow\r\nEsc to cancel')
+        self.assertFalse(a.is_idle(),'SAFETY_RUNTIME_MODAL')
+        with self.assertRaises(InjectionHeld):a.inject_text('SHOULD_NOT_CONFIRM')
+        self.assertFalse(a.child.send.called,'SAFETY_MODAL_NO_ENTER')
+
+    def test_clean_input_single_submission_and_io_unknown_not_retry(self):
+        a=self.adapter();a.inject_text('ONLY_DELIVERY')
+        self.assertEqual(a.child.send.call_args_list[0].args,('ONLY_DELIVERY',))
+        self.assertEqual(a.child.send.call_args_list[1].args,('\r',))
+        a.child.send.side_effect=OSError('synthetic I/O unknown')
+        with self.assertRaises(CLIInjectionNotReceived) as caught:a.inject_text('ONE_ATTEMPT')
+        self.assertFalse(caught.exception.retryable,'SAFETY_UNKNOWN_NO_REINJECT')
+
+    def test_wait_timeout_reminds_never_forces_or_logs_body(self):
+        a=self.adapter();a.safety_pending=3;a.safety_wait_started=time.monotonic()-61
+        with patch('builtins.print') as output:
+            a.note_safety_wait('draft')
+        self.assertIn('pending=3',str(output.call_args));self.assertFalse(a.child.send.called)
+
+
+
+class TmuxDraftSafetyTest(unittest.TestCase):
+    @unittest.skipUnless(__import__('shutil').which('tmux'), 'tmux unavailable')
+    def test_real_tmux_human_line_then_independent_delivery(self):
+        import os, subprocess, sys
+        with tempfile.TemporaryDirectory(prefix='is-tmux-') as tmp:
+            root=Path(tmp);sock=root/'s';sock.mkdir(mode=0o700)
+            log=root/'submitted.jsonl';program=root/'cli.py'
+            program.write_text("import sys,json\np="+repr(str(log))+"\nsys.stdout.write('> ');sys.stdout.flush()\nfor line in sys.stdin:\n with open(p,'a') as f:f.write(json.dumps(line.rstrip('\\r\\n'))+'\\n')\n sys.stdout.write('> ');sys.stdout.flush()\n")
+            env={'TMUX_TMPDIR':str(sock),'HOME':tmp}
+            with patch.dict(os.environ,env):
+                a=CLIAdapter(Config(session_name='safety-local',key_id='fixture-local',secret='fixture',cli_name='claude',cli_launch='tmux',cli_cmd=[sys.executable,str(program)],cli_cwd=tmp,cli_ready_timeout=4,cli_settle_seconds=.1))
+                try:
+                    self.assertTrue(a.start());subprocess.run(['tmux','send-keys','-t',a.tmux_session,'-l','HUMAN DRAFT'],check=True)
+                    time.sleep(.9)
+                    with self.assertRaises(InjectionHeld):a.inject_text('DELIVERY')
+                    self.assertFalse(log.exists(),'IS_TMUX_NO_JOINED_SUBMISSION')
+                    subprocess.run(['tmux','send-keys','-t',a.tmux_session,'Enter'],check=True)
+                    end=time.time()+2
+                    while not log.exists() and time.time()<end:time.sleep(.02)
+                    a.inject_text('DELIVERY');time.sleep(.2)
+                    self.assertEqual([json.loads(x) for x in log.read_text().splitlines()],['HUMAN DRAFT','DELIVERY'],'IS_TMUX_TWO_INDEPENDENT_SUBMISSIONS')
+                finally:
+                    a.stop();subprocess.run(['tmux','kill-server'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+
+class PersistentSafetyWaitTest(unittest.IsolatedAsyncioTestCase):
+    async def test_held_even_if_idle_flips_retains_fifo_and_id(self):
+        import asyncio
+        from sessionhelper.app import SessionHelper
+        from sessionhelper.config import load_config
+        class Adapter:
+            blocked=True
+            handled=[]
+            def is_idle(self):return True
+            def handle_delivery(self,env,*callbacks):
+                if self.blocked:raise InjectionHeld('prepared race')
+                self.handled.append(env['body']);return ''
+        class WS:
+            def __init__(self):self.sent=[]
+            async def send(self,s):self.sent.append(json.loads(s))
+        with tempfile.TemporaryDirectory() as tmp:
+            helper=SessionHelper(load_config({'SH_MODE':'cli','SH_SESSION_NAME':'safety','SH_KEY_ID':'fixture-local','SH_SECRET':'fixture','SH_INBOX_DB':str(Path(tmp)/'in.db'),'SH_CLI_CWD':tmp}))
+            a=Adapter();helper.adapter=a;ws=WS()
+            for n in (1,2):helper.delivery_inbox.accept(f'd{n}',{'from':'peer#fixture-local','body':str(n),'meta':{'type':'delivery','delivery_id':f'd{n}'}})
+            task=asyncio.create_task(helper.delivery_worker_loop(ws))
+            try:
+                end=time.monotonic()+2
+                while not ws.sent and time.monotonic()<end:await asyncio.sleep(.02)
+                self.assertEqual(helper.delivery_inbox.pending_count(),2,'IS_PERSISTENT_FIFO_NO_DROP')
+                self.assertEqual(ws.sent[0]['meta']['state'],'busy','IS_HOLD_NOT_FAILED')
+                self.assertEqual(ws.sent[0]['meta']['delivery_id'],'d1')
+                a.blocked=False;end=time.monotonic()+3
+                while helper.delivery_inbox.pending_count() and time.monotonic()<end:await asyncio.sleep(.02)
+                self.assertEqual(a.handled,['1','2'],'IS_FIFO_NO_BYPASS')
+                self.assertFalse(any(x['meta']['state']=='failed' for x in ws.sent))
+            finally:task.cancel();await asyncio.gather(task,return_exceptions=True)
+
+if __name__=='__main__':unittest.main()

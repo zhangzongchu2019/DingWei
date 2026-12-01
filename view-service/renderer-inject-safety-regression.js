@@ -1,0 +1,63 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');const http=require('node:http');const path=require('node:path');
+const {chromium,webkit}=require('playwright');
+const engine=process.argv.includes('--webkit')?webkit:chromium;
+const html=fs.readFileSync(path.join(__dirname,'renderer-canary-sse.html'));
+const streams=new Set(),posts=[];const epoch='a'.repeat(32);
+const server=http.createServer((req,res)=>{
+ const url=new URL(req.url,'http://127.0.0.1');
+ const json=o=>{res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(o));};
+ if(url.pathname.endsWith('/events')){res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-store'});res.write(': heartbeat\n\n');streams.add(res);req.on('close',()=>streams.delete(res));return;}
+ if(url.pathname.endsWith('/input')){let raw='';req.on('data',x=>raw+=x);req.on('end',()=>{const body=JSON.parse(raw);posts.push(body);json(body.input_safety?{ok:true,input_safety:{supported:true,state:'registered',lease_ms:10000}}:{ok:true});});return;}
+ if(url.pathname.endsWith('/status'))return json({session:'safe.zzc',state:'idle',readonly:false,can_write:true,datetime_epoch_ms:Date.now()});
+ if(url.pathname.endsWith('/history'))return json({items:[],gaps:[],has_older:false});
+ if(url.pathname.endsWith('/page'))return json({page_id:'p1',page_token:'synthetic-page-token'});
+ if(url.pathname.startsWith('/view/')){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(html);return;}
+ res.writeHead(404);res.end();
+});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function control(page,stage,transaction='b'.repeat(32),extra={}){await page.evaluate(d=>handleIncomingEvent({kind:'injection_safety',data:d}),{stage,transaction,epoch,source:'peer.zzc',...extra});}
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const launch={headless:true};if(engine===webkit&&process.env.PW_WEBKIT_EXECUTABLE)launch.executablePath=process.env.PW_WEBKIT_EXECUTABLE;
+ const browser=await engine.launch(launch);console.log('ENGINE',engine.name(),browser.version());
+ try{
+ const context=await browser.newContext();await context.route('https://**',r=>r.abort());
+ const page=await context.newPage();await page.goto(`http://127.0.0.1:${server.address().port}/view/safe.zzc?mock=1&unlocked=1`);
+ await page.waitForFunction(()=>typeof handleIncomingEvent==='function'&&!stats.readonly);
+ await control(page,'available');await page.waitForFunction(()=>inputSafety.leaseUntil>Date.now());
+ const draft='  中文👩‍💻 draft\n第二行  ';const start=4,end=6;
+ await page.evaluate(({draft,start,end})=>{const e=document.createElement('textarea');e.id='editOracle';document.body.appendChild(e);e.value=draft;e.focus();e.setSelectionRange(start,end,'backward');},{draft,start,end});
+ await page.keyboard.insertText('新字');const oracle=await page.locator('#editOracle').evaluate(e=>({value:e.value,cursor:[e.selectionStart,e.selectionEnd]}));await page.locator('#editOracle').evaluate(e=>e.remove());
+ await page.locator('#humanInput').fill(draft);await page.locator('#humanInput').focus();await page.evaluate(({start,end})=>humanInput.setSelectionRange(start,end,'backward'),{start,end});
+ await control(page,'prepare');await page.waitForSelector('[data-input-safety-buffer]');
+ assert.equal(await page.locator('#humanInput').inputValue(),'','IS_UI_CLEAR_BEFORE_PREPARED');
+ await page.keyboard.insertText('新字');
+ const expected=oracle.value;
+ await control(page,'commit');assert.equal(await page.locator('#injectionSafetyNotice').textContent(),'已插入来自 peer.zzc 的消息','IS_UI_NOTICE');
+ await sleep(250);assert.equal(await page.locator('#humanInput').inputValue(),'','IS_UI_ONE_SECOND_NOTICE');
+ await page.waitForFunction(()=>inputSafety.tx===null);
+ assert.equal(await page.locator('#humanInput').inputValue(),expected,'IS_UI_NATIVE_QUEUE_NOT_INTERLEAVED');
+ assert.deepEqual(await page.locator('#humanInput').evaluate(e=>[e.selectionStart,e.selectionEnd]),oracle.cursor,'IS_UI_CURSOR');
+ assert.equal(posts.filter(x=>!x.input_safety).length,0,'IS_UI_NO_AUTOMATIC_POST');console.log('PASS draft queue/cursor/notice/no POST');
+ await page.locator('#humanInput').fill(draft);await page.evaluate(()=>humanInput.setSelectionRange(3,7,'backward'));
+ await control(page,'prepare','c'.repeat(32));await control(page,'abort','c'.repeat(32));
+ assert.equal(await page.locator('#humanInput').inputValue(),draft,'IS_UI_ABORT_RESTORE');
+ assert.deepEqual(await page.locator('#humanInput').evaluate(e=>[e.selectionStart,e.selectionEnd,e.selectionDirection]),[3,7,'backward']);
+ await page.evaluate(()=>humanInput.dispatchEvent(new CompositionEvent('compositionstart')));await control(page,'prepare','d'.repeat(32));
+ assert.equal(await page.locator('[data-input-safety-buffer]').count(),0,'IS_UI_COMPOSING_NACK');
+ await page.evaluate(()=>humanInput.dispatchEvent(new CompositionEvent('compositionend')));
+ await control(page,'prepare','e'.repeat(32));
+ await page.locator('[data-input-safety-buffer]').evaluate(e=>e.dispatchEvent(new CompositionEvent('compositionstart')));
+ await control(page,'commit','e'.repeat(32));await sleep(1150);
+ assert.equal(await page.locator('[data-input-safety-buffer]').count(),1,'IS_UI_COMPOSITION_NOT_DESTROYED');
+ await page.locator('[data-input-safety-buffer]').evaluate(e=>e.dispatchEvent(new CompositionEvent('compositionend')));
+ assert.equal(await page.locator('#humanInput').inputValue(),draft,'IS_UI_COMPOSITION_RESTORED');console.log('PASS abort/selection/IME boundaries');
+ await control(page,'prepare','f'.repeat(32),{epoch:'0'.repeat(32)});assert.equal(await page.locator('[data-input-safety-buffer]').count(),0,'IS_UI_OLD_EPOCH');
+ const neighbor=await context.newPage();await neighbor.goto(`http://127.0.0.1:${server.address().port}/view/other.zzc?mock=1&unlocked=1`);await neighbor.waitForFunction(()=>typeof handleIncomingEvent==='function');await neighbor.locator('#humanInput').fill('NEIGHBOR_DRAFT');
+ await control(page,'prepare','1'.repeat(32));await control(page,'abort','1'.repeat(32));
+ assert.equal(await neighbor.locator('#humanInput').inputValue(),'NEIGHBOR_DRAFT','IS_UI_NEIGHBOR');
+ await page.evaluate(()=>{stats.readonly=true;});await control(page,'prepare','2'.repeat(32));assert.equal(await page.locator('[data-input-safety-buffer]').count(),0,'IS_UI_READONLY_NO_PREPARE');
+ console.log('PASS old epoch/neighbor/readonly');await context.close();
+ }finally{await browser.close();for(const s of streams)s.destroy();server.close();}
+})().catch(e=>{console.error(e.stack||e);for(const s of streams)s.destroy();server.close();process.exitCode=2;});

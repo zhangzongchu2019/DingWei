@@ -375,7 +375,8 @@ def _agent_disk_from_hub(session: str, subject) -> dict:
 
 
 def _hub_v2_input(session: str, page_id: str, request_id: str, text: str,
-                  principal_id: str = "", mentions: list[str] | None = None) -> tuple[int, dict]:
+                  principal_id: str = "", mentions: list[str] | None = None,
+                  input_safety: dict | None = None) -> tuple[int, dict]:
     if not VIEW_TARGET_NAME or not VS_TO_HUB_SECRET_FILE:
         return 0, {"error": "v2 input auth unavailable"}
     try:
@@ -388,6 +389,8 @@ def _hub_v2_input(session: str, page_id: str, request_id: str, text: str,
     path = f"/internal/view-v2/{session}/input"
     payload = {"session": session, "page_id": page_id, "request_id": request_id, "text": text,
                "principal_id": principal_id}
+    if input_safety is not None:
+        payload["input_safety"] = input_safety
     if mentions:
         payload["mentions"] = mentions   # 无提及时请求体与之前逐字节相同
     body = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode()
@@ -1160,6 +1163,7 @@ class _Handler(BaseHTTPRequestHandler):
         if scope_key and text.count("/* VS_SCOPE_KEY */ ''") != 1:
             return self.send_error(503, 'scope template unavailable')
         text = text.replace("/* VS_SCOPE_KEY */ ''", json.dumps(scope_key))
+        text = text.replace("/* VS_INJECT_SAFETY */ false", "true" if self.headers.get("X-DW-Inject-Safety-Verified") == "1" else "false")
         body = text.encode("utf-8")
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -1513,9 +1517,13 @@ class _Handler(BaseHTTPRequestHandler):
         ok = False
         mentions = _sanitize_mentions(incoming.get("mentions"))
         receipts = None
+        safety = incoming.get("input_safety") if isinstance(incoming, dict) else None
+        safety_result = None
+        if safety is not None and (not isinstance(safety, dict) or text != "" or safety.get("action") not in ("register","prepared","nack","release")):
+            return self._json_response(400, {"ok":False})
         if isinstance(text, str):
             text = text.replace("\r\n", "\n").replace("\r", "\n").strip("\n")
-        if isinstance(text, str) and text.strip():
+        if isinstance(text, str) and (text.strip() or safety is not None):
             if VIEW_UNLOCK_V2:
                 page_id = str(incoming.get("page_id", ""))
                 page_token = str(incoming.get("page_token", ""))
@@ -1525,6 +1533,7 @@ class _Handler(BaseHTTPRequestHandler):
                 if page_id and page_token and request_id and (console_verified or store.authorize_page(page_id, page_token, session)):
                     principal_id = self.headers.get("X-DW-Console-Principal", "") if console_verified else ""
                     extra = {"mentions": mentions} if mentions else {}   # 无提及时调用形状与之前相同
+                    if safety is not None:extra["input_safety"] = safety
                     code, hub_body = _hub_v2_input(session, page_id, request_id, text, principal_id, **extra)
                     ok = code == 200
                     if ok and isinstance(hub_body, dict) and isinstance(hub_body.get("mentions"), list):
@@ -1536,6 +1545,7 @@ class _Handler(BaseHTTPRequestHandler):
                 if st.get("viewer_id") and st.get("token"):
                     # HTTP input is a complete message; do not append a PTY submit key.
                     legacy = {"viewer_id": st["viewer_id"], "token": st["token"], "text": text}
+                    if safety is not None:legacy["input_safety"] = safety
                     if mentions:
                         legacy["mentions"] = mentions
                     code, hub_body = _hub_post(HUB_INTERNAL, f"/internal/view/{session}/input", legacy)
@@ -1543,6 +1553,8 @@ class _Handler(BaseHTTPRequestHandler):
                     if ok and isinstance(hub_body, dict) and isinstance(hub_body.get("mentions"), list):
                         receipts = hub_body["mentions"]
         result = {"ok": ok}
+        if safety is not None and ok and isinstance(hub_body, dict):
+            result["input_safety"] = hub_body.get("input_safety", {})
         if receipts is not None:
             result["mentions"] = receipts   # Hub 逐目标回执原样回页面
         return self._json_response(200 if ok else 403, result)

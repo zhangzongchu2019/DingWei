@@ -46,6 +46,7 @@ tools/sessionhelper/tests/test_inbound_predicates_single_home.py
 tools/sessionhelper/tests/test_inbox_lifecycle.py
 tools/sessionhelper/tests/test_inbox_lookup_miss.py
 tools/sessionhelper/tests/test_inbox_progress.py
+tools/sessionhelper/tests/test_inject_safety.py
 tools/sessionhelper/tests/test_ipc_send_addr.py
 tools/sessionhelper/tests/test_ipc_socket_path.py
 tools/sessionhelper/tests/test_ipc_socket_path_isolation.py

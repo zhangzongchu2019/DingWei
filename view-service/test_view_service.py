@@ -54,6 +54,17 @@ class ViewStatePersistenceTest(unittest.TestCase):
 
 
 class ProductionRendererTest(unittest.TestCase):
+    def test_input_safety_bootstrap_uses_router_header(self):
+        for enabled in (False,True):
+            handler=object.__new__(vs._Handler)
+            handler.headers={"X-DW-Session":"safe.zzc"}
+            if enabled:handler.headers["X-DW-Inject-Safety-Verified"]="1"
+            handler.wfile=io.BytesIO()
+            handler.send_response=mock.Mock();handler.send_header=mock.Mock();handler.end_headers=mock.Mock()
+            handler._serve_file()
+            raw=handler.wfile.getvalue().decode()
+            self.assertIn("const inputSafety = { enabled:"+str(enabled).lower()+",",raw,"IS_BOOTSTRAP_RENDER")
+
     def test_all_sessions_use_single_production_renderer(self):
         with tempfile.TemporaryDirectory() as tmp:
             renderer = os.path.join(tmp, "production-renderer.html")
