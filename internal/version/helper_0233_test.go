@@ -116,6 +116,10 @@ func TestExternalHelperPathsAndLockRemainBounded(t *testing.T) {
 		"tests/test_ack_outbox.py", "tests/test_connection_claim_cancellation.py",
 		// S-EXT-ADDR-FAST review PASS (fc7209cb): reviewed external-target-fast implementation and its formal test.
 		"sessionhelper/external_target_fast.py", "tests/test_external_target_fast.py",
+		// S-SELFHOST-SEND-SOCK ruling A: reviewed SOURCE c110c6a1, independent PASS b05c2d95
+		// (review/togpt60lunazzc/selfhost-send-sock-review-20261201); exact five new scope entries.
+		"sessionhelper/cli.py", "sessionhelper/ipc_discovery.py", "sessionhelper/ipc_listener.py",
+		"tests/test_env_read_single_entry.py", "tests/test_selfhost_send_sock.py",
 	} {
 		allowed["tools/sessionhelper/"+p] = true
 	}
