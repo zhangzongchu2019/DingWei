@@ -22,7 +22,7 @@ func TestRenew15ActualMCPAndRESTPollingPG(t *testing.T) {
 	groups := &tempgroup.Service{Pool: pool, Access: access, Now: func() time.Time { return now }}
 	ids := identity.NewService(identity.NewPGStore(pool), func() time.Time { return now }, nil)
 	ids.CommunicationTenantKey = "team"
-	seats := &extseat.Service{Pool: pool, Access: access, Identity: ids, Groups: groups, TenantKey: "team", Resource: testOrigin + "/mcp", Now: func() time.Time { return now }}
+	seats := &extseat.Service{Pool: pool, Access: access, Identity: ids, Groups: groups, TenantKey: "team", ExternalGroups: true, Resource: testOrigin + "/mcp", Now: func() time.Time { return now }}
 	raw, a, _, err := seats.IssueToken(ctx, extshared.Principal{Provider: "feishu", TenantKey: "team", Issuer: "app", Subject: "renew-person", DisplayName: "renew-person"}, "renewbot", "target.zzc")
 	if err != nil {
 		t.Fatal(err)

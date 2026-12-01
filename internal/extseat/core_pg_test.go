@@ -617,6 +617,10 @@ func TestOutboxAndIsolationPG(t *testing.T) {
 		if _, e := f.s.EnqueueFromHelper(f.ctx, "other", a.ID, "outside", "body"); !errors.Is(e, extshared.ErrTargetNotInAG) {
 			t.Fatal(e)
 		}
+		// Token and AG now share a TTL; keep only the token live to isolate the AG boundary.
+		if _, e := f.pool.Exec(f.ctx, f.access, `UPDATE np_extseat_token SET expires_at=$1 WHERE id=$2`, f.clock.now().Add(30*24*time.Hour), a.TokenID); e != nil {
+			t.Fatal(e)
+		}
 		f.clock.add(extshared.GroupTTL)
 
 		if _, e := f.s.Wait(f.ctx, a, 0); !errors.Is(e, extshared.ErrGroupDissolved) {

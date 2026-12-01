@@ -182,3 +182,43 @@ func TestRenew15LiveLegacyHorizonUpgradesWithoutBulkRewritePG(t *testing.T) {
 	lifetimeWant(t, fresh.ExpiresAt, f.now.Add(360*time.Hour), "RENEW15_LEGACY token")
 	lifetimeWant(t, lifetimeGroup(t, f, a), f.now.Add(360*time.Hour), "RENEW15_LEGACY group")
 }
+
+func TestRenew15RoutingIdentityAuthenticationPG(t *testing.T) {
+	f := newFixture(t)
+	f.seats.ExternalGroups = true
+	raw, a := lifetimeIssue(t, f)
+	start := f.now
+	f.now = start.Add(2 * time.Hour)
+	fresh, err := f.seats.Authenticate(f.ctx, raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	lifetimeWant(t, fresh.ExpiresAt, f.now.Add(360*time.Hour), "RENEW15_ROUTED_AUTH token")
+	lifetimeWant(t, lifetimeGroup(t, f, a), f.now.Add(360*time.Hour), "RENEW15_ROUTED_AUTH group")
+}
+func TestRenew15RoutedInternalAcceptedSendPG(t *testing.T) {
+	f := newFixture(t)
+	f.seats.ExternalGroups = true
+	_, a := lifetimeIssue(t, f)
+	start := f.now
+	f.now = start.Add(2 * time.Hour)
+	receipt := lifetimeIncoming(t, f, a, "routed-internal")
+	lifetimeWant(t, lifetimeGroup(t, f, a), f.now.Add(360*time.Hour), "RENEW15_ROUTED_INTERNAL")
+	lifetimeWant(t, receipt.ExpiresAt, f.now.Add(168*time.Hour), "RENEW15_ROUTED_MESSAGE")
+	lifetimeWant(t, lifetimeTime(t, f, `SELECT expires_at FROM np_extseat_token WHERE id=$1`, a.TokenID), start.Add(360*time.Hour), "routed internal does not renew bearer")
+}
+
+func TestRenew15AuthenticationFailureRollsBackGroupRenewalPG(t *testing.T) {
+	f := newFixture(t)
+	raw, a := lifetimeIssue(t, f)
+	start := f.now
+	f.now = start.Add(2 * time.Hour)
+	if _, err := f.p.Exec(f.ctx, f.s.Access, `CREATE FUNCTION reject_renewal_token() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'synthetic token renewal failure'; END $$; CREATE TRIGGER reject_renewal_token BEFORE UPDATE ON np_extseat_token FOR EACH ROW EXECUTE FUNCTION reject_renewal_token();`); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := f.seats.Authenticate(f.ctx, raw); err == nil {
+		t.Fatal("RENEW15_ATOMIC accepted failed token renewal")
+	}
+	lifetimeWant(t, lifetimeGroup(t, f, a), start.Add(360*time.Hour), "RENEW15_ATOMIC group rollback")
+	lifetimeWant(t, lifetimeTime(t, f, `SELECT expires_at FROM np_extseat_token WHERE id=$1`, a.TokenID), start.Add(360*time.Hour), "RENEW15_ATOMIC token rollback")
+}
