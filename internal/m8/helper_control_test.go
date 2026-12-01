@@ -63,6 +63,10 @@ func TestHelperControlFeishuOwnerRealDispatchRawBody(t *testing.T) {
 	}
 	defer conn.Close(websocket.StatusNormalClosure, "done")
 	waitSessionOnline(t, e.hub, AgentKeyID("zzc"), "opus50ts")
+	probe := model.Envelope{ID: "retry-after-control-cap", To: sessionAddress("opus50ts", AgentKeyID("zzc")), From: sessionAddress("workpulse", AgentKeyID("zzc")), Body: "/clear", Meta: map[string]any{hubIngressMetaKey: hubIngressViewV2, "console_principal_id": "zzc"}}
+	if err := e.hub.routeToSession(e.ctx, AgentKeyID("zzc"), "opus50ts", probe, false); err == nil || !strings.Contains(err.Error(), "helper_control_not_supported") {
+		t.Fatalf("old helper must reject before dispatch: %v", err)
+	}
 	if err := writeEnvelope(e.ctx, conn, model.Envelope{ID: "control-cap", Meta: map[string]any{"type": "session_capabilities", "helper_control_v1": true}}); err != nil {
 		t.Fatal(err)
 	}
@@ -81,6 +85,12 @@ func TestHelperControlFeishuOwnerRealDispatchRawBody(t *testing.T) {
 			t.Fatal("control capability not negotiated")
 		}
 		time.Sleep(time.Millisecond)
+	}
+	if err := e.hub.routeToSession(e.ctx, AgentKeyID("zzc"), "opus50ts", probe, false); err != nil {
+		t.Fatal(err)
+	}
+	if got := e.readEnvUntil(conn, 2*time.Second, func(env model.Envelope) bool { return env.ID == probe.ID && env.Body == probe.Body }); got == nil {
+		t.Fatal("rejected control claim was not released after capability negotiation")
 	}
 	for i, command := range []string{"/compact", "/clear", "/usage", "/cost"} {
 		text := "#opus50ts " + command

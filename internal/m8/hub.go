@@ -4439,12 +4439,14 @@ func (h *Hub) routeToSession(ctx context.Context, keyID, sessionName string, env
 	}()
 	if env.Meta[helperControlMetaKey] != nil {
 		if c == nil {
+			h.unclaimEnvelope(subAgentClaimKey(env), sig)
 			return errors.New("helper_control_session_offline")
 		}
 		c.stateMu.Lock()
 		supported := c.helperControlV1
 		c.stateMu.Unlock()
 		if !supported {
+			h.unclaimEnvelope(subAgentClaimKey(env), sig)
 			return errors.New("helper_control_not_supported: upgrade this helper before using session controls")
 		}
 	}

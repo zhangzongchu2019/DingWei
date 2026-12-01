@@ -2333,7 +2333,7 @@ class SessionHelper(SubAgentConnection):
     async def send_control_result(self, ws, item):
         origin, body = item['envelope'], item['body']
         # Console results are display events, never new model input or POSTs.
-        payload = json.dumps({'kind': 'assistant_text', 'text': body,
+        payload = json.dumps({'kind': 'assistant_text', 'text': body, 'ts': int(time.time() * 1000),
                               'data': {'control_command_result': True},
                               'session_id': '', 'turn_id': '',
                               'delivery_id': (origin.get('meta') or {}).get('delivery_id', origin.get('id', ''))}, ensure_ascii=False)

@@ -41,7 +41,11 @@ for line in sys.stdin:
  elif body=='/compact':
   print(json.dumps({'type':'system','subtype':'compact_boundary'}),flush=True)
   print(json.dumps({'type':'user','message':{'content':'native compact summary'}}),flush=True)
- elif body=='/clear':print(json.dumps({'type':'conversation_reset'}),flush=True)
+ elif body=='/clear':
+  if (root/'clear-error').exists():
+   print(json.dumps({'type':'result','subtype':'error_during_execution','is_error':True}),flush=True)
+   continue
+  print(json.dumps({'type':'conversation_reset'}),flush=True)
  elif body=='/usage':
   print(json.dumps({'type':'result','subtype':'error_during_execution','is_error':True,'result':'usage unavailable'}),flush=True)
   continue
@@ -115,6 +119,12 @@ class HelperControlTest(unittest.TestCase):
     def test_clear_native_reset(self):
         self.assertIn('会话重置',self.submit(self.env('/clear'))['body'])
         self.assertEqual(self.inputs(),['/clear'])
+
+    def test_native_failure_reports_observed_reason(self):
+        (self.root/'clear-error').touch()
+        item=self.submit(self.env('/clear'))
+        self.assertIn('error_during_execution',item['body'])
+        self.assertNotIn('未取得匹配的原生完成帧',item['body'])
 
     def test_cost_native_result(self):
         self.assertIn('native result /cost',self.submit(self.env('/cost'))['body'])
@@ -241,6 +251,7 @@ class HelperControlTest(unittest.TestCase):
         self.assertEqual(len(sent),1)
         self.assertEqual(sent[0]['meta']['type'],'session_event')
         self.assertIn('/cost success',sent[0]['body'])
+        self.assertLess(abs(json.loads(sent[0]['body']).get('ts',0) - time.time()*1000),10000, 'control result must be on the current Console timeline')
         sent.clear();origin=self.env('/cost',channel='feishu_verified');origin['from']='ou_owner#FB-fixture-2642#robot'
         origin['meta'].update(source_kind='feishu',source_chat_type='personal',source_open_id='ou_owner',source_bot_channel_id='robot')
         asyncio.run(helper.send_control_result(WS(),{'envelope':origin,'body':'/cost success'}))

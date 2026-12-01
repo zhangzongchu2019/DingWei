@@ -703,6 +703,7 @@ class ClaudeProtocolDriver(Driver):
                     active.admitted_at = time.time()
                     self._control_results[active.envelope_id] = {
                         "command": active.control_command, "result": str(d.get("result") or ""),
+                        "subtype": str(d.get("subtype") or "unknown"),
                         "is_error": bool(d.get("is_error")) or str(d.get("subtype", "")).startswith("error_"),
                         "compact_boundary": active.compact_boundary,
                         "conversation_reset": active.conversation_reset,

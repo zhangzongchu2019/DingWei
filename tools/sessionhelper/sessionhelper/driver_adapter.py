@@ -502,8 +502,10 @@ class DriverAdapter:
                 text = native.get('result', '')
                 if name == '/usage' and (native.get('is_error') or not text or text.lower().lstrip().startswith(('unknown command', 'unknown slash command', 'not supported'))):
                     result_text = name + ' 用量兜底（当前 helper 管道驱动实例创建以来原生 result 帧；非账户额度）：' + json.dumps(self.driver.usage_summary(), ensure_ascii=False)
-                elif native.get('is_error') or command.state != 'completed':
-                    result_text = name + ' 失败或结果未知：' + (text or '未取得匹配的原生完成帧；不要自动重发。')
+                elif native.get('is_error'):
+                    result_text = name + ' 失败：' + (text or '原生 result/' + native.get('subtype', 'unknown') + '。')
+                elif command.state != 'completed':
+                    result_text = name + ' 结果未知：' + (text or '未取得匹配的原生完成帧；不要自动重发。')
                 elif name == '/compact' and not native.get('compact_boundary'):
                     result_text = name + ' 未发生压缩：' + (text or '原生结果没有压缩边界。')
                 else:

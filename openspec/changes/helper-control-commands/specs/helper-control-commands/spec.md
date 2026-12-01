@@ -38,3 +38,7 @@ helper MUST 将成功、失败或未知加原因回报原渠道；Claude usage �
 #### Scenario: 旧 helper 与专用凭据
 - **WHEN** helper 未协商控制能力，或专用凭据连接目标 Agent ID 不匹配
 - **THEN** Hub 或 helper 明确拒绝，不回落普通消息执行。
+
+#### Scenario: 未执行的能力拒绝与结果时间
+- **WHEN** 旧 helper 未协商能力而拒绝请求，随后完成能力协商
+- **THEN** 未执行请求不占用去重提交点，同请求可以送达一次；执行结果携带有效当前时间，已观察的原生失败回报其原因。
