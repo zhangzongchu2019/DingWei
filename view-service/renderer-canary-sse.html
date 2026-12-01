@@ -2878,15 +2878,16 @@
       if(inputSafety.registering)return inputSafety.registering;
       const epoch=inputSafety.epoch;
       const began=performance.now();
+      const active=Boolean(humanInput.value||inputSafety.composing);
       inputSafety.registering=(async()=>{
-        const result=await sendInputSafety('register');
+        const result=await sendInputSafety('register',{active});
         if(inputSafety.epoch!==epoch)return false;
         if(result.supported===false){inputSafety.enabled=false;inputSafety.required=false;inputSafety.leaseUntil=0;syncInputSafetyReadiness();return false;}
         inputSafety.leaseUntil=result.state==='registered'?Date.now()+Math.max(0,Math.min(10000,result.lease_ms||0)-(performance.now()-began)):0;
         syncInputSafetyReadiness();
         return inputSafety.leaseUntil>Date.now();
       })();
-      try{return await inputSafety.registering;}catch(error){inputSafety.leaseUntil=0;syncInputSafetyReadiness();throw error;}finally{inputSafety.registering=null;}
+      try{return await inputSafety.registering;}catch(error){inputSafety.leaseUntil=0;syncInputSafetyReadiness();throw error;}finally{inputSafety.registering=null;if(active!==Boolean(humanInput.value||inputSafety.composing))queueMicrotask(()=>registerInputSafety().catch(()=>{}));}
     }
     function restoreInjectionDraft(tx) {
       if(inputSafety.tx!==tx)return;
@@ -2950,7 +2951,8 @@
         tx.finishTimer=setTimeout(()=>restoreInjectionDraft(tx),1000);
       }
     }
-    humanInput.addEventListener('compositionstart',()=>{inputSafety.composing=true;});
+    humanInput.addEventListener('input',()=>{if(!inputSafety.tx)registerInputSafety().catch(()=>{});});
+    humanInput.addEventListener('compositionstart',()=>{inputSafety.composing=true;registerInputSafety().catch(()=>{});});
     humanInput.addEventListener('compositionend',()=>{inputSafety.composing=false;syncInputSafetyReadiness();});
     humanInput.addEventListener('beforeinput',event=>{if(!inputSafety.tx&&!inputSafety.composing&&!event.isComposing&&inputSafety.enabled&&inputSafety.leaseUntil<=Date.now()){event.preventDefault();syncInputSafetyReadiness();registerInputSafety().catch(()=>{});}},true);
     humanInput.addEventListener('focus',()=>{if(inputSafety.tx)inputSafety.tx.shadow.focus({preventScroll:true});});

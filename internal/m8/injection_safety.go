@@ -11,8 +11,11 @@ import (
 
 // All fields belong to one authenticated sessionClient and use stateMu.
 type injectionSafetyState struct {
-	writers map[string]time.Time
-	active  *injectionSafetyOperation
+	writers  map[string]time.Time
+	activity map[string]bool
+	epoch    string
+	version  uint64
+	active   *injectionSafetyOperation
 }
 type injectionSafetyOperation struct {
 	transaction, epoch, source string
@@ -22,15 +25,37 @@ type injectionSafetyOperation struct {
 }
 type viewInjectionSafetyRequest struct {
 	Action      string `json:"action"`
+	Active      *bool  `json:"active,omitempty"`
 	Transaction string `json:"transaction,omitempty"`
 	Epoch       string `json:"epoch,omitempty"`
 }
 
 func (c *sessionClient) safetyStateLocked() *injectionSafetyState {
 	if c.inputSafety == nil {
-		c.inputSafety = &injectionSafetyState{writers: map[string]time.Time{}}
+		c.inputSafety = &injectionSafetyState{writers: map[string]time.Time{}, activity: map[string]bool{}}
 	}
 	return c.inputSafety
+}
+
+// The hint is scoped to this authenticated helper connection and epoch. Only
+// writer-authorized pages can set activity; no draft body or cursor leaves View.
+func (h *Hub) sendInjectionViewState(ctx context.Context, c *sessionClient) {
+	c.stateMu.Lock()
+	st := c.safetyStateLocked()
+	epoch := st.epoch
+	st.version++
+	version := st.version
+	active := false
+	for page, until := range st.writers {
+		if time.Now().Before(until) && st.activity[page] {
+			active = true
+		}
+	}
+	c.stateMu.Unlock()
+	if epoch == "" {
+		return
+	}
+	_ = c.write(ctx, model.Envelope{ID: randomHex(16), To: sessionAddress(c.sessionName, c.keyID), From: sessionAddress("workpulse", c.keyID), TS: time.Now().Unix(), Meta: map[string]any{"type": "injection_safety_control", "stage": "view_state", "epoch": epoch, "active": active, "version": version, "no_mirror": true}})
 }
 func (h *Hub) publishInjectionSafety(c *sessionClient, data map[string]any) {
 	// Ephemeral control: deliberately bypass history, AMR and business admission.
@@ -64,7 +89,9 @@ func (h *Hub) handleInjectionSafetyEvent(ctx context.Context, c *sessionClient, 
 		d.Source = string(label[:96])
 	}
 	if d.Stage == "available" && viewV2NoncePattern.MatchString(d.Epoch) {
+		st.epoch = d.Epoch
 		c.stateMu.Unlock()
+		h.sendInjectionViewState(ctx, c)
 		h.publishInjectionSafety(c, map[string]any{"stage": "available", "epoch": d.Epoch})
 		return true
 	}
@@ -157,12 +184,16 @@ func (h *Hub) routeInjectionSafetyControl(ctx context.Context, session, page str
 			return nil, fmt.Errorf("writer limit")
 		}
 		st.writers[page] = time.Now().Add(15 * time.Second)
+		st.activity[page] = req.Active == nil || *req.Active
 		c.stateMu.Unlock()
+		h.sendInjectionViewState(ctx, c)
 		return map[string]any{"supported": true, "state": "registered", "lease_ms": 10000}, nil
 	}
 	if req.Action == "release" {
 		delete(st.writers, page)
+		delete(st.activity, page)
 		c.stateMu.Unlock()
+		h.sendInjectionViewState(ctx, c)
 		return map[string]any{"supported": true}, nil
 	}
 	op := st.active

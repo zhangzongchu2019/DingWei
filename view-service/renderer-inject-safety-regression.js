@@ -28,10 +28,14 @@ async function control(page,stage,transaction='b'.repeat(32),extra={}){await pag
  await page.waitForFunction(()=>typeof handleIncomingEvent==='function'&&!stats.readonly);
  assert.equal(await page.locator('#humanInput').evaluate(e=>e.readOnly),true,'IS_UI_STARTUP_NOT_READY');
  registrationsAllowed=true;await control(page,'available');await page.waitForFunction(()=>inputSafety.leaseUntil>Date.now());
+ assert(posts.some(x=>x.input_safety?.action==='register'&&x.input_safety.active===false),'IS_UI_EMPTY_ACTIVITY');
  const draft='  中文👩‍💻 draft\n第二行  ';const start=4,end=6;
  await page.evaluate(({draft,start,end})=>{const e=document.createElement('textarea');e.id='editOracle';document.body.appendChild(e);e.value=draft;e.focus();e.setSelectionRange(start,end,'backward');},{draft,start,end});
  await page.keyboard.insertText('新字');const oracle=await page.locator('#editOracle').evaluate(e=>({value:e.value,cursor:[e.selectionStart,e.selectionEnd]}));await page.locator('#editOracle').evaluate(e=>e.remove());
  await page.locator('#humanInput').fill(draft);await page.locator('#humanInput').focus();await page.evaluate(({start,end})=>humanInput.setSelectionRange(start,end,'backward'),{start,end});
+ await page.waitForFunction(()=>inputSafety.registering===null);
+ assert(posts.some(x=>x.input_safety?.action==='register'&&x.input_safety.active===true),'IS_UI_DRAFT_ACTIVITY');
+ assert(posts.filter(x=>x.input_safety).every(x=>x.text===''&&!JSON.stringify(x).includes('第二行')),'IS_UI_ACTIVITY_NO_BODY');
  await control(page,'prepare');await page.waitForSelector('[data-input-safety-buffer]');
  assert.equal(await page.locator('#humanInput').inputValue(),'','IS_UI_CLEAR_BEFORE_PREPARED');
  await page.keyboard.insertText('新字');

@@ -9,6 +9,9 @@ wt=Path(tempfile.mkdtemp(prefix='is-cuts-'))/'work'
 subprocess.run(['git','worktree','add','--detach',str(wt),source],cwd=root,check=True,stdout=subprocess.DEVNULL)
 python=[sys.executable,'-B','-m','unittest']
 mutations=[
+ ('idle-fast','tools/sessionhelper/sessionhelper/injection_safety.py','            if not self.view_active:', '            if False:',python+['test_inject_safety.InputSafetyTest.test_three_state_latency_and_authenticated_activity','-v'],'IS_IDLE_NO_GRANT_ROUNDTRIP'),
+ ('draft-fast-bypass','tools/sessionhelper/sessionhelper/injection_safety.py','            if not self.view_active:', '            if True:',python+['test_inject_safety.InputSafetyTest.test_three_state_latency_and_authenticated_activity','-v'],'IS_DRAFT_REQUIRES_PREPARED'),
+ ('tmux-budget','tools/sessionhelper/sessionhelper/cli.py','deadline = time.monotonic() + 0.18','deadline = time.monotonic() + 2.0',python+['test_inject_safety.InputSafetyTest.test_tmux_probe_timeout_unknown_with_total_budget','-v'],'IS_TMUX_CONFIGURED_BUDGET'),
  ('lease-age','view-service/renderer-canary-sse.html','-(performance.now()-began)','',['node','view-service/renderer-inject-safety-regression.js'],'IS_UI_LATE_REGISTRATION_NOT_READY'),
  ('readiness','view-service/renderer-canary-sse.html','      humanInput.readOnly=blocked;','      humanInput.readOnly=false;',['node','view-service/renderer-inject-safety-regression.js'],'IS_UI_STARTUP_NOT_READY'),
  ('modal','tools/sessionhelper/sessionhelper/injection_safety.py',"    text = plain(screen)\n    folded", "    return ''\n    text = plain(screen)\n    folded",python+['test_inject_safety.InputSafetyTest.test_permission_modal_after_start_sends_zero_bytes','-v'],'SAFETY_RUNTIME_MODAL'),

@@ -494,10 +494,12 @@ class CLIAdapter:
     def input_safety_reason(self) -> str:
         if self.launch_mode == "tmux":
             try:
+                deadline = time.monotonic() + 0.18
                 screen = subprocess.check_output(["tmux", "capture-pane", "-p", "-e", "-t", self.tmux_session],
-                    text=True, stderr=subprocess.DEVNULL, timeout=5)
+                    text=True, stderr=subprocess.DEVNULL, timeout=max(0.001, deadline-time.monotonic()))
+                if time.monotonic() >= deadline:return "input_unknown"
                 pos = subprocess.check_output(["tmux", "display-message", "-p", "-t", self.tmux_session,
-                    "#{cursor_x}:#{cursor_y}"], text=True, stderr=subprocess.DEVNULL, timeout=5)
+                    "#{cursor_x}:#{cursor_y}"], text=True, stderr=subprocess.DEVNULL, timeout=max(0.001, deadline-time.monotonic()))
                 if not isinstance(screen,str) or not isinstance(pos,str):return "input_unknown"
                 cursor = tuple(map(int, pos.strip().split(":")))
                 if len(cursor) != 2:return "input_unknown"

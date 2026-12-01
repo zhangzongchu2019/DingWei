@@ -99,6 +99,8 @@ class InjectionCoordinator:
         self.bound = False
         self.epoch = ''
         self.current = None
+        self.view_active = False
+        self.view_version = 0
 
     def connect(self):
         with self.condition:
@@ -108,6 +110,8 @@ class InjectionCoordinator:
             self.connected = True
             self.bound = True
             self.current = None
+            self.view_active = False
+            self.view_version = 0
             while not self.events.empty():
                 try:self.events.get_nowait()
                 except queue.Empty:break
@@ -126,6 +130,12 @@ class InjectionCoordinator:
 
     def receive(self, meta):
         with self.condition:
+            if meta.get('stage') == 'view_state':
+                if (not self.connected or meta.get('epoch') != self.epoch or type(meta.get('active')) is not bool
+                        or type(meta.get('version')) is not int or meta['version'] <= self.view_version):return False
+                self.view_version = meta['version']
+                self.view_active = meta['active']
+                return True
             op = self.current
             if (not self.connected or not op or meta.get('epoch') != self.epoch or
                     meta.get('transaction') != op['id'] or meta.get('stage') not in ('grant','abort')):
@@ -147,6 +157,11 @@ class InjectionCoordinator:
             op = {'id':tx, 'state':'waiting'}
             self.current = op
             operation_epoch = self.epoch
+            # Authenticated background View activity hints avoid a per-delivery
+            # round trip. Fast operations still retain connection/epoch CAS.
+            if not self.view_active:
+                op.update(state='granted', fast=True)
+                return tx
             try:self.emit('prepare', tx, source)
             except InjectionHeld:
                 self.current=None
@@ -169,6 +184,9 @@ class InjectionCoordinator:
         if tx is None:return
         with self.condition:
             if self.current and self.current['id'] == tx:
+                if self.current.get('fast'):
+                    self.current = None
+                    return
                 try:self.emit('commit' if submitted else 'abort',tx)
                 except InjectionHeld:
                     # Physical submission already happened. Hold subsequent

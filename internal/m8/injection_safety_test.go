@@ -104,3 +104,58 @@ func TestInjectionSafetyViewBarrierAndConnectionScope(t *testing.T) {
 		t.Fatal("IS_READONLY_CONTROL_DENIED", rr.Code)
 	}
 }
+
+func TestInjectionSafetyBackgroundActivityHints(t *testing.T) {
+	e := newAgentEnv(t)
+	conn, _, _ := e.dial(e.cred, "version=0.2.3.50")
+	defer conn.Close(websocket.StatusNormalClosure, "done")
+	discardInitialAgentNetworkSkill(t, e.ctx, conn)
+	waitSessionOnline(t, e.hub, "u_zzc", "opus50ts")
+	e.hub.mu.Lock()
+	c := e.hub.sessionClients["u_zzc"]["opus50ts"]
+	e.hub.mu.Unlock()
+	c.stateMu.Lock()
+	c.inputSafetyV1 = true
+	c.stateMu.Unlock()
+	epoch := strings.Repeat("d", 32)
+	raw, _ := json.Marshal(map[string]any{"kind": "injection_safety", "data": map[string]string{"stage": "available", "epoch": epoch}})
+	e.hub.handleInjectionSafetyEvent(e.ctx, c, string(raw))
+	var version float64
+	check := func(want bool) {
+		t.Helper()
+		v := readEnvelopeOfType(t, e.ctx, conn, "injection_safety_control")
+		if v.Meta["stage"] != "view_state" || v.Meta["epoch"] != epoch || v.Meta["active"] != want {
+			t.Fatalf("IS_ACTIVITY_HINT: %+v want=%v", v.Meta, want)
+		}
+		n, ok := v.Meta["version"].(float64)
+		if !ok || n <= version {
+			t.Fatal("IS_ACTIVITY_MONOTONIC", v.Meta)
+		}
+		version = n
+	}
+	route := func(page string, active bool) {
+		t.Helper()
+		if _, err := e.hub.routeInjectionSafetyControl(e.ctx, "opus50ts.zzc", page, &viewInjectionSafetyRequest{Action: "register", Active: &active}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	check(false) // no View
+	route("empty", false)
+	check(false)
+	route("draft", true)
+	check(true)
+	route("empty", false)
+	check(true) // neighbor empty never hides another draft
+	if _, err := e.hub.routeInjectionSafetyControl(e.ctx, "opus50ts.zzc", "draft", &viewInjectionSafetyRequest{Action: "release"}); err != nil {
+		t.Fatal(err)
+	}
+	check(false)
+	route("legacy", true)
+	check(true)
+	c.stateMu.Lock()
+	c.inputSafety.writers["legacy"] = time.Now().Add(-time.Second)
+	c.stateMu.Unlock()
+	hraw, _ := json.Marshal(map[string]any{"kind": "injection_safety", "data": map[string]string{"stage": "available", "epoch": epoch}})
+	e.hub.handleInjectionSafetyEvent(e.ctx, c, string(hraw))
+	check(false)
+}

@@ -15,7 +15,7 @@ helper MUST 根据当前可见屏幕在tmux及PTY模式检查Claude/Codex权限�
 - **THEN** 仍判忙，注入字节数及菜单确认次数为0
 
 ### Requirement: IS-003 直接终端草稿延期
-tmux输入非空或不可判定 MUST 延后，原投递保留FIFO。SHALL 状态栏显示待投递数量，主动等待最长60秒后提醒且不强制、不丢弃；可确认清空或提交后方能继续。
+tmux屏幕与光标读取 MUST 共用180毫秒单调预算，超时按未知画面延期；tmux输入非空或不可判定 MUST 延后，原投递保留FIFO。SHALL 状态栏显示待投递数量，主动等待最长60秒后提醒且不强制、不丢弃；可确认清空或提交后方能继续。
 
 #### Scenario: IS-S003 人工草稿长期停顿
 - **WHEN** 人停顿超过0.8秒乃至60秒仍未提交
@@ -42,3 +42,10 @@ View MUST 隔离恢复期新键入/编辑，先恢复旧草稿再应用排队编
 #### Scenario: IS-S007 注册响应延迟
 - **WHEN** 写页注册响应在本地租约预算耗尽后才返回
 - **THEN** 扣除以单调时钟测量的请求耗时，拒绝把旧响应视为就绪，原草稿保留且无业务POST
+
+### Requirement: IS-006 无View与空输入快速投递
+helper MUST 在无View或无View输入活动时跳过prepare/grant握手；有View但输入为空 SHALL 不等待控制往返。活动提示只含布尔值、连接epoch及递增版本，只有已授权写页可以更新；旧epoch/乱序提示不得覆盖新状态。有草稿仍须准备确认。所有快路径仍 MUST 校验当前连接，保持旧业务写锁与模态守卫。
+
+#### Scenario: IS-S008 三态延迟
+- **WHEN** 无View、空View、有草稿三态分别收到投递
+- **THEN** 前两态无新增prepare/commit事件、不等grant，第三态必须等prepared；报告基线配对p50/p95，tmux超时不注入

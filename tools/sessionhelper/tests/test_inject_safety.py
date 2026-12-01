@@ -50,7 +50,7 @@ class InputSafetyTest(unittest.TestCase):
         self.assertIn('❯',str(s))
 
     def test_transaction_only_current_grant_and_disconnect_hold(self):
-        c=InjectionCoordinator();c.connect();result=[]
+        c=InjectionCoordinator();c.connect();c.view_active=True;result=[]
         def work():result.append(c.begin('peer.zzc',timeout=1))
         t=threading.Thread(target=work);t.start();event=c.events.get(timeout=1)['data']
         self.assertFalse(c.receive(dict(event,stage='grant',epoch='0'*32)))
@@ -60,7 +60,7 @@ class InputSafetyTest(unittest.TestCase):
         with self.assertRaises(InjectionHeld):c.begin(timeout=.01)
 
     def test_commit_notification_full_never_retries_physical_submission(self):
-        c=InjectionCoordinator();c.connect();tx='a'*32
+        c=InjectionCoordinator();c.connect();c.view_active=True;tx='a'*32
         c.current={'id':tx,'state':'granted'}
         while not c.events.full():c.events.put_nowait({})
         with patch('builtins.print'):
@@ -70,7 +70,7 @@ class InputSafetyTest(unittest.TestCase):
         c.connect();self.assertIsNone(c.current)
 
     def test_reconnect_during_prepare_retains_delivery(self):
-        c=InjectionCoordinator();c.connect();out=[]
+        c=InjectionCoordinator();c.connect();c.view_active=True;out=[]
         def work():
             try:c.begin(timeout=1)
             except InjectionHeld:out.append('held')
@@ -79,10 +79,69 @@ class InputSafetyTest(unittest.TestCase):
         self.assertEqual(out,['held'],'IS_RECONNECT_NO_STALE_GRANT')
 
     def test_no_grant_no_injection_and_abort_visible(self):
-        c=InjectionCoordinator();c.connect()
+        c=InjectionCoordinator();c.connect();c.view_active=True
         with self.assertRaises(InjectionHeld):c.begin(timeout=.01)
         self.assertEqual(c.events.get()['data']['stage'],'prepare')
         self.assertEqual(c.events.get()['data']['stage'],'abort')
+
+    def test_three_state_latency_and_authenticated_activity(self):
+        for state in ('no-view','empty-view','draft'):
+            c=InjectionCoordinator();c.connect()
+            if state!='no-view':
+                self.assertFalse(c.receive({'stage':'view_state','epoch':'wrong','active':True,'version':1}))
+                self.assertTrue(c.receive({'stage':'view_state','epoch':c.epoch,'active':state=='draft','version':1}))
+                self.assertFalse(c.receive({'stage':'view_state','epoch':c.epoch,'active':not (state=='draft'),'version':1}),'IS_ACTIVITY_OLD_REVISION')
+            result=[]
+            def grant():
+                try:event=c.events.get(timeout=.3)['data']
+                except queue.Empty:return
+                time.sleep(.06)
+                result.append(c.receive(dict(event,stage='grant')))
+            worker=threading.Thread(target=grant);worker.start()
+            began=time.monotonic()
+            try:tx=c.begin(timeout=.15)
+            except InjectionHeld:self.fail('IS_IDLE_NO_GRANT_ROUNDTRIP')
+            elapsed=time.monotonic()-began
+            if state=='draft':
+                self.assertGreaterEqual(elapsed,.05,'IS_DRAFT_REQUIRES_PREPARED')
+                self.assertEqual(c.current.get('fast',False),False,'IS_DRAFT_NO_FAST_BYPASS')
+            else:
+                self.assertLess(elapsed,.04,'IS_IDLE_NO_GRANT_ROUNDTRIP')
+                self.assertTrue(c.events.empty(),'IS_IDLE_NO_PREPARE')
+            self.assertTrue(c.authorized(tx));c.finish(tx,True);worker.join(.4)
+            if state=='draft':self.assertEqual(result,[True])
+            else:self.assertTrue(c.events.empty(),'IS_IDLE_NO_COMMIT_ROUNDTRIP')
+        c=InjectionCoordinator();c.connect();tx=c.begin();c.disconnect()
+        self.assertFalse(c.authorized(tx),'IS_FAST_CONNECTION_CAS')
+
+    def test_three_state_delivery_latency(self):
+        for active in (None,False,True):
+            a=self.adapter();c=a.injection_safety;c.connect()
+            if active is not None:c.receive({'stage':'view_state','epoch':c.epoch,'active':active,'version':1})
+            def grant():
+                try:event=c.events.get(timeout=.3)['data']
+                except queue.Empty:return
+                time.sleep(.06);c.receive(dict(event,stage='grant'))
+            worker=threading.Thread(target=grant);worker.start()
+            began=time.monotonic();a.inject_text('LATENCY_FIXTURE');elapsed=time.monotonic()-began
+            self.assertEqual(a.child.send.call_args_list[0].args,('LATENCY_FIXTURE',))
+            if active:self.assertGreaterEqual(elapsed,.20,'IS_DRAFT_DELIVERY_BARRIER')
+            else:self.assertLess(elapsed,.24,'IS_IDLE_DELIVERY_LATENCY')
+            worker.join(.4)
+
+    def test_tmux_probe_timeout_unknown_with_total_budget(self):
+        import subprocess,sys
+        a=self.adapter();a.launch_mode='tmux';a.tmux_session='synthetic-unused'
+        real=subprocess.check_output;timeouts=[]
+        def slow_probe(cmd,**kw):
+            timeouts.append(kw['timeout'])
+            return real([sys.executable,'-c','import time;time.sleep(2)'],**kw)
+        began=time.monotonic()
+        with patch('sessionhelper.cli.subprocess.check_output',side_effect=slow_probe):
+            reason=a.input_safety_reason()
+        self.assertEqual(reason,'input_unknown','IS_TIMEOUT_NOT_EMPTY')
+        self.assertLessEqual(max(timeouts),.18,'IS_TMUX_CONFIGURED_BUDGET')
+        self.assertLess(time.monotonic()-began,.25,'IS_TMUX_PROBE_BOUNDED')
 
     def adapter(self):
         a=CLIAdapter(Config(session_name='unit-safety',key_id='synthetic-safety',secret='fixture',cli_name='claude',cli_launch='pty'))
