@@ -688,7 +688,9 @@ setInterval(function(){if(!document.hidden){dwViewRefreshLastTick=Date.now();not
 document.addEventListener('visibilitychange',function(){var due=!document.hidden&&Date.now()-dwViewRefreshLastTick>=300000;if(due)dwViewRefreshLastTick=Date.now();notifyViewRefresh('visibility',due);});
 window.addEventListener('pagehide',function(){tabs.forEach(function(e){clearTimeout(e.startupTimer);});notifyViewRefresh('invalidate',false);});
 window.addEventListener('pageshow',function(ev){if(ev.persisted)tabs.forEach(function(e,key){if(e.startupNotice&&!e.startupReady&&!e.startupFailed)armViewStartup(key,e);});});
+var consoleMentionSession='',consoleExternalMentionPending=null;
 function activate(session){
+  var mentionEntry=tabs.get(session);if(mentionEntry&&mentionEntry.pane.tagName==='IFRAME'&&mentionEntry.pane.dataset.viewRefreshInstance&&!session.startsWith('__'))consoleMentionSession=session;
   dwTaskBoardActive=session;
   tabs.forEach(function(v,k){
     v.tab.classList.toggle('on', k===session);
@@ -957,15 +959,53 @@ function renderTempGroups(){
   item.append(name,meta);item.onclick=function(){openGroupWorkspace();selectTempGroup(group.code);};list.append(item);
  });renderTempGroupWorkspace();
 }
+function consoleExternalFeedback(text){var e=document.getElementById('consoleExternalFeedback');if(e)e.textContent=text;}
+function consoleExternalFullName(full){return typeof full==='string'&&full.length<=256&&/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(full);}
+function copyExternalFullName(full){
+ if(!consoleExternalFullName(full)){consoleExternalFeedback('完整全名暂不可用');return;}
+ if(!navigator.clipboard||!navigator.clipboard.writeText){consoleExternalFeedback('复制失败，请手动选中复制');return;}
+ navigator.clipboard.writeText(full).then(function(){consoleExternalFeedback('已复制全名');},function(){consoleExternalFeedback('复制失败，请手动选中复制');});
+}
+function mentionExternalFullName(full){
+ var session=consoleMentionSession,e=tabs.get(session);
+ if(!e||e.pane.tagName!=='IFRAME'||!e.pane.dataset.viewRefreshInstance){consoleExternalFeedback('请先打开一个会话输入框');return;}
+ if(!consoleExternalFullName(full)){consoleExternalFeedback('完整全名暂不可用');return;}
+ if(e.tab.getAttribute('aria-disabled')==='true'){consoleExternalFeedback('当前会话不可输入，请切换可输入会话');return;}
+ if(consoleExternalMentionPending)clearTimeout(consoleExternalMentionPending.timer);
+ var request=Array.from(crypto.getRandomValues(new Uint8Array(16)),function(x){return x.toString(16).padStart(2,'0');}).join('');
+ var pending={entry:e,session:session,request:request};consoleExternalMentionPending=pending;
+ pending.timer=setTimeout(function(){if(consoleExternalMentionPending===pending){consoleExternalMentionPending=null;consoleExternalFeedback('会话输入框尚未就绪，请稍后重试');}},3000);
+ activate(session);
+ e.pane.contentWindow.postMessage({protocol:'dw-console-mention/v1',type:'insert',instance:e.pane.dataset.viewRefreshInstance,request_id:request,full_name:full},location.origin);
+}
+window.addEventListener('message',function(ev){
+ var p=consoleExternalMentionPending,d=ev.data;
+ if(!p||ev.origin!==location.origin||ev.source!==p.entry.pane.contentWindow||tabs.get(p.session)!==p.entry||!d||d.protocol!=='dw-console-mention/v1'||d.type!=='result'||d.instance!==p.entry.pane.dataset.viewRefreshInstance||d.request_id!==p.request)return;
+ clearTimeout(p.timer);consoleExternalMentionPending=null;
+ consoleExternalFeedback(d.ok===true?'已插入提及':'当前会话不可输入，请切换可输入会话');
+});
 function renderTempGroupWorkspace(){
  if(!tempGroupsEnabled())return;
  var section=document.getElementById('tempGroupWorkspace');if(!section)return;var groups=tempGroupSnapshot,body=document.getElementById('tempGroupItems');
- section.hidden=groups.length===0;body.replaceChildren();
+ section.hidden=groups.length===0;
  if(tempGroupSelectedCode&&!groups.some(function(group){return group.code===tempGroupSelectedCode;})){tempGroupSelectedCode='';tempGroupDetailRequest++;document.getElementById('tempGroupDetail').hidden=true;}
- groups.forEach(function(group){var row=document.createElement('tr');row.className='temp-group-row';row.dataset.agCode=group.code;
-  [group.code,group.external_display_label||group.external_full_name||group.external_short_name||'',tempGroupRemaining(group),tempGroupStatus(group)].forEach(function(value){var cell=document.createElement('td');cell.textContent=value;row.append(cell);});
-  row.onclick=function(){selectTempGroup(group.code);};body.append(row);
+ var existing=new Map(Array.from(body.children).map(function(row){return [row.dataset.agCode,row];})),keep=new Set();
+ groups.forEach(function(group,index){
+  var row=existing.get(group.code),full=group.external_full_name||'';
+  if(!row){row=document.createElement('tr');row.className='temp-group-row';row.dataset.agCode=group.code;for(var i=0;i<5;i++)row.append(document.createElement('td'));}
+  keep.add(row);
+  [group.code,group.external_display_label||full||group.external_short_name||'',tempGroupRemaining(group),tempGroupStatus(group)].forEach(function(value,i){var cell=row.children[i];if(cell.textContent!==String(value))cell.textContent=value;});
+  var action=row.children[4];
+  if(action.dataset.fullName!==full){
+   action.replaceChildren();action.dataset.fullName=full;
+   var copy=document.createElement('button');copy.type='button';copy.className='external-copy-full';copy.textContent='复制全名';copy.disabled=!consoleExternalFullName(full);copy.onclick=function(ev){ev.stopPropagation();copyExternalFullName(full);};
+   var mention=document.createElement('button');mention.type='button';mention.className='external-mention';mention.textContent='提及';mention.disabled=!consoleExternalFullName(full);mention.onclick=function(ev){ev.stopPropagation();mentionExternalFullName(full);};
+   action.append(copy,mention);
+  }
+  row.onclick=function(ev){var selection=getSelection();if(ev.target.closest('button')||(selection&&!selection.isCollapsed&&(row.contains(selection.anchorNode)||row.contains(selection.focusNode))))return;selectTempGroup(group.code);};
+  if(body.children[index]!==row)body.insertBefore(row,body.children[index]||null);
  });
+ Array.from(body.children).forEach(function(row){if(!keep.has(row))row.remove();});
 }
 async function refreshTempGroups(){
  if(!tempGroupsEnabled())return;
@@ -1987,7 +2027,7 @@ function renderGroups(){
 }
 function openGroupWorkspace(){
  if(tabs.has('__agent-groups')){activate('__agent-groups');return;}var tab=document.createElement('span');tab.className='tab';tab.title='Agent 管理';var label=document.createElement('span'),x=document.createElement('span');label.textContent='Agent 管理';x.className='x';x.textContent='×';tab.append(label,x);var pane=document.createElement('section');pane.className='group-workspace';
- pane.innerHTML='<h2>Agent 管理</h2><section class="group-block group-block-list"><div class=group-toolbar><h3>编组列表</h3><span><button id=groupAddOpen type=button>⊕ 添加编组</button></span></div><div class=console-table-scroll tabindex=0 role=region aria-label="表格，可横向滚动"><table id=groupListTable class=group-table><thead><tr><th>组名</th><th>组长</th><th>业主</th><th>操作</th></tr></thead><tbody id=groupListItems></tbody></table></div><div id=groupEmptyCreate>尚无编组，可以添加第一个编组。</div><div id=groupRetry><button id=retryGroups type=button>重试加载</button><div id=groupRetryFeedback class=group-feedback></div></div></section><section id=groupCodeJoin class="group-block group-block-add"><h3>凭组码加入编组</h3><label>32 位组码 <input id=groupJoinCode maxlength=32 autocomplete=off spellcheck=false></label><label>可管理的 Agent <select id=groupCodeJoinAgent disabled></select></label><button id=joinByCode type=button>加入编组</button><div id=groupCodeJoinFeedback class=group-feedback role=status></div></section><section id=groupAddPanel class="group-block group-block-add" hidden><label>编组名（1～24 个字母、数字或下划线） <input id=groupShortName maxlength=48></label><label>指定组长 <select id=groupLeader disabled></select></label><button id=createGroup type=button>创建编组</button><div id=groupNameFeedback class=group-feedback></div></section><section id=groupDetail class="group-block group-block-detail" hidden><h3 id=selectedGroupName></h3><div id=groupShareCode hidden>组码（邀请码）：<code id=selectedGroupCode></code> <button id=copyGroupCode type=button>复制</button><span id=groupCodeCopyFeedback class=group-feedback role=status></span><p>把组码发给其他业主，对方在「凭组码加入编组」里填入即可；不想再有人加入时点「关闭添加」。</p></div><h4>成员列表</h4><div id=groupMembers></div><div id=groupMemberFeedback class=group-feedback></div><section id=groupMemberAdd class="group-block group-block-add"><h4>继续添加新成员</h4><select id=groupJoinAgent disabled></select><button id=joinGroup type=button>添加</button><div id=groupJoinFeedback class=group-feedback></div></section><button id=groupAdditionsToggle type=button></button><button id=groupCommunicationToggle type=button hidden></button><div id=groupManageFeedback class=group-feedback></div></section><section id=tempGroupWorkspace class="group-block group-block-list" hidden><h3>临时编组</h3><div class=console-table-scroll tabindex=0 role=region aria-label="临时编组表格，可横向滚动"><table class=group-table><thead><tr><th>AG 码</th><th>对端外部全名</th><th>剩余有效期</th><th>状态</th></tr></thead><tbody id=tempGroupItems></tbody></table></div><div id=tempGroupFeedback class=group-feedback role=status></div><section id=tempGroupDetail class="group-block group-block-detail" hidden><h4 id=tempGroupDetailTitle></h4><h4>两名成员</h4><div id=tempGroupMembers></div><dl><dt>创建者归属名</dt><dd id=tempGroupCreator></dd><dt>创建时刻</dt><dd><time id=tempGroupCreatedAt></time></dd><dt>最后使用时刻</dt><dd><time id=tempGroupLastUsedAt></time></dd><dt>预计解散时刻</dt><dd><time id=tempGroupExpiresAt></time></dd></dl><button id=tempGroupDissolve type=button>解散</button></section></section><div id=group-status></div>';
+ pane.innerHTML='<h2>Agent 管理</h2><section class="group-block group-block-list"><div class=group-toolbar><h3>编组列表</h3><span><button id=groupAddOpen type=button>⊕ 添加编组</button></span></div><div class=console-table-scroll tabindex=0 role=region aria-label="表格，可横向滚动"><table id=groupListTable class=group-table><thead><tr><th>组名</th><th>组长</th><th>业主</th><th>操作</th></tr></thead><tbody id=groupListItems></tbody></table></div><div id=groupEmptyCreate>尚无编组，可以添加第一个编组。</div><div id=groupRetry><button id=retryGroups type=button>重试加载</button><div id=groupRetryFeedback class=group-feedback></div></div></section><section id=groupCodeJoin class="group-block group-block-add"><h3>凭组码加入编组</h3><label>32 位组码 <input id=groupJoinCode maxlength=32 autocomplete=off spellcheck=false></label><label>可管理的 Agent <select id=groupCodeJoinAgent disabled></select></label><button id=joinByCode type=button>加入编组</button><div id=groupCodeJoinFeedback class=group-feedback role=status></div></section><section id=groupAddPanel class="group-block group-block-add" hidden><label>编组名（1～24 个字母、数字或下划线） <input id=groupShortName maxlength=48></label><label>指定组长 <select id=groupLeader disabled></select></label><button id=createGroup type=button>创建编组</button><div id=groupNameFeedback class=group-feedback></div></section><section id=groupDetail class="group-block group-block-detail" hidden><h3 id=selectedGroupName></h3><div id=groupShareCode hidden>组码（邀请码）：<code id=selectedGroupCode></code> <button id=copyGroupCode type=button>复制</button><span id=groupCodeCopyFeedback class=group-feedback role=status></span><p>把组码发给其他业主，对方在「凭组码加入编组」里填入即可；不想再有人加入时点「关闭添加」。</p></div><h4>成员列表</h4><div id=groupMembers></div><div id=groupMemberFeedback class=group-feedback></div><section id=groupMemberAdd class="group-block group-block-add"><h4>继续添加新成员</h4><select id=groupJoinAgent disabled></select><button id=joinGroup type=button>添加</button><div id=groupJoinFeedback class=group-feedback></div></section><button id=groupAdditionsToggle type=button></button><button id=groupCommunicationToggle type=button hidden></button><div id=groupManageFeedback class=group-feedback></div></section><section id=tempGroupWorkspace class="group-block group-block-list" hidden><h3>临时编组</h3><div class=console-table-scroll tabindex=0 role=region aria-label="临时编组表格，可横向滚动"><table class=group-table><thead><tr><th>AG 码</th><th>对端外部全名</th><th>剩余有效期</th><th>状态</th><th>操作</th></tr></thead><tbody id=tempGroupItems></tbody></table></div><div id=consoleExternalFeedback class=group-feedback role=status></div><div id=tempGroupFeedback class=group-feedback role=status></div><section id=tempGroupDetail class="group-block group-block-detail" hidden><h4 id=tempGroupDetailTitle></h4><h4>两名成员</h4><div id=tempGroupMembers></div><dl><dt>创建者归属名</dt><dd id=tempGroupCreator></dd><dt>创建时刻</dt><dd><time id=tempGroupCreatedAt></time></dd><dt>最后使用时刻</dt><dd><time id=tempGroupLastUsedAt></time></dd><dt>预计解散时刻</dt><dd><time id=tempGroupExpiresAt></time></dd></dl><button id=tempGroupDissolve type=button>解散</button></section></section><div id=group-status></div>';
  tab.onclick=function(e){if(e.target===x){e.stopPropagation();closeTab('__agent-groups');}else activate('__agent-groups');};document.getElementById('tabs').append(tab);document.getElementById('panes').append(pane);tabs.set('__agent-groups',{tab:tab,pane:pane});groupMode=true;document.getElementById('groupAddOpen').onclick=function(){setGroupPanelMode(groupPanelMode==='add'?'':'add');};document.getElementById('retryGroups').onclick=function(){refreshGroups('retry');};document.getElementById('createGroup').onclick=function(){var input=document.getElementById('groupShortName'),name=normalizeGroupName(input.value),id=document.getElementById('groupLeader').value;if(!name){groupFeedback('groupNameFeedback','请输入团队名称');return;}if(!NEW_GROUP_RE.test(name)){groupFeedback('groupNameFeedback',GROUP_NAME_RULE_TEXT);return;}groupAction('/api/console/agent-groups','POST',{agent_id:id,short_name:name},'groupNameFeedback').then(function(ok){if(ok){input.value='';setGroupPanelMode('detail');}});};document.getElementById('joinGroup').onclick=function(){var g=(groupSnapshot.groups||[]).find(function(v){return v.code===window.selectedGroupCode;}),id=document.getElementById('groupJoinAgent').value;if(g&&id)groupAction('/api/console/agent-groups/'+encodeURIComponent(g.code)+'/members','POST',{agent_id:id},'groupJoinFeedback');};document.getElementById('joinByCode').onclick=joinGroupByCode;mountEnrollPanels(pane);activate('__agent-groups');refreshGroups('initial');renderTempGroupWorkspace();
 }
 

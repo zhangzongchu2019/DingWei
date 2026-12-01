@@ -7996,6 +7996,21 @@
       const sel = mentionPopup.querySelector('[aria-selected="true"]'); if (sel) sel.scrollIntoView({ block: 'nearest' });
     }
     function mentionSelectable() { return mention.open && mentionMatches().length > 0; }
+    // Console inserts only a literal canonical mention; authorization and submit remain unchanged.
+    window.addEventListener('message', event => {
+      const d=event.data;
+      if (!viewRefreshEmbedded || viewRefreshClosed || event.source!==parent || event.origin!==location.origin || !d || d.protocol!=='dw-console-mention/v1' || d.type!=='insert' || d.instance!==viewRefreshInstance || typeof d.request_id!=='string' || !/^[0-9a-f]{32}$/.test(d.request_id)) return;
+      const ok=!stats.readonly&&!humanInput.disabled&&!humanInput.readOnly&&typeof d.full_name==='string'&&d.full_name.length<=256&&/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(d.full_name);
+      if (ok) {
+        const start=humanInput.selectionStart,end=humanInput.selectionEnd;
+        const prefix=start>0&&!/\s/.test(humanInput.value[start-1])?' ':'';
+        humanInput.setRangeText(prefix+"@"+d.full_name+" ",start,end,"end");
+        mentionPicked.push({insert:d.full_name,full_name:d.full_name});
+        humanInput.dispatchEvent(new Event('input',{bubbles:true}));
+        mentionClose();humanInput.focus();
+      }
+      parent.postMessage({protocol:'dw-console-mention/v1',type:'result',instance:viewRefreshInstance,request_id:d.request_id,ok},location.origin);
+    });
     function mentionSelect(index) {
       const it = mentionMatches()[index]; const tok = mention.token;
       if (!it || !tok) return;
