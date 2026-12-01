@@ -75,6 +75,7 @@ tools/sessionhelper/tests/test_route_inbound_golden_replay.py
 tools/sessionhelper/tests/test_route_mention_golden_replay.py
 tools/sessionhelper/tests/test_route_regex_single_home.py
 tools/sessionhelper/tests/test_self_update_offer.py
+tools/sessionhelper/tests/test_selfhost_send_sock.py
 tools/sessionhelper/tests/test_send_body_amr_marker.py
 tools/sessionhelper/tests/test_session_heartbeat.py
 tools/sessionhelper/tests/test_sessionhelper.py

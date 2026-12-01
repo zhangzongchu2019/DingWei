@@ -1,0 +1,66 @@
+[
+  {
+    "cut": "export",
+    "test": "test_selfhost_real_helper_cli_send",
+    "marker": "SOCK_ENV",
+    "rc": 1,
+    "valid": true,
+    "source": "ec2a0d7050dcdd38399c7ad4d1857b116a6899b7"
+  },
+  {
+    "cut": "discovery",
+    "test": "test_container_real_helper_cli_send",
+    "marker": "SOCK_DISCOVERY_BUSINESS",
+    "rc": 1,
+    "valid": true,
+    "source": "ec2a0d7050dcdd38399c7ad4d1857b116a6899b7"
+  },
+  {
+    "cut": "ancestor",
+    "test": "test_discovery_private_record_and_stale_or_other_process_rejected",
+    "marker": "SOCK_FOREIGN",
+    "rc": 1,
+    "valid": true,
+    "source": "ec2a0d7050dcdd38399c7ad4d1857b116a6899b7"
+  },
+  {
+    "cut": "private-mode",
+    "test": "test_discovery_private_record_and_stale_or_other_process_rejected",
+    "marker": "SOCK_STALE_OR_PRIVATE",
+    "rc": 1,
+    "valid": true,
+    "source": "ec2a0d7050dcdd38399c7ad4d1857b116a6899b7"
+  },
+  {
+    "cut": "unique",
+    "test": "test_ambiguous_and_symlink_records_do_not_pick_a_seat",
+    "marker": "EndpointUnavailable not raised",
+    "rc": 1,
+    "valid": true,
+    "source": "ec2a0d7050dcdd38399c7ad4d1857b116a6899b7"
+  },
+  {
+    "cut": "symlink",
+    "test": "test_ambiguous_and_symlink_records_do_not_pick_a_seat",
+    "marker": "EndpointUnavailable not raised",
+    "rc": 1,
+    "valid": true,
+    "source": "ec2a0d7050dcdd38399c7ad4d1857b116a6899b7"
+  },
+  {
+    "cut": "tmux",
+    "test": "test_tmux_command_carries_only_endpoint_settings",
+    "marker": "SOCK_TMUX",
+    "rc": 1,
+    "valid": true,
+    "source": "ec2a0d7050dcdd38399c7ad4d1857b116a6899b7"
+  },
+  {
+    "cut": "help",
+    "test": "test_send_missing_socket_prints_help_and_keeps_unknown",
+    "marker": "SOCK_HELP",
+    "rc": 1,
+    "valid": true,
+    "source": "ec2a0d7050dcdd38399c7ad4d1857b116a6899b7"
+  }
+]

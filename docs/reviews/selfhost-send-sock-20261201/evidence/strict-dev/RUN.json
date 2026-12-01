@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict"
+  ],
+  "phase": "fast",
+  "label": "strict-dev",
+  "uid": 1001,
+  "start": "2026-12-01T00:54:09.978848+00:00",
+  "source": "edb83a8345e4599caf938b65c36b38e453fdd9fd",
+  "dirty": true,
+  "input_diff_sha256": "549115a1a1179412dbeaa042fec427cec7bd3159291fc1407215a4a996081def",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; external address fast slice gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.ea6c6k22",
+  "untracked_hashes": {
+    "openspec/changes/selfhost-send-sock/context.md": "f9c63425e4eef19e4c9b54fd93f65996d410fb220c40033b46720622b088c521",
+    "openspec/changes/selfhost-send-sock/design.md": "2abd7198452b7262226bc5a8ddf5bd4e8bde752be15b1d6b6e86705b65fcdd11",
+    "openspec/changes/selfhost-send-sock/proposal.md": "9e58ec752a86512fda8e17aac92d096e1348c8adbf06a75b18925c7f3a20c49a",
+    "openspec/changes/selfhost-send-sock/specs/helper-ipc-endpoint/spec.md": "50ebe3f093b5ac15365486eb012e0bbbef719f722ee8a1343f3b3cf746f4fae1",
+    "openspec/changes/selfhost-send-sock/tasks.md": "697d70eedf0c96ec688262d5c8e8d25b6a63cc4669151fa82e13047cfff47d2f",
+    "tools/sessionhelper/sessionhelper/ipc_discovery.py": "0fbf4cc429c1d7315c2acb3064069b7bbea5a43b2e448687d35635c6bf37a889",
+    "tools/sessionhelper/tests/test_selfhost_send_sock.py": "d4aa73203f6318e857149263a0c6b7a8f7bdc8321bfd62828fbef1bac60395b9"
+  },
+  "status_before": " M scripts/helper-test-files.txt\n M tools/sessionhelper/sessionhelper/app.py\n M tools/sessionhelper/sessionhelper/cli.py\n M tools/sessionhelper/sessionhelper/send_dingwei.py\n M tools/sessionhelper/tests/test_env_read_single_entry.py\n?? openspec/changes/selfhost-send-sock/\n?? tools/sessionhelper/sessionhelper/ipc_discovery.py\n?? tools/sessionhelper/tests/test_selfhost_send_sock.py\n",
+  "status_after": " M scripts/helper-test-files.txt\n M tools/sessionhelper/sessionhelper/app.py\n M tools/sessionhelper/sessionhelper/cli.py\n M tools/sessionhelper/sessionhelper/send_dingwei.py\n M tools/sessionhelper/tests/test_env_read_single_entry.py\n?? openspec/changes/selfhost-send-sock/\n?? tools/sessionhelper/sessionhelper/ipc_discovery.py\n?? tools/sessionhelper/tests/test_selfhost_send_sock.py\n",
+  "rc": 0,
+  "end": "2026-12-01T00:54:11.019002+00:00"
+}

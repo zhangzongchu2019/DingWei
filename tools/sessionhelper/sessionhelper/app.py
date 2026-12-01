@@ -277,6 +277,7 @@ from .sub_agent_connection import SubAgentConnection
 class SessionHelper(SubAgentConnection):
     def __init__(self, cfg: Config):
         self.cfg = cfg
+        self.install_send_script()  # publish the exact endpoint before any CLI adapter captures env
         self.enroll_credential: "enroll.Credential | None" = None  # set by main() under SH_ENROLL=1
         self._connection_agent_id = ""  # authenticated WS response, connection-scoped
         self._connection_delivery_ack_source = ""
@@ -341,7 +342,6 @@ class SessionHelper(SubAgentConnection):
             self.adapter.blocker_prepare=self._prepare_blocker_driver_wake
         from .agent_disk_metrics import BoundedDiskPublisher
         self.agent_disk_publisher = BoundedDiskPublisher()
-        self.install_send_script()
         # R-V2-AGENT-FILE-UPLOAD
         self.upload_policy = UploadPolicy.build(
             cfg.cli_cwd or os.getcwd(), codex_home=cfg.codex_home, state_dir=cfg.state_dir,
@@ -1804,13 +1804,19 @@ class SessionHelper(SubAgentConnection):
                     return {"ok":False,"error":"ipc_transport_unavailable","outcome":"unknown","retryable":False}
                 return await factory(connection)(*args)
             return dispatch
+        def publish_endpoint():
+            from .ipc_discovery import publish
+            try:
+                publish(os.path.expanduser("~"), getattr(self.cfg, "session_name", ""), self.cfg.mcp_ipc_sock, getattr(self.cfg, "key_id", ""))
+            except OSError as exc:
+                print(f"[send] endpoint discovery unavailable: {type(exc).__name__}", flush=True)
         try:
             await serve_ipc(self.cfg.mcp_ipc_sock, send_handler or self._make_send_handler(ws),
                             vsapi_handler=vsapi_handler,
                             file_handler=current(self._make_file_handler),
                             allowed_socket_dir=os.path.dirname(self.cfg.mcp_ipc_sock),
                             upload_handler=current(self._make_upload_handler) if self.upload_policy.enabled else None,
-                            bound=self.ipc_bound, upload_only=self.cfg.ipc_upload_only,
+                            bound=self.ipc_bound, on_bound=publish_endpoint, upload_only=self.cfg.ipc_upload_only,
                             send_body_only=getattr(self.cfg, "ipc_send_body_only", False),
                             inbox_handler=(self._make_desktop_inbox_handler(None) if self.cfg.mode != "desktop" else current(self._make_desktop_inbox_handler)), spec_handler=current(self._make_spec_write_handler), task_handler=self._make_task_flow_handler(), project_context_handler=self._make_project_context_handler(),
                             delivery_status_handler=current(self._make_delivery_status_handler),
@@ -1877,8 +1883,6 @@ class SessionHelper(SubAgentConnection):
         if not self.cfg.mcp_ipc_sock or not self.upload_policy.enabled:
             return
         try:
-            if env_get("DINGWEI_MCP_IPC_SOCK", "") != self.cfg.mcp_ipc_sock:
-                os.environ["DINGWEI_MCP_IPC_SOCK"] = self.cfg.mcp_ipc_sock
             if shutil.which("dingwei-file"):
                 return
             src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dingwei_file.py")
@@ -1999,6 +2003,13 @@ class SessionHelper(SubAgentConnection):
 
     def install_send_script(self) -> None:
         """把统一发信脚本装到 ~/.dingwei/send.py，供 CLI 里的 AI 调用（跨会话可靠发信/回信）。"""
+        from .ipc_discovery import identity, record_path
+        endpoint = os.path.abspath(self.cfg.mcp_ipc_sock) if self.cfg.mcp_ipc_sock else ""
+        self.cfg.mcp_ipc_sock = endpoint
+        discovery = str(record_path(os.path.expanduser("~"), self.cfg.session_name, endpoint)) if endpoint else ""
+        binding = json.dumps(identity(self.cfg.session_name, self.cfg.key_id, endpoint)) if endpoint else ""
+        os.environ.update(SH_MCP_IPC_SOCK=endpoint, DINGWEI_MCP_IPC_SOCK=endpoint,
+                          DINGWEI_MCP_IPC_DISCOVERY=discovery, DINGWEI_MCP_IPC_IDENTITY=binding)
         try:
             src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "send_dingwei.py")
             if not os.path.exists(src):
@@ -2011,6 +2022,7 @@ class SessionHelper(SubAgentConnection):
             with open(dst, "w", encoding="utf-8") as f:
                 f.write(content)
             os.chmod(dst, 0o755)
+            shutil.copyfile(os.path.join(os.path.dirname(src), "ipc_discovery.py"), os.path.join(dst_dir, "ipc_discovery.py"))
         except Exception as exc:
             print(f"[send] install failed: {exc}", flush=True)
 

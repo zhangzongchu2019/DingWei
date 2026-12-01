@@ -1,0 +1,20 @@
+{
+  "command": [
+    "bash",
+    "scripts/run-build-tests.sh"
+  ],
+  "phase": "fast",
+  "label": "build-release",
+  "uid": 1001,
+  "start": "2026-12-01T01:16:55.666797+00:00",
+  "source": "1ca7818afda0f34f448fb5e534a8890b750dca96",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; external address fast slice gates; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.3uax3e8x",
+  "untracked_hashes": {},
+  "status_before": "",
+  "status_after": "",
+  "rc": 0,
+  "end": "2026-12-01T01:26:34.667371+00:00"
+}
