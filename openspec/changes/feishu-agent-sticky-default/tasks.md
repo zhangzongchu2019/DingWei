@@ -4,30 +4,30 @@
 
 ## 1. 现状与提案
 
-- [x] T-01 独立fetch核7d376639第⑳条与固定r46，先完成context六项勘察：显式/无前缀/歧义路径及原回文、单Agent已成立条件、本人枚举、排序/井号/AMR/飞书纯text、可用内存/SQLite与重启边界；每项附2af469dd文件:行。
-- [x] T-02 完成proposal/design/9条增量需求与正反场景；单列PM01～08和待核实假设；全仓OpenSpec strict rc0、scripts/run-build-tests.sh实际rc0，只改本目录后推送核ls-remote，冻结交独立审阅。门通过不等于新产品行为已验收。
+- [x] T-01 独立fetch核7d376639第⑳条与固定r46，先完成context六项勘察：显式/无前缀/歧义路径及原回文、单Agent已成立条件、本人枚举、排序/井号/AMR/飞书纯text、可用内存/SQLite与重启边界；每项附2af469dd文件:行。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-02 完成proposal/design/9条增量需求与正反场景；单列PM01～08和待核实假设；全仓OpenSpec strict rc0、scripts/run-build-tests.sh实际rc0，只改本目录后推送核ls-remote，冻结交独立审阅。门通过不等于新产品行为已验收。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
 
 ## 2. PM与实施设计冻结（历史阶段）
 
-- [x] T-03 按 rulings ㉔～㉗将 PM01～08 定值及短名唯一性勘察写回 proposal/design/spec/context；明确两入口查重实现任务，原选项保留为历史。
-- [x] T-04 已按r48基线补充context与实施设计，列出稳定身份、墙钟/代际、同K序列化、投递故障对账、SQLite迁移/回滚、T-10查重点及S001～023测试层/变异；不确定项明确待组长定。仅完成文档设计冻结，不实现、不迁移、不探测真实飞书；不借session_endpoint或mirror配置伪装粘滞。
+- [x] T-03 按 rulings ㉔～㉗将 PM01～08 定值及短名唯一性勘察写回 proposal/design/spec/context；明确两入口查重实现任务，原选项保留为历史。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-04 已按r48基线补充context与实施设计，列出稳定身份、墙钟/代际、同K序列化、投递故障对账、SQLite迁移/回滚、T-10查重点及S001～023测试层/变异；不确定项明确待组长定。仅完成文档设计冻结，不实现、不迁移、不探测真实飞书；不借session_endpoint或mirror配置伪装粘滞。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
 
 ## 3. 实现与验收（本单授权 T-05、T-06、T-10、T-07）
 
-- [x] T-05 实现R14-001～005/007的私聊身份、本人在线核权、显式优先、时钟、失效拒绝误投与单Agent路径，所有分支按已定PM值；异常不静默投别人。
-- [x] T-06 实现R14-006/008/009的候选纯text、复制回贴/仅选择指令、持久/幂等/并发与可追溯结果，保持原命令/群聊/AMR边界。
-- [x] T-10 托管 Agent 生成页与自备 Agent 审核页在提交前按当前属主对短名查重并明确提示；保留数据库唯一索引兜底。旧平台 session_endpoint 名不纳入该新增前置检查。
-- [x] T-07 隔离临时DB/HOME/假飞书/固定时钟执行R14-S001～023全部场景；撤owner/channel/显式优先/时钟边界/当前核权/候选块/稳定ID/幂等保护/短名查重分别在目标断言红，恢复后绿，无效变异或未执行不记PASS。
+- [x] T-05 实现R14-001～005/007的私聊身份、本人在线核权、显式优先、时钟、失效拒绝误投与单Agent路径，所有分支按已定PM值；异常不静默投别人。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-06 实现R14-006/008/009的候选纯text、复制回贴/仅选择指令、持久/幂等/并发与可追溯结果，保持原命令/群聊/AMR边界。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-10 托管 Agent 生成页与自备 Agent 审核页在提交前按当前属主对短名查重并明确提示；保留数据库唯一索引兜底。旧平台 session_endpoint 名不纳入该新增前置检查。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-07 隔离临时DB/HOME/假飞书/固定时钟执行R14-S001～023全部场景；撤owner/channel/显式优先/时钟边界/当前核权/候选块/稳定ID/幂等保护/短名查重分别在目标断言红，恢复后绿，无效变异或未执行不记PASS。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
 - [ ] T-08 另获授权做真实飞书桌面/移动端复制回入、Hub重启和迟到/并发读数，逐格记录实际目标、重复/缺失、TTL与候选格式；不向真实业主/Agent发送未授权探测。 【乙；交接：缺真实飞书桌面/移动端复制回入及Hub重启、迟到/并发矩阵；业主授权并提供真实客户端后由 QA/prodops 执行。】
 - [ ] T-09 未来实施完成后跑相关整包/race、全仓strict与构建门、独立验收，再另申请预发/生产GO；不以apply/archive、T-01/02勾选或旧测试通过代替业务验收。 【乙；交接：独立验收报告记录 F-01 安全阻断；实现负责人修复后，由 QA 在最终源锚独立复验，再申请 GO。证据：docs/reviews/togpt60-r49-r14-t09-acceptance/REPORT.md @ f0801adbdc9946a803067610d0d106b0e0e61ce2】
 
 
 ## 4. 阻断返修（01a19c8c 唯一执行）
 
-- [x] T-11 修S002共享Identity.Store测试竞态及0072 legacy补账；精确DDL、损坏schema、70→71旧账哈希与旧Hub副本隔离验证。
-- [x] T-12 按431d53d3223c与2386dfd99fd5实现FCS RPC旁路和默认关闭开关；T-10独立，追加S024～026。
-- [x] T-13 补九格及镜像r48同命令三轮、关闭态七入口三轮逐字节对照，并给产品连接发布与worker差异分析；helper CAS按6921ce22db01另单。
-- [x] T-14 从完整-list生成穷尽分片，三包每例count3、隔离环境/端口，完成全门与有效变异，追加原文rc和Git精确坐标后重新交件。
+- [x] T-11 修S002共享Identity.Store测试竞态及0072 legacy补账；精确DDL、损坏schema、70→71旧账哈希与旧Hub副本隔离验证。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-12 按431d53d3223c与2386dfd99fd5实现FCS RPC旁路和默认关闭开关；T-10独立，追加S024～026。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-13 补九格及镜像r48同命令三轮、关闭态七入口三轮逐字节对照，并给产品连接发布与worker差异分析；helper CAS按6921ce22db01另单。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-14 从完整-list生成穷尽分片，三包每例count3、隔离环境/端口，完成全门与有效变异，追加原文rc和Git精确坐标后重新交件。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
 
 ## 交接记录
 
@@ -127,3 +127,8 @@
 ## S-R67-CLOSEOUT 交接
 
 2026-11-27 qwen38mvb4；发布SOURCE 147a1cfcde249bba2208d41a3f565f0ab95621ae、结项基 09952ed533324cf8ae290921dfb2151a3a465298。完成：本变更原已勾任务逐条核对并保持原完成层次（与r66清账逐条原文/状态比对零漂移），可取证据见 docs/reviews/r67-closeout-20261127/TABLE.md；本次A运维结项复核 138ced6f77997cd122cb4836915435352f4b51d9 通过（r67现网SafetyHold＋㊿-补195裁定五MANUAL_ACCEPT，非SWITCH_PASS，不构成本变更专项业务验收）。阻塞/未完成：T-08真实桌面/手机复制、重启/迟到矩阵及T-09专属验收缺口沿前次交接，未有新独立闭合。 下一步：组长/业主/独立QA按原缺口另排，未获新增业务验收不改勾、不归档；不执行方案甲第4～7步。
+
+
+## r691b 结项交接（2026-12-01）
+
+coder56solzzc；发布基 acc84f98cf1f871acfc36e48196573d6d8ef9a0f。完成：逐项复核，已勾项所附Git坐标可cat-file读取。阻塞/保留：保留未归档；未完成：T-08,T-09。下一步：由组长或原任务owner落实上列未完成项，取得真实证据后再勾；本次不归档。

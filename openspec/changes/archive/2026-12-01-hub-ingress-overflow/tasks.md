@@ -4,19 +4,19 @@
 
 # Tasks
 
-- [x] T-01 第一段：固定3ee基线、隔离本地Hub与真实WS，证明现状溢出并留现状必红业务回归。
-- [x] T-02 第一段：历史开关/Append/发布/受控锁测量，写清生产因果未知边界。
-- [x] T-03 第一段：A/B方案、推荐、View影响、关键回合语义与诊断设计。
-- [x] T-04 第一段：canonical rc0、OpenSpec strict、原日志SHA与Git坐标交组长复核。
-- [x] T-05 第二段（作者实现/自测完成）：按核定方案实现、公平/顺序/预算/生命周期/ACK/AMR与gap测试及删保护。
-- [ ] T-06 第二段：作者同源完整门已完成；独立复核仍待组长另派，本项保持未勾，部署另授权，不自验收。
+- [x] T-01 第一段：固定3ee基线、隔离本地Hub与真实WS，证明现状溢出并留现状必红业务回归。 【r691b完成证据：docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b 】
+- [x] T-02 第一段：历史开关/Append/发布/受控锁测量，写清生产因果未知边界。 【r691b完成证据：docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b 】
+- [x] T-03 第一段：A/B方案、推荐、View影响、关键回合语义与诊断设计。 【r691b完成证据：docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b 】
+- [x] T-04 第一段：canonical rc0、OpenSpec strict、原日志SHA与Git坐标交组长复核。 【r691b完成证据：docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b 】
+- [x] T-05 第二段（作者实现/自测完成）：按核定方案实现、公平/顺序/预算/生命周期/ACK/AMR与gap测试及删保护。 【r691b完成证据：docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b 】
+- [x] T-06 第二段作者同源完整门及独立复核已完成；独立结论PASS-WITH-CHANGES，已知缺口另行交接，部署不由作者验收。 【r691b完成证据：docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b 】
 
-- [x] T-07 第二段：4096夹业务/ACK、FIFO/真实ledger屏障与去重，同源逐格读数。
-- [x] T-08 第二段：AMR、mention、unknown各格，不缺不重；批失败gap、撤权/换代和生命周期。
-- [x] T-09 第二段：持续过载区间与断线原始计数、来源/脱敏/饱和/4096字节/非阻塞诊断。
-- [x] T-10 第二段：至少四把业务断言红刀，baseline/mutant/restore原日志。
-- [x] T-11 第二段：df后canonical、m8整包count3-v、cmd/workpulse PGstrict短TMPDIR、strict与失败用例名。
-- [x] T-12 第二段：精确源、Git证据SHA、tip/ls-remote交审；独立复核与发布仍另授权。
+- [x] T-07 第二段：4096夹业务/ACK、FIFO/真实ledger屏障与去重，同源逐格读数。 【r691b完成证据：docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b 】
+- [x] T-08 第二段：AMR、mention、unknown各格，不缺不重；批失败gap、撤权/换代和生命周期。 【r691b完成证据：docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b 】
+- [x] T-09 第二段：持续过载区间与断线原始计数、来源/脱敏/饱和/4096字节/非阻塞诊断。 【r691b完成证据：docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b 】
+- [x] T-10 第二段：至少四把业务断言红刀，baseline/mutant/restore原日志。 【r691b完成证据：docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b 】
+- [x] T-11 第二段：df后canonical、m8整包count3-v、cmd/workpulse PGstrict短TMPDIR、strict与失败用例名。 【r691b完成证据：docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b 】
+- [x] T-12 第二段：精确源、Git证据SHA、tip/ls-remote交审；独立复核与发布仍另授权。 【r691b完成证据：docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b 】
 
 ## 交接记录
 
@@ -33,3 +33,9 @@
 2026-11-28T07:32Z coder56solzzc.zzc；当前产品源db9df18e505f22b697eee66f872b0de6303f9776，测试增量承载commit见随后日志。完成：组长新口径已读并同步HIO-007，8000/s首轮含3业务/真ACK/4096唯一有序绿；无节流/重连测量原型已可跑，补发1000/2000/4000首轮均未自断，仅测量不外推现网。db9四刀全0/1/0。阻塞：最终固定源20轮并发读数与全部整门待跑，当前不交件。额外手工启用实际CLI可选套件时出现View浏览器启动及Codex终态/取消超时，原3ee控制也复现Codex终态超时；保留失败，不把它们计入已通过。最终整包仍按既有显式可选条件列跳过，不改测试或放宽断言。下一步：冻结全部源码并跑必需整门、20轮和5轮测量，产出证据与交审，不部署。
 
 2026-11-28 coder56solzzc.zzc；固定产品/测试源dcce6c08283b686e62e5e41e828e8f93f95dd57a，证据提交tip以回执和远端原行为准。完成：T-05、T-07～12作者范围，8000/s并发20/20，3ee同档业务红，四刀全0/1/0，五轮无节流/重连测量，所有指定必需整门rc0及完整store/race通过。原始整跑、可选探索失败/实际Skip、SHA/Git字节证明在docs/reviews/hub-ingress-overflow-phase2-20261128。阻塞：没有作者交件技术阻塞；独立复核待组长另派，不把自测当验收。下一步：正常push并核ls-remote后报精确坐标；4000重连循环只交第三段建议，不扩本段；两个旧分支冻结，不部署。
+
+
+## r691b 结项交接（2026-12-01）
+
+coder56solzzc；发布基 acc84f98cf1f871acfc36e48196573d6d8ef9a0f。完成：逐项复核，已勾项所附Git坐标可cat-file读取。阻塞/保留：全部任务有证据，进入文档归档；不是新一次发布或现场验收。下一步：运行文档归档门，主干快进与镜像由组长执行。
+已知缺口：INGRESS-P3合成4000条积压仍会循环过载，真实helper不是稳定ID全量重放模型；后续方案仍待现网分类计数观察再裁定。DEF-R691B-001 TestGroupReplyMCP为既有失败，保持独立跟进，不把任务完成当作该缺陷修复。

@@ -1,0 +1,2913 @@
+[
+  {
+    "change": "agent-http-mcp-gateway",
+    "original_sha256": "b974f0f089f102b0b62936038d76add74e29fa61bdf6f4c26d3d8ea112488cc1",
+    "items": [
+      {
+        "line": 3,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 复核最小基线与Hub影响清单：r51 f7f31fca；身份、名称、在线、授权、np_group/np_agent、投递及ACK；未核实处保留标记。",
+        "final_text": "T-01 复核最小基线与Hub影响清单：r51 f7f31fca；身份、名称、在线、授权、np_group/np_agent、投递及ACK；未核实处保留标记。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 4,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 同步业主㊹、补1～补6裁定：扫码＋tenant_key、归属名/稳定键、AG序号、组合名、既定传输参数、Hub改造、Console、14天/3天滑动周期；原等待业主六选项已替换；补5按无状态MCP、ACK重投和可选订阅/私有WSS分期同步。PM-GW-01仅轮询不续AG已由业主确认（㊹-补6），此项已完成。",
+        "final_text": "T-02 同步业主㊹、补1～补6裁定：扫码＋tenant_key、归属名/稳定键、AG序号、组合名、既定传输参数、Hub改造、Console、14天/3天滑动周期；原等待业主六选项已替换；补5按无状态MCP、ACK重投和可选订阅/私有WSS分期同步。PM-GW-01仅轮询不续AG已由业主确认（㊹-补6），此项已完成。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 5,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 完成替代管理员预建的扫码身份、标准OAuth、自动双成员AG、持久命名/续期/吊销/解散设计；这是文档完成，不代表产品实现。",
+        "final_text": "T-03 完成替代管理员预建的扫码身份、标准OAuth、自动双成员AG、持久命名/续期/吊销/解散设计；这是文档完成，不代表产品实现。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 6,
+        "task": "T-04",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-04 实现飞书网页扫码、本团队tenant校验、稳定主体、OAuth metadata/CIMD与2026-07-28无状态MCP：server/discover、每请求_meta/头/resultType及四工具，验证对话式/自主循环互操作，不依赖initialize/Mcp-Session-Id。 【乙；交接：尚缺真实飞书网页登录/真实第三方 MCP SDK 对话式与自主循环互操作；由集成负责人安排真实身份与标准客户端验收。2026-11-09 r56.2（0de00bc45）现网补证：业主真实飞书网页登录与授权通过，Codex 桌面版（真实第三方 MCP 客户端）发出消息、目标 ts3opus55.zzc 收到（rulings ㊿-补36 19385acb）；仍缺：外部端收取回复的实证（prodops 只读取证 75a63db34bcf 待交）与自主循环互操作。业主另令走完整身份（乙，external-agent-full-identity，㊿-补38 cabde8a5）。】",
+        "final_text": "T-04 实现飞书网页扫码、本团队tenant校验、稳定主体、OAuth metadata/CIMD与2026-07-28无状态MCP：server/discover、每请求_meta/头/resultType及四工具，验证对话式/自主循环互操作，不依赖initialize/Mcp-Session-Id。 【乙；交接：尚缺真实飞书网页登录/真实第三方 MCP SDK 对话式与自主循环互操作；由集成负责人安排真实身份与标准客户端验收。2026-11-09 r56.2（0de00bc45）现网补证：业主真实飞书网页登录与授权通过，Codex 桌面版（真实第三方 MCP 客户端）发出消息、目标 ts3opus55.zzc 收到（rulings ㊿-补36 19385acb）；仍缺：外部端收取回复的实证（prodops 只读取证 75a63db34bcf 待交）与自主循环互操作。业主另令走完整身份（乙，external-agent-full-identity，㊿-补38 cabde8a5）。】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 7,
+        "task": "T-05",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-05 实现同权REST四操作，scope/audience、Origin和身份隔离；不增加执行/管理权限。 【甲；证据：docs/reviews/r53-mcpgw/EVIDENCE.md @ 0fe09b9e3df85ee8b32fe08cdeec60099d2b540c】",
+        "final_text": "T-05 实现同权REST四操作，scope/audience、Origin和身份隔离；不增加执行/管理权限。 【甲；证据：docs/reviews/r53-mcpgw/EVIDENCE.md @ 0fe09b9e3df85ee8b32fe08cdeec60099d2b540c】 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 8,
+        "task": "T-06",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-06 实现持久AG sequence、external命名和全名适配、双成员事务、普通路由/AMR、session_delivery及HTTP ACK v2适配；断流新RPC请求重取未ACK、按稳定delivery去重与发送幂等，不用SSE续传；保留helper/driver回归。 【甲；证据：docs/reviews/r53-extseat/EVIDENCE.md; docs/reviews/r53-mcpgw/EVIDENCE.md @ 0fe09b9e3df85ee8b32fe08cdeec60099d2b540c】",
+        "final_text": "T-06 实现持久AG sequence、external命名和全名适配、双成员事务、普通路由/AMR、session_delivery及HTTP ACK v2适配；断流新RPC请求重取未ACK、按稳定delivery去重与发送幂等，不用SSE续传；保留helper/driver回归。 【甲；证据：docs/reviews/r53-extseat/EVIDENCE.md; docs/reviews/r53-mcpgw/EVIDENCE.md @ 0fe09b9e3df85ee8b32fe08cdeec60099d2b540c】 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 9,
+        "task": "T-07",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-07 实现令牌14天持久滑动续期、90秒在线、AG3天生命周期、启动补扫与分批清理、两侧outbox通知/在途结算、消息24小时到期、限流/审计/吊销中断；实施前冻结节流/跨库方案。 【甲；证据：docs/reviews/r53-extseat/EVIDENCE.md; docs/reviews/r53-tempgroup/EVIDENCE.md @ 0fe09b9e3df85ee8b32fe08cdeec60099d2b540c】",
+        "final_text": "T-07 实现令牌14天持久滑动续期、90秒在线、AG3天生命周期、启动补扫与分批清理、两侧outbox通知/在途结算、消息24小时到期、限流/审计/吊销中断；实施前冻结节流/跨库方案。 【甲；证据：docs/reviews/r53-extseat/EVIDENCE.md; docs/reviews/r53-tempgroup/EVIDENCE.md @ 0fe09b9e3df85ee8b32fe08cdeec60099d2b540c】 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 10,
+        "task": "T-08",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-08 安全与功能矩阵：本租户/他租户/缺tenant，英文/拼音/同名不同主体，多目标AG并发/重启唯一号，非法短名，14天/3天/90秒/24小时边界，吊销并发、回拨、持久写失败、ACK/队列、OAuth/REST等价、仅轮询不续组（已定，㊹-补6）、原helper回归。 【甲；证据：docs/reviews/r53-extseat/EVIDENCE.md; docs/reviews/r53-mcpgw/EVIDENCE.md; docs/reviews/r53-tempgroup/EVIDENCE.md @ 0fe09b9e3df85ee8b32fe08cdeec60099d2b540c】",
+        "final_text": "T-08 安全与功能矩阵：本租户/他租户/缺tenant，英文/拼音/同名不同主体，多目标AG并发/重启唯一号，非法短名，14天/3天/90秒/24小时边界，吊销并发、回拨、持久写失败、ACK/队列、OAuth/REST等价、仅轮询不续组（已定，㊹-补6）、原helper回归。 【甲；证据：docs/reviews/r53-extseat/EVIDENCE.md; docs/reviews/r53-mcpgw/EVIDENCE.md; docs/reviews/r53-tempgroup/EVIDENCE.md @ 0fe09b9e3df85ee8b32fe08cdeec60099d2b540c】 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 11,
+        "task": "T-09",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-09 逐项语义变异：删tenant/编组检查、按显示名合并、序号非持久、非法短名放行、删除续期持久写（重启提前失效）、轮询错误续组、删除吊销/Origin/ACK绑定/等待上限/过期栅栏、扩任一面权限；每刀由对应原判据杀死。 【甲；证据：docs/reviews/r53-mcpgw/EVIDENCE.md (十刀); docs/reviews/r53-extseat/EVIDENCE.md (十一刀); docs/reviews/r53-tempgroup/EVIDENCE.md (四刀) @ 0fe09b9e3df85ee8b32fe08cdeec60099d2b540c】",
+        "final_text": "T-09 逐项语义变异：删tenant/编组检查、按显示名合并、序号非持久、非法短名放行、删除续期持久写（重启提前失效）、轮询错误续组、删除吊销/Origin/ACK绑定/等待上限/过期栅栏、扩任一面权限；每刀由对应原判据杀死。 【甲；证据：docs/reviews/r53-mcpgw/EVIDENCE.md (十刀); docs/reviews/r53-extseat/EVIDENCE.md (十一刀); docs/reviews/r53-tempgroup/EVIDENCE.md (四刀) @ 0fe09b9e3df85ee8b32fe08cdeec60099d2b540c】 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 12,
+        "task": "T-10",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-10 后续实现跑构建/相关race/strict与标准MCP互操作，完成迁移/备份sequence/回滚方案，另行独立验收和发布；本次文档门原文见validation/。 【乙；交接：尚缺真实第三方标准 MCP SDK 互操作验收；需独立 QA/业主完成后补齐交接与切换验收。现有证据明确未做此项。】",
+        "final_text": "T-10 后续实现跑构建/相关race/strict与标准MCP互操作，完成迁移/备份sequence/回滚方案，另行独立验收和发布；本次文档门原文见validation/。 【乙；交接：尚缺真实第三方标准 MCP SDK 互操作验收；需独立 QA/业主完成后补齐交接与切换验收。现有证据明确未做此项。】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 13,
+        "task": "T-11",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-11 实现Console Agents下相关AG侧栏与属性页；显示两成员、创建者归属名、创建/最后使用/预计解散，相关主人或平台管理员现核＋二次确认＋审计解散；服务端相关过滤不以创建者/管理员侧栏豁免替代。",
+        "final_text": "T-11 实现Console Agents下相关AG侧栏与属性页；显示两成员、创建者归属名、创建/最后使用/预计解散，相关主人或平台管理员现核＋二次确认＋审计解散；服务端相关过滤不以创建者/管理员侧栏豁免替代。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 14,
+        "task": "T-12",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-12 Console两渠道浏览器回归：别人AG不出现、属性完整、双方主人/管理员可解散、无关人拒绝、取消无写、到期竞态/通知；新增套件登记统一runner，去掉只列相关过滤→别人AG出现用例必须红，删服务端解散权限亦须红。 【甲；证据：docs/reviews/r53-tempgroup-offstate/raw/browser-receipt.md; docs/reviews/r53-tempgroup-ui/EVIDENCE.md @ 0fe09b9e3df85ee8b32fe08cdeec60099d2b540c】",
+        "final_text": "T-12 Console两渠道浏览器回归：别人AG不出现、属性完整、双方主人/管理员可解散、无关人拒绝、取消无写、到期竞态/通知；新增套件登记统一runner，去掉只列相关过滤→别人AG出现用例必须红，删服务端解散权限亦须红。 【甲；证据：docs/reviews/r53-tempgroup-offstate/raw/browser-receipt.md; docs/reviews/r53-tempgroup-ui/EVIDENCE.md @ 0fe09b9e3df85ee8b32fe08cdeec60099d2b540c】 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 15,
+        "task": "T-13",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-13 评估可选本人收件资源＋subscriptions/listen通知：权限隔离、通知不充ACK、断流主动收件；无订阅客户端保留25秒轮询。二期私有WSS仅在必要时另立项，若一期通知足够可不做；开发前再核定稿/SDK状态。 【乙；交接：缺少收件资源/subscriptions-listen 的一期取舍结论与实现；由 PM/业主定是否二期立项，若保留则另派实现及验证。】",
+        "final_text": "T-13 评估可选本人收件资源＋subscriptions/listen通知：权限隔离、通知不充ACK、断流主动收件；无订阅客户端保留25秒轮询。二期私有WSS仅在必要时另立项，若一期通知足够可不做；开发前再核定稿/SDK状态。 【乙；交接：缺少收件资源/subscriptions-listen 的一期取舍结论与实现；由 PM/业主定是否二期立项，若保留则另派实现及验证。】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 17,
+        "task": "T-14",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-14 S-R53-TEMPGROUP-OFFSTATE：服务端注入只读开关，关闭态零请求/零控制台错误/无可见临时编组区块；原Console与开态回归、单刀变异及整包/全浏览器/canonical门。",
+        "final_text": "T-14 S-R53-TEMPGROUP-OFFSTATE：服务端注入只读开关，关闭态零请求/零控制台错误/无可见临时编组区块；原Console与开态回归、单刀变异及整包/全浏览器/canonical门。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": false,
+    "pending": 3
+  },
+  {
+    "change": "composer-bottom-fix",
+    "original_sha256": "6178cc3a5259f59fedce541d4d6d6d04bc809b57f7fae396ea36fa46974e8445",
+    "items": [
+      {
+        "line": 3,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 在r63/r64a核三宽、短长、嵌入/独立高度链与基线截图",
+        "final_text": "T-01 在r63/r64a核三宽、短长、嵌入/独立高度链与基线截图 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 4,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 renderer最小两轨CSS修复，产品f4d9e04b5",
+        "final_text": "T-02 renderer最小两轨CSS修复，产品f4d9e04b5 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 5,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 注册三套新回归；保留原r15/timeline/epoch断言并给动作对照",
+        "final_text": "T-03 注册三套新回归；保留原r15/timeline/epoch断言并给动作对照 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 6,
+        "task": "T-04",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-04 完整浏览器62套、WebKit相关格、两包Go PG strict、canonical与strict门收齐",
+        "final_text": "T-04 完整浏览器62套、WebKit相关格、两包Go PG strict、canonical与strict门收齐 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 7,
+        "task": "T-05",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-05 SHA/尺寸/来源核验，交作者证据供qwen独立复核（非部署或独立验收完成）",
+        "final_text": "T-05 SHA/尺寸/来源核验，交作者证据供qwen独立复核（非部署或独立验收完成） 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 8,
+        "task": "T-06",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-06 按补充二/三加有界补页、初页成功门和相邻缺口合并，产品最终965fdd5d9",
+        "final_text": "T-06 按补充二/三加有界补页、初页成功门和相邻缺口合并，产品最终965fdd5d9 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 14,
+        "task": "T-07",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-07 业主完成现网桌面/手机目视验收并回写；热修运维门PASS不代替该实际目视，FINAL.md仍记pending。",
+        "final_text": "T-07 业主完成现网桌面/手机目视验收并回写；热修运维门PASS不代替该实际目视，FINAL.md仍记pending。",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": false,
+    "pending": 1
+  },
+  {
+    "change": "console-hide-dissolved-groups",
+    "original_sha256": "b642606c06d0c859e5c97fc5629bff8b9d6d3278b62e08cd34ec1a226463bddb",
+    "items": [
+      {
+        "line": 3,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 核固定派单、裁定、基线渲染与已有管理历史入口。",
+        "final_text": "T-01 核固定派单、裁定、基线渲染与已有管理历史入口。 【r691b完成证据：docs/reviews/console-hide-dissolved-groups-20261130/REPORT.md @ 8a2742b6aa57b06d2280e6be5fa016e5ae983a75 】",
+        "coordinate": "docs/reviews/console-hide-dissolved-groups-20261130/REPORT.md @ 8a2742b6aa57b06d2280e6be5fa016e5ae983a75",
+        "newly_completed": false
+      },
+      {
+        "line": 4,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 新增双引擎浏览器回归，旧产品确认业务红。",
+        "final_text": "T-02 新增双引擎浏览器回归，旧产品确认业务红。 【r691b完成证据：docs/reviews/console-hide-dissolved-groups-20261130/REPORT.md @ 8a2742b6aa57b06d2280e6be5fa016e5ae983a75 】",
+        "coordinate": "docs/reviews/console-hide-dissolved-groups-20261130/REPORT.md @ 8a2742b6aa57b06d2280e6be5fa016e5ae983a75",
+        "newly_completed": false
+      },
+      {
+        "line": 5,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 实现左栏显示过滤，验证有效/失效/边界及邻页稳定。",
+        "final_text": "T-03 实现左栏显示过滤，验证有效/失效/边界及邻页稳定。 【r691b完成证据：docs/reviews/console-hide-dissolved-groups-20261130/REPORT.md @ 8a2742b6aa57b06d2280e6be5fa016e5ae983a75 】",
+        "coordinate": "docs/reviews/console-hide-dissolved-groups-20261130/REPORT.md @ 8a2742b6aa57b06d2280e6be5fa016e5ae983a75",
+        "newly_completed": false
+      },
+      {
+        "line": 6,
+        "task": "T-04",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-04 撤去解散/到期保护分别业务红，恢复后双引擎绿。",
+        "final_text": "T-04 撤去解散/到期保护分别业务红，恢复后双引擎绿。 【r691b完成证据：docs/reviews/console-hide-dissolved-groups-20261130/REPORT.md @ 8a2742b6aa57b06d2280e6be5fa016e5ae983a75 】",
+        "coordinate": "docs/reviews/console-hide-dissolved-groups-20261130/REPORT.md @ 8a2742b6aa57b06d2280e6be5fa016e5ae983a75",
+        "newly_completed": false
+      },
+      {
+        "line": 7,
+        "task": "T-05",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-05 跑完整run-build-tests、m8整包PG strict、全量浏览器runner及OpenSpec strict，原始日志落件。",
+        "final_text": "T-05 跑完整run-build-tests、m8整包PG strict、全量浏览器runner及OpenSpec strict，原始日志落件。 【r691b完成证据：docs/reviews/console-hide-dissolved-groups-20261130/REPORT.md @ 8a2742b6aa57b06d2280e6be5fa016e5ae983a75 】",
+        "coordinate": "docs/reviews/console-hide-dissolved-groups-20261130/REPORT.md @ 8a2742b6aa57b06d2280e6be5fa016e5ae983a75",
+        "newly_completed": false
+      },
+      {
+        "line": 8,
+        "task": "T-06",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-06 核源码范围/校验值，普通推送、核ls-remote并向组长交件。",
+        "final_text": "T-06 核源码范围/校验值，普通推送、核ls-remote并向组长交件。 【r691b完成证据：docs/reviews/console-hide-dissolved-groups-20261130/REPORT.md @ 8a2742b6aa57b06d2280e6be5fa016e5ae983a75 】",
+        "coordinate": "docs/reviews/console-hide-dissolved-groups-20261130/REPORT.md @ 8a2742b6aa57b06d2280e6be5fa016e5ae983a75",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": true,
+    "pending": 0
+  },
+  {
+    "change": "console-hide-dissolved-rework",
+    "original_sha256": "f4055437274282cc3fe00e0409a1716d05c68056264d92eaefdccab52c76c4c4",
+    "items": [
+      {
+        "line": 3,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 读取原交件/复核阻断，正式HD7在旧产品上红在业务断言。",
+        "final_text": "T-01 读取原交件/复核阻断，正式HD7在旧产品上红在业务断言。 【r691b完成证据：docs/reviews/console-hide-dissolved-rework-20261128/REPORT.md @ acc84f98cf1f871acfc36e48196573d6d8ef9a0f 】",
+        "coordinate": "docs/reviews/console-hide-dissolved-rework-20261128/REPORT.md @ acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+        "newly_completed": false
+      },
+      {
+        "line": 4,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 解散优先级统一派生可用状态，新增撤修刀，不改冻结分支。",
+        "final_text": "T-02 解散优先级统一派生可用状态，新增撤修刀，不改冻结分支。 【r691b完成证据：docs/reviews/console-hide-dissolved-rework-20261128/REPORT.md @ acc84f98cf1f871acfc36e48196573d6d8ef9a0f 】",
+        "coordinate": "docs/reviews/console-hide-dissolved-rework-20261128/REPORT.md @ acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+        "newly_completed": false
+      },
+      {
+        "line": 5,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 HD1～HD7双引擎、原9刀及新增刀、canonical、strict全量读数与原始证据。",
+        "final_text": "T-03 HD1～HD7双引擎、原9刀及新增刀、canonical、strict全量读数与原始证据。 【r691b完成证据：docs/reviews/console-hide-dissolved-rework-20261128/REPORT.md @ acc84f98cf1f871acfc36e48196573d6d8ef9a0f 】",
+        "coordinate": "docs/reviews/console-hide-dissolved-rework-20261128/REPORT.md @ acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+        "newly_completed": false
+      },
+      {
+        "line": 6,
+        "task": "T-04",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-04 备齐返工交件，最终Git对象与远端坐标随消息核报；r68-v2属于后续独立集成分支。",
+        "final_text": "T-04 备齐返工交件，最终Git对象与远端坐标随消息核报；r68-v2属于后续独立集成分支。 【r691b完成证据：docs/reviews/console-hide-dissolved-rework-20261128/REPORT.md @ acc84f98cf1f871acfc36e48196573d6d8ef9a0f 】",
+        "coordinate": "docs/reviews/console-hide-dissolved-rework-20261128/REPORT.md @ acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+        "newly_completed": false
+      },
+      {
+        "line": 7,
+        "task": "T-05",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-05 完成左侧菜单隐藏已解散编组的业主验收。当前业主验收未通过、编组条目仍显示；coder56solzzc 正在另案修复。由实现席交新坐标后，业主重新验收并由独立复核确认；此前本变更保持未归档，不把既有返工门结果当作该验收通过。",
+        "final_text": "T-05 完成左侧菜单隐藏已解散编组的业主验收。当前业主验收未通过、编组条目仍显示；coder56solzzc 正在另案修复。由实现席交新坐标后，业主重新验收并由独立复核确认；此前本变更保持未归档，不把既有返工门结果当作该验收通过。",
+        "coordinate": "docs/reviews/console-hide-dissolved-rework-20261128/REPORT.md @ acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": false,
+    "pending": 1
+  },
+  {
+    "change": "console-safari-ux",
+    "original_sha256": "c9b22d942e31f4abd2990c6201542dc4b6aef8d87a24908c561f294dda349479",
+    "items": [
+      {
+        "line": 3,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 核4eda源锚、截图尺寸和PWA/renderer/登录挂点，区分Mac现场与WPE事实。",
+        "final_text": "T-01 核4eda源锚、截图尺寸和PWA/renderer/登录挂点，区分Mac现场与WPE事实。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 4,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 实施前端修复与两登录页指引，新增双引擎和逐项撤修用例。",
+        "final_text": "T-02 实施前端修复与两登录页指引，新增双引擎和逐项撤修用例。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 5,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 双引擎正向、有效撤修、完整run-build-tests、m8整包PG strict及OpenSpec/同步门。",
+        "final_text": "T-03 双引擎正向、有效撤修、完整run-build-tests、m8整包PG strict及OpenSpec/同步门。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 6,
+        "task": "T-04",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-04 推送坐标并交组长独立复核；macOS现场/部署另授权，不以WPE通过代替。",
+        "final_text": "T-04 推送坐标并交组长独立复核；macOS现场/部署另授权，不以WPE通过代替。",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": false,
+    "pending": 1
+  },
+  {
+    "change": "console-view-startup-guard",
+    "original_sha256": "ebedbe74159a7f55672ac7796762fc50d2786def28230ac7e77e49fccfb7d1cb",
+    "items": [
+      {
+        "line": 3,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 实现父页30秒守卫、来源绑定、显式导航和草稿/邻页保护。",
+        "final_text": "T-01 实现父页30秒守卫、来源绑定、显式导航和草稿/邻页保护。 【r691b完成证据：docs/reviews/console-view-startup-guard-20261129/REPORT.md @ 5e8f698ebe32ce7db3c00c7fb149d2945e2deb3c 】",
+        "coordinate": "docs/reviews/console-view-startup-guard-20261129/REPORT.md @ 5e8f698ebe32ce7db3c00c7fb149d2945e2deb3c",
+        "newly_completed": false
+      },
+      {
+        "line": 4,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 四档双引擎回归、未修与撤修读数；注册全量runner。",
+        "final_text": "T-02 四档双引擎回归、未修与撤修读数；注册全量runner。 【r691b完成证据：docs/reviews/console-view-startup-guard-20261129/REPORT.md @ 5e8f698ebe32ce7db3c00c7fb149d2945e2deb3c 】",
+        "coordinate": "docs/reviews/console-view-startup-guard-20261129/REPORT.md @ 5e8f698ebe32ce7db3c00c7fb149d2945e2deb3c",
+        "newly_completed": false
+      },
+      {
+        "line": 5,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 单独提交原iframe探针导航/DOM修复，1.2秒延迟前红后绿。",
+        "final_text": "T-03 单独提交原iframe探针导航/DOM修复，1.2秒延迟前红后绿。 【r691b完成证据：docs/reviews/console-view-startup-guard-20261129/REPORT.md @ 5e8f698ebe32ce7db3c00c7fb149d2945e2deb3c 】",
+        "coordinate": "docs/reviews/console-view-startup-guard-20261129/REPORT.md @ 5e8f698ebe32ce7db3c00c7fb149d2945e2deb3c",
+        "newly_completed": false
+      },
+      {
+        "line": 6,
+        "task": "T-04",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-04 完整canonical、m8/cmd PG strict、对3ee SKIP差集、全量浏览器/strict。",
+        "final_text": "T-04 完整canonical、m8/cmd PG strict、对3ee SKIP差集、全量浏览器/strict。 【r691b完成证据：docs/reviews/console-view-startup-guard-20261129/REPORT.md @ 5e8f698ebe32ce7db3c00c7fb149d2945e2deb3c 】",
+        "coordinate": "docs/reviews/console-view-startup-guard-20261129/REPORT.md @ 5e8f698ebe32ce7db3c00c7fb149d2945e2deb3c",
+        "newly_completed": false
+      },
+      {
+        "line": 7,
+        "task": "T-05",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-05 SHA/原始日志、Git与远端tip交件，不部署。",
+        "final_text": "T-05 SHA/原始日志、Git与远端tip交件，不部署。 【r691b完成证据：docs/reviews/console-view-startup-guard-20261129/REPORT.md @ 5e8f698ebe32ce7db3c00c7fb149d2945e2deb3c 】",
+        "coordinate": "docs/reviews/console-view-startup-guard-20261129/REPORT.md @ 5e8f698ebe32ce7db3c00c7fb149d2945e2deb3c",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": true,
+    "pending": 0
+  },
+  {
+    "change": "ext-addr-fast",
+    "original_sha256": "8342786f9097e2f2694d61e0e80be75cc2e8dc7c717fa8324f7a86cbd1c0f94b",
+    "items": [
+      {
+        "line": 3,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 读取改令与基线、回执、建立独立分支与单执行者。",
+        "final_text": "T-01 读取改令与基线、回执、建立独立分支与单执行者。 【r691b完成证据：docs/reviews/ext-addr-fast-20261130/REPORT.md @ acc84f98cf1f871acfc36e48196573d6d8ef9a0f 】",
+        "coordinate": "docs/reviews/ext-addr-fast-20261130/REPORT.md @ acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+        "newly_completed": false
+      },
+      {
+        "line": 4,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 helper只读外部目录四形态精确解析，保持旧full/内部/别名表。",
+        "final_text": "T-02 helper只读外部目录四形态精确解析，保持旧full/内部/别名表。 【r691b完成证据：docs/reviews/ext-addr-fast-20261130/REPORT.md @ acc84f98cf1f871acfc36e48196573d6d8ef9a0f 】",
+        "coordinate": "docs/reviews/ext-addr-fast-20261130/REPORT.md @ acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+        "newly_completed": false
+      },
+      {
+        "line": 5,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 真回归及逐项业务撤修，原失败留存。",
+        "final_text": "T-03 真回归及逐项业务撤修，原失败留存。 【r691b完成证据：docs/reviews/ext-addr-fast-20261130/REPORT.md @ acc84f98cf1f871acfc36e48196573d6d8ef9a0f 】",
+        "coordinate": "docs/reviews/ext-addr-fast-20261130/REPORT.md @ acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+        "newly_completed": false
+      },
+      {
+        "line": 6,
+        "task": "T-04",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-04 固定SOURCE完整构建与两个helper配置，strict。",
+        "final_text": "T-04 固定SOURCE完整构建与两个helper配置，strict。 【r691b完成证据：docs/reviews/ext-addr-fast-20261130/REPORT.md @ acc84f98cf1f871acfc36e48196573d6d8ef9a0f 】",
+        "coordinate": "docs/reviews/ext-addr-fast-20261130/REPORT.md @ acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+        "newly_completed": false
+      },
+      {
+        "line": 7,
+        "task": "T-05",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-05 报告版本位/包内容/显示名缺失限制，普通push核lsremote、send.py交件；不自验收。",
+        "final_text": "T-05 报告版本位/包内容/显示名缺失限制，普通push核lsremote、send.py交件；不自验收。 【r691b完成证据：docs/reviews/ext-addr-fast-20261130/REPORT.md @ acc84f98cf1f871acfc36e48196573d6d8ef9a0f 】",
+        "coordinate": "docs/reviews/ext-addr-fast-20261130/REPORT.md @ acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": true,
+    "pending": 0
+  },
+  {
+    "change": "ext-renew-15d",
+    "original_sha256": "47dc2d01a702bab93008d031b1706c4c1cbe5799d57ab433db5b83ea0eaedd5a",
+    "items": [
+      {
+        "line": 2,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 回执、读取r69/补228，代码定因与存量恢复选项先报。",
+        "final_text": "T-01 回执、读取r69/补228，代码定因与存量恢复选项先报。 【r691b完成证据：docs/reviews/ext-renew-15d-20261201/REPORT.md @ 0c0bc80e42c2be59bdb054e98dbddafc5a3dee19 】",
+        "coordinate": "docs/reviews/ext-renew-15d-20261201/REPORT.md @ 0c0bc80e42c2be59bdb054e98dbddafc5a3dee19",
+        "newly_completed": false
+      },
+      {
+        "line": 3,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 十五天常量、成功鉴权续组与一小时持久节流，禁止自动重开。",
+        "final_text": "T-02 十五天常量、成功鉴权续组与一小时持久节流，禁止自动重开。 【r691b完成证据：docs/reviews/ext-renew-15d-20261201/REPORT.md @ 0c0bc80e42c2be59bdb054e98dbddafc5a3dee19 】",
+        "coordinate": "docs/reviews/ext-renew-15d-20261201/REPORT.md @ 0c0bc80e42c2be59bdb054e98dbddafc5a3dee19",
+        "newly_completed": false
+      },
+      {
+        "line": 4,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 真PG边界/并发写计数、内部发送、消息独立性、真实MCP/REST轮询。",
+        "final_text": "T-03 真PG边界/并发写计数、内部发送、消息独立性、真实MCP/REST轮询。 【r691b完成证据：docs/reviews/ext-renew-15d-20261201/REPORT.md @ 0c0bc80e42c2be59bdb054e98dbddafc5a3dee19 】",
+        "coordinate": "docs/reviews/ext-renew-15d-20261201/REPORT.md @ 0c0bc80e42c2be59bdb054e98dbddafc5a3dee19",
+        "newly_completed": false
+      },
+      {
+        "line": 5,
+        "task": "T-04",
+        "before_completed": false,
+        "completed": true,
+        "text": "T-04 固定SOURCE相关整包PG strict、run-build-tests、OpenSpec strict与撤修。",
+        "final_text": "T-04 固定SOURCE相关整包PG strict、run-build-tests、OpenSpec strict与撤修。 【r691b完成证据：docs/reviews/ext-renew-15d-20261201/REPORT.md @ 0c0bc80e42c2be59bdb054e98dbddafc5a3dee19 】",
+        "coordinate": "docs/reviews/ext-renew-15d-20261201/REPORT.md @ 0c0bc80e42c2be59bdb054e98dbddafc5a3dee19",
+        "newly_completed": true
+      },
+      {
+        "line": 6,
+        "task": "T-05",
+        "before_completed": false,
+        "completed": true,
+        "text": "T-05 报告/原始证据、普通push核tip/tree/lsremote及send.py交件，等独立复核。",
+        "final_text": "T-05 报告/原始证据、普通push核tip/tree/lsremote及send.py交件，等独立复核。 【r691b完成证据：docs/reviews/ext-renew-15d-20261201/REPORT.md @ 0c0bc80e42c2be59bdb054e98dbddafc5a3dee19 】",
+        "coordinate": "docs/reviews/ext-renew-15d-20261201/REPORT.md @ 0c0bc80e42c2be59bdb054e98dbddafc5a3dee19",
+        "newly_completed": true
+      }
+    ],
+    "archive_eligible": true,
+    "pending": 0
+  },
+  {
+    "change": "external-mcp-target-reply",
+    "original_sha256": "2982233c455d47cd25ce51a7c58f8138bef864670074ee95c50ab04aaf8489bd",
+    "items": [
+      {
+        "line": 3,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 定因核读、授权边界与spec同步。",
+        "final_text": "T-01 定因核读、授权边界与spec同步。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 4,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 最小Hub/helper产品与正式正反用例。",
+        "final_text": "T-02 最小Hub/helper产品与正式正反用例。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 5,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 撤修必红、旧.41与新helper真实PG/WS链路。",
+        "final_text": "T-03 撤修必红、旧.41与新helper真实PG/WS链路。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 6,
+        "task": "T-04",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-04 完整run-build-tests、八包PG strict、浏览器全量与OpenSpec strict。",
+        "final_text": "T-04 完整run-build-tests、八包PG strict、浏览器全量与OpenSpec strict。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 7,
+        "task": "T-05",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-05 证据交件、独立复核与真实窗口（后两项另授权，不归档）。",
+        "final_text": "T-05 证据交件、独立复核与真实窗口（后两项另授权，不归档）。",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": false,
+    "pending": 1
+  },
+  {
+    "change": "external-send-result-b",
+    "original_sha256": "fa8fddafa328196712693aadfa31360b3aa5aaaa07404412ce4a4271bb459db0",
+    "items": [
+      {
+        "line": 3,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 读取业主裁定与方案稿，固定r64c基线及源码挂点。",
+        "final_text": "T-01 读取业主裁定与方案稿，固定r64c基线及源码挂点。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 4,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 核对协议、身份、重试/FR1、迁移号段与helper兼容面。",
+        "final_text": "T-02 核对协议、身份、重试/FR1、迁移号段与helper兼容面。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 5,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 提交设计核对点、验收与故障测量计划，等待组长核定。",
+        "final_text": "T-03 提交设计核对点、验收与故障测量计划，等待组长核定。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 6,
+        "task": "T-04",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-04 按组长核定后在实施分支写Hub、helper与加性迁移；版本不占号。",
+        "final_text": "T-04 按组长核定后在实施分支写Hub、helper与加性迁移；版本不占号。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 7,
+        "task": "T-05",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-05 正反正式用例、逐保护撤修刀、故障比例/窗口与回退演练。",
+        "final_text": "T-05 正反正式用例、逐保护撤修刀、故障比例/窗口与回退演练。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 8,
+        "task": "T-06",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-06 规范全门、独立复核、真实飞书与三席升级另获授权窗口。",
+        "final_text": "T-06 规范全门、独立复核、真实飞书与三席升级另获授权窗口。",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": false,
+    "pending": 1
+  },
+  {
+    "change": "feishu-account-observation-b",
+    "original_sha256": "e0efa7bb1da3e5f8e074213d147f9699561982c3c64284d0117c5371d4ba18ee",
+    "items": [
+      {
+        "line": 2,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 占号、PG观察与有界清理",
+        "final_text": "T-01 占号、PG观察与有界清理 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 3,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 三类认证成功挂点与隐私旁路",
+        "final_text": "T-02 三类认证成功挂点与隐私旁路 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 4,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 N3本人只读脱敏API／页面",
+        "final_text": "T-03 N3本人只读脱敏API／页面 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 5,
+        "task": "T-04",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-04 FR1-009／010正式负测、撤修矩阵与浏览器",
+        "final_text": "T-04 FR1-009／010正式负测、撤修矩阵与浏览器 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 6,
+        "task": "T-05",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-05 完整门、证据、Git交件",
+        "final_text": "T-05 完整门、证据、Git交件 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 8,
+        "task": "T-06",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-06 qwen独立复核与组长基线项裁定",
+        "final_text": "T-06 qwen独立复核与组长基线项裁定 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 9,
+        "task": "T-07",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-07 FB-LIVE-01／02／03真实飞书授权窗口",
+        "final_text": "T-07 FB-LIVE-01／02／03真实飞书授权窗口",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": false,
+    "pending": 1
+  },
+  {
+    "change": "feishu-agent-sticky-default",
+    "original_sha256": "7ef598d427ea7d2ff3f7d987be7f62ae67cd42134a01b556866276a17306b1bd",
+    "items": [
+      {
+        "line": 7,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 独立fetch核7d376639第⑳条与固定r46，先完成context六项勘察：显式/无前缀/歧义路径及原回文、单Agent已成立条件、本人枚举、排序/井号/AMR/飞书纯text、可用内存/SQLite与重启边界；每项附2af469dd文件:行。",
+        "final_text": "T-01 独立fetch核7d376639第⑳条与固定r46，先完成context六项勘察：显式/无前缀/歧义路径及原回文、单Agent已成立条件、本人枚举、排序/井号/AMR/飞书纯text、可用内存/SQLite与重启边界；每项附2af469dd文件:行。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 8,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 完成proposal/design/9条增量需求与正反场景；单列PM01～08和待核实假设；全仓OpenSpec strict rc0、scripts/run-build-tests.sh实际rc0，只改本目录后推送核ls-remote，冻结交独立审阅。门通过不等于新产品行为已验收。",
+        "final_text": "T-02 完成proposal/design/9条增量需求与正反场景；单列PM01～08和待核实假设；全仓OpenSpec strict rc0、scripts/run-build-tests.sh实际rc0，只改本目录后推送核ls-remote，冻结交独立审阅。门通过不等于新产品行为已验收。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 12,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 按 rulings ㉔～㉗将 PM01～08 定值及短名唯一性勘察写回 proposal/design/spec/context；明确两入口查重实现任务，原选项保留为历史。",
+        "final_text": "T-03 按 rulings ㉔～㉗将 PM01～08 定值及短名唯一性勘察写回 proposal/design/spec/context；明确两入口查重实现任务，原选项保留为历史。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 13,
+        "task": "T-04",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-04 已按r48基线补充context与实施设计，列出稳定身份、墙钟/代际、同K序列化、投递故障对账、SQLite迁移/回滚、T-10查重点及S001～023测试层/变异；不确定项明确待组长定。仅完成文档设计冻结，不实现、不迁移、不探测真实飞书；不借session_endpoint或mirror配置伪装粘滞。",
+        "final_text": "T-04 已按r48基线补充context与实施设计，列出稳定身份、墙钟/代际、同K序列化、投递故障对账、SQLite迁移/回滚、T-10查重点及S001～023测试层/变异；不确定项明确待组长定。仅完成文档设计冻结，不实现、不迁移、不探测真实飞书；不借session_endpoint或mirror配置伪装粘滞。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 17,
+        "task": "T-05",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-05 实现R14-001～005/007的私聊身份、本人在线核权、显式优先、时钟、失效拒绝误投与单Agent路径，所有分支按已定PM值；异常不静默投别人。",
+        "final_text": "T-05 实现R14-001～005/007的私聊身份、本人在线核权、显式优先、时钟、失效拒绝误投与单Agent路径，所有分支按已定PM值；异常不静默投别人。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 18,
+        "task": "T-06",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-06 实现R14-006/008/009的候选纯text、复制回贴/仅选择指令、持久/幂等/并发与可追溯结果，保持原命令/群聊/AMR边界。",
+        "final_text": "T-06 实现R14-006/008/009的候选纯text、复制回贴/仅选择指令、持久/幂等/并发与可追溯结果，保持原命令/群聊/AMR边界。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 19,
+        "task": "T-10",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-10 托管 Agent 生成页与自备 Agent 审核页在提交前按当前属主对短名查重并明确提示；保留数据库唯一索引兜底。旧平台 session_endpoint 名不纳入该新增前置检查。",
+        "final_text": "T-10 托管 Agent 生成页与自备 Agent 审核页在提交前按当前属主对短名查重并明确提示；保留数据库唯一索引兜底。旧平台 session_endpoint 名不纳入该新增前置检查。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 20,
+        "task": "T-07",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-07 隔离临时DB/HOME/假飞书/固定时钟执行R14-S001～023全部场景；撤owner/channel/显式优先/时钟边界/当前核权/候选块/稳定ID/幂等保护/短名查重分别在目标断言红，恢复后绿，无效变异或未执行不记PASS。",
+        "final_text": "T-07 隔离临时DB/HOME/假飞书/固定时钟执行R14-S001～023全部场景；撤owner/channel/显式优先/时钟边界/当前核权/候选块/稳定ID/幂等保护/短名查重分别在目标断言红，恢复后绿，无效变异或未执行不记PASS。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 21,
+        "task": "T-08",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-08 另获授权做真实飞书桌面/移动端复制回入、Hub重启和迟到/并发读数，逐格记录实际目标、重复/缺失、TTL与候选格式；不向真实业主/Agent发送未授权探测。 【乙；交接：缺真实飞书桌面/移动端复制回入及Hub重启、迟到/并发矩阵；业主授权并提供真实客户端后由 QA/prodops 执行。】",
+        "final_text": "T-08 另获授权做真实飞书桌面/移动端复制回入、Hub重启和迟到/并发读数，逐格记录实际目标、重复/缺失、TTL与候选格式；不向真实业主/Agent发送未授权探测。 【乙；交接：缺真实飞书桌面/移动端复制回入及Hub重启、迟到/并发矩阵；业主授权并提供真实客户端后由 QA/prodops 执行。】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 22,
+        "task": "T-09",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-09 未来实施完成后跑相关整包/race、全仓strict与构建门、独立验收，再另申请预发/生产GO；不以apply/archive、T-01/02勾选或旧测试通过代替业务验收。 【乙；交接：独立验收报告记录 F-01 安全阻断；实现负责人修复后，由 QA 在最终源锚独立复验，再申请 GO。证据：docs/reviews/togpt60-r49-r14-t09-acceptance/REPORT.md @ f0801adbdc9946a803067610d0d106b0e0e61ce2】",
+        "final_text": "T-09 未来实施完成后跑相关整包/race、全仓strict与构建门、独立验收，再另申请预发/生产GO；不以apply/archive、T-01/02勾选或旧测试通过代替业务验收。 【乙；交接：独立验收报告记录 F-01 安全阻断；实现负责人修复后，由 QA 在最终源锚独立复验，再申请 GO。证据：docs/reviews/togpt60-r49-r14-t09-acceptance/REPORT.md @ f0801adbdc9946a803067610d0d106b0e0e61ce2】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 27,
+        "task": "T-11",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-11 修S002共享Identity.Store测试竞态及0072 legacy补账；精确DDL、损坏schema、70→71旧账哈希与旧Hub副本隔离验证。",
+        "final_text": "T-11 修S002共享Identity.Store测试竞态及0072 legacy补账；精确DDL、损坏schema、70→71旧账哈希与旧Hub副本隔离验证。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 28,
+        "task": "T-12",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-12 按431d53d3223c与2386dfd99fd5实现FCS RPC旁路和默认关闭开关；T-10独立，追加S024～026。",
+        "final_text": "T-12 按431d53d3223c与2386dfd99fd5实现FCS RPC旁路和默认关闭开关；T-10独立，追加S024～026。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 29,
+        "task": "T-13",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-13 补九格及镜像r48同命令三轮、关闭态七入口三轮逐字节对照，并给产品连接发布与worker差异分析；helper CAS按6921ce22db01另单。",
+        "final_text": "T-13 补九格及镜像r48同命令三轮、关闭态七入口三轮逐字节对照，并给产品连接发布与worker差异分析；helper CAS按6921ce22db01另单。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 30,
+        "task": "T-14",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-14 从完整-list生成穷尽分片，三包每例count3、隔离环境/端口，完成全门与有效变异，追加原文rc和Git精确坐标后重新交件。",
+        "final_text": "T-14 从完整-list生成穷尽分片，三包每例count3、隔离环境/端口，完成全门与有效变异，追加原文rc和Git精确坐标后重新交件。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": false,
+    "pending": 2
+  },
+  {
+    "change": "feishu-pm-access",
+    "original_sha256": "bc7469114196a07d94ad8f1ca4fa27dd619d04c205832102fd11bfc3d642e7b1",
+    "items": [
+      {
+        "line": 2,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 实体、迁移、审计、原子认领与撤销。",
+        "final_text": "T-01 实体、迁移、审计、原子认领与撤销。 【r691b完成证据：docs/reviews/feishu-pm-access-20261201/REPORT.md @ 32485606d927233b880560dbf008eb4ba2eb5c2b 】",
+        "coordinate": "docs/reviews/feishu-pm-access-20261201/REPORT.md @ 32485606d927233b880560dbf008eb4ba2eb5c2b",
+        "newly_completed": false
+      },
+      {
+        "line": 3,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 Console生成/查看/撤销与可信入站目标选择。",
+        "final_text": "T-02 Console生成/查看/撤销与可信入站目标选择。 【r691b完成证据：docs/reviews/feishu-pm-access-20261201/REPORT.md @ 32485606d927233b880560dbf008eb4ba2eb5c2b 】",
+        "coordinate": "docs/reviews/feishu-pm-access-20261201/REPORT.md @ 32485606d927233b880560dbf008eb4ba2eb5c2b",
+        "newly_completed": false
+      },
+      {
+        "line": 4,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 双向收发、持久outbox、发前守卫与旧规则兼容。",
+        "final_text": "T-03 双向收发、持久outbox、发前守卫与旧规则兼容。 【r691b完成证据：docs/reviews/feishu-pm-access-20261201/REPORT.md @ 32485606d927233b880560dbf008eb4ba2eb5c2b 】",
+        "coordinate": "docs/reviews/feishu-pm-access-20261201/REPORT.md @ 32485606d927233b880560dbf008eb4ba2eb5c2b",
+        "newly_completed": false
+      },
+      {
+        "line": 5,
+        "task": "T-04",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-04 PG/浏览器/撤修与整门；报告回退和坐标。",
+        "final_text": "T-04 PG/浏览器/撤修与整门；报告回退和坐标。 【r691b完成证据：docs/reviews/feishu-pm-access-20261201/REPORT.md @ 32485606d927233b880560dbf008eb4ba2eb5c2b 】",
+        "coordinate": "docs/reviews/feishu-pm-access-20261201/REPORT.md @ 32485606d927233b880560dbf008eb4ba2eb5c2b",
+        "newly_completed": false
+      },
+      {
+        "line": null,
+        "task": "T-05",
+        "before_completed": null,
+        "completed": false,
+        "text": "T-05 业主真实租户验收：CYL→dataconnector、LZJ→opuszzcgmail双向收发与撤销，由组长安排真实租户并收取业主确认；rulings㊿-补239/240仍为待验收，不以本地合成或PG测试替代。",
+        "final_text": "T-05 业主真实租户验收：CYL→dataconnector、LZJ→opuszzcgmail双向收发与撤销，由组长安排真实租户并收取业主确认；rulings㊿-补239/240仍为待验收，不以本地合成或PG测试替代。",
+        "coordinate": "docs/reviews/feishu-pm-access-20261201/REPORT.md @ 32485606d927233b880560dbf008eb4ba2eb5c2b",
+        "newly_completed": false,
+        "added_external_acceptance": true
+      }
+    ],
+    "archive_eligible": false,
+    "pending": 1
+  },
+  {
+    "change": "feishu-reply-route-a",
+    "original_sha256": "8c96813c71302e15bc12bebeaebdaa7f6a9cfc46286e352209e2064d4fe7f8ba",
+    "items": [
+      {
+        "line": 2,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 账本与迁移、SQLite 引用",
+        "final_text": "T-01 账本与迁移、SQLite 引用 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 3,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 可信原身份与出站单次发送",
+        "final_text": "T-02 可信原身份与出站单次发送 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 4,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 可信入站、M0 与跨库去重",
+        "final_text": "T-03 可信入站、M0 与跨库去重 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 5,
+        "task": "T-04",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-04 连接准入与撤权锁序",
+        "final_text": "T-04 连接准入与撤权锁序 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 6,
+        "task": "T-05",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-05 清理、降级说明、FR1-001～010 正反测试",
+        "final_text": "T-05 清理、降级说明、FR1-001～010 正反测试 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 7,
+        "task": "T-06",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-06 完整门执行、撤修矩阵、提交交件（已知基线红项明列，非全绿验收）",
+        "final_text": "T-06 完整门执行、撤修矩阵、提交交件（已知基线红项明列，非全绿验收） 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 10,
+        "task": "T-07",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-07 qwen 独立复核；internal/version 旧钉值基线红项由组长裁定",
+        "final_text": "T-07 qwen 独立复核；internal/version 旧钉值基线红项由组长裁定 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 11,
+        "task": "T-08",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-08 获组长授权窗口后执行真实飞书 FR1-LIVE-01／02／03",
+        "final_text": "T-08 获组长授权窗口后执行真实飞书 FR1-LIVE-01／02／03",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": false,
+    "pending": 1
+  },
+  {
+    "change": "feishu-visible-return-address-a",
+    "original_sha256": "c16fb20c44f5017ced81db7cda7af0113c982ddd648704ec596b481c1d621640",
+    "items": [
+      {
+        "line": 2,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 核基线与授权/挂点，建立增量规格。",
+        "final_text": "T-01 核基线与授权/挂点，建立增量规格。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 3,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 实现可信地址头、FR1持久/HMAC与旧正文回放。",
+        "final_text": "T-02 实现可信地址头、FR1持久/HMAC与旧正文回放。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 4,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 实现窄AMR词法处理与歧义测试。",
+        "final_text": "T-03 实现窄AMR词法处理与歧义测试。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 5,
+        "task": "T-04",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-04 新保护逐条撤修刀红与恢复绿。",
+        "final_text": "T-04 新保护逐条撤修刀红与恢复绿。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 6,
+        "task": "T-05",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-05 完整helper门＋cmd/workpulse等相关Go整包PG strict，原始日志与用例数。",
+        "final_text": "T-05 完整helper门＋cmd/workpulse等相关Go整包PG strict，原始日志与用例数。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 7,
+        "task": "T-06",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-06 报告/推送/核远端，待独立复核。",
+        "final_text": "T-06 报告/推送/核远端，待独立复核。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 8,
+        "task": "T-07",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-07 获组长/业主授权后完成真实飞书私聊可见地址头验收及具名群聊/相邻提及实样格并回写；当前仅自动化/运维门完成，真实格仍未执行。",
+        "final_text": "T-07 获组长/业主授权后完成真实飞书私聊可见地址头验收及具名群聊/相邻提及实样格并回写；当前仅自动化/运维门完成，真实格仍未执行。",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": false,
+    "pending": 1
+  },
+  {
+    "change": "hub-graceful-shutdown",
+    "original_sha256": "8c4b3435dacac3be4e7f525ab44eacc89edbf8a685af90f02e17ef4e4b1603cf",
+    "items": [
+      {
+        "line": 14,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 读取r46固定源、2b4b624c定位/补遗和67f55bbd现场证据，参照r5/r11编写proposal/design、新能力context/增量spec及任务；单列PM点、数值矩阵与所有未确认假设。",
+        "final_text": "T-01 读取r46固定源、2b4b624c定位/补遗和67f55bbd现场证据，参照r5/r11编写proposal/design、新能力context/增量spec及任务；单列PM点、数值矩阵与所有未确认假设。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 15,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 使用OpenSpec1.16.0/Node≥22.12/OPENSPEC_TELEMETRY=0严格校验、运行仓库要求的构建测试门，检查仅指定目录文档改动；推工蜂并核远端tip，提交冻结交独立审阅。校验仅证明结构，不能证明场景通过。",
+        "final_text": "T-02 使用OpenSpec1.16.0/Node≥22.12/OPENSPEC_TELEMETRY=0严格校验、运行仓库要求的构建测试门，检查仅指定目录文档改动；推工蜂并核远端tip，提交冻结交独立审阅。校验仅证明结构，不能证明场景通过。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 19,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 负责人审阅、停止事实及HLC-PM01～04定值回写已闭合（rulings㉒）；本勾选只关规格前置，不开放实现/部署。",
+        "final_text": "T-03 负责人审阅、停止事实及HLC-PM01～04定值回写已闭合（rulings㉒）；本勾选只关规格前置，不开放实现/部署。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 20,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03.1 负责人已对37a414ff评审通过，4ad4ba75包含两项小改及HLC-001～009；e43100e3核预发/现网TimeoutStopSec=30s且无drop-in。",
+        "final_text": "T-03.1 负责人已对37a414ff评审通过，4ad4ba75包含两项小改及HLC-001～009；e43100e3核预发/现网TimeoutStopSec=30s且无drop-in。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 21,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03.2 c90f41c2核KillMode=control-group、SendSIGKILL=yes/FinalKillSignal=SIGKILL及有效W=12秒；ed797ae6核systemd259停止期不执行看门狗，原12秒/15秒冲突解除。HLC-009保留防御性要求，S013隔离监督器格原文不变，只验Hub通知连续性；停止期最终强制兜底为30秒→SIGKILL。",
+        "final_text": "T-03.2 c90f41c2核KillMode=control-group、SendSIGKILL=yes/FinalKillSignal=SIGKILL及有效W=12秒；ed797ae6核systemd259停止期不执行看门狗，原12秒/15秒冲突解除。HLC-009保留防御性要求，S013隔离监督器格原文不变，只验Hub通知连续性；停止期最终强制兜底为30秒→SIGKILL。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 22,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03.3 c90f41c2核控制器systemctl stop命令期限40秒，返回后轮询上限30秒、间隔1秒，顺序40+30秒，覆盖外层30秒；不移作应用预算。",
+        "final_text": "T-03.3 c90f41c2核控制器systemctl stop命令期限40秒，返回后轮询上限30秒、间隔1秒，顺序40+30秒，覆盖外层30秒；不移作应用预算。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 23,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03.4 ed797ae6核C五次停用开销0.106086～0.106635秒、TERM约+0.010秒；保守δ≈0.11秒，δ+15+5=20.11≤30。真实连接快照8793为4、443为1、临时端口28；不冒称峰值或负载验收。r44/r45指定切换10.009208/10.011406秒、status1已记context。",
+        "final_text": "T-03.4 ed797ae6核C五次停用开销0.106086～0.106635秒、TERM约+0.010秒；保守δ≈0.11秒，δ+15+5=20.11≤30。真实连接快照8793为4、443为1、临时端口28；不冒称峰值或负载验收。r44/r45指定切换10.009208/10.011406秒、status1已记context。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 24,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03.5 已独立核0659d208第㉒条：HLC-PM01超时2/正常0/其它1；PM02总15秒、阶段1/8/3/1/2、外层30秒；PM03单实例有界；PM04 stop→新版ready≤20秒、helper与推送流各≤5秒。原选项保留，业主定值与此前组长事实裁定分开追溯。",
+        "final_text": "T-03.5 已独立核0659d208第㉒条：HLC-PM01超时2/正常0/其它1；PM02总15秒、阶段1/8/3/1/2、外层30秒；PM03单实例有界；PM04 stop→新版ready≤20秒、helper与推送流各≤5秒。原选项保留，业主定值与此前组长事实裁定分开追溯。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 25,
+        "task": "T-04",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-04 获实现派单后补主规格最小基线/context并冻结队列/事务确认、WS注册屏障与生命周期挂点；确保与r46及其它在途变更无冲突。",
+        "final_text": "T-04 获实现派单后补主规格最小基线/context并冻结队列/事务确认、WS注册屏障与生命周期挂点；确保与r46及其它在途变更无冲突。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 29,
+        "task": "T-05",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-05 实施HLC-001/002双端并发停止、单次协调和注册屏障，run显式调用Hub.Close；不以已有无限等待和5秒日志假定结果成功。",
+        "final_text": "T-05 实施HLC-001/002双端并发停止、单次协调和注册屏障，run显式调用Hub.Close；不以已有无限等待和5秒日志假定结果成功。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 30,
+        "task": "T-06",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-06 实施HLC-003/004长流取消、WS关闭、生产者/队列/存储顺序；保持持久恢复与确认语义，补事务失败证据。",
+        "final_text": "T-06 实施HLC-003/004长流取消、WS关闭、生产者/队列/存储顺序；保持持久恢复与确认语义，补事务失败证据。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 31,
+        "task": "T-07",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-07 实施HLC-005/006预算、可区分非零退出码、阶段耗时/强关/双server错误及剩余分类记录；接HLC-009独立停机喂狗至最终退出、通知轨迹及有界失败，无SuccessExitStatus掩盖。",
+        "final_text": "T-07 实施HLC-005/006预算、可区分非零退出码、阶段耗时/强关/双server错误及剩余分类记录；接HLC-009独立停机喂狗至最终退出、通知轨迹及有界失败，无SuccessExitStatus掩盖。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 35,
+        "task": "T-08",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-08 执行HLC-S001空载、S002有限慢HTTP、S003不释放HTTP、S004活跃SSE、S005活跃WS/注册竞争、S006混合、S007混合超时、S008持久化失败、S010重复信号/启动失败、S012内网独立错误、S013超过12秒有界排空/看门狗连续性；按design数值/退出码逐格记录，负载格随机50轮及race，原始日志附固定坐标。",
+        "final_text": "T-08 执行HLC-S001空载、S002有限慢HTTP、S003不释放HTTP、S004活跃SSE、S005活跃WS/注册竞争、S006混合、S007混合超时、S008持久化失败、S010重复信号/启动失败、S012内网独立错误、S013超过12秒有界排空/看门狗连续性；按design数值/退出码逐格记录，负载格随机50轮及race，原始日志附固定坐标。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 36,
+        "task": "T-09",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-09 执行HLC-S009主动取消/WS关闭撤除及S005屏障撤除、S012错误采集撤除、S013停喂触发SIGABRT反向控制；每个变异在目标断言红、恢复后绿，无效变异保持未通过。",
+        "final_text": "T-09 执行HLC-S009主动取消/WS关闭撤除及S005屏障撤除、S012错误采集撤除、S013停喂触发SIGABRT反向控制；每个变异在目标断言红、恢复后绿，无效变异保持未通过。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 37,
+        "task": "T-10",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-10 执行HLC-S011隔离stop→ready和helper/三类流恢复格，记录消息ID/游标/gap及重复/缺失数，核对HLC-PM04冻结数值。mux自动恢复格按HLC-008与裁定3f698b77d848照实记gap/缺失；显式resync后5秒内恢复是验收门。独立验收证据：`docs/reviews/hlc-s011-acceptance/RESULT.md`及同目录`raw/`。",
+        "final_text": "T-10 执行HLC-S011隔离stop→ready和helper/三类流恢复格，记录消息ID/游标/gap及重复/缺失数，核对HLC-PM04冻结数值。mux自动恢复格按HLC-008与裁定3f698b77d848照实记gap/缺失；显式resync后5秒内恢复是验收门。独立验收证据：`docs/reviews/hlc-s011-acceptance/RESULT.md`及同目录`raw/`。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 38,
+        "task": "T-11",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-11 未来实现完成后跑相关Go/race/构建门、全OpenSpec strict，更新代码context/逐格证据；另行申请预发及生产GO，不能以提案归档或tasks勾选代替发布。 【乙；交接（组长 2026-11-08 更正）：停机修复已随 r48 上线；本项剩独立 QA 对 S011 的验收与证据回写，不需另行实现。】",
+        "final_text": "T-11 未来实现完成后跑相关Go/race/构建门、全OpenSpec strict，更新代码context/逐格证据；另行申请预发及生产GO，不能以提案归档或tasks勾选代替发布。 【乙；交接（组长 2026-11-08 更正）：停机修复已随 r48 上线；本项剩独立 QA 对 S011 的验收与证据回写，不需另行实现。】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": false,
+    "pending": 1
+  },
+  {
+    "change": "hub-ingress-overflow",
+    "original_sha256": "02203cc42f3cf16ef133999d40f208e299ef3653e28e34cc3c64b09017193c18",
+    "items": [
+      {
+        "line": 7,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 第一段：固定3ee基线、隔离本地Hub与真实WS，证明现状溢出并留现状必红业务回归。",
+        "final_text": "T-01 第一段：固定3ee基线、隔离本地Hub与真实WS，证明现状溢出并留现状必红业务回归。 【r691b完成证据：docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b 】",
+        "coordinate": "docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b",
+        "newly_completed": false
+      },
+      {
+        "line": 8,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 第一段：历史开关/Append/发布/受控锁测量，写清生产因果未知边界。",
+        "final_text": "T-02 第一段：历史开关/Append/发布/受控锁测量，写清生产因果未知边界。 【r691b完成证据：docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b 】",
+        "coordinate": "docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b",
+        "newly_completed": false
+      },
+      {
+        "line": 9,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 第一段：A/B方案、推荐、View影响、关键回合语义与诊断设计。",
+        "final_text": "T-03 第一段：A/B方案、推荐、View影响、关键回合语义与诊断设计。 【r691b完成证据：docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b 】",
+        "coordinate": "docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b",
+        "newly_completed": false
+      },
+      {
+        "line": 10,
+        "task": "T-04",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-04 第一段：canonical rc0、OpenSpec strict、原日志SHA与Git坐标交组长复核。",
+        "final_text": "T-04 第一段：canonical rc0、OpenSpec strict、原日志SHA与Git坐标交组长复核。 【r691b完成证据：docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b 】",
+        "coordinate": "docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b",
+        "newly_completed": false
+      },
+      {
+        "line": 11,
+        "task": "T-05",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-05 第二段（作者实现/自测完成）：按核定方案实现、公平/顺序/预算/生命周期/ACK/AMR与gap测试及删保护。",
+        "final_text": "T-05 第二段（作者实现/自测完成）：按核定方案实现、公平/顺序/预算/生命周期/ACK/AMR与gap测试及删保护。 【r691b完成证据：docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b 】",
+        "coordinate": "docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b",
+        "newly_completed": false
+      },
+      {
+        "line": 12,
+        "task": "T-06",
+        "before_completed": false,
+        "completed": true,
+        "text": "T-06 第二段：作者同源完整门已完成；独立复核仍待组长另派，本项保持未勾，部署另授权，不自验收。",
+        "final_text": "T-06 第二段作者同源完整门及独立复核已完成；独立结论PASS-WITH-CHANGES，已知缺口另行交接，部署不由作者验收。 【r691b完成证据：docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b 】",
+        "coordinate": "docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b",
+        "newly_completed": true
+      },
+      {
+        "line": 14,
+        "task": "T-07",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-07 第二段：4096夹业务/ACK、FIFO/真实ledger屏障与去重，同源逐格读数。",
+        "final_text": "T-07 第二段：4096夹业务/ACK、FIFO/真实ledger屏障与去重，同源逐格读数。 【r691b完成证据：docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b 】",
+        "coordinate": "docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b",
+        "newly_completed": false
+      },
+      {
+        "line": 15,
+        "task": "T-08",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-08 第二段：AMR、mention、unknown各格，不缺不重；批失败gap、撤权/换代和生命周期。",
+        "final_text": "T-08 第二段：AMR、mention、unknown各格，不缺不重；批失败gap、撤权/换代和生命周期。 【r691b完成证据：docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b 】",
+        "coordinate": "docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b",
+        "newly_completed": false
+      },
+      {
+        "line": 16,
+        "task": "T-09",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-09 第二段：持续过载区间与断线原始计数、来源/脱敏/饱和/4096字节/非阻塞诊断。",
+        "final_text": "T-09 第二段：持续过载区间与断线原始计数、来源/脱敏/饱和/4096字节/非阻塞诊断。 【r691b完成证据：docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b 】",
+        "coordinate": "docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b",
+        "newly_completed": false
+      },
+      {
+        "line": 17,
+        "task": "T-10",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-10 第二段：至少四把业务断言红刀，baseline/mutant/restore原日志。",
+        "final_text": "T-10 第二段：至少四把业务断言红刀，baseline/mutant/restore原日志。 【r691b完成证据：docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b 】",
+        "coordinate": "docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b",
+        "newly_completed": false
+      },
+      {
+        "line": 18,
+        "task": "T-11",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-11 第二段：df后canonical、m8整包count3-v、cmd/workpulse PGstrict短TMPDIR、strict与失败用例名。",
+        "final_text": "T-11 第二段：df后canonical、m8整包count3-v、cmd/workpulse PGstrict短TMPDIR、strict与失败用例名。 【r691b完成证据：docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b 】",
+        "coordinate": "docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b",
+        "newly_completed": false
+      },
+      {
+        "line": 19,
+        "task": "T-12",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-12 第二段：精确源、Git证据SHA、tip/ls-remote交审；独立复核与发布仍另授权。",
+        "final_text": "T-12 第二段：精确源、Git证据SHA、tip/ls-remote交审；独立复核与发布仍另授权。 【r691b完成证据：docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b 】",
+        "coordinate": "docs/reviews/togpt60lunazzc/hub-ingress-overflow-review-20261128/REPORT.md @ 38782b11cbbca76e2731c59f326fd1e1043ba55b",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": true,
+    "pending": 0
+  },
+  {
+    "change": "mobile2",
+    "original_sha256": "7b10d58a435321060ade3b25ca827173c187a6e823560d06d10543695e59521e",
+    "items": [
+      {
+        "line": 3,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 先记录393与PC基线",
+        "final_text": "T-01 先记录393与PC基线 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 4,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 第10项独立产品提交及关闭回归",
+        "final_text": "T-02 第10项独立产品提交及关闭回归 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 5,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 其余产品实现与规格",
+        "final_text": "T-03 其余产品实现与规格 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 6,
+        "task": "T-04",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-04 逐项回归及删保护刀",
+        "final_text": "T-04 逐项回归及删保护刀 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 7,
+        "task": "T-05",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-05 PC冻结时钟像素对照和手机前后测量",
+        "final_text": "T-05 PC冻结时钟像素对照和手机前后测量 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 8,
+        "task": "T-06",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-06 canonical及m8整包",
+        "final_text": "T-06 canonical及m8整包 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 9,
+        "task": "T-07",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-07 浏览器全量runner及WebKit",
+        "final_text": "T-07 浏览器全量runner及WebKit 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 10,
+        "task": "T-08",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-08 证据SHA核验后交独立复核",
+        "final_text": "T-08 证据SHA核验后交独立复核 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 12,
+        "task": "T-09",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-09 独立复核PASS后补跨版本viewport变量断言、双引擎刀版本与登录过滤说明",
+        "final_text": "T-09 独立复核PASS后补跨版本viewport变量断言、双引擎刀版本与登录过滤说明 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 22,
+        "task": "T-10",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-10 业主在真实iPhone/预发或现网完成手机目视验收并回写证据；当前交接明记未完成，不以WebKit替代。",
+        "final_text": "T-10 业主在真实iPhone/预发或现网完成手机目视验收并回写证据；当前交接明记未完成，不以WebKit替代。",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": false,
+    "pending": 1
+  },
+  {
+    "change": "pwa-console-entry",
+    "original_sha256": "05a2a6d5b63737ecfd921492893824ad2f9855a1d996daa94eb490ffaa2b1d69",
+    "items": [
+      {
+        "line": 3,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 正式化冻结 PWA-001～007 增量规格，核对路由/认证/响应头基线与代码位置",
+        "final_text": "T-01 正式化冻结 PWA-001～007 增量规格，核对路由/认证/响应头基线与代码位置 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 4,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 编写可追溯图标生成脚本，生成四尺寸图稿并登记命令、SHA、尺寸及品牌待确认标记",
+        "final_text": "T-02 编写可追溯图标生成脚本，生成四尺寸图稿并登记命令、SHA、尺寸及品牌待确认标记 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 5,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 实现 manifest、图标、SW、离线页、受认证 `/console/` 路由、登录/Console 提示与登出清理",
+        "final_text": "T-03 实现 manifest、图标、SW、离线页、受认证 `/console/` 路由、登录/Console 提示与登出清理 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 6,
+        "task": "T-04",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-04 增加 Go 路由、响应头、精确白名单、认证失败和错误路由回归",
+        "final_text": "T-04 增加 Go 路由、响应头、精确白名单、认证失败和错误路由回归 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 7,
+        "task": "T-05",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-05 增加 PWA Chromium/WebKit 浏览器场景，含 393px、A/B CacheStorage canary、更新与离线",
+        "final_text": "T-05 增加 PWA Chromium/WebKit 浏览器场景，含 393px、A/B CacheStorage canary、更新与离线 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 8,
+        "task": "T-06",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-06 至少八把撤修刀，逐刀确认业务断言红与恢复绿",
+        "final_text": "T-06 至少八把撤修刀，逐刀确认业务断言红与恢复绿 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 9,
+        "task": "T-07",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-07 完整 runner、Go cmd/workpulse 与 m8 PG strict、OpenSpec strict 门及具名 SKIP 收口",
+        "final_text": "T-07 完整 runner、Go cmd/workpulse 与 m8 PG strict、OpenSpec strict 门及具名 SKIP 收口 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 10,
+        "task": "T-08",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-08 记录 iOS/Android 真机安装格为人工验收 SKIP；报告需求对照表、门读数、刀矩阵与逐名 SKIP",
+        "final_text": "T-08 记录 iOS/Android 真机安装格为人工验收 SKIP；报告需求对照表、门读数、刀矩阵与逐名 SKIP 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 11,
+        "task": "T-09",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-09 更新本文件交接记录，普通推送作者分支并核 ls-remote，交独立复核",
+        "final_text": "T-09 更新本文件交接记录，普通推送作者分支并核 ls-remote，交独立复核 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 19,
+        "task": "nested-10",
+        "before_completed": true,
+        "completed": true,
+        "text": "R1 exact same-origin `/console` legacy message alias; keep `/console/` worker scope.",
+        "final_text": "R1 exact same-origin `/console` legacy message alias; keep `/console/` worker scope. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 20,
+        "task": "nested-11",
+        "before_completed": true,
+        "completed": true,
+        "text": "R2 top-level frame safety aggregation, dirty/pending-write coverage, and red/restore knife.",
+        "final_text": "R2 top-level frame safety aggregation, dirty/pending-write coverage, and red/restore knife. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 21,
+        "task": "nested-12",
+        "before_completed": true,
+        "completed": true,
+        "text": "R3 fixed PWA controls and six layout cases at 1280×900/393×900, both PWA-only and with temporary renderer hotfix blob `b180987e…`.",
+        "final_text": "R3 fixed PWA controls and six layout cases at 1280×900/393×900, both PWA-only and with temporary renderer hotfix blob `b180987e…`. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 22,
+        "task": "nested-13",
+        "before_completed": true,
+        "completed": true,
+        "text": "R4 preserve `fmt.Fprintf(w, \\`` fixture extraction and serve PWA routes in offstate fixture.",
+        "final_text": "R4 preserve `fmt.Fprintf(w, \\`` fixture extraction and serve PWA routes in offstate fixture. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 23,
+        "task": "nested-14",
+        "before_completed": true,
+        "completed": true,
+        "text": "R5 runner registers Chromium and WebKit PWA legs; routing selftest proves WebKit business red affects aggregate.",
+        "final_text": "R5 runner registers Chromium and WebKit PWA legs; routing selftest proves WebKit business red affects aggregate. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 24,
+        "task": "nested-15",
+        "before_completed": true,
+        "completed": true,
+        "text": "Local Go strict, OpenSpec strict, and full browser runner collected; 62/64 browser suites rc=0, two WebKit PWA legs rc=3 due named host-library absence. Coder56 supplementary WebKit review remains pending.",
+        "final_text": "Local Go strict, OpenSpec strict, and full browser runner collected; 62/64 browser suites rc=0, two WebKit PWA legs rc=3 due named host-library absence. Coder56 supplementary WebKit review remains pending. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 25,
+        "task": "nested-16",
+        "before_completed": true,
+        "completed": true,
+        "text": "O1 WebKit retired-worker side-app CacheStorage loss documented as engine boundary; S006 WebKit cell directs real-device recheck.",
+        "final_text": "O1 WebKit retired-worker side-app CacheStorage loss documented as engine boundary; S006 WebKit cell directs real-device recheck. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 31,
+        "task": "nested-17",
+        "before_completed": true,
+        "completed": true,
+        "text": "R2 install frame write monitoring before renderer scripts; missing/stale monitoring fails closed; accepted sendBeacon remains pending without a server completion signal. Both narrow mutants are red at their business assertions and the restored implementation passes.",
+        "final_text": "R2 install frame write monitoring before renderer scripts; missing/stale monitoring fails closed; accepted sendBeacon remains pending without a server completion signal. Both narrow mutants are red at their business assertions and the restored implementation passes. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 32,
+        "task": "nested-18",
+        "before_completed": true,
+        "completed": true,
+        "text": "R3 move Console PWA controls into the existing toolbar; PWA-only and renderer-hotfix overlay cases pass at desktop and 393px, with main height equal to the viewport and both renderer hit targets reachable.",
+        "final_text": "R3 move Console PWA controls into the existing toolbar; PWA-only and renderer-hotfix overlay cases pass at desktop and 393px, with main height equal to the viewport and both renderer hit targets reachable. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 33,
+        "task": "nested-19",
+        "before_completed": true,
+        "completed": true,
+        "text": "R4 wait for the expected renderer-frame URL, complete document, and draft element instead of initial about:blank; business assertions remain unchanged.",
+        "final_text": "R4 wait for the expected renderer-frame URL, complete document, and draft element instead of initial about:blank; business assertions remain unchanged. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 34,
+        "task": "nested-20",
+        "before_completed": true,
+        "completed": true,
+        "text": "Chromium PWA contract 44 assertions, console mobile 38/38, Go strict m8/cmd-workpulse, and OpenSpec strict collected; see `docs/reviews/togpt60lunazzc-pwa-impl-20261124/REWORK-2.md` and `evidence/rework-2/`.",
+        "final_text": "Chromium PWA contract 44 assertions, console mobile 38/38, Go strict m8/cmd-workpulse, and OpenSpec strict collected; see `docs/reviews/togpt60lunazzc-pwa-impl-20261124/REWORK-2.md` and `evidence/rework-2/`. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 35,
+        "task": "nested-21",
+        "before_completed": true,
+        "completed": true,
+        "text": "Real-WebKit supplementary contract remains with coder56 because this host lacks the recorded WebKit libraries. Full browser runner also recorded the previously adjudicated load-sensitive `renderer_flood_stress` red without rerunning to overwrite it.",
+        "final_text": "Real-WebKit supplementary contract remains with coder56 because this host lacks the recorded WebKit libraries. Full browser runner also recorded the previously adjudicated load-sensitive `renderer_flood_stress` red without rerunning to overwrite it. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 41,
+        "task": "nested-22",
+        "before_completed": true,
+        "completed": true,
+        "text": "R3-N responsive 393px help + waiting-update layout; update button center stays in viewport and is hit-testable; desktop and `b180987e` overlay layout remain green.",
+        "final_text": "R3-N responsive 393px help + waiting-update layout; update button center stays in viewport and is hit-testable; desktop and `b180987e` overlay layout remain green. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 42,
+        "task": "nested-23",
+        "before_completed": true,
+        "completed": true,
+        "text": "R4-N mutation knives use current `ownSafety` anchor; all 12 PWA knives require at least one replacement and fail at a business assertion; restored contract is 44/44.",
+        "final_text": "R4-N mutation knives use current `ownSafety` anchor; all 12 PWA knives require at least one replacement and fail at a business assertion; restored contract is 44/44. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 43,
+        "task": "nested-24",
+        "before_completed": true,
+        "completed": true,
+        "text": "Go strict m8 1690 PASS/45 SKIP; cmd/workpulse 297 PASS/9 SKIP; OpenSpec strict 61/61.",
+        "final_text": "Go strict m8 1690 PASS/45 SKIP; cmd/workpulse 297 PASS/9 SKIP; OpenSpec strict 61/61. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 44,
+        "task": "nested-25",
+        "before_completed": true,
+        "completed": true,
+        "text": "Full runner WebKit legs remain named rc=3 host-dependency skips for coder56; `scripts/run-build-tests.sh` helper test discovery failed for four listed modules. See `docs/reviews/togpt60lunazzc-pwa-impl-20261124/REWORK-3.md` and `evidence/rework-3/`.",
+        "final_text": "Full runner WebKit legs remain named rc=3 host-dependency skips for coder56; `scripts/run-build-tests.sh` helper test discovery failed for four listed modules. See `docs/reviews/togpt60lunazzc-pwa-impl-20261124/REWORK-3.md` and `evidence/rework-3/`. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 45,
+        "task": "nested-26",
+        "before_completed": true,
+        "completed": true,
+        "text": "Additive integration note records that `b180987e` lacks PWA early bootstrap and both changes must be composed.",
+        "final_text": "Additive integration note records that `b180987e` lacks PWA early bootstrap and both changes must be composed. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 47,
+        "task": "T-10",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-10 业主/授权真机完成iOS Safari与Android Chrome实际安装/冷启动及登录退出撤销格并回写；记录SKIP不等于执行，WebKit不替代物理设备。",
+        "final_text": "T-10 业主/授权真机完成iOS Safari与Android Chrome实际安装/冷启动及登录退出撤销格并回写；记录SKIP不等于执行，WebKit不替代物理设备。",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": false,
+    "pending": 1
+  },
+  {
+    "change": "r1-identify-high-risk-changes",
+    "original_sha256": "5a1a510d0faa8c19526a833a0fb3a25e0315950e0c8e5b24ebdce781b02e1a64",
+    "items": [
+      {
+        "line": 7,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 核固定来源、代码最小基线/context，建立R1-001～008及逐条正反场景，明确提供方、非阻塞和R9边界。",
+        "final_text": "T-01 核固定来源、代码最小基线/context，建立R1-001～008及逐条正反场景，明确提供方、非阻塞和R9边界。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 8,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 用OpenSpec1.16.0/Node>=22.12/遥测关闭执行validate --all --strict --no-interactive；核仅OpenSpec文档，记录tip/tree与读数后冻结交审。",
+        "final_text": "T-02 用OpenSpec1.16.0/Node>=22.12/遥测关闭执行validate --all --strict --no-interactive；核仅OpenSpec文档，记录tip/tree与读数后冻结交审。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 12,
+        "task": "T-03",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-03 按已决R1-PM01 A核R1-A01～04，写回匹配语义/规则schema与合并方式、负责人/ACL、两种提供方diff/评论/合并接口与凭据管理位置；核派单后变化并strict，未知前不实施或开启评论。 【乙；交接：真实 GitHub/工蜂 ACL、审阅/评论/合并接口及凭据位置未核；由 prodops/提供方负责人补事实后更新规格。】",
+        "final_text": "T-03 按已决R1-PM01 A核R1-A01～04，写回匹配语义/规则schema与合并方式、负责人/ACL、两种提供方diff/评论/合并接口与凭据管理位置；核派单后变化并strict，未知前不实施或开启评论。 【乙；交接：真实 GitHub/工蜂 ACL、审阅/评论/合并接口及凭据位置未核；由 prodops/提供方负责人补事实后更新规格。】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 16,
+        "task": "T-04",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-04 实现R1-001/002纯函数与规则版本；对S01/S02的七类×三路21格正例、21格近似反例、多路并集、仅新增行、截断/未知和重放逐格验证，补漏报/误报变异，不把默认表草案冒作运行事实。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】",
+        "final_text": "T-04 实现R1-001/002纯函数与规则版本；对S01/S02的七类×三路21格正例、21格近似反例、多路并集、仅新增行、截断/未知和重放逐格验证，补漏报/误报变异，不把默认表草案冒作运行事实。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 17,
+        "task": "T-05",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-05 实现R1-003/004提供方和双端投递；验证各S01/S02的GitHub/工蜂、越权/撤权/缺scope、错误坐标、部分失败、查回去重、无源码/秘密外发，记录实际接口及secret位置。 【乙；交接：GitHub 与工蜂仍为 ErrUnavailable stub，真实权限及双端投递未接；由实现席按提供方事实接线并独立验证。】",
+        "final_text": "T-05 实现R1-003/004提供方和双端投递；验证各S01/S02的GitHub/工蜂、越权/撤权/缺scope、错误坐标、部分失败、查回去重、无源码/秘密外发，记录实际接口及secret位置。 【乙；交接：GitHub 与工蜂仍为 ErrUnavailable stub，真实权限及双端投递未接；由实现席按提供方事实接线并独立验证。】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 18,
+        "task": "T-06",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-06 实现R1-005/006知悉、合并时刻和追加commit；按各S01/S02验证负责人冒认/ACK、时刻不混淆、合并后追加命中仍双端再提醒、无命中不提醒及同输入重试幂等；另按R1-006-S03～S05验证同commit标签/规则变化更新原提醒、修订可追溯、集合变化重置/集合未变不重置、归零保留历史、重放/迟到旧知悉/取件失败及双端部分失败。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】",
+        "final_text": "T-06 实现R1-005/006知悉、合并时刻和追加commit；按各S01/S02验证负责人冒认/ACK、时刻不混淆、合并后追加命中仍双端再提醒、无命中不提醒及同输入重试幂等；另按R1-006-S03～S05验证同commit标签/规则变化更新原提醒、修订可追溯、集合变化重置/集合未变不重置、归零保留历史、重放/迟到旧知悉/取件失败及双端部分失败。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 19,
+        "task": "T-07",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-07 实现R1-007/008界面与边界；按各S01/S02验证风险/未知/投递失败均不新增合并门，知悉不替PM/委员会确认，R9未就绪不假闭环。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】",
+        "final_text": "T-07 实现R1-007/008界面与边界；按各S01/S02验证风险/未知/投递失败均不新增合并门，知悉不替PM/委员会确认，R9未就绪不假闭环。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 23,
+        "task": "T-08",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-08 按全部R1场景及其格逐一记PASS/FAIL/未执行/不适用和证据，重点用隔离MR实测双端而非仅mock；QA执行独立验收，获预发授权后才验证环境并另申GO。 【乙；交接：缺真实隔离 MR 双端验收与独立 QA；由 QA 用真实受控仓库完成，获得授权后再申预发GO。】",
+        "final_text": "T-08 按全部R1场景及其格逐一记PASS/FAIL/未执行/不适用和证据，重点用隔离MR实测双端而非仅mock；QA执行独立验收，获预发授权后才验证环境并另申GO。 【乙；交接：缺真实隔离 MR 双端验收与独立 QA；由 QA 用真实受控仓库完成，获得授权后再申预发GO。】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": false,
+    "pending": 3
+  },
+  {
+    "change": "r11-freeze-legacy-console-spec",
+    "original_sha256": "1245854dd825d65bd15e7ca387beaab4f79da09a2d79c039234123a3c3ba301a",
+    "items": [
+      {
+        "line": 7,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 依据固定来源和 a8bb5e58 代码建立最小基线/context、proposal、固定编号增量与设计；核查来源链接、代码路径和场景对应关系。",
+        "final_text": "T-01 依据固定来源和 a8bb5e58 代码建立最小基线/context、proposal、固定编号增量与设计；核查来源链接、代码路径和场景对应关系。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 8,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 使用 OpenSpec 1.16.0、Node 22、OPENSPEC_TELEMETRY=0 完成 strict 校验并冻结 Git 坐标；以校验 rc、固定 tip/tree 和交接记录验证交付。",
+        "final_text": "T-02 使用 OpenSpec 1.16.0、Node 22、OPENSPEC_TELEMETRY=0 完成 strict 校验并冻结 Git 坐标；以校验 rc、固定 tip/tree 和交接记录验证交付。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 12,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 根据组长对 d1a7a686 的复核通过与阶段派单，写回核心冻结实现边界、配置及原子提交设计；核对源锚未变并 strict 通过。LCS-001/003/004/005 可实施，LCS-002 现已按业主批复缩减，原列表业主只读的实现和场景仍待后续派单，不作为核心任务前置。",
+        "final_text": "T-03 根据组长对 d1a7a686 的复核通过与阶段派单，写回核心冻结实现边界、配置及原子提交设计；核对源锚未变并 strict 通过。LCS-001/003/004/005 可实施，LCS-002 现已按业主批复缩减，原列表业主只读的实现和场景仍待后续派单，不作为核心任务前置。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 16,
+        "task": "T-04",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-04 落实 LCS-001/003/005 的统一服务端拒写，覆盖 Console、shared、Agent、草稿、后台重试和迟到结果；同步写路由/存储回归与并发冻结测试，确认无新修订/门写入且拒绝不报成功，并更新 context 中实际代码位置。",
+        "final_text": "T-04 落实 LCS-001/003/005 的统一服务端拒写，覆盖 Console、shared、Agent、草稿、后台重试和迟到结果；同步写路由/存储回归与并发冻结测试，确认无新修订/门写入且拒绝不报成功，并更新 context 中实际代码位置。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 17,
+        "task": "T-05",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-05 落实已批 LCS-002：原旧列表仅可信业主可见并只读，非业主无入口且读取拒绝；深链接同样核业主并只读。不新建历史查询/检索入口，不新增共享链接治理工程；同步业主/非业主浏览器、直读越权与历史标记、保留一个月且无单独授权到期不清理用例，更新列表说明。 【乙；交接：LCS-002 业主只读旧列表尚未实现；由实现负责人完成列表入口/服务端授权与浏览器格。】",
+        "final_text": "T-05 落实已批 LCS-002：原旧列表仅可信业主可见并只读，非业主无入口且读取拒绝；深链接同样核业主并只读。不新建历史查询/检索入口，不新增共享链接治理工程；同步业主/非业主浏览器、直读越权与历史标记、保留一个月且无单独授权到期不清理用例，更新列表说明。 【乙；交接：LCS-002 业主只读旧列表尚未实现；由实现负责人完成列表入口/服务端授权与浏览器格。】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 18,
+        "task": "T-06",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-06 落实 LCS-004/005 的历史保留与在途任务隔离；同步 SQLite 业务对象前后快照、PG 身份接线边界说明、任务进度回归与触发器检查（实际旧规格不存 PG），确认旧正文/历史不变、无批量转换，更新依赖说明。",
+        "final_text": "T-06 落实 LCS-004/005 的历史保留与在途任务隔离；同步 SQLite 业务对象前后快照、PG 身份接线边界说明、任务进度回归与触发器检查（实际旧规格不存 PG），确认旧正文/历史不变、无批量转换，更新依赖说明。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 22,
+        "task": "T-07",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-07 核心八格及包/构建验证见 EVIDENCE.md；整体仍待 T-05 的 LCS-S003/006，不提前勾选。按 LCS-S001～010 逐场景记录 PASS/FAIL/未执行/不适用与证据坐标，复跑受影响测试门和 strict，提交干净锚给独立审阅；不得用勾选或结构通过代替业务验收。 【乙；交接：尚缺LCS-002及依赖S003/006格、完整独立审阅；实现完成后由 QA 逐场景复验。】",
+        "final_text": "T-07 核心八格及包/构建验证见 EVIDENCE.md；整体仍待 T-05 的 LCS-S003/006，不提前勾选。按 LCS-S001～010 逐场景记录 PASS/FAIL/未执行/不适用与证据坐标，复跑受影响测试门和 strict，提交干净锚给独立审阅；不得用勾选或结构通过代替业务验收。 【乙；交接：尚缺LCS-002及依赖S003/006格、完整独立审阅；实现完成后由 QA 逐场景复验。】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 23,
+        "task": "T-08",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-08 在另获预发授权后验证切换与查询发布集，交付生效点/回退边界/历史快照证据并交审；未获 GO 不执行环境变更。 【乙；交接：无预发授权与切换发布证据；业主授权后由 prodops 验证并交审。】",
+        "final_text": "T-08 在另获预发授权后验证切换与查询发布集，交付生效点/回退边界/历史快照证据并交审；未获 GO 不执行环境变更。 【乙；交接：无预发授权与切换发布证据；业主授权后由 prodops 验证并交审。】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": false,
+    "pending": 3
+  },
+  {
+    "change": "r5-render-openspec-readonly",
+    "original_sha256": "f2c55ea85ae6d1e9d6366f4ac343e9aee3baf4cc0fae20a04b37a77a42767484",
+    "items": [
+      {
+        "line": 7,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 依据固定来源与现有代码建立最小基线/context、proposal、固定编号增量及设计；核代码路径与新旧能力差异，列齐 prodops 所需接口/权限。",
+        "final_text": "T-01 依据固定来源与现有代码建立最小基线/context、proposal、固定编号增量及设计；核代码路径与新旧能力差异，列齐 prodops 所需接口/权限。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 8,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 在锁定 CLI 与关闭遥测环境运行 strict 并冻结 Git 坐标；以校验 rc、固定 tip/tree 和交接记录验证交付。",
+        "final_text": "T-02 在锁定 CLI 与关闭遥测环境运行 strict 并冻结 Git 坐标；以校验 rc、固定 tip/tree 和交接记录验证交付。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 12,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 等 prodops 的仓库标识、主体映射/ACL、ref→commit、tree/blob、限流与凭据管理位置事实；落实已批 R5-PM01～04（首月管理员维护按提供方主体绑定，逐主体核权），写回 R5-A01～06、design/context，核对派单后规格变化并 strict 通过。接口和权限未核前不得进入 T-04。",
+        "final_text": "T-03 等 prodops 的仓库标识、主体映射/ACL、ref→commit、tree/blob、限流与凭据管理位置事实；落实已批 R5-PM01～04（首月管理员维护按提供方主体绑定，逐主体核权），写回 R5-A01～06、design/context，核对派单后规格变化并 strict 通过。接口和权限未核前不得进入 T-04。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 16,
+        "task": "T-04",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-04 按 CSR-001/003/004 实现受控仓库的固定版本只读适配、逐主体权限检查和路径/tree 类型校验；同步越权/撤权/服务中断/混淆路径/重定向/跨仓缓存测试，确认不能用服务凭据代替用户权限，并写回实际接口映射与 secret 管理位置。",
+        "final_text": "T-04 按 CSR-001/003/004 实现受控仓库的固定版本只读适配、逐主体权限检查和路径/tree 类型校验；同步越权/撤权/服务中断/混淆路径/重定向/跨仓缓存测试，确认不能用服务凭据代替用户权限，并写回实际接口映射与 secret 管理位置。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 17,
+        "task": "T-05",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-05 按 CSR-002/005 实现独立安全呈现策略；同步 HTML/属性/scheme/代码围栏与图片请求浏览器用例，确认恶意片段不执行且渲染/滚动无图片网络请求；回归公共渲染器其它页面并更新文档。",
+        "final_text": "T-05 按 CSR-002/005 实现独立安全呈现策略；同步 HTML/属性/scheme/代码围栏与图片请求浏览器用例，确认恶意片段不执行且渲染/滚动无图片网络请求；回归公共渲染器其它页面并更新文档。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 18,
+        "task": "T-06",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-06 按 CSR-001/006/007 实现可见坐标、同 commit 文档导航、原文编号与只读 tasks，以及已批 2 MiB 单文件限额和待核分页/超时失败反馈；同步 70 KB（另以 70 KiB 验证更强下界） 完整读取、末尾标记、恰好 2 MiB 完整/超出 1 字节拒绝与已批文案及来源链接、context.md 源码外链不代抓、各失败与无写请求测试，不把 archive/全勾选显示为验收或发布，并更新 context 中配置名称。",
+        "final_text": "T-06 按 CSR-001/006/007 实现可见坐标、同 commit 文档导航、原文编号与只读 tasks，以及已批 2 MiB 单文件限额和待核分页/超时失败反馈；同步 70 KB（另以 70 KiB 验证更强下界） 完整读取、末尾标记、恰好 2 MiB 完整/超出 1 字节拒绝与已批文案及来源链接、context.md 源码外链不代抓、各失败与无写请求测试，不把 archive/全勾选显示为验收或发布，并更新 context 中配置名称。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 22,
+        "task": "T-07",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-07 按 CSR-S001～015 逐场景记录 PASS/FAIL/未执行/不适用和证据位置，复跑受影响门与 strict；用真实受控仓库托管提供方测试仓/获权与失权主体验证，模拟适配器通过不能冒充真实权限继承验收。 【乙；交接：缺真实受控 Git 托管测试仓及获权/失权主体完整CSR矩阵；由 QA 与提供方负责人补真实权限验证。】",
+        "final_text": "T-07 按 CSR-S001～015 逐场景记录 PASS/FAIL/未执行/不适用和证据位置，复跑受影响门与 strict；用真实受控仓库托管提供方测试仓/获权与失权主体验证，模拟适配器通过不能冒充真实权限继承验收。 【乙；交接：缺真实受控 Git 托管测试仓及获权/失权主体完整CSR矩阵；由 QA 与提供方负责人补真实权限验证。】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 23,
+        "task": "T-08",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-08 获预发授权后复核浏览器网络记录、API 访问审计、凭据不出服务端和固定坐标阅读；冻结干净提交交独立审阅。未获 GO 不部署，未获真实测试权限不做线上探测。 【乙；交接：缺获授权预发的网络/审计/凭据路径验收；由业主授权后 prodops 与独立审阅者执行。】",
+        "final_text": "T-08 获预发授权后复核浏览器网络记录、API 访问审计、凭据不出服务端和固定坐标阅读；冻结干净提交交独立审阅。未获 GO 不部署，未获真实测试权限不做线上探测。 【乙；交接：缺获授权预发的网络/审计/凭据路径验收；由业主授权后 prodops 与独立审阅者执行。】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": false,
+    "pending": 2
+  },
+  {
+    "change": "r6-coordinate-review",
+    "original_sha256": "4183092a9b6188afcd5da175cfaabf37c733e47cab994b9583c181746bc8979d",
+    "items": [
+      {
+        "line": 7,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 核固定决议与月计划、读取最小基线/context；编写 proposal/design/增量，每条需求附正反场景，形成 R6 全部需求与任务映射。",
+        "final_text": "T-01 核固定决议与月计划、读取最小基线/context；编写 proposal/design/增量，每条需求附正反场景，形成 R6 全部需求与任务映射。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 8,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 OpenSpec 1.16.0 / Node >=22.12 / 关闭遥测运行 `openspec validate --all --strict --no-interactive`；核改动仅规格、R11 锚不变；记录完整 tip/tree 后冻结交审。",
+        "final_text": "T-02 OpenSpec 1.16.0 / Node >=22.12 / 关闭遥测运行 `openspec validate --all --strict --no-interactive`；核改动仅规格、R11 锚不变；记录完整 tip/tree 后冻结交审。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 12,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 完成本单依赖与PM口径回写：独立核e8b14b69事实、5a9cafdd R5逐主体/固定commit实现，标Agent映射/工蜂API/渠道回执等真实前置未就绪；PM02按本次派单已定30分钟/最多3次/间隔1小时/打开即停/不升级，R7-PM01沿已批策略；原始rulings出处现已独立核916a9dff第⑯条，区分业主原话和组长私聊/至少一小时间隔解读。补R6/R9同事件去重边界与反例，严格校验后冻结；勾选不代表产品实现或全部依赖就绪。",
+        "final_text": "T-03 完成本单依赖与PM口径回写：独立核e8b14b69事实、5a9cafdd R5逐主体/固定commit实现，标Agent映射/工蜂API/渠道回执等真实前置未就绪；PM02按本次派单已定30分钟/最多3次/间隔1小时/打开即停/不升级，R7-PM01沿已批策略；原始rulings出处现已独立核916a9dff第⑯条，区分业主原话和组长私聊/至少一小时间隔解读。补R6/R9同事件去重边界与反例，严格校验后冻结；勾选不代表产品实现或全部依赖就绪。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 16,
+        "task": "T-04",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-04 实现 R6-001～003/008，S01/S02：合法事实与可见坐标、逐主体授权/拒绝、异常输入、缓存撤权和界面语义；同步相应正反验证，记录证据。",
+        "final_text": "T-04 实现 R6-001～003/008，S01/S02：合法事实与可见坐标、逐主体授权/拒绝、异常输入、缓存撤权和界面语义；同步相应正反验证，记录证据。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 17,
+        "task": "T-05",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-05 实现 R6-006/007，S01/S02：带版本策略比较、四类实质变化、仅勾选/交接记录/archive 内容不变三类豁免、豁免夹带任务实质修改拒绝、无关变化、强推、历史不可读、并发/迟到与未知判定；逐格验证该失效确实失效、不该失效不误失效，并记录证据。",
+        "final_text": "T-05 实现 R6-006/007，S01/S02：带版本策略比较、四类实质变化、仅勾选/交接记录/archive 内容不变三类豁免、豁免夹带任务实质修改拒绝、无关变化、强推、历史不可读、并发/迟到与未知判定；逐格验证该失效确实失效、不该失效不误失效，并记录证据。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 18,
+        "task": "T-06",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-06 实现 R6-004/005，全部场景：追加历史/幂等、多人结果、Console 待办持续至本人打开、30 分钟首催/一小时重复/最多三次/打开即停、不升级组长、渠道接口与飞书私聊、调度/打开竞争、失败预算、恢复去重；反向覆盖已打开仍外发/第四次/错误间隔/他人打开或 ACK 误清待办，完成/取消/替代也停止；覆盖R6-005-S05同事件与R9去重/停止语义不混淆反证；执行该提醒确实提醒、该拒确实拒且正常路径不误拒的相应场景。",
+        "final_text": "T-06 实现 R6-004/005，全部场景：追加历史/幂等、多人结果、Console 待办持续至本人打开、30 分钟首催/一小时重复/最多三次/打开即停、不升级组长、渠道接口与飞书私聊、调度/打开竞争、失败预算、恢复去重；反向覆盖已打开仍外发/第四次/错误间隔/他人打开或 ACK 误清待办，完成/取消/替代也停止；覆盖R6-005-S05同事件与R9去重/停止语义不混淆反证；执行该提醒确实提醒、该拒确实拒且正常路径不误拒的相应场景。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 22,
+        "task": "T-07",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-07 按 R6 全部场景逐个记录 PASS/FAIL/未执行/不适用与证据；四格场景逐格单列。用真实受控 Git 测试仓、独立权限主体与浏览器验证，不能以模拟通过替代真实权限验收；由质量保障组独立复核，非本席自验收。 【乙；交接：缺真实受控 Git 仓/独立权限主体及 QA 全场景复核；由 QA/提供方负责人完成。】",
+        "final_text": "T-07 按 R6 全部场景逐个记录 PASS/FAIL/未执行/不适用与证据；四格场景逐格单列。用真实受控 Git 测试仓、独立权限主体与浏览器验证，不能以模拟通过替代真实权限验收；由质量保障组独立复核，非本席自验收。 【乙；交接：缺真实受控 Git 仓/独立权限主体及 QA 全场景复核；由 QA/提供方负责人完成。】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 23,
+        "task": "T-08",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-08 获授权再做预发，复核源码未通过消息/文件服务交换、完整坐标审计、实际出站信封、超时提醒和重审提示，另行申请 GO。未获授权不部署、不重启、不改线上配置。 【乙；交接：缺预发授权及实际出站信封、超时提醒/重审提示环境核验；业主授权后由 prodops执行。】",
+        "final_text": "T-08 获授权再做预发，复核源码未通过消息/文件服务交换、完整坐标审计、实际出站信封、超时提醒和重审提示，另行申请 GO。未获授权不部署、不重启、不改线上配置。 【乙；交接：缺预发授权及实际出站信封、超时提醒/重审提示环境核验；业主授权后由 prodops执行。】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": false,
+    "pending": 2
+  },
+  {
+    "change": "r62-live-consent-targets",
+    "original_sha256": "77eb634208fa3a81e92ef9bd54542cdde892de62c816ecee926066ecde9a26fd",
+    "items": [
+      {
+        "line": 3,
+        "task": "nested-1",
+        "before_completed": true,
+        "completed": true,
+        "text": "Record current static-env behavior and compare explicit PG policy with online enumeration.",
+        "final_text": "Record current static-env behavior and compare explicit PG policy with online enumeration. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 4,
+        "task": "nested-2",
+        "before_completed": true,
+        "completed": true,
+        "text": "Define tenant/target identity, platform-admin authorization, audit, revision and multi-Hub consistency.",
+        "final_text": "Define tenant/target identity, platform-admin authorization, audit, revision and multi-Hub consistency. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 5,
+        "task": "nested-3",
+        "before_completed": true,
+        "completed": true,
+        "text": "Define empty list, PG outage, seed behavior, and old-binary rollback.",
+        "final_text": "Define empty list, PG outage, seed behavior, and old-binary rollback. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 6,
+        "task": "nested-4",
+        "before_completed": true,
+        "completed": true,
+        "text": "Distinguish uninitialized tenants from explicitly empty policy; preserve the approved no-target GROUPS path.",
+        "final_text": "Distinguish uninitialized tenants from explicitly empty policy; preserve the approved no-target GROUPS path. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 7,
+        "task": "nested-5",
+        "before_completed": true,
+        "completed": true,
+        "text": "Record NAME, GROUPS, COPY, and duplicate-account coordination boundaries.",
+        "final_text": "Record NAME, GROUPS, COPY, and duplicate-account coordination boundaries. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 8,
+        "task": "nested-6",
+        "before_completed": true,
+        "completed": true,
+        "text": "Document migration-number coordination and broad effort estimate.",
+        "final_text": "Document migration-number coordination and broad effort estimate. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 12,
+        "task": "nested-7",
+        "before_completed": true,
+        "completed": true,
+        "text": "Incorporate qwen's 08:27 duplicate-account read-only findings relayed by the lead.",
+        "final_text": "Incorporate qwen's 08:27 duplicate-account read-only findings relayed by the lead. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 13,
+        "task": "nested-8",
+        "before_completed": true,
+        "completed": true,
+        "text": "Owner chose dedup A (㊿-补139①); separate implementation, no table writes here.",
+        "final_text": "Owner chose dedup A (㊿-补139①); separate implementation, no table writes here. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 14,
+        "task": "nested-9",
+        "before_completed": true,
+        "completed": true,
+        "text": "Preserve the legacy uninitialized manual flow; removal is explicitly outside this assignment.",
+        "final_text": "Preserve the legacy uninitialized manual flow; removal is explicitly outside this assignment. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 15,
+        "task": "nested-10",
+        "before_completed": true,
+        "completed": true,
+        "text": "Leader assigns 0117 (0115 DCR, 0116 dedup); baseline ledger checked before implementation.",
+        "final_text": "Leader assigns 0117 (0115 DCR, 0116 dedup); baseline ledger checked before implementation. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 16,
+        "task": "nested-11",
+        "before_completed": true,
+        "completed": true,
+        "text": "Admin hook and platform tab checked; see docs/design/LIVE-TARGETS-IMPLEMENTATION.md (implemented at f0a68772f; checkpoint-two report).",
+        "final_text": "Admin hook and platform tab checked; see docs/design/LIVE-TARGETS-IMPLEMENTATION.md (implemented at f0a68772f; checkpoint-two report). 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 17,
+        "task": "nested-12",
+        "before_completed": true,
+        "completed": true,
+        "text": "Leader freezes MaxTargets=64, no environment override.",
+        "final_text": "Leader freezes MaxTargets=64, no environment override. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 18,
+        "task": "nested-13",
+        "before_completed": true,
+        "completed": true,
+        "text": "PG contract checkpoint at 54ce66d6c: policy, revision, audit, seed, tenant isolation; evidence in docs/reviews/live-targets-checkpoint1/.",
+        "final_text": "PG contract checkpoint at 54ce66d6c: policy, revision, audit, seed, tenant isolation; evidence in docs/reviews/live-targets-checkpoint1/. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 19,
+        "task": "nested-14",
+        "before_completed": true,
+        "completed": true,
+        "text": "Replace startup-only source with per-open PG reads and fresh selection/issuance checks (f0a68772f:internal/feishulogin/live_targets.go; docs/reviews/live-targets-checkpoint2/).",
+        "final_text": "Replace startup-only source with per-open PG reads and fresh selection/issuance checks (f0a68772f:internal/feishulogin/live_targets.go; docs/reviews/live-targets-checkpoint2/). 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 20,
+        "task": "nested-15",
+        "before_completed": true,
+        "completed": true,
+        "text": "Add admin interface and cross-Hub freshness behavior (f0a68772f:internal/extwire/live_targets_http_pg_test.go; checkpoint-two FINAL-GATES.json and VERIFY.py).",
+        "final_text": "Add admin interface and cross-Hub freshness behavior (f0a68772f:internal/extwire/live_targets_http_pg_test.go; checkpoint-two FINAL-GATES.json and VERIFY.py). 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 21,
+        "task": "nested-16",
+        "before_completed": true,
+        "completed": true,
+        "text": "Add rollback runbook and static config synchronization procedure (569c367a1:tools/live-targets/run-old-source-rollback.py; 04c9c75b4:docs/runbooks/LIVE-TARGETS-ROLLBACK.md; docs/reviews/live-targets-final/PRE-FREEZE.md).",
+        "final_text": "Add rollback runbook and static config synchronization procedure (569c367a1:tools/live-targets/run-old-source-rollback.py; 04c9c75b4:docs/runbooks/LIVE-TARGETS-ROLLBACK.md; docs/reviews/live-targets-final/PRE-FREEZE.md). 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 22,
+        "task": "nested-17",
+        "before_completed": true,
+        "completed": true,
+        "text": "Run PG, browser, multi-Hub, failure, mutation, and baseline NAME/GROUPS/COPY gates (dba709f47; docs/reviews/live-targets-final/REPORT.md, evidence/FINAL-GATES.json; baseline already contains these slices).",
+        "final_text": "Run PG, browser, multi-Hub, failure, mutation, and baseline NAME/GROUPS/COPY gates (dba709f47; docs/reviews/live-targets-final/REPORT.md, evidence/FINAL-GATES.json; baseline already contains these slices). 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 23,
+        "task": "nested-18",
+        "before_completed": false,
+        "completed": false,
+        "text": "Integration follow-up: actual dedup implementation combination (0116 reserved; no migration at fetched 09cabc5d) at r63 merged source; keep GuardTx last and read-only. Independent qwen review is required before acceptance.",
+        "final_text": "Integration follow-up: actual dedup implementation combination (0116 reserved; no migration at fetched 09cabc5d) at r63 merged source; keep GuardTx last and read-only. Independent qwen review is required before acceptance.",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": false,
+    "pending": 1
+  },
+  {
+    "change": "r7-confirm-immutable-version",
+    "original_sha256": "a5d5f7f248da54c521b8c6e64fbe3313b184fba24927f74c2dca7928db1cd3d5",
+    "items": [
+      {
+        "line": 7,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 核固定决议与月计划、读取最小基线/context；编写 proposal/design/增量，每条需求附正反场景，形成 R7 全部需求与任务映射。",
+        "final_text": "T-01 核固定决议与月计划、读取最小基线/context；编写 proposal/design/增量，每条需求附正反场景，形成 R7 全部需求与任务映射。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 8,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 OpenSpec 1.16.0 / Node >=22.12 / 关闭遥测运行 `openspec validate --all --strict --no-interactive`；核改动仅规格、R11 锚不变；记录完整 tip/tree 后冻结交审。",
+        "final_text": "T-02 OpenSpec 1.16.0 / Node >=22.12 / 关闭遥测运行 `openspec validate --all --strict --no-interactive`；核改动仅规格、R11 锚不变；记录完整 tip/tree 后冻结交审。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 12,
+        "task": "T-03",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-03 等 prodops 核主体/ACL、仓库/commit/目录查询事实和凭据管理位置；按已批共用 R7-PM01 及三类豁免，补反例样本及预期、实际接口/时限/路径，复核本次派单后规格变化并 strict；未定不得实施版本有效性自动判定。 【乙；交接：实际 GitHub/工蜂主体ACL、目录查询事实及secret位置未核；prodops/提供方负责人补事实。】",
+        "final_text": "T-03 等 prodops 核主体/ACL、仓库/commit/目录查询事实和凭据管理位置；按已批共用 R7-PM01 及三类豁免，补反例样本及预期、实际接口/时限/路径，复核本次派单后规格变化并 strict；未定不得实施版本有效性自动判定。 【乙；交接：实际 GitHub/工蜂主体ACL、目录查询事实及secret位置未核；prodops/提供方负责人补事实。】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 16,
+        "task": "T-04",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-04 实现 R7-001/002/006，S01/S02：合法事实与可见坐标、逐主体授权/拒绝、异常输入、缓存撤权和界面语义；同步相应正反验证，记录证据。 【乙；交接：当前 R7 bridge 默认503、提供方/ACL接线未完成；由实现席按核实接口完成并测撤权/异常矩阵。】",
+        "final_text": "T-04 实现 R7-001/002/006，S01/S02：合法事实与可见坐标、逐主体授权/拒绝、异常输入、缓存撤权和界面语义；同步相应正反验证，记录证据。 【乙；交接：当前 R7 bridge 默认503、提供方/ACL接线未完成；由实现席按核实接口完成并测撤权/异常矩阵。】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 17,
+        "task": "T-05",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-05 实现 R7-003～005，S01/S02：带版本策略比较、四类实质变化、三类豁免及混合实质修改反例、无关变化、强推、历史不可读、并发/迟到与未知判定；逐格验证该失效确实失效、不该失效不误失效，并记录证据。 【乙；交接：缺真实版本策略读取与全场景失效判定，核心实现未完成；实现席补齐。】",
+        "final_text": "T-05 实现 R7-003～005，S01/S02：带版本策略比较、四类实质变化、三类豁免及混合实质修改反例、无关变化、强推、历史不可读、并发/迟到与未知判定；逐格验证该失效确实失效、不该失效不误失效，并记录证据。 【乙；交接：缺真实版本策略读取与全场景失效判定，核心实现未完成；实现席补齐。】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 18,
+        "task": "T-06",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-06 实现 R7-007，S01/S02：追加历史/幂等及确认不生成验收发布；执行该提醒确实提醒、该拒确实拒且正常路径不误拒的相应场景。 【乙；交接：缺R7真实提醒/拒绝路径和追加历史验收；实现席完成后交独立QA。】",
+        "final_text": "T-06 实现 R7-007，S01/S02：追加历史/幂等及确认不生成验收发布；执行该提醒确实提醒、该拒确实拒且正常路径不误拒的相应场景。 【乙；交接：缺R7真实提醒/拒绝路径和追加历史验收；实现席完成后交独立QA。】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 22,
+        "task": "T-07",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-07 按 R7 全部场景逐个记录 PASS/FAIL/未执行/不适用与证据；四格场景逐格单列。用真实受控 Git 测试仓、独立权限主体与浏览器验证，不能以模拟通过替代真实权限验收；由质量保障组独立复核，非本席自验收。 【乙；交接：缺真实受控Git仓、独立权限主体与全场景独立复核；由 QA 执行。】",
+        "final_text": "T-07 按 R7 全部场景逐个记录 PASS/FAIL/未执行/不适用与证据；四格场景逐格单列。用真实受控 Git 测试仓、独立权限主体与浏览器验证，不能以模拟通过替代真实权限验收；由质量保障组独立复核，非本席自验收。 【乙；交接：缺真实受控Git仓、独立权限主体与全场景独立复核；由 QA 执行。】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 23,
+        "task": "T-08",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-08 获授权再做预发，复核源码未通过消息/文件服务交换、完整坐标审计、确认失效和 MR/委员会区分，另行申请 GO。未获授权不部署、不重启、不改线上配置。 【乙；交接：缺预发授权与环境GO证据；业主授权后 prodops 验证。】",
+        "final_text": "T-08 获授权再做预发，复核源码未通过消息/文件服务交换、完整坐标审计、确认失效和 MR/委员会区分，另行申请 GO。未获授权不部署、不重启、不改线上配置。 【乙；交接：缺预发授权与环境GO证据；业主授权后 prodops 验证。】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 27,
+        "task": "T-09",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-09 按组长授权实现 R7-001/002/005/006/007 的独立核心：不可变坐标/身份/时刻/含义、SQLite 持久化与幂等、全长 commit 的安全 Console 展示、委员会/MR 分离；无真实 Git 依赖时默认拒绝并明确剩余边界。",
+        "final_text": "T-09 按组长授权实现 R7-001/002/005/006/007 的独立核心：不可变坐标/身份/时刻/含义、SQLite 持久化与幂等、全长 commit 的安全 Console 展示、委员会/MR 分离；无真实 Git 依赖时默认拒绝并明确剩余边界。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 28,
+        "task": "T-10",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-10 按 R7-003/004 提供可替换候选 A 策略且默认关闭，默认不同 SHA 待核对；覆盖四类实质变化、强推不转移、无关提交、未知/错版本读取及默认策略不启用；已批豁免由下方 T-11 追加；跑相关包、race、浏览器和 run-build-tests，记录精确结果后冻结本次交件。",
+        "final_text": "T-10 按 R7-003/004 提供可替换候选 A 策略且默认关闭，默认不同 SHA 待核对；覆盖四类实质变化、强推不转移、无关提交、未知/错版本读取及默认策略不启用；已批豁免由下方 T-11 追加；跑相关包、race、浏览器和 run-build-tests，记录精确结果后冻结本次交件。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 45,
+        "task": "T-11",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-11 追加已批 A 策略三类豁免、正反场景及固定策略版本；默认关闭。核真实提供方/委员会/ACL 适配仍未装配、迁移与发布控制器未改；相关验证与证据完成后冻结新 tip 交组长。旧交接中的 PM 待批为历史状态，不代表当前阻塞。",
+        "final_text": "T-11 追加已批 A 策略三类豁免、正反场景及固定策略版本；默认关闭。核真实提供方/委员会/ACL 适配仍未装配、迁移与发布控制器未改；相关验证与证据完成后冻结新 tip 交组长。旧交接中的 PM 待批为历史状态，不代表当前阻塞。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": false,
+    "pending": 6
+  },
+  {
+    "change": "r8-evidence-driven-change-lifecycle",
+    "original_sha256": "f1ef105a9af1349e3ccf5ccd3cbe419b968f0846ac68d0d52dfe110af85ea795",
+    "items": [
+      {
+        "line": 7,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 核固定决议/月计划/验收计划与真实代码，建立最小基线/context、R8-001～009、各步守卫表及正反场景。",
+        "final_text": "T-01 核固定决议/月计划/验收计划与真实代码，建立最小基线/context、R8-001～009、各步守卫表及正反场景。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 8,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 用OpenSpec1.16.0/Node>=22.12/遥测关闭执行validate --all --strict --no-interactive；核仅OpenSpec文档，记录tip/tree与读数后冻结交审。",
+        "final_text": "T-02 用OpenSpec1.16.0/Node>=22.12/遥测关闭执行validate --all --strict --no-interactive；核仅OpenSpec文档，记录tip/tree与读数后冻结交审。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 12,
+        "task": "T-03",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-03 按已决R8-A05核R8-A01～04：GitHub/工蜂当前head/所需审阅集合/批准有效性及显式委员会标记字段、可信推进/结果/QA/发布主体、MR/PM及委员会范围按需R7完整当前事实、任务/场景集合与适用映射、发布关联、事务与幂等；补实际代码位置/接口和secret管理位置，核派单后规格并strict，依赖未知前不开放推进。 【乙；交接：真实 GitHub/工蜂有效审批、PM/委员会字段、可信主体与secret位置未核；prodops/提供方负责人补事实。】",
+        "final_text": "T-03 按已决R8-A05核R8-A01～04：GitHub/工蜂当前head/所需审阅集合/批准有效性及显式委员会标记字段、可信推进/结果/QA/发布主体、MR/PM及委员会范围按需R7完整当前事实、任务/场景集合与适用映射、发布关联、事务与幂等；补实际代码位置/接口和secret管理位置，核派单后规格并strict，依赖未知前不开放推进。 【乙；交接：真实 GitHub/工蜂有效审批、PM/委员会字段、可信主体与secret位置未核；prodops/提供方负责人补事实。】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 16,
+        "task": "T-04",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-04 实现R8-001/002/007的合法边、普通MR当前head所需批准+同SHA全部PM回应、显式委员会范围附加同SHA R7、幂等和提交重核；按R8-002-S01～S06及其它S01/S02逐格验证普通无Console可过、任一正向标记均需R7、风险/作者不推断类别、旧批准/撤回/漏人/未知集合/模糊或过期PM不放行、head/类别竞争重核。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】",
+        "final_text": "T-04 实现R8-001/002/007的合法边、普通MR当前head所需批准+同SHA全部PM回应、显式委员会范围附加同SHA R7、幂等和提交重核；按R8-002-S01～S06及其它S01/S02逐格验证普通无Console可过、任一正向标记均需R7、风险/作者不推断类别、旧批准/撤回/漏人/未知集合/模糊或过期PM不放行、head/类别竞争重核。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 17,
+        "task": "T-05",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-05 实现R8-003/004/006的完整任务/交接、Scenario四态与追加修正；按S01/S02验证全勾缺交接、集合缺页、FAIL、缺证据/理由、错编号/身份/版本不放行，带理由未执行可归档但不显示全PASS。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】",
+        "final_text": "T-05 实现R8-003/004/006的完整任务/交接、Scenario四态与追加修正；按S01/S02验证全勾缺交接、集合缺页、FAIL、缺证据/理由、错编号/身份/版本不放行，带理由未执行可归档但不显示全PASS。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 18,
+        "task": "T-06",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-06 实现R8-005/008的发布事实与工具动作分离；按S01/S02验证release_id/环境/成功覆盖依据缺一不可，预发不冒充生产，tasks/strict/CLI archive不洗绿FAIL/未执行，也不造发布。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】",
+        "final_text": "T-06 实现R8-005/008的发布事实与工具动作分离；按S01/S02验证release_id/环境/成功覆盖依据缺一不可，预发不冒充生产，tasks/strict/CLI archive不洗绿FAIL/未执行，也不造发布。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 19,
+        "task": "T-07",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-07 实现R8-009及各守卫的Console/审计/权限；按S01/S02验证全长SHA、证据/环境/阻塞可定位、撤权缓存/跨提供方不泄漏、审计失败状态不分裂，并同步context实际路径。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】",
+        "final_text": "T-07 实现R8-009及各守卫的Console/审计/权限；按S01/S02验证全长SHA、证据/环境/阻塞可定位、撤权缓存/跨提供方不泄漏、审计失败状态不分裂，并同步context实际路径。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 23,
+        "task": "T-08",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-08 对R8全场景及各格记录PASS/FAIL/未执行/不适用和证据；用真实受控事实和隔离数据逐边验收，QA独立复核，不以stub通过代替R7/R9/提供方可用证明；另获预发授权再验证环境与申请GO。 【乙；交接：缺真实提供方受控事实及独立QA/预发授权；由 QA 与 owner 完成，不能以stub测试代替。】",
+        "final_text": "T-08 对R8全场景及各格记录PASS/FAIL/未执行/不适用和证据；用真实受控事实和隔离数据逐边验收，QA独立复核，不以stub通过代替R7/R9/提供方可用证明；另获预发授权再验证环境与申请GO。 【乙；交接：缺真实提供方受控事实及独立QA/预发授权；由 QA 与 owner 完成，不能以stub测试代替。】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": false,
+    "pending": 2
+  },
+  {
+    "change": "r9-pm-decision-request",
+    "original_sha256": "a5de30667a09d3633e738b2b83cdc114c673dc70f5636d089bed07f6d6f88364",
+    "items": [
+      {
+        "line": 7,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 读取固定来源6a2048187be7660f1c56a85d8ad79c743702d250的R9/11月第3节五条/委员会第8条；核既有私聊/旧澄清/R5只读/R8事实输入，补最小主规格/context、R9-001～009增量、design与前置/PM选项。",
+        "final_text": "T-01 读取固定来源6a2048187be7660f1c56a85d8ad79c743702d250的R9/11月第3节五条/委员会第8条；核既有私聊/旧澄清/R5只读/R8事实输入，补最小主规格/context、R9-001～009增量、design与前置/PM选项。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 8,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 OpenSpec1.16.0/Node≥22.12/telemetry0单变更与全仓strict rc0；核仅R9文档新增、R10与产品字节不变，沿用同基线本任务已通过仓库门记录，推工蜂同分支后核tip并独立冻结交审。",
+        "final_text": "T-02 OpenSpec1.16.0/Node≥22.12/telemetry0单变更与全仓strict rc0；核仅R9文档新增、R10与产品字节不变，沿用同基线本任务已通过仓库门记录，推工蜂同分支后核tip并独立冻结交审。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 12,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 PM01～03已定；R9-B01～03基线技术事实已核并列明文件:行。三项均仅部分具备，缺口另待实现任务解决；勾选仅代表事实核实完成，不表示R9完整就绪或授权。",
+        "final_text": "T-03 PM01～03已定；R9-B01～03基线技术事实已核并列明文件:行。三项均仅部分具备，缺口另待实现任务解决；勾选仅代表事实核实完成，不表示R9完整就绪或授权。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 13,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03.1 独立核0659d208第㉒条并回写：PM01原A只在平台记录、MR后置且不新申请写权限；PM02首轮24小时后每6小时催、超时只停住；PM03每点一PM、多人拆点。原选项保留、编号直接对应。",
+        "final_text": "T-03.1 独立核0659d208第㉒条并回写：PM01原A只在平台记录、MR后置且不新申请写权限；PM02首轮24小时后每6小时催、超时只停住；PM03每点一PM、多人拆点。原选项保留、编号直接对应。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 14,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03.2 已按r48基线完成R9-A01/02/04身份映射、可信私聊入站、幂等/outbox/周期设施及A03写回边界事实盘点，判定与逐项文件行号见context.md及design.md；现有能力仅部分具备，缺口须在实现前补齐。MR评论写权限/真实写回按已定PM01后置且不新申请。此勾选只表示前置核实完成，不代表R9完整就绪；T-04起实现仍另派。",
+        "final_text": "T-03.2 已按r48基线完成R9-A01/02/04身份映射、可信私聊入站、幂等/outbox/周期设施及A03写回边界事实盘点，判定与逐项文件行号见context.md及design.md；现有能力仅部分具备，缺口须在实现前补齐。MR评论写权限/真实写回按已定PM01后置且不新申请。此勾选只表示前置核实完成，不代表R9完整就绪；T-04起实现仍另派。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 15,
+        "task": "T-04",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-04 实施R9-001/002固定点集合、双渠道同事务投递与真实状态；覆盖不完整决策点、双渠道投递和持久请求，并运行目标变异。",
+        "final_text": "T-04 实施R9-001/002固定点集合、双渠道同事务投递与真实状态；覆盖不完整决策点、双渠道投递和持久请求，并运行目标变异。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 16,
+        "task": "T-05",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-05 实施R9-003/004明确回应、身份/关联、最先有效CAS及关闭另一待办；覆盖Console三种意见、可信私聊、错误身份/来源/旧关联、竞争回应和非R9输入放行，并运行目标变异。",
+        "final_text": "T-05 实施R9-003/004明确回应、身份/关联、最先有效CAS及关闭另一待办；覆盖Console三种意见、可信私聊、错误身份/来源/旧关联、竞争回应和非R9输入放行，并运行目标变异。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 17,
+        "task": "T-06",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-06 实施R9-005/006内容指纹/映射代际失效重发、超时/SPEC_REVIEW及周期去重；覆盖字段变化、未配置PM、映射更新、沉默/催办周期和状态恢复，并运行目标变异。",
+        "final_text": "T-06 实施R9-005/006内容指纹/映射代际失效重发、超时/SPEC_REVIEW及周期去重；覆盖字段变化、未配置PM、映射更新、沉默/催办周期和状态恢复，并运行目标变异。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 18,
+        "task": "T-07",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-07 实施PM01裁定的平台记录与MR后置状态；不申请评论写权限、不写MR、不做真实评论。",
+        "final_text": "T-07 实施PM01裁定的平台记录与MR后置状态；不申请评论写权限、不写MR、不做真实评论。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 19,
+        "task": "T-08",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-08 实施R9-008/009持久幂等、重启/回执unknown、管理员权限与审计；覆盖重复/重启、当前ACL及迁移账本反例，并运行目标变异。",
+        "final_text": "T-08 实施R9-008/009持久幂等、重启/回执unknown、管理员权限与审计；覆盖重复/重启、当前ACL及迁移账本反例，并运行目标变异。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 20,
+        "task": "T-09",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-09 执行design九行正反格及目标变异，并运行构建、包测试、race分片、PG strict与OpenSpec strict；结果、跳过原因及提交坐标见S-R51-R9-IMPL交接记录。独立验收未勾；真实provider闭环未执行。",
+        "final_text": "T-09 执行design九行正反格及目标变异，并运行构建、包测试、race分片、PG strict与OpenSpec strict；结果、跳过原因及提交坐标见S-R51-R9-IMPL交接记录。独立验收未勾；真实provider闭环未执行。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      },
+      {
+        "line": 21,
+        "task": "T-10",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-10 验收后另申请预发/生产GO与切换就绪结论；群通知保持挂起不依赖，不新接Slack、不archive/apply、不改R10/r46冻结分支。 【乙；交接：缺验收后预发/生产GO与切换就绪结论；由独立QA出验收，业主/PM批GO，prodops记录发布事实。】",
+        "final_text": "T-10 验收后另申请预发/生产GO与切换就绪结论；群通知保持挂起不依赖，不新接Slack、不archive/apply、不改R10/r46冻结分支。 【乙；交接：缺验收后预发/生产GO与切换就绪结论；由独立QA出验收，业主/PM批GO，prodops记录发布事实。】",
+        "coordinate": "docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": false,
+    "pending": 1
+  },
+  {
+    "change": "selfhost-send-sock",
+    "original_sha256": "6539d77d9b06d20239f1caa4b84bcb8e5720a26ec341bcdf0f8bf29967ed55f0",
+    "items": [
+      {
+        "line": 3,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 回执、读取基线、定位两个变量及CLI启动时序。",
+        "final_text": "T-01 回执、读取基线、定位两个变量及CLI启动时序。 【r691b完成证据：docs/reviews/selfhost-send-sock-review-20261201/REWORK-REVIEW-20261201.md @ b05c2d95454ad6d22304ffef90ebf593836d8bc5 】",
+        "coordinate": "docs/reviews/selfhost-send-sock-review-20261201/REWORK-REVIEW-20261201.md @ b05c2d95454ad6d22304ffef90ebf593836d8bc5",
+        "newly_completed": false
+      },
+      {
+        "line": 4,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 双变量导出、tmux显式环境、本席私有发现与明确失败。",
+        "final_text": "T-02 双变量导出、tmux显式环境、本席私有发现与明确失败。 【r691b完成证据：docs/reviews/selfhost-send-sock-review-20261201/REWORK-REVIEW-20261201.md @ b05c2d95454ad6d22304ffef90ebf593836d8bc5 】",
+        "coordinate": "docs/reviews/selfhost-send-sock-review-20261201/REWORK-REVIEW-20261201.md @ b05c2d95454ad6d22304ffef90ebf593836d8bc5",
+        "newly_completed": false
+      },
+      {
+        "line": 5,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 双布局真进程回归、陈旧/跨席/权限/歧义保护及业务撤修。",
+        "final_text": "T-03 双布局真进程回归、陈旧/跨席/权限/歧义保护及业务撤修。 【r691b完成证据：docs/reviews/selfhost-send-sock-review-20261201/REWORK-REVIEW-20261201.md @ b05c2d95454ad6d22304ffef90ebf593836d8bc5 】",
+        "coordinate": "docs/reviews/selfhost-send-sock-review-20261201/REWORK-REVIEW-20261201.md @ b05c2d95454ad6d22304ffef90ebf593836d8bc5",
+        "newly_completed": false
+      },
+      {
+        "line": 6,
+        "task": "T-04",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-04 固定SOURCE完整run-build-tests两profile、OpenSpec strict、证据。",
+        "final_text": "T-04 固定SOURCE完整run-build-tests两profile、OpenSpec strict、证据。 【r691b完成证据：docs/reviews/selfhost-send-sock-review-20261201/REWORK-REVIEW-20261201.md @ b05c2d95454ad6d22304ffef90ebf593836d8bc5 】",
+        "coordinate": "docs/reviews/selfhost-send-sock-review-20261201/REWORK-REVIEW-20261201.md @ b05c2d95454ad6d22304ffef90ebf593836d8bc5",
+        "newly_completed": false
+      },
+      {
+        "line": 7,
+        "task": "T-05",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-05 报告、普通push核tip/tree/lsremote、send.py交件，等独立复核。",
+        "final_text": "T-05 报告、普通push核tip/tree/lsremote、send.py交件，等独立复核。 【r691b完成证据：docs/reviews/selfhost-send-sock-review-20261201/REWORK-REVIEW-20261201.md @ b05c2d95454ad6d22304ffef90ebf593836d8bc5 】",
+        "coordinate": "docs/reviews/selfhost-send-sock-review-20261201/REWORK-REVIEW-20261201.md @ b05c2d95454ad6d22304ffef90ebf593836d8bc5",
+        "newly_completed": false
+      },
+      {
+        "line": 9,
+        "task": "T-06",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-06 复核返工：独立席位/path绑定与绑定后inode发布、同UID双helper真回归。",
+        "final_text": "T-06 复核返工：独立席位/path绑定与绑定后inode发布、同UID双helper真回归。 【r691b完成证据：docs/reviews/selfhost-send-sock-review-20261201/REWORK-REVIEW-20261201.md @ b05c2d95454ad6d22304ffef90ebf593836d8bc5 】",
+        "coordinate": "docs/reviews/selfhost-send-sock-review-20261201/REWORK-REVIEW-20261201.md @ b05c2d95454ad6d22304ffef90ebf593836d8bc5",
+        "newly_completed": false
+      },
+      {
+        "line": 10,
+        "task": "T-07",
+        "before_completed": false,
+        "completed": true,
+        "text": "T-07 旧候选反例、撤修业务红、固定SOURCE两profile完整门、追加交件。",
+        "final_text": "T-07 旧候选反例、撤修业务红、固定SOURCE两profile完整门、追加交件。 【r691b完成证据：docs/reviews/selfhost-send-sock-review-20261201/REWORK-REVIEW-20261201.md @ b05c2d95454ad6d22304ffef90ebf593836d8bc5 】",
+        "coordinate": "docs/reviews/selfhost-send-sock-review-20261201/REWORK-REVIEW-20261201.md @ b05c2d95454ad6d22304ffef90ebf593836d8bc5",
+        "newly_completed": true
+      }
+    ],
+    "archive_eligible": true,
+    "pending": 0
+  },
+  {
+    "change": "view-idle-stream",
+    "original_sha256": "8226554757a8ff0415880121c615d89dec1c76c1b24b9a71970d8a3daa64443e",
+    "items": [
+      {
+        "line": 3,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 核r66源锚、Hub心跳/View转发/nginx仓库配置与renderer恢复链路。",
+        "final_text": "T-01 核r66源锚、Hub心跳/View转发/nginx仓库配置与renderer恢复链路。 【r691b完成证据：docs/reviews/view-idle-stream-20261126/REPORT.md @ 09952ed533324cf8ae290921dfb2151a3a465298 】",
+        "coordinate": "docs/reviews/view-idle-stream-20261126/REPORT.md @ 09952ed533324cf8ae290921dfb2151a3a465298",
+        "newly_completed": false
+      },
+      {
+        "line": 4,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 实现命名心跳与客户端活性核，保持after/去重/告警边界。",
+        "final_text": "T-02 实现命名心跳与客户端活性核，保持after/去重/告警边界。 【r691b完成证据：docs/reviews/view-idle-stream-20261126/REPORT.md @ 09952ed533324cf8ae290921dfb2151a3a465298 】",
+        "coordinate": "docs/reviews/view-idle-stream-20261126/REPORT.md @ 09952ed533324cf8ae290921dfb2151a3a465298",
+        "newly_completed": false
+      },
+      {
+        "line": 5,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 双引擎实闲置、半开、生命周期/发送守卫与撤修；完整build-tests与m8整包。",
+        "final_text": "T-03 双引擎实闲置、半开、生命周期/发送守卫与撤修；完整build-tests与m8整包。 【r691b完成证据：docs/reviews/view-idle-stream-20261126/REPORT.md @ 09952ed533324cf8ae290921dfb2151a3a465298 】",
+        "coordinate": "docs/reviews/view-idle-stream-20261126/REPORT.md @ 09952ed533324cf8ae290921dfb2151a3a465298",
+        "newly_completed": false
+      },
+      {
+        "line": 6,
+        "task": "T-04",
+        "before_completed": false,
+        "completed": false,
+        "text": "T-04 Git交件、独立复核与macOS现场确认；部署另授权。",
+        "final_text": "T-04 Git交件、独立复核与macOS现场确认；部署另授权。",
+        "coordinate": "docs/reviews/r67-closeout-review-20261127/REVIEW.md @ 138ced6f77997cd122cb4836915435352f4b51d9",
+        "newly_completed": false
+      },
+      {
+        "line": 16,
+        "task": "T-05",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-05 按prodops转交事实补H2前端/H1上游、状态轮询存活与双引擎墙钟/撤修；74套全量与helper门完成（测试源1a490d3ee9a400eb491d9bcdcab26cfc3a9c589f）。产品仍为6885原字节，现场Mac与nginx运行时不代验。",
+        "final_text": "T-05 按prodops转交事实补H2前端/H1上游、状态轮询存活与双引擎墙钟/撤修；74套全量与helper门完成（测试源1a490d3ee9a400eb491d9bcdcab26cfc3a9c589f）。产品仍为6885原字节，现场Mac与nginx运行时不代验。 【r691b完成证据：docs/reviews/view-idle-stream-20261126/REPORT.md @ 09952ed533324cf8ae290921dfb2151a3a465298 】",
+        "coordinate": "docs/reviews/view-idle-stream-20261126/REPORT.md @ 09952ed533324cf8ae290921dfb2151a3a465298",
+        "newly_completed": false
+      },
+      {
+        "line": 18,
+        "task": "T-06",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-06 r67只集成本件、版本独立同抬并完成官方构建/PG strict/双引擎全量墙钟门（源 147a1cfcde249bba2208d41a3f565f0ab95621ae；证据 docs/reviews/r67-integration-20261126）。",
+        "final_text": "T-06 r67只集成本件、版本独立同抬并完成官方构建/PG strict/双引擎全量墙钟门（源 147a1cfcde249bba2208d41a3f565f0ab95621ae；证据 docs/reviews/r67-integration-20261126）。 【r691b完成证据：docs/reviews/r67-integration-20261126/REPORT.md @ 09952ed533324cf8ae290921dfb2151a3a465298 】",
+        "coordinate": "docs/reviews/r67-integration-20261126/REPORT.md @ 09952ed533324cf8ae290921dfb2151a3a465298",
+        "newly_completed": false
+      }
+    ],
+    "archive_eligible": false,
+    "pending": 1
+  },
+  {
+    "change": "view-live-history-order-hotfix",
+    "original_sha256": "dd3f4c4571c6af6225c1ff0077f7648d43c4748eb472d494fe346eaa2f1ac62c",
+    "items": [
+      {
+        "line": 3,
+        "task": "T-01",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-01 从新 main 合入现网热修 47f9ac6a，并确认 renderer-canary-sse.html 与现网 ca9b180d 字节一致。",
+        "final_text": "T-01 从新 main 合入现网热修 47f9ac6a，并确认 renderer-canary-sse.html 与现网 ca9b180d 字节一致。 【r691b完成证据：docs/reviews/view-hotfix-merge-20261130/REPORT.md @ edb83a8345e4599caf938b65c36b38e453fdd9fd 】",
+        "coordinate": "docs/reviews/view-hotfix-merge-20261130/REPORT.md @ edb83a8345e4599caf938b65c36b38e453fdd9fd",
+        "newly_completed": false
+      },
+      {
+        "line": 4,
+        "task": "T-02",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-02 将排序回归登记进全量浏览器 runner，增加 WebKit 执行腿。",
+        "final_text": "T-02 将排序回归登记进全量浏览器 runner，增加 WebKit 执行腿。 【r691b完成证据：docs/reviews/view-hotfix-merge-20261130/REPORT.md @ edb83a8345e4599caf938b65c36b38e453fdd9fd 】",
+        "coordinate": "docs/reviews/view-hotfix-merge-20261130/REPORT.md @ edb83a8345e4599caf938b65c36b38e453fdd9fd",
+        "newly_completed": false
+      },
+      {
+        "line": 5,
+        "task": "T-03",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-03 增加跨 generation 且没有 timestamp 的负测，并验证撤掉 epoch 分桶保护时在业务断言失败。",
+        "final_text": "T-03 增加跨 generation 且没有 timestamp 的负测，并验证撤掉 epoch 分桶保护时在业务断言失败。 【r691b完成证据：docs/reviews/view-hotfix-merge-20261130/REPORT.md @ edb83a8345e4599caf938b65c36b38e453fdd9fd 】",
+        "coordinate": "docs/reviews/view-hotfix-merge-20261130/REPORT.md @ edb83a8345e4599caf938b65c36b38e453fdd9fd",
+        "newly_completed": false
+      },
+      {
+        "line": 6,
+        "task": "T-04",
+        "before_completed": true,
+        "completed": true,
+        "text": "T-04 运行隔离 venv 的 run-build-tests、全量浏览器 runner 与 OpenSpec strict，记录完整读数（全量 runner 的两条既有 PWA WebKit 套件因宿主缺系统库 rc=3，见复核报告）。",
+        "final_text": "T-04 运行隔离 venv 的 run-build-tests、全量浏览器 runner 与 OpenSpec strict，记录完整读数（全量 runner 的两条既有 PWA WebKit 套件因宿主缺系统库 rc=3，见复核报告）。 【r691b完成证据：docs/reviews/view-hotfix-merge-20261130/REPORT.md @ edb83a8345e4599caf938b65c36b38e453fdd9fd 】",
+        "coordinate": "docs/reviews/view-hotfix-merge-20261130/REPORT.md @ edb83a8345e4599caf938b65c36b38e453fdd9fd",
+        "newly_completed": false
+      },
+      {
+        "line": 7,
+        "task": "T-05",
+        "before_completed": false,
+        "completed": true,
+        "text": "T-05 交付分支 tip 与 ls-remote 原行；不推 main。",
+        "final_text": "T-05 交付分支 tip 与 ls-remote 原行；不推 main。 【r691b完成证据：docs/reviews/view-hotfix-merge-20261130/REPORT.md @ edb83a8345e4599caf938b65c36b38e453fdd9fd 】",
+        "coordinate": "docs/reviews/view-hotfix-merge-20261130/REPORT.md @ edb83a8345e4599caf938b65c36b38e453fdd9fd",
+        "newly_completed": true
+      }
+    ],
+    "archive_eligible": true,
+    "pending": 0
+  }
+]

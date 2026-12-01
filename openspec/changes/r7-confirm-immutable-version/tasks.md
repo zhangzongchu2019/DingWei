@@ -4,8 +4,8 @@
 
 ## 1. 规格交审
 
-- [x] T-01 核固定决议与月计划、读取最小基线/context；编写 proposal/design/增量，每条需求附正反场景，形成 R7 全部需求与任务映射。
-- [x] T-02 OpenSpec 1.16.0 / Node >=22.12 / 关闭遥测运行 `openspec validate --all --strict --no-interactive`；核改动仅规格、R11 锚不变；记录完整 tip/tree 后冻结交审。
+- [x] T-01 核固定决议与月计划、读取最小基线/context；编写 proposal/design/增量，每条需求附正反场景，形成 R7 全部需求与任务映射。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-02 OpenSpec 1.16.0 / Node >=22.12 / 关闭遥测运行 `openspec validate --all --strict --no-interactive`；核改动仅规格、R11 锚不变；记录完整 tip/tree 后冻结交审。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
 
 ## 2. 依赖与口径（待回写）
 
@@ -24,8 +24,8 @@
 
 ## 5. 本次部分实施单（不代表 T-03～08 全部完成）
 
-- [x] T-09 按组长授权实现 R7-001/002/005/006/007 的独立核心：不可变坐标/身份/时刻/含义、SQLite 持久化与幂等、全长 commit 的安全 Console 展示、委员会/MR 分离；无真实 Git 依赖时默认拒绝并明确剩余边界。
-- [x] T-10 按 R7-003/004 提供可替换候选 A 策略且默认关闭，默认不同 SHA 待核对；覆盖四类实质变化、强推不转移、无关提交、未知/错版本读取及默认策略不启用；已批豁免由下方 T-11 追加；跑相关包、race、浏览器和 run-build-tests，记录精确结果后冻结本次交件。
+- [x] T-09 按组长授权实现 R7-001/002/005/006/007 的独立核心：不可变坐标/身份/时刻/含义、SQLite 持久化与幂等、全长 commit 的安全 Console 展示、委员会/MR 分离；无真实 Git 依赖时默认拒绝并明确剩余边界。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-10 按 R7-003/004 提供可替换候选 A 策略且默认关闭，默认不同 SHA 待核对；覆盖四类实质变化、强推不转移、无关提交、未知/错版本读取及默认策略不启用；已批豁免由下方 T-11 追加；跑相关包、race、浏览器和 run-build-tests，记录精确结果后冻结本次交件。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
 
 ## 交接记录
 
@@ -42,7 +42,7 @@
 
 ## 追加派单：已批豁免（本轮）
 
-- [x] T-11 追加已批 A 策略三类豁免、正反场景及固定策略版本；默认关闭。核真实提供方/委员会/ACL 适配仍未装配、迁移与发布控制器未改；相关验证与证据完成后冻结新 tip 交组长。旧交接中的 PM 待批为历史状态，不代表当前阻塞。
+- [x] T-11 追加已批 A 策略三类豁免、正反场景及固定策略版本；默认关闭。核真实提供方/委员会/ACL 适配仍未装配、迁移与发布控制器未改；相关验证与证据完成后冻结新 tip 交组长。旧交接中的 PM 待批为历史状态，不代表当前阻塞。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
 
 - 2026-11-01T02:45:32Z · coder56solzzc.zzc · implementation commit 90536f7d92d789bb7d70d35ab10a965a01305e65
   - 完成：T-11 三类已批豁免及策略 v2，默认关闭；specconfirm/store/m8 全包、specconfirm race、三刀变异及 run-build-tests（两档各1087，90文件，Python27/shell2）通过，strict 8/8。cmd 全包一次临时 PG 拒绝连接导致单例失败，该例原代码独立复跑通过；不把首次全量改记为成功。精确读数见 evidence/r7-immutable-confirmation/approved-policy-validation.json。
@@ -103,3 +103,8 @@
 ## S-R67-CLOSEOUT 交接
 
 2026-11-27 qwen38mvb4；发布SOURCE 147a1cfcde249bba2208d41a3f565f0ab95621ae、结项基 09952ed533324cf8ae290921dfb2151a3a465298。完成：本变更原已勾任务逐条核对并保持原完成层次（与r66清账逐条原文/状态比对零漂移），可取证据见 docs/reviews/r67-closeout-20261127/TABLE.md；本次A运维结项复核 138ced6f77997cd122cb4836915435352f4b51d9 通过（r67现网SafetyHold＋㊿-补195裁定五MANUAL_ACCEPT，非SWITCH_PASS，不构成本变更专项业务验收）。阻塞/未完成：真实提供方/ACL/版本策略接线、QA及预发未完成，bridge默认503；保留T-03至08。 下一步：组长/业主/独立QA按原缺口另排，未获新增业务验收不改勾、不归档；不执行方案甲第4～7步。
+
+
+## r691b 结项交接（2026-12-01）
+
+coder56solzzc；发布基 acc84f98cf1f871acfc36e48196573d6d8ef9a0f。完成：逐项复核，已勾项所附Git坐标可cat-file读取。阻塞/保留：保留未归档；未完成：T-03,T-04,T-05,T-06,T-07,T-08。下一步：由组长或原任务owner落实上列未完成项，取得真实证据后再勾；本次不归档。

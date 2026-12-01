@@ -1,14 +1,14 @@
 ## Tasks
 
-- [x] T-01 正式化冻结 PWA-001～007 增量规格，核对路由/认证/响应头基线与代码位置
-- [x] T-02 编写可追溯图标生成脚本，生成四尺寸图稿并登记命令、SHA、尺寸及品牌待确认标记
-- [x] T-03 实现 manifest、图标、SW、离线页、受认证 `/console/` 路由、登录/Console 提示与登出清理
-- [x] T-04 增加 Go 路由、响应头、精确白名单、认证失败和错误路由回归
-- [x] T-05 增加 PWA Chromium/WebKit 浏览器场景，含 393px、A/B CacheStorage canary、更新与离线
-- [x] T-06 至少八把撤修刀，逐刀确认业务断言红与恢复绿
-- [x] T-07 完整 runner、Go cmd/workpulse 与 m8 PG strict、OpenSpec strict 门及具名 SKIP 收口
-- [x] T-08 记录 iOS/Android 真机安装格为人工验收 SKIP；报告需求对照表、门读数、刀矩阵与逐名 SKIP
-- [x] T-09 更新本文件交接记录，普通推送作者分支并核 ls-remote，交独立复核
+- [x] T-01 正式化冻结 PWA-001～007 增量规格，核对路由/认证/响应头基线与代码位置 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-02 编写可追溯图标生成脚本，生成四尺寸图稿并登记命令、SHA、尺寸及品牌待确认标记 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-03 实现 manifest、图标、SW、离线页、受认证 `/console/` 路由、登录/Console 提示与登出清理 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-04 增加 Go 路由、响应头、精确白名单、认证失败和错误路由回归 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-05 增加 PWA Chromium/WebKit 浏览器场景，含 393px、A/B CacheStorage canary、更新与离线 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-06 至少八把撤修刀，逐刀确认业务断言红与恢复绿 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-07 完整 runner、Go cmd/workpulse 与 m8 PG strict、OpenSpec strict 门及具名 SKIP 收口 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-08 记录 iOS/Android 真机安装格为人工验收 SKIP；报告需求对照表、门读数、刀矩阵与逐名 SKIP 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-09 更新本文件交接记录，普通推送作者分支并核 ls-remote，交独立复核 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
 
 ## 交接记录
 
@@ -16,33 +16,33 @@
 
 ## REWORK-1 (2026-11-24)
 
-- [x] R1 exact same-origin `/console` legacy message alias; keep `/console/` worker scope.
-- [x] R2 top-level frame safety aggregation, dirty/pending-write coverage, and red/restore knife.
-- [x] R3 fixed PWA controls and six layout cases at 1280×900/393×900, both PWA-only and with temporary renderer hotfix blob `b180987e…`.
-- [x] R4 preserve `fmt.Fprintf(w, \`` fixture extraction and serve PWA routes in offstate fixture.
-- [x] R5 runner registers Chromium and WebKit PWA legs; routing selftest proves WebKit business red affects aggregate.
-- [x] Local Go strict, OpenSpec strict, and full browser runner collected; 62/64 browser suites rc=0, two WebKit PWA legs rc=3 due named host-library absence. Coder56 supplementary WebKit review remains pending.
-- [x] O1 WebKit retired-worker side-app CacheStorage loss documented as engine boundary; S006 WebKit cell directs real-device recheck.
+- [x] R1 exact same-origin `/console` legacy message alias; keep `/console/` worker scope. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] R2 top-level frame safety aggregation, dirty/pending-write coverage, and red/restore knife. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] R3 fixed PWA controls and six layout cases at 1280×900/393×900, both PWA-only and with temporary renderer hotfix blob `b180987e…`. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] R4 preserve `fmt.Fprintf(w, \`` fixture extraction and serve PWA routes in offstate fixture. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] R5 runner registers Chromium and WebKit PWA legs; routing selftest proves WebKit business red affects aggregate. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] Local Go strict, OpenSpec strict, and full browser runner collected; 62/64 browser suites rc=0, two WebKit PWA legs rc=3 due named host-library absence. Coder56 supplementary WebKit review remains pending. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] O1 WebKit retired-worker side-app CacheStorage loss documented as engine boundary; S006 WebKit cell directs real-device recheck. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
 
 Commits: product `50526914`; tests `8438344b`; rework report and raw gate evidence are under `docs/reviews/togpt60lunazzc-pwa-impl-20261124/`.
 
 ## REWORK-2 (2026-11-24)
 
-- [x] R2 install frame write monitoring before renderer scripts; missing/stale monitoring fails closed; accepted sendBeacon remains pending without a server completion signal. Both narrow mutants are red at their business assertions and the restored implementation passes.
-- [x] R3 move Console PWA controls into the existing toolbar; PWA-only and renderer-hotfix overlay cases pass at desktop and 393px, with main height equal to the viewport and both renderer hit targets reachable.
-- [x] R4 wait for the expected renderer-frame URL, complete document, and draft element instead of initial about:blank; business assertions remain unchanged.
-- [x] Chromium PWA contract 44 assertions, console mobile 38/38, Go strict m8/cmd-workpulse, and OpenSpec strict collected; see `docs/reviews/togpt60lunazzc-pwa-impl-20261124/REWORK-2.md` and `evidence/rework-2/`.
-- [x] Real-WebKit supplementary contract remains with coder56 because this host lacks the recorded WebKit libraries. Full browser runner also recorded the previously adjudicated load-sensitive `renderer_flood_stress` red without rerunning to overwrite it.
+- [x] R2 install frame write monitoring before renderer scripts; missing/stale monitoring fails closed; accepted sendBeacon remains pending without a server completion signal. Both narrow mutants are red at their business assertions and the restored implementation passes. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] R3 move Console PWA controls into the existing toolbar; PWA-only and renderer-hotfix overlay cases pass at desktop and 393px, with main height equal to the viewport and both renderer hit targets reachable. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] R4 wait for the expected renderer-frame URL, complete document, and draft element instead of initial about:blank; business assertions remain unchanged. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] Chromium PWA contract 44 assertions, console mobile 38/38, Go strict m8/cmd-workpulse, and OpenSpec strict collected; see `docs/reviews/togpt60lunazzc-pwa-impl-20261124/REWORK-2.md` and `evidence/rework-2/`. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] Real-WebKit supplementary contract remains with coder56 because this host lacks the recorded WebKit libraries. Full browser runner also recorded the previously adjudicated load-sensitive `renderer_flood_stress` red without rerunning to overwrite it. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
 
 Commits: REWORK-2 product/test `9f56cc77`; evidence and report will follow as an additive commit.
 
 ## REWORK-3 (2026-11-24)
 
-- [x] R3-N responsive 393px help + waiting-update layout; update button center stays in viewport and is hit-testable; desktop and `b180987e` overlay layout remain green.
-- [x] R4-N mutation knives use current `ownSafety` anchor; all 12 PWA knives require at least one replacement and fail at a business assertion; restored contract is 44/44.
-- [x] Go strict m8 1690 PASS/45 SKIP; cmd/workpulse 297 PASS/9 SKIP; OpenSpec strict 61/61.
-- [x] Full runner WebKit legs remain named rc=3 host-dependency skips for coder56; `scripts/run-build-tests.sh` helper test discovery failed for four listed modules. See `docs/reviews/togpt60lunazzc-pwa-impl-20261124/REWORK-3.md` and `evidence/rework-3/`.
-- [x] Additive integration note records that `b180987e` lacks PWA early bootstrap and both changes must be composed.
+- [x] R3-N responsive 393px help + waiting-update layout; update button center stays in viewport and is hit-testable; desktop and `b180987e` overlay layout remain green. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] R4-N mutation knives use current `ownSafety` anchor; all 12 PWA knives require at least one replacement and fail at a business assertion; restored contract is 44/44. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] Go strict m8 1690 PASS/45 SKIP; cmd/workpulse 297 PASS/9 SKIP; OpenSpec strict 61/61. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] Full runner WebKit legs remain named rc=3 host-dependency skips for coder56; `scripts/run-build-tests.sh` helper test discovery failed for four listed modules. See `docs/reviews/togpt60lunazzc-pwa-impl-20261124/REWORK-3.md` and `evidence/rework-3/`. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] Additive integration note records that `b180987e` lacks PWA early bootstrap and both changes must be composed. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
 
 - [ ] T-10 业主/授权真机完成iOS Safari与Android Chrome实际安装/冷启动及登录退出撤销格并回写；记录SKIP不等于执行，WebKit不替代物理设备。
 
@@ -77,3 +77,8 @@ Commits: REWORK-2 product/test `9f56cc77`; evidence and report will follow as an
 ## S-R67-CLOSEOUT 交接
 
 2026-11-27 qwen38mvb4；发布SOURCE 147a1cfcde249bba2208d41a3f565f0ab95621ae、结项基 09952ed533324cf8ae290921dfb2151a3a465298。完成：本变更原已勾任务逐条核对并保持原完成层次（与r66清账逐条原文/状态比对零漂移），可取证据见 docs/reviews/r67-closeout-20261127/TABLE.md；本次A运维结项复核 138ced6f77997cd122cb4836915435352f4b51d9 通过（r67现网SafetyHold＋㊿-补195裁定五MANUAL_ACCEPT，非SWITCH_PASS，不构成本变更专项业务验收）。阻塞/未完成：T-10 iOS/Android物理安装、冷启动、登录/退出撤销未执行；自动化已完成但不替代真机。 下一步：组长/业主/独立QA按原缺口另排，未获新增业务验收不改勾、不归档；不执行方案甲第4～7步。
+
+
+## r691b 结项交接（2026-12-01）
+
+coder56solzzc；发布基 acc84f98cf1f871acfc36e48196573d6d8ef9a0f。完成：逐项复核，已勾项所附Git坐标可cat-file读取。阻塞/保留：保留未归档；未完成：T-10。下一步：由组长或原任务owner落实上列未完成项，取得真实证据后再勾；本次不归档。

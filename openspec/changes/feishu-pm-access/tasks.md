@@ -1,11 +1,18 @@
 ## Tasks
-- [x] T-01 实体、迁移、审计、原子认领与撤销。
-- [x] T-02 Console生成/查看/撤销与可信入站目标选择。
-- [x] T-03 双向收发、持久outbox、发前守卫与旧规则兼容。
-- [x] T-04 PG/浏览器/撤修与整门；报告回退和坐标。
+- [x] T-01 实体、迁移、审计、原子认领与撤销。 【r691b完成证据：docs/reviews/feishu-pm-access-20261201/REPORT.md @ 32485606d927233b880560dbf008eb4ba2eb5c2b 】
+- [x] T-02 Console生成/查看/撤销与可信入站目标选择。 【r691b完成证据：docs/reviews/feishu-pm-access-20261201/REPORT.md @ 32485606d927233b880560dbf008eb4ba2eb5c2b 】
+- [x] T-03 双向收发、持久outbox、发前守卫与旧规则兼容。 【r691b完成证据：docs/reviews/feishu-pm-access-20261201/REPORT.md @ 32485606d927233b880560dbf008eb4ba2eb5c2b 】
+- [x] T-04 PG/浏览器/撤修与整门；报告回退和坐标。 【r691b完成证据：docs/reviews/feishu-pm-access-20261201/REPORT.md @ 32485606d927233b880560dbf008eb4ba2eb5c2b 】
+- [ ] T-05 业主真实租户验收：CYL→dataconnector、LZJ→opuszzcgmail双向收发与撤销，由组长安排真实租户并收取业主确认；rulings㊿-补239/240仍为待验收，不以本地合成或PG测试替代。
+
 ## 交接记录
 2026-12-01 coder56solzzc：基03884457开工；已回执，正在实施；无部署授权；下一步产品与真测试。
 
 2026-12-01 coder56solzzc，源0f12f9c9：实体/Console/收发实现与本地PG、WS及UI分段验证完成；冻结来源优先及JSON转义脱敏补回归；无授权或环境阻塞，下一步在新干净源码锚重跑完整门与17刀，T-04未结项，不作验收。
 
 2026-12-01 coder56solzzc：SOURCE8501d6a8完整门、m8/cmd PG严格门、相关双引擎浏览器、OpenSpec79/0、17业务红撤修完成。驱动57802ecc单列provenance；保留全部原失败与SKIP，证据SHA清单随文档提交。下一步交独立复核，不部署、不自行验收。
+
+
+## r691b 结项交接（2026-12-01）
+
+coder56solzzc；发布基 acc84f98cf1f871acfc36e48196573d6d8ef9a0f。完成：逐项复核，已勾项所附Git坐标可cat-file读取。阻塞/保留：保留未归档；未完成：T-05。下一步：由组长或原任务owner落实上列未完成项，取得真实证据后再勾；本次不归档。
