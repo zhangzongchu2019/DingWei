@@ -24,7 +24,8 @@ import time
 from contextlib import contextmanager
 from pathlib import Path
 
-SOCK = os.environ.get("SH_MCP_IPC_SOCK", "/run/sessionhelper/dingwei-mcp.sock")
+_IPC_ENV = os.environ
+SOCK = _IPC_ENV.get("SH_MCP_IPC_SOCK") or _IPC_ENV.get("DINGWEI_MCP_IPC_SOCK", "")
 TIMEOUT = 10.0
 try:
     from .ipc_limits import MESSAGE_BODY_MAX_BYTES, IPC_REQUEST_MAX_BYTES
@@ -197,7 +198,14 @@ def ipc_send(to: str, body: str, request_id=None, *, status=False) -> dict:
     if len(raw)-1>IPC_REQUEST_MAX_BYTES:return {'ok':False,'outcome':dict(unknown,outcome='definitive_failure',accepted_by='none',phase='rejected',reason='request_too_large')}
     sock=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM);sock.settimeout(TIMEOUT)
     try:
-        sock.connect(SOCK);sock.sendall(raw);buf=b''
+        address=SOCK
+        if not address:
+            # Load only our installed sibling, never an unrelated PYTHONPATH module.
+            import importlib.util
+            spec=importlib.util.spec_from_file_location('_dingwei_ipc_discovery',Path(__file__).with_name('ipc_discovery.py'))
+            discovery=importlib.util.module_from_spec(spec);spec.loader.exec_module(discovery)
+            address=discovery.resolve(_IPC_ENV)
+        sock.connect(address);sock.sendall(raw);buf=b''
         while b'\n' not in buf:
             ch=sock.recv(4096)
             if not ch:break
@@ -207,8 +215,8 @@ def ipc_send(to: str, body: str, request_id=None, *, status=False) -> dict:
         if not isinstance(resp,dict) or type(resp.get('ok')) is not bool:raise ValueError('invalid_response')
         resp['_caller_request_id']=rid
         return resp
-    except (OSError,ValueError):
-        return {'ok':False,'outcome':unknown,'request_id':rid}
+    except (OSError,ValueError,ImportError):
+        return {'ok':False,'outcome':unknown,'request_id':rid,'error':'IPC socket unavailable; set SH_MCP_IPC_SOCK or DINGWEI_MCP_IPC_SOCK; keep request_id and query status, do not blindly resend'}
     finally:sock.close()
 
 
@@ -260,6 +268,7 @@ def main() -> None:
         try:resp=ipc_send(recipient,body,rid)
         except (ValueError,OSError,sqlite3.Error):
             print(json.dumps({'phase':'rejected','accepted_by':'none','outcome':'definitive_failure','reason':'caller_journal_unavailable','request_id':rid,'status_ref':rid,'retryable':True}));sys.exit(1)
+    if resp.get('error','').startswith('IPC socket unavailable;'):print(resp['error'],file=sys.stderr)
     expected=resp.get('_caller_request_id') or resp.get('request_id') or rid
     out=resp.get('outcome')
     if resp.get('ok') is False and not isinstance(out,dict):

@@ -20,11 +20,11 @@ ALLOWED = {
     "app.py": (7, "启动时清理代理变量（1 处 pop）及同批变量的诊断打印（1 行里 2 处读取）：改写/检视同一批进程环境，"
                   "不是读配置；硬迁到入口会改变语义。另 main() 里 2 处：进程入口把环境整体交给入网引导"
                   "（enroll.enabled_for_env / prepare_client_env），与 config 入口同类，不是读某个配置项。"
-                  "另 install_upload_command 2 处【写】：导出 DINGWEI_MCP_IPC_SOCK、把 ~/.dingwei/bin 放到 PATH 前，"
+                  "另 install_send_script 1处【写】统一导出两个socket变量和发现文件，install_upload_command 1处写PATH，"
                   "供 CLI 子进程继承以运行 dingwei-file（R-V2-AGENT-FILE-UPLOAD）；读取仍走 env_get"),
     "mcp_shim.py": (1, "自包含入口：无包内 import，可能被当脚本直接启动，加相对 import 会改启动语义"),
     "dingwei_file.py": (1, "自包含入口：同 mcp_shim"),
-    "send_dingwei.py": (2, "被拷贝成 ~/.dingwei/send.py 单文件独立运行，无法 import 包；读取 IPC socket 入口与尚无已注册 helper 策略时的 SH_OUTBOUND_CALLER_RETENTION_SECONDS（只验证时间窗，不读取凭据），不再读 SH_KEY_ID 推断接收方"),
+    "send_dingwei.py": (2, "被拷贝成 ~/.dingwei/send.py 与stdlib ipc_discovery同目录独立运行，无法 import 包；读取 IPC socket 入口与尚无已注册 helper 策略时的 SH_OUTBOUND_CALLER_RETENTION_SECONDS（只验证时间窗，不读取凭据），不再读 SH_KEY_ID 推断接收方"),
 }
 
 
