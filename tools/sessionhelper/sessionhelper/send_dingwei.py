@@ -268,7 +268,7 @@ def main() -> None:
         try:resp=ipc_send(recipient,body,rid)
         except (ValueError,OSError,sqlite3.Error):
             print(json.dumps({'phase':'rejected','accepted_by':'none','outcome':'definitive_failure','reason':'caller_journal_unavailable','request_id':rid,'status_ref':rid,'retryable':True}));sys.exit(1)
-    if resp.get('error','').startswith('IPC socket unavailable;'):print(resp['error'],file=sys.stderr)
+    if isinstance(resp.get('error'),str) and resp['error'].startswith('IPC socket unavailable;'):print(resp['error'],file=sys.stderr)
     expected=resp.get('_caller_request_id') or resp.get('request_id') or rid
     out=resp.get('outcome')
     if resp.get('ok') is False and not isinstance(out,dict):
