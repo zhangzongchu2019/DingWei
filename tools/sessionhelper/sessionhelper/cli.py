@@ -299,7 +299,7 @@ class CLIAdapter:
         subprocess.run(["tmux", "kill-session", "-t", self.tmux_session], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5)
         # Existing tmux servers do not inherit arbitrary new client variables.
         ipc_env = [name + "=" + str(env_get(name, "") or "") for name in
-                   ("SH_MCP_IPC_SOCK", "DINGWEI_MCP_IPC_SOCK", "DINGWEI_MCP_IPC_DISCOVERY")]
+                   ("SH_MCP_IPC_SOCK", "DINGWEI_MCP_IPC_SOCK", "DINGWEI_MCP_IPC_DISCOVERY", "DINGWEI_MCP_IPC_IDENTITY")]
         command = ["env", *ipc_env, *self.command]
         cmd = ["tmux", "new-session", "-d", "-s", self.tmux_session, "-c", self.cwd, shlex.join(command)]
         subprocess.run(cmd, check=True, timeout=30)

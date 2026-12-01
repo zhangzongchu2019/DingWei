@@ -632,6 +632,7 @@ async def serve_ipc(
     delivery_status_handler: _SpecHandler | None = None,
     heartbeat_handler: _SpecHandler | None = None,
     replace_existing: bool = True,
+    on_bound=None,
 ) -> None:
     """Start a Unix-domain socket server.
 
@@ -682,6 +683,8 @@ async def serve_ipc(
         listener.listen(64)
         listener.setblocking(False)
         print(f"[ipc_listener] listening on {socket_path}", flush=True)
+        if on_bound is not None:
+            on_bound()
         if bound is not None:
             bound.set()
         while True:

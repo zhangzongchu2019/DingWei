@@ -35,14 +35,28 @@ def private_directory(path):
         raise EndpointUnavailable('unsafe endpoint directory')
 
 
-def publish(home,seat,socket_path):
+def identity(seat,key_id,socket_path):
+    """Non-secret config binding inherited before CLI adapters snapshot env."""
+    return {'seat':seat,'key_id':key_id,'socket':str(Path(socket_path).absolute())}
+
+
+def record_path(home,seat,socket_path):
+    name=hashlib.sha256((seat+'\0'+str(Path(socket_path).absolute())).encode()).hexdigest()[:24]+'.json'
+    return Path(home)/'.dingwei'/'ipc-endpoints'/name
+
+
+def publish(home,seat,socket_path,key_id):
     base=Path(home)/'.dingwei'
     base.mkdir(parents=True,exist_ok=True,mode=0o700);private_directory(base)
     directory=base/'ipc-endpoints'
     directory.mkdir(exist_ok=True,mode=0o700);private_directory(directory)
-    name=hashlib.sha256((seat+'\0'+str(Path(socket_path).absolute())).encode()).hexdigest()[:24]+'.json'
+    name=record_path(home,seat,socket_path).name
     _,started=process_identity(os.getpid())
-    value={'version':1,'seat':seat,'helper_pid':os.getpid(),'helper_start':started,'socket':str(Path(socket_path).absolute())}
+    info=os.lstat(socket_path)
+    if not stat.S_ISSOCK(info.st_mode) or info.st_uid!=os.getuid():
+        raise EndpointUnavailable('helper socket is not bound')
+    value=dict(identity(seat,key_id,socket_path),version=2,helper_pid=os.getpid(),helper_start=started,
+               socket_dev=info.st_dev,socket_ino=info.st_ino)
     fd,tmp=tempfile.mkstemp(prefix='.endpoint-',dir=directory)
     try:
         with os.fdopen(fd,'w') as f:json.dump(value,f);f.flush();os.fsync(f.fileno())
@@ -58,6 +72,11 @@ def resolve(env):
     home=Path(env.get('HOME') or Path.home()).absolute()
     directory=home/'.dingwei'/'ipc-endpoints'
     try:
+        expected=json.loads(env.get('DINGWEI_MCP_IPC_IDENTITY',''))
+        if not isinstance(expected,dict) or set(expected)!={'seat','key_id','socket'}:
+            raise EndpointUnavailable('missing seat binding')
+        if not all(isinstance(expected[k],str) for k in expected) or not expected['seat'] or not expected['key_id'] or not os.path.isabs(expected['socket']):
+            raise EndpointUnavailable('invalid seat binding')
         private_directory(directory.parent);private_directory(directory)
         hinted=env.get('DINGWEI_MCP_IPC_DISCOVERY')
         if hinted:
@@ -79,12 +98,15 @@ def resolve(env):
                     info=os.fstat(f.fileno())
                     if not stat.S_ISREG(info.st_mode) or info.st_uid!=os.getuid() or info.st_mode&0o077 or info.st_size>8192:continue
                     item=json.load(f)
-                if item.get('version')!=1 or type(item.get('helper_pid')) is not int:continue
+                if item.get('version')!=2 or type(item.get('helper_pid')) is not int:continue
+                if any(item.get(k)!=v for k,v in expected.items()):continue
                 if ancestors.get(item['helper_pid'])!=item.get('helper_start'):continue
                 address=item.get('socket')
                 if not isinstance(address,str) or not os.path.isabs(address):continue
                 info=os.lstat(address)
                 if not stat.S_ISSOCK(info.st_mode) or info.st_uid!=os.getuid():continue
+                if type(item.get('socket_dev')) is not int or type(item.get('socket_ino')) is not int:continue
+                if (info.st_dev,info.st_ino)!=(item['socket_dev'],item['socket_ino']):continue
                 matches.append(address)
             except (OSError,ValueError,TypeError,AttributeError):continue
         if len(matches)==1:return matches[0]

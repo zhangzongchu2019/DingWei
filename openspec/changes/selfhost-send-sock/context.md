@@ -6,3 +6,5 @@
 测试本机隔离HOME/WP地址/DB/短TMPDIR，剥继承SH_/DINGWEI_，真实helper只连本地WS，CLI不调用模型；容器格模拟目录布局，不冒称进入lgx机器或Docker部署。
 
 最终固定SOURCE1ca7818a；完整构建两profile及strict绿，实进程/基线/变异证据见docs/reviews/selfhost-send-sock-20261201。官方.51六入口文件等于edb，现场私有脚本仍未取得，不宣称现场定因全闭合或Mac/Docker实机验收。源码冻结后仅追加文档证据。
+
+2026-12-01复核返工：新增DINGWEI_MCP_IPC_IDENTITY（配置身份，不是凭据），version2发现记录；ipc_listener.listen后on_bound同步发布、app绑定回调与tmux第四变量。新增2用例，总专项9+环境检查4=13；测试文件数仍101。旧候选3e0e4d4d保留，不改写。
