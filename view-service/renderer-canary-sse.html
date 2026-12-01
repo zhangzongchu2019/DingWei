@@ -2850,9 +2850,18 @@
     // Draft plaintext remains in this page. Only typed transaction controls leave it.
     const inputSafety = { enabled:/* VS_INJECT_SAFETY */ false, epoch:'', leaseUntil:0, registering:null,
       tx:null, deferred:null, composing:false, submit:false };
+    inputSafety.required=inputSafety.enabled;
     const injectionNotice = document.createElement('div');
     injectionNotice.id='injectionSafetyNotice'; injectionNotice.setAttribute('role','status');
     injectionNotice.hidden=true; humanInput.parentElement.insertBefore(injectionNotice,humanInput);
+    function syncInputSafetyReadiness() {
+      if(inputSafety.tx||inputSafety.composing)return;
+      const blocked=inputSafety.enabled&&inputSafety.leaseUntil<=Date.now();
+      humanInput.readOnly=blocked;
+      if(blocked){injectionNotice.dataset.readiness='1';injectionNotice.textContent='输入保护连接中，请稍候';injectionNotice.hidden=false;}
+      else if(injectionNotice.dataset.readiness==='1'){injectionNotice.hidden=true;delete injectionNotice.dataset.readiness;}
+    }
+    syncInputSafetyReadiness();
     async function sendInputSafety(action, operation={}) {
       if(stats.readonly) throw new Error('页面只读，不能确认注入');
       if(stats.authMode==='view_page_v2') await prepareViewWrite();
@@ -2871,11 +2880,12 @@
       inputSafety.registering=(async()=>{
         const result=await sendInputSafety('register');
         if(inputSafety.epoch!==epoch)return false;
-        if(result.supported===false){inputSafety.enabled=false;inputSafety.leaseUntil=0;return false;}
+        if(result.supported===false){inputSafety.enabled=false;inputSafety.required=false;inputSafety.leaseUntil=0;syncInputSafetyReadiness();return false;}
         inputSafety.leaseUntil=result.state==='registered'?Date.now()+Math.min(10000,result.lease_ms||0):0;
+        syncInputSafetyReadiness();
         return inputSafety.leaseUntil>Date.now();
       })();
-      try{return await inputSafety.registering;}finally{inputSafety.registering=null;}
+      try{return await inputSafety.registering;}catch(error){inputSafety.leaseUntil=0;syncInputSafetyReadiness();throw error;}finally{inputSafety.registering=null;}
     }
     function restoreInjectionDraft(tx) {
       if(inputSafety.tx!==tx)return;
@@ -2897,6 +2907,7 @@
       if(refocus&&!humanInput.disabled){humanInput.focus({preventScroll:true});humanInput.setSelectionRange(queued.start,queued.end,queued.direction);}
       humanInput.dispatchEvent(new Event('input',{bubbles:true}));
       humanInput.scrollTop=queued.scroll;
+      syncInputSafetyReadiness();
       const deferred=inputSafety.deferred;inputSafety.deferred=null;
       if(deferred)handleInjectionSafety(deferred);
       else if(inputSafety.submit){inputSafety.submit=false;queueMicrotask(()=>doSend());}
@@ -2905,7 +2916,7 @@
       if(!data||typeof data!=='object'||typeof data.epoch!=='string'||!/^[a-f0-9]{32}$/.test(data.epoch))return;
       if(data.stage==='available') {
         if(inputSafety.epoch&&inputSafety.epoch!==data.epoch){inputSafety.submit=false;inputSafety.deferred=null;inputSafety.leaseUntil=0;if(inputSafety.tx)restoreInjectionDraft(inputSafety.tx);}
-        inputSafety.epoch=data.epoch;inputSafety.enabled=true;
+        inputSafety.epoch=data.epoch;inputSafety.enabled=true;inputSafety.required=true;syncInputSafetyReadiness();
         registerInputSafety().catch(()=>{inputSafety.leaseUntil=0;});return;
       }
       if(data.epoch!==inputSafety.epoch||typeof data.transaction!=='string'||!/^[a-f0-9]{32}$/.test(data.transaction))return;
@@ -2934,15 +2945,17 @@
       const tx=inputSafety.tx;if(!tx||tx.id!==data.transaction)return;
       if(data.stage==='abort'){inputSafety.submit=false;restoreInjectionDraft(tx);return;}
       if(data.stage==='commit'&&!tx.finishTimer){
-        injectionNotice.textContent=`已插入来自 ${tx.source} 的消息`;injectionNotice.hidden=false;
+        delete injectionNotice.dataset.readiness;injectionNotice.textContent=`已插入来自 ${tx.source} 的消息`;injectionNotice.hidden=false;
         tx.finishTimer=setTimeout(()=>restoreInjectionDraft(tx),1000);
       }
     }
     humanInput.addEventListener('compositionstart',()=>{inputSafety.composing=true;});
-    humanInput.addEventListener('compositionend',()=>{inputSafety.composing=false;});
+    humanInput.addEventListener('compositionend',()=>{inputSafety.composing=false;syncInputSafetyReadiness();});
+    humanInput.addEventListener('beforeinput',event=>{if(!inputSafety.tx&&!inputSafety.composing&&!event.isComposing&&inputSafety.enabled&&inputSafety.leaseUntil<=Date.now()){event.preventDefault();syncInputSafetyReadiness();registerInputSafety().catch(()=>{});}},true);
     humanInput.addEventListener('focus',()=>{if(inputSafety.tx)inputSafety.tx.shadow.focus({preventScroll:true});});
-    setInterval(()=>{if(inputSafety.enabled&&!stats.readonly&&!inputSafety.tx)registerInputSafety().catch(()=>{inputSafety.leaseUntil=0;});},3000);
-    window.addEventListener('pagehide',()=>{inputSafety.enabled=false;inputSafety.submit=false;inputSafety.deferred=null;if(inputSafety.tx)restoreInjectionDraft(inputSafety.tx);});
+    setInterval(()=>{syncInputSafetyReadiness();if(inputSafety.enabled&&!stats.readonly&&!inputSafety.tx)registerInputSafety().catch(()=>{});},3000);
+    window.addEventListener('pagehide',()=>{inputSafety.enabled=false;inputSafety.leaseUntil=0;inputSafety.submit=false;inputSafety.deferred=null;if(inputSafety.tx)restoreInjectionDraft(inputSafety.tx);if(inputSafety.required)humanInput.readOnly=true;});
+    window.addEventListener('pageshow',()=>{if(inputSafety.required){inputSafety.enabled=true;inputSafety.leaseUntil=0;syncInputSafetyReadiness();registerInputSafety().catch(()=>{});}});
 
     function handleIncomingEvent(ev) {
       if(ev?.kind==='injection_safety'){if(!ev._history)handleInjectionSafety(ev.data);return;}
