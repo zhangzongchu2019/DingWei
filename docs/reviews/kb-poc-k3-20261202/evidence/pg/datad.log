@@ -1,0 +1,517 @@
+{"Time":"2026-12-02T15:44:50.119336318Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/datad"}
+{"Time":"2026-12-02T15:44:50.119568166Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc"}
+{"Time":"2026-12-02T15:44:50.130495908Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestAssignSoleWritePath"}
+{"Time":"2026-12-02T15:44:50.130548633Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestAssignSoleWritePath","Output":"=== RUN   TestAssignSoleWritePath\n"}
+{"Time":"2026-12-02T15:44:50.130495848Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestPublicationCrashChild"}
+{"Time":"2026-12-02T15:44:50.130593388Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestPublicationCrashChild","Output":"=== RUN   TestPublicationCrashChild\n"}
+{"Time":"2026-12-02T15:44:50.130607097Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestPublicationCrashChild","Output":"--- PASS: TestPublicationCrashChild (0.00s)\n"}
+{"Time":"2026-12-02T15:44:50.130611317Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestPublicationCrashChild","Elapsed":0}
+{"Time":"2026-12-02T15:44:50.130616926Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestActualKillLeavesNoPartialPublication"}
+{"Time":"2026-12-02T15:44:50.130619756Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestActualKillLeavesNoPartialPublication","Output":"=== RUN   TestActualKillLeavesNoPartialPublication\n"}
+{"Time":"2026-12-02T15:44:50.130623325Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestActualKillLeavesNoPartialPublication/before_generation_rename"}
+{"Time":"2026-12-02T15:44:50.130626135Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestActualKillLeavesNoPartialPublication/before_generation_rename","Output":"=== RUN   TestActualKillLeavesNoPartialPublication/before_generation_rename\n"}
+{"Time":"2026-12-02T15:44:50.283313466Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestActualKillLeavesNoPartialPublication/before_generation_rename","Output":"    crash_test.go:126: SIGKILL window verified before_generation_rename pid 2835218\n"}
+{"Time":"2026-12-02T15:44:50.284785133Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestActualKillLeavesNoPartialPublication/before_generation_rename","Output":"--- PASS: TestActualKillLeavesNoPartialPublication/before_generation_rename (0.16s)\n"}
+{"Time":"2026-12-02T15:44:50.284795292Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestActualKillLeavesNoPartialPublication/before_generation_rename","Elapsed":0.16}
+{"Time":"2026-12-02T15:44:50.28481157Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestActualKillLeavesNoPartialPublication/before_pointer_rename"}
+{"Time":"2026-12-02T15:44:50.28481616Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestActualKillLeavesNoPartialPublication/before_pointer_rename","Output":"=== RUN   TestActualKillLeavesNoPartialPublication/before_pointer_rename\n"}
+{"Time":"2026-12-02T15:44:50.462817328Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestActualKillLeavesNoPartialPublication/before_pointer_rename","Output":"    crash_test.go:126: SIGKILL window verified before_pointer_rename pid 2835305\n"}
+{"Time":"2026-12-02T15:44:50.46433071Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestActualKillLeavesNoPartialPublication/before_pointer_rename","Output":"--- PASS: TestActualKillLeavesNoPartialPublication/before_pointer_rename (0.18s)\n"}
+{"Time":"2026-12-02T15:44:50.464340729Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestActualKillLeavesNoPartialPublication/before_pointer_rename","Elapsed":0.18}
+{"Time":"2026-12-02T15:44:50.464359647Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestActualKillLeavesNoPartialPublication","Output":"--- PASS: TestActualKillLeavesNoPartialPublication (0.34s)\n"}
+{"Time":"2026-12-02T15:44:50.464363857Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestActualKillLeavesNoPartialPublication","Elapsed":0.34}
+{"Time":"2026-12-02T15:44:50.464368316Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsBeforeBody"}
+{"Time":"2026-12-02T15:44:50.464371476Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsBeforeBody","Output":"=== RUN   TestReaderRejectsBeforeBody\n"}
+{"Time":"2026-12-02T15:44:50.504462349Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsBeforeBody","Output":"--- PASS: TestReaderRejectsBeforeBody (0.04s)\n"}
+{"Time":"2026-12-02T15:44:50.504493446Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsBeforeBody","Elapsed":0.04}
+{"Time":"2026-12-02T15:44:50.504499765Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderObjectBindingAndBounds"}
+{"Time":"2026-12-02T15:44:50.504502495Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderObjectBindingAndBounds","Output":"=== RUN   TestReaderObjectBindingAndBounds\n"}
+{"Time":"2026-12-02T15:44:50.561481648Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderObjectBindingAndBounds","Output":"--- PASS: TestReaderObjectBindingAndBounds (0.06s)\n"}
+{"Time":"2026-12-02T15:44:50.561518294Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderObjectBindingAndBounds","Elapsed":0.06}
+{"Time":"2026-12-02T15:44:50.561525943Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsEscapeAndConfig"}
+{"Time":"2026-12-02T15:44:50.561528973Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsEscapeAndConfig","Output":"=== RUN   TestReaderRejectsEscapeAndConfig\n"}
+{"Time":"2026-12-02T15:44:50.561532283Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsEscapeAndConfig/alternates"}
+{"Time":"2026-12-02T15:44:50.561534893Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsEscapeAndConfig/alternates","Output":"=== RUN   TestReaderRejectsEscapeAndConfig/alternates\n"}
+{"Time":"2026-12-02T15:44:50.605622015Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsEscapeAndConfig/alternates","Output":"--- PASS: TestReaderRejectsEscapeAndConfig/alternates (0.04s)\n"}
+{"Time":"2026-12-02T15:44:50.605662511Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsEscapeAndConfig/alternates","Elapsed":0.04}
+{"Time":"2026-12-02T15:44:50.6056699Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsEscapeAndConfig/include"}
+{"Time":"2026-12-02T15:44:50.60567414Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsEscapeAndConfig/include","Output":"=== RUN   TestReaderRejectsEscapeAndConfig/include\n"}
+{"Time":"2026-12-02T15:44:50.64977946Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsEscapeAndConfig/include","Output":"--- PASS: TestReaderRejectsEscapeAndConfig/include (0.04s)\n"}
+{"Time":"2026-12-02T15:44:50.649810907Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsEscapeAndConfig/include","Elapsed":0.04}
+{"Time":"2026-12-02T15:44:50.649822476Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsEscapeAndConfig/symlink"}
+{"Time":"2026-12-02T15:44:50.649825786Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsEscapeAndConfig/symlink","Output":"=== RUN   TestReaderRejectsEscapeAndConfig/symlink\n"}
+{"Time":"2026-12-02T15:44:50.690734349Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsEscapeAndConfig/symlink","Output":"--- PASS: TestReaderRejectsEscapeAndConfig/symlink (0.04s)\n"}
+{"Time":"2026-12-02T15:44:50.690765706Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsEscapeAndConfig/symlink","Elapsed":0.04}
+{"Time":"2026-12-02T15:44:50.690772255Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsEscapeAndConfig","Output":"--- PASS: TestReaderRejectsEscapeAndConfig (0.13s)\n"}
+{"Time":"2026-12-02T15:44:50.690775865Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsEscapeAndConfig","Elapsed":0.13}
+{"Time":"2026-12-02T15:44:50.690780704Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed"}
+{"Time":"2026-12-02T15:44:50.690783504Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed","Output":"=== RUN   TestContentAndMetadataFailClosed\n"}
+{"Time":"2026-12-02T15:44:50.73206658Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/owner"}
+{"Time":"2026-12-02T15:44:50.732100187Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/owner","Output":"=== RUN   TestContentAndMetadataFailClosed/owner\n"}
+{"Time":"2026-12-02T15:44:50.732113246Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/owner","Output":"--- PASS: TestContentAndMetadataFailClosed/owner (0.00s)\n"}
+{"Time":"2026-12-02T15:44:50.732123635Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/owner","Elapsed":0}
+{"Time":"2026-12-02T15:44:50.732129174Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/visibility"}
+{"Time":"2026-12-02T15:44:50.732132314Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/visibility","Output":"=== RUN   TestContentAndMetadataFailClosed/visibility\n"}
+{"Time":"2026-12-02T15:44:50.732137573Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/visibility","Output":"--- PASS: TestContentAndMetadataFailClosed/visibility (0.00s)\n"}
+{"Time":"2026-12-02T15:44:50.732142013Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/visibility","Elapsed":0}
+{"Time":"2026-12-02T15:44:50.732145773Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/type"}
+{"Time":"2026-12-02T15:44:50.732148862Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/type","Output":"=== RUN   TestContentAndMetadataFailClosed/type\n"}
+{"Time":"2026-12-02T15:44:50.732155082Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/type","Output":"--- PASS: TestContentAndMetadataFailClosed/type (0.00s)\n"}
+{"Time":"2026-12-02T15:44:50.732159751Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/type","Elapsed":0}
+{"Time":"2026-12-02T15:44:50.73216996Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/domain"}
+{"Time":"2026-12-02T15:44:50.73217848Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/domain","Output":"=== RUN   TestContentAndMetadataFailClosed/domain\n"}
+{"Time":"2026-12-02T15:44:50.732182569Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/domain","Output":"--- PASS: TestContentAndMetadataFailClosed/domain (0.00s)\n"}
+{"Time":"2026-12-02T15:44:50.732185939Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/domain","Elapsed":0}
+{"Time":"2026-12-02T15:44:50.732189728Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/owner-domain"}
+{"Time":"2026-12-02T15:44:50.732192868Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/owner-domain","Output":"=== RUN   TestContentAndMetadataFailClosed/owner-domain\n"}
+{"Time":"2026-12-02T15:44:50.732209706Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/owner-domain","Output":"--- PASS: TestContentAndMetadataFailClosed/owner-domain (0.00s)\n"}
+{"Time":"2026-12-02T15:44:50.732215486Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/owner-domain","Elapsed":0}
+{"Time":"2026-12-02T15:44:50.732220395Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/state"}
+{"Time":"2026-12-02T15:44:50.732223565Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/state","Output":"=== RUN   TestContentAndMetadataFailClosed/state\n"}
+{"Time":"2026-12-02T15:44:50.732228804Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/state","Output":"--- PASS: TestContentAndMetadataFailClosed/state (0.00s)\n"}
+{"Time":"2026-12-02T15:44:50.732233344Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/state","Elapsed":0}
+{"Time":"2026-12-02T15:44:50.732236704Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/version"}
+{"Time":"2026-12-02T15:44:50.732239534Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/version","Output":"=== RUN   TestContentAndMetadataFailClosed/version\n"}
+{"Time":"2026-12-02T15:44:50.732244043Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/version","Output":"--- PASS: TestContentAndMetadataFailClosed/version (0.00s)\n"}
+{"Time":"2026-12-02T15:44:50.732248953Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/version","Elapsed":0}
+{"Time":"2026-12-02T15:44:50.732253202Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/time"}
+{"Time":"2026-12-02T15:44:50.732256272Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/time","Output":"=== RUN   TestContentAndMetadataFailClosed/time\n"}
+{"Time":"2026-12-02T15:44:50.732261191Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/time","Output":"--- PASS: TestContentAndMetadataFailClosed/time (0.00s)\n"}
+{"Time":"2026-12-02T15:44:50.732268721Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/time","Elapsed":0}
+{"Time":"2026-12-02T15:44:50.73227289Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/deploy"}
+{"Time":"2026-12-02T15:44:50.73227562Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/deploy","Output":"=== RUN   TestContentAndMetadataFailClosed/deploy\n"}
+{"Time":"2026-12-02T15:44:50.732280259Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/deploy","Output":"--- PASS: TestContentAndMetadataFailClosed/deploy (0.00s)\n"}
+{"Time":"2026-12-02T15:44:50.732286279Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/deploy","Elapsed":0}
+{"Time":"2026-12-02T15:44:50.732290289Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/anchor-ref"}
+{"Time":"2026-12-02T15:44:50.732293358Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/anchor-ref","Output":"=== RUN   TestContentAndMetadataFailClosed/anchor-ref\n"}
+{"Time":"2026-12-02T15:44:50.732297468Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/anchor-ref","Output":"--- PASS: TestContentAndMetadataFailClosed/anchor-ref (0.00s)\n"}
+{"Time":"2026-12-02T15:44:50.732302627Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/anchor-ref","Elapsed":0}
+{"Time":"2026-12-02T15:44:50.732305787Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/anchor-blob"}
+{"Time":"2026-12-02T15:44:50.732309457Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/anchor-blob","Output":"=== RUN   TestContentAndMetadataFailClosed/anchor-blob\n"}
+{"Time":"2026-12-02T15:44:50.732313276Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/anchor-blob","Output":"--- PASS: TestContentAndMetadataFailClosed/anchor-blob (0.00s)\n"}
+{"Time":"2026-12-02T15:44:50.732325345Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/anchor-blob","Elapsed":0}
+{"Time":"2026-12-02T15:44:50.732328745Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/missing"}
+{"Time":"2026-12-02T15:44:50.732331525Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/missing","Output":"=== RUN   TestContentAndMetadataFailClosed/missing\n"}
+{"Time":"2026-12-02T15:44:50.732335234Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/missing","Output":"--- PASS: TestContentAndMetadataFailClosed/missing (0.00s)\n"}
+{"Time":"2026-12-02T15:44:50.732339464Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed/missing","Elapsed":0}
+{"Time":"2026-12-02T15:44:50.733797711Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed","Output":"--- PASS: TestContentAndMetadataFailClosed (0.04s)\n"}
+{"Time":"2026-12-02T15:44:50.733803661Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestContentAndMetadataFailClosed","Elapsed":0.04}
+{"Time":"2026-12-02T15:44:50.73381043Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestChunksAndManifestAreBounded"}
+{"Time":"2026-12-02T15:44:50.733816169Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestChunksAndManifestAreBounded","Output":"=== RUN   TestChunksAndManifestAreBounded\n"}
+{"Time":"2026-12-02T15:44:50.781389341Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestChunksAndManifestAreBounded","Output":"--- PASS: TestChunksAndManifestAreBounded (0.05s)\n"}
+{"Time":"2026-12-02T15:44:50.781427497Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestChunksAndManifestAreBounded","Elapsed":0.05}
+{"Time":"2026-12-02T15:44:50.781437156Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestAtomicGenerationAndFailure"}
+{"Time":"2026-12-02T15:44:50.781442326Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestAtomicGenerationAndFailure","Output":"=== RUN   TestAtomicGenerationAndFailure\n"}
+{"Time":"2026-12-02T15:44:50.960116338Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestAtomicGenerationAndFailure","Output":"--- PASS: TestAtomicGenerationAndFailure (0.18s)\n"}
+{"Time":"2026-12-02T15:44:50.960146415Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestAtomicGenerationAndFailure","Elapsed":0.18}
+{"Time":"2026-12-02T15:44:50.960160424Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestMissingGateAndBudgetsKeepOld"}
+{"Time":"2026-12-02T15:44:50.960163154Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestMissingGateAndBudgetsKeepOld","Output":"=== RUN   TestMissingGateAndBudgetsKeepOld\n"}
+{"Time":"2026-12-02T15:44:51.107533745Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestMissingGateAndBudgetsKeepOld","Output":"--- PASS: TestMissingGateAndBudgetsKeepOld (0.15s)\n"}
+{"Time":"2026-12-02T15:44:51.107562512Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestMissingGateAndBudgetsKeepOld","Elapsed":0.15}
+{"Time":"2026-12-02T15:44:51.107570181Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestRebuildSameGenerationIsIdempotent"}
+{"Time":"2026-12-02T15:44:51.107573151Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestRebuildSameGenerationIsIdempotent","Output":"=== RUN   TestRebuildSameGenerationIsIdempotent\n"}
+{"Time":"2026-12-02T15:44:51.214730681Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestRebuildSameGenerationIsIdempotent","Output":"--- PASS: TestRebuildSameGenerationIsIdempotent (0.11s)\n"}
+{"Time":"2026-12-02T15:44:51.214761558Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestRebuildSameGenerationIsIdempotent","Elapsed":0.11}
+{"Time":"2026-12-02T15:44:51.214769647Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestGenerationDoesNotBypassContent"}
+{"Time":"2026-12-02T15:44:51.214772767Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestGenerationDoesNotBypassContent","Output":"=== RUN   TestGenerationDoesNotBypassContent\n"}
+{"Time":"2026-12-02T15:44:51.279078264Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestGenerationDoesNotBypassContent","Output":"--- PASS: TestGenerationDoesNotBypassContent (0.06s)\n"}
+{"Time":"2026-12-02T15:44:51.2791113Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestGenerationDoesNotBypassContent","Elapsed":0.06}
+{"Time":"2026-12-02T15:44:51.279142187Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestGenerationRejectsMissingMetadataBeforeBody"}
+{"Time":"2026-12-02T15:44:51.279145767Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestGenerationRejectsMissingMetadataBeforeBody","Output":"=== RUN   TestGenerationRejectsMissingMetadataBeforeBody\n"}
+{"Time":"2026-12-02T15:44:51.338021665Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestGenerationRejectsMissingMetadataBeforeBody","Output":"--- PASS: TestGenerationRejectsMissingMetadataBeforeBody (0.06s)\n"}
+{"Time":"2026-12-02T15:44:51.338057761Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestGenerationRejectsMissingMetadataBeforeBody","Elapsed":0.06}
+{"Time":"2026-12-02T15:44:51.33806747Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestFourRefsAndCommitIsolation"}
+{"Time":"2026-12-02T15:44:51.33807142Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestFourRefsAndCommitIsolation","Output":"=== RUN   TestFourRefsAndCommitIsolation\n"}
+{"Time":"2026-12-02T15:44:51.5907652Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestFourRefsAndCommitIsolation","Output":"--- PASS: TestFourRefsAndCommitIsolation (0.25s)\n"}
+{"Time":"2026-12-02T15:44:51.590800706Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestFourRefsAndCommitIsolation","Elapsed":0.25}
+{"Time":"2026-12-02T15:44:51.590809215Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestStatePointerNeverExposesTruncation"}
+{"Time":"2026-12-02T15:44:51.590813185Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestStatePointerNeverExposesTruncation","Output":"=== RUN   TestStatePointerNeverExposesTruncation\n"}
+{"Time":"2026-12-02T15:44:51.705365653Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestStatePointerNeverExposesTruncation","Output":"--- PASS: TestStatePointerNeverExposesTruncation (0.11s)\n"}
+{"Time":"2026-12-02T15:44:51.705402589Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestStatePointerNeverExposesTruncation","Elapsed":0.11}
+{"Time":"2026-12-02T15:44:51.705413178Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsMutatedClone"}
+{"Time":"2026-12-02T15:44:51.705417188Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsMutatedClone","Output":"=== RUN   TestReaderRejectsMutatedClone\n"}
+{"Time":"2026-12-02T15:44:51.749183071Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsMutatedClone","Output":"--- PASS: TestReaderRejectsMutatedClone (0.04s)\n"}
+{"Time":"2026-12-02T15:44:51.749236676Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsMutatedClone","Elapsed":0.04}
+{"Time":"2026-12-02T15:44:51.749245145Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsCorruptTreeObject"}
+{"Time":"2026-12-02T15:44:51.749248765Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsCorruptTreeObject","Output":"=== RUN   TestReaderRejectsCorruptTreeObject\n"}
+{"Time":"2026-12-02T15:44:51.814482961Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsCorruptTreeObject","Output":"--- PASS: TestReaderRejectsCorruptTreeObject (0.07s)\n"}
+{"Time":"2026-12-02T15:44:51.814519617Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestReaderRejectsCorruptTreeObject","Elapsed":0.07}
+{"Time":"2026-12-02T15:44:51.814528627Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestNewTipRebuildAndPolicyInvalidation"}
+{"Time":"2026-12-02T15:44:51.814532606Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestNewTipRebuildAndPolicyInvalidation","Output":"=== RUN   TestNewTipRebuildAndPolicyInvalidation\n"}
+{"Time":"2026-12-02T15:44:52.016443648Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestNewTipRebuildAndPolicyInvalidation","Output":"--- PASS: TestNewTipRebuildAndPolicyInvalidation (0.20s)\n"}
+{"Time":"2026-12-02T15:44:52.016480054Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestNewTipRebuildAndPolicyInvalidation","Elapsed":0.2}
+{"Time":"2026-12-02T15:44:52.016487803Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestExternalAnchorAndLongHeading"}
+{"Time":"2026-12-02T15:44:52.016491823Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestExternalAnchorAndLongHeading","Output":"=== RUN   TestExternalAnchorAndLongHeading\n"}
+{"Time":"2026-12-02T15:44:52.057043171Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestExternalAnchorAndLongHeading","Output":"--- PASS: TestExternalAnchorAndLongHeading (0.04s)\n"}
+{"Time":"2026-12-02T15:44:52.057079128Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestExternalAnchorAndLongHeading","Elapsed":0.04}
+{"Time":"2026-12-02T15:44:52.057087667Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestChunkAndSerializationAllocationBounds"}
+{"Time":"2026-12-02T15:44:52.057091806Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestChunkAndSerializationAllocationBounds","Output":"=== RUN   TestChunkAndSerializationAllocationBounds\n"}
+{"Time":"2026-12-02T15:44:52.137389671Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestChunkAndSerializationAllocationBounds","Output":"--- PASS: TestChunkAndSerializationAllocationBounds (0.08s)\n"}
+{"Time":"2026-12-02T15:44:52.137428847Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestChunkAndSerializationAllocationBounds","Elapsed":0.08}
+{"Time":"2026-12-02T15:44:52.137435356Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestApprovedRefMatrix"}
+{"Time":"2026-12-02T15:44:52.137438676Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestApprovedRefMatrix","Output":"=== RUN   TestApprovedRefMatrix\n"}
+{"Time":"2026-12-02T15:44:52.137445145Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestApprovedRefMatrix","Output":"--- PASS: TestApprovedRefMatrix (0.00s)\n"}
+{"Time":"2026-12-02T15:44:52.137447915Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestApprovedRefMatrix","Elapsed":0}
+{"Time":"2026-12-02T15:44:52.137450635Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestTasksRunbooksOnly"}
+{"Time":"2026-12-02T15:44:52.137453075Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestTasksRunbooksOnly","Output":"=== RUN   TestTasksRunbooksOnly\n"}
+{"Time":"2026-12-02T15:44:52.137455784Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestTasksRunbooksOnly","Output":"--- PASS: TestTasksRunbooksOnly (0.00s)\n"}
+{"Time":"2026-12-02T15:44:52.137458464Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestTasksRunbooksOnly","Elapsed":0}
+{"Time":"2026-12-02T15:44:52.137461004Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestEvidenceNamesOnly"}
+{"Time":"2026-12-02T15:44:52.137463263Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestEvidenceNamesOnly","Output":"=== RUN   TestEvidenceNamesOnly\n"}
+{"Time":"2026-12-02T15:44:52.137466793Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestEvidenceNamesOnly","Output":"--- PASS: TestEvidenceNamesOnly (0.00s)\n"}
+{"Time":"2026-12-02T15:44:52.137477192Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestEvidenceNamesOnly","Elapsed":0}
+{"Time":"2026-12-02T15:44:52.137479812Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestRawAtEveryDepth"}
+{"Time":"2026-12-02T15:44:52.137481852Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestRawAtEveryDepth","Output":"=== RUN   TestRawAtEveryDepth\n"}
+{"Time":"2026-12-02T15:44:52.137484821Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestRawAtEveryDepth","Output":"--- PASS: TestRawAtEveryDepth (0.00s)\n"}
+{"Time":"2026-12-02T15:44:52.137487011Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestRawAtEveryDepth","Elapsed":0}
+{"Time":"2026-12-02T15:44:52.137489481Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestGitModes"}
+{"Time":"2026-12-02T15:44:52.137492311Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestGitModes","Output":"=== RUN   TestGitModes\n"}
+{"Time":"2026-12-02T15:44:52.137495811Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestGitModes","Output":"--- PASS: TestGitModes (0.00s)\n"}
+{"Time":"2026-12-02T15:44:52.13749826Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestGitModes","Elapsed":0}
+{"Time":"2026-12-02T15:44:52.13750078Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestSensitivePathsBeforeEvidence"}
+{"Time":"2026-12-02T15:44:52.13750333Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestSensitivePathsBeforeEvidence","Output":"=== RUN   TestSensitivePathsBeforeEvidence\n"}
+{"Time":"2026-12-02T15:44:52.137510899Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestSensitivePathsBeforeEvidence","Output":"--- PASS: TestSensitivePathsBeforeEvidence (0.00s)\n"}
+{"Time":"2026-12-02T15:44:52.137514278Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestSensitivePathsBeforeEvidence","Elapsed":0}
+{"Time":"2026-12-02T15:44:52.137517338Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestCanonicalGitPath"}
+{"Time":"2026-12-02T15:44:52.137519348Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestCanonicalGitPath","Output":"=== RUN   TestCanonicalGitPath\n"}
+{"Time":"2026-12-02T15:44:52.137541966Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestCanonicalGitPath","Output":"--- PASS: TestCanonicalGitPath (0.00s)\n"}
+{"Time":"2026-12-02T15:44:52.137546415Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestCanonicalGitPath","Elapsed":0}
+{"Time":"2026-12-02T15:44:52.137550165Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestRejectionHasOnlyClosedLabels"}
+{"Time":"2026-12-02T15:44:52.137553095Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestRejectionHasOnlyClosedLabels","Output":"=== RUN   TestRejectionHasOnlyClosedLabels\n"}
+{"Time":"2026-12-02T15:44:52.137560164Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestRejectionHasOnlyClosedLabels","Output":"--- PASS: TestRejectionHasOnlyClosedLabels (0.00s)\n"}
+{"Time":"2026-12-02T15:44:52.137564464Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestRejectionHasOnlyClosedLabels","Elapsed":0}
+{"Time":"2026-12-02T15:44:52.137568403Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2AuditDedicatedPostgres"}
+{"Time":"2026-12-02T15:44:52.137573833Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2AuditDedicatedPostgres","Output":"=== RUN   TestK2AuditDedicatedPostgres\n"}
+{"Time":"2026-12-02T15:44:52.241937576Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2AuditDedicatedPostgres","Output":"    provider_pg_test.go:75: K2_AUDIT_POSTGRES_COMMIT_AND_FAILURE_CLOSED; no credential values logged\n"}
+{"Time":"2026-12-02T15:44:52.2436376Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2AuditDedicatedPostgres","Output":"--- PASS: TestK2AuditDedicatedPostgres (0.11s)\n"}
+{"Time":"2026-12-02T15:44:52.243657278Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2AuditDedicatedPostgres","Elapsed":0.11}
+{"Time":"2026-12-02T15:44:52.243666147Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2AuthorizedBeforeBodyAndScoring"}
+{"Time":"2026-12-02T15:44:52.243670437Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2AuthorizedBeforeBodyAndScoring","Output":"=== RUN   TestK2AuthorizedBeforeBodyAndScoring\n"}
+{"Time":"2026-12-02T15:44:52.325798002Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2AuthorizedBeforeBodyAndScoring","Output":"--- PASS: TestK2AuthorizedBeforeBodyAndScoring (0.08s)\n"}
+{"Time":"2026-12-02T15:44:52.325827569Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2AuthorizedBeforeBodyAndScoring","Elapsed":0.08}
+{"Time":"2026-12-02T15:44:52.325833598Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2QueryFetchAnchorsAndCompatibility"}
+{"Time":"2026-12-02T15:44:52.325836928Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2QueryFetchAnchorsAndCompatibility","Output":"=== RUN   TestK2QueryFetchAnchorsAndCompatibility\n"}
+{"Time":"2026-12-02T15:44:52.408384673Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2QueryFetchAnchorsAndCompatibility","Output":"--- PASS: TestK2QueryFetchAnchorsAndCompatibility (0.08s)\n"}
+{"Time":"2026-12-02T15:44:52.408420869Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2QueryFetchAnchorsAndCompatibility","Elapsed":0.08}
+{"Time":"2026-12-02T15:44:52.408431088Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2UniformDenialAndNoDefaultPrincipal"}
+{"Time":"2026-12-02T15:44:52.408435158Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2UniformDenialAndNoDefaultPrincipal","Output":"=== RUN   TestK2UniformDenialAndNoDefaultPrincipal\n"}
+{"Time":"2026-12-02T15:44:52.488196145Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2UniformDenialAndNoDefaultPrincipal","Output":"--- PASS: TestK2UniformDenialAndNoDefaultPrincipal (0.08s)\n"}
+{"Time":"2026-12-02T15:44:52.488237581Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2UniformDenialAndNoDefaultPrincipal","Elapsed":0.08}
+{"Time":"2026-12-02T15:44:52.48824369Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2CursorBindsQueryPrincipalScopePolicy"}
+{"Time":"2026-12-02T15:44:52.488246909Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2CursorBindsQueryPrincipalScopePolicy","Output":"=== RUN   TestK2CursorBindsQueryPrincipalScopePolicy\n"}
+{"Time":"2026-12-02T15:44:52.56940431Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2CursorBindsQueryPrincipalScopePolicy","Output":"--- PASS: TestK2CursorBindsQueryPrincipalScopePolicy (0.08s)\n"}
+{"Time":"2026-12-02T15:44:52.569436247Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2CursorBindsQueryPrincipalScopePolicy","Elapsed":0.08}
+{"Time":"2026-12-02T15:44:52.569450315Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2FetchReauthorizesAndRevocation"}
+{"Time":"2026-12-02T15:44:52.569453325Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2FetchReauthorizesAndRevocation","Output":"=== RUN   TestK2FetchReauthorizesAndRevocation\n"}
+{"Time":"2026-12-02T15:44:52.652875754Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2FetchReauthorizesAndRevocation","Output":"--- PASS: TestK2FetchReauthorizesAndRevocation (0.08s)\n"}
+{"Time":"2026-12-02T15:44:52.652908171Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2FetchReauthorizesAndRevocation","Elapsed":0.08}
+{"Time":"2026-12-02T15:44:52.652914451Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2AuditFailureClosedAndPolicyRace"}
+{"Time":"2026-12-02T15:44:52.65291715Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2AuditFailureClosedAndPolicyRace","Output":"=== RUN   TestK2AuditFailureClosedAndPolicyRace\n"}
+{"Time":"2026-12-02T15:44:52.737753451Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2AuditFailureClosedAndPolicyRace","Output":"--- PASS: TestK2AuditFailureClosedAndPolicyRace (0.08s)\n"}
+{"Time":"2026-12-02T15:44:52.737787988Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2AuditFailureClosedAndPolicyRace","Elapsed":0.08}
+{"Time":"2026-12-02T15:44:52.737796627Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2EngineSourceJoinRejectsUntrustedSource"}
+{"Time":"2026-12-02T15:44:52.737806666Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2EngineSourceJoinRejectsUntrustedSource","Output":"=== RUN   TestK2EngineSourceJoinRejectsUntrustedSource\n"}
+{"Time":"2026-12-02T15:44:52.820014953Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2EngineSourceJoinRejectsUntrustedSource","Output":"--- PASS: TestK2EngineSourceJoinRejectsUntrustedSource (0.08s)\n"}
+{"Time":"2026-12-02T15:44:52.82005081Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2EngineSourceJoinRejectsUntrustedSource","Elapsed":0.08}
+{"Time":"2026-12-02T15:44:52.820060239Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2NoLegacyQueryOrIngestBypass"}
+{"Time":"2026-12-02T15:44:52.820063809Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2NoLegacyQueryOrIngestBypass","Output":"=== RUN   TestK2NoLegacyQueryOrIngestBypass\n"}
+{"Time":"2026-12-02T15:44:52.902086095Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2NoLegacyQueryOrIngestBypass","Output":"--- PASS: TestK2NoLegacyQueryOrIngestBypass (0.08s)\n"}
+{"Time":"2026-12-02T15:44:52.902118191Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2NoLegacyQueryOrIngestBypass","Elapsed":0.08}
+{"Time":"2026-12-02T15:44:52.902124451Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2VisibilityAndOwnerNeverDefault"}
+{"Time":"2026-12-02T15:44:52.902126971Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2VisibilityAndOwnerNeverDefault","Output":"=== RUN   TestK2VisibilityAndOwnerNeverDefault\n"}
+{"Time":"2026-12-02T15:44:52.982136923Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2VisibilityAndOwnerNeverDefault","Output":"--- PASS: TestK2VisibilityAndOwnerNeverDefault (0.08s)\n"}
+{"Time":"2026-12-02T15:44:52.98217247Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2VisibilityAndOwnerNeverDefault","Elapsed":0.08}
+{"Time":"2026-12-02T15:44:52.982186039Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2GenerationChangeRejectsOldCatalogAndReferences"}
+{"Time":"2026-12-02T15:44:52.982192418Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2GenerationChangeRejectsOldCatalogAndReferences","Output":"=== RUN   TestK2GenerationChangeRejectsOldCatalogAndReferences\n"}
+{"Time":"2026-12-02T15:44:53.117405436Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2GenerationChangeRejectsOldCatalogAndReferences","Output":"--- PASS: TestK2GenerationChangeRejectsOldCatalogAndReferences (0.14s)\n"}
+{"Time":"2026-12-02T15:44:53.117442463Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2GenerationChangeRejectsOldCatalogAndReferences","Elapsed":0.14}
+{"Time":"2026-12-02T15:44:53.117451042Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2SuspectGenerationNoRead"}
+{"Time":"2026-12-02T15:44:53.117454852Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2SuspectGenerationNoRead","Output":"=== RUN   TestK2SuspectGenerationNoRead\n"}
+{"Time":"2026-12-02T15:44:53.200964632Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2SuspectGenerationNoRead","Output":"--- PASS: TestK2SuspectGenerationNoRead (0.08s)\n"}
+{"Time":"2026-12-02T15:44:53.201001828Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2SuspectGenerationNoRead","Elapsed":0.08}
+{"Time":"2026-12-02T15:44:53.201010488Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2CatalogRejectsMissingOrCrossGenerationMeta"}
+{"Time":"2026-12-02T15:44:53.201026846Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2CatalogRejectsMissingOrCrossGenerationMeta","Output":"=== RUN   TestK2CatalogRejectsMissingOrCrossGenerationMeta\n"}
+{"Time":"2026-12-02T15:44:53.281896944Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2CatalogRejectsMissingOrCrossGenerationMeta/owner"}
+{"Time":"2026-12-02T15:44:53.281931151Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2CatalogRejectsMissingOrCrossGenerationMeta/owner","Output":"=== RUN   TestK2CatalogRejectsMissingOrCrossGenerationMeta/owner\n"}
+{"Time":"2026-12-02T15:44:53.288869313Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2CatalogRejectsMissingOrCrossGenerationMeta/owner","Output":"--- PASS: TestK2CatalogRejectsMissingOrCrossGenerationMeta/owner (0.01s)\n"}
+{"Time":"2026-12-02T15:44:53.288897501Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2CatalogRejectsMissingOrCrossGenerationMeta/owner","Elapsed":0.01}
+{"Time":"2026-12-02T15:44:53.2889045Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2CatalogRejectsMissingOrCrossGenerationMeta/version"}
+{"Time":"2026-12-02T15:44:53.288907959Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2CatalogRejectsMissingOrCrossGenerationMeta/version","Output":"=== RUN   TestK2CatalogRejectsMissingOrCrossGenerationMeta/version\n"}
+{"Time":"2026-12-02T15:44:53.295418874Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2CatalogRejectsMissingOrCrossGenerationMeta/version","Output":"--- PASS: TestK2CatalogRejectsMissingOrCrossGenerationMeta/version (0.01s)\n"}
+{"Time":"2026-12-02T15:44:53.29545004Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2CatalogRejectsMissingOrCrossGenerationMeta/version","Elapsed":0.01}
+{"Time":"2026-12-02T15:44:53.295462569Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2CatalogRejectsMissingOrCrossGenerationMeta/chunk"}
+{"Time":"2026-12-02T15:44:53.295466949Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2CatalogRejectsMissingOrCrossGenerationMeta/chunk","Output":"=== RUN   TestK2CatalogRejectsMissingOrCrossGenerationMeta/chunk\n"}
+{"Time":"2026-12-02T15:44:53.301151863Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2CatalogRejectsMissingOrCrossGenerationMeta/chunk","Output":"--- PASS: TestK2CatalogRejectsMissingOrCrossGenerationMeta/chunk (0.01s)\n"}
+{"Time":"2026-12-02T15:44:53.30118146Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2CatalogRejectsMissingOrCrossGenerationMeta/chunk","Elapsed":0.01}
+{"Time":"2026-12-02T15:44:53.302872345Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2CatalogRejectsMissingOrCrossGenerationMeta","Output":"--- PASS: TestK2CatalogRejectsMissingOrCrossGenerationMeta (0.10s)\n"}
+{"Time":"2026-12-02T15:44:53.302884574Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2CatalogRejectsMissingOrCrossGenerationMeta","Elapsed":0.1}
+{"Time":"2026-12-02T15:44:53.302894413Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2ConcurrentQueryRace"}
+{"Time":"2026-12-02T15:44:53.302898123Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2ConcurrentQueryRace","Output":"=== RUN   TestK2ConcurrentQueryRace\n"}
+{"Time":"2026-12-02T15:44:53.390800384Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2ConcurrentQueryRace","Output":"--- PASS: TestK2ConcurrentQueryRace (0.09s)\n"}
+{"Time":"2026-12-02T15:44:53.390831381Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2ConcurrentQueryRace","Elapsed":0.09}
+{"Time":"2026-12-02T15:44:53.39083792Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2AuditFieldsNoBodyOrRawQuery"}
+{"Time":"2026-12-02T15:44:53.39084088Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2AuditFieldsNoBodyOrRawQuery","Output":"=== RUN   TestK2AuditFieldsNoBodyOrRawQuery\n"}
+{"Time":"2026-12-02T15:44:53.472753567Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2AuditFieldsNoBodyOrRawQuery","Output":"--- PASS: TestK2AuditFieldsNoBodyOrRawQuery (0.08s)\n"}
+{"Time":"2026-12-02T15:44:53.472790313Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2AuditFieldsNoBodyOrRawQuery","Elapsed":0.08}
+{"Time":"2026-12-02T15:44:53.472798232Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2SnippetKeepsLateUnicodeMatch"}
+{"Time":"2026-12-02T15:44:53.472801822Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2SnippetKeepsLateUnicodeMatch","Output":"=== RUN   TestK2SnippetKeepsLateUnicodeMatch\n"}
+{"Time":"2026-12-02T15:44:53.559311489Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2SnippetKeepsLateUnicodeMatch","Output":"--- PASS: TestK2SnippetKeepsLateUnicodeMatch (0.09s)\n"}
+{"Time":"2026-12-02T15:44:53.559344786Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Test":"TestK2SnippetKeepsLateUnicodeMatch","Elapsed":0.09}
+{"Time":"2026-12-02T15:44:53.559351625Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Output":"PASS\n"}
+{"Time":"2026-12-02T15:44:53.560561267Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Output":"ok  \tgithub.com/zhangzongchu2019/dingwei/internal/kbpoc\t3.441s\n"}
+{"Time":"2026-12-02T15:44:53.560584465Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/kbpoc","Elapsed":3.441}
+{"Time":"2026-12-02T15:45:02.652568276Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestAssignSoleWritePath","Output":"--- PASS: TestAssignSoleWritePath (12.53s)\n"}
+{"Time":"2026-12-02T15:45:02.652607193Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestAssignSoleWritePath","Elapsed":12.53}
+{"Time":"2026-12-02T15:45:02.652615942Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestGrantFileCoversThreeRoles"}
+{"Time":"2026-12-02T15:45:02.652619571Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestGrantFileCoversThreeRoles","Output":"=== RUN   TestGrantFileCoversThreeRoles\n"}
+{"Time":"2026-12-02T15:45:02.652668276Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestGrantFileCoversThreeRoles","Output":"--- PASS: TestGrantFileCoversThreeRoles (0.00s)\n"}
+{"Time":"2026-12-02T15:45:02.652673106Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestGrantFileCoversThreeRoles","Elapsed":0}
+{"Time":"2026-12-02T15:45:02.652678926Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGAssignFull"}
+{"Time":"2026-12-02T15:45:02.652681805Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGAssignFull","Output":"=== RUN   TestPGAssignFull\n"}
+{"Time":"2026-12-02T15:45:02.706409066Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGAssignFull","Output":"--- PASS: TestPGAssignFull (0.05s)\n"}
+{"Time":"2026-12-02T15:45:02.706447572Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGAssignFull","Elapsed":0.05}
+{"Time":"2026-12-02T15:45:02.706455621Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGA2ConcurrentUnique"}
+{"Time":"2026-12-02T15:45:02.706459071Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGA2ConcurrentUnique","Output":"=== RUN   TestPGA2ConcurrentUnique\n"}
+{"Time":"2026-12-02T15:45:02.756291872Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGA2ConcurrentUnique","Output":"--- PASS: TestPGA2ConcurrentUnique (0.05s)\n"}
+{"Time":"2026-12-02T15:45:02.756327118Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGA2ConcurrentUnique","Elapsed":0.05}
+{"Time":"2026-12-02T15:45:02.756334867Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGACLThreeRoles"}
+{"Time":"2026-12-02T15:45:02.756338797Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGACLThreeRoles","Output":"=== RUN   TestPGACLThreeRoles\n"}
+{"Time":"2026-12-02T15:45:02.785143883Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGACLThreeRoles","Output":"--- PASS: TestPGACLThreeRoles (0.03s)\n"}
+{"Time":"2026-12-02T15:45:02.78517512Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGACLThreeRoles","Elapsed":0.03}
+{"Time":"2026-12-02T15:45:02.785181869Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGRoleNoLeak"}
+{"Time":"2026-12-02T15:45:02.785185129Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGRoleNoLeak","Output":"=== RUN   TestPGRoleNoLeak\n"}
+{"Time":"2026-12-02T15:45:02.811102227Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGRoleNoLeak","Output":"--- PASS: TestPGRoleNoLeak (0.03s)\n"}
+{"Time":"2026-12-02T15:45:02.811139613Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGRoleNoLeak","Elapsed":0.03}
+{"Time":"2026-12-02T15:45:02.811153862Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGGCFirstResults"}
+{"Time":"2026-12-02T15:45:02.81116969Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGGCFirstResults","Output":"=== RUN   TestPGGCFirstResults\n"}
+{"Time":"2026-12-02T15:45:02.856641097Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGGCFirstResults","Output":"--- PASS: TestPGGCFirstResults (0.05s)\n"}
+{"Time":"2026-12-02T15:45:02.856687013Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGGCFirstResults","Elapsed":0.05}
+{"Time":"2026-12-02T15:45:02.856695812Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGMigrateOnly"}
+{"Time":"2026-12-02T15:45:02.856699811Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGMigrateOnly","Output":"=== RUN   TestPGMigrateOnly\n"}
+{"Time":"2026-12-02T15:45:02.862882387Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGMigrateOnly","Output":"--- PASS: TestPGMigrateOnly (0.01s)\n"}
+{"Time":"2026-12-02T15:45:02.862906355Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGMigrateOnly","Elapsed":0.01}
+{"Time":"2026-12-02T15:45:02.862919393Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGB3CrossTask"}
+{"Time":"2026-12-02T15:45:02.862923203Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGB3CrossTask","Output":"=== RUN   TestPGB3CrossTask\n"}
+{"Time":"2026-12-02T15:45:02.891843138Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGB3CrossTask","Output":"--- PASS: TestPGB3CrossTask (0.03s)\n"}
+{"Time":"2026-12-02T15:45:02.891877364Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGB3CrossTask","Elapsed":0.03}
+{"Time":"2026-12-02T15:45:02.891884974Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGB4PutAssignInterleave"}
+{"Time":"2026-12-02T15:45:02.891888953Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGB4PutAssignInterleave","Output":"=== RUN   TestPGB4PutAssignInterleave\n"}
+{"Time":"2026-12-02T15:45:02.9445252Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGB4PutAssignInterleave","Output":"--- PASS: TestPGB4PutAssignInterleave (0.05s)\n"}
+{"Time":"2026-12-02T15:45:02.944562756Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGB4PutAssignInterleave","Elapsed":0.05}
+{"Time":"2026-12-02T15:45:02.944571256Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGC1CrossTaskConcurrentSameRID"}
+{"Time":"2026-12-02T15:45:02.944575365Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGC1CrossTaskConcurrentSameRID","Output":"=== RUN   TestPGC1CrossTaskConcurrentSameRID\n"}
+{"Time":"2026-12-02T15:45:03.006324742Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGC1CrossTaskConcurrentSameRID","Output":"--- PASS: TestPGC1CrossTaskConcurrentSameRID (0.06s)\n"}
+{"Time":"2026-12-02T15:45:03.006354019Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGC1CrossTaskConcurrentSameRID","Elapsed":0.06}
+{"Time":"2026-12-02T15:45:03.006360198Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGC1ResponseLossRetry"}
+{"Time":"2026-12-02T15:45:03.006363038Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGC1ResponseLossRetry","Output":"=== RUN   TestPGC1ResponseLossRetry\n"}
+{"Time":"2026-12-02T15:45:03.038318736Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGC1ResponseLossRetry","Output":"--- PASS: TestPGC1ResponseLossRetry (0.03s)\n"}
+{"Time":"2026-12-02T15:45:03.038361702Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGC1ResponseLossRetry","Elapsed":0.03}
+{"Time":"2026-12-02T15:45:03.038369991Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGC1LockOrderNoDeadlock"}
+{"Time":"2026-12-02T15:45:03.03837375Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGC1LockOrderNoDeadlock","Output":"=== RUN   TestPGC1LockOrderNoDeadlock\n"}
+{"Time":"2026-12-02T15:45:03.086639065Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGC1LockOrderNoDeadlock","Output":"--- PASS: TestPGC1LockOrderNoDeadlock (0.05s)\n"}
+{"Time":"2026-12-02T15:45:03.086669892Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGC1LockOrderNoDeadlock","Elapsed":0.05}
+{"Time":"2026-12-02T15:45:03.086680361Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA1AtomicDualRole"}
+{"Time":"2026-12-02T15:45:03.08668287Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA1AtomicDualRole","Output":"=== RUN   TestA1AtomicDualRole\n"}
+{"Time":"2026-12-02T15:45:03.086715367Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA1AtomicDualRole","Output":"--- PASS: TestA1AtomicDualRole (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.086719347Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA1AtomicDualRole","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.086723077Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA2ConcurrentUnique"}
+{"Time":"2026-12-02T15:45:03.086725286Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA2ConcurrentUnique","Output":"=== RUN   TestA2ConcurrentUnique\n"}
+{"Time":"2026-12-02T15:45:03.086851004Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA2ConcurrentUnique","Output":"--- PASS: TestA2ConcurrentUnique (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.086855664Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA2ConcurrentUnique","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.086858993Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA3GenerationMonotonic"}
+{"Time":"2026-12-02T15:45:03.086861293Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA3GenerationMonotonic","Output":"=== RUN   TestA3GenerationMonotonic\n"}
+{"Time":"2026-12-02T15:45:03.086915907Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA3GenerationMonotonic","Output":"--- PASS: TestA3GenerationMonotonic (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.086931906Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA3GenerationMonotonic","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.086937285Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA4A9A12Idempotent"}
+{"Time":"2026-12-02T15:45:03.086940835Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA4A9A12Idempotent","Output":"=== RUN   TestA4A9A12Idempotent\n"}
+{"Time":"2026-12-02T15:45:03.086967433Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA4A9A12Idempotent","Output":"--- PASS: TestA4A9A12Idempotent (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.086971382Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA4A9A12Idempotent","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.086975662Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA4ThirdType"}
+{"Time":"2026-12-02T15:45:03.086986141Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA4ThirdType","Output":"=== RUN   TestA4ThirdType\n"}
+{"Time":"2026-12-02T15:45:03.087018757Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA4ThirdType","Output":"--- PASS: TestA4ThirdType (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.087022637Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA4ThirdType","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.087026807Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA5CAS"}
+{"Time":"2026-12-02T15:45:03.087029996Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA5CAS","Output":"=== RUN   TestA5CAS\n"}
+{"Time":"2026-12-02T15:45:03.087066083Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA5CAS","Output":"--- PASS: TestA5CAS (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.087069443Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA5CAS","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.087073672Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA6ForceOverWrongStateAudited"}
+{"Time":"2026-12-02T15:45:03.087076652Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA6ForceOverWrongStateAudited","Output":"=== RUN   TestA6ForceOverWrongStateAudited\n"}
+{"Time":"2026-12-02T15:45:03.087118378Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA6ForceOverWrongStateAudited","Output":"--- PASS: TestA6ForceOverWrongStateAudited (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.087122507Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA6ForceOverWrongStateAudited","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.087126677Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestAuditInStoreAtomic"}
+{"Time":"2026-12-02T15:45:03.087129447Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestAuditInStoreAtomic","Output":"=== RUN   TestAuditInStoreAtomic\n"}
+{"Time":"2026-12-02T15:45:03.087175902Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestAuditInStoreAtomic","Output":"--- PASS: TestAuditInStoreAtomic (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.087179992Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestAuditInStoreAtomic","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.087183941Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath"}
+{"Time":"2026-12-02T15:45:03.087186741Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath","Output":"=== RUN   TestA8ErrorBijectionRealPath\n"}
+{"Time":"2026-12-02T15:45:03.087223208Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/half_assignment"}
+{"Time":"2026-12-02T15:45:03.087756576Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/half_assignment","Output":"=== RUN   TestA8ErrorBijectionRealPath/half_assignment\n"}
+{"Time":"2026-12-02T15:45:03.087764685Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/half_assignment","Output":"--- PASS: TestA8ErrorBijectionRealPath/half_assignment (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.087767484Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/half_assignment","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.087770254Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/self_review"}
+{"Time":"2026-12-02T15:45:03.087775854Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/self_review","Output":"=== RUN   TestA8ErrorBijectionRealPath/self_review\n"}
+{"Time":"2026-12-02T15:45:03.087779533Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/self_review","Output":"--- PASS: TestA8ErrorBijectionRealPath/self_review (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.087782323Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/self_review","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.087784783Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/unknown_assignee"}
+{"Time":"2026-12-02T15:45:03.087787162Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/unknown_assignee","Output":"=== RUN   TestA8ErrorBijectionRealPath/unknown_assignee\n"}
+{"Time":"2026-12-02T15:45:03.087799741Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/unknown_assignee","Output":"--- PASS: TestA8ErrorBijectionRealPath/unknown_assignee (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.087802561Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/unknown_assignee","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.087805211Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/wrong_state"}
+{"Time":"2026-12-02T15:45:03.0878075Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/wrong_state","Output":"=== RUN   TestA8ErrorBijectionRealPath/wrong_state\n"}
+{"Time":"2026-12-02T15:45:03.08781034Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/wrong_state","Output":"--- PASS: TestA8ErrorBijectionRealPath/wrong_state (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.08781292Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/wrong_state","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.08781538Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/stale_generation"}
+{"Time":"2026-12-02T15:45:03.08781735Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/stale_generation","Output":"=== RUN   TestA8ErrorBijectionRealPath/stale_generation\n"}
+{"Time":"2026-12-02T15:45:03.087819909Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/stale_generation","Output":"--- PASS: TestA8ErrorBijectionRealPath/stale_generation (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.087822269Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/stale_generation","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.087825859Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/requeue_state"}
+{"Time":"2026-12-02T15:45:03.087828318Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/requeue_state","Output":"=== RUN   TestA8ErrorBijectionRealPath/requeue_state\n"}
+{"Time":"2026-12-02T15:45:03.087831278Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/requeue_state","Output":"--- PASS: TestA8ErrorBijectionRealPath/requeue_state (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.087833638Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/requeue_state","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.087837897Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/request_conflict"}
+{"Time":"2026-12-02T15:45:03.087840197Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/request_conflict","Output":"=== RUN   TestA8ErrorBijectionRealPath/request_conflict\n"}
+{"Time":"2026-12-02T15:45:03.087844187Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/request_conflict","Output":"--- PASS: TestA8ErrorBijectionRealPath/request_conflict (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.087846887Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/request_conflict","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.087849236Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/invalid_request(force空reason)"}
+{"Time":"2026-12-02T15:45:03.087852106Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/invalid_request(force空reason)","Output":"=== RUN   TestA8ErrorBijectionRealPath/invalid_request(force空reason)\n"}
+{"Time":"2026-12-02T15:45:03.087855956Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/invalid_request(force空reason)","Output":"--- PASS: TestA8ErrorBijectionRealPath/invalid_request(force空reason) (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.087858475Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/invalid_request(force空reason)","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.087860605Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/invalid_request(负gen)"}
+{"Time":"2026-12-02T15:45:03.087862495Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/invalid_request(负gen)","Output":"=== RUN   TestA8ErrorBijectionRealPath/invalid_request(负gen)\n"}
+{"Time":"2026-12-02T15:45:03.087867375Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/invalid_request(负gen)","Output":"--- PASS: TestA8ErrorBijectionRealPath/invalid_request(负gen) (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.087869964Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/invalid_request(负gen)","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.087872534Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/invalid_request(request_id非UUID形,不入账)"}
+{"Time":"2026-12-02T15:45:03.087877164Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/invalid_request(request_id非UUID形,不入账)","Output":"=== RUN   TestA8ErrorBijectionRealPath/invalid_request(request_id非UUID形,不入账)\n"}
+{"Time":"2026-12-02T15:45:03.087881973Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/invalid_request(request_id非UUID形,不入账)","Output":"--- PASS: TestA8ErrorBijectionRealPath/invalid_request(request_id非UUID形,不入账) (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.087884633Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath/invalid_request(request_id非UUID形,不入账)","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.087887623Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath","Output":"--- PASS: TestA8ErrorBijectionRealPath (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.087889812Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA8ErrorBijectionRealPath","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.087893652Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestR1ErrorBijection"}
+{"Time":"2026-12-02T15:45:03.087895852Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestR1ErrorBijection","Output":"=== RUN   TestR1ErrorBijection\n"}
+{"Time":"2026-12-02T15:45:03.087899151Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestR1ErrorBijection","Output":"--- PASS: TestR1ErrorBijection (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.087901481Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestR1ErrorBijection","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.087903861Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestR1FailedFirstResultFaithful"}
+{"Time":"2026-12-02T15:45:03.087906111Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestR1FailedFirstResultFaithful","Output":"=== RUN   TestR1FailedFirstResultFaithful\n"}
+{"Time":"2026-12-02T15:45:03.087921899Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestR1FailedFirstResultFaithful","Output":"--- PASS: TestR1FailedFirstResultFaithful (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.087924229Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestR1FailedFirstResultFaithful","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.087927089Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA11ForceNotOverRequeue"}
+{"Time":"2026-12-02T15:45:03.087928959Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA11ForceNotOverRequeue","Output":"=== RUN   TestA11ForceNotOverRequeue\n"}
+{"Time":"2026-12-02T15:45:03.087950097Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA11ForceNotOverRequeue","Output":"--- PASS: TestA11ForceNotOverRequeue (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.087952716Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA11ForceNotOverRequeue","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.087955346Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA10OwnerConflict"}
+{"Time":"2026-12-02T15:45:03.087957166Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA10OwnerConflict","Output":"=== RUN   TestA10OwnerConflict\n"}
+{"Time":"2026-12-02T15:45:03.087971604Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA10OwnerConflict","Output":"--- PASS: TestA10OwnerConflict (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.087974874Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA10OwnerConflict","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.087977774Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestHashCoversRequestID"}
+{"Time":"2026-12-02T15:45:03.087979774Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestHashCoversRequestID","Output":"=== RUN   TestHashCoversRequestID\n"}
+{"Time":"2026-12-02T15:45:03.088001021Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestHashCoversRequestID","Output":"--- PASS: TestHashCoversRequestID (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.088003661Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestHashCoversRequestID","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.088006801Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestInvalidRequestIDNotAccounted"}
+{"Time":"2026-12-02T15:45:03.088009031Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestInvalidRequestIDNotAccounted","Output":"=== RUN   TestInvalidRequestIDNotAccounted\n"}
+{"Time":"2026-12-02T15:45:03.088022879Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestInvalidRequestIDNotAccounted","Output":"--- PASS: TestInvalidRequestIDNotAccounted (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.088027159Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestInvalidRequestIDNotAccounted","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.088029439Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestFirstResultDeepCopyBothWays"}
+{"Time":"2026-12-02T15:45:03.088031658Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestFirstResultDeepCopyBothWays","Output":"=== RUN   TestFirstResultDeepCopyBothWays\n"}
+{"Time":"2026-12-02T15:45:03.088045447Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestFirstResultDeepCopyBothWays","Output":"--- PASS: TestFirstResultDeepCopyBothWays (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.088048787Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestFirstResultDeepCopyBothWays","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.088051347Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA13InvalidRequestSubCauses"}
+{"Time":"2026-12-02T15:45:03.088053456Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA13InvalidRequestSubCauses","Output":"=== RUN   TestA13InvalidRequestSubCauses\n"}
+{"Time":"2026-12-02T15:45:03.088102802Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA13InvalidRequestSubCauses","Output":"--- PASS: TestA13InvalidRequestSubCauses (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.088105831Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestA13InvalidRequestSubCauses","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.088108841Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestB3CrossTaskMem"}
+{"Time":"2026-12-02T15:45:03.088110811Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestB3CrossTaskMem","Output":"=== RUN   TestB3CrossTaskMem\n"}
+{"Time":"2026-12-02T15:45:03.088147947Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestB3CrossTaskMem","Output":"--- PASS: TestB3CrossTaskMem (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.088150737Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestB3CrossTaskMem","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.088153657Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestClientAgainstRealServerWireFormat"}
+{"Time":"2026-12-02T15:45:03.088155717Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestClientAgainstRealServerWireFormat","Output":"=== RUN   TestClientAgainstRealServerWireFormat\n"}
+{"Time":"2026-12-02T15:45:03.089354589Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestClientAgainstRealServerWireFormat","Output":"--- PASS: TestClientAgainstRealServerWireFormat (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.089360349Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestClientAgainstRealServerWireFormat","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.089363788Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestClientBaseWithSubpathPrefix"}
+{"Time":"2026-12-02T15:45:03.089366328Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestClientBaseWithSubpathPrefix","Output":"=== RUN   TestClientBaseWithSubpathPrefix\n"}
+{"Time":"2026-12-02T15:45:03.089706205Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestClientBaseWithSubpathPrefix","Output":"--- PASS: TestClientBaseWithSubpathPrefix (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.089720944Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestClientBaseWithSubpathPrefix","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.089724773Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestKBIngestQueryRBAC"}
+{"Time":"2026-12-02T15:45:03.089727203Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestKBIngestQueryRBAC","Output":"=== RUN   TestKBIngestQueryRBAC\n"}
+{"Time":"2026-12-02T15:45:03.092951988Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestKBIngestQueryRBAC","Output":"--- PASS: TestKBIngestQueryRBAC (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.092966347Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestKBIngestQueryRBAC","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.092971456Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestKBTopKOrdering"}
+{"Time":"2026-12-02T15:45:03.092974116Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestKBTopKOrdering","Output":"=== RUN   TestKBTopKOrdering\n"}
+{"Time":"2026-12-02T15:45:03.09835805Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestKBTopKOrdering","Output":"--- PASS: TestKBTopKOrdering (0.01s)\n"}
+{"Time":"2026-12-02T15:45:03.098372958Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestKBTopKOrdering","Elapsed":0.01}
+{"Time":"2026-12-02T15:45:03.098381138Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestP8TokenRotation"}
+{"Time":"2026-12-02T15:45:03.098383807Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestP8TokenRotation","Output":"=== RUN   TestP8TokenRotation\n"}
+{"Time":"2026-12-02T15:45:03.098469399Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestP8TokenRotation","Output":"2026/12/02 15:45:03 INFO token 注册表已热载 count=2\n"}
+{"Time":"2026-12-02T15:45:03.098485727Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestP8TokenRotation","Output":"2026/12/02 15:45:03 INFO token 注册表已热载 count=1\n"}
+{"Time":"2026-12-02T15:45:03.098497266Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestP8TokenRotation","Output":"--- PASS: TestP8TokenRotation (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.098500796Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestP8TokenRotation","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.098504075Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGIntegration"}
+{"Time":"2026-12-02T15:45:03.098506215Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGIntegration","Output":"=== RUN   TestPGIntegration\n"}
+{"Time":"2026-12-02T15:45:03.133781248Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGIntegration","Output":"--- PASS: TestPGIntegration (0.04s)\n"}
+{"Time":"2026-12-02T15:45:03.133810086Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPGIntegration","Elapsed":0.04}
+{"Time":"2026-12-02T15:45:03.133817905Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestP2WriteMatrix"}
+{"Time":"2026-12-02T15:45:03.133820655Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestP2WriteMatrix","Output":"=== RUN   TestP2WriteMatrix\n"}
+{"Time":"2026-12-02T15:45:03.134035444Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestP2WriteMatrix","Output":"--- PASS: TestP2WriteMatrix (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.134038773Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestP2WriteMatrix","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.134045673Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestSelfReportDomainRowLevel"}
+{"Time":"2026-12-02T15:45:03.134048213Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestSelfReportDomainRowLevel","Output":"=== RUN   TestSelfReportDomainRowLevel\n"}
+{"Time":"2026-12-02T15:45:03.134256442Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestSelfReportDomainRowLevel","Output":"--- PASS: TestSelfReportDomainRowLevel (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.134260202Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestSelfReportDomainRowLevel","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.134263121Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestProgressOwnerOnly"}
+{"Time":"2026-12-02T15:45:03.134265231Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestProgressOwnerOnly","Output":"=== RUN   TestProgressOwnerOnly\n"}
+{"Time":"2026-12-02T15:45:03.134490029Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestProgressOwnerOnly","Output":"--- PASS: TestProgressOwnerOnly (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.134494119Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestProgressOwnerOnly","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.134497089Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestP3ConfigCAS"}
+{"Time":"2026-12-02T15:45:03.134500418Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestP3ConfigCAS","Output":"=== RUN   TestP3ConfigCAS\n"}
+{"Time":"2026-12-02T15:45:03.134743794Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestP3ConfigCAS","Output":"--- PASS: TestP3ConfigCAS (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.134747454Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestP3ConfigCAS","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.134750404Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestTaskOptimisticLock"}
+{"Time":"2026-12-02T15:45:03.134752384Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestTaskOptimisticLock","Output":"=== RUN   TestTaskOptimisticLock\n"}
+{"Time":"2026-12-02T15:45:03.134935986Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestTaskOptimisticLock","Output":"--- PASS: TestTaskOptimisticLock (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.134939615Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestTaskOptimisticLock","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.134942895Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestSkillFlowAndAuditRead"}
+{"Time":"2026-12-02T15:45:03.134945055Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestSkillFlowAndAuditRead","Output":"=== RUN   TestSkillFlowAndAuditRead\n"}
+{"Time":"2026-12-02T15:45:03.135160814Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestSkillFlowAndAuditRead","Output":"--- PASS: TestSkillFlowAndAuditRead (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.135164363Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestSkillFlowAndAuditRead","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.135167413Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestReadonlyDispatchEndpoint"}
+{"Time":"2026-12-02T15:45:03.135169623Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestReadonlyDispatchEndpoint","Output":"=== RUN   TestReadonlyDispatchEndpoint\n"}
+{"Time":"2026-12-02T15:45:03.135481592Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestReadonlyDispatchEndpoint","Output":"--- PASS: TestReadonlyDispatchEndpoint (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.135669654Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestReadonlyDispatchEndpoint","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.135672434Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestLatestHeartbeatsEndpoint"}
+{"Time":"2026-12-02T15:45:03.135674534Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestLatestHeartbeatsEndpoint","Output":"=== RUN   TestLatestHeartbeatsEndpoint\n"}
+{"Time":"2026-12-02T15:45:03.137841992Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestLatestHeartbeatsEndpoint","Output":"--- PASS: TestLatestHeartbeatsEndpoint (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.13785872Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestLatestHeartbeatsEndpoint","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.13786268Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPullModeAndGate"}
+{"Time":"2026-12-02T15:45:03.137865509Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPullModeAndGate","Output":"=== RUN   TestPullModeAndGate\n"}
+{"Time":"2026-12-02T15:45:03.138002716Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPullModeAndGate","Output":"--- PASS: TestPullModeAndGate (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.138006766Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPullModeAndGate","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.138010715Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPullGateConcurrent"}
+{"Time":"2026-12-02T15:45:03.138013185Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPullGateConcurrent","Output":"=== RUN   TestPullGateConcurrent\n"}
+{"Time":"2026-12-02T15:45:03.138251192Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPullGateConcurrent","Output":"--- PASS: TestPullGateConcurrent (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.138255071Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPullGateConcurrent","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.138257961Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPullLagEndpoint"}
+{"Time":"2026-12-02T15:45:03.138260171Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPullLagEndpoint","Output":"=== RUN   TestPullLagEndpoint\n"}
+{"Time":"2026-12-02T15:45:03.140645858Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPullLagEndpoint","Output":"--- PASS: TestPullLagEndpoint (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.140653217Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestPullLagEndpoint","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.140656017Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestMeAliasInQuery"}
+{"Time":"2026-12-02T15:45:03.140658296Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestMeAliasInQuery","Output":"=== RUN   TestMeAliasInQuery\n"}
+{"Time":"2026-12-02T15:45:03.140773195Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestMeAliasInQuery","Output":"--- PASS: TestMeAliasInQuery (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.140775985Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestMeAliasInQuery","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.140780025Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestHTTPAssignDTOMatchesFirstResult"}
+{"Time":"2026-12-02T15:45:03.140786454Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestHTTPAssignDTOMatchesFirstResult","Output":"=== RUN   TestHTTPAssignDTOMatchesFirstResult\n"}
+{"Time":"2026-12-02T15:45:03.140951978Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestHTTPAssignDTOMatchesFirstResult","Output":"--- PASS: TestHTTPAssignDTOMatchesFirstResult (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.140954838Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestHTTPAssignDTOMatchesFirstResult","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.140957787Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestHTTPA7PullGateLinkage"}
+{"Time":"2026-12-02T15:45:03.140960007Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestHTTPA7PullGateLinkage","Output":"=== RUN   TestHTTPA7PullGateLinkage\n"}
+{"Time":"2026-12-02T15:45:03.141117982Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestHTTPA7PullGateLinkage","Output":"--- PASS: TestHTTPA7PullGateLinkage (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.141120662Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestHTTPA7PullGateLinkage","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.14112991Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestB2TransportStrictGate"}
+{"Time":"2026-12-02T15:45:03.14113199Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestB2TransportStrictGate","Output":"=== RUN   TestB2TransportStrictGate\n"}
+{"Time":"2026-12-02T15:45:03.144430088Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestB2TransportStrictGate","Output":"--- PASS: TestB2TransportStrictGate (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.144438737Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestB2TransportStrictGate","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.144441847Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestB3CrossTaskRequestID"}
+{"Time":"2026-12-02T15:45:03.144444427Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestB3CrossTaskRequestID","Output":"=== RUN   TestB3CrossTaskRequestID\n"}
+{"Time":"2026-12-02T15:45:03.144586653Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestB3CrossTaskRequestID","Output":"--- PASS: TestB3CrossTaskRequestID (0.00s)\n"}
+{"Time":"2026-12-02T15:45:03.144589223Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Test":"TestB3CrossTaskRequestID","Elapsed":0}
+{"Time":"2026-12-02T15:45:03.144592762Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Output":"PASS\n"}
+{"Time":"2026-12-02T15:45:03.145716542Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Output":"ok  \tgithub.com/zhangzongchu2019/dingwei/internal/datad\t13.026s\n"}
+{"Time":"2026-12-02T15:45:03.14573921Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/datad","Elapsed":13.026}

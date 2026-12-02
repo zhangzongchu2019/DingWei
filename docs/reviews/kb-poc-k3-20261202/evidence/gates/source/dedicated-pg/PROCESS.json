@@ -1,0 +1,15 @@
+{
+  "pid": 2834974,
+  "pgid": 2834974,
+  "command": [
+    "python3",
+    "tools/kb-poc/run-k2-pg.py",
+    "--pgtool",
+    "/tmp/hio-pgtest",
+    "--pg-cache",
+    "/home/dev/.embedded-postgres-go",
+    "--out",
+    "/tmp/kb-k3-evidence-20261202/pg"
+  ],
+  "source": "84cb8f192e49354d6e7c244e491b89ba4e741c27"
+}
