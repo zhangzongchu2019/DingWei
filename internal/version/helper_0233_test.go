@@ -143,6 +143,8 @@ func TestExternalHelperPathsAndLockRemainBounded(t *testing.T) {
 		"tests/test_target_resolver.py",
 		// R70 reviewed SOURCE 201afc5d, independent PASS 033fece5; exact paths only.
 		"tests/test_claude_reader_frames.py",
+		// R70.1 DEF-R691B-001 independent PASS: review/togpt60/def-r691b-001-20261201 a7b4323e.
+		"tests/test_delivery_status.py",
 	} {
 		allowed["tools/sessionhelper/"+p] = true
 	}
