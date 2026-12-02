@@ -1,0 +1,26 @@
+{
+  "result": "PASS",
+  "source": "b8f440c39ef91dd6362839ec9bcbf96afa8fca80",
+  "tip": "b20c61455b4dd44ab9890c2ac6abfbafe19a231f",
+  "tree": "d11e3b1d4e0de91c13c13ec79037673c9c331877",
+  "browser_suites": 92,
+  "pg_counts": {
+    "packages": {
+      "pass": 2,
+      "fail": 0,
+      "skip": 0
+    },
+    "top_tests": {
+      "pass": 1312,
+      "fail": 0,
+      "skip": 17
+    },
+    "subtests": {
+      "pass": 936,
+      "fail": 0,
+      "skip": 15
+    }
+  },
+  "raw_logs": 10,
+  "source_tail_docs_only": true
+}
