@@ -1,0 +1,39 @@
+{
+  "engine": "chromium",
+  "browserVersion": "141.0.7390.37",
+  "pass": 7,
+  "fail": 0,
+  "skip": 0,
+  "checks": [
+    {
+      "name": "K3_NO_STORE",
+      "pass": true
+    },
+    {
+      "name": "K3_READONLY",
+      "pass": true
+    },
+    {
+      "name": "K3_XSS_ESCAPE",
+      "pass": true
+    },
+    {
+      "name": "K3_FOUR_REF_COORDINATES",
+      "pass": true
+    },
+    {
+      "name": "K3_IDENTITY_SWITCH_CANARY",
+      "pass": true
+    },
+    {
+      "name": "K3_CACHE_EMPTY",
+      "pass": true
+    },
+    {
+      "name": "K3_D11_RAW_REPORT",
+      "pass": true
+    }
+  ],
+  "serverExited": true,
+  "stderr": ""
+}

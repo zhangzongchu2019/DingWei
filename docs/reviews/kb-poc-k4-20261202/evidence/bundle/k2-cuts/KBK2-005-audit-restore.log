@@ -1,0 +1,4 @@
+=== RUN   TestK2AuditFailureClosedAndPolicyRace
+--- PASS: TestK2AuditFailureClosedAndPolicyRace (0.11s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.110s

@@ -1,0 +1,5 @@
+--- FAIL: TestChunkAndSerializationAllocationBounds (0.09s)
+    pipeline_test.go:656: serialized store bound ignored
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.096s
+FAIL

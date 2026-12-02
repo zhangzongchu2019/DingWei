@@ -1,0 +1,10 @@
+=== RUN   TestK2CatalogRejectsMissingOrCrossGenerationMeta
+=== RUN   TestK2CatalogRejectsMissingOrCrossGenerationMeta/owner
+=== RUN   TestK2CatalogRejectsMissingOrCrossGenerationMeta/version
+=== RUN   TestK2CatalogRejectsMissingOrCrossGenerationMeta/chunk
+--- PASS: TestK2CatalogRejectsMissingOrCrossGenerationMeta (0.11s)
+    --- PASS: TestK2CatalogRejectsMissingOrCrossGenerationMeta/owner (0.01s)
+    --- PASS: TestK2CatalogRejectsMissingOrCrossGenerationMeta/version (0.01s)
+    --- PASS: TestK2CatalogRejectsMissingOrCrossGenerationMeta/chunk (0.01s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.109s

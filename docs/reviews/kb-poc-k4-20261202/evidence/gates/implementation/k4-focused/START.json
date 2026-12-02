@@ -1,0 +1,31 @@
+{
+  "command": [
+    "go",
+    "test",
+    "-count=1",
+    "-v",
+    "-run",
+    "^TestK4",
+    "./internal/kbpoc",
+    "./internal/kbpocdemo"
+  ],
+  "phase": "implementation",
+  "label": "k4-focused",
+  "uid": 1001,
+  "start": "2026-12-02T18:16:41.626962+00:00",
+  "source": "5eebdb14f7523a307be59da5addf7cc83ef43352",
+  "dirty": true,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; K3 synthetic sandbox gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.2mq_4gwe",
+  "untracked_hashes": {
+    "internal/kbpoc/k4_rebuild_test.go": "e4c60524c6b4ef79b8f01d7b7793765e4cb6693d590366d512c3c3a5345c17d3",
+    "internal/kbpocdemo/k4_bundle_test.go": "d9c3ce08a86c044257a606e57a8aefa419fc9f2aecabf3ef18561773356d5e95"
+  },
+  "loadavg_start": [
+    2.00439453125,
+    2.24365234375,
+    2.33935546875
+  ],
+  "status_before": "?? internal/kbpoc/k4_rebuild_test.go\n?? internal/kbpocdemo/k4_bundle_test.go\n"
+}

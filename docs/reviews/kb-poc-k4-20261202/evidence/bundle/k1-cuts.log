@@ -1,0 +1,16 @@
+{"name": "chunk-allocation", "rc": 1, "test": "TestChunkAndSerializationAllocationBounds", "red": "chunk allocation exceeded ceiling", "replacement_count": 1}
+{"name": "serialization-bound", "rc": 1, "test": "TestChunkAndSerializationAllocationBounds", "red": "serialized store bound ignored", "replacement_count": 1}
+{"name": "docs-runbooks-domain", "rc": 1, "test": "TestCanonicalGitPath", "red": "docs/runbooks expanded to unapproved ref", "replacement_count": 1}
+{"name": "reader-before-body", "rc": 1, "test": "TestReaderRejectsBeforeBody", "red": "excluded path caused a blob read", "replacement_count": 1}
+{"name": "reader-size-before-body", "rc": 1, "test": "TestReaderObjectBindingAndBounds", "red": "pre-read size limit was bypassed", "replacement_count": 1}
+{"name": "reader-entry-binding", "rc": 1, "test": "TestReaderObjectBindingAndBounds", "red": "forged entry accepted", "replacement_count": 1}
+{"name": "reader-seal", "rc": 1, "test": "TestReaderRejectsMutatedClone", "red": "mutable clone accepted after seal", "replacement_count": 1}
+{"name": "content", "rc": 1, "test": "TestContentAndMetadataFailClosed", "red": "content gate admitted secret-shaped fixture", "replacement_count": 1}
+{"name": "content-at-publication", "rc": 1, "test": "TestGenerationDoesNotBypassContent", "red": "generation published rejected content", "replacement_count": 1}
+{"name": "metadata-required", "rc": 1, "test": "TestContentAndMetadataFailClosed", "red": "invalid metadata admitted: owner", "replacement_count": 1}
+{"name": "deploy-anchor", "rc": 1, "test": "TestContentAndMetadataFailClosed", "red": "invalid metadata admitted: deploy", "replacement_count": 1}
+{"name": "anchor-binding", "rc": 1, "test": "TestContentAndMetadataFailClosed", "red": "invalid metadata admitted: anchor-ref", "replacement_count": 1}
+{"name": "total-budget", "rc": 1, "test": "TestMissingGateAndBudgetsKeepOld", "red": "build limit ignored: bytes", "replacement_count": 1}
+{"name": "failure-fence", "rc": 1, "test": "TestAtomicGenerationAndFailure", "red": "injected publication failure ignored", "replacement_count": 1}
+{"name": "atomic-pointer", "rc": 1, "test": "TestStatePointerNeverExposesTruncation", "red": "non-atomic pointer exposed truncation or partial generation", "replacement_count": 2}
+K1_MUTATIONS_OK 15

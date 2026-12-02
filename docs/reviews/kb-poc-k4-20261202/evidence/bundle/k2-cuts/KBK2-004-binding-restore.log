@@ -1,0 +1,4 @@
+=== RUN   TestK2CursorBindsQueryPrincipalScopePolicy
+--- PASS: TestK2CursorBindsQueryPrincipalScopePolicy (0.08s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.086s

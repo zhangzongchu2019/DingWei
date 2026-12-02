@@ -1,0 +1,29 @@
+{
+  "K1": {
+    "tip": "4b22472bab9bb08e65bf0339e8f88213992de679",
+    "report_candidates": [
+      "docs/reviews/kb-k1-review-20261126/REVIEW.md",
+      "docs/reviews/kb-poc-k1-complete-20261126/REPORT.md",
+      "docs/reviews/kb-poc-kickoff-20261126/REPORT.md"
+    ]
+  },
+  "K2": {
+    "tip": "d47646ca15a69271c133ac8a150306c8c2e1fe11",
+    "report_candidates": [
+      "docs/reviews/kb-poc-k1-complete-20261126/REPORT.md",
+      "docs/reviews/kb-poc-k2-20261128/REPORT.md",
+      "docs/reviews/kb-poc-k2-review-20261129/REPORT.md",
+      "docs/reviews/kb-poc-kickoff-20261126/REPORT.md"
+    ]
+  },
+  "K3": {
+    "tip": "c8f01b49058138f04b8cc33f8f0085c6f24e649f",
+    "report_candidates": [
+      "docs/reviews/kb-k3-review-20261202/REPORT.md",
+      "docs/reviews/kb-poc-k1-complete-20261126/REPORT.md",
+      "docs/reviews/kb-poc-k2-20261128/REPORT.md",
+      "docs/reviews/kb-poc-k3-20261202/REPORT.md",
+      "docs/reviews/kb-poc-kickoff-20261126/REPORT.md"
+    ]
+  }
+}

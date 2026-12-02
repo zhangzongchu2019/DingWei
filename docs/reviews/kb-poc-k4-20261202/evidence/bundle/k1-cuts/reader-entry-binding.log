@@ -1,0 +1,5 @@
+--- FAIL: TestReaderObjectBindingAndBounds (0.05s)
+    pipeline_test.go:133: forged entry accepted
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.049s
+FAIL

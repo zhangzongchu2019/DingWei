@@ -1,0 +1,4 @@
+=== RUN   TestK2AuthorizedBeforeBodyAndScoring
+--- PASS: TestK2AuthorizedBeforeBodyAndScoring (0.09s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.091s
