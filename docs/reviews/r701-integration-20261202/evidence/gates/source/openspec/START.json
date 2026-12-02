@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict"
+  ],
+  "phase": "source",
+  "label": "openspec",
+  "uid": 1001,
+  "start": "2026-12-02T07:40:51.228780+00:00",
+  "source": "b8f440c39ef91dd6362839ec9bcbf96afa8fca80",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; R70.1 formal integration isolated tests; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.xiemkvau",
+  "untracked_hashes": {},
+  "status_before": ""
+}

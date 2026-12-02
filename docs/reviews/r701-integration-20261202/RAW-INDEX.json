@@ -1,0 +1,65 @@
+[
+  {
+    "path": "gates/mutations/remove-legacy-receipt-fix/raw.log",
+    "bytes": 16523,
+    "sha256": "125bf4de8db456b7bcd9b41efdd1ad21a6d5337d221c4bbfa4436aed84ec7e24",
+    "gzip_path": "evidence/gates/mutations/remove-legacy-receipt-fix/raw.log.gz",
+    "gzip_sha256": "2fe84113455434616d5f86c12fc31fb210b0f9afcd8177b5ece0dc2973b00927"
+  },
+  {
+    "path": "gates/mutations/restore-15m-generator/raw.log",
+    "bytes": 2321,
+    "sha256": "e4ed9fe1e538497fe99ee0fee1d02cdfe2135049da94e19f9eea1f5071c3b5d4",
+    "gzip_path": "evidence/gates/mutations/restore-15m-generator/raw.log.gz",
+    "gzip_sha256": "8f0ad75d05ea9e004127f0a11f8db60b82fa3d600a240bfc89d489ce9d9487ad"
+  },
+  {
+    "path": "gates/source/browser-full/raw.log",
+    "bytes": 215038,
+    "sha256": "4d120cb66d643242619a7c6b3ef0225d86f09e725d3afef0d29a88fb0c5a5c09",
+    "gzip_path": "evidence/gates/source/browser-full/raw.log.gz",
+    "gzip_sha256": "70ba3dc690fb285dfb97fdab112ae427e61280361ac2d69aa9042d0e7a959ad9"
+  },
+  {
+    "path": "gates/source/build/raw.log",
+    "bytes": 1584910,
+    "sha256": "923f60bced5402850c77797970a160a14be7e28f8ec77edb66d61de772f3ba8d",
+    "gzip_path": "evidence/gates/source/build/raw.log.gz",
+    "gzip_sha256": "365c61925884636f016772dc0d50078d3a2b611e023e364b1833b88713f43b82"
+  },
+  {
+    "path": "gates/source/helper-package/raw.log",
+    "bytes": 308,
+    "sha256": "39e523636189ce2ac9da1664a6d39236023110b663dd68bf4b5a562caf265791",
+    "gzip_path": "evidence/gates/source/helper-package/raw.log.gz",
+    "gzip_sha256": "04c0f50168a5b0754d729eec9f75ddd455b7fab9d03da8f60382b57e0fd1637d"
+  },
+  {
+    "path": "gates/source/openspec/raw.log",
+    "bytes": 2972,
+    "sha256": "7bd4de904993532760f2e7268ae835db16fbd5f4a7ce23ee14f4a6dd87648f71",
+    "gzip_path": "evidence/gates/source/openspec/raw.log.gz",
+    "gzip_sha256": "0fa65c258f63d378ceabc46ad20063245010197dbd44fdbc46110ecf1d743d09"
+  },
+  {
+    "path": "gates/source/pg-full/raw.log",
+    "bytes": 5248585,
+    "sha256": "733cabeb0eb5660b038580c2ccac1c193b71bdf1039d9a295a92f799f0473bdf",
+    "gzip_path": "evidence/gates/source/pg-full/raw.log.gz",
+    "gzip_sha256": "558422d575a561d5ade0ab8ae90c89d6f7aa100f675889fc04f4a15aa416d9b8"
+  },
+  {
+    "path": "gates/targeted/allowlist-and-version/raw.log",
+    "bytes": 6365,
+    "sha256": "2417bd0bb354ccebf3c7e06abb4c5a516232d91e6c8e765a4ad892fe23e010d1",
+    "gzip_path": "evidence/gates/targeted/allowlist-and-version/raw.log.gz",
+    "gzip_sha256": "1664778cd95f45e923f9abb88503d8d1a53a640dfb7792c9b145a6dd361dc240"
+  },
+  {
+    "path": "gates/targeted/group-reply-locked-python/raw.log",
+    "bytes": 55770,
+    "sha256": "70cca2151e9acffc0daaa1eb6c3be75f7caa5da548bd7de5ea65f8b45d6651f4",
+    "gzip_path": "evidence/gates/targeted/group-reply-locked-python/raw.log.gz",
+    "gzip_sha256": "c5c021714d293dff94eb8c84ba849a098d32eddc94c7c963d23bd48969cb8d57"
+  }
+]

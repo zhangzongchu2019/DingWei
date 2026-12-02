@@ -1,0 +1,12 @@
+[
+  {
+    "label": "remove-legacy-receipt-fix",
+    "rc": 1,
+    "business_assertion": "group_reply_test.go:119: actual MCP send failed"
+  },
+  {
+    "label": "restore-15m-generator",
+    "rc": 1,
+    "business_assertion": "CCTTL_CONSOLE_EXACT_60"
+  }
+]

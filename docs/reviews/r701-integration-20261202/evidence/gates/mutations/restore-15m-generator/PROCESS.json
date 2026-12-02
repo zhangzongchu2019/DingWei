@@ -1,0 +1,17 @@
+{
+  "pid": 2710813,
+  "pgid": 2710813,
+  "command": [
+    "go",
+    "test",
+    "-json",
+    "-count=1",
+    "-p",
+    "1",
+    "-timeout=15m",
+    "-run",
+    "^TestContactInviteConsoleOneHourAndRobotPG$",
+    "./internal/m8"
+  ],
+  "source": "b8f440c39ef91dd6362839ec9bcbf96afa8fca80"
+}

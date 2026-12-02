@@ -1,0 +1,30 @@
+{
+  "command": [
+    "python3",
+    "tools/run-browser-regressions.py"
+  ],
+  "phase": "source",
+  "label": "browser-full",
+  "uid": 1001,
+  "start": "2026-12-02T07:55:55.418810+00:00",
+  "source": "b8f440c39ef91dd6362839ec9bcbf96afa8fca80",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; R70.1 formal integration isolated tests; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.ajap4_89",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    4.89013671875,
+    3.2431640625,
+    2.8486328125
+  ],
+  "status_before": "",
+  "loadavg_end": [
+    1.61572265625,
+    2.27392578125,
+    2.53173828125
+  ],
+  "status_after": "",
+  "rc": 0,
+  "end": "2026-12-02T08:38:50.647456+00:00"
+}

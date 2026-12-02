@@ -1,0 +1,4 @@
+7b9bc84a497184ae33ac7e35d88f2b5067cd2486
+dbc13675d684a8a1c56e0ececc300269a40447a8
+48615dd5e97011ab62608d7cfe80f0c1cb6b28b4
+test(helper): pin responsibility-protocol semantics of legacy send handler

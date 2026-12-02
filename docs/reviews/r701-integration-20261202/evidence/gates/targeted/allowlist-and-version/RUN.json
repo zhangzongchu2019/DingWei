@@ -1,0 +1,26 @@
+{
+  "command": [
+    "go",
+    "test",
+    "-json",
+    "-count=1",
+    "-p",
+    "1",
+    "-timeout=10m",
+    "./internal/version"
+  ],
+  "phase": "targeted",
+  "label": "allowlist-and-version",
+  "uid": 1001,
+  "start": "2026-12-02T07:40:47.869725+00:00",
+  "source": "b8f440c39ef91dd6362839ec9bcbf96afa8fca80",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; R70.1 formal integration isolated tests; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.9ds8fmw8",
+  "untracked_hashes": {},
+  "status_before": "",
+  "status_after": "",
+  "rc": 0,
+  "end": "2026-12-02T07:40:51.175148+00:00"
+}

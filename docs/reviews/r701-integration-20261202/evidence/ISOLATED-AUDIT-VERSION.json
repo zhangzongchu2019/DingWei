@@ -1,0 +1,21 @@
+{
+  "audit": "a5405bd401f15ae491e4c943a6cb975a7cbb5d53",
+  "audit_paths": [
+    "internal/version/helper_0233_test.go"
+  ],
+  "allowed_added_path": "tools/sessionhelper/tests/test_delivery_status.py",
+  "basis": "a7b4323ee38975489c7feb537650675b409dd8d1",
+  "version_commit": "f44b398321c16d080f731d7c6e84bd8ce941e7a4",
+  "version": "0.2.3.55",
+  "lastReleased": "0.2.3.54",
+  "version_path_counts": {
+    "VERSION": 1,
+    "internal/version/helper_0233_test.go": 2,
+    "internal/version/version.go": 1,
+    "internal/version/version_test.go": 1,
+    "tests/pilot-project-context/local_context_roundtrip.py": 2,
+    "tools/sessionhelper/sessionhelper/__init__.py": 1,
+    "tools/sessionhelper/tests/test_sessionhelper.py": 2,
+    "tools/sessionhelper/tests/test_setup.py": 1
+  }
+}

@@ -1,0 +1,4 @@
+f61384274e3f3d43cbdc02c8a12996c08a37a076
+cf47cedc2f55bc7dd2834969dc0c4b62d7e3e7a3
+74bd0fbf08bdbfb7a8ab0f4f8d5832af772a52ec
+fix(feishu): share a one-hour contact invite TTL across generation and validation

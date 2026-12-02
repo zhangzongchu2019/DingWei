@@ -7,3 +7,5 @@ r70 SOURCE74bd0fbf08bdbfb7a8ab0f4f8d5832af772a52ec，VERSION0.2.3.54。本单复
 产品位置：identity/feishu_contacts.go、m8两联系人Go文件、helper app.py；守卫internal/version/helper_0233_test.go，版本八文件沿20a4975fc已执行组。无新依赖/env/迁移。普通UID、官方Go1.22.2、锁定venv、临时PG；剥SH/DINGWEI继承，显式HOME/WP/短TMPDIR，开始先df。
 
 主机空间曾5.3GB，已仅移除本人两棵已完成且干净的撤修工作树，提交和日志保留；复用现有树避免复制，不动别席目录和冻结分支。
+
+本次集成证据入口：docs/reviews/r701-integration-20261202/REPORT.md，原始日志gzip、RAW-INDEX、SHA256SUMS及具名SKIP；SOURCE四件与helper包仅存本机，不进Git、不上传。WebKit使用既有26.6用户态适配，未装系统包。

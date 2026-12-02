@@ -1,0 +1,4 @@
+47478b0cecaa87f7f3d9dc4e65ba836724ba26b1
+f5c68b45c96a922b1e8b6eb83d200179b9dbdda1
+ecbefdd67800a18c35403d18cd93c0c2d21c1101
+REVIEW-CONTACT-CODE-TTL-1H (ecbefdd6/SOURCE f6138427): PASS — shared 60min constant (gen+PG ceiling), boundaries exact (61min rejected, exact-expiry rejected, last-us allowed), one-time, 20-cap counts used-unexpired released at expiry, old 15min codes unchanged; 17-file diff no assertions deleted, both pages same notice; gates PG strict 2170/24/1 (only allowed DEF-R691B-001 TestGroupReplyMCP), 2 browser rc0, OpenSpec 91/0, 6 knives red on business assertions; O-1 non-blocking pre-existing helper guide_staging 2.0s timing flake (tools/scripts 0-byte diff vs frozen r70, passes isolation, coder56 build.sh rc0)

@@ -1,0 +1,12 @@
+{
+  "view-service/view_service.py": {
+    "sha256": "7762bef9565adc0df2e48bbd35c0ec0d0bd7f9741eb4266e2a5610aafb3d7764",
+    "bytes": 81116,
+    "unchanged_vs_r70": true
+  },
+  "view-service/renderer-canary-sse.html": {
+    "sha256": "6d9845be4df458a643443e4381ae9599f3eb58c676bbfcbabe69f390992e2603",
+    "bytes": 470592,
+    "unchanged_vs_r70": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "pid": 2730637,
+  "pgid": 2730637,
+  "command": [
+    "python3",
+    "tools/sessionhelper/package_release.py",
+    "--repo",
+    ".",
+    "--commit",
+    "b8f440c39ef91dd6362839ec9bcbf96afa8fca80",
+    "--output",
+    "/tmp/r701-helper-0.2.3.55-b8f440c3.tar.gz"
+  ],
+  "source": "b8f440c39ef91dd6362839ec9bcbf96afa8fca80"
+}

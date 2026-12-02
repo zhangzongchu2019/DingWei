@@ -1,0 +1,25 @@
+{
+  "command": [
+    "go",
+    "test",
+    "-json",
+    "-count=1",
+    "-p",
+    "1",
+    "-timeout=15m",
+    "-run",
+    "^TestGroupReplyMCP$",
+    "./internal/m8"
+  ],
+  "phase": "mutations",
+  "label": "remove-legacy-receipt-fix",
+  "uid": 1001,
+  "start": "2026-12-02T07:42:26.451861+00:00",
+  "source": "b8f440c39ef91dd6362839ec9bcbf96afa8fca80",
+  "dirty": true,
+  "input_diff_sha256": "71333a3b92a66d0fdbcd3dc02b00daa3b87cfbca429c63ac89ed65f69d1dfedb",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; R70.1 formal integration isolated tests; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.cak8aat4",
+  "untracked_hashes": {},
+  "status_before": " M tools/sessionhelper/sessionhelper/app.py\n"
+}

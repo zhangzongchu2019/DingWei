@@ -1,0 +1,16 @@
+{
+  "source": "b8f440c39ef91dd6362839ec9bcbf96afa8fca80",
+  "tree": "b57096c2d97798d9d07368ea2712ea082344c129",
+  "base": "74bd0fbf08bdbfb7a8ab0f4f8d5832af772a52ec",
+  "branch": "coder56solzzc/r701-integration-20261202",
+  "version": "0.2.3.55",
+  "other_helper_methods_ast_unchanged": 88,
+  "reviewed_ttl_product_blobs_exact": true,
+  "reviewed_delivery_status_blob_exact": true,
+  "sql_and_dependencies_unchanged": true,
+  "excluded_sources": [
+    "c8046371",
+    "0dd4b352"
+  ],
+  "worktree": "/tmp/wt-coder56-r701-trial-20261202"
+}

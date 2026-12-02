@@ -1,0 +1,48 @@
+{
+  "binaries": [
+    {
+      "name": "workpulse",
+      "sha256": "070bb88edb1130d3f64dd59548277fd2b26f9aaf730dd800fb97ff61f5d2cd34",
+      "bytes": 44753048,
+      "go_version_m": "/tmp/r701-artifacts-b8f440c3/workpulse: go1.22.2\n\tpath\tgithub.com/zhangzongchu2019/dingwei/cmd/workpulse\n\tmod\tgithub.com/zhangzongchu2019/dingwei\t(devel)\t\n\tdep\tgithub.com/coder/websocket\tv1.8.13\th1:f3QZdXy7uGVz+4uCJy2nTZyM0yTBj8yANEHhqlXZ9FE=\n\tdep\tgithub.com/dustin/go-humanize\tv1.0.1\th1:GzkhY7T5VNhEkwH0PVJgjz+fX1rhBrR7pRT3mDkpeCY=\n\tdep\tgithub.com/gogo/protobuf\tv1.3.2\th1:Ov1cvc58UF3b5XjBnZv7+opcTcQFZebYjWzi34vdm4Q=\n\tdep\tgithub.com/google/uuid\tv1.6.0\th1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=\n\tdep\tgithub.com/gorilla/websocket\tv1.5.0\th1:PPwGk2jz7EePpoHN/+ClbZu8SPxiqlu12wZP/3sWmnc=\n\tdep\tgithub.com/jackc/pgpassfile\tv1.0.0\th1:/6Hmqy13Ss2zCq62VdNG8tM1wchn8zjSGOBJ6icpsIM=\n\tdep\tgithub.com/jackc/pgservicefile\tv0.0.0-20240606120523-5a60cdf6a761\th1:iCEnooe7UlwOQYpKFhBabPMi4aNAfoODPEFNiAnClxo=\n\tdep\tgithub.com/jackc/pgx/v5\tv5.7.1\th1:x7SYsPBYDkHDksogeSmZZ5xzThcTgRz++I5E+ePFUcs=\n\tdep\tgithub.com/jackc/puddle/v2\tv2.2.2\th1:PR8nw+E/1w0GLuRFSmiioY6UooMp6KJv0/61nB7icHo=\n\tdep\tgithub.com/larksuite/oapi-sdk-go/v3\tv3.9.7\th1:0AlevGG8zJ5uLhDuxgG4N1ULc6s7GEenV7ZRfER2R+Y=\n\tdep\tgithub.com/mozillazg/go-pinyin\tv0.21.0\th1:Wo8/NT45z7P3er/9YSLHA3/kjZzbLz5hR7i+jGeIGao=\n\tdep\tgithub.com/remyoudompheng/bigfft\tv0.0.0-20230129092748-24d4a6f8daec\th1:W09IVJc94icq4NjY3clb7Lk8O1qJ8BdBEF8z0ibU0rE=\n\tdep\tgithub.com/robfig/cron/v3\tv3.0.1\th1:WdRxkvbJztn8LMz/QEvLN5sBU+xKpSqwwUO1Pjr4qDs=\n\tdep\tgolang.org/x/crypto\tv0.28.0\th1:GBDwsMXVQi34v5CCYUm2jkJvu4cbtru2U4TN2PSyQnw=\n\tdep\tgolang.org/x/sync\tv0.8.0\th1:3NFvSEYkUoMifnESzZl15y791HH1qU2xm6eCJU5ZPXQ=\n\tdep\tgolang.org/x/sys\tv0.28.0\th1:Fksou7UEQUWlKvIdsqzJmUmCX3cZuD2+P3XyyzwMhlA=\n\tdep\tgolang.org/x/text\tv0.19.0\th1:kTxAhCbGbxhK0IwgSKiMO5awPoDQ0RpfiVYBfK860YM=\n\tdep\tgopkg.in/yaml.v3\tv3.0.1\th1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=\n\tdep\tmodernc.org/libc\tv1.55.3\th1:AzcW1mhlPNrRtjS5sS+eW2ISCgSOLLNyFzRh/V3Qj/U=\n\tdep\tmodernc.org/mathutil\tv1.6.0\th1:fRe9+AmYlaej+64JsEEhoWuAYBkOtQiMEU7n/XgfYi4=\n\tdep\tmodernc.org/memory\tv1.8.0\th1:IqGTL6eFMaDZZhEWwcREgeMXYwmW83LYW8cROZYkg+E=\n\tdep\tmodernc.org/sqlite\tv1.34.1\n\t=>\t./third_party/modernc-sqlite\t(devel)\t\n\t\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\t-trimpath=true\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=linux\n\tbuild\tGOAMD64=v1\n",
+      "source_embedded": true,
+      "source_provenance": "clean SOURCE_COMMIT build.sh RUN/log; only workpulse/fcs reference version.Commit at runtime"
+    },
+    {
+      "name": "fcs",
+      "sha256": "0f2364c789728b7c1c5973931db34eae6a2148f2d29873fd5754b40a8260385d",
+      "bytes": 15634584,
+      "go_version_m": "/tmp/r701-artifacts-b8f440c3/fcs: go1.22.2\n\tpath\tgithub.com/zhangzongchu2019/dingwei/cmd/fcs\n\tmod\tgithub.com/zhangzongchu2019/dingwei\t(devel)\t\n\tdep\tgithub.com/dustin/go-humanize\tv1.0.1\th1:GzkhY7T5VNhEkwH0PVJgjz+fX1rhBrR7pRT3mDkpeCY=\n\tdep\tgithub.com/gogo/protobuf\tv1.3.2\th1:Ov1cvc58UF3b5XjBnZv7+opcTcQFZebYjWzi34vdm4Q=\n\tdep\tgithub.com/google/uuid\tv1.6.0\th1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=\n\tdep\tgithub.com/gorilla/websocket\tv1.5.0\th1:PPwGk2jz7EePpoHN/+ClbZu8SPxiqlu12wZP/3sWmnc=\n\tdep\tgithub.com/jackc/pgpassfile\tv1.0.0\th1:/6Hmqy13Ss2zCq62VdNG8tM1wchn8zjSGOBJ6icpsIM=\n\tdep\tgithub.com/jackc/pgservicefile\tv0.0.0-20240606120523-5a60cdf6a761\th1:iCEnooe7UlwOQYpKFhBabPMi4aNAfoODPEFNiAnClxo=\n\tdep\tgithub.com/jackc/pgx/v5\tv5.7.1\th1:x7SYsPBYDkHDksogeSmZZ5xzThcTgRz++I5E+ePFUcs=\n\tdep\tgithub.com/jackc/puddle/v2\tv2.2.2\th1:PR8nw+E/1w0GLuRFSmiioY6UooMp6KJv0/61nB7icHo=\n\tdep\tgithub.com/larksuite/oapi-sdk-go/v3\tv3.9.7\th1:0AlevGG8zJ5uLhDuxgG4N1ULc6s7GEenV7ZRfER2R+Y=\n\tdep\tgithub.com/remyoudompheng/bigfft\tv0.0.0-20230129092748-24d4a6f8daec\th1:W09IVJc94icq4NjY3clb7Lk8O1qJ8BdBEF8z0ibU0rE=\n\tdep\tgolang.org/x/crypto\tv0.28.0\th1:GBDwsMXVQi34v5CCYUm2jkJvu4cbtru2U4TN2PSyQnw=\n\tdep\tgolang.org/x/sync\tv0.8.0\th1:3NFvSEYkUoMifnESzZl15y791HH1qU2xm6eCJU5ZPXQ=\n\tdep\tgolang.org/x/sys\tv0.28.0\th1:Fksou7UEQUWlKvIdsqzJmUmCX3cZuD2+P3XyyzwMhlA=\n\tdep\tgolang.org/x/text\tv0.19.0\th1:kTxAhCbGbxhK0IwgSKiMO5awPoDQ0RpfiVYBfK860YM=\n\tdep\tgopkg.in/yaml.v3\tv3.0.1\th1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=\n\tdep\tmodernc.org/libc\tv1.55.3\th1:AzcW1mhlPNrRtjS5sS+eW2ISCgSOLLNyFzRh/V3Qj/U=\n\tdep\tmodernc.org/mathutil\tv1.6.0\th1:fRe9+AmYlaej+64JsEEhoWuAYBkOtQiMEU7n/XgfYi4=\n\tdep\tmodernc.org/memory\tv1.8.0\th1:IqGTL6eFMaDZZhEWwcREgeMXYwmW83LYW8cROZYkg+E=\n\tdep\tmodernc.org/sqlite\tv1.34.1\n\t=>\t./third_party/modernc-sqlite\t(devel)\t\n\t\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\t-trimpath=true\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=linux\n\tbuild\tGOAMD64=v1\n",
+      "source_embedded": true,
+      "source_provenance": "clean SOURCE_COMMIT build.sh RUN/log; only workpulse/fcs reference version.Commit at runtime"
+    },
+    {
+      "name": "file-service",
+      "sha256": "48ab19a1f2dadfd02998e192d26b6a43564a9fc314df1138886a41f129957ec5",
+      "bytes": 9420952,
+      "go_version_m": "/tmp/r701-artifacts-b8f440c3/file-service: go1.22.2\n\tpath\tgithub.com/zhangzongchu2019/dingwei/cmd/file-service\n\tmod\tgithub.com/zhangzongchu2019/dingwei\t(devel)\t\n\tdep\tgithub.com/dustin/go-humanize\tv1.0.1\th1:GzkhY7T5VNhEkwH0PVJgjz+fX1rhBrR7pRT3mDkpeCY=\n\tdep\tgithub.com/google/uuid\tv1.6.0\th1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=\n\tdep\tgithub.com/remyoudompheng/bigfft\tv0.0.0-20230129092748-24d4a6f8daec\th1:W09IVJc94icq4NjY3clb7Lk8O1qJ8BdBEF8z0ibU0rE=\n\tdep\tgolang.org/x/sys\tv0.28.0\th1:Fksou7UEQUWlKvIdsqzJmUmCX3cZuD2+P3XyyzwMhlA=\n\tdep\tmodernc.org/libc\tv1.55.3\th1:AzcW1mhlPNrRtjS5sS+eW2ISCgSOLLNyFzRh/V3Qj/U=\n\tdep\tmodernc.org/mathutil\tv1.6.0\th1:fRe9+AmYlaej+64JsEEhoWuAYBkOtQiMEU7n/XgfYi4=\n\tdep\tmodernc.org/memory\tv1.8.0\th1:IqGTL6eFMaDZZhEWwcREgeMXYwmW83LYW8cROZYkg+E=\n\tdep\tmodernc.org/sqlite\tv1.34.1\n\t=>\t./third_party/modernc-sqlite\t(devel)\t\n\t\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\t-trimpath=true\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=linux\n\tbuild\tGOAMD64=v1\n",
+      "source_embedded": false,
+      "source_provenance": "clean SOURCE_COMMIT build.sh RUN/log; only workpulse/fcs reference version.Commit at runtime"
+    },
+    {
+      "name": "nodeagent",
+      "sha256": "5c109171a5e6ae90b3a78605e1742304643c5130a55dd03999fc379e91223479",
+      "bytes": 6099096,
+      "go_version_m": "/tmp/r701-artifacts-b8f440c3/nodeagent: go1.22.2\n\tpath\tgithub.com/zhangzongchu2019/dingwei/cmd/nodeagent\n\tmod\tgithub.com/zhangzongchu2019/dingwei\t(devel)\t\n\tdep\tgithub.com/coder/websocket\tv1.8.13\th1:f3QZdXy7uGVz+4uCJy2nTZyM0yTBj8yANEHhqlXZ9FE=\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\t-trimpath=true\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=amd64\n\tbuild\tGOOS=linux\n\tbuild\tGOAMD64=v1\n",
+      "source_embedded": false,
+      "source_provenance": "clean SOURCE_COMMIT build.sh RUN/log; only workpulse/fcs reference version.Commit at runtime"
+    }
+  ],
+  "helper": {
+    "name": "r701-helper-0.2.3.55-b8f440c3.tar.gz",
+    "sha256": "2c34e50103935f8c929f0eff4e3a1abb576e7eb33a46d661b9a758873cd92d45",
+    "bytes": 340572,
+    "commit": "b8f440c39ef91dd6362839ec9bcbf96afa8fca80",
+    "tree": "b57096c2d97798d9d07368ea2712ea082344c129",
+    "version": "0.2.3.55",
+    "lock_sha256": "5ef8d5815239c3e165ae6ede14559fb545cce4f59cc144f49e20d8162453d2a0",
+    "file_count": 80,
+    "verification": "package_release.verify: exact whitelist, manifest hashes and forbidden paths checked"
+  },
+  "workpulse_version": "0.2.3.55 b8f440c39ef91dd6362839ec9bcbf96afa8fca80"
+}

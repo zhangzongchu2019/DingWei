@@ -1,0 +1,13 @@
+diff --git a/internal/m8/console_feishu_contacts.go b/internal/m8/console_feishu_contacts.go
+index 6291b8441..2ef040b2c 100644
+--- a/internal/m8/console_feishu_contacts.go
++++ b/internal/m8/console_feishu_contacts.go
+@@ -109,7 +109,7 @@ func (h *Hub) HandleConsoleFeishuContacts(w http.ResponseWriter, r *http.Request
+ 	}
+ 	code := identity.ContactRandom()
+ 	now := h.now().UTC()
+-	inv := identity.ContactInvite{ID: identity.ContactRandom(), Owner: owner, AgentID: in.Agent, Digest: identity.ContactDigest(code), Scope: identity.ContactScope{Bot: scope.Bot, App: scope.App, Tenant: scope.Tenant, Epoch: scope.Epoch}, Expires: now.Add(identity.ContactInviteTTL)}
++	inv := identity.ContactInvite{ID: identity.ContactRandom(), Owner: owner, AgentID: in.Agent, Digest: identity.ContactDigest(code), Scope: identity.ContactScope{Bot: scope.Bot, App: scope.App, Tenant: scope.Tenant, Epoch: scope.Epoch}, Expires: now.Add(15 * time.Minute)}
+ 	if e := s.CreateContactInvite(r.Context(), inv, now); e != nil {
+ 		helperConsoleError(w, 403, "agent_unavailable")
+ 		return
