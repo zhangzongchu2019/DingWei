@@ -37,6 +37,8 @@ OpenSpec strict 93/0。原始 .log 强制加入 Git，SHA256SUMS 与 VERIFY.py �
 
 ## 可复跑
 
-在完整 Git 克隆中检出 SOURCE c73fcac75a8a6a545b0036425b062dbd4c1499ba，使用锁定 Python 与隔离 HOME/TMPDIR、剥掉继承席位环境，在仓库根设置 PYTHONPATH=tools/sessionhelper:tools/sessionhelper/tests 后执行 `python3 docs/reviews/def-guide-staging-20261203/evidence/def-guide-check.py fixed codex 20`。交件后的证据提交不改变测试 SOURCE。mode=baseline 会从不可变 b8f440c3 取原测试并只加入相同的首帧屏障/80ms延迟；mode=mutant 仅撤掉 Claude 绑定。baseline codex 和 mutant codex 的验证器 rc0 表示它确认单元测试业务红，不是把单元测试红换算为绿；各轮单元读数在 MATRIX/ROUND 行。整门则原命令 `sh scripts/run-build-tests.sh`，两 profile 不拆分、不选格。
+在完整 Git 克隆中检出本候选 tip（测试源码与 SOURCE c73fcac75a8a6a545b0036425b062dbd4c1499ba 一致），使用锁定 Python 与隔离 HOME/TMPDIR、剥掉继承席位环境，在仓库根设置 PYTHONPATH=tools/sessionhelper:tools/sessionhelper/tests 后执行 `python3 docs/reviews/def-guide-staging-20261203/evidence/def-guide-check.py fixed codex 20`。交件后的证据提交不改变测试 SOURCE。mode=baseline 会从不可变 b8f440c3 取原测试并只加入相同的首帧屏障/80ms延迟；mode=mutant 仅撤掉 Claude 绑定。baseline codex 和 mutant codex 的验证器 rc0 表示它确认单元测试业务红，不是把单元测试红换算为绿；各轮单元读数在 MATRIX/ROUND 行。整门则原命令 `sh scripts/run-build-tests.sh`，两 profile 不拆分、不选格。
 
 本地环境记录见 evidence/def-guide-run.py（历史调用器含本机固定工作树路径，不是通用安装脚本）。SHA 校验 `python3 docs/reviews/def-guide-staging-20261203/VERIFY.py`。独立复核尚未给出结论。
+
+补充：git diff --check 对原始 INPUT.diff 的空上下文行报尾空格。该文件是原样证据，不作去空格改写；排除该证据目录后，真实测试／OpenSpec／报告改动的 whitespace 检查为零。此警告不作为测试失败或业务红，也未用它冒充撤修结果。
