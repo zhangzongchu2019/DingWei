@@ -69,9 +69,16 @@ class DeliveryStatusTest(unittest.IsolatedAsyncioTestCase):
             self.broker.receive(ws,r)
         self.on_send=respond
         helper=SessionHelper.__new__(SessionHelper);helper.outbound_receipts=self.broker;helper.book=SimpleNamespace(key_id='fixture',self_addr='seat#fixture')
-        got=await helper._make_send_handler(self.ws)('peer','synthetic',{})
-        self.assertTrue(got['sent']);self.assertEqual(got['phase'],'adapter_queued');self.assertEqual(got['delivery_id'],DID)
+        handler=helper._make_send_handler(self.ws)
+        got=await handler('peer','synthetic',{})
+        self.assertTrue(got['sent']);self.assertEqual(got['phase'],'hub_durable_queued');self.assertEqual(got['delivery_id'],DID)
+        self.assertEqual(got['outcome'],'accepted');self.assertEqual(got['inbox_lag'],{'disk_not_admitted_count':1})
         self.assertEqual(len(self.frames),2)
+        rid='b'*32
+        sub=await handler.submit_request('peer','synthetic',{},rid)
+        self.assertEqual(sub['outcome'],'accepted');self.assertEqual(sub['phase'],'hub_durable_queued')
+        self.assertEqual(sub['request_id'],rid);self.assertEqual(sub['status_ref'],DID)
+        self.assertEqual(len(self.frames),4)
 
     async def test_legacy_send_marks_unknown_once(self):
         self.broker.prepare(self.ws)

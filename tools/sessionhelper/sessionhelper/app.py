@@ -559,13 +559,13 @@ class SessionHelper(SubAgentConnection):
                     return {'sent': True, 'to': dest, 'source_message_id': exc.source_message_id,
                             'phase': 'unknown', 'accepted_by': 'unknown', 'retryable': False}
                 result = {'sent': True, 'to': dest, 'accepted_by': 'hub',
-                          'phase': 'hub_durable_queued', **receipt,
+                          'phase': 'hub_durable_queued', 'outcome': 'accepted', **receipt,
                           'status_ref': receipt['delivery_id']}
                 remaining = 2 - (asyncio.get_running_loop().time() - began)
                 if remaining > 0:
                     status = await self.outbound_receipts.query_status(ws, receipt['delivery_id'], timeout=remaining)
-                    if status.get('ok'):
-                        result.update(status)
+                    if status.get('ok') and isinstance(status.get('inbox_lag'), dict):
+                        result['inbox_lag'] = status['inbox_lag']
                 return result
             env = envelope(dest, body, self.book.self_addr, meta or None)
             await ws.send(json.dumps(env, ensure_ascii=False))
@@ -573,6 +573,14 @@ class SessionHelper(SubAgentConnection):
             return {"sent": True, "to": dest, "source_message_id": env["id"],
                     "phase": "unknown", "accepted_by": "local_helper", "retryable": False}
 
+        async def submit_request(to: str, body: str, meta: dict | None, request_id: str) -> dict:
+            out = await _send(to, body, meta)
+            if isinstance(out, dict):
+                out.setdefault('request_id', request_id)
+                out.setdefault('status_ref', out.get('delivery_id') or request_id)
+            return out
+
+        _send.submit_request = submit_request
         return _send
 
     def _make_confirmed_send_handler(self, ws):
