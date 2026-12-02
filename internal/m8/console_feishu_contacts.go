@@ -4,6 +4,7 @@ import (
 	"crypto/sha256"
 	"encoding/base64"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 	"sort"
@@ -108,12 +109,12 @@ func (h *Hub) HandleConsoleFeishuContacts(w http.ResponseWriter, r *http.Request
 	}
 	code := identity.ContactRandom()
 	now := h.now().UTC()
-	inv := identity.ContactInvite{ID: identity.ContactRandom(), Owner: owner, AgentID: in.Agent, Digest: identity.ContactDigest(code), Scope: identity.ContactScope{Bot: scope.Bot, App: scope.App, Tenant: scope.Tenant, Epoch: scope.Epoch}, Expires: now.Add(15 * time.Minute)}
+	inv := identity.ContactInvite{ID: identity.ContactRandom(), Owner: owner, AgentID: in.Agent, Digest: identity.ContactDigest(code), Scope: identity.ContactScope{Bot: scope.Bot, App: scope.App, Tenant: scope.Tenant, Epoch: scope.Epoch}, Expires: now.Add(identity.ContactInviteTTL)}
 	if e := s.CreateContactInvite(r.Context(), inv, now); e != nil {
 		helperConsoleError(w, 403, "agent_unavailable")
 		return
 	}
-	helperConsoleJSON(w, 200, map[string]any{"code": code, "command": "#联系绑定 " + code, "expires_at": inv.Expires, "notice": "请将确认码私下交给指定PM，让其在所选机器人私聊发送该命令；15分钟有效、一次性，绑定即允许双方私聊。请勿公开此码。"})
+	helperConsoleJSON(w, 200, map[string]any{"code": code, "command": "#联系绑定 " + code, "expires_at": inv.Expires, "notice": fmt.Sprintf("请将确认码私下交给指定PM，让其在所选机器人私聊发送该命令；%d分钟有效、一次性，绑定即允许双方私聊。请勿公开此码。", identity.ContactInviteTTL/time.Minute)})
 }
 func (h *Hub) HandleConsoleFeishuContactPage(w http.ResponseWriter, r *http.Request) {
 	accountHeaders(w)

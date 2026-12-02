@@ -80,7 +80,7 @@ func (r *fpmRig) msg(id, text string) model.Message {
 func fpmJSON(v any) []byte { b, _ := json.Marshal(v); return b }
 func (r *fpmRig) grant(t *testing.T) *identity.ContactGrant {
 	t.Helper()
-	i := identity.ContactInvite{ID: identity.ContactRandom(), Owner: "zzc", AgentID: r.ag.ID, Digest: identity.ContactDigest(identity.ContactRandom()), Scope: r.principal().ContactScope, Expires: r.now.Add(15 * time.Minute)}
+	i := identity.ContactInvite{ID: identity.ContactRandom(), Owner: "zzc", AgentID: r.ag.ID, Digest: identity.ContactDigest(identity.ContactRandom()), Scope: r.principal().ContactScope, Expires: r.now.Add(identity.ContactInviteTTL)}
 	if e := r.s.CreateContactInvite(r.e.ctx, i, r.now); e != nil {
 		t.Fatal(e)
 	}
@@ -96,7 +96,7 @@ func (r *fpmRig) sender() context.Context {
 func TestFPMHubBindingAndProofPG(t *testing.T) {
 	r := fpmFixture(t)
 	code := identity.ContactRandom()
-	i := identity.ContactInvite{ID: identity.ContactRandom(), Owner: "zzc", AgentID: r.ag.ID, Digest: identity.ContactDigest(code), Scope: r.principal().ContactScope, Expires: r.now.Add(15 * time.Minute)}
+	i := identity.ContactInvite{ID: identity.ContactRandom(), Owner: "zzc", AgentID: r.ag.ID, Digest: identity.ContactDigest(code), Scope: r.principal().ContactScope, Expires: r.now.Add(identity.ContactInviteTTL)}
 	if e := r.s.CreateContactInvite(r.e.ctx, i, r.now); e != nil {
 		t.Fatal(e)
 	}
@@ -277,7 +277,7 @@ func TestFPMProductionAsyncProofAndCodePrivacyPG(t *testing.T) {
 	q := bus.NewAsyncDBQueue(ctx, db, model.DirectionIn, bus.AsyncDBQueueConfig{BatchSize: 1, FlushInterval: time.Millisecond})
 	defer func() { _ = q.SealAndFlush(context.Background()) }()
 	code := identity.ContactRandom()
-	i := identity.ContactInvite{ID: identity.ContactRandom(), Owner: "zzc", AgentID: r.ag.ID, Digest: identity.ContactDigest(code), Scope: r.principal().ContactScope, Expires: r.now.Add(15 * time.Minute)}
+	i := identity.ContactInvite{ID: identity.ContactRandom(), Owner: "zzc", AgentID: r.ag.ID, Digest: identity.ContactDigest(code), Scope: r.principal().ContactScope, Expires: r.now.Add(identity.ContactInviteTTL)}
 	if e := r.s.CreateContactInvite(ctx, i, r.now); e != nil {
 		t.Fatal(e)
 	}
@@ -422,7 +422,7 @@ func TestFPMSelectionAndFrozenInboundPG(t *testing.T) {
 	if _, e = r.pool.Exec(ctx, r.access, `INSERT INTO np_agent(id,owner_lc,name,name_lc,origin,state,credential_hash,created_at)VALUES('second','zzc','second','second','selfhost','active','second-cred',$1)`, r.now); e != nil {
 		t.Fatal(e)
 	}
-	inv := identity.ContactInvite{ID: identity.ContactRandom(), Owner: "zzc", AgentID: "second", Digest: identity.ContactDigest(identity.ContactRandom()), Scope: r.principal().ContactScope, Expires: r.now.Add(15 * time.Minute)}
+	inv := identity.ContactInvite{ID: identity.ContactRandom(), Owner: "zzc", AgentID: "second", Digest: identity.ContactDigest(identity.ContactRandom()), Scope: r.principal().ContactScope, Expires: r.now.Add(identity.ContactInviteTTL)}
 	if e = r.s.CreateContactInvite(ctx, inv, r.now); e != nil {
 		t.Fatal(e)
 	}

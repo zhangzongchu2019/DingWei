@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: FPM-001 短期确认码
-owner MUST 只能为本人active Agent生成绑定机器人域的15分钟一次性确认码，数据库仅存哈希。
+owner MUST 只能为本人active Agent生成绑定机器人域的60分钟一次性确认码，数据库仅存哈希。
 
 #### Scenario: FPM-001-S1
 - **WHEN** 码过期、已用、错租户或目标停用时认领

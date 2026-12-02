@@ -1,7 +1,7 @@
 ## Context
 设计669325d6的默认关闭、单独主动通知及owner二次确认由补233覆盖。固定命令 #联系绑定 CODE（也接受全角＃）；不会成为 #console 或平台注册凭据。
 ## Decisions
-- 邀请只存随机码SHA256，15分钟单次、绑定owner/Agent及机器人应用/租户/域代际；限速。授权按稳定Agent ID，不按显示名继承。
+- 邀请只存随机码SHA256，60分钟单次（㊿-补243；identity.ContactInviteTTL统一生成与校验）、绑定owner/Agent及机器人应用/租户/域代际；限速。授权按稳定Agent ID，不按显示名继承。
 - 专用PG联系人outbox，权限、审计和入队同事务；旧普通队列不消费。物理准入再核原grant、凭据及域，先记单次准入，结果未知不重试副作用。
 - 相比原设计PG+SQLite跨库payload，改为同PG专用payload队列，减少双库不明提交窗口。Hub入站仍使用既有SQLite delivery；每次实际投递重核grant，已被helper接受内容不承诺召回。
 - 带原联系人grant的回程优先核原授权，不得借后来新增的owner/编组来源；旧入站冻结记录先于本人模式回落判定。

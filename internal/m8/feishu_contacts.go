@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
+	"fmt"
 	"os"
 	"sort"
 	"strings"
@@ -115,7 +116,7 @@ func (h *Hub) dispatchFeishuContact(ctx context.Context, msg model.Message, text
 		}
 		fields := strings.Fields(command)
 		if len(fields) != 2 || fields[0] != "#联系绑定" || !externalHex(fields[1], 32) {
-			return contactReply("请发送：#联系绑定 确认码（15分钟内有效）。")
+			return contactReply(fmt.Sprintf("请发送：#联系绑定 确认码（%d分钟内有效）。", identity.ContactInviteTTL/time.Minute))
 		}
 		g, e := s.RedeemContactInvite(ctx, identity.ContactDigest(fields[1]), p, h.now().UTC())
 		if e != nil {

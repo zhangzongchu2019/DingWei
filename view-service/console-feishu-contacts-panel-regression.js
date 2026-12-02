@@ -29,7 +29,7 @@ server=http.createServer(async(req,res)=>{try{const u=new URL(req.url,'http://fi
  if(u.pathname==='/api/console/platform/users')return json(res,{users:[],capabilities:[]});
  if(u.pathname==='/api/console/feishu-contacts'){
   if(fail)return json(res,{error:'forbidden'},403);
-  if(req.method==='POST'){let raw='';for await(const x of req)raw+=x;const d=JSON.parse(raw);posts.push(d);if(d.action==='revoke'){revoked=true;return json(res,{revoked:true})};assert.deepStrictEqual(d,{action:'generate',agent_id:'own-agent',bot:'synthetic-bot'},'FCP_UNCHANGED_GENERATE_PAYLOAD');return json(res,{command:'#联系绑定 '+'a'.repeat(32),expires_at:'2030-01-01T00:15:00Z',notice:'15分钟有效、一次性，授权双向私聊'})}
+  if(req.method==='POST'){let raw='';for await(const x of req)raw+=x;const d=JSON.parse(raw);posts.push(d);if(d.action==='revoke'){revoked=true;return json(res,{revoked:true})};assert.deepStrictEqual(d,{action:'generate',agent_id:'own-agent',bot:'synthetic-bot'},'FCP_UNCHANGED_GENERATE_PAYLOAD');return json(res,{command:'#联系绑定 '+'a'.repeat(32),expires_at:'2030-01-01T01:00:00Z',notice:'60分钟有效、一次性，授权双向私聊'})}
   return json(res,{agents:[{id:'own-agent',name:'leader.owner',state:'active'}],bots:['synthetic-bot'],contacts:[{id:'grant',agent_id:'own-agent',contact:'<img src=x onerror=alert(1)>',address:'ou_synthetic#u_owner#synthetic-bot',revoked}]})
  }
  if(u.pathname.startsWith('/api/'))return json(res,{items:[],groups:[],users:[]});
@@ -52,7 +52,7 @@ for(const engine of ['chromium','webkit']){if(onlyEngine&&engine!==onlyEngine)co
  assert.equal(await p.locator('.feishu-contact-workspace').count(),1,'FCP_SINGLE_TAB');assert.equal(await p.locator('#tabs .tab').count(),6,'FCP_SINGLE_TAB');
  assert.equal(await p.locator('.feishu-contact-workspace img').count(),0,'FCP_XSS');
  await p.locator('.feishu-contact-workspace #generateContact').click();await waitCheck(p,()=>!document.querySelector('.feishu-contact-workspace #contactCode').hidden,'FCP_GENERATE');
- assert((await p.locator('.feishu-contact-workspace #contactCode').textContent()).includes('#联系绑定 '+'a'.repeat(32)),'FCP_CODE_INSTRUCTIONS');
+ assert((await p.locator('.feishu-contact-workspace #contactCode').textContent()).includes('#联系绑定 '+'a'.repeat(32)),'FCP_CODE_INSTRUCTIONS');assert((await p.locator('.feishu-contact-workspace #contactCode').textContent()).includes('60分钟有效、一次性'),'CCTTL_PANEL_60_MINUTES');
  assert.deepStrictEqual(posts.filter(x=>x.action==='generate'),[{action:'generate',agent_id:'own-agent',bot:'synthetic-bot'}],'FCP_NO_RETRY');
  await p.locator('.feishu-contact-workspace #contactList button').click();await waitCheck(p,()=>document.querySelector('.feishu-contact-workspace #contactList').textContent.includes('已撤销'),'FCP_REVOKE');
  assert.deepStrictEqual(posts.find(x=>x.action==='revoke'),{action:'revoke',grant_id:'grant'},'FCP_UNCHANGED_REVOKE_PAYLOAD');
@@ -65,7 +65,7 @@ for(const engine of ['chromium','webkit']){if(onlyEngine&&engine!==onlyEngine)co
  assert(await p.evaluate(()=>window.fcpPeers.every(x=>tabs.get(x.name).pane===x.pane)),'FCP_CLOSE_NEIGHBORS');assert.deepStrictEqual(errors,[],'FCP_NO_SCRIPT_ERRORS');
  console.log('PASS FCP '+engine+' width='+width+' navigation/single-tab/shared-form/CRUD/403/close/five-neighbors/reachable');
  }finally{await ctx.close()}}
- revoked=false;fail=false;posts=[];const p=await browser.newPage();await p.goto(base+'/console/feishu-contacts');await p.waitForFunction(()=>document.querySelector('#contactAgent').options.length===1);await p.click('#generateContact');await waitCheck(p,()=>!document.querySelector('#contactCode').hidden,'FCP_STANDALONE_GENERATE');assert.deepStrictEqual(posts,[{action:'generate',agent_id:'own-agent',bot:'synthetic-bot'}],'FCP_STANDALONE_PAYLOAD');await p.close();console.log('PASS FCP '+engine+' standalone');
+ revoked=false;fail=false;posts=[];const p=await browser.newPage();await p.goto(base+'/console/feishu-contacts');await p.waitForFunction(()=>document.querySelector('#contactAgent').options.length===1);await p.click('#generateContact');await waitCheck(p,()=>!document.querySelector('#contactCode').hidden,'FCP_STANDALONE_GENERATE');assert((await p.locator('#contactCode').textContent()).includes('60分钟有效、一次性'),'CCTTL_STANDALONE_60_MINUTES');assert.deepStrictEqual(posts,[{action:'generate',agent_id:'own-agent',bot:'synthetic-bot'}],'FCP_STANDALONE_PAYLOAD');await p.close();console.log('PASS FCP '+engine+' standalone');
  }finally{await browser.close()}}
  console.log('FEISHU_CONTACTS_PANEL_BROWSER_PASS engines='+(!onlyEngine?'2':'1'));
 }finally{await new Promise(r=>server.close(r));fs.rmSync(temp,{recursive:true,force:true})}})().catch(e=>{console.error(e);process.exitCode=1});

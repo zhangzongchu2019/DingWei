@@ -35,6 +35,9 @@ func ContactRandom() string {
 
 var ErrContactDenied = errors.New("feishu_contact_denied")
 
+// ContactInviteTTL is shared by invite generation and the persistence ceiling.
+const ContactInviteTTL = 60 * time.Minute
+
 type ContactInvite struct {
 	ID, Owner, AgentID, Digest string
 	Scope                      ContactScope
@@ -129,7 +132,7 @@ func contactGrant(ctx context.Context, tx repo.Tx, id string) (ContactGrant, err
 }
 func (s *PGStore) CreateContactInvite(ctx context.Context, in ContactInvite, now time.Time) error {
 	return s.contactTx(ctx, func(tx repo.Tx) error {
-		if in.ID == "" || len(in.Digest) != 64 || in.Scope.Bot == "" || in.Scope.App == "" || in.Scope.Tenant == "" || in.Scope.Epoch == "" || !in.Expires.After(now) || in.Expires.After(now.Add(15*time.Minute)) {
+		if in.ID == "" || len(in.Digest) != 64 || in.Scope.Bot == "" || in.Scope.App == "" || in.Scope.Tenant == "" || in.Scope.Epoch == "" || !in.Expires.After(now) || in.Expires.After(now.Add(ContactInviteTTL)) {
 			return ErrContactDenied
 		}
 		if e := contactAgent(ctx, tx, in.AgentID, in.Owner); e != nil {
