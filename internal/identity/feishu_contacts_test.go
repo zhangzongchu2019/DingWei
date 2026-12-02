@@ -33,7 +33,7 @@ func contactPG(t *testing.T) (*identity.PGStore, *repo.Pool, repo.AccessCtx, tim
 	return identity.NewPGStore(p), p, a, now
 }
 func contactInvite(now time.Time) identity.ContactInvite {
-	return identity.ContactInvite{ID: identity.ContactRandom(), Owner: "alice", AgentID: "agent", Digest: identity.ContactDigest("synthetic-code"), Expires: now.Add(15 * time.Minute), Scope: identity.ContactScope{Bot: "bot", App: "app", Tenant: "tenant", Epoch: "e1"}}
+	return identity.ContactInvite{ID: identity.ContactRandom(), Owner: "alice", AgentID: "agent", Digest: identity.ContactDigest("synthetic-code"), Expires: now.Add(identity.ContactInviteTTL), Scope: identity.ContactScope{Bot: "bot", App: "app", Tenant: "tenant", Epoch: "e1"}}
 }
 func contactHuman(i identity.ContactInvite) identity.ContactPrincipal {
 	return identity.ContactPrincipal{ContactScope: i.Scope, OpenID: "ou_pm_private_canary"}
@@ -69,7 +69,7 @@ func TestFPMCodePG(t *testing.T) {
 			at := now
 			switch kind {
 			case "expired":
-				at = now.Add(16 * time.Minute)
+				at = i.Expires.Add(time.Minute)
 			case "expiry-boundary":
 				at = i.Expires
 			case "replay":

@@ -17,3 +17,5 @@
 
 - [ ] T-06 r70非阻断跟进：真实PG验证审计行→grant→Principal.OpenID与摘要关联，报告明确不以明文列存放。
 2026-12-01 coder56solzzc：基冻结2e494cb6另开feishu-pm-audit-trace分支，只补常驻测试和文档，原候选不改。现场集成剩余项按12:04Z撤单不恢复；控制器现网模板复核已交，预发配对尚待。下一步针对性PG门与整门，不接真实飞书/现网。
+
+2026-12-02 coder56solzzc，S-FEISHU-CONTACT-CODE-TTL-1H基74bd0fbf：依㊿-补243在本新分支同步FPM-001为60分钟，固定ID和原拒绝场景保留；不改冻结r70。新规格/证据由contact-code-ttl-1h承接，历史15分钟报告不重写。
