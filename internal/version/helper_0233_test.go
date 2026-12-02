@@ -12,12 +12,12 @@ import (
 )
 
 // 本次携带 helper 发布，root/Go/helper 恢复同号；历史 Hub-only 锚单独审计。
-const bundledHelperVersion = "0.2.3.54"
+const bundledHelperVersion = "0.2.3.55"
 
 // A coherent rollback of all three version lines must not silently turn the
 // approved release back into the prior release.
 func TestR60ReleasePins(t *testing.T) {
-	const release = "0.2.3.54"
+	const release = "0.2.3.55"
 	root, err := os.ReadFile("../../VERSION")
 	if err != nil {
 		t.Fatal(err)
