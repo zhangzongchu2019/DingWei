@@ -1,0 +1,62 @@
+{"mode": "baseline", "profile": "codex", "repeats": 3, "input_sha256": "c654e45812ad8f92f5ede2a65016fe80aa458c870c25809b0a32423b496e7ba6"}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+FAIL
+
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder56-def-guide-staging-20261203/tools/sessionhelper/tests/test_guide_staging.py", line 653, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    asyncio.run(helper.inject_agent_network_skill(guide_env()))
+  File "/tmp/wt-coder56-def-guide-staging-20261203/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError(message)
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.164s
+
+FAILED (failures=1)
+ROUND {"round": 1, "success": false, "tests": 1, "errors": 0, "failures": 1, "business_red": true}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+FAIL
+
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder56-def-guide-staging-20261203/tools/sessionhelper/tests/test_guide_staging.py", line 653, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    asyncio.run(helper.inject_agent_network_skill(guide_env()))
+  File "/tmp/wt-coder56-def-guide-staging-20261203/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError(message)
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.161s
+
+FAILED (failures=1)
+ROUND {"round": 2, "success": false, "tests": 1, "errors": 0, "failures": 1, "business_red": true}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+FAIL
+
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder56-def-guide-staging-20261203/tools/sessionhelper/tests/test_guide_staging.py", line 653, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    asyncio.run(helper.inject_agent_network_skill(guide_env()))
+  File "/tmp/wt-coder56-def-guide-staging-20261203/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError(message)
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.161s
+
+FAILED (failures=1)
+ROUND {"round": 3, "success": false, "tests": 1, "errors": 0, "failures": 1, "business_red": true}
+MATRIX [{"round": 1, "success": false, "tests": 1, "errors": 0, "failures": 1, "business_red": true}, {"round": 2, "success": false, "tests": 1, "errors": 0, "failures": 1, "business_red": true}, {"round": 3, "success": false, "tests": 1, "errors": 0, "failures": 1, "business_red": true}]

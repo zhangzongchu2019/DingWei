@@ -1,0 +1,65 @@
+{
+  "profile selection": {
+    "file": "tools/sessionhelper/sessionhelper/driver_adapter.py",
+    "lines": [
+      35,
+      36,
+      153,
+      159,
+      185,
+      259,
+      497,
+      513,
+      573,
+      582,
+      650,
+      1004,
+      1027,
+      1031,
+      1035,
+      1113
+    ]
+  },
+  "native factory": {
+    "file": "tools/sessionhelper/sessionhelper/driver_adapter.py",
+    "lines": [
+      145
+    ]
+  },
+  "20ms bounded poll": {
+    "file": "tools/sessionhelper/sessionhelper/driver_adapter.py",
+    "lines": [
+      718
+    ]
+  },
+  "wrong native local receipt": {
+    "file": "tools/sessionhelper/sessionhelper/driver_adapter.py",
+    "lines": [
+      745
+    ]
+  },
+  "fallback store lookup": {
+    "file": "tools/sessionhelper/sessionhelper/driver_adapter.py",
+    "lines": [
+      1037
+    ]
+  },
+  "test fixture binding": {
+    "file": "tools/sessionhelper/tests/test_guide_staging.py",
+    "lines": [
+      394
+    ]
+  },
+  "delayed flush": {
+    "file": "tools/sessionhelper/tests/test_guide_staging.py",
+    "lines": [
+      637
+    ]
+  },
+  "business assertion": {
+    "file": "tools/sessionhelper/tests/test_guide_staging.py",
+    "lines": [
+      663
+    ]
+  }
+}

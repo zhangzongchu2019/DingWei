@@ -1,0 +1,2 @@
+From ssh://git.code.tencent.com/wego-ai/dingwei
+ * branch                coder56solzzc/r701-integration-20261202 -> FETCH_HEAD

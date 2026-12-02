@@ -1,0 +1,21 @@
+FIXTURE_SOURCE_SHA256=c654e45812ad8f92f5ede2a65016fe80aa458c870c25809b0a32423b496e7ba6
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+DIAG {"profile": "codex", "which": "codex", "driver": "sessionhelper.claudeDriver.ClaudeProtocolDriver", "store": "sessionhelper.claudeDriver._DeliveryStore", "get_by_envelope": false, "state": null, "delivery": "dw-business-1"}
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+FAIL
+
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder56-def-guide-staging-20261203/tools/sessionhelper/tests/test_guide_staging.py", line 653, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    second = driver._proc.stdin.frames[1]
+  File "/tmp/wt-coder56-def-guide-staging-20261203/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError("timed out waiting for adapter boundary")
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.166s
+
+FAILED (failures=1)
