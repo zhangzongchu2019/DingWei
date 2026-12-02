@@ -101,3 +101,5 @@ View service 与 renderer 均与 r70 逐字节相同（evidence/VIEW-COMPAT.json
 原始日志为 gzip（mtime=0），解压即完整日志；每门保留真实返回码与 df。SHA256SUMS 覆盖本报告、SKIP 清单及证据。SOURCE 后仅允许文档证据尾提交，交件回信另报最终 tip 与 ls-remote 原行。分支交件后冻结，若复核返工只追加，不改写。
 
 复现环境由 evidence/gate-runner.py 的显式 allowlist 给出（完整门实际使用版本）：HUB_TEST_PG_STRICT=1、HUB_TEST_PG_SKIP_OK=0，锁定 Python 与官方 Go 路径，显式隔离 HOME/WP/TMPDIR；不继承生产凭据。full-pipeline.py 记录构建后启动两整门的顺序，integration-cuts.py 记录撤修与 finally 恢复。
+
+证据文档提交 `7daacae4171749cd8b75d288f2c98eaaf9e21a82` 干净树再次 strict 92/0（evidence/gates/docs/openspec）。本地证据目录 source/build 命中 Git 忽略规则的六文件已显式 git add -f；最终逐文件核 Git blob 与 SHA 清单一致，不依赖本地未入库文件。

@@ -61,5 +61,12 @@
     "sha256": "70cca2151e9acffc0daaa1eb6c3be75f7caa5da548bd7de5ea65f8b45d6651f4",
     "gzip_path": "evidence/gates/targeted/group-reply-locked-python/raw.log.gz",
     "gzip_sha256": "c5c021714d293dff94eb8c84ba849a098d32eddc94c7c963d23bd48969cb8d57"
+  },
+  {
+    "path": "gates/docs/openspec/raw.log",
+    "bytes": 2972,
+    "sha256": "7bd4de904993532760f2e7268ae835db16fbd5f4a7ce23ee14f4a6dd87648f71",
+    "gzip_path": "evidence/gates/docs/openspec/raw.log.gz",
+    "gzip_sha256": "0fa65c258f63d378ceabc46ad20063245010197dbd44fdbc46110ecf1d743d09"
   }
 ]
