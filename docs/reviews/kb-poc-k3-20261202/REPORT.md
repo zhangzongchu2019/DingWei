@@ -62,7 +62,7 @@ SSR html/template 对问题、片段、详情做上下文转义；有 CSP 但 XS
 
 | 门 | 结果 |
 |---|---|
-| scripts/run-build-tests.sh | rc0；2026-12-02T15:43:12.577359+00:00 ～ 2026-12-02T15:53:08.728220+00:00；逐项读数见 evidence/CANONICAL-MARKERS.txt |
+| scripts/run-build-tests.sh | rc0；helper两个profile各1368（各100文件），其它Python27文件316项，shell2；2026-12-02T15:43:12.577359+00:00 ～ 2026-12-02T15:53:08.728220+00:00；逐项读数见 evidence/CANONICAL-MARKERS.txt |
 | kbpoc + kbpocdemo focused | rc0；顶层47通过+1跳过，子项40通过+0跳过；失败0 |
 | kbpocdemo race | rc0，5个顶层和20个题目子项；无race报告 |
 | 专用临时PG datad+kbpoc | 126通过/0失败/0跳过；owned postgres残留0，私有DSN/角色目录已清理 |
@@ -92,4 +92,4 @@ Go overlay 临时编译隔离测试二进制，不改 SOURCE 文件；矩阵脚�
 
 源码清单与摘要 evidence/SOURCE-FILES.json；原有文件相对 ed4e516b 零修改。SOURCE之后只追加 docs/openspec 与新说明文档，不改受测代码。SHA256SUMS 覆盖全部 evidence 文件，.log 用 git add -f；运行 `python3 docs/reviews/kb-poc-k3-20261202/VERIFY.py` 校验证据、固定输入与Git仅新增范围。
 
-全新远端克隆核验记录在 FRESH-CLONE.json（完成后追加）；正式交件信附最终 tip 与 ls-remote 原行。K2、原有生产代码与旧报告失败历史均未改写。待组长另派独立复核。
+已从远端全新 depth4 克隆核92个证据摘要与10个源码输入，记录在 FRESH-CLONE.json（深度含被测SOURCE及基线；非本地拷贝/共享objects）；正式交件信附最终 tip 与 ls-remote 原行。K2、原有生产代码与旧报告失败历史均未改写。待组长另派独立复核。
