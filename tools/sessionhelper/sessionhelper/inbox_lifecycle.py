@@ -72,6 +72,12 @@ def delivery_protocol(env: dict) -> tuple[int, str, int]:
 class DeliveryLifecycle(DeliveryACKOutbox):
     """Lifecycle transitions share the inbox lock/transaction with cancellation."""
 
+    def _observe_unknown_progress(self, delivery_id):
+        # Only after the original transaction committed. Telemetry is not ACK
+        # evidence and its failure must not change the lifecycle result.
+        from .inbox_progress import observe
+        observe(getattr(self, 'progress', None), delivery_id, 'unknown')
+
     def lifecycle(self, delivery_id):
         with self._lock, self._connect() as db:
             row = db.execute('SELECT * FROM delivery_inbox WHERE session_name=? AND delivery_id=?',
@@ -163,6 +169,8 @@ class DeliveryLifecycle(DeliveryACKOutbox):
             if now >= row['dispatch_intent_at'] + timeout_seconds:
                 db.execute("UPDATE delivery_inbox SET state='admission_unknown',error='model_admission_unknown',updated_at=? WHERE session_name=? AND delivery_id=?",(now,self.session_name,delivery_id))
                 self._lifecycle_ack(db,delivery_id,'admission_unknown')
+                db.commit()
+                self._observe_unknown_progress(delivery_id)
                 return False
             original=now if occurred_at is None else occurred_at
             if original > now:raise ValueError('native admission is in the future')
@@ -182,6 +190,8 @@ class DeliveryLifecycle(DeliveryACKOutbox):
             if row['state']!='processing' or row['dispatch_intent_at'] is None or now < row['dispatch_intent_at']+timeout_seconds:return False
             db.execute("UPDATE delivery_inbox SET state='admission_unknown',error='model_admission_unknown',updated_at=? WHERE session_name=? AND delivery_id=?",(now,self.session_name,delivery_id))
             self._lifecycle_ack(db,delivery_id,'admission_unknown')
+            db.commit()
+            self._observe_unknown_progress(delivery_id)
             return True
 
     def _terminal_precedes_injected_ack(self, db, row, processed_at):
@@ -310,6 +320,8 @@ class DeliveryLifecycle(DeliveryACKOutbox):
                 AND admitted_at IS NULL""", (reason, time.time(), self.session_name, delivery_id)).rowcount
             if changed:
                 self._lifecycle_ack(db, delivery_id, 'admission_unknown')
+        if changed:
+            self._observe_unknown_progress(delivery_id)
 
     def record_transport_unknown(self, delivery_id):
         """Release transport work without inventing or clearing model evidence."""
@@ -323,6 +335,8 @@ class DeliveryLifecycle(DeliveryACKOutbox):
                 (time.time(), self.session_name, delivery_id)).rowcount
             if changed:
                 self._lifecycle_ack(db, delivery_id, 'admission_unknown')
+        if changed:
+            self._observe_unknown_progress(delivery_id)
 
     def record_rejected(self, delivery_id):
         """Only a driver proof of nonadmission may use this path."""

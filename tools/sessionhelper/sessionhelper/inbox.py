@@ -47,33 +47,22 @@ class DeliveryInbox(DeliveryLifecycle):
     def backlog_counts(self, *, now=None):
         """One read transaction; never claims, replays, acknowledges or imports.
 
-        Unknown admission is pending until actual admitted_at proof exists.
+        Pending is actual pre-model work; uncertain admission is separate.
         Other seats and previously admitted/terminal records are excluded.
         Legacy processed means saved/accepted, not model admission: only its
         explicitly observed live queue/current uncertainty contributes.
         """
         now = time.time() if now is None else now
         from pathlib import Path
+        from .inbox_progress import PROGRESS_ROWS_SQL
         began = time.perf_counter()
         # WAL read snapshot; never hold the business mutex and never create a
         # replacement empty DB if the configured file disappears.
         uri = Path(self.path).resolve().as_uri() + '?mode=ro'
         with sqlite_connection(uri, uri=True, timeout=.05, row_factory=sqlite3.Row) as db:
             db.set_progress_handler(lambda: int(time.perf_counter()-began >= .05), 1000)
-            row = db.execute("""SELECT COUNT(*),MIN(received_at) FROM (
-                SELECT i.received_at FROM delivery_inbox i LEFT JOIN delivery_progress p
-                ON p.session_name=i.session_name AND p.delivery_id=i.delivery_id
-                WHERE i.session_name=? AND i.admitted_at IS NULL AND i.processed_at IS NULL
-                AND i.state IN ('received','processing','admission_unknown')
-                AND COALESCE(p.stage,'') NOT IN ('model_admitted','terminal','failed','cancelled')
-                UNION ALL
-                SELECT i.received_at FROM delivery_progress p JOIN delivery_inbox i
-                ON p.session_name=i.session_name AND p.delivery_id=i.delivery_id
-                WHERE p.session_name=? AND i.state='processed' AND COALESCE(i.ack_protocol,1)=1
-                AND i.admitted_at IS NULL AND i.processed_at IS NULL
-                AND (p.stage IN ('adapter_queued','dispatching')
-                OR (p.stage='unknown' AND p.unknown_instance=?)))""",
-                (self.session_name, self.session_name, self.progress.instance)).fetchone()
+            row = db.execute('WITH projected AS (' + PROGRESS_ROWS_SQL + ") SELECT COUNT(*),MIN(received_at) FROM projected WHERE stage IN ('disk_received','adapter_queued','dispatching')",
+                             (self.session_name,)).fetchone()
         count, oldest = int(row[0]), row[1]
         age = None
         if count:

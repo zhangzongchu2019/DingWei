@@ -902,6 +902,7 @@ class DriverAdapter:
                     and (not command.turn_id or persisted['turn_id'] == command.turn_id)):
                 if not admitted:
                     self._admit_known_turn(command, persisted['turn_id'])
+                observe(getattr(self, 'delivery_progress', None), command.delivery_id, 'terminal')
                 self._turn_progress.pop((command.delivery_id, command.turn_id), None)
                 self._finish_settled_command(command, persisted['turn_outcome'])
                 return

@@ -198,7 +198,9 @@ class ReceiverBacklogTest(unittest.TestCase):
             other.accept('dw-dlv_'+'9'*32, {'body':'other seat','meta':{}})
             with inbox._connect() as db:
                 before=[tuple(row) for row in db.execute('SELECT * FROM delivery_inbox ORDER BY session_name,delivery_id')]
-            self.assertEqual(inbox.backlog_counts(now=1000),(3,900),'DBL_LOCAL_SCOPE_AND_ADMISSION')
+            self.assertEqual(inbox.backlog_counts(now=1000),(2,900),'DBL_LOCAL_SCOPE_AND_ADMISSION')
+            self.assertEqual(inbox.progress.snapshot()['dispatch_unknown_count'],1,
+                             'HPC_UNKNOWN_SEPARATE_FROM_P2A_PENDING')
             with inbox._connect() as db:
                 after=[tuple(row) for row in db.execute('SELECT * FROM delivery_inbox ORDER BY session_name,delivery_id')]
             self.assertEqual(before,after,'DBL_LOCAL_READ_ONLY')

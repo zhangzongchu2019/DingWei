@@ -2478,7 +2478,10 @@ class SessionHelper(SubAgentConnection):
             if journal.changed.is_set() or time.monotonic() - last >= 5:
                 journal.changed.clear()
                 try:
-                    payload = await asyncio.to_thread(journal.snapshot)
+                    if headers.get('X-DW-Inbox-Projection') == 'inbox-projection/v1':
+                        payload = await asyncio.to_thread(journal.snapshot, projection=True)
+                    else:
+                        payload = await asyncio.to_thread(journal.snapshot)
                     payload['deliveries'] = {k: v for k, v in payload['deliveries'].items()
                                              if re.fullmatch(r'dw-dlv_[0-9a-f]{32}', k)}
                 except Exception:
