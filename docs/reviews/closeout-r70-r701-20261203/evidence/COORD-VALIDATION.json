@@ -1,0 +1,22 @@
+[
+  {
+    "command": [
+      "docs/reviews/openspec-tasks-reconcile/check_coords.py"
+    ],
+    "source": "1e94a7837bb75c6a86e7e8acbd201268aea80474",
+    "status": "",
+    "utc": "2026-12-03T06:16:16.826932+00:00",
+    "rc": 0,
+    "summary": "SUMMARY checked=560 missing=0"
+  },
+  {
+    "command": [
+      "docs/reviews/closeout-r70-r701-20261203/check_closeout_coords.py"
+    ],
+    "source": "1e94a7837bb75c6a86e7e8acbd201268aea80474",
+    "status": "",
+    "utc": "2026-12-03T06:16:17.561481+00:00",
+    "rc": 0,
+    "summary": "SUMMARY checked=401 missing=0"
+  }
+]

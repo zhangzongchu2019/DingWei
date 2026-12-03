@@ -1,0 +1,21 @@
+{
+  "pid": 3260860,
+  "pgid": 3260860,
+  "command": [
+    "go",
+    "test",
+    "-v",
+    "-count=1",
+    "-p=1",
+    "-timeout=60m",
+    "./cmd/workpulse",
+    "./internal/changeflow",
+    "./internal/coordinatereview",
+    "./internal/specconfirm",
+    "./internal/specread",
+    "./internal/taskdispatch",
+    "./internal/store",
+    "./internal/m8"
+  ],
+  "source": "6132fb2f9ae326463770f2f5a19ad0b912594cb6"
+}

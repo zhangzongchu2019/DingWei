@@ -1,0 +1,34 @@
+{
+  "command": [
+    "go",
+    "test",
+    "-v",
+    "-count=1",
+    "-p=2",
+    "-timeout=60m",
+    "./cmd/workpulse",
+    "./internal/changeflow",
+    "./internal/coordinatereview",
+    "./internal/specconfirm",
+    "./internal/specread",
+    "./internal/taskdispatch",
+    "./internal/store",
+    "./internal/m8"
+  ],
+  "phase": "final",
+  "label": "pg-full",
+  "uid": 1001,
+  "start": "2026-12-03T06:08:16.830860+00:00",
+  "source": "1e94a7837bb75c6a86e7e8acbd201268aea80474",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; CLOSEOUT-R70-R701-PREP docs-only archive gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.28kv8_s4",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    9.13427734375,
+    6.388671875,
+    4.87646484375
+  ],
+  "status_before": ""
+}
