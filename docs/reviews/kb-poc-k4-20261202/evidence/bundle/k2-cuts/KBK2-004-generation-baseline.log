@@ -1,0 +1,4 @@
+=== RUN   TestK2GenerationChangeRejectsOldCatalogAndReferences
+--- PASS: TestK2GenerationChangeRejectsOldCatalogAndReferences (0.13s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.134s

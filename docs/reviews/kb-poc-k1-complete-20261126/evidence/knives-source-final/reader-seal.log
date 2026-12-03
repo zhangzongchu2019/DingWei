@@ -1,0 +1,5 @@
+--- FAIL: TestReaderRejectsMutatedClone (0.07s)
+    pipeline_test.go:482: mutable clone accepted after seal
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.068s
+FAIL

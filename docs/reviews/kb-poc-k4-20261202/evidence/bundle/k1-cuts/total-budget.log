@@ -1,0 +1,5 @@
+--- FAIL: TestMissingGateAndBudgetsKeepOld (0.14s)
+    pipeline_test.go:358: build limit ignored: bytes
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.142s
+FAIL

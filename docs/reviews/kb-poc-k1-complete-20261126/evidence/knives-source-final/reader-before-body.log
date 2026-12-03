@@ -1,0 +1,5 @@
+--- FAIL: TestReaderRejectsBeforeBody (0.06s)
+    pipeline_test.go:107: excluded path caused a blob read
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.062s
+FAIL

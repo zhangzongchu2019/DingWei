@@ -1,0 +1,13 @@
+{
+  "uid": 1001,
+  "utc": "2026-11-26T13:55:30.459058+00:00",
+  "go_readlink": "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go",
+  "go_sha256": "0c400948a291e457233182eb257d63ce42d2adc1f66f2c871a4c4f4032d744f4",
+  "go_version": "go version go1.22.2 linux/amd64",
+  "python": "/tmp/coder-0232-locked-venv/bin/python3",
+  "runtime_lock_sha256": "5ef8d5815239c3e165ae6ede14559fb545cce4f59cc144f49e20d8162453d2a0",
+  "source": "f0f8655d7a23fec07e2c0b3e462c9e01f2534e25",
+  "no_new_runtime_dependencies": true,
+  "env": "explicit whitelist; inherited live-helper/production settings not copied",
+  "pg_caveat": "HUB_TEST_PG_STRICT does not override legacy DATAD_TEST_PG_DSN skip gate"
+}

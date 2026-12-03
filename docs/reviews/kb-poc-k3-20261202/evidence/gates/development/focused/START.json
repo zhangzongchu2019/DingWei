@@ -1,0 +1,32 @@
+{
+  "command": [
+    "go",
+    "test",
+    "-count=1",
+    "-v",
+    "./internal/kbpocdemo"
+  ],
+  "phase": "development",
+  "label": "focused",
+  "uid": 1001,
+  "start": "2026-12-02T15:41:19.644385+00:00",
+  "source": "b6bbf7f813b97eb09dcbd5f7a56328d701789548",
+  "dirty": true,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; K3 synthetic sandbox gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.n0dwksht",
+  "untracked_hashes": {
+    "internal/kbpocdemo/fixture.go": "d8994aca344316fe58d10d1c9fd89aab97ae582def497cd14a74250665905271",
+    "internal/kbpocdemo/server.go": "854b6b0d0d6cebed49673c3b1c3494d0b402df5c487054d813f6c44bc42e1787",
+    "internal/kbpocdemo/server_test.go": "3a83584018fd4ed2c6c6a98e380e1d5e0e7d583e48da3ae5e72cd835b8a21756",
+    "tools/kb-poc/k3-browser-regression.js": "7b15dc60ff213b5c3873b928a4015c839a3ad9968707864a3bd347ad946527d4",
+    "tools/kb-poc/k3-demo/main.go": "533bbc1a529f0e0c09d66cc78277e0008559875a6820be4f3d2cecb69b857eac",
+    "tools/kb-poc/run-k3-browser.py": "75fd888739fd8368bfc93c98f5269297fcd02b8571eed0b53e3f250270f0c895"
+  },
+  "loadavg_start": [
+    2.46044921875,
+    4.037109375,
+    3.1376953125
+  ],
+  "status_before": "?? internal/kbpocdemo/fixture.go\n?? internal/kbpocdemo/server.go\n?? internal/kbpocdemo/server_test.go\n?? tools/kb-poc/k3-browser-regression.js\n?? tools/kb-poc/k3-demo/\n?? tools/kb-poc/run-k3-browser.py\n"
+}

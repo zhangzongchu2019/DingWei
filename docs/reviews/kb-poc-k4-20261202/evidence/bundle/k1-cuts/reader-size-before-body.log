@@ -1,0 +1,5 @@
+--- FAIL: TestReaderObjectBindingAndBounds (0.05s)
+    pipeline_test.go:140: pre-read size limit was bypassed
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.055s
+FAIL

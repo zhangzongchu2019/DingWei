@@ -1,0 +1,6 @@
+=== RUN   TestK2SnippetKeepsLateUnicodeMatch
+    provider_test.go:438: bounded snippet lost late Unicode query match
+--- FAIL: TestK2SnippetKeepsLateUnicodeMatch (0.09s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.089s
+FAIL

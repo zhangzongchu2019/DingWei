@@ -1,0 +1,28 @@
+{
+  "uid": 1001,
+  "source": "2af3278a4445e3d63a8e36dec07a12fdb1b5d81d",
+  "dirty": false,
+  "pgtool_sha256": "1a9932da7d864d12c8f6b6a334e9267edc6dbc145809ce5b422c13a91343ee0e",
+  "start_utc": "2026-11-28T05:44:49.674925+00:00",
+  "database": "dingwei_test_kb_k2",
+  "stale_cleanup_disabled": true,
+  "pgtool_pid": 37756,
+  "setup_rc": 0,
+  "rc": 1,
+  "counts": {
+    "pass": 124,
+    "fail": 1,
+    "skip": 0
+  },
+  "pgtool_rc": 0,
+  "remaining_owned_postgres_pids": [],
+  "protocol_without_dsn": [
+    "PORT=41673",
+    "RUNTIME=/tmp/kb-pg-x0cmsckg/runtime",
+    "READY=1",
+    "STOPPED=1",
+    "CLEANED=kept"
+  ],
+  "private_root_removed": true,
+  "end_utc": "2026-11-28T05:45:07.305629+00:00"
+}

@@ -1,0 +1,51 @@
+KNIFE ref rc=1
+--- FAIL: TestApprovedRefMatrix (0.00s)
+    policy_test.go:19: unapproved ref admitted: review/other/design
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.002s
+FAIL
+
+KNIFE raw rc=1
+--- FAIL: TestRawAtEveryDepth (0.00s)
+    policy_test.go:54: raw admitted: docs/reviews/x/raw/REPORT.md
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.002s
+FAIL
+
+KNIFE evidence rc=1
+--- FAIL: TestEvidenceNamesOnly (0.00s)
+    policy_test.go:47: evidence scope widened: DESIGN.md
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.002s
+FAIL
+
+KNIFE tasks rc=1
+--- FAIL: TestTasksRunbooksOnly (0.00s)
+    policy_test.go:35: tasks scope widened: docs/README.md
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.002s
+FAIL
+
+KNIFE mode rc=1
+--- FAIL: TestGitModes (0.00s)
+    policy_test.go:66: unsafe Git mode admitted: 120000
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.002s
+FAIL
+
+KNIFE sensitive rc=1
+--- FAIL: TestSensitivePathsBeforeEvidence (0.00s)
+    policy_test.go:73: sensitive path admitted: docs/.env.secret.md
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.002s
+FAIL
+
+KNIFE canonical rc=1
+--- FAIL: TestCanonicalGitPath (0.00s)
+    policy_test.go:80: noncanonical Git path admitted: "openspec/a\\b.md"
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.002s
+FAIL
+
+ok  	github.com/zhangzongchu2019/dingwei/internal/kbpoc	2.326s
+MUTATIONS_OK [{"name": "ref", "rc": 1, "red": "unapproved ref admitted"}, {"name": "raw", "rc": 1, "red": "raw admitted"}, {"name": "evidence", "rc": 1, "red": "evidence scope widened"}, {"name": "tasks", "rc": 1, "red": "tasks scope widened"}, {"name": "mode", "rc": 1, "red": "unsafe Git mode admitted"}, {"name": "sensitive", "rc": 1, "red": "sensitive path admitted"}, {"name": "canonical", "rc": 1, "red": "noncanonical Git path admitted"}]

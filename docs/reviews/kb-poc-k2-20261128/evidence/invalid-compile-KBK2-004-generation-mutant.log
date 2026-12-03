@@ -1,0 +1,4 @@
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc [build failed]
+FAIL
+# github.com/zhangzongchu2019/dingwei/internal/kbpoc [github.com/zhangzongchu2019/dingwei/internal/kbpoc.test]
+../k2-cut-oxwoupih/provider.go:510:11: id declared and not used

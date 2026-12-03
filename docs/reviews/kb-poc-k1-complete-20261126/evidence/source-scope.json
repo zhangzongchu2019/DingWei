@@ -1,0 +1,34 @@
+{
+  "label": "source-scope",
+  "command": [
+    "python3",
+    "-c",
+    "import subprocess,json; base=\"bce1e1ee2eba1dfd9a003d5886ebab37a78f1956\"; rows=subprocess.check_output([\"git\",\"diff\",\"--name-status\",base,\"HEAD\"],text=True).splitlines(); assert rows and all(r.startswith(\"A\\t\") for r in rows); print(json.dumps({\"base\":base,\"source\":subprocess.check_output([\"git\",\"rev-parse\",\"HEAD\"],text=True).strip(),\"all_added\":True,\"files\":len(rows)},indent=2)); print(\"\\n\".join(rows))"
+  ],
+  "uid": 1001,
+  "source": "e05deaae6279983864fb644591d354652b1291c2",
+  "dirty": false,
+  "start_utc": "2026-11-26T16:19:58.820252+00:00",
+  "env": {
+    "PATH": "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin:/tmp/coder-0232-locked-venv/bin:/usr/local/bin:/usr/bin:/bin",
+    "HOME": "/tmp/kb-gate-qgv3bc4z",
+    "TMPDIR": "/tmp/kb-gate-qgv3bc4z",
+    "GOCACHE": "/home/dev/.cache/go-build",
+    "GOMODCACHE": "/home/dev/go/pkg/mod",
+    "GOPATH": "/home/dev/go",
+    "GOTOOLCHAIN": "local",
+    "HUB_TEST_PG_STRICT": "1",
+    "HUB_TEST_PG_SKIP_OK": "0",
+    "GOMAXPROCS": "2",
+    "OPENSPEC_TELEMETRY": "0",
+    "LANG": "C.UTF-8",
+    "NODE_PATH": "/tmp/pwa-review-gates/chromium/node_modules",
+    "PLAYWRIGHT_BROWSERS_PATH": "/home/dev/.cache/ms-playwright",
+    "TZ": "UTC",
+    "DW_DESKTOP_INTEGRATION_PYTHON": "/tmp/coder-0232-locked-venv/bin/python3",
+    "PYTHONPATH": "/tmp/wt-coder-kb-poc-k1-20261126/tools/sessionhelper"
+  },
+  "rc": 0,
+  "elapsed_s": 0.030867143999785185,
+  "end_utc": "2026-11-26T16:19:58.851145+00:00"
+}

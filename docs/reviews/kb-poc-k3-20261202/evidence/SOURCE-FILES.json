@@ -1,0 +1,18 @@
+{
+  "base": "ed4e516b403b2a5c1ba1edbbd0850916e2870a94",
+  "source": "84cb8f192e49354d6e7c244e491b89ba4e741c27",
+  "only_additions": true,
+  "files": {
+    "internal/kbpocdemo/fixture.go": "d8994aca344316fe58d10d1c9fd89aab97ae582def497cd14a74250665905271",
+    "internal/kbpocdemo/fixtures/answers.json": "646636353c0730b9e50d04c0f4fecf4001b37f63611fd5ea4051ae93673143df",
+    "internal/kbpocdemo/fixtures/corpus.json": "425eb48e5737d25aeff060682de3db76ad2e8a35de7c483976a5e0d75a959a7f",
+    "internal/kbpocdemo/fixtures/pins.json": "6edd63b34dc653cdf46d5563bd7401e5cd9dfe9e734ba3027b913e03848dee43",
+    "internal/kbpocdemo/server.go": "df66a963f9f74bc308ab035a09d7c302ac5d4d8e3efb0a4ecec143919943d795",
+    "internal/kbpocdemo/server_test.go": "f883e9cbc82381256c4b46057dde2cd6eb9d14a7b148009271bd26fa28309f47",
+    "tools/kb-poc/k3-browser-regression.js": "7b15dc60ff213b5c3873b928a4015c839a3ad9968707864a3bd347ad946527d4",
+    "tools/kb-poc/k3-demo/main.go": "533bbc1a529f0e0c09d66cc78277e0008559875a6820be4f3d2cecb69b857eac",
+    "tools/kb-poc/run-k3-browser.py": "75fd888739fd8368bfc93c98f5269297fcd02b8571eed0b53e3f250270f0c895",
+    "tools/kb-poc/test-k3-mutations.py": "e09f2a655bc9b303e3389f04f36a5c243f00e686171d9810939d7f1b9354265a"
+  },
+  "existing_files_changed": 0
+}

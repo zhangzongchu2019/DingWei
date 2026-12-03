@@ -1,0 +1,21 @@
+[
+  {
+    "injected_failure": false,
+    "sandbox": "/tmp/kb4-full-bs_1qdd2/normal",
+    "pid": 2948598,
+    "get_status": 200,
+    "server_rc": 0,
+    "owned_process_exited": true,
+    "sandbox_removed": true
+  },
+  {
+    "injected_failure": true,
+    "sandbox": "/tmp/kb4-full-bs_1qdd2/failed",
+    "pid": 2948727,
+    "get_status": 200,
+    "expected_failure_observed": true,
+    "server_rc": 0,
+    "owned_process_exited": true,
+    "sandbox_removed": true
+  }
+]

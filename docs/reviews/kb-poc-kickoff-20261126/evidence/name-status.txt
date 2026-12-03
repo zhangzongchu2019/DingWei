@@ -1,0 +1,14 @@
+A	docs/design/KB-POC-KICKOFF-20261126.md
+A	internal/kbpoc/doc.go
+A	internal/kbpoc/interfaces.go
+A	internal/kbpoc/policy.go
+A	internal/kbpoc/policy_test.go
+A	openspec/changes/kb-poc-k1/context.md
+A	openspec/changes/kb-poc-k1/design.md
+A	openspec/changes/kb-poc-k1/proposal.md
+A	openspec/changes/kb-poc-k1/specs/knowledge-base-poc/spec.md
+A	openspec/changes/kb-poc-k1/tasks.md
+A	openspec/specs/knowledge-base-poc/context.md
+A	openspec/specs/knowledge-base-poc/spec.md
+A	tools/kb-poc/README.md
+A	tools/kb-poc/test-policy-mutations.py

@@ -1,0 +1,7 @@
+{
+  "rc": 1,
+  "classification": "harness executable lookup before tool launched",
+  "error": "openspec not on allowlisted PATH",
+  "retry": "source/openspec-retry uses pinned 1.16.0 absolute executable",
+  "original_START_and_empty_raw_preserved": true
+}

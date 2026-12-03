@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/wt-coder-kb-poc-k1-20261126/tools/kb-poc/test-k1-mutations.py", line 39, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/tmp/wt-coder-kb-poc-k1-20261126/tools/kb-poc/test-k1-mutations.py", line 25, in main
+    original=(ROOT/'internal/kbpoc/local_git.go').read_text();assert original.count('DELIBERATELY_MISSING_MUTATION_TARGET')==0;raise RuntimeError('mutation target count must equal 1; refused no-op')
+                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: mutation target count must equal 1; refused no-op

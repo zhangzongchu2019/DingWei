@@ -1,0 +1,30 @@
+{
+  "command": [
+    "python3",
+    "tools/kb-poc/run-k4-bundle.py",
+    "--out",
+    "/tmp/kb-k4-evidence-20261202/bundle",
+    "--pgtool",
+    "/tmp/hio-pgtest",
+    "--pg-cache",
+    "/home/dev/.embedded-postgres-go",
+    "--openspec",
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec"
+  ],
+  "phase": "source",
+  "label": "bundle",
+  "uid": 1001,
+  "start": "2026-12-02T18:21:46.209460+00:00",
+  "source": "0cb82e59921e9ad25fda055d03cdc7f6ce79c842",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; K4 synthetic sandbox gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.p_ix42jb",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    2.07763671875,
+    2.31396484375,
+    2.35400390625
+  ],
+  "status_before": ""
+}

@@ -1,0 +1,6 @@
+=== RUN   TestK2UniformDenialAndNoDefaultPrincipal
+    provider_test.go:168: nonuniform hidden/notfound error: private_backend_detail
+--- FAIL: TestK2UniformDenialAndNoDefaultPrincipal (0.09s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.094s
+FAIL

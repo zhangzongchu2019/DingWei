@@ -1,0 +1,185 @@
+{
+  "counts_including_subtests": {
+    "pass": 44,
+    "fail": 0,
+    "skip": 0
+  },
+  "tests": [
+    {
+      "name": "TestPublicationCrashChild",
+      "action": "pass"
+    },
+    {
+      "name": "TestActualKillLeavesNoPartialPublication/before_generation_rename",
+      "action": "pass"
+    },
+    {
+      "name": "TestActualKillLeavesNoPartialPublication/before_pointer_rename",
+      "action": "pass"
+    },
+    {
+      "name": "TestActualKillLeavesNoPartialPublication",
+      "action": "pass"
+    },
+    {
+      "name": "TestReaderRejectsBeforeBody",
+      "action": "pass"
+    },
+    {
+      "name": "TestReaderObjectBindingAndBounds",
+      "action": "pass"
+    },
+    {
+      "name": "TestReaderRejectsEscapeAndConfig/alternates",
+      "action": "pass"
+    },
+    {
+      "name": "TestReaderRejectsEscapeAndConfig/include",
+      "action": "pass"
+    },
+    {
+      "name": "TestReaderRejectsEscapeAndConfig/symlink",
+      "action": "pass"
+    },
+    {
+      "name": "TestReaderRejectsEscapeAndConfig",
+      "action": "pass"
+    },
+    {
+      "name": "TestContentAndMetadataFailClosed/owner",
+      "action": "pass"
+    },
+    {
+      "name": "TestContentAndMetadataFailClosed/visibility",
+      "action": "pass"
+    },
+    {
+      "name": "TestContentAndMetadataFailClosed/type",
+      "action": "pass"
+    },
+    {
+      "name": "TestContentAndMetadataFailClosed/domain",
+      "action": "pass"
+    },
+    {
+      "name": "TestContentAndMetadataFailClosed/owner-domain",
+      "action": "pass"
+    },
+    {
+      "name": "TestContentAndMetadataFailClosed/state",
+      "action": "pass"
+    },
+    {
+      "name": "TestContentAndMetadataFailClosed/version",
+      "action": "pass"
+    },
+    {
+      "name": "TestContentAndMetadataFailClosed/time",
+      "action": "pass"
+    },
+    {
+      "name": "TestContentAndMetadataFailClosed/deploy",
+      "action": "pass"
+    },
+    {
+      "name": "TestContentAndMetadataFailClosed/anchor-ref",
+      "action": "pass"
+    },
+    {
+      "name": "TestContentAndMetadataFailClosed/anchor-blob",
+      "action": "pass"
+    },
+    {
+      "name": "TestContentAndMetadataFailClosed/missing",
+      "action": "pass"
+    },
+    {
+      "name": "TestContentAndMetadataFailClosed",
+      "action": "pass"
+    },
+    {
+      "name": "TestChunksAndManifestAreBounded",
+      "action": "pass"
+    },
+    {
+      "name": "TestAtomicGenerationAndFailure",
+      "action": "pass"
+    },
+    {
+      "name": "TestMissingGateAndBudgetsKeepOld",
+      "action": "pass"
+    },
+    {
+      "name": "TestRebuildSameGenerationIsIdempotent",
+      "action": "pass"
+    },
+    {
+      "name": "TestGenerationDoesNotBypassContent",
+      "action": "pass"
+    },
+    {
+      "name": "TestGenerationRejectsMissingMetadataBeforeBody",
+      "action": "pass"
+    },
+    {
+      "name": "TestFourRefsAndCommitIsolation",
+      "action": "pass"
+    },
+    {
+      "name": "TestStatePointerNeverExposesTruncation",
+      "action": "pass"
+    },
+    {
+      "name": "TestReaderRejectsMutatedClone",
+      "action": "pass"
+    },
+    {
+      "name": "TestReaderRejectsCorruptTreeObject",
+      "action": "pass"
+    },
+    {
+      "name": "TestNewTipRebuildAndPolicyInvalidation",
+      "action": "pass"
+    },
+    {
+      "name": "TestExternalAnchorAndLongHeading",
+      "action": "pass"
+    },
+    {
+      "name": "TestChunkAndSerializationAllocationBounds",
+      "action": "pass"
+    },
+    {
+      "name": "TestApprovedRefMatrix",
+      "action": "pass"
+    },
+    {
+      "name": "TestTasksRunbooksOnly",
+      "action": "pass"
+    },
+    {
+      "name": "TestEvidenceNamesOnly",
+      "action": "pass"
+    },
+    {
+      "name": "TestRawAtEveryDepth",
+      "action": "pass"
+    },
+    {
+      "name": "TestGitModes",
+      "action": "pass"
+    },
+    {
+      "name": "TestSensitivePathsBeforeEvidence",
+      "action": "pass"
+    },
+    {
+      "name": "TestCanonicalGitPath",
+      "action": "pass"
+    },
+    {
+      "name": "TestRejectionHasOnlyClosedLabels",
+      "action": "pass"
+    }
+  ]
+}

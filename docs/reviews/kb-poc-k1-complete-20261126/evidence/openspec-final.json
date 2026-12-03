@@ -1,0 +1,35 @@
+{
+  "label": "openspec-final",
+  "command": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict"
+  ],
+  "uid": 1001,
+  "source": "e05deaae6279983864fb644591d354652b1291c2",
+  "dirty": false,
+  "start_utc": "2026-11-26T16:18:59.951034+00:00",
+  "env": {
+    "PATH": "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin:/tmp/coder-0232-locked-venv/bin:/usr/local/bin:/usr/bin:/bin",
+    "HOME": "/tmp/kb-gate-fzu4tphb",
+    "TMPDIR": "/tmp/kb-gate-fzu4tphb",
+    "GOCACHE": "/home/dev/.cache/go-build",
+    "GOMODCACHE": "/home/dev/go/pkg/mod",
+    "GOPATH": "/home/dev/go",
+    "GOTOOLCHAIN": "local",
+    "HUB_TEST_PG_STRICT": "1",
+    "HUB_TEST_PG_SKIP_OK": "0",
+    "GOMAXPROCS": "2",
+    "OPENSPEC_TELEMETRY": "0",
+    "LANG": "C.UTF-8",
+    "NODE_PATH": "/tmp/pwa-review-gates/chromium/node_modules",
+    "PLAYWRIGHT_BROWSERS_PATH": "/home/dev/.cache/ms-playwright",
+    "TZ": "UTC",
+    "DW_DESKTOP_INTEGRATION_PYTHON": "/tmp/coder-0232-locked-venv/bin/python3",
+    "PYTHONPATH": "/tmp/wt-coder-kb-poc-k1-20261126/tools/sessionhelper"
+  },
+  "rc": 0,
+  "elapsed_s": 0.5586734442040324,
+  "end_utc": "2026-11-26T16:19:00.509738+00:00"
+}

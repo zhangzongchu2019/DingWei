@@ -1,0 +1,7 @@
+{
+  "rc": 1,
+  "assertion": "chunk-allocation: mutation target count must equal 1",
+  "changed_anchor_count": 1,
+  "executed_real_case_loop": true,
+  "no_go_command_reached": true
+}

@@ -1,0 +1,6 @@
+=== RUN   TestK2GenerationChangeRejectsOldCatalogAndReferences
+    provider_test.go:325: nonuniform hidden/notfound error: <nil>
+--- FAIL: TestK2GenerationChangeRejectsOldCatalogAndReferences (0.13s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.135s
+FAIL

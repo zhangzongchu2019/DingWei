@@ -1,0 +1,6 @@
+=== RUN   TestK2AuthorizedBeforeBodyAndScoring
+    provider_test.go:116: unauthorized source reached engine enumeration
+--- FAIL: TestK2AuthorizedBeforeBodyAndScoring (0.11s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.110s
+FAIL

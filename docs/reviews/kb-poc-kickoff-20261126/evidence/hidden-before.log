@@ -1,0 +1,5 @@
+--- FAIL: TestSensitivePathsBeforeEvidence (0.00s)
+    policy_test.go:73: sensitive path admitted: openspec/.aws/README.md
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.001s
+FAIL

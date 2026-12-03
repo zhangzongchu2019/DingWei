@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/kb-missing-target-production-loop.py", line 39, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/tmp/kb-missing-target-production-loop.py", line 30, in main
+    if changed.count(old)!=1:raise RuntimeError(name+': mutation target count must equal 1')
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: chunk-allocation: mutation target count must equal 1

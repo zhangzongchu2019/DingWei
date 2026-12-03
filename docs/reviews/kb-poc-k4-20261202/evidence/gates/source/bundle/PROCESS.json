@@ -1,0 +1,17 @@
+{
+  "pid": 2948536,
+  "pgid": 2948536,
+  "command": [
+    "python3",
+    "tools/kb-poc/run-k4-bundle.py",
+    "--out",
+    "/tmp/kb-k4-evidence-20261202/bundle",
+    "--pgtool",
+    "/tmp/hio-pgtest",
+    "--pg-cache",
+    "/home/dev/.embedded-postgres-go",
+    "--openspec",
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec"
+  ],
+  "source": "0cb82e59921e9ad25fda055d03cdc7f6ce79c842"
+}

@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-02T15:56:04.007956+00:00",
+  "repository": "ssh://git@git.code.tencent.com/wego-ai/dingwei.git",
+  "ref": "coder56solzzc/kb-poc-k1-20261126",
+  "method": "new remote clone --depth=4 --single-branch (not local copy, not alternates; depth includes source and base)",
+  "clone": "/tmp/clone-coder56-kb-k3-20261202",
+  "head": "a966ddb21b1ba8af82e96aa875618c00cae896cb",
+  "clean": true,
+  "verify_rc": 0,
+  "verify": {
+    "verified_evidence_files": 92,
+    "verified_source_inputs": 10,
+    "only_additions": 111,
+    "head": "a966ddb21b1ba8af82e96aa875618c00cae896cb",
+    "twenty": {
+      "hit": 14,
+      "miss": 4,
+      "false_positive": 0,
+      "correct_exclusion": 2
+    }
+  },
+  "SHA256SUMS_sha256": "b3324ae0601504d666ed93474c1e80a47c07cbb4f0e0501e977d5e837cd02572",
+  "no_product_change_after_source": true
+}

@@ -1,0 +1,180 @@
+{
+  "product_source": "f75a215c2a880f12c625f4656f4ecf85fcb598aa",
+  "canonical": {
+    "source": "2af3278a4445e3d63a8e36dec07a12fdb1b5d81d",
+    "dirty": false,
+    "start": "2026-11-28T05:44:49.634518+00:00",
+    "uid": 1001,
+    "rc": 0,
+    "end": "2026-11-28T05:54:49.989638+00:00"
+  },
+  "helper_profiles": [
+    {
+      "actual": 1368,
+      "actual_SH_DRIVER": "claude",
+      "expected": 1368,
+      "files": 100,
+      "groups": [
+        1356,
+        12
+      ],
+      "profile": "claude",
+      "rc": 0
+    },
+    {
+      "actual": 1368,
+      "actual_SH_DRIVER": "codex",
+      "expected": 1368,
+      "files": 100,
+      "groups": [
+        1356,
+        12
+      ],
+      "profile": "codex",
+      "rc": 0
+    }
+  ],
+  "canonical_closure_equivalence": "SOURCE-EQUIVALENCE.json",
+  "strict": {
+    "pass": 73,
+    "fail": 0
+  },
+  "static": [
+    {
+      "name": "repo-boundary-gate",
+      "rc": 0
+    },
+    {
+      "name": "dependency-ratchet",
+      "rc": 0
+    },
+    {
+      "name": "tenant-isolation-gate",
+      "rc": 0
+    }
+  ],
+  "pg": {
+    "uid": 1001,
+    "source": "f75a215c2a880f12c625f4656f4ecf85fcb598aa",
+    "dirty": false,
+    "pgtool_sha256": "1a9932da7d864d12c8f6b6a334e9267edc6dbc145809ce5b422c13a91343ee0e",
+    "start_utc": "2026-11-28T05:50:32.326997+00:00",
+    "database": "dingwei_test_kb_k2",
+    "stale_cleanup_disabled": true,
+    "pgtool_pid": 51923,
+    "setup_rc": 0,
+    "rc": 0,
+    "counts": {
+      "pass": 126,
+      "fail": 0,
+      "skip": 0
+    },
+    "pgtool_rc": 0,
+    "remaining_owned_postgres_pids": [],
+    "protocol_without_dsn": [
+      "PORT=35493",
+      "RUNTIME=/tmp/kb-pg-8_ot9lqw/runtime",
+      "READY=1",
+      "STOPPED=1",
+      "CLEANED=kept"
+    ],
+    "private_root_removed": true,
+    "end_utc": "2026-11-28T05:50:52.680938+00:00"
+  },
+  "race": {
+    "source": "f75a215c2a880f12c625f4656f4ecf85fcb598aa",
+    "counts": {
+      "pass": 18,
+      "fail": 0,
+      "skip": 1
+    },
+    "skips": [
+      "TestK2AuditDedicatedPostgres"
+    ],
+    "data_races": 0,
+    "git_home_per_fixture": true,
+    "go_cache_explicit": true
+  },
+  "mutations": [
+    {
+      "id": "KBK2-003-snippet",
+      "test": "TestK2SnippetKeepsLateUnicodeMatch",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true
+    },
+    {
+      "id": "KBK2-002-selector",
+      "test": "TestK2AuthorizedBeforeBodyAndScoring",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true
+    },
+    {
+      "id": "KBK2-003-meta",
+      "test": "TestK2CatalogRejectsMissingOrCrossGenerationMeta",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true
+    },
+    {
+      "id": "KBK2-004-binding",
+      "test": "TestK2CursorBindsQueryPrincipalScopePolicy",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true
+    },
+    {
+      "id": "KBK2-004-generation",
+      "test": "TestK2GenerationChangeRejectsOldCatalogAndReferences",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true
+    },
+    {
+      "id": "KBK2-005-audit",
+      "test": "TestK2AuditFailureClosedAndPolicyRace",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true
+    },
+    {
+      "id": "KBK2-005-denied-audit",
+      "test": "TestK2UniformDenialAndNoDefaultPrincipal",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true
+    },
+    {
+      "id": "KBK2-006-uniform",
+      "test": "TestK2UniformDenialAndNoDefaultPrincipal",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true
+    },
+    {
+      "id": "KBK2-007-ingest",
+      "test": "TestK2NoLegacyQueryOrIngestBypass",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true
+    }
+  ],
+  "pg_negative": {
+    "source": "f75a215c2a880f12c625f4656f4ecf85fcb598aa",
+    "rc": 1,
+    "expected_refusal": true,
+    "no_real_dsn_used": true
+  },
+  "scope_base": "9e3c19d68e32ad5b95b0d0bc03baeea432278faf",
+  "production_actions": false
+}

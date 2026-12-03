@@ -1,0 +1,5 @@
+--- FAIL: TestGenerationDoesNotBypassContent (0.08s)
+    pipeline_test.go:384: generation published rejected content
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.081s
+FAIL

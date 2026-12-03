@@ -1,0 +1,4 @@
+=== RUN   TestK2NoLegacyQueryOrIngestBypass
+--- PASS: TestK2NoLegacyQueryOrIngestBypass (0.08s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.088s

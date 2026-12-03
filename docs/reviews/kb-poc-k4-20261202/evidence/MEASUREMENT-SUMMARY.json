@@ -1,0 +1,26 @@
+{
+  "fresh": {
+    "questions": 20,
+    "positive_hit": 14,
+    "miss": 4,
+    "false_positive": 0,
+    "correct_negative": 2,
+    "top5_positive": "14/18=77.78%"
+  },
+  "existing": {
+    "questions": 20,
+    "positive_hit": 14,
+    "miss": 4,
+    "false_positive": 0,
+    "correct_negative": 2,
+    "top5_positive": "14/18=77.78%"
+  },
+  "restored": {
+    "questions": 20,
+    "positive_hit": 14,
+    "miss": 4,
+    "false_positive": 0,
+    "correct_negative": 2,
+    "top5_positive": "14/18=77.78%"
+  }
+}

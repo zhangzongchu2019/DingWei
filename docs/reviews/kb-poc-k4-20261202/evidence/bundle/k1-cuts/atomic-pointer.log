@@ -1,0 +1,5 @@
+--- FAIL: TestStatePointerNeverExposesTruncation (0.09s)
+    pipeline_test.go:460: non-atomic pointer exposed truncation or partial generation
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.091s
+FAIL

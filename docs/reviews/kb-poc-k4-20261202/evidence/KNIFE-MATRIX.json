@@ -1,0 +1,431 @@
+{
+  "core": {
+    "ref": [
+      "policy",
+      "ref"
+    ],
+    "raw": [
+      "policy",
+      "raw"
+    ],
+    "Meta": [
+      "K1",
+      "metadata-required"
+    ],
+    "deploy": [
+      "K1",
+      "deploy-anchor"
+    ],
+    "先过滤": [
+      "K2",
+      "KBK2-002-selector"
+    ],
+    "统一拒绝": [
+      "K2",
+      "KBK2-006-uniform"
+    ]
+  },
+  "total": 34,
+  "rows": [
+    {
+      "group": "policy",
+      "id": "ref",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion": "unapproved ref admitted",
+      "baseline_restore_scope": "whole internal/kbpoc package",
+      "anchor_guard": "exact count1",
+      "log": "bundle/policy-cuts.log",
+      "test": "TestApprovedRefMatrix",
+      "business_assertion_red": true
+    },
+    {
+      "group": "policy",
+      "id": "raw",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion": "raw admitted",
+      "baseline_restore_scope": "whole internal/kbpoc package",
+      "anchor_guard": "exact count1",
+      "log": "bundle/policy-cuts.log",
+      "test": "TestRawAtEveryDepth",
+      "business_assertion_red": true
+    },
+    {
+      "group": "policy",
+      "id": "evidence",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion": "evidence scope widened",
+      "baseline_restore_scope": "whole internal/kbpoc package",
+      "anchor_guard": "exact count1",
+      "log": "bundle/policy-cuts.log",
+      "test": "TestEvidenceNamesOnly",
+      "business_assertion_red": true
+    },
+    {
+      "group": "policy",
+      "id": "tasks",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion": "tasks scope widened",
+      "baseline_restore_scope": "whole internal/kbpoc package",
+      "anchor_guard": "exact count1",
+      "log": "bundle/policy-cuts.log",
+      "test": "TestTasksRunbooksOnly",
+      "business_assertion_red": true
+    },
+    {
+      "group": "policy",
+      "id": "mode",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion": "unsafe Git mode admitted",
+      "baseline_restore_scope": "whole internal/kbpoc package",
+      "anchor_guard": "exact count1",
+      "log": "bundle/policy-cuts.log",
+      "test": "TestGitModes",
+      "business_assertion_red": true
+    },
+    {
+      "group": "policy",
+      "id": "sensitive",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion": "sensitive path admitted",
+      "baseline_restore_scope": "whole internal/kbpoc package",
+      "anchor_guard": "exact count1",
+      "log": "bundle/policy-cuts.log",
+      "test": "TestSensitivePathsBeforeEvidence",
+      "business_assertion_red": true
+    },
+    {
+      "group": "policy",
+      "id": "canonical",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion": "noncanonical Git path admitted",
+      "baseline_restore_scope": "whole internal/kbpoc package",
+      "anchor_guard": "exact count1",
+      "log": "bundle/policy-cuts.log",
+      "test": "TestCanonicalGitPath",
+      "business_assertion_red": true
+    },
+    {
+      "group": "K1",
+      "id": "chunk-allocation",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "test": "TestChunkAndSerializationAllocationBounds",
+      "assertion": "chunk allocation exceeded ceiling",
+      "anchor_replacements": 1,
+      "baseline_restore_scope": "whole internal/kbpoc package",
+      "log": "bundle/k1-cuts/chunk-allocation.log"
+    },
+    {
+      "group": "K1",
+      "id": "serialization-bound",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "test": "TestChunkAndSerializationAllocationBounds",
+      "assertion": "serialized store bound ignored",
+      "anchor_replacements": 1,
+      "baseline_restore_scope": "whole internal/kbpoc package",
+      "log": "bundle/k1-cuts/serialization-bound.log"
+    },
+    {
+      "group": "K1",
+      "id": "docs-runbooks-domain",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "test": "TestCanonicalGitPath",
+      "assertion": "docs/runbooks expanded to unapproved ref",
+      "anchor_replacements": 1,
+      "baseline_restore_scope": "whole internal/kbpoc package",
+      "log": "bundle/k1-cuts/docs-runbooks-domain.log"
+    },
+    {
+      "group": "K1",
+      "id": "reader-before-body",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "test": "TestReaderRejectsBeforeBody",
+      "assertion": "excluded path caused a blob read",
+      "anchor_replacements": 1,
+      "baseline_restore_scope": "whole internal/kbpoc package",
+      "log": "bundle/k1-cuts/reader-before-body.log"
+    },
+    {
+      "group": "K1",
+      "id": "reader-size-before-body",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "test": "TestReaderObjectBindingAndBounds",
+      "assertion": "pre-read size limit was bypassed",
+      "anchor_replacements": 1,
+      "baseline_restore_scope": "whole internal/kbpoc package",
+      "log": "bundle/k1-cuts/reader-size-before-body.log"
+    },
+    {
+      "group": "K1",
+      "id": "reader-entry-binding",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "test": "TestReaderObjectBindingAndBounds",
+      "assertion": "forged entry accepted",
+      "anchor_replacements": 1,
+      "baseline_restore_scope": "whole internal/kbpoc package",
+      "log": "bundle/k1-cuts/reader-entry-binding.log"
+    },
+    {
+      "group": "K1",
+      "id": "reader-seal",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "test": "TestReaderRejectsMutatedClone",
+      "assertion": "mutable clone accepted after seal",
+      "anchor_replacements": 1,
+      "baseline_restore_scope": "whole internal/kbpoc package",
+      "log": "bundle/k1-cuts/reader-seal.log"
+    },
+    {
+      "group": "K1",
+      "id": "content",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "test": "TestContentAndMetadataFailClosed",
+      "assertion": "content gate admitted secret-shaped fixture",
+      "anchor_replacements": 1,
+      "baseline_restore_scope": "whole internal/kbpoc package",
+      "log": "bundle/k1-cuts/content.log"
+    },
+    {
+      "group": "K1",
+      "id": "content-at-publication",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "test": "TestGenerationDoesNotBypassContent",
+      "assertion": "generation published rejected content",
+      "anchor_replacements": 1,
+      "baseline_restore_scope": "whole internal/kbpoc package",
+      "log": "bundle/k1-cuts/content-at-publication.log"
+    },
+    {
+      "group": "K1",
+      "id": "metadata-required",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "test": "TestContentAndMetadataFailClosed",
+      "assertion": "invalid metadata admitted: owner",
+      "anchor_replacements": 1,
+      "baseline_restore_scope": "whole internal/kbpoc package",
+      "log": "bundle/k1-cuts/metadata-required.log"
+    },
+    {
+      "group": "K1",
+      "id": "deploy-anchor",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "test": "TestContentAndMetadataFailClosed",
+      "assertion": "invalid metadata admitted: deploy",
+      "anchor_replacements": 1,
+      "baseline_restore_scope": "whole internal/kbpoc package",
+      "log": "bundle/k1-cuts/deploy-anchor.log"
+    },
+    {
+      "group": "K1",
+      "id": "anchor-binding",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "test": "TestContentAndMetadataFailClosed",
+      "assertion": "invalid metadata admitted: anchor-ref",
+      "anchor_replacements": 1,
+      "baseline_restore_scope": "whole internal/kbpoc package",
+      "log": "bundle/k1-cuts/anchor-binding.log"
+    },
+    {
+      "group": "K1",
+      "id": "total-budget",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "test": "TestMissingGateAndBudgetsKeepOld",
+      "assertion": "build limit ignored: bytes",
+      "anchor_replacements": 1,
+      "baseline_restore_scope": "whole internal/kbpoc package",
+      "log": "bundle/k1-cuts/total-budget.log"
+    },
+    {
+      "group": "K1",
+      "id": "failure-fence",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "test": "TestAtomicGenerationAndFailure",
+      "assertion": "injected publication failure ignored",
+      "anchor_replacements": 1,
+      "baseline_restore_scope": "whole internal/kbpoc package",
+      "log": "bundle/k1-cuts/failure-fence.log"
+    },
+    {
+      "group": "K1",
+      "id": "atomic-pointer",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "test": "TestStatePointerNeverExposesTruncation",
+      "assertion": "non-atomic pointer exposed truncation or partial generation",
+      "anchor_replacements": 2,
+      "baseline_restore_scope": "whole internal/kbpoc package",
+      "log": "bundle/k1-cuts/atomic-pointer.log"
+    },
+    {
+      "group": "K2",
+      "id": "KBK2-003-snippet",
+      "test": "TestK2SnippetKeepsLateUnicodeMatch",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true,
+      "log": "bundle/k2-cuts/KBK2-003-snippet-mutant.log",
+      "assertion": "bounded snippet lost late Unicode query match"
+    },
+    {
+      "group": "K2",
+      "id": "KBK2-002-selector",
+      "test": "TestK2AuthorizedBeforeBodyAndScoring",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true,
+      "log": "bundle/k2-cuts/KBK2-002-selector-mutant.log",
+      "assertion": "unauthorized source reached engine enumeration"
+    },
+    {
+      "group": "K2",
+      "id": "KBK2-003-meta",
+      "test": "TestK2CatalogRejectsMissingOrCrossGenerationMeta",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true,
+      "log": "bundle/k2-cuts/KBK2-003-meta-mutant.log",
+      "assertion": "nonuniform hidden/notfound error"
+    },
+    {
+      "group": "K2",
+      "id": "KBK2-004-binding",
+      "test": "TestK2CursorBindsQueryPrincipalScopePolicy",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true,
+      "log": "bundle/k2-cuts/KBK2-004-binding-mutant.log",
+      "assertion": "nonuniform hidden/notfound error"
+    },
+    {
+      "group": "K2",
+      "id": "KBK2-004-generation",
+      "test": "TestK2GenerationChangeRejectsOldCatalogAndReferences",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true,
+      "log": "bundle/k2-cuts/KBK2-004-generation-mutant.log",
+      "assertion": "nonuniform hidden/notfound error"
+    },
+    {
+      "group": "K2",
+      "id": "KBK2-005-audit",
+      "test": "TestK2AuditFailureClosedAndPolicyRace",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true,
+      "log": "bundle/k2-cuts/KBK2-005-audit-mutant.log",
+      "assertion": "nonuniform hidden/notfound error"
+    },
+    {
+      "group": "K2",
+      "id": "KBK2-005-denied-audit",
+      "test": "TestK2UniformDenialAndNoDefaultPrincipal",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true,
+      "log": "bundle/k2-cuts/KBK2-005-denied-audit-mutant.log",
+      "assertion": "denied request missing audit"
+    },
+    {
+      "group": "K2",
+      "id": "KBK2-006-uniform",
+      "test": "TestK2UniformDenialAndNoDefaultPrincipal",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true,
+      "log": "bundle/k2-cuts/KBK2-006-uniform-mutant.log",
+      "assertion": "nonuniform hidden/notfound error"
+    },
+    {
+      "group": "K2",
+      "id": "KBK2-007-ingest",
+      "test": "TestK2NoLegacyQueryOrIngestBypass",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion_red": true,
+      "log": "bundle/k2-cuts/KBK2-007-ingest-mutant.log",
+      "assertion": "nonuniform hidden/notfound error"
+    },
+    {
+      "group": "K3",
+      "id": "K3-XSS",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion": "K3_XSS_ESCAPE",
+      "engine": "Chromium",
+      "log": "bundle/k3-cuts/K3-XSS/mutant/raw.log"
+    },
+    {
+      "group": "K3",
+      "id": "K3-CACHE",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion": "K3_NO_STORE",
+      "engine": "Chromium",
+      "log": "bundle/k3-cuts/K3-CACHE/mutant/raw.log"
+    },
+    {
+      "group": "K3",
+      "id": "K3-READONLY",
+      "baseline": 0,
+      "mutant": 1,
+      "restore": 0,
+      "assertion": "K3_READONLY",
+      "engine": "Chromium",
+      "log": "bundle/k3-cuts/K3-READONLY/mutant/raw.log"
+    }
+  ]
+}
