@@ -385,3 +385,62 @@ func TestReceiverBacklogAuthenticatedWireReceiptAndQuery(t *testing.T) {
 		t.Fatal(result)
 	}
 }
+
+func TestReceiverBacklogHostedScalarQueryDoesNotEnableOSMetrics(t *testing.T) {
+	e := newAgentEnv(t)
+	ag, err := e.svc.Store.GetAgent(e.ctx, e.agID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ag.Origin = identity.OriginHosted
+	e.svc.Store = &backlogHostedIdentityStore{Store: e.svc.Store, agentID: e.agID}
+	ctx, cancel := context.WithTimeout(e.ctx, 3*time.Second)
+	defer cancel()
+	conn, headers := e.dialWithHeaders(e.cred, "")
+	defer conn.CloseNow()
+	if headers.Get("X-DW-Inbox-Progress") != "" || headers.Get("X-DW-Receiver-Backlog") != receiverBacklogCapability {
+		t.Fatal("DBL_HOSTED_SCALAR_ONLY", headers)
+	}
+	id := "dw-dlv_" + strings.Repeat("f", 32)
+	raw, _ := json.Marshal(model.Envelope{From: sessionAddress("opus50ts", AgentKeyID("zzc"))})
+	if err := e.hub.Repo.EnqueueSessionDelivery(ctx, model.SessionDelivery{ID: id,
+		KeyID: AgentKeyID("zzc"), SessionName: "opus50ts", SourceAgentID: e.agID, TargetAgentID: e.agID, Envelope: string(raw), State: "queued"}); err != nil {
+		t.Fatal(err)
+	}
+	if err := writeEnvelope(ctx, conn, model.Envelope{ID: "hosted-scalar", From: "opus50ts#enrolled", To: "workpulse#enrolled", Meta: map[string]any{
+		"type": "delivery_status_query_v1", "delivery_id": id, "nonce": strings.Repeat("b", 32), "receiver_backlog_v1": true}}); err != nil {
+		t.Fatal(err)
+	}
+	for {
+		r := readEnvelope(t, ctx, conn)
+		if metaString(r.Meta, "type") != "delivery_status_result_v1" {
+			continue
+		}
+		status, _ := r.Meta["result"].(map[string]any)
+		b, _ := status["receiver_backlog"].(map[string]any)
+		if status["ok"] != true || b["hub_queued"] != float64(1) || b["stale"] != true {
+			t.Fatal("DBL_HOSTED_BACKLOG_QUERY", status)
+		}
+		break
+	}
+}
+
+type backlogHostedIdentityStore struct {
+	identity.Store
+	agentID string
+}
+
+func (s *backlogHostedIdentityStore) GetAgent(ctx context.Context, id string) (*identity.Agent, error) {
+	ag, err := s.Store.GetAgent(ctx, id)
+	if ag != nil && ag.ID == s.agentID {
+		ag.Origin = identity.OriginHosted
+	}
+	return ag, err
+}
+func (s *backlogHostedIdentityStore) ResolveAgentByCredential(ctx context.Context, hash string) (*identity.Agent, error) {
+	ag, err := s.Store.ResolveAgentByCredential(ctx, hash)
+	if ag != nil && ag.ID == s.agentID {
+		ag.Origin = identity.OriginHosted
+	}
+	return ag, err
+}

@@ -26,7 +26,7 @@ hub_queued 从现有 session_delivery 按 key/session/不可变 target_agent_id 
 
 ## DBL-003 发送与显示
 
-新 helper 用现有 nonce/current-WS 的 outbound_capabilities 协商 receiver_backlog_v1。Hub 受理回执只向主动协商者附同一合并对象；旧发送方不新增查询成本。持久本地 outbox 立即受理时只能返回未知快照，绝不为等远端而阻塞本地受理。实际 Hub 回执/原有 --status 只读查询可取当前对象；仅对 dw-dlv_ 的 session_delivery 附加读取，dw-ext_ 的外部MCP队列保留原路径（P2f另单），不新增远端查询或状态提示；失去权限或连接时保留原业务 outcome，观测回到未知，不重发正文。
+新 helper 用现有 nonce/current-WS 的 outbound_capabilities 协商 receiver_backlog_v1。Hub 受理回执只向主动协商者附同一合并对象；旧发送方不新增查询成本。持久本地 outbox 立即受理时只能返回未知快照，绝不为等远端而阻塞本地受理。附加查询的等待硬限50ms，旧限速静默丢查询时也不拖慢查单或触发租约重投；实际 Hub 回执/原有 --status 只读查询可取当前对象；仅对 dw-dlv_ 的 session_delivery 附加读取，dw-ext_ 的外部MCP队列保留原路径（P2f另单），不新增远端查询或状态提示；失去权限或连接时保留原业务 outcome，观测回到未知，不重发正文。
 
 send.py 保持 stdout JSON 与 outcome→rc（accepted=0、unknown=2、definitive_failure=1），stderr 追加可读说明。Console 在当前会话页签上方显示同一七字段对象；subject/请求序号/当前页签同时校验。服务器另给剩余有效毫秒数，浏览器从请求发起的 performance.now 起保守计时，15秒上界；不靠浏览器墙钟，不缓存到 local/sessionStorage，不重建 iframe 或动草稿，不发业务POST。
 

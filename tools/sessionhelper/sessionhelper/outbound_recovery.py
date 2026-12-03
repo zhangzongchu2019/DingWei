@@ -106,7 +106,7 @@ class OutboundRecovery:
                 return result
             from .outbound_receipt import checked_receiver_backlog, unknown_receiver_backlog
             result['receiver_backlog']=unknown_receiver_backlog()
-            remote = await self.broker.query_status(self.broker.connection,result.get('delivery_id'),timeout=1)
+            remote = await self.broker.query_status(self.broker.connection,result.get('delivery_id'),timeout=.05)
             if remote.get('ok'):
                 snapshot = checked_receiver_backlog(remote.get('receiver_backlog'))
                 if snapshot is not None:

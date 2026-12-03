@@ -76,7 +76,11 @@ func (h *Hub) handleInboxLagControl(ctx context.Context, c *sessionClient, env m
 	}
 	*lastAttempt = now
 	h.mu.Unlock()
-	if _, ok := h.metricsBinding(ctx, c); !ok {
+	if kind == "delivery_status_query_v1" && metaBool(env.Meta, "receiver_backlog_v1") {
+		if !h.receiverBacklogBinding(ctx, c) {
+			return true
+		}
+	} else if _, ok := h.metricsBinding(ctx, c); !ok {
 		return true
 	}
 	if kind == "delivery_status_query_v1" {

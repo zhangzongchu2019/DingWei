@@ -1054,7 +1054,7 @@ class SessionHelper(SubAgentConnection):
                         self.control_result_loop(ws) if hasattr(getattr(self, "adapter", None), "next_control_result") else asyncio.Event().wait(),
                         self.agent_disk_metrics_loop(ws),
                         self.inbox_progress_loop(ws),
-                        self.receiver_backlog_loop(ws),
+                        self.receiver_backlog_loop(ws) if headers.get('X-DW-Receiver-Backlog') == 'receiver-backlog/v1' else asyncio.Event().wait(),
                         self.default_rules.monitor() if getattr(self,"default_rules",None) is not None else asyncio.Event().wait(),
                         update_status_loop(self, ws),
                         self.outbox_loop(ws),

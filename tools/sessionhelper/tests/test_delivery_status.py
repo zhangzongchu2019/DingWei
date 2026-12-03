@@ -117,6 +117,28 @@ class DeliveryStatusTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result['outcome'],'accepted','DBL_OUTCOME_UNCHANGED')
         self.assertEqual(result['receiver_backlog'],expected,'DBL_RECEIPT_ADDITIVE')
 
+    async def test_optional_backlog_cannot_delay_durable_status_for_one_second(self):
+        import tempfile,time
+        from pathlib import Path
+        from sessionhelper.outbound_recovery import OutboundRecovery
+        self.broker.receiver_backlog_v1=True
+        self.broker.recovery={'sender_id':'sender','targets':[]}
+        with tempfile.TemporaryDirectory(prefix='p2a-budget-') as root:
+            recovery=OutboundRecovery(str(Path(root)/'out.db'),self.broker,lambda:'seat#fixture')
+            recovery.queue.update_peer('sender',[{'agent_id':'target','full_name':'target.owner','aliases':['target']}])
+            recovery.queue.submit('caller','target','synthetic',{})
+            recovery.queue.claim('writer','sender')
+            recovery.queue.finish('caller','writer',phase='hub_durable_queued',delivery_id=DID)
+            # Real broker/future waits for a WS response that never arrives,
+            # as with the Hub's existing drop-on-rate-limit policy.
+            began=time.monotonic()
+            result=await recovery.handler().status('caller')
+            self.assertLess(time.monotonic()-began,.3,'DBL_OBSERVATION_MUST_NOT_BLOCK_STATUS')
+            self.assertEqual(result['outcome'],'accepted')
+            self.assertTrue(result['receiver_backlog']['stale'])
+            self.assertEqual(len(self.frames),1)
+            self.assertEqual(self.frames[0]['body'],'','DBL_STATUS_NO_BUSINESS_REPLAY')
+
     async def test_legacy_send_marks_unknown_once(self):
         self.broker.prepare(self.ws)
         helper=SessionHelper.__new__(SessionHelper);helper.outbound_receipts=self.broker;helper.book=SimpleNamespace(key_id='fixture',self_addr='seat#fixture')
