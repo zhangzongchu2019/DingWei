@@ -208,7 +208,7 @@ func TestMentionReplyMirror(t *testing.T) {
 		}
 	})
 
-	// 格 8：派生信封终未处理（不可重试的 failed ⇒ dead）⇒ A 页一行「未能处理这条转发」。
+	// 格 8：未类型化 helper 失败只保留重试；Hub 确认的永久终态仍回流状态行。
 	t.Run("a dead mention delivery shows a status line", func(t *testing.T) {
 		before := len(e.aReplies(t))
 		// This case rejects before receipt. The shared collector must not
@@ -220,8 +220,25 @@ func TestMentionReplyMirror(t *testing.T) {
 			Meta: map[string]any{"type": "delivery_ack", "delivery_id": dlv, "state": "failed", "reason": "cli_unavailable", "retryable": false}}); err != nil {
 			t.Fatal(err)
 		}
+		waitFor(t, time.Second, "untyped helper failure retains original", func() bool {
+			d, _ := e.hub.Repo.GetSessionDelivery(ctx, dlv)
+			return d != nil && d.State == "queued" && d.LastError == "cli_unavailable"
+		})
+		if len(e.aReplies(t)) != before {
+			t.Fatal("DBP_LEGACY_TRANSIENT_MUST_NOT_MIRROR_PERMANENT_FAILURE")
+		}
+		// Mirror-unit fixture: inject a separately Hub-confirmed protocol fact.
+		// This is not evidence that an arbitrary legacy ACK can authorize dead.
+		if err := e.hub.Repo.UpdateSessionDelivery(ctx, dlv, "dead", "delivery_ack_unsupported", time.Now()); err != nil {
+			t.Fatal(err)
+		}
+		dead, err := e.hub.Repo.GetSessionDelivery(ctx, dlv)
+		if err != nil || dead == nil || dead.State != "dead" {
+			t.Fatalf("permanent mirror fixture: %+v %v", dead, err)
+		}
+		e.hub.publishDeliveryUpdateForDelivery(*dead, "dead", "hub_received", "failed", "delivery_ack_unsupported")
 		ev := e.waitReplies(t, before+1)[before]
-		if ev["text"] != "Beta 未能处理这条转发：cli_unavailable" {
+		if ev["text"] != "Beta 未能处理这条转发：delivery_ack_unsupported" {
 			t.Fatalf("dead 状态行=%v", ev["text"])
 		}
 	})

@@ -18,3 +18,5 @@
 2026-12-03 coder56solzzc，基5363d9e3：T04新增独立元数据维护与原身份CAS/通知事务，四项初测绿；重启真实SQLite专项绿（原ID、35次失败计数、原ACK代际、unknown不重放、旧dead不复活）。旧store合同按新业主要求更新，全集专项绿；Hub生命周期、真实WS超过旧cap续投/恢复和queue_full专项绿。原始失败及纠正过程保留。阻塞：无。下一步临时身份读取测试与整包门、撤修，不勾最终交件。
 
 2026-12-03 coder56solzzc：31116661 整包发现 R8 同步 drain 再入身份锁，取本席测试 SIGQUIT 栈后保留失败；修正为沿用既有延后唤醒、不绕过鉴权。下一步目标格与新SOURCE整包重跑，旧整门不报绿。
+
+2026-12-03 coder56solzzc：a5ae9b46完整canonical rc0（helper1497×2，27 Python＋2 shell）；PG整包仅TestMentionReplyMirror/a_dead_mention_delivery_shows_a_status_line红，原合同把legacy cli_unavailable作为永久失败。只更新此旧测试：先钉原件queued且无假失败卡，再独立注入Hub确证unsupported事实保留永久状态回流断言；不改产品。下一步完整m8重跑，cmd/store已单包rc0须附测试闭包等价证明，不把整命令rc1换算rc0。
