@@ -384,7 +384,6 @@ class InboxProgressTest(unittest.TestCase):
                 self.assertFalse(thread.is_alive());adapter._deliver_command(adapter._commands.start_next());self.assertEqual(delivered,[a,b])
 
 
-if __name__ == '__main__': unittest.main()
 
 
 class InboxProjectionNegotiationTest(unittest.IsolatedAsyncioTestCase):
@@ -413,3 +412,6 @@ class InboxProjectionNegotiationTest(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(json.loads(sent[0]['body'])['schema'],
                                  'inbox-progress/v2' if projection else 'inbox-progress/v1',
                                  'HPC_OLD_HUB_MUST_NOT_RECEIVE_NEW_SCHEMA')
+
+
+if __name__ == '__main__': unittest.main()
