@@ -1,0 +1,9 @@
+# 设计
+
+详见同一产品分支`../delivery-backlog-p2bc/design.md`的S-HELPER-PROGRESS-CLOSE扩围节。本change只含HPC-001～004四项；P2bc保留其九条既有增量，不因扩围超过单change十条。
+
+所有生命周期观察在原事务成功后执行，失败仅使观察不可用，不推进ACK。原生processed提前返回只更新progress。统一只读SQL投影不修改既有inbox/ACK。升级旧库不触发新claim或模型请求。
+
+保持X-DW-Inbox-Progress=v1，新X-DW-Inbox-Projection=inbox-projection/v1才选schema v2。v2未知明细属于当前计数闭集，旧Hub/旧helper均回退原v1。Hub只复用认证入站与已获权历史页的完成事件，最多4096ID，不扫描历史库，不在租约/查单增加I/O；同ID显示扣减与归档扣减取并集。截断明细不冒充完整计数。
+
+projection_seq是加性公共观察版本，不是ACK代际。相同采样的新投影不延长deadline；连接、实例、采样与投影倒退均拒绝，未提供新字段视0。
