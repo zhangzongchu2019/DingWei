@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const {chromium,webkit} = require('playwright');
 const isWebkit=process.argv.includes('--webkit');
+const watchdog=setTimeout(()=>{console.error('HPC_PROBE_TIMEOUT');process.exit(2);},60000);
 const html = fs.readFileSync(path.join(__dirname,'renderer-canary-sse.html'),'utf8');
 (async()=>{
  const options={headless:true};
@@ -24,6 +25,7 @@ const html = fs.readFileSync(path.join(__dirname,'renderer-canary-sse.html'),'ut
     return route.fulfill({status:404,body:''});
    });
    await page.goto('https://fixture.invalid/view/seat/');
+   console.log('HPC_INITIAL',JSON.stringify({engine:isWebkit?'webkit':'chromium',errors,text:await page.locator('#inboxLagStat').textContent()}));
    const strip=page.locator('#inboxLagStat');
    await strip.waitFor({state:'visible'});
    await page.waitForFunction(()=>document.getElementById('inboxLagStat').textContent==='已到盘未注入 2 条，最老等待 40 分钟；结果不明 1 条');checks++;
@@ -58,5 +60,5 @@ const html = fs.readFileSync(path.join(__dirname,'renderer-canary-sse.html'),'ut
    await page.close();
   }
   console.log(JSON.stringify({checks,viewports:[1280,390],result:'PASS',engine:isWebkit?'webkit':'chromium',actual_renderer:true,isolated_transport:true}));
- }finally{await browser.close();}
+ }finally{clearTimeout(watchdog);await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
