@@ -309,6 +309,9 @@ type sessionClient struct {
 	receiverBacklogRequested bool                  // stateMu; opt-in sender receipt extension.
 	receiverBacklog          *receiverBacklogCache // Advisory, current authenticated connection only.
 	lastBacklogAttempt       time.Time
+	inboxCompleted           map[string]bool // h.mu; bounded display facts, never ACK evidence.
+	inboxCompletedOrder      []string
+	inboxProjectionSeq       int64
 	inboxLag                 *inboxLagCache // Observational, bound to this authenticated connection.
 	lastInboxAttempt         time.Time
 	lastInboxQuery           time.Time

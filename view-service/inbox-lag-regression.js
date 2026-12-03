@@ -2,10 +2,14 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const {chromium} = require('playwright');
+const {chromium,webkit} = require('playwright');
+const isWebkit=process.argv.includes('--webkit');
 const html = fs.readFileSync(path.join(__dirname,'renderer-canary-sse.html'),'utf8');
 (async()=>{
- const browser=await chromium.launch({channel:process.env.PW_CHANNEL||'chrome',headless:true,args:['--no-sandbox']});
+ const options={headless:true};
+ if(isWebkit&&process.env.PW_WEBKIT_EXECUTABLE)options.executablePath=process.env.PW_WEBKIT_EXECUTABLE;
+ if(!isWebkit){options.args=['--no-sandbox'];if(process.env.PW_CHANNEL)options.channel=process.env.PW_CHANNEL;}
+ const browser=await (isWebkit?webkit:chromium).launch(options);
  let checks=0;
  try {
   for(const width of [1280,390]) {
@@ -22,13 +26,23 @@ const html = fs.readFileSync(path.join(__dirname,'renderer-canary-sse.html'),'ut
    await page.goto('https://fixture.invalid/view/seat/');
    const strip=page.locator('#inboxLagStat');
    await strip.waitFor({state:'visible'});
-   await page.waitForFunction(()=>document.getElementById('inboxLagStat').textContent==='已到盘未注入 2 条，最老等待 40 分钟；本次启动另有 1 条注入状态未知');checks++;
+   await page.waitForFunction(()=>document.getElementById('inboxLagStat').textContent==='已到盘未注入 2 条，最老等待 40 分钟；结果不明 1 条');checks++;
    assert.deepEqual(errors,[]);checks++;
+   // Same raw helper sample, new same-ID completion observation: refresh
+   // display without renewing the original sample's ten-second lifetime.
+   sample={...sample,projection_seq:1,dispatch_unknown_count:0,remaining_fresh_ms:9000};
+   await page.evaluate(()=>refreshInboxLag());
+   assert(!(await strip.textContent()).includes('结果不明'));checks++;
+   sample={...sample,projection_seq:0,dispatch_unknown_count:99};
+   await page.evaluate(()=>refreshInboxLag());
+   assert(!(await strip.textContent()).includes('99'));checks++;
+   sample={...sample,projection_seq:1,dispatch_unknown_count:1};
+
    // Run the actual scheduled five-second poll, then let duplicate samples
    // expire via the scheduled local clock callback without changing deadlines.
    sample={...sample,sample_seq:2,disk_not_admitted_count:3,oldest_wait_ms:720000};
    await page.clock.runFor(5000);await page.evaluate(()=>inboxLagPending);
-   assert(lagPolls>=1);assert.equal(await strip.textContent(),'已到盘未注入 3 条，最老等待 12 分钟；本次启动另有 1 条注入状态未知');checks++;
+   assert(lagPolls>=1);assert.equal(await strip.textContent(),'已到盘未注入 3 条，最老等待 12 分钟；结果不明 1 条');checks++;
    await page.clock.runFor(10000);await page.evaluate(()=>inboxLagPending);
    assert.equal(await strip.textContent(),'排队采样已过期');checks++;
    sample={status:'unknown'};await page.evaluate(()=>refreshStatus());
@@ -43,6 +57,6 @@ const html = fs.readFileSync(path.join(__dirname,'renderer-canary-sse.html'),'ut
    await page.evaluate(()=>closeViewRefresh());await page.clock.runFor(5000);assert.equal(lagPolls,before);checks++;
    await page.close();
   }
-  console.log(JSON.stringify({checks,viewports:[1280,390],result:'PASS',actual_renderer:true,isolated_transport:true}));
+  console.log(JSON.stringify({checks,viewports:[1280,390],result:'PASS',engine:isWebkit?'webkit':'chromium',actual_renderer:true,isolated_transport:true}));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

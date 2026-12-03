@@ -16,6 +16,7 @@ PROGRESS_ROWS_SQL = '''SELECT i.delivery_id,i.received_at,
          WHEN i.admitted_at IS NOT NULL THEN 'model_admitted'
          WHEN i.state IN ('admission_unknown','admitted') THEN 'unknown'
          WHEN i.state IN ('failed','cancelled') THEN i.state
+         WHEN i.state='processed' AND p.stage='disk_received' THEN 'unknown'
          ELSE COALESCE(p.stage,'unknown') END AS stage,
     COALESCE(p.updated_at,i.updated_at) AS updated_at,p.unknown_instance,i.state AS inbox_state
     FROM delivery_inbox i LEFT JOIN delivery_progress p

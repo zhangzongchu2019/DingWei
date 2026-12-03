@@ -1930,13 +1930,18 @@
            (sample.disk_not_admitted_count===0?sample.oldest_wait_ms!==null:!integer(sample.oldest_wait_ms))) {
           this.record=null;this.state='unknown';return false;
         }
+        const projection=sample.projection_seq===undefined?0:sample.projection_seq;
+        if(!integer(projection)){this.record=null;this.state='unknown';return false;}
         const old=this.last;
+        const sameSample=old&&old.agent===agent&&sample.connection_seq===old.connection&&sample.sample_seq===old.seq;
         if(old&&old.agent===agent&&(sample.connection_seq<old.connection||
            (sample.connection_seq===old.connection&&(sample.connection_generation!==old.generation||
-            sample.sample_instance!==old.instance||sample.sample_seq<=old.seq)))) return false;
-        this.last={agent,connection:sample.connection_seq,generation:sample.connection_generation,instance:sample.sample_instance,seq:sample.sample_seq};
+            sample.sample_instance!==old.instance||sample.sample_seq<old.seq||
+            (sample.sample_seq===old.seq&&projection<=old.projection))))) return false;
+        this.last={agent,connection:sample.connection_seq,generation:sample.connection_generation,instance:sample.sample_instance,seq:sample.sample_seq,projection};
+        const deadline=sameSample&&this.record?Math.min(this.record.deadline,start+sample.remaining_fresh_ms):start+sample.remaining_fresh_ms;
         this.record={count:sample.disk_not_admitted_count,unknown:sample.dispatch_unknown_count,
-          age:sample.oldest_wait_ms,received:now,deadline:start+sample.remaining_fresh_ms,clockUncertain:sample.clock_uncertain===true};
+          age:sample.oldest_wait_ms,received:now,deadline,clockUncertain:sample.clock_uncertain===true};
         this.state='fresh';return true;
       }
       display(now){
@@ -1945,7 +1950,7 @@
         const r=this.record;
         let text='已到盘未注入 '+r.count+' 条';
         if(r.count)text+='，最老等待 '+Math.floor((r.age+Math.max(0,now-r.received))/60000)+' 分钟'+(r.clockUncertain?'（估计）':'');
-        if(r.unknown)text+='；本次启动另有 '+r.unknown+' 条注入状态未知';
+        if(r.unknown)text+='；结果不明 '+r.unknown+' 条';
         return text;
       }
     })();

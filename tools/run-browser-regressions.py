@@ -105,6 +105,8 @@ SUITES = (
     ("renderer_cli_view", "node", ROOT / "view-service/renderer-cli-view-regression.js"),
     ("renderer_c2", "node", ROOT / "view-service/renderer-c2-regression.js"),
     ("renderer_delivery_status", "node", ROOT / "view-service/renderer-delivery-status-regression.js"),
+    ("inbox_lag_chromium", "node", ROOT / "view-service/inbox-lag-regression.js"),
+    ("inbox_lag_webkit", "node", ROOT / "view-service/inbox-lag-regression.js"),
     ("renderer_retry_role", "node", ROOT / "view-service/renderer-retry-role-regression.js"),
     ("console_specs_browser", "node", ROOT / "view-service/console-specs-browser-regression.js"),
     ("console_spec_workflow", "node", ROOT / "view-service/console-spec-workflow-regression.js"),
@@ -121,6 +123,7 @@ SUITES = (
 )
 SUITE_ARGS = {
     "console_receiver_backlog_webkit": ("--webkit",),
+    "inbox_lag_webkit": ("--webkit",),
     "console_temp_group_menu_webkit": ("--webkit",),
     "renderer_inject_safety_webkit": ("--webkit",),
     "history_capacity_webkit": ("--webkit",),

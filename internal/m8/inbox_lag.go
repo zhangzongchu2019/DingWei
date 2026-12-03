@@ -32,7 +32,7 @@ type inboxLagCache struct {
 }
 
 func validInboxSample(s inboxLagSample) bool {
-	if s.Schema != "inbox-progress/v1" || !inboxInstance.MatchString(s.Instance) || s.Seq <= 0 || s.Seq > 1<<53 || s.Count < 0 || s.Unknown < 0 || s.Count > 1e9 || s.Unknown > 1e9 || len(s.Deliveries) > 256 {
+	if (s.Schema != "inbox-progress/v1" && s.Schema != "inbox-progress/v2") || !inboxInstance.MatchString(s.Instance) || s.Seq <= 0 || s.Seq > 1<<53 || s.Count < 0 || s.Unknown < 0 || s.Count > 1e9 || s.Unknown > 1e9 || len(s.Deliveries) > 256 {
 		return false
 	}
 	if s.Count == 0 && s.Oldest != nil || s.Count > 0 && s.Oldest == nil {
@@ -149,15 +149,19 @@ func (h *Hub) inboxLagForClient(ctx context.Context, c *sessionClient) map[strin
 	// S-C5-ARCHIVE（C5A-003）：扣减「该席归档 ID∩上报 map 中 unknown 件」。
 	// 一次部分索引查询（≤256 ID）；查询失败保持 helper 自报现状。map 256
 	// 截断时扣减为下界（设计披露）。DB 查询不在 h.mu 内。
-	archivedUnknown := 0
+	resolvedUnknown := map[string]bool{}
+	unknownEntries := 0
 	if sample.Unknown > 0 {
 		var unknownIDs []string
 		for id, stage := range sample.Deliveries {
 			if stage == "unknown" {
 				unknownIDs = append(unknownIDs, id)
+				unknownEntries++
 			}
 		}
-		archivedUnknown = len(h.archivedDeliveryTimes(ctx, c.keyID, c.sessionName, unknownIDs))
+		for id := range h.archivedDeliveryTimes(ctx, c.keyID, c.sessionName, unknownIDs) {
+			resolvedUnknown[id] = true
+		}
 	}
 	h.mu.Lock()
 	defer h.mu.Unlock()
@@ -176,9 +180,30 @@ func (h *Hub) inboxLagForClient(ctx context.Context, c *sessionClient) map[strin
 		return result
 	}
 	s := c.inboxLag.sample
+	result["projection_seq"] = c.inboxProjectionSeq
+	if s.Schema == "inbox-progress/v2" {
+		// A truncated cohort cannot support an exact subtraction. Do not
+		// guess or subtract a historical ID from another live unknown.
+		if int64(unknownEntries) != s.Unknown {
+			result["status"] = "unknown"
+			return result
+		}
+		for id, stage := range s.Deliveries {
+			if c.inboxCompleted[id] {
+				if stage == "unknown" {
+					resolvedUnknown[id] = true
+				}
+				if stage == "disk_received" || stage == "adapter_queued" || stage == "dispatching" {
+					// No per-item age is available to recompute the oldest.
+					result["status"] = "unknown"
+					return result
+				}
+			}
+		}
+	}
 	result["status"] = "ok"
 	result["disk_not_admitted_count"] = s.Count
-	unknown := s.Unknown - int64(archivedUnknown)
+	unknown := s.Unknown - int64(len(resolvedUnknown))
 	if unknown < 0 {
 		unknown = 0
 	}
@@ -283,4 +308,32 @@ func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id 
 		h.refreshReceiverBacklogLater(delivery.KeyID, delivery.SessionName, target.ID)
 	}
 	return result
+}
+
+// Current authenticated connection only. Completion is an observational fact,
+// never a durable receipt, an ACK, or permission to replay uncertain input.
+func (h *Hub) observeInboxCompletion(c *sessionClient, ev amrSessionEvent) {
+	if c == nil || !amrTerminalEvent(ev) || !inboxDeliveryID.MatchString(ev.DeliveryID) {
+		return
+	}
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	if h.sessionClients[c.keyID][c.sessionName] != c || c.metricsAgentID == "" {
+		return
+	}
+	if c.inboxCompleted[ev.DeliveryID] {
+		return
+	}
+	if c.inboxCompleted == nil {
+		c.inboxCompleted = make(map[string]bool)
+	}
+	if len(c.inboxCompletedOrder) >= 4096 {
+		delete(c.inboxCompleted, c.inboxCompletedOrder[0])
+		c.inboxCompletedOrder = c.inboxCompletedOrder[1:]
+	}
+	c.inboxCompleted[ev.DeliveryID] = true
+	c.inboxCompletedOrder = append(c.inboxCompletedOrder, ev.DeliveryID)
+	if c.inboxProjectionSeq < 1<<53 {
+		c.inboxProjectionSeq++
+	}
 }
