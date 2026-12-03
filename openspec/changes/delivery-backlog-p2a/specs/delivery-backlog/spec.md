@@ -14,7 +14,7 @@ Hub MUST 以真实连接/Agent绑定归属快照、拒绝旧连接和乱序重�
 
 #### Scenario: 重连与失效
 - **WHEN** 快照乱序、连接替换、过期或身份撤权后读取
-- **THEN** 旧快照不能刷新新连接或向无权发送方泄露，未知值明确为空且stale为true
+- **THEN** 旧快照不能刷新新连接或向无权发送方泄露，独立视图的未知值为空且stale为true，既有回执/查单在快照未就绪时省略附加对象且不等待
 
 ### Requirement: DBL-003 统一呈现与兼容
 send.py 与 Console SHALL 呈现同一合并对象，超30分钟提示、超4小时告警并可配置。仅观测，MUST 保持accepted/unknown/definitive_failure原rc与行为，不实施后续撤回或无限重试。
@@ -22,3 +22,7 @@ send.py 与 Console SHALL 呈现同一合并对象，超30分钟提示、超4小
 #### Scenario: 混合版本与超阈
 - **WHEN** 新旧helper/send.py混用且排队年龄越阈或快照失效
 - **THEN** rc与原基线相同，唯一权威字段可复核，未知不显示零，告警不终止投递或自动重发
+
+#### Scenario: 积压读取挂起不拖慢原查单
+- **WHEN** 新增积压查询延迟2秒或挂起，原双CLI幂等及托管WS查单继续执行
+- **THEN** 原业务结果先返回且物理投递恰一次，缺失快照省略；显式--backlog只读复用原IPC，撤去无等待守卫必须业务红

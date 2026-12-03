@@ -117,7 +117,7 @@ class DeliveryStatusTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result['outcome'],'accepted','DBL_OUTCOME_UNCHANGED')
         self.assertEqual(result['receiver_backlog'],expected,'DBL_RECEIPT_ADDITIVE')
 
-    async def test_optional_backlog_cannot_delay_durable_status_for_one_second(self):
+    async def test_optional_backlog_cannot_enter_original_durable_status_path(self):
         import tempfile,time
         from pathlib import Path
         from sessionhelper.outbound_recovery import OutboundRecovery
@@ -135,9 +135,9 @@ class DeliveryStatusTest(unittest.IsolatedAsyncioTestCase):
             result=await recovery.handler().status('caller')
             self.assertLess(time.monotonic()-began,.3,'DBL_OBSERVATION_MUST_NOT_BLOCK_STATUS')
             self.assertEqual(result['outcome'],'accepted')
-            self.assertTrue(result['receiver_backlog']['stale'])
-            self.assertEqual(len(self.frames),1)
-            self.assertEqual(self.frames[0]['body'],'','DBL_STATUS_NO_BUSINESS_REPLAY')
+            self.assertNotIn('receiver_backlog',result,'DBL_MISSING_OBSERVATION_OMITTED')
+            self.assertEqual(len(self.frames),0,'DBL_NO_EXTRA_STATUS_QUERY')
+
 
     async def test_legacy_send_marks_unknown_once(self):
         self.broker.prepare(self.ws)
@@ -322,17 +322,18 @@ class ReceiverBacklogDurableStatusTest(unittest.IsolatedAsyncioTestCase):
             handler=recovery.handler()
             local=await handler.submit_request('target','synthetic',{},'caller')
             self.assertEqual(local['outcome'],'accepted')
-            self.assertTrue(local['receiver_backlog']['stale'],'DBL_LOCAL_ACCEPTANCE_UNKNOWN')
+            self.assertNotIn('receiver_backlog',local,'DBL_LOCAL_ACCEPTANCE_NO_WAIT')
             broker.query_status.assert_not_awaited()
             self.assertIsNotNone(recovery.queue.claim('writer','sender'))
             self.assertTrue(recovery.queue.finish('caller','writer',phase='hub_durable_queued',delivery_id=DID))
             status=await handler.status('caller')
             self.assertEqual(status['outcome'],'accepted')
-            self.assertEqual(status['receiver_backlog']['hub_queued'],3,'DBL_DURABLE_STATUS_VIEW')
+            self.assertNotIn('receiver_backlog',status,'DBL_DURABLE_STATUS_NO_WAIT')
+            broker.query_status.assert_not_awaited()
             broker.query_status.return_value={'ok':False,'status':'denied'}
             revoked=await handler.status('caller')
             self.assertEqual(revoked['outcome'],'accepted','DBL_REVOKE_DOES_NOT_UNSEND')
-            self.assertEqual(revoked['receiver_backlog'],unknown_receiver_backlog(),'DBL_NO_CACHED_VIEW_AFTER_REVOKE')
+            self.assertNotIn('receiver_backlog',revoked,'DBL_NO_CACHED_VIEW_AFTER_REVOKE')
             self.assertEqual(recovery.queue.status('caller')['phase'],'hub_durable_queued','DBL_READ_DID_NOT_REQUEUE')
             self.assertIsNone(recovery.queue.claim('another-writer','sender'),'DBL_STATUS_NEVER_REPLAYS')
             # External MCP/lite aggregation is P2f, not this session-delivery
@@ -405,5 +406,40 @@ class ReceiverBacklogCLICompatibilityTest(unittest.TestCase):
                                 self.assertEqual(requests,[{'type':'mcp_send_status','request_id':rid}],'DBL_STATUS_NEVER_RESENDS')
                                 if extra:self.assertEqual(response['receiver_backlog'],backlog,'DBL_LEGACY_PRESERVES_ADDITIVE_OBJECT')
                                 print('DBL_COMPAT_ROW '+json.dumps(dict(client=name,source_sha256=hashlib.sha256(source).hexdigest(),kind=kind,extra=extra,rc=run.returncode)))
+
+    def test_explicit_backlog_cli_only_uses_existing_readonly_ipc(self):
+        import os,socket,subprocess,sys,tempfile,threading
+        from pathlib import Path
+        root=Path(__file__).resolve().parents[3]
+        script=root/'tools/sessionhelper/sessionhelper/send_dingwei.py'
+        snapshot=dict(hub_queued=5,receiver_local_pending=7,receiver_busy=True,
+            receiver_long_turn=False,oldest_pending_age_seconds=1900,
+            as_of='2026-12-03T00:00:00Z',stale=False)
+        for mode,expected in (('ready',0),('cold',0),('denied',1),('unknown',2)):
+            with self.subTest(mode=mode),tempfile.TemporaryDirectory(prefix='p2b.') as td:
+                address=str(Path(td)/'ipc.sock');requests=[]
+                result={'ok':mode in ('ready','cold'),'status':'ok' if mode in ('ready','cold') else mode}
+                if mode=='ready':result.update(receiver_backlog=snapshot,receiver_backlog_level='notice')
+                with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as listener:
+                    listener.bind(address);listener.listen(1);listener.settimeout(3)
+                    def answer():
+                        conn,_=listener.accept()
+                        with conn:
+                            raw=b''
+                            while b'\n' not in raw:raw+=conn.recv(4096)
+                            requests.append(json.loads(raw.split(b'\n',1)[0]))
+                            conn.sendall(json.dumps({'ok':True,'outcome':result}).encode()+b'\n')
+                    thread=threading.Thread(target=answer,daemon=True);thread.start()
+                    run=subprocess.run([sys.executable,str(script),'--backlog',DID],
+                        env={'PATH':os.environ.get('PATH','/usr/bin:/bin'),'HOME':td,'SH_MCP_IPC_SOCK':address},
+                        cwd=td,text=True,capture_output=True,timeout=5)
+                    thread.join(4)
+                self.assertFalse(thread.is_alive())
+                self.assertEqual(requests,[{'type':'delivery_status_v1','delivery_id':DID}],'DBL_BACKLOG_CLI_READ_ONLY')
+                self.assertEqual(run.returncode,expected,'DBL_BACKLOG_CLI_RC')
+                self.assertEqual(json.loads(run.stdout),result)
+                self.assertFalse((Path(td)/'.dingwei/outbound-caller.db').exists(),'DBL_BACKLOG_QUERY_NO_CALLER_JOURNAL')
+                if mode=='ready':self.assertIn('Hub排队 5',run.stderr,'DBL_BACKLOG_CLI_PRESENTATION')
+                elif mode=='cold':self.assertIn('尚未就绪',run.stderr)
 
 if __name__=='__main__':unittest.main()

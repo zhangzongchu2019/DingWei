@@ -20,15 +20,21 @@ driver_adapter 的现有串行命令状态提供忙态；只有同一个已准�
 
 hub_queued 从现有 session_delivery 按 key/session/不可变 target_agent_id 读 queued/leased/sent 且未 delivered/injected/processed/archived 的条数。只读50ms预算；历史无 target ID 或子会话路由不能映射到根 helper 的本地状态，保守未知。旧目标身份的行不冒充当前 Agent。时间串归一为9位小数后求 MIN，避免整秒/纳秒字典序倒置。不施加 SQL 迁移。
 
-快照绑定当前认证连接及 active Agent/owner，不信 From；100ms观测限速、拒绝同连接实例变化和非递增序号，写缓存前再核连接。有效期15秒（5秒×3），基准为 Hub Reader 收帧时间减 helper 单调时钟 age_ms；不得用处理完成时间、客户端墙钟或重复ACK续鲜。读取时过期则本地、忙态、长回合为空。最老已知龄取两侧最大值，本地未知时仅为下界；全部已知为空才为0。
+快照绑定当前认证连接及 active Agent/owner，不信 From；100ms观测限速、拒绝同连接实例变化和非递增序号，写缓存前再核连接。真实连接的Agent ID/key/session已在凭据准入时固定，ACK观测不再查身份库；独立聚合读取与原查单鉴权继续核active身份。有效期15秒（5秒×3），基准为 Hub Reader 收帧时间减 helper 单调时钟 age_ms；不得用处理完成时间、客户端墙钟或重复ACK续鲜。读取时过期则本地、忙态、长回合为空。最老已知龄取两侧最大值，本地未知时仅为下界；全部已知为空才为0。
 
-逐件查询复用 delivery_status_query_v1 的原发送方/当前编组权限校验，并额外要求入队时不可变 source/target Agent ID 匹配、根会话路由。撤权后重新查询拒绝。旧查询未带 receiver_backlog_v1 时返回原形状。新 Console GET /api/console/agents/{sessionName}/delivery-backlog 复用原 Console 认证，且 handler 自行核只能读本人 Agent；no-store、只读GET。无正文/投递ID/私有代际输出。
+逐件查询复用 delivery_status_query_v1 的原发送方/当前编组权限校验，并要求入队时不可变 source/target Agent ID 匹配；持久source_type中的/subagent/标记保守排除，不为积压再查子路由表。撤权后重新查询拒绝。旧查询未带 receiver_backlog_v1 时返回原形状。新 Console GET /api/console/agents/{sessionName}/delivery-backlog 复用原 Console 认证，handler自行核只能读本人Agent；no-store、只读GET。无正文/投递ID/私有代际输出。
+
+**组长07:54Z补充的零等待要求优先于早期50ms同步方案。** 既有受理、查单和投递租约关键路径只读取已经就绪的内存快照，缺失/过期直接省略receiver_backlog，不等待、不再查询SQLite或身份库。原查单本身已有的身份、权限和单件状态读取不变。Console独立只读HTTP接口可直接读聚合库，不在投递worker上。
+
+异步聚合由同一Hub生命周期的owned后台任务承接：单Agent最多一项在途，最多8并发，最多4096缓存项；尝试间隔1秒，缓存聚合最大5秒，helper样本仍限15秒且绑定连接。工作用Hub后台context加50ms预算；任务未就绪/失败/饱和只缺少观测字段，不影响业务。Helper心跳和有权查询/受理仅作无等待预取触发。快照本身代表capture时刻，最老龄只对确有待处理的快照随时间增加；local样本过期的原fresh缓存直接失效，不能拿旧本地年龄冒充新数据。连接替换立即使旧cache不可用。缓存不落库/磁盘，不复活投递。
 
 ## DBL-003 发送与显示
 
-新 helper 用现有 nonce/current-WS 的 outbound_capabilities 协商 receiver_backlog_v1。Hub 受理回执只向主动协商者附同一合并对象；旧发送方不新增查询成本。持久本地 outbox 立即受理时只能返回未知快照，绝不为等远端而阻塞本地受理。附加查询的等待硬限50ms，旧限速静默丢查询时也不拖慢查单或触发租约重投；实际 Hub 回执/原有 --status 只读查询可取当前对象；仅对 dw-dlv_ 的 session_delivery 附加读取，dw-ext_ 的外部MCP队列保留原路径（P2f另单），不新增远端查询或状态提示；失去权限或连接时保留原业务 outcome，观测回到未知，不重发正文。
+新helper用现有nonce/current-WS的outbound_capabilities协商receiver_backlog_v1。Hub受理回执只向主动协商者附就绪合并对象，且仅用已通过原路由授权的精确目标ID，不新增I/O；冷缓存省略。旧发送方既不附字段也不触发额外预取。dw-ext_外部MCP队列保持原路径（P2f另单）。
 
-send.py 保持 stdout JSON 与 outcome→rc（accepted=0、unknown=2、definitive_failure=1），stderr 追加可读说明。Console 在当前会话页签上方显示同一七字段对象；subject/请求序号/当前页签同时校验。服务器另给剩余有效毫秒数，浏览器从请求发起的 performance.now 起保守计时，15秒上界；不靠浏览器墙钟，不缓存到 local/sessionStorage，不重建 iframe 或动草稿，不发业务POST。
+**持久本地outbox的普通submit与--status恢复原逻辑，零额外查询、零等待；未就绪观测不构造假的空对象。** send.py保持普通stdout业务JSON和outcome→rc（accepted=0、unknown=2、definitive_failure=1），仅当已有回执带receiver_backlog时呈现stderr说明。新增显式`send.py --backlog DELIVERY_ID`只读入口，复用已有delivery_status_v1 IPC→delivery_status_query_v1 Hub鉴权，绝不发送正文、写caller journal、创建request_id或重投；返回原逐件状态，加就绪快照，冷缓存则说明尚未就绪。该只读查询自己的rc为ok=0、denied/unsupported/invalid=1、unknown=2，不冒称业务受理。原普通查单在观测故障/挂起时仍原样先返回。
+
+Console在当前会话页签上方显示同一七字段对象；subject/请求序号/当前页签同时校验。服务器另给剩余有效毫秒数，浏览器从请求发起的performance.now起保守计时，15秒上界；不靠浏览器墙钟，不缓存到local/sessionStorage，不重建iframe或动草稿，不发业务POST。
 
 DW_DELIVERY_BACKLOG_NOTICE_SECONDS 默认1800，DW_DELIVERY_BACKLOG_ALERT_SECONDS 默认14400，正整数且 alert>notice；坏配置恢复两个默认值。严格超过阈值才升级。环境变量在读视图时读取；P2a 不触发终止/撤回/重发。未知或过期时文案明确说明接收方状态未知。
 

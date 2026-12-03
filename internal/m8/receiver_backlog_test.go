@@ -3,11 +3,14 @@ package m8
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"github.com/coder/websocket"
 	"github.com/zhangzongchu2019/dingwei/internal/identity"
 	"github.com/zhangzongchu2019/dingwei/internal/model"
+	"github.com/zhangzongchu2019/dingwei/internal/store"
 	"net/http/httptest"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 )
@@ -210,6 +213,7 @@ func TestReceiverBacklogSenderOwnDeliveryImmutableIdentityAndCurrentACL(t *testi
 	}
 	h.handleInboxLagControl(ctx, target, lagEnvelope(id, 1))
 	h.observeReceiverBacklog(ctx, target, backlogSample(1, 2))
+	waitReceiverBacklogView(t, h, target.keyID, target.sessionName, target.metricsAgentID, 2)
 	got := h.deliveryStatusForSender(ctx, source, id, true)
 	if got["ok"] != true || got["phase"] != "adapter_queued" {
 		t.Fatal(got)
@@ -235,12 +239,8 @@ func TestReceiverBacklogSenderOwnDeliveryImmutableIdentityAndCurrentACL(t *testi
 			t.Fatal(err)
 		}
 		other := h.deliveryStatusForSender(ctx, source, otherID, true)
-		unknown, present := other["receiver_backlog"].(model.ReceiverBacklog)
-		if !present {
-			t.Fatalf("DBL_PROVENANCE_QUERY_DENIED row=%s result=%v", row.name, other)
-		}
-		if !unknown.Stale || unknown.ReceiverLocalPending != nil || unknown.HubQueued != nil {
-			t.Fatalf("DBL_IMMUTABLE_PROVENANCE %s %+v", row.name, unknown)
+		if _, present := other["receiver_backlog"]; present {
+			t.Fatalf("DBL_IMMUTABLE_PROVENANCE %s %+v", row.name, other)
 		}
 	}
 	aggregate := got["inbox_lag"].(map[string]any)
@@ -349,6 +349,7 @@ func TestReceiverBacklogAuthenticatedWireReceiptAndQuery(t *testing.T) {
 		c := e.hub.sessionClients[key]["lagtarget"]
 		return c != nil && c.inboxLag != nil
 	})
+	waitReceiverBacklogView(t, e.hub, key, "lagtarget", targetID, 2)
 	send(source, "opus50ts", model.Envelope{Meta: map[string]any{"type": "delivery_status_query_v1", "delivery_id": id, "nonce": strings.Repeat("d", 32), "receiver_backlog_v1": true}})
 	result := readKind(source, "delivery_status_result_v1")
 	status, _ := result.Meta["result"].(map[string]any)
@@ -387,6 +388,9 @@ func TestReceiverBacklogAuthenticatedWireReceiptAndQuery(t *testing.T) {
 }
 
 func TestReceiverBacklogHostedScalarQueryDoesNotEnableOSMetrics(t *testing.T) {
+	runBacklogHostedScalar(t, nil)
+}
+func runBacklogHostedScalar(t *testing.T, inject func(*Hub)) {
 	e := newAgentEnv(t)
 	ag, err := e.svc.Store.GetAgent(e.ctx, e.agID)
 	if err != nil {
@@ -394,6 +398,9 @@ func TestReceiverBacklogHostedScalarQueryDoesNotEnableOSMetrics(t *testing.T) {
 	}
 	ag.Origin = identity.OriginHosted
 	e.svc.Store = &backlogHostedIdentityStore{Store: e.svc.Store, agentID: e.agID}
+	if inject != nil {
+		inject(e.hub)
+	}
 	ctx, cancel := context.WithTimeout(e.ctx, 3*time.Second)
 	defer cancel()
 	conn, headers := e.dialWithHeaders(e.cred, "")
@@ -407,6 +414,14 @@ func TestReceiverBacklogHostedScalarQueryDoesNotEnableOSMetrics(t *testing.T) {
 		KeyID: AgentKeyID("zzc"), SessionName: "opus50ts", SourceAgentID: e.agID, TargetAgentID: e.agID, Envelope: string(raw), State: "queued"}); err != nil {
 		t.Fatal(err)
 	}
+	if inject == nil {
+		waitFor(t, 2*time.Second, "hosted ready view", func() bool {
+			e.hub.refreshReceiverBacklogLater(AgentKeyID("zzc"), "opus50ts", e.agID)
+			b, ok := e.hub.readyReceiverBacklog(AgentKeyID("zzc"), "opus50ts", e.agID)
+			return ok && b.HubQueued != nil && *b.HubQueued == 1
+		})
+	}
+	began := time.Now()
 	if err := writeEnvelope(ctx, conn, model.Envelope{ID: "hosted-scalar", From: "opus50ts#enrolled", To: "workpulse#enrolled", Meta: map[string]any{
 		"type": "delivery_status_query_v1", "delivery_id": id, "nonce": strings.Repeat("b", 32), "receiver_backlog_v1": true}}); err != nil {
 		t.Fatal(err)
@@ -418,7 +433,7 @@ func TestReceiverBacklogHostedScalarQueryDoesNotEnableOSMetrics(t *testing.T) {
 		}
 		status, _ := r.Meta["result"].(map[string]any)
 		b, _ := status["receiver_backlog"].(map[string]any)
-		if status["ok"] != true || b["hub_queued"] != float64(1) || b["stale"] != true {
+		if status["ok"] != true || (inject == nil && (b["hub_queued"] != float64(1) || b["stale"] != true)) || (inject != nil && b != nil) || time.Since(began) > 300*time.Millisecond {
 			t.Fatal("DBL_HOSTED_BACKLOG_QUERY", status)
 		}
 		break
@@ -443,4 +458,87 @@ func (s *backlogHostedIdentityStore) ResolveAgentByCredential(ctx context.Contex
 		ag.Origin = identity.OriginHosted
 	}
 	return ag, err
+}
+
+func waitReceiverBacklogView(t *testing.T, h *Hub, key, session, agent string, want int64) {
+	t.Helper()
+	waitFor(t, 3*time.Second, "backlog aggregate ready", func() bool {
+		h.refreshReceiverBacklogLater(key, session, agent)
+		b, ok := h.readyReceiverBacklog(key, session, agent)
+		return ok && b.ReceiverLocalPending != nil && *b.ReceiverLocalPending == want
+	})
+}
+
+func TestReceiverBacklogSlowQueriesDoNotDelayOriginalDoubleCLI(t *testing.T) {
+	for _, mode := range []string{"delay", "hang"} {
+		t.Run(mode, func(t *testing.T) { runHostedBodySendAcrossRealHub(t, true, mode) })
+	}
+}
+
+type backlogBlockedReadRepo struct {
+	*store.SQLite
+	started, release chan struct{}
+	once             sync.Once
+	delay            time.Duration
+}
+
+func (r *backlogBlockedReadRepo) ReadDeliveryBacklog(ctx context.Context, key, session, agent string) (model.DeliveryBacklogCounts, error) {
+	r.once.Do(func() { close(r.started) })
+	var timer <-chan time.Time
+	if r.delay > 0 {
+		timer = time.After(r.delay)
+	}
+	select {
+	case <-r.release:
+		return model.DeliveryBacklogCounts{}, errors.New("synthetic cancelled read")
+	case <-timer:
+		return r.SQLite.ReadDeliveryBacklog(ctx, key, session, agent)
+	}
+}
+func TestReceiverBacklogSlowReadsDoNotDelayHostedWS(t *testing.T) {
+	for _, mode := range []string{"delay", "hang"} {
+		t.Run(mode, func(t *testing.T) {
+			runBacklogHostedScalar(t, func(h *Hub) {
+				r := &backlogBlockedReadRepo{SQLite: h.Repo.(*store.SQLite), started: make(chan struct{}), release: make(chan struct{})}
+				if mode == "delay" {
+					r.delay = 2 * time.Second
+				}
+				h.Repo = r
+				t.Cleanup(func() { close(r.release) })
+				h.refreshReceiverBacklogLater(AgentKeyID("zzc"), "opus50ts", func() string {
+					ag, _ := h.newPlatformAgentAt(context.Background(), AgentKeyID("zzc"), "opus50ts")
+					return ag.ID
+				}())
+				select {
+				case <-r.started:
+				case <-time.After(time.Second):
+					t.Fatal("DBL_FAULT_NOT_LIVE")
+				}
+			})
+		})
+	}
+}
+
+func TestReceiverBacklogReadyCacheRechecksConnectionAndDeadline(t *testing.T) {
+	h, c, _ := diskEnv(t)
+	now := time.Now().UTC()
+	h.NowFunc = func() time.Time { return now }
+	h.observeReceiverBacklog(context.Background(), c, backlogSample(1, 2))
+	waitReceiverBacklogView(t, h, c.keyID, c.sessionName, c.metricsAgentID, 2)
+	now = now.Add(4 * time.Second)
+	b, ok := h.readyReceiverBacklog(c.keyID, c.sessionName, c.metricsAgentID)
+	if !ok || b.OldestPendingAgeSeconds == nil || *b.OldestPendingAgeSeconds != 2404 {
+		t.Fatal("DBL_READY_CACHE_AGE", b)
+	}
+	now = now.Add(time.Second)
+	if _, ok := h.readyReceiverBacklog(c.keyID, c.sessionName, c.metricsAgentID); ok {
+		t.Fatal("DBL_READY_CACHE_DEADLINE")
+	}
+	now = now.Add(-time.Second)
+	h.mu.Lock()
+	h.sessionClients[c.keyID][c.sessionName] = &sessionClient{keyID: c.keyID, sessionName: c.sessionName, metricsAgentID: c.metricsAgentID}
+	h.mu.Unlock()
+	if _, ok := h.readyReceiverBacklog(c.keyID, c.sessionName, c.metricsAgentID); ok {
+		t.Fatal("DBL_READY_CACHE_OLD_CONNECTION")
+	}
 }

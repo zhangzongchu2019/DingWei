@@ -75,6 +75,8 @@ type ViewPageUnlockRequest struct {
 }
 
 type Hub struct {
+	receiverBacklogViews    map[string]*receiverBacklogView // mu; bounded observational cache
+	receiverBacklogWorkers  chan struct{}                   // mu; nonblocking admission, max8
 	fr1DispatchLanes        stickyLanes
 	fr1ReconcileMu          sync.Mutex
 	fr1ReconcileCursor      string
@@ -4707,7 +4709,7 @@ func (h *Hub) routeToSession(ctx context.Context, keyID, sessionName string, env
 			stored, created, e := repo.CommitOutboundSessionDelivery(ctx, *intent, delivery)
 			enqueueErr = e
 			if e == nil && !created {
-				h.writeQueuedReceiptToSource(ctx, env, receiptNonce, stored.DeliveryID)
+				h.writeQueuedReceiptToSource(ctx, env, receiptNonce, stored.DeliveryID, keyID, sessionName, targetAgentID)
 				return nil
 			}
 		} else {
@@ -4721,7 +4723,7 @@ func (h *Hub) routeToSession(ctx context.Context, keyID, sessionName string, env
 			return err
 		}
 		if wantReceipt {
-			h.writeQueuedReceiptToSource(ctx, env, receiptNonce, deliveryID)
+			h.writeQueuedReceiptToSource(ctx, env, receiptNonce, deliveryID, keyID, sessionName, targetAgentID)
 		}
 		h.publishInputObservation(keyID, sessionName, env, deliveryID, "hub_received", "primary", true, c)
 		h.publishSourceCopyObservation(env, deliveryID, "hub_received")

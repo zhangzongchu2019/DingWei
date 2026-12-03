@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 	"os"
 	"os/exec"
@@ -36,7 +37,7 @@ func (r *cliReplayCreationRepo) CommitOutboundSessionDelivery(ctx context.Contex
 	}
 	return saved, created, err
 }
-func runHostedBodySendAcrossRealHub(t *testing.T, cliRepeat bool) {
+func runHostedBodySendAcrossRealHub(t *testing.T, cliRepeat bool, backlogFault ...string) {
 	python := os.Getenv("DW_DESKTOP_INTEGRATION_PYTHON")
 	if python == "" {
 		t.Skip("set explicit isolated integration interpreter")
@@ -77,6 +78,28 @@ func runHostedBodySendAcrossRealHub(t *testing.T, cliRepeat bool) {
 	ctx, cancel := context.WithTimeout(e.ctx, 25*time.Second)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, python, "-B", filepath.Join(root, "tools/sessionhelper/tests/hosted_body_hub_client.py"))
+	if len(backlogFault) > 0 {
+		if backlogFault[0] != "delay" && backlogFault[0] != "hang" {
+			t.Fatal("invalid isolated fault mode")
+		}
+		probe := fmt.Sprintf(`import asyncio,runpy,sys
+from sessionhelper.outbound_receipt import OutboundReceiptBroker
+original=OutboundReceiptBroker.prepare
+async def slow(self,*args,**kwargs):
+ print("BACKLOG_FAULT_STARTED",file=sys.stderr,flush=True)
+ if %q=="delay":await asyncio.sleep(2)
+ else:await asyncio.Future()
+ return {"ok":False,"status":"unknown"}
+def prepare(self,ws):
+ result=original(self,ws)
+ asyncio.create_task(self.query_status(ws,"dw-dlv_"+"f"*32))
+ return result
+OutboundReceiptBroker.query_status=slow
+OutboundReceiptBroker.prepare=prepare
+runpy.run_path(%q,run_name="__main__")`, backlogFault[0], filepath.Join(root, "tools/sessionhelper/tests/hosted_body_hub_client.py"))
+		cmd = exec.CommandContext(ctx, python, "-B", "-c", probe)
+	}
+
 	stderr := newBoundedStderr(childStderrLimit)
 	cmd.Stderr = stderr
 	logChildStderrOnFailure(t, "hosted body helper child", stderr)
@@ -156,6 +179,9 @@ func runHostedBodySendAcrossRealHub(t *testing.T, cliRepeat bool) {
 		phase("HOSTED_STOPPED")
 		if err := cmd.Wait(); err != nil {
 			t.Fatal("CLI child failed")
+		}
+		if len(backlogFault) > 0 && strings.Count(stderr.report(), "BACKLOG_FAULT_STARTED") != 1 {
+			t.Fatal("DBL_CRITICAL_QUERY_OR_FAULT_NOT_LIVE", stderr.report())
 		}
 		t.Log("two installed send.py processes with identical --request-id; real IPC/helper/WS/Hub; exactly one committed Hub delivery and one observed delivery frame; same source/delivery restored")
 		return

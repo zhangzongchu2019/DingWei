@@ -44,7 +44,7 @@ func (h *Hub) receiverBacklogBinding(ctx context.Context, c *sessionClient) bool
 		return false
 	}
 	ag, err := h.Identity.Store.GetAgent(ctx, c.metricsAgentID)
-	if err != nil || ag == nil || ag.State != identity.AgentActive || AgentKeyID(ag.OwnerLC) != c.keyID || ag.NameLC() != c.sessionName {
+	if err != nil || ag == nil || ag.State != identity.AgentActive || (ag.Origin != identity.OriginSelfhost && ag.Origin != identity.OriginHosted) || AgentKeyID(ag.OwnerLC) != c.keyID || ag.NameLC() != c.sessionName {
 		return false
 	}
 	u, err := h.Identity.Store.GetUser(ctx, ag.OwnerLC)
@@ -130,9 +130,10 @@ func (h *Hub) observeReceiverBacklog(ctx context.Context, c *sessionClient, raw 
 	if replayed {
 		return
 	}
-	bounded, cancel := context.WithTimeout(ctx, 50*time.Millisecond)
-	defer cancel()
-	if !h.receiverBacklogBinding(bounded, c) {
+	// The immutable Agent ID/key/session were bound at credential admission.
+	// Do not put fresh identity/database reads on the ACK worker. The detached
+	// aggregate reader rechecks active identity before publishing any view.
+	if c.metricsAgentID == "" {
 		return
 	}
 	// Anchor to the Reader arrival, not the time the business worker finally
@@ -148,15 +149,20 @@ func (h *Hub) observeReceiverBacklog(ctx context.Context, c *sessionClient, raw 
 	}
 	received = received.Add(-time.Duration(*s.AgeMS) * time.Millisecond)
 	h.mu.Lock()
-	defer h.mu.Unlock()
 	if h.sessionClients[c.keyID][c.sessionName] != c {
+		h.mu.Unlock()
 		return
 	}
 	if old := c.receiverBacklog; old != nil && (s.Instance != old.sample.Instance || s.Seq <= old.sample.Seq) {
+		h.mu.Unlock()
 		return
 	}
-
 	c.receiverBacklog = &receiverBacklogCache{sample: s, received: received}
+	h.mu.Unlock()
+	if c.conn != nil {
+		h.refreshReceiverBacklogLater(c.keyID, c.sessionName, c.metricsAgentID)
+	}
+
 }
 
 func (h *Hub) handleReceiverBacklogHeartbeat(ctx context.Context, c *sessionClient, env model.Envelope) bool {
@@ -205,7 +211,7 @@ func (h *Hub) receiverBacklogForTarget(ctx context.Context, keyID, session, agen
 		return out
 	}
 	ag, err := h.Identity.Store.GetAgent(ctx, agentID)
-	if err != nil || ag == nil || ag.State != identity.AgentActive || AgentKeyID(ag.OwnerLC) != keyID || ag.NameLC() != session {
+	if err != nil || ag == nil || ag.State != identity.AgentActive || (ag.Origin != identity.OriginSelfhost && ag.Origin != identity.OriginHosted) || AgentKeyID(ag.OwnerLC) != keyID || ag.NameLC() != session {
 		return out
 	}
 	user, err := h.Identity.Store.GetUser(ctx, ag.OwnerLC)
@@ -306,4 +312,111 @@ func (h *Hub) HandleConsoleReceiverBacklog(w http.ResponseWriter, r *http.Reques
 		}
 	}
 	_ = json.NewEncoder(w).Encode(map[string]any{"receiver_backlog_valid_for_ms": remaining, "agent_id": ag.ID, "receiver_backlog": b, "receiver_backlog_level": backlogLevel(b), "receiver_backlog_policy": map[string]int64{"notice_seconds": n, "alert_seconds": a}})
+}
+
+// Only ready, recent views may be attached to receipts/status. Slow storage is
+// detached from the delivery worker and the caller never waits for a cache miss.
+type receiverBacklogView struct {
+	value               *model.ReceiverBacklog
+	captured, attempted time.Time
+	connection          *sessionClient
+	pending             bool
+}
+
+func backlogViewKey(key, session, agent string) string {
+	return key + "\x00" + session + "\x00" + agent
+}
+func (h *Hub) refreshReceiverBacklogLater(key, session, agent string) {
+	if agent == "" {
+		return
+	}
+	now := h.now()
+	k := backlogViewKey(key, session, agent)
+	h.mu.Lock()
+	if h.receiverBacklogViews == nil {
+		h.receiverBacklogViews = make(map[string]*receiverBacklogView)
+	}
+	if h.receiverBacklogWorkers == nil {
+		h.receiverBacklogWorkers = make(chan struct{}, 8)
+	}
+	view := h.receiverBacklogViews[k]
+	if view != nil && (view.pending || (!view.attempted.IsZero() && now.Sub(view.attempted) >= 0 && now.Sub(view.attempted) < time.Second)) {
+		h.mu.Unlock()
+		return
+	}
+	if view == nil {
+		if len(h.receiverBacklogViews) >= 4096 {
+			for id, v := range h.receiverBacklogViews {
+				if !v.pending && now.Sub(v.attempted) > time.Minute {
+					delete(h.receiverBacklogViews, id)
+				}
+			}
+			if len(h.receiverBacklogViews) >= 4096 {
+				h.mu.Unlock()
+				return
+			}
+		}
+		view = &receiverBacklogView{}
+		h.receiverBacklogViews[k] = view
+	}
+	workers := h.receiverBacklogWorkers
+	select {
+	case workers <- struct{}{}:
+	default:
+		h.mu.Unlock()
+		return
+	}
+	view.pending = true
+	view.attempted = now
+	conn := h.sessionClients[key][session]
+	h.mu.Unlock()
+	run := func() {
+		defer func() { <-workers }()
+		ctx, cancel := context.WithTimeout(h.backgroundContext(), 50*time.Millisecond)
+		defer cancel()
+		captured := h.now()
+		b := h.receiverBacklogForTarget(ctx, key, session, agent)
+		h.mu.Lock()
+		defer h.mu.Unlock()
+		if h.receiverBacklogViews[k] != view {
+			return
+		}
+		view.pending = false
+		if ctx.Err() != nil || h.sessionClients[key][session] != conn {
+			return
+		}
+		view.value = &b
+		view.captured = captured
+		view.connection = conn
+	}
+	if !h.backgroundWork("owned", run) {
+		<-workers
+		h.mu.Lock()
+		view.pending = false
+		h.mu.Unlock()
+	}
+}
+func (h *Hub) readyReceiverBacklog(key, session, agent string) (model.ReceiverBacklog, bool) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	v := h.receiverBacklogViews[backlogViewKey(key, session, agent)]
+	now := h.now()
+	if v == nil || v.value == nil || h.sessionClients[key][session] != v.connection || now.Sub(v.captured) < 0 || now.Sub(v.captured) >= 5*time.Second {
+		return model.ReceiverBacklog{}, false
+	}
+	b := *v.value
+	if b.HubQueued == nil && b.ReceiverLocalPending == nil {
+		return model.ReceiverBacklog{}, false
+	}
+	if !b.Stale && b.AsOf != nil {
+		at, e := time.Parse(time.RFC3339Nano, *b.AsOf)
+		if e != nil || now.Sub(at) < 0 || now.Sub(at) >= receiverBacklogFreshness {
+			return model.ReceiverBacklog{}, false
+		}
+	}
+	if b.OldestPendingAgeSeconds != nil && ((b.HubQueued != nil && *b.HubQueued > 0) || (b.ReceiverLocalPending != nil && *b.ReceiverLocalPending > 0)) {
+		age := *b.OldestPendingAgeSeconds + int64(now.Sub(v.captured)/time.Second)
+		b.OldestPendingAgeSeconds = &age
+	}
+	return b, true
 }

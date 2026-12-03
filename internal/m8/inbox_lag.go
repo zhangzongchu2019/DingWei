@@ -272,16 +272,15 @@ func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id 
 	if !includeBacklog {
 		return map[string]any{"ok": true, "status": "ok", "delivery_id": id, "source_message_id": delivery.SourceMessageID, "phase": phase, "inbox_lag": aggregate}
 	}
-	b := model.ReceiverBacklog{Stale: true}
-	// New telemetry requires immutable enqueue-time identities, not reuse of a
-	// historical sender/target name after a different Agent occupies it.
-	rootScope := false
-	if repo, ok := h.Repo.(subAgentRepository); ok {
-		route, err := repo.SessionDeliverySubRoute(ctx, id)
-		rootScope = err == nil && (route == nil || route.To == nil)
+	result := map[string]any{"ok": true, "status": "ok", "delivery_id": id, "source_message_id": delivery.SourceMessageID, "phase": phase, "inbox_lag": aggregate}
+	// Authorization above is the original status query's check. Backlog only
+	// reads a ready scalar cache; it must never add an I/O wait to this path.
+	if !strings.Contains(delivery.SourceType, "/subagent/") && delivery.SourceAgentID == source.ID && delivery.TargetAgentID == target.ID {
+		if b, ok := h.readyReceiverBacklog(delivery.KeyID, delivery.SessionName, target.ID); ok {
+			result["receiver_backlog"] = b
+			result["receiver_backlog_level"] = backlogLevel(b)
+		}
+		h.refreshReceiverBacklogLater(delivery.KeyID, delivery.SessionName, target.ID)
 	}
-	if rootScope && delivery.SourceAgentID == source.ID && delivery.TargetAgentID == target.ID {
-		b = h.receiverBacklogForTarget(ctx, delivery.KeyID, delivery.SessionName, target.ID)
-	}
-	return map[string]any{"ok": true, "status": "ok", "delivery_id": id, "source_message_id": delivery.SourceMessageID, "phase": phase, "inbox_lag": aggregate, "receiver_backlog": b, "receiver_backlog_level": backlogLevel(b)}
+	return result
 }
