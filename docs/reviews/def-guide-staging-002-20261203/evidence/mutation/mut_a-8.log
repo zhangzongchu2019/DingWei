@@ -1,0 +1,12 @@
+[driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=bb2cdea6ebb7409da67d64ac9334b333)
+[delivery] done id=dw-business-1 source=fixture (turn=bb2cdea6ebb7409da67d64ac9334b333)
+[driver-adapter] deliver id=dw-business-2 -> done (turn=cc25cc3d7fe64f65af0739013baee17e)
+[delivery] done id=dw-business-2 source=fixture (turn=cc25cc3d7fe64f65af0739013baee17e)
+[delivery][ALERT] CLI recovery required; FIFO dispatch quarantined: AttributeError: 'FakeProc' object has no attribute 'kill'
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.837s
+
+OK

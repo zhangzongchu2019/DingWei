@@ -1,0 +1,12 @@
+{
+  "pid": 2888921,
+  "pgid": 2888921,
+  "command": [
+    "python3",
+    "/tmp/def-guide-check.py",
+    "fixed",
+    "claude",
+    "20"
+  ],
+  "source": "c73fcac75a8a6a545b0036425b062dbd4c1499ba"
+}

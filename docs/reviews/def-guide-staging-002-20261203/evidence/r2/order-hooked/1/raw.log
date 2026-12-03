@@ -1,0 +1,13 @@
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (independent_guide_fixture.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=b3763a5e32974776be588b27d477cc1d)
+[delivery] done id=dw-business-1 source=fixture (turn=b3763a5e32974776be588b27d477cc1d)
+[driver-adapter] deliver id=dw-business-2 -> done (turn=12257909975a42a280e857807a233424)
+[delivery] done id=dw-business-2 source=fixture (turn=12257909975a42a280e857807a233424)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.570s
+
+OK
+INDEPENDENT_ORDER_TRACE [{"event": "admitted", "id": "dw-business-1", "before_deliver_return": true, "mono": 6939116.643095227}, {"event": "deliver_return", "id": "dw-business-1", "mono": 6939116.774166311}, {"event": "deliver_return", "id": "dw-business-2", "mono": 6939116.971248684}, {"event": "admitted", "id": "dw-business-2", "before_deliver_return": false, "mono": 6939116.973216975}]

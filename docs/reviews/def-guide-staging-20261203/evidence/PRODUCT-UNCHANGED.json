@@ -1,0 +1,13 @@
+{
+  "base": "b8f440c39ef91dd6362839ec9bcbf96afa8fca80",
+  "source": "c73fcac75a8a6a545b0036425b062dbd4c1499ba",
+  "changed": [
+    "openspec/changes/def-guide-staging/design.md",
+    "openspec/changes/def-guide-staging/proposal.md",
+    "openspec/changes/def-guide-staging/specs/guide-staging/spec.md",
+    "openspec/changes/def-guide-staging/tasks.md",
+    "tools/sessionhelper/tests/test_guide_staging.py"
+  ],
+  "product_files_changed": 0,
+  "version_changed": false
+}

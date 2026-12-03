@@ -1,0 +1,10 @@
+{
+  "pid": 2885966,
+  "pgid": 2885966,
+  "command": [
+    "python3",
+    "/tmp/def-guide-diagnose.py",
+    "codex"
+  ],
+  "source": "b8f440c39ef91dd6362839ec9bcbf96afa8fca80"
+}

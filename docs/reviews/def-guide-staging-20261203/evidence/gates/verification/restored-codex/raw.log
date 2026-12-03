@@ -1,0 +1,15 @@
+{"mode": "fixed", "profile": "codex", "repeats": 1, "input_sha256": "6f1562aa9f493b9806254c35da02d2a57ccd9a5b326634054417cff5aea6dacd"}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=817a431d723b43038e1ded1b57fb1103)
+[delivery] done id=dw-business-1 source=fixture (turn=817a431d723b43038e1ded1b57fb1103)
+[driver-adapter] deliver id=dw-business-2 -> accepted (isReplay ack, turn=65fda42171614b02b29a771da36b1824)
+[delivery] done id=dw-business-2 source=fixture (turn=65fda42171614b02b29a771da36b1824)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.356s
+
+OK
+ROUND {"round": 1, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}
+MATRIX [{"round": 1, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}]
