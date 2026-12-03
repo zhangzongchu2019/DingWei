@@ -26,4 +26,6 @@
 
 2026-12-03 coder56solzzc，17919b932的完整构建rc0；PG整包真实红TestNewInitializesEveryHubMap（receiverBacklogViews为nil），补New构造器初始化map与8槽channel，未改断言或懒初始化兼容路径。原日志保留，下一步新SOURCE复跑门。
 
-2026-12-03 coder56solzzc，实施SOURCE 16aeae10d828e9f37fef9d832231f3cedd3311b8；T05/T06/T07证据可git cat-file读取同分支本报告提交的docs/reviews/delivery-backlog-p2a-20261203/REPORT.md、evidence/DELIVERY-SUMMARY.json与SKIPS.md。完整门与双profile、PG三包、strict、两引擎和11类撤修均有原文；独立复核/发布由组长另派，不标记其通过。交件main仍0a67d284（祖先），无新main可合。
+2026-12-03 coder56solzzc，实施SOURCE 16aeae10d828e9f37fef9d832231f3cedd3311b8；T05/T06/T07证据可git cat-file读取6c0c5369280df991a452e2a5c6b265cda118b8b1:docs/reviews/delivery-backlog-p2a-20261203/REPORT.md、evidence/DELIVERY-SUMMARY.json与SKIPS.md。完整门与双profile、PG三包、strict、两引擎和11类撤修均有原文；独立复核/发布由组长另派，不标记其通过。交件main仍0a67d284（祖先），无新main可合。
+
+交件证据不可变坐标：6c0c5369280df991a452e2a5c6b265cda118b8b1:docs/reviews/delivery-backlog-p2a-20261203/evidence/DELIVERY-SUMMARY.json（完整门与撤修）及6c0c5369280df991a452e2a5c6b265cda118b8b1:docs/reviews/delivery-backlog-p2a-20261203/SKIPS.md；输入代码/常驻断言坐标16aeae10d828e9f37fef9d832231f3cedd3311b8。作者新远端检出校验1126/1126，OpenSpec88/0；独立复核尚未进行。
