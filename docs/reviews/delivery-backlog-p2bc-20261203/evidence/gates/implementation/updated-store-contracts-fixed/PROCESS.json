@@ -1,0 +1,15 @@
+{
+  "pid": 3516899,
+  "pgid": 3516899,
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-run",
+    "SessionDelivery|FailureNotice|DeliveryACK|LegacyQueueFull|DeliveryPersistence|DeliveryCustody",
+    "-count=1",
+    "-timeout=15m",
+    "-json"
+  ],
+  "source": "5363d9e3262a24f13dfb58473fd7fc4d1e09fa59"
+}

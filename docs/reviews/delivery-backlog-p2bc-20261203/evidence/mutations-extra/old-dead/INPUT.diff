@@ -1,0 +1,13 @@
+diff --git a/internal/store/sqlite.go b/internal/store/sqlite.go
+index 262a18358..69f8d6c56 100644
+--- a/internal/store/sqlite.go
++++ b/internal/store/sqlite.go
+@@ -2401,7 +2401,7 @@ func (s *SQLite) UpdateSessionDelivery(ctx context.Context, id, state, errText s
+ 		_, err := s.db.ExecContext(ctx, `UPDATE session_delivery SET
+    state=CASE WHEN state='capability_pending' THEN state ELSE 'queued' END,
+    last_error=?,next_attempt_at=?,lease_until=NULL,updated_at=?
+-   WHERE id=? AND state IN ('queued','sent','capability_pending')
++   WHERE id=?
+    AND delivered_at IS NULL AND injected_at IS NULL AND processed_at IS NULL`,
+ 			errText, nextAttemptAt.UTC().Format(time.RFC3339Nano), s.now().UTC().Format(time.RFC3339Nano), id)
+ 		return err

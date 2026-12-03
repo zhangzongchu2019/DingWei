@@ -1,0 +1,15 @@
+{
+  "pid": 3561508,
+  "pgid": 3561508,
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestMentionReplyMirror$",
+    "-count=1",
+    "-timeout=90s",
+    "-json"
+  ],
+  "source": "a5ae9b461f1bf9a09bff48527011e649603ed8ea"
+}

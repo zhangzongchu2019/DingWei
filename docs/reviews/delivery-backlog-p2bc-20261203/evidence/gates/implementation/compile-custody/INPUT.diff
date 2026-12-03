@@ -1,0 +1,68 @@
+diff --git a/internal/m8/fresh_target_delivery.go b/internal/m8/fresh_target_delivery.go
+index 437eb526d..d80b99acf 100644
+--- a/internal/m8/fresh_target_delivery.go
++++ b/internal/m8/fresh_target_delivery.go
+@@ -145,6 +145,8 @@ func (h *Hub) runCapabilityPendingCleanup(ctx context.Context, stop <-chan struc
+ }
+ 
+ func (h *Hub) expireCapabilityPendingDeliveries(ctx context.Context, now time.Time) {
++	defer h.revalidateDeliveryCustody(ctx)
++
+ 	repo := h.freshTargetDeliveryRepo()
+ 	if repo == nil {
+ 		return
+diff --git a/internal/m8/hub.go b/internal/m8/hub.go
+index 9d316e8ed..bb0e6187f 100644
+--- a/internal/m8/hub.go
++++ b/internal/m8/hub.go
+@@ -75,6 +75,9 @@ type ViewPageUnlockRequest struct {
+ }
+ 
+ type Hub struct {
++	deliveryCustodyMu     sync.Mutex
++	deliveryCustodyCursor string
++
+ 	receiverBacklogViews    map[string]*receiverBacklogView // mu; bounded observational cache
+ 	receiverBacklogWorkers  chan struct{}                   // mu; nonblocking admission, max8
+ 	fr1DispatchLanes        stickyLanes
+diff --git a/internal/m8/sub_agent.go b/internal/m8/sub_agent.go
+index 5a6eef84c..b5d6faa3f 100644
+--- a/internal/m8/sub_agent.go
++++ b/internal/m8/sub_agent.go
+@@ -416,6 +416,10 @@ func subAgentPermanent(err error) bool {
+ 
+ // Revalidate persisted routing before every write, including after reconnect.
+ func (h *Hub) subAgentDrainCheck(ctx context.Context, c *sessionClient, d *model.SessionDelivery) error {
++	if err := h.checkDeliveryCustody(ctx, d, c); err != nil {
++		return err
++	}
++
+ 	if err := h.checkOutboundDelivery(ctx, c, d); err != nil {
+ 		return err
+ 	}
+@@ -453,6 +457,10 @@ func (h *Hub) subAgentDrainCheck(ctx context.Context, c *sessionClient, d *model
+ // Serialize a scoped physical write against tree closure and connection replacement.
+ // Ordinary root deliveries keep their existing write path.
+ func (h *Hub) writeSubAgentDelivery(ctx context.Context, c *sessionClient, d *model.SessionDelivery, env model.Envelope) error {
++	if err := h.checkDeliveryCustody(ctx, d, c); err != nil {
++		return err
++	}
++
+ 	if d.FR1OperationID != "" || metaString(env.Meta, "fr1_operation_id") != "" {
+ 		return c.writeAdmitted(ctx, env, func(admitCtx context.Context) error { return h.admitFeishuReply(admitCtx, c, d, env) })
+ 	}
+diff --git a/internal/store/sqlite.go b/internal/store/sqlite.go
+index 15d9e5d25..262a18358 100644
+--- a/internal/store/sqlite.go
++++ b/internal/store/sqlite.go
+@@ -2395,8 +2395,8 @@ func (s *SQLite) UpdateSessionDelivery(ctx context.Context, id, state, errText s
+ 	// An old caller or untyped legacy ACK cannot turn transport pressure into a
+ 	// permanent failure. Do not regress a durable receipt or resurrect a terminal.
+ 	if state == "dead" && model.SessionDeliveryTransientReason(errText) {
+-		if nextAttemptAt.IsZero() {
+-			nextAttemptAt = s.now().UTC().Add(model.SessionDeliveryPressureBackoff)
++		if minimum := s.now().UTC().Add(model.SessionDeliveryPressureBackoff); nextAttemptAt.IsZero() || nextAttemptAt.Before(minimum) {
++			nextAttemptAt = minimum
+ 		}
+ 		_, err := s.db.ExecContext(ctx, `UPDATE session_delivery SET
+    state=CASE WHEN state='capability_pending' THEN state ELSE 'queued' END,

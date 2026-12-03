@@ -1,0 +1,28 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-run",
+    "^TestDeliveryPersistenceTransportAgeDoesNotTerminate$",
+    "-count=1",
+    "-timeout=5m",
+    "-json"
+  ],
+  "phase": "verified-mutations",
+  "label": "ttl",
+  "uid": 1001,
+  "start": "2026-12-03T13:59:39.392841+00:00",
+  "source": "7854288c06e15920a63e7ba3c61404f453324d19",
+  "dirty": true,
+  "input_diff_sha256": "5c4cf12007bc00623f47f80c00b1c871c83f48a20e4736d4f749256a4c4978c7",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2BC isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.jx_bfzuo",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    6.02197265625,
+    4.67578125,
+    4.44287109375
+  ],
+  "status_before": " M internal/m8/delivery_custody.go\n M internal/store/sqlite.go\n"
+}

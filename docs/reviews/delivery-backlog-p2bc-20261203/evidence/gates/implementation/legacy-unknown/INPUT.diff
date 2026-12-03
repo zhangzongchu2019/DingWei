@@ -1,0 +1,179 @@
+diff --git a/internal/m8/delivery_ack_v2_test.go b/internal/m8/delivery_ack_v2_test.go
+index b2aa1e8c7..c974f318d 100644
+--- a/internal/m8/delivery_ack_v2_test.go
++++ b/internal/m8/delivery_ack_v2_test.go
+@@ -415,3 +415,30 @@ func TestDeliveryACKV2ReceiptOnlyNoticeKeepsLegacySemanticsOnDriverConnection(t
+ 		t.Fatalf("notification receipt invented model evidence: %+v", d)
+ 	}
+ }
++
++func TestLegacyNonretryableFailureHoldsUnknownAndIgnoresLateBusy(t *testing.T) {
++	f := newACKV2Fixture(t, false)
++	failed := model.Envelope{ID: "legacy-uncertain", To: "workpulse#enrolled", Meta: map[string]any{"type": "delivery_ack", "delivery_id": "ack-wire", "state": "failed", "reason": "cli_unavailable", "retryable": false}}
++	f.sendEnv(f.conn, failed)
++	waitFor(t, time.Second, "legacy failure retained unknown", func() bool {
++		d := f.record()
++		return d.State == "admission_unknown" && d.LastError == "legacy_admission_unknown"
++	})
++	for _, phase := range []string{"busy", "delivered", "failed"} {
++		late := failed
++		late.ID = "late-" + phase
++		late.Meta = map[string]any{"type": "delivery_ack", "delivery_id": "ack-wire", "state": phase, "reason": "queue_full", "retryable": true}
++		f.sendEnv(f.conn, late)
++	}
++	if got := f.readEnvUntil(f.conn, 150*time.Millisecond, func(e model.Envelope) bool { return metaString(e.Meta, "type") == "delivery" }); got != nil {
++		t.Fatal("DBP_LEGACY_UNKNOWN_WIRE_REPLAY")
++	}
++	if d := f.record(); d.State != "admission_unknown" || d.AckProtocol == 2 || d.ProcessedAt != nil || d.InjectedAt != nil {
++		t.Fatalf("DBP_LEGACY_UNKNOWN_NOT_V2_EVIDENCE: %+v", d)
++	}
++	f.sendEnv(f.conn, model.Envelope{ID: "legacy-late-receipt", To: "workpulse#enrolled", Meta: map[string]any{"type": "delivery_ack", "delivery_id": "ack-wire", "state": "processed"}})
++	waitFor(t, time.Second, "late actual legacy receipt remains transport only", func() bool {
++		d := f.record()
++		return d.State == "legacy_received" && d.ProcessedAt == nil && d.InjectedAt == nil
++	})
++}
+diff --git a/internal/m8/hub.go b/internal/m8/hub.go
+index 3a15799f4..886bd262d 100644
+--- a/internal/m8/hub.go
++++ b/internal/m8/hub.go
+@@ -5051,6 +5051,12 @@ func (h *Hub) handleSessionDeliveryAck(ctx context.Context, c *sessionClient, en
+ 	if metaInt(env.Meta, "ack_protocol") == 2 || state == "queued" || state == "admission_unknown" || d.State == "dead" || d.State == "cancelled" {
+ 		return true
+ 	}
++	// An untyped nonretryable rejection is not proof of "never submitted".
++	// Only a later real terminal receipt can release this conservative hold;
++	// delayed busy/delivered/failed telemetry cannot re-open automatic replay.
++	if d.State == "admission_unknown" && d.LastError == "legacy_admission_unknown" && state != "processed" && state != "injected" {
++		return true
++	}
+ 	// Historical terminal receipts are transport-only and cannot be regressed by
+ 	// a delayed delivered/busy/failed frame from the same legacy helper.
+ 	if d.State == "legacy_received" || d.State == "processed" {
+@@ -5092,13 +5098,23 @@ func (h *Hub) handleSessionDeliveryAck(ctx context.Context, c *sessionClient, en
+ 		h.publishDeliveryUpdateForDelivery(*d, "queued", "helper_received", "", metaString(env.Meta, "reason"))
+ 		h.scheduleSessionDeliveryDrain(c, 15*time.Second)
+ 	} else if state == "failed" {
+-		// Untyped legacy failures cannot prove permanent unreachability. Keep the
+-		// original ID queued with bounded backoff; trusted permanent decisions are
+-		// made by the Hub's delivery-time identity/authorization guards.
++		// Untyped legacy failure cannot prove a permanent target failure, nor
++		// prove a failed native write was never submitted. Retry only explicit
++		// retryable/pre-save pressure; otherwise hold without native replay.
+ 		reason := metaString(env.Meta, "reason")
+ 		if reason == "queue_full" && (d.DeliveredAt != nil || d.InjectedAt != nil) {
+ 			return true
+ 		}
++		if reason != "queue_full" && !metaBool(env.Meta, "retryable") {
++			if err := h.Repo.UpdateSessionDelivery(ctx, id, "admission_unknown", "legacy_admission_unknown", h.now()); err != nil {
++				return true
++			}
++			held, err := h.Repo.GetSessionDelivery(ctx, id)
++			if err == nil && held != nil && held.State == "admission_unknown" && held.LastError == "legacy_admission_unknown" {
++				h.publishDeliveryUpdateForDelivery(*held, "admission_unknown", "hub_received", "", "legacy_admission_unknown")
++			}
++			return true
++		}
+ 		now := time.Now().UTC()
+ 		base, maxDelay, maxFailed := h.deliveryFailedRetryParams()
+ 		_, _, next, err := h.Repo.FailSessionDeliveryRetryable(ctx, id, reason, now, base, maxDelay, maxFailed)
+diff --git a/internal/m8/view_mention_reply_test.go b/internal/m8/view_mention_reply_test.go
+index 7d1129c77..3fd9b4731 100644
+--- a/internal/m8/view_mention_reply_test.go
++++ b/internal/m8/view_mention_reply_test.go
+@@ -222,7 +222,7 @@ func TestMentionReplyMirror(t *testing.T) {
+ 		}
+ 		waitFor(t, time.Second, "untyped helper failure retains original", func() bool {
+ 			d, _ := e.hub.Repo.GetSessionDelivery(ctx, dlv)
+-			return d != nil && d.State == "queued" && d.LastError == "cli_unavailable"
++			return d != nil && d.State == "admission_unknown" && d.LastError == "legacy_admission_unknown"
+ 		})
+ 		if len(e.aReplies(t)) != before {
+ 			t.Fatal("DBP_LEGACY_TRANSIENT_MUST_NOT_MIRROR_PERMANENT_FAILURE")
+diff --git a/internal/store/delivery_persistence_test.go b/internal/store/delivery_persistence_test.go
+index 204969c78..1709e1d97 100644
+--- a/internal/store/delivery_persistence_test.go
++++ b/internal/store/delivery_persistence_test.go
+@@ -262,3 +262,35 @@ func TestDeliveryPersistenceReopenKeepsOriginalAndOwnedFacts(t *testing.T) {
+ 		t.Fatalf("DBP_REOPEN_OWNED_NOT_CLAIMABLE: %+v %v", d, err)
+ 	}
+ }
++
++func TestDeliveryPersistenceLegacyNonretryableUnknownCannotReplay(t *testing.T) {
++	db, ctx, id := newFailedCapDB(t)
++	now := time.Now().UTC()
++	if err := db.UpdateSessionDelivery(ctx, id, "admission_unknown", "legacy_admission_unknown", now); err != nil {
++		t.Fatal(err)
++	}
++	for _, state := range []string{"hold", "retry", "busy", "disconnect"} {
++		switch state {
++		case "retry":
++			if _, _, _, err := db.FailSessionDeliveryRetryable(ctx, id, "cli_unavailable", now, time.Second, time.Minute, 30); err != nil {
++				t.Fatal(err)
++			}
++		case "busy":
++			if err := db.UpdateSessionDeliveryBusy(ctx, id, "late_busy", now); err != nil {
++				t.Fatal(err)
++			}
++		case "disconnect":
++			if _, err := db.ReleaseSessionDeliveryLeases(ctx, "owner", "home", "disconnect", now); err != nil {
++				t.Fatal(err)
++			}
++		}
++		got, err := db.GetSessionDelivery(ctx, id)
++		if err != nil || got == nil || got.State != "admission_unknown" || got.LastError != "legacy_admission_unknown" {
++			t.Fatalf("DBP_LEGACY_UNKNOWN_NO_AUTOREPLAY %s: %+v %v", state, got, err)
++		}
++		if claimed, err := db.ClaimSessionDelivery(ctx, got.KeyID, got.SessionName, now.Add(365*24*time.Hour)); err != nil || claimed != nil {
++			t.Fatalf("DBP_LEGACY_UNKNOWN_NOT_CLAIMABLE %s: %+v %v", state, claimed, err)
++		}
++	}
++
++}
+diff --git a/internal/store/sqlite.go b/internal/store/sqlite.go
+index 262a18358..cdb8c69a9 100644
+--- a/internal/store/sqlite.go
++++ b/internal/store/sqlite.go
+@@ -2392,6 +2392,11 @@ func (s *SQLite) ClaimSessionDelivery(ctx context.Context, keyID, sessionName st
+ }
+ 
+ func (s *SQLite) UpdateSessionDelivery(ctx context.Context, id, state, errText string, nextAttemptAt time.Time) error {
++
++	if state == "admission_unknown" && errText == "legacy_admission_unknown" {
++		_, err := s.db.ExecContext(ctx, `UPDATE session_delivery SET state='admission_unknown',last_error='legacy_admission_unknown',lease_until=NULL,updated_at=? WHERE id=? AND COALESCE(ack_protocol,0)<>2 AND state IN ('queued','sent','delivered') AND injected_at IS NULL AND processed_at IS NULL`, s.now().UTC().Format(time.RFC3339Nano), id)
++		return err
++	}
+ 	// An old caller or untyped legacy ACK cannot turn transport pressure into a
+ 	// permanent failure. Do not regress a durable receipt or resurrect a terminal.
+ 	if state == "dead" && model.SessionDeliveryTransientReason(errText) {
+@@ -2458,7 +2463,7 @@ func (s *SQLite) FailSessionDeliveryRetryable(ctx context.Context, id, reason st
+ 	}
+ 	defer tx.Rollback()
+ 	var failed int
+-	err = tx.QueryRowContext(ctx, `SELECT failed_count FROM session_delivery WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received') AND (COALESCE(ack_protocol,0)<>2 OR (state IN ('queued','sent') AND delivered_at IS NULL AND injected_at IS NULL))`, id).Scan(&failed)
++	err = tx.QueryRowContext(ctx, `SELECT failed_count FROM session_delivery WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received','admission_unknown') AND (COALESCE(ack_protocol,0)<>2 OR (state IN ('queued','sent') AND delivered_at IS NULL AND injected_at IS NULL))`, id).Scan(&failed)
+ 	if err == sql.ErrNoRows {
+ 		return false, 0, time.Time{}, nil // 已终态：不动
+ 	}
+@@ -2498,7 +2503,7 @@ func (s *SQLite) UpdateSessionDeliveryBusy(ctx context.Context, id, errText stri
+ 	_, err := s.db.ExecContext(ctx, `UPDATE session_delivery
+ 		SET state='queued',last_error=?,next_attempt_at=?,lease_until=NULL,updated_at=?,
+ 		    attempts=CASE WHEN attempts>0 THEN attempts-1 ELSE attempts END
+-		WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received')`,
++		WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received','admission_unknown')`,
+ 		errText, nextAttemptAt.UTC().Format(time.RFC3339Nano), now, id)
+ 	return err
+ }
+diff --git a/openspec/changes/delivery-backlog-p2bc/specs/delivery-persistence/spec.md b/openspec/changes/delivery-backlog-p2bc/specs/delivery-persistence/spec.md
+index 7fb982386..2575d5031 100644
+--- a/openspec/changes/delivery-backlog-p2bc/specs/delivery-persistence/spec.md
++++ b/openspec/changes/delivery-backlog-p2bc/specs/delivery-persistence/spec.md
+@@ -10,7 +10,7 @@ Hub MUST 对尚未确认helper持久收件的已受理投递保留原delivery_id
+ - **THEN** 仍能按原ID传输，未产生时间到期失败通知，原dead行不变
+ 
+ ### Requirement: DBP-002 ACK证据不能倒退
+-Hub/helper MUST 保留原ACK协议、代际与turn证据；已持久received、injected或model-admission-unknown不得因持久排队而自动回到模型提交。未保存前queue_full可背压重排，但迟到拒收不得覆盖收件或入场证据。
++Hub/helper MUST 保留原ACK协议、代际与turn证据；已持久received、injected或model-admission-unknown不得因持久排队而自动回到模型提交。旧协议不可重试且无法证明未提交的失败SHALL原ID保留未知、不自动重投；晚到busy不得解除未知。未保存前queue_full可背压重排，但迟到拒收不得覆盖收件或入场证据。
+ 
+ #### Scenario: DBP-S002 迟到队列满
+ - **WHEN** 目标已持久收件或入场后到达旧queue_full ACK

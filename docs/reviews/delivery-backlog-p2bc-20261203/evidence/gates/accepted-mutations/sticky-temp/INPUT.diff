@@ -1,0 +1,22 @@
+diff --git a/internal/m8/feishu_sticky.go b/internal/m8/feishu_sticky.go
+index 4f3e4c8f6..62e1a222f 100644
+--- a/internal/m8/feishu_sticky.go
++++ b/internal/m8/feishu_sticky.go
+@@ -528,7 +528,7 @@ func (h *Hub) stickyDeliveryCheck(ctx context.Context, c *sessionClient, env mod
+ 		return errOutboundDenied
+ 	}
+ 	if err != nil {
+-		return err
++		return errOutboundDenied
+ 	}
+ 	if a == nil {
+ 		return errors.New("sticky target lookup incomplete")
+@@ -541,7 +541,7 @@ func (h *Hub) stickyDeliveryCheck(ctx context.Context, c *sessionClient, env mod
+ 		return errOutboundDenied
+ 	}
+ 	if err != nil {
+-		return err
++		return errOutboundDenied
+ 	}
+ 	if u == nil {
+ 		return errors.New("sticky owner lookup incomplete")

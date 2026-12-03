@@ -1,0 +1,15 @@
+{
+  "pid": 3537726,
+  "pgid": 3537726,
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-run",
+    "^TestDeliveryPersistenceOldDeadOnlyInventoryNoResurrection$",
+    "-count=1",
+    "-timeout=5m",
+    "-json"
+  ],
+  "source": "a5ae9b461f1bf9a09bff48527011e649603ed8ea"
+}

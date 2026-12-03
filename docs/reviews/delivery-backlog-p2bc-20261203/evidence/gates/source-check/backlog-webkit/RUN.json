@@ -1,0 +1,31 @@
+{
+  "command": [
+    "node",
+    "view-service/console-receiver-backlog-regression.js",
+    "--webkit"
+  ],
+  "phase": "source-check",
+  "label": "backlog-webkit",
+  "uid": 1001,
+  "start": "2026-12-03T13:28:37.366034+00:00",
+  "source": "31116661baa0c0ca31a4d0788cefdd4174d1a3ae",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2BC isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl._g2ll43x",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    4.40185546875,
+    3.89892578125,
+    4.771484375
+  ],
+  "status_before": "",
+  "loadavg_end": [
+    4.5302734375,
+    3.93408203125,
+    4.7783203125
+  ],
+  "status_after": "",
+  "rc": 0,
+  "end": "2026-12-03T13:28:42.370966+00:00"
+}

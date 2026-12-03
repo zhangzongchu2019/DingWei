@@ -1,0 +1,3 @@
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         1.3T  1.2T   66G  95% /
+overlay         1.3T  1.2T   66G  95% /

@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict"
+  ],
+  "phase": "accepted",
+  "label": "strict",
+  "uid": 1001,
+  "start": "2026-12-03T13:33:26.039665+00:00",
+  "source": "a5ae9b461f1bf9a09bff48527011e649603ed8ea",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2BC isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.ynh53eei",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    5.8505859375,
+    4.4755859375,
+    4.73486328125
+  ],
+  "status_before": ""
+}

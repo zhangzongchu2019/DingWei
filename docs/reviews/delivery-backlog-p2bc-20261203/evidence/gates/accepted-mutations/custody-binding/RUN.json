@@ -1,0 +1,36 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestDeliveryCustodyNeverRetargetsImmutableName$",
+    "-count=1",
+    "-timeout=5m",
+    "-json"
+  ],
+  "phase": "accepted-mutations",
+  "label": "custody-binding",
+  "uid": 1001,
+  "start": "2026-12-03T13:32:52.218347+00:00",
+  "source": "a5ae9b461f1bf9a09bff48527011e649603ed8ea",
+  "dirty": true,
+  "input_diff_sha256": "5c0f0c88ff0bb3fc82cb7739e00c065ebb6cfef29ea62788a4072e73322d1605",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2BC isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.ds0jslpl",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    5.14013671875,
+    4.1943359375,
+    4.65673828125
+  ],
+  "status_before": " M internal/m8/delivery_custody.go\n",
+  "loadavg_end": [
+    5.728515625,
+    4.40576171875,
+    4.71484375
+  ],
+  "status_after": " M internal/m8/delivery_custody.go\n",
+  "rc": 1,
+  "end": "2026-12-03T13:33:15.079154+00:00"
+}

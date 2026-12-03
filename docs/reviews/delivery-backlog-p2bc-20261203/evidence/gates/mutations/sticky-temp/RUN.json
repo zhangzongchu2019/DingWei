@@ -1,0 +1,36 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestDeliveryCustodyStickyStorageFailureDefersWithoutRelaxingAuthorization$",
+    "-count=1",
+    "-timeout=5m",
+    "-json"
+  ],
+  "phase": "mutations",
+  "label": "sticky-temp",
+  "uid": 1001,
+  "start": "2026-12-03T13:26:19.346405+00:00",
+  "source": "31116661baa0c0ca31a4d0788cefdd4174d1a3ae",
+  "dirty": true,
+  "input_diff_sha256": "282767454bec1659bab97429afbf71f80f34813d640fffc28f63bdbe11bd865f",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2BC isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.1n0ib0wv",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    5.00244140625,
+    3.6162109375,
+    4.83544921875
+  ],
+  "status_before": " M internal/m8/feishu_sticky.go\n",
+  "loadavg_end": [
+    5.275390625,
+    3.79296875,
+    4.861328125
+  ],
+  "status_after": " M internal/m8/feishu_sticky.go\n",
+  "rc": 1,
+  "end": "2026-12-03T13:26:41.454291+00:00"
+}

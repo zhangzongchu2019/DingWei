@@ -1,0 +1,18 @@
+{
+  "gate_source": "a5ae9b461f1bf9a09bff48527011e649603ed8ea",
+  "final_test_source": "339837f3ca9c90dc9a0b4950caf145a5fdb36ead",
+  "actual_changed_paths": [
+    "internal/m8/view_mention_reply_test.go",
+    "openspec/changes/delivery-backlog-p2bc/tasks.md"
+  ],
+  "product_code_byte_identical": true,
+  "cmd_workpulse_and_store_library_and_test_inputs_byte_identical": true,
+  "helper_profiles_and_canonical_python_shell_inventory_byte_identical": true,
+  "canonical_go_selection_file": "scripts/test-desktop-hub-roundtrip.sh",
+  "canonical_go_selection_source": "#!/bin/sh\n# Isolated cross-runtime gate: real localhost Hub/enrollment, temporary DB/HOME, no AI.\n# Integration clients allocate IPC sockets under fixed /tmp; Go-provided paths are\n# byte-checked, so caller TMPDIR cannot push those AF_UNIX endpoints over sun_path's limit.\nset -eu\ntask_root=\"$(CDPATH= cd -- \"$(dirname \"$0\")/..\" && pwd)\"\ncd \"$task_root\"\ntask_python=\"${DW_DESKTOP_INTEGRATION_PYTHON:-$(command -v python3)}\"\ntask_python=\"$(\"$task_python\" -c 'import sys;print(sys.executable)')\"\n\"$task_python\" -c 'import websockets, pexpect; import sys; assert sys.version_info >= (3,11)'\nDW_DESKTOP_INTEGRATION_PYTHON=\"$task_python\" go test -p 1 ./internal/m8 \\\n  -run '^(TestHostedBodySendAcrossRealHub|TestDesktopMCPRoundTripAcrossRealHub|TestDeviceClaimAcrossActualClientAndHub|TestDeviceClaimAcrossActualClientAndPostgres|TestProjectContextAcrossRealHTTPHelperIPCMCP|TestBlockerAcrossRealHTTPHelperIPCMCP)$' -count=1 -timeout=180s -v\n",
+  "mutation_tests_unchanged": true,
+  "all_browser_fixtures_and_renderer_inputs_byte_identical": true,
+  "original_combined_pg_command_rc": 1,
+  "m8_entire_package_rerun_required": true,
+  "claim": "No conversion of rc1 to rc0. Reuse only separately passed unchanged package/canonical/browser results; final m8 package must independently return rc0."
+}

@@ -1,0 +1,33 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "./internal/store",
+    "-run",
+    "^TestDeliveryCustody",
+    "-count=1",
+    "-v"
+  ],
+  "phase": "implementation",
+  "label": "custody-matrix",
+  "uid": 1001,
+  "start": "2026-12-03T13:09:29.246447+00:00",
+  "source": "5363d9e3262a24f13dfb58473fd7fc4d1e09fa59",
+  "dirty": true,
+  "input_diff_sha256": "49bd34cccec32cba0755fd78f8bc94a39d4e9a49d37697d14e05546e0834b0ea",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.a446gsu2",
+  "untracked_hashes": {
+    "internal/m8/delivery_custody.go": "c3d2631aeb7018f1612d9451f78fc1cc2e72fc30a9fb5041056691fbef16b610",
+    "internal/m8/delivery_custody_test.go": "1ac9de35d0fbd7e1fb9e2629d0e84870e8795e885f86ee1e1b883a77a091c6f6",
+    "internal/store/delivery_custody.go": "8e7bc654adec3ab58ef22c709a1ea2a3aae9a5a8043895bf95dc222480572307",
+    "internal/store/delivery_custody_test.go": "daa98d3700bdbb0699e869c0c1cb7abc8971dcd2b0cafed5c9056a840a3e27c2"
+  },
+  "loadavg_start": [
+    1.55126953125,
+    2.5595703125,
+    8.3984375
+  ],
+  "status_before": " M internal/m8/fresh_target_delivery.go\n M internal/m8/hub.go\n M internal/m8/sub_agent.go\n M internal/store/sqlite.go\n?? internal/m8/delivery_custody.go\n?? internal/m8/delivery_custody_test.go\n?? internal/store/delivery_custody.go\n?? internal/store/delivery_custody_test.go\n"
+}

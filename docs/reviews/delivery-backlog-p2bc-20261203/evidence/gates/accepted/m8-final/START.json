@@ -1,0 +1,26 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-count=1",
+    "-timeout=45m",
+    "-json"
+  ],
+  "phase": "accepted",
+  "label": "m8-final",
+  "uid": 1001,
+  "start": "2026-12-03T13:45:17.394968+00:00",
+  "source": "339837f3ca9c90dc9a0b4950caf145a5fdb36ead",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2BC isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.sjuq3svw",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    3.05517578125,
+    3.78857421875,
+    4.47509765625
+  ],
+  "status_before": ""
+}

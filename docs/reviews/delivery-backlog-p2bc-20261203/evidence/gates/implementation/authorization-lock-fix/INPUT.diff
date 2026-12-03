@@ -1,0 +1,45 @@
+diff --git a/internal/m8/hub.go b/internal/m8/hub.go
+index 7609d6d60..3a15799f4 100644
+--- a/internal/m8/hub.go
++++ b/internal/m8/hub.go
+@@ -4743,12 +4743,12 @@ func (h *Hub) routeToSession(ctx context.Context, keyID, sessionName string, env
+ 		log.Printf("session route decision=%s key_id=%s session=%s client_present=%t conn_seq=%d delivery_id=%s source_message_id=%s",
+ 			decision, keyID, sessionName, c != nil, connSeq, deliveryID, env.ID)
+ 		if c != nil {
+-			// PM assist dispatch is invoked inside withSpecAgent's current-owner
+-			// authorization transaction. Revalidation in the drain must not be
+-			// re-entered synchronously from that callback (the in-memory test store
+-			// serializes the authorization lock); the durable queue is safe to wake
+-			// just after the dispatch transaction returns.
+-			if specReviewEnvelopeType(env) == "console_spec_pm_assist_request" || coordinateReviewEnvelope(env) {
++			// Locked business authorization callbacks already carry the exact
++			// immutable target. Wake the durable drain after that callback,
++			// so current identity revalidation never recursively acquires its
++			// lock. The background drain rechecks from scratch; no auth bypass.
++			lockedTarget, _ := ctx.Value(durableTargetIdentityContextKey{}).(string)
++			if lockedTarget != "" || specReviewEnvelopeType(env) == "console_spec_pm_assist_request" || coordinateReviewEnvelope(env) {
+ 				h.scheduleSessionDeliveryDrain(c, 10*time.Millisecond)
+ 			} else {
+ 				h.drainSessionDeliveries(ctx, c)
+diff --git a/openspec/changes/delivery-backlog-p2bc/design.md b/openspec/changes/delivery-backlog-p2bc/design.md
+index 22f9b2df4..37481b4db 100644
+--- a/openspec/changes/delivery-backlog-p2bc/design.md
++++ b/openspec/changes/delivery-backlog-p2bc/design.md
+@@ -31,3 +31,7 @@
+ DBP-004 新增可选 repository 的元数据 keyset 扫描与终态事务：独立维护每页100件、每轮5秒，不读取正文。真实身份缺失、原目标绑定变化、确证撤权可终止；身份库临时错误、空结果不作证据。事务再次核对原身份与未收件阶段，真实 queued ACK 已先到则不覆盖。缺少历史不可变目标ID的旧行不猜新身份。通知失败整体回滚。实际物理发送也核当前身份授权。
+ 
+ sticky 的投递前守卫保留既有拒绝逻辑，同时把存储异常与确证撤权分离：临时错误只延后原件，不写 r14_target_unavailable；接单前 bool 包装仍不放行未知授权。业务规格/协调任务自身有效期与授权合同不变，不能宣称本单删除了业务期限。
++
++## 整包发现及修正：复核重入身份锁
++
++31116661 的第一次 m8 整包停于既有 TestR8HTTPRealReliableReviewAndHumanOnlyFinalize；仅对本席该测试进程发 SIGQUIT 取栈，原始日志保留，不能算通过。原因是 sendSpecAgentRequest 在 WithOwnedAgentAuthorization 持锁回调内同步 drain，新增 GetAgent 再入相同 MemStore 锁。沿用现有 PM/coordinate 的延后唤醒方式，凡带 Hub 内部 durableTargetIdentityContextKey 的业务派发统一延后10ms唤醒；背景 drain 从头重核当前身份，绝不跳过鉴权、放宽校验或把线上 metadata 当锁凭据。不为普通查单/积压增加等待，也不改变 ACK 协议。后续以新 SOURCE 重跑目标格与整包。
+diff --git a/openspec/changes/delivery-backlog-p2bc/tasks.md b/openspec/changes/delivery-backlog-p2bc/tasks.md
+index 75416fbc2..72e3f8243 100644
+--- a/openspec/changes/delivery-backlog-p2bc/tasks.md
++++ b/openspec/changes/delivery-backlog-p2bc/tasks.md
+@@ -16,3 +16,5 @@
+ 2026-12-03 coder56solzzc（002独立复核已交FAIL后返回）：T03核心已写，三类时间/次数终止和全局sweep不再作废原件，queue_full事务背压/原代际/重复不续期，旧dead不动；新增核心6项含V2三态矩阵专项绿。阻塞：无权限阻塞。T02/T04仍未全勾；待补真实重启、当前授权临时故障/永久判定与旧合同回归更新，然后定SOURCE跑整门，当前非候选交件。P2a冻结不动。
+ 
+ 2026-12-03 coder56solzzc，基5363d9e3：T04新增独立元数据维护与原身份CAS/通知事务，四项初测绿；重启真实SQLite专项绿（原ID、35次失败计数、原ACK代际、unknown不重放、旧dead不复活）。旧store合同按新业主要求更新，全集专项绿；Hub生命周期、真实WS超过旧cap续投/恢复和queue_full专项绿。原始失败及纠正过程保留。阻塞：无。下一步临时身份读取测试与整包门、撤修，不勾最终交件。
++
++2026-12-03 coder56solzzc：31116661 整包发现 R8 同步 drain 再入身份锁，取本席测试 SIGQUIT 栈后保留失败；修正为沿用既有延后唤醒、不绕过鉴权。下一步目标格与新SOURCE整包重跑，旧整门不报绿。

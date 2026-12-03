@@ -1,0 +1,18 @@
+[
+  {
+    "label": "owned-no-replay",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryPersistenceNeverReplaysV2OwnedOrUnknown$",
+    "assertion": "DBP_",
+    "source": "a5ae9b461f1bf9a09bff48527011e649603ed8ea"
+  },
+  {
+    "label": "old-dead",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryPersistenceOldDeadOnlyInventoryNoResurrection$",
+    "assertion": "DBP_",
+    "source": "a5ae9b461f1bf9a09bff48527011e649603ed8ea"
+  }
+]

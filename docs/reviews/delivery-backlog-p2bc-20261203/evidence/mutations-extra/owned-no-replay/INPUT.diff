@@ -1,0 +1,13 @@
+diff --git a/internal/store/sqlite.go b/internal/store/sqlite.go
+index 262a18358..094056a1f 100644
+--- a/internal/store/sqlite.go
++++ b/internal/store/sqlite.go
+@@ -2458,7 +2458,7 @@ func (s *SQLite) FailSessionDeliveryRetryable(ctx context.Context, id, reason st
+ 	}
+ 	defer tx.Rollback()
+ 	var failed int
+-	err = tx.QueryRowContext(ctx, `SELECT failed_count FROM session_delivery WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received') AND (COALESCE(ack_protocol,0)<>2 OR (state IN ('queued','sent') AND delivered_at IS NULL AND injected_at IS NULL))`, id).Scan(&failed)
++	err = tx.QueryRowContext(ctx, `SELECT failed_count FROM session_delivery WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received')`, id).Scan(&failed)
+ 	if err == sql.ErrNoRows {
+ 		return false, 0, time.Time{}, nil // 已终态：不动
+ 	}

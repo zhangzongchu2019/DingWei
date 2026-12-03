@@ -1,0 +1,334 @@
+diff --git a/internal/m8/delivery_ack_v2.go b/internal/m8/delivery_ack_v2.go
+index 5af2ac88e..3de68b047 100644
+--- a/internal/m8/delivery_ack_v2.go
++++ b/internal/m8/delivery_ack_v2.go
+@@ -81,6 +81,13 @@ func (h *Hub) handleDeliveryACKV2(ctx context.Context, c *sessionClient, env mod
+ 	// Re-emitting the current maximum stage supports replay after Hub restart;
+ 	// a late queued ACK must not publish a regression from injected/processed.
+ 	switch result.State {
++
++	case "queued":
++		// A proven pre-persistence rejection is pressure, not a terminal. Keep the
++		// durable retry deadline and do not acknowledge original target receipt.
++		h.publishDeliveryUpdateForDelivery(*result, "queued", "hub_received", "", result.LastError)
++		h.scheduleSessionDeliveryDrain(c, result.NextAttemptAt.Sub(h.now()))
++		return true
+ 	case "delivered":
+ 		h.publishDeliveryUpdateForDelivery(*result, "delivered", "helper_queued", "", "")
+ 	case "injected":
+diff --git a/internal/m8/hub.go b/internal/m8/hub.go
+index 9a6eb6c79..9d316e8ed 100644
+--- a/internal/m8/hub.go
++++ b/internal/m8/hub.go
+@@ -5089,31 +5089,25 @@ func (h *Hub) handleSessionDeliveryAck(ctx context.Context, c *sessionClient, en
+ 		h.publishDeliveryUpdateForDelivery(*d, "queued", "helper_received", "", metaString(env.Meta, "reason"))
+ 		h.scheduleSessionDeliveryDrain(c, 15*time.Second)
+ 	} else if state == "failed" {
+-		retryable := metaBool(env.Meta, "retryable")
+-		if retryable {
+-			// 可重试的失败：指数退避（2 秒起翻倍、封顶 300 秒），连续 30 次转 dead 并通知发送方（组长取甲；原为恒 2 秒、无上限）。
+-			reason := metaString(env.Meta, "reason")
+-			now := time.Now().UTC()
+-			base, maxDelay, maxFailed := h.deliveryFailedRetryParams()
+-			dead, failed, next, err := h.Repo.FailSessionDeliveryRetryable(ctx, id, reason, now, base, maxDelay, maxFailed)
+-			if err != nil {
+-				log.Printf("session delivery failed-retry record error delivery_id=%s err=%v", id, err)
+-				return true
+-			}
+-			if dead {
+-				log.Printf("session delivery dead reason=retry_exhausted delivery_id=%s failed=%d last_reason=%s", id, failed, reason)
+-				h.publishDeliveryUpdateForDelivery(*d, "dead", "helper_received", "failed", reason)
+-				h.notifyDeliveryRetryExhausted(ctx, *d, failed, reason)
+-				h.backgroundWork("owned", func() { h.drainSessionDeliveries(context.Background(), c) })
+-			} else {
+-				h.publishDeliveryUpdateForDelivery(*d, "queued", "helper_received", "", reason)
+-				h.scheduleSessionDeliveryDrain(c, next.Sub(now))
+-			}
+-		} else {
+-			_ = h.Repo.UpdateSessionDelivery(ctx, id, "dead", metaString(env.Meta, "reason"), time.Now().UTC())
+-			h.publishDeliveryUpdateForDelivery(*d, "dead", "helper_received", "failed", metaString(env.Meta, "reason"))
+-			h.backgroundWork("owned", func() { h.drainSessionDeliveries(context.Background(), c) })
++		// Untyped legacy failures cannot prove permanent unreachability. Keep the
++		// original ID queued with bounded backoff; trusted permanent decisions are
++		// made by the Hub's delivery-time identity/authorization guards.
++		reason := metaString(env.Meta, "reason")
++		if reason == "queue_full" && (d.DeliveredAt != nil || d.InjectedAt != nil) {
++			return true
++		}
++		now := time.Now().UTC()
++		base, maxDelay, maxFailed := h.deliveryFailedRetryParams()
++		_, _, next, err := h.Repo.FailSessionDeliveryRetryable(ctx, id, reason, now, base, maxDelay, maxFailed)
++		if err != nil {
++			log.Printf("session delivery failed-retry record error delivery_id=%s err=%v", id, err)
++			return true
++		}
++		if next.IsZero() {
++			return true
+ 		}
++		h.publishDeliveryUpdateForDelivery(*d, "queued", "helper_received", "", reason)
++		h.scheduleSessionDeliveryDrain(c, next.Sub(now))
+ 	} else if d.State != "processed" {
+ 		_ = h.Repo.UpdateSessionDelivery(ctx, id, "delivered", "", time.Now().UTC().Add(2*time.Minute))
+ 		h.publishDeliveryUpdateForDelivery(*d, "delivered", "helper_received", "", "")
+diff --git a/internal/store/failure_notice.go b/internal/store/failure_notice.go
+index 127a7e007..37ec6fd1c 100644
+--- a/internal/store/failure_notice.go
++++ b/internal/store/failure_notice.go
+@@ -211,11 +211,9 @@ func collectFailureRows(ctx context.Context, tx *sql.Tx, query string, args ...a
+ 	return result, rows.Err()
+ }
+ 
+-// SweepSessionDeliveryFailures includes every expirable nonterminal state,
+-// even if neither endpoint ever reconnects. Backfill is limited to explicit
+-// three stored reasons and the last 30 minutes of terminal-transition time.
+-// Historical retry_exhausted is always excluded, even when explicitly stored.
+-// No old timestamp or ambiguous arbitrary retry error is guessed into scope.
++// SweepSessionDeliveryFailures backfills only a proven protocol rejection.
++// It never expires queued work or manufactures notices for retired TTL/retry
++// causes. Existing committed notice outboxes continue to drain normally.
+ func (s *SQLite) SweepSessionDeliveryFailures(ctx context.Context, now time.Time) ([]model.SessionDelivery, error) {
+ 	tx, err := s.db.BeginTx(ctx, nil)
+ 	if err != nil {
+@@ -224,19 +222,8 @@ func (s *SQLite) SweepSessionDeliveryFailures(ctx context.Context, now time.Time
+ 	defer tx.Rollback()
+ 	stamp := now.UTC().Format(time.RFC3339Nano)
+ 	cutoff := now.Add(-30 * time.Minute).UTC().Format(time.RFC3339Nano)
+-	rows, err := collectFailureRows(ctx, tx, `UPDATE session_delivery SET state='dead',lease_until=NULL,updated_at=?,
+- last_error=CASE WHEN state='capability_pending' AND provenance='capability_pending_ack_v1' THEN 'delivery_capability_unconfirmed_expired' ELSE 'delivery_expired' END
+- WHERE id IN (SELECT id FROM session_delivery WHERE COALESCE(ack_protocol,0)<>2 AND state NOT IN ('processed','dead','cancelled','legacy_received') AND (attempts>=12 OR created_at<=?) ORDER BY created_at,id LIMIT 1000)
+- RETURNING `+sessionDeliveryColumns, stamp, cutoff)
+-	if err != nil {
+-		return nil, err
+-	}
+-	for _, d := range rows {
+-		if _, err := enqueueDeliveryFailureNoticeTx(ctx, tx, d, d.LastError, now); err != nil {
+-			return nil, err
+-		}
+-	}
+-	recent, err := collectFailureRows(ctx, tx, sessionDeliverySelect+` WHERE state='dead' AND updated_at>=? AND updated_at<=? AND last_error IN ('delivery_ack_unsupported','delivery_capability_unconfirmed_expired','delivery_expired')
++	var rows []model.SessionDelivery
++	recent, err := collectFailureRows(ctx, tx, sessionDeliverySelect+` WHERE state='dead' AND updated_at>=? AND updated_at<=? AND last_error='delivery_ack_unsupported'
+  AND (source_type='session_inbound' OR source_type LIKE 'session_inbound/subagent/%') AND EXISTS (SELECT 1 FROM session_endpoint ep WHERE ep.delivery_ack_v1=1 AND ep.session_name<>'workpulse' AND (ep.session_name || '#' || ep.key_id)=json_extract(CASE WHEN json_valid(envelope_json) THEN envelope_json ELSE '{}' END,'$.from'))
+  AND NOT EXISTS (SELECT 1 FROM session_delivery n WHERE n.source_type='failure_notice' AND n.source_message_id=session_delivery.id) ORDER BY updated_at,id LIMIT 1000`, cutoff, stamp)
+ 	// Dedup is the deterministic primary key in the INSERT, not an in-memory flag.
+diff --git a/internal/store/session_delivery_ack.go b/internal/store/session_delivery_ack.go
+index 571114237..5eb6b50ab 100644
+--- a/internal/store/session_delivery_ack.go
++++ b/internal/store/session_delivery_ack.go
+@@ -160,6 +160,11 @@ func (s *SQLite) ApplySessionDeliveryACK(ctx context.Context, a model.SessionDel
+ 		if reason == "session_unavailable" && d.DeliveredAt == nil {
+ 			return nil, false, ErrDeliveryACKTransition
+ 		}
++
++		if reason == "queue_full" && d.State == "queued" && d.LastError == "queue_full" && d.DeliveredAt == nil && d.InjectedAt == nil {
++			// A duplicate pressure receipt cannot renew the persisted retry deadline.
++			break
++		}
+ 		if reason == "queue_full" && d.State != "dead" && d.State != "sent" && d.State != "delivered" {
+ 			return nil, false, ErrDeliveryACKTransition
+ 		}
+@@ -170,6 +175,15 @@ func (s *SQLite) ApplySessionDeliveryACK(ctx context.Context, a model.SessionDel
+ 		if reason == "queue_full" && d.State != "dead" && (d.State == "delivered" || d.DeliveredAt != nil || d.InjectedAt != nil) {
+ 			return nil, false, ErrDeliveryACKTransition
+ 		}
++
++		if reason == "queue_full" && d.State == "sent" {
++			next := now.Add(model.SessionDeliveryPressureBackoff).UTC().Format(time.RFC3339Nano)
++			if _, err := tx.ExecContext(ctx, `UPDATE session_delivery SET state='queued',last_error='queue_full',lease_until=NULL,next_attempt_at=?,updated_at=? WHERE id=?`, next, stamp, d.ID); err != nil {
++				return nil, false, err
++			}
++			changed = true
++			break
++		}
+ 		if d.State == "sent" || d.State == "delivered" {
+ 			if _, err := tx.ExecContext(ctx, `UPDATE session_delivery SET state='dead',last_error=?,lease_until=NULL,updated_at=? WHERE id=?`, reason, stamp, d.ID); err != nil {
+ 				return nil, false, err
+diff --git a/internal/store/sqlite.go b/internal/store/sqlite.go
+index b6d9a4354..15d9e5d25 100644
+--- a/internal/store/sqlite.go
++++ b/internal/store/sqlite.go
+@@ -2290,45 +2290,10 @@ const sessionDeliveryColumns = `id,key_id,session_name,envelope_json,COALESCE(so
+ 
+ const sessionDeliverySelect = `SELECT ` + sessionDeliveryColumns + ` FROM session_delivery`
+ 
++// ExpireSessionDeliveries is retained for repository compatibility. Transport
++// age and attempt count do not prove permanent unreachability (P2b).
+ func (s *SQLite) ExpireSessionDeliveries(ctx context.Context, keyID, sessionName string, now time.Time) ([]model.SessionDelivery, error) {
+-	tx, err := s.db.BeginTx(ctx, nil)
+-	if err != nil {
+-		return nil, err
+-	}
+-	defer tx.Rollback()
+-	nowText := now.UTC().Format(time.RFC3339Nano)
+-	rows, err := tx.QueryContext(ctx, `UPDATE session_delivery
+-		SET state='dead',last_error='delivery_expired',lease_until=NULL,updated_at=?
+-		WHERE key_id=? AND session_name=? AND NOT (COALESCE(ack_protocol,0)=2 AND state IN ('delivered','injected','admission_unknown')) AND state NOT IN ('processed','dead','cancelled','legacy_received') AND (attempts>=12 OR created_at<=?)
+-		RETURNING `+sessionDeliveryColumns,
+-		nowText, keyID, sessionName, now.Add(-30*time.Minute).UTC().Format(time.RFC3339Nano))
+-	if err != nil {
+-		return nil, err
+-	}
+-	defer rows.Close()
+-	var expired []model.SessionDelivery
+-	for rows.Next() {
+-		d, err := scanSessionDelivery(rows)
+-		if err != nil {
+-			return nil, err
+-		}
+-		expired = append(expired, *d)
+-	}
+-	if err := rows.Err(); err != nil {
+-		return nil, err
+-	}
+-	if err := rows.Close(); err != nil {
+-		return nil, err
+-	}
+-	for _, d := range expired {
+-		if _, err := enqueueDeliveryFailureNoticeTx(ctx, tx, d, "delivery_expired", now); err != nil {
+-			return nil, err
+-		}
+-	}
+-	if err := tx.Commit(); err != nil {
+-		return nil, err
+-	}
+-	return expired, nil
++	return nil, ctx.Err()
+ }
+ 
+ // ResolveCapabilityPendingSessionDeliveries settles only the narrow
+@@ -2341,7 +2306,6 @@ func (s *SQLite) ResolveCapabilityPendingSessionDeliveries(ctx context.Context,
+ 	}
+ 	defer tx.Rollback()
+ 	nowText := now.UTC().Format(time.RFC3339Nano)
+-	cutoff := now.Add(-30 * time.Minute).UTC().Format(time.RFC3339Nano)
+ 	var dead []model.SessionDelivery
+ 	collect := func(query string, args ...any) error {
+ 		rows, err := tx.QueryContext(ctx, query, args...)
+@@ -2358,11 +2322,6 @@ func (s *SQLite) ResolveCapabilityPendingSessionDeliveries(ctx context.Context,
+ 		}
+ 		return rows.Err()
+ 	}
+-	if err := collect(`UPDATE session_delivery SET state='dead',last_error='delivery_capability_unconfirmed_expired',lease_until=NULL,updated_at=?
+-		WHERE key_id=? AND session_name=? AND state='capability_pending' AND provenance='capability_pending_ack_v1' AND (attempts>=12 OR created_at<=?)
+-		RETURNING `+sessionDeliveryColumns, nowText, keyID, sessionName, cutoff); err != nil {
+-		return nil, err
+-	}
+ 	if deliveryACK {
+ 		_, err = tx.ExecContext(ctx, `UPDATE session_delivery SET state='queued',next_attempt_at=?,lease_until=NULL,updated_at=?
+ 			WHERE key_id=? AND session_name=? AND state='capability_pending' AND provenance='capability_pending_ack_v1'`, nowText, nowText, keyID, sessionName)
+@@ -2385,46 +2344,10 @@ func (s *SQLite) ResolveCapabilityPendingSessionDeliveries(ctx context.Context,
+ 	return dead, nil
+ }
+ 
+-// ExpireCapabilityPendingSessionDeliveries is the startup/periodic counterpart
+-// to ExpireSessionDeliveries: capability-pending rows have no ACK-capable
+-// client to enter the normal drain loop.
++// ExpireCapabilityPendingSessionDeliveries retains unconfirmed capability
++// work indefinitely; only a real capability response can settle it.
+ func (s *SQLite) ExpireCapabilityPendingSessionDeliveries(ctx context.Context, now time.Time) ([]model.SessionDelivery, error) {
+-	tx, err := s.db.BeginTx(ctx, nil)
+-	if err != nil {
+-		return nil, err
+-	}
+-	defer tx.Rollback()
+-	nowText := now.UTC().Format(time.RFC3339Nano)
+-	rows, err := tx.QueryContext(ctx, `UPDATE session_delivery SET state='dead',last_error='delivery_capability_unconfirmed_expired',lease_until=NULL,updated_at=?
+-		WHERE state='capability_pending' AND provenance='capability_pending_ack_v1' AND (attempts>=12 OR created_at<=?)
+-		RETURNING `+sessionDeliveryColumns, nowText, now.Add(-30*time.Minute).UTC().Format(time.RFC3339Nano))
+-	if err != nil {
+-		return nil, err
+-	}
+-	defer rows.Close()
+-	var expired []model.SessionDelivery
+-	for rows.Next() {
+-		d, err := scanSessionDelivery(rows)
+-		if err != nil {
+-			return nil, err
+-		}
+-		expired = append(expired, *d)
+-	}
+-	if err := rows.Err(); err != nil {
+-		return nil, err
+-	}
+-	if err := rows.Close(); err != nil {
+-		return nil, err
+-	}
+-	for _, d := range expired {
+-		if _, err := enqueueDeliveryFailureNoticeTx(ctx, tx, d, d.LastError, now); err != nil {
+-			return nil, err
+-		}
+-	}
+-	if err := tx.Commit(); err != nil {
+-		return nil, err
+-	}
+-	return expired, nil
++	return nil, ctx.Err()
+ }
+ 
+ func (s *SQLite) ClaimSessionDelivery(ctx context.Context, keyID, sessionName string, now time.Time) (*model.SessionDelivery, error) {
+@@ -2469,6 +2392,21 @@ func (s *SQLite) ClaimSessionDelivery(ctx context.Context, keyID, sessionName st
+ }
+ 
+ func (s *SQLite) UpdateSessionDelivery(ctx context.Context, id, state, errText string, nextAttemptAt time.Time) error {
++	// An old caller or untyped legacy ACK cannot turn transport pressure into a
++	// permanent failure. Do not regress a durable receipt or resurrect a terminal.
++	if state == "dead" && model.SessionDeliveryTransientReason(errText) {
++		if nextAttemptAt.IsZero() {
++			nextAttemptAt = s.now().UTC().Add(model.SessionDeliveryPressureBackoff)
++		}
++		_, err := s.db.ExecContext(ctx, `UPDATE session_delivery SET
++   state=CASE WHEN state='capability_pending' THEN state ELSE 'queued' END,
++   last_error=?,next_attempt_at=?,lease_until=NULL,updated_at=?
++   WHERE id=? AND state IN ('queued','sent','capability_pending')
++   AND delivered_at IS NULL AND injected_at IS NULL AND processed_at IS NULL`,
++			errText, nextAttemptAt.UTC().Format(time.RFC3339Nano), s.now().UTC().Format(time.RFC3339Nano), id)
++		return err
++	}
++
+ 	// queue_full notices are authorized only by ApplySessionDeliveryACK's
+ 	// negotiated ACK v2 transaction. Legacy terminal updates keep their historic
+ 	// dead-letter behavior, but cannot create the new not-submitted notice.
+@@ -2520,32 +2458,26 @@ func (s *SQLite) FailSessionDeliveryRetryable(ctx context.Context, id, reason st
+ 	}
+ 	defer tx.Rollback()
+ 	var failed int
+-	err = tx.QueryRowContext(ctx, `SELECT failed_count FROM session_delivery WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received')`, id).Scan(&failed)
++	err = tx.QueryRowContext(ctx, `SELECT failed_count FROM session_delivery WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received') AND (COALESCE(ack_protocol,0)<>2 OR (state IN ('queued','sent') AND delivered_at IS NULL AND injected_at IS NULL))`, id).Scan(&failed)
+ 	if err == sql.ErrNoRows {
+ 		return false, 0, time.Time{}, nil // 已终态：不动
+ 	}
+ 	if err != nil {
+ 		return false, 0, time.Time{}, err
+ 	}
+-	failed++
+-	nowText := now.UTC().Format(time.RFC3339Nano)
+-	if maxFailed > 0 && failed >= maxFailed {
+-		if _, err = tx.ExecContext(ctx, `UPDATE session_delivery SET state='dead',failed_count=?,last_error=?,lease_until=NULL,next_attempt_at=?,updated_at=? WHERE id=?`,
+-			failed, reason, nowText, nowText, id); err != nil {
+-			return false, 0, time.Time{}, err
+-		}
+-		d, err := scanSessionDelivery(tx.QueryRowContext(ctx, sessionDeliverySelect+` WHERE id=?`, id))
+-		if err != nil {
+-			return false, 0, time.Time{}, err
+-		}
+-		if _, err := enqueueDeliveryFailureNoticeTx(ctx, tx, *d, "retry_exhausted", now); err != nil {
+-			return false, 0, time.Time{}, err
+-		}
+-		return true, failed, time.Time{}, tx.Commit()
++	if failed < int(^uint(0)>>1) {
++		failed++
+ 	}
++	nowText := now.UTC().Format(time.RFC3339Nano)
++	// maxFailed is a legacy API argument, no longer a termination threshold.
++	_ = maxFailed
+ 	delay := base
+ 	for i := 1; i < failed && delay < maxDelay; i++ {
+-		delay *= 2
++		if delay > maxDelay/2 {
++			delay = maxDelay
++		} else {
++			delay *= 2
++		}
+ 	}
+ 	if delay > maxDelay {
+ 		delay = maxDelay

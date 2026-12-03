@@ -1,0 +1,50 @@
+diff --git a/internal/store/sqlite.go b/internal/store/sqlite.go
+index 262a18358..902fa93b4 100644
+--- a/internal/store/sqlite.go
++++ b/internal/store/sqlite.go
+@@ -2293,7 +2293,44 @@ const sessionDeliverySelect = `SELECT ` + sessionDeliveryColumns + ` FROM sessio
+ // ExpireSessionDeliveries is retained for repository compatibility. Transport
+ // age and attempt count do not prove permanent unreachability (P2b).
+ func (s *SQLite) ExpireSessionDeliveries(ctx context.Context, keyID, sessionName string, now time.Time) ([]model.SessionDelivery, error) {
+-	return nil, ctx.Err()
++	tx, err := s.db.BeginTx(ctx, nil)
++	if err != nil {
++		return nil, err
++	}
++	defer tx.Rollback()
++	nowText := now.UTC().Format(time.RFC3339Nano)
++	rows, err := tx.QueryContext(ctx, `UPDATE session_delivery
++		SET state='dead',last_error='delivery_expired',lease_until=NULL,updated_at=?
++		WHERE key_id=? AND session_name=? AND NOT (COALESCE(ack_protocol,0)=2 AND state IN ('delivered','injected','admission_unknown')) AND state NOT IN ('processed','dead','cancelled','legacy_received') AND (attempts>=12 OR created_at<=?)
++		RETURNING `+sessionDeliveryColumns,
++		nowText, keyID, sessionName, now.Add(-30*time.Minute).UTC().Format(time.RFC3339Nano))
++	if err != nil {
++		return nil, err
++	}
++	defer rows.Close()
++	var expired []model.SessionDelivery
++	for rows.Next() {
++		d, err := scanSessionDelivery(rows)
++		if err != nil {
++			return nil, err
++		}
++		expired = append(expired, *d)
++	}
++	if err := rows.Err(); err != nil {
++		return nil, err
++	}
++	if err := rows.Close(); err != nil {
++		return nil, err
++	}
++	for _, d := range expired {
++		if _, err := enqueueDeliveryFailureNoticeTx(ctx, tx, d, "delivery_expired", now); err != nil {
++			return nil, err
++		}
++	}
++	if err := tx.Commit(); err != nil {
++		return nil, err
++	}
++	return expired, nil
+ }
+ 
+ // ResolveCapabilityPendingSessionDeliveries settles only the narrow

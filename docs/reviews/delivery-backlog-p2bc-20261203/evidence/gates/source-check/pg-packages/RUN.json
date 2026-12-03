@@ -1,0 +1,36 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "./internal/store",
+    "./cmd/workpulse",
+    "-count=1",
+    "-timeout=45m",
+    "-json"
+  ],
+  "phase": "source-check",
+  "label": "pg-packages",
+  "uid": 1001,
+  "start": "2026-12-03T13:23:52.304694+00:00",
+  "source": "31116661baa0c0ca31a4d0788cefdd4174d1a3ae",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2BC isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.s25fb040",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    2.16259765625,
+    2.45263671875,
+    4.72314453125
+  ],
+  "status_before": "",
+  "loadavg_end": [
+    3.83349609375,
+    3.86083984375,
+    4.6044921875
+  ],
+  "status_after": " M internal/m8/hub.go\n M openspec/changes/delivery-backlog-p2bc/design.md\n M openspec/changes/delivery-backlog-p2bc/tasks.md\n",
+  "rc": 1,
+  "end": "2026-12-03T13:31:34.752154+00:00"
+}

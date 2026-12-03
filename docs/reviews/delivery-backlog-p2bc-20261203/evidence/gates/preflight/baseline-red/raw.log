@@ -1,0 +1,9 @@
+=== RUN   TestDeliveryPersistenceTransportAgeDoesNotTerminate
+    delivery_persistence_test.go:25: DBP_TRANSPORT_TTL_MUST_NOT_TERMINATE: got=&{FR1OperationID: SubRoute:<nil> SourceAgentID: TargetAgentID: ID:dw-dlv_persistence_age KeyID:persist-owner SessionName:offline Envelope:{"id":"persist-message"} SourceMessageID:persist-message SourceType:feishu_inbound Provenance: State:dead Attempts:0 NextAttemptAt:2026-12-01 09:07:16.907974921 +0000 UTC LeaseUntil:0001-01-01 00:00:00 +0000 UTC LastError:delivery_expired CreatedAt:2026-12-01 09:07:16.907974921 +0000 UTC DeliveredAt:<nil> ProcessedAt:<nil> AckProtocol:0 ProcessingMode: AckGeneration:0 InjectedAt:<nil> TurnID: TurnOutcome:} ended=1 err=<nil>
+--- FAIL: TestDeliveryPersistenceTransportAgeDoesNotTerminate (0.18s)
+=== RUN   TestDeliveryPersistenceRetryBudgetDoesNotTerminate
+    delivery_persistence_test.go:39: DBP_RETRY_BUDGET_MUST_NOT_TERMINATE: n=30 dead=true count=30 next=0001-01-01 00:00:00 +0000 UTC err=<nil>
+--- FAIL: TestDeliveryPersistenceRetryBudgetDoesNotTerminate (0.18s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	0.365s
+FAIL

@@ -1,0 +1,33 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-run",
+    "SessionDelivery|FailureNotice|DeliveryACK|LegacyQueueFull|DeliveryPersistence|DeliveryCustody",
+    "-count=1",
+    "-timeout=15m",
+    "-json"
+  ],
+  "phase": "implementation",
+  "label": "updated-store-contracts-fixed",
+  "uid": 1001,
+  "start": "2026-12-03T13:18:21.643797+00:00",
+  "source": "5363d9e3262a24f13dfb58473fd7fc4d1e09fa59",
+  "dirty": true,
+  "input_diff_sha256": "9ff01eb1955b83841c56320fcb585daadf28048dd9545afb6e372382a3d4e0e1",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.sj854f4l",
+  "untracked_hashes": {
+    "internal/m8/delivery_custody.go": "bc78de0c114882307192a3b4aab4817928141c79a3e81b929eeade52e10a8797",
+    "internal/m8/delivery_custody_test.go": "5913bafcbf2aab4cc2747d6d09c3a1895b24e72334e74a6d35688ea6544d2cf1",
+    "internal/store/delivery_custody.go": "8e7bc654adec3ab58ef22c709a1ea2a3aae9a5a8043895bf95dc222480572307",
+    "internal/store/delivery_custody_test.go": "d1fbfb0a9776143c7d2c48dd4b500da254252846e87a2d05be7fba69a1a8d455"
+  },
+  "loadavg_start": [
+    2.25830078125,
+    2.24462890625,
+    5.66748046875
+  ],
+  "status_before": " M internal/m8/fresh_target_delivery.go\n M internal/m8/hub.go\n M internal/m8/sub_agent.go\n M internal/store/failure_notice_test.go\n M internal/store/session_delivery_ack_test.go\n M internal/store/session_delivery_failed_cap_test.go\n M internal/store/sqlite.go\n M internal/store/sqlite_test.go\n M internal/store/sub_agent_test.go\n?? internal/m8/delivery_custody.go\n?? internal/m8/delivery_custody_test.go\n?? internal/store/delivery_custody.go\n?? internal/store/delivery_custody_test.go\n"
+}

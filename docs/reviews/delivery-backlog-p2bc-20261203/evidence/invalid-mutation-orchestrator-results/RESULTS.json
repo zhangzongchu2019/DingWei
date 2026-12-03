@@ -1,0 +1,42 @@
+[
+  {
+    "label": "ttl",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryPersistenceTransportAgeDoesNotTerminate$",
+    "assertion": "DBP_TRANSPORT_TTL_MUST_NOT_TERMINATE",
+    "source": "7854288c06e15920a63e7ba3c61404f453324d19"
+  },
+  {
+    "label": "sweep",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestFailureNoticeGlobalSweepPreservesNonterminalStates$",
+    "assertion": "DBP_SWEEP",
+    "source": "7854288c06e15920a63e7ba3c61404f453324d19"
+  },
+  {
+    "label": "retry-cap",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryPersistenceRetryBudgetDoesNotTerminate$",
+    "assertion": "DBP_RETRY_BUDGET_MUST_NOT_TERMINATE",
+    "source": "7854288c06e15920a63e7ba3c61404f453324d19"
+  },
+  {
+    "label": "queue-full",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryPersistenceQueueFullKeepsOriginalGenerationAndDeadline$",
+    "assertion": "DBP_PRESSURE_NOT_TERMINAL",
+    "source": "7854288c06e15920a63e7ba3c61404f453324d19"
+  },
+  {
+    "label": "custody-receipt",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryCustodyPageAndACKCompareAndSwap$",
+    "assertion": "DBP_",
+    "source": "7854288c06e15920a63e7ba3c61404f453324d19"
+  }
+]

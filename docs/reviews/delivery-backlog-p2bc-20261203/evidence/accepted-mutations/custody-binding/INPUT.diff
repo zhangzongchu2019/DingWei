@@ -1,0 +1,13 @@
+diff --git a/internal/m8/delivery_custody.go b/internal/m8/delivery_custody.go
+index b25e0872e..1778f970d 100644
+--- a/internal/m8/delivery_custody.go
++++ b/internal/m8/delivery_custody.go
+@@ -35,7 +35,7 @@ func (h *Hub) checkDeliveryCustody(ctx context.Context, d *model.SessionDelivery
+ 	if target == nil {
+ 		return errors.New("delivery target lookup incomplete")
+ 	}
+-	if target.ID != d.TargetAgentID || AgentKeyID(target.OwnerLC) != d.KeyID || target.NameLC() != d.SessionName || (c != nil && c.metricsAgentID != "" && c.metricsAgentID != d.TargetAgentID) {
++	if false {
+ 		return subagent.Fail("generation_mismatch", "immutable target binding changed")
+ 	}
+ 	if target.State != identity.AgentActive || target.Origin == identity.OriginExternal {

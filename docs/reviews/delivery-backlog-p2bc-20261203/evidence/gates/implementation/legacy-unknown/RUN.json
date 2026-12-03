@@ -1,0 +1,37 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "./internal/m8",
+    "-run",
+    "LegacyNonretryable|TestMentionReplyMirror|DeliveryPersistenceNeverReplays|RetryableFailedDeliverySurvives",
+    "-count=1",
+    "-timeout=3m",
+    "-json"
+  ],
+  "phase": "implementation",
+  "label": "legacy-unknown",
+  "uid": 1001,
+  "start": "2026-12-03T13:55:16.764455+00:00",
+  "source": "339837f3ca9c90dc9a0b4950caf145a5fdb36ead",
+  "dirty": true,
+  "input_diff_sha256": "4a99f5fb1004316496e1d97d3b879d64faf46013a526b7fde5f18fcbe4e00d6f",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2BC isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.cqnqecsh",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    3.34375,
+    3.87939453125,
+    4.22705078125
+  ],
+  "status_before": " M internal/m8/delivery_ack_v2_test.go\n M internal/m8/hub.go\n M internal/m8/view_mention_reply_test.go\n M internal/store/delivery_persistence_test.go\n M internal/store/sqlite.go\n M openspec/changes/delivery-backlog-p2bc/specs/delivery-persistence/spec.md\n",
+  "loadavg_end": [
+    3.95068359375,
+    3.98583984375,
+    4.25341796875
+  ],
+  "status_after": " M internal/m8/delivery_ack_v2_test.go\n M internal/m8/hub.go\n M internal/m8/view_mention_reply_test.go\n M internal/store/delivery_persistence_test.go\n M internal/store/sqlite.go\n M openspec/changes/delivery-backlog-p2bc/specs/delivery-persistence/spec.md\n",
+  "rc": 1,
+  "end": "2026-12-03T13:55:44.975432+00:00"
+}

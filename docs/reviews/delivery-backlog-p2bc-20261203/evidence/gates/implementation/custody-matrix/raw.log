@@ -1,0 +1,16 @@
+# github.com/zhangzongchu2019/dingwei/internal/store [github.com/zhangzongchu2019/dingwei/internal/store.test]
+internal/store/delivery_custody_test.go:5:2: "github.com/zhangzongchu2019/dingwei/internal/model" imported and not used
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store [build failed]
+=== RUN   TestDeliveryCustodyOfflineTemporaryReadIsNotRevocation
+2026/12/03 13:09:54 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 13:09:54 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+    delivery_custody_test.go:51: identity: not a hosted agent
+--- FAIL: TestDeliveryCustodyOfflineTemporaryReadIsNotRevocation (0.18s)
+=== RUN   TestDeliveryCustodyNeverRetargetsImmutableName
+2026/12/03 13:09:54 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 13:09:54 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+    delivery_custody_test.go:68: DBP_CUSTODY_NO_NAME_RETARGET: &{FR1OperationID: SubRoute:<nil> SourceAgentID: TargetAgentID:ag_5a39f8c1ef935aeccb8d65e17ffb53cb ID:custody-binding KeyID:u_zzc SessionName:opus50ts Envelope:{} SourceMessageID: SourceType:feishu_inbound Provenance: State:queued Attempts:0 NextAttemptAt:2026-12-03 13:09:54.303360487 +0000 UTC LeaseUntil:0001-01-01 00:00:00 +0000 UTC LastError: CreatedAt:2026-12-03 13:09:54.303360487 +0000 UTC DeliveredAt:<nil> ProcessedAt:<nil> AckProtocol:0 ProcessingMode: AckGeneration:0 InjectedAt:<nil> TurnID: TurnOutcome:}
+--- FAIL: TestDeliveryCustodyNeverRetargetsImmutableName (0.18s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.370s
+FAIL
