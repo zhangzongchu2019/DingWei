@@ -1,0 +1,13 @@
+diff --git a/tools/sessionhelper/sessionhelper/inbox_lifecycle.py b/tools/sessionhelper/sessionhelper/inbox_lifecycle.py
+index 82079c0f5..aabbcbc81 100644
+--- a/tools/sessionhelper/sessionhelper/inbox_lifecycle.py
++++ b/tools/sessionhelper/sessionhelper/inbox_lifecycle.py
+@@ -76,7 +76,7 @@ class DeliveryLifecycle(DeliveryACKOutbox):
+         # Only after the original transaction committed. Telemetry is not ACK
+         # evidence and its failure must not change the lifecycle result.
+         from .inbox_progress import observe
+-        observe(getattr(self, 'progress', None), delivery_id, 'unknown')
++        pass
+ 
+     def lifecycle(self, delivery_id):
+         with self._lock, self._connect() as db:

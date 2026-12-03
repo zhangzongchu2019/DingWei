@@ -1,0 +1,13 @@
+diff --git a/internal/store/sqlite.go b/internal/store/sqlite.go
+index cdb8c69a9..19c25908f 100644
+--- a/internal/store/sqlite.go
++++ b/internal/store/sqlite.go
+@@ -2503,7 +2503,7 @@ func (s *SQLite) UpdateSessionDeliveryBusy(ctx context.Context, id, errText stri
+ 	_, err := s.db.ExecContext(ctx, `UPDATE session_delivery
+ 		SET state='queued',last_error=?,next_attempt_at=?,lease_until=NULL,updated_at=?,
+ 		    attempts=CASE WHEN attempts>0 THEN attempts-1 ELSE attempts END
+-		WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received','admission_unknown')`,
++		WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received')`,
+ 		errText, nextAttemptAt.UTC().Format(time.RFC3339Nano), now, id)
+ 	return err
+ }

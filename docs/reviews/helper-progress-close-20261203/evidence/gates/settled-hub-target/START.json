@@ -1,0 +1,22 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "TestInbox(Progress|Lag)",
+    "-count=1",
+    "-v"
+  ],
+  "root": "/tmp/wt-coder56-delivery-backlog-p2bc-20261203",
+  "source": "1778f224194cd0c8a9f4cdd0bfecebc405518312",
+  "start": "2026-12-03T20:06:17.196335+00:00",
+  "uid": 1001,
+  "environment": "allowlist; officialGo1.22.2 lockedPython3.12.3; no inheritedSH/DINGWEI or production credentials; explicitfreshHOME/WP/shortTMPDIR",
+  "status_before": "",
+  "load_start": [
+    4.966796875,
+    6.11083984375,
+    5.5869140625
+  ]
+}

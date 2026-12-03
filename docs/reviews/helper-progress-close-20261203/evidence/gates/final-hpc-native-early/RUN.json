@@ -1,0 +1,28 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_inbox_progress.InboxProgressTest.test_native_processed_early_return_closes_observational_progress"
+  ],
+  "root": "/tmp/wt-coder56-helper-progress-cuts-20261203",
+  "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7",
+  "start": "2026-12-03T19:55:57.604690+00:00",
+  "uid": 1001,
+  "environment": "allowlist; officialGo1.22.2 lockedPython3.12.3; no inheritedSH/DINGWEI or production credentials; explicitfreshHOME/WP/shortTMPDIR",
+  "status_before": " M tools/sessionhelper/sessionhelper/driver_adapter.py\n",
+  "load_start": [
+    6.18310546875,
+    6.2509765625,
+    4.84814453125
+  ],
+  "rc": 1,
+  "end": "2026-12-03T19:55:58.478123+00:00",
+  "load_end": [
+    6.18310546875,
+    6.2509765625,
+    4.84814453125
+  ],
+  "status_after": " M tools/sessionhelper/sessionhelper/driver_adapter.py\n"
+}

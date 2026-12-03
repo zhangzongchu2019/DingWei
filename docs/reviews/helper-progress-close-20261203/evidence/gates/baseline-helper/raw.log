@@ -1,0 +1,88 @@
+test_unknown_receipt_early_return_closes_progress_without_replay (test_inbox_progress.InboxProgressTest.test_unknown_receipt_early_return_closes_progress_without_replay) ... [driver-adapter] deliver id=dw-dlv_11111111111111111111111111111111 -> unknown (no admission)
+FAIL
+test_native_processed_early_return_closes_observational_progress (test_inbox_progress.InboxProgressTest.test_native_processed_early_return_closes_observational_progress) ... FAIL
+test_all_unknown_writers_close_progress_and_keep_unknown_ack (test_inbox_progress.InboxProgressTest.test_all_unknown_writers_close_progress_and_keep_unknown_ack) ... 
+  test_all_unknown_writers_close_progress_and_keep_unknown_ack (test_inbox_progress.InboxProgressTest.test_all_unknown_writers_close_progress_and_keep_unknown_ack) (writer='explicit') ... FAIL
+  test_all_unknown_writers_close_progress_and_keep_unknown_ack (test_inbox_progress.InboxProgressTest.test_all_unknown_writers_close_progress_and_keep_unknown_ack) (writer='transport') ... FAIL
+  test_all_unknown_writers_close_progress_and_keep_unknown_ack (test_inbox_progress.InboxProgressTest.test_all_unknown_writers_close_progress_and_keep_unknown_ack) (writer='expiry') ... FAIL
+  test_all_unknown_writers_close_progress_and_keep_unknown_ack (test_inbox_progress.InboxProgressTest.test_all_unknown_writers_close_progress_and_keep_unknown_ack) (writer='late-admission') ... FAIL
+test_lifecycle_projection_does_not_call_old_unknown_model_work (test_inbox_progress.InboxProgressTest.test_lifecycle_projection_does_not_call_old_unknown_model_work) ... FAIL
+
+======================================================================
+FAIL: test_unknown_receipt_early_return_closes_progress_without_replay (test_inbox_progress.InboxProgressTest.test_unknown_receipt_early_return_closes_progress_without_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder56-delivery-backlog-p2bc-20261203/tools/sessionhelper/tests/test_inbox_progress.py", line 79, in test_unknown_receipt_early_return_closes_progress_without_replay
+    self.assertEqual(self.raw_stage(did), 'unknown', 'HPC_UNKNOWN_EARLY_RETURN_MUST_CLOSE_PROGRESS')
+AssertionError: 'dispatching' != 'unknown'
+- dispatching
++ unknown
+ : HPC_UNKNOWN_EARLY_RETURN_MUST_CLOSE_PROGRESS
+
+======================================================================
+FAIL: test_native_processed_early_return_closes_observational_progress (test_inbox_progress.InboxProgressTest.test_native_processed_early_return_closes_observational_progress)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder56-delivery-backlog-p2bc-20261203/tools/sessionhelper/tests/test_inbox_progress.py", line 105, in test_native_processed_early_return_closes_observational_progress
+    self.assertEqual(self.raw_stage(did), 'terminal', 'HPC_NATIVE_EARLY_RETURN_MUST_CLOSE_PROGRESS')
+AssertionError: 'dispatching' != 'terminal'
+- dispatching
++ terminal
+ : HPC_NATIVE_EARLY_RETURN_MUST_CLOSE_PROGRESS
+
+======================================================================
+FAIL: test_all_unknown_writers_close_progress_and_keep_unknown_ack (test_inbox_progress.InboxProgressTest.test_all_unknown_writers_close_progress_and_keep_unknown_ack) (writer='explicit')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder56-delivery-backlog-p2bc-20261203/tools/sessionhelper/tests/test_inbox_progress.py", line 125, in test_all_unknown_writers_close_progress_and_keep_unknown_ack
+    self.assertEqual(self.raw_stage(did), 'unknown', 'HPC_EVERY_UNKNOWN_WRITER_CLOSES_PROGRESS')
+AssertionError: 'dispatching' != 'unknown'
+- dispatching
++ unknown
+ : HPC_EVERY_UNKNOWN_WRITER_CLOSES_PROGRESS
+
+======================================================================
+FAIL: test_all_unknown_writers_close_progress_and_keep_unknown_ack (test_inbox_progress.InboxProgressTest.test_all_unknown_writers_close_progress_and_keep_unknown_ack) (writer='transport')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder56-delivery-backlog-p2bc-20261203/tools/sessionhelper/tests/test_inbox_progress.py", line 125, in test_all_unknown_writers_close_progress_and_keep_unknown_ack
+    self.assertEqual(self.raw_stage(did), 'unknown', 'HPC_EVERY_UNKNOWN_WRITER_CLOSES_PROGRESS')
+AssertionError: 'dispatching' != 'unknown'
+- dispatching
++ unknown
+ : HPC_EVERY_UNKNOWN_WRITER_CLOSES_PROGRESS
+
+======================================================================
+FAIL: test_all_unknown_writers_close_progress_and_keep_unknown_ack (test_inbox_progress.InboxProgressTest.test_all_unknown_writers_close_progress_and_keep_unknown_ack) (writer='expiry')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder56-delivery-backlog-p2bc-20261203/tools/sessionhelper/tests/test_inbox_progress.py", line 125, in test_all_unknown_writers_close_progress_and_keep_unknown_ack
+    self.assertEqual(self.raw_stage(did), 'unknown', 'HPC_EVERY_UNKNOWN_WRITER_CLOSES_PROGRESS')
+AssertionError: 'dispatching' != 'unknown'
+- dispatching
++ unknown
+ : HPC_EVERY_UNKNOWN_WRITER_CLOSES_PROGRESS
+
+======================================================================
+FAIL: test_all_unknown_writers_close_progress_and_keep_unknown_ack (test_inbox_progress.InboxProgressTest.test_all_unknown_writers_close_progress_and_keep_unknown_ack) (writer='late-admission')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder56-delivery-backlog-p2bc-20261203/tools/sessionhelper/tests/test_inbox_progress.py", line 125, in test_all_unknown_writers_close_progress_and_keep_unknown_ack
+    self.assertEqual(self.raw_stage(did), 'unknown', 'HPC_EVERY_UNKNOWN_WRITER_CLOSES_PROGRESS')
+AssertionError: 'dispatching' != 'unknown'
+- dispatching
++ unknown
+ : HPC_EVERY_UNKNOWN_WRITER_CLOSES_PROGRESS
+
+======================================================================
+FAIL: test_lifecycle_projection_does_not_call_old_unknown_model_work (test_inbox_progress.InboxProgressTest.test_lifecycle_projection_does_not_call_old_unknown_model_work)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder56-delivery-backlog-p2bc-20261203/tools/sessionhelper/tests/test_inbox_progress.py", line 139, in test_lifecycle_projection_does_not_call_old_unknown_model_work
+    self.assertEqual(snapshot['disk_not_admitted_count'], 0, 'HPC_OLD_UNKNOWN_NOT_PENDING')
+AssertionError: 2 != 0 : HPC_OLD_UNKNOWN_NOT_PENDING
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.550s
+
+FAILED (failures=7)

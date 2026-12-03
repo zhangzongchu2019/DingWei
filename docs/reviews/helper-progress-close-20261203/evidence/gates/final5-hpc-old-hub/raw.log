@@ -1,0 +1,32 @@
+test_real_publisher_uses_v2_only_when_hub_advertises_projection (test_inbox_progress.InboxProjectionNegotiationTest.test_real_publisher_uses_v2_only_when_hub_advertises_projection) ... Executing <Task pending name='Task-2' coro=<InboxProjectionNegotiationTest.test_real_publisher_uses_v2_only_when_hub_advertises_projection() running at /tmp/wt-coder56-helper-progress-cuts-20261203/tools/sessionhelper/tests/test_inbox_progress.py:409> wait_for=<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/lib/python3.12/asyncio/futures.py:387, Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.247 seconds
+FAIL
+
+======================================================================
+FAIL: test_real_publisher_uses_v2_only_when_hub_advertises_projection (test_inbox_progress.InboxProjectionNegotiationTest.test_real_publisher_uses_v2_only_when_hub_advertises_projection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/wt-coder56-helper-progress-cuts-20261203/tools/sessionhelper/tests/test_inbox_progress.py", line 412, in test_real_publisher_uses_v2_only_when_hub_advertises_projection
+    self.assertEqual(json.loads(sent[0]['body'])['schema'],
+AssertionError: 'inbox-progress/v2' != 'inbox-progress/v1'
+- inbox-progress/v2
+?                 ^
++ inbox-progress/v1
+?                 ^
+ : HPC_OLD_HUB_MUST_NOT_RECEIVE_NEW_SCHEMA
+
+----------------------------------------------------------------------
+Ran 1 test in 0.252s
+
+FAILED (failures=1)

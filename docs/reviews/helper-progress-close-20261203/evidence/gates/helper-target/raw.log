@@ -1,0 +1,239 @@
+test_1500_processed_history_rows_do_not_pollute_current_unknown_count (test_inbox_progress.InboxProgressTest.test_1500_processed_history_rows_do_not_pollute_current_unknown_count) ... ok
+test_actual_adapter_receipt_hooks_and_fifo_codex_and_claude (test_inbox_progress.InboxProgressTest.test_actual_adapter_receipt_hooks_and_fifo_codex_and_claude) ... [driver-adapter] deliver id=dw-dlv_cccccccccccccccccccccccccccccccc -> done (turn=confirmed)
+[delivery] done id=dw-dlv_cccccccccccccccccccccccccccccccc source=fixture (turn=confirmed)
+[driver-adapter] deliver id=dw-dlv_dddddddddddddddddddddddddddddddd -> done (turn=confirmed)
+[delivery] done id=dw-dlv_dddddddddddddddddddddddddddddddd source=fixture (turn=confirmed)
+[driver-adapter] deliver id=dw-dlv_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee -> done (turn=confirmed)
+[delivery] done id=dw-dlv_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee source=fixture (turn=confirmed)
+[driver-adapter] deliver id=dw-dlv_ffffffffffffffffffffffffffffffff -> done (turn=confirmed)
+[delivery] done id=dw-dlv_ffffffffffffffffffffffffffffffff source=fixture (turn=confirmed)
+ok
+test_all_unknown_writers_close_progress_and_keep_unknown_ack (test_inbox_progress.InboxProgressTest.test_all_unknown_writers_close_progress_and_keep_unknown_ack) ... ok
+test_clock_rollback_new_arrival_does_not_replace_true_oldest (test_inbox_progress.InboxProgressTest.test_clock_rollback_new_arrival_does_not_replace_true_oldest) ... ok
+test_failed_observation_cannot_publish_old_numbers_as_fresh (test_inbox_progress.InboxProgressTest.test_failed_observation_cannot_publish_old_numbers_as_fresh) ... [inbox-progress] observation unavailable
+ok
+test_failed_unknown_observation_does_not_abort_original_ack (test_inbox_progress.InboxProgressTest.test_failed_unknown_observation_does_not_abort_original_ack) ... [inbox-progress] observation unavailable
+ok
+test_lifecycle_projection_does_not_call_old_unknown_model_work (test_inbox_progress.InboxProgressTest.test_lifecycle_projection_does_not_call_old_unknown_model_work) ... ok
+test_long_turn_actual_settle_keeps_second_queued_without_replay (test_inbox_progress.InboxProgressTest.test_long_turn_actual_settle_keeps_second_queued_without_replay) ... [driver-adapter] deliver id=dw-dlv_cccccccccccccccccccccccccccccccc -> accepted (isReplay ack, turn=confirmed)
+[delivery] done id=dw-dlv_cccccccccccccccccccccccccccccccc source=fixture (isReplay ack, turn=confirmed)
+[driver-adapter] deliver id=dw-dlv_dddddddddddddddddddddddddddddddd -> done (isReplay ack, turn=confirmed)
+[delivery] done id=dw-dlv_dddddddddddddddddddddddddddddddd source=fixture (isReplay ack, turn=confirmed)
+[driver-adapter] deliver id=dw-dlv_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee -> accepted (isReplay ack, turn=confirmed)
+[delivery] done id=dw-dlv_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee source=fixture (isReplay ack, turn=confirmed)
+[driver-adapter] deliver id=dw-dlv_ffffffffffffffffffffffffffffffff -> done (isReplay ack, turn=confirmed)
+[delivery] done id=dw-dlv_ffffffffffffffffffffffffffffffff source=fixture (isReplay ack, turn=confirmed)
+ok
+test_native_processed_early_return_closes_observational_progress (test_inbox_progress.InboxProgressTest.test_native_processed_early_return_closes_observational_progress) ... ok
+test_old_dispatch_inventory_upgrade_is_only_a_display_projection (test_inbox_progress.InboxProgressTest.test_old_dispatch_inventory_upgrade_is_only_a_display_projection) ... ok
+test_oldest_removal_and_cancellation_and_dedup (test_inbox_progress.InboxProgressTest.test_oldest_removal_and_cancellation_and_dedup) ... ok
+test_previous_instance_unknown_keeps_phase_without_becoming_new_live_count (test_inbox_progress.InboxProgressTest.test_previous_instance_unknown_keeps_phase_without_becoming_new_live_count) ... ok
+test_processed_is_still_queued_40min_age_ignores_wall_clock (test_inbox_progress.InboxProgressTest.test_processed_is_still_queued_40min_age_ignores_wall_clock) ... ok
+test_real_claude_submitted_receipt_is_not_admitted_before_replay_ack (test_inbox_progress.InboxProgressTest.test_real_claude_submitted_receipt_is_not_admitted_before_replay_ack) ... ok
+test_restart_counts_recovered_unknown_not_historical_processed_without_replay (test_inbox_progress.InboxProgressTest.test_restart_counts_recovered_unknown_not_historical_processed_without_replay) ... ok
+test_unknown_receipt_early_return_closes_progress_without_replay (test_inbox_progress.InboxProgressTest.test_unknown_receipt_early_return_closes_progress_without_replay) ... [driver-adapter] deliver id=dw-dlv_11111111111111111111111111111111 -> unknown (no admission)
+ok
+test_unprocessed_history_is_current_recovery_uncertainty_not_silently_zero (test_inbox_progress.InboxProgressTest.test_unprocessed_history_is_current_recovery_uncertainty_not_silently_zero) ... ok
+test_backlog_negotiation_and_reconnect_keep_current_scope (test_delivery_status.DeliveryStatusTest.test_backlog_negotiation_and_reconnect_keep_current_scope) ... ok
+test_cancellation_and_reconnect_never_resend (test_delivery_status.DeliveryStatusTest.test_cancellation_and_reconnect_never_resend) ... ok
+test_legacy_send_marks_unknown_once (test_delivery_status.DeliveryStatusTest.test_legacy_send_marks_unknown_once) ... [ipc_send] to=peer#fixture bytes=9
+ok
+test_optional_backlog_cannot_enter_original_durable_status_path (test_delivery_status.DeliveryStatusTest.test_optional_backlog_cannot_enter_original_durable_status_path) ... ok
+test_query_correlated_and_immediate_callback_safe (test_delivery_status.DeliveryStatusTest.test_query_correlated_and_immediate_callback_safe) ... ok
+test_real_ipc_shim_roundtrip_and_restricted_modes (test_delivery_status.DeliveryStatusTest.test_real_ipc_shim_roundtrip_and_restricted_modes) ... [ipc_listener] listening on /tmp/hpc.fyu8689q/lag-ipc-jir1_878/ipc.sock
+[ipc_listener] listening on /tmp/hpc.fyu8689q/lag-ipc-jir1_878/ipc.sock
+[ipc_listener] listening on /tmp/hpc.fyu8689q/lag-ipc-jir1_878/ipc.sock
+ok
+test_real_send_handler_returns_phase_after_durable_receipt (test_delivery_status.DeliveryStatusTest.test_real_send_handler_returns_phase_after_durable_receipt) ... ok
+test_receipt_advisory_does_not_change_outcome (test_delivery_status.DeliveryStatusTest.test_receipt_advisory_does_not_change_outcome) ... ok
+test_status_connection_close_is_unknown_and_not_resent (test_delivery_status.DeliveryStatusTest.test_status_connection_close_is_unknown_and_not_resent) ... ok
+test_wrong_nonce_connection_sender_or_delivery_cannot_resolve (test_delivery_status.DeliveryStatusTest.test_wrong_nonce_connection_sender_or_delivery_cannot_resolve) ... ok
+test_explicit_backlog_cli_only_uses_existing_readonly_ipc (test_delivery_status.ReceiverBacklogCLICompatibilityTest.test_explicit_backlog_cli_only_uses_existing_readonly_ipc) ... ok
+test_real_cli_rc_matrix_old_and_new_with_extra_fields (test_delivery_status.ReceiverBacklogCLICompatibilityTest.test_real_cli_rc_matrix_old_and_new_with_extra_fields) ... ok
+test_local_acceptance_immediate_and_status_readonly_after_revoke (test_delivery_status.ReceiverBacklogDurableStatusTest.test_local_acceptance_immediate_and_status_readonly_after_revoke) ... ok
+test_negotiated_heartbeat_carries_same_cached_snapshot (test_delivery_status.ReceiverBacklogHeartbeatTest.test_negotiated_heartbeat_carries_same_cached_snapshot) ... ok
+test_old_hub_has_no_unknown_control_or_snapshot (test_delivery_status.ReceiverBacklogHeartbeatTest.test_old_hub_has_no_unknown_control_or_snapshot) ... ok
+test_busy_long_turn_failures_and_ack_never_do_io (test_delivery_status.ReceiverBacklogTest.test_busy_long_turn_failures_and_ack_never_do_io) ... ok
+test_counts_are_exact_seat_unadmitted_and_read_only (test_delivery_status.ReceiverBacklogTest.test_counts_are_exact_seat_unadmitted_and_read_only) ... FAIL
+test_legacy_saved_receipt_is_not_model_admission (test_delivery_status.ReceiverBacklogTest.test_legacy_saved_receipt_is_not_model_admission) ... ok
+test_telemetry_never_waits_for_business_mutex_or_creates_missing_db (test_delivery_status.ReceiverBacklogTest.test_telemetry_never_waits_for_business_mutex_or_creates_missing_db) ... ok
+test_strict_readonly_query_no_extra_priority_or_cross_agent_selector (test_delivery_status.StatusToolTest.test_strict_readonly_query_no_extra_priority_or_cross_agent_selector) ... ok
+test_admission_committed_before_deadline_wins (test_dispatch_lifecycle.AdmissionDeadlineRaceTest.test_admission_committed_before_deadline_wins) ... DBL_COMPAT_ROW {"client": "r691b", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "accepted-local", "extra": false, "rc": 0}
+DBL_COMPAT_ROW {"client": "r691b", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "accepted-local", "extra": true, "rc": 0}
+DBL_COMPAT_ROW {"client": "r691b", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "accepted-hub", "extra": false, "rc": 0}
+DBL_COMPAT_ROW {"client": "r691b", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "accepted-hub", "extra": true, "rc": 0}
+DBL_COMPAT_ROW {"client": "r691b", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "unknown", "extra": false, "rc": 2}
+DBL_COMPAT_ROW {"client": "r691b", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "unknown", "extra": true, "rc": 2}
+DBL_COMPAT_ROW {"client": "r691b", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "definitive", "extra": false, "rc": 1}
+DBL_COMPAT_ROW {"client": "r691b", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "definitive", "extra": true, "rc": 1}
+DBL_COMPAT_ROW {"client": "r701", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "accepted-local", "extra": false, "rc": 0}
+DBL_COMPAT_ROW {"client": "r701", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "accepted-local", "extra": true, "rc": 0}
+DBL_COMPAT_ROW {"client": "r701", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "accepted-hub", "extra": false, "rc": 0}
+DBL_COMPAT_ROW {"client": "r701", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "accepted-hub", "extra": true, "rc": 0}
+DBL_COMPAT_ROW {"client": "r701", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "unknown", "extra": false, "rc": 2}
+DBL_COMPAT_ROW {"client": "r701", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "unknown", "extra": true, "rc": 2}
+DBL_COMPAT_ROW {"client": "r701", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "definitive", "extra": false, "rc": 1}
+DBL_COMPAT_ROW {"client": "r701", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "definitive", "extra": true, "rc": 1}
+DBL_COMPAT_ROW {"client": "candidate", "source_sha256": "3d327347f9bca2fed0431fbd488a3c1e549e6b00b468d7156d1fc937744e5256", "kind": "accepted-local", "extra": false, "rc": 0}
+DBL_COMPAT_ROW {"client": "candidate", "source_sha256": "3d327347f9bca2fed0431fbd488a3c1e549e6b00b468d7156d1fc937744e5256", "kind": "accepted-local", "extra": true, "rc": 0}
+DBL_COMPAT_ROW {"client": "candidate", "source_sha256": "3d327347f9bca2fed0431fbd488a3c1e549e6b00b468d7156d1fc937744e5256", "kind": "accepted-hub", "extra": false, "rc": 0}
+DBL_COMPAT_ROW {"client": "candidate", "source_sha256": "3d327347f9bca2fed0431fbd488a3c1e549e6b00b468d7156d1fc937744e5256", "kind": "accepted-hub", "extra": true, "rc": 0}
+DBL_COMPAT_ROW {"client": "candidate", "source_sha256": "3d327347f9bca2fed0431fbd488a3c1e549e6b00b468d7156d1fc937744e5256", "kind": "unknown", "extra": false, "rc": 2}
+DBL_COMPAT_ROW {"client": "candidate", "source_sha256": "3d327347f9bca2fed0431fbd488a3c1e549e6b00b468d7156d1fc937744e5256", "kind": "unknown", "extra": true, "rc": 2}
+DBL_COMPAT_ROW {"client": "candidate", "source_sha256": "3d327347f9bca2fed0431fbd488a3c1e549e6b00b468d7156d1fc937744e5256", "kind": "definitive", "extra": false, "rc": 1}
+DBL_COMPAT_ROW {"client": "candidate", "source_sha256": "3d327347f9bca2fed0431fbd488a3c1e549e6b00b468d7156d1fc937744e5256", "kind": "definitive", "extra": true, "rc": 1}
+[driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> accepted (isReplay ack, turn=original)
+[delivery] done id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa source=fixture (isReplay ack, turn=original)
+ok
+test_blocked_deliver_accepted_after_deadline_is_not_admission (test_dispatch_lifecycle.AdmissionDeadlineRaceTest.test_blocked_deliver_accepted_after_deadline_is_not_admission) ... [driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> processing (submitted)
+[delivery][ALERT][TIMEOUT] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa admission_timeout; admission/terminal not assumed; no automatic replay
+[delivery][RECOVERED] CLI transport replaced; prior unknown delivery is not replayed
+[delivery][LATE_ACCEPTED] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; accepted-only cannot reopen admission
+ok
+test_slow_poll_accepted_after_deadline_is_not_admission (test_dispatch_lifecycle.AdmissionDeadlineRaceTest.test_slow_poll_accepted_after_deadline_is_not_admission) ... [delivery][ALERT][TIMEOUT] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa admission_timeout; admission/terminal not assumed; no automatic replay
+[delivery][RECOVERED] CLI transport replaced; prior unknown delivery is not replayed
+[delivery][LATE_ACCEPTED] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; accepted-only cannot reopen admission
+ok
+test_unknown_requires_complete_native_evidence_to_reconcile_atomically (test_dispatch_lifecycle.AdmissionDeadlineRaceTest.test_unknown_requires_complete_native_evidence_to_reconcile_atomically) ... [delivery][LATE_ACCEPTED] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; accepted-only cannot reopen admission
+ok
+test_unknown_terminal_without_original_times_is_evidence_only (test_dispatch_lifecycle.AdmissionDeadlineRaceTest.test_unknown_terminal_without_original_times_is_evidence_only) ... [delivery][INCOMPLETE_NATIVE_EVIDENCE] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa turn=original; missing original native times, no ACK advancement
+[delivery][INCOMPLETE_NATIVE_EVIDENCE] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa turn=original; missing original native times, no ACK advancement
+[delivery][INCOMPLETE_NATIVE_EVIDENCE] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa turn=original; missing original native times, no ACK advancement
+ok
+test_blocked_deliver_is_aborted_before_next_dispatch (test_dispatch_lifecycle.AdmissionDeadlineTest.test_blocked_deliver_is_aborted_before_next_dispatch) ... [driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> processing (submitted)
+[delivery][ALERT][TIMEOUT] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa admission_timeout; admission/terminal not assumed; no automatic replay
+[delivery][RECOVERED] CLI transport replaced; prior unknown delivery is not replayed
+[driver-adapter] deliver id=dw-dlv_deadline-next -> done (turn=new-turn)
+[delivery] done id=dw-dlv_deadline-next source=fixture (turn=new-turn)
+ok
+test_clock_includes_time_since_persisted_dispatch_intent (test_dispatch_lifecycle.AdmissionDeadlineTest.test_clock_includes_time_since_persisted_dispatch_intent) ... [delivery][ALERT][TIMEOUT] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa admission_timeout; admission/terminal not assumed; no automatic replay
+[delivery][RECOVERED] CLI transport replaced; prior unknown delivery is not replayed
+ok
+test_default_and_independent_environment_configuration (test_dispatch_lifecycle.AdmissionDeadlineTest.test_default_and_independent_environment_configuration) ... ok
+test_failed_recovery_quarantines_following_pipe_writes (test_dispatch_lifecycle.AdmissionDeadlineTest.test_failed_recovery_quarantines_following_pipe_writes) ... [driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> processing (submitted)
+[delivery][ALERT][TIMEOUT] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa admission_timeout; admission/terminal not assumed; no automatic replay
+[delivery][ALERT] CLI recovery required; FIFO dispatch quarantined: RuntimeError: driver has no safe transport abort
+ok
+test_missing_accepted_uses_admission_deadline_and_recovers (test_dispatch_lifecycle.AdmissionDeadlineTest.test_missing_accepted_uses_admission_deadline_and_recovers) ... [driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> processing (submitted, awaiting ack, turn=old-turn)
+[delivery][ALERT][TIMEOUT] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa admission_timeout; admission/terminal not assumed; no automatic replay
+[delivery][RECOVERED] CLI transport replaced; prior unknown delivery is not replayed
+[driver-adapter] deliver id=dw-dlv_deadline-next -> done (turn=new-turn)
+[delivery] done id=dw-dlv_deadline-next source=fixture (turn=new-turn)
+ok
+test_prior_nonterminal_wait_is_aborted_before_replacement_dispatch (test_dispatch_lifecycle.AdmissionDeadlineTest.test_prior_nonterminal_wait_is_aborted_before_replacement_dispatch) ... [delivery][ALERT][BUSY_ADMISSION_LONG_WAIT] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa driver=claude wait_seconds=0; still waiting, not submitted
+[delivery][ALERT][TIMEOUT] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa admission_timeout; admission/terminal not assumed; no automatic replay
+[delivery][RECOVERED] CLI transport replaced; prior unknown delivery is not replayed
+ok
+test_real_blocked_stdin_killed_before_buffered_close_and_next_dispatch (test_dispatch_lifecycle.AdmissionDeadlineTest.test_real_blocked_stdin_killed_before_buffered_close_and_next_dispatch) ... [delivery][ALERT][TIMEOUT] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa admission_timeout; admission/terminal not assumed; no automatic replay
+[delivery][RECOVERED] CLI transport replaced; prior unknown delivery is not replayed
+[driver-adapter] deliver id=dw-next -> done (turn=next)
+[delivery] done id=dw-next source=fixture (turn=next)
+ok
+test_busy_configuration_default_and_override (test_dispatch_lifecycle.BusyAdmissionTest.test_busy_configuration_default_and_override) ... /tmp/wt-coder56-delivery-backlog-p2bc-20261203/tools/sessionhelper/sessionhelper/inbox.py:102: ResourceWarning: unclosed file <_io.FileIO name=5 mode='rb' closefd=True>
+  db.execute("""CREATE TABLE IF NOT EXISTS delivery_inbox_read (
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/wt-coder56-delivery-backlog-p2bc-20261203/tools/sessionhelper/sessionhelper/inbox.py:102: ResourceWarning: unclosed file <_io.FileIO name=6 mode='rb' closefd=True>
+  db.execute("""CREATE TABLE IF NOT EXISTS delivery_inbox_read (
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_cancelled_waiter_cannot_cross_submission_boundary (test_dispatch_lifecycle.BusyAdmissionTest.test_cancelled_waiter_cannot_cross_submission_boundary) ... ok
+test_claude_bad_transport_old_handling (test_dispatch_lifecycle.BusyAdmissionTest.test_claude_bad_transport_old_handling) ... ok
+test_claude_busy90_once (test_dispatch_lifecycle.BusyAdmissionTest.test_claude_busy90_once) ... ok
+test_claude_limit_warns_without_cancelling_late_submission (test_dispatch_lifecycle.BusyAdmissionTest.test_claude_limit_warns_without_cancelling_late_submission) ... ok
+test_claude_stuck_writer_has_no_busy_exemption (test_dispatch_lifecycle.BusyAdmissionTest.test_claude_stuck_writer_has_no_busy_exemption) ... ok
+test_codex_bad_transport_old_handling (test_dispatch_lifecycle.BusyAdmissionTest.test_codex_bad_transport_old_handling) ... ok
+test_codex_busy90_once (test_dispatch_lifecycle.BusyAdmissionTest.test_codex_busy90_once) ... ok
+test_codex_limit_warns_without_cancelling_late_submission (test_dispatch_lifecycle.BusyAdmissionTest.test_codex_limit_warns_without_cancelling_late_submission) ... ok
+test_codex_stuck_writer_has_no_busy_exemption (test_dispatch_lifecycle.BusyAdmissionTest.test_codex_stuck_writer_has_no_busy_exemption) ... ok
+test_disconnected_transport_has_no_busy_exemption (test_dispatch_lifecycle.BusyAdmissionTest.test_disconnected_transport_has_no_busy_exemption) ... ok
+test_possible_submission_has_no_busy_exemption (test_dispatch_lifecycle.BusyAdmissionTest.test_possible_submission_has_no_busy_exemption) ... ok
+test_restart_recovers_proven_busy_head_before_later_delivery (test_dispatch_lifecycle.BusyAdmissionTest.test_restart_recovers_proven_busy_head_before_later_delivery) ... ok
+test_submission_boundary_cannot_be_cancelled (test_dispatch_lifecycle.BusyAdmissionTest.test_submission_boundary_cannot_be_cancelled) ... ok
+test_busy_timeout_setting_applies_after_boundary_not_during_wait (test_dispatch_lifecycle.BusyWaitRecoveryTest.test_busy_timeout_setting_applies_after_boundary_not_during_wait) ... ok
+test_restart_restores_busy_head_fifo_and_writer_runs_once_after_release (test_dispatch_lifecycle.BusyWaitRecoveryTest.test_restart_restores_busy_head_fifo_and_writer_runs_once_after_release) ... [delivery][ALERT][BUSY_ADMISSION_LONG_WAIT] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa driver=claude wait_seconds=0; still waiting, not submitted
+ok
+test_submission_boundary_restart_stays_manual_and_never_calls_writer (test_dispatch_lifecycle.BusyWaitRecoveryTest.test_submission_boundary_restart_stays_manual_and_never_calls_writer) ... ok
+test_submission_gate_persistence_failure_refuses_writer (test_dispatch_lifecycle.BusyWaitRecoveryTest.test_submission_gate_persistence_failure_refuses_writer) ... ok
+test_absent_blocker_journal_is_not_reopened_on_each_idle_tick (test_dispatch_lifecycle.DispatchLifecycleTest.test_absent_blocker_journal_is_not_reopened_on_each_idle_tick) ... ok
+test_busy_wait_persists_before_one_hub_busy_requeue_request (test_dispatch_lifecycle.DispatchLifecycleTest.test_busy_wait_persists_before_one_hub_busy_requeue_request) ... ok
+test_cancel_and_dispatch_have_single_atomic_winner (test_dispatch_lifecycle.DispatchLifecycleTest.test_cancel_and_dispatch_have_single_atomic_winner) ... ok
+test_claude_error_result_cannot_be_persisted_as_successful_done (test_dispatch_lifecycle.DispatchLifecycleTest.test_claude_error_result_cannot_be_persisted_as_successful_done) ... ok
+test_claude_partial_stream_only_refreshes_progress_without_admission_or_output (test_dispatch_lifecycle.DispatchLifecycleTest.test_claude_partial_stream_only_refreshes_progress_without_admission_or_output) ... ok
+test_claude_submitted_local_uuid_is_not_admission (test_dispatch_lifecycle.DispatchLifecycleTest.test_claude_submitted_local_uuid_is_not_admission) ... ok
+test_enqueue_and_duplicate_never_fire_admission_callback (test_dispatch_lifecycle.DispatchLifecycleTest.test_enqueue_and_duplicate_never_fire_admission_callback) ... ok
+test_failure_receipt_without_original_times_cannot_reopen_unknown (test_dispatch_lifecycle.DispatchLifecycleTest.test_failure_receipt_without_original_times_cannot_reopen_unknown) ... [driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> failed (result failed: error_max_turns)
+[delivery][LATE_ACCEPTED] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; accepted-only cannot reopen admission
+[delivery] failed id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa source=pipe (result failed: error_max_turns)
+ok
+test_intent_precedes_rpc_and_exception_never_replays (test_dispatch_lifecycle.DispatchLifecycleTest.test_intent_precedes_rpc_and_exception_never_replays) ... [driver-adapter][FAILED] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa deliver raised: connection lost after request
+[driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> unknown (no evidence)
+ok
+test_lost_claude_pipe_recovery_isolates_without_blocking_fifo (test_dispatch_lifecycle.DispatchLifecycleTest.test_lost_claude_pipe_recovery_isolates_without_blocking_fifo) ... ok
+test_native_terminal_preserves_turn_and_original_times (test_dispatch_lifecycle.DispatchLifecycleTest.test_native_terminal_preserves_turn_and_original_times) ... ok
+test_non_durable_human_command_does_not_require_hub_ledger (test_dispatch_lifecycle.DispatchLifecycleTest.test_non_durable_human_command_does_not_require_hub_ledger) ... [driver-adapter] deliver id=dw-human -> done (turn=human-turn)
+[delivery] done id=dw-human source=protocol (turn=human-turn)
+ok
+test_presubmit_binding_mismatch_stays_fifo_head_even_when_driver_unhealthy (test_dispatch_lifecycle.DispatchLifecycleTest.test_presubmit_binding_mismatch_stays_fifo_head_even_when_driver_unhealthy) ... ok
+test_recovery_query_does_not_dispatch_admitted_or_uncertain_rows (test_dispatch_lifecycle.DispatchLifecycleTest.test_recovery_query_does_not_dispatch_admitted_or_uncertain_rows) ... ok
+test_restore_only_queries_bound_request_and_never_calls_deliver (test_dispatch_lifecycle.DispatchLifecycleTest.test_restore_only_queries_bound_request_and_never_calls_deliver) ... [driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> unknown (no remote proof)
+ok
+test_watchdog_event_does_not_fabricate_turn_terminal (test_dispatch_lifecycle.DispatchLifecycleTest.test_watchdog_event_does_not_fabricate_turn_terminal) ... ok
+test_compare_serialized_wire_time_not_unrounded_float (test_dispatch_lifecycle.MixedPrecisionGuardTest.test_compare_serialized_wire_time_not_unrounded_float) ... ok
+test_consistent_original_terminal_can_close_pending (test_dispatch_lifecycle.MixedPrecisionGuardTest.test_consistent_original_terminal_can_close_pending) ... ok
+test_mixed_precision_blocks_pending_and_confirmed_injected_ack (test_dispatch_lifecycle.MixedPrecisionGuardTest.test_mixed_precision_blocks_pending_and_confirmed_injected_ack) ... ok
+test_pending_survives_restart_and_identical_evidence_without_new_ack (test_dispatch_lifecycle.MixedPrecisionGuardTest.test_pending_survives_restart_and_identical_evidence_without_new_ack) ... ok
+test_pending_wire_timestamp_is_authoritative_over_inbox_value (test_dispatch_lifecycle.MixedPrecisionGuardTest.test_pending_wire_timestamp_is_authoritative_over_inbox_value) ... ok
+test_claude_times_are_first_native_receipt_and_result_observations (test_dispatch_lifecycle.NativeEvidenceTimeTest.test_claude_times_are_first_native_receipt_and_result_observations) ... ok
+test_codex_times_require_original_started_observation (test_dispatch_lifecycle.NativeEvidenceTimeTest.test_codex_times_require_original_started_observation) ... ok
+test_authentication_rejection_is_not_retried_or_fifo_released (test_dispatch_lifecycle.PresubmitRecoveryStartRetryTest.test_authentication_rejection_is_not_retried_or_fifo_released) ... [delivery][ALERT] CLI recovery required; FIFO dispatch quarantined: JsonRpcError: initialize failed: error_class=authentication rpc_code=401
+ok
+test_event_bridge_resubscribes_after_recovery_event_is_set (test_dispatch_lifecycle.PresubmitRecoveryStartRetryTest.test_event_bridge_resubscribes_after_recovery_event_is_set) ... ok
+test_repeated_timeout_then_initialize_rpc_error_recovers_fifo_once (test_dispatch_lifecycle.PresubmitRecoveryStartRetryTest.test_repeated_timeout_then_initialize_rpc_error_recovers_fifo_once) ... [delivery][WARN] transient pre-submit CLI recovery start failed; keeping FIFO quarantined for retry attempt=1
+[delivery][WARN] transient pre-submit CLI recovery start failed; keeping FIFO quarantined for retry attempt=2
+[delivery][RECOVERED] CLI transport replaced; prior unknown delivery is not replayed
+ok
+test_set_recovery_event_does_not_mask_unhealthy_driver_reconnect (test_dispatch_lifecycle.PresubmitRecoveryStartRetryTest.test_set_recovery_event_does_not_mask_unhealthy_driver_reconnect) ... [driver-adapter][WARN] driver unavailable (app-server connection lost); deliveries fail until reconnect
+[driver-adapter] driver reconnected attempt=1
+ok
+test_submission_marker_prevents_startup_retry (test_dispatch_lifecycle.PresubmitRecoveryStartRetryTest.test_submission_marker_prevents_startup_retry) ... [delivery][ALERT] CLI recovery required; FIFO dispatch quarantined: TimeoutError: synthetic recovery timeout
+ok
+test_admitted_turn_times_out_without_model_terminal_and_advances (test_dispatch_lifecycle.WatchdogQueueReleaseTest.test_admitted_turn_times_out_without_model_terminal_and_advances) ... [driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> processing (turn=turn-first)
+[delivery][ALERT][TIMEOUT] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa terminal_timeout; admission/terminal not assumed; no automatic replay
+[driver-adapter] deliver id=dw-dlv_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb -> done (turn=turn-second)
+ok
+test_historical_processed_is_not_native_terminal_evidence (test_dispatch_lifecycle.WatchdogQueueReleaseTest.test_historical_processed_is_not_native_terminal_evidence) ... [delivery][ALERT][TIMEOUT] id=dw-legacy-processed admission_timeout; admission/terminal not assumed; no automatic replay
+[delivery][ALERT] CLI recovery required; FIFO dispatch quarantined: RuntimeError: driver has no safe transport abort
+ok
+test_persisted_native_terminal_advances_despite_stale_poll (test_dispatch_lifecycle.WatchdogQueueReleaseTest.test_persisted_native_terminal_advances_despite_stale_poll) ... [driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> processing (turn=native-turn)
+ok
+test_persisted_terminal_consumes_admission_callback_before_release (test_dispatch_lifecycle.WatchdogQueueReleaseTest.test_persisted_terminal_consumes_admission_callback_before_release) ... ok
+test_unproven_claude_admission_times_out_and_advances (test_dispatch_lifecycle.WatchdogQueueReleaseTest.test_unproven_claude_admission_times_out_and_advances) ... [driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> processing (turn=turn-first)
+[delivery][ALERT][TIMEOUT] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa admission_timeout; admission/terminal not assumed; no automatic replay
+[delivery][RECOVERED] CLI transport replaced; prior unknown delivery is not replayed
+[driver-adapter] deliver id=dw-dlv_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb -> done (turn=turn-second)
+[delivery] done id=dw-dlv_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb source=fixture (turn=turn-second)
+ok
+
+======================================================================
+FAIL: test_counts_are_exact_seat_unadmitted_and_read_only (test_delivery_status.ReceiverBacklogTest.test_counts_are_exact_seat_unadmitted_and_read_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder56-delivery-backlog-p2bc-20261203/tools/sessionhelper/tests/test_delivery_status.py", line 201, in test_counts_are_exact_seat_unadmitted_and_read_only
+    self.assertEqual(inbox.backlog_counts(now=1000),(2,900),'DBL_LOCAL_SCOPE_AND_ADMISSION')
+AssertionError: Tuples differ: (3, 900) != (2, 900)
+
+First differing element 0:
+3
+2
+
+- (3, 900)
+?  ^
+
++ (2, 900)
+?  ^
+ : DBL_LOCAL_SCOPE_AND_ADMISSION
+
+----------------------------------------------------------------------
+Ran 100 tests in 11.738s
+
+FAILED (failures=1)

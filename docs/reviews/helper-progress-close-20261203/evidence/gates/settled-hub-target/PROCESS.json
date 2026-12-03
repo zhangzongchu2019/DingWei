@@ -1,0 +1,14 @@
+{
+  "pid": 3955635,
+  "pgid": 3955635,
+  "source": "1778f224194cd0c8a9f4cdd0bfecebc405518312",
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "TestInbox(Progress|Lag)",
+    "-count=1",
+    "-v"
+  ]
+}

@@ -1,0 +1,6 @@
+=== RUN   TestExternalHelperPathsAndLockRemainBounded
+    helper_0233_test.go:202: out-of-scope helper blob changed tools/sessionhelper/sessionhelper/inbox_lifecycle.py
+--- FAIL: TestExternalHelperPathsAndLockRemainBounded (0.35s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/version	0.349s
+FAIL

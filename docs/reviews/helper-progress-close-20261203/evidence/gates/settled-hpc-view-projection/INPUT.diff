@@ -1,0 +1,14 @@
+diff --git a/view-service/renderer-canary-sse.html b/view-service/renderer-canary-sse.html
+index 6676577bf..50c733fcf 100644
+--- a/view-service/renderer-canary-sse.html
++++ b/view-service/renderer-canary-sse.html
+@@ -1936,8 +1936,7 @@
+         const sameSample=old&&old.agent===agent&&sample.connection_seq===old.connection&&sample.sample_seq===old.seq;
+         if(old&&old.agent===agent&&(sample.connection_seq<old.connection||
+            (sample.connection_seq===old.connection&&(sample.connection_generation!==old.generation||
+-            sample.sample_instance!==old.instance||sample.sample_seq<old.seq||
+-            (sample.sample_seq===old.seq&&projection<=old.projection))))) return false;
++            sample.sample_instance!==old.instance||sample.sample_seq<=old.seq)))) return false;
+         // Keep the original bound even if a transient unknown cleared record.
+         const deadline=sameSample?Math.min(old.deadline,start+sample.remaining_fresh_ms):start+sample.remaining_fresh_ms;
+         this.last={agent,connection:sample.connection_seq,generation:sample.connection_generation,instance:sample.sample_instance,seq:sample.sample_seq,projection,deadline};

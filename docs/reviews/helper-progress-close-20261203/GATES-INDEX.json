@@ -1,0 +1,995 @@
+{
+  "derived_from": "unchanged START/RUN/INPUT/SUPERSEDED files; not fabricated raw log",
+  "gates": [
+    {
+      "label": "active-cache-baseline",
+      "source": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M internal/m8/inbox_progress_close_test.go\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "audited-canonical",
+      "source": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f",
+      "raw_process_rc": 143,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": true,
+      "is_mutation": false
+    },
+    {
+      "label": "audited-deadline-probe",
+      "source": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "audited-helper-scope",
+      "source": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "audited-hpc-cohort",
+      "source": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M internal/m8/inbox_lag.go\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "audited-hpc-deadline",
+      "source": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M view-service/renderer-canary-sse.html\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "audited-hpc-live-hook",
+      "source": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M internal/m8/terminal.go\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "audited-hpc-native-early",
+      "source": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M tools/sessionhelper/sessionhelper/driver_adapter.py\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "audited-hpc-old-hub",
+      "source": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M tools/sessionhelper/sessionhelper/app.py\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "audited-hpc-shared-projection",
+      "source": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M tools/sessionhelper/sessionhelper/inbox_progress.py\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "audited-hpc-unknown-early",
+      "source": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M tools/sessionhelper/sessionhelper/inbox_lifecycle.py\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "audited-hpc-view-projection",
+      "source": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M view-service/renderer-canary-sse.html\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "audited-pg-packages",
+      "source": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f",
+      "raw_process_rc": -15,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": true,
+      "is_mutation": false
+    },
+    {
+      "label": "audited-strict",
+      "source": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "backlog-chromium",
+      "source": "f38d08c03a9eed38f1a50bec5ddb0f51a58a3f7f",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "backlog-webkit",
+      "source": "f38d08c03a9eed38f1a50bec5ddb0f51a58a3f7f",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "baseline-helper",
+      "source": "b411016d9834ab57e3ca5e6faeff7c9d7251ecee",
+      "raw_process_rc": 1,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "browser-chromium",
+      "source": "63bc968d91c17ea761988415b0c7924ff7455cf8",
+      "raw_process_rc": 1,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "browser-webkit",
+      "source": "63bc968d91c17ea761988415b0c7924ff7455cf8",
+      "raw_process_rc": 1,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "browser2-chromium",
+      "source": "849546366ff4d0151551f772ec208404229c02ef",
+      "raw_process_rc": 1,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "browser2-webkit",
+      "source": "849546366ff4d0151551f772ec208404229c02ef",
+      "raw_process_rc": 1,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "browser3-chromium",
+      "source": "18dc6ee63f4b5a17fb4538aab7ae3aad5debde1c",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "browser3-webkit",
+      "source": "18dc6ee63f4b5a17fb4538aab7ae3aad5debde1c",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "canonical",
+      "source": "f38d08c03a9eed38f1a50bec5ddb0f51a58a3f7f",
+      "raw_process_rc": 143,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": true,
+      "is_mutation": false
+    },
+    {
+      "label": "deadline-gap-baseline",
+      "source": "f38d08c03a9eed38f1a50bec5ddb0f51a58a3f7f",
+      "raw_process_rc": 1,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "final-backlog-chromium",
+      "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7",
+      "raw_process_rc": 0,
+      "clean_tree_check": false,
+      "status_after": "?? .esc.err\n",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "final-backlog-webkit",
+      "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7",
+      "raw_process_rc": 0,
+      "clean_tree_check": false,
+      "status_after": "?? .esc.err\n",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "final-canonical",
+      "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7",
+      "raw_process_rc": 143,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": true,
+      "is_mutation": false
+    },
+    {
+      "label": "final-deadline-probe",
+      "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "final-hpc-cohort",
+      "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M internal/m8/inbox_lag.go\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final-hpc-deadline",
+      "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M view-service/renderer-canary-sse.html\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final-hpc-live-hook",
+      "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M internal/m8/terminal.go\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final-hpc-native-early",
+      "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M tools/sessionhelper/sessionhelper/driver_adapter.py\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final-hpc-old-hub",
+      "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M tools/sessionhelper/sessionhelper/app.py\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final-hpc-shared-projection",
+      "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M tools/sessionhelper/sessionhelper/inbox_progress.py\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final-hpc-unknown-early",
+      "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M tools/sessionhelper/sessionhelper/inbox_lifecycle.py\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final-hpc-view-projection",
+      "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M view-service/renderer-canary-sse.html\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final-inbox-chromium",
+      "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7",
+      "raw_process_rc": 0,
+      "clean_tree_check": false,
+      "status_after": "?? .esc.err\n",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "final-inbox-webkit",
+      "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7",
+      "raw_process_rc": 0,
+      "clean_tree_check": false,
+      "status_after": "?? .esc.err\n",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "final-pg-packages",
+      "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7",
+      "raw_process_rc": -15,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": true,
+      "is_mutation": false
+    },
+    {
+      "label": "final-renderer-status",
+      "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7",
+      "raw_process_rc": 0,
+      "clean_tree_check": false,
+      "status_after": "?? .esc.err\n",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "final-strict",
+      "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "final4-canonical",
+      "source": "f44781098d6f7edbfafe9481383f7aaa4d4d3927",
+      "raw_process_rc": 1,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "final4-deadline-probe",
+      "source": "f44781098d6f7edbfafe9481383f7aaa4d4d3927",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "final4-helper-scope",
+      "source": "f44781098d6f7edbfafe9481383f7aaa4d4d3927",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "final4-hpc-active-pin",
+      "source": "f44781098d6f7edbfafe9481383f7aaa4d4d3927",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M internal/m8/inbox_lag.go\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final4-hpc-cohort",
+      "source": "f44781098d6f7edbfafe9481383f7aaa4d4d3927",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M internal/m8/inbox_lag.go\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final4-hpc-deadline",
+      "source": "f44781098d6f7edbfafe9481383f7aaa4d4d3927",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M view-service/renderer-canary-sse.html\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final4-hpc-live-hook",
+      "source": "f44781098d6f7edbfafe9481383f7aaa4d4d3927",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M internal/m8/terminal.go\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final4-hpc-native-early",
+      "source": "f44781098d6f7edbfafe9481383f7aaa4d4d3927",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M tools/sessionhelper/sessionhelper/driver_adapter.py\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final4-hpc-old-hub",
+      "source": "f44781098d6f7edbfafe9481383f7aaa4d4d3927",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M tools/sessionhelper/sessionhelper/app.py\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final4-hpc-shared-projection",
+      "source": "f44781098d6f7edbfafe9481383f7aaa4d4d3927",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M tools/sessionhelper/sessionhelper/inbox_progress.py\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final4-hpc-unknown-early",
+      "source": "f44781098d6f7edbfafe9481383f7aaa4d4d3927",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M tools/sessionhelper/sessionhelper/inbox_lifecycle.py\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final4-hpc-view-projection",
+      "source": "f44781098d6f7edbfafe9481383f7aaa4d4d3927",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M view-service/renderer-canary-sse.html\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final4-layout-and-helper",
+      "source": "f44781098d6f7edbfafe9481383f7aaa4d4d3927",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "final4-pg-packages",
+      "source": "f44781098d6f7edbfafe9481383f7aaa4d4d3927",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "final4-strict",
+      "source": "f44781098d6f7edbfafe9481383f7aaa4d4d3927",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "final5-canonical",
+      "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "final5-deadline-probe",
+      "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "final5-helper-scope",
+      "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "final5-hpc-active-pin",
+      "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M internal/m8/inbox_lag.go\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final5-hpc-cohort",
+      "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M internal/m8/inbox_lag.go\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final5-hpc-deadline",
+      "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M view-service/renderer-canary-sse.html\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final5-hpc-live-hook",
+      "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M internal/m8/terminal.go\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final5-hpc-native-early",
+      "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M tools/sessionhelper/sessionhelper/driver_adapter.py\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final5-hpc-old-hub",
+      "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M tools/sessionhelper/sessionhelper/app.py\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final5-hpc-shared-projection",
+      "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M tools/sessionhelper/sessionhelper/inbox_progress.py\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final5-hpc-unknown-early",
+      "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M tools/sessionhelper/sessionhelper/inbox_lifecycle.py\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final5-hpc-view-projection",
+      "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M view-service/renderer-canary-sse.html\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "final5-nonhelper-preflight",
+      "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "final5-pg-packages",
+      "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "final5-strict",
+      "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "final5-view-copy",
+      "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "helper-scope-guard",
+      "source": "f38d08c03a9eed38f1a50bec5ddb0f51a58a3f7f",
+      "raw_process_rc": 1,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "helper-target",
+      "source": "a679eea56349b2e8808c16ff4be1c81ac185df50",
+      "raw_process_rc": 1,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "helper-target2",
+      "source": "63bc968d91c17ea761988415b0c7924ff7455cf8",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "helper-target3",
+      "source": "18dc6ee63f4b5a17fb4538aab7ae3aad5debde1c",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "hpc-cohort",
+      "source": "f38d08c03a9eed38f1a50bec5ddb0f51a58a3f7f",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M internal/m8/inbox_lag.go\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "hpc-live-hook",
+      "source": "f38d08c03a9eed38f1a50bec5ddb0f51a58a3f7f",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M internal/m8/terminal.go\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "hpc-native-early",
+      "source": "f38d08c03a9eed38f1a50bec5ddb0f51a58a3f7f",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M tools/sessionhelper/sessionhelper/driver_adapter.py\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "hpc-old-hub",
+      "source": "f38d08c03a9eed38f1a50bec5ddb0f51a58a3f7f",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M tools/sessionhelper/sessionhelper/app.py\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "hpc-shared-projection",
+      "source": "f38d08c03a9eed38f1a50bec5ddb0f51a58a3f7f",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M tools/sessionhelper/sessionhelper/inbox_progress.py\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "hpc-unknown-early",
+      "source": "f38d08c03a9eed38f1a50bec5ddb0f51a58a3f7f",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M tools/sessionhelper/sessionhelper/inbox_lifecycle.py\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "hpc-view-projection",
+      "source": "f38d08c03a9eed38f1a50bec5ddb0f51a58a3f7f",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M view-service/renderer-canary-sse.html\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "hub-target",
+      "source": "63bc968d91c17ea761988415b0c7924ff7455cf8",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "inbox-browser-chromium",
+      "source": "f38d08c03a9eed38f1a50bec5ddb0f51a58a3f7f",
+      "raw_process_rc": 0,
+      "clean_tree_check": false,
+      "status_after": "?? .esc.err\n",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "inbox-browser-webkit",
+      "source": "f38d08c03a9eed38f1a50bec5ddb0f51a58a3f7f",
+      "raw_process_rc": 0,
+      "clean_tree_check": false,
+      "status_after": "?? .esc.err\n",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "pg-packages",
+      "source": "f38d08c03a9eed38f1a50bec5ddb0f51a58a3f7f",
+      "raw_process_rc": -15,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": true,
+      "is_mutation": false
+    },
+    {
+      "label": "receipt-backlog-chromium",
+      "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "receipt-backlog-webkit",
+      "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "receipt-inbox-chromium",
+      "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "receipt-inbox-webkit",
+      "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "receipt-renderer-status",
+      "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "renderer-status",
+      "source": "f38d08c03a9eed38f1a50bec5ddb0f51a58a3f7f",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "settled-canonical",
+      "source": "1778f224194cd0c8a9f4cdd0bfecebc405518312",
+      "raw_process_rc": 1,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "settled-deadline-probe",
+      "source": "1778f224194cd0c8a9f4cdd0bfecebc405518312",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "settled-helper-scope",
+      "source": "1778f224194cd0c8a9f4cdd0bfecebc405518312",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "settled-hpc-active-pin",
+      "source": "1778f224194cd0c8a9f4cdd0bfecebc405518312",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M internal/m8/inbox_lag.go\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "settled-hpc-cohort",
+      "source": "1778f224194cd0c8a9f4cdd0bfecebc405518312",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M internal/m8/inbox_lag.go\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "settled-hpc-deadline",
+      "source": "1778f224194cd0c8a9f4cdd0bfecebc405518312",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M view-service/renderer-canary-sse.html\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "settled-hpc-live-hook",
+      "source": "1778f224194cd0c8a9f4cdd0bfecebc405518312",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M internal/m8/terminal.go\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "settled-hpc-native-early",
+      "source": "1778f224194cd0c8a9f4cdd0bfecebc405518312",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M tools/sessionhelper/sessionhelper/driver_adapter.py\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "settled-hpc-old-hub",
+      "source": "1778f224194cd0c8a9f4cdd0bfecebc405518312",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M tools/sessionhelper/sessionhelper/app.py\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "settled-hpc-shared-projection",
+      "source": "1778f224194cd0c8a9f4cdd0bfecebc405518312",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M tools/sessionhelper/sessionhelper/inbox_progress.py\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "settled-hpc-unknown-early",
+      "source": "1778f224194cd0c8a9f4cdd0bfecebc405518312",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M tools/sessionhelper/sessionhelper/inbox_lifecycle.py\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "settled-hpc-view-projection",
+      "source": "1778f224194cd0c8a9f4cdd0bfecebc405518312",
+      "raw_process_rc": 1,
+      "clean_tree_check": false,
+      "status_after": " M view-service/renderer-canary-sse.html\n",
+      "superseded": false,
+      "is_mutation": true
+    },
+    {
+      "label": "settled-hub-target",
+      "source": "1778f224194cd0c8a9f4cdd0bfecebc405518312",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "settled-pg-packages",
+      "source": "1778f224194cd0c8a9f4cdd0bfecebc405518312",
+      "raw_process_rc": -15,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": true,
+      "is_mutation": false
+    },
+    {
+      "label": "settled-strict",
+      "source": "1778f224194cd0c8a9f4cdd0bfecebc405518312",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    },
+    {
+      "label": "strict",
+      "source": "f38d08c03a9eed38f1a50bec5ddb0f51a58a3f7f",
+      "raw_process_rc": 0,
+      "clean_tree_check": true,
+      "status_after": "",
+      "superseded": false,
+      "is_mutation": false
+    }
+  ]
+}

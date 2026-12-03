@@ -1,0 +1,1 @@
+Test probe stalled under installed fake clock; stop own process group, preserve failure, add explicit watchdog and diagnostics before rerun.

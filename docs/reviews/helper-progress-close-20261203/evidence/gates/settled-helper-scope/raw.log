@@ -1,0 +1,4 @@
+=== RUN   TestExternalHelperPathsAndLockRemainBounded
+--- PASS: TestExternalHelperPathsAndLockRemainBounded (0.40s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/version	0.401s

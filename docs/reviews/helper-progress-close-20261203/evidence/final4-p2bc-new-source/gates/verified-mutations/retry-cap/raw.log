@@ -1,0 +1,9 @@
+{"Time":"2026-12-03T20:17:52.10604313Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/store"}
+{"Time":"2026-12-03T20:17:52.111069468Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Test":"TestDeliveryPersistenceRetryBudgetDoesNotTerminate"}
+{"Time":"2026-12-03T20:17:52.111101396Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Test":"TestDeliveryPersistenceRetryBudgetDoesNotTerminate","Output":"=== RUN   TestDeliveryPersistenceRetryBudgetDoesNotTerminate\n"}
+{"Time":"2026-12-03T20:17:52.306653229Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Test":"TestDeliveryPersistenceRetryBudgetDoesNotTerminate","Output":"    delivery_persistence_test.go:40: DBP_RETRY_BUDGET_MUST_NOT_TERMINATE: n=30 dead=true count=30 next=0001-01-01 00:00:00 +0000 UTC err=\u003cnil\u003e\n"}
+{"Time":"2026-12-03T20:17:52.320582788Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Test":"TestDeliveryPersistenceRetryBudgetDoesNotTerminate","Output":"--- FAIL: TestDeliveryPersistenceRetryBudgetDoesNotTerminate (0.21s)\n"}
+{"Time":"2026-12-03T20:17:52.322359404Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Test":"TestDeliveryPersistenceRetryBudgetDoesNotTerminate","Elapsed":0.21}
+{"Time":"2026-12-03T20:17:52.322378582Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Output":"FAIL\n"}
+{"Time":"2026-12-03T20:17:52.322413979Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Output":"FAIL\tgithub.com/zhangzongchu2019/dingwei/internal/store\t0.216s\n"}
+{"Time":"2026-12-03T20:17:52.322420938Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Elapsed":0.216}

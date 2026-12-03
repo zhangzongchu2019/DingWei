@@ -1,0 +1,65 @@
+[
+  {
+    "label": "final5-hpc-active-pin",
+    "rc": 1,
+    "business_red": true,
+    "assertion": "HPC_ACTIVE_COMPLETION_MUST_NOT_REAPPEAR_AFTER_CACHE_FLOOD",
+    "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271"
+  },
+  {
+    "label": "final5-hpc-deadline",
+    "rc": 1,
+    "business_red": true,
+    "assertion": "HPC_PROJECTION_AFTER_UNKNOWN_MUST_NOT_RENEW_ORIGINAL_DEADLINE",
+    "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271"
+  },
+  {
+    "label": "final5-hpc-unknown-early",
+    "rc": 1,
+    "business_red": true,
+    "assertion": "HPC_UNKNOWN_EARLY_RETURN_MUST_CLOSE_PROGRESS",
+    "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271"
+  },
+  {
+    "label": "final5-hpc-native-early",
+    "rc": 1,
+    "business_red": true,
+    "assertion": "HPC_NATIVE_EARLY_RETURN_MUST_CLOSE_PROGRESS",
+    "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271"
+  },
+  {
+    "label": "final5-hpc-shared-projection",
+    "rc": 1,
+    "business_red": true,
+    "assertion": "HPC_OLD_UNKNOWN_NOT_PENDING",
+    "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271"
+  },
+  {
+    "label": "final5-hpc-live-hook",
+    "rc": 1,
+    "business_red": true,
+    "assertion": "HPC_SAME_ID_COMPLETION_ONCE",
+    "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271"
+  },
+  {
+    "label": "final5-hpc-cohort",
+    "rc": 1,
+    "business_red": true,
+    "assertion": "HPC_TRUNCATED_COHORT_NO_GUESSED_COUNT",
+    "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271"
+  },
+  {
+    "label": "final5-hpc-view-projection",
+    "rc": 1,
+    "business_red": true,
+    "assertion": "AssertionError",
+    "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271"
+  },
+  {
+    "label": "final5-hpc-old-hub",
+    "rc": 1,
+    "business_red": true,
+    "assertion": "HPC_OLD_HUB_MUST_NOT_RECEIVE_NEW_SCHEMA",
+    "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271"
+  }
+]

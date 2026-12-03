@@ -1,0 +1,10 @@
+{
+  "audit_commit": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f",
+  "file": "internal/version/helper_0233_test.go",
+  "authorized_by": "d90a8c361d114963a876441ff79f50de",
+  "scope": "only three exact allowed paths plus two provenance comments; no guard logic or other path changes",
+  "byte_equivalence_after_removing_exact_authorized_block": true,
+  "prior_sha256": "151def095a9888d0aeca2a3afb50f50f19d764733143a8c38d9209e7640948f0",
+  "audit_sha256": "9d55a0f468e5705ce835e698d3e667d73392852a92e6ccef75cf9bf1b8713146",
+  "claim": "self verification only; independent review pending"
+}

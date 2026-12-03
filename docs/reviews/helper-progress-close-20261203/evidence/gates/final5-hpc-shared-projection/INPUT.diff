@@ -1,0 +1,13 @@
+diff --git a/tools/sessionhelper/sessionhelper/inbox_progress.py b/tools/sessionhelper/sessionhelper/inbox_progress.py
+index 3e4463a4d..90250e575 100644
+--- a/tools/sessionhelper/sessionhelper/inbox_progress.py
++++ b/tools/sessionhelper/sessionhelper/inbox_progress.py
+@@ -14,7 +14,7 @@ PROGRESS_ROWS_SQL = '''SELECT i.delivery_id,i.received_at,
+     CASE WHEN i.admitted_at IS NOT NULL AND i.processed_at IS NOT NULL
+               AND i.turn_outcome IN ('completed','interrupted','failed') THEN 'terminal'
+          WHEN i.admitted_at IS NOT NULL THEN 'model_admitted'
+-         WHEN i.state IN ('admission_unknown','admitted') THEN 'unknown'
++         
+          WHEN i.state IN ('failed','cancelled') THEN i.state
+          WHEN i.state='processed' AND p.stage='disk_received' THEN 'unknown'
+          ELSE COALESCE(p.stage,'unknown') END AS stage,

@@ -1,0 +1,15 @@
+{
+  "pid": 3962837,
+  "pgid": 3962837,
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestLegacyNonretryableFailureHoldsUnknownAndIgnoresLateBusy$",
+    "-count=1",
+    "-timeout=5m",
+    "-json"
+  ],
+  "source": "1778f224194cd0c8a9f4cdd0bfecebc405518312"
+}

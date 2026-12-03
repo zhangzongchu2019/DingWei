@@ -1,0 +1,15 @@
+{
+  "pid": 3931109,
+  "pgid": 3931109,
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-run",
+    "^TestFailureNoticeGlobalSweepPreservesNonterminalStates$",
+    "-count=1",
+    "-timeout=5m",
+    "-json"
+  ],
+  "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7"
+}

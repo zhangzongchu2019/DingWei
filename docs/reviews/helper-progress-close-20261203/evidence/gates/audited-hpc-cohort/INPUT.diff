@@ -1,0 +1,13 @@
+diff --git a/internal/m8/inbox_lag.go b/internal/m8/inbox_lag.go
+index d170601c0..4648d8c28 100644
+--- a/internal/m8/inbox_lag.go
++++ b/internal/m8/inbox_lag.go
+@@ -184,7 +184,7 @@ func (h *Hub) inboxLagForClient(ctx context.Context, c *sessionClient) map[strin
+ 	if s.Schema == "inbox-progress/v2" {
+ 		// A truncated cohort cannot support an exact subtraction. Do not
+ 		// guess or subtract a historical ID from another live unknown.
+-		if int64(unknownEntries) != s.Unknown {
++		if false && int64(unknownEntries) != s.Unknown {
+ 			result["status"] = "unknown"
+ 			return result
+ 		}

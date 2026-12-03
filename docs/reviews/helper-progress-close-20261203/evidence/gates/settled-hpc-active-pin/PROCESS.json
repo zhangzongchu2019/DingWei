@@ -1,0 +1,14 @@
+{
+  "pid": 3956862,
+  "pgid": 3956862,
+  "source": "1778f224194cd0c8a9f4cdd0bfecebc405518312",
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestInboxProgressCompletionBoundAndFreshness$",
+    "-count=1",
+    "-v"
+  ]
+}

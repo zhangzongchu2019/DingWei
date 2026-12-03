@@ -1,0 +1,15 @@
+{
+  "pid": 3981186,
+  "pgid": 3981186,
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestDeliveryCustodyOfflineTemporaryReadIsNotRevocation$",
+    "-count=1",
+    "-timeout=5m",
+    "-json"
+  ],
+  "source": "f44781098d6f7edbfafe9481383f7aaa4d4d3927"
+}

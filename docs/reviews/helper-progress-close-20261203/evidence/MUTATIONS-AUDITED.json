@@ -1,0 +1,58 @@
+[
+  {
+    "label": "audited-hpc-deadline",
+    "rc": 1,
+    "business_red": true,
+    "assertion": "HPC_PROJECTION_AFTER_UNKNOWN_MUST_NOT_RENEW_ORIGINAL_DEADLINE",
+    "source": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f"
+  },
+  {
+    "label": "audited-hpc-unknown-early",
+    "rc": 1,
+    "business_red": true,
+    "assertion": "HPC_UNKNOWN_EARLY_RETURN_MUST_CLOSE_PROGRESS",
+    "source": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f"
+  },
+  {
+    "label": "audited-hpc-native-early",
+    "rc": 1,
+    "business_red": true,
+    "assertion": "HPC_NATIVE_EARLY_RETURN_MUST_CLOSE_PROGRESS",
+    "source": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f"
+  },
+  {
+    "label": "audited-hpc-shared-projection",
+    "rc": 1,
+    "business_red": true,
+    "assertion": "HPC_OLD_UNKNOWN_NOT_PENDING",
+    "source": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f"
+  },
+  {
+    "label": "audited-hpc-live-hook",
+    "rc": 1,
+    "business_red": true,
+    "assertion": "HPC_SAME_ID_COMPLETION_ONCE",
+    "source": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f"
+  },
+  {
+    "label": "audited-hpc-cohort",
+    "rc": 1,
+    "business_red": true,
+    "assertion": "HPC_TRUNCATED_COHORT_NO_GUESSED_COUNT",
+    "source": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f"
+  },
+  {
+    "label": "audited-hpc-view-projection",
+    "rc": 1,
+    "business_red": true,
+    "assertion": "AssertionError",
+    "source": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f"
+  },
+  {
+    "label": "audited-hpc-old-hub",
+    "rc": 1,
+    "business_red": true,
+    "assertion": "HPC_OLD_HUB_MUST_NOT_RECEIVE_NEW_SCHEMA",
+    "source": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f"
+  }
+]

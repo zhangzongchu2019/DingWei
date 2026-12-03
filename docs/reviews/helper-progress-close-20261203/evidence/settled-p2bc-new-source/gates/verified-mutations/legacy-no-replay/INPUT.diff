@@ -1,0 +1,13 @@
+diff --git a/internal/m8/hub.go b/internal/m8/hub.go
+index a7db94c06..11f9a5afb 100644
+--- a/internal/m8/hub.go
++++ b/internal/m8/hub.go
+@@ -5108,7 +5108,7 @@ func (h *Hub) handleSessionDeliveryAck(ctx context.Context, c *sessionClient, en
+ 		if reason == "queue_full" && (d.DeliveredAt != nil || d.InjectedAt != nil) {
+ 			return true
+ 		}
+-		if reason != "queue_full" && !metaBool(env.Meta, "retryable") {
++		if false {
+ 			if err := h.Repo.UpdateSessionDelivery(ctx, id, "admission_unknown", "legacy_admission_unknown", h.now()); err != nil {
+ 				return true
+ 			}
