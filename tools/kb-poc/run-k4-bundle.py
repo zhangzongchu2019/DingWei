@@ -19,6 +19,23 @@ def stamp():
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
 
+def sh_quote(value):
+    return "'" + str(value).replace("'", "'\\''") + "'"
+
+
+def pgtest_wrapper(private, pgtool, pg_cache):
+    """O-1(kb-phase1 B1):内嵌 PG 与专用 pg 段同源使用 --pg-cache。
+
+    pgtest 工具缺省缓存根落在私有 HOME(离线宿主无已下载二进制),故生成 PGTEST_BIN
+    包装器,把 -cache-root 固定为与 run-k2-pg.py 相同的缓存;无需人工符号链接。
+    """
+    wrapper = private / "pgtest-cache-wrapper.sh"
+    wrapper.write_text("#!/bin/sh\nexec " + sh_quote(pgtool) +
+                       " -cache-root " + sh_quote(pg_cache) + ' "$@"\n')
+    wrapper.chmod(0o700)
+    return wrapper
+
+
 def cleanup_smoke(out, env, private):
     """Real owned server, successful run and failure after readiness, always reap."""
     binary = private / "demo"
@@ -116,9 +133,15 @@ def main():
     env["PATH"] = str(Path(sys.executable).parent) + os.pathsep + env.get("PATH", "/usr/bin:/bin")
     for key in ("DW_DESKTOP_INTEGRATION_PYTHON", "DW_HELPER_TEST_PYTHON", "DW_SPEC_E2E_PYTHON"):
         env[key] = sys.executable
+    pgtool = args.pgtool.resolve()
+    pg_cache = args.pg_cache.resolve()
+    wrapper = pgtest_wrapper(private, pgtool, pg_cache)
+    env["PGTEST_BIN"] = str(wrapper)
     result = {"source": source, "start": stamp(), "uid": os.getuid(), "stages": [],
               "environment": "allowlist; private HOME/WP/short TMPDIR; no inherited SH/DINGWEI or production credentials",
-              "private": str(private)}
+              "private": str(private),
+              "pg_cache": str(pg_cache), "pgtest_bin_wrapper": str(wrapper),
+              "embedded_pg_cache": "PGTEST_BIN wrapper pins -cache-root to --pg-cache for canonical and Go stages (O-1)"}
     rc = 1
     try:
         (out / "df-before.txt").write_text(subprocess.check_output(["df", "-h", str(ROOT), "/tmp"], text=True))

@@ -23,6 +23,15 @@ func main() {
 	}
 }
 
+// legacyKBEnv kb-phase1 设计 §14:旧 fsgrep 无授权旁路已关闭,DATAD_KB_DIR 不再接线任何
+// provider;受权 provider(kbpoc,先过滤后检索)的正式接线随 B2/B3 交付。
+func legacyKBEnv(dir string, logger *slog.Logger) datad.KBProvider {
+	if dir != "" {
+		logger.Warn("DATAD_KB_DIR 已忽略:旧 fsgrep KB 面按 kb-phase1 设计 §14 关闭,受权 provider 接线随 B2/B3 交付")
+	}
+	return nil
+}
+
 func run() error {
 	logger := slog.New(slog.NewTextHandler(os.Stdout, nil))
 	cfg := datad.Config{Logger: logger}
@@ -62,10 +71,7 @@ func run() error {
 		return fmt.Errorf("DATAD_PG_DSN required (or DATAD_STORE_MEM=1 for dev)")
 	}
 
-	if dir := os.Getenv("DATAD_KB_DIR"); dir != "" {
-		cfg.KB = &datad.FSGrepProvider{Dir: dir}
-		logger.Info("kb provider=fsgrep", "dir", dir)
-	}
+	cfg.KB = legacyKBEnv(os.Getenv("DATAD_KB_DIR"), logger)
 
 	addr := os.Getenv("DATAD_ADDR")
 	if addr == "" {
