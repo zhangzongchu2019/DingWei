@@ -1,0 +1,33 @@
+{
+  "command": [
+    "python3",
+    "/tmp/def-guide-check.py",
+    "mutant",
+    "codex",
+    "1"
+  ],
+  "phase": "verification",
+  "label": "remove-claude-binding",
+  "uid": 1001,
+  "start": "2026-12-02T17:42:32.255758+00:00",
+  "source": "c73fcac75a8a6a545b0036425b062dbd4c1499ba",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; DEF-GUIDE-STAGING-001 isolated validation; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.wwtt7poe",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    1.9814453125,
+    2.14404296875,
+    1.99658203125
+  ],
+  "status_before": "",
+  "loadavg_end": [
+    1.9814453125,
+    2.14404296875,
+    1.99658203125
+  ],
+  "status_after": "",
+  "rc": 0,
+  "end": "2026-12-02T17:42:34.897150+00:00"
+}

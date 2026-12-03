@@ -1,0 +1,263 @@
+{
+  "canonical": 1,
+  "helper": [
+    {
+      "actual": 1485,
+      "actual_SH_DRIVER": "claude",
+      "expected": 1485,
+      "files": 109,
+      "groups": [
+        1473,
+        12
+      ],
+      "profile": "claude",
+      "rc": 0
+    },
+    {
+      "actual": 1485,
+      "actual_SH_DRIVER": "codex",
+      "expected": 1485,
+      "files": 109,
+      "groups": [
+        1473,
+        12
+      ],
+      "profile": "codex",
+      "rc": 0
+    }
+  ],
+  "tail_stages": [
+    {
+      "kind": "python",
+      "name": "deploy/image/supervisord/test_verify_supervisor_template.py",
+      "counts": [
+        15
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "deploy/ops/hosted-image/test_start.py",
+      "counts": [
+        20
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "deploy/ops/hosted-image/test_build_definition.py",
+      "counts": [
+        18
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "deploy/ops/hosted-claude-image/test_claude_start.py",
+      "counts": [
+        34
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "deploy/test_build_entrypoints.py",
+      "counts": [
+        17
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "deploy/test_file_service_deploy.py",
+      "counts": [
+        10
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "deploy/test_generate_console_seed.py",
+      "counts": [
+        14
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "deploy/test_invariants_alert_route.py",
+      "counts": [
+        1
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "deploy/test_invariants_expected_hashes.py",
+      "counts": [
+        6
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "deploy/test_preview_console.py",
+      "counts": [
+        9
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "deploy/test_validate_console_seed.py",
+      "counts": [
+        11
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "view-service/test_check_public_view_deploy.py",
+      "counts": [
+        3
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "view-service/test_md_render_core.py",
+      "counts": [
+        12
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "view-service/test_provenance_flag_injection.py",
+      "counts": [
+        11
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "view-service/test_renderer_iter2.py",
+      "counts": [
+        7
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "view-service/test_view_page_store.py",
+      "counts": [
+        13
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "view-service/test_view_service.py",
+      "counts": [
+        50
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "view-service/test_view_error_logging.py",
+      "counts": [
+        2
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "view-service/test_health_auth.py",
+      "counts": [
+        16
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "view-service/test_agent_disk_resource.py",
+      "counts": [
+        9
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "view-service/test_inbox_lag_resource.py",
+      "counts": [
+        8
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "view-service/test_view_refresh.py",
+      "counts": [
+        5
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "view-service/test_mux_projection.py",
+      "counts": [
+        6
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "view-service/test_mux_projection_failure.py",
+      "counts": [
+        3
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "view-service/test_cost_paused.py",
+      "counts": [
+        9
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "view-service/test_mux_cost_seed.py",
+      "counts": [
+        9
+      ],
+      "failed": false
+    },
+    {
+      "kind": "python",
+      "name": "view-service/test_view_unlock_v2_integration.py",
+      "counts": [
+        1
+      ],
+      "failed": false
+    },
+    {
+      "kind": "shell",
+      "name": "deploy/test-view-service-release.sh",
+      "counts": [],
+      "failed": false
+    },
+    {
+      "kind": "shell",
+      "name": "scripts/test-desktop-hub-roundtrip.sh",
+      "counts": [],
+      "failed": false
+    }
+  ],
+  "python_cases": 319,
+  "python_files": 27,
+  "shell_files": 2,
+  "build_tests_ok": true
+}

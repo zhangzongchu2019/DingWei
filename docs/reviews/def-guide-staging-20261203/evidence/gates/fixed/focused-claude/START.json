@@ -1,0 +1,26 @@
+{
+  "command": [
+    "python3",
+    "scripts/test-helper-suite.py",
+    "--driver",
+    "claude",
+    "--pattern",
+    "test_guide_staging.py"
+  ],
+  "phase": "fixed",
+  "label": "focused-claude",
+  "uid": 1001,
+  "start": "2026-12-02T17:42:57.517822+00:00",
+  "source": "c73fcac75a8a6a545b0036425b062dbd4c1499ba",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; DEF-GUIDE-STAGING-001 isolated validation; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.0xmss81l",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    1.943359375,
+    2.11669921875,
+    1.99267578125
+  ],
+  "status_before": ""
+}

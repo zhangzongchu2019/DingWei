@@ -1,0 +1,12 @@
+{
+  "pid": 2889262,
+  "pgid": 2889262,
+  "command": [
+    "python3",
+    "/tmp/def-guide-check.py",
+    "mutant",
+    "codex",
+    "1"
+  ],
+  "source": "c73fcac75a8a6a545b0036425b062dbd4c1499ba"
+}

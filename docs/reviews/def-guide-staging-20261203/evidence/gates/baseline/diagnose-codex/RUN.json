@@ -1,0 +1,31 @@
+{
+  "command": [
+    "python3",
+    "/tmp/def-guide-diagnose.py",
+    "codex"
+  ],
+  "phase": "baseline",
+  "label": "diagnose-codex",
+  "uid": 1001,
+  "start": "2026-12-02T17:36:04.790877+00:00",
+  "source": "b8f440c39ef91dd6362839ec9bcbf96afa8fca80",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; DEF-GUIDE-STAGING-001 isolated validation; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.zco765uu",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    2.6962890625,
+    2.064453125,
+    1.89697265625
+  ],
+  "status_before": "",
+  "loadavg_end": [
+    2.64013671875,
+    2.06298828125,
+    1.89794921875
+  ],
+  "status_after": "",
+  "rc": 0,
+  "end": "2026-12-02T17:36:05.819226+00:00"
+}
