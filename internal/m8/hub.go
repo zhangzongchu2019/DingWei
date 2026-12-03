@@ -75,6 +75,8 @@ type ViewPageUnlockRequest struct {
 }
 
 type Hub struct {
+	receiverBacklogViews    map[string]*receiverBacklogView // mu; bounded observational cache
+	receiverBacklogWorkers  chan struct{}                   // mu; nonblocking admission, max8
 	fr1DispatchLanes        stickyLanes
 	fr1ReconcileMu          sync.Mutex
 	fr1ReconcileCursor      string
@@ -285,27 +287,30 @@ type client struct {
 }
 
 type sessionClient struct {
-	targetResolveNonce  string // stateMu; current authenticated WS only
-	targetResolveWindow time.Time
-	targetResolveCount  int
-	inputSafetyV1       bool
-	inputSafety         *injectionSafetyState
-	ingress             *sessionIngress
-	credentialIdentity  bool
-	writeGate           chan struct{}
-	writeGateOnce       sync.Once
-	touchNotify         chan struct{}
-	lastPongAt          time.Time
-	lastReadAt          time.Time
-	subAgentMu          sync.Mutex // serializes scoped writes with reports/closure
-	subAgentsV1         bool       // stateMu; only current credential connection can negotiate
-	subTreeReady        bool
-	subTreeRevision     int64
-	inboxLag            *inboxLagCache // Observational, bound to this authenticated connection.
-	lastInboxAttempt    time.Time
-	lastInboxQuery      time.Time
-	defaultRulesV1      bool
-	lastRulesAttempt    time.Time
+	targetResolveNonce       string // stateMu; current authenticated WS only
+	targetResolveWindow      time.Time
+	targetResolveCount       int
+	inputSafetyV1            bool
+	inputSafety              *injectionSafetyState
+	ingress                  *sessionIngress
+	credentialIdentity       bool
+	writeGate                chan struct{}
+	writeGateOnce            sync.Once
+	touchNotify              chan struct{}
+	lastPongAt               time.Time
+	lastReadAt               time.Time
+	subAgentMu               sync.Mutex // serializes scoped writes with reports/closure
+	subAgentsV1              bool       // stateMu; only current credential connection can negotiate
+	subTreeReady             bool
+	subTreeRevision          int64
+	receiverBacklogRequested bool                  // stateMu; opt-in sender receipt extension.
+	receiverBacklog          *receiverBacklogCache // Advisory, current authenticated connection only.
+	lastBacklogAttempt       time.Time
+	inboxLag                 *inboxLagCache // Observational, bound to this authenticated connection.
+	lastInboxAttempt         time.Time
+	lastInboxQuery           time.Time
+	defaultRulesV1           bool
+	lastRulesAttempt         time.Time
 
 	heartbeat            *sessionHeartbeatCache // Observational self-report, bound to this authenticated connection.
 	lastHeartbeatAttempt time.Time              // Read/written under h.mu; rejected attempts do not renew the cache.
@@ -457,6 +462,8 @@ func New(repo store.Repository, consoleAuthMode ConsoleAuthMode) *Hub {
 		ClarificationReplyAuthorities: map[string]ClarificationReplyAuthority{},
 		serviceClients:                map[string]*client{},
 		sessionClients:                map[string]map[string]*sessionClient{},
+		receiverBacklogViews:          map[string]*receiverBacklogView{},
+		receiverBacklogWorkers:        make(chan struct{}, 8),
 		keyAccounts:                   map[string]map[string]bool{},
 		botChannels:                   map[string]string{},
 		botNames:                      map[string]string{},
@@ -1534,6 +1541,9 @@ func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmi
 		}
 		// R-V2-AGENT-FILE-UPLOAD：取文件票原先只在带 target_bot 的连接上分派（见上）；托管席与多数自备 helper 不带 target_bot，
 		// 取票信封会落进普通路由。这里对其余已认证会话同样就地应答（票绑定本连接的 owner／会话，信封自报的身份一律不看）。
+		if h.handleReceiverBacklogHeartbeat(r.Context(), c, env) {
+			continue
+		}
 		if h.handleInboxLagControl(r.Context(), c, env) {
 			continue
 		}
@@ -4701,7 +4711,7 @@ func (h *Hub) routeToSession(ctx context.Context, keyID, sessionName string, env
 			stored, created, e := repo.CommitOutboundSessionDelivery(ctx, *intent, delivery)
 			enqueueErr = e
 			if e == nil && !created {
-				h.writeQueuedReceiptToSource(ctx, env, receiptNonce, stored.DeliveryID)
+				h.writeQueuedReceiptToSource(ctx, env, receiptNonce, stored.DeliveryID, keyID, sessionName, targetAgentID)
 				return nil
 			}
 		} else {
@@ -4715,7 +4725,7 @@ func (h *Hub) routeToSession(ctx context.Context, keyID, sessionName string, env
 			return err
 		}
 		if wantReceipt {
-			h.writeQueuedReceiptToSource(ctx, env, receiptNonce, deliveryID)
+			h.writeQueuedReceiptToSource(ctx, env, receiptNonce, deliveryID, keyID, sessionName, targetAgentID)
 		}
 		h.publishInputObservation(keyID, sessionName, env, deliveryID, "hub_received", "primary", true, c)
 		h.publishSourceCopyObservation(env, deliveryID, "hub_received")
@@ -5033,6 +5043,8 @@ func (h *Hub) handleSessionDeliveryAck(ctx context.Context, c *sessionClient, en
 	if d.AckProtocol == 2 {
 		return h.handleDeliveryACKV2(ctx, c, env, d)
 	}
+	// Legacy ACK telemetry is advisory; it cannot change the ACK outcome.
+	h.observeReceiverBacklog(ctx, c, env.Meta["receiver_backlog"])
 	if metaInt(env.Meta, "ack_protocol") == 2 || state == "queued" || state == "admission_unknown" || d.State == "dead" || d.State == "cancelled" {
 		return true
 	}

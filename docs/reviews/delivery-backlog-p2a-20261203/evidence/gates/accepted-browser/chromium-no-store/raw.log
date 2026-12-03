@@ -1,0 +1,14 @@
+PASS DBL_PANEL_PRESENT
+PASS DBL_VISIBLE_SEPARATE_COUNTS
+FAIL DBL_NO_STORE AssertionError [ERR_ASSERTION]: DBL_NO_STORE
+    at /tmp/wt-coder56-delivery-backlog-p2a-20261203/view-service/console-receiver-backlog-regression.js:40:38
+    at async check (/tmp/wt-coder56-delivery-backlog-p2a-20261203/view-service/console-receiver-backlog-regression.js:28:57)
+    at async /tmp/wt-coder56-delivery-backlog-p2a-20261203/view-service/console-receiver-backlog-regression.js:40:2
+PASS DBL_UNKNOWN_NOT_ZERO
+PASS DBL_LOCAL_EXPIRY_NOT_FRESH_ZERO
+PASS DBL_SUBJECT_MISMATCH
+PASS DBL_LONG_TURN_AND_ALERT
+PASS DBL_READ_FAILURE_UNKNOWN
+PASS DBL_FIVE_NEIGHBOR_DRAFTS_AND_FRAMES
+PASS DBL_PLATFORM_TAB_AND_NO_POST
+DBL_BROWSER_RESULT {"engine":"chromium","passed":9,"failed":1,"mutation":"no-store"}

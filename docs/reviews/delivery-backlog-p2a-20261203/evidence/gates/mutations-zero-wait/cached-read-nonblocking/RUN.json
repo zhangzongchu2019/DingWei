@@ -1,0 +1,35 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestReceiverBacklogSlowReadsDoNotDelayHostedWS/delay$",
+    "-count=1",
+    "-v"
+  ],
+  "phase": "mutations-zero-wait",
+  "label": "cached-read-nonblocking",
+  "uid": 1001,
+  "start": "2026-12-03T08:21:16.574631+00:00",
+  "source": "d3dabd6674c3de90391e1a13c0dc6e58af2c9424",
+  "dirty": true,
+  "input_diff_sha256": "76577c2a36f6e455824a4759d4b895ae731f24921c1257cdc53cc6c73de94b33",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.s9au1r10",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    5.25927734375,
+    3.689453125,
+    3.42529296875
+  ],
+  "status_before": " M internal/m8/inbox_lag.go\n",
+  "loadavg_end": [
+    5.634765625,
+    3.87353515625,
+    3.4921875
+  ],
+  "status_after": " M internal/m8/inbox_lag.go\n",
+  "rc": 1,
+  "end": "2026-12-03T08:21:41.011221+00:00"
+}

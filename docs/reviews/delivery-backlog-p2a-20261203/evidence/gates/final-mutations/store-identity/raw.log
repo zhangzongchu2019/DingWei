@@ -1,0 +1,6 @@
+=== RUN   TestDeliveryBacklogExactIdentityAndUnreceivedStates
+    delivery_backlog_test.go:30: DBL_STORE_SCOPE {Queued:3 Oldest:2026-12-03 06:32:25.379434224 +0000 UTC UnknownScope:false} err=<nil>
+--- FAIL: TestDeliveryBacklogExactIdentityAndUnreceivedStates (0.20s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	0.203s
+FAIL

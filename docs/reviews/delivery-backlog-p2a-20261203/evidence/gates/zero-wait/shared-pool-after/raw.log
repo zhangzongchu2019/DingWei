@@ -1,0 +1,8 @@
+=== RUN   TestDeliveryBacklogExactIdentityAndUnreceivedStates
+--- PASS: TestDeliveryBacklogExactIdentityAndUnreceivedStates (0.19s)
+=== RUN   TestDeliveryBacklogChildNamespaceAndSubsecondOrdering
+--- PASS: TestDeliveryBacklogChildNamespaceAndSubsecondOrdering (0.18s)
+=== RUN   TestDeliveryBacklogUsesSeparateReadPool
+--- PASS: TestDeliveryBacklogUsesSeparateReadPool (0.18s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/store	0.561s

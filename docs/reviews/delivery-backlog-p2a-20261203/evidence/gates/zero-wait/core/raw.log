@@ -1,0 +1,79 @@
+=== RUN   TestReceiverBacklogFreshnessReplayAndReplacement
+2026/12/03 08:05:12 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 08:05:12 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+--- PASS: TestReceiverBacklogFreshnessReplayAndReplacement (0.20s)
+=== RUN   TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown
+=== RUN   TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown/unsupported
+2026/12/03 08:05:12 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 08:05:12 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+=== RUN   TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown/unavailable
+2026/12/03 08:05:12 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 08:05:12 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+=== RUN   TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown/negative
+2026/12/03 08:05:13 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 08:05:13 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+=== RUN   TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown/identity-spoof
+2026/12/03 08:05:13 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 08:05:13 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+=== RUN   TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown/unbound
+2026/12/03 08:05:13 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 08:05:13 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+=== RUN   TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown/old-instance
+2026/12/03 08:05:13 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 08:05:13 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+--- PASS: TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown (1.14s)
+    --- PASS: TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown/unsupported (0.21s)
+    --- PASS: TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown/unavailable (0.19s)
+    --- PASS: TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown/negative (0.19s)
+    --- PASS: TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown/identity-spoof (0.19s)
+    --- PASS: TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown/unbound (0.18s)
+    --- PASS: TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown/old-instance (0.18s)
+=== RUN   TestReceiverBacklogThresholdsAreConfigurableAndObservational
+--- PASS: TestReceiverBacklogThresholdsAreConfigurableAndObservational (0.00s)
+=== RUN   TestReceiverBacklogFrameNeverBecomesBusinessOrACK
+2026/12/03 08:05:13 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 08:05:13 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+--- PASS: TestReceiverBacklogFrameNeverBecomesBusinessOrACK (0.18s)
+=== RUN   TestReceiverBacklogConsoleRequiresOwnerEvenWithoutRouteGuard
+2026/12/03 08:05:14 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 08:05:14 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+--- PASS: TestReceiverBacklogConsoleRequiresOwnerEvenWithoutRouteGuard (0.18s)
+=== RUN   TestReceiverBacklogDelayedACKAndWorkerCannotRenewSample
+=== RUN   TestReceiverBacklogDelayedACKAndWorkerCannotRenewSample/cached-ack
+2026/12/03 08:05:14 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 08:05:14 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+=== RUN   TestReceiverBacklogDelayedACKAndWorkerCannotRenewSample/worker-queue
+2026/12/03 08:05:14 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 08:05:14 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+--- PASS: TestReceiverBacklogDelayedACKAndWorkerCannotRenewSample (0.35s)
+    --- PASS: TestReceiverBacklogDelayedACKAndWorkerCannotRenewSample/cached-ack (0.18s)
+    --- PASS: TestReceiverBacklogDelayedACKAndWorkerCannotRenewSample/worker-queue (0.18s)
+=== RUN   TestReceiverBacklogSenderOwnDeliveryImmutableIdentityAndCurrentACL
+2026/12/03 08:05:14 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 08:05:14 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+    receiver_backlog_test.go:240: DBL_PROVENANCE_QUERY_DENIED row=historical result=map[delivery_id:dw-dlv_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb inbox_lag:map[clock_uncertain:false connection_seq:0 disk_not_admitted_count:1 dispatch_unknown_count:0 observed_at_ms:1796285114585 oldest_wait_ms:2400000 remaining_fresh_ms:9999 sample_seq:1 source:helper_self_report status:ok] ok:true phase:unknown source_message_id: status:ok]
+--- FAIL: TestReceiverBacklogSenderOwnDeliveryImmutableIdentityAndCurrentACL (0.18s)
+=== RUN   TestReceiverBacklogAuthenticatedWireReceiptAndQuery
+2026/12/03 08:05:14 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 08:05:14 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/03 08:05:14 session handshake timing key_id=u_zzc session=opus50ts total=2ms register=0s accept=0s conn_seq=0s onboard=1ms register_lock=0s
+2026/12/03 08:05:14 session handshake timing key_id=u_zzc session=lagtarget total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/12/03 08:05:14 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_reconnected released=0
+2026/12/03 08:05:14 session delivery lease release decision=requeue key_id=u_zzc session=lagtarget conn_seq=1 reason=session_reconnected released=0
+2026/12/03 08:05:14 session route decision=durable_queued key_id=u_zzc session=lagtarget client_present=true conn_seq=1 delivery_id=dw-dlv_342c7b39c95683b0f6d17c296f86635d source_message_id=6ed29da24bab7c0bffb3639fde67f145
+    receiver_backlog_test.go:357: DBL_WIRE_ACK_PIGGYBACK map[delivery_id:dw-dlv_342c7b39c95683b0f6d17c296f86635d inbox_lag:map[clock_uncertain:false connection_seq:1 disk_not_admitted_count:1 dispatch_unknown_count:0 observed_at_ms:1.796285114785e+12 oldest_wait_ms:2.40001e+06 remaining_fresh_ms:9989 sample_seq:1 source:helper_self_report status:ok] ok:true phase:adapter_queued receiver_backlog:map[as_of:<nil> hub_queued:1 oldest_pending_age_seconds:0 receiver_busy:<nil> receiver_local_pending:<nil> receiver_long_turn:<nil> stale:true] receiver_backlog_level:normal source_message_id:6ed29da24bab7c0bffb3639fde67f145 status:ok]
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[3,3,0,0,1075],"types":{"capabilities":[1,1,0,0,171],"delivery_ack":[1,1,0,0,454],"other":[1,1,0,0,450]}},"ingress_sources":[{"authenticated_session":"lagtarget","items":3}],"last_worker_type":"other","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":2,"authenticated_source":"hub"}],"outbound_types":{"other":[2,2,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":904,"queue_peak_items":2,"reader_age_ms":10,"reader_frame_bytes":450,"reader_frame_type":"text","reason":"reader_eof","session":"lagtarget","utc":"2026-12-03T08:05:14.796288211Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":10,"write_budget_ms":20000,"write_bytes":465}
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[3,3,0,0,790],"types":{"capabilities":[1,1,0,0,288],"outbound":[1,1,0,0,225],"status_query":[1,1,0,0,277]}},"ingress_sources":[{"authenticated_session":"opus50ts","items":3}],"last_worker_type":"delivery_status_query_v1","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":4,"authenticated_source":"hub"}],"outbound_types":{"other":[2,2,0],"receipt":[1,1,0],"status_query":[1,1,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":288,"queue_peak_items":1,"reader_age_ms":0,"reader_frame_bytes":277,"reader_frame_type":"text","reason":"hub_shutdown","session":"opus50ts","utc":"2026-12-03T08:05:14.79640116Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":5000,"write_bytes":916}
+2026/12/03 08:05:14 session delivery lease release decision=requeue key_id=u_zzc session=lagtarget conn_seq=1 reason=session_disconnected released=0
+2026/12/03 08:05:14 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=0
+--- FAIL: TestReceiverBacklogAuthenticatedWireReceiptAndQuery (0.21s)
+=== RUN   TestReceiverBacklogHostedScalarQueryDoesNotEnableOSMetrics
+2026/12/03 08:05:14 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 08:05:14 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/03 08:05:14 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+    receiver_backlog_test.go:422: DBL_HOSTED_BACKLOG_QUERY map[delivery_id:dw-dlv_ffffffffffffffffffffffffffffffff inbox_lag:map[source:helper_self_report status:unknown] ok:true phase:unknown source_message_id: status:ok]
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[1,1,0,0,261],"types":{"status_query":[1,1,0,0,261]}},"ingress_sources":[{"authenticated_session":"opus50ts","items":1}],"last_worker_type":"delivery_status_query_v1","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":2,"authenticated_source":"hub"}],"outbound_types":{"other":[1,1,0],"status_query":[1,1,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":261,"queue_peak_items":1,"reader_age_ms":0,"reader_frame_bytes":261,"reader_frame_type":"text","reason":"hub_shutdown","session":"opus50ts","utc":"2026-12-03T08:05:14.994913774Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":5000,"write_bytes":483}
+--- FAIL: TestReceiverBacklogHostedScalarQueryDoesNotEnableOSMetrics (0.20s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	2.643s
+FAIL

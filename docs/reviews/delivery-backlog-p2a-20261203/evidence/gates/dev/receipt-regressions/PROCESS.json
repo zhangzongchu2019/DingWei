@@ -1,0 +1,16 @@
+{
+  "pid": 3323960,
+  "pgid": 3323960,
+  "command": [
+    "/tmp/coder-0232-locked-venv/bin/python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/sessionhelper/tests",
+    "-p",
+    "test_outbound*.py",
+    "-v"
+  ],
+  "source": "1d5941bc690182d7c54250833e665229f9614cb5"
+}

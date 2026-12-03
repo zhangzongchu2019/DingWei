@@ -1,0 +1,13 @@
+diff --git a/tools/sessionhelper/sessionhelper/app.py b/tools/sessionhelper/sessionhelper/app.py
+index 1043e6447..21a5d6b12 100644
+--- a/tools/sessionhelper/sessionhelper/app.py
++++ b/tools/sessionhelper/sessionhelper/app.py
+@@ -2452,7 +2452,7 @@ class SessionHelper(SubAgentConnection):
+         headers = getattr(getattr(ws, 'response', None), 'headers', {})
+         self._receiver_backlog_connection = ws
+         self._receiver_backlog_cached = None  # New connection must start unknown.
+-        if headers.get('X-DW-Receiver-Backlog') != 'receiver-backlog/v1':
++        if False:
+             await asyncio.Future()
+         try:
+             while True:

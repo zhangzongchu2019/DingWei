@@ -1,0 +1,25 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_delivery_status.ReceiverBacklogHeartbeatTest.test_old_hub_has_no_unknown_control_or_snapshot"
+  ],
+  "phase": "mutations-zero-wait",
+  "label": "helper-capability",
+  "uid": 1001,
+  "start": "2026-12-03T08:20:52.419727+00:00",
+  "source": "d3dabd6674c3de90391e1a13c0dc6e58af2c9424",
+  "dirty": true,
+  "input_diff_sha256": "834bee17a8094ea7d41121ce33261294a4a646551d422e94d1a9682db9b3a3b4",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.6nu5gn_3",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    4.71337890625,
+    3.453125,
+    3.34375
+  ],
+  "status_before": " M tools/sessionhelper/sessionhelper/app.py\n"
+}

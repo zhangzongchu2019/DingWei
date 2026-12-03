@@ -24,6 +24,8 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 SUITES = (
+    ("console_receiver_backlog_chromium", "node", ROOT / "view-service/console-receiver-backlog-regression.js"),
+    ("console_receiver_backlog_webkit", "node", ROOT / "view-service/console-receiver-backlog-regression.js"),
     ("feishu_contacts", "node", ROOT / "view-service/feishu-contact-regression.js"),
     ("renderer_inject_safety_chromium", "node", ROOT / "view-service/renderer-inject-safety-regression.js"),
     ("renderer_inject_safety_webkit", "node", ROOT / "view-service/renderer-inject-safety-regression.js"),
@@ -118,6 +120,7 @@ SUITES = (
     ("console_view_startup_webkit", "node", ROOT / "view-service/console-view-startup-regression.js"),
 )
 SUITE_ARGS = {
+    "console_receiver_backlog_webkit": ("--webkit",),
     "console_temp_group_menu_webkit": ("--webkit",),
     "renderer_inject_safety_webkit": ("--webkit",),
     "history_capacity_webkit": ("--webkit",),

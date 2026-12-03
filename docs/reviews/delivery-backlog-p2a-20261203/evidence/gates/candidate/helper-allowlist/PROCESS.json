@@ -1,0 +1,12 @@
+{
+  "pid": 3364491,
+  "pgid": 3364491,
+  "command": [
+    "go",
+    "test",
+    "./internal/version",
+    "-count=1",
+    "-v"
+  ],
+  "source": "3e49f1ebabefc28f2be2ece9346d69ed5b799c56"
+}

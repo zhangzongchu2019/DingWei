@@ -1,0 +1,22 @@
+diff --git a/tools/sessionhelper/sessionhelper/inbox.py b/tools/sessionhelper/sessionhelper/inbox.py
+index 43d09a3bb..058c1449f 100644
+--- a/tools/sessionhelper/sessionhelper/inbox.py
++++ b/tools/sessionhelper/sessionhelper/inbox.py
+@@ -63,14 +63,14 @@ class DeliveryInbox(DeliveryLifecycle):
+             row = db.execute("""SELECT COUNT(*),MIN(received_at) FROM (
+                 SELECT i.received_at FROM delivery_inbox i LEFT JOIN delivery_progress p
+                 ON p.session_name=i.session_name AND p.delivery_id=i.delivery_id
+-                WHERE i.session_name=? AND i.admitted_at IS NULL AND i.processed_at IS NULL
++                WHERE i.session_name=? AND (i.admitted_at IS NULL OR 1=1) AND i.processed_at IS NULL
+                 AND i.state IN ('received','processing','admission_unknown')
+-                AND COALESCE(p.stage,'') NOT IN ('model_admitted','terminal','failed','cancelled')
++                AND COALESCE(p.stage,'') NOT IN ('terminal','failed','cancelled')
+                 UNION ALL
+                 SELECT i.received_at FROM delivery_progress p JOIN delivery_inbox i
+                 ON p.session_name=i.session_name AND p.delivery_id=i.delivery_id
+                 WHERE p.session_name=? AND i.state='processed' AND COALESCE(i.ack_protocol,1)=1
+-                AND i.admitted_at IS NULL AND i.processed_at IS NULL
++                AND (i.admitted_at IS NULL OR 1=1) AND i.processed_at IS NULL
+                 AND (p.stage IN ('adapter_queued','dispatching')
+                 OR (p.stage='unknown' AND p.unknown_instance=?)))""",
+                 (self.session_name, self.session_name, self.progress.instance)).fetchone()

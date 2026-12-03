@@ -1,0 +1,35 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestReceiverBacklogFreshnessReplay",
+    "-count=1",
+    "-v"
+  ],
+  "phase": "frozen-mutations",
+  "label": "hub-replay",
+  "uid": 1001,
+  "start": "2026-12-03T08:27:18.229855+00:00",
+  "source": "fde687c9e82e40292263cf7a5afb54890c30adc9",
+  "dirty": true,
+  "input_diff_sha256": "b722536fde7f0bcc7a799a81f3dbe647b34b7f53524a59fe92b57ff645c4572a",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.v42q8clu",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    4.96337890625,
+    4.01953125,
+    3.6796875
+  ],
+  "status_before": " M internal/m8/receiver_backlog.go\n",
+  "loadavg_end": [
+    6.83984375,
+    4.546875,
+    3.86474609375
+  ],
+  "status_after": " M internal/m8/receiver_backlog.go\n",
+  "rc": 1,
+  "end": "2026-12-03T08:27:45.498734+00:00"
+}
