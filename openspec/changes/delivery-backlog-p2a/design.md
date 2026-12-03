@@ -18,7 +18,7 @@ driver_adapter 的现有串行命令状态提供忙态；只有同一个已准�
 
 固定公开对象仅有 hub_queued、receiver_local_pending、receiver_busy、receiver_long_turn、oldest_pending_age_seconds、as_of、stale 七字段。未知为 null/stale，不伪造0；Hub 与本地数分别显示，禁止相加冒充去重后的总量。
 
-hub_queued 从现有 session_delivery 按 key/session/不可变 target_agent_id 读 queued/leased/sent 且未 delivered/injected/processed/archived 的条数。只读50ms预算；历史无 target ID 或子会话路由不能映射到根 helper 的本地状态，保守未知。旧目标身份的行不冒充当前 Agent。时间串归一为9位小数后求 MIN，避免整秒/纳秒字典序倒置。不施加 SQL 迁移。
+hub_queued 从现有 session_delivery 按 key/session/不可变 target_agent_id 读 queued/leased/sent 且未 delivered/injected/processed/archived 的条数。只读50ms预算，独立mode=ro/query_only连接池，不占用单条业务SQLite连接；连接器由启动时SQLite实际规范路径生成，继承zero-write调用者的readonly_shm边界，内存/不可用文件库取不到则未知，不新建；历史无 target ID 或子会话路由不能映射到根 helper 的本地状态，保守未知。旧目标身份的行不冒充当前 Agent。时间串归一为9位小数后求 MIN，避免整秒/纳秒字典序倒置。不施加 SQL 迁移。
 
 快照绑定当前认证连接及 active Agent/owner，不信 From；100ms观测限速、拒绝同连接实例变化和非递增序号，写缓存前再核连接。真实连接的Agent ID/key/session已在凭据准入时固定，ACK观测不再查身份库；独立聚合读取与原查单鉴权继续核active身份。有效期15秒（5秒×3），基准为 Hub Reader 收帧时间减 helper 单调时钟 age_ms；不得用处理完成时间、客户端墙钟或重复ACK续鲜。读取时过期则本地、忙态、长回合为空。最老已知龄取两侧最大值，本地未知时仅为下界；全部已知为空才为0。
 

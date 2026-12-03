@@ -3,6 +3,7 @@ package store
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"time"
 
 	"github.com/zhangzongchu2019/dingwei/internal/model"
@@ -13,11 +14,22 @@ import (
 // a new Agent occupying the same name cannot inherit an old Agent's queue.
 func (s *SQLite) ReadDeliveryBacklog(ctx context.Context, keyID, session, agentID string) (model.DeliveryBacklogCounts, error) {
 	var out model.DeliveryBacklogCounts
+	if s.backlogReadDSN == "" {
+		return out, errors.New("backlog view requires an available file-backed store")
+	}
+	// WAL reader has its own read-only pool. In particular, a slow observation
+	// cannot reserve the sole business connection and stall delivery writes.
+	reader, err := sql.Open("sqlite", s.backlogReadDSN)
+	if err != nil {
+		return out, err
+	}
+	defer reader.Close()
+	reader.SetMaxOpenConns(1)
 	var oldest sql.NullString
 	var legacy int64
 	// Normalize RFC3339Nano UTC keys to nine fractional digits so a whole
 	// second sorts before its fractional successors (raw text MIN would not).
-	err := s.db.QueryRowContext(ctx, `WITH pending AS (
+	err = reader.QueryRowContext(ctx, `WITH pending AS (
  SELECT d.*,CASE WHEN r.delivery_id IS NULL THEN 0
   WHEN json_valid(r.route_json) THEN json_type(r.route_json,'$.to') IS NOT NULL ELSE 1 END AS child_scope
  FROM session_delivery d LEFT JOIN session_delivery_sub_route r ON r.delivery_id=d.id

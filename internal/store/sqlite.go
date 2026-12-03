@@ -33,6 +33,7 @@ var migrationFS embed.FS
 
 // SQLite 是 Repository 的 SQLite 实现。
 type SQLite struct {
+	backlogReadDSN      string // same canonical DB, separate read-only pool; never uses the business slot
 	legacySpecMu        sync.RWMutex
 	coordinateReviewMu  sync.Mutex
 	outboundRetentionNS atomic.Int64
@@ -106,6 +107,7 @@ func openSQLiteMode(path string, readOnly, zeroWrite bool) (*SQLite, error) {
 		return nil, err
 	}
 	lockPath := ""
+	backlogReadDSN := ""
 	// Use SQLite's actual database identity, including URI/alias handling.
 	var seq int
 	var schema, databaseFile string
@@ -125,8 +127,12 @@ func openSQLiteMode(path string, readOnly, zeroWrite bool) (*SQLite, error) {
 			return nil, err
 		}
 		lockPath = canonical + ".legacy-spec.lock"
+		backlogReadDSN = (&url.URL{Scheme: "file", Path: canonical}).String() + "?mode=ro&_pragma=query_only(ON)&_pragma=busy_timeout(50)"
+		if zeroWrite {
+			backlogReadDSN += "&readonly_shm=1"
+		}
 	}
-	return &SQLite{db: db, legacySpecLockPath: lockPath}, nil
+	return &SQLite{db: db, legacySpecLockPath: lockPath, backlogReadDSN: backlogReadDSN}, nil
 }
 
 func (s *SQLite) Close() error { return s.db.Close() }

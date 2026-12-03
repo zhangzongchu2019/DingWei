@@ -1,6 +1,7 @@
 package store
 
 import (
+	"context"
 	"github.com/zhangzongchu2019/dingwei/internal/model"
 	"testing"
 	"time"
@@ -64,5 +65,25 @@ func TestDeliveryBacklogChildNamespaceAndSubsecondOrdering(t *testing.T) {
 	got, err = db.ReadDeliveryBacklog(ctx, "owner", "seat", "agent")
 	if err != nil || got.Queued != 1 || !got.UnknownScope {
 		t.Fatalf("DBL_CHILD_IS_NOT_FRESH_ROOT_ZERO %+v %v", got, err)
+	}
+}
+
+func TestDeliveryBacklogUsesSeparateReadPool(t *testing.T) {
+	db, ctx := newTestSQLite(t)
+	if err := db.EnqueueSessionDelivery(ctx, model.SessionDelivery{ID: "pool-proof", KeyID: "owner", SessionName: "seat", TargetAgentID: "agent", State: "queued", CreatedAt: time.Now().UTC()}); err != nil {
+		t.Fatal(err)
+	}
+	// The business pool has one connection. Holding it must not make a view
+	// borrow that connection; by symmetry a slow view cannot own its sole slot.
+	held, err := db.db.Conn(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer held.Close()
+	bounded, cancel := context.WithTimeout(ctx, 200*time.Millisecond)
+	defer cancel()
+	got, err := db.ReadDeliveryBacklog(bounded, "owner", "seat", "agent")
+	if err != nil || got.Queued != 1 {
+		t.Fatalf("DBL_BACKLOG_SEPARATE_READ_POOL got=%+v err=%v", got, err)
 	}
 }
