@@ -385,3 +385,31 @@ class InboxProgressTest(unittest.TestCase):
 
 
 if __name__ == '__main__': unittest.main()
+
+
+class InboxProjectionNegotiationTest(unittest.IsolatedAsyncioTestCase):
+    async def test_real_publisher_uses_v2_only_when_hub_advertises_projection(self):
+        import asyncio
+        from sessionhelper.app import SessionHelper
+        with tempfile.TemporaryDirectory() as td:
+            inbox = DeliveryInbox(str(Path(td) / 'inbox.db'), session_name='seat')
+            for projection in (None, 'inbox-projection/v1'):
+                sent = []
+                class WS:
+                    response = SimpleNamespace(headers={'X-DW-Inbox-Progress': 'inbox-progress/v1',
+                                                        'X-DW-Inbox-Projection': projection})
+                    async def send(self, raw):
+                        sent.append(json.loads(raw))
+                        raise asyncio.CancelledError()
+                helper = SessionHelper.__new__(SessionHelper)
+                helper.cfg = SimpleNamespace(mode='driver', key_id='fixture')
+                helper.book = SimpleNamespace(self_addr='seat#fixture')
+                helper.delivery_inbox = inbox
+                inbox.progress.changed.set()
+                with self.assertRaises(asyncio.CancelledError):
+                    await helper.inbox_progress_loop(WS())
+                self.assertEqual(len(sent), 1)
+                self.assertEqual(sent[0]['meta']['type'], 'inbox_progress_v1')
+                self.assertEqual(json.loads(sent[0]['body'])['schema'],
+                                 'inbox-progress/v2' if projection else 'inbox-progress/v1',
+                                 'HPC_OLD_HUB_MUST_NOT_RECEIVE_NEW_SCHEMA')

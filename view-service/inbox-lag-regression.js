@@ -27,7 +27,8 @@ const html = fs.readFileSync(path.join(__dirname,'renderer-canary-sse.html'),'ut
    await page.goto('https://fixture.invalid/view/seat/');
    console.log('HPC_INITIAL',JSON.stringify({engine:isWebkit?'webkit':'chromium',errors,text:await page.locator('#inboxLagStat').textContent()}));
    const strip=page.locator('#inboxLagStat');
-   await strip.waitFor({state:'visible'});
+   await strip.waitFor({state:width>=768?'visible':'attached'});
+   assert.equal(await strip.isVisible(),width>=768);checks++;
    await page.waitForFunction(()=>document.getElementById('inboxLagStat').textContent==='已到盘未注入 2 条，最老等待 40 分钟；结果不明 1 条');checks++;
    assert.deepEqual(errors,[]);checks++;
    // Same raw helper sample, new same-ID completion observation: refresh
