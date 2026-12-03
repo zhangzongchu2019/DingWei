@@ -1,0 +1,10 @@
+[REVIEW_ENGINE] requested=webkit actual=webkit browser=26.6
+AssertionError [ERR_ASSERTION]: FCR_PANEL_CONTACT_COPY
+    at /tmp/wt-coder56-feishu-contact-role-20261202/view-service/console-feishu-contacts-panel-regression.js:54:71 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
