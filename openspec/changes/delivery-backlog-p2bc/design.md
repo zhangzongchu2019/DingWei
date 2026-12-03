@@ -2,6 +2,18 @@
 
 基70a8baf4；本稿为在办输入，不是完成实现或已通过复核。
 
+## S-HELPER-PROGRESS-CLOSE扩围（2026-12-03）
+
+main1d5941bc仍有两条settle提前返回及app未知路径漏progress。只在既有未知事务完成后补尽力观察，不改ACK SQL、原生证据门或重放原则；原生processed早返回补terminal观察。构造旧库存量时不把legacy processed等同模型完成。
+
+helper的progress/status与P2a local_pending共用生命周期/观察阶段投影：原生admitted/processed证据优先，admission_unknown排除待交付、另计结果不明。读投影不改inbox或ACK。现有单表观察行可保留历史；v2明细只列计入当前unknown计数的ID闭集，避免误用历史非计数unknown扣减当前数。
+
+观测兼容：既有X-DW-Inbox-Progress=inbox-progress/v1保留；新增X-DW-Inbox-Projection=inbox-projection/v1，helper仅在该头存在时发schema=inbox-progress/v2，控制信封类型仍为inbox_progress_v1。旧Hub无新头即v1回退，旧helper忽略新头；不改业务ACK版本。公共aggregate不暴露ID、正文或新权限。
+
+Hub只复用当前认证连接的规范turn_completed与已获权历史页，不新增历史扫描或查单/租约I/O。每连接最多4096个完成ID、只对v2当前计数闭集匹配做显示排除，重复不重复扣；256ID明细不能覆盖当前unknown时保守未知，不编造精确数。源连接/Agent替换不能借旧席完成事实影响新席。既有归档扣减与完成扣减取ID并集，不能双扣。
+
+公共加性projection_seq标识同helper采样下新观察到的显示细化；View仍验证原连接/实例/采样单调。相同采样接受更高projection_seq时用原deadline与新deadline最小值，不因查询或显示细化延长新鲜期。状态栏分别显示真实未交付数与“结果不明N条”；旧Hub无projection_seq按0，保持原采样规则。
+
 ## 已核实
 
 1. SQLite.ExpireSessionDeliveries按30分钟或attempts>=12写dead并原子发失败通知；Resolve/ExpireCapabilityPending同样有30分钟上限。传输lease本身只是ClaimSessionDelivery的next_attempt_at，正常到期重投与上述永久终止不同，不得一起删除。

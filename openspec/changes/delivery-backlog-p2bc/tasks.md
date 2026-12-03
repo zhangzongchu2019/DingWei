@@ -4,10 +4,15 @@
 - [x] T-02 固定三类transport终止、离线重启、ACK代际/未知不重放与存量不复活的基线红/绿判据。
 - [x] T-03 实现持久排队/封顶退避，保持原ID、原租约重投和已入场不回退。
 - [x] T-04 队列满背压、终止事实映射、原子通知与存量只读盘点；每项独立业务撤修。
-- [x] T-05 完整run-build-tests、m8/store/cmd PG strict、相关浏览器与混合版本兼容，SKIP具名。
+- [ ] T-05 新SOURCE完整run-build-tests、m8/store/cmd PG strict、相关浏览器与混合版本兼容，SKIP具名（7854288c仅覆盖扩围前旧范围）。
 - [ ] T-06 原始日志/SHA/报告与不可变远端坐标交件，独立复核另派。
+- [ ] T-07 S-HELPER-PROGRESS-CLOSE：逐项核main未知写入、两提前返回及app异常；基线业务红、收口与独立撤修。
+- [ ] T-08 同源待交付/结果不明投影、旧库存量零重放、同ID完成证据与加性观测协商，保护原ACK及新鲜度。
+- [ ] T-09 扩围SOURCE的双profile、PG/浏览器/严格规格门与新旧端兼容；原始失败、SKIP与有界不完整语义入报告。
 
 ## 交接记录
+
+2026-12-03 coder56solzzc，基5719f3bc：文件树P2独立复核7358392f已交，恢复本单并纳入S-HELPER-PROGRESS-CLOSE（000d05f9、1b2e7756）。main1d5941bc仍有driver两提前返回及app异常漏progress；扩围前785整门绿不代表新范围通过，T05撤勾。先追加真实inbox/adapter基线断言，再实施只读显示投影；不改持久ACK、不自动重发、不动任何冻结件。完成：范围/现行路径已核；阻塞：无授权阻塞；下一步：T07基线红。
 
 2026-12-03 coder56solzzc，基70a8baf4：完成T01。阻塞：无授权阻塞；尚需实核ACKv2 session_unavailable与queue_full的不同持久链、应用SQLite/PG归属，不凭旧设计猜迁移。下一步T02基线红格。联系人B令到即保存进度切换；本变更在办，不是完成候选，不动P2a。
 
