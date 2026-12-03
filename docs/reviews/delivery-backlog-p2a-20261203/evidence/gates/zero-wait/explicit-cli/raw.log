@@ -1,0 +1,6 @@
+test_explicit_backlog_cli_only_uses_existing_readonly_ipc (test_delivery_status.ReceiverBacklogCLICompatibilityTest.test_explicit_backlog_cli_only_uses_existing_readonly_ipc) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.132s
+
+OK

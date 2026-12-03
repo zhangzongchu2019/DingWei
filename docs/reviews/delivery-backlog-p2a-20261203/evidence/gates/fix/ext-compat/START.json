@@ -1,0 +1,27 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestExternalTargetOldAndNewHelperPG$",
+    "-count=1",
+    "-v"
+  ],
+  "phase": "fix",
+  "label": "ext-compat",
+  "uid": 1001,
+  "start": "2026-12-03T07:41:14.628502+00:00",
+  "source": "1b82522ae445f8a6ef705f29d7af9695444e42da",
+  "dirty": true,
+  "input_diff_sha256": "4b3fe58dd551c163eb767974cf44f6a444ecbc9ef5c9269275b957d4d7d0e1c7",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.tkoh732e",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    4.2822265625,
+    3.8935546875,
+    2.95751953125
+  ],
+  "status_before": " M openspec/changes/delivery-backlog-p2a/design.md\n M tools/sessionhelper/sessionhelper/outbound_recovery.py\n M tools/sessionhelper/tests/test_delivery_status.py\n"
+}

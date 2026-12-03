@@ -1,0 +1,35 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestReceiverBacklogSenderOwnDelivery",
+    "-count=1",
+    "-v"
+  ],
+  "phase": "mutations-candidate",
+  "label": "sender-current-acl",
+  "uid": 1001,
+  "start": "2026-12-03T07:56:27.543031+00:00",
+  "source": "3e49f1ebabefc28f2be2ece9346d69ed5b799c56",
+  "dirty": true,
+  "input_diff_sha256": "3ad3ef77b636ab2fff1d0f921d3e8cc5793ae28df9d7f9881a0fcdfafb3a3238",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.ouymcsaq",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    6.00341796875,
+    4.70703125,
+    4.06787109375
+  ],
+  "status_before": " M internal/m8/inbox_lag.go\n",
+  "loadavg_end": [
+    6.072265625,
+    4.80712890625,
+    4.115234375
+  ],
+  "status_after": " M internal/m8/inbox_lag.go\n",
+  "rc": 1,
+  "end": "2026-12-03T07:56:49.939526+00:00"
+}

@@ -1,0 +1,26 @@
+=== RUN   TestReceiverBacklogSlowQueriesDoNotDelayOriginalDoubleCLI
+=== RUN   TestReceiverBacklogSlowQueriesDoNotDelayOriginalDoubleCLI/delay
+2026/12/03 08:29:21 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 08:29:21 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/03 08:29:21 session handshake timing key_id=u_zzc session=peer total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/12/03 08:29:21 session delivery lease release decision=requeue key_id=u_zzc session=peer conn_seq=1 reason=session_reconnected released=0
+2026/12/03 08:29:21 session handshake timing key_id=u_zzc session=desktop total=2ms register=1ms accept=0s conn_seq=0s onboard=1ms register_lock=0s
+2026/12/03 08:29:21 session capability file_upload_v1=true key_id=u_zzc session=desktop conn_seq=1
+2026/12/03 08:29:21 session delivery lease release decision=requeue key_id=u_zzc session=desktop conn_seq=1 reason=session_reconnected released=0
+2026/12/03 08:29:21 session route decision=durable_queued key_id=u_zzc session=peer client_present=true conn_seq=1 delivery_id=dw-dlv_ef6debbbdc19bd953874a488b85154d5 source_message_id=0ead62422e9743bd82779cc1d03da8ef
+    hosted_body_send_test.go:176: two CLI invocations produced 3 wire deliveries / 1 committed creations
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[1,1,0,0,149],"types":{"capabilities":[1,1,0,0,149]}},"ingress_sources":[{"authenticated_session":"peer","items":1}],"last_worker_type":"session_capabilities","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":5,"authenticated_source":"hub"}],"outbound_types":{"other":[5,5,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":149,"queue_peak_items":1,"reader_age_ms":5138,"reader_frame_bytes":149,"reader_frame_type":"text","reason":"reader_eof","session":"peer","utc":"2026-12-03T08:29:26.390440336Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":1459,"write_budget_ms":20000,"write_bytes":455}
+2026/12/03 08:29:26 session delivery lease release decision=requeue key_id=u_zzc session=peer conn_seq=1 reason=session_disconnected released=1
+    test_child_process_support_test.go:102: hosted body helper child stderr tail (last 8192 bytes; credential-bearing lines filtered):
+        BACKLOG_FAULT_STARTED
+        CLI_CALL_RESULT {"rc": 0, "outcome": "accepted", "reason": ""}
+        BACKLOG_FAULT_STARTED
+        BACKLOG_FAULT_STARTED
+        CLI_CALL_RESULT {"rc": 0, "outcome": "accepted", "reason": ""}
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[3,3,0,0,2001],"types":{"capabilities":[1,1,0,0,1077],"other":[2,2,0,0,924]}},"ingress_sources":[{"authenticated_session":"desktop","items":3}],"last_worker_type":"other","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":4,"authenticated_source":"hub"}],"outbound_types":{"other":[3,3,0],"receipt":[1,1,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":1555,"queue_peak_items":2,"reader_age_ms":4465,"reader_frame_bytes":446,"reader_frame_type":"text","reason":"reader_eof","session":"desktop","utc":"2026-12-03T08:29:26.392585876Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":2388,"write_budget_ms":20000,"write_bytes":469}
+2026/12/03 08:29:26 session delivery lease release decision=requeue key_id=u_zzc session=desktop conn_seq=1 reason=session_disconnected released=0
+--- FAIL: TestReceiverBacklogSlowQueriesDoNotDelayOriginalDoubleCLI (5.34s)
+    --- FAIL: TestReceiverBacklogSlowQueriesDoNotDelayOriginalDoubleCLI/delay (5.34s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	5.351s
+FAIL

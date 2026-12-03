@@ -1,0 +1,27 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestReceiverBacklogHostedScalar",
+    "-count=1",
+    "-v"
+  ],
+  "phase": "zero-wait",
+  "label": "compile",
+  "uid": 1001,
+  "start": "2026-12-03T08:04:08.010789+00:00",
+  "source": "3e49f1ebabefc28f2be2ece9346d69ed5b799c56",
+  "dirty": true,
+  "input_diff_sha256": "8c6af4a180bddbcabd9f40c5a7cce4cc048c2265b92b024327446c492944183e",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.brnzrwvn",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    2.11474609375,
+    3.37646484375,
+    3.7578125
+  ],
+  "status_before": " M internal/m8/hub.go\n M internal/m8/inbox_lag.go\n M internal/m8/outbound_receipt.go\n M internal/m8/receiver_backlog.go\n M tools/sessionhelper/sessionhelper/outbound_recovery.py\n"
+}

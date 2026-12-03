@@ -1,0 +1,27 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-run",
+    "^TestDeliveryBacklog",
+    "-count=1",
+    "-v"
+  ],
+  "phase": "zero-wait",
+  "label": "shared-pool-after",
+  "uid": 1001,
+  "start": "2026-12-03T08:24:49.841851+00:00",
+  "source": "d3dabd6674c3de90391e1a13c0dc6e58af2c9424",
+  "dirty": true,
+  "input_diff_sha256": "21b930a914df5f9488dc13e053fcbfc0279e569162fb9b4c175f755c8a60aee9",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.in4yo74u",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    3.8857421875,
+    4.14501953125,
+    3.6904296875
+  ],
+  "status_before": " M internal/store/delivery_backlog.go\n M internal/store/delivery_backlog_test.go\n M internal/store/sqlite.go\n M openspec/changes/delivery-backlog-p2a/design.md\n M openspec/changes/delivery-backlog-p2a/tasks.md\n"
+}

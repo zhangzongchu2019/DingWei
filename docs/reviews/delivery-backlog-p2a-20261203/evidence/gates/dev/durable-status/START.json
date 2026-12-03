@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_delivery_status.ReceiverBacklogDurableStatusTest"
+  ],
+  "phase": "dev",
+  "label": "durable-status",
+  "uid": 1001,
+  "start": "2026-12-03T07:36:26.896541+00:00",
+  "source": "1d5941bc690182d7c54250833e665229f9614cb5",
+  "dirty": true,
+  "input_diff_sha256": "5574b8550312965e9819ce85bdf5344154137d4513ae9bd18b06f6cffa9f1a45",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.t3no3glt",
+  "untracked_hashes": {
+    "internal/m8/receiver_backlog.go": "93c8ad6c64153d9fac31958554a81e25100ea740b4459ef7b53431855cfb80c9",
+    "internal/m8/receiver_backlog_test.go": "5168a5f57e21114b79b067e8ca0f7b9dc56f3e862b20c202873baed60aadaa70",
+    "internal/model/receiver_backlog.go": "c70b8fa44ad1b0f1e21ce0d0652a4e4efa5d7e9125cf362608747b2a63ed9f47",
+    "internal/store/delivery_backlog.go": "930fb4111f32e9c9410632351f41e8dce63e8421dafebb85559a1e127eb618cd",
+    "internal/store/delivery_backlog_test.go": "22822e9ea7c97d5b3ee97e6b73d7dc8c0f48bbd054f09805c0a20f4e2538b8b0",
+    "openspec/changes/delivery-backlog-p2a/context.md": "6e884e0182586d72496a7d18c8ac1a61695291455d7b45a91ea210b8dd411d29",
+    "openspec/changes/delivery-backlog-p2a/design.md": "f78db3ba5590c4d351b24ddfb45dbb02e9162c7a9fbcbb83c00bc85b5a051ff7",
+    "openspec/changes/delivery-backlog-p2a/proposal.md": "68aa72bc56fc43e4f88620af16e31421f68bebb9e1f2d2712f394a890ffdccff",
+    "openspec/changes/delivery-backlog-p2a/specs/delivery-backlog/spec.md": "0e2fa57f7a9108400fbfb54bc765aa1a43ce07f567316b7b19602dd2fe33b637",
+    "openspec/changes/delivery-backlog-p2a/tasks.md": "6cc1495ec468ec234d25721890e39ac69ddf7210965308aea113ae8dc1920b80",
+    "view-service/console-receiver-backlog-regression.js": "feca66aa704c43441d09f422647b2a16573acb86c531701ecb79c30b1b4b172a"
+  },
+  "loadavg_start": [
+    2.83447265625,
+    2.48193359375,
+    2.2880859375
+  ],
+  "status_before": " M cmd/workpulse/console_routes.go\n M internal/m8/agent_ws.go\n M internal/m8/console_auth.go\n M internal/m8/delivery_ack_v2.go\n M internal/m8/hub.go\n M internal/m8/inbox_lag.go\n M internal/m8/outbound_receipt.go\n M tools/run-browser-regressions.py\n M tools/sessionhelper/sessionhelper/app.py\n M tools/sessionhelper/sessionhelper/driver_adapter.py\n M tools/sessionhelper/sessionhelper/inbox.py\n M tools/sessionhelper/sessionhelper/outbound_receipt.py\n M tools/sessionhelper/sessionhelper/outbound_recovery.py\n M tools/sessionhelper/sessionhelper/send_dingwei.py\n M tools/sessionhelper/tests/test_delivery_status.py\n?? internal/m8/receiver_backlog.go\n?? internal/m8/receiver_backlog_test.go\n?? internal/model/receiver_backlog.go\n?? internal/store/delivery_backlog.go\n?? internal/store/delivery_backlog_test.go\n?? openspec/changes/delivery-backlog-p2a/\n?? view-service/console-receiver-backlog-regression.js\n"
+}

@@ -1,0 +1,17 @@
+diff --git a/tools/sessionhelper/sessionhelper/outbound_recovery.py b/tools/sessionhelper/sessionhelper/outbound_recovery.py
+index b9c2c1a51..3cb8e673e 100644
+--- a/tools/sessionhelper/sessionhelper/outbound_recovery.py
++++ b/tools/sessionhelper/sessionhelper/outbound_recovery.py
+@@ -93,7 +93,11 @@ class OutboundRecovery:
+                 return {'phase':'unknown','accepted_by':'unknown','outcome':'unknown','request_id':request_id,'status_ref':request_id,'reason':'local_queue_unavailable','retryable':False}
+         # Backlog is advisory. Never start or await an extra network/storage
+         # query on original local acceptance or durable status critical paths.
+-        send.submit_request, send.status = submit, status
++        async def blocking_status(request_id):
++            result=await status(request_id)
++            if result.get('phase')=='hub_durable_queued':await self.broker.query_status(self.broker.connection,result.get('delivery_id'),timeout=1)
++            return result
++        send.submit_request, send.status = submit, blocking_status
+         return send
+ 
+     def external_source(self):

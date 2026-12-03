@@ -1,0 +1,11 @@
+test_busy_long_turn_failures_and_ack_never_do_io (test_delivery_status.ReceiverBacklogTest.test_busy_long_turn_failures_and_ack_never_do_io) ... ok
+test_counts_are_exact_seat_unadmitted_and_read_only (test_delivery_status.ReceiverBacklogTest.test_counts_are_exact_seat_unadmitted_and_read_only) ... ok
+test_legacy_saved_receipt_is_not_model_admission (test_delivery_status.ReceiverBacklogTest.test_legacy_saved_receipt_is_not_model_admission) ... ok
+test_telemetry_never_waits_for_business_mutex_or_creates_missing_db (test_delivery_status.ReceiverBacklogTest.test_telemetry_never_waits_for_business_mutex_or_creates_missing_db) ... ok
+test_negotiated_heartbeat_carries_same_cached_snapshot (test_delivery_status.ReceiverBacklogHeartbeatTest.test_negotiated_heartbeat_carries_same_cached_snapshot) ... ok
+test_old_hub_has_no_unknown_control_or_snapshot (test_delivery_status.ReceiverBacklogHeartbeatTest.test_old_hub_has_no_unknown_control_or_snapshot) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.210s
+
+OK

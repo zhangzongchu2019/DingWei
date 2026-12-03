@@ -1,0 +1,938 @@
+diff --git a/cmd/workpulse/console_routes.go b/cmd/workpulse/console_routes.go
+index 0d2b3f89a..d69ad80fd 100644
+--- a/cmd/workpulse/console_routes.go
++++ b/cmd/workpulse/console_routes.go
+@@ -103,6 +103,7 @@ func registerConsoleRoutes(mux httpapi.Mux, prefixHub *m8.Hub, newplat bool) {
+ 	mux.HandleFunc("POST /api/console/files/{fileID}/archive", prefixHub.RequireConsolePrincipal(prefixHub.HandleConsoleFileArchive))
+ 	mux.HandleFunc("POST /view/{sessionName}/unlock-cookie", prefixHub.RequireConsoleAgent("interact", prefixHub.HandleTerminalViewCookie))
+ 	mux.HandleFunc("GET /view/{sessionName}/history", prefixHub.RequireConsoleAgent("view", prefixHub.HandleSessionHistory))
++	mux.HandleFunc("GET /api/console/agents/{sessionName}/delivery-backlog", prefixHub.RequireConsoleAgentWithSession("view", prefixHub.HandleConsoleReceiverBacklog))
+ 	mux.HandleFunc("GET /api/console/agents/{sessionName}/admitted-reconciliation", prefixHub.RequireConsoleAgent("view", prefixHub.HandleSessionDeliveryReconciliation))
+ 	mux.HandleFunc("GET /api/console/agents/{sessionName}/unconfirmed-deliveries", prefixHub.RequireConsoleAgentWithSession("view", prefixHub.HandleUnknownDeliveryList))
+ 	mux.HandleFunc("POST /api/console/agents/{sessionName}/unconfirmed-deliveries/preview", prefixHub.RequireConsoleAgentWithSession("interact", prefixHub.HandleUnknownDeliveryPreview))
+diff --git a/internal/m8/agent_ws.go b/internal/m8/agent_ws.go
+index 72a2d99bc..ca49ff106 100644
+--- a/internal/m8/agent_ws.go
++++ b/internal/m8/agent_ws.go
+@@ -117,6 +117,7 @@ func (h *Hub) HandleAgentWS(w http.ResponseWriter, r *http.Request) {
+ 		agentID, cb := ag.ID, h.OnHostedAgentOnline
+ 		adm.onRegistered = func() { cb(context.Background(), agentID) }
+ 	}
++	w.Header().Set("X-DW-Receiver-Backlog", receiverBacklogCapability)
+ 	// Optional control stream capability: old Hubs do not consume this subtype.
+ 	if ag.Origin == identity.OriginSelfhost {
+ 		w.Header().Set("X-DW-Agent-Metrics", "agent-disk/v1")
+diff --git a/internal/m8/console_auth.go b/internal/m8/console_auth.go
+index 362ca9e3c..6f4cdacc3 100644
+--- a/internal/m8/console_auth.go
++++ b/internal/m8/console_auth.go
+@@ -386,6 +386,7 @@ const consolePageHTML = `<!doctype html><meta charset=utf-8><meta name=viewport
+ <style>
+ :root{--row-alt:#e9eef5}body{margin:0;display:grid;grid-template-columns:240px 1fr;height:100vh;font:14px sans-serif}
+ [hidden]{display:none!important}
++#receiverBacklogPanel{padding:6px 12px;background:#eef4fb;color:#234;font-size:13px;overflow-wrap:anywhere}#receiverBacklogPanel[data-level=notice]{background:#fff4d3}#receiverBacklogPanel[data-level=alert]{background:#ffe1df;color:#91241d}
+ nav{overflow:auto;border-right:1px solid #ddd;padding:10px;display:flex;flex-direction:column}nav>*{flex:none}
+ /* 退出贴左栏底:列表短时 margin-top:auto 把它推到底,列表长时 sticky 让它不随列表滚走;它在流里排在列表之后,滚到底也不会盖住最后一项 */
+ #navFoot{margin-top:auto;position:sticky;bottom:0;background:#fff;border-top:1px solid #ddd;padding:8px 0 2px}
+@@ -506,7 +507,7 @@ html[data-theme="dark"] #tabs .tab.on::before{background:#242a31;border-color:#6
+ </style>
+ <div id=navMask hidden></div>
+ <nav aria-label="主菜单"><button id=navClose type=button aria-label="关闭菜单">关闭 ×</button><section id=platform><div style="display:flex;align-items:center;justify-content:space-between"><h3 style="margin:4px 0 8px">Work platform</h3><span><button id=bindFeishuBtn type=button>绑定飞书</button><span id=feishuBoundNote hidden style="font-size:12px;color:#666">飞书已绑定</span></span></div><section id=bindFeishuForm hidden style="border:1px solid #ccd;border-radius:6px;padding:6px 8px;margin:6px 0"><label>为确认是你本人，请输入当前口令 <input id=bindFeishuPw type=password autocomplete=current-password></label> <button id=bindFeishuGo type=button>获取绑定码</button></section><section id=bindFeishuBox hidden style="border:1px solid #ccd;border-radius:6px;padding:6px 8px;margin:6px 0"><div>在飞书里向机器人发送：<code id=bindFeishuCmd></code> <button id=bindFeishuCopy type=button>复制</button><span id=bindFeishuCopyFb class=group-feedback></span></div><div id=bindFeishuExpiry style="font-size:12px;color:#666"></div><button id=bindFeishuDone type=button>完成,关闭</button></section><div id=bindFeishuStatus class=group-feedback role=status></div><div id=platform-status role=status></div><button id=retryPlatform type=button hidden>重试</button><div id=platform-items></div><div id=platform-actions></div></section><div id=agents-row style="display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px"><h3 id=agents style="margin:0">Agents</h3><span><button id=agentNavMode type=button title="切换编组树/纯 Agent 列表">列表</button><button id=themeBtn type=button title="切换黑夜/白天（整个控制台）" aria-label="切换黑夜或白天主题">◐</button></span></div><div id=agents-status role=status></div><button id=retryAgents type=button hidden>重试</button><div id=agents-stale role=status hidden></div><div id=a></div><section id=tempGroups data-enabled="{{FEATURE_TEMP_GROUPS}}" hidden><h3>与我相关的临时编组</h3><div id=tempGroupsList></div></section><div id=navFoot><button id=logoutBtn type=button>退出</button></div></nav>
+-<main><div class=console-toprow><button id=navToggle type=button aria-label="打开菜单" aria-expanded=false>☰ 菜单</button><div id=tabs></div></div><div id=panes><div id=hint>左栏选一个 Agent</div></div></main>
++<main><div class=console-toprow><button id=navToggle type=button aria-label="打开菜单" aria-expanded=false>☰ 菜单</button><div id=tabs></div></div><div id=receiverBacklogPanel hidden role=status></div><div id=panes><div id=hint>左栏选一个 Agent</div></div></main>
+ <div id=app-version data-version="{{CONSOLE_VERSION}}" data-commit="{{CONSOLE_COMMIT}}">{{CONSOLE_VERSION_TEXT}}</div>
+ <script>
+ // S-R62-MOBILE：窄屏抽屉开合（按钮开、遮罩／ESC／选中菜单项关）。PC 上按钮隐藏，此段惰性。
+@@ -697,6 +698,47 @@ document.addEventListener('visibilitychange',function(){var due=!document.hidden
+ window.addEventListener('pagehide',function(){tabs.forEach(function(e){clearTimeout(e.startupTimer);});notifyViewRefresh('invalidate',false);});
+ window.addEventListener('pageshow',function(ev){if(ev.persisted)tabs.forEach(function(e,key){if(e.startupNotice&&!e.startupReady&&!e.startupFailed)armViewStartup(key,e);});});
+ var consoleMentionSession='',consoleExternalMentionPending=null;
++var receiverBacklogRequest=0,receiverBacklogAbort=null,receiverBacklogTimer=0;
++function clearReceiverBacklog(){receiverBacklogRequest++;if(receiverBacklogAbort)receiverBacklogAbort.abort();clearTimeout(receiverBacklogTimer);var p=document.getElementById('receiverBacklogPanel');if(p){p.hidden=true;p.textContent='';}}
++function renderReceiverBacklog(){
++ var p=document.getElementById('receiverBacklogPanel'),e=tabs.get(dwViewRefreshActive);if(!p)return;
++ clearTimeout(receiverBacklogTimer);
++ if(!e||String(dwViewRefreshActive).startsWith('__')||!e.receiverBacklog){p.hidden=true;return;}
++ var data=e.receiverBacklog,b=data.value,now=performance.now(),expired=now>=data.expires,reportExpired=now>=data.httpExpires,stale=b.stale||expired;
++ function n(v){return Number.isSafeInteger(v)&&v>=0?String(v):'未知';}
++ var busy=stale?'接收方状态未知（未报告或已过期）':b.receiver_long_turn===true?'长回合中':b.receiver_busy===true?'正忙':b.receiver_busy===false?'空闲':'忙态未知';
++ var level=reportExpired?'unknown':data.level;if(!['normal','notice','alert','unknown'].includes(level))level='unknown';
++ p.dataset.level=level;p.hidden=false;
++ p.textContent=(level==='alert'?'积压告警：':level==='notice'?'排队提示：':'')+'Hub排队 '+(reportExpired?'未知':n(b.hub_queued))+' 条；本地待注入 '+(stale?'未知':n(b.receiver_local_pending))+' 条；'+busy+'；已知最老等待 '+n(b.oldest_pending_age_seconds)+' 秒'+(reportExpired?'（读取已过期）':'');
++ var next=Math.min(stale?Infinity:data.expires,reportExpired?Infinity:data.httpExpires);if(Number.isFinite(next))receiverBacklogTimer=setTimeout(renderReceiverBacklog,Math.max(1,next-performance.now()));
++}
++async function refreshReceiverBacklog(){
++ var session=dwViewRefreshActive,e=tabs.get(session);if(!e||String(session).startsWith('__')){clearReceiverBacklog();return;}
++ var agent=agentListSnapshot.find(function(a){return a.full_name===session;});
++ if(!agent||!agent.agent_id){e.receiverBacklog=null;renderReceiverBacklog();return;}
++ var expected=agent.agent_id,seq=++receiverBacklogRequest,began=performance.now(),httpStatus=0;
++ if(receiverBacklogAbort)receiverBacklogAbort.abort();var controller=new AbortController();receiverBacklogAbort=controller;
++ var timer=setTimeout(function(){controller.abort()},3000);
++ try{
++  var r=await fetch('/api/console/agents/'+encodeURIComponent(session)+'/delivery-backlog',{cache:'no-store',signal:controller.signal});
++  httpStatus=r.status;if(!r.ok)throw new Error('backlog unavailable');var x=await r.json();
++  if(seq!==receiverBacklogRequest||tabs.get(session)!==e)return;
++  var current=agentListSnapshot.find(function(a){return a.full_name===session;});
++  if(!current||current.agent_id!==expected||x.agent_id!==expected)throw new Error('backlog subject changed');
++  var b=x.receiver_backlog,keys=['hub_queued','receiver_local_pending','receiver_busy','receiver_long_turn','oldest_pending_age_seconds','as_of','stale'];
++  if(!b||Object.keys(b).length!==7||!keys.every(function(k){return Object.prototype.hasOwnProperty.call(b,k)})||typeof b.stale!=='boolean')throw new Error('invalid backlog');
++  ['hub_queued','receiver_local_pending','oldest_pending_age_seconds'].forEach(function(k){if(b[k]!==null&&(!Number.isSafeInteger(b[k])||b[k]<0))throw new Error('invalid count')});
++  ['receiver_busy','receiver_long_turn'].forEach(function(k){if(b[k]!==null&&typeof b[k]!=='boolean')throw new Error('invalid state')});
++  if(b.as_of!==null&&(typeof b.as_of!=='string'||!Number.isFinite(Date.parse(b.as_of))))throw new Error('invalid sample time');
++  if(!b.stale&&(b.hub_queued===null||b.receiver_local_pending===null||b.as_of===null))throw new Error('incomplete sample');
++  var budget=x.receiver_backlog_valid_for_ms;if(!Number.isFinite(budget)||budget<0||budget>15000)budget=0;
++  e.receiverBacklog={value:b,level:x.receiver_backlog_level,expires:began+budget,httpExpires:began+15000};renderReceiverBacklog();
++ }catch(err){if(seq===receiverBacklogRequest&&tabs.get(session)===e){e.receiverBacklog=[401,403,404].includes(httpStatus)?null:{value:{hub_queued:null,receiver_local_pending:null,receiver_busy:null,receiver_long_turn:null,oldest_pending_age_seconds:null,as_of:null,stale:true},level:'unknown',expires:0,httpExpires:began+15000};renderReceiverBacklog();}}
++ finally{clearTimeout(timer);}
++}
++window.addEventListener('pagehide',function(){clearReceiverBacklog();tabs.forEach(function(e){e.receiverBacklog=null;});});
++document.addEventListener('visibilitychange',function(){if(!document.hidden){renderReceiverBacklog();refreshReceiverBacklog();}});
++window.addEventListener('pageshow',function(){refreshReceiverBacklog();});
+ function activate(session){
+   var mentionEntry=tabs.get(session);if(mentionEntry&&mentionEntry.pane.tagName==='IFRAME'&&mentionEntry.pane.dataset.viewRefreshInstance&&!session.startsWith('__'))consoleMentionSession=session;
+   dwTaskBoardActive=session;
+@@ -707,6 +749,7 @@ function activate(session){
+     if(v.offlineReason)v.offlineReason.style.display=(k===session&&!v.offlineReason.hidden)?'flex':'none';
+   });
+   dwViewRefreshActive=session;notifyViewRefresh('visibility',false);
++  renderReceiverBacklog();refreshReceiverBacklog();
+   var h=document.getElementById('hint'); if(h) h.style.display='none';
+   dwTaskBoardNotify();
+ }
+@@ -726,7 +769,7 @@ function closeTab(session){
+   tabs.delete(session);
+   var last=Array.from(tabs.keys()).pop();
+   if(last) cleanup('activate remaining tab',function(){activate(last);});
+-  else { var h=document.getElementById('hint'); if(h) h.style.display='block'; }
++  else { clearReceiverBacklog();var h=document.getElementById('hint'); if(h) h.style.display='block'; }
+ }
+ // Startup completion uses the existing source/origin/instance checked ready message.
+ const VIEW_STARTUP_TIMEOUT_MS = 30000;
+@@ -916,6 +959,7 @@ async function refreshAgents(){
+     agentsLastOkSeq=seq;agentsLastSuccessAt=Date.now();agentsStale=false;
+     agentListSnapshot=agents;renderAgentNav();if(groupMode)renderGroups();
+     applyAgentSnapshot(agents);
++    refreshReceiverBacklog();
+     refreshSubAgentTrees();
+     status.textContent=agents.length?'':'没有自己的 Agent';retry.hidden=true;
+   }catch(err){
+diff --git a/internal/m8/delivery_ack_v2.go b/internal/m8/delivery_ack_v2.go
+index d1bdb0912..5af2ac88e 100644
+--- a/internal/m8/delivery_ack_v2.go
++++ b/internal/m8/delivery_ack_v2.go
+@@ -77,6 +77,7 @@ func (h *Hub) handleDeliveryACKV2(ctx context.Context, c *sessionClient, env mod
+ 	}}); err != nil {
+ 		c.obsConn.DeliveryACKConfirmWriteFailed()
+ 	}
++	h.observeReceiverBacklog(ctx, c, env.Meta["receiver_backlog"])
+ 	// Re-emitting the current maximum stage supports replay after Hub restart;
+ 	// a late queued ACK must not publish a regression from injected/processed.
+ 	switch result.State {
+diff --git a/internal/m8/hub.go b/internal/m8/hub.go
+index 471e24fb8..de9b5f3eb 100644
+--- a/internal/m8/hub.go
++++ b/internal/m8/hub.go
+@@ -285,27 +285,30 @@ type client struct {
+ }
+ 
+ type sessionClient struct {
+-	targetResolveNonce  string // stateMu; current authenticated WS only
+-	targetResolveWindow time.Time
+-	targetResolveCount  int
+-	inputSafetyV1       bool
+-	inputSafety         *injectionSafetyState
+-	ingress             *sessionIngress
+-	credentialIdentity  bool
+-	writeGate           chan struct{}
+-	writeGateOnce       sync.Once
+-	touchNotify         chan struct{}
+-	lastPongAt          time.Time
+-	lastReadAt          time.Time
+-	subAgentMu          sync.Mutex // serializes scoped writes with reports/closure
+-	subAgentsV1         bool       // stateMu; only current credential connection can negotiate
+-	subTreeReady        bool
+-	subTreeRevision     int64
+-	inboxLag            *inboxLagCache // Observational, bound to this authenticated connection.
+-	lastInboxAttempt    time.Time
+-	lastInboxQuery      time.Time
+-	defaultRulesV1      bool
+-	lastRulesAttempt    time.Time
++	targetResolveNonce       string // stateMu; current authenticated WS only
++	targetResolveWindow      time.Time
++	targetResolveCount       int
++	inputSafetyV1            bool
++	inputSafety              *injectionSafetyState
++	ingress                  *sessionIngress
++	credentialIdentity       bool
++	writeGate                chan struct{}
++	writeGateOnce            sync.Once
++	touchNotify              chan struct{}
++	lastPongAt               time.Time
++	lastReadAt               time.Time
++	subAgentMu               sync.Mutex // serializes scoped writes with reports/closure
++	subAgentsV1              bool       // stateMu; only current credential connection can negotiate
++	subTreeReady             bool
++	subTreeRevision          int64
++	receiverBacklogRequested bool                  // stateMu; opt-in sender receipt extension.
++	receiverBacklog          *receiverBacklogCache // Advisory, current authenticated connection only.
++	lastBacklogAttempt       time.Time
++	inboxLag                 *inboxLagCache // Observational, bound to this authenticated connection.
++	lastInboxAttempt         time.Time
++	lastInboxQuery           time.Time
++	defaultRulesV1           bool
++	lastRulesAttempt         time.Time
+ 
+ 	heartbeat            *sessionHeartbeatCache // Observational self-report, bound to this authenticated connection.
+ 	lastHeartbeatAttempt time.Time              // Read/written under h.mu; rejected attempts do not renew the cache.
+@@ -1534,6 +1537,9 @@ func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmi
+ 		}
+ 		// R-V2-AGENT-FILE-UPLOAD：取文件票原先只在带 target_bot 的连接上分派（见上）；托管席与多数自备 helper 不带 target_bot，
+ 		// 取票信封会落进普通路由。这里对其余已认证会话同样就地应答（票绑定本连接的 owner／会话，信封自报的身份一律不看）。
++		if h.handleReceiverBacklogHeartbeat(r.Context(), c, env) {
++			continue
++		}
+ 		if h.handleInboxLagControl(r.Context(), c, env) {
+ 			continue
+ 		}
+@@ -5033,6 +5039,8 @@ func (h *Hub) handleSessionDeliveryAck(ctx context.Context, c *sessionClient, en
+ 	if d.AckProtocol == 2 {
+ 		return h.handleDeliveryACKV2(ctx, c, env, d)
+ 	}
++	// Legacy ACK telemetry is advisory; it cannot change the ACK outcome.
++	h.observeReceiverBacklog(ctx, c, env.Meta["receiver_backlog"])
+ 	if metaInt(env.Meta, "ack_protocol") == 2 || state == "queued" || state == "admission_unknown" || d.State == "dead" || d.State == "cancelled" {
+ 		return true
+ 	}
+diff --git a/internal/m8/inbox_lag.go b/internal/m8/inbox_lag.go
+index d0836799e..f5f6a26ad 100644
+--- a/internal/m8/inbox_lag.go
++++ b/internal/m8/inbox_lag.go
+@@ -87,7 +87,7 @@ func (h *Hub) handleInboxLagControl(ctx context.Context, c *sessionClient, env m
+ 		}
+ 		bounded, cancel := context.WithTimeout(ctx, 2*time.Second)
+ 		defer cancel()
+-		result := h.deliveryStatusForSender(bounded, c, id)
++		result := h.deliveryStatusForSender(bounded, c, id, metaBool(env.Meta, "receiver_backlog_v1"))
+ 		_ = c.write(bounded, model.Envelope{ID: randomHex(16), From: sessionAddress(systemAddressName, c.keyID), To: sessionAddress(c.sessionName, c.keyID), TS: now.Unix(), Meta: map[string]any{"type": "delivery_status_result_v1", "nonce": nonce, "delivery_id": id, "result": result, "no_mirror": true, "system": true}})
+ 		return true
+ 	}
+@@ -205,12 +205,17 @@ func (h *Hub) currentInboxLag(ctx context.Context, fullName, agentID string) map
+ 
+ // Durable provenance proves ownership; current membership is rechecked on every
+ // query (and on the immediate receipt path), including leader-only exclusions.
+-func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id string) map[string]any {
++func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id string, withBacklog ...bool) map[string]any {
++	includeBacklog := len(withBacklog) > 0 && withBacklog[0]
+ 	denied := map[string]any{"ok": false, "status": "denied"}
+ 	if h.Repo == nil || h.Identity == nil || c == nil || !inboxDeliveryID.MatchString(id) {
+ 		return denied
+ 	}
+-	if _, ok := h.metricsBinding(ctx, c); !ok {
++	if includeBacklog {
++		if !h.receiverBacklogBinding(ctx, c) {
++			return denied
++		}
++	} else if _, ok := h.metricsBinding(ctx, c); !ok {
+ 		return denied
+ 	}
+ 	delivery, err := h.Repo.GetSessionDelivery(ctx, id)
+@@ -260,5 +265,19 @@ func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id
+ 	// Sender receipts expose aggregate health, not the target's private epochs.
+ 	delete(aggregate, "connection_generation")
+ 	delete(aggregate, "sample_instance")
+-	return map[string]any{"ok": true, "status": "ok", "delivery_id": id, "source_message_id": delivery.SourceMessageID, "phase": phase, "inbox_lag": aggregate}
++	if !includeBacklog {
++		return map[string]any{"ok": true, "status": "ok", "delivery_id": id, "source_message_id": delivery.SourceMessageID, "phase": phase, "inbox_lag": aggregate}
++	}
++	b := model.ReceiverBacklog{Stale: true}
++	// New telemetry requires immutable enqueue-time identities, not reuse of a
++	// historical sender/target name after a different Agent occupies it.
++	rootScope := false
++	if repo, ok := h.Repo.(subAgentRepository); ok {
++		route, err := repo.SessionDeliverySubRoute(ctx, id)
++		rootScope = err == nil && (route == nil || route.To == nil)
++	}
++	if rootScope && delivery.SourceAgentID == source.ID && delivery.TargetAgentID == target.ID {
++		b = h.receiverBacklogForTarget(ctx, delivery.KeyID, delivery.SessionName, target.ID)
++	}
++	return map[string]any{"ok": true, "status": "ok", "delivery_id": id, "source_message_id": delivery.SourceMessageID, "phase": phase, "inbox_lag": aggregate, "receiver_backlog": b, "receiver_backlog_level": backlogLevel(b)}
+ }
+diff --git a/internal/m8/outbound_receipt.go b/internal/m8/outbound_receipt.go
+index 9c5318083..a084233fe 100644
+--- a/internal/m8/outbound_receipt.go
++++ b/internal/m8/outbound_receipt.go
+@@ -60,6 +60,19 @@ func (h *Hub) writeOutboundReceipt(ctx context.Context, c *sessionClient, source
+ 	if deliveryID != "" {
+ 		meta["delivery_id"] = deliveryID
+ 	}
++	c.stateMu.Lock()
++	backlogRequested := c.receiverBacklogRequested
++	c.stateMu.Unlock()
++	if backlogRequested && state == "queued" && inboxDeliveryID.MatchString(deliveryID) {
++		meta["receiver_backlog"] = model.ReceiverBacklog{Stale: true}
++		bounded, cancel := context.WithTimeout(ctx, 50*time.Millisecond)
++		snapshot := h.deliveryStatusForSender(bounded, c, deliveryID, true)
++		cancel()
++		if snapshot["ok"] == true {
++			meta["receiver_backlog"] = snapshot["receiver_backlog"]
++			meta["receiver_backlog_level"] = snapshot["receiver_backlog_level"]
++		}
++	}
+ 	// Failed receipt write does not undo a committed queue item. The sender must
+ 	// retain an uncertain outcome and must not blindly resubmit the envelope.
+ 	if err := c.write(ctx, model.Envelope{ID: randomHex(16), From: sessionAddress(systemAddressName, c.keyID), To: sessionAddress(c.sessionName, c.keyID), TS: time.Now().Unix(), Meta: meta}); err != nil {
+@@ -94,6 +107,12 @@ func (h *Hub) writeOutboundCapabilities(c *sessionClient, env model.Envelope) {
+ 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+ 	defer cancel()
+ 	metadata := map[string]any{"type": "outbound_capabilities", "version": 1, "nonce": nonce, "durable_agent_queue": h.Repo != nil, "system": true, "no_mirror": true}
++	if metaBool(env.Meta, "receiver_backlog_v1") {
++		c.stateMu.Lock()
++		c.receiverBacklogRequested = true
++		c.stateMu.Unlock()
++		metadata["receiver_backlog_v1"] = true
++	}
+ 	if _, ok := h.Repo.(outboundIntentRepository); ok && h.Identity != nil && c.metricsAgentID != "" {
+ 		// Protocol support is independent of a temporarily unavailable directory.
+ 		// Otherwise one failed identity read could masquerade as an old Hub and
+diff --git a/tools/run-browser-regressions.py b/tools/run-browser-regressions.py
+index 85477fb03..2d778969e 100755
+--- a/tools/run-browser-regressions.py
++++ b/tools/run-browser-regressions.py
+@@ -24,6 +24,8 @@ import time
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ SUITES = (
++    ("console_receiver_backlog_chromium", "node", ROOT / "view-service/console-receiver-backlog-regression.js"),
++    ("console_receiver_backlog_webkit", "node", ROOT / "view-service/console-receiver-backlog-regression.js"),
+     ("feishu_contacts", "node", ROOT / "view-service/feishu-contact-regression.js"),
+     ("renderer_inject_safety_chromium", "node", ROOT / "view-service/renderer-inject-safety-regression.js"),
+     ("renderer_inject_safety_webkit", "node", ROOT / "view-service/renderer-inject-safety-regression.js"),
+@@ -118,6 +120,7 @@ SUITES = (
+     ("console_view_startup_webkit", "node", ROOT / "view-service/console-view-startup-regression.js"),
+ )
+ SUITE_ARGS = {
++    "console_receiver_backlog_webkit": ("--webkit",),
+     "console_temp_group_menu_webkit": ("--webkit",),
+     "renderer_inject_safety_webkit": ("--webkit",),
+     "history_capacity_webkit": ("--webkit",),
+diff --git a/tools/sessionhelper/sessionhelper/app.py b/tools/sessionhelper/sessionhelper/app.py
+index 6666b7865..9dfab2661 100644
+--- a/tools/sessionhelper/sessionhelper/app.py
++++ b/tools/sessionhelper/sessionhelper/app.py
+@@ -296,6 +296,7 @@ class SessionHelper(SubAgentConnection):
+         self.comm_skill_installed = False
+         self.last_online_list = ""
+         self._online_list_lock = threading.Lock()
++        self._receiver_backlog_lock = threading.Lock()
+         self.pending_inbound: deque[dict] = deque(maxlen=max(1, cfg.busy_buffer_max))
+         self.delivery_inbox = DeliveryInbox(
+             cfg.inbox_db,
+@@ -402,7 +403,7 @@ class SessionHelper(SubAgentConnection):
+         self.outbound_recovery = await asyncio.to_thread(
+             OutboundRecovery, self.cfg.inbox_db + '.outbound.db',
+             self.outbound_receipts, lambda: self.book.self_addr,
+-            lambda: self.session_capabilities_envelope({'outbound_receipt_v1':True,'outbound_receipt_cap_nonce':self.outbound_receipts.cap_nonce}),
++            lambda: self.session_capabilities_envelope({'receiver_backlog_v1':True,'outbound_receipt_v1':True,'outbound_receipt_cap_nonce':self.outbound_receipts.cap_nonce}),
+             retention=self.cfg.outbound_caller_retention_seconds,require_writer=True)
+         from .send_dingwei import register_caller_outbox
+         await asyncio.to_thread(register_caller_outbox, self.outbound_recovery.queue.path, self.cfg.outbound_caller_retention_seconds)
+@@ -566,6 +567,13 @@ class SessionHelper(SubAgentConnection):
+                     status = await self.outbound_receipts.query_status(ws, receipt['delivery_id'], timeout=remaining)
+                     if status.get('ok') and isinstance(status.get('inbox_lag'), dict):
+                         result['inbox_lag'] = status['inbox_lag']
++                    if status.get('ok'):
++                        from .outbound_receipt import checked_receiver_backlog
++                        backlog=checked_receiver_backlog(status.get('receiver_backlog'))
++                        if backlog is not None:
++                            result['receiver_backlog']=backlog
++                            if status.get('receiver_backlog_level') in ('normal','notice','alert','unknown'):
++                                result['receiver_backlog_level']=status['receiver_backlog_level']
+                 return result
+             env = envelope(dest, body, self.book.self_addr, meta or None)
+             await ws.send(json.dumps(env, ensure_ascii=False))
+@@ -1008,7 +1016,7 @@ class SessionHelper(SubAgentConnection):
+             # M2 protocol admission. This raises the bar above one-shot clients
+             # such as send.py, but is not cryptographic helper identity: a
+             # holder of the shared API secret can imitate this JSON message.
+-            outbound_caps = self.outbound_receipts.prepare(ws) if (self.cfg.mode == "desktop" or bool(getattr(self, 'sub_agents', None)) or bool(getattr(self, 'sub_agent_drainer', None)) or getattr(self, "_persistent_ipc", False) or response_headers.get("X-DW-Inbox-Progress") == "inbox-progress/v1") else None
++            outbound_caps = self.outbound_receipts.prepare(ws) if (self.cfg.mode == "desktop" or bool(getattr(self, 'sub_agents', None)) or bool(getattr(self, 'sub_agent_drainer', None)) or getattr(self, "_persistent_ipc", False) or response_headers.get("X-DW-Inbox-Progress") == "inbox-progress/v1" or response_headers.get("X-DW-Receiver-Backlog") == "receiver-backlog/v1") else None
+             await ws.send(json.dumps(self.session_capabilities_envelope(outbound_caps), ensure_ascii=False))
+             if self.cfg.producer:
+                 recv_task = asyncio.create_task(self.recv_control_loop(ws))
+@@ -1046,6 +1054,7 @@ class SessionHelper(SubAgentConnection):
+                         self.control_result_loop(ws) if hasattr(getattr(self, "adapter", None), "next_control_result") else asyncio.Event().wait(),
+                         self.agent_disk_metrics_loop(ws),
+                         self.inbox_progress_loop(ws),
++                        self.receiver_backlog_loop(ws),
+                         self.default_rules.monitor() if getattr(self,"default_rules",None) is not None else asyncio.Event().wait(),
+                         update_status_loop(self, ws),
+                         self.outbox_loop(ws),
+@@ -1448,6 +1457,10 @@ class SessionHelper(SubAgentConnection):
+     def delivery_ack(self, delivery_id: str, state: str, **extra: object) -> dict:
+         meta = {"type": "delivery_ack", "delivery_id": delivery_id, "state": state, "no_mirror": True}
+         meta.update(extra)
++        # Cached snapshot only: telemetry must never read SQLite on the ACK path.
++        cached = self._cached_receiver_backlog()
++        if cached is not None:
++            meta['receiver_backlog'] = cached
+         return envelope(session_addr("workpulse", self.book.key_id), "", self.book.self_addr, meta)
+ 
+     def _queue_driver_busy_ack(self, delivery_id: str) -> bool:
+@@ -2383,6 +2396,78 @@ class SessionHelper(SubAgentConnection):
+             return await self.session_heartbeat.report(ws, self.book.self_addr, self.cfg.key_id, payload)
+         return heartbeat
+ 
++    def _cached_receiver_backlog(self):
++        cached = getattr(self, '_receiver_backlog_cached', None)
++        if cached is None:
++            return None
++        sample, observed, _ = cached
++        result = dict(sample)
++        result['age_ms'] = min(315360000000, max(0, int((time.monotonic() - observed) * 1000)))
++        return result
++
++    def _sample_receiver_backlog(self, *, observation=False):
++        # A cancelled to_thread may finish after reconnect. Serialize sampling,
++        # and publish only on its still-current WS below; never block an ACK.
++        if not hasattr(self, '_receiver_backlog_lock'):
++            self._receiver_backlog_lock = threading.Lock()
++        with self._receiver_backlog_lock:
++            observed = time.monotonic()
++            sample = self._sample_receiver_backlog_locked()
++        return (sample, observed) if observation else sample
++
++    def _sample_receiver_backlog_locked(self):
++        from datetime import datetime, timezone
++        import uuid
++        if not hasattr(self, '_receiver_backlog_instance'):
++            self._receiver_backlog_instance = uuid.uuid4().hex
++            self._receiver_backlog_seq = 0
++            self._receiver_backlog_turn = None
++            self._receiver_backlog_started = None
++        self._receiver_backlog_seq += 1
++        sample = dict(schema='receiver-backlog/v1', instance=self._receiver_backlog_instance,
++                      seq=self._receiver_backlog_seq, age_ms=0, as_of=datetime.now(timezone.utc).isoformat(),
++                      available=False, local_pending=None, busy=None, long_turn=None,
++                      oldest_age_seconds=None)
++        try:
++            if self.cfg.mode != 'driver':
++                return sample  # Desktop has no observable CLI admission boundary.
++            count, age = self.delivery_inbox.backlog_counts()
++            probe = getattr(self.adapter, 'backlog_activity', None)
++            busy, token = probe() if callable(probe) else (None, None)
++            now = time.monotonic()
++            if token != self._receiver_backlog_turn:
++                self._receiver_backlog_turn = token
++                self._receiver_backlog_started = now if token is not None else None
++            long_turn = (now - self._receiver_backlog_started >= 1800
++                         if token is not None and self._receiver_backlog_started is not None
++                         else False if busy is False else None)
++            sample.update(available=True, local_pending=count, oldest_age_seconds=age,
++                          busy=busy if type(busy) is bool else None, long_turn=long_turn)
++        except Exception:
++            # No raw exception/database/driver content, no fabricated fresh zero.
++            pass
++        return sample
++
++    async def receiver_backlog_loop(self, ws):
++        headers = getattr(getattr(ws, 'response', None), 'headers', {})
++        self._receiver_backlog_connection = ws
++        self._receiver_backlog_cached = None  # New connection must start unknown.
++        if headers.get('X-DW-Receiver-Backlog') != 'receiver-backlog/v1':
++            await asyncio.Future()
++        try:
++            while True:
++                sample, observed = await asyncio.to_thread(self._sample_receiver_backlog, observation=True)
++                if getattr(self, '_receiver_backlog_connection', None) is not ws:
++                    return
++                self._receiver_backlog_cached = (sample, observed, ws)
++                await ws.send(json.dumps(envelope(session_addr('workpulse', self.cfg.key_id), '',
++                    self.book.self_addr, {'type': 'receiver_backlog_v1',
++                    'receiver_backlog': self._cached_receiver_backlog(), 'no_mirror': True}), ensure_ascii=False))
++                await asyncio.sleep(5)
++        finally:
++            if getattr(self, '_receiver_backlog_connection', None) is ws:
++                self._receiver_backlog_cached = None
++
+     async def inbox_progress_loop(self, ws):
+         headers = getattr(getattr(ws, 'response', None), 'headers', {})
+         if self.cfg.mode != 'driver' or headers.get('X-DW-Inbox-Progress') != 'inbox-progress/v1':
+diff --git a/tools/sessionhelper/sessionhelper/driver_adapter.py b/tools/sessionhelper/sessionhelper/driver_adapter.py
+index d6495ed3a..0e05891c5 100644
+--- a/tools/sessionhelper/sessionhelper/driver_adapter.py
++++ b/tools/sessionhelper/sessionhelper/driver_adapter.py
+@@ -1356,6 +1356,19 @@ class DriverAdapter:
+ 
+     # ------------------------------------------------------------ 人机 & 忙闲
+ 
++    def backlog_activity(self):
++        """Cheap observational snapshot, no terminal probes or driver calls."""
++        with self._commands._lock:
++            current = self._commands._current
++            if not self._started:
++                return None, None
++            if current is None:
++                return False, None
++            if current.state == 'admitted':
++                return True, (current.delivery_id, current.turn_id)
++            # Waiting for admission is busy, not proof of a long model turn.
++            return True, None
++
+     def is_idle(self) -> bool:
+         return self._commands.depth == 0
+ 
+diff --git a/tools/sessionhelper/sessionhelper/inbox.py b/tools/sessionhelper/sessionhelper/inbox.py
+index f5eaa44e1..43d09a3bb 100644
+--- a/tools/sessionhelper/sessionhelper/inbox.py
++++ b/tools/sessionhelper/sessionhelper/inbox.py
+@@ -44,6 +44,45 @@ class DeliveryInbox(DeliveryLifecycle):
+         with self._lock, self._connect() as db:
+             return db.execute("SELECT COUNT(*) FROM delivery_inbox WHERE session_name=? AND state IN ('received','processing')", (self.session_name,)).fetchone()[0]
+ 
++    def backlog_counts(self, *, now=None):
++        """One read transaction; never claims, replays, acknowledges or imports.
++
++        Unknown admission is pending until actual admitted_at proof exists.
++        Other seats and previously admitted/terminal records are excluded.
++        Legacy processed means saved/accepted, not model admission: only its
++        explicitly observed live queue/current uncertainty contributes.
++        """
++        now = time.time() if now is None else now
++        from pathlib import Path
++        began = time.perf_counter()
++        # WAL read snapshot; never hold the business mutex and never create a
++        # replacement empty DB if the configured file disappears.
++        uri = Path(self.path).resolve().as_uri() + '?mode=ro'
++        with sqlite_connection(uri, uri=True, timeout=.05, row_factory=sqlite3.Row) as db:
++            db.set_progress_handler(lambda: int(time.perf_counter()-began >= .05), 1000)
++            row = db.execute("""SELECT COUNT(*),MIN(received_at) FROM (
++                SELECT i.received_at FROM delivery_inbox i LEFT JOIN delivery_progress p
++                ON p.session_name=i.session_name AND p.delivery_id=i.delivery_id
++                WHERE i.session_name=? AND i.admitted_at IS NULL AND i.processed_at IS NULL
++                AND i.state IN ('received','processing','admission_unknown')
++                AND COALESCE(p.stage,'') NOT IN ('model_admitted','terminal','failed','cancelled')
++                UNION ALL
++                SELECT i.received_at FROM delivery_progress p JOIN delivery_inbox i
++                ON p.session_name=i.session_name AND p.delivery_id=i.delivery_id
++                WHERE p.session_name=? AND i.state='processed' AND COALESCE(i.ack_protocol,1)=1
++                AND i.admitted_at IS NULL AND i.processed_at IS NULL
++                AND (p.stage IN ('adapter_queued','dispatching')
++                OR (p.stage='unknown' AND p.unknown_instance=?)))""",
++                (self.session_name, self.session_name, self.progress.instance)).fetchone()
++        count, oldest = int(row[0]), row[1]
++        age = None
++        if count:
++            age = now - float(oldest)
++            if not 0 <= age <= 315360000:
++                raise ValueError('uncertain backlog clock')
++            age = int(age)
++        return count, age
++
+     def _connect(self) -> AbstractContextManager[sqlite3.Connection]:
+         return sqlite_connection(self.path, timeout=5, row_factory=sqlite3.Row)
+ 
+diff --git a/tools/sessionhelper/sessionhelper/outbound_receipt.py b/tools/sessionhelper/sessionhelper/outbound_receipt.py
+index 090e9a24e..40765cd78 100644
+--- a/tools/sessionhelper/sessionhelper/outbound_receipt.py
++++ b/tools/sessionhelper/sessionhelper/outbound_receipt.py
+@@ -12,6 +12,37 @@ from .protocol import envelope
+ from .external_send import ExternalSendBroker
+ 
+ 
++def unknown_receiver_backlog():
++    return dict(hub_queued=None, receiver_local_pending=None, receiver_busy=None,
++                receiver_long_turn=None, oldest_pending_age_seconds=None, as_of=None, stale=True)
++
++
++def checked_receiver_backlog(value):
++    """Fixed aggregate-only contract. Never accept private epochs/identities."""
++    if not isinstance(value, dict) or set(value) != set(unknown_receiver_backlog()):
++        return None
++    for key in ('hub_queued', 'receiver_local_pending', 'oldest_pending_age_seconds'):
++        n = value[key]
++        if n is not None and (type(n) is not int or not 0 <= n <= (315360000 if key == 'oldest_pending_age_seconds' else 1000000000)):
++            return None
++    for key in ('receiver_busy', 'receiver_long_turn'):
++        if value[key] is not None and type(value[key]) is not bool:
++            return None
++    if type(value['stale']) is not bool:
++        return None
++    stamp = value['as_of']
++    if stamp is not None:
++        if not isinstance(stamp, str) or len(stamp)>64:
++            return None
++        try:
++            from datetime import datetime
++            if datetime.fromisoformat(stamp.replace('Z','+00:00')).tzinfo is None:return None
++        except ValueError:return None
++    if not value['stale'] and (value['hub_queued'] is None or value['receiver_local_pending'] is None or stamp is None):
++        return None
++    return dict(value)
++
++
+ class OutboundReceiptError(Exception):
+     def __init__(self, message, *, source_message_id=""):
+         super().__init__(message)
+@@ -32,6 +63,7 @@ class OutboundReceiptBroker:
+         self.cap_nonce = ""
+         self.authenticated_key_id = ""
+         self.negotiated = False
++        self.receiver_backlog_v1 = False
+         self.recovery = None
+         self.external = ExternalSendBroker(self)
+         from .target_resolver import TargetResolver
+@@ -43,8 +75,9 @@ class OutboundReceiptBroker:
+         self.cap_nonce = secrets.token_hex(16)
+         self.authenticated_key_id = ""
+         self.negotiated = False
++        self.receiver_backlog_v1 = False
+         self.recovery = None
+-        return {**({'target_resolve_v1': True} if self.resolver.enabled else {}), 'outbound_receipt_v1': True, 'outbound_receipt_cap_nonce': self.cap_nonce,
++        return {**({'target_resolve_v1': True} if self.resolver.enabled else {}), 'receiver_backlog_v1': True, 'outbound_receipt_v1': True, 'outbound_receipt_cap_nonce': self.cap_nonce,
+                 **self.external.prepare(ws, self.cap_nonce)}
+ 
+     def valid_hub_address(self, env):
+@@ -105,6 +138,7 @@ class OutboundReceiptBroker:
+                     meta.get('nonce') == self.cap_nonce and type(meta.get('version')) is int and
+                     meta['version']==1 and meta.get('durable_agent_queue') is True):
+                 self.negotiated = True
++                self.receiver_backlog_v1 = meta.get('receiver_backlog_v1') is True
+                 self.authenticated_key_id = str(env['from']).split('#')[1]
+                 if (meta.get('outbound_recovery_v1') is True and isinstance(meta.get('sender_agent_id'),str) and 0<len(meta['sender_agent_id'])<=256
+                         and isinstance(meta.get('targets'),list) and len(meta['targets'])<=1024):
+@@ -134,8 +168,14 @@ class OutboundReceiptBroker:
+             return True
+         if (meta.get('state')=='queued' and meta.get('durable') is True and
+                 isinstance(meta.get('delivery_id'), str) and re.fullmatch(r'dw-(?:dlv_[0-9a-f]{32}|ext_[0-9a-f]{64})',meta['delivery_id'])):
+-            future.set_result({'ok': True, 'stage': 'hub_durable_queued',
+-                               'source_message_id':meta['source_message_id'], 'delivery_id':meta['delivery_id']})
++            receipt={'ok': True, 'stage': 'hub_durable_queued',
++                     'source_message_id':meta['source_message_id'], 'delivery_id':meta['delivery_id']}
++            backlog=checked_receiver_backlog(meta.get('receiver_backlog'))
++            if backlog is not None:
++                receipt['receiver_backlog']=backlog
++                if meta.get('receiver_backlog_level') in ('normal','notice','alert','unknown'):
++                    receipt['receiver_backlog_level']=meta['receiver_backlog_level']
++            future.set_result(receipt)
+         elif meta.get('state')=='unknown' and meta.get('durable') is False:
+             error=OutboundReceiptError('Hub confirmation unavailable')
+             reason=meta.get('reason')
+@@ -161,6 +201,7 @@ class OutboundReceiptBroker:
+             control = envelope('workpulse#enrolled', '', self.source_address,
+                                {'type': 'delivery_status_query_v1', 'delivery_id': delivery_id,
+                                 'nonce': nonce, 'no_mirror': True})
++            if self.receiver_backlog_v1:control['meta']['receiver_backlog_v1']=True
+             async with asyncio_timeout(timeout):
+                 await ws.send(json.dumps(control))
+                 return await future
+@@ -185,6 +226,7 @@ class OutboundReceiptBroker:
+             self.cap_nonce = ""
+             self.authenticated_key_id = ""
+             self.negotiated = False
++            self.receiver_backlog_v1 = False
+         for connection, _, future in list(self.pending.values()):
+             if connection is ws and not future.done():
+                 future.set_exception(OutboundReceiptError('connection closed; outcome uncertain'))
+diff --git a/tools/sessionhelper/sessionhelper/outbound_recovery.py b/tools/sessionhelper/sessionhelper/outbound_recovery.py
+index 849af8de5..cca0151a4 100644
+--- a/tools/sessionhelper/sessionhelper/outbound_recovery.py
++++ b/tools/sessionhelper/sessionhelper/outbound_recovery.py
+@@ -91,7 +91,28 @@ class OutboundRecovery:
+                 return await asyncio.to_thread(self.queue.status,request_id,actor_id=cap['sender_id'] if cap else None,sender_address=self.external_source())
+             except (QueueCommitUnknown,QueueRejected,sqlite3.Error,OSError):
+                 return {'phase':'unknown','accepted_by':'unknown','outcome':'unknown','request_id':request_id,'status_ref':request_id,'reason':'local_queue_unavailable','retryable':False}
+-        send.submit_request, send.status = submit, status
++        raw_submit, raw_status = submit, status
++        async def submit_observed(to, body, meta, request_id):
++            result = await raw_submit(to, body, meta, request_id)
++            if getattr(self.broker,'receiver_backlog_v1',False) and result.get('outcome')=='accepted':
++                from .outbound_receipt import unknown_receiver_backlog
++                result.setdefault('receiver_backlog',unknown_receiver_backlog())
++            return result
++        async def status_observed(request_id):
++            result = await raw_status(request_id)
++            if not getattr(self.broker,'receiver_backlog_v1',False) or result.get('phase')!='hub_durable_queued':
++                return result
++            from .outbound_receipt import checked_receiver_backlog, unknown_receiver_backlog
++            result['receiver_backlog']=unknown_receiver_backlog()
++            remote = await self.broker.query_status(self.broker.connection,result.get('delivery_id'),timeout=1)
++            if remote.get('ok'):
++                snapshot = checked_receiver_backlog(remote.get('receiver_backlog'))
++                if snapshot is not None:
++                    result['receiver_backlog']=snapshot
++                    if remote.get('receiver_backlog_level') in ('normal','notice','alert','unknown'):
++                        result['receiver_backlog_level']=remote['receiver_backlog_level']
++            return result
++        send.submit_request, send.status = submit_observed, status_observed
+         return send
+ 
+     def external_source(self):
+diff --git a/tools/sessionhelper/sessionhelper/send_dingwei.py b/tools/sessionhelper/sessionhelper/send_dingwei.py
+index e9888fb8e..22f11e5e8 100644
+--- a/tools/sessionhelper/sessionhelper/send_dingwei.py
++++ b/tools/sessionhelper/sessionhelper/send_dingwei.py
+@@ -247,6 +247,18 @@ def checked_outcome(out, request_id):
+     return {'phase':'unknown','accepted_by':'unknown','outcome':'unknown','request_id':request_id,'status_ref':request_id,'reason':'unconfirmed_legacy_receipt','retryable':False}
+ 
+ 
++def receiver_backlog_notice(out):
++    b=out.get('receiver_backlog')
++    if not isinstance(b,dict):return ''
++    def count(key):
++        n=b.get(key)
++        return str(n) if type(n) is int and 0<=n<=1000000000 else '未知'
++    state='接收方状态未知/过期' if b.get('stale') is not False else ('长回合中' if b.get('receiver_long_turn') is True else '正忙' if b.get('receiver_busy') is True else '空闲' if b.get('receiver_busy') is False else '忙态未知')
++    level=out.get('receiver_backlog_level')
++    prefix={'alert':'积压告警：','notice':'排队提示：'}.get(level,'') if isinstance(level,str) else ''
++    return prefix+'Hub排队 '+count('hub_queued')+' 条；本地待注入 '+('未知' if b.get('stale') is not False else count('receiver_local_pending'))+' 条；'+state+'；已知最老等待 '+count('oldest_pending_age_seconds')+' 秒'
++
++
+ def main() -> None:
+     args=sys.argv[1:];rid=None
+     if '--request-id' in args:
+@@ -275,6 +287,8 @@ def main() -> None:
+         out={'phase':'rejected','accepted_by':'none','outcome':'definitive_failure','reason':('helper_unavailable' if isinstance(resp.get('error'),str) and resp['error'].startswith('unavailable:') else 'helper_rejected'),'request_id':expected,'retryable':False}
+     out=checked_outcome(out,expected)
+     print(json.dumps(out,ensure_ascii=False))
++    notice=receiver_backlog_notice(out)
++    if notice:print(notice,file=sys.stderr)
+     if out['outcome']=='definitive_failure':print('发送失败：'+out.get('reason','rejected'),file=sys.stderr)
+     if out['outcome']!='accepted':sys.exit(2 if out['outcome']=='unknown' else 1)
+ 
+diff --git a/tools/sessionhelper/tests/test_delivery_status.py b/tools/sessionhelper/tests/test_delivery_status.py
+index 86f0d5ea9..52e04e085 100644
+--- a/tools/sessionhelper/tests/test_delivery_status.py
++++ b/tools/sessionhelper/tests/test_delivery_status.py
+@@ -80,6 +80,43 @@ class DeliveryStatusTest(unittest.IsolatedAsyncioTestCase):
+         self.assertEqual(sub['request_id'],rid);self.assertEqual(sub['status_ref'],DID)
+         self.assertEqual(len(self.frames),4)
+ 
++    async def test_backlog_negotiation_and_reconnect_keep_current_scope(self):
++        self.assertFalse(self.broker.receiver_backlog_v1,'DBL_OLD_CAP_NO_BACKLOG')
++        self.broker.prepare(self.ws)
++        self.broker.receive(self.ws, {'from':'workpulse#fixture','to':'seat#fixture',
++            'meta':{'type':'outbound_capabilities','version':1,'nonce':self.broker.cap_nonce,
++                    'durable_agent_queue':True,'receiver_backlog_v1':True}})
++        self.assertTrue(self.broker.receiver_backlog_v1,'DBL_CAP_OPTIN')
++        self.broker.abort(object())
++        self.assertTrue(self.broker.receiver_backlog_v1,'DBL_OLD_CLOSE_CANNOT_RESET_NEW_CAP')
++        def respond(ws,env):
++            self.assertTrue(env['meta']['receiver_backlog_v1'],'DBL_STATUS_OPTIN')
++            self.broker.receive(ws,self.status_response(env))
++        self.on_send=respond
++        self.assertTrue((await self.broker.query_status(self.ws,DID))['ok'])
++        self.broker.abort(self.ws)
++        self.assertFalse(self.broker.receiver_backlog_v1)
++
++    async def test_receipt_advisory_does_not_change_outcome(self):
++        from sessionhelper.outbound_receipt import unknown_receiver_backlog
++        expected=unknown_receiver_backlog()
++        def respond(ws,env):
++            if env['meta'].get('type')=='delivery_status_query_v1':
++                response=self.status_response(env)
++                response['meta']['result'].update(receiver_backlog=expected,receiver_backlog_level='unknown')
++            else:
++                response={'from':'workpulse#fixture','to':'seat#fixture','meta':{
++                    'type':'outbound_receipt','version':1,'nonce':env['meta']['outbound_receipt_nonce'],
++                    'source_message_id':env['id'],'delivery_id':DID,'state':'queued','durable':True,
++                    'receiver_backlog':expected,'receiver_backlog_level':'unknown'}}
++            self.broker.receive(ws,response)
++        self.on_send=respond
++        helper=SessionHelper.__new__(SessionHelper);helper.outbound_receipts=self.broker
++        helper.book=SimpleNamespace(key_id='fixture',self_addr='seat#fixture')
++        result=await helper._make_send_handler(self.ws)('peer','synthetic',{})
++        self.assertEqual(result['outcome'],'accepted','DBL_OUTCOME_UNCHANGED')
++        self.assertEqual(result['receiver_backlog'],expected,'DBL_RECEIPT_ADDITIVE')
++
+     async def test_legacy_send_marks_unknown_once(self):
+         self.broker.prepare(self.ws)
+         helper=SessionHelper.__new__(SessionHelper);helper.outbound_receipts=self.broker;helper.book=SimpleNamespace(key_id='fixture',self_addr='seat#fixture')
+@@ -120,4 +157,188 @@ class StatusToolTest(unittest.TestCase):
+                 with self.assertRaises(ValueError):mcp_shim._delivery_status(args)
+         self.assertNotIn('urgent',mcp_shim._SEND_TOOL_SCHEMA['properties'])
+ 
++
++
++class ReceiverBacklogTest(unittest.TestCase):
++    def test_counts_are_exact_seat_unadmitted_and_read_only(self):
++        import tempfile
++        from pathlib import Path
++        from sessionhelper.inbox import DeliveryInbox
++        with tempfile.TemporaryDirectory() as td:
++            inbox = DeliveryInbox(str(Path(td) / 'inbox.db'), session_name='seat')
++            for i, state in enumerate(('received','processing','admission_unknown','processing','processed','failed')):
++                did='dw-dlv_'+str(i)*32
++                inbox.accept(did, {'id':'m'+str(i),'from':'sender#test','body':'synthetic','meta':{}})
++                with inbox._connect() as db:
++                    db.execute("UPDATE delivery_inbox SET state=?,received_at=?,admitted_at=? WHERE delivery_id=?",
++                               (state,100+i,150 if i==3 else None,did))
++            other = DeliveryInbox(inbox.path, session_name='other')
++            other.accept('dw-dlv_'+'9'*32, {'body':'other seat','meta':{}})
++            with inbox._connect() as db:
++                before=[tuple(row) for row in db.execute('SELECT * FROM delivery_inbox ORDER BY session_name,delivery_id')]
++            self.assertEqual(inbox.backlog_counts(now=1000),(3,900),'DBL_LOCAL_SCOPE_AND_ADMISSION')
++            with inbox._connect() as db:
++                after=[tuple(row) for row in db.execute('SELECT * FROM delivery_inbox ORDER BY session_name,delivery_id')]
++            self.assertEqual(before,after,'DBL_LOCAL_READ_ONLY')
++            with self.assertRaises(ValueError):inbox.backlog_counts(now=10)
++
++    def test_telemetry_never_waits_for_business_mutex_or_creates_missing_db(self):
++        import tempfile
++        import threading
++        from pathlib import Path
++        from sessionhelper.inbox import DeliveryInbox
++        with tempfile.TemporaryDirectory() as td:
++            inbox=DeliveryInbox(str(Path(td)/'inbox.db'),session_name='seat')
++            done=threading.Event();errors=[]
++            def read():
++                try:inbox.backlog_counts()
++                except Exception as exc:errors.append(type(exc).__name__)
++                finally:done.set()
++            with inbox._lock:
++                thread=threading.Thread(target=read);thread.start();completed=done.wait(2)
++            thread.join(3)
++            self.assertTrue(completed,'DBL_TELEMETRY_NO_BUSINESS_LOCK')
++            self.assertEqual(errors,[])
++            Path(inbox.path).rename(Path(td)/'retained.db')
++            with self.assertRaises(Exception):inbox.backlog_counts()
++            self.assertFalse(Path(inbox.path).exists(),'DBL_TELEMETRY_MUST_NOT_CREATE_DB')
++
++    def test_legacy_saved_receipt_is_not_model_admission(self):
++        import tempfile
++        from pathlib import Path
++        from sessionhelper.inbox import DeliveryInbox
++        with tempfile.TemporaryDirectory() as td:
++            inbox=DeliveryInbox(str(Path(td)/'inbox.db'),session_name='seat')
++            inbox.accept(DID,{'id':'legacy-message','body':'synthetic','meta':{}})
++            inbox.progress.mark(DID,'adapter_queued')
++            inbox.claim_next();inbox.finish(DID)
++            self.assertEqual(inbox.backlog_counts()[0],1,'DBL_LEGACY_SAVED_NOT_ADMITTED')
++            inbox.progress.mark(DID,'model_admitted')
++            self.assertEqual(inbox.backlog_counts()[0],0,'DBL_LEGACY_REAL_ADMISSION')
++
++    def test_busy_long_turn_failures_and_ack_never_do_io(self):
++        from unittest.mock import Mock
++        app=SessionHelper.__new__(SessionHelper)
++        app.cfg=SimpleNamespace(mode='driver')
++        app.delivery_inbox=SimpleNamespace(backlog_counts=Mock(return_value=(2,45)))
++        activity=Mock(return_value=(True,('private-delivery','private-turn')))
++        app.adapter=SimpleNamespace(backlog_activity=activity)
++        app.book=SimpleNamespace(key_id='fixture',self_addr='seat#fixture')
++        with patch('sessionhelper.app.time.monotonic',return_value=100):s=app._sample_receiver_backlog()
++        self.assertTrue(s['available']);self.assertTrue(s['busy']);self.assertFalse(s['long_turn'])
++        with patch('sessionhelper.app.time.monotonic',return_value=1900):s=app._sample_receiver_backlog()
++        self.assertTrue(s['long_turn'],'DBL_LONG_TURN')
++        self.assertNotIn('private-',json.dumps(s),'DBL_NO_PRIVATE_IDS')
++        activity.return_value=(True,('new-delivery','new-turn'))
++        with patch('sessionhelper.app.time.monotonic',return_value=1901):s=app._sample_receiver_backlog()
++        self.assertFalse(s['long_turn'],'DBL_TURN_GENERATION_RESET')
++        app._receiver_backlog_cached=(s,100,None)
++        app.delivery_inbox.backlog_counts.reset_mock()
++        app.delivery_inbox.backlog_counts.side_effect=AssertionError('must not read on ACK path')
++        with patch('sessionhelper.app.time.monotonic',return_value=115):ack=app.delivery_ack(DID,'queued')
++        self.assertEqual(ack['meta']['receiver_backlog'],dict(s,age_ms=15000),'DBL_ACK_AGE_PIGGYBACK')
++        app.delivery_inbox.backlog_counts.assert_not_called()
++        failed=app._sample_receiver_backlog()
++        self.assertFalse(failed['available']);self.assertIsNone(failed['local_pending'],'DBL_FAILURE_NOT_ZERO')
++
++
++class ReceiverBacklogHeartbeatTest(unittest.IsolatedAsyncioTestCase):
++    def make_app(self):
++        from unittest.mock import Mock
++        app=SessionHelper.__new__(SessionHelper)
++        app.cfg=SimpleNamespace(mode='driver',key_id='fixture')
++        app.book=SimpleNamespace(self_addr='seat#fixture',key_id='fixture')
++        app.delivery_inbox=SimpleNamespace(backlog_counts=Mock(return_value=(1,2000)))
++        app.adapter=SimpleNamespace(backlog_activity=Mock(return_value=(False,None)))
++        return app
++
++    async def test_old_hub_has_no_unknown_control_or_snapshot(self):
++        app=self.make_app();frames=[]
++        class WS:
++            response=SimpleNamespace(headers={})
++            async def send(self,raw):frames.append(raw)
++        task=asyncio.create_task(app.receiver_backlog_loop(WS()))
++        await asyncio.sleep(0)
++        self.assertEqual(frames,[],'DBL_OLD_HUB_NO_NEW_KIND')
++        self.assertNotIn('receiver_backlog',app.delivery_ack(DID,'queued')['meta'])
++        app.delivery_inbox.backlog_counts.assert_not_called()
++        task.cancel()
++        with self.assertRaises(asyncio.CancelledError):await task
++
++    async def test_negotiated_heartbeat_carries_same_cached_snapshot(self):
++        app=self.make_app();frames=[];acks=[]
++        class WS:
++            response=SimpleNamespace(headers={'X-DW-Receiver-Backlog':'receiver-backlog/v1'})
++            async def send(self,raw):
++                frames.append(json.loads(raw));acks.append(app.delivery_ack(DID,'queued'))
++                raise asyncio.CancelledError()
++        with self.assertRaises(asyncio.CancelledError):await app.receiver_backlog_loop(WS())
++        self.assertEqual(len(frames),1)
++        self.assertEqual(frames[0]['meta']['type'],'receiver_backlog_v1')
++        self.assertEqual(frames[0]['body'],'')
++        self.assertTrue(frames[0]['meta']['no_mirror'])
++        ack_sample=acks[0]['meta']['receiver_backlog'];frame_sample=frames[0]['meta']['receiver_backlog']
++        self.assertGreaterEqual(ack_sample.pop('age_ms'),frame_sample.pop('age_ms'))
++        self.assertEqual(ack_sample,frame_sample,'DBL_SAME_SOURCE')
++        self.assertIsNone(app._receiver_backlog_cached)
++
++
++class ReceiverBacklogCLICompatibilityTest(unittest.TestCase):
++    def test_real_cli_rc_matrix_old_and_new_with_extra_fields(self):
++        import copy
++        import hashlib
++        import os
++        from pathlib import Path
++        import socket
++        import subprocess
++        import sys
++        import tempfile
++        import threading
++        root=Path(__file__).resolve().parents[3]
++        scripts={
++            'r691b':subprocess.check_output(['git','show','0a67d284ee73b186d727ba980c12c736cc2e7862:tools/sessionhelper/sessionhelper/send_dingwei.py'],cwd=root),
++            'r701':subprocess.check_output(['git','show','1d5941bc690182d7c54250833e665229f9614cb5:tools/sessionhelper/sessionhelper/send_dingwei.py'],cwd=root),
++            'candidate':(root/'tools/sessionhelper/sessionhelper/send_dingwei.py').read_bytes(),
++        }
++        backlog=dict(hub_queued=5,receiver_local_pending=7,receiver_busy=True,receiver_long_turn=False,
++                     oldest_pending_age_seconds=1900,as_of='2026-12-03T00:00:00Z',stale=False)
++        modes=[('accepted-local','accepted','local_queued','local_helper',0),
++               ('accepted-hub','accepted','hub_durable_queued','hub',0),
++               ('unknown','unknown','unknown','unknown',2),
++               ('definitive','definitive_failure','rejected','none',1)]
++        with tempfile.TemporaryDirectory(prefix='p2c.') as td:
++            path=Path(td);sockpath=str(path/'ipc.sock')
++            with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as listener:
++                listener.bind(sockpath);listener.listen(1);listener.settimeout(5)
++                for name,source in scripts.items():
++                    cli=path/(name+'.py');cli.write_bytes(source)
++                    for kind,outcome,phase,accepted_by,expected in modes:
++                        for extra in (False,True):
++                            with self.subTest(client=name,kind=kind,extra=extra):
++                                rid='compat-'+name+'-'+kind+'-'+str(extra)
++                                out=dict(request_id=rid,source_message_id='a'*32,outcome=outcome,phase=phase,accepted_by=accepted_by,
++                                         reason='compat_fixture',retryable=False)
++                                if accepted_by=='hub':out['delivery_id']=DID
++                                if extra:out.update(receiver_backlog=backlog,receiver_backlog_level='notice')
++                                errors=[];requests=[]
++                                def answer(result=copy.deepcopy(out)):
++                                    try:
++                                        conn,_=listener.accept()
++                                        with conn:
++                                            conn.settimeout(5);raw=b''
++                                            while b'\n' not in raw:raw+=conn.recv(4096)
++                                            requests.append(json.loads(raw.split(b'\n',1)[0]))
++                                            conn.sendall(json.dumps(dict(ok=True,request_id=rid,outcome=result)).encode()+b'\n')
++                                    except Exception as exc:errors.append(type(exc).__name__)
++                                th=threading.Thread(target=answer,daemon=True);th.start()
++                                env={'PATH':os.environ.get('PATH','/usr/bin:/bin'),'HOME':td,'TMPDIR':td,'SH_MCP_IPC_SOCK':sockpath}
++                                run=subprocess.run([sys.executable,str(cli),'--status',rid],env=env,cwd=td,text=True,capture_output=True,timeout=8)
++                                th.join(6)
++                                self.assertFalse(errors,'DBL_COMPAT_IPC_FIXTURE '+str(errors));self.assertFalse(th.is_alive())
++                                self.assertEqual(run.returncode,expected,'DBL_RC_COMPAT '+name+' '+kind+' '+run.stderr)
++                                response=json.loads(run.stdout.splitlines()[0]);self.assertEqual(response['outcome'],outcome)
++                                self.assertEqual(requests,[{'type':'mcp_send_status','request_id':rid}],'DBL_STATUS_NEVER_RESENDS')
++                                if extra:self.assertEqual(response['receiver_backlog'],backlog,'DBL_LEGACY_PRESERVES_ADDITIVE_OBJECT')
++                                print('DBL_COMPAT_ROW '+json.dumps(dict(client=name,source_sha256=hashlib.sha256(source).hexdigest(),kind=kind,extra=extra,rc=run.returncode)))
++
+ if __name__=='__main__':unittest.main()

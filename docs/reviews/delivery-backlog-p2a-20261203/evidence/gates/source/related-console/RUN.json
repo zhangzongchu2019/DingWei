@@ -1,0 +1,30 @@
+{
+  "command": [
+    "node",
+    "view-service/console-panel-pointerevents-regression.js"
+  ],
+  "phase": "source",
+  "label": "related-console",
+  "uid": 1001,
+  "start": "2026-12-03T07:39:38.761089+00:00",
+  "source": "1b82522ae445f8a6ef705f29d7af9695444e42da",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.up5gx23_",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    5.65380859375,
+    3.77734375,
+    2.81689453125
+  ],
+  "status_before": "",
+  "loadavg_end": [
+    5.45849609375,
+    3.8564453125,
+    2.86376953125
+  ],
+  "status_after": "",
+  "rc": 0,
+  "end": "2026-12-03T07:39:58.245679+00:00"
+}

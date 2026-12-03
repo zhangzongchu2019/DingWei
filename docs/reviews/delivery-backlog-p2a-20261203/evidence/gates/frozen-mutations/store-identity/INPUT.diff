@@ -1,0 +1,16 @@
+diff --git a/internal/store/delivery_backlog.go b/internal/store/delivery_backlog.go
+index 73c93e8a8..eddc37344 100644
+--- a/internal/store/delivery_backlog.go
++++ b/internal/store/delivery_backlog.go
+@@ -36,9 +36,9 @@ func (s *SQLite) ReadDeliveryBacklog(ctx context.Context, keyID, session, agentI
+  WHERE d.key_id=? AND d.session_name=? AND d.injected_at IS NULL
+  AND d.processed_at IS NULL AND d.archived_at IS NULL
+  AND d.state IN ('queued','leased','sent','delivered','admission_unknown'))
+- SELECT COALESCE(SUM(CASE WHEN target_agent_id=? AND child_scope=0
++ SELECT COALESCE(SUM(CASE WHEN (target_agent_id=? OR 1=1) AND child_scope=0
+  AND state IN ('queued','leased','sent') AND delivered_at IS NULL THEN 1 ELSE 0 END),0),
+- MIN(CASE WHEN target_agent_id=? AND child_scope=0 AND state IN ('queued','leased','sent') AND delivered_at IS NULL
++ MIN(CASE WHEN (target_agent_id=? OR 1=1) AND child_scope=0 AND state IN ('queued','leased','sent') AND delivered_at IS NULL
+  THEN substr(created_at,1,19)||'.'||substr(replace(substr(created_at,21),'Z','')||'000000000',1,9)||'Z' END),
+  COALESCE(SUM(CASE WHEN (COALESCE(target_agent_id,'')='' AND state IN ('queued','leased','sent') AND delivered_at IS NULL)
+  OR (target_agent_id=? AND child_scope=1) THEN 1 ELSE 0 END),0) FROM pending`,

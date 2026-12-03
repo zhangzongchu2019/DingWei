@@ -1,0 +1,27 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestReceiverBacklogSlowQueriesDoNotDelayOriginalDoubleCLI/delay$",
+    "-count=1",
+    "-v"
+  ],
+  "phase": "final-mutations",
+  "label": "original-status-nonblocking",
+  "uid": 1001,
+  "start": "2026-12-03T08:34:03.281986+00:00",
+  "source": "17919b932ed1ca446f9ef0e8477733cc1f89827b",
+  "dirty": true,
+  "input_diff_sha256": "5038d146c2112dde1e10eb32a5bee833c51fd9f839c3d65ffedee46c32b5380d",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.g4nztxv5",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    7.330078125,
+    5.83837890625,
+    4.65869140625
+  ],
+  "status_before": " M tools/sessionhelper/sessionhelper/outbound_recovery.py\n"
+}

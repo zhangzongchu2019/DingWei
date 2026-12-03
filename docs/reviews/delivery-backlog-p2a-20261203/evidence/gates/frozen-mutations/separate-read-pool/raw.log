@@ -1,0 +1,6 @@
+=== RUN   TestDeliveryBacklogUsesSeparateReadPool
+    delivery_backlog_test.go:87: DBL_BACKLOG_SEPARATE_READ_POOL got={Queued:0 Oldest:<nil> UnknownScope:false} err=context deadline exceeded
+--- FAIL: TestDeliveryBacklogUsesSeparateReadPool (0.38s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	0.383s
+FAIL

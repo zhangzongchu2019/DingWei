@@ -1,0 +1,29 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestNewInitializesEveryHubMap$",
+    "-count=1",
+    "-v"
+  ],
+  "phase": "accepted",
+  "label": "constructor",
+  "uid": 1001,
+  "start": "2026-12-03T08:43:18.674014+00:00",
+  "source": "16aeae10d828e9f37fef9d832231f3cedd3311b8",
+  "dirty": true,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.eqpzzrpi",
+  "untracked_hashes": {
+    ".esc.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "loadavg_start": [
+    2.89892578125,
+    4.60888671875,
+    4.74462890625
+  ],
+  "status_before": "?? .esc.err\n"
+}

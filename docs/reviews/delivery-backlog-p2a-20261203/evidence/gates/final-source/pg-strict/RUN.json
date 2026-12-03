@@ -1,0 +1,38 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "./cmd/workpulse",
+    "./internal/store",
+    "-count=1",
+    "-timeout=45m",
+    "-json"
+  ],
+  "phase": "final-source",
+  "label": "pg-strict",
+  "uid": 1001,
+  "start": "2026-12-03T07:41:55.983826+00:00",
+  "source": "f1aa7d73638ee081642882b9f05f0b55729d715d",
+  "dirty": true,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.a9v5c123",
+  "untracked_hashes": {
+    ".esc.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "loadavg_start": [
+    3.6884765625,
+    3.8349609375,
+    2.9853515625
+  ],
+  "status_before": "?? .esc.err\n",
+  "loadavg_end": [
+    5.19775390625,
+    4.54931640625,
+    3.38134765625
+  ],
+  "status_after": "",
+  "rc": -15,
+  "end": "2026-12-03T07:44:10.990357+00:00"
+}

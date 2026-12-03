@@ -1,0 +1,72 @@
+diff --git a/internal/store/delivery_backlog.go b/internal/store/delivery_backlog.go
+index 73c93e8a8..a3f2f719e 100644
+--- a/internal/store/delivery_backlog.go
++++ b/internal/store/delivery_backlog.go
+@@ -7,6 +7,7 @@ import (
+ 	"time"
+ 
+ 	"github.com/zhangzongchu2019/dingwei/internal/model"
++	"github.com/zhangzongchu2019/dingwei/internal/repo"
+ )
+ 
+ // ReadDeliveryBacklog uses the existing target/state index. It never leases,
+@@ -19,17 +20,20 @@ func (s *SQLite) ReadDeliveryBacklog(ctx context.Context, keyID, session, agentI
+ 	}
+ 	// WAL reader has its own read-only pool. In particular, a slow observation
+ 	// cannot reserve the sole business connection and stall delivery writes.
+-	reader, err := sql.Open("sqlite", s.backlogReadDSN)
++	access, err := repo.NewAccessCtx(keyID, agentID)
++	if err != nil {
++		return out, err
++	}
++	reader, err := repo.OpenSQLite(ctx, s.backlogReadDSN, repo.MaxOpenConns(1))
+ 	if err != nil {
+ 		return out, err
+ 	}
+ 	defer reader.Close()
+-	reader.SetMaxOpenConns(1)
+ 	var oldest sql.NullString
+ 	var legacy int64
+ 	// Normalize RFC3339Nano UTC keys to nine fractional digits so a whole
+ 	// second sorts before its fractional successors (raw text MIN would not).
+-	err = reader.QueryRowContext(ctx, `WITH pending AS (
++	row, err := reader.QueryRow(ctx, access, `WITH pending AS (
+  SELECT d.*,CASE WHEN r.delivery_id IS NULL THEN 0
+   WHEN json_valid(r.route_json) THEN json_type(r.route_json,'$.to') IS NOT NULL ELSE 1 END AS child_scope
+  FROM session_delivery d LEFT JOIN session_delivery_sub_route r ON r.delivery_id=d.id
+@@ -42,7 +46,11 @@ func (s *SQLite) ReadDeliveryBacklog(ctx context.Context, keyID, session, agentI
+  THEN substr(created_at,1,19)||'.'||substr(replace(substr(created_at,21),'Z','')||'000000000',1,9)||'Z' END),
+  COALESCE(SUM(CASE WHEN (COALESCE(target_agent_id,'')='' AND state IN ('queued','leased','sent') AND delivered_at IS NULL)
+  OR (target_agent_id=? AND child_scope=1) THEN 1 ELSE 0 END),0) FROM pending`,
+-		keyID, session, agentID, agentID, agentID).Scan(&out.Queued, &oldest, &legacy)
++		keyID, session, agentID, agentID, agentID)
++	if err != nil {
++		return out, err
++	}
++	err = row.Scan(&out.Queued, &oldest, &legacy)
+ 	if err != nil {
+ 		return out, err
+ 	}
+diff --git a/openspec/changes/delivery-backlog-p2a/design.md b/openspec/changes/delivery-backlog-p2a/design.md
+index a2e32ae82..89dc62328 100644
+--- a/openspec/changes/delivery-backlog-p2a/design.md
++++ b/openspec/changes/delivery-backlog-p2a/design.md
+@@ -18,7 +18,7 @@ driver_adapter 的现有串行命令状态提供忙态；只有同一个已准
+ 
+ 固定公开对象仅有 hub_queued、receiver_local_pending、receiver_busy、receiver_long_turn、oldest_pending_age_seconds、as_of、stale 七字段。未知为 null/stale，不伪造0；Hub 与本地数分别显示，禁止相加冒充去重后的总量。
+ 
+-hub_queued 从现有 session_delivery 按 key/session/不可变 target_agent_id 读 queued/leased/sent 且未 delivered/injected/processed/archived 的条数。只读50ms预算，独立mode=ro/query_only连接池，不占用单条业务SQLite连接；连接器由启动时SQLite实际规范路径生成，继承zero-write调用者的readonly_shm边界，内存/不可用文件库取不到则未知，不新建；历史无 target ID 或子会话路由不能映射到根 helper 的本地状态，保守未知。旧目标身份的行不冒充当前 Agent。时间串归一为9位小数后求 MIN，避免整秒/纳秒字典序倒置。不施加 SQL 迁移。
++hub_queued 从现有 session_delivery 按 key/session/不可变 target_agent_id 读 queued/leased/sent 且未 delivered/injected/processed/archived 的条数。只读50ms预算，复用repo.OpenSQLite的独立mode=ro/query_only连接池（NewAccessCtx以接收方keyID/AgentID绑定双轴；实际隔离仍由显式SQL过滤保证，不宣称repo自动RLS），不占用单条业务SQLite连接；连接器由启动时SQLite实际规范路径生成，继承zero-write调用者的readonly_shm边界，内存/不可用文件库取不到则未知，不新建；历史无 target ID 或子会话路由不能映射到根 helper 的本地状态，保守未知。旧目标身份的行不冒充当前 Agent。时间串归一为9位小数后求 MIN，避免整秒/纳秒字典序倒置。不施加 SQL 迁移。
+ 
+ 快照绑定当前认证连接及 active Agent/owner，不信 From；100ms观测限速、拒绝同连接实例变化和非递增序号，写缓存前再核连接。真实连接的Agent ID/key/session已在凭据准入时固定，ACK观测不再查身份库；独立聚合读取与原查单鉴权继续核active身份。有效期15秒（5秒×3），基准为 Hub Reader 收帧时间减 helper 单调时钟 age_ms；不得用处理完成时间、客户端墙钟或重复ACK续鲜。读取时过期则本地、忙态、长回合为空。最老已知龄取两侧最大值，本地未知时仅为下界；全部已知为空才为0。
+ 
+diff --git a/openspec/changes/delivery-backlog-p2a/tasks.md b/openspec/changes/delivery-backlog-p2a/tasks.md
+index ece22650e..b5aaa32bf 100644
+--- a/openspec/changes/delivery-backlog-p2a/tasks.md
++++ b/openspec/changes/delivery-backlog-p2a/tasks.md
+@@ -21,3 +21,5 @@
+ 2026-12-03 coder56solzzc，按组长07:54Z补充（本席入信0c0d3d3616c549bc87ace8030a6dd3e7）改零等待：普通本地submit/status还原；Hub受理/查单只读就绪缓存、冷缓存省略，新增独立--backlog复用已有只读IPC；后台聚合单Agent1项/全局8并发/4096项/50ms预算，缓存5秒，旧连接失效。实际慢2秒与挂起下，原双CLI各1创建/1物理投递、托管WS先返原状态，两模式均绿。下一步：恢复同步等待的真撤修、基线同类租约窗口验证、新SOURCE完整门。
+ 
+ 2026-12-03 coder56solzzc，d3dabd667后补连接池隔离：新回归持有唯一业务SQLite连接时，积压读取红DBL_BACKLOG_SEPARATE_READ_POOL；改为启动时规范路径生成独立mode=ro/query_only连接，继承零写模式，不占业务连接、不建缺失库。另已实跑原基线1d原幂等格绿，仅晚1200ms观测就2物理/1创建、attempts=2，证明既有1秒租约窗口，非客户端新建；列既有测试时序风险，不改原重投或判据。下一步：新SOURCE重跑全门。
++
++2026-12-03 coder56solzzc，fde687c9e构建门在repo-boundary先红（裸sql.Open从5增6），未放宽闸/允许清单，改为复用repo.OpenSQLite+真实keyID/AgentID AccessCtx；保持独立只读池和SQL精确过滤，不用SystemCtx/PendingCtx。保留原门红，下一步新SOURCE整门。

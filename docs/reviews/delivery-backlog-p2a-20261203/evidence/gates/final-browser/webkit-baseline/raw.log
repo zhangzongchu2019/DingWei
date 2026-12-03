@@ -1,0 +1,9 @@
+[REVIEW_ENGINE] requested=webkit actual=webkit browser=26.6
+FAIL DBL_PANEL_PRESENT AssertionError [ERR_ASSERTION]: DBL_PANEL_PRESENT
+
+0 !== 1
+
+    at /tmp/wt-coder56-delivery-backlog-p2a-20261203/view-service/console-receiver-backlog-regression.js:32:50
+    at async check (/tmp/wt-coder56-delivery-backlog-p2a-20261203/view-service/console-receiver-backlog-regression.js:28:57)
+    at async /tmp/wt-coder56-delivery-backlog-p2a-20261203/view-service/console-receiver-backlog-regression.js:32:2
+DBL_BROWSER_RESULT {"engine":"webkit","passed":0,"failed":1,"mutation":""}

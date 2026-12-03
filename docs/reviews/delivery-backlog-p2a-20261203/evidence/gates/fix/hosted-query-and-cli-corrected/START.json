@@ -1,0 +1,27 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "TestReceiverBacklogHostedScalar|TestHostedBodySendSameRequestIDAcrossCLIProcesses",
+    "-count=3",
+    "-v"
+  ],
+  "phase": "fix",
+  "label": "hosted-query-and-cli-corrected",
+  "uid": 1001,
+  "start": "2026-12-03T07:53:09.905868+00:00",
+  "source": "f1aa7d73638ee081642882b9f05f0b55729d715d",
+  "dirty": true,
+  "input_diff_sha256": "5ed7fa9568c4225e35dd93ed2b7b3d783c7b4f535ef6ff729e6e9e5eff3e9510",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.b2m1ai_b",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    2.57568359375,
+    3.97802734375,
+    3.763671875
+  ],
+  "status_before": " M internal/m8/inbox_lag.go\n M internal/m8/receiver_backlog_test.go\n M openspec/changes/delivery-backlog-p2a/design.md\n M tools/sessionhelper/sessionhelper/app.py\n M tools/sessionhelper/sessionhelper/outbound_recovery.py\n M tools/sessionhelper/tests/test_delivery_status.py\n"
+}

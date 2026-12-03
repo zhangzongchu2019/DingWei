@@ -4,9 +4,9 @@
 - [x] T-02 helper 本席聚合快照、ACK/心跳附挂、忙态与异常隔离及旧Hub兼容。
 - [x] T-03 Hub 权威排队与身份/连接代际/顺序/新鲜度合并，复用受权状态及指标接口。
 - [x] T-04 send.py与Console呈现统一字段、可配置30分钟/4小时等级，不改变outcome/rc。
-- [ ] T-05 真测试、关键业务撤修、旧helper/旧send.py兼容实跑。
-- [ ] T-06 干净SOURCE完整构建、m8/cmd PG strict、相关双引擎浏览器及OpenSpec strict，逐条SKIP。
-- [ ] T-07 报告/原始日志/SHA/远端坐标交件；独立复核与发布由组长另派。
+- [x] T-05 真测试、关键业务撤修、旧helper/旧send.py兼容实跑。
+- [x] T-06 干净SOURCE完整构建、m8/cmd PG strict、相关双引擎浏览器及OpenSpec strict，逐条SKIP。
+- [x] T-07 报告/原始日志/SHA/远端坐标交件；独立复核与发布由组长另派。
 
 ## 交接记录
 
@@ -25,3 +25,5 @@
 2026-12-03 coder56solzzc，fde687c9e构建门在repo-boundary先红（裸sql.Open从5增6），未放宽闸/允许清单，改为复用repo.OpenSQLite+真实keyID/AgentID AccessCtx；保持独立只读池和SQL精确过滤，不用SystemCtx/PendingCtx。保留原门红，下一步新SOURCE整门。
 
 2026-12-03 coder56solzzc，17919b932的完整构建rc0；PG整包真实红TestNewInitializesEveryHubMap（receiverBacklogViews为nil），补New构造器初始化map与8槽channel，未改断言或懒初始化兼容路径。原日志保留，下一步新SOURCE复跑门。
+
+2026-12-03 coder56solzzc，实施SOURCE 16aeae10d828e9f37fef9d832231f3cedd3311b8；T05/T06/T07证据可git cat-file读取同分支本报告提交的docs/reviews/delivery-backlog-p2a-20261203/REPORT.md、evidence/DELIVERY-SUMMARY.json与SKIPS.md。完整门与双profile、PG三包、strict、两引擎和11类撤修均有原文；独立复核/发布由组长另派，不标记其通过。交件main仍0a67d284（祖先），无新main可合。

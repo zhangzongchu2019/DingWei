@@ -1,0 +1,44 @@
+[
+  {
+    "label": "store-identity",
+    "rc": 1,
+    "business_assertion": "DBL_STORE_SCOPE",
+    "valid": true
+  },
+  {
+    "label": "hub-replay",
+    "rc": 1,
+    "business_assertion": "DBL_REPLAY_CANNOT_RENEW",
+    "valid": true
+  },
+  {
+    "label": "hub-delayed-capture",
+    "rc": 1,
+    "business_assertion": "DBL_DELAY_CANNOT_RENEW",
+    "valid": true
+  },
+  {
+    "label": "helper-capability",
+    "rc": 1,
+    "business_assertion": "AssertionError",
+    "valid": true
+  },
+  {
+    "label": "helper-native-admission",
+    "rc": 1,
+    "business_assertion": "DBL_LOCAL_SCOPE_AND_ADMISSION",
+    "valid": true
+  },
+  {
+    "label": "sender-current-acl",
+    "rc": 1,
+    "business_assertion": "leader-only policy bypass",
+    "valid": true
+  },
+  {
+    "label": "external-p2f-scope",
+    "rc": 1,
+    "business_assertion": "DBL_P2F_NOT_IMPLEMENTED",
+    "valid": true
+  }
+]

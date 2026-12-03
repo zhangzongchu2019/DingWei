@@ -1,0 +1,36 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestReceiverBacklog|^TestInboxLag",
+    "-count=1",
+    "-v"
+  ],
+  "phase": "dev",
+  "label": "backlog-core",
+  "uid": 1001,
+  "start": "2026-12-03T07:01:26.913103+00:00",
+  "source": "1d5941bc690182d7c54250833e665229f9614cb5",
+  "dirty": true,
+  "input_diff_sha256": "751038fb933f1905f59d322760b936c54c0ca01ec5f05a5961336a6d35a3a89d",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.pgtd_ejp",
+  "untracked_hashes": {
+    "internal/m8/receiver_backlog.go": "8b5ea51b423292e2634c763861878d600e9cb718db1a776247855b9d1fa0f3ce",
+    "internal/m8/receiver_backlog_test.go": "aaf2c29416d860f43aad00d4c35d448fd390c59b732c90dc11f954c5400f3f3c",
+    "internal/model/receiver_backlog.go": "1727be78b18e461783f2dc3e68a5445ab8ed8db218bc8906b2ccd2b39b8f955b",
+    "internal/store/delivery_backlog.go": "3c63221dcb0b3959aa685a89f5b6b35278e0bb5588f8917e47b6fd23f508519b",
+    "internal/store/delivery_backlog_test.go": "118ee66b75d579cc6c8d11d769b6063c495a84c1e0bc823d6fb46fc9cd7a3c56",
+    "openspec/changes/delivery-backlog-p2a/proposal.md": "68aa72bc56fc43e4f88620af16e31421f68bebb9e1f2d2712f394a890ffdccff",
+    "openspec/changes/delivery-backlog-p2a/specs/delivery-backlog/spec.md": "0e2fa57f7a9108400fbfb54bc765aa1a43ce07f567316b7b19602dd2fe33b637",
+    "openspec/changes/delivery-backlog-p2a/tasks.md": "6cc1495ec468ec234d25721890e39ac69ddf7210965308aea113ae8dc1920b80"
+  },
+  "loadavg_start": [
+    2.169921875,
+    2.35107421875,
+    2.52978515625
+  ],
+  "status_before": " M cmd/workpulse/console_routes.go\n M internal/m8/agent_ws.go\n M internal/m8/delivery_ack_v2.go\n M internal/m8/hub.go\n M internal/m8/inbox_lag.go\n M tools/sessionhelper/sessionhelper/app.py\n M tools/sessionhelper/sessionhelper/driver_adapter.py\n M tools/sessionhelper/sessionhelper/inbox.py\n?? internal/m8/receiver_backlog.go\n?? internal/m8/receiver_backlog_test.go\n?? internal/model/receiver_backlog.go\n?? internal/store/delivery_backlog.go\n?? internal/store/delivery_backlog_test.go\n?? openspec/changes/delivery-backlog-p2a/\n"
+}

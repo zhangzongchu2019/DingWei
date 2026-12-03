@@ -1,0 +1,11 @@
+{
+  "pid": 3348117,
+  "pgid": 3348117,
+  "command": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict"
+  ],
+  "source": "f1aa7d73638ee081642882b9f05f0b55729d715d"
+}

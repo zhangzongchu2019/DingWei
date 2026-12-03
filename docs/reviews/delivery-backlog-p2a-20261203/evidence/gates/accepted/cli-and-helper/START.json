@@ -1,0 +1,29 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/sessionhelper/tests",
+    "-p",
+    "test_delivery_status.py",
+    "-v"
+  ],
+  "phase": "accepted",
+  "label": "cli-and-helper",
+  "uid": 1001,
+  "start": "2026-12-03T08:44:01.969060+00:00",
+  "source": "16aeae10d828e9f37fef9d832231f3cedd3311b8",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.o7axvxjn",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    4.20166015625,
+    4.69921875,
+    4.7666015625
+  ],
+  "status_before": ""
+}
