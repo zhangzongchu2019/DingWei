@@ -1,0 +1,23 @@
+--- a/internal/repotree/service.go
++++ b/internal/repotree/service.go
+@@ -101,16 +101,15 @@
+ 	if s == nil || s.auth == nil || !validRepoID(repoID) {
+ 		return nil, nil, ErrForbidden
+ 	}
++	sem := s.sem[repoID]
++	if sem == nil {
++		return nil, nil, ErrNotFound
++	}
+ 	ctx, cancel := context.WithTimeout(ctx, requestLifetime)
+ 	if err := s.auth.Authorize(ctx, actor, repoID, s.now()); err != nil {
+ 		cancel()
+ 		return nil, nil, err
+ 	}
+-	sem := s.sem[repoID]
+-	if sem == nil {
+-		cancel()
+-		return nil, nil, ErrNotFound
+-	}
+ 	select {
+ 	case sem <- struct{}{}:
+ 		return ctx, cancel, nil

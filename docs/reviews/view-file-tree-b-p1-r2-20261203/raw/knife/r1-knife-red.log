@@ -1,0 +1,5 @@
+--- FAIL: TestUnregisteredRepositoryPrecedesAuthorization (0.17s)
+    service_test.go:165: unregistered repository without grant: repotree: forbidden
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/repotree	0.192s
+FAIL
