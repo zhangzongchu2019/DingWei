@@ -1,0 +1,60 @@
+{
+  "base": "b8f440c39ef91dd6362839ec9bcbf96afa8fca80",
+  "source": "1493dedd15fbcadf6f27585b952dd753b70c90a6",
+  "source_tree": "0c164af507058749980d1d6cb993bbf05afa7f0a",
+  "canonical": {
+    "rc": 0,
+    "start": "2026-12-03T03:50:15.192588+00:00",
+    "end": "2026-12-03T04:00:23.526378+00:00",
+    "helper": [
+      {
+        "actual": 1485,
+        "actual_SH_DRIVER": "claude",
+        "expected": 1485,
+        "files": 109,
+        "groups": [
+          1473,
+          12
+        ],
+        "profile": "claude",
+        "rc": 0
+      },
+      {
+        "actual": 1485,
+        "actual_SH_DRIVER": "codex",
+        "expected": 1485,
+        "files": 109,
+        "groups": [
+          1473,
+          12
+        ],
+        "profile": "codex",
+        "rc": 0
+      }
+    ],
+    "python_cases": 319,
+    "python_suites": 27,
+    "shell_suites": 2
+  },
+  "m8": {
+    "rc": 0,
+    "start": "2026-12-03T03:50:15.237669+00:00",
+    "end": "2026-12-03T04:00:27.117641+00:00",
+    "result_lines_including_subtests": {
+      "PASS": 1922,
+      "FAIL": 0,
+      "SKIP": 24
+    }
+  },
+  "openspec": {
+    "pass_count": 93,
+    "fail_count": 0
+  },
+  "browser": {
+    "suites": 2,
+    "engines": [
+      "chromium",
+      "webkit"
+    ]
+  }
+}
