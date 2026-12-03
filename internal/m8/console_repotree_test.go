@@ -217,6 +217,22 @@ func TestRepoTreePreviewImageClosureAndDownload(t *testing.T) {
 	if w.Code != http.StatusOK || w.Body.String() != string(reader.blobs["anim.gif"].Data) || !strings.HasPrefix(w.Header().Get("Content-Disposition"), "attachment") || w.Header().Get("X-Content-Type-Options") != "nosniff" {
 		t.Fatal(w.Code, w.Header(), w.Body.Bytes())
 	}
+	reader.allowed = false
+	for _, tc := range []struct {
+		name    string
+		target  string
+		handler func(http.ResponseWriter, *http.Request)
+	}{
+		{name: "preview", target: "/api/console/repo-preview?repo=dingwei&commit=" + commit + "&path=README.md", handler: h.HandleRepoTreePreview},
+		{name: "image", target: "/api/console/repo-image?repo=dingwei&commit=" + commit + "&path=README.md&image_id=" + preview.Images[0].ID, handler: h.HandleRepoTreeImage},
+		{name: "download", target: "/api/console/repo-download?repo=dingwei&commit=" + commit + "&path=anim.gif", handler: h.HandleRepoTreeDownload},
+	} {
+		w = httptest.NewRecorder()
+		tc.handler(w, repoTreeRequest(http.MethodGet, tc.target))
+		if w.Code != http.StatusForbidden || strings.Contains(w.Body.String(), "data_url") || w.Body.String() == string(reader.blobs["anim.gif"].Data) {
+			t.Fatalf("revoked %s returned repository bytes: %d %s", tc.name, w.Code, w.Body.String())
+		}
+	}
 }
 
 func TestRepoTreeImageRejectsLargeRealHeader(t *testing.T) {

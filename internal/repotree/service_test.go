@@ -317,8 +317,44 @@ func TestSlowReadRevocationDropsBytes(t *testing.T) {
 	f.auth.set(false)
 	close(git.release)
 	got := <-done
-	if !errors.Is(got.err, ErrForbidden) || got.blob.Text != "" {
+	if !errors.Is(got.err, ErrForbidden) || got.blob.Text != "" || len(got.blob.Data) != 0 {
 		t.Fatalf("revocation after slow read returned bytes: %+v %v", got.blob, got.err)
+	}
+}
+
+func TestPreviewImageAndDownloadRevocationDropsRawData(t *testing.T) {
+	f := newRepoFixture(t)
+	png := testPNG(t, 1, 1)
+	writeFixtureFile(t, filepath.Join(f.work, "README.md"), "![pixel](pixel.png)\n")
+	if err := os.WriteFile(filepath.Join(f.work, "pixel.png"), png, 0644); err != nil {
+		t.Fatal(err)
+	}
+	writeFixtureFile(t, filepath.Join(f.work, "download.bin"), "download-secret")
+	head := f.commitAll(t, "preview image and download")
+	runTestGit(t, f.work, "push", "origin", "main")
+	if _, err := f.syncer.Sync(context.Background(), "dingwei", f.now.Add(time.Minute)); err != nil {
+		t.Fatal(err)
+	}
+	previewBlob, err := f.svc.ReadBlob(context.Background(), f.actor(), "dingwei", head, "README.md")
+	if err != nil {
+		t.Fatal(err)
+	}
+	preview := BuildPreview("dingwei", head, "README.md", previewBlob)
+	if len(preview.Images) != 1 || preview.Images[0].Path != "pixel.png" {
+		t.Fatalf("unexpected preview closure: %+v", preview)
+	}
+	for _, path := range []string{"pixel.png", "download.bin"} {
+		blob, err := f.svc.ReadBlob(context.Background(), f.actor(), "dingwei", head, path)
+		if err != nil || len(blob.Data) == 0 {
+			t.Fatalf("authorized %s setup read: %+v %v", path, blob, err)
+		}
+	}
+	f.auth.set(false)
+	for _, path := range []string{"README.md", "pixel.png", "download.bin"} {
+		blob, err := f.svc.ReadBlob(context.Background(), f.actor(), "dingwei", head, path)
+		if !errors.Is(err, ErrForbidden) || blob.Text != "" || len(blob.Data) != 0 {
+			t.Fatalf("revoked preview/image/download returned raw bytes: path=%s blob=%+v err=%v", path, blob, err)
+		}
 	}
 }
 
