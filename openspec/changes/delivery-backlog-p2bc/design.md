@@ -35,3 +35,9 @@ sticky 的投递前守卫保留既有拒绝逻辑，同时把存储异常与确�
 ## 整包发现及修正：复核重入身份锁
 
 31116661 的第一次 m8 整包停于既有 TestR8HTTPRealReliableReviewAndHumanOnlyFinalize；仅对本席该测试进程发 SIGQUIT 取栈，原始日志保留，不能算通过。原因是 sendSpecAgentRequest 在 WithOwnedAgentAuthorization 持锁回调内同步 drain，新增 GetAgent 再入相同 MemStore 锁。沿用现有 PM/coordinate 的延后唤醒方式，凡带 Hub 内部 durableTargetIdentityContextKey 的业务派发统一延后10ms唤醒；背景 drain 从头重核当前身份，绝不跳过鉴权、放宽校验或把线上 metadata 当锁凭据。不为普通查单/积压增加等待，也不改变 ACK 协议。后续以新 SOURCE 重跑目标格与整包。
+
+## 旧协议不可重试失败的保守边界
+
+实核 app.py 的 CLI 模式会在重复 failed 且 is_idle 时允许 retry_failed；因此把旧协议任意 retryable=false 统一重排过宽，不能由无原生证据推断从未提交。修正为 legacy_admission_unknown：原ID保存admission_unknown，原ACK协议/代际不变，不伪造V2/received/model证据，不自动Claim/Release/Retry；晚到busy/delivered/failed不能解除未知，晚到真实legacy processed/injected只转原有transport-only legacy_received。明确retryable=true和未保存前queue_full仍续投。SQL守卫原子阻止对V2或终态的回退；独立通知故障与未知状态不混为永久失败。需要人工核对或真实后续回执，不能宣称旧协议已提供exactly-once执行。
+
+维护预算表述精确为每轮5秒context传给依赖；Store若不响应context（例如阻塞于互斥锁）不承诺强杀调用。每Hub TryLock避免维护并发。生产PG的QueryContext使用该超时；不把本地MemStore锁可抢占作为承诺。

@@ -415,3 +415,28 @@ func TestDeliveryACKV2ReceiptOnlyNoticeKeepsLegacySemanticsOnDriverConnection(t 
 		t.Fatalf("notification receipt invented model evidence: %+v", d)
 	}
 }
+
+func TestLegacyNonretryableFailureHoldsUnknownAndIgnoresLateBusy(t *testing.T) {
+	f := newACKV2Fixture(t, false)
+	failed := model.Envelope{ID: "legacy-uncertain", To: "workpulse#enrolled", Meta: map[string]any{"type": "delivery_ack", "delivery_id": "ack-wire", "state": "failed", "reason": "cli_unavailable", "retryable": false}}
+	f.sendEnv(f.conn, failed)
+	waitFor(t, time.Second, "DBP_LEGACY_UNKNOWN_NOT_RETRYABLE", func() bool {
+		d := f.record()
+		return d.State == "admission_unknown" && d.LastError == "legacy_admission_unknown"
+	})
+	for _, phase := range []string{"busy", "delivered", "failed"} {
+		late := failed
+		late.ID = "late-" + phase
+		late.Meta = map[string]any{"type": "delivery_ack", "delivery_id": "ack-wire", "state": phase, "reason": "queue_full", "retryable": true}
+		f.sendEnv(f.conn, late)
+	}
+	time.Sleep(150 * time.Millisecond) // A canceled websocket read closes the socket; retain it for the real late receipt below.
+	if d := f.record(); d.State != "admission_unknown" || d.AckProtocol == 2 || d.ProcessedAt != nil || d.InjectedAt != nil {
+		t.Fatalf("DBP_LEGACY_UNKNOWN_NOT_V2_EVIDENCE: %+v", d)
+	}
+	f.sendEnv(f.conn, model.Envelope{ID: "legacy-late-receipt", To: "workpulse#enrolled", Meta: map[string]any{"type": "delivery_ack", "delivery_id": "ack-wire", "state": "processed"}})
+	waitFor(t, time.Second, "late actual legacy receipt remains transport only", func() bool {
+		d := f.record()
+		return d.State == "legacy_received" && d.ProcessedAt == nil && d.InjectedAt == nil
+	})
+}

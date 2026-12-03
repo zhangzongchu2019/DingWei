@@ -262,3 +262,44 @@ func TestDeliveryPersistenceReopenKeepsOriginalAndOwnedFacts(t *testing.T) {
 		t.Fatalf("DBP_REOPEN_OWNED_NOT_CLAIMABLE: %+v %v", d, err)
 	}
 }
+
+func TestDeliveryPersistenceLegacyNonretryableUnknownCannotReplay(t *testing.T) {
+	db, ctx, id := newFailedCapDB(t)
+	now := time.Now().UTC()
+	if err := db.UpdateSessionDelivery(ctx, id, "admission_unknown", "legacy_admission_unknown", now); err != nil {
+		t.Fatal(err)
+	}
+	for _, state := range []string{"hold", "retry", "busy", "disconnect"} {
+		switch state {
+		case "retry":
+			if _, _, _, err := db.FailSessionDeliveryRetryable(ctx, id, "cli_unavailable", now, time.Second, time.Minute, 30); err != nil {
+				t.Fatal(err)
+			}
+		case "busy":
+			if err := db.UpdateSessionDeliveryBusy(ctx, id, "late_busy", now); err != nil {
+				t.Fatal(err)
+			}
+		case "disconnect":
+			if _, err := db.ReleaseSessionDeliveryLeases(ctx, "k", "seat", "disconnect", now); err != nil {
+				t.Fatal(err)
+			}
+		}
+		got, err := db.GetSessionDelivery(ctx, id)
+		if err != nil || got == nil || got.State != "admission_unknown" || got.LastError != "legacy_admission_unknown" {
+			t.Fatalf("DBP_LEGACY_UNKNOWN_NO_AUTOREPLAY %s: %+v %v", state, got, err)
+		}
+		if claimed, err := db.ClaimSessionDelivery(ctx, got.KeyID, got.SessionName, now.Add(365*24*time.Hour)); err != nil || claimed != nil {
+			t.Fatalf("DBP_LEGACY_UNKNOWN_NOT_CLAIMABLE %s: %+v %v", state, claimed, err)
+		}
+	}
+
+	vdb, vctx, ack, stamp := v2DeliveryFixture(t)
+	mustApplyACK(t, vdb, vctx, ack, stamp)
+	if err := vdb.UpdateSessionDelivery(vctx, ack.DeliveryID, "admission_unknown", "legacy_admission_unknown", stamp); err != nil {
+		t.Fatal(err)
+	}
+	if row, err := vdb.GetSessionDelivery(vctx, ack.DeliveryID); err != nil || row == nil || row.State != "delivered" || row.AckProtocol != 2 {
+		t.Fatalf("DBP_LEGACY_CANNOT_ERASE_NATIVE_RECEIPT: %+v %v", row, err)
+	}
+
+}

@@ -222,7 +222,7 @@ func TestMentionReplyMirror(t *testing.T) {
 		}
 		waitFor(t, time.Second, "untyped helper failure retains original", func() bool {
 			d, _ := e.hub.Repo.GetSessionDelivery(ctx, dlv)
-			return d != nil && d.State == "queued" && d.LastError == "cli_unavailable"
+			return d != nil && d.State == "admission_unknown" && d.LastError == "legacy_admission_unknown"
 		})
 		if len(e.aReplies(t)) != before {
 			t.Fatal("DBP_LEGACY_TRANSIENT_MUST_NOT_MIRROR_PERMANENT_FAILURE")

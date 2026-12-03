@@ -10,7 +10,7 @@ Hub MUST 对尚未确认helper持久收件的已受理投递保留原delivery_id
 - **THEN** 仍能按原ID传输，未产生时间到期失败通知，原dead行不变
 
 ### Requirement: DBP-002 ACK证据不能倒退
-Hub/helper MUST 保留原ACK协议、代际与turn证据；已持久received、injected或model-admission-unknown不得因持久排队而自动回到模型提交。未保存前queue_full可背压重排，但迟到拒收不得覆盖收件或入场证据。
+Hub/helper MUST 保留原ACK协议、代际与turn证据；已持久received、injected或model-admission-unknown不得因持久排队而自动回到模型提交。旧协议不可重试且无法证明未提交的失败SHALL原ID保留未知、不自动重投；晚到busy不得解除未知。未保存前queue_full可背压重排，但迟到拒收不得覆盖收件或入场证据。
 
 #### Scenario: DBP-S002 迟到队列满
 - **WHEN** 目标已持久收件或入场后到达旧queue_full ACK
@@ -24,7 +24,7 @@ Hub MUST 只凭可信身份/世代/删除/授权或已确认不支持事实终�
 - **THEN** 不向新身份发送旧件；临时失败保留未知等待，不伪造目标删除
 
 ### Requirement: DBP-004 离线目标有界事实复核
-Hub SHALL 通过独立维护路径按不可变目标身份分页复核未收件投递，每页最多100条、每轮最多5秒；查询错误保留等待。确认永久事实后 MUST 在同一事务内校验原身份、未收件阶段并写入终态及通知，不能覆盖并发到达的收件证据。
+Hub SHALL 通过独立维护路径按不可变目标身份分页复核未收件投递，每页最多100条、每轮带5秒查询context超时；查询错误保留等待。确认永久事实后 MUST 在同一事务内校验原身份、未收件阶段并写入终态及适用的原子通知，保持原通知来源与授权限制，不能覆盖并发到达的收件证据。
 
 #### Scenario: DBP-S004 复核期间收到持久收件
 - **WHEN** 维护扫描已取得候选，但终态事务前原件收到真实 queued ACK

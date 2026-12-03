@@ -5051,6 +5051,12 @@ func (h *Hub) handleSessionDeliveryAck(ctx context.Context, c *sessionClient, en
 	if metaInt(env.Meta, "ack_protocol") == 2 || state == "queued" || state == "admission_unknown" || d.State == "dead" || d.State == "cancelled" {
 		return true
 	}
+	// An untyped nonretryable rejection is not proof of "never submitted".
+	// Only a later real terminal receipt can release this conservative hold;
+	// delayed busy/delivered/failed telemetry cannot re-open automatic replay.
+	if d.State == "admission_unknown" && d.LastError == "legacy_admission_unknown" && state != "processed" && state != "injected" {
+		return true
+	}
 	// Historical terminal receipts are transport-only and cannot be regressed by
 	// a delayed delivered/busy/failed frame from the same legacy helper.
 	if d.State == "legacy_received" || d.State == "processed" {
@@ -5092,11 +5098,21 @@ func (h *Hub) handleSessionDeliveryAck(ctx context.Context, c *sessionClient, en
 		h.publishDeliveryUpdateForDelivery(*d, "queued", "helper_received", "", metaString(env.Meta, "reason"))
 		h.scheduleSessionDeliveryDrain(c, 15*time.Second)
 	} else if state == "failed" {
-		// Untyped legacy failures cannot prove permanent unreachability. Keep the
-		// original ID queued with bounded backoff; trusted permanent decisions are
-		// made by the Hub's delivery-time identity/authorization guards.
+		// Untyped legacy failure cannot prove a permanent target failure, nor
+		// prove a failed native write was never submitted. Retry only explicit
+		// retryable/pre-save pressure; otherwise hold without native replay.
 		reason := metaString(env.Meta, "reason")
 		if reason == "queue_full" && (d.DeliveredAt != nil || d.InjectedAt != nil) {
+			return true
+		}
+		if reason != "queue_full" && !metaBool(env.Meta, "retryable") {
+			if err := h.Repo.UpdateSessionDelivery(ctx, id, "admission_unknown", "legacy_admission_unknown", h.now()); err != nil {
+				return true
+			}
+			held, err := h.Repo.GetSessionDelivery(ctx, id)
+			if err == nil && held != nil && held.State == "admission_unknown" && held.LastError == "legacy_admission_unknown" {
+				h.publishDeliveryUpdateForDelivery(*held, "admission_unknown", "hub_received", "", "legacy_admission_unknown")
+			}
 			return true
 		}
 		now := time.Now().UTC()

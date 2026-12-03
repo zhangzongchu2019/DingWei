@@ -2392,6 +2392,11 @@ func (s *SQLite) ClaimSessionDelivery(ctx context.Context, keyID, sessionName st
 }
 
 func (s *SQLite) UpdateSessionDelivery(ctx context.Context, id, state, errText string, nextAttemptAt time.Time) error {
+
+	if state == "admission_unknown" && errText == "legacy_admission_unknown" {
+		_, err := s.db.ExecContext(ctx, `UPDATE session_delivery SET state='admission_unknown',last_error='legacy_admission_unknown',lease_until=NULL,updated_at=? WHERE id=? AND COALESCE(ack_protocol,0)<>2 AND state IN ('queued','sent','delivered') AND injected_at IS NULL AND processed_at IS NULL`, s.now().UTC().Format(time.RFC3339Nano), id)
+		return err
+	}
 	// An old caller or untyped legacy ACK cannot turn transport pressure into a
 	// permanent failure. Do not regress a durable receipt or resurrect a terminal.
 	if state == "dead" && model.SessionDeliveryTransientReason(errText) {
@@ -2458,7 +2463,7 @@ func (s *SQLite) FailSessionDeliveryRetryable(ctx context.Context, id, reason st
 	}
 	defer tx.Rollback()
 	var failed int
-	err = tx.QueryRowContext(ctx, `SELECT failed_count FROM session_delivery WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received') AND (COALESCE(ack_protocol,0)<>2 OR (state IN ('queued','sent') AND delivered_at IS NULL AND injected_at IS NULL))`, id).Scan(&failed)
+	err = tx.QueryRowContext(ctx, `SELECT failed_count FROM session_delivery WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received','admission_unknown') AND (COALESCE(ack_protocol,0)<>2 OR (state IN ('queued','sent') AND delivered_at IS NULL AND injected_at IS NULL))`, id).Scan(&failed)
 	if err == sql.ErrNoRows {
 		return false, 0, time.Time{}, nil // 已终态：不动
 	}
@@ -2498,7 +2503,7 @@ func (s *SQLite) UpdateSessionDeliveryBusy(ctx context.Context, id, errText stri
 	_, err := s.db.ExecContext(ctx, `UPDATE session_delivery
 		SET state='queued',last_error=?,next_attempt_at=?,lease_until=NULL,updated_at=?,
 		    attempts=CASE WHEN attempts>0 THEN attempts-1 ELSE attempts END
-		WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received')`,
+		WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received','admission_unknown')`,
 		errText, nextAttemptAt.UTC().Format(time.RFC3339Nano), now, id)
 	return err
 }
