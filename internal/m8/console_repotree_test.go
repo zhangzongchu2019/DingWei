@@ -67,6 +67,24 @@ func TestRepoTreeHTTPUsesConsolePrincipalAndPrivateNoStore(t *testing.T) {
 	}
 }
 
+func TestRepoTreeNotFoundAndForbiddenErrorBodies(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		err    error
+		status int
+		body   string
+	}{
+		{name: "unregistered", err: repotree.ErrNotFound, status: http.StatusNotFound, body: "{\"error\":\"ERR_REPO_NOT_FOUND\"}\n"},
+		{name: "registered without grant", err: repotree.ErrForbidden, status: http.StatusForbidden, body: "{\"error\":\"ERR_REPO_FORBIDDEN\"}\n"},
+	} {
+		w := httptest.NewRecorder()
+		repoTreeError(w, tc.err)
+		if w.Code != tc.status || w.Body.String() != tc.body {
+			t.Fatalf("%s response leaks beyond its public error: %d %q", tc.name, w.Code, w.Body.String())
+		}
+	}
+}
+
 func TestRepoTreeHTTPAuthorizationPrecedesConditional304(t *testing.T) {
 	reader := &fakeRepoTreeReader{allowed: true}
 	h := &Hub{RepoTree: reader, RepoTreeTenant: "tenant-test"}

@@ -101,15 +101,14 @@ func (s *Service) start(ctx context.Context, actor Actor, repoID string) (contex
 	if s == nil || s.auth == nil || !validRepoID(repoID) {
 		return nil, nil, ErrForbidden
 	}
+	sem := s.sem[repoID]
+	if sem == nil {
+		return nil, nil, ErrNotFound
+	}
 	ctx, cancel := context.WithTimeout(ctx, requestLifetime)
 	if err := s.auth.Authorize(ctx, actor, repoID, s.now()); err != nil {
 		cancel()
 		return nil, nil, err
-	}
-	sem := s.sem[repoID]
-	if sem == nil {
-		cancel()
-		return nil, nil, ErrNotFound
 	}
 	select {
 	case sem <- struct{}{}:

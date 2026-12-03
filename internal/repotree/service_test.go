@@ -157,6 +157,24 @@ func TestLocalGitDefaultDenyAndClosedCommit(t *testing.T) {
 	}
 }
 
+func TestUnregisteredRepositoryPrecedesAuthorization(t *testing.T) {
+	f := newRepoFixture(t)
+	f.auth.set(false)
+	calls := f.auth.calls
+	if _, err := f.svc.Branches(context.Background(), f.actor(), "missing"); !errors.Is(err, ErrNotFound) {
+		t.Fatalf("unregistered repository without grant: %v", err)
+	}
+	if f.auth.calls != calls {
+		t.Fatal("unregistered repository reached Authorize")
+	}
+	if _, err := f.svc.Branches(context.Background(), f.actor(), "dingwei"); !errors.Is(err, ErrForbidden) {
+		t.Fatalf("registered repository without grant: %v", err)
+	}
+	if f.auth.calls != calls+1 {
+		t.Fatal("registered repository did not reach Authorize exactly once")
+	}
+}
+
 func TestLocalGitPathAndModeBoundaries(t *testing.T) {
 	f := newRepoFixture(t)
 	for _, path := range []string{"../secret", "/etc/passwd", "docs/../README.md", "docs\\a.txt", "docs/%2e%2e/x", "-option", "docs/\x00x", "docs/a:b"} {

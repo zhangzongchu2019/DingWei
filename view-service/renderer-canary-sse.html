@@ -1249,7 +1249,7 @@
     }
 
     /* S-VIEW-FILE-TREE-B：授权后的 Hub 侧只读 Git 树；默认隐藏且不发请求。 */
-    #repoTreeToggle { flex:none; }
+    #repoTreeToggle { position:absolute;top:50%;right:18px;transform:translateY(-50%);flex:none; }
     .repo-tree-panel { position:fixed;z-index:30;right:0;top:57px;bottom:64px;width:min(390px,100vw);display:flex;flex-direction:column;border-left:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);min-height:0; }
     .repo-tree-panel[hidden] { display:none; }
     .repo-tree-head { display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line); }
