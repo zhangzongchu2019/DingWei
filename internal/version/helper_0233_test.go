@@ -143,6 +143,9 @@ func TestExternalHelperPathsAndLockRemainBounded(t *testing.T) {
 		"tests/test_target_resolver.py",
 		// R70 reviewed SOURCE 201afc5d, independent PASS 033fece5; exact paths only.
 		"tests/test_claude_reader_frames.py",
+		// R71 ruling A: test-only GUIDE-001 PASS 33d13765, GUIDE-002 PASS da6fc568; merged dbe172e2.
+		// Exact reviewed test path; no product helper change, assertion or lock-digest relaxation.
+		"tests/test_guide_staging.py",
 		// R70.1 DEF-R691B-001 independent PASS: review/togpt60/def-r691b-001-20261201 a7b4323e.
 		"tests/test_delivery_status.py",
 	} {
