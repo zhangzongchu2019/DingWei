@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/zhangzongchu2019/dingwei/internal/model"
+	"github.com/zhangzongchu2019/dingwei/internal/store"
 )
 
 func TestInboxProgressCompletionIsSameIDAndDisplayOnly(t *testing.T) {
@@ -18,8 +19,9 @@ func TestInboxProgressCompletionIsSameIDAndDisplayOnly(t *testing.T) {
 	raw, _ := json.Marshal(inboxLagSample{Available: true, Schema: "inbox-progress/v2", Instance: strings.Repeat("e", 32), Seq: 1, Unknown: 2, Deliveries: map[string]string{a: "unknown", b: "unknown"}})
 	h.handleInboxLagControl(context.Background(), c, model.Envelope{Body: string(raw), Meta: map[string]any{"type": "inbox_progress_v1"}})
 	ev := amrSessionEvent{Kind: "state_change", DeliveryID: a, Data: map[string]any{"change": "turn_completed"}}
-	h.observeInboxCompletion(c, ev)
-	h.observeInboxCompletion(c, ev)
+	eventJSON, _ := json.Marshal(ev)
+	h.finishCanonicalSessionEvent(c, string(eventJSON))
+	h.finishCanonicalSessionEvent(c, string(eventJSON))
 	got := h.inboxLagForClient(context.Background(), c)
 	if got["status"] != "ok" || got["disk_not_admitted_count"] != int64(0) || got["dispatch_unknown_count"] != int64(1) || got["projection_seq"] != int64(1) {
 		t.Fatal("HPC_SAME_ID_COMPLETION_ONCE", got)
@@ -75,5 +77,26 @@ func TestInboxProgressCompletionBoundAndFreshness(t *testing.T) {
 	h.observeInboxCompletion(c, amrSessionEvent{Kind: "state_change", DeliveryID: fmt.Sprintf("dw-dlv_%032x", 5000), Data: map[string]any{"change": "turn_completed"}})
 	if got := h.inboxLagForClient(context.Background(), c); got["status"] != "stale" {
 		t.Fatal("HPC_COMPLETION_NEVER_RENEWS_SAMPLE", got)
+	}
+}
+
+func TestInboxProgressAuthorizedHistoryMatchesSeatIdentity(t *testing.T) {
+	h, c, _ := diskEnv(t)
+	id := "dw-dlv_" + strings.Repeat("a", 32)
+	raw, _ := json.Marshal(amrSessionEvent{Kind: "state_change", DeliveryID: id, Data: map[string]any{"change": "turn_completed"}})
+	events := []store.SessionHistoryEvent{{Event: raw}}
+	h.observeInboxHistory(c.keyID, "other-agent", c.sessionName, events)
+	h.observeInboxHistory("other-owner", c.metricsAgentID, c.sessionName, events)
+	h.observeInboxHistory(c.keyID, c.metricsAgentID, "other-session", events)
+	if len(c.inboxCompleted) != 0 {
+		t.Fatal("HPC_HISTORY_MUST_NOT_CROSS_SEATS")
+	}
+	h.observeInboxHistory(c.keyID, c.metricsAgentID, c.sessionName, events)
+	if !c.inboxCompleted[id] || c.inboxProjectionSeq != 1 {
+		t.Fatal("HPC_AUTHORIZED_HISTORY_REUSES_COMPLETION")
+	}
+	h.observeInboxHistory(c.keyID, c.metricsAgentID, c.sessionName, events)
+	if c.inboxProjectionSeq != 1 {
+		t.Fatal("HPC_HISTORY_DEDUP")
 	}
 }
