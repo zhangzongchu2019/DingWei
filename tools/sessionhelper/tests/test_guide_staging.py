@@ -621,6 +621,13 @@ class GuideRealAdapterBoundaryTest(unittest.TestCase):
         from sessionhelper.claudeDriver import ClaudeProtocolDriver
 
         admitted = threading.Event()
+        flush_entered = threading.Event()
+        writer_waited = threading.Event()
+        original_admitted_wait = admitted.wait
+        def tracked_admitted_wait(timeout=None):
+            writer_waited.set()
+            return original_admitted_wait(timeout)
+        admitted.wait = tracked_admitted_wait
 
         class FakeStdin:
             def __init__(self, driver):
@@ -630,16 +637,17 @@ class GuideRealAdapterBoundaryTest(unittest.TestCase):
                 self.frames.append(json.loads(raw))
                 self.driver._active.accepted.set()
             def flush(self):
+                flush_entered.set()
                 if len(self.frames) == 1:
-                    if not self.driver._active.terminal_seen.wait(2):
-                        raise AssertionError("fixture terminal barrier was not released")
-                    # Release the native writer once the adapter has admitted the
-                    # turn so deliver() returns within the product's 0.1 s settle
-                    # join grace under any host load. Pinning the admission-before-
-                    # return ordering by event replaces the fixed 80 ms hold that
-                    # raced the join grace on loaded hosts (DEF-GUIDE-STAGING-002).
+                    # R2: the writer parks on admission first, then on the test's
+                    # terminal signal. The settle barrier below joins the worker
+                    # only after admission released it, so the product's 0.1 s
+                    # join grace is never raced under load; the product timeouts
+                    # stay untouched (DEF-GUIDE-STAGING-002 R2, F-GS2-01).
                     if not admitted.wait(2):
                         raise AssertionError("fixture admission barrier was not released")
+                    if not self.driver._active.terminal_seen.wait(2):
+                        raise AssertionError("fixture terminal barrier was not released")
                 return None
         class FakeProc:
             def __init__(self, driver):
@@ -657,11 +665,20 @@ class GuideRealAdapterBoundaryTest(unittest.TestCase):
             helper, adapter = self.make_driver_helper(tmp, driver, profile="claude")
             original_admit = adapter._admit_from_receipt
             def admit_and_signal(command, receipt):
+                if not flush_entered.is_set():
+                    return False
                 result = original_admit(command, receipt)
                 if result:
                     admitted.set()
                 return result
             adapter._admit_from_receipt = admit_and_signal
+            original_finish = adapter._finish_settled_command
+            def finish_after_writer(command, outcome):
+                worker = getattr(command, '_delivery_worker', None)
+                if worker is not None and admitted.is_set() and writer_waited.is_set():
+                    worker.wait(2)
+                return original_finish(command, outcome)
+            adapter._finish_settled_command = finish_after_writer
             asyncio.run(helper.inject_agent_network_skill(guide_env()))
             self.settle_guide_only(adapter)
             self.assertEqual(driver._proc.stdin.frames, [])
