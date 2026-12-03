@@ -1938,8 +1938,9 @@
            (sample.connection_seq===old.connection&&(sample.connection_generation!==old.generation||
             sample.sample_instance!==old.instance||sample.sample_seq<old.seq||
             (sample.sample_seq===old.seq&&projection<=old.projection))))) return false;
-        this.last={agent,connection:sample.connection_seq,generation:sample.connection_generation,instance:sample.sample_instance,seq:sample.sample_seq,projection};
-        const deadline=sameSample&&this.record?Math.min(this.record.deadline,start+sample.remaining_fresh_ms):start+sample.remaining_fresh_ms;
+        // Keep the original bound even if a transient unknown cleared record.
+        const deadline=sameSample?Math.min(old.deadline,start+sample.remaining_fresh_ms):start+sample.remaining_fresh_ms;
+        this.last={agent,connection:sample.connection_seq,generation:sample.connection_generation,instance:sample.sample_instance,seq:sample.sample_seq,projection,deadline};
         this.record={count:sample.disk_not_admitted_count,unknown:sample.dispatch_unknown_count,
           age:sample.oldest_wait_ms,received:now,deadline,clockUncertain:sample.clock_uncertain===true};
         this.state='fresh';return true;

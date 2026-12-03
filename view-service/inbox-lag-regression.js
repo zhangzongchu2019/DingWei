@@ -36,6 +36,14 @@ const html = fs.readFileSync(path.join(__dirname,'renderer-canary-sse.html'),'ut
    sample={...sample,projection_seq:1,dispatch_unknown_count:0,remaining_fresh_ms:9000};
    await page.evaluate(()=>refreshInboxLag());
    assert(!(await strip.textContent()).includes('结果不明'));checks++;
+   const freshness=await page.evaluate(sample=>{
+    const bound=inboxLagState.record.deadline,now=performance.now();
+    inboxLagState.apply({status:'unknown'},'fixture',now,now);
+    inboxLagState.apply({...sample,projection_seq:2,remaining_fresh_ms:10000},'fixture',now,now);
+    return {bound,current:inboxLagState.record.deadline};
+   },sample);
+   assert(freshness.current<=freshness.bound,'HPC_PROJECTION_AFTER_UNKNOWN_MUST_NOT_RENEW_ORIGINAL_DEADLINE');checks++;
+
    sample={...sample,projection_seq:0,dispatch_unknown_count:99};
    await page.evaluate(()=>refreshInboxLag());
    assert(!(await strip.textContent()).includes('99'));checks++;
