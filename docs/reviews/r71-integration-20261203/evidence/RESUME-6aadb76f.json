@@ -1,0 +1,6 @@
+{
+  "utc": "2026-12-03T16:09:09.419799+00:00",
+  "source_message_id": "6aadb76f96e349f6932c6e856420a7a6",
+  "diagnostic": "candidate-single 30/30; main28/30 timeout1/deadlock1; candidate-parallel30/30 with peers rc0/0",
+  "permission": "continue remaining gates, retain original PGrc1 named observation; no rerun completed build/PG"
+}

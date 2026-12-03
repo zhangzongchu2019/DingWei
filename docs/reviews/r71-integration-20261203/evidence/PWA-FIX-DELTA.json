@@ -1,0 +1,11 @@
+{
+  "source": "3b8bd09f33403c02d8b4ca41b31465daddf8903f",
+  "parent": "0d7efe247bb47b098f3de19d0e641ce34818b097",
+  "non_docs_openspec_paths": [
+    "internal/m8/console_pwa.go",
+    "internal/m8/console_pwa_test.go"
+  ],
+  "stat": " internal/m8/console_pwa.go                              |  5 +++--\n internal/m8/console_pwa_test.go                         | 17 +++++++++++++++++\n openspec/changes/r71-integration/context.md             |  2 ++\n openspec/changes/r71-integration/design.md              |  4 ++++\n openspec/changes/r71-integration/proposal.md            |  6 +++++-\n .../r71-integration/specs/release-quality-gates/spec.md |  9 +++++++++\n openspec/changes/r71-integration/tasks.md               |  4 ++++\n 7 files changed, 44 insertions(+), 3 deletions(-)\n",
+  "no_version_or_migration_or_helper_change": true,
+  "actual_full_gate_source_unchanged": true
+}

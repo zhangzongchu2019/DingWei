@@ -1,0 +1,9 @@
+{
+  "source_message_id": "03c917d953834dbf97fd4b1b8ed82570",
+  "utc_recorded": "2026-12-03T17:50:19.983171+00:00",
+  "observation": "O-FLOOD-X0-RATE",
+  "decision": "leader permits freeze SOURCE3b8, preserve original93/94 andaggregate2, no threshold change; reviewer andstaging/prod mustretest",
+  "evidence_branch": "evidence/coder56solzzc/r71-flood-diagnosis-20261203",
+  "evidence_tip": "d0a3cbda3c2dcb46ff027b4b1a8482efe508d555",
+  "not_raw_message_export": true
+}

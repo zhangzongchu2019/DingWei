@@ -1,0 +1,6 @@
+=== RUN   TestConsolePWARealConsoleControlsStayInToolbar
+    console_pwa_test.go:124: PWA_REAL_CONSOLE_CONTROLS_IN_TOOLBAR: toolbar=15065 end=15208 controls=-1; production template must not take the fixed-position fallback
+--- FAIL: TestConsolePWARealConsoleControlsStayInToolbar (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.009s
+FAIL

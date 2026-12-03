@@ -1,0 +1,28 @@
+{
+  "command": [
+    "python3",
+    "tools/sessionhelper/package_release.py",
+    "--repo",
+    "/tmp/wt-coder56-r71-integration-20261203",
+    "--commit",
+    "3b8bd09f33403c02d8b4ca41b31465daddf8903f",
+    "--output",
+    "/tmp/r71-artifacts-3b8bd09f-20261203/helper-0.2.3.56.tar.gz"
+  ],
+  "phase": "pwa-fixed",
+  "label": "helper-package",
+  "uid": 1001,
+  "start": "2026-12-03T16:41:02.564965+00:00",
+  "source": "3b8bd09f33403c02d8b4ca41b31465daddf8903f",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-R71-INTEGRATION frozen release source gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/r71.811geuup",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    5.99365234375,
+    4.8388671875,
+    4.97021484375
+  ],
+  "status_before": ""
+}

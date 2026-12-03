@@ -1,0 +1,117 @@
+diff --git a/internal/m8/console_pwa.go b/internal/m8/console_pwa.go
+index 267bb5d87..3a442f4af 100644
+--- a/internal/m8/console_pwa.go
++++ b/internal/m8/console_pwa.go
+@@ -103,9 +103,10 @@ func (h *Hub) HandleConsolePWAAsset(w http.ResponseWriter, r *http.Request) {
+ func addConsolePWAMetadata(page string) string {
+ 	const head = `<link rel="manifest" href="/console/pwa/manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/console/pwa/assets/apple-touch-icon-832a6359cc127e8e.png"><meta name="theme-color" content="#1d4e79">`
+ 	controls := `<aside id="pwaControls" aria-label="应用安装与更新"><div id="pwaInstallHelp" hidden><span>iOS Safari：分享 → 添加到主屏幕</span><button id="pwaInstallHelpClose" type="button" aria-label="关闭安装提示">关闭</button></div><button id="pwaInstall" type="button" hidden>安装应用</button><button id="pwaUpdate" type="button" hidden>更新应用</button></aside>`
+-	const toolbarMarker = `<div id=tabs></div></div><div id=panes>`
++	// Only the tabs belong to this insertion point; adjacent panels may vary.
++	const toolbarMarker = `<div id=tabs></div>`
+ 	if strings.Contains(page, toolbarMarker) {
+-		page = strings.Replace(page, toolbarMarker, `<div id=tabs></div>`+strings.Replace(controls, `id="pwaControls"`, `id="pwaControls" class="pwa-toolbar-controls"`, 1)+`</div><div id=panes>`, 1)
++		page = strings.Replace(page, toolbarMarker, toolbarMarker+strings.Replace(controls, `id="pwaControls"`, `id="pwaControls" class="pwa-toolbar-controls"`, 1), 1)
+ 	} else {
+ 		page += controls
+ 	}
+diff --git a/internal/m8/console_pwa_test.go b/internal/m8/console_pwa_test.go
+index cae15935c..a069672ff 100644
+--- a/internal/m8/console_pwa_test.go
++++ b/internal/m8/console_pwa_test.go
+@@ -111,6 +111,23 @@ func TestConsolePWAMetadataDoesNotChangeLegacyPath(t *testing.T) {
+ 	}
+ }
+ 
++func TestConsolePWARealConsoleControlsStayInToolbar(t *testing.T) {
++	// Exercise the production template, including the backlog panel between the
++	// toolbar and panes. A synthetic adjacent toolbar/panes fixture misses this.
++	got := addConsolePWAMetadata(consolePageHTML)
++	toolbarAt := strings.Index(got, `<div class=console-toprow>`)
++	toolbarEnd := strings.Index(got, `</div><div id=receiverBacklogPanel`)
++	controlsAt := strings.Index(got, `id="pwaControls" class="pwa-toolbar-controls"`)
++	backlogAt := strings.Index(got, `<div id=receiverBacklogPanel`)
++	panesAt := strings.Index(got, `<div id=panes>`)
++	if toolbarAt < 0 || toolbarEnd < toolbarAt || controlsAt < toolbarAt || controlsAt >= toolbarEnd {
++		t.Fatalf("PWA_REAL_CONSOLE_CONTROLS_IN_TOOLBAR: toolbar=%d end=%d controls=%d; production template must not take the fixed-position fallback", toolbarAt, toolbarEnd, controlsAt)
++	}
++	if strings.Count(got, `id="pwaControls"`) != 1 || backlogAt <= toolbarEnd || panesAt <= backlogAt {
++		t.Fatalf("PWA_REAL_CONSOLE_SIBLINGS_PRESERVED: controls=%d backlog=%d panes=%d", strings.Count(got, `id="pwaControls"`), backlogAt, panesAt)
++	}
++}
++
+ func TestConsolePWAHTMLAndLoginRemainNoStore(t *testing.T) {
+ 	for name, handler := range map[string]func(*Hub, http.ResponseWriter, *http.Request){
+ 		"console":       (*Hub).HandleConsolePage,
+diff --git a/openspec/changes/r71-integration/context.md b/openspec/changes/r71-integration/context.md
+index 742368c54..69d48ba8c 100644
+--- a/openspec/changes/r71-integration/context.md
++++ b/openspec/changes/r71-integration/context.md
+@@ -7,3 +7,5 @@
+ 环境：Go官方1.22.2、Node22、锁Python；TOOLCHAIN.txt钉真实可执行件/摘要。allowlist剥SH_与DINGWEI_，显式隔离HOME/WP/短TMPDIR，普通UID；临时PG通过缓存包装器、无生产DSN。浏览器WebKit可用wrapper与TLS依赖原样进receipt，缺环境不能当Chromium成功。
+ 
+ 无凭据/新外部组件，无部署/main权限；R71优先，P2bc在5719f3bc在办检查点暂停，P2a冻结70a不动。
++
++PWA交互修复入口：internal/m8/console_pwa.go addConsolePWAMetadata；常驻真实模板回归TestConsolePWARealConsoleControlsStayInToolbar；浏览器view-service/console-pwa-layout-regression.js。老0d证据在外部私有/tmp/r71-integration-evidence-20261203，最终随新SOURCE交件入Git；不把老版已绿门冒充新SOURCE。
+diff --git a/openspec/changes/r71-integration/design.md b/openspec/changes/r71-integration/design.md
+index 726044d55..846098dee 100644
+--- a/openspec/changes/r71-integration/design.md
++++ b/openspec/changes/r71-integration/design.md
+@@ -7,3 +7,7 @@ main1d5941bc为唯一基；本地merge-tree与实际no-ff逐步树相同（TRIAL
+ GUIDE-R2只在原方法安排夹具屏障，产品100ms不变，原admission-before-return覆盖与独立恢复证据在da6fc568。r71仍须实跑自己的完整门，不用他件读数代替。
+ 
+ 无数据库迁移；有界元数据快照按协商加性提供，旧helper/send.py行为不改。既有具名观察O-ADMISSION-WINDOW/O-DRC-BUDGET/O-USAGE-FALLBACK出红须在1d5941bc相同环境对照，其它红停报；不设绿色豁免。产物仅本地制成，不上传/部署。
++
++## S-R71-PWA-ANCHOR-FIX（61c65c69）
++
++console_pwa.go原锚同时绑定tabs结束与panes开始，P2a新增receiverBacklogPanel打断邻接。锚缩为tabs本身，控件紧随tabs插入既有工具栏；不改CSS、兜底行为或积压区。通用无tabs页的历史兜底仍由原测试保留，真实Console则新增常驻断言必需带toolbar class并在工具栏内，故不能静默走fixed。原浏览器main1d绿、0d红；新测试在未修复函数上业务红。修后重新固定SOURCE，原0d全量门中断日志和定因三份证据照留。此后全量runner按组长新口径即便单套件失败仍完整运行，末尾汇总停报，不再人工中止。
+diff --git a/openspec/changes/r71-integration/proposal.md b/openspec/changes/r71-integration/proposal.md
+index 6f35d39a0..69c1d2e5c 100644
+--- a/openspec/changes/r71-integration/proposal.md
++++ b/openspec/changes/r71-integration/proposal.md
+@@ -24,7 +24,7 @@
+ 
+ ## Impact
+ 
+-只改变批准合入件、版本位、runner登记与文档。无新迁移，不并联系人B、P2bc、KB或文件树。
++另依组长61c65c690d3b493799b844706f97da06，追加S-R71-PWA-ANCHOR-FIX修复P2a与PWA的模板相邻串交互，只改PWA注入锚及常驻测试。只改变批准合入件、该明确授权修复、版本位、runner登记与文档。无新迁移，不并联系人B、P2bc、KB或文件树。
+ 
+ ## 待确认假设
+ 
+@@ -33,3 +33,7 @@
+ ## 待 PM 决策
+ 
+ 无新增项；集成冲突或任何非既有具名红须停报，不自行放宽。
++
++## 集成新增授权
++
++61c65c690d3b493799b844706f97da06：P2a插入积压区破坏PWA旧相邻串锚，原全量门发现真实回归。r71追加独立锚点修复，不动P2a冻结分支；新SOURCE重跑整门，集成复核作为第四点。
+diff --git a/openspec/changes/r71-integration/specs/release-quality-gates/spec.md b/openspec/changes/r71-integration/specs/release-quality-gates/spec.md
+index 221827e78..a9127703f 100644
+--- a/openspec/changes/r71-integration/specs/release-quality-gates/spec.md
++++ b/openspec/changes/r71-integration/specs/release-quality-gates/spec.md
+@@ -19,3 +19,12 @@ r71 MUST 从1d5941bc按序no-ff合入0eaf8460、dbe172e2、70a8baf4，不并其
+ 
+ - **WHEN** 构建/helper制包与所有门结束
+ - **THEN** 提供SOURCE/tree、四件与helper包SHA、原日志与清单；未跑/失败/缺环境不得换算PASS
++
++### Requirement: R71-INT-003 实际 Console 工具栏兼容积压区
++
++PWA 控件注入 MUST 仅锚定 tabs 本身，不依赖 panes 或其它下一兄弟紧邻。真实 Console 模板中的控件 SHALL 位于工具栏流内，积压区与 panes 保留原顺序；真实模板若落入末尾 fixed 兜底，常驻回归 MUST 失败。
++
++#### Scenario: 积压区与 PWA 共存
++
++- **WHEN** 真实 consolePageHTML 包含 tabs、积压区与 panes，追加 PWA 元数据
++- **THEN** 控件仅出现一次、带 pwa-toolbar-controls 且位于工具栏内；撤回旧相邻串锚时该业务断言失败，原浏览器布局回归修后通过
+diff --git a/openspec/changes/r71-integration/tasks.md b/openspec/changes/r71-integration/tasks.md
+index 0b5bf79d0..a79f6a4b6 100644
+--- a/openspec/changes/r71-integration/tasks.md
++++ b/openspec/changes/r71-integration/tasks.md
+@@ -10,3 +10,7 @@
+ ## 交接记录
+ 
+ 2026-12-03 coder56solzzc，基1d5941bc：三次no-ff树逐步与本地试合完全一致，无冲突；73cd1465独立版本、14f0b103环境登记。阻塞无；完整门NOT_RUN，固定本提交为SOURCE后开始。P2bc暂停，未并入。
++
++- [ ] T-07 S-R71-PWA-ANCHOR-FIX：真实模板回归先红后绿、旧相邻串撤修红，独立提交并固定新SOURCE重跑全门；集成复核作为第四点。
++
++2026-12-03 coder56solzzc，0d7efe24：全量runner于console_pwa_layout真实业务红后人工停止，原始rc-15/未完成，不算PASS；main同用例rc0、候选rc2。按61c65c69授权追加PWA锚修复，新SOURCE完整门NOT_RUN，P2a冻结件不改。下一步专项与撤修、提交新SOURCE，再重跑完整门。

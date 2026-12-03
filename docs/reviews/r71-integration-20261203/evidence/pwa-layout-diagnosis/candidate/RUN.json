@@ -1,0 +1,13 @@
+{
+  "source": "0d7efe247bb47b098f3de19d0e641ce34818b097",
+  "command": [
+    "node",
+    "view-service/console-pwa-layout-regression.js"
+  ],
+  "start": "2026-12-03T16:34:40.129029+00:00",
+  "environment": "same official Go/Node/Playwright; allowlist no inheritedSH/DINGWEI, freshHOME/WP/shortTMPDIR; Chromium",
+  "dirty_before": false,
+  "rc": 2,
+  "end": "2026-12-03T16:34:43.699570+00:00",
+  "status_after": ""
+}
