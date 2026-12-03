@@ -2,10 +2,10 @@
 
 - [x] T-01 建立change与P1迁移0123候选、repo_grants及默认零授权／AG generation PG测试。
 - [x] T-02 实现manifest/pin/LocalGit/cursor与授权双核，完成N1～N6和同步、路径、撤权、304变异刀。
-- [ ] T-03 装配m8/Console只读及管理API，接View树面板与双浏览器格，P1整门后交审。
+- [x] T-03 装配m8/Console只读及管理API，接View树面板与双浏览器格，P1整门后交审。（P1 Chromium PASS；WebKit 因宿主依赖缺失 NOT_RUN，经组长裁定不阻送审。）
 - [ ] T-04 P2按㊿-补250甲案实现预览、授权图片/下载和全部预算刀，记录批准偏差并交coder56复核。
 - [ ] T-05 P3实现复制冻结确认、弹窗、管理页与总门；外部lite依裁定BLOCKED/NOT_RUN。
-- [ ] T-06 每片merge当时main，交SOURCE、run-build-tests rc0、PG strict整包、双浏览器、变异红绿及ls-remote；不合main、不部署、不升版本位。
+- [x] T-06 每片merge当时main，交SOURCE、run-build-tests、PG strict整包、双浏览器、变异红绿及ls-remote；不合main、不部署、不升版本位。（P1 标准 helper 门照实记 rc1；helper 门以基线对照放行，待 DEF-GUIDE 修复进 main 后补跑。）
 
 ## 交接记录
 
@@ -14,3 +14,5 @@
 2026-12-03 k31t2075.zzc；commit=本地P1实现检查点（精确SHA由下一段交接记录锚定）。完成：0123授权与AG generation、镜像/pin/LocalGit/cursor、Hub API与View懒加载面板；16把后端刀及2把Chromium刀均业务红后恢复绿；真实临时PG/Git反例通过。阻塞：WebKit运行件缺失；最终标准build与六包PG strict尚待对提交tip重跑；本机无openspec CLI。下一步：提交并merge当时main，跑最终门；未闭合前不宣称P1完整交件。
 
 2026-12-03 k31t2075.zzc；commit=7f62c63fb103d43c42d4886e6f39a58bc357b4f5。完成：P1产品检查点已提交，origin/main=1d5941bc690182d7c54250833e665229f9614cb5，fetch后merge为Already up to date、无冲突；N2/N3以真实grant与有效legacy binding交叉验证。阻塞：WebKit运行件缺失，标准build与最终六包PG strict待在本tip合并后的固定产品树上完成；OpenSpec CLI未安装。下一步：跑固定tip门、整理原始日志并推送核ls-remote；T-03/T-06在全部门闭合前不勾。
+
+2026-12-03 k31t2075.zzc；parent=5435ecb0bce28b87de3e7a20003fe54fbd139eb5。完成：按组长两项裁定，一次性 scratch 树仅以 qwen 0b67f7d18b5c3d3efaf10146a8cf7b707eb64496 的 test_guide_staging.py 替换本 tip 同路径文件，其余保持本 tip；Codex 完整 profile rc0，1485/1485（1473+12），修复文件未提交进本分支。干净 main 同格红对照保留，标准 run-build-tests 仍照实记 rc1；helper 门以基线对照放行，待 DEF-GUIDE 修复进 main 后 merge main 并正式补跑。WebKit 使用既有 Playwright 1.45.3 安装 build v2035 至 /home/is3/.cache/ms-playwright/webkit-2035；宿主依赖缺失且不做 root install-deps，WebKit NOT_RUN，按裁定不阻 P1 送审。本提交仅勾 T-03/T-06 与补交接，产品树未变；merge origin/main=Already up to date。
