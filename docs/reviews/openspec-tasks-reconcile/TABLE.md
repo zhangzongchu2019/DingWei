@@ -310,7 +310,7 @@
 | feishu-pm-access | T-03 | 完成 | docs/reviews/feishu-pm-access-20261201/REPORT.md @ 874e066a5df60a0be1b0d733154989524de7eb9d ; docs/reviews/feishu-pm-audit-trace-review-20261201/REPORT.md @ a62a83581cbed02e4ea65026563845e975be74c8 |
 | feishu-pm-access | T-04 | 完成 | docs/reviews/feishu-pm-access-20261201/REPORT.md @ 874e066a5df60a0be1b0d733154989524de7eb9d ; docs/reviews/feishu-pm-audit-trace-review-20261201/REPORT.md @ a62a83581cbed02e4ea65026563845e975be74c8 |
 | feishu-pm-access | T-05 | 未完成，保留 | 真实外部依赖见交接，不归档 |
-| feishu-pm-access | T-07 | 完成 | docs/reviews/feishu-pm-access-20261201/REPORT.md @ 874e066a5df60a0be1b0d733154989524de7eb9d ; docs/reviews/feishu-pm-audit-trace-review-20261201/REPORT.md @ a62a83581cbed02e4ea65026563845e975be74c8 |
+| feishu-pm-access | T-05（发布父系换基记录，原号保留） | 完成 | docs/reviews/feishu-pm-access-20261201/REPORT.md @ 874e066a5df60a0be1b0d733154989524de7eb9d ; docs/reviews/feishu-pm-audit-trace-review-20261201/REPORT.md @ a62a83581cbed02e4ea65026563845e975be74c8 |
 | feishu-pm-access | T-06 | 完成 | docs/reviews/feishu-pm-access-20261201/REPORT.md @ 874e066a5df60a0be1b0d733154989524de7eb9d ; docs/reviews/feishu-pm-audit-trace-review-20261201/REPORT.md @ a62a83581cbed02e4ea65026563845e975be74c8 |
 | helper-control-commands | T-01 | 完成 | docs/reviews/helper-ctrl-cmds-20261201/USAGE-REWORK.md @ 7b32569b10f078d2e6f9944ad5c8fd1738c1dbd4 ; docs/reviews/helper-ctrl-cmds-review-20261201/REPORT.md @ dc926a04664730a676378891c28c6a93622c37af |
 | helper-control-commands | T-02 | 完成 | docs/reviews/helper-ctrl-cmds-20261201/USAGE-REWORK.md @ 7b32569b10f078d2e6f9944ad5c8fd1738c1dbd4 ; docs/reviews/helper-ctrl-cmds-review-20261201/REPORT.md @ dc926a04664730a676378891c28c6a93622c37af |

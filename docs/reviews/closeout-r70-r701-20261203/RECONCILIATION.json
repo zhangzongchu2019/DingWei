@@ -153,7 +153,7 @@
         "docs/reviews/feishu-pm-access-20261201/REPORT.md @ 874e066a5df60a0be1b0d733154989524de7eb9d",
         "docs/reviews/feishu-pm-audit-trace-review-20261201/REPORT.md @ a62a83581cbed02e4ea65026563845e975be74c8"
       ],
-      "note": "真实租户 T-05（CYL/LZJ 双向与撤销）未获验收证据，保持未勾；T-06 审计摘要经 grant 关联追溯已获独立 PASS。原发布父系另一个 T-05 为换基记录，本次显式改列 T-07 并保留原编号来源，不与真实验收混同。"
+      "note": "真实租户 T-05（CYL/LZJ 双向与撤销）未获验收证据，保持未勾；T-06 审计摘要经 grant 关联追溯已获独立 PASS。原发布父系另一个 T-05 为换基记录，本次保留两个父系的原编号，并用任务来源标签区分，不与真实验收混同。"
     },
     {
       "change": "feishu-reply-route-a",
