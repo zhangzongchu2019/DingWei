@@ -17,3 +17,11 @@
 ## 保护边界
 
 不改变P2a关键路径零等待；不把未知模型入场解释为未执行；不复活旧dead/cancelled/processed/legacy_received；不为同名重建目标换不可变Agent ID；不扩当前授权或目标会话；不把原业务合同期限误当transport TTL。任何新“永久不可达”判断必须能给可信证据、事务通知和撤修反例。
+
+## 实施段一（核心已写，尚非交件）
+
+取消单席与全局sweep的transport时间/次数终止；capability_pending必须等真实协商，否定协商仍保留unsupported原子终止。FailSessionDeliveryRetryable保留旧签名，maxFailed不再决定终止；failed_count饱和不溢出，退避仍封顶。尚未写入前的ACKv2 queue_full改queued/15秒，重复ACK不刷新期限；确认帧与原代际不改，历史dead不复活。旧helper未类型化failed不作为永久证明，Hub现有当前身份/授权/子席守卫继续负责确定不可达。
+
+保留N-1c/N6原有session_unavailable的确证非提交拒绝：它由明确绑定/原生拒绝落本地failed，不能把已落账失败原ID直接重新模型提交。不是时间/次数上限，仍按原事务通知；一般网络/入场不确定继续unknown不重放。此处不是新做helper requeue/generation协议。
+
+应用SQLite原字段可表达全部核心转换；本段不新增PG或SQLite迁移，不改版本。旧transport失败码只读追溯，不再自动产生相应dead或新回溯通知。已提交的旧notice outbox仍可继续递送，不代表原文自动重发。

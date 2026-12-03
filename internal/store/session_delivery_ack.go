@@ -160,6 +160,11 @@ func (s *SQLite) ApplySessionDeliveryACK(ctx context.Context, a model.SessionDel
 		if reason == "session_unavailable" && d.DeliveredAt == nil {
 			return nil, false, ErrDeliveryACKTransition
 		}
+
+		if reason == "queue_full" && d.State == "queued" && d.LastError == "queue_full" && d.DeliveredAt == nil && d.InjectedAt == nil {
+			// A duplicate pressure receipt cannot renew the persisted retry deadline.
+			break
+		}
 		if reason == "queue_full" && d.State != "dead" && d.State != "sent" && d.State != "delivered" {
 			return nil, false, ErrDeliveryACKTransition
 		}
@@ -169,6 +174,15 @@ func (s *SQLite) ApplySessionDeliveryACK(ctx context.Context, a model.SessionDel
 		// queue_full terminal remains idempotent below.
 		if reason == "queue_full" && d.State != "dead" && (d.State == "delivered" || d.DeliveredAt != nil || d.InjectedAt != nil) {
 			return nil, false, ErrDeliveryACKTransition
+		}
+
+		if reason == "queue_full" && d.State == "sent" {
+			next := now.Add(model.SessionDeliveryPressureBackoff).UTC().Format(time.RFC3339Nano)
+			if _, err := tx.ExecContext(ctx, `UPDATE session_delivery SET state='queued',last_error='queue_full',lease_until=NULL,next_attempt_at=?,updated_at=? WHERE id=?`, next, stamp, d.ID); err != nil {
+				return nil, false, err
+			}
+			changed = true
+			break
 		}
 		if d.State == "sent" || d.State == "delivered" {
 			if _, err := tx.ExecContext(ctx, `UPDATE session_delivery SET state='dead',last_error=?,lease_until=NULL,updated_at=? WHERE id=?`, reason, stamp, d.ID); err != nil {

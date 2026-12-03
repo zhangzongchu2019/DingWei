@@ -211,11 +211,9 @@ func collectFailureRows(ctx context.Context, tx *sql.Tx, query string, args ...a
 	return result, rows.Err()
 }
 
-// SweepSessionDeliveryFailures includes every expirable nonterminal state,
-// even if neither endpoint ever reconnects. Backfill is limited to explicit
-// three stored reasons and the last 30 minutes of terminal-transition time.
-// Historical retry_exhausted is always excluded, even when explicitly stored.
-// No old timestamp or ambiguous arbitrary retry error is guessed into scope.
+// SweepSessionDeliveryFailures backfills only a proven protocol rejection.
+// It never expires queued work or manufactures notices for retired TTL/retry
+// causes. Existing committed notice outboxes continue to drain normally.
 func (s *SQLite) SweepSessionDeliveryFailures(ctx context.Context, now time.Time) ([]model.SessionDelivery, error) {
 	tx, err := s.db.BeginTx(ctx, nil)
 	if err != nil {
@@ -224,19 +222,8 @@ func (s *SQLite) SweepSessionDeliveryFailures(ctx context.Context, now time.Time
 	defer tx.Rollback()
 	stamp := now.UTC().Format(time.RFC3339Nano)
 	cutoff := now.Add(-30 * time.Minute).UTC().Format(time.RFC3339Nano)
-	rows, err := collectFailureRows(ctx, tx, `UPDATE session_delivery SET state='dead',lease_until=NULL,updated_at=?,
- last_error=CASE WHEN state='capability_pending' AND provenance='capability_pending_ack_v1' THEN 'delivery_capability_unconfirmed_expired' ELSE 'delivery_expired' END
- WHERE id IN (SELECT id FROM session_delivery WHERE COALESCE(ack_protocol,0)<>2 AND state NOT IN ('processed','dead','cancelled','legacy_received') AND (attempts>=12 OR created_at<=?) ORDER BY created_at,id LIMIT 1000)
- RETURNING `+sessionDeliveryColumns, stamp, cutoff)
-	if err != nil {
-		return nil, err
-	}
-	for _, d := range rows {
-		if _, err := enqueueDeliveryFailureNoticeTx(ctx, tx, d, d.LastError, now); err != nil {
-			return nil, err
-		}
-	}
-	recent, err := collectFailureRows(ctx, tx, sessionDeliverySelect+` WHERE state='dead' AND updated_at>=? AND updated_at<=? AND last_error IN ('delivery_ack_unsupported','delivery_capability_unconfirmed_expired','delivery_expired')
+	var rows []model.SessionDelivery
+	recent, err := collectFailureRows(ctx, tx, sessionDeliverySelect+` WHERE state='dead' AND updated_at>=? AND updated_at<=? AND last_error='delivery_ack_unsupported'
  AND (source_type='session_inbound' OR source_type LIKE 'session_inbound/subagent/%') AND EXISTS (SELECT 1 FROM session_endpoint ep WHERE ep.delivery_ack_v1=1 AND ep.session_name<>'workpulse' AND (ep.session_name || '#' || ep.key_id)=json_extract(CASE WHEN json_valid(envelope_json) THEN envelope_json ELSE '{}' END,'$.from'))
  AND NOT EXISTS (SELECT 1 FROM session_delivery n WHERE n.source_type='failure_notice' AND n.source_message_id=session_delivery.id) ORDER BY updated_at,id LIMIT 1000`, cutoff, stamp)
 	// Dedup is the deterministic primary key in the INSERT, not an in-memory flag.

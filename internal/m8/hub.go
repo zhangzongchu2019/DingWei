@@ -5089,31 +5089,25 @@ func (h *Hub) handleSessionDeliveryAck(ctx context.Context, c *sessionClient, en
 		h.publishDeliveryUpdateForDelivery(*d, "queued", "helper_received", "", metaString(env.Meta, "reason"))
 		h.scheduleSessionDeliveryDrain(c, 15*time.Second)
 	} else if state == "failed" {
-		retryable := metaBool(env.Meta, "retryable")
-		if retryable {
-			// 可重试的失败：指数退避（2 秒起翻倍、封顶 300 秒），连续 30 次转 dead 并通知发送方（组长取甲；原为恒 2 秒、无上限）。
-			reason := metaString(env.Meta, "reason")
-			now := time.Now().UTC()
-			base, maxDelay, maxFailed := h.deliveryFailedRetryParams()
-			dead, failed, next, err := h.Repo.FailSessionDeliveryRetryable(ctx, id, reason, now, base, maxDelay, maxFailed)
-			if err != nil {
-				log.Printf("session delivery failed-retry record error delivery_id=%s err=%v", id, err)
-				return true
-			}
-			if dead {
-				log.Printf("session delivery dead reason=retry_exhausted delivery_id=%s failed=%d last_reason=%s", id, failed, reason)
-				h.publishDeliveryUpdateForDelivery(*d, "dead", "helper_received", "failed", reason)
-				h.notifyDeliveryRetryExhausted(ctx, *d, failed, reason)
-				h.backgroundWork("owned", func() { h.drainSessionDeliveries(context.Background(), c) })
-			} else {
-				h.publishDeliveryUpdateForDelivery(*d, "queued", "helper_received", "", reason)
-				h.scheduleSessionDeliveryDrain(c, next.Sub(now))
-			}
-		} else {
-			_ = h.Repo.UpdateSessionDelivery(ctx, id, "dead", metaString(env.Meta, "reason"), time.Now().UTC())
-			h.publishDeliveryUpdateForDelivery(*d, "dead", "helper_received", "failed", metaString(env.Meta, "reason"))
-			h.backgroundWork("owned", func() { h.drainSessionDeliveries(context.Background(), c) })
+		// Untyped legacy failures cannot prove permanent unreachability. Keep the
+		// original ID queued with bounded backoff; trusted permanent decisions are
+		// made by the Hub's delivery-time identity/authorization guards.
+		reason := metaString(env.Meta, "reason")
+		if reason == "queue_full" && (d.DeliveredAt != nil || d.InjectedAt != nil) {
+			return true
 		}
+		now := time.Now().UTC()
+		base, maxDelay, maxFailed := h.deliveryFailedRetryParams()
+		_, _, next, err := h.Repo.FailSessionDeliveryRetryable(ctx, id, reason, now, base, maxDelay, maxFailed)
+		if err != nil {
+			log.Printf("session delivery failed-retry record error delivery_id=%s err=%v", id, err)
+			return true
+		}
+		if next.IsZero() {
+			return true
+		}
+		h.publishDeliveryUpdateForDelivery(*d, "queued", "helper_received", "", reason)
+		h.scheduleSessionDeliveryDrain(c, next.Sub(now))
 	} else if d.State != "processed" {
 		_ = h.Repo.UpdateSessionDelivery(ctx, id, "delivered", "", time.Now().UTC().Add(2*time.Minute))
 		h.publishDeliveryUpdateForDelivery(*d, "delivered", "helper_received", "", "")

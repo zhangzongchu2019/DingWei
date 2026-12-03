@@ -44,3 +44,145 @@ func TestDeliveryPersistenceRetryBudgetDoesNotTerminate(t *testing.T) {
 		t.Fatalf("DBP_RETRY_PERSISTED: %+v %v", got, err)
 	}
 }
+
+func TestDeliveryPersistenceCapabilityWaitNeedsRealNegotiation(t *testing.T) {
+	db, ctx := newTestSQLite(t)
+	now := time.Now().UTC()
+	for _, d := range []model.SessionDelivery{
+		{ID: "waiting", KeyID: "k", SessionName: "seat", Envelope: `{}`, State: "capability_pending", Provenance: "capability_pending_ack_v1", CreatedAt: now.Add(-365 * 24 * time.Hour)},
+		{ID: "historic", KeyID: "k", SessionName: "seat", Envelope: `{}`, State: "dead", LastError: "delivery_capability_unconfirmed_expired", Provenance: "capability_pending_ack_v1", CreatedAt: now.Add(-365 * 24 * time.Hour)},
+	} {
+		if err := db.EnqueueSessionDelivery(ctx, d); err != nil {
+			t.Fatal(err)
+		}
+	}
+	ended, err := db.ExpireCapabilityPendingSessionDeliveries(ctx, now)
+	if err != nil || len(ended) != 0 {
+		t.Fatalf("DBP_CAPABILITY_WAIT: ended=%+v err=%v", ended, err)
+	}
+	if d, _ := db.GetSessionDelivery(ctx, "waiting"); d.State != "capability_pending" {
+		t.Fatalf("DBP_CAPABILITY_NOT_TIMEOUT: %+v", d)
+	}
+	if d, err := db.ClaimSessionDelivery(ctx, "k", "seat", now); err != nil || d != nil {
+		t.Fatalf("DBP_CAPABILITY_REQUIRED: %+v %v", d, err)
+	}
+	if dead, err := db.ResolveCapabilityPendingSessionDeliveries(ctx, "k", "seat", true, now); err != nil || len(dead) != 0 {
+		t.Fatalf("DBP_LATE_CAPABILITY_RESUMES: %+v %v", dead, err)
+	}
+	d, err := db.ClaimSessionDelivery(ctx, "k", "seat", now)
+	if err != nil || d == nil || d.ID != "waiting" {
+		t.Fatalf("DBP_LATE_CAPABILITY_ORIGINAL: %+v %v", d, err)
+	}
+	if old, _ := db.GetSessionDelivery(ctx, "historic"); old.State != "dead" || old.LastError != "delivery_capability_unconfirmed_expired" {
+		t.Fatalf("DBP_OLD_DEAD_INERT: %+v", old)
+	}
+}
+
+func TestDeliveryPersistenceQueueFullKeepsOriginalGenerationAndDeadline(t *testing.T) {
+	db, ctx, a, now := v2DeliveryFixture(t)
+	failure := a
+	failure.Phase = "failed"
+	failure.FailureReason = "queue_full"
+	queued, changed, err := db.ApplySessionDeliveryACK(ctx, failure, now)
+	if err != nil || !changed || queued.State != "queued" || queued.LastError != "queue_full" || queued.AckGeneration != a.Generation || queued.DeliveredAt != nil || queued.InjectedAt != nil {
+		t.Fatalf("DBP_PRESSURE_NOT_TERMINAL: %+v changed=%v err=%v", queued, changed, err)
+	}
+	deadline := queued.NextAttemptAt
+	again, changed, err := db.ApplySessionDeliveryACK(ctx, failure, now.Add(10*time.Second))
+	if err != nil || changed || !again.NextAttemptAt.Equal(deadline) {
+		t.Fatalf("DBP_PRESSURE_REPLAY_NO_RENEWAL: %+v changed=%v err=%v", again, changed, err)
+	}
+	if d, err := db.ClaimSessionDelivery(ctx, a.KeyID, a.SessionName, now.Add(time.Second)); err != nil || d != nil {
+		t.Fatalf("DBP_PRESSURE_BACKOFF: %+v %v", d, err)
+	}
+	d, err := db.ClaimSessionDelivery(ctx, a.KeyID, a.SessionName, now.Add(16*time.Second))
+	if err != nil || d == nil || d.ID != a.DeliveryID || d.AckGeneration != 1 {
+		t.Fatalf("DBP_PRESSURE_RESUME_ID: %+v %v", d, err)
+	}
+	// A rejected retry and its delayed persisted receipt can cross on the wire.
+	if _, _, err := db.ApplySessionDeliveryACK(ctx, failure, now.Add(17*time.Second)); err != nil {
+		t.Fatal(err)
+	}
+	mustApplyACK(t, db, ctx, a, now.Add(18*time.Second))
+	if _, _, err := db.ApplySessionDeliveryACK(ctx, failure, now.Add(19*time.Second)); err == nil {
+		t.Fatal("DBP_LATE_PRESSURE_CANNOT_REGRESS_RECEIPT")
+	}
+	got, _ := db.GetSessionDelivery(ctx, a.DeliveryID)
+	if got.State != "delivered" || got.DeliveredAt == nil || got.AckGeneration != 1 {
+		t.Fatalf("DBP_DURABLE_STAGE_PRESERVED: %+v", got)
+	}
+	var notices int
+	if err := db.db.QueryRowContext(ctx, `SELECT count(*) FROM session_delivery WHERE source_type='failure_notice'`).Scan(&notices); err != nil || notices != 0 {
+		t.Fatalf("DBP_PRESSURE_NO_FAILURE_NOTICE: count=%d err=%v", notices, err)
+	}
+}
+
+func TestDeliveryPersistenceNeverReplaysV2OwnedOrUnknown(t *testing.T) {
+	for _, phase := range []string{"delivered", "injected", "admission_unknown"} {
+		t.Run(phase, func(t *testing.T) {
+			db, ctx, a, now := v2DeliveryFixture(t)
+			mustApplyACK(t, db, ctx, a, now)
+			if phase != "delivered" {
+				a.Phase = phase
+				if phase == "injected" {
+					a.TurnID = "original-turn"
+				}
+				mustApplyACK(t, db, ctx, a, now.Add(time.Second))
+			}
+			original, _ := db.GetSessionDelivery(ctx, a.DeliveryID)
+			future := now.Add(365 * 24 * time.Hour)
+			if _, err := db.ExpireSessionDeliveries(ctx, a.KeyID, a.SessionName, future); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := db.SweepSessionDeliveryFailures(ctx, future); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := db.ReleaseSessionDeliveryLeases(ctx, a.KeyID, a.SessionName, "reconnect", future); err != nil {
+				t.Fatal(err)
+			}
+			if _, n, next, err := db.FailSessionDeliveryRetryable(ctx, a.DeliveryID, "cli_unavailable", future, time.Second, time.Minute, 1); err != nil || n != 0 || !next.IsZero() {
+				t.Fatalf("DBP_V2_ACK_OWNS_REPLAY: failed=%d next=%v err=%v", n, next, err)
+			}
+			if err := db.UpdateSessionDelivery(ctx, a.DeliveryID, "dead", "queue_full", future); err != nil {
+				t.Fatal(err)
+			}
+			if d, err := db.ClaimSessionDelivery(ctx, a.KeyID, a.SessionName, future); err != nil || d != nil {
+				t.Fatalf("DBP_UNKNOWN_NO_NATIVE_REPLAY: %+v %v", d, err)
+			}
+			got, _ := db.GetSessionDelivery(ctx, a.DeliveryID)
+			if got.State != original.State || got.TurnID != original.TurnID || got.AckGeneration != original.AckGeneration || got.LastError != original.LastError {
+				t.Fatalf("DBP_NO_STAGE_REGRESSION: before=%+v after=%+v", original, got)
+			}
+		})
+	}
+}
+
+func TestDeliveryPersistenceOldDeadOnlyInventoryNoResurrection(t *testing.T) {
+	db, ctx := newTestSQLite(t)
+	now := time.Now().UTC()
+	for _, reason := range []string{"delivery_expired", "retry_exhausted", "delivery_capability_unconfirmed_expired", "queue_full"} {
+		d := model.SessionDelivery{ID: "old-" + reason, KeyID: "k", SessionName: "seat", Envelope: `{}`, State: "dead", LastError: reason, SourceType: "session_inbound", CreatedAt: now.Add(-time.Hour)}
+		if err := db.EnqueueSessionDelivery(ctx, d); err != nil {
+			t.Fatal(err)
+		}
+		if err := db.UpdateSessionDelivery(ctx, d.ID, "dead", reason, now); err != nil {
+			t.Fatal(err)
+		}
+		if _, n, next, err := db.FailSessionDeliveryRetryable(ctx, d.ID, "temporary", now, time.Second, time.Minute, 1); err != nil || n != 0 || !next.IsZero() {
+			t.Fatalf("DBP_DEAD_NO_RETRY: %d %v %v", n, next, err)
+		}
+	}
+	if ended, err := db.SweepSessionDeliveryFailures(ctx, now); err != nil || len(ended) != 0 {
+		t.Fatalf("DBP_INVENTORY_ONLY: %+v %v", ended, err)
+	}
+	if _, err := db.ResolveCapabilityPendingSessionDeliveries(ctx, "k", "seat", true, now); err != nil {
+		t.Fatal(err)
+	}
+	if d, err := db.ClaimSessionDelivery(ctx, "k", "seat", now); err != nil || d != nil {
+		t.Fatalf("DBP_OLD_DEAD_CANNOT_CLAIM: %+v %v", d, err)
+	}
+	var total, dead int
+	if err := db.db.QueryRowContext(ctx, `SELECT count(*),sum(CASE WHEN state='dead' THEN 1 ELSE 0 END) FROM session_delivery`).Scan(&total, &dead); err != nil || total != 4 || dead != 4 {
+		t.Fatalf("DBP_OLD_FACTS_PRESERVED: total=%d dead=%d err=%v", total, dead, err)
+	}
+}
