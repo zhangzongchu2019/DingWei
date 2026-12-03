@@ -284,14 +284,21 @@ func TestK2NoLegacyQueryOrIngestBypass(t *testing.T) {
 	hidden(t, f.p.Ingest(f.alpha, datad.KBDoc{Source: "x", Content: "needle"}))
 	// 旧HTTP即使配置为新provider，也没有可信沙箱context绑定，不能用coordinator替用户。
 	server := datad.New(datad.Config{Store: datad.NewMemStore(), KB: f.p, Tokens: map[string]datad.Identity{"FAKE_TEST_ONLY": {Session: "coordinator-fixture", Role: "coordinator"}}})
-	for _, row := range []struct{ path, body string }{{"query", `{"q":"needle"}`}, {"ingest", `{"source":"x","content":"needle"}`}} {
-		req := httptest.NewRequest("POST", "/v1/kb/"+row.path, strings.NewReader(row.body))
-		req.Header.Set("Authorization", "Bearer FAKE_TEST_ONLY")
-		out := httptest.NewRecorder()
-		server.ServeHTTP(out, req)
-		if out.Code < 400 || !strings.Contains(out.Body.String(), "NOT_FOUND_OR_HIDDEN") || strings.Contains(out.Body.String(), "public answer") {
-			t.Fatal("legacy HTTP bypassed authorization/ingest gate")
-		}
+	req := httptest.NewRequest("POST", "/v1/kb/query", strings.NewReader(`{"q":"needle"}`))
+	req.Header.Set("Authorization", "Bearer FAKE_TEST_ONLY")
+	out := httptest.NewRecorder()
+	server.ServeHTTP(out, req)
+	if out.Code < 400 || !strings.Contains(out.Body.String(), "NOT_FOUND_OR_HIDDEN") || strings.Contains(out.Body.String(), "public answer") {
+		t.Fatal("legacy HTTP bypassed authorization/ingest gate")
+	}
+	// kb-phase1 B1(设计 §14):旧写口在 KB-002 改造完成前 MUST 关闭——任何角色一律 501,
+	// 不再经 provider.Ingest 的 NOT_FOUND_OR_HIDDEN 路径;关闭不得泄露正文。
+	req = httptest.NewRequest("POST", "/v1/kb/ingest", strings.NewReader(`{"source":"x","content":"needle"}`))
+	req.Header.Set("Authorization", "Bearer FAKE_TEST_ONLY")
+	out = httptest.NewRecorder()
+	server.ServeHTTP(out, req)
+	if out.Code != 501 || strings.Contains(out.Body.String(), "public answer") || strings.Contains(out.Body.String(), "needle") {
+		t.Fatal("legacy ingest write path must stay closed (501) without body leakage")
 	}
 }
 func TestK2VisibilityAndOwnerNeverDefault(t *testing.T) {
