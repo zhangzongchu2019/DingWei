@@ -3,7 +3,7 @@
 > 批次与门见 docs/design/kb-phase1-impl/PLAN.md；每批交件后别席交叉复核、组长核收再进下一批。人日为宽区间，低值不是承诺；不含授权/资料取得与审批等待。🔴 本 change 先交计划核准，未核准前不开始 B1 及以后的产品实现。
 
 - [x] T-01 B0 准备：基线 main 1d5941bc；并入 DEF-GUIDE 修复 27efefd5（merge 94652d322）；建 kb-phase1-impl 变更记录与实施计划；openspec strict 89/89 绿；guide_staging 抽跑实读：claude 25/25 绿、codex 24/25（红格为负载敏感残余 O-B0-1，机制已定位、对候选逐字节相同、非并入回归，登记候组长裁定处置；见 PLAN.md B0）。（**0.5～1 人日**）
-- [ ] T-02 B1 PoC 基座并入＋旧面关闭/改造＋O-1：正式 merge b5e31412 再验干净；盘点并关闭/改造 internal/datad/kb.go 与 server.go:81-82 旧 query/ingest、server.go:120-130 void audit 的 fail-open 路径；关闭负测必红；run-k4-bundle.py canonical 段补离线 PG 参数＋README＋撤修刀。（**必做 1 2～4＋并入 0.5～1＋O-1 0.5～1 人日**）依赖：D-1 核准。
+- [x] T-02 B1 PoC 基座并入＋旧面关闭/改造＋O-1：正式 merge b5e31412 再验干净；盘点并关闭/改造 internal/datad/kb.go 与 server.go:81-82 旧 query/ingest、server.go:120-130 void audit 的 fail-open 路径；关闭负测必红；run-k4-bundle.py canonical 段补离线 PG 参数＋README＋撤修刀。（**必做 1 2～4＋并入 0.5～1＋O-1 0.5～1 人日**）依赖：D-1 核准。
 - [ ] T-03 B2 真实四 ref＋可信只读镜像：组长批真实仓库 ID 与四 ref 钉值（D-2）；本机 bare 克隆、对象完整性、路径白名单（含 rulings docs/rulings/**、板件仅 runbooks/**）、raw 任意深度排除、整代原子换代、失败不覆盖旧代；C1/C2/C5 只读前置核经组长转 prodops；真实体量实测再定限额。（**必做 2 3～5 人日**）依赖：D-2/D-3、镜像磁盘预算。
 - [ ] T-04 B3 真实授权映射：首任务读码确认 NP 稳定主体缝；企业边界键＋principal＋visibility 先过滤后检索；统一 NOT_FOUND_OR_HIDDEN；cursor/fetch 主体/策略/代际绑定；撤权与版本变化负测；C4/C6 前置核。（**必做 3 4～7 人日**）依赖：T-03、C4/C6、SP3 词表。
 - [ ] T-05 B4 Console 正式页：internal/m8 只读检索页＋只读 HTTP 面；复用 R5 授权与 specReadError 映射；独立 KB 开关命名空间；no-store、不进 SW/CacheStorage；保留 XSS/方法守卫/未知拒绝；合成身份切换器不入生产；双引擎回归新 runner 登记、旧全量 runner 不改。（**必做 4 3～6 人日**）依赖：T-03/T-04。
@@ -20,3 +20,4 @@ K4 清单必做 15～27＋配套 7～14＝22～41；另 O-1 0.5～1、PoC 并入
 
 - 2026-12-03；执行者：qwen38mvb4.zzc；commit：本提交（交件以远端回读为准）。完成：B0 基线核验、DEF-GUIDE 修复并入（merge 94652d322）、PoC 试合干净（merge-tree 树 97dcf981）、实施计划 PLAN.md、本变更记录五件。阻塞：无；下一步：交计划候组长核准（D-1～D-8 与 §4 请示），核准前不开始 B1 产品实现。
 - 2026-12-03；执行者：qwen38mvb4.zzc；commit：同上。完成：B0 门实跑——openspec strict 89/89；guide_staging 双 profile 抽跑（claude 25/25 绿；codex 全套件 24/25、单格 5 次 3 绿 2 红，loadavg≈10）；O-B0-1 机制定位（transport-unknown 恢复替换无夹具钩子的驱动；FakeProc 缺 kill 为次生症状，scratch 验证补 kill 不充分）；test/helper 对 27efefd5/c73fcac7 git diff 空确认预存。阻塞：无（O-B0-1 处置候组长裁定，不阻塞计划交件）；下一步：同上。
+- 2026-12-03；执行者：qwen38mvb4.zzc；commit：本提交（交件以远端回读为准）。完成：B1——PoC 基座 b5e31412 正式 merge（889cb350d，树 21c2fcdd 与 merge-tree 预验逐字相同）；旧面关闭（7efbf6d67：FSGrepProvider 移除、ingest MUST 501、query 未配受权 provider 501、legacyKBEnv 恒 nil）；O-1 pgtest_wrapper 离线共享 PG 缓存；K2 测试对齐（fb7973ab3）。门：PG strict 128/0/0 rc0；openspec strict 94/94；canonical codex 1485 rc0、claude 1473＋12 具名红 1 格（guide 边界格＝DEF-GUIDE-002 残余，修复未并按组长令候复核 PASS）；python/shell 补跑 27＋2 全绿；C1/C2/C3＋KBK2-007 刀红、基线绿；O-1 探针绿/撤修红。报告 docs/reviews/kb-phase1-b1-20261203/REPORT.md。阻塞：无；下一步：候 coder56 交叉复核与组长核收；002 复核 PASS 后并入修复并复跑整门；B2 候 D-2 钉值清单报批。

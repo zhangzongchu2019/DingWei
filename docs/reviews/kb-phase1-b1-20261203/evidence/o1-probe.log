@@ -1,0 +1,2 @@
+PROBE_GREEN: -cache-root pinned to --pg-cache; passthrough intact; space-path quoted
+KNIFE_RED: without -cache-root the tool gets no shared cache (argv=["-db", "probe"])
