@@ -328,8 +328,25 @@ func (h *Hub) observeInboxCompletion(c *sessionClient, ev amrSessionEvent) {
 		c.inboxCompleted = make(map[string]bool)
 	}
 	if len(c.inboxCompletedOrder) >= 4096 {
-		delete(c.inboxCompleted, c.inboxCompletedOrder[0])
-		c.inboxCompletedOrder = c.inboxCompletedOrder[1:]
+		// At most 256 current sample IDs are pinned. A completion already
+		// reflected in that sample must not reappear as unknown on a flood.
+		evict := 0
+		for evict < len(c.inboxCompletedOrder) {
+			stage := ""
+			if c.inboxLag != nil {
+				stage = c.inboxLag.sample.Deliveries[c.inboxCompletedOrder[evict]]
+			}
+			if stage != "unknown" && stage != "disk_received" && stage != "adapter_queued" && stage != "dispatching" {
+				break
+			}
+			evict++
+		}
+		if evict == len(c.inboxCompletedOrder) {
+			return
+		} // Defensive: never exceed the hard cap.
+		delete(c.inboxCompleted, c.inboxCompletedOrder[evict])
+		copy(c.inboxCompletedOrder[evict:], c.inboxCompletedOrder[evict+1:])
+		c.inboxCompletedOrder = c.inboxCompletedOrder[:len(c.inboxCompletedOrder)-1]
 	}
 	c.inboxCompleted[ev.DeliveryID] = true
 	c.inboxCompletedOrder = append(c.inboxCompletedOrder, ev.DeliveryID)

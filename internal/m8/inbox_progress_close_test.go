@@ -65,14 +65,18 @@ func TestInboxProgressCompletionBoundAndFreshness(t *testing.T) {
 	h, c, _ := diskEnv(t)
 	now := time.Now()
 	h.NowFunc = func() time.Time { return now }
+	activeID := fmt.Sprintf("dw-dlv_%032x", 0)
+	activeRaw, _ := json.Marshal(inboxLagSample{Available: true, Schema: "inbox-progress/v2", Instance: strings.Repeat("e", 32), Seq: 1, Unknown: 1, Deliveries: map[string]string{activeID: "unknown"}})
+	h.handleInboxLagControl(context.Background(), c, model.Envelope{Body: string(activeRaw), Meta: map[string]any{"type": "inbox_progress_v1"}})
 	for i := 0; i < 4100; i++ {
 		h.observeInboxCompletion(c, amrSessionEvent{Kind: "state_change", DeliveryID: fmt.Sprintf("dw-dlv_%032x", i), Data: map[string]any{"change": "turn_completed"}})
 	}
 	if len(c.inboxCompleted) != 4096 || len(c.inboxCompletedOrder) != 4096 {
 		t.Fatal("HPC_COMPLETION_MEMORY_BOUND")
 	}
-	raw, _ := json.Marshal(inboxLagSample{Available: true, Schema: "inbox-progress/v2", Instance: strings.Repeat("e", 32), Seq: 1, Unknown: 0, Deliveries: map[string]string{}})
-	h.handleInboxLagControl(context.Background(), c, model.Envelope{Body: string(raw), Meta: map[string]any{"type": "inbox_progress_v1"}})
+	if got := h.inboxLagForClient(context.Background(), c); got["dispatch_unknown_count"] != int64(0) {
+		t.Fatal("HPC_ACTIVE_COMPLETION_MUST_NOT_REAPPEAR_AFTER_CACHE_FLOOD", got)
+	}
 	now = now.Add(10 * time.Second)
 	h.observeInboxCompletion(c, amrSessionEvent{Kind: "state_change", DeliveryID: fmt.Sprintf("dw-dlv_%032x", 5000), Data: map[string]any{"change": "turn_completed"}})
 	if got := h.inboxLagForClient(context.Background(), c); got["status"] != "stale" {
