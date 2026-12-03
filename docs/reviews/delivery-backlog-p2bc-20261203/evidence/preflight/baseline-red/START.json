@@ -1,0 +1,34 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-run",
+    "^TestDeliveryPersistence",
+    "-count=1",
+    "-v"
+  ],
+  "phase": "preflight",
+  "label": "baseline-red",
+  "uid": 1001,
+  "start": "2026-12-03T09:07:02.412061+00:00",
+  "source": "70a8baf4e9fd793c72bbe81eda36065bc3668347",
+  "dirty": true,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.yvk8qh8g",
+  "untracked_hashes": {
+    "internal/store/delivery_persistence_test.go": "6d9c1737e0f8db3b6ceb20d83e2b75f706e63bf3ea6cde845a75c256c26ecb43",
+    "openspec/changes/delivery-backlog-p2bc/context.md": "2dfdfd877b6a79cf3f49664a4c2c07f40e9c38711bad8ccfe9a9dc8c75d5f3f8",
+    "openspec/changes/delivery-backlog-p2bc/design.md": "272cbecf76a675f2f708b1bb983c70c60c766157ac741d9c0018ab5966410ec4",
+    "openspec/changes/delivery-backlog-p2bc/proposal.md": "2e85afdfd2bc216fee91a2652d8d542ccdbc32203c3d02f479fb5f6503ce2240",
+    "openspec/changes/delivery-backlog-p2bc/specs/delivery-persistence/spec.md": "0768d730f351b8c72c31cbe627a904030ef245ff4bf58e48985015e6a5b21c50",
+    "openspec/changes/delivery-backlog-p2bc/tasks.md": "2b76faf3ddb72fc63fef65820f43247021d12f2e16497e1a7a41d4b7ce2e5af8"
+  },
+  "loadavg_start": [
+    2.14794921875,
+    2.75244140625,
+    3.62890625
+  ],
+  "status_before": "?? internal/store/delivery_persistence_test.go\n?? openspec/changes/delivery-backlog-p2bc/\n"
+}
