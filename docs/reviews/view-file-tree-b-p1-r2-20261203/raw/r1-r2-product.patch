@@ -1,0 +1,96 @@
+diff --git a/internal/m8/console_repotree_test.go b/internal/m8/console_repotree_test.go
+index c71e2e15b..6ff8f83a7 100644
+--- a/internal/m8/console_repotree_test.go
++++ b/internal/m8/console_repotree_test.go
+@@ -67,6 +67,24 @@ func TestRepoTreeHTTPUsesConsolePrincipalAndPrivateNoStore(t *testing.T) {
+ 	}
+ }
+ 
++func TestRepoTreeNotFoundAndForbiddenErrorBodies(t *testing.T) {
++	for _, tc := range []struct {
++		name   string
++		err    error
++		status int
++		body   string
++	}{
++		{name: "unregistered", err: repotree.ErrNotFound, status: http.StatusNotFound, body: "{\"error\":\"ERR_REPO_NOT_FOUND\"}\n"},
++		{name: "registered without grant", err: repotree.ErrForbidden, status: http.StatusForbidden, body: "{\"error\":\"ERR_REPO_FORBIDDEN\"}\n"},
++	} {
++		w := httptest.NewRecorder()
++		repoTreeError(w, tc.err)
++		if w.Code != tc.status || w.Body.String() != tc.body {
++			t.Fatalf("%s response leaks beyond its public error: %d %q", tc.name, w.Code, w.Body.String())
++		}
++	}
++}
++
+ func TestRepoTreeHTTPAuthorizationPrecedesConditional304(t *testing.T) {
+ 	reader := &fakeRepoTreeReader{allowed: true}
+ 	h := &Hub{RepoTree: reader, RepoTreeTenant: "tenant-test"}
+diff --git a/internal/repotree/service.go b/internal/repotree/service.go
+index 22fd77f46..88d98d8c3 100644
+--- a/internal/repotree/service.go
++++ b/internal/repotree/service.go
+@@ -101,16 +101,15 @@ func (s *Service) start(ctx context.Context, actor Actor, repoID string) (contex
+ 	if s == nil || s.auth == nil || !validRepoID(repoID) {
+ 		return nil, nil, ErrForbidden
+ 	}
++	sem := s.sem[repoID]
++	if sem == nil {
++		return nil, nil, ErrNotFound
++	}
+ 	ctx, cancel := context.WithTimeout(ctx, requestLifetime)
+ 	if err := s.auth.Authorize(ctx, actor, repoID, s.now()); err != nil {
+ 		cancel()
+ 		return nil, nil, err
+ 	}
+-	sem := s.sem[repoID]
+-	if sem == nil {
+-		cancel()
+-		return nil, nil, ErrNotFound
+-	}
+ 	select {
+ 	case sem <- struct{}{}:
+ 		return ctx, cancel, nil
+diff --git a/internal/repotree/service_test.go b/internal/repotree/service_test.go
+index 22246ed07..f5826d60e 100644
+--- a/internal/repotree/service_test.go
++++ b/internal/repotree/service_test.go
+@@ -157,6 +157,24 @@ func TestLocalGitDefaultDenyAndClosedCommit(t *testing.T) {
+ 	}
+ }
+ 
++func TestUnregisteredRepositoryPrecedesAuthorization(t *testing.T) {
++	f := newRepoFixture(t)
++	f.auth.set(false)
++	calls := f.auth.calls
++	if _, err := f.svc.Branches(context.Background(), f.actor(), "missing"); !errors.Is(err, ErrNotFound) {
++		t.Fatalf("unregistered repository without grant: %v", err)
++	}
++	if f.auth.calls != calls {
++		t.Fatal("unregistered repository reached Authorize")
++	}
++	if _, err := f.svc.Branches(context.Background(), f.actor(), "dingwei"); !errors.Is(err, ErrForbidden) {
++		t.Fatalf("registered repository without grant: %v", err)
++	}
++	if f.auth.calls != calls+1 {
++		t.Fatal("registered repository did not reach Authorize exactly once")
++	}
++}
++
+ func TestLocalGitPathAndModeBoundaries(t *testing.T) {
+ 	f := newRepoFixture(t)
+ 	for _, path := range []string{"../secret", "/etc/passwd", "docs/../README.md", "docs\\a.txt", "docs/%2e%2e/x", "-option", "docs/\x00x", "docs/a:b"} {
+diff --git a/view-service/renderer-canary-sse.html b/view-service/renderer-canary-sse.html
+index 89ab1d32b..8cab00a8f 100644
+--- a/view-service/renderer-canary-sse.html
++++ b/view-service/renderer-canary-sse.html
+@@ -1249,7 +1249,7 @@
+     }
+ 
+     /* S-VIEW-FILE-TREE-B：授权后的 Hub 侧只读 Git 树；默认隐藏且不发请求。 */
+-    #repoTreeToggle { flex:none; }
++    #repoTreeToggle { position:absolute;top:50%;right:18px;transform:translateY(-50%);flex:none; }
+     .repo-tree-panel { position:fixed;z-index:30;right:0;top:57px;bottom:64px;width:min(390px,100vw);display:flex;flex-direction:column;border-left:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);min-height:0; }
+     .repo-tree-panel[hidden] { display:none; }
+     .repo-tree-head { display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line); }
