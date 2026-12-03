@@ -1,0 +1,102 @@
+[
+  {
+    "change": "console-ext-mention",
+    "command": [
+      "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+      "archive",
+      "console-ext-mention",
+      "-y"
+    ],
+    "rc": 0
+  },
+  {
+    "change": "console-feishu-contacts-panel",
+    "command": [
+      "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+      "archive",
+      "console-feishu-contacts-panel",
+      "-y"
+    ],
+    "rc": 0
+  },
+  {
+    "change": "contact-code-ttl-1h",
+    "command": [
+      "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+      "archive",
+      "contact-code-ttl-1h",
+      "-y"
+    ],
+    "rc": 0
+  },
+  {
+    "change": "ext-addr-resolve",
+    "command": [
+      "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+      "archive",
+      "ext-addr-resolve",
+      "-y"
+    ],
+    "rc": 0
+  },
+  {
+    "change": "helper-control-commands",
+    "command": [
+      "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+      "archive",
+      "helper-control-commands",
+      "-y"
+    ],
+    "rc": 0
+  },
+  {
+    "change": "helper-reader-strframe",
+    "command": [
+      "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+      "archive",
+      "helper-reader-strframe",
+      "-y"
+    ],
+    "rc": 0
+  },
+  {
+    "change": "history-capacity-gap",
+    "command": [
+      "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+      "archive",
+      "history-capacity-gap",
+      "-y"
+    ],
+    "rc": 0
+  },
+  {
+    "change": "inject-safety",
+    "command": [
+      "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+      "archive",
+      "inject-safety",
+      "-y"
+    ],
+    "rc": 0
+  },
+  {
+    "change": "r70-integration",
+    "command": [
+      "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+      "archive",
+      "r70-integration",
+      "-y"
+    ],
+    "rc": 0
+  },
+  {
+    "change": "r701-integration",
+    "command": [
+      "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+      "archive",
+      "r701-integration",
+      "-y"
+    ],
+    "rc": 0
+  }
+]

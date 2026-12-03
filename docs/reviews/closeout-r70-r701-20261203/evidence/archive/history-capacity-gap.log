@@ -1,0 +1,9 @@
+Task status: ✓ Complete
+
+Specs to update:
+  console-session-history: update
+Applying changes to openspec/specs/console-session-history/spec.md:
+  + 3 added
+Totals: + 3, ~ 0, - 0, → 0
+Specs updated successfully.
+Change 'history-capacity-gap' archived as '2026-12-02-history-capacity-gap'.

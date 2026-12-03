@@ -1,0 +1,9 @@
+Task status: ✓ Complete
+
+Specs to update:
+  send-target-resolution: create
+Applying changes to openspec/specs/send-target-resolution/spec.md:
+  + 8 added
+Totals: + 8, ~ 0, - 0, → 0
+Specs updated successfully.
+Change 'ext-addr-resolve' archived as '2026-12-02-ext-addr-resolve'.

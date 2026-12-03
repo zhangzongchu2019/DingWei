@@ -1,0 +1,9 @@
+Task status: ✓ Complete
+
+Specs to update:
+  feishu-pm-access: create
+Applying changes to openspec/specs/feishu-pm-access/spec.md:
+  + 1 added
+Totals: + 1, ~ 0, - 0, → 0
+Specs updated successfully.
+Change 'contact-code-ttl-1h' archived as '2026-12-02-contact-code-ttl-1h'.

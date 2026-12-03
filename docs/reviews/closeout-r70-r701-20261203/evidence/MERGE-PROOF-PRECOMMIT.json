@@ -1,0 +1,9 @@
+{
+  "first_parent_expected": "520d82d89fba9c938da789640f48ecc4efa554c5",
+  "second_parent_expected": "0a67d284ee73b186d727ba980c12c736cc2e7862",
+  "conflicts": [
+    "openspec/changes/feishu-pm-access/tasks.md"
+  ],
+  "resolution": "Both conflicting appended histories retained; task-ID collision reconciled separately after merge",
+  "product_index_and_worktree_diff_stat_empty": true
+}

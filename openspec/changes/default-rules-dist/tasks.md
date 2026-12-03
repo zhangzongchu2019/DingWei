@@ -2,15 +2,15 @@
 
 设计95307fcc已获业主㊿-补215批准D1～D7，并经2026-11-30T07:33:59Z第三项派单授权实现T-06～10。①②均已交候选；②最终e4a38b86通过d73ae79b018e回报后，现启动实现。T-10中的独立复核、正式正文和推行仍需外部结果；不自验收、不部署。
 
-- [x] T-01 固定裁定212/213、两份规则样本、基线，按读取顺序核guide/Hub/MCP与CLI资料。
-- [x] T-02 设计发布权限、不可变快照、认证拉取和原子缓存/失败；列PM D1～D7选项与建议。
-- [x] T-03 逐CLI写增量入口、私有指令/续接/共享HOME限制，设计MCP双codec同源和分级观测。
-- [x] T-04 写9条需求及异常场景、设计验收/撤修矩阵，明确未实现、未跑功能用例。
-- [x] T-05 OpenSpec strict与仓库canonical门，核提交范围只在本change，普通push/ls-remote及交件。
-- [x] T-06 【另单】PM确认后实现发布解析/激活、授权与迁移，先具备Hub能力协商。
-- [x] T-07 【另单】实现helper snapshot屏障与各CLI精确版本适配；fresh/resume/respawn/共享目录及撤修。
-- [x] T-08 【另单】实现MCP同源介绍/取全文/自报，逐codec与撤销鉴权测试。
-- [x] T-09 【另单】实现规则周期报告、Console权限/TTL/证据等级，完成V-01～09正负例。
+- [x] T-01 固定裁定212/213、两份规则样本、基线，按读取顺序核guide/Hub/MCP与CLI资料。 【结项证据：docs/reviews/default-rules-dist-impl-20261130/rework-429/REPORT.md @ dfe7cda765cc6c8701d285c1605c0b031364d060 ; docs/reviews/default-rules-dist-impl-review-20261130/REPORT.md @ c48ab354d6f4ea8fc11bf44f7e7d5e34dedee5ff 】
+- [x] T-02 设计发布权限、不可变快照、认证拉取和原子缓存/失败；列PM D1～D7选项与建议。 【结项证据：docs/reviews/default-rules-dist-impl-20261130/rework-429/REPORT.md @ dfe7cda765cc6c8701d285c1605c0b031364d060 ; docs/reviews/default-rules-dist-impl-review-20261130/REPORT.md @ c48ab354d6f4ea8fc11bf44f7e7d5e34dedee5ff 】
+- [x] T-03 逐CLI写增量入口、私有指令/续接/共享HOME限制，设计MCP双codec同源和分级观测。 【结项证据：docs/reviews/default-rules-dist-impl-20261130/rework-429/REPORT.md @ dfe7cda765cc6c8701d285c1605c0b031364d060 ; docs/reviews/default-rules-dist-impl-review-20261130/REPORT.md @ c48ab354d6f4ea8fc11bf44f7e7d5e34dedee5ff 】
+- [x] T-04 写9条需求及异常场景、设计验收/撤修矩阵，明确未实现、未跑功能用例。 【结项证据：docs/reviews/default-rules-dist-impl-20261130/rework-429/REPORT.md @ dfe7cda765cc6c8701d285c1605c0b031364d060 ; docs/reviews/default-rules-dist-impl-review-20261130/REPORT.md @ c48ab354d6f4ea8fc11bf44f7e7d5e34dedee5ff 】
+- [x] T-05 OpenSpec strict与仓库canonical门，核提交范围只在本change，普通push/ls-remote及交件。 【结项证据：docs/reviews/default-rules-dist-impl-20261130/rework-429/REPORT.md @ dfe7cda765cc6c8701d285c1605c0b031364d060 ; docs/reviews/default-rules-dist-impl-review-20261130/REPORT.md @ c48ab354d6f4ea8fc11bf44f7e7d5e34dedee5ff 】
+- [x] T-06 【另单】PM确认后实现发布解析/激活、授权与迁移，先具备Hub能力协商。 【结项证据：docs/reviews/default-rules-dist-impl-20261130/rework-429/REPORT.md @ dfe7cda765cc6c8701d285c1605c0b031364d060 ; docs/reviews/default-rules-dist-impl-review-20261130/REPORT.md @ c48ab354d6f4ea8fc11bf44f7e7d5e34dedee5ff 】
+- [x] T-07 【另单】实现helper snapshot屏障与各CLI精确版本适配；fresh/resume/respawn/共享目录及撤修。 【结项证据：docs/reviews/default-rules-dist-impl-20261130/rework-429/REPORT.md @ dfe7cda765cc6c8701d285c1605c0b031364d060 ; docs/reviews/default-rules-dist-impl-review-20261130/REPORT.md @ c48ab354d6f4ea8fc11bf44f7e7d5e34dedee5ff 】
+- [x] T-08 【另单】实现MCP同源介绍/取全文/自报，逐codec与撤销鉴权测试。 【结项证据：docs/reviews/default-rules-dist-impl-20261130/rework-429/REPORT.md @ dfe7cda765cc6c8701d285c1605c0b031364d060 ; docs/reviews/default-rules-dist-impl-review-20261130/REPORT.md @ c48ab354d6f4ea8fc11bf44f7e7d5e34dedee5ff 】
+- [x] T-09 【另单】实现规则周期报告、Console权限/TTL/证据等级，完成V-01～09正负例。 【结项证据：docs/reviews/default-rules-dist-impl-20261130/rework-429/REPORT.md @ dfe7cda765cc6c8701d285c1605c0b031364d060 ; docs/reviews/default-rules-dist-impl-review-20261130/REPORT.md @ c48ab354d6f4ea8fc11bf44f7e7d5e34dedee5ff 】
 - [ ] T-10 【另单】独立复核、批准正文与失败/发布/运行期策略后另定版本与逐席推行/回退，不凭本设计上线。
 
 ## 交接记录
@@ -36,7 +36,11 @@
 2026-11-30，coder56solzzc，T-06～09机制候选完成，证据见docs/reviews/default-rules-dist-impl-20261130/REPORT.md；各门来源与有限字节等价分开记。正式规则正文、独立复核、启用和部署均未执行，T-10保持未完成。
 
 ## 复核返工 2026-11-30
-- [x] T-11 接单、429独立限流状态/禁止缓存/退避恢复回归；说明0120关闭开关仍加schema的影响。
-- [ ] T-12 新撤修业务红、同组整门、报告/原始证据、原分支追加推送核lsremote、send.py交件。
+- [x] T-11 接单、429独立限流状态/禁止缓存/退避恢复回归；说明0120关闭开关仍加schema的影响。 【结项证据：docs/reviews/default-rules-dist-impl-20261130/rework-429/REPORT.md @ dfe7cda765cc6c8701d285c1605c0b031364d060 ; docs/reviews/default-rules-dist-impl-review-20261130/REPORT.md @ c48ab354d6f4ea8fc11bf44f7e7d5e34dedee5ff 】
+- [x] T-12 新撤修业务红、同组整门、报告/原始证据、原分支追加推送核lsremote、send.py交件。 【结项证据：docs/reviews/default-rules-dist-impl-20261130/rework-429/REPORT.md @ dfe7cda765cc6c8701d285c1605c0b031364d060 ; docs/reviews/default-rules-dist-impl-review-20261130/REPORT.md @ c48ab354d6f4ea8fc11bf44f7e7d5e34dedee5ff 】
 
 交接记录：2026-11-30，coder56solzzc，基25ac732e：已按2b117371修429，不改其他HTTP分类、不改DDL，新增监督回归两例及报告词表用例。当前focused16例绿；无实现阻塞，下一步固定SOURCE新撤修及同组门。正式文本/部署/推行仍外部待定，不自验收。
+
+## r70/r70.1 结项清账交接（2026-12-03）
+
+coder56solzzc；合并提交 5fd5f9b69f914e56af52dd35ce07390080c1b0dc。完成：逐任务与不可变证据对照，既有历史记录不删。 429 差异独立复核 PASS；T-10 仍未完成：正式正文未发布，现网 DW_DEFAULT_RULES 未设，尚无逐席启用/回退验收。组长安排正文与启用，不能以机制已集成替代推行。 阻塞/保留：尚未完成 T-10 【另单】独立复核、批准正文与失败/发布/运行期策略后另定版本与逐席推行/回退，不凭本设计上线。。下一步：组长协调原 owner/外部验收取得真实证据后再勾，本次不归档。
