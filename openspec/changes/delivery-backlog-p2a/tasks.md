@@ -23,3 +23,5 @@
 2026-12-03 coder56solzzc，d3dabd667后补连接池隔离：新回归持有唯一业务SQLite连接时，积压读取红DBL_BACKLOG_SEPARATE_READ_POOL；改为启动时规范路径生成独立mode=ro/query_only连接，继承零写模式，不占业务连接、不建缺失库。另已实跑原基线1d原幂等格绿，仅晚1200ms观测就2物理/1创建、attempts=2，证明既有1秒租约窗口，非客户端新建；列既有测试时序风险，不改原重投或判据。下一步：新SOURCE重跑全门。
 
 2026-12-03 coder56solzzc，fde687c9e构建门在repo-boundary先红（裸sql.Open从5增6），未放宽闸/允许清单，改为复用repo.OpenSQLite+真实keyID/AgentID AccessCtx；保持独立只读池和SQL精确过滤，不用SystemCtx/PendingCtx。保留原门红，下一步新SOURCE整门。
+
+2026-12-03 coder56solzzc，17919b932的完整构建rc0；PG整包真实红TestNewInitializesEveryHubMap（receiverBacklogViews为nil），补New构造器初始化map与8槽channel，未改断言或懒初始化兼容路径。原日志保留，下一步新SOURCE复跑门。

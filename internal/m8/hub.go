@@ -462,6 +462,8 @@ func New(repo store.Repository, consoleAuthMode ConsoleAuthMode) *Hub {
 		ClarificationReplyAuthorities: map[string]ClarificationReplyAuthority{},
 		serviceClients:                map[string]*client{},
 		sessionClients:                map[string]map[string]*sessionClient{},
+		receiverBacklogViews:          map[string]*receiverBacklogView{},
+		receiverBacklogWorkers:        make(chan struct{}, 8),
 		keyAccounts:                   map[string]map[string]bool{},
 		botChannels:                   map[string]string{},
 		botNames:                      map[string]string{},
