@@ -1,0 +1,244 @@
+{
+  "release_source": "acc84f98cf1f871acfc36e48196573d6d8ef9a0f",
+  "archived": [
+    {
+      "change": "console-hide-dissolved-groups",
+      "archive_path": "openspec/changes/archive/2026-12-01-console-hide-dissolved-groups",
+      "command": [
+        "openspec",
+        "archive",
+        "console-hide-dissolved-groups",
+        "-y"
+      ],
+      "rc": 0,
+      "tasks": 6
+    },
+    {
+      "change": "console-view-startup-guard",
+      "archive_path": "openspec/changes/archive/2026-12-01-console-view-startup-guard",
+      "command": [
+        "openspec",
+        "archive",
+        "console-view-startup-guard",
+        "-y"
+      ],
+      "rc": 0,
+      "tasks": 5
+    },
+    {
+      "change": "ext-addr-fast",
+      "archive_path": "openspec/changes/archive/2026-12-01-ext-addr-fast",
+      "command": [
+        "openspec",
+        "archive",
+        "ext-addr-fast",
+        "-y"
+      ],
+      "rc": 0,
+      "tasks": 5
+    },
+    {
+      "change": "ext-renew-15d",
+      "archive_path": "openspec/changes/archive/2026-12-01-ext-renew-15d",
+      "command": [
+        "openspec",
+        "archive",
+        "ext-renew-15d",
+        "-y"
+      ],
+      "rc": 0,
+      "tasks": 5
+    },
+    {
+      "change": "hub-ingress-overflow",
+      "archive_path": "openspec/changes/archive/2026-12-01-hub-ingress-overflow",
+      "command": [
+        "openspec",
+        "archive",
+        "hub-ingress-overflow",
+        "-y"
+      ],
+      "rc": 0,
+      "tasks": 12
+    },
+    {
+      "change": "selfhost-send-sock",
+      "archive_path": "openspec/changes/archive/2026-12-01-selfhost-send-sock",
+      "command": [
+        "openspec",
+        "archive",
+        "selfhost-send-sock",
+        "-y"
+      ],
+      "rc": 0,
+      "tasks": 7
+    },
+    {
+      "change": "view-live-history-order-hotfix",
+      "archive_path": "openspec/changes/archive/2026-12-01-view-live-history-order-hotfix",
+      "command": [
+        "openspec",
+        "archive",
+        "view-live-history-order-hotfix",
+        "-y"
+      ],
+      "rc": 0,
+      "tasks": 5
+    }
+  ],
+  "not_archived": [
+    {
+      "change": "agent-http-mcp-gateway",
+      "pending": [
+        "T-04",
+        "T-10",
+        "T-13"
+      ]
+    },
+    {
+      "change": "composer-bottom-fix",
+      "pending": [
+        "T-07"
+      ]
+    },
+    {
+      "change": "console-hide-dissolved-rework",
+      "pending": [
+        "T-05"
+      ]
+    },
+    {
+      "change": "console-safari-ux",
+      "pending": [
+        "T-04"
+      ]
+    },
+    {
+      "change": "external-mcp-target-reply",
+      "pending": [
+        "T-05"
+      ]
+    },
+    {
+      "change": "external-send-result-b",
+      "pending": [
+        "T-06"
+      ]
+    },
+    {
+      "change": "feishu-account-observation-b",
+      "pending": [
+        "T-07"
+      ]
+    },
+    {
+      "change": "feishu-agent-sticky-default",
+      "pending": [
+        "T-08",
+        "T-09"
+      ]
+    },
+    {
+      "change": "feishu-pm-access",
+      "pending": [
+        "T-05"
+      ]
+    },
+    {
+      "change": "feishu-reply-route-a",
+      "pending": [
+        "T-08"
+      ]
+    },
+    {
+      "change": "feishu-visible-return-address-a",
+      "pending": [
+        "T-07"
+      ]
+    },
+    {
+      "change": "hub-graceful-shutdown",
+      "pending": [
+        "T-11"
+      ]
+    },
+    {
+      "change": "mobile2",
+      "pending": [
+        "T-10"
+      ]
+    },
+    {
+      "change": "pwa-console-entry",
+      "pending": [
+        "T-10"
+      ]
+    },
+    {
+      "change": "r1-identify-high-risk-changes",
+      "pending": [
+        "T-03",
+        "T-05",
+        "T-08"
+      ]
+    },
+    {
+      "change": "r11-freeze-legacy-console-spec",
+      "pending": [
+        "T-05",
+        "T-07",
+        "T-08"
+      ]
+    },
+    {
+      "change": "r5-render-openspec-readonly",
+      "pending": [
+        "T-07",
+        "T-08"
+      ]
+    },
+    {
+      "change": "r6-coordinate-review",
+      "pending": [
+        "T-07",
+        "T-08"
+      ]
+    },
+    {
+      "change": "r62-live-consent-targets",
+      "pending": [
+        "nested-18"
+      ]
+    },
+    {
+      "change": "r7-confirm-immutable-version",
+      "pending": [
+        "T-03",
+        "T-04",
+        "T-05",
+        "T-06",
+        "T-07",
+        "T-08"
+      ]
+    },
+    {
+      "change": "r8-evidence-driven-change-lifecycle",
+      "pending": [
+        "T-03",
+        "T-08"
+      ]
+    },
+    {
+      "change": "r9-pm-decision-request",
+      "pending": [
+        "T-10"
+      ]
+    },
+    {
+      "change": "view-idle-stream",
+      "pending": [
+        "T-04"
+      ]
+    }
+  ]
+}

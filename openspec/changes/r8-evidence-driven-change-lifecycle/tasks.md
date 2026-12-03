@@ -4,8 +4,8 @@
 
 ## 1. 规格交审
 
-- [x] T-01 核固定决议/月计划/验收计划与真实代码，建立最小基线/context、R8-001～009、各步守卫表及正反场景。
-- [x] T-02 用OpenSpec1.16.0/Node>=22.12/遥测关闭执行validate --all --strict --no-interactive；核仅OpenSpec文档，记录tip/tree与读数后冻结交审。
+- [x] T-01 核固定决议/月计划/验收计划与真实代码，建立最小基线/context、R8-001～009、各步守卫表及正反场景。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-02 用OpenSpec1.16.0/Node>=22.12/遥测关闭执行validate --all --strict --no-interactive；核仅OpenSpec文档，记录tip/tree与读数后冻结交审。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
 
 ## 2. 依赖冻结（未开始）
 
@@ -13,10 +13,10 @@
 
 ## 3. 后续实现（另行派单）
 
-- [x] T-04 实现R8-001/002/007的合法边、普通MR当前head所需批准+同SHA全部PM回应、显式委员会范围附加同SHA R7、幂等和提交重核；按R8-002-S01～S06及其它S01/S02逐格验证普通无Console可过、任一正向标记均需R7、风险/作者不推断类别、旧批准/撤回/漏人/未知集合/模糊或过期PM不放行、head/类别竞争重核。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】
-- [x] T-05 实现R8-003/004/006的完整任务/交接、Scenario四态与追加修正；按S01/S02验证全勾缺交接、集合缺页、FAIL、缺证据/理由、错编号/身份/版本不放行，带理由未执行可归档但不显示全PASS。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】
-- [x] T-06 实现R8-005/008的发布事实与工具动作分离；按S01/S02验证release_id/环境/成功覆盖依据缺一不可，预发不冒充生产，tasks/strict/CLI archive不洗绿FAIL/未执行，也不造发布。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】
-- [x] T-07 实现R8-009及各守卫的Console/审计/权限；按S01/S02验证全长SHA、证据/环境/阻塞可定位、撤权缓存/跨提供方不泄漏、审计失败状态不分裂，并同步context实际路径。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】
+- [x] T-04 实现R8-001/002/007的合法边、普通MR当前head所需批准+同SHA全部PM回应、显式委员会范围附加同SHA R7、幂等和提交重核；按R8-002-S01～S06及其它S01/S02逐格验证普通无Console可过、任一正向标记均需R7、风险/作者不推断类别、旧批准/撤回/漏人/未知集合/模糊或过期PM不放行、head/类别竞争重核。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-05 实现R8-003/004/006的完整任务/交接、Scenario四态与追加修正；按S01/S02验证全勾缺交接、集合缺页、FAIL、缺证据/理由、错编号/身份/版本不放行，带理由未执行可归档但不显示全PASS。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-06 实现R8-005/008的发布事实与工具动作分离；按S01/S02验证release_id/环境/成功覆盖依据缺一不可，预发不冒充生产，tasks/strict/CLI archive不洗绿FAIL/未执行，也不造发布。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-07 实现R8-009及各守卫的Console/审计/权限；按S01/S02验证全长SHA、证据/环境/阻塞可定位、撤权缓存/跨提供方不泄漏、审计失败状态不分裂，并同步context实际路径。 【甲；证据：docs/reviews/r1-r8-core/REPORT.md @ 397fafb1c307f624742e4bf477c0ad68d40a2395】 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
 
 ## 4. 独立验收
 
@@ -86,3 +86,8 @@ OpenSpec status 的 planningComplete/isComplete 仅表示规划文件齐备，�
 ## S-R67-CLOSEOUT 交接
 
 2026-11-27 qwen38mvb4；发布SOURCE 147a1cfcde249bba2208d41a3f565f0ab95621ae、结项基 09952ed533324cf8ae290921dfb2151a3a465298。完成：本变更原已勾任务逐条核对并保持原完成层次（与r66清账逐条原文/状态比对零漂移），可取证据见 docs/reviews/r67-closeout-20261127/TABLE.md；本次A运维结项复核 138ced6f77997cd122cb4836915435352f4b51d9 通过（r67现网SafetyHold＋㊿-补195裁定五MANUAL_ACCEPT，非SWITCH_PASS，不构成本变更专项业务验收）。阻塞/未完成：T-03真实审批/PM/委员会/可信主体事实和T-08独立QA/预发未完成。 下一步：组长/业主/独立QA按原缺口另排，未获新增业务验收不改勾、不归档；不执行方案甲第4～7步。
+
+
+## r691b 结项交接（2026-12-01）
+
+coder56solzzc；发布基 acc84f98cf1f871acfc36e48196573d6d8ef9a0f。完成：逐项复核，已勾项所附Git坐标可cat-file读取。阻塞/保留：保留未归档；未完成：T-03,T-08。下一步：由组长或原任务owner落实上列未完成项，取得真实证据后再勾；本次不归档。

@@ -1,25 +1,25 @@
 ## Design completion
 
-- [x] Record current static-env behavior and compare explicit PG policy with online enumeration.
-- [x] Define tenant/target identity, platform-admin authorization, audit, revision and multi-Hub consistency.
-- [x] Define empty list, PG outage, seed behavior, and old-binary rollback.
-- [x] Distinguish uninitialized tenants from explicitly empty policy; preserve the approved no-target GROUPS path.
-- [x] Record NAME, GROUPS, COPY, and duplicate-account coordination boundaries.
-- [x] Document migration-number coordination and broad effort estimate.
+- [x] Record current static-env behavior and compare explicit PG policy with online enumeration. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] Define tenant/target identity, platform-admin authorization, audit, revision and multi-Hub consistency. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] Define empty list, PG outage, seed behavior, and old-binary rollback. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] Distinguish uninitialized tenants from explicitly empty policy; preserve the approved no-target GROUPS path. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] Record NAME, GROUPS, COPY, and duplicate-account coordination boundaries. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] Document migration-number coordination and broad effort estimate. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
 
 ## Before implementation
 
-- [x] Incorporate qwen's 08:27 duplicate-account read-only findings relayed by the lead.
-- [x] Owner chose dedup A (㊿-补139①); separate implementation, no table writes here.
-- [x] Preserve the legacy uninitialized manual flow; removal is explicitly outside this assignment.
-- [x] Leader assigns 0117 (0115 DCR, 0116 dedup); baseline ledger checked before implementation.
-- [x] Admin hook and platform tab checked; see docs/design/LIVE-TARGETS-IMPLEMENTATION.md (implemented at f0a68772f; checkpoint-two report).
-- [x] Leader freezes MaxTargets=64, no environment override.
-- [x] PG contract checkpoint at 54ce66d6c: policy, revision, audit, seed, tenant isolation; evidence in docs/reviews/live-targets-checkpoint1/.
-- [x] Replace startup-only source with per-open PG reads and fresh selection/issuance checks (f0a68772f:internal/feishulogin/live_targets.go; docs/reviews/live-targets-checkpoint2/).
-- [x] Add admin interface and cross-Hub freshness behavior (f0a68772f:internal/extwire/live_targets_http_pg_test.go; checkpoint-two FINAL-GATES.json and VERIFY.py).
-- [x] Add rollback runbook and static config synchronization procedure (569c367a1:tools/live-targets/run-old-source-rollback.py; 04c9c75b4:docs/runbooks/LIVE-TARGETS-ROLLBACK.md; docs/reviews/live-targets-final/PRE-FREEZE.md).
-- [x] Run PG, browser, multi-Hub, failure, mutation, and baseline NAME/GROUPS/COPY gates (dba709f47; docs/reviews/live-targets-final/REPORT.md, evidence/FINAL-GATES.json; baseline already contains these slices).
+- [x] Incorporate qwen's 08:27 duplicate-account read-only findings relayed by the lead. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] Owner chose dedup A (㊿-补139①); separate implementation, no table writes here. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] Preserve the legacy uninitialized manual flow; removal is explicitly outside this assignment. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] Leader assigns 0117 (0115 DCR, 0116 dedup); baseline ledger checked before implementation. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] Admin hook and platform tab checked; see docs/design/LIVE-TARGETS-IMPLEMENTATION.md (implemented at f0a68772f; checkpoint-two report). 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] Leader freezes MaxTargets=64, no environment override. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] PG contract checkpoint at 54ce66d6c: policy, revision, audit, seed, tenant isolation; evidence in docs/reviews/live-targets-checkpoint1/. 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] Replace startup-only source with per-open PG reads and fresh selection/issuance checks (f0a68772f:internal/feishulogin/live_targets.go; docs/reviews/live-targets-checkpoint2/). 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] Add admin interface and cross-Hub freshness behavior (f0a68772f:internal/extwire/live_targets_http_pg_test.go; checkpoint-two FINAL-GATES.json and VERIFY.py). 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] Add rollback runbook and static config synchronization procedure (569c367a1:tools/live-targets/run-old-source-rollback.py; 04c9c75b4:docs/runbooks/LIVE-TARGETS-ROLLBACK.md; docs/reviews/live-targets-final/PRE-FREEZE.md). 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] Run PG, browser, multi-Hub, failure, mutation, and baseline NAME/GROUPS/COPY gates (dba709f47; docs/reviews/live-targets-final/REPORT.md, evidence/FINAL-GATES.json; baseline already contains these slices). 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
 - [ ] Integration follow-up: actual dedup implementation combination (0116 reserved; no migration at fetched 09cabc5d) at r63 merged source; keep GuardTx last and read-only. Independent qwen review is required before acceptance.
 
 ## 交接记录
@@ -73,3 +73,8 @@
 ## S-R67-CLOSEOUT 交接
 
 2026-11-27 qwen38mvb4；发布SOURCE 147a1cfcde249bba2208d41a3f565f0ab95621ae、结项基 09952ed533324cf8ae290921dfb2151a3a465298。完成：本变更原已勾任务逐条核对并保持原完成层次（与r66清账逐条原文/状态比对零漂移），可取证据见 docs/reviews/r67-closeout-20261127/TABLE.md；本次A运维结项复核 138ced6f77997cd122cb4836915435352f4b51d9 通过（r67现网SafetyHold＋㊿-补195裁定五MANUAL_ACCEPT，非SWITCH_PASS，不构成本变更专项业务验收）。阻塞/未完成：指定0116/0117组合后独立qwen专项复核坐标仍缺；保留GuardTx最后只读门，待组长补派或调整专属验收责任。 下一步：组长/业主/独立QA按原缺口另排，未获新增业务验收不改勾、不归档；不执行方案甲第4～7步。
+
+
+## r691b 结项交接（2026-12-01）
+
+coder56solzzc；发布基 acc84f98cf1f871acfc36e48196573d6d8ef9a0f。完成：逐项复核，已勾项所附Git坐标可cat-file读取。阻塞/保留：保留未归档；未完成：nested-18。下一步：由组长或原任务owner落实上列未完成项，取得真实证据后再勾；本次不归档。

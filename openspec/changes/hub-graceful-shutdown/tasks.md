@@ -11,30 +11,30 @@
 
 ## 1. 提案与校验
 
-- [x] T-01 读取r46固定源、2b4b624c定位/补遗和67f55bbd现场证据，参照r5/r11编写proposal/design、新能力context/增量spec及任务；单列PM点、数值矩阵与所有未确认假设。
-- [x] T-02 使用OpenSpec1.16.0/Node≥22.12/OPENSPEC_TELEMETRY=0严格校验、运行仓库要求的构建测试门，检查仅指定目录文档改动；推工蜂并核远端tip，提交冻结交独立审阅。校验仅证明结构，不能证明场景通过。
+- [x] T-01 读取r46固定源、2b4b624c定位/补遗和67f55bbd现场证据，参照r5/r11编写proposal/design、新能力context/增量spec及任务；单列PM点、数值矩阵与所有未确认假设。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-02 使用OpenSpec1.16.0/Node≥22.12/OPENSPEC_TELEMETRY=0严格校验、运行仓库要求的构建测试门，检查仅指定目录文档改动；推工蜂并核远端tip，提交冻结交独立审阅。校验仅证明结构，不能证明场景通过。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
 
 ## 2. 实施前冻结（前置已闭合）
 
-- [x] T-03 负责人审阅、停止事实及HLC-PM01～04定值回写已闭合（rulings㉒）；本勾选只关规格前置，不开放实现/部署。
-  - [x] T-03.1 负责人已对37a414ff评审通过，4ad4ba75包含两项小改及HLC-001～009；e43100e3核预发/现网TimeoutStopSec=30s且无drop-in。
-  - [x] T-03.2 c90f41c2核KillMode=control-group、SendSIGKILL=yes/FinalKillSignal=SIGKILL及有效W=12秒；ed797ae6核systemd259停止期不执行看门狗，原12秒/15秒冲突解除。HLC-009保留防御性要求，S013隔离监督器格原文不变，只验Hub通知连续性；停止期最终强制兜底为30秒→SIGKILL。
-  - [x] T-03.3 c90f41c2核控制器systemctl stop命令期限40秒，返回后轮询上限30秒、间隔1秒，顺序40+30秒，覆盖外层30秒；不移作应用预算。
-  - [x] T-03.4 ed797ae6核C五次停用开销0.106086～0.106635秒、TERM约+0.010秒；保守δ≈0.11秒，δ+15+5=20.11≤30。真实连接快照8793为4、443为1、临时端口28；不冒称峰值或负载验收。r44/r45指定切换10.009208/10.011406秒、status1已记context。
-  - [x] T-03.5 已独立核0659d208第㉒条：HLC-PM01超时2/正常0/其它1；PM02总15秒、阶段1/8/3/1/2、外层30秒；PM03单实例有界；PM04 stop→新版ready≤20秒、helper与推送流各≤5秒。原选项保留，业主定值与此前组长事实裁定分开追溯。
-- [x] T-04 获实现派单后补主规格最小基线/context并冻结队列/事务确认、WS注册屏障与生命周期挂点；确保与r46及其它在途变更无冲突。
+- [x] T-03 负责人审阅、停止事实及HLC-PM01～04定值回写已闭合（rulings㉒）；本勾选只关规格前置，不开放实现/部署。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+  - [x] T-03.1 负责人已对37a414ff评审通过，4ad4ba75包含两项小改及HLC-001～009；e43100e3核预发/现网TimeoutStopSec=30s且无drop-in。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+  - [x] T-03.2 c90f41c2核KillMode=control-group、SendSIGKILL=yes/FinalKillSignal=SIGKILL及有效W=12秒；ed797ae6核systemd259停止期不执行看门狗，原12秒/15秒冲突解除。HLC-009保留防御性要求，S013隔离监督器格原文不变，只验Hub通知连续性；停止期最终强制兜底为30秒→SIGKILL。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+  - [x] T-03.3 c90f41c2核控制器systemctl stop命令期限40秒，返回后轮询上限30秒、间隔1秒，顺序40+30秒，覆盖外层30秒；不移作应用预算。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+  - [x] T-03.4 ed797ae6核C五次停用开销0.106086～0.106635秒、TERM约+0.010秒；保守δ≈0.11秒，δ+15+5=20.11≤30。真实连接快照8793为4、443为1、临时端口28；不冒称峰值或负载验收。r44/r45指定切换10.009208/10.011406秒、status1已记context。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+  - [x] T-03.5 已独立核0659d208第㉒条：HLC-PM01超时2/正常0/其它1；PM02总15秒、阶段1/8/3/1/2、外层30秒；PM03单实例有界；PM04 stop→新版ready≤20秒、helper与推送流各≤5秒。原选项保留，业主定值与此前组长事实裁定分开追溯。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-04 获实现派单后补主规格最小基线/context并冻结队列/事务确认、WS注册屏障与生命周期挂点；确保与r46及其它在途变更无冲突。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
 
 ## 3. 实现（S-HLC-IMPL已授权，尚未交审）
 
-- [x] T-05 实施HLC-001/002双端并发停止、单次协调和注册屏障，run显式调用Hub.Close；不以已有无限等待和5秒日志假定结果成功。
-- [x] T-06 实施HLC-003/004长流取消、WS关闭、生产者/队列/存储顺序；保持持久恢复与确认语义，补事务失败证据。
-- [x] T-07 实施HLC-005/006预算、可区分非零退出码、阶段耗时/强关/双server错误及剩余分类记录；接HLC-009独立停机喂狗至最终退出、通知轨迹及有界失败，无SuccessExitStatus掩盖。
+- [x] T-05 实施HLC-001/002双端并发停止、单次协调和注册屏障，run显式调用Hub.Close；不以已有无限等待和5秒日志假定结果成功。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-06 实施HLC-003/004长流取消、WS关闭、生产者/队列/存储顺序；保持持久恢复与确认语义，补事务失败证据。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-07 实施HLC-005/006预算、可区分非零退出码、阶段耗时/强关/双server错误及剩余分类记录；接HLC-009独立停机喂狗至最终退出、通知轨迹及有界失败，无SuccessExitStatus掩盖。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
 
 ## 4. 逐格验证与交审（本地已执行，待独立验收）
 
-- [x] T-08 执行HLC-S001空载、S002有限慢HTTP、S003不释放HTTP、S004活跃SSE、S005活跃WS/注册竞争、S006混合、S007混合超时、S008持久化失败、S010重复信号/启动失败、S012内网独立错误、S013超过12秒有界排空/看门狗连续性；按design数值/退出码逐格记录，负载格随机50轮及race，原始日志附固定坐标。
-- [x] T-09 执行HLC-S009主动取消/WS关闭撤除及S005屏障撤除、S012错误采集撤除、S013停喂触发SIGABRT反向控制；每个变异在目标断言红、恢复后绿，无效变异保持未通过。
-- [x] T-10 执行HLC-S011隔离stop→ready和helper/三类流恢复格，记录消息ID/游标/gap及重复/缺失数，核对HLC-PM04冻结数值。mux自动恢复格按HLC-008与裁定3f698b77d848照实记gap/缺失；显式resync后5秒内恢复是验收门。独立验收证据：`docs/reviews/hlc-s011-acceptance/RESULT.md`及同目录`raw/`。
+- [x] T-08 执行HLC-S001空载、S002有限慢HTTP、S003不释放HTTP、S004活跃SSE、S005活跃WS/注册竞争、S006混合、S007混合超时、S008持久化失败、S010重复信号/启动失败、S012内网独立错误、S013超过12秒有界排空/看门狗连续性；按design数值/退出码逐格记录，负载格随机50轮及race，原始日志附固定坐标。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-09 执行HLC-S009主动取消/WS关闭撤除及S005屏障撤除、S012错误采集撤除、S013停喂触发SIGABRT反向控制；每个变异在目标断言红、恢复后绿，无效变异保持未通过。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-10 执行HLC-S011隔离stop→ready和helper/三类流恢复格，记录消息ID/游标/gap及重复/缺失数，核对HLC-PM04冻结数值。mux自动恢复格按HLC-008与裁定3f698b77d848照实记gap/缺失；显式resync后5秒内恢复是验收门。独立验收证据：`docs/reviews/hlc-s011-acceptance/RESULT.md`及同目录`raw/`。 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
 - [ ] T-11 未来实现完成后跑相关Go/race/构建门、全OpenSpec strict，更新代码context/逐格证据；另行申请预发及生产GO，不能以提案归档或tasks勾选代替发布。 【乙；交接（组长 2026-11-08 更正）：停机修复已随 r48 上线；本项剩独立 QA 对 S011 的验收与证据回写，不需另行实现。】
 
 ## Workflow follow-up
@@ -192,3 +192,8 @@ strict规划通过不代表实现/业务验收/发布完成；不archive、不�
 ## S-R67-CLOSEOUT 交接
 
 2026-11-27 qwen38mvb4；发布SOURCE 147a1cfcde249bba2208d41a3f565f0ab95621ae、结项基 09952ed533324cf8ae290921dfb2151a3a465298。完成：本变更原已勾任务逐条核对并保持原完成层次（与r66清账逐条原文/状态比对零漂移），可取证据见 docs/reviews/r67-closeout-20261127/TABLE.md；本次A运维结项复核 138ced6f77997cd122cb4836915435352f4b51d9 通过（r67现网SafetyHold＋㊿-补195裁定五MANUAL_ACCEPT，非SWITCH_PASS，不构成本变更专项业务验收）。阻塞/未完成：T-11完整HLC独立QA/发布范围未补齐，既有S011只补T-10；沿组长原任务边界交接，不假勾。 下一步：组长/业主/独立QA按原缺口另排，未获新增业务验收不改勾、不归档；不执行方案甲第4～7步。
+
+
+## r691b 结项交接（2026-12-01）
+
+coder56solzzc；发布基 acc84f98cf1f871acfc36e48196573d6d8ef9a0f。完成：逐项复核，已勾项所附Git坐标可cat-file读取。阻塞/保留：保留未归档；未完成：T-11。下一步：由组长或原任务owner落实上列未完成项，取得真实证据后再勾；本次不归档。

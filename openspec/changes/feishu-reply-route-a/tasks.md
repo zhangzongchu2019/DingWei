@@ -1,13 +1,13 @@
 ## 实施
-- [x] T-01 账本与迁移、SQLite 引用
-- [x] T-02 可信原身份与出站单次发送
-- [x] T-03 可信入站、M0 与跨库去重
-- [x] T-04 连接准入与撤权锁序
-- [x] T-05 清理、降级说明、FR1-001～010 正反测试
-- [x] T-06 完整门执行、撤修矩阵、提交交件（已知基线红项明列，非全绿验收）
+- [x] T-01 账本与迁移、SQLite 引用 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-02 可信原身份与出站单次发送 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-03 可信入站、M0 与跨库去重 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-04 连接准入与撤权锁序 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-05 清理、降级说明、FR1-001～010 正反测试 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
+- [x] T-06 完整门执行、撤修矩阵、提交交件（已知基线红项明列，非全绿验收） 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
 
 ## 待外部验收（不归档）
-- [x] T-07 qwen 独立复核；internal/version 旧钉值基线红项由组长裁定
+- [x] T-07 qwen 独立复核；internal/version 旧钉值基线红项由组长裁定 【r691b完成证据：docs/reviews/r66-closeout-20261126/TABLE.md @ bce1e1ee2eba1dfd9a003d5886ebab37a78f1956 】
 - [ ] T-08 获组长授权窗口后执行真实飞书 FR1-LIVE-01／02／03
 
 ## 交接记录
@@ -47,3 +47,8 @@
 ## S-R67-CLOSEOUT 交接
 
 2026-11-27 qwen38mvb4；发布SOURCE 147a1cfcde249bba2208d41a3f565f0ab95621ae、结项基 09952ed533324cf8ae290921dfb2151a3a465298。完成：本变更原已勾任务逐条核对并保持原完成层次（与r66清账逐条原文/状态比对零漂移），可取证据见 docs/reviews/r67-closeout-20261127/TABLE.md；本次A运维结项复核 138ced6f77997cd122cb4836915435352f4b51d9 通过（r67现网SafetyHold＋㊿-补195裁定五MANUAL_ACCEPT，非SWITCH_PASS，不构成本变更专项业务验收）。阻塞/未完成：T-08 FR1-LIVE-01/02/03真实灰度未执行，FR1仍默认关/operation0；由组长另排。 下一步：组长/业主/独立QA按原缺口另排，未获新增业务验收不改勾、不归档；不执行方案甲第4～7步。
+
+
+## r691b 结项交接（2026-12-01）
+
+coder56solzzc；发布基 acc84f98cf1f871acfc36e48196573d6d8ef9a0f。完成：逐项复核，已勾项所附Git坐标可cat-file读取。阻塞/保留：保留未归档；未完成：T-08。下一步：由组长或原任务owner落实上列未完成项，取得真实证据后再勾；本次不归档。

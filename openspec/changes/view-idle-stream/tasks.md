@@ -1,8 +1,8 @@
 # Tasks
 
-- [x] T-01 核r66源锚、Hub心跳/View转发/nginx仓库配置与renderer恢复链路。
-- [x] T-02 实现命名心跳与客户端活性核，保持after/去重/告警边界。
-- [x] T-03 双引擎实闲置、半开、生命周期/发送守卫与撤修；完整build-tests与m8整包。
+- [x] T-01 核r66源锚、Hub心跳/View转发/nginx仓库配置与renderer恢复链路。 【r691b完成证据：docs/reviews/view-idle-stream-20261126/REPORT.md @ 09952ed533324cf8ae290921dfb2151a3a465298 】
+- [x] T-02 实现命名心跳与客户端活性核，保持after/去重/告警边界。 【r691b完成证据：docs/reviews/view-idle-stream-20261126/REPORT.md @ 09952ed533324cf8ae290921dfb2151a3a465298 】
+- [x] T-03 双引擎实闲置、半开、生命周期/发送守卫与撤修；完整build-tests与m8整包。 【r691b完成证据：docs/reviews/view-idle-stream-20261126/REPORT.md @ 09952ed533324cf8ae290921dfb2151a3a465298 】
 - [ ] T-04 Git交件、独立复核与macOS现场确认；部署另授权。
 
 ## 交接记录
@@ -13,9 +13,9 @@
 
 2026-11-26 coder56solzzc：按组长补充，只追加原机macOS/Safari精确版本及与本机WebKit差异到报告/context；未改产品或测试，不新增实跑或现场PASS，T-04继续未勾。
 
-- [x] T-05 按prodops转交事实补H2前端/H1上游、状态轮询存活与双引擎墙钟/撤修；74套全量与helper门完成（测试源1a490d3ee9a400eb491d9bcdcab26cfc3a9c589f）。产品仍为6885原字节，现场Mac与nginx运行时不代验。
+- [x] T-05 按prodops转交事实补H2前端/H1上游、状态轮询存活与双引擎墙钟/撤修；74套全量与helper门完成（测试源1a490d3ee9a400eb491d9bcdcab26cfc3a9c589f）。产品仍为6885原字节，现场Mac与nginx运行时不代验。 【r691b完成证据：docs/reviews/view-idle-stream-20261126/REPORT.md @ 09952ed533324cf8ae290921dfb2151a3a465298 】
 
-- [x] T-06 r67只集成本件、版本独立同抬并完成官方构建/PG strict/双引擎全量墙钟门（源 147a1cfcde249bba2208d41a3f565f0ab95621ae；证据 docs/reviews/r67-integration-20261126）。
+- [x] T-06 r67只集成本件、版本独立同抬并完成官方构建/PG strict/双引擎全量墙钟门（源 147a1cfcde249bba2208d41a3f565f0ab95621ae；证据 docs/reviews/r67-integration-20261126）。 【r691b完成证据：docs/reviews/r67-integration-20261126/REPORT.md @ 09952ed533324cf8ae290921dfb2151a3a465298 】
 
 2026-11-26T15:20:13.506494+00:00 coder56solzzc：r67基bce1e1ee无冲突no-ff合a571e5c9，SOURCE 147a1cfcde249bba2208d41a3f565f0ab95621ae。View服务本体＋renderer必须先于或同窗Hub，回退反序；四组合实测已入报告。T-04的macOS现场仍未验，继续未勾、不归档；未部署、推main或升级席位。
 
@@ -23,3 +23,8 @@
 ## S-R67-CLOSEOUT 交接
 
 2026-11-27 qwen38mvb4；发布SOURCE 147a1cfcde249bba2208d41a3f565f0ab95621ae、结项基 09952ed533324cf8ae290921dfb2151a3a465298。完成：T-01/02/03/05/06原已勾保持；独立复核PASS（review/qwen38mvb4/view-idle-stream-review-20261126 @ 1d5c31611a071ea634500a1c06242e23c5b57172）、r67集成与现网切换完成（SafetyHold后组长裁定五MANUAL_ACCEPT，㊿-补195 @ 14f803377ac4fa9f91f53997a2bf0a39356868b4；A结项复核 138ced6f77997cd122cb4836915435352f4b51d9 PASS）。阻塞/未完成：T-04的macOS Safari原机现场确认（空闲后发信实时输出）未做，nginx运行时未现场核验；运维收口不替代业主现场业务验收。下一步：组长安排龙光星macOS现场实测，完成后勾T-04并于下一版结项归档；不执行方案甲第4～7步。
+
+
+## r691b 结项交接（2026-12-01）
+
+coder56solzzc；发布基 acc84f98cf1f871acfc36e48196573d6d8ef9a0f。完成：逐项复核，已勾项所附Git坐标可cat-file读取。阻塞/保留：保留未归档；未完成：T-04。下一步：由组长或原任务owner落实上列未完成项，取得真实证据后再勾；本次不归档。
