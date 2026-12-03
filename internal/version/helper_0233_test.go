@@ -145,6 +145,11 @@ func TestExternalHelperPathsAndLockRemainBounded(t *testing.T) {
 		"tests/test_claude_reader_frames.py",
 		// R70.1 DEF-R691B-001 independent PASS: review/togpt60/def-r691b-001-20261201 a7b4323e.
 		"tests/test_delivery_status.py",
+		// 依据 S-HELPER-PROGRESS-CLOSE 派单（组长 bfaeebe6），待独立复核。
+		// 授权 d90a8c36：仅此三路径；集成席在独立复核后补 PASS 坐标。
+		"sessionhelper/inbox_lifecycle.py",
+		"sessionhelper/inbox_progress.py",
+		"tests/test_inbox_progress.py",
 	} {
 		allowed["tools/sessionhelper/"+p] = true
 	}
