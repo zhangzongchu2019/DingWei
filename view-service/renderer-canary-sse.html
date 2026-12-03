@@ -1306,7 +1306,7 @@
       <section class="repo-tree-preview" id="repoTreePreview" aria-label="隔离文件预览" hidden>
         <div class="repo-tree-head"><span class="repo-tree-preview-title" id="repoTreePreviewTitle"></span><button class="icon-btn" id="repoTreePreviewClose" type="button" aria-label="关闭预览">×</button></div>
         <div class="repo-tree-preview-status" id="repoTreePreviewStatus" role="status"></div>
-        <iframe class="repo-tree-preview-frame" id="repoTreePreviewFrame" title="只读文件预览" sandbox="allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe>
+        <template id="repoTreePreviewFrameTemplate"><iframe class="repo-tree-preview-frame" id="repoTreePreviewFrame" title="只读文件预览" sandbox="allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe></template>
       </section>
     </aside>
     <!-- T-054:错误看板,右侧贴边;无错误时整体不显示 -->
@@ -8185,12 +8185,12 @@
     const byId=id=>document.getElementById(id),panel=byId('repoTreePanel'),toggle=byId('repoTreeToggle');
     if(!panel||!toggle)return;
     const state={epoch:0,repo:'',commit:'',branch:'',dir:'',nextCursor:'',loading:false,preview:null};
-    const IMAGE_MAX_PIXELS=16777216,PAGE_MAX_PIXELS=67108864,PAGE_MAX_BYTES=8388608,PAGE_MAX_IMAGES=50;
-    let previewSerial=0;
+    const IMAGE_MAX_PIXELS=16777216,PAGE_MAX_PIXELS=67108864,PAGE_MAX_BYTES=8388608,PAGE_MAX_IMAGES=50,IMAGE_PAGE_CONCURRENCY=2;
+    const previewImageQueue=[];let previewImageActive=0,previewSerial=0,previewAbort=null;
     const status=text=>{byId('repoTreeStatus').textContent=text;};
     const locationText=()=>{byId('repoTreeLocation').textContent=state.repo?(state.repo+'@'+state.branch+' /'+state.dir):'尚未加载';};
-    async function getJSON(path,params){
-      const query=new URLSearchParams(params||{}),raw=await fetch(path+(query.toString()?'?'+query.toString():''),{credentials:'same-origin',cache:'no-store',headers:{'Accept':'application/json'}});
+    async function getJSON(path,params,signal){
+      const query=new URLSearchParams(params||{}),raw=await fetch(path+(query.toString()?'?'+query.toString():''),{credentials:'same-origin',cache:'no-store',headers:{'Accept':'application/json'},signal});
       let body={};try{body=await raw.json();}catch(_){throw new Error('ERR_REPO_UNAVAILABLE');}
       if(!raw.ok)throw new Error(body.error||'ERR_REPO_UNAVAILABLE');return body;
     }
@@ -8230,10 +8230,15 @@
         }
         body=doc.body.innerHTML;
       }
-      frame.srcdoc='<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><style>body{font:14px/1.55 sans-serif;margin:14px;color:#222}pre{white-space:pre-wrap;overflow-wrap:anywhere}.md-img{max-width:100%;height:auto}.repo-preview-line{display:block}.repo-preview-lineno{display:inline-block;width:4em;color:#777;user-select:none}.repo-preview-image-placeholder{display:block;padding:8px;border:1px solid #aaa}.code-toolbar{display:none}</style></head><body>'+body+'</body></html>';
+      // Replace the opaque frame instead of racing a second srcdoc navigation
+      // against its initial about:blank load. The closed-set and sandbox are
+      // unchanged; closing still removes the currently mounted frame.
+      const nextFrame=byId('repoTreePreviewFrameTemplate').content.firstElementChild.cloneNode(true);
+      nextFrame.srcdoc='<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><style>body{font:14px/1.55 sans-serif;margin:14px;color:#222}pre{white-space:pre-wrap;overflow-wrap:anywhere}.md-img{max-width:100%;height:auto}.repo-preview-line{display:block}.repo-preview-lineno{display:inline-block;width:4em;color:#777;user-select:none}.repo-preview-image-placeholder{display:block;padding:8px;border:1px solid #aaa}.code-toolbar{display:none}</style></head><body>'+body+'</body></html>';
+      frame.replaceWith(nextFrame);
     }
     async function fetchPreviewImage(pc,id){
-      const meta=pc.images.get(id);if(!meta||state.preview!==pc)return null;
+      const meta=pc.images.get(id);if(!meta||state.preview!==pc||pc.controller.signal.aborted)return null;
       if(pc.requested.has(id))return pc.results.get(id)||null;
       if(pc.requested.size>=PAGE_MAX_IMAGES){const result={error:'整页图片超过 50 张预算'};pc.results.set(id,result);return result;}
       pc.requested.add(id);
@@ -8249,22 +8254,31 @@
         if(pc.budget.bytes+body.size>PAGE_MAX_BYTES)throw new Error('整页图片超过 8 MiB 预算');
         if(typeof body.data_url!=='string'||!/^data:image\/(png|jpeg|gif|webp);base64,/.test(body.data_url))throw new Error('ERR_IMAGE_MIME');
         pc.budget.activePixels+=body.pixels;pc.budget.bytes+=body.size;pc.results.set(id,{dataUrl:body.data_url,animated:false});return pc.results.get(id);
-      }catch(err){const result={error:err&&err.message?err.message:'ERR_IMAGE_UNAVAILABLE'};pc.results.set(id,result);return result;
+      }catch(err){if(state.preview!==pc||pc.controller.signal.aborted)return null;const result={error:err&&err.message?err.message:'ERR_IMAGE_UNAVAILABLE'};pc.results.set(id,result);return result;
       }finally{if(reserved)pc.budget.activePixels=Math.max(0,pc.budget.activePixels-IMAGE_MAX_PIXELS);}
     }
-    async function loadPreviewImages(pc){
-      const ids=[...pc.images.keys()];let next=0;
-      async function worker(){while(next<ids.length){const id=ids[next++];await fetchPreviewImage(pc,id);if(state.preview!==pc)return;}}
-      await Promise.all([worker(),worker()]);if(state.preview===pc){renderPreview(pc);byId('repoTreePreviewStatus').textContent='预览已隔离渲染 · '+pc.data.sha256.slice(0,12);}
+    function pumpPreviewImages(){
+      while(previewImageActive<IMAGE_PAGE_CONCURRENCY&&previewImageQueue.length){
+        const job=previewImageQueue.shift();
+        // Closing detaches the instance and cancels every queued start. An
+        // already running page-owned request settles before releasing its
+        // global slot; a slow server therefore cannot be overrun by reopen.
+        if(job.pc.controller.signal.aborted||state.preview!==job.pc){job.resolve(null);continue;}
+        previewImageActive++;job.run().then(job.resolve,job.resolve).finally(()=>{previewImageActive--;pumpPreviewImages();});
+      }
     }
-    function closePreview(){previewSerial++;const old=state.preview;state.preview=null;if(old){old.budget.activePixels=0;old.budget.bytes=0;old.results.clear();old.requested.clear();}byId('repoTreePreview').hidden=true;byId('repoTreePreviewFrame').srcdoc='';byId('repoTreePreviewTitle').textContent='';}
+    function schedulePreviewImage(pc,run){return new Promise(resolve=>{previewImageQueue.push({pc,run,resolve});pumpPreviewImages();});}
+    async function loadPreviewImages(pc){
+      await Promise.all([...pc.images.keys()].map(id=>schedulePreviewImage(pc,()=>fetchPreviewImage(pc,id))));if(state.preview===pc){renderPreview(pc);byId('repoTreePreviewStatus').textContent='预览已隔离渲染 · '+pc.data.sha256.slice(0,12);}
+    }
+    function closePreview(){previewSerial++;const old=state.preview;state.preview=null;if(previewAbort){previewAbort.abort();previewAbort=null;}if(old){old.controller.abort();old.budget.activePixels=0;old.budget.bytes=0;old.results.clear();old.requested.clear();for(let i=previewImageQueue.length-1;i>=0;i--){if(previewImageQueue[i].pc===old){previewImageQueue.splice(i,1)[0].resolve(null);}}}byId('repoTreePreview').hidden=true;byId('repoTreePreviewFrame')?.remove();byId('repoTreePreviewTitle').textContent='';}
     async function openFile(name){
       if(!validChildName(name)||!state.repo||!state.commit)return;const filePath=state.dir?state.dir+'/'+name:name,repo=state.repo,commit=state.commit;
-      closePreview();const serialAfterClose=previewSerial;byId('repoTreePreview').hidden=false;byId('repoTreePreviewTitle').textContent=filePath;byId('repoTreePreviewStatus').textContent='读取授权原文…';
+      closePreview();const serialAfterClose=previewSerial,controller=new AbortController();previewAbort=controller;byId('repoTreePreview').hidden=false;byId('repoTreePreview').append(byId('repoTreePreviewFrameTemplate').content.firstElementChild.cloneNode(true));byId('repoTreePreviewTitle').textContent=filePath;byId('repoTreePreviewStatus').textContent='读取授权原文…';
       try{
-        const body=await getJSON('/api/console/repo-preview',{repo,commit,path:filePath});if(serialAfterClose!==previewSerial||repo!==state.repo||commit!==state.commit)return;
+        const body=await getJSON('/api/console/repo-preview',{repo,commit,path:filePath},controller.signal);if(serialAfterClose!==previewSerial||repo!==state.repo||commit!==state.commit)return;
         if(body.repo!==repo||body.commit!==commit||body.path!==filePath||!['markdown','code','binary','large'].includes(body.kind))throw new Error('ERR_REPO_INVALID');
-        const pc={repo,commit,path:filePath,data:body,images:new Map(),snippets:new Map(),results:new Map(),requested:new Set(),budget:{activePixels:0,bytes:0}};
+        const pc={repo,commit,path:filePath,data:body,images:new Map(),snippets:new Map(),results:new Map(),requested:new Set(),controller,budget:{activePixels:0,bytes:0}};
         for(const meta of Array.isArray(body.images)?body.images:[]){if(meta&&/^[a-f0-9]{64}$/.test(meta.id)&&typeof meta.source==='string'&&typeof meta.path==='string'&&!pc.images.has(meta.id))pc.images.set(meta.id,{id:meta.id,source:meta.source,path:meta.path,alt:typeof meta.alt==='string'?meta.alt:''});}
         for(const snippet of Array.isArray(body.snippets)?body.snippets:[]){if(snippet&&/^[a-f0-9]{64}$/.test(snippet.id)&&typeof snippet.text==='string'&&typeof snippet.hash==='string')pc.snippets.set(snippet.id,{id:snippet.id,text:snippet.text,hash:snippet.hash});}
         state.preview=pc;renderPreview(pc);byId('repoTreePreviewStatus').textContent=pc.images.size?'按预算读取授权图片…':'预览已隔离渲染';loadPreviewImages(pc);

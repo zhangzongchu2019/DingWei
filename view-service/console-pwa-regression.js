@@ -75,7 +75,7 @@ function check(cond,msg){assertionCount++;if(!cond)throw Error(msg)}
   const base=`http://localhost:${server.address().port}`;
   let browser;
   try {
-    browser=await engine.launch({headless:true,...(process.env.PW_CHANNEL?{channel:process.env.PW_CHANNEL}:{})});
+    browser=await engine.launch({headless:true,...(process.env.PW_CHANNEL?{channel:process.env.PW_CHANNEL}:{}),...(engine===webkit&&process.env.PW_WEBKIT_EXECUTABLE?{executablePath:process.env.PW_WEBKIT_EXECUTABLE}:{})});
     const context=await browser.newContext({viewport:{width:393,height:852},deviceScaleFactor:3});
     const page=await context.newPage();
     page.on('console',m=>{if(m.type()==='error')console.error('PAGE_CONSOLE',m.text())});

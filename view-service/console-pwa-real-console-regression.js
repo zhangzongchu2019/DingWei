@@ -32,7 +32,7 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://local
  return send(404,'not found','text/plain');});
 server.on('connection',s=>{sockets.add(s);s.on('close',()=>sockets.delete(s))});
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://localhost:'+server.address().port;let browser,environmentUnavailable=false;
- try{browser=await (mode==='webkit'?webkit:chromium).launch({headless:true});const ctx=await browser.newContext({viewport:{width:393,height:852},deviceScaleFactor:3});await ctx.addCookies([{name:'review_user',value:'A',url:base,httpOnly:true}]);const p=await ctx.newPage();await p.goto(base+'/console/');await p.evaluate(()=>navigator.serviceWorker.ready);await p.reload();await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ try{browser=await (mode==='webkit'?webkit:chromium).launch({headless:true,...(mode==='webkit'&&process.env.PW_WEBKIT_EXECUTABLE?{executablePath:process.env.PW_WEBKIT_EXECUTABLE}:{})});const ctx=await browser.newContext({viewport:{width:393,height:852},deviceScaleFactor:3});await ctx.addCookies([{name:'review_user',value:'A',url:base,httpOnly:true}]);const p=await ctx.newPage();await p.goto(base+'/console/');await p.evaluate(()=>navigator.serviceWorker.ready);await p.reload();await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
  check(await p.evaluate(()=>devicePixelRatio)===3,'DPR3 after viewport meta');
  await p.evaluate(()=>fetch('/api/review-private',{headers:{Authorization:'Bearer SYNTHETIC_A'}}));
  const audit=()=>p.evaluate(async()=>{const a=[];for(const n of await caches.keys()){for(const req of await(await caches.open(n)).keys())a.push({cache:n,url:req.url,text:await(await(await caches.open(n)).match(req)).text()})}return a});

@@ -51,10 +51,13 @@ func InspectImage(raw []byte) (ImageInfo, error) {
 		return ImageInfo{}, ErrInvalid
 	}
 	var mime string
+	animated := false
 	switch format {
 	case "png":
 		mime = "image/png"
-		if err := inspectPNG(raw); err != nil {
+		var err error
+		animated, err = inspectPNG(raw)
+		if err != nil {
 			return ImageInfo{}, err
 		}
 	case "jpeg":
@@ -64,7 +67,7 @@ func InspectImage(raw []byte) (ImageInfo, error) {
 		}
 	case "gif":
 		mime = "image/gif"
-		animated, err := inspectGIF(raw)
+		animated, err := inspectGIF(raw, cfg.Width, cfg.Height)
 		if err != nil {
 			return ImageInfo{}, err
 		}
@@ -72,7 +75,7 @@ func InspectImage(raw []byte) (ImageInfo, error) {
 	default:
 		return ImageInfo{}, ErrInvalid
 	}
-	return imageDimensions(mime, cfg.Width, cfg.Height, false)
+	return imageDimensions(mime, cfg.Width, cfg.Height, animated)
 }
 
 func inspectJPEG(raw []byte, width, height int) error {
@@ -132,40 +135,44 @@ func inspectJPEG(raw []byte, width, height int) error {
 	return ErrInvalid
 }
 
-func inspectPNG(raw []byte) error {
+func inspectPNG(raw []byte) (bool, error) {
 	if len(raw) < 45 || !bytes.Equal(raw[:8], []byte{137, 80, 78, 71, 13, 10, 26, 10}) || binary.BigEndian.Uint32(raw[8:12]) != 13 || string(raw[12:16]) != "IHDR" {
-		return ErrInvalid
+		return false, ErrInvalid
 	}
 	offset := 8
 	seenIHDR, seenIEND := false, false
+	animated := false
 	for offset < len(raw) {
 		if len(raw)-offset < 12 {
-			return ErrInvalid
+			return false, ErrInvalid
 		}
 		length := int(binary.BigEndian.Uint32(raw[offset : offset+4]))
 		if length < 0 || length > len(raw)-offset-12 {
-			return ErrInvalid
+			return false, ErrInvalid
 		}
 		kind := string(raw[offset+4 : offset+8])
 		if kind == "IHDR" {
 			if seenIHDR || offset != 8 || length != 13 {
-				return ErrInvalid
+				return false, ErrInvalid
 			}
 			seenIHDR = true
+		}
+		if kind == "acTL" {
+			animated = true
 		}
 		offset += 12 + length
 		if kind == "IEND" {
 			if length != 0 || offset != len(raw) {
-				return ErrInvalid
+				return false, ErrInvalid
 			}
 			seenIEND = true
 			break
 		}
 	}
 	if !seenIHDR || !seenIEND {
-		return ErrInvalid
+		return false, ErrInvalid
 	}
-	return nil
+	return animated, nil
 }
 
 func gifSubBlocks(raw []byte, offset int) (int, error) {
@@ -185,7 +192,7 @@ func gifSubBlocks(raw []byte, offset int) (int, error) {
 	}
 }
 
-func inspectGIF(raw []byte) (bool, error) {
+func inspectGIF(raw []byte, canvasWidth, canvasHeight int) (bool, error) {
 	if len(raw) < 14 || !bytes.HasPrefix(raw, []byte("GIF87a")) && !bytes.HasPrefix(raw, []byte("GIF89a")) {
 		return false, ErrInvalid
 	}
@@ -204,6 +211,13 @@ func inspectGIF(raw []byte) (bool, error) {
 			images++
 			if len(raw)-offset < 10 {
 				return false, ErrInvalid
+			}
+			left := int(binary.LittleEndian.Uint16(raw[offset+1 : offset+3]))
+			top := int(binary.LittleEndian.Uint16(raw[offset+3 : offset+5]))
+			width := int(binary.LittleEndian.Uint16(raw[offset+5 : offset+7]))
+			height := int(binary.LittleEndian.Uint16(raw[offset+7 : offset+9]))
+			if width <= 0 || height <= 0 || width > ImageMaxDimension || height > ImageMaxDimension || int64(width)*int64(height) > ImageMaxPixels || left+width > canvasWidth || top+height > canvasHeight {
+				return false, ErrLimit
 			}
 			local := raw[offset+9]
 			offset += 10
