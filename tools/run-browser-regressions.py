@@ -147,6 +147,7 @@ SUITE_ARGS = {
 # its fixtures/mock contract. Runner-generated MOCK_BASE/CERT/KEY values are not
 # overrides, but a caller-supplied value is still reported rather than hidden.
 OVERRIDE_ENV_NAMES = (
+    "P2A_CONSOLE_SOURCE_ROOT",  # r71: source override used by receiver backlog suites
     "PW_WEBKIT_EXECUTABLE",  # optional reviewed local WebKit wrapper; logged in receipt
 
     # history_provenance invokes the actual Go Hub with explicit offline caches.
