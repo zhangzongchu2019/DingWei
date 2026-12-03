@@ -386,6 +386,7 @@ const consolePageHTML = `<!doctype html><meta charset=utf-8><meta name=viewport 
 <style>
 :root{--row-alt:#e9eef5}body{margin:0;display:grid;grid-template-columns:240px 1fr;height:100vh;font:14px sans-serif}
 [hidden]{display:none!important}
+#receiverBacklogPanel{padding:6px 12px;background:#eef4fb;color:#234;font-size:13px;overflow-wrap:anywhere}#receiverBacklogPanel[data-level=notice]{background:#fff4d3}#receiverBacklogPanel[data-level=alert]{background:#ffe1df;color:#91241d}
 nav{overflow:auto;border-right:1px solid #ddd;padding:10px;display:flex;flex-direction:column}nav>*{flex:none}
 /* 退出贴左栏底:列表短时 margin-top:auto 把它推到底,列表长时 sticky 让它不随列表滚走;它在流里排在列表之后,滚到底也不会盖住最后一项 */
 #navFoot{margin-top:auto;position:sticky;bottom:0;background:#fff;border-top:1px solid #ddd;padding:8px 0 2px}
@@ -506,7 +507,7 @@ html[data-theme="dark"] #tabs .tab.on::before{background:#242a31;border-color:#6
 </style>
 <div id=navMask hidden></div>
 <nav aria-label="主菜单"><button id=navClose type=button aria-label="关闭菜单">关闭 ×</button><section id=platform><div style="display:flex;align-items:center;justify-content:space-between"><h3 style="margin:4px 0 8px">Work platform</h3><span><button id=bindFeishuBtn type=button>绑定飞书</button><span id=feishuBoundNote hidden style="font-size:12px;color:#666">飞书已绑定</span></span></div><section id=bindFeishuForm hidden style="border:1px solid #ccd;border-radius:6px;padding:6px 8px;margin:6px 0"><label>为确认是你本人，请输入当前口令 <input id=bindFeishuPw type=password autocomplete=current-password></label> <button id=bindFeishuGo type=button>获取绑定码</button></section><section id=bindFeishuBox hidden style="border:1px solid #ccd;border-radius:6px;padding:6px 8px;margin:6px 0"><div>在飞书里向机器人发送：<code id=bindFeishuCmd></code> <button id=bindFeishuCopy type=button>复制</button><span id=bindFeishuCopyFb class=group-feedback></span></div><div id=bindFeishuExpiry style="font-size:12px;color:#666"></div><button id=bindFeishuDone type=button>完成,关闭</button></section><div id=bindFeishuStatus class=group-feedback role=status></div><div id=platform-status role=status></div><button id=retryPlatform type=button hidden>重试</button><div id=platform-items></div><div id=platform-actions></div></section><div id=agents-row style="display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px"><h3 id=agents style="margin:0">Agents</h3><span><button id=agentNavMode type=button title="切换编组树/纯 Agent 列表">列表</button><button id=themeBtn type=button title="切换黑夜/白天（整个控制台）" aria-label="切换黑夜或白天主题">◐</button></span></div><div id=agents-status role=status></div><button id=retryAgents type=button hidden>重试</button><div id=agents-stale role=status hidden></div><div id=a></div><section id=tempGroups data-enabled="{{FEATURE_TEMP_GROUPS}}" hidden><h3>与我相关的临时编组</h3><div id=tempGroupsList></div></section><div id=navFoot><button id=logoutBtn type=button>退出</button></div></nav>
-<main><div class=console-toprow><button id=navToggle type=button aria-label="打开菜单" aria-expanded=false>☰ 菜单</button><div id=tabs></div></div><div id=panes><div id=hint>左栏选一个 Agent</div></div></main>
+<main><div class=console-toprow><button id=navToggle type=button aria-label="打开菜单" aria-expanded=false>☰ 菜单</button><div id=tabs></div></div><div id=receiverBacklogPanel hidden role=status></div><div id=panes><div id=hint>左栏选一个 Agent</div></div></main>
 <div id=app-version data-version="{{CONSOLE_VERSION}}" data-commit="{{CONSOLE_COMMIT}}">{{CONSOLE_VERSION_TEXT}}</div>
 <script>
 // S-R62-MOBILE：窄屏抽屉开合（按钮开、遮罩／ESC／选中菜单项关）。PC 上按钮隐藏，此段惰性。
@@ -697,6 +698,47 @@ document.addEventListener('visibilitychange',function(){var due=!document.hidden
 window.addEventListener('pagehide',function(){tabs.forEach(function(e){clearTimeout(e.startupTimer);});notifyViewRefresh('invalidate',false);});
 window.addEventListener('pageshow',function(ev){if(ev.persisted)tabs.forEach(function(e,key){if(e.startupNotice&&!e.startupReady&&!e.startupFailed)armViewStartup(key,e);});});
 var consoleMentionSession='',consoleExternalMentionPending=null;
+var receiverBacklogRequest=0,receiverBacklogAbort=null,receiverBacklogTimer=0;
+function clearReceiverBacklog(){receiverBacklogRequest++;if(receiverBacklogAbort)receiverBacklogAbort.abort();clearTimeout(receiverBacklogTimer);var p=document.getElementById('receiverBacklogPanel');if(p){p.hidden=true;p.textContent='';}}
+function renderReceiverBacklog(){
+ var p=document.getElementById('receiverBacklogPanel'),e=tabs.get(dwViewRefreshActive);if(!p)return;
+ clearTimeout(receiverBacklogTimer);
+ if(!e||String(dwViewRefreshActive).startsWith('__')||!e.receiverBacklog){p.hidden=true;return;}
+ var data=e.receiverBacklog,b=data.value,now=performance.now(),expired=now>=data.expires,reportExpired=now>=data.httpExpires,stale=b.stale||expired;
+ function n(v){return Number.isSafeInteger(v)&&v>=0?String(v):'未知';}
+ var busy=stale?'接收方状态未知（未报告或已过期）':b.receiver_long_turn===true?'长回合中':b.receiver_busy===true?'正忙':b.receiver_busy===false?'空闲':'忙态未知';
+ var level=reportExpired?'unknown':data.level;if(!['normal','notice','alert','unknown'].includes(level))level='unknown';
+ p.dataset.level=level;p.hidden=false;
+ p.textContent=(level==='alert'?'积压告警：':level==='notice'?'排队提示：':'')+'Hub排队 '+(reportExpired?'未知':n(b.hub_queued))+' 条；本地待注入 '+(stale?'未知':n(b.receiver_local_pending))+' 条；'+busy+'；已知最老等待 '+n(b.oldest_pending_age_seconds)+' 秒'+(reportExpired?'（读取已过期）':'');
+ var next=Math.min(stale?Infinity:data.expires,reportExpired?Infinity:data.httpExpires);if(Number.isFinite(next))receiverBacklogTimer=setTimeout(renderReceiverBacklog,Math.max(1,next-performance.now()));
+}
+async function refreshReceiverBacklog(){
+ var session=dwViewRefreshActive,e=tabs.get(session);if(!e||String(session).startsWith('__')){clearReceiverBacklog();return;}
+ var agent=agentListSnapshot.find(function(a){return a.full_name===session;});
+ if(!agent||!agent.agent_id){e.receiverBacklog=null;renderReceiverBacklog();return;}
+ var expected=agent.agent_id,seq=++receiverBacklogRequest,began=performance.now(),httpStatus=0;
+ if(receiverBacklogAbort)receiverBacklogAbort.abort();var controller=new AbortController();receiverBacklogAbort=controller;
+ var timer=setTimeout(function(){controller.abort()},3000);
+ try{
+  var r=await fetch('/api/console/agents/'+encodeURIComponent(session)+'/delivery-backlog',{cache:'no-store',signal:controller.signal});
+  httpStatus=r.status;if(!r.ok)throw new Error('backlog unavailable');var x=await r.json();
+  if(seq!==receiverBacklogRequest||tabs.get(session)!==e)return;
+  var current=agentListSnapshot.find(function(a){return a.full_name===session;});
+  if(!current||current.agent_id!==expected||x.agent_id!==expected)throw new Error('backlog subject changed');
+  var b=x.receiver_backlog,keys=['hub_queued','receiver_local_pending','receiver_busy','receiver_long_turn','oldest_pending_age_seconds','as_of','stale'];
+  if(!b||Object.keys(b).length!==7||!keys.every(function(k){return Object.prototype.hasOwnProperty.call(b,k)})||typeof b.stale!=='boolean')throw new Error('invalid backlog');
+  ['hub_queued','receiver_local_pending','oldest_pending_age_seconds'].forEach(function(k){if(b[k]!==null&&(!Number.isSafeInteger(b[k])||b[k]<0))throw new Error('invalid count')});
+  ['receiver_busy','receiver_long_turn'].forEach(function(k){if(b[k]!==null&&typeof b[k]!=='boolean')throw new Error('invalid state')});
+  if(b.as_of!==null&&(typeof b.as_of!=='string'||!Number.isFinite(Date.parse(b.as_of))))throw new Error('invalid sample time');
+  if(!b.stale&&(b.hub_queued===null||b.receiver_local_pending===null||b.as_of===null))throw new Error('incomplete sample');
+  var budget=x.receiver_backlog_valid_for_ms;if(!Number.isFinite(budget)||budget<0||budget>15000)budget=0;
+  e.receiverBacklog={value:b,level:x.receiver_backlog_level,expires:began+budget,httpExpires:began+15000};renderReceiverBacklog();
+ }catch(err){if(seq===receiverBacklogRequest&&tabs.get(session)===e){e.receiverBacklog=[401,403,404].includes(httpStatus)?null:{value:{hub_queued:null,receiver_local_pending:null,receiver_busy:null,receiver_long_turn:null,oldest_pending_age_seconds:null,as_of:null,stale:true},level:'unknown',expires:0,httpExpires:began+15000};renderReceiverBacklog();}}
+ finally{clearTimeout(timer);}
+}
+window.addEventListener('pagehide',function(){clearReceiverBacklog();tabs.forEach(function(e){e.receiverBacklog=null;});});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){renderReceiverBacklog();refreshReceiverBacklog();}});
+window.addEventListener('pageshow',function(){refreshReceiverBacklog();});
 function activate(session){
   var mentionEntry=tabs.get(session);if(mentionEntry&&mentionEntry.pane.tagName==='IFRAME'&&mentionEntry.pane.dataset.viewRefreshInstance&&!session.startsWith('__'))consoleMentionSession=session;
   dwTaskBoardActive=session;
@@ -707,6 +749,7 @@ function activate(session){
     if(v.offlineReason)v.offlineReason.style.display=(k===session&&!v.offlineReason.hidden)?'flex':'none';
   });
   dwViewRefreshActive=session;notifyViewRefresh('visibility',false);
+  renderReceiverBacklog();refreshReceiverBacklog();
   var h=document.getElementById('hint'); if(h) h.style.display='none';
   dwTaskBoardNotify();
 }
@@ -726,7 +769,7 @@ function closeTab(session){
   tabs.delete(session);
   var last=Array.from(tabs.keys()).pop();
   if(last) cleanup('activate remaining tab',function(){activate(last);});
-  else { var h=document.getElementById('hint'); if(h) h.style.display='block'; }
+  else { clearReceiverBacklog();var h=document.getElementById('hint'); if(h) h.style.display='block'; }
 }
 // Startup completion uses the existing source/origin/instance checked ready message.
 const VIEW_STARTUP_TIMEOUT_MS = 30000;
@@ -916,6 +959,7 @@ async function refreshAgents(){
     agentsLastOkSeq=seq;agentsLastSuccessAt=Date.now();agentsStale=false;
     agentListSnapshot=agents;renderAgentNav();if(groupMode)renderGroups();
     applyAgentSnapshot(agents);
+    refreshReceiverBacklog();
     refreshSubAgentTrees();
     status.textContent=agents.length?'':'没有自己的 Agent';retry.hidden=true;
   }catch(err){

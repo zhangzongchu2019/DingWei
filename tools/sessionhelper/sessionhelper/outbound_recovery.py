@@ -91,7 +91,28 @@ class OutboundRecovery:
                 return await asyncio.to_thread(self.queue.status,request_id,actor_id=cap['sender_id'] if cap else None,sender_address=self.external_source())
             except (QueueCommitUnknown,QueueRejected,sqlite3.Error,OSError):
                 return {'phase':'unknown','accepted_by':'unknown','outcome':'unknown','request_id':request_id,'status_ref':request_id,'reason':'local_queue_unavailable','retryable':False}
-        send.submit_request, send.status = submit, status
+        raw_submit, raw_status = submit, status
+        async def submit_observed(to, body, meta, request_id):
+            result = await raw_submit(to, body, meta, request_id)
+            if getattr(self.broker,'receiver_backlog_v1',False) and result.get('outcome')=='accepted':
+                from .outbound_receipt import unknown_receiver_backlog
+                result.setdefault('receiver_backlog',unknown_receiver_backlog())
+            return result
+        async def status_observed(request_id):
+            result = await raw_status(request_id)
+            if not getattr(self.broker,'receiver_backlog_v1',False) or result.get('phase')!='hub_durable_queued':
+                return result
+            from .outbound_receipt import checked_receiver_backlog, unknown_receiver_backlog
+            result['receiver_backlog']=unknown_receiver_backlog()
+            remote = await self.broker.query_status(self.broker.connection,result.get('delivery_id'),timeout=1)
+            if remote.get('ok'):
+                snapshot = checked_receiver_backlog(remote.get('receiver_backlog'))
+                if snapshot is not None:
+                    result['receiver_backlog']=snapshot
+                    if remote.get('receiver_backlog_level') in ('normal','notice','alert','unknown'):
+                        result['receiver_backlog_level']=remote['receiver_backlog_level']
+            return result
+        send.submit_request, send.status = submit_observed, status_observed
         return send
 
     def external_source(self):

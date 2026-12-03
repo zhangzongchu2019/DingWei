@@ -80,6 +80,43 @@ class DeliveryStatusTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(sub['request_id'],rid);self.assertEqual(sub['status_ref'],DID)
         self.assertEqual(len(self.frames),4)
 
+    async def test_backlog_negotiation_and_reconnect_keep_current_scope(self):
+        self.assertFalse(self.broker.receiver_backlog_v1,'DBL_OLD_CAP_NO_BACKLOG')
+        self.broker.prepare(self.ws)
+        self.broker.receive(self.ws, {'from':'workpulse#fixture','to':'seat#fixture',
+            'meta':{'type':'outbound_capabilities','version':1,'nonce':self.broker.cap_nonce,
+                    'durable_agent_queue':True,'receiver_backlog_v1':True}})
+        self.assertTrue(self.broker.receiver_backlog_v1,'DBL_CAP_OPTIN')
+        self.broker.abort(object())
+        self.assertTrue(self.broker.receiver_backlog_v1,'DBL_OLD_CLOSE_CANNOT_RESET_NEW_CAP')
+        def respond(ws,env):
+            self.assertTrue(env['meta']['receiver_backlog_v1'],'DBL_STATUS_OPTIN')
+            self.broker.receive(ws,self.status_response(env))
+        self.on_send=respond
+        self.assertTrue((await self.broker.query_status(self.ws,DID))['ok'])
+        self.broker.abort(self.ws)
+        self.assertFalse(self.broker.receiver_backlog_v1)
+
+    async def test_receipt_advisory_does_not_change_outcome(self):
+        from sessionhelper.outbound_receipt import unknown_receiver_backlog
+        expected=unknown_receiver_backlog()
+        def respond(ws,env):
+            if env['meta'].get('type')=='delivery_status_query_v1':
+                response=self.status_response(env)
+                response['meta']['result'].update(receiver_backlog=expected,receiver_backlog_level='unknown')
+            else:
+                response={'from':'workpulse#fixture','to':'seat#fixture','meta':{
+                    'type':'outbound_receipt','version':1,'nonce':env['meta']['outbound_receipt_nonce'],
+                    'source_message_id':env['id'],'delivery_id':DID,'state':'queued','durable':True,
+                    'receiver_backlog':expected,'receiver_backlog_level':'unknown'}}
+            self.broker.receive(ws,response)
+        self.on_send=respond
+        helper=SessionHelper.__new__(SessionHelper);helper.outbound_receipts=self.broker
+        helper.book=SimpleNamespace(key_id='fixture',self_addr='seat#fixture')
+        result=await helper._make_send_handler(self.ws)('peer','synthetic',{})
+        self.assertEqual(result['outcome'],'accepted','DBL_OUTCOME_UNCHANGED')
+        self.assertEqual(result['receiver_backlog'],expected,'DBL_RECEIPT_ADDITIVE')
+
     async def test_legacy_send_marks_unknown_once(self):
         self.broker.prepare(self.ws)
         helper=SessionHelper.__new__(SessionHelper);helper.outbound_receipts=self.broker;helper.book=SimpleNamespace(key_id='fixture',self_addr='seat#fixture')
@@ -119,5 +156,221 @@ class StatusToolTest(unittest.TestCase):
             for args in ({}, {'delivery_id':'bad'}, {'delivery_id':DID,'urgent':True}, {'delivery_id':DID,'agent':'other'}):
                 with self.assertRaises(ValueError):mcp_shim._delivery_status(args)
         self.assertNotIn('urgent',mcp_shim._SEND_TOOL_SCHEMA['properties'])
+
+
+
+class ReceiverBacklogTest(unittest.TestCase):
+    def test_counts_are_exact_seat_unadmitted_and_read_only(self):
+        import tempfile
+        from pathlib import Path
+        from sessionhelper.inbox import DeliveryInbox
+        with tempfile.TemporaryDirectory() as td:
+            inbox = DeliveryInbox(str(Path(td) / 'inbox.db'), session_name='seat')
+            for i, state in enumerate(('received','processing','admission_unknown','processing','processed','failed')):
+                did='dw-dlv_'+str(i)*32
+                inbox.accept(did, {'id':'m'+str(i),'from':'sender#test','body':'synthetic','meta':{}})
+                with inbox._connect() as db:
+                    db.execute("UPDATE delivery_inbox SET state=?,received_at=?,admitted_at=? WHERE delivery_id=?",
+                               (state,100+i,150 if i==3 else None,did))
+            other = DeliveryInbox(inbox.path, session_name='other')
+            other.accept('dw-dlv_'+'9'*32, {'body':'other seat','meta':{}})
+            with inbox._connect() as db:
+                before=[tuple(row) for row in db.execute('SELECT * FROM delivery_inbox ORDER BY session_name,delivery_id')]
+            self.assertEqual(inbox.backlog_counts(now=1000),(3,900),'DBL_LOCAL_SCOPE_AND_ADMISSION')
+            with inbox._connect() as db:
+                after=[tuple(row) for row in db.execute('SELECT * FROM delivery_inbox ORDER BY session_name,delivery_id')]
+            self.assertEqual(before,after,'DBL_LOCAL_READ_ONLY')
+            with self.assertRaises(ValueError):inbox.backlog_counts(now=10)
+
+    def test_telemetry_never_waits_for_business_mutex_or_creates_missing_db(self):
+        import tempfile
+        import threading
+        from pathlib import Path
+        from sessionhelper.inbox import DeliveryInbox
+        with tempfile.TemporaryDirectory() as td:
+            inbox=DeliveryInbox(str(Path(td)/'inbox.db'),session_name='seat')
+            done=threading.Event();errors=[]
+            def read():
+                try:inbox.backlog_counts()
+                except Exception as exc:errors.append(type(exc).__name__)
+                finally:done.set()
+            with inbox._lock:
+                thread=threading.Thread(target=read);thread.start();completed=done.wait(2)
+            thread.join(3)
+            self.assertTrue(completed,'DBL_TELEMETRY_NO_BUSINESS_LOCK')
+            self.assertEqual(errors,[])
+            Path(inbox.path).rename(Path(td)/'retained.db')
+            with self.assertRaises(Exception):inbox.backlog_counts()
+            self.assertFalse(Path(inbox.path).exists(),'DBL_TELEMETRY_MUST_NOT_CREATE_DB')
+
+    def test_legacy_saved_receipt_is_not_model_admission(self):
+        import tempfile
+        from pathlib import Path
+        from sessionhelper.inbox import DeliveryInbox
+        with tempfile.TemporaryDirectory() as td:
+            inbox=DeliveryInbox(str(Path(td)/'inbox.db'),session_name='seat')
+            inbox.accept(DID,{'id':'legacy-message','body':'synthetic','meta':{}})
+            inbox.progress.mark(DID,'adapter_queued')
+            inbox.claim_next();inbox.finish(DID)
+            self.assertEqual(inbox.backlog_counts()[0],1,'DBL_LEGACY_SAVED_NOT_ADMITTED')
+            inbox.progress.mark(DID,'model_admitted')
+            self.assertEqual(inbox.backlog_counts()[0],0,'DBL_LEGACY_REAL_ADMISSION')
+
+    def test_busy_long_turn_failures_and_ack_never_do_io(self):
+        from unittest.mock import Mock
+        app=SessionHelper.__new__(SessionHelper)
+        app.cfg=SimpleNamespace(mode='driver')
+        app.delivery_inbox=SimpleNamespace(backlog_counts=Mock(return_value=(2,45)))
+        activity=Mock(return_value=(True,('private-delivery','private-turn')))
+        app.adapter=SimpleNamespace(backlog_activity=activity)
+        app.book=SimpleNamespace(key_id='fixture',self_addr='seat#fixture')
+        with patch('sessionhelper.app.time.monotonic',return_value=100):s=app._sample_receiver_backlog()
+        self.assertTrue(s['available']);self.assertTrue(s['busy']);self.assertFalse(s['long_turn'])
+        with patch('sessionhelper.app.time.monotonic',return_value=1900):s=app._sample_receiver_backlog()
+        self.assertTrue(s['long_turn'],'DBL_LONG_TURN')
+        self.assertNotIn('private-',json.dumps(s),'DBL_NO_PRIVATE_IDS')
+        activity.return_value=(True,('new-delivery','new-turn'))
+        with patch('sessionhelper.app.time.monotonic',return_value=1901):s=app._sample_receiver_backlog()
+        self.assertFalse(s['long_turn'],'DBL_TURN_GENERATION_RESET')
+        app._receiver_backlog_cached=(s,100,None)
+        app.delivery_inbox.backlog_counts.reset_mock()
+        app.delivery_inbox.backlog_counts.side_effect=AssertionError('must not read on ACK path')
+        with patch('sessionhelper.app.time.monotonic',return_value=115):ack=app.delivery_ack(DID,'queued')
+        self.assertEqual(ack['meta']['receiver_backlog'],dict(s,age_ms=15000),'DBL_ACK_AGE_PIGGYBACK')
+        app.delivery_inbox.backlog_counts.assert_not_called()
+        failed=app._sample_receiver_backlog()
+        self.assertFalse(failed['available']);self.assertIsNone(failed['local_pending'],'DBL_FAILURE_NOT_ZERO')
+
+
+class ReceiverBacklogHeartbeatTest(unittest.IsolatedAsyncioTestCase):
+    def make_app(self):
+        from unittest.mock import Mock
+        app=SessionHelper.__new__(SessionHelper)
+        app.cfg=SimpleNamespace(mode='driver',key_id='fixture')
+        app.book=SimpleNamespace(self_addr='seat#fixture',key_id='fixture')
+        app.delivery_inbox=SimpleNamespace(backlog_counts=Mock(return_value=(1,2000)))
+        app.adapter=SimpleNamespace(backlog_activity=Mock(return_value=(False,None)))
+        return app
+
+    async def test_old_hub_has_no_unknown_control_or_snapshot(self):
+        app=self.make_app();frames=[]
+        class WS:
+            response=SimpleNamespace(headers={})
+            async def send(self,raw):frames.append(raw)
+        task=asyncio.create_task(app.receiver_backlog_loop(WS()))
+        await asyncio.sleep(0)
+        self.assertEqual(frames,[],'DBL_OLD_HUB_NO_NEW_KIND')
+        self.assertNotIn('receiver_backlog',app.delivery_ack(DID,'queued')['meta'])
+        app.delivery_inbox.backlog_counts.assert_not_called()
+        task.cancel()
+        with self.assertRaises(asyncio.CancelledError):await task
+
+    async def test_negotiated_heartbeat_carries_same_cached_snapshot(self):
+        app=self.make_app();frames=[];acks=[]
+        class WS:
+            response=SimpleNamespace(headers={'X-DW-Receiver-Backlog':'receiver-backlog/v1'})
+            async def send(self,raw):
+                frames.append(json.loads(raw));acks.append(app.delivery_ack(DID,'queued'))
+                raise asyncio.CancelledError()
+        with self.assertRaises(asyncio.CancelledError):await app.receiver_backlog_loop(WS())
+        self.assertEqual(len(frames),1)
+        self.assertEqual(frames[0]['meta']['type'],'receiver_backlog_v1')
+        self.assertEqual(frames[0]['body'],'')
+        self.assertTrue(frames[0]['meta']['no_mirror'])
+        ack_sample=acks[0]['meta']['receiver_backlog'];frame_sample=frames[0]['meta']['receiver_backlog']
+        self.assertGreaterEqual(ack_sample.pop('age_ms'),frame_sample.pop('age_ms'))
+        self.assertEqual(ack_sample,frame_sample,'DBL_SAME_SOURCE')
+        self.assertIsNone(app._receiver_backlog_cached)
+
+
+class ReceiverBacklogDurableStatusTest(unittest.IsolatedAsyncioTestCase):
+    async def test_local_acceptance_immediate_and_status_readonly_after_revoke(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import AsyncMock
+        from sessionhelper.outbound_recovery import OutboundRecovery
+        from sessionhelper.outbound_receipt import unknown_receiver_backlog
+        with tempfile.TemporaryDirectory(prefix='p2a-outbox-') as root:
+            broker=SimpleNamespace(recovery={'sender_id':'sender','targets':[]},
+                receiver_backlog_v1=True,resolver=None,connection=object(),external=None,
+                query_status=AsyncMock(return_value={'ok':True,'receiver_backlog':dict(
+                    unknown_receiver_backlog(),hub_queued=3),'receiver_backlog_level':'unknown'}))
+            recovery=OutboundRecovery(str(Path(root)/'out.db'),broker,lambda:'sender#owner')
+            recovery.queue.update_peer('sender',[{'agent_id':'target','full_name':'target.owner','aliases':['target']}])
+            handler=recovery.handler()
+            local=await handler.submit_request('target','synthetic',{},'caller')
+            self.assertEqual(local['outcome'],'accepted')
+            self.assertTrue(local['receiver_backlog']['stale'],'DBL_LOCAL_ACCEPTANCE_UNKNOWN')
+            broker.query_status.assert_not_awaited()
+            self.assertIsNotNone(recovery.queue.claim('writer','sender'))
+            self.assertTrue(recovery.queue.finish('caller','writer',phase='hub_durable_queued',delivery_id=DID))
+            status=await handler.status('caller')
+            self.assertEqual(status['outcome'],'accepted')
+            self.assertEqual(status['receiver_backlog']['hub_queued'],3,'DBL_DURABLE_STATUS_VIEW')
+            broker.query_status.return_value={'ok':False,'status':'denied'}
+            revoked=await handler.status('caller')
+            self.assertEqual(revoked['outcome'],'accepted','DBL_REVOKE_DOES_NOT_UNSEND')
+            self.assertEqual(revoked['receiver_backlog'],unknown_receiver_backlog(),'DBL_NO_CACHED_VIEW_AFTER_REVOKE')
+            self.assertEqual(recovery.queue.status('caller')['phase'],'hub_durable_queued','DBL_READ_DID_NOT_REQUEUE')
+            self.assertIsNone(recovery.queue.claim('another-writer','sender'),'DBL_STATUS_NEVER_REPLAYS')
+
+
+class ReceiverBacklogCLICompatibilityTest(unittest.TestCase):
+    def test_real_cli_rc_matrix_old_and_new_with_extra_fields(self):
+        import copy
+        import hashlib
+        import os
+        from pathlib import Path
+        import socket
+        import subprocess
+        import sys
+        import tempfile
+        import threading
+        root=Path(__file__).resolve().parents[3]
+        scripts={
+            'r691b':subprocess.check_output(['git','show','0a67d284ee73b186d727ba980c12c736cc2e7862:tools/sessionhelper/sessionhelper/send_dingwei.py'],cwd=root),
+            'r701':subprocess.check_output(['git','show','1d5941bc690182d7c54250833e665229f9614cb5:tools/sessionhelper/sessionhelper/send_dingwei.py'],cwd=root),
+            'candidate':(root/'tools/sessionhelper/sessionhelper/send_dingwei.py').read_bytes(),
+        }
+        backlog=dict(hub_queued=5,receiver_local_pending=7,receiver_busy=True,receiver_long_turn=False,
+                     oldest_pending_age_seconds=1900,as_of='2026-12-03T00:00:00Z',stale=False)
+        modes=[('accepted-local','accepted','local_queued','local_helper',0),
+               ('accepted-hub','accepted','hub_durable_queued','hub',0),
+               ('unknown','unknown','unknown','unknown',2),
+               ('definitive','definitive_failure','rejected','none',1)]
+        with tempfile.TemporaryDirectory(prefix='p2c.') as td:
+            path=Path(td);sockpath=str(path/'ipc.sock')
+            with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as listener:
+                listener.bind(sockpath);listener.listen(1);listener.settimeout(5)
+                for name,source in scripts.items():
+                    cli=path/(name+'.py');cli.write_bytes(source)
+                    for kind,outcome,phase,accepted_by,expected in modes:
+                        for extra in (False,True):
+                            with self.subTest(client=name,kind=kind,extra=extra):
+                                rid='compat-'+name+'-'+kind+'-'+str(extra)
+                                out=dict(request_id=rid,source_message_id='a'*32,outcome=outcome,phase=phase,accepted_by=accepted_by,
+                                         reason='compat_fixture',retryable=False)
+                                if accepted_by=='hub':out['delivery_id']=DID
+                                if extra:out.update(receiver_backlog=backlog,receiver_backlog_level='notice')
+                                errors=[];requests=[]
+                                def answer(result=copy.deepcopy(out)):
+                                    try:
+                                        conn,_=listener.accept()
+                                        with conn:
+                                            conn.settimeout(5);raw=b''
+                                            while b'\n' not in raw:raw+=conn.recv(4096)
+                                            requests.append(json.loads(raw.split(b'\n',1)[0]))
+                                            conn.sendall(json.dumps(dict(ok=True,request_id=rid,outcome=result)).encode()+b'\n')
+                                    except Exception as exc:errors.append(type(exc).__name__)
+                                th=threading.Thread(target=answer,daemon=True);th.start()
+                                env={'PATH':os.environ.get('PATH','/usr/bin:/bin'),'HOME':td,'TMPDIR':td,'SH_MCP_IPC_SOCK':sockpath}
+                                run=subprocess.run([sys.executable,str(cli),'--status',rid],env=env,cwd=td,text=True,capture_output=True,timeout=8)
+                                th.join(6)
+                                self.assertFalse(errors,'DBL_COMPAT_IPC_FIXTURE '+str(errors));self.assertFalse(th.is_alive())
+                                self.assertEqual(run.returncode,expected,'DBL_RC_COMPAT '+name+' '+kind+' '+run.stderr)
+                                response=json.loads(run.stdout.splitlines()[0]);self.assertEqual(response['outcome'],outcome)
+                                self.assertEqual(requests,[{'type':'mcp_send_status','request_id':rid}],'DBL_STATUS_NEVER_RESENDS')
+                                if extra:self.assertEqual(response['receiver_backlog'],backlog,'DBL_LEGACY_PRESERVES_ADDITIVE_OBJECT')
+                                print('DBL_COMPAT_ROW '+json.dumps(dict(client=name,source_sha256=hashlib.sha256(source).hexdigest(),kind=kind,extra=extra,rc=run.returncode)))
 
 if __name__=='__main__':unittest.main()

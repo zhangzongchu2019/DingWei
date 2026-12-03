@@ -60,6 +60,19 @@ func (h *Hub) writeOutboundReceipt(ctx context.Context, c *sessionClient, source
 	if deliveryID != "" {
 		meta["delivery_id"] = deliveryID
 	}
+	c.stateMu.Lock()
+	backlogRequested := c.receiverBacklogRequested
+	c.stateMu.Unlock()
+	if backlogRequested && state == "queued" && inboxDeliveryID.MatchString(deliveryID) {
+		meta["receiver_backlog"] = model.ReceiverBacklog{Stale: true}
+		bounded, cancel := context.WithTimeout(ctx, 50*time.Millisecond)
+		snapshot := h.deliveryStatusForSender(bounded, c, deliveryID, true)
+		cancel()
+		if snapshot["ok"] == true {
+			meta["receiver_backlog"] = snapshot["receiver_backlog"]
+			meta["receiver_backlog_level"] = snapshot["receiver_backlog_level"]
+		}
+	}
 	// Failed receipt write does not undo a committed queue item. The sender must
 	// retain an uncertain outcome and must not blindly resubmit the envelope.
 	if err := c.write(ctx, model.Envelope{ID: randomHex(16), From: sessionAddress(systemAddressName, c.keyID), To: sessionAddress(c.sessionName, c.keyID), TS: time.Now().Unix(), Meta: meta}); err != nil {
@@ -94,6 +107,12 @@ func (h *Hub) writeOutboundCapabilities(c *sessionClient, env model.Envelope) {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	metadata := map[string]any{"type": "outbound_capabilities", "version": 1, "nonce": nonce, "durable_agent_queue": h.Repo != nil, "system": true, "no_mirror": true}
+	if metaBool(env.Meta, "receiver_backlog_v1") {
+		c.stateMu.Lock()
+		c.receiverBacklogRequested = true
+		c.stateMu.Unlock()
+		metadata["receiver_backlog_v1"] = true
+	}
 	if _, ok := h.Repo.(outboundIntentRepository); ok && h.Identity != nil && c.metricsAgentID != "" {
 		// Protocol support is independent of a temporarily unavailable directory.
 		// Otherwise one failed identity read could masquerade as an old Hub and

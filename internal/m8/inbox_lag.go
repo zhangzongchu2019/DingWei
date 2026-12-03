@@ -87,7 +87,7 @@ func (h *Hub) handleInboxLagControl(ctx context.Context, c *sessionClient, env m
 		}
 		bounded, cancel := context.WithTimeout(ctx, 2*time.Second)
 		defer cancel()
-		result := h.deliveryStatusForSender(bounded, c, id)
+		result := h.deliveryStatusForSender(bounded, c, id, metaBool(env.Meta, "receiver_backlog_v1"))
 		_ = c.write(bounded, model.Envelope{ID: randomHex(16), From: sessionAddress(systemAddressName, c.keyID), To: sessionAddress(c.sessionName, c.keyID), TS: now.Unix(), Meta: map[string]any{"type": "delivery_status_result_v1", "nonce": nonce, "delivery_id": id, "result": result, "no_mirror": true, "system": true}})
 		return true
 	}
@@ -205,12 +205,17 @@ func (h *Hub) currentInboxLag(ctx context.Context, fullName, agentID string) map
 
 // Durable provenance proves ownership; current membership is rechecked on every
 // query (and on the immediate receipt path), including leader-only exclusions.
-func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id string) map[string]any {
+func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id string, withBacklog ...bool) map[string]any {
+	includeBacklog := len(withBacklog) > 0 && withBacklog[0]
 	denied := map[string]any{"ok": false, "status": "denied"}
 	if h.Repo == nil || h.Identity == nil || c == nil || !inboxDeliveryID.MatchString(id) {
 		return denied
 	}
-	if _, ok := h.metricsBinding(ctx, c); !ok {
+	if includeBacklog {
+		if !h.receiverBacklogBinding(ctx, c) {
+			return denied
+		}
+	} else if _, ok := h.metricsBinding(ctx, c); !ok {
 		return denied
 	}
 	delivery, err := h.Repo.GetSessionDelivery(ctx, id)
@@ -260,5 +265,19 @@ func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id 
 	// Sender receipts expose aggregate health, not the target's private epochs.
 	delete(aggregate, "connection_generation")
 	delete(aggregate, "sample_instance")
-	return map[string]any{"ok": true, "status": "ok", "delivery_id": id, "source_message_id": delivery.SourceMessageID, "phase": phase, "inbox_lag": aggregate}
+	if !includeBacklog {
+		return map[string]any{"ok": true, "status": "ok", "delivery_id": id, "source_message_id": delivery.SourceMessageID, "phase": phase, "inbox_lag": aggregate}
+	}
+	b := model.ReceiverBacklog{Stale: true}
+	// New telemetry requires immutable enqueue-time identities, not reuse of a
+	// historical sender/target name after a different Agent occupies it.
+	rootScope := false
+	if repo, ok := h.Repo.(subAgentRepository); ok {
+		route, err := repo.SessionDeliverySubRoute(ctx, id)
+		rootScope = err == nil && (route == nil || route.To == nil)
+	}
+	if rootScope && delivery.SourceAgentID == source.ID && delivery.TargetAgentID == target.ID {
+		b = h.receiverBacklogForTarget(ctx, delivery.KeyID, delivery.SessionName, target.ID)
+	}
+	return map[string]any{"ok": true, "status": "ok", "delivery_id": id, "source_message_id": delivery.SourceMessageID, "phase": phase, "inbox_lag": aggregate, "receiver_backlog": b, "receiver_backlog_level": backlogLevel(b)}
 }

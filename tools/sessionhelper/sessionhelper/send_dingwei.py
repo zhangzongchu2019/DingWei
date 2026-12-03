@@ -247,6 +247,18 @@ def checked_outcome(out, request_id):
     return {'phase':'unknown','accepted_by':'unknown','outcome':'unknown','request_id':request_id,'status_ref':request_id,'reason':'unconfirmed_legacy_receipt','retryable':False}
 
 
+def receiver_backlog_notice(out):
+    b=out.get('receiver_backlog')
+    if not isinstance(b,dict):return ''
+    def count(key):
+        n=b.get(key)
+        return str(n) if type(n) is int and 0<=n<=1000000000 else '未知'
+    state='接收方状态未知/过期' if b.get('stale') is not False else ('长回合中' if b.get('receiver_long_turn') is True else '正忙' if b.get('receiver_busy') is True else '空闲' if b.get('receiver_busy') is False else '忙态未知')
+    level=out.get('receiver_backlog_level')
+    prefix={'alert':'积压告警：','notice':'排队提示：'}.get(level,'') if isinstance(level,str) else ''
+    return prefix+'Hub排队 '+count('hub_queued')+' 条；本地待注入 '+('未知' if b.get('stale') is not False else count('receiver_local_pending'))+' 条；'+state+'；已知最老等待 '+count('oldest_pending_age_seconds')+' 秒'
+
+
 def main() -> None:
     args=sys.argv[1:];rid=None
     if '--request-id' in args:
@@ -275,6 +287,8 @@ def main() -> None:
         out={'phase':'rejected','accepted_by':'none','outcome':'definitive_failure','reason':('helper_unavailable' if isinstance(resp.get('error'),str) and resp['error'].startswith('unavailable:') else 'helper_rejected'),'request_id':expected,'retryable':False}
     out=checked_outcome(out,expected)
     print(json.dumps(out,ensure_ascii=False))
+    notice=receiver_backlog_notice(out)
+    if notice:print(notice,file=sys.stderr)
     if out['outcome']=='definitive_failure':print('发送失败：'+out.get('reason','rejected'),file=sys.stderr)
     if out['outcome']!='accepted':sys.exit(2 if out['outcome']=='unknown' else 1)
 

@@ -1,0 +1,24 @@
+# Delivery backlog delta
+
+## ADDED Requirements
+
+### Requirement: DBL-001 本席快照与加性附挂
+helper MUST 只报告本席未确认注入的持久待处理数、忙态/长回合与最老等待龄，附挂既有ACK/心跳；观测异常不得阻断ACK、改变受理或触发重放。旧Hub SHALL 保持原行为。
+
+#### Scenario: 未注入与已注入区分
+- **WHEN** 本席和另一席共用库且含待处理、未知、已注入和终态行
+- **THEN** 只计本席未注入行，异常样本为未知；原ACK和投递行为不改变
+
+### Requirement: DBL-002 受权合并与新鲜度
+Hub MUST 以真实连接/Agent绑定归属快照、拒绝旧连接和乱序重放，用自身权威队列合并七字段receiver_backlog；旧helper、缺失、过期或读取失败不得伪造新鲜零，不得泄露正文、私有代际或投递ID。
+
+#### Scenario: 重连与失效
+- **WHEN** 快照乱序、连接替换、过期或身份撤权后读取
+- **THEN** 旧快照不能刷新新连接或向无权发送方泄露，未知值明确为空且stale为true
+
+### Requirement: DBL-003 统一呈现与兼容
+send.py 与 Console SHALL 呈现同一合并对象，超30分钟提示、超4小时告警并可配置。仅观测，MUST 保持accepted/unknown/definitive_failure原rc与行为，不实施后续撤回或无限重试。
+
+#### Scenario: 混合版本与超阈
+- **WHEN** 新旧helper/send.py混用且排队年龄越阈或快照失效
+- **THEN** rc与原基线相同，唯一权威字段可复核，未知不显示零，告警不终止投递或自动重发
