@@ -1,0 +1,22 @@
+[driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=2f8b9141c4c744deb3ffe4733d1e4030)
+[delivery] done id=dw-business-1 source=fixture (turn=2f8b9141c4c744deb3ffe4733d1e4030)
+[delivery][RECOVERED] CLI transport replaced; prior unknown delivery is not replayed
+[driver-adapter] deliver id=dw-business-2 -> processing (accepted, draining events)
+[delivery] failed id=dw-business-2 source=pipe (result failed: success)
+F
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging_killfix.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/qwen-kbp1-guide/scratch/test_guide_staging_killfix.py", line 671, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    self.wait_for(lambda: len(driver._proc.stdin.frames) == 2)
+  File "/tmp/qwen-kbp1-guide/scratch/test_guide_staging_killfix.py", line 375, in wait_for
+    raise AssertionError(message)
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.398s
+
+FAILED (failures=1)

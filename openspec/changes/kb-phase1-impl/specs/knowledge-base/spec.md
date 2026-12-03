@@ -1,0 +1,115 @@
+# DingWei 企业研发知识库
+
+## Purpose
+
+本变更把 DingWei 知识库从隔离 PoC 与无类型元数据、无授权过滤的旧 FSGrep 面改为按裁定 ref 采集、先授权后检索且引用可锚定的正式企业内部只读能力，目的是让 PM 经 Console 与只读 HTTP 面可追溯地读取知识（Agent 工具分面 KB-005 另单交付）。涉及既有 datad KBProvider、Console 与审计，不影响席内 helper、外部 MCP 网关、向量检索、连接器开放接口、企业项目知识库和独立 D-10 文件服务小修。
+
+## ADDED Requirements
+
+### Requirement: KB-001 获准 ref、路径与完整重建
+
+系统 MUST 只索引 `main`、`preprod`、`review/opus50tc2k/rulings` 和 `tasks/v0.1-B` 的 `runbooks/`，其余 review 分支 MUST NOT 入索引。每条索引 MUST 绑定 ref 与完整 commit；观察到获准分支前进 MUST 重建该 ref 的完整新代，不得混合不同 commit。评审件只收 `REPORT.md`、`README.md`、`MANIFEST.json`，所有 `raw/` MUST 排除。
+
+#### Scenario: 四 ref 与其它 review 分支
+
+- **WHEN** 采集器遍历四个获准 ref 及另一 review 分支
+- **THEN** 只有获准路径进入索引，板件 ref 仅有 `runbooks/`，另一 review 分支没有任何条目
+
+#### Scenario: 分支前进与重建失败
+
+- **WHEN** 某获准 ref tip 变化且新代尚未完整校验，或重建中途失败
+- **THEN** 新代不得与旧代混合或提前可见，失败不得用空索引覆盖旧代，旧代以原 commit 和 `suspect` 状态呈现
+
+#### Scenario: 证据降档
+
+- **WHEN** 评审目录同时含三件降档文件、其它正文和任意深度 `raw/`
+- **THEN** 只有三件降档文件可通过路径准入，raw 与其它证据日志均不读取入索引
+
+### Requirement: KB-002 强类型 Meta 与两态生命周期
+
+`KBDoc.Meta` MUST 以强类型结构保存 `domain_level`、`owner_key`、`visibility`、`type`、`anchors[]`、版本时刻和 `state`，替换 `json.RawMessage`。缺字段、错枚举、空 owner 或未知锚类型 MUST fail-closed；一期状态 MUST 仅为 `active`／`suspect`。
+
+#### Scenario: 合法与缺失元数据
+
+- **WHEN** 条目分别带完整合法 Meta、缺 owner、错 visibility 或空 anchors
+- **THEN** 完整条目可入站，其余均拒绝且不得默认成 public 或 active
+
+#### Scenario: 旧代与内部锚漂移
+
+- **WHEN** 已入条目所属 ref 已前进，或后续校验发现内部锚不再一致
+- **THEN** 条目标为 suspect 并保留原 commit，不得冒称当前 active 或直接转入未实现的 archived 状态
+
+### Requirement: KB-003 Git 分块采集与三类锚
+
+采集器 MUST 在既有 KBProvider 面内以只读 Git 遍历、路径准入和有界分块生成条目，并打 `code`／`artifact`／`external` 三类锚；一期 MUST NOT 打 `deploy` 锚或引入独立知识库服务、外部检索依赖。symlink、gitlink、超限及不可解析坐标 MUST 安全拒绝。
+
+#### Scenario: 三类锚与稳定引用
+
+- **WHEN** 获准 Markdown 含同仓代码引用、证据清单坐标和外部链接
+- **THEN** 生成对应三类锚，内部锚固定完整 commit，chunk 引用含 ref、path 与块定位，外部链接不被抓取成一期正文
+
+#### Scenario: deploy 与不安全 Git 项
+
+- **WHEN** 输入请求生成 deploy 锚，或 tree 含 symlink、gitlink、超限文件
+- **THEN** 不生成 deploy 锚，不安全或超限项不得绕过边界进入可见索引，错误只带安全坐标
+
+### Requirement: KB-004 先过滤后检索与统一拒绝
+
+系统 MUST 按单企业部署的 enterprise 边界键、principal、visibility 先形成授权候选集再检索排序，不额外设计多企业、多租户控制面。搜索、fetch、分页对不存在或无权对象 MUST 统一返回 `NOT_FOUND_OR_HIDDEN`，不得以空集、计数、摘要、时序差异或旧缓存泄露存在性；cursor MUST 绑定主体、策略版本与索引代际。
+
+#### Scenario: 服务账号有权但用户无权
+
+- **WHEN** 后端服务身份可读取索引而当前 principal 无权读取某命中
+- **THEN** 该文档在检索前即被排除，响应为 NOT_FOUND_OR_HIDDEN，且不泄露其标题、路径、分数或过滤前数量
+
+#### Scenario: 撤权与 cursor 变更
+
+- **WHEN** 用户被撤权、策略版本变化，或 cursor 被用于另一 principal、企业、查询或 generation
+- **THEN** 后续分页与 fetch 均拒绝，旧 cursor 和缓存不得恢复访问
+
+### Requirement: KB-006 Console 只读检索页
+
+Console MUST 提供一个复用 R5 授权、只读渲染与错误映射的检索页，展示命中及 ref、完整 commit、path、锚、状态和索引时刻。一期 MUST NOT 提供编辑、ingest、导出或推送；后期导出／推送也只能另审归属域内 public 子集。
+
+#### Scenario: PM 查询与查看引用
+
+- **WHEN** 获权 PM 在 Console 查询并打开命中
+- **THEN** 页面与只读 HTTP 面使用同一授权策略，显示完整结构化锚和 active／suspect，不提供写回操作
+
+#### Scenario: 无权对象与导出入口
+
+- **WHEN** PM 查询无权对象或检查一期页面及 API 的导出／推送能力
+- **THEN** 无权对象统一返回 NOT_FOUND_OR_HIDDEN，一期不存在导出／推送入口，public 不被解释为互联网公开
+
+### Requirement: KB-007 索引入站安全与外部边界
+
+系统 MUST 在读取前排除 raw、日志、二进制、凭据、登录态与禁读路径，并按 §22.5 对获准正文做内容级 fail-closed 判定。拒收反馈 MUST 只含 `rule_id`／`category`／`policy_version`，MUST NOT 回显原值、给出命中串 digest 或位置偏移与长度。KB 采集与读取 MUST NOT 绕经文件服务，源码只经 Git；文件服务非源码收口是独立 D-10 外部依赖，本变更 MUST NOT 重复其实现。一期 MUST NOT 新增许可证否决闸，后续引入组件 MUST 记录许可证与出处。
+
+#### Scenario: raw 与凭据形状
+
+- **WHEN** 获准三件降档文件含秘密形状，或路径命中 raw、私钥、令牌、登录态及禁读规则
+- **THEN** 路径项不读取，内容项拒收且反馈只给 rule_id／category／policy_version；禁回显原值，禁给命中串 digest，禁给位置偏移与长度，判不准时按更高密级处理
+
+#### Scenario: 文件服务依赖边界
+
+- **WHEN** KB 输入被要求经文件服务中转，或独立 D-10 尚未交付
+- **THEN** KB 不建立该绕路，也不代替 D-10 修改白名单；只引用 D-10 的交付坐标与状态，源码仍只经 Git
+
+#### Scenario: 许可证记录不作否决线
+
+- **WHEN** 后续选型记录 BSL、AGPL 或其它许可证及出处
+- **THEN** 平台按企业内部研发使用边界由人判断，不自动触发一期许可证否决闸；本变更自身仍不得新增依赖
+
+### Requirement: KB-008 检索审计且不记无权正文
+
+系统 MUST 对 search、fetch、分页和拒绝记录 `query_id`、principal、scope、候选数、命中数、结果及拒绝理由，审计计数 MUST 取自授权后的对应阶段。审计 MUST NOT 记录无权正文、标题、路径、摘要或秘密匹配值；审计写入失败 MUST fail-closed。
+
+#### Scenario: 允许与拒绝的审计
+
+- **WHEN** 用户产生一次正常检索和一次无权 fetch
+- **THEN** 两条审计可按 query_id 区分并记录规定字段，拒绝理由仅向获授权审计面开放，不含无权内容或过滤前全局计数
+
+#### Scenario: 审计不可用
+
+- **WHEN** 检索请求无法写入既有审计面
+- **THEN** 本次读取不返回知识正文并报告可用错误，不产生无审计的成功读取
