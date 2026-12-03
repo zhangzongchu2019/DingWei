@@ -620,6 +620,8 @@ class GuideRealAdapterBoundaryTest(unittest.TestCase):
     def test_claude_stream_json_user_frame_boundary_counts_zero_one_two(self):
         from sessionhelper.claudeDriver import ClaudeProtocolDriver
 
+        admitted = threading.Event()
+
         class FakeStdin:
             def __init__(self, driver):
                 self.driver = driver
@@ -631,10 +633,13 @@ class GuideRealAdapterBoundaryTest(unittest.TestCase):
                 if len(self.frames) == 1:
                     if not self.driver._active.terminal_seen.wait(2):
                         raise AssertionError("fixture terminal barrier was not released")
-                    # Hold the native writer across the adapter's 20 ms poll.
-                    # This deterministically covers the loaded-host ordering,
-                    # including admission before deliver() has returned.
-                    threading.Event().wait(0.08)
+                    # Release the native writer once the adapter has admitted the
+                    # turn so deliver() returns within the product's 0.1 s settle
+                    # join grace under any host load. Pinning the admission-before-
+                    # return ordering by event replaces the fixed 80 ms hold that
+                    # raced the join grace on loaded hosts (DEF-GUIDE-STAGING-002).
+                    if not admitted.wait(2):
+                        raise AssertionError("fixture admission barrier was not released")
                 return None
         class FakeProc:
             def __init__(self, driver):
@@ -650,6 +655,13 @@ class GuideRealAdapterBoundaryTest(unittest.TestCase):
                 delivery_id, "done", "fixture", f"turn={driver._store.get(delivery_id).turn_id}"
             )
             helper, adapter = self.make_driver_helper(tmp, driver, profile="claude")
+            original_admit = adapter._admit_from_receipt
+            def admit_and_signal(command, receipt):
+                result = original_admit(command, receipt)
+                if result:
+                    admitted.set()
+                return result
+            adapter._admit_from_receipt = admit_and_signal
             asyncio.run(helper.inject_agent_network_skill(guide_env()))
             self.settle_guide_only(adapter)
             self.assertEqual(driver._proc.stdin.frames, [])
