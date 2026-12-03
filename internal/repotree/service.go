@@ -95,6 +95,9 @@ type Blob struct {
 	OID    string `json:"oid"`
 	Text   string `json:"text,omitempty"`
 	Binary bool   `json:"binary"`
+	// Data is the authorized raw object. It is intentionally excluded from JSON:
+	// preview, image and download handlers select their explicit response shape.
+	Data []byte `json:"-"`
 }
 
 func (s *Service) start(ctx context.Context, actor Actor, repoID string) (context.Context, context.CancelFunc, error) {
@@ -284,7 +287,7 @@ func (s *Service) ReadBlob(ctx context.Context, actor Actor, repoID, commit, pat
 		_ = s.finish(ctx, actor, repoID, lease, cancel)
 		return Blob{}, ErrInvalid
 	}
-	blob := Blob{Mode: entry.Mode, Size: entry.Size, OID: entry.OID}
+	blob := Blob{Mode: entry.Mode, Size: entry.Size, OID: entry.OID, Data: append([]byte(nil), raw...)}
 	if !utf8.Valid(raw) || bytes.IndexByte(raw, 0) >= 0 {
 		blob.Binary = true
 	} else {

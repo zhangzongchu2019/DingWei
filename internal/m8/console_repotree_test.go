@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	"github.com/zhangzongchu2019/dingwei/internal/repotree"
@@ -13,6 +14,8 @@ import (
 type fakeRepoTreeReader struct {
 	allowed bool
 	actor   repotree.Actor
+	blobs   map[string]repotree.Blob
+	reads   []string
 }
 
 func (f *fakeRepoTreeReader) check(actor repotree.Actor) error {
@@ -40,7 +43,14 @@ func (f *fakeRepoTreeReader) ListDir(_ context.Context, actor repotree.Actor, _,
 	}
 	return repotree.DirPage{Commit: commit, Dir: dir}, nil
 }
-func (f *fakeRepoTreeReader) ReadBlob(context.Context, repotree.Actor, string, string, string) (repotree.Blob, error) {
+func (f *fakeRepoTreeReader) ReadBlob(_ context.Context, actor repotree.Actor, _, _, filePath string) (repotree.Blob, error) {
+	if err := f.check(actor); err != nil {
+		return repotree.Blob{}, err
+	}
+	f.reads = append(f.reads, filePath)
+	if blob, ok := f.blobs[filePath]; ok {
+		return blob, nil
+	}
 	return repotree.Blob{}, repotree.ErrUnavailable
 }
 
@@ -157,5 +167,70 @@ func TestRepoTreeGrantMutationRequiresSameOriginJSON(t *testing.T) {
 	h.HandleRepoTreeGrants(w, r)
 	if w.Code != http.StatusServiceUnavailable {
 		t.Fatalf("same-origin control response=%d, want 503", w.Code)
+	}
+}
+
+func TestRepoTreePreviewImageClosureAndDownload(t *testing.T) {
+	commit := "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+	markdown := "![one](pixel.png)\n![one again](pixel.png)"
+	png := testRepoTreePNG(t, 1, 1)
+	animatedMarkdown := "![animated](anim.gif)"
+	reader := &fakeRepoTreeReader{allowed: true, blobs: map[string]repotree.Blob{
+		"README.md":   {OID: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", Size: int64(len(markdown)), Data: []byte(markdown)},
+		"animated.md": {Size: int64(len(animatedMarkdown)), Data: []byte(animatedMarkdown)},
+		"pixel.png":   {OID: "cccccccccccccccccccccccccccccccccccccccc", Size: int64(len(png)), Data: png},
+		"anim.gif":    {OID: "dddddddddddddddddddddddddddddddddddddddd", Size: int64(len(testRepoTreeAnimatedGIF(t))), Data: testRepoTreeAnimatedGIF(t)},
+	}}
+	h := &Hub{RepoTree: reader, RepoTreeTenant: "tenant-test"}
+	preview := repotree.BuildPreview("dingwei", commit, "README.md", reader.blobs["README.md"])
+	if len(preview.Images) != 1 {
+		t.Fatal(preview.Images)
+	}
+	w := httptest.NewRecorder()
+	h.HandleRepoTreePreview(w, repoTreeRequest(http.MethodGet, "/api/console/repo-preview?repo=dingwei&commit="+commit+"&path=README.md"))
+	if w.Code != http.StatusOK || w.Header().Get("Cache-Control") != "private, no-store" {
+		t.Fatal(w.Code, w.Header(), w.Body.String())
+	}
+	var decoded repotree.Preview
+	if err := json.Unmarshal(w.Body.Bytes(), &decoded); err != nil || decoded.Text != markdown || len(decoded.Images) != 1 {
+		t.Fatal(decoded, err)
+	}
+	w = httptest.NewRecorder()
+	h.HandleRepoTreeImage(w, repoTreeRequest(http.MethodGet, "/api/console/repo-image?repo=dingwei&commit="+commit+"&path=README.md&image_id="+preview.Images[0].ID))
+	if w.Code != http.StatusOK || !strings.Contains(w.Body.String(), `"data_url":"data:image/png;base64,`) {
+		t.Fatal(w.Code, w.Body.String())
+	}
+	animatedPreview := repotree.BuildPreview("dingwei", commit, "animated.md", reader.blobs["animated.md"])
+	w = httptest.NewRecorder()
+	h.HandleRepoTreeImage(w, repoTreeRequest(http.MethodGet, "/api/console/repo-image?repo=dingwei&commit="+commit+"&path=animated.md&image_id="+animatedPreview.Images[0].ID))
+	if w.Code != http.StatusOK || !strings.Contains(w.Body.String(), `"animated":true`) || strings.Contains(w.Body.String(), "data_url") {
+		t.Fatalf("animation entered inline data path: %d %s", w.Code, w.Body.String())
+	}
+	before := len(reader.reads)
+	w = httptest.NewRecorder()
+	h.HandleRepoTreeImage(w, repoTreeRequest(http.MethodGet, "/api/console/repo-image?repo=dingwei&commit="+commit+"&path=README.md&image_id="+strings.Repeat("f", 64)))
+	if w.Code != http.StatusNotFound || len(reader.reads) != before+1 {
+		t.Fatalf("outside image ID reached object read: code=%d reads=%v", w.Code, reader.reads)
+	}
+	w = httptest.NewRecorder()
+	h.HandleRepoTreeDownload(w, repoTreeRequest(http.MethodGet, "/api/console/repo-download?repo=dingwei&commit="+commit+"&path=anim.gif"))
+	if w.Code != http.StatusOK || w.Body.String() != string(reader.blobs["anim.gif"].Data) || !strings.HasPrefix(w.Header().Get("Content-Disposition"), "attachment") || w.Header().Get("X-Content-Type-Options") != "nosniff" {
+		t.Fatal(w.Code, w.Header(), w.Body.Bytes())
+	}
+}
+
+func TestRepoTreeImageRejectsLargeRealHeader(t *testing.T) {
+	commit := "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+	markdown := "![large](large.png)"
+	reader := &fakeRepoTreeReader{allowed: true, blobs: map[string]repotree.Blob{
+		"README.md": {Size: int64(len(markdown)), Data: []byte(markdown)},
+		"large.png": {Size: 100, Data: testRepoTreePNG(t, 9000, 1)},
+	}}
+	h := &Hub{RepoTree: reader, RepoTreeTenant: "tenant-test"}
+	preview := repotree.BuildPreview("dingwei", commit, "README.md", reader.blobs["README.md"])
+	w := httptest.NewRecorder()
+	h.HandleRepoTreeImage(w, repoTreeRequest(http.MethodGet, "/api/console/repo-image?repo=dingwei&commit="+commit+"&path=README.md&image_id="+preview.Images[0].ID))
+	if w.Code != http.StatusRequestEntityTooLarge || strings.Contains(w.Body.String(), "data_url") {
+		t.Fatalf("large real header reached response: %d %s", w.Code, w.Body.String())
 	}
 }
