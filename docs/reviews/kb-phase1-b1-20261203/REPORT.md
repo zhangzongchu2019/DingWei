@@ -90,3 +90,12 @@
 - 运行环境：官方 Go 1.22.2（/tmp/r65-official-toolchain）、隔离 venv 3.12.3、env 剥继承、
   私有 HOME、短 TMPDIR、PYTHONPYCACHEPREFIX；PG 二进制缓存 /home/is3/.embedded-postgres-go（18.3.0）。
 - 证据与 SHA256SUMS 在本目录；.log 按 git add -f 入库。
+
+## 六 R2 返工（F-KB-B1-01，2026-12-03T17:3xZ；coder56 复核 93b16aa9 唯一阻断）
+
+- **阻断成因**：995984bc 新增证据 evidence/knives/ 下刀源码 c1-kb.go（package datad）、c2-main.go（package main）、c3-kb.go（package datad）、kbk2-007-provider.go（package kbpoc）均为 .go 且无 go:build 排除，同目录混包 ⇒ 干净树 `go build ./...` rc1（found packages datad and main）。非既有红，是报告 tip 新增证据组织问题。
+- **修法（仅证据组织，产品零改动）**：四个刀源码 `git mv` 改名为 `.go.txt`（c1-kb.go.txt／c2-main.go.txt／c3-kb.go.txt／kbk2-007-provider.go.txt），Go 不再发现该目录任何 .go；`run-knives.sh` 的 overlay **替换源**路径同步改 .go.txt（overlay **目标**产品路径 internal/datad/kb.go、cmd/dingwei-datad/main.go、internal/kbpoc/provider.go 保持 .go 不变）。SHA256SUMS 同步重算。
+- **判别力保留（复跑实证）**：官方 Go 1.22.2 重跑 run-knives.sh，四刀全 RED（c1 TestKBIngestClosedMUST／c3 TestKBLegacyQueryBypassClosed／c2 TestLegacyKBEnvNeverWiresProvider／KBK2-007 TestK2NoLegacyQueryOrIngestBypass，各红在业务断言），基线三包 GREEN，rc0（evidence/run-knives-after-rename.log）。.go.txt 作 overlay 替换源不影响 go test -overlay 读取。
+- **干净克隆门（最终 tip）**：官方 Go 1.22.2 完整非浅克隆，`go build ./...` rc0、`go vet ./...` rc0（evidence/r2-clean-build.log／r2-clean-vet.log）。F-KB-B1-01 闭合。
+- **非 docs／openspec 统计更正（采纳 coder56 实测）**：merge 889cb350 之后非 docs／openspec 实际 **7 文件＋135／−164**（含 tools/kb-poc/README-K4.md），与 coder56 独立 SCOPE.json 逐字一致；本交件来信曾误写 8 文件＋137／−165，以本节为准更正。7 文件 numstat：cmd/dingwei-datad/main.go 10／4、cmd/dingwei-datad/main_test.go 17／0、internal/datad/kb.go 8／111、internal/datad/kb_test.go 59／40、internal/kbpoc/provider_test.go 15／8、tools/kb-poc/README-K4.md 2／0、tools/kb-poc/run-k4-bundle.py 24／1（evidence/r2-nondocs-numstat.txt）。上文 §一本批提交分列（6 文件＋120／−156）＋（1 文件＋15／−8）合计即 7／＋135／−164，原分列无误。
+- 围栏不变：不部署、不触现网、产品代码零改动；B1 分支只追加提交（995984bc 之上），不改写历史。复审仍 coder56。

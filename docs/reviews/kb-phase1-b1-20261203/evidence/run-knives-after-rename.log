@@ -1,0 +1,29 @@
+== KNIFE c1 (expect RED)
+--- FAIL: TestKBIngestClosedMUST (0.00s)
+    kb_test.go:41: tok-devo ingest 旧写口必须关闭(501),got 403: forbidden
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/datad	0.016s
+FAIL
+== KNIFE c3 (expect RED)
+--- FAIL: TestKBLegacyQueryBypassClosed (0.00s)
+    kb_test.go:62: token=tok-devo 未配置受权 provider 时 query 必须 501(旧旁路关闭),got 200: {"hits":[]}
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/datad	0.016s
+FAIL
+== KNIFE c2 (expect RED)
+--- FAIL: TestLegacyKBEnvNeverWiresProvider (0.00s)
+    main_test.go:14: DATAD_KB_DIR="" 仍接线了 provider(*main.rewiredKB):旧旁路必须保持关闭
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/cmd/dingwei-datad	0.010s
+FAIL
+== KNIFE KBK2-007 (expect RED)
+--- FAIL: TestK2NoLegacyQueryOrIngestBypass (0.35s)
+    provider_test.go:284: nonuniform hidden/notfound error: <nil>
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.368s
+FAIL
+== BASELINE (expect GREEN)
+ok  	github.com/zhangzongchu2019/dingwei/internal/datad	0.015s
+ok  	github.com/zhangzongchu2019/dingwei/cmd/dingwei-datad	0.010s
+ok  	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.396s
+RUN_KNIVES_RC=0
