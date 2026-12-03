@@ -30,7 +30,7 @@ var _ Store = (*PGStore)(nil)
 //go:embed pgschema.sql
 var pgBaseSchemaSQL string
 
-var PGSchemaSQL = pgBaseSchemaSQL + FeishuContactSchemaSQL
+var PGSchemaSQL = pgBaseSchemaSQL + FeishuContactSchemaSQL + FeishuInboundMediaSchemaSQL
 
 // NewPGStore 基于 G2 提供的连接池建存储。
 // 身份数据是平台级、不属任何租户，故用系统上下文；全包只在这一处取（边界闸「显式系统上下文调用点」+1，须评审）。
@@ -39,7 +39,7 @@ func NewPGStore(pool *repo.Pool) *PGStore {
 }
 
 // pgRequiredTables 身份存储要用的表：本包 pgschema.sql 的八张，加复用的 audit_log（由 G2 的迁移账本建）。
-var pgRequiredTables = []string{"np_user", "np_identity", "np_registration_code", "np_session", "np_agent", "np_enroll_application", "np_group", "np_group_member", "audit_log", "np_device_claim", "np_feishu_contact_invite", "np_feishu_contact_grant", "np_feishu_contact_selection", "np_feishu_contact_outbox", "np_feishu_contact_audit", "np_feishu_contact_inbound"}
+var pgRequiredTables = []string{"np_user", "np_identity", "np_registration_code", "np_session", "np_agent", "np_enroll_application", "np_group", "np_group_member", "audit_log", "np_device_claim", "np_feishu_contact_invite", "np_feishu_contact_grant", "np_feishu_contact_selection", "np_feishu_contact_outbox", "np_feishu_contact_audit", "np_feishu_contact_inbound", "np_feishu_media_binding"}
 
 // CheckSchema 表都在才返回 nil；缺表时报出缺哪几张。本包不自行建表 —— 建表归迁移账本，
 // Hub 与初始化脚本启动时据此拒绝在没建好表的库上运行，不在半套表上写入。
