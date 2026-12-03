@@ -116,6 +116,8 @@ SUITES = (
     ("renderer_failure_dock", "node", ROOT / "view-service/renderer-failure-dock-regression.js"),
     ("console_view_startup_chromium", "node", ROOT / "view-service/console-view-startup-regression.js"),
     ("console_view_startup_webkit", "node", ROOT / "view-service/console-view-startup-regression.js"),
+    ("repo_tree_panel_chromium", "node", ROOT / "view-service/repo-tree-panel-regression.js"),
+    ("repo_tree_panel_webkit", "node", ROOT / "view-service/repo-tree-panel-regression.js"),
 )
 SUITE_ARGS = {
     "console_temp_group_menu_webkit": ("--webkit",),
@@ -134,6 +136,7 @@ SUITE_ARGS = {
     "console_pwa_real_chromium": ("--chromium",),
     "console_pwa_real_webkit": ("--webkit",),
     "console_view_startup_webkit": ("--webkit",),
+    "repo_tree_panel_webkit": ("--webkit",),
 }
 
 # Only names are recorded; values may contain local paths or credentials. These

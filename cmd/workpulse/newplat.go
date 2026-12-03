@@ -159,6 +159,9 @@ func wireNewPlatform(ctx context.Context, mux httpapi.Mux, hub *m8.Hub, cfg newP
 	if err := wireDefaultRules(ctx, pool, hub); err != nil {
 		return err
 	}
+	if err := wireRepoTree(ctx, pool, hub); err != nil {
+		return err
+	}
 	hub.TrustedOrigins = cfg.trustedOrigins
 	// Shared PG is required for a global single transport slot. Memory mode keeps legacy views.
 	if pg, ok := store.(*identity.PGStore); ok {

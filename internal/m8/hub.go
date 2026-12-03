@@ -39,6 +39,7 @@ import (
 	"github.com/zhangzongchu2019/dingwei/internal/llm"
 	"github.com/zhangzongchu2019/dingwei/internal/model"
 	"github.com/zhangzongchu2019/dingwei/internal/obs"
+	"github.com/zhangzongchu2019/dingwei/internal/repotree"
 	"github.com/zhangzongchu2019/dingwei/internal/router"
 	"github.com/zhangzongchu2019/dingwei/internal/specconfirm"
 	"github.com/zhangzongchu2019/dingwei/internal/specread"
@@ -144,6 +145,9 @@ type Hub struct {
 	Identity           *identity.Service
 	DefaultRules       *defaultrules.Service
 	DefaultRulesGitDir string // configured local Git object store; never a client path
+	RepoTree           RepoTreeReader
+	RepoTreeGrants     *repotree.GrantStore
+	RepoTreeTenant     string
 	// OnHostedAgentOnline 托管 Agent 以专属凭据连入、会话登记成功后异步回调（G4 接 orch.MarkOnline：starting → online，板 ac33b1cb）。
 	// 自备 Agent 不回调。为空＝不回调。
 	OnHostedAgentOnline func(ctx context.Context, agentID string)

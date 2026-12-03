@@ -1247,6 +1247,24 @@
       #sendBtn:disabled::before{background:var(--line);border-color:var(--line)}
       textarea{padding:4px;min-width:0;font-size:16px}
     }
+
+    /* S-VIEW-FILE-TREE-B：授权后的 Hub 侧只读 Git 树；默认隐藏且不发请求。 */
+    #repoTreeToggle { flex:none; }
+    .repo-tree-panel { position:fixed;z-index:30;right:0;top:57px;bottom:64px;width:min(390px,100vw);display:flex;flex-direction:column;border-left:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);min-height:0; }
+    .repo-tree-panel[hidden] { display:none; }
+    .repo-tree-head { display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line); }
+    .repo-tree-title { font-weight:700; }
+    .repo-tree-controls { display:grid;grid-template-columns:1fr 1fr auto;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line); }
+    .repo-tree-controls select { min-width:0;max-width:100%;background:var(--panel-2);color:var(--text);border:1px solid var(--line);border-radius:5px;padding:5px; }
+    .repo-tree-location { padding:6px 12px;color:var(--muted);font-size:12px;overflow-wrap:anywhere;border-bottom:1px solid var(--line); }
+    .repo-tree-status { padding:5px 12px;color:var(--muted);font-size:12px;min-height:26px; }
+    .repo-tree-entries { flex:1;min-height:0;overflow:auto;padding:3px 6px;overscroll-behavior:contain; }
+    .repo-tree-entry { display:flex;align-items:center;gap:6px;width:100%;min-height:34px;padding:4px 7px;border:0;border-radius:5px;background:transparent;color:var(--text);text-align:left;overflow-wrap:anywhere; }
+    button.repo-tree-entry:hover { background:var(--panel-2); }
+    .repo-tree-entry:disabled { opacity:.75; }
+    .repo-tree-entry-kind { flex:none;color:var(--muted); }
+    .repo-tree-more { margin:8px 12px;flex:none; }
+    @media (max-width:768px) { .repo-tree-panel { top:57px;bottom:72px;width:100vw;box-shadow:none; } }
   </style>
 </head>
 <body data-theme="light">
@@ -1254,6 +1272,7 @@
     <header class="topbar">
       <div class="brand">
         <div class="title" id="headerSessionName">demo</div>
+        <button class="icon-btn" id="repoTreeToggle" type="button" aria-expanded="false" aria-controls="repoTreePanel" title="只读文件树">文件树</button>
       </div>
     </header>
 
@@ -1272,6 +1291,14 @@
         <div id="waitingList"></div>
       </section>
     </main>
+    <aside class="repo-tree-panel" id="repoTreePanel" aria-label="Hub 侧 Git 只读文件树" hidden>
+      <div class="repo-tree-head"><span class="repo-tree-title">文件树 · 已提交内容</span><button class="icon-btn" id="repoTreeClose" type="button" aria-label="关闭文件树">×</button></div>
+      <div class="repo-tree-controls"><select id="repoTreeRepo" aria-label="授权仓库" disabled></select><select id="repoTreeBranch" aria-label="分支" disabled></select><button class="icon-btn" id="repoTreeRefresh" type="button" title="刷新当前目录">↻</button></div>
+      <div class="repo-tree-location" id="repoTreeLocation">尚未加载</div>
+      <div class="repo-tree-status" id="repoTreeStatus" role="status">展开后按当前 Console 授权读取。</div>
+      <div class="repo-tree-entries" id="repoTreeEntries"></div>
+      <button class="text-btn repo-tree-more" id="repoTreeMore" type="button" hidden>更多</button>
+    </aside>
     <!-- T-054:错误看板,右侧贴边;无错误时整体不显示 -->
     <section class="workspace-dock" id="workspaceDock" aria-label="错误看板" hidden>
       <button class="workspace-dock-toggle" id="workspaceDockToggle" type="button" aria-expanded="false" aria-controls="workspaceDockBody">
@@ -8140,6 +8167,71 @@
     }
     setupMobileView();
     startApp();
+  </script>
+  <script>
+  // DW-REPO-TREE-BEGIN
+  (()=>{
+    'use strict';
+    const byId=id=>document.getElementById(id),panel=byId('repoTreePanel'),toggle=byId('repoTreeToggle');
+    if(!panel||!toggle)return;
+    const state={epoch:0,repo:'',commit:'',branch:'',dir:'',nextCursor:'',loading:false};
+    const status=text=>{byId('repoTreeStatus').textContent=text;};
+    const locationText=()=>{byId('repoTreeLocation').textContent=state.repo?(state.repo+'@'+state.branch+' /'+state.dir):'尚未加载';};
+    async function getJSON(path,params){
+      const query=new URLSearchParams(params||{}),raw=await fetch(path+(query.toString()?'?'+query.toString():''),{credentials:'same-origin',cache:'no-store',headers:{'Accept':'application/json'}});
+      let body={};try{body=await raw.json();}catch(_){throw new Error('ERR_REPO_UNAVAILABLE');}
+      if(!raw.ok)throw new Error(body.error||'ERR_REPO_UNAVAILABLE');return body;
+    }
+    function fillSelect(id,items,value,label){
+      const select=byId(id);select.replaceChildren();for(const item of items){const option=document.createElement('option');option.value=item.value;option.textContent=item[label];select.append(option);}select.disabled=!items.length;if(items.some(x=>x.value===value))select.value=value;
+    }
+    function clearEntries(){byId('repoTreeEntries').replaceChildren();byId('repoTreeMore').hidden=true;state.nextCursor='';}
+    function validChildName(name){return typeof name==='string'&&name.length>0&&name!=='.'&&name!=='..'&&!name.includes('/')&&!name.includes('\\')&&!/[\x00-\x1f\x7f]/.test(name);}
+    function renderEntries(entries,append){
+      const list=byId('repoTreeEntries');if(!append)list.replaceChildren();for(const entry of entries){
+        if(!entry||!validChildName(entry.name))continue;
+        const row=document.createElement(entry.type==='tree'?'button':'div');row.className='repo-tree-entry';row.dataset.name=entry.name;row.dataset.type=entry.type||'';
+        const kind=document.createElement('span');kind.className='repo-tree-entry-kind';kind.textContent=entry.type==='tree'?'▸':'·';
+        const label=document.createElement('span');label.textContent=entry.name;
+        row.append(kind,label);if(entry.type==='tree'){row.type='button';row.addEventListener('click',()=>openDirectory(entry.name));}else{row.title='文件预览在后续切片提供';}list.append(row);
+      }
+    }
+    async function loadDirectory(dir,cursor,append){
+      const epoch=state.epoch,repo=state.repo,commit=state.commit;if(!repo||!commit)return;state.loading=true;byId('repoTreeMore').hidden=true;status('读取目录…');
+      try{
+        const body=await getJSON('/api/console/repo-tree',{repo,commit,dir,cursor:cursor||'',limit:'100'});
+        if(epoch!==state.epoch||repo!==state.repo||commit!==state.commit||dir!==state.dir)return;
+        renderEntries(Array.isArray(body.entries)?body.entries:[],append);state.nextCursor=typeof body.next_cursor==='string'?body.next_cursor:'';byId('repoTreeMore').hidden=!state.nextCursor;byId('repoTreeMore').disabled=false;status('只读 · commit '+commit.slice(0,12));locationText();
+      }catch(err){if(epoch===state.epoch){clearEntries();status(err&&err.message?err.message:'ERR_REPO_UNAVAILABLE');}}finally{if(epoch===state.epoch)state.loading=false;}
+    }
+    function openDirectory(name){if(!validChildName(name))return;state.epoch++;state.dir=state.dir?state.dir+'/'+name:name;state.nextCursor='';locationText();loadDirectory(state.dir,'',false);}
+    async function loadBranches(){
+      const epoch=++state.epoch,repo=state.repo;clearEntries();fillSelect('repoTreeBranch',[],'','name');status('读取分支…');
+      try{
+        const body=await getJSON('/api/console/repo-branches',{repo});if(epoch!==state.epoch||repo!==state.repo)return;
+        const branches=Array.isArray(body.branches)?body.branches.filter(x=>x&&typeof x.name==='string'&&/^[a-f0-9]{40}$/.test(x.commit)):[];
+        fillSelect('repoTreeBranch',branches.map(x=>({value:x.commit,name:x.name,commit:x.commit})),state.commit,'name');
+        const selected=branches.find(x=>x.commit===byId('repoTreeBranch').value)||branches[0];if(!selected){state.commit='';state.branch='';status('没有已发布分支');locationText();return;}
+        state.commit=selected.commit;state.branch=selected.name;state.dir='';byId('repoTreeBranch').value=selected.commit;locationText();loadDirectory('', '',false);
+      }catch(err){if(epoch===state.epoch){state.commit='';clearEntries();status(err&&err.message?err.message:'ERR_REPO_UNAVAILABLE');}}
+    }
+    async function loadRepositories(){
+      const epoch=++state.epoch;clearEntries();fillSelect('repoTreeRepo',[],'','name');fillSelect('repoTreeBranch',[],'','name');status('读取授权仓库…');
+      try{
+        const body=await getJSON('/api/console/repos');if(epoch!==state.epoch)return;
+        const repos=Array.isArray(body.repositories)?body.repositories.filter(x=>typeof x==='string'):[];fillSelect('repoTreeRepo',repos.map(x=>({value:x,name:x})),state.repo,'name');
+        if(!repos.length){state.repo='';state.commit='';status('没有授权仓库');locationText();return;}
+        state.repo=repos.includes(state.repo)?state.repo:repos[0];byId('repoTreeRepo').value=state.repo;loadBranches();
+      }catch(err){if(epoch===state.epoch){state.repo='';state.commit='';status(err&&err.message?err.message:'ERR_REPO_UNAVAILABLE');}}
+    }
+    function setOpen(open){panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));if(open)loadRepositories();else{state.epoch++;state.loading=false;}}
+    toggle.addEventListener('click',()=>setOpen(panel.hidden));byId('repoTreeClose').addEventListener('click',()=>setOpen(false));
+    byId('repoTreeRepo').addEventListener('change',event=>{state.repo=event.target.value;state.commit='';state.branch='';state.dir='';loadBranches();});
+    byId('repoTreeBranch').addEventListener('change',event=>{const option=event.target.selectedOptions[0];state.epoch++;state.commit=event.target.value;state.branch=option?option.textContent:'';state.dir='';clearEntries();locationText();loadDirectory('', '',false);});
+    byId('repoTreeRefresh').addEventListener('click',()=>{state.epoch++;clearEntries();loadDirectory(state.dir,'',false);});
+    byId('repoTreeMore').addEventListener('click',()=>{if(state.nextCursor&&!state.loading){byId('repoTreeMore').disabled=true;loadDirectory(state.dir,state.nextCursor,true);}});
+  })();
+  // DW-REPO-TREE-END
   </script>
 </body>
 </html>
