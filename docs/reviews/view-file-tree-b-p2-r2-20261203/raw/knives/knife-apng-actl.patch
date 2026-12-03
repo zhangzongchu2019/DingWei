@@ -1,0 +1,13 @@
+diff --git a/internal/repotree/image.go b/internal/repotree/image.go
+index f38b1405e..bd0baa228 100644
+--- a/internal/repotree/image.go
++++ b/internal/repotree/image.go
+@@ -157,7 +157,7 @@ func inspectPNG(raw []byte) (bool, error) {
+ 			}
+ 			seenIHDR = true
+ 		}
+-		if kind == "acTL" {
++		if false && kind == "acTL" {
+ 			animated = true
+ 		}
+ 		offset += 12 + length

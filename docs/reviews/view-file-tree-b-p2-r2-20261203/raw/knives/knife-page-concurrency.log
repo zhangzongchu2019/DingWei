@@ -1,0 +1,9 @@
+AssertionError [ERR_ASSERTION]: P2_PAGE_REAL_FETCH_CONCURRENCY_LE_2 actual=3
+    at /tmp/k31-p2r2-knives.Q0P3YG/view-service/repo-tree-preview-regression.js:65:33 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

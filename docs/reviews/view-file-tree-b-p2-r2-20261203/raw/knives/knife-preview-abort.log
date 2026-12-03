@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: P2_CLOSE_ABORTS_PENDING_PREVIEW_FETCH
+
+false !== true
+
+    at /tmp/k31-p2r2-knives.Q0P3YG/view-service/repo-tree-preview-regression.js:67:859 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

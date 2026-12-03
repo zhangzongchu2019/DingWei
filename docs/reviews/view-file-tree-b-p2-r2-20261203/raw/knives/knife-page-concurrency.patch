@@ -1,0 +1,13 @@
+diff --git a/view-service/renderer-canary-sse.html b/view-service/renderer-canary-sse.html
+index 977264d3a..e90da1068 100644
+--- a/view-service/renderer-canary-sse.html
++++ b/view-service/renderer-canary-sse.html
+@@ -8185,7 +8185,7 @@
+     const byId=id=>document.getElementById(id),panel=byId('repoTreePanel'),toggle=byId('repoTreeToggle');
+     if(!panel||!toggle)return;
+     const state={epoch:0,repo:'',commit:'',branch:'',dir:'',nextCursor:'',loading:false,preview:null};
+-    const IMAGE_MAX_PIXELS=16777216,PAGE_MAX_PIXELS=67108864,PAGE_MAX_BYTES=8388608,PAGE_MAX_IMAGES=50,IMAGE_PAGE_CONCURRENCY=2;
++    const IMAGE_MAX_PIXELS=16777216,PAGE_MAX_PIXELS=67108864,PAGE_MAX_BYTES=8388608,PAGE_MAX_IMAGES=50,IMAGE_PAGE_CONCURRENCY=3;
+     const previewImageQueue=[];let previewImageActive=0,previewSerial=0,previewAbort=null;
+     const status=text=>{byId('repoTreeStatus').textContent=text;};
+     const locationText=()=>{byId('repoTreeLocation').textContent=state.repo?(state.repo+'@'+state.branch+' /'+state.dir):'尚未加载';};

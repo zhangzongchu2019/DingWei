@@ -1,0 +1,10 @@
+REQUEST_FAILED http://localhost:44359/api/console/write-pending Aborted: 204 No Content
+REQUEST_FAILED http://localhost:44359/api/console/write-held Aborted: 204 No Content
+REQUEST_FAILED http://localhost:44359/api/console/beacon-held Aborted: 204 No Content
+REQUEST_FAILED http://localhost:44359/api/console/write-pending Aborted: 204 No Content
+REQUEST_FAILED http://localhost:44359/api/console/write Error receiving data: Connection reset by peer
+PAGE_CONSOLE Failed to load resource: Error receiving data: Connection reset by peer
+REQUEST_FAILED http://localhost:44359/console/logout Aborted: 204 No Content
+PAGE_CONSOLE Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+PAGE_CONSOLE Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+PASS PWA browser contract engine=webkit viewport=393x852 mutation=none assertions=44

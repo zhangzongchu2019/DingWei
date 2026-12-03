@@ -1,0 +1,49 @@
+PACKAGE github.com/zhangzongchu2019/dingwei/internal/repotree top-level PASS=36 including-subtests PASS=40 SKIP=0/0 FAIL=0
+PACKAGE github.com/zhangzongchu2019/dingwei/internal/store top-level PASS=462 including-subtests PASS=742 SKIP=5/5 FAIL=0
+  SKIP TestConsoleTaskLegacyDODMigrationPendingProductionCount top_level=true reason=console_task_lineage_test.go:135: K17 covers new writes only; legacy acceptance_json rows containing "DOD" await the production count before any 0049 migration decision
+  SKIP TestConsoleTaskStartRequiresAcceptanceLinkPendingStartGateRuling top_level=true reason=console_task_lineage_test.go:139: future K7: enforce at the start gate using console_spec_task_acceptance, never acceptance_json; creation remains allowed with zero links until that timing is sealed
+  SKIP TestFeishuStickyOldHubMigrationRollbackCompatibility top_level=true reason=feishu_sticky_compat_test.go:116: R14_OLD_HUB_BINARY not supplied; exact-r48 compatibility fixture is run by the R14 evidence gate
+  SKIP TestR10OldR48HubUpgradeAndRollbackOnIsolatedCopy top_level=true reason=task_dispatch_compat_test.go:196: exact-r48 binary not provided; supplied by the isolated R10 compatibility evidence gate
+  SKIP TestR10RestartChildAuthority top_level=true reason=task_dispatch_restart_test.go:22: subprocess-only probe, exercised by TestR10SeparateProcessRestartPreservesAuthorityAndUnknownNotice
+PACKAGE github.com/zhangzongchu2019/dingwei/internal/store/migrate top-level PASS=32 including-subtests PASS=47 SKIP=0/0 FAIL=0
+PACKAGE github.com/zhangzongchu2019/dingwei/internal/specread top-level PASS=20 including-subtests PASS=107 SKIP=0/0 FAIL=0
+PACKAGE github.com/zhangzongchu2019/dingwei/internal/m8 top-level PASS=1119 including-subtests PASS=1920 SKIP=11/29 FAIL=0
+  SKIP TestChangeEvidenceConsoleBrowser top_level=true reason=console_change_evidence_test.go:186: set CHANGEFLOW_PLAYWRIGHT to installed Playwright for Chrome integration
+  SKIP TestMuxProductHTTP1EightSeats top_level=true reason=console_mux_product_test.go:34: set MUX_PUPPETEER to installed puppeteer-core for actual Chrome product integration
+  SKIP TestConsolePlatformPayloadDump top_level=true reason=console_platform_agentgroups_test.go:134: 仅在浏览器闸取真载荷时运行(设 DW_CONSOLE_PLATFORM_PAYLOAD_OUT)
+  SKIP TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel top_level=true reason=console_task_board_page_test.go:122: K13 deferred: task case record model does not exist, so started state cannot be derived mechanically
+  SKIP TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude top_level=false reason=delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance
+  SKIP TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex top_level=false reason=delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance
+  SKIP TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit top_level=false reason=delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance
+  SKIP TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected top_level=false reason=delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance
+  SKIP TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm top_level=false reason=delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance
+  SKIP TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected top_level=false reason=delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance
+  SKIP TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm top_level=false reason=delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance
+  SKIP TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread top_level=false reason=delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance
+  SKIP TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist top_level=false reason=delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance
+  SKIP TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread top_level=false reason=delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance
+  SKIP TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist top_level=false reason=delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance
+  SKIP TestDeliveryACKActualCLICancelAtomicBoundary/claude top_level=false reason=delivery_ack_real_cli_e2e_linux_test.go:592: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance
+  SKIP TestDeliveryACKActualCLICancelAtomicBoundary/codex top_level=false reason=delivery_ack_real_cli_e2e_linux_test.go:592: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance
+  SKIP TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude top_level=false reason=delivery_ack_real_cli_e2e_linux_test.go:675: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance
+  SKIP TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex top_level=false reason=delivery_ack_real_cli_e2e_linux_test.go:675: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance
+  SKIP TestDeliveryACKActualCLILateWireTerminal top_level=true reason=delivery_ack_real_cli_e2e_linux_test.go:733: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance
+  SKIP TestFailureNoticeDriverTurnEndToEnd top_level=true reason=failure_notice_driver_e2e_test.go:24: set DW_FAILURE_NOTICE_PYTHON to locked helper runtime
+  SKIP TestGroupReplyMCP top_level=true reason=group_reply_test.go:104: requires locked helper Python; set DW_SPEC_E2E_PYTHON
+  SKIP TestHelperSelfUpdateEndToEnd/install_restart_confirm top_level=false reason=helper_update_e2e_test.go:75: set DW_HELPER_E2E_PYTHON to locked helper runtime Python
+  SKIP TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory top_level=false reason=helper_update_e2e_test.go:75: set DW_HELPER_E2E_PYTHON to locked helper runtime Python
+  SKIP TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason top_level=false reason=helper_update_e2e_test.go:75: set DW_HELPER_E2E_PYTHON to locked helper runtime Python
+  SKIP TestHelper0232MixedVersionEndToEnd top_level=true reason=helper_update_e2e_test.go:55: explicit immutable release pins required
+  SKIP TestEnvelopeReadTimeoutEnvironmentChild top_level=true reason=hub_timeout_contract_test.go:50: subprocess probe only
+  SKIP TestSessionHistoryTwentyAgentPublishP99 top_level=true reason=session_history_test.go:520: set DW_SESSION_HISTORY_PERF=1 for isolated 20-agent latency gate
+  SKIP TestSpecMCPEndToEnd top_level=true reason=spec_mcp_e2e_test.go:211: set DW_SPEC_E2E_PYTHON for actual helper/MCP subprocesses
+PACKAGE github.com/zhangzongchu2019/dingwei/cmd/workpulse top-level PASS=200 including-subtests PASS=327 SKIP=8/8 FAIL=0
+  SKIP TestR64AArchiveChild top_level=true reason=delivery_archive_readonly_test.go:158: standalone CLI subprocess helper
+  SKIP TestDCRAdditiveMigrationOldBinaryAndForward top_level=true reason=mcpgw_dcr_rollback_test.go:34: requires independently built frozen 4a349ee5 executable via DW_DCR_OLD_BINARY
+  SKIP TestNPSessionPG8To9AndR50BinaryCompatibility top_level=true reason=np_session_migration_binary_test.go:26: set independently built current and certified R50 binary paths
+  SKIP TestR31OldBinarySchemaReadCompatibility top_level=true reason=r31_rollback_compat_test.go:23: requires independently built R30 binary via R31_R30_BINARY
+  SKIP TestHLCFaultProcessMatrix top_level=true reason=shutdown_fault_process_test.go:94: isolated fault/watchdog runner tests/hlc/fault_matrix.py
+  SKIP TestHLCBindFailure top_level=true reason=shutdown_fault_process_test.go:329: isolated startup failure runner
+  SKIP TestHLCLoadMatrix top_level=true reason=shutdown_load_test.go:563: isolated actual-process matrix: tests/hlc/process_matrix.py
+  SKIP TestHLCS007Full top_level=true reason=shutdown_mixed_fault_process_test.go:164: isolated full mixed fault: tests/hlc/s007_full.py
+TOTAL {"top_level_pass": 1869, "all_pass_including_subtests": 3183, "top_level_skip": 24, "all_skip_including_subtests": 42, "top_level_fail": 0}
