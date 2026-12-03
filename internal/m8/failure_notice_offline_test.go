@@ -28,39 +28,31 @@ func seedOfflineFailure(t *testing.T, db *store.SQLite, id string, now time.Time
 		t.Fatal(err)
 	}
 }
-func TestOfflineFailureNoticeStartupAndPeriodicWithoutReconnect(t *testing.T) {
+func TestOfflineTransportSurvivesStartupAndPeriodicWithoutReconnect(t *testing.T) {
 	ctx := context.Background()
 	db, err := store.OpenSQLite(filepath.Join(t.TempDir(), "offline.db"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer db.Close()
-	if err := db.Migrate(ctx); err != nil {
+	if err = db.Migrate(ctx); err != nil {
 		t.Fatal(err)
 	}
 	now := time.Now().UTC()
 	seedOfflineFailure(t, db, "startup", now)
 	h := New(db, ConsoleAuthDisabled())
 	defer h.Close()
-	n, err := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID("startup"))
-	if err != nil || n == nil || n.State != "queued" {
-		t.Fatalf("startup did not persist offline notice %+v %v", n, err)
-	}
 	seedOfflineFailure(t, db, "periodic", now)
-	ticks := make(chan time.Time, 1)
-	stop := make(chan struct{})
-	done := make(chan struct{})
-	go func() { defer close(done); h.runCapabilityPendingCleanup(ctx, stop, ticks) }()
-	ticks <- now
-	waitFor(t, time.Second, "global periodic expiry without any endpoint connection", func() bool {
-		n, _ := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID("periodic"))
-		return n != nil
-	})
-	close(stop)
-	<-done
-	d, _ := db.GetSessionDelivery(ctx, "periodic")
-	if d.State != "dead" || d.LastError != "delivery_expired" {
-		t.Fatalf("normal queue not globally expired %+v", d)
+	h.expireCapabilityPendingDeliveries(ctx, now.Add(365*24*time.Hour))
+	for _, id := range []string{"startup", "periodic"} {
+		d, err := db.GetSessionDelivery(ctx, id)
+		if err != nil || d == nil || d.State != "queued" {
+			t.Fatalf("DBP_OFFLINE_MAINTENANCE_PRESERVES: %+v %v", d, err)
+		}
+		n, err := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID(id))
+		if err != nil || n != nil {
+			t.Fatalf("false expiry notice: %+v %v", n, err)
+		}
 	}
 }
 
@@ -100,7 +92,9 @@ func TestOfflineFailureNoticeActualSourceReconnectAndLostACK(t *testing.T) {
 	if err := db.EnqueueSessionDelivery(ctx, original); err != nil {
 		t.Fatal(err)
 	}
-	h.expireCapabilityPendingDeliveries(ctx, now)
+	if err := db.UpdateSessionDelivery(ctx, original.ID, "dead", "outbound_permission_denied", now); err != nil {
+		t.Fatal(err)
+	}
 	noticeID := model.FailureNoticeDeliveryID(original.ID)
 	n, _ := db.GetSessionDelivery(ctx, noticeID)
 	if n == nil || n.State != "queued" {
@@ -129,14 +123,17 @@ func TestOfflineFailureNoticeActualSourceReconnectAndLostACK(t *testing.T) {
 	})
 }
 
-func TestFailureNoticeRetryExhaustionCannotNotifyAgain(t *testing.T) {
-	h, _, ctx := newTestHub(t)
-	client := attachAMRNoticeClient(t, h, ctx, "notice-key", "sender")
+func TestFailureNoticePermanentFailureCannotNotifyAgain(t *testing.T) {
+	_, db, ctx := newTestHub(t)
 	raw, _ := json.Marshal(model.Envelope{ID: "notice", From: "sender#notice-key", Body: "notice"})
-	h.notifyDeliveryRetryExhausted(ctx, model.SessionDelivery{ID: "notice", KeyID: "notice-key", SessionName: "failed-target", SourceType: "failure_notice", Provenance: model.FailureNoticeProvenance, Envelope: string(raw)}, 30, "cli_unavailable")
-	readCtx, cancel := context.WithTimeout(ctx, 50*time.Millisecond)
-	defer cancel()
-	if _, _, err := client.Read(readCtx); err == nil {
-		t.Fatal("failure notice generated another notice")
+	d := model.SessionDelivery{ID: "notice", KeyID: "notice-key", SessionName: "failed-target", SourceType: "failure_notice", Provenance: model.FailureNoticeProvenance, Envelope: string(raw)}
+	if err := db.EnqueueSessionDelivery(ctx, d); err != nil {
+		t.Fatal(err)
+	}
+	if err := db.UpdateSessionDelivery(ctx, d.ID, "dead", "outbound_permission_denied", time.Now()); err != nil {
+		t.Fatal(err)
+	}
+	if n, err := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID(d.ID)); err != nil || n != nil {
+		t.Fatalf("recursive notice: %+v %v", n, err)
 	}
 }

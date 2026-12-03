@@ -6,7 +6,6 @@ import (
 	"errors"
 	"fmt"
 	"reflect"
-	"strings"
 	"testing"
 	"time"
 
@@ -56,7 +55,7 @@ func TestDeliveryACKV2BindingSurvivesConnectionAndRetryChanges(t *testing.T) {
 	}
 }
 
-func TestDeliveryACKV2QueueFullAtomicallyDeadLettersAndCreatesFixedNotice(t *testing.T) {
+func TestDeliveryACKV2QueueFullAtomicallyQueuesWithoutFailureNotice(t *testing.T) {
 	db, ctx, a, now := v2DeliveryFixture(t)
 	if err := db.UpsertSessionEndpoint(ctx, model.SessionEndpoint{KeyID: "sender-key", SessionName: "sender", Active: true}); err != nil {
 		t.Fatal(err)
@@ -69,29 +68,20 @@ func TestDeliveryACKV2QueueFullAtomicallyDeadLettersAndCreatesFixedNotice(t *tes
 	if _, err := db.db.ExecContext(ctx, `UPDATE session_delivery SET envelope_json=?,source_type='session_inbound' WHERE id=?`, string(raw), a.DeliveryID); err != nil {
 		t.Fatal(err)
 	}
-	failure := model.SessionDeliveryACK{DeliveryID: "ack-test", KeyID: "owner", SessionName: "seat", Protocol: 2,
-		ProcessingMode: "driver", Generation: 1, Phase: "failed", FailureReason: "queue_full", Retryable: false, OccurredAt: now}
-	dead, changed, err := db.ApplySessionDeliveryACK(ctx, failure, now)
-	if err != nil || !changed || dead.State != "dead" || dead.LastError != "queue_full" {
-		t.Fatalf("queue_full terminal transition: %+v changed=%t err=%v", dead, changed, err)
+	a.Phase = "failed"
+	a.FailureReason = "queue_full"
+	q, changed, err := db.ApplySessionDeliveryACK(ctx, a, now)
+	if err != nil || !changed || q.State != "queued" || q.LastError != "queue_full" || q.DeliveredAt != nil {
+		t.Fatalf("pressure transition: %+v %v %v", q, changed, err)
 	}
-	notice, err := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID("ack-test"))
-	if err != nil || notice == nil || notice.State != "queued" || notice.SourceType != "failure_notice" {
-		t.Fatalf("missing durable sender notice: %+v %v", notice, err)
+	again, changed, err := db.ApplySessionDeliveryACK(ctx, a, now.Add(time.Second))
+	if err != nil || changed || !again.NextAttemptAt.Equal(q.NextAttemptAt) {
+		t.Fatalf("duplicate pressure renewed: %+v %v %v", again, changed, err)
 	}
-	var payload model.Envelope
-	if err := json.Unmarshal([]byte(notice.Envelope), &payload); err != nil {
-		t.Fatal(err)
-	}
-	if payload.Body != "发送未进入目标收件箱：目标 Agent 忙且收件箱已满；本条未提交，请缩短排队或稍后重新发送。" || strings.Contains(payload.Body, "PRIVATE BODY") || payload.Meta["failed_delivery_id"] != "ack-test" {
-		t.Fatalf("unsafe or inaccurate notice: %+v", payload)
-	}
-	if _, changed, err := db.ApplySessionDeliveryACK(ctx, failure, now); err != nil || changed {
-		t.Fatalf("duplicate ACK was not idempotent: changed=%t err=%v", changed, err)
-	}
-	var count int
-	if err := db.db.QueryRowContext(ctx, `SELECT count(*) FROM session_delivery WHERE source_type='failure_notice' AND source_message_id=?`, "ack-test").Scan(&count); err != nil || count != 1 {
-		t.Fatalf("duplicate durable notice count=%d err=%v", count, err)
+	var n int
+	db.db.QueryRowContext(ctx, `SELECT count(*) FROM session_delivery WHERE source_type='failure_notice'`).Scan(&n)
+	if n != 0 {
+		t.Fatal("pressure created terminal notice or leaked source body")
 	}
 }
 
@@ -307,7 +297,7 @@ func TestDeliveryACKV2SubAgentNoticeFailsClosedWhenStoredRouteHasNoFrom(t *testi
 	}
 }
 
-func TestLegacyQueueFullTerminalDoesNotCreateNegotiatedNotice(t *testing.T) {
+func TestLegacyQueueFullBackpressureDoesNotCreateNegotiatedNotice(t *testing.T) {
 	db, ctx := newTestSQLite(t)
 	if err := db.UpsertSessionEndpoint(ctx, model.SessionEndpoint{KeyID: "sender-key", SessionName: "sender", Active: true}); err != nil {
 		t.Fatal(err)
@@ -321,39 +311,31 @@ func TestLegacyQueueFullTerminalDoesNotCreateNegotiatedNotice(t *testing.T) {
 		t.Fatal(err)
 	}
 	got, err := db.GetSessionDelivery(ctx, "legacy-queue-full")
-	if err != nil || got.State != "dead" || got.LastError != "queue_full" {
-		t.Fatalf("legacy terminal behavior changed: %+v err=%v", got, err)
+	if err != nil || got.State != "queued" || got.LastError != "queue_full" {
+		t.Fatalf("legacy pressure not retained: %+v err=%v", got, err)
 	}
 	if notice, err := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID("legacy-queue-full")); err != nil || notice != nil {
 		t.Fatalf("legacy queue_full created ACKv2 notice: %+v err=%v", notice, err)
 	}
 }
 
-func TestDeliveryACKV2QueueFullNoticeInsertFailureRollsBackTerminal(t *testing.T) {
+func TestDeliveryACKV2QueueFullRequeueFailureRollsBack(t *testing.T) {
 	db, ctx, a, now := v2DeliveryFixture(t)
-	if err := db.UpsertSessionEndpoint(ctx, model.SessionEndpoint{KeyID: "sender-key", SessionName: "sender", Active: true}); err != nil {
+	if _, err := db.db.ExecContext(ctx, `CREATE TRIGGER fail_queue_requeue BEFORE UPDATE ON session_delivery WHEN NEW.state='queued' AND NEW.last_error='queue_full' BEGIN SELECT RAISE(ABORT,'synthetic requeue fault'); END`); err != nil {
 		t.Fatal(err)
 	}
-	original := model.Envelope{ID: "queue-full-message", From: "sender#sender-key", To: "seat#owner", Body: "private"}
-	raw, _ := json.Marshal(original)
-	if _, err := db.db.ExecContext(ctx, `UPDATE session_delivery SET envelope_json=?,source_type='session_inbound' WHERE id=?`, string(raw), a.DeliveryID); err != nil {
-		t.Fatal(err)
+	a.Phase = "failed"
+	a.FailureReason = "queue_full"
+	if _, _, err := db.ApplySessionDeliveryACK(ctx, a, now); err == nil {
+		t.Fatal("requeue fault must not be confirmed")
 	}
-	if _, err := db.db.ExecContext(ctx, `CREATE TRIGGER fail_queue_full_notice BEFORE INSERT ON session_delivery WHEN NEW.source_type='failure_notice' BEGIN SELECT RAISE(ABORT,'synthetic notice insert fault'); END`); err != nil {
-		t.Fatal(err)
-	}
-	failure := model.SessionDeliveryACK{DeliveryID: "ack-test", KeyID: "owner", SessionName: "seat", Protocol: 2,
-		ProcessingMode: "driver", Generation: 1, Phase: "failed", FailureReason: "queue_full", OccurredAt: now}
-	if _, _, err := db.ApplySessionDeliveryACK(ctx, failure, now); err == nil {
-		t.Fatal("notice insert fault must fail the terminal transaction")
-	}
-	got, _ := db.GetSessionDelivery(ctx, "ack-test")
+	got, _ := db.GetSessionDelivery(ctx, a.DeliveryID)
 	if got.State != "sent" || got.LastError != "" {
-		t.Fatalf("terminal state committed without notice: %+v", got)
+		t.Fatalf("partial pressure commit: %+v", got)
 	}
 }
 
-func TestDeliveryACKV2QueueFullFeishuNoticeUsesDurableOutboundQueue(t *testing.T) {
+func TestDeliveryACKV2QueueFullDoesNotSendFeishuResendAdvice(t *testing.T) {
 	db, ctx, a, now := v2DeliveryFixture(t)
 	if _, err := db.db.ExecContext(ctx, `INSERT INTO bot_channel(id,name,app_id,purpose,can_send,can_receive,active) VALUES('bot-id','bot-name','app','general',1,1,1)`); err != nil {
 		t.Fatal(err)
@@ -363,25 +345,21 @@ func TestDeliveryACKV2QueueFullFeishuNoticeUsesDurableOutboundQueue(t *testing.T
 	if _, err := db.db.ExecContext(ctx, `UPDATE session_delivery SET envelope_json=?,source_type='feishu_inbound' WHERE id=?`, string(raw), a.DeliveryID); err != nil {
 		t.Fatal(err)
 	}
-	failure := model.SessionDeliveryACK{DeliveryID: a.DeliveryID, KeyID: a.KeyID, SessionName: a.SessionName, Protocol: 2,
-		ProcessingMode: "driver", Generation: 1, Phase: "failed", FailureReason: "queue_full", OccurredAt: now}
-	if _, _, err := db.ApplySessionDeliveryACK(ctx, failure, now); err != nil {
-		t.Fatal(err)
+	a.Phase = "failed"
+	a.FailureReason = "queue_full"
+	for i := 0; i < 2; i++ {
+		if _, _, err := db.ApplySessionDeliveryACK(ctx, a, now); err != nil {
+			t.Fatal(err)
+		}
 	}
-	id := model.FailureNoticeDeliveryID(a.DeliveryID)
-	var entity, content, status string
-	if err := db.db.QueryRowContext(ctx, `SELECT chat_entity_id,content_json,status FROM message WHERE id=?`, id).Scan(&entity, &content, &status); err != nil {
-		t.Fatalf("durable Feishu sender notice missing: %v", err)
+	var n int
+	db.db.QueryRowContext(ctx, `SELECT count(*) FROM message WHERE id=?`, model.FailureNoticeDeliveryID(a.DeliveryID)).Scan(&n)
+	if n != 0 {
+		t.Fatal("backpressure wrongly advised Feishu sender to resend")
 	}
-	if entity != "bot-id:personal:ou_sender" || status != "queued" || strings.Contains(content, "PRIVATE FEISHU BODY") || !strings.Contains(content, "本条未提交") {
-		t.Fatalf("unsafe or malformed Feishu notice: entity=%s status=%s content=%s", entity, status, content)
-	}
-	if _, _, err := db.ApplySessionDeliveryACK(ctx, failure, now); err != nil {
-		t.Fatal(err)
-	}
-	var count int
-	if err := db.db.QueryRowContext(ctx, `SELECT count(*) FROM message WHERE id=?`, id).Scan(&count); err != nil || count != 1 {
-		t.Fatalf("duplicate Feishu notice count=%d err=%v", count, err)
+	q, _ := db.GetSessionDelivery(ctx, a.DeliveryID)
+	if q.State != "queued" {
+		t.Fatalf("Feishu original lost: %+v", q)
 	}
 }
 
@@ -528,7 +506,7 @@ func TestDeliveryACKV2RejectedDispatchIsNotAModelTerminal(t *testing.T) {
 
 // Binding capability alone does not prove that the helper durably owns a delivery.
 // Preserve the original undelivered transport TTL until the queued ACK commits.
-func TestDeliveryACKV2UnreceivedStillUsesTransportExpiry(t *testing.T) {
+func TestDeliveryACKV2UnreceivedRetainsOriginalProtocolAcrossAge(t *testing.T) {
 	for _, released := range []bool{false, true} {
 		t.Run(fmt.Sprintf("released=%v", released), func(t *testing.T) {
 			db, ctx, a, now := v2DeliveryFixture(t)
@@ -537,13 +515,18 @@ func TestDeliveryACKV2UnreceivedStillUsesTransportExpiry(t *testing.T) {
 					t.Fatal(err)
 				}
 			}
-			expired, err := db.ExpireSessionDeliveries(ctx, a.KeyID, a.SessionName, now.Add(31*time.Minute))
-			if err != nil || len(expired) != 1 || expired[0].ID != a.DeliveryID {
-				t.Fatalf("unreceived v2 transport must still expire: %+v %v", expired, err)
+			before, _ := db.GetSessionDelivery(ctx, a.DeliveryID)
+			ended, err := db.ExpireSessionDeliveries(ctx, a.KeyID, a.SessionName, now.Add(31*time.Minute))
+			if err != nil || len(ended) != 0 {
+				t.Fatalf("unreceived transport terminated: %+v %v", ended, err)
 			}
-			d, err := db.GetSessionDelivery(ctx, a.DeliveryID)
-			if err != nil || d.State != "dead" || d.LastError != "delivery_expired" || d.DeliveredAt != nil || d.InjectedAt != nil || d.ProcessedAt != nil {
-				t.Fatalf("transport expiry must not invent helper/model evidence: %+v %v", d, err)
+			d, _ := db.GetSessionDelivery(ctx, a.DeliveryID)
+			if d.State != before.State || d.DeliveredAt != nil || d.InjectedAt != nil || d.ProcessedAt != nil || d.AckProtocol != 2 || d.AckGeneration != 1 {
+				t.Fatalf("transport changed receipt/protocol facts: %+v", d)
+			}
+			resumed, err := db.ClaimSessionDelivery(ctx, a.KeyID, a.SessionName, now.Add(31*time.Minute))
+			if err != nil || resumed == nil || resumed.ID != a.DeliveryID || resumed.AckGeneration != 1 {
+				t.Fatalf("original transport cannot resume: %+v %v", resumed, err)
 			}
 		})
 	}

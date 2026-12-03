@@ -504,21 +504,50 @@ func (h *Hub) cleanupFeishuStickyWithRepository(ctx context.Context, now time.Ti
 // and their receipts retain their existing behavior. A queued R14 message must
 // not be delivered to a new Agent which later reuses the same display name.
 func (h *Hub) stickyDeliveryAllowed(ctx context.Context, c *sessionClient, env model.Envelope) bool {
+	return h.stickyDeliveryCheck(ctx, c, env) == nil
+}
+
+// Temporary registry faults must not turn accepted transport into revocation.
+func (h *Hub) stickyDeliveryCheck(ctx context.Context, c *sessionClient, env model.Envelope) error {
 	if !feishuStickyEnabled() || !feishuStickyInProcess() {
-		return true
+		return nil
 	}
 	id := metaString(env.Meta, "r14_target_agent_id")
 	if id == "" {
-		return true
+		return nil
 	}
 	principal := metaString(env.Meta, "r14_principal_lc")
-	if h.Identity == nil || c == nil || c.metricsAgentID != id || principal == "" {
-		return false
+	if h.Identity == nil || h.Identity.Store == nil {
+		return errors.New("sticky identity registry unavailable")
+	}
+	if c == nil || c.metricsAgentID != id || principal == "" {
+		return errOutboundDenied
 	}
 	a, err := h.Identity.Store.GetAgent(ctx, id)
-	if err != nil || a.State != identity.AgentActive || a.OwnerLC != principal || AgentKeyID(principal) != c.keyID || a.NameLC() != c.sessionName {
-		return false
+	if errors.Is(err, identity.ErrNotFound) {
+		return errOutboundDenied
+	}
+	if err != nil {
+		return err
+	}
+	if a == nil {
+		return errors.New("sticky target lookup incomplete")
+	}
+	if a.State != identity.AgentActive || a.OwnerLC != principal || AgentKeyID(principal) != c.keyID || a.NameLC() != c.sessionName {
+		return errOutboundDenied
 	}
 	u, err := h.Identity.Store.GetUser(ctx, principal)
-	return err == nil && u.State == identity.UserActive
+	if errors.Is(err, identity.ErrNotFound) {
+		return errOutboundDenied
+	}
+	if err != nil {
+		return err
+	}
+	if u == nil {
+		return errors.New("sticky owner lookup incomplete")
+	}
+	if u.State != identity.UserActive {
+		return errOutboundDenied
+	}
+	return nil
 }

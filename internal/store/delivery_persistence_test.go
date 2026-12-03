@@ -2,6 +2,7 @@ package store
 
 import (
 	"context"
+	"path/filepath"
 	"testing"
 	"time"
 
@@ -184,5 +185,80 @@ func TestDeliveryPersistenceOldDeadOnlyInventoryNoResurrection(t *testing.T) {
 	var total, dead int
 	if err := db.db.QueryRowContext(ctx, `SELECT count(*),sum(CASE WHEN state='dead' THEN 1 ELSE 0 END) FROM session_delivery`).Scan(&total, &dead); err != nil || total != 4 || dead != 4 {
 		t.Fatalf("DBP_OLD_FACTS_PRESERVED: total=%d dead=%d err=%v", total, dead, err)
+	}
+}
+
+func TestDeliveryPersistenceReopenKeepsOriginalAndOwnedFacts(t *testing.T) {
+	ctx := context.Background()
+	path := filepath.Join(t.TempDir(), "restart.db")
+	db, err := OpenSQLite(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = db.Migrate(ctx); err != nil {
+		db.Close()
+		t.Fatal(err)
+	}
+	now := time.Now().UTC()
+	for _, d := range []model.SessionDelivery{
+		{ID: "restart-original", KeyID: "k", SessionName: "seat", SourceMessageID: "source-original", Envelope: `{}`, State: "queued", CreatedAt: now.Add(-48 * time.Hour)},
+		{ID: "restart-historic", KeyID: "k", SessionName: "seat", SourceMessageID: "source-historic", Envelope: `{}`, State: "dead", LastError: "delivery_expired", CreatedAt: now.Add(-48 * time.Hour)},
+		{ID: "restart-owned", KeyID: "k", SessionName: "seat", SourceMessageID: "source-owned", Envelope: `{}`, State: "queued", CreatedAt: now.Add(-48 * time.Hour)},
+	} {
+		if err = db.EnqueueSessionDelivery(ctx, d); err != nil {
+			db.Close()
+			t.Fatal(err)
+		}
+	}
+	if _, err = db.db.ExecContext(ctx, `UPDATE session_delivery SET ack_protocol=2,ack_generation=7,processing_mode='driver' WHERE id IN ('restart-original','restart-owned')`); err != nil {
+		db.Close()
+		t.Fatal(err)
+	}
+	if _, err = db.db.ExecContext(ctx, `UPDATE session_delivery SET state='admission_unknown',delivered_at=?,last_error='model_admission_unknown' WHERE id='restart-owned'`, now.Format(time.RFC3339Nano)); err != nil {
+		db.Close()
+		t.Fatal(err)
+	}
+	for i := 0; i < 35; i++ {
+		if _, _, _, err = db.FailSessionDeliveryRetryable(ctx, "restart-original", "cli_unavailable", now, time.Second, time.Minute, 30); err != nil {
+			db.Close()
+			t.Fatal(err)
+		}
+	}
+	if err = db.Close(); err != nil {
+		t.Fatal(err)
+	}
+	db, err = OpenSQLite(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if err = db.Migrate(ctx); err != nil {
+		t.Fatal(err)
+	}
+	at := now.Add(72 * time.Hour)
+	if _, err = db.SweepSessionDeliveryFailures(ctx, at); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = db.ReleaseSessionDeliveryLeases(ctx, "k", "seat", "restart", at); err != nil {
+		t.Fatal(err)
+	}
+	original, err := db.ClaimSessionDelivery(ctx, "k", "seat", at)
+	if err != nil || original == nil || original.ID != "restart-original" || original.SourceMessageID != "source-original" || original.AckProtocol != 2 || original.AckGeneration != 7 {
+		t.Fatalf("DBP_REAL_REOPEN_ORIGINAL: %+v %v", original, err)
+	}
+	var failures int
+	if err = db.db.QueryRowContext(ctx, `SELECT failed_count FROM session_delivery WHERE id='restart-original'`).Scan(&failures); err != nil || failures != 35 {
+		t.Fatalf("restart failed count=%d err=%v", failures, err)
+	}
+	owned, _ := db.GetSessionDelivery(ctx, "restart-owned")
+	if owned == nil || owned.State != "admission_unknown" || owned.DeliveredAt == nil || owned.AckGeneration != 7 {
+		t.Fatalf("DBP_REOPEN_NO_NATIVE_REPLAY: %+v", owned)
+	}
+	old, _ := db.GetSessionDelivery(ctx, "restart-historic")
+	if old == nil || old.State != "dead" {
+		t.Fatalf("DBP_REOPEN_NO_RESURRECTION: %+v", old)
+	}
+	if d, err := db.ClaimSessionDelivery(ctx, "k", "seat", at); err != nil || d != nil {
+		t.Fatalf("DBP_REOPEN_OWNED_NOT_CLAIMABLE: %+v %v", d, err)
 	}
 }

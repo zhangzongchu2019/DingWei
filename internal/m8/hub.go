@@ -75,6 +75,9 @@ type ViewPageUnlockRequest struct {
 }
 
 type Hub struct {
+	deliveryCustodyMu     sync.Mutex
+	deliveryCustodyCursor string
+
 	receiverBacklogViews    map[string]*receiverBacklogView // mu; bounded observational cache
 	receiverBacklogWorkers  chan struct{}                   // mu; nonblocking admission, max8
 	fr1DispatchLanes        stickyLanes
@@ -5221,7 +5224,12 @@ func (h *Hub) drainSessionDeliveries(ctx context.Context, c *sessionClient) {
 			}
 			return
 		}
-		if !h.stickyDeliveryAllowed(ctx, c, env) {
+		if stickyErr := h.stickyDeliveryCheck(ctx, c, env); stickyErr != nil {
+			if !errors.Is(stickyErr, errOutboundDenied) {
+				_ = h.Repo.UpdateSessionDelivery(ctx, d.ID, "queued", "sticky_identity_unavailable", h.now().Add(5*time.Second))
+				h.scheduleSessionDeliveryDrain(c, 5*time.Second)
+				return
+			}
 			if h.Repo.UpdateSessionDelivery(ctx, d.ID, "dead", "r14_target_unavailable", time.Now().UTC()) != nil {
 				return
 			}
@@ -5358,7 +5366,6 @@ const (
 	defaultDeliveryFailedBackoffBase = 2 * time.Second
 	defaultDeliveryFailedBackoffCap  = 300 * time.Second
 	defaultDeliveryFailedMax         = 30
-	deliveryRetryExhaustedCode       = "retry_exhausted"
 )
 
 func (h *Hub) deliveryFailedRetryParams() (time.Duration, time.Duration, int) {
@@ -5373,27 +5380,6 @@ func (h *Hub) deliveryFailedRetryParams() (time.Duration, time.Duration, int) {
 		maxFailed = defaultDeliveryFailedMax
 	}
 	return base, maxDelay, maxFailed
-}
-
-// notifyDeliveryRetryExhausted 连续失败到限转 dead 时给发送方一条可见的投递失败通知：原因码＋最后一次失败原因。
-func (h *Hub) notifyDeliveryRetryExhausted(ctx context.Context, d model.SessionDelivery, failed int, lastReason string) {
-	if d.SourceType == "failure_notice" || d.Provenance == model.FailureNoticeProvenance {
-		return
-	}
-	if h.drainDurableFailureNotice(ctx, d) {
-		return
-	}
-	var original model.Envelope
-	if json.Unmarshal([]byte(d.Envelope), &original) != nil || original.From == "" {
-		return
-	}
-	notice := model.Envelope{ID: "delivery_failed_" + randomHex(8), From: sessionAddress(d.SessionName, d.KeyID), To: original.From,
-		Body: fmt.Sprintf("消息投递失败，已连续重试 %d 次仍未成功，不再重投（原因码 %s；最后一次失败原因：%s）", failed, deliveryRetryExhaustedCode, lastReason),
-		Meta: map[string]any{"type": "delivery_status", "no_mirror": true, "system": true,
-			"delivery_id": d.ID, "reason_code": deliveryRetryExhaustedCode, "last_error": lastReason}}
-	if err := h.RouteEnvelope(ctx, notice); err != nil {
-		log.Printf("session delivery dead notice route failed delivery_id=%s err=%v", d.ID, err)
-	}
 }
 
 func (h *Hub) notifyDeliveryQueued(ctx context.Context, d model.SessionDelivery, position int) {

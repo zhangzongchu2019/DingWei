@@ -90,31 +90,24 @@ func TestSessionDeliveryClaimBypassesExpiredDeliveredAndIsMonotonic(t *testing.T
 	}
 }
 
-func TestExpireSessionDeliveriesReturnsOnlyNewTerminalRows(t *testing.T) {
+func TestExpireSessionDeliveriesRetainsOldAndFreshRows(t *testing.T) {
 	db, ctx := newTestSQLite(t)
 	now := time.Now().UTC()
-	for _, d := range []model.SessionDelivery{
-		{ID: "dlv_old", KeyID: "key", SessionName: "home", Envelope: `{}`, SourceMessageID: "msg_old", CreatedAt: now.Add(-31 * time.Minute)},
-		{ID: "dlv_fresh", KeyID: "key", SessionName: "home", Envelope: `{}`, SourceMessageID: "msg_fresh", CreatedAt: now},
-		{ID: "dlv_other", KeyID: "key", SessionName: "other", Envelope: `{}`, SourceMessageID: "msg_other", CreatedAt: now.Add(-31 * time.Minute)},
-	} {
+	for _, d := range []model.SessionDelivery{{ID: "dlv_old", KeyID: "key", SessionName: "home", Envelope: `{}`, CreatedAt: now.Add(-31 * time.Minute)}, {ID: "dlv_fresh", KeyID: "key", SessionName: "home", Envelope: `{}`, CreatedAt: now}, {ID: "dlv_other", KeyID: "key", SessionName: "other", Envelope: `{}`, CreatedAt: now.Add(-31 * time.Minute)}} {
 		if err := db.EnqueueSessionDelivery(ctx, d); err != nil {
 			t.Fatal(err)
 		}
 	}
-	expired, err := db.ExpireSessionDeliveries(ctx, "key", "home", now)
-	if err != nil || len(expired) != 1 || expired[0].ID != "dlv_old" ||
-		expired[0].State != "dead" || expired[0].LastError != "delivery_expired" {
-		t.Fatalf("expired deliveries = %+v, %v", expired, err)
+	for i := 0; i < 2; i++ {
+		ended, err := db.ExpireSessionDeliveries(ctx, "key", "home", now)
+		if err != nil || len(ended) != 0 {
+			t.Fatalf("expiry: %+v %v", ended, err)
+		}
 	}
-	again, err := db.ExpireSessionDeliveries(ctx, "key", "home", now)
-	if err != nil || len(again) != 0 {
-		t.Fatalf("repeat expiry = %+v, %v", again, err)
-	}
-	for id, want := range map[string]string{"dlv_old": "dead", "dlv_fresh": "queued", "dlv_other": "queued"} {
+	for _, id := range []string{"dlv_old", "dlv_fresh", "dlv_other"} {
 		got, err := db.GetSessionDelivery(ctx, id)
-		if err != nil || got == nil || got.State != want {
-			t.Fatalf("%s state=%+v err=%v, want %s", id, got, err, want)
+		if err != nil || got == nil || got.State != "queued" {
+			t.Fatalf("old/fresh/other must remain queued: %+v %v", got, err)
 		}
 	}
 }
@@ -145,7 +138,7 @@ func TestCapabilityPendingDeliveryResolvesOnceAndOldClaimFilterIgnoresIt(t *test
 	}
 }
 
-func TestCapabilityPendingDeliveryRejectsAndExpiresWithoutReconnect(t *testing.T) {
+func TestCapabilityPendingDeliveryRejectsOnlyOnRealUnsupported(t *testing.T) {
 	db, ctx := newTestSQLite(t)
 	now := time.Now().UTC()
 	unsupported := model.SessionDelivery{ID: "dw-dlv_noack", KeyID: "fresh", SessionName: "noack", Envelope: `{}`, SourceMessageID: "source-noack", SourceType: "session_inbound", Provenance: "capability_pending_ack_v1", State: "capability_pending", CreatedAt: now}
@@ -163,16 +156,17 @@ func TestCapabilityPendingDeliveryRejectsAndExpiresWithoutReconnect(t *testing.T
 	if claimed, err := db.ClaimSessionDelivery(ctx, known.KeyID, known.SessionName, now); err != nil || claimed == nil || claimed.ID != known.ID {
 		t.Fatalf("ack=false must not alter known queued delivery: %+v err=%v", claimed, err)
 	}
-	expired, err := db.ExpireCapabilityPendingSessionDeliveries(ctx, now)
-	if err != nil || len(expired) != 1 || expired[0].ID != expiring.ID || expired[0].LastError != "delivery_capability_unconfirmed_expired" {
-		t.Fatalf("never-reconnected expiry=%+v err=%v", expired, err)
+	retained, err := db.ExpireCapabilityPendingSessionDeliveries(ctx, now)
+	if err != nil || len(retained) != 0 {
+		t.Fatalf("capability wait timed out: %+v %v", retained, err)
 	}
-	for _, id := range []string{unsupported.ID, expiring.ID} {
+	for id, want := range map[string]string{unsupported.ID: "dead", expiring.ID: "capability_pending"} {
 		got, err := db.GetSessionDelivery(ctx, id)
-		if err != nil || got == nil || got.State != "dead" {
-			t.Fatalf("dead delivery id=%s got=%+v err=%v", id, got, err)
+		if err != nil || got == nil || got.State != want {
+			t.Fatalf("%s expected%s got%+v err%v", id, want, got, err)
 		}
 	}
+
 }
 
 func TestCapabilityPendingConcurrentCapabilityReconnectAndExpirySettleOnce(t *testing.T) {
@@ -220,12 +214,15 @@ func TestCapabilityPendingConcurrentCapabilityReconnectAndExpirySettleOnce(t *te
 	for count := range deadCounts {
 		totalDead += count
 	}
-	if totalDead != 1 {
-		t.Fatalf("capability/reconnect/expiry terminal rows=%d, want exactly 1", totalDead)
+	if totalDead < 0 || totalDead > 1 {
+		t.Fatalf("capability race terminal count=%d", totalDead)
 	}
 	got, err := db.GetSessionDelivery(ctx, pending.ID)
-	if err != nil || got == nil || got.State != "dead" {
-		t.Fatalf("concurrent settle delivery=%+v err=%v", got, err)
+	if err != nil || got == nil || (got.State != "dead" && got.State != "queued") || ((got.State == "dead") != (totalDead == 1)) {
+		t.Fatalf("actual capability wins once: state=%+v count=%d err=%v", got, totalDead, err)
+	}
+	if got.State == "dead" && got.LastError != "delivery_ack_unsupported" {
+		t.Fatal("timer manufactured a capability refusal")
 	}
 	prior, err := db.GetSessionDelivery(ctx, alreadyDead.ID)
 	if err != nil || prior == nil || prior.State != "dead" || prior.LastError != "prior_terminal" {

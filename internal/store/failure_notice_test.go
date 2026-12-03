@@ -40,7 +40,7 @@ func TestFailureNoticeAtomicRollbackAndSameIDRetry(t *testing.T) {
 	if _, err := db.db.ExecContext(ctx, `CREATE TRIGGER fail_notice BEFORE INSERT ON session_delivery WHEN NEW.source_type='failure_notice' BEGIN SELECT RAISE(ABORT,'synthetic notice insert fault'); END`); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := db.ExpireSessionDeliveries(ctx, "other", "target", now); err == nil {
+	if err := db.UpdateSessionDelivery(ctx, d.ID, "dead", "outbound_permission_denied", now); err == nil {
 		t.Fatal("notice insert fault must abort original terminal transition")
 	}
 	got, _ := db.GetSessionDelivery(ctx, d.ID)
@@ -50,7 +50,7 @@ func TestFailureNoticeAtomicRollbackAndSameIDRetry(t *testing.T) {
 	if _, err := db.db.ExecContext(ctx, `DROP TRIGGER fail_notice`); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := db.ExpireSessionDeliveries(ctx, "other", "target", now); err != nil {
+	if err := db.UpdateSessionDelivery(ctx, d.ID, "dead", "outbound_permission_denied", now); err != nil {
 		t.Fatal(err)
 	}
 	id := model.FailureNoticeDeliveryID(d.ID)
@@ -79,11 +79,11 @@ func TestFailureNoticeAtomicRollbackAndSameIDRetry(t *testing.T) {
 	if notice.KeyID != "source" || notice.SessionName != "sender" || notice.Provenance != model.FailureNoticeProvenance || env.Meta["kind"] != "reply" {
 		t.Fatalf("notice identity/semantics %+v %+v", notice, env.Meta)
 	}
-	first, err := db.ClaimSessionDelivery(ctx, "source", "sender", now)
+	first, err := db.ClaimSessionDelivery(ctx, "source", "sender", notice.NextAttemptAt)
 	if err != nil || first == nil || first.ID != id {
 		t.Fatalf("claim %+v %v", first, err)
 	}
-	retry, err := db.ClaimSessionDelivery(ctx, "source", "sender", now.Add(2*time.Second))
+	retry, err := db.ClaimSessionDelivery(ctx, "source", "sender", notice.NextAttemptAt.Add(2*time.Second))
 	if err != nil || retry == nil || retry.ID != id {
 		t.Fatalf("lost ACK must retry same ID: %+v %v", retry, err)
 	}
@@ -103,48 +103,33 @@ func TestFailureNoticeAtomicRollbackAndSameIDRetry(t *testing.T) {
 		t.Fatalf("recursive/duplicate notices %d", count)
 	}
 }
-func TestFailureNoticeGlobalSweepEveryNonterminalState(t *testing.T) {
+func TestFailureNoticeGlobalSweepPreservesNonterminalStates(t *testing.T) {
 	db, now := noticeFixture(t)
 	ctx := context.Background()
-	for _, state := range []string{"queued", "sent", "delivered", "injected", "capability_pending", "other_pending"} {
-		d := noticeOriginal(t, db, "expire-"+state, state, "", now.Add(-31*time.Minute))
+	states := []string{"queued", "sent", "delivered", "injected", "capability_pending", "other_pending", "processed", "dead", "cancelled"}
+	for _, state := range states {
+		d := noticeOriginal(t, db, "retain-"+state, state, "", now.Add(-31*time.Minute))
 		if state == "capability_pending" {
 			db.db.ExecContext(ctx, `UPDATE session_delivery SET provenance='capability_pending_ack_v1' WHERE id=?`, d.ID)
 		}
 	}
-	for _, state := range []string{"processed", "dead", "cancelled"} {
-		noticeOriginal(t, db, "terminal-"+state, state, "unlisted", now.Add(-time.Hour))
-	}
-	noticeOriginal(t, db, "fresh", "queued", "", now)
-	attempt := noticeOriginal(t, db, "attempt-cap", "queued", "", now)
-	db.db.ExecContext(ctx, `UPDATE session_delivery SET attempts=12 WHERE id=?`, attempt.ID)
-	rows, err := db.SweepSessionDeliveryFailures(ctx, now)
-	if err != nil || len(rows) != 7 {
-		t.Fatalf("sweep %d %v", len(rows), err)
-	}
-	for _, d := range rows {
-		n, _ := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID(d.ID))
-		if n == nil {
-			t.Fatalf("missing notice %s", d.ID)
+	db.db.ExecContext(ctx, `UPDATE session_delivery SET attempts=12 WHERE id='retain-queued'`)
+	for _, at := range []time.Time{now, now.Add(365 * 24 * time.Hour)} {
+		rows, err := db.SweepSessionDeliveryFailures(ctx, at)
+		if err != nil || len(rows) != 0 {
+			t.Fatalf("DBP_SWEEP_NOT_TIME_TERMINAL: %+v %v", rows, err)
+		}
+		for _, state := range states {
+			d, _ := db.GetSessionDelivery(ctx, "retain-"+state)
+			if d.State != state {
+				t.Fatalf("DBP_SWEEP_STATE: want=%s got=%+v", state, d)
+			}
 		}
 	}
-	for _, state := range []string{"processed", "dead", "cancelled"} {
-		d, _ := db.GetSessionDelivery(ctx, "terminal-"+state)
-		if d.State != state {
-			t.Fatal("terminal state changed")
-		}
-	}
-	fresh, _ := db.GetSessionDelivery(ctx, "fresh")
-	if fresh.State != "queued" {
-		t.Fatal("fresh row expired")
-	}
-	if _, err := db.SweepSessionDeliveryFailures(ctx, now.Add(31*time.Minute)); err != nil {
-		t.Fatal(err)
-	}
-	var count int
-	db.db.QueryRowContext(ctx, `SELECT count(*) FROM session_delivery WHERE source_type='failure_notice'`).Scan(&count)
-	if count != 8 {
-		t.Fatalf("notice expiry must not recurse: got %d", count)
+	var n int
+	db.db.QueryRow(`SELECT count(*) FROM session_delivery WHERE source_type='failure_notice'`).Scan(&n)
+	if n != 0 {
+		t.Fatalf("DBP_NO_TIMER_NOTICE: %d", n)
 	}
 }
 func TestFailureNoticeRecentDeadBackfillAndConcurrentSweep(t *testing.T) {
@@ -175,10 +160,10 @@ func TestFailureNoticeRecentDeadBackfillAndConcurrentSweep(t *testing.T) {
 	}
 	var count int
 	db.db.QueryRowContext(ctx, `SELECT count(*) FROM session_delivery WHERE source_type='failure_notice'`).Scan(&count)
-	if count != 3 {
+	if count != 1 {
 		t.Fatalf("backfill duplicated/outside window: %d", count)
 	}
-	excluded := []string{"historical-retry", "too-old", "unknown", "future"}
+	excluded := []string{"historical-retry", "too-old", "unknown", "future", "recent-delivery_expired", "recent-delivery_capability_unconfirmed_expired"}
 	for _, reason := range reasons {
 		excluded = append(excluded, "31min-"+reason)
 	}
@@ -189,30 +174,24 @@ func TestFailureNoticeRecentDeadBackfillAndConcurrentSweep(t *testing.T) {
 		}
 	}
 }
-func TestFailureNoticeRetryExhaustionIsAtomic(t *testing.T) {
+func TestFailureNoticeRetryBudgetDoesNotManufactureFailure(t *testing.T) {
 	db, now := noticeFixture(t)
 	ctx := context.Background()
 	d := noticeOriginal(t, db, "retry", "queued", "", now)
-	db.db.ExecContext(ctx, `CREATE TRIGGER fail_notice BEFORE INSERT ON session_delivery WHEN NEW.source_type='failure_notice' BEGIN SELECT RAISE(ABORT,'synthetic'); END`)
-	if _, _, _, err := db.FailSessionDeliveryRetryable(ctx, d.ID, "cli_unavailable", now, time.Second, time.Minute, 1); err == nil {
-		t.Fatal("fault not propagated")
+	if _, err := db.db.Exec(`CREATE TRIGGER fail_notice BEFORE INSERT ON session_delivery WHEN NEW.source_type='failure_notice' BEGIN SELECT RAISE(ABORT,'synthetic'); END`); err != nil {
+		t.Fatal(err)
+	}
+	dead, failed, next, err := db.FailSessionDeliveryRetryable(ctx, d.ID, "cli_unavailable", now, time.Second, time.Minute, 1)
+	if err != nil || dead || failed != 1 || next.IsZero() {
+		t.Fatalf("DBP_RETRY_NO_TERMINAL_NOTICE: dead=%v n=%d next=%v err=%v", dead, failed, next, err)
 	}
 	got, _ := db.GetSessionDelivery(ctx, d.ID)
-	if got.State != "queued" {
-		t.Fatal("retry dead committed without notice")
-	}
-	db.db.ExecContext(ctx, `DROP TRIGGER fail_notice`)
-	dead, failed, _, err := db.FailSessionDeliveryRetryable(ctx, d.ID, "cli_unavailable", now, time.Second, time.Minute, 1)
-	if err != nil || !dead || failed != 1 {
-		t.Fatalf("retry %+v %d %v", dead, failed, err)
-	}
-	got, _ = db.GetSessionDelivery(ctx, d.ID)
-	if got.LastError != "cli_unavailable" {
-		t.Fatal("original retry diagnostic lost")
+	if got.State != "queued" || got.LastError != "cli_unavailable" {
+		t.Fatalf("retry diagnostic lost: %+v", got)
 	}
 	n, _ := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID(d.ID))
-	if n == nil || !strings.Contains(n.Envelope, "retry_exhausted") {
-		t.Fatal("notice missing")
+	if n != nil {
+		t.Fatal("retry count manufactured a failure notice")
 	}
 }
 func TestFailureNoticeOnlyKnownACKSessionSource(t *testing.T) {
@@ -251,8 +230,10 @@ func TestFailureNoticeDistinctTargetsSharingOriginalMessageID(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	if _, err := db.SweepSessionDeliveryFailures(ctx, now); err != nil {
-		t.Fatal(err)
+	for _, target := range []string{"a", "b"} {
+		if err := db.UpdateSessionDelivery(ctx, "failed-"+target, "dead", "outbound_permission_denied", now); err != nil {
+			t.Fatal(err)
+		}
 	}
 	for _, target := range []string{"a", "b"} {
 		n, _ := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID("failed-"+target))
@@ -280,6 +261,19 @@ func TestFailureNoticeSafeTargetAndChineseReason(t *testing.T) {
 			}
 			if err := db.UpdateSessionDelivery(ctx, d.ID, "dead", reason, now); err != nil {
 				t.Fatal(err)
+			}
+			if model.SessionDeliveryTransientReason(reason) {
+				// Retired reasons retain their historical display meaning, but
+				// no new terminal or notice may be manufactured from them.
+				if failureNoticeReasonText(reason) != meaning {
+					t.Fatal("historical Chinese reason changed")
+				}
+				got, _ := db.GetSessionDelivery(ctx, d.ID)
+				n, _ := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID(d.ID))
+				if got.State != "queued" || n != nil {
+					t.Fatalf("retired transport reason created terminal/notice: %+v %+v", got, n)
+				}
+				return
 			}
 			n, err := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID(d.ID))
 			if err != nil || n == nil {

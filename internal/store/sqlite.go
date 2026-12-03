@@ -2395,8 +2395,8 @@ func (s *SQLite) UpdateSessionDelivery(ctx context.Context, id, state, errText s
 	// An old caller or untyped legacy ACK cannot turn transport pressure into a
 	// permanent failure. Do not regress a durable receipt or resurrect a terminal.
 	if state == "dead" && model.SessionDeliveryTransientReason(errText) {
-		if nextAttemptAt.IsZero() {
-			nextAttemptAt = s.now().UTC().Add(model.SessionDeliveryPressureBackoff)
+		if minimum := s.now().UTC().Add(model.SessionDeliveryPressureBackoff); nextAttemptAt.IsZero() || nextAttemptAt.Before(minimum) {
+			nextAttemptAt = minimum
 		}
 		_, err := s.db.ExecContext(ctx, `UPDATE session_delivery SET
    state=CASE WHEN state='capability_pending' THEN state ELSE 'queued' END,
