@@ -21,3 +21,5 @@
 2026-12-03 coder56solzzc，按组长07:54Z补充（本席入信0c0d3d3616c549bc87ace8030a6dd3e7）改零等待：普通本地submit/status还原；Hub受理/查单只读就绪缓存、冷缓存省略，新增独立--backlog复用已有只读IPC；后台聚合单Agent1项/全局8并发/4096项/50ms预算，缓存5秒，旧连接失效。实际慢2秒与挂起下，原双CLI各1创建/1物理投递、托管WS先返原状态，两模式均绿。下一步：恢复同步等待的真撤修、基线同类租约窗口验证、新SOURCE完整门。
 
 2026-12-03 coder56solzzc，d3dabd667后补连接池隔离：新回归持有唯一业务SQLite连接时，积压读取红DBL_BACKLOG_SEPARATE_READ_POOL；改为启动时规范路径生成独立mode=ro/query_only连接，继承零写模式，不占业务连接、不建缺失库。另已实跑原基线1d原幂等格绿，仅晚1200ms观测就2物理/1创建、attempts=2，证明既有1秒租约窗口，非客户端新建；列既有测试时序风险，不改原重投或判据。下一步：新SOURCE重跑全门。
+
+2026-12-03 coder56solzzc，fde687c9e构建门在repo-boundary先红（裸sql.Open从5增6），未放宽闸/允许清单，改为复用repo.OpenSQLite+真实keyID/AgentID AccessCtx；保持独立只读池和SQL精确过滤，不用SystemCtx/PendingCtx。保留原门红，下一步新SOURCE整门。
