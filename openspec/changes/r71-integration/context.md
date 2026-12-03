@@ -7,3 +7,5 @@
 环境：Go官方1.22.2、Node22、锁Python；TOOLCHAIN.txt钉真实可执行件/摘要。allowlist剥SH_与DINGWEI_，显式隔离HOME/WP/短TMPDIR，普通UID；临时PG通过缓存包装器、无生产DSN。浏览器WebKit可用wrapper与TLS依赖原样进receipt，缺环境不能当Chromium成功。
 
 无凭据/新外部组件，无部署/main权限；R71优先，P2bc在5719f3bc在办检查点暂停，P2a冻结70a不动。
+
+PWA交互修复入口：internal/m8/console_pwa.go addConsolePWAMetadata；常驻真实模板回归TestConsolePWARealConsoleControlsStayInToolbar；浏览器view-service/console-pwa-layout-regression.js。老0d证据在外部私有/tmp/r71-integration-evidence-20261203，最终随新SOURCE交件入Git；不把老版已绿门冒充新SOURCE。

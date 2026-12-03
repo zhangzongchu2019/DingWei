@@ -103,9 +103,10 @@ func (h *Hub) HandleConsolePWAAsset(w http.ResponseWriter, r *http.Request) {
 func addConsolePWAMetadata(page string) string {
 	const head = `<link rel="manifest" href="/console/pwa/manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/console/pwa/assets/apple-touch-icon-832a6359cc127e8e.png"><meta name="theme-color" content="#1d4e79">`
 	controls := `<aside id="pwaControls" aria-label="应用安装与更新"><div id="pwaInstallHelp" hidden><span>iOS Safari：分享 → 添加到主屏幕</span><button id="pwaInstallHelpClose" type="button" aria-label="关闭安装提示">关闭</button></div><button id="pwaInstall" type="button" hidden>安装应用</button><button id="pwaUpdate" type="button" hidden>更新应用</button></aside>`
-	const toolbarMarker = `<div id=tabs></div></div><div id=panes>`
+	// Only the tabs belong to this insertion point; adjacent panels may vary.
+	const toolbarMarker = `<div id=tabs></div>`
 	if strings.Contains(page, toolbarMarker) {
-		page = strings.Replace(page, toolbarMarker, `<div id=tabs></div>`+strings.Replace(controls, `id="pwaControls"`, `id="pwaControls" class="pwa-toolbar-controls"`, 1)+`</div><div id=panes>`, 1)
+		page = strings.Replace(page, toolbarMarker, toolbarMarker+strings.Replace(controls, `id="pwaControls"`, `id="pwaControls" class="pwa-toolbar-controls"`, 1), 1)
 	} else {
 		page += controls
 	}

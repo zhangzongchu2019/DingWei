@@ -19,3 +19,12 @@ r71 MUST 从1d5941bc按序no-ff合入0eaf8460、dbe172e2、70a8baf4，不并其�
 
 - **WHEN** 构建/helper制包与所有门结束
 - **THEN** 提供SOURCE/tree、四件与helper包SHA、原日志与清单；未跑/失败/缺环境不得换算PASS
+
+### Requirement: R71-INT-003 实际 Console 工具栏兼容积压区
+
+PWA 控件注入 MUST 仅锚定 tabs 本身，不依赖 panes 或其它下一兄弟紧邻。真实 Console 模板中的控件 SHALL 位于工具栏流内，积压区与 panes 保留原顺序；真实模板若落入末尾 fixed 兜底，常驻回归 MUST 失败。
+
+#### Scenario: 积压区与 PWA 共存
+
+- **WHEN** 真实 consolePageHTML 包含 tabs、积压区与 panes，追加 PWA 元数据
+- **THEN** 控件仅出现一次、带 pwa-toolbar-controls 且位于工具栏内；撤回旧相邻串锚时该业务断言失败，原浏览器布局回归修后通过
