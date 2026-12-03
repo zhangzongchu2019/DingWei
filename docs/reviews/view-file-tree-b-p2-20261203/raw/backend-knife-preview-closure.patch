@@ -1,0 +1,13 @@
+diff --git a/internal/repotree/preview.go b/internal/repotree/preview.go
+index 21fc20031..cd6b0d963 100644
+--- a/internal/repotree/preview.go
++++ b/internal/repotree/preview.go
+@@ -109,7 +109,7 @@ func BuildPreview(repoID, commit, filePath string, blob Blob) Preview {
+ 	}
+ 	seen := make(map[string]bool)
+ 	for _, match := range imageRE.FindAllStringSubmatch(string(masked), -1) {
+-		resolved, ok := resolveImageSource(filePath, match[2])
++		resolved, ok := match[2], true
+ 		if !ok {
+ 			continue
+ 		}

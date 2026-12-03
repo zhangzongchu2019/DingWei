@@ -1,0 +1,9 @@
+AssertionError [ERR_ASSERTION]: byte-budget.md placeholder budget
+    at /home/is3/work/dingwei-r53-review/view-service/repo-tree-preview-regression.js:61:784 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

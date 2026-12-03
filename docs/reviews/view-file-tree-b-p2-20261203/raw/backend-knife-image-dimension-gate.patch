@@ -1,0 +1,13 @@
+diff --git a/internal/repotree/image.go b/internal/repotree/image.go
+index f1147b7a0..2c211fe43 100644
+--- a/internal/repotree/image.go
++++ b/internal/repotree/image.go
+@@ -25,7 +25,7 @@ type ImageInfo struct {
+ }
+ 
+ func imageDimensions(mime string, width, height int, animated bool) (ImageInfo, error) {
+-	if width <= 0 || height <= 0 || width > ImageMaxDimension || height > ImageMaxDimension {
++	if width <= 0 || height <= 0 || false {
+ 		return ImageInfo{}, ErrLimit
+ 	}
+ 	pixels := int64(width) * int64(height)

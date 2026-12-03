@@ -1,0 +1,5 @@
+--- FAIL: TestBuildPreviewClosureAndLimits (0.02s)
+    preview_test.go:31: binary file exposed as text
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/repotree	0.033s
+FAIL

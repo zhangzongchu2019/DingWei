@@ -1,0 +1,15 @@
+{
+  "task": "S-VIEW-FILE-TREE-B-IMPL",
+  "slice": "P2 preview, authorized images and downloads",
+  "branch": "k31t2075/view-file-tree-b-p2-20261203",
+  "p1_frozen_base": "71baa9b9bd79ea5c687d471b4742b96435cdd224",
+  "implementation_checkpoint": "78aa121bc21ded7ec6495a7a73217b3ff000d68e",
+  "product_checkpoint": "194aaf634dbe133ba22ce7722d8c6799000212a4",
+  "main_merged": "1d5941bc690182d7c54250833e665229f9614cb5",
+  "design": "dacf78cd61b2697db0eb99a2120ce2732c4ada97",
+  "approved_deviation": "㊿-补250 C-01 甲: parent md-render-core generates srcdoc; iframe has neither allow-scripts nor allow-same-origin",
+  "playwright_version": "1.45.3",
+  "chromium": "127.0.6533.17 / v1124",
+  "webkit": "v2035 installed; host dependencies unavailable; NOT_RUN",
+  "openspec": "1.16.0"
+}

@@ -1,0 +1,5 @@
+--- FAIL: TestRepoTreePreviewImageClosureAndDownload (0.00s)
+    console_repotree_test.go:207: animation entered inline data path: 200 {"mime":"image/gif","width":1,"height":1,"pixels":1,"animated":true,"image_id":"d29f5a9a526936672a0c93eeaaad5a4d86e235877e26e55787c67fe20834158a","oid":"dddddddddddddddddddddddddddddddddddddddd","size":91,"data_url":"data:image/gif;base64,R0lGODlhAQABAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQAAQAAACwAAAAAAQABAIAAAAD///8CAkQBACH5BAABAAAALAAAAAABAAEAgAAAAP///wICRAEAOw=="}
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.034s
+FAIL

@@ -3,9 +3,9 @@
 - [x] T-01 建立change与P1迁移0123候选、repo_grants及默认零授权／AG generation PG测试。
 - [x] T-02 实现manifest/pin/LocalGit/cursor与授权双核，完成N1～N6和同步、路径、撤权、304变异刀。
 - [x] T-03 装配m8/Console只读及管理API，接View树面板与双浏览器格，P1整门后交审。（P1 Chromium PASS；WebKit 因宿主依赖缺失 NOT_RUN，经组长裁定不阻送审。）
-- [ ] T-04 P2按㊿-补250甲案实现预览、授权图片/下载和全部预算刀，记录批准偏差并交coder56复核。
+- [x] T-04 P2按㊿-补250甲案实现预览、授权图片/下载和全部预算刀，记录批准偏差并交coder56复核。
 - [ ] T-05 P3实现复制冻结确认、弹窗、管理页与总门；外部lite依裁定BLOCKED/NOT_RUN。
-- [x] T-06 每片merge当时main，交SOURCE、run-build-tests、PG strict整包、双浏览器、变异红绿及ls-remote；不合main、不部署、不升版本位。（P1 标准 helper 门照实记 rc1；helper 门以基线对照放行，待 DEF-GUIDE 修复进 main 后补跑。）
+- [x] T-06 每片merge当时main，交SOURCE、run-build-tests、PG strict整包、双浏览器、变异红绿及ls-remote；不合main、不部署、不升版本位。（P1 标准 helper 门照实记 rc1；helper 门以基线对照放行，待 DEF-GUIDE 修复进 main 后补跑。P2 标准门正式 rc0，Claude/Codex 各1485/1485。）
 
 ## 交接记录
 
@@ -18,3 +18,5 @@
 2026-12-03 k31t2075.zzc；parent=5435ecb0bce28b87de3e7a20003fe54fbd139eb5。完成：按组长两项裁定，一次性 scratch 树仅以 qwen 0b67f7d18b5c3d3efaf10146a8cf7b707eb64496 的 test_guide_staging.py 替换本 tip 同路径文件，其余保持本 tip；Codex 完整 profile rc0，1485/1485（1473+12），修复文件未提交进本分支。干净 main 同格红对照保留，标准 run-build-tests 仍照实记 rc1；helper 门以基线对照放行，待 DEF-GUIDE 修复进 main 后 merge main 并正式补跑。WebKit 使用既有 Playwright 1.45.3 安装 build v2035 至 /home/is3/.cache/ms-playwright/webkit-2035；宿主依赖缺失且不做 root install-deps，WebKit NOT_RUN，按裁定不阻 P1 送审。本提交仅勾 T-03/T-06 与补交接，产品树未变；merge origin/main=Already up to date。
 
 2026-12-03 k31t2075.zzc；parent=2fa885c070b2035d2029c1f2c5b0e56d8739634a。完成：按 12:5xZ 汇总裁定，既有 Playwright 1.45.3 安装 bundled Chromium 127.0.6533.17／build v1124，直接树面板 PASS；WebKit v2035 仍因宿主依赖 NOT_RUN，未做 root install-deps。全量浏览器 runner 在 WebKit 预检 rc3，套件未启动，全部按 NOT_RUN 记录。OpenSpec 以 npm 本地钉版 1.16.0 安装，validate --all --strict rc0，88/0。DEF-GUIDE scratch 仅一轮绿，已知 qwen 候选复核 FAIL，不宣称稳定；正式门仍待返工修复进 main 后补跑。完整 P1 证据纳入 docs/reviews/view-file-tree-b-p1-20261203/ 并附 SHA256SUMS；产品树未变，merge 当时 main=Already up to date。
+
+2026-12-03 k31t2075.zzc；commit=194aaf634dbe133ba22ce7722d8c6799000212a4。完成：P2 按 C-01 甲实现父页 md-render-core srcdoc、无脚本／无同源 sandbox、服务端 snippet/image 闭集、授权图片与下载、格式头检查及全部预算；10 把浏览器刀和 6 把后端刀均业务红，恢复绿。固定 SOURCE 的标准门 rc0（Claude/Codex 各1485/1485），六包完整 strict 按包汇总1864 PASS／24具名SKIP／0FAIL，编译/vet/race rc0，Chromium PASS、最大取图并发2，OpenSpec 88/0。WebKit 因宿主依赖 NOT_RUN，全 runner 预检 rc3，套件未启动。既有 HIO 300ms 格在并行轮次偶红，count10 为9绿1红且源相对main零差；完整m8独立strict及标准门均绿，失败与对照日志全保留。merge main=Already up to date；下一步交 coder56 复核批准偏差及实现，不自验收，不合main。

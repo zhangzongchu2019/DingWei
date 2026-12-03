@@ -1,0 +1,14 @@
+ cmd/workpulse/console_routes.go                    |   3 +
+ internal/m8/console_repotree.go                    |  93 +++++++
+ internal/m8/console_repotree_test.go               |  93 ++++++-
+ internal/m8/repo_tree_preview_test_helpers_test.go |  29 ++
+ internal/repotree/image.go                         | 307 +++++++++++++++++++++
+ internal/repotree/image_test.go                    |  64 +++++
+ internal/repotree/preview.go                       | 136 +++++++++
+ internal/repotree/preview_test.go                  |  72 +++++
+ internal/repotree/service.go                       |   5 +-
+ internal/repotree/service_test.go                  |  38 ++-
+ tools/run-browser-regressions.py                   |   3 +
+ view-service/renderer-canary-sse.html              | 103 ++++++-
+ view-service/repo-tree-preview-regression.js       |  64 +++++
+ 13 files changed, 997 insertions(+), 13 deletions(-)

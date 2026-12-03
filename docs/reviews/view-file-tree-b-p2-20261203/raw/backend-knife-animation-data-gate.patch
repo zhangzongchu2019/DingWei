@@ -1,0 +1,13 @@
+diff --git a/internal/m8/console_repotree.go b/internal/m8/console_repotree.go
+index 73eb6b52a..01dc062b0 100644
+--- a/internal/m8/console_repotree.go
++++ b/internal/m8/console_repotree.go
+@@ -273,7 +273,7 @@ func (h *Hub) HandleRepoTreeImage(w http.ResponseWriter, r *http.Request) {
+ 		Size    int64  `json:"size"`
+ 		DataURL string `json:"data_url,omitempty"`
+ 	}{ImageInfo: info, ImageID: imageRef.ID, OID: blob.OID, Size: blob.Size}
+-	if !info.Animated {
++	if true {
+ 		mime := info.MIME
+ 		response.DataURL = "data:" + mime + ";base64," + base64.StdEncoding.EncodeToString(blob.Data)
+ 	}

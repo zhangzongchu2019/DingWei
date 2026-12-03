@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: same imageId must fetch once
+
+3 !== 1
+
+    at /home/is3/work/dingwei-r53-review/view-service/repo-tree-preview-regression.js:57:167 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 3,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

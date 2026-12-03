@@ -1,0 +1,3 @@
+HELPER_GATE_RESULT {"actual": 1485, "actual_SH_DRIVER": "claude", "expected": 1485, "files": 109, "groups": [1473, 12], "profile": "claude", "rc": 0}
+HELPER_GATE_RESULT {"actual": 1485, "actual_SH_DRIVER": "codex", "expected": 1485, "files": 109, "groups": [1473, 12], "profile": "codex", "rc": 0}
+BUILD_TESTS_OK helper_profiles=2 python=27 shell=2

@@ -1,0 +1,6 @@
+--- FAIL: TestPreviewImageAndDownloadRevocationDropsRawData (0.59s)
+    service_test.go:356: revoked preview/image/download returned raw bytes: path=README.md blob={Mode:100644 Size:20 OID:65d82ca6bb8e5b5efc3a87c5620349f34a9f585c Text:![pixel](pixel.png)
+         Binary:false Data:[33 91 112 105 120 101 108 93 40 112 105 120 101 108 46 112 110 103 41 10]} err=<nil>
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/repotree	0.604s
+FAIL

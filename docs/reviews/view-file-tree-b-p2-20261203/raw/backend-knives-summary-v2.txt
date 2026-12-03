@@ -1,0 +1,7 @@
+image-dimension-gate rc=1
+animation-data-gate rc=1
+preview-closure rc=1
+authorization rc=1
+nul rc=1
+preview-size rc=1
+restored rc=0

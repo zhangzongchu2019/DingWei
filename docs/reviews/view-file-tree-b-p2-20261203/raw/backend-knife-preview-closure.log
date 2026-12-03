@@ -1,0 +1,14 @@
+--- FAIL: TestBuildPreviewClosureAndLimits (0.00s)
+    preview_test.go:14: unexpected closure: {Kind:markdown Repo:dingwei Commit:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb Path:docs/README.md OID:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa Size:140 SHA256:ec3cd8574ffe77e942d33b36babdea8f5c5478ebda11a968292cef32166e52cd Text:# T
+        ![a](../img/a.png)
+        ![again](../img/a.png)
+        ![net](https://evil.invalid/x.png)
+        ![bad](../../secret)
+        ```md
+        ![fenced](not-an-image.png)
+        ```
+         Snippets:[{ID:66c35d36a2384d84a89577592ba24cffa2555478f0e813ebc7bbae99afd7ad17 Hash:89318e0a09cb3281ef5774b235a6933395a1a5c84349dd51aae22e1f1665c98d Lang:md Text:![fenced](not-an-image.png)
+        }] Images:[{ID:925c5326ec960d58f2e6b72bb7c50606887e2278af2518e020d22c91129e0e8a Alt:a Source:../img/a.png Path:../img/a.png} {ID:3970d92d5a7e64e020f81b73e33fc4c043e9a6b8c349ba340ae6dd4bffcd1b52 Alt:net Source:https://evil.invalid/x.png Path:https://evil.invalid/x.png} {ID:d2c889ca1209a9d81a536b9d0dd211c1c19ab10a5063d1776f49f2880eb042e3 Alt:bad Source:../../secret Path:../../secret}]}
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/repotree	0.016s
+FAIL
