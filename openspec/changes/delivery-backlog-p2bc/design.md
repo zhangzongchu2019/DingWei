@@ -31,3 +31,7 @@
 DBP-004 新增可选 repository 的元数据 keyset 扫描与终态事务：独立维护每页100件、每轮5秒，不读取正文。真实身份缺失、原目标绑定变化、确证撤权可终止；身份库临时错误、空结果不作证据。事务再次核对原身份与未收件阶段，真实 queued ACK 已先到则不覆盖。缺少历史不可变目标ID的旧行不猜新身份。通知失败整体回滚。实际物理发送也核当前身份授权。
 
 sticky 的投递前守卫保留既有拒绝逻辑，同时把存储异常与确证撤权分离：临时错误只延后原件，不写 r14_target_unavailable；接单前 bool 包装仍不放行未知授权。业务规格/协调任务自身有效期与授权合同不变，不能宣称本单删除了业务期限。
+
+## 整包发现及修正：复核重入身份锁
+
+31116661 的第一次 m8 整包停于既有 TestR8HTTPRealReliableReviewAndHumanOnlyFinalize；仅对本席该测试进程发 SIGQUIT 取栈，原始日志保留，不能算通过。原因是 sendSpecAgentRequest 在 WithOwnedAgentAuthorization 持锁回调内同步 drain，新增 GetAgent 再入相同 MemStore 锁。沿用现有 PM/coordinate 的延后唤醒方式，凡带 Hub 内部 durableTargetIdentityContextKey 的业务派发统一延后10ms唤醒；背景 drain 从头重核当前身份，绝不跳过鉴权、放宽校验或把线上 metadata 当锁凭据。不为普通查单/积压增加等待，也不改变 ACK 协议。后续以新 SOURCE 重跑目标格与整包。

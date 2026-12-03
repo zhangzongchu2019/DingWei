@@ -4743,12 +4743,12 @@ func (h *Hub) routeToSession(ctx context.Context, keyID, sessionName string, env
 		log.Printf("session route decision=%s key_id=%s session=%s client_present=%t conn_seq=%d delivery_id=%s source_message_id=%s",
 			decision, keyID, sessionName, c != nil, connSeq, deliveryID, env.ID)
 		if c != nil {
-			// PM assist dispatch is invoked inside withSpecAgent's current-owner
-			// authorization transaction. Revalidation in the drain must not be
-			// re-entered synchronously from that callback (the in-memory test store
-			// serializes the authorization lock); the durable queue is safe to wake
-			// just after the dispatch transaction returns.
-			if specReviewEnvelopeType(env) == "console_spec_pm_assist_request" || coordinateReviewEnvelope(env) {
+			// Locked business authorization callbacks already carry the exact
+			// immutable target. Wake the durable drain after that callback,
+			// so current identity revalidation never recursively acquires its
+			// lock. The background drain rechecks from scratch; no auth bypass.
+			lockedTarget, _ := ctx.Value(durableTargetIdentityContextKey{}).(string)
+			if lockedTarget != "" || specReviewEnvelopeType(env) == "console_spec_pm_assist_request" || coordinateReviewEnvelope(env) {
 				h.scheduleSessionDeliveryDrain(c, 10*time.Millisecond)
 			} else {
 				h.drainSessionDeliveries(ctx, c)
