@@ -1,0 +1,22 @@
+{
+  "mode": "fixedplain",
+  "round": 11,
+  "rc": 0,
+  "timeout": false,
+  "elapsed": 3.823193073272705,
+  "loadavg": [
+    65.779296875,
+    31.197265625,
+    17.365234375
+  ],
+  "business_red": false,
+  "recovery_missing_kill": false,
+  "command": [
+    "/tmp/qwen-defguide-venv/bin/python",
+    "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+    "/home/is3/dw-defguide002",
+    "fixedplain",
+    "95"
+  ],
+  "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+}
