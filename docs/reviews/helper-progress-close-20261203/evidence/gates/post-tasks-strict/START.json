@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict",
+    "--no-interactive"
+  ],
+  "root": "/tmp/wt-coder56-delivery-backlog-p2bc-20261203",
+  "source": "802984db12a51c13b66a31a5eae4a173d8a5e855",
+  "start": "2026-12-03T20:42:39.290786+00:00",
+  "uid": 1001,
+  "environment": "allowlist; officialGo1.22.2 lockedPython3.12.3; no inheritedSH/DINGWEI or production credentials; explicitfreshHOME/WP/shortTMPDIR",
+  "status_before": "",
+  "load_start": [
+    2.73388671875,
+    4.26611328125,
+    5.13330078125
+  ]
+}

@@ -66,3 +66,5 @@ SKIP逐项原文见SKIPS.md，不折算PASS。相关真实浏览器：Console ba
 - 运行期活动事实仅内存4096／当前连接（当前样本引用优先保留）；超过256明细闭集不全显示未知，这是观测上限，不代表丢信。未部署，旧版helper不因此自动升级；部署时Hub／helper／View版本兼容顺序须由发布席确认。旧View忽略projection_seq时，同seq投影可能等到下个新helper采样才呈现，不影响持久投递。
 
 独立复核另派，候选不作自验收。
+
+补核：tasks证据坐标10项全部可git cat-file读取；任务更新后在802984db再次OpenSpec all strict90/0，原始日志见evidence/gates/post-tasks-strict。SOURCE后所有路径均为docs/openspec，未改产品字节。
