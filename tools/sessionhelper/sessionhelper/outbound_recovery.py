@@ -100,7 +100,9 @@ class OutboundRecovery:
             return result
         async def status_observed(request_id):
             result = await raw_status(request_id)
-            if not getattr(self.broker,'receiver_backlog_v1',False) or result.get('phase')!='hub_durable_queued':
+            if (not getattr(self.broker,'receiver_backlog_v1',False)
+                    or result.get('phase')!='hub_durable_queued'
+                    or not str(result.get('delivery_id','')).startswith('dw-dlv_')):
                 return result
             from .outbound_receipt import checked_receiver_backlog, unknown_receiver_backlog
             result['receiver_backlog']=unknown_receiver_backlog()

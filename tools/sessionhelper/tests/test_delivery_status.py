@@ -313,6 +313,17 @@ class ReceiverBacklogDurableStatusTest(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(revoked['receiver_backlog'],unknown_receiver_backlog(),'DBL_NO_CACHED_VIEW_AFTER_REVOKE')
             self.assertEqual(recovery.queue.status('caller')['phase'],'hub_durable_queued','DBL_READ_DID_NOT_REQUEUE')
             self.assertIsNone(recovery.queue.claim('another-writer','sender'),'DBL_STATUS_NEVER_REPLAYS')
+            # External MCP/lite aggregation is P2f, not this session-delivery
+            # visibility slice. Do not add unsupported remote queries or hints.
+            await handler.submit_request('target','synthetic second',{},'external')
+            recovery.queue.claim('writer','sender')
+            recovery.queue.finish('external','writer',phase='hub_durable_queued',delivery_id='dw-ext_'+'a'*64)
+            broker.query_status.reset_mock()
+            external=await handler.status('external')
+            self.assertEqual(external['outcome'],'accepted')
+            self.assertNotIn('receiver_backlog',external,'DBL_P2F_NOT_IMPLEMENTED')
+            broker.query_status.assert_not_awaited()
+
 
 
 class ReceiverBacklogCLICompatibilityTest(unittest.TestCase):
