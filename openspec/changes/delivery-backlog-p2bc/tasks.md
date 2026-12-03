@@ -4,11 +4,11 @@
 - [x] T-02 固定三类transport终止、离线重启、ACK代际/未知不重放与存量不复活的基线红/绿判据。
 - [x] T-03 实现持久排队/封顶退避，保持原ID、原租约重投和已入场不回退。
 - [x] T-04 队列满背压、终止事实映射、原子通知与存量只读盘点；每项独立业务撤修。
-- [ ] T-05 新SOURCE完整run-build-tests、m8/store/cmd PG strict、相关浏览器与混合版本兼容，SKIP具名（7854288c仅覆盖扩围前旧范围）。
-- [ ] T-06 原始日志/SHA/报告与不可变远端坐标交件，独立复核另派。
-- [ ] T-07 S-HELPER-PROGRESS-CLOSE：逐项核main未知写入、两提前返回及app异常；基线业务红、收口与独立撤修。
-- [ ] T-08 同源待交付/结果不明投影、旧库存量零重放、同ID完成证据与加性观测协商，保护原ACK及新鲜度。
-- [ ] T-09 扩围SOURCE的双profile、PG/浏览器/严格规格门与新旧端兼容；原始失败、SKIP与有界不完整语义入报告。
+- [x] T-05 新SOURCE完整run-build-tests、m8/store/cmd PG strict、相关浏览器与混合版本兼容，SKIP具名（7854288c仅覆盖扩围前旧范围）。
+- [x] T-06 原始日志/SHA/报告与不可变远端坐标交件，独立复核另派。
+- [x] T-07 S-HELPER-PROGRESS-CLOSE：逐项核main未知写入、两提前返回及app异常；基线业务红、收口与独立撤修。
+- [x] T-08 同源待交付/结果不明投影、旧库存量零重放、同ID完成证据与加性观测协商，保护原ACK及新鲜度。
+- [x] T-09 扩围SOURCE的双profile、PG/浏览器/严格规格门与新旧端兼容；原始失败、SKIP与有界不完整语义入报告。
 
 ## 交接记录
 
@@ -29,3 +29,5 @@
 2026-12-03 coder56solzzc：339837f3 m8整包已rc0，但复核CLI retry_failed代码发现旧非重试失败统一重排过宽；追加保守legacy_admission_unknown，不把未知当未提交。新真WS与store定向格绿（旧helper不可重试、晚到busy/receipt、queued原ID续投分开），T02/T04追加新刀；将以新SOURCE重新跑全门，不把旧绿冒称新SOURCE结果。
 
 2026-12-03 coder56solzzc，SOURCE7854288c06e15920a63e7ba3c61404f453324d19：T02～T05完成；完整同源门/14业务红原始件见docs/reviews/delivery-backlog-p2bc-20261203/evidence/gates/verified与verified-mutations，实际计数COUNTS.json、SKIP逐项SKIPS.md。T06未完，当前不是冻结候选：按组长新令先做r71，保存本检查点后回归。无部署、版本/迁移/协议变化，P2a冻结不动。
+
+2026-12-03 coder56solzzc：T05～T09以扩围SOURCE 51ef4c525a9d8711bd957e126e80a0a4eab23271完成，未复用785绿代替。完整证据 `68280b6fa75e18a1aeeca6eec0def9d41087c27c:docs/reviews/helper-progress-close-20261203/REPORT.md`、`68280b6fa75e18a1aeeca6eec0def9d41087c27c:docs/reviews/helper-progress-close-20261203/COUNTS.json`、`68280b6fa75e18a1aeeca6eec0def9d41087c27c:docs/reviews/helper-progress-close-20261203/SHA256SUMS`。23刀各业务红，37个含子例SKIP具名原文，不折算PASS；源后仅docs/openspec追加。候选待独立复核，非部署或主线合入。
