@@ -1,0 +1,6 @@
+=== RUN   TestPGGrantExternalSeatMustMatchCurrentAGGeneration
+    grants_pg_test.go:227: seat rebound to another AG retained the old AG grant <nil>
+--- FAIL: TestPGGrantExternalSeatMustMatchCurrentAGGeneration (14.35s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/repotree	14.363s
+FAIL

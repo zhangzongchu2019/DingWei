@@ -1,0 +1,6 @@
+=== RUN   TestPGGrantDefaultZeroAndDirectLifecycle
+    grants_pg_test.go:131: default grant is not zero: <nil>
+--- FAIL: TestPGGrantDefaultZeroAndDirectLifecycle (13.48s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/repotree	13.498s
+FAIL

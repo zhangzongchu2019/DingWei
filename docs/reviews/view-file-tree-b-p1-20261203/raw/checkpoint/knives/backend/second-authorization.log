@@ -1,0 +1,7 @@
+=== RUN   TestSlowReadRevocationDropsBytes
+    service_test.go:321: revocation after slow read returned bytes: {Mode:100644 Size:6 OID:ce013625030ba8dba906f756967f9e9ca394464a Text:hello
+         Binary:false} <nil>
+--- FAIL: TestSlowReadRevocationDropsBytes (0.20s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/repotree	0.209s
+FAIL

@@ -1,0 +1,104 @@
+diff --git a/tools/sessionhelper/tests/test_guide_staging.py b/tools/sessionhelper/tests/test_guide_staging.py
+index ae9ac4dc8..abf9bfe1c 100644
+--- a/tools/sessionhelper/tests/test_guide_staging.py
++++ b/tools/sessionhelper/tests/test_guide_staging.py
+@@ -366,13 +366,13 @@ class DriverAdmissionCallbackTest(unittest.TestCase):
+ 
+ class GuideRealAdapterBoundaryTest(unittest.TestCase):
+     @staticmethod
+-    def wait_for(predicate, timeout=2.0):
++    def wait_for(predicate, timeout=2.0, message="timed out waiting for adapter boundary"):
+         deadline = __import__("time").time() + timeout
+         while __import__("time").time() < deadline:
+             if predicate():
+                 return
+             threading.Event().wait(0.01)
+-        raise AssertionError("timed out waiting for adapter boundary")
++        raise AssertionError(message)
+ 
+     @classmethod
+     def settle_guide_only(cls, adapter):
+@@ -380,7 +380,7 @@ class GuideRealAdapterBoundaryTest(unittest.TestCase):
+         cls.wait_for(lambda: adapter._commands.depth == 0)
+         threading.Event().wait(0.1)
+ 
+-    def make_driver_helper(self, tmp, driver):
++    def make_driver_helper(self, tmp, driver, *, profile=None):
+         cfg = load_config(dict(
+             BASE_ENV,
+             SH_MODE="driver",
+@@ -388,7 +388,12 @@ class GuideRealAdapterBoundaryTest(unittest.TestCase):
+             SH_PROVISION_STATE_FILE=str(Path(tmp) / "provision.json"),
+             SH_PROVISION_VERSIONS_FILE=str(Path(tmp) / "versions.json"),
+         ))
+-        with mock.patch.object(DriverAdapter, "_build_driver", return_value=driver):
++        # A real-driver fixture must select its own adapter protocol. The outer
++        # build profile still runs every case, but must not turn a Claude store
++        # into a Codex store when the bounded worker observes a delayed write.
++        selected = {"SH_DRIVER": profile} if profile is not None else {}
++        with mock.patch.dict(os.environ, selected), \
++                mock.patch.object(DriverAdapter, "_build_driver", return_value=driver):
+             adapter = DriverAdapter(cfg)
+         adapter.start()
+         with mock.patch.object(SessionHelper, "_build_adapter", return_value=adapter):
+@@ -597,7 +602,7 @@ class GuideRealAdapterBoundaryTest(unittest.TestCase):
+                 calls.append((method, params))
+                 return {"turn": {"id": f"turn-{len(calls)}", "status": "inProgress"}}
+             driver._request = request
+-            helper, adapter = self.make_driver_helper(tmp, driver)
++            helper, adapter = self.make_driver_helper(tmp, driver, profile="codex")
+             asyncio.run(helper.inject_agent_network_skill(guide_env()))
+             self.settle_guide_only(adapter)
+             self.assertEqual(calls, [])
+@@ -615,6 +620,8 @@ class GuideRealAdapterBoundaryTest(unittest.TestCase):
+     def test_claude_stream_json_user_frame_boundary_counts_zero_one_two(self):
+         from sessionhelper.claudeDriver import ClaudeProtocolDriver
+ 
++        admitted = threading.Event()
++
+         class FakeStdin:
+             def __init__(self, driver):
+                 self.driver = driver
+@@ -623,6 +630,16 @@ class GuideRealAdapterBoundaryTest(unittest.TestCase):
+                 self.frames.append(json.loads(raw))
+                 self.driver._active.accepted.set()
+             def flush(self):
++                if len(self.frames) == 1:
++                    if not self.driver._active.terminal_seen.wait(2):
++                        raise AssertionError("fixture terminal barrier was not released")
++                    # Release the native writer once the adapter has admitted the
++                    # turn so deliver() returns within the product's 0.1 s settle
++                    # join grace under any host load. Pinning the admission-before-
++                    # return ordering by event replaces the fixed 80 ms hold that
++                    # raced the join grace on loaded hosts (DEF-GUIDE-STAGING-002).
++                    if not admitted.wait(2):
++                        raise AssertionError("fixture admission barrier was not released")
+                 return None
+         class FakeProc:
+             def __init__(self, driver):
+@@ -637,7 +654,14 @@ class GuideRealAdapterBoundaryTest(unittest.TestCase):
+             driver.poll_receipt = lambda delivery_id: DeliveryReceipt(
+                 delivery_id, "done", "fixture", f"turn={driver._store.get(delivery_id).turn_id}"
+             )
+-            helper, adapter = self.make_driver_helper(tmp, driver)
++            helper, adapter = self.make_driver_helper(tmp, driver, profile="claude")
++            original_admit = adapter._admit_from_receipt
++            def admit_and_signal(command, receipt):
++                result = original_admit(command, receipt)
++                if result:
++                    admitted.set()
++                return result
++            adapter._admit_from_receipt = admit_and_signal
+             asyncio.run(helper.inject_agent_network_skill(guide_env()))
+             self.settle_guide_only(adapter)
+             self.assertEqual(driver._proc.stdin.frames, [])
+@@ -647,7 +671,8 @@ class GuideRealAdapterBoundaryTest(unittest.TestCase):
+             self.assertEqual(first["type"], "user")
+             self.assertIn("GUIDE", first["message"]["content"][0]["text"])
+             driver._active.terminal_seen.set()
+-            self.wait_for(lambda: helper.guide_store.state().get("state") == "consumed")
++            self.wait_for(lambda: helper.guide_store.state().get("state") == "consumed",
++                          message="GUIDE_CONSUMED_AFTER_NATIVE_ADMISSION")
+             asyncio.run(helper.process_inbound_message(FakeWS(), business_env("SECOND", eid="business-2")))
+             self.wait_for(lambda: len(driver._proc.stdin.frames) == 2)
+             second = driver._proc.stdin.frames[1]

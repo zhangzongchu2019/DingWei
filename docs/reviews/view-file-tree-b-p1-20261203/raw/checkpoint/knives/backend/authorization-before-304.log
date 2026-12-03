@@ -1,0 +1,6 @@
+=== RUN   TestRepoTreeHTTPAuthorizationPrecedesConditional304
+    console_repotree_test.go:85: revoked conditional request became 304, want 403
+--- FAIL: TestRepoTreeHTTPAuthorizationPrecedesConditional304 (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.029s
+FAIL

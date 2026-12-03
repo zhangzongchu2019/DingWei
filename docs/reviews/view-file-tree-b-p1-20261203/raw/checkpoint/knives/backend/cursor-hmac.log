@@ -1,0 +1,6 @@
+=== RUN   TestCursorBindingIntegrityAndFreshness
+    service_test.go:267: valid-JSON tampering did not fail at HMAC integrity <nil>
+--- FAIL: TestCursorBindingIntegrityAndFreshness (0.33s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/repotree	0.347s
+FAIL

@@ -1,0 +1,114 @@
+[
+  {
+    "name": "acl-default-zero",
+    "rc": 1,
+    "expected": "default grant is not zero",
+    "valid_red": true,
+    "command": "go test -count=1 ./internal/repotree -run ^TestPGGrantDefaultZeroAndDirectLifecycle$ -v"
+  },
+  {
+    "name": "ag-generation-binding",
+    "rc": 1,
+    "expected": "invalid AG still authorizes internal member",
+    "valid_red": true,
+    "command": "go test -count=1 ./internal/repotree -run ^TestPGGrantAGGenerationMembershipExpiryAndDissolution$ -v"
+  },
+  {
+    "name": "external-seat-ag-binding",
+    "rc": 1,
+    "expected": "seat rebound to another AG retained the old AG grant",
+    "valid_red": true,
+    "command": "go test -count=1 ./internal/repotree -run ^TestPGGrantExternalSeatMustMatchCurrentAGGeneration$ -v"
+  },
+  {
+    "name": "path-traversal",
+    "rc": 1,
+    "expected": "path \"../secret\" accepted",
+    "valid_red": true,
+    "command": "go test -count=1 ./internal/repotree -run ^TestLocalGitPathAndModeBoundaries$ -v"
+  },
+  {
+    "name": "size-declared-actual",
+    "rc": 1,
+    "expected": "size mismatch returned content",
+    "valid_red": true,
+    "command": "go test -count=1 ./internal/repotree -run ^TestLocalGitRejectsDeclaredActualSizeMismatch$ -v"
+  },
+  {
+    "name": "nul-binary-gate",
+    "rc": 1,
+    "expected": "nul.bin binary gate",
+    "valid_red": true,
+    "command": "go test -count=1 ./internal/repotree -run ^TestLocalGitBinaryAndSizeBoundaries$ -v"
+  },
+  {
+    "name": "cursor-context-binding",
+    "rc": 1,
+    "expected": "cross-commit cursor accepted",
+    "valid_red": true,
+    "command": "go test -count=1 ./internal/repotree -run ^TestCursorBindingIntegrityAndFreshness$ -v"
+  },
+  {
+    "name": "cursor-hmac",
+    "rc": 1,
+    "expected": "valid-JSON tampering did not fail at HMAC integrity",
+    "valid_red": true,
+    "command": "go test -count=1 ./internal/repotree -run ^TestCursorBindingIntegrityAndFreshness$ -v"
+  },
+  {
+    "name": "cursor-ttl",
+    "rc": 1,
+    "expected": "expired cursor accepted",
+    "valid_red": true,
+    "command": "go test -count=1 ./internal/repotree -run ^TestCursorBindingIntegrityAndFreshness$ -v"
+  },
+  {
+    "name": "second-authorization",
+    "rc": 1,
+    "expected": "revocation after slow read returned bytes",
+    "valid_red": true,
+    "command": "go test -count=1 ./internal/repotree -run ^TestSlowReadRevocationDropsBytes$ -v"
+  },
+  {
+    "name": "authorization-before-304",
+    "rc": 1,
+    "expected": "revoked conditional request became 304, want 403",
+    "valid_red": true,
+    "command": "go test -count=1 ./internal/m8 -run ^TestRepoTreeHTTPAuthorizationPrecedesConditional304$ -v"
+  },
+  {
+    "name": "pin-active-budget",
+    "rc": 1,
+    "expected": "ninth active pin accepted",
+    "valid_red": true,
+    "command": "go test -count=1 ./internal/repotree -run ^TestPinConcurrentAndResidualBudgets$ -v"
+  },
+  {
+    "name": "pin-total-budget",
+    "rc": 1,
+    "expected": "65th residual-only pin accepted",
+    "valid_red": true,
+    "command": "go test -count=1 ./internal/repotree -run ^TestPinTotalBudgetWithOnlyResidual$ -v"
+  },
+  {
+    "name": "grant-same-origin",
+    "rc": 1,
+    "expected": "unsafe mutation reached status 503, want 403",
+    "valid_red": true,
+    "command": "go test -count=1 ./internal/m8 -run ^TestRepoTreeGrantMutationRequiresSameOriginJSON$ -v"
+  },
+  {
+    "name": "manifest-half-write-barrier",
+    "rc": 1,
+    "expected": "reader observed a partial publication",
+    "valid_red": true,
+    "command": "go test -count=1 ./internal/repotree -run ^TestAtomicWriteReaderNeverObservesTruncatedPublication$ -v"
+  },
+  {
+    "name": "manifest-architecture-writer-reader",
+    "rc": 1,
+    "expected": "reader observed partially fetched branch",
+    "valid_red": true,
+    "command": "go test -count=1 ./internal/repotree -run ^TestSyncPartialFetchNeverPublishesMixedGeneration$ -v"
+  }
+]

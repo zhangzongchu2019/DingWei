@@ -1,0 +1,6 @@
+=== RUN   TestPinConcurrentAndResidualBudgets
+    sync_test.go:176: ninth active pin accepted <nil>
+--- FAIL: TestPinConcurrentAndResidualBudgets (0.25s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/repotree	0.261s
+FAIL

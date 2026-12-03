@@ -1,0 +1,14 @@
+=== RUN   TestPGGrantAGGenerationMembershipExpiryAndDissolution
+=== RUN   TestPGGrantAGGenerationMembershipExpiryAndDissolution/expired
+=== RUN   TestPGGrantAGGenerationMembershipExpiryAndDissolution/dissolved
+=== RUN   TestPGGrantAGGenerationMembershipExpiryAndDissolution/generation
+    grants_pg_test.go:265: invalid AG still authorizes internal member <nil>
+=== RUN   TestPGGrantAGGenerationMembershipExpiryAndDissolution/seat_agent_revoked
+--- FAIL: TestPGGrantAGGenerationMembershipExpiryAndDissolution (12.82s)
+    --- PASS: TestPGGrantAGGenerationMembershipExpiryAndDissolution/expired (0.02s)
+    --- PASS: TestPGGrantAGGenerationMembershipExpiryAndDissolution/dissolved (0.01s)
+    --- FAIL: TestPGGrantAGGenerationMembershipExpiryAndDissolution/generation (0.01s)
+    --- PASS: TestPGGrantAGGenerationMembershipExpiryAndDissolution/seat_agent_revoked (0.01s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/repotree	12.835s
+FAIL

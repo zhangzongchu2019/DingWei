@@ -1,0 +1,9 @@
+task=S-VIEW-FILE-TREE-B-IMPL
+slice=P1 authorization, mirror, read-only tree
+branch=k31t2075/view-file-tree-b-impl-20261203
+source=5435ecb0bce28b87de3e7a20003fe54fbd139eb5
+product_checkpoint=7f62c63fb103d43c42d4886e6f39a58bc357b4f5
+plan=efdbd780d82203a53f20a514f7f182366948dfcb
+main=1d5941bc690182d7c54250833e665229f9614cb5
+merge_main=Already up to date
+worktree=clean

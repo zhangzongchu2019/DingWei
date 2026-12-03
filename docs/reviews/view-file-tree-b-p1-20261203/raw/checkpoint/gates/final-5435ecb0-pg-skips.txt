@@ -1,0 +1,134 @@
+620-=== RUN   TestConsoleTaskLegacyDODMigrationPendingProductionCount
+621-    console_task_lineage_test.go:135: K17 covers new writes only; legacy acceptance_json rows containing "DOD" await the production count before any 0049 migration decision
+622:--- SKIP: TestConsoleTaskLegacyDODMigrationPendingProductionCount (0.00s)
+623-=== RUN   TestConsoleTaskStartRequiresAcceptanceLinkPendingStartGateRuling
+624-    console_task_lineage_test.go:139: future K7: enforce at the start gate using console_spec_task_acceptance, never acceptance_json; creation remains allowed with zero links until that timing is sealed
+625:--- SKIP: TestConsoleTaskStartRequiresAcceptanceLinkPendingStartGateRuling (0.00s)
+626-=== RUN   TestConsoleTaskProposalRejectsDefinitionOfDoneWithoutPartialWrite
+627---- PASS: TestConsoleTaskProposalRejectsDefinitionOfDoneWithoutPartialWrite (0.31s)
+--
+718-=== RUN   TestFeishuStickyOldHubMigrationRollbackCompatibility
+719-    feishu_sticky_compat_test.go:116: R14_OLD_HUB_BINARY not supplied; exact-r48 compatibility fixture is run by the R14 evidence gate
+720:--- SKIP: TestFeishuStickyOldHubMigrationRollbackCompatibility (0.00s)
+721-=== RUN   TestFeishuStickyIsolationCASExpiryRestartAndDedup
+722---- PASS: TestFeishuStickyIsolationCASExpiryRestartAndDedup (0.46s)
+--
+1495-=== RUN   TestR10OldR48HubUpgradeAndRollbackOnIsolatedCopy
+1496-    task_dispatch_compat_test.go:196: exact-r48 binary not provided; supplied by the isolated R10 compatibility evidence gate
+1497:--- SKIP: TestR10OldR48HubUpgradeAndRollbackOnIsolatedCopy (0.00s)
+1498-=== RUN   TestR10LockConcurrent50RoundsRestartAndExpiry
+1499---- PASS: TestR10LockConcurrent50RoundsRestartAndExpiry (3.47s)
+--
+1562-=== RUN   TestR10RestartChildAuthority
+1563-    task_dispatch_restart_test.go:22: subprocess-only probe, exercised by TestR10SeparateProcessRestartPreservesAuthorityAndUnknownNotice
+1564:--- SKIP: TestR10RestartChildAuthority (0.00s)
+1565-=== RUN   TestR10SeparateProcessRestartPreservesAuthorityAndUnknownNotice
+1566-    task_dispatch_restart_test.go:95: === RUN   TestR10RestartChildAuthority
+--
+2934-=== RUN   TestChangeEvidenceConsoleBrowser
+2935-    console_change_evidence_test.go:186: set CHANGEFLOW_PLAYWRIGHT to installed Playwright for Chrome integration
+2936:--- SKIP: TestChangeEvidenceConsoleBrowser (0.00s)
+2937-=== RUN   TestConsoleHelperUpdateAuthorizationAndCatalogOnly
+2938-2026/12/03 04:47:01 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+--
+3085-=== RUN   TestMuxProductHTTP1EightSeats
+3086-    console_mux_product_test.go:34: set MUX_PUPPETEER to installed puppeteer-core for actual Chrome product integration
+3087:--- SKIP: TestMuxProductHTTP1EightSeats (0.00s)
+3088-=== RUN   TestMuxScopedUnavailableControl
+3089-2026/12/03 04:47:07 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+--
+3242-=== RUN   TestConsolePlatformPayloadDump
+3243-    console_platform_agentgroups_test.go:134: 仅在浏览器闸取真载荷时运行(设 DW_CONSOLE_PLATFORM_PAYLOAD_OUT)
+3244:--- SKIP: TestConsolePlatformPayloadDump (0.00s)
+3245-=== RUN   TestSGroupEntryOwnerSeesGroupEntryButNotAdminEntry
+3246-2026/12/03 04:47:16 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+--
+3597-=== RUN   TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel
+3598-    console_task_board_page_test.go:122: K13 deferred: task case record model does not exist, so started state cannot be derived mechanically
+3599:--- SKIP: TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel (0.00s)
+3600-=== RUN   TestR32LegacyTaskDriverStateReadFailureCloses
+3601-=== RUN   TestR32LegacyTaskDriverStateReadFailureCloses/initial-storage
+--
+3914-2026/12/03 04:49:43 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+3915-    delivery_ack_real_cli_e2e_linux_test.go:733: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance
+3916:--- SKIP: TestDeliveryACKActualCLILateWireTerminal (0.34s)
+3917-=== RUN   TestDeliveryACKV2NegotiatedWireOverridesUntrustedProtocolWithoutChangingTaskGeneration
+3918-2026/12/03 04:49:44 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+--
+4432-=== RUN   TestFailureNoticeDriverTurnEndToEnd
+4433-    failure_notice_driver_e2e_test.go:24: set DW_FAILURE_NOTICE_PYTHON to locked helper runtime
+4434:--- SKIP: TestFailureNoticeDriverTurnEndToEnd (0.00s)
+4435-=== RUN   TestOfflineFailureNoticeStartupAndPeriodicWithoutReconnect
+4436-2026/12/03 04:50:53 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+--
+6461-=== RUN   TestGroupReplyMCP
+6462-    group_reply_test.go:104: requires locked helper Python; set DW_SPEC_E2E_PYTHON
+6463:--- SKIP: TestGroupReplyMCP (0.00s)
+6464-=== RUN   TestGroupReplyTrueSourceAndDeliveryBinding
+6465-2026/12/03 04:54:52 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+--
+6750-=== RUN   TestHelper0232MixedVersionEndToEnd
+6751-    helper_update_e2e_test.go:55: explicit immutable release pins required
+6752:--- SKIP: TestHelper0232MixedVersionEndToEnd (0.00s)
+6753-=== RUN   TestHelperUpdateOfferConcurrentFirstCASIsIdempotent
+6754-=== RUN   TestHelperUpdateOfferConcurrentFirstCASIsIdempotent/receipt_
+--
+8126-=== RUN   TestEnvelopeReadTimeoutEnvironmentChild
+8127-    hub_timeout_contract_test.go:50: subprocess probe only
+8128:--- SKIP: TestEnvelopeReadTimeoutEnvironmentChild (0.00s)
+8129-=== RUN   TestKeepalivePingDoesNotBlockSessionWrites
+8130-2026/12/03 04:56:31 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+--
+10130-=== RUN   TestSessionHistoryTwentyAgentPublishP99
+10131-    session_history_test.go:520: set DW_SESSION_HISTORY_PERF=1 for isolated 20-agent latency gate
+10132:--- SKIP: TestSessionHistoryTwentyAgentPublishP99 (0.00s)
+10133-=== RUN   TestSessionHistoryOversizeStillPublishesAndMarksGap
+10134-2026/12/03 05:00:07 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+--
+10673-=== RUN   TestSpecMCPEndToEnd
+10674-    spec_mcp_e2e_test.go:211: set DW_SPEC_E2E_PYTHON for actual helper/MCP subprocesses
+10675:--- SKIP: TestSpecMCPEndToEnd (0.00s)
+10676-=== RUN   TestSpecMCPPrivateLogScan
+10677-=== RUN   TestSpecMCPPrivateLogScan/helper.stdout
+--
+12088-=== RUN   TestR64AArchiveChild
+12089-    delivery_archive_readonly_test.go:158: standalone CLI subprocess helper
+12090:--- SKIP: TestR64AArchiveChild (0.00s)
+12091-=== RUN   TestE2E_MainPath_AddConfirmQuery
+12092---- PASS: TestE2E_MainPath_AddConfirmQuery (0.29s)
+--
+12947-=== RUN   TestDCRAdditiveMigrationOldBinaryAndForward
+12948-    mcpgw_dcr_rollback_test.go:34: requires independently built frozen 4a349ee5 executable via DW_DCR_OLD_BINARY
+12949:--- SKIP: TestDCRAdditiveMigrationOldBinaryAndForward (0.00s)
+12950-=== RUN   TestDCRConfigurationBoundLifetimeAndOptionalIsolation
+12951---- PASS: TestDCRConfigurationBoundLifetimeAndOptionalIsolation (0.00s)
+--
+13075-=== RUN   TestNPSessionPG8To9AndR50BinaryCompatibility
+13076-    np_session_migration_binary_test.go:26: set independently built current and certified R50 binary paths
+13077:--- SKIP: TestNPSessionPG8To9AndR50BinaryCompatibility (0.00s)
+13078-=== RUN   TestR5BindingPageProductionRouteAuthorization
+13079-2026/12/03 05:04:49 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+--
+13284-=== RUN   TestR31OldBinarySchemaReadCompatibility
+13285-    r31_rollback_compat_test.go:23: requires independently built R30 binary via R31_R30_BINARY
+13286:--- SKIP: TestR31OldBinarySchemaReadCompatibility (0.00s)
+13287-=== RUN   TestR53FeishuCopySenderIdempotencyRecipient
+13288---- PASS: TestR53FeishuCopySenderIdempotencyRecipient (0.00s)
+--
+13429-=== RUN   TestHLCFaultProcessMatrix
+13430-    shutdown_fault_process_test.go:94: isolated fault/watchdog runner tests/hlc/fault_matrix.py
+13431:--- SKIP: TestHLCFaultProcessMatrix (0.00s)
+13432-=== RUN   TestHLCBindFailure
+13433-    shutdown_fault_process_test.go:329: isolated startup failure runner
+13434:--- SKIP: TestHLCBindFailure (0.00s)
+13435-=== RUN   TestShutdownFeishuCloseBeforeRootSealAndWait
+13436---- PASS: TestShutdownFeishuCloseBeforeRootSealAndWait (0.01s)
+--
+13450-=== RUN   TestHLCLoadMatrix
+13451-    shutdown_load_test.go:563: isolated actual-process matrix: tests/hlc/process_matrix.py
+13452:--- SKIP: TestHLCLoadMatrix (0.00s)
+13453-=== RUN   TestHLCS007Full
+13454-    shutdown_mixed_fault_process_test.go:164: isolated full mixed fault: tests/hlc/s007_full.py
+13455:--- SKIP: TestHLCS007Full (0.00s)
+13456-=== RUN   TestHLCProcessChild
+13457---- PASS: TestHLCProcessChild (0.00s)
