@@ -40,6 +40,9 @@ tools/sessionhelper/tests/test_env_read_single_entry.py
 tools/sessionhelper/tests/test_event_bridge_replay.py
 tools/sessionhelper/tests/test_external_send_results.py
 tools/sessionhelper/tests/test_external_target_fast.py
+tools/sessionhelper/tests/test_feishu_image_fullchain.py
+tools/sessionhelper/tests/test_feishu_media.py
+tools/sessionhelper/tests/test_feishu_media_input.py
 tools/sessionhelper/tests/test_file_handler.py
 tools/sessionhelper/tests/test_file_ipc.py
 tools/sessionhelper/tests/test_file_upload.py
