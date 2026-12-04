@@ -1,5 +1,21 @@
 # P2BC-PROGRESS-CLOSE-R2 追加复核与回归修复
 
+> **当前WebKit判定口径（门后不再改宿主依赖）**：本件两槽沿已完成的wrapper rc0；togpt60原51ef缺22库仍为其执行环境的ENV_NOT_RUN，不算产品红。此封到达后不执行系统包安装、升级、卸载或其它宿主依赖调整。下面两组原文并列保存，不把本席绿倒填对方环境。
+>
+> **历史执行事实必须保留**：早先53b7d82e曾要求“能装则装后复跑”；依此在本封到达前已经完成补库（52新包、5依赖更新）和额外原生两槽rc0，并已在5ae原交件披露。该历史不能改写成“从未安装”；原安装日志、包版本与原生读数均保留为历史附录，不作为本件验收前置。按本封新边界，此后不再变更系统包，也不擅自卸载已装包。
+
+| 套件／执行环境 | 本件判定 | 对应原文（均为已交证据，未重跑） |
+| --- | --- | --- |
+| console_pwa_webkit，本席原5c全量wrapper | rc0 | [wrapper原日志](evidence/old5c-console_pwa_webkit.log.gz) |
+| console_pwa_webkit，togpt60原51ef | ENV_NOT_RUN，rc3，缺22库 | [原stderr](evidence/reviewer-webkit-original/console-pwa-webkit.startup.stderr) |
+| console_pwa_real_webkit，本席原5c全量wrapper | rc0 | [wrapper原日志](evidence/old5c-console_pwa_real_webkit.log.gz) |
+| console_pwa_real_webkit，togpt60原51ef | ENV_NOT_RUN，rc3，缺22库 | [原stderr](evidence/reviewer-webkit-original/console-pwa-real-webkit.startup.stderr) |
+
+两执行环境的非敏感坐标见[复核方环境原件](evidence/reviewer-webkit-original/webkit-environment.json)与本席既有全门receipt与环境说明（见下文）。复核方原件来自174723f2；相同VM-4-12-ubuntu标签不证明两进程处在相同库命名空间。缺库原stderr（含行尾空格）保持原字节。
+
+m8 BRIDGE_ERROR/KeyError对照与整包复跑已经完成，不重复执行：同一软链接TMPDIR，candidate/main各count3均3红；换真实目录后两边各count3均3绿；最后candidate m8整包rc0。联合首轮rc1保留。[四组汇总](evidence/pg-path-paired-summary.json)、[原命令/时间/rc](evidence/post-pg-results.json)、[m8完整复跑原文](evidence/pg-recheck-internal-m8.log.gz)。本轮仅补当前判定口径，无产品或系统变更，无新增测试运行。
+
+
 > **三格归属最终更正（精确父24b／r71冻结296）**：Safari双引擎父rc1/1、r71 rc0/0；PWA父rc2、r71 rc0，三格均“基线既有、r71已修”，不算R2新回归。原红、日志、聚合计数及下文历史处理记录保留，原main1d绿不能代替本件父对照。补证见[Safari与PWA精确归属](../helper-progress-close-r2-safari-attribution-20261204/REPORT.md)。当前cb36已纳入的修复状态明确保留，本轮无新增产品变化。
 
 > **console_pwa_layout 归属更正（父24b/r71冻结件对照）**：指定父24b实跑rc2（fixed!=static），r71冻结296／SOURCE3b实跑rc0，故该格判“基线既有、r71已修”，不算R2新回归。下文将三项UI统称“本件回归”的历史归属对layout不再适用；原命令、原始红和计数保留。补证见[独立归属报告](../helper-progress-close-r2-layout-attribution-20261204/REPORT.md)。已推送cb36的真实产品状态亦在该报告披露，本次无新增产品修复。
@@ -23,8 +39,8 @@ request_id 49745281。旧5c完整门的Safari双引擎及PWA布局三项均在ma
 | console_safari_ux_chromium | 断言红 | rc1 | rc0，16/16 | rc0，16/16 | rc0 |
 | console_safari_ux_webkit | 断言红 | rc1 | rc0，16/16 | rc0，16/16 | rc0 |
 | console_pwa_layout | 断言红 | rc2 | rc0 | rc0 | rc0 |
-| console_pwa_webkit | rc3，环境NOT_RUN | rc0 | 无需基线复跑（本席旧门绿） | 以新全量/原生复跑为准 | rc0 |
-| console_pwa_real_webkit | rc3，环境NOT_RUN | rc0 | 无需基线复跑（本席旧门绿） | 以新全量/原生复跑为准 | rc0 |
+| console_pwa_webkit | rc3，环境NOT_RUN | rc0 | 无需基线复跑（本席旧门绿） | 沿既有wrapper rc0；原生仅历史附录 | rc0 |
+| console_pwa_real_webkit | rc3，环境NOT_RUN | rc0 | 无需基线复跑（本席旧门绿） | 沿既有wrapper rc0；原生仅历史附录 | rc0 |
 
 前三格归属为本件组合回归，修复后重新执行完整门；原旧门SU1的393px越界与1280px布局fixed断言原文、main基线及修复后三方日志均附。后两格原复核环境未执行，不算产品红也不改写成通过；本席旧绿只证明本席既有运行配置能执行，不替代对复核机器缺库的说明。
 
