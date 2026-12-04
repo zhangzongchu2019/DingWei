@@ -80,15 +80,30 @@ func TestCanonicalGitPath(t *testing.T) {
 			t.Fatalf("noncanonical Git path admitted: %q", p)
 		}
 	}
-	for _, ref := range []string{RefMain, RefPreprod} {
+	for _, ref := range []string{RefMain, RefPreprod, RefRulings} {
 		if ok, _ := CheckPath(ref, "docs/runbooks/RELEASE.md", ModeFile); !ok {
 			t.Fatal("approved docs/runbooks denied")
 		}
 	}
-	for _, ref := range []string{RefTasks, RefRulings} {
+	for _, ref := range []string{RefTasks} {
 		if ok, _ := CheckPath(ref, "docs/runbooks/RELEASE.md", ModeFile); ok {
 			t.Fatal("docs/runbooks expanded to unapproved ref")
 		}
+	}
+}
+func TestRulingsDocsRunbooksD3(t *testing.T) {
+	for _, p := range []string{"docs/runbooks/RELEASE.md", "docs/runbooks/sql/rollback.md"} {
+		if ok, _ := CheckPath(RefRulings, p, ModeFile); !ok {
+			t.Fatalf("D-3 approved rulings docs/runbooks denied: %s", p)
+		}
+	}
+	for _, p := range []string{"docs/runbooks/raw/RELEASE.md", "docs/runbooks/.env.md", "docs/runbooks/release.txt", "docs/runbooks/RELEASE.MD"} {
+		if ok, _ := CheckPath(RefRulings, p, ModeFile); ok {
+			t.Fatalf("rulings docs/runbooks guard bypassed: %s", p)
+		}
+	}
+	if ok, _ := CheckPath(RefTasks, "docs/runbooks/RELEASE.md", ModeFile); ok {
+		t.Fatal("tasks docs/runbooks widened")
 	}
 }
 func TestRejectionHasOnlyClosedLabels(t *testing.T) {

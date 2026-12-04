@@ -1,0 +1,7 @@
+--- FAIL: TestCanonicalGitPath (0.00s)
+    policy_test.go:85: approved docs/runbooks denied
+--- FAIL: TestRulingsDocsRunbooksD3 (0.00s)
+    policy_test.go:97: D-3 approved rulings docs/runbooks denied: docs/runbooks/RELEASE.md
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.015s
+FAIL
