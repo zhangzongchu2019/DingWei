@@ -34,3 +34,7 @@ caa04d38b5e13092321b61c639c9dbd6cf93e56f9fbc60514e310f357346292c  ./evidence/wir
 2298c61f7712944e52f027c0c2b98cfd28e56a06b98a64d56deae77a4e1bbd6b  ./evidence/wiring/run-build-tests-blocked.log
 43db824e68c2aa697e2f44b2e500e2f77b52ce088ec945508aa2bb7df0a52b1d  ./evidence/wiring/tenant-isolation-gate.log
 66e5e86c95a81e8ba9c61c7e23a1e9d638421be89aa335568c0827d92c730556  ./evidence/wiring/workpulse.log
+c4e086f470088f991cbaea9667cf668b3ccc670e5c4cdc1f1c8f11c516086c5e  evidence/b2-transport/REPORT.md
+68f9be87bfa1dfa2b9b66ca4f4cf86b6812cbd769f18ad679cceb3f5ae5979a3  evidence/b2-transport/helper-targeted.log
+e3067d9cae063385911a34bc067373b258aab828442ac6fe839230dbf77e2412  evidence/b2-transport/hub-transport-pgstrict.log
+d5d2a8283d4483b865e21d62f2119a8a09d66ad0333787725b1af1934e0b8503  evidence/b2-transport/knives-K4-K5.log

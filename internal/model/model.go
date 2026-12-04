@@ -899,6 +899,10 @@ const (
 	MetaTypeDeliveryFailure = "delivery_failure"
 	// MetaTypeDeliveryResult 是 AMR 路由结果通知(amr.go notify)。
 	MetaTypeDeliveryResult = "delivery_result"
+	// MetaTypeFeishuMediaChunkRequest 是 helper 向 Hub 请求私有图片分片(feishu_media_transport.go)。
+	MetaTypeFeishuMediaChunkRequest = "feishu_media_chunk_request"
+	// MetaTypeFeishuMediaChunkResponse 是 Hub 向 helper 返回私有图片分片(feishu_media_transport.go)。
+	MetaTypeFeishuMediaChunkResponse = "feishu_media_chunk_response"
 )
 
 // hub-meta-types:end

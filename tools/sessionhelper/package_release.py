@@ -15,7 +15,7 @@ import tarfile
 
 PREFIX = 'tools/sessionhelper/'
 MAX_BYTES = 32 * 1024 * 1024
-FORBIDDEN = re.compile(r'(^|/)(\.env(?:\..*)?|(?:credentials?|secrets?|enroll-token)(?:\..*)?|(?:inbox|ledger)(?:\.(?:db|sqlite|sqlite3|json))?)(/|$)|\.(?:pem|key|p12|pfx|sqlite|sqlite3|db)$', re.I)
+FORBIDDEN = re.compile(r'(^|/)(\.env(?:\..*)?|(?:credentials?|secrets?|enroll-token)(?:\..*)?|(?:inbox|ledger)(?:\.(?:db|sqlite|sqlite3|json))?|feishu-media-private)(/|$)|\.(?:pem|key|p12|pfx|sqlite|sqlite3|db)$', re.I)
 SECRET = re.compile(rb'-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:SH_SECRET|SH_KEY_ID|SH_ENROLL_TOKEN|DATAD_TOKEN)\s*=\s*[\x22\x27][^\x22\x27\r\n]+[\x22\x27]')
 
 

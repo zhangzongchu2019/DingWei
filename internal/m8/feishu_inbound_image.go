@@ -58,6 +58,7 @@ type feishuMediaBindingStore interface {
 	MarkMediaDispatched(context.Context, string, string, time.Time) error
 	MarkMediaTerminal(context.Context, string, string, time.Time) error
 	MediaBindingByMessage(context.Context, string, string, string) (*identity.MediaBinding, error)
+	MediaBindingByDelivery(context.Context, string) (*identity.MediaBinding, error)
 	RecoverableMediaBindings(context.Context, time.Time, int) ([]identity.MediaBinding, error)
 }
 
@@ -416,6 +417,12 @@ func (h *Hub) feishuImageDispatch(ctx context.Context, bs feishuMediaBindingStor
 	}
 	placeholder := feishuImagePlaceholder(cur)
 	msg := feishuImageDispatchMessage(cur, placeholder)
+	desc := &feishuMediaDescriptor{
+		ManifestJSON: cur.ManifestJSON, ManifestSHA: cur.ManifestSHA, AssetID: cur.FileID,
+		AssetSHA: cur.AssetSHA, Media: cur.Media, Width: cur.Width, Height: cur.Height,
+		Size: cur.Size, ExpiresAt: cur.Expires,
+	}
+	ctx = context.WithValue(ctx, feishuMediaDescriptorContextKey{}, desc)
 	result, err := h.Dispatch(ctx, msg, placeholder)
 	if err != nil {
 		return // transient; reconcile retries with the same message identity
@@ -429,6 +436,9 @@ func (h *Hub) feishuImageDispatch(ctx context.Context, bs feishuMediaBindingStor
 	for i := 0; i < 5; i++ {
 		if id := h.feishuImageExistingDelivery(ctx, cur); id != "" {
 			_ = bs.MarkMediaDispatched(ctx, cur.ID, id, h.now().UTC())
+			if desc.outcome.unsupported {
+				h.feishuImageNotice(ctx, cur, feishuImageUnsupportedPlaceholder)
+			}
 			return
 		}
 		select {

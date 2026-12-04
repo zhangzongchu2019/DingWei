@@ -149,6 +149,27 @@ func (s *PGStore) MediaBindingByMessage(ctx context.Context, botChannelID, messa
 	return b, nil
 }
 
+// MediaBindingByDelivery is the read-only lookup the byte-transport uses to
+// re-authorize every chunk request against the durable binding. It never
+// creates or mutates a row; a missing binding fails closed.
+func (s *PGStore) MediaBindingByDelivery(ctx context.Context, deliveryID string) (*MediaBinding, error) {
+	if deliveryID == "" {
+		return nil, nil
+	}
+	row, err := s.queryRow(ctx, `SELECT `+mediaBindingCols+` FROM np_feishu_media_binding WHERE delivery_id=$1`, deliveryID)
+	if err != nil {
+		return nil, err
+	}
+	b, e := scanMediaBinding(row)
+	if e != nil {
+		if noRows(e) {
+			return nil, nil
+		}
+		return nil, e
+	}
+	return b, nil
+}
+
 // MarkMediaDispatched records the single delivery a stored binding was sent to.
 // Only a stored binding may transition; terminal (failed/expired) or already
 // dispatched rows are refused so an unknown result is never re-dispatched.

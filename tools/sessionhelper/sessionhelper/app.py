@@ -313,6 +313,9 @@ class SessionHelper(SubAgentConnection):
         # File capability responses are control-plane messages. They must be
         # consumed here and never reach the inbox, CLI, LLM, or logs.
         self.file_ticket_waiters: dict[str, asyncio.Future] = {}
+        from .feishu_media import FeishuMediaCache, FeishuMediaClient
+        self.feishu_media_cache = FeishuMediaCache(cfg.state_dir)
+        self.feishu_media_client = FeishuMediaClient(self.feishu_media_cache)
         from .outbound_receipt import OutboundReceiptBroker
         self.outbound_receipts = OutboundReceiptBroker((cfg.session_name, cfg.session_full_name, cfg.registered_session_name), resolve_targets=getattr(cfg,"target_resolve_enabled",False))
         # R60-③ heartbeat_report: same control-plane discipline, own nonce map.
@@ -769,6 +772,28 @@ class SessionHelper(SubAgentConnection):
             waiter.set_result({key: meta.get(key) for key in
                                ("ok", "token", "expires_at", "public_base_url", "session", "error")})
 
+    async def _fetch_feishu_media(self, ws, delivery_id: str, descriptor: dict) -> None:
+        # Bounded private fetch; failures log a closed-set reason, never bytes,
+        # image_key, credentials or reusable URLs. The delivery itself continues
+        # through the normal placeholder path; B3 binds the cached image to input.
+        import time as _time
+        try:
+            path = await self.feishu_media_client.fetch(ws, self.book, descriptor, delivery_id)
+            asset_id = str(descriptor.get("asset_id") or "")
+            self.feishu_media_cache.mark_terminal(asset_id, _time.time())
+            print(f"[feishu-media] cached delivery={delivery_id} bytes={path.stat().st_size}", flush=True)
+        except Exception as exc:
+            print(f"[feishu-media] fetch_failed delivery={delivery_id} reason={type(exc).__name__}", flush=True)
+
+    async def feishu_media_cleanup_loop(self) -> None:
+        import time as _time
+        while True:
+            await asyncio.sleep(3600)
+            try:
+                await asyncio.to_thread(self.feishu_media_cache.cleanup, _time.time())
+            except Exception:
+                pass
+
     def _bind_connection_agent_identity(self, response_headers):
         self._connection_agent_id = ""
         adapter = getattr(self, "adapter", None)
@@ -925,6 +950,7 @@ class SessionHelper(SubAgentConnection):
              "helper_update_v1": bool(env_get("SH_UPDATE_LAUNCHER", "")) and sys.platform.startswith("linux") and bool(getattr(self, "enroll_credential", None)),
              # 只作 Hub 统计（组长裁定 C）；附注是否附加由 upload_addendum_due 在合并时自判。
              "file_upload_v1": self.upload_configured(),
+             "feishu_image_input_v1": self.cfg.mode == "driver",
              **(self.sub_agent_capabilities() if getattr(self, 'sub_agents', None) is not None else {}),
              **(outbound_capabilities or {})},
         )
@@ -932,6 +958,10 @@ class SessionHelper(SubAgentConnection):
     async def _run_once(self) -> None:
         import websockets, time
 
+        try:
+            self.feishu_media_cache.cleanup(time.time())
+        except Exception:
+            pass
         self._connection_agent_id = ""
         self._connection_delivery_ack_source = ""
         self._connection_queue_full_ack = False
@@ -1050,6 +1080,7 @@ class SessionHelper(SubAgentConnection):
                         update_status_loop(self, ws),
                         self.outbox_loop(ws),
                         self.mirror_loop(ws),
+                        self.feishu_media_cleanup_loop(),
                     ])
                 finally:
                     self._connection_agent_id = ""
@@ -1109,6 +1140,8 @@ class SessionHelper(SubAgentConnection):
                 continue
             if self.is_file_capability_response(env):
                 self.handle_file_capability_response(env)
+                continue
+            if self.feishu_media_client.handle_response(env):
                 continue
             if is_spec_grant_response_envelope(env):
                 # Stale control-plane replies must never reach a model turn.
@@ -1509,6 +1542,9 @@ class SessionHelper(SubAgentConnection):
         delivery_id = str((env.get("meta") or {}).get("delivery_id") or "").strip()
         if not delivery_id:
             return
+        media_desc = (env.get("meta") or {}).get("feishu_media")
+        if isinstance(media_desc, dict) and self.cfg.mode == "driver":
+            asyncio.ensure_future(self._fetch_feishu_media(ws, delivery_id, media_desc))
         # 🔴 移植自部署版(T-048,三处「覆盖即丢」中最危险的一处):
         # 离线补发路径此前没有这层跳过,某席离线一段时间后上线,补发会把
         # 在线清单/上线指南/skill 推送当作正常内容**注入 CLI 对话**。

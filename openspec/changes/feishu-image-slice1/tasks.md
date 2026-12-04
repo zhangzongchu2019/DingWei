@@ -9,7 +9,7 @@
 - [x] T-05 B1 有界取图器 internal/feishu/resourcedownload.go（官方host、bot token、禁跳转、流式硬上限）＋4 刀。 【@ 51a3f5c95】
 - [x] T-06 B1 绑定表 np_feishu_media_binding（PG 0125，pending→stored→dispatched、幂等、墓碑、恢复）＋4 刀＋PG strict 门。 【@ 658c69b5f / 5a4e1e2e6】
 - [x] T-07 B1 入站派发接线（功能开关默认关、先存后绑再派发一次、安全拒绝矩阵＋发送者提示、四 text 硬门不动）＋刀 K1/K7/K8。 【证据：docs/design/feishu-image-slice1/evidence/wiring/REPORT.md】
-- [ ] T-08 B2 helper 协商 feishu_image_input_v1、16KiB 片传输、私有缓存 0700/0600、终态24h/绝对7天清理、meta 闭集登记＋刀 K4/K5。
+- [x] T-08 B2 helper 协商 feishu_image_input_v1、16KiB 片传输（≤4 在途/每次1图）、逐片活目标重核、私有缓存 0700/0600、终态24h/绝对7天清理＋墓碑、meta 闭集登记、升级包禁入＋刀 K4/K5。 【证据：docs/design/feishu-image-slice1/evidence/b2-transport/REPORT.md】
 - [ ] T-09 B3 驱动 typed 输入（claudeDriver content blocks、codexDriver localImage）、版本化逻辑摘要、同 delivery 换图拒绝、读租约＋刀 K6/K7。
 - [ ] T-10 B4 全链路 fake-API 集成、全量浏览器双引擎、openspec strict、REPORT＋SHA256SUMS＋证据；完整门 rc0。
 - [ ] T-11 【外部】独立复核、飞书 scope 只读取证、Claude 测试席、版本位分配、真飞书端到端（另单授权）。
@@ -18,3 +18,4 @@
 
 - 2026-12-03：B0 与 B1 前三批已交（tip 51a3f5c95）；绑定表批已交（tip 5a4e1e2e6，PG 0125）。迁移号 0125 按组长登记口径取下一可用。
 - 2026-12-03：B1 入站派发接线批（m8 orchestrator＋fileservice 挂载/清理＋feishu ResourceToken＋workpulse 开关）。0125 同批加性补列 app_id/content_sha/manifest_json（未发布，ledger 计数仍 25）；ManifestSHA 改为对 canonical JSON 精确字节取 SHA（对齐设计 §4.1）；非回复原生消息 EventID 留空不伪造。接线刀 K1/K7/K8 红在业务断言、还原绿。
+- 2026-12-04：B2 传输与缓存批。Hub：sessionClient.feishuImageInputV1 协商；routeToSession 经 ctx 描述符把精确 manifest 字节挂到持久投递信封 meta.feishu_media（旧 helper 改占位「该席位尚不支持图片」＋告知发送者）；feishu_media_chunk_request/response 新 meta 入 hub-meta-types 闭集并重生成 hub_meta.py（漂移闸 6/6 绿）；逐片按绑定＋活投递目标＋席位 active 重核，每连接单图 transfer。helper：feishu_media.py 私有缓存（0700/0600、终态24h/绝对7天、启动＋周期清理、墓碑）＋16KiB 片≤4在途取流＋SHA/尺寸/格式复核；recv_loop 在 no_mirror 前消费分片响应；package_release FORBIDDEN 增 feishu-media-private。helper 单测 15/15 绿；Hub 传输 PG strict 4 用例；刀 K4/K5。租户隔离闸仍为切片级待裁（B1 finding），不阻断 B2 定向门。

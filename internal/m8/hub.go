@@ -213,6 +213,8 @@ type Hub struct {
 	feishuImageSenderLocks    map[string]*sync.Mutex
 	feishuImageSem            chan struct{}
 	feishuImageRecoverOnce    sync.Once
+	feishuMediaMu             sync.Mutex
+	feishuMediaTransfers      map[string]*feishuMediaTransfer
 
 	mu                hubMutex
 	serviceClients    map[string]*client
@@ -354,6 +356,7 @@ type sessionClient struct {
 	skillCancel            context.CancelFunc
 	deliveryACKV1          bool
 	deliveryACKV2          bool
+	feishuImageInputV1     bool
 	deliveryACKQueueFullV1 bool
 	taskFlowV1             bool
 	blockerNoticeV1        bool
@@ -496,6 +499,7 @@ func New(repo store.Repository, consoleAuthMode ConsoleAuthMode) *Hub {
 		capabilityPendingAdmissions:   map[string]*capabilityPendingAdmission{},
 		feishuImageInflight:           map[string]bool{},
 		feishuImageSenderLocks:        map[string]*sync.Mutex{},
+		feishuMediaTransfers:          map[string]*feishuMediaTransfer{},
 		startedAt:                     time.Now().UTC(),
 		restartWindow:                 envDuration("WP_RESTART_STABILITY_WINDOW", time.Minute),
 		onlineDebounce:                2500 * time.Millisecond,
@@ -1563,6 +1567,9 @@ func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmi
 			continue
 		}
 		if h.handleSpecGrantRequest(r.Context(), c, env) {
+			continue
+		}
+		if h.handleFeishuMediaChunkRequest(r.Context(), c, env) {
 			continue
 		}
 		// Reserved attestation fields are never accepted from a session. The
@@ -4685,6 +4692,7 @@ func (h *Hub) routeToSession(ctx context.Context, keyID, sessionName string, env
 		env.Meta["delivery_version"] = 1
 		env.Meta["ack_required"] = true
 		env.Meta["source_message_id"] = env.ID
+		h.attachFeishuMediaDescriptor(ctx, c, &env)
 		if wantReceipt {
 			// Receipt control flag belongs to the sender/Hub only.
 			cleanMeta := make(map[string]any, len(env.Meta))
@@ -4912,6 +4920,7 @@ func (h *Hub) handleSessionCapability(c *sessionClient, env model.Envelope) bool
 	c.deliveryACKV2 = metaBool(env.Meta, "delivery_ack_v2") && metaString(env.Meta, "processing_mode") == "driver" && !c.desktopInboxV1
 	c.deliveryACKQueueFullV1 = c.deliveryACKV2 && metaBool(env.Meta, "delivery_ack_queue_full_v1")
 	c.deliveryACKV1 = c.deliveryACKV1 || c.deliveryACKV2
+	c.feishuImageInputV1 = metaBool(env.Meta, "feishu_image_input_v1")
 	c.stateMu.Unlock()
 	h.writeSubAgentCapability(c, env)
 	h.writeOutboundCapabilities(c, env)
