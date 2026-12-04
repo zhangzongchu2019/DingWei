@@ -22,3 +22,8 @@ internal/store/session_history.go
 
 # S-GATES-GREEN拒绝审计负测：仅测试连接器包装同一隔离SQLite驱动，统计资源查询与审计写入；不导出句柄、不改产品连接。
 internal/store/tenant_deny_test.go
+
+# 租户隔离闸裁定 A（附条件，组长 2026-12-04）乙组媒体路径负测：与上行 tenant_deny_test.go 同型——
+# 仅测试连接器 yizuConnector 包装同一隔离 SQLite 驱动（modernc.org/sqlite），统计资源查询数（PEP spy=0）；
+# 不导出句柄（yizuConnector/yizuConn 均包内私有）、不改产品连接、不豁免句柄逃逸或租户隔离。仅此文件例外，属评审面待独立复核核可。
+internal/fileservice/feishu_media_yizu_test.go
