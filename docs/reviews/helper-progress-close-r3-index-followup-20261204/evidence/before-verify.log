@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/data/ai-dev-data/c56-p2bc-index-check-20261204/docs/reviews/helper-progress-close-r2-followup-20261204/VERIFY.py", line 16, in <module>
+    b=p.read_bytes();assert sha(b)==item['sha256'] and len(b)==item['size'],p
+      ^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/data/ai-dev-data/c56-p2bc-index-check-20261204/docs/reviews/helper-progress-close-r2-followup-20261204/evidence/system-dependencies/libsecret-1-0.package-index.stanza'

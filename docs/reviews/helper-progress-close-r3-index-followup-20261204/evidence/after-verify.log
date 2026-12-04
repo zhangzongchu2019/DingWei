@@ -1,0 +1,3 @@
+VERIFY_OK 272 artifacts; 96-suite execution, exact upstream blobs, main baseline, original failures, native environment and source scope match
+DEPENDENCY_AUDIT_OK container overlay root,52new5updated,exact URLs,current signed metadata,temporary source absent; peer visibility not invented
+PEER_VISIBILITY_OK inspected togpt60 root differs; no all-seat or new browser claim
