@@ -1,0 +1,24 @@
+2026-12-04T12:29:30Z
+git version 2.43.0
+
+[mirror refs after tag prune]
+1d5941bc690182d7c54250833e665229f9614cb5 commit	refs/heads/main
+49c1257dc0b5109b9d60452bee3c9336c83f7b93 commit	refs/heads/preprod
+a4ffbe04dd1fed049b206296e2759d64a860c1ca commit	refs/heads/rulings
+36b01864d4282d6ad23b10493a51ee020245072a commit	refs/heads/tasks
+
+[count-objects -vH after prune+gc]
+count: 0
+size: 0 bytes
+in-pack: 98523
+packs: 1
+size-pack: 237.24 MiB
+prune-packable: 0
+garbage: 0
+size-garbage: 0 bytes
+
+[du -sh mirror]
+239M	/tmp/qw-kb-mirror-4ref
+
+[du -sh objects]
+239M	/tmp/qw-kb-mirror-4ref/objects

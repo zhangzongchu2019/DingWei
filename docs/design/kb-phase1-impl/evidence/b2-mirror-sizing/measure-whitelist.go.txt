@@ -1,0 +1,150 @@
+package main
+
+import (
+	"bytes"
+	"fmt"
+	"os"
+	"os/exec"
+	"sort"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/zhangzongchu2019/dingwei/internal/kbpoc"
+)
+
+type refSpec struct {
+	head      string
+	policyRef string
+	commit    string
+}
+
+func main() {
+	if len(os.Args) != 6 {
+		fmt.Fprintln(os.Stderr, "usage: measure-whitelist MIRROR MAIN PREPROD RULINGS TASKS")
+		os.Exit(2)
+	}
+	mirror := os.Args[1]
+	specs := []refSpec{
+		{"main", kbpoc.RefMain, os.Args[2]},
+		{"preprod", kbpoc.RefPreprod, os.Args[3]},
+		{"rulings", kbpoc.RefRulings, os.Args[4]},
+		{"tasks", kbpoc.RefTasks, os.Args[5]},
+	}
+	gitVersion, err := exec.Command("git", "--version").Output()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "git version: %v\n", err)
+		os.Exit(1)
+	}
+	fmt.Printf("git_version=%s\n", strings.TrimSpace(string(gitVersion)))
+	fmt.Printf("policy_version=%s\n", kbpoc.PolicyVersion)
+	fmt.Printf("mirror=%s\n", mirror)
+	unionOIDs := map[string]int64{}
+	allStart := time.Now()
+	for _, spec := range specs {
+		start := time.Now()
+		out, err := exec.Command("git", "-C", mirror, "ls-tree", "-r", "-l", "-z", spec.commit).Output()
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "ls-tree %s: %v\n", spec.head, err)
+			os.Exit(1)
+		}
+		var total, regular, symlinks, gitlinks, otherEntries int64
+		var regularBytes, allowed, allowedBytes int64
+		var docsRunbooks, docsRunbooksBytes, d3Added, d3Bytes int64
+		rejectByRule := map[string]int64{}
+		allowedOIDs := map[string]int64{}
+		for _, record := range bytes.Split(out, []byte{0}) {
+			if len(record) == 0 {
+				continue
+			}
+			tab := bytes.IndexByte(record, '\t')
+			if tab < 0 {
+				fmt.Fprintf(os.Stderr, "malformed ls-tree record for %s\n", spec.head)
+				os.Exit(1)
+			}
+			fields := strings.Fields(string(record[:tab]))
+			if len(fields) != 4 {
+				fmt.Fprintf(os.Stderr, "malformed ls-tree header for %s\n", spec.head)
+				os.Exit(1)
+			}
+			mode, objectType, oid, sizeText := fields[0], fields[1], fields[2], fields[3]
+			filePath := string(record[tab+1:])
+			total++
+			var size int64
+			if objectType == "blob" {
+				size, err = strconv.ParseInt(sizeText, 10, 64)
+				if err != nil {
+					fmt.Fprintf(os.Stderr, "bad size for %s\n", spec.head)
+					os.Exit(1)
+				}
+			}
+			switch {
+			case objectType == "blob" && (mode == kbpoc.ModeFile || mode == kbpoc.ModeExecutable):
+				regular++
+				regularBytes += size
+			case mode == "120000":
+				symlinks++
+			case objectType == "commit":
+				gitlinks++
+			default:
+				otherEntries++
+			}
+			permitted, rejection := kbpoc.CheckPath(spec.policyRef, filePath, mode)
+			addedByD3 := false
+			if !permitted && spec.policyRef == kbpoc.RefRulings && strings.HasPrefix(filePath, kbpoc.PathDocsRunbooks) {
+				if mainPermitted, _ := kbpoc.CheckPath(kbpoc.RefMain, filePath, mode); mainPermitted {
+					permitted = true
+					addedByD3 = true
+				}
+			}
+			if !permitted {
+				rejectByRule[rejection.RuleID]++
+				continue
+			}
+			allowed++
+			allowedBytes += size
+			allowedOIDs[oid] = size
+			unionOIDs[oid] = size
+			if strings.HasPrefix(filePath, kbpoc.PathDocsRunbooks) {
+				docsRunbooks++
+				docsRunbooksBytes += size
+			}
+			if addedByD3 {
+				d3Added++
+				d3Bytes += size
+			}
+		}
+		uniqueBytes := int64(0)
+		for _, size := range allowedOIDs {
+			uniqueBytes += size
+		}
+		frozenAllowed, frozenBytes := allowed, allowedBytes
+		if spec.policyRef == kbpoc.RefRulings {
+			frozenAllowed -= d3Added
+			frozenBytes -= d3Bytes
+		} else if spec.policyRef != kbpoc.RefTasks {
+			frozenAllowed -= docsRunbooks
+			frozenBytes -= docsRunbooksBytes
+		}
+		fmt.Printf("\nref=%s commit=%s\n", spec.policyRef, spec.commit)
+		fmt.Printf("entries_total=%d regular_blobs=%d symlinks=%d gitlinks=%d other=%d regular_blob_bytes=%d\n", total, regular, symlinks, gitlinks, otherEntries, regularBytes)
+		fmt.Printf("candidates=%d candidate_bytes=%d candidate_unique_oids=%d candidate_unique_bytes=%d\n", allowed, allowedBytes, len(allowedOIDs), uniqueBytes)
+		fmt.Printf("docs_runbooks_candidates=%d docs_runbooks_bytes=%d d3_added_for_rulings=%d d3_added_bytes=%d\n", docsRunbooks, docsRunbooksBytes, d3Added, d3Bytes)
+		fmt.Printf("frozen_s4_candidates=%d frozen_s4_bytes=%d\n", frozenAllowed, frozenBytes)
+		rules := make([]string, 0, len(rejectByRule))
+		for rule := range rejectByRule {
+			rules = append(rules, rule)
+		}
+		sort.Strings(rules)
+		for _, rule := range rules {
+			fmt.Printf("reject %s=%d\n", rule, rejectByRule[rule])
+		}
+		fmt.Printf("elapsed_ms=%d\n", time.Since(start).Milliseconds())
+	}
+	unionBytes := int64(0)
+	for _, size := range unionOIDs {
+		unionBytes += size
+	}
+	fmt.Printf("\nunion_candidate_unique_oids=%d union_candidate_unique_bytes=%d\n", len(unionOIDs), unionBytes)
+	fmt.Printf("total_elapsed_ms=%d\n", time.Since(allStart).Milliseconds())
+}

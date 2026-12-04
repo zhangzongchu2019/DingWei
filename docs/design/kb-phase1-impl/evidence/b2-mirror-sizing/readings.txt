@@ -1,0 +1,50 @@
+git_version=git version 2.43.0
+policy_version=kb-poc-path-v2
+mirror=/tmp/qw-kb-mirror-4ref
+
+ref=main commit=1d5941bc690182d7c54250833e665229f9614cb5
+entries_total=33694 regular_blobs=33694 symlinks=0 gitlinks=0 other=0 regular_blob_bytes=1102272167
+candidates=1039 candidate_bytes=7190427 candidate_unique_oids=1038 candidate_unique_bytes=7188753
+docs_runbooks_candidates=23 docs_runbooks_bytes=171824 d3_added_for_rulings=0 d3_added_bytes=0
+frozen_s4_candidates=1016 frozen_s4_bytes=7018603
+reject KBK_EVIDENCE=22147
+reject KBK_FORMAT=3763
+reject KBK_RAW=6429
+reject KBK_SCOPE=198
+reject KBK_SENSITIVE=118
+elapsed_ms=194
+
+ref=preprod commit=49c1257dc0b5109b9d60452bee3c9336c83f7b93
+entries_total=1204 regular_blobs=1204 symlinks=0 gitlinks=0 other=0 regular_blob_bytes=14579781
+candidates=53 candidate_bytes=1454944 candidate_unique_oids=53 candidate_unique_bytes=1454944
+docs_runbooks_candidates=0 docs_runbooks_bytes=0 d3_added_for_rulings=0 d3_added_bytes=0
+frozen_s4_candidates=53 frozen_s4_bytes=1454944
+reject KBK_FORMAT=1004
+reject KBK_SCOPE=141
+reject KBK_SENSITIVE=6
+elapsed_ms=20
+
+ref=review/opus50tc2k/rulings commit=a4ffbe04dd1fed049b206296e2759d64a860c1ca
+entries_total=2368 regular_blobs=2368 symlinks=0 gitlinks=0 other=0 regular_blob_bytes=27440224
+candidates=117 candidate_bytes=2312946 candidate_unique_oids=117 candidate_unique_bytes=2312946
+docs_runbooks_candidates=5 docs_runbooks_bytes=86929 d3_added_for_rulings=5 d3_added_bytes=86929
+frozen_s4_candidates=112 frozen_s4_bytes=2226017
+reject KBK_EVIDENCE=583
+reject KBK_FORMAT=1323
+reject KBK_RAW=173
+reject KBK_SCOPE=159
+reject KBK_SENSITIVE=13
+elapsed_ms=29
+
+ref=tasks/v0.1-B commit=36b01864d4282d6ad23b10493a51ee020245072a
+entries_total=8437 regular_blobs=8437 symlinks=0 gitlinks=0 other=0 regular_blob_bytes=148734871
+candidates=1200 candidate_bytes=14027423 candidate_unique_oids=1134 candidate_unique_bytes=13534808
+docs_runbooks_candidates=0 docs_runbooks_bytes=0 d3_added_for_rulings=0 d3_added_bytes=0
+frozen_s4_candidates=1200 frozen_s4_bytes=14027423
+reject KBK_PATH=1
+reject KBK_SENSITIVE=7
+reject KBK_TASKS_SCOPE=7229
+elapsed_ms=65
+
+union_candidate_unique_oids=2150 union_candidate_unique_bytes=20678527
+total_elapsed_ms=309
