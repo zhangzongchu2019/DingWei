@@ -6,7 +6,7 @@
 //
 // ── 为什么是这一件(而不是"换个成熟组件")────────────────────────────────────────
 //   ts-No.75 调研里量到:现有自研渲染是「**先转义再 markdown**」——
-//     `renderInline` 第一句就是 `escapeHtml(src)`,链接正则只放行 `https?://`,
+//     `renderInline` 第一句就是 `escapeHtml(src)`,链接正则只放行 HTTP(S)／mailto,
 //     `highlightCode` 亦先 `escapeHtml(code)`,表格/列表单元格一律经 `renderInline`。
 //   而 marked 自己 README 逐字写着不 sanitize、markdown-it 的 `html` 默认值随 preset 变
 //   ⇒ 组长据此裁定 **本期组件不接管展示**,展示仍走自研渲染。
@@ -25,7 +25,7 @@
 //   四条,**各打不同的一层**;都在**本进程内合成**(每处锚点须恰好命中一次才用),
 //   不依赖任何人的 /tmp;锚点过期 ⇒ **报错,不静默跳过**:
 //     PC1  M-I1 `escapeHtml` 掏空            ⇒ 必须观测到"活的注入"(on* 属性 / 活元素 / canary 被置)
-//     PC2  M-I2 链接正则放开协议(去掉 https?://) ⇒ 必须观测到 `javascript:` href
+//     PC2  M-I2 链接正则放开协议(去掉 HTTP(S)／mailto 限制) ⇒ 必须观测到 `javascript:` href
 //     PC3  M-I3 `highlightCode` 掏空          ⇒ 必须观测到代码围栏里出现活元素
 //     PC4  M-I4 `data-code` 不再 encodeURIComponent ⇒ 必须观测到 Copy 按钮那个属性被突破
 //   🔵 PC2 另有一道**分层守卫**:只放开协议时**不得**顺带出现 on* 属性 —— 否则破坏不是来自我改的那一处,归因不成立。
@@ -216,11 +216,11 @@ const MUTATIONS = {
     want: 'on* 属性、活元素或 canary 三者之一',
   },
   'M-I2': {
-    label: '链接正则放开协议(去掉 https?:// 限制)',
+    label: '链接正则放开协议(去掉 HTTP(S)／mailto 限制)',
     // 🔴 锚点随 ts-No.79 改过:链接那一行现在是函数式替换(图片分支与链接分支同一个正则)。
-    //    **意图不变**:只去掉 `https?://` 这个协议限制,别的都不动。
+    //    **意图不变**:只去掉 HTTP(S)／mailto 这个协议限制,别的都不动。
     steps: [[
-      `out = out.replace(/(!?)\\[([^\\]]+)\\]\\((https?:\\/\\/[^)\\s]+)\\)/g, (_, bang, text, url) => (`,
+      `out = out.replace(/(!?)\\[([^\\]]+)\\]\\(((?:https?:\\/\\/|mailto:)[^)\\s]+)\\)/g, (_, bang, text, url) => (`,
       `out = out.replace(/(!?)\\[([^\\]]+)\\]\\(([^)\\s]+)\\)/g, (_, bang, text, url) => (`,
     ]],
     breached: (s) => s.badScheme.length > 0,
