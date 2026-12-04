@@ -9,3 +9,5 @@
 baseline复用位置、拟新增文件、门和预算见docs/implementation/ext-helper-lite/SLICING-PLAN.md。Gateway generic REST当前只POST四工具；默认规则Provider/MCP辅助工具已有，GET辅助REST待接线；外部Console独立会话与C1终端待实现。Delivery不出S，按D去重，行generation自然重领不抬；received不回退。P2f未核接口列外部依赖，不另造字段或借新AG授权。
 
 环境：普通dev、既有Go1.22.2/Node22/锁定Python工具，凭据/env不入Git；大门临时目录和Go缓存为本席/data专用，短UDS临时目录沿既有canonical脚本。系统包安装、真实密钥/账号/外部服务先停报；本次只文档，无SQL/版本/产品或部署。
+
+2026-12-04 L01开工追加：计划b88b31ac核准、R8复核68cce0cd已交；本片实现细节与OpenSSL前置门见ext-helper-lite-l01。此前“只文档”是首交阶段；当前允许L01产品文件，不涉及SQL/版本/部署。锁实际含websockets/pexpect/ptyprocess/certifi，无Ed25519库；不加隐式cryptography依赖。main仍1d，尚待r71结项快进。

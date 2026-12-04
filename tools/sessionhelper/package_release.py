@@ -36,17 +36,23 @@ def git(repo, *args):
     return subprocess.check_output(['git', '-C', str(repo), *args], stderr=subprocess.DEVNULL)
 
 
-def build(repo, commit, output):
+def build(repo, commit, output, *, profile=None, platform='linux'):
+    if profile not in (None, 'lite') or platform not in ('linux', 'darwin') or (profile is None and platform != 'linux'):
+        raise PackageError('profile_or_platform_invalid')
     commit = git(repo, 'rev-parse', '--verify', commit + '^{commit}').decode().strip()
     tree = git(repo, 'rev-parse', commit + '^{tree}').decode().strip()
+    if profile == 'lite' and git(repo, 'status', '--porcelain', '--untracked-files=all').strip():
+        raise PackageError('source_not_clean')
     if git(repo, 'status', '--porcelain', '--untracked-files=all', '--', PREFIX).strip():
         raise PackageError('source_not_clean')
     # Ignored files do not appear in status, but mixing private state into the
     # packaging input must fail even though immutable Git export would omit it.
     local_names = git(repo, 'ls-files', '-z', '--others', '--ignored', '--exclude-standard', '--', PREFIX)
     for raw_name in local_names.split(b'\0'):
-        if raw_name and FORBIDDEN.search(raw_name.decode()[len(PREFIX):]):
-            raise PackageError('forbidden_private_state')
+        if raw_name:
+            relative = raw_name.decode()[len(PREFIX):]
+            if FORBIDDEN.search(relative) or (profile == 'lite' and lite_private_path(relative)):
+                raise PackageError('forbidden_private_state')
     listing = git(repo, 'ls-tree', '-r', '-z', commit, '--', PREFIX)
     blobs = {}
     for raw in listing.split(b'\0'):
@@ -57,7 +63,7 @@ def build(repo, commit, output):
         name = raw_name.decode()
         relative = name[len(PREFIX):]
         # Fail forbidden tracked files even when outside release allowlist.
-        if FORBIDDEN.search(relative):
+        if FORBIDDEN.search(relative) or (profile == 'lite' and lite_private_path(relative)):
             raise PackageError('forbidden_private_state')
         allowed = ((relative.startswith('sessionhelper/') and relative.endswith('.py')) or
                    relative in ('requirements-runtime.lock', 'bootstrap.py', 'package_release.py',
@@ -89,9 +95,11 @@ def build(repo, commit, output):
                   'requirements-runtime.lock': blobs['requirements-runtime.lock'],
                   'bootstrap.py': blobs['bootstrap.py'],
                   'helper_update_package.py': blobs['package_release.py']})
-    manifest = dict(format=1, version=version, commit=commit, tree=tree, platform='linux',
+    manifest = dict(format=1, version=version, commit=commit, tree=tree, platform=platform,
                     lock_sha256=digest(blobs['requirements-runtime.lock']),
                     files={k: dict(bytes=len(v), sha256=digest(v)) for k, v in sorted(files.items())})
+    if profile == 'lite':
+        manifest['profile'] = 'lite'
     files['MANIFEST.json'] = (json.dumps(manifest, sort_keys=True, indent=2) + '\n').encode()
     if sum(map(len, files.values())) > MAX_BYTES:
         raise PackageError('release_too_large')
@@ -107,6 +115,58 @@ def build(repo, commit, output):
                     archive.addfile(info, io.BytesIO(content))
     return {'commit': commit, 'tree': tree, 'version': version, 'sha256': digest(output.read_bytes()),
             'bytes': output.stat().st_size, 'lock_sha256': manifest['lock_sha256']}
+
+
+def lite_private_path(name):
+    """Additional external-package boundary; inspect even disallowed/ignored paths."""
+    return any(re.fullmatch(r'(?:\.ssh|\.aws|\.codex|\.claude|trust|state|env|env\.json|'
+                            r'id_(?:rsa|ed25519|ecdsa|dsa)(?:\..*)?)', part, re.I)
+               for part in PurePosixPath(name).parts)
+
+
+def render_lite_installer(repo, commit, public_key, output):
+    """Render a standalone TOFU entry, from clean immutable SOURCE only.
+
+    The public root is a release input under ops custody. This function never
+    creates a key, signs a release, starts services or contacts a distributor.
+    """
+    commit = git(repo, 'rev-parse', '--verify', commit + '^{commit}').decode().strip()
+    if git(repo, 'status', '--porcelain', '--untracked-files=all').strip():
+        raise PackageError('source_not_clean')
+    # This bootstrap validator has no third-party runtime dependency.
+    import base64
+    try:
+        lines = public_key.decode('ascii').strip().splitlines()
+        der = base64.b64decode(''.join(lines[1:-1]), validate=True)
+        if (lines[0] != '-----BEGIN PUBLIC KEY-----' or lines[-1] != '-----END PUBLIC KEY-----'
+                or len(der) != 44 or not der.startswith(bytes.fromhex('302a300506032b6570032100'))):
+            raise ValueError()
+    except (UnicodeError, ValueError, IndexError):
+        raise PackageError('public_root_invalid') from None
+    modules = [('helper_update_package', 'package_release.py'),
+               ('sessionhelper.default_rules', 'sessionhelper/default_rules.py'),
+               ('sessionhelper.lite_install', 'sessionhelper/lite_install.py')]
+    body = ['import sys, types',
+            "if sys.version_info < (3, 9): raise SystemExit('prerequisite_unavailable: Python 3.9+')",
+            "package = types.ModuleType('sessionhelper'); package.__path__ = []",
+            "sys.modules['sessionhelper'] = package"]
+    for name, path in modules:
+        source = git(repo, 'show', commit + ':' + PREFIX + path).decode('utf-8')
+        inspect_member(path, source.encode())
+        body.extend([f'module = types.ModuleType({name!r})',
+                     f'module.__file__ = {path!r}',
+                     f'module.__package__ = {name.rpartition(".")[0]!r}',
+                     f'sys.modules[{name!r}] = module',
+                     f'exec(compile({source!r}, {path!r}, "exec"), module.__dict__)'])
+    body.append(f'raise SystemExit(module.main({public_key!r}))')
+    template = git(repo, 'show', commit + ':' + PREFIX + 'install-lite.sh').decode('utf-8')
+    marker = '# DW_LITE_RENDERED_BODY\nraise SystemExit("installer_template_requires_release_rendering")'
+    if template.count(marker) != 1:
+        raise PackageError('installer_template_invalid')
+    rendered = template.replace(marker, '\n'.join(body)).encode('utf-8')
+    with Path(output).open('xb') as target:
+        target.write(rendered)
+    return dict(commit=commit, sha256=digest(rendered), bytes=len(rendered), root_sha256=digest(der))
 
 
 def verify(artifact, expected_sha=None):
@@ -158,9 +218,18 @@ def main():
     parser.add_argument('--repo', default=str(Path(__file__).resolve().parents[2]))
     parser.add_argument('--commit', required=True)
     parser.add_argument('--output', required=True)
+    parser.add_argument('--profile', choices=('lite',))
+    parser.add_argument('--platform', choices=('linux', 'darwin'), default='linux')
+    parser.add_argument('--installer-root-public-key', help='render installer using this public release root')
     args = parser.parse_args()
     try:
-        print(json.dumps(build(args.repo, args.commit, args.output), sort_keys=True))
+        if args.installer_root_public_key:
+            if args.profile != 'lite':
+                raise PackageError('lite_profile_required')
+            result = render_lite_installer(args.repo, args.commit, Path(args.installer_root_public_key).read_bytes(), args.output)
+        else:
+            result = build(args.repo, args.commit, args.output, profile=args.profile, platform=args.platform)
+        print(json.dumps(result, sort_keys=True))
     except (PackageError, subprocess.CalledProcessError):
         parser.exit(1, 'release packaging rejected\n')
 
