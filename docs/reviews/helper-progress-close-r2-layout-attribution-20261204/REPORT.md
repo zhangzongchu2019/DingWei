@@ -28,3 +28,18 @@ r71已修点为S-R71-PWA-ANCHOR-FIX（3b8bd09f）。P2bc进入r72时仍须以r71
 普通dev用户，沿用原完整门的Go1.22.2/Node22和Playwright1.56.1 Chromium141.0.7390.37；同一NODE_PATH、浏览器缓存、HOME/TMPDIR/GOCACHE，只有对应检出源码路径及SOURCE_COMMIT不同。隔离临时目录/data/ai-dev-data/c56-p2bc-layout-attribution；未带继承真实SH/DINGWEI凭据，未访问在线Hub或部署。既有build、PG、完整runner结果不重跑或改写；本轮只补两次指定布局对照及文档strict。
 
 MANIFEST/SHA256SUMS核原始/压缩字节，VERIFY核指定坐标、脚本一致性、a2/b0业务结果、当前源码未改与r71产品状态披露。推送并核远端后仅删本件两个临时检出和专用scratch，删前逐个核status、远端..HEAD、进程cwd；证据、原P2bc及r71冻结树、共享缓存/工具链/他席均保留，清理尾提交补df及大小。
+
+## 清理尾记录
+
+首份归属补证109a51b3df27568edc18a91b3f26fb072aa58356于10:34:36Z推送并核ls-remote后，10:34:40Z–10:34:42Z已仅删本件scratch及A/B临时检出，分项allocated 586244096, 1310826496, 1288773632字节，合计3185844224字节（约3.186GB）。两工作树status、ignored、实时远端..HEAD均空，进程cwd占用及权限读取失败均0；原P2bc工作树、r71冻结树、所有原证据、共享Go/venv/工具链和他席均保留。
+
+清后df原文：
+
+```text
+Filesystem         1B-blocks          Used    Available Use% Mounted on
+overlay        1373754650624 1017689018368 294180638720  78% /
+overlay        1373754650624 1017689018368 294180638720  78% /
+/dev/vda3       474918653952  222225596416 233271619584  49% /data/ai-dev-data
+```
+
+本次补证结论及旧归属顶部更正不改变原始红/整门计数；当前产品SOURCE仍cb36，清理尾只文档。文档strict日志另附。

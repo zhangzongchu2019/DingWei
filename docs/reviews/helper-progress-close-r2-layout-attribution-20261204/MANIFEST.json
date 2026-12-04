@@ -24,6 +24,18 @@
     "gzip": false
   },
   {
+    "path": "raw/CLEANUP.json",
+    "sha256": "3e62eceb133e842ff2e5bc057595b5b162a97d16f2f39fa26faf6cdbb809b73d",
+    "original_sha256": "3e62eceb133e842ff2e5bc057595b5b162a97d16f2f39fa26faf6cdbb809b73d",
+    "gzip": false
+  },
+  {
+    "path": "raw/FIRST_REMOTE_PROOF.json",
+    "sha256": "36fb9afdac75c311ab4dcbb8b91efc3cdf8141922338b68c72a746bf1291b5db",
+    "original_sha256": "36fb9afdac75c311ab4dcbb8b91efc3cdf8141922338b68c72a746bf1291b5db",
+    "gzip": false
+  },
+  {
     "path": "raw/SOURCE.json",
     "sha256": "f70a74a46e772e19a31fe750b350f21319b05016c406af09bc9696557611ba0e",
     "original_sha256": "f70a74a46e772e19a31fe750b350f21319b05016c406af09bc9696557611ba0e",
@@ -34,6 +46,24 @@
     "sha256": "f978894b2da0cf63b993e324d19ec98948deb3ac9ef907fccb7c8f9a89fde64c",
     "original_sha256": "f978894b2da0cf63b993e324d19ec98948deb3ac9ef907fccb7c8f9a89fde64c",
     "gzip": false
+  },
+  {
+    "path": "raw/c56-p2bc-layout-cleanup.py",
+    "sha256": "ea905a46155afa2f4647b51ff437e3d7d9be4dd027b134beb3fd610461e6ae64",
+    "original_sha256": "ea905a46155afa2f4647b51ff437e3d7d9be4dd027b134beb3fd610461e6ae64",
+    "gzip": false
+  },
+  {
+    "path": "raw/c56-p2bc-layout-package.py",
+    "sha256": "7f5f9e5a85a6bf8f514dcf52b9afd74b8374803c11ecd2203c43f76e0c09cd02",
+    "original_sha256": "7f5f9e5a85a6bf8f514dcf52b9afd74b8374803c11ecd2203c43f76e0c09cd02",
+    "gzip": false
+  },
+  {
+    "path": "raw/cleanup-live-fetch.log.gz",
+    "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gzip": true
   },
   {
     "path": "raw/df-before.txt",
@@ -54,10 +84,34 @@
     "gzip": false
   },
   {
+    "path": "raw/first-push.RUN.json",
+    "sha256": "c964c097e5759eeacc8e9879cfb150c893860f8ab3c348501605a3e54b41c1f2",
+    "original_sha256": "c964c097e5759eeacc8e9879cfb150c893860f8ab3c348501605a3e54b41c1f2",
+    "gzip": false
+  },
+  {
+    "path": "raw/first-push.log.gz",
+    "sha256": "a879984d3b9ed420a654cb6d47dc605f0fd64271b57128978ca58f4fdac2bd89",
+    "original_sha256": "9bcafb181eede1fb0e77bac9ed7eefbf6959de0c582c79047da5380ca8dcd203",
+    "gzip": true
+  },
+  {
     "path": "raw/run-exact-baselines.py",
     "sha256": "e912aedd3e63fa085bbd8779241f8c74f81cc0d63922641fc03d86b58772de01",
     "original_sha256": "e912aedd3e63fa085bbd8779241f8c74f81cc0d63922641fc03d86b58772de01",
     "gzip": false
+  },
+  {
+    "path": "raw/strict-cleanup-tail.RUN.json",
+    "sha256": "cd0689170a98cdeb70ca0cd16d450396e276226b6a2b736435e8e4f6942a6d5b",
+    "original_sha256": "cd0689170a98cdeb70ca0cd16d450396e276226b6a2b736435e8e4f6942a6d5b",
+    "gzip": false
+  },
+  {
+    "path": "raw/strict-cleanup-tail.log.gz",
+    "sha256": "c074ad4c32c53a01eee5c4172b0bb1e664491f1c3770e482f9457081545e3f0d",
+    "original_sha256": "3b55a411339548e226965b377b08297a9388d3f77d15baec66ee27bfde4100b2",
+    "gzip": true
   },
   {
     "path": "raw/strict-docs.RUN.json",

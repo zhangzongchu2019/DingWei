@@ -24,4 +24,7 @@ red=read('A-parent24.log');assert b'AssertionError'in red and b"'fixed' !== 'sta
 assert read('B-r71-frozen296.log').count(b'PASS pwa-layout')==4
 j=json.loads(read('CLASSIFICATION.json'));assert j['classification']=='基线既有、r71 已修'and j['is_R2_introduced_regression']is False and j['new_product_change']is False
 assert json.loads(read('strict-docs.RUN.json'))['rc']==0
+cleanup=json.loads(read('CLEANUP.json'));assert cleanup['all_absent']and cleanup['cwd_occupied']==cleanup['cwd_permission_failures']==[]
+assert all(x['status']==x['ignored']==x['remote_to_HEAD']==''for x in cleanup['checks'])
+assert json.loads(read('strict-cleanup-tail.RUN.json'))['rc']==0
 print('VERIFY_OK',len(m),'artifacts; exact parent2/r71-296(source3b)0, script identical, layout inherited/r71-fixed, docs-only change, existing cb36 state explicit')
