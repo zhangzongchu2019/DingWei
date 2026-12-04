@@ -1,0 +1,12 @@
+{
+  "base": "29657998e3a69abebd4da691dea9455948b5aa39",
+  "design_R4": "45be96c5fc30010d4bf46b0a85d396a2efc2515e",
+  "design_final": "33775b5212a8c1e3db293656dd9bcb2d48a421af",
+  "own_design_review": "bb967d5f57588f19711c45111c8dd968f4b7de9e",
+  "main_observed": "1d5941bc690182d7c54250833e665229f9614cb5",
+  "rulings_observed": "986fbf9e804356c13db05f734c482cb7e13e4eee",
+  "branch": "coder56solzzc/lite-helper-impl-20261204",
+  "created_at": "2026-12-04T11:36:44.699194+00:00",
+  "design_blob": "fe79d8bf66ca858e91df093cb999c91eeef654c9",
+  "main_contains_r71": false
+}
