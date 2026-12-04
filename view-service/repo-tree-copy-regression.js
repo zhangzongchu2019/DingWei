@@ -125,14 +125,16 @@ let browser;
     assert.strictEqual(await page.locator('#repoTreeCopyText').textContent(), 'ONE', 'trusted exact text');
     assert.deepStrictEqual(await page.evaluate(() => window.__copyAttempts), [], 'P3_UNCONFIRMED_WRITE_COUNT');
 
-    // While the real pointer is down on ONE, a second legal request TWO is ignored.
-    const box = await page.locator('#repoTreeCopyConfirmButton').boundingBox();
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    await page.mouse.down();
-    await page.evaluate(id => window.__repoCopyTest.request(id), TWO);
-    assert.strictEqual((await page.evaluate(() => window.__repoCopyTest.transaction())).snippetId, ONE, 'P3_PENDING_TWO_MUST_NOT_REPLACE');
-    await page.mouse.up();
+    // A real Playwright click injects TWO synchronously in the mousedown window.
+    await page.evaluate(id => {
+      document.getElementById('repoTreeCopyConfirmButton').addEventListener('mousedown', () => {
+        window.__repoCopyTest.request(id);
+        window.__duringMousedown = window.__repoCopyTest.transaction()?.snippetId || '';
+      }, { once: true });
+    }, TWO);
+    await page.click('#repoTreeCopyConfirmButton');
     await page.waitForFunction(() => window.__copies.length === 1);
+    assert.strictEqual(await page.evaluate(() => window.__duringMousedown), ONE, 'P3_PENDING_TWO_MUST_NOT_REPLACE');
     assert.deepStrictEqual(await page.evaluate(() => window.__copies), ['ONE'], 'P3_COPY_EQUALS_FROZEN_ONE');
     assert.strictEqual(await page.evaluate(() => window.__repoCopyTest.transaction()), null, 'completed transaction must close');
 
