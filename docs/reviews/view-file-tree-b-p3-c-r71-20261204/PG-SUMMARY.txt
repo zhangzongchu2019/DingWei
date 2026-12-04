@@ -1,0 +1,6 @@
+SOURCE=9d8c57c66e0fc2320881f75e59dfa50f59ea88e4
+packages: internal/repotree, internal/store, internal/store/migrate, internal/specread, internal/m8, cmd/workpulse
+final result: rc0; 1887 top-level PASS, 3215 PASS including subtests; 24 top-level named SKIP / 42 including subtests; 0 FAIL.
+First six-package run is preserved: rc1, only TestExternalSeatSenderReplyRoundTripPGAndHub PostgreSQL deadlock 40P01 in m8.
+The exact test passed 3/3 candidate and 3/3 main; full m8 package rerun with -p=1 passed rc0 (1256.672s).
+No failure was deleted or converted into PASS. Names of all 24 top-level SKIPs: raw/pg/PG-FINAL-SKIPS.txt.

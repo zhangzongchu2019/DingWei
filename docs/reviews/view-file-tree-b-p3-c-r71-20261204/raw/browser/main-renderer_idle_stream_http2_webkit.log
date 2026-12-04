@@ -1,0 +1,45 @@
+ENVIRONMENT_UNAVAILABLE natural-idle page.goto: TLS support is not available
+Call log:
+  [2m- navigating to "https://127.0.0.1:33421/renderer", waiting until "domcontentloaded"[22m
+
+ENVIRONMENT_UNAVAILABLE half-open page.goto: TLS support is not available
+Call log:
+  [2m- navigating to "https://127.0.0.1:41359/renderer", waiting until "domcontentloaded"[22m
+
+ENVIRONMENT_UNAVAILABLE heartbeat page.goto: TLS support is not available
+Call log:
+  [2m- navigating to "https://127.0.0.1:46121/renderer", waiting until "domcontentloaded"[22m
+
+ENVIRONMENT_UNAVAILABLE focus page.goto: TLS support is not available
+Call log:
+  [2m- navigating to "https://127.0.0.1:38987/renderer", waiting until "domcontentloaded"[22m
+
+ENVIRONMENT_UNAVAILABLE visibility page.goto: TLS support is not available
+Call log:
+  [2m- navigating to "https://127.0.0.1:41277/renderer", waiting until "domcontentloaded"[22m
+
+ENVIRONMENT_UNAVAILABLE send-before page.goto: TLS support is not available
+Call log:
+  [2m- navigating to "https://127.0.0.1:40727/renderer", waiting until "domcontentloaded"[22m
+
+ENVIRONMENT_UNAVAILABLE send-after page.goto: TLS support is not available
+Call log:
+  [2m- navigating to "https://127.0.0.1:36253/renderer", waiting until "domcontentloaded"[22m
+
+ENVIRONMENT_UNAVAILABLE generation page.goto: TLS support is not available
+Call log:
+  [2m- navigating to "https://127.0.0.1:44549/renderer", waiting until "domcontentloaded"[22m
+
+ENVIRONMENT_UNAVAILABLE dedup page.goto: TLS support is not available
+Call log:
+  [2m- navigating to "https://127.0.0.1:42495/renderer", waiting until "domcontentloaded"[22m
+
+ENVIRONMENT_UNAVAILABLE managed page.goto: TLS support is not available
+Call log:
+  [2m- navigating to "https://127.0.0.1:36027/renderer?console_mux=1&iframe_instance=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", waiting until "domcontentloaded"[22m
+
+ENVIRONMENT_UNAVAILABLE lifecycle page.goto: TLS support is not available
+Call log:
+  [2m- navigating to "https://127.0.0.1:45123/renderer", waiting until "domcontentloaded"[22m
+
+{"engine":"webkit","browserVersion":"17.4","mutation":"","baseline":false,"quick":false,"http2":true,"passed":0,"failed":11}

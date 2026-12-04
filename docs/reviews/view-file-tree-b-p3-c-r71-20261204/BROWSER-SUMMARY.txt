@@ -1,0 +1,16 @@
+SOURCE=9d8c57c66e0fc2320881f75e59dfa50f59ea88e4
+main=c3423c47eb96ea5a8cce83d4105c3cddf7793b6c
+full runner: 102 suites; 95 rc0, 7 nonzero; aggregate rc3 (not claimed green)
+file-tree suites: repo_tree_{panel,preview,copy,admin}_{chromium,webkit}: 8/8 rc0
+real PWA Chromium/WebKit, renderer_flood_stress, renderer_cli_view: rc0
+
+Nonzero candidate suite => identical same-environment main rc:
+feishu_contacts rc1 => main rc1
+console_feishu_contacts_panel rc1 => main rc1
+renderer_idle_stream_http2_webkit rc3 => main rc3
+console_safari_ux_chromium rc1 => main rc1
+console_safari_ux_webkit rc1 => main rc1
+renderer_delivery_status rc2 => main rc2
+console_view_startup_webkit rc1 => main rc1
+
+No candidate-only residual among these seven. Raw candidate receipt/log and main logs are in raw/browser/.

@@ -1,0 +1,16 @@
+FLOOD fixed three pairs; SOURCE=9d8c57c66e0fc2320881f75e59dfa50f59ea88e4; main=c3423c47eb96ea5a8cce83d4105c3cddf7793b6c
+All six runs rc0; both sides completely received flood last_seq=100002 and late-order last_seq=30002 in every pair; text_same=true and calm_complete=true.
+RATE=6000 SOFT_CAP=20000 MARGIN=100; no threshold or workload changes; no round selection.
+
+pair 1: main rc0, candidate rc0
+  flood: receive main 44.80s / candidate 43.69s (candidate/main=0.9752, delta=-2.48%); receive_rate 2232 → 2289/s; push_rate 5995 → 5996/s
+  late-order: receive main 14.32s / candidate 14.42s (candidate/main=1.0070, delta=+0.70%); receive_rate 2095 → 2080/s; push_rate 5977 → 5976/s
+pair 2: main rc0, candidate rc0
+  flood: receive main 43.83s / candidate 43.49s (candidate/main=0.9922, delta=-0.78%); receive_rate 2282 → 2299/s; push_rate 5994 → 5995/s
+  late-order: receive main 14.28s / candidate 14.27s (candidate/main=0.9993, delta=-0.07%); receive_rate 2101 → 2103/s; push_rate 5977 → 5984/s
+pair 3: main rc0, candidate rc0
+  flood: receive main 44.94s / candidate 43.62s (candidate/main=0.9706, delta=-2.94%); receive_rate 2225 → 2292/s; push_rate 5994 → 5993/s
+  late-order: receive main 14.19s / candidate 14.30s (candidate/main=1.0078, delta=+0.78%); receive_rate 2114 → 2098/s; push_rate 5983 → 5977/s
+
+All three pairs are valid complete-receipt comparisons. None shows the previously observed ~9% candidate receive slowdown; largest candidate receive-time increase is reported per pair above. O-TREEB-FLOOD-PERF has no reproduced ~9% regression in this fixed sequence and need not be carried as an unmeasured pairing blocker; retain r72 integration sampling as routine observation.
+Formal full-runner renderer_flood_stress is independently rc0. Raw logs, readings, per-second loadavg and script are preserved.

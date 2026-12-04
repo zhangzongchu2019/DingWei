@@ -1,0 +1,14 @@
+{
+  "branch": "k31t2075/view-file-tree-b-p3-20261204",
+  "merge_source": "9d8c57c66e0fc2320881f75e59dfa50f59ea88e4",
+  "previous_p3_source": "91c3cc1b7fcc0476b9aa647be318431096609abb",
+  "new_main": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+  "merge_parents": [
+    "91c3cc1b7d0f5534517a12e650a750b4b468cf",
+    "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c"
+  ],
+  "product_commit": "91a8787094b704d331ee16678a893998458a0651",
+  "migrations_added": [],
+  "external_lite": "BLOCKED/NOT_RUN per C-03",
+  "scope": "P3-c resumed gates after r71 main merge; no production change in this evidence commit"
+}

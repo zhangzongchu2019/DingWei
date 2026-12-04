@@ -4,7 +4,7 @@
 - [x] T-02 实现manifest/pin/LocalGit/cursor与授权双核，完成N1～N6和同步、路径、撤权、304变异刀。
 - [x] T-03 装配m8/Console只读及管理API，接View树面板与双浏览器格，P1整门后交审。（P1 Chromium PASS；WebKit 因宿主依赖缺失 NOT_RUN，经组长裁定不阻送审。）
 - [x] T-04 P2按㊿-补250甲案实现预览、授权图片/下载和全部预算刀，记录批准偏差并交coder56复核。
-- [ ] T-05 P3实现复制冻结确认、弹窗、管理页与总门；外部lite依裁定BLOCKED/NOT_RUN。
+- [x] T-05 P3实现复制冻结确认、弹窗、管理页与总门；外部lite依裁定BLOCKED/NOT_RUN。（P3-c已并r71 main，标准build rc0，六包strict最终rc0，文件树八套双引擎绿，flood三对双方完整接收；全runner七个残余均main同rc，待独立复核。）
 - [x] T-06 每片merge当时main，交SOURCE、run-build-tests、PG strict整包、双浏览器、变异红绿及ls-remote；不合main、不部署、不升版本位。（P1 标准 helper 门照实记 rc1；helper 门以基线对照放行，待 DEF-GUIDE 修复进 main 后补跑。P2 标准门正式 rc0，Claude/Codex 各1485/1485。）
 
 ## 交接记录
@@ -32,3 +32,5 @@
 2026-12-04 k31t2075.zzc；commit=91a8787094b704d331ee16678a893998458a0651。完成：P3-b预览链接仅HTTP(S)/mailto、target/_blank与noreferrer/noopener、自动弹出0和真实点击1；新增平台管理员双门管理页、精确对象确认、principal generation=0、group generation显式填写、安全DOM与失败如实。preview/admin/copy/panel/CLI双引擎绿，preview 14刀×2和admin 5刀×2均业务红，md parity 103/103，OpenSpec 88/0；main远端仍1d5941bc且已为祖先。阻塞：P3-c完整build/PG strict/全runner/真实PWA/flood未跑，不宣称总门；外部lite BLOCKED/NOT_RUN。下一步：交P3-b检查点复核，随后汇总总门。
 
 2026-12-04 k31t2075.zzc；commit=d4c2bd630f9ac8e24cab411cd9c494cf949a4cb3。完成：P3-c六包strict在d7d92eb68 rc0（1871顶层PASS/24具名SKIP/0FAIL，d4c2仅独立JS锚点变化且Go零差），最终OpenSpec 88/0；最终全runner 100套完成、92 rc0/8非零，文件树与真实PWA双引擎、flood、CLI、M-I2均rc0；三对flood全部保留但高负载六轮rc1，推送差约±0.07%内、接收配对不可判。阻塞：标准build三轮完整rc1，最终轮Codex仅main同红的guide-staging格，最终产品build rc0要求未满足，T-05不勾、不宣称P3最终PASS；外部lite仍BLOCKED/NOT_RUN。下一步：交总门检查点，请组长提供DEF-GUIDE修复进main的新坐标或明确裁定，再补最终门。
+
+2026-12-04 k31t2075.zzc；commit=9d8c57c66e0fc2320881f75e59dfa50f59ea88e4（merge SOURCE，证据tip以交件信为准）。完成：无冲突并入r71 main c3423c47e；标准build rc0、双helper各1497/1497，guide-staging候选/main各3次绿；六包PG strict最终1887顶层PASS/24具名SKIP/0FAIL，首轮m8 40P01与后续双侧3次及m8整包绿均留证；OpenSpec 90/0；全runner 102套95绿，七残余均main同rc，文件树八套双引擎绿；固定flood三对六轮全rc0且双方完整接收，未复现约9%退化。阻塞：无实施门阻塞；全runner不宣称全绿，外部lite仍BLOCKED/NOT_RUN。下一步：交独立复核，不合main、不部署、不升版本位。

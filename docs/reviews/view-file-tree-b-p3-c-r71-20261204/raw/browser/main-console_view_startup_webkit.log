@@ -1,0 +1,14 @@
+{"engine":"webkit","version":"17.4","sourceRoot":"/home/is3/work/k31-main-c3423","knife":"","deadline_ms":30000}
+CSG_DEBUG {}
+CSG_REQUESTS []
+CSG_FAIL {"scenario":"partial","pass":false,"error":"page.goto: TLS support is not available\nCall log:\n  \u001b[2m- navigating to \"https://localhost:36805/console\", waiting until \"domcontentloaded\"\u001b[22m\n\n    at /home/is3/work/k31-main-c3423/view-service/console-view-startup-regression.js:42:9","elapsed_ms":344}
+CSG_DEBUG {}
+CSG_REQUESTS []
+CSG_FAIL {"scenario":"csp","pass":false,"error":"page.goto: TLS support is not available\nCall log:\n  \u001b[2m- navigating to \"https://localhost:36805/console\", waiting until \"domcontentloaded\"\u001b[22m\n\n    at /home/is3/work/k31-main-c3423/view-service/console-view-startup-regression.js:42:9","elapsed_ms":336}
+CSG_DEBUG {}
+CSG_REQUESTS []
+CSG_FAIL {"scenario":"never","pass":false,"error":"page.goto: TLS support is not available\nCall log:\n  \u001b[2m- navigating to \"https://localhost:36805/console\", waiting until \"domcontentloaded\"\u001b[22m\n\n    at /home/is3/work/k31-main-c3423/view-service/console-view-startup-regression.js:42:9","elapsed_ms":306}
+CSG_DEBUG {}
+CSG_REQUESTS []
+CSG_FAIL {"scenario":"delay","pass":false,"error":"page.goto: TLS support is not available\nCall log:\n  \u001b[2m- navigating to \"https://localhost:36805/console\", waiting until \"domcontentloaded\"\u001b[22m\n\n    at /home/is3/work/k31-main-c3423/view-service/console-view-startup-regression.js:42:9","elapsed_ms":319}
+{"engine":"webkit","knife":"","result":[{"scenario":"partial","pass":false,"error":"page.goto: TLS support is not available\nCall log:\n  \u001b[2m- navigating to \"https://localhost:36805/console\", waiting until \"domcontentloaded\"\u001b[22m\n\n    at /home/is3/work/k31-main-c3423/view-service/console-view-startup-regression.js:42:9","elapsed_ms":344},{"scenario":"csp","pass":false,"error":"page.goto: TLS support is not available\nCall log:\n  \u001b[2m- navigating to \"https://localhost:36805/console\", waiting until \"domcontentloaded\"\u001b[22m\n\n    at /home/is3/work/k31-main-c3423/view-service/console-view-startup-regression.js:42:9","elapsed_ms":336},{"scenario":"never","pass":false,"error":"page.goto: TLS support is not available\nCall log:\n  \u001b[2m- navigating to \"https://localhost:36805/console\", waiting until \"domcontentloaded\"\u001b[22m\n\n    at /home/is3/work/k31-main-c3423/view-service/console-view-startup-regression.js:42:9","elapsed_ms":306},{"scenario":"delay","pass":false,"error":"page.goto: TLS support is not available\nCall log:\n  \u001b[2m- navigating to \"https://localhost:36805/console\", waiting until \"domcontentloaded\"\u001b[22m\n\n    at /home/is3/work/k31-main-c3423/view-service/console-view-startup-regression.js:42:9","elapsed_ms":319}]}

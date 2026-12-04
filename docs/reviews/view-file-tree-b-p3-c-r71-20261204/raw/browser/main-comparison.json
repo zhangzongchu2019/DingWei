@@ -1,0 +1,97 @@
+[
+  {
+    "suite": "feishu_contacts",
+    "candidate_rc": 1,
+    "main_rc": 1,
+    "main": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+    "command": [
+      "node",
+      "/home/is3/work/k31-main-c3423/view-service/feishu-contact-regression.js"
+    ],
+    "start": "2026-12-04T16:21:12.968018+00:00",
+    "end": "2026-12-04T16:21:13.835459+00:00",
+    "log": "main-feishu_contacts.log"
+  },
+  {
+    "suite": "console_feishu_contacts_panel",
+    "candidate_rc": 1,
+    "main_rc": 1,
+    "main": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+    "command": [
+      "node",
+      "/home/is3/work/k31-main-c3423/view-service/console-feishu-contacts-panel-regression.js"
+    ],
+    "start": "2026-12-04T16:21:13.835756+00:00",
+    "end": "2026-12-04T16:21:56.634689+00:00",
+    "log": "main-console_feishu_contacts_panel.log"
+  },
+  {
+    "suite": "renderer_idle_stream_http2_webkit",
+    "candidate_rc": 3,
+    "main_rc": 3,
+    "main": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+    "command": [
+      "node",
+      "/home/is3/work/k31-main-c3423/view-service/renderer-idle-stream-regression.js",
+      "--http2",
+      "--webkit"
+    ],
+    "start": "2026-12-04T16:21:56.635046+00:00",
+    "end": "2026-12-04T16:22:04.176395+00:00",
+    "log": "main-renderer_idle_stream_http2_webkit.log"
+  },
+  {
+    "suite": "console_safari_ux_chromium",
+    "candidate_rc": 1,
+    "main_rc": 1,
+    "main": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+    "command": [
+      "node",
+      "/home/is3/work/k31-main-c3423/view-service/console-safari-ux-regression.js"
+    ],
+    "start": "2026-12-04T16:22:04.176675+00:00",
+    "end": "2026-12-04T16:22:17.445452+00:00",
+    "log": "main-console_safari_ux_chromium.log"
+  },
+  {
+    "suite": "console_safari_ux_webkit",
+    "candidate_rc": 1,
+    "main_rc": 1,
+    "main": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+    "command": [
+      "node",
+      "/home/is3/work/k31-main-c3423/view-service/console-safari-ux-regression.js",
+      "--webkit"
+    ],
+    "start": "2026-12-04T16:22:17.445989+00:00",
+    "end": "2026-12-04T16:22:29.304154+00:00",
+    "log": "main-console_safari_ux_webkit.log"
+  },
+  {
+    "suite": "renderer_delivery_status",
+    "candidate_rc": 2,
+    "main_rc": 2,
+    "main": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+    "command": [
+      "node",
+      "/home/is3/work/k31-main-c3423/view-service/renderer-delivery-status-regression.js"
+    ],
+    "start": "2026-12-04T16:22:29.304527+00:00",
+    "end": "2026-12-04T16:23:01.218688+00:00",
+    "log": "main-renderer_delivery_status.log"
+  },
+  {
+    "suite": "console_view_startup_webkit",
+    "candidate_rc": 1,
+    "main_rc": 1,
+    "main": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+    "command": [
+      "node",
+      "/home/is3/work/k31-main-c3423/view-service/console-view-startup-regression.js",
+      "--webkit"
+    ],
+    "start": "2026-12-04T16:23:01.219052+00:00",
+    "end": "2026-12-04T16:23:04.635033+00:00",
+    "log": "main-console_view_startup_webkit.log"
+  }
+]
