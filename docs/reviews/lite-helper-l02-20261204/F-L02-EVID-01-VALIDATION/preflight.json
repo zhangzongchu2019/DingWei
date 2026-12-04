@@ -1,0 +1,178 @@
+{
+  "l02": {
+    "manifest_count": 83,
+    "sha_count": 86,
+    "manifest_missing_in_Git": [
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/browser-final-chromium.log",
+        "sha256": "b0fb6a4c5d66f394438a82bf9ea5d905149077355bf471c001b50d202b63af0f",
+        "bytes": 194
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/browser-final-webkit.log",
+        "sha256": "94aa4ebe64db9ca7edd44ac0f6a0397f4563a75e11f519f09223be0b941650af",
+        "bytes": 252
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/browser-first-chromium.log",
+        "sha256": "b0fb6a4c5d66f394438a82bf9ea5d905149077355bf471c001b50d202b63af0f",
+        "bytes": 194
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/browser-first-webkit.log",
+        "sha256": "94aa4ebe64db9ca7edd44ac0f6a0397f4563a75e11f519f09223be0b941650af",
+        "bytes": 252
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/entry-contract-fix.log",
+        "sha256": "b20b24fbb03d5ddcd80bf1344c1f00fbb2c47f9fc835b8b4cb704ea7d8267a60",
+        "bytes": 1902
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/mutant-child-bearer.log",
+        "sha256": "dde01f02f74116204e7ac18d0efd8145fd11a8bdee502ba0c61abac10739c85e",
+        "bytes": 1686
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/mutant-identity-mode.log",
+        "sha256": "ada1e00b62890cea64f8f1ee8b247e3d0cab5bcc174b31334471f38ca30bcfae",
+        "bytes": 817
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/mutant-ipc-whitelist.log",
+        "sha256": "f9b5e4f24da367de16b4c4f567841990591291020a350c144d75994c0bb9275d",
+        "bytes": 1095
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/mutant-issuer-binding.log",
+        "sha256": "b44f6bf860074ae837c125d82de2e47f473b7936a7687cc3659cd547fe41bc06",
+        "bytes": 1121
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/mutant-owner-lock.log",
+        "sha256": "ea72019fc24bbbcec095f2d9a182389e97fbc13954aaef450f2e397db21f6a8c",
+        "bytes": 868
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/mutant-pkce.log",
+        "sha256": "136b2e2c056c1746726560ebeb68433b0276fa7e0c87e61f642970e0871a845f",
+        "bytes": 916
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/mutant-shim-whitelist.log",
+        "sha256": "89dd16561ba72a04a2f640bfd25d8b396d0a793b461fb5aaab02357d4e7a138c",
+        "bytes": 1034
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/mutant-state-binding.log",
+        "sha256": "18c78638f5991f91960fa46adc93a519a1e9539e26de69075ef9790b91ef0520",
+        "bytes": 1090
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/source1-browser-final-chromium.log",
+        "sha256": "b0fb6a4c5d66f394438a82bf9ea5d905149077355bf471c001b50d202b63af0f",
+        "bytes": 194
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/source1-browser-final-webkit.log",
+        "sha256": "94aa4ebe64db9ca7edd44ac0f6a0397f4563a75e11f519f09223be0b941650af",
+        "bytes": 252
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/source1-mutant-child-bearer.log",
+        "sha256": "a945c58e5c752673a87fa66fc3a39f0f7c6b46f6cf9480ae92cbf49a432c4d8d",
+        "bytes": 1670
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/source1-mutant-identity-mode.log",
+        "sha256": "d6593e5c96f1a8250d0250895ddde8b8989120691f4be17992e95e210ef706fe",
+        "bytes": 809
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/source1-mutant-ipc-whitelist.log",
+        "sha256": "1410a73ffd34d7543dfc06fbf50b2c413ee9902535cdbaac50198857666fb36e",
+        "bytes": 1087
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/source1-mutant-issuer-binding.log",
+        "sha256": "09da4cefcd09c662340caf360e332522c46184bf3963ad268cfa0624fedd6f3b",
+        "bytes": 1105
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/source1-mutant-owner-lock.log",
+        "sha256": "a042980c56d313a7c22049d966a36270c3f0f0ebebe27bd9206c0b06aec8eb50",
+        "bytes": 860
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/source1-mutant-pkce.log",
+        "sha256": "0809d2e166e6719f789c120918d356438d79b88d43cfdeef2e34667320a738a3",
+        "bytes": 908
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/source1-mutant-shim-whitelist.log",
+        "sha256": "2039ad2620d8e1bd14aef825b19edcb877111ad6c169163dc059e017890b5a4f",
+        "bytes": 1026
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/source1-mutant-state-binding.log",
+        "sha256": "d0a6bf1bf8e08813b53ae3be049b5db6b376ffbe0668feb52d88ff72c9025325",
+        "bytes": 1074
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/source1-strict.log",
+        "sha256": "138386f4bcfc2848596277d5ff8abc56957747c862b91136a4330610e8fee20c",
+        "bytes": 3147
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/strict-overlapping-gate.log",
+        "sha256": "9f8c34f2b5e592fd653f1ac1fa8039f6fb8c2c4f3ead15b07f5c3d9d9f47c994",
+        "bytes": 3023
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/strict.log",
+        "sha256": "9f8c34f2b5e592fd653f1ac1fa8039f6fb8c2c4f3ead15b07f5c3d9d9f47c994",
+        "bytes": 3023
+      },
+      {
+        "file": "docs/reviews/lite-helper-l02-20261204/evidence/final-docs-strict.log",
+        "sha256": "9f8c34f2b5e592fd653f1ac1fa8039f6fb8c2c4f3ead15b07f5c3d9d9f47c994",
+        "bytes": 3023
+      }
+    ],
+    "sha_missing_in_Git": [
+      "docs/reviews/lite-helper-l02-20261204/evidence/browser-final-chromium.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/browser-final-webkit.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/browser-first-chromium.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/browser-first-webkit.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/entry-contract-fix.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/final-docs-strict.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/mutant-child-bearer.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/mutant-identity-mode.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/mutant-ipc-whitelist.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/mutant-issuer-binding.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/mutant-owner-lock.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/mutant-pkce.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/mutant-shim-whitelist.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/mutant-state-binding.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/source1-browser-final-chromium.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/source1-browser-final-webkit.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/source1-mutant-child-bearer.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/source1-mutant-identity-mode.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/source1-mutant-ipc-whitelist.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/source1-mutant-issuer-binding.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/source1-mutant-owner-lock.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/source1-mutant-pkce.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/source1-mutant-shim-whitelist.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/source1-mutant-state-binding.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/source1-strict.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/strict-overlapping-gate.log",
+      "docs/reviews/lite-helper-l02-20261204/evidence/strict.log"
+    ]
+  },
+  "l03": {
+    "manifest_count": 417,
+    "sha_count": 451,
+    "manifest_missing_in_Git": [],
+    "sha_missing_in_Git": []
+  }
+}

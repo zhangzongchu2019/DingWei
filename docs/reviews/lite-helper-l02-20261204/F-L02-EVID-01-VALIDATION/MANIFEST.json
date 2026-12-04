@@ -1,0 +1,122 @@
+[
+  {
+    "path": "canonical-df.txt",
+    "stored_bytes": 277,
+    "stored_sha256": "313eed932fb349f1ff77f9b3ce25e2b0e17085bb8b50901012c11c2455c93271",
+    "raw_bytes": 277,
+    "raw_sha256": "313eed932fb349f1ff77f9b3ce25e2b0e17085bb8b50901012c11c2455c93271",
+    "gzip": false
+  },
+  {
+    "path": "canonical.RUN.json",
+    "stored_bytes": 261,
+    "stored_sha256": "156ed6ac92467155d4042e3e6edabb14ff427bf3e9bab29d0dd2396c1bb57c8e",
+    "raw_bytes": 261,
+    "raw_sha256": "156ed6ac92467155d4042e3e6edabb14ff427bf3e9bab29d0dd2396c1bb57c8e",
+    "gzip": false
+  },
+  {
+    "path": "canonical.log.gz",
+    "stored_bytes": 135668,
+    "stored_sha256": "3e5dc0978cfba510730245e9c3450e840fa205cddcd46cf3775dcd931d02cda2",
+    "raw_bytes": 1152666,
+    "raw_sha256": "98d095724c0dde109bdff4e9553eee56010da39204dbe654dfc89ff5b62d24f0",
+    "gzip": true
+  },
+  {
+    "path": "fresh-clone-results.json",
+    "stored_bytes": 2243,
+    "stored_sha256": "c571be565ec8ac2ec5219e8d8865126c9e56a56364e3841b5fb9a83e50ce62bd",
+    "raw_bytes": 2243,
+    "raw_sha256": "c571be565ec8ac2ec5219e8d8865126c9e56a56364e3841b5fb9a83e50ce62bd",
+    "gzip": false
+  },
+  {
+    "path": "fresh-clone.log.gz",
+    "stored_bytes": 489,
+    "stored_sha256": "355df2576fa17993991d94f4f272c2c2ff222a1ef98b9c5e93e496723e187c69",
+    "raw_bytes": 2328,
+    "raw_sha256": "6e2db97a5d15f01e5cfbdac1b111c66f894dc18c6b264e1d5253d620c9106a16",
+    "gzip": true
+  },
+  {
+    "path": "fresh-l02-sha256.log.gz",
+    "stored_bytes": 565,
+    "stored_sha256": "148101c433558d954a107191bfc069e0a703df01fd7ebe54508679e21377264b",
+    "raw_bytes": 3381,
+    "raw_sha256": "08e0f3b9554380415a80244445095e0a24c558de3e40af2cadac5615d95fceb4",
+    "gzip": true
+  },
+  {
+    "path": "fresh-l02-verify.log.gz",
+    "stored_bytes": 102,
+    "stored_sha256": "6efb82a9c5171a15d1390fc139c269a056045126904411cd43a60f821d6d2895",
+    "raw_bytes": 95,
+    "raw_sha256": "16ac23d342673e920bcd3dda2e44ba1c61952e3524e613e43bd8c6c325a554b0",
+    "gzip": true
+  },
+  {
+    "path": "fresh-l03-sha256.log.gz",
+    "stored_bytes": 2663,
+    "stored_sha256": "30bda9b94bbea2fe26a077031d35a69357d9c83b7c8a66bedc35bd58c61b29f4",
+    "raw_bytes": 19712,
+    "raw_sha256": "31bef4712aada191ce06b9f39d379188ca322b1ef9b9c778f2abf42ad2d4cdff",
+    "gzip": true
+  },
+  {
+    "path": "fresh-l03-verify.log.gz",
+    "stored_bytes": 92,
+    "stored_sha256": "8b60178521986b04f7ac6f0cb010b09a0e5125a4599ff95344fa49f79be28631",
+    "raw_bytes": 72,
+    "raw_sha256": "4e90581363d8341d3e9c04aab13ef2d20995ad80ffdb11e06dcc128287ee86ff",
+    "gzip": true
+  },
+  {
+    "path": "l02-current-old-verifier.log.gz",
+    "stored_bytes": 4815,
+    "stored_sha256": "de6e22fb2b6a32f7d9542a3b8fd4febd351d4e7880faa6a926e825f1052e6559",
+    "raw_bytes": 49715,
+    "raw_sha256": "00a8e3ec41454d9031ae9cc201cfa70676eed6ff1d83515931224f03814de5c8",
+    "gzip": true
+  },
+  {
+    "path": "l03-original-verifier.log.gz",
+    "stored_bytes": 92,
+    "stored_sha256": "8b60178521986b04f7ac6f0cb010b09a0e5125a4599ff95344fa49f79be28631",
+    "raw_bytes": 72,
+    "raw_sha256": "4e90581363d8341d3e9c04aab13ef2d20995ad80ffdb11e06dcc128287ee86ff",
+    "gzip": true
+  },
+  {
+    "path": "patch-remote.txt",
+    "stored_bytes": 92,
+    "stored_sha256": "6fc5b3ddd89ef2296c1f9b4b333fbcf9bb7eb2b1a3652375ebb0fa7148b98120",
+    "raw_bytes": 92,
+    "raw_sha256": "6fc5b3ddd89ef2296c1f9b4b333fbcf9bb7eb2b1a3652375ebb0fa7148b98120",
+    "gzip": false
+  },
+  {
+    "path": "preflight.json",
+    "stored_bytes": 8358,
+    "stored_sha256": "ba2b25ad0cbd788b18e3b1cfa906959816cf8e246088319a0aeeea547c55c9d6",
+    "raw_bytes": 8358,
+    "raw_sha256": "ba2b25ad0cbd788b18e3b1cfa906959816cf8e246088319a0aeeea547c55c9d6",
+    "gzip": false
+  },
+  {
+    "path": "scope-audit.json",
+    "stored_bytes": 2609,
+    "stored_sha256": "de75c55ba4c8e16c2aa8003393ae34e99b5cc3c0423ac33a62aa6ed7a5856b88",
+    "raw_bytes": 2609,
+    "raw_sha256": "de75c55ba4c8e16c2aa8003393ae34e99b5cc3c0423ac33a62aa6ed7a5856b88",
+    "gzip": false
+  },
+  {
+    "path": "strict.log.gz",
+    "stored_bytes": 1040,
+    "stored_sha256": "84b9d47f4765c65b3a9896985ff75752e60e114cf5bec1e2da228de6fdcba577",
+    "raw_bytes": 2979,
+    "raw_sha256": "976ef6f2aac5759bc1343fb0cf528078e6462c3af364fae2d8ff1953d5834d08",
+    "gzip": true
+  }
+]

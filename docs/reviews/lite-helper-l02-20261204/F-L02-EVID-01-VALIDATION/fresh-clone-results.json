@@ -1,0 +1,71 @@
+{
+  "repo": "ssh://git@git.code.tencent.com/wego-ai/dingwei.git",
+  "clone_args": [
+    "git",
+    "clone",
+    "--single-branch",
+    "--branch",
+    "coder56solzzc/lite-helper-impl-20261204",
+    "ssh://git@git.code.tencent.com/wego-ai/dingwei.git",
+    "/data/ai-dev-data/c56-lite-evidence-fix-scratch-20261204/clone"
+  ],
+  "tip": "3212c5790745007ac7fd20c8806cb3f99e72b481",
+  "results": [
+    {
+      "slice": "l02",
+      "gate": "verify",
+      "args": [
+        "python3",
+        "/data/ai-dev-data/c56-lite-evidence-fix-scratch-20261204/clone/docs/reviews/lite-helper-l02-20261204/VERIFY.py"
+      ],
+      "cwd": "/data/ai-dev-data/c56-lite-evidence-fix-scratch-20261204/clone",
+      "rc": 0,
+      "tip": "3212c5790745007ac7fd20c8806cb3f99e72b481",
+      "start": "2026-12-04T21:17:13.542709+00:00",
+      "end": "2026-12-04T21:17:13.711009+00:00"
+    },
+    {
+      "slice": "l02",
+      "gate": "sha256",
+      "args": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "cwd": "/data/ai-dev-data/c56-lite-evidence-fix-scratch-20261204/clone/docs/reviews/lite-helper-l02-20261204",
+      "rc": 0,
+      "tip": "3212c5790745007ac7fd20c8806cb3f99e72b481",
+      "start": "2026-12-04T21:17:13.711026+00:00",
+      "end": "2026-12-04T21:17:13.713072+00:00"
+    },
+    {
+      "slice": "l03",
+      "gate": "verify",
+      "args": [
+        "python3",
+        "/data/ai-dev-data/c56-lite-evidence-fix-scratch-20261204/clone/docs/reviews/lite-helper-l03-20261204/VERIFY.py"
+      ],
+      "cwd": "/data/ai-dev-data/c56-lite-evidence-fix-scratch-20261204/clone",
+      "rc": 0,
+      "tip": "3212c5790745007ac7fd20c8806cb3f99e72b481",
+      "start": "2026-12-04T21:17:13.713103+00:00",
+      "end": "2026-12-04T21:17:14.469484+00:00"
+    },
+    {
+      "slice": "l03",
+      "gate": "sha256",
+      "args": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "cwd": "/data/ai-dev-data/c56-lite-evidence-fix-scratch-20261204/clone/docs/reviews/lite-helper-l03-20261204",
+      "rc": 0,
+      "tip": "3212c5790745007ac7fd20c8806cb3f99e72b481",
+      "start": "2026-12-04T21:17:14.469499+00:00",
+      "end": "2026-12-04T21:17:14.479408+00:00"
+    }
+  ],
+  "clean": true,
+  "alternates": false
+}
