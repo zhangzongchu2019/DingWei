@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"strconv"
 	"strings"
 	"time"
 
@@ -25,6 +26,49 @@ var (
 	ErrResourceStatus    = errors.New("feishu: resource download status")
 	ErrResourceTooLarge  = errors.New("feishu: resource exceeds bound")
 )
+
+// ResourceStatusError carries the HTTP status and a bounded Retry-After hint so
+// the caller's bounded backoff can respect 429 without parsing headers itself.
+// It unwraps to ErrResourceStatus for existing errors.Is checks.
+type ResourceStatusError struct {
+	Code       int
+	RetryAfter time.Duration
+}
+
+func (e *ResourceStatusError) Error() string {
+	return fmt.Sprintf("%s: %d", ErrResourceStatus, e.Code)
+}
+
+func (e *ResourceStatusError) Unwrap() error { return ErrResourceStatus }
+
+// retryAfter parses delta-seconds or an HTTP-date, clamped to [0, 30s]. An
+// absent or unparseable header yields zero (caller uses its own backoff).
+func retryAfter(header string, now time.Time) time.Duration {
+	header = strings.TrimSpace(header)
+	if header == "" {
+		return 0
+	}
+	if secs, err := strconv.Atoi(header); err == nil {
+		if secs < 0 {
+			return 0
+		}
+		if secs > 30 {
+			return 30 * time.Second
+		}
+		return time.Duration(secs) * time.Second
+	}
+	if t, err := http.ParseTime(header); err == nil {
+		d := t.Sub(now)
+		if d < 0 {
+			return 0
+		}
+		if d > 30*time.Second {
+			return 30 * time.Second
+		}
+		return d
+	}
+	return 0
+}
 
 // ResourceDownloader fetches a single inbound image resource with a hard
 // streaming bound. It deliberately does not use the SDK MessageResource.Get,
@@ -101,7 +145,7 @@ func (d ResourceDownloader) DownloadImage(ctx context.Context, messageID, fileKe
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
-		return nil, "", 0, 0, fmt.Errorf("%w: %d", ErrResourceStatus, resp.StatusCode)
+		return nil, "", 0, 0, &ResourceStatusError{Code: resp.StatusCode, RetryAfter: retryAfter(resp.Header.Get("Retry-After"), time.Now())}
 	}
 	limit := d.maxBytes()
 	if resp.ContentLength > limit {

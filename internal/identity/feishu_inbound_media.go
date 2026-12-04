@@ -41,6 +41,9 @@ type MediaBinding struct {
 	Size         int64
 	Tenant       string
 	SenderOpenID string
+	AppID        string
+	ContentSHA   string
+	ManifestJSON string
 	State        string
 	DeliveryID   string
 	Created      time.Time
@@ -57,6 +60,9 @@ type MediaAsset struct {
 	Width       int
 	Height      int
 	Size        int64
+	// ManifestJSON carries the exact canonical manifest bytes serialized once
+	// by the Hub (design 4.1). The store persists them verbatim, never reformats.
+	ManifestJSON string
 }
 
 // AcceptMediaBinding durably accepts an inbound image event before any download
@@ -66,13 +72,13 @@ type MediaAsset struct {
 // record that lets a crash between ack and download be recovered without loss.
 func (s *PGStore) AcceptMediaBinding(ctx context.Context, b MediaBinding, now time.Time) (bool, error) {
 	if b.ID == "" || b.BotChannelID == "" || b.MessageID == "" || b.ImageKey == "" ||
-		b.Tenant == "" || !b.Expires.After(now) {
+		b.Tenant == "" || b.AppID == "" || len(b.ContentSHA) != 64 || !b.Expires.After(now) {
 		return false, ErrMediaState
 	}
 	var created bool
 	err := s.inTx(ctx, func(tx repo.Tx) error {
-		tag, e := tx.Exec(ctx, `INSERT INTO np_feishu_media_binding(id,bot_channel_id,message_id,image_key,manifest_sha,asset_sha,file_id,media_type,width,height,size_bytes,tenant,sender_open_id,state,delivery_id,created_at,expires_at) VALUES($1,$2,$3,$4,'','','','',0,0,0,$5,$6,'pending','',$7,$8) ON CONFLICT (bot_channel_id,message_id,image_key) DO NOTHING`,
-			b.ID, b.BotChannelID, b.MessageID, b.ImageKey, b.Tenant, b.SenderOpenID, now.UTC(), b.Expires.UTC())
+		tag, e := tx.Exec(ctx, `INSERT INTO np_feishu_media_binding(id,bot_channel_id,message_id,image_key,manifest_sha,asset_sha,file_id,media_type,width,height,size_bytes,tenant,sender_open_id,app_id,content_sha,manifest_json,state,delivery_id,created_at,expires_at) VALUES($1,$2,$3,$4,'','','','',0,0,0,$5,$6,$7,$8,'','pending','',$9,$10) ON CONFLICT (bot_channel_id,message_id,image_key) DO NOTHING`,
+			b.ID, b.BotChannelID, b.MessageID, b.ImageKey, b.Tenant, b.SenderOpenID, b.AppID, b.ContentSHA, now.UTC(), b.Expires.UTC())
 		if e != nil {
 			return e
 		}
@@ -92,12 +98,13 @@ func (s *PGStore) AcceptMediaBinding(ctx context.Context, b MediaBinding, now ti
 // dispatched or terminal rows are ErrMediaState so a result is never overwritten.
 func (s *PGStore) CompleteMediaBinding(ctx context.Context, id string, asset MediaAsset, now time.Time) error {
 	if id == "" || len(asset.ManifestSHA) != 64 || len(asset.AssetSHA) != 64 ||
-		asset.FileID == "" || asset.Media == "" || asset.Width <= 0 || asset.Height <= 0 || asset.Size <= 0 {
+		asset.FileID == "" || asset.Media == "" || asset.Width <= 0 || asset.Height <= 0 || asset.Size <= 0 ||
+		asset.ManifestJSON == "" || len(asset.ManifestJSON) > 8192 {
 		return ErrMediaState
 	}
 	return s.inTx(ctx, func(tx repo.Tx) error {
-		tag, e := tx.Exec(ctx, `UPDATE np_feishu_media_binding SET manifest_sha=$2,asset_sha=$3,file_id=$4,media_type=$5,width=$6,height=$7,size_bytes=$8,state='stored' WHERE id=$1 AND state='pending'`,
-			id, asset.ManifestSHA, asset.AssetSHA, asset.FileID, asset.Media, asset.Width, asset.Height, asset.Size)
+		tag, e := tx.Exec(ctx, `UPDATE np_feishu_media_binding SET manifest_sha=$2,asset_sha=$3,file_id=$4,media_type=$5,width=$6,height=$7,size_bytes=$8,manifest_json=$9,state='stored' WHERE id=$1 AND state='pending'`,
+			id, asset.ManifestSHA, asset.AssetSHA, asset.FileID, asset.Media, asset.Width, asset.Height, asset.Size, asset.ManifestJSON)
 		if e != nil {
 			return e
 		}
@@ -188,11 +195,11 @@ func (s *PGStore) MarkMediaTerminal(ctx context.Context, id, state string, now t
 	})
 }
 
-const mediaBindingCols = `id,bot_channel_id,message_id,image_key,manifest_sha,asset_sha,file_id,media_type,width,height,size_bytes,tenant,sender_open_id,state,delivery_id,created_at,expires_at`
+const mediaBindingCols = `id,bot_channel_id,message_id,image_key,manifest_sha,asset_sha,file_id,media_type,width,height,size_bytes,tenant,sender_open_id,app_id,content_sha,manifest_json,state,delivery_id,created_at,expires_at`
 
 func scanMediaBinding(r rowScanner) (*MediaBinding, error) {
 	var b MediaBinding
-	if e := r.Scan(&b.ID, &b.BotChannelID, &b.MessageID, &b.ImageKey, &b.ManifestSHA, &b.AssetSHA, &b.FileID, &b.Media, &b.Width, &b.Height, &b.Size, &b.Tenant, &b.SenderOpenID, &b.State, &b.DeliveryID, &b.Created, &b.Expires); e != nil {
+	if e := r.Scan(&b.ID, &b.BotChannelID, &b.MessageID, &b.ImageKey, &b.ManifestSHA, &b.AssetSHA, &b.FileID, &b.Media, &b.Width, &b.Height, &b.Size, &b.Tenant, &b.SenderOpenID, &b.AppID, &b.ContentSHA, &b.ManifestJSON, &b.State, &b.DeliveryID, &b.Created, &b.Expires); e != nil {
 		return nil, e
 	}
 	b.Created, b.Expires = b.Created.UTC(), b.Expires.UTC()

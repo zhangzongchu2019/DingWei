@@ -51,7 +51,7 @@ Hub MUST 用原接入应用按 message_id 与匹配 image_key 取 type=image，�
 - THEN pending/stored 绑定被恢复续投，已 dispatched/terminal 不重投
 
 ### Requirement: FIS-005 安全拒绝矩阵与发送者提示
-首片对群聊图片、post（含单图 post）、多图、视频/sticker/合并转发、非 PNG/JPEG、超限/微图、未协商 helper/未验证席位一律安全拒绝并给明确提示，不静默丢失、不下载未授权资源；联系人/R9/FR1/规格澄清/回发地址通道的原 text 硬门原样不动。
+首片 SHALL 对群聊图片、post（含单图 post）、多图、视频/sticker/合并转发、非 PNG/JPEG、超限/微图、未协商 helper/未验证席位一律安全拒绝并给明确提示，MUST NOT 静默丢失或下载未授权资源；联系人/R9/FR1/规格澄清/回发地址通道的原 text 硬门原样不动。
 
 #### Scenario: FIS-S009 群聊或多图
 - WHEN 群聊图片或多图/post 到达

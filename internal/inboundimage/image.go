@@ -18,7 +18,6 @@ import (
 	_ "image/jpeg"
 	_ "image/png"
 	"net/http"
-	"strconv"
 	"strings"
 )
 
@@ -33,6 +32,8 @@ const (
 	MaxPixels = 16 << 20
 	// MaxImageKeyLen bounds the opaque resource key carried by an image message.
 	MaxImageKeyLen = 256
+	// ManifestVersion is the versioned media-manifest format (design §4.1 v1).
+	ManifestVersion = 1
 )
 
 // Refusal reasons are a closed set so callers can map them to stable sender
@@ -126,8 +127,11 @@ func Validate(b []byte) (media string, width, height int, err error) {
 
 // Manifest binds the validated bytes to the original native message identity.
 // It carries only opaque IDs and bounded metadata, never a public URL, the
-// image bytes, base64, credentials or a reusable download link.
+// image bytes, base64, credentials or a reusable download link. Field order is
+// the canonical wire order (design §4.1 v1): fixed ASCII field names, decimal
+// integers, UTF-8 without Unicode normalization.
 type Manifest struct {
+	V            int    `json:"v"`
 	BotChannelID string `json:"bot_channel_id"`
 	AppID        string `json:"app_id"`
 	Tenant       string `json:"tenant"`
@@ -143,18 +147,25 @@ type Manifest struct {
 	Size         int64  `json:"size"`
 }
 
-// SHA returns a stable canonical digest over the manifest fields in a fixed
-// order. The original ContentSHA (over normalized event content) is preserved
+// CanonicalJSON serializes the manifest exactly once. The Hub persists these
+// exact bytes; the helper recomputes SHA-256 over the shipped bytes without
+// re-formatting. encoding/json emits struct fields in declaration order and
+// decimal integers; HTML escaping is disabled so UTF-8 passes through unchanged.
+func (m Manifest) CanonicalJSON() []byte {
+	var buf bytes.Buffer
+	enc := json.NewEncoder(&buf)
+	enc.SetEscapeHTML(false)
+	_ = enc.Encode(m)
+	return bytes.TrimRight(buf.Bytes(), "\n")
+}
+
+// SHA is the versioned MediaManifestSHA: SHA-256 over the exact canonical JSON
+// bytes. The original ContentSHA (over normalized event content) is preserved
 // unchanged as a separate field; this digest additionally binds the validated
 // asset bytes and ordered identity so a replayed event yields the same manifest
 // and a swapped image/key is detectable.
 func (m Manifest) SHA() string {
-	fields := []string{
-		m.BotChannelID, m.AppID, m.Tenant, m.SenderOpenID, m.MessageID, m.EventID,
-		m.ContentSHA, m.ImageKey, m.AssetSHA, m.Media,
-		strconv.Itoa(m.Width), strconv.Itoa(m.Height), strconv.FormatInt(m.Size, 10),
-	}
-	sum := sha256.Sum256([]byte(strings.Join(fields, "\x00")))
+	sum := sha256.Sum256(m.CanonicalJSON())
 	return hex.EncodeToString(sum[:])
 }
 

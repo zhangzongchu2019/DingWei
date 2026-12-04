@@ -1,0 +1,4 @@
+=== migrate START 22:49:55 ===
+ok  	github.com/zhangzongchu2019/dingwei/internal/store/migrate	357.212s
+migrate-RC=0
+=== migrate END 22:55:55 ===

@@ -271,6 +271,30 @@ func (m *MultiGateway) SendQuestion(ctx context.Context, out OutMessage) (string
 	}
 	return g.SendQuestion(ctx, out)
 }
+
+// ResourceToken fetches this bot's tenant_access_token through the official
+// self-built-app endpoint, for inbound image resource download only. The
+// credentials never leave this call and the token is never logged.
+func (g *LarkGateway) ResourceToken(ctx context.Context) (string, error) {
+	resp, err := g.api.GetTenantAccessTokenBySelfBuiltApp(ctx, &larkcore.SelfBuiltTenantAccessTokenReq{AppID: g.appID, AppSecret: g.appSecret})
+	if err != nil {
+		return "", err
+	}
+	if resp == nil || !resp.Success() || resp.TenantAccessToken == "" {
+		return "", errors.New("feishu resource token unavailable")
+	}
+	return resp.TenantAccessToken, nil
+}
+
+// ResourceToken resolves the per-bot token source used by the inbound image
+// downloader. Unknown bot channels are refused, never defaulted.
+func (m *MultiGateway) ResourceToken(ctx context.Context, botChannelID string) (string, error) {
+	g, err := m.gateway(botChannelID)
+	if err != nil {
+		return "", err
+	}
+	return g.ResourceToken(ctx)
+}
 func (g *LarkGateway) send(ctx context.Context, out OutMessage, question bool) (string, error) {
 	toID := strings.TrimSpace(out.ToID)
 	if toID == "" && strings.TrimSpace(out.ToName) != "" {

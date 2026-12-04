@@ -22,7 +22,8 @@ func mediaPG(t *testing.T) *identity.PGStore {
 func mediaBinding(now time.Time) identity.MediaBinding {
 	return identity.MediaBinding{
 		ID: identity.ContactRandom(), BotChannelID: "bot1", MessageID: "om_1", ImageKey: "img_v2_x",
-		Tenant: "t1", SenderOpenID: "ou_1", Created: now, Expires: now.Add(7 * 24 * time.Hour),
+		Tenant: "t1", SenderOpenID: "ou_1", AppID: "app1", ContentSHA: strings.Repeat("d", 64),
+		Created: now, Expires: now.Add(7 * 24 * time.Hour),
 	}
 }
 
@@ -30,6 +31,7 @@ func mediaAsset() identity.MediaAsset {
 	return identity.MediaAsset{
 		ManifestSHA: strings.Repeat("a", 64), AssetSHA: strings.Repeat("b", 64), FileID: strings.Repeat("c", 64),
 		Media: "image/png", Width: 640, Height: 200, Size: 1234,
+		ManifestJSON: `{"v":1,"bot_channel_id":"bot1","app_id":"app1","tenant":"t1","sender_open_id":"ou_1","message_id":"om_1","event_id":"","content_sha":"` + strings.Repeat("d", 64) + `","image_key":"img_v2_x","asset_sha":"` + strings.Repeat("b", 64) + `","media":"image/png","width":640,"height":200,"size":1234}`,
 	}
 }
 
@@ -197,6 +199,8 @@ func TestMediaBindingInvalidInput(t *testing.T) {
 		func(m *identity.MediaBinding) { m.MessageID = "" },
 		func(m *identity.MediaBinding) { m.ImageKey = "" },
 		func(m *identity.MediaBinding) { m.Tenant = "" },
+		func(m *identity.MediaBinding) { m.AppID = "" },
+		func(m *identity.MediaBinding) { m.ContentSHA = "short" },
 		func(m *identity.MediaBinding) { m.Expires = now },
 	}
 	for i, mut := range bad {
@@ -218,6 +222,8 @@ func TestMediaBindingInvalidInput(t *testing.T) {
 		func(a *identity.MediaAsset) { a.Width = 0 },
 		func(a *identity.MediaAsset) { a.Height = 0 },
 		func(a *identity.MediaAsset) { a.Size = 0 },
+		func(a *identity.MediaAsset) { a.ManifestJSON = "" },
+		func(a *identity.MediaAsset) { a.ManifestJSON = strings.Repeat("x", 8193) },
 	}
 	for i, mut := range badAsset {
 		a := mediaAsset()
@@ -231,5 +237,27 @@ func TestMediaBindingInvalidInput(t *testing.T) {
 	}
 	if got, err := s.MediaBindingByMessage(ctx, "bot1", "absent", "img"); err != nil || got != nil {
 		t.Fatalf("missing got=%v err=%v", got, err)
+	}
+}
+
+func TestMediaBindingIdentityAndManifestBytesVerbatim(t *testing.T) {
+	s := mediaPG(t)
+	ctx := context.Background()
+	now := time.Now().UTC().Truncate(time.Microsecond)
+	b := mediaBinding(now)
+	acceptComplete(t, s, b, now)
+	got, err := s.MediaBindingByMessage(ctx, "bot1", "om_1", "img_v2_x")
+	if err != nil || got == nil {
+		t.Fatalf("get err=%v", err)
+	}
+	if got.AppID != "app1" || got.ContentSHA != strings.Repeat("d", 64) {
+		t.Fatalf("BINDING_NATIVE_IDENTITY_LOST app=%q sha=%q", got.AppID, got.ContentSHA)
+	}
+	if got.ManifestJSON != mediaAsset().ManifestJSON {
+		t.Fatal("BINDING_MANIFEST_BYTES_NOT_VERBATIM")
+	}
+	rec, err := s.RecoverableMediaBindings(ctx, now, 10)
+	if err != nil || len(rec) != 1 || rec[0].ManifestJSON != mediaAsset().ManifestJSON || rec[0].AppID != "app1" || rec[0].ContentSHA != strings.Repeat("d", 64) {
+		t.Fatalf("RECOVERY_MANIFEST_BYTES_LOST n=%d err=%v", len(rec), err)
 	}
 }

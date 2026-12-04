@@ -33,6 +33,7 @@ import (
 	"github.com/zhangzongchu2019/dingwei/internal/changeflow"
 	"github.com/zhangzongchu2019/dingwei/internal/coordinatereview"
 	"github.com/zhangzongchu2019/dingwei/internal/extseat"
+	"github.com/zhangzongchu2019/dingwei/internal/feishu"
 	"github.com/zhangzongchu2019/dingwei/internal/feishuaccount"
 	"github.com/zhangzongchu2019/dingwei/internal/feishureply"
 	"github.com/zhangzongchu2019/dingwei/internal/identity"
@@ -199,6 +200,19 @@ type Hub struct {
 	ClarificationReceiptSender          QuestionSender
 	clarificationDispatchMu             sync.Mutex
 	clarificationInboundAfter           int64
+
+	// Startup-only first-slice Feishu inbound image configuration (default
+	// off). The notice sender and token source are wired at startup; the
+	// downloader override is a test seam (nil ⇒ fixed official host).
+	FeishuInboundImageEnabled bool
+	FeishuImageNoticeSender   QuestionSender
+	FeishuImageTokens         FeishuResourceTokenSource
+	FeishuImageDownloader     *feishu.ResourceDownloader
+	feishuImageMu             sync.Mutex
+	feishuImageInflight       map[string]bool
+	feishuImageSenderLocks    map[string]*sync.Mutex
+	feishuImageSem            chan struct{}
+	feishuImageRecoverOnce    sync.Once
 
 	mu                hubMutex
 	serviceClients    map[string]*client
@@ -480,6 +494,8 @@ func New(repo store.Repository, consoleAuthMode ConsoleAuthMode) *Hub {
 		unknownDeliveries:             map[string]map[string]time.Time{},
 		unknownSnapshots:              newUnknownDeliverySnapshotManager(),
 		capabilityPendingAdmissions:   map[string]*capabilityPendingAdmission{},
+		feishuImageInflight:           map[string]bool{},
+		feishuImageSenderLocks:        map[string]*sync.Mutex{},
 		startedAt:                     time.Now().UTC(),
 		restartWindow:                 envDuration("WP_RESTART_STABILITY_WINDOW", time.Minute),
 		onlineDebounce:                2500 * time.Millisecond,
@@ -1787,6 +1803,9 @@ func (h *Hub) Dispatch(ctx context.Context, msg model.Message, text string) (mod
 		return result, err
 	}
 	if result, handled, err := h.dispatchClarificationReply(ctx, msg, text); handled {
+		return result, err
+	}
+	if result, handled, err := h.dispatchFeishuInboundImage(ctx, msg, text); handled {
 		return result, err
 	}
 	if h.Repo == nil {

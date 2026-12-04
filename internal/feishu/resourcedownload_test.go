@@ -10,7 +10,9 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 
+	lark "github.com/larksuite/oapi-sdk-go/v3"
 	"github.com/zhangzongchu2019/dingwei/internal/inboundimage"
 )
 
@@ -132,5 +134,70 @@ func TestDownloadImageFixedOfficialPath(t *testing.T) {
 	d := ResourceDownloader{}
 	if d.base() != DefaultFeishuOpenBase || !strings.HasPrefix(DefaultFeishuOpenBase, "https://open.feishu.cn") {
 		t.Fatal("bad default base")
+	}
+}
+
+func TestDownloadImageStatusRetryAfterBounded(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Retry-After", "120")
+		http.Error(w, "slow down", http.StatusTooManyRequests)
+	}))
+	defer srv.Close()
+	d := ResourceDownloader{BaseURL: srv.URL}
+	_, _, _, _, err := d.DownloadImage(context.Background(), "om_1", "img_x", "TOK")
+	var se *ResourceStatusError
+	if !errors.As(err, &se) || se.Code != http.StatusTooManyRequests || se.RetryAfter != 30*time.Second {
+		t.Fatalf("RESOURCE_RETRY_AFTER_NOT_BOUNDED err=%v", err)
+	}
+	if !errors.Is(err, ErrResourceStatus) {
+		t.Fatal("status error no longer unwraps to ErrResourceStatus")
+	}
+}
+
+func TestRetryAfterParsing(t *testing.T) {
+	now := time.Date(2026, 12, 3, 12, 0, 0, 0, time.UTC)
+	cases := []struct {
+		header string
+		want   time.Duration
+	}{
+		{"", 0},
+		{"3", 3 * time.Second},
+		{"-2", 0},
+		{"999", 30 * time.Second},
+		{"garbage", 0},
+		{now.Add(5 * time.Second).Format(http.TimeFormat), 5 * time.Second},
+		{now.Add(-time.Hour).Format(http.TimeFormat), 0},
+	}
+	for _, tc := range cases {
+		if got := retryAfter(tc.header, now); got != tc.want {
+			t.Fatalf("retryAfter(%q)=%v want %v", tc.header, got, tc.want)
+		}
+	}
+}
+
+func TestGatewayResourceTokenOfficialEndpointAndBotBinding(t *testing.T) {
+	calls := 0
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		if strings.Contains(r.URL.Path, "tenant_access_token") {
+			calls++
+			_, _ = w.Write([]byte(`{"code":0,"tenant_access_token":"SYNTHETIC_TEST_ONLY","expire":3600}`))
+			return
+		}
+		t.Errorf("unexpected path %s", r.URL.Path)
+	}))
+	defer srv.Close()
+	g := &LarkGateway{botChannelID: "bot1", appID: "SYNTHETIC_APP", appSecret: "SYNTHETIC_SECRET", api: lark.NewClient("SYNTHETIC_APP", "SYNTHETIC_SECRET", lark.WithOpenBaseUrl(srv.URL), lark.WithEnableTokenCache(false))}
+	tok, err := g.ResourceToken(context.Background())
+	if err != nil || tok != "SYNTHETIC_TEST_ONLY" || calls != 1 {
+		t.Fatalf("RESOURCE_TOKEN_FETCH tok=%q err=%v calls=%d", tok, err, calls)
+	}
+	m := NewMultiGateway(g)
+	tok, err = m.ResourceToken(context.Background(), "bot1")
+	if err != nil || tok != "SYNTHETIC_TEST_ONLY" {
+		t.Fatalf("multi token tok=%q err=%v", tok, err)
+	}
+	if _, err := m.ResourceToken(context.Background(), "unknown-bot"); err == nil {
+		t.Fatal("RESOURCE_TOKEN_UNKNOWN_BOT_ACCEPTED")
 	}
 }

@@ -1,0 +1,8 @@
+=== identity START 22:55:55 ===
+--- FAIL: TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit (19.81s)
+    admin_agents_tx_test.go:84: context deadline exceeded
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/identity	922.103s
+FAIL
+identity-RC=1
+=== identity END 23:11:20 ===

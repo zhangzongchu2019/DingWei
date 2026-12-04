@@ -154,3 +154,47 @@ func TestFeishuMediaTenantQuota(t *testing.T) {
 		t.Fatalf("quota got %d want 507", w.Code)
 	}
 }
+
+func TestFeishuMediaMountedOnInternalHandler(t *testing.T) {
+	m, _, _ := testManager(t, 1<<20)
+	s := &Service{Manager: m, IssuerToken: "SYNTHETIC", AuditToken: "SYNTHETIC_AUDIT"}
+	mux := s.InternalHandler()
+	body := feishuPNG(t, 20, 20)
+	req := httptest.NewRequest("POST", "/internal/files/feishu-media?tenant=t1", bytes.NewReader(body))
+	req.Header.Set("Authorization", "Bearer SYNTHETIC")
+	w := httptest.NewRecorder()
+	mux.ServeHTTP(w, req)
+	if w.Code != 200 {
+		t.Fatalf("FEISHU_MEDIA_NOT_MOUNTED got %d body %s", w.Code, w.Body)
+	}
+	var res map[string]any
+	if err := json.Unmarshal(w.Body.Bytes(), &res); err != nil || res["file_id"] == "" {
+		t.Fatalf("mount receipt err=%v body=%s", err, w.Body)
+	}
+	// unauthenticated access stays hidden through the mounted route
+	req = httptest.NewRequest("POST", "/internal/files/feishu-media?tenant=t1", bytes.NewReader(body))
+	w = httptest.NewRecorder()
+	mux.ServeHTTP(w, req)
+	if w.Code != 404 {
+		t.Fatalf("FEISHU_MEDIA_MOUNT_AUTH_BYPASS got %d", w.Code)
+	}
+}
+
+func TestFeishuMediaSweeperReclaimsExpired(t *testing.T) {
+	m, clock, _ := testManager(t, 1<<20)
+	base := clock.Now()
+	h := FeishuMediaHandler{Repo: m.Repo, Token: "SYNTHETIC", Retention: time.Hour, Now: func() time.Time { return clock.Now() }}
+	w := postMedia(h, "t1", feishuPNG(t, 20, 20), true)
+	if w.Code != 200 {
+		t.Fatalf("store got %d", w.Code)
+	}
+	clock.Time = base.Add(2 * time.Hour)
+	s := &Service{Manager: m, IssuerToken: "SYNTHETIC"}
+	ctx, cancel := context.WithTimeout(context.Background(), 200*time.Millisecond)
+	defer cancel()
+	s.RunSweeper(ctx, 10*time.Millisecond, func(err error) { t.Errorf("sweeper: %v", err) })
+	var n int64
+	if err := m.Repo.db.QueryRow(`SELECT count(*) FROM feishu_private_media`).Scan(&n); err != nil || n != 0 {
+		t.Fatalf("FEISHU_MEDIA_EXPIRED_NOT_RECLAIMED n=%d err=%v", n, err)
+	}
+}

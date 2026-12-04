@@ -279,6 +279,22 @@ func (s *SQLite) FindFeishuStickyDelivery(ctx context.Context, o FeishuStickyOpe
 	}
 	return id, err
 }
+
+// FindFeishuStickyDeliveryBySource is a read-only recovery lookup: it finds the
+// delivery already bound to a source message without creating or mutating any
+// sticky operation. Used by the inbound-image dispatcher to close the
+// dispatch-committed-but-binding-unmarked crash window idempotently.
+func (s *SQLite) FindFeishuStickyDeliveryBySource(ctx context.Context, sourceMessageID string) (string, error) {
+	if sourceMessageID == "" {
+		return "", nil
+	}
+	var id string
+	err := s.db.QueryRowContext(ctx, `SELECT id FROM session_delivery WHERE source_message_id=? ORDER BY created_at LIMIT 1`, sourceMessageID).Scan(&id)
+	if errors.Is(err, sql.ErrNoRows) {
+		return "", nil
+	}
+	return id, err
+}
 func (s *SQLite) SweepFeishuStickyPending(ctx context.Context, now time.Time, limit int) (int64, error) {
 	if limit <= 0 || limit > FeishuStickyCleanupBatch {
 		limit = FeishuStickyCleanupBatch

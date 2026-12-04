@@ -2,7 +2,9 @@ package inboundimage
 
 import (
 	"bytes"
+	"crypto/sha256"
 	"encoding/binary"
+	"encoding/hex"
 	"hash/crc32"
 	"image"
 	"image/jpeg"
@@ -194,7 +196,7 @@ func TestValidateCorruptDecode(t *testing.T) {
 
 func TestManifestSHABinding(t *testing.T) {
 	base := Manifest{
-		BotChannelID: "bot1", AppID: "app1", Tenant: "t1", SenderOpenID: "ou_1",
+		V: ManifestVersion, BotChannelID: "bot1", AppID: "app1", Tenant: "t1", SenderOpenID: "ou_1",
 		MessageID: "om_1", EventID: "ev_1", ContentSHA: strings.Repeat("a", 64),
 		ImageKey: "img_v2_x", AssetSHA: strings.Repeat("b", 64), Media: "image/png",
 		Width: 640, Height: 200, Size: 1234,
@@ -217,6 +219,38 @@ func TestManifestSHABinding(t *testing.T) {
 		if m.SHA() == s0 {
 			t.Fatalf("mutation %d did not change SHA", i)
 		}
+	}
+	m := base
+	m.V = ManifestVersion + 1
+	if m.SHA() == s0 {
+		t.Fatal("version mutation did not change SHA")
+	}
+}
+
+func TestManifestCanonicalJSONBytes(t *testing.T) {
+	m := Manifest{
+		V: ManifestVersion, BotChannelID: "bot1", AppID: "app1", Tenant: "t1", SenderOpenID: "ou_1",
+		MessageID: "om_1", EventID: "", ContentSHA: strings.Repeat("a", 64),
+		ImageKey: "img_v2_x", AssetSHA: strings.Repeat("b", 64), Media: "image/png",
+		Width: 640, Height: 200, Size: 1234,
+	}
+	raw := m.CanonicalJSON()
+	want := `{"v":1,"bot_channel_id":"bot1","app_id":"app1","tenant":"t1","sender_open_id":"ou_1","message_id":"om_1","event_id":"","content_sha":"` + strings.Repeat("a", 64) + `","image_key":"img_v2_x","asset_sha":"` + strings.Repeat("b", 64) + `","media":"image/png","width":640,"height":200,"size":1234}`
+	if string(raw) != want {
+		t.Fatalf("MANIFEST_CANONICAL_BYTES_DRIFT\n got %s\nwant %s", raw, want)
+	}
+	sum := sha256.Sum256(raw)
+	if m.SHA() != hex.EncodeToString(sum[:]) {
+		t.Fatal("MANIFEST_SHA_NOT_OVER_EXACT_JSON_BYTES")
+	}
+	if bytes.Contains(raw, []byte("\\u")) {
+		t.Fatal("MANIFEST_UNNECESSARY_UNICODE_ESCAPING")
+	}
+	// UTF-8 passes through without normalization or HTML escaping.
+	m.Tenant = "租户<&>"
+	raw = m.CanonicalJSON()
+	if !bytes.Contains(raw, []byte("租户<&>")) {
+		t.Fatalf("MANIFEST_UTF8_OR_HTML_ESCAPING_DRIFT %s", raw)
 	}
 }
 

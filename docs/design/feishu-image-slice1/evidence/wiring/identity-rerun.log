@@ -1,0 +1,8 @@
+=== identity-rerun START 00:17:34 ===
+--- FAIL: TestR31AdminAgentPGConcurrentRevokeFirst (17.22s)
+    admin_agents_tx_test.go:157: context deadline exceeded
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/identity	903.624s
+FAIL
+identity-rerun-RC=1
+=== identity-rerun END 00:32:40 ===
