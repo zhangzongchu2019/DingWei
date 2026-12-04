@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log"
 	"strings"
 	"sync"
 	"time"
@@ -128,6 +129,18 @@ func feishuImageProof(msg model.Message) (*model.FeishuAccountProof, bool) {
 	return p, true
 }
 
+// feishuImageDenyAudit emits the minimal isolation deny record at the proof
+// gate: timestamp, domain (identity per gate convention) and a closed-set
+// reason code. It never carries image_key, file_id, message_id or content.
+func (h *Hub) feishuImageDenyAudit(reason string) {
+	at := h.now().UTC()
+	if h.FeishuImageOnDeny != nil {
+		h.FeishuImageOnDeny(at, "identity", reason)
+		return
+	}
+	log.Printf("tenant_deny domain=identity reason=%s at=%s", reason, at.Format(time.RFC3339Nano))
+}
+
 // dispatchFeishuInboundImage is hooked after the clarification reply gate and
 // before the control-task enqueue. With the flag off it is a zero-change
 // passthrough. Recognized single images are durably accepted before any
@@ -152,6 +165,7 @@ func (h *Hub) dispatchFeishuInboundImage(ctx context.Context, msg model.Message,
 	}
 	proof, ok := feishuImageProof(msg)
 	if !ok {
+		h.feishuImageDenyAudit("feishu_image_proof")
 		return reply(feishuImageRefuseIdentity)
 	}
 	u, ok := h.newPlatformFeishuUser(ctx, msg)

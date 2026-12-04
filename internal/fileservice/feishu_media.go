@@ -6,6 +6,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"io"
+	"log"
 	"net/http"
 	"regexp"
 	"time"
@@ -32,6 +33,7 @@ type FeishuMediaHandler struct {
 	TenantQuota int64
 	TotalQuota  int64
 	Now         func() time.Time
+	OnDeny      func(MediaDenyAudit)
 }
 
 var feishuMediaID = regexp.MustCompile(`^[a-f0-9]{64}$`)
@@ -65,8 +67,26 @@ func (h FeishuMediaHandler) totalQuota() int64 {
 	return FeishuMediaTotalQuota
 }
 
+// MediaDenyAudit is the minimal isolation deny record: timestamp, domain and a
+// closed-set reason code. It never carries image_key, file_id, tenant or body.
+type MediaDenyAudit struct {
+	At     time.Time
+	Domain string
+	Reason string
+}
+
+func (h FeishuMediaHandler) denyAudit(reason string) {
+	rec := MediaDenyAudit{At: h.now(), Domain: "fileservice", Reason: reason}
+	if h.OnDeny != nil {
+		h.OnDeny(rec)
+		return
+	}
+	log.Printf("tenant_deny domain=%s reason=%s at=%s", rec.Domain, rec.Reason, rec.At.Format(time.RFC3339Nano))
+}
+
 func (h FeishuMediaHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if h.Repo == nil || h.Token == "" || !sameSecret(bearer(r), h.Token) {
+		h.denyAudit("service_auth")
 		hide(w)
 		return
 	}
@@ -85,6 +105,7 @@ func (h FeishuMediaHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 func (h FeishuMediaHandler) store(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	if len(q) != 1 || len(q["tenant"]) != 1 || !feishuMediaTenant.MatchString(q.Get("tenant")) {
+		h.denyAudit("bad_request")
 		hide(w)
 		return
 	}
@@ -146,6 +167,7 @@ func (h FeishuMediaHandler) read(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	if len(q) != 2 || len(q["file_id"]) != 1 || len(q["tenant"]) != 1 ||
 		!feishuMediaID.MatchString(q.Get("file_id")) || !feishuMediaTenant.MatchString(q.Get("tenant")) {
+		h.denyAudit("bad_request")
 		hide(w)
 		return
 	}
@@ -156,11 +178,13 @@ func (h FeishuMediaHandler) read(w http.ResponseWriter, r *http.Request) {
 		`SELECT media_type,body,expires_at FROM feishu_private_media WHERE id=? AND tenant=?`,
 		q.Get("file_id"), q.Get("tenant")).Scan(&media, &b, &expiresNano)
 	if e != nil {
+		h.denyAudit("tenant_or_missing")
 		hide(w)
 		return
 	}
 	if h.now().UnixNano() >= expiresNano {
 		// Expired resources are refused, never served; reclaim follows.
+		h.denyAudit("expired")
 		hide(w)
 		return
 	}

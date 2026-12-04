@@ -208,6 +208,7 @@ type Hub struct {
 	FeishuImageNoticeSender   QuestionSender
 	FeishuImageTokens         FeishuResourceTokenSource
 	FeishuImageDownloader     *feishu.ResourceDownloader
+	FeishuImageOnDeny         func(at time.Time, domain, reason string)
 	feishuImageMu             sync.Mutex
 	feishuImageInflight       map[string]bool
 	feishuImageSenderLocks    map[string]*sync.Mutex

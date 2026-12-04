@@ -80,3 +80,72 @@ K8 返回公共 URL 或日志记图片字节 → 私有性/日志红。
 ## 7. 交件口径
 
 分支 qwen38mvb4/feishu-image-slice1-20261203（基 main 1d5941bc）；每批报 tip＋ls-remote 原行；最终交件含 SOURCE、门日志（run-build-tests、相关 PG strict、浏览器双引擎）、撤修刀证据、REPORT.md＋SHA256SUMS。复核另派。openspec 变更记录随 B1 建立（引用冻结设计 a8db63c8，范围收窄为首片）。
+
+## 8. 乙组四项媒体路径适配（租户隔离闸裁定 A 附条件）
+
+组长裁定 A（附条件）：认可媒体路径隔离模型＝服务认证（可信 Hub）＋仓储层租户过滤查询＋Hub 证明门；不做 B（不重构已交存储层）。闸不改、不豁免、不植空标记；fileservice 与 identity 两域各补四个具名标记，每标记挂一条真实负测。MINIMAL_DENY_AUDIT 不豁免，在拒绝点补最小化拒绝记录（结构化日志或计数：时刻、域、原因码；不含 image_key／file_id／资源 id 明文／正文）——本裁定内授权的最小加性修改，不加新迁移。每新负测配一刀撤修，红在本条业务断言、恢复即绿。
+
+### 8.1 fileservice 域（feishu_private_media.tenant）
+
+**YIZU_PEP_BEFORE_RESOLVE(fileservice)**
+- 原判据（extseat/store 范式）：不可信外部主体的外国租户请求在任何资源查询之前被拒，spy.resources==0。
+- 适配判据：①无效／缺失服务凭据（Bearer≠IssuerToken）的请求在任何资源查询前被拒（查询 spy queries==0、execs==0）；②tenant 仅取自 Hub 绑定派生的查询参数，调用方不能用请求参数换租户越界——外国租户参数经租户过滤查询 `WHERE id=? AND tenant=?` 得空集（spy 恰 1 次租户过滤查询、响应 hide、不泄露图片字节）。
+- 理由：媒体路径调用方是可信 Hub（服务认证），非不可信外部主体；租户 enforcement 落在仓储层过滤查询而非查询前主体 PEP。服务认证 PEP 仍前置于任何资源查询（spy=0 可验）；跨租户越界由租户过滤查询挡（外国租户得空集）。
+- 对应测试：TestYizuFeishuMediaPEPBeforeResolve（internal/fileservice/feishu_media_yizu_test.go）。
+
+**YIZU_DENY_NOT_EMPTY_SET(fileservice)**
+- 原判据：外国租户／证明失败的结果是拒绝（统一 hide 或明确拒绝码），不是成功＋空列表。
+- 适配判据：外国租户读与过期读均返回统一 hide（404，body 恰 "not found\n"），非 200＋空集／空列表。
+- 理由：read 路径外国租户／不存在／过期统一 hide(w)，语义即拒绝而非成功空集。
+- 对应测试：TestYizuFeishuMediaDenyNotEmptySet。
+
+**YIZU_EXISTENCE_INDISTINGUISHABLE(fileservice)**
+- 原判据：存在但属他租户 与 根本不存在 两种请求，状态码、响应体字节、主要耗时路径一致。
+- 适配判据：existing-but-foreign-tenant 与 not-exists 两请求状态码同（404）、响应体字节同（"not found\n"）、响应头同、主要耗时路径同（查询 spy 计数与 SQL 日志逐条相等，各恰 1 次租户过滤查询）。
+- 理由：两者同经租户过滤查询→ErrNoRows→hide，路径与响应完全一致，不泄露存在性。
+- 对应测试：TestYizuFeishuMediaExistenceIndistinguishable。
+
+**YIZU_MINIMAL_DENY_AUDIT(fileservice)**
+- 原判据：拒绝点写最小化拒绝审计（不含资源 id／正文）。
+- 适配判据：在拒绝点（服务认证失败、租户过滤 hide、过期、参数非法）补最小化拒绝记录 MediaDenyAudit{At, Domain="fileservice", Reason∈闭集 service_auth/bad_request/tenant_or_missing/expired}；默认结构化日志，OnDeny 钩子供测试捕获；记录不含 image_key／file_id／tenant／资源 id 明文／正文。外国租户拒绝恰 1 条 reason=tenant_or_missing；凭据拒绝 reason=service_auth。
+- 理由：裁定不豁免审计；原 read 路径无拒绝审计，本裁定内授权最小加性补（不加迁移、不改响应字节）。
+- 对应测试：TestYizuFeishuMediaMinimalDenyAudit。产品加性件：internal/fileservice/feishu_media.go（MediaDenyAudit／OnDeny／denyAudit）。
+
+### 8.2 identity 域（np_feishu_media_binding.tenant；测试落 m8，标记域按闸口径记 identity）
+
+**YIZU_PEP_BEFORE_RESOLVE(identity)**
+- 原判据：外国租户请求在任何资源查询前被拒，spy==0。
+- 适配判据：Hub 证明门 feishuImageProof 不通过时，绑定存储零调用（绑定 spy calls==0）；下游（用户、绑定存储、文件客户端、token、notice）均就绪，故撤门必产生绑定调用而红。
+- 理由：identity 绑定存储的 tenant 是清单绑定的描述性数据而非过滤谓词，真正租户／身份隔离在 Hub orchestrator 证明门，先于任何绑定操作；存储层无请求方租户 PEP 落点。
+- 对应测试：TestYizuFeishuImageProofPEPBeforeResolve（internal/m8/feishu_inbound_image_yizu_test.go）。
+
+**YIZU_DENY_NOT_EMPTY_SET(identity)**
+- 原判据：拒绝而非成功＋空集。
+- 适配判据：证明失败返回明确拒绝回复 feishuImageRefuseIdentity（Matched=true），非空成功（空成功会落入普通文本／LLM 路由）；绑定 spy calls==0。
+- 理由：证明门失败是显式拒绝，不是静默空成功。
+- 对应测试：TestYizuFeishuImageProofDenyNotEmptySet。
+
+**YIZU_EXISTENCE_INDISTINGUISHABLE(identity)**
+- 原判据：存在但属他租户 与 不存在，状态码／响应体字节／主要耗时路径一致。
+- 适配判据：绑定存在但证明失败 与 无绑定且证明失败 两请求 PrefixDispatchResult 逐字段相等（Matched／Reply 字节同）、绑定 spy 调用数同（均 0）。
+- 理由：证明门先于绑定查询，绑定存在与否不改变拒绝形状与路径。
+- 对应测试：TestYizuFeishuImageProofExistenceIndistinguishable。
+
+**YIZU_MINIMAL_DENY_AUDIT(identity)**
+- 原判据：拒绝点最小化审计。
+- 适配判据：证明门拒绝点补最小化记录 {At, Domain="identity", Reason="feishu_image_proof"}；FeishuImageOnDeny 钩子或默认结构化日志；不含 image_key／file_id／message_id／content 明文。证明失败恰 1 条。
+- 理由：裁定不豁免；原证明门拒绝无审计，本裁定内授权最小加性补（不加迁移）。
+- 对应测试：TestYizuFeishuImageProofMinimalDenyAudit。产品加性件：internal/m8/hub.go（FeishuImageOnDeny）、internal/m8/feishu_inbound_image.go（feishuImageDenyAudit）。
+
+### 8.3 撤修刀（八刀，红在业务断言、恢复即绿）
+
+- K-FS-PEP：撤 ServeHTTP 服务认证前置检查 → 无效凭据落到资源查询，PEP spy=0 断言红。
+- K-FS-DENY：read 查询错误分支改 200＋空集 → DENY 非成功空集断言红。
+- K-FS-EXIST：read 查询错误后按无租户查询区分存在性（存在 403／不存在 404）→ EXIST 形状／路径一致断言红。
+- K-FS-AUDIT：撤 read 租户 hide 点 denyAudit → MINIMAL_DENY_AUDIT 记录数断言红。
+- K-ID-PEP：撤 feishuImageProof 失败门 → 证明失败落到绑定操作，PEP spy=0 断言红。
+- K-ID-DENY：证明失败改空成功（Matched=false）→ DENY 显式拒绝断言红。
+- K-ID-EXIST：证明失败回复按绑定存在与否变化 → EXIST 逐字段相等断言红。
+- K-ID-AUDIT：撤证明失败点 feishuImageDenyAudit → MINIMAL_DENY_AUDIT 记录数断言红。
+
+刀读数原样见 evidence/b5-tenant-isolation/knives.log；闸 rc0 与 run-build-tests 全门（B4 口径）读数见同目录；identity 间歇 flake 簇照旧单列、不改写为绿。
