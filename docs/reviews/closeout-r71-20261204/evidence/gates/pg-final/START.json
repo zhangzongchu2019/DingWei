@@ -1,0 +1,30 @@
+{
+  "command": [
+    "go",
+    "test",
+    "-v",
+    "-count=1",
+    "-p=1",
+    "-timeout=60m",
+    "./cmd/workpulse",
+    "./internal/changeflow",
+    "./internal/coordinatereview",
+    "./internal/specconfirm",
+    "./internal/specread",
+    "./internal/taskdispatch",
+    "./internal/store",
+    "./internal/m8"
+  ],
+  "source": "bd0a127d661fd1513b5d47375260a57f7bdc144a",
+  "start": "2026-12-04T11:05:26.567462+00:00",
+  "status_before": "",
+  "uid": 1006,
+  "short_tmpdir": "/tmp/c71.9p13swxg",
+  "environment": "allowlist only; no inherited SH_*/DINGWEI_*/DW_*/DATAD_*; isolated HOME/WP/TMPDIR; embedded temporary PG; no production DSN or live access",
+  "loadavg_start": [
+    12.64892578125,
+    13.45458984375,
+    13.5712890625
+  ],
+  "df_before_rc": 0
+}
