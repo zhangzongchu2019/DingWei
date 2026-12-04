@@ -1,0 +1,7 @@
+--- FAIL: TestFailureKeepsOldGenSuspect (1.46s)
+    mirror_collector_test.go:185: failed rebuild overwrote old generation: state=active commit=b01683873b7eb86190a8e8ab46b212992af57ec9 err=<nil>
+--- FAIL: TestMissingRefNoOverwrite (1.38s)
+    mirror_collector_test.go:218: missing ref overwrote old generation: state=active err=<nil>
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	2.857s
+FAIL

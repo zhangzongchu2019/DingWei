@@ -180,6 +180,32 @@ func (b *Builder) checkpoint(name string) error {
 	}
 	return nil
 }
+
+// MarkSuspect flags the current generation of a ref whose source became
+// unreadable or deleted; it never publishes an empty replacement.
+func (b *Builder) MarkSuspect(ref string) error {
+	if !approvedRef(ref) {
+		return ErrSource
+	}
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	lock, e := b.writerLock()
+	if e != nil {
+		return e
+	}
+	defer unlock(lock)
+	state, e := b.state()
+	if e != nil {
+		return e
+	}
+	prior, ok := state.Refs[ref]
+	if !ok || prior.State == "suspect" {
+		return nil
+	}
+	prior.State = "suspect"
+	state.Refs[ref] = prior
+	return b.publishState(state)
+}
 func (b *Builder) RebuildLocal(parent context.Context, s Snapshot, reader LocalGitReader, gate ContentGate) error {
 	b.mu.Lock()
 	defer b.mu.Unlock()

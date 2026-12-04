@@ -1,0 +1,5 @@
+--- FAIL: TestMissingRefNoOverwrite (1.34s)
+    mirror_collector_test.go:218: missing ref overwrote old generation: state=active err=<nil>
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	3.342s
+FAIL
