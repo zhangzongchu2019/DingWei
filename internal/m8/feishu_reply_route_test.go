@@ -112,9 +112,9 @@ func fr1HubFixture(t *testing.T) (*r14Env, *fr1HubJournal) {
 }
 func fr1Inbound(r *r14Env, id, body string) model.Message {
 	m := feishuInboundMessage(id, body)
-	m.CreatedAt = r.now
+	m.CreatedAt = r.now()
 	digest := sha256.Sum256([]byte(m.Content))
-	m.FeishuReply = &model.FeishuReplyMetadata{Authenticated: true, FR1Verified: true, CreatedMillis: strconv.FormatInt(r.now.UnixMilli(), 10), ContentSHA: hex.EncodeToString(digest[:]), EventID: "event_" + id, MessageID: id, ParentID: "om_parent", MessageType: "text", Tenant: "tenant", SenderTenant: "tenant", AppID: "app", ChatID: "oc_real_sdk_chat", SenderType: "user"}
+	m.FeishuReply = &model.FeishuReplyMetadata{Authenticated: true, FR1Verified: true, CreatedMillis: strconv.FormatInt(r.now().UnixMilli(), 10), ContentSHA: hex.EncodeToString(digest[:]), EventID: "event_" + id, MessageID: id, ParentID: "om_parent", MessageType: "text", Tenant: "tenant", SenderTenant: "tenant", AppID: "app", ChatID: "oc_real_sdk_chat", SenderType: "user"}
 	return m
 }
 func TestFR1HubRoutingAndBoundaries(t *testing.T) {
@@ -334,7 +334,7 @@ func TestFR1GuardAfterFeatureOffAndWriteGate(t *testing.T) {
 	r.hub.mu.Lock()
 	target := r.hub.sessionClients[AgentKeyID("zzc")]["opus50ts"]
 	r.hub.mu.Unlock()
-	o := feishureply.Operation{ID: "guard-op", Scope: j.mapping.Scope, TargetAgentID: r.agID, PrincipalLC: "zzc", Decision: "hit", State: "accepted", DeliveryID: "guard-delivery", ExpiresAt: r.now.Add(time.Hour)}
+	o := feishureply.Operation{ID: "guard-op", Scope: j.mapping.Scope, TargetAgentID: r.agID, PrincipalLC: "zzc", Decision: "hit", State: "accepted", DeliveryID: "guard-delivery", ExpiresAt: r.now().Add(time.Hour)}
 	j.ops[o.ID] = o
 	env := model.Envelope{ID: "message", Body: "private", From: "feishu", To: sessionAddress(target.sessionName, target.keyID), Meta: map[string]any{"fr1_operation_id": o.ID}}
 	raw, _ := json.Marshal(env)
@@ -403,7 +403,7 @@ func TestFR1ConnectionReplacementDuringAdmission(t *testing.T) {
 	r.hub.mu.Lock()
 	target := r.hub.sessionClients[AgentKeyID("zzc")]["opus50ts"]
 	r.hub.mu.Unlock()
-	o := feishureply.Operation{ID: "replace-op", Scope: j.mapping.Scope, TargetAgentID: r.agID, PrincipalLC: "zzc", Decision: "hit", State: "accepted", DeliveryID: "replace-delivery", ExpiresAt: r.now.Add(time.Hour)}
+	o := feishureply.Operation{ID: "replace-op", Scope: j.mapping.Scope, TargetAgentID: r.agID, PrincipalLC: "zzc", Decision: "hit", State: "accepted", DeliveryID: "replace-delivery", ExpiresAt: r.now().Add(time.Hour)}
 	j.ops[o.ID] = o
 	env := model.Envelope{Body: "private", Meta: map[string]any{"fr1_operation_id": o.ID}}
 	raw, _ := json.Marshal(env)

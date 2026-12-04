@@ -81,11 +81,16 @@ func (r *stickyFaultRepo) last() model.Envelope {
 type r14Env struct {
 	*agentEnv
 	repo   *stickyFaultRepo
-	now    time.Time
+	clock  atomic.Value // time.Time snapshots shared by tests and Hub callbacks
 	seq    int
 	agents map[string]string
 	peers  map[string]*websocket.Conn
 }
+
+// Store and load complete time.Time values: wall clock, monotonic data and location
+// must be one snapshot even while a WebSocket diagnostic reads the clock.
+func (r *r14Env) now() time.Time       { return r.clock.Load().(time.Time) }
+func (r *r14Env) setNow(now time.Time) { r.clock.Store(now) }
 
 func newR14Env(t *testing.T, names ...string) *r14Env {
 	return newR14EnvWithStore(t, nil, names...)
@@ -101,9 +106,10 @@ func newR14EnvWithStore(t *testing.T, wrap func(identity.Store) identity.Store, 
 		// while connection teardown or another handler can read it.
 		e.svc.Store = wrap(e.svc.Store)
 	}
-	r := &r14Env{agentEnv: e, repo: &stickyFaultRepo{SQLite: e.hub.Repo.(*store.SQLite)}, now: time.Date(2026, 11, 2, 12, 0, 0, 0, time.UTC), agents: map[string]string{"opus50ts": e.agID}, peers: make(map[string]*websocket.Conn)}
+	r := &r14Env{agentEnv: e, repo: &stickyFaultRepo{SQLite: e.hub.Repo.(*store.SQLite)}, agents: map[string]string{"opus50ts": e.agID}, peers: make(map[string]*websocket.Conn)}
+	r.setNow(time.Date(2026, 11, 2, 12, 0, 0, 0, time.UTC))
 	e.hub.Repo = r.repo
-	e.hub.NowFunc = func() time.Time { return r.now }
+	e.hub.NowFunc = func() time.Time { return r.now() }
 	r.online(e.cred, "opus50ts")
 	for i, name := range names {
 		cred, id := e.enroll(fmt.Sprintf("r14-%d", i), name)
@@ -207,7 +213,7 @@ func TestR14S001KeyIsolation(t *testing.T) {
 func TestR14S002IdentityFailure(t *testing.T) {
 	r := newR14Env(t, "Beta")
 	r.choose("Beta")
-	r.svc.Store.SetUserState(r.ctx, "zzc", identity.UserDisabled, r.now)
+	r.svc.Store.SetUserState(r.ctx, "zzc", identity.UserDisabled, r.now())
 	res := r.dispatch("plain")
 	r14Assert(t, r.repo.count() == 0 && strings.Contains(res.Reply, "停用"), "S002_INACTIVE_ROUTED")
 }
@@ -235,7 +241,7 @@ func TestR14S003OtherOwnerExcluded(t *testing.T) {
 func TestR14S004CurrentStateAndOffline(t *testing.T) {
 	r := newR14Env(t, "Beta")
 	r.choose("Beta")
-	r.svc.Store.RetireAgent(r.ctx, r.agents["beta"], "zzc", r.now)
+	r.svc.Store.RetireAgent(r.ctx, r.agents["beta"], "zzc", r.now())
 	r.dispatch("plain")
 	r14Assert(t, r.repo.count() == 0, "S004_STALE_SOCKET_USED")
 }
@@ -267,7 +273,7 @@ func TestR14S007TTLAndClockRollback(t *testing.T) {
 		t.Run(tc.label, func(t *testing.T) {
 			r := newR14Env(t, "Beta")
 			r.choose("Beta")
-			r.now = r.now.Add(tc.delta)
+			r.setNow(r.now().Add(tc.delta))
 			r.dispatch("plain")
 			r14Assert(t, r.repo.count() == tc.want, "S007_TTL_BOUNDARY", tc, r.repo.count())
 		})
@@ -303,7 +309,7 @@ func TestR14S011CandidateOrdering(t *testing.T) {
 	r := newR14Env(t, "Alpha", "Beta")
 	r.choose("Beta")
 	before := r.state()
-	r.now = r.now.Add(30 * time.Minute)
+	r.setNow(r.now().Add(30 * time.Minute))
 	res := r.dispatch("expired")
 	want := "请选择一个 Agent：\n#Beta.zzc\n#Alpha.zzc\n#Opus50TS.zzc"
 	r14Assert(t, strings.HasSuffix(res.Reply, want) && r.repo.count() == 0 && r.state().Generation == before.Generation, "S011_CANDIDATE_ORDER_FORMAT", res.Reply)
@@ -330,12 +336,12 @@ func TestR14S015RestartPreservesExpiry(t *testing.T) {
 	r := newR14Env(t, "Beta")
 	r.choose("Beta")
 	expiry := r.state().ExpiresAt
-	r.now = r.now.Add(30 * time.Minute)
+	r.setNow(r.now().Add(30 * time.Minute))
 	old := r.hub
 	h := New(r.repo, ConsoleAuthDisabled())
 	defer h.Close()
 	h.Identity = r.svc
-	h.NowFunc = func() time.Time { return r.now }
+	h.NowFunc = func() time.Time { return r.now() }
 	old.mu.Lock()
 	for key, clients := range old.sessionClients {
 		h.sessionClients[key] = make(map[string]*sessionClient)
@@ -416,7 +422,7 @@ func TestR14S019CommitFailureVisibleAndBlocked(t *testing.T) {
 	r.repo.failCommit = false
 	r.dispatch("plain")
 	r14Assert(t, r.repo.count() == 1, "S019_UNKNOWN_AUTO_REPLAY")
-	r.now = r.now.Add(11 * time.Minute)
+	r.setNow(r.now().Add(11 * time.Minute))
 	r.dispatch("plain2")
 	r14Assert(t, r.repo.count() == 1, "S019_UNKNOWN_EXPIRED_TO_DEFAULT")
 }
@@ -532,7 +538,7 @@ func TestR14S002IdentityLookupError(t *testing.T) {
 
 func TestR14CleanupRevocationAndBoundedCursor(t *testing.T) {
 	r := newR14Env(t)
-	now := r.now
+	now := r.now()
 	// More than one page of valid keys must not starve a later revoked key.
 	for i := 0; i < store.FeishuStickyCleanupBatch+1; i++ {
 		key := store.FeishuStickyKey{"zzc", fmt.Sprintf("bot-%03d", i)}
@@ -564,18 +570,18 @@ func TestR14CleanupRevocationAndBoundedCursor(t *testing.T) {
 func TestR14PendingMaintenanceJoinsLifetime(t *testing.T) {
 	r := newR14Env(t)
 	key := store.FeishuStickyKey{"zzc", "devplatform"}
-	o, _, err := r.repo.BeginFeishuSticky(r.ctx, key, "orphan", "explicit", r.now)
+	o, _, err := r.repo.BeginFeishuSticky(r.ctx, key, "orphan", "explicit", r.now())
 	if err != nil {
 		t.Fatal(err)
 	}
-	r.now = r.now.Add(11 * time.Minute)
+	r.setNow(r.now().Add(11 * time.Minute))
 	ctx, cancel := context.WithCancel(r.ctx)
 	ticks := make(chan time.Time)
 	done := make(chan struct{})
 	go func() { defer close(done); r.hub.runFeishuStickyMaintenance(ctx, ticks, r.repo) }()
-	ticks <- r.now
+	ticks <- r.now()
 	waitFor(t, time.Second, "R14 pending maintenance", func() bool {
-		v, _, err := r.repo.BeginFeishuSticky(r.ctx, key, o.SourceMessageID, "explicit", r.now)
+		v, _, err := r.repo.BeginFeishuSticky(r.ctx, key, o.SourceMessageID, "explicit", r.now())
 		return err == nil && v.Status == "unknown"
 	})
 	cancel()
@@ -589,7 +595,7 @@ func TestR14PendingMaintenanceJoinsLifetime(t *testing.T) {
 func TestR14EnqueueBeforeCheckpointHasReconciliationEvidence(t *testing.T) {
 	r := newR14Env(t, "Beta")
 	k := store.FeishuStickyKey{"zzc", "devplatform"}
-	op, fresh, err := r.repo.BeginFeishuSticky(r.ctx, k, "crash-window", "explicit", r.now)
+	op, fresh, err := r.repo.BeginFeishuSticky(r.ctx, k, "crash-window", "explicit", r.now())
 	if err != nil || !fresh {
 		t.Fatal(err)
 	}
@@ -605,7 +611,7 @@ func TestR14EnqueueBeforeCheckpointHasReconciliationEvidence(t *testing.T) {
 		t.Fatal(err)
 	}
 	// Simulate process loss before persisting the returned delivery ID.
-	recovered, fresh, err := r.repo.BeginFeishuSticky(r.ctx, k, "crash-window", "explicit", r.now)
+	recovered, fresh, err := r.repo.BeginFeishuSticky(r.ctx, k, "crash-window", "explicit", r.now())
 	if err != nil || fresh || recovered.DeliveryID != "" {
 		t.Fatal(recovered, err)
 	}
@@ -634,7 +640,7 @@ func TestR14S019DirectUnknownNeverBlindlyReplays(t *testing.T) {
 	r.repo.failCommit = false
 	res = r.dispatch("no-prefix")
 	r14Assert(t, res.Reply == stickyUnconfirmed && r.state() == nil, "S019_DIRECT_UNKNOWN_DEFAULTED", res)
-	r.now = r.now.Add(11 * time.Minute)
+	r.setNow(r.now().Add(11 * time.Minute))
 	res = r.dispatch("still-unknown")
 	r14Assert(t, res.Reply == stickyUnconfirmed && r.state() == nil, "S019_DIRECT_UNKNOWN_EXPIRED", res)
 	// Explicit selection is still available, but cannot pretend to reconcile the
@@ -654,19 +660,19 @@ func TestR14LateReconciliationPreservesNewerBinding(t *testing.T) {
 	r.repo.mu.Lock()
 	r.repo.hideEvidence = true
 	r.repo.mu.Unlock()
-	r.now = r.now.Add(11 * time.Minute)
+	r.setNow(r.now().Add(11 * time.Minute))
 	r.choose("Beta")
 	selected := r.state()
 	before := r.repo.count()
 	r.repo.mu.Lock()
 	r.repo.hideEvidence = false
 	r.repo.mu.Unlock()
-	r.now = r.now.Add(time.Minute)
+	r.setNow(r.now().Add(time.Minute))
 	// A pure candidate paste reconciles but does not renew B as a business action.
 	r.dispatch("#Opus50TS.zzc\n#Beta.zzc")
 	after := r.state()
-	op, fresh, err := r.repo.BeginFeishuSticky(r.ctx, store.FeishuStickyKey{"zzc", "devplatform"}, "late-A", "explicit", r.now)
-	r14Assert(t, err == nil && !fresh && op.Status == "resolved" && op.DeliveryID != "" && op.CompletedAt.Equal(r.now), "LATE_RECONCILE_NOT_CLOSED", op, err)
+	op, fresh, err := r.repo.BeginFeishuSticky(r.ctx, store.FeishuStickyKey{"zzc", "devplatform"}, "late-A", "explicit", r.now())
+	r14Assert(t, err == nil && !fresh && op.Status == "resolved" && op.DeliveryID != "" && op.CompletedAt.Equal(r.now()), "LATE_RECONCILE_NOT_CLOSED", op, err)
 	r14Assert(t, after.AgentID == selected.AgentID && after.Generation == selected.Generation && after.SelectedAt.Equal(selected.SelectedAt) && after.ExpiresAt.Equal(selected.ExpiresAt) && r.repo.count() == before, "LATE_RECONCILE_OVERWROTE_BINDING", selected, after)
 }
 
@@ -683,7 +689,7 @@ func (q stickyReplyQueue) Enqueue(ctx context.Context, m model.Message) error {
 func TestR14S008ActualAgentLateReplyDoesNotRenew(t *testing.T) {
 	r := newR14Env(t, "Beta")
 	r.dispatch("#opus50ts original-A")
-	r.now = r.now.Add(time.Minute)
+	r.setNow(r.now().Add(time.Minute))
 	r.choose("Beta")
 	before := r.state()
 	q := make(stickyReplyQueue, 2)
@@ -691,9 +697,59 @@ func TestR14S008ActualAgentLateReplyDoesNotRenew(t *testing.T) {
 	if err := r.repo.UpsertBotChannel(r.ctx, model.BotChannel{ID: "devplatform", Name: "devplatform", CanSend: true, Active: true}); err != nil {
 		t.Fatal(err)
 	}
-	r.now = r.now.Add(time.Minute)
+	r.setNow(r.now().Add(time.Minute))
 	r.sendEnv(r.peers["opus50ts"], model.Envelope{ID: "late-agent-A", From: sessionAddress("opus50ts", AgentKeyID("zzc")), To: feishuAddress("ou_alice", AgentKeyID("zzc"), "devplatform"), Body: "late Agent A reply in local fixture"})
 	waitFor(t, time.Second, "local fake Feishu outbound", func() bool { return len(q) > 0 })
 	after := r.state()
 	r14Assert(t, after.AgentID == before.AgentID && after.Generation == before.Generation && after.SelectedAt.Equal(before.SelectedAt) && after.ExpiresAt.Equal(before.ExpiresAt), "S008_AGENT_REPLY_RENEWED_OR_OVERWROTE", before, after)
+}
+
+func TestR14FixtureClockConcurrentSnapshots(t *testing.T) {
+	r := &r14Env{}
+	a := time.Date(2026, 11, 2, 12, 0, 0, 123, time.UTC)
+	b := time.Date(2026, 11, 1, 4, 5, 6, 987654321, time.FixedZone("R14-test-zone", 3600))
+	r.setNow(a)
+	h := &Hub{NowFunc: r.now}
+	hubClock := h.now
+	for _, want := range []time.Time{b, a, a.Add(30 * time.Minute), a.Add(-time.Nanosecond)} {
+		r.setNow(want)
+		if got := hubClock(); got != want {
+			t.Fatalf("R14_FAKE_CLOCK_ADVANCE_AND_ROLLBACK_VISIBLE got=%v want=%v", got, want)
+		}
+	}
+	r.setNow(a)
+	start := make(chan struct{})
+	bad := make(chan time.Time, 1)
+	var wg sync.WaitGroup
+	wg.Add(3)
+	go func() {
+		defer wg.Done()
+		<-start
+		for i := 0; i < 4096; i++ {
+			r.setNow(b)
+			r.setNow(a)
+		}
+	}()
+	for i := 0; i < 2; i++ {
+		go func() {
+			defer wg.Done()
+			<-start
+			for j := 0; j < 4096; j++ {
+				if got := hubClock(); got != a && got != b {
+					select {
+					case bad <- got:
+					default:
+					}
+					return
+				}
+			}
+		}()
+	}
+	close(start)
+	wg.Wait()
+	select {
+	case got := <-bad:
+		t.Fatalf("R14_FAKE_CLOCK_SNAPSHOT_MUST_BE_WHOLE got=%v", got)
+	default:
+	}
 }

@@ -145,7 +145,7 @@ func TestFeishuReturnFR1CanonicalAndLegacy(t *testing.T) {
 			s, _ := r.hub.FeishuReplies.Scope(msg.BotChannelID)
 			if legacy {
 				mac := feishureply.Signature(r.hub.FeishuReplies.Key, s, msg.SenderOpenID, "zzc", feishureply.Payload{Channel: msg.BotChannelID, ToID: msg.FeishuReply.ParentID, ToType: "reply", Text: "question\x00" + msg.FeishuReply.ContentSHA})
-				_, err := j.Decide(r.ctx, feishureply.Operation{Scope: s, InboundID: msg.FeishuMsgID, PrincipalLC: "zzc", HMAC: mac, CreatedAt: r.now, Decision: "hit", TargetAgentID: r.agID, IntentID: j.mapping.ID})
+				_, err := j.Decide(r.ctx, feishureply.Operation{Scope: s, InboundID: msg.FeishuMsgID, PrincipalLC: "zzc", HMAC: mac, CreatedAt: r.now(), Decision: "hit", TargetAgentID: r.agID, IntentID: j.mapping.ID})
 				if err != nil {
 					t.Fatal(err)
 				}
