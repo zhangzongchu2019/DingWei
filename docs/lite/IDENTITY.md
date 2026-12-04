@@ -2,7 +2,7 @@
 
 本片沿用冻结设计33775b52与核准L02计划，只实现身份/OAuth、唯一持令牌owner、external profile与受限IPC基座。实际验证只用本地假身份提供者；不把模拟成功称为真实飞书验收。
 
-源码入口 `tools/sessionhelper/run-lite.sh`；lite包中同名入口固定external，不走内部安装的配对或共享状态。安装后明确选择准备好的版本路径运行，不在本片改current。`--login` 使用浏览器public DCR/code/S256，`--status` 只读持锁身份的公共状态，`--mcp-config` 输出绝对shim路径和本地socket配置，`--run` 持owner锁运行本地broker。不得在本轮对真实issuer执行登录；默认正式issuer只保留为后续受控集成配置。
+源码入口 `tools/sessionhelper/run-lite.sh`；lite包中同名入口固定external，不走内部安装的配对或共享状态。安装后用`/bin/sh <明确版本>/run-lite.sh`选择准备好的版本路径运行（准备文件权限0644），不在本片改current。`--login` 使用浏览器public DCR/code/S256，`--status` 只读持锁身份的公共状态，`--mcp-config` 输出绝对shim路径和本地socket配置，`--run` 持owner锁运行本地broker。不得在本轮对真实issuer执行登录；默认正式issuer只保留为后续受控集成配置。
 
 只有owner持有bearer：`~/.dingwei-lite/identity/token.json`0600，目录0700；锁在读取或DCR前取得。身份文件固定issuer/resource/scope，不保存refresh token；初始expiry只是OAuth快照，Hub滑动租约的当前事实由服务端认证决定。状态不声称在线、授权已续期或CLI已启动。同UID恶意进程仍能读取本用户文件，此处不声称OS级隔离。
 

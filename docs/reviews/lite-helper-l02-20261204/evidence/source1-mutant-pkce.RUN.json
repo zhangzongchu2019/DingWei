@@ -1,0 +1,23 @@
+{
+  "SOURCE": "28cd9fb34e4ea74db7825f6ea51db14bdc874cd7",
+  "name": "pkce",
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_lite_oauth.LiteOAuthTests.test_public_dcr_pkce_roundtrip_and_callback_once_business"
+  ],
+  "rc": 1,
+  "oracle": "L02_CODE_S256_MUST_COMPLETE",
+  "business_red": true,
+  "edits": [
+    {
+      "file": "tools/sessionhelper/sessionhelper/lite_oauth.py",
+      "before": "hashlib.sha256(self._verifier.encode()).digest()",
+      "after": "hashlib.sha256(b'wrong-verifier').digest()"
+    }
+  ],
+  "start": "2026-12-04T13:28:34.236842+00:00",
+  "end": "2026-12-04T13:28:34.441227+00:00"
+}

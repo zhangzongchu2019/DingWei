@@ -7,3 +7,5 @@ L02-003：owner锁在登录/DCR与令牌读取前取得，0600身份文件安全
 L02-004/005：external分流早于内部enrollment，stdio复用既有shim JSON-RPC骨架，四通讯工具+lite_status；任意直连IPC也白名单校验，内部工具拒绝。owner自用Transport为L04留接口，运行broker默认未装配，不开放原始Wait/ACK绕过持久层。
 
 L02-006：生成CLI环境仅含允许字段和本地socket/profile，移除bearer值及内部/身份配置；argv和MCP配置不带bearer。真实CLI/规则屏障留L04，不以假CLI测试声称真实运行闭环。
+
+冻结SOURCE 47ef8d024718d43951719347dd021f4cb55cf167已完本地假OAuth与隔离门，完整读数和NOT_RUN见docs/reviews/lite-helper-l02-20261204/REPORT.md；不扩大为真实身份或L04收发完成。准备包wrapper显式用/bin/sh调用，不更改L01准备文件0644约定。

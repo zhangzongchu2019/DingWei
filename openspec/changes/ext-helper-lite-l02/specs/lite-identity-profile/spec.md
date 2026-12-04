@@ -26,7 +26,7 @@ lite MUST 在登录或读取令牌前取得单实例锁，仅owner读0600身份�
 
 ### Requirement: L02-004 profile隔离
 
-external SHALL 在内部凭据必填及enrollment前分流，未知profile拒绝；默认internal行为保持。
+external SHALL 在内部凭据必填及enrollment前分流，除无环境读取的公共--version信息入口外，未知profile正常操作拒绝；默认internal行为保持。
 
 #### Scenario: L02-004-S01 无内部凭据
 - **WHEN** external执行状态或MCP初始化而无SH_SECRET

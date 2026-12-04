@@ -1,0 +1,23 @@
+{
+  "SOURCE": "28cd9fb34e4ea74db7825f6ea51db14bdc874cd7",
+  "name": "issuer-binding",
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_lite_oauth.LiteOAuthTests.test_wrong_issuer_business"
+  ],
+  "rc": 1,
+  "oracle": "L02_UNBOUND_CALLBACK_MUST_NOT_ACCEPT",
+  "business_red": true,
+  "edits": [
+    {
+      "file": "tools/sessionhelper/sessionhelper/lite_oauth.py",
+      "before": "if query.get('iss') != [self.config.issuer]:",
+      "after": "if False:"
+    }
+  ],
+  "start": "2026-12-04T13:28:34.039015+00:00",
+  "end": "2026-12-04T13:28:34.230083+00:00"
+}

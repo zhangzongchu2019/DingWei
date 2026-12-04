@@ -1,0 +1,23 @@
+{
+  "SOURCE": "28cd9fb34e4ea74db7825f6ea51db14bdc874cd7",
+  "name": "identity-mode",
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_lite_identity.LiteIdentityTests.test_identity_mode_business"
+  ],
+  "rc": 1,
+  "oracle": "L02_IDENTITY_MUST_BE_PRIVATE",
+  "business_red": true,
+  "edits": [
+    {
+      "file": "tools/sessionhelper/sessionhelper/lite_identity.py",
+      "before": "create_file(temp, canonical(identity), 0o600)",
+      "after": "create_file(temp, canonical(identity), 0o644)"
+    }
+  ],
+  "start": "2026-12-04T13:28:34.447768+00:00",
+  "end": "2026-12-04T13:28:34.574793+00:00"
+}

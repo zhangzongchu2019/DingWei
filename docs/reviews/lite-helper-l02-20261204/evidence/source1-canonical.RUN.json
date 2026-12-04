@@ -1,0 +1,12 @@
+{
+  "SOURCE": "28cd9fb34e4ea74db7825f6ea51db14bdc874cd7",
+  "tree": "b8810ffab9b63d92df026ff2dfb13cbee26402fb",
+  "cmd": [
+    "bash",
+    "scripts/run-build-tests.sh"
+  ],
+  "rc": 1,
+  "start": "2026-12-04T13:27:38.480008+00:00",
+  "end": "2026-12-04T13:36:22.773714+00:00",
+  "status_after": ""
+}

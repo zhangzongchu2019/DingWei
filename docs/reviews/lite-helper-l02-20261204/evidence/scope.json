@@ -1,0 +1,28 @@
+{
+  "source": "47ef8d024718d43951719347dd021f4cb55cf167",
+  "source_parent": "9cac76835a5430a2ac5e752487389c2114082776",
+  "no_real_identity_provider": true,
+  "new_real_credentials": false,
+  "system_packages_installed": false,
+  "sql_or_go_changed": false,
+  "runtime_communication_handler": "None: component_not_ready until L04 persistence/rules",
+  "NOT_RUN": [
+    "real Feishu/OAuth or public provider",
+    "real CLI startup, durable receive/ACK and rules barrier (L04)",
+    "session table SQL/PG migration (L03)",
+    "full browser runner (L08)",
+    "PG full packages: no server/schema change",
+    "Mac native and Windows (Windows unsupported)",
+    "L07 activation/update/health rollback",
+    "new dependency install or deployment"
+  ],
+  "first_focused": "43 rc1: external main return ignored, final fix propagates SystemExit only external (original __main__ stays)",
+  "browser_suite_registration": [
+    "lite_oauth_loopback_chromium",
+    "lite_oauth_loopback_webkit"
+  ],
+  "helper_inventory": 114,
+  "source_package_launch": "/bin/sh run-lite.sh because prepared payload mode0644",
+  "recorded_at": "2026-12-04T13:30:21.626932+00:00",
+  "first_canonical": "28cd9fb3 rc1, each1540 with4 failures: profile-enrollment and env single-entry; original tests unchanged, full rerun"
+}

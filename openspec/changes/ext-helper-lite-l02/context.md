@@ -11,3 +11,5 @@ L02持令牌owner本地broker可装配处理器；当前程序四通讯入口返
 源码入口__main__现传播main返回码，避免明确拒绝仍被shell当成功；无内部业务流程变更。lite打包加入run-lite.sh，默认internal包仍不要求/输出该入口，L01最小夹具同步提供该文件。库存111→114，两槽浏览器显式登记，未新加override env。
 
 首个SOURCE28cd9fb3完整门rc1（各1540，4红）：原有version/hook/本地配置不读enrollment合同与新增profile混用、身份模块绕过环境单入口。修正version始终最先无环境，config.execution_profile专取非凭据SH_PROFILE，与enrollment读取分离；身份子环境经既有env_snapshot。原__main__保持，退出码只在external分流用SystemExit传播。未知profile正常操作拒绝，--version为无环境公共信息。原门原样保留并重跑全部。
+
+冻结SOURCE 47ef8d024718d43951719347dd021f4cb55cf167已完本地假OAuth与隔离门，完整读数和NOT_RUN见docs/reviews/lite-helper-l02-20261204/REPORT.md；不扩大为真实身份或L04收发完成。准备包wrapper显式用/bin/sh调用，不更改L01准备文件0644约定。
