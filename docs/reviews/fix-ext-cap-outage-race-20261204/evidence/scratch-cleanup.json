@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-04T20:03:19.690122+00:00",
+  "verified_published_checkpoint": "c0b35d986b052e10110e77211130eb466c033d2f",
+  "deleted": [
+    {
+      "path": "/data/ai-dev-data/c56-ext-race-scratch",
+      "apparent_bytes": 3017323909
+    },
+    {
+      "path": "/tmp/c56exr",
+      "apparent_bytes": 0
+    }
+  ],
+  "all_absent": true,
+  "process_cwd_argv_occupants": [],
+  "scoped_W_S_T_before_bytes": 4202393959,
+  "scoped_W_after_bytes": 1185070050,
+  "df_before": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1032375750656 279493906432  79% /\noverlay        1373754650624 1032375750656 279493906432  79% /\n/dev/vda3       474918653952  228100550656 227396665344  51% /data/ai-dev-data\n",
+  "df_after": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1032375746560 279493910528  79% /\noverlay        1373754650624 1032375746560 279493910528  79% /\n/dev/vda3       474918653952  225033453568 230463762432  50% /data/ai-dev-data\n",
+  "preserved": "worktrees, frozen pieces, evidence, shared caches, venv/toolchains, other seats"
+}

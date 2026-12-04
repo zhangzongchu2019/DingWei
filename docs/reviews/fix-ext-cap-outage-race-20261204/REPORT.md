@@ -45,3 +45,14 @@ L03原完整race aggregate1还包含原OBSERVATIONS.md逐项列出的其它失�
 普通uid1001，沿用既有Go1.22.2/锁定Python/临时PG，不继承SH/DINGWEI运行实例配置。HOME/GOCACHE仅本件/data scratch，TMPDIR为真实短/tmp/c56exr，数据库/WS只在隔离测试和回环地址；env.json私有不入Git。各大门前df -B1原文随件，均高于100GB。VERIFY.py核全部无损日志双SHA、Git父关系/唯一测试文件、原业务段、三轮次数、具名撤修与原双边Git对象；所有原红保留。
 
 推送并ls-remote核对后，仅清本件S/T并追加删除清单、前后占用与df；工作树/在办/冻结/证据/共享缓存/工具链及他席件保留。不自动合并本修复到lite或main，不开启L04。
+
+## 推送后收口
+
+检查点c0b35d986b052e10110e77211130eb466c033d2f已push并ls-remote一致后，仅删除本件S/T合计3017323909字节。无进程cwd/argv占用、无遗留Git检出；本片W+S+T表观占用4202393959→1185070050字节，非全席总量。所有证据/在办与冻结件/共享缓存/工具链/他席件保留。
+
+```text
+Filesystem         1B-blocks          Used    Available Use% Mounted on
+overlay        1373754650624 1032375746560 279493910528  79% /
+overlay        1373754650624 1032375746560 279493910528  79% /
+/dev/vda3       474918653952  225033453568 230463762432  50% /data/ai-dev-data
+```

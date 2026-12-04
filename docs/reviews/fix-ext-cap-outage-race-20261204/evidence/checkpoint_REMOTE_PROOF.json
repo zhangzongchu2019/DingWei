@@ -1,0 +1,14 @@
+{
+  "SOURCE": "8c6133067d7070e64cae02eaf555a2fcba1d664b",
+  "branch": "coder56solzzc/fix-ext-cap-outage-race-20261204",
+  "tip": "c0b35d986b052e10110e77211130eb466c033d2f",
+  "tree": "737daa9c97f8917d5a7e1e1dd16b11faed4df8d9",
+  "push_rc": 0,
+  "ls_remote_rc": 0,
+  "ls_remote": "c0b35d986b052e10110e77211130eb466c033d2f\trefs/heads/coder56solzzc/fix-ext-cap-outage-race-20261204\n",
+  "verified_at": "2026-12-04T20:02:37.194286+00:00",
+  "status": "",
+  "post_source_files": 52,
+  "df": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1032375738368 279493918720  79% /\noverlay        1373754650624 1032375738368 279493918720  79% /\n/dev/vda3       474918653952  228100354048 227396861952  51% /data/ai-dev-data\n",
+  "thread": "01a23f5b-5b74-7b23-ab16-03e8c4c6eefe"
+}
