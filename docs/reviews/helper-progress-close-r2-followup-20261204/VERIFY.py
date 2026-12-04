@@ -22,8 +22,13 @@ for p in ['internal/m8/console_pwa.go','internal/m8/console_pwa_test.go']:
  assert git('rev-parse',SOURCE+':'+p)==git('rev-parse',UPSTREAM+':'+p),p
 for p in ['view-service/console-safari-ux-regression.js','view-service/console-pwa-layout-regression.js']:
  assert git('rev-parse',OLD+':'+p)==git('rev-parse',MAIN+':'+p),p
-for p in git('diff','--name-only',SOURCE).decode().splitlines()+git('ls-files','--others','--exclude-standard').decode().splitlines():
+# Historical R2 publication boundary; later R3/main code is a separate SOURCE.
+checkpoint='807c3e795f8a960a653f5f6a90ebcade78e8ae62'
+subprocess.run(['git','merge-base','--is-ancestor',checkpoint,'HEAD'],cwd=R,check=True)
+for p in git('diff','--name-only',SOURCE,checkpoint).decode().splitlines():
  assert p.startswith(('docs/','openspec/')),p
+for item in manifest:
+ p=D/item['path'];assert git('show','HEAD:'+str(p.relative_to(R)))==p.read_bytes(),p
 oldreceipt=read('old5c-full.receipt').decode();oldrc={n:int(rc)for n,rc in re.findall(r'^suite\.(.*?)\.rc=(-?\d+)$',oldreceipt,re.M)}
 assert len(oldrc)==96 and oldrc['console_safari_ux_chromium']==1 and oldrc['console_safari_ux_webkit']==1 and oldrc['console_pwa_layout']==2
 assert oldrc['console_pwa_webkit']==oldrc['console_pwa_real_webkit']==0
