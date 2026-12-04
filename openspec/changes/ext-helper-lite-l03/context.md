@@ -11,3 +11,5 @@
 组长随后明确确认0126归lite L03，文件0126_extconsole_session.sql；远端全分支核无占用，下一号0127。资源门解除，可以写SQL。交件附DDL原文、仅新表无旧表改动、TTL/撤销语义、账本更新及PG strict完整包。
 
 SOURCE 6a28dbda97cf34c3a2333f0e03be37775c4452d9已追加合并r71结项main c3423c47，完整门与原始红项见docs/reviews/lite-helper-l03-20261204/REPORT.md。0126明确确认且只增新表。执行环境为本席隔离scratch及既有PG18.3/OpenSpec1.16.0/锁定Python/Playwright，不安装依赖；未做真实飞书/旧Hub HTTP服务启动/后续片或部署。
+
+2026-12-04 O-EXT-CAP-OUTAGE-FIXTURE-RACE：原两边日志仍位于本change报告evidence/race-existing-fixture-*.log.gz固定8afe；命名与独立修复分支/证据坐标见docs/reviews/lite-helper-l03-20261204/OUTAGE-FIXTURE-RACE-RULING.md。产品SOURCE、DDL、测试与原native门均不变。

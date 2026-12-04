@@ -116,3 +116,7 @@ overlay        1373754650624 1030793498624 281076158464  79% /
 ## Git传输原文与最终文档核验
 
 首证据检查点 `eee33ce23dec9ad44098401eee16333a6e09158e`：前两次push等待200s/240s超时，native最终状态未知，两次ls-remote仍SOURCE6a；第三次native rc128（SSH服务器未响应）亦原文保留；第四次同提交push rc0、ls-remote精确一致，才执行本件清理。没有重建或改写提交，没有缩减原文。各次reconcile、progress日志与成功parent proof随证据；最终交件tip的自指proof保留本地并在交件消息报坐标。SOURCE-only proof也是历史固定父锚，不冒称远端现在仍指SOURCE。占用口径为本件W+S+T+B逐目录du -sb表观字节；df为各时刻原文，不把全宿主变化归因于本席。清理后在自动清除的私有临时HOME复跑文档strict rc0，未安装依赖、未写共享缓存。完整race仍rc1，所有逐项限制和NOT_RUN不变，不报PASS。
+
+## O-EXT-CAP-OUTAGE-FIXTURE-RACE 组长裁定补记
+
+本项已按组长定为基线夹具，L03内不修、原红保留。两边固定commit/path/blob/解压原文SHA与独立小单坐标见 [裁定与原文](OUTAGE-FIXTURE-RACE-RULING.md)。其它原失败及归属未定逐项保持，原完整race aggregate1不改写；整门余项口径已3ea0047e2eb9核对，待明确后追加。本次只文档，不改变SOURCE6a28dbda或0126。

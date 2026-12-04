@@ -2903,5 +2903,19 @@
     "stored_sha256": "b5ecf7bc6d2aeb5732edc460328e3e68c2764d013ce951dac67b48d68af1d9af",
     "raw_bytes": 389,
     "stored_bytes": 389
+  },
+  {
+    "file": "outage-ruling-docs-strict.log.gz",
+    "stored_bytes": 1040,
+    "stored_sha256": "84b9d47f4765c65b3a9896985ff75752e60e114cf5bec1e2da228de6fdcba577",
+    "raw_bytes": 2979,
+    "raw_sha256": "976ef6f2aac5759bc1343fb0cf528078e6462c3af364fae2d8ff1953d5834d08"
+  },
+  {
+    "file": "outage-ruling-docs-strict.RUN.json",
+    "stored_bytes": 386,
+    "stored_sha256": "22789187fcb2b0428817d127e1da27774d1f64448385f761d81f3fda2d7cf450",
+    "raw_bytes": 386,
+    "raw_sha256": "22789187fcb2b0428817d127e1da27774d1f64448385f761d81f3fda2d7cf450"
   }
 ]
