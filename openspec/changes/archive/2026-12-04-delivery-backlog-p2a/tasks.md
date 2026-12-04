@@ -1,12 +1,12 @@
 # Tasks
 
-- [x] T-01 回执、固定设计与裁定、读取基线既有收件进度/状态/心跳机制。
-- [x] T-02 helper 本席聚合快照、ACK/心跳附挂、忙态与异常隔离及旧Hub兼容。
-- [x] T-03 Hub 权威排队与身份/连接代际/顺序/新鲜度合并，复用受权状态及指标接口。
-- [x] T-04 send.py与Console呈现统一字段、可配置30分钟/4小时等级，不改变outcome/rc。
-- [x] T-05 真测试、关键业务撤修、旧helper/旧send.py兼容实跑。
-- [x] T-06 干净SOURCE完整构建、m8/cmd PG strict、相关双引擎浏览器及OpenSpec strict，逐条SKIP。
-- [x] T-07 报告/原始日志/SHA/远端坐标交件；独立复核与发布由组长另派。
+- [x] T-01 回执、固定设计与裁定、读取基线既有收件进度/状态/心跳机制。 【r71结项证据：docs/reviews/delivery-backlog-p2a-20261203/REPORT.md @ 6c0c5369280df991a452e2a5c6b265cda118b8b1；集成独立复核PASS docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6。】
+- [x] T-02 helper 本席聚合快照、ACK/心跳附挂、忙态与异常隔离及旧Hub兼容。 【r71结项证据：docs/reviews/delivery-backlog-p2a-20261203/REPORT.md @ 6c0c5369280df991a452e2a5c6b265cda118b8b1；集成独立复核PASS docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6。】
+- [x] T-03 Hub 权威排队与身份/连接代际/顺序/新鲜度合并，复用受权状态及指标接口。 【r71结项证据：docs/reviews/delivery-backlog-p2a-20261203/REPORT.md @ 6c0c5369280df991a452e2a5c6b265cda118b8b1；集成独立复核PASS docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6。】
+- [x] T-04 send.py与Console呈现统一字段、可配置30分钟/4小时等级，不改变outcome/rc。 【r71结项证据：docs/reviews/delivery-backlog-p2a-20261203/REPORT.md @ 6c0c5369280df991a452e2a5c6b265cda118b8b1；集成独立复核PASS docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6。】
+- [x] T-05 真测试、关键业务撤修、旧helper/旧send.py兼容实跑。 【r71结项证据：docs/reviews/delivery-backlog-p2a-20261203/REPORT.md @ 6c0c5369280df991a452e2a5c6b265cda118b8b1；集成独立复核PASS docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6。】
+- [x] T-06 干净SOURCE完整构建、m8/cmd PG strict、相关双引擎浏览器及OpenSpec strict，逐条SKIP。 【r71结项证据：docs/reviews/delivery-backlog-p2a-20261203/REPORT.md @ 6c0c5369280df991a452e2a5c6b265cda118b8b1；集成独立复核PASS docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6。】
+- [x] T-07 报告/原始日志/SHA/远端坐标交件；独立复核与发布由组长另派。 【r71结项证据：docs/reviews/delivery-backlog-p2a-20261203/REPORT.md @ 6c0c5369280df991a452e2a5c6b265cda118b8b1；集成独立复核PASS docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6。】
 
 ## 交接记录
 
@@ -29,3 +29,7 @@
 2026-12-03 coder56solzzc，实施SOURCE 16aeae10d828e9f37fef9d832231f3cedd3311b8；T05/T06/T07证据可git cat-file读取6c0c5369280df991a452e2a5c6b265cda118b8b1:docs/reviews/delivery-backlog-p2a-20261203/REPORT.md、evidence/DELIVERY-SUMMARY.json与SKIPS.md。完整门与双profile、PG三包、strict、两引擎和11类撤修均有原文；独立复核/发布由组长另派，不标记其通过。交件main仍0a67d284（祖先），无新main可合。
 
 交件证据不可变坐标：6c0c5369280df991a452e2a5c6b265cda118b8b1:docs/reviews/delivery-backlog-p2a-20261203/evidence/DELIVERY-SUMMARY.json（完整门与撤修）及6c0c5369280df991a452e2a5c6b265cda118b8b1:docs/reviews/delivery-backlog-p2a-20261203/SKIPS.md；输入代码/常驻断言坐标16aeae10d828e9f37fef9d832231f3cedd3311b8。作者新远端检出校验1126/1126，OpenSpec88/0；独立复核尚未进行。
+
+## r71 结项清账交接（2026-12-04）
+
+k31t2075.zzc；发布候选 29657998e3a69abebd4da691dea9455948b5aa39，上一结项 1e94a7837bb75c6a86e7e8acbd201268aea80474。完成：逐条核对全部任务，补齐可 git cat-file 读取的报告坐标；r71 集成独立复核 PASS，生产于 2026-12-03T23:54:49Z SWITCH_PASS，本变更任务全勾。阻塞：无。下一步：本变更按方案甲归档；main 快进、镜像与 rulings 由组长执行，不在本席授权内。
