@@ -1,0 +1,9 @@
+AssertionError [ERR_ASSERTION]: P3_ADMIN_FAILURE_MUST_NOT_REPORT_SUCCESS
+    at /home/is3/work/dingwei-r53-review/view-service/repo-tree-admin-regression.js:70:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

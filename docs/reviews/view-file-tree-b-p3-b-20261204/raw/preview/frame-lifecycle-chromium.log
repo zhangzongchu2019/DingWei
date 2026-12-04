@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: PWA_SAFE_PREVIEW_FRAME_REMOVED_ON_CLOSE
+
+1 !== 0
+
+    at /home/is3/work/dingwei-r53-review/view-service/repo-tree-preview-regression.js:67:50 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

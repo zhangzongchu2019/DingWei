@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: late response mutated closed instance
+
+true !== false
+
+    at /home/is3/work/dingwei-r53-review/view-service/repo-tree-preview-regression.js:73:546 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

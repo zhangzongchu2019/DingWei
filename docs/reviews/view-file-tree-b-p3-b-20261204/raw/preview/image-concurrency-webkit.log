@@ -1,0 +1,9 @@
+AssertionError [ERR_ASSERTION]: P2_PAGE_REAL_FETCH_CONCURRENCY_LE_2 actual=3
+    at /home/is3/work/dingwei-r53-review/view-service/repo-tree-preview-regression.js:71:33 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

@@ -1,0 +1,15 @@
+AssertionError [ERR_ASSERTION]: script element entered preview
+
+1 !== 0
+
+    at /home/is3/work/dingwei-r53-review/view-service/repo-tree-preview-regression.js:63:108
+    at runNextTicks (node:internal/process/task_queues:64:5)
+    at process.processImmediate (node:internal/timers:452:9)
+    at process.callbackTrampoline (node:internal/async_hooks:130:17) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

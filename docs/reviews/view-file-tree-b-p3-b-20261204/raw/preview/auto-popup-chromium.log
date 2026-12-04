@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: P3_AUTO_POPUP_COUNT
+
+2 !== 0
+
+    at /home/is3/work/dingwei-r53-review/view-service/repo-tree-preview-regression.js:63:1332 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 2,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

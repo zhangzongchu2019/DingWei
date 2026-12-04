@@ -28,3 +28,5 @@
 2026-12-04 k31t2075.zzc；commit=P3-a首个文档提交（确切tip由推送坐标锚定）。完成：按组长对计划request_id `k31t2075-view-file-tree-b-p3-plan-20261204-01` 的甲裁定，修订R5 13.1/14.1实施口径与RTR-S010；iframe继续零脚本，snippet入口移父页，列明错误source/同源伪造/旧实例及确认竞态负例。阻塞：无新增设计阻塞；外部lite仍BLOCKED/NOT_RUN，最终build须rc0。下一步：按父页可信DOM实现P3-a复制冻结事务和双引擎撤修刀。
 
 2026-12-04 k31t2075.zzc；commit=57d739bd90c16a10503fc43dc3c3b2fed70467b7。完成：P3-a父页snippet闭集入口、不可变四元组/原文快照、写前SHA-256、待确认忽略、权限失败手动选文与实例清理；copy双引擎正常格绿，7刀×2均红在具名业务断言，preview/panel双引擎与CLI G1～G13绿；设计81301718为P3-a首提交。阻塞：P3-c完整build/PG/全runner/flood未跑，不宣称总门；外部lite BLOCKED/NOT_RUN。下一步：交P3-a独立复核，并开展P3-b弹窗与管理页。
+
+2026-12-04 k31t2075.zzc；commit=91a8787094b704d331ee16678a893998458a0651。完成：P3-b预览链接仅HTTP(S)/mailto、target/_blank与noreferrer/noopener、自动弹出0和真实点击1；新增平台管理员双门管理页、精确对象确认、principal generation=0、group generation显式填写、安全DOM与失败如实。preview/admin/copy/panel/CLI双引擎绿，preview 14刀×2和admin 5刀×2均业务红，md parity 103/103，OpenSpec 88/0；main远端仍1d5941bc且已为祖先。阻塞：P3-c完整build/PG strict/全runner/真实PWA/flood未跑，不宣称总门；外部lite BLOCKED/NOT_RUN。下一步：交P3-b检查点复核，随后汇总总门。

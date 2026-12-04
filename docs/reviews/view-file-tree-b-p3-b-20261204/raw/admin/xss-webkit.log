@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: P3_ADMIN_TEXT_MUST_NOT_BE_HTML
+
+1 !== 0
+
+    at /home/is3/work/dingwei-r53-review/view-service/repo-tree-admin-regression.js:44:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

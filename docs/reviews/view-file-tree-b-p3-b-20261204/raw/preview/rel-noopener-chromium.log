@@ -1,0 +1,15 @@
+AssertionError [ERR_ASSERTION]: P3_LINK_REL_NOOPENER_NREFERRER
++ actual - expected
+
++ 'noreferrer'
+- 'noreferrer noopener'
+             ^
+
+    at /home/is3/work/dingwei-r53-review/view-service/repo-tree-preview-regression.js:63:388 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'noreferrer',
+  expected: 'noreferrer noopener',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
