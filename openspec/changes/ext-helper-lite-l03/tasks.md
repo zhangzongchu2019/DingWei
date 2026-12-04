@@ -30,3 +30,5 @@ SOURCEbaa4ec3f完整canonical0；完整PG rc1，除长TMPDIR helper路径108>107
 2026-12-04 coder56solzzc，SOURCE6a28dbda：证据检查点eee33ce23dec9ad44098401eee16333a6e09158e已push/ls-remote一致，按证据核销本片scratch/真实tmp/baseline，W保留；全部原红保留，后续独立复核只追加修复。真实资源与L04～L08 NOT_RUN未变。
 
 2026-12-04 coder56solzzc；SOURCE6a28dbda不变。完成：按组长裁定单列O-EXT-CAP-OUTAGE-FIXTURE-RACE并给出8afe固定两边原文；独立fixture小单另分支8c613306/证据1a57e593，不在L03修。阻塞：其余race原红/自更新未定保留，整门余项口径3ea0047e2eb9待明确。下一步：等待独立复核和组长裁定，不自动开启L04；本次仅docs追加。
+
+2026-12-04 coder56solzzc，SOURCE6a28dbda不变：收到最新口径，原aggregate1保留，61具名×3=183必过已满足；23原红按a/b/c补docs/reviews/lite-helper-l03-race-ruling-20261204，b/c由qwen核路径后判，不自行豁免。原3ea0047e2eb9问题获本封答复。独立Sfix与P3c已交，按序开仅测试R14小单，L04另等P2f。

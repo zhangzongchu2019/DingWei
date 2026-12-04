@@ -1,0 +1,194 @@
+[
+  {
+    "path": "internal/m8/console_auth.go",
+    "main_blob": "6f4cdacc3fce8e6867aa3b67ca5da2af1c3bd4f1",
+    "L03_blob": "6f4cdacc3fce8e6867aa3b67ca5da2af1c3bd4f1",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/console_auth_test.go",
+    "main_blob": "9ba6f9500ca6dc29e68002214dd206957ef1de03",
+    "L03_blob": "9ba6f9500ca6dc29e68002214dd206957ef1de03",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/console_helper_updates.go",
+    "main_blob": "4d4d20356ab88d9e67eae7fdd1a31aaaa05df382",
+    "L03_blob": "4d4d20356ab88d9e67eae7fdd1a31aaaa05df382",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/console_helper_updates.js",
+    "main_blob": "84f006265dfe6400dcd162d56c43cd37b85c924d",
+    "L03_blob": "84f006265dfe6400dcd162d56c43cd37b85c924d",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/console_helper_updates_asset.go",
+    "main_blob": "b90cfc47c1918055823a0575f0293cc03a2dabee",
+    "L03_blob": "b90cfc47c1918055823a0575f0293cc03a2dabee",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/console_helper_updates_test.go",
+    "main_blob": "8015d2a01379a17fdd488ff8990ff37961e82269",
+    "L03_blob": "8015d2a01379a17fdd488ff8990ff37961e82269",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/delivery_ack_v2.go",
+    "main_blob": "5af2ac88ecf85de1e9bae73be5df3b11be83efc2",
+    "L03_blob": "5af2ac88ecf85de1e9bae73be5df3b11be83efc2",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/delivery_ack_v2_test.go",
+    "main_blob": "26035dec38368a241adf1cd5fffd73ce197876a0",
+    "L03_blob": "26035dec38368a241adf1cd5fffd73ce197876a0",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/external_console_auth.go",
+    "main_blob": null,
+    "L03_blob": "eb5244d85799deac46020cccb4060274c71b2b8d",
+    "equal": false
+  },
+  {
+    "path": "internal/m8/external_console_auth_test.go",
+    "main_blob": null,
+    "L03_blob": "2ee960e3cca6932413ea76e5e475cdb06e2776dd",
+    "equal": false
+  },
+  {
+    "path": "internal/m8/external_send_test.go",
+    "main_blob": "e43dd0b585ace4c1c19505d4681874741e5087d6",
+    "L03_blob": "e43dd0b585ace4c1c19505d4681874741e5087d6",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/feishu_sticky.go",
+    "main_blob": "b5a3b42facfd7c612e1a59f455ac5c6928d62c0d",
+    "L03_blob": "b5a3b42facfd7c612e1a59f455ac5c6928d62c0d",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/feishu_sticky_lane_test.go",
+    "main_blob": "8af219157a9af2ffa578eb7a4bb58b03cff4746f",
+    "L03_blob": "8af219157a9af2ffa578eb7a4bb58b03cff4746f",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/feishu_sticky_modes_test.go",
+    "main_blob": "ae064232cd0f544351d9047382594438db7df8aa",
+    "L03_blob": "ae064232cd0f544351d9047382594438db7df8aa",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/feishu_sticky_test.go",
+    "main_blob": "3fc5283a6bc46f2a26fb1f82fb870637d63cae7e",
+    "L03_blob": "3fc5283a6bc46f2a26fb1f82fb870637d63cae7e",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/feishu_sticky_unit_test.go",
+    "main_blob": "7f3600521f52d0bec7787ffe6e7a4b3fc52b0239",
+    "L03_blob": "7f3600521f52d0bec7787ffe6e7a4b3fc52b0239",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/health_auth.go",
+    "main_blob": "d8df53981eae5067a3659426cfadd452bf14f2bc",
+    "L03_blob": "d8df53981eae5067a3659426cfadd452bf14f2bc",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/health_auth_test.go",
+    "main_blob": "8f931b05f4fe8560a8260fee4262b138bea45160",
+    "L03_blob": "8f931b05f4fe8560a8260fee4262b138bea45160",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/helper_update.go",
+    "main_blob": "6ab8d53c14b6cdac72dd65e525e8d3f791be3ed5",
+    "L03_blob": "6ab8d53c14b6cdac72dd65e525e8d3f791be3ed5",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/helper_update_e2e_test.go",
+    "main_blob": "70792ff4c6beae4b8635f8a9a538c9d224e6f314",
+    "L03_blob": "70792ff4c6beae4b8635f8a9a538c9d224e6f314",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/helper_update_offer_race_test.go",
+    "main_blob": "85e44de21fa3d474795ba55e8105e81e3bb46818",
+    "L03_blob": "85e44de21fa3d474795ba55e8105e81e3bb46818",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/helper_update_reason_text_test.go",
+    "main_blob": "0a7ea37a123e0635b0e059450143e53678d7b63a",
+    "L03_blob": "0a7ea37a123e0635b0e059450143e53678d7b63a",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/helper_update_test.go",
+    "main_blob": "58752c4a018aede92e8b94f1c44a8653ed53fe59",
+    "L03_blob": "58752c4a018aede92e8b94f1c44a8653ed53fe59",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/receiver_backlog.go",
+    "main_blob": "57b675ff540f841e3526666b96ad7ca030a6ed4d",
+    "L03_blob": "57b675ff540f841e3526666b96ad7ca030a6ed4d",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/receiver_backlog_test.go",
+    "main_blob": "46a4fbe9c78050b7e1f651b7851e9b3543e17b0e",
+    "L03_blob": "46a4fbe9c78050b7e1f651b7851e9b3543e17b0e",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/session_diag.go",
+    "main_blob": "01e30c54ad4cd0ad88b0f7477740d91301a72c98",
+    "L03_blob": "01e30c54ad4cd0ad88b0f7477740d91301a72c98",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/session_diag_linux_test.go",
+    "main_blob": "8e53ecf53fa2860c117dfec52d6786f48c32b1dd",
+    "L03_blob": "8e53ecf53fa2860c117dfec52d6786f48c32b1dd",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/session_diag_test.go",
+    "main_blob": "15a1262b66fa421129d582e6bd7996b7f2c294ea",
+    "L03_blob": "15a1262b66fa421129d582e6bd7996b7f2c294ea",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/testdata/helper_update_e2e_setup.py",
+    "main_blob": "817e478282ea90427023f8b99ca63f9e2c94d711",
+    "L03_blob": "817e478282ea90427023f8b99ca63f9e2c94d711",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/view_retry_v2.go",
+    "main_blob": "d5ccdb449b3cbe647dc46c762fd6812c209782de",
+    "L03_blob": "d5ccdb449b3cbe647dc46c762fd6812c209782de",
+    "equal": true
+  },
+  {
+    "path": "internal/m8/view_retry_v2_test.go",
+    "main_blob": "c410c5e5920b3934932c1c0bace9111e54a687ed",
+    "L03_blob": "c410c5e5920b3934932c1c0bace9111e54a687ed",
+    "equal": true
+  },
+  {
+    "path": "tools/sessionhelper/sessionhelper/self_update.py",
+    "main_blob": "e2e5b532e4e1b12420beb0fc634da01849f00381",
+    "L03_blob": "e2e5b532e4e1b12420beb0fc634da01849f00381",
+    "equal": true
+  }
+]
