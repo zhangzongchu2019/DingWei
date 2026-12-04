@@ -2805,5 +2805,103 @@
     "stored_sha256": "2b8a3e6416323fd690b278fb09c999e8f55a5827d867e749b82606be07166bc3",
     "raw_bytes": 347,
     "stored_bytes": 347
+  },
+  {
+    "file": "scratch-cleanup.json",
+    "raw_sha256": "ce16c38be75f5c2fd97b48803d7e4aafd95c5e860613bc7e15e1a1bfcb25f71f",
+    "stored_sha256": "ce16c38be75f5c2fd97b48803d7e4aafd95c5e860613bc7e15e1a1bfcb25f71f",
+    "raw_bytes": 1954,
+    "stored_bytes": 1954
+  },
+  {
+    "file": "source-only_REMOTE_PROOF.json",
+    "raw_sha256": "e0bfd99e84a5041f57dfbea983f575a65d9d02d90ed5c1a594d559260ee24d7a",
+    "stored_sha256": "e0bfd99e84a5041f57dfbea983f575a65d9d02d90ed5c1a594d559260ee24d7a",
+    "raw_bytes": 535,
+    "stored_bytes": 535
+  },
+  {
+    "file": "checkpoint_REMOTE_PROOF.json",
+    "raw_sha256": "2df0254fd4af78d4ad5d013db0155c35f4a9eb096e29a86ad9f4bace19ec8b10",
+    "stored_sha256": "2df0254fd4af78d4ad5d013db0155c35f4a9eb096e29a86ad9f4bace19ec8b10",
+    "raw_bytes": 847,
+    "stored_bytes": 847
+  },
+  {
+    "file": "checkpoint-push-timeouts.json",
+    "raw_sha256": "fb63c2ae3741c577a2d990b8a5a355541b69657216d24fc29bfd51ed1caa22f7",
+    "stored_sha256": "fb63c2ae3741c577a2d990b8a5a355541b69657216d24fc29bfd51ed1caa22f7",
+    "raw_bytes": 420,
+    "stored_bytes": 420
+  },
+  {
+    "file": "checkpoint-reconcile.json",
+    "raw_sha256": "d16f0e3a12931f8948b9a279cc066719df2e4821403c5d2f3e446bfb75235093",
+    "stored_sha256": "d16f0e3a12931f8948b9a279cc066719df2e4821403c5d2f3e446bfb75235093",
+    "raw_bytes": 555,
+    "stored_bytes": 555
+  },
+  {
+    "file": "checkpoint-reconcile-second.json",
+    "raw_sha256": "ae45ed05be88add78afb3e28547b9bf51737c5a5a48c1571e05329e545fbd460",
+    "stored_sha256": "ae45ed05be88add78afb3e28547b9bf51737c5a5a48c1571e05329e545fbd460",
+    "raw_bytes": 305,
+    "stored_bytes": 305
+  },
+  {
+    "file": "checkpoint-reconcile-third.json",
+    "raw_sha256": "f31723b422fbcb38e7494e16546e301651217dc4afc22076c968e5d2d272b7ef",
+    "stored_sha256": "f31723b422fbcb38e7494e16546e301651217dc4afc22076c968e5d2d272b7ef",
+    "raw_bytes": 269,
+    "stored_bytes": 269
+  },
+  {
+    "file": "checkpoint-retry-push.log.gz",
+    "raw_sha256": "359be376f00320a4382bad7677c50505a3523a393c7505cef4feadbe144edd9d",
+    "stored_sha256": "363394715900647cdfe7ccfc8603245a48cd0fdd8afc887890877e9b3b057b9b",
+    "raw_bytes": 11890,
+    "stored_bytes": 1645
+  },
+  {
+    "file": "checkpoint-third-push.log.gz",
+    "raw_sha256": "4dc2afcc191079f478c972f7ba1cbf1ab9542634fad5ba28955d49270c00616c",
+    "stored_sha256": "16df562c960319a71926ed5f2f7afaa3f5d592ca89c047ac94d035a345aa1a5d",
+    "raw_bytes": 9466,
+    "stored_bytes": 1491
+  },
+  {
+    "file": "checkpoint-third-push.RUN.json",
+    "raw_sha256": "941ebabb0415a2a39ad8761061ca911d5a4543a0e2cd6d924f171f18343e4767",
+    "stored_sha256": "941ebabb0415a2a39ad8761061ca911d5a4543a0e2cd6d924f171f18343e4767",
+    "raw_bytes": 443,
+    "stored_bytes": 443
+  },
+  {
+    "file": "checkpoint-fourth-push.log.gz",
+    "raw_sha256": "e1a9f2a59e4918e6ab51ab4e81c0b97039393a0b8ef1f6d0d312ea0ce4b0c650",
+    "stored_sha256": "3f8db8731a8e6736c9827ba87f0249464fadc70447e1efbd7582506a2c836e0f",
+    "raw_bytes": 17395,
+    "stored_bytes": 2373
+  },
+  {
+    "file": "checkpoint-fourth-push.RUN.json",
+    "raw_sha256": "0836030ce8bc4ecf0d0ea718e0a36114c935d288ee33647d6f71826547b3b544",
+    "stored_sha256": "0836030ce8bc4ecf0d0ea718e0a36114c935d288ee33647d6f71826547b3b544",
+    "raw_bytes": 415,
+    "stored_bytes": 415
+  },
+  {
+    "file": "post-cleanup-docs-strict.log",
+    "raw_sha256": "f6af3625c073a044493b6c4267e7bf4e1d815adacc6ceb87e3ca2e2b8227bd26",
+    "stored_sha256": "f6af3625c073a044493b6c4267e7bf4e1d815adacc6ceb87e3ca2e2b8227bd26",
+    "raw_bytes": 3103,
+    "stored_bytes": 3103
+  },
+  {
+    "file": "post-cleanup-docs-strict.RUN.json",
+    "raw_sha256": "b5ecf7bc6d2aeb5732edc460328e3e68c2764d013ce951dac67b48d68af1d9af",
+    "stored_sha256": "b5ecf7bc6d2aeb5732edc460328e3e68c2764d013ce951dac67b48d68af1d9af",
+    "raw_bytes": 389,
+    "stored_bytes": 389
   }
 ]

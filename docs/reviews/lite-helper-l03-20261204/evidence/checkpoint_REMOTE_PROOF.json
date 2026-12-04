@@ -1,0 +1,13 @@
+{
+  "tip": "eee33ce23dec9ad44098401eee16333a6e09158e",
+  "tree": "50e704f0fbe49f4766d5e0759e232f0a87c5dbe9",
+  "branch": "coder56solzzc/lite-helper-impl-20261204",
+  "push_rc": 0,
+  "ls_remote_rc": 0,
+  "ls_remote": "eee33ce23dec9ad44098401eee16333a6e09158e\trefs/heads/coder56solzzc/lite-helper-impl-20261204\n",
+  "status": "",
+  "successful_attempt": 4,
+  "prior_pushes": "first200s and second240s wrapper timeout native unknown; third native128 SSH server not responding; original raw retained",
+  "verified_at": "2026-12-04T17:37:35.756942+00:00",
+  "df": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1031038373888 280831283200  79% /\noverlay        1373754650624 1031038373888 280831283200  79% /\n/dev/vda3       474918653952  232624427008 222872788992  52% /data/ai-dev-data\n"
+}

@@ -1,6 +1,6 @@
 # L03 原始跳过项
 
-PG_TEST_STRICT=1，无不可用PG降级跳过；下面列原包仍有的具名条件跳过，不计PASS。三轮race相同测试有重复事件，逐次保留。
+HUB_TEST_PG_STRICT=1、HUB_TEST_PG_SKIP_OK=0（同时设置PG_TEST_STRICT=1），无不可用PG降级跳过；下面列原包仍有的具名条件跳过，不计PASS。三轮race相同测试有重复事件，逐次保留。
 
 ## pg-full
 

@@ -5,7 +5,7 @@
 - [x] T-03 号确认后才写迁移/PG后端、原账本组合及旧二进制兼容。
 - [x] T-04 旧/N3登录接线，独立cookie/本人路由，无内部投影。
 - [x] T-05 具名业务刀、PG strict整包/race、双profile全门与双引擎。
-- [ ] T-06 证据、NOT_RUN、推送与ls-remote、独立scratch清理。
+- [x] T-06 证据、NOT_RUN、推送与ls-remote、独立scratch清理。
 
 ## 交接记录
 
@@ -26,3 +26,5 @@ SOURCE6cc26708第二轮PG整包发现m8跨运行时设备认领旧清单未加�
 SOURCEbaa4ec3f完整canonical0；完整PG rc1，除长TMPDIR helper路径108>107及后继串红，还发现extwire静态必需表映射测试仍只枚举原13表。0126补入该精确清单/数量14，生产代码不变；长TMP原文/rc1、shortTMP未完成门原文与rc143保留。短TMP同场景count3绿，旧父完整Hub生产bootstrap-admin入口兼容0。下一步冻结测试修正SOURCE，完整8包PG/race3按包并行但无筛选重跑，以及canonical/strict/C-W/10刀同源复跑。
 
 2026-12-04 coder56solzzc，SOURCE 6a28dbda97cf34c3a2333f0e03be37775c4452d9：0126获准后实现完成；完整canonical双profile各1540/114files rc0；PG8原组合rc1（七包PASS/m8原1s观察），m8整包复跑0；race完整覆盖聚合rc1（原夹具同main数据竞争，原红保留），C/W旧/N3及多席0、strict93/0、10刀业务红/恢复61项0；旧组件二进制兼容0。无资源阻塞，下一步推送证据核ls-remote并仅清本件scratch，交独立复核；真实资源与后续切片NOT_RUN。
+
+2026-12-04 coder56solzzc，SOURCE6a28dbda：证据检查点eee33ce23dec9ad44098401eee16333a6e09158e已push/ls-remote一致，按证据核销本片scratch/真实tmp/baseline，W保留；全部原红保留，后续独立复核只追加修复。真实资源与L04～L08 NOT_RUN未变。

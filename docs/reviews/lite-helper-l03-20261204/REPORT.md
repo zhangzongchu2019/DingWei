@@ -101,3 +101,18 @@ O-LITE-L03-SELFUPDATE-HEALTH-10S：TestHelperSelfUpdateEndToEnd/install_restart_
 `python3 docs/reviews/lite-helper-l03-20261204/VERIFY.py`；该程序验证gzip解压原文与存储双SHA/字节数并核SHA256SUMS。完整原文在Git evidence，报告不代替原文。结论证据push并核ls-remote一致后，仅删除本件S `/data/ai-dev-data/c56-lite-l03-scratch`、真实短目录T `/tmp/c56l03`、本件symlink和临时baseline工作树，在办工作树、证据、共享Go缓存、工具链和他席件保留；清理结果随后追加本报告。
 
 证据文档整理后另跑OpenSpec all/strict/no-interactive，rc0；原文final-docs-strict与RUN保留，工作文档变更明确标记，不伪称这次运行工作树clean。
+
+## 推送后本片盘位收口
+
+首个证据检查点 `eee33ce23dec9ad44098401eee16333a6e09158e` 已push且ls-remote一致后，仅删除上述本件scratch、真实/tmp短目录和临时baseline工作树；删除合计8850682095字节，同时移除本件/data短路径symlink。baseline逐项status空、origin/main..HEAD空，全部待删路径进程cwd/argv占用0；普通撤修/探针副本为Git导出夹具、非Git工作树。按本片口径（W+S+T+临时baseline）占用由10043777690降至1193095595字节，证据另保留，不冒称全席历史文件总量。删除清单/大小与清前后df原文见evidence/scratch-cleanup.json。在办worktree、冻结件、证据、共享缓存、工具链和他席文件保留。
+
+```text
+Filesystem         1B-blocks          Used    Available Use% Mounted on
+overlay        1373754650624 1030793482240 281076174848  79% /
+overlay        1373754650624 1030793498624 281076158464  79% /
+/dev/vda3       474918653952  223680229376 231816986624  50% /data/ai-dev-data
+```
+
+## Git传输原文与最终文档核验
+
+首证据检查点 `eee33ce23dec9ad44098401eee16333a6e09158e`：前两次push等待200s/240s超时，native最终状态未知，两次ls-remote仍SOURCE6a；第三次native rc128（SSH服务器未响应）亦原文保留；第四次同提交push rc0、ls-remote精确一致，才执行本件清理。没有重建或改写提交，没有缩减原文。各次reconcile、progress日志与成功parent proof随证据；最终交件tip的自指proof保留本地并在交件消息报坐标。SOURCE-only proof也是历史固定父锚，不冒称远端现在仍指SOURCE。占用口径为本件W+S+T+B逐目录du -sb表观字节；df为各时刻原文，不把全宿主变化归因于本席。清理后在自动清除的私有临时HOME复跑文档strict rc0，未安装依赖、未写共享缓存。完整race仍rc1，所有逐项限制和NOT_RUN不变，不报PASS。

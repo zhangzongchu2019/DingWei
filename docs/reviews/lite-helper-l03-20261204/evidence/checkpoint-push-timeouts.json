@@ -1,0 +1,19 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "timeout_s": 200,
+      "native_push_rc": null,
+      "wrapper_rc": 1,
+      "captured_push_stdout_stderr": "not retained by original timeout wrapper"
+    },
+    {
+      "attempt": 2,
+      "timeout_s": 240,
+      "native_push_rc": null,
+      "wrapper_rc": 1,
+      "raw_progress_file": "checkpoint-retry-push.log"
+    }
+  ],
+  "no_recommit_or_history_rewrite": true
+}
