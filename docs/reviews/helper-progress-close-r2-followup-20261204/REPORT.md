@@ -198,3 +198,18 @@ VERIFY需本仓库固定SOURCE、main1d、上游r71 3b及复核174对象，可�
 ### 4. 判定与后续纪律
 
 本件判定保持**未改环境时wrapper两槽rc0**；togpt60原缺库为ENV_NOT_RUN。补库后的native两槽0仅作补充读数，不倒填对方原环境、不改变完整门browser2/96执行95绿或未关闭观察项。今后任何系统包安装先停报组长，未经明确授权不自行做；不需要卸载本次既成变更。
+
+### 本次只读审计scratch清理
+
+首证b2962f2dc5bdcd5727afe27a82905f430acfbcbc推送核远端后，于2026-12-04T11:27:37.526768+00:00仅移除本次只读审计scratch（20,217,856B），无进程cwd占用。认证公开包索引已核SHA并留作本地证据，未删证据。发布前后dpkg/status内容SHA、大小与mtime完全相同；系统目录未变。完整原文见audit-scratch-cleanup.json与dpkg-status-before/after-publication.json。
+
+当前df：
+
+```text
+Filesystem         1B-blocks          Used    Available Use% Mounted on
+overlay        1373754650624 1017703514112 294166142976  78% /
+overlay        1373754650624 1017703514112 294166142976  78% /
+/dev/vda3       474918653952  222262280192 233234935808  49% /data/ai-dev-data
+```
+
+他席具体根挂载读数仍待togpt60回传，收到后只追加可见性证据，不改历史环境结论。

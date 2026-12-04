@@ -2134,5 +2134,29 @@
     "gzip": false,
     "original_size": 638,
     "original_sha256": "bef3da95e47095c8c6437b8352f08b65e14c431b9e7faa26339a9c472a71ab9f"
+  },
+  {
+    "path": "evidence/system-dependencies/dpkg-status-before-publication.json",
+    "size": 190,
+    "sha256": "f1a0fa7e6f8ba48516dc07cef75f1f34be4031d49d34e17cf6ae11c58318b5c9",
+    "gzip": false,
+    "original_size": 190,
+    "original_sha256": "f1a0fa7e6f8ba48516dc07cef75f1f34be4031d49d34e17cf6ae11c58318b5c9"
+  },
+  {
+    "path": "evidence/system-dependencies/dpkg-status-after-publication.json",
+    "size": 190,
+    "sha256": "6cbdd8fc446ff1d03a0919a37a0e5d32cb4219dfb733756b48a6516921e8016d",
+    "gzip": false,
+    "original_size": 190,
+    "original_sha256": "6cbdd8fc446ff1d03a0919a37a0e5d32cb4219dfb733756b48a6516921e8016d"
+  },
+  {
+    "path": "evidence/system-dependencies/audit-scratch-cleanup.json",
+    "size": 1206,
+    "sha256": "a07cb083bd049b158dbd2df75ca55c0d1d187f98cf2678740da1f00a42d3086d",
+    "gzip": false,
+    "original_size": 1206,
+    "original_sha256": "a07cb083bd049b158dbd2df75ca55c0d1d187f98cf2678740da1f00a42d3086d"
   }
 ]

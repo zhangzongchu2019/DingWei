@@ -65,3 +65,5 @@ sp=json.loads((A/'signed-index-proof.json').read_text());assert all(v==['F6ECB37
 sc=json.loads((A/'source-cleanup-audit.json').read_text());assert sc['task_source_absent'] and not sc['persistent_config_mentions_task_path']
 assert all(x['before_first_install']for x in sc['system_sources'])
 print('DEPENDENCY_AUDIT_OK container overlay root,52new5updated,exact URLs,current signed metadata,temporary source absent; peer visibility not invented')
+
+cleanup=json.loads((A/'audit-scratch-cleanup.json').read_text());assert cleanup['all_absent'] and cleanup['dpkg_status_same_during_publication_and_cleanup'] and not cleanup['cwd_occupied']
