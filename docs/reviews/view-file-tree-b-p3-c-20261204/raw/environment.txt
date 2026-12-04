@@ -1,0 +1,6 @@
+go version go1.22.2 linux/amd64
+Python 3.12.3
+v22.23.1
+playwright=1.45.3
+chromium=151.0.7922.108
+webkit=17.4_build_2035

@@ -1,0 +1,13 @@
+{
+  "branch": "k31t2075/view-file-tree-b-p3-20261204",
+  "base": "36fc4b5bfad2710f9dd0a3074115944b0e811243",
+  "product_commit": "91a8787094b704d331ee16678a893998458a0651",
+  "p3_b_checkpoint": "d7d92eb686b3e79b2a80bf2fbf6ac7d8b260f06c",
+  "checkpoint_source": "d4c2bd630f9ac8e24cab411cd9c494cf949a4cb3",
+  "source_after_p3_b": "view-service/renderer-markdown-injection-regression.js only: update M-I2 mutation anchor for HTTP(S)/mailto; Go and renderer bytes unchanged",
+  "main_ls_remote": "1d5941bc690182d7c54250833e665229f9614cb5",
+  "main_is_ancestor": true,
+  "migrations": [],
+  "build_gate": "BLOCKED: three complete rc1 attempts; final product gate requirement rc0 not met",
+  "external_lite": "BLOCKED/NOT_RUN per C-03"
+}

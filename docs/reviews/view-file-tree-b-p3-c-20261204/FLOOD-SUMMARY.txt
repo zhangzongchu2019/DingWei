@@ -1,0 +1,6 @@
+All three preplanned pairs ran in order; no round was selected or added.
+Push-rate delta = candidate/main - 1. Receive rate is compared only when both sides completed text.
+pair 1: flood push 0.0334%, receive NOT_COMPARABLE_INCOMPLETE; late-order push 0.0%, receive NOT_COMPARABLE_INCOMPLETE
+pair 2: flood push -0.0334%, receive NOT_COMPARABLE_INCOMPLETE; late-order push -0.0501%, receive NOT_COMPARABLE_INCOMPLETE
+pair 3: flood push 0.0%, receive NOT_COMPARABLE_INCOMPLETE; late-order push -0.0668%, receive NOT_COMPARABLE_INCOMPLETE
+All six aggregate rc=1 under host load; this is not a green performance gate and not evidence that the 9% receive-side observation is resolved. Push rates show no ~9% regression.

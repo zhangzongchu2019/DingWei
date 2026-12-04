@@ -1,0 +1,12 @@
+full-runner: suites=100 rc0=89 nonzero=11 aggregate_rc=3
+feishu_contacts rc=1
+console_feishu_contacts_panel rc=1
+renderer_idle_stream_http2_webkit rc=3
+console_safari_ux_chromium rc=1
+console_safari_ux_webkit rc=1
+renderer_flood_stress rc=1
+renderer_cli_view rc=2
+renderer_delivery_status rc=2
+console_specs_browser rc=1
+renderer_markdown_injection rc=2
+console_view_startup_webkit rc=1
