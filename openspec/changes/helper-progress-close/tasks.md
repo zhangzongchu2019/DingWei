@@ -20,3 +20,5 @@
 2026-12-04 coder56solzzc；SOURCE a8b0f376dbe3eb348a614de17910726328bc8671：完成四测试文件修复与原文门、F6只读Git坐标核验；阻塞：无执行阻塞，待独立复核。 下一步：push/ls-remote后只清本件scratch并追加清理读数；不并main/不部署/不写产品，不继续L03。
 
 2026-12-04 coder56solzzc：证据检查点855c8239f6fc737e486fcb03d8931bb8847b31f2已push/核远端，按令仅清本件S/T并附df，源码不变；待k31增量复核F4/F6。
+
+2026-12-04 coder56solzzc；按㊿-补257追加merge main c3423c47，新SOURCE 36ec8c3a6dd2fddcb7becc3a53b1b6491259f2db：完成无冲突合并及原F4四blob不变核验，相关PG整包/canonical/双引擎/strict原始结果见 docs/reviews/p2bc-r3-main-merge-20261204/REPORT.md；阻塞与非0以原文为准，等待独立增量复核；下一步push核远端后只清本件scratch，不改写旧SOURCE、不部署。

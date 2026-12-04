@@ -1,0 +1,26 @@
+[
+  {
+    "actual": 1504,
+    "actual_SH_DRIVER": "claude",
+    "expected": 1504,
+    "files": 109,
+    "groups": [
+      1492,
+      12
+    ],
+    "profile": "claude",
+    "rc": 0
+  },
+  {
+    "actual": 1504,
+    "actual_SH_DRIVER": "codex",
+    "expected": 1504,
+    "files": 109,
+    "groups": [
+      1492,
+      12
+    ],
+    "profile": "codex",
+    "rc": 0
+  }
+]

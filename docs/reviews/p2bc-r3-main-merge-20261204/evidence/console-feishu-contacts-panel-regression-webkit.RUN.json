@@ -1,0 +1,15 @@
+{
+  "SOURCE": "36ec8c3a6dd2fddcb7becc3a53b1b6491259f2db",
+  "cmd": [
+    "node",
+    "view-service/console-feishu-contacts-panel-regression.js"
+  ],
+  "extra_env": {
+    "BROWSER": "webkit"
+  },
+  "rc": 0,
+  "start": "2026-12-04T19:22:59.075042+00:00",
+  "end": "2026-12-04T19:23:03.897557+00:00",
+  "uid": 1001,
+  "status_after": ""
+}

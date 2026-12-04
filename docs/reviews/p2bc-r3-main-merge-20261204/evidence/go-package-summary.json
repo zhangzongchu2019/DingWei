@@ -1,0 +1,14 @@
+[
+  {
+    "Time": "2026-12-04T19:22:43.016216564Z",
+    "Action": "pass",
+    "Package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "Elapsed": 553.478
+  },
+  {
+    "Time": "2026-12-04T19:22:45.207068713Z",
+    "Action": "pass",
+    "Package": "github.com/zhangzongchu2019/dingwei/internal/version",
+    "Elapsed": 2
+  }
+]

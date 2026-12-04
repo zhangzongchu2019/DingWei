@@ -1,0 +1,152 @@
+[
+  {
+    "SOURCE": "36ec8c3a6dd2fddcb7becc3a53b1b6491259f2db",
+    "cmd": [
+      "bash",
+      "scripts/run-build-tests.sh"
+    ],
+    "extra_env": {},
+    "rc": 0,
+    "start": "2026-12-04T19:01:58.740853+00:00",
+    "end": "2026-12-04T19:13:26.440927+00:00",
+    "uid": 1001,
+    "status_after": ""
+  },
+  {
+    "SOURCE": "36ec8c3a6dd2fddcb7becc3a53b1b6491259f2db",
+    "cmd": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p=1",
+      "-timeout=30m",
+      "./internal/m8",
+      "./internal/version"
+    ],
+    "extra_env": {},
+    "rc": 0,
+    "start": "2026-12-04T19:13:26.641526+00:00",
+    "end": "2026-12-04T19:22:45.246129+00:00",
+    "uid": 1001,
+    "status_after": ""
+  },
+  {
+    "SOURCE": "36ec8c3a6dd2fddcb7becc3a53b1b6491259f2db",
+    "cmd": [
+      "node",
+      "view-service/feishu-contact-regression.js"
+    ],
+    "extra_env": {
+      "BROWSER": "chromium"
+    },
+    "rc": 0,
+    "start": "2026-12-04T19:22:45.424005+00:00",
+    "end": "2026-12-04T19:22:47.290895+00:00",
+    "uid": 1001,
+    "status_after": ""
+  },
+  {
+    "SOURCE": "36ec8c3a6dd2fddcb7becc3a53b1b6491259f2db",
+    "cmd": [
+      "node",
+      "view-service/feishu-contact-regression.js"
+    ],
+    "extra_env": {
+      "BROWSER": "webkit"
+    },
+    "rc": 0,
+    "start": "2026-12-04T19:22:47.478530+00:00",
+    "end": "2026-12-04T19:22:48.794577+00:00",
+    "uid": 1001,
+    "status_after": ""
+  },
+  {
+    "SOURCE": "36ec8c3a6dd2fddcb7becc3a53b1b6491259f2db",
+    "cmd": [
+      "node",
+      "view-service/console-feishu-contacts-panel-regression.js"
+    ],
+    "extra_env": {
+      "BROWSER": "chromium"
+    },
+    "rc": 0,
+    "start": "2026-12-04T19:22:48.972731+00:00",
+    "end": "2026-12-04T19:22:58.903772+00:00",
+    "uid": 1001,
+    "status_after": ""
+  },
+  {
+    "SOURCE": "36ec8c3a6dd2fddcb7becc3a53b1b6491259f2db",
+    "cmd": [
+      "node",
+      "view-service/console-feishu-contacts-panel-regression.js"
+    ],
+    "extra_env": {
+      "BROWSER": "webkit"
+    },
+    "rc": 0,
+    "start": "2026-12-04T19:22:59.075042+00:00",
+    "end": "2026-12-04T19:23:03.897557+00:00",
+    "uid": 1001,
+    "status_after": ""
+  },
+  {
+    "SOURCE": "36ec8c3a6dd2fddcb7becc3a53b1b6491259f2db",
+    "cmd": [
+      "node",
+      "view-service/inbox-lag-regression.js"
+    ],
+    "extra_env": {
+      "BROWSER": "chromium"
+    },
+    "rc": 0,
+    "start": "2026-12-04T19:23:04.077488+00:00",
+    "end": "2026-12-04T19:23:09.750800+00:00",
+    "uid": 1001,
+    "status_after": ""
+  },
+  {
+    "SOURCE": "36ec8c3a6dd2fddcb7becc3a53b1b6491259f2db",
+    "cmd": [
+      "node",
+      "view-service/inbox-lag-regression.js"
+    ],
+    "extra_env": {
+      "BROWSER": "webkit"
+    },
+    "rc": 0,
+    "start": "2026-12-04T19:23:09.928764+00:00",
+    "end": "2026-12-04T19:23:20.660616+00:00",
+    "uid": 1001,
+    "status_after": ""
+  },
+  {
+    "SOURCE": "36ec8c3a6dd2fddcb7becc3a53b1b6491259f2db",
+    "cmd": [
+      "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+      "validate",
+      "--all",
+      "--strict",
+      "--no-interactive"
+    ],
+    "extra_env": {},
+    "rc": 0,
+    "start": "2026-12-04T19:23:20.836165+00:00",
+    "end": "2026-12-04T19:23:21.351155+00:00",
+    "uid": 1001,
+    "status_after": ""
+  },
+  {
+    "SOURCE": "36ec8c3a6dd2fddcb7becc3a53b1b6491259f2db",
+    "cmd": [
+      "node",
+      "view-service/inbox-lag-regression.js",
+      "--webkit"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T19:23:25.506034+00:00",
+    "end": "2026-12-04T19:23:31.782561+00:00",
+    "status_after": ""
+  }
+]
