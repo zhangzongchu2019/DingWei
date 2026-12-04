@@ -6,6 +6,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"sort"
@@ -35,11 +36,60 @@ func (b Budget) valid() bool {
 }
 
 type Stats struct {
-	TreeEntries int   `json:"tree_entries"`
-	Candidates  int   `json:"candidates"`
-	Excluded    int   `json:"excluded"`
-	Bytes       int64 `json:"bytes"`
-	Chunks      int   `json:"chunks"`
+	TreeEntries int            `json:"tree_entries"`
+	Candidates  int            `json:"candidates"`
+	Excluded    int            `json:"excluded"`
+	Rejected    int            `json:"rejected"`
+	Rejections  map[string]int `json:"rejections,omitempty"`
+	Bytes       int64          `json:"bytes"`
+	Chunks      int            `json:"chunks"`
+}
+
+// KB-009: admission rejections are skipped per document and counted under a
+// closed label set; system/integrity failures still abort the whole generation.
+var rejectionLabels = map[string]bool{"KBK_META": true, "KBK_CONTENT": true}
+
+func (s *Stats) countRejection(rule string) error {
+	if !rejectionLabels[rule] {
+		return ErrAdmission
+	}
+	if s.Rejections == nil {
+		s.Rejections = map[string]int{}
+	}
+	s.Rejections[rule]++
+	s.Rejected++
+	return nil
+}
+
+// KB-009 anti-poison guard thresholds are constants, never caller parameters.
+const (
+	guardMaxRejectPercent = 80
+	guardMinPassPercent   = 50
+)
+
+var ErrGuard = errors.New("KBK_GUARD")
+
+func (b *Builder) poisonGuard(s Snapshot, state publishedState, gen *Generation) error {
+	if gen.Stats.Candidates > 0 && gen.Stats.Rejected*100 > gen.Stats.Candidates*guardMaxRejectPercent {
+		return fmt.Errorf("%w:reject_ratio", ErrGuard)
+	}
+	prior, ok := state.Refs[s.Ref]
+	if !ok || prior.ID == "" {
+		return nil
+	}
+	raw, e := readSmall(filepath.Join(b.root, "generations", prior.ID+".json"), b.budget.MaxStoreBytes)
+	if e != nil {
+		return ErrSource
+	}
+	var prev Generation
+	if json.Unmarshal(raw, &prev) != nil {
+		return ErrSource
+	}
+	prevPass := len(prev.Documents)
+	if prevPass > 0 && len(gen.Documents)*100 < prevPass*guardMinPassPercent {
+		return fmt.Errorf("%w:pass_drop", ErrGuard)
+	}
+	return nil
 }
 type Generation struct {
 	Enterprise string     `json:"enterprise"`
@@ -270,8 +320,15 @@ func (b *Builder) RebuildLocal(parent context.Context, s Snapshot, reader LocalG
 			return ErrLimit
 		}
 		// Trusted Meta is checked before the first body read; no fabricated owner/public defaults.
-		if _, e = g.metadata(s, entry); e != nil {
+		rule, e := g.classifyMeta(s, entry)
+		if e != nil {
 			return ErrAdmission
+		}
+		if rule != "" {
+			if e = gen.Stats.countRejection(rule); e != nil {
+				return e
+			}
+			continue
 		}
 		body, e := reader.ReadBlob(ctx, s, entry, b.budget.MaxFileBytes)
 		if e != nil {
@@ -279,6 +336,16 @@ func (b *Builder) RebuildLocal(parent context.Context, s Snapshot, reader LocalG
 		}
 		if int64(len(body)) != entry.Size {
 			return ErrSource
+		}
+		rejection, e := g.Check(ctx, s, entry, body)
+		if e != nil {
+			return e
+		}
+		if rejection.RuleID != "" {
+			if e = gen.Stats.countRejection(rejection.RuleID); e != nil {
+				return e
+			}
+			continue
 		}
 		doc, e := g.document(ctx, s, entry, body, b.budget.ChunkBytes)
 		if e != nil {
@@ -298,6 +365,9 @@ func (b *Builder) RebuildLocal(parent context.Context, s Snapshot, reader LocalG
 	}
 	if len(entries) > 200000 {
 		return ErrLimit
+	}
+	if e := b.poisonGuard(s, state, &gen); e != nil {
+		return e
 	}
 	if len(gen.Documents) == 0 {
 		return ErrAdmission

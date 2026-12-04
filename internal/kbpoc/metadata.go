@@ -105,6 +105,25 @@ func (g *AdmissionGate) metadata(s Snapshot, e TreeEntry) (Meta, error) {
 	if !allowed {
 		return Meta{}, ErrAdmission
 	}
+	return g.admittedMeta(s, e)
+}
+
+// classifyMeta separates structural/integrity failures (error, whole-generation
+// abort) from admission rejections (closed label, per-document skip). KB-009.
+func (g *AdmissionGate) classifyMeta(s Snapshot, e TreeEntry) (string, error) {
+	if g == nil || s != g.snapshot || g.tree[e.Path] != e {
+		return "", ErrAdmission
+	}
+	if allowed, _ := CheckPath(s.Ref, e.Path, e.Mode); !allowed {
+		return "", ErrAdmission
+	}
+	if _, err := g.admittedMeta(s, e); err != nil {
+		return "KBK_META", nil
+	}
+	return "", nil
+}
+
+func (g *AdmissionGate) admittedMeta(s Snapshot, e TreeEntry) (Meta, error) {
 	m, ok := g.docs[MetadataKey(s, e.Path)]
 	if !ok {
 		return Meta{}, ErrAdmission

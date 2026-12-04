@@ -380,8 +380,21 @@ func TestRebuildSameGenerationIsIdempotent(t *testing.T) {
 
 func TestGenerationDoesNotBypassContent(t *testing.T) {
 	f := makeFixture(t, map[string]string{"docs/README.md": "password = synthetic-fixture-only"})
-	if e := f.builder(t).RebuildLocal(context.Background(), f.snapshot, f.reader, f.gate(t)); e == nil {
-		t.Fatal("generation published rejected content")
+	b := f.builder(t)
+	if e := b.RebuildLocal(context.Background(), f.snapshot, f.reader, f.gate(t)); e != nil {
+		t.Fatalf("KB009 mixed corpus rebuild failed: %v", e)
+	}
+	gen, _, e := b.LoadCurrent(RefMain)
+	if e != nil {
+		t.Fatal(e)
+	}
+	for _, doc := range gen.Documents {
+		if doc.Path == "docs/README.md" {
+			t.Fatal("generation published rejected content")
+		}
+	}
+	if gen.Stats.Rejections["KBK_CONTENT"] != 1 {
+		t.Fatalf("rejected content not counted: %+v", gen.Stats)
 	}
 }
 func TestGenerationRejectsMissingMetadataBeforeBody(t *testing.T) {

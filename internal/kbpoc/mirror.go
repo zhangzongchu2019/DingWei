@@ -38,8 +38,7 @@ func validSandbox(sandbox string) error {
 	if e != nil || real != sandbox {
 		return ErrSource
 	}
-	rel, e := filepath.Rel("/tmp", sandbox)
-	if e != nil || rel == "." || rel == ".." || strings.HasPrefix(rel, ".."+string(os.PathSeparator)) {
+	if !withinTrustedRoot(sandbox) {
 		return ErrSource
 	}
 	st, e := os.Lstat(sandbox)

@@ -26,6 +26,54 @@ var ErrAdmission = errors.New("KBK_ADMISSION")
 var stableKey = regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,127}$`)
 var fullOID = regexp.MustCompile(`^[0-9a-f]{40}$`)
 
+// KB-010: the trusted-root whitelist is trusted wiring configuration, never a
+// query parameter. The default (/tmp) preserves the historical behavior.
+var trustedRootsMu sync.Mutex
+var trustedRootsList = []string{"/tmp"}
+
+func SetTrustedRoots(roots []string) error {
+	if len(roots) == 0 || len(roots) > 16 {
+		return ErrSource
+	}
+	seen := map[string]bool{}
+	clean := make([]string, 0, len(roots))
+	for _, root := range roots {
+		if !filepath.IsAbs(root) || filepath.Clean(root) != root || root == "/" || seen[root] {
+			return ErrSource
+		}
+		real, e := filepath.EvalSymlinks(root)
+		if e != nil || real != root {
+			return ErrSource
+		}
+		st, e := os.Lstat(root)
+		if e != nil || !st.IsDir() || st.Mode()&os.ModeSymlink != 0 {
+			return ErrSource
+		}
+		seen[root] = true
+		clean = append(clean, root)
+	}
+	trustedRootsMu.Lock()
+	trustedRootsList = clean
+	trustedRootsMu.Unlock()
+	return nil
+}
+
+func trustedRoots() []string {
+	trustedRootsMu.Lock()
+	defer trustedRootsMu.Unlock()
+	return append([]string(nil), trustedRootsList...)
+}
+
+func withinTrustedRoot(sandbox string) bool {
+	for _, root := range trustedRoots() {
+		rel, e := filepath.Rel(root, sandbox)
+		if e == nil && rel != "." && rel != ".." && !strings.HasPrefix(rel, ".."+string(os.PathSeparator)) {
+			return true
+		}
+	}
+	return false
+}
+
 // ReaderConfig is supplied by the trusted sandbox preparer, never a query caller.
 // Pins are independently selected local source coordinates, not inferred owners.
 type ReaderConfig struct {
@@ -79,11 +127,10 @@ func privateWithin(sandbox, p string) error {
 	if e != nil || real != sandbox {
 		return ErrSource
 	}
-	rel, e := filepath.Rel("/tmp", sandbox)
-	if e != nil || rel == "." || rel == ".." || strings.HasPrefix(rel, ".."+string(os.PathSeparator)) {
+	if !withinTrustedRoot(sandbox) {
 		return ErrSource
 	}
-	rel, e = filepath.Rel(sandbox, p)
+	rel, e := filepath.Rel(sandbox, p)
 	if e != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(os.PathSeparator)) {
 		return ErrSource
 	}

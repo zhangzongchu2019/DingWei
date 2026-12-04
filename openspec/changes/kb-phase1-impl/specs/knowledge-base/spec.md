@@ -113,3 +113,71 @@ Console MUST 提供一个复用 R5 授权、只读渲染与错误映射的检索
 
 - **WHEN** 检索请求无法写入既有审计面
 - **THEN** 本次读取不返回知识正文并报告可用错误，不产生无审计的成功读取
+
+### Requirement: KB-009 准入拒收按文档跳过与防毒化护栏
+
+系统 MUST 把准入拒收（闭标签 `KBK_META`／`KBK_CONTENT`）按文档跳过并计入闭标签计数；系统／完整性失败（读取错误、尺寸不符、坐标漂移、上下文取消、限额）MUST 整代中止，不得被当作拒收跳过。整代原子发布 MUST 不变：新代未完整校验不得提前可见或与旧代混合。跳过的文档 MUST NOT 回显路径或命中值。防毒化护栏：与上一成功代相比，任一 ref 的准入通过数下降超过 50%，或拒收占比超过 80%，该代 MUST 判 suspect、不发布、保旧代并告警；阈值 MUST 写成常量（B5 按真实读数调整须再报）；首代无上一代时只用占比护栏。`Stats` MUST 新增拒收计数字段（总数与闭标签分布），不得含路径或命中值。
+
+#### Scenario: 拒收跳过与闭标签计数
+
+- **WHEN** 一代内部分文档被 Meta 或内容准入拒收、其余文档通过
+- **THEN** 该代正常发布且只含通过文档，拒收按闭标签计数，输出与日志不含被跳过文档的路径或命中值
+
+#### Scenario: 系统失败整代中止
+
+- **WHEN** 重建中途发生读取失败、尺寸不符或坐标漂移
+- **THEN** 整代中止、旧代不被覆盖，该失败不计入拒收跳过
+
+#### Scenario: 整代原子发布不变
+
+- **WHEN** 新代尚未完整校验
+- **THEN** 新代不得提前可见或与旧代混合，发布仍是一次指针切换
+
+#### Scenario: 通过数骤降护栏
+
+- **WHEN** 存在上一成功代且新代准入通过数下降超过 50%
+- **THEN** 新代判 suspect、不发布、保旧代并告警
+
+#### Scenario: 拒收占比护栏（含首代）
+
+- **WHEN** 拒收占比超过 80%（首代无上一代时同样适用）
+- **THEN** 新代判 suspect、不发布、保旧代并告警
+
+#### Scenario: 阈值常量
+
+- **WHEN** 需要调整护栏阈值
+- **THEN** 只能修改常量并重新报批，不得成为运行时查询参数或调用方传入值
+
+### Requirement: KB-010 受信根白名单（TrustedRoot）
+
+沙箱受信根 MUST 来自配置白名单，默认 `/tmp` 且默认行为不变。受信根外路径 MUST 拒；沙箱或路径任一分量为 symlink MUST 拒；bare 仓含 `objects/info/alternates`、`info/grafts`、`commondir`、`worktrees` MUST 拒；沙箱权限非 `0700` MUST 拒；配置白名单外的根 MUST 拒。其余全部既有 guard（路径白名单、raw 排除、只读 git、环境剥离、指纹封条等）MUST 保留。
+
+#### Scenario: 受信根外路径拒
+
+- **WHEN** 沙箱或其子路径位于受信根之外
+- **THEN** 拒绝，不进入读取或发布
+
+#### Scenario: symlink 拒
+
+- **WHEN** 沙箱本身或路径任一分量为符号链接
+- **THEN** 拒绝
+
+#### Scenario: alternates 拒
+
+- **WHEN** bare 仓存在 objects/info/alternates、info/grafts、commondir 或 worktrees
+- **THEN** 拒绝
+
+#### Scenario: 权限非 0700 拒
+
+- **WHEN** 沙箱目录权限不是 0700
+- **THEN** 拒绝
+
+#### Scenario: config 白名单外拒
+
+- **WHEN** 某根不在配置白名单内，即使路径合法且权限 0700
+- **THEN** 拒绝
+
+#### Scenario: 默认行为不变
+
+- **WHEN** 未显式配置白名单
+- **THEN** 受信根为 /tmp，行为与既有默认一致
