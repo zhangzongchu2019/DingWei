@@ -66,7 +66,10 @@ func yizuImgSpy(t *testing.T) (*imgRig, *yizuBindingSpy) {
 // the adapter-verified proof (content digest mismatch), so feishuImageProof fails.
 func yizuBadProofMsg(r *imgRig, id, key string) model.Message {
 	m := r.imageMsg(id, key)
-	m.FeishuAccount.ContentSHA = "tampered-digest"
+	// A structurally valid 64-hex digest that does not match the content: the
+	// proof fails on digest mismatch (not length), so a removed gate reaches a
+	// real binding call (spy>0) rather than a binding validation error.
+	m.FeishuAccount.ContentSHA = strings.Repeat("cd", 32)
 	return m
 }
 
@@ -158,7 +161,7 @@ func TestYizuFeishuImageProofMinimalDenyAudit(t *testing.T) {
 		t.Fatalf("PROOF_MINIMAL_DENY_AUDIT_SHAPE %+v", d)
 	}
 	raw, _ := json.Marshal(d)
-	for _, secret := range []string{"img_v2_audit", "om_audit", "img_v2", "image_key", "ou_alice", "tampered-digest"} {
+	for _, secret := range []string{"img_v2_audit", "om_audit", "img_v2", "image_key", "ou_alice", strings.Repeat("cd", 32)} {
 		if strings.Contains(string(raw), secret) {
 			t.Fatalf("PROOF_AUDIT_LEAK %s in %s", secret, raw)
 		}
