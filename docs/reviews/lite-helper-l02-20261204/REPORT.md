@@ -50,3 +50,14 @@ child-bearer刀同时撤环境值过滤和最终反射保护，验证二者都�
 `python3 docs/reviews/lite-helper-l02-20261204/VERIFY.py`及`(cd docs/reviews/lite-helper-l02-20261204 && sha256sum -c SHA256SUMS)`。gzip只为存储，MANIFEST同时核存储与解压原文SHA/字节数；env.json不入库。证据传递仅本Git分支。门前df原文分门记录；scratch在交结论push+ls-remote一致后才删，本在办工作树、证据、共享缓存保留。
 
 文档收口后再次OpenSpec strict all rc0（94/0），见final-docs-strict；--version无环境读取的公共信息例外已写入L02-004，未知profile正常操作仍拒绝。
+
+## 推送后本片盘位收口
+
+首个检查点 `31eeacf884e69db6d279b65ce0f0087b068ded95` 已push且ls-remote一致后，本席仅删除L02 scratch `/data/ai-dev-data/c56-lite-l02-scratch`，668982390字节，进程cwd占用0；在办worktree保留。按本片口径（worktree+scratch）占用由1851645101降至1182664265字节（证据目录另保留）；不将此局部口径冒称全席所有历史文件用量。清前/清后df原文与删除清单在evidence/scratch-cleanup.json。
+
+```text
+Filesystem         1B-blocks          Used    Available Use% Mounted on
+overlay        1373754650624 1030012837888 281856819200  79% /
+overlay        1373754650624 1030012837888 281856819200  79% /
+/dev/vda3       474918653952  223535788032 231961427968  50% /data/ai-dev-data
+```

@@ -572,5 +572,12 @@
     "stored_sha256": "263d4fbe278a5503ed550f0f64c518e85522494cfe85786b7cafa5128d5c70ec",
     "raw_bytes": 364,
     "stored_bytes": 364
+  },
+  {
+    "file": "scratch-cleanup.json",
+    "raw_sha256": "5af363a6ef807dfc62495f4720906cdf3190347794fe71b27b3e8b30df7561a2",
+    "stored_sha256": "5af363a6ef807dfc62495f4720906cdf3190347794fe71b27b3e8b30df7561a2",
+    "raw_bytes": 1286,
+    "stored_bytes": 1286
   }
 ]
