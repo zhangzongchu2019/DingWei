@@ -1,0 +1,28 @@
+{
+  "before_bytes": {
+    "/tmp": 280019189760,
+    "/data/ai-dev-data": 164178702336,
+    "/home/dev": 6485667840
+  },
+  "after_bytes": {
+    "/tmp": 278808465408,
+    "/data/ai-dev-data": 162854486016,
+    "/home/dev": 6486441984
+  },
+  "before_total": 450683559936,
+  "after_total": 448149393408,
+  "scope": "container-visible /tmp + /data/ai-dev-data + /home/dev; not exclusive seat allocation, non-atomic du",
+  "owned_deleted_allocated_before": 2533199872,
+  "after_du": {
+    "cmd": [
+      "du",
+      "-sxB1",
+      "/tmp",
+      "/data/ai-dev-data",
+      "/home/dev"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T09:31:58.906626+00:00",
+    "end": "2026-12-04T09:37:01.958548+00:00"
+  }
+}

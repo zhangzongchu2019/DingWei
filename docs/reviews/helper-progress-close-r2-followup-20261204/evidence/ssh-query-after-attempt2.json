@@ -1,0 +1,18 @@
+{
+  "cmd": [
+    "timeout",
+    "40s",
+    "git",
+    "-c",
+    "core.sshCommand=ssh -o BatchMode=yes -o ConnectTimeout=15 -o ConnectionAttempts=1 -o ServerAliveInterval=15 -o ServerAliveCountMax=3",
+    "ls-remote",
+    "--heads",
+    "origin",
+    "refs/heads/coder56solzzc/delivery-backlog-p2bc-20261203"
+  ],
+  "rc": 0,
+  "start": "2026-12-04T09:30:40.181416+00:00",
+  "end": "2026-12-04T09:30:43.383134+00:00",
+  "stdout": "cb36fa3d89ab70fa9f92674e371dcb1e6da17a72\trefs/heads/coder56solzzc/delivery-backlog-p2bc-20261203\n",
+  "stderr": ""
+}

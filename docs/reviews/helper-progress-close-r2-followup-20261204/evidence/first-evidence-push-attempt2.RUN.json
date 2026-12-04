@@ -1,0 +1,15 @@
+{
+  "cmd": [
+    "timeout",
+    "90s",
+    "git",
+    "-c",
+    "core.sshCommand=ssh -o BatchMode=yes -o ConnectTimeout=15 -o ConnectionAttempts=1 -o ServerAliveInterval=10 -o ServerAliveCountMax=3",
+    "push",
+    "origin",
+    "HEAD:refs/heads/coder56solzzc/delivery-backlog-p2bc-20261203"
+  ],
+  "rc": 128,
+  "start": "2026-12-04T09:28:50.801743+00:00",
+  "end": "2026-12-04T09:29:35.900827+00:00"
+}
