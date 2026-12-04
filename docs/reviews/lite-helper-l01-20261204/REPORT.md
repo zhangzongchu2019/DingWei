@@ -46,3 +46,7 @@
 - 无浏览器页面/脚本或Hub/SQL变更，本片浏览器双引擎/全runner、Go整包/race/专项PG不适用而NOT_RUN；本片双profile完整canonical已跑。后续触及对应面按切片门执行。
 
 推送后核ls-remote，复核方由组长另派。源码/撤修只经Git，未上传测试包、私钥、env或真实状态。门前df见df-before-canonical；本件/data scratch在交件核远端后删除，保留实施工作树，不清共享缓存或证据。本报告是安装准备检查点，不是上线授权。
+
+## 门后本席临时件清理
+
+首次检查点推送且ls-remote核对 `35f2bdce8bcb58a6df3747e2d028fbe016c28d34` 后，仅删除本件scratch `646406265` bytes→0；无进程cwd或残留测试Git仓。实施工作树、证据、共享cache/venv/工具链及他席件均保留。前后df原文与清单见evidence/CLEANUP.json。本片仍待独立复核，不作产品自验收。

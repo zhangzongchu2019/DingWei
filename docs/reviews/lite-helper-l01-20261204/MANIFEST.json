@@ -516,5 +516,12 @@
     "stored_sha256": "4a38e98bb02d0affafbdc5d23ac892f200aa91f2e50c796648f3ed47efa399a4",
     "raw_bytes": 383,
     "stored_bytes": 383
+  },
+  {
+    "file": "CLEANUP.json",
+    "raw_sha256": "a423b36a8d1e0c550ef0ef94d95bf20d4e6d3c1db21d3082e1f5ac711beafe11",
+    "stored_sha256": "a423b36a8d1e0c550ef0ef94d95bf20d4e6d3c1db21d3082e1f5ac711beafe11",
+    "raw_bytes": 1255,
+    "stored_bytes": 1255
   }
 ]

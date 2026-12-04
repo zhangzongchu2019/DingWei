@@ -1,0 +1,22 @@
+{
+  "canonical_private_tmp_removed": [
+    "/tmp/rbt.5OhFaS"
+  ],
+  "at": "2026-12-04T12:59:05.253297+00:00",
+  "prerequisite_remote_tip": "35f2bdce8bcb58a6df3747e2d028fbe016c28d34",
+  "removed": [
+    {
+      "path": "/data/ai-dev-data/c56-lite-l01-scratch",
+      "apparent_bytes": 646406265,
+      "after_bytes": 0,
+      "owner_uid": 1001,
+      "cwd_users": [],
+      "remaining_git_repositories": []
+    }
+  ],
+  "before_df": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1026992672768 284876984320  79% /\noverlay        1373754650624 1026992672768 284876984320  79% /\n/dev/vda3       474918653952  224179625984 231317590016  50% /data/ai-dev-data\n",
+  "after_df": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1026990297088 284879360000  79% /\noverlay        1373754650624 1026990297088 284879360000  79% /\n/dev/vda3       474918653952  223519948800 231977267200  50% /data/ai-dev-data\n",
+  "worktree_retained": "/data/ai-dev-data/wt-coder56-lite-helper-impl-20261204",
+  "evidence_retained": "/data/ai-dev-data/local-run-artifacts/coder56solzzc/lite-helper-l01-20261204",
+  "no_shared_cache_or_other_seat_file_deleted": true
+}
