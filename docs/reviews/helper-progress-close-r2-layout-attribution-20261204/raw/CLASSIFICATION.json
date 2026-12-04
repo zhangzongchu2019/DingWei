@@ -1,0 +1,15 @@
+{
+  "classification": "\u57fa\u7ebf\u65e2\u6709\u3001r71 \u5df2\u4fee",
+  "is_R2_introduced_regression": false,
+  "A_rc": 2,
+  "B_rc": 0,
+  "A_business_failure": "console-pwa-layout-regression.js:65 pwa-only 1280px fixed !== static",
+  "B_pass_cases": 4,
+  "parent_to_original_R2_SOURCE_delta": [
+    "tools/run-browser-regressions.py"
+  ],
+  "old_full_gate_results_unchanged": true,
+  "new_product_change": false,
+  "existing_cb36_change_retained_as_already_pushed_state": true,
+  "r72_requirement": "integrate onto post-r71 main and rerun layout to green; do not treat these baseline reads as an r72 gate"
+}

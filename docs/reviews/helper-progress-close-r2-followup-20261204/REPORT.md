@@ -1,5 +1,8 @@
 # P2BC-PROGRESS-CLOSE-R2 追加复核与回归修复
 
+> **console_pwa_layout 归属更正（父24b/r71冻结件对照）**：指定父24b实跑rc2（fixed!=static），r71冻结296／SOURCE3b实跑rc0，故该格判“基线既有、r71已修”，不算R2新回归。下文将三项UI统称“本件回归”的历史归属对layout不再适用；原命令、原始红和计数保留。补证见[独立归属报告](../helper-progress-close-r2-layout-attribution-20261204/REPORT.md)。已推送cb36的真实产品状态亦在该报告披露，本次无新增产品修复。
+
+
 request_id 49745281。旧5c完整门的Safari双引擎及PWA布局三项均在main基线通过，按本件回归处理，未登记为既有豁免；采用r71精确两Go文件修复后定向三项通过。新SOURCE完整浏览器仍rc2（95/96套rc0），不能报整门通过；最终读数见下表，原报告c203997a7及全部原红保留。
 
 ## 固定坐标与最小修复

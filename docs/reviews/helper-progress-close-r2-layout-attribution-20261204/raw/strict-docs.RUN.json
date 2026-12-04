@@ -1,0 +1,13 @@
+{
+  "cmd": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict",
+    "--no-interactive"
+  ],
+  "rc": 0,
+  "start": "2026-12-04T10:30:19.545938+00:00",
+  "end": "2026-12-04T10:30:20.107581+00:00",
+  "scope": "attribution documentation on unchanged cb36 product"
+}

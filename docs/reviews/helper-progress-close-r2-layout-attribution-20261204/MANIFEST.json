@@ -1,0 +1,74 @@
+[
+  {
+    "path": "raw/A-parent24.log.gz",
+    "sha256": "d3acf0ab296579712678d64dbd013933c4410207829307e9024fc67f340a7d0b",
+    "original_sha256": "de6a623e6aa41bd913cd3591d83d127b9156c40c8abd39a7474ff762da3d1d91",
+    "gzip": true
+  },
+  {
+    "path": "raw/B-r71-frozen296.log.gz",
+    "sha256": "6f735217f50943398a7c528a7444b83785c5b963361293519082e6503141d082",
+    "original_sha256": "a09e6d98908a4c212328d69c800a6628c266e096afaf1a702fe9ff5ae4313fed",
+    "gzip": true
+  },
+  {
+    "path": "raw/BASELINES_DONE",
+    "sha256": "0bb0fa2024474b74af2babd1f06d0c045ce30c5b1ab01ea282943e1395cabb4e",
+    "original_sha256": "0bb0fa2024474b74af2babd1f06d0c045ce30c5b1ab01ea282943e1395cabb4e",
+    "gzip": false
+  },
+  {
+    "path": "raw/CLASSIFICATION.json",
+    "sha256": "ba4c24e5c8cf66d78ae2b9db4b5137ab4a1503e930c04c02d78d5a1b7310f4c4",
+    "original_sha256": "ba4c24e5c8cf66d78ae2b9db4b5137ab4a1503e930c04c02d78d5a1b7310f4c4",
+    "gzip": false
+  },
+  {
+    "path": "raw/SOURCE.json",
+    "sha256": "f70a74a46e772e19a31fe750b350f21319b05016c406af09bc9696557611ba0e",
+    "original_sha256": "f70a74a46e772e19a31fe750b350f21319b05016c406af09bc9696557611ba0e",
+    "gzip": false
+  },
+  {
+    "path": "raw/byte-proof.json",
+    "sha256": "f978894b2da0cf63b993e324d19ec98948deb3ac9ef907fccb7c8f9a89fde64c",
+    "original_sha256": "f978894b2da0cf63b993e324d19ec98948deb3ac9ef907fccb7c8f9a89fde64c",
+    "gzip": false
+  },
+  {
+    "path": "raw/df-before.txt",
+    "sha256": "bf21301cbb8d740c0a891a20d68e8adcc448c395ef4a8873a0360f2412075d36",
+    "original_sha256": "bf21301cbb8d740c0a891a20d68e8adcc448c395ef4a8873a0360f2412075d36",
+    "gzip": false
+  },
+  {
+    "path": "raw/environment-public.json",
+    "sha256": "f5cfb9da01ed44a6ccce90aa6a8cf1caa4d0dd83aad711b357baebcb75873795",
+    "original_sha256": "f5cfb9da01ed44a6ccce90aa6a8cf1caa4d0dd83aad711b357baebcb75873795",
+    "gzip": false
+  },
+  {
+    "path": "raw/exact-baseline-results.json",
+    "sha256": "bcf08d7488ed06e0298ae06a3f6b9800a62c9b6222ff4a3de1e30bc6c8758918",
+    "original_sha256": "bcf08d7488ed06e0298ae06a3f6b9800a62c9b6222ff4a3de1e30bc6c8758918",
+    "gzip": false
+  },
+  {
+    "path": "raw/run-exact-baselines.py",
+    "sha256": "e912aedd3e63fa085bbd8779241f8c74f81cc0d63922641fc03d86b58772de01",
+    "original_sha256": "e912aedd3e63fa085bbd8779241f8c74f81cc0d63922641fc03d86b58772de01",
+    "gzip": false
+  },
+  {
+    "path": "raw/strict-docs.RUN.json",
+    "sha256": "38dac97036a5065118486192e5ee9dce3934af4781b14e3b059fce8c597b50f2",
+    "original_sha256": "38dac97036a5065118486192e5ee9dce3934af4781b14e3b059fce8c597b50f2",
+    "gzip": false
+  },
+  {
+    "path": "raw/strict-docs.log.gz",
+    "sha256": "c074ad4c32c53a01eee5c4172b0bb1e664491f1c3770e482f9457081545e3f0d",
+    "original_sha256": "3b55a411339548e226965b377b08297a9388d3f77d15baec66ee27bfde4100b2",
+    "gzip": true
+  }
+]
