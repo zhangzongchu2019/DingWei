@@ -1,0 +1,17 @@
+{
+  "historical_checkpoint": "807c3e795f8a960a653f5f6a90ebcade78e8ae62",
+  "files": [
+    {
+      "path": "docs/reviews/helper-progress-close-r2-followup-20261204/evidence/system-dependencies/libsecret-1-0.package-index.stanza",
+      "size": 1469,
+      "sha256": "27f8437cf7f9295b358523b046a672e86cd952803bd64a05d8d85dd4081ee2b7"
+    },
+    {
+      "path": "docs/reviews/helper-progress-close-r2-followup-20261204/evidence/system-dependencies/libsecret-common.package-index.stanza",
+      "size": 1389,
+      "sha256": "9a96ad8b95f47f6149f3ea13a2e715faabceaf75d252815e7e59ccb39bf6e074"
+    }
+  ],
+  "cause": ".gitignore:18:*secret*",
+  "utc": "2026-12-04T21:08:10.081147+00:00"
+}
