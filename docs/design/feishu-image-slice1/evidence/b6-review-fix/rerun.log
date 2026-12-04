@@ -1,0 +1,871 @@
+=== ISOLATED RERUN: two m8 flakes (no concurrent load) ===
+ok  	github.com/zhangzongchu2019/dingwei/internal/m8	19.846s
+M8FLAKE_RC=0
+=== VERSION PACKAGE (allowlist companion fix) ===
+ok  	github.com/zhangzongchu2019/dingwei/internal/version	3.186s
+?   	github.com/zhangzongchu2019/dingwei/internal/model	[no test files]
+2026/12/04 15:52:54 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 15:52:54 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/04 15:53:11 newplat migrate: applied 0001_core_baseline.sql, 0100_identity_baseline.sql, 0101_group_communication.sql, 0102_device_claim.sql, 0103_agent_last_source_r31.sql, 0104_np_session_created_at.sql, 0105_extseat.sql, 0106_tempgroup.sql, 0107_mcpgw_oauth.sql, 0108_extseat_short_name.sql, 0110_extseat_expect_reply.sql, 0111_extseat_feishu_copy.sql, 0112_np_agent_display_name.sql, 0113_extseat_groups.sql, 0114_agent_feishu_summary_copy.sql, 0115_mcpgw_dcr.sql, 0116_extseat_dedup.sql, 0117_live_consent_targets.sql, 0118_feishu_reply_route_phase1.sql, 0119_feishu_account_observation.sql, 0120_default_rules_distribution.sql, 0122_feishu_contacts.sql, 0125_feishu_inbound_media.sql, 0200_hosted_r30_baseline.sql, 0201_hosted_node_access_r31.sql, 0300_console_transport_slot.sql
+2026/12/04 15:53:54 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:53:54 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:53:58 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 15:53:58 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/04 15:54:06 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+2026/12/04 15:54:07 hosted quota: owner/ops destination configuration incomplete; missing routes stay pending, owner release requires explicit identity configuration
+2026/12/04 15:54:13 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 15:54:13 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/04 15:54:13 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+2026/12/04 15:54:14 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 15:54:14 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/04 15:54:14 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 15:54:14 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/04 15:54:23 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+2026/12/04 15:54:30 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 15:54:30 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/04 15:54:30 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+2026/12/04 15:54:30 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 15:54:30 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/04 15:54:30 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+2026/12/04 15:54:30 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 15:54:30 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/04 15:54:30 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+2026/12/04 15:54:31 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 15:54:31 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/04 15:54:31 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+2026/12/04 15:54:31 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 15:54:31 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/04 15:54:31 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+2026/12/04 15:54:31 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 15:54:31 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/04 15:54:31 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+2026/12/04 15:54:32 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 15:54:32 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/04 15:54:32 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+2026/12/04 15:54:32 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 15:54:32 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/04 15:54:33 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 15:54:33 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/04 15:54:33 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+2026/12/04 15:54:42 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 15:54:42 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/04 15:54:42 session handshake timing key_id=u_zzc session=fixture total=4ms register=2ms accept=0s conn_seq=0s onboard=1ms register_lock=0s
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[2,2,0,0,623],"types":{"capabilities":[1,1,0,0,263],"outbound":[1,1,0,0,360]}},"ingress_sources":[{"authenticated_session":"fixture","items":2}],"last_worker_type":"other","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":5,"authenticated_source":"hub"}],"outbound_types":{"other":[5,5,0]},"peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":360,"queue_peak_items":1,"reader_age_ms":3022,"reader_frame_bytes":360,"reader_frame_type":"text","reason":"peer_normal","session":"fixture","utc":"2026-12-04T15:54:46.215697127Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":747,"write_budget_ms":20000,"write_bytes":321}
+2026/12/04 15:54:46 session handshake timing key_id=u_zzc session=fixture total=3ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":2,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[2,2,0,0,657],"types":{"capabilities":[1,1,0,0,263],"other":[1,1,0,0,394]}},"ingress_sources":[{"authenticated_session":"fixture","items":2}],"last_worker_type":"other","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":4,"authenticated_source":"hub"}],"outbound_types":{"other":[4,4,0]},"peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":394,"queue_peak_items":1,"reader_age_ms":314,"reader_frame_bytes":394,"reader_frame_type":"text","reason":"peer_normal","session":"fixture","utc":"2026-12-04T15:54:46.611399026Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":313,"write_budget_ms":20000,"write_bytes":551}
+2026/12/04 15:54:48 WARN external dispatch guard denied
+2026/12/04 15:54:48 WARN external sending paused
+2026/12/04 15:54:48 WARN external sending fence unavailable
+2026/12/04 15:54:49 INFO external API acceptance persisted
+2026/12/04 15:54:50 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 15:54:50 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/04 15:54:50 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+2026/12/04 15:54:50 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 15:54:50 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/04 15:54:50 [Info] [client ready]
+2026/12/04 15:54:51 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 15:54:51 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/04 15:54:52 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 15:54:52 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/04 15:54:52 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 15:54:52 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/04 15:54:54 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:54:54 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:54:58 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:54:58 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:55:13 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:55:13 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:55:14 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:55:14 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:55:14 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:55:14 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:55:30 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 15:55:30 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/04 15:55:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:55:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:55:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:55:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:55:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:55:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:55:31 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:55:31 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:55:31 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:55:31 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:55:31 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:55:31 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:55:32 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:55:32 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:55:32 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:55:32 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:55:33 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:55:33 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:55:41 hosted quota: owner/ops destination configuration incomplete; missing routes stay pending, owner release requires explicit identity configuration
+2026/12/04 15:55:47 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 15:55:47 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/04 15:55:50 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:55:50 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:55:50 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:55:50 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:55:51 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:55:54 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:55:54 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:55:58 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:55:58 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:55:59 hosted quota: owner/ops destination configuration incomplete; missing routes stay pending, owner release requires explicit identity configuration
+2026/12/04 15:56:04 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 15:56:04 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/04 15:56:13 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:56:13 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:56:14 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:56:14 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:56:14 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:56:14 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:56:15 hosted quota: owner/ops destination configuration incomplete; missing routes stay pending, owner release requires explicit identity configuration
+2026/12/04 15:56:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:56:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:56:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:56:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:56:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:56:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:56:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:56:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:56:31 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:56:31 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:56:31 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:56:31 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:56:31 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:56:31 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:56:32 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:56:32 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:56:32 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:56:32 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:56:33 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:56:33 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:56:47 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:56:47 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:56:50 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:56:50 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:56:50 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:56:50 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:56:51 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:56:54 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:56:54 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:56:58 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:56:58 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:57:04 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:57:04 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:57:13 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:57:13 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:57:14 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:57:14 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:57:14 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:57:14 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:57:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:57:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:57:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:57:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:57:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:57:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:57:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:57:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:57:31 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:57:31 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:57:31 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:57:31 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:57:31 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:57:31 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:57:32 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:57:32 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:57:32 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:57:32 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:57:33 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:57:33 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:57:47 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:57:47 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:57:50 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:57:50 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:57:50 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:57:50 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:57:51 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:57:54 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:57:54 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:57:58 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:57:58 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:58:04 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:58:04 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:58:13 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:58:13 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:58:14 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:58:14 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:58:14 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:58:14 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:58:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:58:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:58:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:58:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:58:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:58:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:58:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:58:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:58:31 newplat migrate: applied 0001_core_baseline.sql, 0100_identity_baseline.sql, 0101_group_communication.sql, 0102_device_claim.sql, 0103_agent_last_source_r31.sql, 0104_np_session_created_at.sql, 0105_extseat.sql, 0106_tempgroup.sql, 0107_mcpgw_oauth.sql, 0108_extseat_short_name.sql, 0110_extseat_expect_reply.sql, 0111_extseat_feishu_copy.sql, 0112_np_agent_display_name.sql, 0113_extseat_groups.sql, 0114_agent_feishu_summary_copy.sql, 0115_mcpgw_dcr.sql, 0116_extseat_dedup.sql, 0117_live_consent_targets.sql, 0118_feishu_reply_route_phase1.sql, 0119_feishu_account_observation.sql, 0120_default_rules_distribution.sql, 0122_feishu_contacts.sql, 0125_feishu_inbound_media.sql, 0200_hosted_r30_baseline.sql, 0201_hosted_node_access_r31.sql, 0300_console_transport_slot.sql
+2026/12/04 15:58:31 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:58:31 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:58:31 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:58:31 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:58:31 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:58:31 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:58:32 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:58:32 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:58:32 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:58:32 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:58:33 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:58:33 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:58:46 newplat migrate: applied 0001_core_baseline.sql, 0100_identity_baseline.sql, 0101_group_communication.sql, 0102_device_claim.sql, 0103_agent_last_source_r31.sql, 0104_np_session_created_at.sql, 0105_extseat.sql, 0106_tempgroup.sql, 0107_mcpgw_oauth.sql, 0108_extseat_short_name.sql, 0110_extseat_expect_reply.sql, 0111_extseat_feishu_copy.sql, 0112_np_agent_display_name.sql, 0113_extseat_groups.sql, 0114_agent_feishu_summary_copy.sql, 0115_mcpgw_dcr.sql, 0116_extseat_dedup.sql, 0117_live_consent_targets.sql, 0118_feishu_reply_route_phase1.sql, 0119_feishu_account_observation.sql, 0120_default_rules_distribution.sql, 0122_feishu_contacts.sql, 0125_feishu_inbound_media.sql, 0200_hosted_r30_baseline.sql, 0201_hosted_node_access_r31.sql, 0300_console_transport_slot.sql
+2026/12/04 15:58:47 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:58:47 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:58:50 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:58:50 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:58:50 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:58:50 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:58:51 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:58:54 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:58:54 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:58:58 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:58:58 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:59:03 newplat migrate: applied 0001_core_baseline.sql, 0100_identity_baseline.sql, 0101_group_communication.sql, 0102_device_claim.sql, 0103_agent_last_source_r31.sql, 0104_np_session_created_at.sql, 0105_extseat.sql, 0106_tempgroup.sql, 0107_mcpgw_oauth.sql, 0108_extseat_short_name.sql, 0110_extseat_expect_reply.sql, 0111_extseat_feishu_copy.sql, 0112_np_agent_display_name.sql, 0113_extseat_groups.sql, 0114_agent_feishu_summary_copy.sql, 0115_mcpgw_dcr.sql, 0116_extseat_dedup.sql, 0117_live_consent_targets.sql, 0118_feishu_reply_route_phase1.sql, 0119_feishu_account_observation.sql, 0120_default_rules_distribution.sql, 0122_feishu_contacts.sql, 0125_feishu_inbound_media.sql, 0200_hosted_r30_baseline.sql, 0201_hosted_node_access_r31.sql, 0300_console_transport_slot.sql
+2026/12/04 15:59:04 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:59:04 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:59:13 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:59:13 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:59:14 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:59:14 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:59:14 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:59:14 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:59:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:59:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:59:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:59:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:59:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:59:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:59:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:59:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:59:31 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:59:31 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:59:31 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:59:31 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:59:31 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:59:31 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:59:32 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:59:32 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:59:32 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:59:32 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:59:33 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:59:33 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:59:47 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:59:47 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:59:50 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:59:50 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:59:50 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:59:50 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:59:51 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:59:54 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:59:54 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 15:59:58 delivery expiry sweep failed: sql: database is closed
+2026/12/04 15:59:58 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:00:04 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:00:04 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:00:13 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:00:13 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:00:14 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:00:14 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:00:14 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:00:14 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:00:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:00:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:00:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:00:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:00:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:00:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:00:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:00:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:00:31 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:00:31 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:00:31 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:00:31 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:00:31 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:00:31 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:00:32 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:00:32 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:00:32 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:00:32 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:00:33 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:00:33 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:00:47 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:00:47 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:00:50 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:00:50 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:00:50 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:00:50 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:00:51 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:00:54 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:00:54 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:00:58 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:00:58 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:01:04 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:01:04 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:01:13 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:01:13 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:01:14 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:01:14 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:01:14 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:01:14 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:01:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:01:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:01:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:01:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:01:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:01:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:01:30 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:01:30 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:01:31 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:01:31 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:01:31 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:01:31 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:01:31 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:01:31 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:01:32 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:01:32 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:01:32 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:01:32 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:01:33 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:01:33 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:01:47 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:01:47 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:01:50 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:01:50 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:01:50 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:01:50 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:01:51 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:01:54 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:01:54 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:01:58 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:01:58 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:02:04 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:02:04 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:02:13 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:02:13 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:02:14 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+2026/12/04 16:02:14 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:02:14 delivery expiry sweep failed: sql: database is closed
+2026/12/04 16:02:14 amr heartbeat events=0 opened=0 active=0 queued=0 closed=0 incomplete=0 failed=0 non_candidate=0 candidate_rejected=0 candidate_ready=0 dispatched=0 fragment_append=0 fragment_snapshot=0 fragment_dup=0 late_after_terminal=0 legacy_dropped=0 view_backfill_dropped=0 targets_attempted=0 targets_dispatched=0 targets_failed=0 queue_underflow=0 notifications_sent=0 notifications_suppressed=0 reply_origin_routed=0 reply_origin_skipped=0 reply_origin_unavailable=0 terminal_unknown=map[] structured_failure_min_version=0.1.3.0 rejected_events=0 missing_identity_or_replay=0 partial_turn_identity_rejected=0 top_invariant=true closed_invariant=true
+panic: test timed out after 10m0s
+running tests:
+	TestB6NameInvalidRejected (9s)
+
+goroutine 20626 [running]:
+testing.(*M).startAlarm.func1()
+	/usr/lib/go-1.22/src/testing/testing.go:2366 +0x385
+created by time.goFunc
+	/usr/lib/go-1.22/src/time/sleep.go:177 +0x2d
+
+goroutine 1 [chan receive]:
+testing.(*T).Run(0xc0000e84e0, {0x1ef20db?, 0x0?}, 0x20cdea8)
+	/usr/lib/go-1.22/src/testing/testing.go:1750 +0x3ab
+testing.runTests.func1(0xc0000e84e0)
+	/usr/lib/go-1.22/src/testing/testing.go:2161 +0x37
+testing.tRunner(0xc0000e84e0, 0xc00063fc70)
+	/usr/lib/go-1.22/src/testing/testing.go:1689 +0xfb
+testing.runTests(0xc000144030, {0x31a4980, 0xd2, 0xd2}, {0x1?, 0x51a40e?, 0x31a9640?})
+	/usr/lib/go-1.22/src/testing/testing.go:2159 +0x445
+testing.(*M).Run(0xc00015be00)
+	/usr/lib/go-1.22/src/testing/testing.go:2027 +0x68b
+main.main()
+	_testmain.go:471 +0x16c
+
+goroutine 20591 [IO wait]:
+internal/poll.runtime_pollWait(0x7c73c4b27d78, 0x72)
+	/usr/lib/go-1.22/src/runtime/netpoll.go:345 +0x85
+internal/poll.(*pollDesc).wait(0xc000442000?, 0xc000d52000?, 0x0)
+	/usr/lib/go-1.22/src/internal/poll/fd_poll_runtime.go:84 +0x27
+internal/poll.(*pollDesc).waitRead(...)
+	/usr/lib/go-1.22/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Read(0xc000442000, {0xc000d52000, 0x2000, 0x2000})
+	/usr/lib/go-1.22/src/internal/poll/fd_unix.go:164 +0x27a
+net.(*netFD).Read(0xc000442000, {0xc000d52000?, 0x44c239?, 0x0?})
+	/usr/lib/go-1.22/src/net/fd_posix.go:55 +0x25
+net.(*conn).Read(0xc000d42020, {0xc000d52000?, 0x475e46?, 0xc000104700?})
+	/usr/lib/go-1.22/src/net/net.go:179 +0x45
+github.com/jackc/pgx/v5/pgconn/internal/bgreader.(*BGReader).Read(0xc000a92180, {0xc000d52000, 0x2000, 0x2000})
+	/home/is3/go/pkg/mod/github.com/jackc/pgx/v5@v5.7.1/pgconn/internal/bgreader/bgreader.go:100 +0xd7
+io.ReadAtLeast({0x22d8160, 0xc000a92180}, {0xc000d52000, 0x2000, 0x2000}, 0x5)
+	/usr/lib/go-1.22/src/io/io.go:335 +0x90
+github.com/jackc/pgx/v5/pgproto3.(*chunkReader).Next(0xc0007da5a0, 0x5)
+	/home/is3/go/pkg/mod/github.com/jackc/pgx/v5@v5.7.1/pgproto3/chunkreader.go:80 +0x291
+github.com/jackc/pgx/v5/pgproto3.(*Frontend).Receive(0xc000d78908)
+	/home/is3/go/pkg/mod/github.com/jackc/pgx/v5@v5.7.1/pgproto3/frontend.go:307 +0x3c
+github.com/jackc/pgx/v5/pgconn.(*PgConn).peekMessage(0xc0000df208)
+	/home/is3/go/pkg/mod/github.com/jackc/pgx/v5@v5.7.1/pgconn/pgconn.go:547 +0x14a
+github.com/jackc/pgx/v5/pgconn.(*PgConn).receiveMessage(0xc0000df208)
+	/home/is3/go/pkg/mod/github.com/jackc/pgx/v5@v5.7.1/pgconn/pgconn.go:567 +0x1c
+github.com/jackc/pgx/v5/pgconn.(*MultiResultReader).receiveMessage(0xc0000df320)
+	/home/is3/go/pkg/mod/github.com/jackc/pgx/v5@v5.7.1/pgconn/pgconn.go:1434 +0x25
+github.com/jackc/pgx/v5/pgconn.(*MultiResultReader).NextResult(0xc0000df320)
+	/home/is3/go/pkg/mod/github.com/jackc/pgx/v5@v5.7.1/pgconn/pgconn.go:1462 +0x4b
+github.com/jackc/pgx/v5.(*Conn).execSimpleProtocol(0x1aaeb80?, {0x22e37b0?, 0x320b1e0?}, {0xc00012d000?, 0xc0008d70e0?}, {0x320b1e0?, 0x1?, 0x22e37b0?})
+	/home/is3/go/pkg/mod/github.com/jackc/pgx/v5@v5.7.1/conn.go:562 +0xb0
+github.com/jackc/pgx/v5.(*Conn).exec(0xc0008566c0, {0x22e37b0, 0x320b1e0}, {0xc00012d000, 0x7ac}, {0x320b1e0?, 0x409197?, 0x50?})
+	/home/is3/go/pkg/mod/github.com/jackc/pgx/v5@v5.7.1/conn.go:547 +0x558
+github.com/jackc/pgx/v5.(*Conn).Exec(0xc0008566c0, {0x22e37b0?, 0x320b1e0?}, {0xc00012d000, 0x7ac}, {0x320b1e0, 0x0, 0x0})
+	/home/is3/go/pkg/mod/github.com/jackc/pgx/v5@v5.7.1/conn.go:466 +0x12f
+github.com/jackc/pgx/v5/stdlib.(*Conn).ExecContext(0xc000d4c160, {0x22e37b0, 0x320b1e0}, {0xc00012d000, 0x7ac}, {0x320b1e0, 0x0, 0x0?})
+	/home/is3/go/pkg/mod/github.com/jackc/pgx/v5@v5.7.1/stdlib/sql.go:475 +0x248
+database/sql.ctxDriverExec({0x22e37b0?, 0x320b1e0?}, {0x7c73c4ada9a0?, 0xc000d4c160?}, {0x0?, 0x0?}, {0xc00012d000?, 0x0?}, {0x320b1e0, 0x0, ...})
+	/usr/lib/go-1.22/src/database/sql/ctxutil.go:31 +0xd7
+database/sql.(*DB).execDC.func2()
+	/usr/lib/go-1.22/src/database/sql/sql.go:1703 +0x159
+database/sql.withLock({0x22dcb08, 0xc000a26120}, 0xc000056cc8)
+	/usr/lib/go-1.22/src/database/sql/sql.go:3530 +0x82
+database/sql.(*DB).execDC(0x2?, {0x22e37b0, 0x320b1e0}, 0xc000a26120, 0x61aca0?, {0xc00012d000, 0x7ac}, {0x0, 0x0, 0x0})
+	/usr/lib/go-1.22/src/database/sql/sql.go:1698 +0x229
+database/sql.(*Tx).ExecContext(0xc000442a00, {0x22e37b0, 0x320b1e0}, {0xc00012d000, 0x7ac}, {0x0, 0x0, 0x0})
+	/usr/lib/go-1.22/src/database/sql/sql.go:2506 +0xad
+github.com/zhangzongchu2019/dingwei/internal/repo.Tx.Exec(...)
+	/home/is3/dw-imgslice1/internal/repo/pool.go:106
+github.com/zhangzongchu2019/dingwei/internal/store/migrate.applyOne.func1({0xc000442a00, {{0x0, 0x0}, {0x0, 0x0}, 0x1, 0x1, 0x0, {0x0, 0x0}, ...}})
+	/home/is3/dw-imgslice1/internal/store/migrate/migrate.go:418 +0x38f
+github.com/zhangzongchu2019/dingwei/internal/repo.(*Pool).InTx(0x0?, {0x22e37b0?, 0x320b1e0?}, {{0x0, 0x0}, {0x0, 0x0}, 0x1, 0x1, 0x0, ...}, ...)
+	/home/is3/dw-imgslice1/internal/repo/pool.go:127 +0x17e
+github.com/zhangzongchu2019/dingwei/internal/store/migrate.applyOne({0x22e37b0, 0x320b1e0}, 0xc0009e0ed0, {{0x0, 0x0}, {0x0, 0x0}, 0x1, 0x1, 0x0, ...}, ...)
+	/home/is3/dw-imgslice1/internal/store/migrate/migrate.go:394 +0x235
+github.com/zhangzongchu2019/dingwei/internal/store/migrate.migrateEntries({0x22e37b0, 0x320b1e0}, 0xc0009e0ed0, {0xc000c33508?, 0x1a?, 0x0?}, {0x22d6860?, 0x320b1e0?}, {0xc0000577c8, 0x5, ...})
+	/home/is3/dw-imgslice1/internal/store/migrate/migrate.go:366 +0xb5a
+github.com/zhangzongchu2019/dingwei/internal/store/migrate.Migrate({0x22e37b0, 0x320b1e0}, 0xc0009e0ed0, {0xc0000577c8, 0x5, 0x5})
+	/home/is3/dw-imgslice1/internal/store/migrate/migrate.go:283 +0x105
+github.com/zhangzongchu2019/dingwei/internal/hosted.(*Store).ApplySchema(0xc00063af00, {0x22e37b0, 0x320b1e0})
+	/home/is3/dw-imgslice1/internal/hosted/store.go:47 +0xda
+github.com/zhangzongchu2019/dingwei/cmd/workpulse.mkHostedDeps(0xc000594340)
+	/home/is3/dw-imgslice1/cmd/workpulse/hosted_routes_test.go:156 +0x165
+github.com/zhangzongchu2019/dingwei/cmd/workpulse.mkRig(0xc000594340)
+	/home/is3/dw-imgslice1/cmd/workpulse/hosted_integration_test.go:34 +0x65
+github.com/zhangzongchu2019/dingwei/cmd/workpulse.TestB6NameInvalidRejected(0xc000594340)
+	/home/is3/dw-imgslice1/cmd/workpulse/hosted_integration_test.go:284 +0x27
+testing.tRunner(0xc000594340, 0x20cdea8)
+	/usr/lib/go-1.22/src/testing/testing.go:1689 +0xfb
+created by testing.(*T).Run in goroutine 1
+	/usr/lib/go-1.22/src/testing/testing.go:1742 +0x390
+
+goroutine 1226 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*amrProcessor).run(0xc000534960)
+	/home/is3/dw-imgslice1/internal/m8/amr.go:900 +0x22f
+created by github.com/zhangzongchu2019/dingwei/internal/m8.newAMRProcessor in goroutine 1124
+	/home/is3/dw-imgslice1/internal/m8/amr.go:333 +0x5cb
+
+goroutine 1123 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).runCapabilityPendingCleanup(0xc00062b808, {0x22e37b0, 0x320b1e0}, 0xc000b775c0, 0xc000b84e40)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:135 +0xb3
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1.1(0xc00006ffb8?, 0x614c3c?, 0xc00006ffd0?)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:124 +0x8b
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1()
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:125 +0x1f
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork.func1()
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x34
+created by github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork in goroutine 1014
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x92
+
+goroutine 2379 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).runCapabilityPendingCleanup(0xc000a08808, {0x22e37b0, 0x320b1e0}, 0xc00088fbc0, 0xc0008accc0)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:135 +0xb3
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1.1(0xc0005cafb8?, 0x614c3c?, 0xc0005cafd0?)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:124 +0x8b
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1()
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:125 +0x1f
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork.func1()
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x34
+created by github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork in goroutine 2140
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x92
+
+goroutine 2099 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*amrProcessor).run(0xc0006c01e0)
+	/home/is3/dw-imgslice1/internal/m8/amr.go:900 +0x22f
+created by github.com/zhangzongchu2019/dingwei/internal/m8.newAMRProcessor in goroutine 1993
+	/home/is3/dw-imgslice1/internal/m8/amr.go:333 +0x5cb
+
+goroutine 16347 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*amrProcessor).run(0xc0006c0b40)
+	/home/is3/dw-imgslice1/internal/m8/amr.go:900 +0x22f
+created by github.com/zhangzongchu2019/dingwei/internal/m8.newAMRProcessor in goroutine 16245
+	/home/is3/dw-imgslice1/internal/m8/amr.go:333 +0x5cb
+
+goroutine 1391 [select, 1 minutes]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).runCapabilityPendingCleanup(0xc000518808, {0x22e37b0, 0x320b1e0}, 0xc000051320, 0xc0008cb740)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:135 +0xb3
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1.1(0xc000731fb8?, 0x614c3c?, 0xc000731fd0?)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:124 +0x8b
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1()
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:125 +0x1f
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork.func1()
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x34
+created by github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork in goroutine 1282
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x92
+
+goroutine 1561 [select, 1 minutes]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*amrProcessor).run(0xc000534d20)
+	/home/is3/dw-imgslice1/internal/m8/amr.go:900 +0x22f
+created by github.com/zhangzongchu2019/dingwei/internal/m8.newAMRProcessor in goroutine 1459
+	/home/is3/dw-imgslice1/internal/m8/amr.go:333 +0x5cb
+
+goroutine 20576 [IO wait]:
+internal/poll.runtime_pollWait(0x7c73c4b27998, 0x72)
+	/usr/lib/go-1.22/src/runtime/netpoll.go:345 +0x85
+internal/poll.(*pollDesc).wait(0xc000d7b440?, 0xc000c34000?, 0x1)
+	/usr/lib/go-1.22/src/internal/poll/fd_poll_runtime.go:84 +0x27
+internal/poll.(*pollDesc).waitRead(...)
+	/usr/lib/go-1.22/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Read(0xc000d7b440, {0xc000c34000, 0x8000, 0x8000})
+	/usr/lib/go-1.22/src/internal/poll/fd_unix.go:164 +0x27a
+os.(*File).read(...)
+	/usr/lib/go-1.22/src/os/file_posix.go:29
+os.(*File).Read(0xc0009e0ea8, {0xc000c34000?, 0x5fc?, 0xc000712000?})
+	/usr/lib/go-1.22/src/os/file.go:118 +0x52
+io.copyBuffer({0x22d6280, 0xc000b3a040}, {0x22d61c0, 0xc0009e0ec0}, {0x0, 0x0, 0x0})
+	/usr/lib/go-1.22/src/io/io.go:429 +0x191
+io.Copy(...)
+	/usr/lib/go-1.22/src/io/io.go:388
+os.genericWriteTo(0xc0009e0ea8?, {0x22d6280, 0xc000b3a040})
+	/usr/lib/go-1.22/src/os/file.go:269 +0x58
+os.(*File).WriteTo(0xc0009e0ea8, {0x22d6280, 0xc000b3a040})
+	/usr/lib/go-1.22/src/os/file.go:247 +0x9c
+io.copyBuffer({0x22d6280, 0xc000b3a040}, {0x22d6220, 0xc0009e0ea8}, {0x0, 0x0, 0x0})
+	/usr/lib/go-1.22/src/io/io.go:411 +0x9d
+io.Copy(...)
+	/usr/lib/go-1.22/src/io/io.go:388
+os/exec.(*Cmd).writerDescriptor.func1()
+	/usr/lib/go-1.22/src/os/exec/exec.go:577 +0x34
+os/exec.(*Cmd).Start.func2(0x20cdea8?)
+	/usr/lib/go-1.22/src/os/exec/exec.go:724 +0x2c
+created by os/exec.(*Cmd).Start in goroutine 20591
+	/usr/lib/go-1.22/src/os/exec/exec.go:723 +0x9ab
+
+goroutine 1568 [select, 1 minutes]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).runCapabilityPendingCleanup(0xc000519008, {0x22e37b0, 0x320b1e0}, 0xc0006b5500, 0xc0009954a0)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:135 +0xb3
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1.1(0xc00047ea20?, 0x0?, 0xc0007377d0?)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:124 +0x8b
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1()
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:125 +0x1f
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork.func1()
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x34
+created by github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork in goroutine 1459
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x92
+
+goroutine 1384 [select, 1 minutes]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*amrProcessor).run(0xc000534b40)
+	/home/is3/dw-imgslice1/internal/m8/amr.go:900 +0x22f
+created by github.com/zhangzongchu2019/dingwei/internal/m8.newAMRProcessor in goroutine 1282
+	/home/is3/dw-imgslice1/internal/m8/amr.go:333 +0x5cb
+
+goroutine 3261 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).runCapabilityPendingCleanup(0xc000a09008, {0x22e37b0, 0x320b1e0}, 0xc000a9a9c0, 0xc0009f5320)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:135 +0xb3
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1.1(0xc000a17fb8?, 0x614c3c?, 0xc000a17fd0?)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:124 +0x8b
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1()
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:125 +0x1f
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork.func1()
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x34
+created by github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork in goroutine 3121
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x92
+
+goroutine 2372 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*amrProcessor).run(0xc0005352c0)
+	/home/is3/dw-imgslice1/internal/m8/amr.go:900 +0x22f
+created by github.com/zhangzongchu2019/dingwei/internal/m8.newAMRProcessor in goroutine 2140
+	/home/is3/dw-imgslice1/internal/m8/amr.go:333 +0x5cb
+
+goroutine 1965 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*amrProcessor).run(0xc0005350e0)
+	/home/is3/dw-imgslice1/internal/m8/amr.go:900 +0x22f
+created by github.com/zhangzongchu2019/dingwei/internal/m8.newAMRProcessor in goroutine 1866
+	/home/is3/dw-imgslice1/internal/m8/amr.go:333 +0x5cb
+
+goroutine 2106 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).runCapabilityPendingCleanup(0xc000698808, {0x22e37b0, 0x320b1e0}, 0xc000869740, 0xc000994e40)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:135 +0xb3
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1.1(0xc000025738?, 0xc0008b5100?, 0xc000601fd0?)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:124 +0x8b
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1()
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:125 +0x1f
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork.func1()
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x34
+created by github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork in goroutine 1993
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x92
+
+goroutine 508 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*amrProcessor).run(0xc0005343c0)
+	/home/is3/dw-imgslice1/internal/m8/amr.go:900 +0x22f
+created by github.com/zhangzongchu2019/dingwei/internal/m8.newAMRProcessor in goroutine 516
+	/home/is3/dw-imgslice1/internal/m8/amr.go:333 +0x5cb
+
+goroutine 20577 [IO wait]:
+internal/poll.runtime_pollWait(0x7c73c41e9ba8, 0x72)
+	/usr/lib/go-1.22/src/runtime/netpoll.go:345 +0x85
+internal/poll.(*pollDesc).wait(0xc000d7b380?, 0xc000c3e16b?, 0x1)
+	/usr/lib/go-1.22/src/internal/poll/fd_poll_runtime.go:84 +0x27
+internal/poll.(*pollDesc).waitRead(...)
+	/usr/lib/go-1.22/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Read(0xc000d7b380, {0xc000c3e16b, 0xfe95, 0xfe95})
+	/usr/lib/go-1.22/src/internal/poll/fd_unix.go:164 +0x27a
+os.(*File).read(...)
+	/usr/lib/go-1.22/src/os/file_posix.go:29
+os.(*File).Read(0xc0009e0e98, {0xc000c3e16b?, 0x40bdc0?, 0xc000104700?})
+	/usr/lib/go-1.22/src/os/file.go:118 +0x52
+bufio.(*Scanner).Scan(0xc000a196f0)
+	/usr/lib/go-1.22/src/bufio/scan.go:219 +0x81e
+github.com/zhangzongchu2019/dingwei/internal/store/pgtest.(*protocol).run(0xc000b3a080, {0x22d6220?, 0xc0009e0e98?})
+	/home/is3/dw-imgslice1/internal/store/pgtest/pgtest.go:370 +0x113
+created by github.com/zhangzongchu2019/dingwei/internal/store/pgtest.newProtocol in goroutine 20591
+	/home/is3/dw-imgslice1/internal/store/pgtest/pgtest.go:361 +0x11a
+
+goroutine 17632 [select, 1 minutes]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).runCapabilityPendingCleanup(0xc000909808, {0x22e37b0, 0x320b1e0}, 0xc0007d3800, 0xc0009fb680)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:135 +0xb3
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1.1(0xc000a38240?, 0x0?, 0xc000a1a7d0?)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:124 +0x8b
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1()
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:125 +0x1f
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork.func1()
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x34
+created by github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork in goroutine 17523
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x92
+
+goroutine 611 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).runCapabilityPendingCleanup(0xc00062a808, {0x22e37b0, 0x320b1e0}, 0xc000b76300, 0xc000ae6ae0)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:135 +0xb3
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1.1(0xc000a147b8?, 0x614c3c?, 0xc000a147d0?)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:124 +0x8b
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1()
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:125 +0x1f
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork.func1()
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x34
+created by github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork in goroutine 516
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x92
+
+goroutine 17625 [select, 1 minutes]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*amrProcessor).run(0xc000535680)
+	/home/is3/dw-imgslice1/internal/m8/amr.go:900 +0x22f
+created by github.com/zhangzongchu2019/dingwei/internal/m8.newAMRProcessor in goroutine 17523
+	/home/is3/dw-imgslice1/internal/m8/amr.go:333 +0x5cb
+
+goroutine 16354 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).runCapabilityPendingCleanup(0xc000908008, {0x22e37b0, 0x320b1e0}, 0xc00088e5a0, 0xc0000b39e0)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:135 +0xb3
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1.1(0xc0005c57b8?, 0x614c3c?, 0xc0005c57d0?)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:124 +0x8b
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1()
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:125 +0x1f
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork.func1()
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x34
+created by github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork in goroutine 16245
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x92
+
+goroutine 2258 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*amrProcessor).run(0xc0006c03c0)
+	/home/is3/dw-imgslice1/internal/m8/amr.go:900 +0x22f
+created by github.com/zhangzongchu2019/dingwei/internal/m8.newAMRProcessor in goroutine 2140
+	/home/is3/dw-imgslice1/internal/m8/amr.go:333 +0x5cb
+
+goroutine 263 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*amrProcessor).run(0xc000534000)
+	/home/is3/dw-imgslice1/internal/m8/amr.go:900 +0x22f
+created by github.com/zhangzongchu2019/dingwei/internal/m8.newAMRProcessor in goroutine 80
+	/home/is3/dw-imgslice1/internal/m8/amr.go:333 +0x5cb
+
+goroutine 1707 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).runCapabilityPendingCleanup(0xc000698008, {0x22e37b0, 0x320b1e0}, 0xc000714000, 0xc000b92ea0)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:135 +0xb3
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1.1(0xc000b77da0?, 0x0?, 0xc0004f6fd0?)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:124 +0x8b
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1()
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:125 +0x1f
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork.func1()
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x34
+created by github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork in goroutine 1459
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x92
+
+goroutine 16457 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*amrProcessor).run(0xc0006c0d20)
+	/home/is3/dw-imgslice1/internal/m8/amr.go:900 +0x22f
+created by github.com/zhangzongchu2019/dingwei/internal/m8.newAMRProcessor in goroutine 16355
+	/home/is3/dw-imgslice1/internal/m8/amr.go:333 +0x5cb
+
+goroutine 270 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).runCapabilityPendingCleanup(0xc00062a008, {0x22e37b0, 0x320b1e0}, 0xc0006300c0, 0xc0009fb1a0)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:135 +0xb3
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1.1(0xc0005ca7b8?, 0x614c3c?, 0xc0005ca7d0?)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:124 +0x8b
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1()
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:125 +0x1f
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork.func1()
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x34
+created by github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork in goroutine 80
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x92
+
+goroutine 1233 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).runCapabilityPendingCleanup(0xc000518008, {0x22e37b0, 0x320b1e0}, 0xc00047e420, 0xc000b85c20)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:135 +0xb3
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1.1(0xc0005cb7b8?, 0x614c3c?, 0xc0005cb7d0?)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:124 +0x8b
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1()
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:125 +0x1f
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork.func1()
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x34
+created by github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork in goroutine 1124
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x92
+
+goroutine 18062 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*amrProcessor).run(0xc000535860)
+	/home/is3/dw-imgslice1/internal/m8/amr.go:900 +0x22f
+created by github.com/zhangzongchu2019/dingwei/internal/m8.newAMRProcessor in goroutine 17949
+	/home/is3/dw-imgslice1/internal/m8/amr.go:333 +0x5cb
+
+goroutine 1116 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*amrProcessor).run(0xc000534780)
+	/home/is3/dw-imgslice1/internal/m8/amr.go:900 +0x22f
+created by github.com/zhangzongchu2019/dingwei/internal/m8.newAMRProcessor in goroutine 1014
+	/home/is3/dw-imgslice1/internal/m8/amr.go:333 +0x5cb
+
+goroutine 1013 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).runCapabilityPendingCleanup(0xc00062b008, {0x22e37b0, 0x320b1e0}, 0xc000b77080, 0xc00087f6e0)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:135 +0xb3
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1.1(0xc0006b4120?, 0x0?, 0xc000737fd0?)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:124 +0x8b
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1()
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:125 +0x1f
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork.func1()
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x34
+created by github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork in goroutine 872
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x92
+
+goroutine 1972 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).runCapabilityPendingCleanup(0xc000a08008, {0x22e37b0, 0x320b1e0}, 0xc000868c00, 0xc00074b7a0)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:135 +0xb3
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1.1(0xc0007307b8?, 0x614c3c?, 0xc0007307d0?)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:124 +0x8b
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1()
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:125 +0x1f
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork.func1()
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x34
+created by github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork in goroutine 1866
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x92
+
+goroutine 18069 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).runCapabilityPendingCleanup(0xc000a09808, {0x22e37b0, 0x320b1e0}, 0xc000a38c00, 0xc000d2ac00)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:135 +0xb3
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1.1(0xc000630900?, 0x0?, 0xc0000707d0?)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:124 +0x8b
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1()
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:125 +0x1f
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork.func1()
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x34
+created by github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork in goroutine 17949
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x92
+
+goroutine 20592 [select]:
+database/sql.(*DB).connectionOpener(0xc000d4a000, {0x22e3ee8, 0xc0008d6190})
+	/usr/lib/go-1.22/src/database/sql/sql.go:1246 +0x87
+created by database/sql.OpenDB in goroutine 20591
+	/usr/lib/go-1.22/src/database/sql/sql.go:824 +0x14c
+
+goroutine 1006 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*amrProcessor).run(0xc0005345a0)
+	/home/is3/dw-imgslice1/internal/m8/amr.go:900 +0x22f
+created by github.com/zhangzongchu2019/dingwei/internal/m8.newAMRProcessor in goroutine 872
+	/home/is3/dw-imgslice1/internal/m8/amr.go:333 +0x5cb
+
+goroutine 2265 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).runCapabilityPendingCleanup(0xc000699008, {0x22e37b0, 0x320b1e0}, 0xc0006b59e0, 0xc000ae7860)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:135 +0xb3
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1.1(0xc000664630?, 0x22e37b0?, 0xc0004f5fd0?)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:124 +0x8b
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1()
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:125 +0x1f
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork.func1()
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x34
+created by github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork in goroutine 2140
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x92
+
+goroutine 3254 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*amrProcessor).run(0xc0005354a0)
+	/home/is3/dw-imgslice1/internal/m8/amr.go:900 +0x22f
+created by github.com/zhangzongchu2019/dingwei/internal/m8.newAMRProcessor in goroutine 3121
+	/home/is3/dw-imgslice1/internal/m8/amr.go:333 +0x5cb
+
+goroutine 1843 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*amrProcessor).run(0xc000534f00)
+	/home/is3/dw-imgslice1/internal/m8/amr.go:900 +0x22f
+created by github.com/zhangzongchu2019/dingwei/internal/m8.newAMRProcessor in goroutine 1742
+	/home/is3/dw-imgslice1/internal/m8/amr.go:333 +0x5cb
+
+goroutine 1860 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).runCapabilityPendingCleanup(0xc000519808, {0x22e37b0, 0x320b1e0}, 0xc0007d20c0, 0xc0000b27e0)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:135 +0xb3
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1.1(0xc0005c67b8?, 0x614c3c?, 0xc0005c67d0?)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:124 +0x8b
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1()
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:125 +0x1f
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork.func1()
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x34
+created by github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork in goroutine 1742
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x92
+
+goroutine 1700 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*amrProcessor).run(0xc0006c0000)
+	/home/is3/dw-imgslice1/internal/m8/amr.go:900 +0x22f
+created by github.com/zhangzongchu2019/dingwei/internal/m8.newAMRProcessor in goroutine 1459
+	/home/is3/dw-imgslice1/internal/m8/amr.go:333 +0x5cb
+
+goroutine 18513 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).runCapabilityPendingCleanup(0xc0001e4008, {0x22e37b0, 0x320b1e0}, 0xc000a39860, 0xc00087ec60)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:135 +0xb3
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1.1(0xc000a157b8?, 0x614c3c?, 0xc000a157d0?)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:124 +0x8b
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1()
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:125 +0x1f
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork.func1()
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x34
+created by github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork in goroutine 18393
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x92
+
+goroutine 17269 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*amrProcessor).run(0xc0006c05a0)
+	/home/is3/dw-imgslice1/internal/m8/amr.go:900 +0x22f
+created by github.com/zhangzongchu2019/dingwei/internal/m8.newAMRProcessor in goroutine 17268
+	/home/is3/dw-imgslice1/internal/m8/amr.go:333 +0x5cb
+
+goroutine 20622 [chan receive]:
+database/sql.(*Tx).awaitDone(0xc000442a00)
+	/usr/lib/go-1.22/src/database/sql/sql.go:2202 +0x2b
+created by database/sql.(*DB).beginDC in goroutine 20591
+	/usr/lib/go-1.22/src/database/sql/sql.go:1915 +0x20d
+
+goroutine 18506 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*amrProcessor).run(0xc000535a40)
+	/home/is3/dw-imgslice1/internal/m8/amr.go:900 +0x22f
+created by github.com/zhangzongchu2019/dingwei/internal/m8.newAMRProcessor in goroutine 18393
+	/home/is3/dw-imgslice1/internal/m8/amr.go:333 +0x5cb
+
+goroutine 16464 [select]:
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).runCapabilityPendingCleanup(0xc000908808, {0x22e37b0, 0x320b1e0}, 0xc00088f4a0, 0xc0009f4780)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:135 +0xb3
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1.1(0xc000733fb8?, 0x614c3c?, 0xc000733fd0?)
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:124 +0x8b
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).startCapabilityPendingCleanup.func1.1()
+	/home/is3/dw-imgslice1/internal/m8/fresh_target_delivery.go:125 +0x1f
+github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork.func1()
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x34
+created by github.com/zhangzongchu2019/dingwei/internal/m8.(*Hub).backgroundWork in goroutine 16355
+	/home/is3/dw-imgslice1/internal/m8/lifecycle.go:158 +0x92
+FAIL	github.com/zhangzongchu2019/dingwei/cmd/workpulse	600.054s
+FAIL
+VMW_RC=1
+=== RERUN DONE ===

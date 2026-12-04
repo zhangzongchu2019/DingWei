@@ -1,0 +1,52 @@
+=== K-BIND-1 conflict guard removed (CompleteMediaBinding) ===
+--- FAIL: TestMediaBindingAcceptCompleteIdempotentAndConflict (19.07s)
+    feishu_inbound_media_test.go:71: swapped manifest err=<nil> want conflict
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/identity	19.086s
+FAIL
+  rc=1
+=== K-BIND-1 restored ===
+ok  	github.com/zhangzongchu2019/dingwei/internal/identity	9.022s
+  rc=0
+=== K-BIND-2 dispatch-once guard removed ===
+--- FAIL: TestMediaBindingDispatchOnce (12.62s)
+    feishu_inbound_media_test.go:99: re-dispatch err=<nil> want ErrMediaState
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/identity	12.636s
+FAIL
+  rc=1
+=== K-BIND-2 restored ===
+ok  	github.com/zhangzongchu2019/dingwei/internal/identity	12.666s
+  rc=0
+=== K-BIND-3 tombstone retention removed (UPDATE->DELETE) ===
+--- FAIL: TestMediaBindingTerminalTombstone (15.73s)
+    feishu_inbound_media_test.go:120: terminal err=mismatched param and argument count
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/identity	15.747s
+FAIL
+  rc=1
+=== K-BIND-3 restored ===
+ok  	github.com/zhangzongchu2019/dingwei/internal/identity	14.122s
+  rc=0
+=== K-BIND-4 pending recovery dropped ===
+--- FAIL: TestMediaBindingRecovery (13.87s)
+    feishu_inbound_media_test.go:167: recoverable=1 err=<nil> want 2
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/identity	13.886s
+FAIL
+  rc=1
+=== K-BIND-4 restored ===
+ok  	github.com/zhangzongchu2019/dingwei/internal/identity	13.360s
+  rc=0
+DONE
+=== K-BIND-3 FIXED tombstone retention removed (UPDATE->DELETE, args fixed) ===
+--- FAIL: TestMediaBindingTerminalTombstone (15.77s)
+    feishu_inbound_media_test.go:129: tombstone replay created=true err=<nil>
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/identity	15.780s
+FAIL
+  rc=1
+=== K-BIND-3 FIXED restored ===
+ok  	github.com/zhangzongchu2019/dingwei/internal/identity	13.323s
+  rc=0
+DONE3

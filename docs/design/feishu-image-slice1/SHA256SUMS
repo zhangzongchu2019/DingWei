@@ -1,4 +1,4 @@
-3fc5187efe96e9c68dbac31e304330b6a363c4e4257b5176b240a60684aea716  ./SLICE-PLAN.md
+0987b8453c0b9cf048d4fe02c0954e8ba79fb9f24bac9859be4435ddd870cca4  ./SLICE-PLAN.md
 a87ffe288bf2c95ef1fd9cc3638d954d3a55abab9d2a3f649a6f37ef9ae15c57  ./VISION-TEST-PLAN.md
 f4a17b8c236a156d18dd21107aba7ac5f65fe7ec2a55f4321bfac8adcfc0a71d  ./evidence/b1-validation/BINDING-KNIVES.md
 a08bbfc3f5a31f11666331b841678f7434038a51e214a8b272cdf3c48efca538  ./evidence/b1-validation/BINDING-STORE.md
@@ -133,3 +133,17 @@ caa04d38b5e13092321b61c639c9dbd6cf93e56f9fbc60514e310f357346292c  ./evidence/wir
 2298c61f7712944e52f027c0c2b98cfd28e56a06b98a64d56deae77a4e1bbd6b  ./evidence/wiring/run-build-tests-blocked.log
 43db824e68c2aa697e2f44b2e500e2f77b52ce088ec945508aa2bb7df0a52b1d  ./evidence/wiring/tenant-isolation-gate.log
 66e5e86c95a81e8ba9c61c7e23a1e9d638421be89aa335568c0827d92c730556  ./evidence/wiring/workpulse.log
+79789a7f4da61d90dbda688734aa10b1f3ddddbb49b41c7d60d82a3016b8b779  ./evidence/b6-review-fix/KNIVES.md
+553125ed021904dd8ca82889d08ad495ffcf2d2c0da97540a77b70b708c37880  ./evidence/b6-review-fix/REPORT.md
+5adb575ea569cc3fa8f380b505a060c8106cead1d3e05d7d13f2cb57eda6f0bf  ./evidence/b6-review-fix/focus.log
+e599b6ef8cf5c43fdd86c92149703505a6e65a46806ebe04bb706c4c56bb1dff  ./evidence/b6-review-fix/gates.log
+a0e5a0881fdb19d5a0ae847cb2ce980aea35f0825cede58b6371b60e8d152936  ./evidence/b6-review-fix/knife.log
+f016928ec44de3968b96a9d19dca80e4e52637c2afcf56f2f04d085a3fd4288d  ./evidence/b6-review-fix/knifeE.log
+d279c892b1a0716fd0081363377ab01b62d8e15c861fd8607e7607b6fe51ed5e  ./evidence/b6-review-fix/rerun.log
+5728fd130bfd125e9f886ecff0f94ff499b22b3c04aca789c1e9008aaf7a841d  ./evidence/b6-review-fix/run-focus.sh
+1e4c090abef78581daf932a814f9abb8d34ca761da88e96e92700762f54d8a1d  ./evidence/b6-review-fix/run-gates.sh
+a3043055fb49b37d9e2d7d26621ab772b89c5cd753a608dd036470518a98b824  ./evidence/b6-review-fix/run-knife-id.sh
+692e76b4c28e8ee1916eefc5dd9e2956404fcd8b5a345c9830d80549d207b72c  ./evidence/b6-review-fix/run-knife-leak.sh
+94989f6b7307451334c74761f622006e31023a54899a35b495c8329b6bce6b46  ./evidence/b6-review-fix/run-rerun.sh
+b9ae63c5c02c9f13799659a21f1b25ef8c282de4b82b3ea1d725c6a42eab9ba2  ./evidence/b6-review-fix/run-workpulse.sh
+422b9385644a10903cb2f200bcba246724f56e283523831b01562d612e984572  ./evidence/b6-review-fix/workpulse.log

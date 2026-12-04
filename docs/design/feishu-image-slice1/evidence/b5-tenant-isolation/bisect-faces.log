@@ -1,0 +1,68 @@
+test_face1_invalid_credentials (test_driver_failure_faces.DriverFailureFacesTest.test_face1_invalid_credentials) ... ok
+test_face1b_invalid_credential_at_turn (test_driver_failure_faces.DriverFailureFacesTest.test_face1b_invalid_credential_at_turn) ... ok
+test_face2_appserver_wont_start (test_driver_failure_faces.DriverFailureFacesTest.test_face2_appserver_wont_start) ... ok
+test_face3_stuck_no_terminal_event (test_driver_failure_faces.DriverFailureFacesTest.test_face3_stuck_no_terminal_event) ... ok
+test_enqueue_human_start_failure_fails_with_reason (test_driver_failure_faces.HubDeliveryPathTest.test_enqueue_human_start_failure_fails_with_reason) ... [driver-adapter][FAILED] driver start: initialize failed: error_class=rpc_error rpc_code=-32001
+ok
+test_handle_delivery_initialize_auth_rejection_is_terminal (test_driver_failure_faces.HubDeliveryPathTest.test_handle_delivery_initialize_auth_rejection_is_terminal)
+A known initialize denial must settle failed, not quarantine the FIFO. ... [driver-adapter] started, driver=codex
+[driver-adapter] deliver id=dw-view-1a5f5e3155e5476099a52552460a7f0e -> failed (session_unavailable: error_class=authentication; method=init)
+[delivery] failed id=dw-view-1a5f5e3155e5476099a52552460a7f0e source=protocol (session_unavailable: error_class=authentication; method=init)
+ok
+test_handle_delivery_turn_auth_failure (test_driver_failure_faces.HubDeliveryPathTest.test_handle_delivery_turn_auth_failure) ... [driver-adapter] started, driver=codex
+[driver-adapter] deliver id=dw-view-aed3d4997d42493cbed8f5bc7566ceb2 -> failed (session_unavailable: error_class=authentication; method=turn)
+[delivery] failed id=dw-view-aed3d4997d42493cbed8f5bc7566ceb2 source=protocol (session_unavailable: error_class=authentication; method=turn)
+ok
+test_handle_delivery_turn_failed_event_surfaces (test_driver_failure_faces.HubDeliveryPathTest.test_handle_delivery_turn_failed_event_surfaces) ... [driver-adapter] started, driver=codex
+[driver-adapter] deliver id=dw-view-4ea64bbb6f7b4a269999d75c9f6aa100 -> processing (awaiting turn/start response)
+[delivery] failed id=dw-view-4ea64bbb6f7b4a269999d75c9f6aa100 source=protocol (turn failed: turn failed: FAKE_TURN_BOOM)
+[driver-adapter][WARN] driver unavailable (app-server connection lost); deliveries fail until reconnect
+ok
+test_non_codex_handle_delivery_start_failure_raises_for_app_catch (test_driver_failure_faces.HubDeliveryPathTest.test_non_codex_handle_delivery_start_failure_raises_for_app_catch) ... ok
+test_full_chain_fetch_cache_driver_local_image (test_feishu_image_fullchain.FullChainImageTest.test_full_chain_fetch_cache_driver_local_image) ... [driver-adapter] started, driver=codex
+[delivery][ALERT] CLI recovery required; FIFO dispatch quarantined: RuntimeError: codex app-server daemon start failed; install standalone Codex or use transport_mode='direct': /tmp/qwen-defguide-venv/bin/python3: can't open file '/tmp/b4-chain-z9wg61cg/app-server': [Errno 2] No such file or directory
+FAIL
+test_full_chain_replay_never_second_fetch_or_turn (test_feishu_image_fullchain.FullChainImageTest.test_full_chain_replay_never_second_fetch_or_turn) ... [driver-adapter] started, driver=codex
+[delivery][ALERT] CLI recovery required; FIFO dispatch quarantined: RuntimeError: codex app-server daemon start failed; install standalone Codex or use transport_mode='direct': /tmp/qwen-defguide-venv/bin/python3: can't open file '/tmp/b4-chain-3zqhhk22/app-server': [Errno 2] No such file or directory
+FAIL
+test_full_chain_tampered_chunk_refused_honest_placeholder (test_feishu_image_fullchain.FullChainImageTest.test_full_chain_tampered_chunk_refused_honest_placeholder) ... [driver-adapter] started, driver=codex
+[delivery][ALERT] CLI recovery required; FIFO dispatch quarantined: RuntimeError: codex app-server daemon start failed; install standalone Codex or use transport_mode='direct': /tmp/qwen-defguide-venv/bin/python3: can't open file '/tmp/b4-chain-9_x_qz5e/app-server': [Errno 2] No such file or directory
+FAIL
+
+======================================================================
+FAIL: test_full_chain_fetch_cache_driver_local_image (test_feishu_image_fullchain.FullChainImageTest.test_full_chain_fetch_cache_driver_local_image)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/is3/dw-imgslice1/tools/sessionhelper/tests/test_feishu_image_fullchain.py", line 187, in test_full_chain_fetch_cache_driver_local_image
+    params = self.wait_params()[0]
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/is3/dw-imgslice1/tools/sessionhelper/tests/test_feishu_image_fullchain.py", line 165, in wait_params
+    self.fail(f"turn/start params not captured (count={count})")
+AssertionError: turn/start params not captured (count=1)
+
+======================================================================
+FAIL: test_full_chain_replay_never_second_fetch_or_turn (test_feishu_image_fullchain.FullChainImageTest.test_full_chain_replay_never_second_fetch_or_turn)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/is3/dw-imgslice1/tools/sessionhelper/tests/test_feishu_image_fullchain.py", line 201, in test_full_chain_replay_never_second_fetch_or_turn
+    self.wait_params()
+  File "/home/is3/dw-imgslice1/tools/sessionhelper/tests/test_feishu_image_fullchain.py", line 165, in wait_params
+    self.fail(f"turn/start params not captured (count={count})")
+AssertionError: turn/start params not captured (count=1)
+
+======================================================================
+FAIL: test_full_chain_tampered_chunk_refused_honest_placeholder (test_feishu_image_fullchain.FullChainImageTest.test_full_chain_tampered_chunk_refused_honest_placeholder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/is3/dw-imgslice1/tools/sessionhelper/tests/test_feishu_image_fullchain.py", line 222, in test_full_chain_tampered_chunk_refused_honest_placeholder
+    params = self.wait_params()[0]
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/is3/dw-imgslice1/tools/sessionhelper/tests/test_feishu_image_fullchain.py", line 165, in wait_params
+    self.fail(f"turn/start params not captured (count={count})")
+AssertionError: turn/start params not captured (count=1)
+
+----------------------------------------------------------------------
+Ran 12 tests in 50.151s
+
+FAILED (failures=3)
+rc=1

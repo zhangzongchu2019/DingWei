@@ -1,0 +1,17 @@
+  ⑩ 领域表已出现租户列 23 处 —— 触发乙组四项负测前置（逐领域验）：
+      extseat	internal/store/migrate/migrations/0105_extseat.sql:1:np_external_principal.tenant_key
+      fileservice	internal/fileservice/repository.go:59:feishu_private_media.tenant
+      identity	internal/identity/feishu_inbound_media.sql:1:np_feishu_media_binding.tenant
+      store	internal/store/migrate/migrations/0117_live_consent_targets.sql:1:np_consent_target_audit.tenant_key
+      store	internal/store/migrate/migrations/0117_live_consent_targets.sql:1:np_consent_target_member.tenant_key
+      store	internal/store/migrate/migrations/0117_live_consent_targets.sql:1:np_consent_target_policy.tenant_key
+      store	internal/store/migrate/migrations/0118_feishu_reply_route_phase1.sql:1:np_fr1_outbound_intent.tenant
+      store	internal/store/migrate/migrations/0118_feishu_reply_route_phase1.sql:1:np_fr1_reply_operation.tenant
+      store	internal/store/migrate/migrations/0118_feishu_reply_route_phase1.sql:1:np_fr1_sent_map.tenant
+      store	internal/store/migrate/migrations/0119_feishu_account_observation.sql:1:np_feishu_account_observation.tenant_key
+    · extseat：四项均已就位 ✓
+    · fileservice：四项均已就位 ✓
+    · identity：四项均已就位 ✓
+    · store：四项均已就位 ✓
+  ⑩ 各领域乙组四项负测均已就位 ✓（存在性由机器判；语义正确性归乙域人审，本闸不代判）
+GATE_RC=0

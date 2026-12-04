@@ -1,0 +1,9 @@
+=== RUN   TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit
+    admin_agents_tx_test.go:84: context deadline exceeded
+--- FAIL: TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit (17.75s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeListFirst
+--- PASS: TestR31AdminAgentPGConcurrentRevokeListFirst (15.38s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/identity	33.149s
+FAIL
+rc=1

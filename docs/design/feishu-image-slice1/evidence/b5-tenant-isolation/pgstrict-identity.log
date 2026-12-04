@@ -1,0 +1,100 @@
+--- FAIL: TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit (14.73s)
+    admin_agents_tx_test.go:84: timeout: context deadline exceeded
+panic: test timed out after 10m0s
+running tests:
+	TestMediaBindingIdentityAndManifestBytesVerbatim (5s)
+
+goroutine 3309 [running]:
+testing.(*M).startAlarm.func1()
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/testing/testing.go:2366 +0x385
+created by time.goFunc
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/time/sleep.go:177 +0x2d
+
+goroutine 1 [chan receive]:
+testing.(*T).Run(0xc0001ee680, {0xcb7cb8?, 0x0?}, 0xd05e48)
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/testing/testing.go:1750 +0x3ab
+testing.runTests.func1(0xc0001ee680)
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/testing/testing.go:2161 +0x37
+testing.tRunner(0xc0001ee680, 0xc000207c70)
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/testing/testing.go:1689 +0xfb
+testing.runTests(0xc0001ac138, {0x1306e40, 0x63, 0x63}, {0x1?, 0x4e7fae?, 0x130b9a0?})
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/testing/testing.go:2159 +0x445
+testing.(*M).Run(0xc0001a94a0)
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/testing/testing.go:2027 +0x68b
+main.main()
+	_testmain.go:245 +0x16c
+
+goroutine 3320 [IO wait]:
+internal/poll.runtime_pollWait(0x71cf6ec4e278, 0x72)
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/runtime/netpoll.go:345 +0x85
+internal/poll.(*pollDesc).wait(0xc00073f560?, 0xc0004ae0b3?, 0x1)
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/internal/poll/fd_poll_runtime.go:84 +0x27
+internal/poll.(*pollDesc).waitRead(...)
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Read(0xc00073f560, {0xc0004ae0b3, 0xff4d, 0xff4d})
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/internal/poll/fd_unix.go:164 +0x27a
+os.(*File).read(...)
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/os/file_posix.go:29
+os.(*File).Read(0xc000533798, {0xc0004ae0b3?, 0xc000396e60?, 0x4e48f3?})
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/os/file.go:118 +0x52
+bufio.(*Scanner).Scan(0xc000396ef0)
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/bufio/scan.go:219 +0x81e
+github.com/zhangzongchu2019/dingwei/internal/store/pgtest.(*protocol).run(0xc0001dc4e0, {0xdce4c0?, 0xc000533798?})
+	/home/is3/dw-imgslice1/internal/store/pgtest/pgtest.go:370 +0x113
+created by github.com/zhangzongchu2019/dingwei/internal/store/pgtest.newProtocol in goroutine 3308
+	/home/is3/dw-imgslice1/internal/store/pgtest/pgtest.go:361 +0x11a
+
+goroutine 3319 [IO wait]:
+internal/poll.runtime_pollWait(0x71cf6ec4e468, 0x72)
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/runtime/netpoll.go:345 +0x85
+internal/poll.(*pollDesc).wait(0xc00073f620?, 0xc00049e000?, 0x1)
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/internal/poll/fd_poll_runtime.go:84 +0x27
+internal/poll.(*pollDesc).waitRead(...)
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Read(0xc00073f620, {0xc00049e000, 0x8000, 0x8000})
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/internal/poll/fd_unix.go:164 +0x27a
+os.(*File).read(...)
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/os/file_posix.go:29
+os.(*File).Read(0xc0005337a8, {0xc00049e000?, 0xbb0ea0?, 0x100be0201?})
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/os/file.go:118 +0x52
+io.copyBuffer({0xdce520, 0xc0001dc180}, {0xdce460, 0xc00041c008}, {0x0, 0x0, 0x0})
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/io/io.go:429 +0x191
+io.Copy(...)
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/io/io.go:388
+os.genericWriteTo(0xc0005337a8?, {0xdce520, 0xc0001dc180})
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/os/file.go:269 +0x58
+os.(*File).WriteTo(0xc0005337a8, {0xdce520, 0xc0001dc180})
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/os/file.go:247 +0x9c
+io.copyBuffer({0xdce520, 0xc0001dc180}, {0xdce4c0, 0xc0005337a8}, {0x0, 0x0, 0x0})
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/io/io.go:411 +0x9d
+io.Copy(...)
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/io/io.go:388
+os/exec.(*Cmd).writerDescriptor.func1()
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/os/exec/exec.go:577 +0x34
+os/exec.(*Cmd).Start.func2(0xd05e48?)
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/os/exec/exec.go:724 +0x2c
+created by os/exec.(*Cmd).Start in goroutine 3308
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/os/exec/exec.go:723 +0x9ab
+
+goroutine 3308 [select]:
+github.com/zhangzongchu2019/dingwei/internal/store/pgtest.(*protocol).await(0xdce4c0?, 0x53d1ac1000)
+	/home/is3/dw-imgslice1/internal/store/pgtest/pgtest.go:395 +0x7c
+github.com/zhangzongchu2019/dingwei/internal/store/pgtest.start(0xc00001e000, {0xc00004000b, 0x2f})
+	/home/is3/dw-imgslice1/internal/store/pgtest/pgtest.go:275 +0x2b5
+github.com/zhangzongchu2019/dingwei/internal/store/pgtest.acquire(0xc00001e000)
+	/home/is3/dw-imgslice1/internal/store/pgtest/pgtest.go:167 +0x1f0
+github.com/zhangzongchu2019/dingwei/internal/store/pgtest.DSN(0xc00001e000)
+	/home/is3/dw-imgslice1/internal/store/pgtest/pgtest.go:123 +0x36
+github.com/zhangzongchu2019/dingwei/internal/identity_test.pgSchemaFactory(0xc00001e000, {0x0, 0x0, 0x0})
+	/home/is3/dw-imgslice1/internal/identity/pgstore_test.go:54 +0x52
+github.com/zhangzongchu2019/dingwei/internal/identity_test.mediaPG(0xc00001e000)
+	/home/is3/dw-imgslice1/internal/identity/feishu_inbound_media_test.go:15 +0x45
+github.com/zhangzongchu2019/dingwei/internal/identity_test.TestMediaBindingIdentityAndManifestBytesVerbatim(0xc00001e000)
+	/home/is3/dw-imgslice1/internal/identity/feishu_inbound_media_test.go:244 +0x2a
+testing.tRunner(0xc00001e000, 0xd05e48)
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/testing/testing.go:1689 +0xfb
+created by testing.(*T).Run in goroutine 1
+	/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/src/testing/testing.go:1742 +0x390
+FAIL	github.com/zhangzongchu2019/dingwei/internal/identity	600.022s
+FAIL
+rc=1

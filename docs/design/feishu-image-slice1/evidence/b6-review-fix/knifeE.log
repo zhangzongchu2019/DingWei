@@ -1,0 +1,20 @@
+=== KNIFE_E (AssetID=FileID) expect RED ===
+2026/12/04 14:47:07 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 14:47:07 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/04 14:47:13 session handshake timing key_id=u_zzc session=opus50ts total=6ms register=2ms accept=0s conn_seq=0s onboard=1ms register_lock=0s
+2026/12/04 14:47:13 session route decision=durable_queued key_id=u_zzc session=opus50ts client_present=true conn_seq=1 delivery_id=dw-dlv_1200b89af079afbfa6c48abcf661b38e source_message_id=om_txt
+2026/12/04 14:47:14 r14 source_message_id=om_txt user_id_lc=zzc bot_channel_id=devplatform operation_seq=1 base_generation=0 target_agent_id=ag_a798754416b5c9f73367828b20da32d8 decision=unique status=accepted commit_ok=true
+2026/12/04 14:47:14 session route decision=durable_queued key_id=u_zzc session=opus50ts client_present=true conn_seq=1 delivery_id=dw-dlv_26a83a9dee889995561d4eb9fc264254 source_message_id=om_img1
+2026/12/04 14:47:14 r14 source_message_id=om_img1 user_id_lc=zzc bot_channel_id=devplatform operation_seq=2 base_generation=1 target_agent_id=ag_a798754416b5c9f73367828b20da32d8 decision=unique status=accepted commit_ok=true
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[0,0,0,0,0],"types":{}},"ingress_sources":[{"authenticated_session":"opus50ts","items":0}],"last_worker_type":"unknown","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":2,"authenticated_source":"hub"}],"outbound_types":{"other":[2,2,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":0,"queue_peak_items":0,"reader_age_ms":"unknown","reader_frame_bytes":0,"reader_frame_type":"unknown","reason":"reader_error","session":"opus50ts","utc":"2026-12-03T12:00:00Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":959}
+2026/12/04 14:47:14 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=1
+2026/12/04 14:47:14 session delivery drain skipped decision=stale_or_offline_client key_id=u_zzc session=opus50ts conn_seq=1 client_present=false
+--- FAIL: TestFeishuImageSlice1EnvelopeIDMatchesTextConvention (11.94s)
+    feishu_inbound_image_test.go:444: IMAGE_ENVELOPE_EXPOSES_SENSITIVE_FIELD "0928bdefa38319e1c68be57087157966fc69eefc159ca2298428430391570ed6"
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	11.965s
+FAIL
+RC=1
+=== RESTORE expect GREEN ===
+ok  	github.com/zhangzongchu2019/dingwei/internal/m8	15.032s
+RC=0

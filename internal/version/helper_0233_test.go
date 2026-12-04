@@ -148,6 +148,17 @@ func TestExternalHelperPathsAndLockRemainBounded(t *testing.T) {
 		"tests/test_guide_staging.py",
 		// R70.1 DEF-R691B-001 independent PASS: review/togpt60/def-r691b-001-20261201 a7b4323e.
 		"tests/test_delivery_status.py",
+		// S-FEISHU-IMAGE-SLICE1 (lead dispatch B1-B6): togpt60 whole-slice review b8ea94b3
+		// PASS except F1/F2; B6 rework appended on qwen38mvb4/feishu-image-slice1-20261203.
+		// Exact reviewed-slice helper paths only; requirements-runtime.lock untouched.
+		"package_release.py",
+		"sessionhelper/feishu_media.py",
+		"sessionhelper/hub_meta.py",
+		"sessionhelper/unified_queue.py",
+		"tests/test_driver_failure_faces.py",
+		"tests/test_feishu_image_fullchain.py",
+		"tests/test_feishu_media.py",
+		"tests/test_feishu_media_input.py",
 	} {
 		allowed["tools/sessionhelper/"+p] = true
 	}

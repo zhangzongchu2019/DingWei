@@ -1,0 +1,87 @@
+=== K-FIX-DRAIN mods=['test_connection_claim_cancellation'] red_rc=1 sig_present=True green_rc=0 => OK ===
+RED EXCERPT:
+  ERROR: test_actual_worker_cancellation_after_dispatch_does_not_requeue (test_connection_claim_cancellation.ClaimCancellation.test_actual_worker_cancellation_after_dispatch_does_not_requeue)
+  ERROR: test_busy_ack_or_cooldown_cancel_does_not_release_other_claim (test_connection_claim_cancellation.ClaimCancellation.test_busy_ack_or_cooldown_cancel_does_not_release_other_claim) (block_ack=True)
+  ERROR: test_busy_ack_or_cooldown_cancel_does_not_release_other_claim (test_connection_claim_cancellation.ClaimCancellation.test_busy_ack_or_cooldown_cancel_does_not_release_other_claim) (block_ack=False)
+  FAIL: test_actual_worker_cancelled_during_idle_check_releases (test_connection_claim_cancellation.ClaimCancellation.test_actual_worker_cancelled_during_idle_check_releases)
+  AssertionError: False is not true
+  FAIL: test_actual_worker_releases_cancelled_claim (test_connection_claim_cancellation.ClaimCancellation.test_actual_worker_releases_cancelled_claim)
+  AssertionError: False is not true
+  FAIL: test_cancel_during_busy_release_waits_without_second_release (test_connection_claim_cancellation.ClaimCancellation.test_cancel_during_busy_release_waits_without_second_release)
+GREEN TAIL:
+  ----------------------------------------------------------------------
+  Ran 8 tests in 0.114s
+  
+  OK
+=== K-FIX-RECV mods=['test_connection_receive_quiescence'] red_rc=1 sig_present=True green_rc=0 => OK ===
+RED EXCERPT:
+  ERROR: test_buffered_guide_burst_does_not_starve_other_tasks (test_connection_receive_quiescence.ReceiveQuiescence.test_buffered_guide_burst_does_not_starve_other_tasks)
+      if self.feishu_media_client.handle_response(env):
+  AttributeError: 'types.SimpleNamespace' object has no attribute 'feishu_media_client'
+  ERROR: test_log_resets_per_connection_and_business_still_arrives (test_connection_receive_quiescence.ReceiveQuiescence.test_log_resets_per_connection_and_business_still_arrives)
+      if self.feishu_media_client.handle_response(env):
+  AttributeError: 'types.SimpleNamespace' object has no attribute 'feishu_media_client'
+  ERROR: test_normal_business_has_no_guide_warning (test_connection_receive_quiescence.ReceiveQuiescence.test_normal_business_has_no_guide_warning)
+      if self.feishu_media_client.handle_response(env):
+GREEN TAIL:
+  ----------------------------------------------------------------------
+  Ran 6 tests in 0.059s
+  
+  OK
+=== K-FIX-CLEANUP mods=['test_ipc_socket_path_isolation'] red_rc=1 sig_present=True green_rc=0 => OK ===
+RED EXCERPT:
+  ERROR: test_long_path_messages_and_reconnect_continue_with_one_error (test_ipc_socket_path_isolation.IPCStartupIsolationTests.test_long_path_messages_and_reconnect_continue_with_one_error)
+      self.feishu_media_cleanup_loop(),
+  AttributeError: 'types.SimpleNamespace' object has no attribute 'feishu_media_cleanup_loop'
+  ERROR: test_unexpected_ipc_task_error_is_consumed_during_cleanup (test_ipc_socket_path_isolation.IPCStartupIsolationTests.test_unexpected_ipc_task_error_is_consumed_during_cleanup)
+      self.feishu_media_cleanup_loop(),
+  AttributeError: 'types.SimpleNamespace' object has no attribute 'feishu_media_cleanup_loop'
+  FAILED (errors=2)
+GREEN TAIL:
+  ----------------------------------------------------------------------
+  Ran 2 tests in 0.092s
+  
+  OK
+=== K-FIX-SWAP-CODEX mods=['test_feishu_media_input'] red_rc=1 sig_present=True green_rc=0 => OK ===
+RED EXCERPT:
+  test_failed_media_attempt_then_placeholder_text_redelivery_proceeds (test_feishu_media_input.ClaudeTypedInputTest.test_failed_media_attempt_then_placeholder_text_redelivery_proceeds) ... ok
+  test_failed_media_attempt_then_placeholder_text_redelivery_proceeds (test_feishu_media_input.CodexTypedInputTest.test_failed_media_attempt_then_placeholder_text_redelivery_proceeds) ... FAIL
+  FAIL: test_failed_media_attempt_then_placeholder_text_redelivery_proceeds (test_feishu_media_input.CodexTypedInputTest.test_failed_media_attempt_then_placeholder_text_redelivery_proceeds)
+    File "/home/is3/dw-imgslice1/tools/sessionhelper/tests/test_feishu_media_input.py", line 238, in test_failed_media_attempt_then_placeholder_text_redelivery_proceeds
+  AssertionError: 'media_swap_rejected' unexpectedly found in 'media_swap_rejected: logical digest mismatch for same delivery'
+  FAILED (failures=1)
+GREEN TAIL:
+  ----------------------------------------------------------------------
+  Ran 35 tests in 12.181s
+  
+  OK
+=== K-FIX-SWAP-CLAUDE mods=['test_feishu_media_input'] red_rc=1 sig_present=True green_rc=0 => OK ===
+RED EXCERPT:
+  test_failed_media_attempt_then_placeholder_text_redelivery_proceeds (test_feishu_media_input.ClaudeTypedInputTest.test_failed_media_attempt_then_placeholder_text_redelivery_proceeds) ... FAIL
+  test_failed_media_attempt_then_placeholder_text_redelivery_proceeds (test_feishu_media_input.CodexTypedInputTest.test_failed_media_attempt_then_placeholder_text_redelivery_proceeds) ... ok
+  FAIL: test_failed_media_attempt_then_placeholder_text_redelivery_proceeds (test_feishu_media_input.ClaudeTypedInputTest.test_failed_media_attempt_then_placeholder_text_redelivery_proceeds)
+    File "/home/is3/dw-imgslice1/tools/sessionhelper/tests/test_feishu_media_input.py", line 366, in test_failed_media_attempt_then_placeholder_text_redelivery_proceeds
+  AssertionError: 'media_swap_rejected' unexpectedly found in 'media_swap_rejected: logical digest mismatch for same delivery'
+  FAILED (failures=1)
+GREEN TAIL:
+  ----------------------------------------------------------------------
+  Ran 35 tests in 12.379s
+  
+  OK
+=== K-FIX-RIG mods=['test_driver_failure_faces', 'test_feishu_image_fullchain'] red_rc=1 sig_present=True green_rc=0 => OK ===
+RED EXCERPT:
+  FAIL: test_full_chain_fetch_cache_driver_local_image (test_feishu_image_fullchain.FullChainImageTest.test_full_chain_fetch_cache_driver_local_image)
+      self.fail(f"turn/start params not captured (count={count})")
+  AssertionError: turn/start params not captured (count=1)
+  FAIL: test_full_chain_replay_never_second_fetch_or_turn (test_feishu_image_fullchain.FullChainImageTest.test_full_chain_replay_never_second_fetch_or_turn)
+      self.fail(f"turn/start params not captured (count={count})")
+  AssertionError: turn/start params not captured (count=1)
+  FAIL: test_full_chain_tampered_chunk_refused_honest_placeholder (test_feishu_image_fullchain.FullChainImageTest.test_full_chain_tampered_chunk_refused_honest_placeholder)
+      self.fail(f"turn/start params not captured (count={count})")
+GREEN TAIL:
+  ----------------------------------------------------------------------
+  Ran 12 tests in 13.588s
+  
+  OK
+ALL_KNIVES_OK
+rc=0

@@ -1,0 +1,22 @@
+=== K-FIX-CAP red_rc=1 sig_present=True green_rc=0 => OK ===
+  RED --- FAIL: TestFeishuImageSlice1HappyPathOnceAndReplaySilent (17.74s)
+  RED     feishu_inbound_image_test.go:288: IMAGE_PLACEHOLDER_NOT_ROUTED "该席位尚不支持图片，请升级或发送文字说明"
+  GREEN ok  	github.com/zhangzongchu2019/dingwei/internal/m8	16.912s
+=== K-FIX-WIRE red_rc=1 sig_present=True green_rc=0 => OK ===
+  RED --- FAIL: TestFeishuImageSlice1HappyPathOnceAndReplaySilent (14.76s)
+  RED     feishu_inbound_image_test.go:292: IMAGE_RESOURCE_KEY_OR_FILE_ID_LEAKED_TO_ENVELOPE
+  GREEN ok  	github.com/zhangzongchu2019/dingwei/internal/m8	16.949s
+=== K-FIX-ASSETID red_rc=1 sig_present=True green_rc=0 => OK ===
+  RED --- FAIL: TestFeishuImageSlice1HappyPathOnceAndReplaySilent (21.48s)
+  RED     feishu_inbound_image_test.go:292: IMAGE_RESOURCE_KEY_OR_FILE_ID_LEAKED_TO_ENVELOPE
+  GREEN ok  	github.com/zhangzongchu2019/dingwei/internal/m8	14.263s
+=== K-FIX-OPT red_rc=1 sig_present=True green_rc=0 => OK ===
+  RED test_wire_descriptor_without_manifest_json (test_feishu_media.FetchTest.test_wire_descriptor_without_manifest_json) ... ERROR
+  RED ERROR: test_wire_descriptor_without_manifest_json (test_feishu_media.FetchTest.test_wire_descriptor_without_manifest_json)
+  RED   File "/home/is3/dw-imgslice1/tools/sessionhelper/tests/test_feishu_media.py", line 166, in test_wire_descriptor_without_manifest_json
+  RED FAILED (errors=1)
+  GREEN Ran 17 tests in 0.126s
+  GREEN 
+  GREEN OK
+ALL_KNIVES_OK
+rc=0

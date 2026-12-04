@@ -1,0 +1,154 @@
+=== K-FS-PEP | TestYizuFeishuMediaPEPBeforeResolve | mutate rc=1 (want non-zero) | restore rc=0 (want 0) | OK ===
+--- RED (mutated) tail ---
+=== RUN   TestYizuFeishuMediaPEPBeforeResolve
+    feishu_media_yizu_test.go:139: PEP_RESOURCE_QUERY_BEFORE_AUTH queries=2 execs=0 want0
+--- FAIL: TestYizuFeishuMediaPEPBeforeResolve (0.04s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/fileservice	0.057s
+FAIL
+--- GREEN (restored) tail ---
+2026/12/03 22:52:22 tenant_deny domain=fileservice reason=service_auth at=2026-12-03T12:00:00Z
+2026/12/03 22:52:22 tenant_deny domain=fileservice reason=service_auth at=2026-12-03T12:00:00Z
+2026/12/03 22:52:22 tenant_deny domain=fileservice reason=tenant_or_missing at=2026-12-03T12:00:00Z
+--- PASS: TestYizuFeishuMediaPEPBeforeResolve (0.03s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/fileservice	0.046s
+
+=== K-FS-DENY | TestYizuFeishuMediaDenyNotEmptySet | mutate rc=1 (want non-zero) | restore rc=0 (want 0) | OK ===
+--- RED (mutated) tail ---
+=== RUN   TestYizuFeishuMediaDenyNotEmptySet
+2026/12/03 22:52:24 tenant_deny domain=fileservice reason=tenant_or_missing at=2026-12-03T12:00:00Z
+    feishu_media_yizu_test.go:172: DENY_NOT_HIDE code=200 body="[]"
+--- FAIL: TestYizuFeishuMediaDenyNotEmptySet (0.02s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/fileservice	0.038s
+FAIL
+--- GREEN (restored) tail ---
+=== RUN   TestYizuFeishuMediaDenyNotEmptySet
+2026/12/03 22:52:25 tenant_deny domain=fileservice reason=tenant_or_missing at=2026-12-03T12:00:00Z
+2026/12/03 22:52:25 tenant_deny domain=fileservice reason=expired at=2026-12-03T12:00:00Z
+--- PASS: TestYizuFeishuMediaDenyNotEmptySet (0.04s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/fileservice	0.051s
+
+=== K-FS-EXIST | TestYizuFeishuMediaExistenceIndistinguishable | mutate rc=1 (want non-zero) | restore rc=0 (want 0) | OK ===
+--- RED (mutated) tail ---
+=== RUN   TestYizuFeishuMediaExistenceIndistinguishable
+2026/12/03 22:52:26 tenant_deny domain=fileservice reason=tenant_or_missing at=2026-12-03T12:00:00Z
+2026/12/03 22:52:26 tenant_deny domain=fileservice reason=tenant_or_missing at=2026-12-03T12:00:00Z
+    feishu_media_yizu_test.go:204: EXISTENCE_DENY_SHAPE_DIFFERS code=403/404 body="forbidden\n"/"not found\n"
+--- FAIL: TestYizuFeishuMediaExistenceIndistinguishable (0.03s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/fileservice	0.039s
+FAIL
+--- GREEN (restored) tail ---
+=== RUN   TestYizuFeishuMediaExistenceIndistinguishable
+2026/12/03 22:52:27 tenant_deny domain=fileservice reason=tenant_or_missing at=2026-12-03T12:00:00Z
+2026/12/03 22:52:27 tenant_deny domain=fileservice reason=tenant_or_missing at=2026-12-03T12:00:00Z
+--- PASS: TestYizuFeishuMediaExistenceIndistinguishable (0.03s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/fileservice	0.044s
+
+=== K-FS-AUDIT | TestYizuFeishuMediaMinimalDenyAudit | mutate rc=1 (want non-zero) | restore rc=0 (want 0) | OK ===
+--- RED (mutated) tail ---
+=== RUN   TestYizuFeishuMediaMinimalDenyAudit
+    feishu_media_yizu_test.go:226: MINIMAL_DENY_AUDIT_MISSING n=0
+--- FAIL: TestYizuFeishuMediaMinimalDenyAudit (0.03s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/fileservice	0.039s
+FAIL
+--- GREEN (restored) tail ---
+=== RUN   TestYizuFeishuMediaMinimalDenyAudit
+--- PASS: TestYizuFeishuMediaMinimalDenyAudit (0.04s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/fileservice	0.049s
+
+=== K-ID-PEP | TestYizuFeishuImageProofPEPBeforeResolve | mutate rc=1 (want non-zero) | restore rc=0 (want 0) | OK ===
+--- RED (mutated) tail ---
+=== RUN   TestYizuFeishuImageProofPEPBeforeResolve
+2026/12/03 22:52:49 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 22:52:49 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/03 22:52:53 session handshake timing key_id=u_zzc session=opus50ts total=5ms register=1ms accept=0s conn_seq=0s onboard=1ms register_lock=0s
+    feishu_inbound_image_yizu_test.go:83: PROOF_PEP_BINDING_CALLS_BEFORE_GATE 1 want0
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[0,0,0,0,0],"types":{}},"ingress_sources":[{"authenticated_session":"opus50ts","items":0}],"last_worker_type":"unknown","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":1,"authenticated_source":"hub"}],"outbound_types":{"other":[1,1,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":0,"queue_peak_items":0,"reader_age_ms":"unknown","reader_frame_bytes":0,"reader_frame_type":"unknown","reason":"reader_error","session":"opus50ts","utc":"2026-12-03T12:00:00Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":5000,"write_bytes":4293}
+2026/12/03 22:52:53 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=0
+--- FAIL: TestYizuFeishuImageProofPEPBeforeResolve (6.74s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	6.779s
+FAIL
+--- GREEN (restored) tail ---
+2026/12/03 22:53:17 tenant_deny domain=identity reason=feishu_image_proof at=2026-12-03T12:00:00Z
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[0,0,0,0,0],"types":{}},"ingress_sources":[{"authenticated_session":"opus50ts","items":0}],"last_worker_type":"unknown","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":1,"authenticated_source":"hub"}],"outbound_types":{"other":[1,1,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":0,"queue_peak_items":0,"reader_age_ms":"unknown","reader_frame_bytes":0,"reader_frame_type":"unknown","reason":"reader_error","session":"opus50ts","utc":"2026-12-03T12:00:00Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":5000,"write_bytes":4293}
+2026/12/03 22:53:17 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=0
+--- PASS: TestYizuFeishuImageProofPEPBeforeResolve (4.52s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/m8	4.557s
+
+=== K-ID-DENY | TestYizuFeishuImageProofDenyNotEmptySet | mutate rc=1 (want non-zero) | restore rc=0 (want 0) | OK ===
+--- RED (mutated) tail ---
+=== RUN   TestYizuFeishuImageProofDenyNotEmptySet
+2026/12/03 22:53:37 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 22:53:37 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/03 22:53:41 session handshake timing key_id=u_zzc session=opus50ts total=6ms register=2ms accept=0s conn_seq=0s onboard=1ms register_lock=0s
+2026/12/03 22:53:41 session route decision=durable_queued key_id=u_zzc session=opus50ts client_present=true conn_seq=1 delivery_id=dw-dlv_e384265ae048f85f4719132ea7797f2a source_message_id=om_deny
+2026/12/03 22:53:41 r14 source_message_id=om_deny user_id_lc=zzc bot_channel_id=devplatform operation_seq=1 base_generation=0 target_agent_id=ag_7ebee91d2f590468bca6c16d24de99df decision=unique status=accepted commit_ok=true
+    feishu_inbound_image_yizu_test.go:97: PROOF_DENY_NOT_EXPLICIT {Matched:true Reply:}
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[0,0,0,0,0],"types":{}},"ingress_sources":[{"authenticated_session":"opus50ts","items":0}],"last_worker_type":"unknown","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":2,"authenticated_source":"hub"}],"outbound_types":{"other":[2,2,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":0,"queue_peak_items":0,"reader_age_ms":"unknown","reader_frame_bytes":0,"reader_frame_type":"unknown","reason":"reader_error","session":"opus50ts","utc":"2026-12-03T12:00:00Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":838}
+2026/12/03 22:53:41 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=1
+2026/12/03 22:53:42 session delivery drain skipped decision=stale_or_offline_client key_id=u_zzc session=opus50ts conn_seq=1 client_present=false
+--- FAIL: TestYizuFeishuImageProofDenyNotEmptySet (5.88s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	5.915s
+FAIL
+--- GREEN (restored) tail ---
+2026/12/03 22:53:51 tenant_deny domain=identity reason=feishu_image_proof at=2026-12-03T12:00:00Z
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[0,0,0,0,0],"types":{}},"ingress_sources":[{"authenticated_session":"opus50ts","items":0}],"last_worker_type":"unknown","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":1,"authenticated_source":"hub"}],"outbound_types":{"other":[1,1,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":0,"queue_peak_items":0,"reader_age_ms":"unknown","reader_frame_bytes":0,"reader_frame_type":"unknown","reason":"reader_error","session":"opus50ts","utc":"2026-12-03T12:00:00Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":5000,"write_bytes":4293}
+2026/12/03 22:53:51 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=0
+--- PASS: TestYizuFeishuImageProofDenyNotEmptySet (5.52s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/m8	5.555s
+
+=== K-ID-EXIST | TestYizuFeishuImageProofExistenceIndistinguishable | mutate rc=1 (want non-zero) | restore rc=0 (want 0) | OK ===
+--- RED (mutated) tail ---
+=== RUN   TestYizuFeishuImageProofExistenceIndistinguishable
+2026/12/03 22:54:11 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 22:54:11 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/03 22:54:14 session handshake timing key_id=u_zzc session=opus50ts total=6ms register=1ms accept=0s conn_seq=0s onboard=2ms register_lock=0s
+2026/12/03 22:54:14 tenant_deny domain=identity reason=feishu_image_proof at=2026-12-03T12:00:00Z
+2026/12/03 22:54:14 tenant_deny domain=identity reason=feishu_image_proof at=2026-12-03T12:00:00Z
+    feishu_inbound_image_yizu_test.go:130: PROOF_EXISTENCE_SHAPE_DIFFERS {Matched:true Reply:无法确认消息来源，图片未受理（已存在）} {Matched:true Reply:无法确认消息来源，图片未受理}
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[0,0,0,0,0],"types":{}},"ingress_sources":[{"authenticated_session":"opus50ts","items":0}],"last_worker_type":"unknown","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":1,"authenticated_source":"hub"}],"outbound_types":{"other":[1,1,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":0,"queue_peak_items":0,"reader_age_ms":"unknown","reader_frame_bytes":0,"reader_frame_type":"unknown","reason":"reader_error","session":"opus50ts","utc":"2026-12-03T12:00:00Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":5000,"write_bytes":4293}
+2026/12/03 22:54:14 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=0
+--- FAIL: TestYizuFeishuImageProofExistenceIndistinguishable (4.10s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	4.138s
+FAIL
+--- GREEN (restored) tail ---
+2026/12/03 22:54:28 tenant_deny domain=identity reason=feishu_image_proof at=2026-12-03T12:00:00Z
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[0,0,0,0,0],"types":{}},"ingress_sources":[{"authenticated_session":"opus50ts","items":0}],"last_worker_type":"unknown","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":1,"authenticated_source":"hub"}],"outbound_types":{"other":[1,1,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":0,"queue_peak_items":0,"reader_age_ms":"unknown","reader_frame_bytes":0,"reader_frame_type":"unknown","reason":"reader_error","session":"opus50ts","utc":"2026-12-03T12:00:00Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":5000,"write_bytes":4293}
+2026/12/03 22:54:28 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=0
+--- PASS: TestYizuFeishuImageProofExistenceIndistinguishable (12.62s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/m8	12.657s
+
+=== K-ID-AUDIT | TestYizuFeishuImageProofMinimalDenyAudit | mutate rc=1 (want non-zero) | restore rc=0 (want 0) | OK ===
+--- RED (mutated) tail ---
+=== RUN   TestYizuFeishuImageProofMinimalDenyAudit
+2026/12/03 22:54:51 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 22:54:51 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/03 22:55:00 session handshake timing key_id=u_zzc session=opus50ts total=5ms register=1ms accept=0s conn_seq=0s onboard=1ms register_lock=0s
+    feishu_inbound_image_yizu_test.go:157: PROOF_MINIMAL_DENY_AUDIT_MISSING n=0
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[0,0,0,0,0],"types":{}},"ingress_sources":[{"authenticated_session":"opus50ts","items":0}],"last_worker_type":"unknown","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":1,"authenticated_source":"hub"}],"outbound_types":{"other":[1,1,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":0,"queue_peak_items":0,"reader_age_ms":"unknown","reader_frame_bytes":0,"reader_frame_type":"unknown","reason":"reader_error","session":"opus50ts","utc":"2026-12-03T12:00:00Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":5000,"write_bytes":4293}
+2026/12/03 22:55:01 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=0
+--- FAIL: TestYizuFeishuImageProofMinimalDenyAudit (15.49s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	15.520s
+FAIL
+--- GREEN (restored) tail ---
+2026/12/03 22:55:21 session handshake timing key_id=u_zzc session=opus50ts total=6ms register=2ms accept=0s conn_seq=0s onboard=1ms register_lock=0s
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[0,0,0,0,0],"types":{}},"ingress_sources":[{"authenticated_session":"opus50ts","items":0}],"last_worker_type":"unknown","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":1,"authenticated_source":"hub"}],"outbound_types":{"other":[1,1,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":0,"queue_peak_items":0,"reader_age_ms":"unknown","reader_frame_bytes":0,"reader_frame_type":"unknown","reason":"reader_error","session":"opus50ts","utc":"2026-12-03T12:00:00Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":5000,"write_bytes":4293}
+2026/12/03 22:55:21 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=0
+--- PASS: TestYizuFeishuImageProofMinimalDenyAudit (14.26s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/m8	14.294s
+

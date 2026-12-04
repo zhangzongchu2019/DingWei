@@ -386,6 +386,91 @@ func TestFeishuImageSlice1TextUnchanged(t *testing.T) {
 	}
 }
 
+// F1 disposition (a): the raw Feishu MessageID in Envelope.ID /
+// source_message_id is the pre-existing TEXT inbound convention
+// (feishu.go messageFromEvent -> dispatchDefaultPersonalSession ->
+// routeToSession), shared verbatim by the image path. The image envelope
+// must not expose any sensitive field beyond what text already exposes,
+// and its only extra Meta key is the closed opaque feishu_media descriptor.
+func TestFeishuImageSlice1EnvelopeIDMatchesTextConvention(t *testing.T) {
+	r := imgFixture(t)
+	content := `{"text":"普通文字消息"}`
+	digest := sha256.Sum256([]byte(content))
+	txt := model.Message{ID: "om_txt", FeishuMsgID: "om_txt", BotChannelID: "devplatform", ChatEntityID: "devplatform:personal:ou_alice", ChatType: model.ChatPersonal, SenderOpenID: "ou_alice", Direction: model.DirectionIn, IngressProvenance: model.IngressFeishuWSAuthenticated, Content: content, FeishuAccount: &model.FeishuAccountProof{Verified: true, Bot: "devplatform", App: "app", Tenant: "tenant", SenderTenant: "tenant", Subject: "ou_alice", SenderType: "user", MessageID: "om_txt", ContentSHA: hex.EncodeToString(digest[:])}}
+	if _, err := r.e.hub.Dispatch(r.e.ctx, txt, "普通文字消息"); err != nil {
+		t.Fatal(err)
+	}
+	tdlvs := r.deliveriesFor("om_txt")
+	if len(tdlvs) != 1 {
+		t.Fatalf("TEXT_NOT_EXACTLY_ONE_DELIVERY n=%d", len(tdlvs))
+	}
+	var tenv model.Envelope
+	if err := json.Unmarshal([]byte(tdlvs[0].Envelope), &tenv); err != nil {
+		t.Fatal(err)
+	}
+	if tenv.ID != "om_txt" || tdlvs[0].SourceMessageID != "om_txt" || metaString(tenv.Meta, "source_message_id") != "om_txt" {
+		t.Fatalf("TEXT_ENVELOPE_ID_NOT_RAW_MESSAGE_ID id=%q src=%q meta=%q", tenv.ID, tdlvs[0].SourceMessageID, metaString(tenv.Meta, "source_message_id"))
+	}
+	if _, ok := tenv.Meta["feishu_media"]; ok {
+		t.Fatal("TEXT_ENVELOPE_HAS_MEDIA_DESCRIPTOR")
+	}
+
+	msg := r.imageMsg("om_img1", "img_v2_x")
+	r.dispatch(msg)
+	b := r.waitState("om_img1", "img_v2_x", "dispatched")
+	r.repo.mu.Lock()
+	var idlv *model.SessionDelivery
+	for i := range r.repo.sent {
+		if r.repo.sent[i].ID == b.DeliveryID {
+			idlv = &r.repo.sent[i]
+			break
+		}
+	}
+	r.repo.mu.Unlock()
+	if idlv == nil {
+		t.Fatal("IMAGE_DELIVERY_NOT_FOUND_BY_BINDING_ID")
+	}
+	var ienv model.Envelope
+	if err := json.Unmarshal([]byte(idlv.Envelope), &ienv); err != nil {
+		t.Fatal(err)
+	}
+	if ienv.ID != "om_img1" || idlv.SourceMessageID != "om_img1" || metaString(ienv.Meta, "source_message_id") != "om_img1" {
+		t.Fatalf("IMAGE_ENVELOPE_ID_CONVENTION_DIFFERS_FROM_TEXT id=%q src=%q meta=%q", ienv.ID, idlv.SourceMessageID, metaString(ienv.Meta, "source_message_id"))
+	}
+	imgContent := `{"image_key":"img_v2_x"}`
+	imgDigest := sha256.Sum256([]byte(imgContent))
+	for _, secret := range []string{"img_v2_x", b.FileID, b.Tenant, b.ID, b.ContentSHA, b.ManifestJSON, hex.EncodeToString(imgDigest[:])} {
+		if secret != "" && strings.Contains(idlv.Envelope, secret) {
+			t.Fatalf("IMAGE_ENVELOPE_EXPOSES_SENSITIVE_FIELD %q", secret)
+		}
+	}
+	var extra []string
+	for key := range ienv.Meta {
+		if _, ok := tenv.Meta[key]; !ok {
+			extra = append(extra, key)
+		}
+	}
+	if len(extra) != 1 || extra[0] != "feishu_media" {
+		t.Fatalf("IMAGE_META_KEYS_BEYOND_TEXT_PLUS_MEDIA %v", extra)
+	}
+	desc, ok := ienv.Meta["feishu_media"].(map[string]any)
+	if !ok {
+		t.Fatal("IMAGE_MEDIA_DESCRIPTOR_NOT_OBJECT")
+	}
+	closed := map[string]bool{"manifest_sha": true, "asset_id": true, "asset_sha": true, "media_type": true, "width": true, "height": true, "size": true, "expires_at": true}
+	if len(desc) != len(closed) {
+		t.Fatalf("IMAGE_MEDIA_DESCRIPTOR_FIELD_SET_NOT_CLOSED n=%d", len(desc))
+	}
+	for key := range desc {
+		if !closed[key] {
+			t.Fatalf("IMAGE_MEDIA_DESCRIPTOR_FIELD_SET_NOT_CLOSED key=%q", key)
+		}
+	}
+	if desc["manifest_sha"] != b.ManifestSHA || desc["asset_id"] != b.AssetSHA || desc["asset_sha"] != b.AssetSHA {
+		t.Fatal("IMAGE_DESCRIPTOR_NOT_OPAQUE_DIGESTS")
+	}
+}
+
 func TestFeishuImageSlice1DownloadRefusalTerminalAndReplay(t *testing.T) {
 	r := imgFixture(t)
 	r.mu.Lock()
