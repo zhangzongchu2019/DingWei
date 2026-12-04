@@ -1,0 +1,16 @@
+{
+  "pid": 3682682,
+  "pgid": 3682682,
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "./internal/version",
+    "-run",
+    "^(TestProjectContextAcrossRealHTTPHelperIPCMCP|TestExternalHelperPathsAndLockRemainBounded)$",
+    "-count=1",
+    "-timeout=10m",
+    "-json"
+  ],
+  "source": "0d7efe247bb47b098f3de19d0e641ce34818b097"
+}

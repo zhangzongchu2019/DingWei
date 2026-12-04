@@ -1,0 +1,79 @@
+[
+  {
+    "Time": "2026-12-03T15:33:42.747360577Z",
+    "Action": "start",
+    "Package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse"
+  },
+  {
+    "Time": "2026-12-03T15:33:44.823735521Z",
+    "Action": "start",
+    "Package": "github.com/zhangzongchu2019/dingwei/internal/m8"
+  },
+  {
+    "Time": "2026-12-03T15:40:00.006952891Z",
+    "Action": "pass",
+    "Package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+    "Elapsed": 377.26
+  },
+  {
+    "Time": "2026-12-03T15:40:01.193420805Z",
+    "Action": "start",
+    "Package": "github.com/zhangzongchu2019/dingwei/internal/store"
+  },
+  {
+    "Time": "2026-12-03T15:42:20.428292382Z",
+    "Action": "pass",
+    "Package": "github.com/zhangzongchu2019/dingwei/internal/store",
+    "Elapsed": 139.235
+  },
+  {
+    "Time": "2026-12-03T15:42:21.079602694Z",
+    "Action": "start",
+    "Package": "github.com/zhangzongchu2019/dingwei/internal/identity"
+  },
+  {
+    "Time": "2026-12-03T15:44:58.744638099Z",
+    "Action": "fail",
+    "Package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "Elapsed": 673.921
+  },
+  {
+    "Time": "2026-12-03T15:44:59.959245124Z",
+    "Action": "start",
+    "Package": "github.com/zhangzongchu2019/dingwei/internal/feishu"
+  },
+  {
+    "Time": "2026-12-03T15:45:00.265584162Z",
+    "Action": "pass",
+    "Package": "github.com/zhangzongchu2019/dingwei/internal/feishu",
+    "Elapsed": 0.306
+  },
+  {
+    "Time": "2026-12-03T15:45:00.377777091Z",
+    "Action": "start",
+    "Package": "github.com/zhangzongchu2019/dingwei/internal/version"
+  },
+  {
+    "Time": "2026-12-03T15:45:02.477679116Z",
+    "Action": "pass",
+    "Package": "github.com/zhangzongchu2019/dingwei/internal/version",
+    "Elapsed": 2.1
+  },
+  {
+    "Time": "2026-12-03T15:45:02.478335512Z",
+    "Action": "start",
+    "Package": "github.com/zhangzongchu2019/dingwei/internal/model"
+  },
+  {
+    "Time": "2026-12-03T15:45:02.478359499Z",
+    "Action": "skip",
+    "Package": "github.com/zhangzongchu2019/dingwei/internal/model",
+    "Elapsed": 0
+  },
+  {
+    "Time": "2026-12-03T15:46:00.719514323Z",
+    "Action": "pass",
+    "Package": "github.com/zhangzongchu2019/dingwei/internal/identity",
+    "Elapsed": 219.64
+  }
+]

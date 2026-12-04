@@ -1,0 +1,61 @@
+{
+  "last_frozen_input_merge": "b636ff044f28588814c2f1aa93688d58d195b4a9",
+  "SOURCE": "0d7efe247bb47b098f3de19d0e641ce34818b097",
+  "paths": [
+    {
+      "path": "VERSION",
+      "before_sha256": "91c05a132dbf4f3512320f81abe0158fe4f56ee5d7d4566bd3c65dd853bf00c7",
+      "after_sha256": "8ce1707a553289264120bb4f8d128d4594f66e364d6d02f9e5cb4debaff6c900",
+      "exact_recovery_by_approved_constant_registry_or_audit_reversal": true
+    },
+    {
+      "path": "internal/version/helper_0233_test.go",
+      "before_sha256": "151def095a9888d0aeca2a3afb50f50f19d764733143a8c38d9209e7640948f0",
+      "after_sha256": "49dcdd38e34eff7cd6ee6b7c5d03f2119d131df9f6f802b0083d2109ea63376c",
+      "exact_recovery_by_approved_constant_registry_or_audit_reversal": true
+    },
+    {
+      "path": "internal/version/version.go",
+      "before_sha256": "f2a6c2b92d079b24a19cc09111d686bd82efcdefe77b6b62a7bceaf2d40948ce",
+      "after_sha256": "409ae585a9f8693ca66e34b6b13ea592708d41fe2f0b823c682b9e06a359bf46",
+      "exact_recovery_by_approved_constant_registry_or_audit_reversal": true
+    },
+    {
+      "path": "internal/version/version_test.go",
+      "before_sha256": "35251a18c7bfbc9d7177f187429e32f840a7fce03e6e7bb383728301c8e45730",
+      "after_sha256": "5a47189753711ec97dafe157131c8bc2bec701f49cc7c3fcd21b21b03aec1258",
+      "exact_recovery_by_approved_constant_registry_or_audit_reversal": true
+    },
+    {
+      "path": "tests/pilot-project-context/local_context_roundtrip.py",
+      "before_sha256": "abdc19131c4609651b8b0312f2e9cf7ddac747cd2144e2e6821b290361f6d61a",
+      "after_sha256": "27f9518fe701482451d501ec6a77f37e0f33de8b30bf3b8e57367f4a9b9b0431",
+      "exact_recovery_by_approved_constant_registry_or_audit_reversal": true
+    },
+    {
+      "path": "tools/run-browser-regressions.py",
+      "before_sha256": "f0ed99943fa3982f10e26c34eb9b85cbe5afcf2d2c57219b998a53504444d02b",
+      "after_sha256": "85683bf8f9ac80b0390d5224a37d5ef15cb14abb58af045dff86defb85c848b3",
+      "exact_recovery_by_approved_constant_registry_or_audit_reversal": true
+    },
+    {
+      "path": "tools/sessionhelper/sessionhelper/__init__.py",
+      "before_sha256": "339343f6b510c2c8eec355be1690e61e35d87d04c27302bd46dd93070be7a3db",
+      "after_sha256": "954cb7788016bbd67fd0e680f584e4e0f05328a43df7762b687a76c4fb05629d",
+      "exact_recovery_by_approved_constant_registry_or_audit_reversal": true
+    },
+    {
+      "path": "tools/sessionhelper/tests/test_sessionhelper.py",
+      "before_sha256": "79b0d070f05b0e04d38bd85321137db1878824bc1ebb0c5bddb5c042daeef93f",
+      "after_sha256": "b2cabd5a5f2afe4e074b7ca007c77e48b4d8a450d85ff2a62fb800d2e44c49eb",
+      "exact_recovery_by_approved_constant_registry_or_audit_reversal": true
+    },
+    {
+      "path": "tools/sessionhelper/tests/test_setup.py",
+      "before_sha256": "d912657b58605914230b4f10e20b43f2300053099de984285ccadc79f77def77",
+      "after_sha256": "454c877cb9c00b4524ef7aa3b7068b2068fd9d8719821d5eab435a3c003709b8",
+      "exact_recovery_by_approved_constant_registry_or_audit_reversal": true
+    }
+  ],
+  "no_other_non_docs_delta": true
+}

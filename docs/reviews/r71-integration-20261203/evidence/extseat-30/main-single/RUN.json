@@ -1,0 +1,50 @@
+{
+  "label": "main-single",
+  "source": "1d5941bc690182d7c54250833e665229f9614cb5",
+  "start": "2026-12-03T15:52:56.609560+00:00",
+  "loadavg_start": [
+    6.50537109375,
+    6.13818359375,
+    6.94189453125
+  ],
+  "dirty_before": false,
+  "sample": "load-samples.jsonl",
+  "jobs": [
+    {
+      "role": "target",
+      "pid": 3715343,
+      "pgid": 3715343,
+      "command": [
+        "go",
+        "test",
+        "./internal/m8",
+        "-run",
+        "^TestExternalSeatSenderReplyRoundTripPGAndHub$",
+        "-count=30",
+        "-timeout=10m",
+        "-json"
+      ],
+      "isolated_home": "/tmp/r71d.2f49xdb7"
+    }
+  ],
+  "rc": {
+    "target": 1
+  },
+  "end": "2026-12-03T15:56:50.876825+00:00",
+  "loadavg_end": [
+    5.1640625,
+    6.08544921875,
+    6.77734375
+  ],
+  "status_after": "",
+  "target_counts": {
+    "run": 30,
+    "pass": 28,
+    "fail": 2
+  },
+  "failure_assertions": [
+    "extseat_sender_e2e_test.go:332: EXTSEAT_REPLY_ONLY_FROM_TARGET source=cross-owner-same-group-nontarget Wait=[] err=commit failed: timeout: context deadline exceeded",
+    "extseat_sender_e2e_test.go:223: ERROR: deadlock detected (SQLSTATE 40P01)"
+  ],
+  "diagnostic_only": true
+}

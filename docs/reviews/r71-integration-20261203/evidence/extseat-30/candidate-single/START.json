@@ -1,0 +1,30 @@
+{
+  "label": "candidate-single",
+  "source": "0d7efe247bb47b098f3de19d0e641ce34818b097",
+  "start": "2026-12-03T15:49:36.372536+00:00",
+  "loadavg_start": [
+    5.1552734375,
+    6.30419921875,
+    7.193359375
+  ],
+  "dirty_before": false,
+  "sample": "load-samples.jsonl",
+  "jobs": [
+    {
+      "role": "target",
+      "pid": 3713508,
+      "pgid": 3713508,
+      "command": [
+        "go",
+        "test",
+        "./internal/m8",
+        "-run",
+        "^TestExternalSeatSenderReplyRoundTripPGAndHub$",
+        "-count=30",
+        "-timeout=10m",
+        "-json"
+      ],
+      "isolated_home": "/tmp/r71d.9e6pyhyb"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestConsolePWARealConsoleControlsStayInToolbar$",
+    "-count=1",
+    "-timeout=2m",
+    "-v"
+  ],
+  "source": "0d7efe247bb47b098f3de19d0e641ce34818b097",
+  "status_before": " M internal/m8/console_pwa_test.go\n",
+  "start": "2026-12-03T16:37:17.782262+00:00",
+  "kind": "explicit working diff diagnostic, not clean release gate",
+  "short_tmpdir": "/tmp/r71fix.lmsul1ct"
+}

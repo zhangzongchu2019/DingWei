@@ -1,0 +1,27 @@
+{
+  "command": [
+    "sh",
+    "scripts/run-build-tests.sh"
+  ],
+  "phase": "fixed",
+  "label": "canonical-1",
+  "uid": 1001,
+  "start": "2026-12-02T17:41:04.884216+00:00",
+  "source": "b8f440c39ef91dd6362839ec9bcbf96afa8fca80",
+  "dirty": true,
+  "input_diff_sha256": "0063aaaee585b5b730cf8394fc06d05f38c9967242e376241da159ea14047039",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; DEF-GUIDE-STAGING-001 isolated validation; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.d71q8juw",
+  "untracked_hashes": {
+    "openspec/changes/def-guide-staging/design.md": "b7cc7444fd726c35a712e7cb6173d21c944b789623a7ae3fef25e55c342b479e",
+    "openspec/changes/def-guide-staging/proposal.md": "3b13d34e6a2845bacc7c5adbf7ec075d12d738d7b2127709298e9cb1ea990041",
+    "openspec/changes/def-guide-staging/specs/guide-staging/spec.md": "38006aa3cfe34dc3e0ab414bd4a238ce38205bf2818f8ce050b42864632e2c55",
+    "openspec/changes/def-guide-staging/tasks.md": "c9899836ab1fadaadc86e4b15dff49d153fbb5fc165652615090abff66e85a1b"
+  },
+  "loadavg_start": [
+    2.50634765625,
+    2.2236328125,
+    2.0078125
+  ],
+  "status_before": " M tools/sessionhelper/tests/test_guide_staging.py\n?? openspec/changes/def-guide-staging/\n"
+}

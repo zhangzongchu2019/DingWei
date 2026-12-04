@@ -1,0 +1,152 @@
+[
+  {
+    "group": "main-1",
+    "source": "1d5941bc690182d7c54250833e665229f9614cb5",
+    "start": "2026-12-03T17:39:46.580265+00:00",
+    "command": [
+      "node",
+      "view-service/renderer-flood-stress-regression.js"
+    ],
+    "status_before": "",
+    "environment": "allowlist; freshHOME/WP/shortTMPDIR; no inheritedSH/DINGWEI; no workload/threshold override; STRESS_READINGS output only",
+    "load_start": [
+      19.60595703125,
+      13.30712890625,
+      8.7705078125
+    ],
+    "pid": 3814877,
+    "rc": 1,
+    "end": "2026-12-03T17:40:43.845575+00:00",
+    "load_end": [
+      22.564453125,
+      15.17724609375,
+      9.69287109375
+    ],
+    "status_after": ""
+  },
+  {
+    "group": "candidate-1",
+    "source": "3b8bd09f33403c02d8b4ca41b31465daddf8903f",
+    "start": "2026-12-03T17:40:45.294815+00:00",
+    "command": [
+      "node",
+      "view-service/renderer-flood-stress-regression.js"
+    ],
+    "status_before": "",
+    "environment": "allowlist; freshHOME/WP/shortTMPDIR; no inheritedSH/DINGWEI; no workload/threshold override; STRESS_READINGS output only",
+    "load_start": [
+      22.564453125,
+      15.17724609375,
+      9.69287109375
+    ],
+    "pid": 3815123,
+    "rc": 0,
+    "end": "2026-12-03T17:41:43.905567+00:00",
+    "load_end": [
+      21.3798828125,
+      16.24072265625,
+      10.40771484375
+    ],
+    "status_after": ""
+  },
+  {
+    "group": "main-2",
+    "source": "1d5941bc690182d7c54250833e665229f9614cb5",
+    "start": "2026-12-03T17:41:44.001495+00:00",
+    "command": [
+      "node",
+      "view-service/renderer-flood-stress-regression.js"
+    ],
+    "status_before": "",
+    "environment": "allowlist; freshHOME/WP/shortTMPDIR; no inheritedSH/DINGWEI; no workload/threshold override; STRESS_READINGS output only",
+    "load_start": [
+      21.3798828125,
+      16.24072265625,
+      10.40771484375
+    ],
+    "pid": 3815374,
+    "rc": 0,
+    "end": "2026-12-03T17:42:41.201398+00:00",
+    "load_end": [
+      23.14892578125,
+      17.5224609375,
+      11.1787109375
+    ],
+    "status_after": ""
+  },
+  {
+    "group": "candidate-2",
+    "source": "3b8bd09f33403c02d8b4ca41b31465daddf8903f",
+    "start": "2026-12-03T17:42:41.295897+00:00",
+    "command": [
+      "node",
+      "view-service/renderer-flood-stress-regression.js"
+    ],
+    "status_before": "",
+    "environment": "allowlist; freshHOME/WP/shortTMPDIR; no inheritedSH/DINGWEI; no workload/threshold override; STRESS_READINGS output only",
+    "load_start": [
+      23.14892578125,
+      17.5224609375,
+      11.1787109375
+    ],
+    "pid": 3815617,
+    "rc": 1,
+    "end": "2026-12-03T17:43:37.552606+00:00",
+    "load_end": [
+      22.5947265625,
+      18.33251953125,
+      11.82421875
+    ],
+    "status_after": ""
+  },
+  {
+    "group": "main-3",
+    "source": "1d5941bc690182d7c54250833e665229f9614cb5",
+    "start": "2026-12-03T17:43:37.644053+00:00",
+    "command": [
+      "node",
+      "view-service/renderer-flood-stress-regression.js"
+    ],
+    "status_before": "",
+    "environment": "allowlist; freshHOME/WP/shortTMPDIR; no inheritedSH/DINGWEI; no workload/threshold override; STRESS_READINGS output only",
+    "load_start": [
+      22.5947265625,
+      18.33251953125,
+      11.82421875
+    ],
+    "pid": 3815860,
+    "rc": 1,
+    "end": "2026-12-03T17:44:33.889456+00:00",
+    "load_end": [
+      21.64111328125,
+      18.9541015625,
+      12.455078125
+    ],
+    "status_after": ""
+  },
+  {
+    "group": "candidate-3",
+    "source": "3b8bd09f33403c02d8b4ca41b31465daddf8903f",
+    "start": "2026-12-03T17:44:33.967870+00:00",
+    "command": [
+      "node",
+      "view-service/renderer-flood-stress-regression.js"
+    ],
+    "status_before": "",
+    "environment": "allowlist; freshHOME/WP/shortTMPDIR; no inheritedSH/DINGWEI; no workload/threshold override; STRESS_READINGS output only",
+    "load_start": [
+      21.64111328125,
+      18.9541015625,
+      12.455078125
+    ],
+    "pid": 3816105,
+    "rc": 0,
+    "end": "2026-12-03T17:45:30.167502+00:00",
+    "load_end": [
+      20.09375,
+      19.01171875,
+      12.85302734375
+    ],
+    "status_after": ""
+  }
+]

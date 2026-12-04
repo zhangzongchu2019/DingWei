@@ -1,0 +1,11 @@
+[driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=70a140e54d3248b089314deb2592354e)
+[delivery] done id=dw-business-1 source=fixture (turn=70a140e54d3248b089314deb2592354e)
+[driver-adapter] deliver id=dw-business-2 -> done (turn=ac5e6f527a2e4679ac7bba59fac79bf6)
+[delivery] done id=dw-business-2 source=fixture (turn=ac5e6f527a2e4679ac7bba59fac79bf6)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.811s
+
+OK

@@ -1,0 +1,13 @@
+{
+  "pid": 3202346,
+  "pgid": 3202346,
+  "command": [
+    "go",
+    "test",
+    "-v",
+    "-count=1",
+    "-timeout=45m",
+    "./internal/m8"
+  ],
+  "source": "1493dedd15fbcadf6f27585b952dd753b70c90a6"
+}

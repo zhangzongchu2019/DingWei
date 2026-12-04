@@ -1,0 +1,8 @@
+{
+  "utc": "2026-12-03T16:33:30.207113+00:00",
+  "reason": "new unwaived layout assertion red; stop per leader",
+  "pid": 3741041,
+  "pgid": 3741041,
+  "signal": "SIGTERM",
+  "whole_runner": "interrupted, NOT completed/pass"
+}

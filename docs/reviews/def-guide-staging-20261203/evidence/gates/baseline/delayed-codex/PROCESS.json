@@ -1,0 +1,10 @@
+{
+  "pid": 2886838,
+  "pgid": 2886838,
+  "command": [
+    "python3",
+    "/tmp/def-guide-force.py",
+    "codex"
+  ],
+  "source": "b8f440c39ef91dd6362839ec9bcbf96afa8fca80"
+}

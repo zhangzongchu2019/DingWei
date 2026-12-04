@@ -1,0 +1,22 @@
+[
+  {
+    "path": "openspec/changes/def-guide-staging/design.md",
+    "sha256": "b7cc7444fd726c35a712e7cb6173d21c944b789623a7ae3fef25e55c342b479e",
+    "reconstructed_exact_hash_match": true
+  },
+  {
+    "path": "openspec/changes/def-guide-staging/proposal.md",
+    "sha256": "3b13d34e6a2845bacc7c5adbf7ec075d12d738d7b2127709298e9cb1ea990041",
+    "reconstructed_exact_hash_match": true
+  },
+  {
+    "path": "openspec/changes/def-guide-staging/specs/guide-staging/spec.md",
+    "sha256": "38006aa3cfe34dc3e0ab414bd4a238ce38205bf2818f8ce050b42864632e2c55",
+    "reconstructed_exact_hash_match": true
+  },
+  {
+    "path": "openspec/changes/def-guide-staging/tasks.md",
+    "sha256": "c9899836ab1fadaadc86e4b15dff49d153fbb5fc165652615090abff66e85a1b",
+    "reconstructed_exact_hash_match": true
+  }
+]

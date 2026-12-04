@@ -1,0 +1,19 @@
+{"Time":"2026-12-03T15:32:50.132718335Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/m8"}
+{"Time":"2026-12-03T15:32:50.132858102Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/version"}
+{"Time":"2026-12-03T15:32:50.134864026Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestExternalHelperPathsAndLockRemainBounded"}
+{"Time":"2026-12-03T15:32:50.134881374Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestExternalHelperPathsAndLockRemainBounded","Output":"=== RUN   TestExternalHelperPathsAndLockRemainBounded\n"}
+{"Time":"2026-12-03T15:32:50.142162233Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestProjectContextAcrossRealHTTPHelperIPCMCP"}
+{"Time":"2026-12-03T15:32:50.144313132Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestProjectContextAcrossRealHTTPHelperIPCMCP","Output":"=== RUN   TestProjectContextAcrossRealHTTPHelperIPCMCP\n"}
+{"Time":"2026-12-03T15:32:50.485503156Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestProjectContextAcrossRealHTTPHelperIPCMCP","Output":"2026/12/03 15:32:50 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n"}
+{"Time":"2026-12-03T15:32:50.485539392Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestProjectContextAcrossRealHTTPHelperIPCMCP","Output":"2026/12/03 15:32:50 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n"}
+{"Time":"2026-12-03T15:32:50.558251328Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestExternalHelperPathsAndLockRemainBounded","Output":"--- PASS: TestExternalHelperPathsAndLockRemainBounded (0.42s)\n"}
+{"Time":"2026-12-03T15:32:50.566472424Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Test":"TestExternalHelperPathsAndLockRemainBounded","Elapsed":0.42}
+{"Time":"2026-12-03T15:32:50.56651484Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Output":"PASS\n"}
+{"Time":"2026-12-03T15:32:50.566557656Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Output":"ok  \tgithub.com/zhangzongchu2019/dingwei/internal/version\t0.434s\n"}
+{"Time":"2026-12-03T15:32:50.566569015Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/version","Elapsed":0.434}
+{"Time":"2026-12-03T15:32:50.945647847Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestProjectContextAcrossRealHTTPHelperIPCMCP","Output":"    project_context_roundtrip_test.go:40: real local Go Hub HTTP, SessionHelper constructor/IPC, actual shim stdio, dedicated credential and bounded projection: PASS; no live Hub or AI\n"}
+{"Time":"2026-12-03T15:32:50.981595844Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestProjectContextAcrossRealHTTPHelperIPCMCP","Output":"--- PASS: TestProjectContextAcrossRealHTTPHelperIPCMCP (0.84s)\n"}
+{"Time":"2026-12-03T15:32:50.981631481Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Test":"TestProjectContextAcrossRealHTTPHelperIPCMCP","Elapsed":0.84}
+{"Time":"2026-12-03T15:32:50.98164084Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Output":"PASS\n"}
+{"Time":"2026-12-03T15:32:50.98337739Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Output":"ok  \tgithub.com/zhangzongchu2019/dingwei/internal/m8\t0.850s\n"}
+{"Time":"2026-12-03T15:32:50.983399478Z","Action":"pass","Package":"github.com/zhangzongchu2019/dingwei/internal/m8","Elapsed":0.851}

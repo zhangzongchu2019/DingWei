@@ -1,0 +1,5 @@
+{
+  "gate": "NOT_RUN",
+  "orchestration_error": "FileNotFoundError: openspec absent from explicit PATH; correct pinned absolute path used in separate strict-absolute run",
+  "not_a_product_or_spec_failure": true
+}

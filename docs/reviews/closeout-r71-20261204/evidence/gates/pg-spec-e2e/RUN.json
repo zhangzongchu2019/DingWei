@@ -1,0 +1,19 @@
+{
+  "command": [
+    "go",
+    "test",
+    "-v",
+    "-count=1",
+    "-p=1",
+    "-timeout=10m",
+    "./internal/m8",
+    "-run",
+    "^(TestGroupReplyMCP|TestSpecMCPEndToEnd)$"
+  ],
+  "source": "bd0a127d661fd1513b5d47375260a57f7bdc144a",
+  "start": "2026-12-04T11:58:06.762693+00:00",
+  "short_tmpdir": "/tmp/c71s.orynlhfa",
+  "environment": "allowlist with locked DW_SPEC_E2E_PYTHON; isolated temporary PG; no inherited live environment",
+  "rc": 0,
+  "end": "2026-12-04T11:58:45.473030+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "source": "0d7efe247bb47b098f3de19d0e641ce34818b097",
+  "old_source": "1fe55d56d2a1a48b4369dee85965d78088f2753e",
+  "delta_paths": [
+    "internal/version/helper_0233_test.go",
+    "tests/pilot-project-context/local_context_roundtrip.py",
+    "tools/sessionhelper/tests/test_sessionhelper.py",
+    "tools/sessionhelper/tests/test_setup.py"
+  ],
+  "non_version_test_logic": "unchanged AST except 5 approved string constants; exact guide path only allowed; lock digest/assertions untouched",
+  "live_remaining_55": "internal/version/version_test.go:45:\tconst lastReleased = \"0.2.3.55\" // \u5df2\u53d1\u5e03\u7684 Hub\uff1b\u672c\u6b21\u6062\u590d\u643a\u5e26 helper \u7684\u540c\u53f7\u53d1\u5e03\u3002\n"
+}

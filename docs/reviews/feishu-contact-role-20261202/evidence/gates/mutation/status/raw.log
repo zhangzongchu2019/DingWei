@@ -1,0 +1,9 @@
+AssertionError [ERR_ASSERTION]: FCR_CONTACT_GENERATE_STATUS
+    at /tmp/wt-coder56-feishu-contact-role-20261202/view-service/feishu-contact-regression.js:9:940 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '确认码已生成，请私下交给指定PM',
+  expected: '确认码已生成，请私下交给指定联系人',
+  operator: '==',
+  diff: 'simple'
+}

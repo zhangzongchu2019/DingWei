@@ -1,0 +1,6 @@
+internal/version/version_test.go:45:	const lastReleased = "0.2.3.55" // 已发布的 Hub；本次恢复携带 helper 的同号发布。
+tests/pilot-project-context/local_context_roundtrip.py:40:            assert root_release_version=='0.2.3.55','PC_RELEASE_VERSION_DRIFT'
+tests/pilot-project-context/local_context_roundtrip.py:42:            bundled_helper_version='0.2.3.55'
+tools/sessionhelper/tests/test_sessionhelper.py:95:        bundled_helper_version = "0.2.3.55"
+tools/sessionhelper/tests/test_sessionhelper.py:96:        self.assertEqual((REPO_ROOT / "VERSION").read_text().strip(), "0.2.3.55")
+tools/sessionhelper/tests/test_setup.py:13:BUNDLED_HELPER_VERSION = "0.2.3.55"

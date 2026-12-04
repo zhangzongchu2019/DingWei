@@ -1,0 +1,22 @@
+{
+  "command": [
+    "sh",
+    "scripts/run-build-tests.sh"
+  ],
+  "phase": "fixed",
+  "label": "canonical-3",
+  "uid": 1001,
+  "start": "2026-12-02T18:01:19.393923+00:00",
+  "source": "c73fcac75a8a6a545b0036425b062dbd4c1499ba",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; DEF-GUIDE-STAGING-001 isolated validation; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.ltq5opn9",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    2.8251953125,
+    2.53173828125,
+    2.29296875
+  ],
+  "status_before": ""
+}

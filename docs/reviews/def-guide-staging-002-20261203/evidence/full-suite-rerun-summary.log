@@ -1,0 +1,10 @@
+FULL_LOAD 13.40 9.41 9.93 52/21943 1207515
+FULL_codex RC=0
+Ran 25 tests in 5.752s
+
+OK
+FULL_claude RC=0
+Ran 25 tests in 7.013s
+
+OK
+FULL_DONE

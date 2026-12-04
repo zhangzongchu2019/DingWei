@@ -1,0 +1,32 @@
+[
+  {
+    "group": "candidate-parallel",
+    "n": 613,
+    "first": "2026-12-03T15:56:52.207289+00:00",
+    "last": "2026-12-03T16:07:04.356397+00:00",
+    "load1_min": 3.10546875,
+    "load1_max": 9.0546875,
+    "load1_mean": 5.816155338754078,
+    "caveat": "hostwide load, not attribution to this seat; includes startup and waiting peers"
+  },
+  {
+    "group": "candidate-single",
+    "n": 200,
+    "first": "2026-12-03T15:49:36.461433+00:00",
+    "last": "2026-12-03T15:52:55.523796+00:00",
+    "load1_min": 4.61181640625,
+    "load1_max": 6.50537109375,
+    "load1_mean": 5.5062255859375,
+    "caveat": "hostwide load, not attribution to this seat; includes startup and waiting peers"
+  },
+  {
+    "group": "main-single",
+    "n": 234,
+    "first": "2026-12-03T15:52:56.701802+00:00",
+    "last": "2026-12-03T15:56:49.876605+00:00",
+    "load1_min": 5.1640625,
+    "load1_max": 7.8994140625,
+    "load1_mean": 6.631618923611111,
+    "caveat": "hostwide load, not attribution to this seat; includes startup and waiting peers"
+  }
+]

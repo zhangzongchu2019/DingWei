@@ -1,0 +1,12 @@
+{
+  "pid": 2888005,
+  "pgid": 2888005,
+  "command": [
+    "python3",
+    "/tmp/def-guide-check.py",
+    "baseline",
+    "codex",
+    "3"
+  ],
+  "source": "b8f440c39ef91dd6362839ec9bcbf96afa8fca80"
+}
