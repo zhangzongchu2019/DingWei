@@ -1,0 +1,14 @@
+{
+  "source": "36ec8c3a6dd2fddcb7becc3a53b1b6491259f2db",
+  "cmd": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict",
+    "--no-interactive"
+  ],
+  "rc": 0,
+  "start": "2026-12-04T19:26:04.500344+00:00",
+  "end": "2026-12-04T19:26:04.876636+00:00",
+  "context": "docs-only dirty; private auto-removed temporary HOME after scratch cleanup"
+}

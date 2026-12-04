@@ -48,6 +48,22 @@
     "gzip": true
   },
   {
+    "path": "evidence/checkpoint-push.log.gz",
+    "raw_sha256": "c42d56409ad65f37fa11e18f5e435550f74b717c6b9810fab38928882d71eb5d",
+    "raw_bytes": 321,
+    "stored_sha256": "bec331ef506c21a8ce7cb995fe081551ce0b8c4057db382c9ca72b7456e0d542",
+    "stored_bytes": 202,
+    "gzip": true
+  },
+  {
+    "path": "evidence/checkpoint_REMOTE_PROOF.json",
+    "raw_sha256": "21c6ad5f66496e7441426c1eb5f848c177a05db3abfbfb1870956ccc62ed03cf",
+    "raw_bytes": 555,
+    "stored_sha256": "21c6ad5f66496e7441426c1eb5f848c177a05db3abfbfb1870956ccc62ed03cf",
+    "stored_bytes": 555,
+    "gzip": false
+  },
+  {
     "path": "evidence/console-feishu-contacts-panel-regression-chromium-df.txt",
     "raw_sha256": "1b06b9f54c8f12c66744cfaca11e7f096542c0511694ef0106da53d041131886",
     "raw_bytes": 277,
@@ -94,6 +110,22 @@
     "stored_sha256": "749cdd00cd0ce98f53d9b080d26eebf175a0c582c9c09dcfcc96ce81a8a32eae",
     "stored_bytes": 237,
     "gzip": true
+  },
+  {
+    "path": "evidence/docs-strict.RUN.json",
+    "raw_sha256": "76ce7fe6977bb6c30c1bd2b35f36c7fa857611becbf786b360ba69f56958b7d8",
+    "raw_bytes": 386,
+    "stored_sha256": "76ce7fe6977bb6c30c1bd2b35f36c7fa857611becbf786b360ba69f56958b7d8",
+    "stored_bytes": 386,
+    "gzip": false
+  },
+  {
+    "path": "evidence/docs-strict.log",
+    "raw_sha256": "e856e1cb408a6c19535479e8e54d955c99add30333938ecc4de3c0d570f49b84",
+    "raw_bytes": 2952,
+    "stored_sha256": "e856e1cb408a6c19535479e8e54d955c99add30333938ecc4de3c0d570f49b84",
+    "stored_bytes": 2952,
+    "gzip": false
   },
   {
     "path": "evidence/feishu-contact-regression-chromium-df.txt",
@@ -294,6 +326,30 @@
     "stored_sha256": "b464a406a19f34ffd0b2c4c4176f36154ef100a5270b3af15630492919c0a1ef",
     "stored_bytes": 60,
     "gzip": true
+  },
+  {
+    "path": "evidence/post-cleanup-docs-strict.RUN.json",
+    "raw_sha256": "2831a1bce47c066d6ac51df1cd280d51363052f083f3b575b1f1090095edf5d5",
+    "raw_bytes": 406,
+    "stored_sha256": "2831a1bce47c066d6ac51df1cd280d51363052f083f3b575b1f1090095edf5d5",
+    "stored_bytes": 406,
+    "gzip": false
+  },
+  {
+    "path": "evidence/post-cleanup-docs-strict.log.gz",
+    "raw_sha256": "e856e1cb408a6c19535479e8e54d955c99add30333938ecc4de3c0d570f49b84",
+    "raw_bytes": 2952,
+    "stored_sha256": "5bf718f1230f86ddc74fa60e0bc82df7d0ace494efa24a57f87c05cf4b36fb40",
+    "stored_bytes": 1044,
+    "gzip": true
+  },
+  {
+    "path": "evidence/scratch-cleanup.json",
+    "raw_sha256": "e3334a5687029b91fca60d4c8c6887e53b4e3ad418119174e123627e04845ca2",
+    "raw_bytes": 1155,
+    "stored_sha256": "e3334a5687029b91fca60d4c8c6887e53b4e3ad418119174e123627e04845ca2",
+    "stored_bytes": 1155,
+    "gzip": false
   },
   {
     "path": "evidence/strict-df.txt",

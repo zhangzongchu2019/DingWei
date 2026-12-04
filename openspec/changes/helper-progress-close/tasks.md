@@ -22,3 +22,5 @@
 2026-12-04 coder56solzzc：证据检查点855c8239f6fc737e486fcb03d8931bb8847b31f2已push/核远端，按令仅清本件S/T并附df，源码不变；待k31增量复核F4/F6。
 
 2026-12-04 coder56solzzc；按㊿-补257追加merge main c3423c47，新SOURCE 36ec8c3a6dd2fddcb7becc3a53b1b6491259f2db：完成无冲突合并及原F4四blob不变核验，相关PG整包/canonical/双引擎/strict原始结果见 docs/reviews/p2bc-r3-main-merge-20261204/REPORT.md；阻塞与非0以原文为准，等待独立增量复核；下一步push核远端后只清本件scratch，不改写旧SOURCE、不部署。
+
+2026-12-04 coder56solzzc：merge证据检查点57e7bd1cbe53d0ba9f5d3aa12a7e07becfe2f217推送核远端后，本件S/T已清理；原文与前后df见p2bc-r3-main-merge报告，不重跑未变门、不覆盖旧原红，待k31增量复核。

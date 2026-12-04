@@ -38,3 +38,14 @@ Go为PG strict、完整包无用例筛选、count1/p1；逐包最终事件见go-
 普通uid1001执行；沿用既有锁定Python/Go/Node/WebKit wrapper，不继承SH/DINGWEI生产变量，HOME/GOCACHE为本件/data scratch，TMPDIR为真实短/tmp目录；PG为本件临时PG，不连接生产库。env.json仅私有本地、不入Git。VERIFY.py校验无损gzip原文/存储双SHA、SHA256SUMS、合并双亲/树与F4四blob不变。结论仍交独立复核，不自验收。
 
 首次推送并ls-remote核后，只删除本件scratch并追加清理证据；在办/冻结/证据/共享缓存/工具链/他席件保留。
+
+## 推送后收口
+
+检查点57e7bd1cbe53d0ba9f5d3aa12a7e07becfe2f217已push并ls-remote一致后，仅删除本件S/T合计661673890字节。无进程cwd/argv占用、无遗留Git检出；本片W+S+T表观占用1958996529→1297322639字节，非全席总量。所有证据/在办与冻结件/共享缓存/工具链/他席件保留。
+
+```text
+Filesystem         1B-blocks          Used    Available Use% Mounted on
+overlay        1373754650624 1032357634048 279512023040  79% /
+overlay        1373754650624 1032357634048 279512023040  79% /
+/dev/vda3       474918653952  223712698368 231784517632  50% /data/ai-dev-data
+```
