@@ -24,6 +24,8 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 SUITES = (
+    ("lite_oauth_loopback_chromium", "node", ROOT / "view-service/lite-oauth-loopback-regression.js"),
+    ("lite_oauth_loopback_webkit", "node", ROOT / "view-service/lite-oauth-loopback-regression.js"),
     ("console_receiver_backlog_chromium", "node", ROOT / "view-service/console-receiver-backlog-regression.js"),
     ("console_receiver_backlog_webkit", "node", ROOT / "view-service/console-receiver-backlog-regression.js"),
     ("feishu_contacts", "node", ROOT / "view-service/feishu-contact-regression.js"),
@@ -120,6 +122,7 @@ SUITES = (
     ("console_view_startup_webkit", "node", ROOT / "view-service/console-view-startup-regression.js"),
 )
 SUITE_ARGS = {
+    "lite_oauth_loopback_webkit": ("--webkit",),
     "console_receiver_backlog_webkit": ("--webkit",),
     "console_temp_group_menu_webkit": ("--webkit",),
     "renderer_inject_safety_webkit": ("--webkit",),

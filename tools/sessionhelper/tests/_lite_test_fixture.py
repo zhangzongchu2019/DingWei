@@ -28,7 +28,7 @@ class Fixture:
         (self.base / 'sessionhelper/__init__.py').write_text('__version__ = "0.2.3.1"\n')
         (self.base / 'sessionhelper/__main__.py').write_text(
             'from pathlib import Path;Path(' + repr(str(self.marker)) + ').write_text("test only")\n')
-        for name in ('bootstrap.py', 'package_release.py', 'requirements-runtime.lock', 'install-lite.sh',
+        for name in ('bootstrap.py', 'package_release.py', 'requirements-runtime.lock', 'install-lite.sh', 'run-lite.sh',
                      'sessionhelper/default_rules.py', 'sessionhelper/lite_install.py',
                      'update_launcher/guard.py', 'update_launcher/launcher_main.py', 'update_launcher/mcp_forwarder.py'):
             shutil.copyfile(ROOT / name, self.base / name)

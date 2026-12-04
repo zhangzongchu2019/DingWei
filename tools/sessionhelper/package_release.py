@@ -66,6 +66,7 @@ def build(repo, commit, output, *, profile=None, platform='linux'):
         if FORBIDDEN.search(relative) or (profile == 'lite' and lite_private_path(relative)):
             raise PackageError('forbidden_private_state')
         allowed = ((relative.startswith('sessionhelper/') and relative.endswith('.py')) or
+                   (profile == 'lite' and relative == 'run-lite.sh') or
                    relative in ('requirements-runtime.lock', 'bootstrap.py', 'package_release.py',
                                 'update_launcher/guard.py', 'update_launcher/launcher_main.py',
                                 'update_launcher/mcp_forwarder.py'))
@@ -81,6 +82,8 @@ def build(repo, commit, output, *, profile=None, platform='linux'):
                 'update_launcher/mcp_forwarder.py')
     if any(name not in blobs for name in required):
         raise PackageError('release_incomplete')
+    if profile == 'lite' and 'run-lite.sh' not in blobs:
+        raise PackageError('release_incomplete')
     version = None
     for node in ast.parse(blobs['sessionhelper/__init__.py']).body:
         if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == '__version__' for t in node.targets):
@@ -95,6 +98,8 @@ def build(repo, commit, output, *, profile=None, platform='linux'):
                   'requirements-runtime.lock': blobs['requirements-runtime.lock'],
                   'bootstrap.py': blobs['bootstrap.py'],
                   'helper_update_package.py': blobs['package_release.py']})
+    if profile == 'lite':
+        files['run-lite.sh'] = blobs['run-lite.sh']
     manifest = dict(format=1, version=version, commit=commit, tree=tree, platform=platform,
                     lock_sha256=digest(blobs['requirements-runtime.lock']),
                     files={k: dict(bytes=len(v), sha256=digest(v)) for k, v in sorted(files.items())})
@@ -119,7 +124,7 @@ def build(repo, commit, output, *, profile=None, platform='linux'):
 
 def lite_private_path(name):
     """Additional external-package boundary; inspect even disallowed/ignored paths."""
-    return any(re.fullmatch(r'(?:\.ssh|\.aws|\.codex|\.claude|trust|state|env|env\.json|'
+    return any(re.fullmatch(r'(?:\.ssh|\.aws|\.codex|\.claude|trust|state|identity|token\.json|owner\.lock|env|env\.json|'
                             r'id_(?:rsa|ed25519|ecdsa|dsa)(?:\..*)?)', part, re.I)
                for part in PurePosixPath(name).parts)
 
@@ -203,7 +208,7 @@ def verify(artifact, expected_sha=None):
         for name, content in files.items():
             allowed = (name.startswith('factory/sessionhelper/') and name.endswith('.py')) or name in (
                 'sessionhelper/__init__.py', 'sessionhelper/__main__.py', 'sessionhelper/mcp_shim.py', 'helper_update_guard.py',
-                'bootstrap.py', 'helper_update_package.py', 'requirements-runtime.lock')
+                'bootstrap.py', 'helper_update_package.py', 'requirements-runtime.lock', 'run-lite.sh')
             if not allowed or pins[name] != {'bytes': len(content), 'sha256': digest(content)}:
                 raise ValueError()
         if digest(files['requirements-runtime.lock']) != manifest['lock_sha256']:

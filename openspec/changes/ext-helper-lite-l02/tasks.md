@@ -1,0 +1,13 @@
+# L02任务
+
+- [x] T-01 读取冻结OAuth/IPC合同与现有代码，固定L01父及新授权。
+- [x] T-02 实现身份文件/owner锁、OAuth及固定endpoint传输基座。
+- [x] T-03 external profile早分流、受限shim/IPC和假CLI无bearer门。
+- [ ] T-04 本地假提供者正常/反例、业务刀、Chrome/WebKit及双profile完整门。
+- [ ] T-05 证据、NOT_RUN、推送/ls-remote与独立scratch清理交检查点。
+
+## 交接记录
+
+2026-12-04 coder56solzzc，父9cac7683：获准续L02；L01待qwen复核，收到意见只追加。完成合同读取，下一步实现；真实飞书/凭据/外部服务不触及，L04收件持久化与规则不提前绕过。
+
+实现与43项定向及两引擎各5例本地假OAuth已通过；首轮__main__未传播返回码导致rc0的红原样保留，已修正SystemExit(main())。下一步冻结SOURCE后跑完整双profile与撤修刀；不以当前局部门交件。

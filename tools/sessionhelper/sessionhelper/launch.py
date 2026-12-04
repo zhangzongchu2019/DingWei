@@ -7,6 +7,15 @@ from .config import env_get
 
 
 def main():
+    profile = env_get('SH_PROFILE') or 'internal'
+    if profile not in ('internal','external'):
+        raise SystemExit('profile_invalid')
+    if profile == 'external' and sys.argv[1:] != ['--version']:
+        if sys.argv[1:] == ['--mcp']:
+            from .mcp_shim import serve
+            return serve()
+        from .lite_launch import main as lite
+        return lite(sys.argv[1:])
     if sys.argv[1:2] == ["--desktop-stop-hook"]:
         from .desktop_stop_hook import main as hook
         return hook(sys.argv[2:])

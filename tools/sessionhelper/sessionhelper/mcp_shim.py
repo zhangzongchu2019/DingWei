@@ -88,7 +88,11 @@ import socket as _socket
 import uuid as _uuid
 
 _IPC_ENV = os.environ  # one stdlib-only environment entry point for this standalone shim
-_SEND_BODY_ONLY = send_body_only(_IPC_ENV)
+_PROFILE = _IPC_ENV.get('SH_PROFILE','internal') or 'internal'
+if _PROFILE not in ('internal','external'):
+    raise ValueError('profile_invalid')
+_EXTERNAL_PROFILE = _PROFILE == 'external'
+_SEND_BODY_ONLY = False if _EXTERNAL_PROFILE else send_body_only(_IPC_ENV)
 _IPC_SOCK = _IPC_ENV.get("DINGWEI_MCP_IPC_SOCK", "")
 _IPC_TIMEOUT = 5.0
 # Agent HTTP15 within helper aggregate30; shim35 receives explicit deadline result.
@@ -717,6 +721,10 @@ def _upload_file(args: dict[str, Any]) -> dict[str, Any]:
 def _dispatch(req: Request) -> Response:
     """Route a single request to the correct handler."""
 
+    if _EXTERNAL_PROFILE:
+        from sessionhelper.lite_shim import dispatch
+        return dispatch(req,Response,_ipc_request)
+
     # -- tools/list ----------------------------------------------------
     if req.method == "tools/list":
         tools = [
@@ -841,7 +849,7 @@ def _serve_requests(active_waits, start_wait):
                 entry = active_waits.get(request_id) if type(request_id) in (str, int) else None
                 if entry: entry[1].set()
             continue
-        if req.method == 'tools/call' and (req.params or {}).get('name') == 'dw_wait_message':
+        if req.method == 'tools/call' and (req.params or {}).get('name') == ('wait_for_messages' if _EXTERNAL_PROFILE else 'dw_wait_message'):
             if active_waits:
                 _write(Response(id=req.id,error={'code':-32000,'message':'desktop wait already active'}))
             else:
