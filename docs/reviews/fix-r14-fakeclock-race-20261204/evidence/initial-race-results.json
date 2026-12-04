@@ -1,0 +1,43 @@
+{
+  "baseline-r14-race": {
+    "unique_top": 40,
+    "top_run_events": 120,
+    "all_named": 65,
+    "run_events": 195,
+    "exact_three": true,
+    "fail_events": [
+      "TestR14PendingMaintenanceJoinsLifetime",
+      "TestR14S008ActualAgentLateReplyDoesNotRenew"
+    ]
+  },
+  "dev-clock-race": {
+    "unique_top": 1,
+    "top_run_events": 3,
+    "all_named": 1,
+    "run_events": 3,
+    "exact_three": true,
+    "fail_events": []
+  },
+  "mutant-unsafe-clock": {
+    "unique_top": 1,
+    "top_run_events": 3,
+    "all_named": 1,
+    "run_events": 3,
+    "exact_three": true,
+    "fail_events": [
+      "TestR14FixtureClockConcurrentSnapshots"
+    ]
+  },
+  "mutant-frozen-clock": {
+    "unique_top": 1,
+    "top_run_events": 3,
+    "all_named": 1,
+    "run_events": 3,
+    "exact_three": true,
+    "fail_events": [
+      "TestR14FixtureClockConcurrentSnapshots",
+      "TestR14FixtureClockConcurrentSnapshots",
+      "TestR14FixtureClockConcurrentSnapshots"
+    ]
+  }
+}

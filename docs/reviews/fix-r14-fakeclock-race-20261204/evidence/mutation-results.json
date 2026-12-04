@@ -1,0 +1,16 @@
+[
+  {
+    "name": "unsafe-clock",
+    "source": "a63c3b9e040391d60fccc52b57d185c7662c1c51",
+    "rc": 1,
+    "oracle": "DATA RACE in TestR14FixtureClockConcurrentSnapshots",
+    "valid_red": true
+  },
+  {
+    "name": "frozen-clock",
+    "source": "a63c3b9e040391d60fccc52b57d185c7662c1c51",
+    "rc": 1,
+    "oracle": "R14_FAKE_CLOCK_ADVANCE_AND_ROLLBACK_VISIBLE",
+    "valid_red": true
+  }
+]

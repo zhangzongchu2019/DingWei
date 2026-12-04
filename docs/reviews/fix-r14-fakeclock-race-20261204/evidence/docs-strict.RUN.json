@@ -1,0 +1,16 @@
+{
+  "name": "docs-strict",
+  "SOURCE": "a63c3b9e040391d60fccc52b57d185c7662c1c51",
+  "cmd": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict",
+    "--no-interactive"
+  ],
+  "rc": 0,
+  "start": "2026-12-04T22:19:49.039606+00:00",
+  "end": "2026-12-04T22:19:49.384171+00:00",
+  "uid": 1001,
+  "status_after": " M openspec/changes/feishu-agent-sticky-default/design.md\n M openspec/changes/feishu-agent-sticky-default/specs/feishu-agent-sticky/context.md\n M openspec/changes/feishu-agent-sticky-default/tasks.md\n?? docs/reviews/fix-r14-fakeclock-race-20261204/\n"
+}
