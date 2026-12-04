@@ -1,0 +1,13 @@
+{
+  "rc": 0,
+  "cut_count": 8,
+  "required_fields_each": true,
+  "source_budget_rows": 11,
+  "allocation_reconciles_each_row": true,
+  "sum": [
+    31.5,
+    53.5
+  ],
+  "products_unmodified": true,
+  "checked_at": "2026-12-04T11:45:17.089737+00:00"
+}

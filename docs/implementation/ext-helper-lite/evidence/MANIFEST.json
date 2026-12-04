@@ -1,0 +1,65 @@
+[
+  {
+    "file": "canonical.log.gz",
+    "raw_sha256": "7c24ebfa3faf0fc01ab893fb887af7d16068d5e2fd8cf1d2c280a74fa384e60b",
+    "stored_sha256": "dc25934115cc04c670a7bf68bdf81ccddd5740231d25c079fe2e32985e9bfdb2",
+    "raw_bytes": 1409782,
+    "stored_bytes": 143145
+  },
+  {
+    "file": "canonical.RUN.json",
+    "raw_sha256": "1a7b86ea6f1416fb1919c65b828b6933335a3bdd3fe37223e3a71de49767046a",
+    "stored_sha256": "1a7b86ea6f1416fb1919c65b828b6933335a3bdd3fe37223e3a71de49767046a",
+    "raw_bytes": 244,
+    "stored_bytes": 244
+  },
+  {
+    "file": "canonical-source.json",
+    "raw_sha256": "bd625d76857326e317dbe6799acef9d2787306e79055ffaa8cb9ffa34a68ee35",
+    "stored_sha256": "bd625d76857326e317dbe6799acef9d2787306e79055ffaa8cb9ffa34a68ee35",
+    "raw_bytes": 832,
+    "stored_bytes": 832
+  },
+  {
+    "file": "df-before-canonical.txt",
+    "raw_sha256": "72274b257f142d59bf4ba06126d46edb7c0f1e7a32d68cc57fb00fda16574c22",
+    "stored_sha256": "72274b257f142d59bf4ba06126d46edb7c0f1e7a32d68cc57fb00fda16574c22",
+    "raw_bytes": 277,
+    "stored_bytes": 277
+  },
+  {
+    "file": "structure-check.json",
+    "raw_sha256": "f28eeed70821ef81eb1db30e82fdf2369dd8ecab7f04a370595bffa17b1157e9",
+    "stored_sha256": "f28eeed70821ef81eb1db30e82fdf2369dd8ecab7f04a370595bffa17b1157e9",
+    "raw_bytes": 251,
+    "stored_bytes": 251
+  },
+  {
+    "file": "helper-results.json",
+    "raw_sha256": "2a9f4dfc15fb8f785c899a7217340d52d7d8d153b5c0fff006c53e8f9ba7885e",
+    "stored_sha256": "2a9f4dfc15fb8f785c899a7217340d52d7d8d153b5c0fff006c53e8f9ba7885e",
+    "raw_bytes": 369,
+    "stored_bytes": 369
+  },
+  {
+    "file": "refs-recheck.json",
+    "raw_sha256": "968afb08ae50e05a17d91379dc71199e856d6f5890d33bb47aedb6b01820eb9c",
+    "stored_sha256": "968afb08ae50e05a17d91379dc71199e856d6f5890d33bb47aedb6b01820eb9c",
+    "raw_bytes": 502,
+    "stored_bytes": 502
+  },
+  {
+    "file": "strict-final.log.gz",
+    "raw_sha256": "f554d252c8f36cc8ac7590df21ec004bc52eef3b519e1e03e656c1ca72f6a728",
+    "stored_sha256": "dc2bce25786d25f0f527631c4bc0ce9456e9a0fb4667a4b525c6f4e6eb7c4027",
+    "raw_bytes": 2961,
+    "stored_bytes": 1044
+  },
+  {
+    "file": "strict-final.RUN.json",
+    "raw_sha256": "7bc22d167c5655fc10b236ee6b0b8a31f219fa45b8c2922211ecfe583a717177",
+    "stored_sha256": "7bc22d167c5655fc10b236ee6b0b8a31f219fa45b8c2922211ecfe583a717177",
+    "raw_bytes": 259,
+    "stored_bytes": 259
+  }
+]

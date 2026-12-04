@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-04T11:58:02.262191+00:00",
+  "refs": {
+    "main": "1d5941bc690182d7c54250833e665229f9614cb5",
+    "design": "33775b5212a8c1e3db293656dd9bcb2d48a421af",
+    "rulings": "f35619ced8246e441be6c6a124c5075dca17dc46"
+  },
+  "main_contains_r71": false,
+  "rulings_delta": "249-256 read; 250 external View remains blocked until lite; 256 storage >=100GB applied; frozen lite 236/246/248 unchanged",
+  "action": "keep frozen296 base; merge new main append-only after closeout fast-forward"
+}
