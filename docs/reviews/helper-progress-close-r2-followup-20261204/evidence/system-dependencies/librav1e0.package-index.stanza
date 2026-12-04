@@ -1,0 +1,24 @@
+Package: librav1e0
+Architecture: amd64
+Version: 0.7.1-2
+Multi-Arch: same
+Priority: optional
+Section: universe/libs
+Source: rust-rav1e
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Rust Maintainers <pkg-rust-maintainers@alioth-lists.debian.net>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 3237
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
+Filename: pool/universe/r/rust-rav1e/librav1e0_0.7.1-2_amd64.deb
+Size: 1021698
+MD5sum: 4157d68ca8bd2e3a0b4644f527200461
+SHA1: c6d872034bda1dbd6376c1d0ba14ea6ca045d775
+SHA256: be10d7e2dc028d9d7791997a8710b7a9a3147151613750f0f08963fbe9ac993c
+SHA512: e6201e957b7a4d95eeb9597f53066085fad689403417cca7e491661d94638336af7ce0894dd0c12e5a4f55f4a203c2fb6a77e939629882eb2b776aab085edaae
+Homepage: https://github.com/xiph/rav1e
+Description: Fastest and safest AV1 encoder - shared library
+Task: kubuntu-desktop, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, edubuntu-desktop-gnome, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop, ubuntucinnamon-desktop, ubuntucinnamon-desktop-raspi
+Description-md5: 6913a3c85d2bfe3cb57b219aecf84dd7
+

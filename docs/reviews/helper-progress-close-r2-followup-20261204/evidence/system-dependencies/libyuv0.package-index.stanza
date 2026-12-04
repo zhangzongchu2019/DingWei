@@ -1,0 +1,27 @@
+Package: libyuv0
+Architecture: amd64
+Version: 0.0~git202401110.af6ac82-1
+Multi-Arch: same
+Priority: optional
+Section: universe/libs
+Source: libyuv
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 624
+Provides: libyuv
+Depends: libc6 (>= 2.14), libgcc-s1 (>= 3.0), libjpeg8 (>= 8c), libstdc++6 (>= 5)
+Conflicts: libyuv
+Replaces: libyuv
+Filename: pool/universe/liby/libyuv/libyuv0_0.0~git202401110.af6ac82-1_amd64.deb
+Size: 178208
+MD5sum: 855fba1be23c109aab94fcbf379266c6
+SHA1: be07491acf6fb575178d48bc6c8f41cbaaf6d700
+SHA256: 88bd472e50a7e45469e31f8e0ba232b4d8ed30322f5badb285c58cc1ba0d2176
+SHA512: da3cb0dfb11fc85f0283f3c79f9a21219d6637eb641df5c1e5e117e4e500ca637a46d5ade572963615c2b766f09be4b5b2f77f3e00eb4376e7acdc4698deeb0d
+Homepage: https://chromium.googlesource.com/libyuv/libyuv/
+Description: Library for YUV scaling (shared library)
+Task: kubuntu-desktop, kubuntu-full, lubuntu-desktop, ubuntustudio-desktop, ubuntu-mate-core, ubuntu-mate-desktop, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop, ubuntucinnamon-desktop, ubuntucinnamon-desktop-raspi
+Description-md5: f898a81e191b47ca7cbbbddfc01012fe
+

@@ -1,0 +1,27 @@
+Package: libevent-2.1-7t64
+Source: libevent
+Priority: optional
+Section: libs
+Installed-Size: 380
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Architecture: amd64
+Version: 2.1.12-stable-9ubuntu2.3
+Replaces: libevent-2.1-7
+Provides: libevent-2.1-7 (= 2.1.12-stable-9ubuntu2.3)
+Depends: libc6 (>= 2.38)
+Breaks: libevent-2.1-7 (<< 2.1.12-stable-9ubuntu2.3)
+Filename: pool/main/libe/libevent/libevent-2.1-7t64_2.1.12-stable-9ubuntu2.3_amd64.deb
+Size: 144902
+MD5sum: 9df1fdad6af29a7e369d617ccac39e25
+SHA1: b68660fb7f4a2b1be612ed97122e960c699c2684
+SHA256: 8f358cc7ed3386eafe4a6be830d4b1552e35951466791c41e182d14850d9ff77
+SHA512: f0957787aba927e483167432cc68ebe8bb2466895b613035792f5f30c097c3062352f0895036bea0179d3a04af4ae47efd47c725b3161012f356a5ee2a5f031b
+Homepage: https://libevent.org/
+Description: Asynchronous event notification library
+Description-md5: 45b333b614c8e682d2a525e278f5c233
+Multi-Arch: same
+Original-Maintainer: Nicolas Mora <babelouest@debian.org>
+Origin: Ubuntu
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Task: ubuntu-desktop, ubuntu-desktop-raspi, kubuntu-desktop, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop-core, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-desktop, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop
+

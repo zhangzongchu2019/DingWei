@@ -1,0 +1,23 @@
+Package: libx264-dev
+Architecture: amd64
+Version: 2:0.164.3108+git31e19f9-1
+Multi-Arch: same
+Priority: optional
+Section: universe/libdevel
+Source: x264
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 2784
+Depends: libx264-164 (= 2:0.164.3108+git31e19f9-1)
+Filename: pool/universe/x/x264/libx264-dev_0.164.3108+git31e19f9-1_amd64.deb
+Size: 666936
+MD5sum: 6e7cab3b5baa564268bc15aed4f16e09
+SHA1: 91cdffaa263ccfa0a67b749eda63d418f2dab89b
+SHA256: 8afbd0e460c11a9b6bee90e09116aae1b1d5f5ba038bbdc3408f16083c7c1356
+SHA512: a7b2aa80020871ebcd6638c480af20c139d794831caad80e57e264b01f47917e76ba50e7abdc05ca2750623160c108bb652ee34b2656d17af7ca39085b480f4c
+Homepage: https://www.videolan.org/developers/x264.html
+Description: development files for libx264
+Description-md5: c388be3f239b40b3671f263fd2b72600
+

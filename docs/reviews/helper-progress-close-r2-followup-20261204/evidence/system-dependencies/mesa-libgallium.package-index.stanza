@@ -1,0 +1,23 @@
+Package: mesa-libgallium
+Source: mesa
+Priority: optional
+Section: libs
+Installed-Size: 42585
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Architecture: amd64
+Version: 25.2.8-0ubuntu0.24.04.5
+Depends: libc6 (>= 2.38), libdrm-amdgpu1 (>= 2.4.125-1), libdrm-intel1 (>= 2.4.125-1), libdrm2 (>= 2.4.125-1), libelf1t64 (>= 0.142), libexpat1 (>= 2.0.1), libgcc-s1 (>= 3.4), libllvm20, libsensors5 (>= 1:3.5.0), libstdc++6 (>= 11), libx11-xcb1 (>= 2:1.8.7), libxcb-dri3-0 (>= 1.13), libxcb-present0, libxcb-randr0, libxcb-sync1, libxcb-xfixes0, libxcb1 (>= 1.9.2), libxshmfence1, libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)
+Filename: pool/main/m/mesa/mesa-libgallium_25.2.8-0ubuntu0.24.04.5_amd64.deb
+Size: 10788850
+MD5sum: 224ae3819a849dd903ad53f332fcadf5
+SHA1: 69fd1cd73cee7f70789475197d2858eb49762710
+SHA256: 36a2813f4dc26c713a716a776fab407e49e831706960b19fd7007ef907da38eb
+SHA512: cd809b89efd17a2974763186db245a67b7d25ddacbaf9c5cc30feb29eaeef1e987d7f8b4e45ec2ee335a4198c2c179f2e303afe21f30c6d836ad2bcf52ace11b
+Homepage: https://mesa3d.org/
+Description: shared infrastructure for Mesa drivers
+Description-md5: bbed14c249d6107bdd29c797c354b48e
+Multi-Arch: same
+Original-Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
+Origin: Ubuntu
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+

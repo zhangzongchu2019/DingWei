@@ -1,0 +1,11 @@
+{
+  "observed_at": "2026-12-04T11:21:36.575717+00:00",
+  "all_visible_process_mount_namespace_counts": {
+    "mnt:[4026532601]": 8
+  },
+  "permission_denied": 0,
+  "dpkg_root": "container / overlay, not the /data/ai-dev-data bind mount",
+  "same_container_effect": "all processes using this root filesystem can observe installed packages",
+  "different_rootfs_effect": "these writes do not modify host /var/lib/dpkg or separate container root filesystems; sharing /data alone does not share /usr or dpkg",
+  "peer_probe": "requested read-only comparison from togpt60lunazzc.zzc; no cross-seat identity inferred from local PID namespace"
+}

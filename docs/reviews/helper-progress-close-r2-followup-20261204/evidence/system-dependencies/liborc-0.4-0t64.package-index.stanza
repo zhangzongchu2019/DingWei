@@ -1,0 +1,27 @@
+Package: liborc-0.4-0t64
+Source: orc
+Priority: optional
+Section: libs
+Installed-Size: 787
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Architecture: amd64
+Version: 1:0.4.38-1ubuntu0.1
+Replaces: liborc-0.4-0
+Provides: liborc-0.4-0 (= 1:0.4.38-1ubuntu0.1)
+Depends: libc6 (>= 2.38)
+Breaks: liborc-0.4-0 (<< 1:0.4.38-1ubuntu0.1)
+Filename: pool/main/o/orc/liborc-0.4-0t64_0.4.38-1ubuntu0.1_amd64.deb
+Size: 207380
+MD5sum: e3c035edc1b80991606f663892d730c8
+SHA1: a9830dba0c23c503ad93567ce5a0d23c688b9b3b
+SHA256: a546ca6e237748693596ba469e84a2e0581bc39113abc62b718931df00a4c682
+SHA512: f60c25a3f82b07f8b1a7cd01fe8883323fea7e52bc84c1be762704846775b5017d92f69fa209f998db9233aeafa4bac51d88487145f3136b2a61cb7d2a7e1e02
+Homepage: https://cgit.freedesktop.org/gstreamer/orc
+Description: Library of Optimized Inner Loops Runtime Compiler
+Description-md5: 9d0d502b84711965362c2261cc943821
+Multi-Arch: same
+Original-Maintainer: Maintainers of GStreamer packages <orc@packages.debian.org>
+Origin: Ubuntu
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Task: ubuntu-desktop-minimal, ubuntu-desktop, ubuntu-desktop-raspi, kubuntu-desktop, xubuntu-minimal, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop-core, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+

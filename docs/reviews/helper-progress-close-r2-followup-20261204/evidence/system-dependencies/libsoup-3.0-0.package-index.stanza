@@ -1,0 +1,24 @@
+Package: libsoup-3.0-0
+Source: libsoup3
+Priority: optional
+Section: libs
+Installed-Size: 711
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Architecture: amd64
+Version: 3.4.4-5ubuntu0.11
+Depends: glib-networking, libsoup-3.0-common, libbrotli1 (>= 0.6.0), libc6 (>= 2.38), libglib2.0-0t64 (>= 2.79.0), libgssapi-krb5-2 (>= 1.17), libnghttp2-14 (>= 1.50.0), libpsl5t64 (>= 0.16.0), libsqlite3-0 (>= 3.5.9), zlib1g (>= 1:1.2.0)
+Filename: pool/main/libs/libsoup3/libsoup-3.0-0_3.4.4-5ubuntu0.11_amd64.deb
+Size: 292296
+MD5sum: 8b213bc20fd1f6970490d465d93a2fd6
+SHA1: 92e2e2646f89be08fe30a6f20b6e9ac9236c249e
+SHA256: 9064c04e9cf76539b8d9e47a06ef0c7cdbed201e83c9d2f8a390498e07115a84
+SHA512: 5470e9e0f9b57504d951670c73778c25b60900676c1edf9bd704feaa383e6daa6c007eed6b4baf5882a392566f7770ab107ce64ccc7eb035983d1d56796cbc7a
+Homepage: https://wiki.gnome.org/Projects/libsoup
+Description: HTTP library implementation in C -- Shared library
+Description-md5: 02967e35400889649f0f7276362c0c3f
+Multi-Arch: same
+Original-Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Origin: Ubuntu
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Task: ubuntu-desktop-minimal, ubuntu-desktop, print-server, ubuntu-desktop-raspi, kubuntu-desktop, xubuntu-minimal, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop-core, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+

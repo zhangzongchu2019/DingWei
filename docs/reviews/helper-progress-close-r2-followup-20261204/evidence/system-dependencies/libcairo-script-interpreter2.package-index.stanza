@@ -1,0 +1,24 @@
+Package: libcairo-script-interpreter2
+Architecture: amd64
+Version: 1.18.0-3build1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: cairo
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 200
+Depends: libc6 (>= 2.29), libcairo2 (= 1.18.0-3build1), libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.2.1), liblzo2-2 (>= 2.02), zlib1g (>= 1:1.1.4)
+Filename: pool/main/c/cairo/libcairo-script-interpreter2_1.18.0-3build1_amd64.deb
+Size: 60272
+MD5sum: ffa78fd726f909999b75f8064f28e519
+SHA1: 71f94dcdc2a570be9ea6052c4d431a10d67df086
+SHA256: e104466e7d816672a711db42746af528d210197231f12e3c712c06ac9a79b214
+SHA512: 1a37a2c906202473b93bccdb3e279b4868b3f77d3f66c469e5346832a9a7003443e86015417b0ed752e34bbae23b99800ea5673bf2a2a9ef35210eecf7ca7178
+Homepage: https://cairographics.org/
+Description: Cairo 2D vector graphics library (script interpreter)
+Task: ubuntu-desktop-minimal, ubuntu-desktop, kubuntu-live, xubuntu-minimal, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+Description-md5: 71ce9610c387c64e3ad3bbd60d4de9a9
+

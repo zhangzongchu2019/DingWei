@@ -1,0 +1,27 @@
+Package: libhunspell-1.7-0
+Architecture: amd64
+Version: 1.7.2+really1.7.2-10build3
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: hunspell
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian LibreOffice Maintainers <debian-openoffice@lists.debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 766
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11)
+Recommends: hunspell-en-us | hunspell-dictionary | myspell-dictionary
+Conflicts: openoffice.org-core (= 2.2.0~rc2-1)
+Breaks: hunspell (<< 1.7.2+really1.7.2), r-cran-hunspell (<= 3.0.2+dfsg-1)
+Filename: pool/main/h/hunspell/libhunspell-1.7-0_1.7.2+really1.7.2-10build3_amd64.deb
+Size: 294152
+MD5sum: 0b2a0038516898ddc9ace1ca2cc10fe1
+SHA1: f74573a8ca72145d078c75a504027e62dd6307d3
+SHA256: 77849069ed487a16c1dcf71122cc9578f6610542e52a85fc259aa0932a13da22
+SHA512: 5361fc6bb770e9389f0a1a10383024c6773c971d06ea2464bb9e76d8a5e669d219f0ba9d570af9a697c05ab4c85846372d8213ab84a7c630a80fb44f54b40b25
+Homepage: https://hunspell.github.io/
+Description: spell checker and morphological analyzer (shared library)
+Task: ubuntu-desktop-minimal, ubuntu-desktop, ubuntu-desktop-raspi, kubuntu-desktop, xubuntu-minimal, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop-core, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+Description-md5: cd5cd2fd85fe0d5a33a798cf7034cf92
+

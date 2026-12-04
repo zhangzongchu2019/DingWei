@@ -1,0 +1,24 @@
+Package: libgl1-mesa-dri
+Source: mesa
+Priority: optional
+Section: libs
+Installed-Size: 286
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Architecture: amd64
+Version: 25.2.8-0ubuntu0.24.04.5
+Depends: libgbm1 (= 25.2.8-0ubuntu0.24.04.5), libvulkan1, libc6 (>= 2.34)
+Filename: pool/main/m/mesa/libgl1-mesa-dri_25.2.8-0ubuntu0.24.04.5_amd64.deb
+Size: 37952
+MD5sum: 05c2c118f3a5b3d24501708b5fb71819
+SHA1: df16cf469ab8cd62e55f113d6e1fbf12adc3681c
+SHA256: c7ed56ca57d9fd6bcc0f6d88ab98c00e22ffc55063bfcd5af726c8365c148e4c
+SHA512: fdc71c39a1f19c5438da131c4bfa681b0f3ffa11c90deac97659d028c9fba056ce18386e8339668b88090fbd8947e110d16694db0e3d2b7a489498fb80d8a649
+Homepage: https://mesa3d.org/
+Description: free implementation of the OpenGL API -- DRI modules
+Description-md5: 4ce0833dab51e157223384b77395619a
+Multi-Arch: same
+Original-Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
+Origin: Ubuntu
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Task: ubuntu-desktop-minimal, ubuntu-desktop, ubuntu-wsl, ubuntu-desktop-raspi, kubuntu-desktop, xubuntu-minimal, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop-core, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+

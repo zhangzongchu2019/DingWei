@@ -1,0 +1,29 @@
+Package: libgtk-4-1
+Source: gtk4
+Priority: optional
+Section: libs
+Installed-Size: 11979
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Architecture: amd64
+Version: 4.14.5+ds-0ubuntu0.10
+Recommends: libgtk-4-bin, iso-codes, librsvg2-common (>= 2.52.0), libgtk-4-media-gstreamer
+Replaces: libgtk-4-0 (<< 4.0.0)
+Suggests: gvfs
+Provides: gtk4-binver-4.0.0
+Depends: adwaita-icon-theme, hicolor-icon-theme, shared-mime-info, libc6 (>= 2.38), libcairo-gobject2 (>= 1.10.0), libcairo-script-interpreter2 (>= 1.10.0), libcairo2 (>= 1.15.10), libcolord2 (>= 0.1.10), libcups2t64 (>= 1.7.0), libepoxy0 (>= 1.4.3), libfontconfig1 (>= 2.12.6), libfribidi0 (>= 0.19.2), libgdk-pixbuf-2.0-0 (>= 2.30.1), libglib2.0-0t64 (>= 2.79.0), libgraphene-1.0-0 (>= 1.10.0), libharfbuzz0b (>= 5.1.0), libjpeg8 (>= 8c), libpango-1.0-0 (>= 1.52.0), libpangocairo-1.0-0 (>= 1.52.0), libpangoft2-1.0-0 (>= 1.52.0), libpng16-16t64 (>= 1.6.2), libtiff6 (>= 4.0.3), libvulkan1 (>= 1.2.131.2), libwayland-client0 (>= 1.21.0), libwayland-egl1 (>= 1.21.0), libx11-6 (>= 2:1.4.99.1), libxcursor1 (>> 1.1.2), libxdamage1 (>= 1:1.1), libxext6, libxfixes3, libxi6 (>= 2:1.2.99.4), libxinerama1 (>= 2:1.1.4), libxkbcommon0 (>= 0.5.0), libxrandr2 (>= 2:1.5.0), libgles2, libgtk-4-common (>= 4.14.5+ds-0ubuntu0.10)
+Breaks: libgtk-4-0 (<< 4.0.0)
+Filename: pool/main/g/gtk4/libgtk-4-1_4.14.5+ds-0ubuntu0.10_amd64.deb
+Size: 3295234
+MD5sum: 98f21ae2c3c3c715345d9e2e1648f0cc
+SHA1: 64fd4ebb92d2e8c3320e79aba2a3019c6f8b25c7
+SHA256: 2361861e33d34a26f3d6c4906935fd9e6241eb44ff30564cb493b5671111a24f
+SHA512: 7616280e2cfc8aba4e0329fd2edba55289b3cb3b3081467829491caacc21c479e07d237ebf7b08a5d260ed2ae6392f4aea99e4c0b751826d82cd1c21b4a73a42
+Homepage: https://www.gtk.org/
+Description: GTK graphical user interface library
+Description-md5: 02e4be37fe9843eb98242e33800e4fb6
+Multi-Arch: same
+Original-Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Origin: Ubuntu
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Task: ubuntu-desktop-minimal, ubuntu-desktop, kubuntu-live, xubuntu-minimal, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+

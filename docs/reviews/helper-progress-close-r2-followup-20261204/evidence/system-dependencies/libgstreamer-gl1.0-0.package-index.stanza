@@ -1,0 +1,27 @@
+Package: libgstreamer-gl1.0-0
+Source: gst-plugins-base1.0
+Priority: optional
+Section: libs
+Installed-Size: 658
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Architecture: amd64
+Version: 1.24.2-1ubuntu0.7
+Recommends: gstreamer1.0-gl
+Replaces: libgstreamer-plugins-bad1.0-0 (<< 1.13.1)
+Depends: libc6 (>= 2.14), libdrm2 (>= 2.4.55), libegl1, libgbm1 (>= 8.1~0), libgl1, libglib2.0-0t64 (>= 2.79.0), libgstreamer-plugins-base1.0-0 (>= 1.23.1), libgstreamer1.0-0 (>= 1.24.0), libgudev-1.0-0 (>= 165), libwayland-client0 (>= 1.20.0), libwayland-cursor0 (>= 1.11), libwayland-egl1 (>= 1.15.0), libx11-6, libx11-xcb1 (>= 2:1.8.7), libxcb1
+Breaks: libgstreamer-plugins-bad1.0-0 (<< 1.13.1)
+Filename: pool/main/g/gst-plugins-base1.0/libgstreamer-gl1.0-0_1.24.2-1ubuntu0.7_amd64.deb
+Size: 213960
+MD5sum: ca6384da2d412050766567efa7dce83d
+SHA1: 80c56e1d5dfb0bf24a29907545bc5bd0360d3469
+SHA256: e0b1c59e3c3c76120f07ee373b27ca58bf048cc8ed7f7f9d3c24810b62f8a04c
+SHA512: e6bf87e04c0bd9242f6de9fe290dda57a307c71cd0532519892a0f979ffabdd0061ed1eac2d543d18b0a002ef1dd8c8bc7dfa5b09ce1030f16e20a1a8ec0d14d
+Homepage: https://gstreamer.freedesktop.org
+Description: GStreamer GL libraries
+Description-md5: 91854c9a804af0893eda4cef0fa8ed83
+Multi-Arch: same
+Original-Maintainer: Maintainers of GStreamer packages <gst-plugins-base1.0@packages.debian.org>
+Origin: Ubuntu
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Task: ubuntu-desktop-minimal, ubuntu-desktop, ubuntu-desktop-raspi, kubuntu-desktop, xubuntu-minimal, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop-core, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+

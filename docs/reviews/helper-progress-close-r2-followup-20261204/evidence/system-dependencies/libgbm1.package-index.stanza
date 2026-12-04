@@ -1,0 +1,24 @@
+Package: libgbm1
+Source: mesa
+Priority: optional
+Section: libs
+Installed-Size: 135
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Architecture: amd64
+Version: 25.2.8-0ubuntu0.24.04.5
+Depends: libc6 (>= 2.38), libdrm2 (>= 2.4.125-1), libexpat1 (>= 2.0.1), mesa-libgallium (= 25.2.8-0ubuntu0.24.04.5)
+Filename: pool/main/m/mesa/libgbm1_25.2.8-0ubuntu0.24.04.5_amd64.deb
+Size: 34204
+MD5sum: 7c2fbf5f90ef7584eeefff9c2c26362d
+SHA1: e719f6ece002a89de52f53690a0ee2796182644c
+SHA256: e841e7d681bec57ffff70df1a9950e5ff42b0f6def7d1a98d7e8671b180bbbe8
+SHA512: 13795451c9edb5717b07db8ef50b1f7c2f0f8aeeae30a15ed156ff6a924f76da6a4bad6359c3aed61dac41ac7b18026cc8742096d98f26b6de3efefd9cf6e3e3
+Homepage: https://mesa3d.org/
+Description: generic buffer management API -- runtime
+Description-md5: 9c1f8de2c17715ff7ed9524db86be4dd
+Multi-Arch: same
+Original-Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
+Origin: Ubuntu
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Task: ubuntu-desktop-minimal, ubuntu-desktop, ubuntu-wsl, ubuntu-desktop-raspi, kubuntu-desktop, xubuntu-minimal, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop-core, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+

@@ -1,0 +1,23 @@
+Package: libsoup-3.0-common
+Source: libsoup3
+Priority: optional
+Section: devel
+Installed-Size: 48
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Architecture: all
+Version: 3.4.4-5ubuntu0.11
+Filename: pool/main/libs/libsoup3/libsoup-3.0-common_3.4.4-5ubuntu0.11_all.deb
+Size: 12970
+MD5sum: f99ae68300c689ef762117678b9adf3e
+SHA1: 5397fe84b29448d9cb24cb9b14c8c374e2fd4e60
+SHA256: 69a9d7f10bfb61dbb1e8a299b77d9a3a5cff90d71dcad313b764e56efea1278f
+SHA512: 55e60e10bd655019533749dbf81d94af4acc2368f12eb207f2cf3a044449df093172636d2842654dbd7b622422b0f00ad9501cbf395853a1856aac5ef3d18c46
+Homepage: https://wiki.gnome.org/Projects/libsoup
+Description: HTTP library implementation in C -- Common files
+Description-md5: 80441f36737c543d3dd4298839031883
+Multi-Arch: foreign
+Original-Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Origin: Ubuntu
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Task: ubuntu-desktop-minimal, ubuntu-desktop, print-server, ubuntu-desktop-raspi, kubuntu-desktop, xubuntu-minimal, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop-core, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+

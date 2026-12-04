@@ -54,3 +54,14 @@ assert summary['source']==SOURCE and summary['suite_rcs']==rcs
 assert summary['browser_rc']==json.loads(read('browser-full-new-source.RUN.json'))['rc']
 assert 'aggregate_rc='+str(summary['browser_rc'])in receipt
 print('VERIFY_OK',len(manifest),'artifacts; 96-suite execution, exact upstream blobs, main baseline, original failures, native environment and source scope match')
+
+# System dependency audit: no new install, exact historical57 delta and current signature provenance.
+A=E/'system-dependencies'
+register=json.loads((A/'packages-full-source-register.json').read_text());assert len(register)==57
+assert sum(x['before'] is None for x in register)==52 and sum(x['before'] is not None for x in register)==5
+assert all(x['source_url'].startswith('https://archive.ubuntu.com/ubuntu/pool/') for x in register)
+assert json.loads((A/'dpkg-delta-crosscheck.json').read_text())['exact_match']
+sp=json.loads((A/'signed-index-proof.json').read_text());assert all(v==['F6ECB3762474EDA9D21B7022871920D1991BC93C']for v in sp['fingerprints'].values())
+sc=json.loads((A/'source-cleanup-audit.json').read_text());assert sc['task_source_absent'] and not sc['persistent_config_mentions_task_path']
+assert all(x['before_first_install']for x in sc['system_sources'])
+print('DEPENDENCY_AUDIT_OK container overlay root,52new5updated,exact URLs,current signed metadata,temporary source absent; peer visibility not invented')

@@ -1,0 +1,2 @@
+TARGET SOURCE  FSTYPE  OPTIONS
+/      overlay overlay rw,relatime,lowerdir=/data2/containerd-new/io.containerd.snapshotter.v1.overlayfs/snapshots/125/fs:/data2/containerd-new/io.containerd.snapshotter.v1.overlayfs/snapshots/124/fs,upperdir=/data2/containerd-new/io.containerd.snapshotter.v1.overlayfs/snapshots/126/fs,workdir=/data2/containerd-new/io.containerd.snapshotter.v1.overlayfs/snapshots/126/work,nouserxattr

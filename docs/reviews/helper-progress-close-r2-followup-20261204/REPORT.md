@@ -106,3 +106,95 @@ request_id 49745281。旧5c完整门的Safari双引擎及PWA布局三项均在ma
 清理后df：/tmp所在文件系统294216421376、/data/ai-dev-data所在文件系统233286184960字节可用，均高于150GB/200GB阈值。清理及SSH失败/成功原文、精确首次远端证明均随尾证据保存；首两次失败未触发删除，第三次推送与核远端成功才清理。当前结论仍为build0、96套browser rc2/95绿，指定五格全0；没有用清理尾提交改写测试结果。
 
 VERIFY需本仓库固定SOURCE、main1d、上游r71 3b及复核174对象，可按本文仓库/ref坐标通过Git独立获取。
+
+## 系统依赖变更
+
+本节按组长“既成不追溯、不回滚”的登记要求补入；不是安装申请、不是追加安装动作。本轮仅只读审计及下载公开签名元数据，未运行apt update/install、未卸载或回滚；未来任何系统包安装（包括测试补库）必须先停报opus50tc2k.zzc并待明确授权，已写入本席工作区AGENTS规则与交接。
+
+### 1. 安装位置与他席可见范围
+
+安装目标是**本容器的系统根文件系统**，不是共享/data目录，也不是直接写宿主自身的dpkg根。`findmnt -T /var/lib/dpkg`、`-T /etc/apt`及`-T /usr/lib/x86_64-linux-gnu`均归到`/`的overlay，upper为`/data2/containerd-new/io.containerd.snapshotter.v1.overlayfs/snapshots/126/fs`；`systemd-detect-virt --container`为docker。当前进程与PID1的mount namespace同为`mnt:[4026532601]`，PID namespace同为`pid:[4026532604]`。`/data/ai-dev-data`为另一`/dev/vda3`挂载，未发现dpkg／usr绑定到该共享盘。底层upper目录物理位于宿主磁盘不等于安装到了宿主自身的`/var/lib/dpkg`。原文见system-dependencies/mount-*.stdout、namespace.json、container.stdout。
+
+**可见性结论有范围**：同容器／同根文件系统的进程可见这57项变更；具有独立根overlay的其他容器不会因为共享/data而获得这些/usr及dpkg变化。当前本席可见8个进程均在上述mount namespace，但这些本地读数不能证明所有其他席都使用独立根。已向togpt60lunazzc.zzc发只读mountns／版本对照（request3e5caed6936f），对端当前读数尚未回到本席；因此不预填“所有他席不可见”。相同VM-4-12-ubuntu标签也不足以推断相同根。见visibility-local-evidence.json；对端回件后再追加，不探读其env／凭据。
+
+### 2. 52新装／5更新完整清单、来源与签名
+
+两次实际安装UTC窗口为09:15:26–09:15:41、09:16:32–09:16:35。原apt history事务时间是本地UTC-08的01:15/01:16；原始字节与行尾保留于[apt history两事务](evidence/system-dependencies/apt-history-original.transactions)、[dpkg安装窗口原文](evidence/system-dependencies/dpkg-original.install-window.log.gz)，原全文件SHA与摘录筛选规则见log-extraction-proof.json。dpkg的52条install／5条upgrade与原before/after清单逐项同名同版本，见dpkg-delta-crosscheck.json。命令虽含--no-upgrade，实际仍有5项依赖升级，按实际登记，不写成0升级。
+
+源为`https://archive.ubuntu.com/ubuntu`，实际包来自noble/main、noble/universe、noble-updates/main、noble-updates/universe；安装时额外启用noble-security但没有57包从其Get行下载。每包精确.deb URL如下；完整记录含原Get行、架构与签名索引中的.deb SHA256，见packages-full-source-register.json，选中的57份原索引stanza一并附入。
+
+安装使用已有`/usr/share/keyrings/ubuntu-archive-keyring.gpg`作Signed-By，未增加或导入签名信任。ubuntu-keyring包2023.11.28.1，dpkg --verify rc0。当前重新取得的noble、noble-updates、noble-security三份InRelease均经gpgv验证通过，签名key完整指纹 **F6ECB3762474EDA9D21B7022871920D1991BC93C**（Ubuntu Archive Automatic Signing Key2018）。原keyring另含2012 Archive key790BC7277767219C42C86F933B4FE6ACC0B21F32和CD key843938DF228D22F7B3742BC0D94AA3F0EFE21092，原fingerprint输出保留。`signed-index-proof.json`逐个记录SHA256链：InRelease→4份Packages.xz→每包Filename/版本/SHA；gpgv原输出与InRelease原字节（压缩）均在本节证据。
+
+**历史证据限度**：安装时的隔离InRelease/Packages已于09:31随scratch清理，没有单独归档其原始签名状态；本次给出的InRelease及VALIDSIG明确是当前独立复验，不冒充09:15原始签名原件。历史原Get行可证当时suite／包名／版本；本次认证索引补齐精确Filename/URL及当前签名指纹。大索引作为本席本地审计证据保留，Git发布其URL、签名原件、SHA与57份选中stanza，不把整份大索引塞进Git。此限度不能被补写为“已还原安装时索引SHA”。
+
+| 类型 | 包名 | 旧版本 → 新版本 | 精确来源URL |
+| --- | --- | --- | --- |
+| 新装 | `dictionaries-common` | 未安装 → `1.29.7` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/d/dictionaries-common/dictionaries-common_1.29.7_all.deb) |
+| 新装 | `emacsen-common` | 未安装 → `3.0.5` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/e/emacsen-common/emacsen-common_3.0.5_all.deb) |
+| 新装 | `glib-networking` | 未安装 → `2.80.0-1build1` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/g/glib-networking/glib-networking_2.80.0-1build1_amd64.deb) |
+| 新装 | `glib-networking-common` | 未安装 → `2.80.0-1build1` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/g/glib-networking/glib-networking-common_2.80.0-1build1_all.deb) |
+| 新装 | `glib-networking-services` | 未安装 → `2.80.0-1build1` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/g/glib-networking/glib-networking-services_2.80.0-1build1_amd64.deb) |
+| 新装 | `gsettings-desktop-schemas` | 未安装 → `46.1-0ubuntu1` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/g/gsettings-desktop-schemas/gsettings-desktop-schemas_46.1-0ubuntu1_all.deb) |
+| 新装 | `hunspell-en-us` | 未安装 → `1:2020.12.07-2` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/s/scowl/hunspell-en-us_2020.12.07-2_all.deb) |
+| 新装 | `libabsl20220623t64` | 未安装 → `20220623.1-3.1ubuntu3.2` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/a/abseil/libabsl20220623t64_20220623.1-3.1ubuntu3.2_amd64.deb) |
+| 新装 | `libaspell15` | 未安装 → `0.60.8.1-1build1` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/a/aspell/libaspell15_0.60.8.1-1build1_amd64.deb) |
+| 新装 | `libavif16` | 未安装 → `1.0.4-1ubuntu3` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/universe/liba/libavif/libavif16_1.0.4-1ubuntu3_amd64.deb) |
+| 新装 | `libcairo-script-interpreter2` | 未安装 → `1.18.0-3build1` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/c/cairo/libcairo-script-interpreter2_1.18.0-3build1_amd64.deb) |
+| 新装 | `libdav1d7` | 未安装 → `1.4.1-1build1` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/universe/d/dav1d/libdav1d7_1.4.1-1build1_amd64.deb) |
+| 新装 | `libegl-mesa0` | 未安装 → `25.2.8-0ubuntu0.24.04.5` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/m/mesa/libegl-mesa0_25.2.8-0ubuntu0.24.04.5_amd64.deb) |
+| 新装 | `libegl1` | 未安装 → `1.7.0-1build1` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/libg/libglvnd/libegl1_1.7.0-1build1_amd64.deb) |
+| 新装 | `libenchant-2-2` | 未安装 → `2.3.3-2build2` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/e/enchant-2/libenchant-2-2_2.3.3-2build2_amd64.deb) |
+| 新装 | `libevdev2` | 未安装 → `1.13.1+dfsg-1build1` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/libe/libevdev/libevdev2_1.13.1+dfsg-1build1_amd64.deb) |
+| 新装 | `libevent-2.1-7t64` | 未安装 → `2.1.12-stable-9ubuntu2.3` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/libe/libevent/libevent-2.1-7t64_2.1.12-stable-9ubuntu2.3_amd64.deb) |
+| 更新 | `libevent-core-2.1-7t64` | `2.1.12-stable-9ubuntu2` → `2.1.12-stable-9ubuntu2.3` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/libe/libevent/libevent-core-2.1-7t64_2.1.12-stable-9ubuntu2.3_amd64.deb) |
+| 新装 | `libflite1` | 未安装 → `2.2-6build3` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/universe/f/flite/libflite1_2.2-6build3_amd64.deb) |
+| 新装 | `libgav1-1` | 未安装 → `0.18.0-1build3` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/universe/libg/libgav1/libgav1-1_0.18.0-1build3_amd64.deb) |
+| 更新 | `libgbm1` | `25.2.8-0ubuntu0.24.04.2` → `25.2.8-0ubuntu0.24.04.5` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/m/mesa/libgbm1_25.2.8-0ubuntu0.24.04.5_amd64.deb) |
+| 更新 | `libgl1-mesa-dri` | `25.2.8-0ubuntu0.24.04.2` → `25.2.8-0ubuntu0.24.04.5` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/m/mesa/libgl1-mesa-dri_25.2.8-0ubuntu0.24.04.5_amd64.deb) |
+| 新装 | `libgles2` | 未安装 → `1.7.0-1build1` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/libg/libglvnd/libgles2_1.7.0-1build1_amd64.deb) |
+| 更新 | `libglx-mesa0` | `25.2.8-0ubuntu0.24.04.2` → `25.2.8-0ubuntu0.24.04.5` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/m/mesa/libglx-mesa0_25.2.8-0ubuntu0.24.04.5_amd64.deb) |
+| 新装 | `libgraphene-1.0-0` | 未安装 → `1.10.8-3build2` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/g/graphene/libgraphene-1.0-0_1.10.8-3build2_amd64.deb) |
+| 新装 | `libgssdp-1.6-0` | 未安装 → `1.6.3-1build3` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/g/gssdp/libgssdp-1.6-0_1.6.3-1build3_amd64.deb) |
+| 新装 | `libgstreamer-gl1.0-0` | 未安装 → `1.24.2-1ubuntu0.7` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/g/gst-plugins-base1.0/libgstreamer-gl1.0-0_1.24.2-1ubuntu0.7_amd64.deb) |
+| 新装 | `libgstreamer-plugins-bad1.0-0` | 未安装 → `1.24.2-1ubuntu4` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/universe/g/gst-plugins-bad1.0/libgstreamer-plugins-bad1.0-0_1.24.2-1ubuntu4_amd64.deb) |
+| 新装 | `libgstreamer-plugins-base1.0-0` | 未安装 → `1.24.2-1ubuntu0.7` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/g/gst-plugins-base1.0/libgstreamer-plugins-base1.0-0_1.24.2-1ubuntu0.7_amd64.deb) |
+| 新装 | `libgtk-4-1` | 未安装 → `4.14.5+ds-0ubuntu0.10` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/g/gtk4/libgtk-4-1_4.14.5+ds-0ubuntu0.10_amd64.deb) |
+| 新装 | `libgtk-4-common` | 未安装 → `4.14.5+ds-0ubuntu0.10` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/g/gtk4/libgtk-4-common_4.14.5+ds-0ubuntu0.10_all.deb) |
+| 新装 | `libgupnp-1.6-0` | 未安装 → `1.6.6-1build3` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/g/gupnp/libgupnp-1.6-0_1.6.6-1build3_amd64.deb) |
+| 新装 | `libgupnp-igd-1.6-0` | 未安装 → `1.6.0-3build3` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/universe/g/gupnp-igd/libgupnp-igd-1.6-0_1.6.0-3build3_amd64.deb) |
+| 新装 | `libharfbuzz-icu0` | 未安装 → `8.3.0-2build2` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/h/harfbuzz/libharfbuzz-icu0_8.3.0-2build2_amd64.deb) |
+| 新装 | `libhunspell-1.7-0` | 未安装 → `1.7.2+really1.7.2-10build3` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/h/hunspell/libhunspell-1.7-0_1.7.2+really1.7.2-10build3_amd64.deb) |
+| 新装 | `libhyphen0` | 未安装 → `2.8.8-7build3` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/h/hyphen/libhyphen0_2.8.8-7build3_amd64.deb) |
+| 新装 | `libmanette-0.2-0` | 未安装 → `0.2.7-1build2` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/libm/libmanette/libmanette-0.2-0_0.2.7-1build2_amd64.deb) |
+| 新装 | `libnice10` | 未安装 → `0.1.21-2build3` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/universe/libn/libnice/libnice10_0.1.21-2build3_amd64.deb) |
+| 新装 | `liborc-0.4-0t64` | 未安装 → `1:0.4.38-1ubuntu0.1` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/o/orc/liborc-0.4-0t64_0.4.38-1ubuntu0.1_amd64.deb) |
+| 新装 | `libproxy1v5` | 未安装 → `0.5.4-4build1` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/libp/libproxy/libproxy1v5_0.5.4-4build1_amd64.deb) |
+| 新装 | `librav1e0` | 未安装 → `0.7.1-2` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/universe/r/rust-rav1e/librav1e0_0.7.1-2_amd64.deb) |
+| 新装 | `libsecret-1-0` | 未安装 → `0.21.4-1build3` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/libs/libsecret/libsecret-1-0_0.21.4-1build3_amd64.deb) |
+| 新装 | `libsecret-common` | 未安装 → `0.21.4-1build3` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/libs/libsecret/libsecret-common_0.21.4-1build3_all.deb) |
+| 新装 | `libsoup-3.0-0` | 未安装 → `3.4.4-5ubuntu0.11` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/libs/libsoup3/libsoup-3.0-0_3.4.4-5ubuntu0.11_amd64.deb) |
+| 新装 | `libsoup-3.0-common` | 未安装 → `3.4.4-5ubuntu0.11` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/libs/libsoup3/libsoup-3.0-common_3.4.4-5ubuntu0.11_all.deb) |
+| 新装 | `libsvtav1enc1d1` | 未安装 → `1.7.0+dfsg-2build1` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/universe/s/svt-av1/libsvtav1enc1d1_1.7.0+dfsg-2build1_amd64.deb) |
+| 新装 | `libva-drm2` | 未安装 → `2.20.0-2ubuntu0.2` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/universe/libv/libva/libva-drm2_2.20.0-2ubuntu0.2_amd64.deb) |
+| 新装 | `libva2` | 未安装 → `2.20.0-2ubuntu0.2` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/universe/libv/libva/libva2_2.20.0-2ubuntu0.2_amd64.deb) |
+| 新装 | `libwayland-server0` | 未安装 → `1.22.0-2.1build1` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/w/wayland/libwayland-server0_1.22.0-2.1build1_amd64.deb) |
+| 新装 | `libx264-164` | 未安装 → `2:0.164.3108+git31e19f9-1` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/universe/x/x264/libx264-164_0.164.3108+git31e19f9-1_amd64.deb) |
+| 新装 | `libx264-dev` | 未安装 → `2:0.164.3108+git31e19f9-1` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/universe/x/x264/libx264-dev_0.164.3108+git31e19f9-1_amd64.deb) |
+| 新装 | `libxcb-xkb1` | 未安装 → `1.15-1ubuntu2` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/libx/libxcb/libxcb-xkb1_1.15-1ubuntu2_amd64.deb) |
+| 新装 | `libxkbcommon-x11-0` | 未安装 → `1.6.0-1build1` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/libx/libxkbcommon/libxkbcommon-x11-0_1.6.0-1build1_amd64.deb) |
+| 新装 | `libxslt1.1` | 未安装 → `1.1.39-0exp1ubuntu0.24.04.3` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/libx/libxslt/libxslt1.1_1.1.39-0exp1ubuntu0.24.04.3_amd64.deb) |
+| 新装 | `libyuv0` | 未安装 → `0.0~git202401110.af6ac82-1` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/universe/liby/libyuv/libyuv0_0.0~git202401110.af6ac82-1_amd64.deb) |
+| 更新 | `mesa-libgallium` | `25.2.8-0ubuntu0.24.04.2` → `25.2.8-0ubuntu0.24.04.5` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/m/mesa/mesa-libgallium_25.2.8-0ubuntu0.24.04.5_amd64.deb) |
+| 新装 | `session-migration` | 未安装 → `0.3.9build1` | [下载来源](https://archive.ubuntu.com/ubuntu/pool/main/s/session-migration/session-migration_0.3.9build1_amd64.deb) |
+
+### 3. 临时源移除与系统源配置
+
+原命令只用事务级`-o Dir::Etc::sourcelist=/data/ai-dev-data/c56bc3/apt/ubuntu.list`及`Dir::Etc::sourceparts=-`，列表、下载缓存也在c56bc3/apt下；原命令、临时源原文已留证。该临时源及整个c56bc3现在均不存在，09:31的删除原证明也保留于既有scratch-cleanup-followup.json。
+
+当前/etc/apt/sources.list SHA256为8ce6407d5487bed332b5fcb4aab26dacf3f516d811c26792efb0c67f06f1958b；sources.list.d/ubuntu.sources为7b88b43009b69b94eb1cfe95b4e09a6de9522a85dbf77a873ce96ceb007b09b2，二者mtime均2026-08-07T05:54:41Z，早于安装。两份当前非敏感原文与stat/hash附后；/etc/apt/apt.conf(.d)、sources.list.d逐文件元数据审计无本件临时路径，无安装开始后改动项；当前apt-config有效源目录仍系统默认。未读取或复制/etc/apt/auth.conf等凭据件。见source-cleanup-audit.json和effective-apt-directory-config.original。
+
+确认依据是原事务级选项＋源文件旧mtime＋当前配置/不存在性读数。**没有安装前源文件内容快照**，不能声称完成了安装前后逐字节密码学对比；报告据上述实际证据确认未改持久源，不编造缺失原件。无本件持久apt配置残留。本次审计新下载元数据放本席独立scratch，交件核远端后删scratch；本地认证索引为证据另留，系统目录不改。
+
+### 4. 判定与后续纪律
+
+本件判定保持**未改环境时wrapper两槽rc0**；togpt60原缺库为ENV_NOT_RUN。补库后的native两槽0仅作补充读数，不倒填对方原环境、不改变完整门browser2/96执行95绿或未关闭观察项。今后任何系统包安装先停报组长，未经明确授权不自行做；不需要卸载本次既成变更。

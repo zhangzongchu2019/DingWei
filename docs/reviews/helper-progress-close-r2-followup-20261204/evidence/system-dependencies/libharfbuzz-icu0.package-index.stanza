@@ -1,0 +1,24 @@
+Package: libharfbuzz-icu0
+Architecture: amd64
+Version: 8.3.0-2build2
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: harfbuzz
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: أحمد المحمودي (Ahmed El-Mahmoudy) <aelmahmoudy@users.sourceforge.net>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 60
+Depends: libc6 (>= 2.4), libharfbuzz0b (>= 0.9.4), libicu74 (>= 74.1-1~)
+Filename: pool/main/h/harfbuzz/libharfbuzz-icu0_8.3.0-2build2_amd64.deb
+Size: 13310
+MD5sum: a1ce481359f2678f66f56c020cf86e71
+SHA1: d3486f2b7fd61927f9fe404d02d315c9fa4639e6
+SHA256: 9098670758e60b190d7edf367ad57e954bfc1b2a616def3f4e281062e036a843
+SHA512: 8836daf67ed0f859af264a742fe97e2b8e38ad6da261863dac2d39f175da17515f242fb3c6c65167e2f3799cea53cbc6fc116541b324988adcd501a76768816e
+Homepage: https://www.freedesktop.org/wiki/Software/HarfBuzz
+Description: OpenType text shaping engine ICU backend
+Task: ubuntu-desktop-minimal, ubuntu-desktop, ubuntu-desktop-raspi, kubuntu-desktop, kubuntu-full, xubuntu-minimal, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+Description-md5: d96c32b3b2f8939f63da61e3c683d71f
+

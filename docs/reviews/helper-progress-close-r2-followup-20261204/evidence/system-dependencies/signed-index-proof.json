@@ -1,0 +1,53 @@
+{
+  "verified_at": "2026-12-04T11:20:40.199192+00:00",
+  "fingerprints": {
+    "noble": [
+      "F6ECB3762474EDA9D21B7022871920D1991BC93C"
+    ],
+    "noble-updates": [
+      "F6ECB3762474EDA9D21B7022871920D1991BC93C"
+    ],
+    "noble-security": [
+      "F6ECB3762474EDA9D21B7022871920D1991BC93C"
+    ]
+  },
+  "indexes": [
+    {
+      "url": "https://archive.ubuntu.com/ubuntu/dists/noble/main/binary-amd64/Packages.xz",
+      "sha256": "2a6a199e1031a5c279cb346646d594993f35b1c03dd4a82aaa0323980dd92451",
+      "bytes": 1401160,
+      "InRelease": "noble-InRelease",
+      "signer_fingerprints": [
+        "F6ECB3762474EDA9D21B7022871920D1991BC93C"
+      ]
+    },
+    {
+      "url": "https://archive.ubuntu.com/ubuntu/dists/noble/universe/binary-amd64/Packages.xz",
+      "sha256": "ba9057fa1b91438cc8a1d26808d00c85389fe101d0c1496254df97236405599a",
+      "bytes": 15037908,
+      "InRelease": "noble-InRelease",
+      "signer_fingerprints": [
+        "F6ECB3762474EDA9D21B7022871920D1991BC93C"
+      ]
+    },
+    {
+      "url": "https://archive.ubuntu.com/ubuntu/dists/noble-updates/main/binary-amd64/Packages.xz",
+      "sha256": "5f9b2cd3c8e7f1369006047f153e976eaa0013fa03be3737c58336adb666ca97",
+      "bytes": 1509944,
+      "InRelease": "noble-updates-InRelease",
+      "signer_fingerprints": [
+        "F6ECB3762474EDA9D21B7022871920D1991BC93C"
+      ]
+    },
+    {
+      "url": "https://archive.ubuntu.com/ubuntu/dists/noble-updates/universe/binary-amd64/Packages.xz",
+      "sha256": "44be1755b2d66ee23cfe8679e27837cca6e0c6db0ebffcd8a7474f7f51bf7f27",
+      "bytes": 1729968,
+      "InRelease": "noble-updates-InRelease",
+      "signer_fingerprints": [
+        "F6ECB3762474EDA9D21B7022871920D1991BC93C"
+      ]
+    }
+  ],
+  "qualification": "installation-time isolated indexes were removed with scratch at09:31; these are current independently reverified metadata, not retroactively labelled historical saved signatures"
+}

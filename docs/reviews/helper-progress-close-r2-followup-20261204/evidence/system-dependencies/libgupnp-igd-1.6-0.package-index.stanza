@@ -1,0 +1,24 @@
+Package: libgupnp-igd-1.6-0
+Architecture: amd64
+Version: 1.6.0-3build3
+Multi-Arch: same
+Priority: optional
+Section: universe/libs
+Source: gupnp-igd
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 57
+Depends: libc6 (>= 2.4), libglib2.0-0 (>= 2.70), libgssdp-1.6-0 (>= 1.6), libgupnp-1.6-0 (>= 1.6.0)
+Filename: pool/universe/g/gupnp-igd/libgupnp-igd-1.6-0_1.6.0-3build3_amd64.deb
+Size: 16540
+MD5sum: 5558cc115b5ef2ef48fc2f82bbac5908
+SHA1: 5993efeb9ed1a7894b63db63ec975c84f3fb6a18
+SHA256: e71897a39779ffc327b704ca7baef4fe079cfc6a5e1bd56819ac2ad05f8f9b86
+SHA512: 55b86638b9873f2926d956b67d64807f179784f9098158ac3b82823c058e704e09d33b058e91c8a7a5b3fb47817858ae7063398e2855768daf1ceb9fbb186a82
+Homepage: https://wiki.gnome.org/Projects/GUPnP
+Description: library to handle UPnP IGD port mapping
+Task: ubuntustudio-video, ubuntukylin-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop
+Description-md5: 74a5d9a3b17a4c9a3f09f20a026ef7a8
+
