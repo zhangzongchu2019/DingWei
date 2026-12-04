@@ -1,0 +1,18 @@
+# delivery-backlog-p2d Tasks
+
+## P2d-a 状态查询（在办）
+- [x] T-01 实核现有 request_id／delivery_id 入口、阈值、SQLite 与旧 View cancel 边界，计划获组长核准。
+- [x] T-02 实现 Hub 权威四字段、Claim 同源 queue_position、公共终态原因和独立只读池。
+- [x] T-03 实现 --status 有界加性查询、闭集校验、--backlog 兼容及新旧 CLI rc 对照。
+- [ ] T-04 完成 store／m8／helper 专项、授权与慢查询测试、撤修刀、阈值与双引擎浏览器格。
+- [ ] T-05 交 P2d-a SOURCE、完整相关门、证据与检查点，coder56 复核另派。
+
+## P2d-b 撤回
+- [ ] T-06 SQLite 持久 withdrawing 迁移开写前报号；旧行和终态兼容。
+- [ ] T-07 实现 Hub/helper 版本化撤回、同锁 CAS、nonce／代际、断线重启恢复和旧版本拒撤。
+- [ ] T-08 完成全状态矩阵、真实竞态、至少六把撤修刀及旧 View cancel 零回归。
+
+## P2d-c 呈现与总门
+- [ ] T-09 统一 send.py／Console 呈现，交旧 cancel 与新 withdraw 差异表。
+- [ ] T-10 交 lite L04／P2f 合同草案，不实现 dw-ext_ 或 token／OAuth 改动。
+- [ ] T-11 run-build-tests、受影响 Go 整包 PG strict、OpenSpec strict、全量双引擎 runner、完整证据与最终 SOURCE。

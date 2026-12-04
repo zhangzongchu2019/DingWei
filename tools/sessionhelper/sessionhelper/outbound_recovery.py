@@ -88,11 +88,33 @@ class OutboundRecovery:
                 if external is not None and external.ready(self.broker.connection):
                     fence=await asyncio.to_thread(self.queue.external_fence,request_id,self.external_source())
                     if fence is not None:return await self.query_external(request_id,fence)
-                return await asyncio.to_thread(self.queue.status,request_id,actor_id=cap['sender_id'] if cap else None,sender_address=self.external_source())
+                result=await asyncio.to_thread(self.queue.status,request_id,actor_id=cap['sender_id'] if cap else None,sender_address=self.external_source())
+                delivery_id=result.get('delivery_id')
+                query=getattr(self.broker,'query_status',None)
+                # P2d: an explicit request-id status may enrich an already
+                # journalled internal delivery. The original local outcome is
+                # authoritative for acceptance and is never replaced by RPC.
+                if (isinstance(delivery_id,str) and re.fullmatch(r'dw-dlv_[0-9a-f]{32}',delivery_id)
+                        and self.broker.connection is not None and callable(query)):
+                    try:
+                        remote=await query(self.broker.connection,delivery_id)
+                    except Exception:
+                        remote=None
+                    if isinstance(remote,dict):
+                        from .outbound_receipt import checked_delivery_status, checked_receiver_backlog
+                        projection=checked_delivery_status(remote,delivery_id)
+                        if projection is not None:result.update(projection)
+                        backlog=checked_receiver_backlog(remote.get('receiver_backlog'))
+                        if backlog is not None:
+                            result['receiver_backlog']=backlog
+                            if remote.get('receiver_backlog_level') in ('normal','notice','alert','unknown'):
+                                result['receiver_backlog_level']=remote['receiver_backlog_level']
+                return result
             except (QueueCommitUnknown,QueueRejected,sqlite3.Error,OSError):
                 return {'phase':'unknown','accepted_by':'unknown','outcome':'unknown','request_id':request_id,'status_ref':request_id,'reason':'local_queue_unavailable','retryable':False}
-        # Backlog is advisory. Never start or await an extra network/storage
-        # query on original local acceptance or durable status critical paths.
+        # Original local acceptance remains immediate. Explicit durable status
+        # may do only the bounded, already-connected Hub query above; denial or
+        # transport failure cannot undo acceptance or replay the body.
         send.submit_request, send.status = submit, status
         return send
 

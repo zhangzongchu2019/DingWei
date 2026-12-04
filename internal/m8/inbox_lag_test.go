@@ -163,6 +163,9 @@ func TestInboxLagSenderOwnDeliveryAndCurrentACL(t *testing.T) {
 	if got["ok"] != true || got["phase"] != "adapter_queued" {
 		t.Fatal(got)
 	}
+	if got["delivery_state"] != "queued" || got["queue_position"] != int64(1) || got["withdrawn"] != false || got["terminal_reason"] != nil {
+		t.Fatalf("P2D_AUTHORITATIVE_STATE %+v", got)
+	}
 	aggregate := got["inbox_lag"].(map[string]any)
 	for _, field := range []string{"connection_generation", "sample_instance"} {
 		if _, leaked := aggregate[field]; leaked {
@@ -331,5 +334,55 @@ func TestInboxLagObservationalReceiptPreservesLegacyDirectDelivery(t *testing.T)
 	got := readEnvelope(t, ctx, target)
 	if got.Body != "legacy must still receive once" || got.Meta[inboxReceiptRequestKey] != nil || got.Meta[outboundReceiptNonceKey] != nil {
 		t.Fatal(got)
+	}
+}
+
+func TestDeliveryStatusTerminalReasonWhitelistAndHelperPhaseSeparation(t *testing.T) {
+	h, target, _ := diskEnv(t)
+	ctx := context.Background()
+	e := &agentEnv{t: t, ctx: ctx, hub: h, svc: h.Identity}
+	_, sourceID := e.enroll("status-source", "Source")
+	_, leaderID := e.enroll("status-leader", "StatusLeader")
+	source := &sessionClient{keyID: target.keyID, sessionName: "source", metricsAgentID: sourceID, metricsGeneration: strings.Repeat("b", 32)}
+	h.sessionClients[source.keyID][source.sessionName] = source
+	group, err := h.Identity.CreateGroup(ctx, "zzc", leaderID, "status")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, id := range []string{sourceID, target.metricsAgentID} {
+		if err := h.Identity.JoinGroup(ctx, "zzc", group.Code, id); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for i, tc := range []struct {
+		state, lastError, wantState, wantReason string
+		wantWithdrawn                           bool
+	}{
+		{"dead", "private SQL target path must not leak", "dead", "", false},
+		{"dead", "delivery_ack_unsupported", "dead", "delivery_ack_unsupported", false},
+		{"withdrawn", "private withdrawal detail", "withdrawn", "withdrawn_by_sender", true},
+	} {
+		id := "dw-dlv_" + strings.Repeat(string(rune('a'+i)), 32)
+		raw, _ := json.Marshal(model.Envelope{From: sessionAddress(source.sessionName, source.keyID), Body: "private body must not leak"})
+		if err := h.Repo.EnqueueSessionDelivery(ctx, model.SessionDelivery{ID: id, KeyID: target.keyID, SessionName: target.sessionName, Envelope: string(raw), SourceMessageID: "source-original-" + string(rune('a'+i)), SourceType: "agent_route", SourceAgentID: sourceID, TargetAgentID: target.metricsAgentID}); err != nil {
+			t.Fatal(err)
+		}
+		target.lastInboxAttempt = time.Time{}
+		h.handleInboxLagControl(ctx, target, lagEnvelope(id, int64(i+1)))
+		if err := h.Repo.UpdateSessionDelivery(ctx, id, tc.state, tc.lastError, time.Now()); err != nil {
+			t.Fatal(err)
+		}
+		got := h.deliveryStatusForSender(ctx, source, id)
+		var reason any
+		if tc.wantReason != "" {
+			reason = tc.wantReason
+		}
+		if got["delivery_state"] != tc.wantState || got["phase"] != "adapter_queued" || got["queue_position"] != nil || got["terminal_reason"] != reason || got["withdrawn"] != tc.wantWithdrawn {
+			t.Fatalf("P2D_STATE_PHASE_SEPARATION %s got=%+v", tc.lastError, got)
+		}
+		encoded, _ := json.Marshal(got)
+		if strings.Contains(string(encoded), "private SQL") || strings.Contains(string(encoded), "private withdrawal") || strings.Contains(string(encoded), "private body") {
+			t.Fatal("raw terminal error or body leaked")
+		}
 	}
 }

@@ -43,6 +43,50 @@ def checked_receiver_backlog(value):
     return dict(value)
 
 
+DELIVERY_STATES = frozenset({
+    'queued', 'capability_pending', 'leased', 'sent', 'delivered', 'injected',
+    'processed', 'admission_unknown', 'legacy_admission_unknown',
+    'legacy_received', 'failed', 'dead', 'cancelled', 'archived',
+    'withdrawing', 'withdrawn', 'unknown',
+})
+DELIVERY_TERMINAL_REASONS = frozenset({
+    'outbound_permission_denied', 'sub_agent_not_found', 'sub_agent_ended',
+    'sub_agent_generation_mismatch', 'retry_exhausted',
+    'delivery_ack_unsupported', 'delivery_capability_unconfirmed_expired',
+    'delivery_expired', 'queue_full', 'session_unavailable',
+    'cancelled_by_authorized_view', 'withdrawn_by_sender',
+})
+
+
+def checked_delivery_status(value, delivery_id):
+    """Validate the additive Hub-authoritative fields, never the local outcome."""
+    if (not isinstance(value, dict) or value.get('ok') is not True or
+            value.get('delivery_id') != delivery_id):
+        return None
+    state = value.get('delivery_state')
+    position = value.get('queue_position')
+    reason = value.get('terminal_reason')
+    withdrawn = value.get('withdrawn')
+    if state not in DELIVERY_STATES or type(withdrawn) is not bool:
+        return None
+    if withdrawn != (state == 'withdrawn'):
+        return None
+    if position is not None and (type(position) is not int or not 1 <= position <= 1000000000):
+        return None
+    if state not in ('queued', 'sent', 'delivered') and position is not None:
+        return None
+    if reason is not None and reason not in DELIVERY_TERMINAL_REASONS:
+        return None
+    if state not in ('dead', 'cancelled', 'withdrawn') and reason is not None:
+        return None
+    if state == 'cancelled' and reason not in (None, 'cancelled_by_authorized_view'):
+        return None
+    if state == 'withdrawn' and reason not in (None, 'withdrawn_by_sender'):
+        return None
+    return dict(delivery_state=state, queue_position=position,
+                terminal_reason=reason, withdrawn=withdrawn)
+
+
 class OutboundReceiptError(Exception):
     def __init__(self, message, *, source_message_id=""):
         super().__init__(message)

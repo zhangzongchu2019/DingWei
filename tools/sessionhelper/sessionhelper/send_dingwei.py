@@ -259,6 +259,18 @@ def receiver_backlog_notice(out):
     return prefix+'Hub排队 '+count('hub_queued')+' 条；本地待注入 '+('未知' if b.get('stale') is not False else count('receiver_local_pending'))+' 条；'+state+'；已知最老等待 '+count('oldest_pending_age_seconds')+' 秒'
 
 
+def delivery_state_notice(out):
+    state=out.get('delivery_state')
+    if not isinstance(state,str):return ''
+    text='Hub投递状态 '+state
+    position=out.get('queue_position')
+    if type(position) is int and position>=1:text+='；等待派发位置 '+str(position)
+    if out.get('withdrawn') is True:text+='；已撤回'
+    reason=out.get('terminal_reason')
+    if isinstance(reason,str) and reason:text+='；终止原因 '+reason
+    return text
+
+
 def main() -> None:
     args=sys.argv[1:];rid=None
     if '--request-id' in args:
@@ -276,6 +288,8 @@ def main() -> None:
         notice=receiver_backlog_notice(out)
         if notice:print(notice,file=sys.stderr)
         elif out.get('ok'):print('积压快照尚未就绪；本次仅查询，未重发消息',file=sys.stderr)
+        state_notice=delivery_state_notice(out)
+        if state_notice:print(state_notice,file=sys.stderr)
         sys.exit(0 if out.get('ok') else 1 if out.get('status') in ('denied','unsupported','invalid_delivery_id') else 2)
     if len(args)==2 and args[0]=='--status':
         resp=ipc_send('','',args[1],status=True)
@@ -301,6 +315,8 @@ def main() -> None:
     print(json.dumps(out,ensure_ascii=False))
     notice=receiver_backlog_notice(out)
     if notice:print(notice,file=sys.stderr)
+    state_notice=delivery_state_notice(out)
+    if state_notice:print(state_notice,file=sys.stderr)
     if out['outcome']=='definitive_failure':print('发送失败：'+out.get('reason','rejected'),file=sys.stderr)
     if out['outcome']!='accepted':sys.exit(2 if out['outcome']=='unknown' else 1)
 

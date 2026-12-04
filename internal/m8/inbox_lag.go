@@ -287,19 +287,34 @@ func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id 
 	}
 	// S-C5-ARCHIVE（C5A-003）：归档件逐件状态返回 archived 阶段，优先于
 	// helper 自报 map（map 可能仍列旧 unknown；归档是 Hub 权威终态）。
+	deliveryState := publicDeliveryState(delivery.State)
 	if h.sessionDeliveryArchiveInfo(ctx, id) != nil {
 		phase = "archived"
+		deliveryState = "archived"
+	}
+	var queuePosition any
+	if position, err := h.Repo.SessionDeliveryQueuePosition(ctx, id, delivery.KeyID, delivery.SessionName, target.ID, h.now()); err == nil && position != nil {
+		queuePosition = *position
+	}
+	publicState := map[string]any{
+		"delivery_state": deliveryState, "queue_position": queuePosition,
+		"terminal_reason": publicDeliveryTerminalReason(deliveryState, delivery.LastError),
+		"withdrawn":       deliveryState == "withdrawn",
 	}
 	// Legacy processed is intentionally not used as model admission evidence.
 	// Sender receipts expose aggregate health, not the target's private epochs.
 	delete(aggregate, "connection_generation")
 	delete(aggregate, "sample_instance")
-	if !includeBacklog {
-		return map[string]any{"ok": true, "status": "ok", "delivery_id": id, "source_message_id": delivery.SourceMessageID, "phase": phase, "inbox_lag": aggregate}
-	}
 	result := map[string]any{"ok": true, "status": "ok", "delivery_id": id, "source_message_id": delivery.SourceMessageID, "phase": phase, "inbox_lag": aggregate}
-	// Authorization above is the original status query's check. Backlog only
-	// reads a ready scalar cache; it must never add an I/O wait to this path.
+	for key, value := range publicState {
+		result[key] = value
+	}
+	if !includeBacklog {
+		return result
+	}
+	// Authorization above is the original status query's check. The optional
+	// aggregate itself reads only a ready scalar cache; queue_position above is
+	// the separate, bounded P2d status read.
 	if !strings.Contains(delivery.SourceType, "/subagent/") && delivery.SourceAgentID == source.ID && delivery.TargetAgentID == target.ID {
 		if b, ok := h.readyReceiverBacklog(delivery.KeyID, delivery.SessionName, target.ID); ok {
 			result["receiver_backlog"] = b
