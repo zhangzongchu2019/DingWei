@@ -237,6 +237,10 @@ assert.strictEqual(core.escapeHtml('<a href="x">&\'</a>'), '&lt;a href=&quot;x&q
 const h1 = core.renderMarkdown('# hi');
 assert.ok(h1.includes('<h1>hi</h1>'), 'h1: ' + h1);
 assert.ok(h1.startsWith('<div class="md">'), 'wrapper: ' + h1);
+const mail = core.renderMarkdown('[mail](mailto:owner@example.com)');
+assert.ok(mail.includes('<a href="mailto:owner@example.com" rel="noreferrer" target="_blank">mail</a>'), 'mailto link: ' + mail);
+const badScheme = core.renderMarkdown('[bad](javascript://alert)');
+assert.ok(!badScheme.includes('<a '), 'dangerous scheme became a link: ' + badScheme);
 const code = core.renderMarkdown('```python\ndef f():\n    return 1\n```');
 assert.ok(code.includes('<pre><code>'), 'pre/code: ' + code);
 assert.ok(code.includes('class="copy-code"'), 'Copy 按钮的标记(需宿主接线): ' + code);

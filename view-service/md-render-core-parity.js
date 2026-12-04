@@ -77,7 +77,7 @@ catch (err) { throw new EnvironmentUnavailable(`md-injection-payloads.js 读不�
 const CTX = {
   MD: [
     '# 标题一', '## 标题二 ### 标题三',
-    '正文 **粗** *斜* `code` 与 [链接](https://ext.example/a?b=1&c=2)',
+    '正文 **粗** *斜* `code` 与 [链接](https://ext.example/a?b=1&c=2) 与 [邮件](mailto:owner@example.com)',
     '```python\ndef f(x):\n    return 1  # c\n```',
     '```json\n{"a": true, "b": 12, "c": null}\n```',
     '```js\nconst x = 1; // c\n```',

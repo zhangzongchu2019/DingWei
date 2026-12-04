@@ -5802,7 +5802,7 @@
       // 🔴 ts-No.79:`!?` 把感叹号一起吃掉 ⇒「! ＋ 链接」那个怪形态消失(业主:感叹号可以不用了)。
       //    指向图片的就**就地出图**,其余**仍是链接**(派工单③:非图片链接行为不变,只是少了那个 "!")。
       //    🔵 用函数式替换而不是 '$1/$2' 串:捕获值里的 `$` 不再有机会被当替换模式解释。
-      out = out.replace(/(!?)\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_, bang, text, url) => (
+      out = out.replace(/(!?)\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^)\s]+)\)/g, (_, bang, text, url) => (
         isInlineImageUrl(url)
           ? mdImageHtml(text, url)
           : `<a href="${localFileUrl(url)}" rel="noreferrer" target="_blank">${text}</a>`));
@@ -8228,7 +8228,7 @@
         const bySource=new Map();for(const meta of pc.images.values()){if(!bySource.has(meta.source))bySource.set(meta.source,meta);}
         const source=String(pc.data.text||'').replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,(whole,alt,target)=>{const meta=bySource.get(target);return meta?'!['+alt+']('+location.origin+'/f/'+meta.id+'.png)':whole;});
         const doc=new DOMParser().parseFromString('<body>'+core.renderMarkdown(source)+'</body>','text/html');
-        for(const a of [...doc.querySelectorAll('a')]){const href=a.getAttribute('href')||'';if(!/^https?:\/\//i.test(href)){a.removeAttribute('href');a.removeAttribute('target');a.removeAttribute('rel');}else{a.target='_blank';a.rel='noreferrer noopener';}}
+        for(const a of [...doc.querySelectorAll('a')]){const href=a.getAttribute('href')||'';if(!/^(?:https?:\/\/|mailto:)/i.test(href)){a.removeAttribute('href');a.removeAttribute('target');a.removeAttribute('rel');}else{a.target='_blank';a.rel='noreferrer noopener';}}
         for(const button of [...doc.querySelectorAll('.copy-code')]){button.hidden=true;button.disabled=true;}
         for(const img of [...doc.querySelectorAll('img[data-md-img]')]){
           const match=/^\/f\/([a-f0-9]{64})\.png$/.exec(new URL(img.getAttribute('src')||'',location.href).pathname),id=match?match[1]:'';

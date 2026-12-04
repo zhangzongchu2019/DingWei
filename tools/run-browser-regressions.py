@@ -122,6 +122,8 @@ SUITES = (
     ("repo_tree_preview_webkit", "node", ROOT / "view-service/repo-tree-preview-regression.js"),
     ("repo_tree_copy_chromium", "node", ROOT / "view-service/repo-tree-copy-regression.js"),
     ("repo_tree_copy_webkit", "node", ROOT / "view-service/repo-tree-copy-regression.js"),
+    ("repo_tree_admin_chromium", "node", ROOT / "view-service/repo-tree-admin-regression.js"),
+    ("repo_tree_admin_webkit", "node", ROOT / "view-service/repo-tree-admin-regression.js"),
 )
 SUITE_ARGS = {
     "console_temp_group_menu_webkit": ("--webkit",),
@@ -143,6 +145,7 @@ SUITE_ARGS = {
     "repo_tree_panel_webkit": ("--webkit",),
     "repo_tree_preview_webkit": ("--webkit",),
     "repo_tree_copy_webkit": ("--webkit",),
+    "repo_tree_admin_webkit": ("--webkit",),
 }
 
 # Only names are recorded; values may contain local paths or credentials. These
