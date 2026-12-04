@@ -203,7 +203,9 @@ exit 1
         gate = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(gate)
         files = gate.inventory(ROOT)
-        self.assertEqual(len(files), 109)  # Complete r70 union: acc102 + four mandatory suites + three default-rules suites.
+        self.assertEqual(len(files), 111)  # Frozen r70/r71 union 109 + L01 installation/package suites.
+        self.assertIn('tools/sessionhelper/tests/test_lite_install.py', files)
+        self.assertIn('tools/sessionhelper/tests/test_lite_package.py', files)
         with tempfile.TemporaryDirectory() as directory:
             root = pathlib.Path(directory)
             (root / "scripts").mkdir()
