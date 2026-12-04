@@ -12,4 +12,4 @@
 
 P1实现新增`cmd/repotree-sync`本地命令（仅解析配置并执行显式命令指定的同步，未对真实仓启动）；Hub开关为`DW_REPOTREE_ENABLED`，启用时另需`DW_REPOTREE_REGISTRY_FILE`、`DW_REPOTREE_CURSOR_KEY_FILE`及既有tenant配置。管理POST要求同源JSON、Fetch Metadata非cross-site且无query；外部AG授权同时核席位ag_code/ag_generation。最终相关Go门使用本机锁定`/opt/dingwei/sessionhelper-venv/bin/python3`，跨进程用例显式设置`DW_DESKTOP_INTEGRATION_PYTHON`，不接触在线实例。
 
-P3基线为36fc4b5bfad2710f9dd0a3074115944b0e811243，分支`k31t2075/view-file-tree-b-p3-20261204`。P2已在父页生成无脚本srcdoc并隐藏子页copy-code；snippet可信原文/hash已在父页pc.snippets。管理API、grant/revoke/List及0123审计表已存在，P3管理页预计无新迁移。复制入口与C-01零脚本冲突见proposal P3-01，未裁定前不得恢复allow-scripts。计划见`docs/implementation/view-file-tree-b/P3-IMPLEMENTATION-PLAN.md`。
+P3基线为36fc4b5bfad2710f9dd0a3074115944b0e811243，分支`k31t2075/view-file-tree-b-p3-20261204`。P2已在父页生成无脚本srcdoc并隐藏子页copy-code；snippet可信原文/hash已在父页pc.snippets。管理API、grant/revoke/List及0123审计表已存在，P3管理页预计无新迁移。P3-01已裁甲：父页可信DOM提供snippet入口，iframe任何postMessage均忽略，仍不得恢复allow-scripts；详见design P3-01。计划见`docs/implementation/view-file-tree-b/P3-IMPLEMENTATION-PLAN.md`。

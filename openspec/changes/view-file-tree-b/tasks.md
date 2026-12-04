@@ -24,3 +24,5 @@
 2026-12-04 k31t2075.zzc；commit=本P3计划提交（确切tip由交件信锚定）。完成：基36fc4b5b实读P2复制闭集、无脚本sandbox、管理API/审计与路由，提交P3-a/b/c切片、双引擎/撤修刀、六包strict和flood三对配对计划；预计无新迁移，未占用0126。阻塞：P3-01复制桥与C-01零脚本冲突待组长裁定，外部lite依C-03 BLOCKED/NOT_RUN。下一步：裁定后实施复制入口；管理页与既有弹窗负例可先独立进行，最终交件前merge当时main。
 
 2026-12-04 k31t2075.zzc；parent=1f6c8cf9694417fdcfee147b30b8994d6489c827。完成：P3计划OpenSpec strict rc0、88/0；计划门原始证据收进`docs/reviews/view-file-tree-b-p3-plan-20261204/`。阻塞：标准build在锁定venv后两轮均实际跑完双profile各1485但rc1，失败均在本计划未改的helper且集合有差异，不宣称整门通过或P3产品红；最终产品件仍须rc0。下一步：先取P3-01裁定，管理页/弹窗可先走独立切片。
+
+2026-12-04 k31t2075.zzc；commit=P3-a首个文档提交（确切tip由推送坐标锚定）。完成：按组长对计划request_id `k31t2075-view-file-tree-b-p3-plan-20261204-01` 的甲裁定，修订R5 13.1/14.1实施口径与RTR-S010；iframe继续零脚本，snippet入口移父页，列明错误source/同源伪造/旧实例及确认竞态负例。阻塞：无新增设计阻塞；外部lite仍BLOCKED/NOT_RUN，最终build须rc0。下一步：按父页可信DOM实现P3-a复制冻结事务和双引擎撤修刀。

@@ -70,8 +70,8 @@ blob MUST 核mode 100644/100755、ls-tree声明size与实际字节一致、UTF-8
 - THEN 不解码超限图、只取图/解码一次、旧响应被丢弃；失败或中止释放预占
 
 ### Requirement: RTR-010 复制确认与显式弹窗
-复制桥 MUST 只接受当前实例闭集snippetId，父页从可信原文映射冻结request_id/snippetId/hash/instance，经父页明确确认后复制。待确认时新请求一律忽略不排队；权限失败不得报成功。链接只允许http/https/mailto且noreferrer/noopener，仅真实用户点击可弹窗，桥绝不写CLI。
+按P3-01甲，父页可信DOM MUST 只提供当前实例服务端snippet闭集的选择与复制入口，iframe保持零脚本且其任何postMessage/text/snippetId均被忽略。父页从可信原文映射冻结request_id/snippetId/hash/instance，经明确确认后复制并写前重算hash。待确认时新请求一律忽略不排队；权限失败不得报成功。链接只允许http/https/mailto且noreferrer/noopener，仅真实用户点击可弹窗，绝不写CLI。
 
 #### Scenario: RTR-S010 确认竞态与伪造复制
-- WHEN 用户按下确认按钮期间iframe请求另一合法snippet，或子页提交任意text
-- THEN 仍复制原冻结快照，任意text无协议入口；撤待确认守卫后必须红在原快照断言
+- WHEN 用户按下ONE确认按钮期间父页收到另一合法snippet TWO请求，或iframe发送任意text/snippetId postMessage
+- THEN TWO被忽略且仍复制ONE冻结快照；iframe发信前后父页无任何状态变化；撤待确认守卫后必须红在原快照断言
