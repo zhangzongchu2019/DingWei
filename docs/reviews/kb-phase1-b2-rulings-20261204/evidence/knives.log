@@ -1,0 +1,61 @@
+=== K-B2R-SKIP apply -> expect RED (KB009_REJECTION_ABORTED_WHOLE_GEN) ===
+--- FAIL: TestKB009RejectionSkipClosedLabels (0.36s)
+    kb009_kb010_test.go:75: KB009_REJECTION_ABORTED_WHOLE_GEN KBK_ADMISSION
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.371s
+FAIL
+
+K-B2R-SKIP RED rc=1 assertion_hit=True
+=== K-B2R-SKIP restore -> expect GREEN ===
+ok  	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.461s
+
+K-B2R-SKIP RESTORE rc=0
+=== K-B2R-GUARD apply -> expect RED (KB009_RATIO_GUARD_NOT_TRIPPED) ===
+--- FAIL: TestKB009GuardRejectRatioFirstGen (0.46s)
+    kb009_kb010_test.go:166: KB009_RATIO_GUARD_NOT_TRIPPED <nil>
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.473s
+FAIL
+
+K-B2R-GUARD RED rc=1 assertion_hit=True
+=== K-B2R-GUARD restore -> expect GREEN ===
+ok  	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.417s
+
+K-B2R-GUARD RESTORE rc=0
+=== K-B2R-SYSFAIL apply -> expect RED (KB009_STRUCTURAL_FAILURE_NOT_ABORT) ===
+--- FAIL: TestKB009StructuralFailureAbortsWholeGen (0.39s)
+    kb009_kb010_test.go:134: KB009_STRUCTURAL_FAILURE_NOT_ABORT <nil>
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.398s
+FAIL
+
+K-B2R-SYSFAIL RED rc=1 assertion_hit=True
+=== K-B2R-SYSFAIL restore -> expect GREEN ===
+ok  	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.327s
+
+K-B2R-SYSFAIL RESTORE rc=0
+=== K-B2R-ROOT apply -> expect RED (KB010_OUT_OF_WHITELIST_ACCEPTED) ===
+--- FAIL: TestKB010TrustedRootWhitelist (0.00s)
+    kb009_kb010_test.go:237: KB010_OUT_OF_WHITELIST_ACCEPTED
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.015s
+FAIL
+
+K-B2R-ROOT RED rc=1 assertion_hit=True
+=== K-B2R-ROOT restore -> expect GREEN ===
+ok  	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.018s
+
+K-B2R-ROOT RESTORE rc=0
+=== K-B2R-0700 apply -> expect RED (KB010_NON_0700_ACCEPTED) ===
+--- FAIL: TestKB010Non0700Rejected (0.00s)
+    kb009_kb010_test.go:281: KB010_NON_0700_ACCEPTED
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.008s
+FAIL
+
+K-B2R-0700 RED rc=1 assertion_hit=True
+=== K-B2R-0700 restore -> expect GREEN ===
+ok  	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.010s
+
+K-B2R-0700 RESTORE rc=0
+ALL_KNIVES_OK
