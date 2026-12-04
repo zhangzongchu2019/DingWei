@@ -1,0 +1,8 @@
+{
+  "pid": 3382251,
+  "pgid": 3382251,
+  "command": [
+    "scripts/run-build-tests.sh"
+  ],
+  "source": "d3dabd6674c3de90391e1a13c0dc6e58af2c9424"
+}

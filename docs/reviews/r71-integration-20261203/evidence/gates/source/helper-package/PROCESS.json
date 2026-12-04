@@ -1,0 +1,15 @@
+{
+  "pid": 3663316,
+  "pgid": 3663316,
+  "command": [
+    "python3",
+    "tools/sessionhelper/package_release.py",
+    "--repo",
+    "/tmp/wt-coder56-r71-integration-20261203",
+    "--commit",
+    "1fe55d56d2a1a48b4369dee85965d78088f2753e",
+    "--output",
+    "/tmp/r71-artifacts-20261203/helper-0.2.3.56.tar.gz"
+  ],
+  "source": "1fe55d56d2a1a48b4369dee85965d78088f2753e"
+}

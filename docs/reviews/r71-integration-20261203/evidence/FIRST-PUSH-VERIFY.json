@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-03T17:55:19.382819+00:00",
+  "verified_tip_at_time": "ff93999f9df0bc7716e3e1bc31580abd45ceb825",
+  "ls_remote_original_line": "ff93999f9df0bc7716e3e1bc31580abd45ceb825\trefs/heads/coder56solzzc/r71-integration-20261203",
+  "committed_manifest_files_verified": 302,
+  "manifest_errors": 0,
+  "source_to_tip_non_docs_openspec_diff_stat": "",
+  "source": "3b8bd09f33403c02d8b4ca41b31465daddf8903f",
+  "final_docs_strict": "rc0 at ff93999f, logs attached; no product change",
+  "this_is_historical_first_push_not_final_delivery_tip": true
+}

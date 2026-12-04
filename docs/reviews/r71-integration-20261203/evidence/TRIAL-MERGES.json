@@ -1,0 +1,36 @@
+{
+  "base": "1d5941bc690182d7c54250833e665229f9614cb5",
+  "utc": "2026-12-03T15:00:22.303966+00:00",
+  "rows": [
+    {
+      "name": "contact-A",
+      "current": "1d5941bc690182d7c54250833e665229f9614cb5",
+      "incoming": "0eaf8460fb905b3fcdebccab9d909b3aac040f08",
+      "rc": 0,
+      "stdout": "8d3dbc3c7b39b1c5649e320f2897f8fd5ea0d98a\n",
+      "stderr": "",
+      "local_trial_commit": "0c9b29e78aafbccb8b9dead65f963a7557c86a79"
+    },
+    {
+      "name": "guide-001-002",
+      "current": "0c9b29e78aafbccb8b9dead65f963a7557c86a79",
+      "incoming": "dbe172e2f4377e8386554bb24d55e74229ea11ad",
+      "rc": 0,
+      "stdout": "800b9a27c4003440bf2f5eda799716d48d2c90a3\n",
+      "stderr": "",
+      "local_trial_commit": "d5fef9062961c41d326807e2d9b3f0e677075e72"
+    },
+    {
+      "name": "P2a",
+      "current": "d5fef9062961c41d326807e2d9b3f0e677075e72",
+      "incoming": "70a8baf4e9fd793c72bbe81eda36065bc3668347",
+      "rc": 0,
+      "stdout": "b386d3f8f45bf1a9210fbcd61c5c893997205510\n",
+      "stderr": "",
+      "local_trial_commit": "645ab65f4572008d31d6dfbe2db5a79135c3ef7f"
+    }
+  ],
+  "conflict_stop": false,
+  "trial_only_final_commit": "645ab65f4572008d31d6dfbe2db5a79135c3ef7f",
+  "tree": "b386d3f8f45bf1a9210fbcd61c5c893997205510"
+}

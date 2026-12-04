@@ -1,0 +1,11 @@
+{
+  "source_message_ids": {
+    "version_two_fixtures": "6081adfdca1a4e1a97c1b2cefd3349bf",
+    "pilot_fixture": "2e16846a49b24360abd3a25b45a79a25",
+    "isolated_test_path_audit": "032c537aada14049a24427fc8b5f418f",
+    "three_group_diagnosis": "27593b9fde5640baa7b3e22d1c7a960c",
+    "resume_remaining_gates": "6aadb76f96e349f6932c6e856420a7a6"
+  },
+  "resume_scope": "same SOURCE0d; no rerun completed build/PG; original PGrc1 retained named O-EXTSEAT-COMMIT-TIMEOUT; main40P01 separate O-EXTSEAT-DEADLOCK; other errors not waived",
+  "not_raw_message_export": true
+}

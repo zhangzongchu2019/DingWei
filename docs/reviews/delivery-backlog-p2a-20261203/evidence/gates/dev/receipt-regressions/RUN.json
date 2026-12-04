@@ -1,0 +1,46 @@
+{
+  "command": [
+    "/tmp/coder-0232-locked-venv/bin/python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/sessionhelper/tests",
+    "-p",
+    "test_outbound*.py",
+    "-v"
+  ],
+  "phase": "dev",
+  "label": "receipt-regressions",
+  "uid": 1001,
+  "start": "2026-12-03T07:08:33.500744+00:00",
+  "source": "1d5941bc690182d7c54250833e665229f9614cb5",
+  "dirty": true,
+  "input_diff_sha256": "3da232cebeb1c1981012a619c2550fd85a4d2f98569e7dafe632a1dea5bf7d39",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.yb6s6cil",
+  "untracked_hashes": {
+    "internal/m8/receiver_backlog.go": "6f17168887def1c0a355c34319983380537d91df29319e02b879652492f85cb6",
+    "internal/m8/receiver_backlog_test.go": "769389218cbc2f8c7fa4c93a99b5a39e73f8d593d0be63e09d481d52b44122c8",
+    "internal/model/receiver_backlog.go": "1727be78b18e461783f2dc3e68a5445ab8ed8db218bc8906b2ccd2b39b8f955b",
+    "internal/store/delivery_backlog.go": "3c63221dcb0b3959aa685a89f5b6b35278e0bb5588f8917e47b6fd23f508519b",
+    "internal/store/delivery_backlog_test.go": "118ee66b75d579cc6c8d11d769b6063c495a84c1e0bc823d6fb46fc9cd7a3c56",
+    "openspec/changes/delivery-backlog-p2a/proposal.md": "68aa72bc56fc43e4f88620af16e31421f68bebb9e1f2d2712f394a890ffdccff",
+    "openspec/changes/delivery-backlog-p2a/specs/delivery-backlog/spec.md": "0e2fa57f7a9108400fbfb54bc765aa1a43ce07f567316b7b19602dd2fe33b637",
+    "openspec/changes/delivery-backlog-p2a/tasks.md": "6cc1495ec468ec234d25721890e39ac69ddf7210965308aea113ae8dc1920b80"
+  },
+  "loadavg_start": [
+    1.9736328125,
+    2.15234375,
+    2.3701171875
+  ],
+  "status_before": " M cmd/workpulse/console_routes.go\n M internal/m8/agent_ws.go\n M internal/m8/delivery_ack_v2.go\n M internal/m8/hub.go\n M internal/m8/inbox_lag.go\n M internal/m8/outbound_receipt.go\n M tools/sessionhelper/sessionhelper/app.py\n M tools/sessionhelper/sessionhelper/driver_adapter.py\n M tools/sessionhelper/sessionhelper/inbox.py\n M tools/sessionhelper/sessionhelper/outbound_receipt.py\n M tools/sessionhelper/sessionhelper/outbound_recovery.py\n M tools/sessionhelper/sessionhelper/send_dingwei.py\n M tools/sessionhelper/tests/test_delivery_status.py\n?? internal/m8/receiver_backlog.go\n?? internal/m8/receiver_backlog_test.go\n?? internal/model/receiver_backlog.go\n?? internal/store/delivery_backlog.go\n?? internal/store/delivery_backlog_test.go\n?? openspec/changes/delivery-backlog-p2a/\n",
+  "loadavg_end": [
+    1.97607421875,
+    2.1494140625,
+    2.36767578125
+  ],
+  "status_after": " M cmd/workpulse/console_routes.go\n M internal/m8/agent_ws.go\n M internal/m8/delivery_ack_v2.go\n M internal/m8/hub.go\n M internal/m8/inbox_lag.go\n M internal/m8/outbound_receipt.go\n M tools/sessionhelper/sessionhelper/app.py\n M tools/sessionhelper/sessionhelper/driver_adapter.py\n M tools/sessionhelper/sessionhelper/inbox.py\n M tools/sessionhelper/sessionhelper/outbound_receipt.py\n M tools/sessionhelper/sessionhelper/outbound_recovery.py\n M tools/sessionhelper/sessionhelper/send_dingwei.py\n M tools/sessionhelper/tests/test_delivery_status.py\n?? internal/m8/receiver_backlog.go\n?? internal/m8/receiver_backlog_test.go\n?? internal/model/receiver_backlog.go\n?? internal/store/delivery_backlog.go\n?? internal/store/delivery_backlog_test.go\n?? openspec/changes/delivery-backlog-p2a/\n",
+  "rc": 0,
+  "end": "2026-12-03T07:08:38.006288+00:00"
+}

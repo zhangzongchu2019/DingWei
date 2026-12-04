@@ -1,0 +1,20 @@
+[driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=410f7f0d86814805a0d80ef26555cbc0)
+[delivery] done id=dw-business-1 source=fixture (turn=410f7f0d86814805a0d80ef26555cbc0)
+[delivery][ALERT] CLI recovery required; FIFO dispatch quarantined: AttributeError: 'FakeProc' object has no attribute 'kill'
+F
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (mut_b.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/qwen-dg002-mut/mut_b.py", line 675, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    self.wait_for(lambda: len(driver._proc.stdin.frames) == 2)
+  File "/tmp/qwen-dg002-mut/mut_b.py", line 375, in wait_for
+    raise AssertionError(message)
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.525s
+
+FAILED (failures=1)

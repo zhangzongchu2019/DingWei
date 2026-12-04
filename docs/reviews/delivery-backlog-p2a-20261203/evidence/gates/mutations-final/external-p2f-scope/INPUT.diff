@@ -1,0 +1,13 @@
+diff --git a/tools/sessionhelper/sessionhelper/outbound_recovery.py b/tools/sessionhelper/sessionhelper/outbound_recovery.py
+index 9736ca0a2..3299312e5 100644
+--- a/tools/sessionhelper/sessionhelper/outbound_recovery.py
++++ b/tools/sessionhelper/sessionhelper/outbound_recovery.py
+@@ -102,7 +102,7 @@ class OutboundRecovery:
+             result = await raw_status(request_id)
+             if (not getattr(self.broker,'receiver_backlog_v1',False)
+                     or result.get('phase')!='hub_durable_queued'
+-                    or not str(result.get('delivery_id','')).startswith('dw-dlv_')):
++                    or False):
+                 return result
+             from .outbound_receipt import checked_receiver_backlog, unknown_receiver_backlog
+             result['receiver_backlog']=unknown_receiver_backlog()

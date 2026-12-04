@@ -1,0 +1,16 @@
+{
+  "pid": 3208848,
+  "pgid": 3208848,
+  "command": [
+    "go",
+    "test",
+    "-overlay",
+    "/tmp/contact-role-a-evidence-20261202/mutation-inputs/notice-overlay.json",
+    "-run",
+    "^TestContactInviteConsoleOneHourAndRobotPG$",
+    "-v",
+    "-count=1",
+    "./internal/m8"
+  ],
+  "source": "1493dedd15fbcadf6f27585b952dd753b70c90a6"
+}

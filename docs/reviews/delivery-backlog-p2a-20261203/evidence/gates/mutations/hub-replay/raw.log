@@ -1,0 +1,8 @@
+=== RUN   TestReceiverBacklogFreshnessReplayAndReplacement
+2026/12/03 07:39:13 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:39:13 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+    receiver_backlog_test.go:47: DBL_REPLAY_CANNOT_RENEW {HubQueued:0xc000426330 ReceiverLocalPending:0xc000426280 ReceiverBusy:0xc000426278 ReceiverLongTurn:0xc000426288 OldestPendingAgeSeconds:0xc000426338 AsOf:0xc0002a23f0 Stale:false}
+--- FAIL: TestReceiverBacklogFreshnessReplayAndReplacement (0.21s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.219s
+FAIL

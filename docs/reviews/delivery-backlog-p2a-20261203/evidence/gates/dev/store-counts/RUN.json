@@ -1,0 +1,42 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-run",
+    "^TestDeliveryBacklog",
+    "-count=1",
+    "-v"
+  ],
+  "phase": "dev",
+  "label": "store-counts",
+  "uid": 1001,
+  "start": "2026-12-03T06:51:29.759453+00:00",
+  "source": "1d5941bc690182d7c54250833e665229f9614cb5",
+  "dirty": true,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.0e6onfkb",
+  "untracked_hashes": {
+    "internal/model/receiver_backlog.go": "1727be78b18e461783f2dc3e68a5445ab8ed8db218bc8906b2ccd2b39b8f955b",
+    "internal/store/delivery_backlog.go": "3c63221dcb0b3959aa685a89f5b6b35278e0bb5588f8917e47b6fd23f508519b",
+    "internal/store/delivery_backlog_test.go": "118ee66b75d579cc6c8d11d769b6063c495a84c1e0bc823d6fb46fc9cd7a3c56",
+    "openspec/changes/delivery-backlog-p2a/proposal.md": "68aa72bc56fc43e4f88620af16e31421f68bebb9e1f2d2712f394a890ffdccff",
+    "openspec/changes/delivery-backlog-p2a/specs/delivery-backlog/spec.md": "0e2fa57f7a9108400fbfb54bc765aa1a43ce07f567316b7b19602dd2fe33b637",
+    "openspec/changes/delivery-backlog-p2a/tasks.md": "6cc1495ec468ec234d25721890e39ac69ddf7210965308aea113ae8dc1920b80"
+  },
+  "loadavg_start": [
+    2.07763671875,
+    2.50244140625,
+    2.697265625
+  ],
+  "status_before": "?? internal/model/receiver_backlog.go\n?? internal/store/delivery_backlog.go\n?? internal/store/delivery_backlog_test.go\n?? openspec/changes/delivery-backlog-p2a/\n",
+  "loadavg_end": [
+    2.212890625,
+    2.5185546875,
+    2.70068359375
+  ],
+  "status_after": "?? internal/model/receiver_backlog.go\n?? internal/store/delivery_backlog.go\n?? internal/store/delivery_backlog_test.go\n?? openspec/changes/delivery-backlog-p2a/\n",
+  "rc": 0,
+  "end": "2026-12-03T06:51:44.589046+00:00"
+}

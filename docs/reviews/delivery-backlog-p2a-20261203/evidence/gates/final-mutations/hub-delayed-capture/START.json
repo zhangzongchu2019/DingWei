@@ -1,0 +1,27 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestReceiverBacklogDelayedACKAndWorker",
+    "-count=1",
+    "-v"
+  ],
+  "phase": "final-mutations",
+  "label": "hub-delayed-capture",
+  "uid": 1001,
+  "start": "2026-12-03T08:32:50.778753+00:00",
+  "source": "17919b932ed1ca446f9ef0e8477733cc1f89827b",
+  "dirty": true,
+  "input_diff_sha256": "56b08605036f1e6b40d0eb50767a54ca2b12d77e3c31b93e0050ccb7d022d6b1",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.ki70f1ze",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    5.45068359375,
+    5.1240234375,
+    4.341796875
+  ],
+  "status_before": " M internal/m8/receiver_backlog.go\n"
+}

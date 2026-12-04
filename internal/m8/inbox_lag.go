@@ -76,7 +76,11 @@ func (h *Hub) handleInboxLagControl(ctx context.Context, c *sessionClient, env m
 	}
 	*lastAttempt = now
 	h.mu.Unlock()
-	if _, ok := h.metricsBinding(ctx, c); !ok {
+	if kind == "delivery_status_query_v1" && metaBool(env.Meta, "receiver_backlog_v1") {
+		if !h.receiverBacklogBinding(ctx, c) {
+			return true
+		}
+	} else if _, ok := h.metricsBinding(ctx, c); !ok {
 		return true
 	}
 	if kind == "delivery_status_query_v1" {
@@ -87,7 +91,7 @@ func (h *Hub) handleInboxLagControl(ctx context.Context, c *sessionClient, env m
 		}
 		bounded, cancel := context.WithTimeout(ctx, 2*time.Second)
 		defer cancel()
-		result := h.deliveryStatusForSender(bounded, c, id)
+		result := h.deliveryStatusForSender(bounded, c, id, metaBool(env.Meta, "receiver_backlog_v1"))
 		_ = c.write(bounded, model.Envelope{ID: randomHex(16), From: sessionAddress(systemAddressName, c.keyID), To: sessionAddress(c.sessionName, c.keyID), TS: now.Unix(), Meta: map[string]any{"type": "delivery_status_result_v1", "nonce": nonce, "delivery_id": id, "result": result, "no_mirror": true, "system": true}})
 		return true
 	}
@@ -205,12 +209,17 @@ func (h *Hub) currentInboxLag(ctx context.Context, fullName, agentID string) map
 
 // Durable provenance proves ownership; current membership is rechecked on every
 // query (and on the immediate receipt path), including leader-only exclusions.
-func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id string) map[string]any {
+func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id string, withBacklog ...bool) map[string]any {
+	includeBacklog := len(withBacklog) > 0 && withBacklog[0]
 	denied := map[string]any{"ok": false, "status": "denied"}
 	if h.Repo == nil || h.Identity == nil || c == nil || !inboxDeliveryID.MatchString(id) {
 		return denied
 	}
-	if _, ok := h.metricsBinding(ctx, c); !ok {
+	if includeBacklog {
+		if !h.receiverBacklogBinding(ctx, c) {
+			return denied
+		}
+	} else if _, ok := h.metricsBinding(ctx, c); !ok {
 		return denied
 	}
 	delivery, err := h.Repo.GetSessionDelivery(ctx, id)
@@ -260,5 +269,18 @@ func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id 
 	// Sender receipts expose aggregate health, not the target's private epochs.
 	delete(aggregate, "connection_generation")
 	delete(aggregate, "sample_instance")
-	return map[string]any{"ok": true, "status": "ok", "delivery_id": id, "source_message_id": delivery.SourceMessageID, "phase": phase, "inbox_lag": aggregate}
+	if !includeBacklog {
+		return map[string]any{"ok": true, "status": "ok", "delivery_id": id, "source_message_id": delivery.SourceMessageID, "phase": phase, "inbox_lag": aggregate}
+	}
+	result := map[string]any{"ok": true, "status": "ok", "delivery_id": id, "source_message_id": delivery.SourceMessageID, "phase": phase, "inbox_lag": aggregate}
+	// Authorization above is the original status query's check. Backlog only
+	// reads a ready scalar cache; it must never add an I/O wait to this path.
+	if !strings.Contains(delivery.SourceType, "/subagent/") && delivery.SourceAgentID == source.ID && delivery.TargetAgentID == target.ID {
+		if b, ok := h.readyReceiverBacklog(delivery.KeyID, delivery.SessionName, target.ID); ok {
+			result["receiver_backlog"] = b
+			result["receiver_backlog_level"] = backlogLevel(b)
+		}
+		h.refreshReceiverBacklogLater(delivery.KeyID, delivery.SessionName, target.ID)
+	}
+	return result
 }

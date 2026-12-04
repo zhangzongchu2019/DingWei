@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-03T09:01:15.934826+00:00",
+  "remote_first_tip": "6c0c5369280df991a452e2a5c6b265cda118b8b1",
+  "ls_remote": "6c0c5369280df991a452e2a5c6b265cda118b8b1\trefs/heads/coder56solzzc/delivery-backlog-p2a-20261203",
+  "source": "16aeae10d828e9f37fef9d832231f3cedd3311b8",
+  "clone": "/tmp/verify-coder56-delivery-backlog-p2a-20261203",
+  "clone_mode": "new remote single-branch clone, reference local Git object cache; author integrity check, not independent review",
+  "status_before": "",
+  "checksums": {
+    "rc": 0,
+    "verified": 1126,
+    "failed": 0
+  },
+  "openspec": {
+    "rc": 0,
+    "passed": 88,
+    "failed": 0
+  },
+  "source_to_tip_only_docs_openspec": true,
+  "status_after": ""
+}

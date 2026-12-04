@@ -1,0 +1,3 @@
+{"Time":"2026-12-03T15:10:32.846625405Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/model"}
+{"Time":"2026-12-03T15:10:32.846693548Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/model","Output":"?   \tgithub.com/zhangzongchu2019/dingwei/internal/model\t[no test files]\n"}
+{"Time":"2026-12-03T15:10:32.846704727Z","Action":"skip","Package":"github.com/zhangzongchu2019/dingwei/internal/model","Elapsed":0}

@@ -1,0 +1,30 @@
+{
+  "command": [
+    "bash",
+    "scripts/run-build-tests.sh"
+  ],
+  "phase": "accepted",
+  "label": "canonical",
+  "uid": 1001,
+  "start": "2026-12-03T08:43:17.516023+00:00",
+  "source": "16aeae10d828e9f37fef9d832231f3cedd3311b8",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.skgf78pp",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    2.89892578125,
+    4.60888671875,
+    4.74462890625
+  ],
+  "status_before": "",
+  "loadavg_end": [
+    4.1474609375,
+    4.3359375,
+    4.6328125
+  ],
+  "status_after": "",
+  "rc": 0,
+  "end": "2026-12-03T08:53:15.651588+00:00"
+}

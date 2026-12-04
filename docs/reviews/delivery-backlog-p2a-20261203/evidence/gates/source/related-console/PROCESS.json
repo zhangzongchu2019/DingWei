@@ -1,0 +1,9 @@
+{
+  "pid": 3337696,
+  "pgid": 3337696,
+  "command": [
+    "node",
+    "view-service/console-panel-pointerevents-regression.js"
+  ],
+  "source": "1b82522ae445f8a6ef705f29d7af9695444e42da"
+}

@@ -1,0 +1,11 @@
+/tmp/r71-artifacts-0d7efe24-20261203/nodeagent: go1.22.2
+	path	github.com/zhangzongchu2019/dingwei/cmd/nodeagent
+	mod	github.com/zhangzongchu2019/dingwei	(devel)	
+	dep	github.com/coder/websocket	v1.8.13	h1:f3QZdXy7uGVz+4uCJy2nTZyM0yTBj8yANEHhqlXZ9FE=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1

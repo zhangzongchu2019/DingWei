@@ -1,0 +1,14 @@
+=== RUN   TestReceiverBacklogDelayedACKAndWorkerCannotRenewSample
+=== RUN   TestReceiverBacklogDelayedACKAndWorkerCannotRenewSample/cached-ack
+2026/12/03 07:39:35 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:39:35 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+    receiver_backlog_test.go:183: DBL_DELAY_CANNOT_RENEW mode=cached-ack {HubQueued:0xc0001f86f8 ReceiverLocalPending:0xc0001f85e8 ReceiverBusy:0xc0001f85e0 ReceiverLongTurn:0xc0001f85f0 OldestPendingAgeSeconds:0xc0001f8710 AsOf:0xc000048790 Stale:false}
+=== RUN   TestReceiverBacklogDelayedACKAndWorkerCannotRenewSample/worker-queue
+2026/12/03 07:39:35 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:39:35 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+--- FAIL: TestReceiverBacklogDelayedACKAndWorkerCannotRenewSample (0.37s)
+    --- FAIL: TestReceiverBacklogDelayedACKAndWorkerCannotRenewSample/cached-ack (0.19s)
+    --- PASS: TestReceiverBacklogDelayedACKAndWorkerCannotRenewSample/worker-queue (0.18s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.378s
+FAIL

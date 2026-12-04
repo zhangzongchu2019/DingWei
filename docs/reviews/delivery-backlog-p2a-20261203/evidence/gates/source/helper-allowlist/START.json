@@ -1,0 +1,25 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/version",
+    "-count=1",
+    "-v"
+  ],
+  "phase": "source",
+  "label": "helper-allowlist",
+  "uid": 1001,
+  "start": "2026-12-03T07:40:10.324849+00:00",
+  "source": "1b82522ae445f8a6ef705f29d7af9695444e42da",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.ihtjklxw",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    5.15380859375,
+    3.84423828125,
+    2.87109375
+  ],
+  "status_before": ""
+}

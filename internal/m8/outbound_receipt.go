@@ -49,7 +49,7 @@ func (h *Hub) handleConfirmedOutbound(ctx context.Context, c *sessionClient, env
 	return true
 }
 
-func (h *Hub) writeOutboundReceipt(ctx context.Context, c *sessionClient, sourceID, nonce, state, deliveryID string) {
+func (h *Hub) writeOutboundReceipt(ctx context.Context, c *sessionClient, sourceID, nonce, state, deliveryID string, backlog ...model.ReceiverBacklog) {
 	if c == nil || len(sourceID) > 128 {
 		return
 	}
@@ -60,6 +60,13 @@ func (h *Hub) writeOutboundReceipt(ctx context.Context, c *sessionClient, source
 	if deliveryID != "" {
 		meta["delivery_id"] = deliveryID
 	}
+	c.stateMu.Lock()
+	backlogRequested := c.receiverBacklogRequested
+	c.stateMu.Unlock()
+	if backlogRequested && state == "queued" && len(backlog) > 0 {
+		meta["receiver_backlog"] = backlog[0]
+		meta["receiver_backlog_level"] = backlogLevel(backlog[0])
+	}
 	// Failed receipt write does not undo a committed queue item. The sender must
 	// retain an uncertain outcome and must not blindly resubmit the envelope.
 	if err := c.write(ctx, model.Envelope{ID: randomHex(16), From: sessionAddress(systemAddressName, c.keyID), To: sessionAddress(c.sessionName, c.keyID), TS: time.Now().Unix(), Meta: meta}); err != nil {
@@ -67,7 +74,7 @@ func (h *Hub) writeOutboundReceipt(ctx context.Context, c *sessionClient, source
 	}
 }
 
-func (h *Hub) writeQueuedReceiptToSource(ctx context.Context, env model.Envelope, nonce, deliveryID string) {
+func (h *Hub) writeQueuedReceiptToSource(ctx context.Context, env model.Envelope, nonce, deliveryID string, target ...string) {
 	source, err := parseAddress(env.From)
 	if err != nil || source.Kind != addressSession {
 		return
@@ -78,7 +85,25 @@ func (h *Hub) writeQueuedReceiptToSource(ctx context.Context, env model.Envelope
 	if route, _ := ctx.Value(subAgentDeliveryKey{}).(*subagent.DeliveryRoute); route != nil && route.From != nil {
 		c, _ = ctx.Value(subAgentClientKey{}).(*sessionClient)
 	}
-	h.writeOutboundReceipt(ctx, c, env.ID, nonce, "queued", deliveryID)
+	// RouteEnvelope already authorized these exact immutable source/target
+	// identities before committing. No new lookup may delay the durable receipt.
+	var ready []model.ReceiverBacklog
+	opted := false
+	if c != nil {
+		c.stateMu.Lock()
+		opted = c.receiverBacklogRequested
+		c.stateMu.Unlock()
+	}
+	if opted && len(target) == 3 && c != nil && c.metricsAgentID != "" && target[2] != "" && func() bool {
+		r, _ := ctx.Value(subAgentDeliveryKey{}).(*subagent.DeliveryRoute)
+		return r == nil || (r.To == nil && r.From == nil)
+	}() {
+		if b, ok := h.readyReceiverBacklog(target[0], target[1], target[2]); ok {
+			ready = append(ready, b)
+		}
+		h.refreshReceiverBacklogLater(target[0], target[1], target[2])
+	}
+	h.writeOutboundReceipt(ctx, c, env.ID, nonce, "queued", deliveryID, ready...)
 }
 
 // Only new clients explicitly request this safe, body-free capability response.
@@ -94,6 +119,12 @@ func (h *Hub) writeOutboundCapabilities(c *sessionClient, env model.Envelope) {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	metadata := map[string]any{"type": "outbound_capabilities", "version": 1, "nonce": nonce, "durable_agent_queue": h.Repo != nil, "system": true, "no_mirror": true}
+	if metaBool(env.Meta, "receiver_backlog_v1") {
+		c.stateMu.Lock()
+		c.receiverBacklogRequested = true
+		c.stateMu.Unlock()
+		metadata["receiver_backlog_v1"] = true
+	}
 	if _, ok := h.Repo.(outboundIntentRepository); ok && h.Identity != nil && c.metricsAgentID != "" {
 		// Protocol support is independent of a temporarily unavailable directory.
 		// Otherwise one failed identity read could masquerade as an old Hub and

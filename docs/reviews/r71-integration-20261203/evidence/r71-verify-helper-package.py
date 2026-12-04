@@ -1,0 +1,5 @@
+from pathlib import Path
+import types,hashlib,json
+root=Path('/tmp/wt-coder56-r71-integration-20261203');path=root/'tools/sessionhelper/package_release.py';m=types.ModuleType('r71_review_package');m.__file__=str(path);exec(compile(path.read_bytes(),str(path),'exec'),m.__dict__)
+a=Path('/tmp/r71-artifacts-3b8bd09f-20261203/helper-0.2.3.56.tar.gz');sha=hashlib.sha256(a.read_bytes()).hexdigest();manifest,files=m.verify(a,sha);assert manifest['version']=='0.2.3.56' and manifest['commit']=='3b8bd09f33403c02d8b4ca41b31465daddf8903f';assert all(not m.FORBIDDEN.search(n) for n in files)
+r={'artifact':a.name,'source':manifest['commit'],'tree':manifest['tree'],'version':manifest['version'],'sha256':sha,'bytes':a.stat().st_size,'manifest_files':len(manifest['files']),'verified_files':len(files),'whitelist_and_secret_inspection':'passed exact Git source package verifier; no keys/env/private state','upload':'NOT_DONE'};Path('/tmp/r71-integration-evidence-20261203/HELPER-PACKAGE.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r))

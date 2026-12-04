@@ -357,3 +357,33 @@
 | r701-integration | T-04 | 完成 | docs/reviews/r701-integration-20261202/REPORT.md @ 520d82d89fba9c938da789640f48ecc4efa554c5 ; docs/reviews/r701-integration-review-20261202/REVIEW.md @ dbf804211e3476db2af3f356bbc22c090716e78c ; docs/ops/prodops-r701-prod-20261203/RESULT-P2-FORMAL-PASS.md @ 2029719fdf7521cffe4d863baa99fad90b16a802 |
 | r701-integration | T-05 | 完成 | docs/reviews/r701-integration-20261202/REPORT.md @ 520d82d89fba9c938da789640f48ecc4efa554c5 ; docs/reviews/r701-integration-review-20261202/REVIEW.md @ dbf804211e3476db2af3f356bbc22c090716e78c ; docs/ops/prodops-r701-prod-20261203/RESULT-P2-FORMAL-PASS.md @ 2029719fdf7521cffe4d863baa99fad90b16a802 |
 | r701-integration | T-06 | 完成 | docs/reviews/r701-integration-20261202/REPORT.md @ 520d82d89fba9c938da789640f48ecc4efa554c5 ; docs/reviews/r701-integration-review-20261202/REVIEW.md @ dbf804211e3476db2af3f356bbc22c090716e78c ; docs/ops/prodops-r701-prod-20261203/RESULT-P2-FORMAL-PASS.md @ 2029719fdf7521cffe4d863baa99fad90b16a802 |
+
+## r71 结项新增变更逐任务坐标（2026-12-04）
+
+发布候选 `29657998e3a69abebd4da691dea9455948b5aa39`；上一结项 `1e94a7837bb75c6a86e7e8acbd201268aea80474` 之后只有下列四个新增变更有 tasks 变化。其余 24 个未归档变更逐文件 diff 为零，沿用上方已核坐标与原交接。
+
+| 变更 | 任务号 | 判定 | 证据坐标 / 交接 |
+|---|---|---|---|
+| `def-guide-staging` | T-01 | 甲 | docs/reviews/def-guide-staging-20261203/REPORT.md @ a6bf267964a9d4480fe8125b08dbad8ccba7ce8a; docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6 |
+| `def-guide-staging` | T-02 | 甲 | docs/reviews/def-guide-staging-20261203/REPORT.md @ a6bf267964a9d4480fe8125b08dbad8ccba7ce8a; docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6 |
+| `def-guide-staging` | T-03 | 甲 | docs/reviews/def-guide-staging-20261203/REPORT.md @ a6bf267964a9d4480fe8125b08dbad8ccba7ce8a; docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6 |
+| `def-guide-staging` | T-04 | 甲 | docs/reviews/def-guide-staging-20261203/REPORT.md @ a6bf267964a9d4480fe8125b08dbad8ccba7ce8a; docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6 |
+| `def-guide-staging` | T-05 | 甲 | docs/reviews/def-guide-staging-20261203/REPORT.md @ a6bf267964a9d4480fe8125b08dbad8ccba7ce8a; docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6 |
+| `delivery-backlog-p2a` | T-01 | 甲 | docs/reviews/delivery-backlog-p2a-20261203/REPORT.md @ 6c0c5369280df991a452e2a5c6b265cda118b8b1; docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6 |
+| `delivery-backlog-p2a` | T-02 | 甲 | docs/reviews/delivery-backlog-p2a-20261203/REPORT.md @ 6c0c5369280df991a452e2a5c6b265cda118b8b1; docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6 |
+| `delivery-backlog-p2a` | T-03 | 甲 | docs/reviews/delivery-backlog-p2a-20261203/REPORT.md @ 6c0c5369280df991a452e2a5c6b265cda118b8b1; docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6 |
+| `delivery-backlog-p2a` | T-04 | 甲 | docs/reviews/delivery-backlog-p2a-20261203/REPORT.md @ 6c0c5369280df991a452e2a5c6b265cda118b8b1; docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6 |
+| `delivery-backlog-p2a` | T-05 | 甲 | docs/reviews/delivery-backlog-p2a-20261203/REPORT.md @ 6c0c5369280df991a452e2a5c6b265cda118b8b1; docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6 |
+| `delivery-backlog-p2a` | T-06 | 甲 | docs/reviews/delivery-backlog-p2a-20261203/REPORT.md @ 6c0c5369280df991a452e2a5c6b265cda118b8b1; docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6 |
+| `delivery-backlog-p2a` | T-07 | 甲 | docs/reviews/delivery-backlog-p2a-20261203/REPORT.md @ 6c0c5369280df991a452e2a5c6b265cda118b8b1; docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6 |
+| `feishu-contact-role-copy` | T-01 | 甲 | docs/reviews/feishu-contact-role-20261202/REPORT.md @ 0eaf8460fb905b3fcdebccab9d909b3aac040f08; docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6 |
+| `feishu-contact-role-copy` | T-02 | 甲 | docs/reviews/feishu-contact-role-20261202/REPORT.md @ 0eaf8460fb905b3fcdebccab9d909b3aac040f08; docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6 |
+| `feishu-contact-role-copy` | T-03 | 甲 | docs/reviews/feishu-contact-role-20261202/REPORT.md @ 0eaf8460fb905b3fcdebccab9d909b3aac040f08; docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6 |
+| `feishu-contact-role-copy` | T-04 | 甲 | docs/reviews/feishu-contact-role-20261202/REPORT.md @ 0eaf8460fb905b3fcdebccab9d909b3aac040f08; docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6 |
+| `r71-integration` | T-01 | 甲 | docs/reviews/r71-integration-20261203/REPORT.md @ 29657998e3a69abebd4da691dea9455948b5aa39; docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6 |
+| `r71-integration` | T-02 | 甲 | docs/reviews/r71-integration-20261203/REPORT.md @ 29657998e3a69abebd4da691dea9455948b5aa39; docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6 |
+| `r71-integration` | T-03 | 甲 | docs/reviews/r71-integration-20261203/REPORT.md @ 29657998e3a69abebd4da691dea9455948b5aa39; docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6 |
+| `r71-integration` | T-04 | 甲 | docs/reviews/r71-integration-20261203/REPORT.md @ 29657998e3a69abebd4da691dea9455948b5aa39; docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6 |
+| `r71-integration` | T-05 | 甲 | docs/reviews/r71-integration-20261203/REPORT.md @ 29657998e3a69abebd4da691dea9455948b5aa39; docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6 |
+| `r71-integration` | T-06 | 甲 | docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6; docs/ops/prodops-r71-prod-20261204/STEP4-5-SWITCH-PASS.md @ f5a843fe295b0712b5ae33a55b5c0dfd7190bef8 |
+| `r71-integration` | T-07 | 甲 | docs/reviews/r71-integration-20261203/REPORT.md @ 29657998e3a69abebd4da691dea9455948b5aa39; docs/reviews/r71-integration-review-20261204/REPORT.md @ 61385d9c2140b4a26f99aaeaef938c544fb6ccc6 |

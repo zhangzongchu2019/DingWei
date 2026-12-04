@@ -1,0 +1,76 @@
+{
+  "counts": {
+    "github.com/zhangzongchu2019/dingwei/internal/m8": {
+      "pass": 1945,
+      "skip": 24,
+      "fail": 1
+    },
+    "github.com/zhangzongchu2019/dingwei/cmd/workpulse": {
+      "pass": 326,
+      "skip": 8
+    },
+    "github.com/zhangzongchu2019/dingwei/internal/store": {
+      "pass": 743,
+      "skip": 5
+    },
+    "github.com/zhangzongchu2019/dingwei/internal/identity": {
+      "pass": 249
+    },
+    "github.com/zhangzongchu2019/dingwei/internal/feishu": {
+      "pass": 33,
+      "skip": 1
+    },
+    "github.com/zhangzongchu2019/dingwei/internal/version": {
+      "pass": 7
+    }
+  },
+  "failures": [
+    {
+      "Time": "2026-12-03T15:36:45.809711101Z",
+      "Action": "fail",
+      "Package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "Test": "TestExternalSeatSenderReplyRoundTripPGAndHub",
+      "Elapsed": 8.34
+    }
+  ],
+  "skip_names": [
+    "github.com/zhangzongchu2019/dingwei/cmd/workpulse::TestR64AArchiveChild",
+    "github.com/zhangzongchu2019/dingwei/internal/m8::TestChangeEvidenceConsoleBrowser",
+    "github.com/zhangzongchu2019/dingwei/internal/m8::TestMuxProductHTTP1EightSeats",
+    "github.com/zhangzongchu2019/dingwei/internal/m8::TestConsolePlatformPayloadDump",
+    "github.com/zhangzongchu2019/dingwei/internal/m8::TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel",
+    "github.com/zhangzongchu2019/dingwei/internal/m8::TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude",
+    "github.com/zhangzongchu2019/dingwei/internal/m8::TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex",
+    "github.com/zhangzongchu2019/dingwei/internal/m8::TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit",
+    "github.com/zhangzongchu2019/dingwei/internal/m8::TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected",
+    "github.com/zhangzongchu2019/dingwei/internal/m8::TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm",
+    "github.com/zhangzongchu2019/dingwei/internal/m8::TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected",
+    "github.com/zhangzongchu2019/dingwei/internal/m8::TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm",
+    "github.com/zhangzongchu2019/dingwei/internal/m8::TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread",
+    "github.com/zhangzongchu2019/dingwei/internal/m8::TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist",
+    "github.com/zhangzongchu2019/dingwei/internal/m8::TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread",
+    "github.com/zhangzongchu2019/dingwei/internal/m8::TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist",
+    "github.com/zhangzongchu2019/dingwei/internal/m8::TestDeliveryACKActualCLICancelAtomicBoundary/claude",
+    "github.com/zhangzongchu2019/dingwei/internal/m8::TestDeliveryACKActualCLICancelAtomicBoundary/codex",
+    "github.com/zhangzongchu2019/dingwei/internal/m8::TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude",
+    "github.com/zhangzongchu2019/dingwei/internal/m8::TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex",
+    "github.com/zhangzongchu2019/dingwei/internal/m8::TestDeliveryACKActualCLILateWireTerminal",
+    "github.com/zhangzongchu2019/dingwei/internal/m8::TestFailureNoticeDriverTurnEndToEnd",
+    "github.com/zhangzongchu2019/dingwei/cmd/workpulse::TestDCRAdditiveMigrationOldBinaryAndForward",
+    "github.com/zhangzongchu2019/dingwei/internal/m8::TestHelper0232MixedVersionEndToEnd",
+    "github.com/zhangzongchu2019/dingwei/cmd/workpulse::TestNPSessionPG8To9AndR50BinaryCompatibility",
+    "github.com/zhangzongchu2019/dingwei/cmd/workpulse::TestR31OldBinarySchemaReadCompatibility",
+    "github.com/zhangzongchu2019/dingwei/cmd/workpulse::TestHLCFaultProcessMatrix",
+    "github.com/zhangzongchu2019/dingwei/cmd/workpulse::TestHLCBindFailure",
+    "github.com/zhangzongchu2019/dingwei/internal/m8::TestEnvelopeReadTimeoutEnvironmentChild",
+    "github.com/zhangzongchu2019/dingwei/cmd/workpulse::TestHLCLoadMatrix",
+    "github.com/zhangzongchu2019/dingwei/cmd/workpulse::TestHLCS007Full",
+    "github.com/zhangzongchu2019/dingwei/internal/store::TestConsoleTaskLegacyDODMigrationPendingProductionCount",
+    "github.com/zhangzongchu2019/dingwei/internal/store::TestConsoleTaskStartRequiresAcceptanceLinkPendingStartGateRuling",
+    "github.com/zhangzongchu2019/dingwei/internal/store::TestFeishuStickyOldHubMigrationRollbackCompatibility",
+    "github.com/zhangzongchu2019/dingwei/internal/store::TestR10OldR48HubUpgradeAndRollbackOnIsolatedCopy",
+    "github.com/zhangzongchu2019/dingwei/internal/store::TestR10RestartChildAuthority",
+    "github.com/zhangzongchu2019/dingwei/internal/m8::TestSessionHistoryTwentyAgentPublishP99",
+    "github.com/zhangzongchu2019/dingwei/internal/feishu::TestReceiverPinnedSDKProcess"
+  ]
+}

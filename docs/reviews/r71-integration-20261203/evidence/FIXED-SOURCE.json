@@ -1,0 +1,13 @@
+{
+  "SOURCE": "0d7efe247bb47b098f3de19d0e641ce34818b097",
+  "old_SOURCE": "1fe55d56d2a1a48b4369dee85965d78088f2753e",
+  "version_pin_fix": "f4d77397b6aa41290bd387734a8cc73642cbf16f",
+  "audit_commit": "0d7efe247bb47b098f3de19d0e641ce34818b097",
+  "resume_instructions": [
+    "6081adfdca1a4e1a97c1b2cefd3349bf",
+    "2e16846a49b24360abd3a25b45a79a25",
+    "032c537aada14049a24427fc8b5f418f"
+  ],
+  "old_gates_retained": "gates/source, first-source markers and original runner preserved",
+  "utc": "2026-12-03T15:31:53.584605+00:00"
+}

@@ -1,0 +1,13 @@
+diff --git a/tools/sessionhelper/sessionhelper/outbound_recovery.py b/tools/sessionhelper/sessionhelper/outbound_recovery.py
+index 4784e8f89..9736ca0a2 100644
+--- a/tools/sessionhelper/sessionhelper/outbound_recovery.py
++++ b/tools/sessionhelper/sessionhelper/outbound_recovery.py
+@@ -106,7 +106,7 @@ class OutboundRecovery:
+                 return result
+             from .outbound_receipt import checked_receiver_backlog, unknown_receiver_backlog
+             result['receiver_backlog']=unknown_receiver_backlog()
+-            remote = await self.broker.query_status(self.broker.connection,result.get('delivery_id'),timeout=.05)
++            remote = await self.broker.query_status(self.broker.connection,result.get('delivery_id'),timeout=1)
+             if remote.get('ok'):
+                 snapshot = checked_receiver_backlog(remote.get('receiver_backlog'))
+                 if snapshot is not None:

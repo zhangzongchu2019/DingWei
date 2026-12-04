@@ -1,0 +1,13 @@
+diff --git a/internal/m8/receiver_backlog.go b/internal/m8/receiver_backlog.go
+index 57b675ff5..e492f2be6 100644
+--- a/internal/m8/receiver_backlog.go
++++ b/internal/m8/receiver_backlog.go
+@@ -147,7 +147,7 @@ func (h *Hub) observeReceiverBacklog(ctx context.Context, c *sessionClient, raw
+ 			received = at
+ 		}
+ 	}
+-	received = received.Add(-time.Duration(*s.AgeMS) * time.Millisecond)
++	received = received.Add(0)
+ 	h.mu.Lock()
+ 	if h.sessionClients[c.keyID][c.sessionName] != c {
+ 		h.mu.Unlock()

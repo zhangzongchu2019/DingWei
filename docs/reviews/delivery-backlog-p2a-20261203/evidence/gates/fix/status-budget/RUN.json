@@ -1,0 +1,33 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_delivery_status.DeliveryStatusTest.test_optional_backlog_cannot_delay_durable_status_for_one_second"
+  ],
+  "phase": "fix",
+  "label": "status-budget",
+  "uid": 1001,
+  "start": "2026-12-03T07:52:04.655014+00:00",
+  "source": "f1aa7d73638ee081642882b9f05f0b55729d715d",
+  "dirty": true,
+  "input_diff_sha256": "01095dd90b1eeef59ab93e1b317c8e16b6e5fdc8398af62e027e2f4e6d15a5da",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.fqt94cch",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    3.13818359375,
+    4.357421875,
+    3.861328125
+  ],
+  "status_before": " M internal/m8/inbox_lag.go\n M internal/m8/receiver_backlog_test.go\n M openspec/changes/delivery-backlog-p2a/design.md\n M tools/sessionhelper/sessionhelper/outbound_recovery.py\n M tools/sessionhelper/tests/test_delivery_status.py\n",
+  "loadavg_end": [
+    3.13818359375,
+    4.357421875,
+    3.861328125
+  ],
+  "status_after": " M internal/m8/inbox_lag.go\n M internal/m8/receiver_backlog_test.go\n M openspec/changes/delivery-backlog-p2a/design.md\n M tools/sessionhelper/sessionhelper/outbound_recovery.py\n M tools/sessionhelper/tests/test_delivery_status.py\n",
+  "rc": 0,
+  "end": "2026-12-03T07:52:05.233781+00:00"
+}

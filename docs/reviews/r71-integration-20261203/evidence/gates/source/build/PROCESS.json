@@ -1,0 +1,10 @@
+{
+  "pid": 3660758,
+  "pgid": 3660758,
+  "command": [
+    "sh",
+    "build.sh",
+    "/tmp/r71-artifacts-20261203"
+  ],
+  "source": "1fe55d56d2a1a48b4369dee85965d78088f2753e"
+}

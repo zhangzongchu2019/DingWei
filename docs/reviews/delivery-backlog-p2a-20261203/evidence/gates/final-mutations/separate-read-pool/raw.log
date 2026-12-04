@@ -1,0 +1,4 @@
+# github.com/zhangzongchu2019/dingwei/internal/store [github.com/zhangzongchu2019/dingwei/internal/store.test]
+internal/store/delivery_backlog.go:23:2: access declared and not used
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store [build failed]
+FAIL

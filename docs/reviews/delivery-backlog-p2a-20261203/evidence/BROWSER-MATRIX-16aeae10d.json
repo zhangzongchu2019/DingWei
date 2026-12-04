@@ -1,0 +1,62 @@
+[
+  {
+    "engine": "chromium",
+    "mode": "green",
+    "rc": 0,
+    "expected_business_result": true
+  },
+  {
+    "engine": "chromium",
+    "mode": "baseline",
+    "rc": 2,
+    "expected_business_result": true
+  },
+  {
+    "engine": "chromium",
+    "mode": "stale",
+    "rc": 2,
+    "expected_business_result": true
+  },
+  {
+    "engine": "chromium",
+    "mode": "subject",
+    "rc": 2,
+    "expected_business_result": true
+  },
+  {
+    "engine": "chromium",
+    "mode": "no-store",
+    "rc": 2,
+    "expected_business_result": true
+  },
+  {
+    "engine": "webkit",
+    "mode": "green",
+    "rc": 0,
+    "expected_business_result": true
+  },
+  {
+    "engine": "webkit",
+    "mode": "baseline",
+    "rc": 2,
+    "expected_business_result": true
+  },
+  {
+    "engine": "webkit",
+    "mode": "stale",
+    "rc": 2,
+    "expected_business_result": true
+  },
+  {
+    "engine": "webkit",
+    "mode": "subject",
+    "rc": 2,
+    "expected_business_result": true
+  },
+  {
+    "engine": "webkit",
+    "mode": "no-store",
+    "rc": 2,
+    "expected_business_result": true
+  }
+]

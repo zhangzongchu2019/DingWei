@@ -1,0 +1,33 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_delivery_status.ReceiverBacklogTest.test_counts_are_exact_seat_unadmitted_and_read_only"
+  ],
+  "phase": "mutations",
+  "label": "helper-native-admission",
+  "uid": 1001,
+  "start": "2026-12-03T07:39:36.195532+00:00",
+  "source": "1b82522ae445f8a6ef705f29d7af9695444e42da",
+  "dirty": true,
+  "input_diff_sha256": "c3a15d72216e4b142b69c7ecd4c9876acbc1a29594d96debebb807b986b20e86",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.yikolfts",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    5.65380859375,
+    3.77734375,
+    2.81689453125
+  ],
+  "status_before": " M tools/sessionhelper/sessionhelper/inbox.py\n",
+  "loadavg_end": [
+    5.65380859375,
+    3.77734375,
+    2.81689453125
+  ],
+  "status_after": " M tools/sessionhelper/sessionhelper/inbox.py\n",
+  "rc": 1,
+  "end": "2026-12-03T07:39:36.913061+00:00"
+}

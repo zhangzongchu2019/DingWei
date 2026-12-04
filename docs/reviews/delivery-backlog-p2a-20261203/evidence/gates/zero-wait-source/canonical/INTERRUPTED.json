@@ -1,0 +1,1 @@
+{"reason": "Additional deterministic guard found shared one-connection business SQLite pool can be occupied by view reads; DBL_BACKLOG_SEPARATE_READ_POOL red while holding business Conn. Give backlog a separate mode=ro query_only connector; preserve existing zero-write flags. New SOURCE required; original tests unmodified."}

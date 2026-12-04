@@ -1,0 +1,23 @@
+{
+  "command": [
+    "sh",
+    "build.sh",
+    "/tmp/r71-artifacts-0d7efe24-20261203"
+  ],
+  "phase": "fixed",
+  "label": "build",
+  "uid": 1001,
+  "start": "2026-12-03T15:33:35.682585+00:00",
+  "source": "0d7efe247bb47b098f3de19d0e641ce34818b097",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-R71-INTEGRATION frozen release source gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/r71.l7icd6nj",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    14.2783203125,
+    8.34521484375,
+    7.35302734375
+  ],
+  "status_before": ""
+}

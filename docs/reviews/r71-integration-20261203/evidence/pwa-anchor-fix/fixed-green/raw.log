@@ -1,0 +1,6 @@
+=== RUN   TestConsolePWAMetadataDoesNotChangeLegacyPath
+--- PASS: TestConsolePWAMetadataDoesNotChangeLegacyPath (0.00s)
+=== RUN   TestConsolePWARealConsoleControlsStayInToolbar
+--- PASS: TestConsolePWARealConsoleControlsStayInToolbar (0.00s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/m8	0.013s

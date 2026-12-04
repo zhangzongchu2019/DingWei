@@ -1,0 +1,13 @@
+diff --git a/internal/store/delivery_backlog.go b/internal/store/delivery_backlog.go
+index a3f2f719e..583d29193 100644
+--- a/internal/store/delivery_backlog.go
++++ b/internal/store/delivery_backlog.go
+@@ -33,7 +33,7 @@ func (s *SQLite) ReadDeliveryBacklog(ctx context.Context, keyID, session, agentI
+ 	var legacy int64
+ 	// Normalize RFC3339Nano UTC keys to nine fractional digits so a whole
+ 	// second sorts before its fractional successors (raw text MIN would not).
+-	row, err := reader.QueryRow(ctx, access, `WITH pending AS (
++	row := s.db.QueryRowContext(ctx, `WITH pending AS (
+  SELECT d.*,CASE WHEN r.delivery_id IS NULL THEN 0
+   WHEN json_valid(r.route_json) THEN json_type(r.route_json,'$.to') IS NOT NULL ELSE 1 END AS child_scope
+  FROM session_delivery d LEFT JOIN session_delivery_sub_route r ON r.delivery_id=d.id

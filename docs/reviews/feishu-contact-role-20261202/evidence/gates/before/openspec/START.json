@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict"
+  ],
+  "phase": "before",
+  "label": "openspec",
+  "uid": 1001,
+  "start": "2026-12-03T03:50:00.200188+00:00",
+  "source": "b8f440c39ef91dd6362839ec9bcbf96afa8fca80",
+  "dirty": true,
+  "input_diff_sha256": "79e1336421aaefc259cf025a581a06c058d40181b9b771b28608ae1c3eba6d1f",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-FEISHU-CONTACT-ROLE A wording-only implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.jkrifz93",
+  "untracked_hashes": {
+    "openspec/changes/feishu-contact-role-copy/context.md": "a919b80b253feb201c557af2b5540349fe6da23da508745b5e8178924dbb36f5",
+    "openspec/changes/feishu-contact-role-copy/design.md": "4041d0435c8cff7f4efc344f23613ebf91edcbdb3f169cdba0f47de2ab11e43b",
+    "openspec/changes/feishu-contact-role-copy/proposal.md": "d8426c980e49ee18e77775a6a74678a13ec3f74da316cbac20ffcfb946d1b3a8",
+    "openspec/changes/feishu-contact-role-copy/specs/feishu-pm-access/spec.md": "52125a5ead2f8ea4cee85a4e38653388cd52c3f3a132e24f67d08c9d66a14fd2",
+    "openspec/changes/feishu-contact-role-copy/tasks.md": "0b197195cc5a17593a6b94f220ced58a5fe9d0888e911433049873964d462b74"
+  },
+  "loadavg_start": [
+    3.77587890625,
+    3.03564453125,
+    2.38427734375
+  ],
+  "status_before": " M internal/m8/console_feishu_contacts.go\n M internal/m8/feishu_contact_ttl_test.go\n M view-service/console-feishu-contacts-panel-regression.js\n M view-service/feishu-contact-regression.js\n?? openspec/changes/feishu-contact-role-copy/\n"
+}
