@@ -1572,6 +1572,9 @@ func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmi
 		if h.handleFeishuMediaChunkRequest(r.Context(), c, env) {
 			continue
 		}
+		if h.handleFeishuMediaFailed(r.Context(), c, env) {
+			continue
+		}
 		// Reserved attestation fields are never accepted from a session. The
 		// authenticated WS admission below derives the canonical agent channel.
 		if _, claimed := env.Meta["provenance"]; claimed {

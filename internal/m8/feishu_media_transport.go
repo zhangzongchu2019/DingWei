@@ -257,3 +257,56 @@ func (h *Hub) feishuMediaChunkResponse(ctx context.Context, c *sessionClient, en
 	}
 	return response
 }
+
+// handleFeishuMediaFailed consumes the helper's closed-set report that a
+// negotiated delivery could not carry the image into the model input (B3).
+// The durable binding and the live delivery target are re-authorized from the
+// authenticated connection; the sender then gets the standard failure notice.
+// The notice identity is derived from the binding, so repeats never duplicate.
+// No bytes, image_key, credentials or reusable URLs enter this path or logs.
+func (h *Hub) handleFeishuMediaFailed(ctx context.Context, c *sessionClient, env model.Envelope) bool {
+	if metaString(env.Meta, "type") != model.MetaTypeFeishuMediaFailed {
+		return false
+	}
+	if c == nil {
+		return true
+	}
+	switch metaString(env.Meta, "reason") {
+	case "fetch_failed", "expired", "unsupported", "integrity":
+	default:
+		return true
+	}
+	deliveryID := metaString(env.Meta, "delivery_id")
+	manifestSHA := metaString(env.Meta, "manifest_sha")
+	if deliveryID == "" || len(deliveryID) > 128 || !feishuMediaOpaqueID.MatchString(manifestSHA) {
+		return true
+	}
+	c.stateMu.Lock()
+	negotiated := c.feishuImageInputV1
+	c.stateMu.Unlock()
+	if !negotiated {
+		return true
+	}
+	bs := h.feishuMediaBindings()
+	if bs == nil {
+		return true
+	}
+	binding, err := bs.MediaBindingByDelivery(ctx, deliveryID)
+	if err != nil || binding == nil || binding.State != "dispatched" ||
+		binding.DeliveryID != deliveryID || binding.ManifestSHA != manifestSHA {
+		return true
+	}
+	if h.Repo != nil {
+		d, e := h.Repo.GetSessionDelivery(ctx, deliveryID)
+		if e != nil || d == nil || d.KeyID != c.keyID || d.SessionName != c.sessionName {
+			return true
+		}
+	}
+	if h.Identity != nil {
+		if agent, active := h.newPlatformAgentAt(ctx, c.keyID, c.sessionName); !active || agent.State != identity.AgentActive {
+			return true
+		}
+	}
+	h.feishuImageNotice(ctx, *binding, feishuImageFailedNotice)
+	return true
+}

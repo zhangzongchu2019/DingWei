@@ -1,0 +1,16 @@
+[driver-adapter] started, driver=codex
+[driver-adapter] deliver id=dw-dlv_ba42ae230f756eb29352d66d887a21b6 -> processing (awaiting turn/start response)
+[delivery] done id=dw-dlv_ba42ae230f756eb29352d66d887a21b6 source=protocol (turn status=completed
+reconcile={"queried_at":1796354110.725)
+[driver-adapter] started, driver=codex
+[driver-adapter] deliver id=dw-dlv_3d4d7a9a254c0cf3ba23cd5c96e6682b -> processing (awaiting turn/start response)
+[delivery] done id=dw-dlv_3d4d7a9a254c0cf3ba23cd5c96e6682b source=protocol (turn status=completed
+reconcile={"queried_at":1796354155.953)
+[driver-adapter] started, driver=codex
+[driver-adapter] deliver id=dw-dlv_97ab7b342c2bf6a9c8beee3a09f64614 -> processing (awaiting turn/start response)
+[delivery] done id=dw-dlv_97ab7b342c2bf6a9c8beee3a09f64614 source=protocol (turn status=completed
+reconcile={"queried_at":1796354216.526)
+[driver-adapter] started, driver=codex
+[driver-adapter] deliver id=dw-dlv_067ef3e5f183cfbafe45fa48103651a1 -> processing (awaiting turn/start response)
+[delivery] done id=dw-dlv_067ef3e5f183cfbafe45fa48103651a1 source=protocol (no terminal state yet)
+{"hits": 3, "n": 3, "negative_hit": true, "states": ["done", "done", "done", "done"]}

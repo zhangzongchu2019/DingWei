@@ -30,6 +30,7 @@ class QueuedCommand:
     bot_channel_id: str = ""
     state: QueueState = "queued"
     turn_id: str = ""
+    media: dict | None = None
 
 
 @dataclass(frozen=True)
@@ -80,6 +81,7 @@ class UnifiedCommandQueue:
                     "queue_full",
                 )
             source, display_name, open_id, bot_channel_id = source_fields(env, source)
+            media_desc = (env.get("meta") or {}).get("feishu_media")
             command = QueuedCommand(
                 delivery_id=delivery_id,
                 origin_delivery_id=origin_delivery_id(env),
@@ -91,6 +93,7 @@ class UnifiedCommandQueue:
                 text=text,
                 envelope=env,
                 enqueued_at=self._clock(),
+                media=dict(media_desc) if isinstance(media_desc, dict) else None,
             )
             self._next_seq += 1
             self._pending.append(command)

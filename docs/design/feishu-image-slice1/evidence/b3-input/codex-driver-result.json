@@ -1,0 +1,97 @@
+{
+  "driver": "codex",
+  "path": "DriverAdapter->CodexProtocolDriver->real app-server",
+  "bin": "/home/is3/.codex-qwen38maxkhovvob4/packages/app-server-daemon/releases/0.174.0-x86_64-unknown-linux-musl/bin/codex",
+  "runs": [
+    {
+      "idx": 0,
+      "marker": "6CC86A4D",
+      "with_image": true,
+      "delivery_id": "dw-dlv_ba42ae230f756eb29352d66d887a21b6",
+      "image_sha256": "bf940a6766ea63b9e02df52b1f1ae0289788f0ab7e7620734c0af76ad14966f1",
+      "image": "/home/is3/dw-imgslice1/docs/design/feishu-image-slice1/evidence/b3-input/img/marker-6CC86A4D.png",
+      "receipt_state": "done",
+      "receipt_detail": "turn status=completed\nreconcile={\"queried_at\":1796354110.7257943,\"evidence\":{\"thread_id\":\"01a23f0c-737c-72a0-8884-ac6f0b0753ce\",\"turn_id\":\"01a23f0c-7461-7670-8f07-52f6ff0a57ec\",\"client_id\":\"dw-dlv_ba4",
+      "agent_texts": [
+        "6CC86A",
+        "4D"
+      ],
+      "hit": true,
+      "turn_input_types": [
+        [
+          "text",
+          "localImage"
+        ]
+      ],
+      "media_failure_notices": [],
+      "lease_released": true
+    },
+    {
+      "idx": 1,
+      "marker": "F03452ED",
+      "with_image": true,
+      "delivery_id": "dw-dlv_3d4d7a9a254c0cf3ba23cd5c96e6682b",
+      "image_sha256": "348557457438caf974c6b146ab0ffee7d7cea2ea02bb1e457f41ce2211570061",
+      "image": "/home/is3/dw-imgslice1/docs/design/feishu-image-slice1/evidence/b3-input/img/marker-F03452ED.png",
+      "receipt_state": "done",
+      "receipt_detail": "turn status=completed\nreconcile={\"queried_at\":1796354155.9537969,\"evidence\":{\"thread_id\":\"01a23f0c-a595-7f22-b135-f192b2c9785c\",\"turn_id\":\"01a23f0c-a6b8-7b43-a393-e84be8c0132a\",\"client_id\":\"dw-dlv_3d4",
+      "agent_texts": [
+        "F03",
+        "452ED"
+      ],
+      "hit": true,
+      "turn_input_types": [
+        [
+          "text",
+          "localImage"
+        ]
+      ],
+      "media_failure_notices": [],
+      "lease_released": true
+    },
+    {
+      "idx": 2,
+      "marker": "D846708E",
+      "with_image": true,
+      "delivery_id": "dw-dlv_97ab7b342c2bf6a9c8beee3a09f64614",
+      "image_sha256": "c65287612877a55083846011bca6a37e5b2b8eea2332c1db22e6989f6ef3eac8",
+      "image": "/home/is3/dw-imgslice1/docs/design/feishu-image-slice1/evidence/b3-input/img/marker-D846708E.png",
+      "receipt_state": "done",
+      "receipt_detail": "turn status=completed\nreconcile={\"queried_at\":1796354216.526137,\"evidence\":{\"thread_id\":\"01a23f0d-5456-7831-8409-ffb90ab1a1fa\",\"turn_id\":\"01a23f0d-683b-7f52-87d1-cb022e4a7396\",\"client_id\":\"dw-dlv_97ab",
+      "agent_texts": [
+        "D8467",
+        "08E"
+      ],
+      "hit": true,
+      "turn_input_types": [
+        [
+          "text",
+          "localImage"
+        ]
+      ],
+      "media_failure_notices": [],
+      "lease_released": true
+    },
+    {
+      "idx": 3,
+      "marker": "B1CB437D",
+      "with_image": false,
+      "delivery_id": "dw-dlv_067ef3e5f183cfbafe45fa48103651a1",
+      "receipt_state": "done",
+      "receipt_detail": "turn status=completed\nreconcile={\"queried_at\":1796354231.6388884,\"evidence\":{\"thread_id\":\"01a23f0e-3372-7b22-a61b-4a47408633c9\",\"turn_id\":\"01a23f0e-3467-7950-8813-aaf7f24b94f7\",\"client_id\":\"dw-dlv_067",
+      "agent_texts": [
+        "NOIMAGE"
+      ],
+      "hit": true,
+      "turn_input_types": [
+        [
+          "text"
+        ]
+      ],
+      "media_failure_notices": []
+    }
+  ],
+  "hits": 3,
+  "n": 3,
+  "negative_hit": true
+}

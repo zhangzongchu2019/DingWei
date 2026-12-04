@@ -1,0 +1,90 @@
+=== K6a MUTATED rc=1 (expect nonzero) ===
+[driver-adapter] started, driver=codex
+[driver-adapter] deliver id=dw-dlv_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee -> processing (turn=turn_fake status=inProgress)
+test_local_image_input_ordered_after_text (tests.test_feishu_media_input.CodexTypedInputTest.test_local_image_input_ordered_after_text) ... FAIL
+test_full_chain_local_image_delivered (tests.test_feishu_media_input.FullChainFakeCodexTest.test_full_chain_local_image_delivered) ... FAIL
+
+======================================================================
+FAIL: test_local_image_input_ordered_after_text (tests.test_feishu_media_input.CodexTypedInputTest.test_local_image_input_ordered_after_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/is3/dw-imgslice1/tools/sessionhelper/tests/test_feishu_media_input.py", line 190, in test_local_image_input_ordered_after_text
+    self.assertEqual(len(items), 2)
+AssertionError: 1 != 2
+
+======================================================================
+FAIL: test_full_chain_local_image_delivered (tests.test_feishu_media_input.FullChainFakeCodexTest.test_full_chain_local_image_delivered)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/is3/dw-imgslice1/tools/sessionhelper/tests/test_feishu_media_input.py", line 619, in test_full_chain_local_image_delivered
+    self.assertEqual(len(items), 2)
+AssertionError: 1 != 2
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.281s
+
+FAILED (failures=2)
+
+=== K6a RESTORED rc=0 (expect 0) ===
+[driver-adapter] started, driver=codex
+[driver-adapter] deliver id=dw-dlv_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee -> processing (awaiting turn/start response)
+[delivery][ALERT][TIMEOUT] id=dw-dlv_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee terminal_timeout; admission/terminal not assumed; no automatic replay
+test_local_image_input_ordered_after_text (tests.test_feishu_media_input.CodexTypedInputTest.test_local_image_input_ordered_after_text) ... ok
+test_full_chain_local_image_delivered (tests.test_feishu_media_input.FullChainFakeCodexTest.test_full_chain_local_image_delivered) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 7.349s
+
+OK
+
+=== K6a business criterion: input items must contain the localImage entry after the text ===
+=== K6b MUTATED rc=1 (expect nonzero) ===
+test_image_block_ordered_after_text (tests.test_feishu_media_input.ClaudeTypedInputTest.test_image_block_ordered_after_text) ... FAIL
+
+======================================================================
+FAIL: test_image_block_ordered_after_text (tests.test_feishu_media_input.ClaudeTypedInputTest.test_image_block_ordered_after_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/is3/dw-imgslice1/tools/sessionhelper/tests/test_feishu_media_input.py", line 291, in test_image_block_ordered_after_text
+    self.assertEqual(len(content), 2)
+AssertionError: 1 != 2
+
+----------------------------------------------------------------------
+Ran 1 test in 0.104s
+
+FAILED (failures=1)
+
+=== K6b RESTORED rc=0 (expect 0) ===
+test_image_block_ordered_after_text (tests.test_feishu_media_input.ClaudeTypedInputTest.test_image_block_ordered_after_text) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.100s
+
+OK
+
+=== K6b business criterion: frame content must contain the base64 image block after the text ===
+=== K7 MUTATED rc=1 (expect nonzero) ===
+test_unknown_redelivery_never_second_turn (tests.test_feishu_media_input.CodexTypedInputTest.test_unknown_redelivery_never_second_turn) ... FAIL
+
+======================================================================
+FAIL: test_unknown_redelivery_never_second_turn (tests.test_feishu_media_input.CodexTypedInputTest.test_unknown_redelivery_never_second_turn)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/is3/dw-imgslice1/tools/sessionhelper/tests/test_feishu_media_input.py", line 229, in test_unknown_redelivery_never_second_turn
+    self.assertIn(receipt.state, ("failed", "unknown"))
+AssertionError: 'processing' not found in ('failed', 'unknown')
+
+----------------------------------------------------------------------
+Ran 1 test in 0.233s
+
+FAILED (failures=1)
+
+=== K7 RESTORED rc=0 (expect 0) ===
+test_unknown_redelivery_never_second_turn (tests.test_feishu_media_input.CodexTypedInputTest.test_unknown_redelivery_never_second_turn) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.181s
+
+OK
+
+=== K7 business criterion: unknown dispatch-pending redelivery must never start a second turn ===

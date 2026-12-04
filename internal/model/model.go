@@ -903,6 +903,8 @@ const (
 	MetaTypeFeishuMediaChunkRequest = "feishu_media_chunk_request"
 	// MetaTypeFeishuMediaChunkResponse 是 Hub 向 helper 返回私有图片分片(feishu_media_transport.go)。
 	MetaTypeFeishuMediaChunkResponse = "feishu_media_chunk_response"
+	// MetaTypeFeishuMediaFailed 是 helper 报告已协商投递的图片未能进入模型输入(feishu_media_transport.go)。
+	MetaTypeFeishuMediaFailed = "feishu_media_failed"
 )
 
 // hub-meta-types:end

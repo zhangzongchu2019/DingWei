@@ -181,3 +181,98 @@ func TestFeishuMediaChunkCapabilityRequired(t *testing.T) {
 func assetSHAHex(b []byte) string {
 	return inboundimage.AssetSHA(b)
 }
+
+func failedReport(deliveryID, manifestSHA, reason string) model.Envelope {
+	return model.Envelope{From: "opus50ts#u_zzc", Meta: map[string]any{
+		"type": model.MetaTypeFeishuMediaFailed, "delivery_id": deliveryID,
+		"manifest_sha": manifestSHA, "reason": reason, "no_mirror": true, "system": true,
+	}}
+}
+
+func (tr *transportRig) failedNotices() []imgNotice {
+	var got []imgNotice
+	for _, n := range tr.rig.notices {
+		if n.text == feishuImageFailedNotice {
+			got = append(got, n)
+		}
+	}
+	return got
+}
+
+// B3 business assertion: an honest helper failure report on a dispatched
+// binding reaches the sender as the standard notice; the notice identity is
+// binding-derived so a repeat report can never duplicate the platform notice.
+func TestFeishuMediaFailedNoticeDeterministic(t *testing.T) {
+	tr := newTransportRig(t)
+	hub := tr.rig.e.hub
+	ctx := context.Background()
+	if !hub.handleFeishuMediaFailed(ctx, tr.client, failedReport(tr.deliveryID, tr.binding.ManifestSHA, "fetch_failed")) {
+		t.Fatal("MEDIA_FAILED_NOT_CONSUMED")
+	}
+	got := tr.failedNotices()
+	if len(got) != 1 {
+		t.Fatalf("MEDIA_FAILED_NOTICE_COUNT got=%d want=1", len(got))
+	}
+	if got[0].subject != "ou_alice" || got[0].issuer != "devplatform" {
+		t.Fatalf("MEDIA_FAILED_NOTICE_TARGET issuer=%s subject=%s", got[0].issuer, got[0].subject)
+	}
+	hub.handleFeishuMediaFailed(ctx, tr.client, failedReport(tr.deliveryID, tr.binding.ManifestSHA, "fetch_failed"))
+	again := tr.failedNotices()
+	if len(again) != 2 || again[0].id != again[1].id {
+		t.Fatalf("MEDIA_FAILED_NOTICE_ID_NOT_DETERMINISTIC n=%d", len(again))
+	}
+}
+
+// B3 business assertion: a report whose live delivery target is a different
+// seat must not notify (connection-derived reauthorization, same as chunks).
+func TestFeishuMediaFailedForeignTargetRefused(t *testing.T) {
+	tr := newTransportRig(t)
+	foreignDelivery := deliveryIDPrefix + "00ff00ff00ff00ff00ff00ff00ff00ff"
+	b := identity.MediaBinding{
+		ID: identity.ContactRandom(), BotChannelID: "devplatform", MessageID: "om_msg2",
+		ImageKey: "img_key2", Tenant: "tenant1", SenderOpenID: "ou_alice", AppID: "cli_app",
+		ContentSHA: tr.binding.ContentSHA, Expires: tr.rig.now.Add(7 * 24 * time.Hour),
+	}
+	if _, err := tr.rig.s.AcceptMediaBinding(context.Background(), b, tr.rig.now); err != nil {
+		t.Fatal(err)
+	}
+	asset := identity.MediaAsset{
+		ManifestSHA: tr.binding.ManifestSHA, AssetSHA: tr.binding.AssetSHA, FileID: tr.binding.FileID,
+		Media: tr.binding.Media, Width: tr.binding.Width, Height: tr.binding.Height, Size: tr.binding.Size,
+		ManifestJSON: tr.binding.ManifestJSON,
+	}
+	if err := tr.rig.s.CompleteMediaBinding(context.Background(), b.ID, asset, tr.rig.now); err != nil {
+		t.Fatal(err)
+	}
+	if err := tr.rig.s.MarkMediaDispatched(context.Background(), b.ID, foreignDelivery, tr.rig.now); err != nil {
+		t.Fatal(err)
+	}
+	if err := tr.rig.repo.EnqueueSessionDelivery(context.Background(), model.SessionDelivery{
+		ID: foreignDelivery, KeyID: AgentKeyID("zzc"), SessionName: "anotherseat", State: "queued", SourceMessageID: "om_msg2",
+	}); err != nil {
+		t.Fatal(err)
+	}
+	tr.rig.e.hub.handleFeishuMediaFailed(context.Background(), tr.client,
+		failedReport(foreignDelivery, tr.binding.ManifestSHA, "fetch_failed"))
+	if got := tr.failedNotices(); len(got) != 0 {
+		t.Fatalf("MEDIA_FAILED_FOREIGN_TARGET_NOTIFIED n=%d", len(got))
+	}
+}
+
+// B3 business assertion: unknown delivery, wrong manifest, out-of-set reason
+// and a non-negotiated connection are all dropped without a sender notice.
+func TestFeishuMediaFailedInvalidReportsDropped(t *testing.T) {
+	tr := newTransportRig(t)
+	hub := tr.rig.e.hub
+	ctx := context.Background()
+	hub.handleFeishuMediaFailed(ctx, tr.client, failedReport(deliveryIDPrefix+"00000000000000000000000000000000", tr.binding.ManifestSHA, "fetch_failed"))
+	hub.handleFeishuMediaFailed(ctx, tr.client, failedReport(tr.deliveryID, "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "fetch_failed"))
+	hub.handleFeishuMediaFailed(ctx, tr.client, failedReport(tr.deliveryID, tr.binding.ManifestSHA, "whatever"))
+	tr.client.stateMu.Lock()
+	tr.client.feishuImageInputV1 = false
+	tr.client.stateMu.Unlock()
+	hub.handleFeishuMediaFailed(ctx, tr.client, failedReport(tr.deliveryID, tr.binding.ManifestSHA, "expired"))
+	if got := tr.failedNotices(); len(got) != 0 {
+		t.Fatalf("MEDIA_FAILED_INVALID_REPORT_NOTIFIED n=%d", len(got))
+	}
+}

@@ -1173,11 +1173,46 @@ class CodexProtocolDriver(Driver):
             self._recovery_rotation_blocked = False
         self._recovery_thread_id = ""
 
-    def deliver(self, envelope_id: str, body: str) -> DeliveryReceipt:
+    @property
+    def feishu_image_input_ok(self) -> bool:
+        # Both supported endpoints (managed daemon / private endpoint) are
+        # local Unix-socket app-servers sharing the helper file namespace.
+        return self._endpoint_mode in ('legacy', 'private')
+
+    def _local_image_inputs(self, media):
+        """localImage paths come only from the helper private cache (B3)."""
+        from .feishu_media import sha256_hex, MAX_IMAGE_BYTES
+        inputs = []
+        for item in media:
+            path = str(item.get("path") or "")
+            root = str(item.get("cache_root") or "")
+            if not path or not root:
+                return None, "media_path_invalid"
+            real = os.path.realpath(path)
+            root_real = os.path.realpath(root)
+            if not real.startswith(root_real + os.sep) or not os.path.isfile(real):
+                return None, "media_path_invalid"
+            try:
+                with open(real, "rb") as handle:
+                    data = handle.read(MAX_IMAGE_BYTES + 1)
+            except OSError:
+                return None, "media_path_invalid"
+            if len(data) > MAX_IMAGE_BYTES or sha256_hex(data) != str(item.get("sha256") or ""):
+                return None, "media_integrity_mismatch"
+            inputs.append({"type": "localImage", "path": real})
+        return inputs, ""
+
+    def deliver(self, envelope_id: str, body: str, *, media=None) -> DeliveryReceipt:
         with self._delivery_lock:
             self._sync_thread_alias()
-            body_hash = hashlib.sha256(body.encode("utf-8")).hexdigest()
+            from .feishu_media import logical_body_hash
+            body_hash = logical_body_hash(body, media)
             existing = self._store.get(self._thread_id, envelope_id) or self._store.get_by_envelope(envelope_id)
+            if existing is not None and existing.body_hash and existing.body_hash != body_hash:
+                return DeliveryReceipt(
+                    id=envelope_id, state="failed", source="protocol",
+                    detail="media_swap_rejected: logical digest mismatch for same delivery",
+                )
             if existing is not None and (existing.state != "failed" or existing.turn_id
                     or existing.detail.startswith(("session_unavailable:", "bound_thread_unavailable:"))):
                 # Historical receipt lookup must not rebind the active session.
@@ -1293,6 +1328,12 @@ class CodexProtocolDriver(Driver):
                 if callable(getattr(self,'context_provider',None)):
                     context=self.context_provider(instructions=False)
                     if context:params['input'].insert(0,{'type':'text','text':context})
+                if media:
+                    image_inputs, media_error = self._local_image_inputs(media)
+                    if media_error:
+                        self._store.upsert(self._thread_id, envelope_id, "", body_hash, "failed", media_error)
+                        return DeliveryReceipt(id=envelope_id, state="failed", source="protocol", detail=media_error)
+                    params["input"].extend(image_inputs)
                 # Close the crash/EOF window before dispatch: uncertainty is
                 # durable and cannot turn into a second submission after restart.
                 self._store.upsert(self._thread_id, envelope_id, "", body_hash, "unknown", "model_admission_unknown: dispatch pending")

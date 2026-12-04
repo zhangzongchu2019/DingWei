@@ -16,6 +16,7 @@ import json
 import os
 import re
 import struct
+import threading
 import time
 from pathlib import Path
 
@@ -26,6 +27,48 @@ TERMINAL_TTL = 24 * 3600
 ABSOLUTE_TTL = 7 * 24 * 3600
 CACHE_DIRNAME = "feishu-media-private"
 _OPAQUE = re.compile(r"^[0-9a-f]{64}$")
+
+LEASE_TTL = 1800.0
+NEAR_EXPIRY_GUARD = 300.0
+
+MEDIA_FAILURE_REASONS = ("fetch_failed", "expired", "unsupported", "integrity")
+MEDIA_FAILURE_PLACEHOLDERS = {
+    "fetch_failed": "[飞书图片1未提供：图片取流失败，请发送方重发]",
+    "expired": "[飞书图片1未提供：图片资源已过期，请发送方重发]",
+    "unsupported": "[飞书图片1未提供：该席位驱动不支持图片输入，请发送方改用文字说明]",
+    "integrity": "[飞书图片1未提供：图片校验失败，请发送方重发]",
+}
+_SUCCESS_PLACEHOLDER = re.compile(r"\[飞书图片1，(?:PNG|JPEG)，\d+×\d+，随本条输入提供\]")
+
+
+def logical_body_hash(body: str, media) -> str:
+    """Versioned logical digest: text + ordered image byte SHA + manifest.
+
+    Pure-text deliveries keep the historical sha256(body) byte-for-byte; a
+    media delivery hashes a canonical v2 structure so the same delivery ID
+    with different images is a different logical message (swap refused).
+    """
+    if not media:
+        return hashlib.sha256(body.encode("utf-8")).hexdigest()
+    parts = [{"sha256": str(m.get("sha256") or ""),
+              "media_type": str(m.get("media_type") or ""),
+              "manifest_sha": str(m.get("manifest_sha") or "")} for m in media]
+    payload = {"v": 2, "text_sha": hashlib.sha256(body.encode("utf-8")).hexdigest(), "parts": parts}
+    canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def failure_placeholder(body: str, reason: str) -> str:
+    """Replace the success claim with a closed-set failure placeholder.
+
+    The model-facing text must never claim an image was provided when the
+    typed input does not carry it. Only allowed metadata appears; no
+    image_key, credentials, reusable URLs or foreign cache paths.
+    """
+    text = MEDIA_FAILURE_PLACEHOLDERS.get(reason, MEDIA_FAILURE_PLACEHOLDERS["fetch_failed"])
+    if _SUCCESS_PLACEHOLDER.search(body or ""):
+        return _SUCCESS_PLACEHOLDER.sub(text, body)
+    return text
 
 
 def sha256_hex(data: bytes) -> str:
@@ -85,6 +128,62 @@ def verify_image(data: bytes, media_type: str, width: int, height: int):
 class FeishuMediaCache:
     def __init__(self, state_dir: str):
         self.root = Path(os.path.expanduser(state_dir or "~/.dingwei")) / CACHE_DIRNAME
+        self._leases: dict[str, float] = {}
+        self._lease_lock = threading.Lock()
+
+    def acquire_lease(self, asset_id: str, now: float, ttl: float = LEASE_TTL) -> bool:
+        with self._lease_lock:
+            if not self.asset_path(asset_id).exists():
+                return False
+            self._leases[asset_id] = now + max(0.0, float(ttl))
+            return True
+
+    def release_lease(self, asset_id: str) -> None:
+        with self._lease_lock:
+            self._leases.pop(asset_id, None)
+
+    def lease_active(self, asset_id: str, now: float) -> bool:
+        with self._lease_lock:
+            expiry = self._leases.get(asset_id)
+            return expiry is not None and expiry > now
+
+    def remaining_lifetime(self, asset_id: str, now: float):
+        mp = self._meta_path(asset_id)
+        if not mp.exists():
+            return None
+        try:
+            rec = json.loads(mp.read_text())
+        except Exception:
+            return None
+        created = float(rec.get("created_at", 0))
+        remaining = ABSOLUTE_TTL - (now - created)
+        terminal = rec.get("terminal_at")
+        if terminal is not None:
+            remaining = min(remaining, TERMINAL_TTL - (now - float(terminal)))
+        return remaining
+
+    def resolve(self, asset_id: str):
+        """Local dispatch resolution: path comes only from this private cache."""
+        if not _OPAQUE.match(asset_id or ""):
+            return None
+        path = self.asset_path(asset_id)
+        mp = self._meta_path(asset_id)
+        if not path.exists() or not mp.exists():
+            return None
+        try:
+            rec = json.loads(mp.read_text())
+        except Exception:
+            return None
+        return {
+            "asset_id": asset_id,
+            "path": str(path),
+            "cache_root": str(self.root),
+            "media_type": str(rec.get("media_type") or ""),
+            "sha256": str(rec.get("asset_sha") or ""),
+            "manifest_sha": str(rec.get("manifest_sha") or ""),
+            "width": int(rec.get("width") or 0),
+            "height": int(rec.get("height") or 0),
+        }
 
     def ensure(self):
         self.root.mkdir(parents=True, exist_ok=True)
@@ -167,6 +266,8 @@ class FeishuMediaCache:
                 terminal is not None and now - float(terminal) > TERMINAL_TTL)
             if expired:
                 asset_id = mp.stem
+                if self.lease_active(asset_id, now):
+                    continue
                 self.asset_path(asset_id).unlink(missing_ok=True)
                 mp.unlink(missing_ok=True)
                 removed += 1

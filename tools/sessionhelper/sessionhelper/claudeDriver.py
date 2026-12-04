@@ -16,6 +16,7 @@ claude 的结构性短板(如实填,不粉饰):
 """
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import logging
@@ -141,6 +142,7 @@ def claude_command(command=None):
 DEFAULT_STORE = "/home/ai-dev/transport-v2/.claude-driver-delivery.sqlite3"
 EVENT_DRAIN_TIMEOUT = 5.0        # 协议 done 后等终结事件排空的上限（契约 v3）
 TURN_ACCEPT_TIMEOUT = 30.0       # 投递后等 isReplay ACK 的上限
+CLAUDE_FRAME_BUDGET = 8 * 1024 * 1024
 # T-094: 一级按可归属增量事件后的空闲时长判卡死，二级限制回合总时长。
 STALL_TIMEOUT = 90.0             # 最后一次可归属增量事件后迟迟不 done ⇒ [delivery][STALLED]
 ABSOLUTE_TURN_TIMEOUT = 900.0    # 即使持续产出，单回合也不得无限运行
@@ -379,6 +381,44 @@ class ClaudeProtocolDriver(Driver):
 
     # ---------------------------------------------------------------- 投递
 
+    feishu_image_input_ok = True
+
+    def _image_blocks(self, body: str, media):
+        """Ordered base64 image blocks from the helper private cache only (B3).
+
+        Bytes are re-read and re-hashed at submit time under the adapter read
+        lease; the combined frame is budget-checked before any turn state is
+        created, never split across turns to bypass the limit.
+        """
+        from .feishu_media import sha256_hex, MAX_IMAGE_BYTES
+        blocks = []
+        for item in media:
+            path = str(item.get("path") or "")
+            root = str(item.get("cache_root") or "")
+            if not path or not root:
+                return None, "media_path_invalid"
+            real = os.path.realpath(path)
+            root_real = os.path.realpath(root)
+            if not real.startswith(root_real + os.sep) or not os.path.isfile(real):
+                return None, "media_path_invalid"
+            try:
+                with open(real, "rb") as handle:
+                    data = handle.read(MAX_IMAGE_BYTES + 1)
+            except OSError:
+                return None, "media_path_invalid"
+            if len(data) > MAX_IMAGE_BYTES or sha256_hex(data) != str(item.get("sha256") or ""):
+                return None, "media_integrity_mismatch"
+            media_type = str(item.get("media_type") or "")
+            if media_type not in ("image/png", "image/jpeg"):
+                return None, "media_format_invalid"
+            blocks.append({"type": "image", "source": {
+                "type": "base64", "media_type": media_type,
+                "data": base64.b64encode(data).decode("ascii")}})
+        content = [{"type": "text", "text": body}] + blocks
+        if len(json.dumps(content, ensure_ascii=False).encode("utf-8")) > CLAUDE_FRAME_BUDGET:
+            return None, "frame_budget_exceeded"
+        return blocks, ""
+
     def deliver_control(self, envelope_id: str, body: str) -> DeliveryReceipt:
         from .helper_control import command_name
         if not command_name(body):
@@ -393,14 +433,20 @@ class ClaudeProtocolDriver(Driver):
             return {"since_epoch": self._usage_started_at, "result_frames": self._usage_results,
                     "tokens": dict(self._usage_totals), "scope": "current helper pipe-driver instance ordinary and control native result frames, including error terminals; missing usage is not inferred; not account quota"}
 
-    def deliver(self, envelope_id: str, body: str, *, _control=False) -> DeliveryReceipt:
+    def deliver(self, envelope_id: str, body: str, *, media=None, _control=False) -> DeliveryReceipt:
         if not self.health():
             self.start()
 
-        body_hash = hashlib.sha256(body.encode("utf-8")).hexdigest()
+        from .feishu_media import logical_body_hash
+        body_hash = logical_body_hash(body, media)
 
         # 幂等：已投过且非 failed ⇒ 直接返回已知状态（跨 helper 重启也成立）
         existing = self._store.get(envelope_id)
+        if existing is not None and existing.body_hash and existing.body_hash != body_hash:
+            return DeliveryReceipt(
+                id=envelope_id, state="failed", source="pipe",
+                detail="media_swap_rejected: logical digest mismatch for same delivery",
+            )
         if existing is not None and existing.state != "failed":
             return DeliveryReceipt(
                 id=envelope_id, state=self._coerce_state(existing.state), source="pipe",
@@ -428,6 +474,13 @@ class ClaudeProtocolDriver(Driver):
             rules_check=getattr(self,"before_business_input",None)
             if callable(rules_check):rules_check()
 
+            image_blocks = []
+            if media:
+                image_blocks, media_error = self._image_blocks(body, media)
+                if media_error:
+                    self._store.upsert(envelope_id, "", body_hash, "failed", media_error)
+                    return DeliveryReceipt(id=envelope_id, state="failed", source="pipe", detail=media_error)
+
             turn_id = uuid.uuid4().hex
             ts = _TurnState(
                 envelope_id=envelope_id, turn_id=turn_id,
@@ -441,7 +494,7 @@ class ClaudeProtocolDriver(Driver):
 
             frame = {
                 "type": "user",
-                "message": {"role": "user", "content": [{"type": "text", "text": body}]},
+                "message": {"role": "user", "content": [{"type": "text", "text": body}] + image_blocks},
             }
             try:
                 with self._write_lock:

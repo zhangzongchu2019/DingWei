@@ -51,6 +51,9 @@ class DriverAdapter:
         self._turn_progress: dict[tuple[str, str], float] = {}
         self._admission_callbacks: dict[str, tuple[object | None, object | None]] = {}
         self._injected_callbacks = {}
+        self.feishu_media_cache = None
+        self.feishu_media_resolver = None
+        self.on_media_failure = None
         self._delivery_lifecycle = None
         self._timed_out_turns: set[tuple[str, str]] = set()
         # R-V2-0105 件二：事件桥已处理（已入 _event_q，或有意不发）的事件对象，按 id 记、值为对象本身。
@@ -416,7 +419,7 @@ class DriverAdapter:
 
     def _deliver_command(self, command: QueuedCommand) -> None:
         from .helper_control import command_name
-        if command_name(command.text):
+        if command_name(command.text) and not command.media:
             return self._deliver_control_command(command)
         if (command.envelope.get('meta') or {}).get('kind')!='task_blocker_ready':
             return self._deliver_regular_command(command)
@@ -560,6 +563,7 @@ class DriverAdapter:
                 return
             self._transport_recovery = None
         observe(getattr(self, "delivery_progress", None), command.delivery_id, "dispatching")
+        self._prepare_media(command)
         ledger = getattr(self, "delivery_lifecycle", None)
         try:
             if ledger is not None and ledger.lifecycle(command.delivery_id) is not None:
@@ -587,6 +591,7 @@ class DriverAdapter:
                         if not known:
                             ledger.record_admission_unknown(command.delivery_id)
                             self._fail_admission(command.delivery_id)
+                        self._release_media_lease(command)
                         self._commands.finish(command.delivery_id, 'failed')
                         return
             else:
@@ -607,6 +612,54 @@ class DriverAdapter:
             self._fail_admission(command.delivery_id)
             self._commands.finish(command.delivery_id, "failed")
             observe(getattr(self, "delivery_progress", None), command.delivery_id, "unknown")
+
+    def _prepare_media(self, command: QueuedCommand) -> None:
+        """Resolve typed media at the dispatch point (B3).
+
+        The path comes only from the helper's own private cache via the
+        resolver; a lease covers the native model read. When the image cannot
+        be provided, the model-facing text is rewritten to a closed-set
+        failure placeholder so it never claims an unprovided image, and the
+        Hub is told so the sender gets the standard notice.
+        """
+        command._resolved_media = None
+        command.media_failed_reason = ""
+        if not command.media:
+            return
+        from . import feishu_media
+        media, reason = None, "fetch_failed"
+        resolver = self.feishu_media_resolver
+        if callable(resolver):
+            try:
+                media, reason = resolver(command, self.driver)
+            except Exception:
+                media, reason = None, "fetch_failed"
+        cache = self.feishu_media_cache
+        if media is not None and cache is not None:
+            if not cache.acquire_lease(str(media.get("asset_id") or ""), time.time()):
+                media, reason = None, "expired"
+        if media is None:
+            reason = reason if reason in feishu_media.MEDIA_FAILURE_REASONS else "fetch_failed"
+            command.text = feishu_media.failure_placeholder(command.text, reason)
+            command.media_failed_reason = reason
+            callback = self.on_media_failure
+            if callable(callback):
+                try:
+                    callback(command.delivery_id, command.media, reason)
+                except Exception:
+                    pass
+            return
+        command._resolved_media = [media]
+
+    def _release_media_lease(self, command: QueuedCommand) -> None:
+        cache = self.feishu_media_cache
+        media = getattr(command, '_resolved_media', None)
+        if cache is not None and media:
+            for item in media:
+                try:
+                    cache.release_lease(str(item.get("asset_id") or ""))
+                except Exception:
+                    pass
 
     def _dispatch_clock(self, command):
         if not hasattr(command, '_dispatch_started'):
@@ -705,8 +758,11 @@ class DriverAdapter:
         def run():
             try:
                 from .helper_control import command_name, authorize
-                if command_name(command.text) and authorize(command.envelope, self.cfg, self.control_agent_id):
+                media = getattr(command, '_resolved_media', None)
+                if command_name(command.text) and not command.media and authorize(command.envelope, self.cfg, self.control_agent_id):
                     result.append(old_driver.deliver_control(command.delivery_id, command.text.strip()))
+                elif media and self._which in ('codex', 'claude'):
+                    result.append(old_driver.deliver(command.delivery_id, command.text, media=media))
                 else:
                     result.append(old_driver.deliver(command.delivery_id, command.text))
             except Exception as exc:
@@ -867,6 +923,7 @@ class DriverAdapter:
         print(f'[delivery][ALERT][TIMEOUT] id={command.delivery_id} {reason}; admission/terminal not assumed; no automatic replay', flush=True)
         if recover:
             self._recover_transport(command)
+        self._release_media_lease(command)
         self._commands.finish(command.delivery_id, 'failed')
         return True
 
@@ -878,6 +935,7 @@ class DriverAdapter:
             self._recover_transport(command)
         with self._busy_ack_lock:
             self._busy_ack_requested.discard(command.delivery_id)
+        self._release_media_lease(command)
         self._commands.finish(command.delivery_id, outcome)
 
     def _settle_command(self, command: QueuedCommand, receipt) -> None:
@@ -1150,6 +1208,7 @@ class DriverAdapter:
             print("[driver-adapter][WARN] session event queue full", flush=True)
 
     def _publish_terminal_failure(self, command: QueuedCommand, reason: str, detail: str) -> None:
+        self._release_media_lease(command)
         self._publish_queue_event({
             "kind": "state_change",
             "text": "",
