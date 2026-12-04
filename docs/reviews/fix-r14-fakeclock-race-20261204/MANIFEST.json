@@ -72,6 +72,22 @@
     "gzip": true
   },
   {
+    "path": "evidence/checkpoint-proof.json",
+    "stored_bytes": 232,
+    "stored_sha256": "188a19da3b153c15fc89bd5658d3afa00a753bf2ef4170c58bde81f049a2c3bb",
+    "raw_bytes": 232,
+    "raw_sha256": "188a19da3b153c15fc89bd5658d3afa00a753bf2ef4170c58bde81f049a2c3bb",
+    "gzip": false
+  },
+  {
+    "path": "evidence/cleanup.json",
+    "stored_bytes": 899,
+    "stored_sha256": "b9030df90bbc6edd6e2f3d2c934b3f7fd2995970a1295b420dc739dc6468c271",
+    "raw_bytes": 899,
+    "raw_sha256": "b9030df90bbc6edd6e2f3d2c934b3f7fd2995970a1295b420dc739dc6468c271",
+    "gzip": false
+  },
+  {
     "path": "evidence/dev-clock-race-df.txt",
     "stored_bytes": 277,
     "stored_sha256": "3bc3796ff20eb1c067c6135a6f9109a09d010d5f8343776e020824c22e1bc5be",
@@ -214,6 +230,22 @@
     "raw_bytes": 393,
     "raw_sha256": "29ee2dad73cace14f55ddcd29198b10f01781ef3e321cc4009fb36784f42e242",
     "gzip": false
+  },
+  {
+    "path": "evidence/post-cleanup-docs-strict.RUN.json",
+    "stored_bytes": 385,
+    "stored_sha256": "590d96b9c788fe2f184e5ad0400779b58f07937e4ec67c20c1d44872abcd7ea2",
+    "raw_bytes": 385,
+    "raw_sha256": "590d96b9c788fe2f184e5ad0400779b58f07937e4ec67c20c1d44872abcd7ea2",
+    "gzip": false
+  },
+  {
+    "path": "evidence/post-cleanup-docs-strict.log.gz",
+    "stored_bytes": 1015,
+    "stored_sha256": "bbaea6efeae920a9f70e970692ed2807e9a4d968cf467c32aa433b9d9d3b9d68",
+    "raw_bytes": 2854,
+    "raw_sha256": "e9b4593ea223c897c22bea9e1c6b650a237347891405cefbb18bd9cf6224a8cd",
+    "gzip": true
   },
   {
     "path": "evidence/race-summary.json",

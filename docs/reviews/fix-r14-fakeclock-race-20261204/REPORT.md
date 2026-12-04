@@ -36,3 +36,14 @@ L03原SOURCE6a28dbda完整race aggregate1不变；专属61×3=183 PASS及23红�
 ## 复验与清理
 
 python3 docs/reviews/fix-r14-fakeclock-race-20261204/VERIFY.py；sha256sum -c SHA256SUMS。VERIFY校验全部原文与HEAD blob、SOURCE父/四测试范围、177原断言、实际run计数与两刀、canonical profile，不能以摘要代替原文。首次证据推送并ls-remote核后，仅清本件S/T；清理实证与最终远端tip随后追加。私有env.json不入库，证据/工具链/共享缓存/他席保留。
+
+## 推送后收口
+
+证据检查点2ed972d40f5634b2c4c0c1f3a86d32eaf33ca20c已push/ls-remote一致后，仅删本件scratch与短tmp合计1924429536表观字节，无进程cwd占用；W+S+T表观3109227344→1184797808字节，非全席总量。工作树与全部证据/冻结件、共享缓存、venv、工具链、他席件保留。清理后再次独立VERIFY与文档strict，产品门未重复。
+
+```text
+Filesystem         1B-blocks          Used    Available Use% Mounted on
+overlay        1373754650624 1032395935744 279473721344  79% /
+overlay        1373754650624 1032395935744 279473721344  79% /
+/dev/vda3       474918653952  227614547968 227882668032  50% /data/ai-dev-data
+```
