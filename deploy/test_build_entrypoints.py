@@ -203,7 +203,7 @@ exit 1
         gate = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(gate)
         files = gate.inventory(ROOT)
-        self.assertEqual(len(files), 109)  # Complete r70 union: acc102 + four mandatory suites + three default-rules suites.
+        self.assertEqual(len(files), 112)  # r70 union (acc102 + four mandatory + three default-rules = 109) + three feishu-image slice1 suites (B2/B3/B4: test_feishu_media, test_feishu_media_input, test_feishu_image_fullchain).
         with tempfile.TemporaryDirectory() as directory:
             root = pathlib.Path(directory)
             (root / "scripts").mkdir()
