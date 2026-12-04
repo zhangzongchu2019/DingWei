@@ -1,0 +1,5 @@
+# github.com/zhangzongchu2019/dingwei/internal/m8 [github.com/zhangzongchu2019/dingwei/internal/m8.test]
+internal/m8/hosted_body_send_test.go:183:52: stderr.String undefined (type *boundedStderr has no field or method String)
+internal/m8/hosted_body_send_test.go:184:59: stderr.String undefined (type *boundedStderr has no field or method String)
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8 [build failed]
+FAIL

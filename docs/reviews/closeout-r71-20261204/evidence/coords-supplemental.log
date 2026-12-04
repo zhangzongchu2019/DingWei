@@ -1,0 +1,12 @@
+SCAN TABLE-r71 coords=46
+SCAN openspec/changes/archive/2026-12-04-def-guide-staging/tasks.md coords=10
+SCAN openspec/changes/archive/2026-12-04-delivery-backlog-p2a/tasks.md coords=14
+SCAN openspec/changes/archive/2026-12-04-feishu-contact-role-copy/tasks.md coords=8
+SCAN openspec/changes/archive/2026-12-04-r71-integration/tasks.md coords=14
+OK f5a843fe295b0712b5ae33a55b5c0dfd7190bef8:docs/ops/prodops-r71-prod-20261204/STEP4-5-SWITCH-PASS.md
+OK a6bf267964a9d4480fe8125b08dbad8ccba7ce8a:docs/reviews/def-guide-staging-20261203/REPORT.md
+OK 6c0c5369280df991a452e2a5c6b265cda118b8b1:docs/reviews/delivery-backlog-p2a-20261203/REPORT.md
+OK 0eaf8460fb905b3fcdebccab9d909b3aac040f08:docs/reviews/feishu-contact-role-20261202/REPORT.md
+OK 29657998e3a69abebd4da691dea9455948b5aa39:docs/reviews/r71-integration-20261203/REPORT.md
+OK 61385d9c2140b4a26f99aaeaef938c544fb6ccc6:docs/reviews/r71-integration-review-20261204/REPORT.md
+SUMMARY unique_checked=6 missing=0

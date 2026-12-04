@@ -1,0 +1,14 @@
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+DIAG {"profile": "codex", "which": "codex", "driver": "sessionhelper.claudeDriver.ClaudeProtocolDriver", "store": "sessionhelper.claudeDriver._DeliveryStore", "get_by_envelope": false, "state": null, "delivery": "dw-business-1"}
+[driver-adapter] deliver id=dw-business-1 -> accepted (isReplay ack, turn=5817b4ad8f244945ab18049ae1994785)
+[delivery] done id=dw-business-1 source=fixture (turn=5817b4ad8f244945ab18049ae1994785)
+DIAG {"profile": "codex", "which": "codex", "driver": "sessionhelper.claudeDriver.ClaudeProtocolDriver", "store": "sessionhelper.claudeDriver._DeliveryStore", "get_by_envelope": false, "state": null, "delivery": "dw-business-2"}
+[driver-adapter] deliver id=dw-business-2 -> accepted (isReplay ack, turn=7f59efe64b714f159793c9e7d0db86de)
+[delivery] done id=dw-business-2 source=fixture (turn=7f59efe64b714f159793c9e7d0db86de)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.440s
+
+OK

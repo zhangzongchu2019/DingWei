@@ -1,0 +1,10 @@
+{
+  "pid": 3662388,
+  "pgid": 3662388,
+  "command": [
+    "python3",
+    "tools/run-browser-regressions.py",
+    "--selftest-env-coverage"
+  ],
+  "source": "1fe55d56d2a1a48b4369dee85965d78088f2753e"
+}

@@ -44,6 +44,45 @@ class DeliveryInbox(DeliveryLifecycle):
         with self._lock, self._connect() as db:
             return db.execute("SELECT COUNT(*) FROM delivery_inbox WHERE session_name=? AND state IN ('received','processing')", (self.session_name,)).fetchone()[0]
 
+    def backlog_counts(self, *, now=None):
+        """One read transaction; never claims, replays, acknowledges or imports.
+
+        Unknown admission is pending until actual admitted_at proof exists.
+        Other seats and previously admitted/terminal records are excluded.
+        Legacy processed means saved/accepted, not model admission: only its
+        explicitly observed live queue/current uncertainty contributes.
+        """
+        now = time.time() if now is None else now
+        from pathlib import Path
+        began = time.perf_counter()
+        # WAL read snapshot; never hold the business mutex and never create a
+        # replacement empty DB if the configured file disappears.
+        uri = Path(self.path).resolve().as_uri() + '?mode=ro'
+        with sqlite_connection(uri, uri=True, timeout=.05, row_factory=sqlite3.Row) as db:
+            db.set_progress_handler(lambda: int(time.perf_counter()-began >= .05), 1000)
+            row = db.execute("""SELECT COUNT(*),MIN(received_at) FROM (
+                SELECT i.received_at FROM delivery_inbox i LEFT JOIN delivery_progress p
+                ON p.session_name=i.session_name AND p.delivery_id=i.delivery_id
+                WHERE i.session_name=? AND i.admitted_at IS NULL AND i.processed_at IS NULL
+                AND i.state IN ('received','processing','admission_unknown')
+                AND COALESCE(p.stage,'') NOT IN ('model_admitted','terminal','failed','cancelled')
+                UNION ALL
+                SELECT i.received_at FROM delivery_progress p JOIN delivery_inbox i
+                ON p.session_name=i.session_name AND p.delivery_id=i.delivery_id
+                WHERE p.session_name=? AND i.state='processed' AND COALESCE(i.ack_protocol,1)=1
+                AND i.admitted_at IS NULL AND i.processed_at IS NULL
+                AND (p.stage IN ('adapter_queued','dispatching')
+                OR (p.stage='unknown' AND p.unknown_instance=?)))""",
+                (self.session_name, self.session_name, self.progress.instance)).fetchone()
+        count, oldest = int(row[0]), row[1]
+        age = None
+        if count:
+            age = now - float(oldest)
+            if not 0 <= age <= 315360000:
+                raise ValueError('uncertain backlog clock')
+            age = int(age)
+        return count, age
+
     def _connect(self) -> AbstractContextManager[sqlite3.Connection]:
         return sqlite_connection(self.path, timeout=5, row_factory=sqlite3.Row)
 

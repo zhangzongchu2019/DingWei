@@ -1,0 +1,27 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-run",
+    "^TestDeliveryBacklogUsesSeparateReadPool$",
+    "-count=1",
+    "-v"
+  ],
+  "phase": "zero-wait",
+  "label": "shared-pool-before",
+  "uid": 1001,
+  "start": "2026-12-03T08:24:11.179936+00:00",
+  "source": "d3dabd6674c3de90391e1a13c0dc6e58af2c9424",
+  "dirty": true,
+  "input_diff_sha256": "8e4e4f53a54c5fbfd4e7c1ee30dd4048c16f9cd3f11a269321ed255e794d91fd",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.j5958vwg",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    4.4951171875,
+    4.24267578125,
+    3.70166015625
+  ],
+  "status_before": " M internal/store/delivery_backlog_test.go\n"
+}

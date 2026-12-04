@@ -1,0 +1,22 @@
+{"mode": "mutant", "profile": "codex", "repeats": 1, "input_sha256": "91a2ea601533463cd50e9e22c33187986ac1bd00d51099fae2a354b8c770c475"}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+[driver-adapter][FAILED] id=dw-business-1 deliver raised: '_DeliveryStore' object has no attribute 'get_by_envelope'
+FAIL
+
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder56-def-guide-staging-20261203/tools/sessionhelper/tests/test_guide_staging.py", line 662, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    self.wait_for(lambda: helper.guide_store.state().get("state") == "consumed",
+  File "/tmp/wt-coder56-def-guide-staging-20261203/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError(message)
+AssertionError: GUIDE_CONSUMED_AFTER_NATIVE_ADMISSION
+
+----------------------------------------------------------------------
+Ran 1 test in 2.162s
+
+FAILED (failures=1)
+ROUND {"round": 1, "success": false, "tests": 1, "errors": 0, "failures": 1, "business_red": true}
+MATRIX [{"round": 1, "success": false, "tests": 1, "errors": 0, "failures": 1, "business_red": true}]

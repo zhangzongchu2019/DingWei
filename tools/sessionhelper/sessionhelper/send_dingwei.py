@@ -185,14 +185,14 @@ def remember_request(request_id, target, body, meta=None):
     return rid
 
 
-def ipc_send(to: str, body: str, request_id=None, *, status=False) -> dict:
+def ipc_send(to: str, body: str, request_id=None, *, status=False, backlog=False) -> dict:
     if len(body.encode('utf-8'))>MESSAGE_BODY_MAX_BYTES:
         return {'ok':False,'error':'body_too_large','outcome':{'outcome':'definitive_failure','accepted_by':'none','phase':'rejected','reason':'body_too_large','retryable':False}}
     try:
-        rid=request_id if status else remember_request(request_id,to,body,{'ipc_body_amr_v1':True})
+        rid=request_id if status or backlog else remember_request(request_id,to,body,{'ipc_body_amr_v1':True})
     except CallerJournalRejected as exc:
         return {'ok':False,'request_id':exc.request_id,'outcome':exc.outcome()}
-    payload={'type':'mcp_send_status','request_id':rid} if status else {'type':'mcp_send','to':to,'body':body,'request_id':rid,'ipc_body_amr_v1':True}
+    payload={'type':'delivery_status_v1','delivery_id':rid} if backlog else {'type':'mcp_send_status','request_id':rid} if status else {'type':'mcp_send','to':to,'body':body,'request_id':rid,'ipc_body_amr_v1':True}
     raw=json.dumps(payload,ensure_ascii=False).encode()+b'\n'
     unknown={'phase':'unknown','accepted_by':'unknown','outcome':'unknown','request_id':rid,'status_ref':rid,'retryable':False,'reason':'ipc_confirmation_unavailable'}
     if len(raw)-1>IPC_REQUEST_MAX_BYTES:return {'ok':False,'outcome':dict(unknown,outcome='definitive_failure',accepted_by='none',phase='rejected',reason='request_too_large')}
@@ -247,16 +247,40 @@ def checked_outcome(out, request_id):
     return {'phase':'unknown','accepted_by':'unknown','outcome':'unknown','request_id':request_id,'status_ref':request_id,'reason':'unconfirmed_legacy_receipt','retryable':False}
 
 
+def receiver_backlog_notice(out):
+    b=out.get('receiver_backlog')
+    if not isinstance(b,dict):return ''
+    def count(key):
+        n=b.get(key)
+        return str(n) if type(n) is int and 0<=n<=1000000000 else '未知'
+    state='接收方状态未知/过期' if b.get('stale') is not False else ('长回合中' if b.get('receiver_long_turn') is True else '正忙' if b.get('receiver_busy') is True else '空闲' if b.get('receiver_busy') is False else '忙态未知')
+    level=out.get('receiver_backlog_level')
+    prefix={'alert':'积压告警：','notice':'排队提示：'}.get(level,'') if isinstance(level,str) else ''
+    return prefix+'Hub排队 '+count('hub_queued')+' 条；本地待注入 '+('未知' if b.get('stale') is not False else count('receiver_local_pending'))+' 条；'+state+'；已知最老等待 '+count('oldest_pending_age_seconds')+' 秒'
+
+
 def main() -> None:
     args=sys.argv[1:];rid=None
     if '--request-id' in args:
         i=args.index('--request-id')
         if i+1>=len(args):sys.exit('--request-id requires an ID')
         rid=args[i+1];del args[i:i+2]
+    if len(args)==2 and args[0]=='--backlog':
+        import re
+        if not re.fullmatch(r'dw-dlv_[0-9a-f]{32}',args[1]):
+            print(json.dumps({'ok':False,'status':'invalid_delivery_id'}));sys.exit(1)
+        resp=ipc_send('','',args[1],backlog=True)
+        out=resp.get('outcome')
+        if not isinstance(out,dict):out={'ok':False,'status':'unsupported' if resp.get('ok') is False else 'unknown'}
+        print(json.dumps(out,ensure_ascii=False))
+        notice=receiver_backlog_notice(out)
+        if notice:print(notice,file=sys.stderr)
+        elif out.get('ok'):print('积压快照尚未就绪；本次仅查询，未重发消息',file=sys.stderr)
+        sys.exit(0 if out.get('ok') else 1 if out.get('status') in ('denied','unsupported','invalid_delivery_id') else 2)
     if len(args)==2 and args[0]=='--status':
         resp=ipc_send('','',args[1],status=True)
     else:
-        if len(args)<2:sys.exit('usage: send.py target [--request-id ID] body | --file PATH; send.py --status ID')
+        if len(args)<2:sys.exit('usage: send.py target [--request-id ID] body | --file PATH; send.py --status ID; send.py --backlog DELIVERY_ID')
         if unsupported_sub_agent_target(args[0]):sys.exit('发送失败：三段及以上子 Agent 目标当前不受支持；未降级为父会话，未发送。')
         recipient=complete_addr(args[0])
         try:
@@ -275,6 +299,8 @@ def main() -> None:
         out={'phase':'rejected','accepted_by':'none','outcome':'definitive_failure','reason':('helper_unavailable' if isinstance(resp.get('error'),str) and resp['error'].startswith('unavailable:') else 'helper_rejected'),'request_id':expected,'retryable':False}
     out=checked_outcome(out,expected)
     print(json.dumps(out,ensure_ascii=False))
+    notice=receiver_backlog_notice(out)
+    if notice:print(notice,file=sys.stderr)
     if out['outcome']=='definitive_failure':print('发送失败：'+out.get('reason','rejected'),file=sys.stderr)
     if out['outcome']!='accepted':sys.exit(2 if out['outcome']=='unknown' else 1)
 

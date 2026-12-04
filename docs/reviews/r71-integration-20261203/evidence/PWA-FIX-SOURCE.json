@@ -1,0 +1,9 @@
+{
+  "source": "3b8bd09f33403c02d8b4ca41b31465daddf8903f",
+  "tree": "0d1a4cf5c62673ddfa6d8604ddf4344fd0a9ab53",
+  "parent": "0d7efe247bb47b098f3de19d0e641ce34818b097",
+  "leader_source_message_id": "61c65c690d3b493799b844706f97da06",
+  "scope": "only console_pwa.go anchor, realConsole regression, OpenSpec sync",
+  "old_browser": "INTERRUPTED/-15 after one real red, not pass",
+  "full_runner_policy": "per61c65c69 let all suites complete then aggregate even if red; report red, do not edit source during gates"
+}

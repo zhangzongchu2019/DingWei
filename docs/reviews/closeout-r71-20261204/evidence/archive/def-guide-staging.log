@@ -1,0 +1,9 @@
+Task status: ✓ Complete
+
+Specs to update:
+  guide-staging: create
+Applying changes to openspec/specs/guide-staging/spec.md:
+  + 1 added
+Totals: + 1, ~ 0, - 0, → 0
+Specs updated successfully.
+Change 'def-guide-staging' archived as '2026-12-04-def-guide-staging'.

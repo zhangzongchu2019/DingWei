@@ -1,0 +1,53 @@
+test_backlog_negotiation_and_reconnect_keep_current_scope (test_delivery_status.DeliveryStatusTest.test_backlog_negotiation_and_reconnect_keep_current_scope) ... ok
+test_cancellation_and_reconnect_never_resend (test_delivery_status.DeliveryStatusTest.test_cancellation_and_reconnect_never_resend) ... ok
+test_legacy_send_marks_unknown_once (test_delivery_status.DeliveryStatusTest.test_legacy_send_marks_unknown_once) ... [ipc_send] to=peer#fixture bytes=9
+ok
+test_optional_backlog_cannot_enter_original_durable_status_path (test_delivery_status.DeliveryStatusTest.test_optional_backlog_cannot_enter_original_durable_status_path) ... ok
+test_query_correlated_and_immediate_callback_safe (test_delivery_status.DeliveryStatusTest.test_query_correlated_and_immediate_callback_safe) ... ok
+test_real_ipc_shim_roundtrip_and_restricted_modes (test_delivery_status.DeliveryStatusTest.test_real_ipc_shim_roundtrip_and_restricted_modes) ... [ipc_listener] listening on /tmp/crl.p0nahsbv/lag-ipc-y58hq8cm/ipc.sock
+[ipc_listener] listening on /tmp/crl.p0nahsbv/lag-ipc-y58hq8cm/ipc.sock
+[ipc_listener] listening on /tmp/crl.p0nahsbv/lag-ipc-y58hq8cm/ipc.sock
+ok
+test_real_send_handler_returns_phase_after_durable_receipt (test_delivery_status.DeliveryStatusTest.test_real_send_handler_returns_phase_after_durable_receipt) ... ok
+test_receipt_advisory_does_not_change_outcome (test_delivery_status.DeliveryStatusTest.test_receipt_advisory_does_not_change_outcome) ... ok
+test_status_connection_close_is_unknown_and_not_resent (test_delivery_status.DeliveryStatusTest.test_status_connection_close_is_unknown_and_not_resent) ... ok
+test_wrong_nonce_connection_sender_or_delivery_cannot_resolve (test_delivery_status.DeliveryStatusTest.test_wrong_nonce_connection_sender_or_delivery_cannot_resolve) ... ok
+test_explicit_backlog_cli_only_uses_existing_readonly_ipc (test_delivery_status.ReceiverBacklogCLICompatibilityTest.test_explicit_backlog_cli_only_uses_existing_readonly_ipc) ... ok
+test_real_cli_rc_matrix_old_and_new_with_extra_fields (test_delivery_status.ReceiverBacklogCLICompatibilityTest.test_real_cli_rc_matrix_old_and_new_with_extra_fields) ... ok
+test_local_acceptance_immediate_and_status_readonly_after_revoke (test_delivery_status.ReceiverBacklogDurableStatusTest.test_local_acceptance_immediate_and_status_readonly_after_revoke) ... ok
+test_negotiated_heartbeat_carries_same_cached_snapshot (test_delivery_status.ReceiverBacklogHeartbeatTest.test_negotiated_heartbeat_carries_same_cached_snapshot) ... ok
+test_old_hub_has_no_unknown_control_or_snapshot (test_delivery_status.ReceiverBacklogHeartbeatTest.test_old_hub_has_no_unknown_control_or_snapshot) ... ok
+test_busy_long_turn_failures_and_ack_never_do_io (test_delivery_status.ReceiverBacklogTest.test_busy_long_turn_failures_and_ack_never_do_io) ... ok
+test_counts_are_exact_seat_unadmitted_and_read_only (test_delivery_status.ReceiverBacklogTest.test_counts_are_exact_seat_unadmitted_and_read_only) ... ok
+test_legacy_saved_receipt_is_not_model_admission (test_delivery_status.ReceiverBacklogTest.test_legacy_saved_receipt_is_not_model_admission) ... ok
+test_telemetry_never_waits_for_business_mutex_or_creates_missing_db (test_delivery_status.ReceiverBacklogTest.test_telemetry_never_waits_for_business_mutex_or_creates_missing_db) ... ok
+test_strict_readonly_query_no_extra_priority_or_cross_agent_selector (test_delivery_status.StatusToolTest.test_strict_readonly_query_no_extra_priority_or_cross_agent_selector) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.740s
+
+OK
+DBL_COMPAT_ROW {"client": "r691b", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "accepted-local", "extra": false, "rc": 0}
+DBL_COMPAT_ROW {"client": "r691b", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "accepted-local", "extra": true, "rc": 0}
+DBL_COMPAT_ROW {"client": "r691b", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "accepted-hub", "extra": false, "rc": 0}
+DBL_COMPAT_ROW {"client": "r691b", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "accepted-hub", "extra": true, "rc": 0}
+DBL_COMPAT_ROW {"client": "r691b", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "unknown", "extra": false, "rc": 2}
+DBL_COMPAT_ROW {"client": "r691b", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "unknown", "extra": true, "rc": 2}
+DBL_COMPAT_ROW {"client": "r691b", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "definitive", "extra": false, "rc": 1}
+DBL_COMPAT_ROW {"client": "r691b", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "definitive", "extra": true, "rc": 1}
+DBL_COMPAT_ROW {"client": "r701", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "accepted-local", "extra": false, "rc": 0}
+DBL_COMPAT_ROW {"client": "r701", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "accepted-local", "extra": true, "rc": 0}
+DBL_COMPAT_ROW {"client": "r701", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "accepted-hub", "extra": false, "rc": 0}
+DBL_COMPAT_ROW {"client": "r701", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "accepted-hub", "extra": true, "rc": 0}
+DBL_COMPAT_ROW {"client": "r701", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "unknown", "extra": false, "rc": 2}
+DBL_COMPAT_ROW {"client": "r701", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "unknown", "extra": true, "rc": 2}
+DBL_COMPAT_ROW {"client": "r701", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "definitive", "extra": false, "rc": 1}
+DBL_COMPAT_ROW {"client": "r701", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "definitive", "extra": true, "rc": 1}
+DBL_COMPAT_ROW {"client": "candidate", "source_sha256": "3d327347f9bca2fed0431fbd488a3c1e549e6b00b468d7156d1fc937744e5256", "kind": "accepted-local", "extra": false, "rc": 0}
+DBL_COMPAT_ROW {"client": "candidate", "source_sha256": "3d327347f9bca2fed0431fbd488a3c1e549e6b00b468d7156d1fc937744e5256", "kind": "accepted-local", "extra": true, "rc": 0}
+DBL_COMPAT_ROW {"client": "candidate", "source_sha256": "3d327347f9bca2fed0431fbd488a3c1e549e6b00b468d7156d1fc937744e5256", "kind": "accepted-hub", "extra": false, "rc": 0}
+DBL_COMPAT_ROW {"client": "candidate", "source_sha256": "3d327347f9bca2fed0431fbd488a3c1e549e6b00b468d7156d1fc937744e5256", "kind": "accepted-hub", "extra": true, "rc": 0}
+DBL_COMPAT_ROW {"client": "candidate", "source_sha256": "3d327347f9bca2fed0431fbd488a3c1e549e6b00b468d7156d1fc937744e5256", "kind": "unknown", "extra": false, "rc": 2}
+DBL_COMPAT_ROW {"client": "candidate", "source_sha256": "3d327347f9bca2fed0431fbd488a3c1e549e6b00b468d7156d1fc937744e5256", "kind": "unknown", "extra": true, "rc": 2}
+DBL_COMPAT_ROW {"client": "candidate", "source_sha256": "3d327347f9bca2fed0431fbd488a3c1e549e6b00b468d7156d1fc937744e5256", "kind": "definitive", "extra": false, "rc": 1}
+DBL_COMPAT_ROW {"client": "candidate", "source_sha256": "3d327347f9bca2fed0431fbd488a3c1e549e6b00b468d7156d1fc937744e5256", "kind": "definitive", "extra": true, "rc": 1}

@@ -1,0 +1,23 @@
+diff --git a/internal/m8/hosted_body_send_test.go b/internal/m8/hosted_body_send_test.go
+index a1eeb8de7..9336e19e5 100644
+--- a/internal/m8/hosted_body_send_test.go
++++ b/internal/m8/hosted_body_send_test.go
+@@ -130,6 +130,8 @@ func runHostedBodySendAcrossRealHub(t *testing.T, cliRepeat bool) {
+ 		if err != nil || intent == nil || intent.DeliveryID != repeatResult.DeliveryID || counter.created.Load() != 1 {
+ 			t.Fatalf("same request ID created more than one Hub delivery: created=%d intent=%+v err=%v", counter.created.Load(), intent, err)
+ 		}
++		// Isolated timing probe: no product or CLI change.
++		time.Sleep(1200*time.Millisecond)
+ 		seen := 0
+ 		observe, done := context.WithTimeout(ctx, 350*time.Millisecond)
+ 		defer done()
+@@ -149,6 +151,9 @@ func runHostedBodySendAcrossRealHub(t *testing.T, cliRepeat bool) {
+ 				}
+ 			}
+ 		}
++		if row,e:=counter.GetSessionDelivery(e.ctx,repeatResult.DeliveryID);e==nil && row!=nil {
++			t.Logf("BASELINE_LEASE_WINDOW source=%s delivery=%s attempts=%d state=%s next=%s",row.SourceMessageID,row.ID,row.Attempts,row.State,row.NextAttemptAt.UTC().Format(time.RFC3339Nano))
++		}
+ 		if seen != 1 || counter.created.Load() != 1 {
+ 			t.Fatalf("two CLI invocations produced %d wire deliveries / %d committed creations", seen, counter.created.Load())
+ 		}

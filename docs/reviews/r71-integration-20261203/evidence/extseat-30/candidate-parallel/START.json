@@ -1,0 +1,55 @@
+{
+  "label": "candidate-parallel",
+  "source": "0d7efe247bb47b098f3de19d0e641ce34818b097",
+  "start": "2026-12-03T15:56:51.300002+00:00",
+  "loadavg_start": [
+    5.1640625,
+    6.08544921875,
+    6.77734375
+  ],
+  "dirty_before": false,
+  "sample": "load-samples.jsonl",
+  "jobs": [
+    {
+      "role": "peer-canonical",
+      "pid": 3717608,
+      "pgid": 3717608,
+      "command": [
+        "sh",
+        "build.sh",
+        "--test-only"
+      ],
+      "isolated_home": "/tmp/r71d.l_fibvnb"
+    },
+    {
+      "role": "peer-workpulse",
+      "pid": 3717609,
+      "pgid": 3717609,
+      "command": [
+        "go",
+        "test",
+        "./cmd/workpulse",
+        "-count=1",
+        "-timeout=30m",
+        "-json"
+      ],
+      "isolated_home": "/tmp/r71d.0n5sa_c0"
+    },
+    {
+      "role": "target",
+      "pid": 3717610,
+      "pgid": 3717610,
+      "command": [
+        "go",
+        "test",
+        "./internal/m8",
+        "-run",
+        "^TestExternalSeatSenderReplyRoundTripPGAndHub$",
+        "-count=30",
+        "-timeout=10m",
+        "-json"
+      ],
+      "isolated_home": "/tmp/r71d.aduqtink"
+    }
+  ]
+}

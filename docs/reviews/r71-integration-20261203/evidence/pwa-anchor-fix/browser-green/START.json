@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node",
+    "view-service/console-pwa-layout-regression.js"
+  ],
+  "source": "0d7efe247bb47b098f3de19d0e641ce34818b097",
+  "status_before": " M internal/m8/console_pwa.go\n M internal/m8/console_pwa_test.go\n M openspec/changes/r71-integration/context.md\n M openspec/changes/r71-integration/design.md\n M openspec/changes/r71-integration/proposal.md\n M openspec/changes/r71-integration/specs/release-quality-gates/spec.md\n M openspec/changes/r71-integration/tasks.md\n",
+  "start": "2026-12-03T16:38:32.499118+00:00",
+  "kind": "explicit working diff diagnostic, not clean release gate",
+  "short_tmpdir": "/tmp/r71fix.cy3c9w7q"
+}

@@ -1,0 +1,29 @@
+{
+  "command": [
+    "env",
+    "SH_DRIVER=claude",
+    "python3",
+    "-m",
+    "unittest",
+    "test_sessionhelper.SessionHelperTest.test_helper_version_matches_repository_version_file",
+    "test_setup.SetupTest.test_legacy_direct_mcp_script_reports_current_version",
+    "test_setup.SetupTest.test_version_entry_has_no_enrollment_or_environment_read",
+    "-v"
+  ],
+  "phase": "fixed",
+  "label": "version-python-sanity",
+  "uid": 1001,
+  "start": "2026-12-03T15:32:24.832133+00:00",
+  "source": "0d7efe247bb47b098f3de19d0e641ce34818b097",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-R71-INTEGRATION frozen release source gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/r71.ogwgnz8v",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    4.1259765625,
+    5.78466796875,
+    6.5263671875
+  ],
+  "status_before": ""
+}

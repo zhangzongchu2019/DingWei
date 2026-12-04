@@ -1,0 +1,22 @@
+diff --git a/internal/m8/receiver_backlog.go b/internal/m8/receiver_backlog.go
+index 57b675ff5..35b97a6aa 100644
+--- a/internal/m8/receiver_backlog.go
++++ b/internal/m8/receiver_backlog.go
+@@ -125,7 +125,7 @@ func (h *Hub) observeReceiverBacklog(ctx context.Context, c *sessionClient, raw
+ 	}
+ 	h.mu.Lock()
+ 	old := c.receiverBacklog
+-	replayed := old != nil && (s.Instance != old.sample.Instance || s.Seq <= old.sample.Seq)
++	replayed := old != nil && (s.Instance != old.sample.Instance || false)
+ 	h.mu.Unlock()
+ 	if replayed {
+ 		return
+@@ -153,7 +153,7 @@ func (h *Hub) observeReceiverBacklog(ctx context.Context, c *sessionClient, raw
+ 		h.mu.Unlock()
+ 		return
+ 	}
+-	if old := c.receiverBacklog; old != nil && (s.Instance != old.sample.Instance || s.Seq <= old.sample.Seq) {
++	if old := c.receiverBacklog; old != nil && (s.Instance != old.sample.Instance || false) {
+ 		h.mu.Unlock()
+ 		return
+ 	}

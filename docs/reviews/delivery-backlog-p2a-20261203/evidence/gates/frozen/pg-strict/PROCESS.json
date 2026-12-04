@@ -1,0 +1,15 @@
+{
+  "pid": 3395640,
+  "pgid": 3395640,
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "./cmd/workpulse",
+    "./internal/store",
+    "-count=1",
+    "-timeout=45m",
+    "-json"
+  ],
+  "source": "fde687c9e82e40292263cf7a5afb54890c30adc9"
+}

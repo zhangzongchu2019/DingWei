@@ -1,0 +1,116 @@
+[
+  {
+    "round": 1,
+    "rc": 0,
+    "start": "2026-12-02T17:41:04.884216+00:00",
+    "end": "2026-12-02T17:51:30.783684+00:00",
+    "source": "b8f440c39ef91dd6362839ec9bcbf96afa8fca80",
+    "dirty_at_start": true,
+    "helper": [
+      {
+        "actual": 1485,
+        "actual_SH_DRIVER": "claude",
+        "expected": 1485,
+        "files": 109,
+        "groups": [
+          1473,
+          12
+        ],
+        "profile": "claude",
+        "rc": 0
+      },
+      {
+        "actual": 1485,
+        "actual_SH_DRIVER": "codex",
+        "expected": 1485,
+        "files": 109,
+        "groups": [
+          1473,
+          12
+        ],
+        "profile": "codex",
+        "rc": 0
+      }
+    ],
+    "python_files": 27,
+    "python_cases": 319,
+    "shell_files": 2,
+    "skip_lines": []
+  },
+  {
+    "round": 2,
+    "rc": 0,
+    "start": "2026-12-02T17:51:31.616663+00:00",
+    "end": "2026-12-02T18:01:19.261634+00:00",
+    "source": "c73fcac75a8a6a545b0036425b062dbd4c1499ba",
+    "dirty_at_start": false,
+    "helper": [
+      {
+        "actual": 1485,
+        "actual_SH_DRIVER": "claude",
+        "expected": 1485,
+        "files": 109,
+        "groups": [
+          1473,
+          12
+        ],
+        "profile": "claude",
+        "rc": 0
+      },
+      {
+        "actual": 1485,
+        "actual_SH_DRIVER": "codex",
+        "expected": 1485,
+        "files": 109,
+        "groups": [
+          1473,
+          12
+        ],
+        "profile": "codex",
+        "rc": 0
+      }
+    ],
+    "python_files": 27,
+    "python_cases": 319,
+    "shell_files": 2,
+    "skip_lines": []
+  },
+  {
+    "round": 3,
+    "rc": 0,
+    "start": "2026-12-02T18:01:19.393923+00:00",
+    "end": "2026-12-02T18:11:08.622672+00:00",
+    "source": "c73fcac75a8a6a545b0036425b062dbd4c1499ba",
+    "dirty_at_start": false,
+    "helper": [
+      {
+        "actual": 1485,
+        "actual_SH_DRIVER": "claude",
+        "expected": 1485,
+        "files": 109,
+        "groups": [
+          1473,
+          12
+        ],
+        "profile": "claude",
+        "rc": 0
+      },
+      {
+        "actual": 1485,
+        "actual_SH_DRIVER": "codex",
+        "expected": 1485,
+        "files": 109,
+        "groups": [
+          1473,
+          12
+        ],
+        "profile": "codex",
+        "rc": 0
+      }
+    ],
+    "python_files": 27,
+    "python_cases": 319,
+    "shell_files": 2,
+    "skip_lines": []
+  }
+]

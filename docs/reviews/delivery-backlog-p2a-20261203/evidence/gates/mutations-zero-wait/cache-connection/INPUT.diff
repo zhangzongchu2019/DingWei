@@ -1,0 +1,13 @@
+diff --git a/internal/m8/receiver_backlog.go b/internal/m8/receiver_backlog.go
+index 57b675ff5..a9cf9c369 100644
+--- a/internal/m8/receiver_backlog.go
++++ b/internal/m8/receiver_backlog.go
+@@ -401,7 +401,7 @@ func (h *Hub) readyReceiverBacklog(key, session, agent string) (model.ReceiverBa
+ 	defer h.mu.Unlock()
+ 	v := h.receiverBacklogViews[backlogViewKey(key, session, agent)]
+ 	now := h.now()
+-	if v == nil || v.value == nil || h.sessionClients[key][session] != v.connection || now.Sub(v.captured) < 0 || now.Sub(v.captured) >= 5*time.Second {
++	if v == nil || v.value == nil || now.Sub(v.captured) < 0 || now.Sub(v.captured) >= 5*time.Second {
+ 		return model.ReceiverBacklog{}, false
+ 	}
+ 	b := *v.value

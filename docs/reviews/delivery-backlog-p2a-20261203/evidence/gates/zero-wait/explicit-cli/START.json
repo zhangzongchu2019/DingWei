@@ -1,0 +1,25 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_delivery_status.ReceiverBacklogCLICompatibilityTest.test_explicit_backlog_cli_only_uses_existing_readonly_ipc"
+  ],
+  "phase": "zero-wait",
+  "label": "explicit-cli",
+  "uid": 1001,
+  "start": "2026-12-03T08:13:28.881446+00:00",
+  "source": "3e49f1ebabefc28f2be2ece9346d69ed5b799c56",
+  "dirty": true,
+  "input_diff_sha256": "1fbccead4d22c85a0ed5c1267e2185fc24708fca93771558b2f06f15730b78dd",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.h28wrsyn",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    2.86279296875,
+    2.8955078125,
+    3.328125
+  ],
+  "status_before": " M internal/m8/hosted_body_send_test.go\n M internal/m8/hub.go\n M internal/m8/inbox_lag.go\n M internal/m8/outbound_receipt.go\n M internal/m8/receiver_backlog.go\n M internal/m8/receiver_backlog_test.go\n M tools/sessionhelper/sessionhelper/outbound_recovery.py\n M tools/sessionhelper/sessionhelper/send_dingwei.py\n M tools/sessionhelper/tests/test_delivery_status.py\n"
+}

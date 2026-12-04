@@ -1,0 +1,9 @@
+## Decisions
+
+复用console_feishu_contacts.go中共享feishuContactsFormHTML与feishuContactsJS，因此Console右侧属性页和独立页同时得到同一文案。不增加角色参数或判断。只替换指定PM、该PM三处用户可见字面量；FPM内部名字、历史用例、r9规格PM决策角色不改。
+
+飞书dispatchFeishuContact的contactReply成功、失败、格式提示原已使用联系人或不带角色；本次仅核对不改。现行60分钟一次性、每owner上限20、同租户、撤销与审计边界不变。
+
+## Validation
+
+已有PG真实Console生成用例追加notice称呼断言；两个已登记浏览器套件追加页面与生成状态断言。修改实现前在旧文案上跑出业务红，再以干净SOURCE跑run-build-tests、m8全包PG strict与两套双引擎浏览器。浏览器API数据为合成，API notice由PG handler用例另核，不把mock当真实飞书。无新接口、状态或错误码。

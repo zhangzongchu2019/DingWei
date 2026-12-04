@@ -1,0 +1,3 @@
+PASS FPM_BROWSER chromium generate/instructions/own-target/revoke/stale/XSS
+[REVIEW_ENGINE] requested=webkit actual=webkit browser=26.6
+PASS FPM_BROWSER webkit generate/instructions/own-target/revoke/stale/XSS

@@ -1,0 +1,7 @@
+[default-rules] update available; next controlled CLI startup
+Executing <Task finished name='Task-2' coro=<DefaultRulesClientTests.test_monitor_update_only_reports_pending_without_native_or_cache_install() done, defined at /home/is3/dw-defguide002/tools/sessionhelper/tests/test_default_rules_client.py:189> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.118 seconds
+.
+----------------------------------------------------------------------
+Ran 1 test in 1.291s
+
+OK

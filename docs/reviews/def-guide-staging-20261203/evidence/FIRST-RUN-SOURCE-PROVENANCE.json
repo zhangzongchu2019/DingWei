@@ -1,0 +1,11 @@
+{
+  "gate_start_source": "b8f440c39ef91dd6362839ec9bcbf96afa8fca80",
+  "gate_start_dirty": true,
+  "gate_start_patch_sha256": "0063aaaee585b5b730cf8394fc06d05f38c9967242e376241da159ea14047039",
+  "eventual_source": "c73fcac75a8a6a545b0036425b062dbd4c1499ba",
+  "test_blob_sha256": "6f1562aa9f493b9806254c35da02d2a57ccd9a5b326634054417cff5aea6dacd",
+  "test_blob_equal_current": true,
+  "source_commit_time": "2026-12-02T09:42:09-08:00",
+  "note": "Run 1 began with test fix in working tree before source commit; preserved INPUT.diff, untracked OpenSpec input hashes and original base. No claim of a clean checkout for run 1. Runs 2/3 will use clean source commit. Product code unchanged.",
+  "start_patch_equals_committed_test_patch": true
+}

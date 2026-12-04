@@ -1,0 +1,19 @@
+{
+  "pid": 3760594,
+  "pgid": 3760594,
+  "command": [
+    "go",
+    "test",
+    "./cmd/workpulse",
+    "./internal/m8",
+    "./internal/store",
+    "./internal/identity",
+    "./internal/feishu",
+    "./internal/version",
+    "./internal/model",
+    "-count=1",
+    "-timeout=45m",
+    "-json"
+  ],
+  "source": "3b8bd09f33403c02d8b4ca41b31465daddf8903f"
+}

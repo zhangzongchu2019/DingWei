@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python3",
+    "tools/run-browser-regressions.py",
+    "--selftest-env-coverage"
+  ],
+  "phase": "source",
+  "label": "browser-env-registry",
+  "uid": 1001,
+  "start": "2026-12-03T15:06:28.711731+00:00",
+  "source": "1fe55d56d2a1a48b4369dee85965d78088f2753e",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-R71-INTEGRATION frozen release source gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/r71.8ih4g6t5",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    4.9462890625,
+    4.1318359375,
+    8.98828125
+  ],
+  "status_before": ""
+}

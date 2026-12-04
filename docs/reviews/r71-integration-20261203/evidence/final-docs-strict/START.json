@@ -1,0 +1,14 @@
+{
+  "root": "/tmp/wt-coder56-r71-integration-20261203",
+  "command": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict"
+  ],
+  "source": "ff93999f9df0bc7716e3e1bc31580abd45ceb825",
+  "status_before": "",
+  "start": "2026-12-03T17:51:13.638288+00:00",
+  "kind": "explicit working diff diagnostic, not clean release gate",
+  "short_tmpdir": "/tmp/r71fix.ahin65mh"
+}

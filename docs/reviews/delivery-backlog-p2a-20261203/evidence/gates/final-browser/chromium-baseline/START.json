@@ -1,0 +1,24 @@
+{
+  "command": [
+    "env",
+    "P2A_CONSOLE_SOURCE_ROOT=/tmp/verify-coder56-closeout-r70-r701-20261203",
+    "node",
+    "view-service/console-receiver-backlog-regression.js"
+  ],
+  "phase": "final-browser",
+  "label": "chromium-baseline",
+  "uid": 1001,
+  "start": "2026-12-03T08:34:48.463111+00:00",
+  "source": "17919b932ed1ca446f9ef0e8477733cc1f89827b",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.sw0ibg3r",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    7.6044921875,
+    6.08837890625,
+    4.79833984375
+  ],
+  "status_before": ""
+}

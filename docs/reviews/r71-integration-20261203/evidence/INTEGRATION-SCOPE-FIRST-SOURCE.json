@@ -1,0 +1,35 @@
+{
+  "SOURCE": "1fe55d56d2a1a48b4369dee85965d78088f2753e",
+  "trial_source": "645ab65f4572008d31d6dfbe2db5a79135c3ef7f",
+  "only_non_docs_delta_after_trial": [
+    "VERSION",
+    "internal/version/helper_0233_test.go",
+    "internal/version/version.go",
+    "internal/version/version_test.go",
+    "tools/run-browser-regressions.py",
+    "tools/sessionhelper/sessionhelper/__init__.py"
+  ],
+  "version_commit_files": [
+    "VERSION",
+    "internal/version/helper_0233_test.go",
+    "internal/version/version.go",
+    "internal/version/version_test.go",
+    "tools/sessionhelper/sessionhelper/__init__.py"
+  ],
+  "actual_non_docs_diff": " VERSION                                            |   2 +-\n cmd/workpulse/console_routes.go                    |   1 +\n internal/m8/agent_ws.go                            |   1 +\n internal/m8/console_auth.go                        |  48 +-\n internal/m8/console_feishu_contacts.go             |   6 +-\n internal/m8/delivery_ack_v2.go                     |   1 +\n internal/m8/feishu_contact_ttl_test.go             |   3 +\n internal/m8/hosted_body_send_test.go               |  28 +-\n internal/m8/hub.go                                 |  58 ++-\n internal/m8/inbox_lag.go                           |  32 +-\n internal/m8/outbound_receipt.go                    |  37 +-\n internal/m8/receiver_backlog.go                    | 422 ++++++++++++++++\n internal/m8/receiver_backlog_test.go               | 544 +++++++++++++++++++++\n internal/model/receiver_backlog.go                 |  22 +\n internal/store/delivery_backlog.go                 |  66 +++\n internal/store/delivery_backlog_test.go            |  89 ++++\n internal/store/sqlite.go                           |   8 +-\n internal/version/helper_0233_test.go               |   4 +-\n internal/version/version.go                        |   2 +-\n internal/version/version_test.go                   |   2 +-\n tools/run-browser-regressions.py                   |   4 +\n tools/sessionhelper/sessionhelper/__init__.py      |   2 +-\n tools/sessionhelper/sessionhelper/app.py           |  89 +++-\n .../sessionhelper/sessionhelper/driver_adapter.py  |  13 +\n tools/sessionhelper/sessionhelper/inbox.py         |  39 ++\n .../sessionhelper/outbound_receipt.py              |  48 +-\n .../sessionhelper/outbound_recovery.py             |   2 +\n tools/sessionhelper/sessionhelper/send_dingwei.py  |  34 +-\n tools/sessionhelper/tests/test_delivery_status.py  | 322 ++++++++++++\n tools/sessionhelper/tests/test_guide_staging.py    |  56 ++-\n .../console-feishu-contacts-panel-regression.js    |   5 +-\n .../console-receiver-backlog-regression.js         |  51 ++\n view-service/feishu-contact-regression.js          |   2 +-\n 33 files changed, 1980 insertions(+), 63 deletions(-)\n",
+  "no_sql_or_migration_change": true,
+  "excluded_B_design_P2bc_KB_commits_not_ancestors": true,
+  "view_unchanged": {
+    "view-service/view_service.py": {
+      "unchanged": true,
+      "sha256": "7762bef9565adc0df2e48bbd35c0ec0d0bd7f9741eb4266e2a5610aafb3d7764",
+      "bytes": 81116
+    },
+    "view-service/renderer-canary-sse.html": {
+      "unchanged": true,
+      "sha256": "6d9845be4df458a643443e4381ae9599f3eb58c676bbfcbabe69f390992e2603",
+      "bytes": 470592
+    }
+  },
+  "view_replace_needed": false
+}

@@ -1,0 +1,13 @@
+{
+  "source": "c73fcac75a8a6a545b0036425b062dbd4c1499ba",
+  "sha256": {
+    "tools/sessionhelper/tests/test_guide_staging.py": "6f1562aa9f493b9806254c35da02d2a57ccd9a5b326634054417cff5aea6dacd",
+    "tools/sessionhelper/sessionhelper/driver_adapter.py": "5ad36a012c9b3ee0ece335070c36a7e79bbd7b8476d787690784b877f18211e5",
+    "tools/sessionhelper/sessionhelper/claudeDriver.py": "d09112ab96e719f28f95aa216aa9f7a60972fbd09e6eb9bd66fd274fb23b77b7",
+    "tools/sessionhelper/sessionhelper/config.py": "0f29dfc47e5837f32812dc2b507ab64147d232869b177e0a5ffb2f560ae840f7",
+    "tools/sessionhelper/tests/_suite_isolation.py": "c39f51cce887ccf3faf79b6874470648ce02e1418596393c37113ee755460782",
+    "scripts/test-helper-suite.py": "22aff350837bcf8e0434158a747491f28fddbcb7986135d833725c6302c3d7ca",
+    "scripts/run-helper-build-tests.py": "1c56f99c392189f4c5cbb3b84eaee7ae4a79ff8086f1cb71b75138038cfcf1c9",
+    "scripts/run-build-tests.sh": "e2483d5e43bed8affe08ec1d5edb6fcd126cc6104fe18ec42b1f3b83fd708388"
+  }
+}

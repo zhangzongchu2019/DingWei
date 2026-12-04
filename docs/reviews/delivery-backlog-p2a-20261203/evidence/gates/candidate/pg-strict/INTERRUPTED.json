@@ -1,0 +1,1 @@
+{"reason": "Leader supplemental order 2026-12-03T07:54:32Z read from own inbox: optional backlog must not wait at all in existing send/status/lease critical paths. Supersedes50ms observer. Pause non-final gates, implement zero-wait cached fields and injected2s/hang regression."}

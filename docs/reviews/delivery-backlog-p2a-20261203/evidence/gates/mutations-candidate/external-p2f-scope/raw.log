@@ -1,0 +1,26 @@
+test_local_acceptance_immediate_and_status_readonly_after_revoke (test_delivery_status.ReceiverBacklogDurableStatusTest.test_local_acceptance_immediate_and_status_readonly_after_revoke) ... FAIL
+
+======================================================================
+FAIL: test_local_acceptance_immediate_and_status_readonly_after_revoke (test_delivery_status.ReceiverBacklogDurableStatusTest.test_local_acceptance_immediate_and_status_readonly_after_revoke)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/wt-coder56-delivery-backlog-p2a-cuts-20261203/tools/sessionhelper/tests/test_delivery_status.py", line 346, in test_local_acceptance_immediate_and_status_readonly_after_revoke
+    self.assertNotIn('receiver_backlog',external,'DBL_P2F_NOT_IMPLEMENTED')
+AssertionError: 'receiver_backlog' unexpectedly found in {'request_id': 'external', 'source_message_id': '0416b897e8fb48e194e228f43ae220ad', 'to': 'target.owner', 'phase': 'hub_durable_queued', 'accepted_by': 'hub', 'outcome': 'accepted', 'reason': '', 'retryable': False, 'status_ref': 'external', 'attempts': 1, 'delivery_id': 'dw-ext_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'recent_attempts': [{'attempt': 1, 'delivery_id': 'dw-ext_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'helper_version': '0.2.3.55', 'phase': 'hub_durable_queued', 'reason': '', 'sender_agent_id': 'sender', 'source_message_id': '0416b897e8fb48e194e228f43ae220ad', 'target_agent_id': 'target', 'utc_epoch': 1796284610.474311}, {'attempt': 1, 'delivery_id': '', 'helper_version': '0.2.3.55', 'phase': 'unknown', 'reason': 'outbound_confirmation_pending', 'sender_agent_id': 'sender', 'source_message_id': '0416b897e8fb48e194e228f43ae220ad', 'target_agent_id': 'target', 'utc_epoch': 1796284610.468936}], 'audit_retention': {'maximum_events': 8192, 'oldest_sequence': 1, 'oldest_utc_epoch': 1796284610.448632}, 'receiver_backlog': {'hub_queued': None, 'receiver_local_pending': None, 'receiver_busy': None, 'receiver_long_turn': None, 'oldest_pending_age_seconds': None, 'as_of': None, 'stale': True}} : DBL_P2F_NOT_IMPLEMENTED
+
+----------------------------------------------------------------------
+Ran 1 test in 0.095s
+
+FAILED (failures=1)

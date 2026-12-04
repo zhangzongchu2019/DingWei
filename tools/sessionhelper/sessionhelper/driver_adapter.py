@@ -1415,6 +1415,19 @@ class DriverAdapter:
 
     # ------------------------------------------------------------ 人机 & 忙闲
 
+    def backlog_activity(self):
+        """Cheap observational snapshot, no terminal probes or driver calls."""
+        with self._commands._lock:
+            current = self._commands._current
+            if not self._started:
+                return None, None
+            if current is None:
+                return False, None
+            if current.state == 'admitted':
+                return True, (current.delivery_id, current.turn_id)
+            # Waiting for admission is busy, not proof of a long model turn.
+            return True, None
+
     def is_idle(self) -> bool:
         return self._commands.depth == 0
 

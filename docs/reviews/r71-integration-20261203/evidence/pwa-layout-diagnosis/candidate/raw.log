@@ -1,0 +1,5 @@
+AssertionError [ERR_ASSERTION]: pwa-only 1280px controls must remain in toolbar flow
+
+'fixed' !== 'static'
+
+    at /tmp/wt-coder56-r71-integration-20261203/view-service/console-pwa-layout-regression.js:65:16

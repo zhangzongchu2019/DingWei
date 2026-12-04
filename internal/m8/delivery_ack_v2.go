@@ -77,6 +77,7 @@ func (h *Hub) handleDeliveryACKV2(ctx context.Context, c *sessionClient, env mod
 	}}); err != nil {
 		c.obsConn.DeliveryACKConfirmWriteFailed()
 	}
+	h.observeReceiverBacklog(ctx, c, env.Meta["receiver_backlog"])
 	// Re-emitting the current maximum stage supports replay after Hub restart;
 	// a late queued ACK must not publish a regression from injected/processed.
 	switch result.State {

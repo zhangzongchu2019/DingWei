@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python3",
+    "/tmp/def-guide-force.py",
+    "codex"
+  ],
+  "phase": "baseline",
+  "label": "delayed-codex",
+  "uid": 1001,
+  "start": "2026-12-02T17:39:55.068032+00:00",
+  "source": "b8f440c39ef91dd6362839ec9bcbf96afa8fca80",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; DEF-GUIDE-STAGING-001 isolated validation; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.ddzpbwoa",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    2.40380859375,
+    2.16162109375,
+    1.9716796875
+  ],
+  "status_before": ""
+}

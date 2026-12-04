@@ -1,0 +1,8 @@
+test_helper_version_matches_repository_version_file (test_sessionhelper.SessionHelperTest.test_helper_version_matches_repository_version_file) ... ok
+test_legacy_direct_mcp_script_reports_current_version (test_setup.SetupTest.test_legacy_direct_mcp_script_reports_current_version) ... ok
+test_version_entry_has_no_enrollment_or_environment_read (test_setup.SetupTest.test_version_entry_has_no_enrollment_or_environment_read) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.058s
+
+OK

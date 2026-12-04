@@ -1,0 +1,21 @@
+{
+  "pid": 807695,
+  "pgid": 807695,
+  "command": [
+    "go",
+    "test",
+    "-v",
+    "-count=1",
+    "-p=1",
+    "-timeout=60m",
+    "./cmd/workpulse",
+    "./internal/changeflow",
+    "./internal/coordinatereview",
+    "./internal/specconfirm",
+    "./internal/specread",
+    "./internal/taskdispatch",
+    "./internal/store",
+    "./internal/m8"
+  ],
+  "source": "bd0a127d661fd1513b5d47375260a57f7bdc144a"
+}

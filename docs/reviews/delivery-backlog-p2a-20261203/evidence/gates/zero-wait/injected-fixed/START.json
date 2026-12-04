@@ -1,0 +1,27 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "TestReceiverBacklogSlow|TestReceiverBacklogHostedScalar",
+    "-count=1",
+    "-v"
+  ],
+  "phase": "zero-wait",
+  "label": "injected-fixed",
+  "uid": 1001,
+  "start": "2026-12-03T08:10:09.414393+00:00",
+  "source": "3e49f1ebabefc28f2be2ece9346d69ed5b799c56",
+  "dirty": true,
+  "input_diff_sha256": "262070cd996d42fb8bd84f67bd86445e50c329ca6d44bafb94fd9f50348f939e",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.0j20hkz7",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    2.45263671875,
+    2.85888671875,
+    3.421875
+  ],
+  "status_before": " M internal/m8/hosted_body_send_test.go\n M internal/m8/hub.go\n M internal/m8/inbox_lag.go\n M internal/m8/outbound_receipt.go\n M internal/m8/receiver_backlog.go\n M internal/m8/receiver_backlog_test.go\n M tools/sessionhelper/sessionhelper/outbound_recovery.py\n M tools/sessionhelper/sessionhelper/send_dingwei.py\n M tools/sessionhelper/tests/test_delivery_status.py\n"
+}

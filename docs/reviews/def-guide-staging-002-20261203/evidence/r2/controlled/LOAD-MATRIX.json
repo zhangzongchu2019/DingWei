@@ -1,0 +1,1229 @@
+{
+  "cpu": 95,
+  "second_core": 94,
+  "workers": 24,
+  "second_core_workers": 40,
+  "uid": 1006,
+  "start": "2026-12-03T13:49:13.771465+00:00",
+  "policy": "only child test and self-created load PIDs pinned; no other process affinity/priority changed",
+  "load_pattern": "24 periodic 5ms-compute/1ms-sleep on test CPU + 40 spinners on second CPU (coder56 controlled-final pattern)",
+  "rows": [
+    {
+      "mode": "baseplain",
+      "round": 1,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 5.882076025009155,
+      "loadavg": [
+        19.17822265625,
+        11.09033203125,
+        9.8876953125
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/tmp/qwen-dg002-base",
+        "baseplain",
+        "95"
+      ],
+      "input_blob_sha256": "6f1562aa9f493b9806254c35da02d2a57ccd9a5b326634054417cff5aea6dacd"
+    },
+    {
+      "mode": "baseplain",
+      "round": 2,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 4.126842975616455,
+      "loadavg": [
+        19.17822265625,
+        11.09033203125,
+        9.8876953125
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/tmp/qwen-dg002-base",
+        "baseplain",
+        "95"
+      ],
+      "input_blob_sha256": "6f1562aa9f493b9806254c35da02d2a57ccd9a5b326634054417cff5aea6dacd"
+    },
+    {
+      "mode": "baseplain",
+      "round": 3,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.9258763790130615,
+      "loadavg": [
+        23.48828125,
+        12.1181640625,
+        10.22705078125
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/tmp/qwen-dg002-base",
+        "baseplain",
+        "95"
+      ],
+      "input_blob_sha256": "6f1562aa9f493b9806254c35da02d2a57ccd9a5b326634054417cff5aea6dacd"
+    },
+    {
+      "mode": "baseplain",
+      "round": 4,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 4.2765913009643555,
+      "loadavg": [
+        27.7734375,
+        13.1953125,
+        10.5859375
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/tmp/qwen-dg002-base",
+        "baseplain",
+        "95"
+      ],
+      "input_blob_sha256": "6f1562aa9f493b9806254c35da02d2a57ccd9a5b326634054417cff5aea6dacd"
+    },
+    {
+      "mode": "baseplain",
+      "round": 5,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 4.227298259735107,
+      "loadavg": [
+        31.3154296875,
+        14.171875,
+        10.916015625
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/tmp/qwen-dg002-base",
+        "baseplain",
+        "95"
+      ],
+      "input_blob_sha256": "6f1562aa9f493b9806254c35da02d2a57ccd9a5b326634054417cff5aea6dacd"
+    },
+    {
+      "mode": "baseplain",
+      "round": 6,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 4.327102184295654,
+      "loadavg": [
+        34.89404296875,
+        15.19873046875,
+        11.265625
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/tmp/qwen-dg002-base",
+        "baseplain",
+        "95"
+      ],
+      "input_blob_sha256": "6f1562aa9f493b9806254c35da02d2a57ccd9a5b326634054417cff5aea6dacd"
+    },
+    {
+      "mode": "baseplain",
+      "round": 7,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 4.175543308258057,
+      "loadavg": [
+        37.86572265625,
+        16.14208984375,
+        11.59228515625
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/tmp/qwen-dg002-base",
+        "baseplain",
+        "95"
+      ],
+      "input_blob_sha256": "6f1562aa9f493b9806254c35da02d2a57ccd9a5b326634054417cff5aea6dacd"
+    },
+    {
+      "mode": "baseplain",
+      "round": 8,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.9750254154205322,
+      "loadavg": [
+        37.86572265625,
+        16.14208984375,
+        11.59228515625
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/tmp/qwen-dg002-base",
+        "baseplain",
+        "95"
+      ],
+      "input_blob_sha256": "6f1562aa9f493b9806254c35da02d2a57ccd9a5b326634054417cff5aea6dacd"
+    },
+    {
+      "mode": "baseplain",
+      "round": 9,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.9761412143707275,
+      "loadavg": [
+        40.51953125,
+        17.05322265625,
+        11.91162109375
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/tmp/qwen-dg002-base",
+        "baseplain",
+        "95"
+      ],
+      "input_blob_sha256": "6f1562aa9f493b9806254c35da02d2a57ccd9a5b326634054417cff5aea6dacd"
+    },
+    {
+      "mode": "baseplain",
+      "round": 10,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 4.426283121109009,
+      "loadavg": [
+        43.76123046875,
+        18.115234375,
+        12.28271484375
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/tmp/qwen-dg002-base",
+        "baseplain",
+        "95"
+      ],
+      "input_blob_sha256": "6f1562aa9f493b9806254c35da02d2a57ccd9a5b326634054417cff5aea6dacd"
+    },
+    {
+      "mode": "baseplain",
+      "round": 11,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 4.176152944564819,
+      "loadavg": [
+        46.18310546875,
+        19.04345703125,
+        12.6142578125
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/tmp/qwen-dg002-base",
+        "baseplain",
+        "95"
+      ],
+      "input_blob_sha256": "6f1562aa9f493b9806254c35da02d2a57ccd9a5b326634054417cff5aea6dacd"
+    },
+    {
+      "mode": "baseplain",
+      "round": 12,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.8746581077575684,
+      "loadavg": [
+        48.41064453125,
+        19.9560546875,
+        12.9443359375
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/tmp/qwen-dg002-base",
+        "baseplain",
+        "95"
+      ],
+      "input_blob_sha256": "6f1562aa9f493b9806254c35da02d2a57ccd9a5b326634054417cff5aea6dacd"
+    },
+    {
+      "mode": "baseplain",
+      "round": 13,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.825841188430786,
+      "loadavg": [
+        48.41064453125,
+        19.9560546875,
+        12.9443359375
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/tmp/qwen-dg002-base",
+        "baseplain",
+        "95"
+      ],
+      "input_blob_sha256": "6f1562aa9f493b9806254c35da02d2a57ccd9a5b326634054417cff5aea6dacd"
+    },
+    {
+      "mode": "baseplain",
+      "round": 14,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.8755717277526855,
+      "loadavg": [
+        51.1005859375,
+        20.986328125,
+        13.3154296875
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/tmp/qwen-dg002-base",
+        "baseplain",
+        "95"
+      ],
+      "input_blob_sha256": "6f1562aa9f493b9806254c35da02d2a57ccd9a5b326634054417cff5aea6dacd"
+    },
+    {
+      "mode": "baseplain",
+      "round": 15,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 4.025107145309448,
+      "loadavg": [
+        52.8544921875,
+        21.85009765625,
+        13.63623046875
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/tmp/qwen-dg002-base",
+        "baseplain",
+        "95"
+      ],
+      "input_blob_sha256": "6f1562aa9f493b9806254c35da02d2a57ccd9a5b326634054417cff5aea6dacd"
+    },
+    {
+      "mode": "baseplain",
+      "round": 16,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 4.07620906829834,
+      "loadavg": [
+        54.1474609375,
+        22.63330078125,
+        13.93408203125
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/tmp/qwen-dg002-base",
+        "baseplain",
+        "95"
+      ],
+      "input_blob_sha256": "6f1562aa9f493b9806254c35da02d2a57ccd9a5b326634054417cff5aea6dacd"
+    },
+    {
+      "mode": "baseplain",
+      "round": 17,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.875311851501465,
+      "loadavg": [
+        55.7373046875,
+        23.486328125,
+        14.2568359375
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/tmp/qwen-dg002-base",
+        "baseplain",
+        "95"
+      ],
+      "input_blob_sha256": "6f1562aa9f493b9806254c35da02d2a57ccd9a5b326634054417cff5aea6dacd"
+    },
+    {
+      "mode": "baseplain",
+      "round": 18,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.975083351135254,
+      "loadavg": [
+        55.7373046875,
+        23.486328125,
+        14.2568359375
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/tmp/qwen-dg002-base",
+        "baseplain",
+        "95"
+      ],
+      "input_blob_sha256": "6f1562aa9f493b9806254c35da02d2a57ccd9a5b326634054417cff5aea6dacd"
+    },
+    {
+      "mode": "baseplain",
+      "round": 19,
+      "rc": 1,
+      "timeout": false,
+      "elapsed": 6.031253814697266,
+      "loadavg": [
+        58.55224609375,
+        25.150390625,
+        14.8974609375
+      ],
+      "business_red": true,
+      "recovery_missing_kill": true,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/tmp/qwen-dg002-base",
+        "baseplain",
+        "95"
+      ],
+      "input_blob_sha256": "6f1562aa9f493b9806254c35da02d2a57ccd9a5b326634054417cff5aea6dacd"
+    },
+    {
+      "mode": "fixedplain",
+      "round": 1,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 5.128987073898315,
+      "loadavg": [
+        59.70947265625,
+        25.94482421875,
+        15.2099609375
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/home/is3/dw-defguide002",
+        "fixedplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "fixedplain",
+      "round": 2,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 4.175504446029663,
+      "loadavg": [
+        59.70947265625,
+        25.94482421875,
+        15.2099609375
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/home/is3/dw-defguide002",
+        "fixedplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "fixedplain",
+      "round": 3,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 4.2759435176849365,
+      "loadavg": [
+        60.77392578125,
+        26.72607421875,
+        15.5205078125
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/home/is3/dw-defguide002",
+        "fixedplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "fixedplain",
+      "round": 4,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 4.126700162887573,
+      "loadavg": [
+        61.67333984375,
+        27.47802734375,
+        15.82421875
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/home/is3/dw-defguide002",
+        "fixedplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "fixedplain",
+      "round": 5,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 4.377328634262085,
+      "loadavg": [
+        62.82080078125,
+        28.28369140625,
+        16.1474609375
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/home/is3/dw-defguide002",
+        "fixedplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "fixedplain",
+      "round": 6,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 4.527187824249268,
+      "loadavg": [
+        63.71630859375,
+        29.04296875,
+        16.45849609375
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/home/is3/dw-defguide002",
+        "fixedplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "fixedplain",
+      "round": 7,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.7754263877868652,
+      "loadavg": [
+        64.3798828125,
+        29.75634765625,
+        16.7568359375
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/home/is3/dw-defguide002",
+        "fixedplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "fixedplain",
+      "round": 8,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.5242552757263184,
+      "loadavg": [
+        64.3798828125,
+        29.75634765625,
+        16.7568359375
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/home/is3/dw-defguide002",
+        "fixedplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "fixedplain",
+      "round": 9,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.8257620334625244,
+      "loadavg": [
+        65.150390625,
+        30.4912109375,
+        17.064453125
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/home/is3/dw-defguide002",
+        "fixedplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "fixedplain",
+      "round": 10,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 2.822584867477417,
+      "loadavg": [
+        65.779296875,
+        31.197265625,
+        17.365234375
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/home/is3/dw-defguide002",
+        "fixedplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "fixedplain",
+      "round": 11,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.823193073272705,
+      "loadavg": [
+        65.779296875,
+        31.197265625,
+        17.365234375
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/home/is3/dw-defguide002",
+        "fixedplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "fixedplain",
+      "round": 12,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.7258124351501465,
+      "loadavg": [
+        66.11767578125,
+        31.841796875,
+        17.64794921875
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/home/is3/dw-defguide002",
+        "fixedplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "fixedplain",
+      "round": 13,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.3238887786865234,
+      "loadavg": [
+        66.6689453125,
+        32.525390625,
+        17.9453125
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/home/is3/dw-defguide002",
+        "fixedplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "fixedplain",
+      "round": 14,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 2.923341751098633,
+      "loadavg": [
+        66.6689453125,
+        32.525390625,
+        17.9453125
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/home/is3/dw-defguide002",
+        "fixedplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "fixedplain",
+      "round": 15,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.3229176998138428,
+      "loadavg": [
+        67.57666015625,
+        33.28076171875,
+        18.26806640625
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/home/is3/dw-defguide002",
+        "fixedplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "fixedplain",
+      "round": 16,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 2.9217724800109863,
+      "loadavg": [
+        67.85107421875,
+        33.9072265625,
+        18.5517578125
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/home/is3/dw-defguide002",
+        "fixedplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "fixedplain",
+      "round": 17,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.3726420402526855,
+      "loadavg": [
+        67.85107421875,
+        33.9072265625,
+        18.5517578125
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/home/is3/dw-defguide002",
+        "fixedplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "fixedplain",
+      "round": 18,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.5730135440826416,
+      "loadavg": [
+        68.423828125,
+        34.58984375,
+        18.85498046875
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/home/is3/dw-defguide002",
+        "fixedplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "fixedplain",
+      "round": 19,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.122624158859253,
+      "loadavg": [
+        69.27099609375,
+        35.3271484375,
+        19.17822265625
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/home/is3/dw-defguide002",
+        "fixedplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "fixedplain",
+      "round": 20,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.071761131286621,
+      "loadavg": [
+        69.27099609375,
+        35.3271484375,
+        19.17822265625
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/home/is3/dw-defguide002",
+        "fixedplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "Aplain",
+      "round": 1,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.6234917640686035,
+      "loadavg": [
+        69.64990234375,
+        35.96923828125,
+        19.47314453125
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/home/is3/dw-defguide002",
+        "Aplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "Aplain",
+      "round": 2,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.524533748626709,
+      "loadavg": [
+        70.15869140625,
+        36.63427734375,
+        19.77685546875
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/home/is3/dw-defguide002",
+        "Aplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "Aplain",
+      "round": 3,
+      "rc": 1,
+      "timeout": false,
+      "elapsed": 5.379959583282471,
+      "loadavg": [
+        70.38623046875,
+        37.23828125,
+        20.06298828125
+      ],
+      "business_red": true,
+      "recovery_missing_kill": true,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/home/is3/dw-defguide002",
+        "Aplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "Bplain",
+      "round": 1,
+      "rc": 1,
+      "timeout": false,
+      "elapsed": 5.079969644546509,
+      "loadavg": [
+        70.35498046875,
+        37.7822265625,
+        20.33154296875
+      ],
+      "business_red": true,
+      "recovery_missing_kill": true,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-v4.py",
+        "/home/is3/dw-defguide002",
+        "Bplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "Cplain",
+      "round": 1,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.525211811065674,
+      "loadavg": [
+        70.72705078125,
+        38.400390625,
+        20.62548828125
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-c.py",
+        "/home/is3/dw-defguide002",
+        "Cplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "Cplain",
+      "round": 2,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.2736692428588867,
+      "loadavg": [
+        70.72705078125,
+        38.400390625,
+        20.62548828125
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-c.py",
+        "/home/is3/dw-defguide002",
+        "Cplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "Cplain",
+      "round": 3,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.3742504119873047,
+      "loadavg": [
+        70.8291015625,
+        38.95849609375,
+        20.90185546875
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-c.py",
+        "/home/is3/dw-defguide002",
+        "Cplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "Cplain",
+      "round": 4,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.3243961334228516,
+      "loadavg": [
+        71.00341796875,
+        39.52392578125,
+        21.18212890625
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-c.py",
+        "/home/is3/dw-defguide002",
+        "Cplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "Cplain",
+      "round": 5,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.073758840560913,
+      "loadavg": [
+        71.00341796875,
+        39.52392578125,
+        21.18212890625
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-c.py",
+        "/home/is3/dw-defguide002",
+        "Cplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "Cplain",
+      "round": 6,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.274397850036621,
+      "loadavg": [
+        71.32373046875,
+        40.11328125,
+        21.47119140625
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-c.py",
+        "/home/is3/dw-defguide002",
+        "Cplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "Cplain",
+      "round": 7,
+      "rc": 0,
+      "timeout": false,
+      "elapsed": 3.5252559185028076,
+      "loadavg": [
+        71.8583984375,
+        40.74267578125,
+        21.77490234375
+      ],
+      "business_red": false,
+      "recovery_missing_kill": false,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-c.py",
+        "/home/is3/dw-defguide002",
+        "Cplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    },
+    {
+      "mode": "Cplain",
+      "round": 8,
+      "rc": 1,
+      "timeout": false,
+      "elapsed": 5.229341983795166,
+      "loadavg": [
+        72.9111328125,
+        41.4775390625,
+        22.11474609375
+      ],
+      "business_red": true,
+      "recovery_missing_kill": true,
+      "command": [
+        "/tmp/qwen-defguide-venv/bin/python",
+        "/tmp/qwen-dg002-r2/guide002-case-c.py",
+        "/home/is3/dw-defguide002",
+        "Cplain",
+        "95"
+      ],
+      "input_blob_sha256": "244ec30f19dda88d8d550056bd56c215984d3cdda4b5697c5df118b7acb46056"
+    }
+  ],
+  "worker_pids": [
+    1248510,
+    1248511,
+    1248512,
+    1248513,
+    1248514,
+    1248515,
+    1248516,
+    1248517,
+    1248518,
+    1248519,
+    1248520,
+    1248521,
+    1248522,
+    1248523,
+    1248524,
+    1248525,
+    1248526,
+    1248527,
+    1248528,
+    1248529,
+    1248530,
+    1248531,
+    1248532,
+    1248533,
+    1248534,
+    1248535,
+    1248536,
+    1248537,
+    1248538,
+    1248539,
+    1248540,
+    1248541,
+    1248542,
+    1248543,
+    1248544,
+    1248545,
+    1248546,
+    1248547,
+    1248548,
+    1248549,
+    1248550,
+    1248551,
+    1248552,
+    1248553,
+    1248554,
+    1248555,
+    1248556,
+    1248557,
+    1248558,
+    1248559,
+    1248560,
+    1248561,
+    1248562,
+    1248563,
+    1248564,
+    1248565,
+    1248566,
+    1248567,
+    1248568,
+    1248569,
+    1248570,
+    1248571,
+    1248572,
+    1248573
+  ],
+  "summary": {
+    "baseplain": {
+      "rounds": 19,
+      "greens": 0,
+      "policy": "stop_at_first_red"
+    },
+    "fixedplain": {
+      "rounds": 20,
+      "greens": 20,
+      "policy": "all_green"
+    },
+    "Aplain": {
+      "rounds": 3,
+      "greens": 0,
+      "policy": "stop_at_first_red"
+    },
+    "Bplain": {
+      "rounds": 1,
+      "greens": 0,
+      "policy": "stop_at_first_red"
+    },
+    "Cplain": {
+      "rounds": 8,
+      "greens": 0,
+      "policy": "stop_at_first_red"
+    }
+  },
+  "end": "2026-12-03T13:52:35.272277+00:00",
+  "all_own_load_children_stopped": true
+}

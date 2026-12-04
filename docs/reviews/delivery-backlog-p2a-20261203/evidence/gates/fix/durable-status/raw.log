@@ -1,0 +1,6 @@
+test_local_acceptance_immediate_and_status_readonly_after_revoke (test_delivery_status.ReceiverBacklogDurableStatusTest.test_local_acceptance_immediate_and_status_readonly_after_revoke) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.091s
+
+OK

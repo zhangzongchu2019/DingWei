@@ -1,0 +1,7 @@
+{
+  "utc": "2026-12-03T16:40:45.041269+00:00",
+  "leader": "61c65c690d3b493799b844706f97da06",
+  "SOURCE": "3b8bd09f33403c02d8b4ca41b31465daddf8903f",
+  "mutation": "1/1 business red old anchor, isolated tree restored clean",
+  "new_full_gates": "build/PG/wholebrowser rerun; wholebrowser no early interrupt"
+}

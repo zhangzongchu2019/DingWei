@@ -1,0 +1,28 @@
+{
+  "order": [
+    "main-1",
+    "candidate-1",
+    "main-2",
+    "candidate-2",
+    "main-3",
+    "candidate-3"
+  ],
+  "main": "1d5941bc690182d7c54250833e665229f9614cb5",
+  "candidate": "3b8bd09f33403c02d8b4ca41b31465daddf8903f",
+  "case": "node view-service/renderer-flood-stress-regression.js",
+  "assertions": "unchanged RATE6000 / X0 min5000 / soft20000+100 / original 180sec deadline",
+  "other_gates": "no simultaneous build,PG,browser gate; source unchanged, no override",
+  "loadavg": "host-wide once/sec, not attribution",
+  "root_hashes": {
+    "1d5941bc690182d7c54250833e665229f9614cb5": {
+      "internal/m8/console_auth.go": "71f3459e471708a004146f338f1a4850944cf2cc31a678883b42cf1bb928ff4c",
+      "view-service/renderer-canary-sse.html": "6d9845be4df458a643443e4381ae9599f3eb58c676bbfcbabe69f390992e2603",
+      "view-service/renderer-flood-stress-regression.js": "e843e8df541e8321445a69b9061e03826ca01929e2be7a50fbb02aca38d2b7b2"
+    },
+    "3b8bd09f33403c02d8b4ca41b31465daddf8903f": {
+      "internal/m8/console_auth.go": "c2790a62fff30cf6eb668508210a6a849e2f0c56c6b4753bf5743f2b383e9b91",
+      "view-service/renderer-canary-sse.html": "6d9845be4df458a643443e4381ae9599f3eb58c676bbfcbabe69f390992e2603",
+      "view-service/renderer-flood-stress-regression.js": "e843e8df541e8321445a69b9061e03826ca01929e2be7a50fbb02aca38d2b7b2"
+    }
+  }
+}

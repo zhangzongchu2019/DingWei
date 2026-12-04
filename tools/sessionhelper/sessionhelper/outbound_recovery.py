@@ -91,6 +91,8 @@ class OutboundRecovery:
                 return await asyncio.to_thread(self.queue.status,request_id,actor_id=cap['sender_id'] if cap else None,sender_address=self.external_source())
             except (QueueCommitUnknown,QueueRejected,sqlite3.Error,OSError):
                 return {'phase':'unknown','accepted_by':'unknown','outcome':'unknown','request_id':request_id,'status_ref':request_id,'reason':'local_queue_unavailable','retryable':False}
+        # Backlog is advisory. Never start or await an extra network/storage
+        # query on original local acceptance or durable status critical paths.
         send.submit_request, send.status = submit, status
         return send
 
