@@ -1,0 +1,54 @@
+{
+  "tip": "6dca6b2e98851acb674e969f32049ed0706b90b0",
+  "all_existing_raw_log_stanza_count": 7220,
+  "raw_missing_from_Git": [],
+  "raw_Git_blob_mismatch": [],
+  "own_evidence_checksums": [
+    {
+      "directory": "docs/reviews/delivery-backlog-p2bc-20261203",
+      "rc": 0,
+      "items": 598
+    },
+    {
+      "directory": "docs/reviews/helper-progress-close-20261203",
+      "rc": 0,
+      "items": 1304
+    },
+    {
+      "directory": "docs/reviews/helper-progress-close-r2-20261204",
+      "rc": 0,
+      "items": 77
+    },
+    {
+      "directory": "docs/reviews/helper-progress-close-r2-followup-20261204",
+      "rc": 0,
+      "items": 275
+    },
+    {
+      "directory": "docs/reviews/helper-progress-close-r2-layout-attribution-20261204",
+      "rc": 0,
+      "items": 24
+    },
+    {
+      "directory": "docs/reviews/helper-progress-close-r2-safari-attribution-20261204",
+      "rc": 0,
+      "items": 24
+    },
+    {
+      "directory": "docs/reviews/helper-progress-close-r3-20261204",
+      "rc": 0,
+      "items": 60
+    },
+    {
+      "directory": "docs/reviews/helper-progress-close-r3-index-followup-20261204",
+      "rc": 0,
+      "items": 9
+    },
+    {
+      "directory": "docs/reviews/p2bc-r3-main-merge-20261204",
+      "rc": 0,
+      "items": 51
+    }
+  ],
+  "count_scope": "all existing worktree raw .log/.stanza, plus all nine P2bc/helper-progress task SHA256SUMS directories; not all inherited third-party checksum files"
+}
