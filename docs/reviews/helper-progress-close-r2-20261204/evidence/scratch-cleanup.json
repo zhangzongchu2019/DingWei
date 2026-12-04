@@ -1,0 +1,13 @@
+{
+  "utc_start": "2026-12-04T07:21:58.435373+00:00",
+  "utc_end": "2026-12-04T07:21:58.552962+00:00",
+  "path": "/data/ai-dev-data/c56bc2",
+  "removed": true,
+  "allocated_bytes_before": 712388608,
+  "evidence_tip_verified_before_delete": "2a52e1425c575f0d6438dcf7285ae1b1bd33cb43",
+  "ls_remote_before_delete": "2a52e1425c575f0d6438dcf7285ae1b1bd33cb43\trefs/heads/coder56solzzc/delivery-backlog-p2bc-20261203",
+  "only_this_task_scratch": true,
+  "shared_caches_and_other_worktrees_untouched": true,
+  "df_before": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1014003728384 297865928704  78% /\n/dev/vda3       474918653952  222881783808 232615432192  49% /data/ai-dev-data\n",
+  "df_after": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1014003728384 297865928704  78% /\n/dev/vda3       474918653952  222169399296 233327816704  49% /data/ai-dev-data\n"
+}

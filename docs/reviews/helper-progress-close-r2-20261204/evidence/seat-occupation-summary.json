@@ -1,0 +1,40 @@
+{
+  "scope": [
+    "/tmp",
+    "/data/ai-dev-data",
+    "/home/dev"
+  ],
+  "before": [
+    {
+      "path": "/tmp",
+      "bytes": 278749487104
+    },
+    {
+      "path": "/data/ai-dev-data",
+      "bytes": 162872705024
+    },
+    {
+      "path": "/home/dev",
+      "bytes": 6475833344
+    }
+  ],
+  "after": [
+    {
+      "path": "/tmp",
+      "bytes": 278804037632
+    },
+    {
+      "path": "/data/ai-dev-data",
+      "bytes": 162839867392
+    },
+    {
+      "path": "/home/dev",
+      "bytes": 6479638528
+    }
+  ],
+  "before_bytes": 448098025472,
+  "after_bytes": 448123543552,
+  "before_ended_utc": "2026-12-04T06:17:21.771977+00:00",
+  "after_ended_utc": "2026-12-04T07:29:56.744523+00:00",
+  "note": "目录遍历非原子、非独占物理占用；scratch是期间新建，删除量不可直接当作前后总差；不把其它活动/缓存变化归因本次。"
+}

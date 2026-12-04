@@ -66,3 +66,17 @@
 ## 可复核性与后续
 
 MANIFEST.json记录每件保存字节哈希及压缩前日志哈希；original-0036保留原证据哈希映射。VERIFY.py核所有件、96套清单、SOURCE及一行差异。OpenSpec 1.16.0 all strict rc0，90 passed／0 failed，原日志另附。本报告是执行结果，不作自验收；当前完整浏览器门仍红，不能宣称整件PASS或获得上线授权。
+
+## 已完成的清理与占用后读数
+
+2026-12-04T07:21:58Z，在首份结论2a52e1425c575f0d6438dcf7285ae1b1bd33cb43推送且ls-remote精确一致后，已删除本件scratch /data/ai-dev-data/c56bc2，删除前allocated 712388608字节（约0.712GB），路径现不存在。共享缓存和其它工作树未动；前后df原文在scratch-cleanup.json。
+
+同口径本席容器可见目录占用：448.098GB → 448.124GB；非独占配额、非原子快照，不能将期间所有变化归因清理。scratch为期间新建，释放量单独计算。分目录后读数如下：
+
+```text
+278804037632	/tmp
+162839867392	/data/ai-dev-data
+6479638528	/home/dev
+```
+
+后续证据提交仅补此清理记录与读数，产品仍固定SOURCE 5c1c9cc6。

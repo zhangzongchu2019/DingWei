@@ -384,6 +384,24 @@
     "gzip": false
   },
   {
+    "path": "evidence/scratch-cleanup.json",
+    "sha256": "dcb5b1c7da0279eaef15c2a3a49f1b2edaccf5dbd8938c1988e690e81eb324f6",
+    "original_sha256": "dcb5b1c7da0279eaef15c2a3a49f1b2edaccf5dbd8938c1988e690e81eb324f6",
+    "gzip": false
+  },
+  {
+    "path": "evidence/seat-occupation-summary.json",
+    "sha256": "7f74655503d54771d4c882aff69aac63ab37b166a431bad48d02a4eea9d971c0",
+    "original_sha256": "7f74655503d54771d4c882aff69aac63ab37b166a431bad48d02a4eea9d971c0",
+    "gzip": false
+  },
+  {
+    "path": "evidence/seat-visible-after-du.txt",
+    "sha256": "3b5dfc83f793ce828d4c17949ef1c537062983abdfd93c5b055f24883e04cc77",
+    "original_sha256": "3b5dfc83f793ce828d4c17949ef1c537062983abdfd93c5b055f24883e04cc77",
+    "gzip": false
+  },
+  {
     "path": "evidence/seat-visible-before-du.txt",
     "sha256": "66aa4a2be1b566b788e9b34527c7dc545ac313622f42e6ae1c906afcebde9946",
     "original_sha256": "66aa4a2be1b566b788e9b34527c7dc545ac313622f42e6ae1c906afcebde9946",
