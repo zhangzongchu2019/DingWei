@@ -1,0 +1,14 @@
+test_public_dcr_pkce_roundtrip_and_callback_once_business (test_lite_oauth.LiteOAuthTests.test_public_dcr_pkce_roundtrip_and_callback_once_business) ... FAIL
+
+======================================================================
+FAIL: test_public_dcr_pkce_roundtrip_and_callback_once_business (test_lite_oauth.LiteOAuthTests.test_public_dcr_pkce_roundtrip_and_callback_once_business)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/ai-dev-data/c56-lite-l02-scratch/mutations/pkce/tools/sessionhelper/tests/test_lite_oauth.py", line 25, in test_public_dcr_pkce_roundtrip_and_callback_once_business
+    self.assertTrue(finished,'L02_CODE_S256_MUST_COMPLETE')
+AssertionError: False is not true : L02_CODE_S256_MUST_COMPLETE
+
+----------------------------------------------------------------------
+Ran 1 test in 0.100s
+
+FAILED (failures=1)

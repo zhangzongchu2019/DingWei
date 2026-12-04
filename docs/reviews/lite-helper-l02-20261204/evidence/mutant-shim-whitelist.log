@@ -1,0 +1,15 @@
+test_shim_rejects_internal_before_ipc_business (test_lite_profile.LiteProfileTests.test_shim_rejects_internal_before_ipc_business) ... FAIL
+
+======================================================================
+FAIL: test_shim_rejects_internal_before_ipc_business (test_lite_profile.LiteProfileTests.test_shim_rejects_internal_before_ipc_business)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/ai-dev-data/c56-lite-l02-scratch/mutations-source2/shim-whitelist/tools/sessionhelper/tests/test_lite_profile.py", line 40, in test_shim_rejects_internal_before_ipc_business
+    self.assertTrue(result.result['isError'],'L02_SHIM_INTERNAL_CALLS_ZERO');self.assertEqual(calls,[],'L02_SHIM_INTERNAL_CALLS_ZERO')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : L02_SHIM_INTERNAL_CALLS_ZERO
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

@@ -1,0 +1,14 @@
+test_child_environment_and_config_no_bearer_business (test_lite_identity.LiteIdentityTests.test_child_environment_and_config_no_bearer_business) ... FAIL
+
+======================================================================
+FAIL: test_child_environment_and_config_no_bearer_business (test_lite_identity.LiteIdentityTests.test_child_environment_and_config_no_bearer_business)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/ai-dev-data/c56-lite-l02-scratch/mutations-source2/child-bearer/tools/sessionhelper/tests/test_lite_identity.py", line 51, in test_child_environment_and_config_no_bearer_business
+    self.assertNotIn(FAKE_BEARER,json.dumps([env,config]),'L02_CHILD_MUST_NEVER_RECEIVE_BEARER')
+AssertionError: 'synthetic-test-only-lite-bearer-not-a-real-credential' unexpectedly found in '[{"PATH": "/tmp/coder-0232-locked-venv/bin:/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin:/usr/local/bin:/usr/bin:/bin", "HOME": "/tmp/li-jj8z2k6j", "LANG": "synthetic-test-only-lite-bearer-not-a-real-credential", "SH_PROFILE": "external", "DINGWEI_MCP_IPC_SOCK": "/tmp/li-jj8z2k6j/.dingwei-lite/identity/ipc.sock"}, {"command": "/tmp/coder-0232-locked-venv/bin/python3", "args": ["-I", "/data/ai-dev-data/c56-lite-l02-scratch/mutations-source2/child-bearer/tools/sessionhelper/sessionhelper/mcp_shim.py"], "env": {"SH_PROFILE": "external", "DINGWEI_MCP_IPC_SOCK": "/tmp/li-jj8z2k6j/.dingwei-lite/identity/ipc.sock"}}]' : L02_CHILD_MUST_NEVER_RECEIVE_BEARER
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+FAILED (failures=1)

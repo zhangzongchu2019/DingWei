@@ -1,0 +1,17 @@
+test_wrong_issuer_business (test_lite_oauth.LiteOAuthTests.test_wrong_issuer_business) ... FAIL
+
+======================================================================
+FAIL: test_wrong_issuer_business (test_lite_oauth.LiteOAuthTests.test_wrong_issuer_business)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/ai-dev-data/c56-lite-l02-scratch/mutations-source2/issuer-binding/tools/sessionhelper/tests/test_lite_oauth.py", line 36, in test_wrong_issuer_business
+    def test_wrong_issuer_business(self):self._reject_callback(iss='http://127.0.0.1:1')
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/ai-dev-data/c56-lite-l02-scratch/mutations-source2/issuer-binding/tools/sessionhelper/tests/test_lite_oauth.py", line 41, in _reject_callback
+    self.assertEqual(accepted,400,'L02_UNBOUND_CALLBACK_MUST_NOT_ACCEPT')
+AssertionError: 200 != 400 : L02_UNBOUND_CALLBACK_MUST_NOT_ACCEPT
+
+----------------------------------------------------------------------
+Ran 1 test in 0.085s
+
+FAILED (failures=1)
