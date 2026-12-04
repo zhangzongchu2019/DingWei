@@ -18,3 +18,5 @@
 2026-12-04 coder56solzzc，尚未冻结SOURCE：0126确认后完成DDL/PG/旧与N3接线；旧账本形状、TTL/撤销和跨席/锁等待等定向PG已绿，默认内部HTML字面量保持。C/W第三轮覆盖多席选择与同principal仍限单seat；下一步冻结后完整PG strict/race3/canonical/具名刀与证据。旧红全部保留，真实飞书/终端帧NOT_RUN。
 
 冻结前验证：仓储/依赖/租户三质量闸rc0；PG第五轮定向rc0，Chrome/WebKit旧与N3两模式均0，包含原生多席选择和同principal仍限指定seat。下一步冻结SOURCE，完整门与独立撤修副本；原PG夹具必填项/账本钉值/表单Origin首红保留。
+
+SOURCE97e59b4f完整门在本席审查发现CSP仅self挡飞书跨源form重定向后主动SIGTERM，原进程rc143/未完成，不报绿；仅改夹具为跨源假提供者时两引擎均红在L03_CROSS_ORIGIN_AUTHORIZATION_REDIRECT_ALLOWED。追加修复只放服务端配置的授权origin，默认加载仍none；新夹具跨源两引擎旧/N3/多席均绿。下一步新SOURCE重跑所有完整门。

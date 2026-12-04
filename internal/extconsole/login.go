@@ -33,18 +33,32 @@ type pendingLogin struct {
 // Pending attempts are bounded and one-time. Restart invalidates only pending
 // attempts; authenticated Console sessions remain authoritative in PG.
 type Login struct {
-	Service *Service
-	OAuth   feishulogin.OAuthClient
-	Origin  string
-	mu      sync.Mutex
-	pending map[string]pendingLogin
+	Service         *Service
+	OAuth           feishulogin.OAuthClient
+	Origin          string
+	authorizeOrigin string
+	mu              sync.Mutex
+	pending         map[string]pendingLogin
 }
 
 func NewLogin(service *Service, oauth feishulogin.OAuthClient, origin string) (*Login, error) {
 	if !service.configured() || oauth == nil || !ValidOrigin(origin) {
 		return nil, ErrUnavailable
 	}
-	return &Login{Service: service, OAuth: oauth, Origin: origin, pending: make(map[string]pendingLogin)}, nil
+	// This formats a URL only; it performs no exchange and creates no attempt.
+	authorize, err := oauth.AuthorizationURL("configuration-origin-check", origin+"/console/ext/login/callback")
+	if err != nil {
+		return nil, ErrUnavailable
+	}
+	u, err := url.Parse(authorize)
+	if err != nil || u.Scheme != "https" || u.Host == "" || u.User != nil {
+		return nil, ErrUnavailable
+	}
+	authorizeOrigin := u.Scheme + "://" + u.Host
+	if !ValidOrigin(authorizeOrigin) {
+		return nil, ErrUnavailable
+	}
+	return &Login{Service: service, OAuth: oauth, Origin: origin, authorizeOrigin: authorizeOrigin, pending: make(map[string]pendingLogin)}, nil
 }
 
 func (l *Login) RedirectURI() string { return l.Origin + "/console/ext/login/callback" }
@@ -128,6 +142,9 @@ func (l *Login) sameOrigin(r *http.Request) bool { return r.Header.Get("Origin")
 
 func (l *Login) Page(w http.ResponseWriter, r *http.Request) {
 	Headers(w)
+	// Native form redirects are subject to form-action as well. Only the
+	// server-configured identity origin may receive this authorization navigation.
+	w.Header().Set("Content-Security-Policy", "default-src 'none'; form-action 'self' "+l.authorizeOrigin+"; base-uri 'none'; frame-ancestors 'none'")
 	// Native same-origin POST forms need a non-null Origin. This URL contains no
 	// callback code/state; cross-origin navigation still receives no referrer.
 	w.Header().Set("Referrer-Policy", "same-origin")
@@ -157,7 +174,7 @@ func (l *Login) Start(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	u, err := url.Parse(authorize)
-	if err != nil || u.Scheme != "https" || u.Host == "" || u.User != nil {
+	if err != nil || u.Scheme != "https" || u.Host == "" || u.User != nil || u.Scheme+"://"+u.Host != l.authorizeOrigin {
 		deny(w)
 		return
 	}

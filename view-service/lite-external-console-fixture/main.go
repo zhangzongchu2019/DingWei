@@ -30,16 +30,17 @@ import (
 )
 
 type fakeOAuth struct {
-	origin    string
-	badTenant atomic.Bool
-	exchanges atomic.Int32
+	origin          string
+	authorizeOrigin string
+	badTenant       atomic.Bool
+	exchanges       atomic.Int32
 }
 
 func (f *fakeOAuth) AuthorizationURL(state, redirect string) (string, error) {
 	if redirect != f.origin+"/console/ext/login/callback" {
 		return "", errors.New("redirect rejected")
 	}
-	return f.origin + "/_fake/authorize?" + url.Values{"state": {state}}.Encode(), nil
+	return f.authorizeOrigin + "/_fake/authorize?" + url.Values{"state": {state}}.Encode(), nil
 }
 func (f *fakeOAuth) ExchangeCode(_ context.Context, code, redirect string) (feishulogin.UserAccessToken, error) {
 	if code != "synthetic-code" || redirect != f.origin+"/console/ext/login/callback" {
@@ -161,7 +162,10 @@ func run() error {
 	if _, err = f.Pool.Exec(ctx, f.Access, `UPDATE np_extseat_token SET audience=$1`, f.PG.Resource); err != nil {
 		return err
 	}
-	oauth := &fakeOAuth{origin: server.URL}
+	providerMux := http.NewServeMux()
+	provider := httptest.NewTLSServer(providerMux)
+	defer provider.Close()
+	oauth := &fakeOAuth{origin: server.URL, authorizeOrigin: provider.URL}
 	login, err := extconsole.NewLogin(f.Service, oauth, server.URL)
 	if err != nil {
 		return err
@@ -178,13 +182,13 @@ func run() error {
 	for _, path := range []string{"/api/console/agents", "/api/console/agent-groups", "/api/console/specs", "/api/console/helper-updates", "/api/console/platform"} {
 		mux.HandleFunc("GET "+path, hub.RequireConsolePrincipal(func(w http.ResponseWriter, r *http.Request) { io.WriteString(w, "INTERNAL_PRIVATE_SENTINEL") }))
 	}
-	mux.HandleFunc("GET /_fake/authorize", func(w http.ResponseWriter, r *http.Request) {
+	providerMux.HandleFunc("GET /_fake/authorize", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/html")
 		state := r.URL.Query().Get("state")
-		fmt.Fprint(w, `<!doctype html><title>Local fake identity</title><a id=approve href="/console/ext/login/callback?state=`+html.EscapeString(state)+`&amp;code=synthetic-code">Approve local test</a>`)
+		fmt.Fprint(w, `<!doctype html><title>Local fake identity</title><a id=approve href="`+server.URL+`/console/ext/login/callback?state=`+html.EscapeString(state)+`&amp;code=synthetic-code">Approve local test</a>`)
 	})
 	emit := func(value any) { json.NewEncoder(os.Stdout).Encode(value) }
-	emit(map[string]any{"url": server.URL, "n3": *n3})
+	emit(map[string]any{"url": server.URL, "identity_url": provider.URL, "n3": *n3})
 	scanner := bufio.NewScanner(os.Stdin)
 	for scanner.Scan() {
 		var command struct {

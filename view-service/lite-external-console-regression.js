@@ -15,9 +15,10 @@ function fixture(n3){
  try{for(const n3 of [false,true]){
   const f=fixture(n3);let context;
   try{
-   const {url}=await f.next();context=await browser.newContext({ignoreHTTPSErrors:true});const page=await context.newPage();let foreignRequests=0;
-   await context.route('**/*',route=>{if(new URL(route.request().url()).origin!==url){foreignRequests++;return route.abort()}return route.continue()});
-   await page.goto(url+'/console/login');await page.locator('#externalSeatLogin').click();const [startResponse]=await Promise.all([page.waitForNavigation(),page.locator('#externalLogin').click()]);assert.strictEqual(startResponse.status(),200,'L03_NATIVE_LOGIN_FORM_ACCEPTED');await page.locator('#approve').click();await page.waitForURL(url+'/console/ext/seat-a');
+   const {url,identity_url}=await f.next();context=await browser.newContext({ignoreHTTPSErrors:true});const page=await context.newPage();let foreignRequests=0;
+   await context.route('**/*',route=>{if(![url,identity_url].includes(new URL(route.request().url()).origin)){foreignRequests++;return route.abort()}return route.continue()});
+   const beginLogin=async()=>{await page.locator('#externalLogin').click();let reached=false;try{await page.waitForURL(u=>u.origin===identity_url&&u.pathname==='/_fake/authorize',{timeout:5000});reached=true}catch{}assert(reached,'L03_CROSS_ORIGIN_AUTHORIZATION_REDIRECT_ALLOWED');await page.locator('#approve').click()};
+   await page.goto(url+'/console/login');await page.locator('#externalSeatLogin').click();await beginLogin();await page.waitForURL(url+'/console/ext/seat-a');
    assert.strictEqual(await page.locator('#ownSeat').textContent(),'litea.owner','L03_BROWSER_OWN_SEAT_ONLY');
    let cookies=await context.cookies();const ext=cookies.find(c=>c.name==='dw_extconsole');assert(ext&&ext.secure&&ext.httpOnly&&ext.sameSite==='Lax','L03_BROWSER_COOKIE_FLAGS');assert(!cookies.some(c=>['dw_console_session','dw_np_session'].includes(c.name)),'L03_NO_INTERNAL_COOKIE');
    assert(!(await page.content()).includes(ext.value),'L03_COOKIE_NEVER_IN_HTML');
@@ -31,8 +32,8 @@ function fixture(n3){
    const counts=await f.command('counts');assert.strictEqual(counts.users,1);assert.strictEqual(counts.agents,2);assert.strictEqual(counts.sessions,1,'L03_NO_INTERNAL_PRINCIPAL_CREATED');
    const internalOnly=await browser.newContext({ignoreHTTPSErrors:true});await internalOnly.addCookies([{name:'dw_console_session',value:ext.value,url}]);response=await internalOnly.request.get(url+'/api/console/ext/seat-a/session');assert.strictEqual(response.status(),401,'L03_INTERNAL_COOKIE_CANNOT_AUTH_EXTERNAL');await internalOnly.close();
    await f.command('revoke');for(const method of ['get','post']){response=await context.request[method](url+'/api/console/ext/seat-a/'+(method==='get'?'session':'logout'),{headers:{Origin:url},maxRedirects:0});assert.strictEqual(response.status(),401,'L03_BROWSER_REVOKED_READ_WRITE_DENIED')}
-   await f.command('reset');await f.command('bad-tenant');await context.clearCookies();await page.goto(url+'/console/ext/login');await page.locator('#externalLogin').click();await page.locator('#approve').click();assert.strictEqual((await f.command('counts')).sessions,1,'L03_BROWSER_CROSS_TENANT_NO_SESSION_WRITE');assert(!(await context.cookies()).some(c=>c.name==='dw_extconsole'));
-   await f.command('reset');await f.command('add-own-seat');await context.clearCookies();await page.goto(url+'/console/ext/login');await page.locator('#externalLogin').click();await page.locator('#approve').click();await page.waitForURL(url+'/console/ext/login/select');
+   await f.command('reset');await f.command('bad-tenant');await context.clearCookies();await page.goto(url+'/console/ext/login');await beginLogin();assert.strictEqual((await f.command('counts')).sessions,1,'L03_BROWSER_CROSS_TENANT_NO_SESSION_WRITE');assert(!(await context.cookies()).some(c=>c.name==='dw_extconsole'));
+   await f.command('reset');await f.command('add-own-seat');await context.clearCookies();await page.goto(url+'/console/ext/login');await beginLogin();await page.waitForURL(url+'/console/ext/login/select');
    assert(!new URL(page.url()).search,'L03_SELECTION_URL_HAS_NO_CALLBACK_CODE');assert.strictEqual((await f.command('counts')).sessions,1,'L03_MULTI_SEAT_NO_AUTOMATIC_SESSION');
    await page.getByRole('button',{name:'liteb.owner',exact:true}).click();await page.waitForURL(url+'/console/ext/seat-b');assert.strictEqual(await page.locator('#ownSeat').textContent(),'liteb.owner');
    response=await context.request.get(url+'/api/console/ext/seat-a/session');assert.strictEqual(response.status(),401,'L03_SAME_PRINCIPAL_STILL_BOUND_TO_ONE_SEAT');assert.strictEqual((await f.command('counts')).sessions,2);

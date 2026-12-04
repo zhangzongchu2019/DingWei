@@ -12,3 +12,5 @@ OAuth状态绑定随机一次性state和同浏览器HttpOnly cookie、固定服�
 
 实现细化：callback的多席选择用新一次性选择cookie及固定/login/select文档，不在含OAuth code的URL渲染原生表单。无秘密URL的原生表单使用same-origin Referrer-Policy以保留正常Origin；callback及API保持no-referrer。旧#console额外浏览器nonce仅外部后备使用，原内部ticket语义保留；无可信sender tenant或多席时拒绝并引导独立OAuth选择，不猜身份。
 0126获确认后已增加CREATE-only DDL与PG后端；每次现核不续租。状态页尚无终端帧，不作L05闭环。PG测试证明令牌与会话期限不变、旧表shape和旧账本digest不变。
+
+CSP追加：原生form重定向到飞书也受form-action约束。NewLogin只格式化既有OAuthClient URL取得固定授权origin（不发请求/不建state），Page的form-action仅self+该origin，Start返回origin也必须逐字相同；default-src仍none，普通选择/退出form仍仅self。跨源假身份服务是第二个隔离TLS loopback origin，修前两引擎具名红、修后两引擎绿。

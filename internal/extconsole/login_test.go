@@ -288,6 +288,16 @@ func TestL03LoginStartOriginAndPendingBound(t *testing.T) {
 	}
 }
 
+func TestL03LoginCSPAllowsOnlyConfiguredIdentityOrigin(t *testing.T) {
+	f := setupLogin(t)
+	w := httptest.NewRecorder()
+	f.l.Page(w, httptest.NewRequest("GET", "https://console.invalid/console/ext/login", nil))
+	csp := w.Header().Get("Content-Security-Policy")
+	if !strings.Contains(csp, "form-action 'self' https://local-fake.invalid;") || strings.Contains(csp, "*") || !strings.Contains(csp, "default-src 'none'") {
+		t.Fatal("L03_CSP_EXACT_IDENTITY_ORIGIN_ONLY")
+	}
+}
+
 func TestL03ServiceRejectsBearerAndMissingProofBeforeBackend(t *testing.T) {
 	f := setupLogin(t)
 	for _, raw := range []string{"", strings.Repeat("a", 32) + "." + strings.Repeat("b", 64), "not-a-cookie"} {
