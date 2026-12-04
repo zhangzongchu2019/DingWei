@@ -111,6 +111,23 @@ func TestConsolePWAMetadataDoesNotChangeLegacyPath(t *testing.T) {
 	}
 }
 
+func TestConsolePWARealConsoleControlsStayInToolbar(t *testing.T) {
+	// Exercise the production template, including the backlog panel between the
+	// toolbar and panes. A synthetic adjacent toolbar/panes fixture misses this.
+	got := addConsolePWAMetadata(consolePageHTML)
+	toolbarAt := strings.Index(got, `<div class=console-toprow>`)
+	toolbarEnd := strings.Index(got, `</div><div id=receiverBacklogPanel`)
+	controlsAt := strings.Index(got, `id="pwaControls" class="pwa-toolbar-controls"`)
+	backlogAt := strings.Index(got, `<div id=receiverBacklogPanel`)
+	panesAt := strings.Index(got, `<div id=panes>`)
+	if toolbarAt < 0 || toolbarEnd < toolbarAt || controlsAt < toolbarAt || controlsAt >= toolbarEnd {
+		t.Fatalf("PWA_REAL_CONSOLE_CONTROLS_IN_TOOLBAR: toolbar=%d end=%d controls=%d; production template must not take the fixed-position fallback", toolbarAt, toolbarEnd, controlsAt)
+	}
+	if strings.Count(got, `id="pwaControls"`) != 1 || backlogAt <= toolbarEnd || panesAt <= backlogAt {
+		t.Fatalf("PWA_REAL_CONSOLE_SIBLINGS_PRESERVED: controls=%d backlog=%d panes=%d", strings.Count(got, `id="pwaControls"`), backlogAt, panesAt)
+	}
+}
+
 func TestConsolePWAHTMLAndLoginRemainNoStore(t *testing.T) {
 	for name, handler := range map[string]func(*Hub, http.ResponseWriter, *http.Request){
 		"console":       (*Hub).HandleConsolePage,
