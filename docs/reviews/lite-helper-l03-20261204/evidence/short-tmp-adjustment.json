@@ -1,0 +1,16 @@
+{
+  "SOURCE": "baa4ec3f24bc4fd14bc0ae03e39748b7bf9ad806",
+  "at": "2026-12-04T14:59:57.088385+00:00",
+  "old_TMPDIR": "/data/ai-dev-data/c56-lite-l03-scratch/tmp",
+  "TMPDIR": "/data/c56l03-t",
+  "symlink_target": "/data/ai-dev-data/c56-lite-l03-scratch/tmp",
+  "reason": "long path made actual helper Unix socket108 bytes >107, original PG full red retained",
+  "source_changes": false,
+  "rows": [
+    {
+      "pid": 432740,
+      "pgid": 432740,
+      "action": "SIGTERM own long-TMP race incomplete; switch env only"
+    }
+  ]
+}

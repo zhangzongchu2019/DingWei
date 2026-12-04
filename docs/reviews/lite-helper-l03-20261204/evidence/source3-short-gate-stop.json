@@ -1,0 +1,9 @@
+{
+  "SOURCE": "baa4ec3f24bc4fd14bc0ae03e39748b7bf9ad806",
+  "native_exit_rc": {
+    "pg-short-full": 143,
+    "race-short-three": 143
+  },
+  "aggregate": "INCOMPLETE; stopped own argument-matched gate groups before extwire test-only fix; /proc scan raced an unrelated exiting pid after signals, metadata reconstructed from native exits",
+  "at": "2026-12-04T15:07:52.711877+00:00"
+}

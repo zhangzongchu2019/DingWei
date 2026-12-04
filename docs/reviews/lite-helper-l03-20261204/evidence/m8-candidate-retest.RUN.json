@@ -1,0 +1,17 @@
+{
+  "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "cmd": [
+    "go",
+    "test",
+    "-json",
+    "-p=1",
+    "-count=1",
+    "-timeout=30m",
+    "./internal/m8"
+  ],
+  "rc": 0,
+  "label": "candidate",
+  "start": "2026-12-04T15:27:18.347897+00:00",
+  "end": "2026-12-04T15:38:10.813710+00:00",
+  "status_after": ""
+}

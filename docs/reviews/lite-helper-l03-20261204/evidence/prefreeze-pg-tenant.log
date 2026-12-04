@@ -1,0 +1,4 @@
+=== RUN   TestL03PGCrossTenantLoginDenied
+--- PASS: TestL03PGCrossTenantLoginDenied (1.01s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/extconsole	1.011s

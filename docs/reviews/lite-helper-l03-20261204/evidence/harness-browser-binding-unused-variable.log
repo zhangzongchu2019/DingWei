@@ -1,0 +1,5 @@
+# github.com/zhangzongchu2019/dingwei/internal/extconsole [github.com/zhangzongchu2019/dingwei/internal/extconsole.test]
+internal/extconsole/login.go:125:2: browser declared and not used
+{"Time":"2026-12-04T14:47:23.153618019Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole"}
+{"Time":"2026-12-04T14:47:23.153691882Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Output":"FAIL\tgithub.com/zhangzongchu2019/dingwei/internal/extconsole [build failed]\n"}
+{"Time":"2026-12-04T14:47:23.153702791Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Elapsed":0}

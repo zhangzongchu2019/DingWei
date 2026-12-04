@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-04T17:17:08.908629+00:00",
+  "method": "only uid-owned PPID1 postgres -D under task S/T after all gates; soft TERM; no shared server touched",
+  "stopped": [
+    {
+      "pid": 580233,
+      "data_dir": "/data/ai-dev-data/c56-lite-l03-scratch/tmp/dingwei-pgtest-3737039998/data",
+      "cwd": "/data/ai-dev-data/c56-lite-l03-scratch/tmp/dingwei-pgtest-3737039998/data",
+      "owner_uid": 1001,
+      "ppid": 1,
+      "signal": "TERM",
+      "start_ticks": "418805628"
+    }
+  ],
+  "remaining": []
+}

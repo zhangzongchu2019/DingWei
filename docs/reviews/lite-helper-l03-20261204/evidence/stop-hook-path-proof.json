@@ -1,0 +1,1 @@
+[{"case": "short-real", "accepted": true}, {"case": "short-symlink", "accepted": false, "error": "unsafe parent"}]

@@ -1,0 +1,38 @@
+=== RUN   TestL03IndependentCookieAndHashOnly
+--- PASS: TestL03IndependentCookieAndHashOnly (0.00s)
+=== RUN   TestL03CallbackWrongBrowserAndDuplicatesHaveZeroExchange
+=== RUN   TestL03CallbackWrongBrowserAndDuplicatesHaveZeroExchange/no-cookie
+=== RUN   TestL03CallbackWrongBrowserAndDuplicatesHaveZeroExchange/wrong-cookie
+=== RUN   TestL03CallbackWrongBrowserAndDuplicatesHaveZeroExchange/duplicate-cookie
+=== RUN   TestL03CallbackWrongBrowserAndDuplicatesHaveZeroExchange/duplicate-state
+=== RUN   TestL03CallbackWrongBrowserAndDuplicatesHaveZeroExchange/wrong-state
+=== RUN   TestL03CallbackWrongBrowserAndDuplicatesHaveZeroExchange/extra-field
+--- PASS: TestL03CallbackWrongBrowserAndDuplicatesHaveZeroExchange (0.00s)
+    --- PASS: TestL03CallbackWrongBrowserAndDuplicatesHaveZeroExchange/no-cookie (0.00s)
+    --- PASS: TestL03CallbackWrongBrowserAndDuplicatesHaveZeroExchange/wrong-cookie (0.00s)
+    --- PASS: TestL03CallbackWrongBrowserAndDuplicatesHaveZeroExchange/duplicate-cookie (0.00s)
+    --- PASS: TestL03CallbackWrongBrowserAndDuplicatesHaveZeroExchange/duplicate-state (0.00s)
+    --- PASS: TestL03CallbackWrongBrowserAndDuplicatesHaveZeroExchange/wrong-state (0.00s)
+    --- PASS: TestL03CallbackWrongBrowserAndDuplicatesHaveZeroExchange/extra-field (0.00s)
+=== RUN   TestL03CrossTenantLoginDeniedBeforeBackend
+--- PASS: TestL03CrossTenantLoginDeniedBeforeBackend (0.00s)
+=== RUN   TestL03UnmappedIdentityCannotCreate
+--- PASS: TestL03UnmappedIdentityCannotCreate (0.00s)
+=== RUN   TestL03ExpiredAndRolledBackClockNeverExchange
+=== RUN   TestL03ExpiredAndRolledBackClockNeverExchange/5m0s
+=== RUN   TestL03ExpiredAndRolledBackClockNeverExchange/-1ns
+--- PASS: TestL03ExpiredAndRolledBackClockNeverExchange (0.00s)
+    --- PASS: TestL03ExpiredAndRolledBackClockNeverExchange/5m0s (0.00s)
+    --- PASS: TestL03ExpiredAndRolledBackClockNeverExchange/-1ns (0.00s)
+=== RUN   TestL03SelectionClosedSetOneTimeAndSafeHTML
+=== RUN   TestL03SelectionClosedSetOneTimeAndSafeHTML/second-seat
+=== RUN   TestL03SelectionClosedSetOneTimeAndSafeHTML/foreign-seat
+--- PASS: TestL03SelectionClosedSetOneTimeAndSafeHTML (0.00s)
+    --- PASS: TestL03SelectionClosedSetOneTimeAndSafeHTML/second-seat (0.00s)
+    --- PASS: TestL03SelectionClosedSetOneTimeAndSafeHTML/foreign-seat (0.00s)
+=== RUN   TestL03LoginStartOriginAndPendingBound
+--- PASS: TestL03LoginStartOriginAndPendingBound (0.00s)
+=== RUN   TestL03ServiceRejectsBearerAndMissingProofBeforeBackend
+--- PASS: TestL03ServiceRejectsBearerAndMissingProofBeforeBackend (0.00s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/extconsole	0.005s

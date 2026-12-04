@@ -1,0 +1,1 @@
+{"all_ledger_rows_unchanged":true,"assertion":"L03_ACTUAL_PARENT_COMPONENT_BINARY_READS_ADDITIVE_SCHEMA","new_session_rows":1,"old":{"agents":2,"applied":0,"ledger":26,"skipped":25,"users":1},"real_hub_startup":"NOT_RUN; compiled prior migration/repository component binary only"}

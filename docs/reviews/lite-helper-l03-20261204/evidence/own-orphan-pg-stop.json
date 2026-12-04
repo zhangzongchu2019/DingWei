@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-04T14:53:01.371078+00:00",
+  "rows": [
+    {
+      "pid": 376699,
+      "argv": [
+        "/home/dev/.embedded-postgres-go/extracted/bin/postgres",
+        "-D",
+        "/data/ai-dev-data/c56-lite-l03-scratch/tmp/dingwei-pgtest-1387132134/data",
+        "-p",
+        "46025",
+        "-c",
+        "synchronous_commit=on",
+        "-c",
+        "fsync=on"
+      ],
+      "ppid": 1,
+      "action": "SIGTERM own orphaned synthetic PG from aborted source1 gate; no deletion"
+    }
+  ]
+}

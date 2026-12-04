@@ -1,0 +1,19 @@
+{
+  "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "label": "candidate",
+  "cmd": [
+    "go",
+    "test",
+    "-race",
+    "-json",
+    "-count=3",
+    "-timeout=15m",
+    "./internal/m8",
+    "-run",
+    "^TestR14S008ActualAgentLateReplyDoesNotRenew$"
+  ],
+  "rc": 0,
+  "data_race": false,
+  "start": "2026-12-04T16:29:26.378735+00:00",
+  "end": "2026-12-04T16:29:49.208897+00:00"
+}

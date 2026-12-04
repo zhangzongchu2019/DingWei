@@ -1,0 +1,18 @@
+{
+  "stage": "non-SQL prep, not an L03 delivery",
+  "top_level_pass": 8,
+  "all_pass": 18,
+  "unit_rc": 0,
+  "strict_rc": 0,
+  "migration_application": "0ed74977c768",
+  "migration_confirmed": false,
+  "sql_written": false,
+  "at": "2026-12-04T14:03:18.704445+00:00",
+  "NOT_RUN": [
+    "PG authority and migration",
+    "legacy/N3 wiring",
+    "browser dual engine",
+    "knives",
+    "race and full canonical gates"
+  ]
+}

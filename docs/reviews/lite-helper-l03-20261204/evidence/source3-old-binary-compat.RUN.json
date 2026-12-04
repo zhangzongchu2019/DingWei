@@ -1,0 +1,32 @@
+{
+  "SOURCE": "baa4ec3f24bc4fd14bc0ae03e39748b7bf9ad806",
+  "parent_binary_source": "4f836b667bb65dc1780a551565ea811c10b4d79c",
+  "rc": 0,
+  "commands": [
+    [
+      "go",
+      "build",
+      "-o",
+      "/data/ai-dev-data/c56-lite-l03-scratch/compat-old-probe",
+      "./cmd/l03-compat-probe"
+    ],
+    [
+      "go",
+      "build",
+      "-o",
+      "/data/ai-dev-data/c56-lite-l03-scratch/compat-new-probe",
+      "./cmd/l03-compat-probe"
+    ],
+    [
+      "/data/ai-dev-data/c56-lite-l03-scratch/compat-new-probe",
+      "/data/ai-dev-data/c56-lite-l03-scratch/compat-old-probe"
+    ]
+  ],
+  "start": "2026-12-04T14:50:11.946605+00:00",
+  "end": "2026-12-04T14:50:32.023456+00:00",
+  "scope": "actual compiled parent repository/migration component binary on isolated synthetic PG after0126; not full Hub startup",
+  "probe_sha256": {
+    "old": "4be679dcb808c7d04bfe90eabb9c70cf784190de9ab184da3c9720b08e86ce2c",
+    "new": "4e358337f106f10e1aae81e998e0d34500a19e4187e8ad8d8eb1f1ab2ed17686"
+  }
+}

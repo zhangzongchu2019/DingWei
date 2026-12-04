@@ -1,0 +1,30 @@
+{
+  "SOURCE": "baa4ec3f24bc4fd14bc0ae03e39748b7bf9ad806",
+  "name": "session-revocation",
+  "cmd": [
+    "go",
+    "test",
+    "-json",
+    "-count=1",
+    "-timeout=3m",
+    "./internal/extconsole",
+    "-run",
+    "^TestL03PGStaleSessionMatrix$/^session-revoked$"
+  ],
+  "rc": 1,
+  "oracle": "L03_STALE_SESSION_DENIED",
+  "business_red": true,
+  "failed_tests": [
+    "TestL03PGStaleSessionMatrix/session-revoked",
+    "TestL03PGStaleSessionMatrix"
+  ],
+  "edits": [
+    {
+      "file": "internal/extconsole/sessions_pg.go",
+      "before": "if revoked.Valid || now.Before(start) ||",
+      "after": "if now.Before(start) ||"
+    }
+  ],
+  "start": "2026-12-04T14:50:52.438710+00:00",
+  "end": "2026-12-04T14:51:01.500394+00:00"
+}

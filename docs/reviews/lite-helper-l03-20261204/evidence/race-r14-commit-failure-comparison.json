@@ -1,0 +1,40 @@
+[
+  {
+    "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+    "label": "candidate",
+    "cmd": [
+      "go",
+      "test",
+      "-race",
+      "-json",
+      "-count=3",
+      "-timeout=15m",
+      "./internal/m8",
+      "-run",
+      "^TestR14S019CommitFailureVisibleAndBlocked$"
+    ],
+    "rc": 0,
+    "data_race": false,
+    "start": "2026-12-04T16:36:37.249372+00:00",
+    "end": "2026-12-04T16:37:03.697104+00:00"
+  },
+  {
+    "SOURCE": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+    "label": "main",
+    "cmd": [
+      "go",
+      "test",
+      "-race",
+      "-json",
+      "-count=3",
+      "-timeout=15m",
+      "./internal/m8",
+      "-run",
+      "^TestR14S019CommitFailureVisibleAndBlocked$"
+    ],
+    "rc": 0,
+    "data_race": false,
+    "start": "2026-12-04T16:37:03.697364+00:00",
+    "end": "2026-12-04T16:37:28.271354+00:00"
+  }
+]

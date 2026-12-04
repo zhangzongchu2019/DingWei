@@ -1,0 +1,20 @@
+=== RUN   TestL03IndependentCookieAndHashOnly
+--- PASS: TestL03IndependentCookieAndHashOnly (0.00s)
+=== RUN   TestL03LoginCSPAllowsOnlyConfiguredIdentityOrigin
+--- PASS: TestL03LoginCSPAllowsOnlyConfiguredIdentityOrigin (0.00s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/extconsole	0.004s
+=== RUN   TestR53WiringPG
+2026/12/04 14:42:09 newplat migrate: applied 0001_core_baseline.sql, 0100_identity_baseline.sql, 0101_group_communication.sql, 0102_device_claim.sql, 0103_agent_last_source_r31.sql, 0104_np_session_created_at.sql, 0105_extseat.sql, 0106_tempgroup.sql, 0107_mcpgw_oauth.sql, 0108_extseat_short_name.sql, 0110_extseat_expect_reply.sql, 0111_extseat_feishu_copy.sql, 0112_np_agent_display_name.sql, 0113_extseat_groups.sql, 0114_agent_feishu_summary_copy.sql, 0115_mcpgw_dcr.sql, 0116_extseat_dedup.sql, 0117_live_consent_targets.sql, 0118_feishu_reply_route_phase1.sql, 0119_feishu_account_observation.sql, 0120_default_rules_distribution.sql, 0122_feishu_contacts.sql, 0126_extconsole_session.sql, 0200_hosted_r30_baseline.sql, 0201_hosted_node_access_r31.sql, 0300_console_transport_slot.sql
+2026/12/04 14:42:09 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/04 14:42:09 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+=== RUN   TestR53WiringPG/missing_key_keeps_hub
+2026/12/04 14:42:09 mcpgw OAuth disabled: invalid key file, missing migration, or incomplete configuration
+=== RUN   TestR53WiringPG/dcr_disabled_GET
+=== RUN   TestR53WiringPG/dcr_disabled_POST
+--- PASS: TestR53WiringPG (1.37s)
+    --- PASS: TestR53WiringPG/missing_key_keeps_hub (0.00s)
+    --- PASS: TestR53WiringPG/dcr_disabled_GET (0.00s)
+    --- PASS: TestR53WiringPG/dcr_disabled_POST (0.00s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/cmd/workpulse	1.382s

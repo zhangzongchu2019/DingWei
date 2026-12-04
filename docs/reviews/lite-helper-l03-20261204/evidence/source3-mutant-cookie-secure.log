@@ -1,0 +1,9 @@
+{"Time":"2026-12-04T14:52:20.05423694Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole"}
+{"Time":"2026-12-04T14:52:20.057254336Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03IndependentCookieAndHashOnly"}
+{"Time":"2026-12-04T14:52:20.057279843Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03IndependentCookieAndHashOnly","Output":"=== RUN   TestL03IndependentCookieAndHashOnly\n"}
+{"Time":"2026-12-04T14:52:20.057448297Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03IndependentCookieAndHashOnly","Output":"    login_test.go:131: L03_EXTERNAL_COOKIE_FLAGS_AND_TTL\n"}
+{"Time":"2026-12-04T14:52:20.057455416Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03IndependentCookieAndHashOnly","Output":"--- FAIL: TestL03IndependentCookieAndHashOnly (0.00s)\n"}
+{"Time":"2026-12-04T14:52:20.057460685Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03IndependentCookieAndHashOnly","Elapsed":0}
+{"Time":"2026-12-04T14:52:20.057473064Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Output":"FAIL\n"}
+{"Time":"2026-12-04T14:52:20.05782242Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Output":"FAIL\tgithub.com/zhangzongchu2019/dingwei/internal/extconsole\t0.003s\n"}
+{"Time":"2026-12-04T14:52:20.057838619Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Elapsed":0.004}

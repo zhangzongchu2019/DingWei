@@ -1,0 +1,10 @@
+{
+  "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "at": "2026-12-04T15:09:51.617091+00:00",
+  "compared_to": "baa4ec3f24bc4fd14bc0ae03e39748b7bf9ad806",
+  "all_changes": [
+    "internal/extwire/schema_test.go",
+    "openspec/changes/ext-helper-lite-l03/tasks.md"
+  ],
+  "status": ""
+}

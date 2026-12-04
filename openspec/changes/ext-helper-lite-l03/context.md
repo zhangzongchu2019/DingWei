@@ -9,3 +9,5 @@
 当前可推进非SQL的服务合同、OAuth状态/浏览器绑定与守卫；SQL及PG实现等报号确认。真实飞书、新凭据、系统依赖、注册生产回调、部署均不在当前执行范围；测试只用本地假OAuth和隔离PG。后续帧/输入为L05，不用L03身份门冒称真实View闭环。
 
 组长随后明确确认0126归lite L03，文件0126_extconsole_session.sql；远端全分支核无占用，下一号0127。资源门解除，可以写SQL。交件附DDL原文、仅新表无旧表改动、TTL/撤销语义、账本更新及PG strict完整包。
+
+SOURCE 6a28dbda97cf34c3a2333f0e03be37775c4452d9已追加合并r71结项main c3423c47，完整门与原始红项见docs/reviews/lite-helper-l03-20261204/REPORT.md。0126明确确认且只增新表。执行环境为本席隔离scratch及既有PG18.3/OpenSpec1.16.0/锁定Python/Playwright，不安装依赖；未做真实飞书/旧Hub HTTP服务启动/后续片或部署。

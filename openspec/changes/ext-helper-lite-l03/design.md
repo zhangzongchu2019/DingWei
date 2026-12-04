@@ -14,3 +14,5 @@ OAuth状态绑定随机一次性state和同浏览器HttpOnly cookie、固定服�
 0126获确认后已增加CREATE-only DDL与PG后端；每次现核不续租。状态页尚无终端帧，不作L05闭环。PG测试证明令牌与会话期限不变、旧表shape和旧账本digest不变。
 
 CSP追加：原生form重定向到飞书也受form-action约束。NewLogin只格式化既有OAuthClient URL取得固定授权origin（不发请求/不建state），Page的form-action仅self+该origin，Start返回origin也必须逐字相同；default-src仍none，普通选择/退出form仍仅self。跨源假身份服务是第二个隔离TLS loopback origin，修前两引擎具名红、修后两引擎绿。
+
+SOURCE 6a28dbda97cf34c3a2333f0e03be37775c4452d9已追加合并r71结项main c3423c47，完整门与原始红项见docs/reviews/lite-helper-l03-20261204/REPORT.md。0126明确确认且只增新表。执行环境为本席隔离scratch及既有PG18.3/OpenSpec1.16.0/锁定Python/Playwright，不安装依赖；未做真实飞书/旧Hub HTTP服务启动/后续片或部署。

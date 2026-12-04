@@ -1,0 +1,10 @@
+{
+  "SOURCE": "6cc267081c5b91b31f2318f167ef130c14a7dcc8",
+  "cmd": [
+    "python3",
+    "tools/run-browser-regressions.py",
+    "--selftest-pwa-engine-routing"
+  ],
+  "rc": 0,
+  "at": "2026-12-04T14:48:41.384011+00:00"
+}

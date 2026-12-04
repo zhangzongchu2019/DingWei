@@ -1,0 +1,13 @@
+{
+  "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "approved_number": "0126",
+  "next_available": "0127",
+  "changed_sql": [
+    "internal/store/migrate/migrations/0126_extconsole_session.sql"
+  ],
+  "raw_ddl_sha256": "0471befc3149f3be7742fbcd3c2333e9e1ce8b7445d2a68c111ff0ad465b41a0",
+  "old_migration_changes": [],
+  "ledger_all": 27,
+  "ledger_hub": 26,
+  "prior_hub": 25
+}

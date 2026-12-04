@@ -1,0 +1,30 @@
+{
+  "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "parent_binary_source": "4f836b667bb65dc1780a551565ea811c10b4d79c",
+  "rc": 0,
+  "commands": [
+    [
+      "go",
+      "build",
+      "-o",
+      "/data/ai-dev-data/c56-lite-l03-scratch/compat-parent-hub",
+      "./cmd/workpulse"
+    ],
+    [
+      "go",
+      "build",
+      "-o",
+      "/data/ai-dev-data/c56-lite-l03-scratch/compat-hub-probe",
+      "./cmd/l03-compat-hub-probe"
+    ],
+    [
+      "/data/ai-dev-data/c56-lite-l03-scratch/compat-hub-probe",
+      "/data/ai-dev-data/c56-lite-l03-scratch/compat-old-probe",
+      "/data/ai-dev-data/c56-lite-l03-scratch/compat-parent-hub"
+    ]
+  ],
+  "start": "2026-12-04T15:08:22.466103+00:00",
+  "end": "2026-12-04T15:08:41.133546+00:00",
+  "probe_sha256": "9bd0db2e7a0f857f8681ef19ed1a538f05b67a65e9ec976f15909b2d414851d9",
+  "scope": "actual full parent Hub binary bootstrap-admin production PG migration/checkschema/read path after0126; no HTTP server or external service; synthetic isolated PG only"
+}

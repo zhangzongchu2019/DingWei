@@ -1,0 +1,4 @@
+{
+  "rc": 0,
+  "scope": "non-SQL service/OAuth tests only; fake backend; NOT PG authorization"
+}

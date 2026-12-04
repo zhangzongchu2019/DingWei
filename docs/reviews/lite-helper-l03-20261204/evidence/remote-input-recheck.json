@@ -1,0 +1,8 @@
+{
+  "SOURCE": "6cc267081c5b91b31f2318f167ef130c14a7dcc8",
+  "main": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+  "main_contains_r71": true,
+  "main_increment_from_296": "docs and openspec only; append merge after active gates",
+  "design": "33775b5212a8c1e3db293656dd9bcb2d48a421af",
+  "at": "2026-12-04T14:48:41.384217+00:00"
+}

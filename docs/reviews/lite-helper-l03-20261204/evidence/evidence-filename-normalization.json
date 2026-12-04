@@ -1,0 +1,32 @@
+{
+  "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "at": "2026-12-04T15:59:49.994791+00:00",
+  "note": "byte-preserving filename labels; final pg-full is complete native8package rc1 diagnostics observation; prior partial DATAalias logs separate",
+  "rows": [
+    {
+      "old": "pg-full.log",
+      "new": "source4-data-alias-pg-full.log",
+      "raw_sha256": "746046f19f8cd262fd5de5b0f64fbd61b94977450be91973209f18e163e47259"
+    },
+    {
+      "old": "pg-full-df.txt",
+      "new": "source4-data-alias-pg-full-df.txt",
+      "raw_sha256": "5cccc291da7193952ac08dcbd3d7b9b945b2a45d040c6c088686bf20d52aa0a5"
+    },
+    {
+      "old": "standard-tmp-pg-full.RUN.json",
+      "new": "pg-full.RUN.json",
+      "raw_sha256": "bc1d52deebad3f892ee3caaef55bb5dc4d1f4ff28d27de9b0a0bd9f02fd78b7e"
+    },
+    {
+      "old": "standard-tmp-pg-full.log",
+      "new": "pg-full.log",
+      "raw_sha256": "f08a49a0fe24f5d440e9c9e9d38581550dfbd16a71c032f1e1faf92b107939d4"
+    },
+    {
+      "old": "standard-tmp-pg-full-df.txt",
+      "new": "pg-full-df.txt",
+      "raw_sha256": "be699b6ed940a608853ecd946b87f0addbbce48d2655e0ea2211368125fa3a2b"
+    }
+  ]
+}

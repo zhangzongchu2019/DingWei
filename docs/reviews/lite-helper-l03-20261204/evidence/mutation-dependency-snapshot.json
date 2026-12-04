@@ -1,0 +1,5 @@
+{
+  "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "dependency_tree": "c3e0808cc72057185a00f57f85be5e079a7e4bcf",
+  "method": "Git-only export of third_party; owned read-only-use copy shared by mutation symlinks; original worktree unchanged"
+}

@@ -1,0 +1,19 @@
+{
+  "SOURCE": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+  "label": "main",
+  "cmd": [
+    "go",
+    "test",
+    "-race",
+    "-json",
+    "-count=3",
+    "-timeout=15m",
+    "./internal/m8",
+    "-run",
+    "^TestLateAdmissionAndProcessedConfirmationsSupersedeUnknownProjection$"
+  ],
+  "rc": 1,
+  "data_race": false,
+  "start": "2026-12-04T16:35:59.458361+00:00",
+  "end": "2026-12-04T16:36:45.600742+00:00"
+}

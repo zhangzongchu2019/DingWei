@@ -1,0 +1,28 @@
+{
+  "SOURCE": "6cc267081c5b91b31f2318f167ef130c14a7dcc8",
+  "at": "2026-12-04T14:49:33.672823+00:00",
+  "complete": false,
+  "rows": [
+    {
+      "pid": 378571,
+      "pgid": 378571,
+      "argv": "python3 /tmp/c56-lite-l03-gates.py canonical ",
+      "phase": "canonical",
+      "action": "SIGTERM own verified gate; incomplete; PG raw contains old ledger pin failure"
+    },
+    {
+      "pid": 378221,
+      "pgid": 378221,
+      "argv": "python3 /tmp/c56-lite-l03-gates.py pg-full ",
+      "phase": "pg-full",
+      "action": "SIGTERM own verified gate; incomplete; PG raw contains old ledger pin failure"
+    },
+    {
+      "pid": 378218,
+      "pgid": 378218,
+      "argv": "python3 /tmp/c56-lite-l03-gates.py race ",
+      "phase": "race-three",
+      "action": "SIGTERM own verified gate; incomplete; PG raw contains old ledger pin failure"
+    }
+  ]
+}

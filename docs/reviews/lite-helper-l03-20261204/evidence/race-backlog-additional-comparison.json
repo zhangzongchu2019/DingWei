@@ -1,0 +1,38 @@
+[
+  {
+    "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+    "label": "candidate",
+    "cmd": [
+      "go",
+      "test",
+      "-race",
+      "-json",
+      "-count=3",
+      "-timeout=15m",
+      "./internal/m8",
+      "-run",
+      "^(TestReceiverBacklogSenderOwnDeliveryImmutableIdentityAndCurrentACL|TestReceiverBacklogAuthenticatedWireReceiptAndQuery)$"
+    ],
+    "rc": 1,
+    "start": "2026-12-04T16:31:44.989952+00:00",
+    "end": "2026-12-04T16:32:43.107414+00:00"
+  },
+  {
+    "SOURCE": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+    "label": "main",
+    "cmd": [
+      "go",
+      "test",
+      "-race",
+      "-json",
+      "-count=3",
+      "-timeout=15m",
+      "./internal/m8",
+      "-run",
+      "^(TestReceiverBacklogSenderOwnDeliveryImmutableIdentityAndCurrentACL|TestReceiverBacklogAuthenticatedWireReceiptAndQuery)$"
+    ],
+    "rc": 1,
+    "start": "2026-12-04T16:32:43.107648+00:00",
+    "end": "2026-12-04T16:33:40.803040+00:00"
+  }
+]
