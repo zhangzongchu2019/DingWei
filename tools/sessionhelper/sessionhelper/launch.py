@@ -3,26 +3,25 @@ from __future__ import annotations
 
 import sys
 
-from .config import env_get
+from .config import env_get, execution_profile
 
 
 def main():
-    profile = env_get('SH_PROFILE') or 'internal'
-    if profile not in ('internal','external'):
-        raise SystemExit('profile_invalid')
-    if profile == 'external' and sys.argv[1:] != ['--version']:
-        if sys.argv[1:] == ['--mcp']:
-            from .mcp_shim import serve
-            return serve()
-        from .lite_launch import main as lite
-        return lite(sys.argv[1:])
-    if sys.argv[1:2] == ["--desktop-stop-hook"]:
-        from .desktop_stop_hook import main as hook
-        return hook(sys.argv[2:])
+    # The informational entry never inspects environment or enrollment.
     if sys.argv[1:] == ["--version"]:
         from . import __version__
         print("sessionHelper " + __version__)
         return
+    profile = execution_profile()
+    if profile == 'external':
+        if sys.argv[1:] == ['--mcp']:
+            from .mcp_shim import serve
+            return serve()
+        from .lite_launch import main as lite
+        raise SystemExit(lite(sys.argv[1:]))
+    if sys.argv[1:2] == ["--desktop-stop-hook"]:
+        from .desktop_stop_hook import main as hook
+        return hook(sys.argv[2:])
     if "--desktop-endpoint-probe" in sys.argv[1:]:
         from .desktop_endpoint import main as probe
         return probe([arg for arg in sys.argv[1:] if arg != "--desktop-endpoint-probe"])

@@ -11,3 +11,5 @@
 2026-12-04 coder56solzzc，父9cac7683：获准续L02；L01待qwen复核，收到意见只追加。完成合同读取，下一步实现；真实飞书/凭据/外部服务不触及，L04收件持久化与规则不提前绕过。
 
 实现与43项定向及两引擎各5例本地假OAuth已通过；首轮__main__未传播返回码导致rc0的红原样保留，已修正SystemExit(main())。下一步冻结SOURCE后跑完整双profile与撤修刀；不以当前局部门交件。
+
+首个完整门28cd9fb3 rc1、两个profile各1540且4红，原文保留；修正profile/enrollment区分及env_snapshot单入口，不改原旧测试，external退出码限该分支传播；下一步新SOURCE重跑全门。

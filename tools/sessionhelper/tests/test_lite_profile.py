@@ -66,7 +66,7 @@ class LiteProfileTests(unittest.TestCase):
             result=subprocess.run([sys.executable,'-m','sessionhelper',*args],env=env,cwd=self.home,capture_output=True,text=True,timeout=10)
             self.assertNotEqual(result.returncode,0);self.assertNotIn('SH_SECRET',result.stdout+result.stderr);self.assertFalse((self.home/'.dingwei').exists())
         env['SH_PROFILE']='unsupported'
-        result=subprocess.run([sys.executable,'-m','sessionhelper','--version'],env=env,capture_output=True,text=True,timeout=5)
+        result=subprocess.run([sys.executable,'-m','sessionhelper','--status'],env=env,capture_output=True,text=True,timeout=5)
         self.assertNotEqual(result.returncode,0)
 
 if __name__=='__main__':unittest.main()

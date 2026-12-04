@@ -12,6 +12,7 @@ import time
 from .default_rules import canonical, strict_json, RulesError
 from .lite_config import LiteConfig, LiteError, SCOPES, SCOPE_TEXT
 from .lite_install import private_directory, owned_read, create_file
+from .config import env_snapshot
 
 
 class IdentityOwner:
@@ -122,7 +123,7 @@ class IdentityOwner:
 
     def child_environment(self, parent=None):
         self.require_owner()
-        source = os.environ if parent is None else parent
+        source = env_snapshot() if parent is None else parent
         allowed = {'PATH','HOME','TERM','LANG','LC_ALL','LC_CTYPE','TMPDIR','XDG_CONFIG_HOME',
                    'XDG_CACHE_HOME','XDG_DATA_HOME','XDG_STATE_HOME','CODEX_HOME','CLAUDE_CONFIG_DIR'}
         token = self.bearer() if self._identity else None
