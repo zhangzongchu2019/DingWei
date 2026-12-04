@@ -61,5 +61,12 @@
     "stored_sha256": "7bc22d167c5655fc10b236ee6b0b8a31f219fa45b8c2922211ecfe583a717177",
     "raw_bytes": 259,
     "stored_bytes": 259
+  },
+  {
+    "file": "cleanup.json",
+    "raw_sha256": "9d992120ab1d5917fdff118fe1c0fdcf7a63bca6807be5bd66e465d5a61658b7",
+    "stored_sha256": "9d992120ab1d5917fdff118fe1c0fdcf7a63bca6807be5bd66e465d5a61658b7",
+    "raw_bytes": 1040,
+    "stored_bytes": 1040
   }
 ]

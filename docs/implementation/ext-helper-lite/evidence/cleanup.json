@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-04T11:58:44.287977+00:00",
+  "prerequisite_remote_tip": "151b9131edbaeab29e814845669d941d86b6cb77",
+  "removed": [
+    {
+      "path": "/data/ai-dev-data/c56-lite-plan-scratch",
+      "bytes_apparent": 640578299,
+      "own_uid": 1001,
+      "cwd_users": []
+    }
+  ],
+  "before_df": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1017721008128 294148648960  78% /\noverlay        1373754650624 1017721008128 294148648960  78% /\n/dev/vda3       474918653952  224151646208 231345569792  50% /data/ai-dev-data\n",
+  "after_df": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1017721008128 294148648960  78% /\noverlay        1373754650624 1017721008128 294148648960  78% /\n/dev/vda3       474918653952  223499763712 231997452288  50% /data/ai-dev-data\n",
+  "canonical_private_tmp_absent": true,
+  "inflight_worktree_retained": "/data/ai-dev-data/wt-coder56-lite-helper-impl-20261204",
+  "product_diff": ""
+}

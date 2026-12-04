@@ -11,3 +11,7 @@
 - 无新凭据、外部服务、系统包安装；迁移0126未占号，开写前报号；复核方由组长另派。实际实施与R8插队按计划交接。
 
 [evidence/MANIFEST.json](evidence/MANIFEST.json)记录原始与压缩存储SHA256，SHA256SUMS及VERIFY.py用于独立核验；私有env文件不入Git。scratch清理结果在交件后续文档记录，工作树保留在办。
+
+## 交件后清理
+
+首次证据推送并ls-remote核对 `151b9131edbaeab29e814845669d941d86b6cb77` 后，删除仅本件scratch，表观占用 `640578299` bytes→0；无进程cwd占用。canonical私有/tmp目录已由trap删除；实施工作树保留在办，不清共享缓存或其它席文件。前后df原文与删除清单见[evidence/cleanup.json](evidence/cleanup.json)。
