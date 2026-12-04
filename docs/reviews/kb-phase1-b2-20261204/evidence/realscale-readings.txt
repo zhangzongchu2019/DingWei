@@ -1,0 +1,7 @@
+prepare=OK elapsed_ms=25111 peak_rss_kb=14984
+ref=main result=FAIL err=KBK_ADMISSION elapsed_ms=1057 peak_rss_kb=66152
+ref=preprod result=FAIL err=KBK_ADMISSION elapsed_ms=208 peak_rss_kb=66152
+ref=review/opus50tc2k/rulings result=FAIL err=KBK_ADMISSION elapsed_ms=253 peak_rss_kb=66152
+ref=tasks/v0.1-B result=FAIL err=KBK_ADMISSION elapsed_ms=471 peak_rss_kb=78440
+generation_store_total_bytes=0 files=0
+total_peak_rss_kb=78440

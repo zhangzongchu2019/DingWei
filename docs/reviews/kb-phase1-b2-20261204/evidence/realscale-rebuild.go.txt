@@ -1,0 +1,109 @@
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	"path/filepath"
+	"syscall"
+	"time"
+
+	"github.com/zhangzongchu2019/dingwei/internal/kbpoc"
+)
+
+func peakRSSKB() int64 {
+	var ru syscall.Rusage
+	if syscall.Getrusage(syscall.RUSAGE_SELF, &ru) != nil {
+		return -1
+	}
+	return ru.Maxrss
+}
+
+func main() {
+	if len(os.Args) != 7 {
+		fmt.Fprintln(os.Stderr, "usage: realscale SOURCE SANDBOX MAIN PREPROD RULINGS TASKS")
+		os.Exit(2)
+	}
+	source, sandbox := os.Args[1], os.Args[2]
+	pins := map[string]string{
+		kbpoc.RefMain:    os.Args[3],
+		kbpoc.RefPreprod: os.Args[4],
+		kbpoc.RefRulings: os.Args[5],
+		kbpoc.RefTasks:   os.Args[6],
+	}
+	ctx := context.Background()
+	prepStart := time.Now()
+	mirror, err := kbpoc.PrepareMirror(ctx, kbpoc.MirrorConfig{Sandbox: sandbox, Bare: filepath.Join(sandbox, "mirror.git"), Source: source, RepositoryID: "wego-ai-dingwei", Pins: pins})
+	if err != nil {
+		fmt.Printf("prepare=FAIL err=%v elapsed_ms=%d\n", err, time.Since(prepStart).Milliseconds())
+		os.Exit(1)
+	}
+	fmt.Printf("prepare=OK elapsed_ms=%d peak_rss_kb=%d\n", time.Since(prepStart).Milliseconds(), peakRSSKB())
+	index := filepath.Join(sandbox, "index")
+	if err := os.Mkdir(index, 0700); err != nil {
+		fmt.Printf("index mkdir: %v\n", err)
+		os.Exit(1)
+	}
+	builder, err := kbpoc.NewBuilder(sandbox, index, "kb-b2-dev", "wego-ai-dingwei", kbpoc.DefaultBudget(), time.Now)
+	if err != nil {
+		fmt.Printf("builder: %v\n", err)
+		os.Exit(1)
+	}
+	meta := func(s kbpoc.Snapshot, entries []kbpoc.TreeEntry) (kbpoc.TrustedMetadata, error) {
+		trust := kbpoc.TrustedMetadata{
+			Enterprise:   "kb-b2-dev",
+			Owners:       map[string]string{"curator": "kb-b2-dev"},
+			OwnerDomains: map[string]string{"curator": "D1"},
+			Types:        map[string]bool{"doc": true},
+			Documents:    map[string]kbpoc.Meta{},
+		}
+		for _, entry := range entries {
+			if allowed, _ := kbpoc.CheckPath(s.Ref, entry.Path, entry.Mode); !allowed {
+				continue
+			}
+			trust.Documents[kbpoc.MetadataKey(s, entry.Path)] = kbpoc.Meta{
+				DomainLevel: "D1", OwnerKey: "curator", Visibility: "restricted", Type: "doc",
+				Anchors:   []kbpoc.Anchor{{Type: "code", Ref: s.Ref, Commit: s.Commit, Path: entry.Path, BlobID: entry.BlobID, ObservedAt: s.UpdatedAt}},
+				Version:   s.Commit,
+				UpdatedAt: s.UpdatedAt,
+				State:     "active",
+			}
+		}
+		return trust, nil
+	}
+	collector, err := kbpoc.NewCollector(mirror, builder, "wego-ai-dingwei", meta)
+	if err != nil {
+		fmt.Printf("collector: %v\n", err)
+		os.Exit(1)
+	}
+	refs := []string{kbpoc.RefMain, kbpoc.RefPreprod, kbpoc.RefRulings, kbpoc.RefTasks}
+	for _, ref := range refs {
+		start := time.Now()
+		err := collector.RebuildRef(ctx, ref, pins[ref])
+		elapsed := time.Since(start).Milliseconds()
+		if err != nil {
+			fmt.Printf("ref=%s result=FAIL err=%v elapsed_ms=%d peak_rss_kb=%d\n", ref, err, elapsed, peakRSSKB())
+			continue
+		}
+		gen, state, err := builder.LoadCurrent(ref)
+		if err != nil {
+			fmt.Printf("ref=%s result=LOAD_FAIL err=%v\n", ref, err)
+			continue
+		}
+		fmt.Printf("ref=%s result=OK state=%s commit=%s docs=%d tree=%d candidates=%d excluded=%d chunks=%d body_bytes=%d elapsed_ms=%d peak_rss_kb=%d\n",
+			ref, state, gen.Snapshot.Commit, len(gen.Documents), gen.Stats.TreeEntries, gen.Stats.Candidates, gen.Stats.Excluded, gen.Stats.Chunks, gen.Stats.Bytes, elapsed, peakRSSKB())
+	}
+	entries, err := os.ReadDir(filepath.Join(index, "generations"))
+	if err == nil {
+		var total int64
+		for _, entry := range entries {
+			info, e := entry.Info()
+			if e == nil {
+				total += info.Size()
+				fmt.Printf("generation_file=%s bytes=%d\n", entry.Name(), info.Size())
+			}
+		}
+		fmt.Printf("generation_store_total_bytes=%d files=%d\n", total, len(entries))
+	}
+	fmt.Printf("total_peak_rss_kb=%d\n", peakRSSKB())
+}
