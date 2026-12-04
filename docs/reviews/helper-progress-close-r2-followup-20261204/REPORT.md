@@ -115,7 +115,15 @@ VERIFY需本仓库固定SOURCE、main1d、上游r71 3b及复核174对象，可�
 
 安装目标是**本容器的系统根文件系统**，不是共享/data目录，也不是直接写宿主自身的dpkg根。`findmnt -T /var/lib/dpkg`、`-T /etc/apt`及`-T /usr/lib/x86_64-linux-gnu`均归到`/`的overlay，upper为`/data2/containerd-new/io.containerd.snapshotter.v1.overlayfs/snapshots/126/fs`；`systemd-detect-virt --container`为docker。当前进程与PID1的mount namespace同为`mnt:[4026532601]`，PID namespace同为`pid:[4026532604]`。`/data/ai-dev-data`为另一`/dev/vda3`挂载，未发现dpkg／usr绑定到该共享盘。底层upper目录物理位于宿主磁盘不等于安装到了宿主自身的`/var/lib/dpkg`。原文见system-dependencies/mount-*.stdout、namespace.json、container.stdout。
 
-**可见性结论有范围**：同容器／同根文件系统的进程可见这57项变更；具有独立根overlay的其他容器不会因为共享/data而获得这些/usr及dpkg变化。当前本席可见8个进程均在上述mount namespace，但这些本地读数不能证明所有其他席都使用独立根。已向togpt60lunazzc.zzc发只读mountns／版本对照（request3e5caed6936f），对端当前读数尚未回到本席；因此不预填“所有他席不可见”。相同VM-4-12-ubuntu标签也不足以推断相同根。见visibility-local-evidence.json；对端回件后再追加，不探读其env／凭据。
+**可见性结论有范围**：同容器／同根文件系统的进程可见这57项变更；具有独立根overlay的其他容器不会因为共享/data而获得这些/usr及dpkg变化。当前本席可见8个进程均在上述mount namespace，但这些本地读数不能证明所有其他席都使用独立根。此前已向togpt60lunazzc.zzc发只读mountns／版本对照（request3e5caed6936f）；后续实际回件见下段，不预填“所有他席不可见”。相同VM-4-12-ubuntu标签不足以推断相同根。本地原读数见visibility-local-evidence.json；不探读对方env／凭据。
+
+### 1a. togpt60只读回件：具体他席根挂载已核
+
+收到togpt60lunazzc.zzc对request3e5caed6936f的回件，原文见system-dependencies/peer-togpt60-readonly-reply.txt，结构化对照见peer-visibility-comparison.json。对端dpkg位于独立overlay根，upper snapshot132、lower131/130，mount namespace为mnt:[4026532616]；本席既有记录upper126、lower125/124、mnt:[4026532601]。不能只凭namespace编号不同断言根不同，本次同时有不同upper/lower根挂载与包状态作为证据。
+
+对端libevent-core-2.1-7t64仍2.1.12-stable-9ubuntu2，本席安装记录为2.1.12-stable-9ubuntu2.3；对端明确报告libflite1无匹配包，本席已装2.2-6build3。对端libgtk-4-1行版本为空，不仅凭该行推断安装状态。本次核验支持**本席系统包变更未体现在已检查的togpt60根文件系统**，不是“所有其他席均不受影响”或宿主全量状态结论。对端未运行apt；本席此次只追加文字证据，未远程执行命令、未改系统、未安装／卸载／回滚。
+
+回件未提供命令rc、独立采样时刻或原始stdout/stderr文件，因此按会话收到的文字原文保存，未伪造这些元数据；不把此对照当成新的WebKit测试通过。此前wrapper/native/ENV_NOT_RUN归属及所有原红读数不变。
 
 ### 2. 52新装／5更新完整清单、来源与签名
 
@@ -212,4 +220,6 @@ overlay        1373754650624 1017703514112 294166142976  78% /
 /dev/vda3       474918653952  222262280192 233234935808  49% /data/ai-dev-data
 ```
 
-他席具体根挂载读数仍待togpt60回传，收到后只追加可见性证据，不改历史环境结论。
+togpt60具体根挂载与包状态回件已追加于§1a；“全体他席”的状态不作推断，历史环境与验收结论不变。
+
+对端文字原文中libgtk-4-1的空版本字段保留行尾TAB；staged diff --check仅对此原文行报一项trailing whitespace（rc2），未为消除提示改写证据。其余改动无格式提示。

@@ -2158,5 +2158,21 @@
     "gzip": false,
     "original_size": 1206,
     "original_sha256": "a07cb083bd049b158dbd2df75ca55c0d1d187f98cf2678740da1f00a42d3086d"
+  },
+  {
+    "path": "evidence/system-dependencies/peer-togpt60-readonly-reply.txt",
+    "size": 1036,
+    "sha256": "eb901805dc34f88a04e6fd38833afcba11cc1c3419c4ef563525994cac2619a4",
+    "gzip": false,
+    "original_size": 1036,
+    "original_sha256": "eb901805dc34f88a04e6fd38833afcba11cc1c3419c4ef563525994cac2619a4"
+  },
+  {
+    "path": "evidence/system-dependencies/peer-visibility-comparison.json",
+    "size": 1403,
+    "sha256": "725329d3a58e2190cc4f6b214132c4d83b7970441b185df2084e20db10f28d3d",
+    "gzip": false,
+    "original_size": 1403,
+    "original_sha256": "725329d3a58e2190cc4f6b214132c4d83b7970441b185df2084e20db10f28d3d"
   }
 ]

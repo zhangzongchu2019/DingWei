@@ -67,3 +67,10 @@ assert all(x['before_first_install']for x in sc['system_sources'])
 print('DEPENDENCY_AUDIT_OK container overlay root,52new5updated,exact URLs,current signed metadata,temporary source absent; peer visibility not invented')
 
 cleanup=json.loads((A/'audit-scratch-cleanup.json').read_text());assert cleanup['all_absent'] and cleanup['dpkg_status_same_during_publication_and_cleanup'] and not cleanup['cwd_occupied']
+
+peer_visibility=json.loads((A/'peer-visibility-comparison.json').read_text())
+assert peer_visibility['peer']['upper_snapshot']==132 and peer_visibility['local_existing_evidence']['upper_snapshot']==126
+assert peer_visibility['peer']['mount_namespace']!=peer_visibility['local_existing_evidence']['mount_namespace']
+assert peer_visibility['peer']['packages']['libevent-core-2.1-7t64']=='2.1.12-stable-9ubuntu2'
+assert not peer_visibility['system_changes_this_followup']
+print('PEER_VISIBILITY_OK inspected togpt60 root differs; no all-seat or new browser claim')
