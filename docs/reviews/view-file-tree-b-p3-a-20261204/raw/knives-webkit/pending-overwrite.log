@@ -1,0 +1,14 @@
+AssertionError [ERR_ASSERTION]: P3_PENDING_TWO_MUST_NOT_REPLACE
++ actual - expected
+
++ ''
+- '1111111111111111111111111111111111111111111111111111111111111111'
+
+    at /home/is3/work/dingwei-r53-review/view-service/repo-tree-copy-regression.js:137:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '',
+  expected: '1111111111111111111111111111111111111111111111111111111111111111',
+  operator: 'strictEqual',
+  diff: 'simple'
+}

@@ -26,3 +26,5 @@
 2026-12-04 k31t2075.zzc；parent=1f6c8cf9694417fdcfee147b30b8994d6489c827。完成：P3计划OpenSpec strict rc0、88/0；计划门原始证据收进`docs/reviews/view-file-tree-b-p3-plan-20261204/`。阻塞：标准build在锁定venv后两轮均实际跑完双profile各1485但rc1，失败均在本计划未改的helper且集合有差异，不宣称整门通过或P3产品红；最终产品件仍须rc0。下一步：先取P3-01裁定，管理页/弹窗可先走独立切片。
 
 2026-12-04 k31t2075.zzc；commit=P3-a首个文档提交（确切tip由推送坐标锚定）。完成：按组长对计划request_id `k31t2075-view-file-tree-b-p3-plan-20261204-01` 的甲裁定，修订R5 13.1/14.1实施口径与RTR-S010；iframe继续零脚本，snippet入口移父页，列明错误source/同源伪造/旧实例及确认竞态负例。阻塞：无新增设计阻塞；外部lite仍BLOCKED/NOT_RUN，最终build须rc0。下一步：按父页可信DOM实现P3-a复制冻结事务和双引擎撤修刀。
+
+2026-12-04 k31t2075.zzc；commit=57d739bd90c16a10503fc43dc3c3b2fed70467b7。完成：P3-a父页snippet闭集入口、不可变四元组/原文快照、写前SHA-256、待确认忽略、权限失败手动选文与实例清理；copy双引擎正常格绿，7刀×2均红在具名业务断言，preview/panel双引擎与CLI G1～G13绿；设计81301718为P3-a首提交。阻塞：P3-c完整build/PG/全runner/flood未跑，不宣称总门；外部lite BLOCKED/NOT_RUN。下一步：交P3-a独立复核，并开展P3-b弹窗与管理页。

@@ -1,0 +1,16 @@
+AssertionError [ERR_ASSERTION]: P3_UNCONFIRMED_WRITE_COUNT
++ actual - expected
+
++ [
++   'ONE'
++ ]
+- []
+
+    at /home/is3/work/dingwei-r53-review/view-service/repo-tree-copy-regression.js:126:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
