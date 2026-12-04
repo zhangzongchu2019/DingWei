@@ -1,0 +1,29 @@
+[
+  {
+    "name": "restore-old-fixture",
+    "SOURCE": "8c6133067d7070e64cae02eaf555a2fcba1d664b",
+    "checked_blobs": 3862,
+    "changed_files": [
+      "internal/m8/external_send_test.go"
+    ],
+    "non_test_blobs_identical": true
+  },
+  {
+    "name": "setup-after-ws",
+    "SOURCE": "8c6133067d7070e64cae02eaf555a2fcba1d664b",
+    "checked_blobs": 3862,
+    "changed_files": [
+      "internal/m8/external_send_test.go"
+    ],
+    "non_test_blobs_identical": true
+  },
+  {
+    "name": "fault-disabled",
+    "SOURCE": "8c6133067d7070e64cae02eaf555a2fcba1d664b",
+    "checked_blobs": 3862,
+    "changed_files": [
+      "internal/m8/external_send_test.go"
+    ],
+    "non_test_blobs_identical": true
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "SOURCE": "8c6133067d7070e64cae02eaf555a2fcba1d664b",
+  "cwd": "/data/ai-dev-data/wt-coder56-fix-ext-cap-outage-race-20261204",
+  "cmd": [
+    "go",
+    "test",
+    "-race",
+    "-json",
+    "-count=3",
+    "-timeout=20m",
+    "./internal/m8",
+    "-run",
+    "^TestExternal(Hub|Capability|PG)"
+  ],
+  "rc": 0,
+  "start": "2026-12-04T19:38:23.216470+00:00",
+  "end": "2026-12-04T19:40:44.819736+00:00",
+  "uid": 1001,
+  "status_before": "",
+  "status_after": ""
+}

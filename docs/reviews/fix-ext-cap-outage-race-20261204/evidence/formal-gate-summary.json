@@ -1,0 +1,94 @@
+[
+  {
+    "SOURCE": "8c6133067d7070e64cae02eaf555a2fcba1d664b",
+    "cwd": "/data/ai-dev-data/wt-coder56-fix-ext-cap-outage-race-20261204",
+    "cmd": [
+      "go",
+      "test",
+      "-race",
+      "-json",
+      "-count=3",
+      "-timeout=10m",
+      "./internal/m8",
+      "-run",
+      "^TestExternalCapabilitySurvivesDirectoryOutageWithoutLegacyFallback$"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T19:33:09.057772+00:00",
+    "end": "2026-12-04T19:33:58.756858+00:00",
+    "uid": 1001,
+    "status_before": "",
+    "status_after": ""
+  },
+  {
+    "SOURCE": "8c6133067d7070e64cae02eaf555a2fcba1d664b",
+    "cwd": "/data/ai-dev-data/wt-coder56-fix-ext-cap-outage-race-20261204",
+    "cmd": [
+      "go",
+      "test",
+      "-race",
+      "-json",
+      "-count=3",
+      "-timeout=20m",
+      "./internal/m8",
+      "-run",
+      "^TestExternal(Hub|Capability|PG)"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T19:38:23.216470+00:00",
+    "end": "2026-12-04T19:40:44.819736+00:00",
+    "uid": 1001,
+    "status_before": "",
+    "status_after": ""
+  },
+  {
+    "SOURCE": "8c6133067d7070e64cae02eaf555a2fcba1d664b",
+    "cwd": "/data/ai-dev-data/wt-coder56-fix-ext-cap-outage-race-20261204",
+    "cmd": [
+      "bash",
+      "scripts/run-build-tests.sh"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T19:40:45.016980+00:00",
+    "end": "2026-12-04T19:52:07.234379+00:00",
+    "uid": 1001,
+    "status_before": "",
+    "status_after": ""
+  },
+  {
+    "SOURCE": "8c6133067d7070e64cae02eaf555a2fcba1d664b",
+    "cwd": "/data/ai-dev-data/wt-coder56-fix-ext-cap-outage-race-20261204",
+    "cmd": [
+      "go",
+      "test",
+      "-json",
+      "-count=1",
+      "-p=1",
+      "-timeout=30m",
+      "./internal/m8"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T19:52:07.447077+00:00",
+    "end": "2026-12-04T20:01:23.203095+00:00",
+    "uid": 1001,
+    "status_before": "",
+    "status_after": ""
+  },
+  {
+    "SOURCE": "8c6133067d7070e64cae02eaf555a2fcba1d664b",
+    "cwd": "/data/ai-dev-data/wt-coder56-fix-ext-cap-outage-race-20261204",
+    "cmd": [
+      "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+      "validate",
+      "--all",
+      "--strict",
+      "--no-interactive"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T20:01:23.398391+00:00",
+    "end": "2026-12-04T20:01:23.914155+00:00",
+    "uid": 1001,
+    "status_before": "",
+    "status_after": ""
+  }
+]

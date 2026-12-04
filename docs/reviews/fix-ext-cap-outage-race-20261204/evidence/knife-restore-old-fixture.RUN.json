@@ -1,0 +1,21 @@
+{
+  "SOURCE": "exported-test-mutation",
+  "cwd": "/data/ai-dev-data/c56-ext-race-scratch/restore-old-fixture",
+  "cmd": [
+    "go",
+    "test",
+    "-race",
+    "-json",
+    "-count=3",
+    "-timeout=10m",
+    "./internal/m8",
+    "-run",
+    "^TestExternalCapabilitySurvivesDirectoryOutageWithoutLegacyFallback$"
+  ],
+  "rc": 1,
+  "start": "2026-12-04T19:34:55.887617+00:00",
+  "end": "2026-12-04T19:36:03.319283+00:00",
+  "uid": 1001,
+  "status_before": "non-Git mutation copy",
+  "status_after": "non-Git mutation copy"
+}
