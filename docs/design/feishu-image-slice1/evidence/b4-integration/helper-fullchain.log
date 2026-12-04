@@ -1,0 +1,24 @@
+test_full_chain_fetch_cache_driver_local_image (tests.test_feishu_image_fullchain.FullChainImageTest.test_full_chain_fetch_cache_driver_local_image) ... [driver-adapter] started, driver=codex
+[driver-adapter] deliver id=dw-dlv_8084f683cbba5907b0fc9d1528e881a2 -> processing (awaiting turn/start response)
+[delivery][ALERT][TIMEOUT] id=dw-dlv_8084f683cbba5907b0fc9d1528e881a2 terminal_timeout; admission/terminal not assumed; no automatic replay
+/home/is3/dw-imgslice1/tools/sessionhelper/sessionhelper/codexDriver.py:1132: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='utf-8'>
+  self._rpc.stop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/is3/dw-imgslice1/tools/sessionhelper/sessionhelper/codexDriver.py:1132: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  self._rpc.stop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/is3/dw-imgslice1/tools/sessionhelper/sessionhelper/codexDriver.py:1132: ResourceWarning: unclosed file <_io.TextIOWrapper name=7 encoding='utf-8'>
+  self._rpc.stop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_full_chain_replay_never_second_fetch_or_turn (tests.test_feishu_image_fullchain.FullChainImageTest.test_full_chain_replay_never_second_fetch_or_turn) ... [driver-adapter] started, driver=codex
+[driver-adapter] deliver id=dw-dlv_7fb283f2ff0cf21501fe9d8292377746 -> processing (turn=turn_fake status=inProgress)
+ok
+test_full_chain_tampered_chunk_refused_honest_placeholder (tests.test_feishu_image_fullchain.FullChainImageTest.test_full_chain_tampered_chunk_refused_honest_placeholder) ... [driver-adapter] started, driver=codex
+[driver-adapter] deliver id=dw-dlv_07f60f76c68335e4763832c5c796265b -> processing (awaiting turn/start response)
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 8.535s
+
+OK

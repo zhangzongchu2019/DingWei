@@ -1,0 +1,8 @@
+PASS FCP chromium width=1280 navigation/single-tab/shared-form/CRUD/403/close/five-neighbors/reachable
+PASS FCP chromium width=390 navigation/single-tab/shared-form/CRUD/403/close/five-neighbors/reachable
+PASS FCP chromium standalone
+[QWEN_ENGINE] requested=webkit actual=webkit browser=26.6
+PASS FCP webkit width=1280 navigation/single-tab/shared-form/CRUD/403/close/five-neighbors/reachable
+PASS FCP webkit width=390 navigation/single-tab/shared-form/CRUD/403/close/five-neighbors/reachable
+PASS FCP webkit standalone
+FEISHU_CONTACTS_PANEL_BROWSER_PASS engines=2
