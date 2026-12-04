@@ -22,3 +22,5 @@
 2026-12-03 k31t2075.zzc；commit=194aaf634dbe133ba22ce7722d8c6799000212a4。完成：P2 按 C-01 甲实现父页 md-render-core srcdoc、无脚本／无同源 sandbox、服务端 snippet/image 闭集、授权图片与下载、格式头检查及全部预算；10 把浏览器刀和 6 把后端刀均业务红，恢复绿。固定 SOURCE 的标准门 rc0（Claude/Codex 各1485/1485），六包完整 strict 按包汇总1864 PASS／24具名SKIP／0FAIL，编译/vet/race rc0，Chromium PASS、最大取图并发2，OpenSpec 88/0。WebKit 因宿主依赖 NOT_RUN，全 runner 预检 rc3，套件未启动。既有 HIO 300ms 格在并行轮次偶红，count10 为9绿1红且源相对main零差；完整m8独立strict及标准门均绿，失败与对照日志全保留。merge main=Already up to date；下一步交 coder56 复核批准偏差及实现，不自验收，不合main。
 
 2026-12-04 k31t2075.zzc；commit=本P3计划提交（确切tip由交件信锚定）。完成：基36fc4b5b实读P2复制闭集、无脚本sandbox、管理API/审计与路由，提交P3-a/b/c切片、双引擎/撤修刀、六包strict和flood三对配对计划；预计无新迁移，未占用0126。阻塞：P3-01复制桥与C-01零脚本冲突待组长裁定，外部lite依C-03 BLOCKED/NOT_RUN。下一步：裁定后实施复制入口；管理页与既有弹窗负例可先独立进行，最终交件前merge当时main。
+
+2026-12-04 k31t2075.zzc；parent=1f6c8cf9694417fdcfee147b30b8994d6489c827。完成：P3计划OpenSpec strict rc0、88/0；计划门原始证据收进`docs/reviews/view-file-tree-b-p3-plan-20261204/`。阻塞：标准build在锁定venv后两轮均实际跑完双profile各1485但rc1，失败均在本计划未改的helper且集合有差异，不宣称整门通过或P3产品红；最终产品件仍须rc0。下一步：先取P3-01裁定，管理页/弹窗可先走独立切片。
