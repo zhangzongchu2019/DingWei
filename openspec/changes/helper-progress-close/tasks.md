@@ -18,3 +18,5 @@
 - [x] T-06 P2BC-R3仅修projection探针前提，保留原期限业务断言；三前提刀具名红、C/W合法null反例具名断言无TypeError，完整build0/无筛选96套aggregate0/strict0，F6固定提交和完成证据入REPORT。待k31独立复核，不自报PASS。
 
 2026-12-04 coder56solzzc；SOURCE a8b0f376dbe3eb348a614de17910726328bc8671：完成四测试文件修复与原文门、F6只读Git坐标核验；阻塞：无执行阻塞，待独立复核。 下一步：push/ls-remote后只清本件scratch并追加清理读数；不并main/不部署/不写产品，不继续L03。
+
+2026-12-04 coder56solzzc：证据检查点855c8239f6fc737e486fcb03d8931bb8847b31f2已push/核远端，按令仅清本件S/T并附df，源码不变；待k31增量复核F4/F6。

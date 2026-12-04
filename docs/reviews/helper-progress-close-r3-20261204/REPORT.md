@@ -58,3 +58,16 @@ python3 docs/reviews/helper-progress-close-r3-20261204/VERIFY.py：无损gzip原
 证据检查点推送且ls-remote精确一致后才清本件/data scratch与真实/tmp短目录；在办W、证据、冻结件、共享缓存/venv/工具链保留，实际清理另追加。交由组长派k31仅增量核F4/F6，本席不自验收。
 
 原C2套件既有观察：HARD PASS25，T-166四项仍在（C2.2a legacy中断立即确认、C2.2b流上control事件、C2.2c无回执超时、C2.2d重复点击防重）。四项原文及汇总逐名保留于runner-existing-observations.json；suite rc0不代表消缺，本轮未改C2或新增豁免。
+
+## 推送后临时目录收口
+
+检查点855c8239f6fc737e486fcb03d8931bb8847b31f2 push/ls-remote一致后，只删除本件S/T共700680752表观字节。仅为Git导出测试副本/私有缓存，未删除Git工作树；进程cwd/argv占用0。本片W+S+T口径du -sb：1955438900→1254758148，非全席独占总量。在办W/证据/冻结件/共享缓存/venv/工具链及他席件保留。
+
+```text
+Filesystem         1B-blocks          Used    Available Use% Mounted on
+overlay        1373754650624 1032310157312 279559499776  79% /
+overlay        1373754650624 1032310157312 279559499776  79% /
+/dev/vda3       474918653952  223697649664 231799566336  50% /data/ai-dev-data
+```
+
+首完整证据检查点855c8239f6fc737e486fcb03d8931bb8847b31f2已push/ls-remote精确一致，才清S/T。父proof与更早source-only proof随证据，二者为历史固定锚，不冒称当前远端仍指旧tip。最终交件tip的自指proof保留E并在交件消息报告。清理后用自动删除的私有临时HOME再跑文档strict rc0；未装包、未动共享配置。

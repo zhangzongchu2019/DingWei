@@ -341,5 +341,40 @@
     "stored_sha256": "5f0bb8ba4b2510c4580befb22afb0515c0b9d717f239eba05ba7073189f61d3f",
     "raw_bytes": 347,
     "stored_bytes": 347
+  },
+  {
+    "file": "scratch-cleanup.json",
+    "raw_sha256": "b55b5e98dbdc7d1ca121fd9cda8525bb99d214d30fbd470fa4475b51b61d0daf",
+    "stored_sha256": "b55b5e98dbdc7d1ca121fd9cda8525bb99d214d30fbd470fa4475b51b61d0daf",
+    "raw_bytes": 1381,
+    "stored_bytes": 1381
+  },
+  {
+    "file": "source-only_REMOTE_PROOF.json",
+    "raw_sha256": "fdd476916fbe0af6f30d93a7fbe4f72b0570d4cdb426e4ff9577278b3e77faf3",
+    "stored_sha256": "fdd476916fbe0af6f30d93a7fbe4f72b0570d4cdb426e4ff9577278b3e77faf3",
+    "raw_bytes": 452,
+    "stored_bytes": 452
+  },
+  {
+    "file": "checkpoint_REMOTE_PROOF.json",
+    "raw_sha256": "182f14a698f40631084d83afe0217d3cd35c9995ea1f08b6a5794817bbb13ab8",
+    "stored_sha256": "182f14a698f40631084d83afe0217d3cd35c9995ea1f08b6a5794817bbb13ab8",
+    "raw_bytes": 686,
+    "stored_bytes": 686
+  },
+  {
+    "file": "post-cleanup-docs-strict.log",
+    "raw_sha256": "3b55a411339548e226965b377b08297a9388d3f77d15baec66ee27bfde4100b2",
+    "stored_sha256": "3b55a411339548e226965b377b08297a9388d3f77d15baec66ee27bfde4100b2",
+    "raw_bytes": 2935,
+    "stored_bytes": 2935
+  },
+  {
+    "file": "post-cleanup-docs-strict.RUN.json",
+    "raw_sha256": "1d3b05b8b40b63ddb65afb28fae66840d0accb24855ca6ffa525771913ac039b",
+    "stored_sha256": "1d3b05b8b40b63ddb65afb28fae66840d0accb24855ca6ffa525771913ac039b",
+    "raw_bytes": 389,
+    "stored_bytes": 389
   }
 ]
