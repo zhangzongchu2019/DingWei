@@ -30,6 +30,11 @@ class InboxLagResource(fixtures.ViewRefreshRecorderTest):
         self.assertEqual(fixtures.snapshot(self.cost),self.before)
 
 class InboxLagRenderer(unittest.TestCase):
+    def test_projection_probe_rejects_null_invalid_and_expired_samples_by_name(self):
+        probe=Path(__file__).with_name('inbox-lag-probe-assertions.test.js')
+        result=subprocess.run(['node',str(probe)],capture_output=True,text=True,timeout=10)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+
     def test_actual_state_40minute_queue_then_stale_unknown_and_epoch(self):
         html=Path(__file__).with_name('renderer-canary-sse.html').read_text()
         source=html.split('// INBOX_LAG_STATE_BEGIN',1)[1].split('\n',1)[1].split('// INBOX_LAG_STATE_END',1)[0]

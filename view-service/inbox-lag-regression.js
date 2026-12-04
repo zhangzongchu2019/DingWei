@@ -3,6 +3,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const {chromium,webkit} = require('playwright');
+const {projectionDeadline} = require('./inbox-lag-probe-assertions');
 const isWebkit=process.argv.includes('--webkit');
 const watchdog=setTimeout(()=>{console.error('HPC_PROBE_TIMEOUT');process.exit(2);},60000);
 const html = fs.readFileSync(path.join(__dirname,'renderer-canary-sse.html'),'utf8');
@@ -14,7 +15,11 @@ const html = fs.readFileSync(path.join(__dirname,'renderer-canary-sse.html'),'ut
  let checks=0;
  try {
   for(const width of [1280,390]) {
-   const page=await browser.newPage({viewport:{width,height:900}});await page.clock.install();let lagPolls=0;const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   const page=await browser.newPage({viewport:{width,height:900}});
+   // Let initial load and its polling finish before pausing the fake clock.
+   const clockStart=new Date('2026-12-04T00:00:00Z');
+   await page.clock.install({time:clockStart});
+   let lagPolls=0;const errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.addInitScript(()=>{window.EventSource=class{static CONNECTING=0;static OPEN=1;static CLOSED=2;constructor(){this.readyState=1;}addEventListener(){}close(){this.readyState=2;}};});
    let sample={status:'ok',source:'helper_self_report',agent_id:'fixture',connection_seq:73,connection_generation:'c'.repeat(32),sample_instance:'a'.repeat(32),sample_seq:1,disk_not_admitted_count:2,dispatch_unknown_count:1,oldest_wait_ms:2400000,remaining_fresh_ms:10000,clock_uncertain:false};
    await page.route('https://fixture.invalid/**',async route=>{
@@ -31,17 +36,23 @@ const html = fs.readFileSync(path.join(__dirname,'renderer-canary-sse.html'),'ut
    assert.equal(await strip.isVisible(),width>=768);checks++;
    await page.waitForFunction(()=>document.getElementById('inboxLagStat').textContent==='已到盘未注入 2 条，最老等待 40 分钟；结果不明 1 条');checks++;
    assert.deepEqual(errors,[]);checks++;
+   // From this fresh sample onward, only explicit runFor calls advance time.
+   // pauseAt is slightly ahead so its protocol round trip cannot target the past.
+   await page.clock.pauseAt(await page.evaluate(()=>Date.now()+1000));
    // Same raw helper sample, new same-ID completion observation: refresh
    // display without renewing the original sample's ten-second lifetime.
    sample={...sample,projection_seq:1,dispatch_unknown_count:0,remaining_fresh_ms:9000};
    await page.evaluate(()=>refreshInboxLag());
    assert(!(await strip.textContent()).includes('结果不明'));checks++;
-   const freshness=await page.evaluate(sample=>{
-    const bound=inboxLagState.record.deadline,now=performance.now();
+   const projectionBefore=await page.evaluate(()=>({record:inboxLagState.record,now:performance.now()}));
+   const bound=projectionDeadline(projectionBefore.record,projectionBefore.now);
+   const projectionAfter=await page.evaluate(sample=>{
+    const now=performance.now();
     inboxLagState.apply({status:'unknown'},'fixture',now,now);
     inboxLagState.apply({...sample,projection_seq:2,remaining_fresh_ms:10000},'fixture',now,now);
-    return {bound,current:inboxLagState.record.deadline};
+    return {record:inboxLagState.record,now};
    },sample);
+   const freshness={bound,current:projectionDeadline(projectionAfter.record,projectionAfter.now)};
    assert(freshness.current<=freshness.bound,'HPC_PROJECTION_AFTER_UNKNOWN_MUST_NOT_RENEW_ORIGINAL_DEADLINE');checks++;
 
    sample={...sample,projection_seq:0,dispatch_unknown_count:99};
