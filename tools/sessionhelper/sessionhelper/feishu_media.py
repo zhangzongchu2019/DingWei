@@ -325,7 +325,7 @@ class FeishuMediaClient:
         size = int(descriptor.get("size") or 0)
         if not _OPAQUE.match(manifest_sha) or not _OPAQUE.match(asset_id) or not _OPAQUE.match(asset_sha):
             raise ValueError("invalid_descriptor")
-        if sha256_hex(manifest_json.encode("utf-8")) != manifest_sha:
+        if manifest_json and sha256_hex(manifest_json.encode("utf-8")) != manifest_sha:
             raise ValueError("manifest_sha_mismatch")
         if size <= 0 or size > MAX_IMAGE_BYTES:
             raise ValueError("size_out_of_bounds")

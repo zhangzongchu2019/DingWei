@@ -92,7 +92,7 @@ func chunkRequest(deliveryID, manifestSHA, assetID string, offset int64) model.E
 func TestFeishuMediaChunkHappyPath(t *testing.T) {
 	tr := newTransportRig(t)
 	resp := tr.rig.e.hub.feishuMediaChunkResponse(context.Background(), tr.client,
-		chunkRequest(tr.deliveryID, tr.binding.ManifestSHA, tr.binding.FileID, 0))
+		chunkRequest(tr.deliveryID, tr.binding.ManifestSHA, tr.binding.AssetSHA, 0))
 	if !metaBool(resp.Meta, "ok") {
 		t.Fatalf("MEDIA_CHUNK_NOT_OK error=%v", resp.Meta["error"])
 	}
@@ -114,13 +114,13 @@ func TestFeishuMediaChunkForeignBindingRefused(t *testing.T) {
 	tr := newTransportRig(t)
 	foreignManifest := "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
 	resp := tr.rig.e.hub.feishuMediaChunkResponse(context.Background(), tr.client,
-		chunkRequest(tr.deliveryID, foreignManifest, tr.binding.FileID, 0))
+		chunkRequest(tr.deliveryID, foreignManifest, tr.binding.AssetSHA, 0))
 	if metaBool(resp.Meta, "ok") || metaString(resp.Meta, "error") != "not_authorized" {
 		t.Fatalf("MEDIA_CHUNK_FOREIGN_MANIFEST_NOT_REFUSED ok=%v error=%v", metaBool(resp.Meta, "ok"), resp.Meta["error"])
 	}
 	// A delivery unknown to the binding store is refused too.
 	resp2 := tr.rig.e.hub.feishuMediaChunkResponse(context.Background(), tr.client,
-		chunkRequest(deliveryIDPrefix+"00000000000000000000000000000000", tr.binding.ManifestSHA, tr.binding.FileID, 0))
+		chunkRequest(deliveryIDPrefix+"00000000000000000000000000000000", tr.binding.ManifestSHA, tr.binding.AssetSHA, 0))
 	if metaBool(resp2.Meta, "ok") {
 		t.Fatal("MEDIA_CHUNK_UNKNOWN_DELIVERY_NOT_REFUSED")
 	}
@@ -160,7 +160,7 @@ func TestFeishuMediaChunkRevokedTargetRefused(t *testing.T) {
 		t.Fatal(err)
 	}
 	resp := tr.rig.e.hub.feishuMediaChunkResponse(context.Background(), tr.client,
-		chunkRequest(foreignDelivery, tr.binding.ManifestSHA, tr.binding.FileID, 0))
+		chunkRequest(foreignDelivery, tr.binding.ManifestSHA, tr.binding.AssetSHA, 0))
 	if metaBool(resp.Meta, "ok") || metaString(resp.Meta, "error") != "not_authorized" {
 		t.Fatalf("MEDIA_CHUNK_REVOKED_TARGET_NOT_REFUSED ok=%v error=%v", metaBool(resp.Meta, "ok"), resp.Meta["error"])
 	}
@@ -172,7 +172,7 @@ func TestFeishuMediaChunkCapabilityRequired(t *testing.T) {
 	tr.client.feishuImageInputV1 = false
 	tr.client.stateMu.Unlock()
 	resp := tr.rig.e.hub.feishuMediaChunkResponse(context.Background(), tr.client,
-		chunkRequest(tr.deliveryID, tr.binding.ManifestSHA, tr.binding.FileID, 0))
+		chunkRequest(tr.deliveryID, tr.binding.ManifestSHA, tr.binding.AssetSHA, 0))
 	if metaBool(resp.Meta, "ok") || metaString(resp.Meta, "error") != "capability_required" {
 		t.Fatalf("MEDIA_CHUNK_CAPABILITY_NOT_ENFORCED error=%v", resp.Meta["error"])
 	}

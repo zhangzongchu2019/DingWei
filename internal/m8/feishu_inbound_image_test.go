@@ -196,6 +196,7 @@ func imgFixture(t *testing.T) *imgRig {
 	client.stateMu.Lock()
 	client.deliveryACKV1 = true
 	client.helperReady = true
+	client.feishuImageInputV1 = true
 	client.stateMu.Unlock()
 	return r
 }
@@ -289,6 +290,9 @@ func TestFeishuImageSlice1HappyPathOnceAndReplaySilent(t *testing.T) {
 	}
 	if strings.Contains(dlvs[0].Envelope, "img_v2_x") || strings.Contains(dlvs[0].Envelope, b.FileID) {
 		t.Fatal("IMAGE_RESOURCE_KEY_OR_FILE_ID_LEAKED_TO_ENVELOPE")
+	}
+	if strings.Contains(dlvs[0].Envelope, "manifest_json") {
+		t.Fatal("IMAGE_MANIFEST_JSON_LEAKED_TO_ENVELOPE")
 	}
 	// manifest digest is over the exact persisted canonical bytes
 	if sha := sha256.Sum256([]byte(b.ManifestJSON)); hex.EncodeToString(sha[:]) != b.ManifestSHA {

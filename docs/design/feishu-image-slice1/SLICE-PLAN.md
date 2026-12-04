@@ -149,3 +149,7 @@ K8 返回公共 URL 或日志记图片字节 → 私有性/日志红。
 - K-ID-AUDIT：撤证明失败点 feishuImageDenyAudit → MINIMAL_DENY_AUDIT 记录数断言红。
 
 刀读数原样见 evidence/b5-tenant-isolation/knives.log；闸 rc0 与 run-build-tests 全门（B4 口径）读数见同目录；identity 间歇 flake 簇照旧单列、不改写为绿。
+
+## 9. B5 批全门根因修复（交叉引用）
+
+B5 闸绿后首次完整 run-build-tests 与 Go PG strict 整包实跑暴露四处根因（①B2/B3 热路径无条件属性访问 vs 部分构造夹具；②B3 换图拒绝宽于「同 delivery 换图拒绝」契约并误拒失败媒体后的占位文本重投；③基线 test_driver_failure_faces.HubDeliveryPathTest._mk rig cleanup 永不执行致 StdioJsonRpc.__init__ 补丁泄漏；④B2 wire 描述符把 manifest 身份字段（image_key／msg_id／tenant）与 asset_id=FileID 泄入持久信封，且 B1 imgFixture 缺 feishu_image_input_v1 能力位）。修复、回归与刀读数见 evidence/b5-tenant-isolation/REPORT.md 第二节（①②③六刀 run-knives-b3fix.py、④四刀 run-knives-b5wire.py）；换图拒绝语义自本批起为「入站带媒体且逻辑摘要不等才拒」，纯文本账本幂等命中保持基线语义；wire 只载不透明 manifest_sha／asset_sha，canonical manifest 仅存私有绑定，持久格式与绑定表零改动、无迁移。

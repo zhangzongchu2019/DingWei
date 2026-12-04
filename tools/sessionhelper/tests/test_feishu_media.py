@@ -158,6 +158,23 @@ class FetchTest(unittest.TestCase):
         self.assertTrue(self.cache.has_tombstone("dw-dlv_test1"))
         self.assertTrue(all(r["type"] == "feishu_media_chunk_request" for r in ws.requests))
 
+    def test_wire_descriptor_without_manifest_json(self):
+        png = make_png(16, 16)
+        desc, did = descriptor_for(png)
+        del desc["manifest_json"]
+        ws = FakeWS(self.client, png, did, desc["manifest_sha"], desc["asset_id"])
+        path = asyncio.run(self.client.fetch(ws, Book(), desc, did))
+        self.assertEqual(path.read_bytes(), png)
+
+    def test_asset_integrity_still_enforced_without_manifest_json(self):
+        png = make_png(16, 16)
+        desc, did = descriptor_for(png, "dw-dlv_test2")
+        del desc["manifest_json"]
+        ws = FakeWS(self.client, png, did, desc["manifest_sha"], desc["asset_id"],
+                    {"data": base64.b64encode(b"\x00" * len(png)).decode()})
+        with self.assertRaises(ValueError):
+            asyncio.run(self.client.fetch(ws, Book(), desc, did))
+
     def test_manifest_sha_mismatch(self):
         png = make_png(16, 16)
         desc, did = descriptor_for(png)

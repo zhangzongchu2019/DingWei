@@ -432,7 +432,7 @@ func (h *Hub) feishuImageDispatch(ctx context.Context, bs feishuMediaBindingStor
 	placeholder := feishuImagePlaceholder(cur)
 	msg := feishuImageDispatchMessage(cur, placeholder)
 	desc := &feishuMediaDescriptor{
-		ManifestJSON: cur.ManifestJSON, ManifestSHA: cur.ManifestSHA, AssetID: cur.FileID,
+		ManifestSHA: cur.ManifestSHA, AssetID: cur.AssetSHA,
 		AssetSHA: cur.AssetSHA, Media: cur.Media, Width: cur.Width, Height: cur.Height,
 		Size: cur.Size, ExpiresAt: cur.Expires,
 	}

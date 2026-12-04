@@ -29,10 +29,11 @@ const (
 type feishuMediaDescriptorContextKey struct{}
 
 // feishuMediaDescriptor is carried through the synchronous dispatch chain so
-// routeToSession can attach the exact manifest bytes to the durable delivery
-// envelope. outcome records whether the target negotiated the capability.
+// routeToSession can attach the asset descriptor to the durable delivery
+// envelope. The canonical manifest bytes stay in the private binding; the
+// wire carries only the opaque manifest digest, never identity or resource
+// keys. outcome records whether the target negotiated the capability.
 type feishuMediaDescriptor struct {
-	ManifestJSON string
 	ManifestSHA  string
 	AssetID      string
 	AssetSHA     string
@@ -114,7 +115,6 @@ func (h *Hub) attachFeishuMediaDescriptor(ctx context.Context, c *sessionClient,
 		env.Meta = map[string]any{}
 	}
 	env.Meta[feishuMediaDescriptorKey] = map[string]any{
-		"manifest_json": desc.ManifestJSON,
 		"manifest_sha":  desc.ManifestSHA,
 		"asset_id":      desc.AssetID,
 		"asset_sha":     desc.AssetSHA,
@@ -184,7 +184,7 @@ func (h *Hub) feishuMediaChunkResponse(ctx context.Context, c *sessionClient, en
 	}
 	// Re-authorize every chunk against the durable binding and the live target.
 	if binding.State != "dispatched" || binding.DeliveryID != deliveryID ||
-		binding.ManifestSHA != manifestSHA || binding.FileID != assetID || !binding.Expires.After(now) {
+		binding.ManifestSHA != manifestSHA || binding.AssetSHA != assetID || !binding.Expires.After(now) {
 		meta["error"] = "not_authorized"
 		return response
 	}
