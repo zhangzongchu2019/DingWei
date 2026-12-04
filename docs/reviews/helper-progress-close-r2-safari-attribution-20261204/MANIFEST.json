@@ -1,0 +1,92 @@
+[
+  {
+    "file": "raw/A-parent24-chromium.log.gz",
+    "raw_bytes": 1092,
+    "raw_sha256": "b970c2b075382f960e4ee402b6b8d1eb885b531964e81b13e1e9e2a06b25e082"
+  },
+  {
+    "file": "raw/A-parent24-webkit.log.gz",
+    "raw_bytes": 1141,
+    "raw_sha256": "7ba71f07efc59dc5f140a2c0ee00ccacb2b14744296e0fb6b2f287d8e6474d61"
+  },
+  {
+    "file": "raw/B-r71-frozen296-chromium.log.gz",
+    "raw_bytes": 953,
+    "raw_sha256": "b3904e29e68295ea4121258cf23fd8407413955c0c9fcdd9aaa170a4676a6722"
+  },
+  {
+    "file": "raw/B-r71-frozen296-webkit.log.gz",
+    "raw_bytes": 1002,
+    "raw_sha256": "57b31d2382b68685994d42a5be3060f15e4159493c155921fbf883429b748f1e"
+  },
+  {
+    "file": "raw/BASELINES_DONE",
+    "raw_bytes": 33,
+    "raw_sha256": "2deec842973ac821a6c342c1f4c36cc9afff39656bfbcad4e0dccbdcd25d40ef"
+  },
+  {
+    "file": "raw/CLASSIFICATION.json",
+    "raw_bytes": 465,
+    "raw_sha256": "775d09edb39efc666111e13e6b51481a11880eecc8c2cb3515494940957c4233"
+  },
+  {
+    "file": "raw/df-before.txt",
+    "raw_bytes": 277,
+    "raw_sha256": "605d177ff991bc87ab6db1caa45ab8a0e7a3cacd3452f2b8f432f9ded33052dd"
+  },
+  {
+    "file": "raw/environment-public.json",
+    "raw_bytes": 568,
+    "raw_sha256": "f15b5313648f13ee0bffed63b5ad77715da0ba6eb0e47db3ab0bf1588035a9e7"
+  },
+  {
+    "file": "raw/exact-baseline-results.json",
+    "raw_bytes": 2477,
+    "raw_sha256": "fdd907ad14a0d793affd37b973a8b9cf2535043dad532673507114c69634d7e1"
+  },
+  {
+    "file": "raw/reused-layout/A-parent24.log.gz",
+    "raw_bytes": 209,
+    "raw_sha256": "de6a623e6aa41bd913cd3591d83d127b9156c40c8abd39a7474ff762da3d1d91"
+  },
+  {
+    "file": "raw/reused-layout/B-r71-frozen296.log.gz",
+    "raw_bytes": 1232,
+    "raw_sha256": "a09e6d98908a4c212328d69c800a6628c266e096afaf1a702fe9ff5ae4313fed"
+  },
+  {
+    "file": "raw/reused-layout/SOURCE.json",
+    "raw_bytes": 369,
+    "raw_sha256": "c4f6664a10ba11d106b3bbed043f34805c7cf890b494d7758a1a4fdae25b4c0c"
+  },
+  {
+    "file": "raw/reused-layout/exact-baseline-results.json",
+    "raw_bytes": 1158,
+    "raw_sha256": "bcf08d7488ed06e0298ae06a3f6b9800a62c9b6222ff4a3de1e30bc6c8758918"
+  },
+  {
+    "file": "raw/run-exact-baselines.py",
+    "raw_bytes": 2218,
+    "raw_sha256": "0b8e1e53c0880295af8224b12026bc8a57ec73d0b220cb16f9a5419184535fb5"
+  },
+  {
+    "file": "raw/script-byte-proof.json",
+    "raw_bytes": 1035,
+    "raw_sha256": "7c9f2c6f334962b3fabd085e15ab0be3da61acdf8bcc43a28658bbe294aad7aa"
+  },
+  {
+    "file": "raw/strict-docs.RUN.json",
+    "raw_bytes": 258,
+    "raw_sha256": "b32636f929c3e9250c023855e031498cb47e240e6a2bf657d2433ad022c5a10e"
+  },
+  {
+    "file": "raw/strict-docs.log.gz",
+    "raw_bytes": 3059,
+    "raw_sha256": "27dd85ac8b0ca2e7a2d32f18da5de92b2eb0636a7a1fa54e16f2f2efddc49be6"
+  },
+  {
+    "file": "raw/scope-proof.json",
+    "raw_bytes": 659,
+    "raw_sha256": "b59e9212b323160e0155bfbb7583f04f334cce03ee3afff36a029ce58bd6a63c"
+  }
+]

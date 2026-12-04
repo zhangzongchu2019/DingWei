@@ -1,5 +1,7 @@
 # P2BC-PROGRESS-CLOSE-R2 追加复核与回归修复
 
+> **三格归属最终更正（精确父24b／r71冻结296）**：Safari双引擎父rc1/1、r71 rc0/0；PWA父rc2、r71 rc0，三格均“基线既有、r71已修”，不算R2新回归。原红、日志、聚合计数及下文历史处理记录保留，原main1d绿不能代替本件父对照。补证见[Safari与PWA精确归属](../helper-progress-close-r2-safari-attribution-20261204/REPORT.md)。当前cb36已纳入的修复状态明确保留，本轮无新增产品变化。
+
 > **console_pwa_layout 归属更正（父24b/r71冻结件对照）**：指定父24b实跑rc2（fixed!=static），r71冻结296／SOURCE3b实跑rc0，故该格判“基线既有、r71已修”，不算R2新回归。下文将三项UI统称“本件回归”的历史归属对layout不再适用；原命令、原始红和计数保留。补证见[独立归属报告](../helper-progress-close-r2-layout-attribution-20261204/REPORT.md)。已推送cb36的真实产品状态亦在该报告披露，本次无新增产品修复。
 
 

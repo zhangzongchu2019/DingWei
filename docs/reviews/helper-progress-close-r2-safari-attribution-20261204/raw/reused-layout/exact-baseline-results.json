@@ -1,0 +1,40 @@
+[
+  {
+    "label": "A-parent24",
+    "tested_tip": "24b058e1974416d98e5b90ea5c3b44ef091d1e73",
+    "product_SOURCE": "24b058e1974416d98e5b90ea5c3b44ef091d1e73",
+    "cmd": [
+      "node",
+      "view-service/console-pwa-layout-regression.js"
+    ],
+    "cwd": "/tmp/wt-c56-p2bc-parent24-layout-20261204",
+    "rc": 2,
+    "start": "2026-12-04T10:25:55.337105+00:00",
+    "end": "2026-12-04T10:26:40.928522+00:00",
+    "source_status_after": "",
+    "free_bytes_before": {
+      "/tmp": 291581480960,
+      "/data": 291581480960,
+      "/data/ai-dev-data": 233273524224
+    }
+  },
+  {
+    "label": "B-r71-frozen296",
+    "tested_tip": "29657998e3a69abebd4da691dea9455948b5aa39",
+    "product_SOURCE": "3b8bd09f33403c02d8b4ca41b31465daddf8903f",
+    "cmd": [
+      "node",
+      "view-service/console-pwa-layout-regression.js"
+    ],
+    "cwd": "/tmp/wt-c56-r71-296-layout-20261204",
+    "rc": 0,
+    "start": "2026-12-04T10:26:41.092015+00:00",
+    "end": "2026-12-04T10:27:04.095994+00:00",
+    "source_status_after": "",
+    "free_bytes_before": {
+      "/tmp": 291581227008,
+      "/data": 291581227008,
+      "/data/ai-dev-data": 232748457984
+    }
+  }
+]

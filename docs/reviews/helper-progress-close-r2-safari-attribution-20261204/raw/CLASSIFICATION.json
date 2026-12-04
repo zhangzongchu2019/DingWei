@@ -1,0 +1,19 @@
+{
+  "SafariChromium": "基线既有、r71已修，不算R2新回归",
+  "SafariWebKit": "基线既有、r71已修，不算R2新回归",
+  "PWA_layout": "基线既有、r71已修，不算R2新回归",
+  "A_rc": [
+    1,
+    1,
+    2
+  ],
+  "B_rc": [
+    0,
+    0,
+    0
+  ],
+  "O-SAFARI-UX-393": "not opened: r71 both green",
+  "product_SOURCE_unchanged": "cb36fa3d89ab70fa9f92674e371dcb1e6da17a72",
+  "no_new_product_change": true,
+  "full_runner_not_rerun": true
+}
