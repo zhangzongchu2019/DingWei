@@ -23,4 +23,6 @@
 
 ## 待 PM 决策
 
-无。㊿-补250已裁定：C-01取父页可信上下文甲案；C-02以`subject_generation`补全设计9.4；C-03外部另单补验；C-04真实镜像/凭据/同步另单经prodops并报业主。
+P3-01：冻结R5要求iframe内复制桥发postMessage，但C-01甲已禁止allow-scripts，当前无脚本srcdoc无法产生合法复制请求。甲（建议）保持零脚本，把snippet选择入口移到父页可信DOM，闭集与冻结确认不变并同步修订RTR-S010；乙恢复allow-scripts并另审nonce CSP。裁定前不实现复制入口，不自行放宽sandbox。
+
+其余已裁定：C-01取父页可信上下文甲案；C-02以`subject_generation`补全设计9.4；C-03外部另单补验；C-04真实镜像/凭据/同步另单经prodops并报业主。
