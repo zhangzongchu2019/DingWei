@@ -1,0 +1,20 @@
+# L03任务
+
+- [x] T-01 读取冻结合同及现有入口，申请迁移0126，不写SQL等待确认。
+- [x] T-02 非SQL身份/会话服务、独立OAuth状态与守卫合同。
+- [x] T-03 号确认后才写迁移/PG后端、原账本组合及旧二进制兼容。
+- [x] T-04 旧/N3登录接线，独立cookie/本人路由，无内部投影。
+- [ ] T-05 具名业务刀、PG strict整包/race、双profile全门与双引擎。
+- [ ] T-06 证据、NOT_RUN、推送与ls-remote、独立scratch清理。
+
+## 交接记录
+
+2026-12-04 coder56solzzc，父4f836b66：L02核收，获准续L03；报号0126申请0ed74977c768已local_queued，未获确认，尚无SQL。完成合同定位，下一步纯接口/服务与假OAuth；依赖为迁移号确认，真实资源不触及。
+
+2026-12-04 coder56solzzc，尚无新SOURCE：非SQL的服务接口、独立OAuth状态与同浏览器/租户/选择闭集实现完成；本地假backend/OAuth单测8顶层18含子项rc0（不代表PG授权），OpenSpec strict rc0。迁移0126申请仍未确认、用户确认问题pending；不写迁移或SQL，下一步获明确编号后实现PG权威与旧/N3接线，随后完整门/刀/双引擎。
+
+2026-12-04 coder56solzzc：组长确认0126，可开写；开始加性会话迁移和PG权威复核，原pending历史保留。
+
+2026-12-04 coder56solzzc，尚未冻结SOURCE：0126确认后完成DDL/PG/旧与N3接线；旧账本形状、TTL/撤销和跨席/锁等待等定向PG已绿，默认内部HTML字面量保持。C/W第三轮覆盖多席选择与同principal仍限单seat；下一步冻结后完整PG strict/race3/canonical/具名刀与证据。旧红全部保留，真实飞书/终端帧NOT_RUN。
+
+冻结前验证：仓储/依赖/租户三质量闸rc0；PG第五轮定向rc0，Chrome/WebKit旧与N3两模式均0，包含原生多席选择和同principal仍限指定seat。下一步冻结SOURCE，完整门与独立撤修副本；原PG夹具必填项/账本钉值/表单Origin首红保留。

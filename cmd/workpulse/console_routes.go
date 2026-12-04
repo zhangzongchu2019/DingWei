@@ -13,6 +13,7 @@ import (
 // run 与路由全扫描用例（console_routes_test.go）调用的是同一份 —— 新增一条路由而漏包认人中间件，扫描用例就会红
 // （组长裁定 140013Z ③）。新平台模式下的身份、登录与入网路由由 wireNewPlatform 另行注册。
 func registerConsoleRoutes(mux httpapi.Mux, prefixHub *m8.Hub, newplat bool) {
+	prefixHub.RegisterExternalConsoleRoutes(mux)
 	mux.HandleFunc("POST /api/console/default-rules", prefixHub.RequireConsolePrincipal(prefixHub.HandleDefaultRulesManagement))
 	mux.HandleFunc("GET /console/default-rules", prefixHub.RequireConsolePrincipal(prefixHub.HandleDefaultRulesPage))
 	mux.HandleFunc("GET /api/console/default-rules/status", prefixHub.RequireConsolePrincipal(prefixHub.HandleDefaultRulesStatus))

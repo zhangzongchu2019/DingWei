@@ -26,6 +26,7 @@ func (h *Hub) HandleNewPlatformLoginPage(w http.ResponseWriter, r *http.Request)
 	w.Header().Set("X-Frame-Options", "DENY")
 	setConsolePWAHeaders(w)
 	_, _ = fmt.Fprint(w, addConsolePWAMetadata(newPlatformLoginPageHTML))
+	_, _ = fmt.Fprint(w, h.externalConsoleLoginLink())
 }
 
 const newPlatformLoginPageHTML = `<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>登录 DingWei</title>

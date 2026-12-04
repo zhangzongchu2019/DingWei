@@ -32,6 +32,7 @@ import (
 	"github.com/zhangzongchu2019/dingwei/internal/agentmetrics"
 	"github.com/zhangzongchu2019/dingwei/internal/changeflow"
 	"github.com/zhangzongchu2019/dingwei/internal/coordinatereview"
+	"github.com/zhangzongchu2019/dingwei/internal/extconsole"
 	"github.com/zhangzongchu2019/dingwei/internal/extseat"
 	"github.com/zhangzongchu2019/dingwei/internal/feishuaccount"
 	"github.com/zhangzongchu2019/dingwei/internal/feishureply"
@@ -75,6 +76,8 @@ type ViewPageUnlockRequest struct {
 }
 
 type Hub struct {
+	ExternalConsole         *extconsole.Service
+	ExternalConsoleLogin    *extconsole.Login
 	receiverBacklogViews    map[string]*receiverBacklogView // mu; bounded observational cache
 	receiverBacklogWorkers  chan struct{}                   // mu; nonblocking admission, max8
 	fr1DispatchLanes        stickyLanes

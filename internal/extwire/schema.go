@@ -11,6 +11,8 @@ import (
 // 且 identity 包自身的完整 schema 用例不含它们）；由集成装配在启动时单独核对，缺表即拒启动
 // （rulings ㊹-补12 ⑦，fail closed）。D 路 0106 合入后在此追加其表名（B 路 0107 已追加）。
 var RequiredTables = []string{
+	// 0126 lite L03: independent external browser session authority.
+	"np_extconsole_session",
 	// 0105_extseat.sql（A 路）
 	"np_external_principal", "np_extseat", "np_extseat_token",
 	"np_extseat_inbox", "np_extseat_send_key", "np_extseat_outbox",

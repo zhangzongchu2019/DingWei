@@ -39,3 +39,15 @@ Authenticate取得令牌行锁后重新采样时钟，在Group消费者返回后
 ## S-EXTSEAT-SENDER（2026-11-09）
 
 `Send` 可选 `expectReply` 默认 false。该值与请求正文、目标共同参与 `clientMessageID` 幂等哈希，并持久化在 PG outbox；投影到 helper 的信封仅在 true 时设置 `meta.reply_policy=expect_reply`，从而让生产 reply-origin 将回合输出投回外部席位。false 不请求自动回程。
+
+## lite L03 外部Console与辅助能力边界（2026-12-04实施追加）
+
+依据冻结设计33775b52§10.1/10.4及组长L03派单；迁移0126已由组长确认，下一号0127。本附录不改前文固定四scope：`list_online send_message wait_for_messages ack`，不新增席位令牌或audience，不把MCP bearer交给浏览器。
+
+- 外部浏览器会话独立表`np_extconsole_session`与`dw_extconsole` cookie；只保存session_hash、principal/seat、auth_generation/ag_generation、created/expires/revoked。绝对TTL≤12h，DB约束，不滑动续会话；revoked_at非空即拒绝，过期/撤销行保留，不依赖扫描器。新增DDL仅CREATE一表与其索引，旧表/旧迁移digest不改，无DROP/down migration。
+- 飞书服务端同租户证明只查已有外部主体与本人席位，不自动创建/投影np_user或np_agent。旧与N3页面均有独立外部OAuth入口；旧#console内部principal未命中时，仅可信SDK/webhook租户/AppID证明＋原浏览器nonce可落外部会话，多席位请用独立选择入口。缺租户证明拒绝，不从频道或页面猜身份。内部登录成功路径与默认页面HTML字面量保持。
+- 外部守卫只用于`/console/ext/*`与`/api/console/ext/*`；每请求核本人seat、当前主体/租户、Agent与属主、有效token、双世代、撤销/到期和可选AG。无AG显式0快照；有AG须核当前AG及目标，锁等待后再采样。只读Console不续token/AG，不改变R53十五天活跃租约模型；旧AG已失效时Console按冻结10.1拒绝，不扩大普通通讯权限。
+- `terminal_view`是独立、限本人的画面能力，不能借其读他席或内部升级/管理面；本片只有授权与安全本人状态页，帧/输入由L05装配。规则是只读辅助资源，计划`GET /api/external/rules`沿同席鉴权、复用同一Resolver/offer与发布源，四scope文本不变；实际REST接线和启动规则屏障留L04，不从本片合同增补推断已可用。
+- 内部Console升级目录/WS offer继续拒外部cookie。匿名只读签名公共目录是独立分发面，由L07收口，不借该目录取得内部授权；TOFU与固定根按已定稿设计。
+
+真实飞书与生产新回调资源本片不执行，仅本地假OAuth/隔离PG验证；真实资源、系统包、新凭据均按资源门另报。回滚旧二进制保留新增表/会话行，不作破坏性迁移。

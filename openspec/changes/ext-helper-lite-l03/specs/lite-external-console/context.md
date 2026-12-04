@@ -1,0 +1,3 @@
+# 最小基线
+
+父4f836b66没有extconsole表/服务/cookie。旧Console通过dw_console_session，N3通过identity/httpapi.SessionCookie并投影内部用户；二者不能承载外部受限身份。R53已有np_external_principal、可选AG外部席位及四scope opaque token，持久授权不改变。

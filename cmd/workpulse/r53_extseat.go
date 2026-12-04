@@ -9,6 +9,7 @@ import (
 	"net/url"
 
 	"github.com/zhangzongchu2019/dingwei/internal/consenttargets"
+	"github.com/zhangzongchu2019/dingwei/internal/extconsole"
 	"github.com/zhangzongchu2019/dingwei/internal/extseat"
 	"github.com/zhangzongchu2019/dingwei/internal/extshared"
 	"github.com/zhangzongchu2019/dingwei/internal/feishu"
@@ -86,14 +87,15 @@ func validMCPResource(s string) bool {
 // r53Dependencies 仅做装配注入；D 由调用方提供，测试可替换飞书上游与 CIMD。
 // 生产不给 OAuth/Clients 时使用 C 的正式飞书客户端与 B 的安全 CIMD resolver。
 type r53Dependencies struct {
-	mux              *http.ServeMux
-	hub              *m8.Hub
-	pool             *repo.Pool
-	appID, appSecret string
-	feishuGateway    feishu.Gateway
-	oauth            feishulogin.OAuthClient
-	clients          mcpgw.ClientResolver
-	trustedOrigins   []trustedorigin.Origin // r52 DW_TRUSTED_ORIGINS，与 Hub 其余写入口同一份
+	mux                  *http.ServeMux
+	hub                  *m8.Hub
+	pool                 *repo.Pool
+	appID, appSecret     string
+	feishuGateway        feishu.Gateway
+	oauth                feishulogin.OAuthClient
+	externalConsoleOAuth feishulogin.OAuthClient // local fake provider injection in tests only
+	clients              mcpgw.ClientResolver
+	trustedOrigins       []trustedorigin.Origin // r52 DW_TRUSTED_ORIGINS，与 Hub 其余写入口同一份
 }
 
 // r53TrustedOrigins 把 r52 受信来源接到 B 的 Origin 守卫：名单为空时只认 PublicOrigin（与 B 缺省逐字同），
@@ -145,6 +147,8 @@ func wireR53(ctx context.Context, cfg r53Config, checker extwire.TableChecker, g
 		d.hub.ExternalCopyReplies = copyQueue
 		d.hub.AgentFeishuCopies = copyQueue
 	}
+	var externalConsoleService *extconsole.Service
+	var externalConsoleLogin *extconsole.Login
 	enabled := registerOptionalMCPGateway(ctx, d.mux, d.pool, repo.SystemCtx(), cfg.resource, func(store mcpgw.Store) (mcpgw.Config, error) {
 		oauth := d.oauth
 		redirect := cfg.publicOrigin + "/mcp/oauth/feishu/callback"
@@ -196,10 +200,28 @@ func wireR53(ctx context.Context, cfg r53Config, checker extwire.TableChecker, g
 		if d.hub.DefaultRules != nil {
 			rules = d.hub.DefaultRules
 		}
+		consoleAccess, err := repo.NewAccessCtx(cfg.tenantKey, "external-console")
+		if err != nil {
+			return mcpgw.Config{}, err
+		}
+		externalConsoleService = &extconsole.Service{Backend: &extconsole.PG{Pool: d.pool, Access: consoleAccess, Groups: groups, Resource: cfg.resource, TenantKey: cfg.tenantKey, Issuer: d.appID}, TenantKey: cfg.tenantKey, Issuer: d.appID}
+		externalOAuth := d.externalConsoleOAuth
+		if externalOAuth == nil {
+			externalOAuth, err = feishulogin.NewFeishuClient(feishulogin.OAuthConfig{AppID: d.appID, AppSecret: d.appSecret, RedirectURI: cfg.publicOrigin + "/console/ext/login/callback"})
+			if err != nil {
+				return mcpgw.Config{}, err
+			}
+		}
+		externalConsoleLogin, err = extconsole.NewLogin(externalConsoleService, externalOAuth, cfg.publicOrigin)
+		if err != nil {
+			return mcpgw.Config{}, err
+		}
 		return mcpgw.Config{PublicOrigin: cfg.publicOrigin, Resource: cfg.resource, Seats: seats, Login: login, Clients: clients, Rules: rules,
 			Origins: r53TrustedOrigins{publicOrigin: cfg.publicOrigin, trusted: d.trustedOrigins}}, nil
 	})
 	if enabled {
+		d.hub.ExternalConsole = externalConsoleService
+		d.hub.ExternalConsoleLogin = externalConsoleLogin
 		d.hub.ExternalSeats = seats
 		if copyQueue != nil && !startR53FeishuCopyWorker(ctx, d, copyQueue) {
 			return errors.New("r53: Hub is shutting down")

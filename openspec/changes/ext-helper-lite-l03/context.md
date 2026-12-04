@@ -1,0 +1,11 @@
+# L03 外部Console上下文
+
+组长已核收L02 4f836b66/SOURCE47ef8d02并授权续L03；L01/L02独立复核合并交qwen，反馈只追加。读取extseat-lifetime、ext-helper-lite实施计划/context/spec与冻结33775b52§10.1；父4f836b667bb65dc1780a551565ea811c10b4d79c。main复核仍1d5941bc，待r71结项快进再追加merge。
+
+报号申请0126已发送（request_id 0ed74977c768），等待组长确认，不创建迁移或写SQL。已知0125为qwen图片首片；本片只新增np_extconsole_session并按现有迁移账本追加，不改旧DDL/digest。
+
+现有console_login在Onboarding非空时先走N3；N3会投影np_user，不能让外部会话借用。复用feishulogin.OAuthClient及ResolvePrincipal的服务端身份/同租户证明，独立受限会话不调用席位令牌签发或内部用户投影。现有extseat支持无AG路由身份；有AG时现核有效性/代次，无AG时显式代次0，不伪造AG。
+
+当前可推进非SQL的服务合同、OAuth状态/浏览器绑定与守卫；SQL及PG实现等报号确认。真实飞书、新凭据、系统依赖、注册生产回调、部署均不在当前执行范围；测试只用本地假OAuth和隔离PG。后续帧/输入为L05，不用L03身份门冒称真实View闭环。
+
+组长随后明确确认0126归lite L03，文件0126_extconsole_session.sql；远端全分支核无占用，下一号0127。资源门解除，可以写SQL。交件附DDL原文、仅新表无旧表改动、TTL/撤销语义、账本更新及PG strict完整包。
