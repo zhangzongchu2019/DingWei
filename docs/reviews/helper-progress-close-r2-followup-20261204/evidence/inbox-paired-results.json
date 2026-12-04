@@ -1,0 +1,80 @@
+[
+  {
+    "label": "inbox-paired-candidate-1",
+    "source": "cb36fa3d89ab70fa9f92674e371dcb1e6da17a72",
+    "cmd": [
+      "node",
+      "--require",
+      "/tmp/c56-p2bc-inbox-preload.cjs",
+      "view-service/inbox-lag-regression.js"
+    ],
+    "rc": 1,
+    "start": "2026-12-04T09:12:23.679921+00:00",
+    "end": "2026-12-04T09:12:26.686896+00:00"
+  },
+  {
+    "label": "inbox-paired-main1d-1",
+    "source": "1d5941bc690182d7c54250833e665229f9614cb5",
+    "cmd": [
+      "node",
+      "--require",
+      "/tmp/c56-p2bc-inbox-preload.cjs",
+      "view-service/inbox-lag-regression.js"
+    ],
+    "rc": 1,
+    "start": "2026-12-04T09:12:26.760649+00:00",
+    "end": "2026-12-04T09:13:00.369155+00:00"
+  },
+  {
+    "label": "inbox-paired-candidate-2",
+    "source": "cb36fa3d89ab70fa9f92674e371dcb1e6da17a72",
+    "cmd": [
+      "node",
+      "--require",
+      "/tmp/c56-p2bc-inbox-preload.cjs",
+      "view-service/inbox-lag-regression.js"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T09:13:00.453924+00:00",
+    "end": "2026-12-04T09:13:11.139179+00:00"
+  },
+  {
+    "label": "inbox-paired-main1d-2",
+    "source": "1d5941bc690182d7c54250833e665229f9614cb5",
+    "cmd": [
+      "node",
+      "--require",
+      "/tmp/c56-p2bc-inbox-preload.cjs",
+      "view-service/inbox-lag-regression.js"
+    ],
+    "rc": 1,
+    "start": "2026-12-04T09:13:11.214633+00:00",
+    "end": "2026-12-04T09:13:44.823590+00:00"
+  },
+  {
+    "label": "inbox-paired-candidate-3",
+    "source": "cb36fa3d89ab70fa9f92674e371dcb1e6da17a72",
+    "cmd": [
+      "node",
+      "--require",
+      "/tmp/c56-p2bc-inbox-preload.cjs",
+      "view-service/inbox-lag-regression.js"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T09:13:44.914315+00:00",
+    "end": "2026-12-04T09:13:55.620086+00:00"
+  },
+  {
+    "label": "inbox-paired-main1d-3",
+    "source": "1d5941bc690182d7c54250833e665229f9614cb5",
+    "cmd": [
+      "node",
+      "--require",
+      "/tmp/c56-p2bc-inbox-preload.cjs",
+      "view-service/inbox-lag-regression.js"
+    ],
+    "rc": 1,
+    "start": "2026-12-04T09:13:55.694162+00:00",
+    "end": "2026-12-04T09:14:29.328603+00:00"
+  }
+]

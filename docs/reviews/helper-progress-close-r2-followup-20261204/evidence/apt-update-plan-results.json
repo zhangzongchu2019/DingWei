@@ -1,0 +1,55 @@
+[
+  {
+    "name": "webkit-apt-update",
+    "cmd": [
+      "sudo",
+      "-n",
+      "timeout",
+      "180s",
+      "apt-get",
+      "update",
+      "-o",
+      "Acquire::Retries=0",
+      "-o",
+      "Acquire::http::Timeout=20",
+      "-o",
+      "Acquire::https::Timeout=20",
+      "-o",
+      "APT::Update::Error-Mode=any"
+    ],
+    "rc": 100,
+    "start": "2026-12-04T09:12:20.133089+00:00",
+    "end": "2026-12-04T09:12:40.547814+00:00"
+  },
+  {
+    "name": "webkit-apt-plan-after-update",
+    "cmd": [
+      "apt-get",
+      "--simulate",
+      "install",
+      "--no-install-recommends",
+      "--no-upgrade",
+      "libgtk-4-1",
+      "libgraphene-1.0-0",
+      "libxslt1.1",
+      "libevent-2.1-7t64",
+      "libgstreamer-plugins-base1.0-0",
+      "libgstreamer-plugins-bad1.0-0",
+      "libgstreamer-gl1.0-0",
+      "libavif16",
+      "libharfbuzz-icu0",
+      "libwayland-server0",
+      "libmanette-0.2-0",
+      "libenchant-2-2",
+      "libsecret-1-0",
+      "libhyphen0",
+      "libgles2",
+      "libx264-164",
+      "libx264-dev",
+      "glib-networking"
+    ],
+    "rc": 100,
+    "start": "2026-12-04T09:12:40.548041+00:00",
+    "end": "2026-12-04T09:12:40.589017+00:00"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "view-service/inbox-lag-regression.js": {
+    "1d5941bc": "9847fc18d2a1e6da1e05b93c50cff50281fc292c",
+    "5c1c9cc6": "ad466b84dc7880039a071ba1252212d1e284c26a",
+    "cb36fa3d": "ad466b84dc7880039a071ba1252212d1e284c26a"
+  },
+  "view-service/renderer-canary-sse.html": {
+    "1d5941bc": "4e4024f713ff1e783a4bfccd5601d66692818062",
+    "5c1c9cc6": "6676577bf6b49f788182fe020b1fb5805153b7bf",
+    "cb36fa3d": "6676577bf6b49f788182fe020b1fb5805153b7bf"
+  }
+}

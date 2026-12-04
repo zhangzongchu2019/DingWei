@@ -1,0 +1,86 @@
+[
+  {
+    "label": "inbox-expiry-candidate-1",
+    "source": "cb36fa3d89ab70fa9f92674e371dcb1e6da17a72",
+    "cmd": [
+      "node",
+      "--require",
+      "/tmp/c56-p2bc-inbox-preload.cjs",
+      "/data/ai-dev-data/c56bc3/inbox-candidate-expiry-probe.js"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T09:14:30.140330+00:00",
+    "end": "2026-12-04T09:14:35.801946+00:00",
+    "probe_scope": "Same expiry assertion and fixture; main mobile wait uses attached to reach hidden 390px status. Candidate assertions unchanged. Diagnostics only on expiry failure."
+  },
+  {
+    "label": "inbox-expiry-main1d-1",
+    "source": "1d5941bc690182d7c54250833e665229f9614cb5",
+    "cmd": [
+      "node",
+      "--require",
+      "/tmp/c56-p2bc-inbox-preload.cjs",
+      "/data/ai-dev-data/c56bc3/inbox-main1d-expiry-probe.js"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T09:14:35.802154+00:00",
+    "end": "2026-12-04T09:14:46.474392+00:00",
+    "probe_scope": "Same expiry assertion and fixture; main mobile wait uses attached to reach hidden 390px status. Candidate assertions unchanged. Diagnostics only on expiry failure."
+  },
+  {
+    "label": "inbox-expiry-candidate-2",
+    "source": "cb36fa3d89ab70fa9f92674e371dcb1e6da17a72",
+    "cmd": [
+      "node",
+      "--require",
+      "/tmp/c56-p2bc-inbox-preload.cjs",
+      "/data/ai-dev-data/c56bc3/inbox-candidate-expiry-probe.js"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T09:14:46.474635+00:00",
+    "end": "2026-12-04T09:14:52.172556+00:00",
+    "probe_scope": "Same expiry assertion and fixture; main mobile wait uses attached to reach hidden 390px status. Candidate assertions unchanged. Diagnostics only on expiry failure."
+  },
+  {
+    "label": "inbox-expiry-main1d-2",
+    "source": "1d5941bc690182d7c54250833e665229f9614cb5",
+    "cmd": [
+      "node",
+      "--require",
+      "/tmp/c56-p2bc-inbox-preload.cjs",
+      "/data/ai-dev-data/c56bc3/inbox-main1d-expiry-probe.js"
+    ],
+    "rc": 1,
+    "start": "2026-12-04T09:14:52.172798+00:00",
+    "end": "2026-12-04T09:15:02.728487+00:00",
+    "probe_scope": "Same expiry assertion and fixture; main mobile wait uses attached to reach hidden 390px status. Candidate assertions unchanged. Diagnostics only on expiry failure."
+  },
+  {
+    "label": "inbox-expiry-candidate-3",
+    "source": "cb36fa3d89ab70fa9f92674e371dcb1e6da17a72",
+    "cmd": [
+      "node",
+      "--require",
+      "/tmp/c56-p2bc-inbox-preload.cjs",
+      "/data/ai-dev-data/c56bc3/inbox-candidate-expiry-probe.js"
+    ],
+    "rc": 1,
+    "start": "2026-12-04T09:15:02.728751+00:00",
+    "end": "2026-12-04T09:15:13.089574+00:00",
+    "probe_scope": "Same expiry assertion and fixture; main mobile wait uses attached to reach hidden 390px status. Candidate assertions unchanged. Diagnostics only on expiry failure."
+  },
+  {
+    "label": "inbox-expiry-main1d-3",
+    "source": "1d5941bc690182d7c54250833e665229f9614cb5",
+    "cmd": [
+      "node",
+      "--require",
+      "/tmp/c56-p2bc-inbox-preload.cjs",
+      "/data/ai-dev-data/c56bc3/inbox-main1d-expiry-probe.js"
+    ],
+    "rc": 1,
+    "start": "2026-12-04T09:15:13.089836+00:00",
+    "end": "2026-12-04T09:15:23.674498+00:00",
+    "probe_scope": "Same expiry assertion and fixture; main mobile wait uses attached to reach hidden 390px status. Candidate assertions unchanged. Diagnostics only on expiry failure."
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "packages": {
+    "github.com/zhangzongchu2019/dingwei/internal/store": {
+      "Action": "pass",
+      "Elapsed": 118.342
+    },
+    "github.com/zhangzongchu2019/dingwei/cmd/workpulse": {
+      "Action": "pass",
+      "Elapsed": 129.899
+    },
+    "github.com/zhangzongchu2019/dingwei/internal/m8": {
+      "Action": "fail",
+      "Elapsed": 481.633
+    }
+  },
+  "passing_test_events": {
+    "github.com/zhangzongchu2019/dingwei/internal/store": 756,
+    "github.com/zhangzongchu2019/dingwei/internal/m8": 1954,
+    "github.com/zhangzongchu2019/dingwei/cmd/workpulse": 326
+  },
+  "failed_events": [
+    {
+      "Package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "Test": "TestDesktopMCPRoundTripAcrossRealHub/enrolled_stop_hook",
+      "Action": "fail",
+      "Elapsed": 0.68
+    },
+    {
+      "Package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "Test": "TestDesktopMCPRoundTripAcrossRealHub",
+      "Action": "fail",
+      "Elapsed": 2.82
+    },
+    {
+      "Package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "Action": "fail",
+      "Elapsed": 481.633
+    }
+  ]
+}

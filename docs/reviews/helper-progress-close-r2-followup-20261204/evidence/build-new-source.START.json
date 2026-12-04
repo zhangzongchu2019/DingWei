@@ -1,0 +1,14 @@
+{
+  "source": "cb36fa3d89ab70fa9f92674e371dcb1e6da17a72",
+  "cmd": [
+    "bash",
+    "scripts/run-build-tests.sh"
+  ],
+  "start": "2026-12-04T08:01:24.910134+00:00",
+  "status": "",
+  "free_bytes": {
+    "/tmp": 293336010752,
+    "/data/ai-dev-data": 232434413568
+  },
+  "TMPDIR": "/data/ai-dev-data/c56bc3/tmp"
+}

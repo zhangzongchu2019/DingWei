@@ -1,0 +1,20 @@
+{
+  "source": "cb36fa3d89ab70fa9f92674e371dcb1e6da17a72",
+  "cmd": [
+    "go",
+    "test",
+    "./internal/m8",
+    "./internal/store",
+    "./cmd/workpulse",
+    "-count=1",
+    "-timeout=45m",
+    "-json"
+  ],
+  "start": "2026-12-04T08:11:11.765566+00:00",
+  "status": "",
+  "free_bytes": {
+    "/tmp": 293145686016,
+    "/data/ai-dev-data": 232430854144
+  },
+  "TMPDIR": "/tmp/cb3pg"
+}

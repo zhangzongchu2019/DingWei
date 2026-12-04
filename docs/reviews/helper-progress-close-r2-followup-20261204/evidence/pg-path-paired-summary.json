@@ -1,0 +1,38 @@
+[
+  {
+    "label": "mcp-child-candidate-count3",
+    "three_subtest_outcomes": [
+      "fail",
+      "fail",
+      "fail"
+    ],
+    "keyerror_output_events": 3
+  },
+  {
+    "label": "mcp-child-main1d-count3",
+    "three_subtest_outcomes": [
+      "fail",
+      "fail",
+      "fail"
+    ],
+    "keyerror_output_events": 3
+  },
+  {
+    "label": "mcp-child-candidate-real-tmp-count3",
+    "three_subtest_outcomes": [
+      "pass",
+      "pass",
+      "pass"
+    ],
+    "keyerror_output_events": 0
+  },
+  {
+    "label": "mcp-child-main1d-real-tmp-count3",
+    "three_subtest_outcomes": [
+      "pass",
+      "pass",
+      "pass"
+    ],
+    "keyerror_output_events": 0
+  }
+]

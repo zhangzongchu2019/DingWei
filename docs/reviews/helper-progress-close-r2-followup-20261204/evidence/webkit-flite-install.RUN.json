@@ -1,0 +1,32 @@
+{
+  "cmd": [
+    "sudo",
+    "-n",
+    "env",
+    "DEBIAN_FRONTEND=noninteractive",
+    "NEEDRESTART_MODE=l",
+    "apt-get",
+    "-o",
+    "Dir::Etc::sourcelist=/data/ai-dev-data/c56bc3/apt/ubuntu.list",
+    "-o",
+    "Dir::Etc::sourceparts=-",
+    "-o",
+    "Dir::State::Lists=/data/ai-dev-data/c56bc3/apt/lists",
+    "-o",
+    "Dir::Cache::archives=/data/ai-dev-data/c56bc3/apt/archives",
+    "-o",
+    "Acquire::Retries=0",
+    "-o",
+    "Acquire::https::Timeout=20",
+    "-o",
+    "APT::Update::Error-Mode=any",
+    "install",
+    "-y",
+    "--no-install-recommends",
+    "--no-upgrade",
+    "libflite1"
+  ],
+  "rc": 0,
+  "start": "2026-12-04T09:16:32.231137+00:00",
+  "end": "2026-12-04T09:16:35.247935+00:00"
+}

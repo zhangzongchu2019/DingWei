@@ -1,0 +1,52 @@
+[
+  {
+    "label": "pwa-go-green",
+    "cmd": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "^TestConsolePWA",
+      "-count=1",
+      "-v"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T07:58:55.260692+00:00",
+    "end": "2026-12-04T07:59:16.897931+00:00",
+    "product": "two exact upstream3b8 Go file blobs, before new source commit"
+  },
+  {
+    "label": "fixed-safari-chromium",
+    "cmd": [
+      "node",
+      "view-service/console-safari-ux-regression.js"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T07:59:16.898153+00:00",
+    "end": "2026-12-04T07:59:29.955344+00:00",
+    "product": "two exact upstream3b8 Go file blobs, before new source commit"
+  },
+  {
+    "label": "fixed-safari-webkit",
+    "cmd": [
+      "node",
+      "view-service/console-safari-ux-regression.js",
+      "--webkit"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T07:59:29.955597+00:00",
+    "end": "2026-12-04T07:59:42.029109+00:00",
+    "product": "two exact upstream3b8 Go file blobs, before new source commit"
+  },
+  {
+    "label": "fixed-pwa-layout",
+    "cmd": [
+      "node",
+      "view-service/console-pwa-layout-regression.js"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T07:59:42.029457+00:00",
+    "end": "2026-12-04T07:59:50.855595+00:00",
+    "product": "two exact upstream3b8 Go file blobs, before new source commit"
+  }
+]

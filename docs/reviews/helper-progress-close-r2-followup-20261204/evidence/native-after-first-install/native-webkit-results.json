@@ -1,0 +1,32 @@
+[
+  {
+    "name": "native-console_pwa_webkit",
+    "source": "cb36fa3d89ab70fa9f92674e371dcb1e6da17a72",
+    "cmd": [
+      "node",
+      "view-service/console-pwa-regression.js",
+      "--webkit"
+    ],
+    "rc": 3,
+    "start": "2026-12-04T09:15:41.186140+00:00",
+    "end": "2026-12-04T09:15:41.601031+00:00",
+    "NODE_PATH": "/tmp/coder-mobile2-pw163/node_modules",
+    "custom_executable_override": false,
+    "custom_library_override": false
+  },
+  {
+    "name": "native-console_pwa_real_webkit",
+    "source": "cb36fa3d89ab70fa9f92674e371dcb1e6da17a72",
+    "cmd": [
+      "node",
+      "view-service/console-pwa-real-console-regression.js",
+      "--webkit"
+    ],
+    "rc": 3,
+    "start": "2026-12-04T09:15:41.601278+00:00",
+    "end": "2026-12-04T09:15:42.788961+00:00",
+    "NODE_PATH": "/tmp/coder-mobile2-pw163/node_modules",
+    "custom_executable_override": false,
+    "custom_library_override": false
+  }
+]
