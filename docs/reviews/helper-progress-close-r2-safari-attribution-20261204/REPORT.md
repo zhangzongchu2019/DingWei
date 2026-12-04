@@ -36,3 +36,33 @@ r72须以r71后的main集成P2bc，复跑Safari两引擎及PWA布局至绿；本
 后续队列状态澄清：巡检R6＋R7合并复核已交FAIL F-R67-01（review303b416b8c17caa8d4df823daa6a3b58ef9fb7e6，原valid_pass接纳后漏验截止；build0、真实GO NOT_RUN）；P3-a＋P3-b已分别PASS（review31a9b2fce67108f56b1547df5825151221c66988，P3-c总门NOT_RUN）。不重复执行这两件；待负责人安排k31对P2BC增量复审。
 
 文档门：OpenSpec strict rc0、91/0；scope-proof确认当前两份Go产品blob仍等于cb36，只有docs与本件OpenSpec文档变动。
+
+## 推送核远端后清理
+
+首证4f2aaa262bb37b17ae9f6f1ff5e262010fd15f66核远端后，于2026-12-04T11:12:03.087986+00:00只删本轮scratch与两个临时检出。各status（含ignored）空、最新远端..HEAD空、全部可见进程无cwd占用；原证据与共享／冻结件保留。清理清单及原始核验raw/CLEANUP.json。
+
+本轮占用：
+
+```text
+588320768	/data/ai-dev-data/c56-p2bc-safari-attribution
+1310826496	/tmp/wt-c56-p2bc-parent24-safari-20261204
+1288773632	/tmp/wt-c56-r71-296-safari-20261204
+```
+
+清前df：
+
+```text
+Filesystem         1B-blocks          Used    Available Use% Mounted on
+overlay        1373754650624 1020311945216 291557711872  78% /
+overlay        1373754650624 1020311945216 291557711872  78% /
+/dev/vda3       474918653952  222822666240 232674549760  49% /data/ai-dev-data
+```
+
+清后df：
+
+```text
+Filesystem         1B-blocks          Used    Available Use% Mounted on
+overlay        1373754650624 1017701543936 294168113152  78% /
+overlay        1373754650624 1017701543936 294168113152  78% /
+/dev/vda3       474918653952  222234370048 233262845952  49% /data/ai-dev-data
+```

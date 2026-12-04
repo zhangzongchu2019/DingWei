@@ -17,3 +17,5 @@ print('VERIFY_OK',len(items),'artifacts; Safari parent1/1 r71=0/0; PWA parent2 r
 
 assert json.loads((D/'raw/strict-docs.RUN.json').read_text())['rc']==0
 assert json.loads((D/'raw/scope-proof.json').read_text())['only_docs_spec_changes']
+
+c=json.loads((D/'raw/CLEANUP.json').read_text());assert c['all_absent'] and c['fetch_rc']==0 and not c['cwd_occupied'];assert all(not x['status'] and not x['remote_to_HEAD'] for x in c['checks'])

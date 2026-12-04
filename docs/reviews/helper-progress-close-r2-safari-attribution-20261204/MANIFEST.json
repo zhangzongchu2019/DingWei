@@ -88,5 +88,20 @@
     "file": "raw/scope-proof.json",
     "raw_bytes": 659,
     "raw_sha256": "b59e9212b323160e0155bfbb7583f04f334cce03ee3afff36a029ce58bd6a63c"
+  },
+  {
+    "file": "raw/CLEANUP.json",
+    "raw_bytes": 2263,
+    "raw_sha256": "cad6d00052c80f79b9d673a3248c21f17673f03b8d11ceea840d7d5df3c511be"
+  },
+  {
+    "file": "raw/cleanup-command.py",
+    "raw_bytes": 3428,
+    "raw_sha256": "86db8feab62e815c7169dacb46c78ab58e06a2402010bc75f29f75b968d3cd90"
+  },
+  {
+    "file": "raw/cleanup-live-fetch.log.gz",
+    "raw_bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   }
 ]
