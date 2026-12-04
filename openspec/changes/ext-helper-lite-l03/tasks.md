@@ -22,3 +22,5 @@
 SOURCE97e59b4f完整门在本席审查发现CSP仅self挡飞书跨源form重定向后主动SIGTERM，原进程rc143/未完成，不报绿；仅改夹具为跨源假提供者时两引擎均红在L03_CROSS_ORIGIN_AUTHORIZATION_REDIRECT_ALLOWED。追加修复只放服务端配置的授权origin，默认加载仍none；新夹具跨源两引擎旧/N3/多席均绿。下一步新SOURCE重跑所有完整门。
 
 SOURCE6cc26708第二轮PG整包发现m8跨运行时设备认领旧清单未加入0126（五子场景均红），cmd空库Hub入口固定清单也需追加同名。中止本席三门原进程rc143/不完整，原红保留；补齐两个精确清单，不移除断言、不动态推导expected。main已快进r71结项c3423c47，按授权追加merge后冻结新SOURCE重跑。
+
+SOURCEbaa4ec3f完整canonical0；完整PG rc1，除长TMPDIR helper路径108>107及后继串红，还发现extwire静态必需表映射测试仍只枚举原13表。0126补入该精确清单/数量14，生产代码不变；长TMP原文/rc1、shortTMP未完成门原文与rc143保留。短TMP同场景count3绿，旧父完整Hub生产bootstrap-admin入口兼容0。下一步冻结测试修正SOURCE，完整8包PG/race3按包并行但无筛选重跑，以及canonical/strict/C-W/10刀同源复跑。
