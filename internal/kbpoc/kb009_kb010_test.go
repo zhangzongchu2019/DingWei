@@ -284,3 +284,77 @@ func TestKB010Non0700Rejected(t *testing.T) {
 		t.Fatal("KB010_BUILDER_NON_0700_ACCEPTED")
 	}
 }
+
+// KB-009 periodic-path contract: a 90% rejection generation reached through
+// the periodic Sync/Run worker must alert exactly once via OnError, keep the
+// old generation suspect and never publish the new one.
+func TestKB009PeriodicGuardAlertOnce(t *testing.T) {
+	files := map[string]string{"docs/README.md": "# Good\nSafe fixture body.\n"}
+	_, builder, collector, source, pins := kb009Rig(t, files, devMeta("test-enterprise"))
+	ctx := context.Background()
+	if e := collector.Sync(ctx); e != nil {
+		t.Fatal(e)
+	}
+	for i := 0; i < 9; i++ {
+		advanceSource(t, source, RefMain, "docs/design/bad"+string(rune('a'+i))+".md", "# Bad\npassword = hunter2secret\n")
+	}
+	var alerts []error
+	runCtx, cancel := context.WithTimeout(ctx, 2*time.Second)
+	defer cancel()
+	collector.OnError = func(e error) {
+		alerts = append(alerts, e)
+		cancel()
+	}
+	_ = collector.Run(runCtx, time.Hour)
+	if len(alerts) != 1 {
+		t.Fatalf("KB009_PERIODIC_ALERT_NOT_EXACTLY_ONCE alerts=%d", len(alerts))
+	}
+	if !errors.Is(alerts[0], ErrGuard) || !strings.Contains(alerts[0].Error(), "reject_ratio") {
+		t.Fatalf("KB009_PERIODIC_ALERT_NOT_GUARD %v", alerts[0])
+	}
+	if strings.Contains(alerts[0].Error(), source) || strings.Contains(alerts[0].Error(), builder.root) {
+		t.Fatalf("KB009_PERIODIC_ALERT_LEAKS_PATH %v", alerts[0])
+	}
+	gen, state, e := builder.LoadCurrent(RefMain)
+	if e != nil || state != "suspect" || gen.Snapshot.Commit != pins[RefMain] || len(gen.Documents) != 1 {
+		t.Fatalf("KB009_PERIODIC_OLD_GEN_NOT_KEPT state=%s commit=%s docs=%d err=%v", state, gen.Snapshot.Commit, len(gen.Documents), e)
+	}
+	if collector.Seen()[RefMain] != pins[RefMain] {
+		t.Fatalf("KB009_PERIODIC_NEW_GEN_PUBLISHED seen=%s", collector.Seen()[RefMain])
+	}
+}
+
+// Multiple failing refs in one cycle aggregate into a single closed-label
+// alert; the callback is never invoked per ref.
+func TestPeriodicSyncAggregatesOneAlert(t *testing.T) {
+	_, _, collector, source, _ := mirrorRig(t)
+	ctx := context.Background()
+	if e := collector.Sync(ctx); e != nil {
+		t.Fatal(e)
+	}
+	collector.meta = func(Snapshot, []TreeEntry) (TrustedMetadata, error) {
+		return TrustedMetadata{}, os.ErrPermission
+	}
+	for _, ref := range mirrorRefs {
+		advanceSource(t, source, ref, "docs/README.md", "# Advance "+ref+"\nAggregation fixture body.\n")
+	}
+	var alerts []error
+	runCtx, cancel := context.WithTimeout(ctx, 2*time.Second)
+	defer cancel()
+	collector.OnError = func(e error) {
+		alerts = append(alerts, e)
+		cancel()
+	}
+	_ = collector.Run(runCtx, time.Hour)
+	if len(alerts) != 1 {
+		t.Fatalf("KB009_AGGREGATED_ALERT_NOT_ONCE alerts=%d", len(alerts))
+	}
+	if !errors.Is(alerts[0], ErrAdmission) {
+		t.Fatalf("KB009_AGGREGATED_ALERT_CLASS_WRONG %v", alerts[0])
+	}
+	for _, ref := range mirrorRefs {
+		if !strings.Contains(alerts[0].Error(), "KBK_ADMISSION:"+ref) {
+			t.Fatalf("KB009_AGGREGATED_ALERT_REF_MISSING %s %v", ref, alerts[0])
+		}
+	}
+}

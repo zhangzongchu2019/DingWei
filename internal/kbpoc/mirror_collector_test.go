@@ -2,8 +2,11 @@ package kbpoc
 
 import (
 	"context"
+	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 )
@@ -177,8 +180,9 @@ func TestFailureKeepsOldGenSuspect(t *testing.T) {
 		return TrustedMetadata{}, os.ErrPermission
 	}
 	newTip := advanceSource(t, source, RefMain, "docs/README.md", "# Intro v3\nFailure fixture body.\n")
-	if e := collector.Sync(ctx); e != nil {
-		t.Fatalf("sync should record per-ref failure, got %v", e)
+	e := collector.Sync(ctx)
+	if e == nil || !errors.Is(e, ErrAdmission) {
+		t.Fatalf("KB009_SYNC_FAILURE_ALERT_MISSING %v", e)
 	}
 	gen, state, e := builder.LoadCurrent(RefMain)
 	if e != nil || state != "suspect" || gen.Snapshot.Commit != pins[RefMain] {
@@ -210,12 +214,44 @@ func TestMissingRefNoOverwrite(t *testing.T) {
 		t.Fatal(e)
 	}
 	command(t, source, "update-ref", "-d", "refs/heads/"+RefMain)
-	if e := collector.Sync(ctx); e != nil {
-		t.Fatal(e)
+	e := collector.Sync(ctx)
+	if e == nil || !errors.Is(e, ErrSource) || !strings.Contains(e.Error(), "ref_missing:"+RefMain) {
+		t.Fatalf("KB009_MISSING_REF_ALERT_MISSING %v", e)
 	}
 	gen, state, e := builder.LoadCurrent(RefMain)
 	if e != nil || state != "suspect" || gen.Snapshot.Commit != pins[RefMain] || len(gen.Documents) == 0 {
 		t.Fatalf("missing ref overwrote old generation: state=%s err=%v", state, e)
+	}
+}
+
+func TestSyncFailureClosedLabels(t *testing.T) {
+	mirror, _, collector, source, _ := mirrorRig(t)
+	ctx := context.Background()
+	if e := collector.Sync(ctx); e != nil {
+		t.Fatal(e)
+	}
+	config := filepath.Join(mirror.cfg.Bare, "config")
+	if e := os.Chmod(config, 0400); e != nil {
+		t.Fatal(e)
+	}
+	defer os.Chmod(config, 0600)
+	advanceSource(t, source, RefMain, "docs/README.md", "# Intro v3\nClosed label fixture body.\n")
+	e := collector.Sync(ctx)
+	if e == nil {
+		t.Fatalf("KB009_SYNC_RAW_FAILURE_SWALLOWED %v", e)
+	}
+	if e.Error() != "KBK_SOURCE:"+RefMain {
+		t.Fatalf("KB009_SYNC_ALERT_LEAKS_RAW %q", e.Error())
+	}
+	if !errors.Is(e, ErrSource) {
+		t.Fatalf("KB009_SYNC_RAW_FAILURE_CLASS_WRONG %v", e)
+	}
+	raw := fmt.Errorf("open %s: permission denied", mirror.cfg.Bare)
+	for _, in := range []error{raw, fmt.Errorf("%w: %s", ErrSource, raw), os.ErrPermission} {
+		out := closedSyncError(RefMain, in)
+		if out.Error() != "KBK_SOURCE:"+RefMain {
+			t.Fatalf("KB009_SANITIZER_LEAKS %q", out.Error())
+		}
 	}
 }
 

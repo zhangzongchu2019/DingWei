@@ -3,6 +3,7 @@ package kbpoc
 import (
 	"context"
 	"errors"
+	"fmt"
 	"sort"
 	"sync"
 	"time"
@@ -76,9 +77,38 @@ func (c *Collector) probeWithRetry(ctx context.Context) (map[string]string, erro
 	return nil, last
 }
 
+// closedSyncError reduces a per-ref failure to the closed label set before it
+// reaches Sync's return value or the alert seam. Raw system errors (such as
+// the os.WriteFile *PathError from mirror config normalization) embed store
+// paths and must never be joined verbatim; only sentinel classes, the two
+// closed guard sublabels and the approved ref name survive (KB-009).
+func closedSyncError(ref string, e error) error {
+	var closed error
+	switch {
+	case errors.Is(e, ErrGuard):
+		closed = ErrGuard
+		if e.Error() == "KBK_GUARD:reject_ratio" || e.Error() == "KBK_GUARD:pass_drop" {
+			closed = e
+		}
+	case errors.Is(e, ErrLimit):
+		closed = ErrLimit
+	case errors.Is(e, ErrAdmission):
+		closed = ErrAdmission
+	default:
+		closed = ErrSource
+	}
+	return fmt.Errorf("%w:%s", closed, ref)
+}
+
 // Sync probes remote tips and rebuilds only changed refs. A failed rebuild
 // keeps the old generation (Builder marks it suspect); a missing ref never
-// overwrites the old generation with an empty index.
+// overwrites the old generation with an empty index. Every Refresh/rebuild
+// failure and missing-ref suspect event is reduced to a closed label and
+// joined into the returned error so Run's OnError seam alerts once per cycle
+// (KB-009); per-ref continuation, backoff and keep-old-generation semantics
+// are unchanged. Aggregating into the return value (rather than calling
+// OnError here) reuses the single Run alert seam, gives exactly one alert per
+// cycle, and avoids invoking a trusted callback while c.mu is held.
 func (c *Collector) Sync(ctx context.Context) error {
 	tips, e := c.probeWithRetry(ctx)
 	if e != nil {
@@ -96,8 +126,9 @@ func (c *Collector) Sync(ctx context.Context) error {
 		tip, present := tips[ref]
 		if !present {
 			if c.seen[ref] != "" {
-				if e := c.builder.MarkSuspect(ref); e != nil {
-					return e
+				syncErr = errors.Join(syncErr, fmt.Errorf("%w:ref_missing:%s", ErrSource, ref))
+				if markErr := c.builder.MarkSuspect(ref); markErr != nil {
+					syncErr = errors.Join(syncErr, closedSyncError(ref, markErr))
 				}
 			}
 			continue
@@ -111,16 +142,18 @@ func (c *Collector) Sync(ctx context.Context) error {
 		if e := c.mirror.Refresh(ctx, map[string]string{ref: tip}); e != nil {
 			c.failures[ref]++
 			c.failedTip[ref] = tip
+			syncErr = errors.Join(syncErr, closedSyncError(ref, e))
 			if markErr := c.builder.MarkSuspect(ref); markErr != nil {
-				syncErr = errors.Join(syncErr, markErr)
+				syncErr = errors.Join(syncErr, closedSyncError(ref, markErr))
 			}
 			continue
 		}
 		if e := c.RebuildRef(ctx, ref, tip); e != nil {
 			c.failures[ref]++
 			c.failedTip[ref] = tip
+			syncErr = errors.Join(syncErr, closedSyncError(ref, e))
 			if markErr := c.builder.MarkSuspect(ref); markErr != nil {
-				syncErr = errors.Join(syncErr, markErr)
+				syncErr = errors.Join(syncErr, closedSyncError(ref, markErr))
 			}
 			continue
 		}
