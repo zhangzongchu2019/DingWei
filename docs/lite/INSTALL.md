@@ -26,3 +26,5 @@ sh lite-install.sh --catalog catalog.json --signature catalog.json.sig --package
 可选加固必须发生在执行候选入口之前。已从独立可信渠道取得并核准的验证器可调用 `verify_and_execute(candidate, announcement_sha256)`，执行的是核验过的字节快照；公告摘要不符则执行次数0。渲染入口的 `--verify-installer <candidate> --installer-sha256 <independent-sha>` 仅适用于**验证器本身已可信**的情况，不得从同一个未可信下载源取得验证器后宣称已经获得独立保护。默认TOFU路径没有这一承诺。
 
 失败只显示固定原因码，不输出包内容或凭据。权限/链接/缺根/目标已有等本地状态错误需人工核对，安装器不递归删除旧安装，不清共享缓存。准备成功只表示归档被验证并写入，保留原CLI直接操作；当前不提供本地loopback View降级页。
+
+格式补记：root.pub为Ed25519 SubjectPublicKeyInfo PEM，catalog.json.sig为64字节原始detached签名。上述package_release命令是离线源码打包/入口渲染接口，不替代正式发版的干净SOURCE_COMMIT=… ./build.sh及发布授权流程；本片没有运行正式发版构建。

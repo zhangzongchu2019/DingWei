@@ -1,0 +1,520 @@
+[
+  {
+    "file": "ENVIRONMENT-SCOPE.json",
+    "raw_sha256": "88751acbbbe8e3f5acff11a8d41ea93be083ef8afdeb4c173fdc354d9a461f46",
+    "stored_sha256": "88751acbbbe8e3f5acff11a8d41ea93be083ef8afdeb4c173fdc354d9a461f46",
+    "raw_bytes": 1481,
+    "stored_bytes": 1481
+  },
+  {
+    "file": "MUTATION-SCOPE-first.json",
+    "raw_sha256": "674753b4b45b8f3c6513188c1b21242882b9faa0a8d00598647dd5e493d8cdab",
+    "stored_sha256": "674753b4b45b8f3c6513188c1b21242882b9faa0a8d00598647dd5e493d8cdab",
+    "raw_bytes": 2387,
+    "stored_bytes": 2387
+  },
+  {
+    "file": "MUTATION-SCOPE.json",
+    "raw_sha256": "1d5a7b105da4e777b50057849f2372484a3ff22108cebcdfe109bfba37582ad0",
+    "stored_sha256": "1d5a7b105da4e777b50057849f2372484a3ff22108cebcdfe109bfba37582ad0",
+    "raw_bytes": 2387,
+    "stored_bytes": 2387
+  },
+  {
+    "file": "SKIPPED.json",
+    "raw_sha256": "dfd96098253a139123cc25a6a5c1d87c589b672359e53140d04e861e7c87cbc8",
+    "stored_sha256": "dfd96098253a139123cc25a6a5c1d87c589b672359e53140d04e861e7c87cbc8",
+    "raw_bytes": 113,
+    "stored_bytes": 113
+  },
+  {
+    "file": "SOURCE-first.json",
+    "raw_sha256": "38b3361a90967ce5669b2358e7a94f1b54a1f5e318a3f7df56b5b73b911ccead",
+    "stored_sha256": "38b3361a90967ce5669b2358e7a94f1b54a1f5e318a3f7df56b5b73b911ccead",
+    "raw_bytes": 1080,
+    "stored_bytes": 1080
+  },
+  {
+    "file": "SOURCE.json",
+    "raw_sha256": "df3923f47c215de45973d722935fd8c2e47d92611e560b89658fd4dad8bc744e",
+    "stored_sha256": "df3923f47c215de45973d722935fd8c2e47d92611e560b89658fd4dad8bc744e",
+    "raw_bytes": 1120,
+    "stored_bytes": 1120
+  },
+  {
+    "file": "actual-source-export.json",
+    "raw_sha256": "0c32de89229bf221f661406b5e2931e2c731d0bce8766a1c7286c700d7fd4f2f",
+    "stored_sha256": "0c32de89229bf221f661406b5e2931e2c731d0bce8766a1c7286c700d7fd4f2f",
+    "raw_bytes": 1147,
+    "stored_bytes": 1147
+  },
+  {
+    "file": "actual-source-help.log.gz",
+    "raw_sha256": "71a49691e0d5d772e8c520dcdfbe59a07359b1f1e7e5150be985c7fb6f07178e",
+    "stored_sha256": "a52eb90bfd5fb1339b97d15e526465cb8b5daebae5c6649163122c849f982017",
+    "raw_bytes": 796,
+    "stored_bytes": 429
+  },
+  {
+    "file": "actual-source-install.json",
+    "raw_sha256": "2adc0b6019f88101033b7b27982a11a5c74a646705599f97da6499a74ec34a2c",
+    "stored_sha256": "2adc0b6019f88101033b7b27982a11a5c74a646705599f97da6499a74ec34a2c",
+    "raw_bytes": 1826,
+    "stored_bytes": 1826
+  },
+  {
+    "file": "actual-source-install.log.gz",
+    "raw_sha256": "7b483b0de21e4c0656728d1c48caeb2d0821058901611422398c0e98761c368e",
+    "stored_sha256": "e24f5564f6340491fd9e3453761bfc392d549ab7636e8d1dae0e636fe948c9e8",
+    "raw_bytes": 589,
+    "stored_bytes": 377
+  },
+  {
+    "file": "canonical-first.RUN.json",
+    "raw_sha256": "28f6b896ed14b7efd81b4e1aab2f01dbc81904a2ac65105323ed74d0cbf9316c",
+    "stored_sha256": "28f6b896ed14b7efd81b4e1aab2f01dbc81904a2ac65105323ed74d0cbf9316c",
+    "raw_bytes": 244,
+    "stored_bytes": 244
+  },
+  {
+    "file": "canonical-first.log.gz",
+    "raw_sha256": "6e61c8816cafd3b8e7095ecb710565aab2a815f4466d2e5d3119785bee059403",
+    "stored_sha256": "c1870a36554f93e4af1f967730ae17082864fc3fa20203fdb51abb323c7a9ded",
+    "raw_bytes": 1327586,
+    "stored_bytes": 138560
+  },
+  {
+    "file": "canonical.RUN.json",
+    "raw_sha256": "e57518dc458781c9c69df867003163c39e969bf33f2f9aef788a3cc38b26f65a",
+    "stored_sha256": "e57518dc458781c9c69df867003163c39e969bf33f2f9aef788a3cc38b26f65a",
+    "raw_bytes": 244,
+    "stored_bytes": 244
+  },
+  {
+    "file": "canonical.log.gz",
+    "raw_sha256": "ddd9625f2cd394847af395f767d50ee12536299b3600d2725820571fff7011b9",
+    "stored_sha256": "b462eb3e93eb4fae501f3ef2eeff31cc81e4637f5665fac47882c01f68bb00d8",
+    "raw_bytes": 1369968,
+    "stored_bytes": 142864
+  },
+  {
+    "file": "df-before-canonical.txt",
+    "raw_sha256": "0b284216c593305099d1ea376d49754c28fae69a768ebba19fe4a81eb632c4a7",
+    "stored_sha256": "0b284216c593305099d1ea376d49754c28fae69a768ebba19fe4a81eb632c4a7",
+    "raw_bytes": 277,
+    "stored_bytes": 277
+  },
+  {
+    "file": "focused-final.RUN.json",
+    "raw_sha256": "d155725ff61ff7786e05ff002efeab4c50633105dd7ed3e8eb37525294ddb727",
+    "stored_sha256": "d155725ff61ff7786e05ff002efeab4c50633105dd7ed3e8eb37525294ddb727",
+    "raw_bytes": 319,
+    "stored_bytes": 319
+  },
+  {
+    "file": "focused-final.log.gz",
+    "raw_sha256": "f436e45ac52587df736887b75c40214c2f0c64ba65c7de88f99e370e321755f0",
+    "stored_sha256": "011ee3aa5a6a0e0738673714f2c33f50b93ba9a1eab4e5dd07c23a84c665447f",
+    "raw_bytes": 3817,
+    "stored_bytes": 842
+  },
+  {
+    "file": "focused-final2.RUN.json",
+    "raw_sha256": "a43ace6829f1bca88cda6089bd3508f2cb6b2f5979ee19206b8492f40169d094",
+    "stored_sha256": "a43ace6829f1bca88cda6089bd3508f2cb6b2f5979ee19206b8492f40169d094",
+    "raw_bytes": 319,
+    "stored_bytes": 319
+  },
+  {
+    "file": "focused-final2.log.gz",
+    "raw_sha256": "debd56645fb987a56659de1daf4acb1627c6d92c16d9f8dde87172f38ef97c7c",
+    "stored_sha256": "d60044b700ee8644f68d0323f217e6fd25053e81628f6fff5eadc07cbeb0ba57",
+    "raw_bytes": 3817,
+    "stored_bytes": 841
+  },
+  {
+    "file": "focused-first.RUN.json",
+    "raw_sha256": "6cd1fe69fcf9bf3dcdec9bae3e8c1cffd5fb2dd0493c768c4c015ec3da42c726",
+    "stored_sha256": "6cd1fe69fcf9bf3dcdec9bae3e8c1cffd5fb2dd0493c768c4c015ec3da42c726",
+    "raw_bytes": 221,
+    "stored_bytes": 221
+  },
+  {
+    "file": "focused-first.log.gz",
+    "raw_sha256": "2815424d2e415f798e3bef48bc47b5dffcdb07c42fcebe5a173b17a02972bdfa",
+    "stored_sha256": "4d51f96422eeb60a9425ce684062486403be258f44c72a429270d7559d632213",
+    "raw_bytes": 60996,
+    "stored_bytes": 15185
+  },
+  {
+    "file": "focused-fixed.RUN.json",
+    "raw_sha256": "969589556b5e434b08344cf06cfdcae76f6f9892088a26e0f2ae6af0bfa5bf33",
+    "stored_sha256": "969589556b5e434b08344cf06cfdcae76f6f9892088a26e0f2ae6af0bfa5bf33",
+    "raw_bytes": 283,
+    "stored_bytes": 283
+  },
+  {
+    "file": "focused-fixed.log.gz",
+    "raw_sha256": "30db907dc143bdb16b757ae971e712977510258e78ee6bada104b758e1f152d1",
+    "stored_sha256": "d7da59fe4e167925df8c47fcd773c830ead8c446ce76f50867f02aa4d3b7ceb8",
+    "raw_bytes": 11238,
+    "stored_bytes": 2374
+  },
+  {
+    "file": "focused-restored.RUN.json",
+    "raw_sha256": "0a185875ad698a76b0d1862edd59c0c36a617ca2f1cf7c54281020341a4c6a59",
+    "stored_sha256": "0a185875ad698a76b0d1862edd59c0c36a617ca2f1cf7c54281020341a4c6a59",
+    "raw_bytes": 319,
+    "stored_bytes": 319
+  },
+  {
+    "file": "focused-restored.log.gz",
+    "raw_sha256": "67067cfd5ac141dc1a66539432c8cb0402e71b02ea778bcc41e1d972393d8355",
+    "stored_sha256": "c5039b32d124c28e50186bd3f705dcf7033e49f54ee3c6e86e8ec9514fa56bda",
+    "raw_bytes": 3817,
+    "stored_bytes": 842
+  },
+  {
+    "file": "inventory-pin.RUN.json",
+    "raw_sha256": "5166ff2ea34cd68c2ae4eb97a2290800f402a7dfeec158295fa7cc0fa70b8bd2",
+    "stored_sha256": "5166ff2ea34cd68c2ae4eb97a2290800f402a7dfeec158295fa7cc0fa70b8bd2",
+    "raw_bytes": 211,
+    "stored_bytes": 211
+  },
+  {
+    "file": "inventory-pin.log.gz",
+    "raw_sha256": "6049549501be3b8d36f48fbca35a9e9c3cba286423a041849e932df5967fef0c",
+    "stored_sha256": "74e889fe10f79a3babad94866ac49a425d3cd1e91bba030634841c0e5fd6e87c",
+    "raw_bytes": 3086,
+    "stored_bytes": 624
+  },
+  {
+    "file": "mutant-final-hardened-digest.RUN.json",
+    "raw_sha256": "a995c3ba4f7c1ca67948877b7fd0480d4541067c6c9574c31b3b5bdeb27d9a24",
+    "stored_sha256": "a995c3ba4f7c1ca67948877b7fd0480d4541067c6c9574c31b3b5bdeb27d9a24",
+    "raw_bytes": 645,
+    "stored_bytes": 645
+  },
+  {
+    "file": "mutant-final-hardened-digest.log.gz",
+    "raw_sha256": "61f7033ceaa80eb2996ade885ebcd285a4057cc018608b5131d591636df62c5a",
+    "stored_sha256": "132410c6a5916b0b76062d044ef644fcd6ad361e14daa1805b12f296cc55f316",
+    "raw_bytes": 947,
+    "stored_bytes": 364
+  },
+  {
+    "file": "mutant-final-package-sha.RUN.json",
+    "raw_sha256": "52407ec0cbee7aff8c408366a84de1a067719a878df921db1ed3c2411c194b67",
+    "stored_sha256": "52407ec0cbee7aff8c408366a84de1a067719a878df921db1ed3c2411c194b67",
+    "raw_bytes": 581,
+    "stored_bytes": 581
+  },
+  {
+    "file": "mutant-final-package-sha.log.gz",
+    "raw_sha256": "cb8f9b95245293f8cad7c118823e4f1ce8106ce68987e03e6ec03f4207dc5f8d",
+    "stored_sha256": "26c08b54d3de463d7f67ebd509f823eb501300e707dce51b7753ef54dbe56f87",
+    "raw_bytes": 845,
+    "stored_bytes": 363
+  },
+  {
+    "file": "mutant-final-pinned-root.RUN.json",
+    "raw_sha256": "afd050c37e3799ae642d955cb782a00395c5c164c60869b96aeeeb3883f4c78b",
+    "stored_sha256": "afd050c37e3799ae642d955cb782a00395c5c164c60869b96aeeeb3883f4c78b",
+    "raw_bytes": 616,
+    "stored_bytes": 616
+  },
+  {
+    "file": "mutant-final-pinned-root.log.gz",
+    "raw_sha256": "a91c27b6646d25a2b6877bac95c93b173001b65234b159d8473174809d261f2d",
+    "stored_sha256": "e04c53303213fbeecd99fd2228e25f74a5bff7ccd8580ef98438ab0175ff500e",
+    "raw_bytes": 913,
+    "stored_bytes": 369
+  },
+  {
+    "file": "mutant-final-private-package-path.RUN.json",
+    "raw_sha256": "88af47c6b0128f045db8b5d83381662901c0394c784b063b4dc6d0c296b02500",
+    "stored_sha256": "88af47c6b0128f045db8b5d83381662901c0394c784b063b4dc6d0c296b02500",
+    "raw_bytes": 754,
+    "stored_bytes": 754
+  },
+  {
+    "file": "mutant-final-private-package-path.log.gz",
+    "raw_sha256": "1566fe82fbcdfd6695bbed9add39b56c851fffecddf57af4fdb2e34d52ab562a",
+    "stored_sha256": "215782feeb00e03267521d485628f92a0c591552122e4b519875081c1c299f9e",
+    "raw_bytes": 921,
+    "stored_bytes": 357
+  },
+  {
+    "file": "mutant-final-tofu-disclosure.RUN.json",
+    "raw_sha256": "72a79f4e669b221d6b7d9f8b39579a1b7746f103fc4f9af454a881ab14b0ee21",
+    "stored_sha256": "72a79f4e669b221d6b7d9f8b39579a1b7746f103fc4f9af454a881ab14b0ee21",
+    "raw_bytes": 889,
+    "stored_bytes": 889
+  },
+  {
+    "file": "mutant-final-tofu-disclosure.log.gz",
+    "raw_sha256": "ac36c6a1d5529bdfefdd4139ea5b7b67d8229e29830d2ca940efcd3cc61d447a",
+    "stored_sha256": "5b3e96e6af9941e9d4b9019b6e888c980359cd05761b18d210062bc27b507a3a",
+    "raw_bytes": 948,
+    "stored_bytes": 367
+  },
+  {
+    "file": "mutant-final-unsafe-root.RUN.json",
+    "raw_sha256": "2cf698e0631c220236668ad89305cbb267830f2423fb6126c8c545d3c38d604a",
+    "stored_sha256": "2cf698e0631c220236668ad89305cbb267830f2423fb6126c8c545d3c38d604a",
+    "raw_bytes": 667,
+    "stored_bytes": 667
+  },
+  {
+    "file": "mutant-final-unsafe-root.log.gz",
+    "raw_sha256": "5ca5dec131bf6cd81691f24be754c08e7b3dc3fd75ee8c369eee567d68abee8c",
+    "stored_sha256": "aa7d50d2db8d787e5ec8adb62ab33bbde7881431ea1909244c6559582c356558",
+    "raw_bytes": 949,
+    "stored_bytes": 361
+  },
+  {
+    "file": "mutant-hardened-digest.RUN.json",
+    "raw_sha256": "01a08ff8c76d8f73ce3d47c20abfce9d518a997e80a697fb5d556451dcf7be75",
+    "stored_sha256": "01a08ff8c76d8f73ce3d47c20abfce9d518a997e80a697fb5d556451dcf7be75",
+    "raw_bytes": 639,
+    "stored_bytes": 639
+  },
+  {
+    "file": "mutant-hardened-digest.log.gz",
+    "raw_sha256": "6d3dc721571a3392828714638d6d6ffc9ffa27e067efd55cc59e6a1f8c821f6d",
+    "stored_sha256": "004ca596dac148e17cbeb044bb646800d6372cd89f82d7d7b5de3ca06f6b2063",
+    "raw_bytes": 941,
+    "stored_bytes": 359
+  },
+  {
+    "file": "mutant-package-sha.RUN.json",
+    "raw_sha256": "e515e30c80630fc89b99a6a7bcb50d8befcd7f4c39f4a5a48b5187212d6789e6",
+    "stored_sha256": "e515e30c80630fc89b99a6a7bcb50d8befcd7f4c39f4a5a48b5187212d6789e6",
+    "raw_bytes": 575,
+    "stored_bytes": 575
+  },
+  {
+    "file": "mutant-package-sha.log.gz",
+    "raw_sha256": "7490fe55d582ebb3c2ef35d459788170d50b770bc6613a5a21dc2cef95dd4a64",
+    "stored_sha256": "82e3bd032a65cc3be265989c466d5e78cddb9f5b698be3f5dc08f5eeccebacca",
+    "raw_bytes": 839,
+    "stored_bytes": 358
+  },
+  {
+    "file": "mutant-pinned-root.RUN.json",
+    "raw_sha256": "7d1baa9bc144ef07cf4dfcc5a5ff15dd8fde2ba9628eecfee5677b8c86032361",
+    "stored_sha256": "7d1baa9bc144ef07cf4dfcc5a5ff15dd8fde2ba9628eecfee5677b8c86032361",
+    "raw_bytes": 610,
+    "stored_bytes": 610
+  },
+  {
+    "file": "mutant-pinned-root.log.gz",
+    "raw_sha256": "eb3f9f73a12ed14845f3823888daa3affe1842f4c397d888da28dcbe73c8fc99",
+    "stored_sha256": "52e3e31324880abd342aa8498399fc21ef35a8c2c39a38122e3d0bcc4fa83ba8",
+    "raw_bytes": 907,
+    "stored_bytes": 364
+  },
+  {
+    "file": "mutant-private-package-path.RUN.json",
+    "raw_sha256": "391feccf602d1bad8ab8c44d0427b2a2555d0ac3e02017d88f122ae1746d3984",
+    "stored_sha256": "391feccf602d1bad8ab8c44d0427b2a2555d0ac3e02017d88f122ae1746d3984",
+    "raw_bytes": 748,
+    "stored_bytes": 748
+  },
+  {
+    "file": "mutant-private-package-path.log.gz",
+    "raw_sha256": "bacd09e95d3ee9ff61ea29a3ea23319ffc4c03a04a802a7de73cd62750f760a4",
+    "stored_sha256": "61f3d910b63542fa38db6fc2ad8c75f5307efba4579259be9558415e0b8da36f",
+    "raw_bytes": 915,
+    "stored_bytes": 353
+  },
+  {
+    "file": "mutant-source2-hardened-digest.RUN.json",
+    "raw_sha256": "52c8960ac57139b19bd4ea8310dae8b97953d07e2786a3397da2d5f946203ee7",
+    "stored_sha256": "52c8960ac57139b19bd4ea8310dae8b97953d07e2786a3397da2d5f946203ee7",
+    "raw_bytes": 647,
+    "stored_bytes": 647
+  },
+  {
+    "file": "mutant-source2-hardened-digest.log.gz",
+    "raw_sha256": "96db291d4ad2c50466e3691fa40176954abfaf1daabc7f4d82e4989c5f1d45e5",
+    "stored_sha256": "37766fbd67c339de70409243858831463eae184788a31f37bb17731f82ea4a52",
+    "raw_bytes": 949,
+    "stored_bytes": 366
+  },
+  {
+    "file": "mutant-source2-package-sha.RUN.json",
+    "raw_sha256": "6d422d9ccc0b0f6a0d4b7b6114712eec85473d898ed1121c99aef236a5027f1c",
+    "stored_sha256": "6d422d9ccc0b0f6a0d4b7b6114712eec85473d898ed1121c99aef236a5027f1c",
+    "raw_bytes": 583,
+    "stored_bytes": 583
+  },
+  {
+    "file": "mutant-source2-package-sha.log.gz",
+    "raw_sha256": "043cbeddf2dd8fcd94cdfbb605145e96efdbddfc904575d8ae1f959513f03369",
+    "stored_sha256": "5da2b40056774c9689c6679724277a82ae3035dbd9b00bca886132db0a3a3a77",
+    "raw_bytes": 847,
+    "stored_bytes": 363
+  },
+  {
+    "file": "mutant-source2-pinned-root.RUN.json",
+    "raw_sha256": "f958df449f2628c390c83d40b8523f9b70c49ddcef687d8f6f6e9c7a59f770d8",
+    "stored_sha256": "f958df449f2628c390c83d40b8523f9b70c49ddcef687d8f6f6e9c7a59f770d8",
+    "raw_bytes": 618,
+    "stored_bytes": 618
+  },
+  {
+    "file": "mutant-source2-pinned-root.log.gz",
+    "raw_sha256": "693af0e76b709e73691c45e9daba14081ceaa257c3a0aeec104493cab95b5173",
+    "stored_sha256": "3cbe652e9924fba75e920ea304c166b4440c27250f0e04c4a1835e8d0e304b7b",
+    "raw_bytes": 915,
+    "stored_bytes": 368
+  },
+  {
+    "file": "mutant-source2-private-package-path.RUN.json",
+    "raw_sha256": "6f85fcf3e6510f6ef3cd30baca001395229d20cdfedbcf4335544804bd8acfde",
+    "stored_sha256": "6f85fcf3e6510f6ef3cd30baca001395229d20cdfedbcf4335544804bd8acfde",
+    "raw_bytes": 756,
+    "stored_bytes": 756
+  },
+  {
+    "file": "mutant-source2-private-package-path.log.gz",
+    "raw_sha256": "2c2aa631f9fbef380c41e6d905acb5a80de4c12d92fccd727fb16da82a1ca085",
+    "stored_sha256": "9762d8589d2a0712826799efdb499ca89a2ecaab4da76f157d23b2b1e1743772",
+    "raw_bytes": 923,
+    "stored_bytes": 358
+  },
+  {
+    "file": "mutant-source2-tofu-disclosure.RUN.json",
+    "raw_sha256": "b7ebb24cff77ec0f7f9b97ab81483dec066ab4c27d233c851cd095893c9e8dca",
+    "stored_sha256": "b7ebb24cff77ec0f7f9b97ab81483dec066ab4c27d233c851cd095893c9e8dca",
+    "raw_bytes": 891,
+    "stored_bytes": 891
+  },
+  {
+    "file": "mutant-source2-tofu-disclosure.log.gz",
+    "raw_sha256": "31cd7b064550d1dc3040d1e3feefaa74f418020a7b634b6f064328c87e0acf63",
+    "stored_sha256": "80cdd759b0604d08307b6438fe8be17180b7bfc02a7fa2bd43ecaee19f22c91f",
+    "raw_bytes": 950,
+    "stored_bytes": 368
+  },
+  {
+    "file": "mutant-source2-unsafe-root.RUN.json",
+    "raw_sha256": "d86598ba5be82a12c9e1e7eaf43b252053e9c6d59697b13cbdda79c0e1063196",
+    "stored_sha256": "d86598ba5be82a12c9e1e7eaf43b252053e9c6d59697b13cbdda79c0e1063196",
+    "raw_bytes": 669,
+    "stored_bytes": 669
+  },
+  {
+    "file": "mutant-source2-unsafe-root.log.gz",
+    "raw_sha256": "df6a1679ea452b5b1d43c7718829fe840bf363508712df763f4b57ef4633b0cb",
+    "stored_sha256": "1de327fdb8566b01f890ec5724c6aa1e4b76d4e7ca9308960c98ee7fff1f8557",
+    "raw_bytes": 951,
+    "stored_bytes": 363
+  },
+  {
+    "file": "mutant-tofu-disclosure.RUN.json",
+    "raw_sha256": "f8c44056c2a5d53b8fdb3217a16e2e9332f80906b24f873872b27df6124a32d3",
+    "stored_sha256": "f8c44056c2a5d53b8fdb3217a16e2e9332f80906b24f873872b27df6124a32d3",
+    "raw_bytes": 883,
+    "stored_bytes": 883
+  },
+  {
+    "file": "mutant-tofu-disclosure.log.gz",
+    "raw_sha256": "c12233ec899f8f151eb4222913f59fc956d73e9d39eb2f58619adcd8f468369f",
+    "stored_sha256": "c55f5bf8dc3b1dd675eca548358452f5da394d8c936ace80af5e1ffe127bbdeb",
+    "raw_bytes": 942,
+    "stored_bytes": 362
+  },
+  {
+    "file": "mutant-unsafe-root.RUN.json",
+    "raw_sha256": "41dbb84a0a83fa34e75a95df1267b318f6a48e277bf0c89ba66960e6334f07d0",
+    "stored_sha256": "41dbb84a0a83fa34e75a95df1267b318f6a48e277bf0c89ba66960e6334f07d0",
+    "raw_bytes": 661,
+    "stored_bytes": 661
+  },
+  {
+    "file": "mutant-unsafe-root.log.gz",
+    "raw_sha256": "82dd82030e93072047274bafa0d484c3c5775d77ecddabf1607619bf9cf26b34",
+    "stored_sha256": "9625da547454aca38f0fc46ab1404f116267b7715351fbb60e5586a47f9ea8a2",
+    "raw_bytes": 943,
+    "stored_bytes": 357
+  },
+  {
+    "file": "mutation-final-results-first.json",
+    "raw_sha256": "8a998309b3ab4d868eb0eabb84d7ce2f079db887a32f274812f96980db47f428",
+    "stored_sha256": "8a998309b3ab4d868eb0eabb84d7ce2f079db887a32f274812f96980db47f428",
+    "raw_bytes": 4785,
+    "stored_bytes": 4785
+  },
+  {
+    "file": "mutation-final-results.json",
+    "raw_sha256": "b21a30fa6b2123628b9a93315815c71ec6276d34a16fad5abb8319b886a6e9c2",
+    "stored_sha256": "b21a30fa6b2123628b9a93315815c71ec6276d34a16fad5abb8319b886a6e9c2",
+    "raw_bytes": 4797,
+    "stored_bytes": 4797
+  },
+  {
+    "file": "mutation-results.json",
+    "raw_sha256": "ff45cb42c270eb6be47c50025735849197c661b92f3098997ec2d0fb52f0e0ba",
+    "stored_sha256": "ff45cb42c270eb6be47c50025735849197c661b92f3098997ec2d0fb52f0e0ba",
+    "raw_bytes": 4749,
+    "stored_bytes": 4749
+  },
+  {
+    "file": "mutation-runner-final.py",
+    "raw_sha256": "f6b91d47e8bf2f3638f06d6c3fbf9612389994b75be3a16fbf31f1c9709a5844",
+    "stored_sha256": "f6b91d47e8bf2f3638f06d6c3fbf9612389994b75be3a16fbf31f1c9709a5844",
+    "raw_bytes": 4463,
+    "stored_bytes": 4463
+  },
+  {
+    "file": "mutation-runner-initial.py",
+    "raw_sha256": "9ce04ba9b0f5df6591d60d6e7e59c43b2cda97055353a2eec4e0bd5b83b5b04e",
+    "stored_sha256": "9ce04ba9b0f5df6591d60d6e7e59c43b2cda97055353a2eec4e0bd5b83b5b04e",
+    "raw_bytes": 4431,
+    "stored_bytes": 4431
+  },
+  {
+    "file": "profile-results.json",
+    "raw_sha256": "c0a85c2aa455aa5dd039d7847d9491556d92d7bdc43b8e136fefe53b027f1e3a",
+    "stored_sha256": "c0a85c2aa455aa5dd039d7847d9491556d92d7bdc43b8e136fefe53b027f1e3a",
+    "raw_bytes": 369,
+    "stored_bytes": 369
+  },
+  {
+    "file": "refs-recheck.json",
+    "raw_sha256": "7edabc4a0ad0c787b51aebbf5030a42c78f5dccf9899c032d7f84a27e946ea95",
+    "stored_sha256": "7edabc4a0ad0c787b51aebbf5030a42c78f5dccf9899c032d7f84a27e946ea95",
+    "raw_bytes": 1384,
+    "stored_bytes": 1384
+  },
+  {
+    "file": "strict-pre-source.RUN.json",
+    "raw_sha256": "b846cf579a77dbdff7e05bad37e220ff50d183ac04401696f26d0c75e55b1a81",
+    "stored_sha256": "b846cf579a77dbdff7e05bad37e220ff50d183ac04401696f26d0c75e55b1a81",
+    "raw_bytes": 258,
+    "stored_bytes": 258
+  },
+  {
+    "file": "strict-pre-source.log.gz",
+    "raw_sha256": "314beeddcc55b2cc41c2b0e813865e0ec343eafb825c99294552d23e488ecfae",
+    "stored_sha256": "51ede788e1fea2e6b36c2dc2ba14b83dbbd3e7cd422f9a0283a0a160d3bcc928",
+    "raw_bytes": 3116,
+    "stored_bytes": 1146
+  },
+  {
+    "file": "strict-final.log.gz",
+    "raw_sha256": "85a09599fe95394fdd4c8379fd8e73564931c203f2d2a4849919417d38eee674",
+    "stored_sha256": "84abc19e9fe8bb9377bf7a792ec1ec1088bb7d114844450da9cf4cf2b9502e88",
+    "raw_bytes": 2992,
+    "stored_bytes": 1050
+  },
+  {
+    "file": "strict-final.RUN.json",
+    "raw_sha256": "4a38e98bb02d0affafbdc5d23ac892f200aa91f2e50c796648f3ed47efa399a4",
+    "stored_sha256": "4a38e98bb02d0affafbdc5d23ac892f200aa91f2e50c796648f3ed47efa399a4",
+    "raw_bytes": 383,
+    "stored_bytes": 383
+  }
+]

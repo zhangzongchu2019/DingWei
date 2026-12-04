@@ -1,0 +1,12 @@
+{
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "deploy/test_build_entrypoints.py"
+  ],
+  "rc": 0,
+  "start": "2026-12-04T12:44:36.677994+00:00",
+  "end": "2026-12-04T12:44:37.990905+00:00"
+}

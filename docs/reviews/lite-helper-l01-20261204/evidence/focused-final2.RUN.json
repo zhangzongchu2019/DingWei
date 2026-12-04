@@ -1,0 +1,15 @@
+{
+  "name": "restored-control",
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_lite_install",
+    "test_lite_package"
+  ],
+  "cwd": "/data/ai-dev-data/wt-coder56-lite-helper-impl-20261204",
+  "rc": 0,
+  "start": "2026-12-04T12:45:00.044586+00:00",
+  "end": "2026-12-04T12:45:02.740350+00:00"
+}

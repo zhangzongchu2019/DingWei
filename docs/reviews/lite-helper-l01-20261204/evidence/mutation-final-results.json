@@ -1,0 +1,154 @@
+[
+  {
+    "name": "package-sha",
+    "cmd": [
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "test_lite_install.LiteInstallTests.test_outer_digest_gate_business"
+    ],
+    "cwd": "/data/ai-dev-data/c56-lite-l01-scratch/mutations-source2/package-sha",
+    "rc": 1,
+    "oracle": "L01_BAD_PACKAGE_MUST_NOT_EXECUTE",
+    "edits": [
+      {
+        "file": "tools/sessionhelper/sessionhelper/lite_install.py",
+        "before": "if digest(blob) != catalog[\"sha256\"]:",
+        "after": "if False:"
+      }
+    ],
+    "start": "2026-12-04T12:44:58.428010+00:00",
+    "end": "2026-12-04T12:44:58.678224+00:00"
+  },
+  {
+    "name": "pinned-root",
+    "cmd": [
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "test_lite_install.LiteInstallTests.test_pinned_root_rejects_replacement_business"
+    ],
+    "cwd": "/data/ai-dev-data/c56-lite-l01-scratch/mutations-source2/pinned-root",
+    "rc": 1,
+    "oracle": "L01_PINNED_ROOT_MUST_NOT_CHANGE",
+    "edits": [
+      {
+        "file": "tools/sessionhelper/sessionhelper/lite_install.py",
+        "before": "key = owned_read(trust / \"root.pub\", 256, 0o444)",
+        "after": "key = bootstrap_root"
+      }
+    ],
+    "start": "2026-12-04T12:44:58.680477+00:00",
+    "end": "2026-12-04T12:44:59.045739+00:00"
+  },
+  {
+    "name": "tofu-disclosure",
+    "cmd": [
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "test_lite_install.LiteInstallTests.test_entry_and_release_page_disclose_tofu_business"
+    ],
+    "cwd": "/data/ai-dev-data/c56-lite-l01-scratch/mutations-source2/tofu-disclosure",
+    "rc": 1,
+    "oracle": "L01_BOTH_ENTRIES_MUST_DISCLOSE_TOFU",
+    "edits": [
+      {
+        "file": "tools/sessionhelper/sessionhelper/lite_install.py",
+        "before": "print(TOFU_NOTICE + \"；\" + HARDENING_NOTICE, file=sys.stderr)",
+        "after": "print(HARDENING_NOTICE, file=sys.stderr)"
+      },
+      {
+        "file": "tools/sessionhelper/install-lite.sh",
+        "before": "printf '%s\\n' '首次安装信任下载源，若下载源已失陷则首次安装不设防' >&2",
+        "after": ": # disclosure removed"
+      }
+    ],
+    "start": "2026-12-04T12:44:59.048215+00:00",
+    "end": "2026-12-04T12:44:59.334049+00:00"
+  },
+  {
+    "name": "hardened-digest",
+    "cmd": [
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "test_lite_install.LiteInstallTests.test_hardened_digest_mismatch_never_executes_business"
+    ],
+    "cwd": "/data/ai-dev-data/c56-lite-l01-scratch/mutations-source2/hardened-digest",
+    "rc": 1,
+    "oracle": "L01_HARDENED_BAD_DIGEST_EXECUTIONS_ZERO",
+    "edits": [
+      {
+        "file": "tools/sessionhelper/sessionhelper/lite_install.py",
+        "before": "if not SHA.fullmatch(expected_sha) or digest(raw) != expected_sha:",
+        "after": "if False:"
+      }
+    ],
+    "start": "2026-12-04T12:44:59.338519+00:00",
+    "end": "2026-12-04T12:44:59.531082+00:00"
+  },
+  {
+    "name": "unsafe-root",
+    "cmd": [
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "test_lite_install.LiteInstallTests.test_install_root_symlink_cannot_write_outside_business"
+    ],
+    "cwd": "/data/ai-dev-data/c56-lite-l01-scratch/mutations-source2/unsafe-root",
+    "rc": 1,
+    "oracle": "L01_UNSAFE_ROOT_MUST_NOT_WRITE",
+    "edits": [
+      {
+        "file": "tools/sessionhelper/sessionhelper/lite_install.py",
+        "before": "if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) != 0o700:",
+        "after": "if False:"
+      }
+    ],
+    "start": "2026-12-04T12:44:59.534446+00:00",
+    "end": "2026-12-04T12:44:59.793255+00:00"
+  },
+  {
+    "name": "private-package-path",
+    "cmd": [
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "test_lite_package.LitePackageTests.test_private_path_never_enters_package_business"
+    ],
+    "cwd": "/data/ai-dev-data/c56-lite-l01-scratch/mutations-source2/private-package-path",
+    "rc": 1,
+    "oracle": "L01_PRIVATE_PATHS_MUST_NOT_ENTER_PACKAGE",
+    "edits": [
+      {
+        "file": "tools/sessionhelper/package_release.py",
+        "before": "return any(re.fullmatch(r'(?:\\.ssh|\\.aws|\\.codex|\\.claude|trust|state|env|env\\.json|'",
+        "after": "return False and any(re.fullmatch(r'(?:\\.ssh|\\.aws|\\.codex|\\.claude|trust|state|env|env\\.json|'"
+      }
+    ],
+    "start": "2026-12-04T12:44:59.795426+00:00",
+    "end": "2026-12-04T12:45:00.044423+00:00"
+  },
+  {
+    "name": "restored-control",
+    "cmd": [
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "test_lite_install",
+      "test_lite_package"
+    ],
+    "cwd": "/data/ai-dev-data/wt-coder56-lite-helper-impl-20261204",
+    "rc": 0,
+    "start": "2026-12-04T12:45:00.044586+00:00",
+    "end": "2026-12-04T12:45:02.740350+00:00"
+  }
+]

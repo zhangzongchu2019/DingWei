@@ -3,10 +3,12 @@
 - [x] T-01 固定冻结输入与现main，核现有实现/依赖/授权边界。
 - [x] T-02 实现源码渲染入口、固定根、签名与包验证和隔离安装准备。
 - [x] T-03 允许清单/私有排除与正常负例、四把业务刀、双profile门。
-- [ ] T-04 固定SOURCE跑完整canonical/strict，记录NOT_RUN后推送核远端交检查点。
+- [x] T-04 固定SOURCE跑完整canonical/strict，记录NOT_RUN后推送核远端交检查点。
 
 ## 交接记录
 
 2026-12-04 coder56solzzc，父b88b31ac：R8已交后开L01，完成输入与工具核查；无系统安装/新凭据；下一步写本片实现与隔离门，不启动内部helper或服务。
 
 2026-12-04 coder56solzzc：L01实现与六刀/恢复已完成，新增24个正常用例；既有安装/升级定向组合69项通过后补一项截止边界，最终以冻结SOURCE完整门为准。首轮模板字符串测试误判原rc1保留，不改写。下一步冻结SOURCE重跑最终变异和完整canonical，真实发布/Mac/激活仍NOT_RUN，独立复核待组长另派。
+
+2026-12-04 coder56solzzc，SOURCE 9d1b1e6fd651f06ec1e21de4ec51fc499d7cb2e8：完成完整canonical、最终六刀/恢复24项和本片文档证据，真实资源及后续片NOT_RUN如报告；独立复核待组长派。检查点推送核远端与scratch清理尾记录追加，不改变产品SOURCE。

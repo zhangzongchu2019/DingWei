@@ -1,0 +1,42 @@
+{
+  "source": "9d1b1e6fd651f06ec1e21de4ec51fc499d7cb2e8",
+  "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+  "python": "Python 3.12.3",
+  "runtime_locked_packages": [
+    [
+      "websockets",
+      "15.0.1"
+    ],
+    [
+      "pexpect",
+      "4.9.0"
+    ],
+    [
+      "ptyprocess",
+      "0.7.0"
+    ],
+    [
+      "certifi",
+      "2026.7.22"
+    ]
+  ],
+  "product_source_sha256": {
+    "tools/sessionhelper/package_release.py": "8881488fd24553aa0ee2c36f4f8b00eef7f78a90279608aa47ba78204b9554b4",
+    "tools/sessionhelper/sessionhelper/lite_install.py": "3ed22f1467a4632ec550804c85b4cb08f013a6b7498df7ea87f027f9e0474fea",
+    "tools/sessionhelper/install-lite.sh": "fc101382866f30794c3902f1e98f5fa66e0de7e121dc856dfed54576821259b4"
+  },
+  "no_new_system_or_python_packages": true,
+  "no_new_real_credentials_or_external_services": true,
+  "browser_impact": "no browser scripts or served HTML changes; release trust page is Markdown source, hosted-page E2E NOT_RUN",
+  "NOT_RUN": [
+    "Mac native installation",
+    "real signing/root custody",
+    "real public distribution endpoint",
+    "CLI/service startup",
+    "current activation/health rollback",
+    "full updater sequence/dual-clock lifecycle",
+    "full browser runner",
+    "Go package/PG/race feature acceptance (no Go/SQL changes)"
+  ],
+  "inventory_followup": "e0 first canonical rc1 at exact count109 vs111; 9d adds mandatory L01 suites and count111; negative loops unchanged"
+}

@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-04T12:55:13.642793+00:00",
+  "refs": {
+    "main": "1d5941bc690182d7c54250833e665229f9614cb5",
+    "coder56solzzc/lite-helper-impl-20261204": "b88b31ac6458d98ab762c0eff3f01705ea58be2b",
+    "qwen38mvb4/ext-helper-lite-design-20261201": "33775b5212a8c1e3db293656dd9bcb2d48a421af"
+  },
+  "main_contains_r71": false,
+  "source": "9d1b1e6fd651f06ec1e21de4ec51fc499d7cb2e8",
+  "scope": [
+    "deploy/test_build_entrypoints.py",
+    "docs/lite/INSTALL.md",
+    "docs/lite/RELEASE-TRUST.md",
+    "openspec/changes/ext-helper-lite-impl/context.md",
+    "openspec/changes/ext-helper-lite-impl/tasks.md",
+    "openspec/changes/ext-helper-lite-l01/context.md",
+    "openspec/changes/ext-helper-lite-l01/design.md",
+    "openspec/changes/ext-helper-lite-l01/proposal.md",
+    "openspec/changes/ext-helper-lite-l01/specs/lite-install-trust/context.md",
+    "openspec/changes/ext-helper-lite-l01/specs/lite-install-trust/spec.md",
+    "openspec/changes/ext-helper-lite-l01/tasks.md",
+    "scripts/helper-test-files.txt",
+    "tools/sessionhelper/install-lite.sh",
+    "tools/sessionhelper/package_release.py",
+    "tools/sessionhelper/sessionhelper/lite_install.py",
+    "tools/sessionhelper/tests/_lite_test_fixture.py",
+    "tools/sessionhelper/tests/test_lite_install.py",
+    "tools/sessionhelper/tests/test_lite_package.py"
+  ],
+  "no_go_sql_browser_source_changes": true
+}

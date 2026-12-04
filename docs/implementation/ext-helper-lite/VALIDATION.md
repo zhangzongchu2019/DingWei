@@ -15,3 +15,7 @@
 ## 交件后清理
 
 首次证据推送并ls-remote核对 `151b9131edbaeab29e814845669d941d86b6cb77` 后，删除仅本件scratch，表观占用 `640578299` bytes→0；无进程cwd占用。canonical私有/tmp目录已由trap删除；实施工作树保留在办，不清共享缓存或其它席文件。前后df原文与删除清单见[evidence/cleanup.json](evidence/cleanup.json)。
+
+## 后续实施阶段界定
+
+以上是计划首交3b483f7a至b88b31ac的历史验证范围；L01随后按核准开工，产品SOURCE为9d1b1e6fd651f06ec1e21de4ec51fc499d7cb2e8，实施与实际门见[本片检查点](../../reviews/lite-helper-l01-20261204/REPORT.md)。计划门原文保留，不代表后续产品分支仍是docs-only。
