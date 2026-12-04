@@ -1,0 +1,37 @@
+=== K-B2R2-SWALLOW apply -> expect RED (KB009_PERIODIC_ALERT_NOT_EXACTLY_ONCE) ===
+--- FAIL: TestKB009PeriodicGuardAlertOnce (2.77s)
+    kb009_kb010_test.go:310: KB009_PERIODIC_ALERT_NOT_EXACTLY_ONCE alerts=0
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	2.780s
+FAIL
+
+K-B2R2-SWALLOW RED rc=1 assertion_hit=True
+=== K-B2R2-SWALLOW restore -> expect GREEN ===
+ok  	github.com/zhangzongchu2019/dingwei/internal/kbpoc	1.310s
+
+K-B2R2-SWALLOW RESTORE rc=0
+=== K-B2R2-MISSING apply -> expect RED (KB009_MISSING_REF_ALERT_MISSING) ===
+--- FAIL: TestMissingRefNoOverwrite (1.59s)
+    mirror_collector_test.go:219: KB009_MISSING_REF_ALERT_MISSING <nil>
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	1.601s
+FAIL
+
+K-B2R2-MISSING RED rc=1 assertion_hit=True
+=== K-B2R2-MISSING restore -> expect GREEN ===
+ok  	github.com/zhangzongchu2019/dingwei/internal/kbpoc	1.463s
+
+K-B2R2-MISSING RESTORE rc=0
+=== K-B2R2-RAW apply -> expect RED (KB009_SYNC_ALERT_LEAKS_RAW) ===
+--- FAIL: TestSyncFailureClosedLabels (1.50s)
+    mirror_collector_test.go:244: KB009_SYNC_ALERT_LEAKS_RAW "open /tmp/qwkbt.hv08wx9p/TestSyncFailureClosedLabels484101412/002/mirror.git/config: permission denied:main"
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	1.509s
+FAIL
+
+K-B2R2-RAW RED rc=1 assertion_hit=True
+=== K-B2R2-RAW restore -> expect GREEN ===
+ok  	github.com/zhangzongchu2019/dingwei/internal/kbpoc	1.766s
+
+K-B2R2-RAW RESTORE rc=0
+ALL_B2R2_KNIVES_OK
