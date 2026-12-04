@@ -221,6 +221,24 @@ class CodexTypedInputTest(unittest.TestCase):
         self.assertIn("media_swap_rejected", receipt.detail)
         self.assertEqual(self.rpc.turns, 1)
 
+    def test_text_then_media_upgrade_refused(self):
+        self.driver.deliver(self.did, SUCCESS_BODY)
+        receipt = self.driver.deliver(self.did, SUCCESS_BODY, media=self.media())
+        self.assertEqual(receipt.state, "failed")
+        self.assertIn("media_swap_rejected", receipt.detail)
+        self.assertEqual(self.rpc.turns, 1)
+
+    def test_failed_media_attempt_then_placeholder_text_redelivery_proceeds(self):
+        rec = dict(self.cache.resolve(self.asset_id), sha256="0" * 64)
+        receipt = self.driver.deliver(self.did, SUCCESS_BODY, media=[rec])
+        self.assertEqual(receipt.state, "failed")
+        self.assertIn("media_integrity_mismatch", receipt.detail)
+        placeholder = failure_placeholder(SUCCESS_BODY, "integrity")
+        receipt2 = self.driver.deliver(self.did, placeholder)
+        self.assertNotIn("media_swap_rejected", receipt2.detail)
+        self.assertIn(receipt2.state, ("processing", "accepted", "unknown"))
+        self.assertEqual(self.rpc.turns, 1)
+
     def test_unknown_redelivery_never_second_turn(self):
         self.driver.deliver(self.did, SUCCESS_BODY, media=self.media())
         self.driver._store.upsert("bound", self.did, "", logical_body_hash(SUCCESS_BODY, self.media()),
@@ -330,6 +348,26 @@ class ClaudeTypedInputTest(unittest.TestCase):
         self.assertEqual(receipt.state, "failed")
         self.assertIn("media_swap_rejected", receipt.detail)
         self.assertEqual(len(self.frames()), 1)
+
+    def test_text_then_media_upgrade_refused(self):
+        self.driver.deliver(self.did, SUCCESS_BODY)
+        receipt = self.driver.deliver(self.did, SUCCESS_BODY, media=self.media())
+        self.assertEqual(receipt.state, "failed")
+        self.assertIn("media_swap_rejected", receipt.detail)
+        self.assertEqual(len(self.frames()), 1)
+
+    def test_failed_media_attempt_then_placeholder_text_redelivery_proceeds(self):
+        rec = dict(self.cache.resolve(self.asset_id), sha256="0" * 64)
+        receipt = self.driver.deliver(self.did, SUCCESS_BODY, media=[rec])
+        self.assertEqual(receipt.state, "failed")
+        self.assertIn("media_integrity_mismatch", receipt.detail)
+        placeholder = failure_placeholder(SUCCESS_BODY, "integrity")
+        receipt2 = self.driver.deliver(self.did, placeholder)
+        self.assertNotIn("media_swap_rejected", receipt2.detail)
+        self.assertEqual(receipt2.state, "accepted")
+        self.assertEqual(len(self.frames()), 1)
+        self.assertEqual(self.frames()[0]["message"]["content"],
+                         [{"type": "text", "text": placeholder}])
 
 
 class AdapterMediaTest(unittest.TestCase):

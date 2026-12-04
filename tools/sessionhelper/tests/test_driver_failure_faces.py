@@ -238,6 +238,7 @@ class HubDeliveryPathTest(unittest.TestCase):
         rig = DriverFailureFacesTest()
         rig._testMethodName = "_mk"
         rig._outcome = None
+        self.addCleanup(rig.doCleanups)
         return rig._mk_adapter(td, behavior)
 
     def test_handle_delivery_turn_auth_failure(self):

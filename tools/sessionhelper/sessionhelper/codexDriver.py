@@ -1208,7 +1208,7 @@ class CodexProtocolDriver(Driver):
             from .feishu_media import logical_body_hash
             body_hash = logical_body_hash(body, media)
             existing = self._store.get(self._thread_id, envelope_id) or self._store.get_by_envelope(envelope_id)
-            if existing is not None and existing.body_hash and existing.body_hash != body_hash:
+            if media and existing is not None and existing.body_hash and existing.body_hash != body_hash:
                 return DeliveryReceipt(
                     id=envelope_id, state="failed", source="protocol",
                     detail="media_swap_rejected: logical digest mismatch for same delivery",

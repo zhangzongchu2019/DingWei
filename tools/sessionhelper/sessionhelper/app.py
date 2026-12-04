@@ -832,13 +832,14 @@ class SessionHelper(SubAgentConnection):
         self._feishu_media_failure_notices.append(notice)
 
     async def _drain_feishu_media_failure_notices(self, ws) -> None:
-        while self._feishu_media_failure_notices:
-            notice = self._feishu_media_failure_notices[0]
+        notices = getattr(self, "_feishu_media_failure_notices", None)
+        while notices:
+            notice = notices[0]
             try:
                 await ws.send(json.dumps(notice, ensure_ascii=False))
             except Exception:
                 break
-            self._feishu_media_failure_notices.pop(0)
+            notices.pop(0)
 
     async def feishu_media_cleanup_loop(self) -> None:
         import time as _time
@@ -1135,7 +1136,7 @@ class SessionHelper(SubAgentConnection):
                         update_status_loop(self, ws),
                         self.outbox_loop(ws),
                         self.mirror_loop(ws),
-                        self.feishu_media_cleanup_loop(),
+                        self.feishu_media_cleanup_loop() if getattr(self, "feishu_media_cache", None) is not None else asyncio.Event().wait(),
                     ])
                 finally:
                     self._connection_agent_id = ""
@@ -1196,7 +1197,8 @@ class SessionHelper(SubAgentConnection):
             if self.is_file_capability_response(env):
                 self.handle_file_capability_response(env)
                 continue
-            if self.feishu_media_client.handle_response(env):
+            media_client = getattr(self, "feishu_media_client", None)
+            if media_client is not None and media_client.handle_response(env):
                 continue
             if is_spec_grant_response_envelope(env):
                 # Stale control-plane replies must never reach a model turn.
@@ -1705,7 +1707,9 @@ class SessionHelper(SubAgentConnection):
                     break
                 await asyncio.sleep(min(0.05, remaining))
         while True:
-            await self._drain_feishu_media_failure_notices(ws)
+            drain_media_notices = getattr(self, "_drain_feishu_media_failure_notices", None)
+            if drain_media_notices is not None:
+                await drain_media_notices(ws)
             if self.cfg.mode == "cli" and hasattr(getattr(self,"adapter",None),"set_safety_pending"):
                 await asyncio.to_thread(self.adapter.set_safety_pending, await asyncio.to_thread(self.delivery_inbox.pending_count))
             item = await claim_delivery_for_connection(self.delivery_inbox)

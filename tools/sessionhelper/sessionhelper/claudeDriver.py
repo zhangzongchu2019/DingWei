@@ -442,7 +442,7 @@ class ClaudeProtocolDriver(Driver):
 
         # 幂等：已投过且非 failed ⇒ 直接返回已知状态（跨 helper 重启也成立）
         existing = self._store.get(envelope_id)
-        if existing is not None and existing.body_hash and existing.body_hash != body_hash:
+        if media and existing is not None and existing.body_hash and existing.body_hash != body_hash:
             return DeliveryReceipt(
                 id=envelope_id, state="failed", source="pipe",
                 detail="media_swap_rejected: logical digest mismatch for same delivery",
