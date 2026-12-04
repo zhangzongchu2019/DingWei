@@ -1,0 +1,29 @@
+test_old_hub_has_no_unknown_control_or_snapshot (test_delivery_status.ReceiverBacklogHeartbeatTest.test_old_hub_has_no_unknown_control_or_snapshot) ... FAIL
+
+======================================================================
+FAIL: test_old_hub_has_no_unknown_control_or_snapshot (test_delivery_status.ReceiverBacklogHeartbeatTest.test_old_hub_has_no_unknown_control_or_snapshot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/wt-coder56-delivery-backlog-p2a-cuts-20261203/tools/sessionhelper/tests/test_delivery_status.py", line 286, in test_old_hub_has_no_unknown_control_or_snapshot
+    app.delivery_inbox.backlog_counts.assert_not_called()
+  File "/usr/lib/python3.12/unittest/mock.py", line 905, in assert_not_called
+    raise AssertionError(msg)
+AssertionError: Expected 'mock' to not have been called. Called 1 times.
+Calls: [call()].
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (failures=1)

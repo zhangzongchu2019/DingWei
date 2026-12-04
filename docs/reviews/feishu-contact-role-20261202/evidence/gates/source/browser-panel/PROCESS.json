@@ -1,0 +1,9 @@
+{
+  "pid": 3202328,
+  "pgid": 3202328,
+  "command": [
+    "node",
+    "view-service/console-feishu-contacts-panel-regression.js"
+  ],
+  "source": "1493dedd15fbcadf6f27585b952dd753b70c90a6"
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "group": "candidate-1",
+    "source": "3b8bd09f33403c02d8b4ca41b31465daddf8903f",
+    "rc": 0,
+    "flood_push_rate": 5161,
+    "late_order_push_rate": 5983,
+    "all_other_business_assertions": "PASS",
+    "failure": [],
+    "load1_min": 21.58740234375,
+    "load1_max": 22.7724609375,
+    "load1_mean": 22.305579876077587,
+    "note": "hostwide load, no CPU attribution"
+  },
+  {
+    "group": "candidate-2",
+    "source": "3b8bd09f33403c02d8b4ca41b31465daddf8903f",
+    "rc": 1,
+    "flood_push_rate": 4903,
+    "late_order_push_rate": 5978,
+    "all_other_business_assertions": "PASS",
+    "failure": [
+      "FAIL [flood] X0 灌入真走完：页面收齐最后一帧、推入速率不低于每秒 5000 条: push rate 4903/s"
+    ],
+    "load1_min": 22.10107421875,
+    "load1_max": 23.46044921875,
+    "load1_mean": 22.955575125558035,
+    "note": "hostwide load, no CPU attribution"
+  },
+  {
+    "group": "candidate-3",
+    "source": "3b8bd09f33403c02d8b4ca41b31465daddf8903f",
+    "rc": 0,
+    "flood_push_rate": 5739,
+    "late_order_push_rate": 5978,
+    "all_other_business_assertions": "PASS",
+    "failure": [],
+    "load1_min": 20.09375,
+    "load1_max": 21.75,
+    "load1_mean": 21.073634556361608,
+    "note": "hostwide load, no CPU attribution"
+  },
+  {
+    "group": "main-1",
+    "source": "1d5941bc690182d7c54250833e665229f9614cb5",
+    "rc": 1,
+    "flood_push_rate": 4891,
+    "late_order_push_rate": 5974,
+    "all_other_business_assertions": "PASS",
+    "failure": [
+      "FAIL [flood] X0 灌入真走完：页面收齐最后一帧、推入速率不低于每秒 5000 条: push rate 4891/s"
+    ],
+    "load1_min": 19.55712890625,
+    "load1_max": 21.04345703125,
+    "load1_mean": 20.376413445723685,
+    "note": "hostwide load, no CPU attribution"
+  },
+  {
+    "group": "main-2",
+    "source": "1d5941bc690182d7c54250833e665229f9614cb5",
+    "rc": 0,
+    "flood_push_rate": 5017,
+    "late_order_push_rate": 5983,
+    "all_other_business_assertions": "PASS",
+    "failure": [],
+    "load1_min": 21.10888671875,
+    "load1_max": 23.162109375,
+    "load1_mean": 21.799367804276315,
+    "note": "hostwide load, no CPU attribution"
+  },
+  {
+    "group": "main-3",
+    "source": "1d5941bc690182d7c54250833e665229f9614cb5",
+    "rc": 1,
+    "flood_push_rate": 4967,
+    "late_order_push_rate": 5975,
+    "all_other_business_assertions": "PASS",
+    "failure": [
+      "FAIL [flood] X0 灌入真走完：页面收齐最后一帧、推入速率不低于每秒 5000 条: push rate 4967/s"
+    ],
+    "load1_min": 22.24609375,
+    "load1_max": 24.0732421875,
+    "load1_mean": 22.928937639508927,
+    "note": "hostwide load, no CPU attribution"
+  }
+]

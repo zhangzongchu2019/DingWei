@@ -1,0 +1,6 @@
+# github.com/zhangzongchu2019/dingwei/internal/m8 [github.com/zhangzongchu2019/dingwei/internal/m8.test]
+internal/m8/extseat.go:91:89: not enough arguments in call to h.writeQueuedReceiptToSource
+	have (context.Context, model.Envelope, string, string)
+	want (context.Context, model.Envelope, string, string, string, string, string)
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8 [build failed]
+FAIL

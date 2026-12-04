@@ -1,0 +1,35 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestHostedBodySendSameRequestIDAcrossCLIProcesses$",
+    "-count=1",
+    "-v"
+  ],
+  "phase": "baseline-window",
+  "label": "delayed-observation",
+  "uid": 1001,
+  "start": "2026-12-03T08:20:03.682186+00:00",
+  "source": "1d5941bc690182d7c54250833e665229f9614cb5",
+  "dirty": true,
+  "input_diff_sha256": "d5ff55bd4e01c9eff2205bcc6938022806ce9c9bfae2d9d76876af7796483ec8",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.ceu34ia5",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    3.32421875,
+    3.03857421875,
+    3.21142578125
+  ],
+  "status_before": " M internal/m8/hosted_body_send_test.go\n",
+  "loadavg_end": [
+    4.26611328125,
+    3.27880859375,
+    3.287109375
+  ],
+  "status_after": " M internal/m8/hosted_body_send_test.go\n",
+  "rc": 1,
+  "end": "2026-12-03T08:20:28.142589+00:00"
+}

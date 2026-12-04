@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict"
+  ],
+  "source": "0d7efe247bb47b098f3de19d0e641ce34818b097",
+  "status_before": " M internal/m8/console_pwa.go\n M internal/m8/console_pwa_test.go\n M openspec/changes/r71-integration/context.md\n M openspec/changes/r71-integration/design.md\n M openspec/changes/r71-integration/proposal.md\n M openspec/changes/r71-integration/specs/release-quality-gates/spec.md\n M openspec/changes/r71-integration/tasks.md\n",
+  "start": "2026-12-03T16:38:46.473921+00:00",
+  "kind": "explicit working diff diagnostic, not clean release gate",
+  "short_tmpdir": "/tmp/r71fix.ljw5c0_z",
+  "rc": 0,
+  "end": "2026-12-03T16:38:47.118004+00:00"
+}

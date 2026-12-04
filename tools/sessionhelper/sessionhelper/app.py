@@ -296,6 +296,7 @@ class SessionHelper(SubAgentConnection):
         self.comm_skill_installed = False
         self.last_online_list = ""
         self._online_list_lock = threading.Lock()
+        self._receiver_backlog_lock = threading.Lock()
         self.pending_inbound: deque[dict] = deque(maxlen=max(1, cfg.busy_buffer_max))
         self.delivery_inbox = DeliveryInbox(
             cfg.inbox_db,
@@ -402,7 +403,7 @@ class SessionHelper(SubAgentConnection):
         self.outbound_recovery = await asyncio.to_thread(
             OutboundRecovery, self.cfg.inbox_db + '.outbound.db',
             self.outbound_receipts, lambda: self.book.self_addr,
-            lambda: self.session_capabilities_envelope({'outbound_receipt_v1':True,'outbound_receipt_cap_nonce':self.outbound_receipts.cap_nonce}),
+            lambda: self.session_capabilities_envelope({'receiver_backlog_v1':True,'outbound_receipt_v1':True,'outbound_receipt_cap_nonce':self.outbound_receipts.cap_nonce}),
             retention=self.cfg.outbound_caller_retention_seconds,require_writer=True)
         from .send_dingwei import register_caller_outbox
         await asyncio.to_thread(register_caller_outbox, self.outbound_recovery.queue.path, self.cfg.outbound_caller_retention_seconds)
@@ -566,6 +567,13 @@ class SessionHelper(SubAgentConnection):
                     status = await self.outbound_receipts.query_status(ws, receipt['delivery_id'], timeout=remaining)
                     if status.get('ok') and isinstance(status.get('inbox_lag'), dict):
                         result['inbox_lag'] = status['inbox_lag']
+                    if status.get('ok'):
+                        from .outbound_receipt import checked_receiver_backlog
+                        backlog=checked_receiver_backlog(status.get('receiver_backlog'))
+                        if backlog is not None:
+                            result['receiver_backlog']=backlog
+                            if status.get('receiver_backlog_level') in ('normal','notice','alert','unknown'):
+                                result['receiver_backlog_level']=status['receiver_backlog_level']
                 return result
             env = envelope(dest, body, self.book.self_addr, meta or None)
             await ws.send(json.dumps(env, ensure_ascii=False))
@@ -1008,7 +1016,7 @@ class SessionHelper(SubAgentConnection):
             # M2 protocol admission. This raises the bar above one-shot clients
             # such as send.py, but is not cryptographic helper identity: a
             # holder of the shared API secret can imitate this JSON message.
-            outbound_caps = self.outbound_receipts.prepare(ws) if (self.cfg.mode == "desktop" or bool(getattr(self, 'sub_agents', None)) or bool(getattr(self, 'sub_agent_drainer', None)) or getattr(self, "_persistent_ipc", False) or response_headers.get("X-DW-Inbox-Progress") == "inbox-progress/v1") else None
+            outbound_caps = self.outbound_receipts.prepare(ws) if (self.cfg.mode == "desktop" or bool(getattr(self, 'sub_agents', None)) or bool(getattr(self, 'sub_agent_drainer', None)) or getattr(self, "_persistent_ipc", False) or response_headers.get("X-DW-Inbox-Progress") == "inbox-progress/v1" or response_headers.get("X-DW-Receiver-Backlog") == "receiver-backlog/v1") else None
             await ws.send(json.dumps(self.session_capabilities_envelope(outbound_caps), ensure_ascii=False))
             if self.cfg.producer:
                 recv_task = asyncio.create_task(self.recv_control_loop(ws))
@@ -1046,6 +1054,7 @@ class SessionHelper(SubAgentConnection):
                         self.control_result_loop(ws) if hasattr(getattr(self, "adapter", None), "next_control_result") else asyncio.Event().wait(),
                         self.agent_disk_metrics_loop(ws),
                         self.inbox_progress_loop(ws),
+                        self.receiver_backlog_loop(ws) if headers.get('X-DW-Receiver-Backlog') == 'receiver-backlog/v1' else asyncio.Event().wait(),
                         self.default_rules.monitor() if getattr(self,"default_rules",None) is not None else asyncio.Event().wait(),
                         update_status_loop(self, ws),
                         self.outbox_loop(ws),
@@ -1448,6 +1457,10 @@ class SessionHelper(SubAgentConnection):
     def delivery_ack(self, delivery_id: str, state: str, **extra: object) -> dict:
         meta = {"type": "delivery_ack", "delivery_id": delivery_id, "state": state, "no_mirror": True}
         meta.update(extra)
+        # Cached snapshot only: telemetry must never read SQLite on the ACK path.
+        cached = self._cached_receiver_backlog()
+        if cached is not None:
+            meta['receiver_backlog'] = cached
         return envelope(session_addr("workpulse", self.book.key_id), "", self.book.self_addr, meta)
 
     def _queue_driver_busy_ack(self, delivery_id: str) -> bool:
@@ -2382,6 +2395,78 @@ class SessionHelper(SubAgentConnection):
                 return {'ok': False, 'status': 'invalid'}
             return await self.session_heartbeat.report(ws, self.book.self_addr, self.cfg.key_id, payload)
         return heartbeat
+
+    def _cached_receiver_backlog(self):
+        cached = getattr(self, '_receiver_backlog_cached', None)
+        if cached is None:
+            return None
+        sample, observed, _ = cached
+        result = dict(sample)
+        result['age_ms'] = min(315360000000, max(0, int((time.monotonic() - observed) * 1000)))
+        return result
+
+    def _sample_receiver_backlog(self, *, observation=False):
+        # A cancelled to_thread may finish after reconnect. Serialize sampling,
+        # and publish only on its still-current WS below; never block an ACK.
+        if not hasattr(self, '_receiver_backlog_lock'):
+            self._receiver_backlog_lock = threading.Lock()
+        with self._receiver_backlog_lock:
+            observed = time.monotonic()
+            sample = self._sample_receiver_backlog_locked()
+        return (sample, observed) if observation else sample
+
+    def _sample_receiver_backlog_locked(self):
+        from datetime import datetime, timezone
+        import uuid
+        if not hasattr(self, '_receiver_backlog_instance'):
+            self._receiver_backlog_instance = uuid.uuid4().hex
+            self._receiver_backlog_seq = 0
+            self._receiver_backlog_turn = None
+            self._receiver_backlog_started = None
+        self._receiver_backlog_seq += 1
+        sample = dict(schema='receiver-backlog/v1', instance=self._receiver_backlog_instance,
+                      seq=self._receiver_backlog_seq, age_ms=0, as_of=datetime.now(timezone.utc).isoformat(),
+                      available=False, local_pending=None, busy=None, long_turn=None,
+                      oldest_age_seconds=None)
+        try:
+            if self.cfg.mode != 'driver':
+                return sample  # Desktop has no observable CLI admission boundary.
+            count, age = self.delivery_inbox.backlog_counts()
+            probe = getattr(self.adapter, 'backlog_activity', None)
+            busy, token = probe() if callable(probe) else (None, None)
+            now = time.monotonic()
+            if token != self._receiver_backlog_turn:
+                self._receiver_backlog_turn = token
+                self._receiver_backlog_started = now if token is not None else None
+            long_turn = (now - self._receiver_backlog_started >= 1800
+                         if token is not None and self._receiver_backlog_started is not None
+                         else False if busy is False else None)
+            sample.update(available=True, local_pending=count, oldest_age_seconds=age,
+                          busy=busy if type(busy) is bool else None, long_turn=long_turn)
+        except Exception:
+            # No raw exception/database/driver content, no fabricated fresh zero.
+            pass
+        return sample
+
+    async def receiver_backlog_loop(self, ws):
+        headers = getattr(getattr(ws, 'response', None), 'headers', {})
+        self._receiver_backlog_connection = ws
+        self._receiver_backlog_cached = None  # New connection must start unknown.
+        if headers.get('X-DW-Receiver-Backlog') != 'receiver-backlog/v1':
+            await asyncio.Future()
+        try:
+            while True:
+                sample, observed = await asyncio.to_thread(self._sample_receiver_backlog, observation=True)
+                if getattr(self, '_receiver_backlog_connection', None) is not ws:
+                    return
+                self._receiver_backlog_cached = (sample, observed, ws)
+                await ws.send(json.dumps(envelope(session_addr('workpulse', self.cfg.key_id), '',
+                    self.book.self_addr, {'type': 'receiver_backlog_v1',
+                    'receiver_backlog': self._cached_receiver_backlog(), 'no_mirror': True}), ensure_ascii=False))
+                await asyncio.sleep(5)
+        finally:
+            if getattr(self, '_receiver_backlog_connection', None) is ws:
+                self._receiver_backlog_cached = None
 
     async def inbox_progress_loop(self, ws):
         headers = getattr(getattr(ws, 'response', None), 'headers', {})

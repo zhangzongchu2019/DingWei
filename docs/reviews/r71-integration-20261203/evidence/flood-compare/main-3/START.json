@@ -1,0 +1,16 @@
+{
+  "group": "main-3",
+  "source": "1d5941bc690182d7c54250833e665229f9614cb5",
+  "start": "2026-12-03T17:43:37.644053+00:00",
+  "command": [
+    "node",
+    "view-service/renderer-flood-stress-regression.js"
+  ],
+  "status_before": "",
+  "environment": "allowlist; freshHOME/WP/shortTMPDIR; no inheritedSH/DINGWEI; no workload/threshold override; STRESS_READINGS output only",
+  "load_start": [
+    22.5947265625,
+    18.33251953125,
+    11.82421875
+  ]
+}

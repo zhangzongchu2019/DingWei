@@ -1,0 +1,11 @@
+r71 pinned local build toolchain; no inherited credentials
+go_path=/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go
+go_sha256=0c400948a291e457233182eb257d63ce42d2adc1f66f2c871a4c4f4032d744f4
+go version go1.22.2 linux/amd64
+python_path=/tmp/coder-0232-locked-venv/bin/python3
+Python 3.12.3
+node_path=/usr/local/bin/node
+v22.23.1
+helper_lock_sha256=5ef8d5815239c3e165ae6ede14559fb545cce4f59cc144f49e20d8162453d2a0
+openspec=1.16.0
+source_anchor=recorded after committing this metadata; no source hash self-reference

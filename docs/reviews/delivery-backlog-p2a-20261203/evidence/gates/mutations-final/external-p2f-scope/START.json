@@ -1,0 +1,25 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_delivery_status.ReceiverBacklogDurableStatusTest"
+  ],
+  "phase": "mutations-final",
+  "label": "external-p2f-scope",
+  "uid": 1001,
+  "start": "2026-12-03T07:43:05.711459+00:00",
+  "source": "f1aa7d73638ee081642882b9f05f0b55729d715d",
+  "dirty": true,
+  "input_diff_sha256": "162839b585d283f229b448e2320d968e0e288fc977796e204b46c0594b608d4a",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.wxv4rpn0",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    5.8642578125,
+    4.490234375,
+    3.279296875
+  ],
+  "status_before": " M tools/sessionhelper/sessionhelper/outbound_recovery.py\n"
+}

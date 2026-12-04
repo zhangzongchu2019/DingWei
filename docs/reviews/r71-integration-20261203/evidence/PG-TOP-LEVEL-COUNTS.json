@@ -1,0 +1,25 @@
+{
+  "github.com/zhangzongchu2019/dingwei/internal/m8": {
+    "pass": 1124,
+    "skip": 9,
+    "fail": 1
+  },
+  "github.com/zhangzongchu2019/dingwei/cmd/workpulse": {
+    "pass": 199,
+    "skip": 8
+  },
+  "github.com/zhangzongchu2019/dingwei/internal/store": {
+    "pass": 465,
+    "skip": 5
+  },
+  "github.com/zhangzongchu2019/dingwei/internal/identity": {
+    "pass": 93
+  },
+  "github.com/zhangzongchu2019/dingwei/internal/feishu": {
+    "pass": 25,
+    "skip": 1
+  },
+  "github.com/zhangzongchu2019/dingwei/internal/version": {
+    "pass": 7
+  }
+}

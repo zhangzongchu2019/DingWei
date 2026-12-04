@@ -1,0 +1,25 @@
+{
+  "group": "candidate-2",
+  "source": "3b8bd09f33403c02d8b4ca41b31465daddf8903f",
+  "start": "2026-12-03T17:42:41.295897+00:00",
+  "command": [
+    "node",
+    "view-service/renderer-flood-stress-regression.js"
+  ],
+  "status_before": "",
+  "environment": "allowlist; freshHOME/WP/shortTMPDIR; no inheritedSH/DINGWEI; no workload/threshold override; STRESS_READINGS output only",
+  "load_start": [
+    23.14892578125,
+    17.5224609375,
+    11.1787109375
+  ],
+  "pid": 3815617,
+  "rc": 1,
+  "end": "2026-12-03T17:43:37.552606+00:00",
+  "load_end": [
+    22.5947265625,
+    18.33251953125,
+    11.82421875
+  ],
+  "status_after": ""
+}

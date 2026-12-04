@@ -37,6 +37,9 @@ func TestContactInviteConsoleOneHourAndRobotPG(t *testing.T) {
 	if !strings.Contains(reply.Notice, "60分钟有效、一次性") || strings.Contains(reply.Notice, "15分钟") {
 		t.Fatal("CCTTL_CONSOLE_NOTICE")
 	}
+	if !strings.Contains(reply.Notice, "指定联系人") || strings.Contains(reply.Notice, "PM") {
+		t.Fatal("FCR_CONSOLE_CONTACT_NOTICE")
+	}
 	r.e.hub.NowFunc = func() time.Time { return r.now.Add(59 * time.Minute) }
 	got, err := r.e.hub.Dispatch(r.e.ctx, r.msg("ttl-late-bind", "#联系绑定 "+reply.Code), "#联系绑定 "+reply.Code)
 	if err != nil || !strings.Contains(got.Reply, "已绑定") {

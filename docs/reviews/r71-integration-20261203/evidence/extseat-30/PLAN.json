@@ -1,0 +1,32 @@
+{
+  "candidate": "0d7efe247bb47b098f3de19d0e641ce34818b097",
+  "main": "1d5941bc690182d7c54250833e665229f9614cb5",
+  "case_count_each": 30,
+  "test_timeout": "10m",
+  "order": [
+    "candidate-single",
+    "main-single",
+    "candidate-parallel"
+  ],
+  "parallel_peers": [
+    "same SOURCE build.sh --test-only (canonical two profiles)",
+    "same SOURCE cmd/workpulse PG strict whole package"
+  ],
+  "sampling_seconds": 1,
+  "environment": "same official Go1.22.2, locked Python, GOMAXPROCS2, PG cache and strict; explicit fresh HOME/WP/short TMPDIR; no inherited SH/DINGWEI",
+  "source_hashes": {
+    "/tmp/wt-coder56-r71-integration-20261203": {
+      "internal/m8/extseat_sender_e2e_test.go": "281073ba56f5540bfd2c9ce51c2acb35b6ce2496036a09423979d42254d451ed",
+      "internal/extseat/inbox.go": "fbaf24bc97dd7463555ef0987b9e74193ea0f6abb773b42f80d7c8ca52087d10",
+      "internal/extseat/service.go": "b9fe28e5734da17f0586e0dd0dbfd1d15bd281212623535aa4d978964b5fb6d2"
+    },
+    "/tmp/wt-coder56-r71-main-baseline-20261203": {
+      "internal/m8/extseat_sender_e2e_test.go": "281073ba56f5540bfd2c9ce51c2acb35b6ce2496036a09423979d42254d451ed",
+      "internal/extseat/inbox.go": "fbaf24bc97dd7463555ef0987b9e74193ea0f6abb773b42f80d7c8ca52087d10",
+      "internal/extseat/service.go": "b9fe28e5734da17f0586e0dd0dbfd1d15bd281212623535aa4d978964b5fb6d2"
+    }
+  },
+  "original_failure_exact_loadavg": "UNKNOWN; no sample at 15:36:45, source gate start/end loads only; do not invent",
+  "release_pipeline": "STOP retained; no code/time-limit/assertion edits; these groups never replace red whole gate",
+  "old_dirty_baseline_not_reused": "/tmp/wt-coder56-p2a-baseline-window-20261203 retained unchanged; fresh detached main used"
+}

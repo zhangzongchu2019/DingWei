@@ -1,0 +1,35 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-run",
+    "^TestDeliveryBacklogExactIdentity",
+    "-count=1",
+    "-v"
+  ],
+  "phase": "accepted-mutations",
+  "label": "store-identity",
+  "uid": 1001,
+  "start": "2026-12-03T08:43:59.804768+00:00",
+  "source": "16aeae10d828e9f37fef9d832231f3cedd3311b8",
+  "dirty": true,
+  "input_diff_sha256": "135a58fc8c089743fb488cb1fbbcdde34e572e4153c1eafca4d1242e0ba22a88",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.2dzarz_z",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    3.69677734375,
+    4.609375,
+    4.73828125
+  ],
+  "status_before": " M internal/store/delivery_backlog.go\n",
+  "loadavg_end": [
+    3.69677734375,
+    4.609375,
+    4.73828125
+  ],
+  "status_after": " M internal/store/delivery_backlog.go\n",
+  "rc": 1,
+  "end": "2026-12-03T08:44:01.105910+00:00"
+}

@@ -1,0 +1,262 @@
+{"mode": "fixed", "profile": "claude", "repeats": 20, "input_sha256": "6f1562aa9f493b9806254c35da02d2a57ccd9a5b326634054417cff5aea6dacd"}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=b1486b62f949433bb8fa73d3a7ee51b5)
+[delivery] done id=dw-business-1 source=fixture (turn=b1486b62f949433bb8fa73d3a7ee51b5)
+[driver-adapter] deliver id=dw-business-2 -> accepted (isReplay ack, turn=1875ccf4e3564eee8cc939157700e55f)
+[delivery] done id=dw-business-2 source=fixture (turn=1875ccf4e3564eee8cc939157700e55f)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.363s
+
+OK
+ROUND {"round": 1, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=90123269cc034902926f7e5cb10ccb76)
+[delivery] done id=dw-business-1 source=fixture (turn=90123269cc034902926f7e5cb10ccb76)
+[driver-adapter] deliver id=dw-business-2 -> accepted (isReplay ack, turn=8e55d5b076864e30b532ace8c6942742)
+[delivery] done id=dw-business-2 source=fixture (turn=8e55d5b076864e30b532ace8c6942742)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.361s
+
+OK
+ROUND {"round": 2, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=5bd32294d05d4745b63379b21907b79d)
+[delivery] done id=dw-business-1 source=fixture (turn=5bd32294d05d4745b63379b21907b79d)
+[driver-adapter] deliver id=dw-business-2 -> accepted (isReplay ack, turn=c1990e9519bd451a915a4396f6d76f52)
+[delivery] done id=dw-business-2 source=fixture (turn=c1990e9519bd451a915a4396f6d76f52)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.351s
+
+OK
+ROUND {"round": 3, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=6ed56c0bb2fc4f1ba53a81499df87436)
+[delivery] done id=dw-business-1 source=fixture (turn=6ed56c0bb2fc4f1ba53a81499df87436)
+[driver-adapter] deliver id=dw-business-2 -> accepted (isReplay ack, turn=ab6f613c041441baae9d97f8f49377dd)
+[delivery] done id=dw-business-2 source=fixture (turn=ab6f613c041441baae9d97f8f49377dd)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.362s
+
+OK
+ROUND {"round": 4, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=19ffffa008e94c41bf948daadb55cad2)
+[delivery] done id=dw-business-1 source=fixture (turn=19ffffa008e94c41bf948daadb55cad2)
+[driver-adapter] deliver id=dw-business-2 -> accepted (isReplay ack, turn=918c0777be5b4b7d957132e3b023639f)
+[delivery] done id=dw-business-2 source=fixture (turn=918c0777be5b4b7d957132e3b023639f)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.379s
+
+OK
+ROUND {"round": 5, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=dc5a23bc8ca14cd6b862ac1686b1fe6d)
+[delivery] done id=dw-business-1 source=fixture (turn=dc5a23bc8ca14cd6b862ac1686b1fe6d)
+[driver-adapter] deliver id=dw-business-2 -> accepted (isReplay ack, turn=c44120da914b44a790b0ed0b2d843180)
+[delivery] done id=dw-business-2 source=fixture (turn=c44120da914b44a790b0ed0b2d843180)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.375s
+
+OK
+ROUND {"round": 6, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=b8d234e45d0748febf257f834e38a644)
+[delivery] done id=dw-business-1 source=fixture (turn=b8d234e45d0748febf257f834e38a644)
+[driver-adapter] deliver id=dw-business-2 -> accepted (isReplay ack, turn=b228972dcae74f0ca049acb74f9f0cf4)
+[delivery] done id=dw-business-2 source=fixture (turn=b228972dcae74f0ca049acb74f9f0cf4)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.388s
+
+OK
+ROUND {"round": 7, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=b7ae5fa86eee4e6a856e4557e56eeef1)
+[delivery] done id=dw-business-1 source=fixture (turn=b7ae5fa86eee4e6a856e4557e56eeef1)
+[driver-adapter] deliver id=dw-business-2 -> accepted (isReplay ack, turn=efbe1f727cca42388764a424671f0701)
+[delivery] done id=dw-business-2 source=fixture (turn=efbe1f727cca42388764a424671f0701)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.372s
+
+OK
+ROUND {"round": 8, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=b1d1063247154e5fb94979527885569f)
+[delivery] done id=dw-business-1 source=fixture (turn=b1d1063247154e5fb94979527885569f)
+[driver-adapter] deliver id=dw-business-2 -> accepted (isReplay ack, turn=c87d15c651944b23884c665fa81d3053)
+[delivery] done id=dw-business-2 source=fixture (turn=c87d15c651944b23884c665fa81d3053)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.370s
+
+OK
+ROUND {"round": 9, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=ca5412c9ebf14e61b1440c2a18215bc0)
+[delivery] done id=dw-business-1 source=fixture (turn=ca5412c9ebf14e61b1440c2a18215bc0)
+[driver-adapter] deliver id=dw-business-2 -> accepted (isReplay ack, turn=d68d179d92734f00b11e696fc99ef04e)
+[delivery] done id=dw-business-2 source=fixture (turn=d68d179d92734f00b11e696fc99ef04e)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.360s
+
+OK
+ROUND {"round": 10, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=d66096021f1a4977958ffbfb747cbd58)
+[delivery] done id=dw-business-1 source=fixture (turn=d66096021f1a4977958ffbfb747cbd58)
+[driver-adapter] deliver id=dw-business-2 -> accepted (isReplay ack, turn=76d57e0541914843800a4d8fea77bdaa)
+[delivery] done id=dw-business-2 source=fixture (turn=76d57e0541914843800a4d8fea77bdaa)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.352s
+
+OK
+ROUND {"round": 11, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=491fd75fa550459c82574ff492b8cdbc)
+[delivery] done id=dw-business-1 source=fixture (turn=491fd75fa550459c82574ff492b8cdbc)
+[driver-adapter] deliver id=dw-business-2 -> accepted (isReplay ack, turn=5594d64d0e474982b1d1446224d73175)
+[delivery] done id=dw-business-2 source=fixture (turn=5594d64d0e474982b1d1446224d73175)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.348s
+
+OK
+ROUND {"round": 12, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=0966000ea1044aac8838bcc8b696e0a5)
+[delivery] done id=dw-business-1 source=fixture (turn=0966000ea1044aac8838bcc8b696e0a5)
+[driver-adapter] deliver id=dw-business-2 -> accepted (isReplay ack, turn=3ac8f2ad0c9e4350ad894d25e160b560)
+[delivery] done id=dw-business-2 source=fixture (turn=3ac8f2ad0c9e4350ad894d25e160b560)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.352s
+
+OK
+ROUND {"round": 13, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=35acb8d654b147d780bcaf8f0c38f84a)
+[delivery] done id=dw-business-1 source=fixture (turn=35acb8d654b147d780bcaf8f0c38f84a)
+[driver-adapter] deliver id=dw-business-2 -> accepted (isReplay ack, turn=5e73ffe53a384a0ea5330cbfcd973edb)
+[delivery] done id=dw-business-2 source=fixture (turn=5e73ffe53a384a0ea5330cbfcd973edb)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.352s
+
+OK
+ROUND {"round": 14, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=9fd028b2d9e84661b2945a0ad0c4aa1e)
+[delivery] done id=dw-business-1 source=fixture (turn=9fd028b2d9e84661b2945a0ad0c4aa1e)
+[driver-adapter] deliver id=dw-business-2 -> accepted (isReplay ack, turn=485d8a1298ea4ce5a9d263631ca30ed7)
+[delivery] done id=dw-business-2 source=fixture (turn=485d8a1298ea4ce5a9d263631ca30ed7)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.349s
+
+OK
+ROUND {"round": 15, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=19b0df3101994fb881b327b2e4a0964d)
+[delivery] done id=dw-business-1 source=fixture (turn=19b0df3101994fb881b327b2e4a0964d)
+[driver-adapter] deliver id=dw-business-2 -> accepted (isReplay ack, turn=541979d84e9244779d0d7bf4a43c33e6)
+[delivery] done id=dw-business-2 source=fixture (turn=541979d84e9244779d0d7bf4a43c33e6)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.348s
+
+OK
+ROUND {"round": 16, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=ce4f14a6e09c40cb96312651275ea5d3)
+[delivery] done id=dw-business-1 source=fixture (turn=ce4f14a6e09c40cb96312651275ea5d3)
+[driver-adapter] deliver id=dw-business-2 -> accepted (isReplay ack, turn=38c3da84cd9c4ef2b11adf1247147571)
+[delivery] done id=dw-business-2 source=fixture (turn=38c3da84cd9c4ef2b11adf1247147571)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.355s
+
+OK
+ROUND {"round": 17, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=9b4ab2c9b8a94d5c84f7d5a8ebecbc57)
+[delivery] done id=dw-business-1 source=fixture (turn=9b4ab2c9b8a94d5c84f7d5a8ebecbc57)
+[driver-adapter] deliver id=dw-business-2 -> accepted (isReplay ack, turn=531876d97ebd48a9ad6f632c34f68694)
+[delivery] done id=dw-business-2 source=fixture (turn=531876d97ebd48a9ad6f632c34f68694)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.357s
+
+OK
+ROUND {"round": 18, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=b68069d671d3402886f2c7293e14b8ca)
+[delivery] done id=dw-business-1 source=fixture (turn=b68069d671d3402886f2c7293e14b8ca)
+[driver-adapter] deliver id=dw-business-2 -> accepted (isReplay ack, turn=55a2689c8ae34599bb1e083b61653cb0)
+[delivery] done id=dw-business-2 source=fixture (turn=55a2689c8ae34599bb1e083b61653cb0)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.357s
+
+OK
+ROUND {"round": 19, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=b1dc6e0b7647422b942a6baa03e740c8)
+[delivery] done id=dw-business-1 source=fixture (turn=b1dc6e0b7647422b942a6baa03e740c8)
+[driver-adapter] deliver id=dw-business-2 -> accepted (isReplay ack, turn=b30e3a67f5f34961be82ed1847ba0b48)
+[delivery] done id=dw-business-2 source=fixture (turn=b30e3a67f5f34961be82ed1847ba0b48)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.372s
+
+OK
+ROUND {"round": 20, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}
+MATRIX [{"round": 1, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}, {"round": 2, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}, {"round": 3, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}, {"round": 4, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}, {"round": 5, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}, {"round": 6, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}, {"round": 7, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}, {"round": 8, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}, {"round": 9, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}, {"round": 10, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}, {"round": 11, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}, {"round": 12, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}, {"round": 13, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}, {"round": 14, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}, {"round": 15, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}, {"round": 16, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}, {"round": 17, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}, {"round": 18, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}, {"round": 19, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}, {"round": 20, "success": true, "tests": 1, "errors": 0, "failures": 0, "business_red": false}]

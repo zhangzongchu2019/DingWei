@@ -12,6 +12,37 @@ from .protocol import envelope
 from .external_send import ExternalSendBroker
 
 
+def unknown_receiver_backlog():
+    return dict(hub_queued=None, receiver_local_pending=None, receiver_busy=None,
+                receiver_long_turn=None, oldest_pending_age_seconds=None, as_of=None, stale=True)
+
+
+def checked_receiver_backlog(value):
+    """Fixed aggregate-only contract. Never accept private epochs/identities."""
+    if not isinstance(value, dict) or set(value) != set(unknown_receiver_backlog()):
+        return None
+    for key in ('hub_queued', 'receiver_local_pending', 'oldest_pending_age_seconds'):
+        n = value[key]
+        if n is not None and (type(n) is not int or not 0 <= n <= (315360000 if key == 'oldest_pending_age_seconds' else 1000000000)):
+            return None
+    for key in ('receiver_busy', 'receiver_long_turn'):
+        if value[key] is not None and type(value[key]) is not bool:
+            return None
+    if type(value['stale']) is not bool:
+        return None
+    stamp = value['as_of']
+    if stamp is not None:
+        if not isinstance(stamp, str) or len(stamp)>64:
+            return None
+        try:
+            from datetime import datetime
+            if datetime.fromisoformat(stamp.replace('Z','+00:00')).tzinfo is None:return None
+        except ValueError:return None
+    if not value['stale'] and (value['hub_queued'] is None or value['receiver_local_pending'] is None or stamp is None):
+        return None
+    return dict(value)
+
+
 class OutboundReceiptError(Exception):
     def __init__(self, message, *, source_message_id=""):
         super().__init__(message)
@@ -32,6 +63,7 @@ class OutboundReceiptBroker:
         self.cap_nonce = ""
         self.authenticated_key_id = ""
         self.negotiated = False
+        self.receiver_backlog_v1 = False
         self.recovery = None
         self.external = ExternalSendBroker(self)
         from .target_resolver import TargetResolver
@@ -43,8 +75,9 @@ class OutboundReceiptBroker:
         self.cap_nonce = secrets.token_hex(16)
         self.authenticated_key_id = ""
         self.negotiated = False
+        self.receiver_backlog_v1 = False
         self.recovery = None
-        return {**({'target_resolve_v1': True} if self.resolver.enabled else {}), 'outbound_receipt_v1': True, 'outbound_receipt_cap_nonce': self.cap_nonce,
+        return {**({'target_resolve_v1': True} if self.resolver.enabled else {}), 'receiver_backlog_v1': True, 'outbound_receipt_v1': True, 'outbound_receipt_cap_nonce': self.cap_nonce,
                 **self.external.prepare(ws, self.cap_nonce)}
 
     def valid_hub_address(self, env):
@@ -105,6 +138,7 @@ class OutboundReceiptBroker:
                     meta.get('nonce') == self.cap_nonce and type(meta.get('version')) is int and
                     meta['version']==1 and meta.get('durable_agent_queue') is True):
                 self.negotiated = True
+                self.receiver_backlog_v1 = meta.get('receiver_backlog_v1') is True
                 self.authenticated_key_id = str(env['from']).split('#')[1]
                 if (meta.get('outbound_recovery_v1') is True and isinstance(meta.get('sender_agent_id'),str) and 0<len(meta['sender_agent_id'])<=256
                         and isinstance(meta.get('targets'),list) and len(meta['targets'])<=1024):
@@ -134,8 +168,14 @@ class OutboundReceiptBroker:
             return True
         if (meta.get('state')=='queued' and meta.get('durable') is True and
                 isinstance(meta.get('delivery_id'), str) and re.fullmatch(r'dw-(?:dlv_[0-9a-f]{32}|ext_[0-9a-f]{64})',meta['delivery_id'])):
-            future.set_result({'ok': True, 'stage': 'hub_durable_queued',
-                               'source_message_id':meta['source_message_id'], 'delivery_id':meta['delivery_id']})
+            receipt={'ok': True, 'stage': 'hub_durable_queued',
+                     'source_message_id':meta['source_message_id'], 'delivery_id':meta['delivery_id']}
+            backlog=checked_receiver_backlog(meta.get('receiver_backlog'))
+            if backlog is not None:
+                receipt['receiver_backlog']=backlog
+                if meta.get('receiver_backlog_level') in ('normal','notice','alert','unknown'):
+                    receipt['receiver_backlog_level']=meta['receiver_backlog_level']
+            future.set_result(receipt)
         elif meta.get('state')=='unknown' and meta.get('durable') is False:
             error=OutboundReceiptError('Hub confirmation unavailable')
             reason=meta.get('reason')
@@ -161,6 +201,7 @@ class OutboundReceiptBroker:
             control = envelope('workpulse#enrolled', '', self.source_address,
                                {'type': 'delivery_status_query_v1', 'delivery_id': delivery_id,
                                 'nonce': nonce, 'no_mirror': True})
+            if self.receiver_backlog_v1:control['meta']['receiver_backlog_v1']=True
             async with asyncio_timeout(timeout):
                 await ws.send(json.dumps(control))
                 return await future
@@ -185,6 +226,7 @@ class OutboundReceiptBroker:
             self.cap_nonce = ""
             self.authenticated_key_id = ""
             self.negotiated = False
+            self.receiver_backlog_v1 = False
         for connection, _, future in list(self.pending.values()):
             if connection is ws and not future.done():
                 future.set_exception(OutboundReceiptError('connection closed; outcome uncertain'))

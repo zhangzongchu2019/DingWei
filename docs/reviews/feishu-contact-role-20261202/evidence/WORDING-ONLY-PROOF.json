@@ -1,0 +1,10 @@
+{
+  "base": "b8f440c39ef91dd6362839ec9bcbf96afa8fca80",
+  "product_file": "internal/m8/console_feishu_contacts.go",
+  "old_sha256": "49ec87211d615a3c73b77135e21546653d9c751c126b5b2314a65c11ea7f6650",
+  "new_sha256": "a1abd4d1af1adadc490df78f20e89a7ceb86893133046174791aecba271a683b",
+  "reverse_three_copy_replacements_byte_exact": true,
+  "authorization_logic_changed": false,
+  "helper_version_migrations_changed": false,
+  "robot_contact_replies_already_neutral": true
+}

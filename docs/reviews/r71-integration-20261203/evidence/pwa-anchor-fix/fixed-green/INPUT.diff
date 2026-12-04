@@ -1,0 +1,45 @@
+diff --git a/internal/m8/console_pwa.go b/internal/m8/console_pwa.go
+index 267bb5d87..3a442f4af 100644
+--- a/internal/m8/console_pwa.go
++++ b/internal/m8/console_pwa.go
+@@ -103,9 +103,10 @@ func (h *Hub) HandleConsolePWAAsset(w http.ResponseWriter, r *http.Request) {
+ func addConsolePWAMetadata(page string) string {
+ 	const head = `<link rel="manifest" href="/console/pwa/manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/console/pwa/assets/apple-touch-icon-832a6359cc127e8e.png"><meta name="theme-color" content="#1d4e79">`
+ 	controls := `<aside id="pwaControls" aria-label="应用安装与更新"><div id="pwaInstallHelp" hidden><span>iOS Safari：分享 → 添加到主屏幕</span><button id="pwaInstallHelpClose" type="button" aria-label="关闭安装提示">关闭</button></div><button id="pwaInstall" type="button" hidden>安装应用</button><button id="pwaUpdate" type="button" hidden>更新应用</button></aside>`
+-	const toolbarMarker = `<div id=tabs></div></div><div id=panes>`
++	// Only the tabs belong to this insertion point; adjacent panels may vary.
++	const toolbarMarker = `<div id=tabs></div>`
+ 	if strings.Contains(page, toolbarMarker) {
+-		page = strings.Replace(page, toolbarMarker, `<div id=tabs></div>`+strings.Replace(controls, `id="pwaControls"`, `id="pwaControls" class="pwa-toolbar-controls"`, 1)+`</div><div id=panes>`, 1)
++		page = strings.Replace(page, toolbarMarker, toolbarMarker+strings.Replace(controls, `id="pwaControls"`, `id="pwaControls" class="pwa-toolbar-controls"`, 1), 1)
+ 	} else {
+ 		page += controls
+ 	}
+diff --git a/internal/m8/console_pwa_test.go b/internal/m8/console_pwa_test.go
+index cae15935c..a069672ff 100644
+--- a/internal/m8/console_pwa_test.go
++++ b/internal/m8/console_pwa_test.go
+@@ -111,6 +111,23 @@ func TestConsolePWAMetadataDoesNotChangeLegacyPath(t *testing.T) {
+ 	}
+ }
+ 
++func TestConsolePWARealConsoleControlsStayInToolbar(t *testing.T) {
++	// Exercise the production template, including the backlog panel between the
++	// toolbar and panes. A synthetic adjacent toolbar/panes fixture misses this.
++	got := addConsolePWAMetadata(consolePageHTML)
++	toolbarAt := strings.Index(got, `<div class=console-toprow>`)
++	toolbarEnd := strings.Index(got, `</div><div id=receiverBacklogPanel`)
++	controlsAt := strings.Index(got, `id="pwaControls" class="pwa-toolbar-controls"`)
++	backlogAt := strings.Index(got, `<div id=receiverBacklogPanel`)
++	panesAt := strings.Index(got, `<div id=panes>`)
++	if toolbarAt < 0 || toolbarEnd < toolbarAt || controlsAt < toolbarAt || controlsAt >= toolbarEnd {
++		t.Fatalf("PWA_REAL_CONSOLE_CONTROLS_IN_TOOLBAR: toolbar=%d end=%d controls=%d; production template must not take the fixed-position fallback", toolbarAt, toolbarEnd, controlsAt)
++	}
++	if strings.Count(got, `id="pwaControls"`) != 1 || backlogAt <= toolbarEnd || panesAt <= backlogAt {
++		t.Fatalf("PWA_REAL_CONSOLE_SIBLINGS_PRESERVED: controls=%d backlog=%d panes=%d", strings.Count(got, `id="pwaControls"`), backlogAt, panesAt)
++	}
++}
++
+ func TestConsolePWAHTMLAndLoginRemainNoStore(t *testing.T) {
+ 	for name, handler := range map[string]func(*Hub, http.ResponseWriter, *http.Request){
+ 		"console":       (*Hub).HandleConsolePage,

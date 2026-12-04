@@ -1,0 +1,16 @@
+{
+  "pid": 3682687,
+  "pgid": 3682687,
+  "command": [
+    "env",
+    "SH_DRIVER=claude",
+    "python3",
+    "-m",
+    "unittest",
+    "test_sessionhelper.SessionHelperTest.test_helper_version_matches_repository_version_file",
+    "test_setup.SetupTest.test_legacy_direct_mcp_script_reports_current_version",
+    "test_setup.SetupTest.test_version_entry_has_no_enrollment_or_environment_read",
+    "-v"
+  ],
+  "source": "0d7efe247bb47b098f3de19d0e641ce34818b097"
+}

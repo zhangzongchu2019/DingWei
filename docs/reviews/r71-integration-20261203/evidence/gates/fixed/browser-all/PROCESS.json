@@ -1,0 +1,13 @@
+{
+  "pid": 3741041,
+  "pgid": 3741041,
+  "command": [
+    "env",
+    "P2A_CONSOLE_SOURCE_ROOT=/tmp/wt-coder56-r71-integration-20261203",
+    "python3",
+    "tools/run-browser-regressions.py",
+    "--receipt",
+    "/tmp/r71-integration-evidence-20261203/browser-receipt.json"
+  ],
+  "source": "0d7efe247bb47b098f3de19d0e641ce34818b097"
+}

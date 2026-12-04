@@ -1,0 +1,15 @@
+FIXTURE_SOURCE_SHA256=8c216616fea65db57c326920af54f46cb4de522ff71703044b49eaf3a3e39a14
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=codex
+[agent_skill] staged; no model turn
+DIAG {"profile": "codex", "which": "codex", "driver": "sessionhelper.claudeDriver.ClaudeProtocolDriver", "store": "sessionhelper.claudeDriver._DeliveryStore", "get_by_envelope": false, "state": null, "delivery": "dw-business-1"}
+[driver-adapter] deliver id=dw-business-1 -> accepted (isReplay ack, turn=4ea4abd83661407ba335780d0b283fda)
+[delivery] done id=dw-business-1 source=fixture (turn=4ea4abd83661407ba335780d0b283fda)
+DIAG {"profile": "codex", "which": "codex", "driver": "sessionhelper.claudeDriver.ClaudeProtocolDriver", "store": "sessionhelper.claudeDriver._DeliveryStore", "get_by_envelope": false, "state": null, "delivery": "dw-business-2"}
+[driver-adapter] deliver id=dw-business-2 -> accepted (isReplay ack, turn=9e40e7fbdc16472085f1a0e7942ffa68)
+[delivery] done id=dw-business-2 source=fixture (turn=9e40e7fbdc16472085f1a0e7942ffa68)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.381s
+
+OK

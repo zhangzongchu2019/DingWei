@@ -1,0 +1,7 @@
+{
+  "label": "separate-read-pool-corrected",
+  "rc": 1,
+  "business_assertion": "DBL_BACKLOG_SEPARATE_READ_POOL",
+  "valid": true,
+  "supersedes_invalid": "separate-read-pool"
+}

@@ -1,0 +1,1 @@
+{"reason": "Stop non-final gates after HostedBodySendSameRequestIDAcrossCLIProcesses observed 2 physical lease deliveries / 1 creation. New optional status query waited 1s on rate limit. Cap observational wait at50ms and fix hosted scalar query outer binding, add regressions, rerun full gates."}

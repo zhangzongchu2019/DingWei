@@ -1,0 +1,33 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_delivery_status.DeliveryStatusTest.test_optional_backlog_cannot_delay_durable_status_for_one_second"
+  ],
+  "phase": "mutations-candidate",
+  "label": "optional-status-budget",
+  "uid": 1001,
+  "start": "2026-12-03T07:56:50.638672+00:00",
+  "source": "3e49f1ebabefc28f2be2ece9346d69ed5b799c56",
+  "dirty": true,
+  "input_diff_sha256": "fcdf4274df2d8f5a89a60acd50f5c7a52874084b10ee072e542a40b7a00b6943",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.nr58w1rn",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    6.072265625,
+    4.80712890625,
+    4.115234375
+  ],
+  "status_before": " M tools/sessionhelper/sessionhelper/outbound_recovery.py\n",
+  "loadavg_end": [
+    5.90625,
+    4.79345703125,
+    4.1142578125
+  ],
+  "status_after": " M tools/sessionhelper/sessionhelper/outbound_recovery.py\n",
+  "rc": 1,
+  "end": "2026-12-03T07:56:52.184123+00:00"
+}

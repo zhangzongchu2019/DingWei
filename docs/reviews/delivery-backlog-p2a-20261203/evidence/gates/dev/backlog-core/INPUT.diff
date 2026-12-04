@@ -1,0 +1,224 @@
+diff --git a/cmd/workpulse/console_routes.go b/cmd/workpulse/console_routes.go
+index 0d2b3f89a..d69ad80fd 100644
+--- a/cmd/workpulse/console_routes.go
++++ b/cmd/workpulse/console_routes.go
+@@ -103,6 +103,7 @@ func registerConsoleRoutes(mux httpapi.Mux, prefixHub *m8.Hub, newplat bool) {
+ 	mux.HandleFunc("POST /api/console/files/{fileID}/archive", prefixHub.RequireConsolePrincipal(prefixHub.HandleConsoleFileArchive))
+ 	mux.HandleFunc("POST /view/{sessionName}/unlock-cookie", prefixHub.RequireConsoleAgent("interact", prefixHub.HandleTerminalViewCookie))
+ 	mux.HandleFunc("GET /view/{sessionName}/history", prefixHub.RequireConsoleAgent("view", prefixHub.HandleSessionHistory))
++	mux.HandleFunc("GET /api/console/agents/{sessionName}/delivery-backlog", prefixHub.RequireConsoleAgentWithSession("view", prefixHub.HandleConsoleReceiverBacklog))
+ 	mux.HandleFunc("GET /api/console/agents/{sessionName}/admitted-reconciliation", prefixHub.RequireConsoleAgent("view", prefixHub.HandleSessionDeliveryReconciliation))
+ 	mux.HandleFunc("GET /api/console/agents/{sessionName}/unconfirmed-deliveries", prefixHub.RequireConsoleAgentWithSession("view", prefixHub.HandleUnknownDeliveryList))
+ 	mux.HandleFunc("POST /api/console/agents/{sessionName}/unconfirmed-deliveries/preview", prefixHub.RequireConsoleAgentWithSession("interact", prefixHub.HandleUnknownDeliveryPreview))
+diff --git a/internal/m8/agent_ws.go b/internal/m8/agent_ws.go
+index 72a2d99bc..ca49ff106 100644
+--- a/internal/m8/agent_ws.go
++++ b/internal/m8/agent_ws.go
+@@ -117,6 +117,7 @@ func (h *Hub) HandleAgentWS(w http.ResponseWriter, r *http.Request) {
+ 		agentID, cb := ag.ID, h.OnHostedAgentOnline
+ 		adm.onRegistered = func() { cb(context.Background(), agentID) }
+ 	}
++	w.Header().Set("X-DW-Receiver-Backlog", receiverBacklogCapability)
+ 	// Optional control stream capability: old Hubs do not consume this subtype.
+ 	if ag.Origin == identity.OriginSelfhost {
+ 		w.Header().Set("X-DW-Agent-Metrics", "agent-disk/v1")
+diff --git a/internal/m8/delivery_ack_v2.go b/internal/m8/delivery_ack_v2.go
+index d1bdb0912..5af2ac88e 100644
+--- a/internal/m8/delivery_ack_v2.go
++++ b/internal/m8/delivery_ack_v2.go
+@@ -77,6 +77,7 @@ func (h *Hub) handleDeliveryACKV2(ctx context.Context, c *sessionClient, env mod
+ 	}}); err != nil {
+ 		c.obsConn.DeliveryACKConfirmWriteFailed()
+ 	}
++	h.observeReceiverBacklog(ctx, c, env.Meta["receiver_backlog"])
+ 	// Re-emitting the current maximum stage supports replay after Hub restart;
+ 	// a late queued ACK must not publish a regression from injected/processed.
+ 	switch result.State {
+diff --git a/internal/m8/hub.go b/internal/m8/hub.go
+index 471e24fb8..bff3f3d56 100644
+--- a/internal/m8/hub.go
++++ b/internal/m8/hub.go
+@@ -301,6 +301,8 @@ type sessionClient struct {
+ 	subAgentsV1         bool       // stateMu; only current credential connection can negotiate
+ 	subTreeReady        bool
+ 	subTreeRevision     int64
++	receiverBacklog     *receiverBacklogCache // Advisory, current authenticated connection only.
++	lastBacklogAttempt  time.Time
+ 	inboxLag            *inboxLagCache // Observational, bound to this authenticated connection.
+ 	lastInboxAttempt    time.Time
+ 	lastInboxQuery      time.Time
+@@ -1534,6 +1536,9 @@ func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmi
+ 		}
+ 		// R-V2-AGENT-FILE-UPLOAD：取文件票原先只在带 target_bot 的连接上分派（见上）；托管席与多数自备 helper 不带 target_bot，
+ 		// 取票信封会落进普通路由。这里对其余已认证会话同样就地应答（票绑定本连接的 owner／会话，信封自报的身份一律不看）。
++		if h.handleReceiverBacklogHeartbeat(r.Context(), c, env) {
++			continue
++		}
+ 		if h.handleInboxLagControl(r.Context(), c, env) {
+ 			continue
+ 		}
+diff --git a/internal/m8/inbox_lag.go b/internal/m8/inbox_lag.go
+index d0836799e..ce4bf7513 100644
+--- a/internal/m8/inbox_lag.go
++++ b/internal/m8/inbox_lag.go
+@@ -210,7 +210,7 @@ func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id
+ 	if h.Repo == nil || h.Identity == nil || c == nil || !inboxDeliveryID.MatchString(id) {
+ 		return denied
+ 	}
+-	if _, ok := h.metricsBinding(ctx, c); !ok {
++	if !h.receiverBacklogBinding(ctx, c) {
+ 		return denied
+ 	}
+ 	delivery, err := h.Repo.GetSessionDelivery(ctx, id)
+@@ -260,5 +260,11 @@ func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id
+ 	// Sender receipts expose aggregate health, not the target's private epochs.
+ 	delete(aggregate, "connection_generation")
+ 	delete(aggregate, "sample_instance")
+-	return map[string]any{"ok": true, "status": "ok", "delivery_id": id, "source_message_id": delivery.SourceMessageID, "phase": phase, "inbox_lag": aggregate}
++	b := model.ReceiverBacklog{Stale: true}
++	// New telemetry requires immutable enqueue-time identities, not reuse of a
++	// historical sender/target name after a different Agent occupies it.
++	if delivery.SourceAgentID == source.ID && delivery.TargetAgentID == target.ID {
++		b = h.receiverBacklogForTarget(ctx, delivery.KeyID, delivery.SessionName, target.ID)
++	}
++	return map[string]any{"ok": true, "status": "ok", "delivery_id": id, "source_message_id": delivery.SourceMessageID, "phase": phase, "inbox_lag": aggregate, "receiver_backlog": b, "receiver_backlog_level": backlogLevel(b)}
+ }
+diff --git a/tools/sessionhelper/sessionhelper/app.py b/tools/sessionhelper/sessionhelper/app.py
+index 6666b7865..82a1b9920 100644
+--- a/tools/sessionhelper/sessionhelper/app.py
++++ b/tools/sessionhelper/sessionhelper/app.py
+@@ -1046,6 +1046,7 @@ class SessionHelper(SubAgentConnection):
+                         self.control_result_loop(ws) if hasattr(getattr(self, "adapter", None), "next_control_result") else asyncio.Event().wait(),
+                         self.agent_disk_metrics_loop(ws),
+                         self.inbox_progress_loop(ws),
++                        self.receiver_backlog_loop(ws),
+                         self.default_rules.monitor() if getattr(self,"default_rules",None) is not None else asyncio.Event().wait(),
+                         update_status_loop(self, ws),
+                         self.outbox_loop(ws),
+@@ -1448,6 +1449,10 @@ class SessionHelper(SubAgentConnection):
+     def delivery_ack(self, delivery_id: str, state: str, **extra: object) -> dict:
+         meta = {"type": "delivery_ack", "delivery_id": delivery_id, "state": state, "no_mirror": True}
+         meta.update(extra)
++        # Cached snapshot only: telemetry must never read SQLite on the ACK path.
++        cached = getattr(self, '_receiver_backlog_sample', None)
++        if isinstance(cached, dict):
++            meta['receiver_backlog'] = dict(cached)
+         return envelope(session_addr("workpulse", self.book.key_id), "", self.book.self_addr, meta)
+ 
+     def _queue_driver_busy_ack(self, delivery_id: str) -> bool:
+@@ -2383,6 +2388,58 @@ class SessionHelper(SubAgentConnection):
+             return await self.session_heartbeat.report(ws, self.book.self_addr, self.cfg.key_id, payload)
+         return heartbeat
+ 
++    def _sample_receiver_backlog(self):
++        # Only this worker samples; all other paths copy its immutable result.
++        from datetime import datetime, timezone
++        import uuid
++        if not hasattr(self, '_receiver_backlog_instance'):
++            self._receiver_backlog_instance = uuid.uuid4().hex
++            self._receiver_backlog_seq = 0
++            self._receiver_backlog_turn = None
++            self._receiver_backlog_started = None
++        self._receiver_backlog_seq += 1
++        sample = dict(schema='receiver-backlog/v1', instance=self._receiver_backlog_instance,
++                      seq=self._receiver_backlog_seq, as_of=datetime.now(timezone.utc).isoformat(),
++                      available=False, local_pending=None, busy=None, long_turn=None,
++                      oldest_age_seconds=None)
++        try:
++            if self.cfg.mode != 'driver':
++                return sample  # Desktop has no observable CLI admission boundary.
++            count, age = self.delivery_inbox.backlog_counts()
++            probe = getattr(self.adapter, 'backlog_activity', None)
++            busy, token = probe() if callable(probe) else (None, None)
++            now = time.monotonic()
++            if token != self._receiver_backlog_turn:
++                self._receiver_backlog_turn = token
++                self._receiver_backlog_started = now if token is not None else None
++            long_turn = (now - self._receiver_backlog_started >= 1800
++                         if token is not None and self._receiver_backlog_started is not None
++                         else False if busy is False else None)
++            sample.update(available=True, local_pending=count, oldest_age_seconds=age,
++                          busy=busy if type(busy) is bool else None, long_turn=long_turn)
++        except Exception:
++            # No raw exception/database/driver content, no fabricated fresh zero.
++            pass
++        return sample
++
++    async def receiver_backlog_loop(self, ws):
++        headers = getattr(getattr(ws, 'response', None), 'headers', {})
++        self._receiver_backlog_connection = ws
++        self._receiver_backlog_sample = None  # New connection must start unknown.
++        if headers.get('X-DW-Receiver-Backlog') != 'receiver-backlog/v1':
++            await asyncio.Future()
++        try:
++            while True:
++                sample = await asyncio.to_thread(self._sample_receiver_backlog)
++                self._receiver_backlog_sample = sample
++                await ws.send(json.dumps(envelope(session_addr('workpulse', self.cfg.key_id), '',
++                    self.book.self_addr, {'type': 'receiver_backlog_v1',
++                    'receiver_backlog': sample, 'no_mirror': True}), ensure_ascii=False))
++                await asyncio.sleep(5)
++        finally:
++            if getattr(self, '_receiver_backlog_connection', None) is ws:
++                self._receiver_backlog_sample = None
++
+     async def inbox_progress_loop(self, ws):
+         headers = getattr(getattr(ws, 'response', None), 'headers', {})
+         if self.cfg.mode != 'driver' or headers.get('X-DW-Inbox-Progress') != 'inbox-progress/v1':
+diff --git a/tools/sessionhelper/sessionhelper/driver_adapter.py b/tools/sessionhelper/sessionhelper/driver_adapter.py
+index d6495ed3a..0e05891c5 100644
+--- a/tools/sessionhelper/sessionhelper/driver_adapter.py
++++ b/tools/sessionhelper/sessionhelper/driver_adapter.py
+@@ -1356,6 +1356,19 @@ class DriverAdapter:
+ 
+     # ------------------------------------------------------------ 人机 & 忙闲
+ 
++    def backlog_activity(self):
++        """Cheap observational snapshot, no terminal probes or driver calls."""
++        with self._commands._lock:
++            current = self._commands._current
++            if not self._started:
++                return None, None
++            if current is None:
++                return False, None
++            if current.state == 'admitted':
++                return True, (current.delivery_id, current.turn_id)
++            # Waiting for admission is busy, not proof of a long model turn.
++            return True, None
++
+     def is_idle(self) -> bool:
+         return self._commands.depth == 0
+ 
+diff --git a/tools/sessionhelper/sessionhelper/inbox.py b/tools/sessionhelper/sessionhelper/inbox.py
+index f5eaa44e1..df831b48b 100644
+--- a/tools/sessionhelper/sessionhelper/inbox.py
++++ b/tools/sessionhelper/sessionhelper/inbox.py
+@@ -44,6 +44,28 @@ class DeliveryInbox(DeliveryLifecycle):
+         with self._lock, self._connect() as db:
+             return db.execute("SELECT COUNT(*) FROM delivery_inbox WHERE session_name=? AND state IN ('received','processing')", (self.session_name,)).fetchone()[0]
+ 
++    def backlog_counts(self, *, now=None):
++        """One read transaction; never claims, replays, acknowledges or imports.
++
++        Unknown admission is pending until actual admitted_at proof exists.
++        Other seats and previously admitted/terminal records are excluded.
++        """
++        now = time.time() if now is None else now
++        with self._lock, self._connect() as db:
++            row = db.execute("""SELECT COUNT(*),MIN(received_at)
++                FROM delivery_inbox WHERE session_name=?
++                AND state IN ('received','processing','admission_unknown')
++                AND admitted_at IS NULL AND processed_at IS NULL""",
++                (self.session_name,)).fetchone()
++        count, oldest = int(row[0]), row[1]
++        age = None
++        if count:
++            age = now - float(oldest)
++            if not 0 <= age <= 315360000:
++                raise ValueError('uncertain backlog clock')
++            age = int(age)
++        return count, age
++
+     def _connect(self) -> AbstractContextManager[sqlite3.Connection]:
+         return sqlite_connection(self.path, timeout=5, row_factory=sqlite3.Row)
+ 

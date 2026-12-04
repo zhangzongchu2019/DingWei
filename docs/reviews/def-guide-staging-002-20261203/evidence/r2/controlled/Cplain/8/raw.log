@@ -1,0 +1,23 @@
+test_claude_stream_json_user_frame_boundary_counts_zero_one_two (independent_guide_fixture.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two) ... [driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=1b6e540513844391b2f4b11b1162f96b)
+[delivery] done id=dw-business-1 source=fixture (turn=1b6e540513844391b2f4b11b1162f96b)
+[delivery][ALERT] CLI recovery required; FIFO dispatch quarantined: AttributeError: 'FakeProc' object has no attribute 'kill'
+FAIL
+
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (independent_guide_fixture.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/is3/dw-defguide002/tools/sessionhelper/tests/test_guide_staging.py", line 693, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    asyncio.run(helper.process_inbound_message(FakeWS(), business_env("SECOND", eid="business-2")))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/is3/dw-defguide002/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError(message)
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 3.238s
+
+FAILED (failures=1)
+INDEPENDENT_ORDER_TRACE []

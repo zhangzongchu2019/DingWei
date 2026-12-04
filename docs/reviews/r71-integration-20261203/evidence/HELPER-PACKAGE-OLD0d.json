@@ -1,0 +1,12 @@
+{
+  "artifact": "helper-0.2.3.56.tar.gz",
+  "source": "0d7efe247bb47b098f3de19d0e641ce34818b097",
+  "tree": "619a62e16dbf804dcfa25bbc563d376c2b9f07f3",
+  "version": "0.2.3.56",
+  "sha256": "ee008e9041db2da08a15a8b50e4f2e1ad47a9021c8255f1875af352890fcf569",
+  "bytes": 343518,
+  "manifest_files": 80,
+  "verified_files": 80,
+  "whitelist_and_secret_inspection": "passed exact Git source package verifier; no keys/env/private state",
+  "upload": "NOT_DONE"
+}

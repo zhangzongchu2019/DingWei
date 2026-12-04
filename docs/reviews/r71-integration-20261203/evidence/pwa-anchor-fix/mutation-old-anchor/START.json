@@ -1,0 +1,18 @@
+{
+  "root": "/tmp/wt-coder56-r71-main-baseline-20261203",
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestConsolePWARealConsoleControlsStayInToolbar$",
+    "-count=1",
+    "-timeout=2m",
+    "-v"
+  ],
+  "source": "3b8bd09f33403c02d8b4ca41b31465daddf8903f",
+  "status_before": " M internal/m8/console_pwa.go\n",
+  "start": "2026-12-03T16:39:45.552994+00:00",
+  "kind": "explicit working diff diagnostic, not clean release gate",
+  "short_tmpdir": "/tmp/r71fix.ej5eqqn2"
+}

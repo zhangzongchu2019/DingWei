@@ -1,0 +1,6 @@
+test_optional_backlog_cannot_delay_durable_status_for_one_second (test_delivery_status.DeliveryStatusTest.test_optional_backlog_cannot_delay_durable_status_for_one_second) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.115s
+
+OK

@@ -1,0 +1,26 @@
+test_optional_backlog_cannot_delay_durable_status_for_one_second (test_delivery_status.DeliveryStatusTest.test_optional_backlog_cannot_delay_durable_status_for_one_second) ... FAIL
+
+======================================================================
+FAIL: test_optional_backlog_cannot_delay_durable_status_for_one_second (test_delivery_status.DeliveryStatusTest.test_optional_backlog_cannot_delay_durable_status_for_one_second)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/wt-coder56-delivery-backlog-p2a-cuts-20261203/tools/sessionhelper/tests/test_delivery_status.py", line 136, in test_optional_backlog_cannot_delay_durable_status_for_one_second
+    self.assertLess(time.monotonic()-began,.3,'DBL_OBSERVATION_MUST_NOT_BLOCK_STATUS')
+AssertionError: 1.0045623779296875 not less than 0.3 : DBL_OBSERVATION_MUST_NOT_BLOCK_STATUS
+
+----------------------------------------------------------------------
+Ran 1 test in 1.086s
+
+FAILED (failures=1)

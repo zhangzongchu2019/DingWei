@@ -1,0 +1,168 @@
+=== RUN   TestInboxLagArchivedSubtractionAndArchivedPhase
+2026/12/03 07:09:52 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:52 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+--- PASS: TestInboxLagArchivedSubtractionAndArchivedPhase (0.19s)
+=== RUN   TestInboxLagFreshnessAndEpoch
+2026/12/03 07:09:52 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:52 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+--- PASS: TestInboxLagFreshnessAndEpoch (0.18s)
+=== RUN   TestInboxLagInvalidAndUnavailableAreUnknown
+=== RUN   TestInboxLagInvalidAndUnavailableAreUnknown/unbound
+2026/12/03 07:09:52 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:52 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+=== RUN   TestInboxLagInvalidAndUnavailableAreUnknown/wrong-agent
+2026/12/03 07:09:52 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:52 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+=== RUN   TestInboxLagInvalidAndUnavailableAreUnknown/spoof-body
+2026/12/03 07:09:52 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:52 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+=== RUN   TestInboxLagInvalidAndUnavailableAreUnknown/invalid-count
+2026/12/03 07:09:52 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:52 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+=== RUN   TestInboxLagInvalidAndUnavailableAreUnknown/unavailable
+2026/12/03 07:09:53 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:53 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+=== RUN   TestInboxLagInvalidAndUnavailableAreUnknown/owner-disabled
+2026/12/03 07:09:53 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:53 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+--- PASS: TestInboxLagInvalidAndUnavailableAreUnknown (1.12s)
+    --- PASS: TestInboxLagInvalidAndUnavailableAreUnknown/unbound (0.18s)
+    --- PASS: TestInboxLagInvalidAndUnavailableAreUnknown/wrong-agent (0.18s)
+    --- PASS: TestInboxLagInvalidAndUnavailableAreUnknown/spoof-body (0.18s)
+    --- PASS: TestInboxLagInvalidAndUnavailableAreUnknown/invalid-count (0.19s)
+    --- PASS: TestInboxLagInvalidAndUnavailableAreUnknown/unavailable (0.19s)
+    --- PASS: TestInboxLagInvalidAndUnavailableAreUnknown/owner-disabled (0.20s)
+=== RUN   TestInboxLagRejectsOldConnectionBeforeIdentityRead
+2026/12/03 07:09:53 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:53 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+--- PASS: TestInboxLagRejectsOldConnectionBeforeIdentityRead (0.18s)
+=== RUN   TestInboxLagRejectsReplacementDuringIdentityRead
+2026/12/03 07:09:53 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:53 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+--- PASS: TestInboxLagRejectsReplacementDuringIdentityRead (0.18s)
+=== RUN   TestInboxLagSenderOwnDeliveryAndCurrentACL
+2026/12/03 07:09:53 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:53 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+--- PASS: TestInboxLagSenderOwnDeliveryAndCurrentACL (0.18s)
+=== RUN   TestInboxLagAuthenticatedWireReceiptAndQuery
+2026/12/03 07:09:54 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:54 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/03 07:09:54 session handshake timing key_id=u_zzc session=opus50ts total=2ms register=0s accept=0s conn_seq=0s onboard=1ms register_lock=0s
+2026/12/03 07:09:54 session handshake timing key_id=u_zzc session=lagtarget total=2ms register=1ms accept=0s conn_seq=1ms onboard=0s register_lock=0s
+2026/12/03 07:09:54 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_reconnected released=0
+2026/12/03 07:09:54 session delivery lease release decision=requeue key_id=u_zzc session=lagtarget conn_seq=1 reason=session_reconnected released=0
+2026/12/03 07:09:54 session route decision=durable_queued key_id=u_zzc session=lagtarget client_present=true conn_seq=1 delivery_id=dw-dlv_44d477ee3f4ae5d1c92de168c0cff064 source_message_id=c01728eb332af98436a89a436d58eca3
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[4,4,0,0,1283],"types":{"capabilities":[1,1,0,0,171],"delivery_ack":[1,1,0,0,215],"other":[2,2,0,0,897]}},"ingress_sources":[{"authenticated_session":"lagtarget","items":4}],"last_worker_type":"other","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":2,"authenticated_source":"hub"}],"outbound_types":{"other":[2,2,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":665,"queue_peak_items":2,"reader_age_ms":10,"reader_frame_bytes":447,"reader_frame_type":"text","reason":"reader_eof","session":"lagtarget","utc":"2026-12-03T07:09:54.09486203Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":21,"write_budget_ms":20000,"write_bytes":465}
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[4,4,0,0,986],"types":{"capabilities":[1,1,0,0,261],"outbound":[1,1,0,0,225],"status_query":[2,2,0,0,500]}},"ingress_sources":[{"authenticated_session":"opus50ts","items":4}],"last_worker_type":"delivery_status_query_v1","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":5,"authenticated_source":"hub"}],"outbound_types":{"other":[2,2,0],"receipt":[1,1,0],"status_query":[2,2,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":261,"queue_peak_items":1,"reader_age_ms":0,"reader_frame_bytes":250,"reader_frame_type":"text","reason":"hub_shutdown","session":"opus50ts","utc":"2026-12-03T07:09:54.094986318Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":5000,"write_bytes":709}
+2026/12/03 07:09:54 session delivery lease release decision=requeue key_id=u_zzc session=lagtarget conn_seq=1 reason=session_disconnected released=0
+2026/12/03 07:09:54 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=0
+--- PASS: TestInboxLagAuthenticatedWireReceiptAndQuery (0.23s)
+=== RUN   TestInboxLagObservationalReceiptPreservesLegacyDirectDelivery
+2026/12/03 07:09:54 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:54 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/03 07:09:54 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/12/03 07:09:54 session handshake timing key_id=u_zzc session=laglegacy total=1ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[1,1,0,0,218],"types":{"outbound":[1,1,0,0,218]}},"ingress_sources":[{"authenticated_session":"opus50ts","items":1}],"last_worker_type":"other","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":1,"authenticated_source":"hub"}],"outbound_types":{"other":[1,1,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":218,"queue_peak_items":1,"reader_age_ms":0,"reader_frame_bytes":218,"reader_frame_type":"text","reason":"reader_error","session":"opus50ts","utc":"2026-12-03T07:09:54.313328854Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":12,"write_budget_ms":5000,"write_bytes":4293}
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[0,0,0,0,0],"types":{}},"ingress_sources":[{"authenticated_session":"laglegacy","items":0}],"last_worker_type":"unknown","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":2,"authenticated_source":"hub"}],"outbound_types":{"other":[1,1,0],"outbound":[1,1,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":0,"queue_peak_items":0,"reader_age_ms":"unknown","reader_frame_bytes":0,"reader_frame_type":"unknown","reason":"reader_eof","session":"laglegacy","utc":"2026-12-03T07:09:54.31347156Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":216}
+--- PASS: TestInboxLagObservationalReceiptPreservesLegacyDirectDelivery (0.22s)
+=== RUN   TestOutboundRecoveryReplaysOriginalAcceptanceAndRejectsConflict
+2026/12/03 07:09:54 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:54 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/03 07:09:54 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/12/03 07:09:54 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_reconnected released=0
+2026/12/03 07:09:54 session route decision=durable_queued key_id=u_zzc session=opus50ts client_present=true conn_seq=1 delivery_id=dw-dlv_bed493023d80e2293daf691879396b11 source_message_id=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[7,7,0,0,2352],"types":{"capabilities":[2,2,0,0,347],"other":[5,5,0,0,2005]}},"ingress_sources":[{"authenticated_session":"opus50ts","items":7}],"last_worker_type":"other","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":8,"authenticated_source":"hub"}],"outbound_types":{"other":[3,3,0],"receipt":[5,5,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":792,"queue_peak_items":2,"reader_age_ms":0,"reader_frame_bytes":414,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-12-03T07:09:54.557998918Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":5000,"write_bytes":385}
+--- PASS: TestOutboundRecoveryReplaysOriginalAcceptanceAndRejectsConflict (0.24s)
+=== RUN   TestOutboundRecoveryNewHubRestoresReceiptWithoutSecondDelivery
+2026/12/03 07:09:54 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:54 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/03 07:09:54 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/12/03 07:09:54 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_reconnected released=0
+2026/12/03 07:09:54 session route decision=durable_queued key_id=u_zzc session=opus50ts client_present=true conn_seq=1 delivery_id=dw-dlv_5cbd9c59681c177d4af55a89d69fd997 source_message_id=22222222222222222222222222222222
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[2,2,0,0,583],"types":{"capabilities":[1,1,0,0,210],"other":[1,1,0,0,373]}},"ingress_sources":[{"authenticated_session":"opus50ts","items":2}],"last_worker_type":"other","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":4,"authenticated_source":"hub"}],"outbound_types":{"other":[3,3,0],"receipt":[1,1,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":583,"queue_peak_items":2,"reader_age_ms":10,"reader_frame_bytes":373,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-12-03T07:09:54.782394154Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":8,"write_budget_ms":20000,"write_bytes":452}
+2026/12/03 07:09:54 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=1
+2026/12/03 07:09:54 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:54 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/03 07:09:54 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":2,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[1,1,0,0,373],"types":{"other":[1,1,0,0,373]}},"ingress_sources":[{"authenticated_session":"opus50ts","items":1}],"last_worker_type":"other","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":2,"authenticated_source":"hub"}],"outbound_types":{"other":[1,1,0],"receipt":[1,1,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":373,"queue_peak_items":1,"reader_age_ms":0,"reader_frame_bytes":373,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-12-03T07:09:54.805540882Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":5000,"write_bytes":411}
+--- PASS: TestOutboundRecoveryNewHubRestoresReceiptWithoutSecondDelivery (0.25s)
+=== RUN   TestOutboundRecoveryPhysicalGuardPreservesTemporaryError
+2026/12/03 07:09:54 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:54 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+--- PASS: TestOutboundRecoveryPhysicalGuardPreservesTemporaryError (0.19s)
+=== RUN   TestOutboundRecoveryStableTargetAndRevocationCheckedAtPhysicalWrite
+2026/12/03 07:09:55 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:55 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+--- PASS: TestOutboundRecoveryStableTargetAndRevocationCheckedAtPhysicalWrite (0.21s)
+=== RUN   TestOutboundRecoveryDirectoryFailureIsNotUnsupportedProtocol
+2026/12/03 07:09:55 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:55 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/03 07:09:55 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[2,2,0,0,414],"types":{"capabilities":[2,2,0,0,414]}},"ingress_sources":[{"authenticated_session":"opus50ts","items":2}],"last_worker_type":"session_capabilities","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":3,"authenticated_source":"hub"}],"outbound_types":{"other":[3,3,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":414,"queue_peak_items":2,"reader_age_ms":0,"reader_frame_bytes":207,"reader_frame_type":"text","reason":"hub_shutdown","session":"opus50ts","utc":"2026-12-03T07:09:55.420549251Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":506}
+--- PASS: TestOutboundRecoveryDirectoryFailureIsNotUnsupportedProtocol (0.22s)
+=== RUN   TestOutboundRecoveryUnsupportedCannotFallThroughToOutputOrLegacySend
+2026/12/03 07:09:55 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:55 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/03 07:09:55 session handshake timing key_id=u_zzc session=opus50ts total=2ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/12/03 07:09:55 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_reconnected released=0
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[3,3,0,0,976],"types":{"capabilities":[1,1,0,0,207],"other":[1,1,0,0,383],"terminal_output":[1,1,0,0,386]}},"ingress_sources":[{"authenticated_session":"opus50ts","items":3}],"last_worker_type":"other","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":4,"authenticated_source":"hub"}],"outbound_types":{"other":[2,2,0],"receipt":[2,2,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":593,"queue_peak_items":2,"reader_age_ms":0,"reader_frame_bytes":383,"reader_frame_type":"text","reason":"hub_shutdown","session":"opus50ts","utc":"2026-12-03T07:09:55.620915254Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":5000,"write_bytes":387}
+2026/12/03 07:09:55 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=0
+--- PASS: TestOutboundRecoveryUnsupportedCannotFallThroughToOutputOrLegacySend (0.20s)
+=== RUN   TestOutboundRecoveryFailureNoticeIsVisibleAndBoundToOriginalSender
+2026/12/03 07:09:55 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:55 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/03 07:09:55 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/12/03 07:09:55 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_reconnected released=0
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[1,1,0,0,209],"types":{"capabilities":[1,1,0,0,209]}},"ingress_sources":[{"authenticated_session":"opus50ts","items":1}],"last_worker_type":"session_capabilities","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":3,"authenticated_source":"hub"}],"outbound_types":{"other":[3,3,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":209,"queue_peak_items":1,"reader_age_ms":2,"reader_frame_bytes":209,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-12-03T07:09:55.825572768Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":20000,"write_bytes":962}
+2026/12/03 07:09:55 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=1
+--- PASS: TestOutboundRecoveryFailureNoticeIsVisibleAndBoundToOriginalSender (0.20s)
+=== RUN   TestOutboundRecoveryKnownCapacityFailureIsNotAmbiguousAcceptance
+2026/12/03 07:09:56 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:56 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/03 07:09:56 session handshake timing key_id=u_zzc session=opus50ts total=1ms register=0s accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/12/03 07:09:56 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_reconnected released=0
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[2,2,0,0,588],"types":{"capabilities":[1,1,0,0,211],"other":[1,1,0,0,377]}},"ingress_sources":[{"authenticated_session":"opus50ts","items":2}],"last_worker_type":"other","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":3,"authenticated_source":"hub"}],"outbound_types":{"other":[2,2,0],"receipt":[1,1,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":588,"queue_peak_items":2,"reader_age_ms":0,"reader_frame_bytes":377,"reader_frame_type":"text","reason":"reader_eof","session":"opus50ts","utc":"2026-12-03T07:09:56.028617229Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":0,"write_budget_ms":5000,"write_bytes":379}
+2026/12/03 07:09:56 session delivery lease release decision=requeue key_id=u_zzc session=opus50ts conn_seq=1 reason=session_disconnected released=0
+--- PASS: TestOutboundRecoveryKnownCapacityFailureIsNotAmbiguousAcceptance (0.20s)
+=== RUN   TestReceiverBacklogFreshnessReplayAndReplacement
+2026/12/03 07:09:56 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:56 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+--- PASS: TestReceiverBacklogFreshnessReplayAndReplacement (0.18s)
+=== RUN   TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown
+=== RUN   TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown/unsupported
+2026/12/03 07:09:56 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:56 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+=== RUN   TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown/unavailable
+2026/12/03 07:09:56 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:56 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+=== RUN   TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown/negative
+2026/12/03 07:09:56 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:56 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+=== RUN   TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown/identity-spoof
+2026/12/03 07:09:56 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:56 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+=== RUN   TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown/unbound
+2026/12/03 07:09:57 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:57 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+=== RUN   TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown/old-instance
+2026/12/03 07:09:57 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:57 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+--- PASS: TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown (1.10s)
+    --- PASS: TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown/unsupported (0.18s)
+    --- PASS: TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown/unavailable (0.18s)
+    --- PASS: TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown/negative (0.18s)
+    --- PASS: TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown/identity-spoof (0.19s)
+    --- PASS: TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown/unbound (0.19s)
+    --- PASS: TestReceiverBacklogUnsupportedUnavailableAndInvalidAreUnknown/old-instance (0.19s)
+=== RUN   TestReceiverBacklogThresholdsAreConfigurableAndObservational
+--- PASS: TestReceiverBacklogThresholdsAreConfigurableAndObservational (0.00s)
+=== RUN   TestReceiverBacklogFrameNeverBecomesBusinessOrACK
+2026/12/03 07:09:57 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:57 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+--- PASS: TestReceiverBacklogFrameNeverBecomesBusinessOrACK (0.18s)
+=== RUN   TestReceiverBacklogConsoleRequiresOwnerEvenWithoutRouteGuard
+2026/12/03 07:09:57 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/03 07:09:57 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+--- PASS: TestReceiverBacklogConsoleRequiresOwnerEvenWithoutRouteGuard (0.18s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/m8	5.861s

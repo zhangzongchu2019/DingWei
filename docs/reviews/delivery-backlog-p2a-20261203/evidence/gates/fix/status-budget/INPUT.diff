@@ -1,0 +1,122 @@
+diff --git a/internal/m8/inbox_lag.go b/internal/m8/inbox_lag.go
+index f5f6a26ad..9de991c16 100644
+--- a/internal/m8/inbox_lag.go
++++ b/internal/m8/inbox_lag.go
+@@ -76,7 +76,11 @@ func (h *Hub) handleInboxLagControl(ctx context.Context, c *sessionClient, env m
+ 	}
+ 	*lastAttempt = now
+ 	h.mu.Unlock()
+-	if _, ok := h.metricsBinding(ctx, c); !ok {
++	if kind == "delivery_status_query_v1" && metaBool(env.Meta, "receiver_backlog_v1") {
++		if !h.receiverBacklogBinding(ctx, c) {
++			return true
++		}
++	} else if _, ok := h.metricsBinding(ctx, c); !ok {
+ 		return true
+ 	}
+ 	if kind == "delivery_status_query_v1" {
+diff --git a/internal/m8/receiver_backlog_test.go b/internal/m8/receiver_backlog_test.go
+index 510d4c767..a9c77c344 100644
+--- a/internal/m8/receiver_backlog_test.go
++++ b/internal/m8/receiver_backlog_test.go
+@@ -385,3 +385,41 @@ func TestReceiverBacklogAuthenticatedWireReceiptAndQuery(t *testing.T) {
+ 		t.Fatal(result)
+ 	}
+ }
++
++func TestReceiverBacklogHostedScalarQueryDoesNotEnableOSMetrics(t *testing.T) {
++	e := newAgentEnv(t)
++	ag, err := e.svc.Store.GetAgent(e.ctx, e.agID)
++	if err != nil {
++		t.Fatal(err)
++	}
++	ag.Origin = identity.OriginHosted
++	ctx, cancel := context.WithTimeout(e.ctx, 3*time.Second)
++	defer cancel()
++	conn, headers := e.dialWithHeaders(e.cred, "")
++	defer conn.CloseNow()
++	if headers.Get("X-DW-Inbox-Progress") != "" || headers.Get("X-DW-Receiver-Backlog") != receiverBacklogCapability {
++		t.Fatal("DBL_HOSTED_SCALAR_ONLY", headers)
++	}
++	id := "dw-dlv_" + strings.Repeat("f", 32)
++	raw, _ := json.Marshal(model.Envelope{From: sessionAddress("opus50ts", AgentKeyID("zzc"))})
++	if err := e.hub.Repo.EnqueueSessionDelivery(ctx, model.SessionDelivery{ID: id,
++		KeyID: AgentKeyID("zzc"), SessionName: "opus50ts", SourceAgentID: e.agID, TargetAgentID: e.agID, Envelope: string(raw), State: "queued"}); err != nil {
++		t.Fatal(err)
++	}
++	if err := writeEnvelope(ctx, conn, model.Envelope{ID: "hosted-scalar", From: "opus50ts#enrolled", To: "workpulse#enrolled", Meta: map[string]any{
++		"type": "delivery_status_query_v1", "delivery_id": id, "nonce": strings.Repeat("b", 32), "receiver_backlog_v1": true}}); err != nil {
++		t.Fatal(err)
++	}
++	for {
++		r := readEnvelope(t, ctx, conn)
++		if metaString(r.Meta, "type") != "delivery_status_result_v1" {
++			continue
++		}
++		status, _ := r.Meta["result"].(map[string]any)
++		b, _ := status["receiver_backlog"].(map[string]any)
++		if status["ok"] != true || b["hub_queued"] != float64(1) || b["stale"] != true {
++			t.Fatal("DBL_HOSTED_BACKLOG_QUERY", status)
++		}
++		break
++	}
++}
+diff --git a/openspec/changes/delivery-backlog-p2a/design.md b/openspec/changes/delivery-backlog-p2a/design.md
+index 5677b6b4a..4f274bc54 100644
+--- a/openspec/changes/delivery-backlog-p2a/design.md
++++ b/openspec/changes/delivery-backlog-p2a/design.md
+@@ -26,7 +26,7 @@ hub_queued 从现有 session_delivery 按 key/session/不可变 target_agent_id
+ 
+ ## DBL-003 发送与显示
+ 
+-新 helper 用现有 nonce/current-WS 的 outbound_capabilities 协商 receiver_backlog_v1。Hub 受理回执只向主动协商者附同一合并对象；旧发送方不新增查询成本。持久本地 outbox 立即受理时只能返回未知快照，绝不为等远端而阻塞本地受理。实际 Hub 回执/原有 --status 只读查询可取当前对象；仅对 dw-dlv_ 的 session_delivery 附加读取，dw-ext_ 的外部MCP队列保留原路径（P2f另单），不新增远端查询或状态提示；失去权限或连接时保留原业务 outcome，观测回到未知，不重发正文。
++新 helper 用现有 nonce/current-WS 的 outbound_capabilities 协商 receiver_backlog_v1。Hub 受理回执只向主动协商者附同一合并对象；旧发送方不新增查询成本。持久本地 outbox 立即受理时只能返回未知快照，绝不为等远端而阻塞本地受理。附加查询的等待硬限50ms，旧限速静默丢查询时也不拖慢查单或触发租约重投；实际 Hub 回执/原有 --status 只读查询可取当前对象；仅对 dw-dlv_ 的 session_delivery 附加读取，dw-ext_ 的外部MCP队列保留原路径（P2f另单），不新增远端查询或状态提示；失去权限或连接时保留原业务 outcome，观测回到未知，不重发正文。
+ 
+ send.py 保持 stdout JSON 与 outcome→rc（accepted=0、unknown=2、definitive_failure=1），stderr 追加可读说明。Console 在当前会话页签上方显示同一七字段对象；subject/请求序号/当前页签同时校验。服务器另给剩余有效毫秒数，浏览器从请求发起的 performance.now 起保守计时，15秒上界；不靠浏览器墙钟，不缓存到 local/sessionStorage，不重建 iframe 或动草稿，不发业务POST。
+ 
+diff --git a/tools/sessionhelper/sessionhelper/outbound_recovery.py b/tools/sessionhelper/sessionhelper/outbound_recovery.py
+index 9736ca0a2..4784e8f89 100644
+--- a/tools/sessionhelper/sessionhelper/outbound_recovery.py
++++ b/tools/sessionhelper/sessionhelper/outbound_recovery.py
+@@ -106,7 +106,7 @@ class OutboundRecovery:
+                 return result
+             from .outbound_receipt import checked_receiver_backlog, unknown_receiver_backlog
+             result['receiver_backlog']=unknown_receiver_backlog()
+-            remote = await self.broker.query_status(self.broker.connection,result.get('delivery_id'),timeout=1)
++            remote = await self.broker.query_status(self.broker.connection,result.get('delivery_id'),timeout=.05)
+             if remote.get('ok'):
+                 snapshot = checked_receiver_backlog(remote.get('receiver_backlog'))
+                 if snapshot is not None:
+diff --git a/tools/sessionhelper/tests/test_delivery_status.py b/tools/sessionhelper/tests/test_delivery_status.py
+index 445647056..216edced9 100644
+--- a/tools/sessionhelper/tests/test_delivery_status.py
++++ b/tools/sessionhelper/tests/test_delivery_status.py
+@@ -117,6 +117,28 @@ class DeliveryStatusTest(unittest.IsolatedAsyncioTestCase):
+         self.assertEqual(result['outcome'],'accepted','DBL_OUTCOME_UNCHANGED')
+         self.assertEqual(result['receiver_backlog'],expected,'DBL_RECEIPT_ADDITIVE')
+ 
++    async def test_optional_backlog_cannot_delay_durable_status_for_one_second(self):
++        import tempfile,time
++        from pathlib import Path
++        from sessionhelper.outbound_recovery import OutboundRecovery
++        self.broker.receiver_backlog_v1=True
++        self.broker.recovery={'sender_id':'sender','targets':[]}
++        with tempfile.TemporaryDirectory(prefix='p2a-budget-') as root:
++            recovery=OutboundRecovery(str(Path(root)/'out.db'),self.broker,lambda:'seat#fixture')
++            recovery.queue.update_peer('sender',[{'agent_id':'target','full_name':'target.owner','aliases':['target']}])
++            recovery.queue.submit('caller','target','synthetic',{})
++            recovery.queue.claim('writer','sender')
++            recovery.queue.finish('caller','writer',phase='hub_durable_queued',delivery_id=DID)
++            # Real broker/future waits for a WS response that never arrives,
++            # as with the Hub's existing drop-on-rate-limit policy.
++            began=time.monotonic()
++            result=await recovery.handler().status('caller')
++            self.assertLess(time.monotonic()-began,.3,'DBL_OBSERVATION_MUST_NOT_BLOCK_STATUS')
++            self.assertEqual(result['outcome'],'accepted')
++            self.assertTrue(result['receiver_backlog']['stale'])
++            self.assertEqual(len(self.frames),1)
++            self.assertEqual(self.frames[0]['body'],'','DBL_STATUS_NO_BUSINESS_REPLAY')
++
+     async def test_legacy_send_marks_unknown_once(self):
+         self.broker.prepare(self.ws)
+         helper=SessionHelper.__new__(SessionHelper);helper.outbound_receipts=self.broker;helper.book=SimpleNamespace(key_id='fixture',self_addr='seat#fixture')

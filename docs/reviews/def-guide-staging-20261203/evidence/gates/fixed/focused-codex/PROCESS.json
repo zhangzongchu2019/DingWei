@@ -1,0 +1,13 @@
+{
+  "pid": 2887007,
+  "pgid": 2887007,
+  "command": [
+    "python3",
+    "scripts/test-helper-suite.py",
+    "--driver",
+    "codex",
+    "--pattern",
+    "test_guide_staging.py"
+  ],
+  "source": "b8f440c39ef91dd6362839ec9bcbf96afa8fca80"
+}

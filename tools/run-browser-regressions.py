@@ -24,6 +24,8 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 SUITES = (
+    ("console_receiver_backlog_chromium", "node", ROOT / "view-service/console-receiver-backlog-regression.js"),
+    ("console_receiver_backlog_webkit", "node", ROOT / "view-service/console-receiver-backlog-regression.js"),
     ("feishu_contacts", "node", ROOT / "view-service/feishu-contact-regression.js"),
     ("renderer_inject_safety_chromium", "node", ROOT / "view-service/renderer-inject-safety-regression.js"),
     ("renderer_inject_safety_webkit", "node", ROOT / "view-service/renderer-inject-safety-regression.js"),
@@ -126,6 +128,7 @@ SUITES = (
     ("repo_tree_admin_webkit", "node", ROOT / "view-service/repo-tree-admin-regression.js"),
 )
 SUITE_ARGS = {
+    "console_receiver_backlog_webkit": ("--webkit",),
     "console_temp_group_menu_webkit": ("--webkit",),
     "renderer_inject_safety_webkit": ("--webkit",),
     "history_capacity_webkit": ("--webkit",),
@@ -153,6 +156,7 @@ SUITE_ARGS = {
 # its fixtures/mock contract. Runner-generated MOCK_BASE/CERT/KEY values are not
 # overrides, but a caller-supplied value is still reported rather than hidden.
 OVERRIDE_ENV_NAMES = (
+    "P2A_CONSOLE_SOURCE_ROOT",  # r71: source override used by receiver backlog suites
     "PW_WEBKIT_EXECUTABLE",  # optional reviewed local WebKit wrapper; logged in receipt
 
     # history_provenance invokes the actual Go Hub with explicit offline caches.

@@ -1,0 +1,3 @@
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         3.7T  3.0T  564G  85% /
+/dev/nvme0n1    3.7T  3.0T  564G  85% /home/is3

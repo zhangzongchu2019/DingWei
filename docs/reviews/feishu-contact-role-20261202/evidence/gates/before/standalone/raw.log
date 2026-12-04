@@ -1,0 +1,9 @@
+AssertionError [ERR_ASSERTION]: FCR_CONTACT_COPY
+    at /tmp/wt-coder56-feishu-contact-role-20261202/view-service/feishu-contact-regression.js:9:682 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

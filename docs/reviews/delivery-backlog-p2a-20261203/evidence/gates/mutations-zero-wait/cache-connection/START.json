@@ -1,0 +1,27 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestReceiverBacklogReadyCacheRechecksConnection",
+    "-count=1",
+    "-v"
+  ],
+  "phase": "mutations-zero-wait",
+  "label": "cache-connection",
+  "uid": 1001,
+  "start": "2026-12-03T08:22:08.440642+00:00",
+  "source": "d3dabd6674c3de90391e1a13c0dc6e58af2c9424",
+  "dirty": true,
+  "input_diff_sha256": "23745e5ff0037c9bf80a16d5d29d2d46722f151683ccde03a3ccc44714c6f782",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.8w61hcw0",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    5.53955078125,
+    4.0146484375,
+    3.5517578125
+  ],
+  "status_before": " M internal/m8/receiver_backlog.go\n"
+}

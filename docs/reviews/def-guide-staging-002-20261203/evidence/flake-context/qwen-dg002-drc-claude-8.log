@@ -1,0 +1,35 @@
+E
+======================================================================
+ERROR: test_monitor_update_only_reports_pending_without_native_or_cache_install (tests.test_default_rules_client.DefaultRulesClientTests.test_monitor_update_only_reports_pending_without_native_or_cache_install)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/is3/dw-defguide002/tools/sessionhelper/tests/test_default_rules_client.py", line 190, in test_monitor_update_only_reports_pending_without_native_or_cache_install
+    self.connect();await asyncio.to_thread(self.client.acquire_sync);self.client.configured()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/is3/dw-defguide002/tools/sessionhelper/sessionhelper/default_rules_client.py", line 181, in acquire_sync
+    self.block(reason);raise RulesError(reason) from None
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sessionhelper.default_rules.RulesError: no_cache
+
+----------------------------------------------------------------------
+Ran 1 test in 0.209s
+
+FAILED (errors=1)

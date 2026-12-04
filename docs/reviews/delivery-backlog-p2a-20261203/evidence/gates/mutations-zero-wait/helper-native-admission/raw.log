@@ -1,0 +1,25 @@
+test_counts_are_exact_seat_unadmitted_and_read_only (test_delivery_status.ReceiverBacklogTest.test_counts_are_exact_seat_unadmitted_and_read_only) ... FAIL
+
+======================================================================
+FAIL: test_counts_are_exact_seat_unadmitted_and_read_only (test_delivery_status.ReceiverBacklogTest.test_counts_are_exact_seat_unadmitted_and_read_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder56-delivery-backlog-p2a-cuts-20261203/tools/sessionhelper/tests/test_delivery_status.py", line 201, in test_counts_are_exact_seat_unadmitted_and_read_only
+    self.assertEqual(inbox.backlog_counts(now=1000),(3,900),'DBL_LOCAL_SCOPE_AND_ADMISSION')
+AssertionError: Tuples differ: (4, 900) != (3, 900)
+
+First differing element 0:
+4
+3
+
+- (4, 900)
+?  ^
+
++ (3, 900)
+?  ^
+ : DBL_LOCAL_SCOPE_AND_ADMISSION
+
+----------------------------------------------------------------------
+Ran 1 test in 0.191s
+
+FAILED (failures=1)

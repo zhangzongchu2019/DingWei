@@ -112,6 +112,7 @@ func registerConsoleRoutes(mux httpapi.Mux, prefixHub *m8.Hub, newplat bool) {
 	mux.HandleFunc("POST /api/console/files/{fileID}/archive", prefixHub.RequireConsolePrincipal(prefixHub.HandleConsoleFileArchive))
 	mux.HandleFunc("POST /view/{sessionName}/unlock-cookie", prefixHub.RequireConsoleAgent("interact", prefixHub.HandleTerminalViewCookie))
 	mux.HandleFunc("GET /view/{sessionName}/history", prefixHub.RequireConsoleAgent("view", prefixHub.HandleSessionHistory))
+	mux.HandleFunc("GET /api/console/agents/{sessionName}/delivery-backlog", prefixHub.RequireConsoleAgentWithSession("view", prefixHub.HandleConsoleReceiverBacklog))
 	mux.HandleFunc("GET /api/console/agents/{sessionName}/admitted-reconciliation", prefixHub.RequireConsoleAgent("view", prefixHub.HandleSessionDeliveryReconciliation))
 	mux.HandleFunc("GET /api/console/agents/{sessionName}/unconfirmed-deliveries", prefixHub.RequireConsoleAgentWithSession("view", prefixHub.HandleUnknownDeliveryList))
 	mux.HandleFunc("POST /api/console/agents/{sessionName}/unconfirmed-deliveries/preview", prefixHub.RequireConsoleAgentWithSession("interact", prefixHub.HandleUnknownDeliveryPreview))

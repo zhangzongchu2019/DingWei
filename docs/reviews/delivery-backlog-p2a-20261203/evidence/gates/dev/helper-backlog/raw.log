@@ -1,0 +1,21 @@
+test_cancellation_and_reconnect_never_resend (test_delivery_status.DeliveryStatusTest.test_cancellation_and_reconnect_never_resend) ... ok
+test_legacy_send_marks_unknown_once (test_delivery_status.DeliveryStatusTest.test_legacy_send_marks_unknown_once) ... [ipc_send] to=peer#fixture bytes=9
+ok
+test_query_correlated_and_immediate_callback_safe (test_delivery_status.DeliveryStatusTest.test_query_correlated_and_immediate_callback_safe) ... ok
+test_real_ipc_shim_roundtrip_and_restricted_modes (test_delivery_status.DeliveryStatusTest.test_real_ipc_shim_roundtrip_and_restricted_modes) ... [ipc_listener] listening on /tmp/crl.03tv85fy/lag-ipc-jvr34alu/ipc.sock
+[ipc_listener] listening on /tmp/crl.03tv85fy/lag-ipc-jvr34alu/ipc.sock
+[ipc_listener] listening on /tmp/crl.03tv85fy/lag-ipc-jvr34alu/ipc.sock
+ok
+test_real_send_handler_returns_phase_after_durable_receipt (test_delivery_status.DeliveryStatusTest.test_real_send_handler_returns_phase_after_durable_receipt) ... ok
+test_status_connection_close_is_unknown_and_not_resent (test_delivery_status.DeliveryStatusTest.test_status_connection_close_is_unknown_and_not_resent) ... ok
+test_wrong_nonce_connection_sender_or_delivery_cannot_resolve (test_delivery_status.DeliveryStatusTest.test_wrong_nonce_connection_sender_or_delivery_cannot_resolve) ... ok
+test_negotiated_heartbeat_carries_same_cached_snapshot (test_delivery_status.ReceiverBacklogHeartbeatTest.test_negotiated_heartbeat_carries_same_cached_snapshot) ... ok
+test_old_hub_has_no_unknown_control_or_snapshot (test_delivery_status.ReceiverBacklogHeartbeatTest.test_old_hub_has_no_unknown_control_or_snapshot) ... ok
+test_busy_long_turn_failures_and_ack_never_do_io (test_delivery_status.ReceiverBacklogTest.test_busy_long_turn_failures_and_ack_never_do_io) ... ok
+test_counts_are_exact_seat_unadmitted_and_read_only (test_delivery_status.ReceiverBacklogTest.test_counts_are_exact_seat_unadmitted_and_read_only) ... ok
+test_strict_readonly_query_no_extra_priority_or_cross_agent_selector (test_delivery_status.StatusToolTest.test_strict_readonly_query_no_extra_priority_or_cross_agent_selector) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.218s
+
+OK

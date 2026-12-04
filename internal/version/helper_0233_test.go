@@ -12,12 +12,12 @@ import (
 )
 
 // 本次携带 helper 发布，root/Go/helper 恢复同号；历史 Hub-only 锚单独审计。
-const bundledHelperVersion = "0.2.3.55"
+const bundledHelperVersion = "0.2.3.56"
 
 // A coherent rollback of all three version lines must not silently turn the
 // approved release back into the prior release.
 func TestR60ReleasePins(t *testing.T) {
-	const release = "0.2.3.55"
+	const release = "0.2.3.56"
 	root, err := os.ReadFile("../../VERSION")
 	if err != nil {
 		t.Fatal(err)
@@ -143,6 +143,9 @@ func TestExternalHelperPathsAndLockRemainBounded(t *testing.T) {
 		"tests/test_target_resolver.py",
 		// R70 reviewed SOURCE 201afc5d, independent PASS 033fece5; exact paths only.
 		"tests/test_claude_reader_frames.py",
+		// R71 ruling A: test-only GUIDE-001 PASS 33d13765, GUIDE-002 PASS da6fc568; merged dbe172e2.
+		// Exact reviewed test path; no product helper change, assertion or lock-digest relaxation.
+		"tests/test_guide_staging.py",
 		// R70.1 DEF-R691B-001 independent PASS: review/togpt60/def-r691b-001-20261201 a7b4323e.
 		"tests/test_delivery_status.py",
 	} {
