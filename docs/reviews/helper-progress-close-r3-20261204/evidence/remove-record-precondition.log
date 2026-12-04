@@ -1,0 +1,33 @@
+node:assert:602
+    throw err;
+    ^
+
+AssertionError [ERR_ASSERTION]: HPC_PROJECTION_NULL_MUST_FAIL_AT_RECORD_PRECONDITION
+    at namedFailure (/data/ai-dev-data/c56-p2bc-r3-scratch/knives/remove-record-precondition/inbox-lag-probe-assertions.test.js:5:10)
+    at Object.<anonymous> (/data/ai-dev-data/c56-p2bc-r3-scratch/knives/remove-record-precondition/inbox-lag-probe-assertions.test.js:11:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: TypeError: Cannot read properties of null (reading 'deadline')
+      at projectionDeadline (/data/ai-dev-data/c56-p2bc-r3-scratch/knives/remove-record-precondition/inbox-lag-probe-assertions.js:5:33)
+      at /data/ai-dev-data/c56-p2bc-r3-scratch/knives/remove-record-precondition/inbox-lag-probe-assertions.test.js:5:23
+      at getActual (node:assert:609:5)
+      at Function.throws (node:assert:757:24)
+      at namedFailure (/data/ai-dev-data/c56-p2bc-r3-scratch/knives/remove-record-precondition/inbox-lag-probe-assertions.test.js:5:10)
+      at Object.<anonymous> (/data/ai-dev-data/c56-p2bc-r3-scratch/knives/remove-record-precondition/inbox-lag-probe-assertions.test.js:11:3)
+      at Module._compile (node:internal/modules/cjs/loader:1781:14)
+      at Object..js (node:internal/modules/cjs/loader:1913:10)
+      at Module.load (node:internal/modules/cjs/loader:1505:32)
+      at Function._load (node:internal/modules/cjs/loader:1309:12),
+  expected: [Function (anonymous)],
+  operator: 'throws',
+  diff: 'simple'
+}
+
+Node.js v22.23.1

@@ -1,0 +1,56 @@
+{
+  "frozen_review_commit": "ef9aa8a3ffbf2b29277667b9bc4380b27de40259",
+  "review_froze_candidate": "6c41552d72effad7c106b74ea5dcd30d70f087d2",
+  "evidence_is_later_not_retroactive": true,
+  "references": [
+    {
+      "commit": "5ae74bd02fc56397e157b54858503328af76eda8",
+      "file": "docs/reviews/helper-progress-close-r2-followup-20261204/evidence/apt-isolated-options.json",
+      "git_blob": "7b72eaef327a9a7cee83e4b0decf80b147f69fd8",
+      "sha256": "4ced69de9422db78e1bd89e22006a89a86b808ada14f12309b65be231b568b35",
+      "bytes": 366,
+      "last_file_change_commit_at_anchor": "6c41552d72effad7c106b74ea5dcd30d70f087d2"
+    },
+    {
+      "commit": "5ae74bd02fc56397e157b54858503328af76eda8",
+      "file": "docs/reviews/helper-progress-close-r2-followup-20261204/evidence/scratch-cleanup-followup.json",
+      "git_blob": "0fc3a62e6ec22c2ad8301a0c15315547ead3ae9b",
+      "sha256": "19fa54d53ad7ff89e0a9ef9d8a4b1a37141e45c263fe012657f5f8c5cb5e93f1",
+      "bytes": 1087,
+      "last_file_change_commit_at_anchor": "5ae74bd02fc56397e157b54858503328af76eda8"
+    },
+    {
+      "commit": "cd9a96bae4be15b907567bc77c420151509a5774",
+      "file": "docs/reviews/helper-progress-close-r2-followup-20261204/evidence/system-dependencies/source-cleanup-audit.json",
+      "git_blob": "d151cb7443366ef9a470a4bce923254b6f200c9d",
+      "sha256": "0781d9bdbe4c4b0b94943c72e8ce96cefea87ef8a6f41cb7435b1a5ab6f2780a",
+      "bytes": 4915,
+      "last_file_change_commit_at_anchor": "b2962f2dc5bdcd5727afe27a82905f430acfbcbc"
+    },
+    {
+      "commit": "cd9a96bae4be15b907567bc77c420151509a5774",
+      "file": "docs/reviews/helper-progress-close-r2-followup-20261204/evidence/system-dependencies/audit-scratch-cleanup.json",
+      "git_blob": "da5dada41e787fa3848a58a8601e3d8679eda15d",
+      "sha256": "a07cb083bd049b158dbd2df75ca55c0d1d187f98cf2678740da1f00a42d3086d",
+      "bytes": 1206,
+      "last_file_change_commit_at_anchor": "cd9a96bae4be15b907567bc77c420151509a5774"
+    },
+    {
+      "commit": "807c3e795f8a960a653f5f6a90ebcade78e8ae62",
+      "file": "docs/reviews/helper-progress-close-r2-followup-20261204/evidence/system-dependencies/source-cleanup-audit.json",
+      "git_blob": "d151cb7443366ef9a470a4bce923254b6f200c9d",
+      "sha256": "0781d9bdbe4c4b0b94943c72e8ce96cefea87ef8a6f41cb7435b1a5ab6f2780a",
+      "bytes": 4915,
+      "last_file_change_commit_at_anchor": "b2962f2dc5bdcd5727afe27a82905f430acfbcbc"
+    },
+    {
+      "commit": "807c3e795f8a960a653f5f6a90ebcade78e8ae62",
+      "file": "docs/reviews/helper-progress-close-r2-followup-20261204/evidence/system-dependencies/peer-visibility-comparison.json",
+      "git_blob": "08dd65329b62d4e3abafd07348e4268881a87026",
+      "sha256": "725329d3a58e2190cc4f6b214132c4d83b7970441b185df2084e20db10f28d3d",
+      "bytes": 1403,
+      "last_file_change_commit_at_anchor": "807c3e795f8a960a653f5f6a90ebcade78e8ae62"
+    }
+  ],
+  "no_apt_or_system_changes_in_R3": true
+}

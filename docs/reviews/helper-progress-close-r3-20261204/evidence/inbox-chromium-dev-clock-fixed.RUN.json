@@ -1,0 +1,10 @@
+{
+  "cmd": [
+    "node",
+    "view-service/inbox-lag-regression.js"
+  ],
+  "rc": 0,
+  "working_tree_test_edits": true,
+  "start": "2026-12-04T17:50:52.733040+00:00",
+  "end": "2026-12-04T17:51:03.464390+00:00"
+}

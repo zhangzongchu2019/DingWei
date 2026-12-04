@@ -1,0 +1,15 @@
+{
+  "SOURCE": "a8b0f376dbe3eb348a614de17910726328bc8671",
+  "cmd": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict",
+    "--no-interactive"
+  ],
+  "rc": 0,
+  "start": "2026-12-04T18:46:24.741741+00:00",
+  "end": "2026-12-04T18:46:25.356795+00:00",
+  "status_after": "",
+  "df_after": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1032311275520 279558381568  79% /\noverlay        1373754650624 1032311296000 279558361088  79% /\n/dev/vda3       474918653952  224409223168 231087992832  50% /data/ai-dev-data\n"
+}

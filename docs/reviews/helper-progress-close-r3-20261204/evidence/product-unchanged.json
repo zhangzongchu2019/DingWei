@@ -1,0 +1,36 @@
+{
+  "SOURCE": "a8b0f376dbe3eb348a614de17910726328bc8671",
+  "product_base": "cb36fa3d89ab70fa9f92674e371dcb1e6da17a72",
+  "objects": [
+    {
+      "path": "internal",
+      "original_product_object": "2582b905ae1ace360c731b2a4993825d1f3e29b7",
+      "SOURCE_object": "2582b905ae1ace360c731b2a4993825d1f3e29b7",
+      "equal": true
+    },
+    {
+      "path": "tools/sessionhelper",
+      "original_product_object": "cf23552a021fcf309ab2fdc49a22b97fe020ec6b",
+      "SOURCE_object": "cf23552a021fcf309ab2fdc49a22b97fe020ec6b",
+      "equal": true
+    },
+    {
+      "path": "view-service/renderer-canary-sse.html",
+      "original_product_object": "6676577bf6b49f788182fe020b1fb5805153b7bf",
+      "SOURCE_object": "6676577bf6b49f788182fe020b1fb5805153b7bf",
+      "equal": true
+    },
+    {
+      "path": "view-service/view_service.py",
+      "original_product_object": "afa333d8722cc48f5e2b24dbf0fc7e8a75b6eb1b",
+      "SOURCE_object": "afa333d8722cc48f5e2b24dbf0fc7e8a75b6eb1b",
+      "equal": true
+    },
+    {
+      "path": "tools/run-browser-regressions.py",
+      "original_product_object": "46a484628dea3314d375301e2d882435be0c28ca",
+      "SOURCE_object": "46a484628dea3314d375301e2d882435be0c28ca",
+      "equal": true
+    }
+  ]
+}

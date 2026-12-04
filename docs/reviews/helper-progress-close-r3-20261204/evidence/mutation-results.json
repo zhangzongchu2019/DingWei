@@ -1,0 +1,80 @@
+[
+  {
+    "name": "remove-record-precondition",
+    "SOURCE": "a8b0f376dbe3eb348a614de17910726328bc8671",
+    "cmd": [
+      "node",
+      "/data/ai-dev-data/c56-p2bc-r3-scratch/knives/remove-record-precondition/inbox-lag-probe-assertions.test.js"
+    ],
+    "rc": 1,
+    "removed_exact_line": "  assert(record !== null && typeof record === 'object', 'HPC_PROJECTION_RECORD_REQUIRED');\n",
+    "oracle": "HPC_PROJECTION_NULL_MUST_FAIL_AT_RECORD_PRECONDITION",
+    "business_red": true,
+    "start": "2026-12-04T17:53:55.805888+00:00",
+    "end": "2026-12-04T17:53:55.831784+00:00"
+  },
+  {
+    "name": "remove-deadline-precondition",
+    "SOURCE": "a8b0f376dbe3eb348a614de17910726328bc8671",
+    "cmd": [
+      "node",
+      "/data/ai-dev-data/c56-p2bc-r3-scratch/knives/remove-deadline-precondition/inbox-lag-probe-assertions.test.js"
+    ],
+    "rc": 1,
+    "removed_exact_line": "  assert(Number.isFinite(record.deadline), 'HPC_PROJECTION_DEADLINE_REQUIRED');\n",
+    "oracle": "HPC_PROJECTION_INVALID_DEADLINE_MUST_FAIL_AT_DEADLINE_PRECONDITION",
+    "business_red": true,
+    "start": "2026-12-04T17:53:55.832156+00:00",
+    "end": "2026-12-04T17:53:55.856287+00:00"
+  },
+  {
+    "name": "remove-unexpired-precondition",
+    "SOURCE": "a8b0f376dbe3eb348a614de17910726328bc8671",
+    "cmd": [
+      "node",
+      "/data/ai-dev-data/c56-p2bc-r3-scratch/knives/remove-unexpired-precondition/inbox-lag-probe-assertions.test.js"
+    ],
+    "rc": 1,
+    "removed_exact_line": "  assert(Number.isFinite(now) && now < record.deadline, 'HPC_PROJECTION_SAMPLE_MUST_BE_UNEXPIRED');\n",
+    "oracle": "HPC_PROJECTION_EXPIRED_SAMPLE_MUST_FAIL_AT_FRESHNESS_PRECONDITION",
+    "business_red": true,
+    "start": "2026-12-04T17:53:55.856647+00:00",
+    "end": "2026-12-04T17:53:55.880413+00:00"
+  },
+  {
+    "name": "null-browser-fault-chromium",
+    "SOURCE": "a8b0f376dbe3eb348a614de17910726328bc8671",
+    "cmd": [
+      "node",
+      "/data/ai-dev-data/c56-p2bc-r3-scratch/faults/null-browser-fault-chromium/inbox-lag-regression.js"
+    ],
+    "rc": 1,
+    "named_null_failure_without_typeerror": true,
+    "fault": "legal renderer unknown/null before snapshot, test copy only",
+    "start": "2026-12-04T17:53:55.881126+00:00",
+    "end": "2026-12-04T17:53:58.800122+00:00"
+  },
+  {
+    "name": "null-browser-fault-webkit",
+    "SOURCE": "a8b0f376dbe3eb348a614de17910726328bc8671",
+    "cmd": [
+      "node",
+      "/data/ai-dev-data/c56-p2bc-r3-scratch/faults/null-browser-fault-webkit/inbox-lag-regression.js",
+      "--webkit"
+    ],
+    "rc": 1,
+    "named_null_failure_without_typeerror": true,
+    "fault": "legal renderer unknown/null before snapshot, test copy only",
+    "start": "2026-12-04T17:53:58.800843+00:00",
+    "end": "2026-12-04T17:54:01.870426+00:00"
+  },
+  {
+    "name": "probe-restored",
+    "SOURCE": "a8b0f376dbe3eb348a614de17910726328bc8671",
+    "cmd": [
+      "node",
+      "view-service/inbox-lag-probe-assertions.test.js"
+    ],
+    "rc": 0
+  }
+]

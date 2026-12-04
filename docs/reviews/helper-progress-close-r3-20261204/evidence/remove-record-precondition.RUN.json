@@ -1,0 +1,14 @@
+{
+  "name": "remove-record-precondition",
+  "SOURCE": "a8b0f376dbe3eb348a614de17910726328bc8671",
+  "cmd": [
+    "node",
+    "/data/ai-dev-data/c56-p2bc-r3-scratch/knives/remove-record-precondition/inbox-lag-probe-assertions.test.js"
+  ],
+  "rc": 1,
+  "removed_exact_line": "  assert(record !== null && typeof record === 'object', 'HPC_PROJECTION_RECORD_REQUIRED');\n",
+  "oracle": "HPC_PROJECTION_NULL_MUST_FAIL_AT_RECORD_PRECONDITION",
+  "business_red": true,
+  "start": "2026-12-04T17:53:55.805888+00:00",
+  "end": "2026-12-04T17:53:55.831784+00:00"
+}

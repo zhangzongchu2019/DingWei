@@ -1,0 +1,12 @@
+[REVIEW_ENGINE] requested=webkit actual=webkit browser=26.6
+HPC_INITIAL {"engine":"webkit","errors":[],"text":"注入状态未知"}
+AssertionError [ERR_ASSERTION]: HPC_PROJECTION_RECORD_REQUIRED
+    at projectionDeadline (/data/ai-dev-data/c56-p2bc-r3-scratch/faults/null-browser-fault-webkit/inbox-lag-probe-assertions.js:5:3)
+    at /data/ai-dev-data/c56-p2bc-r3-scratch/faults/null-browser-fault-webkit/inbox-lag-regression.js:49:16 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

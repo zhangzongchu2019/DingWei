@@ -1,0 +1,12 @@
+{
+  "name": "inbox-chromium-dev",
+  "cmd": [
+    "node",
+    "view-service/inbox-lag-regression.js"
+  ],
+  "rc": 1,
+  "parent": "807c3e795f8a960a653f5f6a90ebcade78e8ae62",
+  "working_tree_test_edits": true,
+  "start": "2026-12-04T17:48:59.445829+00:00",
+  "end": "2026-12-04T17:48:59.479210+00:00"
+}

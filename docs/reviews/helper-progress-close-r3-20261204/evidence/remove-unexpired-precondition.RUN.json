@@ -1,0 +1,14 @@
+{
+  "name": "remove-unexpired-precondition",
+  "SOURCE": "a8b0f376dbe3eb348a614de17910726328bc8671",
+  "cmd": [
+    "node",
+    "/data/ai-dev-data/c56-p2bc-r3-scratch/knives/remove-unexpired-precondition/inbox-lag-probe-assertions.test.js"
+  ],
+  "rc": 1,
+  "removed_exact_line": "  assert(Number.isFinite(now) && now < record.deadline, 'HPC_PROJECTION_SAMPLE_MUST_BE_UNEXPIRED');\n",
+  "oracle": "HPC_PROJECTION_EXPIRED_SAMPLE_MUST_FAIL_AT_FRESHNESS_PRECONDITION",
+  "business_red": true,
+  "start": "2026-12-04T17:53:55.856647+00:00",
+  "end": "2026-12-04T17:53:55.880413+00:00"
+}

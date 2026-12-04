@@ -14,3 +14,7 @@
 2026-12-03 coder56solzzc：SOURCE 51ef4c525a9d8711bd957e126e80a0a4eab23271；同源完整canonical rc0（双profile各1504、27 Python＋2 shell），三包PG strict rc0、相关双引擎receipt全绿，strict90/0，HPC9＋P2bc14刀均业务红。原真失败与中止完整保留；孤立审计dedf经组长d90授权只加三路径，待独立复核后集成席补PASS坐标。本单候选不自验收、不归档，不动main/部署/版本。
 
 2026-12-04 coder56solzzc（thread01a23f5b）：SOURCE 5c1c9cc6b69fc14fa307ec290664842548d93898，仅cherry-pick14f登记；完成：恢复后首轮build1，18次诊断全0，单独完整build复核0，完整browser96/96执行、aggregate2（Safari UX双引擎及PWA布局三项非零），原00:36证据保留。阻塞：完整browser仍红，不能报PASS；PWA已知r71锚修复不在本分支，Safari根因未定，不越权并其它产品。下一步：组长/k31增量复核；结论推送核远端后仅删本件scratch并补前后读数，不部署。
+
+- [x] T-06 P2BC-R3仅修projection探针前提，保留原期限业务断言；三前提刀具名红、C/W合法null反例具名断言无TypeError，完整build0/无筛选96套aggregate0/strict0，F6固定提交和完成证据入REPORT。待k31独立复核，不自报PASS。
+
+2026-12-04 coder56solzzc；SOURCE a8b0f376dbe3eb348a614de17910726328bc8671：完成四测试文件修复与原文门、F6只读Git坐标核验；阻塞：无执行阻塞，待独立复核。 下一步：push/ls-remote后只清本件scratch并追加清理读数；不并main/不部署/不写产品，不继续L03。

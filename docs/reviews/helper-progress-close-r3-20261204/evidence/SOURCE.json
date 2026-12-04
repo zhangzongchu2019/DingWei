@@ -1,0 +1,15 @@
+{
+  "SOURCE": "a8b0f376dbe3eb348a614de17910726328bc8671",
+  "tree": "a66cae21766083fa811ed409a84d080490a5fc88",
+  "parent": "807c3e795f8a960a653f5f6a90ebcade78e8ae62",
+  "changed_files": [
+    "view-service/inbox-lag-probe-assertions.js",
+    "view-service/inbox-lag-probe-assertions.test.js",
+    "view-service/inbox-lag-regression.js",
+    "view-service/test_inbox_lag_resource.py"
+  ],
+  "test_only": true,
+  "original_deadline_assertion_unchanged": true,
+  "browser_suite_count": 96,
+  "product_base": "cb36fa3d89ab70fa9f92674e371dcb1e6da17a72"
+}
