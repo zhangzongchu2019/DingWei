@@ -1,0 +1,17 @@
+[
+  {
+    "path": "/tmp/coder-view-idle-h2-tls/webkit266-tls-run.sh",
+    "sha256": "010abea49788b0bcf15027f61a0c8d0d6566b6492ac9bd2333c593ed95fa1920",
+    "content": "#!/bin/sh\nexport GIO_EXTRA_MODULES=/tmp/coder-view-idle-h2-tls/gio\nexport GIO_USE_TLS=gnutls\nexport GIO_MODULE_DIR=/tmp/coder-view-idle-h2-tls/gio\nexport G_MESSAGES_DEBUG=all\nexec /tmp/coder-mobile2-followup-20261122/webkit266-run.sh \"$@\"\n"
+  },
+  {
+    "path": "/tmp/coder-mobile2-followup-20261122/webkit266-run.sh",
+    "sha256": "010d4f4c3dc650ffb39aceb784e3cb494366b88960eaf2cf80a7e26b5de8dfbd",
+    "content": "#!/bin/sh\nbundle=/home/dev/.cache/ms-playwright/webkit-2359/minibrowser-wpe\nexport WEBKIT_FORCE_COMPLEX_TEXT=1\nexport WEBKIT_EXEC_PATH=\"$bundle/bin\"\nexport WEBKIT_INJECTED_BUNDLE_PATH=\"$bundle/lib\"\nexport WEBKIT_INSPECTOR_RESOURCES_PATH=\"$bundle/share\"\nexport LD_LIBRARY_PATH=\"$bundle/lib:$bundle/sys/lib:/tmp/coder56-webkit-libs/root/usr/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH:-}\"\nexport __EGL_VENDOR_LIBRARY_FILENAMES=/tmp/coder56-webkit-libs/root/usr/share/glvnd/egl_vendor.d/50_mesa.json\nexport LIBGL_DRIVERS_PATH=/tmp/coder56-webkit-libs/root/usr/lib/x86_64-linux-gnu/dri\nexport LIBGL_ALWAYS_SOFTWARE=1\nexec \"$bundle/bin/MiniBrowser\" \"$@\"\n"
+  },
+  {
+    "path": "/tmp/coder-view-idle-h2-tls/node_modules/playwright/index.js",
+    "sha256": "3cec2a4de3bac2505d4714ec825f31a100c9042928098530c81a7dd51265f011",
+    "content": "const c=require('/tmp/coder-a3-playwright/node_modules/playwright');\nconst w=require('/tmp/coder-mobile2-pw163/node_modules/playwright');\nfunction wrap(engine,actual){return new Proxy(engine,{get(t,k){if(k==='launch'||k==='launchPersistentContext')return async(...args)=>{const i=k==='launch'?0:1;const o={...(args[i]||{})};o.executablePath=o.executablePath||process.env.PW_WEBKIT_EXECUTABLE||'/tmp/coder-view-idle-h2-tls/webkit266-tls-run.sh';delete o.channel;o.args=[];args[i]=o;const b=await t[k](...args);console.error('[REVIEW_ENGINE] requested='+engine.name()+' actual='+actual+' browser='+ (k==='launch'?b.version():'persistent'));return b;};return Reflect.get(t,k)}})}\nconst wk=wrap(w.webkit,'webkit');\nmodule.exports={...c,webkit:wk,chromium:c.chromium};\n"
+  }
+]

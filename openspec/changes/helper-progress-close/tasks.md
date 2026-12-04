@@ -5,8 +5,12 @@
 - [x] T-03 同源只读计数、旧库零重放、同ID完成投影及新旧端兼容，保护新鲜度。证据 `51ef4c525a9d8711bd957e126e80a0a4eab23271:internal/m8/inbox_progress_close_test.go`、`51ef4c525a9d8711bd957e126e80a0a4eab23271:view-service/inbox-lag-regression.js`。
 - [x] T-04 各保护撤修业务红、双profile/PG/相关双引擎/strict门，以新SOURCE追加交件。证据 `68280b6fa75e18a1aeeca6eec0def9d41087c27c:docs/reviews/helper-progress-close-20261203/COUNTS.json`、`68280b6fa75e18a1aeeca6eec0def9d41087c27c:docs/reviews/helper-progress-close-20261203/SKIPS.md`。
 
+- [x] T-05 P2BC-R2仅追加runner环境登记，完成新SOURCE完整build及无筛选96套浏览器执行，按真实rc保留原失败与三次单跑。证据 `docs/reviews/helper-progress-close-r2-20261204/REPORT.md`；build最终0、browser2（93/96），并非独立验收通过。
+
 ## 交接记录
 
 2026-12-03 coder56solzzc；基4dfa23ad。完成：主线仍1d，设计及四条先行helper断言已入Git；为每change不超过十条，将HPC四条从P2bc九条中独立。阻塞：无授权阻塞；测试尚未运行，不报绿。下一步：固定此基线运行真实业务红，再实施。
 
 2026-12-03 coder56solzzc：SOURCE 51ef4c525a9d8711bd957e126e80a0a4eab23271；同源完整canonical rc0（双profile各1504、27 Python＋2 shell），三包PG strict rc0、相关双引擎receipt全绿，strict90/0，HPC9＋P2bc14刀均业务红。原真失败与中止完整保留；孤立审计dedf经组长d90授权只加三路径，待独立复核后集成席补PASS坐标。本单候选不自验收、不归档，不动main/部署/版本。
+
+2026-12-04 coder56solzzc（thread01a23f5b）：SOURCE 5c1c9cc6b69fc14fa307ec290664842548d93898，仅cherry-pick14f登记；完成：恢复后首轮build1，18次诊断全0，单独完整build复核0，完整browser96/96执行、aggregate2（Safari UX双引擎及PWA布局三项非零），原00:36证据保留。阻塞：完整browser仍红，不能报PASS；PWA已知r71锚修复不在本分支，Safari根因未定，不越权并其它产品。下一步：组长/k31增量复核；结论推送核远端后仅删本件scratch并补前后读数，不部署。

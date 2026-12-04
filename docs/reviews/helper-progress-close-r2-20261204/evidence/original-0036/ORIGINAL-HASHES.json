@@ -1,0 +1,70 @@
+{
+  "browser-full.df-before.txt": {
+    "sha256": "7dacb68a37ee1cfdb81c7eea3335483dbb0bfc2f9103a957dda96c76c5b57f3d",
+    "size": 89
+  },
+  "canonical.df-before.txt": {
+    "sha256": "94c403af199729ff9010e4bc000e1c1a66f2633fd258c52118a7d50b601c20e9",
+    "size": 89
+  },
+  "COMPLETE": {
+    "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1",
+    "size": 9
+  },
+  "baseline-preflight.log": {
+    "sha256": "37fcad9e314569ab8747e87357eb102dbdd5da96e8b4a58108c087b7c8de6cd7",
+    "size": 3752
+  },
+  "source-diff.patch": {
+    "sha256": "cd892b9af80fbba4a7b13239cee539cbc0e75f1247e2274a447a0ee4447ddf53",
+    "size": 676
+  },
+  "browser-full.receipt": {
+    "sha256": "fedb7c4f614a847a45daffb8a02aabf89172b6f7798be3b1786d2193ef08d93d",
+    "size": 3650
+  },
+  "browser-full.log": {
+    "sha256": "99c52aaad111a5e29679b4e0043bce3268320427a199aee864c2fb9129f45083",
+    "size": 3825
+  },
+  "env-registry-selftest.json": {
+    "sha256": "4964f774c3a784af490ba6b84aa1ce5ab6d8ac27dd495df98510b52547a56606",
+    "size": 344
+  },
+  "env-registry-selftest.df-before.txt": {
+    "sha256": "94c403af199729ff9010e4bc000e1c1a66f2633fd258c52118a7d50b601c20e9",
+    "size": 89
+  },
+  "env-registry-selftest.log": {
+    "sha256": "225126fb84b705f31379f45055ed26bd09fbd47303fd12c014ab6e9727db40c2",
+    "size": 84
+  },
+  "suite-count.txt": {
+    "sha256": "d93844f8f37e55564be3f194656bf33b5d0fb5e589a0fe17eb7c2d4e8593ec9c",
+    "size": 3
+  },
+  "source.json": {
+    "sha256": "c347ed115de97203fbd2ef0230f74e1b2fb32a8127c74430f93f157c3b421400",
+    "size": 389
+  },
+  "baseline-preflight.receipt": {
+    "sha256": "1e93f108a27706da71e8dc9e33d17d3b66ea920a476f50981f5fb86c08ecaa34",
+    "size": 3650
+  },
+  "canonical.json": {
+    "sha256": "bfd4447aa01e02130391bd989defe49bdc28a7703dc0c1b96786d0820af99c7e",
+    "size": 301
+  },
+  "browser-full.json": {
+    "sha256": "2869f2d070967e0324a0ac83ea391dba9f76edb3cf8426a25b213078190c7863",
+    "size": 378
+  },
+  "canonical.log": {
+    "sha256": "d5d40b1a860052df9ee4f629a322f93340583fc2aa57400a7b20c2a649791545",
+    "size": 1112436
+  },
+  "baseline-preflight.json": {
+    "sha256": "6958e9c948ff0e209077aa4120dc9521087b89a9030bf305dbfee4a8079e6bcd",
+    "size": 186
+  }
+}

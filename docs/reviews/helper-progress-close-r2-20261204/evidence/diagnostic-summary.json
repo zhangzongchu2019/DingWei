@@ -1,0 +1,65 @@
+{
+  "deadline": {
+    "iterations": 6,
+    "rcs": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "elapsed_seconds": [
+      0.339901,
+      0.279962,
+      0.277719,
+      0.308683,
+      0.3083,
+      0.299923
+    ]
+  },
+  "sqlite": {
+    "iterations": 6,
+    "rcs": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "elapsed_seconds": [
+      17.815725,
+      17.601964,
+      17.660546,
+      17.313474,
+      17.379517,
+      18.047252
+    ]
+  },
+  "guide": {
+    "iterations": 6,
+    "rcs": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "elapsed_seconds": [
+      0.535052,
+      0.523331,
+      0.543475,
+      0.509176,
+      0.508032,
+      0.498213
+    ]
+  },
+  "full_build_failure_names": [
+    "test_gc_disabled_rlimit128_all_openers_and_long_run (test_sqlite_connection_lifetime.SQLiteLifetimeTests.test_gc_disabled_rlimit128_all_openers_and_long_run)",
+    "test_gc_disabled_rlimit128_all_openers_and_long_run (test_sqlite_connection_lifetime.SQLiteLifetimeTests.test_gc_disabled_rlimit128_all_openers_and_long_run)",
+    "test_claude_stream_json_user_frame_boundary_counts_zero_one_two (test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)"
+  ],
+  "interpretation": "首轮为180s子进程期限与2s等待断言超时；诊断在/data临时目录逐次执行均通过，不能替代整门或据此证明原超时仅由磁盘/负载引起；SQLite原轮未完成后置FD断言。另行完整build复核原脚本/tmp路径。"
+}

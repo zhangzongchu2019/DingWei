@@ -1,0 +1,49 @@
+[
+  {
+    "cmd": [
+      "python3",
+      "--version"
+    ],
+    "rc": 0,
+    "stdout": "Python 3.12.3\n",
+    "stderr": ""
+  },
+  {
+    "cmd": [
+      "go",
+      "version"
+    ],
+    "rc": 0,
+    "stdout": "go version go1.22.2 linux/amd64\n",
+    "stderr": ""
+  },
+  {
+    "cmd": [
+      "node",
+      "--version"
+    ],
+    "rc": 0,
+    "stdout": "v22.23.1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": [
+      "node",
+      "-e",
+      "const p=require(\"playwright/package.json\");console.log(\"Playwright \"+p.version)"
+    ],
+    "rc": 0,
+    "stdout": "Playwright 1.56.1\n",
+    "stderr": ""
+  },
+  {
+    "path": "/tmp/coder-a3-playwright/node_modules/playwright/package.json",
+    "version": "1.56.1",
+    "sha256": "388159d9169e9aa04bd24a92fb102321e7aca1af8c5ce9fc130f354af148587a"
+  },
+  {
+    "path": "/tmp/coder-mobile2-pw163/node_modules/playwright/package.json",
+    "version": "1.63.0",
+    "sha256": "8bc2ddebe8d9b051b9ecb87d62c6c63877e59d08617f32c3215681ca8bb70998"
+  }
+]

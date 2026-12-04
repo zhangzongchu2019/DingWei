@@ -1,0 +1,16 @@
+{
+  "internal/m8/console_pwa.go": {
+    "candidate_same_as_pre_registry": true,
+    "candidate_same_as_r71_fixed": false
+  },
+  "view-service/console-pwa-layout-regression.js": {
+    "candidate_same_as_pre_registry": true,
+    "candidate_same_as_r71_fixed": true
+  },
+  "r71_fix_is_ancestor": false,
+  "finding": "console_pwa_layout 第65行fixed!=static；r71已单列S-R71-PWA-ANCHOR-FIX，未在本P2bc分支；本次不擅自并入。不能把此业务红当O-FLOOD豁免。",
+  "view-service/console-safari-ux-regression.js": {
+    "candidate_same_as_r71_fixed": true
+  },
+  "safari_observation": "两引擎SU1关闭按钮中心x约400超出393px；暂未独立归因，不将其自动并为PWA锚故障或O-FLOOD豁免"
+}

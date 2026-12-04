@@ -1,0 +1,18 @@
+{
+  "source": "5c1c9cc6b69fc14fa307ec290664842548d93898",
+  "cmd": [
+    "python3",
+    "tools/run-browser-regressions.py",
+    "--receipt",
+    "/data/ai-dev-data/local-run-artifacts/coder56solzzc/p2bc-r2-restored-20261204/browser-full-restored.receipt"
+  ],
+  "rc": 2,
+  "start": "2026-12-04T06:23:45.769437+00:00",
+  "end": "2026-12-04T07:08:07.657509+00:00",
+  "status_after": "",
+  "loadavg_end": [
+    1.337890625,
+    1.89306640625,
+    4.1728515625
+  ]
+}
