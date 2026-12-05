@@ -1,0 +1,47 @@
+{
+  "engine": "webkit",
+  "browserVersion": "26.6",
+  "pass": 9,
+  "fail": 0,
+  "skip": 0,
+  "checks": [
+    {
+      "name": "KB_NO_STORE",
+      "pass": true
+    },
+    {
+      "name": "KB_READONLY_METHOD",
+      "pass": true
+    },
+    {
+      "name": "KB_COORDINATES",
+      "pass": true
+    },
+    {
+      "name": "KB_READONLY_DOM",
+      "pass": true
+    },
+    {
+      "name": "KB_XSS_ESCAPE",
+      "pass": true
+    },
+    {
+      "name": "KB_ANCHORS_TEXT",
+      "pass": true
+    },
+    {
+      "name": "KB_UNIFIED_DENY",
+      "pass": true
+    },
+    {
+      "name": "KB_CACHE_EMPTY",
+      "pass": true
+    },
+    {
+      "name": "KB_NO_REMOTE",
+      "pass": true
+    }
+  ],
+  "mutation": "none",
+  "serverExited": true
+}

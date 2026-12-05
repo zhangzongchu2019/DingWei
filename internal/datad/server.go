@@ -33,6 +33,10 @@ type Config struct {
 	Tokens map[string]Identity // token→身份;空=全 401
 	Logger *slog.Logger
 	KB     KBProvider // nil=kb 端点 501
+	// KB-011：受权只读检索面（落点甲）。KBRead nil=读端点 501；
+	// KBScoped=true 时只注册 KB 读面＋healthz，非 KB 面不暴露。
+	KBRead   KBReadProvider
+	KBScoped bool
 }
 
 type Server struct {
@@ -40,6 +44,8 @@ type Server struct {
 	tokMu  sync.RWMutex
 	tokens map[string]Identity // P8:轮换=ReloadTokens 原子换表(双活窗=新旧同在文件)
 	kb     KBProvider
+	kbRead   KBReadProvider
+	kbScoped bool
 	log    *slog.Logger
 	mux    *http.ServeMux
 }
@@ -56,30 +62,37 @@ func New(cfg Config) *Server {
 	if cfg.Logger == nil {
 		cfg.Logger = slog.Default()
 	}
-	s := &Server{st: cfg.Store, tokens: cfg.Tokens, kb: cfg.KB, log: cfg.Logger, mux: http.NewServeMux()}
+	s := &Server{st: cfg.Store, tokens: cfg.Tokens, kb: cfg.KB, kbRead: cfg.KBRead, kbScoped: cfg.KBScoped, log: cfg.Logger, mux: http.NewServeMux()}
 	m := s.mux
-	m.HandleFunc("GET /v1/tasks", s.withAuth(s.handleListTasks))
-	m.HandleFunc("GET /v1/tasks/{id}", s.withAuth(s.handleGetTask))
-	m.HandleFunc("PUT /v1/tasks/{id}", s.withAuth(s.handlePutTask))
-	m.HandleFunc("POST /v1/tasks/{id}/progress", s.withAuth(s.handleProgress))
-	m.HandleFunc("POST /v1/tasks/{id}/assign", s.withAuth(s.handleAssign))
-	m.HandleFunc("POST /v1/tasks/{id}/pull", s.withAuth(s.handlePullTask))
-	m.HandleFunc("GET /v1/tasks/pull-lag", s.withAuth(s.handlePullLag))
-	m.HandleFunc("POST /v1/dispatch", s.withAuth(s.handleDispatch))
-	m.HandleFunc("GET /v1/dispatch", s.withAuth(s.handleListDispatch))
-	m.HandleFunc("GET /v1/heartbeats/latest", s.withAuth(s.handleLatestHeartbeats))
-	m.HandleFunc("GET /v1/config", s.withAuth(s.handleListConfig))
-	m.HandleFunc("GET /v1/config/{key}", s.withAuth(s.handleGetConfig))
-	m.HandleFunc("PUT /v1/config/{key}", s.withAuth(s.handlePutConfig))
-	m.HandleFunc("GET /v1/sessions", s.withAuth(s.handleListSessions))
-	m.HandleFunc("PUT /v1/sessions/{name}/state", s.withAuth(s.handlePutState))
-	m.HandleFunc("POST /v1/sessions/{name}/heartbeat", s.withAuth(s.handleHeartbeat))
-	m.HandleFunc("GET /v1/skills", s.withAuth(s.handleListSkills))
-	m.HandleFunc("POST /v1/skills", s.withAuth(s.handleProposeSkill))
-	m.HandleFunc("POST /v1/skills/{name}/{version}/approve", s.withAuth(s.handleApproveSkill))
-	m.HandleFunc("GET /v1/audit", s.withAuth(s.handleListAudit))
-	m.HandleFunc("POST /v1/kb/query", s.withAuth(s.handleKBQuery))
-	m.HandleFunc("POST /v1/kb/ingest", s.withAuth(s.handleKBIngest))
+	// KB-011：KB-scoped 模式（落点甲受权读者面）只暴露 KB 读面＋healthz；
+	// 管理/自报/旧 KB 写读面一律不注册不暴露。非 scoped（legacy datad）保持原面。
+	if !s.kbScoped {
+		m.HandleFunc("GET /v1/tasks", s.withAuth(s.handleListTasks))
+		m.HandleFunc("GET /v1/tasks/{id}", s.withAuth(s.handleGetTask))
+		m.HandleFunc("PUT /v1/tasks/{id}", s.withAuth(s.handlePutTask))
+		m.HandleFunc("POST /v1/tasks/{id}/progress", s.withAuth(s.handleProgress))
+		m.HandleFunc("POST /v1/tasks/{id}/assign", s.withAuth(s.handleAssign))
+		m.HandleFunc("POST /v1/tasks/{id}/pull", s.withAuth(s.handlePullTask))
+		m.HandleFunc("GET /v1/tasks/pull-lag", s.withAuth(s.handlePullLag))
+		m.HandleFunc("POST /v1/dispatch", s.withAuth(s.handleDispatch))
+		m.HandleFunc("GET /v1/dispatch", s.withAuth(s.handleListDispatch))
+		m.HandleFunc("GET /v1/heartbeats/latest", s.withAuth(s.handleLatestHeartbeats))
+		m.HandleFunc("GET /v1/config", s.withAuth(s.handleListConfig))
+		m.HandleFunc("GET /v1/config/{key}", s.withAuth(s.handleGetConfig))
+		m.HandleFunc("PUT /v1/config/{key}", s.withAuth(s.handlePutConfig))
+		m.HandleFunc("GET /v1/sessions", s.withAuth(s.handleListSessions))
+		m.HandleFunc("PUT /v1/sessions/{name}/state", s.withAuth(s.handlePutState))
+		m.HandleFunc("POST /v1/sessions/{name}/heartbeat", s.withAuth(s.handleHeartbeat))
+		m.HandleFunc("GET /v1/skills", s.withAuth(s.handleListSkills))
+		m.HandleFunc("POST /v1/skills", s.withAuth(s.handleProposeSkill))
+		m.HandleFunc("POST /v1/skills/{name}/{version}/approve", s.withAuth(s.handleApproveSkill))
+		m.HandleFunc("GET /v1/audit", s.withAuth(s.handleListAudit))
+		m.HandleFunc("POST /v1/kb/query", s.withAuth(s.handleKBQuery))
+		m.HandleFunc("POST /v1/kb/ingest", s.withAuth(s.handleKBIngest))
+	}
+	// KB-011 受权只读检索面（加性；kbRead nil=501）。主体传递守卫见 kb_read.go。
+	m.HandleFunc("POST /v1/kb/read/query", s.withAuth(s.handleKBReadQuery))
+	m.HandleFunc("POST /v1/kb/read/fetch", s.withAuth(s.handleKBReadFetch))
 	m.HandleFunc("GET /healthz", s.handleHealthz)
 	return s
 }

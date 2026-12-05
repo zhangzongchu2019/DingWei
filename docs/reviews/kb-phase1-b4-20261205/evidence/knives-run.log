@@ -1,0 +1,33 @@
+K-B4-NOCRED baseline rc=0
+K-B4-NOCRED mutant rc=1
+K-B4-NOCRED restore rc=0
+{"id": "K-B4-NOCRED", "pkg": "internal/datad", "test": "TestKBReadNonHubCredentialRejected", "baseline": 0, "mutant": 1, "restore": 0, "assertion_red": true}
+K-B4-SERVICEACCOUNT baseline rc=0
+K-B4-SERVICEACCOUNT mutant rc=1
+K-B4-SERVICEACCOUNT restore rc=0
+{"id": "K-B4-SERVICEACCOUNT", "pkg": "internal/datad", "test": "TestKBReadServiceAccountRejected", "baseline": 0, "mutant": 1, "restore": 0, "assertion_red": true}
+K-B4-ROLETRUST baseline rc=0
+K-B4-ROLETRUST mutant rc=1
+K-B4-ROLETRUST restore rc=0
+{"id": "K-B4-ROLETRUST", "pkg": "internal/datad", "test": "TestKBReadHubCredentialConveysPrincipal", "baseline": 0, "mutant": 1, "restore": 0, "assertion_red": true}
+K-B4-SCOPED baseline rc=0
+K-B4-SCOPED mutant rc=1
+K-B4-SCOPED restore rc=0
+{"id": "K-B4-SCOPED", "pkg": "internal/datad", "test": "TestKBScopedNonKBRoutesHidden", "baseline": 0, "mutant": 1, "restore": 0, "assertion_red": true}
+K-B4-UNIFIED baseline rc=0
+K-B4-UNIFIED mutant rc=1
+K-B4-UNIFIED restore rc=0
+{"id": "K-B4-UNIFIED", "pkg": "internal/datad", "test": "TestKBReadUnifiedDeny", "baseline": 0, "mutant": 1, "restore": 0, "assertion_red": true}
+K-B4-EMPTYSET baseline rc=0
+K-B4-EMPTYSET mutant rc=1
+K-B4-EMPTYSET restore rc=0
+{"id": "K-B4-EMPTYSET", "pkg": "internal/kbwire", "test": "TestReadAdapterZeroGrantUnifiedDeny", "baseline": 0, "mutant": 1, "restore": 0, "assertion_red": true}
+K-B4-NOSTORE baseline rc=0
+K-B4-NOSTORE mutant rc=1
+K-B4-NOSTORE restore rc=0
+{"id": "K-B4-NOSTORE", "pkg": "internal/datad", "test": "TestKBReadNoStore", "baseline": 0, "mutant": 1, "restore": 0, "assertion_red": true}
+K-B4-METHOD baseline rc=0
+K-B4-METHOD mutant rc=1
+K-B4-METHOD restore rc=0
+{"id": "K-B4-METHOD", "pkg": "internal/m8", "test": "TestKBReadMethodGuard", "baseline": 0, "mutant": 1, "restore": 0, "assertion_red": true}
+ALL_B4_KNIVES_OK
