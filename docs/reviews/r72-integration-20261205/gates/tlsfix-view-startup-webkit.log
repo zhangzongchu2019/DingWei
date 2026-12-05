@@ -1,0 +1,6 @@
+{"engine":"webkit","version":"26.6","sourceRoot":"/home/is3/dw-r72-integration","knife":"","deadline_ms":30000}
+CSG_PASS {"scenario":"partial","pass":true,"elapsed_ms":31670}
+CSG_PASS {"scenario":"csp","pass":true,"elapsed_ms":31669}
+CSG_PASS {"scenario":"never","pass":true,"elapsed_ms":31542}
+CSG_PASS {"scenario":"delay","pass":true,"elapsed_ms":2507}
+{"engine":"webkit","knife":"","result":[{"scenario":"partial","pass":true,"elapsed_ms":31670},{"scenario":"csp","pass":true,"elapsed_ms":31669},{"scenario":"never","pass":true,"elapsed_ms":31542},{"scenario":"delay","pass":true,"elapsed_ms":2507}]}

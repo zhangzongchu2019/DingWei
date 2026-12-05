@@ -1,0 +1,10 @@
+=== RUN   TestCodexInteropLocalHub
+    codex_interop_probe_test.go:41: 🔴 环境在却起不来,默认判 Fail,不许盖成 Skip(确需跳过请显式置 HUB_TEST_PG_SKIP_OK=1)。内嵌 PG 未在 6m0s 内就绪: stdout 在 READY=1 之前就关了
+        子进程 stderr 末尾:
+        pgtest: 起 PG 失败(端口 37811,运行目录 /tmp/qw-r72-merge6/zc-rerun/immediate-multi/tmp/dingwei-pgtest-3106396273): unable to connect to https://repo1.maven.org/maven2
+        
+        起库失败,现场【留证不删】: RUNTIME=/tmp/qw-r72-merge6/zc-rerun/immediate-multi/tmp/dingwei-pgtest-3106396273 LOGDIR=/tmp/qw-r72-merge6/zc-rerun/immediate-multi/tmp/dingwei-pgtest-log-906998210(查完请自行删除)
+--- FAIL: TestCodexInteropLocalHub (5.92s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/cmd/workpulse	5.959s
+FAIL

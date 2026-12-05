@@ -1,0 +1,24 @@
+{
+ "candidate_tip": "d0ed8ddbe42695d3b4f0abd7cb06f3b0bc47dbcb",
+ "candidate_non_docs_paths": 262,
+ "union_of_item_product_paths": 255,
+ "candidate_only": [
+  "VERSION",
+  "internal/version/version.go",
+  "tests/pilot-project-context/local_context_roundtrip.py",
+  "tools/sessionhelper/sessionhelper/__init__.py",
+  "tools/sessionhelper/tests/test_sessionhelper.py",
+  "tools/sessionhelper/tests/test_setup.py",
+  "view-service/console-mobile-regression.js"
+ ],
+ "union_only": [],
+ "per_item_counts": {
+  "tree-b": 53,
+  "backlog": 68,
+  "extcap": 1,
+  "r14": 4,
+  "kb": 51,
+  "lite": 56,
+  "image": 49
+ }
+}

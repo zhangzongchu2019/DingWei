@@ -1,0 +1,11 @@
+--- FAIL: TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit (19.58s)
+    admin_agents_tx_test.go:84: context deadline exceeded
+--- FAIL: TestR31AdminAgentPGConcurrentRevokeListFirst (16.10s)
+    admin_agents_tx_test.go:95: context deadline exceeded
+--- FAIL: TestR31AdminAgentPGConcurrentRevokeFirst (16.15s)
+    admin_agents_tx_test.go:157: timeout: context deadline exceeded
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/identity	1333.810s
+ok  	github.com/zhangzongchu2019/dingwei/internal/identity/httpapi	3.583s
+?   	github.com/zhangzongchu2019/dingwei/internal/identity/identitytest	[no test files]
+FAIL

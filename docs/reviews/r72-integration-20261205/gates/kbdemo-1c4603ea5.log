@@ -1,0 +1,48 @@
+--- FAIL: TestK4FreshExistingAndRestoredSandbox (1.51s)
+    k4_bundle_test.go:223: K4_FALSE_POSITIVE K3-Q01
+--- FAIL: TestK3FrozenTwenty (2.61s)
+    --- FAIL: TestK3FrozenTwenty/K3-Q01 (0.05s)
+        server_test.go:76: K3_MEASURE K3-Q01 identity=alpha expected=1 returned=1 hit=0 miss=1 false_positive=1
+        server_test.go:78: K3_UNEXPECTED_HIT
+    --- FAIL: TestK3FrozenTwenty/K3-Q02 (0.04s)
+        server_test.go:76: K3_MEASURE K3-Q02 identity=alpha expected=1 returned=1 hit=0 miss=1 false_positive=1
+        server_test.go:78: K3_UNEXPECTED_HIT
+    --- FAIL: TestK3FrozenTwenty/K3-Q03 (0.06s)
+        server_test.go:76: K3_MEASURE K3-Q03 identity=alpha expected=1 returned=1 hit=0 miss=1 false_positive=1
+        server_test.go:78: K3_UNEXPECTED_HIT
+    --- FAIL: TestK3FrozenTwenty/K3-Q04 (0.05s)
+        server_test.go:76: K3_MEASURE K3-Q04 identity=alpha expected=1 returned=1 hit=0 miss=1 false_positive=1
+        server_test.go:78: K3_UNEXPECTED_HIT
+    --- FAIL: TestK3FrozenTwenty/K3-Q05 (0.05s)
+        server_test.go:76: K3_MEASURE K3-Q05 identity=alpha expected=1 returned=1 hit=0 miss=1 false_positive=1
+        server_test.go:78: K3_UNEXPECTED_HIT
+    --- FAIL: TestK3FrozenTwenty/K3-Q06 (0.05s)
+        server_test.go:76: K3_MEASURE K3-Q06 identity=alpha expected=1 returned=1 hit=0 miss=1 false_positive=1
+        server_test.go:78: K3_UNEXPECTED_HIT
+    --- FAIL: TestK3FrozenTwenty/K3-Q07 (0.05s)
+        server_test.go:76: K3_MEASURE K3-Q07 identity=alpha expected=1 returned=1 hit=0 miss=1 false_positive=1
+        server_test.go:78: K3_UNEXPECTED_HIT
+    --- FAIL: TestK3FrozenTwenty/K3-Q08 (0.05s)
+        server_test.go:76: K3_MEASURE K3-Q08 identity=alpha expected=1 returned=1 hit=0 miss=1 false_positive=1
+        server_test.go:78: K3_UNEXPECTED_HIT
+    --- FAIL: TestK3FrozenTwenty/K3-Q09 (0.09s)
+        server_test.go:76: K3_MEASURE K3-Q09 identity=alpha expected=1 returned=1 hit=0 miss=1 false_positive=1
+        server_test.go:78: K3_UNEXPECTED_HIT
+    --- FAIL: TestK3FrozenTwenty/K3-Q10 (0.05s)
+        server_test.go:76: K3_MEASURE K3-Q10 identity=alpha expected=1 returned=1 hit=0 miss=1 false_positive=1
+        server_test.go:78: K3_UNEXPECTED_HIT
+    --- FAIL: TestK3FrozenTwenty/K3-Q11 (0.06s)
+        server_test.go:76: K3_MEASURE K3-Q11 identity=alpha expected=1 returned=1 hit=0 miss=1 false_positive=1
+        server_test.go:78: K3_UNEXPECTED_HIT
+    --- FAIL: TestK3FrozenTwenty/K3-Q12 (0.06s)
+        server_test.go:76: K3_MEASURE K3-Q12 identity=alpha expected=1 returned=1 hit=0 miss=1 false_positive=1
+        server_test.go:78: K3_UNEXPECTED_HIT
+    --- FAIL: TestK3FrozenTwenty/K3-Q13 (0.05s)
+        server_test.go:76: K3_MEASURE K3-Q13 identity=alpha expected=1 returned=1 hit=0 miss=1 false_positive=1
+        server_test.go:78: K3_UNEXPECTED_HIT
+    --- FAIL: TestK3FrozenTwenty/K3-Q14 (0.06s)
+        server_test.go:76: K3_MEASURE K3-Q14 identity=beta expected=1 returned=1 hit=0 miss=1 false_positive=1
+        server_test.go:78: K3_UNEXPECTED_HIT
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpocdemo	9.909s
+FAIL

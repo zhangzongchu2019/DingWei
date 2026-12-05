@@ -1,0 +1,64 @@
+=== RUN   TestHostedBodySendSameRequestIDAcrossCLIProcesses
+2026/12/05 17:31:57 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/05 17:31:57 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/05 17:31:57 session handshake timing key_id=u_zzc session=peer total=5ms register=2ms accept=0s conn_seq=0s onboard=1ms register_lock=0s
+2026/12/05 17:31:57 session delivery lease release decision=requeue key_id=u_zzc session=peer conn_seq=1 reason=session_reconnected released=0
+2026/12/05 17:31:58 session handshake timing key_id=u_zzc session=desktop total=6ms register=5ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/12/05 17:31:58 session capability file_upload_v1=true key_id=u_zzc session=desktop conn_seq=1
+2026/12/05 17:31:58 session delivery lease release decision=requeue key_id=u_zzc session=desktop conn_seq=1 reason=session_reconnected released=0
+2026/12/05 17:31:58 session route decision=durable_queued key_id=u_zzc session=peer client_present=true conn_seq=1 delivery_id=dw-dlv_be9f57960a64a6723742da1920c87047 source_message_id=09b60484499946488331cd2ff67cc528
+    hosted_body_send_test.go:176: two CLI invocations produced 2 wire deliveries / 1 committed creations
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[1,1,0,0,149],"types":{"capabilities":[1,1,0,0,149]}},"ingress_sources":[{"authenticated_session":"peer","items":1}],"last_worker_type":"session_capabilities","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":4,"authenticated_source":"hub"}],"outbound_types":{"other":[4,4,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":149,"queue_peak_items":1,"reader_age_ms":3776,"reader_frame_bytes":149,"reader_frame_type":"text","reason":"reader_eof","session":"peer","utc":"2026-12-05T17:32:01.141246651Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":624,"write_budget_ms":20000,"write_bytes":476}
+2026/12/05 17:32:01 session delivery lease release decision=requeue key_id=u_zzc session=peer conn_seq=1 reason=session_disconnected released=1
+    test_child_process_support_test.go:102: hosted body helper child stderr tail (last 8192 bytes; credential-bearing lines filtered):
+        CLI_CALL_RESULT {"rc": 0, "outcome": "accepted", "reason": ""}
+        CLI_CALL_RESULT {"rc": 0, "outcome": "accepted", "reason": ""}
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[5,5,0,0,2682],"types":{"capabilities":[1,1,0,0,1108],"other":[2,2,0,0,924],"status_query":[2,2,0,0,650]}},"ingress_sources":[{"authenticated_session":"desktop","items":5}],"last_worker_type":"delivery_status_query_v1","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":5,"authenticated_source":"hub"}],"outbound_types":{"other":[3,3,0],"receipt":[1,1,0],"status_query":[1,1,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":1108,"queue_peak_items":1,"reader_age_ms":2440,"reader_frame_bytes":325,"reader_frame_type":"text","reason":"reader_eof","session":"desktop","utc":"2026-12-05T17:32:01.147498051Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":630,"write_budget_ms":20000,"write_bytes":469}
+2026/12/05 17:32:01 session delivery lease release decision=requeue key_id=u_zzc session=desktop conn_seq=1 reason=session_disconnected released=0
+--- FAIL: TestHostedBodySendSameRequestIDAcrossCLIProcesses (4.18s)
+=== RUN   TestReceiverBacklogSlowQueriesDoNotDelayOriginalDoubleCLI
+=== RUN   TestReceiverBacklogSlowQueriesDoNotDelayOriginalDoubleCLI/delay
+2026/12/05 17:32:01 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/05 17:32:01 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/05 17:32:01 session handshake timing key_id=u_zzc session=peer total=3ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/12/05 17:32:01 session delivery lease release decision=requeue key_id=u_zzc session=peer conn_seq=1 reason=session_reconnected released=0
+2026/12/05 17:32:02 session handshake timing key_id=u_zzc session=desktop total=4ms register=1ms accept=0s conn_seq=0s onboard=1ms register_lock=0s
+2026/12/05 17:32:02 session capability file_upload_v1=true key_id=u_zzc session=desktop conn_seq=1
+2026/12/05 17:32:02 session delivery lease release decision=requeue key_id=u_zzc session=desktop conn_seq=1 reason=session_reconnected released=0
+2026/12/05 17:32:02 session route decision=durable_queued key_id=u_zzc session=peer client_present=true conn_seq=1 delivery_id=dw-dlv_d033c13dddfbf61ff8505fccf0031ee5 source_message_id=9883547e29b747daa10f88351b193443
+    hosted_body_send_test.go:176: two CLI invocations produced 3 wire deliveries / 1 committed creations
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[1,1,0,0,149],"types":{"capabilities":[1,1,0,0,149]}},"ingress_sources":[{"authenticated_session":"peer","items":1}],"last_worker_type":"session_capabilities","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":5,"authenticated_source":"hub"}],"outbound_types":{"other":[5,5,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":149,"queue_peak_items":1,"reader_age_ms":5982,"reader_frame_bytes":149,"reader_frame_type":"text","reason":"reader_eof","session":"peer","utc":"2026-12-05T17:32:07.531609843Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":1636,"write_budget_ms":20000,"write_bytes":455}
+2026/12/05 17:32:07 session delivery lease release decision=requeue key_id=u_zzc session=peer conn_seq=1 reason=session_disconnected released=1
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[3,3,0,0,2032],"types":{"capabilities":[1,1,0,0,1108],"other":[2,2,0,0,924]}},"ingress_sources":[{"authenticated_session":"desktop","items":3}],"last_worker_type":"other","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":4,"authenticated_source":"hub"}],"outbound_types":{"other":[3,3,0],"receipt":[1,1,0]},"peer_close_code":"unknown","phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":1586,"queue_peak_items":2,"reader_age_ms":4649,"reader_frame_bytes":446,"reader_frame_type":"text","reason":"reader_eof","session":"desktop","utc":"2026-12-05T17:32:07.538711716Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":2643,"write_budget_ms":20000,"write_bytes":469}
+    test_child_process_support_test.go:102: hosted body helper child stderr tail (last 8192 bytes; credential-bearing lines filtered):
+        BACKLOG_FAULT_STARTED
+        CLI_CALL_RESULT {"rc": 0, "outcome": "accepted", "reason": ""}
+        BACKLOG_FAULT_STARTED
+        BACKLOG_FAULT_STARTED
+        CLI_CALL_RESULT {"rc": 0, "outcome": "accepted", "reason": ""}
+2026/12/05 17:32:07 session delivery lease release decision=requeue key_id=u_zzc session=desktop conn_seq=1 reason=session_disconnected released=0
+=== RUN   TestReceiverBacklogSlowQueriesDoNotDelayOriginalDoubleCLI/hang
+2026/12/05 17:32:07 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/05 17:32:07 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/05 17:32:07 session handshake timing key_id=u_zzc session=peer total=2ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/12/05 17:32:07 session delivery lease release decision=requeue key_id=u_zzc session=peer conn_seq=1 reason=session_reconnected released=0
+2026/12/05 17:32:08 session handshake timing key_id=u_zzc session=desktop total=2ms register=1ms accept=0s conn_seq=0s onboard=0s register_lock=0s
+2026/12/05 17:32:08 session capability file_upload_v1=true key_id=u_zzc session=desktop conn_seq=1
+2026/12/05 17:32:08 session delivery lease release decision=requeue key_id=u_zzc session=desktop conn_seq=1 reason=session_reconnected released=0
+2026/12/05 17:32:09 session route decision=durable_queued key_id=u_zzc session=peer client_present=true conn_seq=1 delivery_id=dw-dlv_23565c12e3bf8685c087dde05a889c2c source_message_id=b4e9864c2f754e59ab19810026d0dc50
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[3,3,0,0,2032],"types":{"capabilities":[1,1,0,0,1108],"other":[2,2,0,0,924]}},"ingress_sources":[{"authenticated_session":"desktop","items":3}],"last_worker_type":"other","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":4,"authenticated_source":"hub"}],"outbound_types":{"other":[3,3,0],"receipt":[1,1,0]},"peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":1108,"queue_peak_items":1,"reader_age_ms":7892,"reader_frame_bytes":446,"reader_frame_type":"text","reason":"peer_normal","session":"desktop","utc":"2026-12-05T17:32:16.958201798Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":5871,"write_budget_ms":20000,"write_bytes":469}
+2026/12/05 17:32:16 session delivery lease release decision=requeue key_id=u_zzc session=desktop conn_seq=1 reason=session_disconnected released=0
+    hosted_body_send_test.go:148: synthetic child failed; no raw secret output
+    test_child_process_support_test.go:102: hosted body helper child stderr tail (last 8192 bytes; credential-bearing lines filtered):
+        BACKLOG_FAULT_STARTED
+        CLI_CALL_RESULT {"rc": 0, "outcome": "accepted", "reason": ""}
+        BACKLOG_FAULT_STARTED
+        HOSTED_DIAGNOSTIC phase=first_cli_acceptance class=TimeoutError
+{"conn_seq":1,"count_columns":["accepted","handled","abandoned","validation_rejected","bytes"],"event":"session_end","ingress_counts":{"active":0,"bytes":0,"items":0,"queued":0,"reading":0,"saturated":false,"totals":[1,1,0,0,149],"types":{"capabilities":[1,1,0,0,149]}},"ingress_sources":[{"authenticated_session":"peer","items":1}],"last_worker_type":"session_capabilities","limit":"none","outbound_columns":["attempt","written","failed"],"outbound_sources":[{"attempts":5,"authenticated_source":"hub"}],"outbound_types":{"other":[5,5,0]},"peer_close_code":1000,"phase":"online","physical_write_active":false,"physical_write_reason":"none","pong_age_ms":"unknown","queue_bytes":0,"queue_items":0,"queue_peak_bytes":149,"queue_peak_items":1,"reader_age_ms":9073,"reader_frame_bytes":149,"reader_frame_type":"text","reason":"peer_normal","session":"peer","utc":"2026-12-05T17:32:16.966719571Z","waiting_writers":0,"worker_age_ms":"unknown","write_age_ms":4894,"write_budget_ms":20000,"write_bytes":455}
+2026/12/05 17:32:16 session delivery lease release decision=requeue key_id=u_zzc session=peer conn_seq=1 reason=session_disconnected released=1
+--- FAIL: TestReceiverBacklogSlowQueriesDoNotDelayOriginalDoubleCLI (15.78s)
+    --- FAIL: TestReceiverBacklogSlowQueriesDoNotDelayOriginalDoubleCLI/delay (6.35s)
+    --- FAIL: TestReceiverBacklogSlowQueriesDoNotDelayOriginalDoubleCLI/hang (9.43s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	20.044s
+FAIL

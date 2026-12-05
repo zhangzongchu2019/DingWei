@@ -36,6 +36,12 @@
    "second_parent": "2995607f5592f9ec25d718d8d394ddef42b44672",
    "expected": "2995607f5592f9ec25d718d8d394ddef42b44672",
    "match": true
+  },
+  {
+   "merge": "f056dba094a82337ec4f953f48510fa0edc3e32f",
+   "second_parent": "3ef678d73801f2578f6fcc9d0830bf90486035be",
+   "expected": "3ef678d73801f2578f6fcc9d0830bf90486035be",
+   "match": true
   }
  ],
  "exclusions": {
@@ -52,5 +58,39 @@
    "is_ancestor_of_candidate": false
   }
  },
- "all_match": true
+ "all_match": true,
+ "integration_side_commits": {
+  "anchor_fix": {
+   "commit": "9cfb1e227058152418f645e94dc6523b5d7b6f69",
+   "desc": "console-mobile-regression.js extraction anchor (lead approval dw-dlv_d0ff2c82d14712d6069b6721072e088e)",
+   "files": [
+    "view-service/console-mobile-regression.js"
+   ]
+  },
+  "version_bump": {
+   "commit": "1481f8496384e592fdb2db459ba83d4396104177",
+   "version": "0.2.3.57",
+   "files": [
+    "VERSION",
+    "internal/version/version.go",
+    "internal/version/helper_0233_test.go",
+    "tools/sessionhelper/sessionhelper/__init__.py",
+    "tools/sessionhelper/tests/test_setup.py",
+    "tools/sessionhelper/tests/test_sessionhelper.py",
+    "tests/pilot-project-context/local_context_roundtrip.py"
+   ]
+  },
+  "merge7_pin_followup": {
+   "commit": "d0ed8ddbe42695d3b4f0abd7cb06f3b0bc47dbcb",
+   "desc": "domains_test 27->28, extconsole_test 26->27; remove 3 temp probe files swept into merge7",
+   "files": [
+    "internal/store/migrate/domains_test.go",
+    "internal/store/migrate/extconsole_test.go",
+    "cmd/workpulse/zz_r72_probe_test.go (removed)",
+    "internal/store/migrate/zz_r72_pg_upgrade_test.go (removed)",
+    "internal/store/zz_r72_sqlite_upgrade_test.go (removed)"
+   ]
+  }
+ },
+ "product_checkpoint": "d0ed8ddbe42695d3b4f0abd7cb06f3b0bc47dbcb"
 }

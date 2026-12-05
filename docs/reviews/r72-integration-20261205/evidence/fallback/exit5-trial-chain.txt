@@ -1,0 +1,150 @@
+52ffdf483 fix(r72-integration): merge7 semantic-pin follow-up + remove temp probes from product tree
+51b18bdd1 chore(r72): version 0.2.3.57 (lead dispatch S-R72-INTEGRATION; page sources carry no version literal)
+51dabb8ea fix(r72-integration): console-mobile login extraction anchor for lite L03 writer wrapper
+112a7fc52 trial-exit5: merge image
+ee023c1ff trial-exit5: merge lite
+213a0ac2d trial-exit5: merge a4e7c548172056f4b83795b5062882156b533cb0
+ec5158f41 trial-exit5: merge 1a57e59391c0123a688aa1bfd258b00532eb9f63
+8612eff8c trial-exit5: merge c1b190edeca9a0685c68792da4ce8bd3d6242960
+d719a9370 trial-exit5: merge a8e37a9bf98f8329759891a68c23aff34ee97a55
+c1b190ede docs(p2d): deliver three finding fix evidence
+b260fe257 test(p2d): advance offline withdrawal resume fence
+4147a9653 fix(p2d): persist first withdrawal while target is offline
+2adbbf5db docs(p2d): deliver original identity fix evidence
+06c121f10 test(p2d): use immutable provenance in authoritative status fixture
+7c6e51008 fix(p2d): bind delivery status and withdrawal to original identities
+9e0b98fee docs(p2d): deliver durable withdrawal checkpoint evidence
+5c68b1491 test(p2d): register withdrawal suite in build inventory contract
+b2e93aa6c test(p2d): keep helper unittest main guard last
+f0e55a233 test(p2d): isolate legacy terminal fencing assertion
+ded72531f fix(p2d): hand stale withdrawal resume to current helper
+7032b883b fix(p2d): fence legacy terminal update during withdrawal
+a92ba2ed2 test(p2d): pin old helper withdrawal capability refusal
+3184e6a1b feat(p2d): add durable sender delivery withdrawal
+9d5dce922 docs(p2d): deliver status query checkpoint evidence
+ad42ac66d feat(p2d): expose authoritative delivery queue status
+a4e7c5481 docs(m8): seal R14 evidence after isolated scratch cleanup
+2ed972d40 docs(m8): record R14 race fix gates and withdrawal evidence
+bac773e04 docs(p2d): plan delivery status and withdrawal slices
+a63c3b9e0 test(m8): synchronize R14 fixture clock snapshots
+2995607f5 docs(lite): record revised L03 race observation ruling for review
+efc9bf9c8 docs(p2bc): record fresh clone and full log stanza inventory verification
+6dca6b2e9 docs(p2bc): preserve original report and repair its stale checksum link
+bc26d9f08 docs(p2bc): pin R2 evidence verification to its publication checkpoint
+d13891b3d docs(lite): record clean remote clone verification for L02 and L03
+3212c5790 docs(lite): restore L02 raw logs and pin its evidence scope
+71880a9b7 docs(p2bc): track raw verification logs and verify their Git blobs
+ac40b7293 docs(p2bc): restore ignored libsecret package index evidence
+c2cbae6aa docs(lite): register baseline outage fixture race and paired originals
+1a57e5939 docs: record verified fixture fix publication and scratch cleanup
+c0b35d986 docs: record directory outage fixture race proof and full gates
+8c6133067 test: install directory outage proxy before WebSocket readers start
+17f17f9ed docs: record verified merge publication and scratch cleanup
+57e7bd1cb docs: record P2bc r71 main merge and complete package gates
+36ec8c3a6 merge: append r71 closeout main into P2bc R3
+3b618c597 Record P2BC R3 verified cleanup and final receipts
+855c8239f Record P2BC R3 full browser gate and F4 F6 evidence
+a8b0f376d Guard inbox projection probe freshness before deadline access
+8afe20e29 Record L03 verified scratch cleanup and transfer receipts
+eee33ce23 Record lite L03 migration and full gate evidence
+a8e37a9bf docs: 交付文件树 P3-c r71 总门证据
+3ef678d73 fix(feishu-image-slice1): B6 review-fix - F1 disposition (a) envelope-ID convention test + O-FEISHU-MSGID-IN-ENVELOPE registration; F2 evidence logs force-added; version-pin allowlist companion for r71 bounded-paths test; knives + gates readings
+6a28dbda9 test(lite): pin approved Console table in external schema migration mapping
+baa4ec3f2 merge: append r71 closeout main into lite implementation
+4d13d28cc test(lite): include approved Console migration in Hub client ledger assertions
+6cc267081 fix(lite): allow only configured identity origin for OAuth form redirects
+e775bcb55 Merge commit 'c3423c47eb96ea5a8cce83d4105c3cddf7793b6c' into qwen38mvb4/feishu-image-slice1-20261203
+97e59b4f2 chore(lite): retain unrelated delivery identifier formatting
+3180b5a26 feat(lite): add independent PG external Console sessions and authorization
+9d8c57c66 merge: r71 closeout baseline into file tree P3
+4f836b667 docs(lite): close L02 checkpoint scratch and record current disk readings
+31eeacf88 docs(lite): record L02 OAuth isolation gates and original failures
+47ef8d024 fix(lite): separate profile selection from enrollment environment contracts
+28cd9fb34 test(lite): include dual-engine local OAuth navigation fixture
+c28a671a6 feat(lite): add isolated external OAuth identity and local broker foundation
+9cac76835 docs(lite): record L01 checkpoint scratch cleanup
+35f2bdce8 docs(lite): record L01 checkpoint gates mutations and remaining resources
+9d1b1e6fd test(lite): pin complete helper inventory including both L01 suites
+e0ace9a1d feat(lite): prepare verified installs with explicit TOFU and pinned release root
+807c3e795 docs(evidence): record independent peer root and package visibility
+cb47b0d5d docs(feishu-image-slice1): B5 evidence - tenant-isolation ruling A implementation + full-gate root-cause fixes readings
+ce31771c4 test(deploy): sync helper-inventory count pin 109->112 for feishu-image slice1 suites
+b88b31ac6 docs(lite): record post-gate scratch cleanup
+151b9131e docs(lite): record plan gates and frozen input checks
+3b483f7a0 docs(lite): plan eight implementation slices on frozen r71
+cd9a96bae docs(p2bc): record read-only dependency audit cleanup and scope limits
+b2962f2dc docs(p2bc): register container dependency changes and signed origins
+c1c17f5bc docs(p2bc): use existing wrapper verdicts and retain prior dependency history
+ee56e1599 docs(p2bc): retain exact attribution evidence and scratch cleanup proof
+4f2aaa262 docs(p2bc): attribute Safari and PWA failures against exact parent and r71
+c6e8ca23d fix(feishu-image-slice1): B5 root-cause-4 wire descriptor identity leak + fixture capability gap
+a713b8795 docs(p2bc): retain exact layout controls and record scratch cleanup
+109a51b3d docs(p2bc): correct layout attribution using parent and frozen r71 controls
+91c3cc1b7 docs: 交付文件树 P3-c 总门阻塞证据
+5ae74bd02 docs(p2bc): record verified scratch cleanup and occupancy
+6c41552d7 review(p2bc): record baseline attribution and repaired PWA gates
+d4c2bd630 test: 同步 mailto 链接阳性对照锚点
+ff54bbf33 fix(feishu-image-slice1): B3/B2 full-gate root fixes - (1) getattr tolerance at 3 new hot-path access points (worker drain call site, recv_loop media client, _run_once cleanup-loop task) so AST-extracted/SimpleNamespace/object.__new__ fixtures behave exactly as baseline; fully-constructed helper behavior unchanged; (2) narrow same-delivery swap refusal to incoming-media deliveries per spec wording (同 delivery 换图拒绝): preserves legacy text-ledger idempotent hit and lets honest placeholder text redelivery proceed after a failed media attempt; +2 regression tests per driver (text->media upgrade refused; failed media -> placeholder proceeds); (3) root-fix baseline fixture leak: HubDeliveryPathTest._mk rig cleanups never ran (rig is not a running TestCase) leaving StdioJsonRpc.__init__ patched for all later modules; register rig.doCleanups on the running test
+cb36fa3d8 fix(console): 保持P2bc积压组合后的PWA工具栏锚点
+c203997a7 docs: 补P2bc R2专用scratch清理与占用后读数
+2a52e1425 docs: 记录P2bc R2完整门与浏览器剩余失败
+d7d92eb68 docs: 交付文件树 P3-b 检查点证据
+91a878709 feat: 交付文件树 P3-b 管理页与显式弹窗
+40760f398 chore(gates): allowlist internal/fileservice/feishu_media_yizu_test.go for repo-boundary criterion-1 only (test connector wraps isolated sqlite driver to count resource queries for YIZU PEP spy=0; same pattern as internal/store/tenant_deny_test.go; no handle export, no product connection change, no escape/tenant-isolation exemption) - review surface, flagged for independent reviewer ratification per tenant-isolation ruling A
+4df5f53ae chore(feishu-image-slice1): register B2/B3/B4 helper tests (test_feishu_media, test_feishu_media_input, test_feishu_image_fullchain) in reviewed inventory so run-build-tests helper gate matches
+02de58914 test(feishu-image-slice1): bad-proof fixture uses 64-hex wrong digest so K-ID-PEP reds on the binding-spy=0 business assertion (not a binding validation error)
+b8242b2de feat(feishu-image-slice1): B5 tenant-isolation ruling A (conditional) - minimal additive deny audit (fileservice MediaDenyAudit/OnDeny/denyAudit + m8 FeishuImageOnDeny/feishuImageDenyAudit, no migration, response bytes unchanged) + 8 named YIZU negative tests (fileservice query-spy PEP/deny/existence/audit; identity binding-spy proof-gate PEP/deny/existence/audit, markers domain=identity) + SLICE-PLAN section 8 adaptation (original/adapted criterion, rationale, test name per item)
+efe14db71 docs: 交付文件树 P3-a 检查点证据
+57d739bd9 test: 在真实 mousedown 窗注入复制竞态
+92c6ca1b5 feat: 文件树 P3-a 父页冻结确认复制
+81301718c docs: 落实 P3-01 零脚本父页复制裁定
+55b170d0a test(feishu-image-slice1): B4 cross-stage full-chain integration (fake Hub WS -> fetch -> cache -> adapter -> codexDriver -> fake CLI localImage; replay tombstone + no second turn; tampered chunk -> honest fetch_failed placeholder) + dual-engine full browser runner evidence (business green; 2 WebKit TLS env legs + 2 cache artifacts re-run green) + openspec strict; full gate/build.sh still blocked by tenant-isolation ruling
+366769d6f feat(feishu-image-slice1): B3 driver typed image input (codex localImage / claude base64 blocks from private cache, versioned logical digest + same-delivery swap refusal, read lease 1800s with 4-path terminal release, near-expiry 300s honest placeholder, feishu_media_failed closed-set sender notice, control guard) + K6a/K6b/K7 knives + real-CLI codex driver-path vision 3/3 + lead Claude proxy evidence
+12a9890ce feat(feishu-image-slice1): B2 transport + private cache (feishu_image_input_v1 negotiation, 16KiB chunk <=4 inflight, per-chunk live-target reauth, descriptor on durable envelope, helper 0700/0600 cache 24h/7d cleanup + tombstones, meta closed-set, upgrade-package exclusion) + K4/K5 knives
+a10883ca2 feat(feishu-image-slice1): B1 inbound dispatch wiring (orchestrator, dispatch-once, flag default-off, refusal matrix, notices, crash recovery)
+23f1bdb70 docs: 留存 P3 计划门原始读数
+5c1c9cc6b test: register P2a browser source root override in release receipt
+1f6c8cf96 docs: 提交文件树 B P3 实施计划与冲突裁定项
+36fc4b5bf docs: deliver P2 R2 gates and raw evidence
+5a4e1e2e6 docs(feishu-image-slice1): binding-store batch evidence (gates green, 4 knives red-on-business-assertion restore-green) + SHA256SUMS
+658c69b5f feat(identity): feishu inbound media binding store (PG 0125, pending->stored->dispatched idempotent state machine, tombstones, crash recovery) + ledger assertions + tests + openspec slice1 record
+24b058e19 docs: 补任务更新后的strict原始回执与最终SHA清单
+802984db1 docs: 按真实证据坐标勾清P2bc及观察收口任务
+68280b6fa docs: 交P2bc及收件观察修复的同源整门与23刀原始证据
+51ef4c525 test: 同步既有View状态回归的结果不明文案
+e4f4ea97e fix: close P2 preview lifecycle and image frame review
+f44781098 test: 将inbox观察测试入口保持在所有测试定义之后
+1778f2241 fix: 有界完成缓存保留当前样本引用以避免不明计数反弹
+dedfbd85b audit: 依据 S-HELPER-PROGRESS-CLOSE 派单（本席 bfaeebe6），待独立复核
+6cf27cefc fix: 未知响应后仍保留原采样显示期限
+f38d08c03 test: 用真实canonical收口及授权历史投影核同席边界
+18dc6ee63 test: 核真实协商发布器并保留窄屏原有隐藏布局
+849546366 test: 为虚拟时钟浏览器探针设置独立实时时限
+63bc968d9 fix: 按同席同投递完成事实修正观察计数且不改回执
+a679eea56 fix: 收口未知观察并统一本地待交付投影
+b411016d9 docs: 独立收件观察变更以保留每change范围上限
+4dfa23ade test: 钉住未知与原生完成提前返回的观察缺口
+381493ded merge: bring P1 R2 review fixes into P2
+7088ff9c1 docs: deliver P1 R2 gates and raw evidence
+51a3f5c95 feat(feishu): bounded inbound image resource downloader (official host, bot token, redirect refusal, path-injection guard, hard stream cap before SDK buffering, validate) + tests + 4 knives
+c7fa5add9 feat(fileservice): private feishu_private_media handler (service-auth, >=10px validate, 7d TTL refusal+reclaim, tenant isolation/quota, no public URL) + tests + 4 knives
+e4f2d5def fix: close P1 registry order and topbar layout review
+cb7ae9fd6 feat(inboundimage): first-slice Feishu inbound image validation core (typed parse, PNG/JPEG >=10px policy, manifest binding) + tests + 3 knives
+1d47bc821 docs: B0 vision probe evidence (codex 3/3 PASS qwen4-max localImage; claude UNKNOWN not-logged-in)
+2385e3d32 docs: feishu image slice1 plan and vision-test methodology (B0-B4, no product change)
+245562077 docs: deliver P2 preview gates and raw evidence
+194aaf634 test: complete preview authorization and budget knives
+5719f3bc0 docs: checkpoint P2bc verified gates before r71 integration priority
+78aa121bc feat: add isolated repository preview and image budgets
+7854288c0 fix(delivery): hold ambiguous legacy failures without native replay
+71baa9b9b docs: deliver P1 review gates and raw evidence
+339837f3c test(delivery): distinguish transient mention rejection from confirmed terminal
+2fa885c07 docs: close P1 review gates by approved baseline controls
+a5ae9b461 fix(delivery): defer drains outside locked business authorization callbacks
+31116661b fix(delivery): revalidate pending custody without reviving owned turns
+5363d9e32 wip(delivery): retain transport work and apply queue-pressure backoff
+5435ecb0b docs: anchor P1 checkpoint and remaining gates
+7f62c63fb feat: add authorized read-only repository tree P1
+efdbd780d docs: plan view file tree B implementation slices
+91471e476 wip(delivery): pin P2b/P2c scope and baseline persistence assertions
+52ffdf483204267b67c196316ef26958d231451a

@@ -1,0 +1,7 @@
+ok  	github.com/zhangzongchu2019/dingwei/internal/store/migrate	419.110s
+ok  	github.com/zhangzongchu2019/dingwei/internal/extwire	61.083s
+--- FAIL: TestExternalHelperPathsAndLockRemainBounded (0.10s)
+    helper_0233_test.go:207: unexpected helper path tools/sessionhelper/install-lite.sh
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/version	1.826s
+FAIL

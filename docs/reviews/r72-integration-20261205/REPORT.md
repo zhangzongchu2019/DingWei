@@ -2,7 +2,7 @@
 
 - 派单：组长 opus50tc2k.zzc，request_id dw-dlv_364dacaa5044dfe7bf6bd547a75dc966（2026-12-05T15:36Z）。
 - 分支：qwen38mvb4/r72-integration-20261205；基 main c3423c47eb96ea5a8cce83d4105c3cddf7793b6c。
-- 状态：草稿（第 7 件待组长补发 commit；整套门在第 7 件并入后跑）。
+- 状态：7 件全并（第 7 件组长 18:07Z 放行 dw-dlv_b3ec7097d7db8654bfd8bd0d8865cb30）；产品检查点 d0ed8ddbe42695d3b4f0abd7cb06f3b0bc47dbcb（merge7 跟进修正，见 §2.B）；整套门在该检查点跑。
 - 零暴露门口径：组长 2026-12-05T16:30Z 裁定 A（dw-dlv_10a338106245945c0df15c6a235f5f7e），lite 3 条记「行为零暴露例外」，条件见 §5。
 
 ## 1. 合并序（按 commit、--no-ff、不改被并件）
@@ -15,11 +15,13 @@
 | 4 | S-FIX R14 fakeclock | a4e7c548172056f4b83795b5062882156b533cb0 | 817e891aa | k31 PASS 2414a5c5 |
 | 5 | KB 一期 B2+B3 | f70b1914b8a79ae890f175b820ea6b4df5a4845d | 6453f7382 | k31 PASS f031c3ed |
 | 6 | lite L01–L03 | 2995607f5592f9ec25d718d8d394ddef42b44672 | ea4ecd28f | qwen PASS c2888284 |
-| 7 | 飞书图片首片 B1–B6 | 待组长补发 | — | togpt60 B6 复核中 |
+| 7 | 飞书图片首片 B1–B6 | 3ef678d73801f2578f6fcc9d0830bf90486035be | f056dba09 | togpt60 B6 增量 PASS 95f09525 |
 
 排除项核验：f9f4de80（P2d-c）与 e2f6b83a/58a1c3d7（KB B4）均非候选祖先（组长已核；交件前再核一次）。
 
-## 2. 冲突解法（merge 6，逐处）
+## 2. 冲突解法（逐处）
+
+### 2.0 merge 6（lite）
 
 文本冲突 9 文件＋语义冲突 2 处，全部取并集、按最终号更新，未删断言、未放宽：
 
@@ -39,13 +41,38 @@
     - S-HELPER-PROGRESS-CLOSE 三路径注释补 PASS 坐标 535277b8（dedfbd85b 为 c1b190ed 祖先，已核）。
     - lock 摘要断言（5ef8d581…）与其余断言未动。
 
-自动合并件核验：scripts/helper-test-files.txt 115 行（109＋withdraw＋5 lite）；tools/run-browser-regressions.py 并集（main 92 套→106 套：＋10 tree-b/inbox-lag、＋4 lite、PGTEST_BIN 透传）；cmd/workpulse/console_routes_test.go 全扫描动态（112 钉值为 spec/task 子集，不受影响；lite L03_UNWIRED_EXTERNAL_ROUTES_FAIL_CLOSED 格保留）。
+自动合并件核验：scripts/helper-test-files.txt 115 行（109＋withdraw＋5 lite）；tools/run-browser-regressions.py 并集（git 逐件核：main 94＋tree-b 8＋P2bc inbox_lag 2＋lite 4＝108 套，图片零新增；PGTEST_BIN 透传）；cmd/workpulse/console_routes_test.go 全扫描动态（112 钉值为 spec/task 子集，不受影响；lite L03_UNWIRED_EXTERNAL_ROUTES_FAIL_CLOSED 格保留）。
+
+### 2.A merge 7（飞书图片首片，f056dba09）
+
+文本冲突 8 文件＋语义冲突 2 处，全部取并集、按最终号更新，未删断言、未放宽（解法脚本 /tmp/qw-r72-merge6/resolve7.py，先在 /tmp/qw-r72-trial7 试合 135b50a6f 验证）：
+
+1. PG 账本并集＋0125_feishu_inbound_media（最终 0123＋0125＋0126，Hub 域 28 条、全账 29 条）：
+   - migrate_test.go：entries/rows/Skipped 28→29（二十九）；两处 want 名单在 0123 与 0126 之间插 0125。
+   - ledger_test.go：Hub 域 27→28（二十八）；轨A 69→70 表（54＋6＋6＋2＋1＋1）；entry.Name 链＋0125。
+   - domains_test.go：Hub 27→28；fixture ＋56→＋57 表、＋25→＋26 条；过滤器补 np_feishu_media_binding。
+   - consent_test.go：deployed/before 25→26（R70_DEPLOYED_PG26）、Skipped 25→26、after/repeated 27→28（R70_PG28_LEDGER）；before 行补 0125 digest 检查；Applied 保留 HEAD 双条目。
+   - migrate_refuse_test.go／claim_client_integration_test.go：名单插 0125。
+2. deploy/test_build_entrypoints.py：115→118＝union109＋P2d withdraw 1＋L01 2＋L02 3＋图片 3（test_feishu_media、test_feishu_media_input、test_feishu_image_fullchain）；lite assertIn 块全保留。
+3. internal/version/helper_0233_test.go：允许清单并集＝P2d 三条＋withdraw（PASS 535277b8）＋lite 21 路径（PASS c2888284）＋图片 8 路径（PASS b8ea94b3＋B6 95f09525）；package_release.py 只列一次（lite 块），图片块注明去重；lock 摘要断言未动。
+4. console_routes.go／hub.go 自动合并：图片零新增 console 路由（仅飞书 ingress，DW_FEISHU_INBOUND_IMAGE_ENABLED 默认关）；hub.go 保留 tree-b/backlog/lite 字段＋图片 FeishuInboundImage* 字段。
+5. fileservice 内部 mux 新增 token 门 /internal/files/feishu-media（IssuerToken，与既有 clarification-images 同类；不属 console 注册表探针面，§5 注明）。
+
+### 2.B merge7 跟进修正（独立提交 d0ed8ddbe42695d3b4f0abd7cb06f3b0bc47dbcb，test-only）
+
+trial7 整包 migrate 验证（gates/t7-migrate.log，rc1）暴露两处语义钉值漏改＋merge7 误纳三件临时探针：
+
+1. domains_test.go:239 Hub 侧账数 len(rows) != 27 → 28（报错文案已改「二十八」而数字漏改）。
+2. extconsole_test.go:28/71 L03 previous/Skipped 26 → 27（hub-minus-0126＝28−1）。
+3. git rm 三件被 merge7 git add 误纳产品树的临时探针（cmd/workpulse/zz_r72_probe_test.go、internal/store/migrate/zz_r72_pg_upgrade_test.go、internal/store/zz_r72_sqlite_upgrade_test.go）；证据副本保留在 probes/ 目录。
+
+验证：两原红测试 PG strict 复跑 ok 76.968s（修前红原文 gates/t7-migrate.log）。产品代码零改动、被并件零改动。产品检查点由 1481f8496 前进至 d0ed8ddbe；build/PG 链在新检查点重跑（旧 T 半成品日志留档 aborted-T/）。
 
 ## 3. 版本位
 
-0.2.3.57 单独提交（第 7 件并入后）：VERSION、internal/version/version.go、internal/version/helper_0233_test.go（2 处）、tools/sessionhelper/sessionhelper/__init__.py、tools/sessionhelper/tests/test_setup.py、tools/sessionhelper/tests/test_sessionhelper.py（2 处）、tests/pilot-project-context/local_context_roundtrip.py（2 处）。页面源码不写版本号。
+0.2.3.57 单独提交 1481f8496384e592fdb2db459ba83d4396104177（第 7 件并入后；7 文件 10 钉值）：VERSION、internal/version/version.go、internal/version/helper_0233_test.go（2 处）、tools/sessionhelper/sessionhelper/__init__.py、tools/sessionhelper/tests/test_setup.py、tools/sessionhelper/tests/test_sessionhelper.py（2 处）、tests/pilot-project-context/local_context_roundtrip.py（2 处）。页面源码不写版本号。
 
-## 4. 门（整套在第 7 件并入后跑；读数待补）
+## 4. 门（整套在产品检查点 d0ed8ddbe 跑；最终读数见 §4.7）
 
 - build.sh：SOURCE_COMMIT＝候选 tip，env -i，官方钉定工具链（readlink＋go version 记 TOOLCHAIN.txt；Ubuntu go1.22.2 不算）。
 - PG strict 整包：cmd/workpulse、internal/m8、internal/store、internal/datad＋被并件涉及包；SKIP 具名带原因。
@@ -108,7 +135,7 @@
 | history_capacity_webkit | rc1 waitForFunction 30s 超时 | 负载敏感（并行 runner 期间）；单跑 rc0 9/9 | gates/hist-webkit-rerun.log rc0 |
 | console_mobile | rc1 锚缺失 | 真红，见 §4.2 红二；已按裁定修（§4.5） | 修后 rc0 passed=38 failed=0；main 对照 rc0 passed=38 failed=0（断言数相同）gates/mobile-candidate-fixed.log、gates/mobile-main.log |
 
-其余 102 套 rc0。套数更正：并集 108＝main 92＋文件树 B 10＋lite 4＋P2bc 2（inbox_lag_chromium/webkit，efc9bf9c 注册）；此前进度信「106」为误计，以本表与 browser-pre-receipt.json（108 行 suite rc）为准。正式全量门（第 7 件后）环境须带 GIO_EXTRA_MODULES 与隔离 HOME 缓存链接。
+其余 102 套 rc0。套数更正（git 逐件 SUITES 计数）：并集 108＝main 94＋文件树 B 8（repo_tree_admin/copy/panel/preview 各双引擎）＋P2bc 2（inbox_lag_chromium/webkit，efc9bf9c 注册）＋lite 4；图片件零新增套。此前进度信「106」「main 92＋tree-b 10」均为误计，以本表与 browser-pre-receipt.json（108 行 suite rc）为准。正式全量门（第 7 件后）环境须带 GIO_EXTRA_MODULES 与隔离 HOME 缓存链接。
 
 ### 4.4 环境节（裁定三：三处环境修正，变量值／来源／何时加）
 
@@ -137,7 +164,7 @@
 - 冲突面：仅 merge6 七文件（console_routes.go、migrate_refuse_test.go、claim_client_integration_test.go、consent/domains/ledger/migrate_test.go）；件2 无 PG 迁移，七文件取实际候选解（已核零件2 引用）即成立。
 - 件2 专属面回退：SQLite 0086_delivery_withdraw 不存在（回 main 84 件）；entrypoints 库存 114（109＋L01 2＋L02 3）；helper_0233 允许清单去件2 四条（inbox_lifecycle/inbox_progress/test_inbox_progress/test_delivery_withdraw）、补 lite 21 路径（与实际候选同块）。
 - 可行性读数：go build ./... rc0（gates/fb-build.log）；允许清单测试 rc0（gates/fb-allowlist.log）；entrypoints 17/17 rc0（gates/fb-entrypoints.log）；**两回归测试 rc0 绿**（gates/fb-m8-reds.log）⇒ 去件2 后其余各件独立成立。
-- 注意：退路若启用，console_mobile 锚修（§4.5）同样适用（件6 仍在），须随退路候选带上；浏览器 runner 并集仍 106 套（件2 零新增套）。
+- 注意：退路若启用，console_mobile 锚修（§4.5）同样适用（件6 仍在），须随退路候选带上；v1 去件2 后浏览器并集 106 套（inbox_lag 2 套随件2 去）；v2 改窄保留 P2bc 则仍 108 套。
 - 触发条件：件2 修复未在 12-06T12:00Z 前复核通过 ⇒ 组长裁退路，本席按此出候选。
 
 **退路试合 v2（改窄：件2′＝P2bc efc9bf9c8e8ecf3804b2882c6082af4832142dd5，k31 PASS 3ab20473；组长 17:57Z 裁定 dw-dlv_b3781ba40a8c3d07197b7c3c85d3a887）**：同工作树重置 main 后按 1→2′→3→4→5→6 序 --no-ff。1～5 零冲突；merge6 冲突 8 文件（v1 七件＋hub.go）。
@@ -145,12 +172,86 @@
 - 七文件（console_routes.go、migrate_refuse_test.go、claim_client_integration_test.go、consent/domains/ledger/migrate_test.go）：P2bc 零迁移零路由，取实际候选解（已核零件2 引用）。
 - P2d 专属面回退：SQLite 0086_delivery_withdraw 不存在；delivery_withdraw.go 不存在；entrypoints 114、manifest 114（去 test_delivery_withdraw.py）；helper_0233 允许清单＝P2bc 三条（inbox_lifecycle/inbox_progress/test_inbox_progress，PASS 坐标改注 k31 3ab20473）＋lite 21 路径，无 withdraw 条。
 - console_mobile 锚修（§4.5）随退路带上（件6 仍在）。浏览器并集 108 套（P2bc inbox_lag 两套在）。
-- 验证（GOMAXPROCS=2 同环境）：go build ./...、允许清单测试、entrypoints、两回归测试 ×3 轮 —— 读数 gates/fbn-*.log（待收）。仍只本地、不推。
+- 验证（GOMAXPROCS=2 同环境）：go build ./...、允许清单测试、entrypoints 全 rc0；两回归测试 ×3 轮全 rc0 绿 —— 读数 gates/fbn-*.log/.rc。仍只本地、不推。
 - 主路不变：k31 修复件到、coder56 复核过即并修复件（c1b190ed 之上新分支，不带 P2d-c）。
+
+### 4.7 最终门（产品检查点 d0ed8ddbe，12-05T18:3xZ 起跑；build/PG 链因 §2.B 检查点前进重跑，旧 T 半成品留档 gates/aborted-T/）
+
+| 项 | 读数 | 日志 |
+|---|---|---|
+| 注册表零暴露探针（候选侧） | rc0，patterns=234（main 222＋tree-b 9＋lite 3） | gates/probe-cand-final.log |
+| SQLite 顺序升级（空库） | rc0，ledger=85 含 0086 | gates/up-sqlite-final.log |
+| SQLite 顺序升级（main 形状库） | rc0，84→85，added=[0086_delivery_withdraw.sql]，旧 digest 零变 | gates/up-sqlite-final.log |
+| PG 顺序升级（空库） | rc0，applied=29 | gates/up-pg-final.log |
+| PG 顺序升级（main 形状库 26 条） | rc0，26→29，applied=[0123_repo_grants, 0125_feishu_inbound_media, 0126_extconsole_session]，旧账 digest/applied_at 零变 | gates/up-pg-final.log |
+| deploy/test_build_entrypoints.py | rc0，17/17 OK（库存 118） | gates/entrypoints-final.log |
+| openspec validate --all --strict | rc0，105 passed / 0 failed | gates/openspec-final.log |
+| merge7 两原红测试复跑 | ok 76.968s（PG strict） | §2.B；整包见 internal/store 行 |
+| build.sh（官方工具链，SOURCE_COMMIT=d0ed8ddbe） | 首跑 rc1：helper 双 profile 1616/1616 rc0、库存 118；Go canonical 段红在 TestDeviceClaimAcrossActualClientAndPostgres/cancel_then_new＝claim_client_integration_test.go:70「cannot identify isolated PostgreSQL version」环境红（main count=3 同环境同现一轮，§4.10⇒ENV 佐证）。复跑（21:16Z，loadavg 15.50 起）rc1：claude profile 1616/1616 rc0；codex profile 红 1＝test_dispatch_lifecycle.AdmissionDeadlineTest.test_blocked_deliver_is_aborted_before_next_dispatch（test_dispatch_lifecycle.py:555 admission_unknown≠processed）＝**具名观察 O-ADMISSION-WINDOW**（既有登记，r71 REPORT 第 61 行；非新红）；Go canonical 段未达（build.sh 于 codex rc1 止）。main 同环境 helper 双 profile 对照 rc0（claude/codex 1497/1497，库存 109，loadavg 12～14；main 无 test_lite_oauth）。第二跑（21:56Z，loadavg 14.45）rc1：claude rc0；codex rc1＝**另一红** test_lite_oauth.LiteOAuthTests.test_cancel_timeout_and_post_never_exchange ERROR（lite_transport.py:65 http_unavailable_or_invalid，loopback 假提供者不可达）＝新红停报（22:14Z request 4f3f57886ce54934a6a7760052a2f5ea，delivery dw-dlv_e1748090577e68d34e63fecb3a96d4f1）。两红均时序/负载敏感形态；安静门收紧 loadavg<8，串行看守：codex 隔离诊断（test_lite_oauth＋AdmissionDeadlineTest 3 轮）→完整 build3。读数待收 | gates/final-build.log（首跑）、final-build-rerun.log/.rc（复跑1）、helper-main-cmp.log/.rc、final-build-rerun2.log/.rc（复跑2）、diag2-codex-r*.log/.rc（待收）、final-build3.log/.rc（待收）、aborted-T/ |
+| PG strict 12 包链 | internal/m8 rc1（2063.760s）：两已知路由红（§4.2）＋第三红 TestExternalSeatSenderReplyRoundTripPGAndHub＝deadlock 40P01（隔离复跑 PASS 38.88s 不足以定性，按裁定做 main 同环境同负载 count=3 对照，§4.10）；**12 包收齐**：rc0 十包＝cmd/workpulse、internal/store、internal/datad、internal/extwire、internal/fileservice、internal/inboundimage、internal/feishu、internal/extconsole、internal/version、cmd/repotree-sync；rc1 两包＝internal/m8（两已知路由红候 k31 修复＋extseat deadlock 第三红，§4.10 对照）、internal/identity（1333.810s，R31 admin flake 簇三红，main 同环境同负载同三红，§4.12） | gates/final-*.log/.rc 全 12 包 |
+| 补链：被并件涉及包（git 逐件 .go 目录并集减 12 包链）＋go build ./... | cmd/dingwei-datad、internal/kbpoc、internal/model、internal/repotree、internal/specread、tools/kb-poc/...、view-service/lite-external-console-fixture 均 rc0；**internal/kbpocdemo rc1＝新红停报（§4.9）**；go build ./... 首跑 rc1＝证据 probes/ 目录三件 .go 混包（migrate/main/store 同目录），已 git mv 改 .go.txt（B1-R2 先例），终 tip 复跑 | gates/final2-*.log |
+| 全量浏览器 runner 双引擎 108 套 | rc2：107 套 rc0＋renderer_failure_dock_embedded rc2（腿二/四「没找到 iframe frame 对象——装置坏了」装置类红，loadavg≈19 并行负载下；预跑该套绿）。隔离复跑 rc0 ALL PASS 4/4（含阳性对照腿四；canary sha 0f21e6ee… 与首行同）⇒ 负载瞬态。receipt commit_sha=d0ed8ddbe | gates/browser-final.log、browser-final-receipt.json、dock-embedded-rerun.log |
+
+### 4.8 产物
+
+- helper-0.2.3.57.tar.gz：369235 字节，sha256 a3707cd2d2b066b599578eb48024aa897e6d08a60ae10d2d5f3d3a290f09073c，commit d0ed8ddbe，tree 05b5d77cacf8eb891f4dffe80a8e89fe237ebbd9，lock_sha256 5ef8d5815239c3e165ae6ede14559fb545cce4f59cc144f49e20d8162453d2a0（与钉值一致），tar 90 条目。package_release.py 自 Git 对象构建（--repo /tmp/qw-r72-source --commit d0ed8ddbe）。未上传。
+- workpulse／file-service／nodeagent 等二进制 SHA：待 build.sh 完成后自 final-build.log 尾部登记。
+- TOOLCHAIN.txt：evidence/toolchain/（官方 go1.22.2 readlink/version/sha256、python 3.12.3、node v22.23.1、SOURCE_COMMIT=d0ed8ddbe）。
+
+### 4.9 新红停报：internal/kbpocdemo（件5 KB 段引入；12-05T19:08Z 已报组长，request dcd04996c4ef478fb2e5f7d3528ba38e，delivery dw-dlv_0fa1c8d12da9793e9ff2302b0536287f）
+
+- 红名：TestK3FrozenTwenty（K3_MEASURE K3-Q01…Q20 expected=1 returned=1 hit=0 miss=1 false_positive=1 ⇒ K3_UNEXPECTED_HIT）；TestK4FreshExistingAndRestoredSandbox（k4_bundle_test.go:223 K4_FALSE_POSITIVE K3-Q01）。
+- 该包 main c3423c47 不存在（KB 件带入），无 main 对照基线；PoC bundle 门（run-k4-bundle.py go 段）曾含该包，v2 策略下绿。
+- bisect（同环境 PG strict、GOMAXPROCS=2）：PoC tip b5e31412 绿 ok 13.437s；fb7973ab3 绿；**1c4603ea5 红（破坏提交）**；fd93c4520／34872a4f2／ca509fd49／d5af969ca／f70b1914 均红；件 tip 单独树同红 ⇒ 非集成互动。日志 gates/kbdemo-*.log、kbdemo-bisect.txt、kbpocdemo-main.log（main 无此包）。
+- 机制（🔴 修复时更正，停报时的假设有误）：1c4603ea5＝B2 slice1 D-3 白名单扩展（policy kb-poc-path-v2→v3；组长批准 dw-dlv_06ce7add）。但 demo 语料闭集 8 文档中无 rulings docs/runbooks 路径文档，rulings 侧唯一文档 docs/rulings/decision.md 走 PathRulings 分支 v2/v3 均准入——准入面零变化。真机制＝chunk ID 公式含 PolicyVersion（internal/kbpoc/metadata.go makeChunkID），v2→v3 全部 chunk 坐标重算，冻结期望（v2 下测得）整体失配⇒每题 returned=1、hit=0、false_positive=1。命中文档集合与内容 digest 逐一不变。KB 件自家门（作者＋k31 B2/B3 复核）只跑 kbpoc＋datad，未跑 kbpocdemo，漏检。
+- 修复已交（组长 19:11Z 裁定 dw-dlv_42b9cb56316403dfd19a6790ca4e6b23 第一节授权本席）：分支 qwen38mvb4/kb-b2-demo-v3-refresh-20261205，基 f70b1914（不含 B4），tip 8f4afe0b3697c4e852393f20d043d2895b4f1c37（ls-remote 已核）。独立推导器对 v2 期望自证 18/18 精确复现后仅换政策输入；answers.json 18 处 chunk 字符串（6 唯一坐标），测试/corpus 零改动；刀 PolicyVersion 回退红在 K4_FALSE_POSITIVE（k4_bundle_test.go:223）＋K3_UNEXPECTED_HIT（server_test.go:78）恢复绿；门 kbpocdemo 12.545s／kbpoc 46.720s／datad 14.197s 全 rc0（PG strict）；PLAN.md 第 8 节门清单增补（kbpocdemo 列入 KB 每批门）。证据 docs/reviews/kb-b2-demo-v3-refresh-20261205/（修复分支内）。交件信 request 3697807ed7a547f5b089784bb2f8ed22，delivery dw-dlv_56589c24a4b5af8d793f94d9c53cf4bb（hub_durable_queued）。候 k31 增量复核＋组长发 commit 并入；决断点 2026-12-06T12:00Z，未过则件5 整件退出 r72 顺延 r73。
+- 路由提案（候裁定）：KB 实现方本席在 KB 分支新提交修复（按已批 v3 更新 demo 冻结期望或调整 demo 语料闭集，判定语义不放宽），k31 增量复核，组长发 commit 后并入 r72。本席不改被并件。
+
+### 4.10 extseat deadlock 归因对照（组长 19:11Z 裁定第二节；跑中）
+
+- 第三红 TestExternalSeatSenderReplyRoundTripPGAndHub（m8 整包负载下 deadlock 40P01）隔离复跑绿不足以定性。按裁定：main c3423c47 与候选 T2 同环境（env -i、官方 Go 1.22.2、PG strict、GOMAXPROCS=2）同负载（双侧同时跑）`go test -count=3 -p=1 -timeout 150m ./internal/m8/...`，整包计数≥3。
+- 19:25Z 起跑，预计 21:10Z 前后收；日志 gates/deadlock-main.log/.rc、deadlock-t2.log/.rc，负载快照 deadlock-loadavg-start/end.txt。
+- 判据：main 同现 deadlock⇒登记 O-EXTSEAT-PG-DEADLOCK（附双侧原文，§6）；main 不现⇒新红停报。T2 侧两已知路由红（§4.2）每轮预期出现，不属本对照判据。
+- **对照已收（21:10Z）**：main rc1（4569.977s）唯一红＝TestDeviceClaimAcrossActualClientAndPostgres/new 一轮（claim_client_integration_test.go:70「cannot identify isolated PostgreSQL version」，与 T2 build 首跑 ENV 红逐字同，main 负载下同现⇒佐证 ENV 分类）；extseat 三轮全绿、零 40P01。T2 rc1（6305.456s）：两已知路由红各三轮确定性红；extseat 三轮全绿、零 40P01；claim_client 三轮绿；**另新红名 TestReceiverBacklogReadyCacheRechecksConnectionAndDeadline 一轮（§4.13）**。
+- 判读：deadlock 双侧 count=3 均未复现，唯一出现＝T2 count=1 链（并行负载）＋隔离复跑绿。按裁定「main 不死锁⇒新红停报」已停报（21:18Z request c1955e3d16cb45b380f7681cf128fa43，delivery dw-dlv_3010230099f8e7e11d00b5f10828fa4f）。
+- **组长分类裁定（21:17Z dw-dlv_c300609f4f7218064327849e20505a11）**：列观察 **O-EXTSEAT-PG-DEADLOCK-LOAD**（候选单次、超载 loadavg 17～18、双侧 count=3 均不复现、隔离绿），**不阻断 r72**。附两条件：
+  1. 决断后最终 tip 串行整门里该测试须绿；再出 40P01 即停报，不再按观察放行。
+  2. 首次红原文 PG 死锁详情摘入观察条目：**无详情**——原文仅 extseat_sender_e2e_test.go:186「ERROR: deadlock detected (SQLSTATE 40P01)」，全日志无 DETAIL/HINT/涉及表・语句・进程信息（grep DETAIL 零命中）。死锁为真实 PG 事件，组长登记 r72 后另立排查项。
+- 双侧原文 gates/deadlock-main.log/.rc、deadlock-t2.log/.rc、deadlock-loadavg-start/end.txt；首红原文 gates/final-internal-m8.log。
+
+### 4.11 件5退出退路试合（保险件，12-05T19:5xZ；未推远端）
+
+- 场景：组长 12-06T12:00Z 决断时 KB 修复未过 k31 复核⇒件5（KB B2＋B3）整件退出 r72 顺延 r73（裁定 dw-dlv_42b9cb56316403dfd19a6790ca4e6b23 第一节）。
+- 试合树 /tmp/qw-r72-trial-exit5（detached，本地）：自 main c3423c47 按序 merge 1→2→3→4→6→7（跳过件5），冲突解法逐文件取自原集成 merge 提交（ea4ecd28f／f056dba09；KB 零触及 m8/workpulse/migrate/deploy，解法与 KB 在场时相同）；cherry-pick 锚修 9cfb1e227、版本位 1481f8496、跟进修正 d0ed8ddbe（extconsole_test 一处按 T2 终值 27 取齐）。试合 tip 52ffdf483（仅本地）。
+- 结构验证：试合树 vs T2 树 diff 633 件＝KB 件 78 非 docs 文件全量缺席＋KB docs＋集成证据目录（交付时重生成）；internal/version、console_routes.go、hub.go、internal/store/migrate 产品面 diff 为空⇒迁移钉值与 KB 无关（KB 零新增迁移），退出仅减包不改钉值。
+- 若触发：以该试合解法重建正式分支（非快进，需组长批准后 force 或新分支名），重跑受影响门（datad 包减 kb_test、build 全门、零暴露探针——KB 默认关零路由已由 §5 探针证实，退出后候选侧 patterns 预期 234 不变）。
+- 双退路试合（件2′＝efc9bf9c P2bc-only ＋ 件5退出，场景 d）：/tmp/qw-r72-trial-exit25（detached，本地），merge 1→2′→3→4→6→7；lite 冲突解法取自已验退路 v2（bace0a506），image 冲突 PG 钉值取 f056dba09（PG 迁移集与 T2 同），test_build_entrypoints.py 并集钉值 117（109＋lite5＋image3，无 P2d withdrawal 1）；锚修/版本位/跟进修正同 cherry-pick。验证：exit25 树 vs exit5 树对称差＝恰 263 件 P2d delta（efc9bf9c..c1b190ed 全量），SQLite 止于 0085、无 0086；库存钉值 117。证据 evidence/fallback/exit25-trial-chain.txt、exit25-vs-exit5.txt、p2d-delta-files.txt。
+- 四场景就绪度：a 双修复过＝T2＋第8/9件 merge；b 仅 KB 退＝exit5 试合；c 仅 m8 退＝退路 v2（缺 image，触发时按 exit25 解法补 merge7）；d 双退＝exit25 试合。全部仅结构验证（文本级），触发后仍须整门重跑。
+
+### 4.12 identity 整包三红停报（12-05T20:12Z 已报组长，request 8a291e4a31874bda8f8a9a22e0e93581，delivery dw-dlv_51bb9f63582d063fffee05ed12976435）
+
+- 红名（均 context deadline exceeded）：TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit（admin_agents_tx_test.go:84）、TestR31AdminAgentPGConcurrentRevokeListFirst（:95）、TestR31AdminAgentPGConcurrentRevokeFirst（:157）。整包 1333.810s，loadavg≈17～18（PG 链＋deadlock 对照并行）。
+- 不在派单具名观察清单⇒按「其余任何红即停报」停报，不自行按已知红放行。
+- 已知簇证据：图片件 IDENTITY-FLAKE-NOTE.md（docs/design/feishu-image-slice1/evidence/wiring/，随件7 并入）记录同三用例负载敏感 flake（三跑各红一不同用例、隔离单跑均绿）；组长图片 B5 裁定「identity 间歇 flake 簇照旧单列、不改写为绿」。
+- 代码面：候选相对 main 的 internal/identity 改动仅图片件 feishu_inbound_media.go/.sql/_test.go＋pgstore.go（schema 拼接＋required tables）；admin_agents 产品/测试七件均零改动。
+- 对照已收（12-05T20:36Z 报组长，request aa1694e6f309488c8aaf6dde6d6be3f8，delivery dw-dlv_bcb94c24090a56f5fd3179796f37057e）：**main c3423c47 同环境同负载 rc1（1168.212s），三红逐字同名同断言行**（admin_agents_tx_test.go:84/95/157，context deadline exceeded）⇒既有负载敏感簇、非集成新红。负载快照 identity-cmp-loadavg-start/end.txt（起 25.66／收 19.23，双侧同窗口）。
+- T2 隔离三用例复跑在 loadavg≈25 下亦三红（identity-t2-isolated.log，79.836s）——与图片件注「隔离单跑均绿」不矛盾（该注隔离绿在安静负载取得）；安静负载隔离复跑已排（deadlock 对照收后、build 复跑前自动执行），读数 identity-t2-quiet.log/.rc（待收）。
+- **组长裁定（20:35Z dw-dlv_f73652b28a89718770bce7e331d0cd21，回 20:36Z 对照信）**：准登记具名观察 O-IDENTITY-R31-LOAD-FLAKE，双侧原文入证据。放行附一条件：安静负载（loadavg 低于 16 并记读数）下候选隔离三用例须绿——绿即本项闭合；安静下仍红按新红停报。预裁（20:15Z dw-dlv_e6cf0fa111fab75599ddcbde6674bae9）第 1 条同口径。
+- **安静隔离复跑已收、本项闭合**：rc0 ok internal/identity 19.986s；loadavg 起 12.38（<16）／收 16.47 两读数均记（gates/identity-t2-quiet.log/.rc、quiet-loadavg.txt、quiet-loadavg-end.txt）。你 20:35Z 裁定闭合条件（安静负载隔离三用例绿）达成，O-IDENTITY-R31-LOAD-FLAKE 登记＋闭合。
+- 🔴 负载纪律（预裁第 3 条，20:35Z 信重申）：loadavg 17～18 已超本机有效核数、门读数噪声太大；deadlock 对照收后起，终门各包串行、同一时刻只开一条 PG 链（对照与候选可交替不并行），开跑前与结束各记一次 loadavg；决断后最终 tip 整门按此口径。本轮已收读数（链＋对照并行期）按当时裁定口径留档，最终 tip 整门重跑。
+
+### 4.13 m8 count=3 新红名：TestReceiverBacklogReadyCacheRechecksConnectionAndDeadline（停报候诊断）
+
+- T2 count=3 第一轮红（receiver_backlog_test.go:527「condition not met before timeout (3s): backlog aggregate ready」，3.37s，约 19:55Z loadavg≈25）；第二三轮绿。main 同名测试三轮全绿；T2 count=1 整包链该测试绿。
+- 代码面：件2（c1b190ed）不改 receiver_backlog.go/_test.go，但改 internal/m8 26 文件（hub.go、delivery_ack_v2、inbox_lag、delivery_custody 等）；3 秒条件等待超时属负载敏感形态，归属未定。
+- 不在具名清单⇒随 21:18Z 停报（request c1955e3d16cb45b380f7681cf128fa43）报组长。组长 21:17Z 裁定认可诊断顺序，🔴 补一条：诊断须在含 k31 去重修复的树上也跑一次（修复动投递恢复路径可能改时序）——修复 commit 待 coder56 复核 PASS 后组长补发（k31 tip c96ff1ba，SOURCE 474c8313），届时一并跑。
+- **T2 安静诊断已收：rc0，ok internal/m8 1.296s（count=3，-run 单测试），loadavg 起 15.46／收 14.76（均<16）**⇒按组长认可口径作瞬态证据（gates/backlog-diag-t2.log/.rc、backlog-diag-loadavg-start/end.txt）。k31 修复树诊断候组长发 commit（k31 tip c96ff1ba，SOURCE 474c8313，coder56 复核 PASS 后）补跑。
 
 ## 5. 默认关零暴露门（裁定 A 例外节）
 
-探针：probes/zz_r72_probe_test.go（临时件，不入候选产品树；与 run 同一注册路径 wireNewPlatform＋registerConsoleRoutes，默认关 env）。两侧读数：probes/probe-main.json（main c3423c47，222 条）、probes/probe-candidate.json（候选最终 tip，待第 7 件后重跑）。
+探针：probes/zz_r72_probe_test.go.txt、zz_r72_sqlite_upgrade_test.go.txt、zz_r72_pg_upgrade_test.go.txt（证据源码以 .go.txt 存放，避免同目录混包破 go build ./...——B1-R2 先例；复跑时复制到对应产品目录为 .go 临时件：cmd/workpulse/、internal/store/、internal/store/migrate/，跑毕删除，不入候选产品树）。注册表探针与 run 同一注册路径 wireNewPlatform＋registerConsoleRoutes，默认关 env。两侧读数：probes/probe-main.json（main c3423c47，222 条）、probes/probe-candidate.json（产品检查点 d0ed8ddbe，234 条；gates/probe-cand-final.log）。升级探针 env：R72_SQLITE_SHAPE＝main 形状库（mkshape 自 main c3423c47 runner 生成）、R72_PG_MAIN_DIR＝main 冻结迁移 26 件（gates/mkshape.log）。
+
+最终差集核验（第 7 件并入后）：added 恰 12 条＝文件树 B 9＋lite 3（下表），removed 0；图片件零新增 console 路由；KB 三路径（B4 不在 r72）与图片两探测路径两侧均 404 且响应体、响应头与 main 兜底逐字节相同（Content-Type＋X-Content-Type-Options 两键）。
 
 注册表差集（候选−main，逐条标来源）：
 
@@ -169,19 +270,34 @@
 | GET /api/console/ext/{seatID}/session | lite L03 | 行为零暴露例外（裁定 A） |
 | POST /api/console/ext/{seatID}/logout | lite L03 | 行为零暴露例外（裁定 A） |
 
-例外实测（默认关，无凭据）：三路径均 404，响应体与 main 兜底逐字节相同（"404 page not found\n"）；仅多五个安全响应头：
+例外实测（默认关，无凭据；probe-candidate.json requests 对 probe-main.json 逐字段核）：三路径均 404，响应体与 main 兜底逐字节相同（"404 page not found\n"）；仅多五个安全响应头（值逐字如下，Content-Type 与 main 同）：
 - Cache-Control: no-store
 - Referrer-Policy: no-referrer
 - X-Frame-Options: DENY
 - Content-Security-Policy: default-src 'none'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
 - X-Content-Type-Options: nosniff
 
-裁定条件 2：第 7 件并入后差集若多出任何非文件树 B、非上述 3 条的路由（含图片占位）⇒ 门红停报。KB（B4 不在 r72）与图片新入口路径两侧 404 对照随最终探针读数。
+裁定条件 2 已核：差集无第 13 条。fileservice 内部 mux 的 token 门 /internal/files/feishu-media（§2.A 第 5 条）不属 console 注册表面，IssuerToken 鉴权与既有 clarification-images 同类，登记于此。
+
+helper_0233 允许清单 PASS 坐标（逐路径组）：P2d 三条＋withdraw＝coder56 535277b8；lite 21 路径＝qwen c2888284（冻结 2995607f）；图片 8 路径＝togpt60 b8ea94b3＋B6 增量 95f09525；package_release.py 单列 lite 块。internal/version 整包读数见 §4.7。
 
 ## 6. 具名观察（出红须附 main 同环境对照）
 
 O-ADMISSION-WINDOW、O-DRC-BUDGET、O-USAGE-FALLBACK、O-M8-SESSIONDIAG-1S-LOAD、O-SELFUPDATE-HUNG-02S、O-INBOX-LAG-EXPIRY-CLOCK。其余任何红即停报。
 
-## 7. 交件坐标（待补）
+已登记并闭合（组长 20:35Z 批准）：O-IDENTITY-R31-LOAD-FLAKE（§4.12，main／候选同环境同负载同三红原文附；安静 loadavg 12.38 隔离三用例 rc0 ok 19.986s，闭合条件达成）。
+已登记（组长 21:17Z 裁定 dw-dlv_c300609f4f7218064327849e20505a11）：O-EXTSEAT-PG-DEADLOCK-LOAD（§4.10，不阻断 r72；条件1＝最终 tip 串行整门该测试须绿、再出 40P01 即停报；条件2＝首红原文详情「无详情」，仅 SQLSTATE 40P01 一行，r72 后组长另立排查项）。
+候诊断：TestReceiverBacklogReadyCacheRechecksConnectionAndDeadline（§4.13，T2 count=3 一轮 3s 条件超时，main 三轮绿；安静隔离 count=3 已排）。
+另：main count=3 同现 claim_client ENV 红一轮（cannot identify isolated PostgreSQL version），与 T2 build 首跑逐字同⇒ENV 分类佐证（§4.7 build 行）。
 
-集成 tip、解冲突提交、版本位提交、helper/workpulse 产物 SHA、TOOLCHAIN.txt、SHA256SUMS、ls-remote 原行。
+## 7. 交件坐标（最终 tip 候组长 12-06T12:00Z 决断后补全）
+
+已定坐标：
+- 基 main c3423c47eb96ea5a8cce83d4105c3cddf7793b6c；合并序与逐 merge commit 见 §1；解冲突取舍见 §2.0／2.A／2.B。
+- 锚修独立提交 9cfb1e227058152418f645e94dc6523b5d7b6f69（console-mobile-regression.js:53，裁定二批准）。
+- merge7 跟进修正（test-only＋证据探针改名）d0ed8ddbe42695d3b4f0abd7cb06f3b0bc47dbcb＝产品检查点 T2。
+- 版本位 0.2.3.57 独立提交 1481f8496384e592fdb2db459ba83d4396104177（7 文件 10 钉值；页面源码不写版本号）。
+- 远端状态：主集成分支 qwen38mvb4/r72-integration-20261205 held 于 9cfb1e227058152418f645e94dc6523b5d7b6f69（组长批准；退路重建需非快进故先held）；WIP 备份分支 qwen38mvb4/r72-integration-wip-20261205＝d0ed8ddbe42695d3b4f0abd7cb06f3b0bc47dbcb（裁定4要求，ls-remote 已核）。
+- helper 产物（T2 首跑）：helper-0.2.3.57.tar.gz 369235 字节，sha256 a3707cd2d2b066b599578eb48024aa897e6d08a60ae10d2d5f3d3a290f09073c，commit d0ed8ddbe、tree 05b5d77c…、lock_sha256 5ef8d581…（与钉值同）、90 tar 条目、内容扫描无凭据/库。build 复跑后以最终读数为准（§4.7）。
+- TOOLCHAIN.txt：evidence/toolchain/TOOLCHAIN.txt（SOURCE_COMMIT=d0ed8ddbe；官方 Go 1.22.2 sha256 0c400948a291e457233182eb257d63ce42d2adc1f66f2c871a4c4f4032d744f4）。
+- 待补：最终集成 tip（候决断：k31 m8 修复 commit 并为第 8 件／本席 KB 修复 commit 并为第 9 件；或退路 item2′=efc9bf9c／件5 退出）、最终 build/PG/浏览器读数、workpulse 等产物 SHA、SHA256SUMS、ls-remote 原行。

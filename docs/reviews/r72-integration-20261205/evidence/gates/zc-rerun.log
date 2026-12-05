@@ -1,0 +1,8 @@
+{"mode":"single","chain":"immediate","issued":true,"connectEditableInputs":0,"originRejected":0,"posts":[{"path":"/feishu/connect","origin":"https://127.0.0.1:45571"}],"realHub":true,"realTemporaryPG":true,"fakeFeishu":true}
+{"mode":"single","chain":"consent","issued":true,"connectEditableInputs":0,"originRejected":0,"posts":[{"path":"/feishu/connect","origin":"https://127.0.0.1:44781"}],"realHub":true,"realTemporaryPG":true,"fakeFeishu":true}
+Traceback (most recent call last):
+  File "/home/is3/dw-r72-integration/docs/reviews/mcp-zero-consent/browser_regression.py", line 86, in <module>
+    run_mode(mode, args.output, args.cut, chain)
+  File "/home/is3/dw-r72-integration/docs/reviews/mcp-zero-consent/browser_regression.py", line 51, in run_mode
+    raise RuntimeError("isolated Hub failed; see hub.stdout")
+RuntimeError: isolated Hub failed; see hub.stdout

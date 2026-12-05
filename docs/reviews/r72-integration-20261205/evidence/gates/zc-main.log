@@ -1,0 +1,7 @@
+{"mode":"single","chain":"immediate","issued":true,"connectEditableInputs":0,"originRejected":0,"posts":[{"path":"/feishu/connect","origin":"https://127.0.0.1:34397"}],"realHub":true,"realTemporaryPG":true,"fakeFeishu":true}
+Traceback (most recent call last):
+  File "/tmp/qw-r72-main/docs/reviews/mcp-zero-consent/browser_regression.py", line 86, in <module>
+    run_mode(mode, args.output, args.cut, chain)
+  File "/tmp/qw-r72-main/docs/reviews/mcp-zero-consent/browser_regression.py", line 51, in run_mode
+    raise RuntimeError("isolated Hub failed; see hub.stdout")
+RuntimeError: isolated Hub failed; see hub.stdout

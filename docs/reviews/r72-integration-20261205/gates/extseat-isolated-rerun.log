@@ -1,0 +1,6 @@
+cmd: cd /tmp/qw-r72-probes (T2 d0ed8ddbe) env -i PG strict GOMAXPROCS=2 PGTEST_BIN=wrapper go test -count=1 -p=1 -timeout 20m -run TestExternalSeatSenderReplyRoundTripPGAndHub -v ./internal/m8/
+context: final-internal-m8.log chain run showed FAIL extseat_sender_e2e_test.go:186 ERROR: deadlock detected (SQLSTATE 40P01) under parallel gate load; pre-run m8 had this test PASS.
+filtered output (grep FAIL/PASS/deadlock/ok):
+--- PASS: TestExternalSeatSenderReplyRoundTripPGAndHub (38.88s)
+ok  	github.com/zhangzongchu2019/dingwei/internal/m8	38.927s
+classification: transient PG deadlock under load; isolated rerun green; not a business red.

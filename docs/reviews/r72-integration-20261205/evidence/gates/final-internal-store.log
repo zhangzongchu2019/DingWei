@@ -1,0 +1,3 @@
+ok  	github.com/zhangzongchu2019/dingwei/internal/store	315.498s
+ok  	github.com/zhangzongchu2019/dingwei/internal/store/migrate	538.341s
+ok  	github.com/zhangzongchu2019/dingwei/internal/store/pgtest	58.215s
