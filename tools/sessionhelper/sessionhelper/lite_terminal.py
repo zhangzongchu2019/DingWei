@@ -143,7 +143,8 @@ class LiteTerminalInput:
     def connected(self):
         with self.coordinator.condition:
             return bool(self._ready and self.coordinator.bound and
-                        self.coordinator.connected and self._same_binding())
+                        self.coordinator.connected and self.coordinator.epoch == self._epoch and
+                        self._same_binding())
 
     def new_connection(self, write_unlocked=None, *, boot_ready=False):
         # This local flag is supplied by the future L04 assembly, never by a

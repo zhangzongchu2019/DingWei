@@ -55,3 +55,8 @@
 #### Scenario: L05A-005-S01 raw未就绪
 - **WHEN** raw-key默认关闭，或显式开启但超时策略未定
 - **THEN** 写者调用0且固定原因可见，原输入不被假称已应用
+
+#### Scenario: L05A-001-S03 原协调器在外部轮换世代
+
+- **WHEN** 原协调器在内核外部调用connect轮换epoch，而内核未重新绑定
+- **THEN** connected为false，旧epoch人工输入写0字节，不能仅凭同一个协调器对象或在线布尔值沿用旧绑定

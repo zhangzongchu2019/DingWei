@@ -12,3 +12,5 @@
 2026-12-05 coder56solzzc，父1f0f9be3：L05独立计划获组长核准，路由检查点已交且不随r72、r73起；本片开始被动内核。完成：需求先行与边界记录；阻塞：raw超时问题7a19未答，真实C1/CLI/首次注入仍等L04/P2f；下一步：本地库与假CLI的共享锁/原协调器实测，不接生产运行。
 
 2026-12-05 coder56solzzc：完成被动内核与23项定向用例（含原CLIAdapter.inject_text）；首轮因PYTHONPATH缺失未启动业务测试rc1原样保留，补齐路径rc0。T-05撤修与双profile门待跑；T-06 raw裁定未到，整片不判完成。
+
+2026-12-05 coder56solzzc：审查补充原协调器被外部connect轮换epoch的负例，修前具名断言红；connected增加原epoch一致性检查，配零字节负例。原SOURCE门保留，不替代新SOURCE重跑。raw裁定仍未到。

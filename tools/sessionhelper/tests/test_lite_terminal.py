@@ -355,6 +355,21 @@ class BoundKernelTests(unittest.TestCase):
         self.assertEqual(kernel.apply_human_input(epochs[0], 1, b'new').state, 'applied')
         self.assertEqual(new_parts, [b'new'])
 
+    def test_original_coordinator_rotation_invalidates_kernel_binding(self):
+        adapter, kernel = self.make()
+        old = self.ready(adapter, kernel)
+        adapter.injection_safety.connect()
+        self.assertNotEqual(adapter.injection_safety.epoch, old)
+        self.assertFalse(kernel.connected, 'L05_ORIGINAL_COORDINATOR_EPOCH_MUST_MATCH_BINDING')
+
+    def test_original_coordinator_rotation_writes_no_old_input(self):
+        adapter, kernel = self.make()
+        old = self.ready(adapter, kernel)
+        adapter.injection_safety.connect()
+        result = kernel.apply_human_input(old, 1, b'old\r')
+        self.assertEqual(adapter.child.parts, [], 'L05_EXTERNAL_RECONNECT_OLD_INPUT_ZERO_BYTES')
+        self.assertEqual(result.state, 'not_ready')
+
     def test_failed_boot_revokes_previous_binding_and_aborts_prepare(self):
         adapter, kernel = self.make()
         old = self.ready(adapter, kernel)
