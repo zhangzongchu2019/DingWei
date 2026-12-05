@@ -147,6 +147,9 @@ func TestExternalHelperPathsAndLockRemainBounded(t *testing.T) {
 		// Exact reviewed test path; no product helper change, assertion or lock-digest relaxation.
 		"tests/test_guide_staging.py",
 		// R70.1 DEF-R691B-001 independent PASS: review/togpt60/def-r691b-001-20261201 a7b4323e.
+		// r72 dedup fix (commit c96ff1ba, SOURCE 474c8313): coder56 independent PASS ba3cc9a3
+		// (review/coder56solzzc/r72-p2-dedup-fix-20261205). All four changed paths
+		// (ipc_listener.py / outbound_recovery.py / send_dingwei.py / this file) already allowed; no new entry.
 		"tests/test_delivery_status.py",
 		// 依据 S-HELPER-PROGRESS-CLOSE 派单（组长 bfaeebe6）。
 		// 授权 d90a8c36：仅此三路径；r72 集成补 PASS 坐标：coder56 独立复核 535277b8
