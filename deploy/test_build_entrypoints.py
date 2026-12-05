@@ -203,7 +203,7 @@ exit 1
         gate = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(gate)
         files = gate.inventory(ROOT)
-        self.assertEqual(len(files), 114)  # r70/r71 union109 + L01 two + L02 three.
+        self.assertEqual(len(files), 115)  # r70/r71 union109 + L01 two + L02 three + L05a one.
         self.assertIn('tools/sessionhelper/tests/test_lite_install.py', files)
         self.assertIn('tools/sessionhelper/tests/test_lite_package.py', files)
         for name in ('identity','oauth','profile'):

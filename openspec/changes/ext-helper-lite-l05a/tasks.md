@@ -14,3 +14,5 @@
 2026-12-05 coder56solzzc：完成被动内核与23项定向用例（含原CLIAdapter.inject_text）；首轮因PYTHONPATH缺失未启动业务测试rc1原样保留，补齐路径rc0。T-05撤修与双profile门待跑；T-06 raw裁定未到，整片不判完成。
 
 2026-12-05 coder56solzzc：审查补充原协调器被外部connect轮换epoch的负例，修前具名断言红；connected增加原epoch一致性检查，配零字节负例。原SOURCE门保留，不替代新SOURCE重跑。raw裁定仍未到。
+
+2026-12-05 coder56solzzc：初轮canonical原生rc1，红在deploy入口合同固定114文件而新inventory为115；同步合同至115，不改漏件负例算法。同旧计数版本的第二轮停止并保留中止原文，后续新SOURCE完整重跑。
