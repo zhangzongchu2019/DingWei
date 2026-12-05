@@ -25,6 +25,7 @@ c55fcc18ef057d8858c3a438c7be77c12a78f0106fd6197a16db2028b8c278e2  ./evidence/mut
 37d6fdab74226ac337993e1628430629734aec9c63d05ce04f760d51c4673546  ./evidence/mutation-request-id-remote-r2.log
 2dbf7bff975f7191ce535007146b2e67163a1fa403beb9b5bfe927d74117ad34  ./evidence/mutation-restore-remote-status.diff
 6ae5a45f1a6fca64e652d82888195278da7dda090cb015aa0eef9fcf3d79632d  ./evidence/mutation-restore-remote-status.log
+15fd8dc0fcb02a19258d9514cd5979250ab1524d58984eae0530b6fbc4fd3426  ./evidence/openspec-strict-docs-final.log
 15fd8dc0fcb02a19258d9514cd5979250ab1524d58984eae0530b6fbc4fd3426  ./evidence/openspec-strict-r2.log
 ef083c24534d57a074ef8146a4d3cd33a76fe88275553ea3ee02f07fa6b74188  ./evidence/p2bc-36ec-gmp2-count5.log
 5fb416abaf2336e7ffa15044599780cdd37fccbf50eea7a58770494a9e19d1ff  ./evidence/pg-strict-m8-final.json

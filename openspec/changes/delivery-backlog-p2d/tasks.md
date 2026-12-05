@@ -23,4 +23,4 @@
 
 - 2026-12-05，k31t2075，P2d-b 完成：SOURCE `5c68b1491`；SQLite 0086、九刀、store／m8 PG strict、helper／CLI、OpenSpec 与完整 build 读数见 P2D-B。下一步：P2d-c Console 呈现、旧／新入口差异表、L04／P2f 合同草案及全量浏览器总门；阻塞：无。
 
-- 2026-12-05，k31t2075，r72 去重修复合同修正：按组长裁定将 request_id 的 `--status` 与自动恢复统一为本地受理投影，实时 Hub 查询仅保留 delivery_id／`--backlog`；同步修订 DBL-003、设计、CLI 帮助和 IPC 错误提示。原实时补查造成自动恢复越过重试点，不得以旧 T-03 文案恢复。
+- 2026-12-05，k31t2075，r72 去重修复合同修正：按组长裁定将 request_id 的 `--status` 与自动恢复统一为本地受理投影，实时 Hub 查询仅保留 delivery_id／`--backlog`；同步修订 DBL-003、设计、CLI 帮助和 IPC 错误提示。定因 `ad42ac66` 的实时补查造成自动恢复越过重试点，不得以旧 T-03 文案恢复。
