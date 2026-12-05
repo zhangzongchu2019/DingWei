@@ -1,0 +1,19 @@
+{
+  "SOURCE": "22ab4fbff901f5568f231bcf5ccc931937282260",
+  "cwd": "/data/ai-dev-data/c56-lite-l05a-scratch/mutation",
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_lite_terminal.BoundKernelTests.test_first_activity_snapshot_required"
+  ],
+  "extra_env": {
+    "PYTHONPATH": "/data/ai-dev-data/c56-lite-l05a-scratch/mutation/tools/sessionhelper:/data/ai-dev-data/c56-lite-l05a-scratch/mutation/tools/sessionhelper/tests"
+  },
+  "rc": 1,
+  "uid": 1001,
+  "start": "2026-12-05T23:17:40.191033+00:00",
+  "end": "2026-12-05T23:17:40.265329+00:00",
+  "status_after": " M tools/sessionhelper/sessionhelper/lite_terminal.py\n"
+}

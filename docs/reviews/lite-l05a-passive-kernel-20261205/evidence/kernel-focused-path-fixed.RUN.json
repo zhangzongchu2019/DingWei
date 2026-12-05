@@ -1,0 +1,23 @@
+{
+  "SOURCE": "1f0f9be3b9433e78852f841bdcb96b54ac9580be",
+  "cwd": "/data/ai-dev-data/wt-coder56-lite-helper-impl-20261204",
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/sessionhelper/tests",
+    "-p",
+    "test_lite_terminal.py",
+    "-v"
+  ],
+  "extra_env": {
+    "PYTHONPATH": "tools/sessionhelper"
+  },
+  "rc": 0,
+  "uid": 1001,
+  "start": "2026-12-05T23:15:55.668039+00:00",
+  "end": "2026-12-05T23:15:56.055536+00:00",
+  "status_after": " M scripts/helper-test-files.txt\n?? openspec/changes/ext-helper-lite-l05a/\n?? tools/sessionhelper/sessionhelper/lite_terminal.py\n?? tools/sessionhelper/tests/test_lite_terminal.py\n"
+}

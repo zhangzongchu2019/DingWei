@@ -1,0 +1,24 @@
+{
+  "wrapper_pid": 1197517,
+  "terminated_own_descendants": [
+    1201837,
+    1201851,
+    1201868,
+    1202324,
+    1202361,
+    1202377,
+    1202387,
+    1198835,
+    1201819,
+    1201843,
+    1201854,
+    1202314,
+    1202333,
+    1202340,
+    1202371,
+    1198836,
+    1198737,
+    1197556
+  ],
+  "reason": "New helper inventory file requires deploy contract count 114->115; preserve partial f69 gate and restart on final SOURCE. Not a passing gate."
+}

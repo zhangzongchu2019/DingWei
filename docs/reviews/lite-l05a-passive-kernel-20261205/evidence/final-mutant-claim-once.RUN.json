@@ -1,0 +1,19 @@
+{
+  "SOURCE": "f69ac4e5e4debc0d242830c805ae037476a6ae29",
+  "cwd": "/data/ai-dev-data/c56-lite-l05a-scratch/knives",
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_lite_terminal.LedgerTests.test_unknown_enter_never_reclaimed"
+  ],
+  "extra_env": {
+    "PYTHONPATH": "/data/ai-dev-data/c56-lite-l05a-scratch/knives/tools/sessionhelper:/data/ai-dev-data/c56-lite-l05a-scratch/knives/tools/sessionhelper/tests"
+  },
+  "rc": 1,
+  "uid": 1001,
+  "start": "2026-12-05T23:23:14.716218+00:00",
+  "end": "2026-12-05T23:23:14.812494+00:00",
+  "status_after": " M tools/sessionhelper/sessionhelper/lite_terminal.py\n"
+}

@@ -1,0 +1,9 @@
+{
+  "platform": "Linux-7.0.0-30-generic-x86_64-with-glibc2.39",
+  "uid": 1001,
+  "GOMAXPROCS": "2",
+  "python": "Python 3.12.3",
+  "go": "go version go1.22.2 linux/amd64",
+  "scope": "existing local tools; no new packages; fake physical CLI only; no runtime binding; no new network listeners",
+  "raw_policy": "awaiting decision 7a19c18f45194135969f557695f239d5; raw disabled even opt-in"
+}

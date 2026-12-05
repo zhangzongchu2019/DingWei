@@ -1,0 +1,16 @@
+{
+  "SOURCE": "22ab4fbff901f5568f231bcf5ccc931937282260",
+  "cwd": "/data/ai-dev-data/wt-coder56-lite-helper-impl-20261204",
+  "cmd": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict"
+  ],
+  "extra_env": {},
+  "rc": 0,
+  "uid": 1001,
+  "start": "2026-12-05T23:17:46.979238+00:00",
+  "end": "2026-12-05T23:17:47.403922+00:00",
+  "status_after": ""
+}

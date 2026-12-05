@@ -4,7 +4,7 @@
 - [x] T-02 有界摘要账本、同seq一次声明、unknown/epoch/连续确认。
 - [x] T-03 绑定实际共享锁/协调器，原投递路径并发/模态/迟到active负例。
 - [x] T-04 本地控制去重/事件适配，raw默认关及策略未定拒写。
-- [ ] T-05 双profile、具名撤修/恢复、canonical/strict与证据交审。
+- [x] T-05 双profile、具名撤修/恢复、canonical/strict与证据交审。
 - [ ] T-06 raw-key持有和超时策略获裁定后另补；当前不实现、不判完成。
 
 ## 交接记录
@@ -16,3 +16,5 @@
 2026-12-05 coder56solzzc：审查补充原协调器被外部connect轮换epoch的负例，修前具名断言红；connected增加原epoch一致性检查，配零字节负例。原SOURCE门保留，不替代新SOURCE重跑。raw裁定仍未到。
 
 2026-12-05 coder56solzzc：初轮canonical原生rc1，红在deploy入口合同固定114文件而新inventory为115；同步合同至115，不改漏件负例算法。同旧计数版本的第二轮停止并保留中止原文，后续新SOURCE完整重跑。
+
+2026-12-05 coder56solzzc，SOURCE366910b3e16e3b881b8ed8c0a8171f2dc2d447df：局部检查点完成25项×双profile、七刀具名红/恢复绿、canonical原生rc0（两profile各1565）、strict94/0；旧计数门rc1和中间停止rc143原样保留。证据docs/reviews/lite-l05a-passive-kernel-20261205，待独立复核。T-06未完成，整片L05a仍待raw裁定7a19；完整C1/真实CLI/WAN/首次注入继续BLOCKED。下一步：证据全新克隆严格核后只清本件scratch，继续独立L05b，不新增部署/系统包授权。

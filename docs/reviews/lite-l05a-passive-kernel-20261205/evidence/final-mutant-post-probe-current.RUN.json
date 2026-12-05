@@ -1,0 +1,19 @@
+{
+  "SOURCE": "f69ac4e5e4debc0d242830c805ae037476a6ae29",
+  "cwd": "/data/ai-dev-data/c56-lite-l05a-scratch/knives",
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_lite_terminal.BoundKernelTests.test_probe_starting_delivery_defers_human_before_first_byte"
+  ],
+  "extra_env": {
+    "PYTHONPATH": "/data/ai-dev-data/c56-lite-l05a-scratch/knives/tools/sessionhelper:/data/ai-dev-data/c56-lite-l05a-scratch/knives/tools/sessionhelper/tests"
+  },
+  "rc": 1,
+  "uid": 1001,
+  "start": "2026-12-05T23:23:19.274747+00:00",
+  "end": "2026-12-05T23:23:19.353705+00:00",
+  "status_after": " M tools/sessionhelper/sessionhelper/lite_terminal.py\n"
+}

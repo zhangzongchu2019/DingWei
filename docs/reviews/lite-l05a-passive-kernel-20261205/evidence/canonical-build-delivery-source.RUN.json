@@ -1,0 +1,14 @@
+{
+  "SOURCE": "366910b3e16e3b881b8ed8c0a8171f2dc2d447df",
+  "cwd": "/data/ai-dev-data/wt-coder56-lite-helper-impl-20261204",
+  "cmd": [
+    "bash",
+    "scripts/run-build-tests.sh"
+  ],
+  "extra_env": {},
+  "rc": 0,
+  "uid": 1001,
+  "start": "2026-12-05T23:27:33.144009+00:00",
+  "end": "2026-12-05T23:38:58.622311+00:00",
+  "status_after": "?? docs/reviews/lite-l05a-passive-kernel-20261205/\n"
+}
