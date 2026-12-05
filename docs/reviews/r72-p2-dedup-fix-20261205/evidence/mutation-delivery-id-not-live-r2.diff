@@ -1,0 +1,11 @@
+--- /tmp/k31-r72-app.before.py	2026-12-05 11:36:19.031528688 -0800
++++ tools/sessionhelper/sessionhelper/app.py	2026-12-05 11:36:19.076529211 -0800
+@@ -2405,7 +2405,7 @@
+             self.outbound_receipts.source_address = self.book.self_addr
+             if args.get('type') == 'delivery_withdraw_v1':
+                 return await self.outbound_receipts.withdraw(ws, args['delivery_id'])
+-            return await self.outbound_receipts.query_status(ws, args['delivery_id'])
++            return {'ok': False, 'status': 'unknown', 'reason': 'mutation_live_query_disabled'}
+         return status
+
+     def _make_heartbeat_handler(self, ws):

@@ -1,0 +1,1 @@
+usage: send.py target [--request-id ID] body | --file PATH; send.py --status REQUEST_ID (local acceptance only); send.py --backlog DELIVERY_ID (live Hub query); send.py --withdraw DELIVERY_ID

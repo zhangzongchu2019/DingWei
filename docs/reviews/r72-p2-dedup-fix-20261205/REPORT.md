@@ -2,7 +2,7 @@
 
 ## 结论
 
-回归由 P2d-a `ad42ac66` 引入，不在 P2bc，也不是 request_id 入账去重失效。修复 SOURCE 为 `a0f2d3154f0df8f631039ed31296981fd8c9079d`，只改两个 helper 产品文件，未改任何测试或放宽断言。
+回归由 P2d-a `ad42ac66` 引入，不在 P2bc，也不是 request_id 入账去重失效。最终 SOURCE 为 `474c831357d4a0165ebcb2912df678f79021b401`。核心修复 `a0f2d315` 只改两个 helper 产品文件；其后按组长补充裁定增加 CLI 文案、规格合同与两格分路回归测试，未修改既有测试断言或放宽不变量。
 
 ## 定因
 
@@ -19,7 +19,7 @@
 - 保留原本地状态读取为 `local_status`；`mcp_send_status` 的 request_id IPC 固定走该路径，恢复 P2bc 的零新增网络等待。
 - 直接调用权威 `status` API 的补查与校验不变；既有 `delivery_status_v1`／`send.py --backlog DELIVERY_ID` 实时查询不变。
 - **口径变化**：`send.py --status REQUEST_ID` 回到本地受理投影，不再为该 IPC 轮询执行实时 Hub 补查。这是为恢复投递关键路径不变量所作的窄化，不冒充仍提供实时补查。
-- P2d-c 已 cherry-pick 为 `bf8f2804d`；cherry-pick 前后 F-P2DC-01 在办 diff 逐字节相同。
+- P2d-c 已依次 cherry-pick 核心修复 `bf8f2804d` 与合同补充 `c471fba91`、`40f8e865a`；首次 cherry-pick 前后 F-P2DC-01 在办 diff 逐字节相同，第二次 tasks.md 追加冲突已保留双方记录，所有在办产品修改仍在工作树。
 
 ## 读数
 
@@ -35,5 +35,28 @@
 | 撤修刀 | rc1；红在 `hosted_body_send_test.go:176` 与 hang `first_cli_acceptance` | `evidence/mutation-restore-remote-status.log` |
 | m8 PG strict | rc0；1967 通过／0 失败／29 具名 SKIP | `evidence/pg-strict-m8.json`、`evidence/pg-strict-summary.json` |
 | run-build-tests | rc0；`BUILD_TESTS_OK helper_profiles=2 python=27 shell=2` | `evidence/run-build-tests.log` |
+
+## 2026-12-05 合同分路补充
+
+组长检查后明确要求修正原 P2d 计划与 delta 中的 request_id 实时补查。现已同步修改 DBL-003、设计、计划附则、proposal／tasks、`send.py` 帮助与 IPC 错误提示：`--status REQUEST_ID` 只读本地受理；`--backlog DELIVERY_ID`／`delivery_status_v1` 保留有界实时 Hub 查询。
+
+新增两格真实 Unix-socket IPC 测试：
+
+- `test_request_id_ipc_local_acceptance_never_queries_hub`：本地已有 delivery_id 仍零 Hub RPC；恢复远端 `status` 的撤修刀红在 `P2D_REQUEST_ID_ZERO_HUB_RPC`。
+- `test_delivery_id_ipc_remains_live_hub_query`：经实际 `_make_delivery_status_handler` 与 WS 夹具取得实时结果；关闭实时查询的刀红在 `P2D_DELIVERY_ID_LIVE_HUB_RESULT`。
+
+| 项目 | 结果 | 原始证据 |
+|---|---|---|
+| helper 状态套件 | 23／23 | `evidence/helper-status-suites-r2.log` |
+| helper outbox 套件 | 54／54 | `evidence/helper-outbound-queue-r2.log` |
+| request_id 撤修刀 | rc1，具名零 RPC 断言红 | `evidence/mutation-request-id-remote-r2.log` |
+| delivery_id 实时性刀 | rc1，具名实时结果断言红 | `evidence/mutation-delivery-id-not-live-r2.log` |
+| OpenSpec strict | rc0，93／93 | `evidence/openspec-strict-r2.log` |
+| 最终 SOURCE／GOMAXPROCS=2／count10 | 两测试及 delay／hang 全绿 | `evidence/fix-final2-gmp2-count10.log` |
+| 最终 SOURCE／默认／count5 | 两测试及 delay／hang 全绿 | `evidence/fix-final2-default-count5.log` |
+| 最终 m8 PG strict | rc0；1967 通过／0 失败／29 具名 SKIP | `evidence/pg-strict-m8-final.json`、`evidence/pg-strict-summary-final.json` |
+| 最终 run-build-tests | rc0；`BUILD_TESTS_OK helper_profiles=2 python=27 shell=2` | `evidence/run-build-tests-final.log` |
+
+兼容性自查：补充过程中曾给每次 `--status` 增加 stderr 提示，整包与隔离 count3 均红在 `EXT_TARGET_CLI_CONFIRM`，四个 resolve 子格连带失败。该提示并非裁定所需，已在 `474c83135` 移除；帮助、模块说明与 IPC 错误提示仍明确分路。修正后 `TestExternalTargetOldAndNewHelperPG` 同环境 count3 全绿（`evidence/ext-target-final-count3-after-stderr-fix.log`），最终整包重跑不沿用失败轮次冒充 rc0。
 
 文件清单与摘要见 `SHA256SUMS`。推送与 `ls-remote` 结果以最终交件消息为准。

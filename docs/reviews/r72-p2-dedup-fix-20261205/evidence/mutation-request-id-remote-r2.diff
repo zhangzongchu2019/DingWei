@@ -1,0 +1,11 @@
+--- /tmp/k31-r72-ipc_listener.before.py	2026-12-05 11:35:00.794593942 -0800
++++ tools/sessionhelper/sessionhelper/ipc_listener.py	2026-12-05 11:35:00.836594458 -0800
+@@ -179,7 +179,7 @@
+             return await _write_one(writer, {"ok":False,"error":"outbound_status_unsupported"})
+         # request_id status is the acceptance/recovery polling contract. Fresh
+         # authoritative delivery-RPC reads use delivery_status_v1 instead.
+-        status = getattr(send_handler, 'status_local', status)
++        status = getattr(send_handler, 'status', status)
+         outcome=await status(msg.get('request_id'))
+         return await _write_one(writer, {"ok":True,"outcome":outcome,"request_id":msg.get('request_id')})
+     if send_body_only:
