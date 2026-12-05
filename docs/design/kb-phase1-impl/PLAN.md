@@ -144,3 +144,9 @@
 - 改造（main）：internal/datad/kb.go（FSGrep 旧面）、server.go:81-82（query/ingest 端点）、server.go:120-130（void audit）；internal/m8（Console 新页＋开关）；internal/specread＋console_openspec_read.go（授权复用，不改其行为）。
 - 新增：真实镜像采集适配、NP 主体映射、Console KB 页、部署配置/运行手册（prodops 协同）、kb-phase1-impl openspec 记录。
 - 不改：helper（本单）、外部 mcpgw、PWA bootstrap、旧 renderer、冻结设计分支、他人分支。
+
+## 8. 门清单增补（2026-12-05，kbpocdemo 冻结期望刷新单）
+
+- 授权：组长第二次停报裁定 dw-dlv_42b9cb56316403dfd19a6790ca4e6b23 第一节第 4 条；证据 docs/reviews/kb-b2-demo-v3-refresh-20261205/REPORT.md。
+- 自本增补起，KB 每批交付门清单**必须包含 internal/kbpocdemo 整包**（PG strict，与 kbpoc／datad 同口径）；B2 及以前批次门清单未列该包，导致 PolicyVersion v2→v3 后冻结期望失配未被批次门捕获（r72 集成门捕获）。
+- **PolicyVersion 变更纪律**：chunk ID 公式含 PolicyVersion（internal/kbpoc/metadata.go makeChunkID），任何政策版本推进都会重算全部 chunk 坐标。凡改 PolicyVersion，必须同批按独立推导口径刷新 internal/kbpocdemo/fixtures/answers.json 冻结期望：以公式重实现推导器先对旧版期望自证精确复现，再换政策输入算新坐标；不得抄引擎实测输出作期望；语料闭集与判定语义零改动；配撤修刀（回退 PolicyVersion 必红在 K3_UNEXPECTED_HIT／K4_FALSE_POSITIVE 具名断言）。
