@@ -305,7 +305,20 @@ func (h *Hub) resumeSessionDeliveryWithdrawals(ctx context.Context, c *sessionCl
 			h.mu.Lock()
 			current := h.sessionClients[c.keyID][c.sessionName] == c
 			h.mu.Unlock()
-			if (!current && c.conn != nil) || !sessionSupportsDeliveryWithdraw(c) {
+			if !current && c.conn != nil {
+				// A timer or first request may hold the replaced connection. Hand
+				// the durable scan to the current capable connection instead of
+				// silently abandoning an intent created after that connection's
+				// own capability-time resume had already finished.
+				h.mu.Lock()
+				replacement := h.sessionClients[c.keyID][c.sessionName]
+				h.mu.Unlock()
+				if replacement != nil && replacement != c && sessionSupportsDeliveryWithdraw(replacement) {
+					h.resumeSessionDeliveryWithdrawals(ctx, replacement)
+				}
+				return
+			}
+			if !sessionSupportsDeliveryWithdraw(c) {
 				return
 			}
 			bound, err := repo.BindSessionDeliveryWithdrawConnection(bounded, intent.DeliveryID, c.keyID, c.sessionName, intent.TargetAgentID, intent.Nonce, c.connSeq)

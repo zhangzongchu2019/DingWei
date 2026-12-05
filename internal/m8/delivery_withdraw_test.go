@@ -203,7 +203,13 @@ func TestDeliveryWithdrawResumeFencesLateNonceAndConnection(t *testing.T) {
 	e.h.mu.Lock()
 	e.h.sessionClients[newTarget.keyID][newTarget.sessionName] = newTarget
 	e.h.mu.Unlock()
-	e.h.resumeSessionDeliveryWithdrawals(e.ctx, newTarget)
+	// A delayed retry may still hold the replaced client. It must hand the
+	// durable scan to the current connection and advance the persisted fence.
+	e.h.resumeSessionDeliveryWithdrawals(e.ctx, oldTarget)
+	intents, err := e.h.Repo.(deliveryWithdrawalRepository).ListSessionDeliveryWithdrawing(e.ctx, newTarget.keyID, newTarget.sessionName, "", 2)
+	if err != nil || len(intents) != 1 || intents[0].ConnectionSeq != 8 {
+		t.Fatalf("P2D_STALE_RESUME_DID_NOT_HANDOFF %+v %v", intents, err)
+	}
 	second := e.targetWS.read(t)
 	if metaString(second.Meta, "nonce") != nonce || metaString(second.Meta, "delivery_id") != id {
 		t.Fatalf("P2D_RESUME_NOT_IDEMPOTENT first=%+v second=%+v", first.Meta, second.Meta)
