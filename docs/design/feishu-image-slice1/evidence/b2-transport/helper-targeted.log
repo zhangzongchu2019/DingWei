@@ -1,0 +1,43 @@
+test_04_generated_module_matches_go_const_block (tests.test_hub_notice_no_inject.HubMetaSameSourceTest.test_04_generated_module_matches_go_const_block) ... ok
+test_05_go_block_pins_the_two_notice_types (tests.test_hub_notice_no_inject.HubMetaSameSourceTest.test_05_go_block_pins_the_two_notice_types) ... ok
+test_06_helper_branch_keys_off_generated_constants (tests.test_hub_notice_no_inject.HubMetaSameSourceTest.test_06_helper_branch_keys_off_generated_constants) ... ok
+test_07_helper_source_carries_no_hardcoded_notice_literals (tests.test_hub_notice_no_inject.HubMetaSameSourceTest.test_07_helper_source_carries_no_hardcoded_notice_literals)
+机器钉住「不得另抄字面量」这条,不靠人记得。 ... ok
+test_07b_m4_goes_red_when_a_literal_lands_in_routing (tests.test_hub_notice_no_inject.HubMetaSameSourceTest.test_07b_m4_goes_red_when_a_literal_lands_in_routing)
+M4 的反向对照（R3-B）：往 routing.py 塞一个字面量，M4 的判据必须命中。 ... ok
+test_08_packaging_contract_registers_hub_meta (tests.test_hub_notice_no_inject.HubMetaSameSourceTest.test_08_packaging_contract_registers_hub_meta)
+判据(打包合同):sessionhelper.spec 的 hiddenimports 必须显式登记 hub_meta。 ... ok
+test_01_business_delivery_still_enters_injection_path (tests.test_hub_notice_no_inject.HubNoticeNoInjectTest.test_01_business_delivery_still_enters_injection_path)
+判据①(阳格):type=delivery + ack_required 的普通业务投递仍必须被注入。 ... ok
+test_01b_plain_business_message_still_enters_injection_path (tests.test_hub_notice_no_inject.HubNoticeNoInjectTest.test_01b_plain_business_message_still_enters_injection_path)
+判据①(阳格·真正对变异敏感的那一格):不带 delivery 元数据的业务消息仍须被注入。 ... ok
+test_01c_no_mirror_business_message_still_enters_injection_path (tests.test_hub_notice_no_inject.HubNoticeNoInjectTest.test_01c_no_mirror_business_message_still_enters_injection_path)
+判据①(阳格·T-045 的原始受害形状):no_mirror=true 的业务信封仍须被注入。 ... ok
+test_02_notice_leaves_trace_with_coordinates_but_no_body (tests.test_hub_notice_no_inject.HubNoticeNoInjectTest.test_02_notice_leaves_trace_with_coordinates_but_no_body)
+判据②(阳格):通知必须留痕,且留痕要能定位;正文不得进日志。 ... ok
+test_03_notice_is_not_injected_on_any_path (tests.test_hub_notice_no_inject.HubNoticeNoInjectTest.test_03_notice_is_not_injected_on_any_path)
+判据③(阴格):两类通知都不得注入 CLI ⇒ 断言「没有新增轮次」。 ... ok
+test_03b_notice_does_not_swallow_the_next_business_message (tests.test_hub_notice_no_inject.HubNoticeNoInjectTest.test_03b_notice_does_not_swallow_the_next_business_message)
+判据③的邻格:同一条连接上「通知 + 业务」先后到达,业务仍须被注入。 ... ok
+test_03c_helper_does_not_write_into_the_real_home (tests.test_hub_notice_no_inject.HubNoticeNoInjectTest.test_03c_helper_does_not_write_into_the_real_home)
+本文件自己的卫生格:跑完不得在真 HOME 留下 provision 残留。 ... ok
+test_absolute_cleanup (tests.test_feishu_media.CacheTest.test_absolute_cleanup) ... ok
+test_terminal_cleanup (tests.test_feishu_media.CacheTest.test_terminal_cleanup) ... ok
+test_tombstone_blocks_refetch (tests.test_feishu_media.CacheTest.test_tombstone_blocks_refetch) ... ok
+test_write_modes (tests.test_feishu_media.CacheTest.test_write_modes) ... ok
+test_asset_integrity_mismatch (tests.test_feishu_media.FetchTest.test_asset_integrity_mismatch) ... ok
+test_chunk_binding_mismatch (tests.test_feishu_media.FetchTest.test_chunk_binding_mismatch) ... ok
+test_fetch_ok (tests.test_feishu_media.FetchTest.test_fetch_ok) ... ok
+test_inflight_window (tests.test_feishu_media.FetchTest.test_inflight_window) ... ok
+test_manifest_sha_mismatch (tests.test_feishu_media.FetchTest.test_manifest_sha_mismatch) ... ok
+test_tombstoned_delivery_refused (tests.test_feishu_media.FetchTest.test_tombstoned_delivery_refused) ... ok
+test_dimension_mismatch (tests.test_feishu_media.VerifyImageTest.test_dimension_mismatch) ... ok
+test_oversize (tests.test_feishu_media.VerifyImageTest.test_oversize) ... ok
+test_png_ok (tests.test_feishu_media.VerifyImageTest.test_png_ok) ... ok
+test_small_rejected (tests.test_feishu_media.VerifyImageTest.test_small_rejected) ... ok
+test_unsupported_format (tests.test_feishu_media.VerifyImageTest.test_unsupported_format) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 1.201s
+
+OK

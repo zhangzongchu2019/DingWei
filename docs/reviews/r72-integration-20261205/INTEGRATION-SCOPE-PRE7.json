@@ -1,0 +1,14 @@
+{
+ "candidate_pre7_non_docs_paths": 219,
+ "union_of_item_product_paths": 219,
+ "candidate_only": [],
+ "union_only": [],
+ "per_item_counts": {
+  "tree-b": 53,
+  "backlog": 68,
+  "extcap": 1,
+  "r14": 4,
+  "kb": 51,
+  "lite": 56
+ }
+}

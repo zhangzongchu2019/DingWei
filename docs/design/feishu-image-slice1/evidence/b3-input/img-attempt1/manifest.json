@@ -1,0 +1,24 @@
+{
+  "markers": [
+    {
+      "marker": "4E8A910C",
+      "path": "/home/is3/dw-imgslice1/docs/design/feishu-image-slice1/evidence/b3-input/img/marker-4E8A910C.png",
+      "sha256": "066fa3350157bfa3fa53b399a58a5358458349a3ee39bfd1ce587d73adc38359"
+    },
+    {
+      "marker": "4EAF891A",
+      "path": "/home/is3/dw-imgslice1/docs/design/feishu-image-slice1/evidence/b3-input/img/marker-4EAF891A.png",
+      "sha256": "017b3910faab31df4091852708dd6fe79cc10c9e672715fdb2b744ff43f6233a"
+    },
+    {
+      "marker": "E0F661FA",
+      "path": "/home/is3/dw-imgslice1/docs/design/feishu-image-slice1/evidence/b3-input/img/marker-E0F661FA.png",
+      "sha256": "3853e5d9842bed95f75b7db70d0d9494d2fd57074777bfe40218a3e62d7a0e26"
+    }
+  ],
+  "negative": {
+    "marker": "78B986A6",
+    "path": "/home/is3/dw-imgslice1/docs/design/feishu-image-slice1/evidence/b3-input/img/marker-78B986A6.png",
+    "sha256": "58c42a4b2663262b4c8019c842443a04749f463840c3d91249adc471da5021bb"
+  }
+}

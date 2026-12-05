@@ -1,0 +1,39 @@
+........................[driver-adapter] started, driver=codex
+.[driver-adapter] deliver id=dw-dlv_ffffffffffffffffffffffffffffffff -> processing (awaiting turn/start response)
+[driver-adapter] started, driver=codex
+[driver-adapter] deliver id=dw-dlv_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee -> processing (awaiting turn/start response)
+[driver-adapter][WARN] driver unavailable (app-server connection lost); deliveries fail until reconnect
+/home/is3/dw-imgslice1/tools/sessionhelper/sessionhelper/codexDriver.py:953: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='utf-8'>
+  self._rpc.stop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/is3/dw-imgslice1/tools/sessionhelper/sessionhelper/codexDriver.py:953: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  self._rpc.stop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/is3/dw-imgslice1/tools/sessionhelper/sessionhelper/codexDriver.py:953: ResourceWarning: unclosed file <_io.TextIOWrapper name=7 encoding='utf-8'>
+  self._rpc.stop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+[delivery][ALERT][TIMEOUT] id=dw-dlv_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee terminal_timeout; admission/terminal not assumed; no automatic replay
+.[driver-adapter] started, driver=codex
+[driver-adapter] deliver id=dw-dlv_11111111111111111111111111111111 -> processing (awaiting turn/start response)
+.[driver-adapter] started, driver=codex
+[driver-adapter] deliver id=dw-dlv_22222222222222222222222222222222 -> processing (awaiting turn/start response)
+[driver-adapter][WARN] driver unavailable (app-server connection lost); deliveries fail until reconnect
+/home/is3/dw-imgslice1/tools/sessionhelper/sessionhelper/codexDriver.py:953: ResourceWarning: unclosed file <_io.TextIOWrapper name=9 encoding='utf-8'>
+  self._rpc.stop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+[delivery][ALERT][TIMEOUT] id=dw-dlv_ffffffffffffffffffffffffffffffff terminal_timeout; admission/terminal not assumed; no automatic replay
+[driver-adapter][WARN] driver unavailable (app-server connection lost); deliveries fail until reconnect
+/home/is3/dw-imgslice1/tools/sessionhelper/sessionhelper/codexDriver.py:953: ResourceWarning: unclosed file <_io.TextIOWrapper name=6 encoding='utf-8'>
+  self._rpc.stop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/is3/dw-imgslice1/tools/sessionhelper/sessionhelper/codexDriver.py:953: ResourceWarning: unclosed file <_io.TextIOWrapper name=8 encoding='utf-8'>
+  self._rpc.stop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/is3/dw-imgslice1/tools/sessionhelper/sessionhelper/codexDriver.py:953: ResourceWarning: unclosed file <_io.TextIOWrapper name=10 encoding='utf-8'>
+  self._rpc.stop()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....
+----------------------------------------------------------------------
+Ran 31 tests in 11.733s
+
+OK

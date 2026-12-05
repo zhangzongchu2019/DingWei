@@ -1,0 +1,97 @@
+{
+  "driver": "codex",
+  "path": "DriverAdapter->CodexProtocolDriver->real app-server",
+  "bin": "/home/is3/.codex-qwen38maxkhovvob4/packages/app-server-daemon/releases/0.174.0-x86_64-unknown-linux-musl/bin/codex",
+  "runs": [
+    {
+      "idx": 0,
+      "marker": "4E8A910C",
+      "with_image": true,
+      "delivery_id": "dw-dlv_e9014825670acd258b5f2fdfec04493b",
+      "image_sha256": "066fa3350157bfa3fa53b399a58a5358458349a3ee39bfd1ce587d73adc38359",
+      "image": "/home/is3/dw-imgslice1/docs/design/feishu-image-slice1/evidence/b3-input/img/marker-4E8A910C.png",
+      "receipt_state": "done",
+      "receipt_detail": "turn status=completed\nreconcile={\"queried_at\":1796353926.9037662}",
+      "agent_texts": [
+        "4E",
+        "8A910C"
+      ],
+      "hit": true,
+      "turn_input_types": [
+        [
+          "text",
+          "localImage"
+        ]
+      ],
+      "media_failure_notices": [],
+      "lease_released": true
+    },
+    {
+      "idx": 1,
+      "marker": "4EAF891A",
+      "with_image": true,
+      "delivery_id": "dw-dlv_182cabc7c408a3df48455061d4877145",
+      "image_sha256": "017b3910faab31df4091852708dd6fe79cc10c9e672715fdb2b744ff43f6233a",
+      "image": "/home/is3/dw-imgslice1/docs/design/feishu-image-slice1/evidence/b3-input/img/marker-4EAF891A.png",
+      "receipt_state": "done",
+      "receipt_detail": "turn status=completed\nreconcile={\"queried_at\":1796353941.9289694,\"evidence\":{\"thread_id\":\"01a23f09-c905-7902-b280-a399f360586b\",\"turn_id\":\"01a23f09-ca16-7062-90d0-0e7861fa4639\",\"client_id\":\"dw-dlv_182",
+      "agent_texts": [
+        "4EAF891",
+        "A"
+      ],
+      "hit": true,
+      "turn_input_types": [
+        [
+          "text",
+          "localImage"
+        ]
+      ],
+      "media_failure_notices": [],
+      "lease_released": true
+    },
+    {
+      "idx": 2,
+      "marker": "E0F661FA",
+      "with_image": true,
+      "delivery_id": "dw-dlv_406c62f267be28582e7cf1a858fc9430",
+      "image_sha256": "3853e5d9842bed95f75b7db70d0d9494d2fd57074777bfe40218a3e62d7a0e26",
+      "image": "/home/is3/dw-imgslice1/docs/design/feishu-image-slice1/evidence/b3-input/img/marker-E0F661FA.png",
+      "receipt_state": "done",
+      "receipt_detail": "turn status=completed",
+      "agent_texts": [
+        "EOF661",
+        "FA"
+      ],
+      "hit": false,
+      "turn_input_types": [
+        [
+          "text",
+          "localImage"
+        ]
+      ],
+      "media_failure_notices": [],
+      "lease_released": true
+    },
+    {
+      "idx": 3,
+      "marker": "78B986A6",
+      "with_image": false,
+      "delivery_id": "dw-dlv_89f0b4294ab475c874a66d8188267752",
+      "receipt_state": "done",
+      "receipt_detail": "turn status=completed",
+      "agent_texts": [
+        "NOIMAGE"
+      ],
+      "hit": true,
+      "turn_input_types": [
+        [
+          "text"
+        ]
+      ],
+      "media_failure_notices": []
+    }
+  ],
+  "hits": 2,
+  "n": 3,
+  "negative_hit": true
+}

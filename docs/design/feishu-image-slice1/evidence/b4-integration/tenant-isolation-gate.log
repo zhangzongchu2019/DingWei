@@ -1,0 +1,26 @@
+  ⑩ 领域表已出现租户列 23 处 —— 触发乙组四项负测前置（逐领域验）：
+      extseat	internal/store/migrate/migrations/0105_extseat.sql:1:np_external_principal.tenant_key
+      fileservice	internal/fileservice/repository.go:59:feishu_private_media.tenant
+      identity	internal/identity/feishu_inbound_media.sql:1:np_feishu_media_binding.tenant
+      store	internal/store/migrate/migrations/0117_live_consent_targets.sql:1:np_consent_target_audit.tenant_key
+      store	internal/store/migrate/migrations/0117_live_consent_targets.sql:1:np_consent_target_member.tenant_key
+      store	internal/store/migrate/migrations/0117_live_consent_targets.sql:1:np_consent_target_policy.tenant_key
+      store	internal/store/migrate/migrations/0118_feishu_reply_route_phase1.sql:1:np_fr1_outbound_intent.tenant
+      store	internal/store/migrate/migrations/0118_feishu_reply_route_phase1.sql:1:np_fr1_reply_operation.tenant
+      store	internal/store/migrate/migrations/0118_feishu_reply_route_phase1.sql:1:np_fr1_sent_map.tenant
+      store	internal/store/migrate/migrations/0119_feishu_account_observation.sql:1:np_feishu_account_observation.tenant_key
+    · extseat：四项均已就位 ✓
+✗ 领域 fileservice 已有租户列，但其乙组负测尚未就位（§22.2a #3 四项须【同时】验）：
+    缺：YIZU_PEP_BEFORE_RESOLVE(fileservice)
+    缺：YIZU_DENY_NOT_EMPTY_SET(fileservice)
+    缺：YIZU_EXISTENCE_INDISTINGUISHABLE(fileservice)
+    缺：YIZU_MINIMAL_DENY_AUDIT(fileservice)
+✗ 领域 identity 已有租户列，但其乙组负测尚未就位（§22.2a #3 四项须【同时】验）：
+    缺：YIZU_PEP_BEFORE_RESOLVE(identity)
+    缺：YIZU_DENY_NOT_EMPTY_SET(identity)
+    缺：YIZU_EXISTENCE_INDISTINGUISHABLE(identity)
+    缺：YIZU_MINIMAL_DENY_AUDIT(identity)
+    · store：四项均已就位 ✓
+  🔴 四项须同时满足，缺一即不得判隔离成立 —— 尤其 PEP 前置拒与 deny 语义【须分开验】，
+     只验后者会让「先查了再拒」通过验收（查询已落到库上，跨租户读实际发生过）。
+  🔴 且须【逐领域】各验各的：别的领域挂了标记，不能替这个领域作数（SA-14）。

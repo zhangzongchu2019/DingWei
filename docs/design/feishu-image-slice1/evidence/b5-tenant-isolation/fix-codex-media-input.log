@@ -1,0 +1,54 @@
+HELPER_SUITE python=/tmp/qwen-defguide-venv/bin/python3 version=3.12.3 driver=codex pattern=test_feishu_media_input.py
+HELPER_SUITE_PROFILE selected=codex actual_SH_DRIVER=codex
+test_claude_branch_passes_media (test_feishu_media_input.AdapterMediaTest.test_claude_branch_passes_media) ... ok
+test_control_guard_media_never_control (test_feishu_media_input.AdapterMediaTest.test_control_guard_media_never_control) ... ok
+test_delayed_native_read_survives_cleanup (test_feishu_media_input.AdapterMediaTest.test_delayed_native_read_survives_cleanup) ... ok
+test_prepare_failure_rewrites_and_reports (test_feishu_media_input.AdapterMediaTest.test_prepare_failure_rewrites_and_reports) ... ok
+test_prepare_resolves_and_leases (test_feishu_media_input.AdapterMediaTest.test_prepare_resolves_and_leases) ... ok
+test_terminal_releases_lease (test_feishu_media_input.AdapterMediaTest.test_terminal_releases_lease) ... ok
+test_lease_protects_expired_asset_until_release (test_feishu_media_input.CacheLeaseTest.test_lease_protects_expired_asset_until_release) ... ok
+test_remaining_lifetime_and_resolve (test_feishu_media_input.CacheLeaseTest.test_remaining_lifetime_and_resolve) ... ok
+test_failed_media_attempt_then_placeholder_text_redelivery_proceeds (test_feishu_media_input.ClaudeTypedInputTest.test_failed_media_attempt_then_placeholder_text_redelivery_proceeds) ... ok
+test_frame_budget_exceeded_no_turn (test_feishu_media_input.ClaudeTypedInputTest.test_frame_budget_exceeded_no_turn) ... ok
+test_image_block_ordered_after_text (test_feishu_media_input.ClaudeTypedInputTest.test_image_block_ordered_after_text) ... ok
+test_path_escape_refused (test_feishu_media_input.ClaudeTypedInputTest.test_path_escape_refused) ... ok
+test_read_sha_mismatch_no_frame (test_feishu_media_input.ClaudeTypedInputTest.test_read_sha_mismatch_no_frame) ... ok
+test_same_delivery_image_swap_refused (test_feishu_media_input.ClaudeTypedInputTest.test_same_delivery_image_swap_refused) ... ok
+test_text_then_media_upgrade_refused (test_feishu_media_input.ClaudeTypedInputTest.test_text_then_media_upgrade_refused) ... ok
+test_failed_media_attempt_then_placeholder_text_redelivery_proceeds (test_feishu_media_input.CodexTypedInputTest.test_failed_media_attempt_then_placeholder_text_redelivery_proceeds) ... ok
+test_local_image_input_ordered_after_text (test_feishu_media_input.CodexTypedInputTest.test_local_image_input_ordered_after_text) ... ok
+test_path_escape_refused_before_submission (test_feishu_media_input.CodexTypedInputTest.test_path_escape_refused_before_submission) ... ok
+test_pure_text_store_hash_unchanged (test_feishu_media_input.CodexTypedInputTest.test_pure_text_store_hash_unchanged) ... ok
+test_read_sha_mismatch_refused (test_feishu_media_input.CodexTypedInputTest.test_read_sha_mismatch_refused) ... ok
+test_same_delivery_image_swap_refused_no_second_turn (test_feishu_media_input.CodexTypedInputTest.test_same_delivery_image_swap_refused_no_second_turn) ... ok
+test_text_then_media_upgrade_refused (test_feishu_media_input.CodexTypedInputTest.test_text_then_media_upgrade_refused) ... ok
+test_unknown_redelivery_never_second_turn (test_feishu_media_input.CodexTypedInputTest.test_unknown_redelivery_never_second_turn) ... ok
+test_descriptor_integrity_mismatch (test_feishu_media_input.DispatchResolverTest.test_descriptor_integrity_mismatch) ... ok
+test_fresh_asset_resolves (test_feishu_media_input.DispatchResolverTest.test_fresh_asset_resolves) ... ok
+test_missing_asset_fetch_failed (test_feishu_media_input.DispatchResolverTest.test_missing_asset_fetch_failed) ... ok
+test_near_expiry_no_new_commit (test_feishu_media_input.DispatchResolverTest.test_near_expiry_no_new_commit) ... ok
+test_unsupported_driver (test_feishu_media_input.DispatchResolverTest.test_unsupported_driver) ... ok
+test_full_chain_delayed_read_survives_cleanup (test_feishu_media_input.FullChainFakeCodexTest.test_full_chain_delayed_read_survives_cleanup) ... [driver-adapter] started, driver=codex
+ok
+test_full_chain_local_image_delivered (test_feishu_media_input.FullChainFakeCodexTest.test_full_chain_local_image_delivered) ... [driver-adapter][FAILED] id=dw-dlv_ffffffffffffffffffffffffffffffff deliver raised: unable to open database file
+[driver-adapter] started, driver=codex
+[driver-adapter] deliver id=dw-dlv_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee -> processing (awaiting turn/start response)
+[delivery][ALERT][TIMEOUT] id=dw-dlv_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee terminal_timeout; admission/terminal not assumed; no automatic replay
+ok
+test_full_chain_near_expiry_honest_placeholder (test_feishu_media_input.FullChainFakeCodexTest.test_full_chain_near_expiry_honest_placeholder) ... [driver-adapter] started, driver=codex
+[driver-adapter] deliver id=dw-dlv_11111111111111111111111111111111 -> processing (awaiting turn/start response)
+ok
+test_full_chain_redelivery_no_second_turn (test_feishu_media_input.FullChainFakeCodexTest.test_full_chain_redelivery_no_second_turn) ... [driver-adapter] started, driver=codex
+[driver-adapter][FAILED] id=dw-dlv_11111111111111111111111111111111 deliver raised: unable to open database file
+[driver-adapter] deliver id=dw-dlv_22222222222222222222222222222222 -> processing (turn=turn_fake status=inProgress)
+[driver-adapter][WARN] driver unavailable (app-server connection lost); deliveries fail until reconnect
+ok
+test_failure_placeholder_replaces_success_claim (test_feishu_media_input.LogicalDigestTest.test_failure_placeholder_replaces_success_claim) ... ok
+test_media_digest_versioned_order_and_manifest (test_feishu_media_input.LogicalDigestTest.test_media_digest_versioned_order_and_manifest) ... ok
+test_pure_text_digest_unchanged (test_feishu_media_input.LogicalDigestTest.test_pure_text_digest_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 13.359s
+
+OK
+rc=0

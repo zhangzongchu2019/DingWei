@@ -1,0 +1,20 @@
+test_absolute_cleanup (tests.test_feishu_media.CacheTest.test_absolute_cleanup) ... ok
+test_terminal_cleanup (tests.test_feishu_media.CacheTest.test_terminal_cleanup) ... ok
+test_tombstone_blocks_refetch (tests.test_feishu_media.CacheTest.test_tombstone_blocks_refetch) ... ok
+test_write_modes (tests.test_feishu_media.CacheTest.test_write_modes) ... ok
+test_asset_integrity_mismatch (tests.test_feishu_media.FetchTest.test_asset_integrity_mismatch) ... ok
+test_chunk_binding_mismatch (tests.test_feishu_media.FetchTest.test_chunk_binding_mismatch) ... ok
+test_fetch_ok (tests.test_feishu_media.FetchTest.test_fetch_ok) ... ok
+test_inflight_window (tests.test_feishu_media.FetchTest.test_inflight_window) ... ok
+test_manifest_sha_mismatch (tests.test_feishu_media.FetchTest.test_manifest_sha_mismatch) ... ok
+test_tombstoned_delivery_refused (tests.test_feishu_media.FetchTest.test_tombstoned_delivery_refused) ... ok
+test_dimension_mismatch (tests.test_feishu_media.VerifyImageTest.test_dimension_mismatch) ... ok
+test_oversize (tests.test_feishu_media.VerifyImageTest.test_oversize) ... ok
+test_png_ok (tests.test_feishu_media.VerifyImageTest.test_png_ok) ... ok
+test_small_rejected (tests.test_feishu_media.VerifyImageTest.test_small_rejected) ... ok
+test_unsupported_format (tests.test_feishu_media.VerifyImageTest.test_unsupported_format) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.099s
+
+OK

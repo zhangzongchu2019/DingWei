@@ -66,6 +66,7 @@ from .self_update import (SelfUpdater, UpdateRejected, receipt as update_receipt
                           status_loop as update_status_loop)
 
 DELIVERY_ACK_RECOVERY_GRACE_SECONDS = 3.0
+FEISHU_MEDIA_DISPATCH_WAIT = 60.0
 
 
 
@@ -314,6 +315,11 @@ class SessionHelper(SubAgentConnection):
         # File capability responses are control-plane messages. They must be
         # consumed here and never reach the inbox, CLI, LLM, or logs.
         self.file_ticket_waiters: dict[str, asyncio.Future] = {}
+        from .feishu_media import FeishuMediaCache, FeishuMediaClient
+        self.feishu_media_cache = FeishuMediaCache(cfg.state_dir)
+        self.feishu_media_client = FeishuMediaClient(self.feishu_media_cache)
+        self._feishu_media_futures: dict[str, asyncio.Future] = {}
+        self._feishu_media_failure_notices: list[dict] = []
         from .outbound_receipt import OutboundReceiptBroker
         self.outbound_receipts = OutboundReceiptBroker((cfg.session_name, cfg.session_full_name, cfg.registered_session_name), resolve_targets=getattr(cfg,"target_resolve_enabled",False))
         # R60-③ heartbeat_report: same control-plane discipline, own nonce map.
@@ -382,7 +388,11 @@ class SessionHelper(SubAgentConnection):
         if self.cfg.mode == "driver":
             from .driver_adapter import DriverAdapter
 
-            return DriverAdapter(self.cfg)
+            adapter = DriverAdapter(self.cfg)
+            adapter.feishu_media_cache = self.feishu_media_cache
+            adapter.feishu_media_resolver = self._resolve_feishu_media_for_dispatch
+            adapter.on_media_failure = self._report_feishu_media_failure
+            return adapter
         if self.cfg.mode == "llm":
             return LLMAdapter(self.cfg)
         if self.cfg.mode == "cli":
@@ -777,6 +787,77 @@ class SessionHelper(SubAgentConnection):
             waiter.set_result({key: meta.get(key) for key in
                                ("ok", "token", "expires_at", "public_base_url", "session", "error")})
 
+    async def _fetch_feishu_media(self, ws, delivery_id: str, descriptor: dict, future=None) -> None:
+        # Bounded private fetch; failures log a closed-set reason, never bytes,
+        # image_key, credentials or reusable URLs. The delivery itself continues
+        # through the normal placeholder path; B3 binds the cached image to input.
+        import time as _time
+        try:
+            path = await self.feishu_media_client.fetch(ws, self.book, descriptor, delivery_id)
+            asset_id = str(descriptor.get("asset_id") or "")
+            self.feishu_media_cache.mark_terminal(asset_id, _time.time())
+            print(f"[feishu-media] cached delivery={delivery_id} bytes={path.stat().st_size}", flush=True)
+            if future is not None and not future.done():
+                future.set_result(True)
+        except Exception as exc:
+            print(f"[feishu-media] fetch_failed delivery={delivery_id} reason={type(exc).__name__}", flush=True)
+            if future is not None and not future.done():
+                future.set_result(False)
+
+    def _resolve_feishu_media_for_dispatch(self, command, driver):
+        """B3 dispatch-point resolution: capability, cache, integrity, expiry.
+
+        Returns (media, reason). The path is constructed only by the private
+        cache; near-expiry assets never start a new model commit.
+        """
+        import time as _time
+        from .feishu_media import NEAR_EXPIRY_GUARD
+        descriptor = command.media or {}
+        if not getattr(driver, "feishu_image_input_ok", False):
+            return None, "unsupported"
+        cache = self.feishu_media_cache
+        asset_id = str(descriptor.get("asset_id") or "")
+        record = cache.resolve(asset_id)
+        if record is None:
+            return None, "fetch_failed"
+        if record["sha256"] != str(descriptor.get("asset_sha") or "") or \
+                record["manifest_sha"] != str(descriptor.get("manifest_sha") or ""):
+            return None, "integrity"
+        remaining = cache.remaining_lifetime(asset_id, _time.time())
+        if remaining is None or remaining <= NEAR_EXPIRY_GUARD:
+            return None, "expired"
+        return record, ""
+
+    def _report_feishu_media_failure(self, delivery_id: str, descriptor: dict, reason: str) -> None:
+        # Called from the adapter dispatch thread; the worker loop drains and
+        # sends on the event loop. Closed-set reason only, never bytes or keys.
+        from .protocol import envelope, session_addr
+        notice = envelope(
+            session_addr("workpulse", self.book.key_id), "", self.book.self_addr,
+            {"type": "feishu_media_failed", "delivery_id": str(delivery_id),
+             "manifest_sha": str((descriptor or {}).get("manifest_sha") or ""),
+             "reason": str(reason), "no_mirror": True, "system": True})
+        self._feishu_media_failure_notices.append(notice)
+
+    async def _drain_feishu_media_failure_notices(self, ws) -> None:
+        notices = getattr(self, "_feishu_media_failure_notices", None)
+        while notices:
+            notice = notices[0]
+            try:
+                await ws.send(json.dumps(notice, ensure_ascii=False))
+            except Exception:
+                break
+            notices.pop(0)
+
+    async def feishu_media_cleanup_loop(self) -> None:
+        import time as _time
+        while True:
+            await asyncio.sleep(3600)
+            try:
+                await asyncio.to_thread(self.feishu_media_cache.cleanup, _time.time())
+            except Exception:
+                pass
+
     def _bind_connection_agent_identity(self, response_headers):
         self._connection_agent_id = ""
         adapter = getattr(self, "adapter", None)
@@ -934,6 +1015,7 @@ class SessionHelper(SubAgentConnection):
              "helper_update_v1": bool(env_get("SH_UPDATE_LAUNCHER", "")) and sys.platform.startswith("linux") and bool(getattr(self, "enroll_credential", None)),
              # 只作 Hub 统计（组长裁定 C）；附注是否附加由 upload_addendum_due 在合并时自判。
              "file_upload_v1": self.upload_configured(),
+             "feishu_image_input_v1": self.cfg.mode == "driver",
              **(self.sub_agent_capabilities() if getattr(self, 'sub_agents', None) is not None else {}),
              **(outbound_capabilities or {})},
         )
@@ -941,6 +1023,10 @@ class SessionHelper(SubAgentConnection):
     async def _run_once(self) -> None:
         import websockets, time
 
+        try:
+            self.feishu_media_cache.cleanup(time.time())
+        except Exception:
+            pass
         self._connection_agent_id = ""
         self._connection_delivery_ack_source = ""
         self._connection_queue_full_ack = False
@@ -1060,6 +1146,7 @@ class SessionHelper(SubAgentConnection):
                         update_status_loop(self, ws),
                         self.outbox_loop(ws),
                         self.mirror_loop(ws),
+                        self.feishu_media_cleanup_loop() if getattr(self, "feishu_media_cache", None) is not None else asyncio.Event().wait(),
                     ])
                 finally:
                     self._connection_agent_id = ""
@@ -1119,6 +1206,9 @@ class SessionHelper(SubAgentConnection):
                 continue
             if self.is_file_capability_response(env):
                 self.handle_file_capability_response(env)
+                continue
+            media_client = getattr(self, "feishu_media_client", None)
+            if media_client is not None and media_client.handle_response(env):
                 continue
             if is_spec_grant_response_envelope(env):
                 # Stale control-plane replies must never reach a model turn.
@@ -1550,6 +1640,11 @@ class SessionHelper(SubAgentConnection):
         delivery_id = str((env.get("meta") or {}).get("delivery_id") or "").strip()
         if not delivery_id:
             return
+        media_desc = (env.get("meta") or {}).get("feishu_media")
+        if isinstance(media_desc, dict) and self.cfg.mode == "driver":
+            future = asyncio.get_running_loop().create_future()
+            self._feishu_media_futures[delivery_id] = future
+            asyncio.ensure_future(self._fetch_feishu_media(ws, delivery_id, media_desc, future))
         # 🔴 移植自部署版(T-048,三处「覆盖即丢」中最危险的一处):
         # 离线补发路径此前没有这层跳过,某席离线一段时间后上线,补发会把
         # 在线清单/上线指南/skill 推送当作正常内容**注入 CLI 对话**。
@@ -1653,6 +1748,9 @@ class SessionHelper(SubAgentConnection):
                     break
                 await asyncio.sleep(min(0.05, remaining))
         while True:
+            drain_media_notices = getattr(self, "_drain_feishu_media_failure_notices", None)
+            if drain_media_notices is not None:
+                await drain_media_notices(ws)
             if self.cfg.mode == "cli" and hasattr(getattr(self,"adapter",None),"set_safety_pending"):
                 await asyncio.to_thread(self.adapter.set_safety_pending, await asyncio.to_thread(self.delivery_inbox.pending_count))
             item = await claim_delivery_for_connection(self.delivery_inbox)
@@ -1661,6 +1759,18 @@ class SessionHelper(SubAgentConnection):
                 continue
             delivery_id, env = item
             release_task = None
+            if self.cfg.mode == 'driver' and isinstance((env.get('meta') or {}).get('feishu_media'), dict):
+                # B3: the typed input must carry the cached image; wait for the
+                # bounded fetch before dispatch. On timeout/failure the adapter
+                # rewrites the body to an honest failure placeholder.
+                future = self._feishu_media_futures.get(delivery_id)
+                if future is not None and not future.done():
+                    try:
+                        await asyncio.wait_for(asyncio.shield(future), timeout=FEISHU_MEDIA_DISPATCH_WAIT)
+                    except Exception:
+                        pass
+                if future is not None and future.done():
+                    self._feishu_media_futures.pop(delivery_id, None)
             try:
                 if self.cfg.mode == "cli" and hasattr(self.adapter, "is_idle"):
                     try:

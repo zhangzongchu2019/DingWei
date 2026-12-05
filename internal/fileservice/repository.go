@@ -56,6 +56,13 @@ body BLOB NOT NULL, created_at TEXT NOT NULL);`); err != nil {
 		db.Close()
 		return nil, err
 	}
+	if _, err = db.Exec(`CREATE TABLE IF NOT EXISTS feishu_private_media (
+id TEXT PRIMARY KEY, tenant TEXT NOT NULL, media_type TEXT NOT NULL, sha256 TEXT NOT NULL,
+body BLOB NOT NULL, size_bytes INTEGER NOT NULL, created_at TEXT NOT NULL, expires_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS feishu_private_media_expiry ON feishu_private_media(expires_at);`); err != nil {
+		db.Close()
+		return nil, err
+	}
 	for _, column := range []struct{ name, ddl string }{
 		{"archived", `ALTER TABLE files ADD COLUMN archived INTEGER NOT NULL DEFAULT 0`},
 		{"retention_class", `ALTER TABLE files ADD COLUMN retention_class TEXT NOT NULL DEFAULT 'temporary'`},

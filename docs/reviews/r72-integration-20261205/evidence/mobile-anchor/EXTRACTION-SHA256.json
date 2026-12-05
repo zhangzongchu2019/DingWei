@@ -1,0 +1,20 @@
+{
+ "main-old-anchor": {
+  "rev": "c3423c47",
+  "anchor": "fmt.Fprintf(w, `",
+  "raw_sha256": "1a4fa9550fdaf1c4969697ee0b0b352f26f1503deb37b5bdaee5efd571e519db",
+  "raw_len": 2271,
+  "served_sha256": "c480e1bc86821a6035193a9311d6e57759861df859b68048d16bcde193ecfcd9",
+  "served_len": 2285
+ },
+ "candidate-new-anchor": {
+  "rev": "HEAD",
+  "anchor": "fmt.Fprintf(h.legacyLoginWriter(w), `",
+  "raw_sha256": "1a4fa9550fdaf1c4969697ee0b0b352f26f1503deb37b5bdaee5efd571e519db",
+  "raw_len": 2271,
+  "served_sha256": "c480e1bc86821a6035193a9311d6e57759861df859b68048d16bcde193ecfcd9",
+  "served_len": 2285
+ },
+ "raw_identical": true,
+ "note": "lite L03 commit 3180b5a26 changed only the Fprintf writer wrapper (w -> h.legacyLoginWriter(w)); extracted login template bytes identical to main. Anchor fix is test-only, zero assertion change."
+}

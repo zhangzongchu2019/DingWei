@@ -1,0 +1,4 @@
+K4_remove_manifest_binding: rc=1 red_on_business=True marker=yes
+K5_remove_live_target_recheck: rc=1 red_on_business=True marker=yes
+RESTORE: rc=0 all_green=True
+KNIVES_RESULT K4_red=True K5_red=True restore_green=True

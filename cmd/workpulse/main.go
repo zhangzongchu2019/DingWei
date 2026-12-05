@@ -324,6 +324,7 @@ func run(logger *slog.Logger) error {
 	}
 	configurePilotQuestionFeishu(prefixHub, feishuGateway)
 	configureR9PMFeishu(prefixHub, feishuGateway)
+	configureFeishuInboundImage(prefixHub, feishuGateway)
 	configureSpecClarification(prefixHub)
 	if err := configureClarificationReplyAuthority(prefixHub, feishuGateway); err != nil {
 		return err
@@ -408,6 +409,7 @@ func run(logger *slog.Logger) error {
 	prefixHub.StartExternalSendMaintenance()
 	prefixHub.StartFeishuAccountMaintenance()
 	prefixHub.StartFeishuReplyMaintenance()
+	prefixHub.StartFeishuInboundImageRecovery()
 	// Start N-6 projection only after the final identity mode has been wired.
 	// A pending notice must not be claimed while the hub is still in its legacy
 	// key-ID namespace and then marked complete before New Platform is ready.

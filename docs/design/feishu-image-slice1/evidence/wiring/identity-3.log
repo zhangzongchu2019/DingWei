@@ -1,0 +1,6 @@
+--- FAIL: TestR31AdminAgentPGConcurrentRevokeListFirst (15.89s)
+    admin_agents_tx_test.go:95: timeout: context deadline exceeded
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/identity	637.015s
+FAIL
+identity-3-RC=1

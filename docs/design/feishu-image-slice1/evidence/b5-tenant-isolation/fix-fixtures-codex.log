@@ -1,0 +1,68 @@
+test_admission_unknown_is_ordered_then_positive_turn_can_advance (test_ack_outbox.ACKOutboxTest.test_admission_unknown_is_ordered_then_positive_turn_can_advance) ... ok
+test_cancel_discards_unsent_phases_without_claim_or_dispatch (test_ack_outbox.ACKOutboxTest.test_cancel_discards_unsent_phases_without_claim_or_dispatch) ... ok
+test_confirm_control_uses_authenticated_connection_identity_and_never_injects (test_ack_outbox.ACKOutboxTest.test_confirm_control_uses_authenticated_connection_identity_and_never_injects) ... ok
+test_flush_without_hub_redelivery_replays_entire_confirmed_chain (test_ack_outbox.ACKOutboxTest.test_flush_without_hub_redelivery_replays_entire_confirmed_chain) ... ok
+test_legacy_provenance_does_not_gain_v2_terminal_fields (test_ack_outbox.ACKOutboxTest.test_legacy_provenance_does_not_gain_v2_terminal_fields) ... ok
+test_outbox_exposes_only_predecessor_until_durable_confirmation (test_ack_outbox.ACKOutboxTest.test_outbox_exposes_only_predecessor_until_durable_confirmation) ... ok
+test_recovery_after_intent_without_admission_adds_unknown_not_injected (test_ack_outbox.ACKOutboxTest.test_recovery_after_intent_without_admission_adds_unknown_not_injected) ... ok
+test_restart_before_and_after_injected_confirm_preserves_original_chain (test_ack_outbox.ACKOutboxTest.test_restart_before_and_after_injected_confirm_preserves_original_chain) ... ok
+test_send_failure_never_rolls_back_execution_or_changes_replay_payload (test_ack_outbox.ACKOutboxTest.test_send_failure_never_rolls_back_execution_or_changes_replay_payload) ... ok
+test_stale_ack_does_not_block_unrelated_inbox_forever (test_ack_outbox.ACKOutboxTest.test_stale_ack_does_not_block_unrelated_inbox_forever) ... [delivery-worker] prior ACK confirmation still pending; continuing inbox dispatch
+ok
+test_v1_wire_keeps_legacy_names_and_original_real_times (test_ack_outbox.ACKOutboxTest.test_v1_wire_keeps_legacy_names_and_original_real_times) ... ok
+test_wrong_identity_confirmation_cannot_clear_any_phase (test_ack_outbox.ACKOutboxTest.test_wrong_identity_confirmation_cannot_clear_any_phase) ... ok
+test_actual_worker_cancellation_after_dispatch_does_not_requeue (test_connection_claim_cancellation.ClaimCancellation.test_actual_worker_cancellation_after_dispatch_does_not_requeue) ... ok
+test_actual_worker_cancelled_during_idle_check_releases (test_connection_claim_cancellation.ClaimCancellation.test_actual_worker_cancelled_during_idle_check_releases) ... ok
+test_actual_worker_releases_cancelled_claim (test_connection_claim_cancellation.ClaimCancellation.test_actual_worker_releases_cancelled_claim) ... ok
+test_busy_ack_or_cooldown_cancel_does_not_release_other_claim (test_connection_claim_cancellation.ClaimCancellation.test_busy_ack_or_cooldown_cancel_does_not_release_other_claim) ... ok
+test_cancel_during_busy_release_waits_without_second_release (test_connection_claim_cancellation.ClaimCancellation.test_cancel_during_busy_release_waits_without_second_release) ... ok
+test_cancel_empty_claim_does_not_release (test_connection_claim_cancellation.ClaimCancellation.test_cancel_empty_claim_does_not_release) ... ok
+test_clean_eof_waits_for_claim_and_releases_before_return (test_connection_claim_cancellation.ClaimCancellation.test_clean_eof_waits_for_claim_and_releases_before_return) ... ok
+test_success_keeps_claim_for_dispatch (test_connection_claim_cancellation.ClaimCancellation.test_success_keeps_claim_for_dispatch) ... ok
+test_buffered_guide_burst_does_not_starve_other_tasks (test_connection_receive_quiescence.ReceiveQuiescence.test_buffered_guide_burst_does_not_starve_other_tasks) ... ok
+test_log_resets_per_connection_and_business_still_arrives (test_connection_receive_quiescence.ReceiveQuiescence.test_log_resets_per_connection_and_business_still_arrives) ... ok
+test_normal_business_has_no_guide_warning (test_connection_receive_quiescence.ReceiveQuiescence.test_normal_business_has_no_guide_warning) ... ok
+test_repeated_guides_are_not_injected_sent_or_logged_per_frame (test_connection_receive_quiescence.ReceiveQuiescence.test_repeated_guides_are_not_injected_sent_or_logged_per_frame) ... ok
+test_roster_control_remains_non_injecting (test_connection_receive_quiescence.ReceiveQuiescence.test_roster_control_remains_non_injecting) ... ok
+test_spec_grant_response_uses_pure_classifier (test_connection_receive_quiescence.ReceiveQuiescence.test_spec_grant_response_uses_pure_classifier) ... ok
+test_long_path_messages_and_reconnect_continue_with_one_error (test_ipc_socket_path_isolation.IPCStartupIsolationTests.test_long_path_messages_and_reconnect_continue_with_one_error) ... ok
+test_unexpected_ipc_task_error_is_consumed_during_cleanup (test_ipc_socket_path_isolation.IPCStartupIsolationTests.test_unexpected_ipc_task_error_is_consumed_during_cleanup) ... ok
+test_driver_dispatch_missing_identity_never_uses_forged_envelope (test_task_blocker.BlockerCredentialIdentityTest.test_driver_dispatch_missing_identity_never_uses_forged_envelope) ... Executing <Task finished name='Task-213' coro=<BlockerCredentialIdentityTest.test_driver_dispatch_missing_identity_never_uses_forged_envelope() done, defined at /home/is3/dw-imgslice1/tools/sessionhelper/tests/test_task_blocker.py:276> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.191 seconds
+ok
+test_driver_dispatch_preflight_uses_real_credential_and_bound_identity (test_task_blocker.BlockerCredentialIdentityTest.test_driver_dispatch_preflight_uses_real_credential_and_bound_identity) ... Executing <Task finished name='Task-218' coro=<BlockerCredentialIdentityTest.test_driver_dispatch_preflight_uses_real_credential_and_bound_identity() done, defined at /home/is3/dw-imgslice1/tools/sessionhelper/tests/test_task_blocker.py:263> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.545 seconds
+ok
+test_missing_or_invalid_handshake_identity_is_logged_notice_only (test_task_blocker.BlockerCredentialIdentityTest.test_missing_or_invalid_handshake_identity_is_logged_notice_only) ... Executing <Task pending name='Task-223' coro=<BlockerCredentialIdentityTest.test_missing_or_invalid_handshake_identity_is_logged_notice_only() running at /home/is3/dw-imgslice1/tools/sessionhelper/tests/test_task_blocker.py:253> wait_for=<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/lib/python3.12/asyncio/futures.py:387, Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.215 seconds
+Executing <Task pending name='Task-223' coro=<BlockerCredentialIdentityTest.test_missing_or_invalid_handshake_identity_is_logged_notice_only() running at /home/is3/dw-imgslice1/tools/sessionhelper/tests/test_task_blocker.py:253> wait_for=<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/lib/python3.12/asyncio/futures.py:387, Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.309 seconds
+Executing <Task pending name='Task-223' coro=<BlockerCredentialIdentityTest.test_missing_or_invalid_handshake_identity_is_logged_notice_only() running at /home/is3/dw-imgslice1/tools/sessionhelper/tests/test_task_blocker.py:253> wait_for=<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/lib/python3.12/asyncio/futures.py:387, Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.182 seconds
+ok
+test_non_enrolled_identity_cannot_be_bound_by_header (test_task_blocker.BlockerCredentialIdentityTest.test_non_enrolled_identity_cannot_be_bound_by_header) ... Executing <Task finished name='Task-240' coro=<BlockerCredentialIdentityTest.test_non_enrolled_identity_cannot_be_bound_by_header() done, defined at /home/is3/dw-imgslice1/tools/sessionhelper/tests/test_task_blocker.py:290> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.297 seconds
+ok
+test_real_credential_cannot_inject_other_developers_wake (test_task_blocker.BlockerCredentialIdentityTest.test_real_credential_cannot_inject_other_developers_wake) ... Executing <Task finished name='Task-245' coro=<BlockerCredentialIdentityTest.test_real_credential_cannot_inject_other_developers_wake() done, defined at /home/is3/dw-imgslice1/tools/sessionhelper/tests/test_task_blocker.py:332> result=None created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.175 seconds
+ok
+test_real_credential_durable_worker_injects_fixed_wake (test_task_blocker.BlockerCredentialIdentityTest.test_real_credential_durable_worker_injects_fixed_wake) ... Executing <Task pending name='Task-250' coro=<BlockerCredentialIdentityTest.test_real_credential_durable_worker_injects_fixed_wake() running at /home/is3/dw-imgslice1/tools/sessionhelper/tests/test_task_blocker.py:236> wait_for=<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/lib/python3.12/asyncio/futures.py:387, Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.325 seconds
+ok
+test_real_credential_handshake_binds_and_disconnect_clears_identity (test_task_blocker.BlockerCredentialIdentityTest.test_real_credential_handshake_binds_and_disconnect_clears_identity) ... Executing <Task pending name='Task-259' coro=<BlockerCredentialIdentityTest.test_real_credential_handshake_binds_and_disconnect_clears_identity() running at /home/is3/dw-imgslice1/tools/sessionhelper/tests/test_task_blocker.py:328> wait_for=<Future pending cb=[Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.219 seconds
+Executing <Task pending name='Task-259' coro=<BlockerCredentialIdentityTest.test_real_credential_handshake_binds_and_disconnect_clears_identity() running at /home/is3/dw-imgslice1/tools/sessionhelper/tests/test_task_blocker.py:328> wait_for=<Future pending cb=[Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.217 seconds
+ok
+test_current_assignment_and_inconclusive_recheck_are_not_execution (test_task_blocker.BlockerHelperTest.test_current_assignment_and_inconclusive_recheck_are_not_execution) ... ok
+test_driver_ambiguous_dispatch_never_retries_rpc (test_task_blocker.BlockerHelperTest.test_driver_ambiguous_dispatch_never_retries_rpc) ... ok
+test_driver_pending_recovery_delivers_once_and_known_receipt_attaches (test_task_blocker.BlockerHelperTest.test_driver_pending_recovery_delivers_once_and_known_receipt_attaches) ... ok
+test_driver_preflight_revocation_and_transient_read_failure (test_task_blocker.BlockerHelperTest.test_driver_preflight_revocation_and_transient_read_failure) ... ok
+test_journal_pending_restart_and_unknown_are_distinct (test_task_blocker.BlockerHelperTest.test_journal_pending_restart_and_unknown_are_distinct) ... ok
+test_wake_strict_types_and_fixed_nonbusiness_prompt (test_task_blocker.BlockerHelperTest.test_wake_strict_types_and_fixed_nonbusiness_prompt) ... ok
+test_non_driver_missing_identity_and_restricted_modes_never_execute (test_task_blocker.BlockerNotificationModesTest.test_non_driver_missing_identity_and_restricted_modes_never_execute) ... ok
+test_http_one_shot_redirect_and_unknown_write (test_task_blocker.BlockerTransportTest.test_http_one_shot_redirect_and_unknown_write) ... ok
+test_mcp_validation_identity_and_old_helper_failure (test_task_blocker.BlockerTransportTest.test_mcp_validation_identity_and_old_helper_failure) ... ok
+test_claude_interrupt_rejects_stale_target (test_driver_interrupt.DriverInterruptTest.test_claude_interrupt_rejects_stale_target) ... ok
+test_claude_restart_hits_durable_ledger_without_stdin (test_driver_interrupt.DriverInterruptTest.test_claude_restart_hits_durable_ledger_without_stdin) ... ok
+test_codex_interrupt_uses_delivery_thread_turn_mapping (test_driver_interrupt.DriverInterruptTest.test_codex_interrupt_uses_delivery_thread_turn_mapping) ... ok
+test_codex_restart_hits_durable_ledger_without_turn_start (test_driver_interrupt.DriverInterruptTest.test_codex_restart_hits_durable_ledger_without_turn_start) ... ok
+test_opencode_restart_hits_durable_ledger_without_post (test_driver_interrupt.DriverInterruptTest.test_opencode_restart_hits_durable_ledger_without_post) ... ok
+test_queue_cas_and_targeted_driver_interrupt (test_driver_interrupt.HelperInterruptTest.test_queue_cas_and_targeted_driver_interrupt) ... ok
+test_recv_control_path_sends_ack_without_fifo_wait (test_driver_interrupt.HelperInterruptTest.test_recv_control_path_sends_ack_without_fifo_wait) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 15.359s
+
+OK
+rc=0

@@ -1,0 +1,6 @@
+{"engine":"chromium","version":"141.0.7390.37","sourceRoot":"/home/is3/dw-imgslice1","knife":"","deadline_ms":30000}
+CSG_PASS {"scenario":"partial","pass":true,"elapsed_ms":31296}
+CSG_PASS {"scenario":"csp","pass":true,"elapsed_ms":31312}
+CSG_PASS {"scenario":"never","pass":true,"elapsed_ms":31186}
+CSG_PASS {"scenario":"delay","pass":true,"elapsed_ms":2279}
+{"engine":"chromium","knife":"","result":[{"scenario":"partial","pass":true,"elapsed_ms":31296},{"scenario":"csp","pass":true,"elapsed_ms":31312},{"scenario":"never","pass":true,"elapsed_ms":31186},{"scenario":"delay","pass":true,"elapsed_ms":2279}]}

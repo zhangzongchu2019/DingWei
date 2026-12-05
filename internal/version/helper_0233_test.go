@@ -181,6 +181,18 @@ func TestExternalHelperPathsAndLockRemainBounded(t *testing.T) {
 		"tests/test_lite_oauth.py",
 		"tests/test_lite_package.py",
 		"tests/test_lite_profile.py",
+		// S-FEISHU-IMAGE-SLICE1 B1-B6: togpt60 whole-slice review b8ea94b3 (F1/F2 rework)
+		// + B6 incremental PASS 95f09525 (review/togpt60lunazzc/feishu-image-slice1-review-20261204);
+		// frozen commit 3ef678d7 (lead release dw-dlv_b3ec7097d7db8654bfd8bd0d8865cb30).
+		// Exact reviewed-slice helper paths only; requirements-runtime.lock untouched.
+		// package_release.py 已列于上 lite 块，不重复登记。
+		"sessionhelper/feishu_media.py",
+		"sessionhelper/hub_meta.py",
+		"sessionhelper/unified_queue.py",
+		"tests/test_driver_failure_faces.py",
+		"tests/test_feishu_image_fullchain.py",
+		"tests/test_feishu_media.py",
+		"tests/test_feishu_media_input.py",
 	} {
 		allowed["tools/sessionhelper/"+p] = true
 	}

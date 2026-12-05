@@ -1,0 +1,15 @@
+[QWEN_ENGINE] requested=webkit actual=webkit browser=26.6
+{"engine":"webkit","version":"26.6","sourceRoot":"/home/is3/dw-imgslice1","knife":"","deadline_ms":30000}
+CSG_DEBUG {}
+CSG_REQUESTS []
+CSG_FAIL {"scenario":"partial","pass":false,"error":"page.goto: TLS support is not available\nCall log:\n\u001b[2m  - navigating to \"https://localhost:35631/console\", waiting until \"domcontentloaded\"\u001b[22m\n\n    at /home/is3/dw-imgslice1/view-service/console-view-startup-regression.js:42:9","elapsed_ms":308}
+CSG_DEBUG {}
+CSG_REQUESTS []
+CSG_FAIL {"scenario":"csp","pass":false,"error":"page.goto: TLS support is not available\nCall log:\n\u001b[2m  - navigating to \"https://localhost:35631/console\", waiting until \"domcontentloaded\"\u001b[22m\n\n    at /home/is3/dw-imgslice1/view-service/console-view-startup-regression.js:42:9","elapsed_ms":254}
+CSG_DEBUG {}
+CSG_REQUESTS []
+CSG_FAIL {"scenario":"never","pass":false,"error":"page.goto: TLS support is not available\nCall log:\n\u001b[2m  - navigating to \"https://localhost:35631/console\", waiting until \"domcontentloaded\"\u001b[22m\n\n    at /home/is3/dw-imgslice1/view-service/console-view-startup-regression.js:42:9","elapsed_ms":250}
+CSG_DEBUG {}
+CSG_REQUESTS []
+CSG_FAIL {"scenario":"delay","pass":false,"error":"page.goto: TLS support is not available\nCall log:\n\u001b[2m  - navigating to \"https://localhost:35631/console\", waiting until \"domcontentloaded\"\u001b[22m\n\n    at /home/is3/dw-imgslice1/view-service/console-view-startup-regression.js:42:9","elapsed_ms":250}
+{"engine":"webkit","knife":"","result":[{"scenario":"partial","pass":false,"error":"page.goto: TLS support is not available\nCall log:\n\u001b[2m  - navigating to \"https://localhost:35631/console\", waiting until \"domcontentloaded\"\u001b[22m\n\n    at /home/is3/dw-imgslice1/view-service/console-view-startup-regression.js:42:9","elapsed_ms":308},{"scenario":"csp","pass":false,"error":"page.goto: TLS support is not available\nCall log:\n\u001b[2m  - navigating to \"https://localhost:35631/console\", waiting until \"domcontentloaded\"\u001b[22m\n\n    at /home/is3/dw-imgslice1/view-service/console-view-startup-regression.js:42:9","elapsed_ms":254},{"scenario":"never","pass":false,"error":"page.goto: TLS support is not available\nCall log:\n\u001b[2m  - navigating to \"https://localhost:35631/console\", waiting until \"domcontentloaded\"\u001b[22m\n\n    at /home/is3/dw-imgslice1/view-service/console-view-startup-regression.js:42:9","elapsed_ms":250},{"scenario":"delay","pass":false,"error":"page.goto: TLS support is not available\nCall log:\n\u001b[2m  - navigating to \"https://localhost:35631/console\", waiting until \"domcontentloaded\"\u001b[22m\n\n    at /home/is3/dw-imgslice1/view-service/console-view-startup-regression.js:42:9","elapsed_ms":250}]}

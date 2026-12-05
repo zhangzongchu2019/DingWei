@@ -1,0 +1,56 @@
+{
+ "base": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+ "merges": [
+  {
+   "merge": "11db9c6fb1232bef824c824e10978b01dd59564f",
+   "second_parent": "a8e37a9bf98f8329759891a68c23aff34ee97a55",
+   "expected": "a8e37a9bf98f8329759891a68c23aff34ee97a55",
+   "match": true
+  },
+  {
+   "merge": "2794ac36fafefde1518f758d61a937db59a814b9",
+   "second_parent": "c1b190edeca9a0685c68792da4ce8bd3d6242960",
+   "expected": "c1b190edeca9a0685c68792da4ce8bd3d6242960",
+   "match": true
+  },
+  {
+   "merge": "35d4f4f5973d906eb6f6d952a507bb6fb11cc9be",
+   "second_parent": "1a57e59391c0123a688aa1bfd258b00532eb9f63",
+   "expected": "1a57e59391c0123a688aa1bfd258b00532eb9f63",
+   "match": true
+  },
+  {
+   "merge": "817e891aa58d794463d8033ddedf4b796ca39d33",
+   "second_parent": "a4e7c548172056f4b83795b5062882156b533cb0",
+   "expected": "a4e7c548172056f4b83795b5062882156b533cb0",
+   "match": true
+  },
+  {
+   "merge": "6453f73821645de4f7fcdc63515584dc9b20442a",
+   "second_parent": "f70b1914b8a79ae890f175b820ea6b4df5a4845d",
+   "expected": "f70b1914b8a79ae890f175b820ea6b4df5a4845d",
+   "match": true
+  },
+  {
+   "merge": "ea4ecd28f69cc7c9fe71250fbae4e83284276a14",
+   "second_parent": "2995607f5592f9ec25d718d8d394ddef42b44672",
+   "expected": "2995607f5592f9ec25d718d8d394ddef42b44672",
+   "match": true
+  }
+ ],
+ "exclusions": {
+  "P2d-c": {
+   "commit": "f9f4de80",
+   "is_ancestor_of_candidate": false
+  },
+  "KB-B4": {
+   "commit": "e2f6b83a",
+   "is_ancestor_of_candidate": false
+  },
+  "KB-B4-R2": {
+   "commit": "58a1c3d7",
+   "is_ancestor_of_candidate": false
+  }
+ },
+ "all_match": true
+}

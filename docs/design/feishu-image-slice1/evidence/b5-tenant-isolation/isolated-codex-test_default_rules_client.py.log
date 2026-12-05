@@ -1,0 +1,28 @@
+HELPER_SUITE python=/tmp/qwen-defguide-venv/bin/python3 version=3.12.3 driver=codex pattern=test_default_rules_client.py
+HELPER_SUITE_PROFILE selected=codex actual_SH_DRIVER=codex
+test_429_handshake_never_uses_cache_and_retries_online (test_default_rules_client.DefaultRulesClientTests.test_429_handshake_never_uses_cache_and_retries_online) ... [sessionHelper] error: server rejected WebSocket connection: HTTP 429; reconnect in 2.0s
+ok
+test_429_repeated_backoff_with_rules_disabled_is_unchanged (test_default_rules_client.DefaultRulesClientTests.test_429_repeated_backoff_with_rules_disabled_is_unchanged) ... [sessionHelper] error: server rejected WebSocket connection: HTTP 429; reconnect in 2.0s
+[sessionHelper] error: server rejected WebSocket connection: HTTP 429; reconnect in 4.0s
+ok
+test_active_pin_survives_available_update_but_known_denial_blocks_new_input (test_default_rules_client.DefaultRulesClientTests.test_active_pin_survives_available_update_but_known_denial_blocks_new_input) ... ok
+test_blocked_observation_never_relabels_revoked_pin_as_loaded (test_default_rules_client.DefaultRulesClientTests.test_blocked_observation_never_relabels_revoked_pin_as_loaded) ... ok
+test_cached_integrity_and_local_write_failure_do_not_fall_back (test_default_rules_client.DefaultRulesClientTests.test_cached_integrity_and_local_write_failure_do_not_fall_back) ... ok
+test_denial_during_validated_install_blocks_activation (test_default_rules_client.DefaultRulesClientTests.test_denial_during_validated_install_blocks_activation) ... ok
+test_first_attempt_wait_then_valid_offline_cache_starts_once (test_default_rules_client.DefaultRulesClientTests.test_first_attempt_wait_then_valid_offline_cache_starts_once) ... ok
+test_known_auth_refusal_and_missing_cache_keep_supervision_alive (test_default_rules_client.DefaultRulesClientTests.test_known_auth_refusal_and_missing_cache_keep_supervision_alive) ... ok
+test_known_denial_cannot_be_downgraded_to_offline_cache (test_default_rules_client.DefaultRulesClientTests.test_known_denial_cannot_be_downgraded_to_offline_cache) ... ok
+test_monitor_update_only_reports_pending_without_native_or_cache_install (test_default_rules_client.DefaultRulesClientTests.test_monitor_update_only_reports_pending_without_native_or_cache_install) ... [default-rules] update available; next controlled CLI startup
+ok
+test_no_cache_and_unsupported_peer_block (test_default_rules_client.DefaultRulesClientTests.test_no_cache_and_unsupported_peer_block) ... ok
+test_nonce_source_connection_and_duplicate_keys_are_bound (test_default_rules_client.DefaultRulesClientTests.test_nonce_source_connection_and_duplicate_keys_are_bound) ... ok
+test_only_unavailable_uses_cache_integrity_auth_scope_revoke_do_not (test_default_rules_client.DefaultRulesClientTests.test_only_unavailable_uses_cache_integrity_auth_scope_revoke_do_not) ... ok
+test_pinned_context_survives_concurrent_last_good_change (test_default_rules_client.DefaultRulesClientTests.test_pinned_context_survives_concurrent_last_good_change) ... ok
+test_sync_barrier_rejects_event_loop_deadlock (test_default_rules_client.DefaultRulesClientTests.test_sync_barrier_rejects_event_loop_deadlock) ... ok
+test_verified_before_spawn_and_native_report_only_configured (test_default_rules_client.DefaultRulesClientTests.test_verified_before_spawn_and_native_report_only_configured) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 2.106s
+
+OK
+rc=0
