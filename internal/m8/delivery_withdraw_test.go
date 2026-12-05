@@ -176,6 +176,9 @@ func TestDeliveryWithdrawOldHelperRefusesWithoutStateChange(t *testing.T) {
 	nonce := strings.Repeat("3", 32)
 	e.enqueue(t, id, "sent")
 	e.target.deliveryWithdrawV1 = false
+	if sessionSupportsDeliveryWithdraw(e.target) {
+		t.Fatal("P2D_OLD_HELPER_CAPABILITY")
+	}
 	e.h.handleDeliveryWithdrawControl(e.ctx, e.source, withdrawRequest(id, nonce))
 	result := e.sourceWS.read(t)
 	if result.Meta["result"].(map[string]any)["status"] != "upgrade_required" {
