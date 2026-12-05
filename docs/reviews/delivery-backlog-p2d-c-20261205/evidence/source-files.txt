@@ -1,0 +1,14 @@
+docs/design/delivery-backlog/P2D-CANCEL-WITHDRAW-DIFF.md
+docs/design/delivery-backlog/P2D-L04-P2F-CONTRACT.md
+internal/m8/delivery_presentation_test.go
+internal/m8/delivery_withdraw.go
+internal/m8/delivery_withdraw_test.go
+internal/m8/terminal.go
+openspec/changes/delivery-backlog-p2d/design.md
+tools/run-browser-regressions.py
+tools/sessionhelper/sessionhelper/outbound_receipt.py
+tools/sessionhelper/sessionhelper/send_dingwei.py
+tools/sessionhelper/tests/test_delivery_withdraw.py
+view-service/hub-delivery-v2-golden.json
+view-service/renderer-canary-sse.html
+view-service/renderer-delivery-withdraw-regression.js

@@ -1,0 +1,29 @@
+{
+  "k31-p2dc-workpulse-pre-final.json": {
+    "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+    "package_action": "fail",
+    "top_level": {
+      "pass": 198,
+      "fail": 1,
+      "skip": 8
+    },
+    "all_tests_and_subtests": {
+      "pass": 325,
+      "fail": 1,
+      "skip": 8
+    },
+    "failed": [
+      "TestExternalRealMCPHelperHubNativeQueryRoundTrip"
+    ],
+    "skipped": [
+      "TestDCRAdditiveMigrationOldBinaryAndForward",
+      "TestHLCBindFailure",
+      "TestHLCFaultProcessMatrix",
+      "TestHLCLoadMatrix",
+      "TestHLCS007Full",
+      "TestNPSessionPG8To9AndR50BinaryCompatibility",
+      "TestR31OldBinarySchemaReadCompatibility",
+      "TestR64AArchiveChild"
+    ]
+  }
+}

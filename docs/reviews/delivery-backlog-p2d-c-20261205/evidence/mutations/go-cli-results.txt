@@ -1,0 +1,6 @@
+public-terminal-reason rc=1 marker=P2D_CONSOLE_PUBLIC_STATUS
+cli-rc-matrix rc=1 marker=test_real_ipc_and_cli_exit_matrix_without_caller_journal
+no-auto-resend rc=1 marker=caller journal used
+old-helper-wire-closed-set rc=1 marker=P2D_WITHDRAW_LEGACY_WIRE_RESULT
+withdrawing-publication rc=1 marker=P2D_CONSOLE_WITHDRAW_EVENT
+queued-withdrawn-publication rc=1 marker=P2D_CONSOLE_WITHDRAW_EVENT

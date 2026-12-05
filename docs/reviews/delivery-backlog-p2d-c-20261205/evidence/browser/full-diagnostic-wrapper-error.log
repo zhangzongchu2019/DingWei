@@ -1,0 +1,27 @@
+DIAGNOSTIC_ONLY: canonical WebKit preflight already recorded rc3; continuing to real suite bodies
+
+=== browser suite: console_receiver_backlog_chromium ===
+PASS DBL_PANEL_PRESENT
+PASS DBL_VISIBLE_SEPARATE_COUNTS
+PASS DBL_NO_STORE
+PASS DBL_UNKNOWN_NOT_ZERO
+PASS DBL_LOCAL_EXPIRY_NOT_FRESH_ZERO
+PASS DBL_SUBJECT_MISMATCH
+PASS DBL_LONG_TURN_AND_ALERT
+PASS DBL_READ_FAILURE_UNKNOWN
+PASS DBL_FIVE_NEIGHBOR_DRAFTS_AND_FRAMES
+PASS DBL_PLATFORM_TAB_AND_NO_POST
+DBL_BROWSER_RESULT {"engine":"chromium","passed":10,"failed":0,"mutation":""}
+
+=== browser suite: console_receiver_backlog_webkit ===
+Traceback (most recent call last):
+  File "/home/is3/work/k31-delivery-backlog-p2d-20261204/docs/reviews/delivery-backlog-p2d-c-20261205/evidence/browser/run_all_after_webkit_preflight.py", line 51, in <module>
+    raise SystemExit(gate.main())
+                     ^^^^^^^^^^^
+  File "/home/is3/work/k31-delivery-backlog-p2d-20261204/tools/run-browser-regressions.py", line 444, in main
+    completed = run([interpreter, str(path), *SUITE_ARGS.get(name, ())], env=suite_env)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/is3/work/k31-delivery-backlog-p2d-20261204/docs/reviews/delivery-backlog-p2d-c-20261205/evidence/browser/run_all_after_webkit_preflight.py", line 28, in run_with_webkit_guard
+    return original_run(cmd, *args, timeout=20, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'timeout'

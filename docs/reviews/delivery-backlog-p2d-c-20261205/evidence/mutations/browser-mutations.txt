@@ -1,0 +1,5 @@
+renderer-state: replace the publicState withdrawing/withdrawn/unknown branch with else if(false).
+renderer-unknown: replace fail-closed unknown mapping with raw ev.delivery_state.
+renderer-terminal: remove withdrawn from the waiting-area terminal removal list.
+console-stale: replace stale=b.stale||expired with stale=false.
+All are runtime options of the committed browser fixtures; no product file was edited for these four cases.

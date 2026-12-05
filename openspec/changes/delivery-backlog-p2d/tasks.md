@@ -13,9 +13,9 @@
 - [x] T-08 完成全状态矩阵、真实竞态、至少六把撤修刀及旧 View cancel 零回归。证据：同片九刀 9/9、race 三轮与整包门。
 
 ## P2d-c 呈现与总门
-- [ ] T-09 统一 send.py／Console 呈现，交旧 cancel 与新 withdraw 差异表。
-- [ ] T-10 交 lite L04／P2f 合同草案，不实现 dw-ext_ 或 token／OAuth 改动。
-- [ ] T-11 run-build-tests、受影响 Go 整包 PG strict、OpenSpec strict、全量双引擎 runner、完整证据与最终 SOURCE。
+- [x] T-09 统一 send.py／Console 呈现，交旧 cancel 与新 withdraw 差异表。证据：`docs/reviews/delivery-backlog-p2d-c-20261205/`，SOURCE `a02075697`。
+- [x] T-10 交 lite L04／P2f 合同草案，不实现 dw-ext_ 或 token／OAuth 改动。证据：`docs/design/delivery-backlog/P2D-L04-P2F-CONTRACT.md`。
+- [x] T-11 run-build-tests rc0；store／m8／datad／workpulse PG strict 与 OpenSpec strict 均 rc0；canonical 全量 runner 因 WebKit 宿主缺库 rc3／ENV NOT_RUN，诊断续跑 98 套并同前片 96 套逐项对照，新增 Chromium 格绿，不宣称双引擎 PASS。完整证据：`docs/reviews/delivery-backlog-p2d-c-20261205/`，最终 SOURCE `a02075697`。
 
 ## 交接记录
 

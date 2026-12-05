@@ -1,0 +1,4 @@
+renderer-state rc=2 marker=P2D_WITHDRAWING_PRESENTATION
+renderer-unknown rc=2 marker=P2D_UNKNOWN_PRESENTATION
+renderer-terminal rc=2 marker=P2D_WITHDRAWN_LEAVES_WAITING
+console-stale rc=2 marker=DBL_UNKNOWN_NOT_ZERO

@@ -1,0 +1,27 @@
+{
+  "full_diagnostic": {
+    "baseline_rc": 0,
+    "candidate_rc": 1
+  },
+  "standalone_reruns": {
+    "baseline_rcs": [
+      0
+    ],
+    "candidate_rcs": [
+      0,
+      0,
+      0
+    ]
+  },
+  "candidate_assertions": [
+    220,
+    220,
+    220
+  ],
+  "candidate_failed": [
+    0,
+    0,
+    0
+  ],
+  "conclusion": "Single full-diagnostic timing failure not stably reproduced; no stable new business red."
+}

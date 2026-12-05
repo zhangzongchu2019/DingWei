@@ -1,0 +1,12 @@
+diff --git a/internal/m8/delivery_withdraw.go b/internal/m8/delivery_withdraw.go
+index a334ca35a..73887d5d2 100644
+--- a/internal/m8/delivery_withdraw.go
++++ b/internal/m8/delivery_withdraw.go
+@@ -35,6 +35,7 @@ func deliveryWithdrawResult(status, id string) map[string]any {
+ 		"status":      status,
+ 		"delivery_id": id,
+ 		"withdrawn":   status == "withdrawn" || status == "already_withdrawn",
++		"delivery_state": "unknown",
+ 	}
+ }
+ 

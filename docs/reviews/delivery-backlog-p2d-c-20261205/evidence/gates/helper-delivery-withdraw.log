@@ -1,0 +1,13 @@
+...[ipc_listener] listening on /tmp/withdraw-ipc-i4vd6xnc/ipc.sock
+[ipc_listener] listening on /tmp/withdraw-ipc-ni01xf1u/ipc.sock
+[ipc_listener] listening on /tmp/withdraw-ipc-ri5e31vb/ipc.sock
+[ipc_listener] listening on /tmp/withdraw-ipc-fs66bvpq/ipc.sock
+[ipc_listener] listening on /tmp/withdraw-ipc-gcebp1j2/ipc.sock
+[ipc_listener] listening on /tmp/withdraw-ipc-0q013afv/ipc.sock
+[ipc_listener] listening on /tmp/withdraw-ipc-m8wg_86n/ipc.sock
+[ipc_listener] listening on /tmp/withdraw-ipc-32ci9lt7/ipc.sock
+...........
+----------------------------------------------------------------------
+Ran 14 tests in 4.661s
+
+OK

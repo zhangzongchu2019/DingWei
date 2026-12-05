@@ -1,0 +1,17 @@
+{
+  "source": "d824ae508d994c64fd17cd45d7f2ce8ef27c2fc0",
+  "all_business_red": true,
+  "cases": [
+    {"name":"renderer-state","rc":2,"assertion":"P2D_WITHDRAWING_PRESENTATION"},
+    {"name":"renderer-unknown","rc":2,"assertion":"P2D_UNKNOWN_PRESENTATION"},
+    {"name":"renderer-terminal","rc":2,"assertion":"P2D_WITHDRAWN_LEAVES_WAITING"},
+    {"name":"console-stale","rc":2,"assertion":"DBL_UNKNOWN_NOT_ZERO"},
+    {"name":"public-terminal-reason","rc":1,"assertion":"P2D_CONSOLE_PUBLIC_STATUS"},
+    {"name":"cli-rc-matrix","rc":1,"assertion":"test_real_ipc_and_cli_exit_matrix_without_caller_journal"},
+    {"name":"no-auto-resend","rc":1,"assertion":"caller journal used"},
+    {"name":"old-helper-wire-closed-set","rc":1,"assertion":"P2D_WITHDRAW_LEGACY_WIRE_RESULT"},
+    {"name":"withdrawing-publication","rc":1,"assertion":"P2D_CONSOLE_WITHDRAW_EVENT"},
+    {"name":"queued-withdrawn-publication","rc":1,"assertion":"P2D_CONSOLE_WITHDRAW_EVENT"}
+  ],
+  "discarded_setup_failure": "The first public-terminal-reason edit replaced the whitelist condition with if true and made the model import unused. That compile-only run was not counted; the retained final edit uses `|| true`, compiles, and reds on P2D_CONSOLE_PUBLIC_STATUS with the private SQL string."
+}

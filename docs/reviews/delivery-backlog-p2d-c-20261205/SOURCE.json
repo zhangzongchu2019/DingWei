@@ -1,0 +1,31 @@
+{
+  "request_id": "k31t2075-delivery-backlog-p2d-c-checkpoint-20261205-01",
+  "branch": "k31t2075/delivery-backlog-p2d-20261204",
+  "source": "a020756974ef8904a76bceda99f3f544229a2205",
+  "previous_frozen_source": "b260fe257470d513870ab83734af9652bc3b7f4c",
+  "previous_evidence_tip": "c1b190edeca9a0685c68792da4ce8bd3d6242960",
+  "main_at_checkpoint": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+  "scope": "P2d-c unified presentation, cancel/withdraw difference table, L04/P2f contract draft and final gates",
+  "not_in_scope": [
+    "Console withdrawal write action",
+    "dw-ext_ status or withdrawal implementation",
+    "token or OAuth changes",
+    "deployment or main merge",
+    "new migration or version bump"
+  ],
+  "previous_pre_final_source": "d824ae508d994c64fd17cd45d7f2ce8ef27c2fc0",
+  "golden_fix": "Pre-final m8 PG strict exposed shared golden drift; synchronized the four additive delivery_update projections, then reran the targeted Hub and renderer_c2 gates green.",
+  "gates": {
+    "run_build_tests": "rc0; claude 1519/1519; codex 1519/1519",
+    "pg_strict": {
+      "internal/store": "rc0",
+      "internal/m8": "rc0",
+      "internal/datad": "rc0",
+      "cmd/workpulse": "rc0"
+    },
+    "openspec_strict": "rc0; 93 passed; 0 failed",
+    "canonical_browser": "rc3; WebKit host dependencies unavailable; 98 suites NOT_RUN",
+    "diagnostic_browser": "98/98 receipts; 74 rc0; baseline 96/96 receipts and 74 rc0; no stable new common-suite red",
+    "webkit": "ENV NOT_RUN; dual-engine PASS not claimed"
+  }
+}

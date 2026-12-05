@@ -1,0 +1,6 @@
+--- FAIL: TestP2DDeliveryUpdateUsesPublicStatusProjection (0.00s)
+    --- FAIL: TestP2DDeliveryUpdateUsesPublicStatusProjection/dead_private_reason (0.00s)
+        delivery_presentation_test.go:24: P2D_CONSOLE_PUBLIC_STATUS got state="dead" reason="SQL /private/target" withdrawn=false
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.035s
+FAIL
