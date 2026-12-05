@@ -231,7 +231,7 @@ func TestSubAgentFailureNoticeRetainsSourceNode(t *testing.T) {
 	if err = db.EnqueueSessionDelivery(ctx, d); err != nil {
 		t.Fatal(err)
 	}
-	if _, err = db.ExpireSessionDeliveries(ctx, "other", "target", time.Now()); err != nil {
+	if err = db.UpdateSessionDelivery(ctx, d.ID, "dead", "outbound_permission_denied", time.Now()); err != nil {
 		t.Fatal(err)
 	}
 	notice, err := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID(d.ID))

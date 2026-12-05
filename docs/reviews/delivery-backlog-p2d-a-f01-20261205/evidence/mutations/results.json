@@ -1,0 +1,37 @@
+{
+  "source": "06c121f108c7acb035701604bac4633f37243ca0",
+  "results": [
+    {
+      "name": "F01-new-state-before-immutable-check",
+      "test": "TestReviewP2dRebuiltIdentityCannotReadNewState",
+      "marker": "P2D_REBUILT_IDENTITY_MUST_MATCH_UNKNOWN",
+      "rc": 1,
+      "marker_found": true,
+      "accepted": true
+    },
+    {
+      "name": "F02-ack-ignores-original-target",
+      "test": "TestReviewP2dRebuiltTargetCannotSettleOrResumeWithdrawal",
+      "marker": "P2D_REBUILT_TARGET_ACK_SETTLED",
+      "rc": 1,
+      "marker_found": true,
+      "accepted": true
+    },
+    {
+      "name": "F03-result-ignores-original-source",
+      "test": "TestReviewP2dRebuiltSourceCannotReceiveWithdrawResult",
+      "marker": "P2D_REBUILT_SOURCE_WITHDRAW_RESULT_LEAK",
+      "rc": 1,
+      "marker_found": true,
+      "accepted": true
+    },
+    {
+      "name": "F04-resume-and-send-ignore-original-target",
+      "test": "TestReviewP2dRebuiltTargetCannotSettleOrResumeWithdrawal",
+      "marker": "P2D_REBUILT_TARGET_RESUME_SENT",
+      "rc": 1,
+      "marker_found": true,
+      "accepted": true
+    }
+  ]
+}

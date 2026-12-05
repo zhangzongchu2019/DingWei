@@ -48,6 +48,154 @@ class InboxProgressTest(unittest.TestCase):
         self.assertIsNone(s['oldest_wait_ms'])
         self.assertEqual(s['deliveries'][did], 'model_admitted')
 
+    def accept_driver(self, char):
+        did = 'dw-dlv_' + char * 32
+        env = {'id': 'source-' + char, 'body': 'synthetic', 'meta': {
+            'delivery_id': did, 'delivery_ack_protocol': 2,
+            'processing_mode': 'driver', 'ack_generation': 1}}
+        self.inbox.accept(did, env)
+        self.assertEqual(self.inbox.claim_next()[0], did)
+        return did, env
+
+    def raw_stage(self, did):
+        with self.inbox._connect() as db:
+            return db.execute('SELECT stage FROM delivery_progress WHERE session_name=? AND delivery_id=?',
+                              ('seat', did)).fetchone()[0]
+
+    def test_unknown_receipt_early_return_closes_progress_without_replay(self):
+        from sessionhelper.contract import DeliveryReceipt
+        did, env = self.accept_driver('1')
+        calls = []
+        driver = SimpleNamespace(deliver=lambda identifier, body: calls.append(identifier) or
+                                 DeliveryReceipt(identifier, 'unknown', 'fixture', 'no admission'))
+        with patch.object(DriverAdapter, '_build_driver', return_value=driver):
+            adapter = DriverAdapter(SimpleNamespace(busy_buffer_max=10, turn_terminal_timeout_seconds=10))
+        adapter._which = 'codex'
+        adapter._started = True
+        adapter.delivery_lifecycle, adapter.delivery_progress = self.inbox, self.journal
+        adapter.handle_delivery(env)
+        adapter._deliver_regular_command(adapter._commands.start_next())
+        self.assertEqual(self.inbox.lifecycle(did)['state'], 'admission_unknown')
+        self.assertEqual(self.raw_stage(did), 'unknown', 'HPC_UNKNOWN_EARLY_RETURN_MUST_CLOSE_PROGRESS')
+        self.assertEqual(self.journal.snapshot()['disk_not_admitted_count'], 0)
+        self.assertEqual(self.journal.snapshot()['dispatch_unknown_count'], 1)
+        self.assertEqual(calls, [did])
+        self.assertIsNone(self.inbox.claim_next(), 'HPC_UNKNOWN_MUST_NOT_REPLAY')
+        with self.inbox._connect() as db:
+            phases = [r[0] for r in db.execute('SELECT phase FROM delivery_ack_outbox WHERE delivery_id=? ORDER BY created_at,phase', (did,))]
+        self.assertEqual(set(phases), {'queued', 'admission_unknown'}, 'HPC_NO_INVENTED_MODEL_ACK')
+
+    def test_native_processed_early_return_closes_observational_progress(self):
+        from sessionhelper.contract import DeliveryReceipt
+        did, env = self.accept_driver('2')
+        self.inbox.begin_dispatch(did)
+        admitted = self.inbox.lifecycle(did)['dispatch_intent_at']
+        self.inbox.record_native_terminal(did, 'native-turn', admitted, time.time(), 'completed')
+        self.journal.mark(did, 'dispatching')  # Simulate a lost progress callback.
+        with self.inbox._connect() as db:
+            before = [tuple(r) for r in db.execute('SELECT * FROM delivery_ack_outbox ORDER BY delivery_id,phase')]
+        with patch.object(DriverAdapter, '_build_driver', return_value=SimpleNamespace()):
+            adapter = DriverAdapter(SimpleNamespace(busy_buffer_max=10, turn_terminal_timeout_seconds=10))
+        adapter._which = 'claude'
+        adapter._started = True
+        adapter.delivery_lifecycle, adapter.delivery_progress = self.inbox, self.journal
+        adapter._commands.enqueue(env)
+        adapter._settle_command(adapter._commands.start_next(),
+                                DeliveryReceipt(did, 'processing', 'fixture', 'submitted, awaiting ack, turn=native-turn'))
+        self.assertEqual(self.raw_stage(did), 'terminal', 'HPC_NATIVE_EARLY_RETURN_MUST_CLOSE_PROGRESS')
+        self.assertEqual(self.journal.snapshot()['disk_not_admitted_count'], 0)
+        with self.inbox._connect() as db:
+            after = [tuple(r) for r in db.execute('SELECT * FROM delivery_ack_outbox ORDER BY delivery_id,phase')]
+        self.assertEqual(before, after, 'HPC_PROGRESS_MUST_NOT_REWRITE_ACK')
+
+    def test_all_unknown_writers_close_progress_and_keep_unknown_ack(self):
+        operations = (
+            ('explicit', lambda box, did: box.record_admission_unknown(did)),
+            ('transport', lambda box, did: box.record_transport_unknown(did)),
+            ('expiry', lambda box, did: box.expire_admission(did, 0)),
+            ('late-admission', lambda box, did: box.record_admitted_before_deadline(did, 'late', 0)),
+        )
+        for index, (label, operation) in enumerate(operations, 3):
+            with self.subTest(writer=label):
+                did, _ = self.accept_driver(str(index))
+                self.inbox.begin_dispatch(did)
+                self.journal.mark(did, 'dispatching')
+                operation(self.inbox, did)
+                self.assertEqual(self.inbox.lifecycle(did)['state'], 'admission_unknown')
+                self.assertEqual(self.raw_stage(did), 'unknown', 'HPC_EVERY_UNKNOWN_WRITER_CLOSES_PROGRESS')
+
+    def test_lifecycle_projection_does_not_call_old_unknown_model_work(self):
+        unknown, _ = self.accept_driver('7')
+        self.inbox.begin_dispatch(unknown)
+        self.inbox.record_admission_unknown(unknown)
+        done, _ = self.accept_driver('8')
+        self.inbox.begin_dispatch(done)
+        admitted = self.inbox.lifecycle(done)['dispatch_intent_at']
+        self.inbox.record_native_terminal(done, 'native', admitted, time.time(), 'completed')
+        with self.inbox._connect() as db:
+            db.execute("UPDATE delivery_progress SET stage='dispatching' WHERE session_name='seat'")
+            before = [tuple(r) for r in db.execute('SELECT * FROM delivery_inbox ORDER BY delivery_id')]
+        snapshot = self.journal.snapshot()
+        self.assertEqual(snapshot['disk_not_admitted_count'], 0, 'HPC_OLD_UNKNOWN_NOT_PENDING')
+        self.assertEqual(snapshot['dispatch_unknown_count'], 1, 'HPC_NATIVE_DONE_NOT_UNKNOWN')
+        self.assertEqual(snapshot['deliveries'][unknown], 'unknown')
+        self.assertEqual(snapshot['deliveries'][done], 'terminal')
+        self.assertEqual(self.inbox.backlog_counts()[0], snapshot['disk_not_admitted_count'],
+                         'HPC_P2A_AND_STATUS_USE_ONE_PENDING_DEFINITION')
+        with self.inbox._connect() as db:
+            after = [tuple(r) for r in db.execute('SELECT * FROM delivery_inbox ORDER BY delivery_id')]
+        self.assertEqual(before, after, 'HPC_DISPLAY_PROJECTION_READ_ONLY')
+        self.assertIsNone(self.inbox.claim_next())
+
+    def test_failed_unknown_observation_does_not_abort_original_ack(self):
+        did, _ = self.accept_driver('9')
+        self.inbox.begin_dispatch(did)
+        self.journal.mark(did, 'dispatching')
+        with patch.object(self.journal, 'mark', side_effect=OSError('synthetic telemetry failure')):
+            self.inbox.record_admission_unknown(did)
+        row = self.inbox.lifecycle(did)
+        self.assertEqual(row['state'], 'admission_unknown', 'HPC_TELEMETRY_CANNOT_ABORT_ACK')
+        self.assertIsNone(row['admitted_at'])
+        self.assertIsNone(row['processed_at'])
+        with self.inbox._connect() as db:
+            phases = {r[0] for r in db.execute('SELECT phase FROM delivery_ack_outbox WHERE delivery_id=?', (did,))}
+        self.assertEqual(phases, {'queued', 'admission_unknown'})
+        self.assertFalse(self.journal.snapshot()['available'])
+
+    def test_old_dispatch_inventory_upgrade_is_only_a_display_projection(self):
+        unknown = []
+        for n in range(9):
+            did, _ = self.accept_driver(str(n))
+            self.inbox.begin_dispatch(did)
+            self.inbox.record_admission_unknown(did)
+            unknown.append(did)
+        for char in ('a', 'b'):
+            did, _ = self.accept_driver(char)
+            self.inbox.begin_dispatch(did)
+            admitted = self.inbox.lifecycle(did)['dispatch_intent_at']
+            self.inbox.record_native_terminal(did, 'native-' + char, admitted, time.time(), 'completed')
+        with self.inbox._connect() as db:
+            db.execute("UPDATE delivery_progress SET stage='dispatching' WHERE session_name='seat'")
+        historical, _ = self.accept('c')
+        self.inbox.claim_next()
+        self.inbox.finish(historical)  # Legacy receipt, no original model times.
+        with self.inbox._connect() as db:
+            db.execute("UPDATE delivery_progress SET stage='unknown',unknown_instance=NULL WHERE delivery_id=?", (historical,))
+            before = [tuple(r) for r in db.execute('SELECT * FROM delivery_inbox ORDER BY session_name,delivery_id')]
+            ack_before = [tuple(r) for r in db.execute('SELECT * FROM delivery_ack_outbox ORDER BY session_name,delivery_id,phase')]
+        upgraded = DeliveryInbox(self.inbox.path, session_name='seat')
+        sample = upgraded.progress.snapshot(projection=True)
+        self.assertEqual(sample['disk_not_admitted_count'], 0, 'HPC_UPGRADE_OLD_DISPATCH_NOT_QUEUE')
+        self.assertEqual(sample['dispatch_unknown_count'], len(unknown), 'HPC_UPGRADE_NATIVE_DONE_EXCLUDED')
+        self.assertEqual({did for did, stage in sample['deliveries'].items() if stage == 'unknown'}, set(unknown),
+                         'HPC_V2_UNKNOWN_MAP_IS_COUNTED_COHORT')
+        self.assertEqual(upgraded.backlog_counts(), (0, None))
+        self.assertIsNone(upgraded.claim_next(), 'HPC_UPGRADE_MUST_NOT_RESUBMIT')
+        self.assertIn(historical, upgraded.progress.snapshot()['deliveries'], 'HPC_V1_FALLBACK_PRESERVES_HISTORY')
+        with upgraded._connect() as db:
+            self.assertEqual(before, [tuple(r) for r in db.execute('SELECT * FROM delivery_inbox ORDER BY session_name,delivery_id')])
+            self.assertEqual(ack_before, [tuple(r) for r in db.execute('SELECT * FROM delivery_ack_outbox ORDER BY session_name,delivery_id,phase')])
+
     def test_clock_rollback_new_arrival_does_not_replace_true_oldest(self):
         with patch('sessionhelper.inbox.time.time',return_value=10000):self.accept('a')
         self.mono += 60;self.now=9000
@@ -234,6 +382,36 @@ class InboxProgressTest(unittest.TestCase):
                     self.assertEqual(delivered,[a]);self.assertIsNone(adapter._commands.start_next())
                 finally:release.set();thread.join(2)
                 self.assertFalse(thread.is_alive());adapter._deliver_command(adapter._commands.start_next());self.assertEqual(delivered,[a,b])
+
+
+
+
+class InboxProjectionNegotiationTest(unittest.IsolatedAsyncioTestCase):
+    async def test_real_publisher_uses_v2_only_when_hub_advertises_projection(self):
+        import asyncio
+        from sessionhelper.app import SessionHelper
+        with tempfile.TemporaryDirectory() as td:
+            inbox = DeliveryInbox(str(Path(td) / 'inbox.db'), session_name='seat')
+            for projection in (None, 'inbox-projection/v1'):
+                sent = []
+                class WS:
+                    response = SimpleNamespace(headers={'X-DW-Inbox-Progress': 'inbox-progress/v1',
+                                                        'X-DW-Inbox-Projection': projection})
+                    async def send(self, raw):
+                        sent.append(json.loads(raw))
+                        raise asyncio.CancelledError()
+                helper = SessionHelper.__new__(SessionHelper)
+                helper.cfg = SimpleNamespace(mode='driver', key_id='fixture')
+                helper.book = SimpleNamespace(self_addr='seat#fixture')
+                helper.delivery_inbox = inbox
+                inbox.progress.changed.set()
+                with self.assertRaises(asyncio.CancelledError):
+                    await helper.inbox_progress_loop(WS())
+                self.assertEqual(len(sent), 1)
+                self.assertEqual(sent[0]['meta']['type'], 'inbox_progress_v1')
+                self.assertEqual(json.loads(sent[0]['body'])['schema'],
+                                 'inbox-progress/v2' if projection else 'inbox-progress/v1',
+                                 'HPC_OLD_HUB_MUST_NOT_RECEIVE_NEW_SCHEMA')
 
 
 if __name__ == '__main__': unittest.main()

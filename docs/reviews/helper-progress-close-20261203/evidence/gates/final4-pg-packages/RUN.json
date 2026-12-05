@@ -1,0 +1,32 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "./internal/store",
+    "./cmd/workpulse",
+    "-count=1",
+    "-timeout=45m",
+    "-json"
+  ],
+  "root": "/tmp/wt-coder56-delivery-backlog-p2bc-20261203",
+  "source": "f44781098d6f7edbfafe9481383f7aaa4d4d3927",
+  "start": "2026-12-03T20:17:26.429015+00:00",
+  "uid": 1001,
+  "environment": "allowlist; officialGo1.22.2 lockedPython3.12.3; no inheritedSH/DINGWEI or production credentials; explicitfreshHOME/WP/shortTMPDIR",
+  "status_before": "",
+  "load_start": [
+    3.41943359375,
+    5.2158203125,
+    5.6357421875
+  ],
+  "source_after": "f44781098d6f7edbfafe9481383f7aaa4d4d3927",
+  "rc": 0,
+  "end": "2026-12-03T20:27:43.584189+00:00",
+  "load_end": [
+    4.96240234375,
+    5.748046875,
+    5.8095703125
+  ],
+  "status_after": ""
+}

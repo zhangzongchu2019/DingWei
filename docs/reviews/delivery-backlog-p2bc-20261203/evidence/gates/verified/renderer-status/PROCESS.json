@@ -1,0 +1,9 @@
+{
+  "pid": 3573737,
+  "pgid": 3573737,
+  "command": [
+    "node",
+    "view-service/renderer-delivery-status-regression.js"
+  ],
+  "source": "7854288c06e15920a63e7ba3c61404f453324d19"
+}

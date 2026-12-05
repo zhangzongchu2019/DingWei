@@ -1,0 +1,26 @@
+{
+  "directory": "/data/ai-dev-data/local-run-artifacts/coder56solzzc/p2bc-system-dependency-audit-20261204/local-authenticated-indexes",
+  "purpose": "read-only authenticated public Ubuntu package indexes; retained local audit evidence, excluded from Git to avoid large files; URLs/hashes/InRelease and selected57 exact stanzas published",
+  "files": [
+    {
+      "file": "noble-main-Packages.xz",
+      "sha256": "2a6a199e1031a5c279cb346646d594993f35b1c03dd4a82aaa0323980dd92451",
+      "bytes": 1401160
+    },
+    {
+      "file": "noble-universe-Packages.xz",
+      "sha256": "ba9057fa1b91438cc8a1d26808d00c85389fe101d0c1496254df97236405599a",
+      "bytes": 15037908
+    },
+    {
+      "file": "noble-updates-main-Packages.xz",
+      "sha256": "5f9b2cd3c8e7f1369006047f153e976eaa0013fa03be3737c58336adb666ca97",
+      "bytes": 1509944
+    },
+    {
+      "file": "noble-updates-universe-Packages.xz",
+      "sha256": "44be1755b2d66ee23cfe8679e27837cca6e0c6db0ebffcd8a7474f7f51bf7f27",
+      "bytes": 1729968
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+Package: libmanette-0.2-0
+Architecture: amd64
+Version: 0.2.7-1build2
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: libmanette
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 208
+Depends: libc6 (>= 2.4), libevdev2 (>= 1.4.5), libglib2.0-0t64 (>= 2.79.0), libgudev-1.0-0 (>= 146)
+Filename: pool/main/libm/libmanette/libmanette-0.2-0_0.2.7-1build2_amd64.deb
+Size: 30570
+MD5sum: d10f99559a4e14f8751174f92ee17a7f
+SHA1: a3348b6e4e31dea82c585c6389a3d5782d235266
+SHA256: 8fbb67e94abf563c01398ad7458df1a6824f19a0b4337f67d61c0889771805db
+SHA512: 248c8d8a3aa83d2330900a0e7f1b5da92c22e2910fc1cd560b97de9d722cb1b51c35c20ce3142f486f8135ac8e5902f3b6d2fad142e7b6d33636380df44cd75e
+Homepage: https://gitlab.gnome.org/aplazas/libmanette
+Description: Simple GObject game controller library
+Task: ubuntu-desktop-minimal, ubuntu-desktop, ubuntu-desktop-raspi, xubuntu-minimal, xubuntu-desktop, ubuntustudio-publishing, ubuntukylin-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+Description-md5: 7f469f3a1353b18933ffce198fb03fa2
+

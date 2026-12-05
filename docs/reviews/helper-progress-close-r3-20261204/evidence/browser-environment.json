@@ -1,0 +1,12 @@
+{
+  "node": "22.23.1",
+  "playwright": "1.56.1",
+  "resolved": "/tmp/coder-view-idle-h2-tls/node_modules/playwright/index.js",
+  "chromium": "/home/dev/.cache/ms-playwright/chromium-1194/chrome-linux/chrome",
+  "webkit": "/home/dev/.cache/ms-playwright/webkit-2359/pw_run.sh",
+  "chromium_binary_version_rc": 0,
+  "chromium_binary_version": "Chromium 141.0.7390.37",
+  "source_overrides": {},
+  "webkit_wrapper": "/tmp/coder-view-idle-h2-tls/webkit266-tls-run.sh",
+  "observed_at": "2026-12-04T17:59:22.267698+00:00"
+}

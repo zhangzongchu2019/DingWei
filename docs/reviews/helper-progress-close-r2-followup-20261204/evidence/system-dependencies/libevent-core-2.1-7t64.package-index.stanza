@@ -1,0 +1,27 @@
+Package: libevent-core-2.1-7t64
+Source: libevent
+Priority: optional
+Section: libs
+Installed-Size: 259
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Architecture: amd64
+Version: 2.1.12-stable-9ubuntu2.3
+Replaces: libevent-core-2.1-7
+Provides: libevent-core-2.1-7 (= 2.1.12-stable-9ubuntu2.3)
+Depends: libc6 (>= 2.38)
+Breaks: libevent-core-2.1-7 (<< 2.1.12-stable-9ubuntu2.3)
+Filename: pool/main/libe/libevent/libevent-core-2.1-7t64_2.1.12-stable-9ubuntu2.3_amd64.deb
+Size: 92044
+MD5sum: 3ab7a93a2c12a6eeea4717e20e1bfd7d
+SHA1: 2b87f21161b192d8be6b400b9946d68656492957
+SHA256: c458de82f1de8b144dec7092fc69a1f37375059319a04b4d1206077e438a9af1
+SHA512: 710694b62163d5bd39215be3d0f6d82c2667087c9a9b2b4f07892496a1d7e126b9db33691e8219912c11e28c465b51dec5ae3261aeecfe41d25f0282582ffa61
+Homepage: https://libevent.org/
+Description: Asynchronous event notification library (core)
+Description-md5: 951eaa6250fb2e171dca3efbd48a13f0
+Multi-Arch: same
+Original-Maintainer: Nicolas Mora <babelouest@debian.org>
+Origin: Ubuntu
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Task: cloud-image, cloud-image, ubuntu-wsl, server, ubuntu-server-raspi, lamp-server
+

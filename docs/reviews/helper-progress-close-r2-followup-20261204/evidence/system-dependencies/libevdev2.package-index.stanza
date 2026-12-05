@@ -1,0 +1,24 @@
+Package: libevdev2
+Architecture: amd64
+Version: 1.13.1+dfsg-1build1
+Multi-Arch: same
+Priority: standard
+Section: libs
+Source: libevdev
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Stephen Kitt <skitt@debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 138
+Depends: libc6 (>= 2.33)
+Filename: pool/main/libe/libevdev/libevdev2_1.13.1+dfsg-1build1_amd64.deb
+Size: 37756
+MD5sum: c3be7f26ed02d0e09d815f96182975ab
+SHA1: 1ba8be90660381e2aeb812d7611eb5e7f49ab903
+SHA256: a14b1ea7b3220a063458590734920879cec8431b4fc5160eb0f044dfb8d76515
+SHA512: 972b643b71e58f07ca2126e0a27d4758538ec81c0588f51fe1a3bfde4174346a1cad30010b76636e963c381ed7f9e2a08e315c5db156bb5d907e8999b0387132
+Homepage: https://www.freedesktop.org/wiki/Software/libevdev/
+Description: wrapper library for evdev devices
+Task: standard
+Description-md5: 67bec2e511a50d7ac6f7e4b05c2a96b6
+

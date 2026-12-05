@@ -117,7 +117,7 @@ class DeliveryStatusTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result['outcome'],'accepted','DBL_OUTCOME_UNCHANGED')
         self.assertEqual(result['receiver_backlog'],expected,'DBL_RECEIPT_ADDITIVE')
 
-    async def test_optional_backlog_cannot_enter_original_durable_status_path(self):
+    async def test_status_enrichment_is_bounded_and_preserves_local_outcome(self):
         import tempfile,time
         from pathlib import Path
         from sessionhelper.outbound_recovery import OutboundRecovery
@@ -133,10 +133,11 @@ class DeliveryStatusTest(unittest.IsolatedAsyncioTestCase):
             # as with the Hub's existing drop-on-rate-limit policy.
             began=time.monotonic()
             result=await recovery.handler().status('caller')
-            self.assertLess(time.monotonic()-began,.3,'DBL_OBSERVATION_MUST_NOT_BLOCK_STATUS')
+            self.assertLess(time.monotonic()-began,3,'P2D_STATUS_BOUNDED_QUERY')
             self.assertEqual(result['outcome'],'accepted')
             self.assertNotIn('receiver_backlog',result,'DBL_MISSING_OBSERVATION_OMITTED')
-            self.assertEqual(len(self.frames),0,'DBL_NO_EXTRA_STATUS_QUERY')
+            self.assertEqual(len(self.frames),1,'P2D_EXPLICIT_STATUS_ONE_QUERY')
+            self.assertEqual(self.frames[0]['meta']['type'],'delivery_status_query_v1')
 
 
     async def test_legacy_send_marks_unknown_once(self):
@@ -198,7 +199,9 @@ class ReceiverBacklogTest(unittest.TestCase):
             other.accept('dw-dlv_'+'9'*32, {'body':'other seat','meta':{}})
             with inbox._connect() as db:
                 before=[tuple(row) for row in db.execute('SELECT * FROM delivery_inbox ORDER BY session_name,delivery_id')]
-            self.assertEqual(inbox.backlog_counts(now=1000),(3,900),'DBL_LOCAL_SCOPE_AND_ADMISSION')
+            self.assertEqual(inbox.backlog_counts(now=1000),(2,900),'DBL_LOCAL_SCOPE_AND_ADMISSION')
+            self.assertEqual(inbox.progress.snapshot()['dispatch_unknown_count'],1,
+                             'HPC_UNKNOWN_SEPARATE_FROM_P2A_PENDING')
             with inbox._connect() as db:
                 after=[tuple(row) for row in db.execute('SELECT * FROM delivery_inbox ORDER BY session_name,delivery_id')]
             self.assertEqual(before,after,'DBL_LOCAL_READ_ONLY')
@@ -315,8 +318,10 @@ class ReceiverBacklogDurableStatusTest(unittest.IsolatedAsyncioTestCase):
         with tempfile.TemporaryDirectory(prefix='p2a-outbox-') as root:
             broker=SimpleNamespace(recovery={'sender_id':'sender','targets':[]},
                 receiver_backlog_v1=True,resolver=None,connection=object(),external=None,
-                query_status=AsyncMock(return_value={'ok':True,'receiver_backlog':dict(
-                    unknown_receiver_backlog(),hub_queued=3),'receiver_backlog_level':'unknown'}))
+                query_status=AsyncMock(return_value={'ok':True,'delivery_id':DID,
+                    'delivery_state':'queued','queue_position':1,'terminal_reason':None,'withdrawn':False,
+                    'phase':'terminal','outcome':'definitive_failure',
+                    'receiver_backlog':dict(unknown_receiver_backlog(),hub_queued=3),'receiver_backlog_level':'unknown'}))
             recovery=OutboundRecovery(str(Path(root)/'out.db'),broker,lambda:'sender#owner')
             recovery.queue.update_peer('sender',[{'agent_id':'target','full_name':'target.owner','aliases':['target']}])
             handler=recovery.handler()
@@ -328,12 +333,15 @@ class ReceiverBacklogDurableStatusTest(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(recovery.queue.finish('caller','writer',phase='hub_durable_queued',delivery_id=DID))
             status=await handler.status('caller')
             self.assertEqual(status['outcome'],'accepted')
-            self.assertNotIn('receiver_backlog',status,'DBL_DURABLE_STATUS_NO_WAIT')
-            broker.query_status.assert_not_awaited()
+            self.assertEqual(status['receiver_backlog']['hub_queued'],3,'P2D_STATUS_ADDITIVE_BACKLOG')
+            self.assertEqual((status['delivery_state'],status['queue_position'],status['withdrawn']),('queued',1,False))
+            self.assertEqual((status['outcome'],status['phase']),('accepted','hub_durable_queued'),'P2D_REMOTE_CANNOT_OVERWRITE_LOCAL')
+            broker.query_status.assert_awaited_once_with(broker.connection,DID)
             broker.query_status.return_value={'ok':False,'status':'denied'}
             revoked=await handler.status('caller')
             self.assertEqual(revoked['outcome'],'accepted','DBL_REVOKE_DOES_NOT_UNSEND')
             self.assertNotIn('receiver_backlog',revoked,'DBL_NO_CACHED_VIEW_AFTER_REVOKE')
+            self.assertNotIn('delivery_state',revoked,'P2D_DENIED_NOT_CACHED')
             self.assertEqual(recovery.queue.status('caller')['phase'],'hub_durable_queued','DBL_READ_DID_NOT_REQUEUE')
             self.assertIsNone(recovery.queue.claim('another-writer','sender'),'DBL_STATUS_NEVER_REPLAYS')
             # External MCP/lite aggregation is P2f, not this session-delivery
@@ -347,6 +355,21 @@ class ReceiverBacklogDurableStatusTest(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn('receiver_backlog',external,'DBL_P2F_NOT_IMPLEMENTED')
             broker.query_status.assert_not_awaited()
 
+
+
+class DeliveryStatusProjectionTest(unittest.TestCase):
+    def test_closed_public_shape(self):
+        from sessionhelper.outbound_receipt import checked_delivery_status
+        good={'ok':True,'delivery_id':DID,'delivery_state':'queued','queue_position':2,
+              'terminal_reason':None,'withdrawn':False}
+        self.assertEqual(checked_delivery_status(good,DID),dict(delivery_state='queued',queue_position=2,terminal_reason=None,withdrawn=False))
+        for key,value in [('delivery_state','private'),('queue_position',0),('queue_position',True),
+                          ('terminal_reason','raw SQL path'),('withdrawn',True)]:
+            with self.subTest(key=key,value=value):
+                self.assertIsNone(checked_delivery_status(dict(good,**{key:value}),DID))
+        self.assertIsNone(checked_delivery_status(dict(good,delivery_state='dead'),DID),'P2D_NONQUEUE_POSITION_NULL')
+        withdrawn=dict(good,delivery_state='withdrawn',queue_position=None,terminal_reason='withdrawn_by_sender',withdrawn=True)
+        self.assertEqual(checked_delivery_status(withdrawn,DID)['terminal_reason'],'withdrawn_by_sender')
 
 
 class ReceiverBacklogCLICompatibilityTest(unittest.TestCase):
@@ -386,6 +409,7 @@ class ReceiverBacklogCLICompatibilityTest(unittest.TestCase):
                                          reason='compat_fixture',retryable=False)
                                 if accepted_by=='hub':out['delivery_id']=DID
                                 if extra:out.update(receiver_backlog=backlog,receiver_backlog_level='notice')
+                                if extra and accepted_by=='hub':out.update(delivery_state='queued',queue_position=1,terminal_reason=None,withdrawn=False)
                                 errors=[];requests=[]
                                 def answer(result=copy.deepcopy(out)):
                                     try:
@@ -405,6 +429,7 @@ class ReceiverBacklogCLICompatibilityTest(unittest.TestCase):
                                 response=json.loads(run.stdout.splitlines()[0]);self.assertEqual(response['outcome'],outcome)
                                 self.assertEqual(requests,[{'type':'mcp_send_status','request_id':rid}],'DBL_STATUS_NEVER_RESENDS')
                                 if extra:self.assertEqual(response['receiver_backlog'],backlog,'DBL_LEGACY_PRESERVES_ADDITIVE_OBJECT')
+                                if extra and accepted_by=='hub':self.assertEqual(response['delivery_state'],'queued','P2D_LEGACY_PRESERVES_STATE')
                                 print('DBL_COMPAT_ROW '+json.dumps(dict(client=name,source_sha256=hashlib.sha256(source).hexdigest(),kind=kind,extra=extra,rc=run.returncode)))
 
     def test_explicit_backlog_cli_only_uses_existing_readonly_ipc(self):
@@ -419,7 +444,7 @@ class ReceiverBacklogCLICompatibilityTest(unittest.TestCase):
             with self.subTest(mode=mode),tempfile.TemporaryDirectory(prefix='p2b.') as td:
                 address=str(Path(td)/'ipc.sock');requests=[]
                 result={'ok':mode in ('ready','cold'),'status':'ok' if mode in ('ready','cold') else mode}
-                if mode=='ready':result.update(receiver_backlog=snapshot,receiver_backlog_level='notice')
+                if mode=='ready':result.update(receiver_backlog=snapshot,receiver_backlog_level='notice',delivery_id=DID,delivery_state='queued',queue_position=1,terminal_reason=None,withdrawn=False)
                 with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as listener:
                     listener.bind(address);listener.listen(1);listener.settimeout(3)
                     def answer():
@@ -439,7 +464,9 @@ class ReceiverBacklogCLICompatibilityTest(unittest.TestCase):
                 self.assertEqual(run.returncode,expected,'DBL_BACKLOG_CLI_RC')
                 self.assertEqual(json.loads(run.stdout),result)
                 self.assertFalse((Path(td)/'.dingwei/outbound-caller.db').exists(),'DBL_BACKLOG_QUERY_NO_CALLER_JOURNAL')
-                if mode=='ready':self.assertIn('Hub排队 5',run.stderr,'DBL_BACKLOG_CLI_PRESENTATION')
+                if mode=='ready':
+                    self.assertIn('Hub排队 5',run.stderr,'DBL_BACKLOG_CLI_PRESENTATION')
+                    self.assertIn('等待派发位置 1',run.stderr,'P2D_BACKLOG_STATE_PRESENTATION')
                 elif mode=='cold':self.assertIn('尚未就绪',run.stderr)
 
 if __name__=='__main__':unittest.main()

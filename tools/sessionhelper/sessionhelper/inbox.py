@@ -47,33 +47,22 @@ class DeliveryInbox(DeliveryLifecycle):
     def backlog_counts(self, *, now=None):
         """One read transaction; never claims, replays, acknowledges or imports.
 
-        Unknown admission is pending until actual admitted_at proof exists.
+        Pending is actual pre-model work; uncertain admission is separate.
         Other seats and previously admitted/terminal records are excluded.
         Legacy processed means saved/accepted, not model admission: only its
         explicitly observed live queue/current uncertainty contributes.
         """
         now = time.time() if now is None else now
         from pathlib import Path
+        from .inbox_progress import PROGRESS_ROWS_SQL
         began = time.perf_counter()
         # WAL read snapshot; never hold the business mutex and never create a
         # replacement empty DB if the configured file disappears.
         uri = Path(self.path).resolve().as_uri() + '?mode=ro'
         with sqlite_connection(uri, uri=True, timeout=.05, row_factory=sqlite3.Row) as db:
             db.set_progress_handler(lambda: int(time.perf_counter()-began >= .05), 1000)
-            row = db.execute("""SELECT COUNT(*),MIN(received_at) FROM (
-                SELECT i.received_at FROM delivery_inbox i LEFT JOIN delivery_progress p
-                ON p.session_name=i.session_name AND p.delivery_id=i.delivery_id
-                WHERE i.session_name=? AND i.admitted_at IS NULL AND i.processed_at IS NULL
-                AND i.state IN ('received','processing','admission_unknown')
-                AND COALESCE(p.stage,'') NOT IN ('model_admitted','terminal','failed','cancelled')
-                UNION ALL
-                SELECT i.received_at FROM delivery_progress p JOIN delivery_inbox i
-                ON p.session_name=i.session_name AND p.delivery_id=i.delivery_id
-                WHERE p.session_name=? AND i.state='processed' AND COALESCE(i.ack_protocol,1)=1
-                AND i.admitted_at IS NULL AND i.processed_at IS NULL
-                AND (p.stage IN ('adapter_queued','dispatching')
-                OR (p.stage='unknown' AND p.unknown_instance=?)))""",
-                (self.session_name, self.session_name, self.progress.instance)).fetchone()
+            row = db.execute('WITH projected AS (' + PROGRESS_ROWS_SQL + ") SELECT COUNT(*),MIN(received_at) FROM projected WHERE stage IN ('disk_received','adapter_queued','dispatching')",
+                             (self.session_name,)).fetchone()
         count, oldest = int(row[0]), row[1]
         age = None
         if count:
@@ -498,6 +487,42 @@ class DeliveryInbox(DeliveryLifecycle):
             if changed != 1:  # 竞态:received 已被 claim_next 抢占 → 已进注入
                 return {"result": "not_cancelable", "state": "processing"}
             return {"result": "cancelled", "state": "cancelled"}
+
+    def withdraw(self, delivery_id: str, nonce: str) -> dict:
+        """Versioned sender withdrawal; unlike legacy cancel, a thread-claimed
+        row is still cancellable until any dispatch/submission/admission intent
+        exists. The SQLite transaction is the single winner boundary.
+        """
+        import re
+        if not re.fullmatch(r'dw-dlv_[0-9a-f]{32}', delivery_id or '') or not re.fullmatch(r'[0-9a-f]{32}', nonce or ''):
+            return {'result':'unknown','state':''}
+        now=time.time()
+        with self._lock, self.progress.lock, self._connect() as db:
+            db.execute('BEGIN IMMEDIATE')
+            row=db.execute("""SELECT state,dispatch_intent_at,submission_may_have_started_at,
+                admitted_at,withdraw_nonce FROM delivery_inbox
+                WHERE delivery_id=? AND session_name=?""",(delivery_id,self.session_name)).fetchone()
+            if row is None:
+                db.commit();return {'result':'not_withdrawable','state':''}
+            state=row['state']
+            if state=='cancelled':
+                db.commit()
+                return {'result':'already_withdrawn' if row['withdraw_nonce']==nonce else 'not_withdrawable','state':state}
+            safe=(state in ('received','processing') and row['dispatch_intent_at'] is None
+                  and row['submission_may_have_started_at'] is None and row['admitted_at'] is None)
+            if not safe:
+                db.commit();return {'result':'not_withdrawable','state':state}
+            changed=db.execute("""UPDATE delivery_inbox SET state='cancelled',withdraw_nonce=?,updated_at=?
+                WHERE delivery_id=? AND session_name=? AND state IN ('received','processing')
+                AND dispatch_intent_at IS NULL AND submission_may_have_started_at IS NULL
+                AND admitted_at IS NULL""",(nonce,now,delivery_id,self.session_name)).rowcount
+            if changed==1:
+                db.execute('DELETE FROM delivery_ack_outbox WHERE session_name=? AND delivery_id=?',(self.session_name,delivery_id))
+                db.execute("UPDATE delivery_progress SET stage='cancelled',updated_at=? WHERE session_name=? AND delivery_id=?",(now,self.session_name,delivery_id))
+                self.progress.arrivals.pop(delivery_id,None)
+                self.progress.changed.set()
+            db.commit()
+            return {'result':'withdrawn' if changed==1 else 'not_withdrawable','state':'cancelled' if changed==1 else 'processing'}
 
     def accept_notification(self, delivery_id, env):
         """Persist a non-executable notification atomically; never worker-claim it."""

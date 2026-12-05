@@ -1,0 +1,20 @@
+=== RUN   TestDeliveryPersistenceTransportAgeDoesNotTerminate
+--- PASS: TestDeliveryPersistenceTransportAgeDoesNotTerminate (0.18s)
+=== RUN   TestDeliveryPersistenceRetryBudgetDoesNotTerminate
+--- PASS: TestDeliveryPersistenceRetryBudgetDoesNotTerminate (0.18s)
+=== RUN   TestDeliveryPersistenceCapabilityWaitNeedsRealNegotiation
+--- PASS: TestDeliveryPersistenceCapabilityWaitNeedsRealNegotiation (0.18s)
+=== RUN   TestDeliveryPersistenceQueueFullKeepsOriginalGenerationAndDeadline
+--- PASS: TestDeliveryPersistenceQueueFullKeepsOriginalGenerationAndDeadline (0.17s)
+=== RUN   TestDeliveryPersistenceNeverReplaysV2OwnedOrUnknown
+=== RUN   TestDeliveryPersistenceNeverReplaysV2OwnedOrUnknown/delivered
+=== RUN   TestDeliveryPersistenceNeverReplaysV2OwnedOrUnknown/injected
+=== RUN   TestDeliveryPersistenceNeverReplaysV2OwnedOrUnknown/admission_unknown
+--- PASS: TestDeliveryPersistenceNeverReplaysV2OwnedOrUnknown (0.52s)
+    --- PASS: TestDeliveryPersistenceNeverReplaysV2OwnedOrUnknown/delivered (0.17s)
+    --- PASS: TestDeliveryPersistenceNeverReplaysV2OwnedOrUnknown/injected (0.18s)
+    --- PASS: TestDeliveryPersistenceNeverReplaysV2OwnedOrUnknown/admission_unknown (0.17s)
+=== RUN   TestDeliveryPersistenceOldDeadOnlyInventoryNoResurrection
+--- PASS: TestDeliveryPersistenceOldDeadOnlyInventoryNoResurrection (0.17s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/store	1.417s

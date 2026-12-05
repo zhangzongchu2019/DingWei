@@ -1,0 +1,17 @@
+test_native_processed_early_return_closes_observational_progress (test_inbox_progress.InboxProgressTest.test_native_processed_early_return_closes_observational_progress) ... FAIL
+
+======================================================================
+FAIL: test_native_processed_early_return_closes_observational_progress (test_inbox_progress.InboxProgressTest.test_native_processed_early_return_closes_observational_progress)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder56-helper-progress-cuts-20261203/tools/sessionhelper/tests/test_inbox_progress.py", line 105, in test_native_processed_early_return_closes_observational_progress
+    self.assertEqual(self.raw_stage(did), 'terminal', 'HPC_NATIVE_EARLY_RETURN_MUST_CLOSE_PROGRESS')
+AssertionError: 'dispatching' != 'terminal'
+- dispatching
++ terminal
+ : HPC_NATIVE_EARLY_RETURN_MUST_CLOSE_PROGRESS
+
+----------------------------------------------------------------------
+Ran 1 test in 0.151s
+
+FAILED (failures=1)

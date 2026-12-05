@@ -1,0 +1,17 @@
+{
+  "command": [
+    "node",
+    "/tmp/hpc-deadline-probe.cjs"
+  ],
+  "root": "/tmp/wt-coder56-helper-progress-cuts-20261203",
+  "source": "1778f224194cd0c8a9f4cdd0bfecebc405518312",
+  "start": "2026-12-03T20:07:24.472733+00:00",
+  "uid": 1001,
+  "environment": "allowlist; officialGo1.22.2 lockedPython3.12.3; no inheritedSH/DINGWEI or production credentials; explicitfreshHOME/WP/shortTMPDIR",
+  "status_before": " M view-service/renderer-canary-sse.html\n",
+  "load_start": [
+    5.63330078125,
+    6.05078125,
+    5.60009765625
+  ]
+}

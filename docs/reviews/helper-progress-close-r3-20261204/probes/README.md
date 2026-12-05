@@ -1,0 +1,1 @@
+作者驱动固定自己的W/E/S；复核从Git独立fetch SOURCE，换成自己的私有路径和现成工具，不复制私有env.json。浏览器完整命令没有筛选，96套按原登记顺序；构建门含已有Python资源测试调用新增Node契约单测。模拟HTTP/SSE隔离；禁止连真实Hub或Agent，不装依赖。test-only副本撤前提三刀，实际命中RUN指定具名AssertionError才算红。

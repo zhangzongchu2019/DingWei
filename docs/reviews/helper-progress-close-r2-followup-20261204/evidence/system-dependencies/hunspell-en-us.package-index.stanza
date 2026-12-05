@@ -1,0 +1,28 @@
+Package: hunspell-en-us
+Architecture: all
+Version: 1:2020.12.07-2
+Multi-Arch: foreign
+Priority: optional
+Section: text
+Source: scowl (2020.12.07-2)
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Don Armstrong <don@debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 878
+Provides: hunspell-dictionary, hunspell-dictionary-en, hunspell-dictionary-en-us
+Depends: dictionaries-common (>= 0.10)
+Suggests: hunspell, openoffice.org-hunspell | openoffice.org-core (>= 2.0.2)
+Conflicts: firefox (<< 2.0.0.3-2), iceape-browser (<< 1.1.1-2), icedove (<< 2.0.0.0-4), iceweasel (<< 2.0.0.3-2), libxul0d (= 1.8.0.11-3), mozilla-browser (<< 1.8+1.1.1-2), myspell-en-us, openoffice.org (<= 1.0.3-2), openoffice.org-core (<< 2.1~m190-1), thunderbird (<< 2.0.0.1+dfsg-0)
+Replaces: myspell-en-us, openoffice.org-spellcheck-en-us
+Filename: pool/main/s/scowl/hunspell-en-us_2020.12.07-2_all.deb
+Size: 280206
+MD5sum: b0c0bdec1b560fbeec0d29547638b5a8
+SHA1: df657cf6a6ea5b602d5950109c5b669adc41b04f
+SHA256: d231c94b54792215038a4f719c562deafe8efe0a7710c0c7218974cab513330c
+SHA512: 2e3398e86f4b5bd93ea4ad9ca38cb18e0670ba43bfa33a65ce805800a77ec4287c32cf09de217333b18c608e252bf78fc20d250bf6b3655063de97dda2d5d836
+Homepage: http://wordlist.sourceforge.net/
+Description: English_american dictionary for hunspell
+Task: ubuntu-desktop-minimal, ubuntu-desktop, ubuntu-desktop-raspi, kubuntu-desktop, xubuntu-minimal, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop-core, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+Description-md5: 744592c3017b350ebf5bda3aa7507392
+

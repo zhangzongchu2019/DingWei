@@ -1,0 +1,28 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_inbox_progress.InboxProgressTest.test_unknown_receipt_early_return_closes_progress_without_replay"
+  ],
+  "root": "/tmp/wt-coder56-helper-progress-cuts-20261203",
+  "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7",
+  "start": "2026-12-03T19:55:56.529481+00:00",
+  "uid": 1001,
+  "environment": "allowlist; officialGo1.22.2 lockedPython3.12.3; no inheritedSH/DINGWEI or production credentials; explicitfreshHOME/WP/shortTMPDIR",
+  "status_before": " M tools/sessionhelper/sessionhelper/inbox_lifecycle.py\n",
+  "load_start": [
+    6.18310546875,
+    6.2509765625,
+    4.84814453125
+  ],
+  "rc": 1,
+  "end": "2026-12-03T19:55:57.375340+00:00",
+  "load_end": [
+    6.18310546875,
+    6.2509765625,
+    4.84814453125
+  ],
+  "status_after": " M tools/sessionhelper/sessionhelper/inbox_lifecycle.py\n"
+}

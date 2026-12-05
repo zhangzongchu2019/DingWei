@@ -50,8 +50,8 @@ func (s *SQLite) OutboundIntentRetention() time.Duration {
 func cleanupOutboundIntentsTx(ctx context.Context, tx *sql.Tx, cutoff string) error {
 	_, err := tx.ExecContext(ctx, `DELETE FROM outbound_intent WHERE rowid IN (
   SELECT o.rowid FROM outbound_intent o WHERE o.created_at < ?
-  AND NOT EXISTS (SELECT 1 FROM session_delivery d WHERE d.id=o.delivery_id AND d.state NOT IN ('processed','dead','cancelled','legacy_received'))
-  AND NOT EXISTS (SELECT 1 FROM session_delivery n WHERE n.source_type='failure_notice' AND n.source_message_id=o.delivery_id AND n.state NOT IN ('processed','dead','cancelled','legacy_received'))
+  AND NOT EXISTS (SELECT 1 FROM session_delivery d WHERE d.id=o.delivery_id AND d.state NOT IN ('processed','dead','cancelled','legacy_received','withdrawn'))
+  AND NOT EXISTS (SELECT 1 FROM session_delivery n WHERE n.source_type='failure_notice' AND n.source_message_id=o.delivery_id AND n.state NOT IN ('processed','dead','cancelled','legacy_received','withdrawn'))
   ORDER BY o.created_at,o.sender_id,o.source_message_id LIMIT ?
  )`, cutoff, OutboundIntentCleanupBatch)
 	return err

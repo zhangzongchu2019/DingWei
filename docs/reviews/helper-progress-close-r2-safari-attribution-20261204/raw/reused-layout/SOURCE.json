@@ -1,0 +1,6 @@
+{
+  "published_evidence_tip": "a713b8795a93435ac70cb436d95725117500d3d1",
+  "report_prefix": "docs/reviews/helper-progress-close-r2-layout-attribution-20261204",
+  "new_runs": false,
+  "reason": "exact requested parent24/r71-frozen296 PWA controls already completed10:25-10:27Z with same runner environment and commands; raw bytes verified against published manifest"
+}

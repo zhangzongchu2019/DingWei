@@ -1,0 +1,13 @@
+diff --git a/tools/sessionhelper/sessionhelper/app.py b/tools/sessionhelper/sessionhelper/app.py
+index 8ca8304fb..9db1afa9f 100644
+--- a/tools/sessionhelper/sessionhelper/app.py
++++ b/tools/sessionhelper/sessionhelper/app.py
+@@ -2478,7 +2478,7 @@ class SessionHelper(SubAgentConnection):
+             if journal.changed.is_set() or time.monotonic() - last >= 5:
+                 journal.changed.clear()
+                 try:
+-                    if headers.get('X-DW-Inbox-Projection') == 'inbox-projection/v1':
++                    if True:
+                         payload = await asyncio.to_thread(journal.snapshot, projection=True)
+                     else:
+                         payload = await asyncio.to_thread(journal.snapshot)

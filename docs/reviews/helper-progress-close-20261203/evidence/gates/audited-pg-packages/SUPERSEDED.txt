@@ -1,0 +1,1 @@
+Independent active-cache-baseline reproduced completed ID reappearing after 4100 later events. Superseded for bounded active-sample pin fix; stop own isolated group before editing SOURCE. Incomplete run is not PASS.

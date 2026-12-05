@@ -1,0 +1,15 @@
+{
+  "cmd": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestConsolePWARealConsoleControlsStayInToolbar$",
+    "-count=1",
+    "-v"
+  ],
+  "rc": 1,
+  "start": "2026-12-04T07:57:48.160997+00:00",
+  "end": "2026-12-04T07:58:24.375336+00:00",
+  "scope": "old product with upstream17-line protection test only; no product patch yet"
+}

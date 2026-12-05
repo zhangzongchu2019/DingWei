@@ -1,0 +1,198 @@
+CANDIDATE_RUN=1
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.060s
+
+OK
+CANDIDATE_RC=0
+CANDIDATE_RUN=2
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.070s
+
+OK
+CANDIDATE_RC=0
+CANDIDATE_RUN=3
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.067s
+
+OK
+CANDIDATE_RC=0
+BASELINE_RUN=1
+F
+======================================================================
+FAIL: test_denial_during_validated_install_blocks_activation (test_default_rules_client.DefaultRulesClientTests.test_denial_during_validated_install_blocks_activation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/p2db-base.30Wg/tools/sessionhelper/tests/test_default_rules_client.py", line 124, in test_denial_during_validated_install_blocks_activation
+    self.assertTrue(await asyncio.to_thread(entered.wait,2),'fixture must reach validated install')
+AssertionError: False is not true : fixture must reach validated install
+
+----------------------------------------------------------------------
+Ran 1 test in 2.013s
+
+FAILED (failures=1)
+Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<RulesClient.acquire() done, defined at /tmp/p2db-base.30Wg/tools/sessionhelper/sessionhelper/default_rules_client.py:139> exception=RulesError('no_cache') created at /usr/lib/python3.12/asyncio/tasks.py:420>
+source_traceback: Object created at (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/lib/python3.12/unittest/__main__.py", line 18, in <module>
+    main(module=None)
+  File "/usr/lib/python3.12/unittest/main.py", line 105, in __init__
+    self.runTests()
+  File "/usr/lib/python3.12/unittest/main.py", line 281, in runTests
+    self.result = testRunner.run(self.test)
+  File "/usr/lib/python3.12/unittest/runner.py", line 240, in run
+    test(result)
+  File "/usr/lib/python3.12/unittest/suite.py", line 84, in __call__
+    return self.run(*args, **kwds)
+  File "/usr/lib/python3.12/unittest/suite.py", line 122, in run
+    test(result)
+  File "/usr/lib/python3.12/unittest/suite.py", line 84, in __call__
+    return self.run(*args, **kwds)
+  File "/usr/lib/python3.12/unittest/suite.py", line 122, in run
+    test(result)
+  File "/usr/lib/python3.12/unittest/case.py", line 690, in __call__
+    return self.run(*args, **kwds)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 131, in run
+    return super().run(result)
+  File "/usr/lib/python3.12/unittest/case.py", line 634, in run
+    self._callTestMethod(testMethod)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 674, in run_until_complete
+    self.run_forever()
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 641, in run_forever
+    self._run_once()
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 1979, in _run_once
+    handle._run()
+  File "/usr/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/tmp/p2db-base.30Wg/tools/sessionhelper/tests/test_default_rules_client.py", line 122, in test_denial_during_validated_install_blocks_activation
+    task=asyncio.create_task(self.client.acquire())
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 420, in create_task
+    task = loop.create_task(coro)
+Traceback (most recent call last):
+  File "/tmp/p2db-base.30Wg/tools/sessionhelper/sessionhelper/default_rules_client.py", line 166, in acquire
+    pin,path,age=await asyncio.to_thread(self.cache.load,offline=True,boot_id=self.boot_id,include_age=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/p2db-base.30Wg/tools/sessionhelper/sessionhelper/default_rules.py", line 416, in load
+    raise RulesError("no_cache") from None
+sessionhelper.default_rules.RulesError: no_cache
+BASELINE_RC=1
+BASELINE_RUN=2
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.070s
+
+OK
+BASELINE_RC=0
+BASELINE_RUN=3
+F
+======================================================================
+FAIL: test_denial_during_validated_install_blocks_activation (test_default_rules_client.DefaultRulesClientTests.test_denial_during_validated_install_blocks_activation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/p2db-base.30Wg/tools/sessionhelper/tests/test_default_rules_client.py", line 124, in test_denial_during_validated_install_blocks_activation
+    self.assertTrue(await asyncio.to_thread(entered.wait,2),'fixture must reach validated install')
+AssertionError: False is not true : fixture must reach validated install
+
+----------------------------------------------------------------------
+Ran 1 test in 2.018s
+
+FAILED (failures=1)
+Task exception was never retrieved
+future: <Task finished name='Task-3' coro=<RulesClient.acquire() done, defined at /tmp/p2db-base.30Wg/tools/sessionhelper/sessionhelper/default_rules_client.py:139> exception=RulesError('no_cache') created at /usr/lib/python3.12/asyncio/tasks.py:420>
+source_traceback: Object created at (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/lib/python3.12/unittest/__main__.py", line 18, in <module>
+    main(module=None)
+  File "/usr/lib/python3.12/unittest/main.py", line 105, in __init__
+    self.runTests()
+  File "/usr/lib/python3.12/unittest/main.py", line 281, in runTests
+    self.result = testRunner.run(self.test)
+  File "/usr/lib/python3.12/unittest/runner.py", line 240, in run
+    test(result)
+  File "/usr/lib/python3.12/unittest/suite.py", line 84, in __call__
+    return self.run(*args, **kwds)
+  File "/usr/lib/python3.12/unittest/suite.py", line 122, in run
+    test(result)
+  File "/usr/lib/python3.12/unittest/suite.py", line 84, in __call__
+    return self.run(*args, **kwds)
+  File "/usr/lib/python3.12/unittest/suite.py", line 122, in run
+    test(result)
+  File "/usr/lib/python3.12/unittest/case.py", line 690, in __call__
+    return self.run(*args, **kwds)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 131, in run
+    return super().run(result)
+  File "/usr/lib/python3.12/unittest/case.py", line 634, in run
+    self._callTestMethod(testMethod)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 674, in run_until_complete
+    self.run_forever()
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 641, in run_forever
+    self._run_once()
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 1979, in _run_once
+    handle._run()
+  File "/usr/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/tmp/p2db-base.30Wg/tools/sessionhelper/tests/test_default_rules_client.py", line 122, in test_denial_during_validated_install_blocks_activation
+    task=asyncio.create_task(self.client.acquire())
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 420, in create_task
+    task = loop.create_task(coro)
+Traceback (most recent call last):
+  File "/tmp/p2db-base.30Wg/tools/sessionhelper/sessionhelper/default_rules_client.py", line 166, in acquire
+    pin,path,age=await asyncio.to_thread(self.cache.load,offline=True,boot_id=self.boot_id,include_age=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/p2db-base.30Wg/tools/sessionhelper/sessionhelper/default_rules.py", line 416, in load
+    raise RulesError("no_cache") from None
+sessionhelper.default_rules.RulesError: no_cache
+BASELINE_RC=1

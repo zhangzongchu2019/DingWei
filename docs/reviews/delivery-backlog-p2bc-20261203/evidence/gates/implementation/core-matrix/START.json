@@ -1,0 +1,29 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-run",
+    "^TestDeliveryPersistence",
+    "-count=1",
+    "-v"
+  ],
+  "phase": "implementation",
+  "label": "core-matrix",
+  "uid": 1001,
+  "start": "2026-12-03T12:58:06.401745+00:00",
+  "source": "91471e476e64b520b49c54ed743f7c841498dcd4",
+  "dirty": true,
+  "input_diff_sha256": "9a964f61a8b6259d58c61701b77f0e1e7fdb15e56a056517eb9a96e278cdb975",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.vd291v2q",
+  "untracked_hashes": {
+    "internal/model/delivery_persistence.go": "08df73978eb9cec6588d13607362e85acd3abe84a01ef1756c107480baf2d132"
+  },
+  "loadavg_start": [
+    2.75634765625,
+    7.2255859375,
+    15.2900390625
+  ],
+  "status_before": " M internal/m8/delivery_ack_v2.go\n M internal/m8/hub.go\n M internal/store/delivery_persistence_test.go\n M internal/store/failure_notice.go\n M internal/store/session_delivery_ack.go\n M internal/store/sqlite.go\n?? internal/model/delivery_persistence.go\n"
+}

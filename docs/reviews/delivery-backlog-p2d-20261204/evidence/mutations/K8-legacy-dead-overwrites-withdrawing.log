@@ -1,0 +1,11 @@
+SOURCE=b2e93aa6cf2f9d87d01360e9363ecfc2c32d871a
+MUTATION=K8-legacy-dead-overwrites-withdrawing
+FILE=internal/store/sqlite.go
+RC=1
+MARKER=WITHDRAWING_LEGACY_DEAD
+
+--- FAIL: TestDeliveryWithdrawRejectsLegacyDeadDuringIntent (0.38s)
+    session_delivery_withdraw_test.go:294: WITHDRAWING_LEGACY_DEAD &{FR1OperationID: SubRoute:<nil> SourceAgentID: TargetAgentID:target-agent ID:legacy-dead KeyID:owner SessionName:target Envelope: SourceMessageID:src-legacy-dead SourceType:agent_route Provenance: State:dead Attempts:0 NextAttemptAt:2026-12-05 03:10:40.918057556 +0000 UTC LeaseUntil:0001-01-01 00:00:00 +0000 UTC LastError:outbound_permission_denied CreatedAt:2026-12-05 03:10:40.91806387 +0000 UTC DeliveredAt:<nil> ProcessedAt:<nil> AckProtocol:0 ProcessingMode: AckGeneration:0 InjectedAt:<nil> TurnID: TurnOutcome:}
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	0.404s
+FAIL

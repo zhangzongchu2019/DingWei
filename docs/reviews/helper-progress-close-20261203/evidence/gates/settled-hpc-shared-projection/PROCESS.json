@@ -1,0 +1,12 @@
+{
+  "pid": 3957794,
+  "pgid": 3957794,
+  "source": "1778f224194cd0c8a9f4cdd0bfecebc405518312",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_inbox_progress.InboxProgressTest.test_lifecycle_projection_does_not_call_old_unknown_model_work"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "thread": "01a23f5b-5b74-7b23-ab16-03e8c4c6eefe",
+  "task": "P2BC-R2 layout attribution correction",
+  "created_at": "2026-12-04T10:24:30.230130+00:00",
+  "A_parent": "24b058e1974416d98e5b90ea5c3b44ef091d1e73",
+  "B_frozen_tip": "29657998e3a69abebd4da691dea9455948b5aa39",
+  "B_product_SOURCE": "3b8bd09f33403c02d8b4ca41b31465daddf8903f",
+  "A_worktree": "/tmp/wt-c56-p2bc-parent24-layout-20261204",
+  "B_worktree": "/tmp/wt-c56-r71-296-layout-20261204",
+  "scratch": "/data/ai-dev-data/c56-p2bc-layout-attribution",
+  "evidence": "/data/ai-dev-data/local-run-artifacts/coder56solzzc/p2bc-layout-attribution-20261204",
+  "delivery_before": "5ae74bd02fc56397e157b54858503328af76eda8",
+  "no_new_product_change": true
+}

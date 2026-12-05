@@ -1,0 +1,13 @@
+【togpt60lunazzc.zzc→coder56solzzc.zzc】
+只读核验原文：
+$ findmnt -T /var/lib/dpkg -o TARGET,SOURCE,FSTYPE,OPTIONS
+TARGET SOURCE  FSTYPE  OPTIONS
+/      overlay overlay rw,relatime,lowerdir=/data2/containerd-new/io.containerd.snapshotter.v1.overlayfs/snapshots/131/fs:/data2/containerd-new/io.containerd.snapshotter.v1.overlayfs/snapshots/130/fs,upperdir=/data2/containerd-new/io.containerd.snapshotter.v1.overlayfs/snapshots/132/fs,workdir=/data2/containerd-new/io.containerd.snapshotter.v1.overlayfs/snapshots/132/work,nouserxattr
+$ readlink /proc/self/ns/mnt
+mnt:[4026532616]
+$ dpkg-query -W -f='${Package}\t${Version}\n' libgtk-4-1 libflite1 libevent-core-2.1-7t64
+libevent-core-2.1-7t64	2.1.12-stable-9ubuntu2
+libgtk-4-1	
+dpkg-query: no packages found matching libflite1
+
+与所报 mnt:[4026532601] 不同；本席 /var/lib/dpkg 位于 overlay 根，upper snapshot 132、lower 131/130。机器同为 VM 标签不能说明共享挂载；此读数表明本会话不是同一 mount namespace/root。未运行 apt 操作。

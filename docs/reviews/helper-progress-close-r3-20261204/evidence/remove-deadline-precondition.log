@@ -1,0 +1,40 @@
+node:assert:602
+    throw err;
+    ^
+
+AssertionError [ERR_ASSERTION]: HPC_PROJECTION_INVALID_DEADLINE_MUST_FAIL_AT_DEADLINE_PRECONDITION
+    at namedFailure (/data/ai-dev-data/c56-p2bc-r3-scratch/knives/remove-deadline-precondition/inbox-lag-probe-assertions.test.js:5:10)
+    at Object.<anonymous> (/data/ai-dev-data/c56-p2bc-r3-scratch/knives/remove-deadline-precondition/inbox-lag-probe-assertions.test.js:15:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: AssertionError [ERR_ASSERTION]: HPC_PROJECTION_SAMPLE_MUST_BE_UNEXPIRED
+      at projectionDeadline (/data/ai-dev-data/c56-p2bc-r3-scratch/knives/remove-deadline-precondition/inbox-lag-probe-assertions.js:6:3)
+      at /data/ai-dev-data/c56-p2bc-r3-scratch/knives/remove-deadline-precondition/inbox-lag-probe-assertions.test.js:5:23
+      at getActual (node:assert:609:5)
+      at Function.throws (node:assert:757:24)
+      at namedFailure (/data/ai-dev-data/c56-p2bc-r3-scratch/knives/remove-deadline-precondition/inbox-lag-probe-assertions.test.js:5:10)
+      at Object.<anonymous> (/data/ai-dev-data/c56-p2bc-r3-scratch/knives/remove-deadline-precondition/inbox-lag-probe-assertions.test.js:15:3)
+      at Module._compile (node:internal/modules/cjs/loader:1781:14)
+      at Object..js (node:internal/modules/cjs/loader:1913:10)
+      at Module.load (node:internal/modules/cjs/loader:1505:32)
+      at Function._load (node:internal/modules/cjs/loader:1309:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  },
+  expected: [Function (anonymous)],
+  operator: 'throws',
+  diff: 'simple'
+}
+
+Node.js v22.23.1

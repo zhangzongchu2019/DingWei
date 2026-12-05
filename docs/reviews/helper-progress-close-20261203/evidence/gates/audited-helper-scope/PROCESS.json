@@ -1,0 +1,14 @@
+{
+  "pid": 3942317,
+  "pgid": 3942317,
+  "source": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f",
+  "command": [
+    "go",
+    "test",
+    "./internal/version",
+    "-run",
+    "TestExternalHelperPathsAndLockRemainBounded",
+    "-count=1",
+    "-v"
+  ]
+}

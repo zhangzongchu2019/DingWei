@@ -1,0 +1,36 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-run",
+    "^TestDeliveryPersistenceQueueFullKeepsOriginalGenerationAndDeadline$",
+    "-count=1",
+    "-timeout=5m",
+    "-json"
+  ],
+  "phase": "verified-mutations",
+  "label": "queue-full",
+  "uid": 1001,
+  "start": "2026-12-03T19:52:38.225802+00:00",
+  "source": "f38d08c03a9eed38f1a50bec5ddb0f51a58a3f7f",
+  "dirty": true,
+  "input_diff_sha256": "0bf05c7beb1051dbd97670c70ad7804ee7bc5f007f1e9e36f755622d936cdb3f",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2BC isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.uumw8q5z",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    7.49169921875,
+    5.25244140625,
+    4.19287109375
+  ],
+  "status_before": " M internal/store/session_delivery_ack.go\n",
+  "loadavg_end": [
+    7.69287109375,
+    5.33154296875,
+    4.22412109375
+  ],
+  "status_after": " M internal/store/session_delivery_ack.go\n",
+  "rc": 1,
+  "end": "2026-12-03T19:52:44.261326+00:00"
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "file": "view-service/inbox-lag-regression.js",
+    "F4_source_blob": "1e5957faa4a5552fe38a713a0d35078d4d2c0600",
+    "merge_blob": "1e5957faa4a5552fe38a713a0d35078d4d2c0600",
+    "identical": true
+  },
+  {
+    "file": "view-service/inbox-lag-probe-assertions.js",
+    "F4_source_blob": "c545b5648faf090bd0190ea026272d3194c8bb22",
+    "merge_blob": "c545b5648faf090bd0190ea026272d3194c8bb22",
+    "identical": true
+  },
+  {
+    "file": "view-service/inbox-lag-probe-assertions.test.js",
+    "F4_source_blob": "ebfa8670c724961f3930d00fc2f875545e131d8b",
+    "merge_blob": "ebfa8670c724961f3930d00fc2f875545e131d8b",
+    "identical": true
+  },
+  {
+    "file": "view-service/test_inbox_lag_resource.py",
+    "F4_source_blob": "2c336da57f1ab4a38001b023d450ca8fd9b48a5a",
+    "merge_blob": "2c336da57f1ab4a38001b023d450ca8fd9b48a5a",
+    "identical": true
+  }
+]

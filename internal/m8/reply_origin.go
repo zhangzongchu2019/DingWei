@@ -83,6 +83,8 @@ func isReservedControlPayload(env model.Envelope) bool {
 		// session message, not a protocol-semantic control type. Treating it
 		// as control structurally disables reply-to-origin for normal traffic.
 		case "delivery_ack", "delivery_cancel", "delivery_cancel_ack",
+			"delivery_withdraw_request_v1", "delivery_withdraw_result_v1",
+			"delivery_withdraw_v1", "delivery_withdraw_ack_v1",
 			"mirror_control", "provision", "provision_ack":
 			return true
 		}

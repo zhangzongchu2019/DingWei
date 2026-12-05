@@ -1,0 +1,20 @@
+diff --git a/internal/m8/delivery_withdraw.go b/internal/m8/delivery_withdraw.go
+index c581e4997..8715cd878 100644
+--- a/internal/m8/delivery_withdraw.go
++++ b/internal/m8/delivery_withdraw.go
+@@ -287,14 +287,7 @@ func (h *Hub) handleSessionDeliveryWithdrawAck(ctx context.Context, c *sessionCl
+ 			h.mu.Lock()
+ 			sender := h.sessionClients[from.KeyID][from.SessionName]
+ 			h.mu.Unlock()
+-			source, sourceOK := h.newPlatformAgentAt(ctx, from.KeyID, from.SessionName)
+-			target, targetOK := h.newPlatformAgentAt(ctx, delivery.KeyID, delivery.SessionName)
+-			if sourceOK && targetOK && deliveryOriginalIdentitiesMatch(delivery, source.ID, target.ID) {
+-				allowed, aclErr := h.Identity.AgentsCanCommunicate(ctx, source, target)
+-				if aclErr == nil && allowed {
+-					h.writeDeliveryWithdrawResult(ctx, sender, id, nonce, status)
+-				}
+-			}
++			h.writeDeliveryWithdrawResult(ctx, sender, id, nonce, status)
+ 		}
+ 	}
+ 	return true

@@ -1,0 +1,28 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-run",
+    "^TestDeliveryPersistenceNeverReplaysV2OwnedOrUnknown$",
+    "-count=1",
+    "-timeout=5m",
+    "-json"
+  ],
+  "phase": "accepted-mutations",
+  "label": "owned-no-replay",
+  "uid": 1001,
+  "start": "2026-12-03T13:34:15.496758+00:00",
+  "source": "a5ae9b461f1bf9a09bff48527011e649603ed8ea",
+  "dirty": true,
+  "input_diff_sha256": "4cfcc4eede230dcc25f4ad5a4abee183c8a119bee26d6849201f539ac3d78a8b",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2BC isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.hj3jmo24",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    4.90869140625,
+    4.4443359375,
+    4.7109375
+  ],
+  "status_before": " M internal/store/sqlite.go\n"
+}

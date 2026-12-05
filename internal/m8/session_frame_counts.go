@@ -34,7 +34,8 @@ func sessionFrameClass(kind string) sessionFrameKind {
 		return frameDeliveryACKV2
 	case "":
 		return frameOutbound
-	case "outbound_status_v1", "delivery_status_query_v1", "delivery_status_result_v1":
+	case "outbound_status_v1", "delivery_status_query_v1", "delivery_status_result_v1",
+		"delivery_withdraw_request_v1", "delivery_withdraw_result_v1", "delivery_withdraw_v1", "delivery_withdraw_ack_v1":
 		return frameStatus
 	case "session_heartbeat_v1", "session_heartbeat_result_v1":
 		return frameHeartbeat

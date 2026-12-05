@@ -1,0 +1,22 @@
+{
+  "command": [
+    "sh",
+    "scripts/run-build-tests.sh"
+  ],
+  "phase": "source-check",
+  "label": "build-tests",
+  "uid": 1001,
+  "start": "2026-12-03T13:27:24.064166+00:00",
+  "source": "31116661baa0c0ca31a4d0788cefdd4174d1a3ae",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2BC isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.6kt10u4t",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    4.5126953125,
+    3.787109375,
+    4.8125
+  ],
+  "status_before": ""
+}

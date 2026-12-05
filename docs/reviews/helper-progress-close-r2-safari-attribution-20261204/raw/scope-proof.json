@@ -1,0 +1,15 @@
+{
+  "current_product_SOURCE": "cb36fa3d89ab70fa9f92674e371dcb1e6da17a72",
+  "prior_evidence_HEAD": "a713b8795a93435ac70cb436d95725117500d3d1",
+  "only_docs_spec_changes": true,
+  "changed_tracked_files": [
+    "docs/reviews/helper-progress-close-r2-20261204/REPORT.md",
+    "docs/reviews/helper-progress-close-r2-20261204/SHA256SUMS",
+    "docs/reviews/helper-progress-close-r2-followup-20261204/REPORT.md",
+    "docs/reviews/helper-progress-close-r2-followup-20261204/SHA256SUMS",
+    "openspec/changes/p2bc-pwa-toolbar-fix/context.md",
+    "openspec/changes/p2bc-pwa-toolbar-fix/tasks.md"
+  ],
+  "two_Go_blobs_equal_current_SOURCE": true,
+  "strict_rc": 0
+}

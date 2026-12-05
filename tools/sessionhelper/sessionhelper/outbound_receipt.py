@@ -43,6 +43,67 @@ def checked_receiver_backlog(value):
     return dict(value)
 
 
+DELIVERY_STATES = frozenset({
+    'queued', 'capability_pending', 'leased', 'sent', 'delivered', 'injected',
+    'processed', 'admission_unknown', 'legacy_admission_unknown',
+    'legacy_received', 'failed', 'dead', 'cancelled', 'archived',
+    'withdrawing', 'withdrawn', 'unknown',
+})
+DELIVERY_WITHDRAW_STATUSES = frozenset({
+    'withdrawn', 'already_withdrawn', 'withdrawing', 'not_withdrawable',
+    'upgrade_required', 'denied', 'unknown',
+})
+
+
+def checked_delivery_withdraw(value, delivery_id):
+    if (not isinstance(value, dict) or set(value) != {'ok', 'status', 'delivery_id', 'withdrawn'}
+            or type(value['ok']) is not bool or type(value['withdrawn']) is not bool
+            or value['delivery_id'] != delivery_id or value['status'] not in DELIVERY_WITHDRAW_STATUSES):
+        return None
+    terminal = value['status'] in ('withdrawn', 'already_withdrawn')
+    if value['ok'] != terminal or value['withdrawn'] != terminal:
+        return None
+    return dict(value)
+
+
+DELIVERY_TERMINAL_REASONS = frozenset({
+    'outbound_permission_denied', 'sub_agent_not_found', 'sub_agent_ended',
+    'sub_agent_generation_mismatch', 'retry_exhausted',
+    'delivery_ack_unsupported', 'delivery_capability_unconfirmed_expired',
+    'delivery_expired', 'queue_full', 'session_unavailable',
+    'cancelled_by_authorized_view', 'withdrawn_by_sender',
+})
+
+
+def checked_delivery_status(value, delivery_id):
+    """Validate the additive Hub-authoritative fields, never the local outcome."""
+    if (not isinstance(value, dict) or value.get('ok') is not True or
+            value.get('delivery_id') != delivery_id):
+        return None
+    state = value.get('delivery_state')
+    position = value.get('queue_position')
+    reason = value.get('terminal_reason')
+    withdrawn = value.get('withdrawn')
+    if state not in DELIVERY_STATES or type(withdrawn) is not bool:
+        return None
+    if withdrawn != (state == 'withdrawn'):
+        return None
+    if position is not None and (type(position) is not int or not 1 <= position <= 1000000000):
+        return None
+    if state not in ('queued', 'sent', 'delivered') and position is not None:
+        return None
+    if reason is not None and reason not in DELIVERY_TERMINAL_REASONS:
+        return None
+    if state not in ('dead', 'cancelled', 'withdrawn') and reason is not None:
+        return None
+    if state == 'cancelled' and reason not in (None, 'cancelled_by_authorized_view'):
+        return None
+    if state == 'withdrawn' and reason not in (None, 'withdrawn_by_sender'):
+        return None
+    return dict(delivery_state=state, queue_position=position,
+                terminal_reason=reason, withdrawn=withdrawn)
+
+
 class OutboundReceiptError(Exception):
     def __init__(self, message, *, source_message_id=""):
         super().__init__(message)
@@ -59,6 +120,7 @@ class OutboundReceiptBroker:
         self.source_address = next((name for name in session_names if name), "") + "#enrolled"
         self.pending = {}
         self.status_pending = {}
+        self.withdraw_pending = {}
         self.connection = None
         self.cap_nonce = ""
         self.authenticated_key_id = ""
@@ -144,6 +206,15 @@ class OutboundReceiptBroker:
                         and isinstance(meta.get('targets'),list) and len(meta['targets'])<=1024):
                     self.recovery = {'sender_id':meta['sender_agent_id'], 'targets':meta['targets'], 'targets_available':meta.get('targets_available',True) is True}
             return True
+        if meta.get('type') == 'delivery_withdraw_result_v1':
+            pending = self.withdraw_pending.get(meta.get('nonce')) if isinstance(meta.get('nonce'), str) else None
+            if pending is not None:
+                connection, delivery_id, future = pending
+                result = checked_delivery_withdraw(meta.get('result'), delivery_id)
+                if (connection is ws and self.valid_hub_address(env) and not future.done()
+                        and meta.get('delivery_id') == delivery_id and result is not None):
+                    future.set_result(result)
+            return True
         if meta.get('type') == 'delivery_status_result_v1':
             pending = self.status_pending.get(meta.get('nonce')) if isinstance(meta.get('nonce'), str) else None
             if pending is not None:
@@ -214,9 +285,36 @@ class OutboundReceiptBroker:
             if not future.done(): future.cancel()
             elif not future.cancelled(): future.exception()
 
+    async def withdraw(self, ws, delivery_id, *, timeout=10):
+        if (self.connection is not ws or not self.negotiated
+                or not isinstance(delivery_id, str) or not re.fullmatch(r'dw-dlv_[0-9a-f]{32}', delivery_id)
+                or len(self.withdraw_pending) >= 32):
+            return {'ok': False, 'status': 'unknown', 'delivery_id': delivery_id, 'withdrawn': False}
+        nonce = secrets.token_hex(16)
+        future = asyncio.get_running_loop().create_future()
+        self.withdraw_pending[nonce] = (ws, delivery_id, future)
+        unknown = {'ok': False, 'status': 'unknown', 'delivery_id': delivery_id, 'withdrawn': False}
+        try:
+            control = envelope('workpulse#enrolled', '', self.source_address,
+                               {'type': 'delivery_withdraw_request_v1', 'delivery_id': delivery_id,
+                                'nonce': nonce, 'no_mirror': True})
+            async with asyncio_timeout(timeout):
+                await ws.send(json.dumps(control))
+                return await future
+        except Exception:
+            # Withdrawal has no caller journal and never creates/resends a body.
+            return unknown
+        finally:
+            self.withdraw_pending.pop(nonce, None)
+            if not future.done(): future.cancel()
+            elif not future.cancelled(): future.exception()
+
     def abort(self, ws):
         self.resolver.abort(ws)
         self.external.abort(ws)
+        for connection, _, future in list(self.withdraw_pending.values()):
+            if connection is ws and not future.done():
+                future.set_exception(OutboundReceiptError('connection closed; withdrawal outcome uncertain'))
         for connection, _, future in list(self.status_pending.values()):
             if connection is ws and not future.done():
                 future.set_exception(OutboundReceiptError("connection closed"))

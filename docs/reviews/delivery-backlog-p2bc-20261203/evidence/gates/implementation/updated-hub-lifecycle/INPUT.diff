@@ -1,0 +1,1102 @@
+diff --git a/internal/m8/delivery_ack_v2_test.go b/internal/m8/delivery_ack_v2_test.go
+index 26035dec3..b2aa1e8c7 100644
+--- a/internal/m8/delivery_ack_v2_test.go
++++ b/internal/m8/delivery_ack_v2_test.go
+@@ -137,7 +137,7 @@ func TestDeliveryACKV2NegotiatedWireOverridesUntrustedProtocolWithoutChangingTas
+ 	}
+ }
+ 
+-func TestDeliveryACKV2QueueFullRequiresNegotiationAndCreatesDurableNotice(t *testing.T) {
++func TestDeliveryACKV2QueueFullRequiresNegotiationAndRetainsOriginal(t *testing.T) {
+ 	f := newACKV2Fixture(t, true)
+ 	if err := f.hub.Repo.UpsertSessionEndpoint(f.ctx, model.SessionEndpoint{KeyID: f.client.keyID, SessionName: "source", Active: true}); err != nil {
+ 		t.Fatal(err)
+@@ -155,12 +155,12 @@ func TestDeliveryACKV2QueueFullRequiresNegotiationAndCreatesDurableNotice(t *tes
+ 	if confirm == nil || metaString(confirm.Meta, "delivery_id") != "ack-wire" {
+ 		t.Fatalf("queue_full ACK not confirmed: %+v", confirm)
+ 	}
+-	if got := f.record(); got.State != "dead" || got.LastError != "queue_full" {
+-		t.Fatalf("queue_full did not terminalize original: %+v", got)
++	if got := f.record(); got.State != "queued" || got.LastError != "queue_full" {
++		t.Fatalf("queue_full did not retain original: %+v", got)
+ 	}
+ 	notice, err := f.hub.Repo.GetSessionDelivery(f.ctx, model.FailureNoticeDeliveryID("ack-wire"))
+-	if err != nil || notice == nil || notice.SourceType != "failure_notice" {
+-		t.Fatalf("missing durable sender notice: %+v %v", notice, err)
++	if err != nil || notice != nil {
++		t.Fatalf("pressure must not create sender failure notice: %+v %v", notice, err)
+ 	}
+ 	// Replaying the exact ACK confirms idempotently and cannot enqueue a second row.
+ 	f.sendEnv(f.conn, ack)
+@@ -171,7 +171,7 @@ func TestDeliveryACKV2QueueFullRequiresNegotiationAndCreatesDurableNotice(t *tes
+ 		t.Fatal("duplicate queue_full ACK was not confirmed")
+ 	}
+ 	duplicate, err := f.hub.Repo.GetSessionDelivery(f.ctx, model.FailureNoticeDeliveryID("ack-wire"))
+-	if err != nil || duplicate == nil || duplicate.ID != notice.ID {
++	if err != nil || duplicate != nil {
+ 		t.Fatalf("duplicate notice identity changed: %+v err=%v", duplicate, err)
+ 	}
+ }
+@@ -226,7 +226,7 @@ func TestDeliveryACKV2QueueFullIgnoredWithoutHelperCapability(t *testing.T) {
+ 	}
+ }
+ 
+-func TestLegacyACKQueueFullKeepsTerminalBehaviorWithoutNegotiatedNotice(t *testing.T) {
++func TestLegacyACKQueueFullRetainsOriginalWithoutNegotiatedNotice(t *testing.T) {
+ 	f := newACKV2FixtureWithCapabilities(t, false, false, "", false, nil)
+ 	if err := f.hub.Repo.UpsertSessionEndpoint(f.ctx, model.SessionEndpoint{KeyID: f.client.keyID, SessionName: "source", Active: true}); err != nil {
+ 		t.Fatal(err)
+@@ -235,8 +235,8 @@ func TestLegacyACKQueueFullKeepsTerminalBehaviorWithoutNegotiatedNotice(t *testi
+ 		"type": "delivery_ack", "delivery_id": "ack-wire", "state": "failed", "reason": "queue_full", "retryable": false,
+ 	}}
+ 	f.sendEnv(f.conn, legacy)
+-	waitFor(t, time.Second, "legacy queue_full terminal update", func() bool {
+-		return f.record().State == "dead"
++	waitFor(t, time.Second, "legacy queue_full pressure update", func() bool {
++		return f.record().State == "queued"
+ 	})
+ 	got := f.record()
+ 	if got.LastError != "queue_full" {
+diff --git a/internal/m8/delivery_failed_cap_test.go b/internal/m8/delivery_failed_cap_test.go
+index 54d11597c..3c3839ccf 100644
+--- a/internal/m8/delivery_failed_cap_test.go
++++ b/internal/m8/delivery_failed_cap_test.go
+@@ -10,9 +10,8 @@ import (
+ 	"github.com/zhangzongchu2019/dingwei/internal/model"
+ )
+ 
+-// 组长取甲：helper 回「failed、可重试」时 Hub 按指数退避重投，连续到限转 dead，并给发送方一条可见的投递失败通知
+-// （原因码 retry_exhausted＋最后一次失败原因）。此格把上限设为 3、退避设为毫秒级，只验状态机与通知。
+-func TestRetryableFailedDeliveryCapsAndNotifiesSender(t *testing.T) {
++// 可重试失败超过旧上限后仍以原 ID 重投，恢复后原件与新信均可收件。
++func TestRetryableFailedDeliverySurvivesFormerCap(t *testing.T) {
+ 	hub, db, ctx := newTestHub(t)
+ 	hub.deliveryFailedBackoffBase, hub.deliveryFailedBackoffCap, hub.deliveryFailedMax = 20*time.Millisecond, 40*time.Millisecond, 3
+ 	if err := hub.UpsertService(ctx, model.RegisteredService{ID: "svc1", Name: "svc1", DeliveryType: "ws", Enabled: true}); err != nil {
+@@ -45,7 +44,7 @@ func TestRetryableFailedDeliveryCapsAndNotifiesSender(t *testing.T) {
+ 		t.Fatal(err)
+ 	}
+ 	var deliveryID string
+-	for i := 1; i <= 3; i++ {
++	for i := 1; i <= 5; i++ {
+ 		var got model.Envelope
+ 		for {
+ 			got = readEnvelope(t, ctx, home)
+@@ -62,28 +61,37 @@ func TestRetryableFailedDeliveryCapsAndNotifiesSender(t *testing.T) {
+ 			Meta: map[string]any{"type": "delivery_ack", "delivery_id": deliveryID, "state": "failed", "reason": "cli_unavailable", "retryable": true}}); err != nil {
+ 			t.Fatal(err)
+ 		}
+-		if i < 3 {
++		if i < 5 {
+ 			waitFor(t, time.Second, "可重试 failed 后回到 queued", func() bool {
+ 				d, _ := db.GetSessionDelivery(ctx, deliveryID)
+ 				return d != nil && (d.State == "queued" || d.State == "sent")
+ 			})
+ 		}
+ 	}
+-	waitFor(t, 2*time.Second, "连续 3 次可重试 failed 后转 dead、last_error=cli_unavailable", func() bool {
++	waitFor(t, time.Second, "超过旧上限仍保留", func() bool {
+ 		d, _ := db.GetSessionDelivery(ctx, deliveryID)
+-		return d != nil && d.State == "dead" && d.LastError == "cli_unavailable"
++		return d != nil && (d.State == "queued" || d.State == "sent")
+ 	})
++	if n, err := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID(deliveryID)); err != nil || n != nil {
++		t.Fatalf("retry count manufactured notice: %+v %v", n, err)
++	}
++	var recovered model.Envelope
+ 	for {
+-		env := readEnvelope(t, ctx, src)
+-		if metaString(env.Meta, "type") != "delivery_status" {
+-			continue
+-		}
+-		if metaString(env.Meta, "reason_code") != "retry_exhausted" || metaString(env.Meta, "last_error") != "cli_unavailable" ||
+-			metaString(env.Meta, "delivery_id") != deliveryID {
+-			t.Fatalf("sender notice meta=%+v body=%q", env.Meta, env.Body)
++		recovered = readEnvelope(t, ctx, home)
++		if metaString(recovered.Meta, "type") == "delivery" {
++			break
+ 		}
+-		break
+ 	}
++	if metaString(recovered.Meta, "delivery_id") != deliveryID {
++		t.Fatal("recovery replaced original ID")
++	}
++	if err := writeEnvelope(ctx, home, model.Envelope{ID: "original-recovered", To: "workpulse#" + key.ID, Meta: map[string]any{"type": "delivery_ack", "delivery_id": deliveryID, "state": "processed"}}); err != nil {
++		t.Fatal(err)
++	}
++	waitFor(t, time.Second, "原件恢复收件", func() bool {
++		d, _ := db.GetSessionDelivery(ctx, deliveryID)
++		return d != nil && d.State == "legacy_received"
++	})
+ 	// CLI 恢复后，新信照常投递（到限只作用于那一条）
+ 	if err := hub.RouteEnvelope(ctx, model.Envelope{ID: "fc-2", To: "home#" + key.ID, From: "src#" + key.ID,
+ 		Body: "task after recovery", TS: time.Now().Unix()}); err != nil {
+@@ -107,7 +115,7 @@ func TestRetryableFailedDeliveryCapsAndNotifiesSender(t *testing.T) {
+ 	})
+ }
+ 
+-// 默认值钉住（零值 Hub 即生产值）：2 秒起、封顶 300 秒、连续 30 次转 dead。期望值写字面量。
++// 默认值钉住（零值 Hub 即生产值）：2 秒起、封顶 300 秒、保留旧参数 30，但该参数不再终止投递。期望值写字面量。
+ func TestDeliveryFailedRetryDefaults(t *testing.T) {
+ 	var h Hub
+ 	base, maxDelay, maxFailed := h.deliveryFailedRetryParams()
+diff --git a/internal/m8/failure_notice_offline_test.go b/internal/m8/failure_notice_offline_test.go
+index b703ff6eb..3b95922c4 100644
+--- a/internal/m8/failure_notice_offline_test.go
++++ b/internal/m8/failure_notice_offline_test.go
+@@ -28,39 +28,31 @@ func seedOfflineFailure(t *testing.T, db *store.SQLite, id string, now time.Time
+ 		t.Fatal(err)
+ 	}
+ }
+-func TestOfflineFailureNoticeStartupAndPeriodicWithoutReconnect(t *testing.T) {
++func TestOfflineTransportSurvivesStartupAndPeriodicWithoutReconnect(t *testing.T) {
+ 	ctx := context.Background()
+ 	db, err := store.OpenSQLite(filepath.Join(t.TempDir(), "offline.db"))
+ 	if err != nil {
+ 		t.Fatal(err)
+ 	}
+ 	defer db.Close()
+-	if err := db.Migrate(ctx); err != nil {
++	if err = db.Migrate(ctx); err != nil {
+ 		t.Fatal(err)
+ 	}
+ 	now := time.Now().UTC()
+ 	seedOfflineFailure(t, db, "startup", now)
+ 	h := New(db, ConsoleAuthDisabled())
+ 	defer h.Close()
+-	n, err := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID("startup"))
+-	if err != nil || n == nil || n.State != "queued" {
+-		t.Fatalf("startup did not persist offline notice %+v %v", n, err)
+-	}
+ 	seedOfflineFailure(t, db, "periodic", now)
+-	ticks := make(chan time.Time, 1)
+-	stop := make(chan struct{})
+-	done := make(chan struct{})
+-	go func() { defer close(done); h.runCapabilityPendingCleanup(ctx, stop, ticks) }()
+-	ticks <- now
+-	waitFor(t, time.Second, "global periodic expiry without any endpoint connection", func() bool {
+-		n, _ := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID("periodic"))
+-		return n != nil
+-	})
+-	close(stop)
+-	<-done
+-	d, _ := db.GetSessionDelivery(ctx, "periodic")
+-	if d.State != "dead" || d.LastError != "delivery_expired" {
+-		t.Fatalf("normal queue not globally expired %+v", d)
++	h.expireCapabilityPendingDeliveries(ctx, now.Add(365*24*time.Hour))
++	for _, id := range []string{"startup", "periodic"} {
++		d, err := db.GetSessionDelivery(ctx, id)
++		if err != nil || d == nil || d.State != "queued" {
++			t.Fatalf("DBP_OFFLINE_MAINTENANCE_PRESERVES: %+v %v", d, err)
++		}
++		n, err := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID(id))
++		if err != nil || n != nil {
++			t.Fatalf("false expiry notice: %+v %v", n, err)
++		}
+ 	}
+ }
+ 
+@@ -100,7 +92,9 @@ func TestOfflineFailureNoticeActualSourceReconnectAndLostACK(t *testing.T) {
+ 	if err := db.EnqueueSessionDelivery(ctx, original); err != nil {
+ 		t.Fatal(err)
+ 	}
+-	h.expireCapabilityPendingDeliveries(ctx, now)
++	if err := db.UpdateSessionDelivery(ctx, original.ID, "dead", "outbound_permission_denied", now); err != nil {
++		t.Fatal(err)
++	}
+ 	noticeID := model.FailureNoticeDeliveryID(original.ID)
+ 	n, _ := db.GetSessionDelivery(ctx, noticeID)
+ 	if n == nil || n.State != "queued" {
+@@ -129,14 +123,17 @@ func TestOfflineFailureNoticeActualSourceReconnectAndLostACK(t *testing.T) {
+ 	})
+ }
+ 
+-func TestFailureNoticeRetryExhaustionCannotNotifyAgain(t *testing.T) {
+-	h, _, ctx := newTestHub(t)
+-	client := attachAMRNoticeClient(t, h, ctx, "notice-key", "sender")
++func TestFailureNoticePermanentFailureCannotNotifyAgain(t *testing.T) {
++	_, db, ctx := newTestHub(t)
+ 	raw, _ := json.Marshal(model.Envelope{ID: "notice", From: "sender#notice-key", Body: "notice"})
+-	h.notifyDeliveryRetryExhausted(ctx, model.SessionDelivery{ID: "notice", KeyID: "notice-key", SessionName: "failed-target", SourceType: "failure_notice", Provenance: model.FailureNoticeProvenance, Envelope: string(raw)}, 30, "cli_unavailable")
+-	readCtx, cancel := context.WithTimeout(ctx, 50*time.Millisecond)
+-	defer cancel()
+-	if _, _, err := client.Read(readCtx); err == nil {
+-		t.Fatal("failure notice generated another notice")
++	d := model.SessionDelivery{ID: "notice", KeyID: "notice-key", SessionName: "failed-target", SourceType: "failure_notice", Provenance: model.FailureNoticeProvenance, Envelope: string(raw)}
++	if err := db.EnqueueSessionDelivery(ctx, d); err != nil {
++		t.Fatal(err)
++	}
++	if err := db.UpdateSessionDelivery(ctx, d.ID, "dead", "outbound_permission_denied", time.Now()); err != nil {
++		t.Fatal(err)
++	}
++	if n, err := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID(d.ID)); err != nil || n != nil {
++		t.Fatalf("recursive notice: %+v %v", n, err)
+ 	}
+ }
+diff --git a/internal/m8/feishu_sticky.go b/internal/m8/feishu_sticky.go
+index b5a3b42fa..4f3e4c8f6 100644
+--- a/internal/m8/feishu_sticky.go
++++ b/internal/m8/feishu_sticky.go
+@@ -504,21 +504,50 @@ func (h *Hub) cleanupFeishuStickyWithRepository(ctx context.Context, now time.Ti
+ // and their receipts retain their existing behavior. A queued R14 message must
+ // not be delivered to a new Agent which later reuses the same display name.
+ func (h *Hub) stickyDeliveryAllowed(ctx context.Context, c *sessionClient, env model.Envelope) bool {
++	return h.stickyDeliveryCheck(ctx, c, env) == nil
++}
++
++// Temporary registry faults must not turn accepted transport into revocation.
++func (h *Hub) stickyDeliveryCheck(ctx context.Context, c *sessionClient, env model.Envelope) error {
+ 	if !feishuStickyEnabled() || !feishuStickyInProcess() {
+-		return true
++		return nil
+ 	}
+ 	id := metaString(env.Meta, "r14_target_agent_id")
+ 	if id == "" {
+-		return true
++		return nil
+ 	}
+ 	principal := metaString(env.Meta, "r14_principal_lc")
+-	if h.Identity == nil || c == nil || c.metricsAgentID != id || principal == "" {
+-		return false
++	if h.Identity == nil || h.Identity.Store == nil {
++		return errors.New("sticky identity registry unavailable")
++	}
++	if c == nil || c.metricsAgentID != id || principal == "" {
++		return errOutboundDenied
+ 	}
+ 	a, err := h.Identity.Store.GetAgent(ctx, id)
+-	if err != nil || a.State != identity.AgentActive || a.OwnerLC != principal || AgentKeyID(principal) != c.keyID || a.NameLC() != c.sessionName {
+-		return false
++	if errors.Is(err, identity.ErrNotFound) {
++		return errOutboundDenied
++	}
++	if err != nil {
++		return err
++	}
++	if a == nil {
++		return errors.New("sticky target lookup incomplete")
++	}
++	if a.State != identity.AgentActive || a.OwnerLC != principal || AgentKeyID(principal) != c.keyID || a.NameLC() != c.sessionName {
++		return errOutboundDenied
+ 	}
+ 	u, err := h.Identity.Store.GetUser(ctx, principal)
+-	return err == nil && u.State == identity.UserActive
++	if errors.Is(err, identity.ErrNotFound) {
++		return errOutboundDenied
++	}
++	if err != nil {
++		return err
++	}
++	if u == nil {
++		return errors.New("sticky owner lookup incomplete")
++	}
++	if u.State != identity.UserActive {
++		return errOutboundDenied
++	}
++	return nil
+ }
+diff --git a/internal/m8/fresh_target_delivery.go b/internal/m8/fresh_target_delivery.go
+index 437eb526d..d80b99acf 100644
+--- a/internal/m8/fresh_target_delivery.go
++++ b/internal/m8/fresh_target_delivery.go
+@@ -145,6 +145,8 @@ func (h *Hub) runCapabilityPendingCleanup(ctx context.Context, stop <-chan struc
+ }
+ 
+ func (h *Hub) expireCapabilityPendingDeliveries(ctx context.Context, now time.Time) {
++	defer h.revalidateDeliveryCustody(ctx)
++
+ 	repo := h.freshTargetDeliveryRepo()
+ 	if repo == nil {
+ 		return
+diff --git a/internal/m8/fresh_target_delivery_test.go b/internal/m8/fresh_target_delivery_test.go
+index a6602ee41..38b0a11d2 100644
+--- a/internal/m8/fresh_target_delivery_test.go
++++ b/internal/m8/fresh_target_delivery_test.go
+@@ -214,7 +214,7 @@ func TestFreshTargetRouteSeesCapabilityResolvedBeforeItsPendingInsert(t *testing
+ 	}
+ }
+ 
+-func TestCapabilityPendingCleanupPeriodicSweepExpiresNeverReconnectedDelivery(t *testing.T) {
++func TestCapabilityPendingCleanupPeriodicSweepRetainsNeverReconnectedDelivery(t *testing.T) {
+ 	h, db, ctx := newTestHub(t)
+ 	now := time.Now().UTC()
+ 	delivery := model.SessionDelivery{
+@@ -242,9 +242,9 @@ func TestCapabilityPendingCleanupPeriodicSweepExpiresNeverReconnectedDelivery(t
+ 	// proves the periodic path, which is the only path for a target that never
+ 	// reconnects and therefore never re-reports a capability.
+ 	ticks <- now
+-	waitFor(t, time.Second, "periodic cleanup expires never-reconnected delivery", func() bool {
++	waitFor(t, time.Second, "periodic cleanup retains unconfirmed delivery", func() bool {
+ 		got, _ := db.GetSessionDelivery(ctx, delivery.ID)
+-		return got != nil && got.State == "dead" && got.LastError == "delivery_capability_unconfirmed_expired"
++		return got != nil && got.State == capabilityPendingState && got.LastError == ""
+ 	})
+ 	close(stop)
+ 	select {
+@@ -315,6 +315,15 @@ func TestFreshTargetFailureNotifiesActualOnlineSender(t *testing.T) {
+ 					t.Fatal(err)
+ 				}
+ 				h.expireCapabilityPendingDeliveries(ctx, time.Now().UTC())
++				row, err := db.GetSessionDelivery(ctx, "dw-dlv-expiry-notice")
++				if err != nil || row == nil || row.State != capabilityPendingState {
++					t.Fatalf("pending age terminated: %+v %v", row, err)
++				}
++				notice, err := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID(row.ID))
++				if err != nil || notice != nil {
++					t.Fatalf("false unconfirmed expiry notice: %+v %v", notice, err)
++				}
++				return
+ 			}
+ 
+ 			notice := readEnvelopeOfType(t, ctx, source, "delivery_status")
+@@ -325,7 +334,7 @@ func TestFreshTargetFailureNotifiesActualOnlineSender(t *testing.T) {
+ 	}
+ }
+ 
+-func TestFreshTargetNewStartupSweepExpiresRealEnvelope(t *testing.T) {
++func TestFreshTargetNewStartupSweepRetainsRealEnvelope(t *testing.T) {
+ 	ctx := context.Background()
+ 	db, err := store.OpenSQLite(filepath.Join(t.TempDir(), "fresh-startup-real-envelope.db"))
+ 	if err != nil {
+@@ -357,12 +366,12 @@ func TestFreshTargetNewStartupSweepExpiresRealEnvelope(t *testing.T) {
+ 	h := New(db, ConsoleAuthDisabled())
+ 	defer h.Close()
+ 	got, err := db.GetSessionDelivery(ctx, delivery.ID)
+-	if err != nil || got == nil || got.State != "dead" || got.LastError != "delivery_capability_unconfirmed_expired" {
++	if err != nil || got == nil || got.State != capabilityPendingState || got.LastError != "" {
+ 		t.Fatalf("New startup sweep real-envelope delivery=%+v err=%v", got, err)
+ 	}
+ }
+ 
+-func TestFreshTargetStartupSweepNotifiesActualOnlineSource(t *testing.T) {
++func TestFreshTargetStartupSweepDoesNotFalselyNotifyOnlineSource(t *testing.T) {
+ 	h, db, ctx := newTestHub(t)
+ 	// New starts the same one-shot sweep before a process can accept a source
+ 	// websocket. Stop that empty initial worker, re-arm its once guard, then
+@@ -399,12 +408,11 @@ func TestFreshTargetStartupSweepNotifiesActualOnlineSource(t *testing.T) {
+ 	}
+ 	h.startCapabilityPendingCleanup()
+ 	got, err := db.GetSessionDelivery(ctx, delivery.ID)
+-	if err != nil || got == nil || got.State != "dead" || got.LastError != "delivery_capability_unconfirmed_expired" {
++	if err != nil || got == nil || got.State != capabilityPendingState || got.LastError != "" {
+ 		t.Fatalf("startup sweep delivery=%+v err=%v", got, err)
+ 	}
+-	notice := readEnvelopeOfType(t, ctx, source, "delivery_status")
+-	if metaString(notice.Meta, "reason_code") != "delivery_capability_unconfirmed_expired" || metaString(notice.Meta, "delivery_id") != delivery.ID {
+-		t.Fatalf("startup sweep sender failure notice=%+v", notice)
++	if notice, err := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID(delivery.ID)); err != nil || notice != nil {
++		t.Fatalf("startup false expiry notice: %+v %v", notice, err)
+ 	}
+ }
+ 
+diff --git a/internal/m8/hub.go b/internal/m8/hub.go
+index 9d316e8ed..7609d6d60 100644
+--- a/internal/m8/hub.go
++++ b/internal/m8/hub.go
+@@ -75,6 +75,9 @@ type ViewPageUnlockRequest struct {
+ }
+ 
+ type Hub struct {
++	deliveryCustodyMu     sync.Mutex
++	deliveryCustodyCursor string
++
+ 	receiverBacklogViews    map[string]*receiverBacklogView // mu; bounded observational cache
+ 	receiverBacklogWorkers  chan struct{}                   // mu; nonblocking admission, max8
+ 	fr1DispatchLanes        stickyLanes
+@@ -5221,7 +5224,12 @@ func (h *Hub) drainSessionDeliveries(ctx context.Context, c *sessionClient) {
+ 			}
+ 			return
+ 		}
+-		if !h.stickyDeliveryAllowed(ctx, c, env) {
++		if stickyErr := h.stickyDeliveryCheck(ctx, c, env); stickyErr != nil {
++			if !errors.Is(stickyErr, errOutboundDenied) {
++				_ = h.Repo.UpdateSessionDelivery(ctx, d.ID, "queued", "sticky_identity_unavailable", h.now().Add(5*time.Second))
++				h.scheduleSessionDeliveryDrain(c, 5*time.Second)
++				return
++			}
+ 			if h.Repo.UpdateSessionDelivery(ctx, d.ID, "dead", "r14_target_unavailable", time.Now().UTC()) != nil {
+ 				return
+ 			}
+@@ -5358,7 +5366,6 @@ const (
+ 	defaultDeliveryFailedBackoffBase = 2 * time.Second
+ 	defaultDeliveryFailedBackoffCap  = 300 * time.Second
+ 	defaultDeliveryFailedMax         = 30
+-	deliveryRetryExhaustedCode       = "retry_exhausted"
+ )
+ 
+ func (h *Hub) deliveryFailedRetryParams() (time.Duration, time.Duration, int) {
+@@ -5375,27 +5382,6 @@ func (h *Hub) deliveryFailedRetryParams() (time.Duration, time.Duration, int) {
+ 	return base, maxDelay, maxFailed
+ }
+ 
+-// notifyDeliveryRetryExhausted 连续失败到限转 dead 时给发送方一条可见的投递失败通知：原因码＋最后一次失败原因。
+-func (h *Hub) notifyDeliveryRetryExhausted(ctx context.Context, d model.SessionDelivery, failed int, lastReason string) {
+-	if d.SourceType == "failure_notice" || d.Provenance == model.FailureNoticeProvenance {
+-		return
+-	}
+-	if h.drainDurableFailureNotice(ctx, d) {
+-		return
+-	}
+-	var original model.Envelope
+-	if json.Unmarshal([]byte(d.Envelope), &original) != nil || original.From == "" {
+-		return
+-	}
+-	notice := model.Envelope{ID: "delivery_failed_" + randomHex(8), From: sessionAddress(d.SessionName, d.KeyID), To: original.From,
+-		Body: fmt.Sprintf("消息投递失败，已连续重试 %d 次仍未成功，不再重投（原因码 %s；最后一次失败原因：%s）", failed, deliveryRetryExhaustedCode, lastReason),
+-		Meta: map[string]any{"type": "delivery_status", "no_mirror": true, "system": true,
+-			"delivery_id": d.ID, "reason_code": deliveryRetryExhaustedCode, "last_error": lastReason}}
+-	if err := h.RouteEnvelope(ctx, notice); err != nil {
+-		log.Printf("session delivery dead notice route failed delivery_id=%s err=%v", d.ID, err)
+-	}
+-}
+-
+ func (h *Hub) notifyDeliveryQueued(ctx context.Context, d model.SessionDelivery, position int) {
+ 	var original model.Envelope
+ 	if json.Unmarshal([]byte(d.Envelope), &original) != nil || original.From == "" {
+diff --git a/internal/m8/hub_test.go b/internal/m8/hub_test.go
+index c3e8c4ca7..414136cad 100644
+--- a/internal/m8/hub_test.go
++++ b/internal/m8/hub_test.go
+@@ -6939,14 +6939,6 @@ func TestSessionDeliveryDeadPathsPublishTerminalUpdates(t *testing.T) {
+ 		delivery   model.SessionDelivery
+ 		wantReason string
+ 	}{
+-		{
+-			name: "expired",
+-			delivery: model.SessionDelivery{
+-				ID: "dlv_expired", KeyID: "key", SessionName: "s1", Envelope: `{"id":"msg_expired"}`,
+-				SourceMessageID: "msg_expired", SourceType: "view", CreatedAt: time.Now().Add(-31 * time.Minute),
+-			},
+-			wantReason: "delivery_expired",
+-		},
+ 		{
+ 			name: "malformed_envelope",
+ 			delivery: model.SessionDelivery{
+diff --git a/internal/m8/sub_agent.go b/internal/m8/sub_agent.go
+index 5a6eef84c..b5d6faa3f 100644
+--- a/internal/m8/sub_agent.go
++++ b/internal/m8/sub_agent.go
+@@ -416,6 +416,10 @@ func subAgentPermanent(err error) bool {
+ 
+ // Revalidate persisted routing before every write, including after reconnect.
+ func (h *Hub) subAgentDrainCheck(ctx context.Context, c *sessionClient, d *model.SessionDelivery) error {
++	if err := h.checkDeliveryCustody(ctx, d, c); err != nil {
++		return err
++	}
++
+ 	if err := h.checkOutboundDelivery(ctx, c, d); err != nil {
+ 		return err
+ 	}
+@@ -453,6 +457,10 @@ func (h *Hub) subAgentDrainCheck(ctx context.Context, c *sessionClient, d *model
+ // Serialize a scoped physical write against tree closure and connection replacement.
+ // Ordinary root deliveries keep their existing write path.
+ func (h *Hub) writeSubAgentDelivery(ctx context.Context, c *sessionClient, d *model.SessionDelivery, env model.Envelope) error {
++	if err := h.checkDeliveryCustody(ctx, d, c); err != nil {
++		return err
++	}
++
+ 	if d.FR1OperationID != "" || metaString(env.Meta, "fr1_operation_id") != "" {
+ 		return c.writeAdmitted(ctx, env, func(admitCtx context.Context) error { return h.admitFeishuReply(admitCtx, c, d, env) })
+ 	}
+diff --git a/internal/store/failure_notice_test.go b/internal/store/failure_notice_test.go
+index c4e2c6e0f..61d536a84 100644
+--- a/internal/store/failure_notice_test.go
++++ b/internal/store/failure_notice_test.go
+@@ -40,7 +40,7 @@ func TestFailureNoticeAtomicRollbackAndSameIDRetry(t *testing.T) {
+ 	if _, err := db.db.ExecContext(ctx, `CREATE TRIGGER fail_notice BEFORE INSERT ON session_delivery WHEN NEW.source_type='failure_notice' BEGIN SELECT RAISE(ABORT,'synthetic notice insert fault'); END`); err != nil {
+ 		t.Fatal(err)
+ 	}
+-	if _, err := db.ExpireSessionDeliveries(ctx, "other", "target", now); err == nil {
++	if err := db.UpdateSessionDelivery(ctx, d.ID, "dead", "outbound_permission_denied", now); err == nil {
+ 		t.Fatal("notice insert fault must abort original terminal transition")
+ 	}
+ 	got, _ := db.GetSessionDelivery(ctx, d.ID)
+@@ -50,7 +50,7 @@ func TestFailureNoticeAtomicRollbackAndSameIDRetry(t *testing.T) {
+ 	if _, err := db.db.ExecContext(ctx, `DROP TRIGGER fail_notice`); err != nil {
+ 		t.Fatal(err)
+ 	}
+-	if _, err := db.ExpireSessionDeliveries(ctx, "other", "target", now); err != nil {
++	if err := db.UpdateSessionDelivery(ctx, d.ID, "dead", "outbound_permission_denied", now); err != nil {
+ 		t.Fatal(err)
+ 	}
+ 	id := model.FailureNoticeDeliveryID(d.ID)
+@@ -79,11 +79,11 @@ func TestFailureNoticeAtomicRollbackAndSameIDRetry(t *testing.T) {
+ 	if notice.KeyID != "source" || notice.SessionName != "sender" || notice.Provenance != model.FailureNoticeProvenance || env.Meta["kind"] != "reply" {
+ 		t.Fatalf("notice identity/semantics %+v %+v", notice, env.Meta)
+ 	}
+-	first, err := db.ClaimSessionDelivery(ctx, "source", "sender", now)
++	first, err := db.ClaimSessionDelivery(ctx, "source", "sender", notice.NextAttemptAt)
+ 	if err != nil || first == nil || first.ID != id {
+ 		t.Fatalf("claim %+v %v", first, err)
+ 	}
+-	retry, err := db.ClaimSessionDelivery(ctx, "source", "sender", now.Add(2*time.Second))
++	retry, err := db.ClaimSessionDelivery(ctx, "source", "sender", notice.NextAttemptAt.Add(2*time.Second))
+ 	if err != nil || retry == nil || retry.ID != id {
+ 		t.Fatalf("lost ACK must retry same ID: %+v %v", retry, err)
+ 	}
+@@ -103,48 +103,33 @@ func TestFailureNoticeAtomicRollbackAndSameIDRetry(t *testing.T) {
+ 		t.Fatalf("recursive/duplicate notices %d", count)
+ 	}
+ }
+-func TestFailureNoticeGlobalSweepEveryNonterminalState(t *testing.T) {
++func TestFailureNoticeGlobalSweepPreservesNonterminalStates(t *testing.T) {
+ 	db, now := noticeFixture(t)
+ 	ctx := context.Background()
+-	for _, state := range []string{"queued", "sent", "delivered", "injected", "capability_pending", "other_pending"} {
+-		d := noticeOriginal(t, db, "expire-"+state, state, "", now.Add(-31*time.Minute))
++	states := []string{"queued", "sent", "delivered", "injected", "capability_pending", "other_pending", "processed", "dead", "cancelled"}
++	for _, state := range states {
++		d := noticeOriginal(t, db, "retain-"+state, state, "", now.Add(-31*time.Minute))
+ 		if state == "capability_pending" {
+ 			db.db.ExecContext(ctx, `UPDATE session_delivery SET provenance='capability_pending_ack_v1' WHERE id=?`, d.ID)
+ 		}
+ 	}
+-	for _, state := range []string{"processed", "dead", "cancelled"} {
+-		noticeOriginal(t, db, "terminal-"+state, state, "unlisted", now.Add(-time.Hour))
+-	}
+-	noticeOriginal(t, db, "fresh", "queued", "", now)
+-	attempt := noticeOriginal(t, db, "attempt-cap", "queued", "", now)
+-	db.db.ExecContext(ctx, `UPDATE session_delivery SET attempts=12 WHERE id=?`, attempt.ID)
+-	rows, err := db.SweepSessionDeliveryFailures(ctx, now)
+-	if err != nil || len(rows) != 7 {
+-		t.Fatalf("sweep %d %v", len(rows), err)
+-	}
+-	for _, d := range rows {
+-		n, _ := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID(d.ID))
+-		if n == nil {
+-			t.Fatalf("missing notice %s", d.ID)
++	db.db.ExecContext(ctx, `UPDATE session_delivery SET attempts=12 WHERE id='retain-queued'`)
++	for _, at := range []time.Time{now, now.Add(365 * 24 * time.Hour)} {
++		rows, err := db.SweepSessionDeliveryFailures(ctx, at)
++		if err != nil || len(rows) != 0 {
++			t.Fatalf("DBP_SWEEP_NOT_TIME_TERMINAL: %+v %v", rows, err)
+ 		}
+-	}
+-	for _, state := range []string{"processed", "dead", "cancelled"} {
+-		d, _ := db.GetSessionDelivery(ctx, "terminal-"+state)
+-		if d.State != state {
+-			t.Fatal("terminal state changed")
++		for _, state := range states {
++			d, _ := db.GetSessionDelivery(ctx, "retain-"+state)
++			if d.State != state {
++				t.Fatalf("DBP_SWEEP_STATE: want=%s got=%+v", state, d)
++			}
+ 		}
+ 	}
+-	fresh, _ := db.GetSessionDelivery(ctx, "fresh")
+-	if fresh.State != "queued" {
+-		t.Fatal("fresh row expired")
+-	}
+-	if _, err := db.SweepSessionDeliveryFailures(ctx, now.Add(31*time.Minute)); err != nil {
+-		t.Fatal(err)
+-	}
+-	var count int
+-	db.db.QueryRowContext(ctx, `SELECT count(*) FROM session_delivery WHERE source_type='failure_notice'`).Scan(&count)
+-	if count != 8 {
+-		t.Fatalf("notice expiry must not recurse: got %d", count)
++	var n int
++	db.db.QueryRow(`SELECT count(*) FROM session_delivery WHERE source_type='failure_notice'`).Scan(&n)
++	if n != 0 {
++		t.Fatalf("DBP_NO_TIMER_NOTICE: %d", n)
+ 	}
+ }
+ func TestFailureNoticeRecentDeadBackfillAndConcurrentSweep(t *testing.T) {
+@@ -175,10 +160,10 @@ func TestFailureNoticeRecentDeadBackfillAndConcurrentSweep(t *testing.T) {
+ 	}
+ 	var count int
+ 	db.db.QueryRowContext(ctx, `SELECT count(*) FROM session_delivery WHERE source_type='failure_notice'`).Scan(&count)
+-	if count != 3 {
++	if count != 1 {
+ 		t.Fatalf("backfill duplicated/outside window: %d", count)
+ 	}
+-	excluded := []string{"historical-retry", "too-old", "unknown", "future"}
++	excluded := []string{"historical-retry", "too-old", "unknown", "future", "recent-delivery_expired", "recent-delivery_capability_unconfirmed_expired"}
+ 	for _, reason := range reasons {
+ 		excluded = append(excluded, "31min-"+reason)
+ 	}
+@@ -189,30 +174,24 @@ func TestFailureNoticeRecentDeadBackfillAndConcurrentSweep(t *testing.T) {
+ 		}
+ 	}
+ }
+-func TestFailureNoticeRetryExhaustionIsAtomic(t *testing.T) {
++func TestFailureNoticeRetryBudgetDoesNotManufactureFailure(t *testing.T) {
+ 	db, now := noticeFixture(t)
+ 	ctx := context.Background()
+ 	d := noticeOriginal(t, db, "retry", "queued", "", now)
+-	db.db.ExecContext(ctx, `CREATE TRIGGER fail_notice BEFORE INSERT ON session_delivery WHEN NEW.source_type='failure_notice' BEGIN SELECT RAISE(ABORT,'synthetic'); END`)
+-	if _, _, _, err := db.FailSessionDeliveryRetryable(ctx, d.ID, "cli_unavailable", now, time.Second, time.Minute, 1); err == nil {
+-		t.Fatal("fault not propagated")
+-	}
+-	got, _ := db.GetSessionDelivery(ctx, d.ID)
+-	if got.State != "queued" {
+-		t.Fatal("retry dead committed without notice")
++	if _, err := db.db.Exec(`CREATE TRIGGER fail_notice BEFORE INSERT ON session_delivery WHEN NEW.source_type='failure_notice' BEGIN SELECT RAISE(ABORT,'synthetic'); END`); err != nil {
++		t.Fatal(err)
+ 	}
+-	db.db.ExecContext(ctx, `DROP TRIGGER fail_notice`)
+-	dead, failed, _, err := db.FailSessionDeliveryRetryable(ctx, d.ID, "cli_unavailable", now, time.Second, time.Minute, 1)
+-	if err != nil || !dead || failed != 1 {
+-		t.Fatalf("retry %+v %d %v", dead, failed, err)
++	dead, failed, next, err := db.FailSessionDeliveryRetryable(ctx, d.ID, "cli_unavailable", now, time.Second, time.Minute, 1)
++	if err != nil || dead || failed != 1 || next.IsZero() {
++		t.Fatalf("DBP_RETRY_NO_TERMINAL_NOTICE: dead=%v n=%d next=%v err=%v", dead, failed, next, err)
+ 	}
+-	got, _ = db.GetSessionDelivery(ctx, d.ID)
+-	if got.LastError != "cli_unavailable" {
+-		t.Fatal("original retry diagnostic lost")
++	got, _ := db.GetSessionDelivery(ctx, d.ID)
++	if got.State != "queued" || got.LastError != "cli_unavailable" {
++		t.Fatalf("retry diagnostic lost: %+v", got)
+ 	}
+ 	n, _ := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID(d.ID))
+-	if n == nil || !strings.Contains(n.Envelope, "retry_exhausted") {
+-		t.Fatal("notice missing")
++	if n != nil {
++		t.Fatal("retry count manufactured a failure notice")
+ 	}
+ }
+ func TestFailureNoticeOnlyKnownACKSessionSource(t *testing.T) {
+@@ -251,8 +230,10 @@ func TestFailureNoticeDistinctTargetsSharingOriginalMessageID(t *testing.T) {
+ 			t.Fatal(err)
+ 		}
+ 	}
+-	if _, err := db.SweepSessionDeliveryFailures(ctx, now); err != nil {
+-		t.Fatal(err)
++	for _, target := range []string{"a", "b"} {
++		if err := db.UpdateSessionDelivery(ctx, "failed-"+target, "dead", "outbound_permission_denied", now); err != nil {
++			t.Fatal(err)
++		}
+ 	}
+ 	for _, target := range []string{"a", "b"} {
+ 		n, _ := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID("failed-"+target))
+@@ -281,6 +262,19 @@ func TestFailureNoticeSafeTargetAndChineseReason(t *testing.T) {
+ 			if err := db.UpdateSessionDelivery(ctx, d.ID, "dead", reason, now); err != nil {
+ 				t.Fatal(err)
+ 			}
++			if model.SessionDeliveryTransientReason(reason) {
++				// Retired reasons retain their historical display meaning, but
++				// no new terminal or notice may be manufactured from them.
++				if failureNoticeReasonText(reason) != meaning {
++					t.Fatal("historical Chinese reason changed")
++				}
++				got, _ := db.GetSessionDelivery(ctx, d.ID)
++				n, _ := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID(d.ID))
++				if got.State != "queued" || n != nil {
++					t.Fatalf("retired transport reason created terminal/notice: %+v %+v", got, n)
++				}
++				return
++			}
+ 			n, err := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID(d.ID))
+ 			if err != nil || n == nil {
+ 				t.Fatalf("missing notice %v", err)
+diff --git a/internal/store/session_delivery_ack_test.go b/internal/store/session_delivery_ack_test.go
+index 1b7b752a8..0a33999b3 100644
+--- a/internal/store/session_delivery_ack_test.go
++++ b/internal/store/session_delivery_ack_test.go
+@@ -6,7 +6,6 @@ import (
+ 	"errors"
+ 	"fmt"
+ 	"reflect"
+-	"strings"
+ 	"testing"
+ 	"time"
+ 
+@@ -56,7 +55,7 @@ func TestDeliveryACKV2BindingSurvivesConnectionAndRetryChanges(t *testing.T) {
+ 	}
+ }
+ 
+-func TestDeliveryACKV2QueueFullAtomicallyDeadLettersAndCreatesFixedNotice(t *testing.T) {
++func TestDeliveryACKV2QueueFullAtomicallyQueuesWithoutFailureNotice(t *testing.T) {
+ 	db, ctx, a, now := v2DeliveryFixture(t)
+ 	if err := db.UpsertSessionEndpoint(ctx, model.SessionEndpoint{KeyID: "sender-key", SessionName: "sender", Active: true}); err != nil {
+ 		t.Fatal(err)
+@@ -69,29 +68,20 @@ func TestDeliveryACKV2QueueFullAtomicallyDeadLettersAndCreatesFixedNotice(t *tes
+ 	if _, err := db.db.ExecContext(ctx, `UPDATE session_delivery SET envelope_json=?,source_type='session_inbound' WHERE id=?`, string(raw), a.DeliveryID); err != nil {
+ 		t.Fatal(err)
+ 	}
+-	failure := model.SessionDeliveryACK{DeliveryID: "ack-test", KeyID: "owner", SessionName: "seat", Protocol: 2,
+-		ProcessingMode: "driver", Generation: 1, Phase: "failed", FailureReason: "queue_full", Retryable: false, OccurredAt: now}
+-	dead, changed, err := db.ApplySessionDeliveryACK(ctx, failure, now)
+-	if err != nil || !changed || dead.State != "dead" || dead.LastError != "queue_full" {
+-		t.Fatalf("queue_full terminal transition: %+v changed=%t err=%v", dead, changed, err)
+-	}
+-	notice, err := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID("ack-test"))
+-	if err != nil || notice == nil || notice.State != "queued" || notice.SourceType != "failure_notice" {
+-		t.Fatalf("missing durable sender notice: %+v %v", notice, err)
+-	}
+-	var payload model.Envelope
+-	if err := json.Unmarshal([]byte(notice.Envelope), &payload); err != nil {
+-		t.Fatal(err)
+-	}
+-	if payload.Body != "发送未进入目标收件箱：目标 Agent 忙且收件箱已满；本条未提交，请缩短排队或稍后重新发送。" || strings.Contains(payload.Body, "PRIVATE BODY") || payload.Meta["failed_delivery_id"] != "ack-test" {
+-		t.Fatalf("unsafe or inaccurate notice: %+v", payload)
++	a.Phase = "failed"
++	a.FailureReason = "queue_full"
++	q, changed, err := db.ApplySessionDeliveryACK(ctx, a, now)
++	if err != nil || !changed || q.State != "queued" || q.LastError != "queue_full" || q.DeliveredAt != nil {
++		t.Fatalf("pressure transition: %+v %v %v", q, changed, err)
+ 	}
+-	if _, changed, err := db.ApplySessionDeliveryACK(ctx, failure, now); err != nil || changed {
+-		t.Fatalf("duplicate ACK was not idempotent: changed=%t err=%v", changed, err)
++	again, changed, err := db.ApplySessionDeliveryACK(ctx, a, now.Add(time.Second))
++	if err != nil || changed || !again.NextAttemptAt.Equal(q.NextAttemptAt) {
++		t.Fatalf("duplicate pressure renewed: %+v %v %v", again, changed, err)
+ 	}
+-	var count int
+-	if err := db.db.QueryRowContext(ctx, `SELECT count(*) FROM session_delivery WHERE source_type='failure_notice' AND source_message_id=?`, "ack-test").Scan(&count); err != nil || count != 1 {
+-		t.Fatalf("duplicate durable notice count=%d err=%v", count, err)
++	var n int
++	db.db.QueryRowContext(ctx, `SELECT count(*) FROM session_delivery WHERE source_type='failure_notice'`).Scan(&n)
++	if n != 0 {
++		t.Fatal("pressure created terminal notice or leaked source body")
+ 	}
+ }
+ 
+@@ -307,7 +297,7 @@ func TestDeliveryACKV2SubAgentNoticeFailsClosedWhenStoredRouteHasNoFrom(t *testi
+ 	}
+ }
+ 
+-func TestLegacyQueueFullTerminalDoesNotCreateNegotiatedNotice(t *testing.T) {
++func TestLegacyQueueFullBackpressureDoesNotCreateNegotiatedNotice(t *testing.T) {
+ 	db, ctx := newTestSQLite(t)
+ 	if err := db.UpsertSessionEndpoint(ctx, model.SessionEndpoint{KeyID: "sender-key", SessionName: "sender", Active: true}); err != nil {
+ 		t.Fatal(err)
+@@ -321,39 +311,31 @@ func TestLegacyQueueFullTerminalDoesNotCreateNegotiatedNotice(t *testing.T) {
+ 		t.Fatal(err)
+ 	}
+ 	got, err := db.GetSessionDelivery(ctx, "legacy-queue-full")
+-	if err != nil || got.State != "dead" || got.LastError != "queue_full" {
+-		t.Fatalf("legacy terminal behavior changed: %+v err=%v", got, err)
++	if err != nil || got.State != "queued" || got.LastError != "queue_full" {
++		t.Fatalf("legacy pressure not retained: %+v err=%v", got, err)
+ 	}
+ 	if notice, err := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID("legacy-queue-full")); err != nil || notice != nil {
+ 		t.Fatalf("legacy queue_full created ACKv2 notice: %+v err=%v", notice, err)
+ 	}
+ }
+ 
+-func TestDeliveryACKV2QueueFullNoticeInsertFailureRollsBackTerminal(t *testing.T) {
++func TestDeliveryACKV2QueueFullRequeueFailureRollsBack(t *testing.T) {
+ 	db, ctx, a, now := v2DeliveryFixture(t)
+-	if err := db.UpsertSessionEndpoint(ctx, model.SessionEndpoint{KeyID: "sender-key", SessionName: "sender", Active: true}); err != nil {
+-		t.Fatal(err)
+-	}
+-	original := model.Envelope{ID: "queue-full-message", From: "sender#sender-key", To: "seat#owner", Body: "private"}
+-	raw, _ := json.Marshal(original)
+-	if _, err := db.db.ExecContext(ctx, `UPDATE session_delivery SET envelope_json=?,source_type='session_inbound' WHERE id=?`, string(raw), a.DeliveryID); err != nil {
++	if _, err := db.db.ExecContext(ctx, `CREATE TRIGGER fail_queue_requeue BEFORE UPDATE ON session_delivery WHEN NEW.state='queued' AND NEW.last_error='queue_full' BEGIN SELECT RAISE(ABORT,'synthetic requeue fault'); END`); err != nil {
+ 		t.Fatal(err)
+ 	}
+-	if _, err := db.db.ExecContext(ctx, `CREATE TRIGGER fail_queue_full_notice BEFORE INSERT ON session_delivery WHEN NEW.source_type='failure_notice' BEGIN SELECT RAISE(ABORT,'synthetic notice insert fault'); END`); err != nil {
+-		t.Fatal(err)
+-	}
+-	failure := model.SessionDeliveryACK{DeliveryID: "ack-test", KeyID: "owner", SessionName: "seat", Protocol: 2,
+-		ProcessingMode: "driver", Generation: 1, Phase: "failed", FailureReason: "queue_full", OccurredAt: now}
+-	if _, _, err := db.ApplySessionDeliveryACK(ctx, failure, now); err == nil {
+-		t.Fatal("notice insert fault must fail the terminal transaction")
++	a.Phase = "failed"
++	a.FailureReason = "queue_full"
++	if _, _, err := db.ApplySessionDeliveryACK(ctx, a, now); err == nil {
++		t.Fatal("requeue fault must not be confirmed")
+ 	}
+-	got, _ := db.GetSessionDelivery(ctx, "ack-test")
++	got, _ := db.GetSessionDelivery(ctx, a.DeliveryID)
+ 	if got.State != "sent" || got.LastError != "" {
+-		t.Fatalf("terminal state committed without notice: %+v", got)
++		t.Fatalf("partial pressure commit: %+v", got)
+ 	}
+ }
+ 
+-func TestDeliveryACKV2QueueFullFeishuNoticeUsesDurableOutboundQueue(t *testing.T) {
++func TestDeliveryACKV2QueueFullDoesNotSendFeishuResendAdvice(t *testing.T) {
+ 	db, ctx, a, now := v2DeliveryFixture(t)
+ 	if _, err := db.db.ExecContext(ctx, `INSERT INTO bot_channel(id,name,app_id,purpose,can_send,can_receive,active) VALUES('bot-id','bot-name','app','general',1,1,1)`); err != nil {
+ 		t.Fatal(err)
+@@ -363,25 +345,21 @@ func TestDeliveryACKV2QueueFullFeishuNoticeUsesDurableOutboundQueue(t *testing.T
+ 	if _, err := db.db.ExecContext(ctx, `UPDATE session_delivery SET envelope_json=?,source_type='feishu_inbound' WHERE id=?`, string(raw), a.DeliveryID); err != nil {
+ 		t.Fatal(err)
+ 	}
+-	failure := model.SessionDeliveryACK{DeliveryID: a.DeliveryID, KeyID: a.KeyID, SessionName: a.SessionName, Protocol: 2,
+-		ProcessingMode: "driver", Generation: 1, Phase: "failed", FailureReason: "queue_full", OccurredAt: now}
+-	if _, _, err := db.ApplySessionDeliveryACK(ctx, failure, now); err != nil {
+-		t.Fatal(err)
+-	}
+-	id := model.FailureNoticeDeliveryID(a.DeliveryID)
+-	var entity, content, status string
+-	if err := db.db.QueryRowContext(ctx, `SELECT chat_entity_id,content_json,status FROM message WHERE id=?`, id).Scan(&entity, &content, &status); err != nil {
+-		t.Fatalf("durable Feishu sender notice missing: %v", err)
+-	}
+-	if entity != "bot-id:personal:ou_sender" || status != "queued" || strings.Contains(content, "PRIVATE FEISHU BODY") || !strings.Contains(content, "本条未提交") {
+-		t.Fatalf("unsafe or malformed Feishu notice: entity=%s status=%s content=%s", entity, status, content)
++	a.Phase = "failed"
++	a.FailureReason = "queue_full"
++	for i := 0; i < 2; i++ {
++		if _, _, err := db.ApplySessionDeliveryACK(ctx, a, now); err != nil {
++			t.Fatal(err)
++		}
+ 	}
+-	if _, _, err := db.ApplySessionDeliveryACK(ctx, failure, now); err != nil {
+-		t.Fatal(err)
++	var n int
++	db.db.QueryRowContext(ctx, `SELECT count(*) FROM message WHERE id=?`, model.FailureNoticeDeliveryID(a.DeliveryID)).Scan(&n)
++	if n != 0 {
++		t.Fatal("backpressure wrongly advised Feishu sender to resend")
+ 	}
+-	var count int
+-	if err := db.db.QueryRowContext(ctx, `SELECT count(*) FROM message WHERE id=?`, id).Scan(&count); err != nil || count != 1 {
+-		t.Fatalf("duplicate Feishu notice count=%d err=%v", count, err)
++	q, _ := db.GetSessionDelivery(ctx, a.DeliveryID)
++	if q.State != "queued" {
++		t.Fatalf("Feishu original lost: %+v", q)
+ 	}
+ }
+ 
+@@ -528,7 +506,7 @@ func TestDeliveryACKV2RejectedDispatchIsNotAModelTerminal(t *testing.T) {
+ 
+ // Binding capability alone does not prove that the helper durably owns a delivery.
+ // Preserve the original undelivered transport TTL until the queued ACK commits.
+-func TestDeliveryACKV2UnreceivedStillUsesTransportExpiry(t *testing.T) {
++func TestDeliveryACKV2UnreceivedRetainsOriginalProtocolAcrossAge(t *testing.T) {
+ 	for _, released := range []bool{false, true} {
+ 		t.Run(fmt.Sprintf("released=%v", released), func(t *testing.T) {
+ 			db, ctx, a, now := v2DeliveryFixture(t)
+@@ -537,13 +515,18 @@ func TestDeliveryACKV2UnreceivedStillUsesTransportExpiry(t *testing.T) {
+ 					t.Fatal(err)
+ 				}
+ 			}
+-			expired, err := db.ExpireSessionDeliveries(ctx, a.KeyID, a.SessionName, now.Add(31*time.Minute))
+-			if err != nil || len(expired) != 1 || expired[0].ID != a.DeliveryID {
+-				t.Fatalf("unreceived v2 transport must still expire: %+v %v", expired, err)
++			before, _ := db.GetSessionDelivery(ctx, a.DeliveryID)
++			ended, err := db.ExpireSessionDeliveries(ctx, a.KeyID, a.SessionName, now.Add(31*time.Minute))
++			if err != nil || len(ended) != 0 {
++				t.Fatalf("unreceived transport terminated: %+v %v", ended, err)
++			}
++			d, _ := db.GetSessionDelivery(ctx, a.DeliveryID)
++			if d.State != before.State || d.DeliveredAt != nil || d.InjectedAt != nil || d.ProcessedAt != nil || d.AckProtocol != 2 || d.AckGeneration != 1 {
++				t.Fatalf("transport changed receipt/protocol facts: %+v", d)
+ 			}
+-			d, err := db.GetSessionDelivery(ctx, a.DeliveryID)
+-			if err != nil || d.State != "dead" || d.LastError != "delivery_expired" || d.DeliveredAt != nil || d.InjectedAt != nil || d.ProcessedAt != nil {
+-				t.Fatalf("transport expiry must not invent helper/model evidence: %+v %v", d, err)
++			resumed, err := db.ClaimSessionDelivery(ctx, a.KeyID, a.SessionName, now.Add(31*time.Minute))
++			if err != nil || resumed == nil || resumed.ID != a.DeliveryID || resumed.AckGeneration != 1 {
++				t.Fatalf("original transport cannot resume: %+v %v", resumed, err)
+ 			}
+ 		})
+ 	}
+diff --git a/internal/store/session_delivery_failed_cap_test.go b/internal/store/session_delivery_failed_cap_test.go
+index 43896b988..1698c95b9 100644
+--- a/internal/store/session_delivery_failed_cap_test.go
++++ b/internal/store/session_delivery_failed_cap_test.go
+@@ -9,7 +9,7 @@ import (
+ 	"github.com/zhangzongchu2019/dingwei/internal/model"
+ )
+ 
+-// 组长取甲：可重试 failed 改指数退避（2 秒起翻倍、封顶 300 秒），连续 30 次转 dead；injected／processed 清零。
++// 组长取甲：可重试 failed 改指数退避（2 秒起翻倍、封顶 300 秒），次数不再触发dead；injected／processed沿旧逻辑清零。
+ func newFailedCapDB(t *testing.T) (*SQLite, context.Context, string) {
+ 	t.Helper()
+ 	db, err := OpenSQLite(filepath.Join(t.TempDir(), "failed-cap.db"))
+@@ -48,22 +48,25 @@ func TestFailSessionDeliveryRetryableBackoffSequenceAndCap(t *testing.T) {
+ 	}
+ }
+ 
+-func TestFailSessionDeliveryRetryableTurnsDeadAtMax(t *testing.T) {
++func TestFailSessionDeliveryRetryableSurvivesFormerMax(t *testing.T) {
+ 	db, ctx, id := newFailedCapDB(t)
+ 	now := time.Now().UTC()
+-	for i := 1; i <= 30; i++ {
+-		dead, failed, _, err := db.FailSessionDeliveryRetryable(ctx, id, "cli_unavailable", now, 2*time.Second, 300*time.Second, 30)
+-		if err != nil || failed != i || dead != (i == 30) {
+-			t.Fatalf("failure %d: dead=%v failed=%d err=%v", i, dead, failed, err)
++	for i := 1; i <= 35; i++ {
++		dead, failed, next, err := db.FailSessionDeliveryRetryable(ctx, id, "cli_unavailable", now, 2*time.Second, 300*time.Second, 30)
++		if err != nil || dead || failed != i || next.IsZero() {
++			t.Fatalf("failure %d dead=%v failed=%d next=%v err=%v", i, dead, failed, next, err)
+ 		}
+ 	}
+ 	d, _ := db.GetSessionDelivery(ctx, id)
+-	if d.State != "dead" || d.LastError != "cli_unavailable" {
+-		t.Fatalf("after 30 failures: %+v", d)
++	if d.State != "queued" || d.LastError != "cli_unavailable" {
++		t.Fatalf("after35: %+v", d)
++	}
++	// A proven permanent decision remains terminal and cannot be revived by retry.
++	if err := db.UpdateSessionDelivery(ctx, id, "dead", "outbound_permission_denied", now); err != nil {
++		t.Fatal(err)
+ 	}
+-	// 终态之后不再动
+-	if dead, failed, _, err := db.FailSessionDeliveryRetryable(ctx, id, "x", now, 2*time.Second, 300*time.Second, 30); err != nil || dead || failed != 0 {
+-		t.Fatalf("terminal delivery must be left alone: dead=%v failed=%d err=%v", dead, failed, err)
++	if dead, n, next, err := db.FailSessionDeliveryRetryable(ctx, id, "x", now, 2*time.Second, 300*time.Second, 30); err != nil || dead || n != 0 || !next.IsZero() {
++		t.Fatalf("terminal changed: %v %d %v %v", dead, n, next, err)
+ 	}
+ }
+ 
+diff --git a/internal/store/sqlite.go b/internal/store/sqlite.go
+index 15d9e5d25..262a18358 100644
+--- a/internal/store/sqlite.go
++++ b/internal/store/sqlite.go
+@@ -2395,8 +2395,8 @@ func (s *SQLite) UpdateSessionDelivery(ctx context.Context, id, state, errText s
+ 	// An old caller or untyped legacy ACK cannot turn transport pressure into a
+ 	// permanent failure. Do not regress a durable receipt or resurrect a terminal.
+ 	if state == "dead" && model.SessionDeliveryTransientReason(errText) {
+-		if nextAttemptAt.IsZero() {
+-			nextAttemptAt = s.now().UTC().Add(model.SessionDeliveryPressureBackoff)
++		if minimum := s.now().UTC().Add(model.SessionDeliveryPressureBackoff); nextAttemptAt.IsZero() || nextAttemptAt.Before(minimum) {
++			nextAttemptAt = minimum
+ 		}
+ 		_, err := s.db.ExecContext(ctx, `UPDATE session_delivery SET
+    state=CASE WHEN state='capability_pending' THEN state ELSE 'queued' END,
+diff --git a/internal/store/sqlite_test.go b/internal/store/sqlite_test.go
+index 798187056..ae90aafba 100644
+--- a/internal/store/sqlite_test.go
++++ b/internal/store/sqlite_test.go
+@@ -90,31 +90,24 @@ func TestSessionDeliveryClaimBypassesExpiredDeliveredAndIsMonotonic(t *testing.T
+ 	}
+ }
+ 
+-func TestExpireSessionDeliveriesReturnsOnlyNewTerminalRows(t *testing.T) {
++func TestExpireSessionDeliveriesRetainsOldAndFreshRows(t *testing.T) {
+ 	db, ctx := newTestSQLite(t)
+ 	now := time.Now().UTC()
+-	for _, d := range []model.SessionDelivery{
+-		{ID: "dlv_old", KeyID: "key", SessionName: "home", Envelope: `{}`, SourceMessageID: "msg_old", CreatedAt: now.Add(-31 * time.Minute)},
+-		{ID: "dlv_fresh", KeyID: "key", SessionName: "home", Envelope: `{}`, SourceMessageID: "msg_fresh", CreatedAt: now},
+-		{ID: "dlv_other", KeyID: "key", SessionName: "other", Envelope: `{}`, SourceMessageID: "msg_other", CreatedAt: now.Add(-31 * time.Minute)},
+-	} {
++	for _, d := range []model.SessionDelivery{{ID: "dlv_old", KeyID: "key", SessionName: "home", Envelope: `{}`, CreatedAt: now.Add(-31 * time.Minute)}, {ID: "dlv_fresh", KeyID: "key", SessionName: "home", Envelope: `{}`, CreatedAt: now}, {ID: "dlv_other", KeyID: "key", SessionName: "other", Envelope: `{}`, CreatedAt: now.Add(-31 * time.Minute)}} {
+ 		if err := db.EnqueueSessionDelivery(ctx, d); err != nil {
+ 			t.Fatal(err)
+ 		}
+ 	}
+-	expired, err := db.ExpireSessionDeliveries(ctx, "key", "home", now)
+-	if err != nil || len(expired) != 1 || expired[0].ID != "dlv_old" ||
+-		expired[0].State != "dead" || expired[0].LastError != "delivery_expired" {
+-		t.Fatalf("expired deliveries = %+v, %v", expired, err)
+-	}
+-	again, err := db.ExpireSessionDeliveries(ctx, "key", "home", now)
+-	if err != nil || len(again) != 0 {
+-		t.Fatalf("repeat expiry = %+v, %v", again, err)
++	for i := 0; i < 2; i++ {
++		ended, err := db.ExpireSessionDeliveries(ctx, "key", "home", now)
++		if err != nil || len(ended) != 0 {
++			t.Fatalf("expiry: %+v %v", ended, err)
++		}
+ 	}
+-	for id, want := range map[string]string{"dlv_old": "dead", "dlv_fresh": "queued", "dlv_other": "queued"} {
++	for _, id := range []string{"dlv_old", "dlv_fresh", "dlv_other"} {
+ 		got, err := db.GetSessionDelivery(ctx, id)
+-		if err != nil || got == nil || got.State != want {
+-			t.Fatalf("%s state=%+v err=%v, want %s", id, got, err, want)
++		if err != nil || got == nil || got.State != "queued" {
++			t.Fatalf("old/fresh/other must remain queued: %+v %v", got, err)
+ 		}
+ 	}
+ }
+@@ -145,7 +138,7 @@ func TestCapabilityPendingDeliveryResolvesOnceAndOldClaimFilterIgnoresIt(t *test
+ 	}
+ }
+ 
+-func TestCapabilityPendingDeliveryRejectsAndExpiresWithoutReconnect(t *testing.T) {
++func TestCapabilityPendingDeliveryRejectsOnlyOnRealUnsupported(t *testing.T) {
+ 	db, ctx := newTestSQLite(t)
+ 	now := time.Now().UTC()
+ 	unsupported := model.SessionDelivery{ID: "dw-dlv_noack", KeyID: "fresh", SessionName: "noack", Envelope: `{}`, SourceMessageID: "source-noack", SourceType: "session_inbound", Provenance: "capability_pending_ack_v1", State: "capability_pending", CreatedAt: now}
+@@ -163,16 +156,17 @@ func TestCapabilityPendingDeliveryRejectsAndExpiresWithoutReconnect(t *testing.T
+ 	if claimed, err := db.ClaimSessionDelivery(ctx, known.KeyID, known.SessionName, now); err != nil || claimed == nil || claimed.ID != known.ID {
+ 		t.Fatalf("ack=false must not alter known queued delivery: %+v err=%v", claimed, err)
+ 	}
+-	expired, err := db.ExpireCapabilityPendingSessionDeliveries(ctx, now)
+-	if err != nil || len(expired) != 1 || expired[0].ID != expiring.ID || expired[0].LastError != "delivery_capability_unconfirmed_expired" {
+-		t.Fatalf("never-reconnected expiry=%+v err=%v", expired, err)
++	retained, err := db.ExpireCapabilityPendingSessionDeliveries(ctx, now)
++	if err != nil || len(retained) != 0 {
++		t.Fatalf("capability wait timed out: %+v %v", retained, err)
+ 	}
+-	for _, id := range []string{unsupported.ID, expiring.ID} {
++	for id, want := range map[string]string{unsupported.ID: "dead", expiring.ID: "capability_pending"} {
+ 		got, err := db.GetSessionDelivery(ctx, id)
+-		if err != nil || got == nil || got.State != "dead" {
+-			t.Fatalf("dead delivery id=%s got=%+v err=%v", id, got, err)
++		if err != nil || got == nil || got.State != want {
++			t.Fatalf("%s expected%s got%+v err%v", id, want, got, err)
+ 		}
+ 	}
++
+ }
+ 
+ func TestCapabilityPendingConcurrentCapabilityReconnectAndExpirySettleOnce(t *testing.T) {
+@@ -220,12 +214,15 @@ func TestCapabilityPendingConcurrentCapabilityReconnectAndExpirySettleOnce(t *te
+ 	for count := range deadCounts {
+ 		totalDead += count
+ 	}
+-	if totalDead != 1 {
+-		t.Fatalf("capability/reconnect/expiry terminal rows=%d, want exactly 1", totalDead)
++	if totalDead < 0 || totalDead > 1 {
++		t.Fatalf("capability race terminal count=%d", totalDead)
+ 	}
+ 	got, err := db.GetSessionDelivery(ctx, pending.ID)
+-	if err != nil || got == nil || got.State != "dead" {
+-		t.Fatalf("concurrent settle delivery=%+v err=%v", got, err)
++	if err != nil || got == nil || (got.State != "dead" && got.State != "queued") || ((got.State == "dead") != (totalDead == 1)) {
++		t.Fatalf("actual capability wins once: state=%+v count=%d err=%v", got, totalDead, err)
++	}
++	if got.State == "dead" && got.LastError != "delivery_ack_unsupported" {
++		t.Fatal("timer manufactured a capability refusal")
+ 	}
+ 	prior, err := db.GetSessionDelivery(ctx, alreadyDead.ID)
+ 	if err != nil || prior == nil || prior.State != "dead" || prior.LastError != "prior_terminal" {
+diff --git a/internal/store/sub_agent_test.go b/internal/store/sub_agent_test.go
+index 70523e753..a64e1b255 100644
+--- a/internal/store/sub_agent_test.go
++++ b/internal/store/sub_agent_test.go
+@@ -231,7 +231,7 @@ func TestSubAgentFailureNoticeRetainsSourceNode(t *testing.T) {
+ 	if err = db.EnqueueSessionDelivery(ctx, d); err != nil {
+ 		t.Fatal(err)
+ 	}
+-	if _, err = db.ExpireSessionDeliveries(ctx, "other", "target", time.Now()); err != nil {
++	if err = db.UpdateSessionDelivery(ctx, d.ID, "dead", "outbound_permission_denied", time.Now()); err != nil {
+ 		t.Fatal(err)
+ 	}
+ 	notice, err := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID(d.ID))
+diff --git a/openspec/changes/delivery-backlog-p2bc/context.md b/openspec/changes/delivery-backlog-p2bc/context.md
+index 62f31eec1..286721ff4 100644
+--- a/openspec/changes/delivery-backlog-p2bc/context.md
++++ b/openspec/changes/delivery-backlog-p2bc/context.md
+@@ -5,3 +5,5 @@
+ 应用持久化：internal/store/sqlite.go:2293/2337/2391/2430/2516；ACK事务internal/store/session_delivery_ack.go:55；路由internal/m8/hub.go:4993/5182、delivery_ack_v2.go:22；helper inbox.py:356、inbox_lifecycle.py:327/338、app.py:1580。坐标均为基线70a8baf4，后续行号随提交核对。
+ 
+ 测试环境沿用剥继承SH_*/DINGWEI_*、独立HOME/WP/短TMPDIR与临时PG，官方Go1.22.2、锁定Python，运行门前df。当前只有基线红格，不以红格或proposal冒充候选交件。
++
++新增实现位置：internal/store/delivery_custody.go（元数据分页和未收件CAS）、internal/m8/delivery_custody.go（原身份/当前授权与独立维护），以及 feishu_sticky.go 的可区分错误守卫。没有 schema／PG 迁移。开发读数不代表冻结SOURCE整门。
+diff --git a/openspec/changes/delivery-backlog-p2bc/design.md b/openspec/changes/delivery-backlog-p2bc/design.md
+index a512815b5..22f9b2df4 100644
+--- a/openspec/changes/delivery-backlog-p2bc/design.md
++++ b/openspec/changes/delivery-backlog-p2bc/design.md
+@@ -25,3 +25,9 @@
+ 保留N-1c/N6原有session_unavailable的确证非提交拒绝：它由明确绑定/原生拒绝落本地failed，不能把已落账失败原ID直接重新模型提交。不是时间/次数上限，仍按原事务通知；一般网络/入场不确定继续unknown不重放。此处不是新做helper requeue/generation协议。
+ 
+ 应用SQLite原字段可表达全部核心转换；本段不新增PG或SQLite迁移，不改版本。旧transport失败码只读追溯，不再自动产生相应dead或新回溯通知。已提交的旧notice outbox仍可继续递送，不代表原文自动重发。
++
++## 实施段二（未冻结）
++
++DBP-004 新增可选 repository 的元数据 keyset 扫描与终态事务：独立维护每页100件、每轮5秒，不读取正文。真实身份缺失、原目标绑定变化、确证撤权可终止；身份库临时错误、空结果不作证据。事务再次核对原身份与未收件阶段，真实 queued ACK 已先到则不覆盖。缺少历史不可变目标ID的旧行不猜新身份。通知失败整体回滚。实际物理发送也核当前身份授权。
++
++sticky 的投递前守卫保留既有拒绝逻辑，同时把存储异常与确证撤权分离：临时错误只延后原件，不写 r14_target_unavailable；接单前 bool 包装仍不放行未知授权。业务规格/协调任务自身有效期与授权合同不变，不能宣称本单删除了业务期限。
+diff --git a/openspec/changes/delivery-backlog-p2bc/specs/delivery-persistence/spec.md b/openspec/changes/delivery-backlog-p2bc/specs/delivery-persistence/spec.md
+index 371acdc78..7fb982386 100644
+--- a/openspec/changes/delivery-backlog-p2bc/specs/delivery-persistence/spec.md
++++ b/openspec/changes/delivery-backlog-p2bc/specs/delivery-persistence/spec.md
+@@ -22,3 +22,10 @@ Hub MUST 只凭可信身份/世代/删除/授权或已确认不支持事实终
+ #### Scenario: DBP-S003 同名重建与暂时失败
+ - **WHEN** 旧目标删除后同名新建，或仅查询临时失败
+ - **THEN** 不向新身份发送旧件；临时失败保留未知等待，不伪造目标删除
++
++### Requirement: DBP-004 离线目标有界事实复核
++Hub SHALL 通过独立维护路径按不可变目标身份分页复核未收件投递，每页最多100条、每轮最多5秒；查询错误保留等待。确认永久事实后 MUST 在同一事务内校验原身份、未收件阶段并写入终态及通知，不能覆盖并发到达的收件证据。
++
++#### Scenario: DBP-S004 复核期间收到持久收件
++- **WHEN** 维护扫描已取得候选，但终态事务前原件收到真实 queued ACK
++- **THEN** 事务不改变收件状态、不新增失败通知；临时查询失败同样不作永久判断

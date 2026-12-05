@@ -1,0 +1,24 @@
+Package: libgraphene-1.0-0
+Architecture: amd64
+Version: 1.10.8-3build2
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: graphene
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 147
+Depends: libc6 (>= 2.4), libglib2.0-0 (>= 2.14.0)
+Filename: pool/main/g/graphene/libgraphene-1.0-0_1.10.8-3build2_amd64.deb
+Size: 46224
+MD5sum: c5184c4dd5ec3e4470b36bcafa635dcd
+SHA1: 5c899255d991b5a07ac391308c25f373c5e3b81b
+SHA256: 5276c4173bff30bd2a368cce30639227089512aad85fc4af87c284456bafe8ff
+SHA512: 8479d093018b620d97e93880e0c05ac3b63308dbc2390ac7d0ac0d32dc279389ddc01990a6791f10714b38be9384bb89a222a79b3613340ffe2500b35d5e5042
+Homepage: https://ebassi.github.io/graphene/
+Description: library of graphic data types
+Task: ubuntu-desktop-minimal, ubuntu-desktop, ubuntu-desktop-raspi, kubuntu-desktop, xubuntu-minimal, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop-core, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+Description-md5: c5ceea7ba56574def4ff66a0216a33b5
+

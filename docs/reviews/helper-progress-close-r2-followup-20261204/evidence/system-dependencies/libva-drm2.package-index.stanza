@@ -1,0 +1,24 @@
+Package: libva-drm2
+Source: libva
+Priority: optional
+Section: universe/libs
+Installed-Size: 45
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Architecture: amd64
+Version: 2.20.0-2ubuntu0.2
+Depends: libc6 (>= 2.34), libdrm2 (>= 2.4.60), libva2 (>= 2.20.0), libva2 (<< 2.20.0.1)
+Filename: pool/universe/libv/libva/libva-drm2_2.20.0-2ubuntu0.2_amd64.deb
+Size: 7124
+MD5sum: 1dad0d6c6009c328a1544e513a0e28a4
+SHA1: e6ea043cc6fa99455d4569f6237b6872a89ca390
+SHA256: 7919c889e0bc8221dcfb595bc0707959354a5404cc1d9b818f85fc43914ca0d4
+SHA512: ca0359c96533c84e59046a6665718db749152e9ee76123bf91b343dc28f9761b8b1e54cd8b30714db2e8b8025f91bb3dd4a3fcedf897cf00447a6f3d71c2e32b
+Homepage: https://github.com/intel/libva
+Description: Video Acceleration (VA) API for Linux -- DRM runtime
+Description-md5: d5921cff6033884644f622b92b9c0ea8
+Multi-Arch: same
+Original-Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Origin: Ubuntu
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Task: kubuntu-desktop, xubuntu-minimal, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop-core, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop
+

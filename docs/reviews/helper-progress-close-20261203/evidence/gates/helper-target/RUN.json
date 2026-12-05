@@ -1,0 +1,30 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_inbox_progress",
+    "test_delivery_status",
+    "test_dispatch_lifecycle"
+  ],
+  "root": "/tmp/wt-coder56-delivery-backlog-p2bc-20261203",
+  "source": "a679eea56349b2e8808c16ff4be1c81ac185df50",
+  "start": "2026-12-03T19:43:42.899050+00:00",
+  "uid": 1001,
+  "environment": "allowlist; officialGo1.22.2 lockedPython3.12.3; no inheritedSH/DINGWEI or production credentials; explicitfreshHOME/WP/shortTMPDIR",
+  "status_before": "",
+  "load_start": [
+    3.80859375,
+    3.201171875,
+    3.58203125
+  ],
+  "rc": 1,
+  "end": "2026-12-03T19:43:55.540308+00:00",
+  "load_end": [
+    4.3134765625,
+    3.33935546875,
+    3.62109375
+  ],
+  "status_after": ""
+}

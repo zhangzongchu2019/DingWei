@@ -1,0 +1,12 @@
+{
+  "apt_history_full_sha256": "4e518317e898462afa3eccdd65aa1612c0ad57c4a8edfcb17250a8e3d8a1671f",
+  "apt_history_full_bytes": 78495,
+  "selected_transactions": 2,
+  "dpkg_full_sha256": "84f72e00b544cef09d2d58948b713f3c34635204d7c5d221aba3e95660e0426c",
+  "dpkg_full_bytes": 770656,
+  "dpkg_filter": "2026-12-04 01:15:* and01:16:* local timezoneUTC-08; all matching lines kept with original terminators",
+  "utc_install_windows": [
+    "09:15:26..09:15:41Z",
+    "09:16:32..09:16:35Z"
+  ]
+}

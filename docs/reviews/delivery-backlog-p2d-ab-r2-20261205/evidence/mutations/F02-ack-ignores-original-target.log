@@ -1,0 +1,12 @@
+SOURCE=b260fe257470d513870ab83734af9652bc3b7f4c
+MUTATION=F02-ack-ignores-original-target
+RC=1
+MARKER=P2D_REBUILT_TARGET_ACK_SETTLED
+
+2026/12/05 06:21:22 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/05 06:21:22 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+--- FAIL: TestReviewP2dRebuiltTargetCannotSettleOrResumeWithdrawal (0.55s)
+    delivery_withdraw_identity_regression_test.go:86: P2D_REBUILT_TARGET_ACK_SETTLED state=withdrawn
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.584s
+FAIL

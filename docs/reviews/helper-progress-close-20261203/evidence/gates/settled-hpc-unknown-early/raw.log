@@ -1,0 +1,18 @@
+test_unknown_receipt_early_return_closes_progress_without_replay (test_inbox_progress.InboxProgressTest.test_unknown_receipt_early_return_closes_progress_without_replay) ... [driver-adapter] deliver id=dw-dlv_11111111111111111111111111111111 -> unknown (no admission)
+FAIL
+
+======================================================================
+FAIL: test_unknown_receipt_early_return_closes_progress_without_replay (test_inbox_progress.InboxProgressTest.test_unknown_receipt_early_return_closes_progress_without_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder56-helper-progress-cuts-20261203/tools/sessionhelper/tests/test_inbox_progress.py", line 79, in test_unknown_receipt_early_return_closes_progress_without_replay
+    self.assertEqual(self.raw_stage(did), 'unknown', 'HPC_UNKNOWN_EARLY_RETURN_MUST_CLOSE_PROGRESS')
+AssertionError: 'dispatching' != 'unknown'
+- dispatching
++ unknown
+ : HPC_UNKNOWN_EARLY_RETURN_MUST_CLOSE_PROGRESS
+
+----------------------------------------------------------------------
+Ran 1 test in 0.082s
+
+FAILED (failures=1)

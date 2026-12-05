@@ -1,0 +1,13 @@
+diff --git a/internal/m8/terminal.go b/internal/m8/terminal.go
+index e598b1188..adb54a398 100644
+--- a/internal/m8/terminal.go
++++ b/internal/m8/terminal.go
+@@ -649,7 +649,7 @@ func (h *Hub) finishCanonicalSessionEvent(c *sessionClient, sanitized string) {
+ 		}
+ 		return
+ 	}
+-	h.observeInboxCompletion(c, event)
++	// withdrawn completion observation
+ 	h.convergeAdmissionUnknownAfterEvent(c.keyID, c.sessionName, event)
+ 	if h.amr != nil {
+ 		h.amr.ingestParsedWithFR1Source(c.keyID, c.sessionName, c.metricsAgentID, c.fr1CredentialHash, event)

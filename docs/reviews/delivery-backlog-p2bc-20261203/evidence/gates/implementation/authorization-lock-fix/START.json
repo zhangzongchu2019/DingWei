@@ -1,0 +1,28 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestR8HTTPRealReliableReviewAndHumanOnlyFinalize$|^TestDeliveryCustody|^TestRetryableFailedDeliverySurvivesFormerCap$",
+    "-count=1",
+    "-timeout=90s",
+    "-json"
+  ],
+  "phase": "implementation",
+  "label": "authorization-lock-fix",
+  "uid": 1001,
+  "start": "2026-12-03T13:31:19.416304+00:00",
+  "source": "31116661baa0c0ca31a4d0788cefdd4174d1a3ae",
+  "dirty": true,
+  "input_diff_sha256": "eef8928edf30831f616bd01fab616752b49c319645e0f3f7f2333550adfaac51",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2BC isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.18bp8pxg",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    3.78515625,
+    3.853515625,
+    4.61474609375
+  ],
+  "status_before": " M internal/m8/hub.go\n M openspec/changes/delivery-backlog-p2bc/design.md\n M openspec/changes/delivery-backlog-p2bc/tasks.md\n"
+}

@@ -1,0 +1,13 @@
+{
+  "SOURCE": "36ec8c3a6dd2fddcb7becc3a53b1b6491259f2db",
+  "cmd": [
+    "bash",
+    "scripts/run-build-tests.sh"
+  ],
+  "extra_env": {},
+  "rc": 0,
+  "start": "2026-12-04T19:01:58.740853+00:00",
+  "end": "2026-12-04T19:13:26.440927+00:00",
+  "uid": 1001,
+  "status_after": ""
+}

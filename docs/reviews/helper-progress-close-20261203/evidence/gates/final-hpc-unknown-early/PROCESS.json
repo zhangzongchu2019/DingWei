@@ -1,0 +1,12 @@
+{
+  "pid": 3929744,
+  "pgid": 3929744,
+  "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_inbox_progress.InboxProgressTest.test_unknown_receipt_early_return_closes_progress_without_replay"
+  ]
+}

@@ -1,0 +1,13 @@
+diff --git a/internal/store/sqlite.go b/internal/store/sqlite.go
+index cdb8c69a9..800a74ea4 100644
+--- a/internal/store/sqlite.go
++++ b/internal/store/sqlite.go
+@@ -2394,7 +2394,7 @@ func (s *SQLite) ClaimSessionDelivery(ctx context.Context, keyID, sessionName st
+ func (s *SQLite) UpdateSessionDelivery(ctx context.Context, id, state, errText string, nextAttemptAt time.Time) error {
+ 
+ 	if state == "admission_unknown" && errText == "legacy_admission_unknown" {
+-		_, err := s.db.ExecContext(ctx, `UPDATE session_delivery SET state='admission_unknown',last_error='legacy_admission_unknown',lease_until=NULL,updated_at=? WHERE id=? AND COALESCE(ack_protocol,0)<>2 AND state IN ('queued','sent','delivered') AND injected_at IS NULL AND processed_at IS NULL`, s.now().UTC().Format(time.RFC3339Nano), id)
++		_, err := s.db.ExecContext(ctx, `UPDATE session_delivery SET state='admission_unknown',last_error='legacy_admission_unknown',lease_until=NULL,updated_at=? WHERE id=? AND state IN ('queued','sent','delivered') AND injected_at IS NULL AND processed_at IS NULL`, s.now().UTC().Format(time.RFC3339Nano), id)
+ 		return err
+ 	}
+ 	// An old caller or untyped legacy ACK cannot turn transport pressure into a

@@ -1,0 +1,55 @@
+{
+  "source_commit": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+  "source_receipt": "/tmp/p2bc-review/browser-receipt-51ef.txt",
+  "source_receipt_generated_at_utc": "2026-12-04T01:57:34Z",
+  "raw_source_log": "/tmp/p2bc-review/browser-full-51ef.log",
+  "raw_source_log_sha256": "20254586f7966ac890ea95a781c4319d01818d2324898bbbefe6fc4b1be8ae43",
+  "host_label_hostname": "VM-4-12-ubuntu",
+  "os": "Ubuntu 24.04.4 LTS (Noble Numbat)",
+  "architecture": "x86_64",
+  "playwright_version": "1.63.0",
+  "actual_webkit_version": "26.6",
+  "two_suite_results": {
+    "console_pwa_webkit": "rc=3, environment unavailable before test execution",
+    "console_pwa_real_webkit": "rc=3, environment unavailable before test execution"
+  },
+  "missing_shared_libraries": [
+    "libgtk-4.so.1",
+    "libgraphene-1.0.so.0",
+    "libxslt.so.1",
+    "libevent-2.1.so.7"
+  ],
+  "apt_package_candidates": {
+    "libgtk-4-1": "4.14.5+ds-0ubuntu0.10",
+    "libgraphene-1.0-0": "1.10.8-3build2",
+    "libxslt1.1": "1.1.39-0exp1ubuntu0.24.04.3",
+    "libevent-2.1-7t64": "2.1.12-stable-9ubuntu2",
+    "libgstreamer-plugins-base1.0-0": "1.24.2-1ubuntu0.4",
+    "libavif16": "1.0.4-1ubuntu3",
+    "libharfbuzz-icu0": "8.3.0-2build2",
+    "libwayland-server0": "1.22.0-2.1build1",
+    "libmanette-0.2-0": "0.2.7-1build2",
+    "libenchant-2-2": "2.3.3-2build2",
+    "libsecret-1-0": "0.21.4-1build3",
+    "libhyphen0": "2.8.8-7build3",
+    "libgles2": "1.7.0-1build1",
+    "libx264-164": "2:0.164.3108+git31e19f9-1"
+  },
+  "installability_check": "apt-cache has candidates for the reported dependency set; sudo -n true returned rc=0 for uid 1001. No packages installed.",
+  "captured_stderr_blocks": {
+    "console-pwa-webkit.startup.stderr": {
+      "source_log": "/tmp/p2bc-review/browser-full-51ef.log",
+      "source_log_sha256": "20254586f7966ac890ea95a781c4319d01818d2324898bbbefe6fc4b1be8ae43",
+      "line_start": 676,
+      "line_end": 703,
+      "sha256": "e1f22b10be3c717d149a87eb425b1ebff683d7df982700319fde00b5ab0b8342"
+    },
+    "console-pwa-real-webkit.startup.stderr": {
+      "source_log": "/tmp/p2bc-review/browser-full-51ef.log",
+      "source_log_sha256": "20254586f7966ac890ea95a781c4319d01818d2324898bbbefe6fc4b1be8ae43",
+      "line_start": 793,
+      "line_end": 820,
+      "sha256": "9727a7003eb1b4d2d9bfebf40752dfc22777f73cb11be45cd2a2faa4271477bb"
+    }
+  }
+}

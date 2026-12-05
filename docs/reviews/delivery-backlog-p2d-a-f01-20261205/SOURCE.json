@@ -1,0 +1,11 @@
+{
+  "branch": "k31t2075/delivery-backlog-p2d-20261204",
+  "source": "06c121f108c7acb035701604bac4633f37243ca0",
+  "p2d_a_source": "ad42ac66d29dfe4e6cda1b218bbac47be2615026",
+  "p2d_b_evidence_tip": "9e0b98feebdd377cb228dc744af1cfb2c1115375",
+  "review_report": "review/coder56solzzc/delivery-backlog-p2d-a-20261204",
+  "finding": "F-P2D-A-01",
+  "request_id": "k31t2075-p2d-a-f01-20261204-01",
+  "main": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+  "product_commits": ["7c6e5100868cac33cc4b849a540535b1966c6f77", "06c121f108c7acb035701604bac4633f37243ca0"]
+}

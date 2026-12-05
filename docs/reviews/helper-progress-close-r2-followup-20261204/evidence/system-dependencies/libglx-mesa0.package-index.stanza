@@ -1,0 +1,26 @@
+Package: libglx-mesa0
+Source: mesa
+Priority: optional
+Section: libs
+Installed-Size: 352
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Architecture: amd64
+Version: 25.2.8-0ubuntu0.24.04.5
+Provides: libglx-vendor
+Depends: libc6 (>= 2.38), libdrm2 (>= 2.4.125-1), libexpat1 (>= 2.0.1), libx11-6 (>= 2:1.4.99.1), libx11-xcb1 (>= 2:1.8.7), libxcb-dri3-0, libxcb-glx0 (>= 1.8), libxcb-present0, libxcb-shm0, libxcb-xfixes0, libxcb1, libxext6, libxxf86vm1, mesa-libgallium (= 25.2.8-0ubuntu0.24.04.5), libgl1-mesa-dri
+Breaks: glx-diversions (<< 0.8.4~), libopengl-perl (<< 0.6704+dfsg-2)
+Filename: pool/main/m/mesa/libglx-mesa0_25.2.8-0ubuntu0.24.04.5_amd64.deb
+Size: 110258
+MD5sum: db0083fa2dfeb2106ee3fbef33a5a1a7
+SHA1: 45189f3a8916d6aee270dd6e065adc3f431a8860
+SHA256: 0bc964889cb24ecef3d241f8ee88540aea96b7dd1c811f6efcefdb04fc197129
+SHA512: 64010063e2990ac4c4763229916494f974e381f5bf8091f03b2da41042c42cb582316e719774881b0ae85773489abd501ad19a470e0734d21fd6f88c1e19b995
+Homepage: https://mesa3d.org/
+Description: free implementation of the OpenGL API -- GLX vendor library
+Description-md5: 553ff9489ccb9f6bdae31dc8c33ac85b
+Multi-Arch: same
+Original-Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
+Origin: Ubuntu
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Task: ubuntu-desktop-minimal, ubuntu-desktop, ubuntu-wsl, ubuntu-desktop-raspi, kubuntu-desktop, xubuntu-minimal, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop-core, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+

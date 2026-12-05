@@ -1,0 +1,25 @@
+Package: libgtk-4-common
+Source: gtk4
+Priority: optional
+Section: misc
+Installed-Size: 6588
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Architecture: all
+Version: 4.14.5+ds-0ubuntu0.10
+Recommends: libgtk-4-1
+Depends: dconf-gsettings-backend | gsettings-backend
+Filename: pool/main/g/gtk4/libgtk-4-common_4.14.5+ds-0ubuntu0.10_all.deb
+Size: 1496922
+MD5sum: 5d0620c80d969ee83013c1d020995a70
+SHA1: 04662e53dc12d875be18fe8048a42482f2e55513
+SHA256: c4a62cbed476b05663f0ed03145234dad431d25ce329863c56cc80074c0bb2ed
+SHA512: c5f049096b0eed52b01854eef8fdda75753174474c9e3ea94753c17294a99db15514ed3c14caae473f76d7a730169646ac6802406656312f3a088c1720c4026e
+Homepage: https://www.gtk.org/
+Description: common files for the GTK graphical user interface library
+Description-md5: 80ace64c76aad30366eb036871cfaf48
+Multi-Arch: foreign
+Original-Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Origin: Ubuntu
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Task: ubuntu-desktop-minimal, ubuntu-desktop, kubuntu-live, xubuntu-minimal, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+

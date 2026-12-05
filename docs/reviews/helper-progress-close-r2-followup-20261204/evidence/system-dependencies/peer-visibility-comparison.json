@@ -1,0 +1,35 @@
+{
+  "reply_to_local_probe_request": "3e5caed6936f",
+  "sender": "togpt60lunazzc.zzc",
+  "received_at": "2026-12-04T12:15:19.704014+00:00",
+  "peer_observation_time_not_supplied": true,
+  "provenance": "peer text reply supplied in session; stdout/stderr are combined as received, command exit codes not supplied; no independent remote execution by coder56",
+  "peer": {
+    "mount_namespace": "mnt:[4026532616]",
+    "dpkg_root": "overlay /",
+    "upper_snapshot": 132,
+    "lower_snapshots": [
+      131,
+      130
+    ],
+    "packages": {
+      "libevent-core-2.1-7t64": "2.1.12-stable-9ubuntu2",
+      "libgtk-4-1": "empty version field; installation status not inferred from this line alone",
+      "libflite1": "dpkg-query explicitly reports no packages found"
+    },
+    "apt_operations": "none reported"
+  },
+  "local_existing_evidence": {
+    "mount_namespace": "mnt:[4026532601]",
+    "upper_snapshot": 126,
+    "lower_snapshots": [
+      125,
+      124
+    ],
+    "libevent-core-2.1-7t64": "2.1.12-stable-9ubuntu2.3",
+    "libgtk-4-1": "4.14.5+ds-0ubuntu0.10",
+    "libflite1": "2.2-6build3"
+  },
+  "conclusion": "The two inspected sessions have distinct overlay root mounts and package states. Local package writes are not reflected in the inspected peer root. This is not a conclusion about every other seat, host-wide health, or WebKit execution.",
+  "system_changes_this_followup": false
+}

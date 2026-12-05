@@ -1,0 +1,23 @@
+Package: glib-networking-common
+Architecture: all
+Version: 2.80.0-1build1
+Multi-Arch: foreign
+Priority: optional
+Section: libs
+Source: glib-networking
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 44
+Recommends: glib-networking
+Filename: pool/main/g/glib-networking/glib-networking-common_2.80.0-1build1_all.deb
+Size: 6702
+MD5sum: 1ded265d3577c0742abe6b54dbd0422a
+SHA1: bd3f6a70bfa33a8cbdb456e37d37aa8b9a06cfaa
+SHA256: c9bc3b5c3dc8a75e752efcf246e5ef2d3b9e80cd1301fd37fcb0c36562062931
+SHA512: 8d499866125a51ebedb71fd7fcd0a37f40ed41135d68e248fdf2c09d5f64e3f09587b3588534367b2f31d504e9bfc169e5d5760bc1c6520276c06d59425835f0
+Description: network-related giomodules for GLib - data files
+Task: ubuntu-desktop-minimal, ubuntu-desktop, print-server, ubuntu-desktop-raspi, kubuntu-desktop, xubuntu-minimal, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop-core, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+Description-md5: 53a1d4e1dd58e8fb13abe57894840f62
+

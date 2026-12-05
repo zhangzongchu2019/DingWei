@@ -1,0 +1,34 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "./internal/store",
+    "-run",
+    "RetryableFailedDelivery|DeliveryACKV2QueueFull|LegacyACKQueueFull|FailureNoticeAtomicRollback|DeliveryCustody",
+    "-count=1",
+    "-timeout=10m",
+    "-json"
+  ],
+  "phase": "implementation",
+  "label": "hub-contract-first",
+  "uid": 1001,
+  "start": "2026-12-03T13:19:36.653682+00:00",
+  "source": "5363d9e3262a24f13dfb58473fd7fc4d1e09fa59",
+  "dirty": true,
+  "input_diff_sha256": "15c92b7f1f080a225c9ee7a94300d7cc1252cd59c4f64f4e05fff5a0a0229ef1",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.n_kwjtu1",
+  "untracked_hashes": {
+    "internal/m8/delivery_custody.go": "bc78de0c114882307192a3b4aab4817928141c79a3e81b929eeade52e10a8797",
+    "internal/m8/delivery_custody_test.go": "5913bafcbf2aab4cc2747d6d09c3a1895b24e72334e74a6d35688ea6544d2cf1",
+    "internal/store/delivery_custody.go": "8e7bc654adec3ab58ef22c709a1ea2a3aae9a5a8043895bf95dc222480572307",
+    "internal/store/delivery_custody_test.go": "d1fbfb0a9776143c7d2c48dd4b500da254252846e87a2d05be7fba69a1a8d455"
+  },
+  "loadavg_start": [
+    1.71728515625,
+    2.107421875,
+    5.35205078125
+  ],
+  "status_before": " M internal/m8/delivery_ack_v2_test.go\n M internal/m8/delivery_failed_cap_test.go\n M internal/m8/fresh_target_delivery.go\n M internal/m8/hub.go\n M internal/m8/sub_agent.go\n M internal/store/failure_notice_test.go\n M internal/store/session_delivery_ack_test.go\n M internal/store/session_delivery_failed_cap_test.go\n M internal/store/sqlite.go\n M internal/store/sqlite_test.go\n M internal/store/sub_agent_test.go\n M openspec/changes/delivery-backlog-p2bc/specs/delivery-persistence/spec.md\n?? internal/m8/delivery_custody.go\n?? internal/m8/delivery_custody_test.go\n?? internal/store/delivery_custody.go\n?? internal/store/delivery_custody_test.go\n"
+}

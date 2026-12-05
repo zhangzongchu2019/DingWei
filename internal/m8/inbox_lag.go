@@ -32,7 +32,7 @@ type inboxLagCache struct {
 }
 
 func validInboxSample(s inboxLagSample) bool {
-	if s.Schema != "inbox-progress/v1" || !inboxInstance.MatchString(s.Instance) || s.Seq <= 0 || s.Seq > 1<<53 || s.Count < 0 || s.Unknown < 0 || s.Count > 1e9 || s.Unknown > 1e9 || len(s.Deliveries) > 256 {
+	if (s.Schema != "inbox-progress/v1" && s.Schema != "inbox-progress/v2") || !inboxInstance.MatchString(s.Instance) || s.Seq <= 0 || s.Seq > 1<<53 || s.Count < 0 || s.Unknown < 0 || s.Count > 1e9 || s.Unknown > 1e9 || len(s.Deliveries) > 256 {
 		return false
 	}
 	if s.Count == 0 && s.Oldest != nil || s.Count > 0 && s.Oldest == nil {
@@ -149,15 +149,19 @@ func (h *Hub) inboxLagForClient(ctx context.Context, c *sessionClient) map[strin
 	// S-C5-ARCHIVE（C5A-003）：扣减「该席归档 ID∩上报 map 中 unknown 件」。
 	// 一次部分索引查询（≤256 ID）；查询失败保持 helper 自报现状。map 256
 	// 截断时扣减为下界（设计披露）。DB 查询不在 h.mu 内。
-	archivedUnknown := 0
+	resolvedUnknown := map[string]bool{}
+	unknownEntries := 0
 	if sample.Unknown > 0 {
 		var unknownIDs []string
 		for id, stage := range sample.Deliveries {
 			if stage == "unknown" {
 				unknownIDs = append(unknownIDs, id)
+				unknownEntries++
 			}
 		}
-		archivedUnknown = len(h.archivedDeliveryTimes(ctx, c.keyID, c.sessionName, unknownIDs))
+		for id := range h.archivedDeliveryTimes(ctx, c.keyID, c.sessionName, unknownIDs) {
+			resolvedUnknown[id] = true
+		}
 	}
 	h.mu.Lock()
 	defer h.mu.Unlock()
@@ -176,9 +180,30 @@ func (h *Hub) inboxLagForClient(ctx context.Context, c *sessionClient) map[strin
 		return result
 	}
 	s := c.inboxLag.sample
+	result["projection_seq"] = c.inboxProjectionSeq
+	if s.Schema == "inbox-progress/v2" {
+		// A truncated cohort cannot support an exact subtraction. Do not
+		// guess or subtract a historical ID from another live unknown.
+		if int64(unknownEntries) != s.Unknown {
+			result["status"] = "unknown"
+			return result
+		}
+		for id, stage := range s.Deliveries {
+			if c.inboxCompleted[id] {
+				if stage == "unknown" {
+					resolvedUnknown[id] = true
+				}
+				if stage == "disk_received" || stage == "adapter_queued" || stage == "dispatching" {
+					// No per-item age is available to recompute the oldest.
+					result["status"] = "unknown"
+					return result
+				}
+			}
+		}
+	}
 	result["status"] = "ok"
 	result["disk_not_admitted_count"] = s.Count
-	unknown := s.Unknown - int64(archivedUnknown)
+	unknown := s.Unknown - int64(len(resolvedUnknown))
 	if unknown < 0 {
 		unknown = 0
 	}
@@ -205,6 +230,11 @@ func (h *Hub) currentInboxLag(ctx context.Context, fullName, agentID string) map
 	result := h.inboxLagForClient(ctx, c)
 	result["agent_id"] = agentID
 	return result
+}
+
+func deliveryOriginalIdentitiesMatch(delivery *model.SessionDelivery, sourceID, targetID string) bool {
+	return delivery != nil && sourceID != "" && targetID != "" &&
+		delivery.SourceAgentID == sourceID && delivery.TargetAgentID == targetID
 }
 
 // Durable provenance proves ownership; current membership is rechecked on every
@@ -238,6 +268,13 @@ func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id 
 	if !ok {
 		return denied
 	}
+	// New authoritative fields require immutable original identities. Rows with
+	// any partial/mismatched provenance are indistinguishable from an unknown ID.
+	// Pre-provenance legacy rows keep only their historical observational fields.
+	legacyWithoutProvenance := delivery.SourceAgentID == "" && delivery.TargetAgentID == ""
+	if !legacyWithoutProvenance && !deliveryOriginalIdentitiesMatch(delivery, source.ID, target.ID) {
+		return denied
+	}
 	user, err := h.Identity.Store.GetUser(ctx, target.OwnerLC)
 	if err != nil || user.State != identity.UserActive {
 		return denied
@@ -262,20 +299,42 @@ func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id 
 	}
 	// S-C5-ARCHIVE（C5A-003）：归档件逐件状态返回 archived 阶段，优先于
 	// helper 自报 map（map 可能仍列旧 unknown；归档是 Hub 权威终态）。
-	if h.sessionDeliveryArchiveInfo(ctx, id) != nil {
+	archived := h.sessionDeliveryArchiveInfo(ctx, id) != nil
+	if archived {
 		phase = "archived"
 	}
 	// Legacy processed is intentionally not used as model admission evidence.
 	// Sender receipts expose aggregate health, not the target's private epochs.
 	delete(aggregate, "connection_generation")
 	delete(aggregate, "sample_instance")
-	if !includeBacklog {
-		return map[string]any{"ok": true, "status": "ok", "delivery_id": id, "source_message_id": delivery.SourceMessageID, "phase": phase, "inbox_lag": aggregate}
-	}
 	result := map[string]any{"ok": true, "status": "ok", "delivery_id": id, "source_message_id": delivery.SourceMessageID, "phase": phase, "inbox_lag": aggregate}
-	// Authorization above is the original status query's check. Backlog only
-	// reads a ready scalar cache; it must never add an I/O wait to this path.
-	if !strings.Contains(delivery.SourceType, "/subagent/") && delivery.SourceAgentID == source.ID && delivery.TargetAgentID == target.ID {
+	if legacyWithoutProvenance {
+		return result
+	}
+	// No queue rank or durable state is read before immutable identity binding.
+	deliveryState := publicDeliveryState(delivery.State)
+	if archived {
+		deliveryState = "archived"
+	}
+	var queuePosition any
+	if position, err := h.Repo.SessionDeliveryQueuePosition(ctx, id, delivery.KeyID, delivery.SessionName, target.ID, h.now()); err == nil && position != nil {
+		queuePosition = *position
+	}
+	publicState := map[string]any{
+		"delivery_state": deliveryState, "queue_position": queuePosition,
+		"terminal_reason": publicDeliveryTerminalReason(deliveryState, delivery.LastError),
+		"withdrawn":       deliveryState == "withdrawn",
+	}
+	for key, value := range publicState {
+		result[key] = value
+	}
+	if !includeBacklog {
+		return result
+	}
+	// Authorization above is the original status query's check. The optional
+	// aggregate itself reads only a ready scalar cache; queue_position above is
+	// the separate, bounded P2d status read.
+	if !strings.Contains(delivery.SourceType, "/subagent/") && deliveryOriginalIdentitiesMatch(delivery, source.ID, target.ID) {
 		if b, ok := h.readyReceiverBacklog(delivery.KeyID, delivery.SessionName, target.ID); ok {
 			result["receiver_backlog"] = b
 			result["receiver_backlog_level"] = backlogLevel(b)
@@ -283,4 +342,49 @@ func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id 
 		h.refreshReceiverBacklogLater(delivery.KeyID, delivery.SessionName, target.ID)
 	}
 	return result
+}
+
+// Current authenticated connection only. Completion is an observational fact,
+// never a durable receipt, an ACK, or permission to replay uncertain input.
+func (h *Hub) observeInboxCompletion(c *sessionClient, ev amrSessionEvent) {
+	if c == nil || !amrTerminalEvent(ev) || !inboxDeliveryID.MatchString(ev.DeliveryID) {
+		return
+	}
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	if h.sessionClients[c.keyID][c.sessionName] != c || c.metricsAgentID == "" {
+		return
+	}
+	if c.inboxCompleted[ev.DeliveryID] {
+		return
+	}
+	if c.inboxCompleted == nil {
+		c.inboxCompleted = make(map[string]bool)
+	}
+	if len(c.inboxCompletedOrder) >= 4096 {
+		// At most 256 current sample IDs are pinned. A completion already
+		// reflected in that sample must not reappear as unknown on a flood.
+		evict := 0
+		for evict < len(c.inboxCompletedOrder) {
+			stage := ""
+			if c.inboxLag != nil {
+				stage = c.inboxLag.sample.Deliveries[c.inboxCompletedOrder[evict]]
+			}
+			if stage != "unknown" && stage != "disk_received" && stage != "adapter_queued" && stage != "dispatching" {
+				break
+			}
+			evict++
+		}
+		if evict == len(c.inboxCompletedOrder) {
+			return
+		} // Defensive: never exceed the hard cap.
+		delete(c.inboxCompleted, c.inboxCompletedOrder[evict])
+		copy(c.inboxCompletedOrder[evict:], c.inboxCompletedOrder[evict+1:])
+		c.inboxCompletedOrder = c.inboxCompletedOrder[:len(c.inboxCompletedOrder)-1]
+	}
+	c.inboxCompleted[ev.DeliveryID] = true
+	c.inboxCompletedOrder = append(c.inboxCompletedOrder, ev.DeliveryID)
+	if c.inboxProjectionSeq < 1<<53 {
+		c.inboxProjectionSeq++
+	}
 }

@@ -145,6 +145,8 @@ func (h *Hub) runCapabilityPendingCleanup(ctx context.Context, stop <-chan struc
 }
 
 func (h *Hub) expireCapabilityPendingDeliveries(ctx context.Context, now time.Time) {
+	defer h.revalidateDeliveryCustody(ctx)
+
 	repo := h.freshTargetDeliveryRepo()
 	if repo == nil {
 		return

@@ -1,0 +1,15 @@
+{
+  "SOURCE": "a8b0f376dbe3eb348a614de17910726328bc8671",
+  "working_docs_changed": true,
+  "cmd": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict",
+    "--no-interactive"
+  ],
+  "rc": 0,
+  "start": "2026-12-04T18:52:58.786093+00:00",
+  "end": "2026-12-04T18:52:59.303980+00:00",
+  "private_temporary_HOME_removed": true
+}

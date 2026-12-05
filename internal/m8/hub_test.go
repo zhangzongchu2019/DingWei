@@ -6940,14 +6940,6 @@ func TestSessionDeliveryDeadPathsPublishTerminalUpdates(t *testing.T) {
 		wantReason string
 	}{
 		{
-			name: "expired",
-			delivery: model.SessionDelivery{
-				ID: "dlv_expired", KeyID: "key", SessionName: "s1", Envelope: `{"id":"msg_expired"}`,
-				SourceMessageID: "msg_expired", SourceType: "view", CreatedAt: time.Now().Add(-31 * time.Minute),
-			},
-			wantReason: "delivery_expired",
-		},
-		{
 			name: "malformed_envelope",
 			delivery: model.SessionDelivery{
 				ID: "dlv_malformed", KeyID: "key", SessionName: "s1", Envelope: `{`,

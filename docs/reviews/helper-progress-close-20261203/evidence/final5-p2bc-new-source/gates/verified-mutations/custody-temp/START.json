@@ -1,0 +1,28 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestDeliveryCustodyOfflineTemporaryReadIsNotRevocation$",
+    "-count=1",
+    "-timeout=5m",
+    "-json"
+  ],
+  "phase": "verified-mutations",
+  "label": "custody-temp",
+  "uid": 1001,
+  "start": "2026-12-03T20:29:14.197391+00:00",
+  "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+  "dirty": true,
+  "input_diff_sha256": "c858ebd838f73fe9f88b670c83176c062a0105c41eb51c88b78bd6280e7b0717",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2BC isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.2hjn2r1c",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    5.23779296875,
+    5.439453125,
+    5.68310546875
+  ],
+  "status_before": " M internal/m8/delivery_custody.go\n"
+}

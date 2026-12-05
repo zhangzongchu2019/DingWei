@@ -1,0 +1,24 @@
+Package: libxcb-xkb1
+Architecture: amd64
+Version: 1.15-1ubuntu2
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: libxcb
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 151
+Depends: libc6 (>= 2.14), libxcb1
+Filename: pool/main/libx/libxcb/libxcb-xkb1_1.15-1ubuntu2_amd64.deb
+Size: 32302
+MD5sum: e6271ed2564634662dcefdb87441cc82
+SHA1: 146d2ba714829679231459ccdcecd98e48c74290
+SHA256: 53bc0a58834c981fa8ce5c3ab6195387e5c8a417039d82cc7a8b49724fa53228
+SHA512: 519a84e5376a7aa69cb9636735530f721d03ec5d7ae6f520ddd2ce89cafd53d0097f2abb680c654c7c15e98497e000efe06937b4f44534182332b5a4e170e74e
+Homepage: https://xcb.freedesktop.org
+Description: X C Binding, XKEYBOARD extension
+Task: ubuntu-desktop-minimal, ubuntu-desktop, kubuntu-desktop, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop-core, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+Description-md5: 265aa28a89cf5ce7330ef13f8d25ed2c
+

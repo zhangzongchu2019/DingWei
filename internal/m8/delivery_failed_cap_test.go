@@ -10,9 +10,8 @@ import (
 	"github.com/zhangzongchu2019/dingwei/internal/model"
 )
 
-// 组长取甲：helper 回「failed、可重试」时 Hub 按指数退避重投，连续到限转 dead，并给发送方一条可见的投递失败通知
-// （原因码 retry_exhausted＋最后一次失败原因）。此格把上限设为 3、退避设为毫秒级，只验状态机与通知。
-func TestRetryableFailedDeliveryCapsAndNotifiesSender(t *testing.T) {
+// 可重试失败超过旧上限后仍以原 ID 重投，恢复后原件与新信均可收件。
+func TestRetryableFailedDeliverySurvivesFormerCap(t *testing.T) {
 	hub, db, ctx := newTestHub(t)
 	hub.deliveryFailedBackoffBase, hub.deliveryFailedBackoffCap, hub.deliveryFailedMax = 20*time.Millisecond, 40*time.Millisecond, 3
 	if err := hub.UpsertService(ctx, model.RegisteredService{ID: "svc1", Name: "svc1", DeliveryType: "ws", Enabled: true}); err != nil {
@@ -45,7 +44,7 @@ func TestRetryableFailedDeliveryCapsAndNotifiesSender(t *testing.T) {
 		t.Fatal(err)
 	}
 	var deliveryID string
-	for i := 1; i <= 3; i++ {
+	for i := 1; i <= 5; i++ {
 		var got model.Envelope
 		for {
 			got = readEnvelope(t, ctx, home)
@@ -62,28 +61,37 @@ func TestRetryableFailedDeliveryCapsAndNotifiesSender(t *testing.T) {
 			Meta: map[string]any{"type": "delivery_ack", "delivery_id": deliveryID, "state": "failed", "reason": "cli_unavailable", "retryable": true}}); err != nil {
 			t.Fatal(err)
 		}
-		if i < 3 {
+		if i < 5 {
 			waitFor(t, time.Second, "可重试 failed 后回到 queued", func() bool {
 				d, _ := db.GetSessionDelivery(ctx, deliveryID)
 				return d != nil && (d.State == "queued" || d.State == "sent")
 			})
 		}
 	}
-	waitFor(t, 2*time.Second, "连续 3 次可重试 failed 后转 dead、last_error=cli_unavailable", func() bool {
+	waitFor(t, time.Second, "超过旧上限仍保留", func() bool {
 		d, _ := db.GetSessionDelivery(ctx, deliveryID)
-		return d != nil && d.State == "dead" && d.LastError == "cli_unavailable"
+		return d != nil && (d.State == "queued" || d.State == "sent")
 	})
-	for {
-		env := readEnvelope(t, ctx, src)
-		if metaString(env.Meta, "type") != "delivery_status" {
-			continue
-		}
-		if metaString(env.Meta, "reason_code") != "retry_exhausted" || metaString(env.Meta, "last_error") != "cli_unavailable" ||
-			metaString(env.Meta, "delivery_id") != deliveryID {
-			t.Fatalf("sender notice meta=%+v body=%q", env.Meta, env.Body)
-		}
-		break
+	if n, err := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID(deliveryID)); err != nil || n != nil {
+		t.Fatalf("retry count manufactured notice: %+v %v", n, err)
 	}
+	var recovered model.Envelope
+	for {
+		recovered = readEnvelope(t, ctx, home)
+		if metaString(recovered.Meta, "type") == "delivery" {
+			break
+		}
+	}
+	if metaString(recovered.Meta, "delivery_id") != deliveryID {
+		t.Fatal("recovery replaced original ID")
+	}
+	if err := writeEnvelope(ctx, home, model.Envelope{ID: "original-recovered", To: "workpulse#" + key.ID, Meta: map[string]any{"type": "delivery_ack", "delivery_id": deliveryID, "state": "processed"}}); err != nil {
+		t.Fatal(err)
+	}
+	waitFor(t, time.Second, "原件恢复收件", func() bool {
+		d, _ := db.GetSessionDelivery(ctx, deliveryID)
+		return d != nil && d.State == "legacy_received"
+	})
 	// CLI 恢复后，新信照常投递（到限只作用于那一条）
 	if err := hub.RouteEnvelope(ctx, model.Envelope{ID: "fc-2", To: "home#" + key.ID, From: "src#" + key.ID,
 		Body: "task after recovery", TS: time.Now().Unix()}); err != nil {
@@ -107,7 +115,7 @@ func TestRetryableFailedDeliveryCapsAndNotifiesSender(t *testing.T) {
 	})
 }
 
-// 默认值钉住（零值 Hub 即生产值）：2 秒起、封顶 300 秒、连续 30 次转 dead。期望值写字面量。
+// 默认值钉住（零值 Hub 即生产值）：2 秒起、封顶 300 秒、保留旧参数 30，但该参数不再终止投递。期望值写字面量。
 func TestDeliveryFailedRetryDefaults(t *testing.T) {
 	var h Hub
 	base, maxDelay, maxFailed := h.deliveryFailedRetryParams()

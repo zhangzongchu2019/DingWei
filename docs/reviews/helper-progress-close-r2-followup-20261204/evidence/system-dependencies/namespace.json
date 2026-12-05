@@ -1,0 +1,6 @@
+{
+  "/proc/self/ns/mnt": "mnt:[4026532601]",
+  "/proc/1/ns/mnt": "mnt:[4026532601]",
+  "/proc/self/ns/pid": "pid:[4026532604]",
+  "/proc/1/ns/pid": "pid:[4026532604]"
+}

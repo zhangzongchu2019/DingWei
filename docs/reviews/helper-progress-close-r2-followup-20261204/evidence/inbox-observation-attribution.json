@@ -1,0 +1,44 @@
+{
+  "observation": "O-INBOX-LAG-EXPIRY-CLOCK",
+  "same_expiry_failure_main_probe_count": 2,
+  "candidate_original_count3_rcs": [
+    1,
+    0,
+    0
+  ],
+  "main_original_visibility_failures_are_not_same_expiry_proof": true,
+  "baseline_probe_only_adapts_mobile_wait_to_reach_unchanged_expiry_assertion": true,
+  "diagnostic_logs": [
+    {
+      "name": "inbox-expiry-candidate-1.log",
+      "expiry_same_expected_actual": false,
+      "projection_null_typeerror": false
+    },
+    {
+      "name": "inbox-expiry-candidate-2.log",
+      "expiry_same_expected_actual": false,
+      "projection_null_typeerror": false
+    },
+    {
+      "name": "inbox-expiry-candidate-3.log",
+      "expiry_same_expected_actual": false,
+      "projection_null_typeerror": true
+    },
+    {
+      "name": "inbox-expiry-main1d-1.log",
+      "expiry_same_expected_actual": false,
+      "projection_null_typeerror": false
+    },
+    {
+      "name": "inbox-expiry-main1d-2.log",
+      "expiry_same_expected_actual": true,
+      "projection_null_typeerror": false
+    },
+    {
+      "name": "inbox-expiry-main1d-3.log",
+      "expiry_same_expected_actual": true,
+      "projection_null_typeerror": false
+    }
+  ],
+  "separate_unclosed_observation": "O-P2BC-PROJECTION-NULL-PROBE"
+}

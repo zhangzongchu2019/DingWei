@@ -1,0 +1,36 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-run",
+    "^TestDeliveryPersistenceLegacyNonretryable",
+    "-count=1",
+    "-timeout=3m",
+    "-json"
+  ],
+  "phase": "implementation",
+  "label": "legacy-native-boundary",
+  "uid": 1001,
+  "start": "2026-12-03T13:57:42.747870+00:00",
+  "source": "339837f3ca9c90dc9a0b4950caf145a5fdb36ead",
+  "dirty": true,
+  "input_diff_sha256": "8ffd88769ac32abe06304b2c6416034446d08fb9e01d00bbf678da048a4745e9",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2BC isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.tzpbtr61",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    4.314453125,
+    4.1220703125,
+    4.26806640625
+  ],
+  "status_before": " M internal/m8/delivery_ack_v2_test.go\n M internal/m8/hub.go\n M internal/m8/view_mention_reply_test.go\n M internal/store/delivery_persistence_test.go\n M internal/store/sqlite.go\n M openspec/changes/delivery-backlog-p2bc/design.md\n M openspec/changes/delivery-backlog-p2bc/specs/delivery-persistence/spec.md\n M openspec/changes/delivery-backlog-p2bc/tasks.md\n",
+  "loadavg_end": [
+    4.52978515625,
+    4.169921875,
+    4.283203125
+  ],
+  "status_after": " M internal/m8/delivery_ack_v2_test.go\n M internal/m8/hub.go\n M internal/m8/view_mention_reply_test.go\n M internal/store/delivery_persistence_test.go\n M internal/store/sqlite.go\n M openspec/changes/delivery-backlog-p2bc/design.md\n M openspec/changes/delivery-backlog-p2bc/specs/delivery-persistence/spec.md\n M openspec/changes/delivery-backlog-p2bc/tasks.md\n",
+  "rc": 0,
+  "end": "2026-12-03T13:57:48.545159+00:00"
+}

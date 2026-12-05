@@ -1,0 +1,1 @@
+Superseded by independently reproduced freshness gap (deadline-gap-baseline). Own isolated process group stopped before editing SOURCE; incomplete run is not PASS. Original logs retained.

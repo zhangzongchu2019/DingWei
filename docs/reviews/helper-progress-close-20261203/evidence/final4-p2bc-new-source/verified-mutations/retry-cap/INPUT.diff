@@ -1,0 +1,48 @@
+diff --git a/internal/store/sqlite.go b/internal/store/sqlite.go
+index cdb8c69a9..ac475012e 100644
+--- a/internal/store/sqlite.go
++++ b/internal/store/sqlite.go
+@@ -2463,26 +2463,32 @@ func (s *SQLite) FailSessionDeliveryRetryable(ctx context.Context, id, reason st
+ 	}
+ 	defer tx.Rollback()
+ 	var failed int
+-	err = tx.QueryRowContext(ctx, `SELECT failed_count FROM session_delivery WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received','admission_unknown') AND (COALESCE(ack_protocol,0)<>2 OR (state IN ('queued','sent') AND delivered_at IS NULL AND injected_at IS NULL))`, id).Scan(&failed)
++	err = tx.QueryRowContext(ctx, `SELECT failed_count FROM session_delivery WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received')`, id).Scan(&failed)
+ 	if err == sql.ErrNoRows {
+ 		return false, 0, time.Time{}, nil // 已终态：不动
+ 	}
+ 	if err != nil {
+ 		return false, 0, time.Time{}, err
+ 	}
+-	if failed < int(^uint(0)>>1) {
+-		failed++
+-	}
++	failed++
+ 	nowText := now.UTC().Format(time.RFC3339Nano)
+-	// maxFailed is a legacy API argument, no longer a termination threshold.
+-	_ = maxFailed
++	if maxFailed > 0 && failed >= maxFailed {
++		if _, err = tx.ExecContext(ctx, `UPDATE session_delivery SET state='dead',failed_count=?,last_error=?,lease_until=NULL,next_attempt_at=?,updated_at=? WHERE id=?`,
++			failed, reason, nowText, nowText, id); err != nil {
++			return false, 0, time.Time{}, err
++		}
++		d, err := scanSessionDelivery(tx.QueryRowContext(ctx, sessionDeliverySelect+` WHERE id=?`, id))
++		if err != nil {
++			return false, 0, time.Time{}, err
++		}
++		if _, err := enqueueDeliveryFailureNoticeTx(ctx, tx, *d, "retry_exhausted", now); err != nil {
++			return false, 0, time.Time{}, err
++		}
++		return true, failed, time.Time{}, tx.Commit()
++	}
+ 	delay := base
+ 	for i := 1; i < failed && delay < maxDelay; i++ {
+-		if delay > maxDelay/2 {
+-			delay = maxDelay
+-		} else {
+-			delay *= 2
+-		}
++		delay *= 2
+ 	}
+ 	if delay > maxDelay {
+ 		delay = maxDelay

@@ -1,0 +1,19 @@
+{
+  "start": "2026-12-04T09:31:57.897599+00:00",
+  "first_pushed_tip": "6c41552d72effad7c106b74ea5dcd30d70f087d2",
+  "source": "cb36fa3d89ab70fa9f92674e371dcb1e6da17a72",
+  "before_df": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1018867122176 293002534912  78% /\n/dev/vda3       474918653952  223535308800 231961907200  50% /data/ai-dev-data\n",
+  "deleted": [
+    "/tmp/cb3pg",
+    "/tmp/cb3pgr",
+    "/data/ai-dev-data/c56bc3",
+    "/tmp/wt-c56-p2bc-baseline-1d-20261204"
+  ],
+  "baseline_status": "",
+  "baseline_remote_to_HEAD": [],
+  "active_own_runtime_pids": [],
+  "preserved": "source worktree, old evidence, frozen worktrees, all other seats and shared caches; installed runtime libraries remain installed",
+  "end": "2026-12-04T09:31:58.905325+00:00",
+  "after_df": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1017653235712 294216421376  78% /\n/dev/vda3       474918653952  222211031040 233286184960  49% /data/ai-dev-data\n",
+  "all_paths_absent": true
+}

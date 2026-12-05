@@ -1,0 +1,5 @@
+# github.com/zhangzongchu2019/dingwei/internal/store [github.com/zhangzongchu2019/dingwei/internal/store.test]
+internal/store/session_delivery_ack_test.go:9:2: "strings" imported and not used
+{"Time":"2026-12-03T13:15:33.7463401Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/store"}
+{"Time":"2026-12-03T13:15:33.746389876Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Output":"FAIL\tgithub.com/zhangzongchu2019/dingwei/internal/store [build failed]\n"}
+{"Time":"2026-12-03T13:15:33.746397635Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Elapsed":0}

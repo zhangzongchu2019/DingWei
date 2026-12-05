@@ -1,0 +1,39 @@
+diff --git a/internal/m8/delivery_custody.go b/internal/m8/delivery_custody.go
+index b25e0872e..5562e72cb 100644
+--- a/internal/m8/delivery_custody.go
++++ b/internal/m8/delivery_custody.go
+@@ -30,7 +30,7 @@ func (h *Hub) checkDeliveryCustody(ctx context.Context, d *model.SessionDelivery
+ 		return subagent.Fail("not_found", "immutable target absent")
+ 	}
+ 	if err != nil {
+-		return err
++		return errOutboundDenied
+ 	}
+ 	if target == nil {
+ 		return errors.New("delivery target lookup incomplete")
+diff --git a/internal/store/failure_notice.go b/internal/store/failure_notice.go
+index 37ec6fd1c..23e27c622 100644
+--- a/internal/store/failure_notice.go
++++ b/internal/store/failure_notice.go
+@@ -222,8 +222,19 @@ func (s *SQLite) SweepSessionDeliveryFailures(ctx context.Context, now time.Time
+ 	defer tx.Rollback()
+ 	stamp := now.UTC().Format(time.RFC3339Nano)
+ 	cutoff := now.Add(-30 * time.Minute).UTC().Format(time.RFC3339Nano)
+-	var rows []model.SessionDelivery
+-	recent, err := collectFailureRows(ctx, tx, sessionDeliverySelect+` WHERE state='dead' AND updated_at>=? AND updated_at<=? AND last_error='delivery_ack_unsupported'
++	rows, err := collectFailureRows(ctx, tx, `UPDATE session_delivery SET state='dead',lease_until=NULL,updated_at=?,
++ last_error=CASE WHEN state='capability_pending' AND provenance='capability_pending_ack_v1' THEN 'delivery_capability_unconfirmed_expired' ELSE 'delivery_expired' END
++ WHERE id IN (SELECT id FROM session_delivery WHERE COALESCE(ack_protocol,0)<>2 AND state NOT IN ('processed','dead','cancelled','legacy_received') AND (attempts>=12 OR created_at<=?) ORDER BY created_at,id LIMIT 1000)
++ RETURNING `+sessionDeliveryColumns, stamp, cutoff)
++	if err != nil {
++		return nil, err
++	}
++	for _, d := range rows {
++		if _, err := enqueueDeliveryFailureNoticeTx(ctx, tx, d, d.LastError, now); err != nil {
++			return nil, err
++		}
++	}
++	recent, err := collectFailureRows(ctx, tx, sessionDeliverySelect+` WHERE state='dead' AND updated_at>=? AND updated_at<=? AND last_error IN ('delivery_ack_unsupported','delivery_capability_unconfirmed_expired','delivery_expired')
+  AND (source_type='session_inbound' OR source_type LIKE 'session_inbound/subagent/%') AND EXISTS (SELECT 1 FROM session_endpoint ep WHERE ep.delivery_ack_v1=1 AND ep.session_name<>'workpulse' AND (ep.session_name || '#' || ep.key_id)=json_extract(CASE WHEN json_valid(envelope_json) THEN envelope_json ELSE '{}' END,'$.from'))
+  AND NOT EXISTS (SELECT 1 FROM session_delivery n WHERE n.source_type='failure_notice' AND n.source_message_id=session_delivery.id) ORDER BY updated_at,id LIMIT 1000`, cutoff, stamp)
+ 	// Dedup is the deterministic primary key in the INSERT, not an in-memory flag.

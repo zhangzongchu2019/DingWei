@@ -1,0 +1,16 @@
+{
+  "source": "cb36fa3d89ab70fa9f92674e371dcb1e6da17a72",
+  "cmd": [
+    "python3",
+    "tools/run-browser-regressions.py",
+    "--receipt",
+    "/data/ai-dev-data/local-run-artifacts/coder56solzzc/p2bc-r2-followup-20261204/browser-full-new-source.receipt"
+  ],
+  "start": "2026-12-04T08:19:36.097722+00:00",
+  "status": "",
+  "free_bytes": {
+    "/tmp": 293140537344,
+    "/data/ai-dev-data": 232230273024
+  },
+  "TMPDIR": "/data/ai-dev-data/c56bc3/tmp"
+}

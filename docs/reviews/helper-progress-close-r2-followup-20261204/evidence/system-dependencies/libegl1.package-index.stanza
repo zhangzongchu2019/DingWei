@@ -1,0 +1,24 @@
+Package: libegl1
+Architecture: amd64
+Version: 1.7.0-1build1
+Multi-Arch: same
+Priority: extra
+Section: libs
+Source: libglvnd
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 99
+Depends: libc6 (>= 2.38), libglvnd0 (= 1.7.0-1build1), libegl-mesa0
+Filename: pool/main/libg/libglvnd/libegl1_1.7.0-1build1_amd64.deb
+Size: 28670
+MD5sum: fdd5744f9f5e3ca95a87991fbd8e69e5
+SHA1: f6e12517a00251d2e4468fefcd9a743ff6ce9bec
+SHA256: e549f7776216f7bd3b1c216729fb40a97a562e2eb7c563cde632b4931f9a4e57
+SHA512: 478b0bc4f9986048b5820fa258e66042269cd541e6f60773f1ad4486462663345cb9b02e199edc742c6dc1a8d37c7e2e53d07d79e1a5c511e3c88259afc5c99c
+Homepage: https://gitlab.freedesktop.org/glvnd/libglvnd
+Description: Vendor neutral GL dispatch library -- EGL support
+Task: ubuntu-desktop-minimal, ubuntu-desktop, ubuntu-wsl, ubuntu-desktop-raspi, kubuntu-desktop, xubuntu-minimal, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop-core, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+Description-md5: 1c6433db289e1066e3e6d8226697cf51
+

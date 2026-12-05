@@ -1,0 +1,13 @@
+diff --git a/view-service/renderer-canary-sse.html b/view-service/renderer-canary-sse.html
+index 6676577bf..c6b8b47e6 100644
+--- a/view-service/renderer-canary-sse.html
++++ b/view-service/renderer-canary-sse.html
+@@ -1939,7 +1939,7 @@
+             sample.sample_instance!==old.instance||sample.sample_seq<old.seq||
+             (sample.sample_seq===old.seq&&projection<=old.projection))))) return false;
+         // Keep the original bound even if a transient unknown cleared record.
+-        const deadline=sameSample?Math.min(old.deadline,start+sample.remaining_fresh_ms):start+sample.remaining_fresh_ms;
++        const deadline=start+sample.remaining_fresh_ms;
+         this.last={agent,connection:sample.connection_seq,generation:sample.connection_generation,instance:sample.sample_instance,seq:sample.sample_seq,projection,deadline};
+         this.record={count:sample.disk_not_admitted_count,unknown:sample.dispatch_unknown_count,
+           age:sample.oldest_wait_ms,received:now,deadline,clockUncertain:sample.clock_uncertain===true};

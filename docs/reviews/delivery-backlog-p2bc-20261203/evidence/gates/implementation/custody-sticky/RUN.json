@@ -1,0 +1,41 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestDeliveryCustody",
+    "-count=1",
+    "-timeout=5m",
+    "-json"
+  ],
+  "phase": "implementation",
+  "label": "custody-sticky",
+  "uid": 1001,
+  "start": "2026-12-03T13:22:29.227035+00:00",
+  "source": "5363d9e3262a24f13dfb58473fd7fc4d1e09fa59",
+  "dirty": true,
+  "input_diff_sha256": "6ef7872561a2d67f97d2e73fadc76901d7d03bb32f2c4374d6488d40baee9be6",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2A isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.24dw7vk7",
+  "untracked_hashes": {
+    "internal/m8/delivery_custody.go": "bc78de0c114882307192a3b4aab4817928141c79a3e81b929eeade52e10a8797",
+    "internal/m8/delivery_custody_test.go": "82567d62df0162eeb93a20de39efef37f31c10252b594bd65ed0fe42a489a105",
+    "internal/store/delivery_custody.go": "8e7bc654adec3ab58ef22c709a1ea2a3aae9a5a8043895bf95dc222480572307",
+    "internal/store/delivery_custody_test.go": "d1fbfb0a9776143c7d2c48dd4b500da254252846e87a2d05be7fba69a1a8d455"
+  },
+  "loadavg_start": [
+    3.42041015625,
+    2.5439453125,
+    4.962890625
+  ],
+  "status_before": " M internal/m8/delivery_ack_v2_test.go\n M internal/m8/delivery_failed_cap_test.go\n M internal/m8/failure_notice_offline_test.go\n M internal/m8/feishu_sticky.go\n M internal/m8/fresh_target_delivery.go\n M internal/m8/fresh_target_delivery_test.go\n M internal/m8/hub.go\n M internal/m8/hub_test.go\n M internal/m8/sub_agent.go\n M internal/store/delivery_persistence_test.go\n M internal/store/failure_notice_test.go\n M internal/store/session_delivery_ack_test.go\n M internal/store/session_delivery_failed_cap_test.go\n M internal/store/sqlite.go\n M internal/store/sqlite_test.go\n M internal/store/sub_agent_test.go\n M openspec/changes/delivery-backlog-p2bc/context.md\n M openspec/changes/delivery-backlog-p2bc/design.md\n M openspec/changes/delivery-backlog-p2bc/specs/delivery-persistence/spec.md\n?? internal/m8/delivery_custody.go\n?? internal/m8/delivery_custody_test.go\n?? internal/store/delivery_custody.go\n?? internal/store/delivery_custody_test.go\n",
+  "loadavg_end": [
+    3.90087890625,
+    2.72705078125,
+    4.958984375
+  ],
+  "status_after": " M internal/m8/delivery_ack_v2_test.go\n M internal/m8/delivery_failed_cap_test.go\n M internal/m8/failure_notice_offline_test.go\n M internal/m8/feishu_sticky.go\n M internal/m8/fresh_target_delivery.go\n M internal/m8/fresh_target_delivery_test.go\n M internal/m8/hub.go\n M internal/m8/hub_test.go\n M internal/m8/sub_agent.go\n M internal/store/delivery_persistence_test.go\n M internal/store/failure_notice_test.go\n M internal/store/session_delivery_ack_test.go\n M internal/store/session_delivery_failed_cap_test.go\n M internal/store/sqlite.go\n M internal/store/sqlite_test.go\n M internal/store/sub_agent_test.go\n M openspec/changes/delivery-backlog-p2bc/context.md\n M openspec/changes/delivery-backlog-p2bc/design.md\n M openspec/changes/delivery-backlog-p2bc/specs/delivery-persistence/spec.md\n?? internal/m8/delivery_custody.go\n?? internal/m8/delivery_custody_test.go\n?? internal/store/delivery_custody.go\n?? internal/store/delivery_custody_test.go\n",
+  "rc": 0,
+  "end": "2026-12-03T13:22:51.059804+00:00"
+}

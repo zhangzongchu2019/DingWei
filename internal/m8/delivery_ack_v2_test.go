@@ -137,7 +137,7 @@ func TestDeliveryACKV2NegotiatedWireOverridesUntrustedProtocolWithoutChangingTas
 	}
 }
 
-func TestDeliveryACKV2QueueFullRequiresNegotiationAndCreatesDurableNotice(t *testing.T) {
+func TestDeliveryACKV2QueueFullRequiresNegotiationAndRetainsOriginal(t *testing.T) {
 	f := newACKV2Fixture(t, true)
 	if err := f.hub.Repo.UpsertSessionEndpoint(f.ctx, model.SessionEndpoint{KeyID: f.client.keyID, SessionName: "source", Active: true}); err != nil {
 		t.Fatal(err)
@@ -155,12 +155,12 @@ func TestDeliveryACKV2QueueFullRequiresNegotiationAndCreatesDurableNotice(t *tes
 	if confirm == nil || metaString(confirm.Meta, "delivery_id") != "ack-wire" {
 		t.Fatalf("queue_full ACK not confirmed: %+v", confirm)
 	}
-	if got := f.record(); got.State != "dead" || got.LastError != "queue_full" {
-		t.Fatalf("queue_full did not terminalize original: %+v", got)
+	if got := f.record(); got.State != "queued" || got.LastError != "queue_full" {
+		t.Fatalf("queue_full did not retain original: %+v", got)
 	}
 	notice, err := f.hub.Repo.GetSessionDelivery(f.ctx, model.FailureNoticeDeliveryID("ack-wire"))
-	if err != nil || notice == nil || notice.SourceType != "failure_notice" {
-		t.Fatalf("missing durable sender notice: %+v %v", notice, err)
+	if err != nil || notice != nil {
+		t.Fatalf("pressure must not create sender failure notice: %+v %v", notice, err)
 	}
 	// Replaying the exact ACK confirms idempotently and cannot enqueue a second row.
 	f.sendEnv(f.conn, ack)
@@ -171,7 +171,7 @@ func TestDeliveryACKV2QueueFullRequiresNegotiationAndCreatesDurableNotice(t *tes
 		t.Fatal("duplicate queue_full ACK was not confirmed")
 	}
 	duplicate, err := f.hub.Repo.GetSessionDelivery(f.ctx, model.FailureNoticeDeliveryID("ack-wire"))
-	if err != nil || duplicate == nil || duplicate.ID != notice.ID {
+	if err != nil || duplicate != nil {
 		t.Fatalf("duplicate notice identity changed: %+v err=%v", duplicate, err)
 	}
 }
@@ -226,7 +226,7 @@ func TestDeliveryACKV2QueueFullIgnoredWithoutHelperCapability(t *testing.T) {
 	}
 }
 
-func TestLegacyACKQueueFullKeepsTerminalBehaviorWithoutNegotiatedNotice(t *testing.T) {
+func TestLegacyACKQueueFullRetainsOriginalWithoutNegotiatedNotice(t *testing.T) {
 	f := newACKV2FixtureWithCapabilities(t, false, false, "", false, nil)
 	if err := f.hub.Repo.UpsertSessionEndpoint(f.ctx, model.SessionEndpoint{KeyID: f.client.keyID, SessionName: "source", Active: true}); err != nil {
 		t.Fatal(err)
@@ -235,8 +235,8 @@ func TestLegacyACKQueueFullKeepsTerminalBehaviorWithoutNegotiatedNotice(t *testi
 		"type": "delivery_ack", "delivery_id": "ack-wire", "state": "failed", "reason": "queue_full", "retryable": false,
 	}}
 	f.sendEnv(f.conn, legacy)
-	waitFor(t, time.Second, "legacy queue_full terminal update", func() bool {
-		return f.record().State == "dead"
+	waitFor(t, time.Second, "legacy queue_full pressure update", func() bool {
+		return f.record().State == "queued"
 	})
 	got := f.record()
 	if got.LastError != "queue_full" {
@@ -414,4 +414,29 @@ func TestDeliveryACKV2ReceiptOnlyNoticeKeepsLegacySemanticsOnDriverConnection(t 
 	if d := f.record(); d.InjectedAt != nil || d.ProcessedAt != nil {
 		t.Fatalf("notification receipt invented model evidence: %+v", d)
 	}
+}
+
+func TestLegacyNonretryableFailureHoldsUnknownAndIgnoresLateBusy(t *testing.T) {
+	f := newACKV2Fixture(t, false)
+	failed := model.Envelope{ID: "legacy-uncertain", To: "workpulse#enrolled", Meta: map[string]any{"type": "delivery_ack", "delivery_id": "ack-wire", "state": "failed", "reason": "cli_unavailable", "retryable": false}}
+	f.sendEnv(f.conn, failed)
+	waitFor(t, time.Second, "DBP_LEGACY_UNKNOWN_NOT_RETRYABLE", func() bool {
+		d := f.record()
+		return d.State == "admission_unknown" && d.LastError == "legacy_admission_unknown"
+	})
+	for _, phase := range []string{"busy", "delivered", "failed"} {
+		late := failed
+		late.ID = "late-" + phase
+		late.Meta = map[string]any{"type": "delivery_ack", "delivery_id": "ack-wire", "state": phase, "reason": "queue_full", "retryable": true}
+		f.sendEnv(f.conn, late)
+	}
+	time.Sleep(150 * time.Millisecond) // A canceled websocket read closes the socket; retain it for the real late receipt below.
+	if d := f.record(); d.State != "admission_unknown" || d.AckProtocol == 2 || d.ProcessedAt != nil || d.InjectedAt != nil {
+		t.Fatalf("DBP_LEGACY_UNKNOWN_NOT_V2_EVIDENCE: %+v", d)
+	}
+	f.sendEnv(f.conn, model.Envelope{ID: "legacy-late-receipt", To: "workpulse#enrolled", Meta: map[string]any{"type": "delivery_ack", "delivery_id": "ack-wire", "state": "processed"}})
+	waitFor(t, time.Second, "late actual legacy receipt remains transport only", func() bool {
+		d := f.record()
+		return d.State == "legacy_received" && d.ProcessedAt == nil && d.InjectedAt == nil
+	})
 }

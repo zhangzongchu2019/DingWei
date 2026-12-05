@@ -1,0 +1,14 @@
+{
+  "start": "2026-12-04T11:27:37.523489+00:00",
+  "end": "2026-12-04T11:27:37.526768+00:00",
+  "first_evidence_tip": "b2962f2dc5bdcd5727afe27a82905f430acfbcbc",
+  "only_deleted": "/data/ai-dev-data/c56-p2bc-dependency-audit",
+  "allocated_before": "20217856\t/data/ai-dev-data/c56-p2bc-dependency-audit\n",
+  "local_authenticated_indexes_retained": "/data/ai-dev-data/local-run-artifacts/coder56solzzc/p2bc-system-dependency-audit-20261204/local-authenticated-indexes",
+  "cwd_occupied": [],
+  "cwd_permission_failures": [],
+  "all_absent": true,
+  "dpkg_status_same_during_publication_and_cleanup": true,
+  "df_before": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1017703514112 294166142976  78% /\noverlay        1373754650624 1017703514112 294166142976  78% /\n/dev/vda3       474918653952  222282506240 233214709760  49% /data/ai-dev-data\n",
+  "df_after": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1017703514112 294166142976  78% /\noverlay        1373754650624 1017703514112 294166142976  78% /\n/dev/vda3       474918653952  222262280192 233234935808  49% /data/ai-dev-data\n"
+}

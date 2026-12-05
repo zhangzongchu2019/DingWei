@@ -1,0 +1,21 @@
+diff --git a/internal/m8/delivery_withdraw.go b/internal/m8/delivery_withdraw.go
+index c581e4997..a4dafb2a8 100644
+--- a/internal/m8/delivery_withdraw.go
++++ b/internal/m8/delivery_withdraw.go
+@@ -255,11 +255,12 @@ func (h *Hub) handleSessionDeliveryWithdrawAck(ctx context.Context, c *sessionCl
+ 	if err != nil || delivery == nil || delivery.KeyID != c.keyID || delivery.SessionName != c.sessionName || delivery.State != "withdrawing" {
+ 		return true
+ 	}
+-	target, ok := h.newPlatformAgentAt(ctx, c.keyID, c.sessionName)
+-	if !ok || delivery.TargetAgentID == "" || delivery.TargetAgentID != target.ID {
+-		return true
++	targetID := delivery.TargetAgentID
++	if targetID == "" {
++		if target, ok := h.newPlatformAgentAt(ctx, c.keyID, c.sessionName); ok {
++			targetID = target.ID
++		}
+ 	}
+-	targetID := target.ID
+ 	settled := false
+ 	status := "unknown"
+ 	switch result {

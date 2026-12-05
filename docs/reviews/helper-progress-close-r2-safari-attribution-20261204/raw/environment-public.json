@@ -1,0 +1,10 @@
+{
+  "NODE_PATH": "/tmp/coder-view-idle-h2-tls/node_modules",
+  "PW_CHANNEL": null,
+  "PW_WEBKIT_EXECUTABLE": "/tmp/coder-view-idle-h2-tls/webkit266-tls-run.sh",
+  "PLAYWRIGHT_BROWSERS_PATH": "/home/dev/.cache/ms-playwright",
+  "webkit_wrapper_sha256": "010abea49788b0bcf15027f61a0c8d0d6566b6492ac9bd2333c593ed95fa1920",
+  "node_version": "v22.23.1",
+  "go_version": "go version go1.22.2 linux/amd64",
+  "note": "same allowlisted baseline environment as full runner and earlier exact PWA controls; only case scratch and target SOURCE/cwd differ; credentials excluded"
+}

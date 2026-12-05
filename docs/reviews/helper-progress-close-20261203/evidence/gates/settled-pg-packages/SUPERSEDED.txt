@@ -1,0 +1,1 @@
+Canonical full gate found new test class incorrectly below unittest.main; fix test placement, rebind all gates to next SOURCE. Go package run stopped before editing to avoid mixed input; not a business failure or PASS.

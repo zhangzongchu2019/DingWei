@@ -1,0 +1,43 @@
+[
+  {
+    "SOURCE": "a8b0f376dbe3eb348a614de17910726328bc8671",
+    "cmd": [
+      "bash",
+      "scripts/run-build-tests.sh"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T17:53:54.629881+00:00",
+    "end": "2026-12-04T18:05:30.432383+00:00",
+    "status_after": "",
+    "df_after": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1032113020928 279756636160  79% /\noverlay        1373754650624 1032113020928 279756636160  79% /\n/dev/vda3       474918653952  224343891968 231153324032  50% /data/ai-dev-data\n"
+  },
+  {
+    "SOURCE": "a8b0f376dbe3eb348a614de17910726328bc8671",
+    "cmd": [
+      "python3",
+      "tools/run-browser-regressions.py",
+      "--receipt",
+      "/data/ai-dev-data/local-run-artifacts/coder56solzzc/p2bc-r3-20261204/browser-full.receipt.json"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T18:05:30.536091+00:00",
+    "end": "2026-12-04T18:46:24.545745+00:00",
+    "status_after": "",
+    "df_after": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1032311271424 279558385664  79% /\noverlay        1373754650624 1032311271424 279558385664  79% /\n/dev/vda3       474918653952  224409210880 231088005120  50% /data/ai-dev-data\n"
+  },
+  {
+    "SOURCE": "a8b0f376dbe3eb348a614de17910726328bc8671",
+    "cmd": [
+      "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+      "validate",
+      "--all",
+      "--strict",
+      "--no-interactive"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T18:46:24.741741+00:00",
+    "end": "2026-12-04T18:46:25.356795+00:00",
+    "status_after": "",
+    "df_after": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1032311275520 279558381568  79% /\noverlay        1373754650624 1032311296000 279558361088  79% /\n/dev/vda3       474918653952  224409223168 231087992832  50% /data/ai-dev-data\n"
+  }
+]

@@ -1,0 +1,23 @@
+node:assert:150
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Missing expected exception: HPC_PROJECTION_EXPIRED_SAMPLE_MUST_FAIL_AT_FRESHNESS_PRECONDITION
+    at namedFailure (/data/ai-dev-data/c56-p2bc-r3-scratch/knives/remove-unexpired-precondition/inbox-lag-probe-assertions.test.js:5:10)
+    at Object.<anonymous> (/data/ai-dev-data/c56-p2bc-r3-scratch/knives/remove-unexpired-precondition/inbox-lag-probe-assertions.test.js:19:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: [Function (anonymous)],
+  operator: 'throws',
+  diff: 'simple'
+}
+
+Node.js v22.23.1

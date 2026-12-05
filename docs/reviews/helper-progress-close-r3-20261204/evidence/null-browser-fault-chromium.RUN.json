@@ -1,0 +1,13 @@
+{
+  "name": "null-browser-fault-chromium",
+  "SOURCE": "a8b0f376dbe3eb348a614de17910726328bc8671",
+  "cmd": [
+    "node",
+    "/data/ai-dev-data/c56-p2bc-r3-scratch/faults/null-browser-fault-chromium/inbox-lag-regression.js"
+  ],
+  "rc": 1,
+  "named_null_failure_without_typeerror": true,
+  "fault": "legal renderer unknown/null before snapshot, test copy only",
+  "start": "2026-12-04T17:53:55.881126+00:00",
+  "end": "2026-12-04T17:53:58.800122+00:00"
+}

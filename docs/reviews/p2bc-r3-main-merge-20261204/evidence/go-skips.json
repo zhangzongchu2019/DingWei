@@ -1,0 +1,146 @@
+[
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "test": "TestChangeEvidenceConsoleBrowser",
+    "action": "skip",
+    "output": "=== RUN   TestChangeEvidenceConsoleBrowser\n    console_change_evidence_test.go:186: set CHANGEFLOW_PLAYWRIGHT to installed Playwright for Chrome integration\n--- SKIP: TestChangeEvidenceConsoleBrowser (0.00s)\n"
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "test": "TestMuxProductHTTP1EightSeats",
+    "action": "skip",
+    "output": "=== RUN   TestMuxProductHTTP1EightSeats\n    console_mux_product_test.go:34: set MUX_PUPPETEER to installed puppeteer-core for actual Chrome product integration\n--- SKIP: TestMuxProductHTTP1EightSeats (0.00s)\n"
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "test": "TestConsolePlatformPayloadDump",
+    "action": "skip",
+    "output": "=== RUN   TestConsolePlatformPayloadDump\n    console_platform_agentgroups_test.go:134: 仅在浏览器闸取真载荷时运行(设 DW_CONSOLE_PLATFORM_PAYLOAD_OUT)\n--- SKIP: TestConsolePlatformPayloadDump (0.00s)\n"
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "test": "TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel",
+    "action": "skip",
+    "output": "=== RUN   TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel\n    console_task_board_page_test.go:122: K13 deferred: task case record model does not exist, so started state cannot be derived mechanically\n--- SKIP: TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel (0.00s)\n"
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "test": "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude",
+    "action": "skip",
+    "output": "=== RUN   TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude\n2026/12/04 19:15:10 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n2026/12/04 19:15:10 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n    delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n--- SKIP: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude (0.18s)\n"
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "test": "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex",
+    "action": "skip",
+    "output": "=== RUN   TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex\n2026/12/04 19:15:10 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n2026/12/04 19:15:10 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n    delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n--- SKIP: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex (0.18s)\n"
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "test": "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit",
+    "action": "skip",
+    "output": "=== RUN   TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit\n2026/12/04 19:15:10 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n2026/12/04 19:15:10 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n    delivery_ack_real_cli_e2e_linux_test.go:373: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n--- SKIP: TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit (0.18s)\n"
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "test": "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected",
+    "action": "skip",
+    "output": "=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected\n2026/12/04 19:15:10 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n2026/12/04 19:15:10 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n    delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected (0.17s)\n"
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "test": "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm",
+    "action": "skip",
+    "output": "=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm\n2026/12/04 19:15:11 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n2026/12/04 19:15:11 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n    delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm (0.18s)\n"
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "test": "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected",
+    "action": "skip",
+    "output": "=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected\n2026/12/04 19:15:11 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n2026/12/04 19:15:11 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n    delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected (0.18s)\n"
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "test": "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm",
+    "action": "skip",
+    "output": "=== RUN   TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm\n2026/12/04 19:15:11 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n2026/12/04 19:15:11 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n    delivery_ack_real_cli_e2e_linux_test.go:475: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n--- SKIP: TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm (0.18s)\n"
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "test": "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread",
+    "action": "skip",
+    "output": "=== RUN   TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread\n2026/12/04 19:15:11 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n2026/12/04 19:15:11 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n    delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread (0.18s)\n"
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "test": "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist",
+    "action": "skip",
+    "output": "=== RUN   TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist\n2026/12/04 19:15:11 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n2026/12/04 19:15:11 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n    delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist (0.19s)\n"
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "test": "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread",
+    "action": "skip",
+    "output": "=== RUN   TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread\n2026/12/04 19:15:12 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n2026/12/04 19:15:12 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n    delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread (0.18s)\n"
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "test": "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist",
+    "action": "skip",
+    "output": "=== RUN   TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist\n2026/12/04 19:15:12 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n2026/12/04 19:15:12 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n    delivery_ack_real_cli_e2e_linux_test.go:527: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n--- SKIP: TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist (0.19s)\n"
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "test": "TestDeliveryACKActualCLICancelAtomicBoundary/claude",
+    "action": "skip",
+    "output": "=== RUN   TestDeliveryACKActualCLICancelAtomicBoundary/claude\n2026/12/04 19:15:12 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n2026/12/04 19:15:12 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n    delivery_ack_real_cli_e2e_linux_test.go:592: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n--- SKIP: TestDeliveryACKActualCLICancelAtomicBoundary/claude (0.18s)\n"
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "test": "TestDeliveryACKActualCLICancelAtomicBoundary/codex",
+    "action": "skip",
+    "output": "=== RUN   TestDeliveryACKActualCLICancelAtomicBoundary/codex\n2026/12/04 19:15:12 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n2026/12/04 19:15:12 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n    delivery_ack_real_cli_e2e_linux_test.go:592: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n--- SKIP: TestDeliveryACKActualCLICancelAtomicBoundary/codex (0.17s)\n"
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "test": "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude",
+    "action": "skip",
+    "output": "=== RUN   TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude\n2026/12/04 19:15:12 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n2026/12/04 19:15:12 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n    delivery_ack_real_cli_e2e_linux_test.go:675: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n--- SKIP: TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude (0.28s)\n"
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "test": "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex",
+    "action": "skip",
+    "output": "=== RUN   TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex\n2026/12/04 19:15:13 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n2026/12/04 19:15:13 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n    delivery_ack_real_cli_e2e_linux_test.go:675: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n--- SKIP: TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex (0.28s)\n"
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "test": "TestDeliveryACKActualCLILateWireTerminal",
+    "action": "skip",
+    "output": "=== RUN   TestDeliveryACKActualCLILateWireTerminal\n2026/12/04 19:15:13 amr startup mode=route_all structured_failure_min_version=0.1.3.0\n2026/12/04 19:15:13 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s\n    delivery_ack_real_cli_e2e_linux_test.go:733: INCONCLUSIVE: set DW_ACK_V2_E2E_PYTHON for actual CLI/Hub acceptance\n--- SKIP: TestDeliveryACKActualCLILateWireTerminal (0.18s)\n"
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "test": "TestFailureNoticeDriverTurnEndToEnd",
+    "action": "skip",
+    "output": "=== RUN   TestFailureNoticeDriverTurnEndToEnd\n    failure_notice_driver_e2e_test.go:24: set DW_FAILURE_NOTICE_PYTHON to locked helper runtime\n--- SKIP: TestFailureNoticeDriverTurnEndToEnd (0.00s)\n"
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "test": "TestHelper0232MixedVersionEndToEnd",
+    "action": "skip",
+    "output": "=== RUN   TestHelper0232MixedVersionEndToEnd\n    helper_update_e2e_test.go:55: explicit immutable release pins required\n--- SKIP: TestHelper0232MixedVersionEndToEnd (0.00s)\n"
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "test": "TestEnvelopeReadTimeoutEnvironmentChild",
+    "action": "skip",
+    "output": "=== RUN   TestEnvelopeReadTimeoutEnvironmentChild\n    hub_timeout_contract_test.go:50: subprocess probe only\n--- SKIP: TestEnvelopeReadTimeoutEnvironmentChild (0.00s)\n"
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "test": "TestSessionHistoryTwentyAgentPublishP99",
+    "action": "skip",
+    "output": "=== RUN   TestSessionHistoryTwentyAgentPublishP99\n    session_history_test.go:520: set DW_SESSION_HISTORY_PERF=1 for isolated 20-agent latency gate\n--- SKIP: TestSessionHistoryTwentyAgentPublishP99 (0.00s)\n"
+  }
+]

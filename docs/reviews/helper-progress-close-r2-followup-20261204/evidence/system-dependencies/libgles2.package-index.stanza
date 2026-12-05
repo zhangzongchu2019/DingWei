@@ -1,0 +1,24 @@
+Package: libgles2
+Architecture: amd64
+Version: 1.7.0-1build1
+Multi-Arch: same
+Priority: extra
+Section: libs
+Source: libglvnd
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 105
+Depends: libc6 (>= 2.34), libglvnd0 (= 1.7.0-1build1)
+Filename: pool/main/libg/libglvnd/libgles2_1.7.0-1build1_amd64.deb
+Size: 17122
+MD5sum: 10138631619c259e72e405bc502d354f
+SHA1: 1d9203e79ad927af0236d43f2c4e51200ae276e1
+SHA256: 9dec2d79a2eebb80522f7cce77995f7a8ded22f0e3916f13353d066c62f97fac
+SHA512: fc8686d635199853f388f7af191b7e57c35314011e4d436edc203af940e6cf23c4b7acc8b731988ec35aeda06b899b1206940fa5634d4b63eb8aa97ca9933eb1
+Homepage: https://gitlab.freedesktop.org/glvnd/libglvnd
+Description: Vendor neutral GL dispatch library -- GLESv2 support
+Task: ubuntu-desktop-minimal, ubuntu-desktop, ubuntu-desktop-raspi, kubuntu-desktop, xubuntu-minimal, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop-core, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+Description-md5: 0725f3178300d18b01b52f872108cba5
+

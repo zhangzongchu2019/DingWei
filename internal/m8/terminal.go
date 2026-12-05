@@ -354,6 +354,9 @@ func (h *Hub) HandleSessionHistory(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "history unavailable", http.StatusServiceUnavailable)
 		return
 	}
+	// Reuse only the already authorized page; no background history scan or
+	// additional database query on status/lease paths. Match stable agent ID.
+	h.observeInboxHistory(owner, agent, session, page.Events)
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.Header().Set("Cache-Control", "no-store")
 	_ = json.NewEncoder(w).Encode(page)
@@ -646,6 +649,7 @@ func (h *Hub) finishCanonicalSessionEvent(c *sessionClient, sanitized string) {
 		}
 		return
 	}
+	h.observeInboxCompletion(c, event)
 	h.convergeAdmissionUnknownAfterEvent(c.keyID, c.sessionName, event)
 	if h.amr != nil {
 		h.amr.ingestParsedWithFR1Source(c.keyID, c.sessionName, c.metricsAgentID, c.fr1CredentialHash, event)
@@ -2644,3 +2648,23 @@ const terminalPageHTML = `<!doctype html>
   </script>
 </body>
 </html>`
+
+// Called only after the existing owner-scoped history read succeeded. Stable
+// identity matching prevents a prior seat's page from affecting a new seat.
+func (h *Hub) observeInboxHistory(owner, agent, session string, events []store.SessionHistoryEvent) {
+	h.mu.Lock()
+	c := h.sessionClients[owner][session]
+	if c != nil && c.metricsAgentID != agent {
+		c = nil
+	}
+	h.mu.Unlock()
+	if c == nil {
+		return
+	}
+	for _, entry := range events {
+		var ev amrSessionEvent
+		if json.Unmarshal(entry.Event, &ev) == nil {
+			h.observeInboxCompletion(c, ev)
+		}
+	}
+}

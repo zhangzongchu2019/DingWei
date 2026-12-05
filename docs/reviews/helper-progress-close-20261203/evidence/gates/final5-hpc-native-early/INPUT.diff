@@ -1,0 +1,13 @@
+diff --git a/tools/sessionhelper/sessionhelper/driver_adapter.py b/tools/sessionhelper/sessionhelper/driver_adapter.py
+index 971b607bd..8fee04374 100644
+--- a/tools/sessionhelper/sessionhelper/driver_adapter.py
++++ b/tools/sessionhelper/sessionhelper/driver_adapter.py
+@@ -902,7 +902,7 @@ class DriverAdapter:
+                     and (not command.turn_id or persisted['turn_id'] == command.turn_id)):
+                 if not admitted:
+                     self._admit_known_turn(command, persisted['turn_id'])
+-                observe(getattr(self, 'delivery_progress', None), command.delivery_id, 'terminal')
++                pass
+                 self._turn_progress.pop((command.delivery_id, command.turn_id), None)
+                 self._finish_settled_command(command, persisted['turn_outcome'])
+                 return

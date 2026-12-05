@@ -1,0 +1,26 @@
+Package: libproxy1v5
+Architecture: amd64
+Version: 0.5.4-4build1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: libproxy
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 104
+Depends: libc6 (>= 2.4), libcurl3t64-gnutls (>= 7.16.2), libduktape207 (>= 2.0.3), libglib2.0-0t64 (>= 2.79.0)
+Conflicts: libproxy1
+Replaces: libproxy1
+Filename: pool/main/libp/libproxy/libproxy1v5_0.5.4-4build1_amd64.deb
+Size: 26508
+MD5sum: 00762822e23ad9850192b2884627a3aa
+SHA1: c5cc32c199424b9e26dc4d38c6dee88723f4d0bc
+SHA256: 4fa847fdf40dfaf198d94b1534bbc616410647dd917bca95bd28aba79d3796ba
+SHA512: 42178fb364baca181ea068ba0cf9bdc3f0264af7dd6092fe2b9c4f5b861d7224987c5bf1ea9e58cff930970cd264ef4dfc61dccc645d92c4c2f2e22739d459d1
+Homepage: https://libproxy.github.io/libproxy/
+Description: automatic proxy configuration management library (shared)
+Task: ubuntu-desktop-minimal, ubuntu-desktop, print-server, ubuntu-desktop-raspi, kubuntu-desktop, xubuntu-minimal, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop-core, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+Description-md5: e83bd4fc73080685251129a6bdac7f50
+

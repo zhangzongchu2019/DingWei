@@ -1,0 +1,5 @@
+# 收件观察收口基线
+
+main1d5941bc：driver_adapter._settle_command在原生processed及receipt unknown两分支提前返回，前者漏terminal观察、后者漏unknown观察；app司机异常只写inbox admission_unknown。inbox_progress按progress单表计dispatching，P2a inbox.backlog_counts还把admission_unknown计入local_pending。既有Hub控制流按认证连接缓存最多256个ID，不向公共aggregate泄露ID。完成事件已有认证入站和授权历史分页，不新增历史扫描或状态查单I/O。
+
+本增量来自组长S-HELPER-PROGRESS-CLOSE（000d05f9及1b2e7756），并入P2bc。现有r52未知不重放和helper-delivery-evidence原生证据推进ACK原则一字不放宽。观测v2仅在新增能力头协商；保留既有v1头及回退，不改delivery ACK协议、代际、迁移、版本位或部署。

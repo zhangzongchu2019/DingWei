@@ -1,0 +1,28 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-run",
+    "^TestDeliveryCustodyPageAndACKCompareAndSwap$",
+    "-count=1",
+    "-timeout=5m",
+    "-json"
+  ],
+  "phase": "verified-mutations",
+  "label": "custody-receipt",
+  "uid": 1001,
+  "start": "2026-12-03T14:00:20.646524+00:00",
+  "source": "7854288c06e15920a63e7ba3c61404f453324d19",
+  "dirty": true,
+  "input_diff_sha256": "676b74899bda034f68f4ea242e6d1feffa5186e782ffbc3fbfa0688d68b0a00c",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2BC isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.zm_re5et",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    7.95849609375,
+    5.3271484375,
+    4.671875
+  ],
+  "status_before": " M internal/store/delivery_custody.go\n"
+}

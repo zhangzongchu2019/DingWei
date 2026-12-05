@@ -1,0 +1,28 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestLegacyNonretryableFailureHoldsUnknownAndIgnoresLateBusy$",
+    "-count=1",
+    "-timeout=5m",
+    "-json"
+  ],
+  "phase": "verified-mutations",
+  "label": "legacy-no-replay",
+  "uid": 1001,
+  "start": "2026-12-03T14:01:51.234327+00:00",
+  "source": "7854288c06e15920a63e7ba3c61404f453324d19",
+  "dirty": true,
+  "input_diff_sha256": "8a44f31852bac5ccd38d721959655a421e75a592cc624d0c59c48f53db7d2d32",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2BC isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl._9mflnt5",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    11.033203125,
+    6.96728515625,
+    5.3134765625
+  ],
+  "status_before": " M internal/m8/hub.go\n"
+}

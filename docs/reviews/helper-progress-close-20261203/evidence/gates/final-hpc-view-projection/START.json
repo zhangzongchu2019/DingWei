@@ -1,0 +1,17 @@
+{
+  "command": [
+    "node",
+    "view-service/inbox-lag-regression.js"
+  ],
+  "root": "/tmp/wt-coder56-helper-progress-cuts-20261203",
+  "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7",
+  "start": "2026-12-03T19:56:05.055176+00:00",
+  "uid": 1001,
+  "environment": "allowlist; officialGo1.22.2 lockedPython3.12.3; no inheritedSH/DINGWEI or production credentials; explicitfreshHOME/WP/shortTMPDIR",
+  "status_before": " M view-service/renderer-canary-sse.html\n",
+  "load_start": [
+    6.24755859375,
+    6.259765625,
+    4.86572265625
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "tip": "8afe20e29bc84d5b4909410e9b1005900a770a9a",
+  "report": "docs/reviews/lite-helper-l03-20261204/REPORT.md",
+  "blob": "a01dc4d410b1f672cbb9029608065c29de18ca9a",
+  "sha256": "1eb1356503390363d8acb39eea7605037bef51e45b4d6d42a2b34647e9d12228",
+  "main_already_tested_in_source": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "previous_gate_summary": "canonical0; PG original1/m8 full rerun0; race aggregate1 with original observations unresolved; browser2 slots0; strict0; no new green claim"
+}

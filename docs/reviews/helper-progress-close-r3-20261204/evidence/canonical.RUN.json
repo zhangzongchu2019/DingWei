@@ -1,0 +1,12 @@
+{
+  "SOURCE": "a8b0f376dbe3eb348a614de17910726328bc8671",
+  "cmd": [
+    "bash",
+    "scripts/run-build-tests.sh"
+  ],
+  "rc": 0,
+  "start": "2026-12-04T17:53:54.629881+00:00",
+  "end": "2026-12-04T18:05:30.432383+00:00",
+  "status_after": "",
+  "df_after": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1032113020928 279756636160  79% /\noverlay        1373754650624 1032113020928 279756636160  79% /\n/dev/vda3       474918653952  224343891968 231153324032  50% /data/ai-dev-data\n"
+}

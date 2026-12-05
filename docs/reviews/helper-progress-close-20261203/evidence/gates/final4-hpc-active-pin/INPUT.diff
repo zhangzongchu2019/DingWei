@@ -1,0 +1,13 @@
+diff --git a/internal/m8/inbox_lag.go b/internal/m8/inbox_lag.go
+index 207682d1e..68980d421 100644
+--- a/internal/m8/inbox_lag.go
++++ b/internal/m8/inbox_lag.go
+@@ -336,7 +336,7 @@ func (h *Hub) observeInboxCompletion(c *sessionClient, ev amrSessionEvent) {
+ 			if c.inboxLag != nil {
+ 				stage = c.inboxLag.sample.Deliveries[c.inboxCompletedOrder[evict]]
+ 			}
+-			if stage != "unknown" && stage != "disk_received" && stage != "adapter_queued" && stage != "dispatching" {
++			if true || (stage != "unknown" && stage != "disk_received" && stage != "adapter_queued" && stage != "dispatching") {
+ 				break
+ 			}
+ 			evict++

@@ -1,0 +1,8 @@
+{
+  "historical_commit": "5719f3bc0acb92f7fe9d3a17fcb6108f7ae7a889",
+  "historical_sha256": "2869c80e228becc9ac800a8abd218b5623604cffaa1a60ce082a76050ec66b19",
+  "exact_original_archive": "docs/reviews/delivery-backlog-p2bc-20261203/REPORT-5719f3bc-CHECKSUM-ORIGINAL.md",
+  "current_report_commit": "68280b6fa75e18a1aeeca6eec0def9d41087c27c",
+  "current_report_sha256": "6f2f1516938d2655c75e8d767866da5f9da2039cc62e6723b763292df24dc154",
+  "cause": "REPORT.md replaced by scope pointer at68280b6f, initial5719 digest not updated; exact original preserved from immutable Git"
+}

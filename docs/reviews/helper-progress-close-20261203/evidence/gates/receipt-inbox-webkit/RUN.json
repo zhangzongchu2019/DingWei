@@ -1,0 +1,27 @@
+{
+  "command": [
+    "node",
+    "view-service/inbox-lag-regression.js",
+    "--webkit"
+  ],
+  "root": "/tmp/wt-coder56-delivery-backlog-p2bc-20261203",
+  "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+  "start": "2026-12-03T20:39:11.385992+00:00",
+  "uid": 1001,
+  "environment": "allowlist; officialGo1.22.2 lockedPython3.12.3; no inheritedSH/DINGWEI or production credentials; explicitfreshHOME/WP/shortTMPDIR",
+  "status_before": "",
+  "load_start": [
+    4.8125,
+    5.2470703125,
+    5.5693359375
+  ],
+  "source_after": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+  "rc": 0,
+  "end": "2026-12-03T20:39:21.430373+00:00",
+  "load_end": [
+    5.18408203125,
+    5.3193359375,
+    5.58984375
+  ],
+  "status_after": ""
+}

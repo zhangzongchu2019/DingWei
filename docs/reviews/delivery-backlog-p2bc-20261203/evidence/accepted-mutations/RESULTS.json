@@ -1,0 +1,66 @@
+[
+  {
+    "label": "ttl",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryPersistenceTransportAgeDoesNotTerminate$",
+    "assertion": "DBP_TRANSPORT_TTL_MUST_NOT_TERMINATE",
+    "source": "a5ae9b461f1bf9a09bff48527011e649603ed8ea"
+  },
+  {
+    "label": "sweep",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestFailureNoticeGlobalSweepPreservesNonterminalStates$",
+    "assertion": "DBP_SWEEP",
+    "source": "a5ae9b461f1bf9a09bff48527011e649603ed8ea"
+  },
+  {
+    "label": "retry-cap",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryPersistenceRetryBudgetDoesNotTerminate$",
+    "assertion": "DBP_RETRY_BUDGET_MUST_NOT_TERMINATE",
+    "source": "a5ae9b461f1bf9a09bff48527011e649603ed8ea"
+  },
+  {
+    "label": "queue-full",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryPersistenceQueueFullKeepsOriginalGenerationAndDeadline$",
+    "assertion": "DBP_PRESSURE_NOT_TERMINAL",
+    "source": "a5ae9b461f1bf9a09bff48527011e649603ed8ea"
+  },
+  {
+    "label": "custody-receipt",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryCustodyPageAndACKCompareAndSwap$",
+    "assertion": "DBP_",
+    "source": "a5ae9b461f1bf9a09bff48527011e649603ed8ea"
+  },
+  {
+    "label": "custody-temp",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryCustodyOfflineTemporaryReadIsNotRevocation$",
+    "assertion": "DBP_TRANSIENT_LOOKUP_NOT_TERMINAL",
+    "source": "a5ae9b461f1bf9a09bff48527011e649603ed8ea"
+  },
+  {
+    "label": "custody-binding",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryCustodyNeverRetargetsImmutableName$",
+    "assertion": "DBP_CUSTODY_NO_NAME_RETARGET",
+    "source": "a5ae9b461f1bf9a09bff48527011e649603ed8ea"
+  },
+  {
+    "label": "sticky-temp",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryCustodyStickyStorageFailureDefersWithoutRelaxingAuthorization$",
+    "assertion": "DBP_STICKY_TEMPORARY_NOT_REVOKED",
+    "source": "a5ae9b461f1bf9a09bff48527011e649603ed8ea"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "source_commit": "174723f2e5a4da0dc9f272425cc46e514904e821",
+    "source_path": "docs/reviews/helper-progress-close-20261204/evidence/webkit-environment.json",
+    "sha256": "19e685e306a6ed33f12bdfa28c2b8cb818d7673970ef5f19493d388d9fb8be67"
+  },
+  {
+    "source_commit": "174723f2e5a4da0dc9f272425cc46e514904e821",
+    "source_path": "docs/reviews/helper-progress-close-20261204/evidence/console-pwa-webkit.startup.stderr",
+    "sha256": "e1f22b10be3c717d149a87eb425b1ebff683d7df982700319fde00b5ab0b8342"
+  },
+  {
+    "source_commit": "174723f2e5a4da0dc9f272425cc46e514904e821",
+    "source_path": "docs/reviews/helper-progress-close-20261204/evidence/console-pwa-real-webkit.startup.stderr",
+    "sha256": "9727a7003eb1b4d2d9bfebf40752dfc22777f73cb11be45cd2a2faa4271477bb"
+  }
+]

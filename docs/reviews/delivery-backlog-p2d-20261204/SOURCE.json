@@ -1,0 +1,23 @@
+{
+  "branch": "k31t2075/delivery-backlog-p2d-20261204",
+  "source": "ad42ac66d29dfe4e6cda1b218bbac47be2615026",
+  "baseline_product": "36ec8c3a6dd2fddcb7becc3a53b1b6491259f2db",
+  "baseline_evidence": "efc9bf9c8e8ecf3804b2882c6082af4832142dd5",
+  "main": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+  "product_paths": [
+    "internal/m8/delivery_status_projection.go",
+    "internal/m8/inbox_lag.go",
+    "internal/m8/inbox_lag_test.go",
+    "internal/store/session_delivery_status.go",
+    "internal/store/session_delivery_status_test.go",
+    "internal/store/store.go",
+    "tools/sessionhelper/sessionhelper/outbound_receipt.py",
+    "tools/sessionhelper/sessionhelper/outbound_recovery.py",
+    "tools/sessionhelper/sessionhelper/send_dingwei.py",
+    "tools/sessionhelper/tests/test_delivery_status.py"
+  ],
+  "sqlite_migration_added": false,
+  "pg_migration_added": false,
+  "p2d_b_withdraw_transition_implemented": false,
+  "external_dw_ext_implemented": false
+}

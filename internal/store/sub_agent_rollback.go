@@ -63,7 +63,7 @@ func (s *SQLite) PrepareSubAgentRollback(ctx context.Context, root string) (SubA
 		}
 		class := "unknown"
 		switch d.State {
-		case "processed", "dead", "cancelled", "legacy_received":
+		case "processed", "dead", "cancelled", "legacy_received", "withdrawn":
 			class = "terminal"
 			out.Terminal++
 		default:

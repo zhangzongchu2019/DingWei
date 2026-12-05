@@ -1,0 +1,9 @@
+{
+  "kind": "derived assessment of existing RUN metadata plus tool-observed outer assertion; not raw process output",
+  "raw_process_rc": 0,
+  "observed_outer_runner_rc": 1,
+  "reason": "post-run clean-tree assertion found transient canonical test artifact .esc.err; actual browser process rc0 is preserved separately",
+  "original_RUN_sha256": "e16e83c84e97892c6db7e3f5a1be443a0d3cd349edc7bbcf0434ea42e3b66547",
+  "status_after": "?? .esc.err\n",
+  "disposition": "not accepted as clean SOURCE receipt; rerun after canonical completes"
+}

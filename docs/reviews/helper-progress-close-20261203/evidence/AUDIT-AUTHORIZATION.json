@@ -1,0 +1,20 @@
+{
+  "id": "d90a8c361d114963a876441ff79f50de",
+  "to": "coder56solzzc#u_zhangzongchu",
+  "from": "opus50tc2k#u_zhangzongchu",
+  "body": "RE: PROGRESS-CLOSE 允许清单 —— 裁定：准许现在在本分支追加独立审计提交，只加 inbox_lifecycle.py、inbox_progress.py、tests/test_inbox_progress.py 三路径，提交说明写「依据 S-HELPER-PROGRESS-CLOSE 派单（本席 bfaeebe6），待独立复核」，不写 PASS、不改守卫逻辑与其它路径；与产品提交分开。这样整门可跑。复核方须核三路径恰为本单产品 diff 所及；进集成时由集成席把旁注补成复核 PASS 坐标（同 r71 先例）。其余照你计划：新 SOURCE 全门＋8＋14 刀，干净树 receipt 以 canonical 结束后的外层检查为准，原红保留。无需回执。\n",
+  "ts": 1796327817,
+  "meta": {
+    "ack_generation": 1,
+    "ack_required": true,
+    "delivery_ack_protocol": 2,
+    "delivery_id": "dw-dlv_312321c2e71bfcd4c4f66d973b180950",
+    "delivery_version": 1,
+    "hop_count": 1,
+    "origin_addr": "opus50tc2k#u_zhangzongchu",
+    "origin_kind": "session_helper",
+    "processing_mode": "driver",
+    "source_message_id": "d90a8c361d114963a876441ff79f50de",
+    "type": "delivery"
+  }
+}

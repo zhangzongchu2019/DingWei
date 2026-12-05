@@ -1,0 +1,114 @@
+[
+  {
+    "label": "ttl",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryPersistenceTransportAgeDoesNotTerminate$",
+    "assertion": "DBP_TRANSPORT_TTL_MUST_NOT_TERMINATE",
+    "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7"
+  },
+  {
+    "label": "sweep",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestFailureNoticeGlobalSweepPreservesNonterminalStates$",
+    "assertion": "DBP_SWEEP",
+    "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7"
+  },
+  {
+    "label": "retry-cap",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryPersistenceRetryBudgetDoesNotTerminate$",
+    "assertion": "DBP_RETRY_BUDGET_MUST_NOT_TERMINATE",
+    "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7"
+  },
+  {
+    "label": "queue-full",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryPersistenceQueueFullKeepsOriginalGenerationAndDeadline$",
+    "assertion": "DBP_PRESSURE_NOT_TERMINAL",
+    "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7"
+  },
+  {
+    "label": "custody-receipt",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryCustodyPageAndACKCompareAndSwap$",
+    "assertion": "DBP_",
+    "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7"
+  },
+  {
+    "label": "custody-temp",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryCustodyOfflineTemporaryReadIsNotRevocation$",
+    "assertion": "DBP_TRANSIENT_LOOKUP_NOT_TERMINAL",
+    "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7"
+  },
+  {
+    "label": "custody-binding",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryCustodyNeverRetargetsImmutableName$",
+    "assertion": "DBP_CUSTODY_NO_NAME_RETARGET",
+    "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7"
+  },
+  {
+    "label": "sticky-temp",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryCustodyStickyStorageFailureDefersWithoutRelaxingAuthorization$",
+    "assertion": "DBP_STICKY_TEMPORARY_NOT_REVOKED",
+    "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7"
+  },
+  {
+    "label": "owned-no-replay",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryPersistenceNeverReplaysV2OwnedOrUnknown$",
+    "assertion": "DBP_",
+    "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7"
+  },
+  {
+    "label": "old-dead",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryPersistenceOldDeadOnlyInventoryNoResurrection$",
+    "assertion": "DBP_",
+    "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7"
+  },
+  {
+    "label": "legacy-no-replay",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestLegacyNonretryableFailureHoldsUnknownAndIgnoresLateBusy$",
+    "assertion": "DBP_LEGACY_UNKNOWN_NOT_RETRYABLE",
+    "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7"
+  },
+  {
+    "label": "legacy-retry-hold",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryPersistenceLegacyNonretryableUnknownCannotReplay$",
+    "assertion": "DBP_LEGACY_UNKNOWN_NO_AUTOREPLAY",
+    "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7"
+  },
+  {
+    "label": "legacy-busy-hold",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryPersistenceLegacyNonretryableUnknownCannotReplay$",
+    "assertion": "DBP_LEGACY_UNKNOWN_NO_AUTOREPLAY",
+    "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7"
+  },
+  {
+    "label": "legacy-native-boundary",
+    "rc": 1,
+    "business_red": true,
+    "pattern": "^TestDeliveryPersistenceLegacyNonretryableUnknownCannotReplay$",
+    "assertion": "DBP_LEGACY_CANNOT_ERASE_NATIVE_RECEIPT",
+    "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7"
+  }
+]

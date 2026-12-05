@@ -1,0 +1,3 @@
+HPC_INITIAL {"engine":"chromium","errors":[],"text":"注入状态未知"}
+HPC_INITIAL {"engine":"chromium","errors":[],"text":"注入状态未知"}
+{"checks":28,"viewports":[1280,390],"result":"PASS","engine":"chromium","actual_renderer":true,"isolated_transport":true}

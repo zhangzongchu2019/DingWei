@@ -1,0 +1,31 @@
+{
+  "time": "2026-12-04T18:52:19.975647+00:00",
+  "after_verified_checkpoint": "855c8239f6fc737e486fcb03d8931bb8847b31f2",
+  "deleted": [
+    {
+      "path": "/data/ai-dev-data/c56-p2bc-r3-scratch",
+      "apparent_bytes": 700156464,
+      "type": "only this task owned non-Git scratch/cache/test copies"
+    },
+    {
+      "path": "/tmp/c56r3",
+      "apparent_bytes": 524288,
+      "type": "only this task owned non-Git scratch/cache/test copies"
+    }
+  ],
+  "scoped_W_S_T_before_bytes": 1955438900,
+  "scoped_W_after_bytes": 1254758148,
+  "process_cwd_or_args_occupants": [],
+  "all_removed": true,
+  "no_git_worktree_deleted": true,
+  "df_before": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1032310394880 279559262208  79% /\noverlay        1373754650624 1032310394880 279559262208  79% /\n/dev/vda3       474918653952  224410697728 231086518272  50% /data/ai-dev-data\n",
+  "df_after": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1032310157312 279559499776  79% /\noverlay        1373754650624 1032310157312 279559499776  79% /\n/dev/vda3       474918653952  223697649664 231799566336  50% /data/ai-dev-data\n",
+  "preserved": [
+    "inflight W",
+    "evidence",
+    "frozen worktrees",
+    "shared Go cache",
+    "venv/toolchain",
+    "other seats"
+  ]
+}

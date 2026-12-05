@@ -1,0 +1,86 @@
+[
+  {
+    "cmd": [
+      "findmnt",
+      "-T",
+      "/",
+      "-o",
+      "TARGET,SOURCE,FSTYPE,OPTIONS"
+    ],
+    "rc": 0,
+    "stdout": "mount-root.stdout",
+    "stderr": "mount-root.stderr"
+  },
+  {
+    "cmd": [
+      "findmnt",
+      "-T",
+      "/var/lib/dpkg",
+      "-o",
+      "TARGET,SOURCE,FSTYPE,OPTIONS"
+    ],
+    "rc": 0,
+    "stdout": "mount-var-lib-dpkg.stdout",
+    "stderr": "mount-var-lib-dpkg.stderr"
+  },
+  {
+    "cmd": [
+      "findmnt",
+      "-T",
+      "/etc/apt",
+      "-o",
+      "TARGET,SOURCE,FSTYPE,OPTIONS"
+    ],
+    "rc": 0,
+    "stdout": "mount-etc-apt.stdout",
+    "stderr": "mount-etc-apt.stderr"
+  },
+  {
+    "cmd": [
+      "findmnt",
+      "-T",
+      "/usr/lib/x86_64-linux-gnu",
+      "-o",
+      "TARGET,SOURCE,FSTYPE,OPTIONS"
+    ],
+    "rc": 0,
+    "stdout": "mount-usr-lib-x86_64-linux-gnu.stdout",
+    "stderr": "mount-usr-lib-x86_64-linux-gnu.stderr"
+  },
+  {
+    "cmd": [
+      "findmnt",
+      "-T",
+      "/data/ai-dev-data",
+      "-o",
+      "TARGET,SOURCE,FSTYPE,OPTIONS"
+    ],
+    "rc": 0,
+    "stdout": "mount-data-ai-dev-data.stdout",
+    "stderr": "mount-data-ai-dev-data.stderr"
+  },
+  {
+    "cmd": [
+      "systemd-detect-virt",
+      "--container"
+    ],
+    "rc": 0,
+    "stdout": "container.stdout",
+    "stderr": "container.stderr"
+  },
+  {
+    "cmd": [
+      "gpg",
+      "--homedir",
+      "/data/ai-dev-data/c56-p2bc-dependency-audit/gpg-home",
+      "--batch",
+      "--with-colons",
+      "--fingerprint",
+      "--show-keys",
+      "/usr/share/keyrings/ubuntu-archive-keyring.gpg"
+    ],
+    "rc": 0,
+    "stdout": "keyring-fingerprints.stdout",
+    "stderr": "keyring-fingerprints.stderr"
+  }
+]

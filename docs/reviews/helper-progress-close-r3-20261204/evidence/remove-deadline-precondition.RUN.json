@@ -1,0 +1,14 @@
+{
+  "name": "remove-deadline-precondition",
+  "SOURCE": "a8b0f376dbe3eb348a614de17910726328bc8671",
+  "cmd": [
+    "node",
+    "/data/ai-dev-data/c56-p2bc-r3-scratch/knives/remove-deadline-precondition/inbox-lag-probe-assertions.test.js"
+  ],
+  "rc": 1,
+  "removed_exact_line": "  assert(Number.isFinite(record.deadline), 'HPC_PROJECTION_DEADLINE_REQUIRED');\n",
+  "oracle": "HPC_PROJECTION_INVALID_DEADLINE_MUST_FAIL_AT_DEADLINE_PRECONDITION",
+  "business_red": true,
+  "start": "2026-12-04T17:53:55.832156+00:00",
+  "end": "2026-12-04T17:53:55.856287+00:00"
+}

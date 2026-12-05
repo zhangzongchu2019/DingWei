@@ -1,0 +1,26 @@
+Package: libenchant-2-2
+Architecture: amd64
+Version: 2.3.3-2build2
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: enchant-2
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 182
+Depends: hunspell-en-us | hunspell-dictionary | myspell-dictionary | aspell-dictionary | ispell-dictionary, libaspell15 (>= 0.60.8.1), libc6 (>= 2.33), libgcc-s1 (>= 3.3.1), libglib2.0-0t64 (>= 2.28.0), libhunspell-1.7-0, libstdc++6 (>= 5.2), zlib1g (>= 1:1.1.4)
+Recommends: enchant-2
+Suggests: libenchant-2-voikko
+Filename: pool/main/e/enchant-2/libenchant-2-2_2.3.3-2build2_amd64.deb
+Size: 51354
+MD5sum: e313473465922300051a79b8167998dc
+SHA1: 7ef8b02a9f06603e215cef40ddd1bb3493f639ae
+SHA256: 4faecb5cee57ff00649b3ea4d83c072d9da2670797b7d2854708ff60cef17426
+SHA512: 5eef82619c21e04342afe92812c72868a763b5e899ae939caa6c59af6a1d35af1cedd11e55f55d3f93cac44f0757e48f121127c048c15a554631b59d52b97fee
+Homepage: https://abiword.github.io/enchant/
+Description: Wrapper library for various spell checker engines (runtime libs)
+Task: ubuntu-desktop-minimal, ubuntu-desktop, ubuntu-desktop-raspi, kubuntu-live, xubuntu-minimal, xubuntu-desktop, ubuntustudio-video, ubuntustudio-graphics, ubuntustudio-publishing, ubuntukylin-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+Description-md5: 376c35f65a2fde728d882fde534aa99e
+

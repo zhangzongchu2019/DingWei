@@ -1,0 +1,57 @@
+{
+  "utc": "2026-12-04T06:12:28.555509+00:00",
+  "candidates": [
+    {
+      "path": "/tmp/wt-coder-r691-baseline-20261201",
+      "head": "03884457bd78c862f9bb0d32c87cee37f43338bf",
+      "status": "",
+      "ignored_count": 0,
+      "size_bytes": 1158365184,
+      "remote_checks": [
+        {
+          "remote_ref": "refs/heads/coder56solzzc/closeout-r70-r701-20261203",
+          "ls_remote": "1d5941bc690182d7c54250833e665229f9614cb5\trefs/heads/coder56solzzc/closeout-r70-r701-20261203",
+          "remote_dotdot_HEAD": ""
+        }
+      ],
+      "candidate": true,
+      "action": "未删除；清理前须再次核对无在办/冻结/保留要求及共享Git对象依赖"
+    },
+    {
+      "path": "/tmp/wt-coder-r691b-candidate-b4d3661f",
+      "head": "b4d3661fb60d49a7d54e5c5dfe9140b81152b090",
+      "status": "",
+      "ignored_count": 0,
+      "size_bytes": 1159471104,
+      "remote_checks": [
+        {
+          "remote_ref": "refs/heads/ops/prodops-feishu-contact-scope-20261203",
+          "ls_remote": "278ff911d91252b84f4d9ad655862cd8dd1c85b6\trefs/heads/ops/prodops-feishu-contact-scope-20261203",
+          "remote_dotdot_HEAD": ""
+        }
+      ],
+      "candidate": true,
+      "action": "未删除；清理前须再次核对无在办/冻结/保留要求及共享Git对象依赖"
+    },
+    {
+      "path": "/tmp/wt-coder-r63-closeout-20261123",
+      "head": "2c16b482f210a4a454032aff9353a113cf5510fc",
+      "status": "",
+      "ignored_count": 216,
+      "size_bytes": 962879488,
+      "remote_checks": [],
+      "candidate": false,
+      "action": "未删除；清理前须再次核对无在办/冻结/保留要求及共享Git对象依赖"
+    },
+    {
+      "path": "/tmp/wt-coder-r64c-version-knives-20261125",
+      "head": "6eba0c0bdc54f2be28690131a8e39108a72a8f62",
+      "status": "",
+      "ignored_count": 0,
+      "size_bytes": 1042931712,
+      "remote_checks": [],
+      "candidate": false,
+      "action": "未删除；清理前须再次核对无在办/冻结/保留要求及共享Git对象依赖"
+    }
+  ]
+}

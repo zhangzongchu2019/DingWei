@@ -1,0 +1,422 @@
+diff --git a/internal/m8/delivery_identity_regression_test.go b/internal/m8/delivery_identity_regression_test.go
+new file mode 100644
+index 000000000..ac75f5a6f
+--- /dev/null
++++ b/internal/m8/delivery_identity_regression_test.go
+@@ -0,0 +1,75 @@
++package m8
++
++import (
++	"context"
++	"encoding/json"
++	"strings"
++	"testing"
++
++	"github.com/zhangzongchu2019/dingwei/internal/model"
++)
++
++func TestReviewP2dRebuiltIdentityCannotReadNewState(t *testing.T) {
++	h, target, _ := diskEnv(t)
++	ctx := context.Background()
++	e := &agentEnv{t: t, ctx: ctx, hub: h, svc: h.Identity}
++	_, sourceID := e.enroll("lag-source", "Source")
++	_, leaderID := e.enroll("lag-leader", "Leader")
++	source := &sessionClient{keyID: target.keyID, sessionName: "source", metricsAgentID: sourceID, metricsGeneration: strings.Repeat("b", 32)}
++	h.sessionClients[source.keyID][source.sessionName] = source
++	group, err := h.Identity.CreateGroup(ctx, "zzc", leaderID, "lag")
++	if err != nil {
++		t.Fatal(err)
++	}
++	for _, id := range []string{sourceID, target.metricsAgentID} {
++		if err = h.Identity.JoinGroup(ctx, "zzc", group.Code, id); err != nil {
++			t.Fatal(err)
++		}
++	}
++	body, _ := json.Marshal(model.Envelope{From: sessionAddress(source.sessionName, source.keyID), Body: "review synthetic private body"})
++	for i, tc := range []struct{ name, from, to string }{
++		{"valid", sourceID, target.metricsAgentID},
++		{"previous-source-same-address", "retired-source-agent-id", target.metricsAgentID},
++		{"previous-target-same-address", sourceID, "retired-target-agent-id"},
++		{"partial-provenance", sourceID, ""},
++		{"legacy-no-provenance", "", ""},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			id := "dw-dlv_" + strings.Repeat(string(rune('a'+i)), 32)
++			if err := h.Repo.EnqueueSessionDelivery(ctx, model.SessionDelivery{ID: id, KeyID: target.keyID, SessionName: target.sessionName, Envelope: string(body), SourceMessageID: "review-source-" + tc.name, SourceType: "agent_route", SourceAgentID: tc.from, TargetAgentID: tc.to}); err != nil {
++				t.Fatal(err)
++			}
++			got := h.deliveryStatusForSender(ctx, source, id, true)
++			if tc.name == "valid" {
++				if got["ok"] != true {
++					t.Fatalf("P2D_VALID_ORIGINAL_SENDER_CONTROL %+v", got)
++				}
++				for _, field := range []string{"delivery_state", "queue_position", "terminal_reason", "withdrawn"} {
++					if _, present := got[field]; !present {
++						t.Fatalf("P2D_VALID_ORIGINAL_SENDER_FIELDS field=%s got=%+v", field, got)
++					}
++				}
++				return
++			}
++			if tc.name == "legacy-no-provenance" {
++				if got["ok"] != true {
++					t.Fatalf("P2D_LEGACY_OBSERVATION_COMPATIBILITY %+v", got)
++				}
++				for _, field := range []string{"delivery_state", "queue_position", "terminal_reason", "withdrawn"} {
++					if _, leaked := got[field]; leaked {
++						t.Fatalf("P2D_LEGACY_NEW_STATE_MUST_NOT_LEAK field=%s got=%+v", field, got)
++					}
++				}
++				return
++			}
++			if len(got) != 2 || got["ok"] != false || got["status"] != "denied" {
++				t.Fatalf("P2D_REBUILT_IDENTITY_MUST_MATCH_UNKNOWN case=%s got=%+v", tc.name, got)
++			}
++			for _, field := range []string{"delivery_state", "queue_position", "terminal_reason", "withdrawn"} {
++				if _, leaked := got[field]; leaked {
++					t.Fatalf("P2D_REBUILT_IDENTITY_NEW_STATE_MUST_NOT_LEAK case=%s field=%s got=%+v", tc.name, field, got)
++				}
++			}
++		})
++	}
++}
+diff --git a/internal/m8/delivery_withdraw.go b/internal/m8/delivery_withdraw.go
+index 15cb951e9..13848af89 100644
+--- a/internal/m8/delivery_withdraw.go
++++ b/internal/m8/delivery_withdraw.go
+@@ -94,14 +94,14 @@ func (h *Hub) handleDeliveryWithdrawControl(ctx context.Context, c *sessionClien
+ 		return true
+ 	}
+ 	target, ok := h.newPlatformAgentAt(bounded, delivery.KeyID, delivery.SessionName)
+-	if !ok {
++	source, sourceOK := h.newPlatformAgentAt(bounded, c.keyID, c.sessionName)
++	if !ok || !sourceOK || !deliveryOriginalIdentitiesMatch(delivery, source.ID, target.ID) {
++		// Observation compatibility for pre-provenance rows is not mutation
++		// authorization. Withdrawal always requires both immutable identities.
+ 		h.writeDeliveryWithdrawResult(bounded, c, id, nonce, "denied")
+ 		return true
+ 	}
+ 	targetID := delivery.TargetAgentID
+-	if targetID == "" {
+-		targetID = target.ID
+-	}
+ 	h.mu.Lock()
+ 	targetClient := h.sessionClients[delivery.KeyID][delivery.SessionName]
+ 	h.mu.Unlock()
+@@ -177,6 +177,10 @@ func (h *Hub) writeDeliveryWithdrawToHelper(ctx context.Context, c *sessionClien
+ 	if c == nil || delivery == nil || !sessionSupportsDeliveryWithdraw(c) {
+ 		return errDeliveryWithdrawUnavailable
+ 	}
++	target, ok := h.newPlatformAgentAt(ctx, c.keyID, c.sessionName)
++	if !ok || delivery.TargetAgentID == "" || delivery.TargetAgentID != target.ID || intent.TargetAgentID != target.ID {
++		return errDeliveryWithdrawUnavailable
++	}
+ 	h.mu.Lock()
+ 	current := h.sessionClients[c.keyID][c.sessionName] == c
+ 	h.mu.Unlock()
+@@ -240,12 +244,11 @@ func (h *Hub) handleSessionDeliveryWithdrawAck(ctx context.Context, c *sessionCl
+ 	if err != nil || delivery == nil || delivery.KeyID != c.keyID || delivery.SessionName != c.sessionName || delivery.State != "withdrawing" {
+ 		return true
+ 	}
+-	targetID := delivery.TargetAgentID
+-	if targetID == "" {
+-		if target, ok := h.newPlatformAgentAt(ctx, c.keyID, c.sessionName); ok {
+-			targetID = target.ID
+-		}
++	target, ok := h.newPlatformAgentAt(ctx, c.keyID, c.sessionName)
++	if !ok || delivery.TargetAgentID == "" || delivery.TargetAgentID != target.ID {
++		return true
+ 	}
++	targetID := target.ID
+ 	settled := false
+ 	status := "unknown"
+ 	switch result {
+@@ -273,7 +276,14 @@ func (h *Hub) handleSessionDeliveryWithdrawAck(ctx context.Context, c *sessionCl
+ 			h.mu.Lock()
+ 			sender := h.sessionClients[from.KeyID][from.SessionName]
+ 			h.mu.Unlock()
+-			h.writeDeliveryWithdrawResult(ctx, sender, id, nonce, status)
++			source, sourceOK := h.newPlatformAgentAt(ctx, from.KeyID, from.SessionName)
++			target, targetOK := h.newPlatformAgentAt(ctx, delivery.KeyID, delivery.SessionName)
++			if sourceOK && targetOK && deliveryOriginalIdentitiesMatch(delivery, source.ID, target.ID) {
++				allowed, aclErr := h.Identity.AgentsCanCommunicate(ctx, source, target)
++				if aclErr == nil && allowed {
++					h.writeDeliveryWithdrawResult(ctx, sender, id, nonce, status)
++				}
++			}
+ 		}
+ 	}
+ 	return true
+@@ -321,15 +331,19 @@ func (h *Hub) resumeSessionDeliveryWithdrawals(ctx context.Context, c *sessionCl
+ 			if !sessionSupportsDeliveryWithdraw(c) {
+ 				return
+ 			}
++			delivery, err := h.Repo.GetSessionDelivery(bounded, intent.DeliveryID)
++			if err != nil || delivery == nil || delivery.State != "withdrawing" {
++				continue
++			}
++			target, ok := h.newPlatformAgentAt(bounded, c.keyID, c.sessionName)
++			if !ok || delivery.TargetAgentID == "" || delivery.TargetAgentID != target.ID || intent.TargetAgentID != target.ID {
++				continue
++			}
+ 			bound, err := repo.BindSessionDeliveryWithdrawConnection(bounded, intent.DeliveryID, c.keyID, c.sessionName, intent.TargetAgentID, intent.Nonce, c.connSeq)
+ 			if err != nil || !bound {
+ 				continue
+ 			}
+ 			intent.ConnectionSeq = c.connSeq
+-			delivery, err := h.Repo.GetSessionDelivery(bounded, intent.DeliveryID)
+-			if err != nil || delivery == nil || delivery.State != "withdrawing" {
+-				continue
+-			}
+ 			if h.writeDeliveryWithdrawToHelper(bounded, c, delivery, intent) == nil {
+ 				retry = true
+ 			}
+diff --git a/internal/m8/delivery_withdraw_identity_regression_test.go b/internal/m8/delivery_withdraw_identity_regression_test.go
+new file mode 100644
+index 000000000..d8bea750f
+--- /dev/null
++++ b/internal/m8/delivery_withdraw_identity_regression_test.go
+@@ -0,0 +1,117 @@
++package m8
++
++import (
++	"context"
++	"encoding/json"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/zhangzongchu2019/dingwei/internal/model"
++)
++
++func TestReviewP2dWithdrawRequiresImmutableOriginalIdentities(t *testing.T) {
++	for _, name := range []string{"valid", "previous-source", "previous-target", "missing-provenance"} {
++		t.Run(name, func(t *testing.T) {
++			e := newWithdrawEnv(t)
++			id := "dw-dlv_" + strings.Repeat("a", 32)
++			from, to := e.sourceID, e.targetID
++			if name == "previous-source" {
++				from = "retired-source-agent"
++			}
++			if name == "previous-target" {
++				to = "retired-target-agent"
++			}
++			if name == "missing-provenance" {
++				from, to = "", ""
++			}
++			raw, _ := json.Marshal(model.Envelope{From: sessionAddress(e.source.sessionName, e.source.keyID), Body: "synthetic old identity body"})
++			if err := e.h.Repo.EnqueueSessionDelivery(e.ctx, model.SessionDelivery{ID: id, KeyID: e.target.keyID, SessionName: e.target.sessionName, Envelope: string(raw), SourceMessageID: "review-old-identity", SourceType: "agent_route", SourceAgentID: from, TargetAgentID: to}); err != nil {
++				t.Fatal(err)
++			}
++			e.h.handleDeliveryWithdrawControl(e.ctx, e.source, withdrawRequest(id, strings.Repeat("b", 32)))
++			resp := e.sourceWS.read(t)
++			d, err := e.h.Repo.GetSessionDelivery(e.ctx, id)
++			if err != nil {
++				t.Fatal(err)
++			}
++			if name == "valid" {
++				if d.State != "withdrawn" {
++					t.Fatalf("P2D_WITHDRAW_LEGITIMATE_CONTROL state=%s result=%+v", d.State, resp.Meta)
++				}
++				return
++			}
++			if d.State != "queued" {
++				t.Fatalf("P2D_WITHDRAW_ORIGINAL_IDENTITIES_MUST_MATCH case=%s state=%s result=%+v", name, d.State, resp.Meta)
++			}
++			result := resp.Meta["result"].(map[string]any)
++			if result["status"] != "denied" {
++				t.Fatalf("P2D_WITHDRAW_ORIGINAL_IDENTITIES_DENIAL case=%s result=%+v", name, resp.Meta)
++			}
++		})
++	}
++}
++func TestReviewP2dOtherSenderCannotWithdraw(t *testing.T) {
++	e := newWithdrawEnv(t)
++	id := "dw-dlv_" + strings.Repeat("e", 32)
++	e.enqueue(t, id, "queued")
++	e.h.handleDeliveryWithdrawControl(e.ctx, e.target, withdrawRequest(id, strings.Repeat("f", 32)))
++	resp := e.targetWS.read(t)
++	d, _ := e.h.Repo.GetSessionDelivery(e.ctx, id)
++	if d.State != "queued" || resp.Meta["result"].(map[string]any)["status"] != "denied" {
++		t.Fatalf("P2D_OTHER_SESSION_WITHDRAW_MUST_BE_DENIED state=%s result=%+v", d.State, resp.Meta)
++	}
++}
++
++func persistReviewWithdrawal(t *testing.T, e *withdrawEnv, id, sourceID, targetID, nonce string) {
++	t.Helper()
++	raw, _ := json.Marshal(model.Envelope{From: sessionAddress(e.source.sessionName, e.source.keyID), Body: "synthetic withdraw ack identity"})
++	if err := e.h.Repo.EnqueueSessionDelivery(e.ctx, model.SessionDelivery{ID: id, KeyID: e.target.keyID, SessionName: e.target.sessionName, Envelope: string(raw), SourceMessageID: "review-ack-identity", SourceType: "agent_route", SourceAgentID: sourceID, TargetAgentID: targetID, State: "sent"}); err != nil {
++		t.Fatal(err)
++	}
++	intent, result, err := e.h.Repo.(deliveryWithdrawalRepository).RequestSessionDeliveryWithdraw(e.ctx, id, e.target.keyID, e.target.sessionName, targetID, nonce, e.target.connSeq, e.h.now().UTC())
++	if err != nil || result != "withdrawing" || intent == nil {
++		t.Fatalf("P2D_ACK_IDENTITY_SETUP intent=%+v result=%s err=%v", intent, result, err)
++	}
++}
++
++func TestReviewP2dRebuiltTargetCannotSettleOrResumeWithdrawal(t *testing.T) {
++	e := newWithdrawEnv(t)
++	id := "dw-dlv_" + strings.Repeat("1", 32)
++	nonce := strings.Repeat("2", 32)
++	persistReviewWithdrawal(t, e, id, e.sourceID, "retired-target-agent", nonce)
++	e.h.handleSessionDeliveryWithdrawAck(e.ctx, e.target, model.Envelope{Meta: map[string]any{"type": "delivery_withdraw_ack_v1", "delivery_id": id, "nonce": nonce, "result": "withdrawn"}})
++	d, _ := e.h.Repo.GetSessionDelivery(e.ctx, id)
++	if d.State != "withdrawing" {
++		t.Fatalf("P2D_REBUILT_TARGET_ACK_SETTLED state=%s", d.State)
++	}
++	e.h.resumeSessionDeliveryWithdrawals(e.ctx, e.target)
++	ctx, cancel := context.WithTimeout(context.Background(), 150*time.Millisecond)
++	defer cancel()
++	_, raw, readErr := e.targetWS.client.Read(ctx)
++	if readErr == nil {
++		t.Fatalf("P2D_REBUILT_TARGET_RESUME_SENT frame=%s", raw)
++	}
++	intents, err := e.h.Repo.(deliveryWithdrawalRepository).ListSessionDeliveryWithdrawing(e.ctx, e.target.keyID, e.target.sessionName, "", 2)
++	if err != nil || len(intents) != 1 || intents[0].ConnectionSeq != e.target.connSeq {
++		t.Fatalf("P2D_REBUILT_TARGET_RESUME_ADVANCED_FENCE intents=%+v err=%v", intents, err)
++	}
++}
++
++func TestReviewP2dRebuiltSourceCannotReceiveWithdrawResult(t *testing.T) {
++	e := newWithdrawEnv(t)
++	id := "dw-dlv_" + strings.Repeat("3", 32)
++	nonce := strings.Repeat("4", 32)
++	persistReviewWithdrawal(t, e, id, "retired-source-agent", e.targetID, nonce)
++	e.h.handleSessionDeliveryWithdrawAck(e.ctx, e.target, model.Envelope{Meta: map[string]any{"type": "delivery_withdraw_ack_v1", "delivery_id": id, "nonce": nonce, "result": "withdrawn"}})
++	d, _ := e.h.Repo.GetSessionDelivery(e.ctx, id)
++	if d.State != "withdrawn" {
++		t.Fatalf("P2D_VALID_TARGET_ACK_CONTROL state=%s", d.State)
++	}
++	ctx, cancel := context.WithTimeout(context.Background(), 150*time.Millisecond)
++	defer cancel()
++	_, raw, readErr := e.sourceWS.client.Read(ctx)
++	if readErr == nil {
++		t.Fatalf("P2D_REBUILT_SOURCE_WITHDRAW_RESULT_LEAK frame=%s", raw)
++	}
++}
+diff --git a/internal/m8/inbox_lag.go b/internal/m8/inbox_lag.go
+index b18eccc90..2ee718d57 100644
+--- a/internal/m8/inbox_lag.go
++++ b/internal/m8/inbox_lag.go
+@@ -232,6 +232,11 @@ func (h *Hub) currentInboxLag(ctx context.Context, fullName, agentID string) map
+ 	return result
+ }
+ 
++func deliveryOriginalIdentitiesMatch(delivery *model.SessionDelivery, sourceID, targetID string) bool {
++	return delivery != nil && sourceID != "" && targetID != "" &&
++		delivery.SourceAgentID == sourceID && delivery.TargetAgentID == targetID
++}
++
+ // Durable provenance proves ownership; current membership is rechecked on every
+ // query (and on the immediate receipt path), including leader-only exclusions.
+ func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id string, withBacklog ...bool) map[string]any {
+@@ -263,6 +268,13 @@ func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id
+ 	if !ok {
+ 		return denied
+ 	}
++	// New authoritative fields require immutable original identities. Rows with
++	// any partial/mismatched provenance are indistinguishable from an unknown ID.
++	// Pre-provenance legacy rows keep only their historical observational fields.
++	legacyWithoutProvenance := delivery.SourceAgentID == "" && delivery.TargetAgentID == ""
++	if !legacyWithoutProvenance && !deliveryOriginalIdentitiesMatch(delivery, source.ID, target.ID) {
++		return denied
++	}
+ 	user, err := h.Identity.Store.GetUser(ctx, target.OwnerLC)
+ 	if err != nil || user.State != identity.UserActive {
+ 		return denied
+@@ -287,9 +299,21 @@ func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id
+ 	}
+ 	// S-C5-ARCHIVE（C5A-003）：归档件逐件状态返回 archived 阶段，优先于
+ 	// helper 自报 map（map 可能仍列旧 unknown；归档是 Hub 权威终态）。
+-	deliveryState := publicDeliveryState(delivery.State)
+-	if h.sessionDeliveryArchiveInfo(ctx, id) != nil {
++	archived := h.sessionDeliveryArchiveInfo(ctx, id) != nil
++	if archived {
+ 		phase = "archived"
++	}
++	// Legacy processed is intentionally not used as model admission evidence.
++	// Sender receipts expose aggregate health, not the target's private epochs.
++	delete(aggregate, "connection_generation")
++	delete(aggregate, "sample_instance")
++	result := map[string]any{"ok": true, "status": "ok", "delivery_id": id, "source_message_id": delivery.SourceMessageID, "phase": phase, "inbox_lag": aggregate}
++	if legacyWithoutProvenance {
++		return result
++	}
++	// No queue rank or durable state is read before immutable identity binding.
++	deliveryState := publicDeliveryState(delivery.State)
++	if archived {
+ 		deliveryState = "archived"
+ 	}
+ 	var queuePosition any
+@@ -301,11 +325,6 @@ func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id
+ 		"terminal_reason": publicDeliveryTerminalReason(deliveryState, delivery.LastError),
+ 		"withdrawn":       deliveryState == "withdrawn",
+ 	}
+-	// Legacy processed is intentionally not used as model admission evidence.
+-	// Sender receipts expose aggregate health, not the target's private epochs.
+-	delete(aggregate, "connection_generation")
+-	delete(aggregate, "sample_instance")
+-	result := map[string]any{"ok": true, "status": "ok", "delivery_id": id, "source_message_id": delivery.SourceMessageID, "phase": phase, "inbox_lag": aggregate}
+ 	for key, value := range publicState {
+ 		result[key] = value
+ 	}
+@@ -315,7 +334,7 @@ func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id
+ 	// Authorization above is the original status query's check. The optional
+ 	// aggregate itself reads only a ready scalar cache; queue_position above is
+ 	// the separate, bounded P2d status read.
+-	if !strings.Contains(delivery.SourceType, "/subagent/") && delivery.SourceAgentID == source.ID && delivery.TargetAgentID == target.ID {
++	if !strings.Contains(delivery.SourceType, "/subagent/") && deliveryOriginalIdentitiesMatch(delivery, source.ID, target.ID) {
+ 		if b, ok := h.readyReceiverBacklog(delivery.KeyID, delivery.SessionName, target.ID); ok {
+ 			result["receiver_backlog"] = b
+ 			result["receiver_backlog_level"] = backlogLevel(b)
+diff --git a/internal/m8/inbox_lag_test.go b/internal/m8/inbox_lag_test.go
+index ec0ae3f82..9c29210b2 100644
+--- a/internal/m8/inbox_lag_test.go
++++ b/internal/m8/inbox_lag_test.go
+@@ -155,7 +155,7 @@ func TestInboxLagSenderOwnDeliveryAndCurrentACL(t *testing.T) {
+ 	}
+ 	id := "dw-dlv_" + strings.Repeat("a", 32)
+ 	raw, _ := json.Marshal(model.Envelope{From: sessionAddress(source.sessionName, source.keyID), Body: "private body must not leak"})
+-	if err := h.Repo.EnqueueSessionDelivery(ctx, model.SessionDelivery{ID: id, KeyID: target.keyID, SessionName: target.sessionName, Envelope: string(raw), SourceMessageID: "source-original", SourceType: "agent_route"}); err != nil {
++	if err := h.Repo.EnqueueSessionDelivery(ctx, model.SessionDelivery{ID: id, KeyID: target.keyID, SessionName: target.sessionName, Envelope: string(raw), SourceMessageID: "source-original", SourceType: "agent_route", SourceAgentID: sourceID, TargetAgentID: target.metricsAgentID}); err != nil {
+ 		t.Fatal(err)
+ 	}
+ 	h.handleInboxLagControl(ctx, target, lagEnvelope(id, 1))
+diff --git a/openspec/changes/delivery-backlog-p2d/design.md b/openspec/changes/delivery-backlog-p2d/design.md
+index 77bdb462a..03ec1b27d 100644
+--- a/openspec/changes/delivery-backlog-p2d/design.md
++++ b/openspec/changes/delivery-backlog-p2d/design.md
+@@ -22,6 +22,8 @@
+ 
+ queued／capability_pending 由 Hub 本地 CAS 直接落 withdrawn；sent／delivered 必须先取得当前目标连接的 `delivery_withdraw_v1` 能力。目标离线时初次 sent／delivered 请求返回 unknown，不虚构已知版本；已经持久化的 withdrawing 在离线期间保留，目标以新能力重连后先推进连接代际 fence，再按原 nonce 续办。helper 明确拒绝时 Hub 落 admission_unknown 而不重新排队；普通生命周期 ACK 不得覆盖 withdrawing／withdrawn。
+ 
++状态与撤回都在读取权威字段或 CAS 前核持久 SourceAgentID／TargetAgentID 与当前不可变身份。任一ID不符或部分缺失时与不存在同口径拒绝；历史双缺失行只允许旧 phase／inbox_lag 观测，不返回四个新字段，也不得撤回。
++
+ CLI 复用既有认证 IPC／WS 连接，`send.py --withdraw` 不写 caller 发送 journal、不产生新 request_id 或正文。撤回与 already_withdrawn 为 rc0，withdrawing／unknown 为 rc2，其余明确拒绝为 rc1。
+ 
+ ## lite L04／P2f（P2d-c，仅草案）
+diff --git a/openspec/changes/delivery-backlog-p2d/specs/delivery-backlog/spec.md b/openspec/changes/delivery-backlog-p2d/specs/delivery-backlog/spec.md
+index a1267e91b..e638d38d4 100644
+--- a/openspec/changes/delivery-backlog-p2d/specs/delivery-backlog/spec.md
++++ b/openspec/changes/delivery-backlog-p2d/specs/delivery-backlog/spec.md
+@@ -30,6 +30,10 @@ Hub MUST 在既有发送方归属和当前授权检查后加性返回 delivery_s
+ - **WHEN** 调用 --status、--backlog 或查询外部 dw-ext_ ID
+ - **THEN** --status 仅按 caller request_id 读本地受理，--backlog 仅按内部 delivery_id 查 Hub；本批不把 dw-ext_ 送入内部 session_delivery 查询
+ 
++#### Scenario: 不可变原身份先于权威状态
++- **WHEN** 持久 SourceAgentID／TargetAgentID 与当前同名地址的不可变身份不一致或仅部分缺失
++- **THEN** 响应与不存在同口径，不读取或暴露 delivery_state、queue_position、terminal_reason、withdrawn；历史双缺失行仅保留旧观测字段，撤回修改仍拒绝
++
+ ### Requirement: DBL-005 持久撤回与旧版本拒撤
+ 发送方 MUST 能按内部 delivery_id 幂等撤回尚未注入的投递。Hub 尚未发出的行须以事务 CAS 阻止 Claim；已交 helper 的行须持久 withdrawing，经版本化能力、nonce、目标和当前连接绑定，由 helper 同锁确认未 dispatch／未注入并持久取消后，Hub 才落 withdrawn。已注入、处理或结果不明不得伪称撤回；旧 helper 不可保证时须 upgrade_required。离线、重启和 ACK 丢失不得使 withdrawing 重入发送 worker。
+ 
+@@ -41,6 +45,10 @@ Hub MUST 在既有发送方归属和当前授权检查后加性返回 delivery_s
+ - **WHEN** helper 取消后 ACK 丢失、Hub/helper 重启、旧连接迟到 ACK，或目标为旧 helper
+ - **THEN** 同 nonce 与 delivery_id 幂等续办，旧连接无效，withdrawing 不重发正文；旧版本初次请求不改成撤回成功并提示升级
+ 
++#### Scenario: 撤回修改核不可变原身份
++- **WHEN** 同地址重建发送方或目标试图撤回原身份投递，或历史行缺少不可变身份
++- **THEN** Hub 在 CAS 前统一拒绝且原状态不变，不把地址级状态查询通过当作修改授权
++
+ #### Scenario: 旧 View cancel 不迁移
+ - **WHEN** 调用既有 View cancel 或新 send.py --withdraw
+ - **THEN** 两者状态与协议边界不混用，旧入口原合同不变，新入口不借旧 received 状态绕过 dispatch intent 检查

@@ -9,7 +9,7 @@ import (
 	"github.com/zhangzongchu2019/dingwei/internal/model"
 )
 
-// 组长取甲：可重试 failed 改指数退避（2 秒起翻倍、封顶 300 秒），连续 30 次转 dead；injected／processed 清零。
+// 组长取甲：可重试 failed 改指数退避（2 秒起翻倍、封顶 300 秒），次数不再触发dead；injected／processed沿旧逻辑清零。
 func newFailedCapDB(t *testing.T) (*SQLite, context.Context, string) {
 	t.Helper()
 	db, err := OpenSQLite(filepath.Join(t.TempDir(), "failed-cap.db"))
@@ -48,22 +48,25 @@ func TestFailSessionDeliveryRetryableBackoffSequenceAndCap(t *testing.T) {
 	}
 }
 
-func TestFailSessionDeliveryRetryableTurnsDeadAtMax(t *testing.T) {
+func TestFailSessionDeliveryRetryableSurvivesFormerMax(t *testing.T) {
 	db, ctx, id := newFailedCapDB(t)
 	now := time.Now().UTC()
-	for i := 1; i <= 30; i++ {
-		dead, failed, _, err := db.FailSessionDeliveryRetryable(ctx, id, "cli_unavailable", now, 2*time.Second, 300*time.Second, 30)
-		if err != nil || failed != i || dead != (i == 30) {
-			t.Fatalf("failure %d: dead=%v failed=%d err=%v", i, dead, failed, err)
+	for i := 1; i <= 35; i++ {
+		dead, failed, next, err := db.FailSessionDeliveryRetryable(ctx, id, "cli_unavailable", now, 2*time.Second, 300*time.Second, 30)
+		if err != nil || dead || failed != i || next.IsZero() {
+			t.Fatalf("failure %d dead=%v failed=%d next=%v err=%v", i, dead, failed, next, err)
 		}
 	}
 	d, _ := db.GetSessionDelivery(ctx, id)
-	if d.State != "dead" || d.LastError != "cli_unavailable" {
-		t.Fatalf("after 30 failures: %+v", d)
+	if d.State != "queued" || d.LastError != "cli_unavailable" {
+		t.Fatalf("after35: %+v", d)
 	}
-	// 终态之后不再动
-	if dead, failed, _, err := db.FailSessionDeliveryRetryable(ctx, id, "x", now, 2*time.Second, 300*time.Second, 30); err != nil || dead || failed != 0 {
-		t.Fatalf("terminal delivery must be left alone: dead=%v failed=%d err=%v", dead, failed, err)
+	// A proven permanent decision remains terminal and cannot be revived by retry.
+	if err := db.UpdateSessionDelivery(ctx, id, "dead", "outbound_permission_denied", now); err != nil {
+		t.Fatal(err)
+	}
+	if dead, n, next, err := db.FailSessionDeliveryRetryable(ctx, id, "x", now, 2*time.Second, 300*time.Second, 30); err != nil || dead || n != 0 || !next.IsZero() {
+		t.Fatalf("terminal changed: %v %d %v %v", dead, n, next, err)
 	}
 }
 

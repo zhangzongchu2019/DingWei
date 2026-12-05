@@ -1,0 +1,30 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestInboxProgressCompletionIsSameIDAndDisplayOnly$",
+    "-count=1",
+    "-v"
+  ],
+  "root": "/tmp/wt-coder56-helper-progress-cuts-20261203",
+  "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+  "start": "2026-12-03T20:28:55.772510+00:00",
+  "uid": 1001,
+  "environment": "allowlist; officialGo1.22.2 lockedPython3.12.3; no inheritedSH/DINGWEI or production credentials; explicitfreshHOME/WP/shortTMPDIR",
+  "status_before": " M internal/m8/terminal.go\n",
+  "load_start": [
+    4.1044921875,
+    5.2392578125,
+    5.623046875
+  ],
+  "rc": 1,
+  "end": "2026-12-03T20:28:58.130874+00:00",
+  "load_end": [
+    4.1044921875,
+    5.2392578125,
+    5.623046875
+  ],
+  "status_after": " M internal/m8/terminal.go\n"
+}

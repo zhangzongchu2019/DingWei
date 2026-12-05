@@ -76,6 +76,9 @@ type ViewPageUnlockRequest struct {
 }
 
 type Hub struct {
+	deliveryCustodyMu     sync.Mutex
+	deliveryCustodyCursor string
+
 	receiverBacklogViews    map[string]*receiverBacklogView // mu; bounded observational cache
 	receiverBacklogWorkers  chan struct{}                   // mu; nonblocking admission, max8
 	fr1DispatchLanes        stickyLanes
@@ -291,30 +294,34 @@ type client struct {
 }
 
 type sessionClient struct {
-	targetResolveNonce       string // stateMu; current authenticated WS only
-	targetResolveWindow      time.Time
-	targetResolveCount       int
-	inputSafetyV1            bool
-	inputSafety              *injectionSafetyState
-	ingress                  *sessionIngress
-	credentialIdentity       bool
-	writeGate                chan struct{}
-	writeGateOnce            sync.Once
-	touchNotify              chan struct{}
-	lastPongAt               time.Time
-	lastReadAt               time.Time
-	subAgentMu               sync.Mutex // serializes scoped writes with reports/closure
-	subAgentsV1              bool       // stateMu; only current credential connection can negotiate
-	subTreeReady             bool
-	subTreeRevision          int64
-	receiverBacklogRequested bool                  // stateMu; opt-in sender receipt extension.
-	receiverBacklog          *receiverBacklogCache // Advisory, current authenticated connection only.
-	lastBacklogAttempt       time.Time
-	inboxLag                 *inboxLagCache // Observational, bound to this authenticated connection.
-	lastInboxAttempt         time.Time
-	lastInboxQuery           time.Time
-	defaultRulesV1           bool
-	lastRulesAttempt         time.Time
+	targetResolveNonce          string // stateMu; current authenticated WS only
+	targetResolveWindow         time.Time
+	targetResolveCount          int
+	inputSafetyV1               bool
+	inputSafety                 *injectionSafetyState
+	ingress                     *sessionIngress
+	credentialIdentity          bool
+	writeGate                   chan struct{}
+	writeGateOnce               sync.Once
+	touchNotify                 chan struct{}
+	lastPongAt                  time.Time
+	lastReadAt                  time.Time
+	subAgentMu                  sync.Mutex // serializes scoped writes with reports/closure
+	subAgentsV1                 bool       // stateMu; only current credential connection can negotiate
+	subTreeReady                bool
+	subTreeRevision             int64
+	receiverBacklogRequested    bool                  // stateMu; opt-in sender receipt extension.
+	receiverBacklog             *receiverBacklogCache // Advisory, current authenticated connection only.
+	lastBacklogAttempt          time.Time
+	inboxCompleted              map[string]bool // h.mu; bounded display facts, never ACK evidence.
+	inboxCompletedOrder         []string
+	inboxProjectionSeq          int64
+	inboxLag                    *inboxLagCache // Observational, bound to this authenticated connection.
+	lastInboxAttempt            time.Time
+	lastInboxQuery              time.Time
+	lastDeliveryWithdrawAttempt time.Time
+	defaultRulesV1              bool
+	lastRulesAttempt            time.Time
 
 	heartbeat            *sessionHeartbeatCache // Observational self-report, bound to this authenticated connection.
 	lastHeartbeatAttempt time.Time              // Read/written under h.mu; rejected attempts do not renew the cache.
@@ -350,6 +357,7 @@ type sessionClient struct {
 	deliveryACKV1          bool
 	deliveryACKV2          bool
 	deliveryACKQueueFullV1 bool
+	deliveryWithdrawV1     bool
 	taskFlowV1             bool
 	blockerNoticeV1        bool
 	blockerWakeV1          bool
@@ -1483,7 +1491,7 @@ func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmi
 			_ = c.write(r.Context(), errorEnvelope(keyID, sessionName, env.ID, "task notification is Hub-only"))
 			continue
 		}
-		if h.handleSessionCapability(c, env) || h.handleSessionDeliveryAck(r.Context(), c, env) {
+		if h.handleSessionCapability(c, env) || h.handleSessionDeliveryAck(r.Context(), c, env) || h.handleSessionDeliveryWithdrawAck(r.Context(), c, env) {
 			continue
 		}
 		if env.From == "" {
@@ -1548,7 +1556,7 @@ func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmi
 		if h.handleReceiverBacklogHeartbeat(r.Context(), c, env) {
 			continue
 		}
-		if h.handleInboxLagControl(r.Context(), c, env) {
+		if h.handleInboxLagControl(r.Context(), c, env) || h.handleDeliveryWithdrawControl(r.Context(), c, env) {
 			continue
 		}
 		if h.handleAgentDiskMetrics(r.Context(), c, env) {
@@ -4744,12 +4752,12 @@ func (h *Hub) routeToSession(ctx context.Context, keyID, sessionName string, env
 		log.Printf("session route decision=%s key_id=%s session=%s client_present=%t conn_seq=%d delivery_id=%s source_message_id=%s",
 			decision, keyID, sessionName, c != nil, connSeq, deliveryID, env.ID)
 		if c != nil {
-			// PM assist dispatch is invoked inside withSpecAgent's current-owner
-			// authorization transaction. Revalidation in the drain must not be
-			// re-entered synchronously from that callback (the in-memory test store
-			// serializes the authorization lock); the durable queue is safe to wake
-			// just after the dispatch transaction returns.
-			if specReviewEnvelopeType(env) == "console_spec_pm_assist_request" || coordinateReviewEnvelope(env) {
+			// Locked business authorization callbacks already carry the exact
+			// immutable target. Wake the durable drain after that callback,
+			// so current identity revalidation never recursively acquires its
+			// lock. The background drain rechecks from scratch; no auth bypass.
+			lockedTarget, _ := ctx.Value(durableTargetIdentityContextKey{}).(string)
+			if lockedTarget != "" || specReviewEnvelopeType(env) == "console_spec_pm_assist_request" || coordinateReviewEnvelope(env) {
 				h.scheduleSessionDeliveryDrain(c, 10*time.Millisecond)
 			} else {
 				h.drainSessionDeliveries(ctx, c)
@@ -4906,6 +4914,7 @@ func (h *Hub) handleSessionCapability(c *sessionClient, env model.Envelope) bool
 	c.desktopInboxV1 = metaBool(env.Meta, "desktop_inbox_v1") && metaString(env.Meta, "processed_semantics") == "saved_to_desktop_inbox"
 	c.deliveryACKV2 = metaBool(env.Meta, "delivery_ack_v2") && metaString(env.Meta, "processing_mode") == "driver" && !c.desktopInboxV1
 	c.deliveryACKQueueFullV1 = c.deliveryACKV2 && metaBool(env.Meta, "delivery_ack_queue_full_v1")
+	c.deliveryWithdrawV1 = c.deliveryACKV2 && metaBool(env.Meta, "delivery_withdraw_v1")
 	c.deliveryACKV1 = c.deliveryACKV1 || c.deliveryACKV2
 	c.stateMu.Unlock()
 	h.writeSubAgentCapability(c, env)
@@ -4930,6 +4939,9 @@ func (h *Hub) handleSessionCapability(c *sessionClient, env model.Envelope) bool
 				h.finishCapabilityPendingDelivery(context.Background(), d, pendingCapabilityFailureReason(d))
 			}
 		}
+	}
+	if sessionSupportsDeliveryWithdraw(c) {
+		h.backgroundWork("owned", func() { h.resumeSessionDeliveryWithdrawals(context.Background(), c) })
 	}
 	if h.sessionSupportsDeliveryACK(c) {
 		if !wasDeliveryACKV1 {
@@ -5052,6 +5064,12 @@ func (h *Hub) handleSessionDeliveryAck(ctx context.Context, c *sessionClient, en
 	if metaInt(env.Meta, "ack_protocol") == 2 || state == "queued" || state == "admission_unknown" || d.State == "dead" || d.State == "cancelled" {
 		return true
 	}
+	// An untyped nonretryable rejection is not proof of "never submitted".
+	// Only a later real terminal receipt can release this conservative hold;
+	// delayed busy/delivered/failed telemetry cannot re-open automatic replay.
+	if d.State == "admission_unknown" && d.LastError == "legacy_admission_unknown" && state != "processed" && state != "injected" {
+		return true
+	}
 	// Historical terminal receipts are transport-only and cannot be regressed by
 	// a delayed delivered/busy/failed frame from the same legacy helper.
 	if d.State == "legacy_received" || d.State == "processed" {
@@ -5093,31 +5111,35 @@ func (h *Hub) handleSessionDeliveryAck(ctx context.Context, c *sessionClient, en
 		h.publishDeliveryUpdateForDelivery(*d, "queued", "helper_received", "", metaString(env.Meta, "reason"))
 		h.scheduleSessionDeliveryDrain(c, 15*time.Second)
 	} else if state == "failed" {
-		retryable := metaBool(env.Meta, "retryable")
-		if retryable {
-			// 可重试的失败：指数退避（2 秒起翻倍、封顶 300 秒），连续 30 次转 dead 并通知发送方（组长取甲；原为恒 2 秒、无上限）。
-			reason := metaString(env.Meta, "reason")
-			now := time.Now().UTC()
-			base, maxDelay, maxFailed := h.deliveryFailedRetryParams()
-			dead, failed, next, err := h.Repo.FailSessionDeliveryRetryable(ctx, id, reason, now, base, maxDelay, maxFailed)
-			if err != nil {
-				log.Printf("session delivery failed-retry record error delivery_id=%s err=%v", id, err)
+		// Untyped legacy failure cannot prove a permanent target failure, nor
+		// prove a failed native write was never submitted. Retry only explicit
+		// retryable/pre-save pressure; otherwise hold without native replay.
+		reason := metaString(env.Meta, "reason")
+		if reason == "queue_full" && (d.DeliveredAt != nil || d.InjectedAt != nil) {
+			return true
+		}
+		if reason != "queue_full" && !metaBool(env.Meta, "retryable") {
+			if err := h.Repo.UpdateSessionDelivery(ctx, id, "admission_unknown", "legacy_admission_unknown", h.now()); err != nil {
 				return true
 			}
-			if dead {
-				log.Printf("session delivery dead reason=retry_exhausted delivery_id=%s failed=%d last_reason=%s", id, failed, reason)
-				h.publishDeliveryUpdateForDelivery(*d, "dead", "helper_received", "failed", reason)
-				h.notifyDeliveryRetryExhausted(ctx, *d, failed, reason)
-				h.backgroundWork("owned", func() { h.drainSessionDeliveries(context.Background(), c) })
-			} else {
-				h.publishDeliveryUpdateForDelivery(*d, "queued", "helper_received", "", reason)
-				h.scheduleSessionDeliveryDrain(c, next.Sub(now))
+			held, err := h.Repo.GetSessionDelivery(ctx, id)
+			if err == nil && held != nil && held.State == "admission_unknown" && held.LastError == "legacy_admission_unknown" {
+				h.publishDeliveryUpdateForDelivery(*held, "admission_unknown", "hub_received", "", "legacy_admission_unknown")
 			}
-		} else {
-			_ = h.Repo.UpdateSessionDelivery(ctx, id, "dead", metaString(env.Meta, "reason"), time.Now().UTC())
-			h.publishDeliveryUpdateForDelivery(*d, "dead", "helper_received", "failed", metaString(env.Meta, "reason"))
-			h.backgroundWork("owned", func() { h.drainSessionDeliveries(context.Background(), c) })
+			return true
 		}
+		now := time.Now().UTC()
+		base, maxDelay, maxFailed := h.deliveryFailedRetryParams()
+		_, _, next, err := h.Repo.FailSessionDeliveryRetryable(ctx, id, reason, now, base, maxDelay, maxFailed)
+		if err != nil {
+			log.Printf("session delivery failed-retry record error delivery_id=%s err=%v", id, err)
+			return true
+		}
+		if next.IsZero() {
+			return true
+		}
+		h.publishDeliveryUpdateForDelivery(*d, "queued", "helper_received", "", reason)
+		h.scheduleSessionDeliveryDrain(c, next.Sub(now))
 	} else if d.State != "processed" {
 		_ = h.Repo.UpdateSessionDelivery(ctx, id, "delivered", "", time.Now().UTC().Add(2*time.Minute))
 		h.publishDeliveryUpdateForDelivery(*d, "delivered", "helper_received", "", "")
@@ -5231,7 +5253,12 @@ func (h *Hub) drainSessionDeliveries(ctx context.Context, c *sessionClient) {
 			}
 			return
 		}
-		if !h.stickyDeliveryAllowed(ctx, c, env) {
+		if stickyErr := h.stickyDeliveryCheck(ctx, c, env); stickyErr != nil {
+			if !errors.Is(stickyErr, errOutboundDenied) {
+				_ = h.Repo.UpdateSessionDelivery(ctx, d.ID, "queued", "sticky_identity_unavailable", h.now().Add(5*time.Second))
+				h.scheduleSessionDeliveryDrain(c, 5*time.Second)
+				return
+			}
 			if h.Repo.UpdateSessionDelivery(ctx, d.ID, "dead", "r14_target_unavailable", time.Now().UTC()) != nil {
 				return
 			}
@@ -5368,7 +5395,6 @@ const (
 	defaultDeliveryFailedBackoffBase = 2 * time.Second
 	defaultDeliveryFailedBackoffCap  = 300 * time.Second
 	defaultDeliveryFailedMax         = 30
-	deliveryRetryExhaustedCode       = "retry_exhausted"
 )
 
 func (h *Hub) deliveryFailedRetryParams() (time.Duration, time.Duration, int) {
@@ -5383,27 +5409,6 @@ func (h *Hub) deliveryFailedRetryParams() (time.Duration, time.Duration, int) {
 		maxFailed = defaultDeliveryFailedMax
 	}
 	return base, maxDelay, maxFailed
-}
-
-// notifyDeliveryRetryExhausted 连续失败到限转 dead 时给发送方一条可见的投递失败通知：原因码＋最后一次失败原因。
-func (h *Hub) notifyDeliveryRetryExhausted(ctx context.Context, d model.SessionDelivery, failed int, lastReason string) {
-	if d.SourceType == "failure_notice" || d.Provenance == model.FailureNoticeProvenance {
-		return
-	}
-	if h.drainDurableFailureNotice(ctx, d) {
-		return
-	}
-	var original model.Envelope
-	if json.Unmarshal([]byte(d.Envelope), &original) != nil || original.From == "" {
-		return
-	}
-	notice := model.Envelope{ID: "delivery_failed_" + randomHex(8), From: sessionAddress(d.SessionName, d.KeyID), To: original.From,
-		Body: fmt.Sprintf("消息投递失败，已连续重试 %d 次仍未成功，不再重投（原因码 %s；最后一次失败原因：%s）", failed, deliveryRetryExhaustedCode, lastReason),
-		Meta: map[string]any{"type": "delivery_status", "no_mirror": true, "system": true,
-			"delivery_id": d.ID, "reason_code": deliveryRetryExhaustedCode, "last_error": lastReason}}
-	if err := h.RouteEnvelope(ctx, notice); err != nil {
-		log.Printf("session delivery dead notice route failed delivery_id=%s err=%v", d.ID, err)
-	}
 }
 
 func (h *Hub) notifyDeliveryQueued(ctx context.Context, d model.SessionDelivery, position int) {

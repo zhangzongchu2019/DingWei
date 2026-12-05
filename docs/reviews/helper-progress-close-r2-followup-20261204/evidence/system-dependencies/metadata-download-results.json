@@ -1,0 +1,58 @@
+[
+  {
+    "relative_url": "dists/noble/InRelease",
+    "url": "https://archive.ubuntu.com/ubuntu/dists/noble/InRelease",
+    "file": "noble-InRelease",
+    "rc": 0,
+    "start": "2026-12-04T11:20:35.215427+00:00",
+    "end": "2026-12-04T11:20:36.182350+00:00"
+  },
+  {
+    "relative_url": "dists/noble-updates/InRelease",
+    "url": "https://archive.ubuntu.com/ubuntu/dists/noble-updates/InRelease",
+    "file": "noble-updates-InRelease",
+    "rc": 0,
+    "start": "2026-12-04T11:20:35.215675+00:00",
+    "end": "2026-12-04T11:20:36.045923+00:00"
+  },
+  {
+    "relative_url": "dists/noble-security/InRelease",
+    "url": "https://archive.ubuntu.com/ubuntu/dists/noble-security/InRelease",
+    "file": "noble-security-InRelease",
+    "rc": 0,
+    "start": "2026-12-04T11:20:35.215932+00:00",
+    "end": "2026-12-04T11:20:36.069168+00:00"
+  },
+  {
+    "relative_url": "dists/noble/main/binary-amd64/Packages.xz",
+    "url": "https://archive.ubuntu.com/ubuntu/dists/noble/main/binary-amd64/Packages.xz",
+    "file": "noble-main-Packages.xz",
+    "rc": 0,
+    "start": "2026-12-04T11:20:35.216312+00:00",
+    "end": "2026-12-04T11:20:36.473228+00:00"
+  },
+  {
+    "relative_url": "dists/noble/universe/binary-amd64/Packages.xz",
+    "url": "https://archive.ubuntu.com/ubuntu/dists/noble/universe/binary-amd64/Packages.xz",
+    "file": "noble-universe-Packages.xz",
+    "rc": 0,
+    "start": "2026-12-04T11:20:36.045980+00:00",
+    "end": "2026-12-04T11:20:37.789470+00:00"
+  },
+  {
+    "relative_url": "dists/noble-updates/main/binary-amd64/Packages.xz",
+    "url": "https://archive.ubuntu.com/ubuntu/dists/noble-updates/main/binary-amd64/Packages.xz",
+    "file": "noble-updates-main-Packages.xz",
+    "rc": 0,
+    "start": "2026-12-04T11:20:36.069246+00:00",
+    "end": "2026-12-04T11:20:37.356961+00:00"
+  },
+  {
+    "relative_url": "dists/noble-updates/universe/binary-amd64/Packages.xz",
+    "url": "https://archive.ubuntu.com/ubuntu/dists/noble-updates/universe/binary-amd64/Packages.xz",
+    "file": "noble-updates-universe-Packages.xz",
+    "rc": 0,
+    "start": "2026-12-04T11:20:36.182412+00:00",
+    "end": "2026-12-04T11:20:37.789412+00:00"
+  }
+]

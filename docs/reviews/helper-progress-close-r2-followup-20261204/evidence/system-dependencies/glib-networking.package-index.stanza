@@ -1,0 +1,22 @@
+Package: glib-networking
+Architecture: amd64
+Version: 2.80.0-1build1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 201
+Depends: libc6 (>= 2.14), libglib2.0-0t64 (>= 2.79.0), libgnutls30t64 (>= 3.8.1), libproxy1v5 (>= 0.5.3), glib-networking-services (>= 2.80.0-1build1), glib-networking-services (<< 2.80.0-1build1.1~), glib-networking-common (>= 2.80.0-1build1), gsettings-desktop-schemas
+Filename: pool/main/g/glib-networking/glib-networking_2.80.0-1build1_amd64.deb
+Size: 64136
+MD5sum: a7b8f906231199c82c01b4be14123b29
+SHA1: aff122450b3c3b0fd774edaebe301b75128595db
+SHA256: 25b32675dd3f8bc258cd204e9010876ed03422ab627dd7e39a5a52226e2ada98
+SHA512: cb378f2294fe4712541545a9024ed7bc780146cfc689c648d92fb1df96314a293e918d6623eea78fd6c9dadb4968cab89de022697110388f54fa5dd7ac2ef0d0
+Description: network-related giomodules for GLib
+Task: ubuntu-desktop-minimal, ubuntu-desktop, print-server, ubuntu-desktop-raspi, kubuntu-desktop, xubuntu-minimal, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop-core, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+Description-md5: dce7ee23bcf70829c58fe6f9a749eca7
+

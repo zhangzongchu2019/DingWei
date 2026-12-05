@@ -1,0 +1,36 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-run",
+    "^TestFailureNoticeGlobalSweepPreservesNonterminalStates$",
+    "-count=1",
+    "-timeout=5m",
+    "-json"
+  ],
+  "phase": "verified-mutations",
+  "label": "sweep",
+  "uid": 1001,
+  "start": "2026-12-03T14:00:15.664775+00:00",
+  "source": "7854288c06e15920a63e7ba3c61404f453324d19",
+  "dirty": true,
+  "input_diff_sha256": "bff15a47c8d33f66817e5804ee40d4b9ecec468fba9f3ef2c85687b82d01d291",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2BC isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.irlw4ov9",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    7.693359375,
+    5.23095703125,
+    4.6376953125
+  ],
+  "status_before": " M internal/store/failure_notice.go\n",
+  "loadavg_end": [
+    7.693359375,
+    5.23095703125,
+    4.6376953125
+  ],
+  "status_after": " M internal/store/failure_notice.go\n",
+  "rc": 1,
+  "end": "2026-12-03T14:00:17.115905+00:00"
+}

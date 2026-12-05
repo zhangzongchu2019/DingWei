@@ -1,0 +1,9 @@
+{"Time":"2026-12-03T20:08:27.756325663Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/store"}
+{"Time":"2026-12-03T20:08:27.762941746Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Test":"TestDeliveryPersistenceQueueFullKeepsOriginalGenerationAndDeadline"}
+{"Time":"2026-12-03T20:08:27.762984752Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Test":"TestDeliveryPersistenceQueueFullKeepsOriginalGenerationAndDeadline","Output":"=== RUN   TestDeliveryPersistenceQueueFullKeepsOriginalGenerationAndDeadline\n"}
+{"Time":"2026-12-03T20:08:27.972433558Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Test":"TestDeliveryPersistenceQueueFullKeepsOriginalGenerationAndDeadline","Output":"    delivery_persistence_test.go:89: DBP_PRESSURE_NOT_TERMINAL: \u003cnil\u003e changed=false err=queue_full sender address is not durably routable\n"}
+{"Time":"2026-12-03T20:08:27.987665539Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Test":"TestDeliveryPersistenceQueueFullKeepsOriginalGenerationAndDeadline","Output":"--- FAIL: TestDeliveryPersistenceQueueFullKeepsOriginalGenerationAndDeadline (0.22s)\n"}
+{"Time":"2026-12-03T20:08:27.987704586Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Test":"TestDeliveryPersistenceQueueFullKeepsOriginalGenerationAndDeadline","Elapsed":0.22}
+{"Time":"2026-12-03T20:08:27.987715914Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Output":"FAIL\n"}
+{"Time":"2026-12-03T20:08:27.988090918Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Output":"FAIL\tgithub.com/zhangzongchu2019/dingwei/internal/store\t0.232s\n"}
+{"Time":"2026-12-03T20:08:27.988110626Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Elapsed":0.232}

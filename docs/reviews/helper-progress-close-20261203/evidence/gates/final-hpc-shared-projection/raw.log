@@ -1,0 +1,14 @@
+test_lifecycle_projection_does_not_call_old_unknown_model_work (test_inbox_progress.InboxProgressTest.test_lifecycle_projection_does_not_call_old_unknown_model_work) ... FAIL
+
+======================================================================
+FAIL: test_lifecycle_projection_does_not_call_old_unknown_model_work (test_inbox_progress.InboxProgressTest.test_lifecycle_projection_does_not_call_old_unknown_model_work)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/wt-coder56-helper-progress-cuts-20261203/tools/sessionhelper/tests/test_inbox_progress.py", line 139, in test_lifecycle_projection_does_not_call_old_unknown_model_work
+    self.assertEqual(snapshot['disk_not_admitted_count'], 0, 'HPC_OLD_UNKNOWN_NOT_PENDING')
+AssertionError: 1 != 0 : HPC_OLD_UNKNOWN_NOT_PENDING
+
+----------------------------------------------------------------------
+Ran 1 test in 0.154s
+
+FAILED (failures=1)

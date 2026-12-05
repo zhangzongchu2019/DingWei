@@ -1,0 +1,13 @@
+HPC_INITIAL {"engine":"chromium","errors":[],"text":"注入状态未知"}
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(!(await strip.textContent()).includes('结果不明'))
+
+    at /tmp/wt-coder56-helper-progress-cuts-20261203/view-service/inbox-lag-regression.js:38:4 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

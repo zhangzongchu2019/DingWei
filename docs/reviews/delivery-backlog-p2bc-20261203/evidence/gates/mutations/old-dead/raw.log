@@ -1,0 +1,9 @@
+{"Time":"2026-12-03T13:28:47.926853836Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/store"}
+{"Time":"2026-12-03T13:28:47.931916681Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Test":"TestDeliveryPersistenceOldDeadOnlyInventoryNoResurrection"}
+{"Time":"2026-12-03T13:28:47.931946958Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Test":"TestDeliveryPersistenceOldDeadOnlyInventoryNoResurrection","Output":"=== RUN   TestDeliveryPersistenceOldDeadOnlyInventoryNoResurrection\n"}
+{"Time":"2026-12-03T13:28:48.112939124Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Test":"TestDeliveryPersistenceOldDeadOnlyInventoryNoResurrection","Output":"    delivery_persistence_test.go:173: DBP_DEAD_NO_RETRY: 1 2026-12-03 13:28:49.112555961 +0000 UTC \u003cnil\u003e\n"}
+{"Time":"2026-12-03T13:28:48.125403526Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Test":"TestDeliveryPersistenceOldDeadOnlyInventoryNoResurrection","Output":"--- FAIL: TestDeliveryPersistenceOldDeadOnlyInventoryNoResurrection (0.19s)\n"}
+{"Time":"2026-12-03T13:28:48.125430253Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Test":"TestDeliveryPersistenceOldDeadOnlyInventoryNoResurrection","Elapsed":0.19}
+{"Time":"2026-12-03T13:28:48.125440692Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Output":"FAIL\n"}
+{"Time":"2026-12-03T13:28:48.12659047Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Output":"FAIL\tgithub.com/zhangzongchu2019/dingwei/internal/store\t0.200s\n"}
+{"Time":"2026-12-03T13:28:48.126611508Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/store","Elapsed":0.2}

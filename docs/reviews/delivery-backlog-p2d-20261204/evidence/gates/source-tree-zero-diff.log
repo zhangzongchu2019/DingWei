@@ -1,0 +1,4 @@
+$ git diff --exit-code ad42ac66d29dfe4e6cda1b218bbac47be2615026 -- internal tools
+rc=0
+$ git diff --name-only ad42ac66d29dfe4e6cda1b218bbac47be2615026 -- . :(exclude)docs/reviews/delivery-backlog-p2d-20261204 :(exclude)openspec/changes/delivery-backlog-p2d/tasks.md
+rc=0

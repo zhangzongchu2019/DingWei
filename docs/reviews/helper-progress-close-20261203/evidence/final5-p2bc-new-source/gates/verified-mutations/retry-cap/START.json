@@ -1,0 +1,28 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-run",
+    "^TestDeliveryPersistenceRetryBudgetDoesNotTerminate$",
+    "-count=1",
+    "-timeout=5m",
+    "-json"
+  ],
+  "phase": "verified-mutations",
+  "label": "retry-cap",
+  "uid": 1001,
+  "start": "2026-12-03T20:29:09.458056+00:00",
+  "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+  "dirty": true,
+  "input_diff_sha256": "e619735a7d2875886e2d4584843cbd58ef9d800a9f4a30348df4edbdf8833300",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2BC isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.l2s4p9yk",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    5.17138671875,
+    5.4296875,
+    5.68115234375
+  ],
+  "status_before": " M internal/store/sqlite.go\n"
+}

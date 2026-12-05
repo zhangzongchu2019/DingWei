@@ -1,0 +1,4 @@
+[REVIEW_ENGINE] requested=webkit actual=webkit browser=26.6
+HPC_INITIAL {"engine":"webkit","errors":[],"text":"注入状态未知"}
+HPC_INITIAL {"engine":"webkit","errors":[],"text":"注入状态未知"}
+{"checks":28,"viewports":[1280,390],"result":"PASS","engine":"webkit","actual_renderer":true,"isolated_transport":true}

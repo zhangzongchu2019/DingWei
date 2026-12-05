@@ -1,0 +1,22 @@
+diff --git a/internal/m8/delivery_custody.go b/internal/m8/delivery_custody.go
+index b25e0872e..11f38a699 100644
+--- a/internal/m8/delivery_custody.go
++++ b/internal/m8/delivery_custody.go
+@@ -30,7 +30,7 @@ func (h *Hub) checkDeliveryCustody(ctx context.Context, d *model.SessionDelivery
+ 		return subagent.Fail("not_found", "immutable target absent")
+ 	}
+ 	if err != nil {
+-		return err
++		return errOutboundDenied
+ 	}
+ 	if target == nil {
+ 		return errors.New("delivery target lookup incomplete")
+@@ -46,7 +46,7 @@ func (h *Hub) checkDeliveryCustody(ctx context.Context, d *model.SessionDelivery
+ 		return errOutboundDenied
+ 	}
+ 	if err != nil {
+-		return err
++		return errOutboundDenied
+ 	}
+ 	if owner == nil {
+ 		return errors.New("delivery owner lookup incomplete")

@@ -1,0 +1,20 @@
+diff --git a/internal/m8/delivery_withdraw.go b/internal/m8/delivery_withdraw.go
+index c581e4997..26c572ba1 100644
+--- a/internal/m8/delivery_withdraw.go
++++ b/internal/m8/delivery_withdraw.go
+@@ -123,10 +123,11 @@ func (h *Hub) handleDeliveryWithdrawControl(ctx context.Context, c *sessionClien
+ 		h.writeDeliveryWithdrawResult(bounded, c, id, nonce, "withdrawing")
+ 		return true
+ 	}
+-	// Only a present helper known to be old is rejected before creating an
+-	// intent. Offline capability is unknowable: persist first, then resume on
+-	// the next capable connection instead of losing a long-offline withdrawal.
+-	if (delivery.State == "sent" || delivery.State == "delivered") && targetClient != nil && !capable {
++	if (delivery.State == "sent" || delivery.State == "delivered") && targetClient == nil {
++		h.writeDeliveryWithdrawResult(bounded, c, id, nonce, "unknown")
++		return true
++	}
++	if (delivery.State == "sent" || delivery.State == "delivered") && !capable {
+ 		h.writeDeliveryWithdrawResult(bounded, c, id, nonce, "upgrade_required")
+ 		return true
+ 	}

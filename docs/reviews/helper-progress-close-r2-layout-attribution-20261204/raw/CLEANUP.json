@@ -1,0 +1,46 @@
+{
+  "start": "2026-12-04T10:34:40.940954+00:00",
+  "first_pushed_tip": "109a51b3df27568edc18a91b3f26fb072aa58356",
+  "allocated_before": "586244096\t/data/ai-dev-data/c56-p2bc-layout-attribution\n1310826496\t/tmp/wt-c56-p2bc-parent24-layout-20261204\n1288773632\t/tmp/wt-c56-r71-296-layout-20261204\n",
+  "checks": [
+    {
+      "path": "/tmp/wt-c56-p2bc-parent24-layout-20261204",
+      "remote_ref": "origin/coder56solzzc/delivery-backlog-p2bc-20261203",
+      "remote_tip": "109a51b3df27568edc18a91b3f26fb072aa58356",
+      "status": "",
+      "ignored": "",
+      "remote_to_HEAD": ""
+    },
+    {
+      "path": "/tmp/wt-c56-r71-296-layout-20261204",
+      "remote_ref": "origin/coder56solzzc/r71-integration-20261203",
+      "remote_tip": "29657998e3a69abebd4da691dea9455948b5aa39",
+      "status": "",
+      "ignored": "",
+      "remote_to_HEAD": ""
+    }
+  ],
+  "cwd_occupied": [],
+  "cwd_permission_failures": [],
+  "fetch_cmd": [
+    "timeout",
+    "45s",
+    "git",
+    "-c",
+    "core.sshCommand=ssh -o BatchMode=yes -o ConnectTimeout=15 -o ConnectionAttempts=1 -o IPQoS=none -o ServerAliveInterval=15 -o ServerAliveCountMax=8",
+    "fetch",
+    "origin",
+    "refs/heads/coder56solzzc/delivery-backlog-p2bc-20261203:refs/remotes/origin/coder56solzzc/delivery-backlog-p2bc-20261203",
+    "refs/heads/coder56solzzc/r71-integration-20261203:refs/remotes/origin/coder56solzzc/r71-integration-20261203"
+  ],
+  "fetch_rc": 0,
+  "before_df": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1020299411456 291570245632  78% /\noverlay        1373754650624 1020299411456 291570245632  78% /\n/dev/vda3       474918653952  222811836416 232685379584  49% /data/ai-dev-data\n",
+  "deleted": [
+    "/data/ai-dev-data/c56-p2bc-layout-attribution",
+    "/tmp/wt-c56-p2bc-parent24-layout-20261204",
+    "/tmp/wt-c56-r71-296-layout-20261204"
+  ],
+  "end": "2026-12-04T10:34:42.593171+00:00",
+  "after_df": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1017689018368 294180638720  78% /\noverlay        1373754650624 1017689018368 294180638720  78% /\n/dev/vda3       474918653952  222225596416 233271619584  49% /data/ai-dev-data\n",
+  "all_absent": true
+}

@@ -1,0 +1,58 @@
+{
+  "tools/sessionhelper/sessionhelper/driver_adapter.py": {
+    "commit": "1d5941bc690182d7c54250833e665229f9614cb5",
+    "matches": [
+      {
+        "line": 588,
+        "text": "ledger.record_admission_unknown(command.delivery_id)"
+      },
+      {
+        "line": 604,
+        "text": "ledger.record_admission_unknown(command.delivery_id)"
+      },
+      {
+        "line": 898,
+        "text": "if (persisted and persisted['state'] == 'processed'"
+      },
+      {
+        "line": 908,
+        "text": "if not admitted and receipt.state == \"unknown\":"
+      },
+      {
+        "line": 910,
+        "text": "ledger.record_admission_unknown(command.delivery_id)"
+      },
+      {
+        "line": 946,
+        "text": "ledger.record_admission_unknown(command.delivery_id)"
+      }
+    ]
+  },
+  "tools/sessionhelper/sessionhelper/app.py": {
+    "commit": "1d5941bc690182d7c54250833e665229f9614cb5",
+    "matches": [
+      {
+        "line": 1706,
+        "text": "await asyncio.to_thread(self.delivery_inbox.record_admission_unknown, delivery_id)"
+      }
+    ]
+  },
+  "tools/sessionhelper/sessionhelper/inbox_progress.py": {
+    "commit": "1d5941bc690182d7c54250833e665229f9614cb5",
+    "matches": [
+      {
+        "line": 87,
+        "text": "def snapshot(self):"
+      }
+    ]
+  },
+  "tools/sessionhelper/sessionhelper/inbox_lifecycle.py": {
+    "commit": "1d5941bc690182d7c54250833e665229f9614cb5",
+    "matches": [
+      {
+        "line": 305,
+        "text": "def record_admission_unknown(self, delivery_id, reason='model_admission_unknown'):"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+SOURCE=ad42ac66d29dfe4e6cda1b218bbac47be2615026
+BASE_PRODUCT=36ec8c3a6dd2fddcb7becc3a53b1b6491259f2db
+NODE=v22.23.1
+PLAYWRIGHT=1.45.3
+CHROMIUM=Chromium 127.0.6533.17 
+PLAYWRIGHT_BROWSERS_PATH=/home/is3/.cache/ms-playwright
+WEBKIT_RUNNER=/home/is3/.cache/ms-playwright/webkit-2035/pw_run.sh
+a85baad3d8c07173ac387a59b41500c382b21ed692afe0964d29aac247ccc63b  /home/is3/.cache/ms-playwright/webkit-2035/pw_run.sh
+WEBKIT=NOT_RUN missing host libraries; no root dependency installation

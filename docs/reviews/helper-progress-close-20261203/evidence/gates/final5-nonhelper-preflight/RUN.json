@@ -1,0 +1,26 @@
+{
+  "command": [
+    "python3",
+    "/tmp/hpc-nonhelper-preflight.py"
+  ],
+  "root": "/tmp/wt-coder56-delivery-backlog-p2bc-20261203",
+  "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+  "start": "2026-12-03T20:30:57.375118+00:00",
+  "uid": 1001,
+  "environment": "allowlist; officialGo1.22.2 lockedPython3.12.3; no inheritedSH/DINGWEI or production credentials; explicitfreshHOME/WP/shortTMPDIR",
+  "status_before": "",
+  "load_start": [
+    5.28564453125,
+    5.4716796875,
+    5.67626953125
+  ],
+  "source_after": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+  "rc": 0,
+  "end": "2026-12-03T20:32:20.784258+00:00",
+  "load_end": [
+    6.34375,
+    5.75439453125,
+    5.75927734375
+  ],
+  "status_after": ""
+}

@@ -1,0 +1,2 @@
+TARGET            SOURCE                                                            FSTYPE OPTIONS
+/data/ai-dev-data /dev/vda3[/srv/agent-migrations/coder56solzzc/restored/data/work] ext4   rw,relatime

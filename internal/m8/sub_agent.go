@@ -416,6 +416,10 @@ func subAgentPermanent(err error) bool {
 
 // Revalidate persisted routing before every write, including after reconnect.
 func (h *Hub) subAgentDrainCheck(ctx context.Context, c *sessionClient, d *model.SessionDelivery) error {
+	if err := h.checkDeliveryCustody(ctx, d, c); err != nil {
+		return err
+	}
+
 	if err := h.checkOutboundDelivery(ctx, c, d); err != nil {
 		return err
 	}
@@ -453,6 +457,10 @@ func (h *Hub) subAgentDrainCheck(ctx context.Context, c *sessionClient, d *model
 // Serialize a scoped physical write against tree closure and connection replacement.
 // Ordinary root deliveries keep their existing write path.
 func (h *Hub) writeSubAgentDelivery(ctx context.Context, c *sessionClient, d *model.SessionDelivery, env model.Envelope) error {
+	if err := h.checkDeliveryCustody(ctx, d, c); err != nil {
+		return err
+	}
+
 	if d.FR1OperationID != "" || metaString(env.Meta, "fr1_operation_id") != "" {
 		return c.writeAdmitted(ctx, env, func(admitCtx context.Context) error { return h.admitFeishuReply(admitCtx, c, d, env) })
 	}

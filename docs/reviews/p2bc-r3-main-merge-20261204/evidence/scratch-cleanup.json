@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-04T19:25:41.206381+00:00",
+  "verified_published_checkpoint": "57e7bd1cbe53d0ba9f5d3aa12a7e07becfe2f217",
+  "deleted": [
+    {
+      "path": "/data/ai-dev-data/c56-r71-merge-scratch",
+      "apparent_bytes": 661673890
+    },
+    {
+      "path": "/tmp/c56r71m",
+      "apparent_bytes": 0
+    }
+  ],
+  "all_absent": true,
+  "process_cwd_argv_occupants": [],
+  "scoped_W_S_T_before_bytes": 1958996529,
+  "scoped_W_after_bytes": 1297322639,
+  "df_before": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1032353857536 279515799552  79% /\noverlay        1373754650624 1032353857536 279515799552  79% /\n/dev/vda3       474918653952  224386273280 231110942720  50% /data/ai-dev-data\n",
+  "df_after": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1032357634048 279512023040  79% /\noverlay        1373754650624 1032357634048 279512023040  79% /\n/dev/vda3       474918653952  223712698368 231784517632  50% /data/ai-dev-data\n",
+  "preserved": "worktrees, frozen pieces, evidence, shared caches, venv/toolchains, other seats"
+}

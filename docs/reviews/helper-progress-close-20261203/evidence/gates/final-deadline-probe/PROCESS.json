@@ -1,0 +1,9 @@
+{
+  "pid": 3927709,
+  "pgid": 3927709,
+  "source": "6cf27cefc91afc7ab753c3fd9d8c5c5bc2f0cbf7",
+  "command": [
+    "node",
+    "/tmp/hpc-deadline-probe.cjs"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/version",
+    "-run",
+    "TestExternalHelperPathsAndLockRemainBounded",
+    "-count=1",
+    "-v"
+  ],
+  "root": "/tmp/wt-coder56-delivery-backlog-p2bc-20261203",
+  "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+  "start": "2026-12-03T20:28:48.335552+00:00",
+  "uid": 1001,
+  "environment": "allowlist; officialGo1.22.2 lockedPython3.12.3; no inheritedSH/DINGWEI or production credentials; explicitfreshHOME/WP/shortTMPDIR",
+  "status_before": "",
+  "load_start": [
+    3.57763671875,
+    5.17919921875,
+    5.607421875
+  ],
+  "source_after": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+  "rc": 0,
+  "end": "2026-12-03T20:28:49.061494+00:00",
+  "load_end": [
+    3.57763671875,
+    5.17919921875,
+    5.607421875
+  ],
+  "status_after": ""
+}

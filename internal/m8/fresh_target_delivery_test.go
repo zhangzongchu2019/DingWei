@@ -214,7 +214,7 @@ func TestFreshTargetRouteSeesCapabilityResolvedBeforeItsPendingInsert(t *testing
 	}
 }
 
-func TestCapabilityPendingCleanupPeriodicSweepExpiresNeverReconnectedDelivery(t *testing.T) {
+func TestCapabilityPendingCleanupPeriodicSweepRetainsNeverReconnectedDelivery(t *testing.T) {
 	h, db, ctx := newTestHub(t)
 	now := time.Now().UTC()
 	delivery := model.SessionDelivery{
@@ -242,9 +242,9 @@ func TestCapabilityPendingCleanupPeriodicSweepExpiresNeverReconnectedDelivery(t 
 	// proves the periodic path, which is the only path for a target that never
 	// reconnects and therefore never re-reports a capability.
 	ticks <- now
-	waitFor(t, time.Second, "periodic cleanup expires never-reconnected delivery", func() bool {
+	waitFor(t, time.Second, "periodic cleanup retains unconfirmed delivery", func() bool {
 		got, _ := db.GetSessionDelivery(ctx, delivery.ID)
-		return got != nil && got.State == "dead" && got.LastError == "delivery_capability_unconfirmed_expired"
+		return got != nil && got.State == capabilityPendingState && got.LastError == ""
 	})
 	close(stop)
 	select {
@@ -315,6 +315,15 @@ func TestFreshTargetFailureNotifiesActualOnlineSender(t *testing.T) {
 					t.Fatal(err)
 				}
 				h.expireCapabilityPendingDeliveries(ctx, time.Now().UTC())
+				row, err := db.GetSessionDelivery(ctx, "dw-dlv-expiry-notice")
+				if err != nil || row == nil || row.State != capabilityPendingState {
+					t.Fatalf("pending age terminated: %+v %v", row, err)
+				}
+				notice, err := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID(row.ID))
+				if err != nil || notice != nil {
+					t.Fatalf("false unconfirmed expiry notice: %+v %v", notice, err)
+				}
+				return
 			}
 
 			notice := readEnvelopeOfType(t, ctx, source, "delivery_status")
@@ -325,7 +334,7 @@ func TestFreshTargetFailureNotifiesActualOnlineSender(t *testing.T) {
 	}
 }
 
-func TestFreshTargetNewStartupSweepExpiresRealEnvelope(t *testing.T) {
+func TestFreshTargetNewStartupSweepRetainsRealEnvelope(t *testing.T) {
 	ctx := context.Background()
 	db, err := store.OpenSQLite(filepath.Join(t.TempDir(), "fresh-startup-real-envelope.db"))
 	if err != nil {
@@ -357,12 +366,12 @@ func TestFreshTargetNewStartupSweepExpiresRealEnvelope(t *testing.T) {
 	h := New(db, ConsoleAuthDisabled())
 	defer h.Close()
 	got, err := db.GetSessionDelivery(ctx, delivery.ID)
-	if err != nil || got == nil || got.State != "dead" || got.LastError != "delivery_capability_unconfirmed_expired" {
+	if err != nil || got == nil || got.State != capabilityPendingState || got.LastError != "" {
 		t.Fatalf("New startup sweep real-envelope delivery=%+v err=%v", got, err)
 	}
 }
 
-func TestFreshTargetStartupSweepNotifiesActualOnlineSource(t *testing.T) {
+func TestFreshTargetStartupSweepDoesNotFalselyNotifyOnlineSource(t *testing.T) {
 	h, db, ctx := newTestHub(t)
 	// New starts the same one-shot sweep before a process can accept a source
 	// websocket. Stop that empty initial worker, re-arm its once guard, then
@@ -399,12 +408,11 @@ func TestFreshTargetStartupSweepNotifiesActualOnlineSource(t *testing.T) {
 	}
 	h.startCapabilityPendingCleanup()
 	got, err := db.GetSessionDelivery(ctx, delivery.ID)
-	if err != nil || got == nil || got.State != "dead" || got.LastError != "delivery_capability_unconfirmed_expired" {
+	if err != nil || got == nil || got.State != capabilityPendingState || got.LastError != "" {
 		t.Fatalf("startup sweep delivery=%+v err=%v", got, err)
 	}
-	notice := readEnvelopeOfType(t, ctx, source, "delivery_status")
-	if metaString(notice.Meta, "reason_code") != "delivery_capability_unconfirmed_expired" || metaString(notice.Meta, "delivery_id") != delivery.ID {
-		t.Fatalf("startup sweep sender failure notice=%+v", notice)
+	if notice, err := db.GetSessionDelivery(ctx, model.FailureNoticeDeliveryID(delivery.ID)); err != nil || notice != nil {
+		t.Fatalf("startup false expiry notice: %+v %v", notice, err)
 	}
 }
 

@@ -1,0 +1,62 @@
+{
+  "review_commit": "174723f2e5a4da0dc9f272425cc46e514904e821",
+  "host_label": "VM-4-12-ubuntu",
+  "os": "Ubuntu 24.04.4 LTS (Noble Numbat)",
+  "architecture": "x86_64",
+  "raw_missing_libraries": {
+    "console-pwa-webkit.startup.stderr": [
+      "libgtk-4.so.1",
+      "libgraphene-1.0.so.0",
+      "libxslt.so.1",
+      "libevent-2.1.so.7",
+      "libgstallocators-1.0.so.0",
+      "libgstapp-1.0.so.0",
+      "libgstpbutils-1.0.so.0",
+      "libgstaudio-1.0.so.0",
+      "libgsttag-1.0.so.0",
+      "libgstvideo-1.0.so.0",
+      "libgstgl-1.0.so.0",
+      "libgstcodecparsers-1.0.so.0",
+      "libgstfft-1.0.so.0",
+      "libavif.so.16",
+      "libharfbuzz-icu.so.0",
+      "libwayland-server.so.0",
+      "libmanette-0.2.so.0",
+      "libenchant-2.so.2",
+      "libsecret-1.so.0",
+      "libhyphen.so.0",
+      "libGLESv2.so.2",
+      "libx264.so"
+    ],
+    "console-pwa-real-webkit.startup.stderr": [
+      "libgtk-4.so.1",
+      "libgraphene-1.0.so.0",
+      "libxslt.so.1",
+      "libevent-2.1.so.7",
+      "libgstallocators-1.0.so.0",
+      "libgstapp-1.0.so.0",
+      "libgstpbutils-1.0.so.0",
+      "libgstaudio-1.0.so.0",
+      "libgsttag-1.0.so.0",
+      "libgstvideo-1.0.so.0",
+      "libgstgl-1.0.so.0",
+      "libgstcodecparsers-1.0.so.0",
+      "libgstfft-1.0.so.0",
+      "libavif.so.16",
+      "libharfbuzz-icu.so.0",
+      "libwayland-server.so.0",
+      "libmanette-0.2.so.0",
+      "libenchant-2.so.2",
+      "libsecret-1.so.0",
+      "libhyphen.so.0",
+      "libGLESv2.so.2",
+      "libx264.so"
+    ]
+  },
+  "original_classification": "ENVIRONMENT_NOT_RUN, not product failure; preserve original rc3",
+  "installability_claim": "apt-cache has candidates for the reported dependency set; sudo -n true returned rc=0 for uid 1001. No packages installed.",
+  "original_two_rcs": {
+    "console_pwa_webkit": "rc=3, environment unavailable before test execution",
+    "console_pwa_real_webkit": "rc=3, environment unavailable before test execution"
+  }
+}

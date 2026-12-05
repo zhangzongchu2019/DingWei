@@ -1,0 +1,12 @@
+{
+  "pid": 3944440,
+  "pgid": 3944440,
+  "source": "dedfbd85b12f9df23586dac5b2d00c7c258cde9f",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_inbox_progress.InboxProjectionNegotiationTest"
+  ]
+}

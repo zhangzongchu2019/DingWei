@@ -1,0 +1,14 @@
+{
+  "pid": 3909414,
+  "pgid": 3909414,
+  "source": "63bc968d91c17ea761988415b0c7924ff7455cf8",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_inbox_progress",
+    "test_delivery_status",
+    "test_dispatch_lifecycle"
+  ]
+}

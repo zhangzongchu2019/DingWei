@@ -1,0 +1,28 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "^TestMentionReplyMirror$",
+    "-count=1",
+    "-timeout=90s",
+    "-json"
+  ],
+  "phase": "implementation",
+  "label": "mention-contract",
+  "uid": 1001,
+  "start": "2026-12-03T13:44:35.817511+00:00",
+  "source": "a5ae9b461f1bf9a09bff48527011e649603ed8ea",
+  "dirty": true,
+  "input_diff_sha256": "dae016c6154e687a4ab935eb53f3592aa6353b2df8234b38f6ee049f7de4cd8d",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2BC isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.iyd22peb",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    2.61865234375,
+    3.81494140625,
+    4.513671875
+  ],
+  "status_before": " M internal/m8/view_mention_reply_test.go\n M openspec/changes/delivery-backlog-p2bc/tasks.md\n"
+}

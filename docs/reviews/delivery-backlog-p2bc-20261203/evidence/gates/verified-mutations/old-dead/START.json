@@ -1,0 +1,28 @@
+{
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-run",
+    "^TestDeliveryPersistenceOldDeadOnlyInventoryNoResurrection$",
+    "-count=1",
+    "-timeout=5m",
+    "-json"
+  ],
+  "phase": "verified-mutations",
+  "label": "old-dead",
+  "uid": 1001,
+  "start": "2026-12-03T14:01:44.817959+00:00",
+  "source": "7854288c06e15920a63e7ba3c61404f453324d19",
+  "dirty": true,
+  "input_diff_sha256": "b2cb8fd1b713ad4e71c34dabb59b0769f48a7b2aa8eee6bf2cd8747355c876de",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; S-DELIVERY-BACKLOG-P2BC isolated implementation gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/crl.vru0rrig",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    10.17236328125,
+    6.67431640625,
+    5.20263671875
+  ],
+  "status_before": " M internal/store/sqlite.go\n"
+}

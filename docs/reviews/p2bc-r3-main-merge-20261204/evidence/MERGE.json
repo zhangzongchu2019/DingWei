@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-04T19:02:35.048125+00:00",
+  "thread": "01a23f5b-5b74-7b23-ab16-03e8c4c6eefe",
+  "target_main": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+  "p2bc": {
+    "before": "3b618c597e8667b8867aa604ea3f42d670fd9d61",
+    "merge_source": "36ec8c3a6dd2fddcb7becc3a53b1b6491259f2db",
+    "tree": "4b481198741db99fbbed0fc2628209a22f57c7a5",
+    "parents": "3b618c597e8667b8867aa604ea3f42d670fd9d61 c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+    "incoming_go_files": [
+      "internal/m8/console_feishu_contacts.go",
+      "internal/m8/feishu_contact_ttl_test.go",
+      "internal/version/helper_0233_test.go",
+      "internal/version/version.go",
+      "internal/version/version_test.go"
+    ],
+    "predicted_merge_tree": "4b481198741db99fbbed0fc2628209a22f57c7a5"
+  },
+  "lite": {
+    "tip": "8afe20e29bc84d5b4909410e9b1005900a770a9a",
+    "existing_merge": "baa4ec3f24bc4fd14bc0ae03e39748b7bf9ad806",
+    "existing_merge_parents": "4d13d28cc0fd5a6beaa5b72d0892f84199cea2a8 c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+    "already_included": true,
+    "repeat_merge": "NOT_NEEDED",
+    "status": ""
+  }
+}

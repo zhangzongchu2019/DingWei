@@ -1,0 +1,20 @@
+[
+  {
+    "cmd": [
+      "dpkg-query",
+      "-W",
+      "-f",
+      "${Package}\t${Version}\n",
+      "ubuntu-keyring"
+    ],
+    "rc": 0
+  },
+  {
+    "cmd": [
+      "dpkg",
+      "--verify",
+      "ubuntu-keyring"
+    ],
+    "rc": 0
+  }
+]

@@ -1,0 +1,24 @@
+Package: libhyphen0
+Architecture: amd64
+Version: 2.8.8-7build3
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: hyphen
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian LibreOffice Maintainers <debian-openoffice@lists.debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 75
+Depends: libc6 (>= 2.14)
+Filename: pool/main/h/hyphen/libhyphen0_2.8.8-7build3_amd64.deb
+Size: 26516
+MD5sum: ee518786ca1793b1e6473e423b8590ef
+SHA1: 51ae2a4b35c0269e767b2032dab379ed833eecf2
+SHA256: b508d3a5da168ddb2ae6e79ea0521ba64cd121285db0ece438d0bd56ba628556
+SHA512: 26e1fbfd3d6058b2d4a10c92c4f7d618138721699bcac6bdcb22dd94b36b1e5ae60948314c921468b1a433e01a64b9844b453fd83d3c0ba4fdaae8b8eb14fafa
+Homepage: https://github.com/hunspell/hyphen
+Description: ALTLinux hyphenation library - shared library
+Task: ubuntu-desktop-minimal, ubuntu-desktop, ubuntu-desktop-raspi, kubuntu-desktop, kubuntu-full, xubuntu-minimal, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+Description-md5: bb218ffba1389cf37f660faeb909cdbc
+

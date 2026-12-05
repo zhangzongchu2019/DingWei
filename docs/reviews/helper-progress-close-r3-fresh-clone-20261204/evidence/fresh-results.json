@@ -1,0 +1,89 @@
+{
+  "tip": "6dca6b2e98851acb674e969f32049ed0706b90b0",
+  "utc": "2026-12-04T21:32:49.649836+00:00",
+  "clone_method": "fresh remote SSH single-branch clone, no reference/alternates/hardlink",
+  "peer_evidence_fetch": [
+    "git",
+    "fetch",
+    "origin",
+    "174723f2e5a4da0dc9f272425cc46e514904e821"
+  ],
+  "initial_verifier_missing_peer_commit_rc": 1,
+  "results": [
+    {
+      "dir": "docs/reviews/delivery-backlog-p2bc-20261203",
+      "gate": "sha256",
+      "rc": 0,
+      "items": 598
+    },
+    {
+      "dir": "docs/reviews/helper-progress-close-20261203",
+      "gate": "sha256",
+      "rc": 0,
+      "items": 1304
+    },
+    {
+      "dir": "docs/reviews/helper-progress-close-r2-20261204",
+      "gate": "sha256",
+      "rc": 0,
+      "items": 77
+    },
+    {
+      "dir": "docs/reviews/helper-progress-close-r2-followup-20261204",
+      "gate": "sha256",
+      "rc": 0,
+      "items": 275
+    },
+    {
+      "dir": "docs/reviews/helper-progress-close-r2-layout-attribution-20261204",
+      "gate": "sha256",
+      "rc": 0,
+      "items": 24
+    },
+    {
+      "dir": "docs/reviews/helper-progress-close-r2-safari-attribution-20261204",
+      "gate": "sha256",
+      "rc": 0,
+      "items": 24
+    },
+    {
+      "dir": "docs/reviews/helper-progress-close-r3-20261204",
+      "gate": "sha256",
+      "rc": 0,
+      "items": 60
+    },
+    {
+      "dir": "docs/reviews/helper-progress-close-r3-index-followup-20261204",
+      "gate": "sha256",
+      "rc": 0,
+      "items": 9
+    },
+    {
+      "dir": "docs/reviews/p2bc-r3-main-merge-20261204",
+      "gate": "sha256",
+      "rc": 0,
+      "items": 51
+    },
+    {
+      "dir": "docs/reviews/helper-progress-close-r2-followup-20261204",
+      "gate": "verify",
+      "rc": 0
+    },
+    {
+      "dir": "docs/reviews/helper-progress-close-r3-20261204",
+      "gate": "verify",
+      "rc": 0
+    },
+    {
+      "dir": "docs/reviews/helper-progress-close-r3-index-followup-20261204",
+      "gate": "verify",
+      "rc": 0
+    },
+    {
+      "dir": "docs/reviews/p2bc-r3-main-merge-20261204",
+      "gate": "verify",
+      "rc": 0
+    }
+  ],
+  "clean": true
+}

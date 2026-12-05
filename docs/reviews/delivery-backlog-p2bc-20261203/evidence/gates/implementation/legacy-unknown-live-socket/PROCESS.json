@@ -1,0 +1,16 @@
+{
+  "pid": 3566039,
+  "pgid": 3566039,
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "./internal/m8",
+    "-run",
+    "LegacyNonretryable|TestMentionReplyMirror|DeliveryPersistenceNeverReplays|RetryableFailedDeliverySurvives",
+    "-count=1",
+    "-timeout=3m",
+    "-json"
+  ],
+  "source": "339837f3ca9c90dc9a0b4950caf145a5fdb36ead"
+}

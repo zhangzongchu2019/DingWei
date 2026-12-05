@@ -1,0 +1,326 @@
+[
+  {
+    "profile": "claude",
+    "case": "deadline",
+    "iteration": 1,
+    "cmd": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_dispatch_lifecycle.AdmissionDeadlineTest.test_missing_accepted_uses_admission_deadline_and_recovers"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T07:08:31.167541+00:00",
+    "end": "2026-12-04T07:08:31.507442+00:00",
+    "TMPDIR": "/data/ai-dev-data/c56bc2/d-claude/t",
+    "log": "diag-claude-deadline-1.log"
+  },
+  {
+    "profile": "claude",
+    "case": "deadline",
+    "iteration": 2,
+    "cmd": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_dispatch_lifecycle.AdmissionDeadlineTest.test_missing_accepted_uses_admission_deadline_and_recovers"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T07:08:31.507663+00:00",
+    "end": "2026-12-04T07:08:31.787625+00:00",
+    "TMPDIR": "/data/ai-dev-data/c56bc2/d-claude/t",
+    "log": "diag-claude-deadline-2.log"
+  },
+  {
+    "profile": "claude",
+    "case": "deadline",
+    "iteration": 3,
+    "cmd": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_dispatch_lifecycle.AdmissionDeadlineTest.test_missing_accepted_uses_admission_deadline_and_recovers"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T07:08:31.787905+00:00",
+    "end": "2026-12-04T07:08:32.065624+00:00",
+    "TMPDIR": "/data/ai-dev-data/c56bc2/d-claude/t",
+    "log": "diag-claude-deadline-3.log"
+  },
+  {
+    "profile": "claude",
+    "case": "sqlite",
+    "iteration": 1,
+    "cmd": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_sqlite_connection_lifetime.SQLiteLifetimeTests.test_gc_disabled_rlimit128_all_openers_and_long_run"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T07:08:32.065896+00:00",
+    "end": "2026-12-04T07:08:49.881621+00:00",
+    "TMPDIR": "/data/ai-dev-data/c56bc2/d-claude/t",
+    "log": "diag-claude-sqlite-1.log"
+  },
+  {
+    "profile": "claude",
+    "case": "sqlite",
+    "iteration": 2,
+    "cmd": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_sqlite_connection_lifetime.SQLiteLifetimeTests.test_gc_disabled_rlimit128_all_openers_and_long_run"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T07:08:49.881893+00:00",
+    "end": "2026-12-04T07:09:07.483857+00:00",
+    "TMPDIR": "/data/ai-dev-data/c56bc2/d-claude/t",
+    "log": "diag-claude-sqlite-2.log"
+  },
+  {
+    "profile": "claude",
+    "case": "sqlite",
+    "iteration": 3,
+    "cmd": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_sqlite_connection_lifetime.SQLiteLifetimeTests.test_gc_disabled_rlimit128_all_openers_and_long_run"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T07:09:07.484159+00:00",
+    "end": "2026-12-04T07:09:25.144705+00:00",
+    "TMPDIR": "/data/ai-dev-data/c56bc2/d-claude/t",
+    "log": "diag-claude-sqlite-3.log"
+  },
+  {
+    "profile": "claude",
+    "case": "guide",
+    "iteration": 1,
+    "cmd": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T07:09:25.145014+00:00",
+    "end": "2026-12-04T07:09:25.680066+00:00",
+    "TMPDIR": "/data/ai-dev-data/c56bc2/d-claude/t",
+    "log": "diag-claude-guide-1.log"
+  },
+  {
+    "profile": "claude",
+    "case": "guide",
+    "iteration": 2,
+    "cmd": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T07:09:25.680375+00:00",
+    "end": "2026-12-04T07:09:26.203706+00:00",
+    "TMPDIR": "/data/ai-dev-data/c56bc2/d-claude/t",
+    "log": "diag-claude-guide-2.log"
+  },
+  {
+    "profile": "claude",
+    "case": "guide",
+    "iteration": 3,
+    "cmd": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T07:09:26.204066+00:00",
+    "end": "2026-12-04T07:09:26.747541+00:00",
+    "TMPDIR": "/data/ai-dev-data/c56bc2/d-claude/t",
+    "log": "diag-claude-guide-3.log"
+  },
+  {
+    "profile": "codex",
+    "case": "deadline",
+    "iteration": 1,
+    "cmd": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_dispatch_lifecycle.AdmissionDeadlineTest.test_missing_accepted_uses_admission_deadline_and_recovers"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T07:09:26.748009+00:00",
+    "end": "2026-12-04T07:09:27.056692+00:00",
+    "TMPDIR": "/data/ai-dev-data/c56bc2/d-codex/t",
+    "log": "diag-codex-deadline-1.log"
+  },
+  {
+    "profile": "codex",
+    "case": "deadline",
+    "iteration": 2,
+    "cmd": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_dispatch_lifecycle.AdmissionDeadlineTest.test_missing_accepted_uses_admission_deadline_and_recovers"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T07:09:27.057461+00:00",
+    "end": "2026-12-04T07:09:27.365761+00:00",
+    "TMPDIR": "/data/ai-dev-data/c56bc2/d-codex/t",
+    "log": "diag-codex-deadline-2.log"
+  },
+  {
+    "profile": "codex",
+    "case": "deadline",
+    "iteration": 3,
+    "cmd": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_dispatch_lifecycle.AdmissionDeadlineTest.test_missing_accepted_uses_admission_deadline_and_recovers"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T07:09:27.366092+00:00",
+    "end": "2026-12-04T07:09:27.666015+00:00",
+    "TMPDIR": "/data/ai-dev-data/c56bc2/d-codex/t",
+    "log": "diag-codex-deadline-3.log"
+  },
+  {
+    "profile": "codex",
+    "case": "sqlite",
+    "iteration": 1,
+    "cmd": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_sqlite_connection_lifetime.SQLiteLifetimeTests.test_gc_disabled_rlimit128_all_openers_and_long_run"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T07:09:27.666389+00:00",
+    "end": "2026-12-04T07:09:44.979863+00:00",
+    "TMPDIR": "/data/ai-dev-data/c56bc2/d-codex/t",
+    "log": "diag-codex-sqlite-1.log"
+  },
+  {
+    "profile": "codex",
+    "case": "sqlite",
+    "iteration": 2,
+    "cmd": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_sqlite_connection_lifetime.SQLiteLifetimeTests.test_gc_disabled_rlimit128_all_openers_and_long_run"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T07:09:44.980254+00:00",
+    "end": "2026-12-04T07:10:02.359771+00:00",
+    "TMPDIR": "/data/ai-dev-data/c56bc2/d-codex/t",
+    "log": "diag-codex-sqlite-2.log"
+  },
+  {
+    "profile": "codex",
+    "case": "sqlite",
+    "iteration": 3,
+    "cmd": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_sqlite_connection_lifetime.SQLiteLifetimeTests.test_gc_disabled_rlimit128_all_openers_and_long_run"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T07:10:02.360147+00:00",
+    "end": "2026-12-04T07:10:20.407399+00:00",
+    "TMPDIR": "/data/ai-dev-data/c56bc2/d-codex/t",
+    "log": "diag-codex-sqlite-3.log"
+  },
+  {
+    "profile": "codex",
+    "case": "guide",
+    "iteration": 1,
+    "cmd": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T07:10:20.407786+00:00",
+    "end": "2026-12-04T07:10:20.916962+00:00",
+    "TMPDIR": "/data/ai-dev-data/c56bc2/d-codex/t",
+    "log": "diag-codex-guide-1.log"
+  },
+  {
+    "profile": "codex",
+    "case": "guide",
+    "iteration": 2,
+    "cmd": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T07:10:20.917379+00:00",
+    "end": "2026-12-04T07:10:21.425411+00:00",
+    "TMPDIR": "/data/ai-dev-data/c56bc2/d-codex/t",
+    "log": "diag-codex-guide-2.log"
+  },
+  {
+    "profile": "codex",
+    "case": "guide",
+    "iteration": 3,
+    "cmd": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T07:10:21.425793+00:00",
+    "end": "2026-12-04T07:10:21.924006+00:00",
+    "TMPDIR": "/data/ai-dev-data/c56bc2/d-codex/t",
+    "log": "diag-codex-guide-3.log"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "cmd": [
+    "sudo",
+    "-n",
+    "true"
+  ],
+  "rc": 0,
+  "stdout": "",
+  "stderr": "sudo: unable to resolve host VM-4-12-ubuntu: Temporary failure in name resolution\n"
+}

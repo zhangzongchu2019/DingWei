@@ -1,0 +1,31 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_inbox_progress.InboxProgressTest.test_unknown_receipt_early_return_closes_progress_without_replay",
+    "test_inbox_progress.InboxProgressTest.test_native_processed_early_return_closes_observational_progress",
+    "test_inbox_progress.InboxProgressTest.test_all_unknown_writers_close_progress_and_keep_unknown_ack",
+    "test_inbox_progress.InboxProgressTest.test_lifecycle_projection_does_not_call_old_unknown_model_work"
+  ],
+  "root": "/tmp/wt-coder56-delivery-backlog-p2bc-20261203",
+  "source": "b411016d9834ab57e3ca5e6faeff7c9d7251ecee",
+  "start": "2026-12-03T19:37:30.592723+00:00",
+  "uid": 1001,
+  "environment": "allowlist; officialGo1.22.2 lockedPython3.12.3; no inheritedSH/DINGWEI or production credentials; explicitfreshHOME/WP/shortTMPDIR",
+  "status_before": "",
+  "load_start": [
+    2.68359375,
+    2.845703125,
+    3.7041015625
+  ],
+  "rc": 1,
+  "end": "2026-12-03T19:37:32.061078+00:00",
+  "load_end": [
+    2.68359375,
+    2.845703125,
+    3.7041015625
+  ],
+  "status_after": ""
+}

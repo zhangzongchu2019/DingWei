@@ -1,0 +1,95 @@
+[
+  {
+    "label": "mcp-child-candidate-count3",
+    "source": "cb36fa3d89ab70fa9f92674e371dcb1e6da17a72",
+    "cmd": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "^TestDesktopMCPRoundTripAcrossRealHub$/^enrolled_stop_hook$",
+      "-count=3",
+      "-timeout=5m",
+      "-json"
+    ],
+    "rc": 1,
+    "start": "2026-12-04T09:02:28.958867+00:00",
+    "end": "2026-12-04T09:02:32.752585+00:00",
+    "TMPDIR": "/tmp/cb3pg",
+    "status_after": ""
+  },
+  {
+    "label": "mcp-child-main1d-count3",
+    "source": "1d5941bc690182d7c54250833e665229f9614cb5",
+    "cmd": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "^TestDesktopMCPRoundTripAcrossRealHub$/^enrolled_stop_hook$",
+      "-count=3",
+      "-timeout=5m",
+      "-json"
+    ],
+    "rc": 1,
+    "start": "2026-12-04T09:02:33.053788+00:00",
+    "end": "2026-12-04T09:02:56.315342+00:00",
+    "TMPDIR": "/tmp/cb3pg",
+    "status_after": ""
+  },
+  {
+    "label": "mcp-child-candidate-real-tmp-count3",
+    "source": "cb36fa3d89ab70fa9f92674e371dcb1e6da17a72",
+    "cmd": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "^TestDesktopMCPRoundTripAcrossRealHub$/^enrolled_stop_hook$",
+      "-count=3",
+      "-timeout=5m",
+      "-json"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T09:02:56.488623+00:00",
+    "end": "2026-12-04T09:03:00.867240+00:00",
+    "TMPDIR": "/tmp/cb3pgr",
+    "status_after": ""
+  },
+  {
+    "label": "mcp-child-main1d-real-tmp-count3",
+    "source": "1d5941bc690182d7c54250833e665229f9614cb5",
+    "cmd": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "^TestDesktopMCPRoundTripAcrossRealHub$/^enrolled_stop_hook$",
+      "-count=3",
+      "-timeout=5m",
+      "-json"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T09:03:01.030857+00:00",
+    "end": "2026-12-04T09:03:05.591407+00:00",
+    "TMPDIR": "/tmp/cb3pgr",
+    "status_after": ""
+  },
+  {
+    "label": "pg-recheck-internal-m8",
+    "source": "cb36fa3d89ab70fa9f92674e371dcb1e6da17a72",
+    "cmd": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-count=1",
+      "-timeout=45m",
+      "-json"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T09:03:05.756702+00:00",
+    "end": "2026-12-04T09:12:19.277216+00:00",
+    "TMPDIR": "/tmp/cb3pgr",
+    "status_after": ""
+  }
+]

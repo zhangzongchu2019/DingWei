@@ -1,0 +1,5 @@
+280019189760	/tmp
+du: cannot read directory '/data/ai-dev-data/c56bc3/apt/archives/partial': Permission denied
+du: cannot read directory '/data/ai-dev-data/c56bc3/apt/lists/partial': Permission denied
+164178702336	/data/ai-dev-data
+6485667840	/home/dev

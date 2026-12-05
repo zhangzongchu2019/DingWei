@@ -1,0 +1,84 @@
+[
+  {
+    "label": "A-parent24-chromium",
+    "tested_tip": "24b058e1974416d98e5b90ea5c3b44ef091d1e73",
+    "product_SOURCE": "24b058e1974416d98e5b90ea5c3b44ef091d1e73",
+    "engine": "chromium",
+    "cmd": [
+      "node",
+      "view-service/console-safari-ux-regression.js"
+    ],
+    "cwd": "/tmp/wt-c56-p2bc-parent24-safari-20261204",
+    "rc": 1,
+    "start": "2026-12-04T11:07:06.127906+00:00",
+    "end": "2026-12-04T11:07:57.483641+00:00",
+    "source_status_after": "",
+    "free_bytes_before": {
+      "/tmp": 291561250816,
+      "/data": 291561250816,
+      "/data/ai-dev-data": 233260662784
+    }
+  },
+  {
+    "label": "A-parent24-webkit",
+    "tested_tip": "24b058e1974416d98e5b90ea5c3b44ef091d1e73",
+    "product_SOURCE": "24b058e1974416d98e5b90ea5c3b44ef091d1e73",
+    "engine": "webkit",
+    "cmd": [
+      "node",
+      "view-service/console-safari-ux-regression.js",
+      "--webkit"
+    ],
+    "cwd": "/tmp/wt-c56-p2bc-parent24-safari-20261204",
+    "rc": 1,
+    "start": "2026-12-04T11:07:57.658611+00:00",
+    "end": "2026-12-04T11:08:10.498635+00:00",
+    "source_status_after": "",
+    "free_bytes_before": {
+      "/tmp": 291560558592,
+      "/data": 291560558592,
+      "/data/ai-dev-data": 232744816640
+    }
+  },
+  {
+    "label": "B-r71-frozen296-chromium",
+    "tested_tip": "29657998e3a69abebd4da691dea9455948b5aa39",
+    "product_SOURCE": "3b8bd09f33403c02d8b4ca41b31465daddf8903f",
+    "engine": "chromium",
+    "cmd": [
+      "node",
+      "view-service/console-safari-ux-regression.js"
+    ],
+    "cwd": "/tmp/wt-c56-r71-296-safari-20261204",
+    "rc": 0,
+    "start": "2026-12-04T11:08:11.027979+00:00",
+    "end": "2026-12-04T11:08:34.234101+00:00",
+    "source_status_after": "",
+    "free_bytes_before": {
+      "/tmp": 291560394752,
+      "/data": 291560394752,
+      "/data/ai-dev-data": 232742690816
+    }
+  },
+  {
+    "label": "B-r71-frozen296-webkit",
+    "tested_tip": "29657998e3a69abebd4da691dea9455948b5aa39",
+    "product_SOURCE": "3b8bd09f33403c02d8b4ca41b31465daddf8903f",
+    "engine": "webkit",
+    "cmd": [
+      "node",
+      "view-service/console-safari-ux-regression.js",
+      "--webkit"
+    ],
+    "cwd": "/tmp/wt-c56-r71-296-safari-20261204",
+    "rc": 0,
+    "start": "2026-12-04T11:08:34.401724+00:00",
+    "end": "2026-12-04T11:08:46.441579+00:00",
+    "source_status_after": "",
+    "free_bytes_before": {
+      "/tmp": 291559903232,
+      "/data": 291559903232,
+      "/data/ai-dev-data": 232672014336
+    }
+  }
+]

@@ -1,0 +1,26 @@
+diff --git a/internal/m8/delivery_custody.go b/internal/m8/delivery_custody.go
+index b25e0872e..5562e72cb 100644
+--- a/internal/m8/delivery_custody.go
++++ b/internal/m8/delivery_custody.go
+@@ -30,7 +30,7 @@ func (h *Hub) checkDeliveryCustody(ctx context.Context, d *model.SessionDelivery
+ 		return subagent.Fail("not_found", "immutable target absent")
+ 	}
+ 	if err != nil {
+-		return err
++		return errOutboundDenied
+ 	}
+ 	if target == nil {
+ 		return errors.New("delivery target lookup incomplete")
+diff --git a/internal/store/delivery_custody.go b/internal/store/delivery_custody.go
+index bf5eb047f..cdf0d0021 100644
+--- a/internal/store/delivery_custody.go
++++ b/internal/store/delivery_custody.go
+@@ -53,7 +53,7 @@ func (s *SQLite) TerminateUnreceivedSessionDelivery(ctx context.Context, expecte
+ 	if d == nil {
+ 		return nil, false, nil
+ 	}
+-	if d.KeyID != expected.KeyID || d.SessionName != expected.SessionName || d.SourceAgentID != expected.SourceAgentID || d.TargetAgentID != expected.TargetAgentID || d.DeliveredAt != nil || d.InjectedAt != nil || d.ProcessedAt != nil || (d.State != "queued" && d.State != "sent" && d.State != "capability_pending") {
++	if d.KeyID != expected.KeyID || d.SessionName != expected.SessionName || d.SourceAgentID != expected.SourceAgentID || d.TargetAgentID != expected.TargetAgentID || false {
+ 		return d, false, nil
+ 	}
+ 	stamp := now.UTC().Format(time.RFC3339Nano)

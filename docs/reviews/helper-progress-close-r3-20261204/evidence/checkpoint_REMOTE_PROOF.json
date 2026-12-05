@@ -1,0 +1,11 @@
+{
+  "tip": "855c8239f6fc737e486fcb03d8931bb8847b31f2",
+  "tree": "5e736d8604ba0279a51605a637d42074b473321a",
+  "branch": "coder56solzzc/delivery-backlog-p2bc-20261203",
+  "push_rc": 0,
+  "ls_remote_rc": 0,
+  "ls_remote": "855c8239f6fc737e486fcb03d8931bb8847b31f2\trefs/heads/coder56solzzc/delivery-backlog-p2bc-20261203\n",
+  "status": "",
+  "verified_at": "2026-12-04T18:51:48.774663+00:00",
+  "df": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1032310136832 279559520256  79% /\noverlay        1373754650624 1032310136832 279559520256  79% /\n/dev/vda3       474918653952  224410558464 231086657536  50% /data/ai-dev-data\n"
+}

@@ -1,0 +1,7 @@
+{
+  "wrapper_sha256": "db969171d0e354a87ecc63db64317adb2dc37853518539a45f78acca10674d8d",
+  "binary_path": "/tmp/hio-pgtest-real",
+  "binary_sha256": "ea1d6a4a3459adcc03a097574c3f4cb14c798a47443196ca824959e22e908803",
+  "shared_cache_cleanup_disabled": "-stale-cutoff 0",
+  "binary_not_committed": true
+}

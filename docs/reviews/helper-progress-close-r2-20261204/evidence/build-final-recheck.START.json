@@ -1,0 +1,14 @@
+{
+  "source": "5c1c9cc6b69fc14fa307ec290664842548d93898",
+  "cmd": [
+    "bash",
+    "scripts/run-build-tests.sh"
+  ],
+  "utc": "2026-12-04T07:10:22.007467+00:00",
+  "status": "",
+  "free_bytes": {
+    "/tmp": 297924194304,
+    "/data/ai-dev-data": 232619319296
+  },
+  "reason": "full build remains red; all count3 timing diagnostics passed; complete recheck without concurrent disk scan"
+}

@@ -1,0 +1,24 @@
+Package: libxslt1.1
+Source: libxslt
+Priority: optional
+Section: libs
+Installed-Size: 417
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Architecture: amd64
+Version: 1.1.39-0exp1ubuntu0.24.04.3
+Depends: libc6 (>= 2.38), libgcrypt20 (>= 1.10.0), libxml2 (>= 2.9.0)
+Filename: pool/main/libx/libxslt/libxslt1.1_1.1.39-0exp1ubuntu0.24.04.3_amd64.deb
+Size: 167806
+MD5sum: 86b34389f2aa481c4e3f371b01f46c9f
+SHA1: 6e4eecd1d7c7f4e75c31ccb77576bce0d217113c
+SHA256: e716daf96ea2526cab92e5cc4708739d5f2f4b89fb76782dfda7f49283eeeb40
+SHA512: fdd11e75c0bfe653311be3a5e7ef89e98e4f80451c284d9def3325453b740ac6b8d97acdf1ae9b23c4a4283bbcbe17f30dc547f4266e608730d5534cb2aa17a3
+Homepage: https://gitlab.gnome.org/GNOME/libxslt/-/wikis/home
+Description: XSLT 1.0 processing library - runtime library
+Description-md5: a00a78b7d528f023d0297a93b37a3a68
+Multi-Arch: same
+Original-Maintainer: Debian XML/SGML Group <debian-xml-sgml-pkgs@lists.alioth.debian.org>
+Origin: Ubuntu
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Task: ubuntu-desktop-minimal, ubuntu-desktop, cloud-image, cloud-image, server, ubuntu-server-raspi, postgresql-server, ubuntu-desktop-raspi, kubuntu-desktop, xubuntu-minimal, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop-core, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+

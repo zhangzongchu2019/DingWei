@@ -1,0 +1,6 @@
+=== RUN   TestDeliveryPersistenceTransportAgeDoesNotTerminate
+--- PASS: TestDeliveryPersistenceTransportAgeDoesNotTerminate (0.18s)
+=== RUN   TestDeliveryPersistenceRetryBudgetDoesNotTerminate
+--- PASS: TestDeliveryPersistenceRetryBudgetDoesNotTerminate (0.17s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/store	0.359s

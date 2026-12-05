@@ -1,0 +1,11 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const html=fs.readFileSync('view-service/renderer-canary-sse.html','utf8');
+const block=html.split('// INBOX_LAG_STATE_BEGIN:')[1].split('// INBOX_LAG_STATE_END')[0];
+const code=block.slice(block.indexOf('const inboxLagState'))+';globalThis.state=inboxLagState;';
+const scope={};vm.runInNewContext(code,scope);const s=scope.state;
+const sample={status:'ok',source:'helper_self_report',agent_id:'fixture',connection_seq:1,connection_generation:'a'.repeat(32),sample_instance:'b'.repeat(32),sample_seq:1,disk_not_admitted_count:0,dispatch_unknown_count:2,oldest_wait_ms:null,remaining_fresh_ms:9000,projection_seq:0};
+assert(s.apply(sample,'fixture',0,1000));const original=s.record.deadline;
+s.apply({status:'unknown'},'fixture',2000,2500);
+assert(s.apply({...sample,projection_seq:1,dispatch_unknown_count:1,remaining_fresh_ms:6500},'fixture',3000,3500));
+console.log(JSON.stringify({original_deadline:original,projected_deadline:s.record.deadline}));
+assert(s.record.deadline<=original,'HPC_PROJECTION_AFTER_UNKNOWN_MUST_NOT_RENEW_ORIGINAL_DEADLINE');

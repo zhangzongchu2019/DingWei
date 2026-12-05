@@ -1,0 +1,12 @@
+{
+  "SOURCE": "36ec8c3a6dd2fddcb7becc3a53b1b6491259f2db",
+  "cmd": [
+    "node",
+    "view-service/inbox-lag-regression.js",
+    "--webkit"
+  ],
+  "rc": 0,
+  "start": "2026-12-04T19:23:25.506034+00:00",
+  "end": "2026-12-04T19:23:31.782561+00:00",
+  "status_after": ""
+}

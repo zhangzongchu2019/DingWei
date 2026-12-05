@@ -1,0 +1,10 @@
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#inboxLagStat') to be visible
+    9 × locator resolved to hidden <span id="inboxLagStat" class="status-item" title="helper 上报的模型接收阶段；processed 不等于模型已接收；不代表业务已执行">注入状态未知</span>
+    20 × locator resolved to hidden <span id="inboxLagStat" class="status-item" title="helper 上报的模型接收阶段；processed 不等于模型已接收；不代表业务已执行">已到盘未注入 2 条，最老等待 40 分钟；结果不明 1 条</span>
+    36 × locator resolved to hidden <span id="inboxLagStat" class="status-item" title="helper 上报的模型接收阶段；processed 不等于模型已接收；不代表业务已执行">排队采样已过期</span>
+
+    at /tmp/wt-coder56-delivery-backlog-p2bc-20261203/view-service/inbox-lag-regression.js:28:16 {
+  name: 'TimeoutError'
+}

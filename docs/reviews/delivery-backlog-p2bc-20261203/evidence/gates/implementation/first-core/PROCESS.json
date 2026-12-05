@@ -1,0 +1,14 @@
+{
+  "pid": 3512452,
+  "pgid": 3512452,
+  "command": [
+    "go",
+    "test",
+    "./internal/store",
+    "-run",
+    "^TestDeliveryPersistence",
+    "-count=1",
+    "-v"
+  ],
+  "source": "91471e476e64b520b49c54ed743f7c841498dcd4"
+}

@@ -1,0 +1,118 @@
+{
+  "observed_at": "2026-12-04T11:21:36.575016+00:00",
+  "system_sources": [
+    {
+      "path": "/etc/apt/sources.list",
+      "sha256": "8ce6407d5487bed332b5fcb4aab26dacf3f516d811c26792efb0c67f06f1958b",
+      "bytes": 270,
+      "mtime_utc": "2026-08-07T05:54:41+00:00",
+      "before_first_install": true
+    },
+    {
+      "path": "/etc/apt/sources.list.d/ubuntu.sources",
+      "sha256": "7b88b43009b69b94eb1cfe95b4e09a6de9522a85dbf77a873ce96ceb007b09b2",
+      "bytes": 2553,
+      "mtime_utc": "2026-08-07T05:54:41+00:00",
+      "before_first_install": true
+    }
+  ],
+  "noncredential_config_file_metadata": [
+    {
+      "path": "/etc/apt/apt.conf.d/01-vendor-ubuntu",
+      "sha256": "364d5eeac5475b7dddfd629899ea88b91ed8d8e8e319c29bb9dbd6772e87ed55",
+      "mtime_utc": "2024-03-22T10:11:44+00:00",
+      "contains_task_source_path": false,
+      "modified_after_install_start": false
+    },
+    {
+      "path": "/etc/apt/apt.conf.d/docker-no-languages",
+      "sha256": "5970f921a86106d617c00deb6b2c7e5a37922fda8f2296bf43eebb83a72a2a4a",
+      "mtime_utc": "2026-06-10T02:12:50+00:00",
+      "contains_task_source_path": false,
+      "modified_after_install_start": false
+    },
+    {
+      "path": "/etc/apt/apt.conf.d/docker-disable-periodic-update",
+      "sha256": "76438287a35c23e21dcadba0db4d4aff4be121c581e759ad425c16ed4e4f4dbb",
+      "mtime_utc": "2026-06-10T02:12:50+00:00",
+      "contains_task_source_path": false,
+      "modified_after_install_start": false
+    },
+    {
+      "path": "/etc/apt/apt.conf.d/99agent-retries",
+      "sha256": "71ef31f1fb6181beff35fd71d0794131581d85fbb07474e1f9b267bfec43c737",
+      "mtime_utc": "2026-08-07T05:54:41+00:00",
+      "contains_task_source_path": false,
+      "modified_after_install_start": false
+    },
+    {
+      "path": "/etc/apt/apt.conf.d/docker-clean",
+      "sha256": "49d72455b2eaa50fa4b09b3ecffff753f3b90193266b2999f30e3f696403fde2",
+      "mtime_utc": "2026-06-10T02:12:50+00:00",
+      "contains_task_source_path": false,
+      "modified_after_install_start": false
+    },
+    {
+      "path": "/etc/apt/apt.conf.d/20packagekit",
+      "sha256": "549185db9256e57eaa25406d25ff52c339155cba1e5318148f1893bf728463c3",
+      "mtime_utc": "2023-11-08T20:35:41+00:00",
+      "contains_task_source_path": false,
+      "modified_after_install_start": false
+    },
+    {
+      "path": "/etc/apt/apt.conf.d/70debconf",
+      "sha256": "db749e19baf3b72ca2c157c70c52522cae23d94bc8b2dc5793fd43d427445367",
+      "mtime_utc": "2024-04-12T12:40:53+00:00",
+      "contains_task_source_path": false,
+      "modified_after_install_start": false
+    },
+    {
+      "path": "/etc/apt/apt.conf.d/01autoremove",
+      "sha256": "35b4360d9126e5e5efc1ce42cea8a957ba42921de749ad8502922d536c9f385c",
+      "mtime_utc": "2024-03-31T17:01:38+00:00",
+      "contains_task_source_path": false,
+      "modified_after_install_start": false
+    },
+    {
+      "path": "/etc/apt/apt.conf.d/docker-autoremove-suggests",
+      "sha256": "4f4226614def131b475bcdaf1e5dda59a1af62fee838cbfc02a01c25e614efc1",
+      "mtime_utc": "2026-06-10T02:12:50+00:00",
+      "contains_task_source_path": false,
+      "modified_after_install_start": false
+    },
+    {
+      "path": "/etc/apt/apt.conf.d/docker-gzip-indexes",
+      "sha256": "151044925acbe5c83434424d1b628e208790ecb2db0aabbe83dc8622495cf846",
+      "mtime_utc": "2026-06-10T02:12:50+00:00",
+      "contains_task_source_path": false,
+      "modified_after_install_start": false
+    },
+    {
+      "path": "/etc/apt/sources.list.d/google-chrome.sources",
+      "sha256": "4377e894b3e7956b74d467118164b7023e9b0f0f4c151e464d00991e30f924ac",
+      "mtime_utc": "2026-08-07T14:51:04+00:00",
+      "contains_task_source_path": false,
+      "modified_after_install_start": false
+    },
+    {
+      "path": "/etc/apt/sources.list.d/ubuntu.sources",
+      "sha256": "7b88b43009b69b94eb1cfe95b4e09a6de9522a85dbf77a873ce96ceb007b09b2",
+      "mtime_utc": "2026-08-07T05:54:41+00:00",
+      "contains_task_source_path": false,
+      "modified_after_install_start": false
+    },
+    {
+      "path": "/etc/apt/sources.list.d/adoptium.list",
+      "sha256": "fe2fd8546388dadb54cb2c1c2b88fe89d39705a1d15afafcbd7abe95ec92a834",
+      "mtime_utc": "2026-08-07T06:09:52+00:00",
+      "contains_task_source_path": false,
+      "modified_after_install_start": false
+    }
+  ],
+  "task_source_absent": true,
+  "entire_original_scratch_absent": true,
+  "persistent_config_mentions_task_path": false,
+  "APT_CONFIG_is_set_in_current_process": false,
+  "prior_cleanup_proof": "helper-progress-close-r2-followup-20261204/evidence/scratch-cleanup-followup.json",
+  "qualification": "No source-content snapshot was taken before installation; unchanged conclusion uses old mtimes, explicit transaction-local apt source flags, unchanged source configs and no task path in persistent config. This is not a cryptographic before/after byte comparison."
+}

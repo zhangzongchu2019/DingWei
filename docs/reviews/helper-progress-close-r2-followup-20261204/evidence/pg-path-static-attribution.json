@@ -1,0 +1,18 @@
+{
+  "status": "static hypothesis, pending paired diagnostics",
+  "tmp_alias": "/tmp/cb3pg",
+  "alias_is_symlink": true,
+  "resolved_alias": "/data/ai-dev-data/c56bc3/pg",
+  "source_blobs": {
+    "tools/sessionhelper/sessionhelper/desktop_stop_hook.py": "cf754704cf0beb41a21cf1e72e45a47c13311b30",
+    "tools/sessionhelper/tests/desktop_hub_roundtrip_client.py": "28d55a59f0c246f6a335d93f110204b42be0f563",
+    "internal/m8/desktop_mcp_roundtrip_test.go": "30250903f0cc23d3656fe823b652a5aa7f640483"
+  },
+  "main_blobs": {
+    "tools/sessionhelper/sessionhelper/desktop_stop_hook.py": "cf754704cf0beb41a21cf1e72e45a47c13311b30",
+    "tools/sessionhelper/tests/desktop_hub_roundtrip_client.py": "28d55a59f0c246f6a335d93f110204b42be0f563",
+    "internal/m8/desktop_mcp_roundtrip_test.go": "30250903f0cc23d3656fe823b652a5aa7f640483"
+  },
+  "all_three_files_identical": true,
+  "reason": "desktop_stop_hook._private_path rejects symlink parents by lstat; hook returns empty on rejected binding; fixture indexes requested[decision] and reports only KeyError. Do not relax private path security. Pair source and main count3 on alias and real directory."
+}

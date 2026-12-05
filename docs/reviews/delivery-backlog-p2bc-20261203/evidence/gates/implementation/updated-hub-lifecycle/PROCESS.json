@@ -1,0 +1,15 @@
+{
+  "pid": 3518024,
+  "pgid": 3518024,
+  "command": [
+    "go",
+    "test",
+    "./internal/m8",
+    "-run",
+    "Offline.*Notice|OfflineTransport|FailureNoticePermanent|CapabilityPending|FreshTarget|SessionDeliveryDeadPaths|DeliveryCustody|RetryableFailed",
+    "-count=1",
+    "-timeout=15m",
+    "-json"
+  ],
+  "source": "5363d9e3262a24f13dfb58473fd7fc4d1e09fa59"
+}

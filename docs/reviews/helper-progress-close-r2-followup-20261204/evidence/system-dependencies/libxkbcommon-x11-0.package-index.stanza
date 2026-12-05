@@ -1,0 +1,24 @@
+Package: libxkbcommon-x11-0
+Architecture: amd64
+Version: 1.6.0-1build1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: libxkbcommon
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 57
+Depends: libxkbcommon0 (= 1.6.0-1build1), libc6 (>= 2.4), libxcb-xkb1, libxcb1 (>= 1.6)
+Filename: pool/main/libx/libxkbcommon/libxkbcommon-x11-0_1.6.0-1build1_amd64.deb
+Size: 14536
+MD5sum: fce36e212be335ffc5b931665383da46
+SHA1: 44368075f6a1c544306d0f474311147b949173da
+SHA256: 3befe840ce612ddfc0998d8610c6eed295726722a78e75cd08520bbd75065a23
+SHA512: e70392bd86aa668a31787cec3850b512367cf97c1eee9952d5b68a5ed20da0ce9893d5bda32d281a2ec07b7139265854db466a7b21d622cadbddeb887c809252
+Homepage: https://www.xkbcommon.org/
+Description: library to create keymaps with the XKB X11 protocol
+Task: ubuntu-desktop-minimal, ubuntu-desktop, kubuntu-desktop, xubuntu-desktop, lubuntu-desktop, ubuntustudio-desktop-core, ubuntustudio-desktop, ubuntukylin-desktop, ubuntukylin-desktop-minimal, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, edubuntu-desktop-gnome-minimal, edubuntu-desktop-gnome, edubuntu-desktop-gnome-raspi, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop-raspi
+Description-md5: 2be59c31381cd21c6a93029b61d195d6
+

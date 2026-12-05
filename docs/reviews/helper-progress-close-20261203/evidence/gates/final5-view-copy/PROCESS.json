@@ -1,0 +1,12 @@
+{
+  "pid": 4002946,
+  "pgid": 4002946,
+  "source": "51ef4c525a9d8711bd957e126e80a0a4eab23271",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "view-service/test_inbox_lag_resource.py"
+  ]
+}

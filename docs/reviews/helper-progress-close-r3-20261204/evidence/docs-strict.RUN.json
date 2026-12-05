@@ -1,0 +1,14 @@
+{
+  "SOURCE": "a8b0f376dbe3eb348a614de17910726328bc8671",
+  "cmd": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict",
+    "--no-interactive"
+  ],
+  "rc": 0,
+  "working_docs_changed": true,
+  "start": "2026-12-04T18:50:06.203971+00:00",
+  "end": "2026-12-04T18:50:06.563842+00:00"
+}

@@ -1,0 +1,5 @@
+HPC_INITIAL {"engine":"chromium","errors":[],"text":"注入状态未知"}
+page.waitForFunction: Timeout 30000ms exceeded.
+    at /tmp/wt-coder56-delivery-backlog-p2bc-20261203/view-service/inbox-lag-regression.js:39:15 {
+  name: 'TimeoutError'
+}

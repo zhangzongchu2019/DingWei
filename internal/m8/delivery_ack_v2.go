@@ -81,6 +81,13 @@ func (h *Hub) handleDeliveryACKV2(ctx context.Context, c *sessionClient, env mod
 	// Re-emitting the current maximum stage supports replay after Hub restart;
 	// a late queued ACK must not publish a regression from injected/processed.
 	switch result.State {
+
+	case "queued":
+		// A proven pre-persistence rejection is pressure, not a terminal. Keep the
+		// durable retry deadline and do not acknowledge original target receipt.
+		h.publishDeliveryUpdateForDelivery(*result, "queued", "hub_received", "", result.LastError)
+		h.scheduleSessionDeliveryDrain(c, result.NextAttemptAt.Sub(h.now()))
+		return true
 	case "delivered":
 		h.publishDeliveryUpdateForDelivery(*result, "delivered", "helper_queued", "", "")
 	case "injected":

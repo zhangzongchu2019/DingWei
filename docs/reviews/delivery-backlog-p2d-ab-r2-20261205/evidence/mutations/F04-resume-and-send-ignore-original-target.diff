@@ -1,0 +1,26 @@
+diff --git a/internal/m8/delivery_withdraw.go b/internal/m8/delivery_withdraw.go
+index c581e4997..7b26bf9e0 100644
+--- a/internal/m8/delivery_withdraw.go
++++ b/internal/m8/delivery_withdraw.go
+@@ -188,10 +188,6 @@ func (h *Hub) writeDeliveryWithdrawToHelper(ctx context.Context, c *sessionClien
+ 	if c == nil || delivery == nil || !sessionSupportsDeliveryWithdraw(c) {
+ 		return errDeliveryWithdrawUnavailable
+ 	}
+-	target, ok := h.newPlatformAgentAt(ctx, c.keyID, c.sessionName)
+-	if !ok || delivery.TargetAgentID == "" || delivery.TargetAgentID != target.ID || intent.TargetAgentID != target.ID {
+-		return errDeliveryWithdrawUnavailable
+-	}
+ 	h.mu.Lock()
+ 	current := h.sessionClients[c.keyID][c.sessionName] == c
+ 	h.mu.Unlock()
+@@ -346,8 +342,8 @@ func (h *Hub) resumeSessionDeliveryWithdrawals(ctx context.Context, c *sessionCl
+ 			if err != nil || delivery == nil || delivery.State != "withdrawing" {
+ 				continue
+ 			}
+-			target, ok := h.newPlatformAgentAt(bounded, c.keyID, c.sessionName)
+-			if !ok || delivery.TargetAgentID == "" || delivery.TargetAgentID != target.ID || intent.TargetAgentID != target.ID {
++			_, ok := h.newPlatformAgentAt(bounded, c.keyID, c.sessionName)
++			if !ok {
+ 				continue
+ 			}
+ 			bound, err := repo.BindSessionDeliveryWithdrawConnection(bounded, intent.DeliveryID, c.keyID, c.sessionName, intent.TargetAgentID, intent.Nonce, c.connSeq)
