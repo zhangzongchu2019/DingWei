@@ -37,9 +37,9 @@ async def main():
             assert p.returncode==0 and not p.stderr, 'PC_REAL_MCP_PROCESS_FAILED'
             responses={r['id']:r for r in map(json.loads,p.stdout.splitlines()) if 'id' in r}
             root_release_version=(Path(__file__).resolve().parents[2]/'VERSION').read_text().strip()
-            assert root_release_version=='0.2.3.56','PC_RELEASE_VERSION_DRIFT'
+            assert root_release_version=='0.2.3.57','PC_RELEASE_VERSION_DRIFT'
             # 本次携带 helper 发布，root/Go/helper 恢复同号；历史 Hub-only 锚单独审计。
-            bundled_helper_version='0.2.3.56'
+            bundled_helper_version='0.2.3.57'
             assert responses[1]['result']['serverInfo']['version']==bundled_helper_version==root_release_version,'PC_REAL_MCP_VERSION_DRIFT'
             assert any(t['name']=='project_context' for t in responses[2]['result']['tools']),'PC_REAL_MCP_TOOL_UNWIRED'
             result=responses[3]['result']
