@@ -1,0 +1,5 @@
+--- FAIL: TestBuildPreviewClosureAndLimits (0.04s)
+    preview_test.go:27: soft-large file exposed preview body
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/repotree	0.061s
+FAIL

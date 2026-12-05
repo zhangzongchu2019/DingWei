@@ -1,0 +1,6 @@
+=== RUN   TestAtomicWriteReaderNeverObservesTruncatedPublication
+    sync_test.go:36: reader observed a partial publication: ""
+--- FAIL: TestAtomicWriteReaderNeverObservesTruncatedPublication (0.01s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/repotree	0.027s
+FAIL

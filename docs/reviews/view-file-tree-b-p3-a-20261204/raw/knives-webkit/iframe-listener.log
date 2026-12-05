@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: P3_IFRAME_OR_OUTSIDE_MUST_NOT_OPEN_CONFIRM
+
+true !== false
+
+    at /home/is3/work/dingwei-r53-review/view-service/repo-tree-copy-regression.js:112:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

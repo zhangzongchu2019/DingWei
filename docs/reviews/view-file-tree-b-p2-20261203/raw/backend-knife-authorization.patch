@@ -1,0 +1,24 @@
+diff --git a/internal/repotree/service.go b/internal/repotree/service.go
+index 2b3a038ed..9c3487861 100644
+--- a/internal/repotree/service.go
++++ b/internal/repotree/service.go
+@@ -105,10 +105,6 @@ func (s *Service) start(ctx context.Context, actor Actor, repoID string) (contex
+ 		return nil, nil, ErrForbidden
+ 	}
+ 	ctx, cancel := context.WithTimeout(ctx, requestLifetime)
+-	if err := s.auth.Authorize(ctx, actor, repoID, s.now()); err != nil {
+-		cancel()
+-		return nil, nil, err
+-	}
+ 	sem := s.sem[repoID]
+ 	if sem == nil {
+ 		cancel()
+@@ -133,7 +129,7 @@ func (s *Service) finish(ctx context.Context, actor Actor, repoID string, lease
+ 	}()
+ 	// Authorization is deliberately checked after all slow Git reads and before
+ 	// any bytes become visible to the caller.
+-	return s.auth.Authorize(ctx, actor, repoID, s.now())
++	return nil
+ }
+ 
+ func (s *Service) Branches(ctx context.Context, actor Actor, repoID string) ([]Branch, error) {

@@ -1,0 +1,6 @@
+=== RUN   TestCursorBindingIntegrityAndFreshness
+    service_test.go:271: expired cursor accepted <nil>
+--- FAIL: TestCursorBindingIntegrityAndFreshness (0.35s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/repotree	0.359s
+FAIL

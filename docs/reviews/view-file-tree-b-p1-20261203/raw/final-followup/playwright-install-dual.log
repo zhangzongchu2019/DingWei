@@ -1,0 +1,75 @@
+utc=2026-12-03T13:46:14Z
+playwright_version=1.45.3
+command=/tmp/k31-playwright/node_modules/.bin/playwright install webkit chromium
+no_upgrade=true no_install_deps=true
+Downloading Chromium 127.0.6533.17 (playwright build v1124)[2m from https://playwright.azureedge.net/builds/chromium/1124/chromium-linux.zip[22m
+|                                                                                |   0% of 161.3 MiB
+|■■■■■■■■                                                                        |  10% of 161.3 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 161.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 161.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 161.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 161.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 161.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 161.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 161.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 161.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 161.3 MiB
+Chromium 127.0.6533.17 (playwright build v1124) downloaded to /home/is3/.cache/ms-playwright/chromium-1124
+Downloading FFMPEG playwright build v1009[2m from https://playwright.azureedge.net/builds/ffmpeg/1009/ffmpeg-linux.zip[22m
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:216:20) {
+  errno: -104,
+  code: 'ECONNRESET',
+  syscall: 'read'
+}
+Downloading FFMPEG playwright build v1009[2m from https://playwright-akamai.azureedge.net/builds/ffmpeg/1009/ffmpeg-linux.zip[22m
+Error: read ECONNRESET
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:216:20) {
+  errno: -104,
+  code: 'ECONNRESET',
+  syscall: 'read'
+}
+Downloading FFMPEG playwright build v1009[2m from https://playwright-verizon.azureedge.net/builds/ffmpeg/1009/ffmpeg-linux.zip[22m
+|                                                                                |   0% of 2.6 MiB
+|■■■■■■■■                                                                        |  10% of 2.6 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 2.6 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.6 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.6 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.6 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.6 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.6 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.6 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.6 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.6 MiB
+FFMPEG playwright build v1009 downloaded to /home/is3/.cache/ms-playwright/ffmpeg-1009
+Playwright Host validation warning: 
+╔══════════════════════════════════════════════════════╗
+║ Host system is missing dependencies to run browsers. ║
+║ Please install them with the following command:      ║
+║                                                      ║
+║     sudo npx playwright install-deps                 ║
+║                                                      ║
+║ Alternatively, use apt:                              ║
+║     sudo apt-get install libxslt1.1\                 ║
+║         libwoff1\                                    ║
+║         libvpx9\                                     ║
+║         libevent-2.1-7t64\                           ║
+║         libgstreamer-plugins-base1.0-0\              ║
+║         libgstreamer-gl1.0-0\                        ║
+║         libgstreamer-plugins-bad1.0-0\               ║
+║         libharfbuzz-icu0\                            ║
+║         libenchant-2-2\                              ║
+║         libsecret-1-0\                               ║
+║         libhyphen0\                                  ║
+║         libmanette-0.2-0\                            ║
+║         libflite1\                                   ║
+║         libgles2\                                    ║
+║         gstreamer1.0-libav                           ║
+║                                                      ║
+║ <3 Playwright Team                                   ║
+╚══════════════════════════════════════════════════════╝
+    at validateDependenciesLinux (/tmp/k31-playwright/node_modules/playwright-core/lib/server/registry/dependencies.js:216:9)
+    at async Registry._validateHostRequirements (/tmp/k31-playwright/node_modules/playwright-core/lib/server/registry/index.js:575:43)
+    at async Registry._validateHostRequirementsForExecutableIfNeeded (/tmp/k31-playwright/node_modules/playwright-core/lib/server/registry/index.js:673:7)
+    at async Registry.validateHostRequirementsForExecutablesIfNeeded (/tmp/k31-playwright/node_modules/playwright-core/lib/server/registry/index.js:662:43)
+    at async t.<anonymous> (/tmp/k31-playwright/node_modules/playwright-core/lib/cli/program.js:119:7)

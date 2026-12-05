@@ -1,0 +1,29 @@
+STRESS_FRAME_METADATA {"scenario":"flood","frames":[{"src":"http://127.0.0.1:43627/view/calm-b-2642?view_refresh_instance=c5c7865330db76930f8fa11686bbecbf","instance":"c5c7865330db76930f8fa11686bbecbf"},{"src":"http://127.0.0.1:43627/view/flood-a-2642?view_refresh_instance=48ff543f25c4f4eca3983eb98d174c92","instance":"48ff543f25c4f4eca3983eb98d174c92"}]}
+flood: pushed 29965 in 5.0 s
+flood: pushed 60013 in 10.0 s
+flood: pushed 90037 in 15.0 s
+STRESS READINGS flood {"scenario":"flood","late_cursor":null,"late_after":null,"renderer_sha256":"6d9845be4df458a643443e4381ae9599f3eb58c676bbfcbabe69f390992e2603","total":100000,"pushed":100000,"aborted_at_deadline":false,"target_rate":6000,"margin":100,"bound":20100,"push_seconds":16.68,"push_rate":5996,"page_unresponsive":false,"last_sample_age_ms":113,"beacon_samples":39,"receive_seconds":56.72,"receive_rate":1763,"last_seq":100002,"peak_events":20001,"final_events":10020,"peak_nodes":55,"final_nodes":55,"big_sorts":0,"text_same":true,"first_diff":688890,"text_len":688890,"expected_len":688890,"text_sha256":"186e15aeda937dff81ec2112f849f6d84767e758c019591556f128ee794b7f20","calm_sent":597,"calm_complete":true,"agents_poll_ms":1000,"agents_requests_in_window":9,"agents_gap_max_ms":12306,"agents_gaps_ms":[9565,12306,9397,9067,8928,7757,980,999,62],"longtask_supported":true,"longtask_count":46,"longtask_max_ms":6297,"longtask_total_ms":166942}
+STRESS_FRAME_METADATA {"scenario":"late-order","frames":[{"src":"http://127.0.0.1:41507/view/calm-b-2642?view_refresh_instance=458708a563c21a389fdd93665e80e6b6","instance":"458708a563c21a389fdd93665e80e6b6"},{"src":"http://127.0.0.1:41507/view/flood-a-2642?view_refresh_instance=322dd650928bdb766ecead96231e2510","instance":"322dd650928bdb766ecead96231e2510"}]}
+late-order: pushed 29941 in 5.0 s
+STRESS READINGS late-order {"scenario":"late-order","late_cursor":12000,"late_after":21000,"renderer_sha256":"6d9845be4df458a643443e4381ae9599f3eb58c676bbfcbabe69f390992e2603","total":30000,"pushed":30000,"aborted_at_deadline":false,"target_rate":6000,"margin":100,"bound":20100,"push_seconds":5.01,"push_rate":5987,"page_unresponsive":true,"last_sample_age_ms":6958,"beacon_samples":27,"receive_seconds":13.75,"receive_rate":2181,"last_seq":20000,"peak_events":20000,"final_events":20000,"peak_nodes":53,"final_nodes":53,"big_sorts":0,"text_same":false,"first_diff":-1,"text_len":-1,"expected_len":-1,"text_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","calm_sent":168,"calm_complete":false,"agents_poll_ms":1000,"agents_requests_in_window":2,"agents_gap_max_ms":8607,"agents_gaps_ms":[8607,7387],"longtask_supported":true,"longtask_count":0,"longtask_max_ms":0,"longtask_total_ms":0}
+  PASS [flood] X0 灌入真走完：页面收齐最后一帧、推入速率不低于每秒 5000 条
+  PASS [flood] S0 判据零：事件数峰值／终值 ≤ 20000+100
+  PASS [flood] S0b 判据零：正文 DOM 节点数峰值／终值 ≤ 20000+100
+  PASS [flood] S3 判据三：全文与逐条拼接逐字相同
+  PASS [flood] S4 另一会话正常流完整
+  PASS [flood] F1 灌入期间长度大于 5000 的数组 sort 次数＝0
+  READING agents 最大间隔 12306 ms（2 倍正常间隔 2000 ms） 超；窗口内请求 9 次
+  READING longtask 最大 6297 ms、46 次、合计 166942 ms
+  FAIL [late-order] X0 灌入真走完：页面收齐最后一帧、推入速率不低于每秒 5000 条: Expected values to be strictly equal:
+
+20000 !== 30002
+
+  PASS [late-order] S0 判据零：事件数峰值／终值 ≤ 20000+100
+  PASS [late-order] S0b 判据零：正文 DOM 节点数峰值／终值 ≤ 20000+100
+  FAIL [late-order] S3 判据三：全文与逐条拼接逐字相同: text differs: -1 vs -1
+  FAIL [late-order] S4 另一会话正常流完整: calm session text incomplete
+  FAIL [late-order] F2a 前提：越过软上限并已合并，迟到那条在合并之后到达、迟到量小于较新一半: no compaction observed: peak 20000 final 20000
+  FAIL [late-order] F2 迟到片位置正确（夹在前后两片之间）: late delta d11999; not between d11998; and d12000;; first diff at -1
+  READING agents 最大间隔 8607 ms（2 倍正常间隔 2000 ms） 超；窗口内请求 2 次
+  READING longtask 最大 0 ms、0 次、合计 0 ms（页面无响应，页内 longtask 未取到）
+R-V2-0105 flood stress: FAIL

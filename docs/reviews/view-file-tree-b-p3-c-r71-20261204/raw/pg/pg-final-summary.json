@@ -1,0 +1,195 @@
+{
+  "source": "9d8c57c66e0fc2320881f75e59dfa50f59ea88e4",
+  "packages": [
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/repotree",
+      "log": "pg-six.json.log",
+      "all": {
+        "run": 40,
+        "pass": 40
+      },
+      "top_level": {
+        "run": 36,
+        "pass": 36
+      }
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/store",
+      "log": "pg-six.json.log",
+      "all": {
+        "run": 748,
+        "pass": 743,
+        "skip": 5
+      },
+      "top_level": {
+        "run": 470,
+        "pass": 465,
+        "skip": 5
+      }
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/store/migrate",
+      "log": "pg-six.json.log",
+      "all": {
+        "run": 47,
+        "pass": 47
+      },
+      "top_level": {
+        "run": 32,
+        "pass": 32
+      }
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/specread",
+      "log": "pg-six.json.log",
+      "all": {
+        "run": 107,
+        "pass": 107
+      },
+      "top_level": {
+        "run": 20,
+        "pass": 20
+      }
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "log": "pg-six.json.log",
+      "all": {
+        "run": 340,
+        "pass": 332,
+        "skip": 8
+      },
+      "top_level": {
+        "run": 209,
+        "pass": 201,
+        "skip": 8
+      }
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "log": "m8-rerun.json.log",
+      "all": {
+        "run": 1975,
+        "pass": 1946,
+        "skip": 29
+      },
+      "top_level": {
+        "run": 1144,
+        "pass": 1133,
+        "skip": 11
+      }
+    }
+  ],
+  "all_actions": {
+    "run": 3257,
+    "pass": 3215,
+    "skip": 42
+  },
+  "top_level_skip_instances": [
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/store",
+      "test": "TestConsoleTaskLegacyDODMigrationPendingProductionCount"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/store",
+      "test": "TestConsoleTaskStartRequiresAcceptanceLinkPendingStartGateRuling"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/store",
+      "test": "TestFeishuStickyOldHubMigrationRollbackCompatibility"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/store",
+      "test": "TestR10OldR48HubUpgradeAndRollbackOnIsolatedCopy"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/store",
+      "test": "TestR10RestartChildAuthority"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "test": "TestR64AArchiveChild"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "test": "TestDCRAdditiveMigrationOldBinaryAndForward"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "test": "TestNPSessionPG8To9AndR50BinaryCompatibility"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "test": "TestR31OldBinarySchemaReadCompatibility"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "test": "TestHLCFaultProcessMatrix"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "test": "TestHLCBindFailure"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "test": "TestHLCLoadMatrix"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "test": "TestHLCS007Full"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "test": "TestChangeEvidenceConsoleBrowser"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "test": "TestMuxProductHTTP1EightSeats"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "test": "TestConsolePlatformPayloadDump"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "test": "TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "test": "TestDeliveryACKActualCLILateWireTerminal"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "test": "TestFailureNoticeDriverTurnEndToEnd"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "test": "TestGroupReplyMCP"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "test": "TestHelper0232MixedVersionEndToEnd"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "test": "TestEnvelopeReadTimeoutEnvironmentChild"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "test": "TestSessionHistoryTwentyAgentPublishP99"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "test": "TestSpecMCPEndToEnd"
+    }
+  ],
+  "first_run_preserved": {
+    "log": "pg-six.json.log",
+    "rc": 1,
+    "failure": "TestExternalSeatSenderReplyRoundTripPGAndHub deadlock 40P01"
+  },
+  "m8_rerun": {
+    "log": "m8-rerun.json.log",
+    "rc": 0
+  }
+}

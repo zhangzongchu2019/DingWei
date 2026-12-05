@@ -13,6 +13,15 @@ import (
 // run 与路由全扫描用例（console_routes_test.go）调用的是同一份 —— 新增一条路由而漏包认人中间件，扫描用例就会红
 // （组长裁定 140013Z ③）。新平台模式下的身份、登录与入网路由由 wireNewPlatform 另行注册。
 func registerConsoleRoutes(mux httpapi.Mux, prefixHub *m8.Hub, newplat bool) {
+	mux.HandleFunc("GET /api/console/repos", prefixHub.RequireConsolePrincipal(prefixHub.HandleRepoTreeRepositories))
+	mux.HandleFunc("GET /api/console/repo-branches", prefixHub.RequireConsolePrincipal(prefixHub.HandleRepoTreeBranches))
+	mux.HandleFunc("GET /api/console/repo-tree", prefixHub.RequireConsolePrincipal(prefixHub.HandleRepoTreeList))
+	mux.HandleFunc("GET /api/console/repo-preview", prefixHub.RequireConsolePrincipal(prefixHub.HandleRepoTreePreview))
+	mux.HandleFunc("GET /api/console/repo-image", prefixHub.RequireConsolePrincipal(prefixHub.HandleRepoTreeImage))
+	mux.HandleFunc("GET /api/console/repo-download", prefixHub.RequireConsolePrincipal(prefixHub.HandleRepoTreeDownload))
+	mux.HandleFunc("GET /console/repo-grants", prefixHub.RequireConsolePrincipal(prefixHub.RequireConsolePlatformAdmin(prefixHub.HandleRepoTreeAdminPage)))
+	mux.HandleFunc("GET /api/console/repo-grants", prefixHub.RequireConsolePrincipal(prefixHub.RequireConsolePlatformAdmin(prefixHub.HandleRepoTreeGrants)))
+	mux.HandleFunc("POST /api/console/repo-grants", prefixHub.RequireConsolePrincipal(prefixHub.RequireConsolePlatformAdmin(prefixHub.HandleRepoTreeGrants)))
 	mux.HandleFunc("POST /api/console/default-rules", prefixHub.RequireConsolePrincipal(prefixHub.HandleDefaultRulesManagement))
 	mux.HandleFunc("GET /console/default-rules", prefixHub.RequireConsolePrincipal(prefixHub.HandleDefaultRulesPage))
 	mux.HandleFunc("GET /api/console/default-rules/status", prefixHub.RequireConsolePrincipal(prefixHub.HandleDefaultRulesStatus))

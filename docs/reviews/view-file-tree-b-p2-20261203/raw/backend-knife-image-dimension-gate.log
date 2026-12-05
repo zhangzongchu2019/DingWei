@@ -1,0 +1,5 @@
+--- FAIL: TestImageHeaderBudgetAndAnimation (0.01s)
+    preview_test.go:54: large real IHDR reached decoder: <nil>
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/repotree	0.025s
+FAIL

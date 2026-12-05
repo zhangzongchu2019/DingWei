@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: P3_ADMIN_INVALID_INPUT_NO_CONFIRM
+
+true !== false
+
+    at /home/is3/work/dingwei-r53-review/view-service/repo-tree-admin-regression.js:47:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

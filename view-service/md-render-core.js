@@ -346,7 +346,7 @@
       // 🔴 ts-No.79:`!?` 把感叹号一起吃掉 ⇒「! ＋ 链接」那个怪形态消失(业主:感叹号可以不用了)。
       //    指向图片的就**就地出图**,其余**仍是链接**(派工单③:非图片链接行为不变,只是少了那个 "!")。
       //    🔵 用函数式替换而不是 '$1/$2' 串:捕获值里的 `$` 不再有机会被当替换模式解释。
-      out = out.replace(/(!?)\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_, bang, text, url) => (
+      out = out.replace(/(!?)\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^)\s]+)\)/g, (_, bang, text, url) => (
         isInlineImageUrl(url)
           ? mdImageHtml(text, url)
           : `<a href="${localFileUrl(url)}" rel="noreferrer" target="_blank">${text}</a>`));

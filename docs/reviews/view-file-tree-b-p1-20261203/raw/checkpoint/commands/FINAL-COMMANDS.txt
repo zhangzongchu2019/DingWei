@@ -1,0 +1,21 @@
+SOURCE=5435ecb0bce28b87de3e7a20003fe54fbd139eb5
+main=1d5941bc690182d7c54250833e665229f9614cb5 (merge: Already up to date)
+
+PATH=/opt/dingwei/sessionhelper-venv/bin:$PATH scripts/run-build-tests.sh
+
+# run_final_pg.py strips inherited SH_*/DINGWEI_*/DATAD_*/DW_* and then sets:
+HOME=/home/is3
+PATH=/opt/dingwei/sessionhelper-venv/bin:$PATH
+HUB_TEST_PG_STRICT=1
+HUB_TEST_PG_SKIP_OK=0
+DW_DESKTOP_INTEGRATION_PYTHON=/opt/dingwei/sessionhelper-venv/bin/python3
+go test -v -count=1 -p=2 -timeout=60m ./internal/repotree ./internal/store ./internal/store/migrate ./internal/specread ./internal/m8 ./cmd/workpulse
+
+NODE_PATH=/tmp/k31-playwright/node_modules PW_CHANNEL=chrome node view-service/repo-tree-panel-regression.js
+NODE_PATH=/tmp/k31-playwright/node_modules node view-service/repo-tree-panel-regression.js --webkit
+NODE_PATH=/tmp/k31-playwright/node_modules PW_CHANNEL=chrome node view-service/repo-tree-panel-regression.js --knife=html-entry
+NODE_PATH=/tmp/k31-playwright/node_modules PW_CHANNEL=chrome node view-service/repo-tree-panel-regression.js --knife=stale-response
+
+go test -run '^$' ./...
+go test -race -count=1 ./internal/repotree
+go vet ./internal/repotree ./cmd/repotree-sync

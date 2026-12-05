@@ -1,0 +1,6 @@
+=== RUN   TestPinTotalBudgetWithOnlyResidual
+    sync_test.go:232: 65th residual-only pin accepted <nil>
+--- FAIL: TestPinTotalBudgetWithOnlyResidual (0.22s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/repotree	0.236s
+FAIL

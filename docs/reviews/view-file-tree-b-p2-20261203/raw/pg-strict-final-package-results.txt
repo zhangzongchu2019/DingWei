@@ -1,0 +1,6 @@
+ok  	github.com/zhangzongchu2019/dingwei/internal/repotree	106.178s
+ok  	github.com/zhangzongchu2019/dingwei/internal/store	232.697s
+ok  	github.com/zhangzongchu2019/dingwei/internal/store/migrate	372.149s
+ok  	github.com/zhangzongchu2019/dingwei/internal/specread	0.244s
+ok  	github.com/zhangzongchu2019/dingwei/cmd/workpulse	1180.300s
+ok  	github.com/zhangzongchu2019/dingwei/internal/m8	1166.653s

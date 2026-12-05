@@ -1,0 +1,95 @@
+[
+  {
+    "pair": 1,
+    "flood": {
+      "main_push_rate": 5994,
+      "candidate_push_rate": 5996,
+      "push_rate_delta_pct": 0.0334,
+      "main_receive_rate": 4611,
+      "candidate_receive_rate": 4613,
+      "main_last_seq": 34926,
+      "candidate_last_seq": 35050,
+      "main_text_same": false,
+      "candidate_text_same": false,
+      "main_page_unresponsive": true,
+      "candidate_page_unresponsive": true,
+      "receive_rate_delta_pct": "NOT_COMPARABLE_INCOMPLETE"
+    },
+    "late-order": {
+      "main_push_rate": 5978,
+      "candidate_push_rate": 5978,
+      "push_rate_delta_pct": 0.0,
+      "main_receive_rate": 2086,
+      "candidate_receive_rate": 2244,
+      "main_last_seq": 20000,
+      "candidate_last_seq": 20000,
+      "main_text_same": false,
+      "candidate_text_same": false,
+      "main_page_unresponsive": true,
+      "candidate_page_unresponsive": true,
+      "receive_rate_delta_pct": "NOT_COMPARABLE_INCOMPLETE"
+    }
+  },
+  {
+    "pair": 2,
+    "flood": {
+      "main_push_rate": 5996,
+      "candidate_push_rate": 5994,
+      "push_rate_delta_pct": -0.0334,
+      "main_receive_rate": 4613,
+      "candidate_receive_rate": 1802,
+      "main_last_seq": 34932,
+      "candidate_last_seq": 100002,
+      "main_text_same": false,
+      "candidate_text_same": true,
+      "main_page_unresponsive": true,
+      "candidate_page_unresponsive": false,
+      "receive_rate_delta_pct": "NOT_COMPARABLE_INCOMPLETE"
+    },
+    "late-order": {
+      "main_push_rate": 5984,
+      "candidate_push_rate": 5981,
+      "push_rate_delta_pct": -0.0501,
+      "main_receive_rate": 2115,
+      "candidate_receive_rate": 2995,
+      "main_last_seq": 20000,
+      "candidate_last_seq": 20000,
+      "main_text_same": false,
+      "candidate_text_same": false,
+      "main_page_unresponsive": true,
+      "candidate_page_unresponsive": true,
+      "receive_rate_delta_pct": "NOT_COMPARABLE_INCOMPLETE"
+    }
+  },
+  {
+    "pair": 3,
+    "flood": {
+      "main_push_rate": 5996,
+      "candidate_push_rate": 5996,
+      "push_rate_delta_pct": 0.0,
+      "main_receive_rate": 1763,
+      "candidate_receive_rate": 4612,
+      "main_last_seq": 100002,
+      "candidate_last_seq": 35221,
+      "main_text_same": true,
+      "candidate_text_same": false,
+      "main_page_unresponsive": false,
+      "candidate_page_unresponsive": true,
+      "receive_rate_delta_pct": "NOT_COMPARABLE_INCOMPLETE"
+    },
+    "late-order": {
+      "main_push_rate": 5987,
+      "candidate_push_rate": 5983,
+      "push_rate_delta_pct": -0.0668,
+      "main_receive_rate": 2181,
+      "candidate_receive_rate": 2176,
+      "main_last_seq": 20000,
+      "candidate_last_seq": 20000,
+      "main_text_same": false,
+      "candidate_text_same": false,
+      "main_page_unresponsive": true,
+      "candidate_page_unresponsive": true,
+      "receive_rate_delta_pct": "NOT_COMPARABLE_INCOMPLETE"
+    }
+  }
+]

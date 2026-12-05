@@ -1,0 +1,10 @@
+{
+  "branch": "k31t2075/view-file-tree-b-p3-20261204",
+  "base": "36fc4b5bfad2710f9dd0a3074115944b0e811243",
+  "design_ruling_commit": "81301718ca696990f268d133d81ed2d4edf76bb9",
+  "product_commit": "92c6ca1b5690e75ee5e95d8e6c8a3570e2d728c7",
+  "checkpoint_source": "57d739bd90c16a10503fc43dc3c3b2fed70467b7",
+  "checkpoint_to_product_change": "view-service/repo-tree-copy-regression.js only: real-click mousedown fixture stabilization",
+  "migrations": [],
+  "external_lite": "BLOCKED/NOT_RUN per C-03"
+}

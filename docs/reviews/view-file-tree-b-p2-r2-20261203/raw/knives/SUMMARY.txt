@@ -1,0 +1,18 @@
+P2-R2 mutation knives: actual product source changed in detached scratch worktree; each result must be rc=1 on the named business assertion.
+scratch=/tmp/k31-p2r2-knives.Q0P3YG
+apng-actl rc=1
+    image_test.go:78: P2_ANIMATION_DOWNLOAD_ONLY: two-frame APNG: {MIME:image/png Width:1 Height:1 Pixels:1 Animated:false} <nil>
+--- FAIL: TestInspectAPNGIsDownloadOnly (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/repotree	0.016s
+gif-frame-bounds rc=1
+    image_test.go:91: P2_REAL_FRAME_DIMENSION_BUDGET: 1x1 canvas with 9000x1 frame: {MIME:image/gif Width:1 Height:1 Pixels:1 Animated:false} <nil>
+--- FAIL: TestInspectGIFFrameBoundsAndDimensions (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/repotree	0.016s
+page-concurrency rc=1
+AssertionError [ERR_ASSERTION]: P2_PAGE_REAL_FETCH_CONCURRENCY_LE_2 actual=3
+frame-lifecycle rc=1
+AssertionError [ERR_ASSERTION]: PWA_SAFE_PREVIEW_FRAME_REMOVED_ON_CLOSE
+preview-abort rc=1
+AssertionError [ERR_ASSERTION]: P2_CLOSE_ABORTS_PENDING_PREVIEW_FETCH

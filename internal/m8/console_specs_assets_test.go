@@ -41,7 +41,7 @@ func TestConsoleSpecAssetsArePinnedAndRouteIsAllowlisted(t *testing.T) {
 
 func TestConsoleSpecEmbeddedMarkdownCoreIsPinned(t *testing.T) {
 	sum := sha256.Sum256([]byte(viewservice.MarkdownRenderCore))
-	const want = "0f03c242f05e359d94ff1dbe0453d77e83ec7f50d0dec2add4bb6e70b7eb146a"
+	const want = "902a1146ad8706d2c0fe97b568b6f675be9aafc839a2e7c8df042eee2fa1229a"
 	if got := hex.EncodeToString(sum[:]); got != want {
 		t.Fatalf("embedded md-render-core sha=%s want=%s", got, want)
 	}

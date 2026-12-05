@@ -1,0 +1,13 @@
+diff --git a/view-service/renderer-canary-sse.html b/view-service/renderer-canary-sse.html
+index 977264d3a..67d4959dc 100644
+--- a/view-service/renderer-canary-sse.html
++++ b/view-service/renderer-canary-sse.html
+@@ -8271,7 +8271,7 @@
+     async function loadPreviewImages(pc){
+       await Promise.all([...pc.images.keys()].map(id=>schedulePreviewImage(pc,()=>fetchPreviewImage(pc,id))));if(state.preview===pc){renderPreview(pc);byId('repoTreePreviewStatus').textContent='预览已隔离渲染 · '+pc.data.sha256.slice(0,12);}
+     }
+-    function closePreview(){previewSerial++;const old=state.preview;state.preview=null;if(previewAbort){previewAbort.abort();previewAbort=null;}if(old){old.controller.abort();old.budget.activePixels=0;old.budget.bytes=0;old.results.clear();old.requested.clear();for(let i=previewImageQueue.length-1;i>=0;i--){if(previewImageQueue[i].pc===old){previewImageQueue.splice(i,1)[0].resolve(null);}}}byId('repoTreePreview').hidden=true;byId('repoTreePreviewFrame')?.remove();byId('repoTreePreviewTitle').textContent='';}
++    function closePreview(){previewSerial++;const old=state.preview;state.preview=null;if(previewAbort){previewAbort=null;}if(old){old.controller.abort();old.budget.activePixels=0;old.budget.bytes=0;old.results.clear();old.requested.clear();for(let i=previewImageQueue.length-1;i>=0;i--){if(previewImageQueue[i].pc===old){previewImageQueue.splice(i,1)[0].resolve(null);}}}byId('repoTreePreview').hidden=true;byId('repoTreePreviewFrame')?.remove();byId('repoTreePreviewTitle').textContent='';}
+     async function openFile(name){
+       if(!validChildName(name)||!state.repo||!state.commit)return;const filePath=state.dir?state.dir+'/'+name:name,repo=state.repo,commit=state.commit;
+       closePreview();const serialAfterClose=previewSerial,controller=new AbortController();previewAbort=controller;byId('repoTreePreview').hidden=false;byId('repoTreePreview').append(byId('repoTreePreviewFrameTemplate').content.firstElementChild.cloneNode(true));byId('repoTreePreviewTitle').textContent=filePath;byId('repoTreePreviewStatus').textContent='读取授权原文…';

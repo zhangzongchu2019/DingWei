@@ -1,0 +1,3 @@
+2026-12-04T00:28:12Z
+1f6c8cf9694417fdcfee147b30b8994d6489c827
+second full run: attempt1 wrong python discovery; attempt2 helper failures, no product diff

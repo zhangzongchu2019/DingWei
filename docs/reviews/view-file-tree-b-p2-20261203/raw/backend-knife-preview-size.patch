@@ -1,0 +1,13 @@
+diff --git a/internal/repotree/preview.go b/internal/repotree/preview.go
+index 21fc20031..48fd51351 100644
+--- a/internal/repotree/preview.go
++++ b/internal/repotree/preview.go
+@@ -84,7 +84,7 @@ func BuildPreview(repoID, commit, filePath string, blob Blob) Preview {
+ 	}
+ 	if blob.Binary || !utf8.Valid(blob.Data) || bytes.IndexByte(blob.Data, 0) >= 0 {
+ 		kind = "binary"
+-	} else if blob.Size > PreviewSoftMaxBytes {
++	} else if false {
+ 		kind = "large"
+ 	}
+ 	out := Preview{Kind: kind, Repo: repoID, Commit: commit, Path: filePath, OID: blob.OID, Size: blob.Size,

@@ -1,0 +1,6 @@
+=== RUN   TestLocalGitPathAndModeBoundaries
+    service_test.go:164: path "../secret" accepted: repotree: git read failed: exit status 128
+--- FAIL: TestLocalGitPathAndModeBoundaries (0.42s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/repotree	0.437s
+FAIL

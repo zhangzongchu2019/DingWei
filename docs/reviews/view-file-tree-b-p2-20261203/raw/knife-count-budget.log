@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: count-budget.md fetch budget
+
+51 !== 50
+
+    at /home/is3/work/dingwei-r53-review/view-service/repo-tree-preview-regression.js:61:455 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 51,
+  expected: 50,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

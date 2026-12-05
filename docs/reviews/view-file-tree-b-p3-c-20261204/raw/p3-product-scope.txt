@@ -1,0 +1,15 @@
+M	cmd/workpulse/console_routes.go
+A	cmd/workpulse/repo_tree_admin_page_test.go
+A	internal/m8/console_repotree_admin.html
+A	internal/m8/console_repotree_admin.js
+A	internal/m8/console_repotree_admin_page.go
+A	internal/m8/console_repotree_admin_page_test.go
+M	internal/m8/console_specs_assets_test.go
+M	tools/run-browser-regressions.py
+M	view-service/md-render-core-parity.js
+M	view-service/md-render-core.js
+M	view-service/renderer-canary-sse.html
+A	view-service/repo-tree-admin-regression.js
+A	view-service/repo-tree-copy-regression.js
+M	view-service/repo-tree-preview-regression.js
+M	view-service/test_md_render_core.py

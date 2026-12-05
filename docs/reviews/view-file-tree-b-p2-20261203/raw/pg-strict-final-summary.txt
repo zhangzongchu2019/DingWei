@@ -1,0 +1,7 @@
+fixed_source=194aaf634dbe133ba22ce7722d8c6799000212a4
+composition=repotree/store/migrate/specread/workpulse from parallel strict; complete m8 rerun independently after unrelated HIO timing flake
+top_level_PASS=1864
+named_SKIP=24
+final_package_FAIL=0
+m8_full_rc=0
+other_five_package_rc=0

@@ -1,0 +1,9 @@
+AssertionError [ERR_ASSERTION]: P3_PERMISSION_FAILURE_NOT_SUCCESS
+    at /home/is3/work/dingwei-r53-review/view-service/repo-tree-copy-regression.js:158:5 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

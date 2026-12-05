@@ -1,0 +1,13 @@
+M	cmd/workpulse/console_routes.go
+M	internal/m8/console_repotree.go
+M	internal/m8/console_repotree_test.go
+A	internal/m8/repo_tree_preview_test_helpers_test.go
+A	internal/repotree/image.go
+A	internal/repotree/image_test.go
+A	internal/repotree/preview.go
+A	internal/repotree/preview_test.go
+M	internal/repotree/service.go
+M	internal/repotree/service_test.go
+M	tools/run-browser-regressions.py
+M	view-service/renderer-canary-sse.html
+A	view-service/repo-tree-preview-regression.js

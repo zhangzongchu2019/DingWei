@@ -1,0 +1,9 @@
+AssertionError [ERR_ASSERTION]: image fetch concurrency exceeded 2: 4
+    at /home/is3/work/dingwei-r53-review/view-service/repo-tree-preview-regression.js:60:223 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

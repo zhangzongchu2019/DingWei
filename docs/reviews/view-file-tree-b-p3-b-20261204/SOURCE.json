@@ -1,0 +1,10 @@
+{
+  "branch": "k31t2075/view-file-tree-b-p3-20261204",
+  "base": "36fc4b5bfad2710f9dd0a3074115944b0e811243",
+  "p3_a_checkpoint": "efe14db71b15d849e1b6986f9d9fe0105345cea7",
+  "checkpoint_source": "91a8787094b704d331ee16678a893998458a0651",
+  "main_ls_remote": "1d5941bc690182d7c54250833e665229f9614cb5",
+  "main_is_ancestor": true,
+  "migrations": [],
+  "external_lite": "BLOCKED/NOT_RUN per C-03"
+}

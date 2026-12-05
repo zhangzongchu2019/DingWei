@@ -1,0 +1,5 @@
+AssertionError [ERR_ASSERTION]: entry name must be text, not HTML
+
+1 !== 0
+
+    at /home/is3/work/dingwei-r53-review/view-service/repo-tree-panel-regression.js:26:109

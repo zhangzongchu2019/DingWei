@@ -1,0 +1,19 @@
+{
+  "task": "S-VIEW-FILE-TREE-B-IMPL",
+  "slice": "P1 authorization, mirror, read-only tree",
+  "branch": "k31t2075/view-file-tree-b-impl-20261203",
+  "main": "1d5941bc690182d7c54250833e665229f9614cb5",
+  "product_checkpoint": "7f62c63fb103d43c42d4886e6f39a58bc357b4f5",
+  "tested_tip": "5435ecb0bce28b87de3e7a20003fe54fbd139eb5",
+  "documentation_tip_before_evidence": "2fa885c070b2035d2029c1f2c5b0e56d8739634a",
+  "product_tree_changed_after_tested_tip": false,
+  "merge_main_before_evidence": "Already up to date at 2026-12-03T13:49:49Z",
+  "def_guide_control_tip": "0b67f7d18b5c3d3efaf10146a8cf7b707eb64496",
+  "def_guide_control_rounds": 1,
+  "def_guide_control_rc": 0,
+  "def_guide_review_status": "FAIL upstream; one green scratch round is not stability evidence",
+  "playwright_version": "1.45.3",
+  "webkit_build": "v2035",
+  "chromium_build": "v1124",
+  "openspec_version": "1.16.0"
+}

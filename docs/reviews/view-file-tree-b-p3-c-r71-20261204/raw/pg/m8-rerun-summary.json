@@ -1,0 +1,18 @@
+{
+  "rc": 0,
+  "actions": {
+    "start": 1,
+    "run": 1975,
+    "output": 10319,
+    "pass": 1947,
+    "skip": 29
+  },
+  "failed_tests": [],
+  "packages": [
+    {
+      "action": "pass",
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "elapsed": 1256.672
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: P3_HASH_MISMATCH_MUST_NOT_WRITE
+
+2 !== 1
+
+    at /home/is3/work/dingwei-r53-review/view-service/repo-tree-copy-regression.js:148:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 2,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

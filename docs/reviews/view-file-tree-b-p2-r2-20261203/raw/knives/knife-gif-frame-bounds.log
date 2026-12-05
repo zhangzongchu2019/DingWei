@@ -1,0 +1,6 @@
+=== RUN   TestInspectGIFFrameBoundsAndDimensions
+    image_test.go:91: P2_REAL_FRAME_DIMENSION_BUDGET: 1x1 canvas with 9000x1 frame: {MIME:image/gif Width:1 Height:1 Pixels:1 Animated:false} <nil>
+--- FAIL: TestInspectGIFFrameBoundsAndDimensions (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/repotree	0.016s
+FAIL

@@ -1,0 +1,32 @@
+utc=2026-12-03T13:25:39Z
+playwright_version=1.45.3
+webkit_build=v2035
+webkit_install_path=/home/is3/.cache/ms-playwright/webkit-2035
+command=NODE_PATH=/tmp/k31-playwright/node_modules node view-service/repo-tree-panel-regression.js --webkit
+browserType.launch: 
+╔══════════════════════════════════════════════════════╗
+║ Host system is missing dependencies to run browsers. ║
+║ Please install them with the following command:      ║
+║                                                      ║
+║     sudo npx playwright install-deps                 ║
+║                                                      ║
+║ Alternatively, use apt:                              ║
+║     sudo apt-get install libxslt1.1\                 ║
+║         libwoff1\                                    ║
+║         libvpx9\                                     ║
+║         libevent-2.1-7t64\                           ║
+║         libgstreamer-plugins-base1.0-0\              ║
+║         libgstreamer-gl1.0-0\                        ║
+║         libgstreamer-plugins-bad1.0-0\               ║
+║         libharfbuzz-icu0\                            ║
+║         libenchant-2-2\                              ║
+║         libsecret-1-0\                               ║
+║         libhyphen0\                                  ║
+║         libmanette-0.2-0\                            ║
+║         libflite1\                                   ║
+║         libgles2\                                    ║
+║         gstreamer1.0-libav                           ║
+║                                                      ║
+║ <3 Playwright Team                                   ║
+╚══════════════════════════════════════════════════════╝
+    at /home/is3/work/dingwei-r53-review/view-service/repo-tree-panel-regression.js:25:317

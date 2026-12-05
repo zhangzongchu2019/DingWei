@@ -1,0 +1,17 @@
+=== RUN   TestRepoTreeGrantMutationRequiresSameOriginJSON
+=== RUN   TestRepoTreeGrantMutationRequiresSameOriginJSON/cross_site_origin
+    console_repotree_test.go:145: unsafe mutation reached status 503, want 403
+=== RUN   TestRepoTreeGrantMutationRequiresSameOriginJSON/cross_site_fetch_metadata
+    console_repotree_test.go:145: unsafe mutation reached status 503, want 403
+=== RUN   TestRepoTreeGrantMutationRequiresSameOriginJSON/wrong_content_type
+    console_repotree_test.go:145: unsafe mutation reached status 503, want 403
+=== RUN   TestRepoTreeGrantMutationRequiresSameOriginJSON/unexpected_query
+    console_repotree_test.go:145: unsafe mutation reached status 503, want 403
+--- FAIL: TestRepoTreeGrantMutationRequiresSameOriginJSON (0.00s)
+    --- FAIL: TestRepoTreeGrantMutationRequiresSameOriginJSON/cross_site_origin (0.00s)
+    --- FAIL: TestRepoTreeGrantMutationRequiresSameOriginJSON/cross_site_fetch_metadata (0.00s)
+    --- FAIL: TestRepoTreeGrantMutationRequiresSameOriginJSON/wrong_content_type (0.00s)
+    --- FAIL: TestRepoTreeGrantMutationRequiresSameOriginJSON/unexpected_query (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.029s
+FAIL

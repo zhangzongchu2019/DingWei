@@ -1,0 +1,6 @@
+=== RUN   TestSyncPartialFetchNeverPublishesMixedGeneration
+    sync_test.go:96: reader observed partially fetched branch [{main b4d420c6da47b636620606dc37bebf91b5de7e0d 2026-12-03 12:01:00 +0000 UTC} {other 9bf55763ff0569150f82c4b852d890ad460ec996 2026-12-03 12:01:00 +0000 UTC}]
+--- FAIL: TestSyncPartialFetchNeverPublishesMixedGeneration (0.63s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/repotree	0.645s
+FAIL

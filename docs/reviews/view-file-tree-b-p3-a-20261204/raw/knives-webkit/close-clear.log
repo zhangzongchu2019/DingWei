@@ -1,0 +1,19 @@
+AssertionError [ERR_ASSERTION]: P3_CLOSE_MUST_INVALIDATE_CONFIRM
++ actual - expected
+
++ {
++   hash: '2192e8955d5e1ad1651f2f0c637e6f1ac82855747a5f42f978db28669595dc21',
++   request_id: 'repo-copy-4',
++   sameInstance: false,
++   snippetId: '1111111111111111111111111111111111111111111111111111111111111111'
++ }
+- null
+
+    at /home/is3/work/dingwei-r53-review/view-service/repo-tree-copy-regression.js:171:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [Object],
+  expected: null,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

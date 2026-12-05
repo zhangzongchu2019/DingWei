@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: pixel-budget.md fetch budget
+
+5 !== 4
+
+    at /home/is3/work/dingwei-r53-review/view-service/repo-tree-preview-regression.js:61:455 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 5,
+  expected: 4,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

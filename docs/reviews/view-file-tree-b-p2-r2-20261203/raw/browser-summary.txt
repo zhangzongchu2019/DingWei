@@ -1,0 +1,23 @@
+Full registered browser runner: 96 suites started and finished; aggregate rc=3.
+86 suites rc0. Nonzero suites:
+suite.feishu_contacts.rc=1
+suite.console_feishu_contacts_panel.rc=1
+suite.renderer_idle_stream_http2_webkit.rc=3
+suite.console_safari_ux_chromium.rc=1
+suite.console_safari_ux_webkit.rc=1
+suite.feishu_account.rc=1
+suite.renderer_flood_stress.rc=1
+suite.renderer_cli_view.rc=2
+suite.renderer_delivery_status.rc=2
+suite.console_view_startup_webkit.rc=1
+Required P2-R2 legs in this same full run:
+suite.console_pwa_chromium.rc=0
+suite.console_pwa_webkit.rc=0
+suite.console_pwa_real_chromium.rc=0
+suite.console_pwa_real_webkit.rc=0
+suite.repo_tree_panel_chromium.rc=0
+suite.repo_tree_panel_webkit.rc=0
+suite.repo_tree_preview_chromium.rc=0
+suite.repo_tree_preview_webkit.rc=0
+renderer_cli_view G9 passed; its rc=2 is G12 flood/late-order under bundled Chromium 127, preserved in raw log.
+renderer_idle_stream_http2_webkit rc=3 and console_view_startup_webkit rc=1 include TLS support unavailable in the user-mode WebKit wrapper.

@@ -1,0 +1,5 @@
+playwright=1.45.3
+chromium=151.0.7922.108 (PW_CHANNEL=chrome)
+webkit=17.4 (Playwright build 2035)
+webkit_wrapper_sha256=2ccbe723db8d3061c3c44162846901a772f9ab2dd555ee24e90267c3ddc0ab8b
+webkit_packages_manifest_sha256=4b669c19b0ba2e91b552c64d7a193ba46661ebfaa5b54cc6fed68ffa36c4f5d2

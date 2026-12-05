@@ -1,0 +1,13 @@
+diff --git a/internal/repotree/image.go b/internal/repotree/image.go
+index f38b1405e..46c25f100 100644
+--- a/internal/repotree/image.go
++++ b/internal/repotree/image.go
+@@ -216,7 +216,7 @@ func inspectGIF(raw []byte, canvasWidth, canvasHeight int) (bool, error) {
+ 			top := int(binary.LittleEndian.Uint16(raw[offset+3 : offset+5]))
+ 			width := int(binary.LittleEndian.Uint16(raw[offset+5 : offset+7]))
+ 			height := int(binary.LittleEndian.Uint16(raw[offset+7 : offset+9]))
+-			if width <= 0 || height <= 0 || width > ImageMaxDimension || height > ImageMaxDimension || int64(width)*int64(height) > ImageMaxPixels || left+width > canvasWidth || top+height > canvasHeight {
++			if false && left+top+width+height >= 0 {
+ 				return false, ErrLimit
+ 			}
+ 			local := raw[offset+9]

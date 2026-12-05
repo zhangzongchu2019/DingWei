@@ -1,0 +1,87 @@
+{
+  "plan": "main-1 \u2192 candidate-1 \u2192 main-2 \u2192 candidate-2 \u2192 main-3 \u2192 candidate-3; no rounds selected",
+  "pairs": [
+    {
+      "pair": 1,
+      "main_rc": 0,
+      "candidate_rc": 0,
+      "scenarios": {
+        "flood": {
+          "complete_both": true,
+          "main_receive_seconds": 44.8,
+          "candidate_receive_seconds": 43.69,
+          "candidate_over_main_receive_time": 0.975223,
+          "main_receive_rate": 2232,
+          "candidate_receive_rate": 2289,
+          "main_push_rate": 5995,
+          "candidate_push_rate": 5996
+        },
+        "late-order": {
+          "complete_both": true,
+          "main_receive_seconds": 14.32,
+          "candidate_receive_seconds": 14.42,
+          "candidate_over_main_receive_time": 1.006983,
+          "main_receive_rate": 2095,
+          "candidate_receive_rate": 2080,
+          "main_push_rate": 5977,
+          "candidate_push_rate": 5976
+        }
+      }
+    },
+    {
+      "pair": 2,
+      "main_rc": 0,
+      "candidate_rc": 0,
+      "scenarios": {
+        "flood": {
+          "complete_both": true,
+          "main_receive_seconds": 43.83,
+          "candidate_receive_seconds": 43.49,
+          "candidate_over_main_receive_time": 0.992243,
+          "main_receive_rate": 2282,
+          "candidate_receive_rate": 2299,
+          "main_push_rate": 5994,
+          "candidate_push_rate": 5995
+        },
+        "late-order": {
+          "complete_both": true,
+          "main_receive_seconds": 14.28,
+          "candidate_receive_seconds": 14.27,
+          "candidate_over_main_receive_time": 0.9993,
+          "main_receive_rate": 2101,
+          "candidate_receive_rate": 2103,
+          "main_push_rate": 5977,
+          "candidate_push_rate": 5984
+        }
+      }
+    },
+    {
+      "pair": 3,
+      "main_rc": 0,
+      "candidate_rc": 0,
+      "scenarios": {
+        "flood": {
+          "complete_both": true,
+          "main_receive_seconds": 44.94,
+          "candidate_receive_seconds": 43.62,
+          "candidate_over_main_receive_time": 0.970628,
+          "main_receive_rate": 2225,
+          "candidate_receive_rate": 2292,
+          "main_push_rate": 5994,
+          "candidate_push_rate": 5993
+        },
+        "late-order": {
+          "complete_both": true,
+          "main_receive_seconds": 14.19,
+          "candidate_receive_seconds": 14.3,
+          "candidate_over_main_receive_time": 1.007752,
+          "main_receive_rate": 2114,
+          "candidate_receive_rate": 2098,
+          "main_push_rate": 5983,
+          "candidate_push_rate": 5977
+        }
+      }
+    }
+  ],
+  "conclusion": "6/6 rc0; 3/3 complete pairs; no ~9% candidate receive slowdown reproduced"
+}

@@ -1,0 +1,6 @@
+=== RUN   TestCursorBindingIntegrityAndFreshness
+    service_test.go:249: cross-commit cursor accepted <nil>
+--- FAIL: TestCursorBindingIntegrityAndFreshness (0.33s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/repotree	0.349s
+FAIL

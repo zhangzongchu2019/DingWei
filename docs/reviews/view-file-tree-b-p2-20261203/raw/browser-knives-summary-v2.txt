@@ -1,0 +1,11 @@
+danger-scheme rc=1
+closed-set-image rc=1
+script-execution rc=1
+html-escape rc=1
+pixel-budget rc=1
+byte-budget rc=1
+count-budget rc=1
+duplicate-image rc=1
+image-concurrency rc=1
+late-response rc=1
+normal_rc=0 restored_rc=0

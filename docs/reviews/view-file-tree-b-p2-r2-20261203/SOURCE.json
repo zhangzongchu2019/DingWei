@@ -1,0 +1,15 @@
+{
+  "task": "VIEW-FILE-TREE-B-P2-R2",
+  "branch": "k31t2075/view-file-tree-b-p2-20261203",
+  "baseline": "381493deda68599919726211dc1aa722a95848bb",
+  "product_source": "e4f4ea97e5cb57fab39d140e837cd82e1646f682",
+  "review_branch": "review/coder56solzzc/view-file-tree-b-p2-review-20261203",
+  "review_tip": "7358392fdc3f701ab5c60041f222e6746573c4cc",
+  "review_report": "docs/reviews/view-file-tree-b-p2-independent-20261203/REPORT.md",
+  "design": "dacf78cd61b2697db0eb99a2120ce2732c4ada97",
+  "playwright_version": "1.45.3",
+  "chromium_channel_version": "151.0.7922.108",
+  "chromium_bundled": "127.0.6533.17 / v1124",
+  "webkit": "17.4 / v2035, user-mode dependency wrapper /tmp/k31-wk-libs/webkit-wrapper.sh",
+  "openspec": "1.16.0"
+}

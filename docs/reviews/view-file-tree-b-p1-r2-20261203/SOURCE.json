@@ -1,0 +1,24 @@
+{
+  "task": "VIEW-FILE-TREE-B-P1-R2",
+  "branch": "k31t2075/view-file-tree-b-impl-20261203",
+  "frozen_p1_tip": "71baa9b9bd79ea5c687d471b4742b96435cdd224",
+  "tested_product_tip": "e4f2d5def8391699c4e173e6ccb26b2acf705597",
+  "qwen_review": "f3b07642f4ce6f6419de7a2b19ecec33b683e0db",
+  "scope": [
+    "R1 registry membership precedes authorization",
+    "R2 repository-tree toggle is layout neutral"
+  ],
+  "playwright_version": "1.45.3",
+  "chrome_version": "151.0.7922.108",
+  "bundled_chromium_build": "v1124",
+  "webkit_build": "v2035",
+  "webkit_browser_version": "17.4",
+  "pg_strict": {
+    "rc": 0,
+    "top_level_pass": 1858,
+    "named_skip": 24,
+    "fail": 0
+  },
+  "standard_gate_rc": 1,
+  "independent_review_required": true
+}
