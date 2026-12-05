@@ -328,7 +328,6 @@ def main() -> None:
         sys.exit(0 if out.get('ok') else 1 if out.get('status') in ('denied','unsupported','invalid_delivery_id') else 2)
     if len(args)==2 and args[0]=='--status':
         resp=ipc_send('','',args[1],status=True)
-        print('--status 仅读取 request_id 的本地受理投影；实时 Hub 状态请使用 --backlog DELIVERY_ID',file=sys.stderr)
     else:
         if len(args)<2:sys.exit('usage: send.py target [--request-id ID] body | --file PATH; send.py --status REQUEST_ID (local acceptance only); send.py --backlog DELIVERY_ID (live Hub query); send.py --withdraw DELIVERY_ID')
         if unsupported_sub_agent_target(args[0]):sys.exit('发送失败：三段及以上子 Agent 目标当前不受支持；未降级为父会话，未发送。')
