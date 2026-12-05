@@ -1,0 +1,29 @@
+{
+  "branch": "k31t2075/delivery-backlog-p2d-20261204",
+  "base": "40f8e865a8641c116e1b7785f7e8fae76fd25d6a",
+  "source": "11ea317513e5ed98d31ec00e901ec8b01ccb1e93",
+  "source_commit_utc": "2026-12-05T14:43:31-08:00",
+  "finding": "F-P2DC-01",
+  "reviewed_coder56_tip": "c743a150a8dcc3c4bd94772f852fc3492d008073",
+  "product_files": [
+    "internal/m8/delivery_presentation_identity_regression_test.go",
+    "internal/m8/delivery_presentation_test.go",
+    "internal/m8/hub.go",
+    "internal/m8/hub_test.go",
+    "internal/m8/terminal.go",
+    "openspec/changes/delivery-backlog-p2d/design.md",
+    "openspec/changes/delivery-backlog-p2d/specs/delivery-backlog/spec.md",
+    "openspec/changes/delivery-backlog-p2d/tasks.md"
+  ],
+  "l04_p2f_contract_changed": false,
+  "gates": {
+    "coder56_f_p2dc_probes_count3": "rc0",
+    "focused_identity_acl_count3": "rc0",
+    "original_a_b_b02": "rc0; 13 top-level pass; 0 skip",
+    "legacy_cli_matrix": "rc0; 16/16 parity",
+    "legacy_wire_subtests": "rc0; 7/7",
+    "business_mutation_knives": "15/15 red on named assertions",
+    "m8_pg_strict": "rc0; 1998 pass; 0 fail; 29 named skips",
+    "openspec_strict": "rc0; 93 passed; 0 failed"
+  }
+}

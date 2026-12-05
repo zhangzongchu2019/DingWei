@@ -1,0 +1,16 @@
+=== RUN   TestP2DDeliveryUpdateUsesPublicStatusProjection
+=== RUN   TestP2DDeliveryUpdateUsesPublicStatusProjection/withdrawing
+=== RUN   TestP2DDeliveryUpdateUsesPublicStatusProjection/withdrawn
+=== RUN   TestP2DDeliveryUpdateUsesPublicStatusProjection/dead_public_reason
+=== RUN   TestP2DDeliveryUpdateUsesPublicStatusProjection/dead_private_reason
+    delivery_presentation_test.go:24: P2D_CONSOLE_PUBLIC_STATUS got state="dead" reason="SQL /private/target" withdrawn=false
+=== RUN   TestP2DDeliveryUpdateUsesPublicStatusProjection/unknown_storage_enum
+--- FAIL: TestP2DDeliveryUpdateUsesPublicStatusProjection (0.00s)
+    --- PASS: TestP2DDeliveryUpdateUsesPublicStatusProjection/withdrawing (0.00s)
+    --- PASS: TestP2DDeliveryUpdateUsesPublicStatusProjection/withdrawn (0.00s)
+    --- PASS: TestP2DDeliveryUpdateUsesPublicStatusProjection/dead_public_reason (0.00s)
+    --- FAIL: TestP2DDeliveryUpdateUsesPublicStatusProjection/dead_private_reason (0.00s)
+    --- PASS: TestP2DDeliveryUpdateUsesPublicStatusProjection/unknown_storage_enum (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.027s
+FAIL

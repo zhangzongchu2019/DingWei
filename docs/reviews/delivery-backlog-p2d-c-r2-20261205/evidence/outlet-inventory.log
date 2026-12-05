@@ -1,0 +1,44 @@
+$ grep -RIn deliveryUpdateEventWithPublicState internal/m8 --include=*.go
+internal/m8/delivery_presentation_test.go:22:			event := deliveryUpdateEventWithPublicState("msg", "dw-dlv_0123456789abcdef0123456789abcdef", tc.stored, "helper_received", "", tc.reason, now, true)
+internal/m8/hub_test.go:1719:		"helper_received": deliveryUpdateEventWithPublicState("m-primary", "dlv-primary", "delivered", "helper_received", "", "", now, true),
+internal/m8/hub_test.go:1720:		"cli_injected":    deliveryUpdateEventWithPublicState("m-primary", "dlv-primary", "processed", "cli_injected", "", "", now, true),
+internal/m8/hub_test.go:1721:		"failed":          deliveryUpdateEventWithPublicState("m-primary", "dlv-primary", "dead", "helper_received", "failed", "cli_injection_failed", now, true),
+internal/m8/hub_test.go:1722:		"cancelled":       deliveryUpdateEventWithPublicState("m-primary", "dlv-primary", "cancelled", "helper_received", "cancelled", "", now, true),
+internal/m8/terminal.go:1023:	event := deliveryUpdateEventWithPublicState(messageID, deliveryID, deliveryState, stage, status, reason, h.now().UTC(), includePublicState)
+internal/m8/terminal.go:1050:// deliveryUpdateEventWithPublicState keeps the four P2d fields additive to the
+internal/m8/terminal.go:1053:func deliveryUpdateEventWithPublicState(messageID, deliveryID, deliveryState, stage, status, reason string, now time.Time, includePublicState bool) map[string]any {
+$ grep -RIn publishDeliveryUpdateWithMetadataAndPublicState internal/m8 --include=*.go
+internal/m8/hub.go:5180:	h.publishDeliveryUpdateWithMetadataAndPublicState(targetKey, targetSession, d.SourceMessageID, d.ID, deliveryState, stage, status, reason, primaryMetadata, includePublicState)
+internal/m8/hub.go:5191:		h.publishDeliveryUpdateWithMetadataAndPublicState(sourceKey, sourceSession, d.SourceMessageID, d.ID, deliveryState, stage, status, reason, copyMetadata, includePublicState)
+internal/m8/terminal.go:1016:	h.publishDeliveryUpdateWithMetadataAndPublicState(keyID, sessionName, messageID, deliveryID, deliveryState, stage, status, reason, metadata, false)
+internal/m8/terminal.go:1019:func (h *Hub) publishDeliveryUpdateWithMetadataAndPublicState(keyID, sessionName, messageID, deliveryID, deliveryState, stage, status, reason string, metadata map[string]any, includePublicState bool) {
+$ grep -RIn publishDeliveryUpdateForDelivery internal/m8 --include=*.go (non-test)
+internal/m8/view_retry_v2.go:128:		h.publishDeliveryUpdateForDelivery(*d, d.State, "helper_queued", "retried", "unconfirmed_retryable")
+internal/m8/view_retry_v2.go:148:	h.publishDeliveryUpdateForDelivery(*d, d.State, "helper_queued", "retried", "unconfirmed_retryable")
+internal/m8/hub.go:5040:			h.publishDeliveryUpdateForDelivery(*d, d.State, "helper_received", "", "cancel_not_cancelable")
+internal/m8/hub.go:5085:		h.publishDeliveryUpdateForDelivery(*d, "legacy_received", "helper_received", "", "legacy_injection_unknown")
+internal/m8/hub.go:5096:				h.publishDeliveryUpdateForDelivery(*d, "processed", "helper_received", "", "desktop_inbox_saved")
+internal/m8/hub.go:5098:				h.publishDeliveryUpdateForDelivery(*d, "processed", "cli_injected", "", "")
+internal/m8/hub.go:5107:		h.publishDeliveryUpdateForDelivery(*d, "queued", "helper_received", "", metaString(env.Meta, "reason"))
+internal/m8/hub.go:5123:				h.publishDeliveryUpdateForDelivery(*held, "admission_unknown", "hub_received", "", "legacy_admission_unknown")
+internal/m8/hub.go:5137:		h.publishDeliveryUpdateForDelivery(*d, "queued", "helper_received", "", reason)
+internal/m8/hub.go:5141:		h.publishDeliveryUpdateForDelivery(*d, "delivered", "helper_received", "", "")
+internal/m8/hub.go:5150:func (h *Hub) publishDeliveryUpdateForDelivery(d model.SessionDelivery, deliveryState, stage, status, reason string) {
+internal/m8/hub.go:5250:			h.publishDeliveryUpdateForDelivery(d, "dead", "helper_received", "failed", "delivery_expired")
+internal/m8/hub.go:5262:			h.publishDeliveryUpdateForDelivery(*d, "dead", "helper_received", "failed", "malformed_envelope")
+internal/m8/hub.go:5286:			h.publishDeliveryUpdateForDelivery(*d, "dead", "helper_received", "failed", "r14_target_unavailable")
+internal/m8/hub.go:5378:		h.publishDeliveryUpdateForDelivery(*d, d.State, "hub_received", "", "")
+internal/m8/fresh_target_delivery.go:169:			h.publishDeliveryUpdateForDelivery(d, "dead", "helper_received", "failed", d.LastError)
+internal/m8/fresh_target_delivery.go:183:	h.publishDeliveryUpdateForDelivery(d, "dead", "capability_pending", "failed", reason)
+internal/m8/delivery_withdraw.go:151:			h.publishDeliveryUpdateForDelivery(*delivery, "withdrawn", "helper_received", "withdrawn", "")
+internal/m8/delivery_withdraw.go:162:	h.publishDeliveryUpdateForDelivery(*delivery, "withdrawing", "helper_received", "withdrawing", "")
+internal/m8/delivery_withdraw.go:290:	h.publishDeliveryUpdateForDelivery(*delivery, publicState, "helper_received", resultStatus, publicReason)
+internal/m8/delivery_ack_v2.go:88:		h.publishDeliveryUpdateForDelivery(*result, "queued", "hub_received", "", result.LastError)
+internal/m8/delivery_ack_v2.go:92:		h.publishDeliveryUpdateForDelivery(*result, "delivered", "helper_queued", "", "")
+internal/m8/delivery_ack_v2.go:98:		h.publishDeliveryUpdateForDelivery(*result, "injected", "cli_injected", "", reason)
+internal/m8/delivery_ack_v2.go:104:		h.publishDeliveryUpdateForDelivery(*result, "processed", "turn_processed", "", reason)
+internal/m8/delivery_ack_v2.go:107:		h.publishDeliveryUpdateForDelivery(*result, "admission_unknown", "helper_queued", "", "model_admission_unknown")
+internal/m8/delivery_ack_v2.go:109:		h.publishDeliveryUpdateForDelivery(*result, "dead", "helper_received", "failed", result.LastError)
+internal/m8/terminal.go:693:		h.publishDeliveryUpdateForDelivery(*d, "admission_unknown", "helper_queued", "unconfirmed_retryable", "unconfirmed_retryable")
+internal/m8/delivery_custody.go:122:				h.publishDeliveryUpdateForDelivery(*ended, "dead", "hub_received", "failed", ended.LastError)
+$ git diff --name-only 40f8e865a -- docs/design/delivery-backlog/P2D-L04-P2F-CONTRACT.md internal/m8/console* view-service

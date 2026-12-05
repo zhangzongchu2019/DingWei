@@ -1,0 +1,26 @@
+=== RUN   TestP2DWithdrawResultWireKeepsLegacyShape
+=== RUN   TestP2DWithdrawResultWireKeepsLegacyShape/withdrawn
+    delivery_presentation_test.go:50: P2D_WITHDRAW_LEGACY_WIRE_RESULT map[string]interface {}{"delivery_id":"dw-dlv_0123456789abcdef0123456789abcdef", "delivery_state":"unknown", "ok":true, "status":"withdrawn", "withdrawn":true}
+=== RUN   TestP2DWithdrawResultWireKeepsLegacyShape/already_withdrawn
+    delivery_presentation_test.go:50: P2D_WITHDRAW_LEGACY_WIRE_RESULT map[string]interface {}{"delivery_id":"dw-dlv_0123456789abcdef0123456789abcdef", "delivery_state":"unknown", "ok":true, "status":"already_withdrawn", "withdrawn":true}
+=== RUN   TestP2DWithdrawResultWireKeepsLegacyShape/withdrawing
+    delivery_presentation_test.go:50: P2D_WITHDRAW_LEGACY_WIRE_RESULT map[string]interface {}{"delivery_id":"dw-dlv_0123456789abcdef0123456789abcdef", "delivery_state":"unknown", "ok":false, "status":"withdrawing", "withdrawn":false}
+=== RUN   TestP2DWithdrawResultWireKeepsLegacyShape/not_withdrawable
+    delivery_presentation_test.go:50: P2D_WITHDRAW_LEGACY_WIRE_RESULT map[string]interface {}{"delivery_id":"dw-dlv_0123456789abcdef0123456789abcdef", "delivery_state":"unknown", "ok":false, "status":"not_withdrawable", "withdrawn":false}
+=== RUN   TestP2DWithdrawResultWireKeepsLegacyShape/upgrade_required
+    delivery_presentation_test.go:50: P2D_WITHDRAW_LEGACY_WIRE_RESULT map[string]interface {}{"delivery_id":"dw-dlv_0123456789abcdef0123456789abcdef", "delivery_state":"unknown", "ok":false, "status":"upgrade_required", "withdrawn":false}
+=== RUN   TestP2DWithdrawResultWireKeepsLegacyShape/denied
+    delivery_presentation_test.go:50: P2D_WITHDRAW_LEGACY_WIRE_RESULT map[string]interface {}{"delivery_id":"dw-dlv_0123456789abcdef0123456789abcdef", "delivery_state":"unknown", "ok":false, "status":"denied", "withdrawn":false}
+=== RUN   TestP2DWithdrawResultWireKeepsLegacyShape/unknown
+    delivery_presentation_test.go:50: P2D_WITHDRAW_LEGACY_WIRE_RESULT map[string]interface {}{"delivery_id":"dw-dlv_0123456789abcdef0123456789abcdef", "delivery_state":"unknown", "ok":false, "status":"unknown", "withdrawn":false}
+--- FAIL: TestP2DWithdrawResultWireKeepsLegacyShape (0.00s)
+    --- FAIL: TestP2DWithdrawResultWireKeepsLegacyShape/withdrawn (0.00s)
+    --- FAIL: TestP2DWithdrawResultWireKeepsLegacyShape/already_withdrawn (0.00s)
+    --- FAIL: TestP2DWithdrawResultWireKeepsLegacyShape/withdrawing (0.00s)
+    --- FAIL: TestP2DWithdrawResultWireKeepsLegacyShape/not_withdrawable (0.00s)
+    --- FAIL: TestP2DWithdrawResultWireKeepsLegacyShape/upgrade_required (0.00s)
+    --- FAIL: TestP2DWithdrawResultWireKeepsLegacyShape/denied (0.00s)
+    --- FAIL: TestP2DWithdrawResultWireKeepsLegacyShape/unknown (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.028s
+FAIL

@@ -1,0 +1,56 @@
+diff --git a/internal/m8/hub.go b/internal/m8/hub.go
+index d9b1b80fc..9ab94eaaf 100644
+--- a/internal/m8/hub.go
++++ b/internal/m8/hub.go
+@@ -5172,22 +5172,47 @@ func (h *Hub) publishDeliveryUpdateForDelivery(d model.SessionDelivery, delivery
+ 		metadata["occurred_at"] = d.ProcessedAt.UTC().Format(time.RFC3339Nano)
+ 		metadata["turn_outcome"] = d.TurnOutcome
+ 	}
++	var original model.Envelope
++	originalOK := json.Unmarshal([]byte(d.Envelope), &original) == nil
++	includePublicState := h.deliveryUpdatePublicStateAuthorized(&d, original, originalOK)
+ 	targetKey, targetSession := h.subViewObservation(d.KeyID, d.SessionName, d.ID, false)
+ 	primaryMetadata := deliveryUpdateMetadataWithRole(metadata, "primary")
+-	h.publishDeliveryUpdateWithMetadata(targetKey, targetSession, d.SourceMessageID, d.ID, deliveryState, stage, status, reason, primaryMetadata)
++	h.publishDeliveryUpdateWithMetadataAndPublicState(targetKey, targetSession, d.SourceMessageID, d.ID, deliveryState, stage, status, reason, primaryMetadata, includePublicState)
+ 	if deliveryState == "dead" {
+ 		h.mentionMirror.deliveryDead(d, reason) // R-V2-0103：view 提及转来的那封终未处理 ⇒ 发起页一行状态
+ 	}
+-	var original model.Envelope
+-	if json.Unmarshal([]byte(d.Envelope), &original) != nil {
++	if !originalOK {
+ 		return
+ 	}
+ 	from, err := parseAddress(original.From)
+ 	if err == nil && from.Kind == addressSession && from.SessionName != "" && from.SessionName != "workpulse" {
+ 		sourceKey, sourceSession := h.subViewObservation(from.KeyID, from.SessionName, d.ID, true)
+ 		copyMetadata := deliveryUpdateMetadataWithRole(metadata, "copy")
+-		h.publishDeliveryUpdateWithMetadata(sourceKey, sourceSession, d.SourceMessageID, d.ID, deliveryState, stage, status, reason, copyMetadata)
++		h.publishDeliveryUpdateWithMetadataAndPublicState(sourceKey, sourceSession, d.SourceMessageID, d.ID, deliveryState, stage, status, reason, copyMetadata, true)
++	}
++}
++
++// deliveryUpdatePublicStateAuthorized is the single publication boundary for
++// the primary SSE, source copy and their Console projections. A rebuilt Agent
++// at either original address must not learn the new authoritative state merely
++// because its legacy WS result was separately rejected by the withdrawal guard.
++func (h *Hub) deliveryUpdatePublicStateAuthorized(d *model.SessionDelivery, original model.Envelope, originalOK bool) bool {
++	if !originalOK || d == nil || h.Identity == nil || d.SourceAgentID == "" || d.TargetAgentID == "" {
++		return false
++	}
++	from, err := parseAddress(original.From)
++	if err != nil || from.Kind != addressSession || from.KeyID == "" || from.SessionName == "" {
++		return false
++	}
++	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
++	defer cancel()
++	source, sourceOK := h.newPlatformAgentAt(ctx, from.KeyID, from.SessionName)
++	target, targetOK := h.newPlatformAgentAt(ctx, d.KeyID, d.SessionName)
++	if !sourceOK || !targetOK || !deliveryOriginalIdentitiesMatch(d, source.ID, target.ID) {
++		return false
+ 	}
++	allowed, err := h.Identity.AgentsCanCommunicate(ctx, source, target)
++	return err == nil && allowed
+ }
+ 
+ func deliveryUpdateMetadataWithRole(metadata map[string]any, role string) map[string]any {

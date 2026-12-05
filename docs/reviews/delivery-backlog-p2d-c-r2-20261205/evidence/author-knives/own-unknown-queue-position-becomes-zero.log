@@ -1,0 +1,20 @@
+=== RUN   TestP2DDeliveryUpdateUsesPublicStatusProjection
+=== RUN   TestP2DDeliveryUpdateUsesPublicStatusProjection/withdrawing
+    delivery_presentation_test.go:27: P2D_CONSOLE_UNKNOWN_QUEUE_NOT_ZERO position=0 present=true
+=== RUN   TestP2DDeliveryUpdateUsesPublicStatusProjection/withdrawn
+    delivery_presentation_test.go:27: P2D_CONSOLE_UNKNOWN_QUEUE_NOT_ZERO position=0 present=true
+=== RUN   TestP2DDeliveryUpdateUsesPublicStatusProjection/dead_public_reason
+    delivery_presentation_test.go:27: P2D_CONSOLE_UNKNOWN_QUEUE_NOT_ZERO position=0 present=true
+=== RUN   TestP2DDeliveryUpdateUsesPublicStatusProjection/dead_private_reason
+    delivery_presentation_test.go:27: P2D_CONSOLE_UNKNOWN_QUEUE_NOT_ZERO position=0 present=true
+=== RUN   TestP2DDeliveryUpdateUsesPublicStatusProjection/unknown_storage_enum
+    delivery_presentation_test.go:27: P2D_CONSOLE_UNKNOWN_QUEUE_NOT_ZERO position=0 present=true
+--- FAIL: TestP2DDeliveryUpdateUsesPublicStatusProjection (0.00s)
+    --- FAIL: TestP2DDeliveryUpdateUsesPublicStatusProjection/withdrawing (0.00s)
+    --- FAIL: TestP2DDeliveryUpdateUsesPublicStatusProjection/withdrawn (0.00s)
+    --- FAIL: TestP2DDeliveryUpdateUsesPublicStatusProjection/dead_public_reason (0.00s)
+    --- FAIL: TestP2DDeliveryUpdateUsesPublicStatusProjection/dead_private_reason (0.00s)
+    --- FAIL: TestP2DDeliveryUpdateUsesPublicStatusProjection/unknown_storage_enum (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.028s
+FAIL

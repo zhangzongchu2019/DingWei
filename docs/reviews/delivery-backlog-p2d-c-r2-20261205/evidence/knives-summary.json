@@ -1,0 +1,97 @@
+{
+  "all_business_red": true,
+  "author_10_plus_coder56_2": [
+    {
+      "case": "renderer-state",
+      "rc": 2,
+      "assertion": "P2D_WITHDRAWING_PRESENTATION",
+      "business_red": true
+    },
+    {
+      "case": "renderer-unknown",
+      "rc": 2,
+      "assertion": "P2D_UNKNOWN_PRESENTATION",
+      "business_red": true
+    },
+    {
+      "case": "renderer-terminal",
+      "rc": 2,
+      "assertion": "P2D_WITHDRAWN_LEAVES_WAITING",
+      "business_red": true
+    },
+    {
+      "case": "console-stale",
+      "rc": 2,
+      "assertion": "DBL_UNKNOWN_NOT_ZERO",
+      "business_red": true
+    },
+    {
+      "case": "public-terminal-reason",
+      "rc": 1,
+      "assertion": "P2D_CONSOLE_PUBLIC_STATUS",
+      "business_red": true
+    },
+    {
+      "case": "cli-rc-matrix",
+      "rc": 1,
+      "assertion": "test_real_ipc_and_cli_exit_matrix_without_caller_journal",
+      "business_red": true
+    },
+    {
+      "case": "no-auto-resend",
+      "rc": 1,
+      "assertion": "caller journal used",
+      "business_red": true
+    },
+    {
+      "case": "old-helper-wire-closed-set",
+      "rc": 1,
+      "assertion": "P2D_WITHDRAW_LEGACY_WIRE_RESULT",
+      "business_red": true
+    },
+    {
+      "case": "withdrawing-publication",
+      "rc": 1,
+      "assertion": "P2D_CONSOLE_WITHDRAW_EVENT",
+      "business_red": true
+    },
+    {
+      "case": "queued-withdrawn-publication",
+      "rc": 1,
+      "assertion": "P2D_CONSOLE_WITHDRAW_EVENT",
+      "business_red": true
+    },
+    {
+      "case": "own-unknown-queue-position-becomes-zero",
+      "rc": 1,
+      "assertion": "P2D_CONSOLE_UNKNOWN_QUEUE_NOT_ZERO",
+      "business_red": true
+    },
+    {
+      "case": "own-withdrawn-bool-forged-false",
+      "rc": 1,
+      "assertion": "P2D_CONSOLE_PUBLIC_STATUS",
+      "business_red": true
+    }
+  ],
+  "new_identity_and_acl_3": [
+    {
+      "case": "mutation-primary-bypass",
+      "rc": 1,
+      "assertion": "P2DC_REBUILT_TARGET_SSE_MUST_NOT_LEAK",
+      "business_red": true
+    },
+    {
+      "case": "mutation-source-copy-bypass",
+      "rc": 1,
+      "assertion": "P2DC_REBUILT_SOURCE_SSE_MUST_NOT_LEAK",
+      "business_red": true
+    },
+    {
+      "case": "mutation-acl-bypass",
+      "rc": 1,
+      "assertion": "P2DC_REVOKED_COMMUNICATION_GRANT_MUST_NOT_PUBLISH",
+      "business_red": true
+    }
+  ]
+}

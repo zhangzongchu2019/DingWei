@@ -1,0 +1,48 @@
+=== RUN   TestP2DDeliveryUpdateUsesPublicStatusProjection
+=== RUN   TestP2DDeliveryUpdateUsesPublicStatusProjection/withdrawing
+=== RUN   TestP2DDeliveryUpdateUsesPublicStatusProjection/withdrawn
+=== RUN   TestP2DDeliveryUpdateUsesPublicStatusProjection/dead_public_reason
+=== RUN   TestP2DDeliveryUpdateUsesPublicStatusProjection/dead_private_reason
+=== RUN   TestP2DDeliveryUpdateUsesPublicStatusProjection/unknown_storage_enum
+--- PASS: TestP2DDeliveryUpdateUsesPublicStatusProjection (0.00s)
+    --- PASS: TestP2DDeliveryUpdateUsesPublicStatusProjection/withdrawing (0.00s)
+    --- PASS: TestP2DDeliveryUpdateUsesPublicStatusProjection/withdrawn (0.00s)
+    --- PASS: TestP2DDeliveryUpdateUsesPublicStatusProjection/dead_public_reason (0.00s)
+    --- PASS: TestP2DDeliveryUpdateUsesPublicStatusProjection/dead_private_reason (0.00s)
+    --- PASS: TestP2DDeliveryUpdateUsesPublicStatusProjection/unknown_storage_enum (0.00s)
+=== RUN   TestP2DWithdrawResultWireKeepsLegacyShape
+=== RUN   TestP2DWithdrawResultWireKeepsLegacyShape/withdrawn
+=== RUN   TestP2DWithdrawResultWireKeepsLegacyShape/already_withdrawn
+=== RUN   TestP2DWithdrawResultWireKeepsLegacyShape/withdrawing
+=== RUN   TestP2DWithdrawResultWireKeepsLegacyShape/not_withdrawable
+=== RUN   TestP2DWithdrawResultWireKeepsLegacyShape/upgrade_required
+=== RUN   TestP2DWithdrawResultWireKeepsLegacyShape/denied
+=== RUN   TestP2DWithdrawResultWireKeepsLegacyShape/unknown
+--- PASS: TestP2DWithdrawResultWireKeepsLegacyShape (0.00s)
+    --- PASS: TestP2DWithdrawResultWireKeepsLegacyShape/withdrawn (0.00s)
+    --- PASS: TestP2DWithdrawResultWireKeepsLegacyShape/already_withdrawn (0.00s)
+    --- PASS: TestP2DWithdrawResultWireKeepsLegacyShape/withdrawing (0.00s)
+    --- PASS: TestP2DWithdrawResultWireKeepsLegacyShape/not_withdrawable (0.00s)
+    --- PASS: TestP2DWithdrawResultWireKeepsLegacyShape/upgrade_required (0.00s)
+    --- PASS: TestP2DWithdrawResultWireKeepsLegacyShape/denied (0.00s)
+    --- PASS: TestP2DWithdrawResultWireKeepsLegacyShape/unknown (0.00s)
+=== RUN   TestHubDeliveryV2EventsMatchRendererGolden
+--- PASS: TestHubDeliveryV2EventsMatchRendererGolden (0.00s)
+=== RUN   TestDeliveryUpdateCancellableUsesAuthoritativeState
+=== RUN   TestDeliveryUpdateCancellableUsesAuthoritativeState/queued
+=== RUN   TestDeliveryUpdateCancellableUsesAuthoritativeState/sent
+=== RUN   TestDeliveryUpdateCancellableUsesAuthoritativeState/delivered
+=== RUN   TestDeliveryUpdateCancellableUsesAuthoritativeState/injected
+=== RUN   TestDeliveryUpdateCancellableUsesAuthoritativeState/processed
+=== RUN   TestDeliveryUpdateCancellableUsesAuthoritativeState/dead
+=== RUN   TestDeliveryUpdateCancellableUsesAuthoritativeState/cancelled
+--- PASS: TestDeliveryUpdateCancellableUsesAuthoritativeState (0.00s)
+    --- PASS: TestDeliveryUpdateCancellableUsesAuthoritativeState/queued (0.00s)
+    --- PASS: TestDeliveryUpdateCancellableUsesAuthoritativeState/sent (0.00s)
+    --- PASS: TestDeliveryUpdateCancellableUsesAuthoritativeState/delivered (0.00s)
+    --- PASS: TestDeliveryUpdateCancellableUsesAuthoritativeState/injected (0.00s)
+    --- PASS: TestDeliveryUpdateCancellableUsesAuthoritativeState/processed (0.00s)
+    --- PASS: TestDeliveryUpdateCancellableUsesAuthoritativeState/dead (0.00s)
+    --- PASS: TestDeliveryUpdateCancellableUsesAuthoritativeState/cancelled (0.00s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/m8	0.030s

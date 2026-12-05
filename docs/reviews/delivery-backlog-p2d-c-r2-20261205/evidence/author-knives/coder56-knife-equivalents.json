@@ -1,0 +1,14 @@
+{
+  "own-unknown-queue-position-becomes-zero": {
+    "file": "internal/m8/terminal.go",
+    "old": "event[\"queue_position\"] = nil",
+    "new": "event[\"queue_position\"] = 0",
+    "note": "与原独立刀同语义；仅适配本轮提取 helper 后的赋值形式"
+  },
+  "own-withdrawn-bool-forged-false": {
+    "file": "internal/m8/terminal.go",
+    "old": "event[\"withdrawn\"] = publicState == \"withdrawn\"",
+    "new": "event[\"withdrawn\"] = false",
+    "note": "与原独立刀同语义；仅适配本轮提取 helper 后的赋值形式"
+  }
+}
