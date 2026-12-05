@@ -67,6 +67,16 @@
 - **WHEN** 用户被撤权、策略版本变化，或 cursor 被用于另一 principal、企业、查询或 generation
 - **THEN** 后续分页与 fetch 均拒绝，旧 cursor 和缓存不得恢复访问
 
+#### Scenario: NP 会话主体唯一来源
+
+- **WHEN** 解析 KB 访问主体
+- **THEN** principal 只来自服务端已认证 NP 会话缝（RequireConsolePrincipal 注入的上下文值），请求参数、头部或浏览器自报身份一律拒绝；服务账号身份不得代用户取得授权，服务账号有权而用户无权时该用户仍被拒
+
+#### Scenario: 逐次现解析与默认零授权
+
+- **WHEN** 每次 query、fetch 或分页解析授权
+- **THEN** 身份与 owner 授权逐次现读、不跨请求缓存，解析中途身份失效即拒；未知 principal 默认零授权；owner 映射文件非 0600、超界、坏 JSON、未知字段或无效授权项一律 fail-closed
+
 ### Requirement: KB-006 Console 只读检索页
 
 Console MUST 提供一个复用 R5 授权、只读渲染与错误映射的检索页，展示命中及 ref、完整 commit、path、锚、状态和索引时刻。一期 MUST NOT 提供编辑、ingest、导出或推送；后期导出／推送也只能另审归属域内 public 子集。
