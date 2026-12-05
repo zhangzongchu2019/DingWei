@@ -1,0 +1,22 @@
+[
+  {
+    "path": "L03-vs-main-files.txt",
+    "sha256": "2025bf9781fde5d1e388ec299f0f0c954762e4bfaa0bc59e5f00d535c85a1c2a"
+  },
+  {
+    "path": "REPORT.md",
+    "sha256": "5ecea4920d8708111176b017228d5c3a415bc46df59c3d0b1507ea7758b605c1"
+  },
+  {
+    "path": "classification.json",
+    "sha256": "93b04900e51fd3054acb02518bbbbcb32a316c6b1bdc2190480739f0e7c76897"
+  },
+  {
+    "path": "hub-struct-only.diff.gz",
+    "sha256": "98a4beedd063615ff76c2a82545fca151c9472c845b1f6790c87bb6f1870df4e"
+  },
+  {
+    "path": "path-blobs.json",
+    "sha256": "ac9062d8394fb70a559f0936dbc89310325fd3be080451f9d8aa7f4368ba2f73"
+  }
+]

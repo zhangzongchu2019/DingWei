@@ -1,0 +1,3 @@
+PASS L03_BROWSER_LEGACY login cookie own cross-seat internal-links revoke tenant no-projection
+PASS L03_BROWSER_N3 login cookie own cross-seat internal-links revoke tenant no-projection
+L03_BROWSER_RESULT engine=chromium deployments=2 failed=0

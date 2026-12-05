@@ -1,0 +1,14 @@
+test_second_owner_has_zero_dcr_business (test_lite_identity.LiteIdentityTests.test_second_owner_has_zero_dcr_business) ... FAIL
+
+======================================================================
+FAIL: test_second_owner_has_zero_dcr_business (test_lite_identity.LiteIdentityTests.test_second_owner_has_zero_dcr_business)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/ai-dev-data/c56-lite-l02-scratch/mutations/owner-lock/tools/sessionhelper/tests/test_lite_identity.py", line 29, in test_second_owner_has_zero_dcr_business
+    self.assertFalse(accepted,'L02_SECOND_OWNER_MUST_STOP_BEFORE_DCR')
+AssertionError: True is not false : L02_SECOND_OWNER_MUST_STOP_BEFORE_DCR
+
+----------------------------------------------------------------------
+Ran 1 test in 0.085s
+
+FAILED (failures=1)

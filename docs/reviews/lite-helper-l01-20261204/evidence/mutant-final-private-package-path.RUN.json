@@ -1,0 +1,22 @@
+{
+  "name": "private-package-path",
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_lite_package.LitePackageTests.test_private_path_never_enters_package_business"
+  ],
+  "cwd": "/data/ai-dev-data/c56-lite-l01-scratch/mutations-final/private-package-path",
+  "rc": 1,
+  "oracle": "L01_PRIVATE_PATHS_MUST_NOT_ENTER_PACKAGE",
+  "edits": [
+    {
+      "file": "tools/sessionhelper/package_release.py",
+      "before": "return any(re.fullmatch(r'(?:\\.ssh|\\.aws|\\.codex|\\.claude|trust|state|env|env\\.json|'",
+      "after": "return False and any(re.fullmatch(r'(?:\\.ssh|\\.aws|\\.codex|\\.claude|trust|state|env|env\\.json|'"
+    }
+  ],
+  "start": "2026-12-04T12:33:58.066283+00:00",
+  "end": "2026-12-04T12:33:58.287920+00:00"
+}

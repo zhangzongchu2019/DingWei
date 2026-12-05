@@ -148,11 +148,39 @@ func TestExternalHelperPathsAndLockRemainBounded(t *testing.T) {
 		"tests/test_guide_staging.py",
 		// R70.1 DEF-R691B-001 independent PASS: review/togpt60/def-r691b-001-20261201 a7b4323e.
 		"tests/test_delivery_status.py",
-		// 依据 S-HELPER-PROGRESS-CLOSE 派单（组长 bfaeebe6），待独立复核。
-		// 授权 d90a8c36：仅此三路径；集成席在独立复核后补 PASS 坐标。
+		// 依据 S-HELPER-PROGRESS-CLOSE 派单（组长 bfaeebe6）。
+		// 授权 d90a8c36：仅此三路径；r72 集成补 PASS 坐标：coder56 独立复核 535277b8
+		// （投递积压 P2b+P2c+P2d-a+b，被审 commit c1b190ed 含本三路径）。
 		"sessionhelper/inbox_lifecycle.py",
 		"sessionhelper/inbox_progress.py",
 		"tests/test_inbox_progress.py",
+		// r72 集成补登记：P2d 新增 helper 测试（3184e6a1b），随被审 commit c1b190ed
+		// 经 coder56 独立复核 PASS 535277b8；P2d 自身门只跑 store/m8，未及本包，集成席补坐标。
+		"tests/test_delivery_withdraw.py",
+		// lite L01–L03 reviewed SOURCE 6a28dbda, independent PASS c2888284
+		// (review/qwen38mvb4/lite-l01-l02-review-20261204, frozen tip 2995607f); exact paths only.
+		// lite 亦修订 config.py（L02 profile 选择修复），该路径已列于上 R70 组，不重复登记。
+		"install-lite.sh",
+		"run-lite.sh",
+		"package_release.py",
+		"sessionhelper/launch.py",
+		"sessionhelper/mcp_shim.py",
+		"sessionhelper/lite_config.py",
+		"sessionhelper/lite_identity.py",
+		"sessionhelper/lite_install.py",
+		"sessionhelper/lite_ipc.py",
+		"sessionhelper/lite_launch.py",
+		"sessionhelper/lite_oauth.py",
+		"sessionhelper/lite_shim.py",
+		"sessionhelper/lite_transport.py",
+		"tests/_lite_oauth_fixture.py",
+		"tests/_lite_test_fixture.py",
+		"tests/lite_oauth_browser_fixture.py",
+		"tests/test_lite_identity.py",
+		"tests/test_lite_install.py",
+		"tests/test_lite_oauth.py",
+		"tests/test_lite_package.py",
+		"tests/test_lite_profile.py",
 	} {
 		allowed["tools/sessionhelper/"+p] = true
 	}

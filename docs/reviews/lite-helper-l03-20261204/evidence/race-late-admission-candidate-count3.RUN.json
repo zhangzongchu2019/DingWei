@@ -1,0 +1,19 @@
+{
+  "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "label": "candidate",
+  "cmd": [
+    "go",
+    "test",
+    "-race",
+    "-json",
+    "-count=3",
+    "-timeout=15m",
+    "./internal/m8",
+    "-run",
+    "^TestLateAdmissionAndProcessedConfirmationsSupersedeUnknownProjection$"
+  ],
+  "rc": 1,
+  "data_race": false,
+  "start": "2026-12-04T16:35:14.710863+00:00",
+  "end": "2026-12-04T16:35:59.457987+00:00"
+}

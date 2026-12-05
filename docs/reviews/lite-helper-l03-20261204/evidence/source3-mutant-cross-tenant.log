@@ -1,0 +1,9 @@
+{"Time":"2026-12-04T14:51:36.999181442Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole"}
+{"Time":"2026-12-04T14:51:37.001946322Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03PGCrossTenantLoginDenied"}
+{"Time":"2026-12-04T14:51:37.00196382Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03PGCrossTenantLoginDenied","Output":"=== RUN   TestL03PGCrossTenantLoginDenied\n"}
+{"Time":"2026-12-04T14:51:37.868636521Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03PGCrossTenantLoginDenied","Output":"    sessions_pg_test.go:176: L03_CROSS_TENANT_LOGIN_DENIED\n"}
+{"Time":"2026-12-04T14:51:38.06453732Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03PGCrossTenantLoginDenied","Output":"--- FAIL: TestL03PGCrossTenantLoginDenied (1.06s)\n"}
+{"Time":"2026-12-04T14:51:38.064568717Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03PGCrossTenantLoginDenied","Elapsed":1.06}
+{"Time":"2026-12-04T14:51:38.064580106Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Output":"FAIL\n"}
+{"Time":"2026-12-04T14:51:38.065480807Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Output":"FAIL\tgithub.com/zhangzongchu2019/dingwei/internal/extconsole\t1.066s\n"}
+{"Time":"2026-12-04T14:51:38.065500076Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Elapsed":1.066}

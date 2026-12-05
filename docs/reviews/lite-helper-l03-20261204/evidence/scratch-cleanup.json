@@ -1,0 +1,45 @@
+{
+  "phase": "after push+ls-remote checkpoint proof",
+  "tip_before_cleanup": "eee33ce23dec9ad44098401eee16333a6e09158e",
+  "time": "2026-12-04T17:39:07.482186+00:00",
+  "deleted": [
+    {
+      "path": "/data/ai-dev-data/c56-lite-l03-scratch",
+      "bytes": 7454056040,
+      "type": "only task-owned scratch/caches/mutation copies/temporary baseline"
+    },
+    {
+      "path": "/tmp/c56l03",
+      "bytes": 216686925,
+      "type": "only task-owned scratch/caches/mutation copies/temporary baseline"
+    },
+    {
+      "path": "/data/ai-dev-data/wt-coder56-l03-baseline-main",
+      "bytes": 1179939130,
+      "type": "only task-owned scratch/caches/mutation copies/temporary baseline"
+    }
+  ],
+  "alias_removed": "/data/c56l03-t",
+  "process_cwd_under_deleted": [],
+  "process_args_under_deleted": [],
+  "baseline_predelete_git": {
+    "status": "",
+    "origin_main_ahead_commits": "",
+    "source": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c"
+  },
+  "scoped_task_occupancy_before_bytes": 10043777690,
+  "scoped_task_occupancy_after_bytes": 1193095595,
+  "worktree_before_bytes": 1193095595,
+  "worktree_after_bytes": 1193095595,
+  "local_evidence_before_bytes": 87147801,
+  "df_before": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1031015829504 280853827584  79% /\noverlay        1373754650624 1031015829504 280853827584  79% /\n/dev/vda3       474918653952  232624861184 222872354816  52% /data/ai-dev-data\n",
+  "df_after": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1030793482240 281076174848  79% /\noverlay        1373754650624 1030793498624 281076158464  79% /\n/dev/vda3       474918653952  223680229376 231816986624  50% /data/ai-dev-data\n",
+  "preserved": [
+    "inflight implementation worktree",
+    "evidence",
+    "frozen checkpoints",
+    "shared Go caches",
+    "toolchain/venv",
+    "other seats files"
+  ]
+}

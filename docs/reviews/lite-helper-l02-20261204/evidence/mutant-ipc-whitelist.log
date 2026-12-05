@@ -1,0 +1,14 @@
+test_direct_ipc_internal_operation_has_zero_effect_business (test_lite_profile.LiteProfileTests.test_direct_ipc_internal_operation_has_zero_effect_business) ... FAIL
+
+======================================================================
+FAIL: test_direct_ipc_internal_operation_has_zero_effect_business (test_lite_profile.LiteProfileTests.test_direct_ipc_internal_operation_has_zero_effect_business)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/ai-dev-data/c56-lite-l02-scratch/mutations-source2/ipc-whitelist/tools/sessionhelper/tests/test_lite_profile.py", line 32, in test_direct_ipc_internal_operation_has_zero_effect_business
+    self.assertIn(self.ipc(owner.config.socket_path,value).get('error'),('operation_not_allowed','invalid_arguments'),'L02_IPC_INTERNAL_SIDE_EFFECTS_ZERO')
+AssertionError: None not found in ('operation_not_allowed', 'invalid_arguments') : L02_IPC_INTERNAL_SIDE_EFFECTS_ZERO
+
+----------------------------------------------------------------------
+Ran 1 test in 0.063s
+
+FAILED (failures=1)

@@ -1,0 +1,32 @@
+{
+  "refs": [
+    "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+    "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c"
+  ],
+  "files": [
+    {
+      "file": "internal/m8/feishu_sticky_test.go",
+      "candidate_sha256": "394ea68b718eada1f1ad1d090e503d0d480a8e86f6c69cd7f385c98f88a7e3d6",
+      "main_sha256": "394ea68b718eada1f1ad1d090e503d0d480a8e86f6c69cd7f385c98f88a7e3d6",
+      "equal": true
+    },
+    {
+      "file": "internal/m8/session_diag.go",
+      "candidate_sha256": "a380585283a5c8749d2e8106a0fbff635364cb531bd42abf8a573945f271c51e",
+      "main_sha256": "a380585283a5c8749d2e8106a0fbff635364cb531bd42abf8a573945f271c51e",
+      "equal": true
+    },
+    {
+      "file": "internal/m8/console_auth.go",
+      "candidate_sha256": "c2790a62fff30cf6eb668508210a6a849e2f0c56c6b4753bf5743f2b383e9b91",
+      "main_sha256": "c2790a62fff30cf6eb668508210a6a849e2f0c56c6b4753bf5743f2b383e9b91",
+      "equal": true
+    },
+    {
+      "file": "internal/m8/helper_update_e2e_test.go",
+      "candidate_sha256": "20220386eb829ed2220f91c7b8b811ab65f9728686bf0ac565188234f4550209",
+      "main_sha256": "20220386eb829ed2220f91c7b8b811ab65f9728686bf0ac565188234f4550209",
+      "equal": true
+    }
+  ]
+}

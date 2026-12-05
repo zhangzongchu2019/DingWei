@@ -24,6 +24,10 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 SUITES = (
+    ("lite_external_console_chromium", "node", ROOT / "view-service/lite-external-console-regression.js"),
+    ("lite_external_console_webkit", "node", ROOT / "view-service/lite-external-console-regression.js"),
+    ("lite_oauth_loopback_chromium", "node", ROOT / "view-service/lite-oauth-loopback-regression.js"),
+    ("lite_oauth_loopback_webkit", "node", ROOT / "view-service/lite-oauth-loopback-regression.js"),
     ("console_receiver_backlog_chromium", "node", ROOT / "view-service/console-receiver-backlog-regression.js"),
     ("console_receiver_backlog_webkit", "node", ROOT / "view-service/console-receiver-backlog-regression.js"),
     ("feishu_contacts", "node", ROOT / "view-service/feishu-contact-regression.js"),
@@ -130,6 +134,8 @@ SUITES = (
     ("repo_tree_admin_webkit", "node", ROOT / "view-service/repo-tree-admin-regression.js"),
 )
 SUITE_ARGS = {
+    "lite_external_console_webkit": ("--webkit",),
+    "lite_oauth_loopback_webkit": ("--webkit",),
     "console_receiver_backlog_webkit": ("--webkit",),
     "inbox_lag_webkit": ("--webkit",),
     "console_temp_group_menu_webkit": ("--webkit",),
@@ -159,6 +165,7 @@ SUITE_ARGS = {
 # its fixtures/mock contract. Runner-generated MOCK_BASE/CERT/KEY values are not
 # overrides, but a caller-supplied value is still reported rather than hidden.
 OVERRIDE_ENV_NAMES = (
+    "PGTEST_BIN",  # L03 browser fixture: existing isolated PG harness, never a production DSN.
     "P2A_CONSOLE_SOURCE_ROOT",  # r71: source override used by receiver backlog suites
     "PW_WEBKIT_EXECUTABLE",  # optional reviewed local WebKit wrapper; logged in receipt
 

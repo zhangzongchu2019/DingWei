@@ -1,0 +1,30 @@
+{
+  "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "name": "ag-generation",
+  "cmd": [
+    "go",
+    "test",
+    "-json",
+    "-count=1",
+    "-timeout=3m",
+    "./internal/extconsole",
+    "-run",
+    "^TestL03PGGroupGenerationExpiryAndDissolution$/^session-generation$"
+  ],
+  "rc": 1,
+  "oracle": "L03_STALE_SESSION_DENIED",
+  "business_red": true,
+  "failed_tests": [
+    "TestL03PGGroupGenerationExpiryAndDissolution/session-generation",
+    "TestL03PGGroupGenerationExpiryAndDissolution"
+  ],
+  "edits": [
+    {
+      "file": "internal/extconsole/sessions_pg.go",
+      "before": "if live.AuthGeneration != snapshot.AuthGeneration || live.AGGeneration != snapshot.AGGeneration {",
+      "after": "if live.AuthGeneration != snapshot.AuthGeneration {"
+    }
+  ],
+  "start": "2026-12-04T15:08:36.347983+00:00",
+  "end": "2026-12-04T15:08:47.715659+00:00"
+}

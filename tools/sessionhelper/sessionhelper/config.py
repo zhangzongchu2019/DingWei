@@ -151,6 +151,14 @@ def env_snapshot() -> dict[str, str]:
     return dict(os.environ)
 
 
+def execution_profile() -> str:
+    """Select only the noncredential runtime profile, before enrollment dispatch."""
+    profile = env_get('SH_PROFILE') or 'internal'
+    if profile not in ('internal', 'external'):
+        raise SystemExit('profile_invalid')
+    return profile
+
+
 @contextmanager
 def activated_helper_environment(values: dict[str, str]):
     """Run a validated managed profile without another device's overrides.

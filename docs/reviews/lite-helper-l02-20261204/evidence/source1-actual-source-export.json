@@ -1,0 +1,49 @@
+{
+  "SOURCE": "28cd9fb34e4ea74db7825f6ea51db14bdc874cd7",
+  "tree": "b8810ffab9b63d92df026ff2dfb13cbee26402fb",
+  "release": {
+    "commit": "28cd9fb34e4ea74db7825f6ea51db14bdc874cd7",
+    "tree": "b8810ffab9b63d92df026ff2dfb13cbee26402fb",
+    "version": "0.2.3.56",
+    "sha256": "6faf14e20802df3f2f7fcac3012c26c88afabc2b4338d7d9fc0d525730e8ae75",
+    "bytes": 358257,
+    "lock_sha256": "5ef8d5815239c3e165ae6ede14559fb545cce4f59cc144f49e20d8162453d2a0"
+  },
+  "profile": "lite",
+  "payload_files": 89,
+  "wrapper_invocation": "/bin/sh run-lite.sh (prepared files are0644)",
+  "private_paths": [],
+  "tests": [
+    {
+      "args": [
+        "--issuer",
+        "https://example.invalid",
+        "--status"
+      ],
+      "rc": 0,
+      "stdout": "{\"authorization_status\": \"not_verified\", \"cli_started\": false, \"communications\": \"not_ready\", \"credential_present\": true, \"profile\": \"external\"}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "--issuer",
+        "https://example.invalid",
+        "--mcp-config"
+      ],
+      "rc": 0,
+      "stdout": "{\"args\": [\"-I\", \"/data/ai-dev-data/c56-lite-l02-scratch/export/unpacked/factory/sessionhelper/mcp_shim.py\"], \"command\": \"/tmp/coder-0232-locked-venv/bin/python3\", \"env\": {\"DINGWEI_MCP_IPC_SOCK\": \"/tmp/le-q1w1vhfa/.dingwei-lite/identity/ipc.sock\", \"SH_PROFILE\": \"external\"}}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "--version"
+      ],
+      "rc": 0,
+      "stdout": "sessionHelper 0.2.3.56\n",
+      "stderr": ""
+    }
+  ],
+  "rc": 0,
+  "runtime_home_removed": true,
+  "time": "2026-12-04T13:29:56.289462+00:00"
+}

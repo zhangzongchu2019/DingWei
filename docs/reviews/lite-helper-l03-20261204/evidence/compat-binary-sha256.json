@@ -1,0 +1,10 @@
+{
+  "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "at": "2026-12-04T15:09:51.459928+00:00",
+  "sha256": {
+    "compat-old-probe": "c534a2876618b8a568304d456f7fd1e9b03c24decec9cdee443fd252b8458f02",
+    "compat-new-probe": "90269bf1f90b034a8d7cab5d1d570bd3173318cc7dc60fbe4510469411a2968d",
+    "compat-parent-hub": "fa429564d2ebea27f74475c8ffdf41fa8acd50d76709db20f19cc5b034690aba",
+    "compat-hub-probe": "162103dd22b1b9e605f54ccb1ce9b26db129c4ad832dbc6e84e4a4d89b6fa303"
+  }
+}

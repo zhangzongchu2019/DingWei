@@ -1,0 +1,13 @@
+{"Time":"2026-12-04T15:08:29.015027806Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole"}
+{"Time":"2026-12-04T15:08:29.018457801Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03PGStaleSessionMatrix"}
+{"Time":"2026-12-04T15:08:29.018497447Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03PGStaleSessionMatrix","Output":"=== RUN   TestL03PGStaleSessionMatrix\n"}
+{"Time":"2026-12-04T15:08:29.018745482Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03PGStaleSessionMatrix/auth-generation"}
+{"Time":"2026-12-04T15:08:29.018754182Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03PGStaleSessionMatrix/auth-generation","Output":"=== RUN   TestL03PGStaleSessionMatrix/auth-generation\n"}
+{"Time":"2026-12-04T15:08:30.858080947Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03PGStaleSessionMatrix/auth-generation","Output":"    sessions_pg_test.go:121: L03_STALE_SESSION_DENIED auth-generation\n"}
+{"Time":"2026-12-04T15:08:31.096733429Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03PGStaleSessionMatrix/auth-generation","Output":"--- FAIL: TestL03PGStaleSessionMatrix/auth-generation (2.08s)\n"}
+{"Time":"2026-12-04T15:08:31.096779495Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03PGStaleSessionMatrix/auth-generation","Elapsed":2.08}
+{"Time":"2026-12-04T15:08:31.096802562Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03PGStaleSessionMatrix","Output":"--- FAIL: TestL03PGStaleSessionMatrix (2.08s)\n"}
+{"Time":"2026-12-04T15:08:31.096811161Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03PGStaleSessionMatrix","Elapsed":2.08}
+{"Time":"2026-12-04T15:08:31.096839169Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Output":"FAIL\n"}
+{"Time":"2026-12-04T15:08:31.098142741Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Output":"FAIL\tgithub.com/zhangzongchu2019/dingwei/internal/extconsole\t2.083s\n"}
+{"Time":"2026-12-04T15:08:31.098169349Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Elapsed":2.083}

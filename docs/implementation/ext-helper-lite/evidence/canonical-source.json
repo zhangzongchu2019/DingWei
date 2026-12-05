@@ -1,0 +1,18 @@
+{
+  "SOURCE": "3b483f7a04a500735788edde4957a5372de84176",
+  "baseline": "29657998e3a69abebd4da691dea9455948b5aa39",
+  "changes": [
+    "docs/implementation/ext-helper-lite/BUDGET.json",
+    "docs/implementation/ext-helper-lite/INPUTS.json",
+    "docs/implementation/ext-helper-lite/SLICING-PLAN.md",
+    "docs/implementation/ext-helper-lite/VALIDATION.md",
+    "openspec/changes/ext-helper-lite-impl/context.md",
+    "openspec/changes/ext-helper-lite-impl/design.md",
+    "openspec/changes/ext-helper-lite-impl/proposal.md",
+    "openspec/changes/ext-helper-lite-impl/specs/ext-helper-lite/context.md",
+    "openspec/changes/ext-helper-lite-impl/specs/ext-helper-lite/spec.md",
+    "openspec/changes/ext-helper-lite-impl/tasks.md"
+  ],
+  "non_docs_diff": "",
+  "state": "docs-only plan source, no product/migration implementation"
+}

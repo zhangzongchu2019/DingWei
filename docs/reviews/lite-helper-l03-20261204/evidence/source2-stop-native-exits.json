@@ -1,0 +1,11 @@
+{
+  "SOURCE": "6cc267081c5b91b31f2318f167ef130c14a7dcc8",
+  "at": "2026-12-04T14:53:33.654433+00:00",
+  "canonical_session": 47163,
+  "native_exits": {
+    "canonical": 143,
+    "pg-full": 143,
+    "race-three": 143
+  },
+  "aggregate": "INCOMPLETE; original logs preserved; m8 exact ledger mismatch observed"
+}

@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-04T17:23:03.383827+00:00",
+  "cmd": [
+    "git",
+    "-c",
+    "core.sshCommand=ssh -o BatchMode=yes -o ConnectTimeout=15 -o ConnectionAttempts=1 -o ControlMaster=no -o Compression=no -o IPQoS=none",
+    "ls-remote",
+    "--heads",
+    "origin",
+    "refs/heads/coder56solzzc/lite-helper-impl-20261204"
+  ],
+  "rc": 0,
+  "stdout": "6a28dbda97cf34c3a2333f0e03be37775c4452d9\trefs/heads/coder56solzzc/lite-helper-impl-20261204\n",
+  "stderr": "",
+  "first_push_wrapper": "timed out at 200s; original result unknown; no success claim"
+}

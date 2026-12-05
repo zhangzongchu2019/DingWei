@@ -1,0 +1,22 @@
+{
+  "name": "pinned-root",
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_lite_install.LiteInstallTests.test_pinned_root_rejects_replacement_business"
+  ],
+  "cwd": "/data/ai-dev-data/c56-lite-l01-scratch/mutations/pinned-root",
+  "rc": 1,
+  "oracle": "L01_PINNED_ROOT_MUST_NOT_CHANGE",
+  "edits": [
+    {
+      "file": "tools/sessionhelper/sessionhelper/lite_install.py",
+      "before": "key = owned_read(trust / \"root.pub\", 256, 0o444)",
+      "after": "key = bootstrap_root"
+    }
+  ],
+  "start": "2026-12-04T12:31:02.664958+00:00",
+  "end": "2026-12-04T12:31:02.962247+00:00"
+}

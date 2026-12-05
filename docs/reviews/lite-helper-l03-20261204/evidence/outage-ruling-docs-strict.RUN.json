@@ -1,0 +1,14 @@
+{
+  "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "cmd": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict",
+    "--no-interactive"
+  ],
+  "rc": 0,
+  "start": "2026-12-04T20:05:27.346230+00:00",
+  "end": "2026-12-04T20:05:27.754172+00:00",
+  "kind": "docs-only supplement; no changed product/test gates rerun"
+}

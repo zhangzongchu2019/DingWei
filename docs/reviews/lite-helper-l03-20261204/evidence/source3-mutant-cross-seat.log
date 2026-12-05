@@ -1,0 +1,9 @@
+{"Time":"2026-12-04T14:50:22.731375881Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole"}
+{"Time":"2026-12-04T14:50:22.734520494Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03PGCrossSeatHasNoSnapshotOrWrite"}
+{"Time":"2026-12-04T14:50:22.734545962Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03PGCrossSeatHasNoSnapshotOrWrite","Output":"=== RUN   TestL03PGCrossSeatHasNoSnapshotOrWrite\n"}
+{"Time":"2026-12-04T14:50:23.92557917Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03PGCrossSeatHasNoSnapshotOrWrite","Output":"    sessions_pg_test.go:88: L03_CROSS_SEAT_NO_BODY_OR_WRITE\n"}
+{"Time":"2026-12-04T14:50:24.131385281Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03PGCrossSeatHasNoSnapshotOrWrite","Output":"--- FAIL: TestL03PGCrossSeatHasNoSnapshotOrWrite (1.40s)\n"}
+{"Time":"2026-12-04T14:50:24.131420267Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03PGCrossSeatHasNoSnapshotOrWrite","Elapsed":1.4}
+{"Time":"2026-12-04T14:50:24.131437746Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Output":"FAIL\n"}
+{"Time":"2026-12-04T14:50:24.132350897Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Output":"FAIL\tgithub.com/zhangzongchu2019/dingwei/internal/extconsole\t1.401s\n"}
+{"Time":"2026-12-04T14:50:24.132373794Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Elapsed":1.401}

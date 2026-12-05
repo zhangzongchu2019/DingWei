@@ -1,0 +1,42 @@
+{
+  "SOURCE": "9d1b1e6fd651f06ec1e21de4ec51fc499d7cb2e8",
+  "rc": 0,
+  "kind": "isolated actual-source installation using publicly known RFC8032 test root; not production release acceptance",
+  "cmd": [
+    "/bin/sh",
+    "/data/ai-dev-data/c56-lite-l01-scratch/source-export/test-root-entry.sh",
+    "--catalog",
+    "/data/ai-dev-data/c56-lite-l01-scratch/source-export/catalog.test.json",
+    "--signature",
+    "/data/ai-dev-data/c56-lite-l01-scratch/source-export/catalog.test.sig",
+    "--package",
+    "/data/ai-dev-data/c56-lite-l01-scratch/source-export/unsigned-local-test.tgz"
+  ],
+  "catalog": {
+    "format": "dingwei-lite-catalog/v1",
+    "version": "0.2.3.56",
+    "platform": "linux",
+    "url": "https://example.invalid/local-test-only.tgz",
+    "sha256": "88ae7711645658ea7a857c45401cd102e43aad81cf817812c51494528b8fb1e6",
+    "min_version": "0.2.3.56",
+    "sequence": 1,
+    "issued_at": "2026-12-04T12:50:09.183516Z",
+    "valid_until": "2026-12-05T12:51:09.183516Z",
+    "source_commit": "9d1b1e6fd651f06ec1e21de4ec51fc499d7cb2e8"
+  },
+  "test_signature_hex": "4d04a48635bffd5572af4259df74d797b2eb7be291a02441bd8718faee935c73972aeecc7db45615470dbb15afed435a02f1ea389abc161fef33d58f1c039d00",
+  "root_fingerprint": "deb2ded39dc26fce0e6085b6fc34bf6b5941913bbfe2ea614113cff9e004c170",
+  "receipt": {
+    "root_sha256": "deb2ded39dc26fce0e6085b6fc34bf6b5941913bbfe2ea614113cff9e004c170",
+    "sequence": 1,
+    "sha256": "88ae7711645658ea7a857c45401cd102e43aad81cf817812c51494528b8fb1e6",
+    "source_commit": "9d1b1e6fd651f06ec1e21de4ec51fc499d7cb2e8",
+    "status": "prepared",
+    "version": "0.2.3.56"
+  },
+  "current_absent": true,
+  "services_or_cli_started": false,
+  "private_test_seed_file_removed": true,
+  "start": "2026-12-04T12:51:09.192268+00:00",
+  "end": "2026-12-04T12:51:09.484847+00:00"
+}

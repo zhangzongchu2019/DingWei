@@ -58,6 +58,11 @@ tools/sessionhelper/tests/test_ipc_send_addr.py
 tools/sessionhelper/tests/test_ipc_socket_path.py
 tools/sessionhelper/tests/test_ipc_socket_path_isolation.py
 tools/sessionhelper/tests/test_legacy_mcp_entry.py
+tools/sessionhelper/tests/test_lite_identity.py
+tools/sessionhelper/tests/test_lite_install.py
+tools/sessionhelper/tests/test_lite_oauth.py
+tools/sessionhelper/tests/test_lite_package.py
+tools/sessionhelper/tests/test_lite_profile.py
 tools/sessionhelper/tests/test_macos_build.py
 tools/sessionhelper/tests/test_main_guard_last.py
 tools/sessionhelper/tests/test_mcp_forwarder.py

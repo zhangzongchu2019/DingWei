@@ -1,0 +1,31 @@
+{
+  "SOURCE": "6cc267081c5b91b31f2318f167ef130c14a7dcc8",
+  "name": "internal-principal-context",
+  "cmd": [
+    "go",
+    "test",
+    "-json",
+    "-count=1",
+    "-timeout=3m",
+    "./internal/m8",
+    "-run",
+    "^TestL03ExternalGuardOldAndN3PG$"
+  ],
+  "rc": 1,
+  "oracle": "L03_NO_INTERNAL_PRINCIPAL_CREATED",
+  "business_red": true,
+  "failed_tests": [
+    "TestL03ExternalGuardOldAndN3PG/legacy",
+    "TestL03ExternalGuardOldAndN3PG/N3",
+    "TestL03ExternalGuardOldAndN3PG"
+  ],
+  "edits": [
+    {
+      "file": "internal/m8/external_console_auth.go",
+      "before": "ctx := context.WithValue(r.Context(), externalConsoleContextKey{}, snapshot)",
+      "after": "ctx := context.WithValue(r.Context(), externalConsoleContextKey{}, snapshot)\n\t\tctx = context.WithValue(ctx,consolePrincipalContextKey{},snapshot.PrincipalID)"
+    }
+  ],
+  "start": "2026-12-04T14:46:33.157090+00:00",
+  "end": "2026-12-04T14:47:00.005045+00:00"
+}

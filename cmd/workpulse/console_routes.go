@@ -22,6 +22,7 @@ func registerConsoleRoutes(mux httpapi.Mux, prefixHub *m8.Hub, newplat bool) {
 	mux.HandleFunc("GET /console/repo-grants", prefixHub.RequireConsolePrincipal(prefixHub.RequireConsolePlatformAdmin(prefixHub.HandleRepoTreeAdminPage)))
 	mux.HandleFunc("GET /api/console/repo-grants", prefixHub.RequireConsolePrincipal(prefixHub.RequireConsolePlatformAdmin(prefixHub.HandleRepoTreeGrants)))
 	mux.HandleFunc("POST /api/console/repo-grants", prefixHub.RequireConsolePrincipal(prefixHub.RequireConsolePlatformAdmin(prefixHub.HandleRepoTreeGrants)))
+	prefixHub.RegisterExternalConsoleRoutes(mux)
 	mux.HandleFunc("POST /api/console/default-rules", prefixHub.RequireConsolePrincipal(prefixHub.HandleDefaultRulesManagement))
 	mux.HandleFunc("GET /console/default-rules", prefixHub.RequireConsolePrincipal(prefixHub.HandleDefaultRulesPage))
 	mux.HandleFunc("GET /api/console/default-rules/status", prefixHub.RequireConsolePrincipal(prefixHub.HandleDefaultRulesStatus))

@@ -1,0 +1,23 @@
+{
+  "SOURCE": "47ef8d024718d43951719347dd021f4cb55cf167",
+  "name": "shim-whitelist",
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_lite_profile.LiteProfileTests.test_shim_rejects_internal_before_ipc_business"
+  ],
+  "rc": 1,
+  "oracle": "L02_SHIM_INTERNAL_CALLS_ZERO",
+  "business_red": true,
+  "edits": [
+    {
+      "file": "tools/sessionhelper/sessionhelper/lite_shim.py",
+      "before": "validate_arguments(name,arguments)",
+      "after": "pass # withdrawn shim allowlist"
+    }
+  ],
+  "start": "2026-12-04T13:38:00.810185+00:00",
+  "end": "2026-12-04T13:38:00.957725+00:00"
+}

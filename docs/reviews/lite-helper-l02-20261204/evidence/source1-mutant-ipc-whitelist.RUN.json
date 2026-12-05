@@ -1,0 +1,23 @@
+{
+  "SOURCE": "28cd9fb34e4ea74db7825f6ea51db14bdc874cd7",
+  "name": "ipc-whitelist",
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_lite_profile.LiteProfileTests.test_direct_ipc_internal_operation_has_zero_effect_business"
+  ],
+  "rc": 1,
+  "oracle": "L02_IPC_INTERNAL_SIDE_EFFECTS_ZERO",
+  "business_red": true,
+  "edits": [
+    {
+      "file": "tools/sessionhelper/sessionhelper/lite_ipc.py",
+      "before": "validate_arguments(name,args)",
+      "after": "pass # withdrawn broker allowlist"
+    }
+  ],
+  "start": "2026-12-04T13:28:34.852323+00:00",
+  "end": "2026-12-04T13:28:35.035050+00:00"
+}

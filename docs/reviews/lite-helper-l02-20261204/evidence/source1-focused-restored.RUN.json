@@ -1,0 +1,18 @@
+{
+  "SOURCE": "28cd9fb34e4ea74db7825f6ea51db14bdc874cd7",
+  "name": "restored-control",
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/sessionhelper/tests",
+    "-p",
+    "test_lite_*.py",
+    "-v"
+  ],
+  "rc": 0,
+  "start": "2026-12-04T13:28:35.035231+00:00",
+  "end": "2026-12-04T13:28:38.740126+00:00"
+}

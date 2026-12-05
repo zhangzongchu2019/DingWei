@@ -1,0 +1,32 @@
+[
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/extconsole",
+    "native_package_pass": true,
+    "top_level_distinct": 17,
+    "each_top_run_and_terminal_exact_three": true
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/extseat",
+    "native_package_pass": true,
+    "top_level_distinct": 79,
+    "each_top_run_and_terminal_exact_three": true
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/extwire",
+    "native_package_pass": true,
+    "top_level_distinct": 11,
+    "each_top_run_and_terminal_exact_three": true
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/identity",
+    "native_package_pass": true,
+    "top_level_distinct": 93,
+    "each_top_run_and_terminal_exact_three": true
+  },
+  {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/store/migrate",
+    "native_package_pass": true,
+    "top_level_distinct": 34,
+    "each_top_run_and_terminal_exact_three": true
+  }
+]

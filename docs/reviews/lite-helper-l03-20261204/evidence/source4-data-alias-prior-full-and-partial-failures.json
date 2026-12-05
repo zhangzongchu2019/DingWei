@@ -1,0 +1,106 @@
+{
+  "long-tmp-pg-full": [
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "test": "TestExternalTargetOldAndNewHelperPG/current"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "test": "TestExternalTargetOldAndNewHelperPG/resolve-full"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "test": "TestExternalTargetOldAndNewHelperPG/resolve-short"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "test": "TestExternalTargetOldAndNewHelperPG/resolve-ag"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "test": "TestExternalTargetOldAndNewHelperPG/resolve-display"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "test": "TestExternalTargetOldAndNewHelperPG"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "test": null
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/extwire",
+      "test": "TestRequiredTablesMatchMigrations"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/extwire",
+      "test": null
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "test": "TestExternalActualProcessCrashBoundaries/after_sending_before_api"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "test": "TestExternalActualProcessCrashBoundaries/api_response_lost"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "test": "TestExternalActualProcessCrashBoundaries/after_api_before_result"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "test": "TestExternalActualProcessCrashBoundaries/after_result_before_ack"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "test": "TestExternalActualProcessCrashBoundaries"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "test": "TestNotifySocketChmodENOENTExplainsLateUnlink"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "test": "TestNotifySocketStopCannotDeleteNewListenerAtSamePath"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "test": "TestNotifySocketFirstStopPreservesNewListenerAtReboundPath"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "test": null
+    }
+  ],
+  "pg-full": [
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "test": "TestExternalActualProcessCrashBoundaries/after_sending_before_api"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "test": "TestExternalActualProcessCrashBoundaries/api_response_lost"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "test": "TestExternalActualProcessCrashBoundaries/after_api_before_result"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "test": "TestExternalActualProcessCrashBoundaries/after_result_before_ack"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+      "test": "TestExternalActualProcessCrashBoundaries"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "test": "TestDesktopMCPRoundTripAcrossRealHub/enrolled_stop_hook"
+    },
+    {
+      "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+      "test": "TestDesktopMCPRoundTripAcrossRealHub"
+    }
+  ]
+}

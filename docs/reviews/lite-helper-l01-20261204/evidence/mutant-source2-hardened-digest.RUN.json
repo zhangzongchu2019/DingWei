@@ -1,0 +1,22 @@
+{
+  "name": "hardened-digest",
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_lite_install.LiteInstallTests.test_hardened_digest_mismatch_never_executes_business"
+  ],
+  "cwd": "/data/ai-dev-data/c56-lite-l01-scratch/mutations-source2/hardened-digest",
+  "rc": 1,
+  "oracle": "L01_HARDENED_BAD_DIGEST_EXECUTIONS_ZERO",
+  "edits": [
+    {
+      "file": "tools/sessionhelper/sessionhelper/lite_install.py",
+      "before": "if not SHA.fullmatch(expected_sha) or digest(raw) != expected_sha:",
+      "after": "if False:"
+    }
+  ],
+  "start": "2026-12-04T12:44:59.338519+00:00",
+  "end": "2026-12-04T12:44:59.531082+00:00"
+}

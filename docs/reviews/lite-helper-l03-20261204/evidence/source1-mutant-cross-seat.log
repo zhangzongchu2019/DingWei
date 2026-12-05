@@ -1,0 +1,1 @@
+internal/repo/pool.go:10:2: modernc.org/sqlite@v1.34.1: replacement directory ./third_party/modernc-sqlite does not exist

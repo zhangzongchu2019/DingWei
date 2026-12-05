@@ -1,0 +1,13 @@
+{
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_lite_install",
+    "test_lite_package"
+  ],
+  "rc": 1,
+  "start": "2026-12-04T12:28:32.368401+00:00",
+  "end": "2026-12-04T12:28:34.922374+00:00"
+}

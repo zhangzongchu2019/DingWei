@@ -1,0 +1,28 @@
+{
+  "SOURCE": "28cd9fb34e4ea74db7825f6ea51db14bdc874cd7",
+  "name": "child-bearer",
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_lite_identity.LiteIdentityTests.test_child_environment_and_config_no_bearer_business"
+  ],
+  "rc": 1,
+  "oracle": "L02_CHILD_MUST_NEVER_RECEIVE_BEARER",
+  "business_red": true,
+  "edits": [
+    {
+      "file": "tools/sessionhelper/sessionhelper/lite_identity.py",
+      "before": "and (not token or token not in v)",
+      "after": "and True"
+    },
+    {
+      "file": "tools/sessionhelper/sessionhelper/lite_identity.py",
+      "before": "if self._identity and self.bearer() in json.dumps(value, ensure_ascii=False):",
+      "after": "if False:"
+    }
+  ],
+  "start": "2026-12-04T13:28:34.582352+00:00",
+  "end": "2026-12-04T13:28:34.711401+00:00"
+}

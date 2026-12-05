@@ -1,0 +1,14 @@
+test_identity_mode_business (test_lite_identity.LiteIdentityTests.test_identity_mode_business) ... FAIL
+
+======================================================================
+FAIL: test_identity_mode_business (test_lite_identity.LiteIdentityTests.test_identity_mode_business)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/ai-dev-data/c56-lite-l02-scratch/mutations-source2/identity-mode/tools/sessionhelper/tests/test_lite_identity.py", line 41, in test_identity_mode_business
+    self.assertEqual(stat.S_IMODE(path.stat().st_mode),0o600,'L02_IDENTITY_MUST_BE_PRIVATE')
+AssertionError: 420 != 384 : L02_IDENTITY_MUST_BE_PRIVATE
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)

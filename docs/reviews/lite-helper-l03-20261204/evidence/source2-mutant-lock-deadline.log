@@ -1,0 +1,9 @@
+{"Time":"2026-12-04T14:44:35.215609325Z","Action":"start","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole"}
+{"Time":"2026-12-04T14:44:35.218364125Z","Action":"run","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03PGLockWaitMustRecheckDeadline"}
+{"Time":"2026-12-04T14:44:35.218402602Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03PGLockWaitMustRecheckDeadline","Output":"=== RUN   TestL03PGLockWaitMustRecheckDeadline\n"}
+{"Time":"2026-12-04T14:44:36.150980502Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03PGLockWaitMustRecheckDeadline","Output":"    sessions_pg_test.go:247: L03_LOCK_WAIT_EXACT_EXPIRY_DENIED \u003cnil\u003e\n"}
+{"Time":"2026-12-04T14:44:36.345500147Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03PGLockWaitMustRecheckDeadline","Output":"--- FAIL: TestL03PGLockWaitMustRecheckDeadline (1.13s)\n"}
+{"Time":"2026-12-04T14:44:36.345534013Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Test":"TestL03PGLockWaitMustRecheckDeadline","Elapsed":1.13}
+{"Time":"2026-12-04T14:44:36.345545062Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Output":"FAIL\n"}
+{"Time":"2026-12-04T14:44:36.346310468Z","Action":"output","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Output":"FAIL\tgithub.com/zhangzongchu2019/dingwei/internal/extconsole\t1.131s\n"}
+{"Time":"2026-12-04T14:44:36.349276398Z","Action":"fail","Package":"github.com/zhangzongchu2019/dingwei/internal/extconsole","Elapsed":1.134}

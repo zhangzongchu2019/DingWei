@@ -1,0 +1,29 @@
+{
+  "SOURCE": "6cc267081c5b91b31f2318f167ef130c14a7dcc8",
+  "name": "cookie-secure",
+  "cmd": [
+    "go",
+    "test",
+    "-json",
+    "-count=1",
+    "-timeout=3m",
+    "./internal/extconsole",
+    "-run",
+    "^TestL03IndependentCookieAndHashOnly$"
+  ],
+  "rc": 1,
+  "oracle": "L03_EXTERNAL_COOKIE_FLAGS_AND_TTL",
+  "business_red": true,
+  "failed_tests": [
+    "TestL03IndependentCookieAndHashOnly"
+  ],
+  "edits": [
+    {
+      "file": "internal/extconsole/login.go",
+      "before": "return &http.Cookie{Name: CookieName, Value: raw, Path: \"/\", Secure: true,",
+      "after": "return &http.Cookie{Name: CookieName, Value: raw, Path: \"/\", Secure: false,"
+    }
+  ],
+  "start": "2026-12-04T14:47:03.152173+00:00",
+  "end": "2026-12-04T14:47:11.490401+00:00"
+}

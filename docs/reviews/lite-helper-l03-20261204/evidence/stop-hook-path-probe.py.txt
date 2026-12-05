@@ -1,0 +1,10 @@
+from pathlib import Path
+import json,os
+from sessionhelper.desktop_stop_hook import _private_path
+rows=[]
+for name,root in [('short-real','/tmp/c56l03'),('short-symlink','/data/c56l03-t')]:
+ p=Path(root)/'private-path-proof';p.mkdir(mode=0o700,exist_ok=True);p=p/'binding';p.write_text('synthetic only');p.chmod(0o600)
+ try:_private_path(p);row={'case':name,'accepted':True}
+ except ValueError as e:row={'case':name,'accepted':False,'error':str(e)}
+ rows.append(row)
+print(json.dumps(rows))

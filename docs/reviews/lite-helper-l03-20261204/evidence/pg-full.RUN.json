@@ -1,0 +1,24 @@
+{
+  "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "tree": "166759344b64f0f3afae6fde9d5f723d0984f51f",
+  "cmd": [
+    "go",
+    "test",
+    "-json",
+    "-p=4",
+    "-count=1",
+    "-timeout=30m",
+    "./internal/extconsole",
+    "./internal/extseat",
+    "./internal/identity",
+    "./internal/store",
+    "./internal/m8",
+    "./internal/store/migrate",
+    "./internal/extwire",
+    "./cmd/workpulse"
+  ],
+  "rc": 1,
+  "start": "2026-12-04T15:12:37.453617+00:00",
+  "end": "2026-12-04T15:26:51.114916+00:00",
+  "status_after": ""
+}

@@ -1,0 +1,35 @@
+{
+  "SOURCE": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+  "label": "main existing view-retry fixture cohort",
+  "candidate_SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "cmd": [
+    "go",
+    "test",
+    "-race",
+    "-json",
+    "-p=1",
+    "-count=3",
+    "-timeout=90m",
+    "./internal/m8",
+    "-run",
+    "^(TestR52RetryEnvelopePreservesBodyAndAttachments|TestViewRetryV2ReplaysExactEnvelopeOnce|TestAnotherMessagesTurnEndConvergesUnknownDelivery|TestAdmissionUnknownStaysPendingUntilAnySameSessionTurnEnds|TestLateAdmissionAndProcessedConfirmationsSupersedeUnknownProjection)$"
+  ],
+  "rc": 1,
+  "matched_existing_tests": [
+    "TestR52RetryEnvelopePreservesBodyAndAttachments",
+    "TestViewRetryV2ReplaysExactEnvelopeOnce",
+    "TestAnotherMessagesTurnEndConvergesUnknownDelivery",
+    "TestAdmissionUnknownStaysPendingUntilAnySameSessionTurnEnds",
+    "TestLateAdmissionAndProcessedConfirmationsSupersedeUnknownProjection"
+  ],
+  "candidate_only_tests_absent_in_main": [],
+  "exact_three": true,
+  "failed_tests": [
+    "TestAnotherMessagesTurnEndConvergesUnknownDelivery",
+    "TestLateAdmissionAndProcessedConfirmationsSupersedeUnknownProjection/injected",
+    "TestLateAdmissionAndProcessedConfirmationsSupersedeUnknownProjection",
+    null
+  ],
+  "start": "2026-12-04T16:43:55.194789+00:00",
+  "end": "2026-12-04T16:45:50.003953+00:00"
+}

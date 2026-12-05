@@ -1,0 +1,34 @@
+{
+  "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "name": "cross-tenant",
+  "cmd": [
+    "go",
+    "test",
+    "-json",
+    "-count=1",
+    "-timeout=3m",
+    "./internal/extconsole",
+    "-run",
+    "^TestL03PGCrossTenantLoginDenied$"
+  ],
+  "rc": 1,
+  "oracle": "L03_CROSS_TENANT_LOGIN_DENIED",
+  "business_red": true,
+  "failed_tests": [
+    "TestL03PGCrossTenantLoginDenied"
+  ],
+  "edits": [
+    {
+      "file": "internal/extconsole/service.go",
+      "before": "p.TenantKey == s.TenantKey && p.Subject != \"\"",
+      "after": "true && p.Subject != \"\""
+    },
+    {
+      "file": "internal/extconsole/sessions_pg.go",
+      "before": "proof.TenantKey != p.TenantKey ||",
+      "after": "false ||"
+    }
+  ],
+  "start": "2026-12-04T15:09:39.412890+00:00",
+  "end": "2026-12-04T15:09:50.451048+00:00"
+}

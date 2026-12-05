@@ -1,0 +1,19 @@
+{
+  "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "at": "2026-12-04T15:34:38.604533+00:00",
+  "completed_packages": [
+    "github.com/zhangzongchu2019/dingwei/internal/extconsole",
+    "github.com/zhangzongchu2019/dingwei/internal/extseat",
+    "github.com/zhangzongchu2019/dingwei/internal/extwire",
+    "github.com/zhangzongchu2019/dingwei/internal/identity",
+    "github.com/zhangzongchu2019/dingwei/internal/store/migrate"
+  ],
+  "rows": [
+    {
+      "pid": 580252,
+      "pgid": 580252,
+      "action": "SIGTERM own incomplete batch; preserve completed packages; remaining exhaustive race shards -count3 -timeout90m per frozen R53 contract"
+    }
+  ],
+  "contract": "docs/design/R53-MVP-CONTRACT.md:42; race -count=3 \u5206\u7247 timeout90m"
+}

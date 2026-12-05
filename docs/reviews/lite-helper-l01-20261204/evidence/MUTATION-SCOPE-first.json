@@ -1,0 +1,57 @@
+{
+  "SOURCE": "e0ace9a1de544a624a549e8f228be3e955a9437d",
+  "rc": 0,
+  "six_knives": 6,
+  "checks": [
+    {
+      "knife": "package-sha",
+      "file": "tools/sessionhelper/sessionhelper/lite_install.py",
+      "source_sha256": "3ed22f1467a4632ec550804c85b4cb08f013a6b7498df7ea87f027f9e0474fea",
+      "mutant_sha256": "03fc2981120c16068a96044c8c57a3e883a5f587cee4b3843480754869081607",
+      "only_named_edit": true
+    },
+    {
+      "knife": "pinned-root",
+      "file": "tools/sessionhelper/sessionhelper/lite_install.py",
+      "source_sha256": "3ed22f1467a4632ec550804c85b4cb08f013a6b7498df7ea87f027f9e0474fea",
+      "mutant_sha256": "dac1e81ba25ac3022a4c8515a9310acb5cc76543a688b996ca96f15369481a1f",
+      "only_named_edit": true
+    },
+    {
+      "knife": "tofu-disclosure",
+      "file": "tools/sessionhelper/sessionhelper/lite_install.py",
+      "source_sha256": "3ed22f1467a4632ec550804c85b4cb08f013a6b7498df7ea87f027f9e0474fea",
+      "mutant_sha256": "68bc157a0879c536a9e51ba08f4164f2892e8b95692d96eda2f1674ae5f7d354",
+      "only_named_edit": true
+    },
+    {
+      "knife": "tofu-disclosure",
+      "file": "tools/sessionhelper/install-lite.sh",
+      "source_sha256": "fc101382866f30794c3902f1e98f5fa66e0de7e121dc856dfed54576821259b4",
+      "mutant_sha256": "85f94ba799ceb8fd43edee020a7d86159b8e6f25e325945b90a752e0662d8dd9",
+      "only_named_edit": true
+    },
+    {
+      "knife": "hardened-digest",
+      "file": "tools/sessionhelper/sessionhelper/lite_install.py",
+      "source_sha256": "3ed22f1467a4632ec550804c85b4cb08f013a6b7498df7ea87f027f9e0474fea",
+      "mutant_sha256": "c5679afc215ed20ae1efe2fa40a4de022b7c42359b867c39773974a9820e77c4",
+      "only_named_edit": true
+    },
+    {
+      "knife": "unsafe-root",
+      "file": "tools/sessionhelper/sessionhelper/lite_install.py",
+      "source_sha256": "3ed22f1467a4632ec550804c85b4cb08f013a6b7498df7ea87f027f9e0474fea",
+      "mutant_sha256": "f2887cfcb98f7bb87fac084c156acb749f7f290962bcc79030852e42073184cc",
+      "only_named_edit": true
+    },
+    {
+      "knife": "private-package-path",
+      "file": "tools/sessionhelper/package_release.py",
+      "source_sha256": "8881488fd24553aa0ee2c36f4f8b00eef7f78a90279608aa47ba78204b9554b4",
+      "mutant_sha256": "11dc358e61b543399b0fb1dbfb4f73b301093be4be9054a7af2613f9987d0df1",
+      "only_named_edit": true
+    }
+  ],
+  "working_tree_clean": true
+}

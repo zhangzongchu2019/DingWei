@@ -1,0 +1,23 @@
+{
+  "SOURCE": "28cd9fb34e4ea74db7825f6ea51db14bdc874cd7",
+  "name": "state-binding",
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_lite_oauth.LiteOAuthTests.test_wrong_state_business"
+  ],
+  "rc": 1,
+  "oracle": "L02_UNBOUND_CALLBACK_MUST_NOT_ACCEPT",
+  "business_red": true,
+  "edits": [
+    {
+      "file": "tools/sessionhelper/sessionhelper/lite_oauth.py",
+      "before": "if not state.isascii() or not secrets.compare_digest(state, self._state):",
+      "after": "if False:"
+    }
+  ],
+  "start": "2026-12-04T13:28:33.846796+00:00",
+  "end": "2026-12-04T13:28:34.032496+00:00"
+}

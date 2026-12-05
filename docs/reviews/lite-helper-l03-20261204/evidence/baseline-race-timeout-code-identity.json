@@ -1,0 +1,20 @@
+[
+  {
+    "file": "internal/m8/task_blocker_roundtrip_test.go",
+    "main_sha256": "f94771f74075e61a83de91b32f9bfb28c09f51992684d92f736325a7d6f1e3f3",
+    "candidate_sha256": "f94771f74075e61a83de91b32f9bfb28c09f51992684d92f736325a7d6f1e3f3",
+    "byte_identical": true
+  },
+  {
+    "file": "internal/m8/receiver_backlog_test.go",
+    "main_sha256": "a7cd3efeb8ecf8f35b06e4074af900abf6b5c6758493cab94c2f0eb9ea0e42a9",
+    "candidate_sha256": "a7cd3efeb8ecf8f35b06e4074af900abf6b5c6758493cab94c2f0eb9ea0e42a9",
+    "byte_identical": true
+  },
+  {
+    "file": "internal/m8/receiver_backlog.go",
+    "main_sha256": "4fd8b6198fb87e0ab9600cbc1f78598f317ebbe4e8101a991ae35659812b634a",
+    "candidate_sha256": "4fd8b6198fb87e0ab9600cbc1f78598f317ebbe4e8101a991ae35659812b634a",
+    "byte_identical": true
+  }
+]

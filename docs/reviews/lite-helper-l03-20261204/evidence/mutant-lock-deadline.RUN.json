@@ -1,0 +1,29 @@
+{
+  "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "name": "lock-deadline",
+  "cmd": [
+    "go",
+    "test",
+    "-json",
+    "-count=1",
+    "-timeout=3m",
+    "./internal/extconsole",
+    "-run",
+    "^TestL03PGLockWaitMustRecheckDeadline$"
+  ],
+  "rc": 1,
+  "oracle": "L03_LOCK_WAIT_EXACT_EXPIRY_DENIED",
+  "business_red": true,
+  "failed_tests": [
+    "TestL03PGLockWaitMustRecheckDeadline"
+  ],
+  "edits": [
+    {
+      "file": "internal/extconsole/sessions_pg.go",
+      "before": "if now.Before(start) || now.Before(snapshot.CreatedAt) || now.Before(live.checkedAt) || !now.Before(live.validUntil) || !now.Before(snapshot.ExpiresAt) {",
+      "after": "if now.Before(start) || now.Before(snapshot.CreatedAt) || now.Before(live.checkedAt) || !now.Before(live.validUntil) {"
+    }
+  ],
+  "start": "2026-12-04T15:09:23.910883+00:00",
+  "end": "2026-12-04T15:09:35.298833+00:00"
+}

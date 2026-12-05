@@ -1,0 +1,42 @@
+{
+  "SOURCE": "97e59b4f2af02799a7be617b464572cf0a1ceeb7",
+  "reason": "Code audit found form-action self blocks cross-origin Feishu authorization redirect; stop own incomplete gates, preserve raw logs and rerun fixed SOURCE",
+  "signal": "SIGTERM",
+  "completed": false,
+  "rc": null,
+  "targets": [
+    {
+      "pid": 350081,
+      "pgid": 350081,
+      "phase": "canonical",
+      "argv": [
+        "python3",
+        "/tmp/c56-lite-l03-gates.py",
+        "canonical"
+      ]
+    },
+    {
+      "pid": 350678,
+      "pgid": 350678,
+      "phase": "pg-full",
+      "argv": [
+        "python3",
+        "/tmp/c56-lite-l03-gates.py",
+        "pg-full"
+      ]
+    },
+    {
+      "pid": 350778,
+      "pgid": 350778,
+      "phase": "race",
+      "argv": [
+        "python3",
+        "/tmp/c56-lite-l03-gates.py",
+        "race"
+      ]
+    }
+  ],
+  "time": "2026-12-04T14:37:38.379565+00:00",
+  "process_exit_rc": 143,
+  "aggregate_rc": null
+}

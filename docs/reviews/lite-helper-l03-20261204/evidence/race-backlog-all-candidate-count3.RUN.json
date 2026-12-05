@@ -1,0 +1,18 @@
+{
+  "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "label": "candidate",
+  "cmd": [
+    "go",
+    "test",
+    "-race",
+    "-json",
+    "-count=3",
+    "-timeout=15m",
+    "./internal/m8",
+    "-run",
+    "^TestReceiverBacklog"
+  ],
+  "rc": 1,
+  "start": "2026-12-04T16:33:25.599025+00:00",
+  "end": "2026-12-04T16:40:36.178124+00:00"
+}

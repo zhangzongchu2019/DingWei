@@ -1,0 +1,18 @@
+{
+  "SOURCE": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+  "label": "main",
+  "cmd": [
+    "go",
+    "test",
+    "-race",
+    "-json",
+    "-count=3",
+    "-timeout=15m",
+    "./internal/m8",
+    "-run",
+    "^TestReceiverBacklog"
+  ],
+  "rc": 1,
+  "start": "2026-12-04T16:40:36.178416+00:00",
+  "end": "2026-12-04T16:47:49.814403+00:00"
+}

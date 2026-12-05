@@ -1,0 +1,26 @@
+{
+  "phase": "after push+ls-remote checkpoint proof",
+  "tip_before_cleanup": "31eeacf884e69db6d279b65ce0f0087b068ded95",
+  "time": "2026-12-04T13:50:38.634234+00:00",
+  "deleted": [
+    {
+      "path": "/data/ai-dev-data/c56-lite-l02-scratch",
+      "bytes": 668982390,
+      "type": "only own L02 scratch/caches/mutation copies/test archive"
+    }
+  ],
+  "process_cwd_under_scratch": [],
+  "worktree_before_bytes": 1182662711,
+  "worktree_after_bytes": 1182662711,
+  "local_evidence_before_bytes": 2335865,
+  "df_before": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1030012837888 281856819200  79% /\noverlay        1373754650624 1030012837888 281856819200  79% /\n/dev/vda3       474918653952  224220663808 231276552192  50% /data/ai-dev-data\n",
+  "df_after": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1030012837888 281856819200  79% /\noverlay        1373754650624 1030012837888 281856819200  79% /\n/dev/vda3       474918653952  223535788032 231961427968  50% /data/ai-dev-data\n",
+  "preserved": [
+    "inflight implementation worktree",
+    "evidence",
+    "L01 frozen checkpoint",
+    "shared Go caches",
+    "toolchain/venv",
+    "other seats files"
+  ]
+}

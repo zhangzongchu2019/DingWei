@@ -1,0 +1,17 @@
+test_direct_ipc_internal_operation_has_zero_effect_business (test_lite_profile.LiteProfileTests.test_direct_ipc_internal_operation_has_zero_effect_business) ... ok
+test_external_entry_never_internal_setup_or_hooks (test_lite_profile.LiteProfileTests.test_external_entry_never_internal_setup_or_hooks) ... ok
+test_owner_transport_only_and_reflection_blocked (test_lite_profile.LiteProfileTests.test_owner_transport_only_and_reflection_blocked) ... ok
+test_real_stdio_five_tools_and_l04_not_ready (test_lite_profile.LiteProfileTests.test_real_stdio_five_tools_and_l04_not_ready) ... ok
+test_shim_rejects_internal_before_ipc_business (test_lite_profile.LiteProfileTests.test_shim_rejects_internal_before_ipc_business) ... ok
+test_a_new_direct_read_in_a_clean_file_is_flagged (test_env_read_single_entry.EnvReadSingleEntryTest.test_a_new_direct_read_in_a_clean_file_is_flagged) ... ok
+test_checker_flags_direct_reads_in_all_forms (test_env_read_single_entry.EnvReadSingleEntryTest.test_checker_flags_direct_reads_in_all_forms) ... ok
+test_direct_env_reads_match_whitelist_exactly (test_env_read_single_entry.EnvReadSingleEntryTest.test_direct_env_reads_match_whitelist_exactly) ... ok
+test_whitelist_entries_all_have_reasons_and_exist (test_env_read_single_entry.EnvReadSingleEntryTest.test_whitelist_entries_all_have_reasons_and_exist) ... ok
+test_source_profile_command_uses_shared_launch_entry (test_setup.SetupTest.test_source_profile_command_uses_shared_launch_entry) ... ok
+test_version_entry_has_no_enrollment_or_environment_read (test_setup.SetupTest.test_version_entry_has_no_enrollment_or_environment_read) ... ok
+test_shared_installation_entry_never_inspects_enrollment_environment (test_desktop_stop_hook.StopHookTest.test_shared_installation_entry_never_inspects_enrollment_environment) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.009s
+
+OK

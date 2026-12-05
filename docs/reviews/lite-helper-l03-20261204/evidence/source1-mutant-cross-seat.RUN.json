@@ -1,0 +1,27 @@
+{
+  "SOURCE": "97e59b4f2af02799a7be617b464572cf0a1ceeb7",
+  "name": "cross-seat",
+  "cmd": [
+    "go",
+    "test",
+    "-json",
+    "-count=1",
+    "-timeout=3m",
+    "./internal/extconsole",
+    "-run",
+    "^TestL03PGCrossSeatHasNoSnapshotOrWrite$"
+  ],
+  "rc": 1,
+  "oracle": "L03_CROSS_SEAT_NO_BODY_OR_WRITE",
+  "business_red": false,
+  "failed_tests": [],
+  "edits": [
+    {
+      "file": "internal/extconsole/sessions_pg.go",
+      "before": "if snapshot.SeatID != target {",
+      "after": "if false {"
+    }
+  ],
+  "start": "2026-12-04T14:35:19.909743+00:00",
+  "end": "2026-12-04T14:35:19.963614+00:00"
+}

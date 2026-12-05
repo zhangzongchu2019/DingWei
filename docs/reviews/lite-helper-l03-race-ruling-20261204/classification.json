@@ -1,0 +1,125 @@
+{
+  "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "main": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+  "aggregate_rc": 1,
+  "specific_named": 61,
+  "runs_each": 3,
+  "PASS": 183,
+  "rows": [
+    {
+      "test": "TestAdmissionUnknownStaysPendingUntilAnySameSessionTurnEnds",
+      "category": "b",
+      "qwen_path_review": "pending; b/c若未触及则观察不阻断，触及则阻断"
+    },
+    {
+      "test": "TestAnotherMessagesTurnEndConvergesUnknownDelivery",
+      "category": "a",
+      "qwen_path_review": "pending; b/c若未触及则观察不阻断，触及则阻断"
+    },
+    {
+      "test": "TestBlockerAcrossRealHTTPHelperIPCMCP",
+      "category": "a",
+      "qwen_path_review": "pending; b/c若未触及则观察不阻断，触及则阻断"
+    },
+    {
+      "test": "TestBlockerAcrossRealHTTPHelperIPCMCP/missing_identity_ack_returns_to_hub",
+      "category": "a",
+      "qwen_path_review": "pending; b/c若未触及则观察不阻断，触及则阻断"
+    },
+    {
+      "test": "TestExternalCapabilitySurvivesDirectoryOutageWithoutLegacyFallback",
+      "category": "a",
+      "qwen_path_review": "pending; b/c若未触及则观察不阻断，触及则阻断"
+    },
+    {
+      "test": "TestHIO4096EventsBusinessAndACKStayConnected",
+      "category": "a",
+      "qwen_path_review": "pending; b/c若未触及则观察不阻断，触及则阻断"
+    },
+    {
+      "test": "TestHelperSelfUpdateEndToEnd",
+      "category": "c",
+      "qwen_path_review": "pending; b/c若未触及则观察不阻断，触及则阻断"
+    },
+    {
+      "test": "TestHelperSelfUpdateEndToEnd/install_restart_confirm",
+      "category": "c",
+      "qwen_path_review": "pending; b/c若未触及则观察不阻断，触及则阻断"
+    },
+    {
+      "test": "TestLateAdmissionAndProcessedConfirmationsSupersedeUnknownProjection",
+      "category": "a",
+      "qwen_path_review": "pending; b/c若未触及则观察不阻断，触及则阻断"
+    },
+    {
+      "test": "TestLateAdmissionAndProcessedConfirmationsSupersedeUnknownProjection/processed",
+      "category": "b",
+      "qwen_path_review": "pending; b/c若未触及则观察不阻断，触及则阻断"
+    },
+    {
+      "test": "TestR14LateReconciliationPreservesNewerBinding",
+      "category": "b",
+      "qwen_path_review": "pending; b/c若未触及则观察不阻断，触及则阻断"
+    },
+    {
+      "test": "TestR14PendingMaintenanceJoinsLifetime",
+      "category": "a",
+      "qwen_path_review": "pending; b/c若未触及则观察不阻断，触及则阻断"
+    },
+    {
+      "test": "TestR14S007TTLAndClockRollback",
+      "category": "b",
+      "qwen_path_review": "pending; b/c若未触及则观察不阻断，触及则阻断"
+    },
+    {
+      "test": "TestR14S007TTLAndClockRollback/rollback",
+      "category": "b",
+      "qwen_path_review": "pending; b/c若未触及则观察不阻断，触及则阻断"
+    },
+    {
+      "test": "TestR14S008ActualAgentLateReplyDoesNotRenew",
+      "category": "a",
+      "qwen_path_review": "pending; b/c若未触及则观察不阻断，触及则阻断"
+    },
+    {
+      "test": "TestR14S011CandidateOrdering",
+      "category": "b",
+      "qwen_path_review": "pending; b/c若未触及则观察不阻断，触及则阻断"
+    },
+    {
+      "test": "TestR14S015RestartPreservesExpiry",
+      "category": "b",
+      "qwen_path_review": "pending; b/c若未触及则观察不阻断，触及则阻断"
+    },
+    {
+      "test": "TestR14S019CommitFailureVisibleAndBlocked",
+      "category": "b",
+      "qwen_path_review": "pending; b/c若未触及则观察不阻断，触及则阻断"
+    },
+    {
+      "test": "TestReceiverBacklogAuthenticatedWireReceiptAndQuery",
+      "category": "a",
+      "qwen_path_review": "pending; b/c若未触及则观察不阻断，触及则阻断"
+    },
+    {
+      "test": "TestReceiverBacklogFreshnessReplayAndReplacement",
+      "category": "a",
+      "qwen_path_review": "pending; b/c若未触及则观察不阻断，触及则阻断"
+    },
+    {
+      "test": "TestReceiverBacklogHostedScalarQueryDoesNotEnableOSMetrics",
+      "category": "a",
+      "qwen_path_review": "pending; b/c若未触及则观察不阻断，触及则阻断"
+    },
+    {
+      "test": "TestReceiverBacklogReadyCacheRechecksConnectionAndDeadline",
+      "category": "a",
+      "qwen_path_review": "pending; b/c若未触及则观察不阻断，触及则阻断"
+    },
+    {
+      "test": "TestReceiverBacklogSenderOwnDeliveryImmutableIdentityAndCurrentACL",
+      "category": "a",
+      "qwen_path_review": "pending; b/c若未触及则观察不阻断，触及则阻断"
+    }
+  ]
+}

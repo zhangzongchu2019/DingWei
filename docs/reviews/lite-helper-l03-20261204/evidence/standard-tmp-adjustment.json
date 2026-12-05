@@ -1,0 +1,23 @@
+{
+  "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "at": "2026-12-04T15:12:37.269598+00:00",
+  "old_TMPDIR": "/data/c56l03-t",
+  "TMPDIR": "/tmp/c56l03",
+  "root_df": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1030647857152 281221799936  79% /\noverlay        1373754650624 1030647857152 281221799936  79% /\n/dev/vda3       474918653952  230611898368 224885317632  51% /data/ai-dev-data\n",
+  "source_changes": false,
+  "rows": [
+    {
+      "pid": 526602,
+      "pgid": 526602,
+      "phase": "pg-full",
+      "action": "SIGTERM owned gate incomplete; hardcoded child TMPDIR=/tmp fixture requires actual /tmp parent"
+    },
+    {
+      "pid": 526603,
+      "pgid": 526603,
+      "phase": "race",
+      "action": "SIGTERM owned gate incomplete; hardcoded child TMPDIR=/tmp fixture requires actual /tmp parent"
+    }
+  ],
+  "reason": "cmd crash fixture child forces TMPDIR=/tmp; DB must be within /tmp prefix; actual task-only shortdir satisfies both helper socket107 bytes and crash guard"
+}

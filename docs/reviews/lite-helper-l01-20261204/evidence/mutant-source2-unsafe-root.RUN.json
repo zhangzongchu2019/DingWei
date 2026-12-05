@@ -1,0 +1,22 @@
+{
+  "name": "unsafe-root",
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_lite_install.LiteInstallTests.test_install_root_symlink_cannot_write_outside_business"
+  ],
+  "cwd": "/data/ai-dev-data/c56-lite-l01-scratch/mutations-source2/unsafe-root",
+  "rc": 1,
+  "oracle": "L01_UNSAFE_ROOT_MUST_NOT_WRITE",
+  "edits": [
+    {
+      "file": "tools/sessionhelper/sessionhelper/lite_install.py",
+      "before": "if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) != 0o700:",
+      "after": "if False:"
+    }
+  ],
+  "start": "2026-12-04T12:44:59.534446+00:00",
+  "end": "2026-12-04T12:44:59.793255+00:00"
+}

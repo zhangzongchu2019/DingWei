@@ -1,0 +1,19 @@
+{
+  "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "label": "candidate",
+  "cmd": [
+    "go",
+    "test",
+    "-race",
+    "-json",
+    "-count=3",
+    "-timeout=10m",
+    "./internal/m8",
+    "-run",
+    "^TestExternalCapabilitySurvivesDirectoryOutageWithoutLegacyFallback$"
+  ],
+  "rc": 1,
+  "has_data_race": true,
+  "start": "2026-12-04T15:43:03.663778+00:00",
+  "end": "2026-12-04T15:43:24.202637+00:00"
+}

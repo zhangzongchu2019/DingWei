@@ -1,0 +1,14 @@
+{
+  "SOURCE": "9d1b1e6fd651f06ec1e21de4ec51fc499d7cb2e8",
+  "scope": "post-source documentation evidence, product unchanged",
+  "cmd": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict",
+    "--no-interactive"
+  ],
+  "rc": 0,
+  "start": "2026-12-04T12:56:58.457695+00:00",
+  "end": "2026-12-04T12:56:58.970099+00:00"
+}

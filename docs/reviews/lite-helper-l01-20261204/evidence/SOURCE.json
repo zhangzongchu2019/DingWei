@@ -1,0 +1,25 @@
+{
+  "SOURCE": "9d1b1e6fd651f06ec1e21de4ec51fc499d7cb2e8",
+  "parent": "b88b31ac6458d98ab762c0eff3f01705ea58be2b",
+  "tree": "d44854bf1b7546ba878d88c5868047ae15453f59",
+  "changed": [
+    "deploy/test_build_entrypoints.py",
+    "docs/lite/INSTALL.md",
+    "docs/lite/RELEASE-TRUST.md",
+    "openspec/changes/ext-helper-lite-impl/context.md",
+    "openspec/changes/ext-helper-lite-impl/tasks.md",
+    "openspec/changes/ext-helper-lite-l01/context.md",
+    "openspec/changes/ext-helper-lite-l01/design.md",
+    "openspec/changes/ext-helper-lite-l01/proposal.md",
+    "openspec/changes/ext-helper-lite-l01/specs/lite-install-trust/context.md",
+    "openspec/changes/ext-helper-lite-l01/specs/lite-install-trust/spec.md",
+    "openspec/changes/ext-helper-lite-l01/tasks.md",
+    "scripts/helper-test-files.txt",
+    "tools/sessionhelper/install-lite.sh",
+    "tools/sessionhelper/package_release.py",
+    "tools/sessionhelper/sessionhelper/lite_install.py",
+    "tools/sessionhelper/tests/_lite_test_fixture.py",
+    "tools/sessionhelper/tests/test_lite_install.py",
+    "tools/sessionhelper/tests/test_lite_package.py"
+  ]
+}

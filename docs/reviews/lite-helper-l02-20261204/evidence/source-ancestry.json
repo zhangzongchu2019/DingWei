@@ -1,0 +1,11 @@
+{
+  "SOURCE": "47ef8d024718d43951719347dd021f4cb55cf167",
+  "r71_frozen_is_ancestor": true,
+  "l01_tip_is_ancestor": true,
+  "new_commit_identities": [
+    "47ef8d024718d43951719347dd021f4cb55cf167 coder56solzzc <coder56solzzc@dingwei.local> coder56solzzc <coder56solzzc@dingwei.local>",
+    "28cd9fb34e4ea74db7825f6ea51db14bdc874cd7 coder56solzzc <coder56solzzc@dingwei.local> coder56solzzc <coder56solzzc@dingwei.local>",
+    "c28a671a6d914f33e4d37800646b9cc288673b25 coder56solzzc <coder56solzzc@dingwei.local> coder56solzzc <coder56solzzc@dingwei.local>"
+  ],
+  "time": "2026-12-04T13:38:39.219048+00:00"
+}

@@ -1,0 +1,29 @@
+{
+  "SOURCE": "9d1b1e6fd651f06ec1e21de4ec51fc499d7cb2e8",
+  "rc": 0,
+  "kind": "actual SOURCE export and standalone help; local test artifact, no production signing or activation",
+  "package": {
+    "commit": "9d1b1e6fd651f06ec1e21de4ec51fc499d7cb2e8",
+    "tree": "d44854bf1b7546ba878d88c5868047ae15453f59",
+    "version": "0.2.3.56",
+    "sha256": "88ae7711645658ea7a857c45401cd102e43aad81cf817812c51494528b8fb1e6",
+    "bytes": 349381,
+    "lock_sha256": "5ef8d5815239c3e165ae6ede14559fb545cce4f59cc144f49e20d8162453d2a0"
+  },
+  "manifest_profile": "lite",
+  "manifest_version": "0.2.3.56",
+  "member_count": 81,
+  "private_paths": [],
+  "render": {
+    "commit": "9d1b1e6fd651f06ec1e21de4ec51fc499d7cb2e8",
+    "sha256": "9c409b4d648e90694e693b5aacd23357bb126dcdb6e73d33511263353d99aede",
+    "bytes": 53142,
+    "root_sha256": "deb2ded39dc26fce0e6085b6fc34bf6b5941913bbfe2ea614113cff9e004c170"
+  },
+  "standalone_help_rc": 0,
+  "no_package_code_executed": true,
+  "start": "2026-12-04T12:47:02.741733+00:00",
+  "end": "2026-12-04T12:47:03.389665+00:00",
+  "verified_payload_file_count": 81,
+  "archive_member_count_including_manifest": 82
+}

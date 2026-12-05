@@ -203,7 +203,11 @@ exit 1
         gate = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(gate)
         files = gate.inventory(ROOT)
-        self.assertEqual(len(files), 110)  # r70 union + P2d durable delivery withdrawal suite.
+        self.assertEqual(len(files), 115)  # r70/r71 union109 + P2d withdrawal one + L01 two + L02 three.
+        self.assertIn('tools/sessionhelper/tests/test_lite_install.py', files)
+        self.assertIn('tools/sessionhelper/tests/test_lite_package.py', files)
+        for name in ('identity','oauth','profile'):
+            self.assertIn('tools/sessionhelper/tests/test_lite_'+name+'.py', files)
         with tempfile.TemporaryDirectory() as directory:
             root = pathlib.Path(directory)
             (root / "scripts").mkdir()

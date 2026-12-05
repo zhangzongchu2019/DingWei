@@ -1,0 +1,8 @@
+{
+  "HUB_TEST_PG_STRICT": "1",
+  "HUB_TEST_PG_SKIP_OK": "0",
+  "PG_TEST_STRICT": null,
+  "TMPDIR": "/tmp/c56l03",
+  "GOCACHE": "/data/ai-dev-data/c56-lite-l03-scratch/gocache",
+  "PGTEST_BIN": "/tmp/hio-pgtest"
+}

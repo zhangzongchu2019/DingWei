@@ -1,0 +1,4 @@
+Filesystem         1B-blocks          Used    Available Use% Mounted on
+overlay        1373754650624 1017711341568 294158315520  78% /
+overlay        1373754650624 1017711341568 294158315520  78% /
+/dev/vda3       474918653952  223555637248 231941578752  50% /data/ai-dev-data

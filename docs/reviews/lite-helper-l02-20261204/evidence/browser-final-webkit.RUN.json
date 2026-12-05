@@ -1,0 +1,13 @@
+{
+  "SOURCE": "47ef8d024718d43951719347dd021f4cb55cf167",
+  "tree": "cb6d919722e62ba60d1288c1bfb8867ed515fb26",
+  "cmd": [
+    "node",
+    "view-service/lite-oauth-loopback-regression.js",
+    "--webkit"
+  ],
+  "rc": 0,
+  "start": "2026-12-04T13:38:03.109141+00:00",
+  "end": "2026-12-04T13:38:05.415947+00:00",
+  "status_after": ""
+}

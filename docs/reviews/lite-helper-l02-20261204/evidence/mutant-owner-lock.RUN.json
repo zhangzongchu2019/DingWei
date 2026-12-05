@@ -1,0 +1,23 @@
+{
+  "SOURCE": "47ef8d024718d43951719347dd021f4cb55cf167",
+  "name": "owner-lock",
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_lite_identity.LiteIdentityTests.test_second_owner_has_zero_dcr_business"
+  ],
+  "rc": 1,
+  "oracle": "L02_SECOND_OWNER_MUST_STOP_BEFORE_DCR",
+  "business_red": true,
+  "edits": [
+    {
+      "file": "tools/sessionhelper/sessionhelper/lite_identity.py",
+      "before": "fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)",
+      "after": "pass # withdrawn owner lock"
+    }
+  ],
+  "start": "2026-12-04T13:37:59.581504+00:00",
+  "end": "2026-12-04T13:37:59.803709+00:00"
+}

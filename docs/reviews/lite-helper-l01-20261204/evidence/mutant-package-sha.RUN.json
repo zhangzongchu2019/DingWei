@@ -1,0 +1,22 @@
+{
+  "name": "package-sha",
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_lite_install.LiteInstallTests.test_outer_digest_gate_business"
+  ],
+  "cwd": "/data/ai-dev-data/c56-lite-l01-scratch/mutations/package-sha",
+  "rc": 1,
+  "oracle": "L01_BAD_PACKAGE_MUST_NOT_EXECUTE",
+  "edits": [
+    {
+      "file": "tools/sessionhelper/sessionhelper/lite_install.py",
+      "before": "if digest(blob) != catalog[\"sha256\"]:",
+      "after": "if False:"
+    }
+  ],
+  "start": "2026-12-04T12:31:02.442118+00:00",
+  "end": "2026-12-04T12:31:02.663364+00:00"
+}

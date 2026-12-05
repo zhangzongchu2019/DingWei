@@ -1,0 +1,13 @@
+{
+  "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "tree": "166759344b64f0f3afae6fde9d5f723d0984f51f",
+  "cmd": [
+    "node",
+    "view-service/lite-external-console-regression.js",
+    "--webkit"
+  ],
+  "rc": 0,
+  "start": "2026-12-04T15:08:03.344936+00:00",
+  "end": "2026-12-04T15:08:14.736460+00:00",
+  "status_after": ""
+}

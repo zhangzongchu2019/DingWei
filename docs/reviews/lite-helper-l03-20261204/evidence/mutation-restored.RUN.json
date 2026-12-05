@@ -1,0 +1,19 @@
+{
+  "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "name": "restored-control",
+  "cmd": [
+    "go",
+    "test",
+    "-json",
+    "-count=1",
+    "-timeout=10m",
+    "./internal/extconsole",
+    "./internal/m8",
+    "./internal/store/migrate",
+    "-run",
+    "^TestL03"
+  ],
+  "rc": 0,
+  "start": "2026-12-04T15:10:54.941415+00:00",
+  "end": "2026-12-04T15:11:34.549959+00:00"
+}

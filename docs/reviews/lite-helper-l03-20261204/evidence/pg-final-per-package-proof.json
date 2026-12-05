@@ -1,0 +1,9 @@
+{
+  "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "original_combined_rc": 1,
+  "m8_retest_rc": 0,
+  "seven_original_package_results": "PASS",
+  "m8_complete_package_retest": "PASS; command has no -run filter",
+  "all_eight_packages_have_complete_PASS": true,
+  "note": "not claiming the original combined command was rc0; raw rc1 retained"
+}
