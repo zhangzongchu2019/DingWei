@@ -34,7 +34,9 @@ func TestReviewP2dOfflineWithdrawalIntentMustPersist(t *testing.T) {
 
 			// Capability negotiation on a later connection invokes this same resume
 			// path. The original nonce and target survive; only the ACK fence moves.
+			previousSeq := e.target.connSeq
 			e.h.mu.Lock()
+			e.target.connSeq = previousSeq + 1
 			e.h.sessionClients[e.target.keyID][e.target.sessionName] = e.target
 			e.h.mu.Unlock()
 			e.h.resumeSessionDeliveryWithdrawals(e.ctx, e.target)
@@ -43,7 +45,7 @@ func TestReviewP2dOfflineWithdrawalIntentMustPersist(t *testing.T) {
 				t.Fatalf("P2D_OFFLINE_WITHDRAWAL_RESUME prior=%s request=%+v", prior, request.Meta)
 			}
 			intents, err = e.h.Repo.(deliveryWithdrawalRepository).ListSessionDeliveryWithdrawing(e.ctx, e.target.keyID, e.target.sessionName, "", 2)
-			if err != nil || len(intents) != 1 || intents[0].ConnectionSeq != e.target.connSeq || intents[0].Nonce != nonce || intents[0].TargetAgentID != e.targetID {
+			if err != nil || len(intents) != 1 || intents[0].ConnectionSeq != previousSeq+1 || intents[0].ConnectionSeq <= previousSeq || intents[0].Nonce != nonce || intents[0].TargetAgentID != e.targetID {
 				t.Fatalf("P2D_OFFLINE_WITHDRAWAL_RESUME_FENCE prior=%s intents=%+v err=%v", prior, intents, err)
 			}
 
