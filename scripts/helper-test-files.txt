@@ -21,6 +21,7 @@ tools/sessionhelper/tests/test_default_rules.py
 tools/sessionhelper/tests/test_default_rules_client.py
 tools/sessionhelper/tests/test_default_rules_native.py
 tools/sessionhelper/tests/test_delivery_status.py
+tools/sessionhelper/tests/test_delivery_withdraw.py
 tools/sessionhelper/tests/test_desktop.py
 tools/sessionhelper/tests/test_desktop_dispatch.py
 tools/sessionhelper/tests/test_desktop_endpoint.py

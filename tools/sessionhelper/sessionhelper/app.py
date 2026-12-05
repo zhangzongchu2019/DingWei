@@ -919,6 +919,7 @@ class SessionHelper(SubAgentConnection):
             {"type": "session_capabilities", "inject_safety_v1": self.cfg.mode == "cli" and hasattr(getattr(self,"adapter",None), "injection_safety"), "delivery_ack_v1": True,
              "delivery_ack_v2": self.cfg.mode == "driver",
              "delivery_ack_queue_full_v1": self.cfg.mode == "driver",
+             "delivery_withdraw_v1": self.cfg.mode == "driver",
              "processing_mode": "driver" if self.cfg.mode == "driver" else "desktop" if self.cfg.mode == "desktop" else "legacy",
              "pilot_template_v1": bool(getattr(self,"enroll_credential",None) and not getattr(self.cfg,"ipc_upload_only",False) and not getattr(self.cfg,"ipc_send_body_only",False)),
              "spec_clarification_v1": bool(getattr(self,"enroll_credential",None) and not getattr(self.cfg,"ipc_upload_only",False) and not getattr(self.cfg,"ipc_send_body_only",False)),
@@ -1150,6 +1151,9 @@ class SessionHelper(SubAgentConnection):
                 continue
             if self.is_delivery(env):
                 await self.accept_delivery(ws, env)
+                continue
+            if (env.get("meta") or {}).get("type") == "delivery_withdraw_v1":
+                await self.handle_delivery_withdraw(ws, env)
                 continue
             if self.is_delivery_cancel(env):
                 await self.handle_delivery_cancel(ws, env)
@@ -1473,6 +1477,30 @@ class SessionHelper(SubAgentConnection):
             # enqueue this wake once the bounded websocket bridge has room.
             print('[delivery][WARN][BUSY_ACK_QUEUE_FULL] durable wait remains active', flush=True)
             return False
+
+    async def handle_delivery_withdraw(self, ws, env: dict) -> None:
+        meta=env.get('meta') or {}
+        delivery_id=meta.get('delivery_id')
+        nonce=meta.get('nonce')
+        if (env.get('from') != self._connection_delivery_ack_source or
+                not isinstance(delivery_id,str) or not re.fullmatch(r'dw-dlv_[0-9a-f]{32}',delivery_id) or
+                not isinstance(nonce,str) or not re.fullmatch(r'[0-9a-f]{32}',nonce)):
+            return
+        inbox=self.sub_agent_ack_inbox(meta)
+        if inbox is None:return
+        try:
+            outcome=await asyncio.to_thread(inbox.withdraw,delivery_id,nonce)
+        except Exception:
+            return  # A missing ACK leaves Hub withdrawing; never fake success.
+        ack_meta={'type':'delivery_withdraw_ack_v1','delivery_id':delivery_id,'nonce':nonce,
+                  'result':outcome['result'],'state':outcome['state'],'no_mirror':True,'system':True}
+        for key in ('target_node_id','lane_generation'):
+            if key in meta:ack_meta[key]=meta[key]
+        row=await asyncio.to_thread(inbox.lifecycle,delivery_id)
+        if row is not None and row['ack_protocol']==2:
+            ack_meta.update(ack_protocol=2,processing_mode=row['processing_mode'],ack_generation=row['ack_generation'])
+        ack=envelope(session_addr('workpulse',self.book.key_id),'',self.book.self_addr,ack_meta)
+        await ws.send(json.dumps(ack,ensure_ascii=False))
 
     def is_delivery_cancel(self, env: dict) -> bool:
         return is_delivery_cancel_envelope(env)
@@ -2375,6 +2403,8 @@ class SessionHelper(SubAgentConnection):
     def _make_delivery_status_handler(self, ws):
         async def status(args):
             self.outbound_receipts.source_address = self.book.self_addr
+            if args.get('type') == 'delivery_withdraw_v1':
+                return await self.outbound_receipts.withdraw(ws, args['delivery_id'])
             return await self.outbound_receipts.query_status(ws, args['delivery_id'])
         return status
 

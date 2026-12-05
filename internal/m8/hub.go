@@ -290,33 +290,34 @@ type client struct {
 }
 
 type sessionClient struct {
-	targetResolveNonce       string // stateMu; current authenticated WS only
-	targetResolveWindow      time.Time
-	targetResolveCount       int
-	inputSafetyV1            bool
-	inputSafety              *injectionSafetyState
-	ingress                  *sessionIngress
-	credentialIdentity       bool
-	writeGate                chan struct{}
-	writeGateOnce            sync.Once
-	touchNotify              chan struct{}
-	lastPongAt               time.Time
-	lastReadAt               time.Time
-	subAgentMu               sync.Mutex // serializes scoped writes with reports/closure
-	subAgentsV1              bool       // stateMu; only current credential connection can negotiate
-	subTreeReady             bool
-	subTreeRevision          int64
-	receiverBacklogRequested bool                  // stateMu; opt-in sender receipt extension.
-	receiverBacklog          *receiverBacklogCache // Advisory, current authenticated connection only.
-	lastBacklogAttempt       time.Time
-	inboxCompleted           map[string]bool // h.mu; bounded display facts, never ACK evidence.
-	inboxCompletedOrder      []string
-	inboxProjectionSeq       int64
-	inboxLag                 *inboxLagCache // Observational, bound to this authenticated connection.
-	lastInboxAttempt         time.Time
-	lastInboxQuery           time.Time
-	defaultRulesV1           bool
-	lastRulesAttempt         time.Time
+	targetResolveNonce          string // stateMu; current authenticated WS only
+	targetResolveWindow         time.Time
+	targetResolveCount          int
+	inputSafetyV1               bool
+	inputSafety                 *injectionSafetyState
+	ingress                     *sessionIngress
+	credentialIdentity          bool
+	writeGate                   chan struct{}
+	writeGateOnce               sync.Once
+	touchNotify                 chan struct{}
+	lastPongAt                  time.Time
+	lastReadAt                  time.Time
+	subAgentMu                  sync.Mutex // serializes scoped writes with reports/closure
+	subAgentsV1                 bool       // stateMu; only current credential connection can negotiate
+	subTreeReady                bool
+	subTreeRevision             int64
+	receiverBacklogRequested    bool                  // stateMu; opt-in sender receipt extension.
+	receiverBacklog             *receiverBacklogCache // Advisory, current authenticated connection only.
+	lastBacklogAttempt          time.Time
+	inboxCompleted              map[string]bool // h.mu; bounded display facts, never ACK evidence.
+	inboxCompletedOrder         []string
+	inboxProjectionSeq          int64
+	inboxLag                    *inboxLagCache // Observational, bound to this authenticated connection.
+	lastInboxAttempt            time.Time
+	lastInboxQuery              time.Time
+	lastDeliveryWithdrawAttempt time.Time
+	defaultRulesV1              bool
+	lastRulesAttempt            time.Time
 
 	heartbeat            *sessionHeartbeatCache // Observational self-report, bound to this authenticated connection.
 	lastHeartbeatAttempt time.Time              // Read/written under h.mu; rejected attempts do not renew the cache.
@@ -352,6 +353,7 @@ type sessionClient struct {
 	deliveryACKV1          bool
 	deliveryACKV2          bool
 	deliveryACKQueueFullV1 bool
+	deliveryWithdrawV1     bool
 	taskFlowV1             bool
 	blockerNoticeV1        bool
 	blockerWakeV1          bool
@@ -1485,7 +1487,7 @@ func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmi
 			_ = c.write(r.Context(), errorEnvelope(keyID, sessionName, env.ID, "task notification is Hub-only"))
 			continue
 		}
-		if h.handleSessionCapability(c, env) || h.handleSessionDeliveryAck(r.Context(), c, env) {
+		if h.handleSessionCapability(c, env) || h.handleSessionDeliveryAck(r.Context(), c, env) || h.handleSessionDeliveryWithdrawAck(r.Context(), c, env) {
 			continue
 		}
 		if env.From == "" {
@@ -1550,7 +1552,7 @@ func (h *Hub) serveSession(w http.ResponseWriter, r *http.Request, a sessionAdmi
 		if h.handleReceiverBacklogHeartbeat(r.Context(), c, env) {
 			continue
 		}
-		if h.handleInboxLagControl(r.Context(), c, env) {
+		if h.handleInboxLagControl(r.Context(), c, env) || h.handleDeliveryWithdrawControl(r.Context(), c, env) {
 			continue
 		}
 		if h.handleAgentDiskMetrics(r.Context(), c, env) {
@@ -4908,6 +4910,7 @@ func (h *Hub) handleSessionCapability(c *sessionClient, env model.Envelope) bool
 	c.desktopInboxV1 = metaBool(env.Meta, "desktop_inbox_v1") && metaString(env.Meta, "processed_semantics") == "saved_to_desktop_inbox"
 	c.deliveryACKV2 = metaBool(env.Meta, "delivery_ack_v2") && metaString(env.Meta, "processing_mode") == "driver" && !c.desktopInboxV1
 	c.deliveryACKQueueFullV1 = c.deliveryACKV2 && metaBool(env.Meta, "delivery_ack_queue_full_v1")
+	c.deliveryWithdrawV1 = c.deliveryACKV2 && metaBool(env.Meta, "delivery_withdraw_v1")
 	c.deliveryACKV1 = c.deliveryACKV1 || c.deliveryACKV2
 	c.stateMu.Unlock()
 	h.writeSubAgentCapability(c, env)
@@ -4932,6 +4935,9 @@ func (h *Hub) handleSessionCapability(c *sessionClient, env model.Envelope) bool
 				h.finishCapabilityPendingDelivery(context.Background(), d, pendingCapabilityFailureReason(d))
 			}
 		}
+	}
+	if sessionSupportsDeliveryWithdraw(c) {
+		h.backgroundWork("owned", func() { h.resumeSessionDeliveryWithdrawals(context.Background(), c) })
 	}
 	if h.sessionSupportsDeliveryACK(c) {
 		if !wasDeliveryACKV1 {

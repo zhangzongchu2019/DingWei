@@ -72,6 +72,12 @@ func (s *SQLite) ApplySessionDeliveryACK(ctx context.Context, a model.SessionDel
 	if replayedFailureReason == "" {
 		replayedFailureReason = "session_unavailable"
 	}
+	if d.State == "withdrawing" || d.State == "withdrawn" {
+		// Only the nonce/current-connection withdraw ACK may settle this intent.
+		// Late lifecycle frames cannot requeue a helper-cancelled row or rewrite
+		// the terminal withdrawn fact.
+		return nil, false, ErrDeliveryACKTransition
+	}
 	if d.State == "cancelled" || d.State == "legacy_received" || (d.State == "dead" && !(a.Phase == "failed" && d.LastError == replayedFailureReason)) {
 		return nil, false, ErrDeliveryACKTransition
 	}

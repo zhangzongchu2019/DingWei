@@ -2425,7 +2425,7 @@ func (s *SQLite) UpdateSessionDelivery(ctx context.Context, id, state, errText s
 			return err
 		}
 		defer tx.Rollback()
-		result, err := tx.ExecContext(ctx, `UPDATE session_delivery SET state='dead',last_error=?,next_attempt_at=?,lease_until=NULL,updated_at=? WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received')`, errText, nextAttemptAt.UTC().Format(time.RFC3339Nano), now.Format(time.RFC3339Nano), id)
+		result, err := tx.ExecContext(ctx, `UPDATE session_delivery SET state='dead',last_error=?,next_attempt_at=?,lease_until=NULL,updated_at=? WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received','withdrawn')`, errText, nextAttemptAt.UTC().Format(time.RFC3339Nano), now.Format(time.RFC3339Nano), id)
 		if err != nil {
 			return err
 		}
@@ -2451,7 +2451,7 @@ func (s *SQLite) UpdateSessionDelivery(ctx context.Context, id, state, errText s
 	_, err := s.db.ExecContext(ctx, `UPDATE session_delivery SET state=?,last_error=?,next_attempt_at=?,lease_until=NULL,updated_at=?,
 		delivered_at=CASE WHEN ?='delivered' THEN COALESCE(delivered_at,?) ELSE delivered_at END,
 		processed_at=CASE WHEN ?='processed' THEN COALESCE(processed_at,?) ELSE processed_at END,
-		failed_count=CASE WHEN ? IN ('injected','processed') THEN 0 ELSE failed_count END WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received')`,
+		failed_count=CASE WHEN ? IN ('injected','processed') THEN 0 ELSE failed_count END WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received','withdrawing','withdrawn')`,
 		state, errText, nextAttemptAt.UTC().Format(time.RFC3339Nano), now, state, now, state, now, state, id)
 	return err
 }
@@ -2463,7 +2463,7 @@ func (s *SQLite) FailSessionDeliveryRetryable(ctx context.Context, id, reason st
 	}
 	defer tx.Rollback()
 	var failed int
-	err = tx.QueryRowContext(ctx, `SELECT failed_count FROM session_delivery WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received','admission_unknown') AND (COALESCE(ack_protocol,0)<>2 OR (state IN ('queued','sent') AND delivered_at IS NULL AND injected_at IS NULL))`, id).Scan(&failed)
+	err = tx.QueryRowContext(ctx, `SELECT failed_count FROM session_delivery WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received','admission_unknown','withdrawing','withdrawn') AND (COALESCE(ack_protocol,0)<>2 OR (state IN ('queued','sent') AND delivered_at IS NULL AND injected_at IS NULL))`, id).Scan(&failed)
 	if err == sql.ErrNoRows {
 		return false, 0, time.Time{}, nil // 已终态：不动
 	}
@@ -2503,7 +2503,7 @@ func (s *SQLite) UpdateSessionDeliveryBusy(ctx context.Context, id, errText stri
 	_, err := s.db.ExecContext(ctx, `UPDATE session_delivery
 		SET state='queued',last_error=?,next_attempt_at=?,lease_until=NULL,updated_at=?,
 		    attempts=CASE WHEN attempts>0 THEN attempts-1 ELSE attempts END
-		WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received','admission_unknown')`,
+		WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received','admission_unknown','withdrawing','withdrawn')`,
 		errText, nextAttemptAt.UTC().Format(time.RFC3339Nano), now, id)
 	return err
 }

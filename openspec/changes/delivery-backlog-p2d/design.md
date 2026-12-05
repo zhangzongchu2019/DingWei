@@ -16,7 +16,13 @@
 ## 撤回（P2d-b）
  queued 等尚未交 helper 的行由事务 CAS 撤回；sent／delivered 先持久 withdrawing，再经 `delivery-withdraw/v1`、nonce、目标身份和当前连接代际请求 helper。helper 必须在同一 SQLite 锁／事务内证明无 dispatch intent、未 admitted／injected／processed，先持久取消后 ACK；Hub 仅在校验 ACK 后落 withdrawn。断线或崩溃后续办，旧连接和迟到 ACK 无效。旧 helper 返回 upgrade_required；admission unknown 返回结果不明，不谎称已注入或已撤回。
 
-应用 SQLite 如需新增前态／nonce 列，开写前单独报号；不得借 last_error 存态。旧 View `cancelled` 入口与语义原样保留，P2d-c 交差异表。
+应用 SQLite 迁移已登记为 `0086_delivery_withdraw.sql`：只新增五个 nullable 撤回字段与 `withdrawing` 部分索引，旧行默认无撤回意图，不改旧列、终态或显式列扫描。不得借 last_error 存态。旧 View `cancelled` 入口与语义原样保留，P2d-c 交差异表。
+
+实际线协议使用下划线类型名：发送方为 `delivery_withdraw_request_v1`／`delivery_withdraw_result_v1`，目标 helper 为 `delivery_withdraw_v1`／`delivery_withdraw_ack_v1`。初次请求的 32 位十六进制 nonce 同时作发送方关联值和持久撤回 nonce；已有 withdrawing 的重复请求不得替换原 nonce。结果只含 DBL-005 的公共闭集，不包含正文、内部错误或目标连接代际。
+
+queued／capability_pending 由 Hub 本地 CAS 直接落 withdrawn；sent／delivered 必须先取得当前目标连接的 `delivery_withdraw_v1` 能力。目标离线时初次 sent／delivered 请求返回 unknown，不虚构已知版本；已经持久化的 withdrawing 在离线期间保留，目标以新能力重连后先推进连接代际 fence，再按原 nonce 续办。helper 明确拒绝时 Hub 落 admission_unknown 而不重新排队；普通生命周期 ACK 不得覆盖 withdrawing／withdrawn。
+
+CLI 复用既有认证 IPC／WS 连接，`send.py --withdraw` 不写 caller 发送 journal、不产生新 request_id 或正文。撤回与 already_withdrawn 为 rc0，withdrawing／unknown 为 rc2，其余明确拒绝为 rc1。
 
 ## lite L04／P2f（P2d-c，仅草案）
 版本化状态与撤回 JSON 仅含公共字段；撤回 result 闭集为 withdrawn／already_withdrawn／withdrawing／not_withdrawable／upgrade_required／denied／unknown。P2f 另单实现外部接口和授权，不在本批接受 dw-ext_。

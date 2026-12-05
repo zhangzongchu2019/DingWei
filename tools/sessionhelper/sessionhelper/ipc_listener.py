@@ -184,7 +184,7 @@ async def _handle_connection(
     if passed_fds:
         await _write_one(writer, {"ok": False, "error": "file descriptors are only accepted for file_upload_v1"})
         return
-    if msg_type == 'delivery_status_v1':
+    if msg_type in ('delivery_status_v1', 'delivery_withdraw_v1'):
         if (set(msg) - {'type', 'request_id', 'delivery_id'} or
                 not isinstance(msg.get('delivery_id'), str) or
                 not re.fullmatch(r'dw-dlv_[0-9a-f]{32}', msg['delivery_id'])):
@@ -192,7 +192,7 @@ async def _handle_connection(
         if delivery_status_handler is None:
             return await _write_one(writer, {'ok': False, 'error': 'delivery_status_unsupported'})
         try:
-            result = await asyncio.wait_for(delivery_status_handler(msg), 3)
+            result = await asyncio.wait_for(delivery_status_handler(msg), 12 if msg_type == 'delivery_withdraw_v1' else 3)
         except (TimeoutError, OSError):
             result = {'ok': False, 'status': 'unknown'}
         return await _write_one(writer, {'ok': True, 'outcome': result})

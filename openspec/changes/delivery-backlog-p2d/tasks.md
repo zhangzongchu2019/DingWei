@@ -16,3 +16,7 @@
 - [ ] T-09 统一 send.py／Console 呈现，交旧 cancel 与新 withdraw 差异表。
 - [ ] T-10 交 lite L04／P2f 合同草案，不实现 dw-ext_ 或 token／OAuth 改动。
 - [ ] T-11 run-build-tests、受影响 Go 整包 PG strict、OpenSpec strict、全量双引擎 runner、完整证据与最终 SOURCE。
+
+## 交接记录
+
+- 2026-12-05，k31t2075，本提交（P2d-b 实施）：完成 SQLite 0086、store/helper/Hub/IPC/CLI 首版实现与定向测试；完成 queued／sent 状态矩阵、真实认证 WS 往返、nonce／连接代际、旧 helper 拒撤、重启续办和 helper 原子竞态。下一步：全量相关门、至少六把撤修刀、证据与复核交件；阻塞：无。

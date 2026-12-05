@@ -185,14 +185,14 @@ def remember_request(request_id, target, body, meta=None):
     return rid
 
 
-def ipc_send(to: str, body: str, request_id=None, *, status=False, backlog=False) -> dict:
+def ipc_send(to: str, body: str, request_id=None, *, status=False, backlog=False, withdraw=False) -> dict:
     if len(body.encode('utf-8'))>MESSAGE_BODY_MAX_BYTES:
         return {'ok':False,'error':'body_too_large','outcome':{'outcome':'definitive_failure','accepted_by':'none','phase':'rejected','reason':'body_too_large','retryable':False}}
     try:
-        rid=request_id if status or backlog else remember_request(request_id,to,body,{'ipc_body_amr_v1':True})
+        rid=request_id if status or backlog or withdraw else remember_request(request_id,to,body,{'ipc_body_amr_v1':True})
     except CallerJournalRejected as exc:
         return {'ok':False,'request_id':exc.request_id,'outcome':exc.outcome()}
-    payload={'type':'delivery_status_v1','delivery_id':rid} if backlog else {'type':'mcp_send_status','request_id':rid} if status else {'type':'mcp_send','to':to,'body':body,'request_id':rid,'ipc_body_amr_v1':True}
+    payload={'type':'delivery_withdraw_v1','delivery_id':rid} if withdraw else {'type':'delivery_status_v1','delivery_id':rid} if backlog else {'type':'mcp_send_status','request_id':rid} if status else {'type':'mcp_send','to':to,'body':body,'request_id':rid,'ipc_body_amr_v1':True}
     raw=json.dumps(payload,ensure_ascii=False).encode()+b'\n'
     unknown={'phase':'unknown','accepted_by':'unknown','outcome':'unknown','request_id':rid,'status_ref':rid,'retryable':False,'reason':'ipc_confirmation_unavailable'}
     if len(raw)-1>IPC_REQUEST_MAX_BYTES:return {'ok':False,'outcome':dict(unknown,outcome='definitive_failure',accepted_by='none',phase='rejected',reason='request_too_large')}
@@ -277,6 +277,21 @@ def main() -> None:
         i=args.index('--request-id')
         if i+1>=len(args):sys.exit('--request-id requires an ID')
         rid=args[i+1];del args[i:i+2]
+    if len(args)==2 and args[0]=='--withdraw':
+        import re
+        if not re.fullmatch(r'dw-dlv_[0-9a-f]{32}',args[1]):
+            print(json.dumps({'ok':False,'status':'invalid_delivery_id','delivery_id':args[1],'withdrawn':False}));sys.exit(1)
+        resp=ipc_send('','',args[1],withdraw=True)
+        out=resp.get('outcome')
+        if not isinstance(out,dict):out={'ok':False,'status':'unsupported' if resp.get('ok') is False else 'unknown','delivery_id':args[1],'withdrawn':False}
+        status=out.get('status')
+        if status not in ('withdrawn','already_withdrawn','withdrawing','not_withdrawable','upgrade_required','denied','unknown','unsupported'):
+            out={'ok':False,'status':'unknown','delivery_id':args[1],'withdrawn':False};status='unknown'
+        print(json.dumps(out,ensure_ascii=False))
+        if status=='upgrade_required':print('接收方 helper 版本过旧，无法保证撤回；请升级后使用原 delivery_id 重试',file=sys.stderr)
+        elif status in ('withdrawn','already_withdrawn'):print('已撤回；未自动重发消息',file=sys.stderr)
+        elif status=='withdrawing':print('撤回意图已持久保存，等待接收方确认；未自动重发消息',file=sys.stderr)
+        sys.exit(0 if status in ('withdrawn','already_withdrawn') else 2 if status in ('withdrawing','unknown') else 1)
     if len(args)==2 and args[0]=='--backlog':
         import re
         if not re.fullmatch(r'dw-dlv_[0-9a-f]{32}',args[1]):
@@ -294,7 +309,7 @@ def main() -> None:
     if len(args)==2 and args[0]=='--status':
         resp=ipc_send('','',args[1],status=True)
     else:
-        if len(args)<2:sys.exit('usage: send.py target [--request-id ID] body | --file PATH; send.py --status ID; send.py --backlog DELIVERY_ID')
+        if len(args)<2:sys.exit('usage: send.py target [--request-id ID] body | --file PATH; send.py --status ID; send.py --backlog DELIVERY_ID; send.py --withdraw DELIVERY_ID')
         if unsupported_sub_agent_target(args[0]):sys.exit('发送失败：三段及以上子 Agent 目标当前不受支持；未降级为父会话，未发送。')
         recipient=complete_addr(args[0])
         try:

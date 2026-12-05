@@ -488,6 +488,42 @@ class DeliveryInbox(DeliveryLifecycle):
                 return {"result": "not_cancelable", "state": "processing"}
             return {"result": "cancelled", "state": "cancelled"}
 
+    def withdraw(self, delivery_id: str, nonce: str) -> dict:
+        """Versioned sender withdrawal; unlike legacy cancel, a thread-claimed
+        row is still cancellable until any dispatch/submission/admission intent
+        exists. The SQLite transaction is the single winner boundary.
+        """
+        import re
+        if not re.fullmatch(r'dw-dlv_[0-9a-f]{32}', delivery_id or '') or not re.fullmatch(r'[0-9a-f]{32}', nonce or ''):
+            return {'result':'unknown','state':''}
+        now=time.time()
+        with self._lock, self.progress.lock, self._connect() as db:
+            db.execute('BEGIN IMMEDIATE')
+            row=db.execute("""SELECT state,dispatch_intent_at,submission_may_have_started_at,
+                admitted_at,withdraw_nonce FROM delivery_inbox
+                WHERE delivery_id=? AND session_name=?""",(delivery_id,self.session_name)).fetchone()
+            if row is None:
+                db.commit();return {'result':'not_withdrawable','state':''}
+            state=row['state']
+            if state=='cancelled':
+                db.commit()
+                return {'result':'already_withdrawn' if row['withdraw_nonce']==nonce else 'not_withdrawable','state':state}
+            safe=(state in ('received','processing') and row['dispatch_intent_at'] is None
+                  and row['submission_may_have_started_at'] is None and row['admitted_at'] is None)
+            if not safe:
+                db.commit();return {'result':'not_withdrawable','state':state}
+            changed=db.execute("""UPDATE delivery_inbox SET state='cancelled',withdraw_nonce=?,updated_at=?
+                WHERE delivery_id=? AND session_name=? AND state IN ('received','processing')
+                AND dispatch_intent_at IS NULL AND submission_may_have_started_at IS NULL
+                AND admitted_at IS NULL""",(nonce,now,delivery_id,self.session_name)).rowcount
+            if changed==1:
+                db.execute('DELETE FROM delivery_ack_outbox WHERE session_name=? AND delivery_id=?',(self.session_name,delivery_id))
+                db.execute("UPDATE delivery_progress SET stage='cancelled',updated_at=? WHERE session_name=? AND delivery_id=?",(now,self.session_name,delivery_id))
+                self.progress.arrivals.pop(delivery_id,None)
+                self.progress.changed.set()
+            db.commit()
+            return {'result':'withdrawn' if changed==1 else 'not_withdrawable','state':'cancelled' if changed==1 else 'processing'}
+
     def accept_notification(self, delivery_id, env):
         """Persist a non-executable notification atomically; never worker-claim it."""
         if not delivery_id or (env.get('meta') or {}).get('kind') not in ('task_assigned','task_blocker_ready'):

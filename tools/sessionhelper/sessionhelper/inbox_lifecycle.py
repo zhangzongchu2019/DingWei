@@ -20,7 +20,8 @@ LIFECYCLE_COLUMNS = """
     turn_id TEXT,
     admitted_at REAL,
     processed_at REAL,
-    turn_outcome TEXT CHECK(turn_outcome IN ('completed','interrupted','failed'))
+    turn_outcome TEXT CHECK(turn_outcome IN ('completed','interrupted','failed')),
+    withdraw_nonce TEXT
 """
 
 
@@ -44,6 +45,9 @@ def migrate_lifecycle(db: sqlite3.Connection) -> None:
                 CASE WHEN state='processing' THEN 'admission_unknown' ELSE state END,
                 attempts,error,received_at,updated_at FROM delivery_inbox_pre_lifecycle""")
         db.execute('DROP TABLE delivery_inbox_pre_lifecycle')
+        columns = {row['name'] for row in db.execute('PRAGMA table_info(delivery_inbox)')}
+    if 'withdraw_nonce' not in columns:
+        db.execute('ALTER TABLE delivery_inbox ADD COLUMN withdraw_nonce TEXT')
     db.execute("""CREATE TABLE IF NOT EXISTS delivery_ack_outbox (
         session_name TEXT NOT NULL, delivery_id TEXT NOT NULL,
         phase TEXT NOT NULL CHECK(phase IN ('queued','injected','processed','admission_unknown','failed')),
