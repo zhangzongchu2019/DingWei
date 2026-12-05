@@ -106,7 +106,7 @@ func (g *FileOwnerGrants) GrantsFor(ctx context.Context, principal string) ([]Gr
 		return nil, "", ErrHidden
 	}
 	info, e := os.Stat(g.path)
-	if e != nil || !info.Mode().IsRegular() || info.Mode().Perm()&0077 != 0 || info.Size() > ownerGrantFileMaxBytes {
+	if e != nil || !info.Mode().IsRegular() || info.Mode().Perm() != 0600 || info.Size() > ownerGrantFileMaxBytes {
 		return nil, "", ErrHidden
 	}
 	raw, e := os.ReadFile(g.path)

@@ -1,0 +1,36 @@
+=== RUN   TestNPMatrixRolesAndFilterFirst
+--- PASS: TestNPMatrixRolesAndFilterFirst (0.96s)
+=== RUN   TestNPRevocationInvalidatesCursorAndFetch
+--- PASS: TestNPRevocationInvalidatesCursorAndFetch (0.31s)
+=== RUN   TestNPCrossPrincipalCursorRejected
+--- PASS: TestNPCrossPrincipalCursorRejected (0.31s)
+=== RUN   TestNPRevisionChangeInvalidatesCursor
+--- PASS: TestNPRevisionChangeInvalidatesCursor (0.32s)
+=== RUN   TestNPServiceAccountRejected
+--- PASS: TestNPServiceAccountRejected (0.62s)
+=== RUN   TestNPInvalidPrincipalRejected
+--- PASS: TestNPInvalidPrincipalRejected (1.53s)
+=== RUN   TestNPIdentityRevokedMidResolution
+--- PASS: TestNPIdentityRevokedMidResolution (0.00s)
+=== RUN   TestNPEnterpriseBoundaryMismatch
+--- PASS: TestNPEnterpriseBoundaryMismatch (0.28s)
+=== RUN   TestNPUniformDenyNoSideChannel
+--- PASS: TestNPUniformDenyNoSideChannel (0.59s)
+=== RUN   TestNPFetchRechecksAuthorization
+--- PASS: TestNPFetchRechecksAuthorization (0.32s)
+=== RUN   TestNPGrantsForReceivesAuthenticatedPrincipalOnly
+--- PASS: TestNPGrantsForReceivesAuthenticatedPrincipalOnly (0.31s)
+=== RUN   TestNPCrossRefCursorRejected
+--- PASS: TestNPCrossRefCursorRejected (0.54s)
+=== RUN   TestNPUnknownPrincipalZeroGrants
+--- PASS: TestNPUnknownPrincipalZeroGrants (0.58s)
+=== RUN   TestFileOwnerGrantsLooseModeRejected
+--- PASS: TestFileOwnerGrantsLooseModeRejected (0.00s)
+=== RUN   TestFileOwnerGrantsStrictMode
+--- PASS: TestFileOwnerGrantsStrictMode (0.00s)
+=== RUN   TestFileOwnerGrantsFreshnessAndRevocation
+--- PASS: TestFileOwnerGrantsFreshnessAndRevocation (0.34s)
+=== RUN   TestFileOwnerGrantsFailClosed
+--- PASS: TestFileOwnerGrantsFailClosed (0.02s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/kbpoc	7.041s

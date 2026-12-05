@@ -1,0 +1,76 @@
+package kbpoc
+
+import (
+    "context"
+    "os"
+    "path/filepath"
+    "testing"
+)
+
+func TestK31B3OwnerFileRejectsEveryNon0600Mode(t *testing.T) {
+    for _, mode := range []os.FileMode{0400, 0700} {
+        t.Run(mode.String(), func(t *testing.T) {
+            dir := t.TempDir()
+            path := filepath.Join(dir, "owners.json")
+            if err := os.WriteFile(path, []byte(npOwnerFileV1), 0600); err != nil { t.Fatal(err) }
+            if err := os.Chmod(path, mode); err != nil { t.Fatal(err) }
+            owners, err := NewFileOwnerGrants(path)
+            if err != nil { t.Fatal(err) }
+            if _, _, err := owners.GrantsFor(context.Background(), "alice"); err != ErrHidden {
+                t.Fatalf("K31_B3_NON0600_ACCEPTED mode=%#o err=%v", mode, err)
+            }
+        })
+    }
+}
+
+func TestK31B3CrossPrincipalCursorAndReferenceRejected(t *testing.T) {
+    owners := newNPOwners("rev-1", map[string][]Grant{"alice": {npPubGrant, npPrivGrant}, "bob": {npPubGrant, npPrivGrant}})
+    current := NPIdentity{Principal: "alice"}
+    ids := npIdentityFunc(func(context.Context) (NPIdentity, error) { return current, nil })
+    p, _, _, _ := npSetup(t, ids, owners)
+    page, err := p.QueryPage(context.Background(), "needle", 1, "")
+    if err != nil || page.Cursor == "" || len(page.Hits) != 1 { t.Fatalf("K31_B3_BINDING_SETUP err=%v page=%+v", err, page) }
+    current = NPIdentity{Principal: "bob"}
+    if _, err := p.QueryPage(context.Background(), "needle", 1, page.Cursor); err != ErrHidden {
+        t.Fatalf("K31_B3_CROSS_PRINCIPAL_CURSOR_ACCEPTED err=%v", err)
+    }
+    if _, err := p.Fetch(context.Background(), page.Hits[0].Reference); err != ErrHidden {
+        t.Fatalf("K31_B3_CROSS_PRINCIPAL_REFERENCE_ACCEPTED err=%v", err)
+    }
+}
+
+func TestK31B3RevisionChangeInvalidatesReference(t *testing.T) {
+    owners := newNPOwners("rev-1", map[string][]Grant{"alice": {npPubGrant, npPrivGrant}})
+    p, _, _, _ := npSetup(t, npStatic(NPIdentity{Principal: "alice"}), owners)
+    page, err := p.QueryPage(context.Background(), "needle", 1, "")
+    if err != nil || len(page.Hits) != 1 { t.Fatalf("K31_B3_REVISION_SETUP err=%v page=%+v", err, page) }
+    owners.bump("rev-2")
+    if _, err := p.Fetch(context.Background(), page.Hits[0].Reference); err != ErrHidden {
+        t.Fatalf("K31_B3_REVISION_REFERENCE_ACCEPTED err=%v", err)
+    }
+}
+
+func TestK31B3ResolverRevocationWithoutCache(t *testing.T) {
+    owners := newNPOwners("rev-1", map[string][]Grant{"alice": {npPubGrant}})
+    resolve := NewNPResolveAccess("fixture-enterprise", npStatic(NPIdentity{Principal: "alice"}), owners)
+    if _, err := resolve(context.Background()); err != nil { t.Fatalf("K31_B3_CACHE_SETUP err=%v", err) }
+    owners.replace("alice", nil, "rev-2")
+    access, err := resolve(context.Background())
+    if err != nil || access.Revision != "rev-2" || len(access.Grants) != 0 {
+        t.Fatalf("K31_B3_REVOKED_CACHED_ACCESS_ACCEPTED access=%+v err=%v", access, err)
+    }
+}
+
+func TestK31B3ServiceAccountTransitionRejected(t *testing.T) {
+    owners := newNPOwners("rev-1", map[string][]Grant{"alice": {npPubGrant}})
+    calls := 0
+    ids := npIdentityFunc(func(context.Context) (NPIdentity, error) {
+        calls++
+        if calls == 1 { return NPIdentity{Principal: "alice"}, nil }
+        return NPIdentity{Principal: "alice", ServiceAccount: true}, nil
+    })
+    resolve := NewNPResolveAccess("fixture-enterprise", ids, owners)
+    if _, err := resolve(context.Background()); err != ErrHidden {
+        t.Fatalf("K31_B3_SERVICE_ACCOUNT_TRANSITION_ACCEPTED err=%v", err)
+    }
+}

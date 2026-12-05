@@ -1,0 +1,5 @@
+--- FAIL: TestNPCrossPrincipalCursorRejected (0.38s)
+    access_np_test.go:215: NP cursor must be bound to its principal: cross-principal page accepted
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.394s
+FAIL

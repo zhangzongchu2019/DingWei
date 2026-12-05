@@ -372,11 +372,15 @@ func TestNPGrantsForReceivesAuthenticatedPrincipalOnly(t *testing.T) {
 }
 
 func TestNPCrossRefCursorRejected(t *testing.T) {
-	owners := newNPOwners("rev-1", map[string][]Grant{"alice": {npPubGrant}})
+	owners := newNPOwners("rev-1", map[string][]Grant{"alice": {npPubGrant, npPrivGrant}})
 	alice, _, f, b := npSetup(t, npStatic(NPIdentity{Principal: "alice"}), owners)
 	page, e := alice.QueryPage(context.Background(), "needle", 1, "")
-	if e != nil {
-		t.Fatal(e)
+	if e != nil || len(page.Hits) != 1 || page.Cursor == "" {
+		t.Fatalf("NP cross-ref fixture must yield two authorized hits and a non-empty cursor: %v %+v", e, page)
+	}
+	page2, e := alice.QueryPage(context.Background(), "needle", 1, page.Cursor)
+	if e != nil || len(page2.Hits) != 1 || page2.Hits[0].Anchor.Path == page.Hits[0].Anchor.Path {
+		t.Fatalf("NP same-ref cursor positive leg must page to the second authorized hit: %v %+v", e, page2)
 	}
 	command(t, f.bare, "branch", "preprod", f.snapshot.Commit)
 	reader2, e := NewGitReader(ReaderConfig{Sandbox: f.sandbox, Bare: f.bare, RepositoryID: "fixture-repo", Pins: map[string]string{RefPreprod: f.snapshot.Commit}})
@@ -414,15 +418,11 @@ func TestNPCrossRefCursorRejected(t *testing.T) {
 	if _, e := preprod.QueryPage(context.Background(), "needle", 5, ""); e != nil {
 		t.Fatalf("NP cross-ref positive leg must work: %v", e)
 	}
-	if page.Cursor != "" {
-		if _, e := preprod.QueryPage(context.Background(), "needle", 1, page.Cursor); e != ErrHidden {
-			t.Fatal("NP cursor must not cross ref scope")
-		}
+	if _, e := preprod.QueryPage(context.Background(), "needle", 1, page.Cursor); e != ErrHidden {
+		t.Fatal("NP cursor must not cross ref scope")
 	}
-	if len(page.Hits) > 0 {
-		if _, e := preprod.Fetch(context.Background(), page.Hits[0].Reference); e != ErrHidden {
-			t.Fatal("NP reference must not cross ref scope")
-		}
+	if _, e := preprod.Fetch(context.Background(), page.Hits[0].Reference); e != ErrHidden {
+		t.Fatal("NP reference must not cross ref scope")
 	}
 }
 
@@ -466,6 +466,36 @@ func TestFileOwnerGrantsLooseModeRejected(t *testing.T) {
 	}
 	if _, _, e := owners.GrantsFor(context.Background(), "alice"); e != ErrHidden {
 		t.Fatal("NP owner file with group/other permission bits must be rejected")
+	}
+}
+
+func TestFileOwnerGrantsStrictMode(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "owners.json")
+	writeOwnerFile(t, path, npOwnerFileV1, 0600)
+	owners, e := NewFileOwnerGrants(path)
+	if e != nil {
+		t.Fatal(e)
+	}
+	grants, revision, e := owners.GrantsFor(context.Background(), "alice")
+	if e != nil || len(grants) != 1 || revision != "alice-r1" {
+		t.Fatalf("NP owner file mode 0600 positive leg must work: %v %v %v", grants, revision, e)
+	}
+	for _, mode := range []os.FileMode{0400, 0700, 0644} {
+		if e := os.Remove(path); e != nil {
+			t.Fatal(e)
+		}
+		writeOwnerFile(t, path, npOwnerFileV1, mode)
+		if _, _, e := owners.GrantsFor(context.Background(), "alice"); e != ErrHidden {
+			t.Fatalf("NP owner file mode %#o must fail closed (strict 0600): %v", mode, e)
+		}
+	}
+	if e := os.Remove(path); e != nil {
+		t.Fatal(e)
+	}
+	writeOwnerFile(t, path, npOwnerFileV1, 0600)
+	if _, _, e := owners.GrantsFor(context.Background(), "alice"); e != nil {
+		t.Fatalf("NP owner file restored to 0600 must work again: %v", e)
 	}
 }
 

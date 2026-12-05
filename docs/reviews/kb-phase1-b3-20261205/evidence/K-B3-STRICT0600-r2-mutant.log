@@ -1,0 +1,5 @@
+--- FAIL: TestFileOwnerGrantsStrictMode (0.00s)
+    access_np_test.go:490: NP owner file mode 0400 must fail closed (strict 0600): <nil>
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.014s
+FAIL

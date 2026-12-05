@@ -24,7 +24,7 @@
 ## 二、B3 映射层设计（internal/kbpoc/access_np.go）
 
 - `NPPrincipalSource.AuthenticatedNPIdentity(ctx)`：装配侧实现的已认证身份缝（B4 以 consolePrincipalContextKey 实现；kbpoc 不 import m8，避免环）。返回 `NPIdentity{Principal, ServiceAccount}`；`ServiceAccount=true` 一律拒（服务账号不得代用户）。
-- `OwnerGrantSource.GrantsFor(ctx, principal)`：可信 owner 词表映射，逐次现读、只返回该 principal 自己的授权＋revision。`FileOwnerGrants` 为 0600 文件实现：每次调用现读（不缓存）、≤1MiB、拒组/其他权限位、严格 JSON（拒未知字段/尾随内容）、未知 principal 默认零授权、无效项 fail-closed。**文件形状为占位机制：C6（SP3 词表重锚）未回，正式词表与人判准入归 B5；本批不宣称生产词表已接。**
+- `OwnerGrantSource.GrantsFor(ctx, principal)`：可信 owner 词表映射，逐次现读、只返回该 principal 自己的授权＋revision。`FileOwnerGrants` 为 0600 文件实现：每次调用现读（不缓存）、≤1MiB、模式严格等于 0600（非 0600 一律拒，B3-R2 按 F-KB-B3-01 收紧）、严格 JSON（拒未知字段/尾随内容）、未知 principal 默认零授权、无效项 fail-closed。**文件形状为占位机制：C6 已裁不重锚（旧 Spec 冻结只读，10-31 决议），正式词表按冻结版本取、与人判准入归 B5；本批不宣称生产词表已接。**
 - `NewNPResolveAccess(enterprise, ids, owners)`：企业边界键只来自可信装配配置（与 Builder.enterprise 相等由 Provider.access 再核）；每次解析＝身份现认证 → 授权现读 → 身份复核（中途撤权即拒）→ 逐项校验 grants；`Access.PolicyVersion = NPAccessPolicyVersion("kb-np-access-v1")`（独立于路径策略 kb-poc-path-v3）；任何失败统一 ErrHidden。
 - Provider 既有机制不改：先过滤后检索（view）、统一 NOT_FOUND_OR_HIDDEN、cursor/source HMAC 绑定 accessFingerprint（含 principal/enterprise/policy/revision/grants）＋generation＋scope、fetch 现解析、record 前后双复核、拒绝审计闭标签。
 

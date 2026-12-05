@@ -1,0 +1,8 @@
+--- FAIL: TestK31B3OwnerFileRejectsEveryNon0600Mode (0.00s)
+    --- FAIL: TestK31B3OwnerFileRejectsEveryNon0600Mode/-r-------- (0.00s)
+        access_np_k31_contract_test.go:20: K31_B3_NON0600_ACCEPTED mode=0400 err=<nil>
+    --- FAIL: TestK31B3OwnerFileRejectsEveryNon0600Mode/-rwx------ (0.00s)
+        access_np_k31_contract_test.go:20: K31_B3_NON0600_ACCEPTED mode=0700 err=<nil>
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.628s
+FAIL
