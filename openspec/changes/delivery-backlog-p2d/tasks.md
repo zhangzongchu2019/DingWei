@@ -16,6 +16,7 @@
 - [x] T-09 统一 send.py／Console 呈现，交旧 cancel 与新 withdraw 差异表。证据：`docs/reviews/delivery-backlog-p2d-c-20261205/`，SOURCE `a02075697`。
 - [x] T-10 交 lite L04／P2f 合同草案，不实现 dw-ext_ 或 token／OAuth 改动。证据：`docs/design/delivery-backlog/P2D-L04-P2F-CONTRACT.md`。
 - [x] T-11 run-build-tests rc0；store／m8／datad／workpulse PG strict 与 OpenSpec strict 均 rc0；canonical 全量 runner 因 WebKit 宿主缺库 rc3／ENV NOT_RUN，诊断续跑 98 套并同前片 96 套逐项对照，新增 Chromium 格绿，不宣称双引擎 PASS。完整证据：`docs/reviews/delivery-backlog-p2d-c-20261205/`，最终 SOURCE `a02075697`。
+- [x] T-12 修复 F-P2DC-01：实时主事件、源副本、SSE／Console 与旧 cancel 均在不可变身份和当前授权核验后才附四个公共字段；旧源／旧目标逐出口负例与撤修刀、A-01／B-01／B-02 原探针回归。证据：`docs/reviews/delivery-backlog-p2d-c-r2-20261205/`，等待 coder56 增量复核。
 
 ## 交接记录
 
@@ -24,3 +25,5 @@
 - 2026-12-05，k31t2075，P2d-b 完成：SOURCE `5c68b1491`；SQLite 0086、九刀、store／m8 PG strict、helper／CLI、OpenSpec 与完整 build 读数见 P2D-B。下一步：P2d-c Console 呈现、旧／新入口差异表、L04／P2f 合同草案及全量浏览器总门；阻塞：无。
 
 - 2026-12-05，k31t2075，r72 去重修复合同修正：按组长裁定将 request_id 的 `--status` 与自动恢复统一为本地受理投影，实时 Hub 查询仅保留 delivery_id／`--backlog`；同步修订 DBL-003、设计、CLI 帮助和 IPC 错误提示。原实时补查造成自动恢复越过重试点，不得以旧 T-03 文案恢复。
+
+- 2026-12-05，k31t2075，P2d-c F-P2DC-01 返工完成：coder56 完整报告仅有此项阻断；目标主事件／源副本统一不可变身份与当前通信授权发布守卫，旧 cancel 保持旧形状。两原探针 count3 绿，A-01／B-01／B-02、CLI 16 格、线协议 7 子格无回退，作者 10 刀＋coder56 2 刀＋新 3 刀全业务红；m8 PG strict 1998 pass／0 fail／29 具名 skip，OpenSpec 93/0。下一步：coder56 增量复核；阻塞：无。

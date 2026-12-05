@@ -19,7 +19,7 @@ func TestP2DDeliveryUpdateUsesPublicStatusProjection(t *testing.T) {
 		{name: "unknown_storage_enum", stored: "future_private_state", publicState: "unknown"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			event := deliveryUpdateEvent("msg", "dw-dlv_0123456789abcdef0123456789abcdef", tc.stored, "helper_received", "", tc.reason, now)
+			event := deliveryUpdateEventWithPublicState("msg", "dw-dlv_0123456789abcdef0123456789abcdef", tc.stored, "helper_received", "", tc.reason, now, true)
 			if event["delivery_state"] != tc.publicState || event["terminal_reason"] != tc.terminal || event["withdrawn"] != tc.withdrawn {
 				t.Fatalf("P2D_CONSOLE_PUBLIC_STATUS got state=%#v reason=%#v withdrawn=%#v", event["delivery_state"], event["terminal_reason"], event["withdrawn"])
 			}

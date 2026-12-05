@@ -32,4 +32,6 @@ CLI 复用既有认证 IPC／WS 连接，`send.py --withdraw` 不写 caller 发�
 ## P2d-c 呈现投影
 `delivery_update` 加性携带与 send.py 相同的公共 `delivery_state/queue_position/terminal_reason/withdrawn`。实时发布路径不另查队列位置，故该字段未知时为 null，绝不以 0 冒充；明确状态查询仍可返回真实一基位置。Console 的 integrated View 只读显示 withdrawing、withdrawn、not_withdrawable 与未知状态，旧缺字段事件和旧 cancelled 继续按原合同显示，不增加撤回写按钮。
 
+实时目标主事件、原发送方副本及其 SSE／Console 投影共用同一不可变身份与当前授权发布边界：仅当原 From 与目标地址当前解析出的 Agent 分别等于持久 SourceAgentID／TargetAgentID，且当前 AgentsCanCommunicate 仍允许双方通信时才附四个公共字段。任一身份重建、缺失、解析失败或授权撤销时保留旧 delivery_update，但不得携带四字段；旧 View cancel 没有持久双身份证明，同样只保留旧事件形状。显式查单与撤回 WS 继续沿用各自既有身份守卫，不以实时副本绕过。
+
 Hub 撤回线协议继续保持旧四字段，避免旧 helper 的严格闭集把新 Hub 加性字段误判为 unknown。新 helper 严格接受旧四字段或后续六字段之一，拒绝额外私有字段、未知状态及 ok／withdrawn／state 矛盾；给 CLI 的公共投影按结果本身能确定的公共状态补齐 `delivery_state/terminal_reason`，denied 等不能确定持久状态的结果保持 unknown。所有结果文案均明确不自动重发。L04／P2f 的版本化外部六字段形状仅属草案，不回写当前 Hub 线协议。

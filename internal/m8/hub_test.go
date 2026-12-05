@@ -1716,10 +1716,10 @@ func TestHubDeliveryV2EventsMatchRendererGolden(t *testing.T) {
 		"primary_view":    inputObservationEvent(model.Envelope{ID: "m-view", Body: "text-view"}, "dlv-view", "hub_received", "primary", true, "view", "View", now),
 		"primary_agent":   inputObservationEvent(model.Envelope{ID: "m-agent", Body: "text-agent"}, "dlv-agent", "hub_received", "primary", true, "agent", "claudek3", now),
 		"copy_agent":      inputObservationEvent(model.Envelope{ID: "m-copy", Body: "text-copy"}, "dlv-copy", "hub_received", "copy", false, "agent", "source", now),
-		"helper_received": deliveryUpdateEvent("m-primary", "dlv-primary", "delivered", "helper_received", "", "", now),
-		"cli_injected":    deliveryUpdateEvent("m-primary", "dlv-primary", "processed", "cli_injected", "", "", now),
-		"failed":          deliveryUpdateEvent("m-primary", "dlv-primary", "dead", "helper_received", "failed", "cli_injection_failed", now),
-		"cancelled":       deliveryUpdateEvent("m-primary", "dlv-primary", "cancelled", "helper_received", "cancelled", "", now),
+		"helper_received": deliveryUpdateEventWithPublicState("m-primary", "dlv-primary", "delivered", "helper_received", "", "", now, true),
+		"cli_injected":    deliveryUpdateEventWithPublicState("m-primary", "dlv-primary", "processed", "cli_injected", "", "", now, true),
+		"failed":          deliveryUpdateEventWithPublicState("m-primary", "dlv-primary", "dead", "helper_received", "failed", "cli_injection_failed", now, true),
+		"cancelled":       deliveryUpdateEventWithPublicState("m-primary", "dlv-primary", "cancelled", "helper_received", "cancelled", "", now, true),
 	}
 	if !reflect.DeepEqual(actual, golden) {
 		actualJSON, _ := json.MarshalIndent(actual, "", "  ")
