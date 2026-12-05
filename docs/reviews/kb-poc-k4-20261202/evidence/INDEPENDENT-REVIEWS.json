@@ -1,0 +1,35 @@
+[
+  {
+    "stage": "K1",
+    "tip": "4b22472bab9bb08e65bf0339e8f88213992de679",
+    "path": "docs/reviews/kb-k1-review-20261126/REVIEW.md",
+    "reviewed_source": "e05deaae6279983864fb644591d354652b1291c2",
+    "source_is_ancestor": true,
+    "blob": "f07fcbdbfd3357a84e2bbcb3b5442c6a0c809592",
+    "sha256": "39553756e9b0be9d4205dfcd8907b07d1d5ee26e5a9d81e876a2bff6688a8128",
+    "verdict": "PASS",
+    "note": "K1 observations remain disclosed"
+  },
+  {
+    "stage": "K2",
+    "tip": "d47646ca15a69271c133ac8a150306c8c2e1fe11",
+    "path": "docs/reviews/kb-poc-k2-review-20261129/REPORT.md",
+    "reviewed_source": "ed4e516b403b2a5c1ba1edbbd0850916e2870a94",
+    "source_is_ancestor": true,
+    "blob": "38669bc0014b4937ab83924382e9e70f5bfbaeba",
+    "sha256": "e66ec02b8ab318773471d2eea866d7e6b82d47993ea6d4437fa3b09de44aa8d6",
+    "verdict": "PASS",
+    "note": "K2 uses final corrected-ruling rejudgment; original FAIL/probe retained"
+  },
+  {
+    "stage": "K3",
+    "tip": "c8f01b49058138f04b8cc33f8f0085c6f24e649f",
+    "path": "docs/reviews/kb-k3-review-20261202/REPORT.md",
+    "reviewed_source": "5eebdb14f7523a307be59da5addf7cc83ef43352",
+    "source_is_ancestor": true,
+    "blob": "251798a2b9e0924e30a5779370e518cfc9dbd889",
+    "sha256": "41aa4422c832dbc12906b5df880bee58d978a30167e94966ac19dee52e11d99e",
+    "verdict": "PASS",
+    "note": "K3 O2/O3 boundary only, leader closed"
+  }
+]

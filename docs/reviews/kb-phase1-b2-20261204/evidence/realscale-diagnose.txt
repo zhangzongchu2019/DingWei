@@ -1,0 +1,4 @@
+ref=main candidates=1039 pass=399 KBK_CONTENT=625 manifest_parse=2 manifest_schema=13
+ref=preprod candidates=53 pass=15 KBK_CONTENT=38
+ref=review/opus50tc2k/rulings candidates=117 pass=31 KBK_CONTENT=79 manifest_schema=7
+ref=tasks/v0.1-B candidates=1200 pass=329 KBK_CONTENT=871

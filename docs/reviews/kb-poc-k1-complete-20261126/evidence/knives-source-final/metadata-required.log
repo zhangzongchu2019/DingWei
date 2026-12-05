@@ -1,0 +1,16 @@
+--- FAIL: TestContentAndMetadataFailClosed (0.06s)
+    --- FAIL: TestContentAndMetadataFailClosed/owner (0.00s)
+        pipeline_test.go:222: invalid metadata admitted: owner
+    --- FAIL: TestContentAndMetadataFailClosed/type (0.00s)
+        pipeline_test.go:222: invalid metadata admitted: type
+    --- FAIL: TestContentAndMetadataFailClosed/owner-domain (0.00s)
+        pipeline_test.go:222: invalid metadata admitted: owner-domain
+    --- FAIL: TestContentAndMetadataFailClosed/state (0.00s)
+        pipeline_test.go:222: invalid metadata admitted: state
+    --- FAIL: TestContentAndMetadataFailClosed/version (0.00s)
+        pipeline_test.go:222: invalid metadata admitted: version
+    --- FAIL: TestContentAndMetadataFailClosed/time (0.00s)
+        pipeline_test.go:222: invalid metadata admitted: time
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.061s
+FAIL

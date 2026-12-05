@@ -1,0 +1,15 @@
+{
+  "pid": 2947495,
+  "pgid": 2947495,
+  "command": [
+    "go",
+    "test",
+    "-count=1",
+    "-v",
+    "-run",
+    "^TestK4",
+    "./internal/kbpoc",
+    "./internal/kbpocdemo"
+  ],
+  "source": "5eebdb14f7523a307be59da5addf7cc83ef43352"
+}

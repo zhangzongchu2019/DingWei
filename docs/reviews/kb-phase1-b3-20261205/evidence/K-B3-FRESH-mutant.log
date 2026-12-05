@@ -1,0 +1,5 @@
+--- FAIL: TestNPRevocationInvalidatesCursorAndFetch (0.39s)
+    access_np_test.go:183: NP revoked principal must not continue old cursor
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.402s
+FAIL

@@ -1,0 +1,7 @@
+SOURCE=e05deaae6279983864fb644591d354652b1291c2
+GO_READLINK=/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go
+GO_SHA256=0c400948a291e457233182eb257d63ce42d2adc1f66f2c871a4c4f4032d744f4
+GO_VERSION=go version go1.22.2 linux/amd64
+UID=1001
+NO_RELEASE_BUILD=true
+PG=18.3 dedicated ephemeral dingwei_test_kb_k1

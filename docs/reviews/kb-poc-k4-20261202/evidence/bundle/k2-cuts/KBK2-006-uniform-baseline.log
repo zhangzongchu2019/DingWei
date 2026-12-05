@@ -1,0 +1,4 @@
+=== RUN   TestK2UniformDenialAndNoDefaultPrincipal
+--- PASS: TestK2UniformDenialAndNoDefaultPrincipal (0.10s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.103s

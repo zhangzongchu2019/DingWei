@@ -1,0 +1,362 @@
+[
+  {
+    "question": "Where is synthetic fixture fact 00?",
+    "ref": "main",
+    "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+    "path": "docs/item-00.md",
+    "anchor": {
+      "type": "artifact",
+      "ref": "main",
+      "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+      "path": "docs/item-00.md",
+      "blob_id": "d592ec43314b640edaf7d7c7241b5ee5dbd0fb17",
+      "observed_at": "0001-01-01T00:00:00Z"
+    },
+    "chunks": [
+      "84870146e4fa7c1afd57d837fde4c577d0d427eb0946eff4e09f3989a13185a2"
+    ],
+    "verified_candidate_not_search_result": true
+  },
+  {
+    "question": "Where is synthetic fixture fact 01?",
+    "ref": "preprod",
+    "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+    "path": "docs/item-01.md",
+    "anchor": {
+      "type": "artifact",
+      "ref": "preprod",
+      "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+      "path": "docs/item-01.md",
+      "blob_id": "4bf015548fe3c625397bd460f472af2fabd5b0cc",
+      "observed_at": "0001-01-01T00:00:00Z"
+    },
+    "chunks": [
+      "1e67bd47cff2f71b18b2c04a99821b910d2ced99d68e7e4342a4201f98d96d48"
+    ],
+    "verified_candidate_not_search_result": true
+  },
+  {
+    "question": "Where is synthetic fixture fact 02?",
+    "ref": "review/opus50tc2k/rulings",
+    "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+    "path": "docs/item-02.md",
+    "anchor": {
+      "type": "artifact",
+      "ref": "review/opus50tc2k/rulings",
+      "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+      "path": "docs/item-02.md",
+      "blob_id": "8da539c81f5a27d64fa744070f6bd74f2a11e8a9",
+      "observed_at": "0001-01-01T00:00:00Z"
+    },
+    "chunks": [
+      "b18d9450b5c6699a229e86885ca0f82751abfdacbd1e2af48968d60771bc9dfa"
+    ],
+    "verified_candidate_not_search_result": true
+  },
+  {
+    "question": "Where is synthetic fixture fact 03?",
+    "ref": "tasks/v0.1-B",
+    "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+    "path": "runbooks/team.md",
+    "anchor": {
+      "type": "artifact",
+      "ref": "tasks/v0.1-B",
+      "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+      "path": "runbooks/team.md",
+      "blob_id": "24755a634317b964f308290f2d774625127e113b",
+      "observed_at": "0001-01-01T00:00:00Z"
+    },
+    "chunks": [
+      "2cb212994a4a2fffcb53409b6ca88b73d93c6e723f67fcd1150ffab2550001bb"
+    ],
+    "verified_candidate_not_search_result": true
+  },
+  {
+    "question": "Where is synthetic fixture fact 04?",
+    "ref": "main",
+    "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+    "path": "docs/item-04.md",
+    "anchor": {
+      "type": "artifact",
+      "ref": "main",
+      "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+      "path": "docs/item-04.md",
+      "blob_id": "ca7f7b79dda8d94d2add821ed6b36741b5ca84bf",
+      "observed_at": "0001-01-01T00:00:00Z"
+    },
+    "chunks": [
+      "a952556ca89d57ca72efdef4f96e03c41b1afff89ad1c34dcc8c7fc46a5d3782"
+    ],
+    "verified_candidate_not_search_result": true
+  },
+  {
+    "question": "Where is synthetic fixture fact 05?",
+    "ref": "preprod",
+    "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+    "path": "docs/item-05.md",
+    "anchor": {
+      "type": "artifact",
+      "ref": "preprod",
+      "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+      "path": "docs/item-05.md",
+      "blob_id": "17e8e4fbb05c2030b5c59877a7b2f9779306dfbd",
+      "observed_at": "0001-01-01T00:00:00Z"
+    },
+    "chunks": [
+      "6202c4f0dc9ffa96bdcac59d210a558901b5f64d62a3abe5f519de67d6e3138a"
+    ],
+    "verified_candidate_not_search_result": true
+  },
+  {
+    "question": "Where is synthetic fixture fact 06?",
+    "ref": "review/opus50tc2k/rulings",
+    "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+    "path": "docs/item-06.md",
+    "anchor": {
+      "type": "artifact",
+      "ref": "review/opus50tc2k/rulings",
+      "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+      "path": "docs/item-06.md",
+      "blob_id": "5b547ef2f7f2d00504cc5cf44444047d31369ce4",
+      "observed_at": "0001-01-01T00:00:00Z"
+    },
+    "chunks": [
+      "9ad22758458bbe0d96b45eb3493422c727674af445ee30c34764082a48496b9c"
+    ],
+    "verified_candidate_not_search_result": true
+  },
+  {
+    "question": "Where is synthetic fixture fact 07?",
+    "ref": "tasks/v0.1-B",
+    "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+    "path": "runbooks/team.md",
+    "anchor": {
+      "type": "artifact",
+      "ref": "tasks/v0.1-B",
+      "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+      "path": "runbooks/team.md",
+      "blob_id": "24755a634317b964f308290f2d774625127e113b",
+      "observed_at": "0001-01-01T00:00:00Z"
+    },
+    "chunks": [
+      "31a588be4dde77455cc1d11d7729c1001343a4b8e1d33900d67bd64b14751ac7"
+    ],
+    "verified_candidate_not_search_result": true
+  },
+  {
+    "question": "Where is synthetic fixture fact 08?",
+    "ref": "main",
+    "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+    "path": "docs/item-08.md",
+    "anchor": {
+      "type": "artifact",
+      "ref": "main",
+      "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+      "path": "docs/item-08.md",
+      "blob_id": "84fd6bf40f43da38dfcae7a8ebe8d4be3436d870",
+      "observed_at": "0001-01-01T00:00:00Z"
+    },
+    "chunks": [
+      "492b4397dbd2f9e2d4bb12c12ab688fe256bc7545fd475b2ad2b9412f696622a"
+    ],
+    "verified_candidate_not_search_result": true
+  },
+  {
+    "question": "Where is synthetic fixture fact 09?",
+    "ref": "preprod",
+    "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+    "path": "docs/item-09.md",
+    "anchor": {
+      "type": "artifact",
+      "ref": "preprod",
+      "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+      "path": "docs/item-09.md",
+      "blob_id": "e5ec2ff450b8042779cf20da4c8ccfbc37992a53",
+      "observed_at": "0001-01-01T00:00:00Z"
+    },
+    "chunks": [
+      "3d8360d1e11486a847a70ec0927b00ccba7531c3ebb8d8418a900b9342df09cd"
+    ],
+    "verified_candidate_not_search_result": true
+  },
+  {
+    "question": "Where is synthetic fixture fact 10?",
+    "ref": "review/opus50tc2k/rulings",
+    "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+    "path": "docs/item-10.md",
+    "anchor": {
+      "type": "artifact",
+      "ref": "review/opus50tc2k/rulings",
+      "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+      "path": "docs/item-10.md",
+      "blob_id": "3a2979c90f675ec5f176471573f0194867d822f5",
+      "observed_at": "0001-01-01T00:00:00Z"
+    },
+    "chunks": [
+      "68eed0418763bca8690bcc3313677943dc23ce5151a3ee3d055af9d32203cf95"
+    ],
+    "verified_candidate_not_search_result": true
+  },
+  {
+    "question": "Where is synthetic fixture fact 11?",
+    "ref": "tasks/v0.1-B",
+    "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+    "path": "runbooks/team.md",
+    "anchor": {
+      "type": "artifact",
+      "ref": "tasks/v0.1-B",
+      "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+      "path": "runbooks/team.md",
+      "blob_id": "24755a634317b964f308290f2d774625127e113b",
+      "observed_at": "0001-01-01T00:00:00Z"
+    },
+    "chunks": [
+      "9ca1d71dc65b45d37660ef28b03da3b194f230208708c7d63de44fe3199ef893"
+    ],
+    "verified_candidate_not_search_result": true
+  },
+  {
+    "question": "Where is synthetic fixture fact 12?",
+    "ref": "main",
+    "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+    "path": "docs/item-12.md",
+    "anchor": {
+      "type": "artifact",
+      "ref": "main",
+      "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+      "path": "docs/item-12.md",
+      "blob_id": "294230f79e59d867ed0375f91195a8765d22f6fe",
+      "observed_at": "0001-01-01T00:00:00Z"
+    },
+    "chunks": [
+      "22b291385ce443e6b4605ca870a0573ab163febd48f19f46de04e9b691df6a46"
+    ],
+    "verified_candidate_not_search_result": true
+  },
+  {
+    "question": "Where is synthetic fixture fact 13?",
+    "ref": "preprod",
+    "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+    "path": "docs/item-13.md",
+    "anchor": {
+      "type": "artifact",
+      "ref": "preprod",
+      "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+      "path": "docs/item-13.md",
+      "blob_id": "bac6eea5e2d281187ed14e19b4ea169987305f97",
+      "observed_at": "0001-01-01T00:00:00Z"
+    },
+    "chunks": [
+      "3b50e6fe3d2ca8fcaa2168c43e222ab0f59bdfa7c00bc26d3a36488142bf6b1e"
+    ],
+    "verified_candidate_not_search_result": true
+  },
+  {
+    "question": "Where is synthetic fixture fact 14?",
+    "ref": "review/opus50tc2k/rulings",
+    "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+    "path": "docs/item-14.md",
+    "anchor": {
+      "type": "artifact",
+      "ref": "review/opus50tc2k/rulings",
+      "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+      "path": "docs/item-14.md",
+      "blob_id": "8d786e190f6c18d542f6ad9435b16dc46c866999",
+      "observed_at": "0001-01-01T00:00:00Z"
+    },
+    "chunks": [
+      "bd3e40bfd568dbeb698d6b808f7bc1e9e69b21585fa85bcc8baff3090a4c464d"
+    ],
+    "verified_candidate_not_search_result": true
+  },
+  {
+    "question": "Where is synthetic fixture fact 15?",
+    "ref": "tasks/v0.1-B",
+    "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+    "path": "runbooks/team.md",
+    "anchor": {
+      "type": "artifact",
+      "ref": "tasks/v0.1-B",
+      "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+      "path": "runbooks/team.md",
+      "blob_id": "24755a634317b964f308290f2d774625127e113b",
+      "observed_at": "0001-01-01T00:00:00Z"
+    },
+    "chunks": [
+      "f8326120be4447ad698d8f4a4b4911c47afa2c7a478d72b2bf690030ed1bcea7"
+    ],
+    "verified_candidate_not_search_result": true
+  },
+  {
+    "question": "Where is synthetic fixture fact 16?",
+    "ref": "main",
+    "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+    "path": "docs/item-16.md",
+    "anchor": {
+      "type": "artifact",
+      "ref": "main",
+      "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+      "path": "docs/item-16.md",
+      "blob_id": "775d7f637dab142ebe100f44a6226c9157d8ca4f",
+      "observed_at": "0001-01-01T00:00:00Z"
+    },
+    "chunks": [
+      "17bfdfa8ebc1b7155345c817b3896bcc8c6beb88aea8252e0f32405818f8d065"
+    ],
+    "verified_candidate_not_search_result": true
+  },
+  {
+    "question": "Where is synthetic fixture fact 17?",
+    "ref": "preprod",
+    "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+    "path": "docs/item-17.md",
+    "anchor": {
+      "type": "artifact",
+      "ref": "preprod",
+      "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+      "path": "docs/item-17.md",
+      "blob_id": "1d46e3d63c89301a078c955d492034b2a6a432f4",
+      "observed_at": "0001-01-01T00:00:00Z"
+    },
+    "chunks": [
+      "10b8721b914da9c3cc022bda91c143b6a323e9cdb2b2945f65affe1b6bb1bd50"
+    ],
+    "verified_candidate_not_search_result": true
+  },
+  {
+    "question": "Where is synthetic fixture fact 18?",
+    "ref": "review/opus50tc2k/rulings",
+    "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+    "path": "docs/item-18.md",
+    "anchor": {
+      "type": "artifact",
+      "ref": "review/opus50tc2k/rulings",
+      "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+      "path": "docs/item-18.md",
+      "blob_id": "7a4c5e138f1010369a216a6105317dd847e578d1",
+      "observed_at": "0001-01-01T00:00:00Z"
+    },
+    "chunks": [
+      "ba94c3de63a76c42fa8cd67c0636d6bd4ec113f353aa5087e0f62adacf1a95a7"
+    ],
+    "verified_candidate_not_search_result": true
+  },
+  {
+    "question": "Where is synthetic fixture fact 19?",
+    "ref": "tasks/v0.1-B",
+    "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+    "path": "runbooks/team.md",
+    "anchor": {
+      "type": "artifact",
+      "ref": "tasks/v0.1-B",
+      "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+      "path": "runbooks/team.md",
+      "blob_id": "24755a634317b964f308290f2d774625127e113b",
+      "observed_at": "0001-01-01T00:00:00Z"
+    },
+    "chunks": [
+      "f103a5158e23b8db3b0584a2e175276e11f566ba089e23f614b0715845eab117"
+    ],
+    "verified_candidate_not_search_result": true
+  }
+]

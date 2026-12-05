@@ -1,0 +1,74 @@
+[
+  {
+    "id": "K-B3-SERVICE",
+    "test": "TestNPServiceAccountRejected",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "K-B3-RECHECK",
+    "test": "TestNPIdentityRevokedMidResolution",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "K-B3-FILEMODE",
+    "test": "TestFileOwnerGrantsLooseModeRejected",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "K-B3-STRICT0600",
+    "test": "TestFileOwnerGrantsStrictMode",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "K-B3-ZEROFAIL",
+    "test": "TestNPUnknownPrincipalZeroGrants",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "K-B3-SELECTOR",
+    "test": "TestNPMatrixRolesAndFilterFirst",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "K-B3-UNIFORM",
+    "test": "TestNPUniformDenyNoSideChannel",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "K-B3-BINDING",
+    "test": "TestNPCrossPrincipalCursorRejected",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "K-B3-FRESH",
+    "test": "TestNPRevocationInvalidatesCursorAndFetch",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  }
+]

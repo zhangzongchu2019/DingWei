@@ -1,0 +1,203 @@
+=== RUN   TestPublicationCrashChild
+--- PASS: TestPublicationCrashChild (0.00s)
+=== RUN   TestActualKillLeavesNoPartialPublication
+=== RUN   TestActualKillLeavesNoPartialPublication/before_generation_rename
+    crash_test.go:126: SIGKILL window verified before_generation_rename pid 2829084
+=== RUN   TestActualKillLeavesNoPartialPublication/before_pointer_rename
+    crash_test.go:126: SIGKILL window verified before_pointer_rename pid 2829233
+--- PASS: TestActualKillLeavesNoPartialPublication (0.39s)
+    --- PASS: TestActualKillLeavesNoPartialPublication/before_generation_rename (0.20s)
+    --- PASS: TestActualKillLeavesNoPartialPublication/before_pointer_rename (0.19s)
+=== RUN   TestReaderRejectsBeforeBody
+--- PASS: TestReaderRejectsBeforeBody (0.05s)
+=== RUN   TestReaderObjectBindingAndBounds
+--- PASS: TestReaderObjectBindingAndBounds (0.07s)
+=== RUN   TestReaderRejectsEscapeAndConfig
+=== RUN   TestReaderRejectsEscapeAndConfig/alternates
+=== RUN   TestReaderRejectsEscapeAndConfig/include
+=== RUN   TestReaderRejectsEscapeAndConfig/symlink
+--- PASS: TestReaderRejectsEscapeAndConfig (0.14s)
+    --- PASS: TestReaderRejectsEscapeAndConfig/alternates (0.05s)
+    --- PASS: TestReaderRejectsEscapeAndConfig/include (0.04s)
+    --- PASS: TestReaderRejectsEscapeAndConfig/symlink (0.05s)
+=== RUN   TestContentAndMetadataFailClosed
+=== RUN   TestContentAndMetadataFailClosed/owner
+=== RUN   TestContentAndMetadataFailClosed/visibility
+=== RUN   TestContentAndMetadataFailClosed/type
+=== RUN   TestContentAndMetadataFailClosed/domain
+=== RUN   TestContentAndMetadataFailClosed/owner-domain
+=== RUN   TestContentAndMetadataFailClosed/state
+=== RUN   TestContentAndMetadataFailClosed/version
+=== RUN   TestContentAndMetadataFailClosed/time
+=== RUN   TestContentAndMetadataFailClosed/deploy
+=== RUN   TestContentAndMetadataFailClosed/anchor-ref
+=== RUN   TestContentAndMetadataFailClosed/anchor-blob
+=== RUN   TestContentAndMetadataFailClosed/missing
+--- PASS: TestContentAndMetadataFailClosed (0.05s)
+    --- PASS: TestContentAndMetadataFailClosed/owner (0.00s)
+    --- PASS: TestContentAndMetadataFailClosed/visibility (0.00s)
+    --- PASS: TestContentAndMetadataFailClosed/type (0.00s)
+    --- PASS: TestContentAndMetadataFailClosed/domain (0.00s)
+    --- PASS: TestContentAndMetadataFailClosed/owner-domain (0.00s)
+    --- PASS: TestContentAndMetadataFailClosed/state (0.00s)
+    --- PASS: TestContentAndMetadataFailClosed/version (0.00s)
+    --- PASS: TestContentAndMetadataFailClosed/time (0.00s)
+    --- PASS: TestContentAndMetadataFailClosed/deploy (0.00s)
+    --- PASS: TestContentAndMetadataFailClosed/anchor-ref (0.00s)
+    --- PASS: TestContentAndMetadataFailClosed/anchor-blob (0.00s)
+    --- PASS: TestContentAndMetadataFailClosed/missing (0.00s)
+=== RUN   TestChunksAndManifestAreBounded
+--- PASS: TestChunksAndManifestAreBounded (0.05s)
+=== RUN   TestAtomicGenerationAndFailure
+--- PASS: TestAtomicGenerationAndFailure (0.18s)
+=== RUN   TestMissingGateAndBudgetsKeepOld
+--- PASS: TestMissingGateAndBudgetsKeepOld (0.16s)
+=== RUN   TestRebuildSameGenerationIsIdempotent
+--- PASS: TestRebuildSameGenerationIsIdempotent (0.36s)
+=== RUN   TestGenerationDoesNotBypassContent
+--- PASS: TestGenerationDoesNotBypassContent (0.32s)
+=== RUN   TestGenerationRejectsMissingMetadataBeforeBody
+--- PASS: TestGenerationRejectsMissingMetadataBeforeBody (0.24s)
+=== RUN   TestFourRefsAndCommitIsolation
+--- PASS: TestFourRefsAndCommitIsolation (0.31s)
+=== RUN   TestStatePointerNeverExposesTruncation
+--- PASS: TestStatePointerNeverExposesTruncation (0.19s)
+=== RUN   TestReaderRejectsMutatedClone
+--- PASS: TestReaderRejectsMutatedClone (0.10s)
+=== RUN   TestReaderRejectsCorruptTreeObject
+--- PASS: TestReaderRejectsCorruptTreeObject (0.11s)
+=== RUN   TestNewTipRebuildAndPolicyInvalidation
+--- PASS: TestNewTipRebuildAndPolicyInvalidation (0.38s)
+=== RUN   TestExternalAnchorAndLongHeading
+--- PASS: TestExternalAnchorAndLongHeading (0.05s)
+=== RUN   TestChunkAndSerializationAllocationBounds
+--- PASS: TestChunkAndSerializationAllocationBounds (0.16s)
+=== RUN   TestApprovedRefMatrix
+--- PASS: TestApprovedRefMatrix (0.00s)
+=== RUN   TestTasksRunbooksOnly
+--- PASS: TestTasksRunbooksOnly (0.00s)
+=== RUN   TestEvidenceNamesOnly
+--- PASS: TestEvidenceNamesOnly (0.00s)
+=== RUN   TestRawAtEveryDepth
+--- PASS: TestRawAtEveryDepth (0.00s)
+=== RUN   TestGitModes
+--- PASS: TestGitModes (0.00s)
+=== RUN   TestSensitivePathsBeforeEvidence
+--- PASS: TestSensitivePathsBeforeEvidence (0.00s)
+=== RUN   TestCanonicalGitPath
+--- PASS: TestCanonicalGitPath (0.00s)
+=== RUN   TestRejectionHasOnlyClosedLabels
+--- PASS: TestRejectionHasOnlyClosedLabels (0.00s)
+=== RUN   TestK2AuditDedicatedPostgres
+    provider_pg_test.go:17: dedicated K2 ephemeral PostgreSQL gate required
+--- SKIP: TestK2AuditDedicatedPostgres (0.00s)
+=== RUN   TestK2AuthorizedBeforeBodyAndScoring
+--- PASS: TestK2AuthorizedBeforeBodyAndScoring (0.10s)
+=== RUN   TestK2QueryFetchAnchorsAndCompatibility
+--- PASS: TestK2QueryFetchAnchorsAndCompatibility (0.09s)
+=== RUN   TestK2UniformDenialAndNoDefaultPrincipal
+--- PASS: TestK2UniformDenialAndNoDefaultPrincipal (0.10s)
+=== RUN   TestK2CursorBindsQueryPrincipalScopePolicy
+--- PASS: TestK2CursorBindsQueryPrincipalScopePolicy (0.10s)
+=== RUN   TestK2FetchReauthorizesAndRevocation
+--- PASS: TestK2FetchReauthorizesAndRevocation (0.10s)
+=== RUN   TestK2AuditFailureClosedAndPolicyRace
+--- PASS: TestK2AuditFailureClosedAndPolicyRace (0.10s)
+=== RUN   TestK2EngineSourceJoinRejectsUntrustedSource
+--- PASS: TestK2EngineSourceJoinRejectsUntrustedSource (0.10s)
+=== RUN   TestK2NoLegacyQueryOrIngestBypass
+--- PASS: TestK2NoLegacyQueryOrIngestBypass (0.10s)
+=== RUN   TestK2VisibilityAndOwnerNeverDefault
+--- PASS: TestK2VisibilityAndOwnerNeverDefault (0.08s)
+=== RUN   TestK2GenerationChangeRejectsOldCatalogAndReferences
+--- PASS: TestK2GenerationChangeRejectsOldCatalogAndReferences (0.14s)
+=== RUN   TestK2SuspectGenerationNoRead
+--- PASS: TestK2SuspectGenerationNoRead (0.09s)
+=== RUN   TestK2CatalogRejectsMissingOrCrossGenerationMeta
+=== RUN   TestK2CatalogRejectsMissingOrCrossGenerationMeta/owner
+=== RUN   TestK2CatalogRejectsMissingOrCrossGenerationMeta/version
+=== RUN   TestK2CatalogRejectsMissingOrCrossGenerationMeta/chunk
+--- PASS: TestK2CatalogRejectsMissingOrCrossGenerationMeta (0.12s)
+    --- PASS: TestK2CatalogRejectsMissingOrCrossGenerationMeta/owner (0.01s)
+    --- PASS: TestK2CatalogRejectsMissingOrCrossGenerationMeta/version (0.01s)
+    --- PASS: TestK2CatalogRejectsMissingOrCrossGenerationMeta/chunk (0.01s)
+=== RUN   TestK2ConcurrentQueryRace
+--- PASS: TestK2ConcurrentQueryRace (0.10s)
+=== RUN   TestK2AuditFieldsNoBodyOrRawQuery
+--- PASS: TestK2AuditFieldsNoBodyOrRawQuery (0.09s)
+=== RUN   TestK2SnippetKeepsLateUnicodeMatch
+--- PASS: TestK2SnippetKeepsLateUnicodeMatch (0.09s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/kbpoc	4.822s
+=== RUN   TestK3FrozenTwenty
+=== RUN   TestK3FrozenTwenty/K3-Q01
+    server_test.go:76: K3_MEASURE K3-Q01 identity=alpha expected=1 returned=1 hit=1 miss=0 false_positive=0
+=== RUN   TestK3FrozenTwenty/K3-Q02
+    server_test.go:76: K3_MEASURE K3-Q02 identity=alpha expected=1 returned=1 hit=1 miss=0 false_positive=0
+=== RUN   TestK3FrozenTwenty/K3-Q03
+    server_test.go:76: K3_MEASURE K3-Q03 identity=alpha expected=1 returned=1 hit=1 miss=0 false_positive=0
+=== RUN   TestK3FrozenTwenty/K3-Q04
+    server_test.go:76: K3_MEASURE K3-Q04 identity=alpha expected=1 returned=1 hit=1 miss=0 false_positive=0
+=== RUN   TestK3FrozenTwenty/K3-Q05
+    server_test.go:76: K3_MEASURE K3-Q05 identity=alpha expected=1 returned=1 hit=1 miss=0 false_positive=0
+=== RUN   TestK3FrozenTwenty/K3-Q06
+    server_test.go:76: K3_MEASURE K3-Q06 identity=alpha expected=1 returned=1 hit=1 miss=0 false_positive=0
+=== RUN   TestK3FrozenTwenty/K3-Q07
+    server_test.go:76: K3_MEASURE K3-Q07 identity=alpha expected=1 returned=1 hit=1 miss=0 false_positive=0
+=== RUN   TestK3FrozenTwenty/K3-Q08
+    server_test.go:76: K3_MEASURE K3-Q08 identity=alpha expected=1 returned=1 hit=1 miss=0 false_positive=0
+=== RUN   TestK3FrozenTwenty/K3-Q09
+    server_test.go:76: K3_MEASURE K3-Q09 identity=alpha expected=1 returned=1 hit=1 miss=0 false_positive=0
+=== RUN   TestK3FrozenTwenty/K3-Q10
+    server_test.go:76: K3_MEASURE K3-Q10 identity=alpha expected=1 returned=1 hit=1 miss=0 false_positive=0
+=== RUN   TestK3FrozenTwenty/K3-Q11
+    server_test.go:76: K3_MEASURE K3-Q11 identity=alpha expected=1 returned=1 hit=1 miss=0 false_positive=0
+=== RUN   TestK3FrozenTwenty/K3-Q12
+    server_test.go:76: K3_MEASURE K3-Q12 identity=alpha expected=1 returned=1 hit=1 miss=0 false_positive=0
+=== RUN   TestK3FrozenTwenty/K3-Q13
+    server_test.go:76: K3_MEASURE K3-Q13 identity=alpha expected=1 returned=1 hit=1 miss=0 false_positive=0
+=== RUN   TestK3FrozenTwenty/K3-Q14
+    server_test.go:76: K3_MEASURE K3-Q14 identity=beta expected=1 returned=1 hit=1 miss=0 false_positive=0
+=== RUN   TestK3FrozenTwenty/K3-Q15
+    server_test.go:76: K3_MEASURE K3-Q15 identity=alpha expected=1 returned=0 hit=0 miss=1 false_positive=0
+=== RUN   TestK3FrozenTwenty/K3-Q16
+    server_test.go:76: K3_MEASURE K3-Q16 identity=alpha expected=1 returned=0 hit=0 miss=1 false_positive=0
+=== RUN   TestK3FrozenTwenty/K3-Q17
+    server_test.go:76: K3_MEASURE K3-Q17 identity=alpha expected=1 returned=0 hit=0 miss=1 false_positive=0
+=== RUN   TestK3FrozenTwenty/K3-Q18
+    server_test.go:76: K3_MEASURE K3-Q18 identity=alpha expected=1 returned=0 hit=0 miss=1 false_positive=0
+=== RUN   TestK3FrozenTwenty/K3-Q19
+    server_test.go:76: K3_MEASURE K3-Q19 identity=alpha expected=0 returned=0 hit=0 miss=0 false_positive=0
+=== RUN   TestK3FrozenTwenty/K3-Q20
+    server_test.go:76: K3_MEASURE K3-Q20 identity=alpha expected=0 returned=0 hit=0 miss=0 false_positive=0
+--- PASS: TestK3FrozenTwenty (0.47s)
+    --- PASS: TestK3FrozenTwenty/K3-Q01 (0.01s)
+    --- PASS: TestK3FrozenTwenty/K3-Q02 (0.01s)
+    --- PASS: TestK3FrozenTwenty/K3-Q03 (0.01s)
+    --- PASS: TestK3FrozenTwenty/K3-Q04 (0.01s)
+    --- PASS: TestK3FrozenTwenty/K3-Q05 (0.01s)
+    --- PASS: TestK3FrozenTwenty/K3-Q06 (0.01s)
+    --- PASS: TestK3FrozenTwenty/K3-Q07 (0.01s)
+    --- PASS: TestK3FrozenTwenty/K3-Q08 (0.01s)
+    --- PASS: TestK3FrozenTwenty/K3-Q09 (0.01s)
+    --- PASS: TestK3FrozenTwenty/K3-Q10 (0.01s)
+    --- PASS: TestK3FrozenTwenty/K3-Q11 (0.01s)
+    --- PASS: TestK3FrozenTwenty/K3-Q12 (0.01s)
+    --- PASS: TestK3FrozenTwenty/K3-Q13 (0.01s)
+    --- PASS: TestK3FrozenTwenty/K3-Q14 (0.01s)
+    --- PASS: TestK3FrozenTwenty/K3-Q15 (0.01s)
+    --- PASS: TestK3FrozenTwenty/K3-Q16 (0.01s)
+    --- PASS: TestK3FrozenTwenty/K3-Q17 (0.01s)
+    --- PASS: TestK3FrozenTwenty/K3-Q18 (0.01s)
+    --- PASS: TestK3FrozenTwenty/K3-Q19 (0.01s)
+    --- PASS: TestK3FrozenTwenty/K3-Q20 (0.01s)
+=== RUN   TestK3IdentitySwitchAndReference
+--- PASS: TestK3IdentitySwitchAndReference (0.36s)
+=== RUN   TestK3NoStoreAndReadonly
+--- PASS: TestK3NoStoreAndReadonly (0.35s)
+=== RUN   TestK3EscapeAndAuditFailure
+--- PASS: TestK3EscapeAndAuditFailure (0.87s)
+=== RUN   TestK3FreshSandboxOnly
+--- PASS: TestK3FreshSandboxOnly (0.00s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/kbpocdemo	2.043s

@@ -1,0 +1,12 @@
+[
+  {
+    "suite": "kb_poc_k3_chromium",
+    "rc": 0,
+    "status": "PASS"
+  },
+  {
+    "suite": "kb_poc_k3_webkit",
+    "rc": 0,
+    "status": "PASS"
+  }
+]

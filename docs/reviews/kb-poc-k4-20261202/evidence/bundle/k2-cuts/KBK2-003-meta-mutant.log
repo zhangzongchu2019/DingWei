@@ -1,0 +1,12 @@
+=== RUN   TestK2CatalogRejectsMissingOrCrossGenerationMeta
+=== RUN   TestK2CatalogRejectsMissingOrCrossGenerationMeta/owner
+    provider_test.go:388: nonuniform hidden/notfound error: <nil>
+=== RUN   TestK2CatalogRejectsMissingOrCrossGenerationMeta/version
+=== RUN   TestK2CatalogRejectsMissingOrCrossGenerationMeta/chunk
+--- FAIL: TestK2CatalogRejectsMissingOrCrossGenerationMeta (0.10s)
+    --- FAIL: TestK2CatalogRejectsMissingOrCrossGenerationMeta/owner (0.00s)
+    --- PASS: TestK2CatalogRejectsMissingOrCrossGenerationMeta/version (0.01s)
+    --- PASS: TestK2CatalogRejectsMissingOrCrossGenerationMeta/chunk (0.01s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.106s
+FAIL

@@ -1,0 +1,21 @@
+== KNIFE c1 (overlay, expect RED)
+--- FAIL: TestKBIngestClosedMUST (0.00s)
+    kb_test.go:41: tok-devo ingest 旧写口必须关闭(501),got 403: forbidden
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/datad	0.016s
+FAIL
+== KNIFE c3 (overlay, expect RED)
+--- FAIL: TestKBLegacyQueryBypassClosed (0.00s)
+    kb_test.go:62: token=tok-devo 未配置受权 provider 时 query 必须 501(旧旁路关闭),got 200: {"hits":[]}
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/datad	0.017s
+FAIL
+== KNIFE c2 (overlay, expect RED)
+--- FAIL: TestLegacyKBEnvNeverWiresProvider (0.00s)
+    main_test.go:14: DATAD_KB_DIR="" 仍接线了 provider(*main.rewiredKB):旧旁路必须保持关闭
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/cmd/dingwei-datad	0.011s
+FAIL
+== BASELINE (no overlay, expect GREEN)
+ok  	github.com/zhangzongchu2019/dingwei/internal/datad	0.017s
+ok  	github.com/zhangzongchu2019/dingwei/cmd/dingwei-datad	0.011s

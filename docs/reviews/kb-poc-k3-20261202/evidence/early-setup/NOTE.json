@@ -1,0 +1,7 @@
+{
+  "source_at_time": "b6bbf7f813b97eb09dcbd5f7a56328d701789548 + uncommitted K3 implementation",
+  "classification": "initial test fixture did not guarantee Build private /tmp/0700 precondition",
+  "failure": "private /tmp sandbox required",
+  "corrective_action": "test setup uses explicit os.MkdirTemp under /tmp, no weakening of Build guard",
+  "raw_log_preserved": true
+}

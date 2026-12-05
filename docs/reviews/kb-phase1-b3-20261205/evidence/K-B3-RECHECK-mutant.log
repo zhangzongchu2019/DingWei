@@ -1,0 +1,5 @@
+--- FAIL: TestNPIdentityRevokedMidResolution (0.00s)
+    access_np_test.go:290: NP mid-resolution identity revocation not rejected
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.011s
+FAIL

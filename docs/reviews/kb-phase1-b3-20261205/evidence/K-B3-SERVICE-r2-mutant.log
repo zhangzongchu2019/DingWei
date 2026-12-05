@@ -1,0 +1,5 @@
+--- FAIL: TestNPServiceAccountRejected (0.42s)
+    access_np_test.go:242: NP service account identity must be rejected even with grants
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.436s
+FAIL

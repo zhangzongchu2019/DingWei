@@ -1,0 +1,32 @@
+{
+  "command": [
+    "python3",
+    "tools/kb-poc/run-k3-browser.py",
+    "--out",
+    "/tmp/kb-k3-evidence-20261202/browser"
+  ],
+  "phase": "source",
+  "label": "browser",
+  "uid": 1001,
+  "start": "2026-12-02T15:43:12.606026+00:00",
+  "source": "84cb8f192e49354d6e7c244e491b89ba4e741c27",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; K3 synthetic sandbox gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.v5q12v3_",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    1.798828125,
+    3.3291015625,
+    2.97998046875
+  ],
+  "status_before": "",
+  "loadavg_end": [
+    2.3583984375,
+    3.400390625,
+    3.00732421875
+  ],
+  "status_after": "?? .pd.err\n",
+  "rc": 0,
+  "end": "2026-12-02T15:43:23.450276+00:00"
+}

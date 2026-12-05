@@ -1,0 +1,12 @@
+{
+  "pid": 2827566,
+  "pgid": 2827566,
+  "command": [
+    "go",
+    "test",
+    "-count=1",
+    "-v",
+    "./internal/kbpocdemo"
+  ],
+  "source": "b6bbf7f813b97eb09dcbd5f7a56328d701789548"
+}

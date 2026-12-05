@@ -1,0 +1,7 @@
+HEAD=0cc1b6cef9546a991f545314216ac4013bd17a42
+GOVERSION=go version go1.22.2 linux/amd64
+=== go build ./...
+BUILD_RC=0
+=== go vet ./...
+VET_RC=1
+DONE

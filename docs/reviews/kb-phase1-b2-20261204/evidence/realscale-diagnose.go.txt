@@ -1,0 +1,112 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"sort"
+
+	"github.com/zhangzongchu2019/dingwei/internal/kbpoc"
+)
+
+func main() {
+	source, sandbox := os.Args[1], os.Args[2]
+	pins := map[string]string{
+		kbpoc.RefMain:    os.Args[3],
+		kbpoc.RefPreprod: os.Args[4],
+		kbpoc.RefRulings: os.Args[5],
+		kbpoc.RefTasks:   os.Args[6],
+	}
+	ctx := context.Background()
+	_, err := kbpoc.PrepareMirror(ctx, kbpoc.MirrorConfig{Sandbox: sandbox, Bare: filepath.Join(sandbox, "mirror.git"), Source: source, RepositoryID: "wego-ai-dingwei", Pins: pins})
+	if err != nil {
+		fmt.Printf("prepare FAIL %v\n", err)
+		os.Exit(1)
+	}
+	refs := []string{kbpoc.RefMain, kbpoc.RefPreprod, kbpoc.RefRulings, kbpoc.RefTasks}
+	for _, ref := range refs {
+		reader, err := kbpoc.NewGitReader(kbpoc.ReaderConfig{Sandbox: sandbox, Bare: filepath.Join(sandbox, "mirror.git"), RepositoryID: "wego-ai-dingwei", Pins: map[string]string{ref: pins[ref]}})
+		if err != nil {
+			fmt.Printf("ref=%s reader FAIL %v\n", ref, err)
+			continue
+		}
+		snap, err := reader.ResolveLocal(ctx, ref)
+		if err != nil {
+			fmt.Printf("ref=%s resolve FAIL %v\n", ref, err)
+			continue
+		}
+		entries, err := reader.ListTree(ctx, snap)
+		if err != nil {
+			fmt.Printf("ref=%s list FAIL %v\n", ref, err)
+			continue
+		}
+		trust := kbpoc.TrustedMetadata{Enterprise: "kb-b2-dev", Owners: map[string]string{"curator": "kb-b2-dev"}, OwnerDomains: map[string]string{"curator": "D1"}, Types: map[string]bool{"doc": true}, Documents: map[string]kbpoc.Meta{}}
+		var candidates int
+		for _, entry := range entries {
+			if allowed, _ := kbpoc.CheckPath(ref, entry.Path, entry.Mode); !allowed {
+				continue
+			}
+			candidates++
+			trust.Documents[kbpoc.MetadataKey(snap, entry.Path)] = kbpoc.Meta{DomainLevel: "D1", OwnerKey: "curator", Visibility: "restricted", Type: "doc", Anchors: []kbpoc.Anchor{{Type: "code", Ref: ref, Commit: snap.Commit, Path: entry.Path, BlobID: entry.BlobID, ObservedAt: snap.UpdatedAt}}, Version: snap.Commit, UpdatedAt: snap.UpdatedAt, State: "active"}
+		}
+		gate, err := kbpoc.NewAdmissionGate(snap, entries, trust)
+		if err != nil {
+			fmt.Printf("ref=%s gate FAIL %v\n", ref, err)
+			continue
+		}
+		causes := map[string]int{}
+		var pass int
+		for _, entry := range entries {
+			if allowed, _ := kbpoc.CheckPath(ref, entry.Path, entry.Mode); !allowed {
+				continue
+			}
+			body, err := reader.ReadBlob(ctx, snap, entry, 2<<20)
+			if err != nil {
+				causes["read_err"]++
+				continue
+			}
+			rejection, err := gate.Check(ctx, snap, entry, body)
+			if err != nil {
+				causes["check_err"]++
+				continue
+			}
+			if rejection.RuleID != "" {
+				causes[rejection.RuleID]++
+				continue
+			}
+			if filepath.Base(entry.Path) == "MANIFEST.json" {
+				var fields map[string]json.RawMessage
+				if json.Unmarshal(body, &fields) != nil {
+					causes["manifest_parse"]++
+					continue
+				}
+				ok := false
+				for _, key := range []string{"title", "summary", "status", "commit"} {
+					if raw, present := fields[key]; present {
+						var v string
+						if json.Unmarshal(raw, &v) == nil && len(v) <= 8192 {
+							ok = true
+						}
+					}
+				}
+				if !ok {
+					causes["manifest_schema"]++
+					continue
+				}
+			}
+			pass++
+		}
+		keys := make([]string, 0, len(causes))
+		for k := range causes {
+			keys = append(keys, k)
+		}
+		sort.Strings(keys)
+		fmt.Printf("ref=%s candidates=%d pass=%d", ref, candidates, pass)
+		for _, k := range keys {
+			fmt.Printf(" %s=%d", k, causes[k])
+		}
+		fmt.Println()
+	}
+}

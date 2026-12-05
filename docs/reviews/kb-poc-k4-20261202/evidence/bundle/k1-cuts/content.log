@@ -1,0 +1,5 @@
+--- FAIL: TestContentAndMetadataFailClosed (0.04s)
+    pipeline_test.go:230: content gate admitted secret-shaped fixture
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.047s
+FAIL

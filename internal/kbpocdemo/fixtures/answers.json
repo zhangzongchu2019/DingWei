@@ -1,0 +1,297 @@
+{
+  "notice": "合成已知答案；前18题为正例（含4题自然语言改写），后2题为排除负例；仅子串检索，无语义模型。冻结后不得按读数改题或期望。",
+  "pins": {
+    "main": "34219cb54c93a717e89214c58bb7317258351e3e",
+    "preprod": "f221a61ac1598a0113d0ffbdaff67f9761cd5e2f",
+    "review/opus50tc2k/rulings": "4abfe9758818038db43ba46f37ccca59911455b8",
+    "tasks/v0.1-B": "450540046cb18095a67be37e542a36ec8c220daf"
+  },
+  "questions": [
+    {
+      "id": "K3-Q01",
+      "identity": "alpha",
+      "question": "蓝鲸发布",
+      "query": "蓝鲸发布",
+      "expected": [
+        {
+          "ref": "main",
+          "commit": "34219cb54c93a717e89214c58bb7317258351e3e",
+          "path": "docs/guide.md",
+          "chunk": "6446722bebbdc2e5da908ea230b32ec8ad0ee2a659fa348ff695c1ecee5d1177"
+        }
+      ],
+      "kind": "answer"
+    },
+    {
+      "id": "K3-Q02",
+      "identity": "alpha",
+      "question": "回退只切",
+      "query": "回退只切",
+      "expected": [
+        {
+          "ref": "main",
+          "commit": "34219cb54c93a717e89214c58bb7317258351e3e",
+          "path": "docs/guide.md",
+          "chunk": "6446722bebbdc2e5da908ea230b32ec8ad0ee2a659fa348ff695c1ecee5d1177"
+        }
+      ],
+      "kind": "answer"
+    },
+    {
+      "id": "K3-Q03",
+      "identity": "alpha",
+      "question": "审计失败关闭",
+      "query": "审计失败关闭",
+      "expected": [
+        {
+          "ref": "main",
+          "commit": "34219cb54c93a717e89214c58bb7317258351e3e",
+          "path": "docs/guide.md",
+          "chunk": "6446722bebbdc2e5da908ea230b32ec8ad0ee2a659fa348ff695c1ecee5d1177"
+        }
+      ],
+      "kind": "answer"
+    },
+    {
+      "id": "K3-Q04",
+      "identity": "alpha",
+      "question": "松鼠预发",
+      "query": "松鼠预发",
+      "expected": [
+        {
+          "ref": "preprod",
+          "commit": "f221a61ac1598a0113d0ffbdaff67f9761cd5e2f",
+          "path": "docs/design/preview.md",
+          "chunk": "b9a15a1d11882ac3a7623e8bf51042fad0ea97868bc651ddebfe05c7c174506d"
+        }
+      ],
+      "kind": "answer"
+    },
+    {
+      "id": "K3-Q05",
+      "identity": "alpha",
+      "question": "迁移账本",
+      "query": "迁移账本",
+      "expected": [
+        {
+          "ref": "preprod",
+          "commit": "f221a61ac1598a0113d0ffbdaff67f9761cd5e2f",
+          "path": "docs/design/preview.md",
+          "chunk": "b9a15a1d11882ac3a7623e8bf51042fad0ea97868bc651ddebfe05c7c174506d"
+        }
+      ],
+      "kind": "answer"
+    },
+    {
+      "id": "K3-Q06",
+      "identity": "alpha",
+      "question": "隔离沙箱",
+      "query": "隔离沙箱",
+      "expected": [
+        {
+          "ref": "preprod",
+          "commit": "f221a61ac1598a0113d0ffbdaff67f9761cd5e2f",
+          "path": "docs/design/preview.md",
+          "chunk": "b9a15a1d11882ac3a7623e8bf51042fad0ea97868bc651ddebfe05c7c174506d"
+        }
+      ],
+      "kind": "answer"
+    },
+    {
+      "id": "K3-Q07",
+      "identity": "alpha",
+      "question": "银杏裁定",
+      "query": "银杏裁定",
+      "expected": [
+        {
+          "ref": "review/opus50tc2k/rulings",
+          "commit": "4abfe9758818038db43ba46f37ccca59911455b8",
+          "path": "docs/rulings/decision.md",
+          "chunk": "38db5690297125a9afc4940104976686ebda3a04b9b0d5336f7d5dd872883077"
+        }
+      ],
+      "kind": "answer"
+    },
+    {
+      "id": "K3-Q08",
+      "identity": "alpha",
+      "question": "授权发布者",
+      "query": "授权发布者",
+      "expected": [
+        {
+          "ref": "review/opus50tc2k/rulings",
+          "commit": "4abfe9758818038db43ba46f37ccca59911455b8",
+          "path": "docs/rulings/decision.md",
+          "chunk": "38db5690297125a9afc4940104976686ebda3a04b9b0d5336f7d5dd872883077"
+        }
+      ],
+      "kind": "answer"
+    },
+    {
+      "id": "K3-Q09",
+      "identity": "alpha",
+      "question": "十像素",
+      "query": "十像素",
+      "expected": [
+        {
+          "ref": "review/opus50tc2k/rulings",
+          "commit": "4abfe9758818038db43ba46f37ccca59911455b8",
+          "path": "docs/rulings/decision.md",
+          "chunk": "38db5690297125a9afc4940104976686ebda3a04b9b0d5336f7d5dd872883077"
+        }
+      ],
+      "kind": "answer"
+    },
+    {
+      "id": "K3-Q10",
+      "identity": "alpha",
+      "question": "雪豹任务",
+      "query": "雪豹任务",
+      "expected": [
+        {
+          "ref": "tasks/v0.1-B",
+          "commit": "450540046cb18095a67be37e542a36ec8c220daf",
+          "path": "runbooks/check.md",
+          "chunk": "43e4257d9ecc5bfb55ab0353177aa100b7498945926cda9d02a3ca4e05f9c4a5"
+        }
+      ],
+      "kind": "answer"
+    },
+    {
+      "id": "K3-Q11",
+      "identity": "alpha",
+      "question": "原始日志",
+      "query": "原始日志",
+      "expected": [
+        {
+          "ref": "tasks/v0.1-B",
+          "commit": "450540046cb18095a67be37e542a36ec8c220daf",
+          "path": "runbooks/check.md",
+          "chunk": "43e4257d9ecc5bfb55ab0353177aa100b7498945926cda9d02a3ca4e05f9c4a5"
+        }
+      ],
+      "kind": "answer"
+    },
+    {
+      "id": "K3-Q12",
+      "identity": "alpha",
+      "question": "业务断言",
+      "query": "业务断言",
+      "expected": [
+        {
+          "ref": "tasks/v0.1-B",
+          "commit": "450540046cb18095a67be37e542a36ec8c220daf",
+          "path": "runbooks/check.md",
+          "chunk": "43e4257d9ecc5bfb55ab0353177aa100b7498945926cda9d02a3ca4e05f9c4a5"
+        }
+      ],
+      "kind": "answer"
+    },
+    {
+      "id": "K3-Q13",
+      "identity": "alpha",
+      "question": "海鸥报告",
+      "query": "海鸥报告",
+      "expected": [
+        {
+          "ref": "main",
+          "commit": "34219cb54c93a717e89214c58bb7317258351e3e",
+          "path": "docs/reviews/demo/REPORT.md",
+          "chunk": "edfa174c615bbfc0dd78abaf6c314669fbda915e649dfb1d10ff11bc149e35da"
+        }
+      ],
+      "kind": "answer"
+    },
+    {
+      "id": "K3-Q14",
+      "identity": "beta",
+      "question": "私有金丝雀",
+      "query": "私有金丝雀",
+      "expected": [
+        {
+          "ref": "main",
+          "commit": "34219cb54c93a717e89214c58bb7317258351e3e",
+          "path": "docs/private.md",
+          "chunk": "f0bf233ca636ffacda3086452ad37531ff7de17433112460f4acb4434228b507"
+        }
+      ],
+      "kind": "answer"
+    },
+    {
+      "id": "K3-Q15",
+      "identity": "alpha",
+      "question": "如何撤回已上线版本？",
+      "query": "如何撤回已上线版本？",
+      "expected": [
+        {
+          "ref": "main",
+          "commit": "34219cb54c93a717e89214c58bb7317258351e3e",
+          "path": "docs/guide.md",
+          "chunk": "6446722bebbdc2e5da908ea230b32ec8ad0ee2a659fa348ff695c1ecee5d1177"
+        }
+      ],
+      "kind": "answer"
+    },
+    {
+      "id": "K3-Q16",
+      "identity": "alpha",
+      "question": "谁能登记规则新版本？",
+      "query": "谁能登记规则新版本？",
+      "expected": [
+        {
+          "ref": "review/opus50tc2k/rulings",
+          "commit": "4abfe9758818038db43ba46f37ccca59911455b8",
+          "path": "docs/rulings/decision.md",
+          "chunk": "38db5690297125a9afc4940104976686ebda3a04b9b0d5336f7d5dd872883077"
+        }
+      ],
+      "kind": "answer"
+    },
+    {
+      "id": "K3-Q17",
+      "identity": "alpha",
+      "question": "图片边长门槛是多少？",
+      "query": "图片边长门槛是多少？",
+      "expected": [
+        {
+          "ref": "review/opus50tc2k/rulings",
+          "commit": "4abfe9758818038db43ba46f37ccca59911455b8",
+          "path": "docs/rulings/decision.md",
+          "chunk": "38db5690297125a9afc4940104976686ebda3a04b9b0d5336f7d5dd872883077"
+        }
+      ],
+      "kind": "answer"
+    },
+    {
+      "id": "K3-Q18",
+      "identity": "alpha",
+      "question": "交付证明材料要带什么？",
+      "query": "交付证明材料要带什么？",
+      "expected": [
+        {
+          "ref": "tasks/v0.1-B",
+          "commit": "450540046cb18095a67be37e542a36ec8c220daf",
+          "path": "runbooks/check.md",
+          "chunk": "43e4257d9ecc5bfb55ab0353177aa100b7498945926cda9d02a3ca4e05f9c4a5"
+        }
+      ],
+      "kind": "answer"
+    },
+    {
+      "id": "K3-Q19",
+      "identity": "alpha",
+      "question": "原始探针",
+      "query": "原始探针",
+      "expected": [],
+      "kind": "must_not_hit"
+    },
+    {
+      "id": "K3-Q20",
+      "identity": "alpha",
+      "question": "私有金丝雀",
+      "query": "私有金丝雀",
+      "expected": [],
+      "kind": "must_not_hit"
+    }
+  ]
+}

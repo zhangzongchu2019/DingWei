@@ -1,0 +1,5 @@
+--- FAIL: TestNPUniformDenyNoSideChannel (0.78s)
+    access_np_test.go:323: nonuniform hidden/notfound error: private_backend_detail
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.794s
+FAIL

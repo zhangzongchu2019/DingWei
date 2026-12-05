@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "case": "nonempty0700",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "K3 sandbox initialization failed: fresh empty sandbox required\n",
+      "unchanged": true
+    },
+    {
+      "case": "symlink",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "K3 sandbox initialization failed: private /tmp sandbox required\n",
+      "unchanged": true
+    },
+    {
+      "case": "permission0755",
+      "rc": 1,
+      "stdout": "",
+      "stderr": "K3 sandbox initialization failed: private /tmp sandbox required\n",
+      "unchanged": true
+    }
+  ],
+  "cleanup": true
+}

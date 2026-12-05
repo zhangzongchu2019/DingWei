@@ -1,0 +1,4 @@
+=== RUN   TestK2SnippetKeepsLateUnicodeMatch
+--- PASS: TestK2SnippetKeepsLateUnicodeMatch (0.10s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.100s

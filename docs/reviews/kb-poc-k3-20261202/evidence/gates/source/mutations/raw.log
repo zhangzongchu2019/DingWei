@@ -1,0 +1,1 @@
+[{"knife": "K3-XSS", "baseline_rc": 0, "mutant_rc": 1, "failed_assertions": ["K3_XSS_ESCAPE"], "restore_rc": 0}, {"knife": "K3-CACHE", "baseline_rc": 0, "mutant_rc": 1, "failed_assertions": ["K3_NO_STORE"], "restore_rc": 0}, {"knife": "K3-READONLY", "baseline_rc": 0, "mutant_rc": 1, "failed_assertions": ["K3_READONLY"], "restore_rc": 0}]

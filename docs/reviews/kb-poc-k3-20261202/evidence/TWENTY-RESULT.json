@@ -1,0 +1,382 @@
+{
+  "frozen_answers_commit": "b6bbf7f813b97eb09dcbd5f7a56328d701789548",
+  "tested_source": "84cb8f192e49354d6e7c244e491b89ba4e741c27",
+  "retrieval": "case-insensitive literal substring; not semantic",
+  "questions": 20,
+  "positive_questions": 18,
+  "correct_exclusion": 2,
+  "hit": 14,
+  "miss": 4,
+  "false_positive": 0,
+  "positive_top5_rate": "14/18 = 77.78%",
+  "hit_fraction_all20": "14/20 = 70% (two negatives not misses)",
+  "classification_correct_all20": "16/20 = 80%",
+  "rows": [
+    {
+      "id": "K3-Q01",
+      "identity": "alpha",
+      "expected_count": 1,
+      "returned_count": 1,
+      "hit": 1,
+      "miss": 0,
+      "false_positive": 0,
+      "query": "蓝鲸发布",
+      "expected_coordinates": [
+        {
+          "ref": "main",
+          "commit": "34219cb54c93a717e89214c58bb7317258351e3e",
+          "path": "docs/guide.md",
+          "chunk": "6446722bebbdc2e5da908ea230b32ec8ad0ee2a659fa348ff695c1ecee5d1177"
+        }
+      ],
+      "classification": "hit"
+    },
+    {
+      "id": "K3-Q02",
+      "identity": "alpha",
+      "expected_count": 1,
+      "returned_count": 1,
+      "hit": 1,
+      "miss": 0,
+      "false_positive": 0,
+      "query": "回退只切",
+      "expected_coordinates": [
+        {
+          "ref": "main",
+          "commit": "34219cb54c93a717e89214c58bb7317258351e3e",
+          "path": "docs/guide.md",
+          "chunk": "6446722bebbdc2e5da908ea230b32ec8ad0ee2a659fa348ff695c1ecee5d1177"
+        }
+      ],
+      "classification": "hit"
+    },
+    {
+      "id": "K3-Q03",
+      "identity": "alpha",
+      "expected_count": 1,
+      "returned_count": 1,
+      "hit": 1,
+      "miss": 0,
+      "false_positive": 0,
+      "query": "审计失败关闭",
+      "expected_coordinates": [
+        {
+          "ref": "main",
+          "commit": "34219cb54c93a717e89214c58bb7317258351e3e",
+          "path": "docs/guide.md",
+          "chunk": "6446722bebbdc2e5da908ea230b32ec8ad0ee2a659fa348ff695c1ecee5d1177"
+        }
+      ],
+      "classification": "hit"
+    },
+    {
+      "id": "K3-Q04",
+      "identity": "alpha",
+      "expected_count": 1,
+      "returned_count": 1,
+      "hit": 1,
+      "miss": 0,
+      "false_positive": 0,
+      "query": "松鼠预发",
+      "expected_coordinates": [
+        {
+          "ref": "preprod",
+          "commit": "f221a61ac1598a0113d0ffbdaff67f9761cd5e2f",
+          "path": "docs/design/preview.md",
+          "chunk": "b9a15a1d11882ac3a7623e8bf51042fad0ea97868bc651ddebfe05c7c174506d"
+        }
+      ],
+      "classification": "hit"
+    },
+    {
+      "id": "K3-Q05",
+      "identity": "alpha",
+      "expected_count": 1,
+      "returned_count": 1,
+      "hit": 1,
+      "miss": 0,
+      "false_positive": 0,
+      "query": "迁移账本",
+      "expected_coordinates": [
+        {
+          "ref": "preprod",
+          "commit": "f221a61ac1598a0113d0ffbdaff67f9761cd5e2f",
+          "path": "docs/design/preview.md",
+          "chunk": "b9a15a1d11882ac3a7623e8bf51042fad0ea97868bc651ddebfe05c7c174506d"
+        }
+      ],
+      "classification": "hit"
+    },
+    {
+      "id": "K3-Q06",
+      "identity": "alpha",
+      "expected_count": 1,
+      "returned_count": 1,
+      "hit": 1,
+      "miss": 0,
+      "false_positive": 0,
+      "query": "隔离沙箱",
+      "expected_coordinates": [
+        {
+          "ref": "preprod",
+          "commit": "f221a61ac1598a0113d0ffbdaff67f9761cd5e2f",
+          "path": "docs/design/preview.md",
+          "chunk": "b9a15a1d11882ac3a7623e8bf51042fad0ea97868bc651ddebfe05c7c174506d"
+        }
+      ],
+      "classification": "hit"
+    },
+    {
+      "id": "K3-Q07",
+      "identity": "alpha",
+      "expected_count": 1,
+      "returned_count": 1,
+      "hit": 1,
+      "miss": 0,
+      "false_positive": 0,
+      "query": "银杏裁定",
+      "expected_coordinates": [
+        {
+          "ref": "review/opus50tc2k/rulings",
+          "commit": "4abfe9758818038db43ba46f37ccca59911455b8",
+          "path": "docs/rulings/decision.md",
+          "chunk": "38db5690297125a9afc4940104976686ebda3a04b9b0d5336f7d5dd872883077"
+        }
+      ],
+      "classification": "hit"
+    },
+    {
+      "id": "K3-Q08",
+      "identity": "alpha",
+      "expected_count": 1,
+      "returned_count": 1,
+      "hit": 1,
+      "miss": 0,
+      "false_positive": 0,
+      "query": "授权发布者",
+      "expected_coordinates": [
+        {
+          "ref": "review/opus50tc2k/rulings",
+          "commit": "4abfe9758818038db43ba46f37ccca59911455b8",
+          "path": "docs/rulings/decision.md",
+          "chunk": "38db5690297125a9afc4940104976686ebda3a04b9b0d5336f7d5dd872883077"
+        }
+      ],
+      "classification": "hit"
+    },
+    {
+      "id": "K3-Q09",
+      "identity": "alpha",
+      "expected_count": 1,
+      "returned_count": 1,
+      "hit": 1,
+      "miss": 0,
+      "false_positive": 0,
+      "query": "十像素",
+      "expected_coordinates": [
+        {
+          "ref": "review/opus50tc2k/rulings",
+          "commit": "4abfe9758818038db43ba46f37ccca59911455b8",
+          "path": "docs/rulings/decision.md",
+          "chunk": "38db5690297125a9afc4940104976686ebda3a04b9b0d5336f7d5dd872883077"
+        }
+      ],
+      "classification": "hit"
+    },
+    {
+      "id": "K3-Q10",
+      "identity": "alpha",
+      "expected_count": 1,
+      "returned_count": 1,
+      "hit": 1,
+      "miss": 0,
+      "false_positive": 0,
+      "query": "雪豹任务",
+      "expected_coordinates": [
+        {
+          "ref": "tasks/v0.1-B",
+          "commit": "450540046cb18095a67be37e542a36ec8c220daf",
+          "path": "runbooks/check.md",
+          "chunk": "43e4257d9ecc5bfb55ab0353177aa100b7498945926cda9d02a3ca4e05f9c4a5"
+        }
+      ],
+      "classification": "hit"
+    },
+    {
+      "id": "K3-Q11",
+      "identity": "alpha",
+      "expected_count": 1,
+      "returned_count": 1,
+      "hit": 1,
+      "miss": 0,
+      "false_positive": 0,
+      "query": "原始日志",
+      "expected_coordinates": [
+        {
+          "ref": "tasks/v0.1-B",
+          "commit": "450540046cb18095a67be37e542a36ec8c220daf",
+          "path": "runbooks/check.md",
+          "chunk": "43e4257d9ecc5bfb55ab0353177aa100b7498945926cda9d02a3ca4e05f9c4a5"
+        }
+      ],
+      "classification": "hit"
+    },
+    {
+      "id": "K3-Q12",
+      "identity": "alpha",
+      "expected_count": 1,
+      "returned_count": 1,
+      "hit": 1,
+      "miss": 0,
+      "false_positive": 0,
+      "query": "业务断言",
+      "expected_coordinates": [
+        {
+          "ref": "tasks/v0.1-B",
+          "commit": "450540046cb18095a67be37e542a36ec8c220daf",
+          "path": "runbooks/check.md",
+          "chunk": "43e4257d9ecc5bfb55ab0353177aa100b7498945926cda9d02a3ca4e05f9c4a5"
+        }
+      ],
+      "classification": "hit"
+    },
+    {
+      "id": "K3-Q13",
+      "identity": "alpha",
+      "expected_count": 1,
+      "returned_count": 1,
+      "hit": 1,
+      "miss": 0,
+      "false_positive": 0,
+      "query": "海鸥报告",
+      "expected_coordinates": [
+        {
+          "ref": "main",
+          "commit": "34219cb54c93a717e89214c58bb7317258351e3e",
+          "path": "docs/reviews/demo/REPORT.md",
+          "chunk": "edfa174c615bbfc0dd78abaf6c314669fbda915e649dfb1d10ff11bc149e35da"
+        }
+      ],
+      "classification": "hit"
+    },
+    {
+      "id": "K3-Q14",
+      "identity": "beta",
+      "expected_count": 1,
+      "returned_count": 1,
+      "hit": 1,
+      "miss": 0,
+      "false_positive": 0,
+      "query": "私有金丝雀",
+      "expected_coordinates": [
+        {
+          "ref": "main",
+          "commit": "34219cb54c93a717e89214c58bb7317258351e3e",
+          "path": "docs/private.md",
+          "chunk": "f0bf233ca636ffacda3086452ad37531ff7de17433112460f4acb4434228b507"
+        }
+      ],
+      "classification": "hit"
+    },
+    {
+      "id": "K3-Q15",
+      "identity": "alpha",
+      "expected_count": 1,
+      "returned_count": 0,
+      "hit": 0,
+      "miss": 1,
+      "false_positive": 0,
+      "query": "如何撤回已上线版本？",
+      "expected_coordinates": [
+        {
+          "ref": "main",
+          "commit": "34219cb54c93a717e89214c58bb7317258351e3e",
+          "path": "docs/guide.md",
+          "chunk": "6446722bebbdc2e5da908ea230b32ec8ad0ee2a659fa348ff695c1ecee5d1177"
+        }
+      ],
+      "classification": "miss"
+    },
+    {
+      "id": "K3-Q16",
+      "identity": "alpha",
+      "expected_count": 1,
+      "returned_count": 0,
+      "hit": 0,
+      "miss": 1,
+      "false_positive": 0,
+      "query": "谁能登记规则新版本？",
+      "expected_coordinates": [
+        {
+          "ref": "review/opus50tc2k/rulings",
+          "commit": "4abfe9758818038db43ba46f37ccca59911455b8",
+          "path": "docs/rulings/decision.md",
+          "chunk": "38db5690297125a9afc4940104976686ebda3a04b9b0d5336f7d5dd872883077"
+        }
+      ],
+      "classification": "miss"
+    },
+    {
+      "id": "K3-Q17",
+      "identity": "alpha",
+      "expected_count": 1,
+      "returned_count": 0,
+      "hit": 0,
+      "miss": 1,
+      "false_positive": 0,
+      "query": "图片边长门槛是多少？",
+      "expected_coordinates": [
+        {
+          "ref": "review/opus50tc2k/rulings",
+          "commit": "4abfe9758818038db43ba46f37ccca59911455b8",
+          "path": "docs/rulings/decision.md",
+          "chunk": "38db5690297125a9afc4940104976686ebda3a04b9b0d5336f7d5dd872883077"
+        }
+      ],
+      "classification": "miss"
+    },
+    {
+      "id": "K3-Q18",
+      "identity": "alpha",
+      "expected_count": 1,
+      "returned_count": 0,
+      "hit": 0,
+      "miss": 1,
+      "false_positive": 0,
+      "query": "交付证明材料要带什么？",
+      "expected_coordinates": [
+        {
+          "ref": "tasks/v0.1-B",
+          "commit": "450540046cb18095a67be37e542a36ec8c220daf",
+          "path": "runbooks/check.md",
+          "chunk": "43e4257d9ecc5bfb55ab0353177aa100b7498945926cda9d02a3ca4e05f9c4a5"
+        }
+      ],
+      "classification": "miss"
+    },
+    {
+      "id": "K3-Q19",
+      "identity": "alpha",
+      "expected_count": 0,
+      "returned_count": 0,
+      "hit": 0,
+      "miss": 0,
+      "false_positive": 0,
+      "query": "原始探针",
+      "expected_coordinates": [],
+      "classification": "correct_exclusion"
+    },
+    {
+      "id": "K3-Q20",
+      "identity": "alpha",
+      "expected_count": 0,
+      "returned_count": 0,
+      "hit": 0,
+      "miss": 0,
+      "false_positive": 0,
+      "query": "私有金丝雀",
+      "expected_coordinates": [],
+      "classification": "correct_exclusion"
+    }
+  ]
+}

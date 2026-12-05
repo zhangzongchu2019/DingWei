@@ -1,0 +1,102 @@
+{
+  "source": "f0f8655d7a23fec07e2c0b3e462c9e01f2534e25",
+  "canonical": 0,
+  "canonical_elapsed_s": 557.3112471103668,
+  "helper_profiles": [
+    {
+      "actual": 1368,
+      "actual_SH_DRIVER": "claude",
+      "expected": 1368,
+      "files": 100,
+      "groups": [
+        1356,
+        12
+      ],
+      "profile": "claude",
+      "rc": 0
+    },
+    {
+      "actual": 1368,
+      "actual_SH_DRIVER": "codex",
+      "expected": 1368,
+      "files": 100,
+      "groups": [
+        1356,
+        12
+      ],
+      "profile": "codex",
+      "rc": 0
+    }
+  ],
+  "python_files": 27,
+  "python_cases": 313,
+  "shell_gates": [
+    "deploy/test-view-service-release.sh",
+    "scripts/test-desktop-hub-roundtrip.sh"
+  ],
+  "related_go": {
+    "kbpoc": {
+      "pass": 8,
+      "fail": 0,
+      "skip": 0
+    },
+    "datad": {
+      "pass": 51,
+      "fail": 0,
+      "skip": 12
+    }
+  },
+  "named_skips": [
+    "TestPGAssignFull",
+    "TestPGA2ConcurrentUnique",
+    "TestPGACLThreeRoles",
+    "TestPGRoleNoLeak",
+    "TestPGGCFirstResults",
+    "TestPGMigrateOnly",
+    "TestPGB3CrossTask",
+    "TestPGB4PutAssignInterleave",
+    "TestPGC1CrossTaskConcurrentSameRID",
+    "TestPGC1ResponseLossRetry",
+    "TestPGC1LockOrderNoDeadlock",
+    "TestPGIntegration"
+  ],
+  "skip_reasons": {
+    "TestPGAssignFull": "assignment_pg_integration_test.go:103: DATAD_TEST_PG_DSN 未设:PG 集成候真 PG(核心逻辑 Mem 同套已盖;真并发/ACL/GC 仅此处证)",
+    "TestPGA2ConcurrentUnique": "assignment_pg_integration_test.go:234: DATAD_TEST_PG_DSN 未设:PG 集成候真 PG(核心逻辑 Mem 同套已盖;真并发/ACL/GC 仅此处证)",
+    "TestPGACLThreeRoles": "assignment_pg_integration_test.go:298: DATAD_TEST_PG_DSN 未设:PG 集成候真 PG(核心逻辑 Mem 同套已盖;真并发/ACL/GC 仅此处证)",
+    "TestPGRoleNoLeak": "assignment_pg_integration_test.go:342: DATAD_TEST_PG_DSN 未设:PG 集成候真 PG(核心逻辑 Mem 同套已盖;真并发/ACL/GC 仅此处证)",
+    "TestPGGCFirstResults": "assignment_pg_integration_test.go:376: DATAD_TEST_PG_DSN 未设:PG 集成候真 PG(核心逻辑 Mem 同套已盖;真并发/ACL/GC 仅此处证)",
+    "TestPGMigrateOnly": "assignment_pg_integration_test.go:425: DATAD_TEST_PG_DSN 未设",
+    "TestPGB3CrossTask": "assignment_pg_integration_test.go:436: DATAD_TEST_PG_DSN 未设:PG 集成候真 PG(核心逻辑 Mem 同套已盖;真并发/ACL/GC 仅此处证)",
+    "TestPGB4PutAssignInterleave": "assignment_pg_integration_test.go:471: DATAD_TEST_PG_DSN 未设:PG 集成候真 PG(核心逻辑 Mem 同套已盖;真并发/ACL/GC 仅此处证)",
+    "TestPGC1CrossTaskConcurrentSameRID": "assignment_pg_integration_test.go:542: DATAD_TEST_PG_DSN 未设:PG 集成候真 PG(核心逻辑 Mem 同套已盖;真并发/ACL/GC 仅此处证)",
+    "TestPGC1ResponseLossRetry": "assignment_pg_integration_test.go:605: DATAD_TEST_PG_DSN 未设:PG 集成候真 PG(核心逻辑 Mem 同套已盖;真并发/ACL/GC 仅此处证)",
+    "TestPGC1LockOrderNoDeadlock": "assignment_pg_integration_test.go:637: DATAD_TEST_PG_DSN 未设:PG 集成候真 PG(核心逻辑 Mem 同套已盖;真并发/ACL/GC 仅此处证)",
+    "TestPGIntegration": "pg_integration_test.go:21: DATAD_TEST_PG_DSN 未设:PG 集成候 prodops 实例(D4c),核心逻辑已由 MemStore 同套用例盖"
+  },
+  "openspec": {
+    "passed": 71,
+    "failed": 0
+  },
+  "knives": {
+    "policy": 7,
+    "hidden_rollback": 1,
+    "all_business_red": true,
+    "restored_green": true
+  },
+  "complete_K1": false,
+  "next_unimplemented": [
+    "local Git reader/resource measurement",
+    "content gate/Meta/anchors",
+    "full ref generation/atomic publication",
+    "authorization/search/audit/UI"
+  ],
+  "related_go_provenance": {
+    "selected": "go-final-verified",
+    "head": "f0f8655d7a23fec07e2c0b3e462c9e01f2534e25",
+    "cwd": "/tmp/wt-coder-kb-poc-k1-go-20261126",
+    "dirty": false,
+    "rc": 0,
+    "previous": "go-final retained rc0/dirty=true; not selected as final source proof"
+  }
+}

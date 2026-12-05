@@ -1,0 +1,5 @@
+--- FAIL: TestAtomicGenerationAndFailure (0.17s)
+    pipeline_test.go:297: injected publication failure ignored
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.172s
+FAIL

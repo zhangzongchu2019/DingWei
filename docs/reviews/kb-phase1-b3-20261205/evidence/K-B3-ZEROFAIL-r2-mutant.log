@@ -1,0 +1,5 @@
+--- FAIL: TestNPUnknownPrincipalZeroGrants (0.36s)
+    access_np_test.go:451: NP unknown principal must default to zero grants
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.370s
+FAIL

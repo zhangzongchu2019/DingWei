@@ -1,0 +1,8 @@
+A	internal/kbpoc/k4_rebuild_test.go
+A	internal/kbpocdemo/k4_bundle_test.go
+A	openspec/changes/kb-poc-k4/design.md
+A	openspec/changes/kb-poc-k4/proposal.md
+A	openspec/changes/kb-poc-k4/specs/kb-poc-bundle/spec.md
+A	openspec/changes/kb-poc-k4/tasks.md
+A	tools/kb-poc/README-K4.md
+A	tools/kb-poc/run-k4-bundle.py

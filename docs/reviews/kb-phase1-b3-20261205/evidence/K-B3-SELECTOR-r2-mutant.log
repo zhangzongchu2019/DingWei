@@ -1,0 +1,5 @@
+--- FAIL: TestNPMatrixRolesAndFilterFirst (0.38s)
+    access_np_test.go:123: NP filter-first violated: unauthorized source reached engine enumeration
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpoc	0.387s
+FAIL

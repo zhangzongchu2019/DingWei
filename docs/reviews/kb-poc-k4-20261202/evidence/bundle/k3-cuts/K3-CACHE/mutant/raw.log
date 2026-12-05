@@ -1,0 +1,13 @@
+FAIL K3_NO_STORE all pages/errors must be no-store
++ actual - expected
+
++ undefined
+- 'no-store'
+
+PASS K3_READONLY
+PASS K3_XSS_ESCAPE
+PASS K3_FOUR_REF_COORDINATES
+PASS K3_IDENTITY_SWITCH_CANARY
+PASS K3_CACHE_EMPTY
+PASS K3_D11_RAW_REPORT
+{"engine":"chromium","browserVersion":"141.0.7390.37","pass":6,"fail":1,"skip":0,"checks":[{"name":"K3_NO_STORE","pass":false,"error":"all pages/errors must be no-store\n+ actual - expected\n\n+ undefined\n- 'no-store'\n"},{"name":"K3_READONLY","pass":true},{"name":"K3_XSS_ESCAPE","pass":true},{"name":"K3_FOUR_REF_COORDINATES","pass":true},{"name":"K3_IDENTITY_SWITCH_CANARY","pass":true},{"name":"K3_CACHE_EMPTY","pass":true},{"name":"K3_D11_RAW_REPORT","pass":true}],"serverExited":true,"stderr":""}

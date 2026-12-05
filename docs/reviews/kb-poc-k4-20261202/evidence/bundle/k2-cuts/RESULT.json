@@ -1,0 +1,74 @@
+[
+  {
+    "id": "KBK2-003-snippet",
+    "test": "TestK2SnippetKeepsLateUnicodeMatch",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "KBK2-002-selector",
+    "test": "TestK2AuthorizedBeforeBodyAndScoring",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "KBK2-003-meta",
+    "test": "TestK2CatalogRejectsMissingOrCrossGenerationMeta",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "KBK2-004-binding",
+    "test": "TestK2CursorBindsQueryPrincipalScopePolicy",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "KBK2-004-generation",
+    "test": "TestK2GenerationChangeRejectsOldCatalogAndReferences",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "KBK2-005-audit",
+    "test": "TestK2AuditFailureClosedAndPolicyRace",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "KBK2-005-denied-audit",
+    "test": "TestK2UniformDenialAndNoDefaultPrincipal",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "KBK2-006-uniform",
+    "test": "TestK2UniformDenialAndNoDefaultPrincipal",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "KBK2-007-ingest",
+    "test": "TestK2NoLegacyQueryOrIngestBypass",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  }
+]

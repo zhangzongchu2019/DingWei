@@ -1,0 +1,13 @@
+=== RUN   TestKB009PeriodicGuardAlertOnce
+--- PASS: TestKB009PeriodicGuardAlertOnce (1.25s)
+=== RUN   TestPeriodicSyncAggregatesOneAlert
+--- PASS: TestPeriodicSyncAggregatesOneAlert (2.08s)
+=== RUN   TestFailureKeepsOldGenSuspect
+--- PASS: TestFailureKeepsOldGenSuspect (1.93s)
+=== RUN   TestMissingRefNoOverwrite
+--- PASS: TestMissingRefNoOverwrite (1.37s)
+=== RUN   TestSyncFailureClosedLabels
+--- PASS: TestSyncFailureClosedLabels (1.37s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/kbpoc	8.012s
+TARGET_RC=0

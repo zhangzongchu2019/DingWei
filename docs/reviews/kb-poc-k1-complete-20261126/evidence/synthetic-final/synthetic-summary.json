@@ -1,0 +1,71 @@
+{
+  "start_utc": "2026-11-26T16:18:58.820992+00:00",
+  "sandbox": "/tmp/kb-gate-z19uk1lb/kb-poc-demo-6dxf30zg",
+  "uid": 1001,
+  "real_home_passed": false,
+  "network_used": false,
+  "source": "e05deaae6279983864fb644591d354652b1291c2",
+  "compiled_probe_only_not_release": true,
+  "rc": 0,
+  "refs": [
+    {
+      "blob_reads": 23,
+      "candidates": 23,
+      "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+      "declared_bytes": 2430,
+      "elapsed_ms": 101,
+      "max_declared_blob_bytes": 1135,
+      "outcome": "published",
+      "ref": "main",
+      "tree": "e49efe04689abfe909d693dd85bfd052f3eb8816",
+      "tree_entries": 25
+    },
+    {
+      "blob_reads": 46,
+      "candidates": 23,
+      "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+      "declared_bytes": 2430,
+      "elapsed_ms": 92,
+      "max_declared_blob_bytes": 1135,
+      "outcome": "published",
+      "ref": "preprod",
+      "tree": "e49efe04689abfe909d693dd85bfd052f3eb8816",
+      "tree_entries": 25
+    },
+    {
+      "blob_reads": 68,
+      "candidates": 22,
+      "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+      "declared_bytes": 2390,
+      "elapsed_ms": 81,
+      "max_declared_blob_bytes": 1135,
+      "outcome": "published",
+      "ref": "review/opus50tc2k/rulings",
+      "tree": "e49efe04689abfe909d693dd85bfd052f3eb8816",
+      "tree_entries": 25
+    },
+    {
+      "blob_reads": 69,
+      "candidates": 1,
+      "commit": "ae1b690ce18aac0ee60047719f3ce9da7cc0e9d6",
+      "declared_bytes": 1135,
+      "elapsed_ms": 44,
+      "max_declared_blob_bytes": 1135,
+      "outcome": "published",
+      "ref": "tasks/v0.1-B",
+      "tree": "e49efe04689abfe909d693dd85bfd052f3eb8816",
+      "tree_entries": 25
+    }
+  ],
+  "questions": 20,
+  "perf": "MAX_RSS_KIB=18140\nELAPSED_S=0.323837\n",
+  "elapsed_s": 0.7299121818505228,
+  "no_alternates": true,
+  "pack_link_counts": [
+    1,
+    1,
+    1
+  ],
+  "sandbox_removed": true,
+  "end_utc": "2026-11-26T16:18:59.554004+00:00"
+}

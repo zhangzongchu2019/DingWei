@@ -1,0 +1,20 @@
+[driver-adapter] started, driver=claude
+[agent_skill] staged; no model turn
+[driver-adapter] deliver id=dw-business-1 -> done (turn=cc06311a804a412b9deba865d3beec35)
+[delivery] done id=dw-business-1 source=fixture (turn=cc06311a804a412b9deba865d3beec35)
+[delivery][ALERT] CLI recovery required; FIFO dispatch quarantined: AttributeError: 'FakeProc' object has no attribute 'kill'
+F
+======================================================================
+FAIL: test_claude_stream_json_user_frame_boundary_counts_zero_one_two (tests.test_guide_staging.GuideRealAdapterBoundaryTest.test_claude_stream_json_user_frame_boundary_counts_zero_one_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/is3/dw-kb-phase1/tools/sessionhelper/tests/test_guide_staging.py", line 665, in test_claude_stream_json_user_frame_boundary_counts_zero_one_two
+    self.wait_for(lambda: len(driver._proc.stdin.frames) == 2)
+  File "/home/is3/dw-kb-phase1/tools/sessionhelper/tests/test_guide_staging.py", line 375, in wait_for
+    raise AssertionError(message)
+AssertionError: timed out waiting for adapter boundary
+
+----------------------------------------------------------------------
+Ran 1 test in 2.438s
+
+FAILED (failures=1)

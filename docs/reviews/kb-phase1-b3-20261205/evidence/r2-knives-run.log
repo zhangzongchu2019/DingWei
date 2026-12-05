@@ -1,0 +1,37 @@
+K-B3-SERVICE baseline rc=0
+K-B3-SERVICE mutant rc=1
+K-B3-SERVICE restore rc=0
+{"id": "K-B3-SERVICE", "test": "TestNPServiceAccountRejected", "baseline": 0, "mutant": 1, "restore": 0, "assertion_red": true}
+K-B3-RECHECK baseline rc=0
+K-B3-RECHECK mutant rc=1
+K-B3-RECHECK restore rc=0
+{"id": "K-B3-RECHECK", "test": "TestNPIdentityRevokedMidResolution", "baseline": 0, "mutant": 1, "restore": 0, "assertion_red": true}
+K-B3-FILEMODE baseline rc=0
+K-B3-FILEMODE mutant rc=1
+K-B3-FILEMODE restore rc=0
+{"id": "K-B3-FILEMODE", "test": "TestFileOwnerGrantsLooseModeRejected", "baseline": 0, "mutant": 1, "restore": 0, "assertion_red": true}
+K-B3-STRICT0600 baseline rc=0
+K-B3-STRICT0600 mutant rc=1
+K-B3-STRICT0600 restore rc=0
+{"id": "K-B3-STRICT0600", "test": "TestFileOwnerGrantsStrictMode", "baseline": 0, "mutant": 1, "restore": 0, "assertion_red": true}
+K-B3-ZEROFAIL baseline rc=0
+K-B3-ZEROFAIL mutant rc=1
+K-B3-ZEROFAIL restore rc=0
+{"id": "K-B3-ZEROFAIL", "test": "TestNPUnknownPrincipalZeroGrants", "baseline": 0, "mutant": 1, "restore": 0, "assertion_red": true}
+K-B3-SELECTOR baseline rc=0
+K-B3-SELECTOR mutant rc=1
+K-B3-SELECTOR restore rc=0
+{"id": "K-B3-SELECTOR", "test": "TestNPMatrixRolesAndFilterFirst", "baseline": 0, "mutant": 1, "restore": 0, "assertion_red": true}
+K-B3-UNIFORM baseline rc=0
+K-B3-UNIFORM mutant rc=1
+K-B3-UNIFORM restore rc=0
+{"id": "K-B3-UNIFORM", "test": "TestNPUniformDenyNoSideChannel", "baseline": 0, "mutant": 1, "restore": 0, "assertion_red": true}
+K-B3-BINDING baseline rc=0
+K-B3-BINDING mutant rc=1
+K-B3-BINDING restore rc=0
+{"id": "K-B3-BINDING", "test": "TestNPCrossPrincipalCursorRejected", "baseline": 0, "mutant": 1, "restore": 0, "assertion_red": true}
+K-B3-FRESH baseline rc=0
+K-B3-FRESH mutant rc=1
+K-B3-FRESH restore rc=0
+{"id": "K-B3-FRESH", "test": "TestNPRevocationInvalidatesCursorAndFetch", "baseline": 0, "mutant": 1, "restore": 0, "assertion_red": true}
+ALL_B3R2_KNIVES_OK

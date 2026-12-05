@@ -1,0 +1,11 @@
+{
+  "base": "bce1e1ee2eba1dfd9a003d5886ebab37a78f1956",
+  "source": "f0f8655d7a23fec07e2c0b3e462c9e01f2534e25",
+  "source_tree": "050c34748d869ca039776df67d4c345d392af672",
+  "diff": "A\tdocs/design/KB-POC-KICKOFF-20261126.md\nA\tinternal/kbpoc/doc.go\nA\tinternal/kbpoc/interfaces.go\nA\tinternal/kbpoc/policy.go\nA\tinternal/kbpoc/policy_test.go\nA\topenspec/changes/kb-poc-k1/context.md\nA\topenspec/changes/kb-poc-k1/design.md\nA\topenspec/changes/kb-poc-k1/proposal.md\nA\topenspec/changes/kb-poc-k1/specs/knowledge-base-poc/spec.md\nA\topenspec/changes/kb-poc-k1/tasks.md\nA\topenspec/specs/knowledge-base-poc/context.md\nA\topenspec/specs/knowledge-base-poc/spec.md\nA\ttools/kb-poc/README.md\nA\ttools/kb-poc/test-policy-mutations.py\n",
+  "new_imports": {
+    "internal/kbpoc/policy.go": " (\n\t\"path\"\n\t\"strings\"\n\t\"unicode\"\n\t\"unicode/utf8\"\n",
+    "internal/kbpoc/interfaces.go": " \"context\"\n\n// Snapshot always pins one locally resolved full commit; a moving ref alone is\n// never an index key. Implementations must reject unknown refs and invalid IDs.\ntype Snapshot struct {\n\tRepositoryID  string // Trusted local registry identity; never a caller URL.\n\tRef           string\n\tCommit        string\n\tPolicyVersion string\n}\n\ntype TreeEntry struct {\n\tPath   string\n\tMode   string\n\tBlobID string\n\tSize   int64\n}\n\n// LocalGitReader is a draft. A later implementation may only read an explicitly\n// supplied, isolated local bare clone. No fetch, checkout, hooks or URL methods.\n// ListTree must be bounded and CheckPath must precede ReadBlob. ReadBlob must\n// independently enforce mode, blob identity/size and the positive byte limit.\ntype LocalGitReader interface {\n\tResolveLocal(context.Context, string"
+  },
+  "existing_files_modified": 0
+}

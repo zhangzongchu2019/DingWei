@@ -1,9 +1,10 @@
 package datad
 
-// D4a-2 用例:kb(§6 fsgrep)+P8 token 轮换。
+// kb-phase1 B1:旧 fsgrep 旁路关闭负测(设计 §14)＋KBProvider 可测接口边界＋P8 token 轮换。
 
 import (
-	"encoding/json"
+	"context"
+	"errors"
 	"strings"
 	"testing"
 )
@@ -11,58 +12,76 @@ import (
 func testServerKB(t *testing.T) *Server {
 	t.Helper()
 	ms := NewMemStore()
-	return New(Config{Store: ms, KB: &FSGrepProvider{Dir: t.TempDir()},
+	return New(Config{Store: ms,
 		Tokens: map[string]Identity{
 			"tok-coord": {Session: "zzc-coordinator-2642", Role: "coordinator"},
 			"tok-devo":  {Session: "zzc-devo48-2642", Role: "member"},
 		}})
 }
 
-func TestKBIngestQueryRBAC(t *testing.T) {
+// stubAuthorizedKB 模拟受权 provider(先过滤后检索在 provider 内完成,如 internal/kbpoc):
+// 只用于钉住 KBProvider 接口可测边界,不是产品实现。
+type stubAuthorizedKB struct{ lastTopK int }
+
+func (s *stubAuthorizedKB) Query(_ context.Context, q string, topK int) ([]KBHit, error) {
+	s.lastTopK = topK
+	return []KBHit{{Source: "opaque-ref-1", Chunk: "授权命中 " + q, Score: 1}}, nil
+}
+
+func (s *stubAuthorizedKB) Ingest(context.Context, KBDoc) error {
+	return errors.New("ingest retired")
+}
+
+// 设计 §14:旧写口改造完成前 MUST 关闭——任何角色一律 501,不得只凭 coordinator 绕过。
+func TestKBIngestClosedMUST(t *testing.T) {
+	doc := `{"source":"rules-22.md","content":"规约22:派工归口coordinator,发版归口终校。"}`
 	s := testServerKB(t)
-	doc := `{"source":"rules-22.md","content":"规约22:派工归口coordinator,发版归口终校。整版评审三轮终止。"}`
-	// member ingest=403(策展=管理域)
-	if w := call(t, s, "POST", "/v1/kb/ingest", "tok-devo", doc, nil); w.Code != 403 {
-		t.Fatalf("member ingest want 403 got %d", w.Code)
+	for _, tok := range []string{"tok-devo", "tok-coord"} {
+		if w := call(t, s, "POST", "/v1/kb/ingest", tok, doc, nil); w.Code != 501 {
+			t.Fatalf("%s ingest 旧写口必须关闭(501),got %d: %s", tok, w.Code, w.Body.String())
+		}
 	}
-	if w := call(t, s, "POST", "/v1/kb/ingest", "tok-coord", doc, nil); w.Code != 201 {
-		t.Fatalf("coord ingest got %d: %s", w.Code, w.Body.String())
+	// 未认证仍 401(withAuth 边界保留)。
+	if w := call(t, s, "POST", "/v1/kb/ingest", "", doc, nil); w.Code != 401 {
+		t.Fatalf("无 token ingest want 401 got %d", w.Code)
 	}
-	// 路径穿越拒
-	if w := call(t, s, "POST", "/v1/kb/ingest", "tok-coord",
-		`{"source":"../etc/passwd","content":"x"}`, nil); w.Code != 422 {
-		t.Fatalf("穿越 source want 422 got %d", w.Code)
-	}
-	// query=全员
-	w := call(t, s, "POST", "/v1/kb/query", "tok-devo", `{"q":"派工归口"}`, nil)
-	if w.Code != 200 {
-		t.Fatalf("query got %d", w.Code)
-	}
-	var resp struct{ Hits []KBHit }
-	_ = json.Unmarshal(w.Body.Bytes(), &resp)
-	if len(resp.Hits) != 1 || resp.Hits[0].Source != "rules-22.md" ||
-		!strings.Contains(resp.Hits[0].Chunk, "派工归口") {
-		t.Fatalf("hits=%+v", resp.Hits)
-	}
-	// 无命中=空
-	w = call(t, s, "POST", "/v1/kb/query", "tok-devo", `{"q":"不存在词xyz"}`, nil)
-	_ = json.Unmarshal(w.Body.Bytes(), &resp)
-	if len(resp.Hits) != 0 {
-		t.Fatalf("空查询 hits=%+v", resp.Hits)
+	// 关闭与 provider 配置无关:即使配了受权 provider,旧写口也不得复活。
+	s2 := New(Config{Store: NewMemStore(), KB: &stubAuthorizedKB{},
+		Tokens: map[string]Identity{"tok-coord": {Session: "zzc-coordinator-2642", Role: "coordinator"}}})
+	if w := call(t, s2, "POST", "/v1/kb/ingest", "tok-coord", doc, nil); w.Code != 501 {
+		t.Fatalf("配置 provider 后旧写口仍必须 501,got %d", w.Code)
 	}
 }
 
-func TestKBTopKOrdering(t *testing.T) {
+// 设计 §14:旧无授权 query 不得继续作旁路——未配置受权 provider 时一律 501,
+// 不回退全目录扫描(FSGrepProvider 已从本包移除,无法再被接线)。
+func TestKBLegacyQueryBypassClosed(t *testing.T) {
 	s := testServerKB(t)
-	call(t, s, "POST", "/v1/kb/ingest", "tok-coord",
-		`{"source":"a.md","content":"锚 锚 锚 锚"}`, nil) // 高频短文=高分
-	call(t, s, "POST", "/v1/kb/ingest", "tok-coord",
-		`{"source":"b.md","content":"锚"}`, nil)
-	w := call(t, s, "POST", "/v1/kb/query", "tok-devo", `{"q":"锚","top_k":1}`, nil)
-	var resp struct{ Hits []KBHit }
-	_ = json.Unmarshal(w.Body.Bytes(), &resp)
-	if len(resp.Hits) != 1 || resp.Hits[0].Source != "a.md" {
-		t.Fatalf("topK 排序:%+v", resp.Hits)
+	for _, tok := range []string{"tok-devo", "tok-coord"} {
+		if w := call(t, s, "POST", "/v1/kb/query", tok, `{"q":"派工归口"}`, nil); w.Code != 501 {
+			t.Fatalf("token=%s 未配置受权 provider 时 query 必须 501(旧旁路关闭),got %d: %s", tok, w.Code, w.Body.String())
+		}
+	}
+	if w := call(t, s, "POST", "/v1/kb/query", "", `{"q":"x"}`, nil); w.Code != 401 {
+		t.Fatalf("无 token query want 401 got %d", w.Code)
+	}
+}
+
+// 冻结 §6:KBProvider 接口保留可测边界——受权 provider 经 Config.KB 接线后 query 可服务,
+// topK 原样传递;旧写口保持关闭。
+func TestKBProviderInterfaceBoundary(t *testing.T) {
+	stub := &stubAuthorizedKB{}
+	s := New(Config{Store: NewMemStore(), KB: stub,
+		Tokens: map[string]Identity{"tok-devo": {Session: "zzc-devo48-2642", Role: "member"}}})
+	w := call(t, s, "POST", "/v1/kb/query", "tok-devo", `{"q":"派工归口","top_k":3}`, nil)
+	if w.Code != 200 {
+		t.Fatalf("受权 provider query got %d: %s", w.Code, w.Body.String())
+	}
+	if stub.lastTopK != 3 {
+		t.Fatalf("topK 未原样传递:got %d", stub.lastTopK)
+	}
+	if !strings.Contains(w.Body.String(), "opaque-ref-1") {
+		t.Fatalf("命中应来自受权 provider:%s", w.Body.String())
 	}
 }
 

@@ -1,0 +1,24 @@
+{
+  "command": [
+    "python3",
+    "tools/kb-poc/test-k3-mutations.py",
+    "--out",
+    "/tmp/kb-k3-evidence-20261202/mutations"
+  ],
+  "phase": "source",
+  "label": "mutations",
+  "uid": 1001,
+  "start": "2026-12-02T15:43:39.002377+00:00",
+  "source": "84cb8f192e49354d6e7c244e491b89ba4e741c27",
+  "dirty": false,
+  "input_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "environment": "allowlist; explicit WP/HOME/short TMPDIR; no inherited SH/DINGWEI or production credentials; explicit synthetic test paths; K3 synthetic sandbox gate; no live access; isolated local PG; no direct production access",
+  "short_tmpdir": "/tmp/drd.v0sy1dmk",
+  "untracked_hashes": {},
+  "loadavg_start": [
+    2.396484375,
+    3.36279296875,
+    3.0009765625
+  ],
+  "status_before": ""
+}

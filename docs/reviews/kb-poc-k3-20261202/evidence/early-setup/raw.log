@@ -1,0 +1,17 @@
+=== RUN   TestK3FrozenTwenty
+    server_test.go:37: private /tmp sandbox required
+--- FAIL: TestK3FrozenTwenty (0.00s)
+=== RUN   TestK3IdentitySwitchAndReference
+    server_test.go:82: private /tmp sandbox required
+--- FAIL: TestK3IdentitySwitchAndReference (0.00s)
+=== RUN   TestK3NoStoreAndReadonly
+    server_test.go:97: private /tmp sandbox required
+--- FAIL: TestK3NoStoreAndReadonly (0.00s)
+=== RUN   TestK3EscapeAndAuditFailure
+    server_test.go:117: private /tmp sandbox required
+--- FAIL: TestK3EscapeAndAuditFailure (0.00s)
+=== RUN   TestK3FreshSandboxOnly
+--- PASS: TestK3FreshSandboxOnly (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbpocdemo	0.007s
+FAIL

@@ -1,0 +1,135 @@
+{
+  "source": "0cb82e59921e9ad25fda055d03cdc7f6ce79c842",
+  "start": "2026-12-02T18:21:46.574342+00:00",
+  "uid": 1001,
+  "stages": [
+    {
+      "name": "go",
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-v",
+        "./internal/kbpoc",
+        "./internal/kbpocdemo"
+      ],
+      "start": "2026-12-02T18:21:47.946169+00:00",
+      "rc": 0,
+      "end": "2026-12-02T18:21:52.470095+00:00"
+    },
+    {
+      "name": "k1-demo",
+      "command": [
+        "/tmp/coder-0232-locked-venv/bin/python3",
+        "tools/kb-poc/run-sandbox.py",
+        "--out",
+        "/tmp/kb-k4-evidence-20261202/bundle/k1-demo"
+      ],
+      "start": "2026-12-02T18:21:52.470367+00:00",
+      "rc": 0,
+      "end": "2026-12-02T18:21:53.445910+00:00"
+    },
+    {
+      "name": "policy-cuts",
+      "command": [
+        "/tmp/coder-0232-locked-venv/bin/python3",
+        "tools/kb-poc/test-policy-mutations.py"
+      ],
+      "start": "2026-12-02T18:21:53.446159+00:00",
+      "rc": 0,
+      "end": "2026-12-02T18:22:04.043063+00:00"
+    },
+    {
+      "name": "k1-cuts",
+      "command": [
+        "/tmp/coder-0232-locked-venv/bin/python3",
+        "tools/kb-poc/test-k1-mutations.py",
+        "--out",
+        "/tmp/kb-k4-evidence-20261202/bundle/k1-cuts"
+      ],
+      "start": "2026-12-02T18:22:04.043464+00:00",
+      "rc": 0,
+      "end": "2026-12-02T18:22:22.661626+00:00"
+    },
+    {
+      "name": "k2-cuts",
+      "command": [
+        "/tmp/coder-0232-locked-venv/bin/python3",
+        "tools/kb-poc/test-k2-mutations.py",
+        "--out",
+        "/tmp/kb-k4-evidence-20261202/bundle/k2-cuts"
+      ],
+      "start": "2026-12-02T18:22:22.661880+00:00",
+      "rc": 0,
+      "end": "2026-12-02T18:22:41.888037+00:00"
+    },
+    {
+      "name": "browser",
+      "command": [
+        "/tmp/coder-0232-locked-venv/bin/python3",
+        "tools/kb-poc/run-k3-browser.py",
+        "--out",
+        "/tmp/kb-k4-evidence-20261202/bundle/browser"
+      ],
+      "start": "2026-12-02T18:22:41.888341+00:00",
+      "rc": 0,
+      "end": "2026-12-02T18:22:50.048282+00:00"
+    },
+    {
+      "name": "k3-cuts",
+      "command": [
+        "/tmp/coder-0232-locked-venv/bin/python3",
+        "tools/kb-poc/test-k3-mutations.py",
+        "--out",
+        "/tmp/kb-k4-evidence-20261202/bundle/k3-cuts"
+      ],
+      "start": "2026-12-02T18:22:50.048585+00:00",
+      "rc": 0,
+      "end": "2026-12-02T18:23:06.388552+00:00"
+    },
+    {
+      "name": "pg",
+      "command": [
+        "/tmp/coder-0232-locked-venv/bin/python3",
+        "tools/kb-poc/run-k2-pg.py",
+        "--pgtool",
+        "/tmp/hio-pgtest",
+        "--pg-cache",
+        "/home/dev/.embedded-postgres-go",
+        "--out",
+        "/tmp/kb-k4-evidence-20261202/bundle/pg"
+      ],
+      "start": "2026-12-02T18:23:06.389463+00:00",
+      "rc": 0,
+      "end": "2026-12-02T18:23:23.686553+00:00"
+    },
+    {
+      "name": "openspec",
+      "command": [
+        "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+        "validate",
+        "--all",
+        "--strict"
+      ],
+      "start": "2026-12-02T18:23:23.687627+00:00",
+      "rc": 0,
+      "end": "2026-12-02T18:23:24.065290+00:00"
+    },
+    {
+      "name": "canonical",
+      "command": [
+        "sh",
+        "scripts/run-build-tests.sh"
+      ],
+      "start": "2026-12-02T18:23:24.065582+00:00",
+      "rc": 0,
+      "end": "2026-12-02T18:32:55.705908+00:00"
+    }
+  ],
+  "environment": "allowlist; private HOME/WP/short TMPDIR; no inherited SH/DINGWEI or production credentials",
+  "private": "/tmp/kb4-full-bs_1qdd2",
+  "rc": 0,
+  "end": "2026-12-02T18:32:55.731669+00:00",
+  "private_removed": true,
+  "status_after": ""
+}
