@@ -1,0 +1,43 @@
+{
+  "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+  "baseline": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+  "at": "2026-12-04T15:46:31.736149+00:00",
+  "files": [
+    {
+      "file": "internal/m8/external_send_test.go",
+      "main_sha256": "4006979d591482652601d26c5169525875067af123c4216a001ea2cb72b67094",
+      "candidate_sha256": "4006979d591482652601d26c5169525875067af123c4216a001ea2cb72b67094",
+      "byte_identical": true
+    },
+    {
+      "file": "internal/m8/session_diag_test.go",
+      "main_sha256": "bd0c49c891e54daa339ececd73579be845b7edc04695f96b6e133f2497434419",
+      "candidate_sha256": "bd0c49c891e54daa339ececd73579be845b7edc04695f96b6e133f2497434419",
+      "byte_identical": true
+    },
+    {
+      "file": "tools/sessionhelper/sessionhelper/desktop_stop_hook.py",
+      "main_sha256": "946cd06aa5f2ccf38deb7f114adac65f9a733b9df75ca04a9832debf0ad3d3c0",
+      "candidate_sha256": "946cd06aa5f2ccf38deb7f114adac65f9a733b9df75ca04a9832debf0ad3d3c0",
+      "byte_identical": true
+    },
+    {
+      "file": "tools/sessionhelper/sessionhelper/driver_adapter.py",
+      "main_sha256": "362575dbf98af4bee2f1c5d64d194c78f87239bcebad090fcc5de5340f00fdfa",
+      "candidate_sha256": "362575dbf98af4bee2f1c5d64d194c78f87239bcebad090fcc5de5340f00fdfa",
+      "byte_identical": true
+    },
+    {
+      "file": "tools/sessionhelper/sessionhelper/helper_control.py",
+      "main_sha256": "98166164fe4b42d3039b0aea533c8fc07bf24e55e9694342a958a30bb505ab81",
+      "candidate_sha256": "98166164fe4b42d3039b0aea533c8fc07bf24e55e9694342a958a30bb505ab81",
+      "byte_identical": true
+    },
+    {
+      "file": "tools/sessionhelper/tests/test_helper_control_commands.py",
+      "main_sha256": "da333ec196877c66bbcdd6fc529f4b2dd53d4fa062f19afea688a8e03e7ad156",
+      "candidate_sha256": "da333ec196877c66bbcdd6fc529f4b2dd53d4fa062f19afea688a8e03e7ad156",
+      "byte_identical": true
+    }
+  ]
+}

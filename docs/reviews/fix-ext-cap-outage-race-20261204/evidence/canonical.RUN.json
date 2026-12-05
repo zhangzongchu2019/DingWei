@@ -1,0 +1,14 @@
+{
+  "SOURCE": "8c6133067d7070e64cae02eaf555a2fcba1d664b",
+  "cwd": "/data/ai-dev-data/wt-coder56-fix-ext-cap-outage-race-20261204",
+  "cmd": [
+    "bash",
+    "scripts/run-build-tests.sh"
+  ],
+  "rc": 0,
+  "start": "2026-12-04T19:40:45.016980+00:00",
+  "end": "2026-12-04T19:52:07.234379+00:00",
+  "uid": 1001,
+  "status_before": "",
+  "status_after": ""
+}

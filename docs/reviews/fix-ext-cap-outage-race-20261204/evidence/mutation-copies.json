@@ -1,0 +1,26 @@
+[
+  {
+    "name": "restore-old-fixture",
+    "path": "/data/ai-dev-data/c56-ext-race-scratch/restore-old-fixture",
+    "SOURCE": "8c6133067d7070e64cae02eaf555a2fcba1d664b",
+    "file": "internal/m8/external_send_test.go",
+    "before_sha256": "96ac6a2cc73e50d97e2c89c745ce27628183eb641543fc85cc9ae59b9a0d41f6",
+    "after_sha256": "4006979d591482652601d26c5169525875067af123c4216a001ea2cb72b67094"
+  },
+  {
+    "name": "setup-after-ws",
+    "path": "/data/ai-dev-data/c56-ext-race-scratch/setup-after-ws",
+    "SOURCE": "8c6133067d7070e64cae02eaf555a2fcba1d664b",
+    "file": "internal/m8/external_send_test.go",
+    "before_sha256": "96ac6a2cc73e50d97e2c89c745ce27628183eb641543fc85cc9ae59b9a0d41f6",
+    "after_sha256": "bd076c3133d0e1e73bbb98e90b4e23cc7a9d88bebbcb842aea2ec234c68519aa"
+  },
+  {
+    "name": "fault-disabled",
+    "path": "/data/ai-dev-data/c56-ext-race-scratch/fault-disabled",
+    "SOURCE": "8c6133067d7070e64cae02eaf555a2fcba1d664b",
+    "file": "internal/m8/external_send_test.go",
+    "before_sha256": "96ac6a2cc73e50d97e2c89c745ce27628183eb641543fc85cc9ae59b9a0d41f6",
+    "after_sha256": "b4198dd31b3df9f9de6d5587727a86b2067924b6f77f4f3fd105bf63bba01baf"
+  }
+]

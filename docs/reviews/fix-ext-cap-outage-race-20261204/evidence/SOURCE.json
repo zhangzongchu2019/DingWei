@@ -1,0 +1,7 @@
+{
+  "SOURCE": "8c6133067d7070e64cae02eaf555a2fcba1d664b",
+  "tree": "0c363f17012e93fdd373be687f22651f18c48e1e",
+  "parent": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+  "branch": "coder56solzzc/fix-ext-cap-outage-race-20261204",
+  "scope": "one test fixture file only"
+}

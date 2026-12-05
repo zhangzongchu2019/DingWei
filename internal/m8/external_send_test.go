@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -16,7 +17,7 @@ import (
 	"github.com/zhangzongchu2019/dingwei/internal/store"
 )
 
-func externalHubFixture(t *testing.T) (*agentEnv, *subAgentWire, *store.SQLite) {
+func externalHubFixture(t *testing.T, beforeWS ...func(*agentEnv)) (*agentEnv, *subAgentWire, *store.SQLite) {
 	t.Helper()
 	e := newAgentEnv(t)
 	bindFeishuForAgentEnv(t, e, "ou_alice")
@@ -28,6 +29,9 @@ func externalHubFixture(t *testing.T) (*agentEnv, *subAgentWire, *store.SQLite) 
 	cfg.Enabled = true
 	if err := e.hub.ConfigureExternalSend(e.ctx, cfg, []byte(strings.Repeat("b", 32))); err != nil {
 		t.Fatal(err)
+	}
+	for _, setup := range beforeWS {
+		setup(e)
 	}
 	w := subWire(t, e)
 	w.send(model.Envelope{Meta: map[string]any{"type": "session_capabilities", externalSendCapability: true, "external_send_cap_nonce": strings.Repeat("1", 32)}})
@@ -198,16 +202,31 @@ func TestExternalHubSupportedConnectionCannotDowngradeToLegacySend(t *testing.T)
 
 // A temporary directory outage may reject bodies, but cannot turn an already
 // supported protocol into the legacy unguarded sender.
-type externalDirectoryUnavailable struct{ identity.Store }
+type externalDirectoryUnavailable struct {
+	identity.Store
+	unavailable atomic.Bool
+}
 
-func (externalDirectoryUnavailable) GetAgent(context.Context, string) (*identity.Agent, error) {
-	return nil, errors.New("synthetic directory unavailable")
+func (s *externalDirectoryUnavailable) GetAgent(ctx context.Context, id string) (*identity.Agent, error) {
+	if s.unavailable.Load() {
+		return nil, errors.New("synthetic directory unavailable")
+	}
+	return s.Store.GetAgent(ctx, id)
 }
 func TestExternalCapabilitySurvivesDirectoryOutageWithoutLegacyFallback(t *testing.T) {
-	e, w, db := externalHubFixture(t)
-	original := e.hub.Identity.Store
-	e.hub.Identity.Store = externalDirectoryUnavailable{original}
-	defer func() { e.hub.Identity.Store = original }()
+	var directory *externalDirectoryUnavailable
+	e, w, db := externalHubFixture(t, func(e *agentEnv) {
+		e.hub.mu.Lock()
+		connected := e.hub.sessionClients[AgentKeyID("zzc")]["opus50ts"] != nil
+		e.hub.mu.Unlock()
+		if connected {
+			t.Fatal("EXT_CAP_OUTAGE_PROXY_MUST_PRECEDE_WS")
+		}
+		// Install once before WS readers start; never swap Store during teardown.
+		directory = &externalDirectoryUnavailable{Store: e.hub.Identity.Store}
+		e.hub.Identity.Store = directory
+	})
+	directory.unavailable.Store(true)
 	w.send(model.Envelope{Meta: map[string]any{"type": "session_capabilities", externalSendCapability: true, "external_send_cap_nonce": strings.Repeat("6", 32)}})
 	cap := w.typ("outbound_capabilities")
 	if !metaBool(cap.Meta, externalSendCapability) {

@@ -1,0 +1,40 @@
+[
+  {
+    "SOURCE": "6a28dbda97cf34c3a2333f0e03be37775c4452d9",
+    "label": "candidate",
+    "cmd": [
+      "go",
+      "test",
+      "-race",
+      "-json",
+      "-count=3",
+      "-timeout=10m",
+      "./internal/m8",
+      "-run",
+      "^TestExternalCapabilitySurvivesDirectoryOutageWithoutLegacyFallback$"
+    ],
+    "rc": 1,
+    "has_data_race": true,
+    "start": "2026-12-04T15:43:03.663778+00:00",
+    "end": "2026-12-04T15:43:24.202637+00:00"
+  },
+  {
+    "SOURCE": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+    "label": "main",
+    "cmd": [
+      "go",
+      "test",
+      "-race",
+      "-json",
+      "-count=3",
+      "-timeout=10m",
+      "./internal/m8",
+      "-run",
+      "^TestExternalCapabilitySurvivesDirectoryOutageWithoutLegacyFallback$"
+    ],
+    "rc": 1,
+    "has_data_race": true,
+    "start": "2026-12-04T15:43:24.202855+00:00",
+    "end": "2026-12-04T15:44:35.864551+00:00"
+  }
+]

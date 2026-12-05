@@ -1,0 +1,166 @@
+{
+  "baseline-race-three": {
+    "SOURCE": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+    "cwd": "/data/ai-dev-data/wt-coder56-fix-ext-cap-outage-race-20261204",
+    "cmd": [
+      "go",
+      "test",
+      "-race",
+      "-json",
+      "-count=3",
+      "-timeout=10m",
+      "./internal/m8",
+      "-run",
+      "^TestExternalCapabilitySurvivesDirectoryOutageWithoutLegacyFallback$"
+    ],
+    "rc": 1,
+    "start": "2026-12-04T19:30:04.554122+00:00",
+    "end": "2026-12-04T19:31:51.659666+00:00",
+    "uid": 1001,
+    "status_before": "",
+    "status_after": "",
+    "target_events": {
+      "run": 3,
+      "fail": 1,
+      "pass": 2
+    },
+    "DATA_RACE": true,
+    "build_failure": false
+  },
+  "fixed-race-three": {
+    "SOURCE": "8c6133067d7070e64cae02eaf555a2fcba1d664b",
+    "cwd": "/data/ai-dev-data/wt-coder56-fix-ext-cap-outage-race-20261204",
+    "cmd": [
+      "go",
+      "test",
+      "-race",
+      "-json",
+      "-count=3",
+      "-timeout=10m",
+      "./internal/m8",
+      "-run",
+      "^TestExternalCapabilitySurvivesDirectoryOutageWithoutLegacyFallback$"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T19:33:09.057772+00:00",
+    "end": "2026-12-04T19:33:58.756858+00:00",
+    "uid": 1001,
+    "status_before": "",
+    "status_after": "",
+    "target_events": {
+      "run": 3,
+      "pass": 3
+    },
+    "DATA_RACE": false,
+    "build_failure": false
+  },
+  "knife-restore-old-fixture": {
+    "SOURCE": "exported-test-mutation",
+    "cwd": "/data/ai-dev-data/c56-ext-race-scratch/restore-old-fixture",
+    "cmd": [
+      "go",
+      "test",
+      "-race",
+      "-json",
+      "-count=3",
+      "-timeout=10m",
+      "./internal/m8",
+      "-run",
+      "^TestExternalCapabilitySurvivesDirectoryOutageWithoutLegacyFallback$"
+    ],
+    "rc": 1,
+    "start": "2026-12-04T19:34:55.887617+00:00",
+    "end": "2026-12-04T19:36:03.319283+00:00",
+    "uid": 1001,
+    "status_before": "non-Git mutation copy",
+    "status_after": "non-Git mutation copy",
+    "target_events": {
+      "run": 3,
+      "fail": 1,
+      "pass": 2
+    },
+    "DATA_RACE": true,
+    "build_failure": false
+  },
+  "knife-setup-after-ws": {
+    "SOURCE": "exported-test-mutation",
+    "cwd": "/data/ai-dev-data/c56-ext-race-scratch/setup-after-ws",
+    "cmd": [
+      "go",
+      "test",
+      "-race",
+      "-json",
+      "-count=3",
+      "-timeout=10m",
+      "./internal/m8",
+      "-run",
+      "^TestExternalCapabilitySurvivesDirectoryOutageWithoutLegacyFallback$"
+    ],
+    "rc": 1,
+    "start": "2026-12-04T19:36:03.366376+00:00",
+    "end": "2026-12-04T19:37:10.153085+00:00",
+    "uid": 1001,
+    "status_before": "non-Git mutation copy",
+    "status_after": "non-Git mutation copy",
+    "target_events": {
+      "run": 3,
+      "fail": 3
+    },
+    "DATA_RACE": false,
+    "build_failure": false
+  },
+  "knife-fault-disabled": {
+    "SOURCE": "exported-test-mutation",
+    "cwd": "/data/ai-dev-data/c56-ext-race-scratch/fault-disabled",
+    "cmd": [
+      "go",
+      "test",
+      "-race",
+      "-json",
+      "-count=3",
+      "-timeout=10m",
+      "./internal/m8",
+      "-run",
+      "^TestExternalCapabilitySurvivesDirectoryOutageWithoutLegacyFallback$"
+    ],
+    "rc": 1,
+    "start": "2026-12-04T19:37:10.201662+00:00",
+    "end": "2026-12-04T19:38:23.089387+00:00",
+    "uid": 1001,
+    "status_before": "non-Git mutation copy",
+    "status_after": "non-Git mutation copy",
+    "target_events": {
+      "run": 3,
+      "fail": 3
+    },
+    "DATA_RACE": false,
+    "build_failure": false
+  },
+  "restored-external-family-race-three": {
+    "SOURCE": "8c6133067d7070e64cae02eaf555a2fcba1d664b",
+    "cwd": "/data/ai-dev-data/wt-coder56-fix-ext-cap-outage-race-20261204",
+    "cmd": [
+      "go",
+      "test",
+      "-race",
+      "-json",
+      "-count=3",
+      "-timeout=20m",
+      "./internal/m8",
+      "-run",
+      "^TestExternal(Hub|Capability|PG)"
+    ],
+    "rc": 0,
+    "start": "2026-12-04T19:38:23.216470+00:00",
+    "end": "2026-12-04T19:40:44.819736+00:00",
+    "uid": 1001,
+    "status_before": "",
+    "status_after": "",
+    "target_events": {
+      "run": 3,
+      "pass": 3
+    },
+    "DATA_RACE": false,
+    "build_failure": false
+  }
+}

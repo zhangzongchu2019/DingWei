@@ -56,3 +56,9 @@ coder56solzzc；合并提交 5fd5f9b69f914e56af52dd35ce07390080c1b0dc。完成�
 ## r71 结项清账交接（2026-12-04）
 
 k31t2075.zzc；发布候选 29657998e3a69abebd4da691dea9455948b5aa39，上一结项 1e94a7837bb75c6a86e7e8acbd201268aea80474。完成：与上一结项逐任务比较，原 tasks 及证据坐标零漂移，既有完成与失败读数不改写。阻塞/保留：仍未完成 T-06，原交接所列真实验收、独立复核、外部事实或授权缺口不因 r71 整体上线自动闭合。下一步：由原任务 owner 与组长按原交接补证后再勾；本次不归档，不执行方案甲第4～7步。
+
+- [x] T-07 S-FIX-EXT-CAP-OUTAGE-RACE仅修测试夹具；SOURCE 8c6133067d7070e64cae02eaf555a2fcba1d664b：修前/整件撤修native1-DATA RACE，修后/恢复组三轮0，顺序/关闭故障刀具名业务红，canonical/完整m8/strict0。见docs/reviews/fix-ext-cap-outage-race-20261204/REPORT.md；独立复核另派，不据本项勾T-06真实外部验收。
+
+2026-12-04 coder56solzzc，SOURCE 8c6133067d7070e64cae02eaf555a2fcba1d664b；完成：仅夹具配置/原子故障开关及全门原文；阻塞：L03余项race裁定待组长确认，不影响本夹具独立交审。下一步：push核远端后仅清本件scratch，等待独立复核，不并main/不部署/不开L04。
+
+2026-12-04 coder56solzzc：夹具race证据检查点c0b35d986b052e10110e77211130eb466c033d2f推送核远端后，本件S/T已清理；原文与前后df见fix-ext-cap-outage-race报告，不重跑未变门、不覆盖旧原红，待独立复核。

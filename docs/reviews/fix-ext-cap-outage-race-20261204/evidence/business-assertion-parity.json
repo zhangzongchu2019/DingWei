@@ -1,0 +1,7 @@
+{
+  "base": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+  "file": "internal/m8/external_send_test.go",
+  "original_function_from_first_ws_send_to_end_unchanged": true,
+  "tail_sha256": "27178dcb49ae61782178087be822a8945714d9cd12230d21c6eb7eca96c604bf",
+  "bytes": 802
+}

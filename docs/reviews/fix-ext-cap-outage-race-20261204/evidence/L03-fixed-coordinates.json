@@ -1,0 +1,62 @@
+[
+  {
+    "commit": "8afe20e29bc84d5b4909410e9b1005900a770a9a",
+    "branch": "coder56solzzc/lite-helper-impl-20261204",
+    "path": "docs/reviews/lite-helper-l03-20261204/evidence/race-existing-fixture-comparison.json",
+    "blob": "75d58ba7d985f39e8ef503632d64856527b7248d",
+    "stored_sha256": "46812c31a170767b0cc62bdda47f5bdac869ec7577dca2f4a0ed3462052bc861",
+    "raw_sha256": "46812c31a170767b0cc62bdda47f5bdac869ec7577dca2f4a0ed3462052bc861",
+    "raw_bytes": 914,
+    "stored_file": "L03-race-existing-fixture-comparison.json"
+  },
+  {
+    "commit": "8afe20e29bc84d5b4909410e9b1005900a770a9a",
+    "branch": "coder56solzzc/lite-helper-impl-20261204",
+    "path": "docs/reviews/lite-helper-l03-20261204/evidence/race-existing-fixture-candidate.RUN.json",
+    "blob": "3cc2e85223a6ad1463b0db1e50cbf4ca0ab552b9",
+    "stored_sha256": "cee8170facf4465bb64212cb0301764f2315865c6c92ebc573baba2717936baa",
+    "raw_sha256": "cee8170facf4465bb64212cb0301764f2315865c6c92ebc573baba2717936baa",
+    "raw_bytes": 419,
+    "stored_file": "L03-race-existing-fixture-candidate.RUN.json"
+  },
+  {
+    "commit": "8afe20e29bc84d5b4909410e9b1005900a770a9a",
+    "branch": "coder56solzzc/lite-helper-impl-20261204",
+    "path": "docs/reviews/lite-helper-l03-20261204/evidence/race-existing-fixture-main.RUN.json",
+    "blob": "fa2c1a392d2af3232b3589bdac3c73b61456d1c6",
+    "stored_sha256": "c90c5fe9a63ef02fe0650ce71944592469548f9575dd857f2f4465a835436d9f",
+    "raw_sha256": "c90c5fe9a63ef02fe0650ce71944592469548f9575dd857f2f4465a835436d9f",
+    "raw_bytes": 414,
+    "stored_file": "L03-race-existing-fixture-main.RUN.json"
+  },
+  {
+    "commit": "8afe20e29bc84d5b4909410e9b1005900a770a9a",
+    "branch": "coder56solzzc/lite-helper-impl-20261204",
+    "path": "docs/reviews/lite-helper-l03-20261204/evidence/race-existing-fixture-candidate.log.gz",
+    "blob": "64fd9d73baca5ad4ec685be3df96fad779c0a974",
+    "stored_sha256": "60ca66f9c2b6d93d50b7f73d7aba4fa6a70b5d81219537d71667e41abbdec1db",
+    "raw_sha256": "4852218f36467a5ab2a6da1de6f7c1654a230f7a805ceb63dfa2a958376d23c9",
+    "raw_bytes": 25987,
+    "stored_file": "L03-race-existing-fixture-candidate.log.gz"
+  },
+  {
+    "commit": "8afe20e29bc84d5b4909410e9b1005900a770a9a",
+    "branch": "coder56solzzc/lite-helper-impl-20261204",
+    "path": "docs/reviews/lite-helper-l03-20261204/evidence/race-existing-fixture-main.log.gz",
+    "blob": "885f64266289a15832a60d21c1f6ec4bd5cfbdfb",
+    "stored_sha256": "e10e5fd104a8a36c80e832736160d2d1218448bfd59cd1254f9c78b50f0933dc",
+    "raw_sha256": "efb1cf760ffe1dae1592de9bf5479531c53cdc2d24e0712e0386117c786c1dd2",
+    "raw_bytes": 25953,
+    "stored_file": "L03-race-existing-fixture-main.log.gz"
+  },
+  {
+    "commit": "8afe20e29bc84d5b4909410e9b1005900a770a9a",
+    "branch": "coder56solzzc/lite-helper-impl-20261204",
+    "path": "docs/reviews/lite-helper-l03-20261204/evidence/baseline-fixture-and-control-code-identity.json",
+    "blob": "51ebbc75beee098ada9078521dcfdb4935fdc47a",
+    "stored_sha256": "ba741aed2fb776f5ddb08735ccb49a5e4b4302adeff84ebe06e971ededa5c70c",
+    "raw_sha256": "ba741aed2fb776f5ddb08735ccb49a5e4b4302adeff84ebe06e971ededa5c70c",
+    "raw_bytes": 1914,
+    "stored_file": "L03-baseline-fixture-and-control-code-identity.json"
+  }
+]
