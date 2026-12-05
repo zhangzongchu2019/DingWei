@@ -1,0 +1,34 @@
+{
+  "race-store.json": {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/store",
+    "package_action": "pass",
+    "top_level": {
+      "pass": 7,
+      "fail": 0,
+      "skip": 0
+    },
+    "all_tests_and_subtests": {
+      "pass": 31,
+      "fail": 0,
+      "skip": 0
+    },
+    "failed": [],
+    "skipped": []
+  },
+  "race-m8.json": {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "package_action": "pass",
+    "top_level": {
+      "pass": 13,
+      "fail": 0,
+      "skip": 0
+    },
+    "all_tests_and_subtests": {
+      "pass": 24,
+      "fail": 0,
+      "skip": 0
+    },
+    "failed": [],
+    "skipped": []
+  }
+}

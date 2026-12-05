@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/is3/work/k31-delivery-backlog-p2d-20261204/scripts/run-helper-build-tests.py", line 119, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/is3/work/k31-delivery-backlog-p2d-20261204/scripts/run-helper-build-tests.py", line 111, in main
+    report, log = future.result()
+                  ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 451, in result
+    self._condition.wait(timeout)
+  File "/usr/lib/python3.12/threading.py", line 355, in wait
+    waiter.acquire()
+KeyboardInterrupt

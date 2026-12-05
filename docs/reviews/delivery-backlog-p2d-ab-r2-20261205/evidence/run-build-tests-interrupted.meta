@@ -1,0 +1,7 @@
+Sat Dec  5 06:14:32 UTC 2026
+ 22:14:32 up 81 days, 23:51,  0 user,  load average: 10.31, 11.68, 12.73
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         3.7T  2.9T  696G  81% /
+overlay         3.7T  2.9T  696G  81% /
+4147a9653eae8ea6e91dde034f8dacd9ceac12f3
+reason=retry full gate after all concurrent Go gates finished; initial failure preserved as run-build-tests.*

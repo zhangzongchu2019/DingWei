@@ -1,0 +1,38 @@
+{
+  "candidate-targeted.json": {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "package_action": "pass",
+    "top_level": {
+      "pass": 13,
+      "fail": 0,
+      "skip": 0
+    },
+    "all_tests_and_subtests": {
+      "pass": 24,
+      "fail": 0,
+      "skip": 0
+    },
+    "failed": [],
+    "skipped": []
+  },
+  "prefix-offline.json": {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "package_action": "fail",
+    "top_level": {
+      "pass": 0,
+      "fail": 1,
+      "skip": 0
+    },
+    "all_tests_and_subtests": {
+      "pass": 0,
+      "fail": 3,
+      "skip": 0
+    },
+    "failed": [
+      "TestReviewP2dOfflineWithdrawalIntentMustPersist",
+      "TestReviewP2dOfflineWithdrawalIntentMustPersist/delivered",
+      "TestReviewP2dOfflineWithdrawalIntentMustPersist/sent"
+    ],
+    "skipped": []
+  }
+}

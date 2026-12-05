@@ -1,0 +1,24 @@
+{
+  "branch": "k31t2075/delivery-backlog-p2d-20261204",
+  "source": "b260fe257470d513870ab83734af9652bc3b7f4c",
+  "previous_evidence_tip": "2adbbf5db422b5d4222264891fb94b3d5f935397",
+  "previous_identity_source": "06c121f108c7acb035701604bac4633f37243ca0",
+  "review_report_branch": "review/coder56solzzc/delivery-backlog-p2d-a-20261204",
+  "review_report_tip": "5ea2b8c4",
+  "findings": [
+    "F-P2D-A-01",
+    "F-P2D-B-01",
+    "F-P2D-B-02"
+  ],
+  "request_id": "k31t2075-p2d-ab-f01-f02-20261205-01",
+  "main": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+  "product_commits": [
+    "7c6e5100868cac33cc4b849a540535b1966c6f77",
+    "06c121f108c7acb035701604bac4633f37243ca0",
+    "4147a9653eae8ea6e91dde034f8dacd9ceac12f3",
+    "b260fe257470d513870ab83734af9652bc3b7f4c"
+  ],
+  "new_migrations": false,
+  "merged_main": false,
+  "deployed": false
+}
