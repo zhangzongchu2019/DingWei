@@ -30,6 +30,10 @@ Hub MUST 在既有发送方归属和当前授权检查后加性返回 delivery_s
 - **WHEN** 调用 --status、--backlog 或查询外部 dw-ext_ ID
 - **THEN** --status 仅按 caller request_id 读本地受理，--backlog 仅按内部 delivery_id 查 Hub；本批不把 dw-ext_ 送入内部 session_delivery 查询
 
+#### Scenario: 不可变原身份先于权威状态
+- **WHEN** 持久 SourceAgentID／TargetAgentID 与当前同名地址的不可变身份不一致或仅部分缺失
+- **THEN** 响应与不存在同口径，不读取或暴露 delivery_state、queue_position、terminal_reason、withdrawn；历史双缺失行仅保留旧观测字段，撤回修改仍拒绝
+
 ### Requirement: DBL-005 持久撤回与旧版本拒撤
 发送方 MUST 能按内部 delivery_id 幂等撤回尚未注入的投递。Hub 尚未发出的行须以事务 CAS 阻止 Claim；已交 helper 的行须持久 withdrawing，经版本化能力、nonce、目标和当前连接绑定，由 helper 同锁确认未 dispatch／未注入并持久取消后，Hub 才落 withdrawn。已注入、处理或结果不明不得伪称撤回；旧 helper 不可保证时须 upgrade_required。离线、重启和 ACK 丢失不得使 withdrawing 重入发送 worker。
 
@@ -40,6 +44,10 @@ Hub MUST 在既有发送方归属和当前授权检查后加性返回 delivery_s
 #### Scenario: 断线恢复与旧版本
 - **WHEN** helper 取消后 ACK 丢失、Hub/helper 重启、旧连接迟到 ACK，或目标为旧 helper
 - **THEN** 同 nonce 与 delivery_id 幂等续办，旧连接无效，withdrawing 不重发正文；旧版本初次请求不改成撤回成功并提示升级
+
+#### Scenario: 撤回修改核不可变原身份
+- **WHEN** 同地址重建发送方或目标试图撤回原身份投递，或历史行缺少不可变身份
+- **THEN** Hub 在 CAS 前统一拒绝且原状态不变，不把地址级状态查询通过当作修改授权
 
 #### Scenario: 旧 View cancel 不迁移
 - **WHEN** 调用既有 View cancel 或新 send.py --withdraw

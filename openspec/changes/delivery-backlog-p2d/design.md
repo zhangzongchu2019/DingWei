@@ -22,6 +22,8 @@
 
 queued／capability_pending 由 Hub 本地 CAS 直接落 withdrawn；sent／delivered 必须先取得当前目标连接的 `delivery_withdraw_v1` 能力。目标离线时初次 sent／delivered 请求返回 unknown，不虚构已知版本；已经持久化的 withdrawing 在离线期间保留，目标以新能力重连后先推进连接代际 fence，再按原 nonce 续办。helper 明确拒绝时 Hub 落 admission_unknown 而不重新排队；普通生命周期 ACK 不得覆盖 withdrawing／withdrawn。
 
+状态与撤回都在读取权威字段或 CAS 前核持久 SourceAgentID／TargetAgentID 与当前不可变身份。任一ID不符或部分缺失时与不存在同口径拒绝；历史双缺失行只允许旧 phase／inbox_lag 观测，不返回四个新字段，也不得撤回。
+
 CLI 复用既有认证 IPC／WS 连接，`send.py --withdraw` 不写 caller 发送 journal、不产生新 request_id 或正文。撤回与 already_withdrawn 为 rc0，withdrawing／unknown 为 rc2，其余明确拒绝为 rc1。
 
 ## lite L04／P2f（P2d-c，仅草案）

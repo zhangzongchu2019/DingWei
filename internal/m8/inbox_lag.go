@@ -232,6 +232,11 @@ func (h *Hub) currentInboxLag(ctx context.Context, fullName, agentID string) map
 	return result
 }
 
+func deliveryOriginalIdentitiesMatch(delivery *model.SessionDelivery, sourceID, targetID string) bool {
+	return delivery != nil && sourceID != "" && targetID != "" &&
+		delivery.SourceAgentID == sourceID && delivery.TargetAgentID == targetID
+}
+
 // Durable provenance proves ownership; current membership is rechecked on every
 // query (and on the immediate receipt path), including leader-only exclusions.
 func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id string, withBacklog ...bool) map[string]any {
@@ -263,6 +268,13 @@ func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id 
 	if !ok {
 		return denied
 	}
+	// New authoritative fields require immutable original identities. Rows with
+	// any partial/mismatched provenance are indistinguishable from an unknown ID.
+	// Pre-provenance legacy rows keep only their historical observational fields.
+	legacyWithoutProvenance := delivery.SourceAgentID == "" && delivery.TargetAgentID == ""
+	if !legacyWithoutProvenance && !deliveryOriginalIdentitiesMatch(delivery, source.ID, target.ID) {
+		return denied
+	}
 	user, err := h.Identity.Store.GetUser(ctx, target.OwnerLC)
 	if err != nil || user.State != identity.UserActive {
 		return denied
@@ -287,9 +299,21 @@ func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id 
 	}
 	// S-C5-ARCHIVE（C5A-003）：归档件逐件状态返回 archived 阶段，优先于
 	// helper 自报 map（map 可能仍列旧 unknown；归档是 Hub 权威终态）。
-	deliveryState := publicDeliveryState(delivery.State)
-	if h.sessionDeliveryArchiveInfo(ctx, id) != nil {
+	archived := h.sessionDeliveryArchiveInfo(ctx, id) != nil
+	if archived {
 		phase = "archived"
+	}
+	// Legacy processed is intentionally not used as model admission evidence.
+	// Sender receipts expose aggregate health, not the target's private epochs.
+	delete(aggregate, "connection_generation")
+	delete(aggregate, "sample_instance")
+	result := map[string]any{"ok": true, "status": "ok", "delivery_id": id, "source_message_id": delivery.SourceMessageID, "phase": phase, "inbox_lag": aggregate}
+	if legacyWithoutProvenance {
+		return result
+	}
+	// No queue rank or durable state is read before immutable identity binding.
+	deliveryState := publicDeliveryState(delivery.State)
+	if archived {
 		deliveryState = "archived"
 	}
 	var queuePosition any
@@ -301,11 +325,6 @@ func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id 
 		"terminal_reason": publicDeliveryTerminalReason(deliveryState, delivery.LastError),
 		"withdrawn":       deliveryState == "withdrawn",
 	}
-	// Legacy processed is intentionally not used as model admission evidence.
-	// Sender receipts expose aggregate health, not the target's private epochs.
-	delete(aggregate, "connection_generation")
-	delete(aggregate, "sample_instance")
-	result := map[string]any{"ok": true, "status": "ok", "delivery_id": id, "source_message_id": delivery.SourceMessageID, "phase": phase, "inbox_lag": aggregate}
 	for key, value := range publicState {
 		result[key] = value
 	}
@@ -315,7 +334,7 @@ func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id 
 	// Authorization above is the original status query's check. The optional
 	// aggregate itself reads only a ready scalar cache; queue_position above is
 	// the separate, bounded P2d status read.
-	if !strings.Contains(delivery.SourceType, "/subagent/") && delivery.SourceAgentID == source.ID && delivery.TargetAgentID == target.ID {
+	if !strings.Contains(delivery.SourceType, "/subagent/") && deliveryOriginalIdentitiesMatch(delivery, source.ID, target.ID) {
 		if b, ok := h.readyReceiverBacklog(delivery.KeyID, delivery.SessionName, target.ID); ok {
 			result["receiver_backlog"] = b
 			result["receiver_backlog_level"] = backlogLevel(b)

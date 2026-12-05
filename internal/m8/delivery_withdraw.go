@@ -94,14 +94,14 @@ func (h *Hub) handleDeliveryWithdrawControl(ctx context.Context, c *sessionClien
 		return true
 	}
 	target, ok := h.newPlatformAgentAt(bounded, delivery.KeyID, delivery.SessionName)
-	if !ok {
+	source, sourceOK := h.newPlatformAgentAt(bounded, c.keyID, c.sessionName)
+	if !ok || !sourceOK || !deliveryOriginalIdentitiesMatch(delivery, source.ID, target.ID) {
+		// Observation compatibility for pre-provenance rows is not mutation
+		// authorization. Withdrawal always requires both immutable identities.
 		h.writeDeliveryWithdrawResult(bounded, c, id, nonce, "denied")
 		return true
 	}
 	targetID := delivery.TargetAgentID
-	if targetID == "" {
-		targetID = target.ID
-	}
 	h.mu.Lock()
 	targetClient := h.sessionClients[delivery.KeyID][delivery.SessionName]
 	h.mu.Unlock()
@@ -177,6 +177,10 @@ func (h *Hub) writeDeliveryWithdrawToHelper(ctx context.Context, c *sessionClien
 	if c == nil || delivery == nil || !sessionSupportsDeliveryWithdraw(c) {
 		return errDeliveryWithdrawUnavailable
 	}
+	target, ok := h.newPlatformAgentAt(ctx, c.keyID, c.sessionName)
+	if !ok || delivery.TargetAgentID == "" || delivery.TargetAgentID != target.ID || intent.TargetAgentID != target.ID {
+		return errDeliveryWithdrawUnavailable
+	}
 	h.mu.Lock()
 	current := h.sessionClients[c.keyID][c.sessionName] == c
 	h.mu.Unlock()
@@ -240,12 +244,11 @@ func (h *Hub) handleSessionDeliveryWithdrawAck(ctx context.Context, c *sessionCl
 	if err != nil || delivery == nil || delivery.KeyID != c.keyID || delivery.SessionName != c.sessionName || delivery.State != "withdrawing" {
 		return true
 	}
-	targetID := delivery.TargetAgentID
-	if targetID == "" {
-		if target, ok := h.newPlatformAgentAt(ctx, c.keyID, c.sessionName); ok {
-			targetID = target.ID
-		}
+	target, ok := h.newPlatformAgentAt(ctx, c.keyID, c.sessionName)
+	if !ok || delivery.TargetAgentID == "" || delivery.TargetAgentID != target.ID {
+		return true
 	}
+	targetID := target.ID
 	settled := false
 	status := "unknown"
 	switch result {
@@ -273,7 +276,14 @@ func (h *Hub) handleSessionDeliveryWithdrawAck(ctx context.Context, c *sessionCl
 			h.mu.Lock()
 			sender := h.sessionClients[from.KeyID][from.SessionName]
 			h.mu.Unlock()
-			h.writeDeliveryWithdrawResult(ctx, sender, id, nonce, status)
+			source, sourceOK := h.newPlatformAgentAt(ctx, from.KeyID, from.SessionName)
+			target, targetOK := h.newPlatformAgentAt(ctx, delivery.KeyID, delivery.SessionName)
+			if sourceOK && targetOK && deliveryOriginalIdentitiesMatch(delivery, source.ID, target.ID) {
+				allowed, aclErr := h.Identity.AgentsCanCommunicate(ctx, source, target)
+				if aclErr == nil && allowed {
+					h.writeDeliveryWithdrawResult(ctx, sender, id, nonce, status)
+				}
+			}
 		}
 	}
 	return true
@@ -321,15 +331,19 @@ func (h *Hub) resumeSessionDeliveryWithdrawals(ctx context.Context, c *sessionCl
 			if !sessionSupportsDeliveryWithdraw(c) {
 				return
 			}
+			delivery, err := h.Repo.GetSessionDelivery(bounded, intent.DeliveryID)
+			if err != nil || delivery == nil || delivery.State != "withdrawing" {
+				continue
+			}
+			target, ok := h.newPlatformAgentAt(bounded, c.keyID, c.sessionName)
+			if !ok || delivery.TargetAgentID == "" || delivery.TargetAgentID != target.ID || intent.TargetAgentID != target.ID {
+				continue
+			}
 			bound, err := repo.BindSessionDeliveryWithdrawConnection(bounded, intent.DeliveryID, c.keyID, c.sessionName, intent.TargetAgentID, intent.Nonce, c.connSeq)
 			if err != nil || !bound {
 				continue
 			}
 			intent.ConnectionSeq = c.connSeq
-			delivery, err := h.Repo.GetSessionDelivery(bounded, intent.DeliveryID)
-			if err != nil || delivery == nil || delivery.State != "withdrawing" {
-				continue
-			}
 			if h.writeDeliveryWithdrawToHelper(bounded, c, delivery, intent) == nil {
 				retry = true
 			}
