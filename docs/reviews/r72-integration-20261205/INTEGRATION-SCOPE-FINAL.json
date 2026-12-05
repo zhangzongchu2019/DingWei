@@ -1,5 +1,5 @@
 {
- "candidate_tip": "d0ed8ddbe42695d3b4f0abd7cb06f3b0bc47dbcb",
+ "candidate_tip": "a73d2715c010f4ae8b0df18314b7e9773056bfa1",
  "candidate_non_docs_paths": 262,
  "union_of_item_product_paths": 255,
  "candidate_only": [
@@ -19,6 +19,19 @@
   "r14": 4,
   "kb": 51,
   "lite": 56,
-  "image": 49
+  "image": 49,
+  "dedup-fix": 4,
+  "kb-demo-fix": 1
+ },
+ "fix_delta_paths": {
+  "dedup-fix": [
+   "tools/sessionhelper/sessionhelper/ipc_listener.py",
+   "tools/sessionhelper/sessionhelper/outbound_recovery.py",
+   "tools/sessionhelper/sessionhelper/send_dingwei.py",
+   "tools/sessionhelper/tests/test_delivery_status.py"
+  ],
+  "kb-demo-fix": [
+   "internal/kbpocdemo/fixtures/answers.json"
+  ]
  }
 }

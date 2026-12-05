@@ -42,6 +42,18 @@
    "second_parent": "3ef678d73801f2578f6fcc9d0830bf90486035be",
    "expected": "3ef678d73801f2578f6fcc9d0830bf90486035be",
    "match": true
+  },
+  {
+   "merge": "ef7a95fcecd2acefd1178f8f9a5c04ab2784ce3c",
+   "second_parent": "c96ff1ba46a2ab75aa6124b7911ef80134a058ec",
+   "expected": "c96ff1ba46a2ab75aa6124b7911ef80134a058ec",
+   "match": true
+  },
+  {
+   "merge": "b6a7fda34af0073951333517f5e7a7e5bad365ba",
+   "second_parent": "8f4afe0b3697c4e852393f20d043d2895b4f1c37",
+   "expected": "8f4afe0b3697c4e852393f20d043d2895b4f1c37",
+   "match": true
   }
  ],
  "exclusions": {
@@ -89,6 +101,13 @@
     "cmd/workpulse/zz_r72_probe_test.go (removed)",
     "internal/store/migrate/zz_r72_pg_upgrade_test.go (removed)",
     "internal/store/zz_r72_sqlite_upgrade_test.go (removed)"
+   ]
+  },
+  "allowlist_audit_comment": {
+   "commit": "a73d2715c010f4ae8b0df18314b7e9773056bfa1",
+   "desc": "helper_0233 allowlist audit comment: dedup-fix PASS coordinates (commit c96ff1ba, coder56 PASS ba3cc9a3); all four changed helper paths already allowed, no new entry, no assertion change",
+   "files": [
+    "internal/version/helper_0233_test.go"
    ]
   }
  },

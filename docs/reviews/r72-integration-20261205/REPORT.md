@@ -16,8 +16,12 @@
 | 5 | KB 一期 B2+B3 | f70b1914b8a79ae890f175b820ea6b4df5a4845d | 6453f7382 | k31 PASS f031c3ed |
 | 6 | lite L01–L03 | 2995607f5592f9ec25d718d8d394ddef42b44672 | ea4ecd28f | qwen PASS c2888284 |
 | 7 | 飞书图片首片 B1–B6 | 3ef678d73801f2578f6fcc9d0830bf90486035be | f056dba09 | togpt60 B6 增量 PASS 95f09525 |
+| 8 | 件2 去重修复（routed fix，c1b190ed 后继，不含 P2d-c） | c96ff1ba46a2ab75aa6124b7911ef80134a058ec | ef7a95fce | coder56 PASS ba3cc9a3（组长放行 dw-dlv_ada6eeb5a40de792586f2c571d1925a1） |
+| 9 | 件5 kbpocdemo v3 刷新（routed fix，f70b1914 后继，不含 B4） | 8f4afe0b3697c4e852393f20d043d2895b4f1c37 | b6a7fda34 | k31 PASS de7242d8（组长放行 dw-dlv_1f244b940cf48bd151d1dad80a8f53f0） |
 
 排除项核验：f9f4de80（P2d-c）与 e2f6b83a/58a1c3d7（KB B4）均非候选祖先（组长已核；交件前再核一次）。
+
+两决断落定（组长 12-05T22:2xZ 两封放行信）：件2、件5 均走主路，**2026-12-06T12:00Z 决断点作废**，退路试合（§4.11）仅留档不启用。merge 8/9 均无文本冲突（修复件为被并已并 commit 的直系后继）。集成侧补提交 a73d2715c：helper_0233 允许清单审计注释补登去重修复 PASS 坐标（c96ff1ba／coder56 ba3cc9a3）；修复所改四路径 ipc_listener.py／outbound_recovery.py／send_dingwei.py／test_delivery_status.py **均已在允许清单内，无新增条目、无断言改动**（组长「若需补」条件未触发，按流程列出坐标）。产品检查点 T3＝a73d2715c。
 
 ## 2. 冲突解法（逐处）
 
@@ -175,7 +179,7 @@ trial7 整包 migrate 验证（gates/t7-migrate.log，rc1）暴露两处语义�
 - 验证（GOMAXPROCS=2 同环境）：go build ./...、允许清单测试、entrypoints 全 rc0；两回归测试 ×3 轮全 rc0 绿 —— 读数 gates/fbn-*.log/.rc。仍只本地、不推。
 - 主路不变：k31 修复件到、coder56 复核过即并修复件（c1b190ed 之上新分支，不带 P2d-c）。
 
-### 4.7 最终门（产品检查点 d0ed8ddbe，12-05T18:3xZ 起跑；build/PG 链因 §2.B 检查点前进重跑，旧 T 半成品留档 gates/aborted-T/）
+### 4.7 最终门（产品检查点 d0ed8ddbe＝T2，12-05T18:3xZ 起跑；build/PG 链因 §2.B 检查点前进重跑，旧 T 半成品留档 gates/aborted-T/。🔴 两修复并入后检查点前进为 a73d2715c＝T3，本节 T2 读数留档，最终门按串行纪律在 T3 重跑，见 §4.14）
 
 | 项 | 读数 | 日志 |
 |---|---|---|
@@ -246,6 +250,23 @@ trial7 整包 migrate 验证（gates/t7-migrate.log，rc1）暴露两处语义�
 - 代码面：件2（c1b190ed）不改 receiver_backlog.go/_test.go，但改 internal/m8 26 文件（hub.go、delivery_ack_v2、inbox_lag、delivery_custody 等）；3 秒条件等待超时属负载敏感形态，归属未定。
 - 不在具名清单⇒随 21:18Z 停报（request c1955e3d16cb45b380f7681cf128fa43）报组长。组长 21:17Z 裁定认可诊断顺序，🔴 补一条：诊断须在含 k31 去重修复的树上也跑一次（修复动投递恢复路径可能改时序）——修复 commit 待 coder56 复核 PASS 后组长补发（k31 tip c96ff1ba，SOURCE 474c8313），届时一并跑。
 - **T2 安静诊断已收：rc0，ok internal/m8 1.296s（count=3，-run 单测试），loadavg 起 15.46／收 14.76（均<16）**⇒按组长认可口径作瞬态证据（gates/backlog-diag-t2.log/.rc、backlog-diag-loadavg-start/end.txt）。k31 修复树诊断候组长发 commit（k31 tip c96ff1ba，SOURCE 474c8313，coder56 复核 PASS 后）补跑。
+- **T3（含 k31 去重修复）诊断已排**：组长放行 c96ff1ba 后并入为 merge 8，按 21:17Z 裁定补条在 T3 树隔离 count=3 复跑（loadavg<16 看守），读数见 §4.14。
+
+### 4.14 两决断落定、修复并入与 T3  targeted 检查（12-05T22:2xZ 起）
+
+- 组长两封放行信：件2 去重修复 coder56 REVIEW-R72-P2-DEDUP-FIX PASS（review/coder56solzzc/r72-p2-dedup-fix-20261205 tip ba3cc9a3；修复冻结 c96ff1ba，SOURCE 474c831357d4a0165ebcb2912df678f79021b401，c1b190ed 为其祖先）；件5 kbpocdemo 修复 k31 REVIEW-R72-KB-DEMO-V3 PASS（k31t2075/review-r72-kb-demo-v3-20261205 tip de7242d8；修复冻结 8f4afe0b，f70b1914 为其祖先）。12:00Z 决断点作废，两退路不启用。
+- 并入：merge 8＝ef7a95fce（第二父 c96ff1ba，ls-remote 逐字核）、merge 9＝b6a7fda34（第二父 8f4afe0b，ls-remote 逐字核）；均 --no-ff、无冲突。排除再核：f9f4de80（P2d-c）、e2f6b83a/58a1c3d7（KB B4）均非 T3 祖先。
+- 修复增量（非 docs）：件2 四 helper 文件（ipc_listener.py＋3／outbound_recovery.py 56 行改／send_dingwei.py 7 行改／test_delivery_status.py＋59）；件5 internal/kbpocdemo/fixtures/answers.json。范围核验 INTEGRATION-SCOPE-FINAL.json：候选 262／并集 255，candidate_only 仍仅 7 个集成侧文件（版本位＋锚修），union_only＝[]。
+- helper_0233 允许清单：四路径均已在清单（见 §1 注），集成侧补提交 a73d2715c 仅补审计注释坐标，无断言改动。deploy/test_build_entrypoints.py 库存钉值 118 不变（修复未新增测试文件，仅增方法）。
+- **Q15～Q18 措辞更正（组长转 k31 意见，交件更正）**：件5 修复报告（docs/reviews/kb-b2-demo-v3-refresh-20261205/REPORT.md 第 33 行，冻结于 8f4afe0b 不改）「全 18 题新命中」不准——k31 复核指出 **Q15～Q18 在 v2/v3 两版均无命中**，应为「Q1～Q14 共 14 题命中即原冻结答案文档本身；Q15～Q18 两版均无命中」。以本句为准。组长已登记观察 O-KB-CHUNK-POLICY-COORD-STABILITY。
+- T3 targeted 检查（串行单链、每步前后记 loadavg；日志 gates/t3-*）**全绿（12-05T22:3xZ 收齐）**：
+  - internal/version 整包 rc0（ok 3.275s；helper_0233 三钉值＋允许清单审计含新注释）。
+  - 两目标测试 GOMAXPROCS=2 **count=5 rc0**（ok 41.062s，20 个 RUN＝(1＋3 子测试)×5，用例数非零已核）：TestHostedBodySendSameRequestIDAcrossCLIProcesses＋TestReceiverBacklogSlowQueriesDoNotDelayOriginalDoubleCLI/delay/hang。loadavg 起 15.62／收 21.37。
+  - ReadyCache 隔离 count=3 rc0（ok 1.360s，3 RUN；**含 k31 去重修复的 T3 树**，21:17Z 裁定补条达成）；该轮 loadavg 21.37～21.50（>16），为严格满足「loadavg<16」口径，fin3 门内另排安静复跑（gates/fin3-readycache-quiet.*）。
+  - internal/kbpocdemo 整包 rc0（ok 13.035s）；internal/kbpoc rc0（ok 45.724s）；internal/datad rc0（ok 14.555s）⇒组长「合后 kbpocdemo／kbpoc／datad 整包绿」达成。
+  - helper test_delivery_status 聚焦 rc0（含修复新增 DBL_STATUS_NEVER_RESENDS／local acceptance 等格；DBL_COMPAT_ROW 为诊断输出非红）。
+- 主集成分支已推：9cfb1e227→**a73d2715c**（快进，ls-remote 原行 a73d2715c010f4ae8b0df18314b7e9773056bfa1，12-05T22:39Z 核）。
+- T3 全套门（fin3：20 项 PG 逐包串行＋openspec＋零暴露/升级探针＋entrypoints＋ReadyCache 安静复跑＋安静 codex 隔离诊断 3 轮＋build.sh 官方钉定工具链 SOURCE_COMMIT=a73d2715c＋浏览器双引擎全量）12-05T22:42Z 起跑（loadavg<16 看守），每步前后记 loadavg。**读数待收**。
 
 ## 5. 默认关零暴露门（裁定 A 例外节）
 
@@ -288,16 +309,18 @@ O-ADMISSION-WINDOW、O-DRC-BUDGET、O-USAGE-FALLBACK、O-M8-SESSIONDIAG-1S-LOAD�
 已登记并闭合（组长 20:35Z 批准）：O-IDENTITY-R31-LOAD-FLAKE（§4.12，main／候选同环境同负载同三红原文附；安静 loadavg 12.38 隔离三用例 rc0 ok 19.986s，闭合条件达成）。
 已登记（组长 21:17Z 裁定 dw-dlv_c300609f4f7218064327849e20505a11）：O-EXTSEAT-PG-DEADLOCK-LOAD（§4.10，不阻断 r72；条件1＝最终 tip 串行整门该测试须绿、再出 40P01 即停报；条件2＝首红原文详情「无详情」，仅 SQLSTATE 40P01 一行，r72 后组长另立排查项）。
 候诊断：TestReceiverBacklogReadyCacheRechecksConnectionAndDeadline（§4.13，T2 count=3 一轮 3s 条件超时，main 三轮绿；安静隔离 count=3 已排）。
+已登记（组长 12-05T22:2xZ 放行信）：O-KB-CHUNK-POLICY-COORD-STABILITY（k31 REVIEW-R72-KB-DEMO-V3 指出，Q15～Q18 两版均无命中；§4.14 措辞更正）。
 另：main count=3 同现 claim_client ENV 红一轮（cannot identify isolated PostgreSQL version），与 T2 build 首跑逐字同⇒ENV 分类佐证（§4.7 build 行）。
 
-## 7. 交件坐标（最终 tip 候组长 12-06T12:00Z 决断后补全）
+## 7. 交件坐标（两决断已落定；最终 tip 候 fin3 整门收齐后补全）
 
 已定坐标：
 - 基 main c3423c47eb96ea5a8cce83d4105c3cddf7793b6c；合并序与逐 merge commit 见 §1；解冲突取舍见 §2.0／2.A／2.B。
 - 锚修独立提交 9cfb1e227058152418f645e94dc6523b5d7b6f69（console-mobile-regression.js:53，裁定二批准）。
-- merge7 跟进修正（test-only＋证据探针改名）d0ed8ddbe42695d3b4f0abd7cb06f3b0bc47dbcb＝产品检查点 T2。
+- merge7 跟进修正（test-only＋证据探针改名）d0ed8ddbe42695d3b4f0abd7cb06f3b0bc47dbcb＝产品检查点 T2（留档）。
+- merge 8＝ef7a95fce（件2 去重修复 c96ff1ba）；merge 9＝b6a7fda34（件5 kbpocdemo 修复 8f4afe0b）；允许清单审计注释补提交 a73d2715c＝**产品检查点 T3**（fin3 整门 SOURCE_COMMIT）。
 - 版本位 0.2.3.57 独立提交 1481f8496384e592fdb2db459ba83d4396104177（7 文件 10 钉值；页面源码不写版本号）。
-- 远端状态：主集成分支 qwen38mvb4/r72-integration-20261205 held 于 9cfb1e227058152418f645e94dc6523b5d7b6f69（组长批准；退路重建需非快进故先held）；WIP 备份分支 qwen38mvb4/r72-integration-wip-20261205＝d0ed8ddbe42695d3b4f0abd7cb06f3b0bc47dbcb（裁定4要求，ls-remote 已核）。
+- 远端状态：主集成分支 qwen38mvb4/r72-integration-20261205 已快进推送 9cfb1e227→**a73d2715c010f4ae8b0df18314b7e9773056bfa1**（12-05T22:39Z ls-remote 核；两修复主路放行后决断点作废，退路不启用）；WIP 备份分支 qwen38mvb4/r72-integration-wip-20261205＝d0ed8ddbe（裁定4要求，ls-remote 已核，留档）。
 - helper 产物（T2 首跑）：helper-0.2.3.57.tar.gz 369235 字节，sha256 a3707cd2d2b066b599578eb48024aa897e6d08a60ae10d2d5f3d3a290f09073c，commit d0ed8ddbe、tree 05b5d77c…、lock_sha256 5ef8d581…（与钉值同）、90 tar 条目、内容扫描无凭据/库。build 复跑后以最终读数为准（§4.7）。
 - TOOLCHAIN.txt：evidence/toolchain/TOOLCHAIN.txt（SOURCE_COMMIT=d0ed8ddbe；官方 Go 1.22.2 sha256 0c400948a291e457233182eb257d63ce42d2adc1f66f2c871a4c4f4032d744f4）。
-- 待补：最终集成 tip（候决断：k31 m8 修复 commit 并为第 8 件／本席 KB 修复 commit 并为第 9 件；或退路 item2′=efc9bf9c／件5 退出）、最终 build/PG/浏览器读数、workpulse 等产物 SHA、SHA256SUMS、ls-remote 原行。
+- 待补：最终集成 tip（T3＋证据尾提交）、fin3 最终 build/PG/浏览器/探针读数、workpulse 等产物 SHA、TOOLCHAIN.txt（T3）、SHA256SUMS、ls-remote 原行。
