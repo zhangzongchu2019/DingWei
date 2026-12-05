@@ -1,0 +1,16 @@
+55275eb7ea3227648d4e595c3bfec982180bf354e0c583c550055d7392a9a637  ./COMMANDS.md
+dff209c7ab82b4a6f632a717bafc2706c989e3b558d8ab8d598a7b8ca61d0844  ./REPORT.md
+eb040abe6613063d20efe8305f481cfabc4b98d3dc72c658ee7b48a1084db0e6  ./SOURCE.json
+a4ad0a1486f03c4bad7be32e1a6a35e456f4575369beac236d521392c9ebf4d6  ./evidence/c1b-default-count5.log
+0b049a9e72451e9855947bc48fb7da5ecd4a3422cb944a7f7c03b27bffc79d36  ./evidence/c1b-gmp2-count5.log
+2a40aec516718544edf3171420971c4a20c99604cb446c8be2954bffc43f5de8  ./evidence/df-before-build.txt
+2b8fc1e8d917c646803e5c8f5f55d39c328f652c41e2890e9e50701e3cec0fdc  ./evidence/fix-local-status-default-count5.log
+84d407b5d36f126cda022e18b9f702481363c59bcbe74a233fe547f366ea8e67  ./evidence/fix-local-status-gmp2-count10.log
+83c851354c0442249aaa36915051f22f3f9ff3c4cb338ed07d47c40949ad4e3c  ./evidence/helper-delivery-status.log
+eacb5ad4c16d8c71d0f317d023e3651265d854da16903ba524bc6aeb639b97bb  ./evidence/helper-outbound-queue.log
+2dbf7bff975f7191ce535007146b2e67163a1fa403beb9b5bfe927d74117ad34  ./evidence/mutation-restore-remote-status.diff
+6ae5a45f1a6fca64e652d82888195278da7dda090cb015aa0eef9fcf3d79632d  ./evidence/mutation-restore-remote-status.log
+ef083c24534d57a074ef8146a4d3cd33a76fe88275553ea3ee02f07fa6b74188  ./evidence/p2bc-36ec-gmp2-count5.log
+9193e0e25b0b0c0054f672255222a6825e01f55df82fcb9af7b6ddb8f3108750  ./evidence/pg-strict-m8.json
+4ef13dacbf51b99d2a50ccb67cb0150f676485c202c77c5be88f879704f685ae  ./evidence/pg-strict-summary.json
+90d09b837c55d9ea64be087a7e0ad9f1ef0bb2ebc5ced2f6c2f7e7b7a7e4cd3d  ./evidence/run-build-tests.log
