@@ -82,9 +82,13 @@ func (h *Hub) HandleExternalConsoleLogout(w http.ResponseWriter, r *http.Request
 }
 
 func (h *Hub) RegisterExternalConsoleRoutes(mux httpapi.Mux) {
-	if h.ExternalConsoleLogin != nil {
-		h.ExternalConsoleLogin.Register(mux)
+	// R53 publishes both components only after successful enabled assembly.
+	// Keep the default-off registry identical to main, rather than registering
+	// dormant handlers whose authentication wrapper merely returns 404.
+	if h.ExternalConsole == nil || h.ExternalConsoleLogin == nil {
+		return
 	}
+	h.ExternalConsoleLogin.Register(mux)
 	mux.HandleFunc("GET /console/ext/{seatID}", h.RequireExternalConsolePrincipal(h.HandleExternalConsolePage))
 	mux.HandleFunc("GET /api/console/ext/{seatID}/session", h.RequireExternalConsolePrincipal(h.HandleExternalConsoleSession))
 	mux.HandleFunc("POST /api/console/ext/{seatID}/logout", h.RequireExternalConsolePrincipal(h.HandleExternalConsoleLogout))

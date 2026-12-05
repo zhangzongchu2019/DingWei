@@ -32,3 +32,7 @@ SOURCEbaa4ec3f完整canonical0；完整PG rc1，除长TMPDIR helper路径108>107
 2026-12-04 coder56solzzc；SOURCE6a28dbda不变。完成：按组长裁定单列O-EXT-CAP-OUTAGE-FIXTURE-RACE并给出8afe固定两边原文；独立fixture小单另分支8c613306/证据1a57e593，不在L03修。阻塞：其余race原红/自更新未定保留，整门余项口径3ea0047e2eb9待明确。下一步：等待独立复核和组长裁定，不自动开启L04；本次仅docs追加。
 
 2026-12-04 coder56solzzc，SOURCE6a28dbda不变：收到最新口径，原aggregate1保留，61具名×3=183必过已满足；23原红按a/b/c补docs/reviews/lite-helper-l03-race-ruling-20261204，b/c由qwen核路径后判，不自行豁免。原3ea0047e2eb9问题获本封答复。独立Sfix与P3c已交，按序开仅测试R14小单，L04另等P2f。
+
+- [ ] T-07 L03-007 按成功装配条件登记外部Console路由，默认关与main整表相同，开启失败零注册，正常/刀/恢复与依赖包完整门。
+
+2026-12-05 coder56solzzc，父2995607f：收到组长 S-LITE-EXT-ROUTES-CONDITIONAL，先报 L05 独立计划/期限（消息853fa8bfb8c04158a09168e2aa545c2e）；L03-007 requirement-first，新增注册收口，不改已冻结认证/会话语义。完成：只读定位与计划；阻塞：L04/P2f及完整C1仍未解除；下一步：先交路由独立检查点，随后L05a内核与L05b只读框架。

@@ -220,8 +220,6 @@ func wireR53(ctx context.Context, cfg r53Config, checker extwire.TableChecker, g
 			Origins: r53TrustedOrigins{publicOrigin: cfg.publicOrigin, trusted: d.trustedOrigins}}, nil
 	})
 	if enabled {
-		d.hub.ExternalConsole = externalConsoleService
-		d.hub.ExternalConsoleLogin = externalConsoleLogin
 		d.hub.ExternalSeats = seats
 		if copyQueue != nil && !startR53FeishuCopyWorker(ctx, d, copyQueue) {
 			return errors.New("r53: Hub is shutting down")
@@ -250,6 +248,10 @@ func wireR53(ctx context.Context, cfg r53Config, checker extwire.TableChecker, g
 				log.Print("r53: external seat worker stopped")
 			}
 		}()
+		// Publish the Console components only after every assembly admission
+		// succeeds. A late shutdown refusal must leave zero Console routes.
+		d.hub.ExternalConsole = externalConsoleService
+		d.hub.ExternalConsoleLogin = externalConsoleLogin
 	}
 	return nil
 }
