@@ -261,13 +261,7 @@ func TestDeliveryWithdrawRejectsLateLifecycleACK(t *testing.T) {
 	if _, _, err := db.ApplySessionDeliveryACK(ctx, ack, now); err != ErrDeliveryACKTransition {
 		t.Fatalf("WITHDRAWING_LATE_ACK %v", err)
 	}
-	if err := db.UpdateSessionDelivery(ctx, "acked", "dead", "outbound_permission_denied", now); err != nil {
-		t.Fatal(err)
-	}
 	got, _ := db.GetSessionDelivery(ctx, "acked")
-	if got.State != "withdrawing" {
-		t.Fatalf("WITHDRAWING_LEGACY_DEAD %+v", got)
-	}
 	if got.State != "withdrawing" {
 		t.Fatalf("LATE_ACK_REQUEUED %+v", got)
 	}
@@ -281,5 +275,22 @@ func TestDeliveryWithdrawRejectsLateLifecycleACK(t *testing.T) {
 	got, _ = db.GetSessionDelivery(ctx, "acked")
 	if got.State != "withdrawn" {
 		t.Fatalf("TERMINAL_OVERWRITTEN %+v", got)
+	}
+}
+
+func TestDeliveryWithdrawRejectsLegacyDeadDuringIntent(t *testing.T) {
+	db, ctx := newTestSQLite(t)
+	now := time.Now().UTC()
+	withdrawTestDelivery(t, db, ctx, "legacy-dead", "sent")
+	_, result, err := db.RequestSessionDeliveryWithdraw(ctx, "legacy-dead", "owner", "target", "target-agent", strings.Repeat("a", 32), 3, now)
+	if err != nil || result != "withdrawing" {
+		t.Fatal(result, err)
+	}
+	if err := db.UpdateSessionDelivery(ctx, "legacy-dead", "dead", "outbound_permission_denied", now); err != nil {
+		t.Fatal(err)
+	}
+	got, _ := db.GetSessionDelivery(ctx, "legacy-dead")
+	if got.State != "withdrawing" {
+		t.Fatalf("WITHDRAWING_LEGACY_DEAD %+v", got)
 	}
 }
