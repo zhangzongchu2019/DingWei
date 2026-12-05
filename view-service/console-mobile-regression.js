@@ -50,7 +50,7 @@ if (MUTATION === 'mobile-tabs-wrap') mutate('#tabs{flex-wrap:nowrap;overflow-x:a
 if (MUTATION === 'mobile-input-wide') mutate('.group-workspace input,.group-workspace select{min-width:0;max-width:100%}', '.group-workspace input,.group-workspace select{min-width:500px}');
 if (MUTATION === 'mobile-no-viewport') mutate('<meta name=viewport content="width=device-width,initial-scale=1"><title>DingWei Agent Console</title>', '<title>DingWei Agent Console</title>');
 
-const oldLogin = template(path.join(ROOT, 'internal/m8/console_login.go'), 'fmt.Fprintf(w, `', '`, html.EscapeString').replace('%s', 'abcd1234').replace('%q', '"abcd1234"');
+const oldLogin = template(path.join(ROOT, 'internal/m8/console_login.go'), 'fmt.Fprintf(h.legacyLoginWriter(w), `', '`, html.EscapeString').replace('%s', 'abcd1234').replace('%q', '"abcd1234"');
 const newplatLogin = template(path.join(ROOT, 'internal/m8/console_login_newplat.go'), 'const newPlatformLoginPageHTML = `', '`\n');
 let renderer = fs.readFileSync(path.join(__dirname, 'renderer-canary-sse.html'), 'utf8');
 if (MUTATION === 'mobile-session-small-targets') {
