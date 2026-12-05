@@ -8,9 +8,9 @@
 - [x] T-05 交 P2d-a SOURCE、完整相关门、证据与检查点，coder56 复核另派。
 
 ## P2d-b 撤回
-- [ ] T-06 SQLite 持久 withdrawing 迁移开写前报号；旧行和终态兼容。
-- [ ] T-07 实现 Hub/helper 版本化撤回、同锁 CAS、nonce／代际、断线重启恢复和旧版本拒撤。
-- [ ] T-08 完成全状态矩阵、真实竞态、至少六把撤修刀及旧 View cancel 零回归。
+- [x] T-06 SQLite 持久 withdrawing 迁移开写前报号；旧行和终态兼容。证据：`docs/reviews/delivery-backlog-p2d-20261204/P2D-B.md`，SOURCE `5c68b1491`。
+- [x] T-07 实现 Hub/helper 版本化撤回、同锁 CAS、nonce／代际、断线重启恢复和旧版本拒撤。证据：同片 P2D-B 与真实认证 WS／重连测试。
+- [x] T-08 完成全状态矩阵、真实竞态、至少六把撤修刀及旧 View cancel 零回归。证据：同片九刀 9/9、race 三轮与整包门。
 
 ## P2d-c 呈现与总门
 - [ ] T-09 统一 send.py／Console 呈现，交旧 cancel 与新 withdraw 差异表。
@@ -20,3 +20,5 @@
 ## 交接记录
 
 - 2026-12-05，k31t2075，本提交（P2d-b 实施）：完成 SQLite 0086、store/helper/Hub/IPC/CLI 首版实现与定向测试；完成 queued／sent 状态矩阵、真实认证 WS 往返、nonce／连接代际、旧 helper 拒撤、重启续办和 helper 原子竞态。下一步：全量相关门、至少六把撤修刀、证据与复核交件；阻塞：无。
+
+- 2026-12-05，k31t2075，P2d-b 完成：SOURCE `5c68b1491`；SQLite 0086、九刀、store／m8 PG strict、helper／CLI、OpenSpec 与完整 build 读数见 P2D-B。下一步：P2d-c Console 呈现、旧／新入口差异表、L04／P2f 合同草案及全量浏览器总门；阻塞：无。

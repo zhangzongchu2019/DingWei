@@ -1,0 +1,11 @@
+SOURCE=b2e93aa6cf2f9d87d01360e9363ecfc2c32d871a
+MUTATION=K6-resume-regresses-connection
+FILE=internal/store/session_delivery_withdraw.go
+RC=1
+MARKER=RESUME_REGRESS_FENCE
+
+--- FAIL: TestDeliveryWithdrawResumeAndAbortNeverRequeue (0.46s)
+    session_delivery_withdraw_test.go:150: RESUME_REGRESS_FENCE true <nil>
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	0.478s
+FAIL

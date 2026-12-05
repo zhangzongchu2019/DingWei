@@ -1,0 +1,11 @@
+SOURCE=b2e93aa6cf2f9d87d01360e9363ecfc2c32d871a
+MUTATION=K1-claim-includes-withdrawn
+FILE=internal/store/sqlite.go
+RC=1
+MARKER=WITHDRAWN_CLAIMED
+
+--- FAIL: TestDeliveryWithdrawStateMatrixAndNonceFence (0.39s)
+    session_delivery_withdraw_test.go:98: WITHDRAWN_CLAIMED &{FR1OperationID: SubRoute:<nil> SourceAgentID: TargetAgentID:target-agent ID:queued KeyID:owner SessionName:target Envelope: SourceMessageID:src-queued SourceType:agent_route Provenance: State:sent Attempts:1 NextAttemptAt:2026-12-05 03:06:59.11655578 +0000 UTC LeaseUntil:2026-12-05 03:06:59.11655578 +0000 UTC LastError:withdrawn_by_sender CreatedAt:2026-12-05 03:06:57.1193733 +0000 UTC DeliveredAt:<nil> ProcessedAt:<nil> AckProtocol:0 ProcessingMode: AckGeneration:0 InjectedAt:<nil> TurnID: TurnOutcome:} <nil>
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	0.415s
+FAIL

@@ -1,0 +1,4 @@
+$ git diff --name-only f0e55a2339214628a2cdabb52af8317f3c3dc2ac..b2e93aa6cf2f9d87d01360e9363ecfc2c32d871a
+tools/sessionhelper/tests/test_delivery_withdraw.py
+$ git diff --quiet <f0e>..<b2e> -- internal go.mod go.sum
+GO_ZERO_DIFF_RC=0

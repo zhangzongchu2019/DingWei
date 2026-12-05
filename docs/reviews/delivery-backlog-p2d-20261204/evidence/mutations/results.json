@@ -1,0 +1,68 @@
+{
+  "source": "b2e93aa6cf2f9d87d01360e9363ecfc2c32d871a",
+  "results": [
+    {
+      "name": "K1-claim-includes-withdrawn",
+      "rc": 1,
+      "marker": "WITHDRAWN_CLAIMED",
+      "marker_found": true,
+      "accepted": true
+    },
+    {
+      "name": "K2-helper-received-only",
+      "rc": 1,
+      "marker": "P2D_PROCESSING_PREDISPATCH",
+      "marker_found": true,
+      "accepted": true
+    },
+    {
+      "name": "K3-confirm-ignores-connection",
+      "rc": 1,
+      "marker": "STALE_CONNECTION_CONFIRMED",
+      "marker_found": true,
+      "accepted": true
+    },
+    {
+      "name": "K4-confirm-ignores-nonce",
+      "rc": 1,
+      "marker": "WRONG_NONCE_CONFIRMED",
+      "marker_found": true,
+      "accepted": true
+    },
+    {
+      "name": "K5-old-helper-capability-bypass",
+      "rc": 1,
+      "marker": "P2D_OLD_HELPER_CAPABILITY",
+      "marker_found": true,
+      "accepted": true
+    },
+    {
+      "name": "K6-resume-regresses-connection",
+      "rc": 1,
+      "marker": "RESUME_REGRESS_FENCE",
+      "marker_found": true,
+      "accepted": true
+    },
+    {
+      "name": "K7-lifecycle-ack-bypasses-withdrawing-guard",
+      "rc": 1,
+      "marker": "WITHDRAWING_LATE_ACK",
+      "marker_found": true,
+      "accepted": true
+    },
+    {
+      "name": "K8-legacy-dead-overwrites-withdrawing",
+      "rc": 1,
+      "marker": "WITHDRAWING_LEGACY_DEAD",
+      "marker_found": true,
+      "accepted": true
+    },
+    {
+      "name": "K9-stale-resume-drops-current-handoff",
+      "rc": 1,
+      "marker": "P2D_STALE_RESUME_DID_NOT_HANDOFF",
+      "marker_found": true,
+      "accepted": true
+    }
+  ]
+}

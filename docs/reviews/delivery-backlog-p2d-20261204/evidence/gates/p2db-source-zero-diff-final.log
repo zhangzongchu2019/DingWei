@@ -1,0 +1,3 @@
+$ git diff --name-only 5c68b1491 -- . excluding checkpoint evidence and tasks
+PRODUCT_DIFF_RC=0
+DIFF_CHECK_RC=0

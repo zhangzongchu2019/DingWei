@@ -1,0 +1,2 @@
+$ git diff --name-only b2e93aa6c..5c68b1491
+deploy/test_build_entrypoints.py

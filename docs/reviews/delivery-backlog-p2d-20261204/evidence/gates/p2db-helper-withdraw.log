@@ -1,0 +1,34 @@
+test_correlated_withdraw_never_creates_a_body (test_delivery_withdraw.DeliveryWithdrawBrokerTest.test_correlated_withdraw_never_creates_a_body) ... ok
+test_ipc_rejects_external_ids_extra_fields_and_body (test_delivery_withdraw.DeliveryWithdrawBrokerTest.test_ipc_rejects_external_ids_extra_fields_and_body) ... ok
+test_real_ipc_and_cli_exit_matrix_without_caller_journal (test_delivery_withdraw.DeliveryWithdrawBrokerTest.test_real_ipc_and_cli_exit_matrix_without_caller_journal) ... [ipc_listener] listening on /tmp/withdraw-ipc-4mqxtjvo/ipc.sock
+已撤回；未自动重发消息
+{"ok": true, "status": "withdrawn", "delivery_id": "dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "withdrawn": true}
+[ipc_listener] listening on /tmp/withdraw-ipc-61kp1glz/ipc.sock
+已撤回；未自动重发消息
+{"ok": true, "status": "already_withdrawn", "delivery_id": "dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "withdrawn": true}
+[ipc_listener] listening on /tmp/withdraw-ipc-9d8b8dvd/ipc.sock
+撤回意图已持久保存，等待接收方确认；未自动重发消息
+{"ok": false, "status": "withdrawing", "delivery_id": "dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "withdrawn": false}
+[ipc_listener] listening on /tmp/withdraw-ipc-qob4kt4y/ipc.sock
+{"ok": false, "status": "not_withdrawable", "delivery_id": "dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "withdrawn": false}
+[ipc_listener] listening on /tmp/withdraw-ipc-_pw2m28r/ipc.sock
+接收方 helper 版本过旧，无法保证撤回；请升级后使用原 delivery_id 重试
+{"ok": false, "status": "upgrade_required", "delivery_id": "dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "withdrawn": false}
+[ipc_listener] listening on /tmp/withdraw-ipc-bchn_pdz/ipc.sock
+ok
+test_reconnect_aborts_wait_without_replay (test_delivery_withdraw.DeliveryWithdrawBrokerTest.test_reconnect_aborts_wait_without_replay) ... ok
+test_spoofed_or_inconsistent_result_is_unknown (test_delivery_withdraw.DeliveryWithdrawBrokerTest.test_spoofed_or_inconsistent_result_is_unknown) ... ok
+test_capability_and_ack_are_driver_only_and_hub_bound (test_delivery_withdraw.DeliveryWithdrawHelperWireTest.test_capability_and_ack_are_driver_only_and_hub_bound) ... ok
+test_dispatch_submission_admission_and_terminal_rows_refuse (test_delivery_withdraw.DeliveryWithdrawInboxTest.test_dispatch_submission_admission_and_terminal_rows_refuse) ... ok
+test_legacy_cancel_contract_is_unchanged (test_delivery_withdraw.DeliveryWithdrawInboxTest.test_legacy_cancel_contract_is_unchanged) ... ok
+test_old_helper_database_gains_nullable_nonce_without_rewriting_rows (test_delivery_withdraw.DeliveryWithdrawInboxTest.test_old_helper_database_gains_nullable_nonce_without_rewriting_rows) ... ok
+test_processing_before_dispatch_intent_can_withdraw (test_delivery_withdraw.DeliveryWithdrawInboxTest.test_processing_before_dispatch_intent_can_withdraw) ... ok
+test_received_withdraw_is_atomic_persistent_and_idempotent (test_delivery_withdraw.DeliveryWithdrawInboxTest.test_received_withdraw_is_atomic_persistent_and_idempotent) ... ok
+test_withdraw_and_begin_dispatch_have_exactly_one_winner (test_delivery_withdraw.DeliveryWithdrawInboxTest.test_withdraw_and_begin_dispatch_have_exactly_one_winner) ... ok
+test_wrong_session_and_malformed_ids_never_withdraw (test_delivery_withdraw.DeliveryWithdrawInboxTest.test_wrong_session_and_malformed_ids_never_withdraw) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 4.075s
+
+OK
+{"ok": false, "status": "unknown", "delivery_id": "dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "withdrawn": false}

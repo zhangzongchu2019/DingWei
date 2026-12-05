@@ -1,0 +1,22 @@
+SOURCE=b2e93aa6cf2f9d87d01360e9363ecfc2c32d871a
+MUTATION=K2-helper-received-only
+FILE=tools/sessionhelper/sessionhelper/inbox.py
+RC=1
+MARKER=P2D_PROCESSING_PREDISPATCH
+
+F
+======================================================================
+FAIL: test_processing_before_dispatch_intent_can_withdraw (test_delivery_withdraw.DeliveryWithdrawInboxTest.test_processing_before_dispatch_intent_can_withdraw)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/p2db-knife-ewxaif9e/tools/sessionhelper/tests/test_delivery_withdraw.py", line 47, in test_processing_before_dispatch_intent_can_withdraw
+    self.assertEqual(self.inbox.withdraw(DID, NONCE)['result'], 'withdrawn', 'P2D_PROCESSING_PREDISPATCH')
+AssertionError: 'not_withdrawable' != 'withdrawn'
+- not_withdrawable
++ withdrawn
+ : P2D_PROCESSING_PREDISPATCH
+
+----------------------------------------------------------------------
+Ran 1 test in 0.214s
+
+FAILED (failures=1)

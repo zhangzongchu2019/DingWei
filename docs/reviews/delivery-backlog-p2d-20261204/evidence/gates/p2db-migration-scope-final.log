@@ -1,0 +1,5 @@
+$ git diff --name-only 9d5dce922..5c68b1491 -- internal/store/migrate/migrations
+PG_MIGRATION_DIFF_RC=0
+$ git diff --name-only 9d5dce922..5c68b1491 -- internal/store/migrations
+internal/store/migrations/0086_delivery_withdraw.sql
+50ee2755217e75c76833b0dd7337c239fb3098d9ae66bf2cf77fe56f1478dfeb  internal/store/migrations/0086_delivery_withdraw.sql
