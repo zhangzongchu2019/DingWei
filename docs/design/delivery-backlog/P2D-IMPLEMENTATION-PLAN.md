@@ -143,3 +143,12 @@
 - 提交前核 `git diff --check`、树内只新增本计划，推送后 `git ls-remote` 核 tip。
 - 当前磁盘：2026-12-04T21:59Z，`/`、`/tmp`、`/data` 同 overlay，可用 713G，高于 100G 下限。
 - 回报包含本 request_id、计划 tip 与 ls-remote 读数；后续每 24 小时一两行进度，迁移、凭据、外部服务、系统包或 main 冲突先停报。
+
+## 5. r72 去重回归后的合同修正（2026-12-05）
+
+按组长 S-R72-P2-DEDUP-FIX 补充裁定，本节取代 §1.2「状态查询」第一行中“`--status` 在已有 delivery_id 时做加性 Hub 查询”的原计划，也构成对 §1.1 第 1 项“不改变原 `--status` 行为”的显式例外：
+
+- `send.py --status REQUEST_ID` 回到本地受理投影，不再实时补查 Hub；自动恢复轮询同样只读本地，零新增 RPC 等待。
+- 实时 Hub 状态只通过 `send.py --backlog DELIVERY_ID`／`delivery_status_v1` 查询，仍有界、只读、不重发。
+- 用户可见帮助与 IPC 错误提示必须说明上述分路；两路各有独立测试与撤修刀。
+- 原因是 P2d-a 的补查进入自动恢复 IPC，撞 Hub 静默节流后越过 1 秒重试点。正确性优先于 request_id 查询实时性。

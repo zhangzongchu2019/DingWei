@@ -6,7 +6,7 @@
 ## 权威边界
 `delivery_state`、队列位置与 withdrawn 来自 Hub SQLite 持久账；`phase` 仍是 helper 的有界观测投影，两者不得互相冒充。队列位置只针对 Claim 当前可派发候选，复用目标、活跃发送排除、fresh-first、`created_at,id` 次序，从 1 开始；非候选或读取未知为 null。该只读查询使用独立 WAL reader，不能占用唯一业务连接。
 
-显式 `--status` 先取本地受理结果，只有 journal 已含内部 delivery_id 时才在既有已认证连接上做有界查询。远端只能附挂经闭集校验的四个状态字段和既有 backlog，不得改写本地 phase／outcome，不得触发重发。发送受理路径不增加该查询。
+显式 `--status REQUEST_ID` 与自动恢复轮询只取本地受理结果，均不得发起 Hub 状态 RPC；即使 journal 已含内部 delivery_id，也不得借该入口补查。实时查询只由显式 `--backlog DELIVERY_ID`／`delivery_status_v1` 在既有已认证连接上执行，且有界、只读。远端只能附挂经闭集校验的四个状态字段和既有 backlog，不得触发重发。原 `status` 直接 API 的权威补查保留作内部能力，但不是 `send.py --status` 或恢复 IPC 的出口。该合同修正来自 r72 去重回归裁定，明确以正确性和零新增等待优先于 request_id 实时性。
 
 公共终态原因只映射白名单；原始 last_error、正文、连接 instance 和私有代际不出 Hub。`withdrawn` 只能由 Hub 已提交 withdrawn 推导。
 
