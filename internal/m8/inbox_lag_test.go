@@ -155,7 +155,7 @@ func TestInboxLagSenderOwnDeliveryAndCurrentACL(t *testing.T) {
 	}
 	id := "dw-dlv_" + strings.Repeat("a", 32)
 	raw, _ := json.Marshal(model.Envelope{From: sessionAddress(source.sessionName, source.keyID), Body: "private body must not leak"})
-	if err := h.Repo.EnqueueSessionDelivery(ctx, model.SessionDelivery{ID: id, KeyID: target.keyID, SessionName: target.sessionName, Envelope: string(raw), SourceMessageID: "source-original", SourceType: "agent_route"}); err != nil {
+	if err := h.Repo.EnqueueSessionDelivery(ctx, model.SessionDelivery{ID: id, KeyID: target.keyID, SessionName: target.sessionName, Envelope: string(raw), SourceMessageID: "source-original", SourceType: "agent_route", SourceAgentID: sourceID, TargetAgentID: target.metricsAgentID}); err != nil {
 		t.Fatal(err)
 	}
 	h.handleInboxLagControl(ctx, target, lagEnvelope(id, 1))
