@@ -154,10 +154,6 @@ class DeliveryWithdrawHelperWireTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(sent), before, 'P2D_WITHDRAW_ACK_REQUIRES_AUTHENTICATED_HUB_SOURCE')
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
 class DeliveryWithdrawBrokerTest(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
         from sessionhelper.outbound_receipt import OutboundReceiptBroker
@@ -256,3 +252,6 @@ class DeliveryWithdrawBrokerTest(unittest.IsolatedAsyncioTestCase):
             result = await self.broker.withdraw(self.ws, delivery_id, timeout=.02)
             self.assertEqual(result['status'], 'unknown', 'P2D_INTERNAL_DELIVERY_ID_ONLY')
         self.assertEqual(self.frames, [])
+
+if __name__ == '__main__':
+    unittest.main()
