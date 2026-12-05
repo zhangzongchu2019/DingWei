@@ -2425,7 +2425,7 @@ func (s *SQLite) UpdateSessionDelivery(ctx context.Context, id, state, errText s
 			return err
 		}
 		defer tx.Rollback()
-		result, err := tx.ExecContext(ctx, `UPDATE session_delivery SET state='dead',last_error=?,next_attempt_at=?,lease_until=NULL,updated_at=? WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received','withdrawn')`, errText, nextAttemptAt.UTC().Format(time.RFC3339Nano), now.Format(time.RFC3339Nano), id)
+		result, err := tx.ExecContext(ctx, `UPDATE session_delivery SET state='dead',last_error=?,next_attempt_at=?,lease_until=NULL,updated_at=? WHERE id=? AND state NOT IN ('processed','dead','cancelled','legacy_received','withdrawing','withdrawn')`, errText, nextAttemptAt.UTC().Format(time.RFC3339Nano), now.Format(time.RFC3339Nano), id)
 		if err != nil {
 			return err
 		}

@@ -261,7 +261,13 @@ func TestDeliveryWithdrawRejectsLateLifecycleACK(t *testing.T) {
 	if _, _, err := db.ApplySessionDeliveryACK(ctx, ack, now); err != ErrDeliveryACKTransition {
 		t.Fatalf("WITHDRAWING_LATE_ACK %v", err)
 	}
+	if err := db.UpdateSessionDelivery(ctx, "acked", "dead", "outbound_permission_denied", now); err != nil {
+		t.Fatal(err)
+	}
 	got, _ := db.GetSessionDelivery(ctx, "acked")
+	if got.State != "withdrawing" {
+		t.Fatalf("WITHDRAWING_LEGACY_DEAD %+v", got)
+	}
 	if got.State != "withdrawing" {
 		t.Fatalf("LATE_ACK_REQUEUED %+v", got)
 	}
