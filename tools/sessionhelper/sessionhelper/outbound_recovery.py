@@ -79,7 +79,7 @@ class OutboundRecovery:
                 return {'phase':'rejected','accepted_by':'none','outcome':'definitive_failure',
                         'reason':exc.reason,'retryable':exc.retryable,'request_id':request_id,
                         **({'candidates':candidates,'candidate_total':total,'candidates_truncated':total>len(candidates)} if candidates is not None else {})}
-        async def status(request_id):
+        async def local_status(request_id):
             if not isinstance(request_id,str) or not 0<len(request_id)<=128:
                 return {'phase':'rejected','accepted_by':'none','outcome':'definitive_failure','reason':'invalid_request_id','retryable':False}
             try:
@@ -88,34 +88,36 @@ class OutboundRecovery:
                 if external is not None and external.ready(self.broker.connection):
                     fence=await asyncio.to_thread(self.queue.external_fence,request_id,self.external_source())
                     if fence is not None:return await self.query_external(request_id,fence)
-                result=await asyncio.to_thread(self.queue.status,request_id,actor_id=cap['sender_id'] if cap else None,sender_address=self.external_source())
-                delivery_id=result.get('delivery_id')
-                query=getattr(self.broker,'query_status',None)
-                # P2d: an explicit request-id status may enrich an already
-                # journalled internal delivery. The original local outcome is
-                # authoritative for acceptance and is never replaced by RPC.
-                if (isinstance(delivery_id,str) and re.fullmatch(r'dw-dlv_[0-9a-f]{32}',delivery_id)
-                        and self.broker.connection is not None and callable(query)):
-                    try:
-                        remote=await query(self.broker.connection,delivery_id)
-                    except Exception:
-                        remote=None
-                    if isinstance(remote,dict):
-                        from .outbound_receipt import checked_delivery_status, checked_receiver_backlog
-                        projection=checked_delivery_status(remote,delivery_id)
-                        if projection is not None:result.update(projection)
-                        backlog=checked_receiver_backlog(remote.get('receiver_backlog'))
-                        if backlog is not None:
-                            result['receiver_backlog']=backlog
-                            if remote.get('receiver_backlog_level') in ('normal','notice','alert','unknown'):
-                                result['receiver_backlog_level']=remote['receiver_backlog_level']
-                return result
+                return await asyncio.to_thread(self.queue.status,request_id,actor_id=cap['sender_id'] if cap else None,sender_address=self.external_source())
             except (QueueCommitUnknown,QueueRejected,sqlite3.Error,OSError):
                 return {'phase':'unknown','accepted_by':'unknown','outcome':'unknown','request_id':request_id,'status_ref':request_id,'reason':'local_queue_unavailable','retryable':False}
-        # Original local acceptance remains immediate. Explicit durable status
-        # may do only the bounded, already-connected Hub query above; denial or
-        # transport failure cannot undo acceptance or replay the body.
-        send.submit_request, send.status = submit, status
+
+        async def status(request_id):
+            result=await local_status(request_id)
+            delivery_id=result.get('delivery_id')
+            query=getattr(self.broker,'query_status',None)
+            # Keep authoritative enrichment for direct callers of this API.
+            # IPC request-ID acceptance polling uses local_status instead, so
+            # a slow or hung Hub query can never delay or replay the body.
+            if (isinstance(delivery_id,str) and re.fullmatch(r'dw-dlv_[0-9a-f]{32}',delivery_id)
+                    and self.broker.connection is not None and callable(query)):
+                try:
+                    remote=await query(self.broker.connection,delivery_id)
+                except Exception:
+                    remote=None
+                if isinstance(remote,dict):
+                    from .outbound_receipt import checked_delivery_status, checked_receiver_backlog
+                    projection=checked_delivery_status(remote,delivery_id)
+                    if projection is not None:result.update(projection)
+                    backlog=checked_receiver_backlog(remote.get('receiver_backlog'))
+                    if backlog is not None:
+                        result['receiver_backlog']=backlog
+                        if remote.get('receiver_backlog_level') in ('normal','notice','alert','unknown'):
+                            result['receiver_backlog_level']=remote['receiver_backlog_level']
+            return result
+        # The original local outcome remains authoritative for acceptance;
+        # denial or transport failure cannot undo it or replay the body.
+        send.submit_request, send.status, send.status_local = submit, status, local_status
         return send
 
     def external_source(self):
