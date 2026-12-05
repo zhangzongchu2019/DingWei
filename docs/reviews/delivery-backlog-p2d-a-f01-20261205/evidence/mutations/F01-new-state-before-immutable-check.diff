@@ -1,0 +1,14 @@
+diff --git a/internal/m8/inbox_lag.go b/internal/m8/inbox_lag.go
+index 2ee718d57..dec2a51a4 100644
+--- a/internal/m8/inbox_lag.go
++++ b/internal/m8/inbox_lag.go
+@@ -272,9 +272,6 @@ func (h *Hub) deliveryStatusForSender(ctx context.Context, c *sessionClient, id
+ 	// any partial/mismatched provenance are indistinguishable from an unknown ID.
+ 	// Pre-provenance legacy rows keep only their historical observational fields.
+ 	legacyWithoutProvenance := delivery.SourceAgentID == "" && delivery.TargetAgentID == ""
+-	if !legacyWithoutProvenance && !deliveryOriginalIdentitiesMatch(delivery, source.ID, target.ID) {
+-		return denied
+-	}
+ 	user, err := h.Identity.Store.GetUser(ctx, target.OwnerLC)
+ 	if err != nil || user.State != identity.UserActive {
+ 		return denied
