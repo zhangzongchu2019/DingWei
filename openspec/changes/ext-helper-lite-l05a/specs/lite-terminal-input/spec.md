@@ -19,7 +19,7 @@
 
 ### Requirement: L05A-002 输入序列与不可变正文
 
-内核 MUST 按epoch/input_seq保存有界摘要回执，仅接收连续正整数序号；同序号正文摘要固定，缺口和冲突均不写。物理写声明是一次CAS，先记录unknown再调用写者；成功才推进连续applied_seq，未知结果不得自动重放Enter或跳过后续确认。只裁剪已应用回执，旧已裁剪序号不能再写，不保留输入原文。
+内核 MUST 按epoch/input_seq保存有界摘要回执，仅接收连续正整数序号；同序号正文摘要固定，缺口和冲突均不写。物理写声明是一次CAS，先记录unknown再调用写者；成功才推进连续applied_seq，未知结果不得自动重放Enter或跳过后续确认。只裁剪已结算的已应用/未应用回执，旧已裁剪序号不能再写，摘要账本不保留输入原文。
 
 #### Scenario: L05A-002-S01 同序号并发或未知重试
 - **WHEN** 两调用争同一输入，或物理写部分发生后异常、原seq重试
@@ -53,10 +53,42 @@
 - **WHEN** grant/abort的序号缺口使活动状态无法确认
 - **THEN** 关闭绑定，不写；下一次显式绑定使用新epoch而非补猜旧活动状态
 
-### Requirement: L05A-005 独立片与raw策略边界
+### Requirement: L05A-005 独立片与raw显式开关
 
-本增量 MUST 默认关闭raw-key，策略未定时显式开关也不得转发、缓存或自动补发raw键。持有≤4KiB/≤2s及窗口超时结果另待组长裁定，不以本库通过宣称该分支完成。真实C1、CLI、WAN、首次注入授权保持BLOCKED；库不由launch/app自动启用，不改变四通讯scope、凭据或内部profile。
+本增量 MUST 默认关闭raw-key；显式开启只允许已就绪被动绑定，仍复用原写锁、协调器和模态/草稿探测。真实C1、CLI、WAN、首次注入授权保持BLOCKED；库不由launch/app自动启用，不改变四通讯scope、凭据或内部profile。DOM/raw模式纳入同seq不可变摘要，不允许换模式重试绕过原探测。
 
-#### Scenario: L05A-005-S01 raw未就绪
-- **WHEN** raw-key默认关闭，或显式开启但超时策略未定
-- **THEN** 写者调用0且固定原因可见，原输入不被假称已应用
+#### Scenario: L05A-005-S01 缺省关闭及模式冲突
+- **WHEN** raw未显式开启，或同seq正文相同但输入模式改变
+- **THEN** 不写；分别返回模式关闭或冲突，不能绕过原屏障
+
+### Requirement: L05A-006 raw持有硬截止与无重放
+
+raw缓冲 MUST 不超过4096字节，首个待写键建立单调时钟2s硬截止，同批后续键不能延长。到期逐个将未声明写的键结算not_applied、清除原文、拒新键；已声明进入物理写调用但未确认者结算unknown，后续返回不覆盖。独立定时器即使原5s准备或写者阻塞仍可结算；写前再验截止。超时回调不得写、不自动重放Enter。显式用户恢复只接新seq，unknown需先检查终端并重新绑定。
+
+#### Scenario: L05A-006-S01 5s准备与2s持有交错
+- **WHEN** 原InjectionCoordinator.begin正在5s准备，raw键在0s到达且2s时仍未grant
+- **THEN** 2s逐seq退回not_applied、原文缓冲清空；4.999s grant只完成原投递，不补发旧raw键
+
+#### Scenario: L05A-006-S02 部分写与未知
+- **WHEN** raw物理写在截止前开始但2s仍未确认，其他键仍持有
+- **THEN** 前者unknown、后者not_applied，晚成功/重试均不重放或改成未应用
+
+#### Scenario: L05A-006-S03 溢出与探测期间到期
+- **WHEN** 已持有4096字节又来新键，或探测返回前已到截止
+- **THEN** 新键明确拒绝且不吞旧键；过期未声明键写0字节
+
+### Requirement: L05A-007 逐序号结果与View固定呈现
+
+被接纳raw键的最终结果 MUST 仅为applied（已应用）、not_applied（未应用）、unknown（未知），含原epoch/input_seq；held/writing只是本地中间态，不伪装最终结果。C1 DTO用固定文案：not_applied为「未应用，可由你决定重发。」且允许手动重发；unknown为「未知，请先查看终端；勿自动重发。」且不允许重发快捷动作。结果不含输入/异常原文。applied_seq不跨过未应用或未知，逐seq结果单独确认，不据此冒充整片C1接线完成。
+
+#### Scenario: L05A-007-S01 结果闭集与误导防护
+- **WHEN** C1消费三种最终回执或试图消费held中间态
+- **THEN** 三种固定映射互异；held拒绝转换，unknown不能呈现为未应用可重发
+
+### Requirement: L05A-008 有界结果保留与断线
+
+内核 MUST 在接纳raw前预留有界结果槽；未确认结果不淘汰，槽满返回未接纳receipt_limit，不占seq/不写。最终结果保留原epoch直到显式ack；重连不迁移原文到新写者。显式用户恢复不会重写旧not_applied seq，unknown阻断恢复。C1驱动后续须在finish或有界轮询调用非阻塞flush；定时器仅过期、不泵写。当前仅被动API，生产接线仍BLOCKED。
+
+#### Scenario: L05A-008-S01 结果背压与断线重连
+- **WHEN** 结果槽满或断线时仍有持有键，随后新绑定/确认结果
+- **THEN** 新未接纳键不写；旧键返回原epoch结果，确认后释放槽，旧键不作用新实例

@@ -2,7 +2,7 @@
 
 The runtime must provide a post-boot, authenticated binding. This library is
 not a replacement for the L04 rules/first-injection authorization barrier.
-Raw-key buffering remains unavailable pending its approved timeout contract.
+Raw-key buffering follows the approved hard two-second timeout contract.
 """
 from collections import OrderedDict
 from dataclasses import dataclass
@@ -31,7 +31,7 @@ class InputLedger:
                 raise ValueError('fresh_epoch_required')
             self._epoch = epoch
             self._rows = OrderedDict()
-            self._last = self._applied = 0
+            self._last = self._applied = self._settled = 0
 
     def reserve(self, epoch, seq, payload):
         with self._lock:
@@ -53,7 +53,7 @@ class InputLedger:
             return 'out_of_order'
         while len(self._rows) >= self._capacity:
             first, (_, state) = next(iter(self._rows.items()))
-            if state != 'applied':
+            if state not in ('applied', 'not_applied'):
                 return 'receipt_limit'
             del self._rows[first]
         self._rows[seq] = (digest, 'prepared')
@@ -63,7 +63,7 @@ class InputLedger:
     def claim_for_write(self, epoch, seq, payload):
         with self._lock:
             if (epoch != self._epoch or type(seq) is not int or
-                    seq != self._applied + 1 or type(payload) is not bytes):
+                    seq != self._settled + 1 or type(payload) is not bytes):
                 return False
             row = self._rows.get(seq)
             if row != (hashlib.sha256(payload).digest(), 'prepared'):
@@ -73,14 +73,37 @@ class InputLedger:
 
     def confirm_applied(self, epoch, seq):
         with self._lock:
-            if epoch != self._epoch or type(seq) is not int or seq != self._applied + 1:
+            if epoch != self._epoch or type(seq) is not int or seq != self._settled + 1:
                 return False
             row = self._rows.get(seq)
             if row is None or row[1] != 'unknown':
                 return False
             self._rows[seq] = (row[0], 'applied')
-            self._applied = seq
+            self._advance()
             return True
+
+    def _advance(self):
+        while self._rows.get(self._settled + 1, (None, ''))[1] in ('applied', 'not_applied'):
+            self._settled += 1
+        # applied_seq never acknowledges a not-applied/unknown input as applied.
+        while self._rows.get(self._applied + 1, (None, ''))[1] == 'applied':
+            self._applied += 1
+
+    def mark_not_applied(self, epoch, seq):
+        with self._lock:
+            if epoch != self._epoch or type(seq) is not int:
+                return False
+            row = self._rows.get(seq)
+            if row is None or row[1] != 'prepared':
+                return False
+            self._rows[seq] = (row[0], 'not_applied')
+            self._advance()
+            return True
+
+    @property
+    def has_unknown(self):
+        with self._lock:
+            return any(state == 'unknown' for _, state in self._rows.values())
 
     @property
     def applied_seq(self):
@@ -102,6 +125,31 @@ class InputReceipt:
     reason: str = ''
 
 
+    def c1_result(self):
+        messages = {
+            'applied': '已应用。',
+            'not_applied': '未应用，可由你决定重发。',
+            'unknown': '未知，请先查看终端；勿自动重发。',
+        }
+        if self.state not in messages:
+            raise ValueError('terminal_input_result_required')
+        return {'epoch': self.epoch, 'input_seq': self.input_seq,
+                'result': self.state, 'message': messages[self.state],
+                'manual_resend_allowed': self.state == 'not_applied',
+                'applied_seq': self.applied_seq}
+
+
+@dataclass
+class _RawInput:
+    epoch: str
+    seq: int
+    digest: bytes
+    payload: bytes | None
+    state: str = 'held'
+    reason: str = ''
+    applied_seq: int = 0
+
+
 class LiteTerminalInput:
     """Reuse a CLI adapter's actual coordinator and physical write lock.
 
@@ -111,8 +159,12 @@ class LiteTerminalInput:
     """
     MAX_INPUT_BYTES = 32 * 1024
     MAX_SEQUENCE = (1 << 53) - 1
+    RAW_HOLD_SECONDS = 2.0
+    RAW_BUFFER_BYTES = 4096
+    RAW_FINAL = frozenset(('applied', 'not_applied', 'unknown'))
 
-    def __init__(self, adapter, *, raw_key_enabled=False, receipt_capacity=4096):
+    def __init__(self, adapter, *, raw_key_enabled=False, receipt_capacity=4096,
+                 clock=None, schedule=None):
         from .injection_safety import InjectionCoordinator
         if not isinstance(adapter.injection_safety, InjectionCoordinator):
             raise TypeError('coordinator_required')
@@ -129,6 +181,23 @@ class LiteTerminalInput:
         self._epoch = ''
         self._ready = self._snapshot_ready = False
         self._last_control_seq = 0
+        import time
+        self._clock = clock or time.monotonic
+        self._schedule = schedule or self._timer
+        self._raw_records = OrderedDict()
+        self._raw_pending = OrderedDict()
+        self._raw_bytes = 0
+        self._raw_inflight = None
+        self._raw_deadline = self._raw_timer = None
+        self._raw_timer_generation = 0
+        self._raw_refusing = False
+
+    @staticmethod
+    def _timer(delay, callback):
+        timer = threading.Timer(delay, callback)
+        timer.daemon = True
+        timer.start()
+        return timer
 
     def _same_binding(self):
         return (self.adapter.injection_safety is self.coordinator and
@@ -151,7 +220,9 @@ class LiteTerminalInput:
         # browser request. No production caller is wired in this checkpoint.
         with self.write_lock:
             with self.coordinator.condition:
+                self._close_raw_locked('connection_changed')
                 self.coordinator.disconnect()
+                self._raw_refusing = False
                 self._ready = self._snapshot_ready = False
                 self._writer = self._ledger = None
                 self._epoch = ''
@@ -173,6 +244,7 @@ class LiteTerminalInput:
         # Do not wait for the physical lock before invalidating an unclaimed
         # grant. An already claimed write remains unknown, on its old writer.
         with self.coordinator.condition:
+            self._close_raw_locked('connection_lost')
             self.coordinator.disconnect()
             self._ready = self._snapshot_ready = False
 
@@ -234,8 +306,9 @@ class LiteTerminalInput:
                 type(raw) is not bool):
             return self._reply(epoch, seq, 'invalid_input')
         if raw:
-            state = 'raw_policy_pending' if self.raw_key_enabled else 'raw_mode_disabled'
-            return self._reply(epoch, seq, state)
+            if not self.raw_key_enabled:
+                return self._reply(epoch, seq, 'raw_mode_disabled')
+            return self._accept_raw(epoch, seq, payload)
         with self.write_lock:
             with self.coordinator.condition:
                 if not self._same_binding():
@@ -244,7 +317,7 @@ class LiteTerminalInput:
                     return self._reply(epoch, seq, 'not_ready')
                 if epoch != self._epoch:
                     return self._reply(epoch, seq, 'stale_epoch')
-                decision = self._ledger.reserve(epoch, seq, payload)
+                decision = self._ledger.reserve(epoch, seq, b'\x00' + payload)
                 if decision.state != 'prepared':
                     return self._reply(epoch, seq, decision.state)
                 if self.coordinator.current is not None:
@@ -265,7 +338,7 @@ class LiteTerminalInput:
                     return self._reply(epoch, seq, 'stale_epoch')
                 if self.coordinator.current is not None:
                     return self._reply(epoch, seq, 'deferred', 'injection_pending')
-                if not self._ledger.claim_for_write(epoch, seq, payload):
+                if not self._ledger.claim_for_write(epoch, seq, b'\x00' + payload):
                     return self._reply(epoch, seq, 'deferred', 'earlier_input_unconfirmed')
                 writer = self._writer
             # Claim linearizes before a possible disconnect, exactly as the
@@ -280,3 +353,198 @@ class LiteTerminalInput:
                     return self._reply(epoch, seq, 'unknown', 'connection_changed_after_claim')
                 self._ledger.confirm_applied(epoch, seq)
                 return self._reply(epoch, seq, 'applied')
+
+    @staticmethod
+    def _raw_receipt(record):
+        return InputReceipt(record.epoch, record.seq, record.state,
+                            record.applied_seq, record.reason)
+
+    def _finish_raw_locked(self, record, state, reason=''):
+        if record.state in self.RAW_FINAL:
+            return
+        if record.state == 'writing' and state == 'not_applied':
+            state = 'unknown'
+        if self._ledger is not None and record.epoch == self._epoch:
+            if state == 'not_applied':
+                if not self._ledger.mark_not_applied(record.epoch, record.seq):
+                    raise RuntimeError('raw_outcome_state_conflict')
+            elif state == 'applied':
+                if not self._ledger.confirm_applied(record.epoch, record.seq):
+                    raise RuntimeError('raw_outcome_state_conflict')
+            record.applied_seq = self._ledger.applied_seq
+        if self._raw_pending.get(record.seq) is record:
+            self._raw_pending.pop(record.seq)
+            self._raw_bytes -= len(record.payload)
+        record.payload = None
+        record.state, record.reason = state, reason
+
+    def _cancel_raw_timer_locked(self):
+        self._raw_timer_generation += 1
+        if self._raw_timer is not None:
+            self._raw_timer.cancel()
+        self._raw_timer = self._raw_deadline = None
+
+    def _close_raw_locked(self, reason):
+        self._raw_refusing = True
+        for record in tuple(self._raw_pending.values()):
+            self._finish_raw_locked(record, 'not_applied', reason)
+        if self._raw_inflight is not None:
+            self._finish_raw_locked(self._raw_inflight, 'unknown', reason)
+        self._cancel_raw_timer_locked()
+        self.coordinator.condition.notify_all()
+
+    def _expire_raw_locked(self):
+        if (self._raw_pending or self._raw_inflight is not None) and not self.connected:
+            self._close_raw_locked('connection_changed')
+            return
+        if self._raw_deadline is not None and self._clock() >= self._raw_deadline:
+            self._close_raw_locked('raw_hold_timeout')
+
+    def _arm_raw_locked(self):
+        if self._raw_deadline is not None:
+            return
+        self._raw_deadline = self._clock() + self.RAW_HOLD_SECONDS
+        self._raw_timer_generation += 1
+        generation, epoch = self._raw_timer_generation, self._epoch
+        def expire():
+            with self.coordinator.condition:
+                if generation != self._raw_timer_generation or epoch != self._epoch:
+                    return
+                self._expire_raw_locked()
+                # A scheduler may wake early; never discard the deadline.
+                if self._raw_deadline is not None:
+                    self._raw_timer = self._schedule(
+                        max(0, self._raw_deadline - self._clock()), expire)
+        self._raw_timer = self._schedule(self.RAW_HOLD_SECONDS, expire)
+
+    def _accept_raw(self, epoch, seq, payload):
+        with self.coordinator.condition:
+            self._expire_raw_locked()
+            record = self._raw_records.get((epoch, seq))
+            if record is not None:
+                if record.digest != hashlib.sha256(payload).digest():
+                    return self._reply(epoch, seq, 'conflict')
+                if record.state in self.RAW_FINAL:
+                    return self._raw_receipt(record)
+            else:
+                if not self.connected or not self._snapshot_ready:
+                    return self._reply(epoch, seq, 'not_ready')
+                if epoch != self._epoch:
+                    return self._reply(epoch, seq, 'stale_epoch')
+                # Reserve a result slot before admitting bytes. Full outboxes
+                # reject admission; accepted results are never silently evicted.
+                if len(self._raw_records) >= self._capacity:
+                    return self._reply(epoch, seq, 'receipt_limit')
+                decision = self._ledger.reserve(epoch, seq, b'\x01' + payload)
+                if decision.state != 'prepared':
+                    return self._reply(epoch, seq, decision.state)
+                record = _RawInput(epoch, seq, hashlib.sha256(payload).digest(), None)
+                self._raw_records[(epoch, seq)] = record
+                if self._raw_refusing:
+                    self._finish_raw_locked(record, 'not_applied', 'raw_admission_closed')
+                elif self._raw_bytes + len(payload) > self.RAW_BUFFER_BYTES:
+                    self._raw_refusing = True
+                    self._finish_raw_locked(record, 'not_applied', 'raw_buffer_limit')
+                else:
+                    record.payload = payload
+                    self._raw_pending[seq] = record
+                    self._raw_bytes += len(payload)
+                    self._arm_raw_locked()
+        self.flush_raw_input()
+        with self.coordinator.condition:
+            return self._raw_receipt(record)
+
+    def flush_raw_input(self):
+        """Future C1 driver pumps after finish/bounded poll, never after expiry.
+
+        Nonblocking on the physical lock: admission and the independent timer
+        remain responsive while the original CLI transaction owns that lock.
+        """
+        if not self.write_lock.acquire(blocking=False):
+            return ()
+        completed = []
+        try:
+            while True:
+                with self.coordinator.condition:
+                    self._expire_raw_locked()
+                    if not self._raw_pending:
+                        break
+                    if not self.connected or not self._snapshot_ready:
+                        self._close_raw_locked('connection_changed')
+                        break
+                    if self.coordinator.current is not None:
+                        break
+                    record = next(iter(self._raw_pending.values()))
+                try:
+                    reason = self.adapter.input_safety_reason()
+                except Exception:
+                    reason = 'input_unknown'
+                with self.coordinator.condition:
+                    self._expire_raw_locked()
+                    if record.state != 'held':
+                        break
+                    if not self.connected or record.epoch != self._epoch:
+                        self._close_raw_locked('connection_changed')
+                        break
+                    if reason or self.coordinator.current is not None:
+                        break
+                    payload = record.payload
+                    if not self._ledger.claim_for_write(record.epoch, record.seq, b'\x01' + payload):
+                        break
+                    # Claim is the first-byte submission boundary, as in the
+                    # original adapter. After this, zero bytes cannot be promised.
+                    self._raw_pending.pop(record.seq)
+                    self._raw_bytes -= len(payload)
+                    record.payload = None
+                    record.state = 'writing'
+                    self._raw_inflight = record
+                    writer = self._writer
+                failed = True
+                try:
+                    writer(payload)
+                    failed = False
+                except Exception:
+                    pass
+                finally:
+                    with self.coordinator.condition:
+                        self._expire_raw_locked()
+                        if failed or not self.connected or record.epoch != self._epoch:
+                            self._finish_raw_locked(record, 'unknown', 'write_unconfirmed')
+                            self._close_raw_locked('write_unconfirmed')
+                        else:
+                            self._finish_raw_locked(record, 'applied')
+                        self._raw_inflight = None
+                        if not self._raw_pending:
+                            self._cancel_raw_timer_locked()
+                        completed.append(self._raw_receipt(record))
+        finally:
+            self.write_lock.release()
+        return tuple(completed)
+
+    def raw_results(self, limit=32):
+        if type(limit) is not int or limit < 1:
+            return ()
+        with self.coordinator.condition:
+            self._expire_raw_locked()
+            return tuple(self._raw_receipt(r) for r in self._raw_records.values()
+                         if r.state in self.RAW_FINAL)[:min(limit, self._capacity)]
+
+    def ack_raw_result(self, epoch, seq):
+        if type(epoch) is not str or type(seq) is not int or not 0 < seq <= self.MAX_SEQUENCE:
+            return False
+        with self.coordinator.condition:
+            record = self._raw_records.get((epoch, seq))
+            if record is None or record.state not in self.RAW_FINAL:
+                return False
+            del self._raw_records[(epoch, seq)]
+            return True
+
+    def resume_raw_input(self):
+        """Explicit user decision after viewing returns; never called by retry."""
+        with self.coordinator.condition:
+            if (not self.raw_key_enabled or not self.connected or not self._snapshot_ready
+                    or self._raw_pending or self._raw_inflight is not None
+                    or self._ledger.has_unknown or len(self._raw_records) >= self._capacity):
+                return False
+            self._raw_refusing = False
+            return True

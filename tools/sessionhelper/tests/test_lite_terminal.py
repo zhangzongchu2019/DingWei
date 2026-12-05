@@ -86,10 +86,16 @@ class RecordingLock:
         self.lock = threading.Lock()
         self.contended = threading.Event()
 
-    def __enter__(self):
+    def acquire(self, blocking=True):
         if self.lock.locked():
             self.contended.set()
-        self.lock.acquire()
+        return self.lock.acquire(blocking)
+
+    def release(self):
+        self.lock.release()
+
+    def __enter__(self):
+        self.acquire()
         return self
 
     def __exit__(self, *args):
@@ -402,10 +408,327 @@ class BoundKernelTests(unittest.TestCase):
         self.assertEqual(kernel.apply_human_input(epoch, 1, b'').state, 'invalid_input')
         self.assertEqual(kernel.apply_human_input(epoch, 1, b'x'*(32768+1)).state, 'invalid_input')
         self.assertEqual(kernel.apply_human_input(epoch, 1, b'x', raw=True).state, 'raw_mode_disabled')
-        adapter2, raw_kernel = self.make(raw=True)
-        epoch2 = self.ready(adapter2, raw_kernel)
-        self.assertEqual(raw_kernel.apply_human_input(epoch2, 1, b'\r', raw=True).state, 'raw_policy_pending')
-        self.assertEqual(adapter.child.parts+adapter2.child.parts, [], 'L05_RAW_UNAPPROVED_WRITES_ZERO')
+        self.assertEqual(adapter.child.parts, [], 'L05_RAW_DEFAULT_WRITES_ZERO')
 
 
-if __name__ == '__main__': unittest.main()
+
+
+class ManualClock:
+    class Handle:
+        def __init__(self, due, callback):
+            self.due, self.callback = due, callback
+            self.cancelled = self.fired = False
+        def cancel(self):
+            self.cancelled = True
+
+    def __init__(self):
+        self.now = 0.0
+        self.handles = []
+
+    def __call__(self):
+        return self.now
+
+    def schedule(self, delay, callback):
+        handle = self.Handle(self.now + delay, callback)
+        self.handles.append(handle)
+        return handle
+
+    def advance(self, duration):
+        target = self.now + duration
+        while True:
+            due = [h for h in self.handles if not h.cancelled and not h.fired and h.due <= target]
+            if not due:
+                break
+            handle = min(due, key=lambda h: h.due)
+            self.now = handle.due
+            handle.fired = True
+            handle.callback()
+        self.now = target
+
+
+class RawKernelTests(unittest.TestCase):
+    ready = BoundKernelTests.ready
+    thread = BoundKernelTests.thread
+    finish_thread = BoundKernelTests.finish_thread
+
+    def make(self, capacity=4096, real_timer=False):
+        adapter, _ = BoundKernelTests.make(self)
+        clock = ManualClock()
+        kwargs = {} if real_timer else {'clock': clock, 'schedule': clock.schedule}
+        kernel = LiteTerminalInput(adapter, raw_key_enabled=True, receipt_capacity=capacity, **kwargs)
+        self.addCleanup(kernel.disconnect)
+        return adapter, kernel, clock
+
+    def held(self, adapter, kernel):
+        epoch = self.ready(adapter, kernel)
+        tx = adapter.injection_safety.begin('synthetic-held-transaction')
+        self.addCleanup(lambda: adapter.injection_safety.finish(tx, False))
+        return epoch, tx
+
+    def test_raw_enabled_single_write_and_closed_c1_results(self):
+        adapter, kernel, clock = self.make()
+        epoch = self.ready(adapter, kernel)
+        result = kernel.apply_human_input(epoch, 1, b'x\r', raw=True)
+        self.assertEqual(result.state, 'applied')
+        self.assertEqual(result.c1_result()['result'], 'applied')
+        self.assertFalse(result.c1_result()['manual_resend_allowed'])
+        kernel.apply_human_input(epoch, 1, b'x\r', raw=True)
+        self.assertEqual(adapter.child.parts, [b'x\r'], 'L05_RAW_AT_MOST_ONCE')
+        for state in ('held', 'writing', 'deferred', 'not_ready'):
+            from sessionhelper.lite_terminal import InputReceipt
+            with self.assertRaises(ValueError):
+                InputReceipt(epoch, 2, state, 1).c1_result()
+        clock.advance(3)
+        self.assertEqual(adapter.child.parts, [b'x\r'])
+
+    def test_hard_two_seconds_and_no_expired_enter_replay(self):
+        adapter, kernel, clock = self.make()
+        epoch, tx = self.held(adapter, kernel)
+        self.assertEqual(kernel.apply_human_input(epoch, 1, b'old\r', raw=True).state, 'held')
+        clock.advance(1.999)
+        self.assertEqual(kernel.raw_results(), ())
+        clock.advance(.001)
+        result = kernel.raw_results()[0]
+        self.assertEqual(result.state, 'not_applied', 'L05_RAW_HARD_2S_UNAPPLIED')
+        self.assertEqual(result.c1_result()['message'], '未应用，可由你决定重发。')
+        self.assertTrue(result.c1_result()['manual_resend_allowed'])
+        self.assertEqual(kernel._raw_bytes, 0, 'L05_RAW_TIMEOUT_CLEARS_BYTES')
+        adapter.injection_safety.finish(tx, True)
+        kernel.flush_raw_input()
+        clock.advance(5)
+        kernel.apply_human_input(epoch, 1, b'old\r', raw=True)
+        self.assertEqual(adapter.child.parts, [], 'L05_RAW_EXPIRED_ENTER_NEVER_REPLAYED')
+        self.assertTrue(all(r.payload is None for r in kernel._raw_records.values()))
+
+    def test_original_five_second_prepare_crosses_raw_deadline(self):
+        from unittest import mock
+        from types import SimpleNamespace
+        import sessionhelper.injection_safety as safety
+        adapter, kernel, clock = self.make()
+        epoch = self.ready(adapter, kernel)
+        kernel.receive_control({'stage':'view_state', 'epoch':epoch, 'control_seq':2,
+                                'version':2, 'active':True})
+        with mock.patch.object(safety, 'time', SimpleNamespace(monotonic=clock)):
+            delivery = self.thread(lambda: adapter.inject_text('D'))
+            try:
+                prepare = adapter.injection_safety.events.get(timeout=3)
+                with adapter.injection_safety.condition:
+                    self.assertEqual(adapter.injection_safety.current['state'], 'waiting')
+                self.assertEqual(prepare['data']['stage'], 'prepare')
+                kernel.apply_human_input(epoch, 1, b'R\r', raw=True)
+                clock.advance(2)
+                self.assertEqual(kernel.raw_results()[0].state, 'not_applied',
+                                 'L05_RAW_2S_WITH_ORIGINAL_BEGIN_5S')
+                self.assertTrue(delivery[0].is_alive())
+                clock.advance(2.999)
+                self.assertTrue(kernel.receive_control({'stage':'grant','epoch':epoch,
+                                'control_seq':3,'transaction':prepare['data']['transaction']}))
+                _, errors = self.finish_thread(delivery)
+                self.assertEqual(errors, [])
+                kernel.flush_raw_input()
+                self.assertEqual(adapter.child.parts, [b'D', b'\r'],
+                                 'L05_RAW_EXPIRED_NOT_FLUSHED_AT_LATE_FINISH')
+            finally:
+                kernel.disconnect()
+                self.finish_thread(delivery)
+
+    def test_started_write_unknown_queued_keys_unapplied_and_late_success_stays_unknown(self):
+        adapter, kernel, clock = self.make()
+        entered, release = threading.Event(), threading.Event()
+        def blocked(payload):
+            adapter.child.parts.append(payload[:1])
+            entered.set()
+            if not release.wait(3):
+                raise RuntimeError('fixture release')
+        epoch = self.ready(adapter, kernel, blocked)
+        writing = self.thread(lambda: kernel.apply_human_input(epoch, 1, b'first\r', raw=True))
+        try:
+            self.assertTrue(entered.wait(3))
+            self.assertEqual(kernel.apply_human_input(epoch, 2, b'next\r', raw=True).state, 'held')
+            clock.advance(2)
+            results = {r.input_seq:r for r in kernel.raw_results()}
+            self.assertEqual(results[1].state, 'unknown', 'L05_RAW_STARTED_TIMEOUT_IS_UNKNOWN')
+            self.assertEqual(results[2].state, 'not_applied')
+            self.assertEqual(results[1].c1_result()['message'], '未知，请先查看终端；勿自动重发。')
+            self.assertFalse(results[1].c1_result()['manual_resend_allowed'])
+            self.assertFalse(kernel.resume_raw_input())
+        finally:
+            release.set()
+        replies, errors = self.finish_thread(writing)
+        self.assertEqual(errors, [])
+        self.assertEqual(replies[0].state, 'unknown', 'L05_RAW_LATE_SUCCESS_CANNOT_REWRITE_UNKNOWN')
+        kernel.apply_human_input(epoch, 1, b'first\r', raw=True)
+        kernel.flush_raw_input()
+        self.assertEqual(adapter.child.parts, [b'f'], 'L05_RAW_UNKNOWN_NO_REPLAY')
+
+    def test_original_physical_write_does_not_block_admission_timer_or_interleave(self):
+        for expired in (False, True):
+            with self.subTest(expired=expired):
+                adapter, kernel, clock = self.make()
+                epoch = self.ready(adapter, kernel)
+                entered, release = threading.Event(), threading.Event()
+                def send(data):
+                    if data == b'D':
+                        entered.set()
+                        if not release.wait(3):
+                            raise RuntimeError('fixture release')
+                adapter.child.on_send = send
+                delivery = self.thread(lambda: adapter.inject_text('D'))
+                try:
+                    self.assertTrue(entered.wait(3))
+                    self.assertEqual(kernel.apply_human_input(epoch, 1, b'R\r', raw=True).state, 'held')
+                    if expired:
+                        clock.advance(2)
+                        self.assertEqual(kernel.raw_results()[0].state, 'not_applied',
+                                         'L05_RAW_TIMER_INDEPENDENT_OF_ORIGINAL_WRITE_LOCK')
+                    self.assertEqual(adapter.child.parts, [b'D'])
+                finally:
+                    release.set()
+                _, errors = self.finish_thread(delivery)
+                self.assertEqual(errors, [])
+                kernel.flush_raw_input()
+                expected = [b'D', b'\r'] + ([] if expired else [b'R\r'])
+                self.assertEqual(adapter.child.parts, expected, 'L05_RAW_AND_ORIGINAL_PHYSICAL_BYTES_SERIAL')
+
+    def test_manual_resume_uses_new_seq_without_advancing_applied_over_unapplied(self):
+        adapter, kernel, clock = self.make()
+        epoch, tx = self.held(adapter, kernel)
+        kernel.apply_human_input(epoch, 1, b'old\r', raw=True)
+        clock.advance(2)
+        adapter.injection_safety.finish(tx, True)
+        self.assertEqual(kernel.apply_human_input(epoch, 2, b'refused', raw=True).state, 'not_applied')
+        self.assertTrue(kernel.resume_raw_input())
+        self.assertEqual(kernel.apply_human_input(epoch, 1, b'old\r', raw=True).state, 'not_applied')
+        result = kernel.apply_human_input(epoch, 3, b'user-decided', raw=True)
+        self.assertEqual(result.state, 'applied')
+        self.assertEqual(result.applied_seq, 0, 'L05_RAW_APPLIED_CURSOR_DOES_NOT_ACK_UNAPPLIED')
+        self.assertEqual(adapter.child.parts, [b'user-decided'], 'L05_RAW_RESUME_NEVER_REPLAYS_OLD_KEYS')
+
+    def test_finish_before_deadline_flushes_in_order(self):
+        adapter, kernel, clock = self.make()
+        epoch, tx = self.held(adapter, kernel)
+        kernel.apply_human_input(epoch, 1, b'a', raw=True)
+        kernel.apply_human_input(epoch, 2, b'b\r', raw=True)
+        clock.advance(1)
+        adapter.injection_safety.finish(tx, True)
+        kernel.flush_raw_input()
+        self.assertEqual([r.state for r in kernel.raw_results()], ['applied', 'applied'])
+        self.assertEqual(adapter.child.parts, [b'a', b'b\r'], 'L05_RAW_ORDERED_FLUSH_BEFORE_DEADLINE')
+        clock.advance(2)
+        self.assertEqual([r.state for r in kernel.raw_results()], ['applied', 'applied'])
+
+    def test_four_kib_limit_does_not_silently_discard_existing_keys(self):
+        adapter, kernel, clock = self.make()
+        epoch, tx = self.held(adapter, kernel)
+        self.assertEqual(kernel.apply_human_input(epoch, 1, b'x'*4096, raw=True).state, 'held')
+        over = kernel.apply_human_input(epoch, 2, b'y', raw=True)
+        self.assertEqual(over.state, 'not_applied', 'L05_RAW_MAX_4096_BYTES')
+        self.assertEqual(over.reason, 'raw_buffer_limit')
+        self.assertEqual(kernel._raw_bytes, 4096)
+        clock.advance(2)
+        self.assertEqual({r.input_seq:r.state for r in kernel.raw_results()}, {1:'not_applied',2:'not_applied'})
+        self.assertEqual(adapter.child.parts, [])
+
+    def test_result_backpressure_keeps_unacked_results(self):
+        adapter, kernel, clock = self.make(capacity=2)
+        epoch = self.ready(adapter, kernel)
+        for seq in (1, 2):
+            self.assertEqual(kernel.apply_human_input(epoch, seq, b'x', raw=True).state, 'applied')
+        self.assertEqual(kernel.apply_human_input(epoch, 3, b'z', raw=True).state, 'receipt_limit')
+        self.assertEqual(len(kernel.raw_results()), 2, 'L05_RAW_RESULTS_NOT_SILENTLY_EVICTED')
+        self.assertFalse(kernel.ack_raw_result(epoch, True))
+        self.assertTrue(kernel.ack_raw_result(epoch, 1))
+        self.assertEqual(kernel.apply_human_input(epoch, 3, b'z', raw=True).state, 'applied')
+        self.assertEqual(kernel.apply_human_input(epoch, 1, b'x', raw=True).state, 'receipt_limit')
+        self.assertTrue(kernel.ack_raw_result(epoch, 2))
+        self.assertEqual(kernel.apply_human_input(epoch, 1, b'x', raw=True).state, 'stale_seq')
+        self.assertEqual(adapter.child.parts, [b'x',b'x',b'z'])
+
+    def test_mode_is_immutable_for_same_seq(self):
+        adapter, kernel, clock = self.make()
+        epoch, tx = self.held(adapter, kernel)
+        self.assertEqual(kernel.apply_human_input(epoch, 1, b'x').state, 'deferred')
+        self.assertEqual(kernel.apply_human_input(epoch, 1, b'x', raw=True).state, 'conflict',
+                         'L05_RAW_MODE_CHANGE_NOT_AUTHORITY')
+        self.assertEqual(adapter.child.parts, [])
+
+    def test_raw_probe_cannot_outlive_deadline_or_disconnect(self):
+        for expire in (True, False):
+            with self.subTest(expire=expire):
+                adapter, kernel, clock = self.make()
+                epoch = self.ready(adapter, kernel)
+                def probe():
+                    if expire:
+                        clock.advance(2)
+                    else:
+                        kernel.disconnect()
+                    return ''
+                adapter.input_safety_reason = probe
+                self.assertEqual(kernel.apply_human_input(epoch, 1, b'x', raw=True).state, 'not_applied')
+                self.assertEqual(adapter.child.parts, [], 'L05_RAW_FIRST_BYTE_RECHECK_DEADLINE')
+
+    def test_raw_keeps_original_modal_and_draft_guards(self):
+        for reason in ('modal','draft'):
+            with self.subTest(reason=reason):
+                adapter, kernel, clock = self.make()
+                epoch = self.ready(adapter, kernel)
+                adapter.input_safety_reason = lambda: reason
+                self.assertEqual(kernel.apply_human_input(epoch, 1, b'x', raw=True).state, 'held')
+                clock.advance(2)
+                self.assertEqual(kernel.raw_results()[0].state, 'not_applied')
+                self.assertEqual(adapter.child.parts, [], 'L05_RAW_ORIGINAL_MODAL_DRAFT_GUARD')
+
+    def test_disconnect_returns_old_results_without_moving_input_to_new_writer(self):
+        adapter, kernel, clock = self.make()
+        old, tx = self.held(adapter, kernel)
+        kernel.apply_human_input(old, 1, b'old', raw=True)
+        kernel.disconnect()
+        new_parts = []
+        new = self.ready(adapter, kernel, new_parts.append)
+        self.assertEqual(kernel.apply_human_input(old, 1, b'old', raw=True).state, 'not_applied')
+        self.assertEqual(kernel.apply_human_input(new, 1, b'new', raw=True).state, 'applied')
+        results = {(r.epoch,r.input_seq):r.state for r in kernel.raw_results()}
+        self.assertEqual(results, {(old,1):'not_applied',(new,1):'applied'})
+        self.assertEqual(new_parts, [b'new'], 'L05_RAW_OLD_INSTANCE_KEYS_NEVER_REBOUND')
+
+    def test_stale_timer_cannot_expire_new_connection(self):
+        adapter, kernel, clock = self.make()
+        old, tx = self.held(adapter, kernel)
+        kernel.apply_human_input(old, 1, b'old', raw=True)
+        stale_timer = clock.handles[-1]
+        kernel.disconnect()
+        new, new_tx = self.held(adapter, kernel)
+        kernel.apply_human_input(new, 1, b'new', raw=True)
+        stale_timer.callback()
+        self.assertEqual(kernel._raw_records[(new,1)].state, 'held', 'L05_RAW_STALE_TIMER_FENCED')
+        clock.advance(2)
+        self.assertEqual(kernel._raw_records[(new,1)].state, 'not_applied')
+
+    def test_real_timer_returns_held_keys_without_polling(self):
+        adapter, kernel, _ = self.make(real_timer=True)
+        epoch, tx = self.held(adapter, kernel)
+        self.assertEqual(kernel.apply_human_input(epoch, 1, b'x', raw=True).state, 'held')
+        with adapter.injection_safety.condition:
+            observed = adapter.injection_safety.condition.wait_for(
+                lambda: kernel._raw_records[(epoch,1)].state == 'not_applied', 3)
+        self.assertTrue(observed, 'L05_RAW_TIMER_EXPIRES_WITHOUT_POLL')
+        self.assertEqual(adapter.child.parts, [])
+
+    def test_partial_io_error_is_unknown_without_exception_text(self):
+        adapter, kernel, clock = self.make()
+        def partial(payload):
+            adapter.child.parts.append(payload[:1])
+            raise OSError('SYNTHETIC_PRIVATE_ERROR')
+        epoch = self.ready(adapter, kernel, partial)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            result = kernel.apply_human_input(epoch, 1, b'secret\r', raw=True)
+        self.assertEqual(result.state, 'unknown')
+        self.assertNotIn('PRIVATE_ERROR', repr(result)+out.getvalue())
+        self.assertNotIn('secret', repr(result)+out.getvalue())
+        self.assertEqual(kernel.apply_human_input(epoch, 1, b'secret\r', raw=True).state, 'unknown')
+        self.assertEqual(adapter.child.parts, [b's'])
+
+
+if __name__ == '__main__':
+    unittest.main()
