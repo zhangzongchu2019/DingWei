@@ -12,7 +12,8 @@
   · socket 不可用时**失败并明说，绝不回落旧 WS 路径**（回落等于绕过 M2、且留着凭据暴露）
 
 回执分 accepted／unknown／definitive_failure；local_queued 只承诺本地持久受理。
-unknown 保留 request_id，使用 --status 查询，不自动重发或换新 ID。
+unknown 保留 request_id，使用 --status 查询本地受理投影，不自动重发或换新 ID。
+实时 Hub 投递状态只对内部 delivery_id 提供：使用 --backlog DELIVERY_ID。
 """
 import json
 import os
@@ -216,7 +217,7 @@ def ipc_send(to: str, body: str, request_id=None, *, status=False, backlog=False
         resp['_caller_request_id']=rid
         return resp
     except (OSError,ValueError,ImportError):
-        return {'ok':False,'outcome':unknown,'request_id':rid,'error':'IPC socket unavailable; set SH_MCP_IPC_SOCK or DINGWEI_MCP_IPC_SOCK; keep request_id and query status, do not blindly resend'}
+        return {'ok':False,'outcome':unknown,'request_id':rid,'error':'IPC socket unavailable; set SH_MCP_IPC_SOCK or DINGWEI_MCP_IPC_SOCK; keep request_id; --status reads local acceptance only, use --backlog DELIVERY_ID for live Hub state; do not blindly resend'}
     finally:sock.close()
 
 
@@ -327,8 +328,9 @@ def main() -> None:
         sys.exit(0 if out.get('ok') else 1 if out.get('status') in ('denied','unsupported','invalid_delivery_id') else 2)
     if len(args)==2 and args[0]=='--status':
         resp=ipc_send('','',args[1],status=True)
+        print('--status 仅读取 request_id 的本地受理投影；实时 Hub 状态请使用 --backlog DELIVERY_ID',file=sys.stderr)
     else:
-        if len(args)<2:sys.exit('usage: send.py target [--request-id ID] body | --file PATH; send.py --status ID; send.py --backlog DELIVERY_ID; send.py --withdraw DELIVERY_ID')
+        if len(args)<2:sys.exit('usage: send.py target [--request-id ID] body | --file PATH; send.py --status REQUEST_ID (local acceptance only); send.py --backlog DELIVERY_ID (live Hub query); send.py --withdraw DELIVERY_ID')
         if unsupported_sub_agent_target(args[0]):sys.exit('发送失败：三段及以上子 Agent 目标当前不受支持；未降级为父会话，未发送。')
         recipient=complete_addr(args[0])
         try:

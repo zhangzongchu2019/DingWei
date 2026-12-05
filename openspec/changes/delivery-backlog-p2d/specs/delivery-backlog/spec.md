@@ -3,15 +3,19 @@
 ## MODIFIED Requirements
 
 ### Requirement: DBL-003 统一呈现与兼容
-send.py 与 Console SHALL 呈现同一合并对象，超30分钟提示、超4小时告警并可配置。观测与状态查询 MUST 保持 accepted／unknown／definitive_failure 的原 rc 与受理事实；显式 --status 可在本地 journal 已有内部 delivery_id 时经既有连接做有界状态查询，失败或撤权不得覆盖原结果、缓存越权视图或重发正文。原发送受理 MUST NOT 因该查询增加等待。撤回由 DBL-005 约束，不自动重发或终止长期离线投递。
+send.py 与 Console SHALL 呈现同一合并对象，超30分钟提示、超4小时告警并可配置。观测与状态查询 MUST 保持 accepted／unknown／definitive_failure 的原 rc 与受理事实。显式 --status REQUEST_ID MUST 只读 caller request_id 的本地受理投影，不得发起 Hub 状态 RPC；自动恢复轮询同样只读本地。显式 --backlog DELIVERY_ID／delivery_status_v1 MUST 仅按内部 delivery_id 经既有连接做有界实时 Hub 查询，失败或撤权不得缓存越权视图或重发正文。原发送受理与恢复 MUST NOT 因状态查询增加等待。撤回由 DBL-005 约束，不自动重发或终止长期离线投递。
 
 #### Scenario: 混合版本与超阈
 - **WHEN** 新旧 helper/send.py 混用且排队年龄越阈或快照失效
 - **THEN** rc 与原受理事实相同，唯一权威字段可复核，未知不显示零，告警不终止投递或自动重发
 
 #### Scenario: 积压读取挂起不拖慢原查单
-- **WHEN** 本地已有 accepted 与 delivery_id，而附加 Hub 状态查询延迟、超时或拒绝
-- **THEN** 查询受既有有界预算约束，原 accepted 与 rc 保持，附加对象省略，正文与 delivery_id 不重发；原发送受理路径不发起该查询
+- **WHEN** 本地已有 accepted 与 delivery_id，而 Hub 状态 RPC 将会延迟、超时或拒绝
+- **THEN** --status 与自动恢复均不发起该 RPC，本地 accepted 与原 rc 保持，正文与 delivery_id 不重发
+
+#### Scenario: delivery_id 显式实时查询保持有界
+- **WHEN** 用户以 --backlog 或 delivery_status_v1 查询内部 delivery_id，而 Hub 状态 RPC 成功、延迟、超时或拒绝
+- **THEN** 该入口发起一次既有有界实时查询并按结果或 unknown 返回；它不得改走 request_id 本地投影、重发正文或影响原发送受理
 
 ## ADDED Requirements
 
