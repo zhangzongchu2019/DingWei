@@ -51,3 +51,5 @@ OpenSpec strict：交件SOURCE rc0，94/94。
 ## 证据与复核
 
 `COMMANDS.md` 给复跑入口；每次大门之前的df原文随RUN归档。原始日志以.gz保存，MANIFEST同时记录压缩件与解压原文SHA。`VERIFY.py --git-head` 核所有清单文件均确实入Git，SHA256SUMS另核，SOURCE至交件tip仅文档/任务进度变化。最终须独立全新克隆复核这两门，避免*.log忽略导致再漏件。
+
+远端首个证据tip `cc34e9cb412ae3aa0c682494a6260c7318ae30aa` 已经独立新SSH稀疏克隆：VERIFY --git-head rc0（133件、Git树逐件核），sha256sum --strict -c rc0（134项），SOURCE至tip零产品差，检出status空。原文与坐标FRESH-FIRST.json已补入；最终追加tip仍须再独立克隆核验后才报。

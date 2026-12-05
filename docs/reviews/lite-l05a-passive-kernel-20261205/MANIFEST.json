@@ -6,8 +6,8 @@
   },
   {
     "path": "REPORT.md",
-    "size": 5512,
-    "sha256": "832a271c823dd3a5febb1d5f041f80845bc1a0bf549f905b2cf6ffc598041814"
+    "size": 5848,
+    "sha256": "7b394666eee4d9fc247cc3f30fbe4c3a8ee02042993350e09037d5724a23648f"
   },
   {
     "path": "REPRO-MUTATIONS.py",
@@ -28,6 +28,11 @@
     "path": "evidence/FINAL-SUMMARY.json",
     "size": 3856,
     "sha256": "0a8d9275ae2945a91201ad8c9b7181a04b5871d64de52822e526f0185d3deebd"
+  },
+  {
+    "path": "evidence/FRESH-FIRST.json",
+    "size": 258,
+    "sha256": "e8ebd4763052b0ebb0a631aa35abf841baec344964e4350f226b785473c1e149"
   },
   {
     "path": "evidence/SCOPE.json",
@@ -422,6 +427,20 @@
     "sha256": "690553c8022a88450d20e27456ec6175b4b17b84cdab520d59177237139f0a6e",
     "original_sha256": "ce67dc5dda9b92a2086e13d6726f54df57c6ae210b1e945979d2dc2e4f452706",
     "original_size": 3787
+  },
+  {
+    "path": "evidence/fresh-first-sha.log.gz",
+    "size": 775,
+    "sha256": "4f448f4ca2428a80d5eb40e6d32194a4ea23d4bc83c05af9674141b15b6610e1",
+    "original_sha256": "2f3d5c1be9ec37d04b1c9c0c42f74138e6d0bfc9caf75aa7ed2eb6c57de38120",
+    "original_size": 5836
+  },
+  {
+    "path": "evidence/fresh-first-verify.log.gz",
+    "size": 112,
+    "sha256": "28377c2bbc953bb670060f0250197f8ed846f8bcfe94901ac4f9a74128ecbf0b",
+    "original_sha256": "02e8d5cd5000b999d8434b143144e1744f5a1fcaa563ed483e873c4d3d008bd2",
+    "original_size": 92
   },
   {
     "path": "evidence/kernel-focused-expanded-df.txt",
