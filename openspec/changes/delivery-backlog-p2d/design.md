@@ -28,3 +28,8 @@ CLI 复用既有认证 IPC／WS 连接，`send.py --withdraw` 不写 caller 发�
 
 ## lite L04／P2f（P2d-c，仅草案）
 版本化状态与撤回 JSON 仅含公共字段；撤回 result 闭集为 withdrawn／already_withdrawn／withdrawing／not_withdrawable／upgrade_required／denied／unknown。P2f 另单实现外部接口和授权，不在本批接受 dw-ext_。
+
+## P2d-c 呈现投影
+`delivery_update` 加性携带与 send.py 相同的公共 `delivery_state/queue_position/terminal_reason/withdrawn`。实时发布路径不另查队列位置，故该字段未知时为 null，绝不以 0 冒充；明确状态查询仍可返回真实一基位置。Console 的 integrated View 只读显示 withdrawing、withdrawn、not_withdrawable 与未知状态，旧缺字段事件和旧 cancelled 继续按原合同显示，不增加撤回写按钮。
+
+Hub 撤回线协议继续保持旧四字段，避免旧 helper 的严格闭集把新 Hub 加性字段误判为 unknown。新 helper 严格接受旧四字段或后续六字段之一，拒绝额外私有字段、未知状态及 ok／withdrawn／state 矛盾；给 CLI 的公共投影按结果本身能确定的公共状态补齐 `delivery_state/terminal_reason`，denied 等不能确定持久状态的结果保持 unknown。所有结果文案均明确不自动重发。L04／P2f 的版本化外部六字段形状仅属草案，不回写当前 Hub 线协议。

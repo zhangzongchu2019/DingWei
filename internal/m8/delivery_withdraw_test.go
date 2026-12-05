@@ -120,11 +120,26 @@ func withdrawRequest(id, nonce string) model.Envelope {
 	return model.Envelope{Meta: map[string]any{"type": "delivery_withdraw_request_v1", "delivery_id": id, "nonce": nonce, "no_mirror": true}}
 }
 
+func assertWithdrawPresentationEvent(t *testing.T, events <-chan string, state, status string) {
+	t.Helper()
+	select {
+	case raw := <-events:
+		var event map[string]any
+		if json.Unmarshal([]byte(raw), &event) != nil || event["delivery_state"] != state || event["delivery_status"] != status || event["withdrawn"] != (state == "withdrawn") {
+			t.Fatalf("P2D_CONSOLE_WITHDRAW_EVENT state=%v status=%v withdrawn=%v raw=%s", event["delivery_state"], event["delivery_status"], event["withdrawn"], raw)
+		}
+	case <-time.After(2 * time.Second):
+		t.Fatal("P2D_CONSOLE_WITHDRAW_EVENT timeout")
+	}
+}
+
 func TestDeliveryWithdrawQueuedWinsBeforeClaim(t *testing.T) {
 	e := newWithdrawEnv(t)
 	id := "dw-dlv_" + strings.Repeat("a", 32)
 	nonce := strings.Repeat("1", 32)
 	e.enqueue(t, id, "queued")
+	_, events, unsubscribe := e.h.subscribeSessionEvents(e.target.keyID, e.target.sessionName, "queued-withdraw-presentation")
+	defer unsubscribe()
 	if !e.h.handleDeliveryWithdrawControl(e.ctx, e.source, withdrawRequest(id, nonce)) {
 		t.Fatal("withdraw control not consumed")
 	}
@@ -136,6 +151,7 @@ func TestDeliveryWithdrawQueuedWinsBeforeClaim(t *testing.T) {
 	if outcome["status"] != "withdrawn" || outcome["withdrawn"] != true {
 		t.Fatalf("P2D_QUEUED_WITHDRAW %+v", outcome)
 	}
+	assertWithdrawPresentationEvent(t, events, "withdrawn", "withdrawn")
 	claimed, err := e.h.Repo.ClaimSessionDelivery(e.ctx, e.target.keyID, e.target.sessionName, time.Now())
 	if err != nil || claimed != nil {
 		t.Fatalf("P2D_WITHDRAWN_BODY_CLAIMED %+v %v", claimed, err)
@@ -240,13 +256,17 @@ func TestDeliveryWithdrawNotWithdrawableNeverRequeues(t *testing.T) {
 	id := "dw-dlv_" + strings.Repeat("e", 32)
 	nonce := strings.Repeat("5", 32)
 	e.enqueue(t, id, "sent")
+	_, events, unsubscribe := e.h.subscribeSessionEvents(e.target.keyID, e.target.sessionName, "refused-withdraw-presentation")
+	defer unsubscribe()
 	e.h.handleDeliveryWithdrawControl(e.ctx, e.source, withdrawRequest(id, nonce))
 	_ = e.targetWS.read(t)
+	assertWithdrawPresentationEvent(t, events, "withdrawing", "withdrawing")
 	e.h.handleSessionDeliveryWithdrawAck(e.ctx, e.target, model.Envelope{Meta: map[string]any{"type": "delivery_withdraw_ack_v1", "delivery_id": id, "nonce": nonce, "result": "not_withdrawable"}})
 	result := e.sourceWS.read(t)
 	if result.Meta["result"].(map[string]any)["status"] != "not_withdrawable" {
 		t.Fatalf("P2D_NOT_WITHDRAWABLE_RESULT %+v", result.Meta)
 	}
+	assertWithdrawPresentationEvent(t, events, "admission_unknown", "not_withdrawable")
 	d, _ := e.h.Repo.GetSessionDelivery(e.ctx, id)
 	if d.State != "admission_unknown" {
 		t.Fatalf("P2D_UNCERTAIN_NOT_PRESERVED %+v", d)

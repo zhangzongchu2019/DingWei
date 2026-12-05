@@ -1031,11 +1031,18 @@ func sessionDeliveryCancellable(state string) bool {
 }
 
 func deliveryUpdateEvent(messageID, deliveryID, deliveryState, stage, status, reason string, now time.Time) map[string]any {
+	publicState := publicDeliveryState(deliveryState)
 	event := map[string]any{
 		"schema_version": "delivery.v2", "kind": "delivery_update", "message_id": messageID,
 		"observed_delivery_id": deliveryID, "delivery_stage": stage,
 		"updated_at": now.UTC().Format(time.RFC3339Nano), "reason": reason,
 		"cancellable": sessionDeliveryCancellable(deliveryState), "interruptible": false,
+		// Console reads the same public Hub projection as send.py. Queue position
+		// is unknown here: computing it on the publish path would add storage
+		// waiting to delivery, so null is intentional and is not queue position 0.
+		"delivery_state": publicState, "queue_position": nil,
+		"terminal_reason": publicDeliveryTerminalReason(publicState, reason),
+		"withdrawn":       publicState == "withdrawn",
 	}
 	if status != "" {
 		event["delivery_status"] = status
