@@ -113,17 +113,20 @@ func (h *Hub) handleDeliveryWithdrawControl(ctx context.Context, c *sessionClien
 		capable = capable && current
 	}
 	if delivery.State == "withdrawing" {
+		if targetClient != nil && !capable {
+			h.writeDeliveryWithdrawResult(bounded, c, id, nonce, "upgrade_required")
+			return true
+		}
 		if capable {
 			h.backgroundWork("owned", func() { h.resumeSessionDeliveryWithdrawals(context.Background(), targetClient) })
 		}
 		h.writeDeliveryWithdrawResult(bounded, c, id, nonce, "withdrawing")
 		return true
 	}
-	if (delivery.State == "sent" || delivery.State == "delivered") && targetClient == nil {
-		h.writeDeliveryWithdrawResult(bounded, c, id, nonce, "unknown")
-		return true
-	}
-	if (delivery.State == "sent" || delivery.State == "delivered") && !capable {
+	// Only a present helper known to be old is rejected before creating an
+	// intent. Offline capability is unknowable: persist first, then resume on
+	// the next capable connection instead of losing a long-offline withdrawal.
+	if (delivery.State == "sent" || delivery.State == "delivered") && targetClient != nil && !capable {
 		h.writeDeliveryWithdrawResult(bounded, c, id, nonce, "upgrade_required")
 		return true
 	}
@@ -149,8 +152,16 @@ func (h *Hub) handleDeliveryWithdrawControl(ctx context.Context, c *sessionClien
 	}
 	// A pre-existing intent keeps its original nonce. Tell a newer caller that
 	// it is still pending rather than waiting on an ACK it cannot correlate.
-	if intent.Nonce != nonce || !capable {
+	if intent.Nonce != nonce {
 		h.writeDeliveryWithdrawResult(bounded, c, id, nonce, "withdrawing")
+		return true
+	}
+	if !capable {
+		status := "withdrawing"
+		if targetClient != nil {
+			status = "upgrade_required"
+		}
+		h.writeDeliveryWithdrawResult(bounded, c, id, nonce, status)
 		return true
 	}
 	if err := h.writeDeliveryWithdrawToHelper(bounded, targetClient, delivery, *intent); err != nil {

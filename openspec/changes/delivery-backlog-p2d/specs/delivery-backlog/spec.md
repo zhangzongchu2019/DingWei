@@ -45,6 +45,11 @@ Hub MUST 在既有发送方归属和当前授权检查后加性返回 delivery_s
 - **WHEN** helper 取消后 ACK 丢失、Hub/helper 重启、旧连接迟到 ACK，或目标为旧 helper
 - **THEN** 同 nonce 与 delivery_id 幂等续办，旧连接无效，withdrawing 不重发正文；旧版本初次请求不改成撤回成功并提示升级
 
+#### Scenario: 离线首次撤回也持久并续办
+- **WHEN** sent／delivered 的目标离线且无法确认 helper 版本，或目标随后以新能力重连
+- **THEN** 初次请求先持久 withdrawing、原 nonce、目标与非零连接代际并返回 withdrawing，不重入发送 worker；重连推进连接代际后按原 nonce 续办，ACK 后向原发送方回报结果
+- **AND** 在线旧 helper 只提示 upgrade_required，不虚构成功或丢弃持久意图
+
 #### Scenario: 撤回修改核不可变原身份
 - **WHEN** 同地址重建发送方或目标试图撤回原身份投递，或历史行缺少不可变身份
 - **THEN** Hub 在 CAS 前统一拒绝且原状态不变，不把地址级状态查询通过当作修改授权

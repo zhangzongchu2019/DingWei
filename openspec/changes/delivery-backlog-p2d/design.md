@@ -20,7 +20,7 @@
 
 实际线协议使用下划线类型名：发送方为 `delivery_withdraw_request_v1`／`delivery_withdraw_result_v1`，目标 helper 为 `delivery_withdraw_v1`／`delivery_withdraw_ack_v1`。初次请求的 32 位十六进制 nonce 同时作发送方关联值和持久撤回 nonce；已有 withdrawing 的重复请求不得替换原 nonce。结果只含 DBL-005 的公共闭集，不包含正文、内部错误或目标连接代际。
 
-queued／capability_pending 由 Hub 本地 CAS 直接落 withdrawn；sent／delivered 必须先取得当前目标连接的 `delivery_withdraw_v1` 能力。目标离线时初次 sent／delivered 请求返回 unknown，不虚构已知版本；已经持久化的 withdrawing 在离线期间保留，目标以新能力重连后先推进连接代际 fence，再按原 nonce 续办。helper 明确拒绝时 Hub 落 admission_unknown 而不重新排队；普通生命周期 ACK 不得覆盖 withdrawing／withdrawn。
+queued／capability_pending 由 Hub 本地 CAS 直接落 withdrawn。sent／delivered 的目标离线时无法判定 helper 版本，初次请求也必须先持久 withdrawing、原 nonce、目标与非零连接代际并返回 withdrawing；目标以新能力重连后先推进连接代际 fence，再按原 nonce 续办，ACK 后向原发送方回报结果。在线且已确认是旧 helper 的初次请求返回 upgrade_required，不虚构撤回能力；已有持久意图遇到旧 helper 同样提示升级且保留意图，不重入发送 worker。helper 明确拒绝时 Hub 落 admission_unknown 而不重新排队；普通生命周期 ACK 不得覆盖 withdrawing／withdrawn。
 
 状态与撤回都在读取权威字段或 CAS 前核持久 SourceAgentID／TargetAgentID 与当前不可变身份。任一ID不符或部分缺失时与不存在同口径拒绝；历史双缺失行只允许旧 phase／inbox_lag 观测，不返回四个新字段，也不得撤回。
 
