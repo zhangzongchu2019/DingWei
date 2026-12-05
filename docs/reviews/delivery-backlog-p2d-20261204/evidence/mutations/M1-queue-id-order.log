@@ -1,0 +1,9 @@
+--- FAIL: TestSessionDeliveryQueuePositionMatchesClaimOrder (0.39s)
+    session_delivery_status_test.go:28: QUEUE_POSITION fresh-a got=0xc000272928 want=2 err=<nil>
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store	0.415s
+FAIL
+
+MUTATION=M1-queue-id-order
+RC=1
+REQUIRED_ASSERTION=QUEUE_POSITION

@@ -1,0 +1,24 @@
+{
+  "pg-strict-store.json": {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/store",
+    "package_action": "pass",
+    "top_level": {
+      "pass": 478,
+      "fail": 0,
+      "skip": 5
+    },
+    "all_tests_and_subtests": {
+      "pass": 759,
+      "fail": 0,
+      "skip": 5
+    },
+    "failed": [],
+    "skipped": [
+      "TestConsoleTaskLegacyDODMigrationPendingProductionCount",
+      "TestConsoleTaskStartRequiresAcceptanceLinkPendingStartGateRuling",
+      "TestFeishuStickyOldHubMigrationRollbackCompatibility",
+      "TestR10OldR48HubUpgradeAndRollbackOnIsolatedCopy",
+      "TestR10RestartChildAuthority"
+    ]
+  }
+}

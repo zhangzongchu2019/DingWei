@@ -4,8 +4,8 @@
 - [x] T-01 实核现有 request_id／delivery_id 入口、阈值、SQLite 与旧 View cancel 边界，计划获组长核准。
 - [x] T-02 实现 Hub 权威四字段、Claim 同源 queue_position、公共终态原因和独立只读池。
 - [x] T-03 实现 --status 有界加性查询、闭集校验、--backlog 兼容及新旧 CLI rc 对照。
-- [ ] T-04 完成 store／m8／helper 专项、授权与慢查询测试、撤修刀、阈值与双引擎浏览器格。
-- [ ] T-05 交 P2d-a SOURCE、完整相关门、证据与检查点，coder56 复核另派。
+- [x] T-04 完成 store／m8／helper 专项、授权与慢查询测试、撤修刀、阈值与浏览器格（Chromium 10/0；WebKit 缺库 ENV NOT_RUN，完整双引擎归 T-11）。
+- [x] T-05 交 P2d-a SOURCE、完整相关门、证据与检查点，coder56 复核另派。
 
 ## P2d-b 撤回
 - [ ] T-06 SQLite 持久 withdrawing 迁移开写前报号；旧行和终态兼容。
