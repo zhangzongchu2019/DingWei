@@ -1,0 +1,17 @@
+{
+  "changed": [
+    "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+    "github.com/zhangzongchu2019/dingwei/internal/m8"
+  ],
+  "reverse_dependency_closure": [
+    "./cmd/workpulse",
+    "./internal/admin",
+    "./internal/m8",
+    "./view-service/console-hosted-page-fixture",
+    "./view-service/console-pwa-handler-fixture",
+    "./view-service/lite-external-console-fixture"
+  ],
+  "also_contract_package": "./internal/extconsole",
+  "GOMAXPROCS": "2",
+  "method": "go list all repository packages; select changed import path or any transitive dependency on it"
+}

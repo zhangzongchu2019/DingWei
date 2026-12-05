@@ -1,0 +1,21 @@
+{
+  "before": "2995607f5592f9ec25d718d8d394ddef42b44672",
+  "unchanged_probe_files": [
+    {
+      "path": "cmd/workpulse/lite_ext_routes_test.go",
+      "sha256": "d0847b6909a34b43e6e50765b1bab40d9667818dad7d0f7b54eceb3e3fe072e4",
+      "from_SOURCE": "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28"
+    },
+    {
+      "path": "cmd/workpulse/testdata/lite_ext_routes_main_c3423c47.json",
+      "sha256": "67bfc71120e841b42b1def6620320177c3d7edb7509f1da038cc362b814f5b1e",
+      "from_SOURCE": "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28"
+    },
+    {
+      "path": "internal/m8/external_console_routes_test.go",
+      "sha256": "915db6ccbb3a5fa90a6ffc8683dcf2f2730c59813ac1392f0b18703ad05ffc1a",
+      "from_SOURCE": "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28"
+    }
+  ],
+  "product_changes": []
+}

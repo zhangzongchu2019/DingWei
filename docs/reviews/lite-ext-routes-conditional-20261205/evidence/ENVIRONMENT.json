@@ -1,0 +1,18 @@
+{
+  "versions": {
+    "go": "go version go1.22.2 linux/amd64",
+    "python": "Python 3.12.3"
+  },
+  "uid": "1001",
+  "test_flags": {
+    "GOMAXPROCS": "2",
+    "GOFLAGS": "-mod=readonly",
+    "HUB_TEST_PG_STRICT": "1",
+    "HUB_TEST_PG_SKIP_OK": "0",
+    "DW_DESKTOP_INTEGRATION_PYTHON": "/data/ai-dev-data/local-run-artifacts/coder56solzzc/relocated-test-tools-20261118/coder-0232-locked-venv/bin/python3"
+  },
+  "network": "Synthetic loopback PG/OAuth only, production runtime variables removed by explicit clean test env",
+  "packages_or_services_installed": false,
+  "private_env_archived": false,
+  "scope": "Conditional routes checkpoint only; no L04/C1/realCLI activation"
+}

@@ -1,0 +1,10 @@
+{
+  "main": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+  "probe_sha256": "3ac1b483dc9fd42ee5784fba6d97c3228a8fd0fb0b9bfb9d5c86a134a0d1a998",
+  "golden_sha256": "67bfc71120e841b42b1def6620320177c3d7edb7509f1da038cc362b814f5b1e",
+  "actual_route_counts": {
+    "N3": 222,
+    "legacy": 195
+  },
+  "method": "Fresh detached frozen-main worktree, real wireNewPlatform/registerConsoleRoutes and routeRecorder, both modes. No candidate subtraction."
+}

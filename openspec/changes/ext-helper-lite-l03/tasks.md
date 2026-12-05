@@ -33,6 +33,8 @@ SOURCEbaa4ec3f完整canonical0；完整PG rc1，除长TMPDIR helper路径108>107
 
 2026-12-04 coder56solzzc，SOURCE6a28dbda不变：收到最新口径，原aggregate1保留，61具名×3=183必过已满足；23原红按a/b/c补docs/reviews/lite-helper-l03-race-ruling-20261204，b/c由qwen核路径后判，不自行豁免。原3ea0047e2eb9问题获本封答复。独立Sfix与P3c已交，按序开仅测试R14小单，L04另等P2f。
 
-- [ ] T-07 L03-007 按成功装配条件登记外部Console路由，默认关与main整表相同，开启失败零注册，正常/刀/恢复与依赖包完整门。
+- [x] T-07 L03-007 按成功装配条件登记外部Console路由，默认关与main整表相同，开启失败零注册，正常/刀/恢复与依赖包完整门。
 
 2026-12-05 coder56solzzc，父2995607f：收到组长 S-LITE-EXT-ROUTES-CONDITIONAL，先报 L05 独立计划/期限（消息853fa8bfb8c04158a09168e2aa545c2e）；L03-007 requirement-first，新增注册收口，不改已冻结认证/会话语义。完成：只读定位与计划；阻塞：L04/P2f及完整C1仍未解除；下一步：先交路由独立检查点，随后L05a内核与L05b只读框架。
+
+2026-12-05 coder56solzzc，SOURCE b790d6d6b4a729a72d18a2037fb4d5b6332eaf28：完成S-LITE-EXT-ROUTES-CONDITIONAL，默认关旧/N3整表与固定main相同、开启三路由实测认人、早/晚失败及单组件零注册。父299同探针具名红；九刀具名业务红/恢复0；GOMAXPROCS=2改动及依赖8目标整包0（5包测试PASS、3fixture无测试文件编译），相关race82项×3=246 PASS；canonical双profile各1540、strict93、L03双引擎旧/N3均0。O-INC-01校验范围修正独立父提交94c5087bf，原红保留。报告docs/reviews/lite-ext-routes-conditional-20261205/REPORT.md，待独立复核。阻塞：完整L04/C1仍BLOCKED，L05 raw-key≤2s超时结果待组长裁定7a19c18f45194135969f557695f239d5；下一步L05a独立内核/只读框架，不能据此报整片完成。
