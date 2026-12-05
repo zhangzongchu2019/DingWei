@@ -1,0 +1,21 @@
+{
+  "source_commit": "474c831357d4a0165ebcb2912df678f79021b401",
+  "baseline": "c1b190edeca9a0685c68792da4ce8bd3d6242960",
+  "p2bc_source": "36ec8c3a6dd2fddcb7becc3a53b1b6491259f2db",
+  "product_files": [
+    "tools/sessionhelper/sessionhelper/ipc_listener.py",
+    "tools/sessionhelper/sessionhelper/outbound_recovery.py",
+    "tools/sessionhelper/sessionhelper/send_dingwei.py"
+  ],
+  "p2dc_forward_commit": "40f8e865a8641c116e1b7785f7e8fae76fd25d6a",
+  "tests_changed": true,
+  "initial_product_source": "a0f2d3154f0df8f631039ed31296981fd8c9079d",
+  "p2dc_initial_forward_commit": "bf8f2804d671ef54da555a6d33074d26d9cfa9aa",
+  "existing_test_assertions_relaxed": false,
+  "added_regression_tests": [
+    "tools/sessionhelper/tests/test_delivery_status.py: test_request_id_ipc_local_acceptance_never_queries_hub",
+    "tools/sessionhelper/tests/test_delivery_status.py: test_delivery_id_ipc_remains_live_hub_query"
+  ],
+  "contract_source": "03a6e3a91941b8ed85ceebe1591444c30312e40d",
+  "p2dc_contract_forward_commit": "c471fba9143cb7560d20fc882f2ac9a38743f037"
+}

@@ -3,7 +3,7 @@
 ## P2d-a 状态查询（在办）
 - [x] T-01 实核现有 request_id／delivery_id 入口、阈值、SQLite 与旧 View cancel 边界，计划获组长核准。
 - [x] T-02 实现 Hub 权威四字段、Claim 同源 queue_position、公共终态原因和独立只读池。
-- [x] T-03 实现 --status 有界加性查询、闭集校验、--backlog 兼容及新旧 CLI rc 对照。
+- [x] T-03 实现 --status 纯本地零 RPC、--backlog／delivery_status_v1 有界实时查询、闭集校验及新旧 CLI rc 对照；r72 补充分路测试与双撤修刀。
 - [x] T-04 完成 store／m8／helper 专项、授权与慢查询测试、撤修刀、阈值与浏览器格（Chromium 10/0；WebKit 缺库 ENV NOT_RUN，完整双引擎归 T-11）。
 - [x] T-05 交 P2d-a SOURCE、完整相关门、证据与检查点，coder56 复核另派。
 
@@ -22,3 +22,5 @@
 - 2026-12-05，k31t2075，本提交（P2d-b 实施）：完成 SQLite 0086、store/helper/Hub/IPC/CLI 首版实现与定向测试；完成 queued／sent 状态矩阵、真实认证 WS 往返、nonce／连接代际、旧 helper 拒撤、重启续办和 helper 原子竞态。下一步：全量相关门、至少六把撤修刀、证据与复核交件；阻塞：无。
 
 - 2026-12-05，k31t2075，P2d-b 完成：SOURCE `5c68b1491`；SQLite 0086、九刀、store／m8 PG strict、helper／CLI、OpenSpec 与完整 build 读数见 P2D-B。下一步：P2d-c Console 呈现、旧／新入口差异表、L04／P2f 合同草案及全量浏览器总门；阻塞：无。
+
+- 2026-12-05，k31t2075，r72 去重修复合同修正：按组长裁定将 request_id 的 `--status` 与自动恢复统一为本地受理投影，实时 Hub 查询仅保留 delivery_id／`--backlog`；同步修订 DBL-003、设计、CLI 帮助和 IPC 错误提示。定因 `ad42ac66` 的实时补查造成自动恢复越过重试点，不得以旧 T-03 文案恢复。

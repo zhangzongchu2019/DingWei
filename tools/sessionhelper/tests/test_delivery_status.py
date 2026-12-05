@@ -140,6 +140,65 @@ class DeliveryStatusTest(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(self.frames[0]['meta']['type'],'delivery_status_query_v1')
 
 
+    async def test_request_id_ipc_local_acceptance_never_queries_hub(self):
+        import tempfile
+        from pathlib import Path
+        from sessionhelper.ipc_listener import serve_ipc
+        from sessionhelper.outbound_recovery import OutboundRecovery
+        self.broker.recovery={'sender_id':'sender','targets':[]}
+        with tempfile.TemporaryDirectory(prefix='p2d-local-status-') as root:
+            recovery=OutboundRecovery(str(Path(root)/'out.db'),self.broker,lambda:'seat#fixture')
+            recovery.queue.update_peer('sender',[{'agent_id':'target','full_name':'target.owner','aliases':['target']}])
+            recovery.queue.submit('caller','target','synthetic',{})
+            recovery.queue.claim('writer','sender')
+            recovery.queue.finish('caller','writer',phase='hub_durable_queued',delivery_id=DID)
+            sock=str(Path(root)/'ipc.sock')
+            bound=asyncio.Event()
+            task=asyncio.create_task(serve_ipc(sock,recovery.handler(),bound=bound))
+            try:
+                await asyncio.wait_for(bound.wait(),2)
+                with patch.object(mcp_shim,'_IPC_SOCK',sock):
+                    got=await asyncio.to_thread(mcp_shim._ipc_request,
+                        {'type':'mcp_send_status','request_id':'caller'})
+                self.assertEqual(got['phase'],'hub_durable_queued',
+                    'P2D_REQUEST_ID_LOCAL_ACCEPTANCE')
+                self.assertEqual(got['delivery_id'],DID)
+                self.assertEqual(self.frames,[],'P2D_REQUEST_ID_ZERO_HUB_RPC')
+            finally:
+                task.cancel()
+                try:await task
+                except asyncio.CancelledError:pass
+
+    async def test_delivery_id_ipc_remains_live_hub_query(self):
+        import tempfile
+        from pathlib import Path
+        from sessionhelper.ipc_listener import serve_ipc
+        from sessionhelper.outbound_recovery import OutboundRecovery
+        self.broker.recovery={'sender_id':'sender','targets':[]}
+        self.on_send=lambda ws,env:self.broker.receive(ws,self.status_response(env))
+        with tempfile.TemporaryDirectory(prefix='p2d-live-status-') as root:
+            recovery=OutboundRecovery(str(Path(root)/'out.db'),self.broker,lambda:'seat#fixture')
+            helper=SessionHelper.__new__(SessionHelper)
+            helper.outbound_receipts=self.broker
+            helper.book=SimpleNamespace(key_id='fixture',self_addr='seat#fixture')
+            sock=str(Path(root)/'ipc.sock')
+            bound=asyncio.Event()
+            task=asyncio.create_task(serve_ipc(sock,recovery.handler(),bound=bound,
+                delivery_status_handler=helper._make_delivery_status_handler(self.ws)))
+            try:
+                await asyncio.wait_for(bound.wait(),2)
+                with patch.object(mcp_shim,'_IPC_SOCK',sock):
+                    got=await asyncio.to_thread(mcp_shim._ipc_request,
+                        {'type':'delivery_status_v1','delivery_id':DID})
+                self.assertEqual(got.get('phase'),'adapter_queued',
+                    'P2D_DELIVERY_ID_LIVE_HUB_RESULT')
+                self.assertEqual(len(self.frames),1,'P2D_DELIVERY_ID_ONE_HUB_RPC')
+                self.assertEqual(self.frames[0]['meta']['type'],'delivery_status_query_v1')
+            finally:
+                task.cancel()
+                try:await task
+                except asyncio.CancelledError:pass
+
     async def test_legacy_send_marks_unknown_once(self):
         self.broker.prepare(self.ws)
         helper=SessionHelper.__new__(SessionHelper);helper.outbound_receipts=self.broker;helper.book=SimpleNamespace(key_id='fixture',self_addr='seat#fixture')

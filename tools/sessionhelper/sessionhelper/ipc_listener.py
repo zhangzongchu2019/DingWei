@@ -177,6 +177,9 @@ async def _handle_connection(
         status = getattr(send_handler, 'status', None)
         if status is None or set(msg)-{'type','request_id'}:
             return await _write_one(writer, {"ok":False,"error":"outbound_status_unsupported"})
+        # request_id status is the acceptance/recovery polling contract. Fresh
+        # authoritative delivery-RPC reads use delivery_status_v1 instead.
+        status = getattr(send_handler, 'status_local', status)
         outcome=await status(msg.get('request_id'))
         return await _write_one(writer, {"ok":True,"outcome":outcome,"request_id":msg.get('request_id')})
     if send_body_only:

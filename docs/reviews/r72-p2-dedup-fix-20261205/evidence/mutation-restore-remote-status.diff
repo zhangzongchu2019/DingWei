@@ -1,0 +1,13 @@
+diff --git a/tools/sessionhelper/sessionhelper/ipc_listener.py b/tools/sessionhelper/sessionhelper/ipc_listener.py
+index 941c37ec3..0a27b0e25 100644
+--- a/tools/sessionhelper/sessionhelper/ipc_listener.py
++++ b/tools/sessionhelper/sessionhelper/ipc_listener.py
+@@ -179,7 +179,7 @@ async def _handle_connection(
+             return await _write_one(writer, {"ok":False,"error":"outbound_status_unsupported"})
+         # request_id status is the acceptance/recovery polling contract. Fresh
+         # authoritative delivery-RPC reads use delivery_status_v1 instead.
+-        status = getattr(send_handler, 'status_local', status)
++        status = getattr(send_handler, 'status', status)
+         outcome=await status(msg.get('request_id'))
+         return await _write_one(writer, {"ok":True,"outcome":outcome,"request_id":msg.get('request_id')})
+     if send_body_only:
