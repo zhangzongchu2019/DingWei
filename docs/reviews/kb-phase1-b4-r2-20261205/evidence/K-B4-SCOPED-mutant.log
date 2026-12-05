@@ -1,0 +1,5 @@
+--- FAIL: TestKBScopedNonKBRoutesHidden (0.00s)
+    kb_read_test.go:228: KB-scoped 非 KB 面 GET /v1/tasks 必须 404 不暴露 got 200
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/datad	0.010s
+FAIL

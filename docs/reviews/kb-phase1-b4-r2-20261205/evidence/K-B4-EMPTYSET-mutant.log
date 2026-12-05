@@ -1,0 +1,5 @@
+--- FAIL: TestReadAdapterZeroGrantUnifiedDeny (0.95s)
+    wire_test.go:187: 零授权主体须统一拒绝: <nil>
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/kbwire	0.963s
+FAIL

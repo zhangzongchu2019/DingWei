@@ -1,0 +1,13 @@
+PASS KB_NO_STORE
+PASS KB_READONLY_METHOD
+PASS KB_COORDINATES
+PASS KB_READONLY_DOM
+FAIL KB_XSS_ESCAPE literal XSS fixture visible as text
+FAIL KB_ANCHORS_TEXT locator.innerText: Timeout 8000ms exceeded.
+Call log:
+  - waiting for locator('#detail .anchors')
+
+PASS KB_UNIFIED_DENY
+PASS KB_CACHE_EMPTY
+PASS KB_NO_REMOTE
+{"engine":"webkit","browserVersion":"26.6","pass":7,"fail":2,"skip":0,"checks":[{"name":"KB_NO_STORE","pass":true},{"name":"KB_READONLY_METHOD","pass":true},{"name":"KB_COORDINATES","pass":true},{"name":"KB_READONLY_DOM","pass":true},{"name":"KB_XSS_ESCAPE","pass":false,"error":"literal XSS fixture visible as text"},{"name":"KB_ANCHORS_TEXT","pass":false,"error":"locator.innerText: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('#detail .anchors')\n"},{"name":"KB_UNIFIED_DENY","pass":true},{"name":"KB_CACHE_EMPTY","pass":true},{"name":"KB_NO_REMOTE","pass":true}],"mutation":"html","serverExited":true}

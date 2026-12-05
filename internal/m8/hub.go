@@ -108,7 +108,7 @@ type Hub struct {
 	lifecycle hubLifecycle
 	// Startup-only R7 service. Nil keeps Git/committee operations fail-closed until trusted adapters exist.
 	SpecReader               *specread.Service
-	// KB-006/KB-011：Console→datad loopback 只读检索 client（落点甲）。nil＝未启用/不可用（503）。
+	// KB-006/KB-011：Console→datad loopback 只读检索 client（落点甲）。nil＝未启用/不可用（零路由；直调 handler 503）。
 	KBReader                 *kbReadService
 	CoordinateReviews        *coordinatereview.Service
 	CoordinateReviewEnabled  bool

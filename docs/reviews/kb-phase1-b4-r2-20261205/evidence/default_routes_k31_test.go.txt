@@ -1,0 +1,22 @@
+package main
+
+import (
+    "net/http"
+    "strings"
+    "testing"
+
+    "github.com/zhangzongchu2019/dingwei/internal/m8"
+)
+
+// 派单明确钉住：DW_KB_READ_ENABLED 默认关时，三条 KB 路由不得注册。
+func TestK31B4DefaultOffDoesNotRegisterKBRoutes(t *testing.T) {
+    t.Setenv("DW_KB_READ_ENABLED", "")
+    h := m8.New(nil, m8.ConsoleAuthDisabled())
+    rec := &routeRecorder{mux: http.NewServeMux()}
+    registerConsoleRoutes(rec, h, true)
+    for _, pattern := range rec.patterns {
+        if strings.Contains(pattern, "/console/kb") {
+            t.Errorf("K31_B4_DEFAULT_OFF_ROUTE_REGISTERED pattern=%q", pattern)
+        }
+    }
+}

@@ -80,6 +80,10 @@ func (h *Hub) configureKBRead() {
 	}
 }
 
+// KBReadConfigured 报告 KB 读 client 是否装配成功（开关开且配置有效）。
+// 路由侧据此条件注册：默认关 ⇒ 零 KB 路由（F-KB-B4-01），请求走既有 404 兜底。
+func (h *Hub) KBReadConfigured() bool { return h.KBReader != nil }
+
 func (s *kbReadService) call(ctx context.Context, path string, payload any) (json.RawMessage, error) {
 	body, err := json.Marshal(payload)
 	if err != nil {

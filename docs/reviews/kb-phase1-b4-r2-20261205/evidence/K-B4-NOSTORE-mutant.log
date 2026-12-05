@@ -1,0 +1,5 @@
+--- FAIL: TestKBReadNoStore (0.00s)
+    kb_read_test.go:162: /v1/kb/read/query 必须 no-store: got ""
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/datad	0.011s
+FAIL

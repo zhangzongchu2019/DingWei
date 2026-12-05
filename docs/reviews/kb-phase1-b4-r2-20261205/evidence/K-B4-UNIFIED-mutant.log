@@ -1,0 +1,5 @@
+--- FAIL: TestKBReadUnifiedDeny (0.00s)
+    kb_read_test.go:147: ErrKBHidden want 404 统一拒绝 got 404: {"error":"private_backend_detail"}
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/datad	0.011s
+FAIL

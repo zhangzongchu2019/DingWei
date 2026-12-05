@@ -1,0 +1,13 @@
+2026/12/05 13:28:40 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/05 13:28:40 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/05 13:28:40 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/05 13:28:40 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/05 13:28:40 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+--- FAIL: TestKBRouteRegistrationSides (0.88s)
+    --- FAIL: TestKBRouteRegistrationSides/enabled_three_routes_authenticated (0.51s)
+        console_kb_routes_test.go:91: KB_ROUTE_AUTH_MISSING path=/console/kb status=200 want=302
+        console_kb_routes_test.go:91: KB_ROUTE_AUTH_MISSING path=/api/console/kb-read?q=x status=404 want=401
+        console_kb_routes_test.go:91: KB_ROUTE_AUTH_MISSING path=/api/console/kb-fetch?ref=main&reference=r status=404 want=401
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/cmd/workpulse	0.920s
+FAIL

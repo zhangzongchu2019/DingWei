@@ -1,0 +1,101 @@
+[
+  {
+    "id": "K-B4-NOCRED",
+    "pkg": "internal/datad",
+    "test": "TestKBReadNonHubCredentialRejected",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "K-B4-SERVICEACCOUNT",
+    "pkg": "internal/datad",
+    "test": "TestKBReadServiceAccountRejected",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "K-B4-ROLETRUST",
+    "pkg": "internal/datad",
+    "test": "TestKBReadHubCredentialConveysPrincipal",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "K-B4-SCOPED",
+    "pkg": "internal/datad",
+    "test": "TestKBScopedNonKBRoutesHidden",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "K-B4-UNIFIED",
+    "pkg": "internal/datad",
+    "test": "TestKBReadUnifiedDeny",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "K-B4-EMPTYSET",
+    "pkg": "internal/kbwire",
+    "test": "TestReadAdapterZeroGrantUnifiedDeny",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "K-B4-NOSTORE",
+    "pkg": "internal/datad",
+    "test": "TestKBReadNoStore",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "K-B4-METHOD",
+    "pkg": "internal/m8",
+    "test": "TestKBReadMethodGuard",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "K-B4-DEFAULTOFF",
+    "pkg": "cmd/workpulse",
+    "test": "TestKBRouteRegistrationSides",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "K-B4-ROUTEAUTH",
+    "pkg": "cmd/workpulse",
+    "test": "TestKBRouteRegistrationSides",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  },
+  {
+    "id": "K31-PROBE",
+    "pkg": "cmd/workpulse",
+    "test": "TestK31B4DefaultOffDoesNotRegisterKBRoutes",
+    "baseline": 0,
+    "mutant": 1,
+    "restore": 0,
+    "assertion_red": true
+  }
+]

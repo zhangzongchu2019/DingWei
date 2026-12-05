@@ -1,0 +1,5 @@
+--- FAIL: TestKBReadHubCredentialConveysPrincipal (0.00s)
+    kb_read_test.go:77: 断言角色必须被置空不采信: got "coordinator"
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/datad	0.010s
+FAIL

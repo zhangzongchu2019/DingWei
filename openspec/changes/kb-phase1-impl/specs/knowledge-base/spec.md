@@ -237,3 +237,8 @@ Console MUST NOT 装配受权 Provider 或直接读镜像/索引目录，MUST �
 
 - **WHEN** 处理 KB 读请求或渲染 Console 页
 - **THEN** 服务凭据不出现在日志、页面正文或 SW/CacheStorage；API/详情/个人结果 no-store
+
+#### Scenario: 默认关零 Console KB 路由
+
+- **WHEN** `DW_KB_READ_ENABLED` 非 1（默认关）或 KB 读 client 装配未成功
+- **THEN** Console MUST NOT 注册任何 KB 路由（`/console/kb`、`/api/console/kb-read`、`/api/console/kb-fetch`），请求走既有 404 兜底而非 503；开启且装配成功时三条路由 MUST 全部注册且全部挂认人中间件（RequireConsolePrincipal）
