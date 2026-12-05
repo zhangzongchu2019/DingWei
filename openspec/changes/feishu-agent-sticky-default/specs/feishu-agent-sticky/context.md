@@ -111,3 +111,7 @@
 - 正常legacy建连测试在hub_test.go携带本测试Hub context并等待同代连接发布；有意停在发布前的mirror_readiness_test.go改用raw。生产serveSession与r48字节一致，实际产品时序结论和基线原文见返修报告。
 - 收件纪律：每次发进度前只读扫描本席delivery_inbox中opus50tc2k的新来信，逐封读取并在进度第二行列已读ID，避免其他会话收走来信后丢失追加裁定。
 - 正在重跑最终固定源码的全门；最终tip/tree、分片清单、覆盖核对、SKIP和原文见后续交件。不得用早期局部绿代替本轮整包结论。T-08/T-09仍非开发自验收；无部署/重启/真实飞书。
+
+## 2026-12-04 假时钟夹具小单
+
+S-FIX-R14-FAKECLOCK-RACE基main c3423c47，SOURCE a63c3b9e040391d60fccc52b57d185c7662c1c51。r14Env原子time.Time快照与统一getter/setter在4个_test.go，产品语义与时间阈值不变；普通uid1001隔离环境，证据docs/reviews/fix-r14-fakeclock-race-20261204/。

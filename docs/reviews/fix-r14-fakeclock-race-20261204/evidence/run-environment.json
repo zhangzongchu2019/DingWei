@@ -1,0 +1,23 @@
+{
+  "uid": 1001,
+  "test_configuration": {
+    "HOME": "/data/ai-dev-data/c56-r14-fix-scratch/home",
+    "TMPDIR": "/tmp/c56r14",
+    "GOCACHE": "/data/ai-dev-data/c56-r14-fix-scratch/gocache",
+    "GOMODCACHE": "/home/dev/go/pkg/mod",
+    "HUB_TEST_PG_STRICT": "1",
+    "HUB_TEST_PG_SKIP_OK": "0",
+    "GOTOOLCHAIN": "local",
+    "GOFLAGS": "-mod=readonly",
+    "GOMAXPROCS": "2",
+    "WP_DB_PATH": "/data/ai-dev-data/c56-r14-fix-scratch/home/main.db",
+    "WP_ADDR": "127.0.0.1:0",
+    "WP_INTERNAL_ADDR": "127.0.0.1:0"
+  },
+  "inherited_live_SH_DINGWEI_variables": false,
+  "system_package_installs": false,
+  "versions": {
+    "go": "go version go1.22.2 linux/amd64",
+    "python": "Python 3.12.3"
+  }
+}

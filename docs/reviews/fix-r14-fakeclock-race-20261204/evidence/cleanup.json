@@ -1,0 +1,14 @@
+{
+  "checkpoint": "2ed972d40f5634b2c4c0c1f3a86d32eaf33ca20c",
+  "deleted": [
+    "/data/ai-dev-data/c56-r14-fix-scratch",
+    "/tmp/c56r14"
+  ],
+  "scratch_apparent_bytes": 1924429536,
+  "scoped_W_S_T_before": 3109227344,
+  "scoped_W_after": 1184797808,
+  "all_absent": true,
+  "cwd_occupants": [],
+  "df_before": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1032395939840 279473717248  79% /\noverlay        1373754650624 1032395939840 279473717248  79% /\n/dev/vda3       474918653952  229561483264 225935732736  51% /data/ai-dev-data\n",
+  "df_after": "Filesystem         1B-blocks          Used    Available Use% Mounted on\noverlay        1373754650624 1032395935744 279473721344  79% /\noverlay        1373754650624 1032395935744 279473721344  79% /\n/dev/vda3       474918653952  227614547968 227882668032  50% /data/ai-dev-data\n"
+}

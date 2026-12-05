@@ -1,0 +1,21 @@
+{
+  "name": "fixed-r14-race",
+  "SOURCE": "a63c3b9e040391d60fccc52b57d185c7662c1c51",
+  "cmd": [
+    "go",
+    "test",
+    "-race",
+    "-json",
+    "-count=3",
+    "-p=1",
+    "-timeout=25m",
+    "./internal/m8",
+    "-run",
+    "^TestR14"
+  ],
+  "rc": 0,
+  "start": "2026-12-04T22:03:16.441785+00:00",
+  "end": "2026-12-04T22:17:22.268130+00:00",
+  "uid": 1001,
+  "status_after": ""
+}

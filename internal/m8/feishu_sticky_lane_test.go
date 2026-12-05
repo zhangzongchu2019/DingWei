@@ -29,9 +29,9 @@ func TestR14S016ConcurrentExplicitAndPlainHaveDurableOrder(t *testing.T) {
 		}
 	}
 	key := store.FeishuStickyKey{UserIDLC: "zzc", BotChannelID: "devplatform"}
-	explicit, fresh, err := r.repo.BeginFeishuSticky(r.ctx, key, "lane-explicit", "explicit", r.now)
+	explicit, fresh, err := r.repo.BeginFeishuSticky(r.ctx, key, "lane-explicit", "explicit", r.now())
 	r14Assert(t, err == nil && !fresh, "S016_CONCURRENT_ORDER", err, fresh)
-	plain, fresh, err := r.repo.BeginFeishuSticky(r.ctx, key, "lane-plain", "no-prefix", r.now)
+	plain, fresh, err := r.repo.BeginFeishuSticky(r.ctx, key, "lane-plain", "no-prefix", r.now())
 	r14Assert(t, err == nil && !fresh, "S016_CONCURRENT_ORDER", err, fresh)
 	expectedPlain := r.agents["opus50ts"]
 	first, second := plain, explicit

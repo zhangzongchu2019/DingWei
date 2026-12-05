@@ -1,0 +1,21 @@
+{
+  "name": "mutant-unsafe-clock",
+  "SOURCE": "a63c3b9e040391d60fccc52b57d185c7662c1c51",
+  "cmd": [
+    "go",
+    "test",
+    "-race",
+    "-json",
+    "-count=3",
+    "-p=1",
+    "-timeout=5m",
+    "./internal/m8",
+    "-run",
+    "^TestR14FixtureClockConcurrentSnapshots$"
+  ],
+  "rc": 1,
+  "start": "2026-12-04T22:01:45.569082+00:00",
+  "end": "2026-12-04T22:02:19.624682+00:00",
+  "uid": 1001,
+  "status_after": " M internal/m8/feishu_sticky_test.go\n"
+}

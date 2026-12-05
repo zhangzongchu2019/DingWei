@@ -1,0 +1,43 @@
+{
+  "SOURCE": "a63c3b9e040391d60fccc52b57d185c7662c1c51",
+  "base": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+  "parent": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+  "tree": "238691e35cdd5325baed0ae09e27172b8e63f713",
+  "changed": [
+    "internal/m8/feishu_reply_route_test.go",
+    "internal/m8/feishu_return_address_test.go",
+    "internal/m8/feishu_sticky_lane_test.go",
+    "internal/m8/feishu_sticky_test.go"
+  ],
+  "files": [
+    {
+      "file": "internal/m8/feishu_reply_route_test.go",
+      "main_blob": "1aee65a950adf53b5b7c8481a1b72a8eb8ad89c7",
+      "SOURCE_blob": "8da21d79f8bbbb1e5b052d4fde94098108719491",
+      "original_assert_lines": 57,
+      "old_assert_multiset_preserved_after_clock_getter_normalization": true
+    },
+    {
+      "file": "internal/m8/feishu_return_address_test.go",
+      "main_blob": "81b022cba52e863a546fc9ea4267ab9936dda560",
+      "SOURCE_blob": "fecf6978e44b208b680841e9a0e05be210d1ac54",
+      "original_assert_lines": 30,
+      "old_assert_multiset_preserved_after_clock_getter_normalization": true
+    },
+    {
+      "file": "internal/m8/feishu_sticky_lane_test.go",
+      "main_blob": "8af219157a9af2ffa578eb7a4bb58b03cff4746f",
+      "SOURCE_blob": "d95b7db4493a8131b94f63a288f35683aa2c2bff",
+      "original_assert_lines": 7,
+      "old_assert_multiset_preserved_after_clock_getter_normalization": true
+    },
+    {
+      "file": "internal/m8/feishu_sticky_test.go",
+      "main_blob": "3fc5283a6bc46f2a26fb1f82fb870637d63cae7e",
+      "SOURCE_blob": "90a6627af678acef40d5dd2b2f57ab132446851e",
+      "original_assert_lines": 83,
+      "old_assert_multiset_preserved_after_clock_getter_normalization": true
+    }
+  ],
+  "product_changes": []
+}
