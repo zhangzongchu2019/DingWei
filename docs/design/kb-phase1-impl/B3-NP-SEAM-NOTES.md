@@ -40,6 +40,6 @@
 
 ## 四、边界与未决
 
-- C4（R5 数字仓库 ID 指向）／C6（SP3 词表重锚）前置核未回：本批只交代码与测试面；生产词表、真实仓库 ID 不写成事实。
+- C4／C6 前置核已回（交件后追记，见 REPORT.md 第 9 节）：C4＝R5 数字仓库 ID 1441460280 指向 GitHub 私有仓 zhangzongchu2019/dingwei-dev（node_id R_kgDOVerwOA），三次一致核（prodops 只读核 ops/prodops-kb-c4-readonly-20261205 tip e50b2c68，本席 ls-remote 复核一致）；既有授权面只在预发 Hub 开启，现网主 Hub 未配 R5，不得写成现网已启用。C6＝组长裁不重锚：旧 Spec 冻结只读（研发管理委员会 10-31 决议），一期按冻结只读原样纳入，SP3 词表按冻结版本取。本批映射机制不变；真实词表接入与人判准入仍归 B5。
 - 受权 provider 的服务装配（cmd/dingwei-datad 注释「随 B2/B3 交付」）：按已批落点增补（B2-PLACEMENT-SUPPLEMENT.md，dw123 独立 dingwei-datad-kb 单元），服务接线与部署配置归 B4/B6（Console 面＋GO），本批不接现网、不部署。
 - SandboxPolicy 仍只供合成测试身份；生产解析一律走 NewNPResolveAccess。

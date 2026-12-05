@@ -49,7 +49,7 @@ cmd/dingwei-datad 服务装配按已批落点增补归 B4/B6（本批不接现�
 
 ## 7. 边界与未决（不宣称）
 
-- C4（R5 数字仓库 ID）／C6（SP3 词表重锚）前置核未回：owner 词表为占位机制，正式词表、真实仓库 ID、生产前提不写成事实；真实语料内容准入归 B5。
+- C4／C6 前置核已回（交件后追记，第 9 节）：owner 词表机制不变，正式词表（按冻结版本取）与人判准入归 B5；R5 授权面只在预发 Hub 开启，现网未配，不写成现网已启用。
 - 本批不接现网、不部署、不改 helper、不动他人分支；服务装配与 Console 面归 B4/B6（落点增补已批）。
 - K3 O-2/O-3 沿用边界不变；一期不宣称补齐。
 - 真实规模「成功成代」读数随 B5（组长裁定）。
@@ -57,3 +57,12 @@ cmd/dingwei-datad 服务装配按已批落点增补归 B4/B6（本批不接现�
 ## 8. 证据清单
 
 evidence/：chain.meta、build.log、vet-scoped.log、kb-gates.log、openspec.log、canonical.log、run-knives-b3.py、KNIVES-RESULT.json、8 刀×3 相日志（24 件）。SHA256SUMS 见本目录。
+
+## 9. C4/C6 前置核更新（交件后追记，docs-only）
+
+交件信发出前后收到组长两封（均「无需回执」）：
+1 「KB B3 准开工（计划一行已收）。前置核口径」：C6 组长裁——OpenSpec 全面切换后旧 Spec 冻结只读（研发管理委员会 10-31 决议），不重锚；一期按冻结只读原样纳入，SP3 词表按冻结版本取。C4 当时已派 prodops 只读核；期限 12-06T12:00Z 照准。
+2 「KB-C4 结果」：R5 数字仓库 ID 1441460280 指向 GitHub 私有仓 zhangzongchu2019/dingwei-dev（node_id R_kgDOVerwOA），按 ID／按名／再按 ID 三次一致；R5 代码在解析与授权环节重验数字 ID。既有授权面只在预发 Hub 开启（DW_OPENSPEC_READ_ENABLED=1、REPOSITORY_IDS=1441460280、systemd ImportCredential）；现网主 Hub 未配 R5——不得写成现网已启用。组长明示「B3 可把 C4 占位换成此事实并注明出处」。
+
+出处与本席复核：ops/prodops-kb-c4-readonly-20261205 tip e50b2c68f7b66ecad311148840f32516b4ebf5f9（本席 ls-remote 原行一致）。
+处置：本节与 B3-NP-SEAM-NOTES.md 第四节、tasks.md 追记把「C4/C6 未回」更新为上述已裁事实；映射层代码、测试、刀与门读数零改动（docs-only 追加提交）；FileOwnerGrants 文件形状仍为机制占位，正式词表按 C6 裁定取冻结版本、接入归 B5；本批仍不接现网、不部署。
