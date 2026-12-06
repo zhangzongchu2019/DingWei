@@ -1,0 +1,6 @@
+  PASS 腿一 装置自证:初始无卡、看板隐藏
+  PASS 腿二 Hub 夹具事件落进错误看板、不进正文区
+  PASS N-6 关闭按 notice ID 去重，重复实时事件不再弹
+  PASS 刷新后 history 重放同一 notice ID 不重复弹
+  PASS 腿三 阳性对照:加了 delivery_id 就进不了看板(被早退进回合正文)
+failure-dock regression: ALL PASS (5/5)

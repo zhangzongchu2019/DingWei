@@ -1,0 +1,60 @@
+  PASS CANCELLABLE_PHASE_HAS_DELETE
+  PASS TAKEN_PHASE_HAS_NO_DELETE
+  PASS REFUSED_CANCEL_EXPLAINS_WHY
+  PASS UNKNOWN_COPY_AND_NO_QUEUE_TIMER
+  PASS GENERIC_UNKNOWN_DOES_NOT_CLAIM_AGENT_BUSY
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#inboxAdmittedReconciliationDetails summary')[22m
+[2m    - locator resolved to <summary id="inboxAdmittedReconciliationSummary">已入场未见终态（长尾告警 1）</summary>[22m
+[2m  - attempting click action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <article class="waiting-item" data-delivery-id="unknown">…</article> from <section aria-label="错误看板" id="workspaceDock" class="workspace-dock">…</section> subtree intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <button type="button" class="unknown-untrack-btn">标记已阅</button> from <section aria-label="错误看板" id="workspaceDock" class="workspace-dock">…</section> subtree intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <article class="waiting-item" data-delivery-id="unknown">…</article> from <section aria-label="错误看板" id="workspaceDock" class="workspace-dock">…</section> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    14 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <article class="waiting-item" data-delivery-id="unknown">…</article> from <section aria-label="错误看板" id="workspaceDock" class="workspace-dock">…</section> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <button type="button" class="unknown-untrack-btn">标记已阅</button> from <section aria-label="错误看板" id="workspaceDock" class="workspace-dock">…</section> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <article class="waiting-item" data-delivery-id="unknown">…</article> from <section aria-label="错误看板" id="workspaceDock" class="workspace-dock">…</section> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+[2m       - waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <article class="waiting-item" data-delivery-id="unknown">…</article> from <section aria-label="错误看板" id="workspaceDock" class="workspace-dock">…</section> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at /home/is3/dw-notice-toast-impl/view-service/renderer-delivery-status-regression.js:75:71

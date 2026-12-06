@@ -1,4 +1,4 @@
-# S-NOTICE-TOAST 项5 实现交件报告（方向甲）
+# S-NOTICE-TOAST 全单实现交件报告（项5 方向甲＋项1～3／4／6）
 
 > 🔴 **更正（2026-12-06T11:0xZ，组长澄清信 dw-dlv_94d832b5cd9043664812b2d51b17c735）**：本报告原题与授权锚中「07:0xZ 范围收窄令（仅项5；项1～3 与项4／6 另单）」**无收件出处**——只读核本地 delivery_inbox，12-06 自 06:13:20Z 修法裁定甲信（dw-dlv_00e57ef18399adc40b7de6a97a6d3d8c）至 10:53Z 澄清信之间零收件；该「收窄令」系本席上一班交接笔记与设计件 §12.15 的自写错误记录（疑似误读 05:32Z 定谳信「NULL 缺陷单独立项」），组长确认从未发过。已回信报明（request_id 336a05b1f35142e8b83e17191ab01202）。**现行口径＝全单**：项1～3（N-6 横幅改 15 秒气泡、同轮合并、看板留 B 类记录）＋项4（未确认条目移右侧边栏）＋项5（本报告已交部分）＋项6（消失规则写明），同一实现分支续做，期限 2026-12-08T18:00Z 不变。下文「仅项5」「另单」字样一律按本更正读；项5 实现与门读数本身不受影响。另：修法裁定甲信实际收件时刻为 06:13:20Z（原记「06:5xZ」亦误）。
 
@@ -83,13 +83,59 @@ Go 门链（build／vet／PG 整包／canonical／openspec）跑于 SOURCE=007b1
 
 ## 5. 范围与不做（按顶部更正读）
 
-- 本报告覆盖项5（已交）。项1～3（A／B 气泡化、同轮合并、15 秒）与项4／6（边栏、自动消失说明）**属本单全单范围**，在同一实现分支续做（组长 10:53Z 澄清信），方案见设计件 §8／§12.1／§12.3；完成后另行交件。
+- 本报告覆盖**全单**：项5（§1～6，首次交件已收）＋项1～3／4／6（§7～10，本次续做，同一实现分支；组长 10:53Z 澄清信 dw-dlv_94d832b5）。方案见设计件 §8／§12.1／§12.3。
 - 乙（Hub 持久终态补缺）／丙（发布韧性）＝后续硬化项 S-HUB-TERMINAL-EVENT-DURABILITY，本单不做。
 - S-HELPER-NULL-ACK-BACKFILL 已登记（12-10T18:00Z），排在本单之后，未开工。
 - 不并 main、不部署；版本位发布时统一分配。
 
-## 6. 交件坐标
+## 6. 项5 交件坐标（首次交件，已核收）
 
 - impl tip：证据尾提交即本件最终 tip（其后只 docs/evidence 追加）；产品 SOURCE＝644e4cbe46d2c767e982537445841fc2ee9b4ecb。推送核 ls-remote 后 send.py 报组长，tip 以交件信为准。
 - docs tip：d8bfb68a10f4b0d68c4664991f954bf03ada2f24（ls-remote 已核）。
 - 证据目录：docs/reviews/notice-toast-impl-20261206/evidence/（.log 以 git add -f 入库）；SHA256SUMS 随终提交。
+
+## 7. 项1～3 实现：N-6 失败通知改非阻塞合并气泡（产品 commit 98d3c2246）
+
+位置：`view-service/renderer-canary-sse.html` N-6 段（`showN6FailureNotice`／`closeN6FailureBubble`／`armN6FailureBubbleTimer`／`dismissN6FailureNotice`，约 3702～3812 行）＋`renderError`（约 5754 行）。只改呈现，不改失败判定、投递、ACK、去重、版本门语义。
+
+- **非模态**（裁定③ polite）：气泡为 `section role=status`（非 alertdialog／dialog），挂既有 `n6FailureNoticeRegion`（aria-live=polite）；无遮罩、不抢焦点、不挡输入；手动「关闭」按钮＋Escape 关最新一条。
+- **同轮合并**（业主原话「同一个交互轮次里的失败放在同一个气泡里」）：轮次键＝既有 `ev.data.source_id`，**不新造协议字段**；缺失时按 notice ID 自成一组（`'notice:'+id`）。同轮多条失败逐条追加为同一气泡内 `p[data-notice-id]` 行，原投递 ID 只展示一次。
+- **计时**（裁定②）：`N6_TOAST_LINGER_MS=15000` 从**最后一条**起重臂；`N6_TOAST_TOTAL_CAP_MS=60000` 自气泡首条 `firstAt` 总上限；`delay=min(15s, firstAt+60s−now)`，到期即关。
+- **并发**（裁定④）：`N6_TOAST_MAX_BUBBLES=3`，超出按 Map 插入序移除最旧；看板全量不受并发限。
+- **持久化**：自动消失／被挤出／手动关闭一律 `markN6NoticeShown`＝与旧横幅 dismiss **同一 localStorage 键**（`dw:n6-failure-dismissed:v1:owner:session:id`）；回放／刷新不重复弹；跨标签 storage 事件同步关闭。
+- **B 类记录**（裁定①）：`renderError` 的 `appendDockCard('activity', card)` 支**原样保留**——A／B 两类失败通知均在看板留卡，气泡 15 秒消失后记录仍可回看；**不加任何后端字段**。
+- 非 hub_failure_notice 的其它错误 toast 路径不变。
+
+## 8. 项4＋项6 实现：未确认投递移右侧边栏（同产品 commit 98d3c2246）
+
+- **边栏分节**：workspace-dock（右侧栏）新增 `data-dock-section="unconfirmed"`（题「未确认投递」），`registerDockSection('unconfirmed')`；分节说明 `#unconfirmedSectionNote` 即**项6 文案**（以代码实际为准）：未知／未确认条目已从消息流移入本栏，保留至标记已阅或收到终态更新；超过 24 小时标注「已超 24 小时」但**不自动删除**；「标记已阅」立即隐藏（本浏览器保存 30 天、上限 500 条）；不自动重发，如需重发请发送方重发。
+- **移渲判据**（裁定⑥）：`placeWaitingEntryNode`——`isUnknownDelivery(entry)` 且未 untrack ⇒ 节点移入边栏 unconfirmed 列表；**正常在途（queued／injected 非未知）留消息流**等待区。移入时展开看板可见性（`workspaceDock.hidden=false`），折叠态计未读角标（回放中不计）。
+- **条目装饰**：`decorateUnconfirmedEntry` 边栏态补 `.unknown-side-meta`＝证据文案＋「可能未被处理，需要时请发送方重发。投递号 …；已等待 …；已超 24 小时（过期时）」；按钮文案边栏「标记已阅」／消息流「不再跟踪」。
+- **标记已阅**（裁定⑧）：复用既有 `untrackUnknownDelivery`（本地 30 天／500 条上限），不新造存储；重载持久（NT_SIDEBAR_MARK_READ_PERSISTED 格）。
+- **终态摘除／愈合不变**：项5 的 `healWaitingDeliveriesFromReconciliation` 与 delivery_update 摘除按 `waitingDeliveries` 键操作，与节点父容器无关 ⇒ 边栏条目收到终态同样摘除（NT_SIDEBAR_TERMINAL_REMOVAL 格）；例1 类收尾后不再转圈。
+- **可见性收敛**：`refreshWaitingAreaVisibility` 消息流等待区仅当仍有流内条目时显示；看板两分节皆空时隐藏。
+- **边栏布局修正**（真实 UX 缺陷，随本片修）：基类 `.waiting-item` nowrap／overflow:hidden 在窄边栏裁切按钮与文案；新增 `[data-dock-section="unconfirmed"] .waiting-item { flex-wrap:wrap; white-space:normal; overflow:visible }` 覆盖，仅作用边栏分节，消息流形状不变。
+
+## 9. 契约测试与回归（commit c4aa2b2f3）
+
+- **新套** `view-service/notice-toast-ui-regression.js`：**11 格双引擎**——NT_TOAST_NON_MODAL／AUTO_DISMISS_15S／MERGE_SAME_SOURCE／TOTAL_CAP_60S／MAX3_EVICT／B_DOCK_RECORD／NT_SIDEBAR_UNKNOWN_MOVED／MARK_READ／MARK_READ_PERSISTED／TERMINAL_REMOVAL／COPY。计时格用 `page.clock.install＋pauseAt＋fastForward` 确定性推进；TOTAL_CAP 格每 10 秒连续发射（单次大跳会先触发 15 秒重臂、气泡重建，测不到 60 秒上限——夹具按真实语义写）。边栏点击格先点 `#workspaceDockToggle` 展开。
+- **failure-dock 契约改写**：leg2 按新形状断言（role=status、无 aria-modal、region polite、焦点探针不抢焦点），三腿保留、5 checks。
+- **delivery-status 契约改写**：EXPIRED 格改为 `EXPIRED_TAGGED_RETAINED_IN_SIDEBAR_AND_UNKNOWN_LIST`（过期标注保留于边栏＋未知列表，不删除）；untrack／persist 格点击前**定点** `setDockExpanded(true)`、expired 格点 footer 前 `setDockExpanded(false)`（展开看板覆盖 footer 面板会截点击——首跑红即此夹具问题，非产品红；不做全局展开）。改写后 31 checks 全绿（nt-ui-affected-delivery-status-rerun2.log）。
+- **runner**：`tools/run-browser-regressions.py` 增 notice_toast_ui_chromium／webkit ⇒ **110→112 套**。
+- **受影响套隔离预跑**（全量门前，读数 nt-ui-affected-*.log＋summary）：ui-webkit 11/11、failure-dock rc0、delivery-status 首跑 rc2（夹具点击被截，见上）→定点展开修正→rerun2 rc0（31 checks）、reconcile 双引擎 rc0、model-admission／delivery-archive／c2／main-renderer rc0。chromium ui 11/11 见刀恢复轮读数（knife-nt-*-restore.log）与全量门。
+
+## 10. 撤修刀（phase2 五把＋项5 沿用，evidence/run-nt-ui-knives.sh，commit fd059ad4b）
+
+电池 2026-12-06T11:31:11Z→11:35:00Z，**failures=0**；每把撤修→双引擎各红在**具名业务断言**→恢复即绿（nt-ui-knives-summary.txt＋knife-nt-*.log）：
+
+| 刀 | 撤修内容 | 红断言（chromium＋webkit 同） |
+| --- | --- | --- |
+| K1 modal-restore | role 回 alertdialog＋close.focus 抢焦点 | FAIL NT_TOAST_NON_MODAL |
+| K2 merge-off | groupKey 退回 per-notice id（不合并） | FAIL NT_TOAST_MERGE_SAME_SOURCE |
+| K3 timer-off | armN6FailureBubbleTimer 早退（不自动消失） | FAIL NT_TOAST_AUTO_DISMISS_15S |
+| K4 dock-off | renderError 不再 appendDockCard（B 类无记录） | FAIL NT_TOAST_B_DOCK_RECORD＋failure-dock rc2 |
+| K5 sidebar-off | 未知条目留消息流（不移边栏） | FAIL NT_SIDEBAR_UNKNOWN_MOVED |
+
+- 派单要求的第六刀「例1 类收尾后仍转圈即红」＝项5 heal-off 刀（§3，knife-heal-off-* 读数），愈合产品路径本片零改动，reconcile 双引擎套复跑绿再证。
+- 「对账频率超限红／跨席 ID 取不到红」＝项5 freq-off／crossseat-off／idsfilter 刀（§3），本片不改对账实现。
+- 刀后核验：renderer 与预定状态逐字一致（四个撤修标记 grep 均 0 命中、两个原式各 1 命中）。
