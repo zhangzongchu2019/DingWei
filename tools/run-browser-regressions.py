@@ -24,6 +24,8 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 SUITES = (
+    ("lite_readonly_view_chromium", "node", ROOT / "view-service/lite-readonly-view-regression.js"),
+    ("lite_readonly_view_webkit", "node", ROOT / "view-service/lite-readonly-view-regression.js"),
     ("lite_external_console_chromium", "node", ROOT / "view-service/lite-external-console-regression.js"),
     ("lite_external_console_webkit", "node", ROOT / "view-service/lite-external-console-regression.js"),
     ("lite_oauth_loopback_chromium", "node", ROOT / "view-service/lite-oauth-loopback-regression.js"),
@@ -124,6 +126,7 @@ SUITES = (
     ("console_view_startup_webkit", "node", ROOT / "view-service/console-view-startup-regression.js"),
 )
 SUITE_ARGS = {
+    "lite_readonly_view_webkit": ("--webkit",),
     "lite_external_console_webkit": ("--webkit",),
     "lite_oauth_loopback_webkit": ("--webkit",),
     "console_receiver_backlog_webkit": ("--webkit",),
