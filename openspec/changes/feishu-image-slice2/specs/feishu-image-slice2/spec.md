@@ -1,0 +1,83 @@
+# 飞书图片入站第二片
+
+## Purpose
+
+本变更把业主飞书私聊发来的 post 富文本（文字＋多图）按原身份与路由鉴权拆解、取图、私有保存并绑定一次投递，交给已验证可看图的席位；文字段中的 Agent 选择器（半角与全角井号）与纯文字路径同一授权与补全规则。目的是让 post 不再以原始 JSON 送达、选择器不再失效，同时不减弱任何原鉴权、内容摘要与通道边界。涉及 Hub 入站、绑定存储与 helper/驱动；不改变既有单图与 text 通道授权。
+
+## ADDED Requirements
+
+### Requirement: FIS2-001 post 解析与顺序保真
+post MUST 按 content_v2 优先、无则 content 解析；locale 包装选 zh_cn 否则配置 locale 否则受支持排序首个，选定项进摘要。标签白名单（text/md/a/at/img/media/emotion/code_block/hr）按原顺序渲染，未知节点占位不下载不执行；md 只当文字不派生下载，链接不拉取。raw≤128KiB、抽取文本≤32KiB、节点有界，超限拒绝不截断。
+
+#### Scenario: FIS2-S001 混合段顺序
+- WHEN 文字与图片交替的 post 到达
+- THEN 抽取文本保持原段落顺序，图片位置按出现编号
+
+#### Scenario: FIS2-S002 超限拒绝
+- WHEN raw 或抽取文本超限
+- THEN 整条拒绝并提示，不截断不派发
+
+### Requirement: FIS2-002 选择器全角归一与同一授权
+parseSelector MUST 在入口把首个非空白字符的全角井号归一为半角，纯文字与 post 同规；sessionName 内全角井号同拒。选择器只在抽取全文（含 title）开头识别，中段不识别。授权与补全走既有 dispatchSelector/dispatchDefaultPersonalSession，不新增授权推导。行为增量：纯文字全角井号开头由默认会话改显式选择。
+
+#### Scenario: FIS2-S003 全角选择器
+- WHEN post 文字段以全角井号 Agent 开头
+- THEN 命中显式目标，与半角同授权
+
+#### Scenario: FIS2-S004 中段不识别
+- WHEN 井号出现在正文中段
+- THEN 不作选择器，走默认会话
+
+### Requirement: FIS2-003 消息级绑定与 manifest v2
+绑定表 SHALL 加性扩展 kind/text_content/parts_json（PG 0127），post 每消息一行（image_key 空串复用唯一索引）；单图行字节语义不变。manifest v2 canonical 绑定原身份与有序 parts；parts_json 受理骨架→Complete 一次不可变终态。重放 first-wins：同 message_id 换内容被忽略，不产生第二份清单或派发。
+
+#### Scenario: FIS2-S005 换内容重放
+- WHEN 同 message_id 以不同 content 重放
+- THEN 忽略新内容，不二次派发
+
+#### Scenario: FIS2-S006 单图不变
+- WHEN 单图消息走首片路径
+- THEN 绑定行与 manifest v1 字节不变
+
+### Requirement: FIS2-004 多图取图与部分失败
+每条 post MUST 位置≤4、累计≤10MiB；同 image_key 共用一次下载但位置与字节计数不去重。逐 part 有界取图（3 次/30s，整条硬顶 120s），超限/失败位置记闭集 reason。全部 part 定终态后一次不可变发布、一次派发；有文字即派发（文字＋成功图＋失败占位），纯图全失败 terminal failed＋合并通知。不自动补图。
+
+#### Scenario: FIS2-S007 一图失败文字仍投
+- WHEN 某图下载失败其余成功且有文字
+- THEN 文字＋成功图＋该位置失败占位一次派发，合并通知列明
+
+#### Scenario: FIS2-S008 超位置
+- WHEN 图片位置超过 4
+- THEN 第 5 起记 over_cap 不下载，占位明示
+
+### Requirement: FIS2-005 v2 能力协商与驱动输入
+post SHALL 统一要求 feishu_image_input_v2（含单图 post）；单图消息仍 v1。v1/无能力席位收 post 时不挂 meta，body＝文字＋各图不支持占位（文字保留）。helper resolver 逐 stored part 取流校验租约，驱动原生多图输入；帧预算按位置前缀拟合，装不下的 part 按失败占位改写并合并上报，绝不拆轮。
+
+#### Scenario: FIS2-S009 v1 席位文字保留
+- WHEN post 派往仅 v1 席位
+- THEN 文字保留＋不支持占位，不送二进制
+
+### Requirement: FIS2-006 分块逐片授权
+kind=post 分块 MUST 核 manifest_sha==绑定 v2 摘要、asset_id∈stored parts、按该 part file_id 取字节；状态/有效期/席位绑定/active 核同首片。跨 part/跨消息/跨租户/跨代际一律拒，不存在拿一个 asset_id 读整条其它资源的推导。
+
+#### Scenario: FIS2-S010 越权 asset 拒读
+- WHEN 请求的 asset_id 不属该绑定 stored parts
+- THEN 拒读，不回字节
+
+### Requirement: FIS2-007 安全拒绝矩阵与零暴露
+群聊 post、控制命令 post（D-13 探针，零下载零执行）、回复通道 post（透传四 text 硬门）MUST 按矩阵处理。开关 DW_FEISHU_INBOUND_POST_ENABLED 默认关且须首片开关同开；关时零新路由零行为变化（post 收首片拒绝）。任何 post MUST 要么派发（含占位）要么明确拒绝，不静默丢弃；证明门对完整原始 content，租户四标记适配负测。
+
+#### Scenario: FIS2-S011 开关关零暴露
+- WHEN post 开关未开
+- THEN 注册表与 main 逐项相同，post 行为同首片拒绝
+
+#### Scenario: FIS2-S012 控制命令拒绝
+- WHEN post 文字为控制命令
+- THEN 整条拒绝提示，零下载零执行
+
+### Requirement: FIS2-008 幂等与恢复
+同 message_id 重放 MUST 按矩阵：dispatched 静默、failed/expired 重发同一通知、pending/stored 续处理＋ack；永不重发。崩溃恢复整条重取（中途进度不落库），已 dispatched/terminal 不重投。旧 Hub 回退扫到 post 行因 image_key 空得资源无效→failed 墓碑＋通知（方向安全，不重派不泄字节）。
+
+#### Scenario: FIS2-S013 dispatched 重放静默
+- WHEN 已派发 post 的同事件重放
+- THEN 静默，不重下不重派不重通知
