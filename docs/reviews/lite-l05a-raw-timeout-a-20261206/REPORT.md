@@ -68,3 +68,5 @@ DTO不包含正文/异常原文。本片验证固定DTO与文案；实际View消
 本增量仅Python被动内核/测试、规格和设计附注，无Go/SQL/迁移变化。PG strict/Go整包NOT_RUN；相关helper依赖及原协调器/CLI用例由完整双profile门覆盖。实际View浏览器/C1/真实CLI/WAN/首次注入仍NOT_RUN或BLOCKED L04/P2f；未装系统包、未部署、未并main、未改scope/凭据。
 
 MANIFEST/SHA256SUMS覆盖全部归档件及.gz解压原文SHA。只在指定证据tip运行VERIFY --git-head做Git树与SOURCE范围检查；交件前独立新克隆严格核，再按status/远端..HEAD/cwd清理本席scratch。旧8fa局部报告及其原始证据不改写。
+
+远端首个证据tip `b4b44334abadfc5b5fc8c307ac4ab8b81efdfc75` 独立新SSH稀疏克隆：VERIFY118件rc0，严格SHA119项rc0，SOURCE范围零产品差，status空，原文FRESH-FIRST.json。最终文书同步本地状态闭集/已结算淘汰条件及T06完成描述，仅新证据目录和L05a tasks/context/design说明变化；源码/测试未变。最终tip另做独立新克隆严格核后报。

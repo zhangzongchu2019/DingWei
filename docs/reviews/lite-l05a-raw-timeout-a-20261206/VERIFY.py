@@ -28,6 +28,6 @@ if '--git-head' in sys.argv:
     subprocess.run(['git', 'merge-base', '--is-ancestor', source, 'HEAD'], cwd=R, check=True)
     changed = subprocess.check_output(['git', 'diff', '--name-only', source, 'HEAD'], cwd=R, text=True).splitlines()
     assert all(p.startswith('docs/reviews/lite-l05a-raw-timeout-a-20261206/') or
-               p in ('openspec/changes/ext-helper-lite-l05a/tasks.md', 'openspec/changes/ext-helper-lite-l05a/context.md') for p in changed), changed
+               p in ('openspec/changes/ext-helper-lite-l05a/tasks.md', 'openspec/changes/ext-helper-lite-l05a/context.md', 'openspec/changes/ext-helper-lite-l05a/design.md') for p in changed), changed
     print('SOURCE_TO_TIP_ZERO_PRODUCT_DIFF')
 print('VERIFY_OK files=' + str(len(manifest)) + ' gzip_original_sha=checked git_head=' + str('--git-head' in sys.argv))

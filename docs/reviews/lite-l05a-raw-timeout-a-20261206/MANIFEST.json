@@ -6,8 +6,8 @@
   },
   {
     "path": "REPORT.md",
-    "size": 5905,
-    "sha256": "73406cd37110bc8647e3660e74459fa0fcccc55f586a7177f77f6edd856cab25"
+    "size": 6312,
+    "sha256": "c208d157dd05da0b7291e916e4dc19e8e32950421193d15bce35b8ce55c5d772"
   },
   {
     "path": "REPRO-MUTANTS.py",
@@ -16,8 +16,8 @@
   },
   {
     "path": "VERIFY.py",
-    "size": 1824,
-    "sha256": "da0122864e7ee8122479ca9718393b84c5bfe3a75989a3b4aee3c280397b68f0"
+    "size": 1875,
+    "sha256": "76d1bf1de32d1031aa04e100a76d5a30906bb76c3a12de9ecf80ffd0a6f3feba"
   },
   {
     "path": "evidence/CACHE-AUDIT.json",
@@ -28,6 +28,11 @@
     "path": "evidence/ENVIRONMENT.json",
     "size": 311,
     "sha256": "d9825ec7bbcc95a73437ec4b23e0215e2e4b717abf1c490fd39cfba04e2cf990"
+  },
+  {
+    "path": "evidence/FRESH-FIRST.json",
+    "size": 184,
+    "sha256": "7a41ab5ab2b3b75b5cd58fb859b5cb223f26132e05cb2ca89187ac4615d39f98"
   },
   {
     "path": "evidence/MUTANT-CASES-NOPYC.json",
@@ -92,6 +97,20 @@
     "sha256": "a279baacbcd66d44a54e97e7d1211ab2a87c9c1dbdd8a5dcbc51869e99ce7634",
     "original_sha256": "44ddeb8a29f24bd5f824334d46dc4d80197c917beabf9ec9d34d9577dd2cd819",
     "original_size": 1242609
+  },
+  {
+    "path": "evidence/first-sha.log.gz",
+    "size": 731,
+    "sha256": "ce31e251a69fc42436d9972a8583e50ccaec1c3c9bd6be18ea37beaefd3e14ce",
+    "original_sha256": "e774f97929c14ff817feaa08e15967ba64d64c3f86e2f474279aee02f90515f9",
+    "original_size": 5032
+  },
+  {
+    "path": "evidence/first-verify.log.gz",
+    "size": 112,
+    "sha256": "d391421191f0acee446b335e25e98b1ac4da7aba8de88ee8cc07d29cfdf2c8fb",
+    "original_sha256": "65a4bc8026e01e251fd2a5ae15e58bc94b458ce10ac05aed266aa6b64e922c4c",
+    "original_size": 92
   },
   {
     "path": "evidence/focused-corrected-df.txt",
