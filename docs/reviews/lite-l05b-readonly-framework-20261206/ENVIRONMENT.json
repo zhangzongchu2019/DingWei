@@ -1,0 +1,44 @@
+{
+  "uid": 1001,
+  "tools": {
+    "go": {
+      "path": "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go",
+      "sha256": "0c400948a291e457233182eb257d63ce42d2adc1f66f2c871a4c4f4032d744f4"
+    },
+    "compile": {
+      "path": "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/pkg/tool/linux_amd64/compile",
+      "sha256": "48f0072fa1bf6fbbaa3072c4410d0107d14390f363f02751e451ec93808a4bc7"
+    },
+    "link": {
+      "path": "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/pkg/tool/linux_amd64/link",
+      "sha256": "5d445249e53ad4c38e4be13caac6c700397312fc5213dbd0c36bc245c9f5143d"
+    },
+    "asm": {
+      "path": "/tmp/coder-r63-official-toolchain-cache/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/pkg/tool/linux_amd64/asm",
+      "sha256": "0461a131fc8c8cd3534d963fc95ff98185e58552802ec00a267832e038a0cf62"
+    },
+    "webkit-wrapper": {
+      "path": "/tmp/coder-view-idle-h2-tls/webkit266-tls-run.sh",
+      "sha256": "010abea49788b0bcf15027f61a0c8d0d6566b6492ac9bd2333c593ed95fa1920"
+    },
+    "pgtest-native": {
+      "path": "/tmp/hio-pgtest-real",
+      "sha256": "ea1d6a4a3459adcc03a097574c3f4cb14c798a47443196ca824959e22e908803"
+    }
+  },
+  "versions": {
+    "go": "go version go1.22.2 linux/amd64",
+    "node": "v22.23.1",
+    "python": "Python 3.12.3",
+    "playwright": "1.56.1"
+  },
+  "flags": {
+    "GOMAXPROCS": "2",
+    "GOFLAGS": "-mod=readonly",
+    "GOTOOLCHAIN": "local",
+    "HUB_TEST_PG_STRICT": "1",
+    "HUB_TEST_PG_SKIP_OK": "0",
+    "DW_DESKTOP_INTEGRATION_PYTHON": "/data/ai-dev-data/local-run-artifacts/coder56solzzc/relocated-test-tools-20261118/coder-0232-locked-venv/bin/python3"
+  },
+  "boundary": "loopback synthetic OAuth/isolated PG only; no real CLI/frame/input/WAN; no packages or services installed; no runtime credential env inherited"
+}

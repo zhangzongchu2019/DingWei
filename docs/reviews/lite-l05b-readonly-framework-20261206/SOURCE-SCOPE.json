@@ -1,0 +1,18 @@
+{
+  "SOURCE": "e10a7dbbfb1ff52b021a06af5cf18084efa4c742",
+  "before": "1b267b16f757c103fb190484d49205fb610ae37d",
+  "tree": "364f77f6d31ccb37b75e38f0d82ad142a0aa0b97",
+  "changed": [
+    "internal/m8/assets/lite-readonly-view.js",
+    "internal/m8/external_console_auth.go",
+    "internal/m8/external_console_readonly_test.go",
+    "openspec/changes/ext-helper-lite-l05b/design.md",
+    "openspec/changes/ext-helper-lite-l05b/proposal.md",
+    "openspec/changes/ext-helper-lite-l05b/specs/lite-readonly-view/context.md",
+    "openspec/changes/ext-helper-lite-l05b/specs/lite-readonly-view/spec.md",
+    "openspec/changes/ext-helper-lite-l05b/tasks.md",
+    "tools/run-browser-regressions.py",
+    "view-service/lite-readonly-view-checks.js",
+    "view-service/lite-readonly-view-regression.js"
+  ]
+}

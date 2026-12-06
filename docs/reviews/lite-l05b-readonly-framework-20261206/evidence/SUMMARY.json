@@ -1,0 +1,121 @@
+{
+  "SOURCE": "e10a7dbbfb1ff52b021a06af5cf18084efa4c742",
+  "packages": [
+    {
+      "package": "./cmd/workpulse",
+      "rc": 0,
+      "named_pass": 344,
+      "named_skip": 8,
+      "named_fail": 0,
+      "no_test_files": false
+    },
+    {
+      "package": "./internal/admin",
+      "rc": 0,
+      "named_pass": 274,
+      "named_skip": 1,
+      "named_fail": 0,
+      "no_test_files": false
+    },
+    {
+      "package": "./internal/m8",
+      "rc": 0,
+      "named_pass": 1949,
+      "named_skip": 29,
+      "named_fail": 0,
+      "no_test_files": false
+    },
+    {
+      "package": "./view-service/console-hosted-page-fixture",
+      "rc": 0,
+      "named_pass": 0,
+      "named_skip": 0,
+      "named_fail": 0,
+      "no_test_files": true
+    },
+    {
+      "package": "./view-service/console-pwa-handler-fixture",
+      "rc": 0,
+      "named_pass": 0,
+      "named_skip": 0,
+      "named_fail": 0,
+      "no_test_files": true
+    },
+    {
+      "package": "./view-service/lite-external-console-fixture",
+      "rc": 0,
+      "named_pass": 0,
+      "named_skip": 0,
+      "named_fail": 0,
+      "no_test_files": true
+    }
+  ],
+  "canonical": {
+    "rc": 0,
+    "profiles": [
+      {
+        "actual": 1581,
+        "actual_SH_DRIVER": "claude",
+        "expected": 1581,
+        "files": 115,
+        "groups": [
+          1569,
+          12
+        ],
+        "profile": "claude",
+        "rc": 0
+      },
+      {
+        "actual": 1581,
+        "actual_SH_DRIVER": "codex",
+        "expected": 1581,
+        "files": 115,
+        "groups": [
+          1569,
+          12
+        ],
+        "profile": "codex",
+        "rc": 0
+      }
+    ],
+    "python": 27,
+    "shell": 2
+  },
+  "race": {
+    "rc": 0,
+    "named_tests": {
+      "TestL03ExternalGuardOldAndN3PG/legacy": 3,
+      "TestL03ExternalGuardOldAndN3PG/N3": 3,
+      "TestL03ExternalGuardOldAndN3PG": 3,
+      "TestL05BReadOnlyPageCSPAndEscaping": 3,
+      "TestL05BReadOnlyPageRequiresServerPrincipal": 3,
+      "TestL03ExternalRoutesRequireBothComponents/neither": 3,
+      "TestL03ExternalRoutesRequireBothComponents/service-only": 3,
+      "TestL03ExternalRoutesRequireBothComponents/login-only": 3,
+      "TestL03ExternalRoutesRequireBothComponents": 3
+    },
+    "unique": 9,
+    "executions": 27
+  },
+  "browser": {
+    "chromium": {
+      "rc": 0,
+      "checks": 52
+    },
+    "webkit": {
+      "rc": 0,
+      "checks": 52
+    }
+  },
+  "strict": {
+    "rc": 0,
+    "passed": 95,
+    "failed": 0
+  },
+  "mutants": {
+    "js_business_red": 22,
+    "js_normal_restored_green": 4,
+    "go_business_red": 2,
+    "go_restored_green": 1
+  }
+}

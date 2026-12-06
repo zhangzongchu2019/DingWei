@@ -1,0 +1,15 @@
+{
+  "SOURCE": "e10a7dbbfb1ff52b021a06af5cf18084efa4c742",
+  "cwd": "/data/ai-dev-data/c56-lite-l05b-scratch/target",
+  "cmd": [
+    "python3",
+    "tools/run-browser-regressions.py",
+    "--selftest-pwa-engine-routing"
+  ],
+  "extra_env": {},
+  "rc": 0,
+  "uid": 1001,
+  "start": "2026-12-06T04:44:06.019962+00:00",
+  "end": "2026-12-06T04:44:06.078706+00:00",
+  "status_after": ""
+}

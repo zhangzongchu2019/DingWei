@@ -1,0 +1,15 @@
+{
+  "SOURCE": "1b267b16f757c103fb190484d49205fb610ae37d",
+  "cwd": "/data/ai-dev-data/c56-lite-l05b-scratch/before",
+  "cmd": [
+    "node",
+    "view-service/lite-readonly-view-regression.js",
+    "--webkit"
+  ],
+  "extra_env": {},
+  "rc": 1,
+  "uid": 1001,
+  "start": "2026-12-06T04:45:45.539177+00:00",
+  "end": "2026-12-06T04:45:51.345182+00:00",
+  "status_after": "?? view-service/lite-readonly-view-checks.js\n?? view-service/lite-readonly-view-regression.js\n"
+}

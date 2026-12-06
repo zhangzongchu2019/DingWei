@@ -1,0 +1,262 @@
+[
+  {
+    "name": "normal",
+    "engine": "chromium",
+    "script_sha256": "727f86b8422ea30b1dfe327fdc3d787c94d2a3dd01a662b64ebc3da65e58889d",
+    "rc": 0,
+    "assertion": "",
+    "valid": true,
+    "start": "2026-12-06T04:42:57.196805+00:00",
+    "end": "2026-12-06T04:42:57.899909+00:00"
+  },
+  {
+    "name": "normal",
+    "engine": "webkit",
+    "script_sha256": "727f86b8422ea30b1dfe327fdc3d787c94d2a3dd01a662b64ebc3da65e58889d",
+    "rc": 0,
+    "assertion": "",
+    "valid": true,
+    "start": "2026-12-06T04:42:57.900052+00:00",
+    "end": "2026-12-06T04:43:00.354529+00:00"
+  },
+  {
+    "name": "cross-seat",
+    "engine": "chromium",
+    "script_sha256": "d72a61e4d3c7e847f40dc1e042afe0c8cafe0e85e37941e2b1ec1d77f65f8209",
+    "rc": 1,
+    "assertion": "L05B_CROSS_SEAT_REJECTED",
+    "valid": true,
+    "start": "2026-12-06T04:43:00.354787+00:00",
+    "end": "2026-12-06T04:43:01.042144+00:00"
+  },
+  {
+    "name": "cross-seat",
+    "engine": "webkit",
+    "script_sha256": "d72a61e4d3c7e847f40dc1e042afe0c8cafe0e85e37941e2b1ec1d77f65f8209",
+    "rc": 1,
+    "assertion": "L05B_CROSS_SEAT_REJECTED",
+    "valid": true,
+    "start": "2026-12-06T04:43:01.042340+00:00",
+    "end": "2026-12-06T04:43:01.878667+00:00"
+  },
+  {
+    "name": "old-epoch",
+    "engine": "chromium",
+    "script_sha256": "80e94047f72220fd641bbd3bfb2a4ac03bf0c6cbe443518f1ab7d7c195cc93cb",
+    "rc": 1,
+    "assertion": "L05B_OLD_EPOCH_REJECTED",
+    "valid": true,
+    "start": "2026-12-06T04:43:01.878987+00:00",
+    "end": "2026-12-06T04:43:02.544858+00:00"
+  },
+  {
+    "name": "old-epoch",
+    "engine": "webkit",
+    "script_sha256": "80e94047f72220fd641bbd3bfb2a4ac03bf0c6cbe443518f1ab7d7c195cc93cb",
+    "rc": 1,
+    "assertion": "L05B_OLD_EPOCH_REJECTED",
+    "valid": true,
+    "start": "2026-12-06T04:43:02.545037+00:00",
+    "end": "2026-12-06T04:43:03.368059+00:00"
+  },
+  {
+    "name": "duplicate-seq",
+    "engine": "chromium",
+    "script_sha256": "ba773a85daac2c407b2b344e14a333a3e94aa72b540f7d775dac377f031c8f08",
+    "rc": 1,
+    "assertion": "L05B_DUPLICATE_SEQ_NO_REPLAY",
+    "valid": true,
+    "start": "2026-12-06T04:43:03.368341+00:00",
+    "end": "2026-12-06T04:43:04.017061+00:00"
+  },
+  {
+    "name": "duplicate-seq",
+    "engine": "webkit",
+    "script_sha256": "ba773a85daac2c407b2b344e14a333a3e94aa72b540f7d775dac377f031c8f08",
+    "rc": 1,
+    "assertion": "L05B_DUPLICATE_SEQ_NO_REPLAY",
+    "valid": true,
+    "start": "2026-12-06T04:43:04.017410+00:00",
+    "end": "2026-12-06T04:43:04.897595+00:00"
+  },
+  {
+    "name": "frame-cap",
+    "engine": "chromium",
+    "script_sha256": "92aba6e922862f2d7a73cbb689549840138e4bd42fd1b2cd1a2c64cf4bb52a7b",
+    "rc": 1,
+    "assertion": "L05B_UTF8_FRAME_CAP",
+    "valid": true,
+    "start": "2026-12-06T04:43:04.897858+00:00",
+    "end": "2026-12-06T04:43:05.543685+00:00"
+  },
+  {
+    "name": "frame-cap",
+    "engine": "webkit",
+    "script_sha256": "92aba6e922862f2d7a73cbb689549840138e4bd42fd1b2cd1a2c64cf4bb52a7b",
+    "rc": 1,
+    "assertion": "L05B_UTF8_FRAME_CAP",
+    "valid": true,
+    "start": "2026-12-06T04:43:05.543972+00:00",
+    "end": "2026-12-06T04:43:06.373097+00:00"
+  },
+  {
+    "name": "seq-gap",
+    "engine": "chromium",
+    "script_sha256": "56071dc64af8ee5f4472d6015f52c114c45d9b7119218839730070c349fd5bdc",
+    "rc": 1,
+    "assertion": "L05B_GAP_CLEARS_PARTIAL",
+    "valid": true,
+    "start": "2026-12-06T04:43:06.373434+00:00",
+    "end": "2026-12-06T04:43:07.052773+00:00"
+  },
+  {
+    "name": "seq-gap",
+    "engine": "webkit",
+    "script_sha256": "56071dc64af8ee5f4472d6015f52c114c45d9b7119218839730070c349fd5bdc",
+    "rc": 1,
+    "assertion": "L05B_GAP_CLEARS_PARTIAL",
+    "valid": true,
+    "start": "2026-12-06T04:43:07.052995+00:00",
+    "end": "2026-12-06T04:43:07.900647+00:00"
+  },
+  {
+    "name": "disconnect-clear",
+    "engine": "chromium",
+    "script_sha256": "1913c61a3d85b6b1c246bef4b31f5140b3148385fa38c9ec7aa8f08828297c50",
+    "rc": 1,
+    "assertion": "L05B_DISCONNECT_CLEARS_SCREEN",
+    "valid": true,
+    "start": "2026-12-06T04:43:07.900923+00:00",
+    "end": "2026-12-06T04:43:08.569068+00:00"
+  },
+  {
+    "name": "disconnect-clear",
+    "engine": "webkit",
+    "script_sha256": "1913c61a3d85b6b1c246bef4b31f5140b3148385fa38c9ec7aa8f08828297c50",
+    "rc": 1,
+    "assertion": "L05B_DISCONNECT_CLEARS_SCREEN",
+    "valid": true,
+    "start": "2026-12-06T04:43:08.569318+00:00",
+    "end": "2026-12-06T04:43:09.414523+00:00"
+  },
+  {
+    "name": "event-cap",
+    "engine": "chromium",
+    "script_sha256": "1c614907131e9b17eec62996408aadde5424161c82a735c9781fa0036d45c979",
+    "rc": 1,
+    "assertion": "L05B_EVENT_RING_BOUNDED",
+    "valid": true,
+    "start": "2026-12-06T04:43:09.414889+00:00",
+    "end": "2026-12-06T04:43:10.114858+00:00"
+  },
+  {
+    "name": "event-cap",
+    "engine": "webkit",
+    "script_sha256": "1c614907131e9b17eec62996408aadde5424161c82a735c9781fa0036d45c979",
+    "rc": 1,
+    "assertion": "L05B_EVENT_RING_BOUNDED",
+    "valid": true,
+    "start": "2026-12-06T04:43:10.115103+00:00",
+    "end": "2026-12-06T04:43:10.963893+00:00"
+  },
+  {
+    "name": "byte-cap",
+    "engine": "chromium",
+    "script_sha256": "dc1154fa82452108cea97f50200290ece875b9e7a64ef4d45e2ab11b84b684da",
+    "rc": 1,
+    "assertion": "L05B_BYTE_RING_BOUNDED",
+    "valid": true,
+    "start": "2026-12-06T04:43:10.964268+00:00",
+    "end": "2026-12-06T04:43:11.677470+00:00"
+  },
+  {
+    "name": "byte-cap",
+    "engine": "webkit",
+    "script_sha256": "dc1154fa82452108cea97f50200290ece875b9e7a64ef4d45e2ab11b84b684da",
+    "rc": 1,
+    "assertion": "L05B_BYTE_RING_BOUNDED",
+    "valid": true,
+    "start": "2026-12-06T04:43:11.677720+00:00",
+    "end": "2026-12-06T04:43:12.536639+00:00"
+  },
+  {
+    "name": "unsafe-html",
+    "engine": "chromium",
+    "script_sha256": "6c60146d14d8c7a7b345c0a9edafc24bca6093c2f2575c03c173b21aad5f1d23",
+    "rc": 1,
+    "assertion": "L05B_FRAME_TEXT_NEVER_HTML",
+    "valid": true,
+    "start": "2026-12-06T04:43:12.537052+00:00",
+    "end": "2026-12-06T04:43:13.219132+00:00"
+  },
+  {
+    "name": "unsafe-html",
+    "engine": "webkit",
+    "script_sha256": "6c60146d14d8c7a7b345c0a9edafc24bca6093c2f2575c03c173b21aad5f1d23",
+    "rc": 1,
+    "assertion": "L05B_FRAME_TEXT_NEVER_HTML",
+    "valid": true,
+    "start": "2026-12-06T04:43:13.219496+00:00",
+    "end": "2026-12-06T04:43:14.048757+00:00"
+  },
+  {
+    "name": "render-seat",
+    "engine": "chromium",
+    "script_sha256": "f992b36532bf9f906ac28c36911b433dcd789f7e50692cd5f9597f9e8b1d9f3a",
+    "rc": 1,
+    "assertion": "L05B_RENDER_INSTANCE_SEAT_BOUND",
+    "valid": true,
+    "start": "2026-12-06T04:43:14.049232+00:00",
+    "end": "2026-12-06T04:43:14.699132+00:00"
+  },
+  {
+    "name": "render-seat",
+    "engine": "webkit",
+    "script_sha256": "f992b36532bf9f906ac28c36911b433dcd789f7e50692cd5f9597f9e8b1d9f3a",
+    "rc": 1,
+    "assertion": "L05B_RENDER_INSTANCE_SEAT_BOUND",
+    "valid": true,
+    "start": "2026-12-06T04:43:14.699427+00:00",
+    "end": "2026-12-06T04:43:15.504057+00:00"
+  },
+  {
+    "name": "epoch-reuse",
+    "engine": "chromium",
+    "script_sha256": "b0a7efe5445f62ba254fdc3d7885668e3cb073cc4c7c34889453ac02073242b9",
+    "rc": 1,
+    "assertion": "L05B_RECONNECT_ROTATES_EPOCH",
+    "valid": true,
+    "start": "2026-12-06T04:43:15.504410+00:00",
+    "end": "2026-12-06T04:43:16.126432+00:00"
+  },
+  {
+    "name": "epoch-reuse",
+    "engine": "webkit",
+    "script_sha256": "b0a7efe5445f62ba254fdc3d7885668e3cb073cc4c7c34889453ac02073242b9",
+    "rc": 1,
+    "assertion": "L05B_RECONNECT_ROTATES_EPOCH",
+    "valid": true,
+    "start": "2026-12-06T04:43:16.126735+00:00",
+    "end": "2026-12-06T04:43:16.946835+00:00"
+  },
+  {
+    "name": "restored",
+    "engine": "chromium",
+    "script_sha256": "727f86b8422ea30b1dfe327fdc3d787c94d2a3dd01a662b64ebc3da65e58889d",
+    "rc": 0,
+    "assertion": "",
+    "valid": true,
+    "start": "2026-12-06T04:43:16.947172+00:00",
+    "end": "2026-12-06T04:43:17.616404+00:00"
+  },
+  {
+    "name": "restored",
+    "engine": "webkit",
+    "script_sha256": "727f86b8422ea30b1dfe327fdc3d787c94d2a3dd01a662b64ebc3da65e58889d",
+    "rc": 0,
+    "assertion": "",
+    "valid": true,
+    "start": "2026-12-06T04:43:17.616774+00:00",
+    "end": "2026-12-06T04:43:18.508289+00:00"
+  }
+]

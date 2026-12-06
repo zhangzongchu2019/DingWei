@@ -1,0 +1,14 @@
+{
+  "SOURCE": "1b267b16f757c103fb190484d49205fb610ae37d",
+  "cwd": "/data/ai-dev-data/wt-coder56-lite-helper-impl-20261204",
+  "cmd": [
+    "node",
+    "view-service/lite-readonly-view-regression.js"
+  ],
+  "extra_env": {},
+  "rc": 0,
+  "uid": 1001,
+  "start": "2026-12-06T04:40:10.720225+00:00",
+  "end": "2026-12-06T04:40:57.361268+00:00",
+  "status_after": " M internal/m8/external_console_auth.go\n M tools/run-browser-regressions.py\n?? internal/m8/assets/\n?? internal/m8/external_console_readonly_test.go\n?? openspec/changes/ext-helper-lite-l05b/\n?? view-service/lite-readonly-view-regression.js\n"
+}
