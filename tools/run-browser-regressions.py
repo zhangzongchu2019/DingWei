@@ -132,6 +132,8 @@ SUITES = (
     ("repo_tree_copy_webkit", "node", ROOT / "view-service/repo-tree-copy-regression.js"),
     ("repo_tree_admin_chromium", "node", ROOT / "view-service/repo-tree-admin-regression.js"),
     ("repo_tree_admin_webkit", "node", ROOT / "view-service/repo-tree-admin-regression.js"),
+    ("notice_toast_reconcile_chromium", "node", ROOT / "view-service/notice-toast-reconcile-regression.js"),
+    ("notice_toast_reconcile_webkit", "node", ROOT / "view-service/notice-toast-reconcile-regression.js"),
 )
 SUITE_ARGS = {
     "lite_external_console_webkit": ("--webkit",),
@@ -158,6 +160,7 @@ SUITE_ARGS = {
     "repo_tree_preview_webkit": ("--webkit",),
     "repo_tree_copy_webkit": ("--webkit",),
     "repo_tree_admin_webkit": ("--webkit",),
+    "notice_toast_reconcile_webkit": ("--webkit",),
 }
 
 # Only names are recorded; values may contain local paths or credentials. These

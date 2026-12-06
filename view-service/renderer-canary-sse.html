@@ -2135,6 +2135,7 @@
         const response=await fetch('/api/console/agents/'+encodeURIComponent(name)+'/admitted-reconciliation',{method:'GET',credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});
         if(!response.ok)throw new Error('读取未获授权或服务暂不可用（HTTP '+response.status+'）');
         const payload=await response.json(),current=payload.current_runtime?.unresolved_admitted||[],history=payload.history||[];
+        healWaitingDeliveriesFromReconciliation(payload);
         renderAdmissionRows(document.getElementById('inboxAdmittedReconciliationCurrent'),current);
         renderAdmissionRows(document.getElementById('inboxAdmittedReconciliationHistory'),history);
         const longTail=current.filter(item=>Number(item.admitted_age_seconds)>=ADMITTED_LONG_TAIL_WARNING_SECONDS);
@@ -2207,6 +2208,65 @@
       for(const [id,entry] of waitingDeliveries){entry.node.hidden=locallyUntrackedDeliveries.has(String(id))||isUnknownDeliveryExpired(entry);}
       waitingArea.hidden=waitingDeliveries.size===0||[...waitingDeliveries.entries()].every(([id,x])=>x.node.hidden||locallyUntrackedDeliveries.has(String(id)));
       refreshInboxLagLabel();
+    }
+    // S-NOTICE-TOAST 项5 甲：delivery_update 终态只走 ring（不入 SessionHistory），
+    // 错过即永久转圈。这里用既有受权只读 admitted-reconciliation 的持久终态愈合等待条：
+    // SSE 重连、replay_gap、以及有等待条时的低频周期（不快于 60 秒一次）触发；
+    // 单次只取等待条涉及的 ID（上限 100，轮转分页防饿死）。终态走既有摘除/建卡路径，
+    // 字段原样透传（ack_protocol/processing_mode 缺失时仍由既有降级门判 legacy unknown）。
+    const NOTICE_RECONCILE_MIN_INTERVAL_MS = 60000;
+    const NOTICE_RECONCILE_MAX_IDS = 100;
+    let noticeReconcileLastFetchAt = 0, noticeReconcileInFlight = false, noticeReconcileIdsOffset = 0;
+    function terminalStageForHubState(state){
+      const value=String(state||'');
+      if(value==='processed')return 'turn_processed';
+      if(['dead','cancelled','failed','dropped','expired','archived'].includes(value))return value;
+      return null;
+    }
+    function healWaitingDeliveriesFromReconciliation(payload){
+      if(!payload||typeof payload!=='object')return 0;
+      const rows=[...(Array.isArray(payload.history)?payload.history:[]),
+        ...(Array.isArray(payload.current_runtime?.unresolved_admitted)?payload.current_runtime.unresolved_admitted:[])];
+      let healed=0;
+      for(const row of rows){
+        const id=String(row?.delivery_id||'');
+        const entry=id?waitingDeliveries.get(id):null;
+        if(!entry)continue;
+        const stage=terminalStageForHubState(row.state);
+        if(!stage)continue;
+        handleIncomingEvent({schema_version:'delivery.v2',kind:'delivery_update',
+          message_id:entry.event?.message_id||row.source_message_id||('msg-'+id),
+          observed_delivery_id:id,delivery_stage:stage,delivery_status:String(row.state),
+          cancellable:false,ack_protocol:Number(row.ack_protocol)||0,
+          processing_mode:String(row.processing_mode||''),turn_id:String(row.turn_id||''),
+          turn_outcome:String(row.turn_outcome||''),occurred_at:row.last_progress_at||'',
+          delivery:{role:'primary'},_reconciled:true});
+        healed+=1;
+      }
+      return healed;
+    }
+    async function maybeReconcileWaitingDeliveries(){
+      if(noticeReconcileInFlight||waitingDeliveries.size===0)return;
+      const name=String(stats.sessionName||'');
+      if(!name)return;
+      const now=Date.now();
+      if(now-noticeReconcileLastFetchAt<NOTICE_RECONCILE_MIN_INTERVAL_MS)return;
+      noticeReconcileLastFetchAt=now;noticeReconcileInFlight=true;
+      try{
+        const allIds=[...waitingDeliveries.keys()].map(String);
+        let ids;
+        if(allIds.length<=NOTICE_RECONCILE_MAX_IDS){ids=allIds;noticeReconcileIdsOffset=0;}
+        else{
+          const start=noticeReconcileIdsOffset%allIds.length;
+          ids=allIds.slice(start,start+NOTICE_RECONCILE_MAX_IDS);
+          if(ids.length<NOTICE_RECONCILE_MAX_IDS)ids.push(...allIds.slice(0,NOTICE_RECONCILE_MAX_IDS-ids.length));
+          noticeReconcileIdsOffset=(start+ids.length)%allIds.length;
+        }
+        const query=new URLSearchParams();query.set('ids',ids.join(','));
+        const response=await fetch('/api/console/agents/'+encodeURIComponent(name)+'/admitted-reconciliation?'+query.toString(),{method:'GET',credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});
+        if(!response.ok)return;
+        healWaitingDeliveriesFromReconciliation(await response.json());
+      }catch(_){}finally{noticeReconcileInFlight=false;}
     }
     function refreshInboxLagLabel(){
       const el=document.getElementById('inboxLagStat');
@@ -3461,7 +3521,7 @@
       }
       note.textContent = `已排队 ${seconds} 秒，尚未注入会话；不要按已执行处理，可联系目标会话或等待状态更新。`;
     }
-    setInterval(() => { for (const entry of waitingDeliveries.values()) r40PaintQueuedWait(entry); refreshUnknownDeliveryViews(); }, 1000);
+    setInterval(() => { for (const entry of waitingDeliveries.values()) r40PaintQueuedWait(entry); refreshUnknownDeliveryViews(); void maybeReconcileWaitingDeliveries(); }, 1000);
 
     function admitWaitingDelivery(ev) {
       const waitKey = ev._norm?.deliveryId || ev.delivery_id;
@@ -6640,6 +6700,7 @@
       // 新纪元保留现有内容，但不能据新基线声称旧历史已恢复。
       if (reason === 'overflow') noteIntegrityIssue('history');
       else if (reason === 'epoch_changed') noteIntegrityIssue('tracking', '服务端事件纪元已改变，旧历史完整性无法确认。', 'epoch_changed');
+      void maybeReconcileWaitingDeliveries();
     }
 
     const managedParams = new URLSearchParams(location.search);
@@ -6752,6 +6813,7 @@
         if (streamEverOpened && streamHasAcceptedEvent && !seqStreamSeen) markStreamReconnect();
         streamEverOpened = true;
         opened = true;
+        void maybeReconcileWaitingDeliveries();
         clearStreamConnectTimer();
         hideStreamAlert();
         streamTransportOpen = true;

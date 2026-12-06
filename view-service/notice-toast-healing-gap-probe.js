@@ -12,6 +12,10 @@
 //
 // Pre-fix: NOTICE_TOAST_HEALING_GAP MUST fail (entry still present). Post-fix
 // (View-driven durable terminal reconciliation): it must pass (entry finalized).
+// Post-fix the auto path (throttled maybeReconcileWaitingDeliveries) and the
+// initial refreshStatus panel fetch also heal; this probe suppresses the auto
+// path and waits out the one-shot initial fetch so the manual-panel healing
+// assertion stays deterministic.
 const assert = require('assert');
 const {finishRegression, launchChromium, regressionCollector, startRendererServer} = require('./renderer-regression-selfhost');
 (async () => {
@@ -24,11 +28,12 @@ const {finishRegression, launchChromium, regressionCollector, startRendererServe
     page.on('pageerror', e => errors.push(e.message));
     await page.route('**/status', r => r.fulfill({status:200, contentType:'application/json', body:JSON.stringify({session:'local-fixture', state:'idle', readonly:false, can_write:true})}));
     await page.route('**/events', r => r.fulfill({status:200, contentType:'text/event-stream', body:''}));
-    await page.route('**/admitted-reconciliation', r => r.fulfill({status:200, contentType:'application/json', body:JSON.stringify({
+    const reconciliationFetches = [];
+    await page.route('**/admitted-reconciliation*', r => { reconciliationFetches.push(r.request().url()); return r.fulfill({status:200, contentType:'application/json', body:JSON.stringify({
       sampled_at:'2026-12-06T03:36:00Z',
       current_runtime:{connected:true, unresolved_admitted:[]},
-      history:[{delivery_id:'dw-dlv_heal', source_message_id:'msg-dw-dlv_heal', state:'processed', turn_id:'turn-heal', last_progress_at:'2026-12-06T03:35:39Z', missing_evidence:[]}]
-    })}));
+      history:[{delivery_id:'dw-dlv_heal', source_message_id:'msg-dw-dlv_heal', state:'processed', turn_id:'turn-heal', turn_outcome:'completed', ack_protocol:2, processing_mode:'driver', last_progress_at:'2026-12-06T03:35:39Z', missing_evidence:[]}]
+    })});});
     await page.goto(fixture.url + '?mock=1&unlocked=1', {waitUntil:'domcontentloaded'});
     const checks = regressionCollector();
     await page.evaluate(() => {
@@ -36,6 +41,10 @@ const {finishRegression, launchChromium, regressionCollector, startRendererServe
       applyStatusData({session:'local-fixture'});
       resetConversation(); finishTimelineReplay(false);
     });
+    const settleDeadline = Date.now() + 5000;
+    while (!reconciliationFetches.some(url => !url.includes('ids=')) && Date.now() < settleDeadline) await page.waitForTimeout(50);
+    await page.waitForTimeout(150);
+    await page.evaluate(() => { noticeReconcileLastFetchAt = Date.now(); });
     const emit = ev => page.evaluate(ev => handleIncomingEvent(ev), ev);
     await emit({schema_version:'delivery.v2', kind:'input_posted', message_id:'msg-dw-dlv_heal', delivery_id:'dw-dlv_heal', text:'body heal', stage:'helper_queued', delivery:{role:'primary'}});
     await emit({schema_version:'delivery.v2', kind:'delivery_update', message_id:'msg-dw-dlv_heal', observed_delivery_id:'dw-dlv_heal', delivery_stage:'helper_queued', delivery_status:'unconfirmed_retryable', reason:'model_admission_unknown', cancellable:false, ack_protocol:2, processing_mode:'driver', delivery:{role:'primary'}});
