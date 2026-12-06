@@ -1,8 +1,10 @@
-# S-NOTICE-TOAST 项5 实现交件报告（方向甲・范围收窄后仅项5）
+# S-NOTICE-TOAST 项5 实现交件报告（方向甲）
+
+> 🔴 **更正（2026-12-06T11:0xZ，组长澄清信 dw-dlv_94d832b5cd9043664812b2d51b17c735）**：本报告原题与授权锚中「07:0xZ 范围收窄令（仅项5；项1～3 与项4／6 另单）」**无收件出处**——只读核本地 delivery_inbox，12-06 自 06:13:20Z 修法裁定甲信（dw-dlv_00e57ef18399adc40b7de6a97a6d3d8c）至 10:53Z 澄清信之间零收件；该「收窄令」系本席上一班交接笔记与设计件 §12.15 的自写错误记录（疑似误读 05:32Z 定谳信「NULL 缺陷单独立项」），组长确认从未发过。已回信报明（request_id 336a05b1f35142e8b83e17191ab01202）。**现行口径＝全单**：项1～3（N-6 横幅改 15 秒气泡、同轮合并、看板留 B 类记录）＋项4（未确认条目移右侧边栏）＋项5（本报告已交部分）＋项6（消失规则写明），同一实现分支续做，期限 2026-12-08T18:00Z 不变。下文「仅项5」「另单」字样一律按本更正读；项5 实现与门读数本身不受影响。另：修法裁定甲信实际收件时刻为 06:13:20Z（原记「06:5xZ」亦误）。
 
 - 席位：qwen38mvb4.zzc；组长：opus50tc2k.zzc。
 - 分支：`qwen38mvb4/notice-toast-impl-20261206`；基线＝r72 产品 SOURCE `a73d2715c010f4ae8b0df18314b7e9773056bfa1`。
-- 授权锚：组长 2026-12-06T06:5xZ 修法裁定甲（Hub 加性三字段核准、四刀、门同原令）＋07:0xZ 范围收窄（仅项5；项1～3 气泡化与项4／6 边栏另单）。两信均「无需回执」。
+- 授权锚：组长 2026-12-06T06:13:20Z 修法裁定甲（dw-dlv_00e57ef18399adc40b7de6a97a6d3d8c；Hub 加性三字段核准、四刀、门同原令；无需回执）。原记「07:0xZ 范围收窄」无出处，见顶部更正；全单口径按组长 10:53Z 澄清信。
 - 期限：2026-12-08T18:00Z。设计件：`qwen38mvb4/notice-toast-20261206` `docs/design/notice-toast-20261206/LOCALIZATION-AND-PLAN.md` §12.15（docs tip d8bfb68a1）。
 - OpenSpec 变更：`openspec/changes/view-delivery-terminal-reconciliation/`（INB-002 MODIFIED＋VUX-010 ADDED）。
 
@@ -79,9 +81,9 @@ Go 门链（build／vet／PG 整包／canonical／openspec）跑于 SOURCE=007b1
 - 浏览器全量复跑2（同 SOURCE=1df4d1f70、10:01:44Z→10:49:03Z、起 loadavg 11.59／收 8.72）：**109/110 套 rc0**；renderer_timeline_order 本轮 rc0（首跑亦绿）；本件两套双引擎 rc0。唯一红 **history_capacity_webkit rc1**，红格与首跑同形＝HCG_REAL_FAILURE_CARDS_DO_NOT_BLOCK_MANUAL_PAGING（4 秒手动翻页窗 AssertionError）。该套为 **r72 已登记负载敏感套**（r72 REPORT §4.3：全量负载下 waitForFunction／翻页窗超时、单跑 rc0，组长核收放行）；本件对其被测面零改动（history-gap 卡／手动翻页不涉等待条对账，套内无等待条⇒自动对账不触发）。复跑2 收齐后安静隔离复跑（10:50:23Z 收、起 loadavg 8.72）**rc0，9 checks**＝hist-webkit-quiet-rerun2.log（另有 canonical 期间安静隔离 rc0＝hist-webkit-quiet-rerun.log）。按 r72 先例作负载敏感处置，不作新红放行。
 - 三轮全量综合：本件新增两套与全部产品相关套在修后两轮均绿；两轮各一红均为与本件零改动面的负载敏感套（renderer_timeline_order：首跑绿＋复跑2绿＋安静隔离绿；history_capacity_webkit：r72 登记＋两次安静隔离绿），逐名读数与原件俱在。
 
-## 5. 范围与不做
+## 5. 范围与不做（按顶部更正读）
 
-- 本交件仅项5。项1～3（A／B 气泡化、同轮合并、15 秒）与项4／6（边栏、自动消失说明）按组长 07:0xZ 信另单，方案保留在设计件 §8／§12.1／§12.3。
+- 本报告覆盖项5（已交）。项1～3（A／B 气泡化、同轮合并、15 秒）与项4／6（边栏、自动消失说明）**属本单全单范围**，在同一实现分支续做（组长 10:53Z 澄清信），方案见设计件 §8／§12.1／§12.3；完成后另行交件。
 - 乙（Hub 持久终态补缺）／丙（发布韧性）＝后续硬化项 S-HUB-TERMINAL-EVENT-DURABILITY，本单不做。
 - S-HELPER-NULL-ACK-BACKFILL 已登记（12-10T18:00Z），排在本单之后，未开工。
 - 不并 main、不部署；版本位发布时统一分配。
