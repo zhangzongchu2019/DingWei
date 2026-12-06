@@ -160,6 +160,10 @@ func TestExternalHelperPathsAndLockRemainBounded(t *testing.T) {
 		// r72 集成补登记：P2d 新增 helper 测试（3184e6a1b），随被审 commit c1b190ed
 		// 经 coder56 独立复核 PASS 535277b8；P2d 自身门只跑 store/m8，未及本包，集成席补坐标。
 		"tests/test_delivery_withdraw.py",
+		// S-VERSION-030: only the cross-minor comparator regression; the production
+		// comparator itself is unchanged. __init__.py remains literal-only below.
+		"sessionhelper/self_update.py",
+		"tests/test_self_update_offer.py",
 		// lite L01–L03 reviewed SOURCE 6a28dbda, independent PASS c2888284
 		// (review/qwen38mvb4/lite-l01-l02-review-20261204, frozen tip 2995607f); exact paths only.
 		// lite 亦修订 config.py（L02 profile 选择修复），该路径已列于上 R70 组，不重复登记。
