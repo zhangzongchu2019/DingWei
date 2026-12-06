@@ -73,6 +73,7 @@ tools/sessionhelper/tests/test_mcp_message_length.py
 tools/sessionhelper/tests/test_mcp_send_doc.py
 tools/sessionhelper/tests/test_mcp_send_wiring.py
 tools/sessionhelper/tests/test_mcp_shim_transport_errors.py
+tools/sessionhelper/tests/test_null_ack_backfill.py
 tools/sessionhelper/tests/test_offline_failure_notice.py
 tools/sessionhelper/tests/test_outbound_queue.py
 tools/sessionhelper/tests/test_outbound_receipt.py
