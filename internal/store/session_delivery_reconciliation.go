@@ -20,6 +20,8 @@ type SessionDeliveryReconciliationRow struct {
 	LastProgressAt  *time.Time
 	TurnID          string
 	TurnOutcome     string
+	AckProtocol     int
+	ProcessingMode  string
 	MissingEvidence []string
 }
 
@@ -51,6 +53,8 @@ func (s *SQLite) ListSessionDeliveryReconciliation(ctx context.Context, keyID, s
 		}
 		item.CreatedAt = parseDeliveryEvidenceTime(created)
 		item.LastProgressAt = parseDeliveryEvidenceTime(updated)
+		item.AckProtocol = protocol
+		item.ProcessingMode = mode
 		if admitted != nil {
 			item.AdmittedAt = parseDeliveryEvidenceTime(*admitted)
 		}
