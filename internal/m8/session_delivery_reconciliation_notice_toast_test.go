@@ -35,30 +35,29 @@ func TestSessionDeliveryReconciliationNoticeToastTerminalFieldsAndIDsFilter(t *t
 		}
 	}
 	admittedAt := now.Add(-2 * time.Hour)
-	processed := func(id, turn string) {
+	processed := func(id, turn, seat string) {
 		t.Helper()
-		if err := db.EnqueueSessionDelivery(ctx, model.SessionDelivery{ID: id, KeyID: "owner-a", SessionName: "seat-a", Envelope: `SECRET_BODY`, SourceMessageID: "src-" + id, SourceType: "session_inbound", State: "sent", CreatedAt: admittedAt}); err != nil {
+		if err := db.EnqueueSessionDelivery(ctx, model.SessionDelivery{ID: id, KeyID: "owner-a", SessionName: seat, Envelope: `SECRET_BODY`, SourceMessageID: "src-" + id, SourceType: "session_inbound", State: "sent", CreatedAt: admittedAt}); err != nil {
 			t.Fatal(err)
 		}
-		if _, err := db.BindSessionDeliveryACK(ctx, id, "owner-a", "seat-a", 2, "driver"); err != nil {
+		if _, err := db.BindSessionDeliveryACK(ctx, id, "owner-a", seat, 2, "driver"); err != nil {
 			t.Fatal(err)
 		}
 		for _, ack := range []model.SessionDeliveryACK{
-			{DeliveryID: id, KeyID: "owner-a", SessionName: "seat-a", Protocol: 2, ProcessingMode: "driver", Generation: 1, Phase: "queued", OccurredAt: admittedAt},
-			{DeliveryID: id, KeyID: "owner-a", SessionName: "seat-a", Protocol: 2, ProcessingMode: "driver", Generation: 1, Phase: "injected", OccurredAt: admittedAt, TurnID: turn},
-			{DeliveryID: id, KeyID: "owner-a", SessionName: "seat-a", Protocol: 2, ProcessingMode: "driver", Generation: 1, Phase: "processed", OccurredAt: admittedAt.Add(time.Minute), TurnID: turn, TurnOutcome: "completed"},
+			{DeliveryID: id, KeyID: "owner-a", SessionName: seat, Protocol: 2, ProcessingMode: "driver", Generation: 1, Phase: "queued", OccurredAt: admittedAt},
+			{DeliveryID: id, KeyID: "owner-a", SessionName: seat, Protocol: 2, ProcessingMode: "driver", Generation: 1, Phase: "injected", OccurredAt: admittedAt, TurnID: turn},
+			{DeliveryID: id, KeyID: "owner-a", SessionName: seat, Protocol: 2, ProcessingMode: "driver", Generation: 1, Phase: "processed", OccurredAt: admittedAt.Add(time.Minute), TurnID: turn, TurnOutcome: "completed"},
 		} {
 			if _, _, err := db.ApplySessionDeliveryACK(ctx, ack, now); err != nil {
 				t.Fatal(err)
 			}
 		}
 	}
-	processed("nt-processed", "turn-1")
-	processed("nt-second", "turn-2")
-	// 他席投递：即便带 ids 请求本席也取不到（授权边界＝本席）。
-	if err := db.EnqueueSessionDelivery(ctx, model.SessionDelivery{ID: "nt-otherseat", KeyID: "owner-a", SessionName: "seat-b", Envelope: `SECRET_BODY`, SourceMessageID: "src-other", SourceType: "session_inbound", State: "sent", CreatedAt: admittedAt}); err != nil {
-		t.Fatal(err)
-	}
+	processed("nt-processed", "turn-1", "seat-a")
+	processed("nt-second", "turn-2", "seat-a")
+	// 他席投递：同为已 admitted/processed 的完整行，即便带 ids 请求本席也取不到
+	// （授权边界＝本席；席别限定是唯一排除因素，撤掉即红）。
+	processed("nt-otherseat", "turn-other", "seat-b")
 	wrapped := h.RequireConsoleAgent("view", h.HandleSessionDeliveryReconciliation)
 	request := func(rawQuery string) *httptest.ResponseRecorder {
 		req := httptest.NewRequest(http.MethodGet, "/api/console/agents/seat-a/admitted-reconciliation?"+rawQuery, nil)
@@ -92,6 +91,11 @@ func TestSessionDeliveryReconciliationNoticeToastTerminalFieldsAndIDsFilter(t *t
 		}
 		return payload.History
 	}
+	// 授权边界先核：跨席 ID 取不到（即便显式请求；撤席别限定须先红在此断言）。
+	cross := decode(request("ids=nt-otherseat"))
+	if len(cross) != 0 {
+		t.Fatalf("cross-seat ID must not be fetchable: %+v", cross)
+	}
 	// 全量（旧客户端路径）：两条 processed 行均带新三字段。
 	all := decode(request(""))
 	if len(all) != 2 {
@@ -106,11 +110,6 @@ func TestSessionDeliveryReconciliationNoticeToastTerminalFieldsAndIDsFilter(t *t
 	filtered := decode(request("ids=nt-processed"))
 	if len(filtered) != 1 || filtered[0].DeliveryID != "nt-processed" || filtered[0].TurnOutcome != "completed" || filtered[0].AckProtocol != 2 || filtered[0].ProcessingMode != "driver" {
 		t.Fatalf("ids filter wrong: %+v", filtered)
-	}
-	// 跨席 ID 取不到（即便显式请求）。
-	cross := decode(request("ids=nt-otherseat"))
-	if len(cross) != 0 {
-		t.Fatalf("cross-seat ID must not be fetchable: %+v", cross)
 	}
 	// 旧客户端对照：只解旧字段，忽略新字段不报错、旧字段 intact。
 	w := request("ids=nt-processed")
