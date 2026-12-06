@@ -626,6 +626,9 @@ class DriverAdapter:
         command.media_failed_reason = ""
         if not command.media:
             return
+        if isinstance(command.media, dict) and int(command.media.get("v") or 0) == 2:
+            self._prepare_media_v2(command)
+            return
         from . import feishu_media
         media, reason = None, "fetch_failed"
         resolver = self.feishu_media_resolver
@@ -650,6 +653,69 @@ class DriverAdapter:
                     pass
             return
         command._resolved_media = [media]
+
+    def _prepare_media_v2(self, command: QueuedCommand) -> None:
+        """Post v2: resolve every stored part, fit the driver frame prefix.
+
+        Failed positions are rewritten to per-position closed-set placeholders
+        and reported to the Hub as one consolidated notice. The frame fit is a
+        deterministic prefix in position order; a turn is never split to
+        bypass the driver budget.
+        """
+        from . import feishu_media
+        positions = [int(part.get("position") or 0)
+                     for part in command.media.get("parts") or [] if isinstance(part, dict)]
+        records, failures = [], [(position, "fetch_failed") for position in positions]
+        resolver = self.feishu_media_resolver
+        if callable(resolver):
+            try:
+                records, failures = resolver(command, self.driver)
+            except Exception:
+                records, failures = [], [(position, "fetch_failed") for position in positions]
+        cache = self.feishu_media_cache
+        leased = []
+        for record in records or []:
+            if cache is not None and not cache.acquire_lease(str(record.get("asset_id") or ""), time.time()):
+                failures.append((int(record.get("position") or 0), "expired"))
+            else:
+                leased.append(record)
+        fitted = self._fit_media_frame_prefix(command, leased, failures)
+        failures = [(position, reason if reason in feishu_media.MEDIA_FAILURE_REASONS else "fetch_failed")
+                    for position, reason in failures]
+        failures.sort(key=lambda item: item[0])
+        for position, reason in failures:
+            command.text = feishu_media.failure_placeholder_at(command.text, position, reason)
+        command._resolved_media = fitted or None
+        if failures:
+            command.media_failed_reason = failures[0][1]
+            callback = self.on_media_failure
+            if callable(callback):
+                try:
+                    callback(command.delivery_id, command.media, failures[0][1], parts=failures)
+                except Exception:
+                    pass
+
+    def _fit_media_frame_prefix(self, command: QueuedCommand, records, failures):
+        budget = getattr(self.driver, "feishu_frame_budget", None)
+        if not budget or not records:
+            return records
+        used = 64 + 6 * len(command.text.encode("utf-8"))
+        fitted = []
+        overflow = False
+        for record in records:
+            position = int(record.get("position") or 0)
+            if overflow:
+                failures.append((position, "frame_budget"))
+                continue
+            size = int(record.get("size") or 0)
+            need = 4 * ((size + 2) // 3) + 128
+            if used + need > budget:
+                overflow = True
+                failures.append((position, "frame_budget"))
+                continue
+            used += need
+            fitted.append(record)
+        return fitted
 
     def _release_media_lease(self, command: QueuedCommand) -> None:
         cache = self.feishu_media_cache

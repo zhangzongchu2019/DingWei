@@ -31,14 +31,19 @@ _OPAQUE = re.compile(r"^[0-9a-f]{64}$")
 LEASE_TTL = 1800.0
 NEAR_EXPIRY_GUARD = 300.0
 
-MEDIA_FAILURE_REASONS = ("fetch_failed", "expired", "unsupported", "integrity")
-MEDIA_FAILURE_PLACEHOLDERS = {
-    "fetch_failed": "[飞书图片1未提供：图片取流失败，请发送方重发]",
-    "expired": "[飞书图片1未提供：图片资源已过期，请发送方重发]",
-    "unsupported": "[飞书图片1未提供：该席位驱动不支持图片输入，请发送方改用文字说明]",
-    "integrity": "[飞书图片1未提供：图片校验失败，请发送方重发]",
+MEDIA_FAILURE_REASONS = ("fetch_failed", "expired", "unsupported", "integrity", "frame_budget")
+_MEDIA_FAILURE_TEXTS = {
+    "fetch_failed": "图片取流失败，请发送方重发",
+    "expired": "图片资源已过期，请发送方重发",
+    "unsupported": "该席位驱动不支持图片输入，请发送方改用文字说明",
+    "integrity": "图片校验失败，请发送方重发",
+    "frame_budget": "超出单轮输入预算，请发送方分条发送",
 }
-_SUCCESS_PLACEHOLDER = re.compile(r"\[飞书图片1，(?:PNG|JPEG)，\d+×\d+，随本条输入提供\]")
+MEDIA_FAILURE_PLACEHOLDERS = {
+    reason: "[飞书图片1未提供：" + text + "]" for reason, text in _MEDIA_FAILURE_TEXTS.items()
+}
+_SUCCESS_PLACEHOLDER = re.compile(r"\[飞书图片(\d+)，(?:PNG|JPEG)，\d+×\d+，随本条输入提供\]")
+MAX_POST_PARTS = 4
 
 
 def logical_body_hash(body: str, media) -> str:
@@ -69,6 +74,21 @@ def failure_placeholder(body: str, reason: str) -> str:
     if _SUCCESS_PLACEHOLDER.search(body or ""):
         return _SUCCESS_PLACEHOLDER.sub(text, body)
     return text
+
+
+def failure_placeholder_at(body: str, position: int, reason: str) -> str:
+    """Rewrite only the success claim at one image position (post v2).
+
+    Other positions keep their claims; a position without a success claim is
+    left untouched, so the text can never gain a "provided" assertion.
+    """
+    text = MEDIA_FAILURE_PLACEHOLDERS.get(reason, MEDIA_FAILURE_PLACEHOLDERS["fetch_failed"])
+    text = text.replace("飞书图片1", "飞书图片%d" % position, 1)
+
+    def _replace(match):
+        return text if int(match.group(1)) == position else match.group(0)
+
+    return _SUCCESS_PLACEHOLDER.sub(_replace, body or "")
 
 
 def sha256_hex(data: bytes) -> str:
@@ -233,10 +253,13 @@ class FeishuMediaCache:
         safe = re.sub(r"[^A-Za-z0-9_.-]", "_", delivery_id)[:128]
         return self.root / ("tomb-" + safe + ".json")
 
-    def write_tombstone(self, delivery_id: str, asset_id: str, now: float):
+    def write_tombstone(self, delivery_id: str, asset_id: str, now: float, asset_ids=None):
         self.ensure()
         tp = self.tombstone_path(delivery_id)
-        tp.write_text(json.dumps({"delivery_id": delivery_id, "asset_id": asset_id, "at": now}, sort_keys=True))
+        record = {"delivery_id": delivery_id, "asset_id": asset_id, "at": now}
+        if asset_ids is not None:
+            record["asset_ids"] = list(asset_ids)
+        tp.write_text(json.dumps(record, sort_keys=True))
         os.chmod(tp, 0o600)
 
     def has_tombstone(self, delivery_id: str) -> bool:
@@ -314,23 +337,17 @@ class FeishuMediaClient:
             finally:
                 self.waiters.pop(request_id, None)
 
-    async def fetch(self, ws, book, descriptor: dict, delivery_id: str) -> Path:
-        manifest_json = str(descriptor.get("manifest_json") or "")
-        manifest_sha = str(descriptor.get("manifest_sha") or "")
-        asset_id = str(descriptor.get("asset_id") or "")
-        asset_sha = str(descriptor.get("asset_sha") or "")
-        media = str(descriptor.get("media_type") or "")
-        width = int(descriptor.get("width") or 0)
-        height = int(descriptor.get("height") or 0)
-        size = int(descriptor.get("size") or 0)
-        if not _OPAQUE.match(manifest_sha) or not _OPAQUE.match(asset_id) or not _OPAQUE.match(asset_sha):
+    async def _fetch_asset(self, ws, book, delivery_id: str, manifest_sha: str, part: dict) -> Path:
+        asset_id = str(part.get("asset_id") or "")
+        asset_sha = str(part.get("asset_sha") or "")
+        media = str(part.get("media_type") or "")
+        width = int(part.get("width") or 0)
+        height = int(part.get("height") or 0)
+        size = int(part.get("size") or 0)
+        if not _OPAQUE.match(asset_id) or not _OPAQUE.match(asset_sha):
             raise ValueError("invalid_descriptor")
-        if manifest_json and sha256_hex(manifest_json.encode("utf-8")) != manifest_sha:
-            raise ValueError("manifest_sha_mismatch")
         if size <= 0 or size > MAX_IMAGE_BYTES:
             raise ValueError("size_out_of_bounds")
-        if self.cache.has_tombstone(delivery_id):
-            raise ValueError("delivery_tombstoned")
         offsets = list(range(0, size, CHUNK_BYTES))
         pending = [self._request_chunk(ws, book, delivery_id, manifest_sha, asset_id, off) for off in offsets]
         responses = await asyncio.gather(*pending)
@@ -352,5 +369,60 @@ class FeishuMediaClient:
         path = self.cache.write(asset_id, assembled, {
             "delivery_id": delivery_id, "asset_sha": asset_sha, "manifest_sha": manifest_sha,
             "size": size, "media_type": media, "width": width, "height": height})
+        return path
+
+    async def fetch(self, ws, book, descriptor: dict, delivery_id: str) -> Path:
+        manifest_json = str(descriptor.get("manifest_json") or "")
+        manifest_sha = str(descriptor.get("manifest_sha") or "")
+        asset_id = str(descriptor.get("asset_id") or "")
+        asset_sha = str(descriptor.get("asset_sha") or "")
+        size = int(descriptor.get("size") or 0)
+        if not _OPAQUE.match(manifest_sha) or not _OPAQUE.match(asset_id) or not _OPAQUE.match(asset_sha):
+            raise ValueError("invalid_descriptor")
+        if manifest_json and sha256_hex(manifest_json.encode("utf-8")) != manifest_sha:
+            raise ValueError("manifest_sha_mismatch")
+        if size <= 0 or size > MAX_IMAGE_BYTES:
+            raise ValueError("size_out_of_bounds")
+        if self.cache.has_tombstone(delivery_id):
+            raise ValueError("delivery_tombstoned")
+        path = await self._fetch_asset(ws, book, delivery_id, manifest_sha, descriptor)
         self.cache.write_tombstone(delivery_id, asset_id, time.time())
         return path
+
+    async def fetch_parts(self, ws, book, descriptor: dict, delivery_id: str) -> list:
+        """Post v2: fetch every stored part once; one tombstone per delivery.
+
+        Per-part failures are recorded with a closed-set reason and never
+        abort the remaining parts; the dispatch point re-resolves from the
+        private cache and rewrites failed positions to honest placeholders.
+        """
+        manifest_sha = str(descriptor.get("manifest_sha") or "")
+        parts = descriptor.get("parts")
+        if int(descriptor.get("v") or 0) != 2 or not _OPAQUE.match(manifest_sha) \
+                or not isinstance(parts, list) or not parts or len(parts) > MAX_POST_PARTS:
+            raise ValueError("invalid_descriptor")
+        positions = []
+        for part in parts:
+            if not isinstance(part, dict):
+                raise ValueError("invalid_descriptor")
+            position = int(part.get("position") or 0)
+            if position < 1 or position > MAX_POST_PARTS or position in positions:
+                raise ValueError("invalid_descriptor")
+            positions.append(position)
+        if self.cache.has_tombstone(delivery_id):
+            raise ValueError("delivery_tombstoned")
+        results = []
+        asset_ids = []
+        for part in parts:
+            position = int(part.get("position") or 0)
+            asset_id = str(part.get("asset_id") or "")
+            try:
+                await self._fetch_asset(ws, book, delivery_id, manifest_sha, part)
+                results.append({"position": position, "asset_id": asset_id, "ok": True, "reason": ""})
+                asset_ids.append(asset_id)
+            except Exception as exc:
+                message = str(exc)
+                reason = "integrity" if ("integrity" in message or "binding_mismatch" in message) else "fetch_failed"
+                results.append({"position": position, "asset_id": asset_id, "ok": False, "reason": reason})
+        self.cache.write_tombstone(delivery_id, asset_ids[0] if asset_ids else "", time.time(), asset_ids=asset_ids)
+        return results
