@@ -1,0 +1,28 @@
+=== nt-ui knives start 2026-12-06T11:31:11Z commit=954f3fb978b09c221b7d6616c3bd0e3edeeef619 ===
+KNIFE nt-modal-chromium rc=2 ok
+KNIFE nt-modal-chromium RED-ON-NAMED-ASSERTION ok (FAIL NT_TOAST_NON_MODAL)
+KNIFE nt-modal-webkit rc=2 ok
+KNIFE nt-modal-webkit RED-ON-NAMED-ASSERTION ok (FAIL NT_TOAST_NON_MODAL)
+KNIFE nt-modal-restore rc=0 ok
+KNIFE nt-merge-chromium rc=2 ok
+KNIFE nt-merge-chromium RED-ON-NAMED-ASSERTION ok (FAIL NT_TOAST_MERGE_SAME_SOURCE)
+KNIFE nt-merge-webkit rc=2 ok
+KNIFE nt-merge-webkit RED-ON-NAMED-ASSERTION ok (FAIL NT_TOAST_MERGE_SAME_SOURCE)
+KNIFE nt-merge-restore rc=0 ok
+KNIFE nt-timer-chromium rc=2 ok
+KNIFE nt-timer-chromium RED-ON-NAMED-ASSERTION ok (FAIL NT_TOAST_AUTO_DISMISS_15S)
+KNIFE nt-timer-webkit rc=2 ok
+KNIFE nt-timer-webkit RED-ON-NAMED-ASSERTION ok (FAIL NT_TOAST_AUTO_DISMISS_15S)
+KNIFE nt-timer-restore rc=0 ok
+KNIFE nt-dock-chromium rc=2 ok
+KNIFE nt-dock-chromium RED-ON-NAMED-ASSERTION ok (FAIL NT_TOAST_B_DOCK_RECORD)
+KNIFE nt-dock-failure-dock rc=2 ok
+KNIFE nt-dock-webkit rc=2 ok
+KNIFE nt-dock-webkit RED-ON-NAMED-ASSERTION ok (FAIL NT_TOAST_B_DOCK_RECORD)
+KNIFE nt-dock-restore rc=0 ok
+KNIFE nt-sidebar-chromium rc=2 ok
+KNIFE nt-sidebar-chromium RED-ON-NAMED-ASSERTION ok (FAIL NT_SIDEBAR_UNKNOWN_MOVED)
+KNIFE nt-sidebar-webkit rc=2 ok
+KNIFE nt-sidebar-webkit RED-ON-NAMED-ASSERTION ok (FAIL NT_SIDEBAR_UNKNOWN_MOVED)
+KNIFE nt-sidebar-restore rc=0 ok
+=== nt-ui knives end 2026-12-06T11:35:00Z failures=0 ===

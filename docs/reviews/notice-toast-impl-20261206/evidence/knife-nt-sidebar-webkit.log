@@ -1,0 +1,98 @@
+  PASS NT_TOAST_NON_MODAL
+  PASS NT_TOAST_AUTO_DISMISS_15S
+  PASS NT_TOAST_MERGE_SAME_SOURCE
+  PASS NT_TOAST_TOTAL_CAP_60S
+  PASS NT_TOAST_MAX3_EVICT
+  PASS NT_TOAST_B_DOCK_RECORD
+  FAIL NT_SIDEBAR_UNKNOWN_MOVED: 未知条目必须移渲右侧边栏未确认分节（撤移渲即红）
+
+false !== true
+
+  FAIL NT_SIDEBAR_MARK_READ: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#workspaceDockToggle')[22m
+[2m    - locator resolved to <button type="button" aria-expanded="false" id="workspaceDockToggle" class="workspace-dock-toggle" aria-controls="workspaceDockBody">…</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    56 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+  FAIL NT_SIDEBAR_MARK_READ_PERSISTED: 刷新后已阅条目仍隐藏（本地显示层）
+
+false !== true
+
+  PASS NT_SIDEBAR_TERMINAL_REMOVAL
+  FAIL NT_SIDEBAR_COPY: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#workspaceDockToggle')[22m
+[2m    - locator resolved to <button type="button" aria-expanded="false" id="workspaceDockToggle" class="workspace-dock-toggle" aria-controls="workspaceDockBody">…</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    56 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+Error: 4 regression check(s) failed
+NT_SIDEBAR_UNKNOWN_MOVED: 未知条目必须移渲右侧边栏未确认分节（撤移渲即红）
+
+false !== true
+
+NT_SIDEBAR_MARK_READ: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#workspaceDockToggle')[22m
+[2m    - locator resolved to <button type="button" aria-expanded="false" id="workspaceDockToggle" class="workspace-dock-toggle" aria-controls="workspaceDockBody">…</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    56 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+NT_SIDEBAR_MARK_READ_PERSISTED: 刷新后已阅条目仍隐藏（本地显示层）
+
+false !== true
+
+NT_SIDEBAR_COPY: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#workspaceDockToggle')[22m
+[2m    - locator resolved to <button type="button" aria-expanded="false" id="workspaceDockToggle" class="workspace-dock-toggle" aria-controls="workspaceDockBody">…</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    56 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at Object.finish (/home/is3/dw-notice-toast-impl/view-service/renderer-regression-selfhost.js:23:34)
+    at /home/is3/dw-notice-toast-impl/view-service/notice-toast-ui-regression.js:235:12

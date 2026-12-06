@@ -1,0 +1,22 @@
+  PASS 腿一 装置自证:初始无卡、看板隐藏
+  FAIL 腿二 Hub 夹具事件落进错误看板、不进正文区: 看板应恰好 1 张卡,实为 0(正文区 0 张)
+
+0 !== 1
+
+  PASS N-6 关闭按 notice ID 去重，重复实时事件不再弹
+  PASS 刷新后 history 重放同一 notice ID 不重复弹
+  FAIL 腿三 阳性对照:加了 delivery_id 就进不了看板(被早退进回合正文): 🔴 阳性对照不成立:加了 delivery_id 之后看板仍是 0 张(应为 1,即**没有**新增) ⇒ 说明"进看板"与那个键无关,腿二证不了任何东西
+
+0 !== 1
+
+Error: 2 regression check(s) failed
+腿二 Hub 夹具事件落进错误看板、不进正文区: 看板应恰好 1 张卡,实为 0(正文区 0 张)
+
+0 !== 1
+
+腿三 阳性对照:加了 delivery_id 就进不了看板(被早退进回合正文): 🔴 阳性对照不成立:加了 delivery_id 之后看板仍是 0 张(应为 1,即**没有**新增) ⇒ 说明"进看板"与那个键无关,腿二证不了任何东西
+
+0 !== 1
+
+    at Object.finish (/home/is3/dw-notice-toast-impl/view-service/renderer-regression-selfhost.js:23:34)
+    at /home/is3/dw-notice-toast-impl/view-service/renderer-failure-dock-regression.js:126:12
