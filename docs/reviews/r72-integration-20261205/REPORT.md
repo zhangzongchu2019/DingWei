@@ -317,12 +317,12 @@ T2 留档（检查点 d0ed8ddbe，已被 T3 取代）：
 | GET /api/console/ext/{seatID}/session | lite L03 | 行为零暴露例外（裁定 A） |
 | POST /api/console/ext/{seatID}/logout | lite L03 | 行为零暴露例外（裁定 A） |
 
-例外实测（默认关，无凭据；probe-candidate.json requests 对 probe-main.json 逐字段核）：三路径均 404，响应体与 main 兜底逐字节相同（"404 page not found\n"）；仅多五个安全响应头（值逐字如下，Content-Type 与 main 同）：
+例外实测（默认关，无凭据；probe-candidate.json requests 对 probe-main.json 逐字段核）：三路径均 404，响应体与 main 兜底逐字节相同（"404 page not found\n"）。lite 404 响应带五个安全响应头（逐个列名与值如下，Content-Type 与 main 同）；其中 X-Content-Type-Options: nosniff 与 main 兜底同值（main 404 亦发 nosniff——见上文 KB／图片路径两侧响应头逐字节同＝Content-Type＋X-Content-Type-Options 两键），故相对 main **净增四个**（Cache-Control／Referrer-Policy／X-Frame-Options／CSP）。探针实测 gates/fin3-zero-exposure-compare.txt 三路径均「+4 net security headers (nosniff shared with main)」，与本节一致。裁定 A 条件1「五个」为 lite 安全头全集（逐个列名值如下），净增以探针实测四为准；§4.14／交件信「净增四」同口径：
 - Cache-Control: no-store
 - Referrer-Policy: no-referrer
 - X-Frame-Options: DENY
 - Content-Security-Policy: default-src 'none'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
-- X-Content-Type-Options: nosniff
+- X-Content-Type-Options: nosniff（与 main 兜底同值，非净增）
 
 裁定条件 2 已核：差集无第 13 条。fileservice 内部 mux 的 token 门 /internal/files/feishu-media（§2.A 第 5 条）不属 console 注册表面，IssuerToken 鉴权与既有 clarification-images 同类，登记于此。
 
