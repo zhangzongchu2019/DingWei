@@ -16,6 +16,9 @@ import (
 // default rules or any outbound path.
 func configureFeishuInboundImage(h *m8.Hub, gateway feishu.Gateway) {
 	h.FeishuInboundImageEnabled = strings.TrimSpace(os.Getenv("DW_FEISHU_INBOUND_IMAGE_ENABLED")) == "1"
+	// Second-slice post path (S-FEISHU-IMAGE-SLICE2 D-7): default-off and only
+	// meaningful when the first-slice flag is on too.
+	h.FeishuInboundPostEnabled = h.FeishuInboundImageEnabled && strings.TrimSpace(os.Getenv("DW_FEISHU_INBOUND_POST_ENABLED")) == "1"
 	h.FeishuImageNoticeSender = nil
 	h.FeishuImageTokens = nil
 	if !h.FeishuInboundImageEnabled {

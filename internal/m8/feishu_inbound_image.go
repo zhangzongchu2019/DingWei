@@ -16,6 +16,7 @@ import (
 	"github.com/zhangzongchu2019/dingwei/internal/fileservice"
 	"github.com/zhangzongchu2019/dingwei/internal/identity"
 	"github.com/zhangzongchu2019/dingwei/internal/inboundimage"
+	"github.com/zhangzongchu2019/dingwei/internal/inboundpost"
 	"github.com/zhangzongchu2019/dingwei/internal/model"
 )
 
@@ -161,6 +162,11 @@ func (h *Hub) dispatchFeishuInboundImage(ctx context.Context, msg model.Message,
 	}
 	imageKey, err := inboundimage.ParseImageContent(msg.Content)
 	if err != nil || msg.ChatType != model.ChatPersonal || msg.FeishuMsgID == "" {
+		// Not a native single image: try the second-slice post path before the
+		// rich refusal. The post flag requires the image flag (guarded above).
+		if h.FeishuInboundPostEnabled && inboundpost.LooksLikePost(msg.Content) {
+			return h.dispatchFeishuInboundPost(ctx, msg)
+		}
 		return reply(feishuImageRefuseRich)
 	}
 	proof, ok := feishuImageProof(msg)
@@ -277,9 +283,17 @@ func (h *Hub) processFeishuImageBinding(ctx context.Context, b identity.MediaBin
 	}
 	switch cur.State {
 	case "pending":
-		h.feishuImageDownloadAndStore(ctx, bs, *cur)
+		if cur.Kind == "post" {
+			h.feishuPostDownloadAndStore(ctx, bs, *cur)
+		} else {
+			h.feishuImageDownloadAndStore(ctx, bs, *cur)
+		}
 	case "stored":
-		h.feishuImageDispatch(ctx, bs, *cur)
+		if cur.Kind == "post" {
+			h.feishuPostDispatch(ctx, bs, *cur)
+		} else {
+			h.feishuImageDispatch(ctx, bs, *cur)
+		}
 	}
 }
 
