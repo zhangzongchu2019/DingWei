@@ -174,6 +174,8 @@ const {finishRegression, launchChromium, regressionCollector, startRendererServe
     await page.evaluate(()=>{inboxLagState.record.unknown=5;refreshUnknownDeliveryViews();});
 
     const callsBeforeUntrack=await page.evaluate(()=>controlCalls.length);
+    // S-NOTICE-TOAST 项4：未知条目已移渲右侧边栏；展开看板使条目动作可点（呈现适配，判定语义不变）。
+    await page.evaluate(()=>setDockExpanded(true));
     await page.locator('.waiting-item[data-delivery-id="unknown"] .unknown-untrack-btn').click();
     await checks.check('UNTRACK_IS_LOCAL_ONLY', async()=>{
       assert.strictEqual(await page.locator('.waiting-item[data-delivery-id="unknown"]').isHidden(),true);
@@ -275,8 +277,14 @@ const {finishRegression, launchChromium, regressionCollector, startRendererServe
     await input('expires', {queued_at:'2000-01-01T00:00:00Z'});
     await emit({schema_version:'delivery.v2',kind:'delivery_update',message_id:'msg-expires',observed_delivery_id:'expires',delivery_stage:'helper_queued',reason:'model_admission_unknown',cancellable:false,ack_protocol:2,processing_mode:'driver',occurred_at:'2026-11-11T00:00:00Z'});
     await page.evaluate(()=>{window.__viewUnknownUxNow=()=>Date.parse('2026-11-12T00:00:00.001Z');refreshUnknownDeliveryViews();});
-    await checks.check('EXPIRED_HIDDEN_FROM_WAITING_RETAINED_IN_UNKNOWN_LIST', async()=>{
-      assert.strictEqual(await page.locator('.waiting-item[data-delivery-id="expires"]').isHidden(),true);
+    // S-NOTICE-TOAST 项4/6（VUX-004 MODIFIED＋VUX-011）：未知条目移右侧边栏；
+    // 超 24 小时标注「已超 24 小时」但保留（不隐藏），直至标记已阅或终态到达。
+    await checks.check('EXPIRED_TAGGED_RETAINED_IN_SIDEBAR_AND_UNKNOWN_LIST', async()=>{
+      const row=page.locator('.waiting-item[data-delivery-id="expires"]');
+      assert.strictEqual(await row.isHidden(),false,'过期未知条目必须保留可见（边栏），不得自动隐藏');
+      assert.strictEqual(await row.evaluate(e=>e.closest('[data-dock-section="unconfirmed"]')!==null),true,'过期条目必须仍在右侧边栏未确认分节');
+      assert.ok((await row.innerText()).includes('已超 24 小时'),'边栏条目必须标注已超 24 小时');
+      await page.evaluate(()=>setDockExpanded(false));
       const details=page.locator('#inboxUnknownDetails');
       if(!(await details.evaluate(e=>e.open)))await details.locator('summary').click();
       const text=await details.innerText();
@@ -318,6 +326,7 @@ const {finishRegression, launchChromium, regressionCollector, startRendererServe
     await input('persist-one'); await unknownStatus('persist-one');
     await checks.check('UNTRACK_PERSISTS_ACROSS_RELOAD', async()=>{
       const storageKey='dw-view-unknown-untracked-v1:'+encodeURIComponent('local-fixture')+':persist-one';
+      await page.evaluate(()=>setDockExpanded(true));
       await page.locator('.waiting-item[data-delivery-id="persist-one"] .unknown-untrack-btn').click();
       let waitError='';
       try{await page.waitForFunction(key=>localStorage.getItem(key)!==null,storageKey,{timeout:1000});}

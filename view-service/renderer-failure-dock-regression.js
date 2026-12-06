@@ -56,6 +56,13 @@ const fixture = JSON.parse(fixtureRaw);
     });
 
     // 腿二 · 🔴 主判据:Hub 那份逐字节夹具 ⇒ 落进错误看板,且不进正文区。
+    // S-NOTICE-TOAST 项1～3:提示层改非阻塞合并气泡(role=status、polite、不抢焦点)。
+    await page.evaluate(() => {
+      const probe = document.createElement('input');
+      probe.id = 'focus-probe';
+      document.body.appendChild(probe);
+      probe.focus();
+    });
     await page.evaluate(raw => handleIncomingEvent(JSON.parse(raw)), fixtureRaw);
     await page.waitForTimeout(160);
     s = await snap();
@@ -69,6 +76,19 @@ const fixture = JSON.parse(fixtureRaw);
       assert.strictEqual(s.unread, '1', `未读角标应为 1,实为 ${JSON.stringify(s.unread)}`);
       assert.ok(s.n6Notice.includes('投递失败通知') && s.n6Notice.includes('dlv-golden'),
         `N-6 应弹出带原通知/投递关联的可关闭提示,实为 ${JSON.stringify(s.n6Notice)}`);
+      const shape = await page.evaluate(() => {
+        const box = document.querySelector('#n6FailureNoticeRegion .n6-failure-notice');
+        return {
+          role: box?.getAttribute('role') || '',
+          ariaModal: box?.getAttribute('aria-modal'),
+          regionLive: document.getElementById('n6FailureNoticeRegion')?.getAttribute('aria-live') || '',
+          activeId: document.activeElement?.id || '',
+        };
+      });
+      assert.strictEqual(shape.role, 'status', `提示必须是非阻塞气泡 role=status,实为 ${JSON.stringify(shape.role)}(恢复 alertdialog 即红)`);
+      assert.strictEqual(shape.ariaModal, null, '气泡不得带 aria-modal');
+      assert.strictEqual(shape.regionLive, 'polite', '提示容器 aria-live 必须 polite(不打断读屏)');
+      assert.strictEqual(shape.activeId, 'focus-probe', `弹出不得抢焦点,焦点应仍在 focus-probe,实为 ${JSON.stringify(shape.activeId)}`);
     });
 
     // N-6 提示关闭状态按 stable message_id 持久化；同页重放、刷新后 history 重放均不再弹。
