@@ -1,0 +1,11 @@
+KNIVES_SOURCE=805cfb98de32af2277399175c5fbde423869c0c9
+2026-12-06T17:15:38.664853528Z
+== KNIFE 1: remove startup backfill => real-Hub grid must fail on backfill/processed business assertion ==
+KNIFE1_RC=1
+KNIFE1_RESTORED_RC=0
+== KNIFE 2: relax meta-completeness guard => incomplete-meta negative test must fail on named provenance assertion ==
+KNIFE2_RC=1
+KNIFE2_RESTORED_RC=0
+STATUS_AFTER=1
+2026-12-06T17:15:53.591550771Z
+KNIVES_DONE
