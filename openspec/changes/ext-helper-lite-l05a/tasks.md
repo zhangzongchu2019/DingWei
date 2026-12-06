@@ -5,7 +5,7 @@
 - [x] T-03 绑定实际共享锁/协调器，原投递路径并发/模态/迟到active负例。
 - [x] T-04 本地控制去重/事件适配，raw默认关及策略未定拒写。
 - [x] T-05 双profile、具名撤修/恢复、canonical/strict与证据交审。
-- [ ] T-06 按裁定A实现4096字节/2s硬截止、逐seq三结果/C1固定文案、原5s交错与撤修，待新SOURCE全门。
+- [x] T-06 按裁定A实现4096字节/2s硬截止、逐seq三结果/C1固定文案、原5s交错与撤修，待新SOURCE全门。
 
 ## 交接记录
 
@@ -22,3 +22,5 @@
 2026-12-06 coder56solzzc：收到raw裁定A，问题7a19解除；需求006～008及追加设计附注先行。边界保持被动库，无C1/真实CLI接线；开始实现/新门，原8fa局部证据原样保留。
 
 2026-12-06 coder56solzzc：raw-A被动实现与41项定向预检rc0；保留两轮原红（小容量结果查询32默认limit大于capacity返回空，修正；随后背压测试补先确认结果槽再判stale_seq的前提，物理字节断言不放宽）。17项build入口合同预检rc0、strict94/0；下一步冻结新SOURCE，全双profile门和具名撤修。
+
+2026-12-06 coder56solzzc，SOURCEd1b45325ced511132447e5c83dff33cf4fad7e79：完成裁定A的独立raw内核，canonical原生rc0/两profile各1581、41项各跑一次、strict94/0；九刀具名业务红、恢复43绿、可移植复跑0。原预检红与字节码干扰红完整保留，缓存隔离后核Git源码同字节。证据docs/reviews/lite-l05a-raw-timeout-a-20261206；T06实施门完成，待别席复核；实际C1/View接线、CLI/WAN/首次注入仍BLOCKED，继续L05b独立框架。

@@ -1,0 +1,21 @@
+{
+  "SOURCE": "d1b45325ced511132447e5c83dff33cf4fad7e79",
+  "cwd": "/data/ai-dev-data/c56-lite-l05a-raw-a-scratch/knives",
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_lite_terminal.LedgerTests.test_unknown_enter_never_reclaimed"
+  ],
+  "extra_env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPYCACHEPREFIX": "/data/ai-dev-data/local-run-artifacts/coder56solzzc/lite-l05a-raw-a-20261206/isolated-bytecode-never-written",
+    "PYTHONPATH": "/data/ai-dev-data/local-run-artifacts/coder56solzzc/lite-l05a-raw-a-20261206:/data/ai-dev-data/c56-lite-l05a-raw-a-scratch/knives/tools/sessionhelper:/data/ai-dev-data/c56-lite-l05a-raw-a-scratch/knives/tools/sessionhelper/tests"
+  },
+  "rc": 1,
+  "uid": 1001,
+  "start": "2026-12-06T00:04:08.921471+00:00",
+  "end": "2026-12-06T00:04:09.296970+00:00",
+  "status_after": " M tools/sessionhelper/sessionhelper/lite_terminal.py\n"
+}

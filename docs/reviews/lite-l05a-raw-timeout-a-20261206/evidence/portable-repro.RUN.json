@@ -1,0 +1,16 @@
+{
+  "SOURCE": "d1b45325ced511132447e5c83dff33cf4fad7e79",
+  "cwd": "/data/ai-dev-data/wt-coder56-lite-helper-impl-20261204",
+  "cmd": [
+    "python3",
+    "docs/reviews/lite-l05a-raw-timeout-a-20261206/REPRO-MUTANTS.py",
+    "/data/ai-dev-data/c56-lite-l05a-raw-a-scratch/knives",
+    "/data/ai-dev-data/local-run-artifacts/coder56solzzc/lite-l05a-raw-a-20261206/portable-out"
+  ],
+  "extra_env": {},
+  "rc": 0,
+  "uid": 1001,
+  "start": "2026-12-06T00:08:26.271779+00:00",
+  "end": "2026-12-06T00:08:36.389947+00:00",
+  "status_after": " M openspec/changes/ext-helper-lite-l05a/context.md\n?? docs/reviews/lite-l05a-raw-timeout-a-20261206/\n"
+}

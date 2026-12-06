@@ -1,0 +1,9 @@
+{
+  "platform": "Linux-7.0.0-30-generic-x86_64-with-glibc2.39",
+  "uid": 1001,
+  "GOMAXPROCS": "2",
+  "python": "Python 3.12.3",
+  "go": "go version go1.22.2 linux/amd64",
+  "actual_CLI": "fake physical writer only; original adapter methods/coordinator",
+  "system_packages": "none installed/updated/removed"
+}

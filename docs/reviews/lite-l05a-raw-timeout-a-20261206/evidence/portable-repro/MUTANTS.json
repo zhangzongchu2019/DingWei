@@ -1,0 +1,56 @@
+[
+  {
+    "name": "deadline-3s",
+    "rc": 1,
+    "marker": "L05_RAW_HARD_2S_EACH_SEQ_RETURNED",
+    "business_red": true
+  },
+  {
+    "name": "expired-replay",
+    "rc": 1,
+    "marker": "L05_RAW_EXPIRED_ENTER_NEVER_REPLAYED",
+    "business_red": true
+  },
+  {
+    "name": "unknown-to-unapplied",
+    "rc": 1,
+    "marker": "L05_RAW_STARTED_TIMEOUT_IS_UNKNOWN",
+    "business_red": true
+  },
+  {
+    "name": "late-success-overwrites",
+    "rc": 1,
+    "marker": "L05_RAW_LATE_SUCCESS_CANNOT_REWRITE_UNKNOWN",
+    "business_red": true
+  },
+  {
+    "name": "buffer-8k",
+    "rc": 1,
+    "marker": "L05_RAW_MAX_4096_BYTES",
+    "business_red": true
+  },
+  {
+    "name": "claim-replay",
+    "rc": 1,
+    "marker": "L05_UNKNOWN_ENTER_NO_REPLAY",
+    "business_red": true
+  },
+  {
+    "name": "claim-hash",
+    "rc": 1,
+    "marker": "L05_SEQ_BODY_IMMUTABLE",
+    "business_red": true
+  },
+  {
+    "name": "no-independent-timer",
+    "rc": 1,
+    "marker": "L05_RAW_TIMER_EXPIRES_WITHOUT_POLL",
+    "business_red": true
+  },
+  {
+    "name": "mode-crossing",
+    "rc": 1,
+    "marker": "L05_RAW_MODE_CHANGE_NOT_AUTHORITY",
+    "business_red": true
+  }
+]
