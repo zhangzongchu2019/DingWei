@@ -91,7 +91,12 @@ func TestSessionDeliveryReconciliationNoticeToastTerminalFieldsAndIDsFilter(t *t
 		}
 		return payload.History
 	}
-	// 授权边界先核：跨席 ID 取不到（即便显式请求；撤席别限定须先红在此断言）。
+	// ids 限定：只回 nt-processed（撤 ids 限定须先红在此断言）。
+	filtered := decode(request("ids=nt-processed"))
+	if len(filtered) != 1 || filtered[0].DeliveryID != "nt-processed" || filtered[0].TurnOutcome != "completed" || filtered[0].AckProtocol != 2 || filtered[0].ProcessingMode != "driver" {
+		t.Fatalf("ids filter wrong: %+v", filtered)
+	}
+	// 授权边界：跨席 ID 取不到（即便显式请求；撤席别限定须红在此断言）。
 	cross := decode(request("ids=nt-otherseat"))
 	if len(cross) != 0 {
 		t.Fatalf("cross-seat ID must not be fetchable: %+v", cross)
@@ -105,11 +110,6 @@ func TestSessionDeliveryReconciliationNoticeToastTerminalFieldsAndIDsFilter(t *t
 		if row.State != "processed" || row.TurnOutcome != "completed" || row.AckProtocol != 2 || row.ProcessingMode != "driver" {
 			t.Fatalf("additive terminal fields missing/wrong: %+v", row)
 		}
-	}
-	// ids 限定：只回 nt-processed。
-	filtered := decode(request("ids=nt-processed"))
-	if len(filtered) != 1 || filtered[0].DeliveryID != "nt-processed" || filtered[0].TurnOutcome != "completed" || filtered[0].AckProtocol != 2 || filtered[0].ProcessingMode != "driver" {
-		t.Fatalf("ids filter wrong: %+v", filtered)
 	}
 	// 旧客户端对照：只解旧字段，忽略新字段不报错、旧字段 intact。
 	w := request("ids=nt-processed")
