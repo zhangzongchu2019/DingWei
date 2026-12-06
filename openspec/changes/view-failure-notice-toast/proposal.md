@@ -28,6 +28,6 @@ S-NOTICE-TOAST 项1～3＋项4＋项6（业主 ㊿-补260 a95595dd／㊿-补261 
 
 ## Impact
 
-- 代码：view-service/renderer-canary-sse.html（N-6 段、dock 分节、等待条移渲）；view-service/renderer-failure-dock-regression.js；view-service/notice-toast-ui-regression.js（新）；tools/run-browser-regressions.py（注册）。
+- 代码：view-service/renderer-canary-sse.html（N-6 段、dock 分节、等待条移渲）；view-service/renderer-failure-dock-regression.js；view-service/renderer-delivery-status-regression.js（EXPIRED 格改边栏保留断言＋定点展开）；view-service/notice-toast-ui-regression.js（新）；tools/run-browser-regressions.py（注册）。
 - 不改：失败判定、投递、ACK、去重、版本门、provenance、迁移；页面源码不写版本号。
 - 基线：r72 产品 SOURCE a73d2715c010f4ae8b0df18314b7e9773056bfa1（裁定⑤）。
