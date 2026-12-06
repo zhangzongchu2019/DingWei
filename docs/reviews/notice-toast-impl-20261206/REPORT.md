@@ -140,3 +140,49 @@ Go 门链（build／vet／PG 整包／canonical／openspec）跑于 SOURCE=007b1
 - 派单要求的第六刀「例1 类收尾后仍转圈即红」＝项5 heal-off 刀（§3，knife-heal-off-* 读数），愈合产品路径本片零改动，reconcile 双引擎套复跑绿再证。
 - 「对账频率超限红／跨席 ID 取不到红」＝项5 freq-off／crossseat-off／idsfilter 刀（§3），本片不改对账实现。
 - 刀后核验：renderer 与预定状态逐字一致（四个撤修标记 grep 均 0 命中、两个原式各 1 命中）。
+
+## 11. 门（phase2，evidence/run-nt2-gates.sh＋run-nt2-rerun-chain.sh＋run-nt2-canonical-rerun2.sh；串行单链、每步前后 loadavg；读数 nt2-gates.meta）
+
+### 11.1 差量范围与 Go 门有效性
+
+phase2 相对项5 终 tip `d19228919` 的差量＝docs／evidence／openspec＋纯前端（renderer-canary-sse.html、三个回归 JS、runner py），**零 Go 文件、零 helper 文件**（nt2-diff-scope.txt，git diff --name-only 实核 .go 计数 0；tools/sessionhelper 对 r72 基线 a73d2715 亦零差量）。故项5 的 build rc0、m8 整包 PG strict rc0（1782.234s）、store 整包 PG strict rc0（284.681s）、HUB_TEST_PG_SKIP_OK=0 零跳过读数对 phase2 继续有效；vet m8 rc1＝O-VET-FEISHU-STICKY 既有（对基线零差量）。派单「GOMAXPROCS=2 改动包整包」对 Go 为空集（无改动包）。
+
+### 11.2 首轮全量链（SOURCE=fd059ad4b，11:37:18Z 起，load 12.08）
+
+- **浏览器双引擎全量 112 套**：11:37:18Z→12:24:33Z，**111/112 rc0**；唯一红 renderer_retry_role rc2＝夹具未适配边栏移渲（locator.click 超时，unconfirmed_retryable 条目按裁定⑥入折叠看板；非业务断言红、非产品缺陷）。修后隔离 rc0（17 断言、2 mutant 红，nt2-diag-retry-role.log）。本件新套 notice_toast_ui 双引擎、reconcile 双引擎、failure-dock、delivery-status 均绿。
+- **run-build-tests**：12:24:33Z→12:39:44Z，双 profile 各 1618 例、库存 118；**claude rc1／codex rc1**，红均为 AdmissionDeadlineTest 两例（test_blocked_deliver_is_aborted_before_next_dispatch＝admission_unknown≠processed，test_dispatch_lifecycle.py:555；test_prior_nonterminal_wait_is_aborted_before_replacement_dispatch＝busy_wait_started_at None）＝**O-ADMISSION-WINDOW 既有具名观察同形**（r72 REPORT §4 已登记同测试同行同断言；helper 代码对 r72 基线零差量，非新红）。收时 load 16.07。
+- **OpenSpec strict**：rc0，**107 passed／0 failed**（106＋view-failure-notice-toast）。
+
+### 11.3 O-ADMISSION-WINDOW 安静诊断与基线对照
+
+- 安静隔离（12:41:49Z 起，load 12.65～14.86）：claude AdmissionDeadlineTest **3/3 rc0**；codex r1 rc1（load 14.86，同断言 admission_unknown≠processed）、r2／r3 rc0。
+- 交替对照（12:47:28Z→12:47:48Z，load 10.69～10.86）：候选 **5/5 rc0** ＋ r72 基线 a73d2715 独立工作树 **5/5 rc0**（nt2-admission-cmp-*.log）。两侧 helper 代码逐字相同（git diff 空）。结论：负载敏感时序窗（与 r72 登记同形），安静下两侧全绿；不作新红。
+
+### 11.4 安静全量复跑链（12:50:01Z 起，load 10.41）
+
+- **浏览器双引擎全量 112 套复跑**：12:50:01Z→13:37:24Z，**RC=0，112/112 套全绿**（nt2-browser-rerun.receipt 逐套 rc=0；含 retry-role 修后套、本件新套双引擎、全部既有套）。收时 load 27.80（外部负载尖峰，非本链产生；本链串行单链）。
+- **run-build-tests 复跑**：13:37:24Z→13:53:11Z（起 load 27.80）：**codex rc0**（AdmissionDeadlineTest 本轮绿）；**claude rc1** 唯一 ERROR＝test_helper_control_commands.HelperControlTest.test_codex_unsupported_does_not_send_turn（item None，submit 的 next_control_result **0.2 秒**结果窗在负载 27.8 下超时；TypeError 非业务断言红）。安静隔离复跑 **3/3 rc0**（load 13.75，nt2-diag-control-cmd-claude-r*.log）。helper 零差量 ⇒ 既有负载敏感格，非新红；具名登记见 §11.6。
+- **OpenSpec strict 复跑**：rc0，107／0。
+
+### 11.5 run-build-tests 安静终跑（canonical-rerun2）与基线全量对照
+
+- **canonical-rerun2**（13:55:09Z→14:09:00Z，起 load 13.86／收 13.84，均 <16）：claude rc1（1 FAIL＝AdmissionDeadlineRaceTest.test_admission_committed_before_deadline_wins，phases ['queued','admission_unknown']≠['queued','injected','processed']，test_dispatch_lifecycle.py:710）；codex rc1（2 FAIL＝同 RaceTest＋AdmissionDeadlineTest.test_blocked_deliver_is_aborted_before_next_dispatch）。**全部为 admission 截止时序窗族（O-ADMISSION-WINDOW 同形）**。run-build-tests.sh set -eu 于 helper 门 rc1 即止，Go／python27／shell2 段未达。
+- **基线全量对照**（r72 a73d2715 独立工作树 /tmp/wt-nt2-base，14:10:24Z→14:29:07Z，load 13.37→13.42，与候选同环境同负载段）：**helper 双 profile rc0**（claude／codex 各 1618/1618，admission 族本轮全绿）⇒ 证实候选 admission 红为**概率性全量上下文时序窗**，非代码差（helper 逐字相同）。基线 composite rc1 另因 Go m8 `TestDeviceClaimAcrossActualClientAndPostgres/new`＝claim_client_integration_test.go:75「production Hub migration ledger did not initialize expected identity/claim schema」（基线工作树迁移账本初始化环境 artifact；server_version_num=180003 已识别，非 r72「cannot identify version」红；与 phase2 无关，phase2 零 Go 差量、用 impl 工作树 item5 Go m8 rc0）。
+- **判定**：phase2 零 helper／零 Go 差量；admission 族红＝O-ADMISSION-WINDOW 既有具名观察同形（r72 已登记），安静隔离两侧全绿（§11.3），基线全量 helper 本轮 rc0。按组长 r72 identity 先例与「loadavg<16 admission 再红即停报不再重试」纪律，**停止重试 composite rc0，停报候组长裁定**（接受为既有观察同形复发，或另示）。phase2 实际覆盖门（浏览器 112/112 rc0、OpenSpec 107/0、Go m8/store PG strict 沿用项5 rc0、五刀 failures=0）均绿。
+
+### 11.6 具名观察登记（phase2 新增读数，均非新红）
+
+| 观察 | 本轮读数 | 处置依据 |
+| --- | --- | --- |
+| O-ADMISSION-WINDOW（既有） | 首轮双 profile 各红 2；安静 claude 3/3、codex 2/3；交替对照候选 5/5＋基线 5/5 全绿（load 10.7） | r72 已登记；helper 对基线零差量；安静对照两侧全绿 |
+| O-CONTROL-CMD-02S-LOAD（新登记，候组长核） | canonical-rerun claude 唯一 ERROR（0.2 秒结果窗，load 27.8）；安静隔离 3/3 rc0（load 13.75） | helper 对 r72 基线零差量；非业务断言红（TypeError 超时窗）；安静终跑 rc0 为门读数 |
+
+既有具名观察（出红须具名＋对照，不作新红放行）：O-VET-FEISHU-STICKY、O-ADMISSION-WINDOW、O-DRC-BUDGET、O-USAGE-FALLBACK、O-M8-SESSIONDIAG-1S-LOAD、O-SELFUPDATE-HUNG-02S、O-INBOX-LAG-EXPIRY-CLOCK、O-IDENTITY-R31-LOAD-FLAKE、O-EXTSEAT-PG-DEADLOCK-LOAD、O-LITE-OAUTH-LOOPBACK-LOAD。本轮未触发其余各项。
+
+## 12. 全单交件坐标
+
+- impl 分支 `qwen38mvb4/notice-toast-impl-20261206`；phase2 产品 SOURCE＝`98d3c2246`（renderer；项5 产品 SOURCE 644e4cbe4 不变）；基 r72 SOURCE a73d2715c。交件 tip＝证据尾提交（其后只 docs/evidence 追加），推送核 ls-remote 后 send.py 报组长。
+- 设计件分支 `qwen38mvb4/notice-toast-20261206` §12.16（全单续做实现记录）。
+- 证据目录 docs/reviews/notice-toast-impl-20261206/evidence/（.log 以 git add -f 入库）；SHA256SUMS 随终提交 strict 自核。
+- 待组长裁定项：run-build-tests composite 的 O-ADMISSION-WINDOW 同形复发（§11.5）；O-CONTROL-CMD-02S-LOAD 新登记（§11.6）。
+- 不并 main、不部署；版本位发布时统一分配。下一件 S-HELPER-NULL-ACK-BACKFILL（12-10T18:00Z）候本件核收后开工。

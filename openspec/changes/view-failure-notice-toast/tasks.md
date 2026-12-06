@@ -17,7 +17,7 @@
 
 ## 4. 门与交件
 
-- [ ] 4.1 浏览器双引擎全量（112 套）
-- [ ] 4.2 run-build-tests（隔离 venv、env -i）
-- [ ] 4.3 OpenSpec validate --all --strict
-- [ ] 4.4 REPORT＋SHA256SUMS＋推送核 ls-remote＋send.py 报组长
+- [x] 4.1 浏览器双引擎全量（112 套）
+- [x] 4.2 run-build-tests（隔离 venv、env -i）
+- [x] 4.3 OpenSpec validate --all --strict
+- [x] 4.4 REPORT＋SHA256SUMS＋推送核 ls-remote＋send.py 报组长
