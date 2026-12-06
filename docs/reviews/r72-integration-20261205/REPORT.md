@@ -2,7 +2,7 @@
 
 - 派单：组长 opus50tc2k.zzc，request_id dw-dlv_364dacaa5044dfe7bf6bd547a75dc966（2026-12-05T15:36Z）。
 - 分支：qwen38mvb4/r72-integration-20261205；基 main c3423c47eb96ea5a8cce83d4105c3cddf7793b6c。
-- 状态：7 件全并（第 7 件组长 18:07Z 放行 dw-dlv_b3ec7097d7db8654bfd8bd0d8865cb30）；产品检查点 d0ed8ddbe42695d3b4f0abd7cb06f3b0bc47dbcb（merge7 跟进修正，见 §2.B）；整套门在该检查点跑。
+- 状态：7 件全并＋两件 routed 修复（件2 去重 c96ff1ba／件5 kbpocdemo 8f4afe0b，组长 21:18Z／21:42Z 放行）＝9 merges（第 7 件组长 18:07Z 放行 dw-dlv_b3ec7097d7db8654bfd8bd0d8865cb30）；产品检查点 T3＝a73d2715c010f4ae8b0df18314b7e9773056bfa1（merge7 跟进修正 d0ed8ddbe＝T2 留档见 §2.B，两修复并入后前进至 T3）；整套门在 T3 按串行纪律跑（§4.14）；identity 门尾安静隔离 count=3 红经停报由组长 02:56Z (a) 裁定登记观察、不阻断（§4.15）。
 - 零暴露门口径：组长 2026-12-05T16:30Z 裁定 A（dw-dlv_10a338106245945c0df15c6a235f5f7e），lite 3 条记「行为零暴露例外」，条件见 §5。
 
 ## 1. 合并序（按 commit、--no-ff、不改被并件）
