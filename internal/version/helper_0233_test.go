@@ -162,7 +162,6 @@ func TestExternalHelperPathsAndLockRemainBounded(t *testing.T) {
 		"tests/test_delivery_withdraw.py",
 		// S-VERSION-030: only the cross-minor comparator regression; the production
 		// comparator itself is unchanged. __init__.py remains literal-only below.
-		"sessionhelper/self_update.py",
 		"tests/test_self_update_offer.py",
 		// lite L01–L03 reviewed SOURCE 6a28dbda, independent PASS c2888284
 		// (review/qwen38mvb4/lite-l01-l02-review-20261204, frozen tip 2995607f); exact paths only.
