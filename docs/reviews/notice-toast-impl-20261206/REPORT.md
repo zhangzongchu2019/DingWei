@@ -122,7 +122,7 @@ Go 门链（build／vet／PG 整包／canonical／openspec）跑于 SOURCE=007b1
 - **failure-dock 契约改写**：leg2 按新形状断言（role=status、无 aria-modal、region polite、焦点探针不抢焦点），三腿保留、5 checks。
 - **delivery-status 契约改写**：EXPIRED 格改为 `EXPIRED_TAGGED_RETAINED_IN_SIDEBAR_AND_UNKNOWN_LIST`（过期标注保留于边栏＋未知列表，不删除）；untrack／persist 格点击前**定点** `setDockExpanded(true)`、expired 格点 footer 前 `setDockExpanded(false)`（展开看板覆盖 footer 面板会截点击——首跑红即此夹具问题，非产品红；不做全局展开）。改写后 31 checks 全绿（nt-ui-affected-delivery-status-rerun2.log）。
 - **runner**：`tools/run-browser-regressions.py` 增 notice_toast_ui_chromium／webkit ⇒ **110→112 套**。
-- **受影响套隔离预跑**（全量门前，读数 nt-ui-affected-*.log＋summary）：ui-webkit 11/11、failure-dock rc0、delivery-status 首跑 rc2（夹具点击被截，见上）→定点展开修正→rerun2 rc0（31 checks）、reconcile 双引擎 rc0、model-admission／delivery-archive／c2／main-renderer rc0。chromium ui 11/11 见刀恢复轮读数（knife-nt-*-restore.log）与全量门。
+- **受影响套隔离预跑**（全量门前，读数 nt-ui-affected-*.log＋summary）：ui-webkit 11/11、failure-dock rc0、reconcile 双引擎 rc0、model-admission／delivery-archive／c2／main-renderer rc0。delivery-status 两次夹具红均非产品红：首跑 rc2＝边栏折叠态点击不可见（line 177）；rerun1 rc2＝全局展开后看板截断 footer 点击（line 75）；改为**定点**展开／收起后 rerun2 rc0（31 checks）。chromium ui 11/11 见刀恢复轮读数（knife-nt-*-restore.log 五轮均 11/11）与全量门。
 
 ## 10. 撤修刀（phase2 五把＋项5 沿用，evidence/run-nt-ui-knives.sh，commit fd059ad4b）
 
