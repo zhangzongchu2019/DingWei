@@ -1,0 +1,9 @@
+# github.com/zhangzongchu2019/dingwei/internal/m8
+# [github.com/zhangzongchu2019/dingwei/internal/m8]
+internal/m8/feishu_sticky_modes_test.go:24:55: github.com/zhangzongchu2019/dingwei/internal/store.FeishuStickyKey struct literal uses unkeyed fields
+internal/m8/feishu_sticky_test.go:164:49: github.com/zhangzongchu2019/dingwei/internal/store.FeishuStickyKey struct literal uses unkeyed fields
+internal/m8/feishu_sticky_test.go:544:10: github.com/zhangzongchu2019/dingwei/internal/store.FeishuStickyKey struct literal uses unkeyed fields
+internal/m8/feishu_sticky_test.go:558:9: github.com/zhangzongchu2019/dingwei/internal/store.FeishuStickyKey struct literal uses unkeyed fields
+internal/m8/feishu_sticky_test.go:572:9: github.com/zhangzongchu2019/dingwei/internal/store.FeishuStickyKey struct literal uses unkeyed fields
+internal/m8/feishu_sticky_test.go:597:7: github.com/zhangzongchu2019/dingwei/internal/store.FeishuStickyKey struct literal uses unkeyed fields
+internal/m8/feishu_sticky_test.go:674:52: github.com/zhangzongchu2019/dingwei/internal/store.FeishuStickyKey struct literal uses unkeyed fields

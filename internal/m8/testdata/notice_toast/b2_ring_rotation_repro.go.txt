@@ -1,0 +1,75 @@
+package m8
+
+import (
+	"fmt"
+	"strings"
+	"testing"
+	"time"
+)
+
+// S-NOTICE-TOAST item5 B2 repro knife.
+//
+// Mechanism pinned: delivery_update projections (including turn_processed) live
+// ONLY in the per-terminal eventRing (cap terminalEventRingCap=1000 entries /
+// 16MB); they are not written to SessionHistory. A View SSE reconnect replays
+// by seq; once the target seq has rotated out, selectLegacySnapshotReplay
+// returns gap="overflow" and the finalization event is unrecoverable from the
+// reconnect surface. The waiting entry stays "可能已送达" forever.
+//
+// Pre-fix this test MUST fail on NOTICE_TOAST_B2_RECONNECT_GAP. Post-fix the
+// reconnect surface must again yield the processed finalization (durable
+// gap-fill or an equivalent recovery); if the ruled fix lands View-side
+// (re-fetch on replay_gap), this knife's assertion layer must be re-pinned to
+// that surface in the same commit as the fix (documented in FIXTURES.md).
+func TestNoticeToastB2RingRotationLosesTurnProcessedAcrossSSEReconnect(t *testing.T) {
+	f := newACKV2Fixture(t, true)
+	f.sendAndConfirm("queued", "", "", f.stamp)
+	f.sendAndConfirm("injected", "b2-turn", "", f.stamp.Add(time.Second))
+	f.sendAndConfirm("processed", "b2-turn", "completed", f.stamp.Add(2*time.Second))
+	waitFor(t, time.Second, "turn_processed projection before rotation", func() bool {
+		for _, ev := range f.updates() {
+			if ev["delivery_stage"] == "turn_processed" {
+				return true
+			}
+		}
+		return false
+	})
+	f.hub.mu.Lock()
+	st := f.hub.terminals[terminalKey(f.client.keyID, f.client.sessionName)]
+	var injectedSeq, processedSeq uint64
+	if st != nil {
+		for i, line := range st.eventRing {
+			if strings.Contains(line, `"observed_delivery_id":"ack-wire"`) && strings.Contains(line, `"delivery_stage":"cli_injected"`) {
+				injectedSeq = st.eventRingSeq[i]
+			}
+			if strings.Contains(line, `"observed_delivery_id":"ack-wire"`) && strings.Contains(line, `"delivery_stage":"turn_processed"`) {
+				processedSeq = st.eventRingSeq[i]
+			}
+		}
+	}
+	epoch := st.eventEpoch
+	f.hub.mu.Unlock()
+	if injectedSeq == 0 || processedSeq == 0 {
+		t.Fatal("B2 setup: cli_injected/turn_processed not found in ring")
+	}
+	// The View disconnects after seeing cli_injected; the busy session then
+	// rotates the ring past turn_processed.
+	for i := 0; i < terminalEventRingCap+50; i++ {
+		f.hub.publishSessionEvent(f.client.keyID, f.client.sessionName, fmt.Sprintf(`{"kind":"terminal_output","data":"busy-%d"}`, i))
+	}
+	snap, ok := f.hub.subscribeExistingSessionEventsSeqSnapshot(f.client.keyID, f.client.sessionName, "notice-toast-b2")
+	if !ok {
+		t.Fatal("B2 setup: terminal vanished")
+	}
+	defer snap.Unsub()
+	replay, gap := selectLegacySnapshotReplay(snap, fmt.Sprintf("%s-%d", epoch, injectedSeq), true)
+	var recovered bool
+	for _, ev := range replay {
+		if strings.Contains(ev.Data, `"observed_delivery_id":"ack-wire"`) && strings.Contains(ev.Data, `"delivery_stage":"turn_processed"`) {
+			recovered = true
+		}
+	}
+	if !recovered {
+		t.Fatalf("NOTICE_TOAST_B2_RECONNECT_GAP: turn_processed seq=%d rotated out (lostThrough=%d, gap=%q); SSE reconnect replay cannot recover the finalization event; the View waiting entry is stuck forever", processedSeq, snap.LostThrough, gap)
+	}
+}
