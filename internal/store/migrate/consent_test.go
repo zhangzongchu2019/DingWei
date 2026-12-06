@@ -30,16 +30,16 @@ func TestConsent0108AppliesAfter0110And0111OnlyOnce(t *testing.T) {
 	}
 	before := ledgerRows(t, p)
 
-	if len(before) != 26 || before["0125_feishu_inbound_media.sql"].digest == "" || before["0126_extconsole_session.sql"].digest == "" || before["0110_extseat_expect_reply.sql"].digest == "" || before["0111_extseat_feishu_copy.sql"].digest == "" || before["0112_np_agent_display_name.sql"].digest == "" || before["0113_extseat_groups.sql"].digest == "" || before["0114_agent_feishu_summary_copy.sql"].digest == "" || before["0115_mcpgw_dcr.sql"].digest == "" || before["0116_extseat_dedup.sql"].digest == "" || before["0117_live_consent_targets.sql"].digest == "" || before["0118_feishu_reply_route_phase1.sql"].digest == "" || before["0119_feishu_account_observation.sql"].digest == "" || before["0120_default_rules_distribution.sql"].digest == "" || before["0122_feishu_contacts.sql"].digest == "" {
+	if len(before) != 27 || before["0125_feishu_inbound_media.sql"].digest == "" || before["0126_extconsole_session.sql"].digest == "" || before["0110_extseat_expect_reply.sql"].digest == "" || before["0111_extseat_feishu_copy.sql"].digest == "" || before["0112_np_agent_display_name.sql"].digest == "" || before["0113_extseat_groups.sql"].digest == "" || before["0114_agent_feishu_summary_copy.sql"].digest == "" || before["0115_mcpgw_dcr.sql"].digest == "" || before["0116_extseat_dedup.sql"].digest == "" || before["0117_live_consent_targets.sql"].digest == "" || before["0118_feishu_reply_route_phase1.sql"].digest == "" || before["0119_feishu_account_observation.sql"].digest == "" || before["0120_default_rules_distribution.sql"].digest == "" || before["0122_feishu_contacts.sql"].digest == "" {
 		t.Fatalf("R57_LATE_0108_DEPLOYED_BASELINE %v", keysOf(before))
 	}
 	report, err := Migrate(ctx, p, HubDomains())
-	if err != nil || strings.Join(report.Applied, ",") != "0108_extseat_short_name.sql,0123_repo_grants.sql" || len(report.Skipped) != 26 {
+	if err != nil || strings.Join(report.Applied, ",") != "0108_extseat_short_name.sql,0123_repo_grants.sql" || len(report.Skipped) != 27 {
 		t.Fatalf("R57_LATE_0108_ONLY_PENDING report=%+v err=%v", report, err)
 	}
 	after := ledgerRows(t, p)
 
-	if len(after) != 28 || after["0108_extseat_short_name.sql"].digest == "" {
+	if len(after) != 29 || after["0108_extseat_short_name.sql"].digest == "" {
 		t.Fatalf("R57_LATE_0108_LEDGER %v", keysOf(after))
 	}
 	for name, old := range before {
@@ -49,7 +49,7 @@ func TestConsent0108AppliesAfter0110And0111OnlyOnce(t *testing.T) {
 		}
 	}
 	repeated, err := Migrate(ctx, p, HubDomains())
-	if err != nil || len(repeated.Applied) != 0 || len(repeated.Skipped) != 28 {
+	if err != nil || len(repeated.Applied) != 0 || len(repeated.Skipped) != 29 {
 		t.Fatalf("R57_LATE_0108_RESTART report=%+v err=%v", repeated, err)
 	}
 }
@@ -204,22 +204,22 @@ func TestR70LateDefaultRulesAfterContactsKeepsExistingLedger(t *testing.T) {
 			deployed = append(deployed, e)
 		}
 	}
-	if len(deployed) != 26 {
+	if len(deployed) != 27 {
 		t.Fatalf("R70_DEPLOYED_PG26 got=%d", len(deployed))
 	}
 	if _, err = MigrateEntries(ctx, p, deployed, nil); err != nil {
 		t.Fatal(err)
 	}
 	before := ledgerRows(t, p)
-	if len(before) != 26 || before["0125_feishu_inbound_media.sql"].digest == "" || before["0126_extconsole_session.sql"].digest == "" || before["0122_feishu_contacts.sql"].digest == "" {
+	if len(before) != 27 || before["0125_feishu_inbound_media.sql"].digest == "" || before["0126_extconsole_session.sql"].digest == "" || before["0122_feishu_contacts.sql"].digest == "" {
 		t.Fatal("R70_CONTACTS_BASELINE", keysOf(before))
 	}
 	report, err := Migrate(ctx, p, HubDomains())
-	if err != nil || strings.Join(report.Applied, ",") != "0120_default_rules_distribution.sql,0123_repo_grants.sql" || len(report.Skipped) != 26 {
+	if err != nil || strings.Join(report.Applied, ",") != "0120_default_rules_distribution.sql,0123_repo_grants.sql" || len(report.Skipped) != 27 {
 		t.Fatalf("R70_LATE_0120_APPLY report=%+v err=%v", report, err)
 	}
 	after := ledgerRows(t, p)
-	if len(after) != 28 || after["0120_default_rules_distribution.sql"].digest == "" {
+	if len(after) != 29 || after["0120_default_rules_distribution.sql"].digest == "" {
 		t.Fatal("R70_PG28_LEDGER", keysOf(after))
 	}
 	for name, old := range before {
@@ -229,7 +229,7 @@ func TestR70LateDefaultRulesAfterContactsKeepsExistingLedger(t *testing.T) {
 		}
 	}
 	report, err = Migrate(ctx, p, HubDomains())
-	if err != nil || len(report.Applied) != 0 || len(report.Skipped) != 28 {
+	if err != nil || len(report.Applied) != 0 || len(report.Skipped) != 29 {
 		t.Fatalf("R70_RESTART_NOT_IDLE report=%+v err=%v", report, err)
 	}
 }

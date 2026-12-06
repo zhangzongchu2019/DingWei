@@ -14,6 +14,7 @@ package inboundpost
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
 	"sort"
 	"strings"
 )
@@ -108,6 +109,49 @@ func (p Post) RenderBody(placeholders map[int]string) string {
 		}
 	}
 	return b.String()
+}
+
+// ImageMarker is the neutral position marker stored in the binding text_content
+// template. It is replaced by the terminal outcome placeholder at dispatch; the
+// pure text (text_sha input) omits it. Full-width brackets keep it distinct from
+// ordinary user text.
+func ImageMarker(pos int) string { return fmt.Sprintf("〔img:%d〕", pos) }
+
+// Template renders title plus runs with a neutral ImageMarker at each image
+// position. The binding persists this so crash recovery can rebuild the dispatch
+// body deterministically from terminal parts without the original content.
+func (p Post) Template() string {
+	var b strings.Builder
+	if p.Title != "" {
+		b.WriteString(p.Title)
+		b.WriteByte('\n')
+	}
+	for _, seg := range p.Segments {
+		if seg.ImagePos > 0 {
+			b.WriteString(ImageMarker(seg.ImagePos))
+		} else {
+			b.WriteString(seg.Text)
+		}
+	}
+	return b.String()
+}
+
+// RenderTemplate replaces each neutral marker in a persisted template with the
+// supplied per-position terminal placeholder (the dispatch body).
+func RenderTemplate(template string, placeholders map[int]string) string {
+	for pos, ph := range placeholders {
+		template = strings.ReplaceAll(template, ImageMarker(pos), ph)
+	}
+	return template
+}
+
+// StripMarkers removes every neutral image marker, yielding the pure extracted
+// text (the manifest text_sha input and the control-command probe input).
+func StripMarkers(template string) string {
+	for pos := 1; pos <= MaxImagePositions; pos++ {
+		template = strings.ReplaceAll(template, ImageMarker(pos), "")
+	}
+	return template
 }
 
 // LooksLikePost reports whether content has a post shape (flat content array or
@@ -231,6 +275,9 @@ func Parse(content, preferredLocale string) (Post, error) {
 		}
 	}
 	if text.Len() > MaxTextBytes {
+		return Post{}, ErrTextTooLarge
+	}
+	if len(p.Template()) > MaxTextBytes {
 		return Post{}, ErrTextTooLarge
 	}
 	if len(p.Images) == 0 && (!hasSupported || strings.TrimSpace(p.PureText()) == "") {

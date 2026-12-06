@@ -1,0 +1,10 @@
+--- FAIL: TestMigrate_DomainScopingOnRealLedger (26.63s)
+    --- FAIL: TestMigrate_DomainScopingOnRealLedger/既有_Hub_升级应用全部后续_Hub_迁移 (0.84s)
+        domains_test.go:329: 账多了条目：迁前 [0001_core_baseline.sql 0100_identity_baseline.sql]、迁后 [0001_core_baseline.sql 0100_identity_baseline.sql 0101_group_communication.sql 0102_device_claim.sql 0103_agent_last_source_r31.sql 0104_np_session_created_at.sql 0105_extseat.sql 0106_tempgroup.sql 0107_mcpgw_oauth.sql 0108_extseat_short_name.sql 0110_extseat_expect_reply.sql 0111_extseat_feishu_copy.sql 0112_np_agent_display_name.sql 0113_extseat_groups.sql 0114_agent_feishu_summary_copy.sql 0115_mcpgw_dcr.sql 0116_extseat_dedup.sql 0117_live_consent_targets.sql 0118_feishu_reply_route_phase1.sql 0119_feishu_account_observation.sql 0120_default_rules_distribution.sql 0122_feishu_contacts.sql 0123_repo_grants.sql 0125_feishu_inbound_media.sql 0126_extconsole_session.sql 0127_feishu_inbound_post.sql 0200_hosted_r30_baseline.sql 0201_hosted_node_access_r31.sql 0300_console_transport_slot.sql]
+--- FAIL: TestL03Migration0126IsAdditiveAndOldLedgerReadable (11.14s)
+    extconsole_test.go:29: L03_MIGRATION_LEDGER_EXPLICIT_ENTRY
+--- FAIL: TestMigrate_ConcurrentRunnersAllSucceed (20.85s)
+    migrate_test.go:711: 账上 30 条，要 29 条
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store/migrate	399.487s
+FAIL

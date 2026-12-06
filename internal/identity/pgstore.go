@@ -30,7 +30,7 @@ var _ Store = (*PGStore)(nil)
 //go:embed pgschema.sql
 var pgBaseSchemaSQL string
 
-var PGSchemaSQL = pgBaseSchemaSQL + FeishuContactSchemaSQL + FeishuInboundMediaSchemaSQL
+var PGSchemaSQL = pgBaseSchemaSQL + FeishuContactSchemaSQL + FeishuInboundMediaSchemaSQL + FeishuInboundPostSchemaSQL
 
 // NewPGStore 基于 G2 提供的连接池建存储。
 // 身份数据是平台级、不属任何租户，故用系统上下文；全包只在这一处取（边界闸「显式系统上下文调用点」+1，须评审）。
