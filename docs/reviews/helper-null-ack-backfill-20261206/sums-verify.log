@@ -1,0 +1,14 @@
+REPORT.md: OK
+evidence/build.log: OK
+evidence/canonical-env-red.log: OK
+evidence/canonical.log: OK
+evidence/chain-env-red.meta: OK
+evidence/chain.meta: OK
+evidence/helper-related-packages.log: OK
+evidence/knife1-red.log: OK
+evidence/knife1-restored-green.log: OK
+evidence/knife2-red.log: OK
+evidence/knife2-restored-green.log: OK
+evidence/knives.meta: OK
+evidence/m8-ack-grid.log: OK
+evidence/openspec.log: OK
