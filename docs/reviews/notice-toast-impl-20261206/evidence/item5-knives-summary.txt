@@ -1,4 +1,4 @@
-=== item5 knives start 2026-12-06T07:14:25Z commit=c5ab4616a7445d7787a499ea083a5a3ca5e468fb ===
+=== item5 knives start 2026-12-06T09:04:39Z commit=1df4d1f709f1922307b1b30370a40240ab9664dd ===
 KNIFE heal-off-chromium rc=2 ok
 KNIFE heal-off-chromium RED-ON-NAMED-ASSERTION ok (FAIL NOTICE_TOAST_AUTO_HEAL_EXAMPLE1_CLASS)
 KNIFE heal-off-chromium RED-ON-NAMED-ASSERTION ok (FAIL NOTICE_TOAST_MANUAL_PANEL_HEAL)
@@ -19,4 +19,4 @@ KNIFE crossseat-restore rc=0 ok
 KNIFE idsfilter-off rc=1 ok
 KNIFE idsfilter-off RED-ON-NAMED-ASSERTION ok (ids filter wrong)
 KNIFE idsfilter-restore rc=0 ok
-=== item5 knives end 2026-12-06T07:17:02Z failures=0 ===
+=== item5 knives end 2026-12-06T09:06:23Z failures=0 ===

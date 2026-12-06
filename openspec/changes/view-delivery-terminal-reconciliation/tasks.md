@@ -14,8 +14,8 @@
 ## 3. 撤修刀与门
 
 - [x] 3.1 四刀：撤愈合红、频率超限红、跨席限定撤掉红、ids 限定撤掉红（run-item5-knives.sh，读数入证据）
-- [ ] 3.2 m8 整包 PG strict（GOMAXPROCS=2、串行单链）
-- [ ] 3.3 全量浏览器 runner 双引擎（110 套）
-- [ ] 3.4 run-build-tests（隔离 venv、env -i）
-- [ ] 3.5 OpenSpec validate --all --strict
-- [ ] 3.6 REPORT＋SHA256SUMS＋推送核 ls-remote＋send.py 报组长
+- [x] 3.2 m8 整包 PG strict（GOMAXPROCS=2、串行单链）
+- [x] 3.3 全量浏览器 runner 双引擎（110 套；三轮全量，负载敏感套按 r72 先例处置，REPORT §4.1／§4.2）
+- [x] 3.4 run-build-tests（隔离 venv、env -i）
+- [x] 3.5 OpenSpec validate --all --strict
+- [x] 3.6 REPORT＋SHA256SUMS＋推送核 ls-remote＋send.py 报组长

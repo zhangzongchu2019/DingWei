@@ -1,0 +1,13 @@
+hist-webkit-quiet-rerun2 BEGIN_UTC=2026-12-06T10:50:16Z LOAD=11.03 11.34 12.20 8/31544 2532027 SOURCE=1df4d1f709f1922307b1b30370a40240ab9664dd
+PASS HCG classification
+PASS HCG dedup
+PASS HCG kind-barrier
+PASS HCG nonadjacent
+PASS HCG grow
+PASS HCG bounded
+PASS HCG paging-failures
+PASS HCG known-boundary
+PASS HCG neighbors
+TOTAL 9 webkit history capacity checks
+RC=0
+END_UTC=2026-12-06T10:50:23Z LOAD=11.35 11.40 12.21 9/31546 2533056
