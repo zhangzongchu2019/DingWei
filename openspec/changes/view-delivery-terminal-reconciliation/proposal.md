@@ -2,7 +2,7 @@
 
 S-NOTICE-TOAST 项5（业主 ㊿-补261，组长 2026-12-06T06:5xZ 修法裁定甲）：delivery_update 终态事件只走事件环（不入 SessionHistory），SSE 发布丢弃或环旋转＋重连溢出后，View 等待条只靠实时终态事件收尾，错过即永久显示「可能已送达，但尚未确认目标是否接收」＋转圈。实证例1 dw-dlv_3d872a1b66017b7dffd2043da309568d：Hub 已 processed／completed、ACK 全确认，页面仍转圈。既有 admitted-reconciliation 只读对账面板仅渲染诊断，不收尾等待条。
 
-需求来源：组长 S-NOTICE-TOAST 派单与补261 追加令；修法方向甲经组长核准（Hub 加性三字段＋View 低频对账愈合）。本单范围收窄为仅项5（组长 2026-12-06T07:0xZ 信）；项1～3 气泡化与项4／6 边栏另单。
+需求来源：组长 S-NOTICE-TOAST 派单与补261 追加令；修法方向甲经组长核准（Hub 加性三字段＋View 低频对账愈合；裁定信实际收件 2026-12-06T06:13:20Z，dw-dlv_00e57ef18399adc40b7de6a97a6d3d8c）。更正：原记「范围收窄为仅项5（07:0xZ 信）」无收件出处，系本席交接记录错误，经组长 10:53Z 澄清信（dw-dlv_94d832b5cd9043664812b2d51b17c735）作废；S-NOTICE-TOAST 为全单（项1～6），项1～3／4／6 由同分支变更 view-failure-notice-toast 实施。
 
 ## What Changes
 
