@@ -54,6 +54,13 @@ async function emitWaiting(page, id, text) {
   await page.evaluate(() => refreshUnknownDeliveryViews());
 }
 const waitingCount = (page, id) => page.locator(`.waiting-item[data-delivery-id="${id}"]`).count();
+async function waitHealed(page, id, timeoutMs = 6000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    if (!(await page.evaluate(key => waitingDeliveries.has(key), id))) return;
+    await page.waitForTimeout(100);
+  }
+}
 const idsOf = url => {
   const raw = new URL(url).searchParams.get('ids');
   return raw === null ? null : raw.split(',').filter(Boolean);
@@ -72,8 +79,8 @@ const idsOf = url => {
       await emitWaiting(page, 'dw-dlv_auto', 'body auto heal');
       await checks.check('NOTICE_TOAST_AUTO_HEAL_EXAMPLE1_CLASS', async () => {
         assert.strictEqual(await waitingCount(page, 'dw-dlv_auto'), 1);
-        await page.waitForFunction(() => !waitingDeliveries.has('dw-dlv_auto'), null, {timeout: 6000});
-        assert.strictEqual(await waitingCount(page, 'dw-dlv_auto'), 0);
+        await waitHealed(page, 'dw-dlv_auto');
+        assert.strictEqual(await waitingCount(page, 'dw-dlv_auto'), 0, 'example-1 class: Hub-terminal processed row must finalize the waiting entry (no perpetual spinner)');
         const text = await page.locator('#timeline').innerText();
         assert.ok(text.includes('回合已结束（完成）'), 'timeline must show completed terminal card');
         assert.ok(!text.includes(UNKNOWN_COPY), 'finalized entry must not keep unknown spinning copy');
@@ -127,7 +134,8 @@ const idsOf = url => {
       const {page, errors, autoFetches} = await setupPage(browser, fixture, {sampled_at: '2026-12-06T03:36:00Z', current_runtime: {connected: true, unresolved_admitted: []}, history: [v2Row('dw-dlv_scope'), v2Row('dw-dlv_foreign')]});
       await emitWaiting(page, 'dw-dlv_scope', 'body scope');
       await checks.check('NOTICE_TOAST_IDS_SCOPE', async () => {
-        await page.waitForFunction(() => !waitingDeliveries.has('dw-dlv_scope'), null, {timeout: 6000});
+        await waitHealed(page, 'dw-dlv_scope');
+        assert.strictEqual(await waitingCount(page, 'dw-dlv_scope'), 0, 'own waiting id must heal via reconciliation');
         const ids = idsOf(autoFetches()[autoFetches().length - 1]);
         assert.deepStrictEqual(ids, ['dw-dlv_scope'], 'fetch ids must be exactly the waiting-entry ids');
         assert.strictEqual(await page.evaluate(() => waitingDeliveries.has('dw-dlv_foreign') || c1DeliveryCards.has('dw-dlv_foreign')), false, 'foreign payload row must not create any entry or card');
@@ -142,7 +150,7 @@ const idsOf = url => {
       const {page, errors} = await setupPage(browser, fixture, {sampled_at: '2026-12-06T03:36:00Z', current_runtime: {connected: true, unresolved_admitted: []}, history: [legacy]});
       await emitWaiting(page, 'dw-dlv_legacy', 'body legacy row');
       await checks.check('NOTICE_TOAST_LEGACY_ROW_DOWNGRADE', async () => {
-        await page.waitForFunction(() => !waitingDeliveries.has('dw-dlv_legacy'), null, {timeout: 6000});
+        await waitHealed(page, 'dw-dlv_legacy');
         assert.strictEqual(await waitingCount(page, 'dw-dlv_legacy'), 0, 'legacy terminal row still removes waiting entry via existing downgrade reason');
         const text = await page.locator('#timeline').innerText();
         assert.ok(!text.includes('回合已结束（完成）'), 'missing v2 evidence must not be fabricated into a completed terminal card');
