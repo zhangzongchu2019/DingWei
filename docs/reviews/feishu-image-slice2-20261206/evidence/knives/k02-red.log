@@ -1,0 +1,6 @@
+=== RUN   TestParseSelectorFullWidth
+    feishu_inbound_post_test.go:55: FULLWIDTH_SELECTOR name="" body="" ok=false
+--- FAIL: TestParseSelectorFullWidth (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.027s
+FAIL

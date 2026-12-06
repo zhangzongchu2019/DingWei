@@ -1,0 +1,4 @@
+=== RUN   TestManifestV2CanonicalBytesPinned
+--- PASS: TestManifestV2CanonicalBytesPinned (0.00s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/inboundimage	0.007s
