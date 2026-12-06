@@ -160,13 +160,16 @@ const idsOf = url => {
     }
     {
       const {page, errors, autoFetches} = await setupPage(browser, fixture, {sampled_at: '2026-12-06T03:36:00Z', current_runtime: {connected: true, unresolved_admitted: []}, history: []});
+      // Suppress the auto tick while emitting so the first fetch sees all 150
+      // entries deterministically (under load the 1s tick can fire mid-emission).
+      await page.evaluate(() => { noticeReconcileLastFetchAt = Date.now(); });
       for (let index = 0; index < 150; index++) {
         const id = 'dw-dlv_cap_' + String(index).padStart(3, '0');
         await emit(page, {schema_version: 'delivery.v2', kind: 'input_posted', message_id: 'msg-' + id, delivery_id: id, text: 'cap ' + index, stage: 'helper_queued', delivery: {role: 'primary'}});
       }
       await checks.check('NOTICE_TOAST_IDS_CAP_ROTATION', async () => {
-        const deadline = Date.now() + 6000;
-        while (autoFetches().length < 1 && Date.now() < deadline) await page.waitForTimeout(100);
+        assert.strictEqual(await page.evaluate(() => waitingDeliveries.size), 150);
+        await page.evaluate(async () => { noticeReconcileLastFetchAt = Date.now() - 60001; await maybeReconcileWaitingDeliveries(); });
         assert.ok(autoFetches().length >= 1);
         const first = idsOf(autoFetches()[autoFetches().length - 1]);
         assert.strictEqual(first.length, 100, 'single fetch must cap ids at 100');
