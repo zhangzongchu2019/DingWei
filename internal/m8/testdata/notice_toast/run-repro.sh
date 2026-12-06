@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
 # S-NOTICE-TOAST item5 B1/B2 repro knives (repo knife convention: sources kept
 # as .go.txt under testdata so the default build/gates stay green pre-fix).
-# Pre-fix expectation: go test rc=1 with BOTH named assertions failing
+# Expectation: go test rc=1 with BOTH named assertions failing
 # (NOTICE_TOAST_B1_PROJECTION_LOST, NOTICE_TOAST_B2_RECONNECT_GAP).
-# Post-fix expectation: rc=0. The late-chain control is a regular green test
+# Lead-approved direction 甲 fixes the COMMON ROOT CAUSE on the View side
+# (durable terminal reconciliation); the Hub-side publish gap pinned here is
+# intentionally NOT changed in this slice and stays red by design. Hub-side
+# hardening is registered as follow-up S-HUB-TERMINAL-EVENT-DURABILITY.
+# The late-chain control is a regular green test
 # (TestDeliveryACKV2LateAdmissionUnknownChainPublishesTurnProcessed).
 set -u
 cd "$(dirname "$0")/../../../.." || exit 2

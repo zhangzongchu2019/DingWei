@@ -24,7 +24,9 @@ import (
 // The wrapper models that transient failure deterministically: within each ACK
 // handling cycle the 1st resolution (gate) succeeds and the 2nd/3rd (primary +
 // source-copy projection) fail. Pre-fix this test MUST fail on
-// NOTICE_TOAST_B1_PROJECTION_LOST; post-fix it must pass.
+// NOTICE_TOAST_B1_PROJECTION_LOST. Direction 甲 (lead-approved) compensates on
+// the View side; this Hub-side gap stays red by design until follow-up
+// S-HUB-TERMINAL-EVENT-DURABILITY.
 type noticeToastB1Repo struct {
 	*store.SQLite
 	armed atomic.Bool

@@ -16,11 +16,12 @@ import (
 // returns gap="overflow" and the finalization event is unrecoverable from the
 // reconnect surface. The waiting entry stays "可能已送达" forever.
 //
-// Pre-fix this test MUST fail on NOTICE_TOAST_B2_RECONNECT_GAP. Post-fix the
-// reconnect surface must again yield the processed finalization (durable
-// gap-fill or an equivalent recovery); if the ruled fix lands View-side
-// (re-fetch on replay_gap), this knife's assertion layer must be re-pinned to
-// that surface in the same commit as the fix (documented in FIXTURES.md).
+// This test MUST fail on NOTICE_TOAST_B2_RECONNECT_GAP. The ruled fix
+// (direction 甲, lead-approved 2026-12-06) landed View-side: the View surface
+// is pinned by view-service/notice-toast-reconcile-regression.js (auto heal on
+// tick/reconnect/replay_gap, 60s throttle, ids scope) and the healing-gap
+// probe. This Go knife keeps pinning the Hub ring surface, which stays red by
+// design until follow-up S-HUB-TERMINAL-EVENT-DURABILITY (see FIXTURES.md).
 func TestNoticeToastB2RingRotationLosesTurnProcessedAcrossSSEReconnect(t *testing.T) {
 	f := newACKV2Fixture(t, true)
 	f.sendAndConfirm("queued", "", "", f.stamp)

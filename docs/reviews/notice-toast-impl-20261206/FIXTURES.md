@@ -12,7 +12,7 @@
 | `internal/m8/delivery_ack_v2_late_chain_test.go` | 常规绿测试 | 晚到链对照：admission_unknown→injected→processed 正常发布 turn_processed（§12.7 复现并入回归）。 |
 | `internal/m8/testdata/notice_toast/b1_subview_empty_repro.go.txt` | 刀（.go.txt） | B1：ACK 门解析成功、投影时 subViewObservation 瞬态失败 ⇒ 确认 processed 但零 turn_processed 投影。 |
 | `internal/m8/testdata/notice_toast/b2_ring_rotation_repro.go.txt` | 刀（.go.txt） | B2：turn_processed 仅入 eventRing（不落 SessionHistory），环转掉后 SSE 重连 overflow 无法补缺。 |
-| `internal/m8/testdata/notice_toast/run-repro.sh` | 运行器 | 把两刀拷入包内跑 `go test -run TestNoticeToastB1…|B2…`，跑完还原；修前 rc1（双具名断言红）、修后 rc0。 |
+| `internal/m8/testdata/notice_toast/run-repro.sh` | 运行器 | 把两刀拷入包内跑 `go test -run TestNoticeToastB1…|B2…`，跑完还原；rc1（双具名断言红）。方向甲修在 View 侧，Hub 环面缺口按裁定保留 ⇒ 两刀**修后仍红属预期**（见下「修法层位」节）；Hub 侧硬化归后续 S-HUB-TERMINAL-EVENT-DURABILITY。 |
 | `view-service/notice-toast-d-key-mechanism-probe.js` | 独立探针（不入 SUITES） | D：对称键收尾／不对称键卡死机制探针，排除新 dw- 投递的 D。 |
 
 刀源码按仓内惯例置 `testdata` 下 `.go.txt`（go 工具忽略 testdata），默认 build／门保持绿；修法定谳后与修复同提交提升为常规回归并配撤修刀。D 探针命名 `*-probe.js`，不在 `tools/run-browser-regressions.py` 的显式 SUITES 元组内，不改库存计数。
@@ -34,16 +34,18 @@
 - build／vet：`go build ./...` **rc0**（`evidence/go-build.log`）；`go vet ./internal/m8` rc1，红全在 `feishu_sticky_modes_test.go`／`feishu_sticky_test.go` 的 FeishuStickyKey unkeyed fields ＝ 既有观察 **O-VET-FEISHU-STICKY**（main 同现，组长已登记），非本件引入；本件新增文件零 vet 问题（`evidence/go-vet-m8.log`）。
 - df ／：跑前 `evidence/df-before.txt`、跑后 `evidence/df-after.txt`（均高于 100GB 下限）。
 
-## 修法层位与刀断言层说明（候 prodops 数据＋组长核准）
+## 修法层位与刀断言层说明（组长 2026-12-06T06:5xZ 裁定甲后更新）
 
-- B1 修在 Hub（投影解析失败的韧性／持久投影），属「若修在 Hub 先报方案」范围。
-- B2 修法两支：Hub 侧持久 gap-fill（delivery_update 落历史／重连补回），或 View 侧 replay_gap overflow 时重取投递终态收尾。**若裁 View 侧**，B2 刀的断言层须与修复同提交改钉到该恢复面（当前钉在 Hub SSE 重连回放面）；B1 刀断言层不变。
-- D 对new dw- 投递排除；探针保留作机制对照。
-- 无论哪支均不改「失败如何判定／投递是否成功」语义，只修「状态如何收尾／呈现」。
-- §12.8 所证 ack_protocol=None 永不 ACK 缺陷与例1 解耦（组长⑦数据排除），为独立缺陷，修法甲／乙／丙仍候组长另裁，不在本夹具范围。
+- **裁定**：方向甲＝View 驱动持久终态对账收尾（重连／replay_gap／低频周期，经 admitted-reconciliation 取终态走既有摘除路径）＋Hub reconciliation item 加性三字段。接受按共同根因修，**不追溯 B1／B2 触发支**；乙（Hub 持久终态补缺）／丙（发布韧性）登记后续硬化项 **S-HUB-TERMINAL-EVENT-DURABILITY**，本单不做。
+- **刀断言层**：View 恢复面已由 `view-service/notice-toast-reconcile-regression.js`（7 格双引擎，入 SUITES）与愈合缺口探针钉住（B2 注释所要求的「改钉到恢复面」以该回归落实：重连／gap／周期触发、60 秒节流、ids 限定、终态收尾、缺证据不伪造完成）。B1／B2 Go 刀继续钉 Hub 环面缺口，**修后仍红属预期**（该面本单不改）；读数 `evidence/b1b2-repro-postfix.log` rc1 双具名断言，与修前 `evidence/b1b2-repro.log` 同形。
+- D 对新 dw- 投递排除；探针保留作机制对照。
+- 不改「失败如何判定／投递是否成功」语义，只修「状态如何收尾／呈现」。
+- §12.8 所证 ack_protocol=None 永不 ACK 缺陷与例1 解耦（组长定谳），独立立项 **S-HELPER-NULL-ACK-BACKFILL**（批甲限定，12-10T18:00Z，排本单之后），不在本夹具范围。
 
-## 下一步
+## 修后读数（方向甲实现，commit 007b1ac22 工作树）
 
-1. 候组长转 prodops 的 Hub `session_delivery` 行＋投影行读数 ⇒ 钉死 B1／B2。
-2. 若修在 Hub：先报方案（文件＋影响面）候核准再改；若 View 侧：按裁定实现并同提交改钉 B2 刀断言层。
-3. 实现期限 2026-12-08T18:00Z 不变。
+- 愈合缺口探针：修前 rc2 红 `NOTICE_TOAST_HEALING_GAP`（`evidence/healing-gap-probe.log`）；修后 **4 格 PASS rc0**（`evidence/knife-heal-restore-probe.log`）。
+- 双引擎回归：chromium／webkit 各 **7 格 PASS**（`evidence/knife-heal-restore-chromium.log`、`evidence/knife-freq-restore-chromium.log`；webkit 读数在刀日志与门链 browser receipt）。
+- 四把撤修刀全清洁（`evidence/item5-knives-summary.txt`，终轮 failures=0）：撤愈合／撤节流／撤席别限定／撤 ids 限定各红在具名业务断言、恢复即绿。
+- B1／B2 Go 刀：修后 rc1 双具名断言（预期，Hub 环面未改）；晚到链对照仍 rc0。
+- 门链（m8／store 整包 PG strict、浏览器双引擎全量 110 套、run-build-tests、OpenSpec strict）读数见 REPORT.md §4 与 `evidence/item5-gates.meta`。
