@@ -1,0 +1,22 @@
+=== item5 knives start 2026-12-06T07:14:25Z commit=c5ab4616a7445d7787a499ea083a5a3ca5e468fb ===
+KNIFE heal-off-chromium rc=2 ok
+KNIFE heal-off-chromium RED-ON-NAMED-ASSERTION ok (FAIL NOTICE_TOAST_AUTO_HEAL_EXAMPLE1_CLASS)
+KNIFE heal-off-chromium RED-ON-NAMED-ASSERTION ok (FAIL NOTICE_TOAST_MANUAL_PANEL_HEAL)
+KNIFE heal-off-webkit rc=2 ok
+KNIFE heal-off-webkit RED-ON-NAMED-ASSERTION ok (FAIL NOTICE_TOAST_AUTO_HEAL_EXAMPLE1_CLASS)
+KNIFE heal-off-probe rc=2 ok
+KNIFE heal-off-probe RED-ON-NAMED-ASSERTION ok (FAIL NOTICE_TOAST_HEALING_GAP)
+KNIFE heal-restore-chromium rc=0 ok
+KNIFE heal-restore-probe rc=0 ok
+KNIFE freq-off-chromium rc=2 ok
+KNIFE freq-off-chromium RED-ON-NAMED-ASSERTION ok (FAIL NOTICE_TOAST_RECONCILE_FREQUENCY_GUARD)
+KNIFE freq-off-webkit rc=2 ok
+KNIFE freq-off-webkit RED-ON-NAMED-ASSERTION ok (FAIL NOTICE_TOAST_RECONCILE_FREQUENCY_GUARD)
+KNIFE freq-restore-chromium rc=0 ok
+KNIFE crossseat-off rc=1 ok
+KNIFE crossseat-off RED-ON-NAMED-ASSERTION ok (cross-seat ID must not be fetchable)
+KNIFE crossseat-restore rc=0 ok
+KNIFE idsfilter-off rc=1 ok
+KNIFE idsfilter-off RED-ON-NAMED-ASSERTION ok (ids filter wrong)
+KNIFE idsfilter-restore rc=0 ok
+=== item5 knives end 2026-12-06T07:17:02Z failures=0 ===

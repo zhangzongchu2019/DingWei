@@ -1,0 +1,38 @@
+  FAIL NOTICE_TOAST_AUTO_HEAL_EXAMPLE1_CLASS: example-1 class: Hub-terminal processed row must finalize the waiting entry (no perpetual spinner)
+
+1 !== 0
+
+  FAIL NOTICE_TOAST_MANUAL_PANEL_HEAL: manual panel payload must heal waiting entry
+
+1 !== 0
+
+  PASS NOTICE_TOAST_RECONCILE_FREQUENCY_GUARD
+  PASS NOTICE_TOAST_NON_TERMINAL_KEPT
+  FAIL NOTICE_TOAST_IDS_SCOPE: own waiting id must heal via reconciliation
+
+1 !== 0
+
+  FAIL NOTICE_TOAST_LEGACY_ROW_DOWNGRADE: legacy terminal row still removes waiting entry via existing downgrade reason
+
+1 !== 0
+
+  PASS NOTICE_TOAST_IDS_CAP_ROTATION
+Error: 4 regression check(s) failed
+NOTICE_TOAST_AUTO_HEAL_EXAMPLE1_CLASS: example-1 class: Hub-terminal processed row must finalize the waiting entry (no perpetual spinner)
+
+1 !== 0
+
+NOTICE_TOAST_MANUAL_PANEL_HEAL: manual panel payload must heal waiting entry
+
+1 !== 0
+
+NOTICE_TOAST_IDS_SCOPE: own waiting id must heal via reconciliation
+
+1 !== 0
+
+NOTICE_TOAST_LEGACY_ROW_DOWNGRADE: legacy terminal row still removes waiting entry via existing downgrade reason
+
+1 !== 0
+
+    at Object.finish (/home/is3/dw-notice-toast-impl/view-service/renderer-regression-selfhost.js:23:34)
+    at /home/is3/dw-notice-toast-impl/view-service/notice-toast-reconcile-regression.js:182:12
