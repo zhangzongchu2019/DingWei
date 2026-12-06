@@ -1,0 +1,165 @@
+{
+  "probe": "s2-multi-image",
+  "versions": {
+    "claude": "2.1.215 (Claude Code)",
+    "codex": "codex-cli 0.174.0"
+  },
+  "codex_bin": "/home/is3/.codex-qwen38maxkhovvob4/packages/app-server-daemon/releases/0.174.0-x86_64-unknown-linux-musl/bin/codex",
+  "claude_live": "NOT_RUN own login state unavailable (no credentials in own HOME; slice1 lead ruling: Codex first, Claude seat arranged by lead)",
+  "claude_helper_path_offline": {
+    "markers": [
+      "248CABE6",
+      "4DF69656"
+    ],
+    "helper_fit": {
+      "budget": 8388608,
+      "text_used": 1330,
+      "per_part_need": [
+        10104,
+        7988
+      ],
+      "total_need": 19422,
+      "fitted_positions": [
+        1,
+        2
+      ],
+      "failures": []
+    },
+    "blocks_err": "",
+    "block_count": 2,
+    "block_media_types": [
+      "image/png",
+      "image/png"
+    ],
+    "block_data_sha256": [
+      "21a9e4604c9591b0b111f14564370d1f5a7931eb76d63d3dd7931c80a2eea7cb",
+      "7ec77d6901bf27870b956a62c7a47a6abc827dfa94d190de8e04a005342df018"
+    ],
+    "expected_sha256": [
+      "21a9e4604c9591b0b111f14564370d1f5a7931eb76d63d3dd7931c80a2eea7cb",
+      "7ec77d6901bf27870b956a62c7a47a6abc827dfa94d190de8e04a005342df018"
+    ],
+    "bytes_match": true,
+    "tamper_refused": true,
+    "overflow_fitted": [],
+    "overflow_failures": [
+      [
+        1,
+        "frame_budget"
+      ],
+      [
+        2,
+        "frame_budget"
+      ]
+    ]
+  },
+  "codex_runs": [
+    {
+      "idx": 0,
+      "markers": [
+        "A3F143AE",
+        "07EE4C7A"
+      ],
+      "with_images": true,
+      "records_sha256": [
+        "968786b67b7c8b08402c96fc507359198f82a22283cf6b4968062a87e47fe1ce",
+        "494e4f517b928018e2b17a4d55b67a10edcf72f99b26ff1d43ac4b76dded1470"
+      ],
+      "helper_fit": {
+        "budget": 8388608,
+        "text_used": 1330,
+        "per_part_need": [
+          5936,
+          7736
+        ],
+        "total_need": 15002,
+        "fitted_positions": [
+          1,
+          2
+        ],
+        "failures": []
+      },
+      "claude_blocks_err": "",
+      "codex_inputs_err": "",
+      "claude_block_count": 2,
+      "codex_input_count": 2,
+      "turn_completed": true,
+      "agent_texts": [],
+      "model": "gpt-6.2-sol",
+      "hit": false,
+      "order_correct": false
+    },
+    {
+      "idx": 1,
+      "markers": [
+        "AD1FDEE4",
+        "94006E88"
+      ],
+      "with_images": true,
+      "records_sha256": [
+        "f8815715dc9694956fa96bfe85c4f81ea5a915e63ff1fb568ed3fda22fe9a2ed",
+        "b02ab590f5a20e92598314685d35e2745774c65abba216547586ee39d7104308"
+      ],
+      "helper_fit": {
+        "budget": 8388608,
+        "text_used": 1330,
+        "per_part_need": [
+          5456,
+          8988
+        ],
+        "total_need": 15774,
+        "fitted_positions": [
+          1,
+          2
+        ],
+        "failures": []
+      },
+      "claude_blocks_err": "",
+      "codex_inputs_err": "",
+      "claude_block_count": 2,
+      "codex_input_count": 2,
+      "turn_completed": true,
+      "agent_texts": [],
+      "model": "gpt-6.2-sol",
+      "hit": false,
+      "order_correct": false
+    }
+  ],
+  "codex_negative_control": {
+    "idx": 99,
+    "markers": [
+      "B3FD5EB4",
+      "52702CA3"
+    ],
+    "with_images": false,
+    "records_sha256": [
+      "d07416e28a47b01ff90ffb0b84cd5f0ce96ab745528306f50b902a64313f010f",
+      "5a9186e299962f418be66f07042bdf51970e595b69762f1424b387415399ce91"
+    ],
+    "helper_fit": {
+      "budget": 8388608,
+      "text_used": 1330,
+      "per_part_need": [
+        7492,
+        9944
+      ],
+      "total_need": 18766,
+      "fitted_positions": [
+        1,
+        2
+      ],
+      "failures": []
+    },
+    "claude_blocks_err": "",
+    "codex_inputs_err": "",
+    "claude_block_count": 2,
+    "codex_input_count": 2,
+    "turn_completed": true,
+    "agent_texts": [],
+    "model": "gpt-6.2-sol",
+    "noimage_answer": false,
+    "leak": false
+  },
+  "codex_hits": 0,
+  "n": 2
+}
