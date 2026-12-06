@@ -133,6 +133,17 @@ class NullACKBackfillTest(unittest.TestCase):
         self.assertEqual(self.provenance(self.row()), (None, None, None))
         self.assertEqual(self.outbox(), [])
 
+    def test_non_dict_envelope_or_meta_stays_null(self):
+        payloads = ['null', '"text"', '[1]',
+                    json.dumps({'meta': ['delivery_ack_protocol', 'processing_mode', 'ack_generation']})]
+        for index, payload in enumerate(payloads):
+            with self.subTest(variant=index):
+                self.path = str(Path(self.tmp.name) / f'shape-{index}.db')
+                self.seed_null_row(envelope_json=payload)
+                self.inbox()
+                self.assertEqual(self.provenance(self.row()), (None, None, None))
+                self.assertEqual(self.outbox(), [])
+
     def test_claim_next_backfills_before_dispatch(self):
         inbox = self.inbox()
         self.seed_null_row(state='received', evidence=False)

@@ -91,7 +91,11 @@ def backfill_ack_provenance(db: sqlite3.Connection, session_name: str, delivery_
             env = json.loads(row['envelope_json'])
         except Exception:
             continue
+        if not isinstance(env, dict):
+            continue
         meta = env.get('meta') or {}
+        if not isinstance(meta, dict):
+            continue
         if any(key not in meta for key in ('delivery_ack_protocol', 'processing_mode', 'ack_generation')):
             continue
         if str(meta.get('delivery_id') or '') != row['delivery_id']:
