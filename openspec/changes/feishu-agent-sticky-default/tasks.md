@@ -144,3 +144,7 @@ k31t2075.zzc；发布候选 29657998e3a69abebd4da691dea9455948b5aa39，上一结
 2026-12-04 coder56solzzc，SOURCE a63c3b9e040391d60fccc52b57d185c7662c1c51：S-FIX-R14-FAKECLOCK-RACE完成4测试文件同步时钟，修前race3 rc1、修后完整R14 race3 rc0/198PASS、两刀rc1、canonical双profile各1497/109 rc0；证据目录fix-r14-fakeclock-race-20261204。阻塞：独立复核待派，未并main/lite；下一步：核证据/远端、清自建scratch、交组长。L03旧aggregate1保持。
 
 2026-12-04 coder56solzzc，SOURCEa63c3b9e不变：证据检查点2ed972d40f5634b2c4c0c1f3a86d32eaf33ca20c已push/ls-remote一致；仅清本件S/T1.924GB，证据W保留。完成R14三轮198PASS、canonical/strict0与两刀原红封存；阻塞独立复核待组长派，下一步交最终tip，不并main/lite。
+
+## r72 结项清账交接（2026-12-06）
+
+qwen38mvb4.zzc；r72 发布提交 5fec7fa5335bbe4102f62d6ae7b31f7502422e29，上一结项 c3423c47eb96ea5a8cce83d4105c3cddf7793b6c。完成：与上一结项逐任务比较，r72 期间漂移已逐条核对（见下），既有完成与失败读数不改写。阻塞/保留：仍未完成 T-08、T-09。r72 期间追加 S-FIX-R14-FAKECLOCK-RACE 交接记录（a4e7c548，k31 复核 PASS 2414a5c5，证据 docs/reviews/fix-r14-fakeclock-race-20261204/REPORT.md），未新勾任务；T-08/T-09 真实飞书矩阵与独立验收/GO 仍未完成。下一步：由原任务 owner 与组长按原交接补证后再勾；本次不归档，不以 r72 整体上线替代专项业务验收。

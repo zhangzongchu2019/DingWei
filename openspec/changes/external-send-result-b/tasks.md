@@ -62,3 +62,7 @@ k31t2075.zzc；发布候选 29657998e3a69abebd4da691dea9455948b5aa39，上一结
 2026-12-04 coder56solzzc，SOURCE 8c6133067d7070e64cae02eaf555a2fcba1d664b；完成：仅夹具配置/原子故障开关及全门原文；阻塞：L03余项race裁定待组长确认，不影响本夹具独立交审。下一步：push核远端后仅清本件scratch，等待独立复核，不并main/不部署/不开L04。
 
 2026-12-04 coder56solzzc：夹具race证据检查点c0b35d986b052e10110e77211130eb466c033d2f推送核远端后，本件S/T已清理；原文与前后df见fix-ext-cap-outage-race报告，不重跑未变门、不覆盖旧原红，待独立复核。
+
+## r72 结项清账交接（2026-12-06）
+
+qwen38mvb4.zzc；r72 发布提交 5fec7fa5335bbe4102f62d6ae7b31f7502422e29，上一结项 c3423c47eb96ea5a8cce83d4105c3cddf7793b6c。完成：与上一结项逐任务比较，r72 期间漂移已逐条核对（见下），既有完成与失败读数不改写。阻塞/保留：仍未完成 T-06。r72 新增勾选 T-07（S-FIX-EXT-CAP-OUTAGE-RACE 仅测试夹具，1a57e593，k31 复核 PASS 62f4d113，证据 docs/reviews/fix-ext-cap-outage-race-20261204/REPORT.md）；T-06 真实飞书与三席升级授权窗口仍未完成，不因 T-07 勾选自动闭合。下一步：由原任务 owner 与组长按原交接补证后再勾；本次不归档，不以 r72 整体上线替代专项业务验收。

@@ -1,0 +1,431 @@
+{
+ "delivery-backlog-p2bc": {
+  "archivable": true,
+  "before": {
+   "checked": 9,
+   "unchecked": 0
+  },
+  "after": {
+   "checked": 9,
+   "unchecked": 0
+  }
+ },
+ "ext-helper-lite-l01": {
+  "archivable": true,
+  "before": {
+   "checked": 4,
+   "unchecked": 0
+  },
+  "after": {
+   "checked": 4,
+   "unchecked": 0
+  }
+ },
+ "ext-helper-lite-l02": {
+  "archivable": true,
+  "before": {
+   "checked": 5,
+   "unchecked": 0
+  },
+  "after": {
+   "checked": 5,
+   "unchecked": 0
+  }
+ },
+ "ext-helper-lite-l03": {
+  "archivable": true,
+  "before": {
+   "checked": 6,
+   "unchecked": 0
+  },
+  "after": {
+   "checked": 6,
+   "unchecked": 0
+  }
+ },
+ "helper-progress-close": {
+  "archivable": true,
+  "before": {
+   "checked": 6,
+   "unchecked": 0
+  },
+  "after": {
+   "checked": 6,
+   "unchecked": 0
+  }
+ },
+ "kb-poc-k1": {
+  "archivable": true,
+  "before": {
+   "checked": 8,
+   "unchecked": 1
+  },
+  "after": {
+   "checked": 9,
+   "unchecked": 0
+  }
+ },
+ "kb-poc-k2": {
+  "archivable": true,
+  "before": {
+   "checked": 5,
+   "unchecked": 1
+  },
+  "after": {
+   "checked": 6,
+   "unchecked": 0
+  }
+ },
+ "kb-poc-k3": {
+  "archivable": true,
+  "before": {
+   "checked": 6,
+   "unchecked": 1
+  },
+  "after": {
+   "checked": 7,
+   "unchecked": 0
+  }
+ },
+ "kb-poc-k4": {
+  "archivable": true,
+  "before": {
+   "checked": 6,
+   "unchecked": 0
+  },
+  "after": {
+   "checked": 6,
+   "unchecked": 0
+  }
+ },
+ "p2bc-pwa-toolbar-fix": {
+  "archivable": true,
+  "before": {
+   "checked": 5,
+   "unchecked": 0
+  },
+  "after": {
+   "checked": 5,
+   "unchecked": 0
+  }
+ },
+ "view-file-tree-b": {
+  "archivable": true,
+  "before": {
+   "checked": 6,
+   "unchecked": 0
+  },
+  "after": {
+   "checked": 6,
+   "unchecked": 0
+  }
+ },
+ "agent-http-mcp-gateway": {
+  "archivable": false,
+  "before": {
+   "checked": 11,
+   "unchecked": 3
+  },
+  "after": {
+   "checked": 11,
+   "unchecked": 3
+  }
+ },
+ "composer-bottom-fix": {
+  "archivable": false,
+  "before": {
+   "checked": 6,
+   "unchecked": 1
+  },
+  "after": {
+   "checked": 6,
+   "unchecked": 1
+  }
+ },
+ "console-hide-dissolved-rework": {
+  "archivable": false,
+  "before": {
+   "checked": 4,
+   "unchecked": 1
+  },
+  "after": {
+   "checked": 4,
+   "unchecked": 1
+  }
+ },
+ "console-safari-ux": {
+  "archivable": false,
+  "before": {
+   "checked": 3,
+   "unchecked": 1
+  },
+  "after": {
+   "checked": 3,
+   "unchecked": 1
+  }
+ },
+ "default-rules-dist": {
+  "archivable": false,
+  "before": {
+   "checked": 11,
+   "unchecked": 1
+  },
+  "after": {
+   "checked": 11,
+   "unchecked": 1
+  }
+ },
+ "delivery-backlog-p2d": {
+  "archivable": false,
+  "before": {
+   "checked": 8,
+   "unchecked": 3
+  },
+  "after": {
+   "checked": 8,
+   "unchecked": 3
+  }
+ },
+ "ext-helper-lite-impl": {
+  "archivable": false,
+  "before": {
+   "checked": 3,
+   "unchecked": 8
+  },
+  "after": {
+   "checked": 6,
+   "unchecked": 5
+  }
+ },
+ "external-mcp-target-reply": {
+  "archivable": false,
+  "before": {
+   "checked": 4,
+   "unchecked": 1
+  },
+  "after": {
+   "checked": 4,
+   "unchecked": 1
+  }
+ },
+ "external-send-result-b": {
+  "archivable": false,
+  "before": {
+   "checked": 6,
+   "unchecked": 1
+  },
+  "after": {
+   "checked": 6,
+   "unchecked": 1
+  }
+ },
+ "feishu-account-observation-b": {
+  "archivable": false,
+  "before": {
+   "checked": 6,
+   "unchecked": 1
+  },
+  "after": {
+   "checked": 6,
+   "unchecked": 1
+  }
+ },
+ "feishu-agent-sticky-default": {
+  "archivable": false,
+  "before": {
+   "checked": 12,
+   "unchecked": 2
+  },
+  "after": {
+   "checked": 12,
+   "unchecked": 2
+  }
+ },
+ "feishu-image-slice1": {
+  "archivable": false,
+  "before": {
+   "checked": 10,
+   "unchecked": 1
+  },
+  "after": {
+   "checked": 10,
+   "unchecked": 1
+  }
+ },
+ "feishu-pm-access": {
+  "archivable": false,
+  "before": {
+   "checked": 6,
+   "unchecked": 1
+  },
+  "after": {
+   "checked": 6,
+   "unchecked": 1
+  }
+ },
+ "feishu-reply-route-a": {
+  "archivable": false,
+  "before": {
+   "checked": 7,
+   "unchecked": 1
+  },
+  "after": {
+   "checked": 7,
+   "unchecked": 1
+  }
+ },
+ "feishu-visible-return-address-a": {
+  "archivable": false,
+  "before": {
+   "checked": 6,
+   "unchecked": 1
+  },
+  "after": {
+   "checked": 6,
+   "unchecked": 1
+  }
+ },
+ "hub-graceful-shutdown": {
+  "archivable": false,
+  "before": {
+   "checked": 15,
+   "unchecked": 1
+  },
+  "after": {
+   "checked": 15,
+   "unchecked": 1
+  }
+ },
+ "kb-phase1-impl": {
+  "archivable": false,
+  "before": {
+   "checked": 6,
+   "unchecked": 5
+  },
+  "after": {
+   "checked": 7,
+   "unchecked": 4
+  }
+ },
+ "mobile2": {
+  "archivable": false,
+  "before": {
+   "checked": 9,
+   "unchecked": 1
+  },
+  "after": {
+   "checked": 9,
+   "unchecked": 1
+  }
+ },
+ "pwa-console-entry": {
+  "archivable": false,
+  "before": {
+   "checked": 26,
+   "unchecked": 1
+  },
+  "after": {
+   "checked": 26,
+   "unchecked": 1
+  }
+ },
+ "r1-identify-high-risk-changes": {
+  "archivable": false,
+  "before": {
+   "checked": 5,
+   "unchecked": 3
+  },
+  "after": {
+   "checked": 5,
+   "unchecked": 3
+  }
+ },
+ "r11-freeze-legacy-console-spec": {
+  "archivable": false,
+  "before": {
+   "checked": 5,
+   "unchecked": 3
+  },
+  "after": {
+   "checked": 5,
+   "unchecked": 3
+  }
+ },
+ "r5-render-openspec-readonly": {
+  "archivable": false,
+  "before": {
+   "checked": 6,
+   "unchecked": 2
+  },
+  "after": {
+   "checked": 6,
+   "unchecked": 2
+  }
+ },
+ "r6-coordinate-review": {
+  "archivable": false,
+  "before": {
+   "checked": 6,
+   "unchecked": 2
+  },
+  "after": {
+   "checked": 6,
+   "unchecked": 2
+  }
+ },
+ "r62-live-consent-targets": {
+  "archivable": false,
+  "before": {
+   "checked": 17,
+   "unchecked": 1
+  },
+  "after": {
+   "checked": 17,
+   "unchecked": 1
+  }
+ },
+ "r7-confirm-immutable-version": {
+  "archivable": false,
+  "before": {
+   "checked": 5,
+   "unchecked": 6
+  },
+  "after": {
+   "checked": 5,
+   "unchecked": 6
+  }
+ },
+ "r8-evidence-driven-change-lifecycle": {
+  "archivable": false,
+  "before": {
+   "checked": 6,
+   "unchecked": 2
+  },
+  "after": {
+   "checked": 6,
+   "unchecked": 2
+  }
+ },
+ "r9-pm-decision-request": {
+  "archivable": false,
+  "before": {
+   "checked": 11,
+   "unchecked": 1
+  },
+  "after": {
+   "checked": 11,
+   "unchecked": 1
+  }
+ },
+ "view-idle-stream": {
+  "archivable": false,
+  "before": {
+   "checked": 5,
+   "unchecked": 1
+  },
+  "after": {
+   "checked": 5,
+   "unchecked": 1
+  }
+ }
+}

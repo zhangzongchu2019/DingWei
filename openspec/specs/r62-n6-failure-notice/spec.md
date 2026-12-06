@@ -6,21 +6,19 @@
 ## Requirements
 
 ### Requirement: N6-001 确定作废终态产生固定失败通知
-Hub MUST 仅在原投递已持久化为可判定的终态作废后，为可验证的发信方建立失败通知。通知 MUST 固定呈现原 delivery ID 与安全收件名，MUST NOT 包含原消息正文、凭据或任意 helper 错误文本。N-1b 已通知的终态 MUST 沿用同一逻辑通知，不得重复建一条。
+Hub MUST 仅在可信目标/授权/代际或明确原生预提交拒绝证明不可达、且原投递事务落确定终态后建立固定通知。MUST 不带原正文、凭据或任意helper错误文本。时间/次数/队列压力不再是新终止或新失败通知的依据；历史原件不复活，已提交notice保持逻辑唯一。
 
 #### Scenario: Helper 明确拒绝且 Hub 原投递尚未被注入
-- **WHEN** 当前 ACK v2 connection 对已有 DeliveredAt、无 InjectedAt 的原投递提交精确 `failed/session_unavailable/retryable=false`，且 Hub 事务将原行改为 dead
-- **THEN** 同一事务写入一条带原 delivery ID 与安全收件名的固定 notice outbox 记录
-- **AND** 同一原 delivery 的重复 ACK 不能新建第二条逻辑通知
+- **WHEN** 当前ACKv2对DeliveredAt存在、InjectedAt为空的原件报告经过预提交检查的session_unavailable且代际相符
+- **THEN** 原确认拒绝与notice原子提交，再确认ACK，不把明确绑定不可用改为自动模型重放
 
 #### Scenario: queue_full 已由 N-1b 建立失败通知
-- **WHEN** 新旧能力协商通过的 N-1b queue_full 事务已作废原投递并创建 notice
-- **THEN** N-6 只复用该 notice ID 与固定 not-submitted 文案，不再追加第二条通知
+- **WHEN** 历史版本已提交原queue_full终态及notice
+- **THEN** 原事实不改写，不复制notice；新queue_full走持久背压且不新建终态通知
 
 #### Scenario: C5 升级前归档信不产生 N-6 通知
-- **WHEN** 终态为 `dead` 且 `last_error='archived_pre_upgrade'`
-- **THEN** 该历史归档行不进入 N-6 notice allowlist 或 outbox
-- **AND** 若 allowlist 被变更为接受该 reason，回归必须失败
+- **WHEN** dead原因是archived_pre_upgrade
+- **THEN** 不进入失败通知allowlist或outbox
 
 ### Requirement: N6-002 不确定和非作废阶段不冒报失败
 Hub MUST NOT 把 `admission_unknown`、已 delivered/injected 但尚无确定终态、busy/queued 或传输 ACK 不确定状态当成已作废；此类状态 MUST 保持既有 lifecycle/manual 语义，不能自动创建 N-6 notice。
@@ -92,7 +90,6 @@ Hub MUST 将 N-6 system notice 存在普通 `session_delivery` 之外的独立 d
 - **AND** 读取 notice 不重建 AG，也不改变普通业务操作各自的授权判定：仅靠失效 AG 的操作仍拒绝，有效普通组可按既有规则授权新业务流；原显式 AG 绑定的已受理件不得借普通组授权改写目标或路由
 - **AND** token、seat 或 principal 已撤销时不得把通知转给同名新 seat
 
-
 #### Scenario: 有效普通组授权不因失效 AG 阻断新 Send
 
 - **WHEN** 原临时 AG 已失效，但发送方与目标仍有有效普通组授权，且用户发起一条新的普通组 Send
@@ -102,7 +99,6 @@ Hub MUST 将 N-6 system notice 存在普通 `session_delivery` 之外的独立 d
 
 - **WHEN** 一条旧 delivery 在受理时显式绑定的 AG 已失效，而发送双方另有普通组授权
 - **THEN** 该旧 delivery 保留原绑定并按其原终态处理，不重授权、不改目标、不经普通组重路由
-
 
 #### Scenario: 旧 Hub 与旧 helper 回退不触发 adapter
 
