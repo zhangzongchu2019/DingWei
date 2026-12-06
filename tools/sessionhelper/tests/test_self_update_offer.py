@@ -188,6 +188,25 @@ class OfferTests(unittest.TestCase):
         self.assertNotIn(self.cfg.secret,json.dumps(self.requests))
         self.assertFalse((self.mount/'journal.json').exists())
 
+    def test_cross_minor_self_update_accepts_030_and_rejects_downgrade(self):
+        (self.fixture.base/'sessionhelper/__init__.py').write_text('__version__ = "0.3.0.0"\n')
+        commit = self.fixture.commit()
+        self.artifact = Path(self.fixture.tmp.name)/'upgrade-030.tgz'
+        pin = package_release.build(self.fixture.repo, commit, self.artifact)
+        with patch.object(runtime, '__version__', '0.3.0.0'):
+            downgrade = copy.deepcopy(self.env)
+            downgrade['meta'].update(version='0.2.3.57', sha256=pin['sha256'], lock_sha256=pin['lock_sha256'])
+            with self.assertRaisesRegex(UpdateRejected, '^version_not_new$', msg='VERSION030_HELPER_DOWNGRADE_ACCEPTED'):
+                self.updater.prepare(downgrade)
+        self.assertEqual(self.requests, [], 'VERSION030_DOWNGRADE_FETCHED')
+        self.env['meta'].update(version='0.3.0.0', sha256=pin['sha256'], lock_sha256=pin['lock_sha256'])
+        with patch.object(runtime, '__version__', '0.2.3.57'):
+            meta, stage, restart = self.updater.prepare(self.env)
+        self.assertEqual((stage, restart), ('installed', True), 'VERSION030_HELPER_CROSS_MINOR_REJECTED')
+        self.assertEqual(meta['from_version'], '0.2.3.57')
+        self.assertEqual(meta['version'], '0.3.0.0')
+        self.assertEqual(len(self.requests), 1)
+
     def test_lost_installed_ack_can_retry_restart_without_redownload(self):
         meta,_,restart=self.updater.prepare(self.env)
         self.assertTrue(restart)

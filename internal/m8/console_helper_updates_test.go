@@ -142,14 +142,14 @@ func TestConsoleHelperUpdateAuthorizationAndCatalogOnly(t *testing.T) {
 }
 
 func TestConsoleHelperUpdaterVersionAndEligibility(t *testing.T) {
-	for _, v := range []string{"0.2.2.1", "0.2.3.0", "0.2.3", "0.2.bad.2", "0.3.0.0", ""} {
+	for _, v := range []string{"0.2.2.1", "0.2.3.0", "0.2.3", "0.2.bad.2", ""} {
 		if helperUpdaterVersion(v) {
 			t.Fatalf("legacy/unknown %q eligible", v)
 		}
 	}
-	for _, v := range []string{"0.2.3.1", "0.2.3.2", "0.2.4.0"} {
+	for _, v := range []string{"0.2.3.1", "0.2.3.2", "0.2.4.0", "0.3.0.0", "1.0.0.0"} {
 		if !helperUpdaterVersion(v) {
-			t.Fatalf("supported %q rejected", v)
+			t.Fatalf("VERSION030_UPDATER_SUPPORTED_REJECTED %q", v)
 		}
 	}
 	e := newAgentEnv(t)

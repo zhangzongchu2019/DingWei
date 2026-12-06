@@ -6440,22 +6440,39 @@ func versionEnforceMode() string {
 }
 
 func versionCompatibilityWarning(clientVersion string) string {
+	return wireVersionCompatibilityWarning(dwversion.Version, clientVersion)
+}
+
+func wireVersionCompatibilityWarning(hubVersion, clientVersion string) string {
 	clientVersion = strings.TrimSpace(clientVersion)
 	if clientVersion == "" {
-		return fmt.Sprintf("未上报版本,要求 %s", dwversion.Version)
+		return fmt.Sprintf("未上报版本,要求 %s", hubVersion)
 	}
 	client, ok := parseWireVersion(clientVersion)
 	if !ok {
-		return fmt.Sprintf("版本格式非法 %q,要求 %s", clientVersion, dwversion.Version)
+		return fmt.Sprintf("版本格式非法 %q,要求 %s", clientVersion, hubVersion)
 	}
-	required, ok := parseWireVersion(dwversion.Version)
+	required, ok := parseWireVersion(hubVersion)
 	if !ok {
-		return fmt.Sprintf("hub 版本格式非法 %q", dwversion.Version)
+		return fmt.Sprintf("hub 版本格式非法 %q", hubVersion)
 	}
-	if client[0] != required[0] || client[1] != required[1] {
-		return fmt.Sprintf("版本不兼容,当前 %s,要求 %s", clientVersion, dwversion.Version)
+	if !wireVersionsCompatible(required, client) {
+		return fmt.Sprintf("版本不兼容,当前 %s,要求 %s", clientVersion, hubVersion)
 	}
 	return ""
+}
+
+func wireVersionsCompatible(hub, helper [4]int) bool {
+	// 0.2 -> 0.3 is a rolling upgrade, not a numeric greater-than gate.
+	// Keep every other pair on the original A/B rule. The old WS gate has no
+	// C/D floor, so the 0.2.3.x exception deliberately accepts every D value.
+	if hub[0] == 0 && hub[1] == 3 {
+		return helper[0] == 0 && (helper[1] == 3 || (helper[1] == 2 && helper[2] == 3))
+	}
+	if hub[0] == 0 && hub[1] == 2 && hub[2] == 3 {
+		return helper[0] == 0 && (helper[1] == 2 || helper[1] == 3)
+	}
+	return helper[0] == hub[0] && helper[1] == hub[1]
 }
 
 func parseWireVersion(v string) ([4]int, bool) {
