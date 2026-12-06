@@ -1,0 +1,8 @@
+# r72 T3 artifacts (SOURCE_COMMIT=a73d2715c010f4ae8b0df18314b7e9773056bfa1, official go1.22.2)
+694a26ee415c24096c6876b0b7782cf488813360423838eea2e7713b3b4a7adc  /tmp/qw-r72-out-final/workpulse
+94bd130c19a5518b9b00f1ace369c086bf5721d5f2b20d84f68b82915bf5110c  /tmp/qw-r72-out-final/fcs
+ab27b8505fd6a46ec20a20a64fc41880caae125a36e8f24c386e67d3e2d27a2f  /tmp/qw-r72-out-final/file-service
+497badb35797571dc0d99e4ee99962b03c3672109dac3ebb66fa3aa5d2547fe7  /tmp/qw-r72-out-final/nodeagent
+31bd8e50e782db9e74f0360c72f58240e406cfb7bed881475bdeb0606b87bbf7  /tmp/qw-r72-out-final/helper-0.2.3.57.tar.gz
+# helper tar: bytes=369404 tree=e5c24e1abc1566d89d8cac268ffe51de9a789893 lock_sha256=5ef8d5815239c3e165ae6ede14559fb545cce4f59cc144f49e20d8162453d2a0 version=0.2.3.57 entries=90 official_verify=clean
+# build rc0 attempt1: helper claude/codex 1618/1618, BUILD_TESTS_OK helper_profiles=2 python=27 shell=2, loadavg 9.19->16.07

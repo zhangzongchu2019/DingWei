@@ -1,0 +1,22 @@
+main 222 cand 234 added 12 removed 0
+ADD GET /api/console/ext/{seatID}/session
+ADD GET /api/console/repo-branches
+ADD GET /api/console/repo-download
+ADD GET /api/console/repo-grants
+ADD GET /api/console/repo-image
+ADD GET /api/console/repo-preview
+ADD GET /api/console/repo-tree
+ADD GET /api/console/repos
+ADD GET /console/ext/{seatID}
+ADD GET /console/repo-grants
+ADD POST /api/console/ext/{seatID}/logout
+ADD POST /api/console/repo-grants
+LITE-EXCEPTION-OK GET /console/ext/x 404 body-identical +4 net security headers (nosniff shared with main)
+LITE-EXCEPTION-OK GET /api/console/ext/x/session 404 body-identical +4 net security headers (nosniff shared with main)
+LITE-EXCEPTION-OK POST /api/console/ext/x/logout 404 body-identical +4 net security headers (nosniff shared with main)
+IDENTICAL GET /console/kb
+IDENTICAL GET /api/console/kb-read
+IDENTICAL GET /api/console/kb-fetch
+IDENTICAL GET /console/feishu-image
+IDENTICAL GET /api/console/feishu-image
+REQUESTS_OK

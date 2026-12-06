@@ -1,0 +1,24 @@
+=== RUN   TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit
+--- PASS: TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit (7.31s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeListFirst
+    admin_agents_tx_test.go:95: timeout: context deadline exceeded
+--- FAIL: TestR31AdminAgentPGConcurrentRevokeListFirst (15.98s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeFirst
+--- PASS: TestR31AdminAgentPGConcurrentRevokeFirst (16.23s)
+=== RUN   TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit
+--- PASS: TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit (17.44s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeListFirst
+--- PASS: TestR31AdminAgentPGConcurrentRevokeListFirst (13.78s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeFirst
+    admin_agents_tx_test.go:157: context deadline exceeded
+--- FAIL: TestR31AdminAgentPGConcurrentRevokeFirst (16.34s)
+=== RUN   TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit
+--- PASS: TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit (12.63s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeListFirst
+--- PASS: TestR31AdminAgentPGConcurrentRevokeListFirst (16.86s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeFirst
+    admin_agents_tx_test.go:157: context deadline exceeded
+--- FAIL: TestR31AdminAgentPGConcurrentRevokeFirst (20.37s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/identity	136.962s
+FAIL

@@ -198,6 +198,13 @@ trial7 整包 migrate 验证（gates/t7-migrate.log，rc1）暴露两处语义�
 
 ### 4.8 产物
 
+**最终 T3 产物（SOURCE_COMMIT=a73d2715c010f4ae8b0df18314b7e9773056bfa1，build.sh rc0 attempt1，官方 go1.22.2；evidence/ARTIFACTS-T3.txt）**：
+- helper-0.2.3.57.tar.gz：**369404 字节**，sha256 **31bd8e50e782db9e74f0360c72f58240e406cfb7bed881475bdeb0606b87bbf7**，commit a73d2715c，tree e5c24e1abc1566d89d8cac268ffe51de9a789893，lock_sha256 5ef8d581…（与钉值一致），version 0.2.3.57，tar 90 条目，package_release.py 官方 verify 通过、无凭据/私有路径（三处 broad 正则命中均为注释内 env 名，official SECRET 命中 0）。--repo /tmp/qw-r72-t3 --commit a73d2715c。未上传。
+- workpulse sha256 **694a26ee415c24096c6876b0b7782cf488813360423838eea2e7713b3b4a7adc**（45306008 字节）；fcs **94bd130c19a5518b9b00f1ace369c086bf5721d5f2b20d84f68b82915bf5110c**；file-service **ab27b8505fd6a46ec20a20a64fc41880caae125a36e8f24c386e67d3e2d27a2f**；nodeagent **497badb35797571dc0d99e4ee99962b03c3672109dac3ebb66fa3aa5d2547fe7**。
+- TOOLCHAIN-T3.txt：evidence/toolchain/TOOLCHAIN-T3.txt（官方 go1.22.2 readlink/version/sha256 0c400948…、python 3.12.3、node v22.23.1、SOURCE_COMMIT=a73d2715c）。
+- go build ./... rc0（gates/fin3-gobuild.log）；go vet ./... rc1＝**O-VET-FEISHU-STICKY**（feishu_sticky_test.go／feishu_sticky_modes_test.go FeishuStickyKey unkeyed fields，main c3423c47 同类同文件同报，gates/fin3-govet.log／fin3-govet-main-m8.log；图片件改 feishu_sticky_test.go 致行号位移，警告类同；组长已登记 main 同报、非阻断）。
+
+T2 留档（检查点 d0ed8ddbe，已被 T3 取代）：
 - helper-0.2.3.57.tar.gz：369235 字节，sha256 a3707cd2d2b066b599578eb48024aa897e6d08a60ae10d2d5f3d3a290f09073c，commit d0ed8ddbe，tree 05b5d77cacf8eb891f4dffe80a8e89fe237ebbd9，lock_sha256 5ef8d5815239c3e165ae6ede14559fb545cce4f59cc144f49e20d8162453d2a0（与钉值一致），tar 90 条目。package_release.py 自 Git 对象构建（--repo /tmp/qw-r72-source --commit d0ed8ddbe）。未上传。
 - workpulse／file-service／nodeagent 等二进制 SHA：待 build.sh 完成后自 final-build.log 尾部登记。
 - TOOLCHAIN.txt：evidence/toolchain/（官方 go1.22.2 readlink/version/sha256、python 3.12.3、node v22.23.1、SOURCE_COMMIT=d0ed8ddbe）。
@@ -266,7 +273,26 @@ trial7 整包 migrate 验证（gates/t7-migrate.log，rc1）暴露两处语义�
   - internal/kbpocdemo 整包 rc0（ok 13.035s）；internal/kbpoc rc0（ok 45.724s）；internal/datad rc0（ok 14.555s）⇒组长「合后 kbpocdemo／kbpoc／datad 整包绿」达成。
   - helper test_delivery_status 聚焦 rc0（含修复新增 DBL_STATUS_NEVER_RESENDS／local acceptance 等格；DBL_COMPAT_ROW 为诊断输出非红）。
 - 主集成分支已推：9cfb1e227→**a73d2715c**（快进，ls-remote 原行 a73d2715c010f4ae8b0df18314b7e9773056bfa1，12-05T22:39Z 核）。
-- T3 全套门（fin3：20 项 PG 逐包串行＋openspec＋零暴露/升级探针＋entrypoints＋ReadyCache 安静复跑＋安静 codex 隔离诊断 3 轮＋build.sh 官方钉定工具链 SOURCE_COMMIT=a73d2715c＋浏览器双引擎全量）12-05T22:42Z 起跑（loadavg<16 看守），每步前后记 loadavg。**读数待收**。
+- T3 全套门（fin3：20 项 PG 逐包串行＋openspec＋零暴露/升级探针＋entrypoints＋ReadyCache 安静复跑＋codex 隔离诊断 3 轮＋build.sh 官方钉定工具链 SOURCE_COMMIT=a73d2715c＋浏览器双引擎全量）12-05T22:42Z 起跑，每步前后记 loadavg。读数（gates/fin3-*）：
+  - **PG 逐包串行 19/20 rc0**：internal/m8 ok 1940.469s（**零 FAIL**——两去重路由红经修复转绿、extseat 整包内绿无 40P01⇒21:17Z 裁定条件1达成、ReadyCache 绿）；cmd/workpulse ok（~23min）；internal/store（含 migrate/pgtest）rc0；datad/extwire/fileservice/feishu/inboundimage/extconsole/version/repotree-sync/dingwei-datad/kbpoc/kbpocdemo/model/repotree/specread/tools-kb-poc/lite-external-console-fixture 均 rc0。**internal/identity rc1**＝R31 簇复发两红（TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit／TestR31AdminAgentPGConcurrentRevokeFirst，admin_agents_tx_test.go context deadline exceeded；loadavg 22.90→20.05 高负载）；门尾安静隔离 count=3 复跑红（3/9），按 01:17Z 裁定第4条「红即停报」停报，组长 02:56Z (a) 裁定登记观察 O-IDENTITY-R31-LOAD-FLAKE 同形复发、不阻断 r72（详见 §4.15／本节末 bullet）。
+  - openspec validate --all --strict rc0（**105 passed / 0 failed**）。
+  - 零暴露探针 rc0：main 222／候选 T3 234，added 恰 12（文件树 B 9＋lite 3）、removed 0；lite 三路径 404 响应体逐字节同 main、净增四安全头（X-Content-Type-Options 与 main 同值）；KB 三路径＋图片两路径与 main 兜底逐字段同（gates/fin3-zero-exposure-compare.txt＝REQUESTS_OK；probes/probe-candidate-t3.json）。
+  - 迁移升级探针 rc0：SQLite 空库 ledger=85 含 0086、main 形状库 84→85 added=[0086_delivery_withdraw.sql]；PG 空库 applied=29、main 形状 26→29 added=[0123_repo_grants,0125_feishu_inbound_media,0126_extconsole_session]，旧账零变。
+  - deploy/test_build_entrypoints.py rc0（17 tests OK，库存 118）。
+  - ReadyCache 安静复跑（含修复 T3 树）rc0：count=3、3 RUN、ok 1.121s，loadavg 14.51→14.39（**<16**）⇒21:17Z 裁定补条安静口径严格达成。
+  - **codex 隔离诊断 3 轮全 rc0**（test_lite_oauth＋test_dispatch_lifecycle.AdmissionDeadlineTest，各 Ran 14 tests OK，loadavg 14.58→13.84；诊断阈值按组长 <16 纪律，原自定 <8 因宿主负载振荡 11～15 长时间不达而放宽至组长口径并记读数）。两先前红格均实跑非跳过：test_cancel_timeout_and_post_never_exchange ok×3、test_blocked_deliver_is_aborted_before_next_dispatch ok×3 ⇒**两红定性为 build.sh 双 profile 并行自负载下的时序/负载瞬态**（admission＝具名观察 O-ADMISSION-WINDOW；lite_oauth＝瞬态，诊断绿证附）。
+  - build.sh（SOURCE_COMMIT=a73d2715c，官方钉定 Go 1.22.2）：首跑 rc1（gates/fin3-build.log，claude profile 两红＝O-ADMISSION-WINDOW admission＋test_lite_oauth.test_wrong_issuer_business loopback ERROR；codex rc0）＝双 profile 并行自负载瞬态（隔离诊断绿×3，续 22:14Z 停报报组长 request 4d2d1e810b514aca8578c68771d10e7d）。**安静复跑 attempt1 rc0**（loadavg<10 看守，起 9.19／收 16.07；gates/fin3c-build1.log/.rc、fin3c-build.done＝BUILD_RC0_attempt1）：claude/codex 双 profile **1618/1618 rc0**、库存 118、BUILD_TESTS_OK helper_profiles=2 python=27 shell=2、Go canonical 段全绿（含 internal/m8 ok 109.132s）、四二进制＋helper tar 产物齐（§4.8）。两先前红格安静完整 build 不复现 ⇒ 瞬态定性成立，最终 build 以 rc0 为准。
+  - 浏览器双引擎全量 rc0（**aggregate_rc=0**，108 套全绿，commit_sha=a73d2715c；gates/fin3-browser.log、fin3-browser-receipt.txt）。
+  - **identity R31 簇：第4条原条件未达 ⇒ 停报 ⇒ 组长 (a) 裁定登记观察（不写「定性闭合」）**：01:17Z 裁定第4条原条件＝门尾安静隔离三用例 count=3 复跑须绿。实跑 rc1、9 跑 3 红（gates/fin3-identity-isolated.log/.rc，T3=a73d2715c 树 /tmp/qw-r72-t3，loadavg 起 12.32／收 13.82，均低于16）：TestR31AdminAgentPGConcurrentRevokeListFirst ×1（15.98s）、TestR31AdminAgentPGConcurrentRevokeFirst ×2（16.34s／20.37s），TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit 3/3 绿；三红均 context deadline exceeded（admin_agents_tx_test.go）。**原条件（安静隔离 count=3 绿）未达**，本席按「红即停报」停报组长（request 5571bc0a5b8641ecbe800391096c7c50／delivery dw-dlv_4653f98571fe3abf5d9d9c1d7f8e46e4，12-06T02:51Z），不自行闭合。补充对照读数（原样列出，供裁定，非自行放行依据）：T3 链 identity rc1 两红（loadavg 22.90→20.05）；T3 隔离 count=1 安静（12.64→13.64）2/3 红、count=5 安静（12.14→14.25）**2/15 红**；main c3423c47 隔离 count=1 安静（13.55→12.47）绿、count=5 安静（14.23→13.42）**3/15 红**。**组长 02:56Z 裁定 (a)**（dw-dlv_fcec080daa56c03e51f782f5e7cb7666，答停报，「停报正确」）：据①同宿主同安静负载 count=5 对照 main 红率（3/15）不低于候选（2/15）、②候选相对 main 的 admin_agents 产品与测试七件零改动且三红均 context deadline 与 O-IDENTITY-R31-LOAD-FLAKE（main 同现）同形、③T2→T3 两修复不触 identity ⇒ 登记 O-IDENTITY-R31-LOAD-FLAKE 同形复发为观察、不阻断 r72；组长另立 r73 后续项 S-FIX-R31-ADMIN-DETIME（R31 admin 并发撤销三用例去时序化，不归本席）。证据 gates/fin3-id-cand5.*、fin3-id-main5.*、fin3-identity-quiet.*、fin3-identity-main-quiet.*、fin3-identity-isolated.*。
+
+### 4.15 门尾安静隔离 identity count=3 红 ⇒ 停报 ⇒ 组长 (a) 裁定登记观察、授权收尾（12-06T02:5xZ）
+
+- 🔴 组长 01:17Z 裁定（dw-dlv_9d17a15198608d6da5e4e817d1189e4d，答本席 01:16Z 信 request 4d2d1e810b514aca8578c68771d10e7d）第4条：「identity 两红：按你排的门尾安静隔离三用例 count=3 复跑，绿即归已闭合观察 O-IDENTITY-R31-LOAD-FLAKE 同形复发；红即停报。」
+- 门尾安静隔离 count=3 复跑已执行（gates/fin3-identity-isolated.log/.rc，T3=a73d2715c 树 /tmp/qw-r72-t3）：rc1，9 跑 3 红；loadavg 起 12.32／收 13.82（均低于16）。红名：ConcurrentRevokeListFirst ×1、ConcurrentRevokeFirst ×2（context deadline，admin_agents_tx_test.go）；NodeProjectionFailureRollsBackAudit 3/3 绿。
+- ⇒ 第4条「红即停报」触发。本席停报组长（request 5571bc0a5b8641ecbe800391096c7c50／delivery dw-dlv_4653f98571fe3abf5d9d9c1d7f8e46e4，hub_durable_queued，12-06T02:51Z），不自行闭合、不推最终交件。
+- **组长 02:56Z 裁定 (a)**（dw-dlv_fcec080daa56c03e51f782f5e7cb7666，答停报，「停报正确」）：登记 O-IDENTITY-R31-LOAD-FLAKE 同形复发为观察、不阻断 r72；另立 r73 后续项 S-FIX-R31-ADMIN-DETIME（R31 admin 并发撤销三用例去时序化，不归本席）；授权收尾交件。§4.14 已按裁定改写：第4条原条件（安静隔离 count=3 绿）未达→停报→(a) 登记观察，count=3 红 3/9 与 count=5 双侧对照读数原样列出，不写「定性闭合」。
+- 其余裁定条件（第1～3、5条）已达成：build 安静 attempt1 完整 rc0（双 profile 1618/1618、Go canonical、四产物＋helper tar、TOOLCHAIN 官方 go1.22.2、干净树无 -dirty）；浏览器双引擎 108 套 aggregate_rc0；openspec 105/0；零暴露 222/234 added12 removed0；迁移 SQLite85/PG29 旧账零变；PG 串行 19/20 rc0（identity 唯一 rc1）。详见 §4.14／§4.8／§5。
+- 收尾（按裁定第2、3条）：产品 tip 仍 a73d2715c（证据尾只 docs/evidence、产品树零改动）；证据尾提交＋SHA256SUMS（strict 自核）＋最终推送＋全新克隆核 SUMS rc0＋ls-remote 核一致；交件写明产品 SOURCE、证据 tip、四件 SHA＋helper 包 SHA、TOOLCHAIN；交件即冻 tip、此后只追加。
 
 ## 5. 默认关零暴露门（裁定 A 例外节）
 
@@ -306,13 +332,15 @@ helper_0233 允许清单 PASS 坐标（逐路径组）：P2d 三条＋withdraw�
 
 O-ADMISSION-WINDOW、O-DRC-BUDGET、O-USAGE-FALLBACK、O-M8-SESSIONDIAG-1S-LOAD、O-SELFUPDATE-HUNG-02S、O-INBOX-LAG-EXPIRY-CLOCK。其余任何红即停报。
 
-已登记并闭合（组长 20:35Z 批准）：O-IDENTITY-R31-LOAD-FLAKE（§4.12，main／候选同环境同负载同三红原文附；安静 loadavg 12.38 隔离三用例 rc0 ok 19.986s，闭合条件达成）。
+O-IDENTITY-R31-LOAD-FLAKE：T2 经组长 20:35Z 批准登记＋闭合（§4.12，main／候选同环境同负载同三红原文附；T2 安静 loadavg 12.38 隔离三用例 rc0 ok 19.986s）。**T3 同形复发**：链两红（loadavg 22.90→20.05）＋门尾安静隔离 count=3 红 3/9（12.32→13.82）⇒ 01:17Z 裁定第4条「红即停报」触发，本席停报（§4.15）；**组长 02:56Z 裁定 (a)**（dw-dlv_fcec080daa56c03e51f782f5e7cb7666，「停报正确」）据 count=5 双侧安静对照（main 3/15 不低于候选 2/15）＋admin_agents 产品/测试七件零改动＋T2→T3 修复不触 identity，登记同形复发为观察、不阻断 r72；组长另立 r73 后续项 S-FIX-R31-ADMIN-DETIME（R31 admin 并发撤销三用例去时序化，不归本席）。
 已登记（组长 21:17Z 裁定 dw-dlv_c300609f4f7218064327849e20505a11）：O-EXTSEAT-PG-DEADLOCK-LOAD（§4.10，不阻断 r72；条件1＝最终 tip 串行整门该测试须绿、再出 40P01 即停报；条件2＝首红原文详情「无详情」，仅 SQLSTATE 40P01 一行，r72 后组长另立排查项）。
-候诊断：TestReceiverBacklogReadyCacheRechecksConnectionAndDeadline（§4.13，T2 count=3 一轮 3s 条件超时，main 三轮绿；安静隔离 count=3 已排）。
+已闭合：TestReceiverBacklogReadyCacheRechecksConnectionAndDeadline（§4.13）——含 k31 去重修复的 T3 树安静隔离 count=3 rc0（ok 1.121s，loadavg 14.51→14.39，低于16；gates/fin3-readycache-quiet.*），21:17Z 裁定补条安静口径严格达成；T2 count=3 一轮 3s 条件超时为负载瞬态。
+已登记（组长 01:17Z 裁定第1条 dw-dlv_9d17a15198608d6da5e4e817d1189e4d）：O-LITE-OAUTH-LOOPBACK-LOAD（build.sh 双 profile 并行自负载下 test_lite_oauth loopback 假提供者 HTTP 超时瞬态，与 O-ADMISSION-WINDOW 同类；证据＝codex 隔离诊断 3 轮 rc0＋两先前红格非跳过实跑 ok×3；安静完整 build attempt1 rc0 不复现，以最终 rc0 为准；§4.14）。
+已登记（组长 KB B1-R2 核收信，main 同报）：O-VET-FEISHU-STICKY（go vet ./internal/m8 FeishuStickyKey unkeyed fields，main c3423c47 同类同文件同报；§4.8，非阻断）。
 已登记（组长 12-05T22:2xZ 放行信）：O-KB-CHUNK-POLICY-COORD-STABILITY（k31 REVIEW-R72-KB-DEMO-V3 指出，Q15～Q18 两版均无命中；§4.14 措辞更正）。
 另：main count=3 同现 claim_client ENV 红一轮（cannot identify isolated PostgreSQL version），与 T2 build 首跑逐字同⇒ENV 分类佐证（§4.7 build 行）。
 
-## 7. 交件坐标（两决断已落定；最终 tip 候 fin3 整门收齐后补全）
+## 7. 交件坐标（两决断已落定；identity 经停报由组长 (a) 裁定登记观察、授权收尾——见 §4.15）
 
 已定坐标：
 - 基 main c3423c47eb96ea5a8cce83d4105c3cddf7793b6c；合并序与逐 merge commit 见 §1；解冲突取舍见 §2.0／2.A／2.B。
@@ -323,4 +351,4 @@ O-ADMISSION-WINDOW、O-DRC-BUDGET、O-USAGE-FALLBACK、O-M8-SESSIONDIAG-1S-LOAD�
 - 远端状态：主集成分支 qwen38mvb4/r72-integration-20261205 已快进推送 9cfb1e227→**a73d2715c010f4ae8b0df18314b7e9773056bfa1**（12-05T22:39Z ls-remote 核；两修复主路放行后决断点作废，退路不启用）；WIP 备份分支 qwen38mvb4/r72-integration-wip-20261205＝d0ed8ddbe（裁定4要求，ls-remote 已核，留档）。
 - helper 产物（T2 首跑）：helper-0.2.3.57.tar.gz 369235 字节，sha256 a3707cd2d2b066b599578eb48024aa897e6d08a60ae10d2d5f3d3a290f09073c，commit d0ed8ddbe、tree 05b5d77c…、lock_sha256 5ef8d581…（与钉值同）、90 tar 条目、内容扫描无凭据/库。build 复跑后以最终读数为准（§4.7）。
 - TOOLCHAIN.txt：evidence/toolchain/TOOLCHAIN.txt（SOURCE_COMMIT=d0ed8ddbe；官方 Go 1.22.2 sha256 0c400948a291e457233182eb257d63ce42d2adc1f66f2c871a4c4f4032d744f4）。
-- 待补：最终集成 tip（T3＋证据尾提交）、fin3 最终 build/PG/浏览器/探针读数、workpulse 等产物 SHA、TOOLCHAIN.txt（T3）、SHA256SUMS、ls-remote 原行。
+- 最终坐标：产品 SOURCE／产品 tip＝a73d2715c010f4ae8b0df18314b7e9773056bfa1（T3；证据尾只 docs/evidence、产品树零改动）；证据 tip＝最终集成 tip＝SHA256SUMS 提交（坐标见交件信＋ls-remote 原行）；版本位 0.2.3.57 提交 1481f8496。fin3 整门读数已收（§4.14）：build 安静 attempt1 rc0、浏览器双引擎 108 套 rc0、openspec 105/0、零暴露 222/234 added12 removed0、迁移 SQLite85/PG29 旧账零变、PG 串行 19/20（identity 唯一 rc1，经停报由组长 (a) 登记观察）。T3 四产物 SHA＋helper tar＋TOOLCHAIN-T3 见 §4.8／evidence/ARTIFACTS-T3.txt／evidence/toolchain/TOOLCHAIN-T3.txt。停报 request 5571bc0a5b8641ecbe800391096c7c50／delivery dw-dlv_4653f98571fe3abf5d9d9c1d7f8e46e4；组长 (a) 裁定 dw-dlv_fcec080daa56c03e51f782f5e7cb7666。

@@ -1,0 +1,6 @@
+=== RUN   TestR72SQLiteUpgradeProbe
+    zz_r72_sqlite_upgrade_test.go:49: R72_SQLITE_EMPTY ledger=85 has0086=true
+    zz_r72_sqlite_upgrade_test.go:90: R72_SQLITE_SHAPE before=84 after=85 added=[0086_delivery_withdraw.sql]
+--- PASS: TestR72SQLiteUpgradeProbe (0.60s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/store	0.625s

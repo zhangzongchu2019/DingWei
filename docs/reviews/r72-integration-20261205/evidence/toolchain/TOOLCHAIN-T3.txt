@@ -1,0 +1,6 @@
+go_readlink=/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go
+go_version=go version go1.22.2 linux/amd64
+go_sha256=0c400948a291e457233182eb257d63ce42d2adc1f66f2c871a4c4f4032d744f4
+python3=Python 3.12.3
+node=v22.23.1
+SOURCE_COMMIT=a73d2715c010f4ae8b0df18314b7e9773056bfa1

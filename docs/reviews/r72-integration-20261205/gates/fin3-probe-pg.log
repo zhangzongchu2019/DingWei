@@ -1,0 +1,6 @@
+=== RUN   TestR72PGUpgradeProbe
+    zz_r72_pg_upgrade_test.go:39: R72_PG_EMPTY applied=29 order=ledger-sorted
+    zz_r72_pg_upgrade_test.go:86: R72_PG_SHAPE main=26 candidate=29 applied=[0123_repo_grants.sql 0125_feishu_inbound_media.sql 0126_extconsole_session.sql]
+--- PASS: TestR72PGUpgradeProbe (21.89s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/store/migrate	21.902s

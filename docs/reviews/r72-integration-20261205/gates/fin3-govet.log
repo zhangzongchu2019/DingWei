@@ -1,0 +1,15 @@
+# github.com/zhangzongchu2019/dingwei/docs/reviews/delivery-backlog-p2d-a-f01-20261205/probes
+# [github.com/zhangzongchu2019/dingwei/docs/reviews/delivery-backlog-p2d-a-f01-20261205/probes]
+vet: docs/reviews/delivery-backlog-p2d-a-f01-20261205/probes/p2d_identity_review_probe_test.go:13:14: undefined: diskEnv
+# github.com/zhangzongchu2019/dingwei/docs/reviews/delivery-backlog-p2d-ab-r2-20261205/probes
+# [github.com/zhangzongchu2019/dingwei/docs/reviews/delivery-backlog-p2d-ab-r2-20261205/probes]
+vet: docs/reviews/delivery-backlog-p2d-ab-r2-20261205/probes/p2d_withdraw_identity_regression_test.go:66:47: undefined: withdrawEnv
+# github.com/zhangzongchu2019/dingwei/internal/m8
+# [github.com/zhangzongchu2019/dingwei/internal/m8]
+internal/m8/feishu_sticky_modes_test.go:24:55: github.com/zhangzongchu2019/dingwei/internal/store.FeishuStickyKey struct literal uses unkeyed fields
+internal/m8/feishu_sticky_test.go:164:49: github.com/zhangzongchu2019/dingwei/internal/store.FeishuStickyKey struct literal uses unkeyed fields
+internal/m8/feishu_sticky_test.go:544:10: github.com/zhangzongchu2019/dingwei/internal/store.FeishuStickyKey struct literal uses unkeyed fields
+internal/m8/feishu_sticky_test.go:558:9: github.com/zhangzongchu2019/dingwei/internal/store.FeishuStickyKey struct literal uses unkeyed fields
+internal/m8/feishu_sticky_test.go:572:9: github.com/zhangzongchu2019/dingwei/internal/store.FeishuStickyKey struct literal uses unkeyed fields
+internal/m8/feishu_sticky_test.go:597:7: github.com/zhangzongchu2019/dingwei/internal/store.FeishuStickyKey struct literal uses unkeyed fields
+internal/m8/feishu_sticky_test.go:674:52: github.com/zhangzongchu2019/dingwei/internal/store.FeishuStickyKey struct literal uses unkeyed fields
