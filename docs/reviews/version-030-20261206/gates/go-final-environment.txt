@@ -1,0 +1,7 @@
+start_utc=2026-12-06T10:04:50Z
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         3.7T  2.9T  624G  83% /
+SOURCE=627662391736a0fd704463b68cc16bbec501a306
+PATH starts with locked helper venv; DW_DESKTOP_INTEGRATION_PYTHON is the same interpreter
+locked helper dependencies import OK
+go_test_outer_timeout=60m (package harness only)

@@ -1,0 +1,6 @@
+start_utc=2026-12-06T10:47:04Z
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         3.7T  2.9T  623G  83% /
+SOURCE=627662391736a0fd704463b68cc16bbec501a306
+HOME=/tmp/k31-v030-build-home.LuX9lX
+Python 3.12.3

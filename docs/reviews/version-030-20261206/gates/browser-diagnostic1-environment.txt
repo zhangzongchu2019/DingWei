@@ -1,0 +1,8 @@
+start_utc=2026-12-06T11:23:11Z
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         3.7T  2.9T  623G  83% /
+SOURCE=627662391736a0fd704463b68cc16bbec501a306
+NODE_PATH=/tmp/k31-playwright/node_modules
+PLAYWRIGHT_BROWSERS_PATH=/home/is3/.cache/ms-playwright
+PW_CHANNEL=chrome
+playwright=1.45.3

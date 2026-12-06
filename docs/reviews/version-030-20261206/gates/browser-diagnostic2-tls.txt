@@ -1,0 +1,4 @@
+stop_utc=2026-12-06T11:37:12Z
+reason=interrupted after WebKit HTTPS legs failed with TLS support unavailable; userland glib-networking probe subsequently rc0
+interrupted_rc=130
+suites_attempted=19

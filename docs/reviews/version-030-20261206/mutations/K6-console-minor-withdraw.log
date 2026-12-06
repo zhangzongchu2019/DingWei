@@ -1,0 +1,9 @@
+PASS does not fetch catalog until panel opened
+fixture status:  posts: []
+AssertionError [ERR_ASSERTION]: VERSION030_JS_OLD_HELPER_NOT_ELIGIBLE
+
+true !== false
+
+    at /home/is3/work/k31-version-030-mutation/view-service/console-helper-update-regression.js:35:11
+    at async test (/home/is3/work/k31-version-030-mutation/view-service/console-helper-update-regression.js:25:151)
+    at async /home/is3/work/k31-version-030-mutation/view-service/console-helper-update-regression.js:30:3

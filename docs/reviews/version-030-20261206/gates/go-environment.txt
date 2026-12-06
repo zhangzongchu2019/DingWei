@@ -1,0 +1,16 @@
+start_utc=2026-12-06T09:12:42Z
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         3.7T  2.9T  624G  83% /
+/home/is3/tools/go1.22.2-official/go/bin/go
+go version go1.22.2 linux/amd64
+SOURCE=1aacb38b1b9508bd637050acc47682d2bbc06386
+packages:
+github.com/zhangzongchu2019/dingwei/cmd/fcs
+github.com/zhangzongchu2019/dingwei/cmd/workpulse
+github.com/zhangzongchu2019/dingwei/internal/admin
+github.com/zhangzongchu2019/dingwei/internal/m8
+github.com/zhangzongchu2019/dingwei/internal/mcpgw
+github.com/zhangzongchu2019/dingwei/internal/version
+github.com/zhangzongchu2019/dingwei/view-service/console-hosted-page-fixture
+github.com/zhangzongchu2019/dingwei/view-service/console-pwa-handler-fixture
+github.com/zhangzongchu2019/dingwei/view-service/lite-external-console-fixture

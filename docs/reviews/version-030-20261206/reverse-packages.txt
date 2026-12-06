@@ -1,0 +1,9 @@
+github.com/zhangzongchu2019/dingwei/cmd/fcs
+github.com/zhangzongchu2019/dingwei/cmd/workpulse
+github.com/zhangzongchu2019/dingwei/internal/admin
+github.com/zhangzongchu2019/dingwei/internal/m8
+github.com/zhangzongchu2019/dingwei/internal/mcpgw
+github.com/zhangzongchu2019/dingwei/internal/version
+github.com/zhangzongchu2019/dingwei/view-service/console-hosted-page-fixture
+github.com/zhangzongchu2019/dingwei/view-service/console-pwa-handler-fixture
+github.com/zhangzongchu2019/dingwei/view-service/lite-external-console-fixture

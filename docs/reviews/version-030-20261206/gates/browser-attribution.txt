@@ -1,0 +1,17 @@
+full_source=627662391736a0fd704463b68cc16bbec501a306
+full_suite_count=108
+full_rc0_count=102
+full_aggregate_rc=2
+persistent_nonzero_with_r72_same_signature:
+  feishu_contacts candidate=1 r72=1 (WebKit CSP unsafe-eval)
+  console_safari_ux_chromium candidate=1 r72=1 (5 failures; 393px userAgent)
+  console_safari_ux_webkit candidate=1 r72=1 (5 failures; 393px userAgent)
+  renderer_delivery_status candidate=2 r72=2 (renderer-delivery-status-regression.js:115 timeout)
+full-nonzero_candidate_isolated_green:
+  feishu_account full=1 isolated=0 r72_isolated=0
+  console_specs_browser full=1 isolated=0 r72_isolated=0
+version_scope=console_helper_update rc0; VERSION030 cross-minor default and eligibility PASS
+attribution_finished_utc=2026-12-06T12:34:22Z
+ 04:34:22 up 83 days,  6:11,  0 user,  load average: 13.91, 14.07, 13.66
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         3.7T  2.9T  623G  83% /

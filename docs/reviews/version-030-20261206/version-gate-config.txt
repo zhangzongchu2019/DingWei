@@ -1,0 +1,31 @@
+$ sed -n 6432,6440p internal/m8/hub.go (line numbers may move after change)
+	return "v" + version
+}
+
+func versionEnforceMode() string {
+	switch strings.ToLower(strings.TrimSpace(os.Getenv("WP_VERSION_ENFORCE"))) {
+	case "enforce":
+		return "enforce"
+	default:
+		return "warn"
+	}
+}
+
+func versionCompatibilityWarning(clientVersion string) string {
+$ sed -n 792,801p cmd/workpulse/main.go
+		config.Observe("WP_ADDR", ":8080",
+			"绑全部网络接口;同主机多实例还会端口冲突"),
+		config.Observe("WP_NAME_ENFORCE", "warn",
+			"名字门只告警不拒绝 ⇒ 系统会接受一个它自己无法寻址的会话名(T-068)"),
+		config.Observe("WP_VERSION_ENFORCE", "warn",
+			"版本门只告警不拒绝 ⇒ 不兼容 helper 仍可连接(T-093)"),
+		config.ObserveRequired("WP_HUB_ID"),
+	}
+}
+
+$ find deploy -type f -print0 | xargs -0 grep -nH WP_VERSION_ENFORCE
+$ grep helper-side Hub version gates
+tools/sessionhelper/sessionhelper/routing.py:197:    """Hub 可靠投递外壳(hub.go 覆写 type=delivery 并补 delivery_id/delivery_version=1/ack_required=true)。
+tools/sessionhelper/tests/test_self_update_offer.py:515:                          'runtime_version_fixture':'0.2.3.2','real_hub':False,'real_docker':False},
+tools/sessionhelper/tests/test_task_flow_r32.py:64:            result=task_request('wss://hub.invalid/ws',{}, {'action':'update','task_id':'task','body':{'request_id':'r','expected_version':1,'operation':'start'}})
+tools/sessionhelper/tests/test_task_flow_r32.py:69:            result=task_request('wss://hub.invalid/ws',{}, {'action':'update','task_id':'task','body':{'request_id':'r','expected_version':1,'operation':'start'}})

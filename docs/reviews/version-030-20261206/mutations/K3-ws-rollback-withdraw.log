@@ -1,0 +1,6 @@
+--- FAIL: TestSessionEndpointVersion030CompatibilityTable (0.00s)
+    --- FAIL: TestSessionEndpointVersion030CompatibilityTable/VERSION030_HUB02357_HELPER030_ROLLBACK (0.00s)
+        hub_test.go:3117: VERSION030_WS_TABLE hub=0.2.3.57 helper=0.3.0.0 compatible=false warning="版本不兼容,当前 0.3.0.0,要求 0.2.3.57" want=true
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.028s
+FAIL
