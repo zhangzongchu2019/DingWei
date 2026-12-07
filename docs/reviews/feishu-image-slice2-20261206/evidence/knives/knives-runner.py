@@ -66,8 +66,7 @@ KNIVES = [
   "./internal/m8", "TestFeishuPostSharedKeySingleDownload", "DUP_DOWNLOAD_COUNT", True),
  ("k14", MAN, 'return bytes.TrimRight(buf.Bytes(), "\\n")', "return buf.Bytes()",
   "./internal/inboundimage", "TestManifestV2CanonicalBytesPinned", "canonical bytes mismatch", False),
- ("k15", IDENT, "ON CONFLICT (bot_channel_id,message_id,image_key) DO NOTHING",
-  "ON CONFLICT (bot_channel_id,message_id,image_key) DO UPDATE SET content_sha=EXCLUDED.content_sha, text_content=EXCLUDED.text_content, parts_json=EXCLUDED.parts_json, state='pending'",
+ ("k15", [(IDENT, '\t\tvar exists bool\n\t\tif e := tx.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM np_feishu_media_binding WHERE bot_channel_id=$1 AND message_id=$2)`, b.BotChannelID, b.MessageID).Scan(&exists); e != nil {\n\t\t\treturn e\n\t\t}\n\t\tif exists {\n\t\t\tcreated = false\n\t\t\treturn nil\n\t\t}\n', ""), (IDENT, 'ON CONFLICT (bot_channel_id,message_id,image_key) DO NOTHING', "ON CONFLICT (bot_channel_id,message_id,image_key) DO UPDATE SET content_sha=EXCLUDED.content_sha, text_content=EXCLUDED.text_content, parts_json=EXCLUDED.parts_json, state='pending'")],
   "./internal/m8", "TestFeishuPostReplaySwappedContentFirstWins", "SWAP_REPLAY_NOT_SILENT", True),
  ("k16", POST, "\tif len(post.Images) == 0 {\n\t\treturn h.dispatchFeishuInboundTextPost(ctx, msg, post, proof, bs, now)\n\t}",
   "\tif len(post.Images) == 0 {\n\t\tbody := post.PureText()\n\t\tmsg2 := model.Message{ID: msg.ID, FeishuMsgID: msg.FeishuMsgID, ChatEntityID: msg.BotChannelID + \":personal:\" + msg.SenderOpenID, BotChannelID: msg.BotChannelID, ChatType: model.ChatPersonal, SenderOpenID: msg.SenderOpenID, IngressProvenance: model.IngressFeishuWSAuthenticated, Content: \"{\\\"text\\\":\\\"\" + body + \"\\\"}\", CreatedAt: msg.CreatedAt}\n\t\tresult, e := h.Dispatch(ctx, msg2, body)\n\t\treturn result, true, e\n\t}",
@@ -109,10 +108,17 @@ meta = open(EV + "/" + metaname, "w")
 meta.write(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) + "\n")
 meta.write(open("/proc/loadavg").read())
 meta.flush()
-for kid, rel, old, new, pkg, pattern, assertion, pg in KNIVES:
+for entry in KNIVES:
+    kid = entry[0]
+    rel = entry[1]
+    if isinstance(rel, str):
+        sites = [(rel, entry[2], entry[3])]
+        pkg, pattern, assertion, pg = entry[4], entry[5], entry[6], entry[7]
+    else:
+        sites = rel
+        pkg, pattern, assertion, pg = entry[2], entry[3], entry[4], entry[5]
     if only is not None and kid not in only:
         continue
-    sites = [(rel, old, new)] if isinstance(rel, str) else rel
     originals = {}
     site_error = False
     for srel, sold, snew in sites:

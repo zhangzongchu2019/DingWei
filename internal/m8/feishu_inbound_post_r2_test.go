@@ -378,18 +378,22 @@ func TestFeishuPostStoredRecoveryCW1(t *testing.T) {
 	id := "om_cw1"
 	r2StoredSetup(t, r, spy, id, false)
 	r.e.hub.StartFeishuInboundImageRecovery()
-	cur := r.waitState(id, "", "dispatched")
+	waitFor(r.t(), 10*time.Second, "cw1 settle", func() bool {
+		b := r.binding(id, "")
+		return b != nil && (b.State == "dispatched" || b.State == "failed" || b.State == "expired")
+	})
 	if len(r.downloadPaths()) != 0 {
 		t.Fatalf("STORED_RECOVERY_DOWNLOAD_ZERO %v", r.downloadPaths())
 	}
 	if _, completes, _ := spy.counts(); completes != 1 {
 		t.Fatalf("COMPLETE_EXACTLY_ONCE %d", completes)
 	}
+	cur := r.binding(id, "")
+	if cur.State != "dispatched" || cur.DeliveryID == "" {
+		t.Fatalf("CW1_NOT_DISPATCHED state=%s", cur.State)
+	}
 	if len(r.deliveriesFor(id)) != 1 {
 		t.Fatalf("DELIVERY_EXACTLY_ONCE %d", len(r.deliveriesFor(id)))
-	}
-	if cur.DeliveryID == "" {
-		t.Fatal("CW1_NOT_MARKED")
 	}
 }
 
@@ -489,7 +493,7 @@ func TestFeishuPostContentV2Preferred(t *testing.T) {
 func TestFeishuPostMdNoDerivedDownload(t *testing.T) {
 	r := imgFixture(t)
 	r.enablePost(true)
-	content := `{"content":[[{"tag":"md","text":"![x](https://evil.example/x.png)"},{"tag":"a","text":"link","href":"https://link.example"},{"tag":"img","image_key":"img_md"}]]}`
+	content := `{"content":[[{"tag":"md","text":"img_derived_key"},{"tag":"a","text":"link","href":"https://link.example"},{"tag":"img","image_key":"img_md"}]]}`
 	msg := r.postMsg("om_md", content)
 	res := r.dispatch(msg)
 	if !res.Matched || res.Reply != feishuImageAcceptAck {
@@ -501,12 +505,12 @@ func TestFeishuPostMdNoDerivedDownload(t *testing.T) {
 		t.Fatalf("MD_DERIVED_DOWNLOAD_NONZERO %v", paths)
 	}
 	for _, p := range paths {
-		if strings.Contains(p, "evil") || strings.Contains(p, "link.example") {
+		if strings.Contains(p, "img_derived_key") || strings.Contains(p, "link.example") {
 			t.Fatalf("MD_DERIVED_DOWNLOAD_NONZERO %v", paths)
 		}
 	}
 	ds := r.deliveriesFor("om_md")
-	if len(ds) != 1 || !strings.Contains(deliveryEnv(t, ds[0]).Body, "![x](https://evil.example/x.png)") {
+	if len(ds) != 1 || !strings.Contains(deliveryEnv(t, ds[0]).Body, "img_derived_key") {
 		t.Fatalf("MD_TEXT_NOT_VERBATIM %q", deliveryEnv(t, ds[0]).Body)
 	}
 }
