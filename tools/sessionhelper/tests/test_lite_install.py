@@ -105,7 +105,7 @@ class LiteInstallTests(unittest.TestCase):
         self.assertFalse((outside/'0.2.3.1').exists(),'L01_UNSAFE_ROOT_MUST_NOT_WRITE')
 
     def test_insecure_root_and_trust_link_and_partial_trust_fail_closed(self):
-        f=self.f;root=f.home/'.dingwei-lite';root.mkdir(mode=0o755)
+        f=self.f;root=f.home/'.dingwei-lite';root.mkdir(mode=0o755);root.chmod(0o755)
         with self.assertRaises(lite.InstallError):f.prepare()
         root.chmod(0o700);trust=root/'trust';trust.mkdir(mode=0o700)
         with self.assertRaises((lite.InstallError,OSError)):f.prepare()
