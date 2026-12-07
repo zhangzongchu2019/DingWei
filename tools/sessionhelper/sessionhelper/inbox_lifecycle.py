@@ -98,7 +98,8 @@ def backfill_ack_provenance(db: sqlite3.Connection, session_name: str, delivery_
             continue
         if any(key not in meta for key in ('delivery_ack_protocol', 'processing_mode', 'ack_generation')):
             continue
-        if str(meta.get('delivery_id') or '') != row['delivery_id']:
+        meta_delivery_id = meta.get('delivery_id')
+        if not isinstance(meta_delivery_id, str) or meta_delivery_id != row['delivery_id']:
             continue
         try:
             protocol, mode, generation = delivery_protocol(env)

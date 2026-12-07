@@ -40,7 +40,7 @@ class NullACKBackfillTest(unittest.TestCase):
         if envelope_json is None:
             envelope_json = json.dumps({'id': 'source', 'body': 'fixture',
                                         'meta': self.meta() if meta is None else meta})
-        key = did or self.did
+        key = self.did if did is None else did
         with sqlite3.connect(self.path) as db:
             if evidence and state == 'processed':
                 db.execute("""INSERT INTO delivery_inbox
@@ -60,7 +60,7 @@ class NullACKBackfillTest(unittest.TestCase):
         with sqlite3.connect(self.path) as db:
             db.row_factory = sqlite3.Row
             found = db.execute('SELECT * FROM delivery_inbox WHERE session_name=? AND delivery_id=?',
-                               (seat, did or self.did)).fetchone()
+                               (seat, self.did if did is None else did)).fetchone()
             return dict(found) if found else None
 
     def outbox(self, did=None, seat='seat'):
@@ -68,7 +68,7 @@ class NullACKBackfillTest(unittest.TestCase):
             db.row_factory = sqlite3.Row
             return [dict(r) for r in db.execute(
                 'SELECT * FROM delivery_ack_outbox WHERE session_name=? AND delivery_id=? ORDER BY sequence',
-                (seat, did or self.did))]
+                (seat, self.did if did is None else did))]
 
     def provenance(self, row):
         return (row['ack_protocol'], row['processing_mode'], row['ack_generation'])
@@ -110,6 +110,36 @@ class NullACKBackfillTest(unittest.TestCase):
                 self.assertEqual(self.provenance(row), (None, None, None))
                 self.assertEqual(self.outbox(), [])
                 self.assertEqual(row['state'], 'processed')
+
+    def test_non_string_delivery_id_never_backfilled(self):
+        variants = [
+            ('123', 123),
+            ('123.0', 123.0),
+            ('True', True),
+            ('', False),
+            ('', 0),
+            ('', None),
+            ("{'v': 123}", {'v': 123}),
+            ('[123]', [123]),
+        ]
+        for index, (key, bad_id) in enumerate(variants):
+            with self.subTest(variant=index):
+                self.assertEqual(str(bad_id or ''), key)
+                self.path = str(Path(self.tmp.name) / f'nonstring-{index}.db')
+                self.seed_null_row(meta=self.meta(delivery_id=bad_id), did=key)
+                self.inbox()
+                row = self.row(did=key)
+                self.assertEqual(self.provenance(row), (None, None, None))
+                self.assertEqual(self.outbox(did=key), [])
+                self.assertEqual(row['state'], 'processed')
+
+    def test_string_delivery_id_verbatim_match_backfilled(self):
+        self.seed_null_row(meta=self.meta(delivery_id='123'), did='123')
+        self.inbox()
+        row = self.row(did='123')
+        self.assertEqual(self.provenance(row), (2, 'driver', 1))
+        self.assertEqual([r['phase'] for r in self.outbox(did='123')],
+                         ['queued', 'injected', 'processed'])
 
     def test_invalid_meta_values_stay_null(self):
         variants = [
