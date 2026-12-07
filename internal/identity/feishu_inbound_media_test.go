@@ -76,11 +76,18 @@ func TestMediaBindingAcceptCompleteIdempotentAndConflict(t *testing.T) {
 	if after.ManifestSHA != mediaAsset().ManifestSHA {
 		t.Fatalf("conflict overwrote manifest: %s", after.ManifestSHA)
 	}
-	// a different image_key on the same message is a distinct binding
+	// R2 F-FIS2-01: a different image_key on the same message is refused by
+	// unified (bot,message) first-seen arbitration; the first binding is untouched.
 	other := b
 	other.ID = identity.ContactRandom()
 	other.ImageKey = "img_v2_y"
-	acceptComplete(t, s, other, now)
+	if created, err := s.AcceptMediaBinding(ctx, other, now); err != nil || created {
+		t.Fatalf("MEDIA_MSG_SWAPPED_KEY_ACCEPTED created=%v err=%v (want false,nil)", created, err)
+	}
+	kept, err := s.MediaBindingByMessage(ctx, "bot1", "om_1", "img_v2_x")
+	if err != nil || kept == nil || kept.State != "stored" || kept.ManifestSHA != mediaAsset().ManifestSHA {
+		t.Fatalf("swapped-key accept disturbed first binding: %+v err=%v", kept, err)
+	}
 }
 
 func TestMediaBindingDispatchOnce(t *testing.T) {
