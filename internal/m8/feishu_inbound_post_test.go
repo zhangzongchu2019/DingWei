@@ -121,28 +121,39 @@ func TestFeishuPostFullWidthSelectorRoutes(t *testing.T) {
 	}
 }
 
-func TestFeishuPostTextOnlyNoBinding(t *testing.T) {
+// R2 F-FIS2-01: a zero-image post enters the unified (bot,message) arbitration
+// lifecycle (accept -> terminal empty-parts Complete -> stored -> close-out
+// dispatch with no descriptor), never a direct re-entry bypass.
+func TestFeishuPostTextOnlyLifecycleAndReplay(t *testing.T) {
 	r := imgFixture(t)
 	r.enablePost(true)
 	msg := r.postMsg("om_post_text", `{"content":[[{"tag":"text","text":"hello world"}]]}`)
 	res := r.dispatch(msg)
-	if !res.Matched {
-		t.Fatalf("TEXT_POST_NOT_MATCHED %+v", res)
+	if !res.Matched || res.Reply != feishuImageAcceptAck {
+		t.Fatalf("TEXT_POST_NOT_ACCEPTED %+v", res)
 	}
-	if b := r.binding("om_post_text", ""); b != nil {
-		t.Fatalf("TEXT_POST_CREATED_BINDING %+v", b)
+	cur := r.waitState("om_post_text", "", "dispatched")
+	if cur.Kind != "post" || cur.ManifestSHA == "" {
+		t.Fatalf("TEXT_POST_BINDING_MISSING %+v", cur)
 	}
-	// The rig is isolated: only this post flows, so the rig-wide delivery
-	// count is exactly this message's dispatch count. Counting rig-wide keeps
-	// the assertion honest even if a regression rewrites the source identity.
+	payload, err := inboundimage.ParseParts(cur.PartsJSON)
+	if err != nil || len(payload.Parts) != 0 {
+		t.Fatalf("TEXT_POST_PARTS_NOT_EMPTY %+v err=%v", payload, err)
+	}
 	if r.deliveryCount() != 1 {
 		t.Fatalf("TEXT_POST_DISPATCH %d", r.deliveryCount())
 	}
-	// K16: replay of the same text-only post never dispatches twice (the text
-	// path's message-id dedup holds; no binding exists to dedup on).
+	ds := r.deliveriesFor("om_post_text")
+	if len(ds) != 1 || !strings.Contains(deliveryEnv(t, ds[0]).Body, "hello world") || strings.Contains(deliveryEnv(t, ds[0]).Body, "[飞书图片") {
+		t.Fatalf("TEXT_POST_BODY_NOT_PURE_TEXT %d %q", len(ds), deliveryEnv(t, ds[0]).Body)
+	}
+	if len(r.downloadPaths()) != 0 {
+		t.Fatalf("TEXT_POST_DOWNLOADED %v", r.downloadPaths())
+	}
+	// replay: dispatched row -> silent, never a second delivery
 	res2 := r.dispatch(msg)
-	if !res2.Matched {
-		t.Fatalf("TEXT_POST_REPLAY_NOT_MATCHED %+v", res2)
+	if !res2.Matched || res2.Reply != "" {
+		t.Fatalf("TEXT_POST_REPLAY_NOT_SILENT %+v", res2)
 	}
 	if r.deliveryCount() != 1 {
 		t.Fatalf("TEXT_POST_REPLAY_REDISPATCH %d", r.deliveryCount())
@@ -220,7 +231,8 @@ func TestFeishuPostFlagOffZeroChange(t *testing.T) {
 	// post flag stays off; image flag on (fixture default)
 	msg := r.postMsg("om_post_off", postContent("look", "img_off"))
 	res := r.dispatch(msg)
-	if !res.Matched || res.Reply != feishuImageRefuseRich {
+	// R2 F-FIS2-03 row 9: pin the literal refusal bytes, not only the constant.
+	if !res.Matched || res.Reply != "请私聊发送单张 PNG/JPEG 图片" {
 		t.Fatalf("FLAG_OFF_POST_REFUSE %+v", res)
 	}
 	if b := r.binding("om_post_off", ""); b != nil {
