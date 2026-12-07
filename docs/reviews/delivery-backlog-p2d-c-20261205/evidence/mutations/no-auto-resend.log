@@ -1,0 +1,46 @@
+...[ipc_listener] listening on /tmp/withdraw-ipc-l9r6ifke/ipc.sock
+F..........
+======================================================================
+FAIL: test_real_ipc_and_cli_exit_matrix_without_caller_journal (test_delivery_withdraw.DeliveryWithdrawBrokerTest.test_real_ipc_and_cli_exit_matrix_without_caller_journal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/k31-p2dc-mutations-1796459850/tools/sessionhelper/tests/test_delivery_withdraw.py", line 265, in test_real_ipc_and_cli_exit_matrix_without_caller_journal
+    await asyncio.to_thread(send_dingwei.main)
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/k31-p2dc-mutations-1796459850/tools/sessionhelper/sessionhelper/send_dingwei.py", line 299, in main
+    resp=ipc_send('seat#owner','automatic body replay',args[1])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/k31-p2dc-mutations-1796459850/tools/sessionhelper/sessionhelper/send_dingwei.py", line 192, in ipc_send
+    rid=request_id if status or backlog or withdraw else remember_request(request_id,to,body,{'ipc_body_amr_v1':True})
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1193, in _execute_mock_call
+    raise effect
+AssertionError: caller journal used
+
+----------------------------------------------------------------------
+Ran 14 tests in 3.383s
+
+FAILED (failures=1)

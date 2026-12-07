@@ -1,0 +1,31 @@
+{
+  "pg-datad.json": {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/datad",
+    "package_action": "pass",
+    "top_level": {
+      "pass": 41,
+      "fail": 0,
+      "skip": 12
+    },
+    "all_tests_and_subtests": {
+      "pass": 51,
+      "fail": 0,
+      "skip": 12
+    },
+    "failed": [],
+    "skipped": [
+      "TestPGA2ConcurrentUnique",
+      "TestPGACLThreeRoles",
+      "TestPGAssignFull",
+      "TestPGB3CrossTask",
+      "TestPGB4PutAssignInterleave",
+      "TestPGC1CrossTaskConcurrentSameRID",
+      "TestPGC1LockOrderNoDeadlock",
+      "TestPGC1ResponseLossRetry",
+      "TestPGGCFirstResults",
+      "TestPGIntegration",
+      "TestPGMigrateOnly",
+      "TestPGRoleNoLeak"
+    ]
+  }
+}

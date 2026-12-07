@@ -56,14 +56,26 @@ DELIVERY_WITHDRAW_STATUSES = frozenset({
 
 
 def checked_delivery_withdraw(value, delivery_id):
-    if (not isinstance(value, dict) or set(value) != {'ok', 'status', 'delivery_id', 'withdrawn'}
+    base = {'ok', 'status', 'delivery_id', 'withdrawn'}
+    if (not isinstance(value, dict) or set(value) not in (base, base | {'delivery_state', 'terminal_reason'})
             or type(value['ok']) is not bool or type(value['withdrawn']) is not bool
             or value['delivery_id'] != delivery_id or value['status'] not in DELIVERY_WITHDRAW_STATUSES):
         return None
     terminal = value['status'] in ('withdrawn', 'already_withdrawn')
     if value['ok'] != terminal or value['withdrawn'] != terminal:
         return None
-    return dict(value)
+    expected_state = 'withdrawn' if terminal else 'withdrawing' if value['status'] == 'withdrawing' else 'unknown'
+    expected_reason = 'withdrawn_by_sender' if terminal else None
+    state = value.get('delivery_state', expected_state)
+    reason = value.get('terminal_reason', expected_reason)
+    if state != expected_state or state not in DELIVERY_STATES or reason != expected_reason:
+        return None
+    return dict(value, delivery_state=state, terminal_reason=reason)
+
+
+def unknown_delivery_withdraw(delivery_id):
+    return {'ok': False, 'status': 'unknown', 'delivery_id': delivery_id,
+            'withdrawn': False, 'delivery_state': 'unknown', 'terminal_reason': None}
 
 
 DELIVERY_TERMINAL_REASONS = frozenset({
@@ -289,11 +301,11 @@ class OutboundReceiptBroker:
         if (self.connection is not ws or not self.negotiated
                 or not isinstance(delivery_id, str) or not re.fullmatch(r'dw-dlv_[0-9a-f]{32}', delivery_id)
                 or len(self.withdraw_pending) >= 32):
-            return {'ok': False, 'status': 'unknown', 'delivery_id': delivery_id, 'withdrawn': False}
+            return unknown_delivery_withdraw(delivery_id)
         nonce = secrets.token_hex(16)
         future = asyncio.get_running_loop().create_future()
         self.withdraw_pending[nonce] = (ws, delivery_id, future)
-        unknown = {'ok': False, 'status': 'unknown', 'delivery_id': delivery_id, 'withdrawn': False}
+        unknown = unknown_delivery_withdraw(delivery_id)
         try:
             control = envelope('workpulse#enrolled', '', self.source_address,
                                {'type': 'delivery_withdraw_request_v1', 'delivery_id': delivery_id,

@@ -20,7 +20,7 @@ send.py 与 Console SHALL 呈现同一合并对象，超30分钟提示、超4小
 ## ADDED Requirements
 
 ### Requirement: DBL-004 Hub 权威单件状态与队列位置
-Hub MUST 在既有发送方归属和当前授权检查后加性返回 delivery_state、queue_position、terminal_reason、withdrawn。delivery_state 与 withdrawn 来自持久账，phase 仅为 helper 观测；queue_position 只表示当前等待派发候选的一基位置，非候选或未知为 null；terminal_reason MUST 只来自公共白名单。
+Hub MUST 在既有发送方归属、不可变原身份和当前授权检查后加性返回 delivery_state、queue_position、terminal_reason、withdrawn；实时目标主事件与原发送方副本 MUST 经同一检查后才可附字段。delivery_state 与 withdrawn 来自持久账，phase 仅为 helper 观测；queue_position 只表示当前等待派发候选的一基位置，非候选或未知为 null；terminal_reason MUST 只来自公共白名单。
 
 #### Scenario: 状态与观测不一致
 - **WHEN** helper 快照仍显示旧阶段，而 Hub 行已 dead、cancelled 或 withdrawn
@@ -37,6 +37,10 @@ Hub MUST 在既有发送方归属和当前授权检查后加性返回 delivery_s
 #### Scenario: 不可变原身份先于权威状态
 - **WHEN** 持久 SourceAgentID／TargetAgentID 与当前同名地址的不可变身份不一致或仅部分缺失
 - **THEN** 响应与不存在同口径，不读取或暴露 delivery_state、queue_position、terminal_reason、withdrawn；历史双缺失行仅保留旧观测字段，撤回修改仍拒绝
+
+#### Scenario: 实时发布不绕原身份与当前授权
+- **WHEN** 合法目标 ACK 已持久结算，但原源或原目标地址已由新身份重建，或双方当前通信授权已撤销
+- **THEN** 目标主事件与原发送方副本均只保留旧 delivery_update，不附四个公共字段；合法结算不回滚，旧 View cancel 也不凭地址补出权威投影
 
 ### Requirement: DBL-005 持久撤回与旧版本拒撤
 发送方 MUST 能按内部 delivery_id 幂等撤回尚未注入的投递。Hub 尚未发出的行须以事务 CAS 阻止 Claim；已交 helper 的行须持久 withdrawing，经版本化能力、nonce、目标和当前连接绑定，由 helper 同锁确认未 dispatch／未注入并持久取消后，Hub 才落 withdrawn。已注入、处理或结果不明不得伪称撤回；旧 helper 不可保证时须 upgrade_required。离线、重启和 ACK 丢失不得使 withdrawing 重入发送 worker。

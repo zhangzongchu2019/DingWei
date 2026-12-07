@@ -1,0 +1,15 @@
+SOURCE=a020756974ef8904a76bceda99f3f544229a2205
+UTC=2026-12-05T10:12:57Z
+go version go1.22.2 linux/amd64
+Python 3.12.3
+v22.23.1
+PLAYWRIGHT=1.45.3
+NODE_PATH=/tmp/k31-playwright/node_modules
+PLAYWRIGHT_BROWSERS_PATH=/home/is3/.cache/ms-playwright
+CHROMIUM=/home/is3/.cache/ms-playwright/chromium-1124
+WEBKIT=/home/is3/.cache/ms-playwright/webkit-2035
+WEBKIT_STATUS=ENV NOT_RUN: host libraries missing; no root/system dependency installation
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         3.7T  2.9T  688G  81% /
+overlay         3.7T  2.9T  688G  81% /
+overlay         3.7T  2.9T  688G  81% /

@@ -147,6 +147,9 @@ func (h *Hub) handleDeliveryWithdrawControl(ctx context.Context, c *sessionClien
 		result = "unknown"
 	}
 	if result != "withdrawing" || intent == nil {
+		if result == "withdrawn" || result == "already_withdrawn" {
+			h.publishDeliveryUpdateForDelivery(*delivery, "withdrawn", "helper_received", "withdrawn", "")
+		}
 		h.writeDeliveryWithdrawResult(bounded, c, id, nonce, result)
 		return true
 	}
@@ -156,6 +159,7 @@ func (h *Hub) handleDeliveryWithdrawControl(ctx context.Context, c *sessionClien
 		h.writeDeliveryWithdrawResult(bounded, c, id, nonce, "withdrawing")
 		return true
 	}
+	h.publishDeliveryUpdateForDelivery(*delivery, "withdrawing", "helper_received", "withdrawing", "")
 	if !capable {
 		status := "withdrawing"
 		if targetClient != nil {
@@ -277,7 +281,13 @@ func (h *Hub) handleSessionDeliveryWithdrawAck(ctx context.Context, c *sessionCl
 	if result == "not_withdrawable" {
 		publicState = "admission_unknown"
 	}
-	h.publishDeliveryUpdateForDelivery(*delivery, publicState, "helper_received", "", "")
+	resultStatus := "withdrawn"
+	publicReason := ""
+	if result == "not_withdrawable" {
+		resultStatus = "not_withdrawable"
+		publicReason = "model_admission_unknown"
+	}
+	h.publishDeliveryUpdateForDelivery(*delivery, publicState, "helper_received", resultStatus, publicReason)
 	// The durable nonce is also the original sender correlation nonce. If that
 	// request is still pending, its authenticated current connection gets the
 	// final answer; otherwise a repeat query/withdraw observes the same state.

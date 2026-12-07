@@ -1,0 +1,51 @@
+{
+  "baseline_commit": "c1b190edeca9a0685c68792da4ce8bd3d6242960",
+  "candidate_commit": "a020756974ef8904a76bceda99f3f544229a2205",
+  "baseline_suites": 96,
+  "candidate_suites": 98,
+  "changed": [
+    {
+      "suite": "console_specs_browser",
+      "baseline": 0,
+      "candidate": 1
+    },
+    {
+      "suite": "renderer_delivery_withdraw_chromium",
+      "baseline": null,
+      "candidate": 0
+    },
+    {
+      "suite": "renderer_delivery_withdraw_webkit",
+      "baseline": null,
+      "candidate": 3
+    }
+  ],
+  "candidate_only": {
+    "renderer_delivery_withdraw_chromium": 0,
+    "renderer_delivery_withdraw_webkit": 3
+  },
+  "candidate_nonzero_unchanged": {
+    "console_ext_mention_webkit": 2,
+    "console_feishu_contacts_panel": 1,
+    "console_hide_dissolved_webkit": 2,
+    "console_pwa_real_webkit": 3,
+    "console_pwa_webkit": 3,
+    "console_receiver_backlog_webkit": 2,
+    "console_safari_ux_chromium": 1,
+    "console_safari_ux_webkit": 1,
+    "console_temp_group_menu_webkit": 1,
+    "console_view_startup_webkit": 1,
+    "default_rules_webkit": 1,
+    "feishu_account": 1,
+    "feishu_contacts": 1,
+    "history_capacity_webkit": 1,
+    "inbox_lag_webkit": 3,
+    "renderer_cli_view": 2,
+    "renderer_delivery_status": 2,
+    "renderer_flood_stress": 1,
+    "renderer_history_live_order_webkit": 3,
+    "renderer_idle_stream_http2_webkit": 1,
+    "renderer_idle_stream_webkit": 1,
+    "renderer_inject_safety_webkit": 2
+  }
+}

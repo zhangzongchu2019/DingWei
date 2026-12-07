@@ -1,0 +1,13 @@
+diff --git a/tools/sessionhelper/sessionhelper/send_dingwei.py b/tools/sessionhelper/sessionhelper/send_dingwei.py
+index aadac95c5..afbfa64dc 100644
+--- a/tools/sessionhelper/sessionhelper/send_dingwei.py
++++ b/tools/sessionhelper/sessionhelper/send_dingwei.py
+@@ -310,7 +310,7 @@ def main() -> None:
+         else:print('撤回结果未知；未自动重发消息',file=sys.stderr)
+         state_notice=delivery_state_notice(out)
+         if state_notice:print(state_notice,file=sys.stderr)
+-        sys.exit(0 if status in ('withdrawn','already_withdrawn') else 2 if status in ('withdrawing','unknown') else 1)
++        sys.exit(1 if status in ('withdrawn','already_withdrawn') else 2 if status in ('withdrawing','unknown') else 1)
+     if len(args)==2 and args[0]=='--backlog':
+         import re
+         if not re.fullmatch(r'dw-dlv_[0-9a-f]{32}',args[1]):

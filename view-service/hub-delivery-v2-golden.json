@@ -60,7 +60,11 @@
     "updated_at": "2026-07-22T00:00:00Z",
     "reason": "",
     "cancellable": false,
-    "interruptible": false
+    "interruptible": false,
+    "delivery_state": "delivered",
+    "queue_position": null,
+    "terminal_reason": null,
+    "withdrawn": false
   },
   "cli_injected": {
     "schema_version": "delivery.v2",
@@ -71,7 +75,11 @@
     "updated_at": "2026-07-22T00:00:00Z",
     "reason": "",
     "cancellable": false,
-    "interruptible": false
+    "interruptible": false,
+    "delivery_state": "processed",
+    "queue_position": null,
+    "terminal_reason": null,
+    "withdrawn": false
   },
   "failed": {
     "schema_version": "delivery.v2",
@@ -83,7 +91,11 @@
     "updated_at": "2026-07-22T00:00:00Z",
     "reason": "cli_injection_failed",
     "cancellable": false,
-    "interruptible": false
+    "interruptible": false,
+    "delivery_state": "dead",
+    "queue_position": null,
+    "terminal_reason": null,
+    "withdrawn": false
   },
   "cancelled": {
     "schema_version": "delivery.v2",
@@ -95,6 +107,10 @@
     "updated_at": "2026-07-22T00:00:00Z",
     "reason": "",
     "cancellable": false,
-    "interruptible": false
+    "interruptible": false,
+    "delivery_state": "cancelled",
+    "queue_position": null,
+    "terminal_reason": "cancelled_by_authorized_view",
+    "withdrawn": false
   }
 }

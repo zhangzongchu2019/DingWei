@@ -1,0 +1,178 @@
+----------------------------------------------------------------------
+Ran 15 tests in 1.891s
+
+OK
+----------------------------------------------------------------------
+Ran 20 tests in 1.873s
+
+OK
+hosted-start: invalid or missing HELPER_UPDATE_STATE
+hosted-start: invalid or missing HELPER_UPDATE_STATE
+hosted-start: invalid or missing HELPER_UPDATE_STATE
+hosted-start: invalid or missing HELPER_UPDATE_STATE
+hosted-start: invalid or missing HELPER_UPDATE_STATE
+hosted-start: invalid or missing HELPER_UPDATE_STATE
+hosted-start: invalid or missing HELPER_UPDATE_STATE
+hosted-start: invalid or missing HELPER_UPDATE_STATE
+hosted-start: invalid or missing HELPER_UPDATE_STATE
+hosted-start: invalid or missing HELPER_UPDATE_STATE
+----------------------------------------------------------------------
+Ran 18 tests in 0.687s
+
+OK
+hosted-claude-start: invalid or missing SH_CRED_FILE
+hosted-claude-start: invalid or missing SH_CLI
+hosted-start: invalid or missing HELPER_UPDATE_STATE
+----------------------------------------------------------------------
+Ran 34 tests in 26.005s
+
+OK
+----------------------------------------------------------------------
+Ran 17 tests in 1.907s
+
+OK
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+OK
+/home/is3/work/k31-delivery-backlog-p2d-20261204/deploy/test_generate_console_seed.py:124: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/rbt.8Toz1B/tmphk_jsbvp/seed.json' mode='r' encoding='utf-8'>
+  d = json.load(open(self.out))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/is3/work/k31-delivery-backlog-p2d-20261204/deploy/test_generate_console_seed.py:116: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/rbt.8Toz1B/tmpfkwz5ac3/seed.json' mode='r' encoding='utf-8'>
+  d = json.load(open(self.out))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/is3/work/k31-delivery-backlog-p2d-20261204/deploy/test_generate_console_seed.py:64: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/rbt.8Toz1B/tmpz6vpdtt5/seed.json' mode='r' encoding='utf-8'>
+  data = json.load(open(self.out))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/is3/work/k31-delivery-backlog-p2d-20261204/deploy/test_generate_console_seed.py:72: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/rbt.8Toz1B/tmpyj5jcn9q/seed.json' mode='r' encoding='utf-8'>
+  d = json.load(open(self.out))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/is3/work/k31-delivery-backlog-p2d-20261204/deploy/test_generate_console_seed.py:64: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/rbt.8Toz1B/tmpyj5jcn9q/seed.json' mode='r' encoding='utf-8'>
+  data = json.load(open(self.out))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/is3/work/k31-delivery-backlog-p2d-20261204/deploy/test_generate_console_seed.py:100: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/rbt.8Toz1B/tmpkp5uamhg/seed.json' mode='r' encoding='utf-8'>
+  d = json.load(open(self.out))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/is3/work/k31-delivery-backlog-p2d-20261204/deploy/test_generate_console_seed.py:161: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/rbt.8Toz1B/tmpktes782p/seed.json' mode='r' encoding='utf-8'>
+  d = json.load(open(self.out))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+----------------------------------------------------------------------
+Ran 14 tests in 2.100s
+
+OK
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+----------------------------------------------------------------------
+Ran 6 tests in 0.079s
+
+OK
+/home/is3/work/k31-delivery-backlog-p2d-20261204/deploy/test_preview_console.py:78: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/is3/work/k31-delivery-backlog-p2d-20261204/internal/store/console_auth.go' mode='r' encoding='utf-8'>
+  go = open(PROD_GO, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/is3/work/k31-delivery-backlog-p2d-20261204/deploy/test_preview_console.py:83: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/is3/work/k31-delivery-backlog-p2d-20261204/deploy/preview_console_for_principal.py' mode='r' encoding='utf-8'>
+  tool = open(TOOL, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+----------------------------------------------------------------------
+Ran 9 tests in 2.044s
+
+OK
+----------------------------------------------------------------------
+Ran 11 tests in 0.500s
+
+OK
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+----------------------------------------------------------------------
+Ran 12 tests in 0.616s
+
+OK
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/view-state.json", "request_path": ""}
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/view-state.json", "request_path": ""}
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/view-state.json", "request_path": ""}
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/view-state.json", "request_path": ""}
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/view-state.json", "request_path": ""}
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/view-state.json", "request_path": ""}
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/view-state.json", "request_path": ""}
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/view-state.json", "request_path": ""}
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/tmp/rbt.8Toz1B/tmp6yzpa0om/view-state.json", "request_path": ""}
+----------------------------------------------------------------------
+Ran 11 tests in 0.618s
+
+OK
+----------------------------------------------------------------------
+Ran 7 tests in 0.029s
+
+OK
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/view-state.json", "request_path": ""}
+----------------------------------------------------------------------
+Ran 13 tests in 4.497s
+
+OK
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/view-state.json", "request_path": ""}
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/nonexistent/tasks-xyz.json", "request_path": ""}
+----------------------------------------------------------------------
+Ran 50 tests in 0.112s
+
+OK
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/view-state.json", "request_path": ""}
+----------------------------------------------------------------------
+Ran 2 tests in 0.506s
+
+OK
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/view-state.json", "request_path": ""}
+{"event": "view_error", "exception": "HTTPServerError", "target_path": "", "request_path": "/internal/health/auth", "status": 503}
+{"event": "view_error", "exception": "HTTPServerError", "target_path": "", "request_path": "/internal/health/auth", "status": 503}
+{"event": "view_error", "exception": "HTTPServerError", "target_path": "", "request_path": "/internal/health/auth", "status": 503}
+{"event": "view_error", "exception": "HTTPServerError", "target_path": "", "request_path": "/internal/health/auth", "status": 503}
+{"event": "view_error", "exception": "HTTPServerError", "target_path": "", "request_path": "/internal/health/auth", "status": 503}
+{"event": "view_error", "exception": "HTTPServerError", "target_path": "", "request_path": "/internal/health/auth", "status": 503}
+----------------------------------------------------------------------
+Ran 16 tests in 8.127s
+
+OK
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/view-state.json", "request_path": ""}
+----------------------------------------------------------------------
+Ran 9 tests in 2.281s
+
+OK
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/view-state.json", "request_path": ""}
+----------------------------------------------------------------------
+Ran 9 tests in 1.650s
+
+OK
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/view-state.json", "request_path": ""}
+----------------------------------------------------------------------
+Ran 5 tests in 1.400s
+
+OK
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/view-state.json", "request_path": ""}
+----------------------------------------------------------------------
+Ran 6 tests in 1.721s
+
+OK
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/view-state.json", "request_path": ""}
+{"event": "view_error", "exception": "HTTPServerError", "target_path": "", "request_path": "/status", "status": 503}
+----------------------------------------------------------------------
+Ran 3 tests in 2.097s
+
+OK
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/view-state.json", "request_path": ""}
+{"event": "view_error", "exception": "HTTPServerError", "target_path": "", "request_path": "/", "status": 503}
+----------------------------------------------------------------------
+Ran 9 tests in 8.893s
+
+OK
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/view-state.json", "request_path": ""}
+----------------------------------------------------------------------
+Ran 9 tests in 2.501s
+
+OK
+{"event": "view_error", "exception": "FileNotFoundError", "target_path": "/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/view-state.json", "request_path": ""}
+----------------------------------------------------------------------
+Ran 1 test in 1.293s
+
+OK

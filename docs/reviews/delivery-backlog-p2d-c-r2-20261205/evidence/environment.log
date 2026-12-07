@@ -1,0 +1,19 @@
+2026-12-05T22:32:22Z
+go version go1.22.2 linux/amd64
+/home/is3/tools/go1.22.2-official/go/bin/go
+0c400948a291e457233182eb257d63ce42d2adc1f66f2c871a4c4f4032d744f4  /home/is3/tools/go1.22.2-official/go/bin/go
+c53775d41e6fd5002c6055bc3f75df036acad43866c7ef4c2f4d56433745ffc1  /home/is3/.cache/dingwei-pgtest/pgtest-bcd4d3e792c108e5
+Python 3.12.3
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         3.7T  2.9T  629G  83% /
+ 14:32:22 up 82 days, 16:09,  0 user,  load average: 23.73, 19.57, 17.11
+40f8e865a8641c116e1b7785f7e8fae76fd25d6a
+ M internal/m8/delivery_presentation_test.go
+ M internal/m8/hub.go
+ M internal/m8/hub_test.go
+ M internal/m8/terminal.go
+ M openspec/changes/delivery-backlog-p2d/design.md
+ M openspec/changes/delivery-backlog-p2d/specs/delivery-backlog/spec.md
+ M openspec/changes/delivery-backlog-p2d/tasks.md
+?? docs/reviews/delivery-backlog-p2d-c-r2-20261205/
+?? internal/m8/delivery_presentation_identity_regression_test.go

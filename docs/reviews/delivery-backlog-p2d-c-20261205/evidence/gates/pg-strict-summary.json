@@ -1,0 +1,142 @@
+{
+  "internal/store": {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/store",
+    "package_action": "pass",
+    "top_level": {
+      "pass": 485,
+      "fail": 0,
+      "skip": 5
+    },
+    "all_tests_and_subtests": {
+      "pass": 790,
+      "fail": 0,
+      "skip": 5
+    },
+    "failed": [],
+    "skipped": [
+      "TestConsoleTaskLegacyDODMigrationPendingProductionCount",
+      "TestConsoleTaskStartRequiresAcceptanceLinkPendingStartGateRuling",
+      "TestFeishuStickyOldHubMigrationRollbackCompatibility",
+      "TestR10OldR48HubUpgradeAndRollbackOnIsolatedCopy",
+      "TestR10RestartChildAuthority"
+    ]
+  },
+  "internal/m8": {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/m8",
+    "package_action": "pass",
+    "top_level": {
+      "pass": 1132,
+      "fail": 0,
+      "skip": 27
+    },
+    "all_tests_and_subtests": {
+      "pass": 1948,
+      "fail": 0,
+      "skip": 47
+    },
+    "failed": [],
+    "skipped": [
+      "TestBlockerAcrossRealHTTPHelperIPCMCP",
+      "TestChangeEvidenceConsoleBrowser",
+      "TestConsolePlatformPayloadDump",
+      "TestConsoleTaskBoardStartedTaskRestrictionsPendingCaseRecordModel",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/dispatch_sent_receipt_unread",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/claude/receipt_before_admitted_persist",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/dispatch_sent_receipt_unread",
+      "TestDeliveryACKActualCLIAdmissionCrashWindows/codex/receipt_before_admitted_persist",
+      "TestDeliveryACKActualCLICancelAtomicBoundary/claude",
+      "TestDeliveryACKActualCLICancelAtomicBoundary/codex",
+      "TestDeliveryACKActualCLILateWireTerminal",
+      "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/claude",
+      "TestDeliveryACKActualCLILegacyUpgradeKeepsPerDeliveryProvenance/codex",
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude",
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/claude_explicit",
+      "TestDeliveryACKActualCLIQueuedAdmissionAndTerminal/codex",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/claude/drop_injected_confirm",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected",
+      "TestDeliveryACKActualCLIReplaysPredecessorAcrossDisconnect/codex/drop_injected_confirm",
+      "TestDesktopMCPRoundTripAcrossRealHub",
+      "TestDeviceClaimAcrossActualClientAndHub",
+      "TestDeviceClaimAcrossActualClientAndPostgres",
+      "TestEnvelopeReadTimeoutEnvironmentChild",
+      "TestFailureNoticeDriverTurnEndToEnd",
+      "TestGroupReplyMCP",
+      "TestHelper0232MixedVersionEndToEnd",
+      "TestHelperSelfUpdateEndToEnd/install_restart_confirm",
+      "TestHelperSelfUpdateEndToEnd/new_layout_rejected_keeps_factory_and_projects_reason",
+      "TestHelperSelfUpdateEndToEnd/sha_mismatch_keeps_factory",
+      "TestHostedBodySendAcrossRealHub",
+      "TestHostedBodySendSameRequestIDAcrossCLIProcesses",
+      "TestLegacyIngressBurstKeepsFIFOAndCommittedACK",
+      "TestLegacyIngressDefaultCycleLongBusinessKeepsPong",
+      "TestLegacyIngressLimitedWirePongCompetition",
+      "TestLegacyIngressReadPauseResumesWithoutDisconnect",
+      "TestLegacyIngressSmallControlBlockedPhysicalWrite",
+      "TestLegacyIngressSmallControlReadPause",
+      "TestMuxProductHTTP1EightSeats",
+      "TestPilotQuestionAcrossRealHTTPHelperIPCMCP",
+      "TestPilotTemplateAcrossRealHTTPHelperIPCMCP",
+      "TestProjectContextAcrossRealHTTPHelperIPCMCP",
+      "TestR60OutboundControlBackpressureRecoversWithSendStatus",
+      "TestReceiverBacklogSlowQueriesDoNotDelayOriginalDoubleCLI/delay",
+      "TestReceiverBacklogSlowQueriesDoNotDelayOriginalDoubleCLI/hang",
+      "TestSessionHistoryTwentyAgentPublishP99",
+      "TestSpecMCPEndToEnd"
+    ]
+  },
+  "internal/datad": {
+    "package": "github.com/zhangzongchu2019/dingwei/internal/datad",
+    "package_action": "pass",
+    "top_level": {
+      "pass": 41,
+      "fail": 0,
+      "skip": 12
+    },
+    "all_tests_and_subtests": {
+      "pass": 51,
+      "fail": 0,
+      "skip": 12
+    },
+    "failed": [],
+    "skipped": [
+      "TestPGA2ConcurrentUnique",
+      "TestPGACLThreeRoles",
+      "TestPGAssignFull",
+      "TestPGB3CrossTask",
+      "TestPGB4PutAssignInterleave",
+      "TestPGC1CrossTaskConcurrentSameRID",
+      "TestPGC1LockOrderNoDeadlock",
+      "TestPGC1ResponseLossRetry",
+      "TestPGGCFirstResults",
+      "TestPGIntegration",
+      "TestPGMigrateOnly",
+      "TestPGRoleNoLeak"
+    ]
+  },
+  "cmd/workpulse": {
+    "package": "github.com/zhangzongchu2019/dingwei/cmd/workpulse",
+    "package_action": "pass",
+    "top_level": {
+      "pass": 199,
+      "fail": 0,
+      "skip": 8
+    },
+    "all_tests_and_subtests": {
+      "pass": 326,
+      "fail": 0,
+      "skip": 8
+    },
+    "failed": [],
+    "skipped": [
+      "TestDCRAdditiveMigrationOldBinaryAndForward",
+      "TestHLCBindFailure",
+      "TestHLCFaultProcessMatrix",
+      "TestHLCLoadMatrix",
+      "TestHLCS007Full",
+      "TestNPSessionPG8To9AndR50BinaryCompatibility",
+      "TestR31OldBinarySchemaReadCompatibility",
+      "TestR64AArchiveChild"
+    ]
+  }
+}

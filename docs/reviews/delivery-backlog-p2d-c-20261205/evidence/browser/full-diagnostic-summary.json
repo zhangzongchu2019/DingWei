@@ -1,0 +1,40 @@
+{
+  "full-diagnostic.receipt": {
+    "commit_sha": "a020756974ef8904a76bceda99f3f544229a2205",
+    "aggregate_rc": 3,
+    "suite_count": 98,
+    "rc_counts": {
+      "0": 74,
+      "1": 13,
+      "2": 6,
+      "3": 5
+    },
+    "nonzero": {
+      "console_receiver_backlog_webkit": 2,
+      "feishu_contacts": 1,
+      "renderer_inject_safety_webkit": 2,
+      "history_capacity_webkit": 1,
+      "console_ext_mention_webkit": 2,
+      "console_feishu_contacts_panel": 1,
+      "default_rules_webkit": 1,
+      "renderer_idle_stream_http2_webkit": 1,
+      "renderer_idle_stream_webkit": 1,
+      "console_safari_ux_chromium": 1,
+      "console_safari_ux_webkit": 1,
+      "console_hide_dissolved_webkit": 2,
+      "renderer_history_live_order_webkit": 3,
+      "feishu_account": 1,
+      "console_pwa_webkit": 3,
+      "console_pwa_real_webkit": 3,
+      "console_temp_group_menu_webkit": 1,
+      "renderer_flood_stress": 1,
+      "renderer_cli_view": 2,
+      "renderer_delivery_status": 2,
+      "renderer_delivery_withdraw_webkit": 3,
+      "inbox_lag_webkit": 3,
+      "console_specs_browser": 1,
+      "console_view_startup_webkit": 1
+    },
+    "flood_loadavg": {}
+  }
+}

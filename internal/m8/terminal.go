@@ -1013,10 +1013,14 @@ func (h *Hub) publishDeliveryUpdate(keyID, sessionName, messageID, deliveryID, d
 }
 
 func (h *Hub) publishDeliveryUpdateWithMetadata(keyID, sessionName, messageID, deliveryID, deliveryState, stage, status, reason string, metadata map[string]any) {
+	h.publishDeliveryUpdateWithMetadataAndPublicState(keyID, sessionName, messageID, deliveryID, deliveryState, stage, status, reason, metadata, false)
+}
+
+func (h *Hub) publishDeliveryUpdateWithMetadataAndPublicState(keyID, sessionName, messageID, deliveryID, deliveryState, stage, status, reason string, metadata map[string]any, includePublicState bool) {
 	if keyID == "" || sessionName == "" || messageID == "" || deliveryID == "" {
 		return
 	}
-	event := deliveryUpdateEvent(messageID, deliveryID, deliveryState, stage, status, reason, h.now().UTC())
+	event := deliveryUpdateEventWithPublicState(messageID, deliveryID, deliveryState, stage, status, reason, h.now().UTC(), includePublicState)
 	for k, v := range metadata {
 		event[k] = v
 	}
@@ -1040,6 +1044,25 @@ func deliveryUpdateEvent(messageID, deliveryID, deliveryState, stage, status, re
 	if status != "" {
 		event["delivery_status"] = status
 	}
+	return event
+}
+
+// deliveryUpdateEventWithPublicState keeps the four P2d fields additive to the
+// legacy event. Callers without the immutable SessionDelivery identities must
+// pass false; in particular the old View cancel entry has no such proof.
+func deliveryUpdateEventWithPublicState(messageID, deliveryID, deliveryState, stage, status, reason string, now time.Time, includePublicState bool) map[string]any {
+	event := deliveryUpdateEvent(messageID, deliveryID, deliveryState, stage, status, reason, now)
+	if !includePublicState {
+		return event
+	}
+	publicState := publicDeliveryState(deliveryState)
+	// Console reads the same public Hub projection as send.py. Queue position
+	// is unknown here: computing it on the publish path would add queue storage
+	// waiting to delivery, so null is intentional and is not queue position 0.
+	event["delivery_state"] = publicState
+	event["queue_position"] = nil
+	event["terminal_reason"] = publicDeliveryTerminalReason(publicState, reason)
+	event["withdrawn"] = publicState == "withdrawn"
 	return event
 }
 

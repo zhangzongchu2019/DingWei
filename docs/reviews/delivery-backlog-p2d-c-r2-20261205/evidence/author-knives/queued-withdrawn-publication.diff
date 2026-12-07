@@ -1,0 +1,14 @@
+diff --git a/internal/m8/delivery_withdraw.go b/internal/m8/delivery_withdraw.go
+index a334ca35a..b0826591a 100644
+--- a/internal/m8/delivery_withdraw.go
++++ b/internal/m8/delivery_withdraw.go
+@@ -147,9 +147,6 @@ func (h *Hub) handleDeliveryWithdrawControl(ctx context.Context, c *sessionClien
+ 		result = "unknown"
+ 	}
+ 	if result != "withdrawing" || intent == nil {
+-		if result == "withdrawn" || result == "already_withdrawn" {
+-			h.publishDeliveryUpdateForDelivery(*delivery, "withdrawn", "helper_received", "withdrawn", "")
+-		}
+ 		h.writeDeliveryWithdrawResult(bounded, c, id, nonce, result)
+ 		return true
+ 	}

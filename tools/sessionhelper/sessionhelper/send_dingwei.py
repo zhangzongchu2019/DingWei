@@ -272,6 +272,21 @@ def delivery_state_notice(out):
     return text
 
 
+def checked_withdraw_cli_result(out, delivery_id):
+    base={'ok','status','delivery_id','withdrawn'}
+    statuses={'withdrawn','already_withdrawn','withdrawing','not_withdrawable','upgrade_required','denied','unknown','unsupported'}
+    if not isinstance(out,dict) or set(out) not in (base,base|{'delivery_state','terminal_reason'}):
+        return {'ok':False,'status':'unknown','delivery_id':delivery_id,'withdrawn':False,'delivery_state':'unknown','terminal_reason':None}
+    status=out.get('status');terminal=status in ('withdrawn','already_withdrawn')
+    expected_state='withdrawn' if terminal else 'withdrawing' if status=='withdrawing' else 'unknown'
+    expected_reason='withdrawn_by_sender' if terminal else None
+    if (status not in statuses or out.get('delivery_id')!=delivery_id or type(out.get('ok')) is not bool
+            or type(out.get('withdrawn')) is not bool or out['ok']!=terminal or out['withdrawn']!=terminal
+            or out.get('delivery_state',expected_state)!=expected_state or out.get('terminal_reason',expected_reason)!=expected_reason):
+        return {'ok':False,'status':'unknown','delivery_id':delivery_id,'withdrawn':False,'delivery_state':'unknown','terminal_reason':None}
+    return dict(out,delivery_state=expected_state,terminal_reason=expected_reason)
+
+
 def main() -> None:
     args=sys.argv[1:];rid=None
     if '--request-id' in args:
@@ -285,13 +300,17 @@ def main() -> None:
         resp=ipc_send('','',args[1],withdraw=True)
         out=resp.get('outcome')
         if not isinstance(out,dict):out={'ok':False,'status':'unsupported' if resp.get('ok') is False else 'unknown','delivery_id':args[1],'withdrawn':False}
-        status=out.get('status')
-        if status not in ('withdrawn','already_withdrawn','withdrawing','not_withdrawable','upgrade_required','denied','unknown','unsupported'):
-            out={'ok':False,'status':'unknown','delivery_id':args[1],'withdrawn':False};status='unknown'
+        out=checked_withdraw_cli_result(out,args[1]);status=out['status']
         print(json.dumps(out,ensure_ascii=False))
-        if status=='upgrade_required':print('接收方 helper 版本过旧，无法保证撤回；请升级后使用原 delivery_id 重试',file=sys.stderr)
+        if status=='upgrade_required':print('接收方 helper 版本过旧，无法保证撤回；请升级后使用原 delivery_id 重试；未自动重发消息',file=sys.stderr)
         elif status in ('withdrawn','already_withdrawn'):print('已撤回；未自动重发消息',file=sys.stderr)
         elif status=='withdrawing':print('撤回意图已持久保存，等待接收方确认；未自动重发消息',file=sys.stderr)
+        elif status=='not_withdrawable':print('当前状态不可撤回；未自动重发消息',file=sys.stderr)
+        elif status=='denied':print('无权撤回或投递不存在；未自动重发消息',file=sys.stderr)
+        elif status=='unsupported':print('当前 helper 不支持撤回；未自动重发消息',file=sys.stderr)
+        else:print('撤回结果未知；未自动重发消息',file=sys.stderr)
+        state_notice=delivery_state_notice(out)
+        if state_notice:print(state_notice,file=sys.stderr)
         sys.exit(0 if status in ('withdrawn','already_withdrawn') else 2 if status in ('withdrawing','unknown') else 1)
     if len(args)==2 and args[0]=='--backlog':
         import re

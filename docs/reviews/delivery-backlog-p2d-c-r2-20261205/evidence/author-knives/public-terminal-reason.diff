@@ -1,0 +1,13 @@
+diff --git a/internal/m8/delivery_status_projection.go b/internal/m8/delivery_status_projection.go
+index 7ebde8e3d..90bc4acd6 100644
+--- a/internal/m8/delivery_status_projection.go
++++ b/internal/m8/delivery_status_projection.go
+@@ -23,7 +23,7 @@ func publicDeliveryTerminalReason(state, lastError string) any {
+ 	case "withdrawn":
+ 		return "withdrawn_by_sender"
+ 	case "dead":
+-		if model.DeliveryFailureReasonAllowed(lastError) || lastError == "session_unavailable" {
++		if model.DeliveryFailureReasonAllowed(lastError) || true {
+ 			return lastError
+ 		}
+ 	}

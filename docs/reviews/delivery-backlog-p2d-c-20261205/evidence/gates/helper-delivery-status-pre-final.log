@@ -1,0 +1,35 @@
+...[ipc_send] to=peer#fixture bytes=9
+..[ipc_listener] listening on /tmp/lag-ipc-qekcu0qb/ipc.sock
+[ipc_listener] listening on /tmp/lag-ipc-qekcu0qb/ipc.sock
+[ipc_listener] listening on /tmp/lag-ipc-qekcu0qb/ipc.sock
+....Executing <Task pending name='Task-49' coro=<DeliveryStatusTest.test_status_enrichment_is_bounded_and_preserves_local_outcome() running at /home/is3/work/k31-delivery-backlog-p2d-20261204/tools/sessionhelper/tests/test_delivery_status.py:135> wait_for=<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/lib/python3.12/asyncio/futures.py:387, Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.423 seconds
+...DBL_COMPAT_ROW {"client": "r691b", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "accepted-local", "extra": false, "rc": 0}
+DBL_COMPAT_ROW {"client": "r691b", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "accepted-local", "extra": true, "rc": 0}
+DBL_COMPAT_ROW {"client": "r691b", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "accepted-hub", "extra": false, "rc": 0}
+DBL_COMPAT_ROW {"client": "r691b", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "accepted-hub", "extra": true, "rc": 0}
+DBL_COMPAT_ROW {"client": "r691b", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "unknown", "extra": false, "rc": 2}
+DBL_COMPAT_ROW {"client": "r691b", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "unknown", "extra": true, "rc": 2}
+DBL_COMPAT_ROW {"client": "r691b", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "definitive", "extra": false, "rc": 1}
+DBL_COMPAT_ROW {"client": "r691b", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "definitive", "extra": true, "rc": 1}
+DBL_COMPAT_ROW {"client": "r701", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "accepted-local", "extra": false, "rc": 0}
+DBL_COMPAT_ROW {"client": "r701", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "accepted-local", "extra": true, "rc": 0}
+DBL_COMPAT_ROW {"client": "r701", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "accepted-hub", "extra": false, "rc": 0}
+DBL_COMPAT_ROW {"client": "r701", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "accepted-hub", "extra": true, "rc": 0}
+DBL_COMPAT_ROW {"client": "r701", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "unknown", "extra": false, "rc": 2}
+DBL_COMPAT_ROW {"client": "r701", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "unknown", "extra": true, "rc": 2}
+DBL_COMPAT_ROW {"client": "r701", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "definitive", "extra": false, "rc": 1}
+DBL_COMPAT_ROW {"client": "r701", "source_sha256": "7a8b81b54579443571c23c022986deef91121b870c59e6faa0630ac7cfc3b1fd", "kind": "definitive", "extra": true, "rc": 1}
+DBL_COMPAT_ROW {"client": "candidate", "source_sha256": "d1c627b2b75844bcf4c4faf70997567dc78d49b27f95d0087f7383a41de91e0d", "kind": "accepted-local", "extra": false, "rc": 0}
+DBL_COMPAT_ROW {"client": "candidate", "source_sha256": "d1c627b2b75844bcf4c4faf70997567dc78d49b27f95d0087f7383a41de91e0d", "kind": "accepted-local", "extra": true, "rc": 0}
+DBL_COMPAT_ROW {"client": "candidate", "source_sha256": "d1c627b2b75844bcf4c4faf70997567dc78d49b27f95d0087f7383a41de91e0d", "kind": "accepted-hub", "extra": false, "rc": 0}
+DBL_COMPAT_ROW {"client": "candidate", "source_sha256": "d1c627b2b75844bcf4c4faf70997567dc78d49b27f95d0087f7383a41de91e0d", "kind": "accepted-hub", "extra": true, "rc": 0}
+DBL_COMPAT_ROW {"client": "candidate", "source_sha256": "d1c627b2b75844bcf4c4faf70997567dc78d49b27f95d0087f7383a41de91e0d", "kind": "unknown", "extra": false, "rc": 2}
+DBL_COMPAT_ROW {"client": "candidate", "source_sha256": "d1c627b2b75844bcf4c4faf70997567dc78d49b27f95d0087f7383a41de91e0d", "kind": "unknown", "extra": true, "rc": 2}
+DBL_COMPAT_ROW {"client": "candidate", "source_sha256": "d1c627b2b75844bcf4c4faf70997567dc78d49b27f95d0087f7383a41de91e0d", "kind": "definitive", "extra": false, "rc": 1}
+DBL_COMPAT_ROW {"client": "candidate", "source_sha256": "d1c627b2b75844bcf4c4faf70997567dc78d49b27f95d0087f7383a41de91e0d", "kind": "definitive", "extra": true, "rc": 1}
+.Executing <Task pending name='Task-59' coro=<ReceiverBacklogDurableStatusTest.test_local_acceptance_immediate_and_status_readonly_after_revoke() running at /home/is3/work/k31-delivery-backlog-p2d-20261204/tools/sessionhelper/tests/test_delivery_status.py:328> wait_for=<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/lib/python3.12/asyncio/futures.py:387, Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.185 seconds
+........
+----------------------------------------------------------------------
+Ran 21 tests in 5.523s
+
+OK

@@ -1,0 +1,17 @@
+PASS DBL_PANEL_PRESENT
+PASS DBL_VISIBLE_SEPARATE_COUNTS
+PASS DBL_NO_STORE
+FAIL DBL_UNKNOWN_NOT_ZERO AssertionError [ERR_ASSERTION]: DBL_UNKNOWN_NOT_ZERO 排队提示：Hub排队 5 条；本地待注入 未知 条；忙态未知；已知最老等待 1900 秒
+    at /home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/console-receiver-backlog-regression.js:41:205
+    at async check (/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/console-receiver-backlog-regression.js:28:57)
+    at async /home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/console-receiver-backlog-regression.js:41:2
+FAIL DBL_LOCAL_EXPIRY_NOT_FRESH_ZERO AssertionError [ERR_ASSERTION]: DBL_LOCAL_EXPIRY_NOT_FRESH_ZERO 排队提示：Hub排队 5 条；本地待注入 0 条；空闲；已知最老等待 1900 秒
+    at /home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/console-receiver-backlog-regression.js:42:267
+    at async check (/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/console-receiver-backlog-regression.js:28:57)
+    at async /home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/console-receiver-backlog-regression.js:42:2
+PASS DBL_SUBJECT_MISMATCH
+PASS DBL_LONG_TURN_AND_ALERT
+PASS DBL_READ_FAILURE_UNKNOWN
+PASS DBL_FIVE_NEIGHBOR_DRAFTS_AND_FRAMES
+PASS DBL_PLATFORM_TAB_AND_NO_POST
+DBL_BROWSER_RESULT {"engine":"chromium","passed":8,"failed":2,"mutation":"stale"}

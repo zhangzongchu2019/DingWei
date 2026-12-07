@@ -1,0 +1,530 @@
+DIAGNOSTIC_ONLY: canonical WebKit preflight already recorded rc3; continuing to real suite bodies
+
+=== browser suite: console_receiver_backlog_chromium ===
+PASS DBL_PANEL_PRESENT
+PASS DBL_VISIBLE_SEPARATE_COUNTS
+PASS DBL_NO_STORE
+PASS DBL_UNKNOWN_NOT_ZERO
+PASS DBL_LOCAL_EXPIRY_NOT_FRESH_ZERO
+PASS DBL_SUBJECT_MISMATCH
+PASS DBL_LONG_TURN_AND_ALERT
+PASS DBL_READ_FAILURE_UNKNOWN
+PASS DBL_FIVE_NEIGHBOR_DRAFTS_AND_FRAMES
+PASS DBL_PLATFORM_TAB_AND_NO_POST
+DBL_BROWSER_RESULT {"engine":"chromium","passed":10,"failed":0,"mutation":""}
+
+=== browser suite: console_receiver_backlog_webkit ===
+browserType.launch: 
+╔══════════════════════════════════════════════════════╗
+║ Host system is missing dependencies to run browsers. ║
+║ Please install them with the following command:      ║
+║                                                      ║
+║     sudo npx playwright install-deps                 ║
+║                                                      ║
+║ Alternatively, use apt:                              ║
+║     sudo apt-get install libxslt1.1\                 ║
+║         libwoff1\                                    ║
+║         libvpx9\                                     ║
+║         libevent-2.1-7t64\                           ║
+║         libgstreamer-plugins-base1.0-0\              ║
+║         libgstreamer-gl1.0-0\                        ║
+║         libgstreamer-plugins-bad1.0-0\               ║
+║         libharfbuzz-icu0\                            ║
+║         libenchant-2-2\                              ║
+║         libsecret-1-0\                               ║
+║         libhyphen0\                                  ║
+║         libmanette-0.2-0\                            ║
+║         libflite1\                                   ║
+║         libgles2\                                    ║
+║         gstreamer1.0-libav                           ║
+║                                                      ║
+║ <3 Playwright Team                                   ║
+╚══════════════════════════════════════════════════════╝
+    at /home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/console-receiver-backlog-regression.js:27:29
+
+=== browser suite: feishu_contacts ===
+page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'sha256-eq6KthjuiJJ7SIOQVn1+vmfqmS2xOmUQQ0ZiqXnujFQ='".
+
+    at eval (<anonymous>)
+    at predicate (eval at evaluate (:226:30), <anonymous>:11:37)
+    at next (eval at evaluate (:226:30), <anonymous>:32:31)
+    at /home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/feishu-contact-regression.js:9:1281
+
+=== browser suite: renderer_inject_safety_chromium ===
+ENGINE chromium 127.0.6533.17
+PASS draft queue/cursor/notice/no POST
+PASS abort/selection/IME boundaries
+PASS startup/lease expiry/page lifecycle readiness
+PASS delayed View activity / real helper fast revocation / zero write claim
+PASS old epoch/neighbor/readonly
+
+=== browser suite: renderer_inject_safety_webkit ===
+browserType.launch: 
+╔══════════════════════════════════════════════════════╗
+║ Host system is missing dependencies to run browsers. ║
+║ Please install them with the following command:      ║
+║                                                      ║
+║     sudo npx playwright install-deps                 ║
+║                                                      ║
+║ Alternatively, use apt:                              ║
+║     sudo apt-get install libxslt1.1\                 ║
+║         libwoff1\                                    ║
+║         libvpx9\                                     ║
+║         libevent-2.1-7t64\                           ║
+║         libgstreamer-plugins-base1.0-0\              ║
+║         libgstreamer-gl1.0-0\                        ║
+║         libgstreamer-plugins-bad1.0-0\               ║
+║         libharfbuzz-icu0\                            ║
+║         libenchant-2-2\                              ║
+║         libsecret-1-0\                               ║
+║         libhyphen0\                                  ║
+║         libmanette-0.2-0\                            ║
+║         libflite1\                                   ║
+║         libgles2\                                    ║
+║         gstreamer1.0-libav                           ║
+║                                                      ║
+║ <3 Playwright Team                                   ║
+╚══════════════════════════════════════════════════════╝
+    at /home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/renderer-inject-safety-regression.js:24:29
+
+=== browser suite: history_capacity_chromium ===
+PASS HCG classification
+PASS HCG dedup
+PASS HCG kind-barrier
+PASS HCG nonadjacent
+PASS HCG grow
+PASS HCG bounded
+PASS HCG paging-failures
+PASS HCG known-boundary
+PASS HCG neighbors
+TOTAL 9 chromium history capacity checks
+
+=== browser suite: history_capacity_webkit ===
+browserType.launch: 
+╔══════════════════════════════════════════════════════╗
+║ Host system is missing dependencies to run browsers. ║
+║ Please install them with the following command:      ║
+║                                                      ║
+║     sudo npx playwright install-deps                 ║
+║                                                      ║
+║ Alternatively, use apt:                              ║
+║     sudo apt-get install libxslt1.1\                 ║
+║         libwoff1\                                    ║
+║         libvpx9\                                     ║
+║         libevent-2.1-7t64\                           ║
+║         libgstreamer-plugins-base1.0-0\              ║
+║         libgstreamer-gl1.0-0\                        ║
+║         libgstreamer-plugins-bad1.0-0\               ║
+║         libharfbuzz-icu0\                            ║
+║         libenchant-2-2\                              ║
+║         libsecret-1-0\                               ║
+║         libhyphen0\                                  ║
+║         libmanette-0.2-0\                            ║
+║         libflite1\                                   ║
+║         libgles2\                                    ║
+║         gstreamer1.0-libav                           ║
+║                                                      ║
+║ <3 Playwright Team                                   ║
+╚══════════════════════════════════════════════════════╝
+    at /home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/history-capacity-gap-regression.js:54:29
+
+=== browser suite: console_ext_mention_chromium ===
+CEM_SCRIPT_REQUEST /console/pwa/client.js
+CEM_DRAG {"round":0,"before":"李炳隆","selection":"李炳隆","nodeAlive":true}
+CEM_DRAG {"round":1,"before":"李炳隆","selection":"李炳隆","nodeAlive":true}
+CEM_DRAG {"round":2,"before":"李炳隆","selection":"李炳隆","nodeAlive":true}
+PASS CEM1 drag mouseup and refresh preserve selected name
+PASS CEM2 copy full name success and failure feedback
+PASS CEM3 no conversation gives visible hint
+PASS CEM4 ordinary row click still opens detail
+PASS CEM5 mention inserts at caret in real renderer and retains neighbors
+PASS CEM6 read-only and forged instance/source/origin do not insert
+PASS CEM7 no business POST or page error
+CONSOLE_EXT_MENTION_RESULT {"engine":"chromium","passed":7,"failures":0,"cut":""}
+
+=== browser suite: console_ext_mention_webkit ===
+browserType.launch: 
+╔══════════════════════════════════════════════════════╗
+║ Host system is missing dependencies to run browsers. ║
+║ Please install them with the following command:      ║
+║                                                      ║
+║     sudo npx playwright install-deps                 ║
+║                                                      ║
+║ Alternatively, use apt:                              ║
+║     sudo apt-get install libxslt1.1\                 ║
+║         libwoff1\                                    ║
+║         libvpx9\                                     ║
+║         libevent-2.1-7t64\                           ║
+║         libgstreamer-plugins-base1.0-0\              ║
+║         libgstreamer-gl1.0-0\                        ║
+║         libgstreamer-plugins-bad1.0-0\               ║
+║         libharfbuzz-icu0\                            ║
+║         libenchant-2-2\                              ║
+║         libsecret-1-0\                               ║
+║         libhyphen0\                                  ║
+║         libmanette-0.2-0\                            ║
+║         libflite1\                                   ║
+║         libgles2\                                    ║
+║         gstreamer1.0-libav                           ║
+║                                                      ║
+║ <3 Playwright Team                                   ║
+╚══════════════════════════════════════════════════════╝
+    at /home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/console-ext-mention-regression.js:37:29 {
+  name: 'Error'
+}
+
+=== browser suite: console_feishu_contacts_panel ===
+go: downloading github.com/jackc/pgx/v5 v5.7.1
+go: downloading golang.org/x/text v0.19.0
+go: downloading golang.org/x/crypto v0.28.0
+go: downloading golang.org/x/sys v0.28.0
+go: downloading modernc.org/libc v1.55.3
+go: downloading github.com/coder/websocket v1.8.13
+go: downloading gopkg.in/yaml.v3 v3.0.1
+go: downloading github.com/larksuite/oapi-sdk-go/v3 v3.9.7
+go: downloading github.com/jackc/puddle/v2 v2.2.2
+go: downloading github.com/jackc/pgpassfile v1.0.0
+go: downloading github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761
+go: downloading golang.org/x/sync v0.8.0
+go: downloading github.com/gorilla/websocket v1.5.0
+go: downloading github.com/gogo/protobuf v1.3.2
+third_party/modernc-sqlite/bind_blob_musl.go:12:2: modernc.org/libc@v1.55.3: Get "https://storage.googleapis.com/proxy-golang-org-prod/2f753c28bdf62460-modernc.org:libc-v1.55.3.zip?Expires=1796550051&GoogleAccessId=gcs-urlsigner-prod%40golang-modproxy.iam.gserviceaccount.com&Signature=E75ZAHfDhtM67PhUEx5bToTZkWAutVhpSaA2yIlr0A6PqD3DCzsvmsp%2FIYxo2oOH8w6q%2FwDIV4cpP4TfVE2b9YVmiixf%2FdU%2FtK4qGENVtdqJKaW2hRIlOjt1vA7jd%2BdTYT09gUIG0K9c00iOiDzniWOE4FKIcu7CP22FoGazIjqJibVmePVEW6xVNEEnBJH%2B0gPc8dJsa1S8PhaO1eNGvQ5RYRsFDGKN08hkT9Z8mM43tKx3g%2FUCJW7wggHMpQHP9jFRo1ghIxqNhwxvF%2BQUj8C3d7b1SeknxCAhgPufZChkGYxhEAI%2Bp78gQ1N81spSeQiUsxh0HudRwhj8aVP%2FPQ%3D%3D": read tcp 58.251.94.69:52366->142.251.218.27:443: read: connection reset by peer
+third_party/modernc-sqlite/mutex.go:12:2: modernc.org/libc@v1.55.3: Get "https://storage.googleapis.com/proxy-golang-org-prod/2f753c28bdf62460-modernc.org:libc-v1.55.3.zip?Expires=1796550051&GoogleAccessId=gcs-urlsigner-prod%40golang-modproxy.iam.gserviceaccount.com&Signature=E75ZAHfDhtM67PhUEx5bToTZkWAutVhpSaA2yIlr0A6PqD3DCzsvmsp%2FIYxo2oOH8w6q%2FwDIV4cpP4TfVE2b9YVmiixf%2FdU%2FtK4qGENVtdqJKaW2hRIlOjt1vA7jd%2BdTYT09gUIG0K9c00iOiDzniWOE4FKIcu7CP22FoGazIjqJibVmePVEW6xVNEEnBJH%2B0gPc8dJsa1S8PhaO1eNGvQ5RYRsFDGKN08hkT9Z8mM43tKx3g%2FUCJW7wggHMpQHP9jFRo1ghIxqNhwxvF%2BQUj8C3d7b1SeknxCAhgPufZChkGYxhEAI%2Bp78gQ1N81spSeQiUsxh0HudRwhj8aVP%2FPQ%3D%3D": read tcp 58.251.94.69:52366->142.251.218.27:443: read: connection reset by peer
+node:child_process:955
+    throw err;
+    ^
+
+Error: Command failed: go run ./view-service/console-hosted-page-fixture
+go: downloading github.com/jackc/pgx/v5 v5.7.1
+go: downloading golang.org/x/text v0.19.0
+go: downloading golang.org/x/crypto v0.28.0
+go: downloading golang.org/x/sys v0.28.0
+go: downloading modernc.org/libc v1.55.3
+go: downloading github.com/coder/websocket v1.8.13
+go: downloading gopkg.in/yaml.v3 v3.0.1
+go: downloading github.com/larksuite/oapi-sdk-go/v3 v3.9.7
+go: downloading github.com/jackc/puddle/v2 v2.2.2
+go: downloading github.com/jackc/pgpassfile v1.0.0
+go: downloading github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761
+go: downloading golang.org/x/sync v0.8.0
+go: downloading github.com/gorilla/websocket v1.5.0
+go: downloading github.com/gogo/protobuf v1.3.2
+third_party/modernc-sqlite/bind_blob_musl.go:12:2: modernc.org/libc@v1.55.3: Get "https://storage.googleapis.com/proxy-golang-org-prod/2f753c28bdf62460-modernc.org:libc-v1.55.3.zip?Expires=1796550051&GoogleAccessId=gcs-urlsigner-prod%40golang-modproxy.iam.gserviceaccount.com&Signature=E75ZAHfDhtM67PhUEx5bToTZkWAutVhpSaA2yIlr0A6PqD3DCzsvmsp%2FIYxo2oOH8w6q%2FwDIV4cpP4TfVE2b9YVmiixf%2FdU%2FtK4qGENVtdqJKaW2hRIlOjt1vA7jd%2BdTYT09gUIG0K9c00iOiDzniWOE4FKIcu7CP22FoGazIjqJibVmePVEW6xVNEEnBJH%2B0gPc8dJsa1S8PhaO1eNGvQ5RYRsFDGKN08hkT9Z8mM43tKx3g%2FUCJW7wggHMpQHP9jFRo1ghIxqNhwxvF%2BQUj8C3d7b1SeknxCAhgPufZChkGYxhEAI%2Bp78gQ1N81spSeQiUsxh0HudRwhj8aVP%2FPQ%3D%3D": read tcp 58.251.94.69:52366->142.251.218.27:443: read: connection reset by peer
+third_party/modernc-sqlite/mutex.go:12:2: modernc.org/libc@v1.55.3: Get "https://storage.googleapis.com/proxy-golang-org-prod/2f753c28bdf62460-modernc.org:libc-v1.55.3.zip?Expires=1796550051&GoogleAccessId=gcs-urlsigner-prod%40golang-modproxy.iam.gserviceaccount.com&Signature=E75ZAHfDhtM67PhUEx5bToTZkWAutVhpSaA2yIlr0A6PqD3DCzsvmsp%2FIYxo2oOH8w6q%2FwDIV4cpP4TfVE2b9YVmiixf%2FdU%2FtK4qGENVtdqJKaW2hRIlOjt1vA7jd%2BdTYT09gUIG0K9c00iOiDzniWOE4FKIcu7CP22FoGazIjqJibVmePVEW6xVNEEnBJH%2B0gPc8dJsa1S8PhaO1eNGvQ5RYRsFDGKN08hkT9Z8mM43tKx3g%2FUCJW7wggHMpQHP9jFRo1ghIxqNhwxvF%2BQUj8C3d7b1SeknxCAhgPufZChkGYxhEAI%2Bp78gQ1N81spSeQiUsxh0HudRwhj8aVP%2FPQ%3D%3D": read tcp 58.251.94.69:52366->142.251.218.27:443: read: connection reset by peer
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execFileSync (node:child_process:952:15)
+    at Object.<anonymous> (/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/console-feishu-contacts-panel-regression.js:9:10)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19) {
+  status: 1,
+  signal: null,
+  output: [
+    null,
+    '',
+    'go: downloading github.com/jackc/pgx/v5 v5.7.1\n' +
+      'go: downloading golang.org/x/text v0.19.0\n' +
+      'go: downloading golang.org/x/crypto v0.28.0\n' +
+      'go: downloading golang.org/x/sys v0.28.0\n' +
+      'go: downloading modernc.org/libc v1.55.3\n' +
+      'go: downloading github.com/coder/websocket v1.8.13\n' +
+      'go: downloading gopkg.in/yaml.v3 v3.0.1\n' +
+      'go: downloading github.com/larksuite/oapi-sdk-go/v3 v3.9.7\n' +
+      'go: downloading github.com/jackc/puddle/v2 v2.2.2\n' +
+      'go: downloading github.com/jackc/pgpassfile v1.0.0\n' +
+      'go: downloading github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761\n' +
+      'go: downloading golang.org/x/sync v0.8.0\n' +
+      'go: downloading github.com/gorilla/websocket v1.5.0\n' +
+      'go: downloading github.com/gogo/protobuf v1.3.2\n' +
+      'third_party/modernc-sqlite/bind_blob_musl.go:12:2: modernc.org/libc@v1.55.3: Get "https://storage.googleapis.com/proxy-golang-org-prod/2f753c28bdf62460-modernc.org:libc-v1.55.3.zip?Expires=1796550051&GoogleAccessId=gcs-urlsigner-prod%40golang-modproxy.iam.gserviceaccount.com&Signature=E75ZAHfDhtM67PhUEx5bToTZkWAutVhpSaA2yIlr0A6PqD3DCzsvmsp%2FIYxo2oOH8w6q%2FwDIV4cpP4TfVE2b9YVmiixf%2FdU%2FtK4qGENVtdqJKaW2hRIlOjt1vA7jd%2BdTYT09gUIG0K9c00iOiDzniWOE4FKIcu7CP22FoGazIjqJibVmePVEW6xVNEEnBJH%2B0gPc8dJsa1S8PhaO1eNGvQ5RYRsFDGKN08hkT9Z8mM43tKx3g%2FUCJW7wggHMpQHP9jFRo1ghIxqNhwxvF%2BQUj8C3d7b1SeknxCAhgPufZChkGYxhEAI%2Bp78gQ1N81spSeQiUsxh0HudRwhj8aVP%2FPQ%3D%3D": read tcp 58.251.94.69:52366->142.251.218.27:443: read: connection reset by peer\n' +
+      'third_party/modernc-sqlite/mutex.go:12:2: modernc.org/libc@v1.55.3: Get "https://storage.googleapis.com/proxy-golang-org-prod/2f753c28bdf62460-modernc.org:libc-v1.55.3.zip?Expires=1796550051&GoogleAccessId=gcs-urlsigner-prod%40golang-modproxy.iam.gserviceaccount.com&Signature=E75ZAHfDhtM67PhUEx5bToTZkWAutVhpSaA2yIlr0A6PqD3DCzsvmsp%2FIYxo2oOH8w6q%2FwDIV4cpP4TfVE2b9YVmiixf%2FdU%2FtK4qGENVtdqJKaW2hRIlOjt1vA7jd%2BdTYT09gUIG0K9c00iOiDzniWOE4FKIcu7CP22FoGazIjqJibVmePVEW6xVNEEnBJH%2B0gPc8dJsa1S8PhaO1eNGvQ5RYRsFDGKN08hkT9Z8mM43tKx3g%2FUCJW7wggHMpQHP9jFRo1ghIxqNhwxvF%2BQUj8C3d7b1SeknxCAhgPufZChkGYxhEAI%2Bp78gQ1N81spSeQiUsxh0HudRwhj8aVP%2FPQ%3D%3D": read tcp 58.251.94.69:52366->142.251.218.27:443: read: connection reset by peer\n'
+  ],
+  pid: 1623382,
+  stdout: '',
+  stderr: 'go: downloading github.com/jackc/pgx/v5 v5.7.1\n' +
+    'go: downloading golang.org/x/text v0.19.0\n' +
+    'go: downloading golang.org/x/crypto v0.28.0\n' +
+    'go: downloading golang.org/x/sys v0.28.0\n' +
+    'go: downloading modernc.org/libc v1.55.3\n' +
+    'go: downloading github.com/coder/websocket v1.8.13\n' +
+    'go: downloading gopkg.in/yaml.v3 v3.0.1\n' +
+    'go: downloading github.com/larksuite/oapi-sdk-go/v3 v3.9.7\n' +
+    'go: downloading github.com/jackc/puddle/v2 v2.2.2\n' +
+    'go: downloading github.com/jackc/pgpassfile v1.0.0\n' +
+    'go: downloading github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761\n' +
+    'go: downloading golang.org/x/sync v0.8.0\n' +
+    'go: downloading github.com/gorilla/websocket v1.5.0\n' +
+    'go: downloading github.com/gogo/protobuf v1.3.2\n' +
+    'third_party/modernc-sqlite/bind_blob_musl.go:12:2: modernc.org/libc@v1.55.3: Get "https://storage.googleapis.com/proxy-golang-org-prod/2f753c28bdf62460-modernc.org:libc-v1.55.3.zip?Expires=1796550051&GoogleAccessId=gcs-urlsigner-prod%40golang-modproxy.iam.gserviceaccount.com&Signature=E75ZAHfDhtM67PhUEx5bToTZkWAutVhpSaA2yIlr0A6PqD3DCzsvmsp%2FIYxo2oOH8w6q%2FwDIV4cpP4TfVE2b9YVmiixf%2FdU%2FtK4qGENVtdqJKaW2hRIlOjt1vA7jd%2BdTYT09gUIG0K9c00iOiDzniWOE4FKIcu7CP22FoGazIjqJibVmePVEW6xVNEEnBJH%2B0gPc8dJsa1S8PhaO1eNGvQ5RYRsFDGKN08hkT9Z8mM43tKx3g%2FUCJW7wggHMpQHP9jFRo1ghIxqNhwxvF%2BQUj8C3d7b1SeknxCAhgPufZChkGYxhEAI%2Bp78gQ1N81spSeQiUsxh0HudRwhj8aVP%2FPQ%3D%3D": read tcp 58.251.94.69:52366->142.251.218.27:443: read: connection reset by peer\n' +
+    'third_party/modernc-sqlite/mutex.go:12:2: modernc.org/libc@v1.55.3: Get "https://storage.googleapis.com/proxy-golang-org-prod/2f753c28bdf62460-modernc.org:libc-v1.55.3.zip?Expires=1796550051&GoogleAccessId=gcs-urlsigner-prod%40golang-modproxy.iam.gserviceaccount.com&Signature=E75ZAHfDhtM67PhUEx5bToTZkWAutVhpSaA2yIlr0A6PqD3DCzsvmsp%2FIYxo2oOH8w6q%2FwDIV4cpP4TfVE2b9YVmiixf%2FdU%2FtK4qGENVtdqJKaW2hRIlOjt1vA7jd%2BdTYT09gUIG0K9c00iOiDzniWOE4FKIcu7CP22FoGazIjqJibVmePVEW6xVNEEnBJH%2B0gPc8dJsa1S8PhaO1eNGvQ5RYRsFDGKN08hkT9Z8mM43tKx3g%2FUCJW7wggHMpQHP9jFRo1ghIxqNhwxvF%2BQUj8C3d7b1SeknxCAhgPufZChkGYxhEAI%2Bp78gQ1N81spSeQiUsxh0HudRwhj8aVP%2FPQ%3D%3D": read tcp 58.251.94.69:52366->142.251.218.27:443: read: connection reset by peer\n'
+}
+
+Node.js v22.23.1
+
+=== browser suite: default_rules_chromium ===
+TOTAL 6 Chromium default rules status checks
+
+=== browser suite: default_rules_webkit ===
+browserType.launch: 
+╔══════════════════════════════════════════════════════╗
+║ Host system is missing dependencies to run browsers. ║
+║ Please install them with the following command:      ║
+║                                                      ║
+║     sudo npx playwright install-deps                 ║
+║                                                      ║
+║ Alternatively, use apt:                              ║
+║     sudo apt-get install libxslt1.1\                 ║
+║         libwoff1\                                    ║
+║         libvpx9\                                     ║
+║         libevent-2.1-7t64\                           ║
+║         libgstreamer-plugins-base1.0-0\              ║
+║         libgstreamer-gl1.0-0\                        ║
+║         libgstreamer-plugins-bad1.0-0\               ║
+║         libharfbuzz-icu0\                            ║
+║         libenchant-2-2\                              ║
+║         libsecret-1-0\                               ║
+║         libhyphen0\                                  ║
+║         libmanette-0.2-0\                            ║
+║         libflite1\                                   ║
+║         libgles2\                                    ║
+║         gstreamer1.0-libav                           ║
+║                                                      ║
+║ <3 Playwright Team                                   ║
+╚══════════════════════════════════════════════════════╝
+    at /home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/default-rules-browser-regression.js:14:29
+    at Object.<anonymous> (/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/default-rules-browser-regression.js:37:3)
+
+=== browser suite: renderer_idle_stream_http2_chromium ===
+IDLE_WALL_MS 180138
+PASS natural-idle {"name":"natural-idle","pass":true,"elapsed_ms":180472,"requests":[{"n":1,"after":null,"at":1796465473910,"backend_http_version":"1.1"}],"h2_requests":[{"method":"GET","path":"/renderer","inbox_lag_only":false,"at":1796465473691,"http_version":"2.0","stream_id":1,"session_id":1,"status":200,"closed_at":1796465473711},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796465473906,"http_version":"2.0","stream_id":3,"session_id":1,"status":200},{"method":"GET","path":"/history","inbox_lag_only":false,"at":1796465473924,"http_version":"2.0","stream_id":5,"session_id":1,"status":503,"closed_at":1796465473928},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465473932,"http_version":"2.0","stream_id":7,"session_id":1,"status":200,"closed_at":1796465473935},{"method":"GET","path":"/api/console/agents/idle.zzc/unconfirmed-deliveries","inbox_lag_only":false,"at":1796465473955,"http_version":"2.0","stream_id":9,"session_id":1,"status":200,"closed_at":1796465473965},{"method":"GET","path":"/api/console/agents/idle.zzc/admitted-reconciliation","inbox_lag_only":false,"at":1796465473956,"http_version":"2.0","stream_id":11,"session_id":1,"status":200,"closed_at":1796465473969},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465478959,"http_version":"2.0","stream_id":13,"session_id":1,"status":200,"closed_at":1796465478968},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465478961,"http_version":"2.0","stream_id":15,"session_id":1,"status":200,"closed_at":1796465478969},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465483960,"http_version":"2.0","stream_id":17,"session_id":1,"status":200,"closed_at":1796465483970},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465483963,"http_version":"2.0","stream_id":19,"session_id":1,"status":200,"closed_at":1796465483970},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465488959,"http_version":"2.0","stream_id":21,"session_id":1,"status":200,"closed_at":1796465488966},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465488960,"http_version":"2.0","stream_id":23,"session_id":1,"status":200,"closed_at":1796465488966},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465493959,"http_version":"2.0","stream_id":25,"session_id":1,"status":200,"closed_at":1796465493965},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465493960,"http_version":"2.0","stream_id":27,"session_id":1,"status":200,"closed_at":1796465493965},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465498959,"http_version":"2.0","stream_id":29,"session_id":1,"status":200,"closed_at":1796465498965},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465498960,"http_version":"2.0","stream_id":31,"session_id":1,"status":200,"closed_at":1796465498965},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465503959,"http_version":"2.0","stream_id":33,"session_id":1,"status":200,"closed_at":1796465503965},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465503960,"http_version":"2.0","stream_id":35,"session_id":1,"status":200,"closed_at":1796465503965},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465508959,"http_version":"2.0","stream_id":37,"session_id":1,"status":200,"closed_at":1796465508965},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465508960,"http_version":"2.0","stream_id":39,"session_id":1,"status":200,"closed_at":1796465508965},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465513959,"http_version":"2.0","stream_id":41,"session_id":1,"status":200,"closed_at":1796465513964},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465513960,"http_version":"2.0","stream_id":43,"session_id":1,"status":200,"closed_at":1796465513965},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465518959,"http_version":"2.0","stream_id":45,"session_id":1,"status":200,"closed_at":1796465518966},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465518960,"http_version":"2.0","stream_id":47,"session_id":1,"status":200,"closed_at":1796465518966},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465523960,"http_version":"2.0","stream_id":49,"session_id":1,"status":200,"closed_at":1796465523965},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465523961,"http_version":"2.0","stream_id":51,"session_id":1,"status":200,"closed_at":1796465523966},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465528959,"http_version":"2.0","stream_id":53,"session_id":1,"status":200,"closed_at":1796465528965},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465528960,"http_version":"2.0","stream_id":55,"session_id":1,"status":200,"closed_at":1796465528965},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465533959,"http_version":"2.0","stream_id":57,"session_id":1,"status":200,"closed_at":1796465533966},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465533960,"http_version":"2.0","stream_id":59,"session_id":1,"status":200,"closed_at":1796465533966},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465538963,"http_version":"2.0","stream_id":61,"session_id":1,"status":200,"closed_at":1796465538968},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465538964,"http_version":"2.0","stream_id":63,"session_id":1,"status":200,"closed_at":1796465538969},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465543963,"http_version":"2.0","stream_id":65,"session_id":1,"status":200,"closed_at":1796465543970},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465543965,"http_version":"2.0","stream_id":67,"session_id":1,"status":200,"closed_at":1796465543970},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465548963,"http_version":"2.0","stream_id":69,"session_id":1,"status":200,"closed_at":1796465548969},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465548965,"http_version":"2.0","stream_id":71,"session_id":1,"status":200,"closed_at":1796465548969},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465553963,"http_version":"2.0","stream_id":73,"session_id":1,"status":200,"closed_at":1796465553969},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465553964,"http_version":"2.0","stream_id":75,"session_id":1,"status":200,"closed_at":1796465553969},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465558968,"http_version":"2.0","stream_id":77,"session_id":1,"status":200,"closed_at":1796465558977},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465558971,"http_version":"2.0","stream_id":79,"session_id":1,"status":200,"closed_at":1796465558978},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465563959,"http_version":"2.0","stream_id":81,"session_id":1,"status":200,"closed_at":1796465563965},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465563960,"http_version":"2.0","stream_id":83,"session_id":1,"status":200,"closed_at":1796465563965},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465568963,"http_version":"2.0","stream_id":85,"session_id":1,"status":200,"closed_at":1796465568971},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465568965,"http_version":"2.0","stream_id":87,"session_id":1,"status":200,"closed_at":1796465568972},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465573963,"http_version":"2.0","stream_id":89,"session_id":1,"status":200,"closed_at":1796465573968},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465573964,"http_version":"2.0","stream_id":91,"session_id":1,"status":200,"closed_at":1796465573969},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465578963,"http_version":"2.0","stream_id":93,"session_id":1,"status":200,"closed_at":1796465578969},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465578965,"http_version":"2.0","stream_id":95,"session_id":1,"status":200,"closed_at":1796465578969},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465583963,"http_version":"2.0","stream_id":97,"session_id":1,"status":200,"closed_at":1796465583968},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465583964,"http_version":"2.0","stream_id":99,"session_id":1,"status":200,"closed_at":1796465583968},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465588963,"http_version":"2.0","stream_id":101,"session_id":1,"status":200,"closed_at":1796465588968},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465588964,"http_version":"2.0","stream_id":103,"session_id":1,"status":200,"closed_at":1796465588968},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465593963,"http_version":"2.0","stream_id":105,"session_id":1,"status":200,"closed_at":1796465593969},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465593964,"http_version":"2.0","stream_id":107,"session_id":1,"status":200,"closed_at":1796465593969},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465598963,"http_version":"2.0","stream_id":109,"session_id":1,"status":200,"closed_at":1796465598969},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465598964,"http_version":"2.0","stream_id":111,"session_id":1,"status":200,"closed_at":1796465598969},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465603966,"http_version":"2.0","stream_id":113,"session_id":1,"status":200,"closed_at":1796465603974},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465603967,"http_version":"2.0","stream_id":115,"session_id":1,"status":200,"closed_at":1796465603974},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465608963,"http_version":"2.0","stream_id":117,"session_id":1,"status":200,"closed_at":1796465608968},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465608964,"http_version":"2.0","stream_id":119,"session_id":1,"status":200,"closed_at":1796465608969},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465613963,"http_version":"2.0","stream_id":121,"session_id":1,"status":200,"closed_at":1796465613968},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465613964,"http_version":"2.0","stream_id":123,"session_id":1,"status":200,"closed_at":1796465613968},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465618963,"http_version":"2.0","stream_id":125,"session_id":1,"status":200,"closed_at":1796465618968},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465618964,"http_version":"2.0","stream_id":127,"session_id":1,"status":200,"closed_at":1796465618968},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465623963,"http_version":"2.0","stream_id":129,"session_id":1,"status":200,"closed_at":1796465623968},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465623964,"http_version":"2.0","stream_id":131,"session_id":1,"status":200,"closed_at":1796465623968},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465628963,"http_version":"2.0","stream_id":133,"session_id":1,"status":200,"closed_at":1796465628969},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465628964,"http_version":"2.0","stream_id":135,"session_id":1,"status":200,"closed_at":1796465628970},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465633963,"http_version":"2.0","stream_id":137,"session_id":1,"status":200,"closed_at":1796465633968},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465633964,"http_version":"2.0","stream_id":139,"session_id":1,"status":200,"closed_at":1796465633968},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465638963,"http_version":"2.0","stream_id":141,"session_id":1,"status":200,"closed_at":1796465638968},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465638964,"http_version":"2.0","stream_id":143,"session_id":1,"status":200,"closed_at":1796465638968},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465643963,"http_version":"2.0","stream_id":145,"session_id":1,"status":200,"closed_at":1796465643968},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465643964,"http_version":"2.0","stream_id":147,"session_id":1,"status":200,"closed_at":1796465643968},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465648963,"http_version":"2.0","stream_id":149,"session_id":1,"status":200,"closed_at":1796465648968},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465648964,"http_version":"2.0","stream_id":151,"session_id":1,"status":200,"closed_at":1796465648968},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465653963,"http_version":"2.0","stream_id":153,"session_id":1,"status":200,"closed_at":1796465653972},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465653965,"http_version":"2.0","stream_id":155,"session_id":1,"status":200,"closed_at":1796465653972},{"method":"POST","path":"/input","inbox_lag_only":false,"at":1796465654105,"http_version":"2.0","stream_id":157,"session_id":1,"status":200,"closed_at":1796465654111}],"posts":1,"wire":{"errors":0,"hb":6,"open":1}}
+HTTP2_STALL_STATUS {"polls":18,"max_gap_ms":5006,"sse_session":1,"shared_sse_session":true,"sessions":[1]}
+HALF_OPEN_REPAIR {"old":1,"wall_ms":91653,"quick":false}
+PASS half-open {"name":"half-open","pass":true,"elapsed_ms":92177,"requests":[{"n":1,"after":null,"at":1796465654657,"backend_http_version":"1.1"},{"n":2,"after":"ab12-1","at":1796465746655,"backend_http_version":"1.1"}],"h2_requests":[{"method":"GET","path":"/renderer","inbox_lag_only":false,"at":1796465654530,"http_version":"2.0","stream_id":1,"session_id":1,"status":200,"closed_at":1796465654543},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796465654655,"http_version":"2.0","stream_id":3,"session_id":1,"status":200,"closed_at":1796465745655},{"method":"GET","path":"/history","inbox_lag_only":false,"at":1796465654667,"http_version":"2.0","stream_id":5,"session_id":1,"status":503,"closed_at":1796465654669},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465654673,"http_version":"2.0","stream_id":7,"session_id":1,"status":200,"closed_at":1796465654676},{"method":"GET","path":"/api/console/agents/idle.zzc/unconfirmed-deliveries","inbox_lag_only":false,"at":1796465654687,"http_version":"2.0","stream_id":9,"session_id":1,"status":200,"closed_at":1796465654690},{"method":"GET","path":"/api/console/agents/idle.zzc/admitted-reconciliation","inbox_lag_only":false,"at":1796465654688,"http_version":"2.0","stream_id":11,"session_id":1,"status":200,"closed_at":1796465654692},{"method":"POST","path":"/input","inbox_lag_only":false,"at":1796465654819,"http_version":"2.0","stream_id":13,"session_id":1,"status":200,"closed_at":1796465654823},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465659691,"http_version":"2.0","stream_id":15,"session_id":1,"status":200,"closed_at":1796465659696},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465659692,"http_version":"2.0","stream_id":17,"session_id":1,"status":200,"closed_at":1796465659697},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465664691,"http_version":"2.0","stream_id":19,"session_id":1,"status":200,"closed_at":1796465664697},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465664692,"http_version":"2.0","stream_id":21,"session_id":1,"status":200,"closed_at":1796465664697},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465669691,"http_version":"2.0","stream_id":23,"session_id":1,"status":200,"closed_at":1796465669696},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465669692,"http_version":"2.0","stream_id":25,"session_id":1,"status":200,"closed_at":1796465669696},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465674691,"http_version":"2.0","stream_id":27,"session_id":1,"status":200,"closed_at":1796465674696},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465674692,"http_version":"2.0","stream_id":29,"session_id":1,"status":200,"closed_at":1796465674697},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465679691,"http_version":"2.0","stream_id":31,"session_id":1,"status":200,"closed_at":1796465679697},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465679693,"http_version":"2.0","stream_id":33,"session_id":1,"status":200,"closed_at":1796465679697},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465684691,"http_version":"2.0","stream_id":35,"session_id":1,"status":200,"closed_at":1796465684696},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465684692,"http_version":"2.0","stream_id":37,"session_id":1,"status":200,"closed_at":1796465684696},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465689691,"http_version":"2.0","stream_id":39,"session_id":1,"status":200,"closed_at":1796465689697},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465689692,"http_version":"2.0","stream_id":41,"session_id":1,"status":200,"closed_at":1796465689697},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465694690,"http_version":"2.0","stream_id":43,"session_id":1,"status":200,"closed_at":1796465694695},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465694691,"http_version":"2.0","stream_id":45,"session_id":1,"status":200,"closed_at":1796465694695},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465699691,"http_version":"2.0","stream_id":47,"session_id":1,"status":200,"closed_at":1796465699696},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465699692,"http_version":"2.0","stream_id":49,"session_id":1,"status":200,"closed_at":1796465699697},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465704691,"http_version":"2.0","stream_id":51,"session_id":1,"status":200,"closed_at":1796465704697},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465704693,"http_version":"2.0","stream_id":53,"session_id":1,"status":200,"closed_at":1796465704698},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465709691,"http_version":"2.0","stream_id":55,"session_id":1,"status":200,"closed_at":1796465709696},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465709692,"http_version":"2.0","stream_id":57,"session_id":1,"status":200,"closed_at":1796465709696},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465714691,"http_version":"2.0","stream_id":59,"session_id":1,"status":200,"closed_at":1796465714696},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465714692,"http_version":"2.0","stream_id":61,"session_id":1,"status":200,"closed_at":1796465714697},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465719697,"http_version":"2.0","stream_id":63,"session_id":1,"status":200,"closed_at":1796465719705},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465719699,"http_version":"2.0","stream_id":65,"session_id":1,"status":200,"closed_at":1796465719705},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465724696,"http_version":"2.0","stream_id":67,"session_id":1,"status":200,"closed_at":1796465724701},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465724697,"http_version":"2.0","stream_id":69,"session_id":1,"status":200,"closed_at":1796465724702},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465729694,"http_version":"2.0","stream_id":71,"session_id":1,"status":200,"closed_at":1796465729699},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465729695,"http_version":"2.0","stream_id":73,"session_id":1,"status":200,"closed_at":1796465729699},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465734694,"http_version":"2.0","stream_id":75,"session_id":1,"status":200,"closed_at":1796465734699},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465734695,"http_version":"2.0","stream_id":77,"session_id":1,"status":200,"closed_at":1796465734699},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465739694,"http_version":"2.0","stream_id":79,"session_id":1,"status":200,"closed_at":1796465739700},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465739696,"http_version":"2.0","stream_id":81,"session_id":1,"status":200,"closed_at":1796465739700},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796465744692,"http_version":"2.0","stream_id":83,"session_id":1,"status":200,"closed_at":1796465744697},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465744693,"http_version":"2.0","stream_id":85,"session_id":1,"status":200,"closed_at":1796465744697},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796465746654,"http_version":"2.0","stream_id":87,"session_id":1,"status":200}],"posts":1,"wire":{"errors":0,"hb":0,"open":2}}
+PASS heartbeat {"name":"heartbeat","pass":true,"elapsed_ms":504,"requests":[{"n":1,"after":null,"at":1796465747478,"backend_http_version":"1.1"}],"h2_requests":[{"method":"GET","path":"/renderer","inbox_lag_only":false,"at":1796465747345,"http_version":"2.0","stream_id":1,"session_id":1,"status":200,"closed_at":1796465747358},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796465747477,"http_version":"2.0","stream_id":3,"session_id":1,"status":200},{"method":"GET","path":"/history","inbox_lag_only":false,"at":1796465747491,"http_version":"2.0","stream_id":5,"session_id":1,"status":503,"closed_at":1796465747494},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465747498,"http_version":"2.0","stream_id":7,"session_id":1,"status":200,"closed_at":1796465747499},{"method":"GET","path":"/api/console/agents/idle.zzc/unconfirmed-deliveries","inbox_lag_only":false,"at":1796465747514,"http_version":"2.0","stream_id":9,"session_id":1,"status":200,"closed_at":1796465747519},{"method":"GET","path":"/api/console/agents/idle.zzc/admitted-reconciliation","inbox_lag_only":false,"at":1796465747516,"http_version":"2.0","stream_id":11,"session_id":1,"status":200,"closed_at":1796465747521}],"posts":0,"wire":{"errors":0,"hb":1,"open":1}}
+PASS focus {"name":"focus","pass":true,"elapsed_ms":1217,"requests":[{"n":1,"after":null,"at":1796465748602,"backend_http_version":"1.1"},{"n":2,"after":"ab12-1","at":1796465749667,"backend_http_version":"1.1"}],"h2_requests":[{"method":"GET","path":"/renderer","inbox_lag_only":false,"at":1796465748470,"http_version":"2.0","stream_id":1,"session_id":1,"status":200,"closed_at":1796465748480},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796465748598,"http_version":"2.0","stream_id":3,"session_id":1,"status":200,"closed_at":1796465748666},{"method":"GET","path":"/history","inbox_lag_only":false,"at":1796465748611,"http_version":"2.0","stream_id":5,"session_id":1,"status":503,"closed_at":1796465748613},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465748636,"http_version":"2.0","stream_id":7,"session_id":1,"status":200,"closed_at":1796465748640},{"method":"GET","path":"/api/console/agents/idle.zzc/unconfirmed-deliveries","inbox_lag_only":false,"at":1796465748645,"http_version":"2.0","stream_id":9,"session_id":1,"status":200,"closed_at":1796465748650},{"method":"GET","path":"/api/console/agents/idle.zzc/admitted-reconciliation","inbox_lag_only":false,"at":1796465748646,"http_version":"2.0","stream_id":11,"session_id":1,"status":200,"closed_at":1796465748652},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796465749666,"http_version":"2.0","stream_id":13,"session_id":1,"status":200}],"posts":0,"wire":{"errors":0,"hb":0,"open":2}}
+PASS visibility {"name":"visibility","pass":true,"elapsed_ms":1241,"requests":[{"n":1,"after":null,"at":1796465750419,"backend_http_version":"1.1"},{"n":2,"after":"ab12-1","at":1796465751506,"backend_http_version":"1.1"}],"h2_requests":[{"method":"GET","path":"/renderer","inbox_lag_only":false,"at":1796465750290,"http_version":"2.0","stream_id":1,"session_id":1,"status":200,"closed_at":1796465750300},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796465750414,"http_version":"2.0","stream_id":3,"session_id":1,"status":200,"closed_at":1796465750506},{"method":"GET","path":"/history","inbox_lag_only":false,"at":1796465750427,"http_version":"2.0","stream_id":5,"session_id":1,"status":503,"closed_at":1796465750430},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465750447,"http_version":"2.0","stream_id":7,"session_id":1,"status":200,"closed_at":1796465750449},{"method":"GET","path":"/api/console/agents/idle.zzc/unconfirmed-deliveries","inbox_lag_only":false,"at":1796465750454,"http_version":"2.0","stream_id":9,"session_id":1,"status":200,"closed_at":1796465750458},{"method":"GET","path":"/api/console/agents/idle.zzc/admitted-reconciliation","inbox_lag_only":false,"at":1796465750455,"http_version":"2.0","stream_id":11,"session_id":1,"status":200,"closed_at":1796465750459},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796465751505,"http_version":"2.0","stream_id":13,"session_id":1,"status":200}],"posts":0,"wire":{"errors":0,"hb":0,"open":2}}
+PASS send-before {"name":"send-before","pass":true,"elapsed_ms":386,"requests":[{"n":1,"after":null,"at":1796465751942,"backend_http_version":"1.1"}],"h2_requests":[{"method":"GET","path":"/renderer","inbox_lag_only":false,"at":1796465751810,"http_version":"2.0","stream_id":1,"session_id":1,"status":200,"closed_at":1796465751819},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796465751937,"http_version":"2.0","stream_id":3,"session_id":1,"status":200,"closed_at":1796465752133},{"method":"GET","path":"/history","inbox_lag_only":false,"at":1796465751948,"http_version":"2.0","stream_id":5,"session_id":1,"status":503,"closed_at":1796465751950},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465751955,"http_version":"2.0","stream_id":7,"session_id":1,"status":200,"closed_at":1796465751957},{"method":"GET","path":"/api/console/agents/idle.zzc/unconfirmed-deliveries","inbox_lag_only":false,"at":1796465751970,"http_version":"2.0","stream_id":9,"session_id":1,"status":200,"closed_at":1796465751975},{"method":"GET","path":"/api/console/agents/idle.zzc/admitted-reconciliation","inbox_lag_only":false,"at":1796465751971,"http_version":"2.0","stream_id":11,"session_id":1,"status":200,"closed_at":1796465751977},{"method":"POST","path":"/input","inbox_lag_only":false,"at":1796465752143,"http_version":"2.0","stream_id":13,"session_id":1,"status":200,"closed_at":1796465752146}],"posts":1,"wire":{"errors":0,"hb":0,"open":1}}
+PASS send-after {"name":"send-after","pass":true,"elapsed_ms":382,"requests":[{"n":1,"after":null,"at":1796465752610,"backend_http_version":"1.1"}],"h2_requests":[{"method":"GET","path":"/renderer","inbox_lag_only":false,"at":1796465752478,"http_version":"2.0","stream_id":1,"session_id":1,"status":200,"closed_at":1796465752488},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796465752604,"http_version":"2.0","stream_id":3,"session_id":1,"status":200,"closed_at":1796465752816},{"method":"GET","path":"/history","inbox_lag_only":false,"at":1796465752615,"http_version":"2.0","stream_id":5,"session_id":1,"status":503,"closed_at":1796465752617},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465752621,"http_version":"2.0","stream_id":7,"session_id":1,"status":200,"closed_at":1796465752623},{"method":"GET","path":"/api/console/agents/idle.zzc/unconfirmed-deliveries","inbox_lag_only":false,"at":1796465752634,"http_version":"2.0","stream_id":9,"session_id":1,"status":200,"closed_at":1796465752639},{"method":"GET","path":"/api/console/agents/idle.zzc/admitted-reconciliation","inbox_lag_only":false,"at":1796465752635,"http_version":"2.0","stream_id":11,"session_id":1,"status":200,"closed_at":1796465752640},{"method":"POST","path":"/input","inbox_lag_only":false,"at":1796465752803,"http_version":"2.0","stream_id":13,"session_id":1,"status":200,"closed_at":1796465752805}],"posts":1,"wire":{"errors":0,"hb":0,"open":1}}
+PASS generation {"name":"generation","pass":true,"elapsed_ms":224,"requests":[{"n":1,"after":null,"at":1796465753303,"backend_http_version":"1.1"},{"n":2,"after":"ab12-1","at":1796465753380,"backend_http_version":"1.1"}],"h2_requests":[{"method":"GET","path":"/renderer","inbox_lag_only":false,"at":1796465753168,"http_version":"2.0","stream_id":1,"session_id":1,"status":200,"closed_at":1796465753178},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796465753298,"http_version":"2.0","stream_id":3,"session_id":1,"status":200,"closed_at":1796465753374},{"method":"GET","path":"/history","inbox_lag_only":false,"at":1796465753308,"http_version":"2.0","stream_id":5,"session_id":1,"status":503,"closed_at":1796465753311},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465753316,"http_version":"2.0","stream_id":7,"session_id":1,"status":200,"closed_at":1796465753318},{"method":"GET","path":"/api/console/agents/idle.zzc/unconfirmed-deliveries","inbox_lag_only":false,"at":1796465753328,"http_version":"2.0","stream_id":9,"session_id":1,"status":200,"closed_at":1796465753333},{"method":"GET","path":"/api/console/agents/idle.zzc/admitted-reconciliation","inbox_lag_only":false,"at":1796465753329,"http_version":"2.0","stream_id":11,"session_id":1,"status":200,"closed_at":1796465753334},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796465753376,"http_version":"2.0","stream_id":13,"session_id":1,"status":200}],"posts":0,"wire":{"errors":0,"hb":1,"open":1}}
+PASS dedup {"name":"dedup","pass":true,"elapsed_ms":568,"requests":[{"n":1,"after":null,"at":1796465754159,"backend_http_version":"1.1"},{"n":2,"after":"ab12-1","at":1796465754245,"backend_http_version":"1.1"}],"h2_requests":[{"method":"GET","path":"/renderer","inbox_lag_only":false,"at":1796465754039,"http_version":"2.0","stream_id":1,"session_id":1,"status":200,"closed_at":1796465754049},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796465754157,"http_version":"2.0","stream_id":3,"session_id":1,"status":200,"closed_at":1796465754243},{"method":"GET","path":"/history","inbox_lag_only":false,"at":1796465754168,"http_version":"2.0","stream_id":5,"session_id":1,"status":503,"closed_at":1796465754171},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465754176,"http_version":"2.0","stream_id":7,"session_id":1,"status":200,"closed_at":1796465754178},{"method":"GET","path":"/api/console/agents/idle.zzc/unconfirmed-deliveries","inbox_lag_only":false,"at":1796465754192,"http_version":"2.0","stream_id":9,"session_id":1,"status":200,"closed_at":1796465754196},{"method":"GET","path":"/api/console/agents/idle.zzc/admitted-reconciliation","inbox_lag_only":false,"at":1796465754193,"http_version":"2.0","stream_id":11,"session_id":1,"status":200,"closed_at":1796465754198},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796465754243,"http_version":"2.0","stream_id":13,"session_id":1,"status":200}],"posts":0,"wire":{"errors":0,"hb":0,"open":2}}
+PASS managed {"name":"managed","pass":true,"elapsed_ms":244,"requests":[],"h2_requests":[{"method":"GET","path":"/renderer","inbox_lag_only":false,"at":1796465755069,"http_version":"2.0","stream_id":1,"session_id":1,"status":200,"closed_at":1796465755078}],"posts":0,"wire":{"errors":0,"hb":0,"open":0}}
+PASS lifecycle {"name":"lifecycle","pass":true,"elapsed_ms":274,"requests":[{"n":1,"after":null,"at":1796465755858,"backend_http_version":"1.1"},{"n":2,"after":"ab12-1","at":1796465755928,"backend_http_version":"1.1"}],"h2_requests":[{"method":"GET","path":"/renderer","inbox_lag_only":false,"at":1796465755709,"http_version":"2.0","stream_id":1,"session_id":1,"status":200,"closed_at":1796465755719},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796465755856,"http_version":"2.0","stream_id":3,"session_id":1,"status":200,"closed_at":1796465755922},{"method":"GET","path":"/history","inbox_lag_only":false,"at":1796465755868,"http_version":"2.0","stream_id":5,"session_id":1,"status":503,"closed_at":1796465755870},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796465755876,"http_version":"2.0","stream_id":7,"session_id":1,"status":200,"closed_at":1796465755878},{"method":"GET","path":"/api/console/agents/idle.zzc/unconfirmed-deliveries","inbox_lag_only":false,"at":1796465755891,"http_version":"2.0","stream_id":9,"session_id":1,"status":200,"closed_at":1796465755894},{"method":"GET","path":"/api/console/agents/idle.zzc/admitted-reconciliation","inbox_lag_only":false,"at":1796465755893,"http_version":"2.0","stream_id":11,"session_id":1,"status":200,"closed_at":1796465755897},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796465755927,"http_version":"2.0","stream_id":13,"session_id":1,"status":200}],"posts":0,"wire":{"errors":0,"hb":0,"open":2}}
+{"engine":"chromium","browserVersion":"127.0.6533.17","mutation":"","baseline":false,"quick":false,"http2":true,"passed":11,"failed":0}
+
+=== browser suite: renderer_idle_stream_http2_webkit ===
+browserType.launch: 
+╔══════════════════════════════════════════════════════╗
+║ Host system is missing dependencies to run browsers. ║
+║ Please install them with the following command:      ║
+║                                                      ║
+║     sudo npx playwright install-deps                 ║
+║                                                      ║
+║ Alternatively, use apt:                              ║
+║     sudo apt-get install libxslt1.1\                 ║
+║         libwoff1\                                    ║
+║         libvpx9\                                     ║
+║         libevent-2.1-7t64\                           ║
+║         libgstreamer-plugins-base1.0-0\              ║
+║         libgstreamer-gl1.0-0\                        ║
+║         libgstreamer-plugins-bad1.0-0\               ║
+║         libharfbuzz-icu0\                            ║
+║         libenchant-2-2\                              ║
+║         libsecret-1-0\                               ║
+║         libhyphen0\                                  ║
+║         libmanette-0.2-0\                            ║
+║         libflite1\                                   ║
+║         libgles2\                                    ║
+║         gstreamer1.0-libav                           ║
+║                                                      ║
+║ <3 Playwright Team                                   ║
+╚══════════════════════════════════════════════════════╝
+    at /home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/renderer-idle-stream-regression.js:85:102
+    at Object.<anonymous> (/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/renderer-idle-stream-regression.js:99:3) {
+  name: 'Error'
+}
+
+=== browser suite: renderer_idle_stream_chromium ===
+IDLE_WALL_MS 180140
+PASS natural-idle {"name":"natural-idle","pass":true,"elapsed_ms":180422,"requests":[{"n":1,"after":null,"at":1796465757581,"backend_http_version":"1.1"}],"h2_requests":[],"posts":1,"wire":{"errors":0,"hb":6,"open":1}}
+HALF_OPEN_REPAIR {"old":1,"wall_ms":91714,"quick":false}
+PASS half-open {"name":"half-open","pass":true,"elapsed_ms":92230,"requests":[{"n":1,"after":null,"at":1796465938120,"backend_http_version":"1.1"},{"n":2,"after":"ab12-1","at":1796466030119,"backend_http_version":"1.1"}],"h2_requests":[],"posts":1,"wire":{"errors":0,"hb":0,"open":2}}
+PASS heartbeat {"name":"heartbeat","pass":true,"elapsed_ms":478,"requests":[{"n":1,"after":null,"at":1796466030530,"backend_http_version":"1.1"}],"h2_requests":[],"posts":0,"wire":{"errors":0,"hb":1,"open":1}}
+PASS focus {"name":"focus","pass":true,"elapsed_ms":1211,"requests":[{"n":1,"after":null,"at":1796466031282,"backend_http_version":"1.1"},{"n":2,"after":"ab12-1","at":1796466032364,"backend_http_version":"1.1"}],"h2_requests":[],"posts":0,"wire":{"errors":0,"hb":0,"open":2}}
+PASS visibility {"name":"visibility","pass":true,"elapsed_ms":1195,"requests":[{"n":1,"after":null,"at":1796466032668,"backend_http_version":"1.1"},{"n":2,"after":"ab12-1","at":1796466033740,"backend_http_version":"1.1"}],"h2_requests":[],"posts":0,"wire":{"errors":0,"hb":0,"open":2}}
+PASS send-before {"name":"send-before","pass":true,"elapsed_ms":353,"requests":[{"n":1,"after":null,"at":1796466034066,"backend_http_version":"1.1"}],"h2_requests":[],"posts":1,"wire":{"errors":0,"hb":0,"open":1}}
+PASS send-after {"name":"send-after","pass":true,"elapsed_ms":375,"requests":[{"n":1,"after":null,"at":1796466034585,"backend_http_version":"1.1"}],"h2_requests":[],"posts":1,"wire":{"errors":0,"hb":0,"open":1}}
+PASS generation {"name":"generation","pass":true,"elapsed_ms":188,"requests":[{"n":1,"after":null,"at":1796466035140,"backend_http_version":"1.1"},{"n":2,"after":"ab12-1","at":1796466035210,"backend_http_version":"1.1"}],"h2_requests":[],"posts":0,"wire":{"errors":0,"hb":1,"open":1}}
+PASS dedup {"name":"dedup","pass":true,"elapsed_ms":528,"requests":[{"n":1,"after":null,"at":1796466035513,"backend_http_version":"1.1"},{"n":2,"after":"ab12-1","at":1796466035579,"backend_http_version":"1.1"}],"h2_requests":[],"posts":0,"wire":{"errors":0,"hb":0,"open":2}}
+PASS managed {"name":"managed","pass":true,"elapsed_ms":230,"requests":[],"h2_requests":[],"posts":0,"wire":{"errors":0,"hb":0,"open":0}}
+PASS lifecycle {"name":"lifecycle","pass":true,"elapsed_ms":239,"requests":[{"n":1,"after":null,"at":1796466036755,"backend_http_version":"1.1"},{"n":2,"after":"ab12-1","at":1796466036827,"backend_http_version":"1.1"}],"h2_requests":[],"posts":0,"wire":{"errors":0,"hb":0,"open":2}}
+{"engine":"chromium","browserVersion":"127.0.6533.17","mutation":"","baseline":false,"quick":false,"http2":false,"passed":11,"failed":0}
+
+=== browser suite: renderer_idle_stream_webkit ===
+browserType.launch: 
+╔══════════════════════════════════════════════════════╗
+║ Host system is missing dependencies to run browsers. ║
+║ Please install them with the following command:      ║
+║                                                      ║
+║     sudo npx playwright install-deps                 ║
+║                                                      ║
+║ Alternatively, use apt:                              ║
+║     sudo apt-get install libxslt1.1\                 ║
+║         libwoff1\                                    ║
+║         libvpx9\                                     ║
+║         libevent-2.1-7t64\                           ║
+║         libgstreamer-plugins-base1.0-0\              ║
+║         libgstreamer-gl1.0-0\                        ║
+║         libgstreamer-plugins-bad1.0-0\               ║
+║         libharfbuzz-icu0\                            ║
+║         libenchant-2-2\                              ║
+║         libsecret-1-0\                               ║
+║         libhyphen0\                                  ║
+║         libmanette-0.2-0\                            ║
+║         libflite1\                                   ║
+║         libgles2\                                    ║
+║         gstreamer1.0-libav                           ║
+║                                                      ║
+║ <3 Playwright Team                                   ║
+╚══════════════════════════════════════════════════════╝
+    at /home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/renderer-idle-stream-regression.js:85:102
+    at Object.<anonymous> (/home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/renderer-idle-stream-regression.js:99:3) {
+  name: 'Error'
+}
+
+=== browser suite: console_safari_ux_chromium ===
+PASS SU1 desktop Safari must not show mobile installation help
+FAIL SU1 mobile help closes and remembers across reload Cannot read properties of undefined (reading 'userAgent')
+FAIL SU1 mobile help install and update remain hittable together Cannot read properties of undefined (reading 'userAgent')
+FAIL SU1 denied storage does not break close Cannot read properties of undefined (reading 'userAgent')
+PASS SU2 waiting activated hides stale update button
+PASS SU2 waiting redundant hides stale update button
+PASS SU2 controllerchange hides stale update button
+PASS SU2 missing waiting prompts and refreshes only on consent
+PASS SU2 missing waiting cancel retains draft without refresh
+PASS SU2 blocked safety gives visible reason and retains draft
+PASS SU4 legacy login gives correct bot destination
+PASS SU4 newplat login gives correct bot destination
+PASS SU3 themed input is usable 1440 light
+PASS SU3 themed input is usable 1440 dark
+FAIL SU3 themed input is usable 393 light Cannot read properties of undefined (reading 'userAgent')
+FAIL SU3 themed input is usable 393 dark Cannot read properties of undefined (reading 'userAgent')
+{"engine":"chromium","browserVersion":"127.0.6533.17","mutation":"","replacements":0,"pass":11,"fail":5}
+
+=== browser suite: console_safari_ux_webkit ===
+browserType.launch: 
+╔══════════════════════════════════════════════════════╗
+║ Host system is missing dependencies to run browsers. ║
+║ Please install them with the following command:      ║
+║                                                      ║
+║     sudo npx playwright install-deps                 ║
+║                                                      ║
+║ Alternatively, use apt:                              ║
+║     sudo apt-get install libxslt1.1\                 ║
+║         libwoff1\                                    ║
+║         libvpx9\                                     ║
+║         libevent-2.1-7t64\                           ║
+║         libgstreamer-plugins-base1.0-0\              ║
+║         libgstreamer-gl1.0-0\                        ║
+║         libgstreamer-plugins-bad1.0-0\               ║
+║         libharfbuzz-icu0\                            ║
+║         libenchant-2-2\                              ║
+║         libsecret-1-0\                               ║
+║         libhyphen0\                                  ║
+║         libmanette-0.2-0\                            ║
+║         libflite1\                                   ║
+║         libgles2\                                    ║
+║         gstreamer1.0-libav                           ║
+║                                                      ║
+║ <3 Playwright Team                                   ║
+╚══════════════════════════════════════════════════════╝
+    at /home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/console-safari-ux-regression.js:58:27 {
+  name: 'Error'
+}
+
+=== browser suite: console_hide_dissolved_chromium ===
+PASS HD1 initial left menu lists valid-group externals and plain externals
+HD7_STALE_TAB {"agentStillOnline":true,"stateText":"已解散","stateHidden":false,"reasonHidden":false,"reasonVisible":true,"reasonText":"该临时编组已解散，会话不可再交互","disabled":"true","offlineClass":true,"panePointerEvents":"none","samePane":true,"sameSrc":true}
+PASS HD7 dissolved snapshot overrides stale online agent without list refresh
+PASS HD2 dissolved group external leaves menu on refresh; valid-group external stays; history stays
+PASS HD3 open dissolved session tab shows 已解散 hint, not blank and not plain offline
+PASS HD4 plain offline agent keeps original offline wording
+PASS HD5 expires_at passed without dissolved_at still hides and hints (no worker wait)
+PASS HD6 no page errors across the whole flow
+RESULT all-pass
+
+=== browser suite: console_hide_dissolved_webkit ===
+browserType.launch: 
+╔══════════════════════════════════════════════════════╗
+║ Host system is missing dependencies to run browsers. ║
+║ Please install them with the following command:      ║
+║                                                      ║
+║     sudo npx playwright install-deps                 ║
+║                                                      ║
+║ Alternatively, use apt:                              ║
+║     sudo apt-get install libxslt1.1\                 ║
+║         libwoff1\                                    ║
+║         libvpx9\                                     ║
+║         libevent-2.1-7t64\                           ║
+║         libgstreamer-plugins-base1.0-0\              ║
+║         libgstreamer-gl1.0-0\                        ║
+║         libgstreamer-plugins-bad1.0-0\               ║
+║         libharfbuzz-icu0\                            ║
+║         libenchant-2-2\                              ║
+║         libsecret-1-0\                               ║
+║         libhyphen0\                                  ║
+║         libmanette-0.2-0\                            ║
+║         libflite1\                                   ║
+║         libgles2\                                    ║
+║         gstreamer1.0-libav                           ║
+║                                                      ║
+║ <3 Playwright Team                                   ║
+╚══════════════════════════════════════════════════════╝
+    at /home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/console-hide-dissolved-regression.js:101:28 {
+  name: 'Error'
+}
+
+=== browser suite: renderer_history_gap ===
+PASS page notices 1 requests 1
+PASS live notices 1 requests 1
+PASS cross notices 1 requests 5
+PASS separated notices 2 requests 1
+history gap 4 / 4
+
+=== browser suite: renderer_history_live_order_chromium ===
+HISTORY_LIVE_ORDER_OK
+
+=== browser suite: renderer_history_live_order_webkit ===
+browserType.launch: 
+╔══════════════════════════════════════════════════════╗
+║ Host system is missing dependencies to run browsers. ║
+║ Please install them with the following command:      ║
+║                                                      ║
+║     sudo npx playwright install-deps                 ║
+║                                                      ║
+║ Alternatively, use apt:                              ║
+║     sudo apt-get install libxslt1.1\                 ║
+║         libwoff1\                                    ║
+║         libvpx9\                                     ║
+║         libevent-2.1-7t64\                           ║
+║         libgstreamer-plugins-base1.0-0\              ║
+║         libgstreamer-gl1.0-0\                        ║
+║         libgstreamer-plugins-bad1.0-0\               ║
+║         libharfbuzz-icu0\                            ║
+║         libenchant-2-2\                              ║
+║         libsecret-1-0\                               ║
+║         libhyphen0\                                  ║
+║         libmanette-0.2-0\                            ║
+║         libflite1\                                   ║
+║         libgles2\                                    ║
+║         gstreamer1.0-libav                           ║
+║                                                      ║
+║ <3 Playwright Team                                   ║
+╚══════════════════════════════════════════════════════╝
+    at /home/is3/work/k31-delivery-backlog-p2d-20261204/view-service/renderer-history-live-order-regression.js:91:32 {
+  name: 'Error'
+}

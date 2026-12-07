@@ -187,6 +187,28 @@ class DeliveryWithdrawBrokerTest(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn('request_id', self.frames[0]['meta'])
         self.assertEqual(self.broker.withdraw_pending, {})
 
+    async def test_public_projection_closed_set_and_legacy_compatibility(self):
+        from sessionhelper.outbound_receipt import checked_delivery_withdraw
+        from sessionhelper.send_dingwei import checked_withdraw_cli_result
+        for status, state, reason in (
+                ('withdrawn', 'withdrawn', 'withdrawn_by_sender'),
+                ('already_withdrawn', 'withdrawn', 'withdrawn_by_sender'),
+                ('withdrawing', 'withdrawing', None),
+                ('not_withdrawable', 'unknown', None),
+                ('upgrade_required', 'unknown', None), ('denied', 'unknown', None), ('unknown', 'unknown', None)):
+            terminal = status in ('withdrawn', 'already_withdrawn')
+            legacy = {'ok': terminal, 'status': status, 'delivery_id': DID, 'withdrawn': terminal}
+            got = checked_delivery_withdraw(legacy, DID)
+            expected = dict(legacy, delivery_state=state, terminal_reason=reason)
+            self.assertEqual(got, expected, 'P2D_WITHDRAW_LEGACY_PUBLIC_PROJECTION')
+            self.assertEqual(checked_withdraw_cli_result(legacy, DID), expected, 'P2D_CLI_BROKER_PROJECTION_PARITY')
+            current = dict(legacy, delivery_state=state, terminal_reason=reason)
+            self.assertEqual(checked_delivery_withdraw(current, DID), current)
+            for broken in (dict(current, extra='private'), dict(current, delivery_state='future_state'),
+                           dict(current, terminal_reason='raw SQL'), dict(current, withdrawn=not terminal)):
+                self.assertIsNone(checked_delivery_withdraw(broken, DID), 'P2D_WITHDRAW_RESULT_CLOSED_SET')
+                self.assertEqual(checked_withdraw_cli_result(broken, DID)['status'], 'unknown', 'P2D_CLI_RESULT_CLOSED_SET')
+
     async def test_spoofed_or_inconsistent_result_is_unknown(self):
         def spoof(ws, env):
             for change in ('nonce', 'connection', 'sender', 'delivery', 'shape'):
@@ -216,12 +238,14 @@ class DeliveryWithdrawBrokerTest(unittest.IsolatedAsyncioTestCase):
     async def test_real_ipc_and_cli_exit_matrix_without_caller_journal(self):
         import os
         import sys
+        import io
+        import contextlib
         from sessionhelper.ipc_listener import serve_ipc
         from sessionhelper import send_dingwei
         calls = []
         async def send(*args): raise AssertionError('withdraw invoked message sender')
         for status, expected_rc in (('withdrawn', 0), ('already_withdrawn', 0), ('withdrawing', 2),
-                                    ('not_withdrawable', 1), ('upgrade_required', 1), ('unknown', 2)):
+                                    ('not_withdrawable', 1), ('upgrade_required', 1), ('denied', 1), ('unsupported', 1), ('unknown', 2)):
             with tempfile.TemporaryDirectory(prefix='withdraw-ipc-') as root:
                 sock = str(Path(root) / 'ipc.sock')
                 async def handler(args, status=status):
@@ -235,14 +259,25 @@ class DeliveryWithdrawBrokerTest(unittest.IsolatedAsyncioTestCase):
                     with patch.object(send_dingwei, 'SOCK', sock), \
                          patch.object(send_dingwei, 'remember_request', side_effect=AssertionError('caller journal used')), \
                          patch.object(sys, 'argv', ['send.py', '--withdraw', DID]):
-                        with self.assertRaises(SystemExit) as stopped:
-                            await asyncio.to_thread(send_dingwei.main)
+                        stdout, stderr = io.StringIO(), io.StringIO()
+                        with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+                            with self.assertRaises(SystemExit) as stopped:
+                                await asyncio.to_thread(send_dingwei.main)
                         self.assertEqual(stopped.exception.code, expected_rc)
+                        payload = json.loads(stdout.getvalue())
+                        self.assertEqual(payload['status'], status)
+                        self.assertIn('delivery_state', payload)
+                        self.assertIn('terminal_reason', payload)
+                        self.assertIn('未自动重发消息', stderr.getvalue(), 'P2D_WITHDRAW_NEVER_AUTO_RESEND')
+                        if status == 'upgrade_required':
+                            self.assertIn('升级', stderr.getvalue())
+                        if status == 'withdrawing':
+                            self.assertIn('持久保存', stderr.getvalue())
                 finally:
                     task.cancel()
                     try: await task
                     except asyncio.CancelledError: pass
-        self.assertEqual(calls, [{'type': 'delivery_withdraw_v1', 'delivery_id': DID}] * 6)
+        self.assertEqual(calls, [{'type': 'delivery_withdraw_v1', 'delivery_id': DID}] * 8)
 
     async def test_ipc_rejects_external_ids_extra_fields_and_body(self):
         from sessionhelper.ipc_listener import _handle_connection

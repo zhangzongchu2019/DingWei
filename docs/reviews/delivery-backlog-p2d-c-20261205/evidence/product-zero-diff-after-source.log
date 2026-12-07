@@ -1,0 +1,2 @@
+git diff --name-only a020756974ef8904a76bceda99f3f544229a2205 -- . ':!docs/reviews/delivery-backlog-p2d-c-20261205' ':!openspec/changes/delivery-backlog-p2d/tasks.md'
+git status --short -- internal cmd view-service tools docs/design/delivery-backlog openspec/changes/delivery-backlog-p2d/design.md

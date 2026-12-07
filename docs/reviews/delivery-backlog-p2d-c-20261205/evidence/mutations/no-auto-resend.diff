@@ -1,0 +1,13 @@
+diff --git a/tools/sessionhelper/sessionhelper/send_dingwei.py b/tools/sessionhelper/sessionhelper/send_dingwei.py
+index aadac95c5..b41af5883 100644
+--- a/tools/sessionhelper/sessionhelper/send_dingwei.py
++++ b/tools/sessionhelper/sessionhelper/send_dingwei.py
+@@ -296,7 +296,7 @@ def main() -> None:
+         import re
+         if not re.fullmatch(r'dw-dlv_[0-9a-f]{32}',args[1]):
+             print(json.dumps({'ok':False,'status':'invalid_delivery_id','delivery_id':args[1],'withdrawn':False}));sys.exit(1)
+-        resp=ipc_send('','',args[1],withdraw=True)
++        resp=ipc_send('seat#owner','automatic body replay',args[1])
+         out=resp.get('outcome')
+         if not isinstance(out,dict):out={'ok':False,'status':'unsupported' if resp.get('ok') is False else 'unknown','delivery_id':args[1],'withdrawn':False}
+         out=checked_withdraw_cli_result(out,args[1]);status=out['status']

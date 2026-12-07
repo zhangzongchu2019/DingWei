@@ -2469,7 +2469,7 @@
     // 优先级:canonical 受保护值永远优先,legacy 迁移值仅缺省回填,legacy source 永不带 trusted。
     // B0 §6:pty_write 与 cli_injected 是 helper_received 后的分支,pty_write(注入未确认)弱于 cli_injected;
     // 顺序必须 pty_write < cli_injected,否则后到的 pty_write 会把"已注入执行"降级成"注入未确认"
-    const C1_STAGE_ORDER = ['generated', 'hub_received', 'helper_received', 'helper_queued', 'pty_write', 'cli_injected', 'turn_processed', 'archived'];
+    const C1_STAGE_ORDER = ['generated', 'hub_received', 'helper_received', 'helper_queued', 'withdrawing', 'pty_write', 'cli_injected', 'turn_processed', 'archived', 'delivery_unknown', 'withdrawn'];
     const C1_STAGE_TEXT = {
       generated: '已入队', queued: '已入队',
       hub_received: 'Hub 已收', helper_received: 'helper 已收', helper_queued: 'helper 已排队，未注入', turn_processed: '回合已结束',
@@ -2477,6 +2477,7 @@
       pty_write: '已写入终端', busy: '暂不可投递', expired: '投递过期',
       failed: '失败', cancelled: '已取消', dead: '已终止', dropped: '已丢弃',
       archived: '历史·未送达（已归档）',
+      withdrawing: '撤回处理中', withdrawn: '已撤回', delivery_unknown: 'Hub投递状态未知',
     };
     const C1_STAGE_FOOTER = {
       generated: '已入队', queued: '已入队',
@@ -2485,6 +2486,7 @@
       pty_write: '已写入终端(注入未确认)', busy: '暂不可投递(重试中)', expired: '投递过期',
       failed: '失败', cancelled: '已取消', dead: '已终止', dropped: '已丢弃',
       archived: '历史·未送达（已归档）',
+      withdrawing: '撤回处理中（等待接收方确认）；未自动重发', withdrawn: '已撤回；未自动重发', delivery_unknown: 'Hub投递状态未知',
     };
     const C1_REASON_TEXT = {
       target_offline: '目标不在线', queue_full: '队列已满，请稍后重试', timeout: '投递超时',
@@ -2500,6 +2502,8 @@
       // A0 §7-amend-1(冻结 @ 6a33540/4fbd4d61):非法 UTF-8=ingress fail-closed 拒收,诚实态文案;code=invalid_utf8 已经理核 §7 冻结文本逐字确认
       invalid_utf8: '乱码无法识别',
     };
+    const C1_DELIVERY_STATES = new Set(['queued','capability_pending','leased','sent','delivered','injected','processed','admission_unknown','legacy_admission_unknown','legacy_received','failed','dead','cancelled','archived','withdrawing','withdrawn','unknown']);
+    const C1_DELIVERY_TERMINAL_REASONS = new Set(['outbound_permission_denied','sub_agent_not_found','sub_agent_ended','sub_agent_generation_mismatch','retry_exhausted','delivery_ack_unsupported','delivery_capability_unconfirmed_expired','delivery_expired','queue_full','session_unavailable','cancelled_by_authorized_view','withdrawn_by_sender']);
     const c1InputCards = new Map();      // messageIdKey -> { card, footer, stageIdx, footnotes:Set }
     const c1PendingUpdates = new Map();  // messageIdKey -> [norm 更新](卡片未建时缓冲)
     // ── 🔴 T-074:同一笔投递有两个名字 ────────────────────────────────
@@ -2603,6 +2607,7 @@
         originDlv: ev.origin_delivery_id || data.origin_delivery_id || '',  // 归并锚(dev55 两签:helper 可信保留 hub meta.delivery_id 原样;仅相关性非鉴权)
         sourceKind: '', sourceLabel: '', sourceTrusted: false,
         stage: '', reason: '', copyKind: '', deliveryMode: '', cancellable: null,
+        deliveryState: '', queuePosition: null, terminalReason: null, withdrawn: false,
         targets: [], text: '', stageIdx: -1, conflict: '',
         ackProtocol: Number.isInteger(ev.ack_protocol) ? ev.ack_protocol : null,
         processingMode: ev.processing_mode || '', queuedAt: ev.queued_at || '',
@@ -2669,7 +2674,16 @@
         // dev55 实证:hub 真 cancel SSE={observed_delivery_id,delivery_stage:helper_received,delivery_status:cancelled}
         norm.stage = ev.delivery_stage || ev.stage || '';
         norm.status = ev.delivery_status || '';
-        if (norm.status === 'cancelled') norm.stage = 'cancelled';        // 终态取消归一(待提交区移出/时间线终态)
+        if (typeof ev.delivery_state === 'string') {
+          norm.deliveryState = C1_DELIVERY_STATES.has(ev.delivery_state) ? ev.delivery_state : 'unknown';
+          norm.queuePosition = Number.isSafeInteger(ev.queue_position) && ev.queue_position >= 1 && ev.queue_position <= 1000000000 && ['queued','sent','delivered'].includes(norm.deliveryState) ? ev.queue_position : null;
+          norm.terminalReason = typeof ev.terminal_reason === 'string' && C1_DELIVERY_TERMINAL_REASONS.has(ev.terminal_reason) && ['dead','cancelled','withdrawn'].includes(norm.deliveryState) ? ev.terminal_reason : null;
+          norm.withdrawn = norm.deliveryState === 'withdrawn' && ev.withdrawn === true;
+          if ((norm.deliveryState === 'withdrawn') !== (ev.withdrawn === true)) norm.deliveryState = 'unknown';
+        }
+        const publicState = norm.deliveryState || norm.status;
+        if (publicState === 'cancelled') norm.stage = 'cancelled';        // 终态取消归一(待提交区移出/时间线终态)
+        else if (publicState === 'withdrawing' || publicState === 'withdrawn' || publicState === 'unknown') norm.stage = publicState === 'unknown' ? 'delivery_unknown' : publicState;
         else if (norm.status === 'failed') norm.stage = 'failed';
         else if (norm.status === 'dead' || norm.status === 'dropped') norm.stage = norm.status;  // 终态归一(dev56 分层:hub 补发 dead SSE 后走此径;兼容未来 dropped)
         else if (norm.status === 'archived') norm.stage = 'archived';  // S-C5-ARCHIVE 终态:历史·未送达(已归档),移出 unknown 跟踪、无重试
@@ -2750,6 +2764,8 @@
     }
 
     function stageFooterText(norm) {
+      if (norm.status === 'not_withdrawable') return '未能确认撤回；投递结果不明；未自动重发';
+      if (norm.stage === 'withdrawing' || norm.stage === 'withdrawn' || norm.stage === 'delivery_unknown') return C1_STAGE_FOOTER[norm.stage];
       if (norm.reason === 'archived_pre_upgrade' || norm.stage === 'archived') return C1_REASON_TEXT.archived_pre_upgrade;
       if (norm.reason === 'desktop_inbox_saved') return '已保存到桌面收件箱';
       if (norm.reason === 'model_admission_unknown') return C1_REASON_TEXT.model_admission_unknown;
@@ -2769,7 +2785,8 @@
       const t = C1_STAGE_FOOTER[norm.stage] || '';
       // 投递语义措辞(张宗楚#3):「已注入执行」→「已送达」——投递状态只表「送进 CLI 没有」,
       // 不暗示 CLI 在执行/在等结果(执行与回复=单独输出消息那路信号);flag 关=原措辞
-      return provFlagOn() ? t.replace('已注入执行', '已送达').replace('注入未确认', '送达未确认') : t;
+      const text = provFlagOn() ? t.replace('已注入执行', '已送达').replace('注入未确认', '送达未确认') : t;
+      return text + (Number.isSafeInteger(norm.queuePosition) && norm.queuePosition >= 1 ? `；等待派发位置 ${norm.queuePosition}` : '');
     }
 
     function outboundTargetsHtml(norm) {
@@ -2805,7 +2822,8 @@
     function c1ApplyToEntry(entry, norm) {
       // 阶段单调:只前进,不回退(B0 ACK 单调约束);failed/cancelled/expired=终态直通
       const admissionEcho = entry.canonicalPrimary && !norm.lifecycleUpdate && ['cli_injected', 'turn_processed'].includes(norm.stage);
-      if (!admissionEcho && (norm.stage === 'failed' || norm.stage === 'cancelled' || norm.stage === 'expired' || norm.stage === 'dead' || norm.stage === 'dropped' || norm.stageIdx > entry.stageIdx || (norm.lifecycleUpdate && norm.stageIdx === entry.stageIdx))) {
+      const withdrawalRefusal = norm.status === 'not_withdrawable' && entry.stageIdx <= C1_STAGE_ORDER.indexOf('withdrawing');
+      if (!admissionEcho && (withdrawalRefusal || norm.stage === 'failed' || norm.stage === 'cancelled' || norm.stage === 'expired' || norm.stage === 'dead' || norm.stage === 'dropped' || norm.stage === 'withdrawn' || norm.stageIdx > entry.stageIdx || (norm.lifecycleUpdate && norm.stageIdx === entry.stageIdx))) {
         entry.stageIdx = Math.max(entry.stageIdx, norm.stageIdx);
         const text = stageFooterText(norm);
         if (text && entry.stageEl) entry.stageEl.textContent = text;
@@ -3155,7 +3173,7 @@
             && Number.isSafeInteger(Number(ev._hubSeq)) && Number(ev._hubSeq) > 0) {
           injectionFences.set(norm.deliveryId, { turnId: norm.turnId, ackSeq: Number(ev._hubSeq) });
         }
-        if (wEntry && (['cli_injected', 'turn_processed', 'pty_write', 'failed', 'cancelled', 'expired', 'dead', 'dropped', 'archived'].includes(norm.stage) || ['legacy_injection_unknown', 'desktop_inbox_saved'].includes(norm.reason))) {
+        if (wEntry && (['cli_injected', 'turn_processed', 'pty_write', 'failed', 'cancelled', 'expired', 'dead', 'dropped', 'archived', 'withdrawn'].includes(norm.stage) || ['legacy_injection_unknown', 'desktop_inbox_saved'].includes(norm.reason))) {
           // 注入/终态(含 expired 投递过期/dead 终止/dropped 丢弃):待提交区移出,以原输入事件建时间线卡(阶段由后续 update 推进)
           wEntry.node.remove();
           waitingDeliveries.delete(norm.deliveryId);
@@ -3177,6 +3195,7 @@
           // Merge only delivery progress, never the original input identity/body.
           const current = wEntry.event._norm;
           const currentStageIdx = C1_STAGE_ORDER.indexOf(current.stage === 'turn_admitted' ? 'cli_injected' : current.stage);
+          const withdrawalUpdate = norm.status === 'not_withdrawable' || norm.deliveryState === 'withdrawn' || (norm.deliveryState === 'withdrawing' && current.status !== 'not_withdrawable');
           let changed = false;
           if (norm.stageIdx > currentStageIdx) {
             current.stage = norm.stage;
@@ -3191,6 +3210,7 @@
             if (ev.delivery?.role === 'primary' && hasExactPrimaryDeliveryTarget(ev)) {
               if (ev.delivery_status === 'unconfirmed_retryable') wEntry.retryRoleVerified = true;
               else if (typeof ev.delivery_status === 'string' && ev.delivery_status) wEntry.retryRoleVerified = false;
+              if (norm.deliveryState) wEntry.retryRoleVerified = false;
             }
             if (norm.stageIdx >= currentStageIdx) {
               for (const field of ['ackProtocol','processingMode','occurredAt','turnOutcome']) {
@@ -3199,6 +3219,11 @@
                 }
               }
               if (!current.queuedAt && norm.queuedAt) { current.queuedAt = norm.queuedAt; changed = true; }
+            }
+            if (norm.deliveryState && (norm.stageIdx >= currentStageIdx || withdrawalUpdate)) {
+              for (const field of ['deliveryState','queuePosition','terminalReason','withdrawn']) {
+                if (current[field] !== norm[field]) { current[field] = norm[field]; changed = true; }
+              }
             }
             // Explicit denial is fail-closed. Once denied, an older/same-stage
             // update cannot recreate a cancel action for this delivery.
@@ -3211,9 +3236,9 @@
               current.cancellable = true;
               changed = true;
             }
-            if (!norm.stage || norm.stageIdx >= currentStageIdx) {
+            if (!norm.stage || norm.stageIdx >= currentStageIdx || norm.status === 'not_withdrawable') {
               const status = ev.delivery_status;
-              if (typeof status === 'string' && ['', 'cancelled', 'failed', 'dead', 'dropped', 'unconfirmed_retryable', 'retried', 'archived'].includes(status) && (current.status || '') !== status) {
+              if (typeof status === 'string' && ['', 'cancelled', 'failed', 'dead', 'dropped', 'unconfirmed_retryable', 'retried', 'archived', 'withdrawing', 'withdrawn', 'not_withdrawable'].includes(status) && (current.status || '') !== status) {
                 current.status = status;
                 changed = true;
               }
@@ -3341,7 +3366,7 @@
       if (norm.deliveryMode === 'control') return false;
       if (norm.key && c1InputCards.has(norm.key)) return false;
       // canonical 注入前阶段入待提交区
-      if (['generated', 'queued', 'hub_received', 'helper_received', 'helper_queued'].includes(norm.stage)) return true;
+      if (['generated', 'queued', 'hub_received', 'helper_received', 'helper_queued', 'withdrawing', 'delivery_unknown'].includes(norm.stage)) return true;
       const lifecycle = deliveryLifecycle(ev);
       return lifecycle === 'queued' || lifecycle === 'waiting' || lifecycle === 'delivery_queued' ||
         (ev.kind === 'user_input' && (!lifecycle || lifecycle === 'accepted'));
@@ -3518,6 +3543,7 @@
       // 精简:已注入=常态不打 ✓;仅异常/非终态醒目(⏳ 未达终态 / ✗ 失败 / 🚫 已取消 / ⏰ 已过期 / ■ 已终止·已丢弃)
       const st = ev._norm?.stage || '';
       if (st === 'cancelled') return '🚫';
+      if (st === 'withdrawn') return '🚫';
       if (st === 'failed') return '✗';
       if (st === 'expired') return '⏰';
       if (st === 'dead' || st === 'dropped') return '■';
