@@ -1,0 +1,5 @@
+# Extracted minimal prompt fixture from 相关身份 review tip b910f980:
+# INTERNAL_REVIEW_REFERENCE_REMOVED
+# The 0.170.0 prompt is visible while the initialization delay is still active.
+› Ask Codex to do anything
+? for shortcuts

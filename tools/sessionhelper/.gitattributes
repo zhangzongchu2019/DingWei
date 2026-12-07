@@ -1,0 +1,3 @@
+# Preserve original evidence bytes; product/bootstrap sources retain whitespace checks.
+INTERNAL_REVIEW_REFERENCE_REMOVED/*.log -whitespace
+INTERNAL_REVIEW_REFERENCE_REMOVED -whitespace

@@ -1,0 +1,5 @@
+# Test tooling only. Provide --find-links with a prepared local wheelhouse.
+--no-index
+--require-hashes
+--only-binary=:all:
+-r requirements-schema.lock

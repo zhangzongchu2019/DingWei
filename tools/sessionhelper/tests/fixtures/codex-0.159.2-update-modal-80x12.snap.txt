@@ -1,0 +1,9 @@
+
+  Update available · 0.0.0 → 9.9.9
+  Release notes: $DW_PUBLIC_ORIGIN
+
+› 1. Update now (runs `npm install -g @openai/codex`)                           
+  2. Skip
+  3. Skip until next version
+
+  enter continue · esc skip

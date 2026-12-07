@@ -1,0 +1,1313 @@
+go version go1.15.2 linux/arm
+Linux pi32 5.4.0-1018-raspi #20-Ubuntu SMP Sun Sep 6 05:15:38 UTC 2020 armv7l armv7l armv7l GNU/Linux
+test binary compiled for linux/arm
+=== RUN   TestScalar
+--- PASS: TestScalar (0.18s)
+=== RUN   TestBlob
+--- PASS: TestBlob (0.07s)
+=== RUN   TestIssue11
+--- PASS: TestIssue11 (2.32s)
+=== RUN   TestMemDB
+--- PASS: TestMemDB (24.46s)
+=== RUN   TestConcurrentGoroutines
+    all_test.go:507: 8 goroutines concurrently inserted 40000 rows in 13.833980248s
+--- PASS: TestConcurrentGoroutines (17.00s)
+=== RUN   TestConcurrentProcesses
+    all_test.go:588: dw123.ai: Summary: 0 errors out of 163 tests
+    all_test.go:588: dw123.ai: Summary: 0 errors out of 627 tests
+    all_test.go:588: dw123.ai: Summary: 0 errors out of 94 tests
+    all_test.go:588: dw123.ai: Summary: 0 errors out of 81 tests
+--- PASS: TestConcurrentProcesses (63.90s)
+=== RUN   TestIssue19
+--- PASS: TestIssue19 (0.08s)
+=== RUN   TestIssue20
+--- PASS: TestIssue20 (7.97s)
+=== RUN   TestNoRows
+--- PASS: TestNoRows (0.02s)
+=== RUN   TestNamedParameters
+--- PASS: TestNamedParameters (0.03s)
+=== RUN   TestTclTest
+Time: 8_3_names.test 43 ms
+Time: dw123.ai 70 ms
+Time: dw123.ai 62 ms
+Time: dw123.ai 52 ms
+Time: dw123.ai 97 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 261 ms
+Time: dw123.ai 113 ms
+Time: dw123.ai 305 ms
+Time: dw123.ai 179 ms
+Time: dw123.ai 50 ms
+Time: dw123.ai 52 ms
+Time: dw123.ai 495 ms
+Time: dw123.ai 212 ms
+Time: dw123.ai 162142 ms
+Time: dw123.ai 23773 ms
+Time: dw123.ai 271 ms
+Time: dw123.ai 206 ms
+Time: dw123.ai 218 ms
+Time: dw123.ai 36 ms
+Time: dw123.ai 133 ms
+Time: dw123.ai 380 ms
+Time: dw123.ai 83 ms
+Time: dw123.ai 772 ms
+Time: dw123.ai 74 ms
+Time: dw123.ai 55 ms
+Time: dw123.ai 648 ms
+ (nByte=2731 nByte2=3731)Time: dw123.ai 3589 ms
+Time: dw123.ai 73 ms
+Time: dw123.ai 497 ms
+Time: dw123.ai 103 ms
+Time: dw123.ai 237 ms
+Time: dw123.ai 48 ms
+analyzer1 cannot run because /tmp/sqlite-test-601168668/sqlite3_analyzer is not available
+Time: dw123.ai 37 ms
+Skipping async2 tests: not compiled with required features
+Time: dw123.ai 36 ms
+Skipping async3 tests: not compiled with required features
+Time: dw123.ai 36 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 36 ms
+Time: dw123.ai 36 ms
+No f2fs atomic-batch-write support. Skipping tests...
+Time: dw123.ai 37 ms
+No f2fs atomic-batch-write support. Skipping tests...
+Time: dw123.ai 39 ms
+Time: dw123.ai 149 ms
+Time: dw123.ai 78 ms
+Time: dw123.ai 75 ms
+Testing with SQLITE_MAX_ATTACHED=10
+Time: dw123.ai 113 ms
+Time: dw123.ai 17078 ms
+Time: dw123.ai 271 ms
+Time: dw123.ai 50 ms
+Time: dw123.ai 53 ms
+Time: dw123.ai 36 ms
+Time: dw123.ai 184 ms
+Time: dw123.ai 419 ms
+Time: dw123.ai 77 ms
+Time: dw123.ai 57 ms
+Time: dw123.ai 52 ms
+Time: dw123.ai 68 ms
+Time: dw123.ai 1537 ms
+Time: autovacuum_ioerr2.test 7316 ms
+Time: dw123.ai 34407 ms
+WARNING: No historical binaries to test against.
+WARNING: Omitting backwards-compatibility tests
+Time: dw123.ai 367 ms
+Time: dw123.ai 7148 ms
+Time: dw123.ai 397 ms
+Time: dw123.ai 57 ms
+Time: dw123.ai 49 ms
+Time: backup_ioerr.test 1576738 ms
+Time: backup_malloc.test 70406 ms
+Time: dw123.ai 47 ms
+Time: dw123.ai 53 ms
+Time: dw123.ai 77 ms
+Time: dw123.ai 51 ms
+Time: dw123.ai 65 ms
+Time: dw123.ai 1371 ms
+Time: dw123.ai 73 ms
+Time: dw123.ai 50 ms
+Time: dw123.ai 51 ms
+Time: dw123.ai 79 ms
+Time: dw123.ai 64 ms
+Time: dw123.ai 47 ms
+Skipping dw123.ai - requires SQLITE_MAX_MMAP_SIZE >= 8G
+Time: dw123.ai 38 ms
+Time: dw123.ai 876 ms
+Time: dw123.ai 125 ms
+Time: dw123.ai 41 ms
+Time: dw123.ai 4626 ms
+Time: dw123.ai 53 ms
+Time: dw123.ai 671 ms
+Time: dw123.ai 1400 ms
+Time: dw123.ai 1134 ms
+Time: dw123.ai 119 ms
+Time: dw123.ai 3128 ms
+Time: dw123.ai 60 ms
+Time: dw123.ai 2698 ms
+Time: dw123.ai 45 ms
+Time: dw123.ai 6237 ms
+Time: dw123.ai 101 ms
+Time: dw123.ai 111 ms
+Time: dw123.ai 70 ms
+Time: dw123.ai 102 ms
+Time: dw123.ai 239 ms
+Time: dw123.ai 50 ms
+Time: dw123.ai 259 ms
+Time: dw123.ai 1155 ms
+Time: dw123.ai 79 ms
+Time: dw123.ai 75 ms
+Time: dw123.ai 4393 ms
+Time: dw123.ai 137 ms
+Time: dw123.ai 160 ms
+Time: dw123.ai 47 ms
+Time: dw123.ai 49 ms
+Time: dw123.ai 4845 ms
+Time: dw123.ai 50 ms
+Time: dw123.ai 111 ms
+Time: dw123.ai 120 ms
+Time: dw123.ai 105 ms
+Time: dw123.ai 161 ms
+Time: dw123.ai 408 ms
+Time: dw123.ai 60 ms
+Time: dw123.ai 43 ms
+Time: dw123.ai 52 ms
+Time: dw123.ai 53 ms
+Time: dw123.ai 63 ms
+Time: dw123.ai 56 ms
+Time: dw123.ai 84 ms
+Time: dw123.ai 95 ms
+Time: dw123.ai 402 ms
+Time: dw123.ai 396 ms
+Time: dw123.ai 120 ms
+Time: dw123.ai 56 ms
+Time: dw123.ai 28665 ms
+Time: dw123.ai 239 ms
+Time: dw123.ai 48 ms
+Time: dw123.ai 45 ms
+Time: dw123.ai 42 ms
+Time: dw123.ai 66 ms
+Time: dw123.ai 46 ms
+Time: dw123.ai 248 ms
+Time: dw123.ai 77 ms
+Time: dw123.ai 49 ms
+Time: dw123.ai 573 ms
+Time: dw123.ai 81529 ms
+Time: dw123.ai 70 ms
+Time: dw123.ai 98 ms
+Time: dw123.ai 853 ms
+Time: dw123.ai 46 ms
+Time: dw123.ai 68 ms
+Time: dw123.ai 105 ms
+Time: dw123.ai 52 ms
+Time: dw123.ai 79 ms
+Time: dw123.ai 252 ms
+Time: dw123.ai 78 ms
+Time: dw123.ai 167 ms
+Time: dw123.ai 1115 ms
+Time: dw123.ai 49 ms
+Time: dw123.ai 60 ms
+Time: dw123.ai 49937 ms
+Time: dw123.ai 15862 ms
+Time: dw123.ai 35888 ms
+Time: dw123.ai 20913 ms
+Time: dw123.ai 16174 ms
+Time: dw123.ai 23769 ms
+Time: dw123.ai 73863 ms
+Time: dw123.ai 1880 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 280 ms
+Time: dw123.ai 197 ms
+Time: dw123.ai 67 ms
+Time: dw123.ai 57 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 46 ms
+Time: dw123.ai 906 ms
+Time: dw123.ai 106 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 82 ms
+Time: dw123.ai 56 ms
+Time: dw123.ai 57 ms
+Time: dw123.ai 54 ms
+Time: dw123.ai 178 ms
+Time: dw123.ai 63 ms
+Time: dw123.ai 567 ms
+Time: dw123.ai 50 ms
+Time: dw123.ai 3709 ms
+Time: dw123.ai 130 ms
+Time: delete_db.test 134 ms
+Time: dw123.ai 95 ms
+Time: dw123.ai 56 ms
+Time: dw123.ai 56 ms
+Time: dw123.ai 4495 ms
+Time: dw123.ai 140 ms
+Time: dw123.ai 127 ms
+Time: dw123.ai 46 ms
+Time: e_blobbytes.test 2302 ms
+Time: e_blobclose.test 429 ms
+Time: e_blobopen.test 128 ms
+Time: e_blobwrite.test 69 ms
+Time: e_changes.test 169 ms
+Time: e_createtable.test 1434 ms
+Time: e_delete.test 101 ms
+Time: e_droptrigger.test 656 ms
+Time: e_dropview.test 234 ms
+Time: e_expr.test 6278 ms
+Time: e_fkey.test 18740 ms
+Time: e_fts3.test 42 ms
+Time: e_insert.test 186 ms
+Time: e_reindex.test 146 ms
+Time: e_resolve.test 104 ms
+Time: e_select.test 538 ms
+Time: e_select2.test 758 ms
+Time: e_totalchanges.test 125 ms
+Time: e_update.test 147 ms
+Time: e_uri.test 158 ms
+Time: e_vacuum.test 767 ms
+Time: e_wal.test 72 ms
+Time: e_walauto.test 6760 ms
+Time: e_walckpt.test 815 ms
+Time: e_walhook.test 55 ms
+Time: dw123.ai 51 ms
+Time: dw123.ai 170 ms
+Time: dw123.ai 142 ms
+Time: dw123.ai 51 ms
+Time: dw123.ai 398 ms
+Time: dw123.ai 113 ms
+Time: dw123.ai 51 ms
+Time: dw123.ai 59 ms
+Time: dw123.ai 85 ms
+Time: dw123.ai 72 ms
+Time: dw123.ai 44 ms
+Time: dw123.ai 755 ms
+Time: dw123.ai 551 ms
+Time: dw123.ai 44 ms
+Time: dw123.ai 46 ms
+Time: dw123.ai 213 ms
+Time: dw123.ai 44 ms
+Time: dw123.ai 111 ms
+Time: dw123.ai 88 ms
+Time: dw123.ai 54 ms
+Time: dw123.ai 589 ms
+Time: dw123.ai 85 ms
+Time: dw123.ai 934 ms
+Time: dw123.ai 85 ms
+Time: dw123.ai 45 ms
+Time: dw123.ai 137 ms
+Time: dw123.ai 79 ms
+Time: dw123.ai 73 ms
+Time: dw123.ai 141 ms
+Time: fkey_malloc.test 26495 ms
+Time: dw123.ai 82 ms
+Time: dw123.ai 46 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 40 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 39 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 36 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 86 ms
+Time: dw123.ai 36 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 40 ms
+Time: dw123.ai 36 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 46 ms
+Time: dw123.ai 39 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 40 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 39 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 39 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 68 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 39 ms
+Time: dw123.ai 41 ms
+Time: dw123.ai 40 ms
+Time: dw123.ai 39 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 40 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 40 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 40 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 39 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 39 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 37 ms
+Time: fts3tok_err.test 39 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 39 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 39 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 40 ms
+Time: dw123.ai 40 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 36 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 3929 ms
+Time: dw123.ai 72 ms
+Time: dw123.ai 52 ms
+Time: dw123.ai 119 ms
+Time: dw123.ai 47 ms
+Time: dw123.ai 194 ms
+Time: dw123.ai 292 ms
+Time: dw123.ai 1374320 ms
+Time: dw123.ai 52 ms
+Time: dw123.ai 120498 ms
+Time: dw123.ai 55 ms
+Time: fuzz_malloc.test 28945 ms
+Time: dw123.ai 552 ms
+This test is slow - perhaps around 7 seconds on an average pc
+Time: dw123.ai 26658 ms
+Time: dw123.ai 7096 ms
+Time: dw123.ai 271 ms
+Time: dw123.ai 197 ms
+Time: dw123.ai 88 ms
+Time: dw123.ai 80 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 222 ms
+Time: dw123.ai 75 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 47 ms
+Time: dw123.ai 61 ms
+Time: dw123.ai 140 ms
+Time: dw123.ai 31266 ms
+Time: dw123.ai 135 ms
+Time: dw123.ai 106 ms
+Time: dw123.ai 97 ms
+Time: dw123.ai 59 ms
+Time: dw123.ai 180 ms
+Time: dw123.ai 378 ms
+Time: dw123.ai 141 ms
+Time: dw123.ai 91 ms
+Time: incrblob_err.test 71073 ms
+Time: dw123.ai 273 ms
+Time: dw123.ai 58 ms
+Time: dw123.ai 1148 ms
+Time: dw123.ai 1999 ms
+Time: dw123.ai 2737 ms
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=21 nPage=24
+nFree=16 nPage=19
+nFree=11 nPage=14
+nFree=6 nPage=9
+nFree=6 nPage=9
+nFree=6 nPage=9
+nFree=6 nPage=9
+nFree=6 nPage=9
+nFree=6 nPage=9
+nFree=6 nPage=9
+nFree=6 nPage=9
+nFree=6 nPage=9
+nFree=6 nPage=9
+nFree=6 nPage=9
+nFree=6 nPage=9
+nFree=1 nPage=4
+Time: incrvacuum_ioerr.test 33461 ms
+Time: dw123.ai 347 ms
+Time: dw123.ai 1365 ms
+Time: dw123.ai 57 ms
+Time: dw123.ai 12597 ms
+Time: dw123.ai 24815 ms
+Time: dw123.ai 215 ms
+Time: dw123.ai 168 ms
+Time: dw123.ai 47 ms
+Time: dw123.ai 64 ms
+Time: dw123.ai 104 ms
+Time: dw123.ai 170 ms
+Time: dw123.ai 129 ms
+Time: dw123.ai 60078 ms
+Time: dw123.ai 59 ms
+Time: dw123.ai 150 ms
+Time: dw123.ai 95 ms
+Time: dw123.ai 666 ms
+Time: dw123.ai 236 ms
+Time: dw123.ai 51 ms
+Time: dw123.ai 323 ms
+Time: dw123.ai 85 ms
+Time: dw123.ai 137 ms
+Time: dw123.ai 527 ms
+Time: dw123.ai 2782 ms
+Time: dw123.ai 103 ms
+Time: dw123.ai 111 ms
+Time: dw123.ai 53 ms
+Time: dw123.ai 321 ms
+Time: dw123.ai 26431 ms
+Time: dw123.ai 23812 ms
+Time: dw123.ai 712 ms
+Time: dw123.ai 252 ms
+Time: dw123.ai 218 ms
+skipping tests - not compiled with SQLITE_ENABLE_ATOMIC_WRITE...
+Time: dw123.ai 40 ms
+Time: dw123.ai 94 ms
+Time: dw123.ai 224 ms
+Time: dw123.ai 109 ms
+Time: dw123.ai 662 ms
+Time: dw123.ai 45 ms
+Time: dw123.ai 1796 ms
+Time: dw123.ai 72 ms
+Time: dw123.ai 47 ms
+Time: dw123.ai 119 ms
+Time: dw123.ai 58 ms
+Time: dw123.ai 135 ms
+Time: dw123.ai 49 ms
+Time: dw123.ai 147 ms
+Time: dw123.ai 123 ms
+Time: dw123.ai 93 ms
+Time: dw123.ai 55 ms
+Time: dw123.ai 53 ms
+Time: dw123.ai 63 ms
+Time: dw123.ai 314 ms
+Time: dw123.ai 82 ms
+Time: dw123.ai 78 ms
+ (81 ms - want less than 1000)  (128 ms - want less than 1000) Time: dw123.ai 206 ms
+Time: dw123.ai 200 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 265 ms
+Time: dw123.ai 128 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 898 ms
+Time: dw123.ai 76 ms
+Time: dw123.ai 48 ms
+Time: dw123.ai 131 ms
+Time: dw123.ai 49 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 45 ms
+Time: dw123.ai 50 ms
+VERSION: 3.33.0 2020-08-14 13:23:32 fca8dc8b578f215a969cd899336378966156154710873e68b3d9ac5881b0ff3f
+Time: dw123.ai 69 ms
+This is a test.  Ignore the error that follows:
+Memory dump to file memdump.txt...
+open-file-count=0
+Time: dw123.ai 142142 ms
+Time: dw123.ai 17051 ms
+Time: dw123.ai 49 ms
+Highwater mark: 4479336
+ (Highwater mark: 1562688)  (Highwater mark: 73216) Time: dw123.ai 833 ms
+Time: dw123.ai 2979 ms
+open-file-count=0
+Time: dw123.ai 627 ms
+Time: dw123.ai 3037 ms
+Time: dw123.ai 836 ms
+Time: dw123.ai 51691 ms
+Time: dw123.ai 1014 ms
+Time: dw123.ai 5252 ms
+Time: dw123.ai 4996 ms
+Time: dw123.ai 1985 ms
+Time: dw123.ai 3296 ms
+Time: dw123.ai 3160 ms
+Time: dw123.ai 2554 ms
+Time: dw123.ai 4628 ms
+Time: dw123.ai 2726 ms
+Time: dw123.ai 46387 ms
+Time: dw123.ai 5552 ms
+Time: dw123.ai 150 ms
+Time: dw123.ai 1273 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 1132 ms
+Time: dw123.ai 221 ms
+Time: dw123.ai 757 ms
+Time: dw123.ai 44 ms
+Time: dw123.ai 129 ms
+Time: dw123.ai 97 ms
+Time: dw123.ai 95 ms
+Time: dw123.ai 91 ms
+Time: dw123.ai 275 ms
+Time: dw123.ai 129 ms
+Time: dw123.ai 107 ms
+Time: dw123.ai 74 ms
+Time: dw123.ai 465 ms
+Time: dw123.ai 40 ms
+Time: dw123.ai 9999 ms
+Time: dw123.ai 70 ms
+Time: dw123.ai 55 ms
+Time: dw123.ai 56 ms
+Time: dw123.ai 1310 ms
+Time: dw123.ai 1073 ms
+Time: dw123.ai 103 ms
+Time: dw123.ai 48066 ms
+Time: dw123.ai 4961 ms
+Time: dw123.ai 369 ms
+Time: dw123.ai 4558 ms
+Time: dw123.ai 800 ms
+SQLite compiled without SQLITE_ENABLE_8_3_NAMES. Skipping tests multiplex3-*.
+Time: dw123.ai 45 ms
+Time: dw123.ai 85 ms
+Time: dw123.ai 57 ms
+Time: dw123.ai 42 ms
+Time: dw123.ai 108 ms
+Time: dw123.ai 68 ms
+Time: dw123.ai 72 ms
+Time: dw123.ai 41 ms
+Time: dw123.ai 2435 ms
+WARNING: Multi-threaded tests skipped: Linked against a non-threadsafe Tcl build
+Time: dw123.ai 38 ms
+Time: dw123.ai 70 ms
+Time: dw123.ai 177 ms
+Time: dw123.ai 70 ms
+Time: dw123.ai 133 ms
+Time: dw123.ai 51 ms
+Time: dw123.ai 62 ms
+Time: dw123.ai 55 ms
+Time: dw123.ai 45 ms
+Time: dw123.ai 1383 ms
+Time: dw123.ai 68 ms
+Time: dw123.ai 53 ms
+Time: dw123.ai 50 ms
+Time: dw123.ai 74 ms
+Time: dw123.ai 459 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 772 ms
+Time: dw123.ai 55 ms
+Time: dw123.ai 114 ms
+Time: dw123.ai 756 ms
+Time: dw123.ai 394 ms
+Time: dw123.ai 12011 ms
+Time: dw123.ai 18195 ms
+Time: dw123.ai 48 ms
+Time: dw123.ai 51 ms
+Time: dw123.ai 259282 ms
+Time: dw123.ai 481811 ms
+Time: dw123.ai 237 ms
+Time: dw123.ai 61 ms
+Time: dw123.ai 612 ms
+Time: dw123.ai 51 ms
+Time: dw123.ai 59 ms
+Time: dw123.ai 58 ms
+Time: dw123.ai 10146 ms
+Time: dw123.ai 394 ms
+Time: dw123.ai 135 ms
+Time: dw123.ai 91 ms
+Time: dw123.ai 608 ms
+Time: dw123.ai 46 ms
+Time: dw123.ai 922 ms
+Time: dw123.ai 47 ms
+Time: dw123.ai 1629 ms
+Time: dw123.ai 59 ms
+Time: dw123.ai 59 ms
+Time: dw123.ai 53 ms
+Time: dw123.ai 51 ms
+Time: dw123.ai 48 ms
+Time: dw123.ai 57 ms
+Time: dw123.ai 2031 ms
+Time: dw123.ai 69 ms
+Time: dw123.ai 60 ms
+Time: dw123.ai 2955 ms
+Time: dw123.ai 47 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 60 ms
+Time: dw123.ai 62 ms
+Time: dw123.ai 74 ms
+Time: dw123.ai 90 ms
+Time: dw123.ai 63 ms
+Time: dw123.ai 53 ms
+Time: dw123.ai 282 ms
+Time: dw123.ai 187 ms
+Time: dw123.ai 27945 ms
+Time: dw123.ai 119 ms
+Time: dw123.ai 8068 ms
+Time: dw123.ai 361 ms
+Time: dw123.ai 220 ms
+Time: dw123.ai 3601 ms
+Time: dw123.ai 145 ms
+Time: dw123.ai 283 ms
+Time: dw123.ai 52 ms
+Time: dw123.ai 45 ms
+Time: dw123.ai 53 ms
+Time: dw123.ai 44 ms
+Time: dw123.ai 132 ms
+Time: dw123.ai 152 ms
+Time: dw123.ai 161 ms
+Time: dw123.ai 872 ms
+Time: dw123.ai 7009 ms
+Time: dw123.ai 171953 ms
+Time: dw123.ai 43 ms
+Time: dw123.ai 683848 ms
+Time: dw123.ai 317 ms
+Time: dw123.ai 21027 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 74 ms
+Time: dw123.ai 71 ms
+Time: dw123.ai 280 ms
+Time: dw123.ai 89 ms
+Time: dw123.ai 49 ms
+Time: dw123.ai 116 ms
+Time: dw123.ai 61 ms
+Time: dw123.ai 43 ms
+Time: dw123.ai 56955 ms
+Time: dw123.ai 204 ms
+time with cache: 740212 microseconds per iteration
+time without cache: 1824316 microseconds per iteration
+Time: dw123.ai 2743 ms
+Time: dw123.ai 186 ms
+Time: dw123.ai 144 ms
+Time: dw123.ai 72 ms
+Time: dw123.ai 109 ms
+Time: dw123.ai 89 ms
+Time: dw123.ai 45 ms
+Time: dw123.ai 20744 ms
+Time: dw123.ai 245 ms
+Time: dw123.ai 203 ms
+Time: dw123.ai 83 ms
+Time: dw123.ai 85 ms
+Time: dw123.ai 49 ms
+Time: dw123.ai 43 ms
+Time: dw123.ai 3720 ms
+Time: dw123.ai 40 ms
+Time: dw123.ai 999 ms
+Time: dw123.ai 134 ms
+Time: dw123.ai 79 ms
+Time: dw123.ai 65 ms
+Time: dw123.ai 67 ms
+Time: dw123.ai 44 ms
+Time: dw123.ai 51 ms
+Time: dw123.ai 93 ms
+WARNING: Multi-threaded tests skipped: Linked against a non-threadsafe Tcl build
+Time: dw123.ai 43 ms
+WARNING: Multi-threaded tests skipped: Linked against a non-threadsafe Tcl build
+Time: dw123.ai 38 ms
+Time: shared_err.test 180327 ms
+Time: dw123.ai 54 ms
+Time: dw123.ai 41 ms
+Time: dw123.ai 39 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 39 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 6898 ms
+Time: dw123.ai 42 ms
+Time: dw123.ai 156 ms
+Time: dw123.ai 923 ms
+Time: dw123.ai 144 ms
+Time: dw123.ai 526 ms
+Time: dw123.ai 85 ms
+Time: dw123.ai 416 ms
+Time: dw123.ai 99 ms
+Time: dw123.ai 138 ms
+Time: dw123.ai 81 ms
+Time: dw123.ai 48 ms
+Time: dw123.ai 54 ms
+Time: snapshot_fault.test 14901 ms
+Time: snapshot_up.test 59 ms
+Time: dw123.ai 45 ms
+Time: dw123.ai 5036 ms
+Time: dw123.ai 53942 ms
+Time: dw123.ai 453158 ms
+Time: dw123.ai 95374 ms
+Time: dw123.ai 2245 ms
+Time: dw123.ai 49 ms
+singlethread
+singlethread
+singlethread
+singlethread
+Time: dw123.ai 802068 ms
+SQLite 2020-08-14 13:23:32 fca8dc8b578f215a969cd899336378966156154710873e68b3d9ac5881b0ff3f
+speed1-insert1...          1634263 uS          30594.83082 row/s
+speed1-insert2...          2767452 uS          18067.16070 row/s
+speed1-select1...          1336966 uS        1869905.44262 row/s
+speed1-select2...          5750746 uS         434726.20770 row/s
+speed1-createidx...         671921 uS         223240.52976 row/s
+speed1-select3...           726830 uS           6879.18771 stmt/s
+speed1-select4...          4459749 uS          22422.78657 row/s
+speed1-select5...          6187099 uS          16162.66363 row/s
+speed1-select6...          3012927 uS          16595.15813 row/s
+speed1-vacuum...           3023840 uS          33070.53283 row/s
+speed1-update1...           598550 uS           8353.52101 stmt/s
+speed1-update2...          4071742 uS          12279.75643 row/s
+speed1-update3...          1202281 uS          41587.61554 row/s
+speed1-update4...          4810482 uS          10393.96884 row/s
+speed1-delete1...            32665 uS        1530690.34134 row/s
+speed1-copy1...            1491046 uS          33533.50601 row/s
+speed1-delete2...          1162461 uS          43012.19568 row/s
+speed1-copy2...            1496378 uS          33414.01705 row/s
+speed1-drop1...              37473 uS        1334294.02503 row/s
+speed1-copy3...             178961 uS         279390.48173 row/s
+speed1-random1...           349217 uS         143177.45127 row/s
+speed1-random-del1...       642503 uS          31128.25932 row/s
+speed1-random-del2...       455937 uS          43865.70952 row/s
+speed1                    46101489 uS TOTAL
+Time: dw123.ai 58851 ms
+SQLite 2020-08-14 13:23:32 fca8dc8b578f215a969cd899336378966156154710873e68b3d9ac5881b0ff3f
+speed1p-insert1...         1477552 uS          33839.75657 row/s
+speed1p-insert2...         2318899 uS          21561.95677 row/s
+speed1p-select1...         2799617 uS         892979.28967 row/s
+speed1p-select2...         7345658 uS         340337.10799 row/s
+speed1p-createidx...        911656 uS         164535.74594 row/s
+speed1p-select3...          526047 uS           9504.85413 stmt/s
+speed1p-select4...         3347448 uS          29873.50364 row/s
+speed1p-select5...         4714725 uS          21210.14481 row/s
+speed1p-select6...         2069692 uS          24158.18392 row/s
+speed1p-vacuum...          1923920 uS          51977.21319 row/s
+speed1p-update1...         1538109 uS           3250.74491 stmt/s
+speed1p-update2...         3834998 uS          13037.81645 row/s
+speed1p-update3...         2637786 uS          18955.29054 row/s
+speed1p-update4...         5080084 uS           9842.35694 row/s
+speed1p-delete1...           98855 uS         505791.31051 row/s
+speed1p-copy1...           3662688 uS          13651.17640 row/s
+speed1p-delete2...         3508989 uS          14249.11848 row/s
+speed1p-copy2...           3675659 uS          13603.00289 row/s
+speed1p-drop1...            101067 uS         494721.32348 row/s
+speed1p-copy3...            177560 uS         281594.95382 row/s
+speed1p-random1...          393647 uS         127017.35311 row/s
+speed1p-random-del1..       702487 uS          28470.27774 row/s
+speed1p-random-del2..       531403 uS          37636.21959 row/s
+speed1                    53378546 uS TOTAL
+Time: dw123.ai 65476 ms
+SQLite 2020-08-14 13:23:32 fca8dc8b578f215a969cd899336378966156154710873e68b3d9ac5881b0ff3f
+speed2-insert1...          1740699 uS          28724.09302 row/s
+speed2-insert2...          2968945 uS          16840.99908 row/s
+speed2-select1a...         1321743 uS        1891441.83098 row/s
+speed2-select2a...         5797991 uS         431183.83592 row/s
+speed2-vacuum1...           774382 uS         129135.23300 row/s
+speed2-select1b...         1322074 uS        1890968.28165 row/s
+speed2-select2b...         5699646 uS         438623.73207 row/s
+speed2-createidx...         671954 uS         223229.56631 row/s
+speed2-select3a...          772315 uS           6474.04233 stmt/s
+speed2-select4a...         5626130 uS          17774.20714 row/s
+speed2-select5a...         6948689 uS          14391.20387 row/s
+speed2-select6a...         3383518 uS          14777.51855 row/s
+speed2-vacuum2...          2839692 uS          35215.08671 row/s
+speed2-select3b...          762455 uS           6557.76406 stmt/s
+speed2-select4b...         5639234 uS          17732.90486 row/s
+speed2-select5b...         6913750 uS          14463.93057 row/s
+speed2-select6b...         3379396 uS          14795.54335 row/s
+speed2-update1...           625510 uS           7993.47732 stmt/s
+speed2-update2...          4240011 uS          11792.42224 row/s
+speed2-update3...          1174485 uS          42571.85064 row/s
+speed2-update4...          5098792 uS           9806.24430 row/s
+speed2-delete1...            32542 uS        1536475.93879 row/s
+speed2-copy1...            1540876 uS          32449.07442 row/s
+speed2-delete2...          1151183 uS          43433.58093 row/s
+speed2-copy2...            1490296 uS          33550.38194 row/s
+speed2-drop1...              37096 uS        1347854.21609 row/s
+speed2-copy3...             174245 uS         286952.27984 row/s
+speed2-random1...           351974 uS         142055.94731 row/s
+speed2-random-del1...       626701 uS          31913.14518 row/s
+speed2-random-del2...       459544 uS          43521.40383 row/s
+speed2                    73565868 uS TOTAL
+Time: dw123.ai 89679 ms
+SQLite 2020-08-14 13:23:32 fca8dc8b578f215a969cd899336378966156154710873e68b3d9ac5881b0ff3f
+speed3-1.incrvacuum..        52416 uS          19078.14408 row/s
+speed3-1.normal...          126618 uS           7897.77125 row/s
+Incrvacuum: Read 1098, wrote 94
+Normal    : Read 9014, wrote 43
+speed3-2.incrvacuum..        53075 uS          18841.26236 row/s
+speed3-2.normal...          112407 uS           8896.24312 row/s
+Incrvacuum: Read 2841, wrote 1
+Normal    : Read 9993, wrote 0
+Time: dw123.ai 1831 ms
+SQLite 2020-08-14 13:23:32 fca8dc8b578f215a969cd899336378966156154710873e68b3d9ac5881b0ff3f
+speed4-join1...             236738 uS         211203.94698 row/s
+speed4-join2...            2432484 uS          20555.11979 row/s
+speed4-view1...            1115819 uS           8962.02700 stmt/s
+speed4-table1...            909019 uS          11000.87017 stmt/s
+speed4-subselect1...       1672517 uS           5979.01247 stmt/s
+speed4-trigger1...         1794201 uS           5573.51155 stmt/s
+speed4-trigger2...          790761 uS          12646.04602 stmt/s
+speed4-trigger3...          731357 uS          13673.21295 stmt/s
+speed4-notrigger1...        351095 uS          28482.31960 stmt/s
+speed4-notrigger2...        427684 uS          23381.74914 stmt/s
+speed4-notrigger3...        326624 uS          30616.24375 stmt/s
+speed4                    10788299 uS TOTAL
+Time: dw123.ai 29369 ms
+SQLite 2020-08-14 13:23:32 fca8dc8b578f215a969cd899336378966156154710873e68b3d9ac5881b0ff3f
+speed4p-join1...            236876 uS         211080.90309 row/s
+speed4p-join2...           1536922 uS          32532.55533 row/s
+speed4p-view1...            427320 uS          23401.66620 stmt/s
+speed4p-table1...           372215 uS          26866.19293 stmt/s
+speed4p-subselect1...       442390 uS          22604.48925 stmt/s
+speed4p-rowid-update.       268519 uS          37241.31253 stmt/s
+speed4p-insert-ignore       634133 uS          78847.81268 row/s
+speed4p-unique-update      1085746 uS          29003.10017 stmt/s
+speed4p-trigger1...         437234 uS          22871.04845 stmt/s
+speed4p-trigger2...         371681 uS          26904.79201 stmt/s
+speed4p-trigger3...         250117 uS          39981.28876 stmt/s
+speed4p-notrigger1...       250112 uS          39982.08802 stmt/s
+speed4p-notrigger2...       325308 uS          30740.09861 stmt/s
+speed4p-notrigger3...       191672 uS          52172.46129 stmt/s
+speed4                     6830245 uS TOTAL
+Time: dw123.ai 26887 ms
+Time: dw123.ai 528 ms
+Time: dw123.ai 68 ms
+Time: dw123.ai 43 ms
+Time: dw123.ai 801 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 6314 ms
+Time: dw123.ai 40 ms
+Time: dw123.ai 121 ms
+Time: dw123.ai 1857 ms
+Time: dw123.ai 51 ms
+Time: dw123.ai 49 ms
+Time: dw123.ai 159 ms
+Time: dw123.ai 108 ms
+Time: dw123.ai 74 ms
+Time: dw123.ai 61 ms
+Time: dw123.ai 113 ms
+Time: dw123.ai 41 ms
+Time: dw123.ai 232 ms
+Time: dw123.ai 9654 ms
+Time: dw123.ai 102 ms
+Time: dw123.ai 1413 ms
+Time: dw123.ai 10009 ms
+Time: dw123.ai 88 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 49 ms
+Time: dw123.ai 54 ms
+Time: dw123.ai 487 ms
+Time: dw123.ai 9088 ms
+Time: dw123.ai 70 ms
+Time: dw123.ai 4175 ms
+Time: dw123.ai 1013 ms
+Time: dw123.ai 51 ms
+Time: dw123.ai 117 ms
+Time: dw123.ai 48 ms
+Time: dw123.ai 75 ms
+Time: dw123.ai 148426 ms
+Time: dw123.ai 94 ms
+Time: dw123.ai 48649 ms
+Time: dw123.ai 47 ms
+Time: dw123.ai 82 ms
+WARNING: Multi-threaded tests skipped: Linked against a non-threadsafe Tcl build
+Time: dw123.ai 39 ms
+WARNING: Multi-threaded tests skipped: Linked against a non-threadsafe Tcl build
+Time: dw123.ai 39 ms
+WARNING: Multi-threaded tests skipped: Linked against a non-threadsafe Tcl build
+Time: dw123.ai 39 ms
+WARNING: Multi-threaded tests skipped: Linked against a non-threadsafe Tcl build
+Time: dw123.ai 38 ms
+WARNING: Multi-threaded tests skipped: Linked against a non-threadsafe Tcl build
+Time: dw123.ai 39 ms
+WARNING: Multi-threaded tests skipped: Linked against a non-threadsafe Tcl build
+Time: dw123.ai 39 ms
+WARNING: Multi-threaded tests skipped: Linked against a non-threadsafe Tcl build
+Time: dw123.ai 38 ms
+Time: dw123.ai 43 ms
+Time: dw123.ai 51 ms
+Time: dw123.ai 40 ms
+Time: dw123.ai 51 ms
+Time: dw123.ai 397 ms
+Time: dw123.ai 45 ms
+Time: dw123.ai 75 ms
+Time: dw123.ai 364 ms
+Time: dw123.ai 50 ms
+Time: dw123.ai 156 ms
+Time: dw123.ai 48 ms
+Time: dw123.ai 55 ms
+Time: dw123.ai 43 ms
+Time: dw123.ai 43 ms
+Time: dw123.ai 48 ms
+Time: dw123.ai 257 ms
+Time: dw123.ai 57 ms
+Time: dw123.ai 52 ms
+Time: dw123.ai 132 ms
+Time: dw123.ai 83 ms
+Time: dw123.ai 47 ms
+Time: dw123.ai 51 ms
+Time: dw123.ai 43 ms
+Time: dw123.ai 49 ms
+Time: dw123.ai 43 ms
+Time: dw123.ai 63 ms
+Time: dw123.ai 73 ms
+Time: dw123.ai 109 ms
+Time: dw123.ai 51 ms
+Time: dw123.ai 47 ms
+Time: dw123.ai 46 ms
+Time: dw123.ai 46 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 64 ms
+Time: dw123.ai 418 ms
+Time: dw123.ai 759 ms
+Time: dw123.ai 51 ms
+Time: dw123.ai 81 ms
+Time: dw123.ai 54 ms
+Time: dw123.ai 70 ms
+Time: dw123.ai 49 ms
+Time: dw123.ai 45 ms
+Time: dw123.ai 55 ms
+Time: dw123.ai 65 ms
+Time: dw123.ai 42 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 47 ms
+Time: dw123.ai 42 ms
+Time: dw123.ai 64 ms
+Time: dw123.ai 903 ms
+Time: dw123.ai 44 ms
+Time: dw123.ai 56 ms
+Time: dw123.ai 62 ms
+Time: dw123.ai 73 ms
+Time: dw123.ai 58 ms
+Time: dw123.ai 46 ms
+Time: dw123.ai 50 ms
+Time: dw123.ai 42 ms
+Time: dw123.ai 369 ms
+Time: dw123.ai 66 ms
+Time: dw123.ai 47 ms
+Time: dw123.ai 47 ms
+Time: dw123.ai 47 ms
+Time: dw123.ai 94 ms
+Time: dw123.ai 80 ms
+Time: dw123.ai 44 ms
+Time: dw123.ai 46 ms
+Time: dw123.ai 42 ms
+Time: dw123.ai 43 ms
+Time: dw123.ai 58 ms
+Time: dw123.ai 178 ms
+Time: dw123.ai 51 ms
+Time: dw123.ai 1222 ms
+Time: dw123.ai 47 ms
+Time: dw123.ai 46 ms
+Time: dw123.ai 65 ms
+Time: dw123.ai 40 ms
+Time: dw123.ai 52 ms
+Time: dw123.ai 43 ms
+Time: dw123.ai 323 ms
+Time: dw123.ai 52 ms
+Time: dw123.ai 44 ms
+Time: dw123.ai 1524 ms
+Time: dw123.ai 44 ms
+Time: dw123.ai 106 ms
+Time: dw123.ai 51 ms
+Time: dw123.ai 46 ms
+Time: dw123.ai 16550 ms
+Time: dw123.ai 48 ms
+Time: dw123.ai 52 ms
+Time: dw123.ai 63 ms
+Time: dw123.ai 68 ms
+Time: dw123.ai 52 ms
+Time: dw123.ai 53 ms
+Time: dw123.ai 50 ms
+Time: dw123.ai 84 ms
+Time: dw123.ai 44 ms
+Time: dw123.ai 50 ms
+Time: dw123.ai 46 ms
+Time: dw123.ai 47 ms
+Time: dw123.ai 55 ms
+Time: dw123.ai 50 ms
+Time: dw123.ai 53 ms
+Time: dw123.ai 48 ms
+Time: dw123.ai 46 ms
+Time: dw123.ai 45 ms
+Time: dw123.ai 50 ms
+Time: dw123.ai 47 ms
+Time: dw123.ai 44 ms
+Time: dw123.ai 49 ms
+Time: dw123.ai 45 ms
+Time: dw123.ai 55 ms
+Time: dw123.ai 41 ms
+Time: dw123.ai 43 ms
+Time: dw123.ai 54 ms
+Time: dw123.ai 42 ms
+Time: dw123.ai 47 ms
+Time: dw123.ai 45 ms
+Time: dw123.ai 56 ms
+Time: dw123.ai 45 ms
+Time: dw123.ai 126 ms
+Time: dw123.ai 48 ms
+Time: dw123.ai 47 ms
+Time: dw123.ai 43 ms
+Time: dw123.ai 106 ms
+Time: dw123.ai 44 ms
+Time: dw123.ai 42 ms
+Time: dw123.ai 98 ms
+Time: dw123.ai 51 ms
+Time: dw123.ai 57 ms
+Time: dw123.ai 44 ms
+Time: dw123.ai 54 ms
+Time: dw123.ai 46 ms
+Time: dw123.ai 71 ms
+Time: dw123.ai 46 ms
+Time: dw123.ai 48 ms
+Time: dw123.ai 54 ms
+Time: dw123.ai 49 ms
+Time: dw123.ai 95 ms
+Time: dw123.ai 45 ms
+Time: dw123.ai 52 ms
+Time: dw123.ai 46 ms
+Time: dw123.ai 4042 ms
+Time: dw123.ai 46 ms
+Time: dw123.ai 81 ms
+Time: dw123.ai 70 ms
+Time: dw123.ai 44 ms
+Time: dw123.ai 68 ms
+Time: dw123.ai 31014 ms
+Time: dw123.ai 91148 ms
+Time: dw123.ai 55 ms
+Time: dw123.ai 133 ms
+Time: dw123.ai 170 ms
+Time: dw123.ai 603 ms
+Time: dw123.ai 69 ms
+Time: dw123.ai 85 ms
+Time: dw123.ai 45 ms
+Time: dw123.ai 49 ms
+Time: dw123.ai 60 ms
+Time: dw123.ai 44 ms
+Time: dw123.ai 84 ms
+Time: dw123.ai 1521 ms
+Time: dw123.ai 499 ms
+Time: dw123.ai 8005 ms
+Time: dw123.ai 77 ms
+Time: dw123.ai 61 ms
+Time: dw123.ai 74 ms
+Time: dw123.ai 59 ms
+Time: dw123.ai 79 ms
+Time: dw123.ai 93 ms
+Time: dw123.ai 266 ms
+Time: dw123.ai 240 ms
+Time: dw123.ai 43 ms
+Time: dw123.ai 202 ms
+Time: dw123.ai 10002 ms
+Time: dw123.ai 77 ms
+Time: dw123.ai 86 ms
+Time: dw123.ai 250 ms
+Time: dw123.ai 63 ms
+Time: dw123.ai 477 ms
+Time: dw123.ai 129 ms
+Time: dw123.ai 86 ms
+Time: dw123.ai 160 ms
+Time: dw123.ai 147 ms
+Time: dw123.ai 5891 ms
+Time: dw123.ai 114 ms
+Time: dw123.ai 80 ms
+Time: dw123.ai 50 ms
+Time: dw123.ai 202 ms
+Time: dw123.ai 612 ms
+Time: dw123.ai 179 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 57 ms
+Time: dw123.ai 102 ms
+Time: dw123.ai 252 ms
+Time: dw123.ai 104 ms
+Time: dw123.ai 69039 ms
+Time: dw123.ai 51 ms
+Time: dw123.ai 399 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 423 ms
+Time: dw123.ai 8262 ms
+Time: dw123.ai 1438 ms
+Time: dw123.ai 56 ms
+Time: dw123.ai 55 ms
+Time: dw123.ai 62 ms
+Time: dw123.ai 63 ms
+Time: dw123.ai 2824 ms
+Time: dw123.ai 68 ms
+Time: dw123.ai 55 ms
+Time: dw123.ai 50 ms
+Time: dw123.ai 82 ms
+Time: dw123.ai 50 ms
+Time: dw123.ai 10970 ms
+Time: dw123.ai 7356 ms
+Time: dw123.ai 49 ms
+Time: dw123.ai 52 ms
+Time: dw123.ai 98 ms
+Time: dw123.ai 66 ms
+Time: dw123.ai 63 ms
+Time: vtab_alter.test 61 ms
+Time: vtab_err.test 221487 ms
+Time: vtab_shared.test 112 ms
+Time: dw123.ai 63 ms
+Time: dw123.ai 5408 ms
+Time: dw123.ai 1196 ms
+Time: dw123.ai 36316 ms
+Time: dw123.ai 876 ms
+Time: dw123.ai 4035 ms
+Time: dw123.ai 114 ms
+Time: dw123.ai 3127 ms
+Time: dw123.ai 125 ms
+Time: dw123.ai 60 ms
+Time: dw123.ai 3187 ms
+Time: dw123.ai 255 ms
+Time: dw123.ai 59 ms
+Time: dw123.ai 39 ms
+Time: dw123.ai 388 ms
+Time: dw123.ai 34174 ms
+Time: dw123.ai 32994 ms
+Time: dw123.ai 689442 ms
+Time: dw123.ai 9013 ms
+Time: dw123.ai 113998 ms
+Time: dw123.ai 7705 ms
+Time: dw123.ai 55 ms
+Time: dw123.ai 136 ms
+Time: dw123.ai 70 ms
+Time: dw123.ai 375 ms
+Time: dw123.ai 166 ms
+# Warning: This next test case causes SQLite to call xSleep(1) 100 times.
+# Normally this equates to a delay of roughly 10 seconds, but if SQLite
+# is built on unix without HAVE_USLEEP defined, it may be much longer.
+# Warning: Same again!
+# Warning: Third time!
+# Warning: Another slow test!
+# Warning: Last one!
+Time: dw123.ai 20064 ms
+Time: dw123.ai 51 ms
+Time: dw123.ai 245 ms
+Time: dw123.ai 514 ms
+Time: dw123.ai 1145 ms
+Time: dw123.ai 26273 ms
+Time: dw123.ai 51 ms
+Time: dw123.ai 102777 ms
+WARNING: Multi-threaded tests skipped: Linked against a non-threadsafe Tcl build
+Time: dw123.ai 67 ms
+# WARNING: This next test takes around 12 seconds
+Time: dw123.ai 10105 ms
+Time: dw123.ai 309 ms
+Time: dw123.ai 202 ms
+Time: dw123.ai 164 ms
+Time: dw123.ai 85 ms
+Time: dw123.ai 60 ms
+Time: dw123.ai 59 ms
+Time: dw123.ai 1925 ms
+Time: dw123.ai 14118 ms
+Time: dw123.ai 222 ms
+Time: dw123.ai 66 ms
+Time: dw123.ai 112 ms
+Time: dw123.ai 72 ms
+Time: dw123.ai 151 ms
+Time: dw123.ai 142 ms
+Time: dw123.ai 109 ms
+Time: dw123.ai 158 ms
+Time: dw123.ai 78 ms
+Time: dw123.ai 59 ms
+Time: dw123.ai 979 ms
+Time: dw123.ai 50 ms
+Time: dw123.ai 74 ms
+Time: dw123.ai 20521 ms
+Time: dw123.ai 40 ms
+Time: dw123.ai 37 ms
+Time: dw123.ai 38 ms
+Time: dw123.ai 14 ms
+Time: dw123.ai 14 ms
+Time: dw123.ai 14 ms
+Time: dw123.ai 13 ms
+Time: dw123.ai 511 ms
+Time: dw123.ai 166 ms
+Time: dw123.ai 10018 ms
+Time: dw123.ai 284 ms
+Time: dw123.ai 49 ms
+Time: dw123.ai 131 ms
+Time: dw123.ai 59 ms
+Time: dw123.ai 2078 ms
+Time: dw123.ai 87 ms
+Time: dw123.ai 63 ms
+Time: dw123.ai 108 ms
+Time: dw123.ai 50 ms
+Time: dw123.ai 13828 ms
+Time: dw123.ai 7804 ms
+Time: dw123.ai 176 ms
+Time: dw123.ai 77 ms
+Time: dw123.ai 45 ms
+Time: dw123.ai 500 ms
+Time: without_rowid1.test 173 ms
+Time: without_rowid2.test 59 ms
+Time: without_rowid3.test 947 ms
+Time: without_rowid4.test 568 ms
+Time: without_rowid5.test 69 ms
+Time: without_rowid6.test 93 ms
+Time: without_rowid7.test 49 ms
+Time: dw123.ai 212030 ms
+Time: dw123.ai 102 ms
+Time: dw123.ai 63 ms
+Time: dw123.ai 811 ms
+Time: dw123.ai 78 ms
+Time: dw123.ai 2416 ms
+SQLite 2020-08-14 13:23:32 fca8dc8b578f215a969cd899336378966156154710873e68b3d9ac5881b0ff3f
+0 errors out of 927880 tests on pi32 Linux 32-bit little-endian
+WARNING: Multi-threaded tests skipped: Linked against a non-threadsafe Tcl build
+All memory allocations freed - no leaks
+Maximum memory usage: 9209976 bytes
+Current memory usage: 0 bytes
+Number of malloc()  : -1 calls
+--- PASS: TestTclTest (10507.82s)
+PASS
+ok  	modernc.org/sqlite	10623.858s
+Sun Sep 13 00:32:59 UTC 2020

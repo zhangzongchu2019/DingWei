@@ -1,0 +1,11 @@
+{
+  "source_commit": "216186ee811a2a3ca7567a74390d65636a56aa42",
+  "capture_session": "agentalpha160.zzc",
+  "redacted": true,
+  "files_sha256": {
+    "history.json": "57de31151604e376c0fbdceff54d248627800f275cbec93a09429757f1ca996a",
+    "sse-frames.jsonl": "5cc07e330be09aa8bebad4ddc383ed13615901105a18e31a689c2ac744bdd91e",
+    "capture-metrics.json": "258d9a6e9c4502018d792409d3497658c7fdc88007929fa2648b14a14a823ff7"
+  },
+  "replay": "history JSON plus SSE frames in capture order, preserving each frame event name and id"
+}

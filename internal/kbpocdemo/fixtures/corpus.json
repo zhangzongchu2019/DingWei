@@ -1,0 +1,18 @@
+{
+  "main": {
+    "docs/guide.md": "# 发布说明\n蓝鲸发布需要双人复核。回退只切可执行文件。接口审计失败关闭。\n",
+    "docs/private.md": "# 私有演示\n私有金丝雀仅限乙身份。\n",
+    "docs/xss.md": "# 转义样本\n转义探针 <img src=x onerror=\"document.body.dataset.injected=1\"> 只应作为文字。\n",
+    "INTERNAL_REVIEW_REFERENCE_REMOVED": "# 复核结论\n海鸥报告结论为通过。\n",
+    "INTERNAL_REVIEW_REFERENCE_REMOVED": "原始探针只在raw出现。\n"
+  },
+  "preprod": {
+    "docs/design/preview.md": "# 预发方案\n松鼠预发使用合成身份。切换前核对迁移账本。压测在隔离沙箱执行。\n"
+  },
+  "INTERNAL_REVIEW_REFERENCE_REMOVED": {
+    "docs/rulings/decision.md": "# 裁定说明\n银杏裁定禁止部署。默认规则由授权发布者登记。图片最短边至少十像素。\n"
+  },
+  "tasks/v0.1-B": {
+    "runbooks/check.md": "# 执行清单\n雪豹任务先冻结答案。交件需要原始日志。撤修必须业务断言转红。\n"
+  }
+}

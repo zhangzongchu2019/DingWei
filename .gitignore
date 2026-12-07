@@ -1,0 +1,76 @@
+# ===== 敏感信息（个人姓名 / 企业名称 / 凭证 / LLM 配置）一律不入 git =====
+# 真实配置（仅提交 *.example.* 模板）
+config/*.yaml
+config/*.yml
+config/*.json
+config/*.toml
+config/*.ini
+!config/*.example.yaml
+!config/*.example.yml
+!config/*.example.json
+!config/*.example.toml
+!config/*.example.ini
+
+# 环境变量 / 凭证 / 密钥
+.env
+.env.*
+!.dw123.ai
+*secret*
+*credential*
+*apikey*
+*api_key*
+*.key
+*.pem
+
+# ===== 数据与留存（含姓名/群名/会话内容等敏感数据）=====
+*.db
+*.sqlite*
+*.sqlite3
+/data/
+/store/
+/archive/
+/bin/
+/build/
+/dist/
+build/
+dist/
+
+# ===== 运行时 =====
+__pycache__/
+*.pyc
+.venv/
+venv/
+logs/
+*.log
+.DS_Store
+tools/sessionhelper/config
+*.creds
+dingwei-onboard/
+/workpulse
+.aider*
+
+# 判据二检测器的构建产物：闸自己 go build 到 mktemp -d，仓内这份从来没人用。
+# 215d066 误提交过一次，且它会随源码修复而失效——见该次提交说明。
+/handle-escape
+/pending-debt
+view-service/node_modules/
+
+# 构建产物(T-070:否则 build.sh 的判脏步骤会被自己的产物污染,第二次构建即被判 -dirty)
+/bin/
+/workpulse
+/fcs
+/dingwei-datad
+/mcsd
+
+# ===== 0206 回归样本(组长 2026-09-18 指定在仓根登记) =====
+# 两个大件由 view-service/renderer-0206-file-render-regression.js **用时现生成**,不入仓:
+#   sample-large.txt        820000 字节
+#   oversize-52428801.bin   52428801 字节(50 MiB + 1,验「上限恰好被拒」)
+# 目录级规则另在 view-service/fixtures-0206/.gitignore;此处再登记一份,
+# 因为查忽略规则的人先看仓根这一份 —— 只在子目录有,等于对查的人不存在。
+view-service/fixtures-0206/sample-large.txt
+view-service/fixtures-0206/oversize-*.bin
+
+# R0 临时 PG 测试环境:tools/pgtest 是【独立 module】(理由见其 go.mod 头注),
+# 这里只忽略本地构建产物,源码照常入库。
+/tools/pgtest/pgtest

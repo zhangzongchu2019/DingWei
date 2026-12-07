@@ -1,0 +1,65 @@
+{
+  "_why": "2026-09-16 立。断言取自当日手工做过的对照;把一次性动作变成每半小时一遍。",
+  "_where": "🔴 本断言集【在容器 dingwei-gray 内部】执行 —— 不用 docker exec、不用 sudo。首版误按宿主视角写,被 prodagent 拦下。",
+  "_scope": "🔴 只放【运行时能持续问】的断言。需要仓库的(commit 在仓内 / preprod 含现网)属【发版纪律】,由 release-gate 的 preflight/postflight 管,不在此处。 🔴 且断言【不得有副作用】:只读不执行 —— 首版用 --commit 实际启动了服务,是反例。",
+  "_expect_note": "🔴 期望摘要由部署侧注入；不得与被检文件同行硬编码。取不到期望即不成立。",
+  "assertions": [
+    {
+      "id": "sentinel-must-fail",
+      "desc": "🔴 哨兵:故意为假。它若通过 ⇒ 巡检器本身失效",
+      "cmd": "false"
+    },
+    {
+      "id": "view-service-manifest-matches-release",
+      "desc": "🔴 /app/vs 三文件内容摘要必须等于部署侧对发版锚机械计算并注入的摘要",
+      "_fill_at_deploy": "对发版锚运行 package_release，读取 PROVENANCE.manifest_sha256 注入 DW_EXPECT_VS_MANIFEST_SHA",
+      "cmd": "want=\"${DW_EXPECT_VS_MANIFEST_SHA:?需在部署时写入期望的 view-service manifest 摘要}\"; got=$(sha256sum /app/vs/MANIFEST.sha256 2>/dev/null | cut -d' ' -f1); [ -n \"$got\" ] || { echo '取不到 /app/vs/MANIFEST.sha256(记为不成立)'; exit 1; }; echo \"got=${got:0:12}\"; [ \"$got\" = \"$want\" ]"
+    },
+    {
+      "id": "view-service-files-match-manifest",
+      "desc": "🔴 /app/vs 三个运行时文件必须逐一符合容器内 MANIFEST；本条自校且不依赖注入期望值",
+      "cmd": "sed \"s#  view-service/#  #\" /app/vs/MANIFEST.sha256 | (cd /app/vs && sha256sum -c --quiet -)"
+    },
+    {
+      "id": "workpulse-binary-matches-expected",
+      "desc": "🔴 workpulse 二进制哈希必须 == 部署时记录值(取代原 --commit 断言)",
+      "_why": "首版写 `/app/bin/workpulse --commit`,而 main.go 不解析任何命令行参数 ⇒ 该调用【不是取值,是把服务启动了一遍】。一个每 30 分钟拉起一次进程的巡检器,是我埋的雷 —— prodagent 首跑即撞到。改为只读哈希,零副作用。",
+      "_fill_at_deploy": "期望值由【部署那一刻】记录(build.sh 末尾会打印 sha256),不由巡检侧推断",
+      "cmd": "want=\"${DW_EXPECT_WORKPULSE_SHA:?需在部署时写入期望哈希}\"; got=$(sha256sum /app/bin/workpulse 2>/dev/null | cut -d\" \" -f1); [ -n \"$got\" ] || { echo \"取不到哈希(记为不成立)\"; exit 1; }; echo \"got=${got:0:12}\"; [ \"$got\" = \"$want\" ]"
+    },
+    {
+      "id": "alert-route-stays-wired",
+      "desc": "🔴 告警接线四项须保持非空,且 workpulse 实际监听的路径须为 Unix socket;只报形状,不输出值",
+      "_why": "0.2.0.4 以禁用态交付后静默掉队四个版本。北极星只能证明今天通;本断言保证以后接线或 socket 丢失会被发现。读取的是 workpulse 进程实际环境,不是某份可能未生效的配置文件。",
+      "cmd": "pid=$(supervisorctl pid workpulse 2>/dev/null); case \"$pid\" in ''|0|*[!0-9]*) echo '取不到 workpulse pid'; exit 1;; esac; python3 -c 'import os,stat,sys; p=sys.argv[1]; raw=open(\"/proc/\"+p+\"/environ\",\"rb\").read().split(b\"\\0\"); env=dict(x.split(b\"=\",1) for x in raw if b\"=\" in x); keys=(b\"WP_NOTIFY_SOCKET\",b\"WP_ALERT_CHAT_ENTITY\",b\"WP_ALERT_BOT_CHANNEL\",b\"WP_ALERT_CHAT_TYPE\"); missing=[k for k in keys if not env.get(k,b\"\").strip()]; sock=env.get(b\"WP_NOTIFY_SOCKET\",b\"\").decode(\"utf-8\",\"surrogateescape\"); is_sock=False\ntry: is_sock=bool(sock) and stat.S_ISSOCK(os.stat(sock).st_mode)\nexcept OSError: pass\nprint(\"configured=%d/4 socket_unix=%s\" % (4-len(missing), str(is_sock).lower())); raise SystemExit(0 if not missing and is_sock else 1)' \"$pid\""
+    },
+    {
+      "id": "switches-in-config-not-only-runtime",
+      "desc": "🔴 关键开关须落在配置文件里(只存在于容器创建参数 ⇒ 容器一重建即无声关闭)",
+      "cmd": "miss=0; for k in VS_VIEW_UNLOCK_V2 VS_TARGET_NAME; do grep -rqs \"$k\" /etc/supervisor /etc/supervisord.conf 2>/dev/null || { echo \"$k 不在 supervisor 配置里(仅存在于容器创建参数)\"; miss=1; }; done; exit $miss",
+      "expected_fail_until": "2026-10-15",
+      "ack_reason": "🔴 根因是 T-112(容器创建坐标不可知):这三个变量是【容器创建 Env】,要「重建后仍成立」必须动镜像或编排,而无人知道该容器当初怎么创建的(宿主有构建上下文,但无 compose/.env/编排文件,且上下文可能陈旧)。prodagent 不肯凭空推断,对。⇒ 归新 0.2.0.6(构建纪律·收窄)。静默至 2026-10-15;到期若仍未修,本条会自动变成更响的失败。"
+    },
+    {
+      "id": "view-unauth-events-denied",
+      "desc": "无凭据访问终端事件流必须被拒 —— 直连 workpulse 本地口,不经边缘",
+      "cmd": "code=$(curl -s -o /dev/null -w '%{http_code}' -H 'Cookie:' -H 'Authorization:' --max-time 10 \"http://127.0.0.1:8791/view/${DW_PROBE_SESSION:?需设 DW_PROBE_SESSION}/events\"); echo \"got=$code\"; case $code in 401|403) exit 0;; *) exit 1;; esac"
+    },
+    {
+      "id": "view-unauth-page-denied",
+      "desc": "无凭据访问 view 页必须被拒",
+      "cmd": "code=$(curl -s -o /dev/null -w '%{http_code}' -H 'Cookie:' -H 'Authorization:' --max-time 10 \"http://127.0.0.1:8791/view/${DW_PROBE_SESSION:?}\"); echo \"got=$code\"; case $code in 401|403) exit 0;; *) exit 1;; esac"
+    },
+    {
+      "id": "view-unknown-session-denied-not-404",
+      "desc": "🔵 排他判据:不存在的会话名也须 401/403;若得 404 说明鉴权层被绕过",
+      "cmd": "code=$(curl -s -o /dev/null -w '%{http_code}' -H 'Cookie:' -H 'Authorization:'CREDENTIAL_REDACTED'http://127.0.0.1:8791/view/zzz-nonexistent-9999'); echo \"got=$code\"; case $code in 401|403) exit 0;; *) exit 1;; esac"
+    },
+    {
+      "id": "console-login-public",
+      "desc": "登录页必须公开可达(200) —— 防止闸收过紧把入口锁死",
+      "cmd": "code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 'http://127.0.0.1:8791/console/login'); echo \"got=$code\"; [ \"$code\" = 200 ]"
+    }
+  ],
+  "_dropped_hub_version_parseable": "🔴 2026-09-16 撤除。两条理由,第二条才是根本:① 容器内无可读的启动日志(supervisor 把 stdout 指向 /dev/stdout,Docker 日志在宿主侧),   照搬会造出一条恒 fail-closed 的断言;② **它与 workpulse-binary-matches-expected 重复**:二进制哈希一旦钉死,   版本号就是那次构建的版本号。**强判据已覆盖弱判据。**「版本号必须四段可解析」属【发版纪律】(出单时查),已移入 release-gate 第⑫闸,不属【运行时巡检】—— 与本集既定的分工一致。"
+}

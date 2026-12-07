@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仓库只读授权管理</title>
+<style>
+:root{color-scheme:light dark;font:16px/1.55 system-ui,sans-serif}body{max-width:1080px;margin:28px auto;padding:0 20px}label{display:block;margin:12px 0}input,select{display:block;box-sizing:border-box;width:100%;padding:8px;font:inherit}button{padding:7px 12px;margin:5px 8px 5px 0;font:inherit;cursor:pointer}section{border:1px solid #8886;border-radius:8px;padding:14px;margin-top:18px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid #8884;padding:7px;vertical-align:top}#notice,#confirmTarget{white-space:pre-wrap;overflow-wrap:anywhere}a{color:inherit}
+</style>
+<a href="/console">返回 Console</a><h1>仓库只读授权管理</h1>
+<p>全部仓默认零授权。本页只调用既有管理 API；通讯、终端和 GitHub binding 不会换成仓读权限。principal 的 generation 固定 0；AG generation 须从已核身份来源填写，服务端仍会现核。</p>
+<form id="grantForm" novalidate autocomplete="off">
+<label>仓库 ID<input id="repo" required maxlength="128" pattern="[A-Za-z0-9][A-Za-z0-9._-]{0,127}"></label>
+<label>主体类型<select id="subjectKind"><option value="principal">principal</option><option value="group">group</option></select></label>
+<label>主体 ID（principal 或 AG code）<input id="subjectID" required maxlength="256"></label>
+<label>主体 generation<input id="subjectGeneration" type="number" min="0" step="1" value="0" disabled></label>
+<button id="query" type="button">查询授权</button><button id="prepareGrant" type="submit">准备授予</button>
+</form>
+<div id="notice" role="status" aria-live="polite"></div>
+<section id="confirmation" role="region" aria-label="确认授权操作" hidden><h2 id="confirmTitle"></h2><pre id="confirmTarget"></pre><button id="confirm" type="button">确认执行</button><button id="cancel" type="button">取消</button></section>
+<section><h2>授权记录</h2><table><thead><tr><th>仓库／主体</th><th>generation</th><th>状态</th><th>操作</th></tr></thead><tbody id="grants"></tbody></table></section>
+<script>/*REPO_TREE_ADMIN_SCRIPT*/</script></html>

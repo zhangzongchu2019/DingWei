@@ -1,0 +1,40 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "name": "dingwei-mcp-check-start",
+            "type": "command",
+            "command": "python3 /path/to/dingwei_mcp_check_hook.py --client gemini --timeout 2.5",
+            "timeout": 4000
+          }
+        ]
+      }
+    ],
+    "BeforeAgent": [
+      {
+        "hooks": [
+          {
+            "name": "dingwei-mcp-check-before",
+            "type": "command",
+            "command": "python3 /path/to/dingwei_mcp_check_hook.py --client gemini --timeout 2.5",
+            "timeout": 4000
+          }
+        ]
+      }
+    ],
+    "AfterAgent": [
+      {
+        "hooks": [
+          {
+            "name": "dingwei-mcp-check-after",
+            "type": "command",
+            "command": "python3 /path/to/dingwei_mcp_check_hook.py --client gemini --timeout 2.5",
+            "timeout": 4000
+          }
+        ]
+      }
+    ]
+  }
+}

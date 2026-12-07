@@ -1,0 +1,4 @@
+# Compatibility entry point; run.sh uses the same hashed runtime lock.
+--require-hashes
+--only-binary=:all:
+-r requirements-runtime.lock

@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /path/to/dingwei_mcp_check_hook.py --client claude --timeout 2.5",
+            "timeout": 4
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /path/to/dingwei_mcp_check_hook.py --client claude --timeout 2.5",
+            "timeout": 4
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,148 @@
+package main
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/base64"
+	"net/http"
+	"net/http/httptest"
+	"net/url"
+	"os"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/zhangzongchu2019/dingwei/internal/extshared"
+	"github.com/zhangzongchu2019/dingwei/internal/identity"
+	"github.com/zhangzongchu2019/dingwei/internal/lifecycle"
+	"github.com/zhangzongchu2019/dingwei/internal/repo"
+	"github.com/zhangzongchu2019/dingwei/internal/store/migrate"
+	"github.com/zhangzongchu2019/dingwei/internal/tempgroup"
+)
+
+// Injected only as a test in the pinned pre-LIVE source tree. This test
+// process runs that source's actual production constructors and HTTP handlers.
+func TestLiveTargetsOldSourceRollbackConfigPG(t *testing.T) {
+	t.Setenv("DW_R53_EXTSEAT", "1")
+	wiringKey(t)
+	jobs := &lifecycle.Group{}
+	ctx, cancel := context.WithCancel(context.WithValue(context.Background(), runTasksKey{}, jobs))
+	dsn := pgSchemaDSN(t, false)
+	st, pool, closeStore, err := openNewPlatformStore(ctx, dsn)
+	if err != nil {
+		cancel()
+		t.Fatal(err)
+	}
+	defer closeStore()
+	defer func() {
+		cancel()
+		wait, stop := context.WithTimeout(context.Background(), 5*time.Second)
+		defer stop()
+		if err := jobs.Wait(wait); err != nil {
+			t.Error(err)
+		}
+	}()
+	access, err := repo.NewAccessCtx("test", "live-policy-rollback-fixture")
+	if err != nil {
+		t.Fatal(err)
+	}
+	row, err := pool.QueryRow(ctx, access, `SELECT version()`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var version string
+	if err = row.Scan(&version); err != nil {
+		t.Fatal(err)
+	}
+	t.Log("isolated PostgreSQL:", version)
+	body, err := os.ReadFile(os.Getenv("LIVE_TARGETS_MIGRATION_FILE"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = migrate.MigrateEntries(ctx, pool, []migrate.Entry{{Name: "0117_live_consent_targets.sql", Body: string(body)}}, nil); err != nil {
+		t.Fatal(err)
+	}
+	// Re-enter the unchanged old boot migrator with the new ledger row present.
+	_, _, closeAgain, err := openNewPlatformStore(ctx, dsn)
+	if err != nil {
+		t.Fatalf("old migration boot rejected retained 0117: %v", err)
+	}
+	closeAgain()
+	if err = st.CreateUser(ctx, identity.User{UserID: "admin", ShortName: "ad", Type: identity.UserPlatformAdmin, State: identity.UserActive}); err != nil {
+		t.Fatal(err)
+	}
+	for _, q := range []string{
+		`INSERT INTO np_agent(id,owner_lc,name,name_lc,origin,state,created_at) VALUES('helper-a','admin','HelperA','helpera','selfhost','active',now()),('helper-b','admin','HelperB','helperb','selfhost','active',now())`,
+		`INSERT INTO np_consent_target_policy(tenant_key,revision,source,updated_at) VALUES('team',1,'admin',now())`,
+		`INSERT INTO np_consent_target_member(tenant_key,agent_id,position) VALUES('team','helper-b',1)`,
+	} {
+		if _, err = pool.Exec(ctx, access, q); err != nil {
+			t.Fatal(err)
+		}
+	}
+	makePage := func(seed string, groups bool) func() string {
+		t.Helper()
+		t.Setenv("DW_MCP_CONSENT_TARGETS_JSON", seed)
+		hub := newplatHub(t)
+		mux := http.NewServeMux()
+		if err := wireNewPlatform(ctx, mux, hub, newPlatformConfig{publicOrigin: wiringOrigin}, st, pool); err != nil {
+			t.Fatal(err)
+		}
+		cfg := wiringConfig()
+		cfg.externalGroups = groups
+		if err := wireR53(ctx, cfg, pgTableChecker{pool: pool}, &tempgroup.Service{Pool: pool, Notifier: hub}, r53Dependencies{mux: mux, hub: hub, pool: pool, appID: "cli_FAKE_TEST_a172cedcae", appSecret: "test-only", clients: wiringClients{}}); err != nil {
+			t.Fatal(err)
+		}
+		if hub.ExternalSeats == nil {
+			t.Fatal("old gateway not enabled")
+		}
+		return func() string {
+			t.Helper()
+			sum := sha256.Sum256([]byte("abcdefghijklmnopqrstuvwxyz0123456789ABCDEFG"))
+			q := url.Values{"response_type": {"code"}, "client_id": {"$DW_PUBLIC_ORIGIN"}, "redirect_uri": {"$DW_PUBLIC_ORIGIN"}, "resource": {cfg.resource}, "scope": {extshared.ScopeString()}, "state": {"outer"}, "code_challenge_method": {"S256"}, "code_challenge": {base64.RawURLEncoding.EncodeToString(sum[:])}}
+			w := httptest.NewRecorder()
+			mux.ServeHTTP(w, httptest.NewRequest("GET", wiringOrigin+"/oauth/authorize?"+q.Encode(), nil))
+			if w.Code != 302 {
+				t.Fatalf("old authorize=%d", w.Code)
+			}
+			r := httptest.NewRequest("GET", w.Header().Get("Location"), nil)
+			for _, c := range w.Result().Cookies() {
+				r.AddCookie(c)
+			}
+			w = httptest.NewRecorder()
+			mux.ServeHTTP(w, r)
+			if w.Code != 200 {
+				t.Fatalf("old connect=%d", w.Code)
+			}
+			return w.Body.String()
+		}
+	}
+	stale := makePage(`{"team":["HelperA.ad"]}`, true)
+	if page := stale(); !strings.Contains(page, "HelperA.ad") || strings.Contains(page, "HelperB.ad") {
+		t.Fatal("old source unexpectedly read PG-only policy rather than static snapshot")
+	}
+	synced := makePage(`{"team":["HelperB.ad"]}`, true)
+	if page := synced(); !strings.Contains(page, "HelperB.ad") || strings.Contains(page, "HelperA.ad") {
+		t.Fatal("old source did not use synchronized approved config after restart")
+	}
+	if !strings.Contains(stale(), "HelperA.ad") {
+		t.Fatal("runtime env change unexpectedly updated an already-started old instance")
+	}
+	empty := makePage(`{"team":[]}`, true)
+	if page := empty(); strings.Contains(page, `name="target_agent"`) || strings.Contains(page, "HelperA.ad") || strings.Contains(page, "HelperB.ad") {
+		t.Fatal("empty synchronized automatic flow exposed manual or old internal target")
+	}
+	// A counterexample documents why rollback must verify the old flags first.
+	unsafeEmpty := makePage(`{"team":[]}`, false)
+	if !strings.Contains(unsafeEmpty(), `name="target_agent"`) {
+		t.Fatal("old empty/manual compatibility assumption changed; re-review rollback procedure")
+	}
+	row, err = pool.QueryRow(ctx, access, `SELECT revision FROM np_consent_target_policy WHERE tenant_key='FEISHU_ID_FAKE_TEST_ca8b22d0db'`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var revision int64
+	if err = row.Scan(&revision); err != nil || revision != 1 {
+		t.Fatal("old runtime changed new policy ledger")
+	}
+}

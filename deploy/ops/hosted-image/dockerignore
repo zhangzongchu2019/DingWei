@@ -1,0 +1,17 @@
+*
+!Dockerfile
+!start.py
+!codex.py
+!dingwei-file
+!verify_runtime.py
+!helper/
+!helper/**
+!wheels/
+!wheels/*.whl
+!native/
+!native/package/
+!native/package/**
+!runtime-debs/
+!runtime-debs/*.deb
+!security-debs/
+!security-debs/*.deb
