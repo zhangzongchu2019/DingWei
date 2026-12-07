@@ -1,0 +1,27 @@
+=== RUN   TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit
+--- PASS: TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit (15.34s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeListFirst
+--- PASS: TestR31AdminAgentPGConcurrentRevokeListFirst (15.06s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeFirst
+    admin_agents_tx_test.go:157: context deadline exceeded
+--- FAIL: TestR31AdminAgentPGConcurrentRevokeFirst (16.92s)
+=== RUN   TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit
+    admin_agents_tx_test.go:84: context deadline exceeded
+--- FAIL: TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit (18.69s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeListFirst
+    admin_agents_tx_test.go:95: timeout: context deadline exceeded
+--- FAIL: TestR31AdminAgentPGConcurrentRevokeListFirst (16.10s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeFirst
+--- PASS: TestR31AdminAgentPGConcurrentRevokeFirst (15.86s)
+=== RUN   TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit
+    admin_agents_tx_test.go:84: timeout: context deadline exceeded
+--- FAIL: TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit (15.78s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeListFirst
+    admin_agents_tx_test.go:145: ADMIN_NODE_LIST_FIRST_NOT_ATOMIC: {Agents:[] NextAfter:} timeout: context deadline exceeded
+--- FAIL: TestR31AdminAgentPGConcurrentRevokeListFirst (18.50s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeFirst
+    admin_agents_tx_test.go:157: context deadline exceeded
+--- FAIL: TestR31AdminAgentPGConcurrentRevokeFirst (19.05s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/identity	151.313s
+FAIL

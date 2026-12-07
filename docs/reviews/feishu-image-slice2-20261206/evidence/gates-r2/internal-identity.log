@@ -1,0 +1,5 @@
+--- FAIL: TestMediaBindingAcceptCompleteIdempotentAndConflict (6.28s)
+    feishu_inbound_media_test.go:83: accept created=false err=<nil>
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/identity	990.030s
+FAIL

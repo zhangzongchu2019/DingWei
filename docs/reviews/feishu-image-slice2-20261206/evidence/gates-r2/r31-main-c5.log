@@ -1,0 +1,34 @@
+=== RUN   TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit
+--- PASS: TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit (11.10s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeListFirst
+--- PASS: TestR31AdminAgentPGConcurrentRevokeListFirst (14.10s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeFirst
+--- PASS: TestR31AdminAgentPGConcurrentRevokeFirst (13.31s)
+=== RUN   TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit
+--- PASS: TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit (14.83s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeListFirst
+--- PASS: TestR31AdminAgentPGConcurrentRevokeListFirst (16.81s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeFirst
+--- PASS: TestR31AdminAgentPGConcurrentRevokeFirst (14.42s)
+=== RUN   TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit
+--- PASS: TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit (11.89s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeListFirst
+--- PASS: TestR31AdminAgentPGConcurrentRevokeListFirst (14.70s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeFirst
+--- PASS: TestR31AdminAgentPGConcurrentRevokeFirst (12.69s)
+=== RUN   TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit
+--- PASS: TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit (13.49s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeListFirst
+--- PASS: TestR31AdminAgentPGConcurrentRevokeListFirst (15.29s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeFirst
+    admin_agents_tx_test.go:157: context deadline exceeded
+--- FAIL: TestR31AdminAgentPGConcurrentRevokeFirst (17.78s)
+=== RUN   TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit
+--- PASS: TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit (16.68s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeListFirst
+--- PASS: TestR31AdminAgentPGConcurrentRevokeListFirst (15.41s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeFirst
+--- PASS: TestR31AdminAgentPGConcurrentRevokeFirst (14.96s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/identity	217.483s
+FAIL

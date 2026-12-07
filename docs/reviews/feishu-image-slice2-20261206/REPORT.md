@@ -2,6 +2,8 @@
 
 日期：2026-12-06（UTC）。承办：qwen38mvb4.zzc。派单：S-FEISHU-IMAGE-SLICE2（业主 ㊿-补267「做第二片」；设计核收 1a5cff770，D-1～D-13 全部按推荐裁定）。归 r74；不并 main、不部署、不改 VERSION（版本位组长分配）。实现期限 2026-12-13T18:00Z；k31 设计复核期限 2026-12-10T12:00Z，意见到后按意见调整（本交件为意见前实现）。
 
+🔴 R2 更新（2026-12-07）：设计复核 FAIL（k31t2075/review-feishu-image-slice2-design-20261206 tip af9b6766）三项 F-FIS2-01/02/03 全部采纳并已实现，**§15 为 R2 权威口径**（R2 产品 SOURCE 77e0c2ed1；设计 R2 件 d133c1027，DESIGN.md §18）。§0～§14 保留为 B1～B5 历史交件记录；与 §15 冲突处以 §15 为准。
+
 ## 0. 锚
 
 - 分支：qwen38mvb4/feishu-image-slice2-20261206；基 main 84e9181168d7db92a21eca2fdf4b994210ba312d（r72 结项后，含首片）。
@@ -262,3 +264,82 @@ PG 顺序升级探针（evidence/probes/pg-upgrade.log，PG_UPGRADE_RC=0）：�
 - 本报告＋evidence/**（b2/b3/knives/vision-probe-multi/content-v2-sources/gates/probes）＋SHA256SUMS（strict 自核）＋sums-verify.log。
 - tasks.md T-01～T-08 勾选（证据坐标）。
 - 推送后 ls-remote 核；send.py 直发组长（附 df 一行，㊿-补256）。
+
+
+## 15. R2 返工（设计复核 FAIL 三项全部采纳；k31 af9b6766，组长全采纳）
+
+设计复核 FAIL（k31t2075/review-feishu-image-slice2-design-20261206 tip af9b6766）三项 F-FIS2-01/02/03 全部采纳。设计 R2 已交（设计分支 tip d133c1027，DESIGN.md §18 权威口径）；本节为实现按 §18 的调整交件。认可部分（post 白名单、完整原始 content 证明、全角井号单点归一、0127 三列纯加性）零改动。**无新迁移**（仲裁用本仓既有 advisory 锁先例，0127 形状不动）；无新 SQLite；fileservice 零改动。
+
+### 15.0 R2 锚
+
+- R2 产品 SOURCE：77e0c2ed1（identity 仲裁＋MediaBindingByMessageID＋m8 零图生命周期/重放矩阵/单图回退/零 parts 不挂 descriptor）。其后提交仅测试（ae4a8efa3、d08e17c11）、刀 runner（f58ed14c3、d08e17c11）、openspec 更正（d8532781b、32c6951f6）与 docs/evidence；产品树（非 _test.go 的 Go＋SQL）对 77e0c2ed1 零差。
+- openspec：FIS2-003/008 R2 文字＋场景 S015～S018（d8532781b）；零图 parts_json 措辞更正 parts=[]（32c6951f6，PostParts 封套保留 source/locale 供摘要）。openspec validate --all --strict 104/0。
+- 迁移：0127 不动；仲裁不占 DDL 号。
+
+### 15.1 F-FIS2-01 统一 (bot_channel_id,message_id) 原子首见仲裁
+
+- 机制（internal/identity/feishu_inbound_media.go AcceptMediaBinding，既有 inTx、READ COMMITTED）：① pg_advisory_xact_lock(mediaMessageLockID(bot,message))，key＝sha256("dingwei:feishu-media-message:"+bot+":"+message) 前 8 字节 int64（与 questionLockID 同构、命名空间独立，先例 claims_pg.go:64／feishu_contacts.go:82／pilot_question.go:58）；② SELECT EXISTS(... WHERE bot_channel_id AND message_id)（不限 image_key）存在 ⇒ created=false；③ 不存在 ⇒ INSERT（原 ON CONFLICT(bot,message,image_key) DO NOTHING 保留作兜底）。锁/查询/插入任一失败 ⇒ 返回错误，fail-closed，零下载零发布零派发。
+- 覆盖三形状：单图（kind=image,key=K）、含图 post（kind=post,key=''）、零图 post（kind=post,key='',parts=[]）。任何后续同 (bot,message) Accept 不论 kind/内容/既有状态均 created=false。仲裁先于任何下载、绑定发布与文字派发。
+- 零图 post 生命周期（取代原「不建绑定直接重入」）：dispatchFeishuInboundTextPost → Accept（骨架 parts=[]）→ created=true ⇒ 同步 feishuPostTerminalAsset(parts=[],size=0)＋CompleteMediaBinding（一次不可变空 parts 清单）→ stored → 入队收口派发：feishuPostDispatch 零 descParts ⇒ **不挂 descriptor**（与纯文字派发同形，body=抽取文本，经既有 sticky/选择器/默认会话链）→ FindFeishuStickyDeliveryBySource → MarkMediaDispatched。created=false ⇒ 跨形状矩阵。bs/fc/tokens/notice 缺失 ⇒ unavailable 拒绝（TestFeishuPostTextOnlyUnavailable）。
+- 重放查找升级：新增 MediaBindingByMessageID(bot,message)（ORDER BY created_at,id LIMIT 1，仲裁后每消息至多一行）；post/零图重放用之；单图重放原三键查找 miss 时回退用之（跨形状命中 post 行 → 矩阵；正常单图路径字节不变）。
+- 跨形状重放矩阵（feishuPostReplayMatrix，统一）：dispatched 静默／failed 重发同一失败通知／expired 过期通知／pending 重新入队既有行续处理＋ack／stored 既有行只读收口＋ack。重放内容零下载零新绑定。
+- 并发窗口：第一笔 Accept 已提交未派发（pending/stored）时第二笔异形状 Accept ⇒ created=false ⇒ 矩阵；第一笔内容唯一胜出。含图 pending 时纯文字重放不得先派发（反例 B，TestFeishuPostTextOnlyReplayFirstWins）；纯文字先、含图后同理。
+- 残余（写明，不扩本片）：纯文字（message_type=text）不建媒体绑定、不在仲裁三形状内。text 先派发 → post 后到：post Accept 无媒体行可命中 ⇒ 受理，但派发时既有 sticky 去重保证零二次业务派发（首片既有残余窗，方向安全：至多一次无效下载、零双派发）。
+- 既有 identity 测试期望随裁定更新（非放宽）：TestMediaBindingAcceptCompleteIdempotentAndConflict 末段原断言「同消息不同 image_key 为独立绑定」（pre-R2 语义），与 F-FIS2-01「按 (bot,message) 仲裁、不按 image_key」直接冲突；改为断言换 key 同消息 created=false（MEDIA_MSG_SWAPPED_KEY_ACCEPTED）且首绑定 stored／manifest 原样不受扰。首门该格红（accept created=false）原文保留 evidence/gates-r2/internal-identity.log，修后整包复跑见 §15.5。k15 双点撤修同样红在此格。
+- 并发用例胜者判定修正（测试侧，非产品）：TestFeishuPostCrossShapeFirstWins 原以 pair.winner 之 ImageKey 等待收口，但首见仲裁胜者由抢锁顺序决定、非预设；image_x_post 为唯一两形状 key 不同之格（image=img_shape／post=空），post 胜出时按 img_shape 查找落空致等待超时。改为按 Accept 实际结果定胜者／败者、败者形状重放、按实际胜者 ImageKey 等待（提交 375cb846e）；业务断言（created=1／bindings=1／deliveries=1／completes=1／零败者下载）零改动。首门／复跑／隔离红原文均保留，修后隔离 count=3 与 m8 整包复跑见 §15.5。
+- 具名判据：ONE_MESSAGE_ONE_FIRST_WIN（绑定数=1、manifest 发布=1、下载 spy 仅计第一笔内容、业务 delivery=1；红在绑定/清单计数，不只末次 delivery）。TestFeishuPostCrossShapeFirstWins（单图×post、post×零图、零图×post 各 goroutine 并发 Accept＋败者重放）。刀 k17。
+
+### 15.2 F-FIS2-02 恢复语义（仅 pending 重取，stored 只读收口）
+
+- pending：按 parts_json 骨架有界重取（中途进度不落库），最终恰一次 CompleteMediaBinding（UPDATE WHERE state='pending'；已 stored 同 SHA 幂等、异 SHA ErrMediaBindingConflict，既有守卫不改）。零图 pending（Accept 后同步 Complete 前崩溃）由 feishuPostDownloadAndStore 空骨架分支收口（零下载、Complete 一次、body 纯文本，TestFeishuPostTextOnlyPendingRecovery）。
+- stored：终态 parts_json/manifest 只读，零重下载零再 Complete；先只读对账既有 delivery（feishuImageExistingDelivery）命中 ⇒ MarkMediaDispatched（CW2）；未命中 ⇒ 从终态组装占位派发一次（CW1）→ MarkMediaDispatched。
+- 两崩溃窗具名用例（spy=0／Complete=1／delivery=1）：CW1 TestFeishuPostStoredRecoveryCW1、CW2 TestFeishuPostStoredRecoveryCW2（STORED_RECOVERY_DOWNLOAD_ZERO／COMPLETE_EXACTLY_ONCE／DELIVERY_EXACTLY_ONCE）。刀 k18（撤 stored 专用分支 ⇒ 红在 STORED_RECOVERY_DOWNLOAD_ZERO）。
+- 实现现状：processFeishuImageBinding 已分 pending/stored 两支、feishuPostDispatch 已先只读对账再终态解析（与首片同构）；本项恢复语义本身不改（零图并入同一生命周期除外），补齐具名用例/刀。
+
+### 15.3 F-FIS2-03 具名变异门全表（刀 16→26）
+
+| # | 判据 | 具名断言（测试） | 刀 |
+|---|---|---|---|
+| 1 | raw/文本/段落/节点超限拒绝不截断、零下载 | RAW_OVERCAP_NOT_REFUSED／TEXT_OVERCAP_NOT_REFUSED／NODE_OVERCAP_NOT_REFUSED（TestFeishuPostParserLimitsRefuseNoTruncation） | k19（撤 6 处解析限额） |
+| 2 | content_v2 存在则优先 | V2_NOT_PREFERRED（TestFeishuPostContentV2Preferred） | k20 |
+| 3 | md/a 零派生下载 | MD_DERIVED_DOWNLOAD_NONZERO（TestFeishuPostMdNoDerivedDownload） | k21 |
+| 4 | 未知/media 闭集占位、零下载零执行；全 unsupported 整条拒绝 | UNKNOWN_TAG_LEAKED／UNSUPPORTED_POST_DISPATCHED（TestFeishuPostUnknownTagClosedSet） | k22 |
+| 5 | 群聊 post 零下载零派发 | GROUP_POST_DOWNLOADED／GROUP_POST_DISPATCHED（TestFeishuPostGroupZeroDownloadZeroDispatch） | k23（群聊拒绝＋证明 chat 门两点） |
+| 6 | 控制命令 post 零下载零执行 | CONTROL_POST_DOWNLOADED／CONTROL_POST_EXECUTED（TestFeishuPostControlZeroDownloadZeroExec） | k24 |
+| 7 | 0127 旧行默认 kind=image、旧列/旧索引不变 | OLD_ROW_DEFAULT_NOT_IMAGE（TestFeishuPost0127OldRowDefaults，migrate 包） | k25 |
+| 8 | 首片单图 manifest/绑定/派发字节不变 | SINGLE_IMAGE_BYTES_CHANGED（TestSlice1SingleImageBytesUnchanged，对 v1 canonical 字面钉值） | k26 |
+| 9 | post 开关关逐字保持现网拒绝 | FLAG_OFF_POST_REFUSE（TestFeishuPostFlagOffZeroChange 字面比对） | k12（既有） |
+| 10 | 跨形状 first-wins | ONE_MESSAGE_ONE_FIRST_WIN | k17 |
+| 11 | stored 不重取／Complete 恰一次 | STORED_RECOVERY_DOWNLOAD_ZERO／COMPLETE_EXACTLY_ONCE／DELIVERY_EXACTLY_ONCE | k18 |
+| 12 | 零图 post 重放不得先派发（反例 B） | TEXT_POST_REPLAY_REDISPATCH（TestFeishuPostTextOnlyReplayFirstWins） | k16（重定义：撤零图仲裁受理） |
+
+既有 k01～k15 目标测试与断言不变。两处变异点随 R2 重构适配（不改目标/断言）：k06 dispatched 静默 case 移入 feishuPostReplayMatrix（缩进适配）；k15 同形状换内容 first-wins 现由仲裁 EXISTS 预检＋ON CONFLICT 兜底双层保证，刀改为双点（撤 EXISTS 预检＋ON CONFLICT DO UPDATE）方能红在 SWAP_REPLAY_NOT_SILENT。k21 md 文本用纯键形（safePathSegment 拒特殊字符键于 HTTP 前，纯键形方使派生下载可达 spy）。
+
+### 15.4 刀 26 红绿读数
+
+全 26 刀 RED_OK（rc≠0＋具名断言命中＋sha 还原一致），见 evidence/knives/knives.meta（最终全量复跑）；k02/k14 非 PG 刀另 GREEN_RESTORED rc0。最终全量复跑于测试修正后之产品态（SOURCE 77e0c2ed1＋测试 375cb846e）；k17 于 CrossShape 胜者判定修正后复跑仍 RED_OK（红在 ONE_MESSAGE_ONE_FIRST_WIN created≠1，先于胜者等待）。迭代记录 knives-initial.meta／knives-fix-round1.meta／knives-fix.meta／knives-prefix.meta（修正前全量）原样保留。PG 刀绿由最终 m8 整包跑佐证（§15.5）。
+
+### 15.5 全门复跑（串行、单 PG 链、GOMAXPROCS=2、-p 1、env -i；evidence/gates-r2/）
+
+- 链锚：产品 SOURCE 77e0c2ed1；首门链 SOURCE d08e17c11；起 LOAD=13.77 16.41 18.05 7/35454 2978409；止 LOAD=16.75 15.20 14.67 8/35910 3039597；df 约 600G 空闲。原始日志 evidence/gates-r2/chain.meta。
+- go build ./... rc0（build.log）。
+- PG strict 10 包首门（HUB_TEST_PG_STRICT=1、HUB_TEST_PG_SKIP_OK=0、-p 1、count=1、GOMAXPROCS=2、env -i、短 TMPDIR、pgtest 缓存 wrapper）：internal/m8 rc1；internal/identity rc1；internal/store rc0；internal/store/migrate rc0；internal/fileservice rc0；internal/feishu rc0；internal/worker rc0；internal/inboundimage rc0；internal/inboundpost rc0；cmd/workpulse rc1。三包红之处置见下。
+- openspec validate --all --strict rc0：104 passed, 0 failed (104 items)（openspec.log）。
+- run-build-tests.sh rc0：BUILD_TESTS_OK helper_profiles=2 python=27 shell=2；FAILED 行=0；helper 双 profile claude=1627／codex=1627（与 B5 同，rbt.log）。
+- 浏览器双引擎全量 rc0：aggregate_rc=0，108/108 套 rc0（browser.log／browser.receipt）。
+- 零暴露探针（probes-r2/probe.meta）：三跑 PROBE_RC 全 0；PATTERNS_OFF_EQ_MAIN=True、PATTERNS_ON_EQ_OFF=True、REQUESTS_OFF_EQ_MAIN=True、PATTERN_COUNT=234（post 开关默认关零新路由；开／关路由表同形，handler 层门）。
+- PG 顺序升级探针 rc0：S2_PG_EMPTY applied=30 order=ledger-sorted；S2_PG_SHAPE main=29 candidate=30 applied=[0127_feishu_inbound_post.sql]（空库与 main 形状库各一次，delta 仅 0127）。
+- main 单图字节交叉核 rc0：TestSlice1SingleImageBytesUnchanged 可移植字节断言子集（manifest 字面／manifest_sha／asset_sha／deliveries=1／占位文本）置入 main 84e918116 树跑绿（R2 新增字段 Kind/TextContent/PartsJSON 检查仅候选侧，main 0127 前无此三字段，交叉核剔除该三行）⇒ 单图路径字节对 main 与候选同真（gates-r2/main-pin.log／main-pin.meta）。
+- identity 处置：首门红＝TestMediaBindingAcceptCompleteIdempotentAndConflict 末段 pre-R2「同消息不同 key 独立绑定」期望与 F-FIS2-01 仲裁冲突，按 §15.1 更新期望（88d40513d，非放宽）；修后整包复跑 rc1，唯一红格＝TestR31AdminAgentPGConcurrentRevokeListFirst（context deadline exceeded，属已登记观察 O-IDENTITY-R31-LOAD-FLAKE 同形，main 同现、B5 双侧 5/9 同率；修后之 media 测试绿）。安静隔离三用例 count=5 对照（admin_agents 产品与测试对 main 逐字相同，R2 仅媒体 schema 加性）：候选 rc1（LOAD_START=12.61 12.30 12.95 9/35735 3060412；PASS=13／15）vs main 84e918116 rc1（LOAD_START=12.90 12.68 12.96 5/35727 3061089；PASS=14／15），红均 context deadline exceeded 同形。两侧同形红（context deadline exceeded）、admin_agents 产品与测试对 main 逐字零差（R2 不触及该路径）⇒ 红非本片引入；双侧均负载敏感（候选 2/15 红、main 1/15 红，差 1 格属抽样噪声），按已登记观察 O-IDENTITY-R31-LOAD-FLAKE 同形复发处理（观察、不阻断；r72 双侧 count=5 对照 main 3/15≥候选 2/15 确立、B5 同口径冻结），非新红。r31-cand-c5.log／r31-main-c5.log／各 .meta；另存 count=3 首轮 r31-iso.log（LOAD 14～16，3/9）与安静 r31-iso-quiet.log（11.8，6/9）、main-r31.log（11.5，8/9）作负载敏感佐证。
+- workpulse 处置：首门红＝TestExternalRealMCPHelperHubNativeQueryRoundTrip（external_send_roundtrip_test.go:32 需 DW_DESKTOP_INTEGRATION_PYTHON，链 PG env 缺该变量，环境类、与 B5 首跑同因）；补该 env 后整包复跑 rc0（LOAD_START=15.92 17.67 18.23 6/35946 3047136；cmd-workpulse-rerun.log／workpulse-rerun.meta）。
+- m8 处置：首门两红＝① TestExternalSeatSenderReplyRoundTripPGAndHub PG deadlock 40P01（extseat_sender_e2e_test.go:209，无 PG DETAIL 详情，LOAD 20.38，已登记观察 O-EXTSEAT-PG-DEADLOCK-LOAD 同形）② TestFeishuPostCrossShapeFirstWins/image_x_post 等待超时。m8 复跑 rc1 唯一红＝TestFeishuPostCrossShapeFirstWins（extseat 该轮绿）；隔离 count=3 仍 3/3 红于 image_x_post ⇒ 定因测试侧胜者判定缺陷（首见仲裁胜者非预设 pair.winner，image_x_post 为唯一两形状 key 不同之格，post 胜出时按预设 img_shape 查找落空；非产品缺陷、非纯负载），修 375cb846e（业务断言零改动）。修后安静隔离 count=3 rc0（LOAD_START=15.70 19.88 19.60 6/36153 3051459；3／3 轮全绿，每轮 image_x_post／post_x_text／text_x_post 三格）；m8 整包终跑 rc0（LOAD_START=15.95 16.70 18.23 5/36082 3052313；红格=无）。xshape-fix-iso.log／internal-m8-final.log／m8-final.meta。k17 刀于修后复跑仍 RED_OK（§15.4）。
+
+### 15.6 认可部分零改动
+
+post 白名单（text/md/a/at/img/media/emotion/code_block/hr/未知）、完整原始 content 证明（feishuImageProof ContentSHA 对全文）、全角井号 parseSelector 单点归一、0127 三列纯加性——R2 零改动（k02/k08/k12/k14/k25 守护）。helper v2/inventory 119 不变。
+
+### 15.7 残余与观察
+
+- 纯文字 text 先派发 → post 后到的残余窗（§15.1）：既有 sticky 去重兜底，方向安全，不扩本片。
+- O-IDENTITY-R31-LOAD-FLAKE：identity 整包负载敏感既有观察（main 同现），按登记口径具名附对照，不作新红。
+- 真飞书端到端不在本交件内（组长安排业主验收，开关默认关）。
