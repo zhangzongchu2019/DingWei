@@ -454,6 +454,7 @@ func (h *Hub) feishuImageDispatch(ctx context.Context, bs feishuMediaBindingStor
 	}
 	placeholder := feishuImagePlaceholder(cur)
 	msg := feishuImageDispatchMessage(cur, placeholder)
+	ctx = withFeishuJournalMessageType(ctx, firstNonEmpty(cur.Kind, "image"))
 	desc := &feishuMediaDescriptor{
 		ManifestSHA: cur.ManifestSHA, AssetID: cur.AssetSHA,
 		AssetSHA: cur.AssetSHA, Media: cur.Media, Width: cur.Width, Height: cur.Height,

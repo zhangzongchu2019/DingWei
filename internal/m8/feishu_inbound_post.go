@@ -388,6 +388,7 @@ func (h *Hub) feishuPostDispatch(ctx context.Context, bs feishuMediaBindingStore
 	}
 	body := inboundpost.RenderTemplate(cur.TextContent, placeholders)
 	msg := feishuImageDispatchMessage(cur, body)
+	ctx = withFeishuJournalMessageType(ctx, firstNonEmpty(cur.Kind, "post"))
 	var desc *feishuMediaDescriptor
 	if len(descParts) > 0 {
 		desc = &feishuMediaDescriptor{ManifestSHA: cur.ManifestSHA, ExpiresAt: cur.Expires, IsPost: true, Parts: descParts, Template: cur.TextContent}

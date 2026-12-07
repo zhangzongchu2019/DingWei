@@ -1827,6 +1827,9 @@ func sessionNameRequestWarning(requested, keyID, ownerKey string) string {
 }
 
 func (h *Hub) Dispatch(ctx context.Context, msg model.Message, text string) (model.PrefixDispatchResult, error) {
+	if msg.FeishuReply != nil {
+		ctx = withFeishuJournalMessageType(ctx, msg.FeishuReply.MessageType)
+	}
 	if result, handled, err := h.dispatchFeishuContact(ctx, msg, text); handled {
 		return result, err
 	}
@@ -4790,8 +4793,8 @@ func (h *Hub) routeToSession(ctx context.Context, keyID, sessionName string, env
 		if capabilityPending {
 			decision = "capability_pending_queued"
 		}
-		log.Printf("session route decision=%s key_id=%s session=%s client_present=%t conn_seq=%d delivery_id=%s source_message_id=%s",
-			decision, keyID, sessionName, c != nil, connSeq, deliveryID, env.ID)
+		log.Printf("session route decision=%s key_id=%s session=%s client_present=%t conn_seq=%d delivery_id=%s source_message_id=%s message_type=%s",
+			decision, keyID, sessionName, c != nil, connSeq, deliveryID, env.ID, feishuJournalMessageType(ctx))
 		if c != nil {
 			// Locked business authorization callbacks already carry the exact
 			// immutable target. Wake the durable drain after that callback,
