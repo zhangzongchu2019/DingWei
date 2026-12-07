@@ -31,7 +31,7 @@ parseSelector MUST 在入口把首个非空白字符的全角井号归一为半�
 ### Requirement: FIS2-003 消息级绑定与 manifest v2
 绑定表 SHALL 加性扩展 kind/text_content/parts_json（PG 0127）；单图行字节语义不变。manifest v2 canonical 绑定原身份与有序 parts；parts_json 受理骨架→Complete 一次不可变终态。重放 first-wins：同 message_id 换内容被忽略，不产生第二份清单或派发。
 
-R2（F-FIS2-01）：每消息一行 SHALL 由统一 (bot_channel_id,message_id) 原子首见仲裁保证，覆盖单图、含图 post、零图 post 三形状，先于任何下载、绑定发布与文字派发；仲裁在绑定受理事务内原子完成，失败 fail-closed。零图 post SHALL 建终态仲裁行（parts_json='[]'，同步 Complete 后收口派发，不挂 descriptor），不得绕过仲裁直接派发。重放查找 SHALL 按 (bot_channel_id,message_id)（不限 image_key）；单图正常路径字节不变。
+R2（F-FIS2-01）：每消息一行 SHALL 由统一 (bot_channel_id,message_id) 原子首见仲裁保证，覆盖单图、含图 post、零图 post 三形状，先于任何下载、绑定发布与文字派发；仲裁在绑定受理事务内原子完成，失败 fail-closed。零图 post SHALL 建终态仲裁行（parts=[]，同步 Complete 后收口派发，不挂 descriptor），不得绕过仲裁直接派发。重放查找 SHALL 按 (bot_channel_id,message_id)（不限 image_key）；单图正常路径字节不变。
 
 #### Scenario: FIS2-S005 换内容重放
 - WHEN 同 message_id 以不同 content 重放
