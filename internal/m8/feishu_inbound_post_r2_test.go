@@ -124,12 +124,14 @@ func TestFeishuPostCrossShapeFirstWins(t *testing.T) {
 			close(start)
 			wg.Wait()
 			created := 0
+			winnerIdx := 0
 			for i := range results {
 				if errs[i] != nil {
 					t.Fatalf("XSHAPE_ACCEPT_ERR %v", errs[i])
 				}
 				if results[i] {
 					created++
+					winnerIdx = i
 				}
 			}
 			if created != 1 || r.bindingCount(id) != 1 {
@@ -137,10 +139,12 @@ func TestFeishuPostCrossShapeFirstWins(t *testing.T) {
 			}
 			// The loser shape replays through the Hub: matrix on the winner row,
 			// never a second binding, never the loser content downloaded.
+			shapes := []identity.MediaBinding{wb, lb}
+			winner, loser := shapes[winnerIdx], shapes[1-winnerIdx]
 			var replay model.Message
-			if pair.loser == "image" {
+			if loser.Kind != "post" {
 				replay = r.imageMsg(id, "img_loser")
-			} else if pair.loser == "post" {
+			} else if strings.Contains(loser.TextContent, inboundpost.ImageMarker(1)) {
 				replay = r.postMsg(id, postContent("loser text", "img_loser"))
 			} else {
 				replay = r.postMsg(id, `{"content":[[{"tag":"text","text":"loser text only"}]]}`)
@@ -149,7 +153,7 @@ func TestFeishuPostCrossShapeFirstWins(t *testing.T) {
 			if !res.Matched {
 				t.Fatalf("XSHAPE_REPLAY_NOT_MATCHED %+v", res)
 			}
-			cur := r.waitState(id, wb.ImageKey, "dispatched")
+			cur := r.waitState(id, winner.ImageKey, "dispatched")
 			if cur.ManifestSHA == "" {
 				t.Fatalf("ONE_MESSAGE_ONE_FIRST_WIN manifest missing")
 			}
