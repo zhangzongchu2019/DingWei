@@ -3,6 +3,7 @@ package identity_test
 import (
 	"context"
 	"errors"
+	"os"
 	"sync"
 	"testing"
 	"time"
@@ -22,8 +23,16 @@ type adminTxEnv struct {
 
 func newAdminTxEnv(t *testing.T) adminTxEnv {
 	t.Helper()
-	ctx, cancel := context.WithTimeout(context.Background(), 12*time.Second)
-	t.Cleanup(cancel)
+	ctx := context.Background()
+	if deadline, ok := t.Deadline(); ok {
+		var cancel context.CancelFunc
+		ctx, cancel = context.WithDeadline(ctx, deadline)
+		t.Cleanup(cancel)
+	} else {
+		var cancel context.CancelFunc
+		ctx, cancel = context.WithCancel(ctx)
+		t.Cleanup(cancel)
+	}
 	pool, tc := pgSchemaFactory(t)(t)
 	exec := func(q string) {
 		t.Helper()
@@ -71,12 +80,51 @@ func (e adminTxEnv) list() <-chan adminListResult {
 }
 func waitAdminCondition(t *testing.T, marker string, check func() bool) {
 	t.Helper()
-	deadline := time.Now().Add(2 * time.Second)
-	for !check() {
-		if time.Now().After(deadline) {
-			t.Fatal(marker)
+	var injectedDelay time.Duration
+	if raw := os.Getenv("R31_TEST_CONDITION_DELAY"); raw != "" {
+		var err error
+		injectedDelay, err = time.ParseDuration(raw)
+		if err != nil || injectedDelay < 0 {
+			t.Fatalf("invalid R31_TEST_CONDITION_DELAY %q", raw)
 		}
-		time.Sleep(5 * time.Millisecond)
+	}
+	conditionStarted := time.Now()
+	condition := func() bool {
+		if injectedDelay > 0 && time.Since(conditionStarted) < injectedDelay {
+			return false
+		}
+		return check()
+	}
+
+	// Test-only rollback control. It recreates the old short wait deadline so
+	// R31_TEST_CONDITION_DELAY can prove the regression deterministically.
+	if os.Getenv("R31_TEST_ORIGINAL_TIMING") == "1" {
+		deadline := time.Now().Add(2 * time.Second)
+		for !condition() {
+			if time.Now().After(deadline) {
+				t.Fatal(marker)
+			}
+			time.Sleep(5 * time.Millisecond)
+		}
+		return
+	}
+
+	// Wait for the observable PostgreSQL lock/activity condition. The only
+	// timeout is the Go test's overall deadline, not a short wall-clock guess.
+	var deadline time.Time
+	if d, ok := t.Deadline(); ok {
+		deadline = d
+	}
+	tick := time.NewTicker(10 * time.Millisecond)
+	defer tick.Stop()
+	for {
+		if condition() {
+			return
+		}
+		if !deadline.IsZero() && !time.Now().Before(deadline) {
+			t.Fatalf("%s: test deadline reached", marker)
+		}
+		<-tick.C
 	}
 }
 
