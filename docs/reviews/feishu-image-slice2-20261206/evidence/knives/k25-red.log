@@ -1,6 +1,6 @@
 === RUN   TestFeishuPost0127OldRowDefaults
     feishu_post_additive_test.go:54: OLD_ROW_DEFAULT_NOT_IMAGE kind="post"
---- FAIL: TestFeishuPost0127OldRowDefaults (19.61s)
+--- FAIL: TestFeishuPost0127OldRowDefaults (16.63s)
 FAIL
-FAIL	github.com/zhangzongchu2019/dingwei/internal/store/migrate	19.625s
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store/migrate	16.638s
 FAIL

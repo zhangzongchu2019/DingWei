@@ -343,3 +343,32 @@ post 白名单（text/md/a/at/img/media/emotion/code_block/hr/未知）、完整
 - 纯文字 text 先派发 → post 后到的残余窗（§15.1）：既有 sticky 去重兜底，方向安全，不扩本片。
 - O-IDENTITY-R31-LOAD-FLAKE：identity 整包负载敏感既有观察（main 同现），按登记口径具名附对照，不作新红。
 - 真飞书端到端不在本交件内（组长安排业主验收，开关默认关）。
+
+### 15.8 journal message_type 补记（组长批准纯加性日志，随 R2 返工；2026-12-07T04:0xZ 令）
+
+组长 2026-12-07T04:0xZ 信批准「journal 补记 message_type（纯加性日志），随返工一起做」。本节为该加性项交件；§9.2／§13「本片不做、列可选后续项」之延期记载由本节取代。F-FIS2-01/02/03 实现（§15.1～15.6）零改动。
+
+- 机制（仅日志输出变化，信封 meta／持久化字节／路由语义零改动）：
+  - internal/m8/feishu_journal.go（新）：context 键 feishuJournalMessageTypeKey＋withFeishuJournalMessageType／feishuJournalMessageType（缺省记 -）。值只入日志，不入 env.Meta、不入任何持久化面。
+  - hub.go Dispatch 入口：msg.FeishuReply 非 nil 时取 MessageType 入 ctx（活入站 text/post/image 等）。
+  - hub.go routeToSession 路由决策日志（durable_queued／capability_pending_queued）追加 message_type=%s 字段。
+  - feishuImageDispatch／feishuPostDispatch 收口派发：ctx 取绑定 kind（firstNonEmpty(cur.Kind, "image"／"post")；0127 前旧行 DB 默认 image）。重建 msg 无 FeishuReply，Dispatch 入口不覆盖，收口值直达日志。
+- 产品差异（对 R2 SOURCE 77e0c2ed1，非测试 Go＋SQL）：feishu_journal.go 新增（context plumbing）；hub.go ＋3/−2（Dispatch 入口 3 行＋日志格式 1 行改写）；feishu_inbound_image.go ＋1；feishu_inbound_post.go ＋1。无迁移、无 SQLite、无 helper、无路由、无 manifest／字节面改动。
+- 测试（internal/m8/feishu_journal_message_type_test.go，新）：
+  - TestFeishuJournalRouteDecisionRecordsMessageType：text 入站 journal 含 decision=durable_queued＋message_type=text（JOURNAL_MESSAGE_TYPE_MISSING）；无 FeishuReply 信封记 -（JOURNAL_ABSENT_TYPE_NOT_DASH）。
+  - TestFeishuJournalMediaDispatchRecordsKind（PG strict）：post 收口 journal message_type=post（JOURNAL_POST_MESSAGE_TYPE_MISSING）；单图收口 message_type=image（JOURNAL_IMAGE_MESSAGE_TYPE_MISSING）；均按 source_message_id 关联原消息。
+- 撤修刀 k27～k30（runner 加性扩展，全 30 刀最终态复跑 RED_OK）：
+  - k27 撤日志字段（恢复旧格式）→ JOURNAL_MESSAGE_TYPE_MISSING 红；
+  - k28 撤 Dispatch 入口注入 → JOURNAL_MESSAGE_TYPE_MISSING 红；
+  - k29 撤 post 收口注入 → JOURNAL_POST_MESSAGE_TYPE_MISSING 红；
+  - k30 撤单图收口注入 → JOURNAL_IMAGE_MESSAGE_TYPE_MISSING 红。
+- 测试侧修正（非产品、业务断言零改动）：journalRouteDecisionLine 初版按「source_message_id=<id>＋尾随空格」匹配日志行；k27 撤字段后该行以 id 结尾（无尾随空格）致匹配超时、未落在具名断言（k27 首轮 PROBLEM assertion_hit=False，读数保留于 knives-r2-26.meta 之后首轮）。改为按空格切词后精确匹配字段 source_message_id=<id>（新旧格式均可命中），k27 复跑 RED_OK 红在 JOURNAL_MESSAGE_TYPE_MISSING。两具名测试修后隔离复跑 rc0（journal-text-refix.log／journal-media-refix.log）。此与 R2 CrossShape 胜者判定修正同类（测试侧缺陷、非产品缺陷、非纯负载）。
+- 门（evidence/gates-r2-journal/，串行单 PG 链、env -i、GOMAXPROCS=2、-p 1、短 TMPDIR、pgtest 缓存 wrapper）：
+  - go build ./... rc0（build.log）；两新测隔离 rc0（journal-text.log／journal-media.log，PG strict）。
+  - openspec validate --all --strict rc0：104 passed, 0 failed（openspec.log；design.md 加性节「R2 返工与组长批准加性项」）。
+  - 全 30 刀 RED_OK（knives.meta；R2 26 刀读数原样保留于 knives-r2-26.meta）。
+  - 零暴露探针复跑（probes-r2-journal/probe.meta）：PATTERNS_OFF_EQ_MAIN／ON_EQ_OFF／REQUESTS_OFF_EQ_MAIN 全 True、PATTERN_COUNT=234（日志加性不改路由表）。
+  - m8 整包 PG strict：含全 post/image/单图字节钉值（TestSlice1SingleImageBytesUnchanged）与两新 journal 测试均绿；唯一红格＝TestExternalSeatSenderReplyRoundTripPGAndHub（既有负载敏感观察 O-EXTSEAT-PG-DEADLOCK-LOAD 同形，详见下）。终跑（第二次整包复跑）rc0：ok internal/m8 2199.903s（internal-m8-full2.log，M8FULL2_RC=0，起 LOAD 14.82／止 13.03）；首跑 rc1 唯一红 extseat 见下，复跑转绿。
+- extseat 负载敏感观察（O-EXTSEAT-PG-DEADLOCK-LOAD 同形复发，非本片引入）：本加性项产品差异仅日志 plumbing，extseat 路径（外部席位回程）零触碰。读数：候选整包首跑该格红（internal-m8-full.log，40P01／context deadline）；候选隔离 count=3 安静复跑 3/3 绿（extseat-iso2.log，rc0）；main 84e918116 同环境 count=3 对照 2/3（1 格 context deadline 红，extseat-main.log，rc1）⇒ main 同负载同形红、候选隔离绿，判负载敏感既有观察，不阻断本加性项。首轮隔离 count=3 亦曾红（extseat-iso.log，40P01），安静后转绿，负载敏感佐证。
+- §15.5 其余门（RBT 双 profile／浏览器双引擎 108 套／PG 顺序升级／main-pin）读数维持有效：本加性项产品差异仅上述 4 文件日志 plumbing，helper／浏览器面／迁移／manifest 字节零触碰；m8 整包（含单图字节钉值）与零暴露探针已按新 tip 复跑。如复核要求全量重跑，按令补。
+- 负载与盘：起 LOAD=12.28 12.08 12.10；m8 终跑 LOAD=13.03 12.99 13.28；df / 约 580G 空闲（㊿-补256 ≥100GB 满足）。

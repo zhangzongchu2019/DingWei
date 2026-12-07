@@ -33,3 +33,8 @@
 - 帧预算前缀拟合在 adapter（_fit_media_frame_prefix）：保守估算＝64＋6×正文 UTF-8 字节＋每块 128＋4×ceil(size/3)；按位置顺序装入前缀，首个装不下者及其后全部记 frame_budget；驱动提交时仍做精确预算核（防御纵深，绝不拆轮）。claudeDriver 增类属性 feishu_frame_budget=CLAUDE_FRAME_BUDGET（8MiB，实测常量入证据）；codex localImage 走文件路径无此约束。
 - Hub 合并通知：handleFeishuMediaFailed 对 kind=post 且 parts 明细合法（位次∈stored parts、reason 闭集、无重复）时发 feishuPostConsolidatedNotice（第N张＋原因）；明细非法回落通用通知；通知身份仍绑定派生、重复不重发。feishuPostReasonText 加性补 expired/unsupported/integrity/frame_budget 四个派发期原因文案，下载期映射不动。
 - 逐 part 下载用绑定副本携带该 part 的 image_key（post 绑定行 ImageKey 为空串，复用 v1 下载重试/预算/token 逻辑）；同 key 共用下载与字节缓存不变。
+
+## R2 返工与组长批准加性项（2026-12-07）
+
+- F-FIS2-01/02/03 实现调整见交件 REPORT §15（设计 R2：设计分支 tip d133c1027，DESIGN.md §18 权威口径）；认可部分（白名单、完整原始 content 证明、全角井号单点归一、0127 纯加性）零改动。
+- journal message_type 补记（组长 2026-12-07T04:0xZ 批准，纯加性日志，随返工一起做）：session route decision 日志追加 message_type 字段——活入站取 FeishuReply.MessageType，媒体收口派发取绑定 kind（image/post，旧行默认 image），非飞书信封记 -。仅日志输出变化：信封 meta、持久化字节、路由语义零改动。测试 TestFeishuJournalRouteDecisionRecordsMessageType／TestFeishuJournalMediaDispatchRecordsKind；撤修刀 k27～k30。

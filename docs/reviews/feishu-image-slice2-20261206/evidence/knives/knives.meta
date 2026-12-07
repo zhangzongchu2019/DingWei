@@ -1,5 +1,5 @@
-2026-12-07T11:08:56Z
-12.73 12.72 13.58 10/35753 3057406
+2026-12-07T12:44:15Z
+12.29 13.55 13.87 9/35824 3066580
 k01 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostHappyPathOnceAndReplaySilent
 k02 RED_OK rc=1 assertion_hit=True restored=True target=TestParseSelectorFullWidth
 k02 GREEN_RESTORED rc=0
@@ -28,5 +28,11 @@ k23 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostGroupZeroD
 k24 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostControlZeroDownloadZeroExec
 k25 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPost0127OldRowDefaults
 k26 RED_OK rc=1 assertion_hit=True restored=True target=TestSlice1SingleImageBytesUnchanged
-2026-12-07T11:29:54Z
-14.18 13.85 13.66 5/35753 3059907
+k27 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuJournalRouteDecisionRecordsMessageType
+k27 GREEN_RESTORED rc=0
+k28 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuJournalRouteDecisionRecordsMessageType
+k28 GREEN_RESTORED rc=0
+k29 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuJournalMediaDispatchRecordsKind
+k30 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuJournalMediaDispatchRecordsKind
+2026-12-07T13:08:34Z
+12.87 13.19 13.89 12/35799 3069960
