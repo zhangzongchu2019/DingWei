@@ -1,0 +1,14 @@
+test_admission_committed_before_deadline_wins (tests.test_dispatch_lifecycle.AdmissionDeadlineRaceTest.test_admission_committed_before_deadline_wins) ... [driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> accepted (isReplay ack, turn=original)
+[delivery] done id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa source=fixture (isReplay ack, turn=original)
+ok
+test_blocked_deliver_is_aborted_before_next_dispatch (tests.test_dispatch_lifecycle.AdmissionDeadlineTest.test_blocked_deliver_is_aborted_before_next_dispatch) ... [driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> processing (submitted)
+[delivery][ALERT][TIMEOUT] id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa admission_timeout; admission/terminal not assumed; no automatic replay
+[delivery][RECOVERED] CLI transport replaced; prior unknown delivery is not replayed
+[driver-adapter] deliver id=dw-dlv_deadline-next -> done (turn=new-turn)
+[delivery] done id=dw-dlv_deadline-next source=fixture (turn=new-turn)
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.105s
+
+OK

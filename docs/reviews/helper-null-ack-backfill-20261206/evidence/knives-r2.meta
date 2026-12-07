@@ -1,0 +1,20 @@
+KNIVES_SOURCE=cd3e90f4d955cf91677c2a8680c2391fc7d575cf
+2026-12-07T16:03:11.311494333Z
+overlay         3.7T  3.0T  579G  84% /
+12.02 12.06 11.71 5/34828 3089894
+go version go1.22.2 linux/amd64
+== PROBE: reviewer number-vs-string counterexample must now stay NULL ==
+PROBE_RC=0
+== KNIFE 3: restore str() coercion => non-string negative test must fail on named provenance assertion ==
+KNIFE3_RC=1
+KNIFE3_RESTORED_RC=0
+== KNIFE 1 rerun on R2 SOURCE: remove startup backfill => real-Hub grid red ==
+KNIFE1_RC=1
+KNIFE1_RESTORED_RC=0
+== KNIFE 2 rerun on R2 SOURCE: relax meta-completeness guard => incomplete-meta negative red ==
+KNIFE2_RC=1
+KNIFE2_RESTORED_RC=0
+STATUS_AFTER=1
+2026-12-07T16:04:08.108259776Z
+14.79 12.87 12.01 10/34879 3090365
+KNIVES_R2_DONE

@@ -71,3 +71,35 @@ S001 完整 meta NULL processed 行启动修复＋全链补 ACK（原始时刻�
 - 未动 inbox_ack.py 守卫、未动 accept 重复件口径、未动 Hub/View/协议、无迁移、无版本位、不部署、不并 main。
 - 启动回填使「完整 meta 的 NULL processing 行（无 dispatch intent）」按既有 v2 规则映射回 received（与已知来源行同一安全条件：无 intent/无 submission/无 admission）；meta 不全行仍映射 admission_unknown，原口径不变。
 - 无新观察项。已知负载敏感观察（O-ADMISSION-WINDOW 等）如在本门出现，按纪律具名＋main 对照，不冒充新红。
+
+## 8 R2 返工（复核第①项：delivery_id 严格字符串匹配；2026-12-07）
+
+- 复核：togpt60 `review/togpt60lunazzc/helper-null-ack-backfill-review-20261207` tip `8df860bb`，总判 FAIL 仅第①项（②～⑤ PASS）。缺口：`inbox_lifecycle.py:101` 用 `str(meta.get('delivery_id') or '')` 比较，JSON 数字 123 被强转成 "123" 与 TEXT 行键匹配并获回填（复核探针 `repaired=['123'] provenance=(2,'driver',1)`）。
+- 组长返工令：delivery_id 必须是 str 类型并与行键逐字相等；数字／布尔／null／对象／数组一律跳过；补类型不同负例＋一把撤修刀（恢复 str() 强转必须红）；只改这一处，原分支追加。期限 2026-12-08T06:00Z。
+- **R2 产品 SOURCE：`cd3e90f4d955cf91677c2a8680c2391fc7d575cf`**（父 `be757eb13`，只追加、未改写）。产品差量恰一处：原比较行改为 `meta_delivery_id = meta.get('delivery_id')` ＋ `if not isinstance(meta_delivery_id, str) or meta_delivery_id != row['delivery_id']: continue`。bool 是 int 子类非 str ⇒ 跳过；None／数字／dict／list ⇒ 跳过；str 逐字相等 ⇒ 回填。其余产品代码零改动（`git diff be757eb13..cd3e90f4d -- tools/sessionhelper/sessionhelper/` 仅 inbox_lifecycle.py 该 3 行）。
+
+### 8.1 新增测试（test_null_ack_backfill.py，13→15 格）
+
+- `test_non_string_delivery_id_never_backfilled`：8 个**强转碰撞**变体（旧 str() 口径下都会误匹配行键，故刀刀见红）：('123',123)（复核原探针）、('123.0',123.0)、('True',True)、('',False)、('',0)、('',None)、("{'v':123}",{'v':123})、('[123]',[123])。每格先断言 `str(bad_id or '')==key`（碰撞前提），再断言 provenance=(None,None,None)、outbox 零新增、state 仍 processed。
+- `test_string_delivery_id_verbatim_match_backfilled`（正对照）：meta.delivery_id='123'（str）与行键 '123' 逐字相等 ⇒ (2,driver,1)＋queued/injected/processed 全链。证明修法是**类型严格**而非拒绝非 dw-dlv_ 形状的值。
+- 夹具配套：seed_null_row／row／outbox 三处 `did or self.did` 改为 `self.did if did is None else did`，仅为支持空串行键（''）；对既有全部调用（did=None 或非空串）语义逐字不变。
+- OpenSpec 同步（语义对齐裁定，非新需求）：HNB-001 正文「meta.delivery_id 与行键一致」→「为字符串并与行键逐字一致」；HNB-S002 WHEN 增「delivery_id 非字符串（数字／布尔／null／对象／数组）」。`validate --all --strict` 104 passed／0 failed（openspec-r2.log）。
+
+### 8.2 探针与撤修刀（knives-r2.meta，SOURCE cd3e90f4d）
+
+- 类型探针（delivery-id-type-probe-r2.log）：直接对 `backfill_ack_provenance` 复现复核反例——数字 123 ⇒ `repaired=[] provenance=(None,None,None)`；改 str '123' ⇒ `repaired=['123'] (2,'driver',1)`。PROBE_OK rc0。
+- **刀③（恢复 str() 强转）**：knife3-red.log rc1，`test_non_string_delivery_id_never_backfilled` 8 变体全红在具名业务断言 `AssertionError: Tuples differ: (2, 'driver', 1) != (None, None, None)`；恢复即绿 knife3-restored-green.log rc0（15/15 OK）。
+- 刀①②在 R2 SOURCE 复跑不回退：刀①（撤启动回填）回环红在 `NULL provenance row was not backfilled from its own complete meta`（knife1-red-r2.log rc1）恢复绿 rc0；刀②（撤完整性守卫）红在 `(1,'driver',1)!=(None,None,None)`（knife2-red-r2.log rc1）恢复绿 rc0（15/15）。
+
+### 8.3 门（chain-r2.meta／chain-r2-attempt2.meta；官方 Go 1.22.2，sha 0c400948a291e457233182eb257d63ce42d2adc1f66f2c871a4c4f4032d744f4）
+
+- go build ./... rc0（build-r2.log）；m8 ACK 回环格＋DeliveryACKV2＋HostedBodySend 13/13 PASS 零 SKIP（m8-ack-grid-r2.log，ok 11.448s）；helper 相关整包 58 tests OK（56＋2 新格，helper-related-packages-r2.log）；库存 HELPER_INVENTORY_OK files=119（新增为既有文件内方法，不增文件数）。
+- canonical attempt1（canonical-r2.log）**rc1**：codex profile rc0（1633=1621＋12）；claude profile 2 红＝`test_dispatch_lifecycle.AdmissionDeadlineRaceTest.test_admission_committed_before_deadline_wins`（['queued','admission_unknown']≠['queued','injected','processed']）＋`AdmissionDeadlineTest.test_blocked_deliver_is_aborted_before_next_dispatch`（'admission_unknown'≠'processed'，test_dispatch_lifecycle.py:555）。两红均 **O-ADMISSION-WINDOW 同形**（既有具名观察，r71 REPORT 第 61 行登记；第二格即 r72 集成 REPORT 第 194 行具名原红）。首红原文保留。
+- 定性证据（admission-diag-r2.meta＋10 份日志）：① dispatch 路径文件 inbox.py／test_dispatch_lifecycle.py／driver_adapter.py 在 be757eb13..cd3e90f4d **逐字节相同**（本改仅回填比较行，且这些夹具行走非 NULL 来源、回填查询不选中）；② 安静隔离（loadavg 11.90～14.30，均<16）候选 5/5 rc0＋基线 be757eb13 同环境 5/5 rc0，两格均实跑非跳过 ⇒ 双 profile 并行自负载时序瞬态，非新红、非本改引入。基线侧首轮因临时工作树检出中断未跑成，reset --hard 修复后重跑（meta 内注明）。
+- canonical attempt2（安静复跑，canonical-r2-attempt2.log）**rc0**：claude／codex 双 profile 各 Ran 1621 tests（894.109s／893.237s）＋shell 回环 12 全绿（各 1633=1621＋12，rc0）；python27 shell 12 OK；Go canonical 段 internal/m8 ok 119.299s；repo-boundary／dependency-ratchet／tenant-isolation 三质量闸过；BUILD_TESTS_OK helper_profiles=2 python=27 shell=2；零 FAIL。两先前红格安静完整门不复现 ⇒ 瞬态定性成立，最终 canonical 以 rc0 为准。
+- openspec validate --all --strict：104 passed／0 failed rc0（openspec-r2.log）。
+- 负载与盘：attempt1 起 loadavg 13.72／df 579G；attempt2 起 loadavg 12.77／df 576G、收 loadavg 13.61／df 577G（均<16、高于 100GB 下限）；全程串行单 PG 链。
+
+### 8.4 边界
+
+- 只改第①项这一处比较逻辑；未动 inbox_ack.py 守卫、accept 口径、Hub/View/协议、迁移、版本位；不部署、不并 main。②～⑤ 已 PASS 项零回退（刀①②复跑＋m8 回环 13/13＋相关整包 58 OK 为证）。

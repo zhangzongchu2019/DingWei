@@ -1,0 +1,5 @@
+numeric meta.delivery_id=123 vs TEXT row key "123":
+repaired=[] provenance=(None, None, None)
+string meta.delivery_id="123" vs TEXT row key "123":
+repaired=['123'] provenance=(2, 'driver', 1)
+PROBE_OK
