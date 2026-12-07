@@ -65,3 +65,7 @@
 - 未并main、未部署、未改scope/token/OAuth、未装系统包。开关和路由遵从已核条件注册检查点，真实运行默认状态未动。
 
 交件前新SSH克隆严格核所有清单与Git实存，再核远端tip；只清本件scratch，保留原证据与共享缓存。SOURCE..交件tip的产品路径零差由VERIFY --git-head校验；允许的文书路径显式列出，不使用“所有非产品文件”宽泛豁免。
+
+## 新克隆实证
+
+首个整片证据tip `dbe6e29b613d92e4bd5537849bb416dc6f095d40` 的全新SSH稀疏克隆：VERIFY --git-head原生rc0（253件）、严格sha256sum -c原生rc0（254项），工作树clean，SOURCE..tip产品零差，六文件字节身份一致。原文见evidence/FRESH-FIRST.json及first-*.log.gz；本追加仅归档该实证并重封清单。最终tip另做全新SSH克隆严格核，通过后才发送交件消息。

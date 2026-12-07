@@ -16,8 +16,8 @@
   },
   {
     "path": "REPORT.md",
-    "size": 6867,
-    "sha256": "667cb5f02876cdf8c1bc510bda3041eb6b04d5000d272e6b37dff5ae3576ac07"
+    "size": 7311,
+    "sha256": "60fc6fac48bdbbf9a1beeff2c645d83be6a8f3a9de3430433d66d1837dd815fb"
   },
   {
     "path": "REPRO-MUTANTS.py",
@@ -28,6 +28,11 @@
     "path": "VERIFY.py",
     "size": 3077,
     "sha256": "86524c75eb5568919259cd138a86e8c26c14b26e356b5024714c8fc998aa0a1f"
+  },
+  {
+    "path": "evidence/FRESH-FIRST.json",
+    "size": 184,
+    "sha256": "7585d7959d83727ef8e3db89e9493cd9279425277456eb5f6acbb463593c65e0"
   },
   {
     "path": "evidence/INITIAL-HARNESS-DIAGNOSTIC.txt",
@@ -171,6 +176,35 @@
     "size": 1404,
     "sha256": "8aa829a155cd7e7a67cf833953538ad559ce2aa4d15e749c739fb6418b0cb93d",
     "original_sha256": "caf6cfb95f7fbec4d17d4f12796b8fd7bc9b4c9051d422fb0fba8230e5b22eb6"
+  },
+  {
+    "path": "evidence/first-clone.log.gz",
+    "size": 129,
+    "sha256": "8b7e24db8426702a3aaef2aa6678755505f7c5cde1636c2102cfcc08822f8b97",
+    "original_sha256": "02d0cb963fdf2cf217871c37b6ae8c7a8d0df5632917bf49053479dd49707970"
+  },
+  {
+    "path": "evidence/first-ls-remote.txt",
+    "size": 92,
+    "sha256": "717b518fd938a62aa3b7e2f93d1276e5506dcfd2e2bc843e9cf14e24d331e704"
+  },
+  {
+    "path": "evidence/first-push.log.gz",
+    "size": 202,
+    "sha256": "bcde6c491970bbdbf9b9472d62d23e5221e34668476c9b500cafa299b04015b3",
+    "original_sha256": "b1f0758ab90d5f6e18bdf854b4fc9a01d16a27644c72b149de563d51fd533f19"
+  },
+  {
+    "path": "evidence/first-sha.log.gz",
+    "size": 1420,
+    "sha256": "869237f6ddfa3cd60dcba330d82c56dba103cbd35c7b6cbe8e534d2b5380cef1",
+    "original_sha256": "5bed56effedd4906175a2d64d3b1ececd46033be57f84262686ec2b9dee78f0f"
+  },
+  {
+    "path": "evidence/first-verify.log.gz",
+    "size": 133,
+    "sha256": "aa675e16cdf154b4a4e34ae06e20eb062cf068411ace43d10b92317adc9e691f",
+    "original_sha256": "fdf41cb46be78d3d044f73de1f79e530fde22d1ff8317a5a3107203cdf0b8a8f"
   },
   {
     "path": "evidence/independent-probes-nopyc-source-df.txt",
