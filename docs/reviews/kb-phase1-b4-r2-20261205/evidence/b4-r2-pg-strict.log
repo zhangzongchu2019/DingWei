@@ -1,0 +1,5 @@
+ok  	github.com/zhangzongchu2019/dingwei/internal/kbpoc	44.847s
+ok  	github.com/zhangzongchu2019/dingwei/internal/datad	14.480s
+ok  	github.com/zhangzongchu2019/dingwei/internal/kbwire	8.180s
+ok  	github.com/zhangzongchu2019/dingwei/internal/m8	1311.804s
+ok  	github.com/zhangzongchu2019/dingwei/cmd/workpulse	1293.405s

@@ -203,3 +203,42 @@ Console MUST 提供一个复用 R5 授权、只读渲染与错误映射的检索
 
 - **WHEN** 未显式配置白名单
 - **THEN** 受信根为 /tmp，行为与既有默认一致
+
+### Requirement: KB-011 Hub→datad 受权主体传递与最小权限服务凭据
+
+Console MUST NOT 装配受权 Provider 或直接读镜像/索引目录，MUST 只经 loopback 调 datad 受权读者面。datad MUST 只在调用方持有效 Hub 专用服务凭据（角色 hub-kb-reader，MUST NOT 复用 coordinator）时才接受主体断言；无凭据/非 Hub 凭据自带主体、ServiceAccount 主体 MUST 拒；任何解析失败 MUST fail-closed 统一 NOT_FOUND_OR_HIDDEN。主体断言 MUST 只作「查谁」输入；datad 每请求 MUST 经 NPPrincipalSource 现解析授权（KB-004），MUST NOT 采信断言角色/权限。datad KB 面 MUST 只听 127.0.0.1；凭据 MUST NOT 进日志/页面/SW。KB 开关 MUST 用独立 DW_KB_* 命名空间（默认关），MUST NOT 与 DW_OPENSPEC_* 混用；KB-scoped 下非 KB 面 MUST NOT 暴露。
+
+#### Scenario: 无凭据带主体被拒
+
+- **WHEN** 请求不带有效 Hub 服务凭据却携带主体断言
+- **THEN** 拒绝，不进入检索，统一 NOT_FOUND_OR_HIDDEN／401，不泄露存在性
+
+#### Scenario: 非 Hub 凭据带主体被拒
+
+- **WHEN** 持 coordinator 或 member 等非 hub-kb-reader 凭据的调用方携带主体断言；Hub 专用凭据为 `DATAD_TOKENS_FILE` 内独立条目（角色 `hub-kb-reader`，最小权限只读 KB 面，不复用 coordinator token）
+- **THEN** 拒绝（403），不进入检索；只有该独立 Hub 凭据可传递主体
+
+#### Scenario: ServiceAccount 主体被拒
+
+- **WHEN** 主体断言标记 ServiceAccount
+- **THEN** 拒绝，统一 NOT_FOUND_OR_HIDDEN，服务账号不得代用户
+
+#### Scenario: 断言携带角色不被采信
+
+- **WHEN** 主体断言携带角色或授权字段，而该主体在可信 owner 映射中零授权
+- **THEN** 有效授权仍取自逐次现读的可信 owner 映射，断言角色/授权不被采信，该主体仍统一拒绝
+
+#### Scenario: 只听 loopback 与非 KB 面不暴露
+
+- **WHEN** KB-scoped 模式启动（开关命名空间 `DW_KB_READ_ENABLED`／`DW_KB_MIRROR_ROOT`／`DW_KB_OWNER_GRANTS_FILE`／`DW_KB_ENTERPRISE`，默认关，不与 `DW_OPENSPEC_*` 混用）
+- **THEN** 只监听 127.0.0.1，非 KB 面（assignment/dispatch/config/skill 等）不注册不暴露
+
+#### Scenario: 凭据不进日志页面 SW
+
+- **WHEN** 处理 KB 读请求或渲染 Console 页
+- **THEN** 服务凭据不出现在日志、页面正文或 SW/CacheStorage；API/详情/个人结果 no-store
+
+#### Scenario: 默认关零 Console KB 路由
+
+- **WHEN** `DW_KB_READ_ENABLED` 非 1（默认关）或 KB 读 client 装配未成功
+- **THEN** Console MUST NOT 注册任何 KB 路由（`/console/kb`、`/api/console/kb-read`、`/api/console/kb-fetch`），请求走既有 404 兜底而非 503；开启且装配成功时三条路由 MUST 全部注册且全部挂认人中间件（RequireConsolePrincipal）

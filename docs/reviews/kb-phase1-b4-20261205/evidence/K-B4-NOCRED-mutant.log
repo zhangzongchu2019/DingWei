@@ -1,0 +1,5 @@
+--- FAIL: TestKBReadNonHubCredentialRejected (0.00s)
+    kb_read_test.go:107: tok-coord 非 hub-kb-reader 凭据 want 403 got 200: {"hits":[{"reference":"opaque-1","snippet":"授权命中 派工归口"}]}
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/datad	0.011s
+FAIL

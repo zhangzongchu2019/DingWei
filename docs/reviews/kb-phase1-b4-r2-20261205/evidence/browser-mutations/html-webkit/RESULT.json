@@ -1,0 +1,49 @@
+{
+  "engine": "webkit",
+  "browserVersion": "26.6",
+  "pass": 7,
+  "fail": 2,
+  "skip": 0,
+  "checks": [
+    {
+      "name": "KB_NO_STORE",
+      "pass": true
+    },
+    {
+      "name": "KB_READONLY_METHOD",
+      "pass": true
+    },
+    {
+      "name": "KB_COORDINATES",
+      "pass": true
+    },
+    {
+      "name": "KB_READONLY_DOM",
+      "pass": true
+    },
+    {
+      "name": "KB_XSS_ESCAPE",
+      "pass": false,
+      "error": "literal XSS fixture visible as text"
+    },
+    {
+      "name": "KB_ANCHORS_TEXT",
+      "pass": false,
+      "error": "locator.innerText: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('#detail .anchors')\n"
+    },
+    {
+      "name": "KB_UNIFIED_DENY",
+      "pass": true
+    },
+    {
+      "name": "KB_CACHE_EMPTY",
+      "pass": true
+    },
+    {
+      "name": "KB_NO_REMOTE",
+      "pass": true
+    }
+  ],
+  "mutation": "html",
+  "serverExited": true
+}

@@ -1,0 +1,5 @@
+--- FAIL: TestKBReadMethodGuard (0.00s)
+    console_kb_read_test.go:181: POST want 405 got 200
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.029s
+FAIL

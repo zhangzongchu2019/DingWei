@@ -51,6 +51,12 @@ func registerConsoleRoutes(mux httpapi.Mux, prefixHub *m8.Hub, newplat bool) {
 	mux.HandleFunc("GET /api/console/change-evidence", prefixHub.RequireConsolePrincipal(prefixHub.HandleChangeEvidence))
 	mux.HandleFunc("POST /api/console/change-evidence", prefixHub.RequireConsolePrincipal(prefixHub.HandleChangeEvidence))
 	mux.HandleFunc("GET /console/openspec", prefixHub.RequireConsolePrincipal(prefixHub.HandleOpenSpecReadPage))
+	// F-KB-B4-01：默认关（或装配未成功）⇒ 零 KB 路由，请求走既有 404 兜底；开启才注册且全部认人。
+	if prefixHub.KBReadConfigured() {
+		mux.HandleFunc("GET /console/kb", prefixHub.RequireConsolePrincipal(prefixHub.HandleKBReadPage))
+		mux.HandleFunc("GET /api/console/kb-read", prefixHub.RequireConsolePrincipal(prefixHub.HandleKBRead))
+		mux.HandleFunc("GET /api/console/kb-fetch", prefixHub.RequireConsolePrincipal(prefixHub.HandleKBFetch))
+	}
 	mux.HandleFunc("GET /console/openspec-bindings", prefixHub.RequireConsolePrincipal(prefixHub.RequireConsolePlatformAdmin(prefixHub.HandleOpenSpecBindingPage)))
 	mux.HandleFunc("GET /api/console/openspec-read", prefixHub.RequireConsolePrincipal(prefixHub.HandleOpenSpecRead))
 	mux.HandleFunc("GET /api/console/openspec-bindings", prefixHub.RequireConsolePrincipal(prefixHub.RequireConsolePlatformAdmin(prefixHub.HandleOpenSpecBinding)))
