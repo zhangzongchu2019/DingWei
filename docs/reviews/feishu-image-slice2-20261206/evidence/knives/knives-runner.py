@@ -91,6 +91,15 @@ KNIVES = [
   "./internal/store/migrate", "TestFeishuPost0127OldRowDefaults", "OLD_ROW_DEFAULT_NOT_IMAGE", True),
  ("k26", IMG, 'return fmt.Sprintf("[飞书图片1，%s，%d×%d，随本条输入提供]", label, cur.Width, cur.Height)', 'return fmt.Sprintf("[飞书图片1， %s，%d×%d，随本条输入提供]", label, cur.Width, cur.Height)',
   "./internal/m8", "TestSlice1SingleImageBytesUnchanged", "SINGLE_IMAGE_BYTES_CHANGED", True),
+ ("k27", HUB, '\t\tlog.Printf("session route decision=%s key_id=%s session=%s client_present=%t conn_seq=%d delivery_id=%s source_message_id=%s message_type=%s",\n\t\t\tdecision, keyID, sessionName, c != nil, connSeq, deliveryID, env.ID, feishuJournalMessageType(ctx))',
+  '\t\tlog.Printf("session route decision=%s key_id=%s session=%s client_present=%t conn_seq=%d delivery_id=%s source_message_id=%s",\n\t\t\tdecision, keyID, sessionName, c != nil, connSeq, deliveryID, env.ID)',
+  "./internal/m8", "TestFeishuJournalRouteDecisionRecordsMessageType", "JOURNAL_MESSAGE_TYPE_MISSING", False),
+ ("k28", HUB, '\tif msg.FeishuReply != nil {\n\t\tctx = withFeishuJournalMessageType(ctx, msg.FeishuReply.MessageType)\n\t}\n', "",
+  "./internal/m8", "TestFeishuJournalRouteDecisionRecordsMessageType", "JOURNAL_MESSAGE_TYPE_MISSING", False),
+ ("k29", POST, '\tctx = withFeishuJournalMessageType(ctx, firstNonEmpty(cur.Kind, "post"))\n', "",
+  "./internal/m8", "TestFeishuJournalMediaDispatchRecordsKind", "JOURNAL_POST_MESSAGE_TYPE_MISSING", True),
+ ("k30", IMG, '\tctx = withFeishuJournalMessageType(ctx, firstNonEmpty(cur.Kind, "image"))\n', "",
+  "./internal/m8", "TestFeishuJournalMediaDispatchRecordsKind", "JOURNAL_IMAGE_MESSAGE_TYPE_MISSING", True),
 ]
 
 def run_test(pkg, pattern, pg, logfile):
