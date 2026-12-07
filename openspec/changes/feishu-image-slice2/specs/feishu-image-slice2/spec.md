@@ -32,6 +32,7 @@ parseSelector MUST 在入口把首个非空白字符的全角井号归一为半�
 绑定表 SHALL 加性扩展 kind/text_content/parts_json（PG 0127）；单图行字节语义不变。manifest v2 canonical 绑定原身份与有序 parts；parts_json 受理骨架→Complete 一次不可变终态。重放 first-wins：同 message_id 换内容被忽略，不产生第二份清单或派发。
 
 R2（F-FIS2-01）：每消息一行 SHALL 由统一 (bot_channel_id,message_id) 原子首见仲裁保证，覆盖单图、含图 post、零图 post 三形状，先于任何下载、绑定发布与文字派发；仲裁在绑定受理事务内原子完成，失败 fail-closed。零图 post SHALL 建终态仲裁行（parts=[]，同步 Complete 后收口派发，不挂 descriptor），不得绕过仲裁直接派发。重放查找 SHALL 按 (bot_channel_id,message_id)（不限 image_key）；单图正常路径字节不变。
+R3：跨 text/post 首见由 L1/L2 门保证（S019）。
 
 #### Scenario: FIS2-S005 换内容重放
 - WHEN 同 message_id 以不同 content 重放
@@ -48,6 +49,10 @@ R2（F-FIS2-01）：每消息一行 SHALL 由统一 (bot_channel_id,message_id) 
 #### Scenario: FIS2-S016 含图 pending 时纯文字重放不得先派发
 - WHEN 含图 post 已受理仍在下载（pending），同 message_id 以零图 post 重放
 - THEN 重放命中仲裁按既有行矩阵处理，重放文字零派发、零下载（TEXT_POST_REPLAY_REDISPATCH 负测）
+
+#### Scenario: FIS2-S019 跨 text/post 形状首见
+- WHEN 同 message_id 纯文字与 post（含图或零图）以任意先后顺序、并发或串行到达，或租约到期重取／变文／选择器形重投（冻结设计 f36ccd2b §19）
+- THEN 由既有入站首见门（message 主键 INSERT OR IGNORE，L1）与派发门（control_task 主键 INSERT OR IGNORE＋RowsAffected，L2）保证：入站恰一行一认领、首形状内容胜出，业务派发恰一次（WS 前缀 forward 恒 1）；post 钩子位于入站门之下，text-first 时 post 零受理、零下载、零绑定、零 session_delivery；恢复环只触 pending/stored 媒体绑定行，不派发 text 形状/无绑定行。此保证与飞书事件契约无关（契约幂等仅为第二层佐证）。（CROSS_SHAPE_INGRESS_ONESHOT／WS_FORWARD_ONESHOT／TEXT_FIRST_POST_SECOND_NO_ACCEPT／RECLAIM_CONTROL_GATE_ONESHOT）
 
 ### Requirement: FIS2-004 多图取图与部分失败
 每条 post MUST 位置≤4、累计≤10MiB；同 image_key 共用一次下载但位置与字节计数不去重。逐 part 有界取图（3 次/30s，整条硬顶 120s），超限/失败位置记闭集 reason。全部 part 定终态后一次不可变发布、一次派发；有文字即派发（文字＋成功图＋失败占位），纯图全失败 terminal failed＋合并通知。不自动补图。

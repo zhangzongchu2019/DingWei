@@ -93,14 +93,21 @@ func r2ShapeBinding(r *imgRig, messageID, shape string) identity.MediaBinding {
 	return b
 }
 
-// ONE_MESSAGE_ONE_FIRST_WIN (R2 F-FIS2-01): concurrent cross-shape acceptance of
-// the same (bot,message) yields exactly one binding, one immutable manifest and
-// one business delivery; the loser replays through the matrix on the winner row.
+// ONE_MESSAGE_ONE_FIRST_WIN (R2 F-FIS2-01; R4 full pair set, frozen design
+// f36ccd2b §18.1/§18.4): concurrent cross-shape acceptance of the same
+// (bot,message) yields exactly one binding, one immutable manifest and one
+// business delivery; the loser replays through the matrix on the winner row.
+// R4 adds the single-image x zero-image-post pair (CROSS_SHAPE_SINGLE_X_ZEROIMG_POST,
+// k31 ee2873a1 item 1) in both first-arrival orders; "text" shape is the
+// zero-image post (kind=post, parts=[]).
 func TestFeishuPostCrossShapeFirstWins(t *testing.T) {
 	pairs := []struct{ name, winner, loser string }{
 		{"image_x_post", "image", "post"},
+		{"post_x_image", "post", "image"},
 		{"post_x_text", "post", "text"},
 		{"text_x_post", "text", "post"},
+		{"image_x_text", "image", "text"},
+		{"text_x_image", "text", "image"},
 	}
 	for _, pair := range pairs {
 		t.Run(pair.name, func(t *testing.T) {
