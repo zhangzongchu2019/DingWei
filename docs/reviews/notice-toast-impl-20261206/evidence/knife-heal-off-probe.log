@@ -1,0 +1,14 @@
+  PASS WAITING_ENTRY_STUCK_BEFORE_HEAL
+  PASS HEALING_DATA_AVAILABLE
+  FAIL NOTICE_TOAST_HEALING_GAP: Expected values to be strictly equal:
+
+1 !== 0
+
+  PASS NO_PAGE_ERRORS
+Error: 1 regression check(s) failed
+NOTICE_TOAST_HEALING_GAP: Expected values to be strictly equal:
+
+1 !== 0
+
+    at Object.finish (/home/is3/dw-notice-toast-impl/view-service/renderer-regression-selfhost.js:23:34)
+    at /home/is3/dw-notice-toast-impl/view-service/notice-toast-healing-gap-probe.js:67:12

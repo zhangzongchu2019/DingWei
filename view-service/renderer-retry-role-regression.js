@@ -141,6 +141,9 @@ async function rowState(page, id) {
 
     // new Hub + new renderer: copy and wrong IDs do nothing; exact primary works.
     const newNew = await openScenario(browser, NEW_RENDERER, 'new-hub-new-renderer'); scenarios.push(newNew);
+    // S-NOTICE-TOAST 项4：unconfirmed_retryable 条目移渲右侧边栏（裁定⑥），
+    // 点击前展开看板；重试传输契约与断言不变。
+    await newNew.page.evaluate(() => setDockExpanded(true));
     await emit(newNew.page, primaryInput('nn'));
     await emit(newNew.page, lifecycle('nn', 'copy'));
     await emit(newNew.page, lifecycle('nn', 'primary', 'other-delivery'));
@@ -162,6 +165,7 @@ async function rowState(page, id) {
       reason: 'unconfirmed_retryable' });
     await checks.check('PRIMARY_EXACT_ID_ENABLES_RETRY', async () => {
       assert.strictEqual((await rowState(newNew.page, 'nn')).buttons, 1);
+      assert.ok(await newNew.page.locator('.waiting-item[data-delivery-id="nn"]').evaluate(node => !!node.closest('[data-dock-section="unconfirmed"]')), 'BUSINESS_ASSERTION_RETRYABLE_UNKNOWN_IN_SIDEBAR');
     });
     await newNew.page.evaluate(() => {
       stats.authMode = 'view_page_v2'; stats.readonly = false;

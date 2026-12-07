@@ -1,0 +1,72 @@
+package m8
+
+import (
+	"context"
+	"errors"
+	"sync/atomic"
+	"testing"
+	"time"
+
+	"github.com/zhangzongchu2019/dingwei/internal/store"
+	"github.com/zhangzongchu2019/dingwei/internal/subagent"
+)
+
+// S-NOTICE-TOAST item5 B1 repro knife.
+//
+// Mechanism pinned: handleSessionDeliveryAck resolves the sub-route once at the
+// ACK gate (subAgentACKAllowed) and publishDeliveryUpdateForDelivery resolves it
+// again per projection target (subViewObservation). If the publish-time
+// resolution transiently fails AFTER the gate succeeded, the durable ACK is
+// applied and confirmed, but publishDeliveryUpdateWithMetadata silently returns
+// on the empty key/session pair: the View never receives turn_processed and the
+// waiting entry can never finalize.
+//
+// The wrapper models that transient failure deterministically: within each ACK
+// handling cycle the 1st resolution (gate) succeeds and the 2nd/3rd (primary +
+// source-copy projection) fail. Pre-fix this test MUST fail on
+// NOTICE_TOAST_B1_PROJECTION_LOST. Direction 甲 (lead-approved) compensates on
+// the View side; this Hub-side gap stays red by design until follow-up
+// S-HUB-TERMINAL-EVENT-DURABILITY.
+type noticeToastB1Repo struct {
+	*store.SQLite
+	armed atomic.Bool
+	calls atomic.Int64
+}
+
+func (r *noticeToastB1Repo) SessionDeliverySubRoute(ctx context.Context, id string) (*subagent.DeliveryRoute, error) {
+	if r.armed.Load() {
+		n := r.calls.Add(1)
+		if (n-1)%3 != 0 {
+			return nil, errors.New("notice-toast B1 fixture: transient sub-route resolution failure at publish time")
+		}
+	}
+	return r.SQLite.SessionDeliverySubRoute(ctx, id)
+}
+
+func TestNoticeToastB1ConfirmedProcessedWithoutProjection(t *testing.T) {
+	var wrapper *noticeToastB1Repo
+	f := newACKV2FixtureWithKindHook(t, true, "", false, func(e *agentEnv) {
+		wrapper = &noticeToastB1Repo{SQLite: e.hub.Repo.(*store.SQLite)}
+		e.hub.Repo = wrapper
+	})
+	// Arm the transient publish-time resolution failure. The ACK gate still
+	// resolves (1st call per cycle), so every phase is durably applied and
+	// confirmed; only the projection resolutions (2nd/3rd calls) fail.
+	wrapper.armed.Store(true)
+	f.sendAndConfirm("queued", "", "", f.stamp)
+	f.sendAndConfirm("injected", "b1-turn", "", f.stamp.Add(time.Second))
+	f.sendAndConfirm("processed", "b1-turn", "completed", f.stamp.Add(2*time.Second))
+	d := f.record()
+	if d.State != "processed" || d.TurnOutcome != "completed" || d.ProcessedAt == nil {
+		t.Fatalf("B1 setup: durable terminal not reached: %+v", d)
+	}
+	// The confirm is written before the (dropped) publish in the same handler;
+	// settle so the handler has certainly passed publish before asserting absence.
+	time.Sleep(250 * time.Millisecond)
+	for _, ev := range f.updates() {
+		if ev["delivery_stage"] == "turn_processed" {
+			return
+		}
+	}
+	t.Fatal("NOTICE_TOAST_B1_PROJECTION_LOST: processed ACK confirmed and durable state=processed, but turn_processed never reached the terminal ring; the View waiting entry can never finalize")
+}

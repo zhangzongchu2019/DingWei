@@ -609,6 +609,8 @@
       transform: translateX(-50%);
       width: min(560px, calc(100vw - 24px));
       pointer-events: none;
+      display: grid;
+      gap: 8px;
     }
     .n6-failure-notice {
       pointer-events: auto;
@@ -627,6 +629,13 @@
     .n6-failure-notice p { grid-column: 1 / -1; margin: 0; }
     .n6-failure-notice code { grid-column: 1 / -1; color: var(--muted); }
     .n6-failure-notice button { min-width: 44px; min-height: 44px; }
+    .n6-failure-notice-lines { grid-column: 1 / -1; display: grid; gap: 4px; }
+    .n6-failure-notice-lines p { margin: 0; }
+    .dock-section-note { margin: 4px 0 8px; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+    .unknown-side-meta { margin-top: 4px; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+    [data-dock-section="unconfirmed"] .waiting-item { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; white-space: normal; overflow: visible; text-overflow: clip; }
+    [data-dock-section="unconfirmed"] .waiting-item .waiting-text { flex: 1 1 100%; min-width: 0; overflow-wrap: anywhere; }
+    [data-dock-section="unconfirmed"] .unknown-side-meta { flex-basis: 100%; margin-top: 0; }
     .integrity-notice-region { top: auto; bottom: 14px; }
     .integrity-notice {
       padding: 10px 12px;
@@ -1332,10 +1341,15 @@
           <div class="dock-section-title" id="activitySectionTitle"><span>错误</span></div>
           <div class="dock-section-list" id="activityList" role="log" aria-live="polite"></div>
         </section>
+        <section class="dock-section" data-dock-section="unconfirmed" aria-labelledby="unconfirmedSectionTitle">
+          <div class="dock-section-title" id="unconfirmedSectionTitle"><span>未确认投递</span></div>
+          <p class="dock-section-note" id="unconfirmedSectionNote">未知/未确认条目已从消息流移入本栏，保留至您标记已阅或收到终态更新；超过 24 小时标注「已超 24 小时」但不自动删除。「标记已阅」立即隐藏（本浏览器保存 30 天、上限 500 条）。此类条目不自动重发；如需重发请发送方重发。</p>
+          <div class="dock-section-list" id="unconfirmedList" role="log" aria-live="polite"></div>
+        </section>
       </div>
     </section>
     <div class="toast-region" id="toastRegion" aria-live="assertive" aria-atomic="true"></div>
-    <div class="n6-failure-notice-region" id="n6FailureNoticeRegion" aria-live="assertive"></div>
+    <div class="n6-failure-notice-region" id="n6FailureNoticeRegion" aria-live="polite"></div>
     <div class="toast-region integrity-notice-region" id="integrityNoticeRegion" aria-live="polite"></div>
 
     <footer class="composer">
@@ -2135,6 +2149,7 @@
         const response=await fetch('/api/console/agents/'+encodeURIComponent(name)+'/admitted-reconciliation',{method:'GET',credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});
         if(!response.ok)throw new Error('读取未获授权或服务暂不可用（HTTP '+response.status+'）');
         const payload=await response.json(),current=payload.current_runtime?.unresolved_admitted||[],history=payload.history||[];
+        healWaitingDeliveriesFromReconciliation(payload);
         renderAdmissionRows(document.getElementById('inboxAdmittedReconciliationCurrent'),current);
         renderAdmissionRows(document.getElementById('inboxAdmittedReconciliationHistory'),history);
         const longTail=current.filter(item=>Number(item.admitted_age_seconds)>=ADMITTED_LONG_TAIL_WARNING_SECONDS);
@@ -2203,10 +2218,107 @@
     }
     document.getElementById('inboxUnknownArchiveSelected')?.addEventListener('click',()=>{void executeUnknownDeliveryOperation('archive');});
     document.getElementById('inboxUnknownRetrySelected')?.addEventListener('click',()=>{void executeUnknownDeliveryOperation('retry');});
+    // S-NOTICE-TOAST 项4（补261）：未知/未确认条目移渲右侧边栏「未确认投递」分节；
+    // 正常在途条留消息流（裁定⑥）；标记已阅复用既有 untrack 持久化 30 天/500（裁定⑧）。
+    // 终态摘除仍走既有 node.remove()+waitingDeliveries.delete 路径，对两个容器同样生效。
+    function refreshWaitingAreaVisibility(){
+      waitingArea.hidden = ![...waitingDeliveries.values()].some(x => x.node.parentNode === waitingList && !x.node.hidden);
+    }
+    function decorateUnconfirmedEntry(entry, inSidebar){
+      const btn = entry.node.querySelector('.unknown-untrack-btn');
+      if (btn) btn.textContent = inSidebar ? '标记已阅' : '不再跟踪';
+      let meta = entry.node.querySelector('.unknown-side-meta');
+      if (!inSidebar) { if (meta) meta.remove(); return; }
+      if (!meta) { meta = document.createElement('div'); meta.className = 'unknown-side-meta'; entry.node.appendChild(meta); }
+      const norm = entry.event?._norm || {};
+      const id = String(entry.node.dataset.deliveryId || '');
+      const ageSeconds = Math.max(0, Math.floor((viewNowMs() - unknownSinceMs(entry.event, entry)) / 1000));
+      const text = `${unknownEvidenceCopy(norm)}；可能未被处理，需要时请发送方重发。投递号 ${id}；已等待 ${formatAdmissionAge(ageSeconds)}${isUnknownDeliveryExpired(entry) ? '；已超 24 小时' : ''}`;
+      if (meta.textContent !== text) meta.textContent = text;
+    }
+    function placeWaitingEntryNode(entry){
+      const id = String(entry.node.dataset.deliveryId || '');
+      const toSidebar = isUnknownDelivery(entry) && !locallyUntrackedDeliveries.has(id);
+      const target = toSidebar ? dockSections.get('unconfirmed').list : waitingList;
+      if (entry.node.parentNode !== target) {
+        target.appendChild(entry.node);
+        if (toSidebar) {
+          workspaceDock.hidden = false;
+          if (workspaceDockBody.hidden && !replayInProgress) { dockUnreadCount++; updateDockUnread(); }
+        }
+      }
+      decorateUnconfirmedEntry(entry, toSidebar);
+    }
     function refreshUnknownDeliveryViews(){
-      for(const [id,entry] of waitingDeliveries){entry.node.hidden=locallyUntrackedDeliveries.has(String(id))||isUnknownDeliveryExpired(entry);}
-      waitingArea.hidden=waitingDeliveries.size===0||[...waitingDeliveries.entries()].every(([id,x])=>x.node.hidden||locallyUntrackedDeliveries.has(String(id)));
+      for(const [id,entry] of waitingDeliveries){
+        entry.node.hidden=locallyUntrackedDeliveries.has(String(id));
+        placeWaitingEntryNode(entry);
+      }
+      refreshWaitingAreaVisibility();
+      const unconfirmedSection = dockSections.get('unconfirmed');
+      const activitySection = dockSections.get('activity');
+      const hasUnconfirmed = unconfirmedSection && [...unconfirmedSection.list.children].some(node => !node.hidden);
+      if (!workspaceDock.hidden && !hasUnconfirmed && activitySection && activitySection.list.children.length === 0) workspaceDock.hidden = true;
       refreshInboxLagLabel();
+    }
+    // S-NOTICE-TOAST 项5 甲：delivery_update 终态只走 ring（不入 SessionHistory），
+    // 错过即永久转圈。这里用既有受权只读 admitted-reconciliation 的持久终态愈合等待条：
+    // SSE 重连、replay_gap、以及有等待条时的低频周期（不快于 60 秒一次）触发；
+    // 单次只取等待条涉及的 ID（上限 100，轮转分页防饿死）。终态走既有摘除/建卡路径，
+    // 字段原样透传（ack_protocol/processing_mode 缺失时仍由既有降级门判 legacy unknown）。
+    const NOTICE_RECONCILE_MIN_INTERVAL_MS = 60000;
+    const NOTICE_RECONCILE_MAX_IDS = 100;
+    let noticeReconcileLastFetchAt = 0, noticeReconcileInFlight = false, noticeReconcileIdsOffset = 0;
+    function terminalStageForHubState(state){
+      const value=String(state||'');
+      if(value==='processed')return 'turn_processed';
+      if(['dead','cancelled','failed','dropped','expired','archived'].includes(value))return value;
+      return null;
+    }
+    function healWaitingDeliveriesFromReconciliation(payload){
+      if(!payload||typeof payload!=='object')return 0;
+      const rows=[...(Array.isArray(payload.history)?payload.history:[]),
+        ...(Array.isArray(payload.current_runtime?.unresolved_admitted)?payload.current_runtime.unresolved_admitted:[])];
+      let healed=0;
+      for(const row of rows){
+        const id=String(row?.delivery_id||'');
+        const entry=id?waitingDeliveries.get(id):null;
+        if(!entry)continue;
+        const stage=terminalStageForHubState(row.state);
+        if(!stage)continue;
+        handleIncomingEvent({schema_version:'delivery.v2',kind:'delivery_update',
+          message_id:entry.event?.message_id||row.source_message_id||('msg-'+id),
+          observed_delivery_id:id,delivery_stage:stage,delivery_status:String(row.state),
+          cancellable:false,ack_protocol:Number(row.ack_protocol)||0,
+          processing_mode:String(row.processing_mode||''),turn_id:String(row.turn_id||''),
+          turn_outcome:String(row.turn_outcome||''),occurred_at:row.last_progress_at||'',
+          delivery:{role:'primary'},_reconciled:true});
+        healed+=1;
+      }
+      return healed;
+    }
+    async function maybeReconcileWaitingDeliveries(){
+      if(noticeReconcileInFlight||waitingDeliveries.size===0)return;
+      const name=String(stats.sessionName||'');
+      if(!name)return;
+      const now=Date.now();
+      if(now-noticeReconcileLastFetchAt<NOTICE_RECONCILE_MIN_INTERVAL_MS)return;
+      noticeReconcileLastFetchAt=now;noticeReconcileInFlight=true;
+      try{
+        const allIds=[...waitingDeliveries.keys()].map(String);
+        let ids;
+        if(allIds.length<=NOTICE_RECONCILE_MAX_IDS){ids=allIds;noticeReconcileIdsOffset=0;}
+        else{
+          const start=noticeReconcileIdsOffset%allIds.length;
+          ids=allIds.slice(start,start+NOTICE_RECONCILE_MAX_IDS);
+          if(ids.length<NOTICE_RECONCILE_MAX_IDS)ids.push(...allIds.slice(0,NOTICE_RECONCILE_MAX_IDS-ids.length));
+          noticeReconcileIdsOffset=(start+ids.length)%allIds.length;
+        }
+        const query=new URLSearchParams();query.set('ids',ids.join(','));
+        const response=await fetch('/api/console/agents/'+encodeURIComponent(name)+'/admitted-reconciliation?'+query.toString(),{method:'GET',credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});
+        if(!response.ok)return;
+        healWaitingDeliveriesFromReconciliation(await response.json());
+      }catch(_){}finally{noticeReconcileInFlight=false;}
     }
     function refreshInboxLagLabel(){
       const el=document.getElementById('inboxLagStat');
@@ -3408,7 +3520,7 @@
       // 忙心跳只更新等待提示，保留canonical原输入、权限和后续入场关联。
       const norm = (busyWait ? entry.event._norm : ev._norm) || {};
       if (norm.reason==='model_admission_unknown' || ['unconfirmed_retryable','retried'].includes(norm.status)) unknownSinceMs(ev,entry);
-      entry.node.hidden=locallyUntrackedDeliveries.has(String(waitKey)) || isUnknownDeliveryExpired(entry);
+      entry.node.hidden=locallyUntrackedDeliveries.has(String(waitKey));
       // 寻址保真 tripwire(dev56 取证:hub 必发 message_id,缺=renderer 管道丢)——可取消条目缺 message_id 必须可观测
       if (norm.cancellable && !norm.messageId) console.warn('[c2] 可取消条目缺 message_id(寻址保真破):', { deliveryId: waitKey, kind: ev.kind, stage: norm.stage, hasMsgId: 'message_id' in ev });
       const provIc = provenanceIconHtml(norm);  // display v1:provenance 图标在场时压 legacy 文字徽标(不双标)
@@ -3462,7 +3574,8 @@
       if(deliveryAlreadyProcessed(waitKey)){entry.node.querySelector('.waiting-retry-btn')?.remove();}
       r40PaintQueuedWait(entry);
       refreshInboxLagLabel();
-      waitingArea.hidden = waitingDeliveries.size === 0 || [...waitingDeliveries.entries()].every(([id,x])=>x.node.hidden||locallyUntrackedDeliveries.has(String(id)));
+      placeWaitingEntryNode(entry);
+      refreshWaitingAreaVisibility();
       requestAnimationFrame(() => {
         waitingArea.scrollTop = waitingArea.scrollHeight;
       });
@@ -3486,7 +3599,7 @@
       }
       note.textContent = `已排队 ${seconds} 秒，尚未注入会话；不要按已执行处理，可联系目标会话或等待状态更新。`;
     }
-    setInterval(() => { for (const entry of waitingDeliveries.values()) r40PaintQueuedWait(entry); refreshUnknownDeliveryViews(); }, 1000);
+    setInterval(() => { for (const entry of waitingDeliveries.values()) r40PaintQueuedWait(entry); refreshUnknownDeliveryViews(); void maybeReconcileWaitingDeliveries(); }, 1000);
 
     function admitWaitingDelivery(ev) {
       const waitKey = ev._norm?.deliveryId || ev.delivery_id;
@@ -3612,10 +3725,16 @@
       setTimeout(() => toast.remove(), 6000);
     }
 
-    const n6FailureNoticeQueue = [];
-    const n6FailureNoticeQueued = new Set();
+    // S-NOTICE-TOAST 项1～3（业主 ㊿-补260）：N-6 横幅改非阻塞合并气泡。
+    // 轮次键＝既有 data.source_id（缺失时按 notice ID 自成一组）；从最后一条起 15 秒、
+    // 总上限 60 秒；并发 3 条、超出移除最旧；自动消失/被挤出/手动关闭同样按 notice ID
+    // 记「已展示」（与 dismiss 同键持久化），回放/刷新不重复弹。看板卡支不变（B 类留痕）。
+    const N6_TOAST_LINGER_MS = 15000;
+    const N6_TOAST_TOTAL_CAP_MS = 60000;
+    const N6_TOAST_MAX_BUBBLES = 3;
     const n6FailureNoticeDismissedMemory = new Set();
-    let n6FailureNoticeActive = null;
+    const n6FailureBubbles = new Map();
+    const n6FailureNoticeLiveIds = new Set();
     const N6_FAILURE_DISMISS_PREFIX = 'dw:n6-failure-dismissed:v1:';
     function n6FailureDismissKey(id) {
       const owner = String(stats.owner || 'owner-unresolved');
@@ -3625,72 +3744,95 @@
     function n6FailureNoticeDismissed(id) {
       const key = n6FailureDismissKey(id);
       if (n6FailureNoticeDismissedMemory.has(key)) return true;
-      try { return window.localStorage.getItem(n6FailureDismissKey(id)) === '1'; } catch (_) { return false; }
+      try { return window.localStorage.getItem(key) === '1'; } catch (_) { return false; }
     }
-    function dismissN6FailureNotice(id) {
-      if (!id) return;
+    function markN6NoticeShown(id) {
       const key = n6FailureDismissKey(id);
       n6FailureNoticeDismissedMemory.add(key);
       try { window.localStorage.setItem(key, '1'); } catch (_) {}
-      if (n6FailureNoticeActive?.id === id) {
-        n6FailureNoticeActive.node.remove();
-        n6FailureNoticeActive = null;
-      }
-      showNextN6FailureNotice();
     }
-    function showNextN6FailureNotice() {
-      if (n6FailureNoticeActive) return;
-      while (n6FailureNoticeQueue.length) {
-        const item = n6FailureNoticeQueue.shift();
-        n6FailureNoticeQueued.delete(item.key);
-        if (n6FailureNoticeDismissed(item.id)) continue;
+    function closeN6FailureBubble(groupKey) {
+      const bubble = n6FailureBubbles.get(groupKey);
+      if (!bubble) return;
+      clearTimeout(bubble.timer);
+      bubble.node.remove();
+      for (const noticeId of bubble.ids) { n6FailureNoticeLiveIds.delete(noticeId); markN6NoticeShown(noticeId); }
+      n6FailureBubbles.delete(groupKey);
+    }
+    function armN6FailureBubbleTimer(groupKey) {
+      const bubble = n6FailureBubbles.get(groupKey);
+      if (!bubble) return;
+      clearTimeout(bubble.timer);
+      const delay = Math.min(N6_TOAST_LINGER_MS, bubble.firstAt + N6_TOAST_TOTAL_CAP_MS - Date.now());
+      if (delay <= 0) { closeN6FailureBubble(groupKey); return; }
+      bubble.timer = setTimeout(() => closeN6FailureBubble(groupKey), delay);
+    }
+    function dismissN6FailureNotice(id) {
+      if (!id) return;
+      markN6NoticeShown(id);
+      for (const [groupKey, bubble] of n6FailureBubbles) {
+        if (bubble.ids.has(String(id))) { closeN6FailureBubble(groupKey); return; }
+      }
+    }
+    function showN6FailureNotice(ev) {
+      const id = String(ev?.message_id || '');
+      if (!id || ev?.data?.code !== 'hub_failure_notice' || n6FailureNoticeDismissed(id) || n6FailureNoticeLiveIds.has(id)) return;
+      const sourceId = String(ev?.data?.source_id || '');
+      const groupKey = sourceId || ('notice:' + id);
+      let bubble = n6FailureBubbles.get(groupKey);
+      if (!bubble) {
         const box = document.createElement('section');
         box.className = 'n6-failure-notice';
-        box.setAttribute('role', 'alertdialog');
-        box.setAttribute('aria-modal', 'false');
+        box.setAttribute('role', 'status');
+        box.dataset.sourceId = sourceId;
         const title = document.createElement('h2');
         title.textContent = '投递失败通知';
         const close = document.createElement('button');
         close.type = 'button';
         close.textContent = '关闭';
         close.setAttribute('aria-label', '关闭投递失败通知');
-        close.addEventListener('click', () => dismissN6FailureNotice(item.id));
-        const body = document.createElement('p');
-        body.textContent = String(item.event.text || '投递已作废。');
+        close.addEventListener('click', () => dismissN6FailureNotice(id));
+        const lines = document.createElement('div');
+        lines.className = 'n6-failure-notice-lines';
         const source = document.createElement('code');
-        source.textContent = '原投递 ID：' + String(item.event.data?.source_id || '');
-        box.append(title, close, body, source);
-        n6FailureNoticeRegion.replaceChildren(box);
-        n6FailureNoticeActive = { id: item.id, key: item.key, node: box };
-        close.focus({ preventScroll: true });
-        return;
+        source.textContent = '原投递 ID：' + sourceId;
+        box.append(title, close, lines, source);
+        bubble = { node: box, lines, ids: new Set(), firstAt: Date.now(), timer: 0 };
+        n6FailureBubbles.set(groupKey, bubble);
+        n6FailureNoticeRegion.appendChild(box);
+        while (n6FailureBubbles.size > N6_TOAST_MAX_BUBBLES) {
+          closeN6FailureBubble(n6FailureBubbles.keys().next().value);
+        }
       }
-      n6FailureNoticeRegion.replaceChildren();
-    }
-    function showN6FailureNotice(ev) {
-      const id = String(ev?.message_id || '');
-      const key = id ? n6FailureDismissKey(id) : '';
-      if (!id || ev?.data?.code !== 'hub_failure_notice' || n6FailureNoticeDismissed(id) || n6FailureNoticeQueued.has(key)) return;
-      n6FailureNoticeQueued.add(key);
-      n6FailureNoticeQueue.push({ id, key, event: ev });
-      showNextN6FailureNotice();
+      const line = document.createElement('p');
+      line.dataset.noticeId = id;
+      line.textContent = String(ev.text || '投递已作废。');
+      bubble.lines.appendChild(line);
+      bubble.ids.add(id);
+      n6FailureNoticeLiveIds.add(id);
+      armN6FailureBubbleTimer(groupKey);
     }
     window.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && n6FailureNoticeActive) {
+      if (event.key === 'Escape' && n6FailureBubbles.size) {
         event.preventDefault();
-        dismissN6FailureNotice(n6FailureNoticeActive.id);
+        closeN6FailureBubble([...n6FailureBubbles.keys()].pop());
       }
     });
     window.addEventListener('storage', event => {
-      if (n6FailureNoticeActive && event.key === n6FailureNoticeActive.key && event.newValue === '1') {
-        n6FailureNoticeDismissedMemory.add(event.key);
-        n6FailureNoticeActive.node.remove();
-        n6FailureNoticeActive = null;
-        showNextN6FailureNotice();
+      if (!event.key || !event.key.startsWith(N6_FAILURE_DISMISS_PREFIX) || event.newValue !== '1') return;
+      for (const [groupKey, bubble] of n6FailureBubbles) {
+        for (const noticeId of bubble.ids) {
+          if (n6FailureDismissKey(noticeId) === event.key) {
+            n6FailureNoticeDismissedMemory.add(event.key);
+            closeN6FailureBubble(groupKey);
+            return;
+          }
+        }
       }
     });
 
     registerDockSection('activity');
+    registerDockSection('unconfirmed');
     setDockExpanded(false);
 
     // ══ 0.2.0.6 A 线：正文区按类型自动渲染（业主第 2 条）══════════════════
@@ -6666,6 +6808,7 @@
       // 新纪元保留现有内容，但不能据新基线声称旧历史已恢复。
       if (reason === 'overflow') noteIntegrityIssue('history');
       else if (reason === 'epoch_changed') noteIntegrityIssue('tracking', '服务端事件纪元已改变，旧历史完整性无法确认。', 'epoch_changed');
+      void maybeReconcileWaitingDeliveries();
     }
 
     const managedParams = new URLSearchParams(location.search);
@@ -6778,6 +6921,7 @@
         if (streamEverOpened && streamHasAcceptedEvent && !seqStreamSeen) markStreamReconnect();
         streamEverOpened = true;
         opened = true;
+        void maybeReconcileWaitingDeliveries();
         clearStreamConnectTimer();
         hideStreamAlert();
         streamTransportOpen = true;

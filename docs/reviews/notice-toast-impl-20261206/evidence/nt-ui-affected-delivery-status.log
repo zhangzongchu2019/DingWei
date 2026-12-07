@@ -1,0 +1,34 @@
+  PASS CANCELLABLE_PHASE_HAS_DELETE
+  PASS TAKEN_PHASE_HAS_NO_DELETE
+  PASS REFUSED_CANCEL_EXPLAINS_WHY
+  PASS UNKNOWN_COPY_AND_NO_QUEUE_TIMER
+  PASS GENERIC_UNKNOWN_DOES_NOT_CLAIM_AGENT_BUSY
+  PASS ADMITTED_RECONCILIATION_IS_READ_ONLY_AND_SPLIT
+  PASS DATABASE_UNKNOWN_COUNT_AND_FIRST_PAGE
+  PASS DATABASE_UNKNOWN_CURSOR_PAGES_WITHOUT_DUPLICATE
+  PASS UNKNOWN_FILTER_REUSES_SNAPSHOT_FIRST_CURSOR
+  PASS FIXED_PAGE_SELECTION_IS_NOT_GLOBAL_CLEAR
+  PASS RETRY_USES_TWO_CONFIRMATIONS_AND_IDEMPOTENT_OPERATION
+  PASS ARCHIVE_IS_PERSISTENT_OPERATION_WITH_EXPLICIT_SELECTION
+  PASS ADMITTED_RECONCILIATION_FITS_393PX
+  PASS UNKNOWN_SUMMARY_MATCHES_VISIBLE_ROWS
+  PASS UNKNOWN_LIST_STABLE_NODE_AND_FOCUS
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.waiting-item[data-delivery-id="unknown"] .unknown-untrack-btn')[22m
+[2m    - locator resolved to <button type="button" class="unknown-untrack-btn">标记已阅</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    56 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at /home/is3/dw-notice-toast-impl/view-service/renderer-delivery-status-regression.js:177:90

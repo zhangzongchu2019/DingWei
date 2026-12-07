@@ -1,0 +1,42 @@
+  PASS NT_TOAST_NON_MODAL
+  FAIL NT_TOAST_AUTO_DISMISS_15S: 从最后一条起 15 秒必须自动消失（去掉计时即红）
+
+1 !== 0
+
+  FAIL NT_TOAST_MERGE_SAME_SOURCE: 距最后一条 15 秒后消失
+
+1 !== 0
+
+  FAIL NT_TOAST_TOTAL_CAP_60S: 自第一条起 60 秒总上限必须生效（距最后一条仅 10 秒也要消失）
+
+1 !== 0
+
+  PASS NT_TOAST_MAX3_EVICT
+  FAIL NT_TOAST_B_DOCK_RECORD: Expected values to be strictly equal:
+
+1 !== 0
+
+  PASS NT_SIDEBAR_UNKNOWN_MOVED
+  PASS NT_SIDEBAR_MARK_READ
+  PASS NT_SIDEBAR_MARK_READ_PERSISTED
+  PASS NT_SIDEBAR_TERMINAL_REMOVAL
+  PASS NT_SIDEBAR_COPY
+Error: 4 regression check(s) failed
+NT_TOAST_AUTO_DISMISS_15S: 从最后一条起 15 秒必须自动消失（去掉计时即红）
+
+1 !== 0
+
+NT_TOAST_MERGE_SAME_SOURCE: 距最后一条 15 秒后消失
+
+1 !== 0
+
+NT_TOAST_TOTAL_CAP_60S: 自第一条起 60 秒总上限必须生效（距最后一条仅 10 秒也要消失）
+
+1 !== 0
+
+NT_TOAST_B_DOCK_RECORD: Expected values to be strictly equal:
+
+1 !== 0
+
+    at Object.finish (/home/is3/dw-notice-toast-impl/view-service/renderer-regression-selfhost.js:23:34)
+    at /home/is3/dw-notice-toast-impl/view-service/notice-toast-ui-regression.js:235:12

@@ -1,0 +1,25 @@
+  FAIL NT_TOAST_NON_MODAL: 失败通知必须是非阻塞气泡 role=status（恢复 alertdialog 即红）
++ actual - expected
+
++ 'alertdialog'
+- 'status'
+
+  PASS NT_TOAST_AUTO_DISMISS_15S
+  PASS NT_TOAST_MERGE_SAME_SOURCE
+  PASS NT_TOAST_TOTAL_CAP_60S
+  PASS NT_TOAST_MAX3_EVICT
+  PASS NT_TOAST_B_DOCK_RECORD
+  PASS NT_SIDEBAR_UNKNOWN_MOVED
+  PASS NT_SIDEBAR_MARK_READ
+  PASS NT_SIDEBAR_MARK_READ_PERSISTED
+  PASS NT_SIDEBAR_TERMINAL_REMOVAL
+  PASS NT_SIDEBAR_COPY
+Error: 1 regression check(s) failed
+NT_TOAST_NON_MODAL: 失败通知必须是非阻塞气泡 role=status（恢复 alertdialog 即红）
++ actual - expected
+
++ 'alertdialog'
+- 'status'
+
+    at Object.finish (/home/is3/dw-notice-toast-impl/view-service/renderer-regression-selfhost.js:23:34)
+    at /home/is3/dw-notice-toast-impl/view-service/notice-toast-ui-regression.js:235:12
