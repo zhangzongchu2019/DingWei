@@ -2,7 +2,6 @@ package m8
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"strings"
@@ -72,20 +71,17 @@ func (h *Hub) dispatchFeishuInboundPost(ctx context.Context, msg model.Message) 
 	if h.feishuPostIsControlCommand(ctx, msg, post.PureText()) {
 		return reply(feishuPostRefuseCommand)
 	}
-	// Text-only post (D-6): rewrite to ordinary text and re-enter the chain.
-	// feishuTextContent then passes the image hook through (no recursion); the
-	// text path's message-id dedup holds replays.
-	if len(post.Images) == 0 {
-		body := post.PureText()
-		msg2 := feishuPostTextMessage(msg, body)
-		result, e := h.Dispatch(ctx, msg2, body)
-		return result, true, e
-	}
 	bs, fc := h.feishuMediaBindings(), h.feishuMediaFiles()
 	if bs == nil || fc == nil || h.FeishuImageTokens == nil || h.FeishuImageNoticeSender == nil {
 		return reply(feishuImageUnavailable)
 	}
 	now := h.now().UTC()
+	// Text-only post (D-6, R2 F-FIS2-01): the same (bot,message) arbitration
+	// lifecycle as image posts — accept a terminal empty-parts binding, then
+	// close out dispatch without a descriptor. Never a direct re-entry bypass.
+	if len(post.Images) == 0 {
+		return h.dispatchFeishuInboundTextPost(ctx, msg, post, proof, bs, now)
+	}
 	b := identity.MediaBinding{
 		ID: identity.ContactRandom(), BotChannelID: msg.BotChannelID, MessageID: msg.FeishuMsgID,
 		ImageKey: "", Kind: "post", TextContent: post.Template(), PartsJSON: feishuPostSkeleton(post),
@@ -97,42 +93,82 @@ func (h *Hub) dispatchFeishuInboundPost(ctx context.Context, msg model.Message) 
 		return model.PrefixDispatchResult{}, true, err
 	}
 	if !created {
-		existing, e := bs.MediaBindingByMessage(ctx, b.BotChannelID, b.MessageID, "")
-		if e != nil {
-			return model.PrefixDispatchResult{}, true, e
-		}
-		if existing == nil {
-			return model.PrefixDispatchResult{}, true, identity.ErrMediaState
-		}
-		switch existing.State {
-		case "dispatched":
-			return model.PrefixDispatchResult{Matched: true}, true, nil
-		case "failed":
-			return reply(feishuImageFailedNotice)
-		case "expired":
-			return reply(feishuImageExpiredNotice)
-		default:
-			h.enqueueFeishuImageJob(*existing)
-			return reply(feishuImageAcceptAck)
-		}
+		return h.feishuPostReplayMatrix(ctx, bs, b.BotChannelID, b.MessageID)
 	}
 	h.enqueueFeishuImageJob(b)
 	return reply(feishuImageAcceptAck)
 }
 
-// feishuPostTextMessage rebuilds a clean routing message for a text-only post
-// (no stale account proof, same identity), mirroring feishuImageDispatchMessage.
-func feishuPostTextMessage(msg model.Message, body string) model.Message {
-	content, _ := json.Marshal(map[string]string{"text": body})
-	return model.Message{
-		ID: msg.ID, FeishuMsgID: msg.FeishuMsgID,
-		ChatEntityID:      msg.BotChannelID + ":personal:" + msg.SenderOpenID,
-		BotChannelID:      msg.BotChannelID,
-		ChatType:          model.ChatPersonal,
-		SenderOpenID:      msg.SenderOpenID,
-		IngressProvenance: model.IngressFeishuWSAuthenticated,
-		Content:           string(content),
-		CreatedAt:         msg.CreatedAt,
+// dispatchFeishuInboundTextPost runs the zero-image post through the unified
+// arbitration: Accept (kind=post, empty parts skeleton) -> synchronous terminal
+// Complete (one immutable empty-parts manifest) -> stored -> close-out dispatch
+// with no descriptor. A replay hits the cross-shape matrix on the existing row.
+func (h *Hub) dispatchFeishuInboundTextPost(ctx context.Context, msg model.Message, post inboundpost.Post, proof *model.FeishuAccountProof, bs feishuMediaBindingStore, now time.Time) (model.PrefixDispatchResult, bool, error) {
+	b := identity.MediaBinding{
+		ID: identity.ContactRandom(), BotChannelID: msg.BotChannelID, MessageID: msg.FeishuMsgID,
+		ImageKey: "", Kind: "post", TextContent: post.Template(), PartsJSON: feishuPostSkeleton(post),
+		Tenant: proof.Tenant, SenderOpenID: msg.SenderOpenID, AppID: proof.App, ContentSHA: proof.ContentSHA,
+		Expires: now.Add(fileservice.FeishuMediaRetention),
+	}
+	created, err := bs.AcceptMediaBinding(ctx, b, now)
+	if err != nil {
+		return model.PrefixDispatchResult{}, true, err
+	}
+	if !created {
+		return h.feishuPostReplayMatrix(ctx, bs, b.BotChannelID, b.MessageID)
+	}
+	payload, err := inboundimage.ParseParts(b.PartsJSON)
+	if err != nil {
+		return model.PrefixDispatchResult{}, true, err
+	}
+	asset := feishuPostTerminalAsset(b, payload.Source, payload.Locale, make([]inboundimage.ManifestPart, 0), 0)
+	if err := bs.CompleteMediaBinding(ctx, b.ID, asset, now); err != nil {
+		return model.PrefixDispatchResult{}, true, err
+	}
+	h.enqueueFeishuImageJob(b)
+	return model.PrefixDispatchResult{Matched: true, Reply: feishuImageAcceptAck}, true, nil
+}
+
+// feishuPostReplayMatrix is the unified cross-shape replay matrix (R2): the
+// lookup is by (bot,message) regardless of image_key; the existing row alone
+// decides the outcome and the replay content is never downloaded or dispatched.
+func (h *Hub) feishuPostReplayMatrix(ctx context.Context, bs feishuMediaBindingStore, botChannelID, messageID string) (model.PrefixDispatchResult, bool, error) {
+	reply := func(s string) (model.PrefixDispatchResult, bool, error) {
+		return model.PrefixDispatchResult{Matched: true, Reply: s}, true, nil
+	}
+	existing, e := bs.MediaBindingByMessageID(ctx, botChannelID, messageID)
+	if e != nil {
+		return model.PrefixDispatchResult{}, true, e
+	}
+	if existing == nil {
+		return model.PrefixDispatchResult{}, true, identity.ErrMediaState
+	}
+	switch existing.State {
+	case "dispatched":
+		return model.PrefixDispatchResult{Matched: true}, true, nil
+	case "failed":
+		return reply(feishuImageFailedNotice)
+	case "expired":
+		return reply(feishuImageExpiredNotice)
+	default:
+		h.enqueueFeishuImageJob(*existing)
+		return reply(feishuImageAcceptAck)
+	}
+}
+
+// feishuPostTerminalAsset builds the one immutable terminal manifest/parts pair
+// (shared by the download path and the zero-image synchronous completion).
+func feishuPostTerminalAsset(cur identity.MediaBinding, source, locale string, parts []inboundimage.ManifestPart, total int64) identity.MediaAsset {
+	manifest := inboundimage.ManifestV2{
+		V: inboundimage.ManifestVersionV2, BotChannelID: cur.BotChannelID, AppID: cur.AppID,
+		Tenant: cur.Tenant, SenderOpenID: cur.SenderOpenID, MessageID: cur.MessageID,
+		EventID: "", ContentSHA: cur.ContentSHA, TextSHA: inboundimage.TextSHA(inboundpost.StripMarkers(cur.TextContent)),
+		Source: source, Locale: locale, Parts: parts,
+	}
+	return identity.MediaAsset{
+		Kind: "post", ManifestSHA: manifest.SHA(), Size: total,
+		ManifestJSON: string(manifest.CanonicalJSON()),
+		PartsJSON:    inboundimage.PartsJSON(inboundimage.PostParts{Source: source, Locale: locale, Parts: parts}),
 	}
 }
 
@@ -218,7 +254,7 @@ func (h *Hub) feishuPostDownloadAndStore(ctx context.Context, bs feishuMediaBind
 		return
 	}
 	payload, err := inboundimage.ParseParts(cur.PartsJSON)
-	if err != nil || len(payload.Parts) == 0 {
+	if err != nil {
 		_ = bs.MarkMediaTerminal(ctx, cur.ID, "failed", h.now().UTC())
 		h.feishuImageNotice(ctx, cur, feishuImageFailedNotice)
 		return
@@ -305,17 +341,7 @@ func (h *Hub) feishuPostDownloadAndStore(ctx context.Context, bs feishuMediaBind
 		h.feishuImageNotice(ctx, cur, feishuPostConsolidatedNotice(parts))
 		return
 	}
-	manifest := inboundimage.ManifestV2{
-		V: inboundimage.ManifestVersionV2, BotChannelID: cur.BotChannelID, AppID: cur.AppID,
-		Tenant: cur.Tenant, SenderOpenID: cur.SenderOpenID, MessageID: cur.MessageID,
-		EventID: "", ContentSHA: cur.ContentSHA, TextSHA: inboundimage.TextSHA(inboundpost.StripMarkers(cur.TextContent)),
-		Source: payload.Source, Locale: payload.Locale, Parts: parts,
-	}
-	asset := identity.MediaAsset{
-		Kind: "post", ManifestSHA: manifest.SHA(), Size: total,
-		ManifestJSON: string(manifest.CanonicalJSON()),
-		PartsJSON:    inboundimage.PartsJSON(inboundimage.PostParts{Source: payload.Source, Locale: payload.Locale, Parts: parts}),
-	}
+	asset := feishuPostTerminalAsset(cur, payload.Source, payload.Locale, parts, total)
 	if err := bs.CompleteMediaBinding(ctx, cur.ID, asset, h.now().UTC()); err != nil {
 		if errors.Is(err, identity.ErrMediaBindingConflict) {
 			_ = bs.MarkMediaTerminal(ctx, cur.ID, "failed", h.now().UTC())
@@ -362,8 +388,11 @@ func (h *Hub) feishuPostDispatch(ctx context.Context, bs feishuMediaBindingStore
 	}
 	body := inboundpost.RenderTemplate(cur.TextContent, placeholders)
 	msg := feishuImageDispatchMessage(cur, body)
-	desc := &feishuMediaDescriptor{ManifestSHA: cur.ManifestSHA, ExpiresAt: cur.Expires, IsPost: true, Parts: descParts, Template: cur.TextContent}
-	ctx = context.WithValue(ctx, feishuMediaDescriptorContextKey{}, desc)
+	var desc *feishuMediaDescriptor
+	if len(descParts) > 0 {
+		desc = &feishuMediaDescriptor{ManifestSHA: cur.ManifestSHA, ExpiresAt: cur.Expires, IsPost: true, Parts: descParts, Template: cur.TextContent}
+		ctx = context.WithValue(ctx, feishuMediaDescriptorContextKey{}, desc)
+	}
 	result, err := h.Dispatch(ctx, msg, body)
 	if err != nil {
 		return
@@ -376,7 +405,7 @@ func (h *Hub) feishuPostDispatch(ctx context.Context, bs feishuMediaBindingStore
 	for i := 0; i < 5; i++ {
 		if id := h.feishuImageExistingDelivery(ctx, cur); id != "" {
 			_ = bs.MarkMediaDispatched(ctx, cur.ID, id, h.now().UTC())
-			if desc.outcome.unsupported {
+			if desc != nil && desc.outcome.unsupported {
 				h.feishuImageNotice(ctx, cur, feishuImageUnsupportedPlaceholder)
 			} else if hasFailedPart(parts) {
 				h.feishuImageNotice(ctx, cur, feishuPostConsolidatedNotice(parts))

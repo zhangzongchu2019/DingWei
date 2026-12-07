@@ -60,6 +60,7 @@ type feishuMediaBindingStore interface {
 	MarkMediaDispatched(context.Context, string, string, time.Time) error
 	MarkMediaTerminal(context.Context, string, string, time.Time) error
 	MediaBindingByMessage(context.Context, string, string, string) (*identity.MediaBinding, error)
+	MediaBindingByMessageID(context.Context, string, string) (*identity.MediaBinding, error)
 	MediaBindingByDelivery(context.Context, string) (*identity.MediaBinding, error)
 	RecoverableMediaBindings(context.Context, time.Time, int) ([]identity.MediaBinding, error)
 }
@@ -201,6 +202,14 @@ func (h *Hub) dispatchFeishuInboundImage(ctx context.Context, msg model.Message,
 		existing, e := bs.MediaBindingByMessage(ctx, b.BotChannelID, b.MessageID, b.ImageKey)
 		if e != nil {
 			return model.PrefixDispatchResult{}, true, e
+		}
+		if existing == nil {
+			// R2 cross-shape replay: the message may already hold a post row
+			// (image_key ''); the unified lookup hits it and the matrix applies.
+			existing, e = bs.MediaBindingByMessageID(ctx, b.BotChannelID, b.MessageID)
+			if e != nil {
+				return model.PrefixDispatchResult{}, true, e
+			}
 		}
 		if existing == nil {
 			return model.PrefixDispatchResult{}, true, identity.ErrMediaState

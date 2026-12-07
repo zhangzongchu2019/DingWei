@@ -2,6 +2,8 @@ package identity
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/binary"
 	_ "embed"
 	"errors"
 	"time"
@@ -29,6 +31,15 @@ var (
 	// ErrMediaState is returned for invalid input or an illegal state transition.
 	ErrMediaState = errors.New("feishu_media_state_invalid")
 )
+
+// mediaMessageLockID is the advisory-lock key for the unified (bot,message)
+// first-seen arbitration (R2 F-FIS2-01). Same construction as questionLockID,
+// independent namespace: it serializes only same-message acceptance across the
+// three shapes (single image, image post, text-only post).
+func mediaMessageLockID(botChannelID, messageID string) int64 {
+	sum := sha256.Sum256([]byte("dingwei:feishu-media-message:" + botChannelID + ":" + messageID))
+	return int64(binary.BigEndian.Uint64(sum[:8]))
+}
 
 // MediaBinding binds a validated private asset to its native message identity and
 // (once dispatched) to one delivery. It carries only opaque IDs and bounded
@@ -110,6 +121,18 @@ func (s *PGStore) AcceptMediaBinding(ctx context.Context, b MediaBinding, now ti
 	}
 	var created bool
 	err := s.inTx(ctx, func(tx repo.Tx) error {
+		// Unified (bot,message) first-seen arbitration; any error fails closed.
+		if _, e := tx.Exec(ctx, `SELECT pg_advisory_xact_lock($1)`, mediaMessageLockID(b.BotChannelID, b.MessageID)); e != nil {
+			return e
+		}
+		var exists bool
+		if e := tx.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM np_feishu_media_binding WHERE bot_channel_id=$1 AND message_id=$2)`, b.BotChannelID, b.MessageID).Scan(&exists); e != nil {
+			return e
+		}
+		if exists {
+			created = false
+			return nil
+		}
 		tag, e := tx.Exec(ctx, `INSERT INTO np_feishu_media_binding(id,bot_channel_id,message_id,image_key,manifest_sha,asset_sha,file_id,media_type,width,height,size_bytes,tenant,sender_open_id,app_id,content_sha,manifest_json,state,delivery_id,created_at,expires_at,kind,text_content,parts_json) VALUES($1,$2,$3,$4,'','','','',0,0,0,$5,$6,$7,$8,'','pending','',$9,$10,$11,$12,$13) ON CONFLICT (bot_channel_id,message_id,image_key) DO NOTHING`,
 			b.ID, b.BotChannelID, b.MessageID, b.ImageKey, b.Tenant, b.SenderOpenID, b.AppID, b.ContentSHA, now.UTC(), b.Expires.UTC(), kind, b.TextContent, b.PartsJSON)
 		if e != nil {
@@ -184,6 +207,25 @@ func (s *PGStore) CompleteMediaBinding(ctx context.Context, id string, asset Med
 func (s *PGStore) MediaBindingByMessage(ctx context.Context, botChannelID, messageID, imageKey string) (*MediaBinding, error) {
 	row, err := s.queryRow(ctx, `SELECT `+mediaBindingCols+` FROM np_feishu_media_binding WHERE bot_channel_id=$1 AND message_id=$2 AND image_key=$3`,
 		botChannelID, messageID, imageKey)
+	if err != nil {
+		return nil, err
+	}
+	b, e := scanMediaBinding(row)
+	if e != nil {
+		if noRows(e) {
+			return nil, nil
+		}
+		return nil, e
+	}
+	return b, nil
+}
+
+// MediaBindingByMessageID reads the one binding for a native message regardless
+// of image_key (R2 unified arbitration: at most one row per (bot,message); the
+// oldest row wins deterministically for any pre-arbitration legacy shape).
+func (s *PGStore) MediaBindingByMessageID(ctx context.Context, botChannelID, messageID string) (*MediaBinding, error) {
+	row, err := s.queryRow(ctx, `SELECT `+mediaBindingCols+` FROM np_feishu_media_binding WHERE bot_channel_id=$1 AND message_id=$2 ORDER BY created_at, id LIMIT 1`,
+		botChannelID, messageID)
 	if err != nil {
 		return nil, err
 	}
