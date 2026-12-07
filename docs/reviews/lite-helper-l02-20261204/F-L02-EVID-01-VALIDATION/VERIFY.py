@@ -9,9 +9,12 @@ for r in json.loads((D/'MANIFEST.json').read_text()):
 j=json.loads((D/'fresh-clone-results.json').read_text());assert j['clean']and not j['alternates']and len(j['results'])==4 and all(x['rc']==0 for x in j['results'])
 b=json.loads((D/'canonical.RUN.json').read_text());assert b['rc']==0 and b['status_after']==''and b['tip']==j['tip']
 s=json.loads((D/'scope-audit.json').read_text());assert s['l02_original_manifest_unchanged']and s['l03_entire_report_directory_unchanged']and s['non_document_changes']==[]
-assert all(x.startswith('docs/')for x in git('diff','--name-only',s['before'],'HEAD').decode().splitlines())
+# Freeze this completed evidence-only boundary; later product slices are not L02 evidence.
+checkpoint='2995607f5592f9ec25d718d8d394ddef42b44672'
+subprocess.run(['git','merge-base','--is-ancestor',checkpoint,'HEAD'],cwd=W,check=True)
+assert all(x.startswith(('docs/','openspec/'))for x in git('diff','--name-only',s['before'],checkpoint).decode().splitlines())
 for r in json.loads((D/'preflight.json').read_text())['l02']['manifest_missing_in_Git']:
  assert hashlib.sha256(git('show','HEAD:'+r['file'])).hexdigest()==r['sha256']
 assert json.loads((D/'preflight.json').read_text())['l03']['manifest_missing_in_Git']==[]
 subprocess.run(['sha256sum','-c','SHA256SUMS'],cwd=D,check=True,stdout=subprocess.DEVNULL)
-print('VERIFY_OK missing27 exact Git blobs, fresh-clone4 gates, build0; docs-only, original L03 unchanged')
+print('VERIFY_OK missing27 exact Git blobs, fresh-clone4 gates, build0; frozen docs+openspec boundary 2995607f, original L03 unchanged')

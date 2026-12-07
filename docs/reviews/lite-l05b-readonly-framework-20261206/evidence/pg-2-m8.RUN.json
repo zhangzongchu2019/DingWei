@@ -1,0 +1,19 @@
+{
+  "SOURCE": "e10a7dbbfb1ff52b021a06af5cf18084efa4c742",
+  "cwd": "/data/ai-dev-data/c56-lite-l05b-scratch/target",
+  "cmd": [
+    "go",
+    "test",
+    "-json",
+    "-p=1",
+    "./internal/m8",
+    "-count=1",
+    "-timeout=20m"
+  ],
+  "extra_env": {},
+  "rc": 0,
+  "uid": 1001,
+  "start": "2026-12-06T04:48:36.120999+00:00",
+  "end": "2026-12-06T04:58:34.473286+00:00",
+  "status_after": ""
+}

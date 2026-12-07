@@ -11,3 +11,7 @@ L02已实现lite唯一持令牌和本地受限通信入口，但浏览器尚无�
 ## 待 PM 决策
 
 无新增产品选项；0126号资源门已确认，DDL及账本/旧二进制读兼容结果见本片REPORT。多席位只允许从当前已验证主体的活跃席位中显式选择，不凭客户端身份或内部cookie推导授权。
+
+## L03-007 增补来源
+
+2026-12-05组长S-LITE-EXT-ROUTES-CONDITIONAL：收紧默认关闭路由表，不接受只以handler404代表零暴露。完整成功装配才公布Console组件，默认关/失败零注册；不变更身份、会话、scope或迁移。计划与期限见docs/implementation/ext-helper-lite/L05-INDEPENDENT-PLAN.md。此为已明确派单，无新增待批准假设。

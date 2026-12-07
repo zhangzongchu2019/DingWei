@@ -1,0 +1,68 @@
+[
+  [
+    "cross-seat",
+    "seat_id !== seatID || ",
+    "",
+    "L05B_CROSS_SEAT_REJECTED"
+  ],
+  [
+    "old-epoch",
+    "incomingEpoch !== epoch ||",
+    "false ||",
+    "L05B_OLD_EPOCH_REJECTED"
+  ],
+  [
+    "duplicate-seq",
+    "incomingSeq <= seq ||",
+    "false ||",
+    "L05B_DUPLICATE_SEQ_NO_REPLAY"
+  ],
+  [
+    "frame-cap",
+    "size(text) > MAX_FRAME",
+    "false",
+    "L05B_UTF8_FRAME_CAP"
+  ],
+  [
+    "seq-gap",
+    "incomingSeq !== seq + 1",
+    "false",
+    "L05B_GAP_CLEARS_PARTIAL"
+  ],
+  [
+    "disconnect-clear",
+    "function disconnect() { clear();",
+    "function disconnect() {",
+    "L05B_DISCONNECT_CLEARS_SCREEN"
+  ],
+  [
+    "event-cap",
+    "events.length > MAX_EVENTS",
+    "false",
+    "L05B_EVENT_RING_BOUNDED"
+  ],
+  [
+    "byte-cap",
+    "bytes > MAX_BYTES",
+    "false",
+    "L05B_BYTE_RING_BOUNDED"
+  ],
+  [
+    "unsafe-html",
+    "screen.textContent = value.text",
+    "screen.innerHTML = value.text",
+    "L05B_FRAME_TEXT_NEVER_HTML"
+  ],
+  [
+    "render-seat",
+    "if (root.dataset.seatId !== value.seat_id) return false;",
+    "",
+    "L05B_RENDER_INSTANCE_SEAT_BOUND"
+  ],
+  [
+    "epoch-reuse",
+    "usedEpochs.has(nextEpoch) ||",
+    "",
+    "L05B_RECONNECT_ROTATES_EPOCH"
+  ]
+]

@@ -1,0 +1,112 @@
+{
+  "SOURCE": "366910b3e16e3b881b8ed8c0a8171f2dc2d447df",
+  "canonical_rc": 0,
+  "start": "2026-12-05T23:27:33.144009+00:00",
+  "end": "2026-12-05T23:38:58.622311+00:00",
+  "profiles": [
+    {
+      "actual": 1565,
+      "actual_SH_DRIVER": "claude",
+      "expected": 1565,
+      "files": 115,
+      "groups": [
+        1553,
+        12
+      ],
+      "profile": "claude",
+      "rc": 0
+    },
+    {
+      "actual": 1565,
+      "actual_SH_DRIVER": "codex",
+      "expected": 1565,
+      "files": 115,
+      "groups": [
+        1553,
+        12
+      ],
+      "profile": "codex",
+      "rc": 0
+    }
+  ],
+  "new_kernel_tests": [
+    "test_unknown_enter_never_reclaimed",
+    "test_epoch_change_invalidates_late_results",
+    "test_payload_hash_checked_at_claim",
+    "test_bounded_history_never_replays_evicted_seq",
+    "test_pending_not_evicted_and_gaps_not_acknowledged",
+    "test_concurrent_claim_cas_one_winner",
+    "test_invalid_sequence_never_reserves_or_claims",
+    "test_passive_and_boot_not_ready_never_borrows_none_authority",
+    "test_first_activity_snapshot_required",
+    "test_duplicate_and_changed_body_have_one_physical_write",
+    "test_unknown_partial_write_no_replay_or_error_body",
+    "test_reconnect_rejects_old_input_without_translating_epoch",
+    "test_disconnect_during_probe_writes_zero",
+    "test_adapter_binding_replacement_is_not_silently_adopted",
+    "test_original_delivery_and_human_bytes_not_interleaved",
+    "test_original_modal_and_direct_draft_guards_remain",
+    "test_control_late_active_revokes_original_fast_grant",
+    "test_control_grant_uses_original_prepare_and_finish_events",
+    "test_control_gap_closes_unknown_activity_but_full_snapshot_can_jump",
+    "test_rotation_waits_for_claimed_io_and_never_moves_old_bytes",
+    "test_original_coordinator_rotation_invalidates_kernel_binding",
+    "test_original_coordinator_rotation_writes_no_old_input",
+    "test_failed_boot_revokes_previous_binding_and_aborts_prepare",
+    "test_probe_starting_delivery_defers_human_before_first_byte",
+    "test_invalid_control_raw_and_input_limits_have_no_write"
+  ],
+  "new_kernel_executions": 50,
+  "named_business_mutants": [
+    {
+      "name": "claim-once",
+      "test": "LedgerTests.test_unknown_enter_never_reclaimed",
+      "assertion": "L05_UNKNOWN_ENTER_NO_REPLAY",
+      "rc": 1,
+      "business_red": true
+    },
+    {
+      "name": "claim-hash",
+      "test": "LedgerTests.test_payload_hash_checked_at_claim",
+      "assertion": "L05_SEQ_BODY_IMMUTABLE",
+      "rc": 1,
+      "business_red": true
+    },
+    {
+      "name": "first-snapshot",
+      "test": "BoundKernelTests.test_first_activity_snapshot_required",
+      "assertion": "L05_UNKNOWN_ACTIVITY_NOT_FAST_PERMISSION",
+      "rc": 1,
+      "business_red": true
+    },
+    {
+      "name": "control-gap",
+      "test": "BoundKernelTests.test_control_gap_closes_unknown_activity_but_full_snapshot_can_jump",
+      "assertion": "L05_CONTROL_GAP_NO_FAST_GUESS",
+      "rc": 1,
+      "business_red": true
+    },
+    {
+      "name": "rotation-lock",
+      "test": "BoundKernelTests.test_rotation_waits_for_claimed_io_and_never_moves_old_bytes",
+      "assertion": "L05_WRITER_ROTATION_USES_PHYSICAL_LOCK",
+      "rc": 1,
+      "business_red": true
+    },
+    {
+      "name": "post-probe-current",
+      "test": "BoundKernelTests.test_probe_starting_delivery_defers_human_before_first_byte",
+      "assertion": "L05_NEW_DELIVERY_DURING_PROBE_DEFERRED",
+      "rc": 1,
+      "business_red": true
+    },
+    {
+      "name": "coordinator-epoch",
+      "test": "BoundKernelTests.test_original_coordinator_rotation_writes_no_old_input",
+      "assertion": "L05_EXTERNAL_RECONNECT_OLD_INPUT_ZERO_BYTES",
+      "rc": 1,
+      "business_red": true
+    }
+  ],
+  "scope": "partial passive L05a only; raw hold timeout pending; no full C1 or real CLI acceptance"
+}

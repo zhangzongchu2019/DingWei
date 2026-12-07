@@ -1,0 +1,44 @@
+[
+  {
+    "cut": "claim-once",
+    "rc": 1,
+    "assertion": "L05_UNKNOWN_ENTER_NO_REPLAY",
+    "business_red": true
+  },
+  {
+    "cut": "claim-hash",
+    "rc": 1,
+    "assertion": "L05_SEQ_BODY_IMMUTABLE",
+    "business_red": true
+  },
+  {
+    "cut": "first-snapshot",
+    "rc": 1,
+    "assertion": "L05_UNKNOWN_ACTIVITY_NOT_FAST_PERMISSION",
+    "business_red": true
+  },
+  {
+    "cut": "control-gap",
+    "rc": 1,
+    "assertion": "L05_CONTROL_GAP_NO_FAST_GUESS",
+    "business_red": true
+  },
+  {
+    "cut": "rotation-lock",
+    "rc": 1,
+    "assertion": "L05_WRITER_ROTATION_USES_PHYSICAL_LOCK",
+    "business_red": true
+  },
+  {
+    "cut": "post-probe-current",
+    "rc": 1,
+    "assertion": "L05_NEW_DELIVERY_DURING_PROBE_DEFERRED",
+    "business_red": true
+  },
+  {
+    "cut": "coordinator-epoch",
+    "rc": 1,
+    "assertion": "L05_EXTERNAL_RECONNECT_OLD_INPUT_ZERO_BYTES",
+    "business_red": true
+  }
+]

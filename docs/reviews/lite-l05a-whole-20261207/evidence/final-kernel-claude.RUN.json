@@ -1,0 +1,22 @@
+{
+  "SOURCE": "e10a7dbbfb1ff52b021a06af5cf18084efa4c742",
+  "cwd": "/data/ai-dev-data/c56-lite-l05a-whole-scratch/source",
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_lite_terminal",
+    "raw_a_review_probe.RawAProbe",
+    "whole_review_probe.WholeProbe"
+  ],
+  "extra_env": {
+    "SH_DRIVER": "claude",
+    "PYTHONPATH": "/data/ai-dev-data/local-run-artifacts/coder56solzzc/lite-l05a-whole-20261207:/data/ai-dev-data/c56-lite-l05a-whole-scratch/source/tools/sessionhelper:/data/ai-dev-data/c56-lite-l05a-whole-scratch/source/tools/sessionhelper/tests"
+  },
+  "rc": 0,
+  "uid": 1001,
+  "start": "2026-12-07T19:12:12.770170+00:00",
+  "end": "2026-12-07T19:12:16.006604+00:00",
+  "status_after": ""
+}

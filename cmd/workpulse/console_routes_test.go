@@ -27,9 +27,6 @@ func (r *routeRecorder) HandleFunc(p string, h func(http.ResponseWriter, *http.R
 // newPlatformAuthExempt 新平台模式下【不】按 N3 会话认人的路由，每条写明凭什么放行。
 // 不在此表的路由一律按 N3 会话认人；新增路由若漏包认人中间件，下面的扫描用例必红（组长裁定 140013Z ③）。
 var newPlatformAuthExempt = map[string]string{
-	"GET /console/ext/{seatID}":                             "L03独立外部cookie守卫；未装配404，不按内部N3会话认人",
-	"GET /api/console/ext/{seatID}/session":                 "L03独立外部cookie守卫；未装配404",
-	"POST /api/console/ext/{seatID}/logout":                 "L03独立外部cookie/Origin/PG守卫；未装配404",
 	"GET /api/agent/console/questions":                      "专属Agent凭据；当前任务或单问题最小授权，不取得PM答复权",
 	"GET /api/agent/console/questions/{questionID}":         "专属Agent凭据；当前任务或单问题最小授权",
 	"POST /api/agent/console/questions/{questionID}/inputs": "专属Agent凭据；仅技术材料，不得冒充人类PM决定",

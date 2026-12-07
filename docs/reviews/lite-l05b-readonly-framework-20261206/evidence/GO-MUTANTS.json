@@ -1,0 +1,20 @@
+[
+  {
+    "name": "unsafe-csp",
+    "rc": 1,
+    "assertion": "L05B_ONLY_COMPILED_SCRIPT_HASH_ALLOWED",
+    "valid": true
+  },
+  {
+    "name": "no-server-principal",
+    "rc": 1,
+    "assertion": "L05B_UNAUTHENTICATED_PAGE_CONTENT_ZERO",
+    "valid": true
+  },
+  {
+    "name": "restored-page",
+    "rc": 0,
+    "assertion": "",
+    "valid": true
+  }
+]

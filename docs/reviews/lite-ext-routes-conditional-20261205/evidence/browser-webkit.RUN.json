@@ -1,0 +1,19 @@
+{
+  "SOURCE": "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28",
+  "cwd": "/data/ai-dev-data/c56-lite-l05-scratch/target",
+  "cmd": [
+    "node",
+    "view-service/lite-external-console-regression.js",
+    "--webkit"
+  ],
+  "extra_env": {
+    "NODE_PATH": "/tmp/coder-view-idle-h2-tls/node_modules",
+    "PLAYWRIGHT_BROWSERS_PATH": "/home/dev/.cache/ms-playwright",
+    "PW_WEBKIT_EXECUTABLE": "/tmp/coder-view-idle-h2-tls/webkit266-tls-run.sh"
+  },
+  "rc": 0,
+  "uid": 1001,
+  "start": "2026-12-05T22:48:52.978128+00:00",
+  "end": "2026-12-05T22:49:05.245490+00:00",
+  "status_after": ""
+}

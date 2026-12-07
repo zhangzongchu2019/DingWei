@@ -1,0 +1,28 @@
+{
+  "SOURCE": "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28",
+  "changed": [
+    "cmd/workpulse/console_routes_test.go",
+    "cmd/workpulse/lite_ext_routes_test.go",
+    "cmd/workpulse/r53_extseat.go",
+    "cmd/workpulse/testdata/lite_ext_routes_main_c3423c47.json",
+    "docs/implementation/ext-helper-lite/L05-INDEPENDENT-PLAN.md",
+    "docs/reviews/lite-helper-l02-20261204/F-L02-EVID-01-VALIDATION/REPORT.md",
+    "docs/reviews/lite-helper-l02-20261204/F-L02-EVID-01-VALIDATION/VERIFY.py",
+    "internal/m8/external_console_auth.go",
+    "internal/m8/external_console_routes_test.go",
+    "openspec/changes/ext-helper-lite-l03/context.md",
+    "openspec/changes/ext-helper-lite-l03/design.md",
+    "openspec/changes/ext-helper-lite-l03/proposal.md",
+    "openspec/changes/ext-helper-lite-l03/specs/lite-external-console/spec.md",
+    "openspec/changes/ext-helper-lite-l03/tasks.md"
+  ],
+  "product": [
+    "cmd/workpulse/r53_extseat.go",
+    "internal/m8/external_console_auth.go"
+  ],
+  "migrations": [],
+  "main_is_ancestor": true,
+  "before_is_ancestor": true,
+  "O_INC01_docs_parent": "94c5087bfdd8c6e1e7f94fbe69d41b02074f6180",
+  "shared_policy": "Git-only exchange; append-only commits"
+}

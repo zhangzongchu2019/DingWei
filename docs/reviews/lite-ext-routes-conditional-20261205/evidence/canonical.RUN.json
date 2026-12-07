@@ -1,0 +1,14 @@
+{
+  "SOURCE": "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28",
+  "cwd": "/data/ai-dev-data/c56-lite-l05-scratch/target",
+  "cmd": [
+    "bash",
+    "scripts/run-build-tests.sh"
+  ],
+  "extra_env": {},
+  "rc": 0,
+  "uid": 1001,
+  "start": "2026-12-05T22:32:30.059306+00:00",
+  "end": "2026-12-05T22:42:36.043370+00:00",
+  "status_after": ""
+}

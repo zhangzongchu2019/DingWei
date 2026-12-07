@@ -1,0 +1,5 @@
+# L05b 被动只读框架
+
+需求L05B-001～004只实现已有本人页和本地显示库。production脚本为go:embed编译字节，以SHA256 CSP精确授权该一段script；不放宽登录/其他页Headers，也不启网络connect-src。模板席位值仍由html/template转义；JS只读data-seat-id，所有内容走textContent。脚本没有网络、postMessage、输入或自动连接。
+
+模型构造固定seat_id；connect接受新epoch并清空，append只处理当前epoch/严格seq；缺口进入history_gap且清空，直到完整snapshot重新同步。字节按TextEncoder UTF8计算，采用1MiB/1000事件闭集淘汰并显式提示截断。每次外部传入对象先做闭集类型验证，不回显错误原文。disconnect清内容并拒迟到帧，新epoch不能复用。页面生产实例无帧提供者，始终诚实未连接；测试仅用独立model实例和合成帧，不拿模拟帧冒充本人授权证明。真实C1装配、持续授权与撤销清屏将在L04/P2f合同就绪后另交，不以现有GET会话轮询暗接生产数据。

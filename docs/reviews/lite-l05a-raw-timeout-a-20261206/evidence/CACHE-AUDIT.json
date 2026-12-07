@@ -1,0 +1,9 @@
+{
+  "SOURCE": "d1b45325ced511132447e5c83dff33cf4fad7e79",
+  "module_sha256": "46610c9ae90387024a29141b72bcfca31bace768f50c60f841b7cfbb7468c1af",
+  "restored_disk_equals_git_SOURCE": true,
+  "isolated_pycache_prefix_exists": false,
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "restored_nopyc_rc": 0,
+  "status": ""
+}

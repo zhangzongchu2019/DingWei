@@ -1,0 +1,36 @@
+{
+  "accepted_raw_source": "d1b45325ced511132447e5c83dff33cf4fad7e79",
+  "whole_gate_source": "e10a7dbbfb1ff52b021a06af5cf18084efa4c742",
+  "files": [
+    {
+      "path": "tools/sessionhelper/sessionhelper/lite_terminal.py",
+      "unchanged": true,
+      "sha256": "46610c9ae90387024a29141b72bcfca31bace768f50c60f841b7cfbb7468c1af"
+    },
+    {
+      "path": "tools/sessionhelper/tests/test_lite_terminal.py",
+      "unchanged": true,
+      "sha256": "9e55601b9c58db6f04cb5d9ed4a0d2bfb16cf3b99c06264f3099e2331b382d6e"
+    },
+    {
+      "path": "tools/sessionhelper/sessionhelper/cli.py",
+      "unchanged": true,
+      "sha256": "2dac5ab74d7df44db809a03c587bdfb585b093d9db5223ec7424b4dc2d1bfbbd"
+    },
+    {
+      "path": "tools/sessionhelper/sessionhelper/injection_safety.py",
+      "unchanged": true,
+      "sha256": "072d2611b8c7fa8d5c1b1c4067f7ffe7a76bfc49134d434edaa11cc44af49268"
+    },
+    {
+      "path": "tools/sessionhelper/sessionhelper/app.py",
+      "unchanged": true,
+      "sha256": "9c60f1c4d9872fc8a2a14f52bfbc4ae3753f8713c45d0793194a7c0eefb8f2ab"
+    },
+    {
+      "path": "tools/sessionhelper/sessionhelper/launch.py",
+      "unchanged": true,
+      "sha256": "ee769a1b2487050700fd061e613edc471e1db2d8bef06dd1547e9f99cd09ef76"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "SOURCE": "f69ac4e5e4debc0d242830c805ae037476a6ae29",
+  "cwd": "/data/ai-dev-data/c56-lite-l05a-scratch/mutation",
+  "cmd": [
+    "bash",
+    "scripts/run-build-tests.sh"
+  ],
+  "extra_env": {},
+  "rc": 143,
+  "uid": 1001,
+  "start": "2026-12-05T23:22:54.820076+00:00",
+  "end": "2026-12-05T23:27:14.174547+00:00",
+  "status_after": ""
+}

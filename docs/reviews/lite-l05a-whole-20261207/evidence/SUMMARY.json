@@ -1,0 +1,177 @@
+{
+  "SOURCE": "e10a7dbbfb1ff52b021a06af5cf18084efa4c742",
+  "canonical_rc": 0,
+  "start": "2026-12-07T19:08:02.335907+00:00",
+  "end": "2026-12-07T19:20:16.281014+00:00",
+  "profiles": [
+    {
+      "actual": 1581,
+      "actual_SH_DRIVER": "claude",
+      "expected": 1581,
+      "files": 115,
+      "groups": [
+        1569,
+        12
+      ],
+      "profile": "claude",
+      "rc": 0
+    },
+    {
+      "actual": 1581,
+      "actual_SH_DRIVER": "codex",
+      "expected": 1581,
+      "files": 115,
+      "groups": [
+        1569,
+        12
+      ],
+      "profile": "codex",
+      "rc": 0
+    }
+  ],
+  "kernel_named_tests": 41,
+  "kernel_executions_in_canonical": 82,
+  "coverage_requirements": 8,
+  "coverage_scenarios": 15,
+  "targeted_tests_each_profile": 46,
+  "mutants": [
+    {
+      "name": "base-claim-once",
+      "test": "test_lite_terminal.LedgerTests.test_unknown_enter_never_reclaimed",
+      "marker": "L05_UNKNOWN_ENTER_NO_REPLAY",
+      "rc": 1,
+      "business_red": true
+    },
+    {
+      "name": "base-claim-hash",
+      "test": "test_lite_terminal.LedgerTests.test_payload_hash_checked_at_claim",
+      "marker": "L05_SEQ_BODY_IMMUTABLE",
+      "rc": 1,
+      "business_red": true
+    },
+    {
+      "name": "base-first-snapshot",
+      "test": "test_lite_terminal.BoundKernelTests.test_first_activity_snapshot_required",
+      "marker": "L05_UNKNOWN_ACTIVITY_NOT_FAST_PERMISSION",
+      "rc": 1,
+      "business_red": true
+    },
+    {
+      "name": "base-control-gap",
+      "test": "test_lite_terminal.BoundKernelTests.test_control_gap_closes_unknown_activity_but_full_snapshot_can_jump",
+      "marker": "L05_CONTROL_GAP_NO_FAST_GUESS",
+      "rc": 1,
+      "business_red": true
+    },
+    {
+      "name": "base-rotation-lock",
+      "test": "test_lite_terminal.BoundKernelTests.test_rotation_waits_for_claimed_io_and_never_moves_old_bytes",
+      "marker": "L05_WRITER_ROTATION_USES_PHYSICAL_LOCK",
+      "rc": 1,
+      "business_red": true
+    },
+    {
+      "name": "base-post-probe-current",
+      "test": "test_lite_terminal.BoundKernelTests.test_probe_starting_delivery_defers_human_before_first_byte",
+      "marker": "L05_NEW_DELIVERY_DURING_PROBE_DEFERRED",
+      "rc": 1,
+      "business_red": true
+    },
+    {
+      "name": "base-coordinator-epoch",
+      "test": "test_lite_terminal.BoundKernelTests.test_original_coordinator_rotation_writes_no_old_input",
+      "marker": "L05_EXTERNAL_RECONNECT_OLD_INPUT_ZERO_BYTES",
+      "rc": 1,
+      "business_red": true
+    },
+    {
+      "name": "raw-deadline-3s",
+      "test": "raw_a_review_probe.RawAProbe.test_deadline_returns_each_key_at_two_seconds",
+      "marker": "L05_RAW_HARD_2S_EACH_SEQ_RETURNED",
+      "rc": 1,
+      "business_red": true
+    },
+    {
+      "name": "raw-expired-replay",
+      "test": "raw_a_review_probe.RawAProbe.test_expired_enter_is_not_written_by_timeout_or_late_finish",
+      "marker": "L05_RAW_EXPIRED_ENTER_NEVER_REPLAYED",
+      "rc": 1,
+      "business_red": true
+    },
+    {
+      "name": "raw-unknown-to-unapplied",
+      "test": "test_lite_terminal.RawKernelTests.test_started_write_unknown_queued_keys_unapplied_and_late_success_stays_unknown",
+      "marker": "L05_RAW_STARTED_TIMEOUT_IS_UNKNOWN",
+      "rc": 1,
+      "business_red": true
+    },
+    {
+      "name": "raw-late-success-overwrites",
+      "test": "test_lite_terminal.RawKernelTests.test_started_write_unknown_queued_keys_unapplied_and_late_success_stays_unknown",
+      "marker": "L05_RAW_LATE_SUCCESS_CANNOT_REWRITE_UNKNOWN",
+      "rc": 1,
+      "business_red": true
+    },
+    {
+      "name": "raw-buffer-8k",
+      "test": "test_lite_terminal.RawKernelTests.test_four_kib_limit_does_not_silently_discard_existing_keys",
+      "marker": "L05_RAW_MAX_4096_BYTES",
+      "rc": 1,
+      "business_red": true
+    },
+    {
+      "name": "raw-claim-replay",
+      "test": "test_lite_terminal.LedgerTests.test_unknown_enter_never_reclaimed",
+      "marker": "L05_UNKNOWN_ENTER_NO_REPLAY",
+      "rc": 1,
+      "business_red": true
+    },
+    {
+      "name": "raw-claim-hash",
+      "test": "test_lite_terminal.LedgerTests.test_payload_hash_checked_at_claim",
+      "marker": "L05_SEQ_BODY_IMMUTABLE",
+      "rc": 1,
+      "business_red": true
+    },
+    {
+      "name": "raw-no-independent-timer",
+      "test": "test_lite_terminal.RawKernelTests.test_real_timer_returns_held_keys_without_polling",
+      "marker": "L05_RAW_TIMER_EXPIRES_WITHOUT_POLL",
+      "rc": 1,
+      "business_red": true
+    },
+    {
+      "name": "raw-mode-crossing",
+      "test": "test_lite_terminal.RawKernelTests.test_mode_is_immutable_for_same_seq",
+      "marker": "L05_RAW_MODE_CHANGE_NOT_AUTHORITY",
+      "rc": 1,
+      "business_red": true
+    },
+    {
+      "name": "raw-default-on",
+      "test": "whole_review_probe.WholeProbe.test_raw_default_off",
+      "marker": "L05_WHOLE_RAW_DEFAULT_DISABLED",
+      "rc": 1,
+      "business_red": true
+    },
+    {
+      "name": "unknown-offers-resend",
+      "test": "whole_review_probe.WholeProbe.test_unknown_does_not_offer_resend",
+      "marker": "L05_WHOLE_UNKNOWN_NO_RESEND",
+      "rc": 1,
+      "business_red": true
+    },
+    {
+      "name": "unbounded-result-slots",
+      "test": "whole_review_probe.WholeProbe.test_unacked_results_bound_admission",
+      "marker": "L05_WHOLE_UNACKED_RESULTS_BOUND_ADMISSION",
+      "rc": 1,
+      "business_red": true
+    }
+  ],
+  "restored_pass": 46,
+  "portable_pass": 46,
+  "openspec_rc": 0,
+  "independent_acceptance": "PENDING_K31",
+  "scope": "approved independent input safety kernel; actual C1/CLI/WAN/first-injection BLOCKED L04/P2f"
+}

@@ -2,6 +2,9 @@ package m8
 
 import (
 	"context"
+	"crypto/sha256"
+	_ "embed"
+	"encoding/base64"
 	"encoding/json"
 	"html/template"
 	"net/http"
@@ -54,7 +57,10 @@ func (h *Hub) HandleExternalConsoleSession(w http.ResponseWriter, r *http.Reques
 	_ = json.NewEncoder(w).Encode(snapshot)
 }
 
-var externalConsolePage = template.Must(template.New("external").Parse(`<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>本人会话</title><h1>本人会话</h1><p id=ownSeat>{{.Name}}</p><p>终端暂未连接。</p><form method=post action="/api/console/ext/{{.SeatID}}/logout"><button>退出登录</button></form>`))
+//go:embed assets/lite-readonly-view.js
+var externalConsoleReadOnlyScript string
+
+var externalConsolePage = template.Must(template.New("external").Parse(`<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>本人会话</title><h1>本人会话</h1><p id=ownSeat>{{.Name}}</p><section data-lite-readonly data-seat-id="{{.SeatID}}" aria-label="本人只读终端"><p data-terminal-status role=status>终端暂未连接。只读框架，真实帧源尚未接通。</p><pre data-terminal-screen aria-label="只读终端画面"></pre></section><form method=post action="/api/console/ext/{{.SeatID}}/logout"><button>退出登录</button></form><script>{{.Script}}</script>`))
 
 func (h *Hub) HandleExternalConsolePage(w http.ResponseWriter, r *http.Request) {
 	snapshot, ok := externalConsoleSnapshot(r)
@@ -64,7 +70,13 @@ func (h *Hub) HandleExternalConsolePage(w http.ResponseWriter, r *http.Request) 
 	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("Referrer-Policy", "same-origin")
-	_ = externalConsolePage.Execute(w, snapshot)
+	// Only these compiled, non-user-controlled script bytes receive CSP permission.
+	digest := sha256.Sum256([]byte(externalConsoleReadOnlyScript))
+	w.Header().Set("Content-Security-Policy", "default-src 'none'; script-src 'sha256-"+base64.StdEncoding.EncodeToString(digest[:])+"'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")
+	_ = externalConsolePage.Execute(w, struct {
+		extconsole.Snapshot
+		Script template.JS
+	}{snapshot, template.JS(externalConsoleReadOnlyScript)})
 }
 
 func (h *Hub) HandleExternalConsoleLogout(w http.ResponseWriter, r *http.Request) {
@@ -82,9 +94,13 @@ func (h *Hub) HandleExternalConsoleLogout(w http.ResponseWriter, r *http.Request
 }
 
 func (h *Hub) RegisterExternalConsoleRoutes(mux httpapi.Mux) {
-	if h.ExternalConsoleLogin != nil {
-		h.ExternalConsoleLogin.Register(mux)
+	// R53 publishes both components only after successful enabled assembly.
+	// Keep the default-off registry identical to main, rather than registering
+	// dormant handlers whose authentication wrapper merely returns 404.
+	if h.ExternalConsole == nil || h.ExternalConsoleLogin == nil {
+		return
 	}
+	h.ExternalConsoleLogin.Register(mux)
 	mux.HandleFunc("GET /console/ext/{seatID}", h.RequireExternalConsolePrincipal(h.HandleExternalConsolePage))
 	mux.HandleFunc("GET /api/console/ext/{seatID}/session", h.RequireExternalConsolePrincipal(h.HandleExternalConsoleSession))
 	mux.HandleFunc("POST /api/console/ext/{seatID}/logout", h.RequireExternalConsolePrincipal(h.HandleExternalConsoleLogout))

@@ -1,0 +1,14 @@
+{
+  "SOURCE": "2995607f5592f9ec25d718d8d394ddef42b44672",
+  "cwd": "/data/ai-dev-data/wt-coder56-lite-helper-impl-20261204",
+  "cmd": [
+    "python3",
+    "docs/reviews/lite-helper-l02-20261204/F-L02-EVID-01-VALIDATION/VERIFY.py"
+  ],
+  "extra_env": {},
+  "rc": 1,
+  "uid": 1001,
+  "start": "2026-12-05T21:58:11.605259+00:00",
+  "end": "2026-12-05T21:58:11.702552+00:00",
+  "status_after": " M cmd/workpulse/console_routes_test.go\n M cmd/workpulse/r53_extseat.go\n M internal/m8/external_console_auth.go\n M openspec/changes/ext-helper-lite-l03/context.md\n M openspec/changes/ext-helper-lite-l03/design.md\n M openspec/changes/ext-helper-lite-l03/proposal.md\n M openspec/changes/ext-helper-lite-l03/specs/lite-external-console/spec.md\n M openspec/changes/ext-helper-lite-l03/tasks.md\n?? cmd/workpulse/lite_ext_routes_test.go\n?? cmd/workpulse/testdata/lite_ext_routes_main_c3423c47.json\n?? docs/implementation/ext-helper-lite/L05-INDEPENDENT-PLAN.md\n?? internal/m8/external_console_routes_test.go\n"
+}

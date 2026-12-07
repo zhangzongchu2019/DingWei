@@ -1,0 +1,56 @@
+[
+  {
+    "name": "unconditional-registration",
+    "native_rc": 1,
+    "marker": "LITE_EXT_DEFAULT_OFF_MAIN_ROUTE_TABLE",
+    "business_red": true
+  },
+  {
+    "name": "remove-service-ready-gate",
+    "native_rc": 1,
+    "marker": "LITE_EXT_PARTIAL_ASSEMBLY_ROUTES_ZERO",
+    "business_red": true
+  },
+  {
+    "name": "remove-login-ready-gate",
+    "native_rc": 1,
+    "marker": "LITE_EXT_PARTIAL_ASSEMBLY_ROUTES_ZERO",
+    "business_red": true
+  },
+  {
+    "name": "omit-enabled-page",
+    "native_rc": 1,
+    "marker": "LITE_EXT_ENABLED_ROUTE_PRESENT",
+    "business_red": true
+  },
+  {
+    "name": "omit-enabled-session",
+    "native_rc": 1,
+    "marker": "LITE_EXT_ENABLED_ROUTE_PRESENT",
+    "business_red": true
+  },
+  {
+    "name": "omit-enabled-logout",
+    "native_rc": 1,
+    "marker": "LITE_EXT_ENABLED_ROUTE_PRESENT",
+    "business_red": true
+  },
+  {
+    "name": "cross-seat-guard-uses-own-seat",
+    "native_rc": 1,
+    "marker": "LITE_EXT_ENABLED_CROSS_SEAT_DENIED",
+    "business_red": true
+  },
+  {
+    "name": "publish-before-all-admissions",
+    "native_rc": 1,
+    "marker": "LITE_EXT_FAILED_ASSEMBLY_ROUTES_ZERO",
+    "business_red": true
+  },
+  {
+    "name": "publish-before-final-seat-admission",
+    "native_rc": 1,
+    "marker": "LITE_EXT_FAILED_ASSEMBLY_ROUTES_ZERO",
+    "business_red": true
+  }
+]

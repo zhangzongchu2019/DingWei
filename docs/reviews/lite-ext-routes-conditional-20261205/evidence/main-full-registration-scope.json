@@ -1,0 +1,275 @@
+{
+  "main": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+  "SOURCE": "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28",
+  "production_cmd_files": [
+    {
+      "path": "cmd/workpulse/bootstrap_admin.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "e780bed1fe17174f5f1432811311e1f25e587300",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "e780bed1fe17174f5f1432811311e1f25e587300"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/console_routes.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "d69ad80fd03a18b310debc404f3f7c357e4cbccf",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "2e7afa03e4858c84ea58f16187e0f7b3dd1d5887"
+      },
+      "identical": false
+    },
+    {
+      "path": "cmd/workpulse/console_seed.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "f824d954d1ecd0a51585d604c380fba6b60e199e",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "f824d954d1ecd0a51585d604c380fba6b60e199e"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/default_rules.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "0533dda62ea682c1b4ef4c26a7e60a9b067feb1b",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "0533dda62ea682c1b4ef4c26a7e60a9b067feb1b"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/delivery_archive_cli.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "85da35c2942d0984a9123c28908e836c743a7629",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "85da35c2942d0984a9123c28908e836c743a7629"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/external_send.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "e786c988e079103c6217588169151718f88c41fc",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "e786c988e079103c6217588169151718f88c41fc"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/feishu_account.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "0ed1b1abcefd54b4b67531730eb26ff790e23e61",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "0ed1b1abcefd54b4b67531730eb26ff790e23e61"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/feishu_contacts.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "664166640ad06c99c177395083e2501ea88b12c9",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "664166640ad06c99c177395083e2501ea88b12c9"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/feishu_reply_route.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "cd95c5e718111b4cefe6ad7a524e94ff358aa534",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "cd95c5e718111b4cefe6ad7a524e94ff358aa534"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/hardening.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "ee9053dfc13bea6da903cd4ccf65afe3aeda086b",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "ee9053dfc13bea6da903cd4ccf65afe3aeda086b"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/helper_update_cli.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "3d442fd5b532b26101c5fedde3cbf78783233b66",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "3d442fd5b532b26101c5fedde3cbf78783233b66"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/hosted_access.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "f28495fa22456a254a8c26117237950f99e42e88",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "f28495fa22456a254a8c26117237950f99e42e88"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/hosted_admin.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "8db512e72deb3c20fc05c153b7499dd10d03146d",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "8db512e72deb3c20fc05c153b7499dd10d03146d"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/hosted_node_routes.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "8bfea8bde3dbd74251e4d869b9e4bf07c655c64a",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "8bfea8bde3dbd74251e4d869b9e4bf07c655c64a"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/hosted_quota_routes.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "2128923ddb4fb8e0ab7dad37969b4c0e7e9df224",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "2128923ddb4fb8e0ab7dad37969b4c0e7e9df224"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/hosted_routes.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "13a3edcf5abe8a645c3d199676fe2491db1c533c",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "13a3edcf5abe8a645c3d199676fe2491db1c533c"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/internal_notify.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "344ca9ae1dc7b4a56b85d103c952bd2106d1a96d",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "344ca9ae1dc7b4a56b85d103c952bd2106d1a96d"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/legacy_spec_freeze.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "babfc49cbdf5960403daf98ab41cad2285de67ad",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "babfc49cbdf5960403daf98ab41cad2285de67ad"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/main.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "1e3e2fc45beefdec85c9f244cb97deaa8ed444c5",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "1e3e2fc45beefdec85c9f244cb97deaa8ed444c5"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/mcpgw.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "0e68efc865e778d613fb7c44eb6c5a80c4843e57",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "0e68efc865e778d613fb7c44eb6c5a80c4843e57"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/mcpgw_dcr.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "3fd6739a902dac565fa22558e58b3b93132655c9",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "3fd6739a902dac565fa22558e58b3b93132655c9"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/newplat.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "06680052e005dec28ba2f54db9ca80d1d6d20b91",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "06680052e005dec28ba2f54db9ca80d1d6d20b91"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/newplat_hosted.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "3617a463093b45069242556a369e91cbf9ff71fe",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "3617a463093b45069242556a369e91cbf9ff71fe"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/newplat_hosted_identity.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "057cd9691163af03e981185f0313b1a4c5e59e6c",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "057cd9691163af03e981185f0313b1a4c5e59e6c"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/outbound_retention.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "d88685cac7cf5def4b34fa4913b95721abd73b31",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "d88685cac7cf5def4b34fa4913b95721abd73b31"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/pilot_question_feishu.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "3746bdd76cba74e5c6445b04a8437db6cd739d51",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "3746bdd76cba74e5c6445b04a8437db6cd739d51"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/promote_admin.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "337aee67ece433270f44a5f17aaa14b1c8ce0f4d",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "337aee67ece433270f44a5f17aaa14b1c8ce0f4d"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/provision_retired.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "92deebf617ac8ef1154841c9d0754ee0840f4a88",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "92deebf617ac8ef1154841c9d0754ee0840f4a88"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/r53_extseat.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "46440f402901d3eb5f8ae8554846fa902f14c8fe",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "04a6296ff747599f274b516d7e7ffa5b07d66e64"
+      },
+      "identical": false
+    },
+    {
+      "path": "cmd/workpulse/r9_pm_feishu.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "c8d9184c8684a7f09d36a3582eaf93782e68444f",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "c8d9184c8684a7f09d36a3582eaf93782e68444f"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/reset_password.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "4b0521e46e7b4ba0dcb889012286e81640edaf1c",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "4b0521e46e7b4ba0dcb889012286e81640edaf1c"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/shutdown.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "d0cf4eaab5fdfe759a7571ae048075efb39a053a",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "d0cf4eaab5fdfe759a7571ae048075efb39a053a"
+      },
+      "identical": true
+    },
+    {
+      "path": "cmd/workpulse/spec_clarification.go",
+      "blobs": {
+        "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c": "f064743731c3d293beefd33bbef1d7f14220ae72",
+        "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28": "f064743731c3d293beefd33bbef1d7f14220ae72"
+      },
+      "identical": true
+    }
+  ],
+  "different": [
+    "cmd/workpulse/console_routes.go",
+    "cmd/workpulse/r53_extseat.go"
+  ],
+  "proof_boundary": "Measured full wireNewPlatform+registerConsoleRoutes tables (N3=222, legacy=195). All other cmd/workpulse production registration code, including main.go/newplat.go, is byte-identical to frozen main. console_routes.go adds only the external registration call; disabled wireR53 returns before construction or registration, and the new external call registers zero. Therefore all changed registry paths are measured and the remaining main registry is unchanged; no claim that the complete production run() process was booted."
+}

@@ -1,0 +1,23 @@
+{
+  "SOURCE": "22ab4fbff901f5568f231bcf5ccc931937282260",
+  "cwd": "/data/ai-dev-data/c56-lite-l05a-scratch/mutation",
+  "cmd": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/sessionhelper/tests",
+    "-p",
+    "test_lite_terminal.py",
+    "-v"
+  ],
+  "extra_env": {
+    "PYTHONPATH": "tools/sessionhelper"
+  },
+  "rc": 0,
+  "uid": 1001,
+  "start": "2026-12-05T23:17:59.538000+00:00",
+  "end": "2026-12-05T23:17:59.917228+00:00",
+  "status_after": ""
+}

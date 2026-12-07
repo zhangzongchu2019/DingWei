@@ -1,0 +1,11 @@
+from pathlib import Path
+import subprocess,json,datetime,sys
+R=Path('/data/ai-dev-data/wt-coder56-lite-helper-impl-20261204');E=Path(__file__).resolve().parent
+branch='coder56solzzc/lite-helper-impl-20261204';label=sys.argv[1]
+head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip()
+r=subprocess.run(['git','push','origin','HEAD:refs/heads/'+branch],cwd=R,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);(E/(label+'-push.log')).write_bytes(r.stdout);assert r.returncode==0,r.stdout.decode()
+remote=subprocess.check_output(['git','ls-remote','--heads','origin',branch],cwd=R,text=True);(E/(label+'-ls-remote.txt')).write_text(remote);assert remote.split()[0]==head;print('PUSH_LSREMOTE_OK',head,flush=True)
+url=subprocess.check_output(['git','config','--get','remote.origin.url'],cwd=R,text=True).strip();S=Path('/data/ai-dev-data/c56-lite-l05a-whole-scratch')/('fresh-'+label);assert not S.exists()
+r=subprocess.run(['git','clone','--filter=blob:none','--sparse','--single-branch','--branch',branch,url,str(S)],stdout=subprocess.PIPE,stderr=subprocess.STDOUT);(E/(label+'-clone.log')).write_bytes(r.stdout);assert r.returncode==0,r.stdout.decode();subprocess.run(['git','sparse-checkout','set','docs/reviews/lite-l05a-whole-20261207'],cwd=S,check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE);assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=S,text=True).strip()==head
+D=S/'docs/reviews/lite-l05a-whole-20261207';v=subprocess.run(['python3',str(D/'VERIFY.py'),'--git-head'],cwd=S,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);(E/(label+'-verify.log')).write_bytes(v.stdout);a=subprocess.run(['sha256sum','--strict','-c','SHA256SUMS'],cwd=D,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);(E/(label+'-sha.log')).write_bytes(a.stdout);assert v.returncode==a.returncode==0,(v.stdout.decode(),a.stdout.decode())
+j={'tip':head,'verify_rc':v.returncode,'sha_strict_rc':a.returncode,'checked_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sha_items':len(a.stdout.splitlines()),'status':subprocess.check_output(['git','status','--porcelain'],cwd=S,text=True)};assert j['status']=='';(E/('FRESH-'+label.upper()+'.json')).write_text(json.dumps(j,indent=2)+'\n');print(json.dumps(j));print(v.stdout.decode())

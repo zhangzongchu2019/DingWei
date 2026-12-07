@@ -1,0 +1,12 @@
+{
+  "changed": "internal/m8",
+  "method": "go list full repository .Deps reverse closure",
+  "packages": [
+    "./cmd/workpulse",
+    "./internal/admin",
+    "./internal/m8",
+    "./view-service/console-hosted-page-fixture",
+    "./view-service/console-pwa-handler-fixture",
+    "./view-service/lite-external-console-fixture"
+  ]
+}

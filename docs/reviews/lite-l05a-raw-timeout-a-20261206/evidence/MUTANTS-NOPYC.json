@@ -1,0 +1,65 @@
+[
+  {
+    "name": "deadline-3s",
+    "test": "raw_a_review_probe.RawAProbe.test_deadline_returns_each_key_at_two_seconds",
+    "marker": "L05_RAW_HARD_2S_EACH_SEQ_RETURNED",
+    "rc": 1,
+    "business_red": true
+  },
+  {
+    "name": "expired-replay",
+    "test": "raw_a_review_probe.RawAProbe.test_expired_enter_is_not_written_by_timeout_or_late_finish",
+    "marker": "L05_RAW_EXPIRED_ENTER_NEVER_REPLAYED",
+    "rc": 1,
+    "business_red": true
+  },
+  {
+    "name": "unknown-to-unapplied",
+    "test": "test_lite_terminal.RawKernelTests.test_started_write_unknown_queued_keys_unapplied_and_late_success_stays_unknown",
+    "marker": "L05_RAW_STARTED_TIMEOUT_IS_UNKNOWN",
+    "rc": 1,
+    "business_red": true
+  },
+  {
+    "name": "late-success-overwrites",
+    "test": "test_lite_terminal.RawKernelTests.test_started_write_unknown_queued_keys_unapplied_and_late_success_stays_unknown",
+    "marker": "L05_RAW_LATE_SUCCESS_CANNOT_REWRITE_UNKNOWN",
+    "rc": 1,
+    "business_red": true
+  },
+  {
+    "name": "buffer-8k",
+    "test": "test_lite_terminal.RawKernelTests.test_four_kib_limit_does_not_silently_discard_existing_keys",
+    "marker": "L05_RAW_MAX_4096_BYTES",
+    "rc": 1,
+    "business_red": true
+  },
+  {
+    "name": "claim-replay",
+    "test": "test_lite_terminal.LedgerTests.test_unknown_enter_never_reclaimed",
+    "marker": "L05_UNKNOWN_ENTER_NO_REPLAY",
+    "rc": 1,
+    "business_red": true
+  },
+  {
+    "name": "claim-hash",
+    "test": "test_lite_terminal.LedgerTests.test_payload_hash_checked_at_claim",
+    "marker": "L05_SEQ_BODY_IMMUTABLE",
+    "rc": 1,
+    "business_red": true
+  },
+  {
+    "name": "no-independent-timer",
+    "test": "test_lite_terminal.RawKernelTests.test_real_timer_returns_held_keys_without_polling",
+    "marker": "L05_RAW_TIMER_EXPIRES_WITHOUT_POLL",
+    "rc": 1,
+    "business_red": true
+  },
+  {
+    "name": "mode-crossing",
+    "test": "test_lite_terminal.RawKernelTests.test_mode_is_immutable_for_same_seq",
+    "marker": "L05_RAW_MODE_CHANGE_NOT_AUTHORITY",
+    "rc": 1,
+    "business_red": true
+  }
+]

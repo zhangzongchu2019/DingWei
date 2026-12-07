@@ -1,0 +1,31 @@
+{
+  "SOURCE": "d1b45325ced511132447e5c83dff33cf4fad7e79",
+  "parent": "8fa1255613804bd97bb42713c3a48e20d25c837c",
+  "paths": [
+    "docs/design/ext-helper-lite/L05-RAW-TIMEOUT-ADDENDUM.md",
+    "openspec/changes/ext-helper-lite-l05a/design.md",
+    "openspec/changes/ext-helper-lite-l05a/proposal.md",
+    "openspec/changes/ext-helper-lite-l05a/specs/lite-terminal-input/spec.md",
+    "openspec/changes/ext-helper-lite-l05a/tasks.md",
+    "tools/sessionhelper/sessionhelper/lite_terminal.py",
+    "tools/sessionhelper/tests/test_lite_terminal.py"
+  ],
+  "unchanged_original_blobs": {
+    "tools/sessionhelper/sessionhelper/cli.py": {
+      "8fa1255613804bd97bb42713c3a48e20d25c837c": "97a745673ee3d2440fdaf6ad1ba06dbbb7e849bd",
+      "d1b45325ced511132447e5c83dff33cf4fad7e79": "97a745673ee3d2440fdaf6ad1ba06dbbb7e849bd"
+    },
+    "tools/sessionhelper/sessionhelper/injection_safety.py": {
+      "8fa1255613804bd97bb42713c3a48e20d25c837c": "e1a65f6907c2aad0a208b01cdec8ee862854f393",
+      "d1b45325ced511132447e5c83dff33cf4fad7e79": "e1a65f6907c2aad0a208b01cdec8ee862854f393"
+    },
+    "tools/sessionhelper/sessionhelper/app.py": {
+      "8fa1255613804bd97bb42713c3a48e20d25c837c": "1043e64473e46888e5a8ecd3b41faf22c4dad2c2",
+      "d1b45325ced511132447e5c83dff33cf4fad7e79": "1043e64473e46888e5a8ecd3b41faf22c4dad2c2"
+    },
+    "tools/sessionhelper/sessionhelper/launch.py": {
+      "8fa1255613804bd97bb42713c3a48e20d25c837c": "e547a8953023209ffc9e3002fa08e07a133cdd35",
+      "d1b45325ced511132447e5c83dff33cf4fad7e79": "e547a8953023209ffc9e3002fa08e07a133cdd35"
+    }
+  }
+}

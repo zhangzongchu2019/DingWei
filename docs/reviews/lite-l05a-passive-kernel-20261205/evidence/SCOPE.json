@@ -1,0 +1,47 @@
+{
+  "parent": "1f0f9be3b9433e78852f841bdcb96b54ac9580be",
+  "SOURCE": "366910b3e16e3b881b8ed8c0a8171f2dc2d447df",
+  "paths": [
+    "deploy/test_build_entrypoints.py",
+    "openspec/changes/ext-helper-lite-l05a/context.md",
+    "openspec/changes/ext-helper-lite-l05a/design.md",
+    "openspec/changes/ext-helper-lite-l05a/proposal.md",
+    "openspec/changes/ext-helper-lite-l05a/specs/lite-terminal-input/context.md",
+    "openspec/changes/ext-helper-lite-l05a/specs/lite-terminal-input/spec.md",
+    "openspec/changes/ext-helper-lite-l05a/tasks.md",
+    "scripts/helper-test-files.txt",
+    "tools/sessionhelper/sessionhelper/lite_terminal.py",
+    "tools/sessionhelper/tests/test_lite_terminal.py"
+  ],
+  "runtime_imports_of_new_library": [],
+  "mutation_restored_status": "",
+  "unchanged_original_blobs": {
+    "tools/sessionhelper/sessionhelper/cli.py": {
+      "1f0f9be3b9433e78852f841bdcb96b54ac9580be": "97a745673ee3d2440fdaf6ad1ba06dbbb7e849bd",
+      "366910b3e16e3b881b8ed8c0a8171f2dc2d447df": "97a745673ee3d2440fdaf6ad1ba06dbbb7e849bd"
+    },
+    "tools/sessionhelper/sessionhelper/injection_safety.py": {
+      "1f0f9be3b9433e78852f841bdcb96b54ac9580be": "e1a65f6907c2aad0a208b01cdec8ee862854f393",
+      "366910b3e16e3b881b8ed8c0a8171f2dc2d447df": "e1a65f6907c2aad0a208b01cdec8ee862854f393"
+    },
+    "tools/sessionhelper/sessionhelper/app.py": {
+      "1f0f9be3b9433e78852f841bdcb96b54ac9580be": "1043e64473e46888e5a8ecd3b41faf22c4dad2c2",
+      "366910b3e16e3b881b8ed8c0a8171f2dc2d447df": "1043e64473e46888e5a8ecd3b41faf22c4dad2c2"
+    },
+    "tools/sessionhelper/sessionhelper/launch.py": {
+      "1f0f9be3b9433e78852f841bdcb96b54ac9580be": "e547a8953023209ffc9e3002fa08e07a133cdd35",
+      "366910b3e16e3b881b8ed8c0a8171f2dc2d447df": "e547a8953023209ffc9e3002fa08e07a133cdd35"
+    }
+  },
+  "runtime_import_search": {
+    "command": [
+      "rg",
+      "-n",
+      "(from[ .]+lite_terminal|from[ .]+sessionhelper[.]lite_terminal|import[ ]+lite_terminal|import[ ]+sessionhelper[.]lite_terminal)",
+      "tools/sessionhelper/sessionhelper"
+    ],
+    "rc": 1,
+    "stdout": "",
+    "meaning": "no runtime assembly imports passive library"
+  }
+}

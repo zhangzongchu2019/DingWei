@@ -13,3 +13,7 @@
 SOURCE 6a28dbda97cf34c3a2333f0e03be37775c4452d9已追加合并r71结项main c3423c47，完整门与原始红项见docs/reviews/lite-helper-l03-20261204/REPORT.md。0126明确确认且只增新表。执行环境为本席隔离scratch及既有PG18.3/OpenSpec1.16.0/锁定Python/Playwright，不安装依赖；未做真实飞书/旧Hub HTTP服务启动/后续片或部署。
 
 2026-12-04 O-EXT-CAP-OUTAGE-FIXTURE-RACE：原两边日志仍位于本change报告evidence/race-existing-fixture-*.log.gz固定8afe；命名与独立修复分支/证据坐标见docs/reviews/lite-helper-l03-20261204/OUTAGE-FIXTURE-RACE-RULING.md。产品SOURCE、DDL、测试与原native门均不变。
+
+## L03-007（2026-12-05）
+
+组长新增条件注册要求，参照KB B4-R2 58a1c3d7e；代码仍在m8/external_console_auth.go、cmd/workpulse/r53_extseat.go。新增完整真实注册表对照cmd/workpulse/lite_ext_routes_test.go及testdata/lite_ext_routes_main_c3423c47.json（旧195/N3 222，固定main c3423c47真实注册器提取），m8组件缺失测试external_console_routes_test.go。完整默认关闭行为以零注册与整表相同替代旧handler404口径；直接调用防御保留。

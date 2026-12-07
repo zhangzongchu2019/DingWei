@@ -16,3 +16,7 @@ OAuth状态绑定随机一次性state和同浏览器HttpOnly cookie、固定服�
 CSP追加：原生form重定向到飞书也受form-action约束。NewLogin只格式化既有OAuthClient URL取得固定授权origin（不发请求/不建state），Page的form-action仅self+该origin，Start返回origin也必须逐字相同；default-src仍none，普通选择/退出form仍仅self。跨源假身份服务是第二个隔离TLS loopback origin，修前两引擎具名红、修后两引擎绿。
 
 SOURCE 6a28dbda97cf34c3a2333f0e03be37775c4452d9已追加合并r71结项main c3423c47，完整门与原始红项见docs/reviews/lite-helper-l03-20261204/REPORT.md。0126明确确认且只增新表。执行环境为本席隔离scratch及既有PG18.3/OpenSpec1.16.0/锁定Python/Playwright，不安装依赖；未做真实飞书/旧Hub HTTP服务启动/后续片或部署。
+
+## L03-007 路由注册收口（2026-12-05）
+
+来源：组长 S-LITE-EXT-ROUTES-CONDITIONAL。沿用 KB B4-R2 的成功装配标记方式；只有完整 R53 成功装配才公布服务/登录组件，注册器同时要求两者。把 handler 内 fail-closed 与路由零注册分别检验；晚期 worker 准入失败不能提前暴露 Console 组件。默认关与固定 main 整表对照，不只检查 HTTP 404。详细文件/门/期限见 L05-INDEPENDENT-PLAN.md。

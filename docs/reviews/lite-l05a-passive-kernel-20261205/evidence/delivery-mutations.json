@@ -1,0 +1,51 @@
+[
+  {
+    "name": "claim-once",
+    "test": "LedgerTests.test_unknown_enter_never_reclaimed",
+    "assertion": "L05_UNKNOWN_ENTER_NO_REPLAY",
+    "rc": 1,
+    "business_red": true
+  },
+  {
+    "name": "claim-hash",
+    "test": "LedgerTests.test_payload_hash_checked_at_claim",
+    "assertion": "L05_SEQ_BODY_IMMUTABLE",
+    "rc": 1,
+    "business_red": true
+  },
+  {
+    "name": "first-snapshot",
+    "test": "BoundKernelTests.test_first_activity_snapshot_required",
+    "assertion": "L05_UNKNOWN_ACTIVITY_NOT_FAST_PERMISSION",
+    "rc": 1,
+    "business_red": true
+  },
+  {
+    "name": "control-gap",
+    "test": "BoundKernelTests.test_control_gap_closes_unknown_activity_but_full_snapshot_can_jump",
+    "assertion": "L05_CONTROL_GAP_NO_FAST_GUESS",
+    "rc": 1,
+    "business_red": true
+  },
+  {
+    "name": "rotation-lock",
+    "test": "BoundKernelTests.test_rotation_waits_for_claimed_io_and_never_moves_old_bytes",
+    "assertion": "L05_WRITER_ROTATION_USES_PHYSICAL_LOCK",
+    "rc": 1,
+    "business_red": true
+  },
+  {
+    "name": "post-probe-current",
+    "test": "BoundKernelTests.test_probe_starting_delivery_defers_human_before_first_byte",
+    "assertion": "L05_NEW_DELIVERY_DURING_PROBE_DEFERRED",
+    "rc": 1,
+    "business_red": true
+  },
+  {
+    "name": "coordinator-epoch",
+    "test": "BoundKernelTests.test_original_coordinator_rotation_writes_no_old_input",
+    "assertion": "L05_EXTERNAL_RECONNECT_OLD_INPUT_ZERO_BYTES",
+    "rc": 1,
+    "business_red": true
+  }
+]

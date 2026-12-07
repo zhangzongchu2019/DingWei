@@ -1,0 +1,10 @@
+{
+  "SOURCE": "b790d6d6b4a729a72d18a2037fb4d5b6332eaf28",
+  "before": "2995607f5592f9ec25d718d8d394ddef42b44672",
+  "main": "c3423c47eb96ea5a8cce83d4105c3cddf7793b6c",
+  "docs_O_INC_fix": "94c5087bfdd8c6e1e7f94fbe69d41b02074f6180",
+  "scope": "conditional routes checkpoint, not L05 completion",
+  "GOMAXPROCS": 2,
+  "repository": "ssh://git@git.code.tencent.com/wego-ai/dingwei.git",
+  "branch": "coder56solzzc/lite-helper-impl-20261204"
+}
