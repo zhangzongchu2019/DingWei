@@ -1,0 +1,134 @@
+test_non_string_delivery_id_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_non_string_delivery_id_never_backfilled) ... 
+  test_non_string_delivery_id_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_non_string_delivery_id_never_backfilled) (variant=0) ... FAIL
+  test_non_string_delivery_id_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_non_string_delivery_id_never_backfilled) (variant=1) ... FAIL
+  test_non_string_delivery_id_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_non_string_delivery_id_never_backfilled) (variant=2) ... FAIL
+  test_non_string_delivery_id_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_non_string_delivery_id_never_backfilled) (variant=3) ... FAIL
+  test_non_string_delivery_id_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_non_string_delivery_id_never_backfilled) (variant=4) ... FAIL
+  test_non_string_delivery_id_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_non_string_delivery_id_never_backfilled) (variant=5) ... FAIL
+  test_non_string_delivery_id_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_non_string_delivery_id_never_backfilled) (variant=6) ... FAIL
+  test_non_string_delivery_id_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_non_string_delivery_id_never_backfilled) (variant=7) ... FAIL
+
+======================================================================
+FAIL: test_non_string_delivery_id_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_non_string_delivery_id_never_backfilled) (variant=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/is3/dw-null-ack/tools/sessionhelper/tests/test_null_ack_backfill.py", line 132, in test_non_string_delivery_id_never_backfilled
+    self.assertEqual(self.provenance(row), (None, None, None))
+AssertionError: Tuples differ: (2, 'driver', 1) != (None, None, None)
+
+First differing element 0:
+2
+None
+
+- (2, 'driver', 1)
++ (None, None, None)
+
+======================================================================
+FAIL: test_non_string_delivery_id_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_non_string_delivery_id_never_backfilled) (variant=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/is3/dw-null-ack/tools/sessionhelper/tests/test_null_ack_backfill.py", line 132, in test_non_string_delivery_id_never_backfilled
+    self.assertEqual(self.provenance(row), (None, None, None))
+AssertionError: Tuples differ: (2, 'driver', 1) != (None, None, None)
+
+First differing element 0:
+2
+None
+
+- (2, 'driver', 1)
++ (None, None, None)
+
+======================================================================
+FAIL: test_non_string_delivery_id_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_non_string_delivery_id_never_backfilled) (variant=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/is3/dw-null-ack/tools/sessionhelper/tests/test_null_ack_backfill.py", line 132, in test_non_string_delivery_id_never_backfilled
+    self.assertEqual(self.provenance(row), (None, None, None))
+AssertionError: Tuples differ: (2, 'driver', 1) != (None, None, None)
+
+First differing element 0:
+2
+None
+
+- (2, 'driver', 1)
++ (None, None, None)
+
+======================================================================
+FAIL: test_non_string_delivery_id_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_non_string_delivery_id_never_backfilled) (variant=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/is3/dw-null-ack/tools/sessionhelper/tests/test_null_ack_backfill.py", line 132, in test_non_string_delivery_id_never_backfilled
+    self.assertEqual(self.provenance(row), (None, None, None))
+AssertionError: Tuples differ: (2, 'driver', 1) != (None, None, None)
+
+First differing element 0:
+2
+None
+
+- (2, 'driver', 1)
++ (None, None, None)
+
+======================================================================
+FAIL: test_non_string_delivery_id_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_non_string_delivery_id_never_backfilled) (variant=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/is3/dw-null-ack/tools/sessionhelper/tests/test_null_ack_backfill.py", line 132, in test_non_string_delivery_id_never_backfilled
+    self.assertEqual(self.provenance(row), (None, None, None))
+AssertionError: Tuples differ: (2, 'driver', 1) != (None, None, None)
+
+First differing element 0:
+2
+None
+
+- (2, 'driver', 1)
++ (None, None, None)
+
+======================================================================
+FAIL: test_non_string_delivery_id_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_non_string_delivery_id_never_backfilled) (variant=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/is3/dw-null-ack/tools/sessionhelper/tests/test_null_ack_backfill.py", line 132, in test_non_string_delivery_id_never_backfilled
+    self.assertEqual(self.provenance(row), (None, None, None))
+AssertionError: Tuples differ: (2, 'driver', 1) != (None, None, None)
+
+First differing element 0:
+2
+None
+
+- (2, 'driver', 1)
++ (None, None, None)
+
+======================================================================
+FAIL: test_non_string_delivery_id_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_non_string_delivery_id_never_backfilled) (variant=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/is3/dw-null-ack/tools/sessionhelper/tests/test_null_ack_backfill.py", line 132, in test_non_string_delivery_id_never_backfilled
+    self.assertEqual(self.provenance(row), (None, None, None))
+AssertionError: Tuples differ: (2, 'driver', 1) != (None, None, None)
+
+First differing element 0:
+2
+None
+
+- (2, 'driver', 1)
++ (None, None, None)
+
+======================================================================
+FAIL: test_non_string_delivery_id_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_non_string_delivery_id_never_backfilled) (variant=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/is3/dw-null-ack/tools/sessionhelper/tests/test_null_ack_backfill.py", line 132, in test_non_string_delivery_id_never_backfilled
+    self.assertEqual(self.provenance(row), (None, None, None))
+AssertionError: Tuples differ: (2, 'driver', 1) != (None, None, None)
+
+First differing element 0:
+2
+None
+
+- (2, 'driver', 1)
++ (None, None, None)
+
+----------------------------------------------------------------------
+Ran 1 test in 1.178s
+
+FAILED (failures=8)

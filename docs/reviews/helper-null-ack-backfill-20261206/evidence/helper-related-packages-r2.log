@@ -1,0 +1,86 @@
+test_cancelled_null_rows_untouched (tests.test_null_ack_backfill.NullACKBackfillTest.test_cancelled_null_rows_untouched) ... ok
+test_claim_next_backfills_before_dispatch (tests.test_null_ack_backfill.NullACKBackfillTest.test_claim_next_backfills_before_dispatch) ... ok
+test_claim_next_incomplete_meta_dispatches_unchanged_without_ack (tests.test_null_ack_backfill.NullACKBackfillTest.test_claim_next_incomplete_meta_dispatches_unchanged_without_ack) ... ok
+test_claim_recovered_backfills_null_busy_row (tests.test_null_ack_backfill.NullACKBackfillTest.test_claim_recovered_backfills_null_busy_row) ... ok
+test_incomplete_or_mismatched_meta_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_incomplete_or_mismatched_meta_never_backfilled) ... ok
+test_invalid_meta_values_stay_null (tests.test_null_ack_backfill.NullACKBackfillTest.test_invalid_meta_values_stay_null) ... ok
+test_legacy_migration_repaired_in_same_startup (tests.test_null_ack_backfill.NullACKBackfillTest.test_legacy_migration_repaired_in_same_startup) ... ok
+test_non_dict_envelope_or_meta_stays_null (tests.test_null_ack_backfill.NullACKBackfillTest.test_non_dict_envelope_or_meta_stays_null) ... ok
+test_non_null_provenance_never_overwritten (tests.test_null_ack_backfill.NullACKBackfillTest.test_non_null_provenance_never_overwritten) ... ok
+test_non_string_delivery_id_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_non_string_delivery_id_never_backfilled) ... ok
+test_processed_null_row_complete_meta_repaired_and_reacked (tests.test_null_ack_backfill.NullACKBackfillTest.test_processed_null_row_complete_meta_repaired_and_reacked) ... ok
+test_second_restart_after_confirms_is_idempotent (tests.test_null_ack_backfill.NullACKBackfillTest.test_second_restart_after_confirms_is_idempotent) ... ok
+test_session_isolation (tests.test_null_ack_backfill.NullACKBackfillTest.test_session_isolation) ... ok
+test_string_delivery_id_verbatim_match_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_string_delivery_id_verbatim_match_backfilled) ... ok
+test_unparseable_envelope_stays_null (tests.test_null_ack_backfill.NullACKBackfillTest.test_unparseable_envelope_stays_null) ... ok
+test_dispatch_intent_and_admitted_rows_never_reenter_fifo (tests.test_inbox_lifecycle.InboxLifecycleMigrationTest.test_dispatch_intent_and_admitted_rows_never_reenter_fifo) ... ok
+test_first_protocol_is_preserved_and_changed_duplicate_rejected (tests.test_inbox_lifecycle.InboxLifecycleMigrationTest.test_first_protocol_is_preserved_and_changed_duplicate_rejected) ... ok
+test_invalid_v2_metadata_does_not_silently_downgrade (tests.test_inbox_lifecycle.InboxLifecycleMigrationTest.test_invalid_v2_metadata_does_not_silently_downgrade) ... ok
+test_migration_rolls_back_whole_table_on_failure (tests.test_inbox_lifecycle.InboxLifecycleMigrationTest.test_migration_rolls_back_whole_table_on_failure) ... ok
+test_old_rows_keep_payload_times_and_unknown_provenance (tests.test_inbox_lifecycle.InboxLifecycleMigrationTest.test_old_rows_keep_payload_times_and_unknown_provenance) ... ok
+test_session_isolation_and_terminal_history_not_upgraded (tests.test_inbox_lifecycle.InboxLifecycleMigrationTest.test_session_isolation_and_terminal_history_not_upgraded) ... ok
+test_admission_unknown_is_ordered_then_positive_turn_can_advance (tests.test_ack_outbox.ACKOutboxTest.test_admission_unknown_is_ordered_then_positive_turn_can_advance) ... ok
+test_cancel_discards_unsent_phases_without_claim_or_dispatch (tests.test_ack_outbox.ACKOutboxTest.test_cancel_discards_unsent_phases_without_claim_or_dispatch) ... ok
+test_confirm_control_uses_authenticated_connection_identity_and_never_injects (tests.test_ack_outbox.ACKOutboxTest.test_confirm_control_uses_authenticated_connection_identity_and_never_injects) ... ok
+test_flush_without_hub_redelivery_replays_entire_confirmed_chain (tests.test_ack_outbox.ACKOutboxTest.test_flush_without_hub_redelivery_replays_entire_confirmed_chain) ... ok
+test_legacy_provenance_does_not_gain_v2_terminal_fields (tests.test_ack_outbox.ACKOutboxTest.test_legacy_provenance_does_not_gain_v2_terminal_fields) ... ok
+test_outbox_exposes_only_predecessor_until_durable_confirmation (tests.test_ack_outbox.ACKOutboxTest.test_outbox_exposes_only_predecessor_until_durable_confirmation) ... ok
+test_recovery_after_intent_without_admission_adds_unknown_not_injected (tests.test_ack_outbox.ACKOutboxTest.test_recovery_after_intent_without_admission_adds_unknown_not_injected) ... ok
+test_restart_before_and_after_injected_confirm_preserves_original_chain (tests.test_ack_outbox.ACKOutboxTest.test_restart_before_and_after_injected_confirm_preserves_original_chain) ... ok
+test_send_failure_never_rolls_back_execution_or_changes_replay_payload (tests.test_ack_outbox.ACKOutboxTest.test_send_failure_never_rolls_back_execution_or_changes_replay_payload) ... ok
+test_stale_ack_does_not_block_unrelated_inbox_forever (tests.test_ack_outbox.ACKOutboxTest.test_stale_ack_does_not_block_unrelated_inbox_forever) ... [delivery-worker] prior ACK confirmation still pending; continuing inbox dispatch
+ok
+test_v1_wire_keeps_legacy_names_and_original_real_times (tests.test_ack_outbox.ACKOutboxTest.test_v1_wire_keeps_legacy_names_and_original_real_times) ... ok
+test_wrong_identity_confirmation_cannot_clear_any_phase (tests.test_ack_outbox.ACKOutboxTest.test_wrong_identity_confirmation_cannot_clear_any_phase) ... ok
+test_desktop_lookup_miss_is_marked_the_same_way (tests.test_inbox_lookup_miss.DriverInboxLookupMissTest.test_desktop_lookup_miss_is_marked_the_same_way) ... ok
+test_read_and_ack_of_an_unknown_id_are_definite_and_write_nothing (tests.test_inbox_lookup_miss.DriverInboxLookupMissTest.test_read_and_ack_of_an_unknown_id_are_definite_and_write_nothing) ... ok
+test_request_id_is_the_delivery_id_so_reading_by_it_works (tests.test_inbox_lookup_miss.DriverInboxLookupMissTest.test_request_id_is_the_delivery_id_so_reading_by_it_works) ... ok
+test_read_unknown_id_returns_not_found_instead_of_helper_rejected (tests.test_inbox_lookup_miss.InboxIpcRoundTripTest.test_read_unknown_id_returns_not_found_instead_of_helper_rejected) ... Executing <Task pending name='Task-17' coro=<InboxIpcRoundTripTest.test_read_unknown_id_returns_not_found_instead_of_helper_rejected() running at /home/is3/dw-null-ack/tools/sessionhelper/tests/test_inbox_lookup_miss.py:107> wait_for=<Future pending cb=[Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.207 seconds
+[ipc_listener] listening on /tmp/qwnullt.Llf2/tmp9ygj18hu/ipc.sock
+ok
+test_marked_miss_is_surfaced_with_only_fixed_scalar_keys (tests.test_inbox_lookup_miss.ShimLookupMissTest.test_marked_miss_is_surfaced_with_only_fixed_scalar_keys) ... ok
+test_request_too_large_passthrough_is_unchanged (tests.test_inbox_lookup_miss.ShimLookupMissTest.test_request_too_large_passthrough_is_unchanged) ... ok
+test_unmarked_or_unlisted_negatives_stay_helper_rejected (tests.test_inbox_lookup_miss.ShimLookupMissTest.test_unmarked_or_unlisted_negatives_stay_helper_rejected) ... ok
+test_1500_processed_history_rows_do_not_pollute_current_unknown_count (tests.test_inbox_progress.InboxProgressTest.test_1500_processed_history_rows_do_not_pollute_current_unknown_count) ... ok
+test_actual_adapter_receipt_hooks_and_fifo_codex_and_claude (tests.test_inbox_progress.InboxProgressTest.test_actual_adapter_receipt_hooks_and_fifo_codex_and_claude) ... [driver-adapter] deliver id=dw-dlv_cccccccccccccccccccccccccccccccc -> done (turn=confirmed)
+[delivery] done id=dw-dlv_cccccccccccccccccccccccccccccccc source=fixture (turn=confirmed)
+[driver-adapter] deliver id=dw-dlv_dddddddddddddddddddddddddddddddd -> done (turn=confirmed)
+[delivery] done id=dw-dlv_dddddddddddddddddddddddddddddddd source=fixture (turn=confirmed)
+[driver-adapter] deliver id=dw-dlv_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee -> done (turn=confirmed)
+[delivery] done id=dw-dlv_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee source=fixture (turn=confirmed)
+[driver-adapter] deliver id=dw-dlv_ffffffffffffffffffffffffffffffff -> done (turn=confirmed)
+[delivery] done id=dw-dlv_ffffffffffffffffffffffffffffffff source=fixture (turn=confirmed)
+ok
+test_all_unknown_writers_close_progress_and_keep_unknown_ack (tests.test_inbox_progress.InboxProgressTest.test_all_unknown_writers_close_progress_and_keep_unknown_ack) ... ok
+test_clock_rollback_new_arrival_does_not_replace_true_oldest (tests.test_inbox_progress.InboxProgressTest.test_clock_rollback_new_arrival_does_not_replace_true_oldest) ... ok
+test_failed_observation_cannot_publish_old_numbers_as_fresh (tests.test_inbox_progress.InboxProgressTest.test_failed_observation_cannot_publish_old_numbers_as_fresh) ... [inbox-progress] observation unavailable
+ok
+test_failed_unknown_observation_does_not_abort_original_ack (tests.test_inbox_progress.InboxProgressTest.test_failed_unknown_observation_does_not_abort_original_ack) ... [inbox-progress] observation unavailable
+ok
+test_lifecycle_projection_does_not_call_old_unknown_model_work (tests.test_inbox_progress.InboxProgressTest.test_lifecycle_projection_does_not_call_old_unknown_model_work) ... ok
+test_long_turn_actual_settle_keeps_second_queued_without_replay (tests.test_inbox_progress.InboxProgressTest.test_long_turn_actual_settle_keeps_second_queued_without_replay) ... [driver-adapter] deliver id=dw-dlv_cccccccccccccccccccccccccccccccc -> accepted (isReplay ack, turn=confirmed)
+[delivery] done id=dw-dlv_cccccccccccccccccccccccccccccccc source=fixture (isReplay ack, turn=confirmed)
+[driver-adapter] deliver id=dw-dlv_dddddddddddddddddddddddddddddddd -> done (isReplay ack, turn=confirmed)
+[delivery] done id=dw-dlv_dddddddddddddddddddddddddddddddd source=fixture (isReplay ack, turn=confirmed)
+[driver-adapter] deliver id=dw-dlv_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee -> accepted (isReplay ack, turn=confirmed)
+[delivery] done id=dw-dlv_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee source=fixture (isReplay ack, turn=confirmed)
+[driver-adapter] deliver id=dw-dlv_ffffffffffffffffffffffffffffffff -> done (isReplay ack, turn=confirmed)
+[delivery] done id=dw-dlv_ffffffffffffffffffffffffffffffff source=fixture (isReplay ack, turn=confirmed)
+ok
+test_native_processed_early_return_closes_observational_progress (tests.test_inbox_progress.InboxProgressTest.test_native_processed_early_return_closes_observational_progress) ... ok
+test_old_dispatch_inventory_upgrade_is_only_a_display_projection (tests.test_inbox_progress.InboxProgressTest.test_old_dispatch_inventory_upgrade_is_only_a_display_projection) ... ok
+test_oldest_removal_and_cancellation_and_dedup (tests.test_inbox_progress.InboxProgressTest.test_oldest_removal_and_cancellation_and_dedup) ... ok
+test_previous_instance_unknown_keeps_phase_without_becoming_new_live_count (tests.test_inbox_progress.InboxProgressTest.test_previous_instance_unknown_keeps_phase_without_becoming_new_live_count) ... ok
+test_processed_is_still_queued_40min_age_ignores_wall_clock (tests.test_inbox_progress.InboxProgressTest.test_processed_is_still_queued_40min_age_ignores_wall_clock) ... ok
+test_real_claude_submitted_receipt_is_not_admitted_before_replay_ack (tests.test_inbox_progress.InboxProgressTest.test_real_claude_submitted_receipt_is_not_admitted_before_replay_ack) ... ok
+test_restart_counts_recovered_unknown_not_historical_processed_without_replay (tests.test_inbox_progress.InboxProgressTest.test_restart_counts_recovered_unknown_not_historical_processed_without_replay) ... ok
+test_unknown_receipt_early_return_closes_progress_without_replay (tests.test_inbox_progress.InboxProgressTest.test_unknown_receipt_early_return_closes_progress_without_replay) ... [driver-adapter] deliver id=dw-dlv_11111111111111111111111111111111 -> unknown (no admission)
+ok
+test_unprocessed_history_is_current_recovery_uncertainty_not_silently_zero (tests.test_inbox_progress.InboxProgressTest.test_unprocessed_history_is_current_recovery_uncertainty_not_silently_zero) ... ok
+test_real_publisher_uses_v2_only_when_hub_advertises_projection (tests.test_inbox_progress.InboxProjectionNegotiationTest.test_real_publisher_uses_v2_only_when_hub_advertises_projection) ... Executing <Task pending name='Task-25' coro=<InboxProjectionNegotiationTest.test_real_publisher_uses_v2_only_when_hub_advertises_projection() running at /home/is3/dw-null-ack/tools/sessionhelper/tests/test_inbox_progress.py:409> wait_for=<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/lib/python3.12/asyncio/futures.py:387, Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.129 seconds
+ok
+
+----------------------------------------------------------------------
+Ran 58 tests in 24.744s
+
+OK

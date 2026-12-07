@@ -11,7 +11,7 @@ import threading
 import time
 
 from .sqlite_utils import connection as sqlite_connection
-from .inbox_lifecycle import migrate_lifecycle, delivery_protocol, DeliveryLifecycle
+from .inbox_lifecycle import migrate_lifecycle, delivery_protocol, backfill_ack_provenance, DeliveryLifecycle
 
 
 class DeliveryInbox(DeliveryLifecycle):
@@ -105,6 +105,7 @@ class DeliveryInbox(DeliveryLifecycle):
             db.execute(
                 "CREATE INDEX IF NOT EXISTS idx_delivery_inbox_fifo ON delivery_inbox(session_name,state,received_at)"
             )
+            backfill_ack_provenance(db, self.session_name)
             db.execute(
                 """UPDATE delivery_inbox SET
                     state=CASE WHEN busy_wait_started_at IS NOT NULL AND submission_may_have_started_at IS NULL AND admitted_at IS NULL
@@ -410,6 +411,7 @@ class DeliveryInbox(DeliveryLifecycle):
             if row is None:
                 db.commit()
                 return None
+            backfill_ack_provenance(db, self.session_name, row["delivery_id"])
             changed = db.execute(
                 """UPDATE delivery_inbox
                    SET state='processing',attempts=attempts+1,updated_at=?

@@ -72,6 +72,46 @@ def delivery_protocol(env: dict) -> tuple[int, str, int]:
     return protocol, mode, generation
 
 
+def backfill_ack_provenance(db: sqlite3.Connection, session_name: str, delivery_id: str | None = None) -> list[str]:
+    """Repair migration-era NULL provenance only from the row's own original
+    envelope: all three meta fields present, meta.delivery_id equal to the row
+    key, and values valid under delivery_protocol. Incomplete historical rows
+    keep unknown provenance and never gain ACK evidence. Non-NULL rows and
+    cancelled rows are never touched."""
+    import json
+    query = ("SELECT delivery_id,envelope_json FROM delivery_inbox"
+             " WHERE session_name=? AND ack_protocol IS NULL AND state<>'cancelled'")
+    params = [session_name]
+    if delivery_id is not None:
+        query += " AND delivery_id=?"
+        params.append(delivery_id)
+    repaired = []
+    for row in db.execute(query, params).fetchall():
+        try:
+            env = json.loads(row['envelope_json'])
+        except Exception:
+            continue
+        if not isinstance(env, dict):
+            continue
+        meta = env.get('meta') or {}
+        if not isinstance(meta, dict):
+            continue
+        if any(key not in meta for key in ('delivery_ack_protocol', 'processing_mode', 'ack_generation')):
+            continue
+        meta_delivery_id = meta.get('delivery_id')
+        if not isinstance(meta_delivery_id, str) or meta_delivery_id != row['delivery_id']:
+            continue
+        try:
+            protocol, mode, generation = delivery_protocol(env)
+        except ValueError:
+            continue
+        db.execute("""UPDATE delivery_inbox SET ack_protocol=?,processing_mode=?,ack_generation=?
+            WHERE session_name=? AND delivery_id=? AND ack_protocol IS NULL""",
+                   (protocol, mode, generation, session_name, row['delivery_id']))
+        repaired.append(row['delivery_id'])
+    return repaired
+
+
 
 class DeliveryLifecycle(DeliveryACKOutbox):
     """Lifecycle transitions share the inbox lock/transaction with cancellation."""
@@ -111,6 +151,7 @@ class DeliveryLifecycle(DeliveryACKOutbox):
         import time
         with self._lock, self._connect() as db:
             db.execute('BEGIN IMMEDIATE')
+            backfill_ack_provenance(db, self.session_name, delivery_id)
             row = db.execute("SELECT state,ack_protocol,dispatch_intent_at,admitted_at,busy_wait_started_at,submission_may_have_started_at FROM delivery_inbox WHERE session_name=? AND delivery_id=?",
                              (self.session_name, delivery_id)).fetchone()
             if row is None:

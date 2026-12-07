@@ -1,0 +1,19 @@
+DIAG_SOURCE=cd3e90f4d955cf91677c2a8680c2391fc7d575cf
+DIAG_BASELINE=be757eb13ba556e58b743b74d8538d45a9e1f602
+2026-12-07T16:29:25.053059445Z
+11.90 12.39 12.70 7/34790 3102772
+DIAG_candidate_R1_RC=0
+DIAG_candidate_R2_RC=0
+DIAG_candidate_R3_RC=0
+DIAG_candidate_R4_RC=0
+DIAG_candidate_R5_RC=0
+BASELINE_SIDE_RESTART=2026-12-07T16:35:38.044701737Z (first attempt aborted: scratch worktree checkout incomplete; repaired via reset --hard be757eb13, status clean)
+14.30 13.02 12.84 7/34783 3102894
+DIAG_baseline_R1_RC=0
+DIAG_baseline_R2_RC=0
+DIAG_baseline_R3_RC=0
+DIAG_baseline_R4_RC=0
+DIAG_baseline_R5_RC=0
+2026-12-07T16:35:45.238056888Z
+14.12 13.00 12.84 10/34815 3102930
+DIAG_DONE

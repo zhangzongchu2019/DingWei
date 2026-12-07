@@ -1,0 +1,18 @@
+test_cancelled_null_rows_untouched (tests.test_null_ack_backfill.NullACKBackfillTest.test_cancelled_null_rows_untouched) ... ok
+test_claim_next_backfills_before_dispatch (tests.test_null_ack_backfill.NullACKBackfillTest.test_claim_next_backfills_before_dispatch) ... ok
+test_claim_next_incomplete_meta_dispatches_unchanged_without_ack (tests.test_null_ack_backfill.NullACKBackfillTest.test_claim_next_incomplete_meta_dispatches_unchanged_without_ack) ... ok
+test_claim_recovered_backfills_null_busy_row (tests.test_null_ack_backfill.NullACKBackfillTest.test_claim_recovered_backfills_null_busy_row) ... ok
+test_incomplete_or_mismatched_meta_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_incomplete_or_mismatched_meta_never_backfilled) ... ok
+test_invalid_meta_values_stay_null (tests.test_null_ack_backfill.NullACKBackfillTest.test_invalid_meta_values_stay_null) ... ok
+test_legacy_migration_repaired_in_same_startup (tests.test_null_ack_backfill.NullACKBackfillTest.test_legacy_migration_repaired_in_same_startup) ... ok
+test_non_dict_envelope_or_meta_stays_null (tests.test_null_ack_backfill.NullACKBackfillTest.test_non_dict_envelope_or_meta_stays_null) ... ok
+test_non_null_provenance_never_overwritten (tests.test_null_ack_backfill.NullACKBackfillTest.test_non_null_provenance_never_overwritten) ... ok
+test_processed_null_row_complete_meta_repaired_and_reacked (tests.test_null_ack_backfill.NullACKBackfillTest.test_processed_null_row_complete_meta_repaired_and_reacked) ... ok
+test_second_restart_after_confirms_is_idempotent (tests.test_null_ack_backfill.NullACKBackfillTest.test_second_restart_after_confirms_is_idempotent) ... ok
+test_session_isolation (tests.test_null_ack_backfill.NullACKBackfillTest.test_session_isolation) ... ok
+test_unparseable_envelope_stays_null (tests.test_null_ack_backfill.NullACKBackfillTest.test_unparseable_envelope_stays_null) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 4.121s
+
+OK

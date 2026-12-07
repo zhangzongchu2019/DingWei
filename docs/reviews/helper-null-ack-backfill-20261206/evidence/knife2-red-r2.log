@@ -1,0 +1,38 @@
+test_incomplete_or_mismatched_meta_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_incomplete_or_mismatched_meta_never_backfilled) ... 
+  test_incomplete_or_mismatched_meta_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_incomplete_or_mismatched_meta_never_backfilled) (variant=0) ... FAIL
+  test_incomplete_or_mismatched_meta_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_incomplete_or_mismatched_meta_never_backfilled) (variant=2) ... FAIL
+
+======================================================================
+FAIL: test_incomplete_or_mismatched_meta_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_incomplete_or_mismatched_meta_never_backfilled) (variant=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/is3/dw-null-ack/tools/sessionhelper/tests/test_null_ack_backfill.py", line 110, in test_incomplete_or_mismatched_meta_never_backfilled
+    self.assertEqual(self.provenance(row), (None, None, None))
+AssertionError: Tuples differ: (1, 'driver', 1) != (None, None, None)
+
+First differing element 0:
+1
+None
+
+- (1, 'driver', 1)
++ (None, None, None)
+
+======================================================================
+FAIL: test_incomplete_or_mismatched_meta_never_backfilled (tests.test_null_ack_backfill.NullACKBackfillTest.test_incomplete_or_mismatched_meta_never_backfilled) (variant=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/is3/dw-null-ack/tools/sessionhelper/tests/test_null_ack_backfill.py", line 110, in test_incomplete_or_mismatched_meta_never_backfilled
+    self.assertEqual(self.provenance(row), (None, None, None))
+AssertionError: Tuples differ: (2, 'driver', 1) != (None, None, None)
+
+First differing element 0:
+2
+None
+
+- (2, 'driver', 1)
++ (None, None, None)
+
+----------------------------------------------------------------------
+Ran 1 test in 1.177s
+
+FAILED (failures=2)
