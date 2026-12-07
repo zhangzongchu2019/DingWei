@@ -22,6 +22,8 @@ TRANS = "internal/m8/feishu_media_transport.go"
 HUB = "internal/m8/hub.go"
 MAN = "internal/inboundimage/manifest_v2.go"
 IDENT = "internal/identity/feishu_inbound_media.go"
+POSTPARSE = "internal/inboundpost/post.go"
+MIGSQL = "internal/store/migrate/migrations/0127_feishu_inbound_post.sql"
 
 KNIVES = [
  ("k01", IMG, "if h.FeishuInboundPostEnabled && inboundpost.LooksLikePost(msg.Content) {",
@@ -38,8 +40,8 @@ KNIVES = [
  ("k05", POST, "placeholders[p.Position] = feishuPostFailedPlaceholder(p.Position, p.Reason)",
   'placeholders[p.Position] = ""',
   "./internal/m8", "TestFeishuPostPartialDownloadFailureKeepsText", "PARTIAL_FAILED_PLACEHOLDER_MISSING", True),
- ("k06", POST, 'case "dispatched":\n\t\t\treturn model.PrefixDispatchResult{Matched: true}, true, nil',
-  'case "dispatched_disabled":\n\t\t\treturn model.PrefixDispatchResult{Matched: true}, true, nil',
+ ("k06", POST, 'case "dispatched":\n\t\treturn model.PrefixDispatchResult{Matched: true}, true, nil',
+  'case "dispatched_disabled":\n\t\treturn model.PrefixDispatchResult{Matched: true}, true, nil',
   "./internal/m8", "TestFeishuPostHappyPathOnceAndReplaySilent", "POST_REPLAY_NOT_SILENT", True),
  ("k07", TRANS, 'if part == nil {\n\t\t\tmeta["error"] = "not_authorized"\n\t\t\treturn response\n\t\t}',
   'if part == nil {\n\t\t\tpart = &payload.Parts[0]\n\t\t}',
@@ -67,9 +69,29 @@ KNIVES = [
  ("k15", IDENT, "ON CONFLICT (bot_channel_id,message_id,image_key) DO NOTHING",
   "ON CONFLICT (bot_channel_id,message_id,image_key) DO UPDATE SET content_sha=EXCLUDED.content_sha, text_content=EXCLUDED.text_content, parts_json=EXCLUDED.parts_json, state='pending'",
   "./internal/m8", "TestFeishuPostReplaySwappedContentFirstWins", "SWAP_REPLAY_NOT_SILENT", True),
- ("k16", POST, "ID: msg.ID, FeishuMsgID: msg.FeishuMsgID,",
-  'ID: msg.ID + "-" + randomHex(4), FeishuMsgID: msg.FeishuMsgID + "-" + randomHex(4),',
-  "./internal/m8", "TestFeishuPostTextOnlyNoBinding", "TEXT_POST_REPLAY_REDISPATCH", True),
+ ("k16", POST, "\tif len(post.Images) == 0 {\n\t\treturn h.dispatchFeishuInboundTextPost(ctx, msg, post, proof, bs, now)\n\t}",
+  "\tif len(post.Images) == 0 {\n\t\tbody := post.PureText()\n\t\tmsg2 := model.Message{ID: msg.ID, FeishuMsgID: msg.FeishuMsgID, ChatEntityID: msg.BotChannelID + \":personal:\" + msg.SenderOpenID, BotChannelID: msg.BotChannelID, ChatType: model.ChatPersonal, SenderOpenID: msg.SenderOpenID, IngressProvenance: model.IngressFeishuWSAuthenticated, Content: \"{\\\"text\\\":\\\"\" + body + \"\\\"}\", CreatedAt: msg.CreatedAt}\n\t\tresult, e := h.Dispatch(ctx, msg2, body)\n\t\treturn result, true, e\n\t}",
+  "./internal/m8", "TestFeishuPostTextOnlyReplayFirstWins", "TEXT_POST_REPLAY_REDISPATCH", True),
+ ("k17", IDENT, '\t\t// Unified (bot,message) first-seen arbitration; any error fails closed.\n\t\tif _, e := tx.Exec(ctx, `SELECT pg_advisory_xact_lock($1)`, mediaMessageLockID(b.BotChannelID, b.MessageID)); e != nil {\n\t\t\treturn e\n\t\t}\n\t\tvar exists bool\n\t\tif e := tx.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM np_feishu_media_binding WHERE bot_channel_id=$1 AND message_id=$2)`, b.BotChannelID, b.MessageID).Scan(&exists); e != nil {\n\t\t\treturn e\n\t\t}\n\t\tif exists {\n\t\t\tcreated = false\n\t\t\treturn nil\n\t\t}\n', "",
+  "./internal/m8", "TestFeishuPostCrossShapeFirstWins", "ONE_MESSAGE_ONE_FIRST_WIN", True),
+ ("k18", IMG, '\tcase "stored":\n\t\tif cur.Kind == "post" {\n\t\t\th.feishuPostDispatch(ctx, bs, *cur)\n\t\t} else {\n\t\t\th.feishuImageDispatch(ctx, bs, *cur)\n\t\t}', '\tcase "stored":\n\t\tif cur.Kind == "post" {\n\t\t\th.feishuPostDownloadAndStore(ctx, bs, *cur)\n\t\t} else {\n\t\t\th.feishuImageDownloadAndStore(ctx, bs, *cur)\n\t\t}',
+  "./internal/m8", "TestFeishuPostStoredRecoveryCW1", "STORED_RECOVERY_DOWNLOAD_ZERO", True),
+ ("k19", [(POSTPARSE, 'if len(content) > MaxRawBytes {', 'if false && len(content) > MaxRawBytes {'), (POSTPARSE, 'if text.Len() > MaxTextBytes {', 'if false && text.Len() > MaxTextBytes {'), (POSTPARSE, 'if len(p.Template()) > MaxTextBytes {', 'if false && len(p.Template()) > MaxTextBytes {'), (POSTPARSE, 'if len(paragraphs) > MaxParagraphs {', 'if false && len(paragraphs) > MaxParagraphs {'), (POSTPARSE, 'if len(nodes) > MaxNodesPerPara {', 'if false && len(nodes) > MaxNodesPerPara {'), (POSTPARSE, 'if total > MaxTotalNodes {', 'if false && total > MaxTotalNodes {')],
+  "./internal/m8", "TestFeishuPostParserLimitsRefuseNoTruncation", "RAW_OVERCAP_NOT_REFUSED", True),
+ ("k20", POSTPARSE, '\traw, ok := body["content_v2"]\n\tif ok && isArray(raw) {\n\t\tsource = "content_v2"\n\t} else {', '\traw, ok := body["content"]\n\tif ok && isArray(raw) {\n\t\tsource = "content"\n\t} else {',
+  "./internal/m8", "TestFeishuPostContentV2Preferred", "V2_NOT_PREFERRED", True),
+ ("k21", POSTPARSE, '\tcase "text", "md":\n\t\treturn str("text"), "", false, nil', '\tcase "text":\n\t\treturn str("text"), "", false, nil\n\tcase "md":\n\t\treturn "", str("text"), true, nil',
+  "./internal/m8", "TestFeishuPostMdNoDerivedDownload", "MD_DERIVED_DOWNLOAD_NONZERO", True),
+ ("k22", POSTPARSE, '\tdefault:\n\t\treturn "[不支持的内容]", "", false, nil', '\tdefault:\n\t\treturn str("text"), "", false, nil',
+  "./internal/m8", "TestFeishuPostUnknownTagClosedSet", "UNKNOWN_TAG_LEAKED", True),
+ ("k23", [(POST, 'if msg.ChatType != model.ChatPersonal {\n\t\treturn reply(feishuPostRefuseGroup)\n\t}', 'if false && msg.ChatType != model.ChatPersonal {\n\t\treturn reply(feishuPostRefuseGroup)\n\t}'), (IMG, 'if p == nil || !p.Verified || msg.ChatType != model.ChatPersonal {', 'if p == nil || !p.Verified {')],
+  "./internal/m8", "TestFeishuPostGroupZeroDownloadZeroDispatch", "GROUP_POST_DISPATCHED", True),
+ ("k24", POST, '\tif h.feishuPostIsControlCommand(ctx, msg, post.PureText()) {\n\t\treturn reply(feishuPostRefuseCommand)\n\t}', '\tif false && h.feishuPostIsControlCommand(ctx, msg, post.PureText()) {\n\t\treturn reply(feishuPostRefuseCommand)\n\t}',
+  "./internal/m8", "TestFeishuPostControlZeroDownloadZeroExec", "CONTROL_POST_EXECUTED", True),
+ ("k25", MIGSQL, "kind text NOT NULL DEFAULT 'image'", "kind text NOT NULL DEFAULT 'post'",
+  "./internal/store/migrate", "TestFeishuPost0127OldRowDefaults", "OLD_ROW_DEFAULT_NOT_IMAGE", True),
+ ("k26", IMG, 'return fmt.Sprintf("[飞书图片1，%s，%d×%d，随本条输入提供]", label, cur.Width, cur.Height)', 'return fmt.Sprintf("[飞书图片1， %s，%d×%d，随本条输入提供]", label, cur.Width, cur.Height)',
+  "./internal/m8", "TestSlice1SingleImageBytesUnchanged", "SINGLE_IMAGE_BYTES_CHANGED", True),
 ]
 
 def run_test(pkg, pattern, pg, logfile):
