@@ -24,6 +24,7 @@ MAN = "internal/inboundimage/manifest_v2.go"
 IDENT = "internal/identity/feishu_inbound_media.go"
 POSTPARSE = "internal/inboundpost/post.go"
 MIGSQL = "internal/store/migrate/migrations/0127_feishu_inbound_post.sql"
+SQLITE = "internal/store/sqlite.go"
 
 KNIVES = [
  ("k01", IMG, "if h.FeishuInboundPostEnabled && inboundpost.LooksLikePost(msg.Content) {",
@@ -100,6 +101,25 @@ KNIVES = [
   "./internal/m8", "TestFeishuJournalMediaDispatchRecordsKind", "JOURNAL_POST_MESSAGE_TYPE_MISSING", True),
  ("k30", IMG, '\tctx = withFeishuJournalMessageType(ctx, firstNonEmpty(cur.Kind, "image"))\n', "",
   "./internal/m8", "TestFeishuJournalMediaDispatchRecordsKind", "JOURNAL_IMAGE_MESSAGE_TYPE_MISSING", True),
+ ("R3-TEXT-01", SQLITE, '_, err = tx.ExecContext(ctx,\n\t\t`INSERT OR IGNORE INTO message',
+  '_, err = tx.ExecContext(ctx,\n\t\t`INSERT OR REPLACE INTO message',
+  "./internal/m8", "TestR3ProbeTextFirstPostSecondWSOneshot", "CROSS_SHAPE_SECOND_CLAIM", False),
+ ("R3-TEXT-02", SQLITE, 'return model.ControlTask{}, false, err\n\t}\n\tif affected == 0 {',
+  'return model.ControlTask{}, false, err\n\t}\n\tif false && affected == 0 {',
+  "./internal/m8", "TestR3ProbeReclaimControlGateWS", "RECLAIM_FORWARD_REDISPATCH", False),
+ ("R3-TEXT-03", SQLITE, '_, err = tx.ExecContext(ctx,\n\t\t`INSERT OR IGNORE INTO message',
+  '_, err = tx.ExecContext(ctx,\n\t\t`INSERT OR REPLACE INTO message',
+  "./internal/m8", "TestR3ProbeTextFirstPostSecondNoBindingNoDownload", "CROSS_SHAPE_SECOND_CLAIM", True),
+ ("R3-TEXT-04", [(IDENT, "FROM np_feishu_media_binding WHERE state IN ('pending','stored') AND expires_at>$1",
+   "FROM np_feishu_media_binding WHERE state IN ('pending','stored','dispatched') AND expires_at>$1"),
+  (IMG, '\tcase "pending":\n', '\tcase "pending", "dispatched":\n')],
+  "./internal/m8", "TestR3ProbePostFirstTextSecondDeliveryOnce", "POST_FIRST_TEXT_SECOND_DOWNLOAD_CHANGED", True),
+ ("R4-MIG-01", MIGSQL, "ALTER TABLE np_feishu_media_binding ADD COLUMN IF NOT EXISTS parts_json text NOT NULL DEFAULT '';",
+  "ALTER TABLE np_feishu_media_binding ADD COLUMN IF NOT EXISTS parts_json text NOT NULL DEFAULT '';\nALTER TABLE np_feishu_media_binding ALTER COLUMN state SET DEFAULT 'stored';",
+  "./internal/store/migrate", "TestFeishuPost0127OldSchemaUnchanged", "OLD_COLUMN_SCHEMA_CHANGED", True),
+ ("R4-MIG-02", MIGSQL, "ALTER TABLE np_feishu_media_binding ADD COLUMN IF NOT EXISTS parts_json text NOT NULL DEFAULT '';",
+  "ALTER TABLE np_feishu_media_binding ADD COLUMN IF NOT EXISTS parts_json text NOT NULL DEFAULT '';\nDROP INDEX IF EXISTS np_feishu_media_binding_expiry;",
+  "./internal/store/migrate", "TestFeishuPost0127OldSchemaUnchanged", "OLD_INDEX_SCHEMA_CHANGED", True),
 ]
 
 def run_test(pkg, pattern, pg, logfile):

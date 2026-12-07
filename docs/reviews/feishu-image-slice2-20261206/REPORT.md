@@ -372,3 +372,74 @@ post 白名单（text/md/a/at/img/media/emotion/code_block/hr/未知）、完整
 - extseat 负载敏感观察（O-EXTSEAT-PG-DEADLOCK-LOAD 同形复发，非本片引入）：本加性项产品差异仅日志 plumbing，extseat 路径（外部席位回程）零触碰。读数：候选整包首跑该格红（internal-m8-full.log，40P01／context deadline）；候选隔离 count=3 安静复跑 3/3 绿（extseat-iso2.log，rc0）；main 84e918116 同环境 count=3 对照 2/3（1 格 context deadline 红，extseat-main.log，rc1）⇒ main 同负载同形红、候选隔离绿，判负载敏感既有观察，不阻断本加性项。首轮隔离 count=3 亦曾红（extseat-iso.log，40P01），安静后转绿，负载敏感佐证。
 - §15.5 其余门（RBT 双 profile／浏览器双引擎 108 套／PG 顺序升级／main-pin）读数维持有效：本加性项产品差异仅上述 4 文件日志 plumbing，helper／浏览器面／迁移／manifest 字节零触碰；m8 整包（含单图字节钉值）与零暴露探针已按新 tip 复跑。如复核要求全量重跑，按令补。
 - 负载与盘：起 LOAD=12.28 12.08 12.10；m8 终跑 LOAD=13.03 12.99 13.28；df / 约 580G 空闲（㊿-补256 ≥100GB 满足）。
+
+## 16. R3／R4 冻结设计实现调整（togpt60 R4 三项 PASS b81a232c，设计冻结 f36ccd2b；组长设计冻结令）
+
+### 16.0 锚与范围
+- 设计冻结 f36ccd2b（DESIGN §18／§19 为权威口径）；togpt60 R4 复核 PASS b81a232c。实现分支 qwen38mvb4/feishu-image-slice2-20261206，基 main 84e9181168d7db92a21eca2fdf4b994210ba312d（已为祖先，无需再并 main）。
+- 实现提交 fbbf69a78（测试＋openspec）；产品热路径**零改动**（§19.5）：本调整仅落具名测试、撤修刀、并发矩阵格、迁移 7a／7b 断言与 openspec 场景，不改任何产品 .go／SQL／helper／前端。git diff 核：internal/store/sqlite.go、internal/m8/feishu_inbound_image.go、internal/identity/feishu_inbound_media.go、0127 SQL 对产品基线零差（刀变异后已 sha 核恢复）。
+- 残余窗口口径：text→post 跨形状零双派发由既有 **L1 入站首见门**（message 主键 INSERT OR IGNORE）＋**L2 派发门**（control_task 主键 INSERT OR IGNORE＋RowsAffected）按构造保证，与飞书契约无关（§19.1 选项 b）。sticky 仅用于 stored 恢复收口（§18.2 feishuImageExistingDelivery），**不**承担 text→post 残余去重；k31「撤 sticky」刀由 R3-TEXT-01（撤 L1）＋R3-TEXT-02（撤 L2）替代（§19.4 注／§19.8）。
+
+### 16.1 具名测试（探针提升为永久实现交付测试）
+- internal/m8/feishu_r3_l1l2_ingress_test.go（新，纯 SQLite，真实 bus.NewDBQueue）：
+  - P1 TestR3ProbeTextFirstPostSecondWSOneshot：text-first／post-second 同 id，WS 前缀路由 ⇒ 行=1、claim=1、首形状内容胜出、forward=1（CROSS_SHAPE_INGRESS_ONESHOT／WS_FORWARD_ONESHOT）。
+  - P3 TestR3ProbeConcurrentCrossShapeOneClaim：跨形状并发 ⇒ 恰一认领一行（CROSS_SHAPE_CONCURRENT_CLAIMS）。
+  - P4 TestR3ProbeReclaimControlGateWS：**真实租约到期**（回拨 processed_at 过 messageProcessingLease=5min＋真实 q.Dequeue 重取同行）三次重取（原样／变文／选择器形）⇒ forward 恒 1、返回缓存（RECLAIM_CONTROL_GATE_ONESHOT）。
+  - P5 TestR3ProbeDistinctIDsBothDispatch：异 id 两笔均派发（非空泛阻断对照，DISTINCT_IDS_BOTH_DISPATCH）。
+- internal/m8/feishu_r3_l1l2_media_test.go（新，imgFixture 媒体 rig，真实 PG）：
+  - P2 TestR3ProbePostFirstTextSecondDeliveryOnce：post-first／text-second ⇒ binding=1、download=1、delivery=1、claim=1（POST_FIRST_TEXT_SECOND_DELIVERY_ONCE）。**R3-TEXT-04 见证扩展**：终态后再驱动一次周期 reconcile（同包调 reconcileFeishuImageBindings＋等 inflight 排空），复断言三计数不变——恢复环只触 pending／stored 行，dispatched 行不得重入下载／派发。
+  - P6 TestR3ProbeTextFirstPostSecondNoBindingNoDownload：text-first／post-second，WS 前缀 ⇒ post 从未受理，binding=0、download=0、session_delivery=0、forward=1（TEXT_FIRST_POST_SECOND_NO_ACCEPT）。
+- internal/m8/feishu_inbound_post_r2_test.go TestFeishuPostCrossShapeFirstWins：并发全对集 6 格（三形状｛单图 image／含图 post／零图 post=text｝两两×双方先到顺序）：image_x_post、post_x_image、post_x_text、text_x_post、**image_x_text、text_x_image（CROSS_SHAPE_SINGLE_X_ZEROIMG_POST，k31 R2 项1）**，每格 ONE_MESSAGE_ONE_FIRST_WIN。隔离复跑 6/6 PASS（xshape6.log，rc0）。
+- internal/store/migrate/feishu_post_additive_test.go：
+  - 既有 TestFeishuPost0127OldRowDefaults（行7，k25 目标不变）保留。
+  - 新 TestFeishuPost0127OldSchemaUnchanged（行7a／7b，k31 R2 项2）：r4OldColumnSnapshot（0125 的 20 旧列 information_schema.columns column_name／data_type／is_nullable／column_default／ordinal_position 迁移前后逐字一致，OLD_COLUMN_SCHEMA_CHANGED）＋r4OldIndexSnapshot（pkey／msg／expiry 三旧索引 pg_indexes.indexdef 逐字比对，OLD_INDEX_SCHEMA_CHANGED）＋行为（重复三键插入⇒23505、旧行字节不变，OLD_INDEX_BEHAVIOR_CHANGED）。
+
+### 16.2 撤修刀（6 把独立编号，全 RED_OK 红在具名业务断言，sha 核恢复；k27～k30 留 journal）
+runner：evidence/knives/knives-runner.py（加性扩展 SQLITE 常量＋6 条目）；读数 evidence/knives/knives-fix.meta＋{kid}-red.log／{kid}-green.log。PG 刀绿色读数由恢复树官方 go1.22.2 隔离复跑生成（R3-TEXT-03／04、R4-MIG-01／02-green.log，rc0）；SQLite 刀绿色由 runner 自动复跑（GREEN_RESTORED rc0）。
+
+| 刀 | 变异目标（产品锚） | 红断言（实际 fatal 串） | 设计概念名 | 目标测试 | red rc | green rc |
+|---|---|---|---|---|---|---|
+| R3-TEXT-01 | sqlite.go EnqueueMessage：INSERT OR IGNORE→OR REPLACE（撤 L1） | CROSS_SHAPE_SECOND_CLAIM | CROSS_SHAPE_INGRESS_ONESHOT | P1 | 1 | 0 |
+| R3-TEXT-02 | sqlite.go EnqueueControlTask：if affected==0→if false&&affected==0（撤 L2 RowsAffected 门） | RECLAIM_FORWARD_REDISPATCH | RECLAIM_CONTROL_GATE_ONESHOT | P4 | 1 | 0 |
+| R3-TEXT-03 | sqlite.go EnqueueMessage：INSERT OR IGNORE→OR REPLACE（撤 L1，媒体侧见证） | CROSS_SHAPE_SECOND_CLAIM | TEXT_FIRST_POST_SECOND_NO_ACCEPT | P6 | 1 | 0 |
+| R3-TEXT-04 | identity RecoverableMediaBindings state 过滤＋image processFeishuImageBinding switch：纳入 dispatched（撤恢复环只触 pending／stored 约束） | POST_FIRST_TEXT_SECOND_DOWNLOAD_CHANGED | POST_FIRST_TEXT_SECOND_DELIVERY_ONCE（download=1 合取项） | P2 | 1 | 0 |
+| R4-MIG-01 | 0127 SQL 追加 ALTER COLUMN state SET DEFAULT 'stored'（改旧列） | OLD_COLUMN_SCHEMA_CHANGED | 行7a | TestFeishuPost0127OldSchemaUnchanged | 1 | 0 |
+| R4-MIG-02 | 0127 SQL 追加 DROP INDEX np_feishu_media_binding_expiry（改旧索引） | OLD_INDEX_SCHEMA_CHANGED | 行7b | TestFeishuPost0127OldSchemaUnchanged | 1 | 0 |
+
+- R3-TEXT-01／03 共用 L1 变异锚（设计 §19.4「模拟绕过 L1」）：P1 见证入站侧（二次认领／forward），P6 见证媒体侧（post-second 被重认领⇒将受理／下载）；P6 首 fatal 为 CROSS_SHAPE_SECOND_CLAIM（入站重认领先于 binding／download 断言），映射设计概念 TEXT_FIRST_POST_SECOND_NO_ACCEPT。
+- R3-TEXT-04 语义说明：撤恢复环 state 约束后，dispatched 行重入下载路径⇒download=2，红在 POST_FIRST_TEXT_SECOND_DELIVERY_ONCE 的 download=1 合取项；**delivery 本身仍=1**（L2 control_task 门恒持——§19.1 核心论点），故独立可观测违例是 re-download。P2 终态后第二次 reconcile 见证此约束必要性。
+- 刀号独立：R3-TEXT-01～04、R4-MIG-01／02 不沿用 journal 已占 k27～k30，不与既有 k01～k26 混用（§19.4／§19.8）。
+
+### 16.3 openspec（Requirement 先行）
+- FIS2-003 增 R3 短句（跨 text/post 首见由 L1/L2 保证）＋新场景 **FIS2-S019 跨 text/post 形状首见**（L1／L2 门、恢复环只触 pending／stored、与飞书契约无关；CROSS_SHAPE_INGRESS_ONESHOT／WS_FORWARD_ONESHOT／TEXT_FIRST_POST_SECOND_NO_ACCEPT／RECLAIM_CONTROL_GATE_ONESHOT）。
+- openspec validate --all --strict：**104 passed, 0 failed**（quick-validate.log；FIS2-003 要求文本 496 字符≤500）。
+
+### 16.4 产品零差与认可部分不回退
+- 产品热路径零改动（§19.5）：L1／L2 为既有平台行为（P1／P3／P4／P5 在 main 84e918116 同绿，设计探针已证），二片 post 钩子在入站门之下（P2／P6 证）。白名单、完整原始 content 证明、全角井号单点归一、0127 纯加性、单图字节不变（TestSlice1SingleImageBytesUnchanged）等认可部分零触碰。
+
+### 16.5 门读数（串行单 PG 链、官方钉定工具链；原始日志 evidence/gates-r3r4/）
+- 工具链（chain.meta 原文）：/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go，go version go1.22.2 linux/amd64，SHA256 0c400948a291e457233182eb257d63ce42d2adc1f66f2c871a4c4f4032d744f4。
+- 首门链（SOURCE fbbf69a78，chain.meta）：起 2026-12-07T19:50:11Z LOAD 11.67 11.82 11.55、df 568G 空闲；止 21:25:47Z LOAD 13.15 11.35 11.10、df 566G。
+  - build rc0（build.log）。
+  - PG strict 整包（HUB_TEST_PG_STRICT=1、HUB_TEST_PG_SKIP_OK=0、GOMAXPROCS=2、短 TMPDIR、剥继承 env）：internal/inboundimage rc0、internal/inboundpost rc0、internal/feishu rc0、internal/worker rc0、internal/store/migrate rc0（ok 473.611s，含 0127 旧行／旧 schema 断言）；internal/fileservice rc1（唯一红 TestFeishuMediaSweeperReclaimsExpired，§16.6 观察3）；internal/m8 rc1（两红：extseat 40P01＋sessiondiag 1s，§16.6 观察1／2；FAIL 2317.146s，其余全绿）。
+  - openspec validate --all --strict rc0：104 passed, 0 failed（openspec.log、quick-validate.log）。
+  - run-build-tests rc1（13 秒即止，rbt.log）：repo-boundary-gate 判据一棘轮 5→6——r3ExpireLease 测试辅助用裸 sql.Open 建库。**修复 e7618fe0e**：改经 repo.OpenSQLite＋repo.NewAccessCtx("test-team","r3-lease") 回拨租约，P4 真实 lease 到期语义不变；修后判据一回到 5、SystemCtx 17 持平、允许清单零自加（rbt-refix.log 首段原文）。
+  - 浏览器双引擎全量 108 套 aggregate_rc=0（browser.log／browser.receipt；Chromium＋WebKit 各套具名 rc0，WebKit 经 wk-libs wrapper，env 按 r72 门口径）。
+- 零暴露探针（probes-r3r4/probe.meta）：main 84e918116 vs 候选默认关 vs 候选双开关开——PATTERNS_OFF_EQ_MAIN=True、PATTERNS_ON_EQ_OFF=True、REQUESTS_OFF_EQ_MAIN=True、PATTERN_COUNT=234。默认关零新路由、开关不改路由表（post 钩子在入站门之下，无新路由；§19.5）。
+- PG 顺序升级探针 rc0（probes-r3r4/pg-upgrade.log／meta）：空库 S2_PG_EMPTY applied=30 order=ledger-sorted；main 现网形状 S2_PG_SHAPE main=29→candidate=30，唯一增量 0127_feishu_inbound_post.sql。
+- refix 链（SOURCE e7618fe0e，refix.meta，起 21:30:30Z LOAD 13.13）：
+  - P4_FIXED_ISO rc0（p4-fixed-iso.log，修复后 P4 隔离）。
+  - fileservice sweeper 隔离 ×3＝0／1／0＋整包隔离 rc0（fs-sweeper-iso1..3.log、fs-full-iso.log）。
+  - extseat 隔离 ×3 全 0（extseat-iso1..3.log）；sessiondiag 隔离 ×3 全 0（sessiondiag-iso1..3.log）。
+  - RBT_REFIX rc1（rbt-refix.log）：快闸全过（判据一=5、SystemCtx=17、tenant-isolation ⑩✓、HELPER_INVENTORY_OK files=119）；helper 双 profile 各 Ran 1627、failures=1——claude profile 红 test_blocked_deliver_is_aborted_before_next_dispatch（AssertionError: 'admission_unknown' != 'processed'），codex profile 红 test_admission_committed_before_deadline_wins（['queued','admission_unknown'] != ['queued','injected','processed']）；均属 O-ADMISSION-WINDOW 负载窗同形（§16.6 观察4）；set -e 中止致 Go 子集未跑到。
+  - M8FULL_REFIX rc0（internal-m8-refix.log「ok 2340.361s」，止 LOAD 9.19）：extseat／sessiondiag 两瞬态在安静整包均未复发。
+- main 对照（main-sweeper.meta）：main 84e918116 同环境 sweeper 隔离 ×5＝0／1／0／0／0，同形 flake 在 main 复现 ⇒ 非本件引入。
+- admission 安静隔离 ×5（admission-iso-r3r4/admission.meta，SOURCE e7618fe0e，LOAD 10.11～10.18）：两 admission 用例（blocked_deliver＋committed_before_deadline_wins）合跑 ×5 全 rc0（iso1..5.log「Ran 2 tests OK」）。
+- RBT2 完整复跑（rbt-refix2.log，起 22:33:00Z LOAD 10.17）：**RBT_REFIX2_RC=0**（22:51:30Z，止 LOAD 12.52 11.98 11.68）——快闸全过（判据一=5、SystemCtx=17）；helper 双 profile 各 Ran 1627 OK＋Ran 12 OK（HELPER_GATE_RESULT claude／codex 均 actual=1639=expected、rc0）；python 27 文件＋shell 2 全过；末行 BUILD_TESTS_OK helper_profiles=2 python=27 shell=2。O-ADMISSION-WINDOW 安静复跑闭合（与 r72 §10.1g RBT4 同口径）。
+
+### 16.6 观察与归属（均具名、附原文与对照；不作新红放行）
+1. **O-EXTSEAT-PG-DEADLOCK-LOAD**（既有，r72 登记）：首门链 m8 红 TestExternalSeatSenderReplyRoundTripPGAndHub（extseat_sender_e2e_test.go:186「ERROR: deadlock detected (SQLSTATE 40P01)」，internal-m8.log:1158）；隔离 ×3 绿、refix 安静整包绿。按 r72 裁定为观察不阻断；最终 tip 串行整门再出 40P01 即按裁定停报。
+2. **O-M8-SESSIONDIAG-1S-LOAD**（既有）：TestSessionDiagnosticsRevokeAndShutdownReasons/revoked（session_diag_test.go:237「condition not met before timeout (1s): lifecycle reason」，internal-m8.log:5318）；隔离 ×3 绿、refix 整包绿。
+3. **O-FEISHU-SWEEPER-200MS-LOAD**（新具名；既有 SLICE1 测试、非本件引入）：TestFeishuMediaSweeperReclaimsExpired（feishu_media_test.go:195「sweeper: context deadline exceeded」，200ms 上下文窗）。归属证据：internal/fileservice 对 main 84e918116 逐字节相同（git diff 空）；候选隔离 ×3＝0／1／0、整包隔离 rc0；main 同环境隔离 ×5＝0／1／0／0／0 同形复现 ⇒ 负载瞬态，登记观察。
+4. **O-ADMISSION-WINDOW**（既有，r72 canonical）：RBT_REFIX 双 profile 各 1 红（§16.5 原文）。归属证据：helper 对 main 差异仅媒体面（app.py、claudeDriver.py、driver_adapter.py〔仅 _prepare_media_v2／_fit_media_frame_prefix 媒体段〕、feishu_media.py、test_feishu_media_post_v2.py）；test_dispatch_lifecycle.py 与 inbox_lifecycle.py 对 main 逐字节相同；安静隔离 ×5 全绿（LOAD≈10）；RBT2 完整复跑 rc0（双 profile 1639／1639，§16.5）⇒ 负载瞬态定性成立，观察不阻断。
+5. 仓储边界修复记录：e7618fe0e 仅改测试辅助建库路径（r3ExpireLease），产品零改动；判据一棘轮恢复 5、SystemCtx 17 持平、允许清单零自加（rbt-refix.log 首段）。
