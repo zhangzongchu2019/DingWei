@@ -29,7 +29,9 @@ parseSelector MUST 在入口把首个非空白字符的全角井号归一为半�
 - THEN 不作选择器，走默认会话
 
 ### Requirement: FIS2-003 消息级绑定与 manifest v2
-绑定表 SHALL 加性扩展 kind/text_content/parts_json（PG 0127），post 每消息一行（image_key 空串复用唯一索引）；单图行字节语义不变。manifest v2 canonical 绑定原身份与有序 parts；parts_json 受理骨架→Complete 一次不可变终态。重放 first-wins：同 message_id 换内容被忽略，不产生第二份清单或派发。
+绑定表 SHALL 加性扩展 kind/text_content/parts_json（PG 0127）；单图行字节语义不变。manifest v2 canonical 绑定原身份与有序 parts；parts_json 受理骨架→Complete 一次不可变终态。重放 first-wins：同 message_id 换内容被忽略，不产生第二份清单或派发。
+
+R2（F-FIS2-01）：每消息一行 SHALL 由统一 (bot_channel_id,message_id) 原子首见仲裁保证，覆盖单图、含图 post、零图 post 三形状，先于任何下载、绑定发布与文字派发；仲裁在绑定受理事务内原子完成，失败 fail-closed。零图 post SHALL 建终态仲裁行（parts_json='[]'，同步 Complete 后收口派发，不挂 descriptor），不得绕过仲裁直接派发。重放查找 SHALL 按 (bot_channel_id,message_id)（不限 image_key）；单图正常路径字节不变。
 
 #### Scenario: FIS2-S005 换内容重放
 - WHEN 同 message_id 以不同 content 重放
@@ -38,6 +40,14 @@ parseSelector MUST 在入口把首个非空白字符的全角井号归一为半�
 #### Scenario: FIS2-S006 单图不变
 - WHEN 单图消息走首片路径
 - THEN 绑定行与 manifest v1 字节不变
+
+#### Scenario: FIS2-S015 跨形状并发首见仲裁
+- WHEN 同 (bot,message) 以不同形状（单图×post、post×零图、零图×post）并发或先后受理，含第一笔尚未派发窗
+- THEN 恰一绑定、一次不可变清单发布、下载仅计第一笔内容、恰一次业务派发（ONE_MESSAGE_ONE_FIRST_WIN）
+
+#### Scenario: FIS2-S016 含图 pending 时纯文字重放不得先派发
+- WHEN 含图 post 已受理仍在下载（pending），同 message_id 以零图 post 重放
+- THEN 重放命中仲裁按既有行矩阵处理，重放文字零派发、零下载（TEXT_POST_REPLAY_REDISPATCH 负测）
 
 ### Requirement: FIS2-004 多图取图与部分失败
 每条 post MUST 位置≤4、累计≤10MiB；同 image_key 共用一次下载但位置与字节计数不去重。逐 part 有界取图（3 次/30s，整条硬顶 120s），超限/失败位置记闭集 reason。全部 part 定终态后一次不可变发布、一次派发；有文字即派发（文字＋成功图＋失败占位），纯图全失败 terminal failed＋合并通知。不自动补图。
@@ -76,8 +86,18 @@ kind=post 分块 MUST 核 manifest_sha==绑定 v2 摘要、asset_id∈stored par
 - THEN 整条拒绝提示，零下载零执行
 
 ### Requirement: FIS2-008 幂等与恢复
-同 message_id 重放 MUST 按矩阵：dispatched 静默、failed/expired 重发同一通知、pending/stored 续处理＋ack；永不重发。崩溃恢复整条重取（中途进度不落库），已 dispatched/terminal 不重投。旧 Hub 回退扫到 post 行因 image_key 空得资源无效→failed 墓碑＋通知（方向安全，不重派不泄字节）。
+同 message_id 重放 MUST 按矩阵：dispatched 静默、failed/expired 重发同一通知、pending/stored 续处理＋ack；永不重发。矩阵对既有行按 (bot_channel_id,message_id) 查（跨形状统一）。
+
+R2（F-FIS2-02）：崩溃恢复 SHALL 仅对 pending 按骨架有界重取（中途进度不落库），最终恰一次 Complete；stored 终态 parts/manifest MUST 只读——零重下载、零再 Complete，先只读对账既有 delivery 再收口派发；dispatched/terminal 不重投。旧 Hub 回退扫到 post 行因 image_key 空得资源无效→failed 墓碑＋通知（方向安全，不重派不泄字节）。
 
 #### Scenario: FIS2-S013 dispatched 重放静默
 - WHEN 已派发 post 的同事件重放
 - THEN 静默，不重下不重派不重通知
+
+#### Scenario: FIS2-S017 崩溃窗 CW1（Complete 后／Dispatch 前）
+- WHEN stored 行恢复（Complete 已提交、派发未发生）
+- THEN 下载 spy=0、Complete 总数=1、业务 delivery=1（STORED_RECOVERY_DOWNLOAD_ZERO／COMPLETE_EXACTLY_ONCE／DELIVERY_EXACTLY_ONCE）
+
+#### Scenario: FIS2-S018 崩溃窗 CW2（Dispatch 提交后／MarkMediaDispatched 前）
+- WHEN stored 行恢复且既有 delivery 已存在
+- THEN 只读对账命中、零再派发，delivery=1、下载 spy=0、Complete=1
