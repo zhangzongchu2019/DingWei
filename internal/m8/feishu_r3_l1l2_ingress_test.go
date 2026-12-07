@@ -2,7 +2,6 @@ package m8
 
 import (
 	"context"
-	"database/sql"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -17,6 +16,7 @@ import (
 	"github.com/coder/websocket"
 	"github.com/zhangzongchu2019/dingwei/internal/bus"
 	"github.com/zhangzongchu2019/dingwei/internal/model"
+	"github.com/zhangzongchu2019/dingwei/internal/repo"
 	"github.com/zhangzongchu2019/dingwei/internal/store"
 	_ "modernc.org/sqlite"
 )
@@ -151,18 +151,25 @@ func r3RowsFor(t *testing.T, db *store.SQLite, ctx context.Context, id string) [
 // q.Dequeue -> ClaimNextMessage runs the production expired-lease UPDATE
 // (status='queued' WHERE status='processing' AND processed_at < now-5m) and
 // re-claims the SAME row. This drives the actual queue reclaim path; it is not
-// a manual Dispatch re-call. The store connection is idle here (single writer),
-// so the parallel backdate connection acquires the WAL write lock cleanly.
+// a manual Dispatch re-call. The backdate goes through the repo package pool
+// (repo.OpenSQLite + NewAccessCtx), not a raw handle, so the repo-package
+// boundary ratchet is respected; the store connection is idle here (single
+// writer) and the WAL write lock is acquired cleanly.
 func r3ExpireLease(t *testing.T, path, id string) {
 	t.Helper()
 	dsn := fmt.Sprintf("file:%s?_pragma=busy_timeout(5000)", path)
-	raw, err := sql.Open("sqlite", dsn)
+	ctx := context.Background()
+	pool, err := repo.OpenSQLite(ctx, dsn)
 	if err != nil {
-		t.Fatalf("raw open: %v", err)
+		t.Fatalf("repo open: %v", err)
 	}
-	defer raw.Close()
+	defer pool.Close()
+	access, err := repo.NewAccessCtx("test-team", "r3-lease")
+	if err != nil {
+		t.Fatalf("access ctx: %v", err)
+	}
 	old := time.Now().UTC().Add(-6 * time.Minute).Format(time.RFC3339)
-	res, err := raw.ExecContext(context.Background(), `UPDATE message SET processed_at=? WHERE id=?`, old, id)
+	res, err := pool.Exec(ctx, access, `UPDATE message SET processed_at=? WHERE id=?`, old, id)
 	if err != nil {
 		t.Fatalf("backdate lease: %v", err)
 	}
