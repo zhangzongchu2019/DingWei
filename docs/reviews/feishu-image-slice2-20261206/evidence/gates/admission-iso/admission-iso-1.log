@@ -1,0 +1,8 @@
+test_admission_committed_before_deadline_wins (test_dispatch_lifecycle.AdmissionDeadlineRaceTest.test_admission_committed_before_deadline_wins) ... [driver-adapter] deliver id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> accepted (isReplay ack, turn=original)
+[delivery] done id=dw-dlv_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa source=fixture (isReplay ack, turn=original)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.637s
+
+OK

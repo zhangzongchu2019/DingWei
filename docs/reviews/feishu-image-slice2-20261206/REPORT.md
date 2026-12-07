@@ -1,0 +1,264 @@
+# S-FEISHU-IMAGE-SLICE2 实现交件报告（飞书 post 富文本入站：文字＋多图）
+
+日期：2026-12-06（UTC）。承办：qwen38mvb4.zzc。派单：S-FEISHU-IMAGE-SLICE2（业主 ㊿-补267「做第二片」；设计核收 1a5cff770，D-1～D-13 全部按推荐裁定）。归 r74；不并 main、不部署、不改 VERSION（版本位组长分配）。实现期限 2026-12-13T18:00Z；k31 设计复核期限 2026-12-10T12:00Z，意见到后按意见调整（本交件为意见前实现）。
+
+## 0. 锚
+
+- 分支：qwen38mvb4/feishu-image-slice2-20261206；基 main 84e9181168d7db92a21eca2fdf4b994210ba312d（r72 结项后，含首片）。
+- 产品 SOURCE：cd6b898b5（B4 5e681f4cb＋门红修正 cd6b898b5）。其后提交仅两笔测试钉值加性并入（111311b48 cmd/workpulse migrate_refuse、6fee9f392 m8 claim_client，各 1 个测试文件，§10.1b/§10.1e）与 docs/openspec/evidence；产品树对 SOURCE 零差（git diff cd6b898b5..交件tip --stat 仅上述两测试文件与 docs/openspec，可核）。
+- 设计件：qwen38mvb4/feishu-image-slice2-design-20261206 tip 1a5cff770（docs/design/feishu-image-slice2-20261206/DESIGN.md）。
+- openspec change：openspec/changes/feishu-image-slice2（Requirement 先行，FIS2-001～008；提交 3d86769ed）。
+- 迁移：PG 0127_feishu_inbound_post.sql（组长已登记；0124 联系人 B、0125 首片、0126 lite 已占）。fileservice 零改动、无新 SQLite 迁移。
+- 开关：DW_FEISHU_INBOUND_POST_ENABLED 默认关，须首片 DW_FEISHU_INBOUND_IMAGE_ENABLED 同开（D-7）。
+- 真飞书端到端不在本交件内：组长安排业主验收（开关默认关，验收只对指定席位开）。
+
+批次提交链（只追加）：
+
+| 批 | commit | 内容 |
+|---|---|---|
+| openspec | 3d86769ed | FIS2-001～008 Requirements＋proposal/design/context/tasks（D-1～D-13 已批口径） |
+| B1 | a79c25ad7 | internal/inboundpost 解析核心＋单测（FIS2-001） |
+| B2 | 742c87f5e | 绑定 kind/text_content/parts_json＋PG 0127＋manifest v2 canonical＋钉值 30/29（FIS2-003） |
+| B3 | 53c98bcf5 | Hub post 编排＋选择器全角归一＋纯文字 post＋控制命令拒绝＋开关接线＋测试（FIS2-004～006） |
+| B4 | 5e681f4cb | helper v2（capability/resolver/占位/帧预算/合并上报）＋21 单测＋inventory 119（FIS2-007） |
+| docs | 42d85c1fc | B4 实现决策＋r74 发布说明（D-1 行为增量） |
+| evidence | 55396b25c、a0980f1ab、99b409d1a、ba542fd8c | 16 刀红绿日志＋b3 轮次＋多图实测＋content_v2 官方出处 |
+| fix | cd6b898b5 | 门红修正：0127 注释分号破坏 identitytest.splitSQL（§10.1）；DDL 零改动＋约定守护测试 |
+| test-pin | 111311b48、6fee9f392 | 两处全账本固定钉值加性并入 0127（28→29；§10.1b/§10.1e），仅测试文件 |
+| gates | （本提交） | 全门原始日志＋零暴露/PG 升级探针＋REPORT＋SHA256SUMS |
+
+## 1. B1 post 解析核心（internal/inboundpost，FIS2-001）
+
+- 输入形状：扁平 {title,content} 与 locale 包装 {zh_cn:{…},en_us:{…}}；content_v2 存在则优先（顶层兄弟段落数组），否则回落 content（D-5 口径之解析面；官方出处见 §8）。
+- locale 选择进摘要（FeishuPostPreferredLocale）；标签白名单按原顺序渲染（D-12 渲染表：text/md/a/at/img/media/emotion/code_block/hr/未知）；md 按原文文本渲染，不执行任何标记语义。
+- 限额（D-10）：raw≤128KiB、抽取文本≤32KiB、4 图位置、累计 10MiB；单图沿首片校验（PNG/JPEG、5MiB、≥10px）。
+- 有界拒绝不截断：超限/未知标签整条安全拒绝，不做部分截断投喂。
+- 单测：internal/inboundpost/post_test.go（顺序保真、locale、content_v2 优先、白名单、限额拒绝）。
+
+## 2. B2 绑定扩展＋迁移 0127＋manifest v2（FIS2-003）
+
+- 0127 纯加性三列：kind text NOT NULL DEFAULT 'image'、text_content text NOT NULL DEFAULT ''、parts_json text NOT NULL DEFAULT ''。无新表、无索引改动；既有行默认值保持字节语义。post 每消息一行（image_key 空串复用既有 (bot_channel_id,message_id,image_key) 唯一索引）。
+- internal/identity/feishu_inbound_post.sql 为 go:embed PG schema 片段，与迁移 0127 同字节（非 SQLite 迁移）；PGSchemaSQL 加性拼接。
+- parts_json 两阶段：受理骨架（position/image_key/status:pending）→ Complete 一次性不可变终态；中途进度不落库，崩溃恢复整条重取。
+- manifest v2 canonical：{v:2,bot_channel_id,app_id,tenant,sender_open_id,message_id,event_id:"",content_sha,text_sha,source,locale,parts:[…]}；序列化沿首片（SetEscapeHTML(false)、声明序、去尾换行）；text_sha 对不含图片占位的纯抽取文本。单测钉字节（TestManifestV2CanonicalBytesPinned）。
+- 钉值同步：migrate ledger 30／Hub 29（consent/domains/extconsole/ledger/migrate 测试）；migrate 包 PG strict rc0（两轮钉值修正红日志保留 evidence/b2/migrate-rerun*.log）。
+- 分块逐片授权（FIS2-006）：kind=post 时 manifest_sha==binding.ManifestSHA(v2)、asset_id∈stored parts、按 part file_id 取字节；跨 part/租户/代际负测＋刀 k07。
+
+## 3. B3 Hub post 编排（FIS2-004～006）
+
+- 钩子分流：feishu_inbound_image.go:167 在首片钩子内、开关开且 LooksLikePost 时进 post 路径；回复通道 post 透传（四 text 硬门不动，刀 k11）；开关关零行为变化（刀 k12）。
+- 主流程：受理（身份证明门 feishuImageProof，刀 k08）→ 异步逐 part 下载（位置≤4、累计≤10MiB、同 key 共用下载与字节缓存，刀 k13）→ 一次不可变发布 → 一次派发（文字＋成功图占位＋失败占位）。
+- 部分失败（D-3/D-4）：超限/失败位置记 failed 占位；有文字即派发；纯图全失败 terminal failed＋合并通知（TestFeishuPostAllImagesFailedNoText）。占位文案：成功「[飞书图片N，PNG|JPEG，W×H，随本条输入提供]」、失败「[飞书图片N未提供：…]」。
+- 选择器（D-1/D-2）：parseSelector 单点归一首个非空白全角井号（U+FF03→半角）；只在抽取全文（含 title 首行）开头识别；sessionName 内全角井号同拒；纯文字与 post 同规、同一授权与补全。行为增量入发布说明（§12）。
+- 纯文字 post（D-6）：同步改写 msg.Content 重入 Dispatch，无绑定；重放由 text 路径 msg.ID 去重兜住（四层幂等点见 §9.5；刀 k16）。
+- 控制命令 post（D-13）：feishu_inbound_post.go:151 feishuPostIsControlCommand 复用派发链同款纯解析函数（parseNewPlatformCommand/parseConsoleLoginCommand/parseSyncCommand/parseApplyKeyCommand/parseTerminalInputCommand/parseViewUnlockV2Command/parseMirrorCommand）＋roster 精确词＋secOps 提及＋ListSystemRoutes 关键词＋l1_command_ 规则，零下载零执行；会话选择器不属命令；聚合周报类上下文关键词不入探针（来源校验与纯文字同链同身份）。
+- 群聊 post 明确拒绝（D-11）。
+- 重放矩阵（FIS2-008）：绑定 first-wins（ON CONFLICT DO NOTHING，刀 k15）；dispatched 重放静默（刀 k06）；换内容重放忽略（TestFeishuPostReplaySwappedContentFirstWins）。
+- 合并通知：handleFeishuMediaFailed 对 kind=post 且 parts 明细合法（位次∈stored parts、reason 闭集、无重复）发 feishuPostConsolidatedNotice（第N张＋原因）；明细非法回落通用通知；通知身份绑定派生、重复不重发。
+- 轮次证据：evidence/b3/post-round3.log（最终绿，ok 118.410s）；post-tests.log／post-round2.log 为开发期红轮原样保留（round1：happy-path/v1 占位实现中；round2：合并通知未实现 POST_FAILED_NOT_CONSOLIDATED），非交件红。
+
+## 4. B4 helper v2（FIS2-005/007）
+
+- 能力 feishu_image_input_v2（driver mode）：post 统一要求 v2（含单图 post，D-5）；单图消息仍 v1。v1 席位收 post：文字保留＋不支持占位（刀 k09/k10）。
+- descriptor v2：env.Meta.feishu_media={"v":2,"manifest_sha":…,"parts":[{position,asset_id,asset_sha,media_type,width,height,size,expires_at}]}；logical_body_hash v2 零改动。
+- resolver v2：逐 part cache.resolve＋sha/manifest_sha 核＋临期守卫；返回（有序 records, [(position,reason)]）；失败闭集 integrity/fetch_failed/expired/unsupported/frame_budget。
+- 取流：FeishuMediaClient.fetch_parts 逐 stored part 复用 v1 分块核（_fetch_asset），整条消息一次 tombstone（记录 asset_ids 列表）；v1 fetch 与 tombstone 字节语义不变；part 失败不中断其余。
+- 占位泛化：_SUCCESS_PLACEHOLDER 正则任意位置序号；failure_placeholder_at 只改写指定位次；v1 failure_placeholder 字节不变。
+- 帧预算前缀拟合（adapter _fit_media_frame_prefix）：保守估算＝64＋6×正文 UTF-8 字节＋每块 128＋4×ceil(size/3)；按位置顺序装入前缀，首个装不下者及其后全部记 frame_budget；驱动提交时仍精确预算核（防御纵深，绝不拆轮）。claudeDriver feishu_frame_budget=CLAUDE_FRAME_BUDGET=8388608（实测入证据）；codex localImage 走文件路径无此约束。
+- 合并上报：envelope feishu_media_failed 增 parts 明细（闭集 reason，不含 image_key/file_id/字节）；Hub 侧闭集同步加性扩展。
+- 21 个 post-v2 单测；helper inventory 119／entrypoints 钉值 119（FIS2-007 安全拒绝矩阵与零暴露）。
+
+## 5. D-1～D-13 裁定实现对照
+
+| 裁定 | 实现落点 | 验证 |
+|---|---|---|
+| D-1 甲 全角归一单点 | hub.go normalizeLeadingFullWidthHash→parseSelector | 刀 k02/k03；TestParseSelectorFullWidth、TestFeishuPostFullWidthSelectorRoutes |
+| D-2 全文开头（含 title） | inboundpost 抽取全文＋选择器位置口径 | TestParseSelectorFullWidth（MIDTEXT_FULLWIDTH_SELECTOR／FULLWIDTH_IN_NAME_ACCEPTED 负例） |
+| D-3 部分失败占位 | feishuPostFailedPlaceholder | 刀 k05 |
+| D-4 文字＋占位仍派发 | post 派发条件（有文字即投） | TestFeishuPostPartialDownloadFailureKeepsText |
+| D-5 统一 v2 | transport negotiatedV2 门槛 | 刀 k09/k10 |
+| D-6 纯文字 post | msg.Content 改写重入 Dispatch | 刀 k16；TestFeishuPostTextOnlyNoBinding |
+| D-7 独立开关默认关 | DW_FEISHU_INBOUND_POST_ENABLED（须首片开关同开） | 刀 k12；零暴露探针（§10） |
+| D-8 0127 加性三列 | migrations/0127＋identity embed 同字节 | migrate PG strict rc0；PG 升级探针（§10） |
+| D-9 私有链路 | 沿首片分块授权，无公共 URL | 刀 k07；跨 part/租户/代际负测 |
+| D-10 限额 | 128KiB/32KiB/4 位置/10MiB/单图 5MiB | 刀 k04；TestFeishuPostOverCapPartial |
+| D-11 群聊排除 | post 群聊明确拒绝 | TestFeishuPostGroupRefused |
+| D-12 渲染表 | inboundpost 白名单渲染 | B1 单测（顺序保真/未知标签拒绝） |
+| D-13 控制命令整条拒 | feishuPostIsControlCommand（零执行） | TestFeishuPostControlCommandRefused |
+
+## 6. 撤修刀（16 把，全部 RED_OK 红在具名业务断言，sha 核恢复）
+
+运行器：evidence/knives/knives-runner.py（多站点＋kid 过滤；每把：改→跑具名测试→核断言命中→sha256 核恢复）。读数：knives.meta（主轮）＋knives-fix*.meta（k10/k16 修正轮）。PG 刀绿＝最终 m8 整包（§10）；k02/k14 另有显式绿复跑日志。
+
+| 刀 | 站点 | 撤修 | 具名测试 | 断言 |
+|---|---|---|---|---|
+| k01 | feishu_inbound_image.go | post 钩子短路 | TestFeishuPostHappyPathOnceAndReplaySilent | POST_ACCEPT_ACK_LOST |
+| k02 | hub.go | 去全角归一 | TestParseSelectorFullWidth | FULLWIDTH_SELECTOR |
+| k03 | feishu_inbound_post.go | 渲染前缀污染 | TestFeishuPostFullWidthSelectorRoutes | FW_SELECTOR_NOT_STRIPPED |
+| k04 | feishu_inbound_post.go | 去位置上限 | TestFeishuPostOverCapPartial | OC_FIFTH_NOT_OVERCAP |
+| k05 | feishu_inbound_post.go | 失败占位置空 | TestFeishuPostPartialDownloadFailureKeepsText | PARTIAL_FAILED_PLACEHOLDER_MISSING |
+| k06 | feishu_inbound_post.go | dispatched 重放不静默 | TestFeishuPostHappyPathOnceAndReplaySilent | POST_REPLAY_NOT_SILENT |
+| k07 | feishu_media_transport.go | 跨 part 取首片放行 | TestFeishuPostChunkCrossBindingAssetRefused | POST_CHUNK_CROSS_PART_NOT_REFUSED |
+| k08 | feishu_inbound_post.go | 证明门伪造放行 | TestFeishuPostProofGateRefused | POST_PROOF_GATE_NOT_ENFORCED |
+| k09 | feishu_media_transport.go | v1 不支持占位缺失 | TestFeishuPostV1SeatTextPreserved | V1_UNSUPPORTED_PLACEHOLDER_MISSING |
+| k10 | feishu_media_transport.go | v1 正文替换为占位 | TestFeishuPostV1SeatTextPreserved | V1_TEXT_LOST |
+| k11 | feishu_inbound_image.go | 回复通道被截 | TestFeishuPostReplyChannelPassthrough | POST_REPLY_INTERCEPTED |
+| k12 | feishu_inbound_image.go | 开关关仍进 post | TestFeishuPostFlagOffZeroChange | FLAG_OFF_POST_REFUSE |
+| k13 | feishu_inbound_post.go | 同 key 重复下载 | TestFeishuPostSharedKeySingleDownload | DUP_DOWNLOAD_COUNT |
+| k14 | manifest_v2.go | canonical 尾换行不去 | TestManifestV2CanonicalBytesPinned | canonical bytes mismatch |
+| k15 | identity/feishu_inbound_media.go | first-wins 改覆盖 | TestFeishuPostReplaySwappedContentFirstWins | SWAP_REPLAY_NOT_SILENT |
+| k16 | feishu_inbound_post.go | 纯文字 post 身份随机化 | TestFeishuPostTextOnlyNoBinding | TEXT_POST_REPLAY_REDISPATCH |
+
+harness 修正史（原日志保留，不掩盖）：
+- k10 初版撤修站点误选致 strings import 孤儿→编译红（非业务断言红），k10-red-initial.log 保留；修正为单站点 env.Body 替换后 RED_OK（knives-fix1.meta）。
+- k16 初版两计数口径误（rig 局部计数 vs 全 rig 派发计数）与站点选择两轮修正（k16-red-initial/fix1/fix2.log 保留）；最终刀＝单站点去身份保持（ID/FeishuMsgID 加随机后缀），测试改用 rig 级 deliveryCount（隔离 rig 仅此 post 流动），RED_OK 红在 TEXT_POST_REPLAY_REDISPATCH（knives-fix.meta）。此刀同时实证 D-6 重放去重根因＝身份保持（四层幂等点见 §9.5）。
+
+## 7. 多图 typed-input 实测（evidence/vision-probe-multi/）
+
+- 真实 helper 路径离线核（两驱动）：_fit_media_frame_prefix（budget 8388608、text_used 1330、两图 need 8968/6204、fitted=[1,2]）；ClaudeProtocolDriver._image_blocks 双 image block base64 解码 sha 逐一相同；CodexProtocolDriver._local_image_inputs 双 localImage 路径均在私有 cache_root。完整性篡改负例 media_integrity_mismatch 拒绝；预算溢出负例（budget 2048）确定性前缀 fitted=[]、failures=[(1,frame_budget),(2,frame_budget)]，不拆轮不越序。
+- Codex 席 live（自有登录态，codex-cli 0.174.0，模型 qwen4-max）：2/2 双标记精确命中且顺序正确（DA644715,6A467DDE／C24BA1E4,CDD2697B），负对照 NOIMAGE 未泄漏。
+- Claude 席 live NOT_RUN（如实）：本席无自有 Claude 登录态，按组长首片裁定不借他席凭据；helper 帧构造路径已离线实证且帧格式与组长代测 PASS（2.1.234，首片 evidence/vision-probe/LEAD-CLAUDE-PROXY-20261203.md）完全一致；本机 CLI 2.1.215≥前提。live 双图复测待组长安排 Claude 席代测（可直接用 probe_multi.py 产物帧），不阻断交件。
+- attempt1 401 为环境配置（全新 CODEX_HOME 缺 qwen provider config→默认 OpenAI），原结果保留备查；非产品红。
+
+## 8. content_v2 官方出处（evidence/content-v2-sources.md）
+
+open.feishu.cn message_content（md 只在 content_v2、推荐优先）＋create_json（md 完整保留、优先读取）＋apifox 镜像 doc-1945309（post 形状/段落数组/标签集）。实现口径：content_v2 优先、locale 选择、白名单原序渲染、md 按原文文本、未知标签有界拒绝。未自行取现网正文（A1 遵守：官方文档为据）。
+
+## 9. 设计 §15 实现期核验项（逐条）
+
+1. content_v2 形状：官方三出处核证（§8）；未取现网样本。
+2. WS ingress 逐字透传：feishu.go:469 messageFromEvent→normalizeContent（feishu.go:702）——raw 可解析为 JSON 对象即原样返回（仅 TrimSpace），post JSON 完整到达 Hub 钩子；ContentSHA 对归一后 content（feishu.go:483）；MessageType 经 FeishuReplyMetadata 透传。worker extractText（schedule_worker.go:491）只抽顶层 text/content，为旧控制/日程路径；post 钩子在其前分流。journal 路由决策不记 message_type（prodops 诊断 NOT_LOGGED）；补记属加性日志须组长批——本片不做，列可选后续项。
+3. 控制命令判定复用点：feishu_inbound_post.go:151（七个纯解析函数＋roster 精确词＋secOps＋系统路由关键词＋l1_command_ 规则；零执行）。
+4. CLAUDE_FRAME_BUDGET=8388608 实测；4 图前缀拟合见 §7（两图 need 实测＋溢出负例）。
+5. 纯文字 post 重放去重覆盖（四层，k16 修正史实证）：control-task ID 去重；sticky FeishuMsgID 操作账本单次使用（RecordFeishuStickyIntent status='pending'）；envelope claim h.envelopeIDs；sticky 新鲜度。身份保持（msg.ID/FeishuMsgID 原样）是四层共同前提。
+6. Claude CLI：本机 2.1.215≥首片已验前提；组长席 2.1.234 代测 PASS 在案；各席实际版本首片验收前须核（沿首片口径）。
+
+## 10. 门（串行、单 PG 链、GOMAXPROCS=2、-p 1；env -i 隔离；原始日志 evidence/gates/）
+
+### 10.1 门红修正（red1，如实记录）
+
+首轮全门链（20:52Z 起，SOURCE a0980f1ab＝B4 产品树）：build rc0、internal/m8 整包 rc0（ok 1987.016s）；internal/identity 整包 rc1——大量 PG 夹具报 `ERROR: syntax error at or near "image_key" (SQLSTATE 42601)`。
+
+定因（非负载 flake，本片真缺陷）：identitytest.splitSQL 先按 ";" 切语句、再逐段剥注释行（其注释明言约定「文件里没有函数体与字符串内分号」，既有内嵌片段注释均无分号）。本片新增内嵌片段 feishu_inbound_post.sql 的两行注释含分号（"…part records; image_key is ''" 与 "…no index change; fileservice…"），被切成伪语句 `image_key is ''…` ⇒ 所有经 identity.PGSchemaSQL 建夹具的 identity PG 测试红。migrate Runner 整文件执行不受影响（故 B2 migrate rc0）。m8 rc0 亦一致：m8 唯一经 splitSQL 路径的夹具 TestMuxProductHTTP1EightSeats 为环境门控 SKIP（MUX_PUPPETEER 未设，具名 SKIP 入 §10.2 清单）；其余用 identity.PGSchemaSQL 的 m8 夹具（ext_target_fix/extseat_sender_e2e）单 Exec 整串执行，PG 原生处理注释、不受影响。
+
+修正 cd6b898b5：两行注释分号改句号；迁移 0127 与内嵌片段同字节同步（cmp 核一致）；DDL 三列零改动；名单式钉值（30/29）不受影响；fileservice/SQLite 仍零改动。加约定守护测试 TestEmbeddedSchemaCommentsSemicolonFree（内嵌 schema 注释行禁分号，绿）。
+
+验证：具名红格复跑（R31 Contract/Audit/NodeProjection、DeviceClaim Contracts/Cancellation、FirstAdminWaits、RegistrationCodeRecoverable，PG strict）语法错误清零；唯一余红 TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit context deadline＝已登记 O-IDENTITY-R31-LOAD-FLAKE 同形（组长 r72 裁定在案），安静负载（loadavg 13.3）隔离 count=3 rc0（red1/r31-iso-cand-count3.log）。
+
+处置：停首轮链（store 进行中即止），red1 原始日志全保留（evidence/gates/red1/：chain.meta、build/internal-m8/internal-identity/internal-store.log、fix-verify-identity.log、r31-iso-cand-count3.log）；全门链于 21:55:27Z 在修正 SOURCE cd6b898b5 重启（包列表加 internal/store/migrate 整包，因迁移文件被修正）。以下 §10.2 读数为重启后最终链。
+
+### 10.1b cmd/workpulse 首轮两红（环境缺口＋钉值漏更，候链尾修正复跑）
+
+重启轮 cmd/workpulse 整包 rc1（1141.399s，安静 load 13.4），两红格：
+
+1. TestExternalRealMCPHelperHubNativeQueryRoundTrip（0.00s）：`DW_DESKTOP_INTEGRATION_PYTHON required`。该测试以 t.Fatal 要求环境提供桌面集成 python（venv）；本门链 PGENV 漏设该变量（浏览器段环境有、PG 段无）＝运行器环境缺口，非产品红。r72 同测试 rc0（其门环境含该变量，final-cmd-workpulse.rc=0 在案）。修法：补跑环境 PGENV 加 DW_DESKTOP_INTEGRATION_PYTHON=/tmp/qwen-defguide-venv/bin/python3（与 rbt/浏览器同 venv）。
+2. TestEmptyDBHubEntryMigratesAndCreatesNoAccount（migrate_refuse_test.go:86）：「账上 29 条，要 28 条」——固定迁移清单钉值（注释明言不从待测迁移器动态取 expected）止于 0126，B2 漏更 0127。修法：清单加性并入 "0127_feishu_inbound_post.sql"（28→29，取并集、不删断言不放宽，r72 迁移钉值口径）；该清单同文件两处共用（85/99 行），一处补即两断言同步。cmd/workpulse 仅此一处迁移清单钉值（grep 0125/0126 核）。
+
+两修均测试/环境面，产品 SOURCE 不变（cd6b898b5）。按串行单 PG 链纪律候全链（rbt/浏览器/探针）完成后：应用钉值修正→补跑 cmd/workpulse 整包（含环境变量）＋identity 整包安静复跑（§10.2 R31 闭合），读数记 supplement.meta／cmd-workpulse-rerun.log／internal-identity-rerun.log。首轮红日志原样保留。
+
+### 10.1c run-build-tests 双 profile：claude rc0／codex rc1（O-LITE-OAUTH-LOOPBACK-LOAD 同形）
+
+rbt 首轮（23:14:45Z 起）：HELPER_INVENTORY_OK files=119；claude profile 1639/1639 rc0（Ran 1627 OK＋12 OK）；codex profile 1639/1639 计数符但 rc1，唯一错误 test_lite_oauth.test_public_dcr_pkce_roundtrip_and_callback_once_business → LiteError http_unavailable_or_invalid（lite_transport.py:65，/oauth/register loopback 假提供者 HTTP 瞬态）。
+
+定因：已登记观察 O-LITE-OAUTH-LOOPBACK-LOAD（组长 r72 裁定 dw-dlv_9d17a151…：build.sh 双 profile 并行自负载下 loopback 假提供者 HTTP 超时瞬态，与 O-ADMISSION-WINDOW 同类；r72 证据＝codex 隔离诊断 3 轮 rc0＋两先前红格非跳过实跑 ok×3＋安静完整 build attempt1 rc0 不复现）。本片对 lite_oauth.py／lite_transport.py／test_lite_oauth.py 零改动（git diff 84e918116..cd6b898b5 --stat 空）⇒ 非本片引入。
+
+处置与结果：补跑链 RBT2 完整 run-build-tests 双 profile——claude 1639/1639 rc0、codex 1639/1639 rc0，lite_oauth loopback 通过 ⇒ O-LITE-OAUTH-LOOPBACK-LOAD 按 r72「安静完整复跑 rc0」口径闭合。RBT2 整体 rc1 非 lite_oauth，乃 Go m8 集成子集 claim_client 钉值（§10.1e）。首轮 rbt.log 原样保留。
+
+### 10.1d 浏览器全量首轮 aggregate_rc=2（history_event_object frame 竞态瞬态）
+
+首轮全量浏览器 runner（23:29:16Z 起，双引擎，WebKit 26.6 http2 正常）：108 套中 107 套 rc0，唯一红 suite.history_event_object.rc=1 → `TypeError: Cannot read properties of undefined (reading 'waitForFunction')`（history-event-object-regression.js:189 waitForHistory，openSession 的 iframe frame 查找在全量 runner 负载下返回 undefined＝页面/iframe 附着竞态）。
+
+定因：本片对 view-service/ 零改动（git diff 84e918116..cd6b898b5 --stat 空）；该套自带 server＋chromium 单引擎、非产品逻辑红。安静隔离复跑 ×3 全 rc0（HISTORY_EVENT_OBJECT_OK，load 11.3，gates/heo-iso/）。r72 同型先例：history_capacity_webkit 负载敏感单跑 rc0 9/9 登记，终值以安静全量复跑 aggregate_rc0 为准（r72 REPORT §285 fin3-browser aggregate_rc=0）。
+
+处置：登记浏览器负载瞬态观察 O-HISTORY-EVENT-OBJECT-FRAME-LOAD（main 代码、本片零差、隔离 ×3 绿）；按 r72 终值口径候补跑链安静全量浏览器复跑取 aggregate_rc0（supplement BROWSER2／browser2.receipt）。首轮 browser.log／browser.receipt 原样保留。
+
+### 10.1e claim_client_integration 全账本钉值漏 0127（B2 第二处漏更，修正 6fee9f392）
+
+RBT2（run-build-tests 双 profile）helper 两 profile 均 rc0，但整体 rc1：Go m8 集成子集 TestDeviceClaimAcrossActualClientAndPostgres 五子格红，claim_client_integration_test.go:75「production Hub migration ledger did not initialize expected identity/claim schema」——该处固定全账本清单（28 项，0001…0300）止于 0126、漏 0127，与 §10.1b migrate_refuse 同类（B2 漏更）。该测试仅在 DW_DESKTOP_INTEGRATION_PYTHON 设置时跑 postgres 变体（run-build-tests 内设之；首轮链 m8 PGENV 未设故 m8 整包 rc0 时该变体为具名 SKIP）。
+
+修正 6fee9f392：清单加性并入 0127（28→29，取并集、不删断言）。全仓扫描（含 0300 末项的全账本清单）确认此为唯一剩余漏更处：extconsole_test／consent_test／extwire schema_test 为领域子集断言（链中 internal/store/migrate 整包 rc0 已证校准，0126 出现处非全账本清单）；docs/reviews/lite-helper-l03 VERIFY.py 为冻结复核证物不动。修正后 RBT3 复跑 run-build-tests 取整体 rc0（rbt3.meta／rbt3.log）。
+
+### 10.1f 浏览器第二轮 aggregate_rc=2（history_capacity_webkit＋renderer_offturn_fold 负载瞬态）
+
+browser2（SOURCE 111311b48，01:23:55Z～02:10:16Z，双引擎 108 套）：106/108 rc0；首轮唯一红 history_event_object 本轮绿（HISTORY_EVENT_OBJECT_OK，generation=0fda970a…，direct_and_console=true）。两红：
+
+1. suite.history_capacity_webkit.rc=1：AssertionError HCG_REAL_FAILURE_CARDS_DO_NOT_BLOCK_MANUAL_PAGING（history-capacity-gap-regression.js:107——合成 wheel 手势后 4 秒窗内等待 HCG_OLDER_AFTER_FAILURES 文本）。同套 chromium 同轮 9/9 PASS；webkit 前 6 格 PASS 后红在第 7 格。r72 已登记该套负载敏感（隔离 9/9 绿在案，r72 REPORT 先例）。
+2. suite.renderer_offturn_fold.rc=2：17 格 PASS 后 page.waitForFunction Timeout 10000ms（renderer-regression-selfhost.js:103 scrollToHistoryTop，renderer-offturn-fold-regression.js:256）；发生在全量 runner 尾段负载尖峰（结束时 loadavg 20.20/17.64/16.08，他席并行）。
+
+定因：本片对 view-service/ 零改动（git diff 84e918116..HEAD --stat -- view-service/ 空）；两红均为时限窗/滚动等待类负载瞬态，非产品逻辑红。处置（r72 终值口径）：隔离 ×3（gates/browser-iso/hcg-webkit-iso-*.log、offturn-iso-*.log）＋main 84e918116 同环境隔离对照（offturn-main-iso-1.log、hcg-webkit-main-iso-1.log）＋第三轮安静全量 BROWSER3 取 aggregate_rc0（browser3.meta／browser3.receipt）。
+
+隔离读数（iso.meta，02:25～02:33Z，loadavg 16.5～19.1 他席并行）：offturn 候选 3/3 rc0＋main 对照 rc0；hcg-webkit 候选 iso-1/2 rc0（load 18.7/19.1）、iso-3 rc1（load 18.0，page.waitForFunction Timeout 30000ms，history-capacity-gap-regression.js:104——与 browser2 的 :107 断言同套不同窗，均负载敏感）、main 对照 rc0（load 15.5）。BROWSER3 安静全量中 history_capacity_webkit 9/9 PASS（load≈12.4，browser3.log）；另补隔离 ×3（hcg-webkit-iso-4/5/6，RBT4 后串行，loadavg≈18 他席高峰、无安静窗）：iso-4 rc1（:107 同断言，load 18.0）、iso-5/6 rc0。安静判据以 browser3 全量（load 11～15.7）该套 9/9 绿＋main 隔离（load 15.5）绿为准：全部红读数均出现于 load≥18，安静全量/隔离无红⇒负载敏感分类成立。BROWSER3（SOURCE 6fee9f392，02:33:17Z～03:20:24Z，loadavg 11～15.7）：108/108 rc0，aggregate_rc=0（browser3.receipt）⇒ 浏览器门闭合，三红套（history_event_object／history_capacity_webkit／renderer_offturn_fold）安静全量全绿。browser2.log／browser2.receipt 原样保留。
+
+### 10.1g RBT3 claude profile 单红（O-ADMISSION-WINDOW 负载窗复发；Go 子集未跑到）
+
+RBT3（HEAD 6fee9f392，02:10:24Z～02:25:07Z，起跑 loadavg 20.26）：codex profile 1639/1639 rc0；claude profile Ran 1627 FAILED（failures=1）——test_dispatch_lifecycle.AdmissionDeadlineRaceTest.test_admission_committed_before_deadline_wins（test_dispatch_lifecycle.py:710，assertEqual phases ['queued','admission_unknown'] != ['queued','injected','processed']，「截止前admitted不得再产生admission unknown」）。
+
+定因：已登记观察 O-ADMISSION-WINDOW（admission 截止窗负载敏感）同形复发。本片对 app.py／driver_adapter.py 的改动仅限 feishu media v2 路径（_prepare_media_v2／帧预算前缀拟合），admission/dispatch 时序逻辑零改动；test_dispatch_lifecycle.py 零改动（git diff 84e918116..HEAD 可核）。同轮 codex profile 该用例绿（负载降至≈15 时段）。RBT3 claude 段运行于 loadavg 18～20（他席并行）。
+
+连带影响：run-build-tests.sh set -e 在 helper 闸 rc1 后中止——RBT3 未跑到其后 python/shell 测试与 Go m8 集成子集（scripts/test-desktop-hub-roundtrip.sh，含 TestDeviceClaimAcrossActualClientAndPostgres）⇒ claim_client 钉值修正（6fee9f392）尚未在 RBT 链验证，须 RBT4 复跑。
+
+处置：browser3 完成后串行——安静隔离该用例 ×3（gates/admission-iso/，claude profile 同闸环境）：3/3 rc0（03:20:36Z～03:20:38Z，loadavg 14.46）⇒ O-ADMISSION-WINDOW 负载窗复发确认、非产品红。RBT4 完整 run-build-tests（rbt4.meta／rbt4.log，03:20:38Z～03:39:42Z）：RBT4_RC=0——claude／codex 各 1639/1639 rc0（admission 用例绿）、Go m8 集成子集 ok 123.981s（TestDeviceClaimAcrossActualClientAndPostgres 五子格全过⇒claim_client 钉值修正 6fee9f392 验证闭合）、BUILD_TESTS_OK helper_profiles=2 python=27 shell=2。rbt3.log 原样保留。
+
+### 10.2 门读数汇总
+
+首轮全门链（SOURCE cd6b898b5，21:55:27Z～00:16:52Z，串行单 PG 链、GOMAXPROCS=2、-p 1、env -i）：
+
+| 门 | 首轮读数 | 处置 |
+|---|---|---|
+| go build ./... | rc0 | — |
+| internal/m8 PG strict | rc0（ok 1987.016s） | PG 刀绿证据 |
+| internal/identity PG strict | rc1（首轮 1019.056s 红 NodeProjectionFailureRollsBackAudit／补跑 1071.384s 红 ConcurrentRevokeFirst，各 1 例） | 语法错误清零（§10.1 修正生效）；余红均在 R31 admin 并发撤销三用例簇内 context deadline＝O-IDENTITY-R31-LOAD-FLAKE（见下对照），非本片引入 |
+| internal/store PG strict | rc0 | — |
+| internal/store/migrate PG strict | rc0（301.074s） | 0127 修正后钉值 30/29 绿 |
+| internal/fileservice PG strict | rc0（3.529s，61 例） | — |
+| internal/feishu PG strict | rc0（0.515s，38 例） | — |
+| internal/worker PG strict | rc0（5.288s，19 例） | — |
+| internal/inboundimage PG strict | rc0（0.036s，15 例） | — |
+| internal/inboundpost PG strict | rc0（0.009s，10 例） | — |
+| cmd/workpulse PG strict | 首轮 rc1（1141.399s）；补跑 rc0 | 两红：环境缺 DW_DESKTOP_INTEGRATION_PYTHON＋migrate_refuse 28 钉值漏 0127；§10.1b 修正（111311b48）后补跑 rc0 |
+| openspec validate --all --strict | rc0 | — |
+| run-build-tests 双 profile | 首轮 rc1（codex lite_oauth）；RBT2 双 profile rc0 整体 rc1（claim_client）；RBT3 rc1（claude admission 负载窗，Go 子集未跑到）；RBT4 rc0（03:39:42Z，含 Go 子集） | lite_oauth 闭合（§10.1c）；claim_client 修正 6fee9f392（§10.1e）；admission＝O-ADMISSION-WINDOW 复发（§10.1g），安静隔离＋RBT4 |
+| 浏览器双引擎全量 | 首轮 aggregate_rc=2（107/108）；browser2 aggregate_rc=2（106/108）；BROWSER3 aggregate_rc=0（108/108，03:20:24Z） | 首轮唯一 history_event_object（§10.1d 隔离 ×3 绿）；browser2 两红 history_capacity_webkit／renderer_offturn_fold（§10.1f 负载瞬态，隔离＋main 对照＋第三轮全量） |
+| 零暴露探针 | 全 PROBE_RC=0 | 见下 |
+| PG 顺序升级探针 | PG_UPGRADE_RC=0 | 见下 |
+
+用例数非 0 核（go test -list，gates/testcounts.txt）：inboundpost 10／inboundimage 15／fileservice 61／feishu 38／worker 19。
+
+identity R31 对照（O-IDENTITY-R31-LOAD-FLAKE，组长 r72 (a) 裁定在案；r73 后续项 S-FIX-R31-ADMIN-DETIME 去时序化，不归本片）：本片对 admin_agents.go／admin_agents_pg_test.go／admin_agents_tx_test.go／admin_agents_tx.go 零改动（git diff 84e918116..111311b48 --stat 空）。三用例（NodeProjectionFailureRollsBackAudit／ConcurrentRevokeListFirst／ConcurrentRevokeFirst）隔离 count=3 同环境对照（gates/r31-compare/）：候选 rc1 红 5/9、main 84e918116 rc1 红 5/9，红率相同（main 不低于候选），断言逐字同形（admin_agents_tx_test.go:84/95/157 context deadline exceeded），负载 loadavg≈14（RBT2 helper 并行自负载）。另：安静（load 13.3、无并行门）NodeProjection 单用例隔离 count=3 绿（red1/r31-iso-cand-count3.log）。⇒ 负载敏感时序竞态、main 同现，登记观察不阻断（与 r72 §4.14 同口径）。
+
+零暴露探针（evidence/probes/，候选 off／on 与 main 84e918116 三侧）：PATTERNS_OFF_EQ_MAIN=True、PATTERNS_ON_EQ_OFF=True、REQUESTS_OFF_EQ_MAIN=True、PATTERN_COUNT=234。⇒ post 开关关/开路由表与 main 逐项相同、入口响应（状态码/体/安全头）与 main 兜底一致，本片零新路由零行为变化（D-7）。234＝main 现值（含 r72 lite 3 条例外＋文件树 B 9 条常开，已在 main 基线内）；本片差集为空。
+
+PG 顺序升级探针（evidence/probes/pg-upgrade.log，PG_UPGRADE_RC=0）：空库全账本 applied＝ledger 全数 skipped=0；main 84e918116 形状库（冻结迁移字节）先建再升候选账本，delta＝[0127_feishu_inbound_post.sql]，旧账零变。0127 加性三列、无新表/索引、旧 Hub 回退安全。
+
+补跑链（SOURCE 111311b48＝钉值修正，00:25:44Z 起，安静 load 10.85、串行单链）：cmd/workpulse（含 DW_DESKTOP_INTEGRATION_PYTHON）→ identity → run-build-tests 双 profile → 浏览器全量。读数（supplement.meta）：WP_RC=0（ok 1248.317s，§10.1b 两红清零）；IDENT_RC=1（1071.384s，唯一红 TestR31AdminAgentPGConcurrentRevokeFirst，admin_agents_tx_test.go:157 context deadline＝O-IDENTITY-R31-LOAD-FLAKE 同形，load 14.8）；RBT2_RC=1（helper 双 profile claude／codex 各 Ran 1627 OK，lite_oauth 通过⇒O-LITE-OAUTH-LOOPBACK-LOAD 闭合；整体 rc1 仅因 Go m8 集成子集 claim_client 钉值五子格，§10.1e，已修 6fee9f392）；BROWSER2_RC=2（106/108 rc0，history_event_object 转绿；两红 history_capacity_webkit／renderer_offturn_fold＝§10.1f 负载瞬态，处置中）。RBT3（HEAD 6fee9f392，浏览器后串行）：RBT3_RC=1（claude profile admission 单红＝O-ADMISSION-WINDOW 负载窗复发，§10.1g；codex rc0；set -e 中止致 Go 子集未跑到）。RBT4（安静隔离 admission ×3 后完整复跑）：RBT4_RC=0（双 profile 1639/1639＋Go 子集 ok＋BUILD_TESTS_OK，§10.1g）。
+
+## 11. 迁移 0127 加性与顺序升级
+
+- 0127 原文三列 ADD COLUMN IF NOT EXISTS（§2）；无新表/索引/触发器；旧 Hub 回退安全（旧代码不读新列，默认值保持既有行语义）。
+- 顺序升级实跑（evidence/probes/pg-upgrade.log＋pg-upgrade.meta）：PG_UPGRADE_RC=0；空库全账本 applied＝ledger 全数、skipped=0；main 84e918116 形状库先建再升候选账本，delta=[0127_feishu_inbound_post.sql]，旧账零变。
+
+## 12. 发布说明（随 r74，版本位组长分配）
+
+- 行为增量（D-1 已批）：纯文字消息以全角井号（＃）开头者，由默认会话改为显式 Agent 选择，与半角井号同授权同补全；post 富文本同规。中段井号仍不识别。
+- 新增：业主私聊 post（文字＋多图）拆解送达已验证席位；文字段选择器生效；每图沿首片私有链路（无公共 URL）。开关 DW_FEISHU_INBOUND_POST_ENABLED 默认关，须首片开关同开。
+- 限额：4 图位置/累计 10MiB/单图 5MiB/PNG/JPEG；超限/失败位次占位明示，文字不因图废；纯图全失败明确告知。
+- 群聊 post、控制命令 post 明确拒绝；回复通道 post 透传既有 text 硬门。
+
+## 13. 观察项与残余（如实）
+
+- Claude live 双图 NOT_RUN（§7）：待组长安排代测；离线帧路径已实证。
+- journal message_type 补记：加性日志须组长批，本片不做（§9.2）。
+- k31 设计复核意见（12-10T12:00Z）到后按意见调整；本交件为意见前实现。
+- 负载敏感观察（具名，读数见 §10；均按组长裁定口径安静隔离复跑＋main 同环境对照，不以新红放行）：
+  - O-IDENTITY-R31-LOAD-FLAKE（既有，r72 (a) 裁定在案）：同形复发，首轮/补跑各 1 例；count=3 双侧红率相同 5/9，安静隔离绿（§10.2）。r73 后续项 S-FIX-R31-ADMIN-DETIME 不归本片。
+  - O-LITE-OAUTH-LOOPBACK-LOAD（既有）：闭合——RBT2 双 profile rc0（§10.1c）。
+  - O-ADMISSION-WINDOW（既有）：同形复发——RBT3 claude 段 load 18～20 单红（§10.1g）；安静隔离 ×3 全绿（load 14.46）＋RBT4 完整 rc0⇒闭合（§10.1g）。
+  - O-HISTORY-EVENT-OBJECT-FRAME-LOAD（新登记）：首轮唯一红，iframe frame 查找竞态；隔离 ×3 绿＋browser2 全量转绿（§10.1d）；view-service 零差。
+  - O-HISTORY-CAPACITY-WEBKIT-LOAD（r72 已登记同套）：browser2 复发；隔离 6 轮 4 绿 2 红（红均 load≥18）＋main 隔离绿＋browser3 安静全量 9/9 绿、aggregate_rc0⇒闭合（§10.1f）。
+  - O-RENDERER-OFFTURN-FOLD-LOAD（新登记）：browser2 尾段 10s 滚动等待超时（load 20.2）；隔离 3/3 绿＋main 隔离绿（§10.1f）；view-service 零差。
+
+## 14. 交件清单
+
+- 本报告＋evidence/**（b2/b3/knives/vision-probe-multi/content-v2-sources/gates/probes）＋SHA256SUMS（strict 自核）＋sums-verify.log。
+- tasks.md T-01～T-08 勾选（证据坐标）。
+- 推送后 ls-remote 核；send.py 直发组长（附 df 一行，㊿-补256）。
