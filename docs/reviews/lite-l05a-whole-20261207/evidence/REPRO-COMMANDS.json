@@ -1,0 +1,14 @@
+{
+  "portable_initial": {
+    "python": "system python3",
+    "rc": 1,
+    "classification": "missing Python pexpect, baseline import errors, not business red",
+    "output": "portable/independent-baseline.log"
+  },
+  "portable_final": {
+    "python": "/data/ai-dev-data/local-run-artifacts/coder56solzzc/relocated-test-tools-20261118/coder-0232-locked-venv/bin/python3",
+    "rc": 0,
+    "result": "19 business-red cuts; 46 restored pass",
+    "output": "portable-locked/"
+  }
+}

@@ -24,3 +24,5 @@
 2026-12-06 coder56solzzc：raw-A被动实现与41项定向预检rc0；保留两轮原红（小容量结果查询32默认limit大于capacity返回空，修正；随后背压测试补先确认结果槽再判stale_seq的前提，物理字节断言不放宽）。17项build入口合同预检rc0、strict94/0；下一步冻结新SOURCE，全双profile门和具名撤修。
 
 2026-12-06 coder56solzzc，SOURCEd1b45325ced511132447e5c83dff33cf4fad7e79：完成裁定A的独立raw内核，canonical原生rc0/两profile各1581、41项各跑一次、strict94/0；九刀具名业务红、恢复43绿、可移植复跑0。原预检红与字节码干扰红完整保留，缓存隔离后核Git源码同字节。证据docs/reviews/lite-l05a-raw-timeout-a-20261206；T06实施门完成，待别席复核；实际C1/View接线、CLI/WAN/首次注入仍BLOCKED，继续L05b独立框架。
+
+2026-12-07 coder56solzzc，门SOURCEe10a7dbbfb1ff52b021a06af5cf18084efa4c742（已核raw-A六个核心/绑定文件与d1b45325逐字节同）：完成T01～T06整片覆盖梳理（8需求/15场景/41现有测试）与统一交审，详见docs/reviews/lite-l05a-whole-20261207。原18:50Z交件逾期与补报20:30Z原样记录；本轮完整run-build-tests原生rc0/双profile各1581，定向各46绿，19次撤修具名红/恢复46绿，OpenSpec strict95/0；未改写旧红。阻塞：真实C1/CLI/WAN/首次注入仍等L04/P2f，非本片交付。下一步：交k31独立整片复核，随后REVIEW-VERSION-030；不得将作者自测判为独立PASS。

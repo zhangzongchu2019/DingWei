@@ -1,0 +1,230 @@
+[
+  [
+    "base-claim-once",
+    [
+      [
+        "if row != (hashlib.sha256(payload).digest(), 'prepared'):",
+        "if row is None or row[0] != hashlib.sha256(payload).digest():",
+        1
+      ]
+    ],
+    "test_lite_terminal.LedgerTests.test_unknown_enter_never_reclaimed",
+    "L05_UNKNOWN_ENTER_NO_REPLAY"
+  ],
+  [
+    "base-claim-hash",
+    [
+      [
+        "if row != (hashlib.sha256(payload).digest(), 'prepared'):",
+        "if row is None or row[1] != 'prepared':",
+        1
+      ]
+    ],
+    "test_lite_terminal.LedgerTests.test_payload_hash_checked_at_claim",
+    "L05_SEQ_BODY_IMMUTABLE"
+  ],
+  [
+    "base-first-snapshot",
+    [
+      [
+        "if not self.connected or not self._snapshot_ready:",
+        "if not self.connected:",
+        1
+      ]
+    ],
+    "test_lite_terminal.BoundKernelTests.test_first_activity_snapshot_required",
+    "L05_UNKNOWN_ACTIVITY_NOT_FAST_PERMISSION"
+  ],
+  [
+    "base-control-gap",
+    [
+      [
+        "if stage != 'view_state' and seq != self._last_control_seq + 1:",
+        "if False:",
+        1
+      ]
+    ],
+    "test_lite_terminal.BoundKernelTests.test_control_gap_closes_unknown_activity_but_full_snapshot_can_jump",
+    "L05_CONTROL_GAP_NO_FAST_GUESS"
+  ],
+  [
+    "base-rotation-lock",
+    [
+      [
+        "with self.write_lock:\n            with self.coordinator.condition:\n                self.coordinator.disconnect()",
+        "with threading.Lock():\n            with self.coordinator.condition:\n                self.coordinator.disconnect()",
+        1
+      ]
+    ],
+    "test_lite_terminal.BoundKernelTests.test_rotation_waits_for_claimed_io_and_never_moves_old_bytes",
+    "L05_WRITER_ROTATION_USES_PHYSICAL_LOCK"
+  ],
+  [
+    "base-post-probe-current",
+    [
+      [
+        "if self.coordinator.current is not None:\n                    return self._reply(epoch, seq, 'deferred', 'injection_pending')\n                if not self._ledger.claim_for_write",
+        "if False:\n                    return self._reply(epoch, seq, 'deferred', 'injection_pending')\n                if not self._ledger.claim_for_write",
+        1
+      ]
+    ],
+    "test_lite_terminal.BoundKernelTests.test_probe_starting_delivery_defers_human_before_first_byte",
+    "L05_NEW_DELIVERY_DURING_PROBE_DEFERRED"
+  ],
+  [
+    "base-coordinator-epoch",
+    [
+      [
+        "self.coordinator.connected and self.coordinator.epoch == self._epoch and",
+        "self.coordinator.connected and",
+        1
+      ]
+    ],
+    "test_lite_terminal.BoundKernelTests.test_original_coordinator_rotation_writes_no_old_input",
+    "L05_EXTERNAL_RECONNECT_OLD_INPUT_ZERO_BYTES"
+  ],
+  [
+    "raw-deadline-3s",
+    [
+      [
+        "RAW_HOLD_SECONDS = 2.0",
+        "RAW_HOLD_SECONDS = 3.0",
+        1
+      ]
+    ],
+    "raw_a_review_probe.RawAProbe.test_deadline_returns_each_key_at_two_seconds",
+    "L05_RAW_HARD_2S_EACH_SEQ_RETURNED"
+  ],
+  [
+    "raw-expired-replay",
+    [
+      [
+        "for record in tuple(self._raw_pending.values()):\n            self._finish_raw_locked(record, 'not_applied', reason)",
+        "for record in tuple(self._raw_pending.values()):\n            self._writer(record.payload)\n            self._finish_raw_locked(record, 'not_applied', reason)",
+        1
+      ]
+    ],
+    "raw_a_review_probe.RawAProbe.test_expired_enter_is_not_written_by_timeout_or_late_finish",
+    "L05_RAW_EXPIRED_ENTER_NEVER_REPLAYED"
+  ],
+  [
+    "raw-unknown-to-unapplied",
+    [
+      [
+        "record.state, record.reason = state, reason",
+        "record.state, record.reason = ('not_applied' if state == 'unknown' else state), reason",
+        1
+      ]
+    ],
+    "test_lite_terminal.RawKernelTests.test_started_write_unknown_queued_keys_unapplied_and_late_success_stays_unknown",
+    "L05_RAW_STARTED_TIMEOUT_IS_UNKNOWN"
+  ],
+  [
+    "raw-late-success-overwrites",
+    [
+      [
+        "        if record.state in self.RAW_FINAL:\n            return",
+        "        if record.state in self.RAW_FINAL and state != 'applied':\n            return",
+        1
+      ]
+    ],
+    "test_lite_terminal.RawKernelTests.test_started_write_unknown_queued_keys_unapplied_and_late_success_stays_unknown",
+    "L05_RAW_LATE_SUCCESS_CANNOT_REWRITE_UNKNOWN"
+  ],
+  [
+    "raw-buffer-8k",
+    [
+      [
+        "RAW_BUFFER_BYTES = 4096",
+        "RAW_BUFFER_BYTES = 8192",
+        1
+      ]
+    ],
+    "test_lite_terminal.RawKernelTests.test_four_kib_limit_does_not_silently_discard_existing_keys",
+    "L05_RAW_MAX_4096_BYTES"
+  ],
+  [
+    "raw-claim-replay",
+    [
+      [
+        "if row != (hashlib.sha256(payload).digest(), 'prepared'):",
+        "if row is None or row[0] != hashlib.sha256(payload).digest():",
+        1
+      ]
+    ],
+    "test_lite_terminal.LedgerTests.test_unknown_enter_never_reclaimed",
+    "L05_UNKNOWN_ENTER_NO_REPLAY"
+  ],
+  [
+    "raw-claim-hash",
+    [
+      [
+        "if row != (hashlib.sha256(payload).digest(), 'prepared'):",
+        "if row is None or row[1] != 'prepared':",
+        1
+      ]
+    ],
+    "test_lite_terminal.LedgerTests.test_payload_hash_checked_at_claim",
+    "L05_SEQ_BODY_IMMUTABLE"
+  ],
+  [
+    "raw-no-independent-timer",
+    [
+      [
+        "self._raw_timer = self._schedule(self.RAW_HOLD_SECONDS, expire)",
+        "self._raw_timer = None",
+        1
+      ]
+    ],
+    "test_lite_terminal.RawKernelTests.test_real_timer_returns_held_keys_without_polling",
+    "L05_RAW_TIMER_EXPIRES_WITHOUT_POLL"
+  ],
+  [
+    "raw-mode-crossing",
+    [
+      [
+        "b'\\x01' + payload",
+        "b'\\x00' + payload",
+        2
+      ]
+    ],
+    "test_lite_terminal.RawKernelTests.test_mode_is_immutable_for_same_seq",
+    "L05_RAW_MODE_CHANGE_NOT_AUTHORITY"
+  ],
+  [
+    "raw-default-on",
+    [
+      [
+        "raw_key_enabled=False, receipt_capacity=4096",
+        "raw_key_enabled=True, receipt_capacity=4096",
+        1
+      ]
+    ],
+    "whole_review_probe.WholeProbe.test_raw_default_off",
+    "L05_WHOLE_RAW_DEFAULT_DISABLED"
+  ],
+  [
+    "unknown-offers-resend",
+    [
+      [
+        "'manual_resend_allowed': self.state == 'not_applied'",
+        "'manual_resend_allowed': self.state in ('not_applied', 'unknown')",
+        1
+      ]
+    ],
+    "whole_review_probe.WholeProbe.test_unknown_does_not_offer_resend",
+    "L05_WHOLE_UNKNOWN_NO_RESEND"
+  ],
+  [
+    "unbounded-result-slots",
+    [
+      [
+        "if len(self._raw_records) >= self._capacity:",
+        "if False:",
+        1
+      ]
+    ],
+    "whole_review_probe.WholeProbe.test_unacked_results_bound_admission",
+    "L05_WHOLE_UNACKED_RESULTS_BOUND_ADMISSION"
+  ]
+]

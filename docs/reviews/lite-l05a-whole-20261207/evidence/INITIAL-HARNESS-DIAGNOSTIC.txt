@@ -1,0 +1,7 @@
+本文件是首次工具终端诊断的摘录，不冒充另存的完整stderr。原单项RUN.json及业务日志另存。
+首次脚本中止：
+AssertionError: ('base-first-snapshot', 3, 1)
+
+二轮脚本拒收幸存刀：
+RuntimeError: invalid mutant raw-default-on
+该项原生rc0，fixture显式raw=False覆盖了被改的构造器缺省值；探针改为不传raw参数后重跑，未修改产品。

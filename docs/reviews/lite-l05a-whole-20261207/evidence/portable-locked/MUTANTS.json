@@ -1,0 +1,116 @@
+[
+  {
+    "name": "base-claim-once",
+    "rc": 1,
+    "marker": "L05_UNKNOWN_ENTER_NO_REPLAY",
+    "business_red": true
+  },
+  {
+    "name": "base-claim-hash",
+    "rc": 1,
+    "marker": "L05_SEQ_BODY_IMMUTABLE",
+    "business_red": true
+  },
+  {
+    "name": "base-first-snapshot",
+    "rc": 1,
+    "marker": "L05_UNKNOWN_ACTIVITY_NOT_FAST_PERMISSION",
+    "business_red": true
+  },
+  {
+    "name": "base-control-gap",
+    "rc": 1,
+    "marker": "L05_CONTROL_GAP_NO_FAST_GUESS",
+    "business_red": true
+  },
+  {
+    "name": "base-rotation-lock",
+    "rc": 1,
+    "marker": "L05_WRITER_ROTATION_USES_PHYSICAL_LOCK",
+    "business_red": true
+  },
+  {
+    "name": "base-post-probe-current",
+    "rc": 1,
+    "marker": "L05_NEW_DELIVERY_DURING_PROBE_DEFERRED",
+    "business_red": true
+  },
+  {
+    "name": "base-coordinator-epoch",
+    "rc": 1,
+    "marker": "L05_EXTERNAL_RECONNECT_OLD_INPUT_ZERO_BYTES",
+    "business_red": true
+  },
+  {
+    "name": "raw-deadline-3s",
+    "rc": 1,
+    "marker": "L05_RAW_HARD_2S_EACH_SEQ_RETURNED",
+    "business_red": true
+  },
+  {
+    "name": "raw-expired-replay",
+    "rc": 1,
+    "marker": "L05_RAW_EXPIRED_ENTER_NEVER_REPLAYED",
+    "business_red": true
+  },
+  {
+    "name": "raw-unknown-to-unapplied",
+    "rc": 1,
+    "marker": "L05_RAW_STARTED_TIMEOUT_IS_UNKNOWN",
+    "business_red": true
+  },
+  {
+    "name": "raw-late-success-overwrites",
+    "rc": 1,
+    "marker": "L05_RAW_LATE_SUCCESS_CANNOT_REWRITE_UNKNOWN",
+    "business_red": true
+  },
+  {
+    "name": "raw-buffer-8k",
+    "rc": 1,
+    "marker": "L05_RAW_MAX_4096_BYTES",
+    "business_red": true
+  },
+  {
+    "name": "raw-claim-replay",
+    "rc": 1,
+    "marker": "L05_UNKNOWN_ENTER_NO_REPLAY",
+    "business_red": true
+  },
+  {
+    "name": "raw-claim-hash",
+    "rc": 1,
+    "marker": "L05_SEQ_BODY_IMMUTABLE",
+    "business_red": true
+  },
+  {
+    "name": "raw-no-independent-timer",
+    "rc": 1,
+    "marker": "L05_RAW_TIMER_EXPIRES_WITHOUT_POLL",
+    "business_red": true
+  },
+  {
+    "name": "raw-mode-crossing",
+    "rc": 1,
+    "marker": "L05_RAW_MODE_CHANGE_NOT_AUTHORITY",
+    "business_red": true
+  },
+  {
+    "name": "raw-default-on",
+    "rc": 1,
+    "marker": "L05_WHOLE_RAW_DEFAULT_DISABLED",
+    "business_red": true
+  },
+  {
+    "name": "unknown-offers-resend",
+    "rc": 1,
+    "marker": "L05_WHOLE_UNKNOWN_NO_RESEND",
+    "business_red": true
+  },
+  {
+    "name": "unbounded-result-slots",
+    "rc": 1,
+    "marker": "L05_WHOLE_UNACKED_RESULTS_BOUND_ADMISSION",
+    "business_red": true
+  }
+]

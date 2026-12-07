@@ -1,0 +1,16 @@
+{
+  "SOURCE": "1af39b5539097d6848eb711ccbcc2c1cfde299e9",
+  "cwd": "/data/ai-dev-data/wt-coder56-lite-helper-impl-20261204",
+  "cmd": [
+    "/tmp/coder56solzzc-openspec-1.16.0/node_modules/.bin/openspec",
+    "validate",
+    "--all",
+    "--strict"
+  ],
+  "extra_env": {},
+  "rc": 0,
+  "uid": 1001,
+  "start": "2026-12-07T19:17:24.250465+00:00",
+  "end": "2026-12-07T19:17:24.863956+00:00",
+  "status_after": " M openspec/changes/ext-helper-lite-l05a/tasks.md\n?? docs/reviews/lite-l05a-whole-20261207/\n"
+}

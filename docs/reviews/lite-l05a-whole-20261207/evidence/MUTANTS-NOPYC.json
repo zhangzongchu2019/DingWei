@@ -1,0 +1,16 @@
+[
+  {
+    "name": "base-claim-once",
+    "test": "test_lite_terminal.LedgerTests.test_unknown_enter_never_reclaimed",
+    "marker": "L05_UNKNOWN_ENTER_NO_REPLAY",
+    "rc": 1,
+    "business_red": true
+  },
+  {
+    "name": "base-claim-hash",
+    "test": "test_lite_terminal.LedgerTests.test_payload_hash_checked_at_claim",
+    "marker": "L05_SEQ_BODY_IMMUTABLE",
+    "rc": 1,
+    "business_red": true
+  }
+]
