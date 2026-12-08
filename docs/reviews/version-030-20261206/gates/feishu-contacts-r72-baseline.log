@@ -1,0 +1,4 @@
+PASS FPM_BROWSER chromium generate/instructions/own-target/revoke/stale/XSS
+page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'sha256-eq6KthjuiJJ7SIOQVn1+vmfqmS2xOmUQQ0ZiqXnujFQ='".
+
+    at /home/is3/work/k31-oss-r72-dryrun-20261206/view-service/feishu-contact-regression.js:9:1281

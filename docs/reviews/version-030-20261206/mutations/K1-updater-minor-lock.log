@@ -1,0 +1,5 @@
+--- FAIL: TestConsoleHelperUpdaterVersionAndEligibility (0.00s)
+    console_helper_updates_test.go:152: VERSION030_UPDATER_SUPPORTED_REJECTED "0.3.0.0"
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/m8	0.027s
+FAIL

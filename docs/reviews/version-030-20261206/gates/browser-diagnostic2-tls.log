@@ -1,0 +1,239 @@
+
+=== browser suite: lite_external_console_chromium ===
+PASS L03_BROWSER_LEGACY login cookie own cross-seat internal-links revoke tenant no-projection
+PASS L03_BROWSER_N3 login cookie own cross-seat internal-links revoke tenant no-projection
+L03_BROWSER_RESULT engine=chromium deployments=2 failed=0
+
+=== browser suite: lite_external_console_webkit ===
+page.goto: TLS support is not available
+Call log:
+  - navigating to "https://127.0.0.1:37749/console/login", waiting until "load"
+
+    at /home/is3/work/k31-version-030-20261206/view-service/lite-external-console-regression.js:21:15
+
+=== browser suite: lite_oauth_loopback_chromium ===
+PASS L02_LOOPBACK_SUCCESS
+PASS L02_LOOPBACK_WRONG_STATE
+PASS L02_LOOPBACK_WRONG_ISSUER
+PASS L02_LOOPBACK_CANCEL
+PASS L02_LOOPBACK_WRONG_PATH
+L02_BROWSER_RESULT engine=chromium passed=5 failed=0
+
+=== browser suite: lite_oauth_loopback_webkit ===
+PASS L02_LOOPBACK_SUCCESS
+PASS L02_LOOPBACK_WRONG_STATE
+PASS L02_LOOPBACK_WRONG_ISSUER
+PASS L02_LOOPBACK_CANCEL
+PASS L02_LOOPBACK_WRONG_PATH
+L02_BROWSER_RESULT engine=webkit passed=5 failed=0
+
+=== browser suite: console_receiver_backlog_chromium ===
+PASS DBL_PANEL_PRESENT
+PASS DBL_VISIBLE_SEPARATE_COUNTS
+PASS DBL_NO_STORE
+PASS DBL_UNKNOWN_NOT_ZERO
+PASS DBL_LOCAL_EXPIRY_NOT_FRESH_ZERO
+PASS DBL_SUBJECT_MISMATCH
+PASS DBL_LONG_TURN_AND_ALERT
+PASS DBL_READ_FAILURE_UNKNOWN
+PASS DBL_FIVE_NEIGHBOR_DRAFTS_AND_FRAMES
+PASS DBL_PLATFORM_TAB_AND_NO_POST
+DBL_BROWSER_RESULT {"engine":"chromium","passed":10,"failed":0,"mutation":""}
+
+=== browser suite: console_receiver_backlog_webkit ===
+PASS DBL_PANEL_PRESENT
+PASS DBL_VISIBLE_SEPARATE_COUNTS
+PASS DBL_NO_STORE
+PASS DBL_UNKNOWN_NOT_ZERO
+PASS DBL_LOCAL_EXPIRY_NOT_FRESH_ZERO
+PASS DBL_SUBJECT_MISMATCH
+PASS DBL_LONG_TURN_AND_ALERT
+PASS DBL_READ_FAILURE_UNKNOWN
+PASS DBL_FIVE_NEIGHBOR_DRAFTS_AND_FRAMES
+PASS DBL_PLATFORM_TAB_AND_NO_POST
+DBL_BROWSER_RESULT {"engine":"webkit","passed":10,"failed":0,"mutation":""}
+
+=== browser suite: feishu_contacts ===
+page.waitForFunction: EvalError: Refused to evaluate a string as JavaScript because 'unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: "script-src 'sha256-eq6KthjuiJJ7SIOQVn1+vmfqmS2xOmUQQ0ZiqXnujFQ='".
+
+    at eval (<anonymous>)
+    at predicate (eval at evaluate (:226:30), <anonymous>:11:37)
+    at next (eval at evaluate (:226:30), <anonymous>:32:31)
+    at /home/is3/work/k31-version-030-20261206/view-service/feishu-contact-regression.js:9:1281
+
+=== browser suite: renderer_inject_safety_chromium ===
+ENGINE chromium 127.0.6533.17
+PASS draft queue/cursor/notice/no POST
+PASS abort/selection/IME boundaries
+PASS startup/lease expiry/page lifecycle readiness
+PASS delayed View activity / real helper fast revocation / zero write claim
+PASS old epoch/neighbor/readonly
+
+=== browser suite: renderer_inject_safety_webkit ===
+ENGINE webkit 17.4
+PASS draft queue/cursor/notice/no POST
+PASS abort/selection/IME boundaries
+PASS startup/lease expiry/page lifecycle readiness
+PASS delayed View activity / real helper fast revocation / zero write claim
+PASS old epoch/neighbor/readonly
+
+=== browser suite: history_capacity_chromium ===
+PASS HCG classification
+PASS HCG dedup
+PASS HCG kind-barrier
+PASS HCG nonadjacent
+PASS HCG grow
+PASS HCG bounded
+PASS HCG paging-failures
+PASS HCG known-boundary
+PASS HCG neighbors
+TOTAL 9 chromium history capacity checks
+
+=== browser suite: history_capacity_webkit ===
+PASS HCG classification
+PASS HCG dedup
+PASS HCG kind-barrier
+PASS HCG nonadjacent
+PASS HCG grow
+PASS HCG bounded
+PASS HCG paging-failures
+PASS HCG known-boundary
+PASS HCG neighbors
+TOTAL 9 webkit history capacity checks
+
+=== browser suite: console_ext_mention_chromium ===
+CEM_SCRIPT_REQUEST /console/pwa/client.js
+CEM_DRAG {"round":0,"before":"李炳隆","selection":"李炳隆","nodeAlive":true}
+CEM_DRAG {"round":1,"before":"李炳隆","selection":"李炳隆","nodeAlive":true}
+CEM_DRAG {"round":2,"before":"李炳隆","selection":"李炳隆","nodeAlive":true}
+PASS CEM1 drag mouseup and refresh preserve selected name
+PASS CEM2 copy full name success and failure feedback
+PASS CEM3 no conversation gives visible hint
+PASS CEM4 ordinary row click still opens detail
+PASS CEM5 mention inserts at caret in real renderer and retains neighbors
+PASS CEM6 read-only and forged instance/source/origin do not insert
+PASS CEM7 no business POST or page error
+CONSOLE_EXT_MENTION_RESULT {"engine":"chromium","passed":7,"failures":0,"cut":""}
+
+=== browser suite: console_ext_mention_webkit ===
+CEM_SCRIPT_REQUEST /console/pwa/client.js
+CEM_DRAG {"round":0,"before":"李炳隆","selection":"李炳隆","nodeAlive":true}
+CEM_DRAG {"round":1,"before":"李炳隆","selection":"李炳隆","nodeAlive":true}
+CEM_DRAG {"round":2,"before":"李炳隆","selection":"李炳隆","nodeAlive":true}
+PASS CEM1 drag mouseup and refresh preserve selected name
+PASS CEM2 copy full name success and failure feedback
+PASS CEM3 no conversation gives visible hint
+PASS CEM4 ordinary row click still opens detail
+PASS CEM5 mention inserts at caret in real renderer and retains neighbors
+PASS CEM6 read-only and forged instance/source/origin do not insert
+PASS CEM7 no business POST or page error
+CONSOLE_EXT_MENTION_RESULT {"engine":"webkit","passed":7,"failures":0,"cut":""}
+
+=== browser suite: console_feishu_contacts_panel ===
+PASS FCP chromium width=1280 navigation/single-tab/shared-form/CRUD/403/close/five-neighbors/reachable
+PASS FCP chromium width=390 navigation/single-tab/shared-form/CRUD/403/close/five-neighbors/reachable
+PASS FCP chromium standalone
+PASS FCP webkit width=1280 navigation/single-tab/shared-form/CRUD/403/close/five-neighbors/reachable
+PASS FCP webkit width=390 navigation/single-tab/shared-form/CRUD/403/close/five-neighbors/reachable
+PASS FCP webkit standalone
+FEISHU_CONTACTS_PANEL_BROWSER_PASS engines=2
+
+=== browser suite: default_rules_chromium ===
+TOTAL 6 Chromium default rules status checks
+
+=== browser suite: default_rules_webkit ===
+TOTAL 6 WebKit default rules status checks
+
+=== browser suite: renderer_idle_stream_http2_chromium ===
+IDLE_WALL_MS 180151
+PASS natural-idle {"name":"natural-idle","pass":true,"elapsed_ms":180463,"requests":[{"n":1,"after":null,"at":1796556445433,"backend_http_version":"1.1"}],"h2_requests":[{"method":"GET","path":"/renderer","inbox_lag_only":false,"at":1796556445218,"http_version":"2.0","stream_id":1,"session_id":1,"status":200,"closed_at":1796556445239},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796556445429,"http_version":"2.0","stream_id":3,"session_id":1,"status":200},{"method":"GET","path":"/history","inbox_lag_only":false,"at":1796556445446,"http_version":"2.0","stream_id":5,"session_id":1,"status":503,"closed_at":1796556445450},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556445453,"http_version":"2.0","stream_id":7,"session_id":1,"status":200,"closed_at":1796556445455},{"method":"GET","path":"/api/console/agents/idle.zzc/unconfirmed-deliveries","inbox_lag_only":false,"at":1796556445460,"http_version":"2.0","stream_id":9,"session_id":1,"status":200,"closed_at":1796556445465},{"method":"GET","path":"/api/console/agents/idle.zzc/admitted-reconciliation","inbox_lag_only":false,"at":1796556445461,"http_version":"2.0","stream_id":11,"session_id":1,"status":200,"closed_at":1796556445466},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556450465,"http_version":"2.0","stream_id":13,"session_id":1,"status":200,"closed_at":1796556450474},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556450467,"http_version":"2.0","stream_id":15,"session_id":1,"status":200,"closed_at":1796556450475},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556455466,"http_version":"2.0","stream_id":17,"session_id":1,"status":200,"closed_at":1796556455475},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556455469,"http_version":"2.0","stream_id":19,"session_id":1,"status":200,"closed_at":1796556455476},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556460465,"http_version":"2.0","stream_id":21,"session_id":1,"status":200,"closed_at":1796556460473},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556460467,"http_version":"2.0","stream_id":23,"session_id":1,"status":200,"closed_at":1796556460473},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556465465,"http_version":"2.0","stream_id":25,"session_id":1,"status":200,"closed_at":1796556465467},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556465466,"http_version":"2.0","stream_id":27,"session_id":1,"status":200,"closed_at":1796556465468},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556470465,"http_version":"2.0","stream_id":29,"session_id":1,"status":200,"closed_at":1796556470473},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556470467,"http_version":"2.0","stream_id":31,"session_id":1,"status":200,"closed_at":1796556470474},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556475465,"http_version":"2.0","stream_id":33,"session_id":1,"status":200,"closed_at":1796556475471},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556475466,"http_version":"2.0","stream_id":35,"session_id":1,"status":200,"closed_at":1796556475471},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556480465,"http_version":"2.0","stream_id":37,"session_id":1,"status":200,"closed_at":1796556480471},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556480466,"http_version":"2.0","stream_id":39,"session_id":1,"status":200,"closed_at":1796556480471},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556485465,"http_version":"2.0","stream_id":41,"session_id":1,"status":200,"closed_at":1796556485470},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556485466,"http_version":"2.0","stream_id":43,"session_id":1,"status":200,"closed_at":1796556485470},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556490465,"http_version":"2.0","stream_id":45,"session_id":1,"status":200,"closed_at":1796556490470},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556490466,"http_version":"2.0","stream_id":47,"session_id":1,"status":200,"closed_at":1796556490470},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556495469,"http_version":"2.0","stream_id":49,"session_id":1,"status":200,"closed_at":1796556495475},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556495470,"http_version":"2.0","stream_id":51,"session_id":1,"status":200,"closed_at":1796556495475},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556500465,"http_version":"2.0","stream_id":53,"session_id":1,"status":200,"closed_at":1796556500471},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556500466,"http_version":"2.0","stream_id":55,"session_id":1,"status":200,"closed_at":1796556500471},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556505465,"http_version":"2.0","stream_id":57,"session_id":1,"status":200,"closed_at":1796556505472},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556505466,"http_version":"2.0","stream_id":59,"session_id":1,"status":200,"closed_at":1796556505472},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556510472,"http_version":"2.0","stream_id":61,"session_id":1,"status":200,"closed_at":1796556510477},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556510473,"http_version":"2.0","stream_id":63,"session_id":1,"status":200,"closed_at":1796556510478},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556515469,"http_version":"2.0","stream_id":65,"session_id":1,"status":200,"closed_at":1796556515474},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556515470,"http_version":"2.0","stream_id":67,"session_id":1,"status":200,"closed_at":1796556515474},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556520469,"http_version":"2.0","stream_id":69,"session_id":1,"status":200,"closed_at":1796556520475},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556520470,"http_version":"2.0","stream_id":71,"session_id":1,"status":200,"closed_at":1796556520475},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556525469,"http_version":"2.0","stream_id":73,"session_id":1,"status":200,"closed_at":1796556525474},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556525471,"http_version":"2.0","stream_id":75,"session_id":1,"status":200,"closed_at":1796556525475},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556530469,"http_version":"2.0","stream_id":77,"session_id":1,"status":200,"closed_at":1796556530477},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556530470,"http_version":"2.0","stream_id":79,"session_id":1,"status":200,"closed_at":1796556530477},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556535465,"http_version":"2.0","stream_id":81,"session_id":1,"status":200,"closed_at":1796556535471},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556535466,"http_version":"2.0","stream_id":83,"session_id":1,"status":200,"closed_at":1796556535471},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556540471,"http_version":"2.0","stream_id":85,"session_id":1,"status":200,"closed_at":1796556540477},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556540472,"http_version":"2.0","stream_id":87,"session_id":1,"status":200,"closed_at":1796556540477},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556545475,"http_version":"2.0","stream_id":89,"session_id":1,"status":200,"closed_at":1796556545484},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556545479,"http_version":"2.0","stream_id":91,"session_id":1,"status":200,"closed_at":1796556545484},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556550470,"http_version":"2.0","stream_id":93,"session_id":1,"status":200,"closed_at":1796556550478},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556550471,"http_version":"2.0","stream_id":95,"session_id":1,"status":200,"closed_at":1796556550479},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556555469,"http_version":"2.0","stream_id":97,"session_id":1,"status":200,"closed_at":1796556555476},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556555471,"http_version":"2.0","stream_id":99,"session_id":1,"status":200,"closed_at":1796556555476},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556560469,"http_version":"2.0","stream_id":101,"session_id":1,"status":200,"closed_at":1796556560475},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556560471,"http_version":"2.0","stream_id":103,"session_id":1,"status":200,"closed_at":1796556560475},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556565469,"http_version":"2.0","stream_id":105,"session_id":1,"status":200,"closed_at":1796556565475},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556565471,"http_version":"2.0","stream_id":107,"session_id":1,"status":200,"closed_at":1796556565475},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556570470,"http_version":"2.0","stream_id":109,"session_id":1,"status":200,"closed_at":1796556570475},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556570471,"http_version":"2.0","stream_id":111,"session_id":1,"status":200,"closed_at":1796556570475},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556575475,"http_version":"2.0","stream_id":113,"session_id":1,"status":200,"closed_at":1796556575480},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556575478,"http_version":"2.0","stream_id":115,"session_id":1,"status":200,"closed_at":1796556575482},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556580469,"http_version":"2.0","stream_id":117,"session_id":1,"status":200,"closed_at":1796556580475},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556580471,"http_version":"2.0","stream_id":119,"session_id":1,"status":200,"closed_at":1796556580475},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556585469,"http_version":"2.0","stream_id":121,"session_id":1,"status":200,"closed_at":1796556585476},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556585470,"http_version":"2.0","stream_id":123,"session_id":1,"status":200,"closed_at":1796556585476},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556590470,"http_version":"2.0","stream_id":125,"session_id":1,"status":200,"closed_at":1796556590475},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556590471,"http_version":"2.0","stream_id":127,"session_id":1,"status":200,"closed_at":1796556590475},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556595468,"http_version":"2.0","stream_id":129,"session_id":1,"status":200,"closed_at":1796556595474},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556595469,"http_version":"2.0","stream_id":131,"session_id":1,"status":200,"closed_at":1796556595474},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556600471,"http_version":"2.0","stream_id":133,"session_id":1,"status":200,"closed_at":1796556600477},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556600472,"http_version":"2.0","stream_id":135,"session_id":1,"status":200,"closed_at":1796556600478},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556605469,"http_version":"2.0","stream_id":137,"session_id":1,"status":200,"closed_at":1796556605475},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556605470,"http_version":"2.0","stream_id":139,"session_id":1,"status":200,"closed_at":1796556605475},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556610469,"http_version":"2.0","stream_id":141,"session_id":1,"status":200,"closed_at":1796556610476},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556610470,"http_version":"2.0","stream_id":143,"session_id":1,"status":200,"closed_at":1796556610476},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556615469,"http_version":"2.0","stream_id":145,"session_id":1,"status":200,"closed_at":1796556615474},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556615470,"http_version":"2.0","stream_id":147,"session_id":1,"status":200,"closed_at":1796556615474},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556620469,"http_version":"2.0","stream_id":149,"session_id":1,"status":200,"closed_at":1796556620474},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556620470,"http_version":"2.0","stream_id":151,"session_id":1,"status":200,"closed_at":1796556620474},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556625469,"http_version":"2.0","stream_id":153,"session_id":1,"status":200,"closed_at":1796556625474},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556625470,"http_version":"2.0","stream_id":155,"session_id":1,"status":200,"closed_at":1796556625474},{"method":"POST","path":"/input","inbox_lag_only":false,"at":1796556625623,"http_version":"2.0","stream_id":157,"session_id":1,"status":200,"closed_at":1796556625628}],"posts":1,"wire":{"errors":0,"hb":6,"open":1}}
+HTTP2_STALL_STATUS {"polls":18,"max_gap_ms":5004,"sse_session":1,"shared_sse_session":true,"sessions":[1]}
+HALF_OPEN_REPAIR {"old":1,"wall_ms":91648,"quick":false}
+PASS half-open {"name":"half-open","pass":true,"elapsed_ms":92193,"requests":[{"n":1,"after":null,"at":1796556626657,"backend_http_version":"1.1"},{"n":2,"after":"ab12-1","at":1796556718656,"backend_http_version":"1.1"}],"h2_requests":[{"method":"GET","path":"/renderer","inbox_lag_only":false,"at":1796556626530,"http_version":"2.0","stream_id":1,"session_id":1,"status":200,"closed_at":1796556626542},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796556626656,"http_version":"2.0","stream_id":3,"session_id":1,"status":200,"closed_at":1796556717653},{"method":"GET","path":"/history","inbox_lag_only":false,"at":1796556626665,"http_version":"2.0","stream_id":5,"session_id":1,"status":503,"closed_at":1796556626670},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556626673,"http_version":"2.0","stream_id":7,"session_id":1,"status":200,"closed_at":1796556626674},{"method":"GET","path":"/api/console/agents/idle.zzc/unconfirmed-deliveries","inbox_lag_only":false,"at":1796556626690,"http_version":"2.0","stream_id":9,"session_id":1,"status":200,"closed_at":1796556626695},{"method":"GET","path":"/api/console/agents/idle.zzc/admitted-reconciliation","inbox_lag_only":false,"at":1796556626691,"http_version":"2.0","stream_id":11,"session_id":1,"status":200,"closed_at":1796556626697},{"method":"POST","path":"/input","inbox_lag_only":false,"at":1796556626841,"http_version":"2.0","stream_id":13,"session_id":1,"status":200,"closed_at":1796556626845},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556631695,"http_version":"2.0","stream_id":15,"session_id":1,"status":200,"closed_at":1796556631700},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556631696,"http_version":"2.0","stream_id":17,"session_id":1,"status":200,"closed_at":1796556631700},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556636694,"http_version":"2.0","stream_id":19,"session_id":1,"status":200,"closed_at":1796556636699},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556636695,"http_version":"2.0","stream_id":21,"session_id":1,"status":200,"closed_at":1796556636700},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556641694,"http_version":"2.0","stream_id":23,"session_id":1,"status":200,"closed_at":1796556641700},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556641695,"http_version":"2.0","stream_id":25,"session_id":1,"status":200,"closed_at":1796556641700},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556646694,"http_version":"2.0","stream_id":27,"session_id":1,"status":200,"closed_at":1796556646701},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556646695,"http_version":"2.0","stream_id":29,"session_id":1,"status":200,"closed_at":1796556646701},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556651693,"http_version":"2.0","stream_id":31,"session_id":1,"status":200,"closed_at":1796556651699},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556651695,"http_version":"2.0","stream_id":33,"session_id":1,"status":200,"closed_at":1796556651699},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556656694,"http_version":"2.0","stream_id":35,"session_id":1,"status":200,"closed_at":1796556656699},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556656695,"http_version":"2.0","stream_id":37,"session_id":1,"status":200,"closed_at":1796556656699},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556661693,"http_version":"2.0","stream_id":39,"session_id":1,"status":200,"closed_at":1796556661699},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556661695,"http_version":"2.0","stream_id":41,"session_id":1,"status":200,"closed_at":1796556661699},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556666694,"http_version":"2.0","stream_id":43,"session_id":1,"status":200,"closed_at":1796556666699},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556666695,"http_version":"2.0","stream_id":45,"session_id":1,"status":200,"closed_at":1796556666699},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556671694,"http_version":"2.0","stream_id":47,"session_id":1,"status":200,"closed_at":1796556671700},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556671695,"http_version":"2.0","stream_id":49,"session_id":1,"status":200,"closed_at":1796556671700},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556676694,"http_version":"2.0","stream_id":51,"session_id":1,"status":200,"closed_at":1796556676699},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556676695,"http_version":"2.0","stream_id":53,"session_id":1,"status":200,"closed_at":1796556676700},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556681693,"http_version":"2.0","stream_id":55,"session_id":1,"status":200,"closed_at":1796556681696},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556681694,"http_version":"2.0","stream_id":57,"session_id":1,"status":200,"closed_at":1796556681696},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556686694,"http_version":"2.0","stream_id":59,"session_id":1,"status":200,"closed_at":1796556686699},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556686695,"http_version":"2.0","stream_id":61,"session_id":1,"status":200,"closed_at":1796556686699},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556691698,"http_version":"2.0","stream_id":63,"session_id":1,"status":200,"closed_at":1796556691703},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556691699,"http_version":"2.0","stream_id":65,"session_id":1,"status":200,"closed_at":1796556691704},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556696699,"http_version":"2.0","stream_id":67,"session_id":1,"status":200,"closed_at":1796556696704},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556696700,"http_version":"2.0","stream_id":69,"session_id":1,"status":200,"closed_at":1796556696705},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556701698,"http_version":"2.0","stream_id":71,"session_id":1,"status":200,"closed_at":1796556701703},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556701699,"http_version":"2.0","stream_id":73,"session_id":1,"status":200,"closed_at":1796556701704},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556706699,"http_version":"2.0","stream_id":75,"session_id":1,"status":200,"closed_at":1796556706706},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556706701,"http_version":"2.0","stream_id":77,"session_id":1,"status":200,"closed_at":1796556706706},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556711696,"http_version":"2.0","stream_id":79,"session_id":1,"status":200,"closed_at":1796556711701},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556711697,"http_version":"2.0","stream_id":81,"session_id":1,"status":200,"closed_at":1796556711702},{"method":"GET","path":"/status","inbox_lag_only":true,"at":1796556716693,"http_version":"2.0","stream_id":83,"session_id":1,"status":200,"closed_at":1796556716699},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556716695,"http_version":"2.0","stream_id":85,"session_id":1,"status":200,"closed_at":1796556716699},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796556718654,"http_version":"2.0","stream_id":87,"session_id":1,"status":200}],"posts":1,"wire":{"errors":0,"hb":0,"open":2}}
+PASS heartbeat {"name":"heartbeat","pass":true,"elapsed_ms":506,"requests":[{"n":1,"after":null,"at":1796556719312,"backend_http_version":"1.1"}],"h2_requests":[{"method":"GET","path":"/renderer","inbox_lag_only":false,"at":1796556719161,"http_version":"2.0","stream_id":1,"session_id":1,"status":200,"closed_at":1796556719172},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796556719311,"http_version":"2.0","stream_id":3,"session_id":1,"status":200},{"method":"GET","path":"/history","inbox_lag_only":false,"at":1796556719321,"http_version":"2.0","stream_id":5,"session_id":1,"status":503,"closed_at":1796556719324},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556719327,"http_version":"2.0","stream_id":7,"session_id":1,"status":200,"closed_at":1796556719328},{"method":"GET","path":"/api/console/agents/idle.zzc/unconfirmed-deliveries","inbox_lag_only":false,"at":1796556719335,"http_version":"2.0","stream_id":9,"session_id":1,"status":200,"closed_at":1796556719340},{"method":"GET","path":"/api/console/agents/idle.zzc/admitted-reconciliation","inbox_lag_only":false,"at":1796556719336,"http_version":"2.0","stream_id":11,"session_id":1,"status":200,"closed_at":1796556719340}],"posts":0,"wire":{"errors":0,"hb":1,"open":1}}
+PASS focus {"name":"focus","pass":true,"elapsed_ms":1338,"requests":[{"n":1,"after":null,"at":1796556720495,"backend_http_version":"1.1"},{"n":2,"after":"ab12-1","at":1796556721678,"backend_http_version":"1.1"}],"h2_requests":[{"method":"GET","path":"/renderer","inbox_lag_only":false,"at":1796556720362,"http_version":"2.0","stream_id":1,"session_id":1,"status":200,"closed_at":1796556720374},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796556720494,"http_version":"2.0","stream_id":3,"session_id":1,"status":200,"closed_at":1796556720678},{"method":"GET","path":"/history","inbox_lag_only":false,"at":1796556720614,"http_version":"2.0","stream_id":5,"session_id":1,"status":503,"closed_at":1796556720618},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556720640,"http_version":"2.0","stream_id":7,"session_id":1,"status":200,"closed_at":1796556720642},{"method":"GET","path":"/api/console/agents/idle.zzc/unconfirmed-deliveries","inbox_lag_only":false,"at":1796556720648,"http_version":"2.0","stream_id":9,"session_id":1,"status":200,"closed_at":1796556720651},{"method":"GET","path":"/api/console/agents/idle.zzc/admitted-reconciliation","inbox_lag_only":false,"at":1796556720651,"http_version":"2.0","stream_id":11,"session_id":1,"status":200,"closed_at":1796556720655},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796556721677,"http_version":"2.0","stream_id":13,"session_id":1,"status":200}],"posts":0,"wire":{"errors":0,"hb":0,"open":2}}
+PASS visibility {"name":"visibility","pass":true,"elapsed_ms":1249,"requests":[{"n":1,"after":null,"at":1796556722196,"backend_http_version":"1.1"},{"n":2,"after":"ab12-1","at":1796556723269,"backend_http_version":"1.1"}],"h2_requests":[{"method":"GET","path":"/renderer","inbox_lag_only":false,"at":1796556722047,"http_version":"2.0","stream_id":1,"session_id":1,"status":200,"closed_at":1796556722057},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796556722195,"http_version":"2.0","stream_id":3,"session_id":1,"status":200,"closed_at":1796556722269},{"method":"GET","path":"/history","inbox_lag_only":false,"at":1796556722202,"http_version":"2.0","stream_id":5,"session_id":1,"status":503,"closed_at":1796556722204},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556722208,"http_version":"2.0","stream_id":7,"session_id":1,"status":200,"closed_at":1796556722208},{"method":"GET","path":"/api/console/agents/idle.zzc/unconfirmed-deliveries","inbox_lag_only":false,"at":1796556722213,"http_version":"2.0","stream_id":9,"session_id":1,"status":200,"closed_at":1796556722214},{"method":"GET","path":"/api/console/agents/idle.zzc/admitted-reconciliation","inbox_lag_only":false,"at":1796556722214,"http_version":"2.0","stream_id":11,"session_id":1,"status":200,"closed_at":1796556722216},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796556723268,"http_version":"2.0","stream_id":13,"session_id":1,"status":200}],"posts":0,"wire":{"errors":0,"hb":0,"open":2}}
+PASS send-before {"name":"send-before","pass":true,"elapsed_ms":364,"requests":[{"n":1,"after":null,"at":1796556724029,"backend_http_version":"1.1"}],"h2_requests":[{"method":"GET","path":"/renderer","inbox_lag_only":false,"at":1796556723898,"http_version":"2.0","stream_id":1,"session_id":1,"status":200,"closed_at":1796556723909},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796556724029,"http_version":"2.0","stream_id":3,"session_id":1,"status":200,"closed_at":1796556724198},{"method":"GET","path":"/history","inbox_lag_only":false,"at":1796556724035,"http_version":"2.0","stream_id":5,"session_id":1,"status":503,"closed_at":1796556724037},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556724040,"http_version":"2.0","stream_id":7,"session_id":1,"status":200,"closed_at":1796556724041},{"method":"GET","path":"/api/console/agents/idle.zzc/unconfirmed-deliveries","inbox_lag_only":false,"at":1796556724048,"http_version":"2.0","stream_id":9,"session_id":1,"status":200,"closed_at":1796556724050},{"method":"GET","path":"/api/console/agents/idle.zzc/admitted-reconciliation","inbox_lag_only":false,"at":1796556724048,"http_version":"2.0","stream_id":11,"session_id":1,"status":200,"closed_at":1796556724051},{"method":"POST","path":"/input","inbox_lag_only":false,"at":1796556724208,"http_version":"2.0","stream_id":13,"session_id":1,"status":200,"closed_at":1796556724212}],"posts":1,"wire":{"errors":0,"hb":0,"open":1}}
+PASS send-after {"name":"send-after","pass":true,"elapsed_ms":357,"requests":[{"n":1,"after":null,"at":1796556724795,"backend_http_version":"1.1"}],"h2_requests":[{"method":"GET","path":"/renderer","inbox_lag_only":false,"at":1796556724649,"http_version":"2.0","stream_id":1,"session_id":1,"status":200,"closed_at":1796556724659},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796556724794,"http_version":"2.0","stream_id":3,"session_id":1,"status":200,"closed_at":1796556724968},{"method":"GET","path":"/history","inbox_lag_only":false,"at":1796556724803,"http_version":"2.0","stream_id":5,"session_id":1,"status":503,"closed_at":1796556724806},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556724808,"http_version":"2.0","stream_id":7,"session_id":1,"status":200,"closed_at":1796556724810},{"method":"GET","path":"/api/console/agents/idle.zzc/unconfirmed-deliveries","inbox_lag_only":false,"at":1796556724819,"http_version":"2.0","stream_id":9,"session_id":1,"status":200,"closed_at":1796556724824},{"method":"GET","path":"/api/console/agents/idle.zzc/admitted-reconciliation","inbox_lag_only":false,"at":1796556724820,"http_version":"2.0","stream_id":11,"session_id":1,"status":200,"closed_at":1796556724825},{"method":"POST","path":"/input","inbox_lag_only":false,"at":1796556724949,"http_version":"2.0","stream_id":13,"session_id":1,"status":200,"closed_at":1796556724954}],"posts":1,"wire":{"errors":0,"hb":0,"open":1}}
+PASS generation {"name":"generation","pass":true,"elapsed_ms":222,"requests":[{"n":1,"after":null,"at":1796556725737,"backend_http_version":"1.1"},{"n":2,"after":"ab12-1","at":1796556725816,"backend_http_version":"1.1"}],"h2_requests":[{"method":"GET","path":"/renderer","inbox_lag_only":false,"at":1796556725607,"http_version":"2.0","stream_id":1,"session_id":1,"status":200,"closed_at":1796556725617},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796556725736,"http_version":"2.0","stream_id":3,"session_id":1,"status":200,"closed_at":1796556725813},{"method":"GET","path":"/history","inbox_lag_only":false,"at":1796556725745,"http_version":"2.0","stream_id":5,"session_id":1,"status":503,"closed_at":1796556725748},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556725752,"http_version":"2.0","stream_id":7,"session_id":1,"status":200,"closed_at":1796556725753},{"method":"GET","path":"/api/console/agents/idle.zzc/unconfirmed-deliveries","inbox_lag_only":false,"at":1796556725764,"http_version":"2.0","stream_id":9,"session_id":1,"status":200,"closed_at":1796556725768},{"method":"GET","path":"/api/console/agents/idle.zzc/admitted-reconciliation","inbox_lag_only":false,"at":1796556725765,"http_version":"2.0","stream_id":11,"session_id":1,"status":200,"closed_at":1796556725769},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796556725814,"http_version":"2.0","stream_id":13,"session_id":1,"status":200}],"posts":0,"wire":{"errors":0,"hb":1,"open":1}}
+PASS dedup {"name":"dedup","pass":true,"elapsed_ms":577,"requests":[{"n":1,"after":null,"at":1796556726384,"backend_http_version":"1.1"},{"n":2,"after":"ab12-1","at":1796556726461,"backend_http_version":"1.1"}],"h2_requests":[{"method":"GET","path":"/renderer","inbox_lag_only":false,"at":1796556726240,"http_version":"2.0","stream_id":1,"session_id":1,"status":200,"closed_at":1796556726250},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796556726383,"http_version":"2.0","stream_id":3,"session_id":1,"status":200,"closed_at":1796556726458},{"method":"GET","path":"/history","inbox_lag_only":false,"at":1796556726392,"http_version":"2.0","stream_id":5,"session_id":1,"status":503,"closed_at":1796556726395},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556726398,"http_version":"2.0","stream_id":7,"session_id":1,"status":200,"closed_at":1796556726399},{"method":"GET","path":"/api/console/agents/idle.zzc/unconfirmed-deliveries","inbox_lag_only":false,"at":1796556726407,"http_version":"2.0","stream_id":9,"session_id":1,"status":200,"closed_at":1796556726410},{"method":"GET","path":"/api/console/agents/idle.zzc/admitted-reconciliation","inbox_lag_only":false,"at":1796556726407,"http_version":"2.0","stream_id":11,"session_id":1,"status":200,"closed_at":1796556726411},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796556726459,"http_version":"2.0","stream_id":13,"session_id":1,"status":200}],"posts":0,"wire":{"errors":0,"hb":0,"open":2}}
+PASS managed {"name":"managed","pass":true,"elapsed_ms":245,"requests":[],"h2_requests":[{"method":"GET","path":"/renderer","inbox_lag_only":false,"at":1796556727484,"http_version":"2.0","stream_id":1,"session_id":1,"status":200,"closed_at":1796556727492}],"posts":0,"wire":{"errors":0,"hb":0,"open":0}}
+PASS lifecycle {"name":"lifecycle","pass":true,"elapsed_ms":311,"requests":[{"n":1,"after":null,"at":1796556728746,"backend_http_version":"1.1"},{"n":2,"after":"ab12-1","at":1796556728842,"backend_http_version":"1.1"}],"h2_requests":[{"method":"GET","path":"/renderer","inbox_lag_only":false,"at":1796556728587,"http_version":"2.0","stream_id":1,"session_id":1,"status":200,"closed_at":1796556728599},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796556728745,"http_version":"2.0","stream_id":3,"session_id":1,"status":200,"closed_at":1796556728837},{"method":"GET","path":"/history","inbox_lag_only":false,"at":1796556728753,"http_version":"2.0","stream_id":5,"session_id":1,"status":503,"closed_at":1796556728756},{"method":"GET","path":"/status","inbox_lag_only":false,"at":1796556728759,"http_version":"2.0","stream_id":7,"session_id":1,"status":200,"closed_at":1796556728760},{"method":"GET","path":"/api/console/agents/idle.zzc/unconfirmed-deliveries","inbox_lag_only":false,"at":1796556728767,"http_version":"2.0","stream_id":9,"session_id":1,"status":200,"closed_at":1796556728770},{"method":"GET","path":"/api/console/agents/idle.zzc/admitted-reconciliation","inbox_lag_only":false,"at":1796556728767,"http_version":"2.0","stream_id":11,"session_id":1,"status":200,"closed_at":1796556728771},{"method":"GET","path":"/events","inbox_lag_only":false,"at":1796556728841,"http_version":"2.0","stream_id":13,"session_id":1,"status":200}],"posts":0,"wire":{"errors":0,"hb":0,"open":2}}
+{"engine":"chromium","browserVersion":"127.0.6533.17","mutation":"","baseline":false,"quick":false,"http2":true,"passed":11,"failed":0}
+
+=== browser suite: renderer_idle_stream_http2_webkit ===
+ENVIRONMENT_UNAVAILABLE natural-idle page.goto: TLS support is not available
+Call log:
+  - navigating to "https://127.0.0.1:36649/renderer", waiting until "domcontentloaded"
+
+ENVIRONMENT_UNAVAILABLE half-open page.goto: TLS support is not available
+Call log:
+  - navigating to "https://127.0.0.1:35827/renderer", waiting until "domcontentloaded"
+
+ENVIRONMENT_UNAVAILABLE heartbeat page.goto: TLS support is not available
+Call log:
+  - navigating to "https://127.0.0.1:37817/renderer", waiting until "domcontentloaded"
+
+ENVIRONMENT_UNAVAILABLE focus page.goto: TLS support is not available
+Call log:
+  - navigating to "https://127.0.0.1:38057/renderer", waiting until "domcontentloaded"
+
+ENVIRONMENT_UNAVAILABLE visibility page.goto: TLS support is not available
+Call log:
+  - navigating to "https://127.0.0.1:36053/renderer", waiting until "domcontentloaded"
+
+ENVIRONMENT_UNAVAILABLE send-before page.goto: TLS support is not available
+Call log:
+  - navigating to "https://127.0.0.1:35759/renderer", waiting until "domcontentloaded"
+
+ENVIRONMENT_UNAVAILABLE send-after page.goto: TLS support is not available
+Call log:
+  - navigating to "https://127.0.0.1:46547/renderer", waiting until "domcontentloaded"
+
+ENVIRONMENT_UNAVAILABLE generation page.goto: TLS support is not available
+Call log:
+  - navigating to "https://127.0.0.1:44159/renderer", waiting until "domcontentloaded"
+
+ENVIRONMENT_UNAVAILABLE dedup page.goto: TLS support is not available
+Call log:
+  - navigating to "https://127.0.0.1:42009/renderer", waiting until "domcontentloaded"
+
+ENVIRONMENT_UNAVAILABLE managed page.goto: TLS support is not available
+Call log:
+  - navigating to "https://127.0.0.1:41831/renderer?console_mux=1&iframe_instance=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", waiting until "domcontentloaded"
+
+ENVIRONMENT_UNAVAILABLE lifecycle page.goto: TLS support is not available
+Call log:
+  - navigating to "https://127.0.0.1:34869/renderer", waiting until "domcontentloaded"
+
+{"engine":"webkit","browserVersion":"17.4","mutation":"","baseline":false,"quick":false,"http2":true,"passed":0,"failed":11}
+
+=== browser suite: renderer_idle_stream_chromium ===
+IDLE_WALL_MS 180142
+PASS natural-idle {"name":"natural-idle","pass":true,"elapsed_ms":180446,"requests":[{"n":1,"after":null,"at":1796556738759,"backend_http_version":"1.1"}],"h2_requests":[],"posts":1,"wire":{"errors":0,"hb":6,"open":1}}
+FAIL half-open half-open missing output must recover without onerror
+Traceback (most recent call last):
+  File "/home/is3/work/k31-version-030-20261206/tools/run-browser-regressions.py", line 493, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/is3/work/k31-version-030-20261206/tools/run-browser-regressions.py", line 460, in main
+    completed = run([interpreter, str(path), *SUITE_ARGS.get(name, ())], env=suite_env)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/is3/work/k31-version-030-20261206/tools/run-browser-regressions.py", line 202, in run
+    return subprocess.run(
+           ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1201, in communicate
+    self.wait()
+  File "/usr/lib/python3.12/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2053, in _wait
+    (pid, sts) = self._try_wait(0)
+                 ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2011, in _try_wait
+    (pid, sts) = os.waitpid(self.pid, wait_flags)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

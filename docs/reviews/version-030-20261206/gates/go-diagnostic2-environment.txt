@@ -1,0 +1,6 @@
+start_utc=2026-12-06T09:34:31Z
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         3.7T  2.9T  624G  83% /
+SOURCE=627662391736a0fd704463b68cc16bbec501a306
+DW_DESKTOP_INTEGRATION_PYTHON=/tmp/k31-feishu-build-venv/bin/python3
+go_test_outer_timeout=45m (package harness only)

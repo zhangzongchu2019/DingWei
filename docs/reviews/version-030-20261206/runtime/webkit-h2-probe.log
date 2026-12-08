@@ -1,0 +1,13 @@
+2026-12-06T11:35:20.098Z pw:browser <launching> /tmp/k31-wk-tls/webkit-wrapper.sh --inspector-pipe --headless --no-startup-window
+2026-12-06T11:35:20.104Z pw:browser <launched> pid=2164736
+2026-12-06T11:35:20.614Z pw:browser [pid=2164736][err] 
+2026-12-06T11:35:20.614Z pw:browser [pid=2164736][err] ** (MiniBrowser:2164736): WARNING **: 03:35:20.613: 2D canvas acceleration not supported, webkit_settings_set_enable_2d_canvas_acceleration does nothing
+2026-12-06T11:35:20.667Z pw:browser [pid=2164736][err] EGLDisplay Initialization failed: EGL_NOT_INITIALIZED
+2026-12-06T11:35:20.668Z pw:browser [pid=2164736][err] Could not determine the accessibility bus address
+PASS managed {"name":"managed","pass":true,"elapsed_ms":346,"requests":[],"h2_requests":[{"method":"GET","path":"/renderer","inbox_lag_only":false,"at":1796556920941,"http_version":"2.0","stream_id":1,"session_id":1,"status":200,"closed_at":1796556920966}],"posts":0,"wire":{"errors":0,"hb":0,"open":0}}
+2026-12-06T11:35:21.227Z pw:browser [pid=2164736] <gracefully close start>
+2026-12-06T11:35:21.246Z pw:browser [pid=2164736] <process did exit: exitCode=0, signal=null>
+2026-12-06T11:35:21.247Z pw:browser [pid=2164736] starting temporary directories cleanup
+2026-12-06T11:35:21.250Z pw:browser [pid=2164736] finished temporary directories cleanup
+2026-12-06T11:35:21.250Z pw:browser [pid=2164736] <gracefully close end>
+{"engine":"webkit","browserVersion":"17.4","mutation":"","baseline":false,"quick":true,"http2":true,"passed":1,"failed":0}

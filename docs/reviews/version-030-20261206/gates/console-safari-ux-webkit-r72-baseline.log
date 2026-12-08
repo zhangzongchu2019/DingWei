@@ -1,0 +1,17 @@
+PASS SU1 desktop Safari must not show mobile installation help
+FAIL SU1 mobile help closes and remembers across reload Cannot read properties of undefined (reading 'userAgent')
+FAIL SU1 mobile help install and update remain hittable together Cannot read properties of undefined (reading 'userAgent')
+FAIL SU1 denied storage does not break close Cannot read properties of undefined (reading 'userAgent')
+PASS SU2 waiting activated hides stale update button
+PASS SU2 waiting redundant hides stale update button
+PASS SU2 controllerchange hides stale update button
+PASS SU2 missing waiting prompts and refreshes only on consent
+PASS SU2 missing waiting cancel retains draft without refresh
+PASS SU2 blocked safety gives visible reason and retains draft
+PASS SU4 legacy login gives correct bot destination
+PASS SU4 newplat login gives correct bot destination
+PASS SU3 themed input is usable 1440 light
+PASS SU3 themed input is usable 1440 dark
+FAIL SU3 themed input is usable 393 light Cannot read properties of undefined (reading 'userAgent')
+FAIL SU3 themed input is usable 393 dark Cannot read properties of undefined (reading 'userAgent')
+{"engine":"webkit","browserVersion":"17.4","mutation":"","replacements":0,"pass":11,"fail":5}

@@ -1,0 +1,5 @@
+start_utc=2026-12-06T12:35:25Z
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         3.7T  2.9T  623G  83% /
+SOURCE=627662391736a0fd704463b68cc16bbec501a306
+tool=/home/is3/tools/openspec-1.16.0/node_modules/.bin/openspec

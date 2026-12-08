@@ -27,6 +27,16 @@ const base=()=>({releases:[{sha256:SHA,version:'0.2.3.2',platform:'linux'}],agen
  }
  try{
   await test('does not fetch catalog until panel opened',async h=>{assert.equal(h.gets,0);await h.page.click('#helperUpdateOpen');await h.page.locator('#helperUpdateRows tr').first().waitFor();assert.equal(h.gets,1);assert.equal(await h.page.locator('input:not([type=checkbox])').count(),0);assert.equal(await h.page.locator('#helperUpdateRelease').inputValue(),SHA);});
+  await test('VERSION030 cross-minor default and eligibility',async h=>{
+   h.snapshot.releases=[{sha256:NEW,version:'0.3.0.0',platform:'linux'},{sha256:SHA,version:'0.2.3.57',platform:'linux'}];
+   h.snapshot.agents[0].version='0.2.3.57';h.snapshot.agents[1].version='0.3.0.0';
+   await h.page.click('#helperUpdateOpen');await h.page.locator('[data-agent-id=mine1]').waitFor();
+   assert.equal(await h.page.locator('#helperUpdateRelease').inputValue(),NEW,'VERSION030_JS_DEFAULT_NOT_030');
+   assert.equal(await h.page.locator('[data-agent-id=mine1] button').isDisabled(),false,'VERSION030_JS_OLD_HELPER_NOT_ELIGIBLE');
+   assert.equal(await h.page.locator('[data-agent-id=mine1] input').isDisabled(),false,'VERSION030_JS_OLD_HELPER_NOT_SELECTABLE');
+   assert.equal(await h.page.locator('[data-agent-id=mine2] button').isDisabled(),true,'VERSION030_JS_SAME_VERSION_NOT_DISABLED');
+   assert.match(await h.page.locator('[data-agent-id=mine2]').innerText(),/已是该版本或更新/);
+  });
   await test('latest default preserves explicit selection on refresh and recomputes eligibility',async h=>{
    h.snapshot.releases=[{sha256:NEW,version:'0.2.3.41',platform:'linux'},{sha256:SHA,version:'0.2.3.9',platform:'linux'}];
    h.snapshot.agents[0].version='0.2.3.41';h.snapshot.agents[1].version='0.2.3.9';

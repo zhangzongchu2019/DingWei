@@ -1,0 +1,21 @@
+ VERSION                                            |  2 +-
+ internal/m8/console_helper_updates.go              | 17 ++++----
+ internal/m8/console_helper_updates_test.go         |  6 +--
+ internal/m8/helper_release_order_test.go           | 24 ++++++++++--
+ internal/m8/hub.go                                 | 29 +++++++++++---
+ internal/m8/hub_test.go                            | 45 ++++++++++++++++++++++
+ internal/version/helper_0233_test.go               |  7 +++-
+ internal/version/version.go                        |  2 +-
+ internal/version/version_test.go                   |  2 +-
+ openspec/changes/version-030/context.md            |  7 ++++
+ openspec/changes/version-030/design.md             | 30 +++++++++++++++
+ openspec/changes/version-030/proposal.md           | 30 +++++++++++++++
+ .../version-030/specs/helper-release-order/spec.md | 30 +++++++++++++++
+ openspec/changes/version-030/tasks.md              | 11 ++++++
+ .../local_context_roundtrip.py                     |  4 +-
+ tools/sessionhelper/sessionhelper/__init__.py      |  2 +-
+ .../sessionhelper/tests/test_self_update_offer.py  | 19 +++++++++
+ tools/sessionhelper/tests/test_sessionhelper.py    |  4 +-
+ tools/sessionhelper/tests/test_setup.py            |  2 +-
+ view-service/console-helper-update-regression.js   | 10 +++++
+ 20 files changed, 249 insertions(+), 34 deletions(-)

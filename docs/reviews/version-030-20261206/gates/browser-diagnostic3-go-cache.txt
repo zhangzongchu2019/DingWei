@@ -1,0 +1,4 @@
+stop_utc=2026-12-06T11:41:31Z
+reason=interrupted after console_feishu_contacts_panel could not download Go modules under env -i; explicit existing cache paths configured
+interrupted_rc=130
+suites_attempted=17

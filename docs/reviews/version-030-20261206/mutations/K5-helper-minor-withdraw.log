@@ -1,0 +1,18 @@
+test_cross_minor_self_update_accepts_030_and_rejects_downgrade (tools.sessionhelper.tests.test_self_update_offer.OfferTests.test_cross_minor_self_update_accepts_030_and_rejects_downgrade) ... FAIL
+
+======================================================================
+FAIL: test_cross_minor_self_update_accepts_030_and_rejects_downgrade (tools.sessionhelper.tests.test_self_update_offer.OfferTests.test_cross_minor_self_update_accepts_030_and_rejects_downgrade)
+----------------------------------------------------------------------
+sessionhelper.self_update.UpdateRejected: release_mismatch
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/is3/work/k31-version-030-mutation/tools/sessionhelper/tests/test_self_update_offer.py", line 199, in test_cross_minor_self_update_accepts_030_and_rejects_downgrade
+    with self.assertRaisesRegex(UpdateRejected, '^version_not_new$', msg='VERSION030_HELPER_DOWNGRADE_ACCEPTED'):
+AssertionError: "^version_not_new$" does not match "release_mismatch" : VERSION030_HELPER_DOWNGRADE_ACCEPTED
+
+----------------------------------------------------------------------
+Ran 1 test in 0.991s
+
+FAILED (failures=1)

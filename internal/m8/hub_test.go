@@ -3041,6 +3041,7 @@ func TestSessionEndpointVersionEnforceRejectsMissingInvalidAndABMismatch(t *test
 		{name: "invalid", version: "0.1", want: "版本格式非法"},
 		{name: "a mismatch", version: versionRelativeToCurrent(t, 1, 0, 0, 0), want: "版本不兼容"},
 		{name: "b mismatch", version: versionRelativeToCurrent(t, 0, 1, 0, 0), want: "版本不兼容"},
+		{name: "VERSION030 pre-0.2.3 helper remains rejected", version: "0.2.1.999", want: "版本不兼容"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			useTestVersionEnforce(t, "enforce")
@@ -3094,6 +3095,50 @@ func TestSessionEndpointVersionEnforceAllowsCDDrift(t *testing.T) {
 	}
 	if endpoints[0].Version != drift {
 		t.Fatalf("compatible C/D drift should be stored: %+v", endpoints[0])
+	}
+}
+
+func TestSessionEndpointVersion030CompatibilityTable(t *testing.T) {
+	for _, tc := range []struct {
+		name, hub, helper string
+		compatible        bool
+	}{
+		{name: "VERSION030_HUB030_HELPER02357", hub: "0.3.0.0", helper: "0.2.3.57", compatible: true},
+		{name: "VERSION030_HUB030_HELPER030", hub: "0.3.0.0", helper: "0.3.0.0", compatible: true},
+		{name: "VERSION030_HUB030_HELPER021_ORIGINAL_REJECT", hub: "0.3.0.0", helper: "0.2.1.57", compatible: false},
+		{name: "VERSION030_HUB02357_HELPER030_ROLLBACK", hub: "0.2.3.57", helper: "0.3.0.0", compatible: true},
+		{name: "VERSION030_HUB030_HELPER024_NOT_IN_TABLE", hub: "0.3.0.0", helper: "0.2.4.0", compatible: false},
+		{name: "VERSION030_HUB02357_HELPER024_ORIGINAL_ALLOW", hub: "0.2.3.57", helper: "0.2.4.0", compatible: true},
+		{name: "VERSION030_HUB024_HELPER030_ORIGINAL_REJECT", hub: "0.2.4.0", helper: "0.3.0.0", compatible: false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			warning := wireVersionCompatibilityWarning(tc.hub, tc.helper)
+			if got := warning == ""; got != tc.compatible {
+				t.Fatalf("VERSION030_WS_TABLE hub=%s helper=%s compatible=%v warning=%q want=%v", tc.hub, tc.helper, got, warning, tc.compatible)
+			}
+		})
+	}
+}
+
+func TestSessionEndpointVersion030EnforceAllows02357Helper(t *testing.T) {
+	useTestVersionEnforce(t, "enforce")
+	hub, db, ctx := newTestHub(t)
+	if err := hub.UpsertService(ctx, model.RegisteredService{ID: "svc1", Name: "svc1", DeliveryType: "ws", Enabled: true}); err != nil {
+		t.Fatal(err)
+	}
+	secret, key, err := hub.IssueAPIKey(ctx, "svc1", "person")
+	if err != nil {
+		t.Fatal(err)
+	}
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /ws/session/{sessionName}", hub.HandleSessionWS)
+	srv := httptest.NewServer(mux)
+	defer srv.Close()
+	conn := dialSessionWithQuery(t, ctx, srv.URL, "developer", key.ID, secret, "version=0.2.3.57")
+	defer conn.Close(websocket.StatusNormalClosure, "done")
+	endpoints, err := db.ListSessionEndpoints(ctx)
+	if err != nil || len(endpoints) != 1 || endpoints[0].Version != "0.2.3.57" {
+		t.Fatalf("VERSION030_ENFORCE_OLD_HELPER_NOT_CONNECTED endpoints=%+v err=%v", endpoints, err)
 	}
 }
 

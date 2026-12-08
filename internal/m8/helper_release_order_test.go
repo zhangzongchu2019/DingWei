@@ -18,7 +18,8 @@ func TestHelperReleaseOrderDecimalComparison(t *testing.T) {
 		known       bool
 	}{
 		{"0.2.3.9", "0.2.3.41", -1, true}, {"0.2.3.041", "0.2.3.41", 0, true},
-		{"0.2.4.0", "0.2.3.999", 1, true}, {"0.2.3.999999999999999999999999999999", "0.2.3.41", 1, true},
+		{"0.2.4.0", "0.2.3.999", 1, true}, {"0.3.0.0", "0.2.3.57", 1, true},
+		{"0.2.3.57", "0.3.0.0", -1, true}, {"0.2.3.999999999999999999999999999999", "0.2.3.41", 1, true},
 		{"0.2.3", "0.2.3.41", 0, false}, {"0.2.3.-1", "0.2.3.41", 0, false}, {"", "0.2.3.41", 0, false},
 	} {
 		got, known := compareHelperUpdateVersions(tc.left, tc.right)
@@ -30,7 +31,7 @@ func TestHelperReleaseOrderDecimalComparison(t *testing.T) {
 
 func TestHelperReleaseOrderCatalogNewestAndDuplicatePackages(t *testing.T) {
 	v := newViewEnv(t)
-	for _, c := range []struct{ sha, version string }{{"a", "0.2.3.9"}, {"b", "0.2.3.3"}, {"c", "0.2.3.41"}, {"d", "0.2.3.3"}} {
+	for _, c := range []struct{ sha, version string }{{"a", "0.2.3.9"}, {"b", "0.2.3.3"}, {"c", "0.2.3.57"}, {"d", "0.2.3.3"}, {"f", "0.3.0.0"}} {
 		if err := v.hub.RegisterHelperUpdateCatalog(v.ctx, "ops", HelperUpdateCatalog{SHA256: strings.Repeat(c.sha, 64), LockSHA256: strings.Repeat("e", 64), Version: c.version, URL: "https://files.example/helper.tgz", FileServiceOrigin: "https://files.example", Platform: "linux"}); err != nil {
 			t.Fatal(err)
 		}
@@ -46,13 +47,13 @@ func TestHelperReleaseOrderCatalogNewestAndDuplicatePackages(t *testing.T) {
 	if w.Code != http.StatusOK || json.Unmarshal(w.Body.Bytes(), &out) != nil {
 		t.Fatalf("list=%d %s", w.Code, w.Body.String())
 	}
-	want := []string{"c", "a", "b", "d"}
+	want := []string{"f", "c", "a", "b", "d"}
 	if len(out.Releases) != len(want) {
 		t.Fatal(out.Releases)
 	}
 	for i, r := range out.Releases {
 		if r.SHA != strings.Repeat(want[i], 64) {
-			t.Fatalf("numeric release order index%d=%s want%s", i, r.SHA, want[i])
+			t.Fatalf("VERSION030_RELEASE_ORDER index%d=%s want%s", i, r.SHA, want[i])
 		}
 	}
 }
@@ -110,6 +111,21 @@ func TestHelperReleaseOrderRejectsWithoutJobOrOffer(t *testing.T) {
 				}
 			})
 		}
+	}
+}
+
+func TestHelperReleaseOrderCrossMinorOffer(t *testing.T) {
+	e := newAgentEnv(t)
+	digest := strings.Repeat("f", 64)
+	if err := e.hub.RegisterHelperUpdateCatalog(e.ctx, "ops", HelperUpdateCatalog{SHA256: digest, LockSHA256: digest, Version: "0.3.0.0", URL: "https://files.example/helper.tgz", FileServiceOrigin: "https://files.example", Platform: "linux"}); err != nil {
+		t.Fatal(err)
+	}
+	if err := e.hub.Repo.UpsertSessionEndpoint(e.ctx, model.SessionEndpoint{KeyID: AgentKeyID("zzc"), SessionName: "opus50ts", Version: "0.2.3.57"}); err != nil {
+		t.Fatal(err)
+	}
+	job, err := e.hub.IssueHelperUpdate(e.ctx, "zzc", e.agID, digest)
+	if err != nil || job == nil || job.Version != "0.3.0.0" || job.Stage != "offered" {
+		t.Fatalf("VERSION030_CROSS_MINOR_OFFER job=%+v err=%v", job, err)
 	}
 }
 

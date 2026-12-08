@@ -1,0 +1,110 @@
+[
+  {
+    "id": "K1-updater-minor-lock",
+    "source": "1aacb38b1b9508bd637050acc47682d2bbc06386",
+    "start_utc": "2026-12-06T09:10:11Z",
+    "rc": 1,
+    "markers": {
+      "VERSION030_UPDATER_SUPPORTED_REJECTED \"0.3.0.0\"": true
+    },
+    "pass_": true,
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "^TestConsoleHelperUpdaterVersionAndEligibility$",
+      "-count=1",
+      "-p=1"
+    ]
+  },
+  {
+    "id": "K2-ws-forward-withdraw",
+    "source": "1aacb38b1b9508bd637050acc47682d2bbc06386",
+    "start_utc": "2026-12-06T09:10:16Z",
+    "rc": 1,
+    "markers": {
+      "VERSION030_HUB030_HELPER02357": true
+    },
+    "pass_": true,
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "^TestSessionEndpointVersion030(CompatibilityTable|EnforceAllows02357Helper)$",
+      "-count=1",
+      "-p=1"
+    ]
+  },
+  {
+    "id": "K3-ws-rollback-withdraw",
+    "source": "1aacb38b1b9508bd637050acc47682d2bbc06386",
+    "start_utc": "2026-12-06T09:10:47Z",
+    "rc": 1,
+    "markers": {
+      "VERSION030_HUB02357_HELPER030_ROLLBACK": true
+    },
+    "pass_": true,
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "^TestSessionEndpointVersion030CompatibilityTable$/^VERSION030_HUB02357_HELPER030_ROLLBACK$",
+      "-count=1",
+      "-p=1"
+    ]
+  },
+  {
+    "id": "K4-release-minor-withdraw",
+    "source": "1aacb38b1b9508bd637050acc47682d2bbc06386",
+    "start_utc": "2026-12-06T09:11:18Z",
+    "rc": 1,
+    "markers": {
+      "VERSION030_RELEASE_ORDER": true,
+      "VERSION030_CROSS_MINOR_OFFER": true
+    },
+    "pass_": true,
+    "command": [
+      "go",
+      "test",
+      "./internal/m8",
+      "-run",
+      "^TestHelperReleaseOrder(CatalogNewestAndDuplicatePackages|CrossMinorOffer)$",
+      "-count=1",
+      "-p=1"
+    ]
+  },
+  {
+    "id": "K5-helper-minor-withdraw",
+    "source": "1aacb38b1b9508bd637050acc47682d2bbc06386",
+    "start_utc": "2026-12-06T09:11:49Z",
+    "rc": 1,
+    "markers": {
+      "VERSION030_HELPER_DOWNGRADE_ACCEPTED": true
+    },
+    "pass_": true,
+    "command": [
+      "/tmp/k31-feishu-build-venv/bin/python3",
+      "-m",
+      "unittest",
+      "tools.sessionhelper.tests.test_self_update_offer.OfferTests.test_cross_minor_self_update_accepts_030_and_rejects_downgrade",
+      "-v"
+    ]
+  },
+  {
+    "id": "K6-console-minor-withdraw",
+    "source": "1aacb38b1b9508bd637050acc47682d2bbc06386",
+    "start_utc": "2026-12-06T09:11:51Z",
+    "rc": 1,
+    "markers": {
+      "VERSION030_JS_OLD_HELPER_NOT_ELIGIBLE": true
+    },
+    "pass_": true,
+    "command": [
+      "node",
+      "view-service/console-helper-update-regression.js"
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+ENGINE=chromium reported_version=127.0.6533.17 playwright=1.45.3
+PASS FR1-010 chromium width=393
+PASS FR1-010 chromium width=1280
+ENGINE=webkit reported_version=17.4 playwright=1.45.3
+PASS FR1-010 webkit width=393
+PASS FR1-010 webkit width=1280

@@ -1,0 +1,13 @@
+{
+  "task": "S-VERSION-030",
+  "branch": "k31t2075/version-030-20261206",
+  "base_r72_source": "a73d2715c010f4ae8b0df18314b7e9773056bfa1",
+  "source": "627662391736a0fd704463b68cc16bbec501a306",
+  "tree": "3b6aac6e7dc1d137a6f0290602bc388f183a4155",
+  "product_source": "1aacb38b1b9508bd637050acc47682d2bbc06386",
+  "followup": "test-only helper fixture scope registration; product unchanged",
+  "mutation_base": "1aacb38b1b9508bd637050acc47682d2bbc06386",
+  "created_utc": "2026-12-06T09:35:20Z",
+  "no_main_merge": true,
+  "no_deploy": true
+}

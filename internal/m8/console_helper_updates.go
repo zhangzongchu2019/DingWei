@@ -7,7 +7,6 @@ import (
 	"io"
 	"net/http"
 	"sort"
-	"strconv"
 	"strings"
 
 	"github.com/zhangzongchu2019/dingwei/internal/identity"
@@ -75,19 +74,17 @@ func (h *Hub) helperConsoleActor(w http.ResponseWriter, r *http.Request) (string
 	return user.UserIDLC(), true
 }
 func helperUpdaterVersion(v string) bool {
-	parts := strings.Split(v, ".")
-	if len(parts) != 4 {
+	nums, ok := parseWireVersion(v)
+	if !ok {
 		return false
 	}
-	var nums [4]int
-	for i, p := range parts {
-		n, e := strconv.Atoi(p)
-		if e != nil || n < 0 {
-			return false
+	minimum := [4]int{0, 2, 3, 1}
+	for i := range nums {
+		if nums[i] != minimum[i] {
+			return nums[i] > minimum[i]
 		}
-		nums[i] = n
 	}
-	return nums[0] == 0 && nums[1] == 2 && (nums[2] > 3 || (nums[2] == 3 && nums[3] >= 1))
+	return true
 }
 func (h *Hub) helperAgentView(ag identity.Agent) consoleHelperAgent {
 	out := consoleHelperAgent{AgentID: ag.ID, Name: ag.Name, Reason: "offline"}

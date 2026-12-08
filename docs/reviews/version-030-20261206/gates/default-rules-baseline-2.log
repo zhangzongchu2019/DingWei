@@ -1,0 +1,6 @@
+test_active_pin_survives_available_update_but_known_denial_blocks_new_input (tools.sessionhelper.tests.test_default_rules_client.DefaultRulesClientTests.test_active_pin_survives_available_update_but_known_denial_blocks_new_input) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.237s
+
+OK
