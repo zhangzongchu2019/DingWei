@@ -199,6 +199,14 @@ func TestExternalHelperPathsAndLockRemainBounded(t *testing.T) {
 		"tests/test_feishu_image_fullchain.py",
 		"tests/test_feishu_media.py",
 		"tests/test_feishu_media_input.py",
+		// r73 集成补登记：件3 lite L05a 新增路径（SOURCE e10a7dbb；k31 33e3f117 PASS；
+		// 冻结 764fd05b，合并 e5a9ea52e）。仅精确已审路径，不放宽断言。
+		"sessionhelper/lite_terminal.py",
+		"tests/test_lite_terminal.py",
+		// r73 集成补登记：件6 S-HELPER-NULL-ACK-BACKFILL 新增路径（SOURCE cd3e90f4；
+		// togpt60 R2 PASS de5db78f；冻结 b0e3c5e8，合并 e2028ed07）。仅精确已审路径。
+		"tests/null_ack_backfill_hub_client.py",
+		"tests/test_null_ack_backfill.py",
 	} {
 		allowed["tools/sessionhelper/"+p] = true
 	}
