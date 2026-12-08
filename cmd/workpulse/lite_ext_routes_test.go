@@ -26,10 +26,12 @@ import (
 
 var liteExtRoutePatterns = []string{"GET /console/ext/{seatID}", "GET /api/console/ext/{seatID}/session", "POST /api/console/ext/{seatID}/logout"}
 
-// The golden is the complete real main c3423c47 registration, not a list
-// obtained by subtracting this feature's routes from the candidate.
+// The golden is the complete real main 84e91811 registration minus exactly the
+// three ext routes that item3 (b790d6d6b) makes conditional (lead ruling
+// 2026-12-08T00:01:37Z: default-off reductions attribute to frozen items).
+// Derived from main's real registrar, never from the candidate.
 func TestLiteExtDefaultOffMatchesMainRouteTable(t *testing.T) {
-	raw, err := os.ReadFile("testdata/lite_ext_routes_main_c3423c47.json")
+	raw, err := os.ReadFile("testdata/lite_ext_routes_main_84e91811.json")
 	if err != nil {
 		t.Fatal(err)
 	}
