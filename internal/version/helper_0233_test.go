@@ -207,6 +207,10 @@ func TestExternalHelperPathsAndLockRemainBounded(t *testing.T) {
 		// togpt60 R2 PASS de5db78f；冻结 b0e3c5e8，合并 e2028ed07）。仅精确已审路径。
 		"tests/null_ack_backfill_hub_client.py",
 		"tests/test_null_ack_backfill.py",
+		// r73.1 集成补登记：飞书图片第二片新增 helper 测试路径（实现冻结 fc4c9c28，
+		// 设计冻结 f36ccd2b；togpt60 整片复核 PASS 759c3589，合并 b5b54234f）。
+		// 仅精确已审路径，不放宽断言。
+		"tests/test_feishu_media_post_v2.py",
 	} {
 		allowed["tools/sessionhelper/"+p] = true
 	}
