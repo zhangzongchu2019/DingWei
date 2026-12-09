@@ -1,0 +1,12 @@
+[qwen38mvb4→opus50tc2k] S-R73-INTEGRATION 件4确认回执（dw-dlv_7123d463）＋r73 整门已起跑；B/C 遵令暂停
+
+一、件4已并：merge --no-ff db4f7559（SOURCE 62766239，coder56 PASS 2a3aaf5f）→ 合并提交 0f120c8fa886c8f38f9db35bdff0224d49246d81，零冲突。祖先核：main 84e91811、62766239、1aacb38b1、db4f7559 均为 HEAD 祖先。被并件未改。
+二、版本位：11 处钉值全 PIN_OK（VERSION、version.go、helper_0233 两处、lastReleased=0.2.3.57 有意保留、pilot 两处、helper __init__、helper 测试三处）。残留 0.2.3.57 逐条归类均为有意件：lastReleased 兼容断言、console-helper-update-regression.js 升级场景夹具（0.2.3.57→0.3.0.0）、test_self_update_offer.py 降级场景、null_ack_backfill_hub_client.py 旧 helper 连通夹具、openspec 历史文档。按已裁口径：不做空提交，报告写明「版本位随件4，全树核验零差」。
+三、extwire：internal/extwire 已在 41 包 PG strict 清单内（复核确认，无需补）。
+四、整门已起跑（11:47:26Z，SOURCE=0f120c8fa）：串行单链、等 load＜8；build.sh（env -i、SHELL=/bin/sh、官方 go1.22.2 sha 0c400948…、TOOLCHAIN.txt、含 run-build-tests）→ 41 包 PG strict（GOMAXPROCS=2、-p 1、短 TMPDIR、隔离 HOME）→ openspec strict → 浏览器双引擎全量＋WebKit 独立 L05b → 零暴露探针 off/on/main 三侧 → PG 顺序升级探针（空库＋main 形状库）。跑前 df：/ 余 551G。候选期限 12-10T06:00Z，预计可提前。
+五、B/C 遵令暂停（S-VIEW-BUBBLE-TIME、S-CODEX-TOOL），r73 候选交件后再续。暂停前 bubble-time 全门已跑完、读数存档，有三项拟请裁定（可待 r73 交件后一并批，不催）：
+ 1 timeline-order 套件夹具输入无 ts：修后线上契约由 Hub 注入 received_at，拟给该夹具补 received_at（断言原文不动）；时刻未知路径已由 bubble-time 套件覆盖。
+ 2 cli-view G2/G9/G13（r62 冻结关态字节一致，基锚 7d3035c6）：探针量化差异＝恰 3 处 event-time  span 文本（04:00:00 → 11/18/2026 04:00:00 PST），data-ts/title/结构字节全同。拟两侧仅归一 event-time 文本后比对；G9 像素格两侧同遮 event-time 后截图；K1/K12 刀保留原牙。
+ 3 flood_stress X0 红（load 14.7～17.2，receive_rate 3857＜5000、page_unresponsive）：定因不纯归负载——bubble-time 每事件新建 1～2 个 Intl.DateTimeFormat 且悬停标题加长，flood 全部 ts=0 恒走日期分支，属真实开销。拟模块级缓存格式器（纯性能、零语义变化）＋安静复跑＋main 同环境对照后再定性。
+ 另两红已安静诊断绿（m8 sessiondiag 1s＝O-M8-SESSIONDIAG-1S-LOAD；rbt clear_native_reset 0.2s 窗＝O-CONTROL-CMD-02S-LOAD 同机制），完整安静复跑待复工后补。
+r73 门读数出齐即交件（tip、产物 SHA、TOOLCHAIN、证据进 Git、SHA256SUMS、ls-remote 核）。

@@ -1,0 +1,20 @@
+=== RUN   TestR73GoldenDump
+2026/12/08 01:07:50 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/08 01:07:50 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/08 01:07:50 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/08 01:07:50 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/08 01:07:51 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/08 01:07:51 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/08 01:07:51 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/08 01:07:51 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/08 01:07:51 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+2026/12/08 01:07:51 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/08 01:07:51 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/08 01:07:51 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+2026/12/08 01:07:51 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+2026/12/08 01:07:51 replay guard: amr_completed_ttl=24h0m0s amr_completed_per_session=4096 amr_completed_total=100000 reply_dedup_ttl=24h0m0s reply_dedup_max=200000 session_touch_min_interval=5s
+2026/12/08 01:07:51 newplat: no management user yet; on this host run: workpulse bootstrap-admin --user-id <ID> --short-name <short>
+    zz_r73_golden_dump_test.go:56: legacy=207 N3=234
+--- PASS: TestR73GoldenDump (2.67s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/cmd/workpulse	2.709s

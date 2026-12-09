@@ -1,0 +1,31 @@
+PIN_OK VERSION :: 0.3.0.0
+PIN_OK internal/version/version.go :: const Version = "0.3.0.0"
+PIN_OK internal/version/helper_0233_test.go :: const bundledHelperVersion = "0.3.0.0"
+PIN_OK internal/version/helper_0233_test.go :: const release = "0.3.0.0"
+PIN_OK internal/version/version_test.go :: const lastReleased = "0.2.3.57"
+PIN_OK tests/pilot-project-context/local_context_roundtrip.py :: root_release_version=='0.3.0.0'
+PIN_OK tests/pilot-project-context/local_context_roundtrip.py :: bundled_helper_version='0.3.0.0'
+PIN_OK tools/sessionhelper/sessionhelper/__init__.py :: __version__ = "0.3.0.0"
+PIN_OK tools/sessionhelper/tests/test_sessionhelper.py :: bundled_helper_version = "0.3.0.0"
+PIN_OK tools/sessionhelper/tests/test_sessionhelper.py :: read_text().strip(), "0.3.0.0"
+PIN_OK tools/sessionhelper/tests/test_setup.py :: BUNDLED_HELPER_VERSION = "0.3.0.0"
+=== residual 0.2.3.57 outside docs/archive/evidence (classify each) ===
+./view-service/console-helper-update-regression.js:31:   h.snapshot.releases=[{sha256:NEW,version:'0.3.0.0',platform:'linux'},{sha256:SHA,version:'0.2.3.57',platform:'linux'}];
+./view-service/console-helper-update-regression.js:32:   h.snapshot.agents[0].version='0.2.3.57';h.snapshot.agents[1].version='0.3.0.0';
+=== all 0.2.3.57 hits count by area ===
+./internal/m8/helper_release_order_test.go
+./internal/m8/hub_test.go
+./internal/version/version_test.go
+./openspec/changes/feishu-image-slice1/tasks.md
+./openspec/changes/version-030/design.md
+./openspec/changes/version-030/proposal.md
+./openspec/changes/version-030/specs/helper-release-order/spec.md
+./tools/sessionhelper/sessionhelper/__pycache__/__init__.cpython-312.pyc
+./tools/sessionhelper/tests/null_ack_backfill_hub_client.py
+./tools/sessionhelper/tests/test_self_update_offer.py
+./view-service/console-helper-update-regression.js
+=== 0.3.0.0 literal in product (non-test) code — page-source check ===
+internal/version/version.go:59:const Version = "0.3.0.0"
+view-service/console-helper-update-regression.js:31:   h.snapshot.releases=[{sha256:NEW,version:'0.3.0.0',platform:'linux'},{sha256:SHA,version:'0.2.3.57',platform:'linux'}];
+view-service/console-helper-update-regression.js:32:   h.snapshot.agents[0].version='0.2.3.57';h.snapshot.agents[1].version='0.3.0.0';
+VERSION_CHECK_FAIL=0

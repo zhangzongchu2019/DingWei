@@ -1,0 +1,7 @@
+FULLGATE_SOURCE=091a9cc682f9a1da3856c4cde427aae5b55cf795
+2026-12-08T23:21:16Z
+16.26 13.91 12.15 7/20866 95968
+overlay         3.7T  3.0T  539G  85% /
+TOOLCHAIN_READLINK=/tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go
+go version go1.22.2 linux/amd64
+0c400948a291e457233182eb257d63ce42d2adc1f66f2c871a4c4f4032d744f4  /tmp/r65-official-toolchain/golang.org/toolchain@v0.0.1-go1.22.2.linux-amd64/bin/go

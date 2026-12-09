@@ -1,0 +1,8 @@
+预检尾注（本席手写，2026-12-08T01:2xZ）：
+预检脚本在 internal/m8 运行期间被本席编辑（PGENV 补 DW_DESKTOP_INTEGRATION_PYTHON），
+文件增长致运行中 bash 的读取偏移错位；m8 的 PKG_RC 行（01:15:00Z rc0）已正常落盘，
+但其后的 { date/loadavg/df/PRECHECK_DONE } 收尾块与临时目录清理未执行。
+九包 PKG_RC 读数全部有效（见 precheck.meta）；缺失的 PRECHECK_DONE 标记不代表有包未跑。
+孤儿临时目录 qwr73h.BiwO／qwr73t.Vp7p 已手动清除。
+cmd/workpulse 与 internal/m8 已以修正 env 在 SOURCE 8e77b9056 上串行复跑（rerun.meta）。
+教训：不在运行中编辑脚本文件；后续修改一律另存新文件。

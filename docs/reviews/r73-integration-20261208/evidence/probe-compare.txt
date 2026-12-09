@@ -1,0 +1,11 @@
+MAIN_COUNT= 234 CAND_COUNT= 231
+ADDED= []
+REMOVED= ['GET /api/console/ext/{seatID}/session', 'GET /console/ext/{seatID}', 'POST /api/console/ext/{seatID}/logout']
+REQ ('GET', '/api/console/ext/x/session') DIFF main 404 cand 404 hdr_diff {'X-Frame-Options': ('DENY', None), 'Cache-Control': ('no-store', None), 'Referrer-Policy': ('no-referrer', None), 'Content-Security-Policy': ("default-src 'none'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'", None)}
+REQ ('GET', '/api/console/feishu-image') IDENTICAL main 404 cand 404 hdr_diff 
+REQ ('GET', '/api/console/kb-fetch') IDENTICAL main 404 cand 404 hdr_diff 
+REQ ('GET', '/api/console/kb-read') IDENTICAL main 404 cand 404 hdr_diff 
+REQ ('GET', '/console/ext/x') DIFF main 404 cand 404 hdr_diff {'X-Frame-Options': ('DENY', None), 'Cache-Control': ('no-store', None), 'Referrer-Policy': ('no-referrer', None), 'Content-Security-Policy': ("default-src 'none'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'", None)}
+REQ ('GET', '/console/feishu-image') IDENTICAL main 404 cand 404 hdr_diff 
+REQ ('GET', '/console/kb') IDENTICAL main 404 cand 404 hdr_diff 
+REQ ('POST', '/api/console/ext/x/logout') DIFF main 404 cand 404 hdr_diff {'X-Frame-Options': ('DENY', None), 'Cache-Control': ('no-store', None), 'Referrer-Policy': ('no-referrer', None), 'Content-Security-Policy': ("default-src 'none'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'", None)}
