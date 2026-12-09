@@ -1,11 +1,11 @@
 # L05a 任务
 
-- [x] T-01 固定冻结设计和父检查点，区分独立内核与未完成C1/raw超时。
-- [x] T-02 有界摘要账本、同seq一次声明、unknown/epoch/连续确认。
-- [x] T-03 绑定实际共享锁/协调器，原投递路径并发/模态/迟到active负例。
-- [x] T-04 本地控制去重/事件适配，raw默认关（裁定A扩展见T-06）。
-- [x] T-05 双profile、具名撤修/恢复、canonical/strict与证据交审。
-- [x] T-06 按裁定A实现4096字节/2s硬截止、逐seq三结果/C1固定文案、原5s交错与撤修，新SOURCE全门读数见末尾交接记录。
+- [x] T-01 固定冻结设计和父检查点，区分独立内核与未完成C1/raw超时。 【r73结项证据：docs/reviews/lite-l05a-whole-20261207/REPORT.md @ 913cc1bef69e009391f74e288fa167d29e5f74aa；docs/reviews/r73-integration-20261208/REPORT.md @ 913cc1bef69e009391f74e288fa167d29e5f74aa。】
+- [x] T-02 有界摘要账本、同seq一次声明、unknown/epoch/连续确认。 【r73结项证据：docs/reviews/lite-l05a-whole-20261207/REPORT.md @ 913cc1bef69e009391f74e288fa167d29e5f74aa；docs/reviews/r73-integration-20261208/REPORT.md @ 913cc1bef69e009391f74e288fa167d29e5f74aa。】
+- [x] T-03 绑定实际共享锁/协调器，原投递路径并发/模态/迟到active负例。 【r73结项证据：docs/reviews/lite-l05a-whole-20261207/REPORT.md @ 913cc1bef69e009391f74e288fa167d29e5f74aa；docs/reviews/r73-integration-20261208/REPORT.md @ 913cc1bef69e009391f74e288fa167d29e5f74aa。】
+- [x] T-04 本地控制去重/事件适配，raw默认关（裁定A扩展见T-06）。 【r73结项证据：docs/reviews/lite-l05a-whole-20261207/REPORT.md @ 913cc1bef69e009391f74e288fa167d29e5f74aa；docs/reviews/r73-integration-20261208/REPORT.md @ 913cc1bef69e009391f74e288fa167d29e5f74aa。】
+- [x] T-05 双profile、具名撤修/恢复、canonical/strict与证据交审。 【r73结项证据：docs/reviews/lite-l05a-whole-20261207/REPORT.md @ 913cc1bef69e009391f74e288fa167d29e5f74aa；docs/reviews/r73-integration-20261208/REPORT.md @ 913cc1bef69e009391f74e288fa167d29e5f74aa。】
+- [x] T-06 按裁定A实现4096字节/2s硬截止、逐seq三结果/C1固定文案、原5s交错与撤修，新SOURCE全门读数见末尾交接记录。 【r73结项证据：docs/reviews/lite-l05a-whole-20261207/REPORT.md @ 913cc1bef69e009391f74e288fa167d29e5f74aa；docs/reviews/r73-integration-20261208/REPORT.md @ 913cc1bef69e009391f74e288fa167d29e5f74aa。】
 
 ## 交接记录
 
@@ -26,3 +26,7 @@
 2026-12-06 coder56solzzc，SOURCEd1b45325ced511132447e5c83dff33cf4fad7e79：完成裁定A的独立raw内核，canonical原生rc0/两profile各1581、41项各跑一次、strict94/0；九刀具名业务红、恢复43绿、可移植复跑0。原预检红与字节码干扰红完整保留，缓存隔离后核Git源码同字节。证据docs/reviews/lite-l05a-raw-timeout-a-20261206；T06实施门完成，待别席复核；实际C1/View接线、CLI/WAN/首次注入仍BLOCKED，继续L05b独立框架。
 
 2026-12-07 coder56solzzc，门SOURCEe10a7dbbfb1ff52b021a06af5cf18084efa4c742（已核raw-A六个核心/绑定文件与d1b45325逐字节同）：完成T01～T06整片覆盖梳理（8需求/15场景/41现有测试）与统一交审，详见docs/reviews/lite-l05a-whole-20261207。原18:50Z交件逾期与补报20:30Z原样记录；本轮完整run-build-tests原生rc0/双profile各1581，定向各46绿，19次撤修具名红/恢复46绿，OpenSpec strict95/0；未改写旧红。阻塞：真实C1/CLI/WAN/首次注入仍等L04/P2f，非本片交付。下一步：交k31独立整片复核，随后REVIEW-VERSION-030；不得将作者自测判为独立PASS。
+
+## r73 结项清账（2026-12-09）
+
+qwen38mvb4.zzc；r73 发布提交 913cc1bef69e009391f74e288fa167d29e5f74aa（产品 SOURCE 091a9cc682f9a1da3856c4cde427aae5b55cf795），上一结项 80787f2dedbc8cae33e6ece9a673a65a193f09cd（r72）。现网正式 PASS：ruling ㊿-补273 @ 3133a7fc24893b3294178917d88e37d2865ebc83（双件 READY 2026-12-09T20:42:59Z，0.3.0.0）。完成：逐条核对全部任务已勾，补齐可 git cat-file 读取的证据坐标；L05a 整片随 r73 发布（件3 764fd05b，SOURCE e10a7dbb），k31 产品／安全独立复核 PASS 33e3f117；真实 C1/CLI/WAN/首次注入仍 BLOCKED（属 L04/P2f，非本片），伞变更 ext-helper-lite-impl 保持开放。阻塞：无。下一步：本变更按方案甲归档；main 快进、镜像与 rulings 由组长执行，不在本席授权内。
