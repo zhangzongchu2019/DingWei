@@ -382,6 +382,7 @@ class ClaudeProtocolDriver(Driver):
     # ---------------------------------------------------------------- 投递
 
     feishu_image_input_ok = True
+    feishu_frame_budget = CLAUDE_FRAME_BUDGET
 
     def _image_blocks(self, body: str, media):
         """Ordered base64 image blocks from the helper private cache only (B3).

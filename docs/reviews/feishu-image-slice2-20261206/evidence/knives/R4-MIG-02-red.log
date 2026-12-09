@@ -1,0 +1,8 @@
+=== RUN   TestFeishuPost0127OldSchemaUnchanged
+    feishu_post_additive_test.go:173: OLD_INDEX_SCHEMA_CHANGED
+        before="np_feishu_media_binding_expiry|CREATE INDEX np_feishu_media_binding_expiry ON m_e53c8728da4d.np_feishu_media_binding USING btree (expires_at)\nnp_feishu_media_binding_msg|CREATE UNIQUE INDEX np_feishu_media_binding_msg ON m_e53c8728da4d.np_feishu_media_binding USING btree (bot_channel_id, message_id, image_key)\nnp_feishu_media_binding_pkey|CREATE UNIQUE INDEX np_feishu_media_binding_pkey ON m_e53c8728da4d.np_feishu_media_binding USING btree (id)\n"
+        after="np_feishu_media_binding_msg|CREATE UNIQUE INDEX np_feishu_media_binding_msg ON m_e53c8728da4d.np_feishu_media_binding USING btree (bot_channel_id, message_id, image_key)\nnp_feishu_media_binding_pkey|CREATE UNIQUE INDEX np_feishu_media_binding_pkey ON m_e53c8728da4d.np_feishu_media_binding USING btree (id)\n"
+--- FAIL: TestFeishuPost0127OldSchemaUnchanged (24.24s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store/migrate	24.248s
+FAIL

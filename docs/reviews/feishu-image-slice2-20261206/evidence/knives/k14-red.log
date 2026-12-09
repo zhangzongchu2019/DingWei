@@ -1,0 +1,9 @@
+=== RUN   TestManifestV2CanonicalBytesPinned
+    manifest_v2_test.go:28: canonical bytes mismatch
+         got={"v":2,"bot_channel_id":"bc1","app_id":"app1","tenant":"t1","sender_open_id":"ou_1","message_id":"om_1","event_id":"","content_sha":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","text_sha":"154d6dde9d722dad1cd166714bbbfd1c753a89c65e8e564e6b061b87dba79a39","source":"content_v2","locale":"zh_cn","parts":[{"position":1,"image_key":"img_k1","status":"stored","reason":"","asset_sha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","file_id":"f1","media_type":"image/png","width":16,"height":16,"size":100},{"position":2,"image_key":"img_k2","status":"failed","reason":"forbidden","asset_sha":"","file_id":"","media_type":"","width":0,"height":0,"size":0}]}
+        
+        want={"v":2,"bot_channel_id":"bc1","app_id":"app1","tenant":"t1","sender_open_id":"ou_1","message_id":"om_1","event_id":"","content_sha":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","text_sha":"154d6dde9d722dad1cd166714bbbfd1c753a89c65e8e564e6b061b87dba79a39","source":"content_v2","locale":"zh_cn","parts":[{"position":1,"image_key":"img_k1","status":"stored","reason":"","asset_sha":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","file_id":"f1","media_type":"image/png","width":16,"height":16,"size":100},{"position":2,"image_key":"img_k2","status":"failed","reason":"forbidden","asset_sha":"","file_id":"","media_type":"","width":0,"height":0,"size":0}]}
+--- FAIL: TestManifestV2CanonicalBytesPinned (0.00s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/inboundimage	0.007s
+FAIL

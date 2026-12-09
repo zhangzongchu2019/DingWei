@@ -1,0 +1,5 @@
+--- FAIL: TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit (15.46s)
+    admin_agents_tx_test.go:84: context deadline exceeded
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/identity	1019.056s
+FAIL

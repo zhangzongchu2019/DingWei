@@ -1,0 +1,8 @@
+PASS HCG classification
+PASS HCG dedup
+PASS HCG kind-barrier
+PASS HCG nonadjacent
+PASS HCG grow
+PASS HCG bounded
+page.waitForFunction: Timeout 30000ms exceeded.
+    at /home/is3/dw-feishu-s2impl/view-service/history-capacity-gap-regression.js:104:18

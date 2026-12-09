@@ -1,0 +1,13 @@
+--- FAIL: TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit (18.30s)
+    admin_agents_tx_test.go:84: context deadline exceeded
+--- FAIL: TestR31AdminAgentPGConcurrentRevokeListFirst (17.57s)
+    admin_agents_tx_test.go:95: context deadline exceeded
+--- FAIL: TestR31AdminAgentPGConcurrentRevokeFirst (19.94s)
+    admin_agents_tx_test.go:157: context deadline exceeded
+--- FAIL: TestR31AdminAgentPGConcurrentRevokeListFirst (15.37s)
+    admin_agents_tx_test.go:95: timeout: context deadline exceeded
+--- FAIL: TestR31AdminAgentPGConcurrentRevokeFirst (16.74s)
+    admin_agents_tx_test.go:157: context deadline exceeded
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/identity	144.083s
+FAIL

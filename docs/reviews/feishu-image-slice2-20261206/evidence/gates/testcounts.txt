@@ -1,0 +1,5 @@
+./internal/inboundpost test_count=10
+./internal/inboundimage test_count=15
+./internal/fileservice test_count=61
+./internal/feishu test_count=38
+./internal/worker test_count=19

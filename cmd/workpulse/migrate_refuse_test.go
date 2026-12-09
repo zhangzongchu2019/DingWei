@@ -80,6 +80,7 @@ func TestEmptyDBHubEntryMigratesAndCreatesNoAccount(t *testing.T) {
 		"0105_extseat.sql", "0106_tempgroup.sql", "0107_mcpgw_oauth.sql", "0108_extseat_short_name.sql",
 		"0110_extseat_expect_reply.sql", "0111_extseat_feishu_copy.sql", "0112_np_agent_display_name.sql",
 		"0113_extseat_groups.sql", "0114_agent_feishu_summary_copy.sql", "0115_mcpgw_dcr.sql", "0116_extseat_dedup.sql", "0117_live_consent_targets.sql", "0118_feishu_reply_route_phase1.sql", "0119_feishu_account_observation.sql", "0120_default_rules_distribution.sql", "0122_feishu_contacts.sql", "0123_repo_grants.sql", "0125_feishu_inbound_media.sql", "0126_extconsole_session.sql",
+		"0127_feishu_inbound_post.sql",
 		"0200_hosted_r30_baseline.sql", "0201_hosted_node_access_r31.sql", "0300_console_transport_slot.sql",
 	}
 	if n := ledgerProbeCount(t, dsn, `SELECT count(*) FROM schema_migrations`); n != len(wantMigrations) {

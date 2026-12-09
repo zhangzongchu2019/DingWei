@@ -86,6 +86,7 @@ type imgRig struct {
 	tokens    *imgTokenSource
 	serveBody []byte
 	serveCode int
+	keyCodes  map[string]int
 }
 
 func imgPNG(t *testing.T, w, h int) []byte {
@@ -159,6 +160,12 @@ func imgFixture(t *testing.T) *imgRig {
 		r.mu.Lock()
 		r.paths = append(r.paths, req.URL.Path)
 		body, code := r.serveBody, r.serveCode
+		for key, keyCode := range r.keyCodes {
+			if strings.Contains(req.URL.Path, key) {
+				code = keyCode
+				break
+			}
+		}
 		r.mu.Unlock()
 		if code != http.StatusOK {
 			http.Error(w, "synthetic refusal", code)
@@ -259,6 +266,12 @@ func (r *imgRig) noticeTexts() []string {
 
 func (r *imgRig) deliveriesFor(sourceID string) []model.SessionDelivery {
 	return r.repo.forSource(sourceID)
+}
+
+func (r *imgRig) deliveryCount() int {
+	r.repo.mu.Lock()
+	defer r.repo.mu.Unlock()
+	return len(r.repo.sent)
 }
 
 func TestFeishuImageSlice1HappyPathOnceAndReplaySilent(t *testing.T) {

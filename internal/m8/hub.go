@@ -223,6 +223,12 @@ type Hub struct {
 	FeishuImageTokens         FeishuResourceTokenSource
 	FeishuImageDownloader     *feishu.ResourceDownloader
 	FeishuImageOnDeny         func(at time.Time, domain, reason string)
+	// FeishuInboundPostEnabled gates the second-slice post path; it requires
+	// FeishuInboundImageEnabled too (S-FEISHU-IMAGE-SLICE2 D-7, default off).
+	FeishuInboundPostEnabled bool
+	// FeishuPostPreferredLocale selects a locale in the wrapped post shape when
+	// zh_cn is absent ("" falls back to sorted-first).
+	FeishuPostPreferredLocale string
 	feishuImageMu             sync.Mutex
 	feishuImageInflight       map[string]bool
 	feishuImageSenderLocks    map[string]*sync.Mutex
@@ -379,6 +385,7 @@ type sessionClient struct {
 	deliveryACKV1          bool
 	deliveryACKV2          bool
 	feishuImageInputV1     bool
+	feishuImageInputV2     bool
 	deliveryACKQueueFullV1 bool
 	deliveryWithdrawV1     bool
 	taskFlowV1             bool
@@ -1823,6 +1830,9 @@ func sessionNameRequestWarning(requested, keyID, ownerKey string) string {
 }
 
 func (h *Hub) Dispatch(ctx context.Context, msg model.Message, text string) (model.PrefixDispatchResult, error) {
+	if msg.FeishuReply != nil {
+		ctx = withFeishuJournalMessageType(ctx, msg.FeishuReply.MessageType)
+	}
 	if result, handled, err := h.dispatchFeishuContact(ctx, msg, text); handled {
 		return result, err
 	}
@@ -4786,8 +4796,8 @@ func (h *Hub) routeToSession(ctx context.Context, keyID, sessionName string, env
 		if capabilityPending {
 			decision = "capability_pending_queued"
 		}
-		log.Printf("session route decision=%s key_id=%s session=%s client_present=%t conn_seq=%d delivery_id=%s source_message_id=%s",
-			decision, keyID, sessionName, c != nil, connSeq, deliveryID, env.ID)
+		log.Printf("session route decision=%s key_id=%s session=%s client_present=%t conn_seq=%d delivery_id=%s source_message_id=%s message_type=%s",
+			decision, keyID, sessionName, c != nil, connSeq, deliveryID, env.ID, feishuJournalMessageType(ctx))
 		if c != nil {
 			// Locked business authorization callbacks already carry the exact
 			// immutable target. Wake the durable drain after that callback,
@@ -4954,6 +4964,7 @@ func (h *Hub) handleSessionCapability(c *sessionClient, env model.Envelope) bool
 	c.deliveryWithdrawV1 = c.deliveryACKV2 && metaBool(env.Meta, "delivery_withdraw_v1")
 	c.deliveryACKV1 = c.deliveryACKV1 || c.deliveryACKV2
 	c.feishuImageInputV1 = metaBool(env.Meta, "feishu_image_input_v1")
+	c.feishuImageInputV2 = metaBool(env.Meta, "feishu_image_input_v2")
 	c.stateMu.Unlock()
 	h.writeSubAgentCapability(c, env)
 	h.writeOutboundCapabilities(c, env)
@@ -7150,6 +7161,7 @@ func feishuAddress(openID, keyID, botName string) string {
 
 func parseSelector(text string) (sessionName, body string, ok bool) {
 	text = stripLeadingMentions(text)
+	text = normalizeLeadingFullWidthHash(text)
 	if !strings.HasPrefix(text, "#") || len(text) == 1 {
 		return "", "", false
 	}
@@ -7162,11 +7174,22 @@ func parseSelector(text string) (sessionName, body string, ok bool) {
 		return "", "", false
 	}
 	sessionName = strings.TrimSpace(fields[0])
-	if sessionName == "" || strings.Contains(sessionName, "#") {
+	if sessionName == "" || strings.Contains(sessionName, "#") || strings.Contains(sessionName, "＃") {
 		return "", "", false
 	}
 	body = strings.TrimSpace(strings.TrimPrefix(rest, sessionName))
 	return sessionName, body, true
+}
+
+// normalizeLeadingFullWidthHash maps a leading full-width number sign (U+FF03)
+// to ASCII '#' so the Agent selector works with both widths (S-FEISHU-IMAGE-SLICE2
+// D-1, single site: pure-text and post share this rule). Only the leading
+// character is normalized; a full-width sign inside a session name is refused.
+func normalizeLeadingFullWidthHash(text string) string {
+	if strings.HasPrefix(text, "＃") {
+		return "#" + strings.TrimPrefix(text, "＃")
+	}
+	return text
 }
 
 func (h *Hub) parseSelector(botChannelID, text string) (sessionName, body string, ok bool) {

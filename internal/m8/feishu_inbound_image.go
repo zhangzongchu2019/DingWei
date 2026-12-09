@@ -16,6 +16,7 @@ import (
 	"github.com/zhangzongchu2019/dingwei/internal/fileservice"
 	"github.com/zhangzongchu2019/dingwei/internal/identity"
 	"github.com/zhangzongchu2019/dingwei/internal/inboundimage"
+	"github.com/zhangzongchu2019/dingwei/internal/inboundpost"
 	"github.com/zhangzongchu2019/dingwei/internal/model"
 )
 
@@ -59,6 +60,7 @@ type feishuMediaBindingStore interface {
 	MarkMediaDispatched(context.Context, string, string, time.Time) error
 	MarkMediaTerminal(context.Context, string, string, time.Time) error
 	MediaBindingByMessage(context.Context, string, string, string) (*identity.MediaBinding, error)
+	MediaBindingByMessageID(context.Context, string, string) (*identity.MediaBinding, error)
 	MediaBindingByDelivery(context.Context, string) (*identity.MediaBinding, error)
 	RecoverableMediaBindings(context.Context, time.Time, int) ([]identity.MediaBinding, error)
 }
@@ -161,6 +163,11 @@ func (h *Hub) dispatchFeishuInboundImage(ctx context.Context, msg model.Message,
 	}
 	imageKey, err := inboundimage.ParseImageContent(msg.Content)
 	if err != nil || msg.ChatType != model.ChatPersonal || msg.FeishuMsgID == "" {
+		// Not a native single image: try the second-slice post path before the
+		// rich refusal. The post flag requires the image flag (guarded above).
+		if h.FeishuInboundPostEnabled && inboundpost.LooksLikePost(msg.Content) {
+			return h.dispatchFeishuInboundPost(ctx, msg)
+		}
 		return reply(feishuImageRefuseRich)
 	}
 	proof, ok := feishuImageProof(msg)
@@ -195,6 +202,14 @@ func (h *Hub) dispatchFeishuInboundImage(ctx context.Context, msg model.Message,
 		existing, e := bs.MediaBindingByMessage(ctx, b.BotChannelID, b.MessageID, b.ImageKey)
 		if e != nil {
 			return model.PrefixDispatchResult{}, true, e
+		}
+		if existing == nil {
+			// R2 cross-shape replay: the message may already hold a post row
+			// (image_key ''); the unified lookup hits it and the matrix applies.
+			existing, e = bs.MediaBindingByMessageID(ctx, b.BotChannelID, b.MessageID)
+			if e != nil {
+				return model.PrefixDispatchResult{}, true, e
+			}
 		}
 		if existing == nil {
 			return model.PrefixDispatchResult{}, true, identity.ErrMediaState
@@ -277,9 +292,17 @@ func (h *Hub) processFeishuImageBinding(ctx context.Context, b identity.MediaBin
 	}
 	switch cur.State {
 	case "pending":
-		h.feishuImageDownloadAndStore(ctx, bs, *cur)
+		if cur.Kind == "post" {
+			h.feishuPostDownloadAndStore(ctx, bs, *cur)
+		} else {
+			h.feishuImageDownloadAndStore(ctx, bs, *cur)
+		}
 	case "stored":
-		h.feishuImageDispatch(ctx, bs, *cur)
+		if cur.Kind == "post" {
+			h.feishuPostDispatch(ctx, bs, *cur)
+		} else {
+			h.feishuImageDispatch(ctx, bs, *cur)
+		}
 	}
 }
 
@@ -431,6 +454,7 @@ func (h *Hub) feishuImageDispatch(ctx context.Context, bs feishuMediaBindingStor
 	}
 	placeholder := feishuImagePlaceholder(cur)
 	msg := feishuImageDispatchMessage(cur, placeholder)
+	ctx = withFeishuJournalMessageType(ctx, firstNonEmpty(cur.Kind, "image"))
 	desc := &feishuMediaDescriptor{
 		ManifestSHA: cur.ManifestSHA, AssetID: cur.AssetSHA,
 		AssetSHA: cur.AssetSHA, Media: cur.Media, Width: cur.Width, Height: cur.Height,

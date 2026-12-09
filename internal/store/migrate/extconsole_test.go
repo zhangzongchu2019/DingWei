@@ -25,7 +25,7 @@ func TestL03Migration0126IsAdditiveAndOldLedgerReadable(t *testing.T) {
 			previous = append(previous, entry)
 		}
 	}
-	if ddl == "" || len(previous) != 27 {
+	if ddl == "" || len(previous) != 28 {
 		t.Fatal("L03_MIGRATION_LEDGER_EXPLICIT_ENTRY")
 	}
 	if _, err = MigrateEntries(ctx, pool, previous, nil); err != nil {
@@ -68,7 +68,7 @@ func TestL03Migration0126IsAdditiveAndOldLedgerReadable(t *testing.T) {
 	// The ledger implementation itself is unchanged from the parent binary. Feed
 	// exactly the prior binary's embedded set: it must not drop/rewrite the new row.
 	oldReport, err := MigrateEntries(ctx, pool, previous, nil)
-	if err != nil || len(oldReport.Applied) != 0 || len(oldReport.Skipped) != 27 {
+	if err != nil || len(oldReport.Applied) != 0 || len(oldReport.Skipped) != 28 {
 		t.Fatal("L03_OLD_LEDGER_READABLE_AFTER_ADDITIVE_MIGRATION", oldReport, err)
 	}
 	if ledgerRows(t, pool)["0126_extconsole_session.sql"].digest != after["0126_extconsole_session.sql"].digest {

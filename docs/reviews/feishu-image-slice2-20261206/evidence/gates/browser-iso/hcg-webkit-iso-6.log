@@ -1,0 +1,10 @@
+PASS HCG classification
+PASS HCG dedup
+PASS HCG kind-barrier
+PASS HCG nonadjacent
+PASS HCG grow
+PASS HCG bounded
+PASS HCG paging-failures
+PASS HCG known-boundary
+PASS HCG neighbors
+TOTAL 9 webkit history capacity checks

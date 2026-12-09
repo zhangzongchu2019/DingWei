@@ -1,0 +1,35 @@
+=== RUN   TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit
+--- PASS: TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit (15.50s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeListFirst
+    admin_agents_tx_test.go:95: context deadline exceeded
+--- FAIL: TestR31AdminAgentPGConcurrentRevokeListFirst (17.13s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeFirst
+--- PASS: TestR31AdminAgentPGConcurrentRevokeFirst (15.37s)
+=== RUN   TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit
+--- PASS: TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit (14.51s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeListFirst
+--- PASS: TestR31AdminAgentPGConcurrentRevokeListFirst (13.78s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeFirst
+--- PASS: TestR31AdminAgentPGConcurrentRevokeFirst (14.07s)
+=== RUN   TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit
+--- PASS: TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit (15.19s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeListFirst
+--- PASS: TestR31AdminAgentPGConcurrentRevokeListFirst (15.65s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeFirst
+    admin_agents_tx_test.go:157: context deadline exceeded
+--- FAIL: TestR31AdminAgentPGConcurrentRevokeFirst (17.29s)
+=== RUN   TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit
+--- PASS: TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit (14.42s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeListFirst
+--- PASS: TestR31AdminAgentPGConcurrentRevokeListFirst (14.84s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeFirst
+--- PASS: TestR31AdminAgentPGConcurrentRevokeFirst (13.93s)
+=== RUN   TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit
+--- PASS: TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit (12.54s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeListFirst
+--- PASS: TestR31AdminAgentPGConcurrentRevokeListFirst (16.45s)
+=== RUN   TestR31AdminAgentPGConcurrentRevokeFirst
+--- PASS: TestR31AdminAgentPGConcurrentRevokeFirst (14.13s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/identity	224.817s
+FAIL

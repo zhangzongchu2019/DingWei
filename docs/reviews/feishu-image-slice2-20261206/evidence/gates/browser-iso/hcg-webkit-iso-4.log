@@ -1,0 +1,8 @@
+PASS HCG classification
+PASS HCG dedup
+PASS HCG kind-barrier
+PASS HCG nonadjacent
+PASS HCG grow
+PASS HCG bounded
+AssertionError [ERR_ASSERTION]: HCG_REAL_FAILURE_CARDS_DO_NOT_BLOCK_MANUAL_PAGING
+    at /home/is3/dw-feishu-s2impl/view-service/history-capacity-gap-regression.js:107:6

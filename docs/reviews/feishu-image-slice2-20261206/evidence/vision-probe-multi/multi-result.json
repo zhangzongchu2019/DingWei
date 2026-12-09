@@ -1,0 +1,174 @@
+{
+  "probe": "s2-multi-image",
+  "versions": {
+    "claude": "2.1.215 (Claude Code)",
+    "codex": "codex-cli 0.174.0"
+  },
+  "codex_bin": "/home/is3/.codex-qwen38maxkhovvob4/packages/app-server-daemon/releases/0.174.0-x86_64-unknown-linux-musl/bin/codex",
+  "claude_live": "NOT_RUN own login state unavailable (no credentials in own HOME; slice1 lead ruling: Codex first, Claude seat arranged by lead)",
+  "claude_helper_path_offline": {
+    "markers": [
+      "C204E767",
+      "FD1F741C"
+    ],
+    "helper_fit": {
+      "budget": 8388608,
+      "text_used": 1330,
+      "per_part_need": [
+        8968,
+        6204
+      ],
+      "total_need": 16502,
+      "fitted_positions": [
+        1,
+        2
+      ],
+      "failures": []
+    },
+    "blocks_err": "",
+    "block_count": 2,
+    "block_media_types": [
+      "image/png",
+      "image/png"
+    ],
+    "block_data_sha256": [
+      "3fd95c7fd60d3057b4692d48e87bd778b15ae37df953dbe57a460d913896a824",
+      "5d0c48d8ca6f575fa360d7fa6314e3b07b969d27567caf5a7c4e96241169cf5b"
+    ],
+    "expected_sha256": [
+      "3fd95c7fd60d3057b4692d48e87bd778b15ae37df953dbe57a460d913896a824",
+      "5d0c48d8ca6f575fa360d7fa6314e3b07b969d27567caf5a7c4e96241169cf5b"
+    ],
+    "bytes_match": true,
+    "tamper_refused": true,
+    "overflow_fitted": [],
+    "overflow_failures": [
+      [
+        1,
+        "frame_budget"
+      ],
+      [
+        2,
+        "frame_budget"
+      ]
+    ]
+  },
+  "codex_runs": [
+    {
+      "idx": 0,
+      "markers": [
+        "DA644715",
+        "6A467DDE"
+      ],
+      "with_images": true,
+      "records_sha256": [
+        "80cb58b159f0a03481a9be804cd15aeb1f16baebc331326c994c8e461e856af7",
+        "86856974abae00d7b5c6da5728342f9e392c98c279963346b31e5e0f01740a76"
+      ],
+      "helper_fit": {
+        "budget": 8388608,
+        "text_used": 1330,
+        "per_part_need": [
+          8620,
+          7792
+        ],
+        "total_need": 17742,
+        "fitted_positions": [
+          1,
+          2
+        ],
+        "failures": []
+      },
+      "claude_blocks_err": "",
+      "codex_inputs_err": "",
+      "claude_block_count": 2,
+      "codex_input_count": 2,
+      "turn_status": "completed",
+      "turn_completed": true,
+      "agent_texts": [
+        "DA644715,6A467DDE"
+      ],
+      "model": "qwen4-max",
+      "hit": true,
+      "order_correct": true
+    },
+    {
+      "idx": 1,
+      "markers": [
+        "C24BA1E4",
+        "CDD2697B"
+      ],
+      "with_images": true,
+      "records_sha256": [
+        "6ac9af95f7e7f1f9d7d8b435a521c9d581ee972369f81029d46c53ff46dd39d1",
+        "5987c8044853ae57b67beeef19beebed8e9270017b79ba7c0a51c985a7a6c3ea"
+      ],
+      "helper_fit": {
+        "budget": 8388608,
+        "text_used": 1330,
+        "per_part_need": [
+          7608,
+          10256
+        ],
+        "total_need": 19194,
+        "fitted_positions": [
+          1,
+          2
+        ],
+        "failures": []
+      },
+      "claude_blocks_err": "",
+      "codex_inputs_err": "",
+      "claude_block_count": 2,
+      "codex_input_count": 2,
+      "turn_status": "completed",
+      "turn_completed": true,
+      "agent_texts": [
+        "C24BA1E4,CDD2697B"
+      ],
+      "model": "qwen4-max",
+      "hit": true,
+      "order_correct": true
+    }
+  ],
+  "codex_negative_control": {
+    "idx": 99,
+    "markers": [
+      "9A60C442",
+      "6CEA82A5"
+    ],
+    "with_images": false,
+    "records_sha256": [
+      "e0477759283563710b754b6c4f39549202653846af71e18b2662a9e34fc04fea",
+      "edf58e2f438625afa9fee844bdaaa43f4be450538f555405dfada3d8ceca5cf4"
+    ],
+    "helper_fit": {
+      "budget": 8388608,
+      "text_used": 1330,
+      "per_part_need": [
+        10556,
+        9652
+      ],
+      "total_need": 21538,
+      "fitted_positions": [
+        1,
+        2
+      ],
+      "failures": []
+    },
+    "claude_blocks_err": "",
+    "codex_inputs_err": "",
+    "claude_block_count": 2,
+    "codex_input_count": 2,
+    "turn_status": "completed",
+    "turn_completed": true,
+    "agent_texts": [
+      "NOIMAGE"
+    ],
+    "model": "qwen4-max",
+    "noimage_answer": true,
+    "leak": false
+  },
+  "codex_hits": 2,
+  "n": 2
+}

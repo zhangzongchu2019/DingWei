@@ -1,0 +1,32 @@
+2026-12-07T05:34:12Z
+18.51 19.69 18.80 8/35871 2975206
+k01 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostHappyPathOnceAndReplaySilent
+k02 RED_OK rc=1 assertion_hit=True restored=True target=TestParseSelectorFullWidth
+k02 GREEN_RESTORED rc=0
+k03 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostFullWidthSelectorRoutes
+k04 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostOverCapPartial
+k05 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostPartialDownloadFailureKeepsText
+k06 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostHappyPathOnceAndReplaySilent
+k07 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostChunkCrossBindingAssetRefused
+k08 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostProofGateRefused
+k09 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostV1SeatTextPreserved
+k10 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostV1SeatTextPreserved
+k11 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostReplyChannelPassthrough
+k12 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostFlagOffZeroChange
+k13 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostSharedKeySingleDownload
+k14 RED_OK rc=1 assertion_hit=True restored=True target=TestManifestV2CanonicalBytesPinned
+k14 GREEN_RESTORED rc=0
+k15 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostReplaySwappedContentFirstWins
+k16 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostTextOnlyReplayFirstWins
+k17 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostCrossShapeFirstWins
+k18 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostStoredRecoveryCW1
+k19 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostParserLimitsRefuseNoTruncation
+k20 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostContentV2Preferred
+k21 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostMdNoDerivedDownload
+k22 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostUnknownTagClosedSet
+k23 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostGroupZeroDownloadZeroDispatch
+k24 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostControlZeroDownloadZeroExec
+k25 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPost0127OldRowDefaults
+k26 RED_OK rc=1 assertion_hit=True restored=True target=TestSlice1SingleImageBytesUnchanged
+2026-12-07T05:56:10Z
+16.41 17.40 18.47 14/35699 2978343

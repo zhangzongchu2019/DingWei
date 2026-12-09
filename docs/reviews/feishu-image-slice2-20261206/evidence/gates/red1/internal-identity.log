@@ -1,0 +1,237 @@
+--- FAIL: TestR31AdminAgentPGAuditAtomicAndFailClosed (16.68s)
+    admin_agents_pg_test.go:17: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+--- FAIL: TestR31AdminAgentPGContract (20.00s)
+    --- FAIL: TestR31AdminAgentPGContract/all_owners_private_source_and_stable_pages (0.33s)
+        admin_agents.go:15: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestR31AdminAgentPGContract/nonadmin_and_inactive_rejected_on_every_read (0.50s)
+        admin_agents.go:15: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestR31AdminAgentPGContract/revoked_records_visible_for_readonly_inventory (0.34s)
+        admin_agents.go:15: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+--- FAIL: TestR31AdminAgentPGNodeProjectionFailureRollsBackAudit (11.36s)
+    admin_agents_tx_test.go:84: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+--- FAIL: TestR31AdminAgentPGConcurrentRevokeListFirst (15.84s)
+    admin_agents_tx_test.go:95: timeout: context deadline exceeded
+--- FAIL: TestR31AdminAgentPGConcurrentRevokeFirst (15.19s)
+    admin_agents_tx_test.go:157: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+--- FAIL: TestDeviceClaimCancellation (87.07s)
+    --- FAIL: TestDeviceClaimCancellation/postgres (87.07s)
+        --- FAIL: TestDeviceClaimCancellation/postgres/pending (15.97s)
+            claims_cancel_test.go:21: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+                image_key is ''
+        --- FAIL: TestDeviceClaimCancellation/postgres/expired (20.24s)
+            claims_cancel_test.go:21: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+                image_key is ''
+        --- FAIL: TestDeviceClaimCancellation/postgres/issued (19.45s)
+            claims_cancel_test.go:21: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+                image_key is ''
+        --- FAIL: TestDeviceClaimCancellation/postgres/completed (16.02s)
+            claims_cancel_test.go:21: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+                image_key is ''
+        --- FAIL: TestDeviceClaimCancellation/postgres/race (15.39s)
+            claims_cancel_test.go:21: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+                image_key is ''
+--- FAIL: TestDeviceClaimContracts (25.29s)
+    --- FAIL: TestDeviceClaimContracts/postgres (25.29s)
+        --- FAIL: TestDeviceClaimContracts/postgres/new (0.25s)
+            claims_test.go:26: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+                image_key is ''
+        --- FAIL: TestDeviceClaimContracts/postgres/existing (0.27s)
+            claims_test.go:26: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+                image_key is ''
+        --- FAIL: TestDeviceClaimContracts/postgres/takeover (0.24s)
+            claims_test.go:26: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+                image_key is ''
+        --- FAIL: TestDeviceClaimContracts/postgres/short-conflict (0.26s)
+            claims_test.go:26: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+                image_key is ''
+        --- FAIL: TestDeviceClaimContracts/postgres/disabled (0.26s)
+            claims_test.go:26: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+                image_key is ''
+        --- FAIL: TestDeviceClaimContracts/postgres/replay (0.28s)
+            claims_test.go:26: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+                image_key is ''
+        --- FAIL: TestDeviceClaimContracts/postgres/expired (0.26s)
+            claims_test.go:26: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+                image_key is ''
+        --- FAIL: TestDeviceClaimContracts/postgres/wrong-token (0.28s)
+            claims_test.go:26: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+                image_key is ''
+        --- FAIL: TestDeviceClaimContracts/postgres/concurrent (0.26s)
+            claims_test.go:26: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+                image_key is ''
+        --- FAIL: TestDeviceClaimContracts/postgres/different-claims-same-identity (0.34s)
+            claims_test.go:26: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+                image_key is ''
+        --- FAIL: TestDeviceClaimContracts/postgres/preferred-name-reuses-own-account (0.25s)
+            claims_test.go:26: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+                image_key is ''
+--- FAIL: TestDeviceClaimPGFailureRollsBack (17.91s)
+    claims_test.go:175: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+--- FAIL: TestPGMuxFreshAuthorityAndOwnedBatch (19.46s)
+    mux_authority_test.go:18: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+--- FAIL: TestPGStoreCheckSchema (13.05s)
+    pgstore_test.go:97: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+--- FAIL: TestPGStoreTouchSessionGuardsAndAbsoluteCap (14.50s)
+    pgstore_test.go:116: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+--- FAIL: TestPGStoreContract (54.99s)
+    --- FAIL: TestPGStoreContract/N3_user_id_and_short_name_conflict_by_lowercase (0.29s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/N3_first_admin_only_when_no_management_user (0.28s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/N3_first_admin_refused_when_only_manager (0.36s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/G_group_create_leader_name_code (0.33s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/G_group_join_leave_close (0.35s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/G_group_communication_creator_only_persisted (0.32s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/G_group_communication_any_allow_per_group (0.32s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/G_group_delete_creator_only_cascades (0.31s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/G_group_member_rows_survive_revoke (0.33s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/G_approve_group_choice_atomic (0.40s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/G_hosted_group_choice_atomic (0.36s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/N3_disable_revokes_sessions (0.35s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/A11_set_user_type (0.31s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/N3_get_user_by_short_name_case_insensitive (0.32s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/N3_list_users_sorted_by_lowercase_id (0.34s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/N3_session_expiry_and_inactive_user (0.26s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/N3_logout_revokes_only_current_session (0.28s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/N3_registration_code_one_shot_binds_identity (0.29s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/N3_registration_code_expired_or_unknown_changes_nothing (0.30s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/N3_identity_already_bound_rejected (0.31s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/N3_new_registration_code_voids_old (0.32s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/N3_list_active_registration_codes (0.27s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/N3_bind_code_binds_active_user_without_changing_state (0.29s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/V1_A6_pending_list_scoped_to_owner (0.27s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/V1_A7_application_expires_by_clock (0.27s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/V1_pending_order_is_deterministic (0.25s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/V1_A3_A11_name_taken_case_insensitive (0.25s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/V1_A10_same_device_superseded_on_approve (0.26s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/V1_A2_pairing_failures_reject_at_max (0.25s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/V1_A4_A8_credential_taken_once (0.22s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/V2_A4_A12_revoke_frees_name_old_credential_stays_revoked (0.26s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/V2_A6_revoke_other_owner_forbidden (0.25s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/V2_A10_revoke_idempotent (0.24s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/V2_V8_hosted_not_revocable_in_console_but_retirable (0.26s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/V6_hosted_create_and_take (0.25s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/V8_hosted_reissue_rotates_credential (0.28s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/V6_hosted_token_expires (0.28s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/V2_A5_find_agent_by_name_prefers_active_then_latest_revoked (0.32s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/V8_hosted_suspend_resume_keeps_credential_and_name (0.29s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/V8_suspend_records_who_and_when_resume_clears (0.29s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/V2_A5_find_agent_by_name_tie_breaks_by_id (0.29s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/G_no_group_choice_joins_nothing (0.28s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/G_approve_only_into_own_or_member_group (0.36s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/N3_reset_password_revokes_only_that_users_sessions (0.35s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/R6_promote_to_platform_admin_atomic_with_audit (0.32s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/V2_revoked_before_pickup_no_credential (0.35s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+    --- FAIL: TestPGStoreContract/V2_list_agents_scoped_to_owner_case_insensitive (0.34s)
+        contract.go:82: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+            image_key is ''
+--- FAIL: TestPGStoreConcurrentTakeCredentialOnce (15.29s)
+    pgstore_test.go:237: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+        image_key is ''
+--- FAIL: TestPGStoreConcurrentApproveSameName (11.78s)
+    pgstore_test.go:278: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+        image_key is ''
+--- FAIL: TestPGStoreConcurrentCreateFirstAdminOnce (15.62s)
+    pgstore_test.go:323: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+        image_key is ''
+--- FAIL: TestPGStoreFirstAdminWaitsForUncommittedInsert (15.13s)
+    pgstore_test.go:364: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+--- FAIL: TestRegistrationCodeRecoverableOnPG (15.39s)
+    regcode_visible_test.go:122: apply schema: ERROR: syntax error at or near "image_key" (SQLSTATE 42601)
+        image_key is ''
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/identity	1064.767s
+FAIL

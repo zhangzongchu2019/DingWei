@@ -1,0 +1,6 @@
+2026-12-06T20:33:29Z
+12.38 13.15 13.59 9/33976 2769456
+k10 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPostV1SeatTextPreserved
+k16 PROBLEM rc=0 assertion_hit=False restored=True target=TestFeishuPostTextOnlyNoBinding
+2026-12-06T20:35:09Z
+13.45 13.34 13.62 6/33970 2769719

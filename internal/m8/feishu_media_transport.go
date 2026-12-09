@@ -3,6 +3,7 @@ package m8
 import (
 	"context"
 	"encoding/base64"
+	"strings"
 	"time"
 
 	"github.com/zhangzongchu2019/dingwei/internal/identity"
@@ -42,7 +43,23 @@ type feishuMediaDescriptor struct {
 	Height       int
 	Size         int64
 	ExpiresAt    time.Time
+	// IsPost marks a second-slice post descriptor; Parts carries the stored
+	// positions and Template the persisted body template (v1 seat fallback).
+	IsPost   bool
+	Parts    []feishuMediaDescriptorPart
+	Template string
 	outcome      feishuMediaRouteOutcome
+}
+
+// feishuMediaDescriptorPart is one stored post position's asset metadata.
+type feishuMediaDescriptorPart struct {
+	Position int
+	AssetID  string
+	AssetSHA string
+	Media    string
+	Width    int
+	Height   int
+	Size     int64
 }
 
 type feishuMediaRouteOutcome struct {
@@ -105,7 +122,46 @@ func (h *Hub) attachFeishuMediaDescriptor(ctx context.Context, c *sessionClient,
 	desc.outcome.sessionName = c.sessionName
 	c.stateMu.Lock()
 	negotiated := c.feishuImageInputV1
+	negotiatedV2 := c.feishuImageInputV2
 	c.stateMu.Unlock()
+	if desc.IsPost {
+		if !negotiatedV2 {
+			// v1/no-capability seat: keep the text and failed placeholders,
+			// replace each success placeholder with an unsupported one.
+			desc.outcome.unsupported = true
+			body := env.Body
+			for _, p := range desc.Parts {
+				body = strings.ReplaceAll(body,
+					feishuPostSuccessPlaceholder(p.Position, p.Media, p.Width, p.Height),
+					feishuPostUnsupportedPlaceholder(p.Position))
+			}
+			env.Body = body
+			return
+		}
+		if env.Meta == nil {
+			env.Meta = map[string]any{}
+		}
+		parts := make([]map[string]any, 0, len(desc.Parts))
+		for _, p := range desc.Parts {
+			parts = append(parts, map[string]any{
+				"position":   p.Position,
+				"asset_id":   p.AssetID,
+				"asset_sha":  p.AssetSHA,
+				"media_type": p.Media,
+				"width":      p.Width,
+				"height":     p.Height,
+				"size":       p.Size,
+				"expires_at": desc.ExpiresAt.UTC().Format(time.RFC3339Nano),
+			})
+		}
+		env.Meta[feishuMediaDescriptorKey] = map[string]any{
+			"v":            inboundimage.ManifestVersionV2,
+			"manifest_sha": desc.ManifestSHA,
+			"parts":        parts,
+		}
+		desc.outcome.attached = true
+		return
+	}
 	if !negotiated {
 		desc.outcome.unsupported = true
 		env.Body = feishuImageUnsupportedPlaceholder
@@ -156,8 +212,9 @@ func (h *Hub) feishuMediaChunkResponse(ctx context.Context, c *sessionClient, en
 	}
 	c.stateMu.Lock()
 	negotiated := c.feishuImageInputV1
+	negotiatedV2 := c.feishuImageInputV2
 	c.stateMu.Unlock()
-	if !negotiated {
+	if !negotiated && !negotiatedV2 {
 		meta["error"] = "capability_required"
 		return response
 	}
@@ -184,9 +241,42 @@ func (h *Hub) feishuMediaChunkResponse(ctx context.Context, c *sessionClient, en
 	}
 	// Re-authorize every chunk against the durable binding and the live target.
 	if binding.State != "dispatched" || binding.DeliveryID != deliveryID ||
-		binding.ManifestSHA != manifestSHA || binding.AssetSHA != assetID || !binding.Expires.After(now) {
+		binding.ManifestSHA != manifestSHA || !binding.Expires.After(now) {
 		meta["error"] = "not_authorized"
 		return response
+	}
+	// Resolve the served asset: a post serves only a stored part matching the
+	// requested asset_id; a single image serves its one asset. Cross-part,
+	// cross-message and cross-tenant reads are refused here.
+	var fileID, wantSHA string
+	var wantSize int64
+	var wantWidth, wantHeight int
+	if binding.Kind == "post" {
+		payload, e := inboundimage.ParseParts(binding.PartsJSON)
+		if e != nil {
+			meta["error"] = "not_authorized"
+			return response
+		}
+		var part *inboundimage.ManifestPart
+		for i := range payload.Parts {
+			if payload.Parts[i].Status == inboundimage.PartStored && payload.Parts[i].AssetSHA == assetID {
+				part = &payload.Parts[i]
+				break
+			}
+		}
+		if part == nil {
+			meta["error"] = "not_authorized"
+			return response
+		}
+		fileID, wantSHA, wantSize = part.FileID, part.AssetSHA, part.Size
+		wantWidth, wantHeight = part.Width, part.Height
+	} else {
+		if binding.AssetSHA != assetID {
+			meta["error"] = "not_authorized"
+			return response
+		}
+		fileID, wantSHA, wantSize = binding.FileID, binding.AssetSHA, binding.Size
+		wantWidth, wantHeight = binding.Width, binding.Height
 	}
 	if h.Repo != nil {
 		d, e := h.Repo.GetSessionDelivery(ctx, deliveryID)
@@ -209,15 +299,15 @@ func (h *Hub) feishuMediaChunkResponse(ctx context.Context, c *sessionClient, en
 	}
 	h.feishuMediaMu.Unlock()
 	if transfer == nil {
-		b, media, e := fc.ReadFeishuMedia(ctx, binding.Tenant, binding.FileID)
-		if e != nil || int64(len(b)) != binding.Size || inboundimage.AssetSHA(b) != binding.AssetSHA {
+		b, media, e := fc.ReadFeishuMedia(ctx, binding.Tenant, fileID)
+		if e != nil || int64(len(b)) != wantSize || inboundimage.AssetSHA(b) != wantSHA {
 			meta["error"] = "media_integrity"
 			return response
 		}
 		transfer = &feishuMediaTransfer{
 			deliveryID: deliveryID, manifestSHA: manifestSHA, assetID: assetID,
-			bytes: b, assetSHA: binding.AssetSHA, media: media,
-			width: binding.Width, height: binding.Height, expires: binding.Expires,
+			bytes: b, assetSHA: wantSHA, media: media,
+			width: wantWidth, height: wantHeight, expires: binding.Expires,
 		}
 		h.feishuMediaMu.Lock()
 		h.feishuMediaTransfers[connKey] = transfer
@@ -272,7 +362,7 @@ func (h *Hub) handleFeishuMediaFailed(ctx context.Context, c *sessionClient, env
 		return true
 	}
 	switch metaString(env.Meta, "reason") {
-	case "fetch_failed", "expired", "unsupported", "integrity":
+	case "fetch_failed", "expired", "unsupported", "integrity", "frame_budget":
 	default:
 		return true
 	}
@@ -283,8 +373,9 @@ func (h *Hub) handleFeishuMediaFailed(ctx context.Context, c *sessionClient, env
 	}
 	c.stateMu.Lock()
 	negotiated := c.feishuImageInputV1
+	negotiatedV2 := c.feishuImageInputV2
 	c.stateMu.Unlock()
-	if !negotiated {
+	if !negotiated && !negotiatedV2 {
 		return true
 	}
 	bs := h.feishuMediaBindings()
@@ -307,6 +398,54 @@ func (h *Hub) handleFeishuMediaFailed(ctx context.Context, c *sessionClient, env
 			return true
 		}
 	}
+	if binding.Kind == "post" {
+		if parts := feishuMediaFailedParts(env.Meta, *binding); len(parts) > 0 {
+			h.feishuImageNotice(ctx, *binding, feishuPostConsolidatedNotice(parts))
+			return true
+		}
+	}
 	h.feishuImageNotice(ctx, *binding, feishuImageFailedNotice)
 	return true
+}
+
+// feishuMediaFailedParts validates the helper's consolidated per-position
+// report against the binding's stored parts. Only closed-set dispatch reasons
+// and positions that belong to this binding's stored parts are accepted; the
+// result never carries image_key, file_id or bytes.
+func feishuMediaFailedParts(meta map[string]any, binding identity.MediaBinding) []inboundimage.ManifestPart {
+	raw, ok := meta["parts"].([]any)
+	if !ok || len(raw) == 0 {
+		return nil
+	}
+	payload, err := inboundimage.ParseParts(binding.PartsJSON)
+	if err != nil {
+		return nil
+	}
+	stored := map[int]bool{}
+	for _, part := range payload.Parts {
+		if part.Status == inboundimage.PartStored {
+			stored[part.Position] = true
+		}
+	}
+	seen := map[int]bool{}
+	var parts []inboundimage.ManifestPart
+	for _, item := range raw {
+		entry, ok := item.(map[string]any)
+		if !ok {
+			return nil
+		}
+		position := metaInt(entry, "position")
+		if !stored[position] || seen[position] {
+			return nil
+		}
+		reason, _ := entry["reason"].(string)
+		switch reason {
+		case "fetch_failed", "expired", "unsupported", "integrity", "frame_budget":
+		default:
+			return nil
+		}
+		seen[position] = true
+		parts = append(parts, inboundimage.ManifestPart{Position: position, Status: inboundimage.PartFailed, Reason: reason})
+	}
+	return parts
 }

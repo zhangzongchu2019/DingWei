@@ -1,0 +1,20 @@
+2026/12/07 19:50:36 tenant_deny domain=fileservice reason=service_auth at=2026-12-07T19:50:36.731703162Z
+2026/12/07 19:50:37 tenant_deny domain=fileservice reason=tenant_or_missing at=2026-12-07T19:50:37.185058833Z
+2026/12/07 19:50:37 tenant_deny domain=fileservice reason=bad_request at=2026-12-07T19:50:37.589523584Z
+2026/12/07 19:50:37 tenant_deny domain=fileservice reason=bad_request at=2026-12-07T19:50:37.590249178Z
+2026/12/07 19:50:37 tenant_deny domain=fileservice reason=bad_request at=2026-12-07T19:50:37.591077328Z
+2026/12/07 19:50:37 tenant_deny domain=fileservice reason=expired at=2026-12-03T14:00:00Z
+2026/12/07 19:50:38 tenant_deny domain=fileservice reason=service_auth at=2026-12-07T19:50:38.110675737Z
+--- FAIL: TestFeishuMediaSweeperReclaimsExpired (0.37s)
+    feishu_media_test.go:195: sweeper: context deadline exceeded
+    feishu_media_test.go:195: sweeper: context deadline exceeded
+2026/12/07 19:50:38 tenant_deny domain=fileservice reason=service_auth at=2026-12-03T12:00:00Z
+2026/12/07 19:50:38 tenant_deny domain=fileservice reason=service_auth at=2026-12-03T12:00:00Z
+2026/12/07 19:50:38 tenant_deny domain=fileservice reason=tenant_or_missing at=2026-12-03T12:00:00Z
+2026/12/07 19:50:38 tenant_deny domain=fileservice reason=tenant_or_missing at=2026-12-03T12:00:00Z
+2026/12/07 19:50:38 tenant_deny domain=fileservice reason=expired at=2026-12-03T12:00:00Z
+2026/12/07 19:50:38 tenant_deny domain=fileservice reason=tenant_or_missing at=2026-12-03T12:00:00Z
+2026/12/07 19:50:38 tenant_deny domain=fileservice reason=tenant_or_missing at=2026-12-03T12:00:00Z
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/fileservice	13.505s
+FAIL

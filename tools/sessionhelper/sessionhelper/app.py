@@ -793,10 +793,19 @@ class SessionHelper(SubAgentConnection):
         # through the normal placeholder path; B3 binds the cached image to input.
         import time as _time
         try:
-            path = await self.feishu_media_client.fetch(ws, self.book, descriptor, delivery_id)
-            asset_id = str(descriptor.get("asset_id") or "")
-            self.feishu_media_cache.mark_terminal(asset_id, _time.time())
-            print(f"[feishu-media] cached delivery={delivery_id} bytes={path.stat().st_size}", flush=True)
+            if int(descriptor.get("v") or 0) == 2:
+                results = await self.feishu_media_client.fetch_parts(ws, self.book, descriptor, delivery_id)
+                stored = 0
+                for item in results:
+                    if item["ok"]:
+                        self.feishu_media_cache.mark_terminal(item["asset_id"], _time.time())
+                        stored += 1
+                print(f"[feishu-media] cached delivery={delivery_id} parts={len(results)} stored={stored}", flush=True)
+            else:
+                path = await self.feishu_media_client.fetch(ws, self.book, descriptor, delivery_id)
+                asset_id = str(descriptor.get("asset_id") or "")
+                self.feishu_media_cache.mark_terminal(asset_id, _time.time())
+                print(f"[feishu-media] cached delivery={delivery_id} bytes={path.stat().st_size}", flush=True)
             if future is not None and not future.done():
                 future.set_result(True)
         except Exception as exc:
@@ -809,13 +818,44 @@ class SessionHelper(SubAgentConnection):
 
         Returns (media, reason). The path is constructed only by the private
         cache; near-expiry assets never start a new model commit.
+        Post v2 returns (ordered records, [(position, reason)]) instead; each
+        stored part is re-verified independently and failed positions never
+        carry a "provided" claim into the model input.
         """
         import time as _time
         from .feishu_media import NEAR_EXPIRY_GUARD
         descriptor = command.media or {}
+        post_v2 = int(descriptor.get("v") or 0) == 2
         if not getattr(driver, "feishu_image_input_ok", False):
+            if post_v2:
+                return [], [(int(part.get("position") or 0), "unsupported")
+                            for part in descriptor.get("parts") or [] if isinstance(part, dict)]
             return None, "unsupported"
         cache = self.feishu_media_cache
+        if post_v2:
+            manifest_sha = str(descriptor.get("manifest_sha") or "")
+            records, failures = [], []
+            for part in descriptor.get("parts") or []:
+                if not isinstance(part, dict):
+                    continue
+                position = int(part.get("position") or 0)
+                asset_id = str(part.get("asset_id") or "")
+                record = cache.resolve(asset_id)
+                if record is None:
+                    failures.append((position, "fetch_failed"))
+                    continue
+                if record["sha256"] != str(part.get("asset_sha") or "") or \
+                        record["manifest_sha"] != manifest_sha:
+                    failures.append((position, "integrity"))
+                    continue
+                remaining = cache.remaining_lifetime(asset_id, _time.time())
+                if remaining is None or remaining <= NEAR_EXPIRY_GUARD:
+                    failures.append((position, "expired"))
+                    continue
+                record["position"] = position
+                record["size"] = int(part.get("size") or 0)
+                records.append(record)
+            return records, failures
         asset_id = str(descriptor.get("asset_id") or "")
         record = cache.resolve(asset_id)
         if record is None:
@@ -828,15 +868,19 @@ class SessionHelper(SubAgentConnection):
             return None, "expired"
         return record, ""
 
-    def _report_feishu_media_failure(self, delivery_id: str, descriptor: dict, reason: str) -> None:
+    def _report_feishu_media_failure(self, delivery_id: str, descriptor: dict, reason: str, parts=None) -> None:
         # Called from the adapter dispatch thread; the worker loop drains and
         # sends on the event loop. Closed-set reason only, never bytes or keys.
         from .protocol import envelope, session_addr
+        meta = {"type": "feishu_media_failed", "delivery_id": str(delivery_id),
+                "manifest_sha": str((descriptor or {}).get("manifest_sha") or ""),
+                "reason": str(reason), "no_mirror": True, "system": True}
+        if parts:
+            meta["parts"] = [{"position": int(position), "reason": str(item_reason)}
+                             for position, item_reason in parts]
         notice = envelope(
             session_addr("workpulse", self.book.key_id), "", self.book.self_addr,
-            {"type": "feishu_media_failed", "delivery_id": str(delivery_id),
-             "manifest_sha": str((descriptor or {}).get("manifest_sha") or ""),
-             "reason": str(reason), "no_mirror": True, "system": True})
+            meta)
         self._feishu_media_failure_notices.append(notice)
 
     async def _drain_feishu_media_failure_notices(self, ws) -> None:
@@ -1016,6 +1060,7 @@ class SessionHelper(SubAgentConnection):
              # 只作 Hub 统计（组长裁定 C）；附注是否附加由 upload_addendum_due 在合并时自判。
              "file_upload_v1": self.upload_configured(),
              "feishu_image_input_v1": self.cfg.mode == "driver",
+             "feishu_image_input_v2": self.cfg.mode == "driver",
              **(self.sub_agent_capabilities() if getattr(self, 'sub_agents', None) is not None else {}),
              **(outbound_capabilities or {})},
         )

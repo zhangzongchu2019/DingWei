@@ -1,0 +1,11 @@
+2026-12-07T08:32:45.493864607Z
+16.18 14.97 14.58 8/35907 3039319
+PROBE_RC=0 tree=/home/is3/dw-feishu-s2impl out=/home/is3/dw-feishu-s2impl/docs/reviews/feishu-image-slice2-20261206/evidence/probes-r2/probe-candidate-off.json extra=
+PROBE_RC=0 tree=/home/is3/dw-feishu-s2impl out=/home/is3/dw-feishu-s2impl/docs/reviews/feishu-image-slice2-20261206/evidence/probes-r2/probe-candidate-on.json extra=DW_FEISHU_INBOUND_POST_ENABLED=1 DW_FEISHU_INBOUND_IMAGE_ENABLED=1
+PROBE_RC=0 tree=/home/is3/dw-r72-closeout out=/home/is3/dw-feishu-s2impl/docs/reviews/feishu-image-slice2-20261206/evidence/probes-r2/probe-main.json extra=
+PATTERNS_OFF_EQ_MAIN= True
+PATTERNS_ON_EQ_OFF= True
+REQUESTS_OFF_EQ_MAIN= True
+PATTERN_COUNT= 234
+2026-12-07T08:32:58.917306585Z
+16.08 14.98 14.59 8/35905 3039487

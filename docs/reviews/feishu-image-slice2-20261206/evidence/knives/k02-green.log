@@ -1,0 +1,4 @@
+=== RUN   TestParseSelectorFullWidth
+--- PASS: TestParseSelectorFullWidth (0.00s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/m8	0.030s

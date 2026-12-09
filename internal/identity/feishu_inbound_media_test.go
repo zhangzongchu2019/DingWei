@@ -76,11 +76,18 @@ func TestMediaBindingAcceptCompleteIdempotentAndConflict(t *testing.T) {
 	if after.ManifestSHA != mediaAsset().ManifestSHA {
 		t.Fatalf("conflict overwrote manifest: %s", after.ManifestSHA)
 	}
-	// a different image_key on the same message is a distinct binding
+	// R2 F-FIS2-01: a different image_key on the same message is refused by
+	// unified (bot,message) first-seen arbitration; the first binding is untouched.
 	other := b
 	other.ID = identity.ContactRandom()
 	other.ImageKey = "img_v2_y"
-	acceptComplete(t, s, other, now)
+	if created, err := s.AcceptMediaBinding(ctx, other, now); err != nil || created {
+		t.Fatalf("MEDIA_MSG_SWAPPED_KEY_ACCEPTED created=%v err=%v (want false,nil)", created, err)
+	}
+	kept, err := s.MediaBindingByMessage(ctx, "bot1", "om_1", "img_v2_x")
+	if err != nil || kept == nil || kept.State != "stored" || kept.ManifestSHA != mediaAsset().ManifestSHA {
+		t.Fatalf("swapped-key accept disturbed first binding: %+v err=%v", kept, err)
+	}
 }
 
 func TestMediaBindingDispatchOnce(t *testing.T) {
@@ -259,5 +266,106 @@ func TestMediaBindingIdentityAndManifestBytesVerbatim(t *testing.T) {
 	rec, err := s.RecoverableMediaBindings(ctx, now, 10)
 	if err != nil || len(rec) != 1 || rec[0].ManifestJSON != mediaAsset().ManifestJSON || rec[0].AppID != "app1" || rec[0].ContentSHA != strings.Repeat("d", 64) {
 		t.Fatalf("RECOVERY_MANIFEST_BYTES_LOST n=%d err=%v", len(rec), err)
+	}
+}
+
+func postBinding(now time.Time) identity.MediaBinding {
+	return identity.MediaBinding{
+		ID: identity.ContactRandom(), BotChannelID: "bot1", MessageID: "om_post", ImageKey: "",
+		Kind: "post", TextContent: "#Agent look", PartsJSON: `{"source":"content_v2","locale":"","parts":[{"position":1,"image_key":"k1","status":"pending"}]}`,
+		Tenant: "t1", SenderOpenID: "ou_1", AppID: "app1", ContentSHA: strings.Repeat("d", 64),
+		Created: now, Expires: now.Add(7 * 24 * time.Hour),
+	}
+}
+
+func postAsset() identity.MediaAsset {
+	parts := `{"source":"content_v2","locale":"","parts":[{"position":1,"image_key":"k1","status":"stored","reason":"","asset_sha":"` + strings.Repeat("b", 64) + `","file_id":"` + strings.Repeat("c", 64) + `","media_type":"image/png","width":640,"height":200,"size":1234}]}`
+	return identity.MediaAsset{
+		Kind: "post", ManifestSHA: strings.Repeat("a", 64), Size: 1234, PartsJSON: parts,
+		ManifestJSON: `{"v":2,"bot_channel_id":"bot1","message_id":"om_post","text_sha":"x","parts":` + parts + `}`,
+	}
+}
+
+func TestMediaBindingPostAcceptComplete(t *testing.T) {
+	s := mediaPG(t)
+	ctx := context.Background()
+	now := time.Now().UTC().Truncate(time.Microsecond)
+	b := postBinding(now)
+	if created, err := s.AcceptMediaBinding(ctx, b, now); err != nil || !created {
+		t.Fatalf("post accept created=%v err=%v", created, err)
+	}
+	if err := s.CompleteMediaBinding(ctx, b.ID, postAsset(), now); err != nil {
+		t.Fatalf("post complete err=%v", err)
+	}
+	got, err := s.MediaBindingByMessage(ctx, "bot1", "om_post", "")
+	if err != nil || got == nil || got.State != "stored" || got.Kind != "post" {
+		t.Fatalf("get got=%+v err=%v", got, err)
+	}
+	if got.TextContent != "#Agent look" || got.PartsJSON != postAsset().PartsJSON {
+		t.Fatalf("post fields not persisted: %+v", got)
+	}
+	if got.AssetSHA != "" || got.FileID != "" || got.ImageKey != "" {
+		t.Fatalf("post asset cols must stay empty: %+v", got)
+	}
+	if got.Size != 1234 || got.ManifestSHA != postAsset().ManifestSHA {
+		t.Fatalf("post size/manifest: %+v", got)
+	}
+}
+
+func TestMediaBindingPostReplayFirstWins(t *testing.T) {
+	s := mediaPG(t)
+	ctx := context.Background()
+	now := time.Now().UTC().Truncate(time.Microsecond)
+	b := postBinding(now)
+	if created, err := s.AcceptMediaBinding(ctx, b, now); err != nil || !created {
+		t.Fatalf("accept: %v", err)
+	}
+	// replay with a different content_sha is ignored (first-wins), no second row
+	replay := postBinding(now)
+	replay.ContentSHA = strings.Repeat("e", 64)
+	if created, err := s.AcceptMediaBinding(ctx, replay, now); err != nil || created {
+		t.Fatalf("replay created=%v err=%v want false,nil", created, err)
+	}
+	if err := s.CompleteMediaBinding(ctx, b.ID, postAsset(), now); err != nil {
+		t.Fatalf("complete: %v", err)
+	}
+	swapped := postAsset()
+	swapped.ManifestSHA = strings.Repeat("f", 64)
+	if err := s.CompleteMediaBinding(ctx, b.ID, swapped, now); !errors.Is(err, identity.ErrMediaBindingConflict) {
+		t.Fatalf("swapped post manifest err=%v want conflict", err)
+	}
+}
+
+func TestMediaBindingPostInvalidInput(t *testing.T) {
+	s := mediaPG(t)
+	ctx := context.Background()
+	now := time.Now().UTC().Truncate(time.Microsecond)
+	// post must have empty image_key
+	bad := postBinding(now)
+	bad.ImageKey = "k"
+	if _, err := s.AcceptMediaBinding(ctx, bad, now); !errors.Is(err, identity.ErrMediaState) {
+		t.Fatalf("post with image_key err=%v", err)
+	}
+	// post must have parts skeleton
+	bad2 := postBinding(now)
+	bad2.PartsJSON = ""
+	if _, err := s.AcceptMediaBinding(ctx, bad2, now); !errors.Is(err, identity.ErrMediaState) {
+		t.Fatalf("post without parts err=%v", err)
+	}
+	// post completion must not carry single-asset fields
+	b := postBinding(now)
+	if _, err := s.AcceptMediaBinding(ctx, b, now); err != nil {
+		t.Fatal(err)
+	}
+	badAsset := postAsset()
+	badAsset.AssetSHA = strings.Repeat("b", 64)
+	if err := s.CompleteMediaBinding(ctx, b.ID, badAsset, now); !errors.Is(err, identity.ErrMediaState) {
+		t.Fatalf("post complete with asset_sha err=%v", err)
+	}
+	// unknown kind refused
+	bad3 := postBinding(now)
+	bad3.Kind = "video"
+	if _, err := s.AcceptMediaBinding(ctx, bad3, now); !errors.Is(err, identity.ErrMediaState) {
+		t.Fatalf("unknown kind err=%v", err)
 	}
 }
