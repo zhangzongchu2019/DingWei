@@ -475,6 +475,49 @@ func failedReportParts(deliveryID, manifestSHA, reason string, parts []map[strin
 	return env
 }
 
+func TestFeishuPostChunkReadRequiresV2(t *testing.T) {
+	tr := newPostTransportRig(t)
+	ctx := context.Background()
+	hub := tr.rig.e.hub
+	resp := hub.feishuMediaChunkResponse(ctx, tr.client,
+		chunkRequest(tr.deliveryID, tr.binding.ManifestSHA, tr.sha1, 0))
+	if !metaBool(resp.Meta, "ok") {
+		t.Fatalf("POST_CHUNK_V2_READ_REFUSED error=%v", resp.Meta["error"])
+	}
+	tr.client.stateMu.Lock()
+	tr.client.feishuImageInputV2 = false
+	tr.client.feishuImageInputV1 = true
+	tr.client.stateMu.Unlock()
+	resp2 := hub.feishuMediaChunkResponse(ctx, tr.client,
+		chunkRequest(tr.deliveryID, tr.binding.ManifestSHA, tr.sha1, 0))
+	if metaBool(resp2.Meta, "ok") || metaString(resp2.Meta, "error") != "capability_required" {
+		t.Fatalf("POST_CHUNK_V1_READ_NOT_REFUSED ok=%v error=%v", metaBool(resp2.Meta, "ok"), resp2.Meta["error"])
+	}
+	tr.client.stateMu.Lock()
+	tr.client.feishuImageInputV1 = false
+	tr.client.stateMu.Unlock()
+	resp3 := hub.feishuMediaChunkResponse(ctx, tr.client,
+		chunkRequest(tr.deliveryID, tr.binding.ManifestSHA, tr.sha1, 0))
+	if metaBool(resp3.Meta, "ok") || metaString(resp3.Meta, "error") != "capability_required" {
+		t.Fatalf("POST_CHUNK_NO_CAP_READ_NOT_REFUSED ok=%v error=%v", metaBool(resp3.Meta, "ok"), resp3.Meta["error"])
+	}
+}
+
+func TestFeishuSingleImageChunkV1ReadPreserved(t *testing.T) {
+	tr := newTransportRig(t)
+	tr.client.stateMu.Lock()
+	v2 := tr.client.feishuImageInputV2
+	tr.client.stateMu.Unlock()
+	if v2 {
+		t.Fatal("SINGLE_IMAGE_RIG_UNEXPECTED_V2")
+	}
+	resp := tr.rig.e.hub.feishuMediaChunkResponse(context.Background(), tr.client,
+		chunkRequest(tr.deliveryID, tr.binding.ManifestSHA, tr.binding.AssetSHA, 0))
+	if !metaBool(resp.Meta, "ok") {
+		t.Fatalf("SINGLE_IMAGE_V1_READ_REFUSED error=%v", resp.Meta["error"])
+	}
+}
+
 // B4 business assertion: a consolidated per-position report on a post binding
 // produces one sender notice naming the failed positions; invalid detail falls
 // back to the generic notice; repeats keep the deterministic notice identity.

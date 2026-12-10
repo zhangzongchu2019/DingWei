@@ -252,6 +252,10 @@ func (h *Hub) feishuMediaChunkResponse(ctx context.Context, c *sessionClient, en
 	var wantSize int64
 	var wantWidth, wantHeight int
 	if binding.Kind == "post" {
+		if !negotiatedV2 {
+			meta["error"] = "capability_required"
+			return response
+		}
 		payload, e := inboundimage.ParseParts(binding.PartsJSON)
 		if e != nil {
 			meta["error"] = "not_authorized"
