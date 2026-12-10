@@ -1,0 +1,12 @@
+2026-12-10T01:49:47Z
+=== fileservice first-run red ===
+--- FAIL: TestFeishuMediaSweeperReclaimsExpired (0.38s)
+    feishu_media_test.go:195: sweeper: context deadline exceeded
+    feishu_media_test.go:195: sweeper: context deadline exceeded
+2026/12/10 01:47:53 tenant_deny domain=fileservice reason=service_auth at=2026-12-03T12:00:00Z
+=== zero-diff vs main b1c006161 ===
+(empty=zero diff)
+=== load at failure ===
+PKG_RC internal/fileservice=1 2026-12-10T01:48:04Z LOAD=9.22 10.47 11.01 2/22684 305785
+=== r73 named observation (lead ruling dw-dlv_247cc112) ===
+O-FEISHU-SWEEPER-200MS-LOAD: r73 run2 same test 200ms deadline under load, run3 quiet green

@@ -1,0 +1,18 @@
+=== RUN   TestSessionEndpointVersion030CompatibilityTable
+=== RUN   TestSessionEndpointVersion030CompatibilityTable/VERSION030_HUB030_HELPER02357
+=== RUN   TestSessionEndpointVersion030CompatibilityTable/VERSION030_HUB030_HELPER030
+=== RUN   TestSessionEndpointVersion030CompatibilityTable/VERSION030_HUB030_HELPER021_ORIGINAL_REJECT
+=== RUN   TestSessionEndpointVersion030CompatibilityTable/VERSION030_HUB02357_HELPER030_ROLLBACK
+=== RUN   TestSessionEndpointVersion030CompatibilityTable/VERSION030_HUB030_HELPER024_NOT_IN_TABLE
+=== RUN   TestSessionEndpointVersion030CompatibilityTable/VERSION030_HUB02357_HELPER024_ORIGINAL_ALLOW
+=== RUN   TestSessionEndpointVersion030CompatibilityTable/VERSION030_HUB024_HELPER030_ORIGINAL_REJECT
+--- PASS: TestSessionEndpointVersion030CompatibilityTable (0.00s)
+    --- PASS: TestSessionEndpointVersion030CompatibilityTable/VERSION030_HUB030_HELPER02357 (0.00s)
+    --- PASS: TestSessionEndpointVersion030CompatibilityTable/VERSION030_HUB030_HELPER030 (0.00s)
+    --- PASS: TestSessionEndpointVersion030CompatibilityTable/VERSION030_HUB030_HELPER021_ORIGINAL_REJECT (0.00s)
+    --- PASS: TestSessionEndpointVersion030CompatibilityTable/VERSION030_HUB02357_HELPER030_ROLLBACK (0.00s)
+    --- PASS: TestSessionEndpointVersion030CompatibilityTable/VERSION030_HUB030_HELPER024_NOT_IN_TABLE (0.00s)
+    --- PASS: TestSessionEndpointVersion030CompatibilityTable/VERSION030_HUB02357_HELPER024_ORIGINAL_ALLOW (0.00s)
+    --- PASS: TestSessionEndpointVersion030CompatibilityTable/VERSION030_HUB024_HELPER030_ORIGINAL_REJECT (0.00s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/m8	0.029s

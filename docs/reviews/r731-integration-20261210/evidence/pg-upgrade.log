@@ -1,0 +1,6 @@
+=== RUN   TestS2PGUpgradeProbe
+    zz_r731_pg_upgrade_test.go:39: S2_PG_EMPTY applied=30 order=ledger-sorted
+    zz_r731_pg_upgrade_test.go:86: S2_PG_SHAPE main=29 candidate=30 applied=[0127_feishu_inbound_post.sql]
+--- PASS: TestS2PGUpgradeProbe (17.26s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/store/migrate	17.270s

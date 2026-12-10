@@ -1,0 +1,4 @@
+=== RUN   TestFeishuPost0127OldSchemaUnchanged
+--- PASS: TestFeishuPost0127OldSchemaUnchanged (17.43s)
+PASS
+ok  	github.com/zhangzongchu2019/dingwei/internal/store/migrate	17.444s

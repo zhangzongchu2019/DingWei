@@ -1,0 +1,28 @@
+=== merge result vs main b1c006161 (deploy/test_build_entrypoints.py) ===
+diff --git a/deploy/test_build_entrypoints.py b/deploy/test_build_entrypoints.py
+index 7e70acdf5..59bbffc00 100644
+--- a/deploy/test_build_entrypoints.py
++++ b/deploy/test_build_entrypoints.py
+@@ -203,7 +203,7 @@ exit 1
+         gate = importlib.util.module_from_spec(spec)
+         spec.loader.exec_module(gate)
+         files = gate.inventory(ROOT)
+-        self.assertEqual(len(files), 120)  # r70/r71 union109 + P2d withdrawal one + L01 two + L02 three + feishu-image slice1 three (B2/B3/B4: test_feishu_media, test_feishu_media_input, test_feishu_image_fullchain) + L05a one (test_lite_terminal) + null-ack-backfill one (test_null_ack_backfill).
++        self.assertEqual(len(files), 121)  # r70/r71 union109 + P2d withdrawal one + L01 two + L02 three + feishu-image slice1 three (B2/B3/B4: test_feishu_media, test_feishu_media_input, test_feishu_image_fullchain) + L05a one (test_lite_terminal) + null-ack-backfill one (test_null_ack_backfill) + slice2 one (test_feishu_media_post_v2).
+         self.assertIn('tools/sessionhelper/tests/test_lite_install.py', files)
+         self.assertIn('tools/sessionhelper/tests/test_lite_package.py', files)
+         for name in ('identity','oauth','profile'):
+=== merge result vs slice2 fc4c9c28 (same file) ===
+diff --git a/deploy/test_build_entrypoints.py b/deploy/test_build_entrypoints.py
+index 3a519e3b0..59bbffc00 100644
+--- a/deploy/test_build_entrypoints.py
++++ b/deploy/test_build_entrypoints.py
+@@ -203,7 +203,7 @@ exit 1
+         gate = importlib.util.module_from_spec(spec)
+         spec.loader.exec_module(gate)
+         files = gate.inventory(ROOT)
+-        self.assertEqual(len(files), 119)  # r70/r71 union109 + P2d withdrawal one + L01 two + L02 three + feishu-image slice1 three + slice2 one (test_feishu_media_post_v2).
++        self.assertEqual(len(files), 121)  # r70/r71 union109 + P2d withdrawal one + L01 two + L02 three + feishu-image slice1 three (B2/B3/B4: test_feishu_media, test_feishu_media_input, test_feishu_image_fullchain) + L05a one (test_lite_terminal) + null-ack-backfill one (test_null_ack_backfill) + slice2 one (test_feishu_media_post_v2).
+         self.assertIn('tools/sessionhelper/tests/test_lite_install.py', files)
+         self.assertIn('tools/sessionhelper/tests/test_lite_package.py', files)
+         for name in ('identity','oauth','profile'):

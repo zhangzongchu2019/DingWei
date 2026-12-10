@@ -1,0 +1,29 @@
+2026-12-10T01:30:52Z
+=== m8 first-run red ===
+--- FAIL: TestExternalSeatSenderReplyRoundTripPGAndHub (20.86s)
+    extseat_sender_e2e_test.go:212: ERROR: deadlock detected (SQLSTATE 40P01)
+2026/12/10 00:39:59 amr startup mode=route_all structured_failure_min_version=0.1.3.0
+=== zero-diff vs main b1c006161 ===
+(empty=zero diff)
+=== hub.go merge diff scope (slice2 hunks) ===
+@@ -223,6 +223,12 @@ type Hub struct {
++	// FeishuInboundPostEnabled gates the second-slice post path; it requires
++	// FeishuInboundImageEnabled too (S-FEISHU-IMAGE-SLICE2 D-7, default off).
++	FeishuInboundPostEnabled bool
++	// FeishuPostPreferredLocale selects a locale in the wrapped post shape when
++	FeishuPostPreferredLocale string
+@@ -379,6 +385,7 @@ type sessionClient struct {
++	feishuImageInputV2     bool
+@@ -1823,6 +1830,9 @@ func sessionNameRequestWarning(requested, keyID, ownerKey string) string {
++	if msg.FeishuReply != nil {
++		ctx = withFeishuJournalMessageType(ctx, msg.FeishuReply.MessageType)
+@@ -4786,8 +4796,8 @@ func (h *Hub) routeToSession(ctx context.Context, keyID, sessionName string, env
++			decision, keyID, sessionName, c != nil, connSeq, deliveryID, env.ID, feishuJournalMessageType(ctx))
+@@ -4954,6 +4964,7 @@ func (h *Hub) handleSessionCapability(c *sessionClient, env model.Envelope) bool
++	c.feishuImageInputV2 = metaBool(env.Meta, "feishu_image_input_v2")
+@@ -7150,6 +7161,7 @@ func feishuAddress(openID, keyID, botName string) string {
+@@ -7162,13 +7174,24 @@ func parseSelector(text string) (sessionName, body string, ok bool) {
+=== load at failure ===
+PKG_RC internal/m8=1 2026-12-10T01:12:01Z LOAD=11.99 11.80 11.73 5/22649 300163
+=== r73 named observation (lead ruling dw-dlv_247cc112) ===
+O-EXTSEAT-PG-DEADLOCK-LOAD: r73 run2 same test deadlock under load, quiet recheck green (r73 REPORT §6.0)

@@ -1,0 +1,12 @@
+2026-12-09T23:46:50Z
+17.42 14.20 12.45 11/22289 272927
+R3-TEXT-01 RED_OK rc=1 assertion_hit=True restored=True target=TestR3ProbeTextFirstPostSecondWSOneshot
+R3-TEXT-01 GREEN_RESTORED rc=0
+R3-TEXT-02 RED_OK rc=1 assertion_hit=True restored=True target=TestR3ProbeReclaimControlGateWS
+R3-TEXT-02 GREEN_RESTORED rc=0
+R3-TEXT-03 RED_OK rc=1 assertion_hit=True restored=True target=TestR3ProbeTextFirstPostSecondNoBindingNoDownload
+R3-TEXT-04 RED_OK rc=1 assertion_hit=True restored=True target=TestR3ProbePostFirstTextSecondDeliveryOnce
+R4-MIG-01 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPost0127OldSchemaUnchanged
+R4-MIG-02 RED_OK rc=1 assertion_hit=True restored=True target=TestFeishuPost0127OldSchemaUnchanged
+2026-12-09T23:50:17Z
+20.54 16.85 13.80 8/22303 273813

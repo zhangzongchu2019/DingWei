@@ -1,0 +1,8 @@
+=== RUN   TestFeishuPost0127OldSchemaUnchanged
+    feishu_post_additive_test.go:170: OLD_COLUMN_SCHEMA_CHANGED
+        before="id|text|NO||1\nbot_channel_id|text|NO||2\nmessage_id|text|NO||3\nimage_key|text|NO||4\nmanifest_sha|text|NO||5\nasset_sha|text|NO||6\nfile_id|text|NO||7\nmedia_type|text|NO||8\nwidth|integer|NO||9\nheight|integer|NO||10\nsize_bytes|bigint|NO||11\ntenant|text|NO||12\nsender_open_id|text|NO||13\napp_id|text|NO|''::text|14\ncontent_sha|text|NO|''::text|15\nmanifest_json|text|NO|''::text|16\nstate|text|NO||17\ndelivery_id|text|NO|''::text|18\ncreated_at|timestamp with time zone|NO||19\nexpires_at|timestamp with time zone|NO||20\n"
+        after="id|text|NO||1\nbot_channel_id|text|NO||2\nmessage_id|text|NO||3\nimage_key|text|NO||4\nmanifest_sha|text|NO||5\nasset_sha|text|NO||6\nfile_id|text|NO||7\nmedia_type|text|NO||8\nwidth|integer|NO||9\nheight|integer|NO||10\nsize_bytes|bigint|NO||11\ntenant|text|NO||12\nsender_open_id|text|NO||13\napp_id|text|NO|''::text|14\ncontent_sha|text|NO|''::text|15\nmanifest_json|text|NO|''::text|16\nstate|text|NO|'stored'::text|17\ndelivery_id|text|NO|''::text|18\ncreated_at|timestamp with time zone|NO||19\nexpires_at|timestamp with time zone|NO||20\n"
+--- FAIL: TestFeishuPost0127OldSchemaUnchanged (21.91s)
+FAIL
+FAIL	github.com/zhangzongchu2019/dingwei/internal/store/migrate	21.926s
+FAIL

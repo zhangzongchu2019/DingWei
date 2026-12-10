@@ -1,0 +1,35 @@
+PIN_OK VERSION :: 0.3.0.1
+PIN_OK internal/version/version.go :: const Version = "0.3.0.1"
+PIN_OK internal/version/helper_0233_test.go :: const bundledHelperVersion = "0.3.0.1"
+PIN_OK internal/version/helper_0233_test.go :: const release = "0.3.0.1"
+PIN_OK internal/version/version_test.go :: const lastReleased = "0.3.0.0"
+PIN_OK tests/pilot-project-context/local_context_roundtrip.py :: root_release_version=='0.3.0.1'
+PIN_OK tests/pilot-project-context/local_context_roundtrip.py :: bundled_helper_version='0.3.0.1'
+PIN_OK tools/sessionhelper/sessionhelper/__init__.py :: __version__ = "0.3.0.1"
+PIN_OK tools/sessionhelper/tests/test_sessionhelper.py :: bundled_helper_version = "0.3.0.1"
+PIN_OK tools/sessionhelper/tests/test_sessionhelper.py :: read_text().strip(), "0.3.0.1"
+PIN_OK tools/sessionhelper/tests/test_setup.py :: BUNDLED_HELPER_VERSION = "0.3.0.1"
+=== 0.3.0.0 literal in product (non-test) code — page-source check ===
+view-service/console-helper-update-regression.js:31:   h.snapshot.releases=[{sha256:NEW,version:'0.3.0.0',platform:'linux'},{sha256:SHA,version:'0.2.3.57',platform:'linux'}];
+view-service/console-helper-update-regression.js:32:   h.snapshot.agents[0].version='0.2.3.57';h.snapshot.agents[1].version='0.3.0.0';
+=== residual 0.3.0.0 outside docs/archive/evidence (classify each) ===
+./view-service/console-helper-update-regression.js:31:   h.snapshot.releases=[{sha256:NEW,version:'0.3.0.0',platform:'linux'},{sha256:SHA,version:'0.2.3.57',platform:'linux'}];
+./view-service/console-helper-update-regression.js:32:   h.snapshot.agents[0].version='0.2.3.57';h.snapshot.agents[1].version='0.3.0.0';
+./internal/version/version_test.go:45:	const lastReleased = "0.3.0.0" // 已发布的 Hub；本次恢复携带 helper 的同号发布。
+./internal/m8/console_helper_updates_test.go:150:	for _, v := range []string{"0.2.3.1", "0.2.3.2", "0.2.4.0", "0.3.0.0", "1.0.0.0"} {
+./internal/m8/helper_release_order_test.go:21:		{"0.2.4.0", "0.2.3.999", 1, true}, {"0.3.0.0", "0.2.3.57", 1, true},
+./internal/m8/helper_release_order_test.go:22:		{"0.2.3.57", "0.3.0.0", -1, true}, {"0.2.3.999999999999999999999999999999", "0.2.3.41", 1, true},
+./internal/m8/helper_release_order_test.go:34:	for _, c := range []struct{ sha, version string }{{"a", "0.2.3.9"}, {"b", "0.2.3.3"}, {"c", "0.2.3.57"}, {"d", "0.2.3.3"}, {"f", "0.3.0.0"}} {
+./internal/m8/helper_release_order_test.go:120:	if err := e.hub.RegisterHelperUpdateCatalog(e.ctx, "ops", HelperUpdateCatalog{SHA256: digest, LockSHA256: digest, Version: "0.3.0.0", URL: "https://files.example/helper.tgz", FileServiceOrigin: "https://files.example", Platform: "linux"}); err != nil {
+./internal/m8/helper_release_order_test.go:127:	if err != nil || job == nil || job.Version != "0.3.0.0" || job.Stage != "offered" {
+./internal/m8/hub_test.go:3106:		{name: "VERSION030_HUB030_HELPER02357", hub: "0.3.0.0", helper: "0.2.3.57", compatible: true},
+./internal/m8/hub_test.go:3107:		{name: "VERSION030_HUB030_HELPER030", hub: "0.3.0.0", helper: "0.3.0.0", compatible: true},
+./internal/m8/hub_test.go:3108:		{name: "VERSION030_HUB030_HELPER021_ORIGINAL_REJECT", hub: "0.3.0.0", helper: "0.2.1.57", compatible: false},
+./internal/m8/hub_test.go:3109:		{name: "VERSION030_HUB02357_HELPER030_ROLLBACK", hub: "0.2.3.57", helper: "0.3.0.0", compatible: true},
+./internal/m8/hub_test.go:3110:		{name: "VERSION030_HUB030_HELPER024_NOT_IN_TABLE", hub: "0.3.0.0", helper: "0.2.4.0", compatible: false},
+./internal/m8/hub_test.go:3112:		{name: "VERSION030_HUB024_HELPER030_ORIGINAL_REJECT", hub: "0.2.4.0", helper: "0.3.0.0", compatible: false},
+./tools/sessionhelper/tests/test_self_update_offer.py:192:        (self.fixture.base/'sessionhelper/__init__.py').write_text('__version__ = "0.3.0.0"\n')
+./tools/sessionhelper/tests/test_self_update_offer.py:196:        with patch.object(runtime, '__version__', '0.3.0.0'):
+./tools/sessionhelper/tests/test_self_update_offer.py:202:        self.env['meta'].update(version='0.3.0.0', sha256=pin['sha256'], lock_sha256=pin['lock_sha256'])
+./tools/sessionhelper/tests/test_self_update_offer.py:207:        self.assertEqual(meta['version'], '0.3.0.0')
+VERSION_CHECK_FAIL=0

@@ -1,0 +1,10 @@
+2026-12-09T23:56:08Z
+SOURCE=20f3c33199e02cec72b73140174c4d3fb5d11a23
+=== inventory count ===
+121 scripts/helper-test-files.txt
+=== focused deploy test ===
+
+----------------------------------------------------------------------
+Ran 1 test in 2.117s
+
+OK
