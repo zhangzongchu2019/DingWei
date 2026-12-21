@@ -18,6 +18,8 @@ def test_qwen_headless_delivery_is_idempotent_and_resumes_exact_session(tmp_path
         "with (root/'calls.jsonl').open('a') as out: out.write(json.dumps({'body':body,'args':sys.argv[1:]})+'\\n')\n"
         "print(json.dumps({'type':'system','session_id':'session-one'}),flush=True)\n"
         "print(json.dumps({'type':'assistant','session_id':'session-one','message':{'content':[{'type':'text','text':'reply:'+body}]}}),flush=True)\n"
+        "print(json.dumps({'type':'assistant','session_id':'session-one','message':{'content':[{'type':'tool_use','id':'call-1','name':'read_file','input':{'file_path':'sample.txt'}}]}}),flush=True)\n"
+        "print(json.dumps({'type':'user','session_id':'session-one','message':{'content':[{'type':'tool_result','tool_use_id':'call-1','is_error':False,'content':'sample contents'}]}}),flush=True)\n"
         "print(json.dumps({'type':'result','session_id':'session-one','terminal_reason':'completed','is_error':False}),flush=True)\n"
     )
     binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
@@ -44,6 +46,11 @@ def test_qwen_headless_delivery_is_idempotent_and_resumes_exact_session(tmp_path
     assert "secret body" not in calls[0]["args"]
     assert calls[1]["args"][-2:] == ["--resume", "session-one"]
     assert [event.text for event in driver._events if event.kind == "assistant_text"] == ["reply:secret body", "reply:follow up"]
+    tool_events = [event for event in driver._events if event.kind == "tool_call"]
+    assert tool_events[0].data["name"] == "read_file"
+    assert tool_events[0].data["input"] == {"file_path": "sample.txt"}
+    assert tool_events[1].data["tool_use_id"] == "call-1"
+    assert tool_events[1].data["content"] == "sample contents"
     driver.stop()
     restarted = QwenProtocolDriver(store_path=store, cwd=str(tmp_path), binary=str(binary))
     restarted.start()

@@ -174,13 +174,13 @@ class QwenProtocolDriver:
                 except json.JSONDecodeError:
                     continue
                 session_id = frame.get("session_id") or session_id
-                if frame.get("type") == "assistant":
+                if frame.get("type") in ("assistant", "user"):
                     for part in (frame.get("message") or {}).get("content", []):
-                        if part.get("type") == "text" and part.get("text"):
+                        if frame.get("type") == "assistant" and part.get("type") == "text" and part.get("text"):
                             got_text = True
                             self._emit(SessionEvent("assistant_text", part["text"], session_id=session_id, delivery_id=ident, turn_id=turn_id))
                         elif part.get("type") in ("tool_use", "tool_result"):
-                            self._emit(SessionEvent("tool_call", json.dumps(part, ensure_ascii=False), session_id=session_id, delivery_id=ident, turn_id=turn_id))
+                            self._emit(SessionEvent("tool_call", json.dumps(part, ensure_ascii=False), data=dict(part), session_id=session_id, delivery_id=ident, turn_id=turn_id))
                 elif frame.get("type") == "result":
                     terminal = frame
                     if not got_text and frame.get("result"):
