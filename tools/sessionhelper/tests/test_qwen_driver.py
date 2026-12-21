@@ -32,6 +32,9 @@ def test_qwen_headless_delivery_is_idempotent_and_resumes_exact_session(tmp_path
     assert driver.poll_receipt("envelope-1").state == "done"
     assert driver.deliver("envelope-1", "secret body").state == "done"
     second = driver.deliver("envelope-2", "follow up")
+    while second.state == "queued" and time.monotonic() < deadline:
+        time.sleep(.02)
+        second = driver.deliver("envelope-2", "follow up")
     assert second.state == "processing"
     while driver.poll_receipt("envelope-2").state == "processing" and time.monotonic() < deadline:
         time.sleep(.02)

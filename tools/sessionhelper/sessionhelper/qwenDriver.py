@@ -74,6 +74,18 @@ class QwenProtocolDriver:
         with self._changed:
             self._changed.notify_all()
 
+    def abort_transport(self) -> None:
+        """Stop an unresolved local writer before the adapter replaces us."""
+        with self._lock:
+            proc = self._proc
+        if proc is not None and proc.poll() is None:
+            proc.terminate()
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait(timeout=5)
+
     def health(self) -> bool:
         return self._started and self._binary() is not None and os.path.isdir(self.cwd)
 
