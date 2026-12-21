@@ -49,8 +49,10 @@ def test_qwen_headless_delivery_is_idempotent_and_resumes_exact_session(tmp_path
     tool_events = [event for event in driver._events if event.kind == "tool_call"]
     assert tool_events[0].data["name"] == "read_file"
     assert tool_events[0].data["input"] == {"file_path": "sample.txt"}
-    assert tool_events[1].data["tool_use_id"] == "call-1"
-    assert tool_events[1].data["content"] == "sample contents"
+    result_events = [event for event in driver._events if event.kind == "tool_result"]
+    assert result_events[0].data["tool_use_id"] == "call-1"
+    assert result_events[0].data["content"] == "sample contents"
+    assert len(tool_events) == len(result_events) == 2
     driver.stop()
     restarted = QwenProtocolDriver(store_path=store, cwd=str(tmp_path), binary=str(binary))
     restarted.start()
