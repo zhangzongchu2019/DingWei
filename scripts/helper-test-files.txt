@@ -83,6 +83,7 @@ tools/sessionhelper/tests/test_pilot_template.py
 tools/sessionhelper/tests/test_private_endpoint.py
 tools/sessionhelper/tests/test_project_context.py
 tools/sessionhelper/tests/test_provision_rollback_loop.py
+tools/sessionhelper/tests/test_qwen_driver.py
 tools/sessionhelper/tests/test_reliable_delivery_reply.py
 tools/sessionhelper/tests/test_reply_origin.py
 tools/sessionhelper/tests/test_roster_snapshot.py

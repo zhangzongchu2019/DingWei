@@ -5,7 +5,7 @@ CLIAdapter 用 PTY 注入实现它。本适配器用协议 Driver 实现同一�
 - handle(env)  → driver.deliver()（幂等,不再重打3次）
 - 事件→文本桥 → driver.events() 渲染成文本喂 next_terminal_chunk(老 view 页照看)
 
-选哪个 driver:环境变量 SH_DRIVER = codex | claude | opencode(默认 codex)。
+选哪个 driver:环境变量 SH_DRIVER = codex | claude | opencode | qwen(默认 codex)。
 本目录是协议 Driver 与 SessionHelper 集成的单一版本化真源。
 """
 from __future__ import annotations
@@ -166,6 +166,11 @@ class DriverAdapter:
             return OpenCodeProtocolDriver(password=pw, port=port, workdir=cwd,
                                           model=model or env_get("SH_OPENCODE_MODEL", "deepseek-anthropic/deepseek-v4-pro"),
                                           store_path=store)
+        if which == "qwen":
+            from .qwenDriver import QwenProtocolDriver
+            return QwenProtocolDriver(store_path=store, cwd=cwd,
+                                      binary=env_get("SH_QWEN_BIN") or env_get("SH_CLI_BIN") or "qwen",
+                                      model=model or None)
         # 默认 codex —— sandbox/approval 给足权限(对齐 claude 的 --dangerously-skip-permissions 意图),可用 env 收紧
         from .codexDriver import CodexProtocolDriver
         bound_thread = getattr(self.cfg, "codex_bound_thread_id", "")
@@ -513,6 +518,15 @@ class DriverAdapter:
                     result_text = name + ' 未发生压缩：' + (text or '原生结果没有压缩边界。')
                 else:
                     result_text = name + ' 成功：' + (text or ('已观察压缩边界。' if name == '/compact' else '已观察会话重置。' if native.get('conversation_reset') else '原生 result/success。'))
+            elif self._which == 'qwen' and name in ('/compact', '/usage'):
+                self._deliver_regular_command(command)
+                if command.state in ('queued', 'admitting', 'admitted'):
+                    return
+                native = self.driver.control_result(command.delivery_id)
+                if command.state == 'completed' and not native.get('is_error'):
+                    result_text = name + ' 原生命令已完成：' + (native.get('result') or native.get('terminal_reason') or 'completed')
+                else:
+                    result_text = name + ' 失败或结果未知：' + (native.get('terminal_reason') or '未取得原生完成帧')
             elif self._which == 'codex' and name == '/compact':
                 ledger = self.delivery_lifecycle
                 if ledger is not None and ledger.lifecycle(command.delivery_id) is not None:
@@ -759,7 +773,7 @@ class DriverAdapter:
             try:
                 from .helper_control import command_name, authorize
                 media = getattr(command, '_resolved_media', None)
-                if command_name(command.text) and not command.media and authorize(command.envelope, self.cfg, self.control_agent_id):
+                if command_name(command.text) and not command.media and authorize(command.envelope, self.cfg, self.control_agent_id) and callable(getattr(old_driver, 'deliver_control', None)):
                     result.append(old_driver.deliver_control(command.delivery_id, command.text.strip()))
                 elif media and self._which in ('codex', 'claude'):
                     result.append(old_driver.deliver(command.delivery_id, command.text, media=media))
