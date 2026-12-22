@@ -23,6 +23,8 @@ NAME = re.compile(r'^[A-Za-z0-9_.-]{1,80}$')
 
 
 def instant(value):
+    if not isinstance(value, str):
+        raise ValueError('时间必须为 ISO 8601 字符串')
     parsed = datetime.fromisoformat(value.replace('Z', '+00:00'))
     if parsed.tzinfo is None:
         raise ValueError('时间必须包含 UTC 偏移或 Z')
@@ -48,6 +50,8 @@ def validate(config):
         raise ValueError('sender 必须是完整席位名')
     ZoneInfo(config.get('timezone', 'America/Los_Angeles'))
     transport = config.get('transport', {})
+    if not isinstance(transport, dict):
+        raise ValueError('transport 必须是对象')
     for key in ('python', 'send_script', 'socket'):
         if not isinstance(transport.get(key), str) or not Path(transport[key]).is_absolute():
             raise ValueError('transport.' + key + ' 必须是绝对路径')
@@ -71,6 +75,8 @@ def validate(config):
         number(task.get('misfire_grace_seconds', 120), 0, 86400)
         zone = ZoneInfo(task.get('timezone', config.get('timezone', 'America/Los_Angeles')))
         schedule = task.get('schedule', {})
+        if not isinstance(schedule, dict):
+            raise ValueError(ident + ': schedule 必须是对象')
         kind = schedule.get('type')
         if kind == 'interval':
             number(schedule.get('seconds'), 1, 366 * 86400)

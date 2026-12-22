@@ -87,6 +87,14 @@ class Tests(unittest.TestCase):
         with s.owner(self.root/'state.sqlite'):
             with self.assertRaises(BlockingIOError):
                 with s.owner(self.root/'state.sqlite'):pass
+    def test_malformed_config_fields_fail_validation_cleanly(self):
+        self.task()
+        for field,value in [('transport',None),('schedule',[]),('anchor',123)]:
+            config=json.loads(json.dumps(self.config))
+            if field=='transport':config[field]=value
+            elif field=='schedule':config['tasks'][0][field]=value
+            else:config['tasks'][0]['schedule'][field]=value
+            with self.subTest(field=field),self.assertRaises(ValueError):s.validate(config)
     def test_unknown_does_not_block_other_agent(self):
         self.task();self.task('b','beta.zzc');self.run_at(0)
         class Mixed(FakeSender):
