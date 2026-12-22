@@ -198,6 +198,8 @@ class DeepSeekHarnessDriver:
             stamp = stamp / 1000
             if stamp > time.time() + 1:
                 raise ValueError('future_native_event')
+            if stamp + .001 < context['submitted_at']:
+                raise ValueError('stale_native_event')
             if event.get('phase') == 'turn/start':
                 if not context.get('turn'):
                     context['turn'] = str(turn)
@@ -256,7 +258,8 @@ class DeepSeekHarnessDriver:
         process.wait(timeout=2)
 
     def _run(self, ident, body):
-        context = {}
+        context = {'submitted_at': time.time(),
+                   'dispatch_context': getattr(self, 'reconcile_context', lambda _: None)(ident)}
         process = None
         status = None
         fault = ""
@@ -264,9 +267,10 @@ class DeepSeekHarnessDriver:
             with self._lock:
                 sid = self._binding("session")
                 owner_fd = self._owner.fileno()
-            command = self.cmd + ["--profile", "headless", "--json"]
+            command = self.cmd + ["--profile", "headless"]
             if self.patch_path:
                 command += ["--patch", self.patch_path]
+            command += ["--json"]
             if sid:
                 command += ["--session-id", sid]
             command += ["-"]
@@ -337,6 +341,9 @@ class DeepSeekHarnessDriver:
                         "status": outcome, "outcome": outcome, "reason": detail,
                         **({"admitted_at": context['started_at'], "processed_at": context['ended_at']}
                            if native_complete and outcome != 'unknown' else {}),
+                        **({'native_evidence': {'client_id': ident, 'thread_id': context.get('session'),
+                             'turn_id': context.get('turn'), 'context': context['dispatch_context']}}
+                           if context['dispatch_context'] is not None else {}),
                     }, notify=False)
                     self._db.execute("UPDATE deliveries SET state=?,detail=?,terminal_cursor=?,ended_at=? WHERE id=?",
                                      (state, detail, cursor, context.get('ended_at') if native_complete else None, ident))

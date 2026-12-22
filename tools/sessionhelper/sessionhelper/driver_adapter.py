@@ -1072,15 +1072,19 @@ class DriverAdapter:
                 )
                 if ledger is not None:
                     terminal_outcome = self._receipt_terminal_outcome(receipt)
-                    if admitted and terminal_outcome is not None and self._which != 'codex':
+                    if admitted and self._which == 'deepseek-harness':
+                        # Harness receipts are released only after their native
+                        # event was consumed. Never bypass rejected native proof.
+                        persisted = ledger.lifecycle(command.delivery_id)
+                        if persisted is None or persisted['state'] != 'processed':
+                            self._transport_unknown(command, 'invalid_native_terminal', recover=False)
+                            return
+                    elif admitted and terminal_outcome is not None and self._which != 'codex':
                         persisted = ledger.lifecycle(command.delivery_id)
                         if (persisted is not None and persisted['state'] != 'processed'
                                 and persisted['error'] != 'turn_terminal_unknown'
                                 and persisted['state'] != 'admission_unknown'):
-                            occurred_at = (self.driver.native_terminal_time(command.delivery_id)
-                                           if self._which == 'deepseek-harness' else None)
-                            if self._which != 'deepseek-harness' or occurred_at is not None:
-                                ledger.record_completed(command.delivery_id, command.turn_id, terminal_outcome, occurred_at)
+                            ledger.record_completed(command.delivery_id, command.turn_id, terminal_outcome)
                     elif not admitted and str(receipt.detail).startswith(("session_unavailable:", "bound_thread_unavailable:")):
                         ledger.record_rejected(command.delivery_id)
                     elif not admitted:

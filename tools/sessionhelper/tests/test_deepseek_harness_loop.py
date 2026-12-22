@@ -210,11 +210,23 @@ class DeepSeekHarnessTests(unittest.TestCase):
                 self.assertTrue(not stat.exists() or stat.read_text().split()[2]=='Z')
 
     def test_durable_inbox_records_native_times(self):
+        self.check_durable_inbox('ok', 'processed')
+
+    def test_stale_native_times_cannot_ack(self):
+        self.fake.write_text(FAKE.replace('time.time()*1000', '(time.time()-3600)*1000'))
+        self.check_durable_inbox('ok', 'admission_unknown')
+
+    def test_rejected_native_terminal_cannot_use_receipt_fallback(self):
+        from sessionhelper.inbox import DeliveryInbox
+        with patch.object(DeliveryInbox, 'record_native_terminal', side_effect=ValueError('invalid proof')):
+            self.check_durable_inbox('ok', 'admitted', 'turn_terminal_unknown')
+
+    def check_durable_inbox(self, body, expected, error=None):
         from sessionhelper.config import Config
         from sessionhelper.driver_adapter import DriverAdapter
         from sessionhelper.inbox import DeliveryInbox
         did='dw-dlv_'+'b'*32
-        envelope={'body':'ok','meta':{'delivery_id':did,'delivery_ack_protocol':2,
+        envelope={'body':body,'meta':{'delivery_id':did,'delivery_ack_protocol':2,
                                     'processing_mode':'driver','ack_generation':1}}
         inbox=DeliveryInbox(str(self.root/'inbox.db'),session_name='timer-test')
         inbox.accept(did,envelope); inbox.claim_next()
@@ -227,9 +239,14 @@ class DeepSeekHarnessTests(unittest.TestCase):
         deadline=time.monotonic()+5
         while time.monotonic()<deadline:
             row=inbox.lifecycle(did)
-            if row['state']=='processed': break
+            if row['state']==expected and (error is None or row['error']==error): break
             time.sleep(.02)
-        self.assertEqual(row['state'],'processed')
+        self.assertEqual(row['state'],expected)
+        if error is not None:
+            self.assertEqual(row['error'], error)
+        if expected != 'processed':
+            self.assertIsNone(row['processed_at'])
+            return
         self.assertEqual(row['turn_outcome'],'completed')
         self.assertEqual(row['admitted_at'],self.driver.native_admission_time(did,'1'))
         self.assertEqual(row['processed_at'],self.driver.native_terminal_time(did))
