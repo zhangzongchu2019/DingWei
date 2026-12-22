@@ -153,6 +153,16 @@ class DriverAdapter:
         store = (os.path.join(self.cfg.state_dir, f"{which}-ledger.sqlite3") if getattr(self.cfg, "state_dir", "")
                  else os.path.join(os.path.expanduser("~"), f".dw-{which}-ledger.sqlite3"))
         model = getattr(self.cfg, "model", "")
+        if which == "deepseek-harness":
+            from .deepseekDriver import DeepSeekHarnessDriver
+            from .deepseek_profile import write_profile
+            return DeepSeekHarnessDriver(
+                store_path=store, cwd=cwd,
+                cmd=getattr(self.cfg, "cli_cmd", None) or ["dsh"],
+                timeout=getattr(self.cfg, "turn_terminal_timeout_seconds", 1800),
+                patch_path=write_profile(os.path.dirname(store), ipc_sock=self.cfg.mcp_ipc_sock,
+                                         model=model or "deepseek-flash"),
+            )
         if which == "claude":
             from .claudeDriver import ClaudeProtocolDriver, claude_command
             cmd = claude_command(getattr(self.cfg, "cli_cmd", None) or None)
@@ -196,7 +206,7 @@ class DriverAdapter:
                 return workdir if isinstance(workdir, str) and os.path.isabs(workdir) else None
             rpc = getattr(self.driver, "_rpc", None)
             proc = getattr(rpc, "_proc", None)
-        elif self._which in ("claude", "opencode"):
+        elif self._which in ("claude", "opencode", "deepseek-harness"):
             proc = getattr(self.driver, "_proc", None)
         else:
             return None
@@ -1036,6 +1046,9 @@ class DriverAdapter:
                 self._fail_admission(command.delivery_id)
                 self._finish_settled_command(command, "failed")
                 return
+            if admitted and receipt.state == "unknown" and self._which == "deepseek-harness":
+                self._transport_unknown(command, 'harness_outcome_unknown', recover=False)
+                return
             if not progress_admitted:
                 progress_admitted = self._observe_model_admission(command, receipt)
             if receipt.state in ("done", "failed"):
@@ -1064,7 +1077,10 @@ class DriverAdapter:
                         if (persisted is not None and persisted['state'] != 'processed'
                                 and persisted['error'] != 'turn_terminal_unknown'
                                 and persisted['state'] != 'admission_unknown'):
-                            ledger.record_completed(command.delivery_id, command.turn_id, terminal_outcome)
+                            occurred_at = (self.driver.native_terminal_time(command.delivery_id)
+                                           if self._which == 'deepseek-harness' else None)
+                            if self._which != 'deepseek-harness' or occurred_at is not None:
+                                ledger.record_completed(command.delivery_id, command.turn_id, terminal_outcome, occurred_at)
                     elif not admitted and str(receipt.detail).startswith(("session_unavailable:", "bound_thread_unavailable:")):
                         ledger.record_rejected(command.delivery_id)
                     elif not admitted:
@@ -1173,6 +1189,8 @@ class DriverAdapter:
         return self._admit_known_turn(command, turn_id)
 
     def _native_admission_time(self, delivery_id, turn_id):
+        if self._which == 'deepseek-harness':
+            return self.driver.native_admission_time(delivery_id, turn_id)
         if self._which=='claude':
             active=getattr(self.driver,'_active',None)
             if active is not None and active.envelope_id==delivery_id and active.turn_id==turn_id:

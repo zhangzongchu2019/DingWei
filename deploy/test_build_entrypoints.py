@@ -203,7 +203,7 @@ exit 1
         gate = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(gate)
         files = gate.inventory(ROOT)
-        self.assertEqual(len(files), 121)  # r70/r71 union109 + P2d withdrawal one + L01 two + L02 three + feishu-image slice1 three (B2/B3/B4: test_feishu_media, test_feishu_media_input, test_feishu_image_fullchain) + L05a one (test_lite_terminal) + null-ack-backfill one (test_null_ack_backfill) + slice2 one (test_feishu_media_post_v2).
+        self.assertEqual(len(files), 122)  # r73.1 的 121 个文件，加 DeepSeek Harness 驱动回归。
         self.assertIn('tools/sessionhelper/tests/test_lite_install.py', files)
         self.assertIn('tools/sessionhelper/tests/test_lite_package.py', files)
         for name in ('identity','oauth','profile'):

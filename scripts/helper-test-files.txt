@@ -16,6 +16,7 @@ tools/sessionhelper/tests/test_connection_claim_cancellation.py
 tools/sessionhelper/tests/test_connection_receive_quiescence.py
 tools/sessionhelper/tests/test_connection_reconnect_backoff.py
 tools/sessionhelper/tests/test_cwd_import.py
+tools/sessionhelper/tests/test_deepseek_harness_loop.py
 tools/sessionhelper/tests/test_daemon_identity.py
 tools/sessionhelper/tests/test_default_rules.py
 tools/sessionhelper/tests/test_default_rules_client.py
