@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "scheduler_id": "timer-main",
+  "sender": "timer.zzc",
+  "timezone": "America/Los_Angeles",
+  "transport": {
+    "python": "/home/dev/.local/sessionhelper-0301/bin/python",
+    "send_script": "/home/dev/.dingwei/send.py",
+    "socket": "/home/dev/.dingwei-dw123/dingwei-mcp.sock"
+  },
+  "tasks": []
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "scheduler_id": "timer-main",
+  "sender": "timer.zzc",
+  "timezone": "America/Los_Angeles",
+  "transport": {
+    "python": "/home/dev/.local/sessionhelper-0301/bin/python",
+    "send_script": "/home/dev/.dingwei/send.py",
+    "socket": "/home/dev/.dingwei-dw123/dingwei-mcp.sock"
+  },
+  "tasks": [
+    {
+      "id": "alpha-progress",
+      "enabled": false,
+      "target": "alpha.zzc",
+      "message": "请检查当前任务进展，报告阻塞事项。",
+      "misfire_grace_seconds": 120,
+      "schedule": {"type": "interval", "seconds": 7200, "anchor": "2026-12-23T08:00:00-08:00"}
+    },
+    {
+      "id": "beta-report",
+      "enabled": false,
+      "target": "beta.zzc",
+      "message": "请汇总本时段的完成事项、证据位置及下一步。",
+      "schedule": {"type": "daily", "times": ["06:30", "18:30"]}
+    },
+    {
+      "id": "alpha-once",
+      "enabled": false,
+      "target": "alpha.zzc",
+      "message": "请执行这次单独安排的检查，并回复结果。",
+      "schedule": {"type": "once", "at": "2026-12-23T12:00:00-08:00"}
+    }
+  ]
+}
