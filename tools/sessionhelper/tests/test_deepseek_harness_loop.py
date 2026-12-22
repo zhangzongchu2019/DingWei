@@ -12,7 +12,7 @@ from sessionhelper.deepseekDriver import DeepSeekHarnessDriver
 
 
 FAKE = r'''
-import json, os, sys, time
+import json, os, subprocess, sys, time
 from pathlib import Path
 body = sys.stdin.read()
 root = Path(os.environ['DSH_HOME'])
@@ -27,7 +27,11 @@ if body == 'malformed':
     emit([]); sys.exit(1)
 emit({'type':'status','phase':'turn_start','turn':1})
 emit({'type':'dingwei_native','sessionId':sid,'phase':'turn/start','turn':1,'time':time.time()*1000})
-if body == 'hang': time.sleep(60)
+if body in ('child-hang','child-done'):
+    code="import signal,time;from pathlib import Path;signal.signal(signal.SIGTERM,signal.SIG_IGN);Path('child.pid').write_text(str(__import__('os').getpid()));time.sleep(60)"
+    subprocess.Popen([sys.executable,'-c',code],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    while not Path('child.pid').exists(): time.sleep(.01)
+if body in ('hang','child-hang'): time.sleep(60)
 if body == 'missing': sys.exit(1)
 emit({'type':'tool_call','callId':'call-1','tool':'read_file','input':{'path':'hello.txt'}})
 emit({'type':'tool_result','callId':'call-1','status':'completed','result':'hello'})
@@ -188,6 +192,47 @@ class DeepSeekHarnessTests(unittest.TestCase):
         for _ in range(45):
             seen.update(e.data['ordinal'] for e in self.driver.events())
         self.assertEqual(seen,set(range(10020)))
+
+    def test_background_child_is_reaped_on_success_and_timeout(self):
+        for body in ('child-done','child-hang'):
+            with self.subTest(body=body):
+                pidfile=self.root/'child.pid'
+                if pidfile.exists(): pidfile.unlink()
+                self.driver.timeout=.3
+                self.driver.deliver(body,body)
+                receipt=self.wait(body)
+                self.assertEqual(receipt.state,'done' if body=='child-done' else 'unknown')
+                pid=int(pidfile.read_text())
+                stat=Path('/proc')/str(pid)/'stat'
+                deadline=time.monotonic()+2
+                while stat.exists() and stat.read_text().split()[2]!='Z' and time.monotonic()<deadline:
+                    time.sleep(.02)
+                self.assertTrue(not stat.exists() or stat.read_text().split()[2]=='Z')
+
+    def test_durable_inbox_records_native_times(self):
+        from sessionhelper.config import Config
+        from sessionhelper.driver_adapter import DriverAdapter
+        from sessionhelper.inbox import DeliveryInbox
+        did='dw-dlv_'+'b'*32
+        envelope={'body':'ok','meta':{'delivery_id':did,'delivery_ack_protocol':2,
+                                    'processing_mode':'driver','ack_generation':1}}
+        inbox=DeliveryInbox(str(self.root/'inbox.db'),session_name='timer-test')
+        inbox.accept(did,envelope); inbox.claim_next()
+        with patch.dict(os.environ, SH_DRIVER='deepseek-harness'):
+            adapter=DriverAdapter(Config(session_name='timer-test',key_id='test',secret='test',
+                                         state_dir=str(self.root/'state')),driver=self.driver)
+        adapter.delivery_lifecycle=inbox
+        adapter.start(); self.addCleanup(adapter.close_lane)
+        adapter.handle_delivery(envelope)
+        deadline=time.monotonic()+5
+        while time.monotonic()<deadline:
+            row=inbox.lifecycle(did)
+            if row['state']=='processed': break
+            time.sleep(.02)
+        self.assertEqual(row['state'],'processed')
+        self.assertEqual(row['turn_outcome'],'completed')
+        self.assertEqual(row['admitted_at'],self.driver.native_admission_time(did,'1'))
+        self.assertEqual(row['processed_at'],self.driver.native_terminal_time(did))
 
 
 if __name__=='__main__': unittest.main()

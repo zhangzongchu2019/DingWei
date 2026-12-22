@@ -137,14 +137,15 @@ class DeepSeekHarnessDriver:
                 detail += " turn=" + row["turn"]
             return DeliveryReceipt(envelope_id, state, "protocol", detail)
 
-    def _emit(self, ident, kind, text="", data=None):
+    def _emit(self, ident, kind, text="", data=None, *, notify=True):
         with self._lock:
             row = self._db.execute("SELECT turn FROM deliveries WHERE id=?", (ident,)).fetchone()
             event = SessionEvent(kind, text, data or {}, self._binding("session"),
                                  delivery_id=ident, turn_id=row[0] if row else "")
             cursor = self._db.execute("INSERT INTO events(payload) VALUES (?)",
                                       (json.dumps(asdict(event), ensure_ascii=False),)).lastrowid
-        self.on_activity()
+        if notify:
+            self.on_activity()
         return cursor
 
     def events(self, since=None):
@@ -309,6 +310,8 @@ class DeepSeekHarnessDriver:
             fault = type(exc).__name__
             self._terminate(process)
         finally:
+            # Headless 每轮结束后不保留工具后台进程；定时调度由平台负责。
+            self._terminate(process)
             if process and process.stdout:
                 process.stdout.close()
             final = context.get("final")
@@ -324,17 +327,23 @@ class DeepSeekHarnessDriver:
                 state, detail, outcome = "failed", "session_unavailable: harness startup failed", "failed"
             else:
                 state, detail, outcome = "unknown", "harness_outcome_unknown:" + (fault or "missing_terminal"), "unknown"
-            if isinstance(final, dict) and isinstance(final.get("text"), str) and final["text"]:
-                self._emit(ident, "assistant_text", final["text"])
-            cursor = self._emit(ident, "state_change", data={
-                "change": "turn_completed" if outcome != "unknown" else "delivery_transport_unknown",
-                "status": outcome, "outcome": outcome, "reason": detail,
-                **({"admitted_at": context['started_at'], "processed_at": context['ended_at']}
-                   if native_complete and outcome != 'unknown' else {}),
-            })
             with self._lock:
-                self._db.execute("UPDATE deliveries SET state=?,detail=?,terminal_cursor=?,ended_at=? WHERE id=?",
-                                 (state, detail, cursor, context.get('ended_at') if native_complete else None, ident))
+                self._db.execute('BEGIN IMMEDIATE')
+                try:
+                    if isinstance(final, dict) and isinstance(final.get("text"), str) and final["text"]:
+                        self._emit(ident, "assistant_text", final["text"], notify=False)
+                    cursor = self._emit(ident, "state_change", data={
+                        "change": "turn_completed" if outcome != "unknown" else "delivery_transport_unknown",
+                        "status": outcome, "outcome": outcome, "reason": detail,
+                        **({"admitted_at": context['started_at'], "processed_at": context['ended_at']}
+                           if native_complete and outcome != 'unknown' else {}),
+                    }, notify=False)
+                    self._db.execute("UPDATE deliveries SET state=?,detail=?,terminal_cursor=?,ended_at=? WHERE id=?",
+                                     (state, detail, cursor, context.get('ended_at') if native_complete else None, ident))
+                    self._db.execute('COMMIT')
+                except Exception:
+                    self._db.execute('ROLLBACK')
+                    self._db.execute("UPDATE deliveries SET state='unknown',detail='terminal_commit_failed' WHERE id=?", (ident,))
                 self._active = ""
                 self._proc = None
             self.on_activity()
