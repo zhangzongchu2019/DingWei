@@ -246,6 +246,9 @@ class DeepSeekHarnessTests(unittest.TestCase):
             self.assertEqual(row['error'], error)
         if expected != 'processed':
             self.assertIsNone(row['processed_at'])
+            next_receipt = self.driver.deliver('blocked-next', 'must not run')
+            self.assertEqual(next_receipt.state, 'failed')
+            self.assertIn('previous delivery unresolved', next_receipt.detail)
             return
         self.assertEqual(row['turn_outcome'],'completed')
         self.assertEqual(row['admitted_at'],self.driver.native_admission_time(did,'1'))

@@ -17,6 +17,7 @@ import threading
 import time
 
 from .contract import Capabilities, DeliveryReceipt, SessionEvent
+from .config import env_get, env_snapshot
 
 
 class DeepSeekHarnessDriver:
@@ -28,7 +29,7 @@ class DeepSeekHarnessDriver:
 
     def __init__(self, *, store_path, cwd, cmd=None, timeout=1800, patch_path=None):
         self.cwd = str(Path(cwd).resolve())
-        self.home = Path(os.environ.get("DSH_HOME", str(Path.home() / ".dsh"))).resolve()
+        self.home = Path(env_get("DSH_HOME", str(Path.home() / ".dsh"))).resolve()
         self.cmd = list(cmd or ["dsh"])
         self.patch_path = patch_path
         self.timeout = max(.1, float(timeout))
@@ -274,7 +275,7 @@ class DeepSeekHarnessDriver:
             if sid:
                 command += ["--session-id", sid]
             command += ["-"]
-            env = dict(os.environ, DSH_HOME=str(self.home))
+            env = dict(env_snapshot(), DSH_HOME=str(self.home))
             stderr_path = self.home / "sessionhelper-stderr.log"
             fd = os.open(stderr_path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
             os.chmod(stderr_path, 0o600)
@@ -359,6 +360,11 @@ class DeepSeekHarnessDriver:
         with self._lock:
             row = self._db.execute('SELECT started_at FROM deliveries WHERE id=? AND turn=?', (ident, turn)).fetchone()
             return row[0] if row else None
+
+    def reject_terminal(self, ident):
+        """Keep invalid ledger evidence quarantined across helper restarts."""
+        with self._lock:
+            self._db.execute("UPDATE deliveries SET state='unknown',detail='invalid_native_terminal' WHERE id=?", (ident,))
 
     def native_terminal_time(self, ident):
         with self._lock:

@@ -1077,6 +1077,7 @@ class DriverAdapter:
                         # event was consumed. Never bypass rejected native proof.
                         persisted = ledger.lifecycle(command.delivery_id)
                         if persisted is None or persisted['state'] != 'processed':
+                            self.driver.reject_terminal(command.delivery_id)
                             self._transport_unknown(command, 'invalid_native_terminal', recover=False)
                             return
                     elif admitted and terminal_outcome is not None and self._which != 'codex':
