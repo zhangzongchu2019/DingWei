@@ -1,0 +1,7 @@
+tests/dw05-acceptance/mutations/out/
+tests/dw05-acceptance/mutations/SUMMARY.md
+tests/dw05-acceptance/mutations/RUN-STATUS.json
+tests/dw05-acceptance/mutations/REPLACED-NOTE.json
+tests/dw05-acceptance/mutations/MANIFEST.sha256
+__pycache__/
+deploy/dw05/site.env
