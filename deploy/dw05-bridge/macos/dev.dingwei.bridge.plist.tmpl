@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  DingWei 0.5 bridge 常驻体 · macOS LaunchAgent 模板（基线：登录期间在线）。
+  这是 LaunchAgent，不是 LaunchDaemon：装在 ~/Library/LaunchAgents 下、以当前用户身份跑、不需要管理员。
+  本文件不含任何 token、凭据、env 值或地址；@@BRIDGE_BIN@@ 与 @@LOG_DIR@@ 由 install.sh 代入。
+  要「无人登录时也在线」须另装 LaunchDaemon（需要管理员）。
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>dev.dingwei.bridge</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>@@BRIDGE_BIN@@</string>
+    <string>run</string>
+  </array>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>KeepAlive</key>
+  <true/>
+
+  <key>ProcessType</key>
+  <string>Background</string>
+
+  <key>StandardOutPath</key>
+  <string>@@LOG_DIR@@/bridge.out.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>@@LOG_DIR@@/bridge.err.log</string>
+</dict>
+</plist>

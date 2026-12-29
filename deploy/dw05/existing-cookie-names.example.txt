@@ -1,0 +1,4 @@
+# 同域旧服务在用的 Cookie 名，一行一个；以 - 结尾的按前缀判。
+# 下面是示例。真名写进自己的清单，用 --prod-names 传进来。
+legacy_session            # 示例
+__Host-legacy-oauth-      # 示例：动态名，按前缀判

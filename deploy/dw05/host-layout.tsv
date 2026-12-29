@@ -1,0 +1,29 @@
+# DingWei 0.5 Hub 宿主落点清单 —— 机读单一真相源（DW05-CT-002）
+#
+# 字段：path <TAB> type <TAB> mode <TAB> owner <TAB> group <TAB> presence <TAB> purpose
+#   type     = dir | file
+#   mode     = 四位八进制绝对值，校验按等值判（不是按掩码判）
+#   presence = required（上线后必须存在）| runtime（由进程在运行期创建，存在即校验）
+#             | operator（由运维在上线时创建，含不入仓的值）
+#
+# uid/gid 固定为 2005:2005 —— 容器内进程以 --user 2005:2005 运行，与宿主属主同号，
+# 不靠 /etc/passwd 解析（静态二进制 + distroless，镜像里没有 passwd 条目可查）。
+/data/dingwei-dw05	dir	0750	dingwei-dw05	dingwei-dw05	required	0.5 数据根（落 /data）
+/data/dingwei-dw05/db	dir	0700	dingwei-dw05	dingwei-dw05	required	SQLite 主库目录；WAL 与 shm 必须与主库同目录同卷
+/data/dingwei-dw05/db/hub.db	file	0600	dingwei-dw05	dingwei-dw05	runtime	主库；首次启动由 Hub 创建
+/data/dingwei-dw05/db/hub.db-wal	file	0600	dingwei-dw05	dingwei-dw05	runtime	WAL；与主库同目录，MUST NOT 单独落在别的卷上
+/data/dingwei-dw05/db/hub.db-shm	file	0600	dingwei-dw05	dingwei-dw05	runtime	共享内存索引；与主库同目录
+/data/dingwei-dw05/state	dir	0700	dingwei-dw05	dingwei-dw05	required	运行期状态（非库）；容器内挂到 /data/state
+/data/dingwei-dw05/backup	dir	0700	dingwei-dw05	dingwei-dw05	required	备份根；只读取方向给备份脚本，Hub 不写
+/data/dingwei-dw05/backup/daily	dir	0700	dingwei-dw05	dingwei-dw05	required	每日在线备份落点（.backup 产出 + .sha256 + .meta）
+/data/dingwei-dw05/backup/drill	dir	0700	dingwei-dw05	dingwei-dw05	required	恢复演练工作区；演练自己造库自己恢复，全程只在本目录内动、不碰 db/（这只约束演练；数据回退本来就要写 db/，两件事别混）
+/data/dingwei-dw05/backup/quarantine	dir	0700	dingwei-dw05	dingwei-dw05	required	数据回退时被换下来的现库拷贝落在这里；它是事故现场唯一一份原件，权限与库同档，MUST NOT 靠 umask 现建
+/data/dingwei-dw05/image	dir	0750	root	root	required	镜像 tar 存档（按 digest 命名），镜像回退时 docker load 用
+/data/dingwei-dw05-src	dir	0700	@OPS_USER@	@OPS_USER@	operator	取码用的源码树（git 克隆，GB 级）；只经 Git 取码，构建以非 root 跑，故属主是运维账号而非 root；MUST NOT 落在 / 上
+/opt/dingwei	dir	0750	root	dingwei-dw05	required	0.5 脚本落点的父目录；install -d 连带建出时是 0755（-m 不作用于自动补建的上级），必须显式收紧到 0750 才过权限下限
+/opt/dingwei/dw05	dir	0750	root	dingwei-dw05	required	0.5 的脚本落点（代码，KB 级）；服务用户只读可执行，改不动
+/opt/dingwei/dw05/dw05-backup.sh	file	0750	root	dingwei-dw05	required	每日在线备份脚本；dingwei-dw05-backup.service 的 ExecStart 就指这里
+/opt/dingwei/dw05/dw05-restore-drill.sh	file	0750	root	dingwei-dw05	required	恢复演练脚本；在目标机上跑演练时用
+/etc/dingwei-dw05	dir	0750	root	dingwei-dw05	required	配置目录；只放两个 env 文件，体积以 KB 计
+/etc/dingwei-dw05/image.env	file	0644	root	root	operator	DW05_IMAGE=仓库@sha256:...（按 digest 钉死，无密钥，可被任何人读以便核对）
+/etc/dingwei-dw05/hub.env	file	0640	root	dingwei-dw05	operator	运行期环境与凭据；🔴 值永不入仓、不进镜像、不上对象存储

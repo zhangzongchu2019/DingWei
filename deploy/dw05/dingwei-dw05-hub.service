@@ -1,0 +1,83 @@
+[Unit]
+# DingWei 0.5 Hub —— 以容器常驻，宿主侧只在回环上发布（DW05-CT-003）。
+#
+# 🔴 三个容易写错、写错了判据就白写的地方，写在最前面：
+#
+#  ① **LimitNOFILE 管不到容器里的进程。** 本单元的 LimitNOFILE 只作用于
+#     ExecStart 起的那个 docker **客户端**进程；容器里的 dw05hub 由 dockerd 起，
+#     它的句柄上限来自 `docker run --ulimit nofile=...`。
+#     ⇒ 两处都写，并在 checks/check-unit-contract.sh 里分别判。
+#     只写单元那一处 = 判据达标而实际没限住，属「安全属性互相冒充」。
+#
+#  ② **MemoryMax 同理管不到容器。** 容器的 cgroup 挂在 docker 的 slice 下，
+#     不在本单元的 cgroup 里。内存硬上限由 `--memory` 给；本单元留
+#     MemoryAccounting=yes 只为让 `systemctl show` 能读到客户端侧的占用。
+#     （dw05-ops-baseline 的 DW05-OP-001-S04 要求「Hub 单元带 MemoryAccounting 与
+#     MemoryMax」，那条是按**裸进程**形态写的；容器形态下等价物是 --memory，
+#     两者不可互相顶替。）
+#
+#  ③ **容器内监听 0.0.0.0:8905 是要求的形状，不是疏忽。** 宿主侧由
+#     `--publish 127.0.0.1:8905:8905` 只在回环发布；若把容器内改成 127.0.0.1，
+#     docker 的转发连不上它。「不得有 0.0.0.0 监听」这条判据的作用域是**宿主 netns**。
+#     判法两半：静态判 ExecStart（check-unit-contract.sh）＋ 运行期判 ss（check-loopback-only.sh）。
+#     ⚠️ 静态那一半的边界要写准：它只在「有人**替换**那条发布映射」时拦得住；
+#     「原样留着它、另外**并列**加一条 `-p 0.0.0.0:9905:8905`」要靠把发布项全部解析出来才拦得住。
+Description=DingWei 0.5 Hub (container, loopback-published)
+Documentation=https://github.com/zhangzongchu2019/dingwei/tree/dw05
+Requires=docker.service
+After=docker.service network-online.target dw05-docker-network.service
+Wants=dw05-docker-network.service
+Wants=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=exec
+EnvironmentFile=/etc/dingwei-dw05/image.env
+# 上一次异常退出可能留下同名容器；减号前缀＝不存在也不报错。
+ExecStartPre=-/usr/bin/docker rm -f dingwei-dw05-hub
+ExecStart=/usr/bin/docker run --rm --name dingwei-dw05-hub \
+  --network dw05-net \
+  --publish 127.0.0.1:8905:8905 \
+  --user 2005:2005 \
+  --read-only \
+  --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m \
+  --cap-drop ALL \
+  --security-opt no-new-privileges \
+  --pids-limit 512 \
+  --memory 2g \
+  --memory-swap 2g \
+  --cpus 2 \
+  --ulimit nofile=65536:65536 \
+  --env GOTRACEBACK=all \
+  --mount type=bind,source=/data/dingwei-dw05/db,target=/data/db \
+  --mount type=bind,source=/data/dingwei-dw05/state,target=/data/state \
+  --env-file /etc/dingwei-dw05/hub.env \
+  --log-driver journald \
+  --log-opt tag=dingwei-dw05-hub \
+  ${DW05_IMAGE}
+ExecStop=/usr/bin/docker stop --timeout 30 dingwei-dw05-hub
+Restart=always
+RestartSec=3s
+KillSignal=SIGTERM
+# 比 docker stop 的 30s 宽 15s：让 docker 自己走完超时与 SIGKILL，
+# 而不是 systemd 先把客户端砍掉、留下一个孤儿容器。
+TimeoutStopSec=45s
+# 见文件头 ①：这一行只管 docker 客户端，容器里的上限由 --ulimit 给。
+LimitNOFILE=65536
+# 见文件头 ②：这一行只让客户端侧占用可读，容器内存硬上限由 --memory 给。
+MemoryAccounting=yes
+# 日志去向：journald，不落容器 json-file（json-file 会在 /srv/docker-data 下无声长大，
+# 且与宿主日志轮转脱节）。SyslogIdentifier 让 journalctl -t 能单独取到本服务。
+SyslogIdentifier=dingwei-dw05-hub
+StandardOutput=journal
+StandardError=journal
+# 🔴 这里**不写** Environment=GOTRACEBACK=all：单元的 Environment 只进 docker 客户端，
+#    进不到容器里的 dw05hub。它必须作为 `docker run --env GOTRACEBACK=all` 传（上面已给）。
+#    同理，本单元不写 ProtectSystem/PrivateTmp 之类的加固项——那些只加固 docker 客户端，
+#    对容器内进程一个字都不管，写上去只会让人误以为已经加固。容器侧的加固项是
+#    --read-only / --cap-drop ALL / --security-opt no-new-privileges / --pids-limit。
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

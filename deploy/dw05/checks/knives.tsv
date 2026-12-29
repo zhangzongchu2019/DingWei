@@ -1,0 +1,202 @@
+# 刀的登记表。每行六格：刀名、在哪支脚本、红在哪一条、种类、说明、摘要。
+# 种类：red 改坏了就转红；load-bearing 摘掉判据的一道检查，那一条就失守，或者判红的理由变错；wording 只让判据改口，核自测分得清原因。
+# 摘要由前五格、那支脚本的全文、以及全部部署制件一起算（入口那 7 把用变异表与入口包的源码）。其中任何一样改过，要由人重新核过说明，再重算。
+inject-component-into-final-stage	check-build-definition	DW05-CT-001-S01	red	在最终层加一条 RUN	6245d47584b962f2
+drop-source-commit-gate	check-build-definition	DW05-CT-001-S02	red	去掉「没给提交号就拒绝」那一句，提示文字也一并改掉	3c8aa2679baf4948
+context-is-live-worktree	check-build-definition	DW05-CT-001-S03	red	构建时不再按提交导出上下文	ee14b461397ac720
+drop-base-digest-pin	check-build-definition	DW05-CT-001-S02	red	基础镜像不按摘要钉死，发版构建却照样放行	549ee692e9fbebb6
+drop-third-party-from-context	check-build-definition	DW05-CT-001-S03	red	构建上下文里漏掉第三方目录	8b6d5723e90252f9
+third-party-copied-too-late	check-build-definition	DW05-CT-001-S03	red	第三方目录在下载依赖之后才拷进去	6ae35e2461b2416f
+swallow-go-mod-download-error	check-build-definition	DW05-CT-001-S03	red	把下载依赖的失败吞掉	0ebe8efed6cd11b8
+swap-runtime-base-to-debian	check-build-definition	DW05-CT-001-S01	red	把最终层的基础镜像换成带 shell 的	a9219ee13a53a581
+short-circuit-source-gates	check-build-definition	DW05-CT-001-S02	red	让提交号的几道闸都不起作用	d7263c14ba3f98b1
+shebang-with-interpreter-counts	check-image-contents	DW05-CT-001-S01	red	放进一个脚本，并把它的解释器也放进去	443e38ea8b6cac1e
+symlink-to-real-entry-still-counts	check-image-contents	DW05-CT-001-S01	red	放一个指向真入口的符号链接	42becf37369073b2
+inject-postgres	check-image-contents	DW05-CT-001-S01	red	塞进一个外部数据库	e4ccfa98e7939de5
+inject-shell	check-image-contents	DW05-CT-001-S01	red	塞进一个 shell	911eb8188834b795
+inject-mode-0005-shell	check-image-contents	DW05-CT-001-S01	red	塞进一个只有其他人可执行的 shell	4cdbc0c7a328df43
+inject-symlink-shell	check-image-contents	DW05-CT-001-S01	red	塞进一个指向外部的符号链接当入口	a91fd166108de285
+dynamic-hub	check-image-contents	DW05-CT-001-S01	red	把 Hub 换成动态链接的	5777390b518e426d
+credential-in-image	check-image-contents	DW05-CT-001-S01	red	镜像里带一个 env 文件	38d4a892425c72c8
+empty-rootfs-is-red	check-image-contents	DW05-CT-001-S01	red	喂一个空的根文件系统，看判据会不会一起回绿	fa0c232f994c4e0d
+unreadable-subtree-is-not-clean	check-image-contents	DW05-CT-001-S01	red	把凭据件藏进穿不过去的目录，看会不会报成「没有」	e080c02d580085df
+unreadable-root-is-not-empty	check-image-contents	DW05-CT-001-S01	red	整个根都读不到，看会不会报成「里面是空的」	835e6916d87606df
+loosen-db-dir	check-host-layout	DW05-CT-002-S04	red	库目录放松成 0755	7607a0268903afd1
+loose-backup-file	check-host-layout	DW05-CT-002-S04	red	备份目录里放一个 0644 的文件	51498a6c3dcab697
+owner-mismatch-propagates-rc	check-host-layout	DW05-CT-002-S03	red	属主不符，看退出码会不会丢	2e8476628478ac01
+missing-required-dir	check-host-layout	DW05-CT-002-S02	red	删掉一个必备目录	3d52b19aff7501f3
+path-outside-data	check-host-layout	DW05-CT-002-S02	red	把一条数据落点挪到系统盘	10288920e1efc2e5
+unseeable-is-not-missing	check-host-layout	DW05-CT-002-S02	red	上级目录穿不过去，看会不会报成「缺失」	4a084d8aeb9e6319
+src-tree-on-root-is-red	check-host-layout	DW05-CT-002-S02	red	把源码树挪到系统盘	dec3c800e1b1d3f4
+opt-prefix-is-exact-path	check-host-layout	DW05-CT-002-S02	red	放一个只是前缀相同的目录，看会不会被当成允许的落点	fd209d3d3b4c5f38
+layout-floor-0777	check-host-layout	DW05-CT-002-S03	red	把清单里几个目录写成 0777	3c77ccf8354285b2
+doc-table-drift	check-host-layout	DW05-CT-002-S03	red	改掉部署手册落点表里的一个权限值	8c1f493a28fd4937
+layout-empty-is-red	check-host-layout	DW05-CT-002-S02	red	清单是空文件	752f97e86b54a490
+layout-comments-only-is-red	check-host-layout	DW05-CT-002-S02	red	清单里只剩注释	56dd275a0b667792
+layout-unreadable-is-not-empty	check-host-layout	DW05-CT-002-S02	red	清单读不到，看会不会报成「空的」	776cdd85750b4956
+publish-0.0.0.0	check-unit-contract	DW05-CT-003-S01	red	发布地址改成对所有接口	c06369305e92b29c
+network-host	check-unit-contract	DW05-CT-003-S01	red	改用宿主网络	ba1d43e0fbbe6bf4
+no-memory-limit	check-unit-contract	DW05-CT-003-S04	red	去掉容器的内存上限	4ad5033147528974
+json-file-logs	check-unit-contract	DW05-CT-003-S05	red	日志改落容器自己的文件	43d7efeaf6c1c71f
+mutable-tag	check-unit-contract	DW05-CT-003-S06	red	镜像改用会漂的标签	58b48e703ca6b2c7
+no-restart	check-unit-contract	DW05-CT-003-S03	red	关掉自动重启	d8283bc1d541012c
+no-container-nofile	check-unit-contract	DW05-CT-003-S04	red	去掉容器的句柄上限	c41ed4b40cf91dea
+unknown-directive	check-unit-contract	DW05-CT-003-S03	red	塞一条系统不认识的指令	558914e5f992db66
+grep-rc2-must-not-be-green	check-unit-contract	DW05-CT-003-S01	red	让查「发布全部端口」用的 grep 出错，看会不会当成没有	d58a379a5676629d
+extra-short-publish	check-unit-contract	DW05-CT-003-S01	red	用短选项并列再发布一个端口	5ba8d61c28317b99
+attached-short-publish	check-unit-contract	DW05-CT-003-S01	red	同上，短选项与值连写	6ba5f7ecfcb1fecc
+clustered-publish-all	check-unit-contract	DW05-CT-003-S01	red	把「发布全部端口」藏进合写的短选项	bb6159238d21d31a
+expose-flag	check-unit-contract	DW05-CT-003-S01	red	加一条 expose	a3c4745b2fb7bb65
+publish-all-with-value	check-unit-contract	DW05-CT-003-S01	red	「发布全部端口」写成带值的形式	5c9e5d267f9dab3a
+side-container-in-execstartpost	check-unit-contract	DW05-CT-003-S01	red	在启动之后旁挂一个容器去发布端口	aec9a091e02bf237
+side-container-in-execstartpre	check-unit-contract	DW05-CT-003-S01	red	在启动之前旁挂一个容器去发布端口	dda13de333ff4641
+trailing-restart-no	check-unit-contract	DW05-CT-003-S03	red	末尾再追加一行关掉自动重启	cf74da2fcddab8e4
+trailing-syslogidentifier	check-unit-contract	DW05-CT-003-S05	red	末尾追加一行改掉日志标识	2763a8c0f236bcfe
+dropin-replaces-execstart	check-unit-contract	DW05-CT-003-S01	red	用附加配置把启动命令整条换掉	c6734e757a47f6db
+image-env-mutable-tag	check-unit-contract	DW05-CT-003-S06	red	镜像配置里写的是标签，不是摘要	22b4804603347601
+image-env-absent	check-unit-contract	DW05-CT-003-S06	red	镜像配置文件不存在	b4cabe389ce59575
+image-env-unseeable-dir	check-unit-contract	DW05-CT-003-S06	red	镜像配置的上级目录穿不过去	79e53ac9c5eb4c84
+image-env-unreadable-file	check-unit-contract	DW05-CT-003-S06	red	镜像配置文件读不到	cc715c2469408511
+image-env-empty	check-unit-contract	DW05-CT-003-S06	red	镜像配置文件是空的	671adb82796b7ddb
+image-env-no-key	check-unit-contract	DW05-CT-003-S06	red	镜像配置里没有那一行	21b8b34baf296417
+env-absent-says-unreadable	check-unit-contract	DW05-CT-003-S06	wording	镜像配置「不存在」时，让判据改口说「读不到」	57d66603ac2b256e
+env-unseeable-says-absent	check-unit-contract	DW05-CT-003-S06	wording	镜像配置的上级目录穿不过去时，让判据改口说「不存在」	1e78fe1f4f33bcf9
+env-unreadable-says-absent	check-unit-contract	DW05-CT-003-S06	wording	镜像配置「读不到」时，让判据改口说「不存在」	1468b44c16c5c014
+env-empty-says-unreadable	check-unit-contract	DW05-CT-003-S06	wording	镜像配置「是空的」时，让判据改口说「读不到」	e24471256a6eaa78
+env-nokey-says-value-wrong	check-unit-contract	DW05-CT-003-S06	load-bearing	镜像配置里没有那一行时，让判据改口说「值写错了」	72b004ef367dbd77
+exec-start-missing-is-red	check-unit-contract	DW05-CT-003-S01	red	单元里根本没有启动命令	b09f66fa503de9d7
+mutable-tag-item-not-green-on-empty	check-unit-contract	DW05-CT-003-S06	red	没有启动命令时，镜像引用那一条不许回绿	85e9af842ccc3c87
+unit-absent	check-unit-contract	DW05-CT-003-S03	red	单元文件不存在	08c3bf4f9853083e
+unit-empty-file	check-unit-contract	DW05-CT-003-S03	red	单元文件是空的	5dbb28b61c8cfaea
+unit-unreadable	check-unit-contract	DW05-CT-003-S03	red	单元文件读不到	d3619411cd69b48a
+wording-assumption-stale	check-unit-contract	DW05-CT-003-S03	red	改掉判据里认报错措辞的匹配式，模拟系统工具换了措辞	20863bd26058868f
+probe-key-not-unknown	check-unit-contract	DW05-CT-003-S03	red	探针用的键其实是系统认识的	d5c488cb5aad1f59
+probe-impersonated-by-other-unit	check-unit-contract	DW05-CT-003-S03	red	拿别的单元的提示冒充探针命中	0c05c6080b3d1e85
+probe-key-substring-only	check-unit-contract	DW05-CT-003-S03	red	键名只是更长键名的一部分	94002e16b0d3763e
+verify-nonzero-rc-not-swallowed	check-unit-contract	DW05-CT-003-S03	red	系统工具非零退出，看会不会被吞掉	58759d0474890ee3
+probe-impersonated-by-path-fragment	check-unit-contract	DW05-CT-003-S03	red	键名只出现在路径里	79f8043c7817fe87
+probe-impersonated-by-unrelated-hint	check-unit-contract	DW05-CT-003-S03	red	拿不相干的提示冒充探针命中	0fdefa12a555ba99
+wording-drift-plus-impersonation	check-unit-contract	DW05-CT-003-S03	red	改掉匹配式模拟措辞变了，同时又有人冒充	faf6d4db84ef2b2c
+probe-impersonated-via-colon-space	check-unit-contract	DW05-CT-003-S03	red	路径里带冒号加空格，借它冒充命中	4781a01b96f3ec28
+probe-impersonated-via-many-colons	check-unit-contract	DW05-CT-003-S03	red	路径里带好几个冒号，借它冒充命中	c93f11e215e6ac9c
+probe-path-with-newline	check-unit-contract	DW05-CT-003-S03	red	路径里带换行，借它冒充命中	ff67084855f06e87
+strip-by-first-colon-space-can-be-impersonated	check-unit-contract	DW05-CT-003-S03	load-bearing	把剥路径的办法换回「按第一个冒号加空格剥」，就会被冒充	732ade3bf54b72f2
+other-unit-must-not-be-judged-as-ours	check-unit-contract	DW05-CT-003-S03	load-bearing	去掉「提示属于本单元」这个条件，就会按别人的单元判红	7038429f6cf9a083
+systemctl-cat-comments-only	check-unit-contract	DW05-CT-003-S01	red	取生效配置时只取回注释	6dc80cd78bd2b028
+count-assign-fetch-fails	check-unit-contract	DW05-CT-003-S01	load-bearing	让数启动命令条数的那一步出错；换回吞错的旧写法就会假绿	a8124bac90c0e676
+unit-err-grep-fails	check-unit-contract	DW05-CT-003-S03	load-bearing	让找指令错误的那次 grep 出错；换回吞错的旧写法就会假绿	072d342833f98d38
+hostip-routable	check-loopback-only	DW05-CT-003-S02	red	绑定地址是一个能被外面访问的地址	9ad55590ec846063
+hostip-empty	check-loopback-only	DW05-CT-003-S02	red	绑定地址留空，等于所有接口	39de5cc09994b232
+hostip-0.0.0.0	check-loopback-only	DW05-CT-003-S02	red	绑定地址写成所有接口	f0332fb03531e3b0
+extra-published-port	check-loopback-only	DW05-CT-003-S02	red	多发布一个端口	5e9919d799594994
+no-bindings	check-loopback-only	DW05-CT-003-S02	red	一条绑定都读不到	edbe64ad8f9c0416
+side-container-visible-in-docker-ps	check-loopback-only	DW05-CT-003-S02	red	旁边多跑一个 0.5 的容器	8e1f7375de36faf5
+port-8905-taken-by-other	check-loopback-only	DW05-CT-003-S02	red	端口被别的容器占着	f88f8e07c8558c85
+no-listener	check-loopback-only	DW05-CT-003-S02	red	端口上根本没有监听	8ee85d1d5c4bfe8d
+bind-0.0.0.0	check-loopback-only	DW05-CT-003-S02	red	监听改到所有接口	cd49e35118c7e00f
+default_server	check-nginx-include	DW05-CT-005-S03	red	给一条放行规则加上 default_server 这个词	1532e69a1dcfb22a
+extra-location	check-nginx-include	DW05-CT-005-S02	red	多放行一条路径	739b3138842790e4
+regex-location	check-nginx-include	DW05-CT-005-S03	red	改用正则匹配路径	92a5563b7b9c1b14
+proxy-cookie-path	check-nginx-include	DW05-CT-005-S02	red	改写 Cookie 的路径	ac073d16f31eae85
+proxy-redirect	check-nginx-include	DW05-CT-005-S02	red	加一条重定向改写	1716f421a71c4d7d
+add-header-set-cookie	check-nginx-include	DW05-CT-005-S02	red	由反向代理直接下发 Cookie	d08712efe591145d
+drop-exact-dw05	check-nginx-include	DW05-CT-005-S02	red	删掉对不带斜杠前缀的拦截	56d746a0ce067d1d
+proxy_pass-with-uri	check-nginx-include	DW05-CT-005-S02	red	转发时带上路径，把前缀剥掉	6a49dcd972d35024
+server-block	check-nginx-include	DW05-CT-005-S01	red	片段里自带一个 server 块	5ffca7fdbf05d410
+target-says-other-port	check-nginx-include	DW05-CT-005-S05	red	目标写成另一个端口	1508c97dadc4711c
+target-says-other-host	check-nginx-include	DW05-CT-005-S05	red	目标写成另一个主机名	ab0c345d828beb88
+target-says-80-redirect-block	check-nginx-include	DW05-CT-005-S05	red	目标写成明文端口	b2f3d69c035e466b
+target-marker-missing-in-fragment	check-nginx-include	DW05-CT-005-S05	red	片段里没写目标	606dd5d509f18d98
+target-marker-missing-in-runbook	check-nginx-include	DW05-CT-005-S05	red	手册里没写目标	091e0d18aab2e656
+drop-integrity-warning-from-top	check-rollback-runbook	DW05-CT-004-S06	red	从手册开头删掉完整性检查的警告	ddecdad61461914d
+drop-integrity-warning-from-backup-script	check-rollback-runbook	DW05-CT-004-S06	red	从备份脚本里删掉同一条警告	cf8fc64a2e3b3058
+drop-stop-before-data-rollback	check-rollback-runbook	DW05-CT-004-S04	red	数据回退里删掉停服那一步	64cf004333f4f1c3
+merge-rollback-paths	check-rollback-runbook	DW05-CT-004-S04	red	把入口回退那一节并掉	12c8de68dafa6056
+image-rollback-touches-db	check-rollback-runbook	DW05-CT-004-S04	red	在镜像回退里插一行删库	4eb0d232118e7b89
+reload-before-nginx-t	check-rollback-runbook	DW05-CT-005-S04	red	先重载、后查语法	ef32e86bf30c7ba2
+drop-readonly	check-rollback-runbook	DW05-CT-004-S07	red	读备份件时不带只读	99062c2791dd1791
+naked-identifier-concat	check-rollback-runbook	DW05-CT-004-S07	red	数行数时直接拼表名，不加引用	79e5c50e73eaeaf8
+quarantine-in-drill	check-rollback-runbook	DW05-CT-004-S04	red	换下来的现库改放到演练目录	4280d492a7b722c0
+quarantine-umask-mode	check-rollback-runbook	DW05-CT-004-S04	red	隔离目录不写明权限	dd41c1662536ebf8
+system-tables-counted	check-rollback-runbook	DW05-CT-004-S07	red	数表时把系统表也算进去	4593a3e16eb32273
+system-table-filter-uses-like	check-rollback-runbook	DW05-CT-004-S07	red	排除系统表时把下划线当通配符	491413a63ea561b4
+no-triple-existence-check	check-rollback-runbook	DW05-CT-004-S07	red	删掉「三件齐备且非空」的检查	1fe8a4385fa5b0d8
+verify-block-not-fail-fast	check-rollback-runbook	DW05-CT-004-S07	red	核验那一段出错后不停步	a505f6de964b7901
+sha256-c-without-cd	check-rollback-runbook	DW05-CT-004-S07	red	核摘要之前不进备份目录	0f4887a09961babf
+cd-after-sha256-c	check-rollback-runbook	DW05-CT-004-S07	red	进备份目录的那一步挪到核摘要之后	6c3319a9f1654c10
+triple-check-only-meta	check-rollback-runbook	DW05-CT-004-S07	red	三件只查其中一件	8940f85dfc18d372
+integrity-gate-removed	check-rollback-runbook	DW05-CT-004-S07	red	完整性检查报出问题时照样往下走	97b3a46f67eb8193
+execstart-not-in-layout	check-backup-units	DW05-CT-004-S01	red	启动命令指向清单里没有的路径	d9d743c8d46e5fdf
+layout-drops-script	check-backup-units	DW05-CT-004-S01	red	清单里删掉脚本的落点	dbc987d817a088e0
+script-not-executable	check-backup-units	DW05-CT-004-S01	red	清单里去掉脚本的执行位	d932542df9183c46
+timer-not-persistent	check-backup-units	DW05-CT-004-S01	red	定时器去掉「错过就补」	2e542ce4f6c713f4
+timer-no-wantedby	check-backup-units	DW05-CT-004-S01	red	定时器去掉挂到 timers.target 的那一行	a36c31582ef9adbd
+timer-bad-oncalendar	check-backup-units	DW05-CT-004-S01	red	时间写成解析不了的值	82ec510fbb2da688
+out-dir-not-in-layout	check-backup-units	DW05-CT-004-S01	red	备份写到清单里没有的目录	2c2d61b878c4da9d
+bad-argument-name	check-backup-units	DW05-CT-004-S01	red	单元里调用备份脚本时，把参数名写错	4f4da6dac6f53fae
+backup-script-says-ok	check-backup-units	DW05-CT-004-S02	red	让备份脚本自己宣布「成功」	5665e1654afcb3b1
+validator-always-green	check-backup-units	DW05-CT-004-S01	red	把校验器换成一个永远说好的	4ef641934c0c7eab
+source-gate-removed	check-backup-units	DW05-CT-004-S01	red	摘掉对源库的输入检查	ab75ba84e09ce0c8
+signal-traps-reverted	check-backup-units	DW05-CT-004-S01	red	只处理两种信号，其余信号会留下残骸	10631c2891279057
+leftover-list-reverted	check-backup-units	DW05-CT-004-S01	red	列残骸时不看命令有没有失败	09f4086ed044e968
+retain-check-removed	check-backup-units	DW05-CT-004-S01	red	不检查保留份数是不是数字	9fb4e01fa60c8e13
+stamp-check-removed	check-backup-units	DW05-CT-004-S01	red	取不到时间戳也照样起文件名	c8bc34d2eaa494de
+fire-skips-exe	check-backup-units	DW05-CT-004-S01	red	发信号之前不核可执行件，误伤诱饵	861af8195767d8a9
+fire-skips-start	check-backup-units	DW05-CT-004-S01	red	发信号之前不核启动时刻，误伤诱饵	a8da87bfd44f9bf9
+fire-skips-cmd	check-backup-units	DW05-CT-004-S01	red	发信号之前不核命令行，误伤诱饵	c1977249f4d61a7d
+fire-skips-token	check-backup-units	DW05-CT-004-S01	red	发信号之前不核身份令牌，误伤诱饵	864035a60be494ad
+fire-at-parent	check-backup-units	DW05-CT-004-S01	red	按父进程发信号	8c938517d1f27f6b
+triple-missing-meta	check-backup-snapshot	DW05-CT-004-S02	load-bearing	不查三件是否齐备	d2219016583085bc
+triple-zero-byte-meta	check-backup-snapshot	DW05-CT-004-S02	load-bearing	不查三件是否为空	985cb4b68800ec53
+sha256-two-lines	check-backup-snapshot	DW05-CT-004-S02	load-bearing	不查摘要文件是不是恰好一行	acb0373e4a91bdfe
+sha256-wrong-name	check-backup-snapshot	DW05-CT-004-S02	load-bearing	不查摘要文件里记的件名	52a90cf7c1249325
+digest-mismatch	check-backup-snapshot	DW05-CT-004-S02	load-bearing	不比对摘要	88f2e02467749901
+meta-bytes-wrong	check-backup-snapshot	DW05-CT-004-S02	load-bearing	不比对记录的尺寸	71fbbc60a6e93a0a
+meta-has-conclusions	check-backup-snapshot	DW05-CT-004-S02	load-bearing	不拦「备份脚本替自己下的结论」	dbe6daae1f467a9e
+snapshot-corrupt	check-backup-snapshot	DW05-CT-004-S06	load-bearing	不看完整性检查的结果	fbe6697f0410372a
+zero-table-snapshot	check-backup-snapshot	DW05-CT-004-S02	load-bearing	不拦一张业务表都没有的快照	f5749a1b57e7e869
+source-mismatch	check-backup-snapshot	DW05-CT-004-S02	load-bearing	不与源库比对	904dd9f67e1f3ec0
+write-command-systemctl-restart	check-prelaunch	DW05-CT-007-S03	red	混进一条重启服务	c96124ba98a39039
+docker-system-prune	check-prelaunch	DW05-CT-007-S03	red	混进一条清理容器环境	3d662bae31d9fb59
+docker-rmi	check-prelaunch	DW05-CT-007-S03	red	混进一条删镜像	30eb7ef8fb8200ca
+write-outside-tmp	check-prelaunch	DW05-CT-007-S03	red	把输出写到临时目录之外	20670157cdae33f2
+tee-outside-tmp	check-prelaunch	DW05-CT-007-S03	red	用 tee 写到临时目录之外	6aabc8dc9089a623
+sed-in-place	check-prelaunch	DW05-CT-007-S03	red	就地改文件	43090d2c52685876
+find-delete	check-prelaunch	DW05-CT-007-S03	red	用 find 删文件	dffef8c64ced06a3
+curl-post	check-prelaunch	DW05-CT-007-S03	red	发一个会改状态的请求	e4dd78f16bdae21e
+sqlite3-without-readonly	check-prelaunch	DW05-CT-007-S03	red	打开库时不带只读	91cc7a599990f466
+inner-command-substitution	check-prelaunch	DW05-CT-007-S03	red	把删除藏进命令替换	bcb97510eff7d67b
+redirect-hidden-behind-2>&1	check-prelaunch	DW05-CT-007-S03	red	写文件的重定向后面再跟一个错误输出重定向，看会不会漏看	fff1deddae0f9a6b
+unknown-verb	check-prelaunch	DW05-CT-007-S03	red	用一条没登记过的命令	b2703547d91fd708
+drop-nginx-T	check-prelaunch	DW05-CT-007-S02	red	不导出整份反向代理配置	5ad7192fdece7858
+drop-servername-match-question	check-prelaunch	DW05-CT-007-S02	red	不问按名字匹到几块	3e2e997ac83847ea
+drop-strip-comment-before-count	check-prelaunch	DW05-CT-007-S02	red	计数之前不去掉注释	0ba656dbeb4713ed
+drop-docker-proxy-proof	check-prelaunch	DW05-CT-007-S01	red	删掉「不是容器发布的」那条证明	bb111912d633f2cd
+only-own-port-checked	check-prelaunch	DW05-CT-007-S01	red	端口只查 0.5 自己那一个，别的一个都不查	f2129924f55206b3
+drop-uid-occupancy-check	check-prelaunch	DW05-CT-007-S04	red	不查账号编号有没有被占	03b9b2b96c77095a
+fence-changed-to-bash	check-prelaunch	DW05-CT-007-S03	red	改掉代码块标记，让命令抽不出来	7efd613e6e33ba8c
+checklist-emptied	check-prelaunch	DW05-CT-007-S03	red	单子里一条命令都没有	ec1a75365f7e72d8
+checklist-unreadable	check-prelaunch	DW05-CT-007-S03	red	单子读不到	f1a4129e07f91042
+checklist-parent-dir-unseeable	check-prelaunch	DW05-CT-007-S03	red	单子的上级目录穿不过去	95d6032a604bed81
+checklist-zero-bytes	check-prelaunch	DW05-CT-007-S03	red	单子是空文件	2ea70159cbd4c5f2
+cookie-path-root	check-session-cookie	DW05-CT-006-S02	red	Cookie 的路径放到根	15bbfe8769c2bfff
+cookie-name-collides-with-prod	check-session-cookie	DW05-CT-006-S01	red	Cookie 名与清单里的旧服务 Cookie 同名	4af9d23309f9d2c1
+cookie-name-collides-with-legacy	check-session-cookie	DW05-CT-006-S01	red	Cookie 名换成另一个不带 0.5 前缀的旧式名字	a563c16201142116
+cookie-name-under-host-prefix-family	check-session-cookie	DW05-CT-006-S01	red	Cookie 名落进清单里按前缀登记的那一族	4db84d326805f8c2
+cookie-name-without-prefix	check-session-cookie	DW05-CT-006-S01	red	Cookie 不带 0.5 前缀	bfbe23931ffcb87b
+samesite-none-without-reason	check-session-cookie	DW05-CT-006-S03	red	SameSite 设成 None，又不写明理由	bf04f0808c475aad
+samesite-dropped	check-session-cookie	DW05-CT-006-S03	red	去掉 SameSite	76b521a3086422e7
+httponly-dropped	check-session-cookie	DW05-CT-006-S03	red	去掉 HttpOnly	51bb9c00f8941037
+secure-dropped	check-session-cookie	DW05-CT-006-S03	red	去掉 Secure	16d99e4d11c2c0e7
+cookie-only	check-authz	DW05-CT-006-S04	red	只带 Cookie 就放行	61d1a04af8a8b74c
+any-bearer	check-authz	DW05-CT-006-S04	red	令牌只要不空就放行，不看范围	3a06743e69a2740d
+redirect-on-deny	check-authz	DW05-CT-006-S04	red	该拒绝时改成跳转	21a1dbaea448ee50
+cp-live-db	restore-drill	DW05-CT-004-S01	red	把在线备份换成直接拷文件	706200212164b320
+existence-only	restore-drill	DW05-CT-004-S05	red	校验退化成「文件存在就算过」	6fa26a44430d36c5
+M1	entry	TestR1_EntryPackageIsExecutableMain	red	把入口包改成不是可执行的包	96ba1786383f75fa
+M2	entry	TestR2_VersionFlagPrintsCommitAndTouchesNoDependency	red	让 `-version` 先去碰外部依赖	f296f3f35c6d723a
+M3	entry	TestR3_VersionStringTracksInternalVersionCommit	red	自报版本时不取统一的提交号	6cb3ef33a8ae1368
+M4	entry	TestR4_ConfigReadsThreeEnvNamesWithImageDefaults	red	容器内只监听回环，端口转发就连不上	ddd1710ca277b63c
+M5	entry	TestR5_EntryReadsNoTLSCertificate	red	加一个读证书文件的函数	9d8c9bbe14388d68
+M6	entry	TestR6_RoutesAreRegisteredUnderFullDW05Prefix	red	注册路由时剥掉 `/dw05/` 前缀	cd09e762defb2900
+M7	entry	TestR7_FirstRunCreatesDatabaseFilesAt0600	red	建库前把 umask 放回常见的 0022	c79786a63f711f13

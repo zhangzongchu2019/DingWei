@@ -1,0 +1,19 @@
+[Unit]
+# 0.5 专用 docker 网络。
+#
+# 幂等：网络已存在时 `docker network create` 会报 already exists 并返回非零，
+# 所以用 inspect 先探一次；两条都失败才算真失败。
+Description=Create the dedicated docker network for DingWei 0.5 Hub
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# --internal 不能用：容器要能出网（飞书回调等）。收窄到「自己一张网」已是本层能给的边界。
+ExecStart=/bin/sh -c '/usr/bin/docker network inspect dw05-net >/dev/null 2>&1 || /usr/bin/docker network create --driver bridge --opt com.docker.network.bridge.enable_icc=false dw05-net'
+# icc=false：即便将来有人把别的容器显式加进这张网，容器之间也不能互相直连。
+# 宿主到容器的发布端口不受 icc 影响，0.5 的 127.0.0.1:8905 照常可达。
+
+[Install]
+WantedBy=multi-user.target

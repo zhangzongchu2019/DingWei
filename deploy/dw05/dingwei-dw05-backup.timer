@@ -1,0 +1,15 @@
+[Unit]
+Description=Daily online backup for DingWei 0.5 Hub
+Documentation=https://github.com/zhangzongchu2019/dingwei/tree/dw05
+
+[Timer]
+OnCalendar=*-*-* 03:17:00 UTC
+# 机器睡过了就补一次，不要静默跳过整天。
+Persistent=true
+# 再抖 0–300 秒，避免与同机其它 timer 同秒起跑。
+RandomizedDelaySec=300
+AccuracySec=1min
+Unit=dingwei-dw05-backup.service
+
+[Install]
+WantedBy=timers.target

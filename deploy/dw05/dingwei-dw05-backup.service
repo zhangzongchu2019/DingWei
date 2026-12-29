@@ -1,0 +1,27 @@
+[Unit]
+# 0.5 Hub 的每日在线备份（DW05-CT-004-S01、S02）。
+# 🔴 它**不停服**：走 SQLite 在线备份接口，与写入方协调着取一致快照。
+#    这也是为什么本单元没有 ExecStartPre=systemctl stop ——
+#    「停服再 cp」既慢又没必要，而「不停服直接 cp」是错的。
+Description=DingWei 0.5 Hub online backup
+Documentation=https://github.com/zhangzongchu2019/dingwei/tree/dw05
+After=dingwei-dw05-hub.service
+
+[Service]
+Type=oneshot
+User=dingwei-dw05
+Group=dingwei-dw05
+Nice=19
+IOSchedulingClass=idle
+UMask=0077
+ExecStart=/opt/dingwei/dw05/dw05-backup.sh --db /data/dingwei-dw05/db/hub.db --out /data/dingwei-dw05/backup/daily --retain 14
+# 只让它写备份目录，别的地方一律只读。
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+ReadWritePaths=/data/dingwei-dw05/backup /data/dingwei-dw05/db
+SyslogIdentifier=dingwei-dw05-backup
+
+[Install]
+WantedBy=multi-user.target
