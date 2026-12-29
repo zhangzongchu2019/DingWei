@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -46,7 +46,7 @@
+ EXPLAINABLE = {'accepted', 'stored', 'given'}
+ KEY_FIELDS = ('recipient', 'msg_id', 'device')
+ OUTCOMES = ('authority_unreachable', 'handoff_found', 'undelivered_queue_ok',
+-            'undelivered_queue_lost', 'undelivered_pending_intent')
++            'undelivered_queue_lost')
+ 
+ # 每个结果只许它自己那一个动作（S02 结果三的三个有动作子支一一绑死）。
+ OUTCOME_ACTION = {

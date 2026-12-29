@@ -1,0 +1,12 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -1404,8 +1404,7 @@
+         # 🔴 期望「无动作」的结果带**任何**动作即红，含不在三个已知取值里的
+         # 杜撰值。这一条与「有动作却没有结果取值即红」是一对：少了它，
+         # handoff_found 配一个杜撰动作会全绿（结果二本身只查 state）。
+-        if OUTCOME_ACTION.get(outcome) == 'none' and \
+-                action not in (None, 'none'):
++        if False:
+             finding('reconcile_three_branches',
+                     f"msg {mid} 结果 {outcome} 本该不做任何动作，却带着动作 "
+                     f"{action}（S02 结果一与结果二都只更新状态）")

@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -962,7 +962,7 @@
+                    if d.get('receipt_id') == rid]
+         if not claimed:
+             out.append(('reconcile_three_branches',
+-                        f"msg {mid} [J-HIDE-RECEIPT] 对齐后的事实里凭据 {rid!r}"
++                        f"msg {mid} （已撤下）对齐后的事实里凭据 {rid!r}"
+                         f"（设备 {j.get('device')!r}）本轮之前就在，快照却整个"
+                         f"没有它——旧凭据一条都不许被隐去，撤绑那种也算"))
+             continue

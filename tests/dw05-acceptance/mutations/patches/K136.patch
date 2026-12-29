@@ -1,0 +1,13 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -1696,8 +1696,8 @@
+                 f"{capture_record_digest(cap_blk)}）——换输入、换来源或改输出，"
+                 f"都 MUST 在这里被顶翻")
+         att_bad, att_prereq = check_capture_attestation(blk, text, cfg)
+-        attestation_notes += [f'{f}（thresholds.{key}）'
+-                              for f in att_bad + att_prereq]
++        findings += [f'{f}（thresholds.{key}）' for f in att_bad]
++        attestation_notes += [f'{f}（thresholds.{key}）' for f in att_prereq]
+         if blk.get('boundary_sample_sha256') != digest:
+             findings.append(
+                 f"S16: thresholds.{key} 钉的样本摘要 "

@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -785,7 +785,7 @@
+                     f'S16: thresholds.{key} 的捕获记录自摘要对不上'
+                     f'（留档 {cap_blk.get("record_sha256")}／重算 '
+                     f'{capture_record_digest(cap_blk)}）')
+-            if not cap_blk.get('entry') or not cap_blk.get('method'):
++            if False:
+                 out.append(
+                     f'S16: thresholds.{key} 写成已实测，却没留**采集来源**'
+                     f'（capture.entry／capture.method）——读数出自哪里 MUST 可查')

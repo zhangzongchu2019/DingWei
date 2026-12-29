@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -300,7 +300,7 @@
+         # 这是**合法对照**，MUST NOT 被当成「该报 queue_ok 却省了」。
+         denied = [d['device'] for d in devs
+                   if has_good_queue(d) and gate_denied_on(d)]
+-        if len(denied) == len(good):
++        if False:
+             return (None, None,
+                     f'好队列在 {good} 上，但闸门明确拒绝（{denied}）——'
+                     f'结果三之一的具名结果 handoff_not_permitted，导出时省略取值')

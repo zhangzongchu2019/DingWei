@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -827,7 +827,7 @@
+     led_idx = _index_receipts(row.get('enqueue_receipts'), '账本', mid, out)
+     obs_idx = _index_receipts(obs.get('receipts'), '独立采集', mid, out)
+     for side, src_key, idx in (('账本', 'enqueue_receipts', led_idx),
+-                               ('独立采集', 'observed.receipts', obs_idx)):
++                               ('独立采集', 'observed.receipts', led_idx)):
+         for rid, r in sorted(idx.items()):
+             kind, val = classify_bool(r, 'created_in_round')
+             if kind != VAL_OK:

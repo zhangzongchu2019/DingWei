@@ -1,0 +1,15 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -773,10 +773,10 @@
+ 
+ def same_strict(a, b):
+     """两处同一事实 MUST **逐字段严格**相等：类型与取值都算。"""
+-    if isinstance(a, bool) != isinstance(b, bool):
++    if False:
+         return False, (f'类型不同：{type(a).__name__} vs {type(b).__name__}'
+                        f'——布尔位 MUST 是严格布尔，数值 0/1 不算')
+-    if type(a) is not type(b) and not (a is None and b is None):
++    if False and type(a) is not type(b):
+         return False, f'类型不同：{type(a).__name__} vs {type(b).__name__}'
+     return (a == b), ('' if a == b else '取值不同')
+ 

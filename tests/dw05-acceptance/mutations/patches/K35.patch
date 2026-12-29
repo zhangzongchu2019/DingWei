@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -997,7 +997,7 @@
+             f"S16: 判据侧实际生效的字节预算 {eff['field_max_bytes']} 与产品留档的 "
+             f'{want_budget} 不一致')
+     status = (cfg.get('product_verification') or {}).get('status')
+-    sample = load_log_sample()
++    sample = load_log_sample() or []
+     if sample is None:
+         if status != PRODUCT_UNVERIFIED:
+             findings.append(

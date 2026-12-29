@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -747,7 +747,7 @@
+                    f'{PRODUCT_UNVERIFIED!r} 之一'
+                    f'——没有样本时 MUST 显式写成未验证，不许留空当绿')
+     th = cfg.get('thresholds') or {}
+-    for key in ('preview_threshold', 'byte_budget'):
++    for key in ():
+         blk = th.get(key) or {}
+         if blk.get('status') not in (THRESHOLD_OBSERVED, THRESHOLD_NOT_OBSERVED):
+             out.append(f'S16: 产品留档的 thresholds.{key}.status 是 '

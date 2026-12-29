@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_product_acceptance.py
++++ b/tests/dw05-acceptance/harness/dw05_product_acceptance.py
+@@ -34,7 +34,7 @@
+     rep = declared.product_verification_report(product, sample=sample)
+     status = rep['status']
+     if status == declared.PRODUCT_FAILED:
+-        rc = 1
++        rc = 2
+     elif rep.get('prereq'):
+         rc = 2
+     elif RANK.get(status, -1) < RANK.get(require, 2):

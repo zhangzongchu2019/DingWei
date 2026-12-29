@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -769,7 +769,7 @@
+             cap_blk = blk.get('capture') or {}
+             # 🔴 捕获记录里的**受控输入**要与留档那一对一致，并且它自己要自洽：
+             #    三样（输入／原始输出／来源）绑在一条记录上，记录有自摘要。
+-            if want_inputs is not None and cap_blk.get('inputs') != want_inputs:
++            if False:
+                 out.append(
+                     f'S16: thresholds.{key} 的捕获记录里 inputs 是 '
+                     f'{cap_blk.get("inputs")!r}，按生效配置应当是 '

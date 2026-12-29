@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -926,7 +926,7 @@
+             if not isinstance(val, str):
+                 continue
+             body, fp = val, ''
+-            if fp_pre and fp_pre.strip() and fp_pre.strip() in val:
++            if False:
+                 head, _, tail = val.rpartition(fp_pre.strip())
+                 if head and re.fullmatch(r'[0-9a-f]*', tail or ''):
+                     body, fp = head.rstrip(), tail

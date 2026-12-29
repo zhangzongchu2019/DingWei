@@ -1,0 +1,20 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -858,7 +858,7 @@
+             tail = value[i + 2:]
+             picked = None
+             fallback = None
+-            for width in (4, 5, 6):
++            for width in (6, 5, 4):
+                 run = re.match(r'[0-9a-f]{%d}' % width, tail)
+                 if not run:
+                     continue
+@@ -868,7 +868,7 @@
+                     continue
+                 if fallback is None:
+                     fallback = (ch, width)
+-                if unicodedata.category(ch) == 'Cf':
++                if False:
+                     picked = (ch, width)
+                     break
+             picked = picked or fallback

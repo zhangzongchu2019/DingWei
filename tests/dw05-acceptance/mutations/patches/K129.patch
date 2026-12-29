@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -1756,7 +1756,7 @@
+                 'status_ceiling': PRODUCT_STATUS_CEILING,
+                 'ceiling_reason': STATUS_CEILING_REASON,
+                 'budget_not_observed': pv.get('budget_not_observed')}
+-    want_status = PRODUCT_PARTIAL
++    want_status = PRODUCT_PARTIAL if not_observed else PRODUCT_VERIFIED
+     status = PRODUCT_FAILED if findings else want_status
+     if not findings and declared_status not in (want_status,
+                                                PRODUCT_UNVERIFIED):

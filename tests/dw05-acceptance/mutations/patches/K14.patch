@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -298,7 +298,7 @@
+ #   默认预算 128 字节 → **光靠长输入顶不破**，「放不下」那一支必须收紧预算来造
+ 
+ # PREVIEW_MAX_CODEPOINTS 是预览上限，单位 **Unicode 码点**（不是字节、不是字形簇）。
+-PREVIEW_MAX_CODEPOINTS = 6
++PREVIEW_MAX_CODEPOINTS = 8
+ # SERIALIZED_FIELD_MAX_BYTES 是**最终序列化出来**那个字段的字节预算：转义之后
+ # 仍须成立，且转义后的预览、标记与指纹三者一并算在它之内。
+ SERIALIZED_FIELD_MAX_BYTES = 128

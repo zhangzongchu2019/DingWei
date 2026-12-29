@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -1450,7 +1450,7 @@
+                             f"{[r.get('device') for r in lost]}）——按 S02 的"
+                             f"优先级它本该落在结果三之二（S11）上，两支不得同时成立")
+                 # 触发键必须真的成立：拿不出 confirmed 假且 eligible 真的意图即红。
+-                if not resumable_intents(row):
++                if False:
+                     finding('reconcile_three_branches',
+                             f"msg {mid} [S24-TRIGGER] 报 S24 却没有 confirmed 假"
+                             f"且 eligible 真的待投意图（触发键不成立，S24）")

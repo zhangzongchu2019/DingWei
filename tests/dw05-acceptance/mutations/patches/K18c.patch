@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -1306,7 +1306,7 @@
+     out = []
+     facts = row.get('branch_facts')
+     if facts is None:
+-        if outcome in THIRD_RESULT_OUTCOMES:
++        if False:
+             out.append(('reconcile_three_branches',
+                         f"msg {mid} 报了结果三的 {outcome}，却没有导出选支前的"
+                         f"全设备事实（无法独立复算该选哪一支）"))

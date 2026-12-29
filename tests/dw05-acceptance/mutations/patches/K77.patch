@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -510,7 +510,7 @@
+ 
+     已经定下来的那一支底下，缺失位一律**排除**（不适用位不进判定）。
+     """
+-    if determined_branch(row) is not None:
++    if False:
+         return []
+     slots = []
+     for i, d in enumerate(_facts_devs(row)):

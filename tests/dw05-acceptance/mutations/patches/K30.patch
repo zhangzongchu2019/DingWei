@@ -1,0 +1,20 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -388,7 +388,7 @@
+                 out.append(('reconcile_three_branches',
+                             f"msg {mid} [SEQ-MISSING] 设备 {name} 的坏记录"
+                             f"没有可查的失效次序"))
+-            elif skind == VAL_ILLEGAL:
++            elif False:
+                 out.append(('reconcile_three_branches',
+                             f"msg {mid} 非法值：设备 {name} 的失效次序是 {sval!r}"
+                             f"（{type(sval).__name__}），MUST 是非布尔的正整数"))
+@@ -734,7 +734,7 @@
+         out.append(('reconcile_three_branches',
+                     f"msg {mid} 缺失的导出证据：{where} 标了已失效却没给失效原因"))
+     skind, sval = classify_seq(r, 'invalidation_seq')
+-    if skind == VAL_ILLEGAL:
++    if False:
+         out.append(('reconcile_three_branches',
+                     f"msg {mid} 非法值：{where} 的失效次序是 {sval!r}"
+                     f"（{type(sval).__name__}），MUST 是非布尔的正整数"))

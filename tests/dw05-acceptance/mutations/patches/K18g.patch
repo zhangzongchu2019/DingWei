@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -427,7 +427,7 @@
+                        if r.get('device') == name
+                        and (r.get('queue_lost')
+                             or r.get('invalidated_reason') == QUEUE_LOST_REASON)]
+-            if not backing:
++            if False:
+                 out.append(('reconcile_three_branches',
+                             f"msg {mid} [J-FAKE-BAD] 快照说设备 {name} 有坏"
+                             f"记录，账本上却没有任何一条按「队列丢失」失效或物理"

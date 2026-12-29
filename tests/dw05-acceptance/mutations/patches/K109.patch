@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -1367,7 +1367,7 @@
+         if not line.strip() or pat is None:
+             continue
+         names = [n for n, _v in pat.findall(line)]
+-        for dup in sorted({n for n in names if names.count(n) > 1}):
++        for dup in []:
+             out.append(
+                 f'S16: 样本里同一行的字段 {prefix}{dup} 出现多于一次'
+                 f'——重复值 MUST NOT 被后一条悄悄盖掉')

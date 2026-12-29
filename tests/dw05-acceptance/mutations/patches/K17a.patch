@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -477,7 +477,7 @@
+         # 原值**恰好等于 MASKED_MARKER 字面量**时，输出与原值逐字相同，
+         # 「原值还在」与「已经完全遮蔽」在字面上分不开。判法改成按标记分支——
+         # 完全遮蔽那一支直接核「输出就是标记（可带指纹后缀）」，不做包含判断。
+-        if mark == MARK_MASKED:
++        if False:
+             # 🔴 比的是**完整形状**，不是前缀：只验前缀的话「标记后面接原文」
+             # 会被整条放过。
+             if not masked_field_shape_ok(value):

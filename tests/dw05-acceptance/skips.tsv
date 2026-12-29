@@ -1,0 +1,9 @@
+# 跳过登记表。跳过的理由只许从这里取；没登记的一律按「该跑」算，判红。
+# 编号<TAB>前提（skips.py 里的探针名）<TAB>允许跳过的条目，用 ; 隔开<TAB>理由
+SK-01	run_records_absent	test_run_record_on_disk_is_complete;test_summary_on_disk_uses_the_same_wording;test_replaced_note_points_at_the_real_previous_round	仓里没有变异的运行记录：没有入库，磁盘上也一件都没有
+SK-02	round_in_progress	test_run_record_on_disk_is_complete;test_summary_on_disk_uses_the_same_wording;test_replaced_note_points_at_the_real_previous_round	这一轮变异还没跑完或已失败，记录里的状态不是 complete
+SK-03	no_previous_round	test_replaced_note_points_at_the_real_previous_round	这是第一轮，此前没有任何一轮的状态与清单
+SK-04	readings_absent	test_every_ledger_entry_matches_the_current_file;test_ledger_covers_every_evidence_file;test_ledger_does_not_list_itself	读数原件不在本仓，由私有侧承，见 docs/criteria-private-side.md
+SK-05	runbooks_absent	DW05-CT-001-S04;DW05-CT-002-S03（手册落点表与清单逐行一致这一半）;mutation=doc-table-drift;DW05-CT-005-S05（回滚手册那一半）;DW05-CT-005-S04;DW05-CT-004-S04;DW05-CT-004-S06（回滚手册与部署手册那两处）;DW05-CT-004-S07;DW05-CT-007-S01;DW05-CT-007-S02;DW05-CT-007-S03;DW05-CT-007-S04	部署手册不在本仓，由私有侧承，见 docs/criteria-private-side.md
+SK-06	tool_missing:ss	check-loopback-only	本机没有 ss
+SK-07	tool_missing:sqlite3	check-backup-snapshot;restore-drill	本机没有 sqlite3

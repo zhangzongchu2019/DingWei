@@ -1,0 +1,12 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -103,7 +103,8 @@
+     """
+     devs = _fact_devices(row)
+     if devs:
+-        good = [d.get('device') for d in devs if has_good_queue(d)]
++        good = [d.get('device') for d in devs
++                if d.get('has_enqueue') and not d.get('enqueue_invalidated')]
+         lost_live = [d.get('device') for d in devs
+                      if d.get('queue_lost') and not d.get('enqueue_invalidated')]
+         return good, lost_live

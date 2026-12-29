@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -1282,7 +1282,7 @@
+         name = d.get('device')
+         need = ['has_enqueue', 'has_pending']
+         if _flag(d, 'has_enqueue'):
+-            need += ['enqueue_invalidated', 'queue_lost']
++            need += ['enqueue_invalidated']
+         if has_good_queue(d):
+             need += ['handoff_gate_allowed']
+         for key in need:

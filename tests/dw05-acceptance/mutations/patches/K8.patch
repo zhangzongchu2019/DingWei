@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -307,7 +307,7 @@
+ SERIALIZED_FIELD_MAX = SERIALIZED_FIELD_MAX_BYTES
+ # 两种**可分辨**的标记：无预览的「已脱敏」与有预览的「已截断」。
+ MASKED_MARKER = '[已脱敏]'
+-TRUNCATED_MARKER = '…[已截断]'
++TRUNCATED_MARKER = '[已脱敏]'
+ MARK_MASKED = 'masked'
+ MARK_TRUNCATED = 'truncated'
+ 

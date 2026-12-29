@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -830,7 +830,7 @@
+                                ('独立采集', 'observed.receipts', obs_idx)):
+         for rid, r in sorted(idx.items()):
+             kind, val = classify_bool(r, 'created_in_round')
+-            if kind != VAL_OK:
++            if False:
+                 out.append(('reconcile_three_branches',
+                             f"msg {mid} [J-ROUND-FLAG] {side}（来源键 "
+                             f"{src_key}）上凭据 {rid!r} 的 created_in_round 是 "

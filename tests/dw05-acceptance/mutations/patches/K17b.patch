@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -480,7 +480,7 @@
+         if mark == MARK_MASKED:
+             # 🔴 比的是**完整形状**，不是前缀：只验前缀的话「标记后面接原文」
+             # 会被整条放过。
+-            if not masked_field_shape_ok(value):
++            if not masked_field_shape_ok(value) or str(text) in value:
+                 findings.append(
+                     f'S16: 标为完全遮蔽，最终字段形状不对（应恰为遮蔽标记'
+                     f'加指纹若记）: {value!r}')

@@ -1,0 +1,13 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -1100,8 +1100,8 @@
+                         f"合资格意图（隐去合资格意图）"))
+ 
+     # —— 闸门：**双向**。快照说放行而独立采集说拒绝，同样是矛盾 ——
+-    obs_gate = _index_by_device(obs.get('gate_decisions'), '独立采集',
+-                                '闸门决定', mid, out)
++    obs_gate = {g.get('device'): g
++                for g in (obs.get('gate_decisions') or [])}
+     known_devs = {d.get('device') for d in (facts.get('devices') or [])} | \
+         set(o_dev_list)
+     for name in sorted(set(obs_gate) - known_devs):

@@ -1,0 +1,12 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -1292,8 +1292,7 @@
+                         f"msg {mid} 缺失的导出证据：设备 {name} 没给 {key}，"
+                         f"而这一位可能改变选支（穷举两端算得出的支：{straddle}）"
+                         f"——缺省 MUST NOT 悄悄偏向其中某一支"))
+-        if _flag(d, 'enqueue_invalidated') and \
+-                classify_reason(d)[0] == VAL_MISSING:
++        if False:
+             out.append(('reconcile_three_branches',
+                         f"msg {mid} 缺失的导出证据：设备 {name} 标了已失效却没给"
+                         f"失效原因，而「按队列丢失失效」与「按别的原因失效」"

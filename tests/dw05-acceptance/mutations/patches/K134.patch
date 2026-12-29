@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/mutations/run_mutations.py
++++ b/tests/dw05-acceptance/mutations/run_mutations.py
+@@ -871,7 +871,7 @@
+         except ValueError:
+             prev = {}
+     man = base / 'MANIFEST.sha256'
+-    out = {'run_id': prev.get('run_id'), 'status': prev.get('status')}
++    out = {'run_id': None, 'status': prev.get('status')}
+     if man.exists():
+         text = man.read_text(encoding='utf-8')
+         out['manifest_sha256'] = hashlib.sha256(

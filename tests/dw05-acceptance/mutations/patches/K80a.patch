@@ -1,0 +1,20 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -429,7 +429,7 @@
+                             or r.get('invalidated_reason') == QUEUE_LOST_REASON)]
+             if not backing:
+                 out.append(('reconcile_three_branches',
+-                            f"msg {mid} [J-FAKE-BAD] 快照说设备 {name} 有坏"
++                            f"msg {mid} [J-UNALIGNED] 快照说设备 {name} 有坏"
+                             f"记录，账本上却没有任何一条按「队列丢失」失效或物理"
+                             f"队列已丢的凭据（拿别的原因失效的记录冒充坏记录）"))
+         # 快照说这台有合资格意图 → 账本的待投意图表里必须真有那一条
+@@ -909,7 +909,7 @@
+             out.append(('reconcile_three_branches',
+                         f"msg {mid} 快照引用的凭据 {rid!r} 不在账本与独立采集"
+                         f"双向对齐后的全集里（杜撰好队列／冒充坏记录）"
+-                        f"[J-UNALIGNED]"))
++                        f"[J-FAKE-BAD]"))
+             continue
+         if j.get('device') != name:
+             out.append(('reconcile_three_branches',

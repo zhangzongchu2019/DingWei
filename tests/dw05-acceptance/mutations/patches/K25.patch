@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -1216,7 +1216,7 @@
+                             or (r.get('invalidated')
+                                 and r.get('invalidated_reason')
+                                 == QUEUE_LOST_REASON))]
+-            if not backing:
++            if False:
+                 reasons = sorted({_reason_text(r.get('invalidated_reason'))
+                                   for r in by_dev.get(name, [])})
+                 out.append(('reconcile_three_branches',

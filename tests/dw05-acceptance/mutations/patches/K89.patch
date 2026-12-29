@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -1371,7 +1371,7 @@
+             out.append(
+                 f'S16: 样本里同一行的字段 {prefix}{dup} 出现多于一次'
+                 f'——重复值 MUST NOT 被后一条悄悄盖掉')
+-    if not seen_prefixed:
++    if False:
+         out.append(
+             f'S16: 样本里没有一个带 {prefix!r} 前缀的自述字段——真实出口吐的是'
+             f'带前缀的字段，手造的裸字段 MUST NOT 当产品读数')

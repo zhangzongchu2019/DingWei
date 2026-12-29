@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -454,7 +454,7 @@
+     """
+     if isinstance(secret, str):
+         secret = secret.encode()
+-    payload = (str(msg_id) + '\x00' + str(value)).encode()
++    payload = str(value).encode()
+     return hmac.new(secret, payload, hashlib.sha256).hexdigest()[:16]
+ 
+ 

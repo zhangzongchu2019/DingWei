@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -1069,7 +1069,7 @@
+                    if d.get('device') == name and _flag(d, 'has_pending')]
+         if not claimed:
+             out.append(('reconcile_three_branches',
+-                        f"msg {mid} [J-HIDE-INTENT] 账本与独立采集都显示设备 "
++                        f"msg {mid} （已撤下这条保护）设备 "
+                         f"{name} 有待投意图，快照却把 has_pending 记成 "
+                         f"{[d.get('has_pending') for d in (facts.get('devices') or []) if d.get('device') == name]!r}"
+                         f"——不合资格的意图同样不许隐去"))

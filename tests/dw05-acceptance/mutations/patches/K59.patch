@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -1286,7 +1286,7 @@
+         if has_good_queue(d):
+             need += ['handoff_gate_allowed']
+         for key in need:
+-            if classify_bool(d, key)[0] != VAL_MISSING:
++            if False:
+                 continue
+             out.append(('reconcile_three_branches',
+                         f"msg {mid} 缺失的导出证据：设备 {name} 没给 {key}，"

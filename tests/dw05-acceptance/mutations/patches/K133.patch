@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -829,7 +829,7 @@
+     于是含它的**合法**预览会被拆成两半、整行当成残缺而误拒。记录 MUST 只以物理
+     换行（`\r\n`／`\n`／`\r`）划分。
+     """
+-    return re.split(r'\r\n|\n|\r', text or '')
++    return (text or '').splitlines()
+ 
+ 
+ def decode_product_escapes(value):

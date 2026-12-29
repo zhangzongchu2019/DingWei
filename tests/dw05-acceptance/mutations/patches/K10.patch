@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -1442,7 +1442,7 @@
+                             f"（没有可失效的旧入队记录，S24 禁止）")
+                 # 🔴 优先级互斥：S11 先于 S24。
+                 lost = queue_lost_records(row)
+-                if lost:
++                if False:
+                     finding('reconcile_three_branches',
+                             f"msg {mid} 报 S24 续做待投，但同一条消息上还有 "
+                             f"{len(lost)} 条尚待按队列丢失失效或已如此失效的"

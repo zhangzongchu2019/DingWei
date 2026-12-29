@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -1456,7 +1456,7 @@
+                             f"且 eligible 真的待投意图（触发键不成立，S24）")
+             elif outcome == 'undelivered_queue_lost':
+                 # S11 这一支反过来要拿得出那条触发事实，否则它也站不住。
+-                if not queue_lost_records(row):
++                if False:
+                     finding('reconcile_three_branches',
+                             f"msg {mid} 报 S11 队列已丢，却拿不出一条尚待按队列"
+                             f"丢失失效或已如此失效的入队记录（S02 结果三之二）")

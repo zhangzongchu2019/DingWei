@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -1468,7 +1468,7 @@
+                             f"（S02 结果三之一先于三之二）")
+             if outcome == 'undelivered_queue_ok':
+                 good, lost_but_live = _good_and_lost_live(row)
+-                if not good:
++                if False:
+                     extra = (f"（设备 {lost_but_live} 上那条记录虽未失效，但物理"
+                              f"队列已丢，按定义是坏记录不是好队列）"
+                              if lost_but_live else "")

@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -381,7 +381,7 @@
+         value = value[:-len(suffix)]
+     if MASKED_MARKER in value:
+         return False, f'截断形态里混进了遮蔽标记: {value!r}'
+-    if not value.endswith(TRUNCATED_MARKER):
++    if False:
+         # 缺标记，或用了一个未知标记
+         return False, (f'缺少已知的截断标记 {TRUNCATED_MARKER!r}'
+                        f'（可能是缺标记、附了尾串、或用了未知标记）: {value!r}')

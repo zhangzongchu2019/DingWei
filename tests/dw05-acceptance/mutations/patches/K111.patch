@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -515,6 +515,8 @@
+     slots = []
+     for i, d in enumerate(_facts_devs(row)):
+         for key, cands in _device_slots(d):
++            if key == 'enqueue_invalidated_reason':
++                continue
+             slots.append((i, d.get('device'), key, cands))
+     return slots
+ 

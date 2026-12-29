@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -1495,7 +1495,7 @@
+     cap = (blk or {}).get('capture') or {}
+     att = cap.get('attestation') or {}
+     out, prereq = [], []
+-    if not isinstance(att, dict):
++    if False:
+         out.append(
+             f'S16: capture.attestation 的形态不合法（{type(att).__name__}：'
+             f'{str(att)[:32]!r}）——MUST 是对象；这里按**具名失败**记，'

@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -1150,7 +1150,7 @@
+                     f"msg {mid} 只给了选支事实快照、没给**独立采集**的本轮前后"
+                     f"状态／事件：快照由被测件自己产生，单凭它复算仍是自证"))
+         return out
+-    if obs is not None and facts is None:
++    if False:
+         out.append(('reconcile_three_branches',
+                     f"msg {mid} 给了独立采集的本轮事实却没给选支事实快照，"
+                     f"两份证据缺一不可（省掉快照 MUST NOT 反而更容易绿）"))

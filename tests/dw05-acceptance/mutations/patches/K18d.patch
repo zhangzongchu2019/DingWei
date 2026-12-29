@@ -1,0 +1,12 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -361,8 +361,7 @@
+         if _flag(d, 'has_pending'):
+             ck, _cv = classify_bool(d, 'pending_confirmed')
+             ek, _ev = classify_bool(d, 'device_eligible')
+-            if ck == VAL_MISSING and slot_matters(row, name,
+-                                                  'pending_confirmed'):
++            if False:
+                 out.append(('reconcile_three_branches',
+                             f"msg {mid} [GAP-CONFIRMED] 缺失的导出证据：设备 "
+                             f"{name} 有待投意图却没给 confirmed，而只翻这一位就会"

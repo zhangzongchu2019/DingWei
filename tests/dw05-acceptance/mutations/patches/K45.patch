@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -804,7 +804,7 @@
+     # —— 轮次：两边都要是非布尔正整数 ——
+     for side, blk in (('选支事实快照', facts), ('独立采集', obs)):
+         kind, val = classify_round(blk)
+-        if kind == VAL_ILLEGAL:
++        if False:
+             out.append(('reconcile_three_branches',
+                         f"msg {mid} 非法值：{side}的轮次号是 {val!r}"
+                         f"（{type(val).__name__}），MUST 是非布尔的正整数"))

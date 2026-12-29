@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -1801,7 +1801,7 @@
+             'ceiling_reason': STATUS_CEILING_REASON,
+             'reference_selfcheck': {
+                 'verdict': 'PASS' if not ref else 'FAIL', 'findings': ref},
+-            'product_verification': prod,
++            'product_verification_OMITTED': prod,
+             # findings 保留给老读法；两侧的红都在里面，但 verdict 已经分开判。
+             'findings': ref + list(prod['findings']),
+         }

@@ -1,0 +1,12 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -962,8 +962,7 @@
+             for marker in (r.get('marker'), prod_trunc, TRUNCATED_MARKER):
+                 if marker and body.endswith(marker):
+                     # 🔴 按**解码之后**的码点算（转义后的 `\\"`／`\\=` 各占两字符）
+-                    previews.append(
+-                        len(decode_product_escapes(body[:-len(marker)])))
++                    previews.append(len(body[:-len(marker)]))
+                     break
+     if not previews:
+         return None

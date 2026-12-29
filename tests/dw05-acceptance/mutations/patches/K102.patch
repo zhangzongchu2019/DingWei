@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -539,7 +539,7 @@
+     for key in GAP_BOOL_FIELDS:
+         if classify_bool(dev, key)[0] == VAL_MISSING:
+             slots.append((key, (False, True)))
+-    inval_kind, inval_val = classify_bool(dev, 'enqueue_invalidated')
++    inval_kind, inval_val = (VAL_OK, True)
+     may_be_invalidated = (inval_kind == VAL_MISSING
+                           or (inval_kind == VAL_OK and inval_val is True))
+     if may_be_invalidated and classify_reason(dev)[0] == VAL_MISSING:

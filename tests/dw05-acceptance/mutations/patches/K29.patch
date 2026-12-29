@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -352,7 +352,7 @@
+                     'has_pending', 'pending_confirmed', 'device_eligible',
+                     'handoff_gate_allowed'):
+             kind, val = classify_bool(d, key)
+-            if kind == VAL_ILLEGAL:
++            if False:
+                 out.append(('reconcile_three_branches',
+                             f"msg {mid} 非法值：设备 {name} 的 {key} 是 {val!r}"
+                             f"（{type(val).__name__}），MUST 是严格布尔——"

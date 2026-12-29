@@ -1,0 +1,17 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -911,13 +911,7 @@
+             #    写法，原先的 [A-Za-z0-9_]+ 压根匹配不到它。
+             # 🔴 值里可能有**转义过的双引号**（产品把 `"` 写成 `\\"`）：
+             #    用 "[^"]*" 会在那里提前收尾，把一个合法预览切成两半。
+-            for part in re.findall(
+-                    r'([A-Za-z_][A-Za-z0-9_.]*)=("(?:\\.|[^"\\])*"|\S+)',
+-                    line):
+-                raw = part[1]
+-                rec[part[0]] = (raw[1:-1] if raw.startswith('"')
+-                                and raw.endswith('"') and len(raw) >= 2
+-                                else raw)
++            pass
+         for key, val in rec.items():
+             name = key[len(prefix):] if prefix and key.startswith(prefix) \
+                 else key

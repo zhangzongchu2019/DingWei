@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -1273,7 +1273,7 @@
+     # 🔴 定不下来时**明确报证据不足**并点名是哪几位把结论撑开的，不拿位数阈值兜。
+     undecided = sorted(f'{n}.{k}' for (n, k), hit in matters.items() if hit) \
+         or sorted(f'{n}.{k}' for (_i, n, k, _c) in gap_slots(row))
+-    if len(span) > 1 and undecided:
++    if False:
+         out.append(('reconcile_three_branches',
+                     f"msg {mid} [GAP-UNDECIDED] 证据不足：按全体事实算，这一行的"
+                     f"选支在 {straddle} 之间定不下来，撑开结论的是 {undecided}"

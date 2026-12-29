@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/mutations/run_mutations.py
++++ b/tests/dw05-acceptance/mutations/run_mutations.py
+@@ -939,7 +939,7 @@
+         if target in fails:
+             return 'FALSE_GREEN', '目标用例同时进了 FAIL，结果不止一种', body
+         n_events = len(errors[target].get('events') or [])
+-        if n_events != 1:
++        if n_events > 1:
+             kinds = [e.get('exc_type')
+                      for e in (errors[target].get('events') or [])]
+             return ('FALSE_GREEN',

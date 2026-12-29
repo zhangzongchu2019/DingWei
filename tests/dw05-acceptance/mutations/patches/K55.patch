@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -1280,7 +1280,7 @@
+                     f"——MUST 先补齐这几位，MUST NOT 由缺省替它选一支"))
+     for d in _facts_devs(row):
+         name = d.get('device')
+-        need = ['has_enqueue', 'has_pending']
++        need = ['has_enqueue']
+         if _flag(d, 'has_enqueue'):
+             need += ['enqueue_invalidated', 'queue_lost']
+         if has_good_queue(d):

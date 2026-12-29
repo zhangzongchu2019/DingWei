@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -776,7 +776,7 @@
+                     f'{want_inputs!r}——拿别的输入采到的输出 MUST NOT 冒领这条门槛'
+                     f'（真实出口在 1／30 与 12／13 两种输入下的**输出形状相同**，'
+                     f'所以只能靠捕获记录分辨）')
+-            if not cap_blk.get('output_sha256'):
++            if False:
+                 out.append(
+                     f'S16: thresholds.{key} 的捕获记录没钉**原始输出**的摘要'
+                     f'（capture.output_sha256 为空）')

@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -1203,7 +1203,7 @@
+                             f"msg {mid} 快照说设备 {name} 有好队列（凭据 {rid!r}），"
+                             f"独立采集里却没有这样一条**本轮之前就在、且未失效未丢**"
+                             f"的凭据（杜撰好队列）"))
+-        elif live:
++        elif False:
+             out.append(('reconcile_three_branches',
+                         f"msg {mid} 独立采集里设备 {name} 还有未失效未丢的旧凭据 "
+                         f"{[r.get('receipt_id') for r in live]}，快照却说它没有好队列"

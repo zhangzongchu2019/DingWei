@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -1392,7 +1392,7 @@
+         action = row.get('reconcile_action')
+         if outcome is not None and outcome not in OUTCOMES:
+             finding('reconcile_three_branches', f"msg {mid} 未知对账结果 {outcome}")
+-        if outcome is None and action not in (None, 'none'):
++        if False:
+             finding('reconcile_three_branches',
+                     f"msg {mid} 没有对账结果取值却留着动作 {action}"
+                     f"（省略取值时须一并清掉动作，S25）")

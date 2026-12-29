@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -795,7 +795,7 @@
+                     f"S16: thresholds.{key} 的采集入口 "
+                     f"{cap_blk.get('entry')!r} 不在"
+                     f"留档列出的产品符号里——采集来源 MUST 指向真实产品入口")
+-            edge = THRESHOLD_BOUNDARY_KEYS.get(key)
++            edge = None
+             val = blk.get(edge) if edge else None
+             if edge and (isinstance(val, bool) or not isinstance(val, int)
+                          or val < 1):

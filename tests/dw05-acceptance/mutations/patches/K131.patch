@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -1294,7 +1294,7 @@
+                     f'恰为 {raw_pre!r}')
+         body, has_fp = head, True
+     m_ma, m_tr = markers.get('masked'), markers.get('truncated')
+-    if raw_pre and isinstance(hex_len, int) and not has_fp:
++    if False:
+         return f'缺指纹段（留档声明了 {raw_pre!r} 加 {hex_len} 位十六进制）'
+     if m_ma and body == m_ma:
+         return ''

@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/mutations/run_mutations.py
++++ b/tests/dw05-acceptance/mutations/run_mutations.py
+@@ -992,7 +992,7 @@
+         return 'FALSE_GREEN', f'红了但整段输出里都没有 {marker!r}', body
+     if not loc:
+         return 'FALSE_GREEN', f'失败位置不在 {target} 自己的断言上', body
+-    if errors:
++    if False:
+         return ('RED_WITH_ERRORS',
+                 f'目标用例是干净的断言失败，但同一轮里另有 {sorted(errors)} '
+                 f'抛了异常——异常不落在任何判据上，MUST NOT 记进 RED_OK', body)

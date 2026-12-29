@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -379,7 +379,7 @@
+             # 在这里加就会把「带着未知报 S25」这个合法对照一并误红。
+         if has_bad_record(d):
+             # 先失效再选支：快照里坏记录必须已经失效，且留下可查的失效次序。
+-            if not _flag(d, 'enqueue_invalidated'):
++            if False:
+                 out.append(('reconcile_three_branches',
+                             f"msg {mid} 设备 {name} 的坏记录在选支时还没被失效"
+                             f"（S02：先显式失效坏记录，再选支）"))

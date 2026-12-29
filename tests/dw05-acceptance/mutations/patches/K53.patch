@@ -1,0 +1,12 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -1007,8 +1007,7 @@
+         findings.append(
+             f'S16-PREREQ: 没有产品侧真实日志出口的样本（设 {LOG_SAMPLE_ENV} '
+             f'指向一份日志行），**「产品与判据使用同一份有效配置」这句话现在没有'
+-            f'读数支撑**——只跑判据侧参考函数不算数；产品侧验收结果＝**未验证**，'
+-            f'MUST NOT 算绿。另：最终字节预算的边界尚未在产品上实证，现有产品读数'
++            f'读数支撑**——只跑判据侧参考函数不算数。另：最终字节预算的边界尚未在产品上实证，现有产品读数'
+             f'只覆盖预览门槛那一侧')
+     else:
+         from_log = probe_effective_config_from_log(sample, cfg=cfg)

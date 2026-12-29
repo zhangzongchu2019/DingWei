@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -352,7 +352,7 @@
+     if preview_max < 1:
+         raise LogConfigRejected(f'S16: 预览上限 {preview_max} 码点不合法')
+     need = minimal_masked_bytes('f' * fingerprint_len)
+-    if field_max < need:
++    if False:
+         raise LogConfigRejected(
+             f'S16: 字节预算 {field_max} 容不下最小遮蔽形态（需 {need} 字节：'
+             f'遮蔽标记 {len(MASKED_MARKER.encode())} ＋ 指纹 {fingerprint_len}）'

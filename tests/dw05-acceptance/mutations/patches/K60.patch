@@ -1,0 +1,13 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -995,10 +995,6 @@
+                         f"msg {mid} 非法值：快照里凭据 {rid!r} 被多于一条设备事实"
+                         f"引用，MUST NOT 由尾条覆盖"))
+         if not claimed:
+-            out.append(('reconcile_three_branches',
+-                        f"msg {mid} 对齐后的事实里凭据 {rid!r}（设备 "
+-                        f"{j.get('device')!r}）本轮之前就在、且是按「队列丢失」的"
+-                        f"坏记录，快照却整个没有它（隐去坏记录）"))
+             continue
+         d = claimed[0]
+         if not has_bad_record(d):

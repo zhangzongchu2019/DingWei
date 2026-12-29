@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -438,7 +438,7 @@
+     runes = list(str(value))
+     for keep in range(preview_max, 0, -1):
+         out = sanitize_log_field(''.join(runes[:keep])) + TRUNCATED_MARKER + suffix
+-        if len(out.encode()) <= field_max:
++        if True:
+             return out, MARK_TRUNCATED
+     # 一个码点都放不下 → 退到完全遮蔽，标记随之换成「已脱敏」。
+     # 预算放得下最小遮蔽形态这件事已由上面的 validate_log_config 保证。

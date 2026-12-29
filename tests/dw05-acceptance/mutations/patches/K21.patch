@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -1461,7 +1461,7 @@
+                             f"msg {mid} 报 S11 队列已丢，却拿不出一条尚待按队列"
+                             f"丢失失效或已如此失效的入队记录（S02 结果三之二）")
+                 good, _ = _good_and_lost_live(row)
+-                if good:
++                if False:
+                     finding('reconcile_three_branches',
+                             f"msg {mid} 报 S11 补件，但选支时设备 {good} 上还有"
+                             f"好队列——好队列优先，S11 只在没有好队列时接手"

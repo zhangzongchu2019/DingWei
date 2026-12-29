@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -1634,7 +1634,7 @@
+     digest = hashlib.sha256(text.encode()).hexdigest()
+     records = parse_product_log_lines(text, cfg)
+     ok_records = validated_records(text, cfg)
+-    probed = probe_effective_config_from_log(ok_records, cfg=cfg)
++    probed = probe_effective_config_from_log(records, cfg=cfg)
+     binding = {'sample_sha256': digest, 'records_parsed': len(records),
+                'records_validated': len(ok_records),
+                'probed': probed,

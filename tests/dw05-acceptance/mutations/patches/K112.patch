@@ -1,0 +1,10 @@
+--- a/tests/dw05-acceptance/mutations/run_mutations.py
++++ b/tests/dw05-acceptance/mutations/run_mutations.py
+@@ -846,6 +846,7 @@
+ def events_per_test(fails, errors):
+     """逐用例的事件条数。"""
+     out = {}
++    sorted(list(fails.items()) + list(errors.items()))
+     for bucket, kind in ((fails, 'fail'), (errors, 'error')):
+         for name, slot in bucket.items():
+             out[f'{name}[{kind}]'] = len(slot.get('events') or [])

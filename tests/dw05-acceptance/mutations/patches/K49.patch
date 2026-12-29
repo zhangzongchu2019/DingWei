@@ -1,0 +1,12 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -367,8 +367,7 @@
+                             f"msg {mid} [GAP-CONFIRMED] 缺失的导出证据：设备 "
+                             f"{name} 有待投意图却没给 confirmed，而只翻这一位就会"
+                             f"改变选支——缺了就复算不出来"))
+-            if ek == VAL_MISSING and slot_matters(row, name,
+-                                                  'device_eligible'):
++            if ek == VAL_MISSING and outcome == 'undelivered_pending_intent':
+                 out.append(('reconcile_three_branches',
+                             f"msg {mid} [GAP-ELIGIBLE] 缺失的导出证据：设备 "
+                             f"{name} 有待投意图却没给接收资格，而只翻这一位就会"

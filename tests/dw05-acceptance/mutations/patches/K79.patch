@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -617,6 +617,8 @@
+     span = reachable_branches(row)
+     slots = gap_slots(row)
+     matters = {}
++    if len(slots) > 12:
++        return {'<缺失位过多，保守判要紧>', None}, {}
+     for _i, name, key, cands in slots:
+         lo = reachable_branches(row, pins=((name, key, cands[0]),))
+         hi = reachable_branches(row, pins=((name, key, cands[1]),))

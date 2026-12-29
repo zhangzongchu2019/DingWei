@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -725,7 +725,7 @@
+     inval = _flag(r, 'invalidated')
+     lost = _flag(r, 'queue_lost')
+     reason = r.get('invalidated_reason')
+-    if lost and inval and reason != QUEUE_LOST_REASON:
++    if False:
+         out.append(('reconcile_three_branches',
+                     f"msg {mid} 语义矛盾：{where} 物理队列已丢，却按 "
+                     f"{_reason_text(reason)} 失效——撤绑配物理丢失为真这种组合"

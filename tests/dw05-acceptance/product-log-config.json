@@ -1,0 +1,90 @@
+{
+  "_comment": "DW05-AD-002-S16：产品侧日志出口的有效配置。判据侧按**实际生效的配置**与它比对，MUST NOT 拿判据侧两个本地常量互比了事。本文件是期望值的唯一来源，所以它自己先要站得住：commit 必须是真实的 40 位十六进制且非全零，产品侧符号与标记写法必须写明。",
+  "source": {
+    "repo": "zhangzongchu2019/dingwei",
+    "branch": "dw05",
+    "commit": "2890df450b9e175bf3cdf6f831bdbee3ba35c55b",
+    "file": "internal/dw05/selfstated/selfstated.go",
+    "symbols": [
+      "PreviewMaxRunes",
+      "previewMultiple",
+      "LogFieldMaxBytes",
+      "MaskedMarker",
+      "TruncatedMarker",
+      "MaskForLog",
+      "Block.LogFields",
+      "Node.AdmissionLogLine"
+    ],
+    "files": [
+      "internal/dw05/selfstated/selfstated.go",
+      "internal/dw05/pipeline/log.go"
+    ]
+  },
+  "preview_max_codepoints": 6,
+  "preview_multiple": 2,
+  "field_max_bytes": 128,
+  "markers": {
+    "_comment": "产品侧的标记写法与判据侧参考实现不同（产品用尖括号那一对）。真实日志行里认标记必须按这一对认，按判据侧常量认会一条都认不出来。",
+    "masked": "<已脱敏>",
+    "truncated": "<已截断>"
+  },
+  "log_exit": {
+    "_comment": "真实日志出口＝pipeline.Node.AdmissionLogLine 经 selfstated.Block.LogFields → MaskForLog。真实行是 k=v 文本行，字段名带 `declared.` 前缀，**值里在标记之后还有一段 ` fp=` 指纹**（MaskForLog 的 suffix）。判据按前缀＋指纹后缀解析；要求标记落在值的末尾会一条都认不出来。",
+    "env": "DW05_LOG_SAMPLE",
+    "format": "text-kv",
+    "record_fields": [
+      "intent",
+      "peer_project",
+      "reply_deadline",
+      "thread_ref",
+      "suggested_seat"
+    ],
+    "event": "dw05.admit",
+    "field_prefix": "declared.",
+    "fingerprint_prefix": " fp=",
+    "fingerprint_hex_len": 8,
+    "envelope_fields": [
+      "event",
+      "sender",
+      "recipient",
+      "device",
+      "msg_id",
+      "generation",
+      "accepted",
+      "may_enqueue",
+      "enqueued",
+      "may_handoff"
+    ],
+    "_envelope_comment": "真实 admit 行除了 declared.* 还带这一圈信封字段（AdmissionLogLine 拼的）。纯合成的「只有 declared.* 的行」缺它们，MUST NOT 当产品读数。"
+  },
+  "product_verification": {
+    "_comment": "产品侧验收状态：没有样本写 unverified；产品侧出现 findings 写 failed；两条门槛只要有一条 not_observed，整体 MUST NOT 写成 verified（最多 partial）。",
+    "status": "unverified",
+    "threshold_observed": "预览门槛在私有侧经真实日志出口取过读数；那份样本不在本仓，也不是在本坐标上取的，所以下面的状态仍是未实测",
+    "budget_not_observed": "最终字节预算的边界没有在产品上实测。判据侧的预算读数来自参考实现，不等于产品读数",
+    "raw_sample_path": null,
+    "raw_sample_sha256": null,
+    "sample_commit": "2890df450b9e175bf3cdf6f831bdbee3ba35c55b"
+  },
+  "thresholds": {
+    "_comment": "两条门槛的状态单列。只有在仓内钉住取到该边界的那份样本时才允许写 observed；只改状态位会被判红。",
+    "preview_threshold": {
+      "status": "not_observed",
+      "reported_boundary_codepoints": 13,
+      "boundary_codepoints": null,
+      "boundary_sample_sha256": null,
+      "evidence": "原始样本不在本仓，判据侧无从复核，所以记 not_observed",
+      "boundary_inputs": null,
+      "capture": null
+    },
+    "byte_budget": {
+      "status": "not_observed",
+      "reported_boundary_bytes": null,
+      "boundary_bytes": null,
+      "boundary_sample_sha256": null,
+      "evidence": "边界没有在产品上实测。要改成 observed，必须同时给出 boundary_bytes 与那份样本的摘要",
+      "boundary_inputs": null,
+      "capture": null
+    }
+  }
+}

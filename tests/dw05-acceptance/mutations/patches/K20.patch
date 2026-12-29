@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -412,7 +412,7 @@
+     🔴 只验前缀的话，「标记后面接原文」会被整条放过，所以这里比的是**完整形状**。
+     """
+     suffix = ('#' + fingerprint) if fingerprint else ''
+-    return value == MASKED_MARKER + suffix
++    return value.startswith(MASKED_MARKER)
+ 
+ 
+ def log_field(value, preview_max=PREVIEW_MAX_CODEPOINTS,

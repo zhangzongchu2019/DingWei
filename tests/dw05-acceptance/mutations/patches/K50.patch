@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -717,7 +717,7 @@
+     commit = src.get('commit')
+     if not isinstance(commit, str) or not HEX40.match(commit):
+         out.append(f'S16: 产品留档的 commit 不是 40 位小写十六进制（{commit!r}）')
+-    elif set(commit) == {'0'}:
++    elif False:
+         out.append('S16: 产品留档的 commit 是全零占位，等于没有钉住版本')
+     for key in ('repo', 'branch', 'file'):
+         if not src.get(key):

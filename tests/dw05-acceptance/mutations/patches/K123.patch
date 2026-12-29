@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -1502,7 +1502,7 @@
+             f'MUST NOT 抛异常把报告断在半路')
+         return out, prereq
+     kind = att.get('type')
+-    if kind not in (ATTEST_REPLAY, ATTEST_EXTERNAL):
++    if False:
+         out.append(
+             f'S16: 捕获记录没有可信的来源证明（capture.attestation.type 是 '
+             f'{kind!r}）——MUST 是 {ATTEST_REPLAY!r} 或 {ATTEST_EXTERNAL!r}；'

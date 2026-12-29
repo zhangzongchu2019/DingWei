@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -917,7 +917,7 @@
+                         f"而那条凭据属于设备 {j.get('device')!r}"))
+             continue
+         if bad:
+-            if _flag(j, 'created_in_round'):
++            if False:
+                 out.append(('reconcile_three_branches',
+                             f"msg {mid} 快照把**本轮新增**的凭据 {rid!r} 当成旧的"
+                             f"坏记录——本轮新增的那一条是补件结果，不是选支前的事实"))

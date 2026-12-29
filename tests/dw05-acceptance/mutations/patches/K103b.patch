@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/mutations/_collect.py
++++ b/tests/dw05-acceptance/mutations/_collect.py
+@@ -102,7 +102,7 @@
+ 
+     def addUnexpectedSuccess(self, test):
+         super().addUnexpectedSuccess(test)
+-        self._note(test, 'unexpected_success',
++        return self._note(test, 'skipped_on_purpose',
+                    '这条用例被标成预期失败，却通过了')
+ 
+ 

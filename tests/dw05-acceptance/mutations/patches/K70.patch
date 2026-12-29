@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -1617,7 +1617,7 @@
+             f'指向一份日志行）；产品侧验收结果＝**未验证**，MUST NOT 算绿。'
+             f'另：最终字节预算的边界尚未在产品上实证，现有产品读数只覆盖预览'
+             f'门槛那一侧')
+-        if declared_status != PRODUCT_UNVERIFIED:
++        if False:
+             findings.append(
+                 f'S16: 没有产品日志样本，留档却把 product_verification.status '
+                 f'写成 {declared_status!r}——MUST 显式写成 '

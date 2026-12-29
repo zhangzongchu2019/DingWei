@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -1044,7 +1044,7 @@
+         for name, it in sorted(idx.items()):
+             for key in ('confirmed', 'eligible'):
+                 kind, val = classify_bool(it, key)
+-                if kind == VAL_ILLEGAL:
++                if False:
+                     out.append(('reconcile_three_branches',
+                                 f"msg {mid} [J-INTENT-TYPE] 非法值：{side}上设备 "
+                                 f"{name} 的意图 "

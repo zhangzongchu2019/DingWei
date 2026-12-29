@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -1354,7 +1354,7 @@
+             continue
+         for name, raw_val in pat.findall(line):
+             val = raw_val.strip('"')
+-            if not val:
++            if False:
+                 out.append(
+                     f'S16: 样本里字段 {prefix}{name} 的值是空的——残缺样本 '
+                     f'MUST NOT 被当作产品读数')

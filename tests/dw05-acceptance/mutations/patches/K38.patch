@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -849,7 +849,7 @@
+         out.append(('reconcile_three_branches',
+                     f"msg {mid} 账本上有凭据 {only_led} 而独立采集里没有"
+                     f"（两份证据一起隐去账本里的旧凭据，在全集双向核对下露馅）"))
+-    if only_obs:
++    if False:
+         out.append(('reconcile_three_branches',
+                     f"msg {mid} 独立采集里有凭据 {only_obs} 而账本上没有"
+                     f"（两份证据一起虚构一条没有账本依据的凭据）"))

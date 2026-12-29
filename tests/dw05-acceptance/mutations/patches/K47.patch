@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -220,7 +220,7 @@
+     🔴 判据件里任何可预见的异常都要变成**具名的判据失败**，不许以异常形式冒出来
+     ——异常会让整轮读数作废，而那正是最该有读数的时候。
+     """
+-    return '（无原因）' if value is None else str(value)
++    return value
+ 
+ 
+ def classify_seq(container, key):

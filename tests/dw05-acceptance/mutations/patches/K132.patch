@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -868,7 +868,7 @@
+                     continue
+                 if fallback is None:
+                     fallback = (ch, width)
+-                if unicodedata.category(ch) == 'Cf':
++                if False:
+                     picked = (ch, width)
+                     break
+             picked = picked or fallback

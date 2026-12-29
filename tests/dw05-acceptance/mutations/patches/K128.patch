@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -1340,7 +1340,7 @@
+                     f'（{val[:24]!r}…，{len(val.encode())} 字节）'
+                     f'——未标记的自述字段 MUST NOT 被跳过')
+             else:
+-                bad = _product_field_shape_error(val, cfg)
++                bad = ''
+                 if bad:
+                     out.append(
+                         f'S16: 样本里字段 {prefix}{name} 的形状不合产品出口'

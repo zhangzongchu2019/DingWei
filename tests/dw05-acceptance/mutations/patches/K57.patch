@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -1284,7 +1284,7 @@
+         if _flag(d, 'has_enqueue'):
+             need += ['enqueue_invalidated', 'queue_lost']
+         if has_good_queue(d):
+-            need += ['handoff_gate_allowed']
++            need += []
+         for key in need:
+             if classify_bool(d, key)[0] != VAL_MISSING:
+                 continue

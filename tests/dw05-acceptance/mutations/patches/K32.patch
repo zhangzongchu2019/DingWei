@@ -1,0 +1,12 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -373,6 +373,9 @@
+                             f"msg {mid} [GAP-ELIGIBLE] 缺失的导出证据：设备 "
+                             f"{name} 有待投意图却没给接收资格，而只翻这一位就会"
+                             f"改变选支"))
++            if ck == VAL_UNKNOWN:
++                out.append(('reconcile_three_branches',
++                            f"msg {mid} 设备 {name} 的 confirmed 是未知"))
+             # 🔴 业务上的未知**一律不红**：它是一条真实的事实，按定义不构成合资格
+             # 意图。拿未知当「明确有资格」去报 S24 的那种，由独立复算直接逮住
+             # （期望省略取值 ≠ 报出来的 S24），不必也不该在这里再加一条红——

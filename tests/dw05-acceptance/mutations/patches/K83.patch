@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/mutations/run_mutations.py
++++ b/tests/dw05-acceptance/mutations/run_mutations.py
+@@ -903,7 +903,7 @@
+ 
+ def summary_headline(ok, total, red_dec, err_dec):
+     """汇总那句话的**唯一**出处（控制台与 SUMMARY.md 共用）。"""
+-    return (f'**干净目标红 {ok}/{total}**（纯断言失败、同轮无异常）；'
++    return (f'RED_OK {ok}/{total}；'
+             f'另 {red_dec} 把 REDUNDANT_DECLARED（已声明的冗余保护）、'
+             f'{err_dec} 把 ERROR_DECLARED（已登记「拿掉保护即抛异常」）。'
+             f'🔴 ERROR_DECLARED **不是**干净红：异常不落在任何判据上，'

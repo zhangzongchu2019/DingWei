@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -1145,7 +1145,7 @@
+     obs = _observed(row)
+     if facts is None and obs is None:
+         return out
+-    if facts is not None and obs is None:
++    if False:
+         out.append(('reconcile_three_branches',
+                     f"msg {mid} 只给了选支事实快照、没给**独立采集**的本轮前后"
+                     f"状态／事件：快照由被测件自己产生，单凭它复算仍是自证"))

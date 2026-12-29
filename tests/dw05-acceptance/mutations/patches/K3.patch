@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -1436,7 +1436,7 @@
+                     finding('reconcile_three_branches',
+                             f"msg {mid} 有待投意图待续做却未续做那一次待投"
+                             f"（{action}，S24）")
+-                elif row.get('resupply'):
++                elif False:
+                     finding('reconcile_three_branches',
+                             f"msg {mid} 续做待投意图却补了队列"
+                             f"（没有可失效的旧入队记录，S24 禁止）")

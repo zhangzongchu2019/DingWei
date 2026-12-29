@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/mutations/_collect.py
++++ b/tests/dw05-acceptance/mutations/_collect.py
+@@ -91,7 +91,7 @@
+ 
+     def addSubTest(self, test, subtest, err):
+         super().addSubTest(test, subtest, err)
+-        if err is not None:
++        if err is not None and 'ValueError' not in str(err[0]):
+             kind = 'fail' if issubclass(err[0], test.failureException) \
+                 else 'error'
+             self._record(test, err, kind, subtest=subtest)

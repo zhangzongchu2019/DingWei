@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -882,7 +882,7 @@
+         name = d.get('device')
+         claims_enqueue = _flag(d, 'has_enqueue')
+         bad = has_bad_record(d)
+-        if bad and not claims_enqueue:
++        if False:
+             out.append(('reconcile_three_branches',
+                         f"msg {mid} 语义矛盾：设备 {name} 的 has_enqueue 为假，"
+                         f"却同时报了一条坏记录"))

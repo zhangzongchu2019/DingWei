@@ -1,0 +1,10 @@
+--- a/tests/dw05-acceptance/test_dw05_acceptance_harness.py
++++ b/tests/dw05-acceptance/test_dw05_acceptance_harness.py
+@@ -1014,6 +1014,7 @@
+         'S24-TRIGGER': 'reconcile',
+         'SEQ-RUN': 'check_branch_facts',
+         'SEQ-MISSING': 'check_branch_facts',
++        'SEQ-EXTRA-UNREGISTERED': 'check_branch_facts',
+     }
+ 
+     @staticmethod

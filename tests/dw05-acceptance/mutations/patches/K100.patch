@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -542,7 +542,7 @@
+     inval_kind, inval_val = classify_bool(dev, 'enqueue_invalidated')
+     may_be_invalidated = (inval_kind == VAL_MISSING
+                           or (inval_kind == VAL_OK and inval_val is True))
+-    if may_be_invalidated and classify_reason(dev)[0] == VAL_MISSING:
++    if _flag(dev, 'enqueue_invalidated') and classify_reason(dev)[0] == VAL_MISSING:
+         slots.append(('enqueue_invalidated_reason',
+                       (QUEUE_LOST_REASON, OTHER_REASON)))
+     return slots

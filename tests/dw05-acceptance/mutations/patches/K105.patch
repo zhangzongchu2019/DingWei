@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -1040,7 +1040,7 @@
+                                '待投意图', mid, out)
+     obs_int = _index_by_device(obs.get('intents'), '独立采集',
+                                '待投意图', mid, out)
+-    for side, idx in (('账本', led_int), ('独立采集', obs_int)):
++    for side, idx in (('账本', led_int), ('账本', obs_int)):
+         for name, it in sorted(idx.items()):
+             for key in ('confirmed', 'eligible'):
+                 kind, val = classify_bool(it, key)

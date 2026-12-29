@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -325,6 +325,8 @@
+     返回 (text, mark)，mark 为 MARK_MASKED（无预览）或 MARK_TRUNCATED（有预览）。
+     """
+     runes = list(str(value))
++    if len(runes) <= preview_max:
++        return str(value), MARK_MASKED
+     if len(runes) > preview_max * 2:
+         return ''.join(runes[:preview_max]) + TRUNCATED_MARKER, MARK_TRUNCATED
+     return MASKED_MARKER, MARK_MASKED

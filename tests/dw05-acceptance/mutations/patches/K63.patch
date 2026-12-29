@@ -1,0 +1,13 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -1036,8 +1036,8 @@
+                         f"msg {mid} {lname}上的设备 {miss} 不在{rname}的全集里"))
+ 
+     # —— 意图：账本与独立采集双向 ——
+-    led_int = _index_by_device(row.get('pending_deliveries'), '账本',
+-                               '待投意图', mid, out)
++    led_int = {p.get('device'): p
++               for p in (row.get('pending_deliveries') or [])}
+     obs_int = _index_by_device(obs.get('intents'), '独立采集',
+                                '待投意图', mid, out)
+     for side, idx in (('账本', led_int), ('独立采集', obs_int)):

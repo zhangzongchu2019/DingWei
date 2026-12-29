@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_product_acceptance.py
++++ b/tests/dw05-acceptance/harness/dw05_product_acceptance.py
+@@ -54,7 +54,7 @@
+                     choices=sorted(RANK))
+     ap.add_argument('--json', action='store_true')
+     args = ap.parse_args(argv)
+-    rc, rep = acceptance(args.require)
++    rc, rep = (0, acceptance(args.require)[1])
+     if args.json:
+         print(json.dumps(rep, indent=2, sort_keys=True, ensure_ascii=False))
+     else:

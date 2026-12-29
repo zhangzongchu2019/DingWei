@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_declared.py
++++ b/tests/dw05-acceptance/harness/dw05_declared.py
+@@ -1289,7 +1289,7 @@
+             return f'指纹段不是十六进制（{tail[:16]!r}）'
+         if isinstance(hex_len, int) and len(tail) != hex_len:
+             return f'指纹长度是 {len(tail)}，留档写的是 {hex_len}'
+-        if head != head.rstrip():
++        if False:
+             return (f'标记与指纹之间多了额外空白（{head[-4:]!r}）：分隔符 MUST '
+                     f'恰为 {raw_pre!r}')
+         body, has_fp = head, True

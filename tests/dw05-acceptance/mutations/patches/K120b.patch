@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/mutations/run_mutations.py
++++ b/tests/dw05-acceptance/mutations/run_mutations.py
+@@ -857,7 +857,7 @@
+ 
+ def manifest_text(run_id, lines):
+     """判什么见断言。"""
+-    return f'# run_id={run_id}\n' + '\n'.join(lines) + '\n'
++    return '\n'.join(lines) + '\n'
+ 
+ 
+ def snapshot_previous_round(where=None):

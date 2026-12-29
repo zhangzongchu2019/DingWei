@@ -1,0 +1,11 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -927,7 +927,7 @@
+                 out.append(('reconcile_three_branches',
+                             f"msg {mid} 快照说凭据 {rid!r} 是坏记录，对齐后的事实"
+                             f"里它既没有物理丢失、也不是按「队列丢失」失效"))
+-            if _flag(d, 'enqueue_invalidated') and not _flag(j, 'invalidated'):
++            if False:
+                 out.append(('reconcile_three_branches',
+                             f"msg {mid} 快照说凭据 {rid!r} 已失效，对齐后的事实里"
+                             f"它**并未实际失效**"))

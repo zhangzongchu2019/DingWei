@@ -1,0 +1,12 @@
+--- a/tests/dw05-acceptance/harness/dw05_reconcile.py
++++ b/tests/dw05-acceptance/harness/dw05_reconcile.py
+@@ -602,8 +602,7 @@
+                             for g, _d, b, i in r) for r in roles):
+             out.add('undelivered_pending_intent')
+         # 三之四（剩余补集）：每台都能同时做到「非好队列、非坏记录、非合资格意图」
+-        if all(any((not g) and (not b) and (not i)
+-                   for g, _d, b, i in r) for r in roles):
++        if False:
+             out.add(None)
+     return out or {None}
+ 
